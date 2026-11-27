@@ -87,7 +87,9 @@ export const RelicTriggerChips = ({
     useLayoutEffect(() => {
         const el = rail.current;
         if (!el || chips.length === 0) return;
-        const hud = el.closest('[data-testid="run-shell"]')?.querySelector<HTMLElement>('[data-testid="game-hud"]');
+        const hud =
+            el.closest('[data-testid="run-shell"]')?.querySelector<HTMLElement>('[data-testid="game-hud"]') ??
+            el.ownerDocument.querySelector<HTMLElement>('[data-testid="game-hud"]');
         const parent = (el.offsetParent as HTMLElement | null)?.getBoundingClientRect();
         if (!hud) return;
         // Under the HUD's left end, where the board leaves a margin; on a phone, one chip centred under it.
