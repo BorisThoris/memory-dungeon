@@ -14,6 +14,7 @@ import { isWandererStepTurn, WANDERER_MIN_PAIRS, wandererCountFor, wandererFootp
 import { BLUEPRINT_ORDER, offersBossDoors, runBlueprints } from './boss-reward-rules';
 import { applyEvolution, availableEvolutions, EVOLUTIONS, footprintTurns, hasEvolution } from './relic-evolution-rules';
 import { lastRelicTriggerSeq, relicTriggersSince } from './relic-trigger-log';
+import { DIAL_MAX_LIVES, MOSS_HEART_LIVES, SECOND_WIND_FREE_MISSES, TIDE_HEART_FREE_MISSES } from './relic-decide-rules';
 import { relicDesign } from './relic-design-rules';
 import { getMemorizeDurationForRun } from './scoring-rules';
 import { foldDoorOpenFor, foldRoomOf } from './board-fold-rules';
@@ -668,6 +669,8 @@ export const SOAK_INVARIANTS: Readonly<Record<string, Check>> = {
         if (!before || hasMutator(run, 'lantern_light') || hasRelic(run, 'tallow_candle') || hasRelic(before, 'tallow_candle')) return null;
         // Lantern of Recall keeps what it lit lit for the floor (`relic-evolution-rules.ts`).
         if (hasEvolution(run, 'lantern_of_recall')) return null;
+        // The Cinder and Bone Hearts (`relic-match-rules.ts`, rules 109) light and show cards of their own, and say so.
+        if ((run.relicTriggers ?? []).some((entry) => (entry.id === 'cinder_heart' || entry.id === 'bone_heart') && entry.seq > lastRelicTriggerSeq(before))) return null;
         // A Zone replays several turns in one action, and the combo its matches build lights the
         // later ones: the heat carried into the action is not the heat the last turn resolved on.
         if (action === 'zone-flip' || action === 'zone-resolve') return null;
@@ -846,13 +849,25 @@ export const SOAK_INVARIANTS: Readonly<Record<string, Check>> = {
         if ((run.realmWeatherThisFloor ?? 0) !== (before.realmWeatherThisFloor ?? 0)) return `the clock moved ${before.realmWeatherThisFloor} -> ${run.realmWeatherThisFloor}`;
         return run.board.tiles.length === before.board.tiles.length ? null : `${before.board.tiles.length} cards -> ${run.board.tiles.length}`;
     },
+    'a relic never fires past its once-a-floor allowance': (_before, run) => {
+        const uses = run.relicUsesThisFloor ?? {};
+        const limits: Partial<Record<RelicId, number>> = { tide_heart: TIDE_HEART_FREE_MISSES, moss_heart: MOSS_HEART_LIVES, frenzy_dial: DIAL_MAX_LIVES, second_wind: SECOND_WIND_FREE_MISSES };
+        const over = (Object.entries(limits) as [RelicId, number][]).filter(([id, limit]) => (uses[id] ?? 0) > limit);
+        return over.length === 0 ? null : `over the floor's allowance: ${over.map(([id]) => `${id}=${uses[id]}`).join(', ')}`;
+    },
     'a miss costs the tries it charged, as far as the bank covers them': (before, run, action) => {
         if (!before || action !== 'resolve' || run.stats.mismatches <= before.stats.mismatches) return null;
         const had = missesLeft(before) ?? 0;
-        // The Miser's Vault (`relic-evolution-rules.ts`) buys the run off once a floor, for gold.
-        if (had === 0) return run.status === 'gameOver' || (run.misersVaultUsedThisFloor && !before.misersVaultUsedThisFloor) ? null : 'a miss on an empty bank did not end the run';
         // On the Warden's floor a turn past par costs one more (`warden-rules.ts`).
         const warden = isWardenFloor(run.board) && run.turnsThisFloor > parTurnsForRun(run) ? 1 : 0;
+        // Relics that decide the run (`relic-decide-rules.ts`, rules 109): a miss a relic forgave costs nothing but the Warden's par charge.
+        if ((run.relicTriggers ?? []).some((entry) => entry.effect === 'free_miss' && entry.seq > lastRelicTriggerSeq(before))) {
+            if (had === 0) return run.status !== 'gameOver' || warden > 0 ? null : 'a forgiven miss on an empty bank ended the run';
+            const forgivenPaid = had - (missesLeft(run) ?? 0);
+            return forgivenPaid === Math.min(had, warden) ? null : `a forgiven miss paid ${forgivenPaid} of ${Math.min(had, warden)}`;
+        }
+        // The Miser's Vault (`relic-evolution-rules.ts`) buys the run off once a floor, for gold.
+        if (had === 0) return run.status === 'gameOver' || (run.misersVaultUsedThisFloor && !before.misersVaultUsedThisFloor) ? null : 'a miss on an empty bank did not end the run';
         const owed = Math.min(had, Math.max(1, run.stats.tries - before.stats.tries) + warden);
         const paid = had - (missesLeft(run) ?? 0);
         return paid === owed ? null : `paid ${paid} of ${owed} (tries ${before.stats.tries} -> ${run.stats.tries})`;
