@@ -80,4 +80,20 @@ describe('Sleepers (DGE-020)', () => {
         expect(next.board!.tiles.filter((tile) => tile.pairKey === sleeperKey).every((tile) => tile.state === 'hidden')).toBe(true);
         expect(wakeSleeper(cleared, sleeperKey, 'x').matchedPairs).toBe(cleared.matchedPairs - 1);
     });
+
+    it('a board cleared with a Sleeper that has nowhere to wake ends the floor (soak, 2026-11-27)', () => {
+        const run = abyssRun();
+        const sleeperKey = run.board!.tiles.find((tile) => tile.sleeper)!.pairKey;
+        // The Sleeper's cards were taken off the board (a chain break spends them): nothing can wake.
+        const cleared = {
+            ...run.board!,
+            matchedPairs: run.board!.pairCount,
+            tiles: run.board!.tiles.filter((tile) => tile.pairKey !== sleeperKey).map((tile) => ({ ...tile, state: 'matched' as const })),
+            spent: run.board!.tiles.filter((tile) => tile.pairKey === sleeperKey).map((tile) => ({ ...tile, state: 'removed' as const }))
+        };
+        expect(wakeSleeper(cleared, sleeperKey, 'x')).toBe(cleared);
+        const next = finalizeLevel({ ...run, board: cleared, sleepingPairs: [{ pairKey: sleeperKey, wakeTurn: 99 }] }, cleared);
+        expect(next.status).toBe('levelComplete');
+        expect(next.sleepingPairs ?? []).toEqual([]);
+    });
 });

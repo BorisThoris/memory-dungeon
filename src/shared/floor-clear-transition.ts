@@ -48,9 +48,12 @@ export const finalizeLevel = (run: RunState, clearedBoard: BoardState): RunState
     // still asleep go with the floor. A turn that emptied the board used to end it as a plain clear, unsurvived.
     if (spiral) run = { ...run, spiralSurvived: true, holding: false, heldSeedIds: [], sleepingPairs: [] };
     // Sleepers (`sleeper-rules.ts`): a board cleared with a pair asleep wakes it, and the floor goes on.
+    // A Sleeper with nowhere to wake (its cards spent by a chain break, 2026-11-27 soak) leaves the board clear:
+    // the floor ends, rather than going on with nothing face down.
     if (!spiral && (run.runRulesVersion ?? 0) >= SLEEPER_RULES_FROM && (run.sleepingPairs ?? []).length > 0) {
         const woken = wakeAllSleepers(run, clearedBoard);
-        return { ...woken.run, status: 'playing', board: { ...woken.board, flippedTileIds: [] } };
+        if (woken.board !== clearedBoard) return { ...woken.run, status: 'playing', board: { ...woken.board, flippedTileIds: [] } };
+        run = woken.run;
     }
     // The complete Warden (DGE-023): behind the wild or raging door, a board cleared without the release of
     // twelve is dealt again, and the floor goes on (`warden-rules.ts`).

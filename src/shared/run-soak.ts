@@ -1554,6 +1554,17 @@ export const soakRun = ({
             continue;
         }
         const hidden = hiddenReal(run);
+        // Nothing face down but a Hold in hand (a Spiral ring waits for its held seeds): release it, as a player would.
+        if (hidden.length === 0 && canReleaseHold(run)) {
+            const released = releaseHold(run);
+            if (released) {
+                holdsReleased += 1;
+                holdPairsPopped += released.pairs;
+                largestRelease = Math.max(largestRelease, released.held);
+                act('release', released.run);
+                continue;
+            }
+        }
         if (hidden.length === 0) break;
         if (memory) rememberedAtTurnStart = new Set(memory.remembered(run.board!, hidden).map((tile) => tile.pairKey));
         // Cash in, between turns: half the times the pot holds what the player waits for.
