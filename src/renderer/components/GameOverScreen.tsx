@@ -14,6 +14,7 @@ import { playComboStageSfx, sfxGainFromSettings } from '../audio/gameSfx';
 import { playGameOverOpenSfx, playUiBackSfx, playUiCopySfx, resumeUiSfxContext, uiSfxGainFromSettings } from '../audio/uiSfx';
 import { achievementsNote, gameOverScreenCopy, runEndReasonLine, wardenEndLine, descentEndLine, descentFirstsLine } from '../copy/gameOverScreen';
 import { personalBestResult } from '../../shared/personal-best';
+import { runDeathCause, runDeathCauseText } from '../../shared/run-death-cause';
 import { describeRematchComparison } from '../../shared/run-history-log';
 import { buildRunShareText } from '../../shared/run-share-text';
 import { describeRunShareKey, encodeRunShareKey } from '../../shared/run-share-key';
@@ -212,7 +213,10 @@ const GameOverScreen = ({ run }: GameOverScreenProps) => {
             : []),
         { id: 'main-menu', label: RUN_END_STAMP_COPY.mainMenu, ariaLabel: gameOverScreenCopy.mainMenuAriaLabel, onClick: leaveToMenu }
     ];
-    const endReasonLine = runEndReasonLine(summary);
+    // R12 (`run-death-cause.ts`): a death says what ended it, with the run's numbers, and what in reach would have helped.
+    const deathCause = run.runEndReason === summary.runEndReason ? runDeathCause(run) : null;
+    const deathLine = deathCause ? runDeathCauseText(deathCause) : null;
+    const endReasonLine = deathLine?.cause ?? runEndReasonLine(summary);
     const wardenLine = wardenEndLine(summary, run);
     // The Descent's place (DGE-007): the act, the distance to the next boss, and the firsts against the record at the start.
     const descent = isPassAndPlayRun(run.passAndPlay)
@@ -264,6 +268,7 @@ const GameOverScreen = ({ run }: GameOverScreenProps) => {
             {page === 'cinematic' ? (
                 <RunEndCinematic
                     comparison={rematchComparison}
+                    deathLine={deathLine}
                     actions={[
                         ...stampActions,
                         { id: 'record', label: RUN_END_STAMP_COPY.record, ariaLabel: gameOverScreenCopy.recordAriaLabel, testId: 'run-end-cinematic-record', onClick: () => setPage('record') }
@@ -340,6 +345,11 @@ const GameOverScreen = ({ run }: GameOverScreenProps) => {
                         {endReasonLine ? (
                             <p className={styles.copy} data-testid="game-over-end-reason">
                                 {endReasonLine}
+                            </p>
+                        ) : null}
+                        {deathLine?.help ? (
+                            <p className={styles.copy} data-testid="game-over-death-help">
+                                {deathLine.help}
                             </p>
                         ) : null}
                         {descent ? (

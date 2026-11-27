@@ -107,6 +107,8 @@ describe('how the run ended', () => {
         const run = gameOverRunFixture(0, runEndReason ?? null);
         return {
             ...run,
+            // The run died where its summary says (R12's cause line reads the run's own floor).
+            board: run.board ? { ...run.board, level: 7 } : run.board,
             lastRunSummary: run.lastRunSummary ? { ...run.lastRunSummary, highestLevel: 7, runEndReason } : null
         };
     };
@@ -127,6 +129,28 @@ describe('how the run ended', () => {
         expect(screen.getByTestId('game-over-end-reason')).toHaveTextContent(/contract.*floor 7\./);
         rerender(<GameOverScreen run={withReason('pass_and_play_final_floor')} />);
         expect(screen.getByTestId('game-over-end-reason')).toHaveTextContent(/last floor, floor 7\./);
+    });
+
+    it('R12: names what ended a dead run with its numbers, and the tools left in hand, on the cut-scene and the record', () => {
+        let run = finishMemorizePhase(createNewRun(100, { runSeed: 0xabc }));
+        run = { ...run, peekCharges: 2, bombCharges: 0, runEndReason: 'miss_budget', status: 'gameOver', stats: { ...run.stats, tries: 3 } };
+        const dead = createRunSummary(run, []);
+        render(<GameOverScreen run={dead} />);
+        const cinematic = screen.getByTestId('run-end-cinematic-death');
+        expect(cinematic).toHaveTextContent(/You ran out of misses on floor \d+: its \d+ pairs charged 3 misses/);
+        expect(cinematic).toHaveTextContent('You ended with 2 peeks unused');
+        fireEvent.click(screen.getByTestId('run-end-cinematic-record'));
+        expect(screen.getByTestId('game-over-end-reason')).toHaveTextContent(/charged 3 misses/);
+        expect(screen.getByTestId('game-over-death-help')).toHaveTextContent('You ended with 2 peeks unused');
+    });
+
+    it('says nothing of a cause or a help for a run that did not die', () => {
+        let run = finishMemorizePhase(createNewRun(100, { runSeed: 0xabc }));
+        run = { ...run, peekCharges: 2, runEndReason: 'quit', status: 'gameOver' };
+        render(<GameOverScreen run={createRunSummary(run, [])} />);
+        expect(screen.queryByTestId('run-end-cinematic-death')).toBeNull();
+        fireEvent.click(screen.getByTestId('run-end-cinematic-record'));
+        expect(screen.queryByTestId('game-over-death-help')).toBeNull();
     });
 
     it('says nothing about it for a summary from before the reason was recorded', () => {

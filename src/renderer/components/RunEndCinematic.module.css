@@ -244,6 +244,20 @@
     overflow-wrap: anywhere;
 }
 
+/* R12: what ended the run, then what in reach would have helped, set like the comparison line. */
+.deathLine {
+    max-width: 40rem;
+    margin: 0.35rem 0 0.15rem;
+    color: var(--margin-paper, #f8f4f4);
+    font: 400 0.95rem/1.45 'Source Sans 3', sans-serif;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.deathHelp {
+    color: var(--margin-gold, #e1ad66);
+}
+
 .choices {
     display: flex;
     flex-direction: column;
