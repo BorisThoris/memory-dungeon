@@ -22,9 +22,16 @@ Asked "is the store actually impactful?", the soak was run on the same 60 seeds 
 
 Within noise, a run without the store gets exactly as far. The relics mostly multiply score; a run ends when
 the miss bank empties, and score does not touch the miss bank. In Balatro score *is* the gate (beat the blind or
-lose), so a score multiplier is a survival item there; here it is not. Bought lives did not show up in depth
-either (why is not yet measured: the bank may usually be near its cap at a stop, and a bought life lasts three
-floors). The soak players cannot show what information items are worth, since they ignore what a peek reveals.
+lose), so a score multiplier is a survival item there; here it is not. The soak players cannot show what
+information items are worth, since they miss at a fixed rate whatever a peek or a lit card showed them.
+
+**Why bought lives do not add depth (measured the same day, 40 seeds per player).** Players open nearly every
+floor with the miss bank at its cap: the careful player's bank at a floor's start averages 5.9 against a cap of
+5.9 on floors 9-16, the average player's 5.4-5.8 against 5.8-6.0. A run ends on one spike floor whose misses
+run past the cap: careful runs die on floors averaging 21 pairs after spending 5.9 misses there, average runs on
+17 pairs after 5.2, with caps of 6.0 and 5.5. So a life bought at a stop mostly lands on a full bank. A relic adds
+depth only by giving a life back **within** a floor, raising the cap, making a miss cost nothing, or showing
+cards so the player misses less. Rules 109 is built on that (`src/shared/relic-design-rules.ts`).
 
 The research agrees on what this means: enjoyment and continued play follow felt competence and the sense that
 your actions change the game (Ryan, Rigby & Przybylski 2006; Klimmt et al. 2007; Peng et al. 2012), and optional
