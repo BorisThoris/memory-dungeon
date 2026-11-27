@@ -3,7 +3,7 @@
   "generator": "scripts/ai-repo-model.mjs",
   "repository": {
     "name": "memory-dungeon",
-    "trackedFileCount": 3481,
+    "trackedFileCount": 3482,
     "codeFileCount": 1372,
     "exportedSymbolCount": 4537,
     "contentItemCount": 16,
@@ -915,8 +915,8 @@
     {
       "path": "docs/internal-wiki/DOCS_CATALOG.md",
       "category": "documentation",
-      "bytes": 22038,
-      "sha256": "0397f730c32e35be0c76b0ec3c2c52448b8d1e90850bd47e7a9501d043076880"
+      "bytes": 22367,
+      "sha256": "fc89e9ed0d592f64b5f18136fd0e67be8cbb9035060cad6b73796655f247cc71"
     },
     {
       "path": "docs/internal-wiki/E2E_AND_QA.md",
@@ -1339,6 +1339,12 @@
       "sha256": "1acd5a70de19550779350bc7911ad0a57a504c88c2664daa1df66e666db38115"
     },
     {
+      "path": "docs/product/PLAYER_RESEARCH_2026-11-27.md",
+      "category": "documentation",
+      "bytes": 18729,
+      "sha256": "9a6910298677669c8a7b1df65651686ff15d1d23abfdaf57a2596194ef76a0b5"
+    },
+    {
       "path": "docs/product/STEAM_AUDIT_VERIFICATION_2026-10-22.md",
       "category": "documentation",
       "bytes": 4018,
@@ -1401,8 +1407,8 @@
     {
       "path": "docs/product/STORE_TRAITS_REDESIGN_2026-11-27.md",
       "category": "documentation",
-      "bytes": 15906,
-      "sha256": "75c70ea17f30da8e60e20b501e3b93034f8d1d0c587988d87b37169b56001243"
+      "bytes": 20124,
+      "sha256": "240153af20ff3acd96c23f7a0cd452e3a2d5b0212568dcc7a24e46415e82b98e"
     },
     {
       "path": "docs/product/TASK_RECONCILIATION_2026-10-22.md",

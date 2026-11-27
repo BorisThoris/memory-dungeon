@@ -5,7 +5,36 @@ solid." This file says why the store and the traits are weak, measured in the co
 screen, and what to change. It keeps the owner's standing decisions (`CLAUDE.md`): the store is a
 **stop** on the floor-clear beat every third floor, continued with Descend, not a menu screen or a door;
 bombs, misses, peeks and shuffles stay; runs are punishing and an average run reaches the Warden. The
-market evidence behind the rules below is in `MARKET_REVIEW_2026-11-27.md`.
+market evidence is in `MARKET_REVIEW_2026-11-27.md`; the owner then asked for the plan to rest on research into
+what players actually like, which is in `PLAYER_RESEARCH_2026-11-27.md` (peer-reviewed studies and industry data,
+each marked for strength). Rules R1-R15 below refer to that file.
+
+## The finding that reframes the store: it does not change how far a run goes
+
+Asked "is the store actually impactful?", the soak was run on the same 60 seeds with the store switched off:
+
+| Store setting | Careful: mean floors (reach 24) | Average | Planned |
+|---|---|---|---|
+| Normal, about 20-40 purchases a run | 21.5 (30%) | 12.0 (3%) | 17.3 (13%) |
+| **No store at all** | **21.3 (27%)** | **12.0 (2%)** | **18.1 (8%)** |
+| Relics only | 19.1 (25%) | 12.7 (7%) | 18.6 (18%) |
+| Extra lives only | 20.8 (28%) | 11.6 (0%) | 17.6 (10%) |
+
+Within noise, a run without the store gets exactly as far. The relics mostly multiply score; a run ends when
+the miss bank empties, and score does not touch the miss bank. In Balatro score *is* the gate (beat the blind or
+lose), so a score multiplier is a survival item there; here it is not. Bought lives did not show up in depth
+either (why is not yet measured: the bank may usually be near its cap at a stop, and a bought life lasts three
+floors). The soak players cannot show what information items are worth, since they ignore what a peek reveals.
+
+The research agrees on what this means: enjoyment and continued play follow felt competence and the sense that
+your actions change the game (Ryan, Rigby & Przybylski 2006; Klimmt et al. 2007; Peng et al. 2012), and optional
+score-only rewards have the weakest case of any reward, with one large A/B study finding they *reduced* play
+(Andersen et al. 2011). So the first job is not cheaper prices or more relics; it is **items that change what
+decides the run** (R1, R2). Pricing (below) matters only once the items matter.
+
+The alternative, the owner's call: make score a gate (a floor or boss demands a score, or score converts into
+lives), so the existing multiplier relics become survival items. That changes the game's win condition, which
+the owner has not asked for; this plan takes the first route and lists this as an option.
 
 ## What the store is today (rules 108)
 
@@ -78,12 +107,31 @@ does not record gold held at each stop or the stop at which the fourth relic was
 8. **Code debt.** The store and relic modules branch on rules 54, 58, 61, 76, 77, 100, 101, 102 and 103 so older
    replays still stock their old shelves. Every new store rule pays that tax in tests.
 
-## The redesign (recommended: "one build, one currency, real choices")
+## The redesign (recommended: "items that decide the run")
 
 Each change below works on the stop and the relics; none adds a new system. Each ships behind a new rules
 version with a hall room, a soak counter and an invariant, the way the repo already ships rules.
 
-### 1. Make gold scarce again (fixes 1, 4)
+### 0. Every relic acts on what ends runs, and the player sees it (R1-R6)
+
+The checklist each relic must pass before it is built:
+
+- It changes **lives, mistakes, or what the player knows** (R1); pure score relics are at most a fifth of the pool,
+  kept as rare greed pieces (R2).
+- Its effect is **fixed**, not a chance roll ("the first miss each floor costs nothing", not "20% chance to save a
+  life"); randomness lives in what the shelf offers (R3).
+- Its text is **one clause** on the first shelves; build-around relics come at higher rarity (R4).
+- The **board shows it firing**, sized to what it did, so the player never has to count for it (R5, R6). With four
+  slots, a player never tracks more than four.
+- It **pays back within a floor or two** (R9).
+- Death says which tool or relic would have saved the run (R12), so the store is remembered at the moment it
+  mattered.
+
+Acceptance for the whole step (R1): re-run the store ablation; **store-on beats store-off by at least 3 floors in
+median depth for the average player**, and the soak gets a player that uses what peeks reveal, so information
+relics can show their value.
+
+### 1. Make gold scarce again (fixes 1, 4; after step 0, since a price only matters once the item does)
 
 - Cap the build multiplier's effect on gold (for example `1 + log2(multiplier)`), or make it multiply **score
   only** by retiring `buildPaidGold` (rules 101). The median run is already unconstrained before the multiplier
@@ -134,8 +182,11 @@ Sketches to prove in the test hall before any is built (names are placeholders):
   match shows one random hidden card for a beat); *Tallow Candle* and *Long Look* stay.
 - Position: *Cartographer's Pin* (a match at the board's edge lights the opposite edge's card); *Heavy Hand*
   (Heavy pairs pay gold, and their extra miss cost is waived at Fever).
-- Risk: *Gambler's Purse* (a combo banked past Sharp pays +50% gold, a broken one loses a life), the cash-in
-  prototype (`tasks/back-to-the-base/01-cash-in.md`, `?combo2=1`) as relic text, not a default rule.
+- Risk: *Gambler's Purse* (a combo banked past Sharp grants a life, a combo broken past Sharp costs one), the
+  cash-in prototype (`tasks/back-to-the-base/01-cash-in.md`, `?combo2=1`) as relic text, not a default rule.
+  Players take a gamble at about even odds only half the time and need 3:1 to 4:1 before most accept
+  (Tomé et al. 2020, R10), so the win side must be priced well above the loss side, and the offer belongs on a
+  streak, when players take more risk (R10).
 - Recovery: *Deep Pockets* stays; *Second Wind* (the first miss each floor at Fever costs nothing, once a floor).
 - Elements: the four Hearts become four **different** relics, each tied to its element's reaction on the board
   (Ember lights, Tide moves, Moss binds, Bone reveals), instead of four copies of +3%.
@@ -180,6 +231,7 @@ worth remembering, because the player's build pays for it.
 
 | Step | Task | Done when |
 |---|---|---|
+| ST-0 | Teach the soak to use what a peek and a lit card reveal (a memory model), and make the no-store ablation a standing report (`yarn soak --ablate-store`). Then rewrite the first relics to the step-0 checklist, starting with the four camp relics that already touch play. | The ablation prints store-on vs store-off depth per player; the target gap (3 floors, average player) is met before ST-4 adds content. |
 | ST-1 | Add a soak player that tries evolutions; record gold held at each stop, the shelf's prices, and the stop at which the fourth relic was bought. | The report prints gold-at-stop / median price per act, per stop index. |
 | ST-2 | Gold scarce: score-only multiplier, combo-led income, stop interest, act pricing (rules bump). | Gold-at-stop/price within 1.0-2.0 every act; `gate:warden-reach` unchanged within its tolerance; combo share 40-60%. |
 | ST-3 | Reroll, Sell, Hold one, rarity shelf with one synergy pick (rules bump). | Hall rooms `stop-reroll`, `stop-sell`, `stop-hold`; soak counts each; invariant "gold never negative after reroll". |
@@ -187,7 +239,8 @@ worth remembering, because the player's build pays for it.
 | ST-5 | Inscription and Sweep charges at the stop (spent in play); trait marks sized for the Deck. | Fit contract at 1280x800 passes with marks legible; the soak shows trait-keyed relics picked. |
 | ST-6 | Upgrade paths folded (ranks into rarity, evolutions measured then kept or retired). | One page in the Codex explains every way a relic grows. |
 | ST-7 | The stop's new look: relic art, rarity frames, synergy highlight, what-if line, Escape confirm. | The playtest screenshots of the stop, checked by eye at 1600x900 and 1280x800. |
-| ST-8 | Cold playtest (the October plan's six-then-twelve players): "which relic did you build around, and why?" | At least 8 of 12 name a relic and the decision it changed. |
+| ST-8 | Cold playtest (the October plan's six-then-twelve players): "which relic did you build around, and why?", plus the PENS questionnaire (R13) and whether they start another run unprompted. | At least 8 of 12 name a relic and the decision it changed; voluntary replay is the headline number. |
 
-ST-2 and ST-3 together are the minimum that makes the store a decision. ST-4 is the content that makes it worth
+ST-0 is first because nothing else matters until the store changes the run. ST-2 and ST-3 together are the minimum
+that makes the store a decision. ST-4 is the content that makes it worth
 coming back to. Everything ships behind a rules version, so the old shelves stay replayable.
