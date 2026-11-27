@@ -1,0 +1,144 @@
+# Steam release plan (2026-11-27)
+
+**Why now.** On 2026-11-17 the owner put Steam out of the production scope (`docs/PRODUCTION_AUDIT_2026-11-18.md`,
+P1-9). On 2026-11-27 the owner said "we are now Steam partners", so Steam is back in scope, and this plan
+replaces the Steam half of `STEAM_GAME_PLAN_2026-10-22.md`. It is a **delta**: it lists only what is still
+open on `main` at `ae77906e`, checked in the code, plus what the market review
+(`MARKET_REVIEW_2026-11-27.md`) and the store and traits redesign (`STORE_TRAITS_REDESIGN_2026-11-27.md`)
+add. Anything already done is named once, so nobody does it again.
+
+Sources: a read-only code audit of `main`; live Steamworks documentation read on 2026-11-27 (links inline);
+the earlier Steam docs (`STEAM_READINESS.md`, `STEAM_CLOUD_SETUP.md`, `STEAM_DEMO_CYCLE.md`,
+`qa/steam-package-smoke-checklist.md`). The claims that matter most were re-read in the code; those
+are marked **checked**.
+
+## Already in place (do not rebuild)
+
+- steamworks.js 0.4.0 bridge in the main process with a mock fallback (`src/main/steam.ts`, `src/main/ipc.ts`,
+  `window.desktop` in `src/preload/index.ts`).
+- 31 achievements, unlocked by rules and re-synced at boot (`src/shared/achievements.ts`,
+  `src/shared/steam-achievement-api-names.ts`, `store/achievementPersistence.ts`). `yarn steam:partner-config`
+  prints the Partner rows. Icon art exists in `project-media/steam/achievements/`.
+- Rich presence (`src/shared/rich-presence.ts`, `hooks/useRichPresence.ts`).
+- A single-file save with schema version, zod checks, quarantine of unreadable saves, export and import
+  (`src/main/saveRepository.ts`, `save-recovery.ts`, `saveTransfer.ts`).
+- Controller focus navigation on every screen, a 1280x800 fit contract with a 12 px text floor
+  (`e2e/deck-controller-reach.spec.ts`, `e2e/ui-fit-contract.spec.ts`), keyboard rebinding, strong
+  accessibility settings.
+- A demo content lock (`src/shared/content-lock.ts`) and a wishlist link (`VITE_STEAM_STORE_URL`).
+- `scripts/write-steam-appid.mjs` refuses App 480 in packaged builds; no auto-updater (correct for Steam).
+- About 620 unit test files and 70 Playwright specs, the soak, the test hall, the gates.
+
+## Owner inputs (nothing below blocks on them, but these decide dates)
+
+| # | Decision | Default this plan assumes |
+|---|---|---|
+| O1 | Pay the $100 app fee for Memory Dungeon (the account's only credit went to VoiceDrift). Starts the 21-day wait before release. ([appfee](https://partner.steamgames.com/doc/gettingstarted/appfee)) | Paid this week |
+| O2 | Target: February 2027 Next Fest (register by **Sun 10 Jan 2027, 23:59 PST**; Fest 22 Feb - 1 Mar) or June 2027 (14-21 June) ([feb_2027](https://partner.steamgames.com/doc/marketing/upcoming_events/nextfest/feb_2027)) | February, go/no-go on 10 Jan |
+| O3 | Price | $9.99 (the October plan's number), 10-15% launch discount |
+| O4 | Demo as its own free app | Yes, for Next Fest |
+| O5 | The custom global record on desktop: keep, replace with Steam leaderboards, or hide on Steam | Replace with Steam leaderboards on Steam; keep on web |
+| O6 | Languages at launch: 7 machine-drafted locales, no native review (`docs/LOCALIZATION_PLAN.md`) | Ship English plus the locales that get a native pass; list only those on the store |
+| O7 | The store and traits redesign shape (see its own doc) | Recommended option there |
+| O8 | Who owns a Steam Deck for the hardware check | Unknown; the Kinhank and RT7 cannot stand in for a Deck |
+
+## Workstream A: release blockers in code (P0)
+
+| ID | What | Evidence | Done when |
+|---|---|---|---|
+| SR-A1 | **The demo build unlocks Steam achievements.** The main process reads `process.env.MEMORY_DUNGEON_BUILD_FLAVOUR` at run time (`src/main/index.ts:196`); `tsup.config.ts` has no `define`, so a demo started from Steam has the variable unset and runs as `full`. **Checked.** | `src/main/index.ts:196`, `tsup.config.ts`, `package.json` `package:win:demo` | The flavour is baked in at build time (tsup `define` or a generated constant); a unit test fails if a demo bundle reports `full`. |
+| SR-A2 | **The Steam overlay likely does not render.** `electronEnableSteamOverlay()` appends `in-process-gpu` and `disable-direct-composition`, but it runs inside `createSteamAdapter`, after `app.whenReady()`. GPU switches added after ready have no effect. **Checked** (the call site). | `src/main/steam.ts:47`, `src/main/index.ts:195` | The switches are appended at the top of the main module before `whenReady`; Shift+Tab opens the overlay in a packaged build started from Steam. |
+| SR-A3 | `restartAppIfNecessary` is never called, so the exe runs outside Steam. ([drm](https://partner.steamgames.com/doc/features/drm)) | `src/main/steam.ts` | Called before init in Steam builds only; `steam_appid.txt` stays out of the depot. |
+| SR-A4 | **No pause on alt-tab or the overlay** (P1-9, deferred on 2026-11-17). `putTheRunDown` fires only on `visibilitychange`/`pagehide`. Timers keep running behind the overlay. | `store/useAppStore.ts:1039-1058` | Window blur and the overlay-activated callback put the run down; an e2e or main-process test covers blur. |
+| SR-A5 | **No SteamPipe pipeline.** Only an NSIS installer target; no `app_build.vdf`, depots or steamcmd scripts. | `package.json` `build` block | `yarn steam` builds the `dir` target, checks it and stages content plus `app_build.vdf` under `D:\agent-work\memory-dungeon\steam`; `yarn steam:upload` runs steamcmd from env. Copy the VoiceDrift pattern (`E:\Repos\voxshift`, `npm run steam`), which is live on Steam. |
+| SR-A6 | The demo ledger advertises removed modes ("Daily Challenge, Puzzle sets and Meditation"). | `src/shared/contracts.ts:216-225` (`FULL_GAME_LEDGER`), `docs/REMOVED_MODES.md` | The ledger lists only what the full game has; a test ties it to `run-mode-catalog.ts`. |
+| SR-A7 | Cloud would sync machine-specific state: `windowState`, display mode, graphics tier and UI scale live in the synced save. A Deck and a desktop would fight over them. | `src/main/saveRepository.ts`, `save-data.ts:35` | Per-machine settings move to a second, unsynced file; Auto-Cloud covers only the profile save. |
+| SR-A8 | `public/wip-assets` (5.5 MB) and `public/trailers/reel.mp4` (7.2 MB) ship inside every build. | `public/` | Excluded from the desktop bundle, or moved out of `public/`. |
+
+## Workstream B: Steamworks configuration (owner on the Partner site, an agent prepares every row)
+
+| ID | What | Notes |
+|---|---|---|
+| SR-B1 | Enter 31 achievement rows and icons. | The icons in `project-media/steam/achievements/` are **64x64**; Steam's achievement icon spec is commonly 256x256 JPG, but the subagent did **not** verify that (check [achievements](https://partner.steamgames.com/doc/features/achievements)). Re-render at the documented size. The docs disagree on the count (17 in `STEAM_READINESS.md`, 20 in `RELEASE_CHECKLIST.md`, 31 in code): fix the docs. One API name does not match its rule: `ACH_SCORE_THOUSAND` ("Gold Mind") asks for 10,000 points. Rename it before the rows are entered and players start unlocking it (the code maps it in `steam-achievement-api-names.ts`). |
+| SR-B2 | Rich presence localization file with `#Status_Menu`, `#Status_Run`, `#Status_Endless`. | Without it Steam shows nothing. |
+| SR-B3 | Auto-Cloud: root `WinAppDataRoaming`, subfolder `Memory Dungeon`, file `memory-dungeon-save.json`, quotas. Round-trip a save on two machines (one under Proton). | Lands after SR-A7. ([cloud](https://partner.steamgames.com/doc/features/cloud)) |
+| SR-B4 | Stats: none are sent today. Add the few that a Steam profile and later trading cards read (runs, floors, Warden falls). | Optional for review; cheap. |
+| SR-B5 | **Steam leaderboards** for the seeded/shared run and best score, replacing the custom worker on Steam (O5). steamworks.js 0.4.0 (last npm release 2024-08-06) has no leaderboards; the fork `@pipelab/steamworks.js` 0.12.2 (2026-06-02) adds `findOrCreateLeaderboard`/`uploadScore`/`downloadScores`, or use the koffi flat API as Ringer 3D did (mind its manual-dispatch trap, memory `ringer3d-steam-build`). | Scores are still client-reported on Steam too; that is normal for the genre. |
+| SR-B6 | Content survey including the **AI disclosure**: pre-generated art (Z-Image/SDXL pipeline), ACE-Step music and machine-drafted translations must be disclosed. ([contentsurvey](https://partner.steamgames.com/doc/gettingstarted/contentsurvey)) | Owner signs off the wording. |
+| SR-B7 | Store and library art: header 920x430, small 462x174, main 1232x706, vertical 748x896, library capsule 600x900, hero 3840x1240 (safe 860x380), logo PNG; at least 5 gameplay screenshots at 1920x1080. ([standard](https://partner.steamgames.com/doc/store/assets/standard), [library](https://partner.steamgames.com/doc/store/assets/libraryassets)) | No text but the title on capsules. Screenshots from the playtest/test-pace captures, not the menu (the current `project-media` shots are menu-only and carry the Reduce Motion banner). |
+
+## Workstream C: Steam Deck and input (P1)
+
+| ID | What | Evidence |
+|---|---|---|
+| SR-C1 | Start fullscreen at the display's size on the Deck (`utils.isSteamRunningOnSteamDeck()`); today the default window is 1600x960, windowed. | `src/main/window-bounds.ts`, `save-data.ts:35` |
+| SR-C2 | Controller glyphs: none today (W3C standard mapping only). Show Deck/Xbox glyphs in prompts; there are no keyboard glyphs under a pad. ([compat](https://partner.steamgames.com/doc/steamdeck/compat)) | The workaround (Deck detection instead of a glyph API) is unverified against review. |
+| SR-C3 | The on-screen keyboard (`showFloatingGamepadTextInput`) for the record name input. | `GlobalRecord.tsx:75` |
+| SR-C4 | Proton run of the packaged Windows build, then a real Deck (O8). Ship Windows only; skip a native Linux Electron build. | |
+| SR-C5 | Readability at 7 inches: the dock shows **12 tools** by floor 7 (shuffle, swap, row, pin, peek, meteor, bomb, ignite, carve, hold, undo, fit), and the trait marks are small rails. `STEAM_READINESS.md` already lists trait legibility as needing real hardware. | Capture 2026-11-27, floor 7 at test pace |
+
+## Workstream D: quality and release engineering (P1)
+
+| ID | What |
+|---|---|
+| SR-D1 | **No CI.** `.github/workflows/` holds only the project-meta jobs. Add a workflow on the self-hosted WSL runners (labels `self-hosted, Linux, X64, wsl`, already serving BBeats) for `typecheck`, `vitest run`, `gate:systems` and `ai:model:check` on pushes to `main`. Keep it light while BBeats jobs run. |
+| SR-D2 | A packaged smoke test in the isolated window station (the `scripts/qa-steam-shell.mjs` pattern from Ringer 3D): the `dir` build starts, a run reaches floor 2, the save is written, the crash log is empty. Record each pass in `docs/qa/steam-package-smoke-checklist.md`. |
+| SR-D3 | Reconcile the stale docs in one pass: `STEAM_READINESS.md` (17 achievements, "no second language", Electron 41), `RELEASE_CHECKLIST.md` (20 achievements, "languages undecided"), `LEADERBOARDS_DEFERRAL.md` (deferred, though a global record ships), `STEAM_DEMO_CYCLE.md` §3.1 ("main does not compile"; check it). |
+| SR-D4 | `Settings.debugFlags` (board reveal) can be set by an imported save: strip it on import in release builds. `?combo2=1` and `?pace=fast` reach only the web build (`app://` never sees them): fine, but say so in a comment. |
+| SR-D5 | A release rollback recipe: Steam branch `beta` for each candidate, `default` only after the smoke test; keep the previous build id to set live again. |
+
+## Workstream E: legal and content (P1)
+
+| ID | What |
+|---|---|
+| SR-E1 | A `THIRD_PARTY_NOTICES` file in the build: fonts (OFL), Kenney (CC0), ACE-Step (MIT, `third_party/ACE-Step-1.5/LICENSE`), Electron/Chromium notices; fill `scripts/audio-pipeline/samples/ATTRIBUTION.template.txt` or delete it. Settings > About already credits some of these (`copy/aboutCopy.ts`). |
+| SR-E2 | `privacy.html` covers the Steam build: what the global record or Steam leaderboards send, local crash logs, Steam Cloud. |
+| SR-E3 | Native review of each locale listed on the store (O6); the store page lists only reviewed languages, since review checks every listed language. |
+| SR-E4 | No cognitive-benefit claims anywhere (the Lumosity FTC case, noted in `MARKET_SIMILAR_GAMES_RESEARCH.md`). The tagline "Test your mind" is fine; "train your memory" is not. |
+
+## Workstream F: store page, demo and marketing (owner plus agents)
+
+- **Coming Soon page as early as possible.** Valve says wishlists gathered early convert like late ones; the
+  page must be public at least two weeks before release, and its review takes 3-5 business days
+  ([releasing](https://partner.steamgames.com/doc/store/releasing), [coming_soon](https://partner.steamgames.com/doc/store/coming_soon)).
+- **Trailer**: gameplay first (Steam cuts microtrailers from the first trailer), H.264/AAC, 1080p, 30 or
+  60 fps ([trailer](https://partner.steamgames.com/doc/store/trailer)). Show the cascade, a Fever combo, a
+  store build snowballing, the Colossus and the Warden. The repo's trailer pipeline (`yarn trailers`) and the
+  test-pace playtest already reach every act.
+- **Demo**: its own free app, reviewed separately; the one-time wishlist email goes out within two weeks of its
+  first release ([demos](https://partner.steamgames.com/doc/store/application/demos)). The content lock exists;
+  SR-A1 and SR-A6 must land first.
+- **Benchmarks** (sourced): the median February 2026 Next Fest demo gained about 200 wishlists and the top 5%
+  about 7,000 ([GameDiscoverCo](https://newsletter.gamediscover.co/p/who-won-february-2026s-steam-next)); the
+  median demo-player-to-wishlist rate was 19.3% ([Zukowski survey, June 2026](https://howtomarketagame.com/?p=6442)).
+  The "7,000 wishlists to reach Popular Upcoming" rule of thumb is unverified.
+- **Store copy**: lead with what no competitor has: a memory game whose matches set off cascades and whose
+  build snowballs (see `MARKET_REVIEW_2026-11-27.md`, positioning).
+
+## Workstream G: the game itself, before launch (P0 for reviews)
+
+From the market review and the store and traits redesign:
+
+1. **Store and traits** (`STORE_TRAITS_REDESIGN_2026-11-27.md`): the owner's named weak point, and the
+   one most often named by players of comparable games.
+2. **Readability of the systems already in the game**: by floor 7 the board shows a goal chain, the Dread tier,
+   a boss banner, a new-mechanic banner, the combo ladder, weather, counters on cards and 12 tools. The soak
+   counts about 40 named systems. The `back-to-the-base` dogmas (one number, one meaning; systems read as one
+   game) apply again before launch: decide which systems a first run meets, and in what order.
+3. **The first session** (the October plan's open item, still open): a cold player causes a cascade in the
+   first 90 seconds and wants run two.
+
+## Timeline (February target; the June fallback moves every date by about 17 weeks)
+
+| Week | Dates | Work |
+|---|---|---|
+| 0 | 27 Nov - 4 Dec | O1 fee paid. SR-A1, A2, A3, A6 (small code fixes). Start capsule art and screenshots. Content survey draft. Store/traits decision (O7). |
+| 1 | 7 - 11 Dec | Submit the store page for review **by Thu 10 Dec** (holiday staffing at Valve is unverified, so do not slip). SR-A5 SteamPipe, SR-D1 CI. |
+| 2-3 | 14 - 24 Dec | Coming Soon live. Trailer v1. Demo app created. SR-A4, A7, B1-B3 on the Partner site. Store/traits redesign build starts. |
+| 4-6 | 28 Dec - 15 Jan | Register for Next Fest **by 10 Jan** (go/no-go). Deck work (C1-C5), leaderboards (B5), smoke test (D2). Store/traits redesign behind a rules flag, soak and gates green. |
+| 7 | 18 Jan | Submit the demo build and page for the Press Preview. |
+| 8-11 | 19 Jan - 19 Feb | Demo released before 11 Feb; press and streamer emails from about 28 Jan. Native locale review. |
+| 12-13 | 22 Feb - 1 Mar | Next Fest: stream, patch the demo daily, read every review and Discord post. |
+| 14-19 | Mar - mid Apr | Fix what the Fest found; submit the full build by about 22 Mar; launch discount set; release about **Thu 15 Apr 2027** (clear of the Spring Sale, 18-25 Mar). |
+
+Avoid launching into the Winter Sale (17 Dec - 4 Jan) and the Spring Sale.

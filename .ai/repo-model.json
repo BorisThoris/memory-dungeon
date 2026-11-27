@@ -3,7 +3,7 @@
   "generator": "scripts/ai-repo-model.mjs",
   "repository": {
     "name": "memory-dungeon",
-    "trackedFileCount": 3478,
+    "trackedFileCount": 3481,
     "codeFileCount": 1372,
     "exportedSymbolCount": 4537,
     "contentItemCount": 16,
@@ -915,8 +915,8 @@
     {
       "path": "docs/internal-wiki/DOCS_CATALOG.md",
       "category": "documentation",
-      "bytes": 21181,
-      "sha256": "6b71a426ac97dd2b5a57deabf21c4aec7062c15b797907ed0b5ab29b42a5ec19"
+      "bytes": 22038,
+      "sha256": "0397f730c32e35be0c76b0ec3c2c52448b8d1e90850bd47e7a9501d043076880"
     },
     {
       "path": "docs/internal-wiki/E2E_AND_QA.md",
@@ -1333,6 +1333,12 @@
       "sha256": "5c47a7382fa4e928d347a376367f54c094f2aea4f216fa3e33eef78b806f79d5"
     },
     {
+      "path": "docs/product/MARKET_REVIEW_2026-11-27.md",
+      "category": "documentation",
+      "bytes": 12490,
+      "sha256": "1acd5a70de19550779350bc7911ad0a57a504c88c2664daa1df66e666db38115"
+    },
+    {
       "path": "docs/product/STEAM_AUDIT_VERIFICATION_2026-10-22.md",
       "category": "documentation",
       "bytes": 4018,
@@ -1349,6 +1355,12 @@
       "category": "documentation",
       "bytes": 19209,
       "sha256": "27db6c389f647704f99fd10c83ad83a7c3a849c726d114fe37b2abe17693781c"
+    },
+    {
+      "path": "docs/product/STEAM_RELEASE_PLAN_2026-11-27.md",
+      "category": "documentation",
+      "bytes": 16236,
+      "sha256": "57611159b40863b1b4b9f0e36f90ec548445af566fd2552d6bff32ee4bdae548"
     },
     {
       "path": "docs/product/steam-audit-2026-10-22/all-checkboxes.csv",
@@ -1385,6 +1397,12 @@
       "category": "documentation",
       "bytes": 128791,
       "sha256": "8f3e1b18fa087dcc75d37b18d947b1043ba0d692b13c1b115f883b9c7af4806c"
+    },
+    {
+      "path": "docs/product/STORE_TRAITS_REDESIGN_2026-11-27.md",
+      "category": "documentation",
+      "bytes": 15735,
+      "sha256": "3d37d8d8feaee27a1ec7c93790209a9e3eed72a1ab862aec23ab4b3bf85329ae"
     },
     {
       "path": "docs/product/TASK_RECONCILIATION_2026-10-22.md",
@@ -14193,8 +14211,8 @@
     {
       "path": "src/renderer/hooks/useHardwareBack.test.ts",
       "category": "test",
-      "bytes": 802,
-      "sha256": "c80aa3b5c580cf0e44678f49d65f07cc3f069fd9d4704966b365a4161a15e23a"
+      "bytes": 801,
+      "sha256": "4d3db9527b7b705730aeeb62d0178c53c6e7430a81755bac0d25fc44b4453381"
     },
     {
       "path": "src/renderer/hooks/useHardwareBack.ts",

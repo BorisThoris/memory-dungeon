@@ -320,3 +320,11 @@
 | [product/STEAM_GAME_PLAN_2026-10-22.md](../product/STEAM_GAME_PLAN_2026-10-22.md) | Outcome-gated plan for hook, builds, replay and Steam launch |
 | [product/TASK_RECONCILIATION_2026-10-22.md](../product/TASK_RECONCILIATION_2026-10-22.md) | Every numbered task/epic file with recorded status and current treatment |
 | [product/STEAM_AUDIT_VERIFICATION_2026-10-22.md](../product/STEAM_AUDIT_VERIFICATION_2026-10-22.md) | Checks actually run, limits and retained evidence |
+
+## November 2026 Steam release plan
+
+| File | Summary |
+| --- | --- |
+| [product/STEAM_RELEASE_PLAN_2026-11-27.md](../product/STEAM_RELEASE_PLAN_2026-11-27.md) | Steam back in scope (the owner became a partner): what is open on main, the code blockers found (demo achievements, overlay, pause, SteamPipe), Partner-site setup, Deck, CI, legal, and a Next Fest timeline (2026-11-27) |
+| [product/STORE_TRAITS_REDESIGN_2026-11-27.md](../product/STORE_TRAITS_REDESIGN_2026-11-27.md) | Why the store and traits are weak (soak: prices that never bind, four relic choices a run, multiplier relics, traits with no build hook) and a stepwise redesign (2026-11-27) |
+| [product/MARKET_REVIEW_2026-11-27.md](../product/MARKET_REVIEW_2026-11-27.md) | Competitors on Steam, player gripes with comparable games ranked, shop and relic lessons, positioning (2026-11-27) |
