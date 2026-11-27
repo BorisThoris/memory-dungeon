@@ -1,0 +1,101 @@
+/* A relic firing (R5-R6): a short chip under the HUD, sized by its beat. Ink, paper and gold; line, not fill. */
+.rail {
+    position: absolute;
+    top: 0;
+    right: 0.75rem;
+    z-index: 6;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.3rem;
+    max-width: min(20rem, 60vi);
+    pointer-events: none;
+}
+
+.chip {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.45rem;
+    padding: 0.28rem 0.6rem;
+    border: 1px solid color-mix(in srgb, var(--margin-gold, #d8b25a) 55%, transparent);
+    border-radius: 0.3rem;
+    background: color-mix(in srgb, var(--margin-ink, #140d0b) 78%, transparent);
+    color: var(--margin-paper, #f3e6c8);
+    font-family: var(--margin-body-font);
+    font-size: 0.78rem;
+    font-variant-numeric: lining-nums tabular-nums;
+    line-height: 1.2;
+    white-space: nowrap;
+    animation: relicChipIn var(--relic-chip-ms, 2000ms) ease-out forwards;
+}
+
+.title {
+    color: var(--margin-gold, #d8b25a);
+    letter-spacing: 0.02em;
+}
+
+.label {
+    opacity: 0.9;
+}
+
+.badge {
+    font-weight: 600;
+    color: var(--margin-paper, #f3e6c8);
+}
+
+/* In proportion: a life back or a forgiven miss is the big beat, a little gold the small one. */
+.chip[data-beat='big'] {
+    font-size: 0.92rem;
+    padding: 0.36rem 0.75rem;
+    border-color: var(--margin-gold, #d8b25a);
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--margin-gold, #d8b25a) 35%, transparent), 0 0 18px color-mix(in srgb, var(--margin-gold, #d8b25a) 30%, transparent);
+}
+
+.chip[data-beat='small'] {
+    font-size: 0.7rem;
+    padding: 0.2rem 0.5rem;
+    border-color: color-mix(in srgb, var(--margin-gold, #d8b25a) 30%, transparent);
+}
+
+.chip[data-effect='reveal'],
+.chip[data-effect='light'],
+.chip[data-effect='time'] {
+    border-color: color-mix(in srgb, #e8f6ff 55%, transparent);
+}
+
+@keyframes relicChipIn {
+    0% {
+        opacity: 0;
+        transform: translateX(0.6rem);
+    }
+    10% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+    80% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+    }
+}
+
+/* Reduced motion keeps the meaning and drops the motion: the chip fades in place. */
+.rail[data-reduce-motion='true'] .chip {
+    animation-name: relicChipFade;
+}
+
+@keyframes relicChipFade {
+    0% {
+        opacity: 0;
+    }
+    8% {
+        opacity: 1;
+    }
+    85% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+    }
+}
