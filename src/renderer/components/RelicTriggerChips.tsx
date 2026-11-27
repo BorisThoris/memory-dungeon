@@ -19,6 +19,9 @@ import styles from './RelicTriggerChips.module.css';
  * The chip is visual and hidden from screen readers for now: saying a relic firing through the HUD's one
  * polite region (a second region doubled every announcement) is still to do.
  */
+/** Matches the rail's narrow rule in `RelicTriggerChips.module.css`. */
+const RELIC_CHIPS_NARROW_QUERY = '(max-width: 599px)';
+
 export const RelicTriggerChips = ({
     run,
     reduceMotion
@@ -87,7 +90,11 @@ export const RelicTriggerChips = ({
         const hud = el.closest('[data-testid="run-shell"]')?.querySelector<HTMLElement>('[data-testid="game-hud"]');
         const parent = (el.offsetParent as HTMLElement | null)?.getBoundingClientRect();
         if (!hud) return;
-        el.style.top = `${Math.max(0, Math.round(hud.getBoundingClientRect().bottom - (parent?.top ?? 0) + 6))}px`;
+        // Under the HUD's left end, where the board leaves a margin; on a phone, one chip centred under it.
+        const box = hud.getBoundingClientRect();
+        const narrow = typeof window.matchMedia === 'function' && window.matchMedia(RELIC_CHIPS_NARROW_QUERY).matches;
+        el.style.top = `${Math.max(0, Math.round(box.bottom - (parent?.top ?? 0) + 6))}px`;
+        el.style.left = `${Math.round((narrow ? box.left + box.width / 2 : box.left + 12) - (parent?.left ?? 0))}px`;
     }, [chips.length]);
 
     if (chips.length === 0) return null;
