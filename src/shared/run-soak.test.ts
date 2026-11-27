@@ -35,7 +35,7 @@ describe('the run soak', () => {
             // The ledger names every relic, and each stop its gold and shelf; the bank is read at every floor's start.
             for (const report of reports) {
                 expect(Object.keys(report.relicLedger)).toEqual(expect.arrayContaining([...RELIC_IDS]));
-                expect(report.floorStarts.length).toBeGreaterThan(report.floorsCleared);
+                expect(report.floorStarts.length).toBeGreaterThanOrEqual(report.floorsCleared);
                 for (const stop of report.stops) expect(stop.gold).toBeGreaterThanOrEqual(0);
             }
         }

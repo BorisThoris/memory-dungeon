@@ -145,7 +145,13 @@ export const SOAK_PLAYERS: Readonly<Record<'careful' | 'average' | 'sloppy' | 'w
  * do not know, and shop by a fixed plan (`planStorePurchase`), the same plan in every arm of the store ablation
  * (`scripts/soak-store-ablation.ts`).
  *
- * CALIBRATION_PLACEHOLDER
+ * Calibration (2026-11-27, rules of 63e6c16b, `yarn soak --ablate-store --legacy --seeds=200`, cap 60, store off):
+ * informed-average 12.37 floors mean (median 12) against `average` 12.19 (12); informed-careful 18.82 (17) against
+ * `careful` 20.84 (17). Getting there took near-perfect memory: with a human-sized model (8 cards held, a card
+ * fixed per 600 ms of study) the average-like player cleared 4.9 floors, because the fixed-rate players miss as
+ * often on a 22-pair floor as on a 4-pair one, and a player who remembers does not. Both careful players are
+ * censored by a Spiral hall stall at floors 29 and 37 (the soak stops on a Spiral board that is empty and still
+ * `playing`), 23% of informed-careful runs; their means read low by that much.
  */
 export const INFORMED_SOAK_PLAYERS: Readonly<Record<'informed-average' | 'informed-careful', SoakPlayer>> = {
     'informed-average': {
