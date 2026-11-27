@@ -16,7 +16,8 @@ import styles from './RelicTriggerChips.module.css';
  * it did, sized by its beat, and a ring on the cards it acted on through the board's own item-effect
  * channel (`itemEffects.ts`). A run opened from a save shows nothing already in its log. Reduced motion
  * keeps the chip (it fades, nothing moves) and the board draws no ring, so the chip carries the beat.
- * The HUD's polite region already says what a turn did; the chip is visual and hidden from screen readers.
+ * The chip is visual and hidden from screen readers for now: saying a relic firing through the HUD's one
+ * polite region (a second region doubled every announcement) is still to do.
  */
 export const RelicTriggerChips = ({
     run,
@@ -25,25 +26,29 @@ export const RelicTriggerChips = ({
     run: Pick<RunState, 'relicTriggers' | 'board' | 'runSeed'>;
     reduceMotion: boolean;
 }) => {
-    const lastSeq = useRef<number | null>(null);
-    const runKey = useRef(run.runSeed);
+    // What has been read from the log, adjusted while rendering when the run changes (React's
+    // "adjusting state when a prop changes"): on mount and for a different run, what is already in the
+    // log counts as seen, so a restore replays nothing.
+    const [read, setRead] = useState(() => ({ run, runSeed: run.runSeed, lastSeq: lastRelicTriggerSeq(run), fresh: [] as readonly RelicTriggerFeedbackItem[] }));
     const [chips, setChips] = useState<RelicTriggerFeedbackItem[]>([]);
-
-    useEffect(() => {
-        if (lastSeq.current === null || runKey.current !== run.runSeed) {
-            // On mount, and when a different run arrives: what is already in the log was seen.
-            lastSeq.current = lastRelicTriggerSeq(run);
-            runKey.current = run.runSeed;
+    if (read.run !== run) {
+        if (read.runSeed !== run.runSeed) {
+            setRead({ run, runSeed: run.runSeed, lastSeq: lastRelicTriggerSeq(run), fresh: [] });
             setChips([]);
-            return;
+        } else {
+            const { items, nextSeq } = relicTriggerFeedback(run, read.lastSeq);
+            setRead({ run, runSeed: run.runSeed, lastSeq: nextSeq, fresh: items.length > 0 ? items : read.fresh });
+            if (items.length > 0) setChips((current) => mergeRelicTriggerChips(current, items));
         }
-        const { items, nextSeq } = relicTriggerFeedback(run, lastSeq.current);
-        lastSeq.current = nextSeq;
-        if (items.length === 0) return;
-        setChips((current) => mergeRelicTriggerChips(current, items));
-        const effects = items.map((item) => relicTriggerItemEffect(item, run.runSeed)).filter((effect): effect is ItemEffect => effect != null);
+    }
+
+    // The ring on the cards: published once per batch of new triggers.
+    const fresh = read.fresh;
+    const freshRunSeed = read.runSeed;
+    useEffect(() => {
+        const effects = fresh.map((item) => relicTriggerItemEffect(item, freshRunSeed)).filter((effect): effect is ItemEffect => effect != null);
         publishItemEffects(effects);
-    }, [run]);
+    }, [fresh, freshRunSeed]);
 
     // Each chip leaves on its own clock.
     const timers = useRef(new Map<number, number>());
