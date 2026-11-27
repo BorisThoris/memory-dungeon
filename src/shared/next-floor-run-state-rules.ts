@@ -99,6 +99,7 @@ export const createNextFloorRunState = (
         wardenDealsAgainThisFloor: 0,
         elementPairsRekeyedThisFloor: 0,
         flurryGrabsThisFloor: 0,
+        relicUsesThisFloor: {},
         triplesClaimedThisFloor: 0,
         turncoatTurnsThisFloor: 0,
         hourglassesSpentThisFloor: 0,
