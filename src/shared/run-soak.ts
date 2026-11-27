@@ -12,7 +12,10 @@ import { isKeeperFloor } from './keeper-rules';
 import { canCarve, carve, CARVE_DIRECTIONS, carveLinksFor } from './carve-rules';
 import { isWandererStepTurn, WANDERER_MIN_PAIRS, wandererCountFor, wandererFootprintCells } from './wanderer-rules';
 import { BLUEPRINT_ORDER, offersBossDoors, runBlueprints } from './boss-reward-rules';
-import { EVOLUTIONS, footprintTurns, hasEvolution } from './relic-evolution-rules';
+import { applyEvolution, availableEvolutions, EVOLUTIONS, footprintTurns, hasEvolution } from './relic-evolution-rules';
+import { lastRelicTriggerSeq, relicTriggersSince } from './relic-trigger-log';
+import { relicDesign } from './relic-design-rules';
+import { getMemorizeDurationForRun } from './scoring-rules';
 import { foldDoorOpenFor, foldRoomOf } from './board-fold-rules';
 import { tileCanBreakInChunk } from './chunk-break-rules';
 import { applyStillBell, canRingStillBell } from './still-bell-rules';
@@ -27,16 +30,16 @@ import { runNonNegativeInteger } from './run-number-guards';
 import { applyCrucible, crucibleTargetTileId } from './crucible-rules';
 import { applyBomb, applyPeek, applyShuffle, bombTargetTileId } from './board-power-actions';
 import { COLOSSUS_BREAK_PAIRS, COLOSSUS_CHIPS_PER_HIT, COLOSSUS_MAX_SPLIT_PAIRS } from './colossus-rules';
-import type { BoardState, RunState, Tile, TileSuit } from './contracts';
+import type { BoardState, RelicId, RunState, Tile, TileSuit } from './contracts';
 import { inspectBoardFairness, allBoardCards } from './board-inspection';
 import { advanceToNextLevel, createNewRun, createWildRun, flipTile, resolveBoardTurn } from './game';
 import { studyWithFlurry } from './flurry-rules';
 import { applyMissBudget, missBankCap, missBankGrantLastFloor, missesLeft } from './miss-bank';
 import { runComboHeatPerks } from './combo-heat-perks';
 import { hasMutator } from './mutators';
-import { hasRelic, usesCampUpgrades, heldRelicIds, relicRank, relicSlotsFull, RELIC_SLOTS, RELIC_SLOTS_FROM } from './run-relic-rules';
+import { hasRelic, usesCampUpgrades, heldRelicIds, isRelicId, relicRank, relicSlotsFull, RELIC_IDS, RELIC_SLOTS, RELIC_SLOTS_FROM } from './run-relic-rules';
 import { createMulberry32, hashStringToSeed, pickRngIndex } from './rng';
-import { buyStoreItem, isStoreStopFloor, runGold, storeOffer, type StoreItemId } from './run-store-rules';
+import { buyStoreItem, isStoreStopFloor, runGold, storeOffer, type StoreItemId, type StoreOfferRow } from './run-store-rules';
 import { essenceOf, focusOf, isElementalStoreId, storeElement } from './elemental-loot-rules';
 import { TILE_SUITS } from './tile-suit-rules';
 import { isSingletonUtilityPairKey, isWildPairKey } from './tile-identity';
@@ -89,6 +92,34 @@ export interface SoakPlayer {
      * pot, and the player banks half the times the pot holds at least this much score. Off when unset.
      */
     readonly cashInPot?: number;
+    /**
+     * An informed player (`INFORMED_SOAK_PLAYERS`): it turns cards from what it remembers seeing, and misses
+     * only when it does not remember (or slips), instead of missing at `missRate` whatever it has seen.
+     * `missRate` then only sets its wrong taps in a Flurry and on a Triples third.
+     */
+    readonly memory?: SoakMemoryModel;
+    /** How it shops at a stop: at random (unset), or by the fixed plan of `planStorePurchase`. */
+    readonly buyer?: 'planned';
+}
+
+/**
+ * How an informed player remembers. A card it sees is fixed in memory by chance, held until it is forgotten
+ * (a chance every turn) or pushed out by newer cards past `capacity`, and lost the moment it moves (a shuffle,
+ * the Keeper, a void's reshuffle): memory is of a place, not of a card id.
+ */
+export interface SoakMemoryModel {
+    /** Cards held in mind at once; the oldest goes first. */
+    readonly capacity: number;
+    /** Study time it needs per card to fix one: a study of `ms` over `n` cards fixes each at `ms / (n * this)`. */
+    readonly studyMsPerCard: number;
+    /** The most a study can fix any one card, however long it is. */
+    readonly studyCeiling: number;
+    /** The chance a card it turns, peeks or sees lit is fixed. */
+    readonly encodeSeen: number;
+    /** The chance, every turn, that each remembered card is lost. */
+    readonly forgetPerTurn: number;
+    /** The chance it turns the wrong card although it remembers the partner. */
+    readonly slip: number;
 }
 
 export const SOAK_PLAYERS: Readonly<Record<'careful' | 'average' | 'sloppy' | 'wild' | 'planned' | 'banker', SoakPlayer>> = {
@@ -106,6 +137,214 @@ export const SOAK_PLAYERS: Readonly<Record<'careful' | 'average' | 'sloppy' | 'w
     // The cash-in prototype's player: average, banking past a pot of 500 (the measured best, `tasks/back-to-the-base/01-cash-in.md`).
     banker: { missRate: 0.15, bombRate: 0.35, peekRate: 0.15, shuffleRate: 0.05, zoneRate: 0.5, elementRate: 0.6, cashInPot: 500 }
 };
+
+/*
+ * The informed players (ST-0, `docs/product/STORE_TRAITS_REDESIGN_2026-11-27.md`). The players above miss at a
+ * fixed rate whatever they have seen, so a peek, a lit card or Long Look's longer study can never show value in
+ * them. These remember (`SoakMemoryModel`), spend peeks when they hold no pair, bomb a card whose partner they
+ * do not know, and shop by a fixed plan (`planStorePurchase`), the same plan in every arm of the store ablation
+ * (`scripts/soak-store-ablation.ts`).
+ *
+ * Calibration (2026-11-27, rules of 63e6c16b, `yarn soak --ablate-store --legacy --seeds=200`, cap 60, store off):
+ * informed-average 12.37 floors mean (median 12) against `average` 12.19 (12); informed-careful 18.82 (17) against
+ * `careful` 20.84 (17). Getting there took near-perfect memory: with a human-sized model (8 cards held, a card
+ * fixed per 600 ms of study) the average-like player cleared 4.9 floors, because the fixed-rate players miss as
+ * often on a 22-pair floor as on a 4-pair one, and a player who remembers does not. Both careful players are
+ * censored by a Spiral hall stall at floors 29 and 37 (the soak stops on a Spiral board that is empty and still
+ * `playing`), 23% of informed-careful runs; their means read low by that much.
+ */
+export const INFORMED_SOAK_PLAYERS: Readonly<Record<'informed-average' | 'informed-careful', SoakPlayer>> = {
+    'informed-average': {
+        missRate: 0.18, bombRate: 0.6, peekRate: 0.8, shuffleRate: 0, zoneRate: 0.5, elementRate: 0.6, buyer: 'planned',
+        memory: { capacity: 24, studyMsPerCard: 180, studyCeiling: 0.9, encodeSeen: 0.85, forgetPerTurn: 0.02, slip: 0.04 }
+    },
+    'informed-careful': {
+        missRate: 0.05, bombRate: 0.6, peekRate: 0.8, shuffleRate: 0, zoneRate: 0.5, elementRate: 0.9, buyer: 'planned',
+        memory: { capacity: 48, studyMsPerCard: 70, studyCeiling: 0.98, encodeSeen: 1, forgetPerTurn: 0.004, slip: 0.01 }
+    }
+};
+
+/** Which shelves a stop sells in the store ablation: everything, nothing, only consumables, or only relics. */
+export type SoakStoreArm = 'normal' | 'none' | 'consumables' | 'relics';
+export const SOAK_STORE_ARMS: readonly SoakStoreArm[] = ['none', 'consumables', 'relics', 'normal'];
+
+const armSells = (arm: SoakStoreArm, row: Pick<StoreOfferRow, 'kind'>): boolean =>
+    arm === 'normal' || (arm === 'relics' ? row.kind === 'relic' : arm === 'consumables' ? row.kind !== 'relic' : false);
+
+const median = (values: readonly number[]): number => {
+    if (values.length === 0) return 0;
+    const sorted = [...values].sort((a, b) => a - b);
+    const middle = Math.floor(sorted.length / 2);
+    return sorted.length % 2 === 1 ? sorted[middle]! : (sorted[middle - 1]! + sorted[middle]!) / 2;
+};
+
+/** What a relic is bought for, in the planned buyer's order: lives first, score last (`relic-design-rules.ts`). */
+const ACTS_ON_ORDER = ['lives', 'knowledge', 'mistakes', 'gold', 'score'] as const;
+const actsOnRank = (id: RelicId): number => {
+    const actsOn = relicDesign(id)?.actsOn;
+    // A relic with no design entry yet sits between gold and score.
+    return actsOn === undefined ? 3.5 : ACTS_ON_ORDER.indexOf(actsOn);
+};
+
+/** Whether a row would help a run that is short of lives: a miss, a peek, a bomb, or a relic for lives, mistakes or knowledge. */
+const rowHelpsSurvive = (row: StoreOfferRow): boolean =>
+    row.id === 'miss' || row.id === 'peek' || row.id === 'bomb' || (isRelicId(row.id) && actsOnRank(row.id) <= 2);
+
+/**
+ * The planned buyer's next purchase at a stop, or null to stop shopping. No dice: the same shelf and purse buy
+ * the same thing. A miss first when the bank is two or more below its cap; then relics, the ingredients of a
+ * blueprint held first (toward an evolution), then by what they act on, then the cheaper; then a miss when
+ * below cap, a peek while it holds fewer than three, and one bomb.
+ */
+export const planStorePurchase = (run: RunState, arm: SoakStoreArm): StoreOfferRow | null => {
+    const rows = storeOffer(run).filter((row) => row.blocked === null && armSells(arm, row));
+    const find = (id: StoreItemId) => rows.find((row) => row.id === id) ?? null;
+    const left = missesLeft(run);
+    if (left != null && left <= missBankCap(run) - 2 && find('miss')) return find('miss');
+    const wanted = new Set<RelicId>(EVOLUTIONS.filter((recipe) => runBlueprints(run).includes(recipe.id) && !hasEvolution(run, recipe.id)).flatMap((recipe) => recipe.from));
+    const relics = rows
+        .filter((row): row is StoreOfferRow & { id: RelicId } => isRelicId(row.id))
+        .sort((a, b) => Number(wanted.has(b.id)) - Number(wanted.has(a.id)) || actsOnRank(a.id) - actsOnRank(b.id) || a.price - b.price || RELIC_IDS.indexOf(a.id) - RELIC_IDS.indexOf(b.id));
+    if (relics[0]) return relics[0];
+    if (find('miss')) return find('miss');
+    if (run.peekCharges < 3 && find('peek')) return find('peek');
+    if (run.bombCharges < 1 && find('bomb')) return find('bomb');
+    return null;
+};
+
+interface Remembered {
+    readonly cell: number;
+    readonly pairKey: string;
+    readonly seenAt: number;
+}
+
+/** What an informed player remembers on the floor it is playing (`SoakMemoryModel`). */
+class SoakMemory {
+    private cards = new Map<string, Remembered>();
+    /** Every card it has seen face up on this floor, remembered or not. */
+    readonly seen = new Set<string>();
+    private clock = 0;
+    private rng: () => number = () => 0;
+
+    constructor(private readonly model: SoakMemoryModel) {}
+
+    newFloor(rng: () => number): void {
+        this.cards.clear();
+        this.seen.clear();
+        this.clock = 0;
+        this.rng = rng;
+    }
+
+    private fix(board: BoardState, id: string, chance: number): void {
+        const cell = board.tiles.findIndex((tile) => tile.id === id);
+        const tile = board.tiles[cell];
+        if (!tile || isGone(tile) || isSingletonUtilityPairKey(tile.pairKey)) return;
+        this.seen.add(id);
+        if (this.rng() >= chance) return;
+        this.cards.delete(id);
+        this.cards.set(id, { cell, pairKey: tile.pairKey, seenAt: this.clock });
+        // Past capacity the oldest goes: the Map keeps insertion order, and a re-seen card was moved to the end.
+        while (this.cards.size > this.model.capacity) this.cards.delete(this.cards.keys().next().value!);
+    }
+
+    /** A card it saw for a moment (its own flip, a peek, a lit card, a relic's reveal). */
+    see(board: BoardState, ids: readonly string[]): void {
+        for (const id of ids) this.fix(board, id, this.model.encodeSeen);
+    }
+
+    /** The study: every face shown for `ms`, each card fixed by the time it had, in an order of its own. */
+    study(board: BoardState, ms: number): void {
+        const cards = board.tiles.filter((tile) => tile.state === 'hidden' && !isSingletonUtilityPairKey(tile.pairKey)).map((tile) => tile.id);
+        if (cards.length === 0) return;
+        const chance = Math.min(this.model.studyCeiling, ms / (cards.length * this.model.studyMsPerCard));
+        for (let index = cards.length - 1; index > 0; index -= 1) {
+            const swap = pickRngIndex(this.rng, index + 1);
+            [cards[index], cards[swap]] = [cards[swap]!, cards[index]!];
+        }
+        for (const id of cards) this.fix(board, id, chance);
+    }
+
+    /** A turn passed: each remembered card may be lost. */
+    tick(): void {
+        this.clock += 1;
+        for (const id of [...this.cards.keys()]) if (this.rng() < this.model.forgetPerTurn) this.cards.delete(id);
+    }
+
+    get size(): number {
+        return this.cards.size;
+    }
+
+    /** Whether it remembers this face-down card where it lies now. */
+    holds(board: BoardState, id: string): boolean {
+        const card = this.cards.get(id);
+        const tile = card ? board.tiles[card.cell] : undefined;
+        return tile != null && tile.id === id && tile.pairKey === card!.pairKey && tile.state === 'hidden' && !isTileFlipBlocked(tile);
+    }
+
+    /** The cards of `pool` it remembers. */
+    remembered(board: BoardState, pool: readonly Tile[]): Tile[] {
+        return pool.filter((tile) => this.holds(board, tile.id));
+    }
+
+    /** Pairs it remembers both halves of, among `pool`. */
+    knownPairs(board: BoardState, pool: readonly Tile[]): Array<[Tile, Tile]> {
+        const byKey = new Map<string, Tile[]>();
+        for (const tile of this.remembered(board, pool)) byKey.set(tile.pairKey, [...(byKey.get(tile.pairKey) ?? []), tile]);
+        return [...byKey.values()].filter((halves) => halves.length >= 2).map((halves) => [halves[0]!, halves[1]!]);
+    }
+}
+
+/** One stop, as the run arrived at it (ST-1): its gold against the shelf's prices, and what could help. */
+export interface SoakStopRecord {
+    /** 0 for the run's first stop. */
+    index: number;
+    floor: number;
+    /** Floors cleared when the stop opened: a run that ends with this many died on the very next floor. */
+    clearsAtStop: number;
+    gold: number;
+    /** Median price of the relics on the shelf not already owned or maxed; 0 when there were none. */
+    medianRelicPrice: number;
+    /** Median price of every row on the shelf. */
+    medianPrice: number;
+    affordableRelics: number;
+    /** Affordable rows that help a run short of lives: a miss below cap, a peek, a bomb, a lives/mistakes/knowledge relic. */
+    helpfulAffordable: number;
+    bank: number | null;
+    cap: number;
+}
+
+/** One relic over one run (R14): on how many shelves, bought or not, over what, and when it first fired. */
+export interface SoakRelicRecord {
+    offered: number;
+    affordable: number;
+    /** Purchases (a ranked relic can be bought again at one stop), and stops it was bought at. */
+    bought: number;
+    boughtAtStops: number;
+    /** The other affordable relics on the shelf each time it was bought. */
+    over: Partial<Record<RelicId, number>>;
+    boughtFloor: number | null;
+    firstTriggerFloor: number | null;
+    triggers: number;
+    heldAtEnd: boolean;
+}
+
+/** What an informed player knew when it turned (G8 bypass). */
+export interface SoakMemoryReport {
+    /** Turns it flipped a remembered partner, and turns it slipped although it remembered. */
+    rememberedTurns: number;
+    slips: number;
+    /** Turns it guessed the second card, and the guesses that matched. */
+    guessTurns: number;
+    guessMatches: number;
+    /** Pairs that left the board in play, those of which it remembered no half at the turn's start, and those it had never seen. */
+    pairsGone: number;
+    unrememberedPairs: number;
+    unseenPairs: number;
+    peeks: number;
+    /** Cards a study fixed, summed, and studies. */
+    studyFixed: number;
+    studies: number;
+}
 
 export interface SoakViolation {
     seed: number;
@@ -254,6 +493,21 @@ export interface SoakRunReport {
     realmAttunements: number;
     realmSmokeFloors: number;
     realmChillFloors: number;
+    /** Which shelves the stops sold (`SoakStoreArm`). */
+    storeArm: SoakStoreArm;
+    /** Every stop the run reached (ST-1), and the stop at which it came to hold four relics. */
+    stops: SoakStopRecord[];
+    fourthRelicStop: number | null;
+    /** Every relic in `RELIC_IDS` (R14), and any a trigger names. */
+    relicLedger: Partial<Record<RelicId, SoakRelicRecord>>;
+    /** Evolutions the planned buyer could have bought at a stop, and bought. */
+    evolutionsOffered: number;
+    /** The bank as each floor opened, against its cap. */
+    floorStarts: Array<{ floor: number; bank: number | null; cap: number; pairs: number }>;
+    /** The floor the run died on: its pairs, the bank it opened with and its cap, and the misses it paid. */
+    deathFloor: { floor: number; pairs: number; bankAtStart: number | null; cap: number; missesPaid: number } | null;
+    /** Only for an informed player. */
+    memory: SoakMemoryReport | null;
     violations: SoakViolation[];
 }
 
@@ -873,6 +1127,7 @@ export const soakRun = ({
     maxActions = 4000,
     campPreference,
     depth = 0,
+    storeArm = 'normal',
     observe
 }: {
     seed: number;
@@ -883,11 +1138,33 @@ export const soakRun = ({
     campPreference?: RunState['campPreference'];
     /** The Depths (`depth-rules.ts`): every rung up to this one in play. */
     depth?: number;
+    /**
+     * Which shelves the stops sell (the store ablation). Keep `playerName` the same across arms: it seeds the
+     * player's dice, so the arms are paired seed by seed.
+     */
+    storeArm?: SoakStoreArm;
     /** Sees every action as it is taken, for an instrument measuring something the report does not count. */
     observe?: (before: RunState, next: RunState, action: string) => void;
 }): SoakRunReport => {
     const rng = createMulberry32(hashStringToSeed(`soak:${seed}:${playerName}`));
-    const pick = <T>(items: readonly T[]): T => items[pickRngIndex(rng, items.length)]!;
+    /*
+     * The player's dice. One stream for the run for the players above; an informed player draws a fresh stream
+     * every floor (and its memory another), so the arms of the store ablation fall back into step on each floor
+     * instead of drifting apart from the first peek one arm bought.
+     */
+    let roll: () => number = rng;
+    const pick = <T>(items: readonly T[]): T => items[pickRngIndex(roll, items.length)]!;
+    const memory = player.memory ? new SoakMemory(player.memory) : null;
+    const memoryReport: SoakMemoryReport | null = memory
+        ? { rememberedTurns: 0, slips: 0, guessTurns: 0, guessMatches: 0, pairsGone: 0, unrememberedPairs: 0, unseenPairs: 0, peeks: 0, studyFixed: 0, studies: 0 }
+        : null;
+    const reseedFloor = (level: number): void => {
+        if (!memory) return;
+        roll = createMulberry32(hashStringToSeed(`soak-informed:${seed}:${playerName}:${level}`));
+        memory.newFloor(createMulberry32(hashStringToSeed(`soak-memory:${seed}:${playerName}:${level}`)));
+    };
+    /** Pair keys the informed player remembered a half of when this turn began. */
+    let rememberedAtTurnStart = new Set<string>();
     const violations: SoakViolation[] = [];
     // Profiles of every age (`run-signature-rules.ts`, rules 92): 0 to 11 finished runs, so the Gate deals every omen and both draws.
     const runsFinished = seed % 12;
@@ -978,9 +1255,81 @@ export const soakRun = ({
     let realmAttunements = 0;
     let realmSmokeFloors = 0;
     let realmChillFloors = 0;
+    // The store ledger (R14, ST-1, R11): none of it draws a die, so the players above play as they always did.
+    const relicLedger: Partial<Record<RelicId, SoakRelicRecord>> = {};
+    const ledgerOf = (id: RelicId): SoakRelicRecord =>
+        (relicLedger[id] ??= { offered: 0, affordable: 0, bought: 0, boughtAtStops: 0, over: {}, boughtFloor: null, firstTriggerFloor: null, triggers: 0, heldAtEnd: false });
+    for (const id of RELIC_IDS) ledgerOf(id);
+    const stops: SoakStopRecord[] = [];
+    let fourthRelicStop: number | null = null;
+    const lastStopBought = new Map<RelicId, number>();
+    let evolutionsOffered = 0;
+    const floorStarts: SoakRunReport['floorStarts'] = [];
+    let missesPaidThisFloor = 0;
+    let triggerSeq = lastRelicTriggerSeq(run);
+    const pairsDealt = (board: BoardState | null | undefined): number =>
+        new Set((board?.tiles ?? []).filter((tile) => tile.state !== 'removed' && !isSingletonUtilityPairKey(tile.pairKey)).map((tile) => tile.pairKey)).size;
+    const openFloor = (state: RunState): void => {
+        floorStarts.push({ floor: state.board?.level ?? 0, bank: missesLeft(state), cap: missBankCap(state), pairs: pairsDealt(state.board) });
+        missesPaidThisFloor = 0;
+    };
+    const recordPurchase = (before: RunState, id: StoreItemId): void => {
+        if (!isRelicId(id)) return;
+        const record = ledgerOf(id);
+        record.bought += 1;
+        record.boughtFloor ??= before.board?.level ?? 0;
+        if (lastStopBought.get(id) === stops.length) return;
+        // What it was taken over is read once a stop: the first purchase there was the choice.
+        lastStopBought.set(id, stops.length);
+        record.boughtAtStops += 1;
+        for (const row of storeOffer(before)) if (row.id !== id && row.blocked === null && isRelicId(row.id) && armSells(storeArm, row)) record.over[row.id] = (record.over[row.id] ?? 0) + 1;
+    };
+    const fresh = (now: readonly string[] | undefined, was: readonly string[] | undefined): string[] => {
+        const before = new Set(was ?? []);
+        return (now ?? []).filter((id) => !before.has(id));
+    };
+    /** What the informed player saw in this action, and what left the board. */
+    const observeMemory = (before: RunState, next: RunState, action: string): void => {
+        const board = next.board;
+        if (!memory || !memoryReport || !board) return;
+        if (action === 'study') {
+            const ms = runNonNegativeInteger(before.timerState?.memorizeRemainingMs) || getMemorizeDurationForRun(before, board.level);
+            memory.study(board, ms);
+            memoryReport.studies += 1;
+            memoryReport.studyFixed += memory.size;
+        }
+        const sameFloor = before.board?.level === board.level;
+        memory.see(board, fresh(board.flippedTileIds, sameFloor ? before.board?.flippedTileIds : []));
+        memory.see(board, fresh(next.peekRevealedTileIds, sameFloor ? before.peekRevealedTileIds : []));
+        memory.see(board, fresh(next.lanternLitTileIds, sameFloor ? before.lanternLitTileIds : []));
+        memory.see(board, fresh(next.realmLitTileIds, sameFloor ? before.realmLitTileIds : []));
+        if (action === 'resolve') memory.tick();
+        if (!sameFloor || action === 'study' || !before.board) return;
+        const goneBefore = new Set(before.board.tiles.filter(isGone).map((tile) => tile.pairKey));
+        const newlyGone = new Set(board.tiles.filter((tile) => isGone(tile) && !goneBefore.has(tile.pairKey) && !isSingletonUtilityPairKey(tile.pairKey)).map((tile) => tile.pairKey));
+        for (const key of newlyGone) {
+            memoryReport.pairsGone += 1;
+            if (!rememberedAtTurnStart.has(key)) memoryReport.unrememberedPairs += 1;
+            if (board.tiles.some((tile) => tile.pairKey === key && !memory.seen.has(tile.id))) memoryReport.unseenPairs += 1;
+        }
+    };
+    openFloor(run);
+    reseedFloor(run.board?.level ?? 0);
 
     const act = (action: string, next: RunState): void => {
         step += 1;
+        if (next.board && next.board.level !== run.board?.level) {
+            openFloor(next);
+            reseedFloor(next.board.level);
+        } else missesPaidThisFloor += Math.max(0, (missesLeft(run) ?? 0) - (missesLeft(next) ?? 0));
+        for (const trigger of relicTriggersSince(next, triggerSeq)) {
+            const record = ledgerOf(trigger.id);
+            record.triggers += 1;
+            record.firstTriggerFloor ??= trigger.floor;
+            if (memory && next.board && (trigger.effect === 'reveal' || trigger.effect === 'light') && trigger.tileIds) memory.see(next.board, trigger.tileIds);
+        }
+        triggerSeq = lastRelicTriggerSeq(next);
+        observeMemory(run, next, action);
         if (action === 'descend') masksDealt += (next.board?.tiles ?? []).filter((tile) => tile.mask != null).length;
         if (next.status === 'levelComplete' && run.status !== 'levelComplete' && next.spiralSurvived) spiralFloors += 1;
         if (next.board?.level === run.board?.level) spiralRings += Math.max(0, runNonNegativeInteger(next.spiralRingsSealedThisFloor) - runNonNegativeInteger(run.spiralRingsSealedThisFloor));
@@ -1065,7 +1414,40 @@ export const soakRun = ({
         run = next;
     };
 
-    act('study', studyWithFlurry(run, rng, player.missRate));
+    /** The informed player's first card: half of a pair it remembers, else a card it does not know. */
+    const informedFirst = (board: BoardState, pool: readonly Tile[], wanted: readonly Tile[]): Tile => {
+        const wantedIds = new Set(wanted.map((tile) => tile.id));
+        const pairs = memory!.knownPairs(board, pool);
+        if (pairs.length > 0) {
+            const preferred = pairs.filter(([a, b]) => wantedIds.has(a.id) || wantedIds.has(b.id));
+            return pick(preferred.length > 0 ? preferred : pairs)[0];
+        }
+        const unknown = pool.filter((tile) => !memory!.holds(board, tile.id));
+        const unknownWanted = unknown.filter((tile) => wantedIds.has(tile.id));
+        return pick(unknownWanted.length > 0 ? unknownWanted : unknown.length > 0 ? unknown : pool);
+    };
+    /** Its second: the partner it remembers (but for a slip), else a guess among the cards it does not know. */
+    const informedSecond = (board: BoardState, first: Tile, rest: readonly Tile[], byElement: boolean): Tile | undefined => {
+        const report = memoryReport!;
+        const known = rest.find((tile) => tile.pairKey === first.pairKey && memory!.holds(board, tile.id))
+            ?? (byElement ? rest.find((tile) => tile.pairKey !== first.pairKey && tile.suit === first.suit && isElementPairable(board, tile) && memory!.holds(board, tile.id)) : undefined);
+        if (known) {
+            const wrong = rest.filter((tile) => tile.id !== known.id && tile.pairKey !== first.pairKey);
+            if (wrong.length > 0 && roll() < player.memory!.slip) {
+                report.slips += 1;
+                return pick(wrong);
+            }
+            report.rememberedTurns += 1;
+            return known;
+        }
+        const unknown = rest.filter((tile) => !memory!.holds(board, tile.id));
+        const guess = unknown.length > 0 ? pick(unknown) : rest.length > 0 ? pick(rest) : undefined;
+        report.guessTurns += 1;
+        if (guess && guess.pairKey === first.pairKey) report.guessMatches += 1;
+        return guess;
+    };
+
+    act('study', studyWithFlurry(run, roll, player.missRate));
     while (step < maxActions && violations.length === 0) {
         if (run.status === 'gameOver') {
             if (run.board && wardenTestHolds(run)) {
@@ -1083,34 +1465,84 @@ export const soakRun = ({
             }
             if (floorsCleared >= maxFloors) break;
             if (isStoreStopFloor(run.lastLevelResult?.level)) {
-                // A fusion on offer first (rules 102): two relics that grow, made one power.
-                for (const fusion of availableFusions(run)) {
-                    const fused = applyFusion(run, fusion.id);
-                    if (fused) act(`fuse:${fusion.id}`, fused);
+                // The stop as the run found it (ST-1, R14): gold against the shelf, and what was there.
+                const shelf = storeOffer(run);
+                const relicRows = shelf.filter((row) => isRelicId(row.id) && row.blocked !== 'owned' && row.blocked !== 'max_rank');
+                for (const row of relicRows) {
+                    const record = ledgerOf(row.id as RelicId);
+                    record.offered += 1;
+                    if (row.blocked === null) record.affordable += 1;
                 }
-                // Shop like a player with a plan: buy what can be bought until the purse says no.
-                for (let tries = 0; tries < 6; tries += 1) {
-                    const affordable = storeOffer(run).filter((row) => row.blocked === null);
-                    if (affordable.length === 0) break;
-                    const row = pick(affordable);
-                    const bought = buyStoreItem(run, row.id);
-                    if (!bought) break;
-                    purchases += 1;
-                    if (isSnowballRelicId(row.id)) growingRelics += 1;
-                    act(`buy:${row.id}`, bought);
+                const sold = shelf.filter((row) => row.blocked === null && armSells(storeArm, row));
+                stops.push({
+                    index: stops.length,
+                    floor: run.lastLevelResult?.level ?? run.board?.level ?? 0,
+                    clearsAtStop: floorsCleared,
+                    gold: runGold(run),
+                    medianRelicPrice: median(relicRows.map((row) => row.price)),
+                    medianPrice: median(shelf.map((row) => row.price)),
+                    affordableRelics: sold.filter((row) => isRelicId(row.id)).length,
+                    helpfulAffordable: sold.filter(rowHelpsSurvive).length,
+                    bank: missesLeft(run),
+                    cap: missBankCap(run)
+                });
+                const relicsSold = storeArm === 'normal' || storeArm === 'relics';
+                if (player.buyer === 'planned') {
+                    // The planned buyer (ST-1) tries an evolution first, then a fusion, then its plan.
+                    if (relicsSold) {
+                        for (const recipe of availableEvolutions(run)) {
+                            evolutionsOffered += 1;
+                            const evolved = applyEvolution(run, recipe.id);
+                            if (evolved) act(`evolve:${recipe.id}`, evolved);
+                        }
+                        for (const fusion of availableFusions(run)) {
+                            const fused = applyFusion(run, fusion.id);
+                            if (fused) act(`fuse:${fusion.id}`, fused);
+                        }
+                    }
+                    for (let tries = 0; tries < 12; tries += 1) {
+                        const row = planStorePurchase(run, storeArm);
+                        const bought = row ? buyStoreItem(run, row.id) : null;
+                        if (!row || !bought) break;
+                        purchases += 1;
+                        if (isSnowballRelicId(row.id)) growingRelics += 1;
+                        recordPurchase(run, row.id);
+                        act(`buy:${row.id}`, bought);
+                    }
+                } else {
+                    // A fusion on offer first (rules 102): two relics that grow, made one power.
+                    if (relicsSold) {
+                        for (const fusion of availableFusions(run)) {
+                            const fused = applyFusion(run, fusion.id);
+                            if (fused) act(`fuse:${fusion.id}`, fused);
+                        }
+                    }
+                    // Shop like a player with a plan: buy what can be bought until the purse says no.
+                    for (let tries = 0; tries < 6; tries += 1) {
+                        const affordable = storeOffer(run).filter((row) => row.blocked === null && armSells(storeArm, row));
+                        if (affordable.length === 0) break;
+                        const row = pick(affordable);
+                        const bought = buyStoreItem(run, row.id);
+                        if (!bought) break;
+                        purchases += 1;
+                        if (isSnowballRelicId(row.id)) growingRelics += 1;
+                        recordPurchase(run, row.id);
+                        act(`buy:${row.id}`, bought);
+                    }
                 }
+                if (fourthRelicStop === null && heldRelicIds(run).length >= 4) fourthRelicStop = stops.length - 1;
             }
             // Current runs already have a seed-random destination. Legacy replays retain doors.
             if (usesCampUpgrades(run) && run.nextRealm) realmDoors += 1;
             if (Array.isArray(run.realmDoors) && run.realmDoors.length > 0) {
                 realmDoors += 1;
                 if (offersBossDoors(run)) bossDoorsTaken += 1;
-                act('travel', chooseRealmDoor(run, pickRngIndex(rng, run.realmDoors.length)));
+                act('travel', chooseRealmDoor(run, pickRngIndex(roll, run.realmDoors.length)));
             }
             // A soak that runs past the Warden goes on into Endless (DGE-006), where the rent is charged.
             if (awaitsWardenChoice(run)) act('endless', descendIntoEndless(run));
             act('descend', advanceToNextLevel(run));
-            if ((run as RunState).status === 'memorize') act('study', studyWithFlurry(run, rng, player.missRate));
+            if ((run as RunState).status === 'memorize') act('study', studyWithFlurry(run, roll, player.missRate));
             continue;
         }
         if (run.status === 'resolving') {
@@ -1118,21 +1550,22 @@ export const soakRun = ({
             continue;
         }
         if (run.status !== 'playing') {
-            act('study', studyWithFlurry(run, rng, player.missRate));
+            act('study', studyWithFlurry(run, roll, player.missRate));
             continue;
         }
         const hidden = hiddenReal(run);
         if (hidden.length === 0) break;
+        if (memory) rememberedAtTurnStart = new Set(memory.remembered(run.board!, hidden).map((tile) => tile.pairKey));
         // Cash in, between turns: half the times the pot holds what the player waits for.
-        if (player.cashInPot != null && canCashIn(run) && runComboPot(run).score >= player.cashInPot && rng() < 0.5) {
+        if (player.cashInPot != null && canCashIn(run) && runComboPot(run).score >= player.cashInPot && roll() < 0.5) {
             act('cash in', cashInCombo(run));
             continue;
         }
         // The Zone, when the fire allows it: ignite, turn cards until it closes on its own or the
         // player closes it early, half the time each. The Zone's flips are turns of a kind.
-        if (canIgniteZone(run) && rng() < player.zoneRate) {
+        if (canIgniteZone(run) && roll() < player.zoneRate) {
             act('ignite', igniteZone(run));
-            const early = rng() < 0.5;
+            const early = roll() < 0.5;
             while (isZoneActive(run) && zoneFlipsLeft(run) > 0) {
                 const pool = hiddenReal(run).filter((tile) => tile.state === 'hidden');
                 if (pool.length === 0) break;
@@ -1144,17 +1577,27 @@ export const soakRun = ({
             continue;
         }
         // Powers first, the way a player spends them before committing to a turn.
-        if (run.peekCharges > 0 && rng() < player.peekRate) {
+        if (memory) {
+            // An informed player peeks only when it holds no pair, and at a card it does not know.
+            const unknown = hidden.filter((tile) => !memory.holds(run.board!, tile.id));
+            if (run.peekCharges > 0 && unknown.length > 0 && memory.knownPairs(run.board!, hidden).length === 0 && roll() < player.peekRate) {
+                const next = applyPeek(run, pick(unknown).id);
+                if (next !== run) {
+                    memoryReport!.peeks += 1;
+                    act('peek', next);
+                }
+            }
+        } else if (run.peekCharges > 0 && roll() < player.peekRate) {
             const next = applyPeek(run, pick(hidden).id);
             if (next !== run) act('peek', next);
         }
-        if (run.shuffleCharges > 0 && rng() < player.shuffleRate) {
+        if (run.shuffleCharges > 0 && roll() < player.shuffleRate) {
             const next = applyShuffle(run);
             if (next !== run) act('shuffle', next);
         }
         // The joker, played the way a player with a wild in hand plays it: early, on any card.
         const joker = (run.board?.tiles ?? []).find((tile) => tile.state === 'hidden' && isWildPairKey(tile.pairKey));
-        if (joker && (run.wildMatchesRemaining ?? 0) > 0 && rng() < 0.5) {
+        if (joker && (run.wildMatchesRemaining ?? 0) > 0 && roll() < 0.5) {
             act('flip', flipTile(run, joker.id));
             act('flip', flipTile(run, pick(hiddenReal(run)).id));
             turns += 1;
@@ -1164,8 +1607,8 @@ export const soakRun = ({
         const pool = hiddenReal(run);
         // Playing the elements: the element in hand again until it is primed, then another.
         const inHand = runElementStreak(run);
-        const wanted = inHand && rng() < player.elementRate ? pool.filter((tile) => (tile.suit === inHand.suit) !== isStreakPrimed(inHand)) : [];
-        const first = pick(wanted.length > 0 ? wanted : pool);
+        const wanted = inHand && roll() < player.elementRate ? pool.filter((tile) => (tile.suit === inHand.suit) !== isStreakPrimed(inHand)) : [];
+        const first = memory ? informedFirst(run.board!, pool, wanted) : pick(wanted.length > 0 ? wanted : pool);
         // Every player takes up the Miser's Purse when a Curio offers it: the soak wants it carried.
         if (canTakeMisersPurse(run)) {
             // With every slot held (DGE-013) it gives up its lowest-ranked relic for it.
@@ -1183,7 +1626,7 @@ export const soakRun = ({
             continue;
         }
         // Carve (`carve-rules.ts`): a player who carves aims the next pop, a direction at random.
-        if (player.carveRate && canCarve(run) && rng() < player.carveRate) {
+        if (player.carveRate && canCarve(run) && roll() < player.carveRate) {
             carves += 1;
             act('carve', carve(run, pick(CARVE_DIRECTIONS)));
             continue;
@@ -1230,7 +1673,9 @@ export const soakRun = ({
             act('resolve', resolveBoardTurn(run));
             continue;
         }
-        if (bombTargetTileId(run) === first.id && rng() < player.bombRate) {
+        // An informed player bombs only a card whose partner it does not remember.
+        const partnerKnown = memory ? hiddenReal(run).find((tile) => tile.pairKey === first.pairKey && memory.holds(run.board!, tile.id)) : undefined;
+        if (bombTargetTileId(run) === first.id && !partnerKnown && roll() < player.bombRate) {
             bombsUsed += 1;
             act('bomb', applyBomb(run, first.id));
             continue;
@@ -1249,13 +1694,13 @@ export const soakRun = ({
         const board = run.board!;
         const byElement = board.matchRule === 'element_pairs' && isElementPairable(board, first);
         const elementPartner = byElement ? rest.find((tile) => tile.pairKey !== first.pairKey && tile.suit === first.suit && isElementPairable(board, tile)) : undefined;
-        const partner = elementPartner && rng() < 0.5 ? elementPartner : rest.find((tile) => tile.pairKey === first.pairKey);
+        const partner = elementPartner && roll() < 0.5 ? elementPartner : rest.find((tile) => tile.pairKey === first.pairKey);
         const others = rest.filter((tile) => tile.pairKey !== first.pairKey && !(byElement && tile.suit === first.suit && isElementPairable(board, tile)));
-        const second = partner && (others.length === 0 || rng() >= player.missRate) ? partner : others.length > 0 ? pick(others) : partner;
+        const second = memory ? informedSecond(board, first, rest, byElement) : partner && (others.length === 0 || roll() >= player.missRate) ? partner : others.length > 0 ? pick(others) : partner;
         if (!second) break;
         act('flip', flipTile(run, second.id));
         // Triples (`match-rule-rules.ts`): two of a three up, it turns the third - or, as it misses, another card.
-        if (pendingTripleKey(run.board) != null) act('flip', turnTripleThird(run, flipTile, () => rng() >= player.missRate, rng));
+        if (pendingTripleKey(run.board) != null) act('flip', turnTripleThird(run, flipTile, () => roll() >= player.missRate, roll));
         turns += 1;
         act('resolve', resolveBoardTurn(run));
     }
@@ -1352,6 +1797,25 @@ export const soakRun = ({
         realmAttunements,
         realmSmokeFloors,
         realmChillFloors,
+        storeArm,
+        stops,
+        fourthRelicStop,
+        relicLedger: Object.fromEntries(
+            Object.entries(relicLedger).map(([id, record]) => [id, { ...record, heldAtEnd: heldRelicIds(run).includes(id as RelicId) }])
+        ) as Partial<Record<RelicId, SoakRelicRecord>>,
+        evolutionsOffered,
+        floorStarts,
+        deathFloor:
+            run.status === 'gameOver'
+                ? {
+                      floor: run.board?.level ?? 0,
+                      pairs: floorStarts[floorStarts.length - 1]?.pairs ?? 0,
+                      bankAtStart: floorStarts[floorStarts.length - 1]?.bank ?? null,
+                      cap: floorStarts[floorStarts.length - 1]?.cap ?? 0,
+                      missesPaid: missesPaidThisFloor
+                  }
+                : null,
+        memory: memoryReport,
         violations
     };
 };

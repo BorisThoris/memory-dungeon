@@ -1,0 +1,334 @@
+/**
+ * The store ablation (ST-0 of `docs/product/STORE_TRAITS_REDESIGN_2026-11-27.md`). Run:
+ *
+ *   yarn soak --ablate-store [--seeds=200] [--floors=60] [--arms=none,normal | --arms=all] [--legacy] [--jobs=8] [--json=out.json]
+ *
+ * Plays the same seeds with the store on and off, per informed player (`INFORMED_SOAK_PLAYERS`, who remember
+ * what they see and shop by a fixed plan), and prints the **paired per-seed difference** in floors cleared with a
+ * 95% interval. Bare medians at 60 seeds swing about two floors, so a gate on them reads noise; the paired
+ * difference does not. Arms: `none` (the player buys nothing at a stop), `consumables`, `relics`, `normal`.
+ * `--legacy` adds the fixed-miss-rate `average` and `careful` players, which is what the informed players are
+ * calibrated against (store off).
+ *
+ * Then the store's own counts, from the `normal` arm: per relic (R14) how often it was on a shelf, affordable,
+ * bought, what it was bought over, floors from purchase to its first trigger (`relic-trigger-log.ts`; empty
+ * before rules 109) and the depth of the runs that held it; per stop index (ST-1) the gold held against the
+ * shelf's median price; stranded runs (R11); the bank each floor opened with against its cap and the misses
+ * paid on the floor a run died on; pairs that left the board unremembered (G8, bypass); and evolutions.
+ *
+ * `--jobs=N` splits the runs over N child processes (`--shard=k/N`), each writing its share to a JSON file.
+ */
+import { spawn } from 'node:child_process';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+
+import type { RelicId } from '../src/shared/contracts';
+import { createMulberry32, hashStringToSeed, pickRngIndex } from '../src/shared/rng';
+import { RELIC_IDS } from '../src/shared/run-relic-rules';
+import {
+    INFORMED_SOAK_PLAYERS,
+    SOAK_PLAYERS,
+    SOAK_STORE_ARMS,
+    soakRun,
+    type SoakPlayer,
+    type SoakRunReport,
+    type SoakStoreArm
+} from '../src/shared/run-soak';
+
+/** What one run sends back from a shard: the report without its per-mechanic counters. */
+type AblationRun = Pick<
+    SoakRunReport,
+    | 'floorsCleared' | 'ended' | 'purchases' | 'relicsBought' | 'evolutions' | 'firstEvolutionFloor' | 'fusions' | 'stops' | 'fourthRelicStop'
+    | 'relicLedger' | 'evolutionsOffered' | 'floorStarts' | 'deathFloor' | 'memory'
+> & { player: string; arm: SoakStoreArm; seedIndex: number; violations: number };
+
+const SEED_BASE = 31_337;
+const SEED_STEP = 7_919;
+
+const parseArgs = (argv: readonly string[]) => {
+    const value = (name: string): string | undefined => argv.find((arg) => arg.startsWith(`--${name}=`))?.slice(name.length + 3);
+    const count = (name: string, fallback: number): number => {
+        const parsed = Number.parseInt(value(name) ?? '', 10);
+        return Number.isFinite(parsed) && parsed > 0 ? parsed : fallback;
+    };
+    const armsRaw = value('arms') ?? 'none,normal';
+    const arms = (armsRaw === 'all' ? [...SOAK_STORE_ARMS] : armsRaw.split(',')) as SoakStoreArm[];
+    for (const arm of arms) if (!SOAK_STORE_ARMS.includes(arm)) throw new Error(`unknown arm ${arm}; arms are ${SOAK_STORE_ARMS.join(', ')}`);
+    if (!arms.includes('none')) arms.unshift('none');
+    const players: Record<string, SoakPlayer> = { ...INFORMED_SOAK_PLAYERS, ...(argv.includes('--legacy') ? { average: SOAK_PLAYERS.average, careful: SOAK_PLAYERS.careful } : {}) };
+    const only = value('players')?.split(',');
+    if (only) for (const name of Object.keys(players)) if (!only.includes(name)) delete players[name];
+    const shard = value('shard')?.split('/').map((part) => Number.parseInt(part, 10));
+    return {
+        seeds: count('seeds', 200),
+        floors: count('floors', 60),
+        jobs: count('jobs', 1),
+        arms,
+        players,
+        shard: shard && shard.length === 2 ? { index: shard[0]!, of: shard[1]! } : null,
+        out: value('out'),
+        json: value('json')
+    };
+};
+
+type Options = ReturnType<typeof parseArgs>;
+
+const tasksOf = (options: Options) =>
+    Object.keys(options.players).flatMap((player) => options.arms.flatMap((arm) => Array.from({ length: options.seeds }, (_unused, seedIndex) => ({ player, arm, seedIndex }))));
+
+const playTask = (options: Options, task: { player: string; arm: SoakStoreArm; seedIndex: number }): AblationRun => {
+    const report = soakRun({
+        seed: SEED_BASE + task.seedIndex * SEED_STEP,
+        player: options.players[task.player]!,
+        // The same name in every arm: it seeds the dice, so the arms are paired seed by seed.
+        playerName: task.player,
+        maxFloors: options.floors,
+        maxActions: options.floors * 400,
+        storeArm: task.arm
+    });
+    return {
+        ...task,
+        floorsCleared: report.floorsCleared,
+        ended: report.ended,
+        purchases: report.purchases,
+        relicsBought: report.relicsBought,
+        evolutions: report.evolutions,
+        firstEvolutionFloor: report.firstEvolutionFloor,
+        fusions: report.fusions,
+        stops: report.stops,
+        fourthRelicStop: report.fourthRelicStop,
+        relicLedger: report.relicLedger,
+        evolutionsOffered: report.evolutionsOffered,
+        floorStarts: report.floorStarts,
+        deathFloor: report.deathFloor,
+        memory: report.memory,
+        violations: report.violations.length
+    };
+};
+
+const runShards = async (options: Options, argv: readonly string[]): Promise<AblationRun[]> => {
+    const dir = mkdtempSync(join(tmpdir(), 'soak-ablation-'));
+    const passOn = argv.filter((arg) => !arg.startsWith('--jobs=') && !arg.startsWith('--json='));
+    try {
+        const files = await Promise.all(
+            Array.from({ length: options.jobs }, (_unused, index) => {
+                const out = join(dir, `shard-${index}.json`);
+                return new Promise<string>((resolvePromise, reject) => {
+                    const child = spawn(process.execPath, [...process.execArgv, process.argv[1]!, ...passOn, `--shard=${index}/${options.jobs}`, `--out=${out}`], { stdio: ['ignore', 'ignore', 'inherit'] });
+                    child.on('exit', (code) => (code === 0 ? resolvePromise(out) : reject(new Error(`shard ${index} exited ${code}`))));
+                });
+            })
+        );
+        return files.flatMap((file) => JSON.parse(readFileSync(file, 'utf8')) as AblationRun[]);
+    } finally {
+        rmSync(dir, { recursive: true, force: true });
+    }
+};
+
+// ---- statistics ----
+
+const mean = (values: readonly number[]): number => (values.length === 0 ? Number.NaN : values.reduce((sum, value) => sum + value, 0) / values.length);
+const quantile = (values: readonly number[], q: number): number => {
+    if (values.length === 0) return Number.NaN;
+    const sorted = [...values].sort((a, b) => a - b);
+    const at = (sorted.length - 1) * q;
+    const low = Math.floor(at);
+    return sorted[low]! + (sorted[Math.min(sorted.length - 1, low + 1)]! - sorted[low]!) * (at - low);
+};
+const median = (values: readonly number[]): number => quantile(values, 0.5);
+const sd = (values: readonly number[]): number => {
+    const m = mean(values);
+    return Math.sqrt(values.reduce((sum, value) => sum + (value - m) ** 2, 0) / Math.max(1, values.length - 1));
+};
+/** A seeded percentile bootstrap of the mean: the same numbers every time it is run on the same runs. */
+const bootstrapMean = (values: readonly number[], resamples = 4000): [number, number] => {
+    const rng = createMulberry32(hashStringToSeed(`soak-ablation-bootstrap:${values.length}`));
+    const means = Array.from({ length: resamples }, () => {
+        let sum = 0;
+        for (let index = 0; index < values.length; index += 1) sum += values[pickRngIndex(rng, values.length)]!;
+        return sum / values.length;
+    });
+    return [quantile(means, 0.025), quantile(means, 0.975)];
+};
+const fixed = (value: number, digits = 1): string => (Number.isFinite(value) ? value.toFixed(digits) : '-');
+const pct = (part: number, whole: number): string => (whole > 0 ? `${((100 * part) / whole).toFixed(0)}%` : '-');
+
+const table = (header: readonly string[], rows: ReadonlyArray<readonly string[]>): string => {
+    const widths = header.map((cell, column) => Math.max(cell.length, ...rows.map((row) => (row[column] ?? '').length)));
+    const line = (row: readonly string[]) => row.map((cell, column) => (column === 0 ? cell.padEnd(widths[column]!) : cell.padStart(widths[column]!))).join('  ');
+    return [line(header), widths.map((width) => '-'.repeat(width)).join('  '), ...rows.map(line)].join('\n');
+};
+
+// ---- the report ----
+
+const reportDepth = (options: Options, runs: readonly AblationRun[]): string[] => {
+    const out: string[] = [];
+    for (const player of Object.keys(options.players)) {
+        const byArm = new Map(options.arms.map((arm) => [arm, runs.filter((run) => run.player === player && run.arm === arm).sort((a, b) => a.seedIndex - b.seedIndex)]));
+        out.push(`\n## ${player}: floors cleared (${options.seeds} seeds, cap ${options.floors})`);
+        out.push(
+            table(
+                ['arm', 'mean', 'median', 'p90', 'reach12', 'reach24', 'reach40', 'buys/run', 'relics/run', 'not ended', 'violations'],
+                options.arms.map((arm) => {
+                    const at = byArm.get(arm)!;
+                    const floors = at.map((run) => run.floorsCleared);
+                    return [
+                        arm,
+                        fixed(mean(floors), 2),
+                        fixed(median(floors)),
+                        fixed(quantile(floors, 0.9)),
+                        pct(floors.filter((f) => f >= 12).length, floors.length),
+                        pct(floors.filter((f) => f >= 24).length, floors.length),
+                        pct(floors.filter((f) => f >= 40).length, floors.length),
+                        fixed(mean(at.map((run) => run.purchases))),
+                        fixed(mean(at.map((run) => run.relicsBought))),
+                        // Runs the cap or the action budget stopped, rather than the dungeon.
+                        String(at.filter((run) => !run.deathFloor).length),
+                        String(at.reduce((sum, run) => sum + run.violations, 0))
+                    ];
+                })
+            )
+        );
+        const none = byArm.get('none')!;
+        const paired = options.arms.filter((arm) => arm !== 'none').map((arm) => {
+            const at = byArm.get(arm)!;
+            const diffs = at.map((run, index) => run.floorsCleared - none[index]!.floorsCleared);
+            const [low, high] = bootstrapMean(diffs);
+            const se = sd(diffs) / Math.sqrt(diffs.length);
+            return [
+                `${arm} - none`,
+                fixed(mean(diffs), 2),
+                `[${fixed(low, 2)}, ${fixed(high, 2)}]`,
+                `[${fixed(mean(diffs) - 1.96 * se, 2)}, ${fixed(mean(diffs) + 1.96 * se, 2)}]`,
+                fixed(median(diffs)),
+                `${diffs.filter((d) => d > 0).length}/${diffs.filter((d) => d === 0).length}/${diffs.filter((d) => d < 0).length}`
+            ];
+        });
+        if (paired.length > 0) {
+            out.push(`\nPaired per-seed difference in floors cleared (${player}):`);
+            out.push(table(['arms', 'mean diff', '95% bootstrap', '95% normal', 'median diff', 'better/same/worse'], paired));
+        }
+    }
+    return out;
+};
+
+const reportStore = (options: Options, runs: readonly AblationRun[]): string[] => {
+    const out: string[] = [];
+    const arm: SoakStoreArm = options.arms.includes('normal') ? 'normal' : options.arms[options.arms.length - 1]!;
+    for (const player of Object.keys(options.players)) {
+        const at = runs.filter((run) => run.player === player && run.arm === arm);
+        if (at.length === 0) continue;
+        out.push(`\n## ${player}, store ${arm}: the store's counts`);
+
+        // R14: per relic.
+        const ids = [...new Set([...RELIC_IDS, ...at.flatMap((run) => Object.keys(run.relicLedger) as RelicId[])])];
+        const relicRows = ids.map((id) => {
+            const records = at.map((run) => run.relicLedger[id]).filter((record) => record != null);
+            const sum = (read: (record: (typeof records)[number]) => number) => records.reduce((total, record) => total + read(record), 0);
+            const over: Record<string, number> = {};
+            for (const record of records) for (const [other, n] of Object.entries(record.over)) over[other] = (over[other] ?? 0) + (n ?? 0);
+            const topOver = Object.entries(over).sort((a, b) => b[1] - a[1]).slice(0, 2).map(([other, n]) => `${other} ${n}`).join(', ');
+            const lags = records.filter((record) => record.boughtFloor != null && record.firstTriggerFloor != null).map((record) => record.firstTriggerFloor! - record.boughtFloor!);
+            const held = at.filter((run) => run.relicLedger[id]?.heldAtEnd).map((run) => run.floorsCleared);
+            const notHeld = at.filter((run) => !run.relicLedger[id]?.heldAtEnd).map((run) => run.floorsCleared);
+            return [
+                id,
+                String(sum((r) => r.offered)),
+                String(sum((r) => r.affordable)),
+                String(sum((r) => r.bought)),
+                pct(sum((r) => r.boughtAtStops), sum((r) => r.affordable)),
+                topOver || '-',
+                String(sum((r) => r.triggers)),
+                lags.length > 0 ? `${fixed(median(lags))} (n${lags.length})` : '-',
+                held.length > 0 ? `${fixed(mean(held))} (n${held.length})` : '-',
+                fixed(mean(notHeld))
+            ];
+        });
+        out.push('\nPer relic (R14): offered = stops it was on the shelf, not owned or maxed; bought = purchases (ranks included); pick = stops bought at / stops affordable; lag = floors from purchase to first trigger.');
+        out.push(table(['relic', 'offered', 'afford', 'bought', 'pick', 'bought over (top 2)', 'triggers', 'lag med', 'depth held', 'depth not'], relicRows));
+
+        // ST-1: per stop index.
+        const maxStops = Math.max(0, ...at.map((run) => run.stops.length));
+        const stopRows = Array.from({ length: Math.min(maxStops, 14) }, (_unused, index) => {
+            const stops = at.map((run) => run.stops[index]).filter((stop) => stop != null);
+            const ratios = stops.filter((stop) => stop.medianRelicPrice > 0).map((stop) => stop.gold / stop.medianRelicPrice);
+            return [
+                String(index),
+                String(stops.length),
+                fixed(median(stops.map((stop) => stop.floor)), 0),
+                fixed(median(stops.map((stop) => stop.gold)), 0),
+                fixed(median(stops.map((stop) => stop.medianRelicPrice)), 0),
+                fixed(median(ratios), 2),
+                fixed(median(stops.map((stop) => stop.helpfulAffordable)), 0),
+                pct(stops.filter((stop) => stop.bank != null && stop.bank >= stop.cap).length, stops.length)
+            ];
+        });
+        out.push('\nPer stop index (ST-1): gold held on arrival against the median price of the relics on the shelf.');
+        out.push(table(['stop', 'runs', 'floor', 'gold', 'relic price', 'gold/price', 'helpful', 'bank full'], stopRows));
+        const fourth = at.map((run) => run.fourthRelicStop).filter((stop): stop is number => stop != null);
+        out.push(`Fourth relic held by stop index: median ${fixed(median(fourth), 0)} (${fourth.length}/${at.length} runs got there).`);
+
+        // R11: stranded.
+        const died = at.filter((run) => run.deathFloor != null);
+        const afterStop = died.filter((run) => run.stops.some((stop) => stop.clearsAtStop === run.floorsCleared));
+        const stranded = afterStop.filter((run) => run.stops.some((stop) => stop.clearsAtStop === run.floorsCleared && stop.helpfulAffordable === 0));
+        out.push(`R11: ${afterStop.length}/${at.length} runs died on the floor right after a stop; ${stranded.length} of them (${pct(stranded.length, at.length)} of runs) with nothing affordable that would help.`);
+
+        // The bank and the death floor.
+        const starts = at.flatMap((run) => run.floorStarts.filter((start) => start.bank != null));
+        const full = starts.filter((start) => start.bank! >= start.cap).length;
+        out.push(
+            `Bank at floor start: ${pct(full, starts.length)} of ${starts.length} floors opened at the cap; mean bank/cap ${fixed(mean(starts.map((start) => start.bank! / Math.max(1, start.cap))), 2)}.`
+        );
+        const deaths = died.map((run) => run.deathFloor!);
+        out.push(
+            `Death floor: median floor ${fixed(median(deaths.map((d) => d.floor)), 0)}, pairs ${fixed(median(deaths.map((d) => d.pairs)), 0)}, cap ${fixed(median(deaths.map((d) => d.cap)), 0)}, ` +
+                `misses paid ${fixed(median(deaths.map((d) => d.missesPaid)), 0)} (p90 ${fixed(quantile(deaths.map((d) => d.missesPaid), 0.9), 0)}); ${pct(deaths.filter((d) => d.bankAtStart != null && d.bankAtStart >= d.cap).length, deaths.length)} opened that floor at the cap.`
+        );
+
+        // G8: bypass.
+        const memories = at.map((run) => run.memory).filter((memory) => memory != null);
+        if (memories.length > 0) {
+            const sum = (read: (memory: (typeof memories)[number]) => number) => memories.reduce((total, memory) => total + read(memory), 0);
+            out.push(
+                `G8: ${pct(sum((m) => m.unrememberedPairs), sum((m) => m.pairsGone))} of ${sum((m) => m.pairsGone)} pairs left the board with no half remembered at the turn's start; ` +
+                    `${pct(sum((m) => m.unseenPairs), sum((m) => m.pairsGone))} with a half never seen. Guesses ${sum((m) => m.guessTurns)} (${pct(sum((m) => m.guessMatches), sum((m) => m.guessTurns))} matched), ` +
+                    `remembered turns ${sum((m) => m.rememberedTurns)}, slips ${sum((m) => m.slips)}, peeks ${fixed(sum((m) => m.peeks) / memories.length)}/run, cards fixed per study ${fixed(sum((m) => m.studyFixed) / Math.max(1, sum((m) => m.studies)))}.`
+            );
+        }
+
+        // ST-1: evolutions and fusions.
+        const evolved = at.filter((run) => run.evolutions > 0);
+        out.push(
+            `Evolutions: offered ${at.reduce((sum, run) => sum + run.evolutionsOffered, 0)} times, ${evolved.length}/${at.length} runs evolved (first at floor ${fixed(median(evolved.map((run) => run.firstEvolutionFloor ?? 0)), 0)}); fusions ${at.reduce((sum, run) => sum + run.fusions, 0)}.`
+        );
+    }
+    return out;
+};
+
+export const runStoreAblation = async (argv: readonly string[]): Promise<void> => {
+    const options = parseArgs(argv);
+    const tasks = tasksOf(options);
+    if (options.shard) {
+        const mine = tasks.filter((_task, index) => index % options.shard!.of === options.shard!.index);
+        writeFileSync(options.out!, JSON.stringify(mine.map((task) => playTask(options, task))));
+        return;
+    }
+    const started = Date.now();
+    const runs = options.jobs > 1 ? await runShards(options, argv) : tasks.map((task) => playTask(options, task));
+    if (options.json) writeFileSync(options.json, JSON.stringify(runs));
+    const lines = [
+        `# Store ablation: ${options.seeds} seeds x ${Object.keys(options.players).length} players x arms ${options.arms.join('/')}, cap ${options.floors} floors (${((Date.now() - started) / 1000).toFixed(0)} s)`,
+        ...reportDepth(options, runs),
+        ...reportStore(options, runs)
+    ];
+    process.stdout.write(`${lines.join('\n')}\n`);
+    const violations = runs.reduce((sum, run) => sum + run.violations, 0);
+    if (violations > 0) {
+        process.stderr.write(`Store ablation: ${violations} invariant violations (replay with yarn soak)\n`);
+        process.exitCode = 1;
+    }
+};
+
+if (/soak-store-ablation\.ts$/u.test(process.argv[1] ?? '')) void runStoreAblation(process.argv.slice(2));

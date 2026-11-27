@@ -8,9 +8,13 @@
  * enough to replay it exactly.
  */
 import { MAX_DEPTH } from '../src/shared/depth-rules';
-import { SOAK_PLAYERS, soakRun } from '../src/shared/run-soak';
+import { INFORMED_SOAK_PLAYERS, SOAK_PLAYERS, soakRun } from '../src/shared/run-soak';
+import { runStoreAblation } from './soak-store-ablation';
 
 const argv = process.argv.slice(2);
+// `yarn soak --ablate-store`: the same seeds with the store on and off, paired (`scripts/soak-store-ablation.ts`).
+const ablate = argv.includes('--ablate-store');
+if (ablate) void runStoreAblation(argv);
 const numberArg = (name: string, fallback: number): number => {
     const raw = argv.find((arg) => arg.startsWith(`--${name}=`))?.split('=')[1];
     const value = raw === undefined ? Number.NaN : Number.parseInt(raw, 10);
@@ -22,7 +26,8 @@ const floors = numberArg('floors', 40);
 const rotateDepths = argv.includes('--depths');
 
 let violations = 0;
-for (const [name, player] of Object.entries(SOAK_PLAYERS)) {
+// The informed players (ST-0) join the soak: they remember, so peeks and lit cards reach their play.
+for (const [name, player] of ablate ? [] : Object.entries({ ...SOAK_PLAYERS, ...INFORMED_SOAK_PLAYERS })) {
     const reports = Array.from({ length: seeds }, (_unused, index) =>
         soakRun({ seed: 31_337 + index * 7_919, player, playerName: name, maxFloors: floors, depth: rotateDepths ? index % (MAX_DEPTH + 1) : 0 })
     );
