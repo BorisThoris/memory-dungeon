@@ -2253,7 +2253,7 @@ const BASE_TEST_HALL_ROOMS: readonly TestHallRoom[] = [
     {
         id: 'stop-mercy',
         title: 'The stop never strands a run',
-        mechanic: 'From rules 109, once a stop, a life the purse cannot pay for is sold for the gold it holds while the bank is below its cap.',
+        mechanic: 'From rules 109, once a stop, a life the purse cannot pay for is sold for the gold it holds while the bank holds under half its cap.',
         graphMechanicIds: ['inventory.deciding_relics', 'economy.miss_bank'],
         tryThis: 'Clear the floor with one life and a thin purse, where a life costs more than you hold. The stop sells you one for what you have; a second costs the full price.',
         build: () => room(['a:e b:t', 'b:t a:e'], { level: 3, misses: 1, run: { gold: 0, storePurchases: { miss: 6 }, runRulesVersion: RELICS_DECIDE_FROM } }),
