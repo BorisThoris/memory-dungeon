@@ -1,5 +1,6 @@
 import { create } from 'zustand/react';
-import type { BoardState, CarveDirection, GraphicsQualityPreset, RealmId, TileSuit } from '../../shared/contracts';
+import type { BoardState, CarveDirection, GraphicsQualityPreset, RealmId, RelicTrigger, TileSuit } from '../../shared/contracts';
+import type { RelicTriggerBeat, RelicTriggerFeedbackItem } from '../gameplay/relicTriggerFeedbackModel';
 import { REALMS } from '../../shared/realm-rules';
 import type { GameplayEvent } from '../../shared/gameplay-core-contracts';
 import { hashStringToSeed } from '../../shared/rng';
@@ -46,7 +47,9 @@ export type ItemEffectKind =
     | 'hold'
     | 'hold_release'
     | 'ignite'
-    | 'resolve';
+    | 'resolve'
+    // A held relic firing (rules 109, `relicTriggerFeedbackModel.ts`): a ring on the cards it acted on.
+    | 'relic';
 
 export interface ItemEffect {
     /** The journal event's id: unique, so an effect plays once. */
@@ -62,6 +65,8 @@ export interface ItemEffect {
     realm?: RealmId;
     /** The Still Bell: how many of `tileIds` (first) it let go; the rest are the realm's answer. */
     freedCount?: number;
+    /** A relic firing: what it changed and how big a beat it is (`relicTriggerFeedbackModel.ts`). */
+    relic?: { effect: RelicTrigger['effect']; beat: RelicTriggerBeat };
 }
 
 /** The realm's colour for an effect, or the curio violet when the journal named no realm it knows. */
@@ -89,7 +94,9 @@ export const ITEM_EFFECT_TRAUMA: Readonly<Record<ItemEffectKind, number>> = {
     hold: 0.08,
     hold_release: 0.65,
     ignite: 0.35,
-    resolve: 0.55
+    resolve: 0.55,
+    // A relic firing is a beat to see, not a hit to feel: it never shakes the board.
+    relic: 0
 };
 
 const cardsOf = (board: BoardState | null | undefined, tileId: string): string[] => {
@@ -216,6 +223,24 @@ export const verbItemEffect = (
             return { key, kind, tileIds: spreadTileIds(hidden) };
     }
 };
+
+/** A relic's ring takes the palette's gold and paper, or ice for knowledge (the effects rules: no new hues). */
+const RELIC_EFFECT_TINT: Readonly<Record<RelicTrigger['effect'], string>> = {
+    life: '#fff1c4',
+    free_miss: '#fff1c4',
+    cap: '#fff1c4',
+    reveal: '#e8f6ff',
+    light: '#e8f6ff',
+    time: '#e8f6ff',
+    gold: '#ffd56a',
+    score: '#ffd56a'
+};
+
+/** The board effect of a relic firing on cards; null when it acted on none. */
+export const relicTriggerItemEffect = (item: Pick<RelicTriggerFeedbackItem, 'seq' | 'effect' | 'beat' | 'tileIds'>, runKey: string | number): ItemEffect | null =>
+    item.tileIds.length === 0
+        ? null
+        : { key: `relic:${runKey}:${item.seq}`, kind: 'relic', tileIds: spreadTileIds(item.tileIds), relic: { effect: item.effect, beat: item.beat } };
 
 export interface ItemEffectAnchor {
     x: number;
@@ -473,6 +498,23 @@ export const itemEffectRecipe = ({
             break;
         case 'gambit':
             break;
+        case 'relic': {
+            // Line, not fill: a hairline ring on the table under each card the relic acted on, in
+            // proportion to the beat; a big beat rings twice and lifts a few glints at the card's
+            // edge. Cards shown or lit are being read, so they get the ring alone (nothing over a face).
+            const beat = effect.relic?.beat ?? 'small';
+            const tint = RELIC_EFFECT_TINT[effect.relic?.effect ?? 'score'] ?? '#fff1c4';
+            const read = effect.relic?.effect === 'reveal' || effect.relic?.effect === 'light';
+            // Medium juice: the big ring is a peek's and a half, well under a bomb's (looked at 2026-11-27).
+            const ring = beat === 'big' ? 0.36 : beat === 'medium' ? 0.26 : 0.18;
+            at.forEach((anchor, index) => {
+                const delay = index * 0.04;
+                shockwave(anchor, ring, `relic-ring${index}`, delay);
+                if (beat === 'big') shockwave(anchor, ring * 0.6, `relic-echo${index}`, delay + 0.16);
+                if (!read && beat !== 'small') motes(anchor, 'spark', tint, beat === 'big' ? 0.55 : 0.35, `relic-glint${index}`, delay, 0.8);
+            });
+            break;
+        }
     }
     return { bursts, arcs };
 };

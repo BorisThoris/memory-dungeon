@@ -181,6 +181,7 @@ import { COLOSSUS_COPY, colossusBeatLine, colossusCalloutSub } from '../copy/col
 import { colossusElement } from '../../shared/colossus-rules';
 import { ColossusCard } from './ColossusCard';
 import { OddCardLegend } from './OddCardLegend';
+import { RelicTriggerChips } from './RelicTriggerChips';
 import { FOLD_LEGEND_ENTRY, LAYERS_LEGEND_ENTRY, hourglassAnnouncement, hourglassCalloutSub, ODD_CARD_COPY, oddCardLegend } from '../copy/oddCardBeat';
 import { canIgniteZone, isZoneActive, zoneFlipsLeft, zonePairsAvailable } from '../../shared/zone-rules';
 import { canCashIn, comboCashInActive, comboPotHasValue, runComboPot } from '../../shared/combo-cash-in-rules';
@@ -2610,6 +2611,8 @@ const GameScreen = ({ achievements, run, suppressStatusOverlays = false }: GameS
                                     ) : null}
                                 </div>
                             ) : null}
+                            {/* A held relic firing (R5-R6): a chip under the HUD and a ring on its cards. */}
+                            <RelicTriggerChips run={run} reduceMotion={reduceMotion} />
                             {distractionHudOn ? (
                                 <div
                                     aria-hidden="true"
