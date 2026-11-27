@@ -82,7 +82,7 @@ are marked **checked**.
 | ID | What |
 |---|---|
 | SR-D1 | **No CI.** `.github/workflows/` holds only the project-meta jobs. Add a workflow on the self-hosted WSL runners (labels `self-hosted, Linux, X64, wsl`, already serving BBeats) for `typecheck`, `vitest run`, `gate:systems` and `ai:model:check` on pushes to `main`. Keep it light while BBeats jobs run. |
-| SR-D2 | A packaged smoke test in the isolated window station (the `scripts/qa-steam-shell.mjs` pattern from Ringer 3D): the `dir` build starts, a run reaches floor 2, the save is written, the crash log is empty. Record each pass in `docs/qa/steam-package-smoke-checklist.md`. |
+| SR-D2 | A packaged smoke test in the isolated window station (the `scripts/qa-steam-shell.mjs` pattern from Ringer 3D): the `dir` build starts, a run reaches floor 2, the save is written, the crash log is empty. Record each pass in `docs/qa/steam-package-smoke-checklist.md`. Time the "Dealing the board" loading screen on a cold start: it waits for every asset (`preloadRunAssets.ts`), and on 2026-11-27 four of five playtest runs on the VM's dev server timed out on it at 30 s (`startClassicFromMenu`). The 2026-11-18 audit blamed a dev-server stall for the same kind of hang; the packaged build on a Deck-class machine has not been timed. |
 | SR-D3 | Reconcile the stale docs in one pass: `STEAM_READINESS.md` (17 achievements, "no second language", Electron 41), `RELEASE_CHECKLIST.md` (20 achievements, "languages undecided"), `LEADERBOARDS_DEFERRAL.md` (deferred, though a global record ships), `STEAM_DEMO_CYCLE.md` §3.1 ("main does not compile"; check it). |
 | SR-D4 | `Settings.debugFlags` (board reveal) can be set by an imported save: strip it on import in release builds. `?combo2=1` and `?pace=fast` reach only the web build (`app://` never sees them): fine, but say so in a comment. |
 | SR-D5 | A release rollback recipe: Steam branch `beta` for each candidate, `default` only after the smoke test; keep the previous build id to set live again. |
@@ -127,6 +127,9 @@ From the market review and the store and traits redesign:
    game) apply again before launch: decide which systems a first run meets, and in what order.
 3. **The first session** (the October plan's open item, still open): a cold player causes a cascade in the
    first 90 seconds and wants run two.
+4. **The end of a run says it twice**: the run-end cinematic offers Play again, Rematch, Main menu and Results,
+   then the results screen offers Play again, Rematch and Main menu again (playtest screenshots 2026-11-27).
+   One of the two should carry the choices.
 
 ## Timeline (February target; the June fallback moves every date by about 17 weeks)
 

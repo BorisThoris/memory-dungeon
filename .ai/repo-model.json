@@ -1359,8 +1359,8 @@
     {
       "path": "docs/product/STEAM_RELEASE_PLAN_2026-11-27.md",
       "category": "documentation",
-      "bytes": 16236,
-      "sha256": "57611159b40863b1b4b9f0e36f90ec548445af566fd2552d6bff32ee4bdae548"
+      "bytes": 16867,
+      "sha256": "adb980c131337551fb0bf222d952969e787ca6660714ac5e8fe91d5acc2c5eaa"
     },
     {
       "path": "docs/product/steam-audit-2026-10-22/all-checkboxes.csv",
@@ -1401,8 +1401,8 @@
     {
       "path": "docs/product/STORE_TRAITS_REDESIGN_2026-11-27.md",
       "category": "documentation",
-      "bytes": 15735,
-      "sha256": "3d37d8d8feaee27a1ec7c93790209a9e3eed72a1ab862aec23ab4b3bf85329ae"
+      "bytes": 15906,
+      "sha256": "75c70ea17f30da8e60e20b501e3b93034f8d1d0c587988d87b37169b56001243"
     },
     {
       "path": "docs/product/TASK_RECONCILIATION_2026-10-22.md",

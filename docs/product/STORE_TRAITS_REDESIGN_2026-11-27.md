@@ -49,7 +49,9 @@ does not record gold held at each stop or the stop at which the fourth relic was
 1. **The economy runs away.** Prices are fixed at 3-30 gold. The median average-player run earns about 45 gold a
    floor (about 135 between stops) and the median careful run about 105 (about 315), so even the poorest runs
    (about 12 a floor) can afford a relic at every stop, and the good ones cannot spend what they earn: the build
-   multiplier multiplies the clear's gold too (rules 101). **A store whose prices never bind has no decisions.** The leaders avoid
+   multiplier multiplies the clear's gold too (rules 101). The playtest shows it on screen: its sloppy player
+   (`e2e/playtest.spec.ts`, run 2026-11-27) opened the first stop, floor 3, with 41 gold against a shelf priced
+   3-9. **A store whose prices never bind has no decisions.** The leaders avoid
    it on purpose: Slay the Spire 2 took gold-generating relics out of its shop (market review §4, "Don't").
 2. **A run sees few relic decisions.** The median soak run reaches four or five stops, and almost every run fills
    its four slots before it ends, so a run makes four relic choices from twelve-relic shelves of three, with
