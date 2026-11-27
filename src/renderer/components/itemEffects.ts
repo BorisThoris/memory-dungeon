@@ -505,7 +505,8 @@ export const itemEffectRecipe = ({
             const beat = effect.relic?.beat ?? 'small';
             const tint = RELIC_EFFECT_TINT[effect.relic?.effect ?? 'score'] ?? '#fff1c4';
             const read = effect.relic?.effect === 'reveal' || effect.relic?.effect === 'light';
-            const ring = beat === 'big' ? 0.5 : beat === 'medium' ? 0.34 : 0.22;
+            // Medium juice: the big ring is a peek's and a half, well under a bomb's (looked at 2026-11-27).
+            const ring = beat === 'big' ? 0.36 : beat === 'medium' ? 0.26 : 0.18;
             at.forEach((anchor, index) => {
                 const delay = index * 0.04;
                 shockwave(anchor, ring, `relic-ring${index}`, delay);
