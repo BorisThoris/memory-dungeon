@@ -145,7 +145,8 @@ export type StoreRun = Pick<
  * **A stop never strands a run** (rules 109, R11 of `docs/product/PLAYER_RESEARCH_2026-11-27.md`). Hidden
  * mercy, kept small: once a stop, when the bank is below its cap and the gold held will not pay for a life, the
  * stop sells that life for the gold held, whatever it is - nothing at all on an empty purse. The price climbs
- * for the next one as any purchase does, and a Depth that sells no lives still sells none.
+ * for the next one as any purchase does, and a Depth that sells no lives still sells none. Hidden, as R11 asks:
+ * the row shows only its lower price, never a line saying why.
  */
 export const missMercyOffered = (run: StoreRun, price: number): boolean => {
     if (!relicsDecide(run) || run.storeMercyFloor === (run.board?.level ?? 0)) return false;
@@ -259,7 +260,6 @@ export const storeOffer = (run: StoreRun): StoreOfferRow[] =>
         // The relic slots (DGE-013): a relic not yet held needs a free slot; ranks of a held one do not.
         if (blocked === null && isRelicId(item.id) && !hasRelic(run, item.id) && relicSlotsFull(run)) blocked = 'slots';
         if (blocked === null && runGold(run) < price) blocked = 'gold';
-        if (mercy) body = tr`${body} At this stop, yours for the gold you hold.`;
         return { id: item.id, title: item.title, body, price, blocked, kind: item.kind, rank, goldShortfall: Math.max(0, price - runGold(run)), ...(essenceCost === undefined ? {} : { essenceCost, essenceHeld }), ...(mercy ? { mercy: true as const } : {}) };
     });
 
