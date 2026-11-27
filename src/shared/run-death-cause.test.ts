@@ -36,8 +36,11 @@ describe('run death cause', () => {
         expect(cause).toMatchObject({ kind: 'miss_bank', floor: 1, pairs: 2, floorMisses: 3, wouldHaveHelped: null });
         expect(cause.livesCap).toBeGreaterThan(0);
         const text = runDeathCauseText(cause);
-        expect(text.cause).toBe(`You ran out of misses on floor 1: its 2 pairs charged 3 misses, and your bank held ${cause.livesCap} at most.`);
+        expect(text.cause).toBe('You ran out of misses on floor 1: its 2 pairs charged 3 misses.');
         expect(text.help).toBeNull();
+        // The cap is named only when the floor charged past it.
+        const past = runDeathCause({ ...dieOfMisses(), stats: { ...dieOfMisses().stats, tries: cause.livesCap! + 2 } })!;
+        expect(runDeathCauseText(past).cause).toBe(`You ran out of misses on floor 1: its 2 pairs charged ${cause.livesCap! + 2} misses, more than the ${cause.livesCap} your bank can hold.`);
     });
 
     it('names the peeks and bombs still in hand', () => {

@@ -162,9 +162,11 @@ const causeSentence = (cause: RunDeathCause): string => {
     const { floor } = cause;
     switch (cause.kind) {
         case 'miss_bank':
-            return cause.pairs != null && cause.livesCap != null && cause.floorMisses > 0
-                ? tr`You ran out of misses on floor ${floor}: its ${cause.pairs} pairs charged ${misses(cause.floorMisses)}, and your bank held ${cause.livesCap} at most.`
-                : tr`You ran out of misses on floor ${floor}.`;
+            if (cause.pairs == null || cause.floorMisses <= 0) return tr`You ran out of misses on floor ${floor}.`;
+            // The bank's cap is named only when the floor charged past it: a full bank could not have carried it.
+            return cause.livesCap != null && cause.floorMisses > cause.livesCap
+                ? tr`You ran out of misses on floor ${floor}: its ${cause.pairs} pairs charged ${misses(cause.floorMisses)}, more than the ${cause.livesCap} your bank can hold.`
+                : tr`You ran out of misses on floor ${floor}: its ${cause.pairs} pairs charged ${misses(cause.floorMisses)}.`;
         case 'warden_par':
             return tr`The Warden's floor charges a miss for every turn past its par of ${cause.parTurns ?? 0}, and the run ended on turn ${cause.turns ?? 0} of floor ${floor}.`;
         case 'contract_limit':
