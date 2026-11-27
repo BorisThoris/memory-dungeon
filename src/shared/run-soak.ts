@@ -150,11 +150,11 @@ export const SOAK_PLAYERS: Readonly<Record<'careful' | 'average' | 'sloppy' | 'w
 export const INFORMED_SOAK_PLAYERS: Readonly<Record<'informed-average' | 'informed-careful', SoakPlayer>> = {
     'informed-average': {
         missRate: 0.18, bombRate: 0.6, peekRate: 0.8, shuffleRate: 0, zoneRate: 0.5, elementRate: 0.6, buyer: 'planned',
-        memory: { capacity: 8, studyMsPerCard: 600, studyCeiling: 0.8, encodeSeen: 0.85, forgetPerTurn: 0.06, slip: 0.04 }
+        memory: { capacity: 24, studyMsPerCard: 180, studyCeiling: 0.9, encodeSeen: 0.85, forgetPerTurn: 0.02, slip: 0.04 }
     },
     'informed-careful': {
         missRate: 0.05, bombRate: 0.6, peekRate: 0.8, shuffleRate: 0, zoneRate: 0.5, elementRate: 0.9, buyer: 'planned',
-        memory: { capacity: 14, studyMsPerCard: 350, studyCeiling: 0.92, encodeSeen: 0.95, forgetPerTurn: 0.03, slip: 0.015 }
+        memory: { capacity: 48, studyMsPerCard: 70, studyCeiling: 0.98, encodeSeen: 1, forgetPerTurn: 0.004, slip: 0.01 }
     }
 };
 
@@ -311,7 +311,9 @@ export interface SoakStopRecord {
 export interface SoakRelicRecord {
     offered: number;
     affordable: number;
+    /** Purchases (a ranked relic can be bought again at one stop), and stops it was bought at. */
     bought: number;
+    boughtAtStops: number;
     /** The other affordable relics on the shelf each time it was bought. */
     over: Partial<Record<RelicId, number>>;
     boughtFloor: number | null;
@@ -1250,10 +1252,11 @@ export const soakRun = ({
     // The store ledger (R14, ST-1, R11): none of it draws a die, so the players above play as they always did.
     const relicLedger: Partial<Record<RelicId, SoakRelicRecord>> = {};
     const ledgerOf = (id: RelicId): SoakRelicRecord =>
-        (relicLedger[id] ??= { offered: 0, affordable: 0, bought: 0, over: {}, boughtFloor: null, firstTriggerFloor: null, triggers: 0, heldAtEnd: false });
+        (relicLedger[id] ??= { offered: 0, affordable: 0, bought: 0, boughtAtStops: 0, over: {}, boughtFloor: null, firstTriggerFloor: null, triggers: 0, heldAtEnd: false });
     for (const id of RELIC_IDS) ledgerOf(id);
     const stops: SoakStopRecord[] = [];
     let fourthRelicStop: number | null = null;
+    const lastStopBought = new Map<RelicId, number>();
     let evolutionsOffered = 0;
     const floorStarts: SoakRunReport['floorStarts'] = [];
     let missesPaidThisFloor = 0;
@@ -1269,6 +1272,10 @@ export const soakRun = ({
         const record = ledgerOf(id);
         record.bought += 1;
         record.boughtFloor ??= before.board?.level ?? 0;
+        if (lastStopBought.get(id) === stops.length) return;
+        // What it was taken over is read once a stop: the first purchase there was the choice.
+        lastStopBought.set(id, stops.length);
+        record.boughtAtStops += 1;
         for (const row of storeOffer(before)) if (row.id !== id && row.blocked === null && isRelicId(row.id) && armSells(storeArm, row)) record.over[row.id] = (record.over[row.id] ?? 0) + 1;
     };
     const fresh = (now: readonly string[] | undefined, was: readonly string[] | undefined): string[] => {

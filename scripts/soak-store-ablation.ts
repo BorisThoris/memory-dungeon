@@ -237,7 +237,7 @@ const reportStore = (options: Options, runs: readonly AblationRun[]): string[] =
                 String(sum((r) => r.offered)),
                 String(sum((r) => r.affordable)),
                 String(sum((r) => r.bought)),
-                pct(sum((r) => r.bought), sum((r) => r.affordable)),
+                pct(sum((r) => r.boughtAtStops), sum((r) => r.affordable)),
                 topOver || '-',
                 String(sum((r) => r.triggers)),
                 lags.length > 0 ? `${fixed(median(lags))} (n${lags.length})` : '-',
@@ -245,7 +245,7 @@ const reportStore = (options: Options, runs: readonly AblationRun[]): string[] =
                 fixed(mean(notHeld))
             ];
         });
-        out.push('\nPer relic (R14): offered = on a shelf unowned; pick = bought / affordable; lag = floors from purchase to first trigger.');
+        out.push('\nPer relic (R14): offered = stops it was on the shelf, not owned or maxed; bought = purchases (ranks included); pick = stops bought at / stops affordable; lag = floors from purchase to first trigger.');
         out.push(table(['relic', 'offered', 'afford', 'bought', 'pick', 'bought over (top 2)', 'triggers', 'lag med', 'depth held', 'depth not'], relicRows));
 
         // ST-1: per stop index.

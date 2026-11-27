@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
 import { createNewRun } from './game';
-import { SOAK_INVARIANTS, SOAK_PLAYERS, soakRun } from './run-soak';
+import { INFORMED_SOAK_PLAYERS, SOAK_INVARIANTS, SOAK_PLAYERS, soakRun } from './run-soak';
+import { RELIC_IDS } from './run-relic-rules';
 
 const SOAK_SEEDS = Number(process.env.RUN_SOAK_SEEDS ?? 12);
 
@@ -21,6 +22,32 @@ describe('the run soak', () => {
             expect(reports.reduce((sum, report) => sum + report.floorsCleared, 0)).toBeGreaterThan(SOAK_SEEDS);
         });
     }
+
+    it('plays the informed players clean, from what they remember, and keeps the store ledger (ST-0, ST-1, R14)', () => {
+        for (const [name, player] of Object.entries(INFORMED_SOAK_PLAYERS)) {
+            const reports = Array.from({ length: 4 }, (_unused, index) => soakRun({ seed: 7_001 + index * 104_729, player, playerName: name, maxFloors: 10 }));
+            const violations = reports.flatMap((report) => report.violations);
+            expect(violations, JSON.stringify(violations.slice(0, 3), null, 2)).toEqual([]);
+            // It turns remembered partners and guesses the rest, and it shops by its plan.
+            expect(reports.every((report) => report.memory != null && report.memory.rememberedTurns > 0 && report.memory.guessTurns > 0)).toBe(true);
+            expect(reports.some((report) => report.memory!.peeks > 0), `${name} never peeked`).toBe(true);
+            expect(reports.some((report) => report.purchases > 0 && report.stops.length > 0)).toBe(true);
+            // The ledger names every relic, and each stop its gold and shelf; the bank is read at every floor's start.
+            for (const report of reports) {
+                expect(Object.keys(report.relicLedger)).toEqual(expect.arrayContaining([...RELIC_IDS]));
+                expect(report.floorStarts.length).toBeGreaterThan(report.floorsCleared);
+                for (const stop of report.stops) expect(stop.gold).toBeGreaterThanOrEqual(0);
+            }
+        }
+        // The store off buys nothing; the same seed, player and arm play the same run.
+        const careful = INFORMED_SOAK_PLAYERS['informed-careful'];
+        const off = soakRun({ seed: 7_001, player: careful, playerName: 'informed-careful', maxFloors: 10, storeArm: 'none' });
+        expect(off.purchases).toBe(0);
+        expect(Object.values(off.relicLedger).every((record) => record!.bought === 0)).toBe(true);
+        expect(JSON.stringify(soakRun({ seed: 7_001, player: careful, playerName: 'informed-careful', maxFloors: 10, storeArm: 'none' }))).toBe(JSON.stringify(off));
+        // Legacy players carry no memory report.
+        expect(soakRun({ seed: 7_001, player: SOAK_PLAYERS.average, playerName: 'average', maxFloors: 2 }).memory).toBeNull();
+    });
 
     it('plays the planned player as planned: a stack of five held before the release', () => {
         const reports = Array.from({ length: SOAK_SEEDS }, (_unused, index) =>
