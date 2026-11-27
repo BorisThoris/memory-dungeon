@@ -31,6 +31,8 @@ export const RUN_END_REPLAY_HOLD_MS = 900;
 
 export interface RunEndCinematicProps {
     comparison?: string | null;
+    /** What ended a dead run and what in reach would have helped (`run-death-cause.ts`, R12); absent for a run that did not die. */
+    deathLine?: { cause: string; help: string | null } | null;
     summary: Pick<RunSummary, 'totalScore' | 'highestLevel' | 'bestStreak'>;
     reason: RunEndReason | null | undefined;
     runSeed: number;
@@ -41,7 +43,7 @@ export interface RunEndCinematicProps {
     onReplayStamp?: (stage: number) => void;
 }
 
-export function RunEndCinematic({ summary, reason, runSeed, personalBest, actions, reduceMotion, comparison, onReplayStamp }: RunEndCinematicProps) {
+export function RunEndCinematic({ summary, reason, runSeed, personalBest, actions, reduceMotion, comparison, deathLine, onReplayStamp }: RunEndCinematicProps) {
     const temper = comboHeatThemeForSeed(runSeed);
     const verdict = runEndVerdict(reason);
     const replay = runEndComboReplay(summary.bestStreak, temper);
@@ -97,6 +99,13 @@ export function RunEndCinematic({ summary, reason, runSeed, personalBest, action
                     <div className={styles.held} data-testid="run-end-cinematic-held">
                         <h1 className={styles.heldVerdict}>{verdict}</h1>
                         <span className={styles.heldLine}>{runEndScoreLine(summary.totalScore, summary.highestLevel)}</span>
+                        {/* R12: the death names its cause, and what in reach would have helped, as the choices come up. */}
+                        {deathLine ? (
+                            <p className={styles.deathLine} data-testid="run-end-cinematic-death">
+                                {deathLine.cause}
+                                {deathLine.help ? <span className={styles.deathHelp}> {deathLine.help}</span> : null}
+                            </p>
+                        ) : null}
                         {comparison ? <p className={styles.comparison} data-testid="rematch-comparison">{comparison}</p> : null}
                     </div>
                     <div className={styles.choices} data-testid="run-end-cinematic-choices" role="group" aria-label={tr.s("What next")}>
