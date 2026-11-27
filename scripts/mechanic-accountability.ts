@@ -258,6 +258,10 @@ export const MECHANIC_CENSUS_EXEMPTIONS: Record<string, MechanicCensusExemption>
         generation: 262,
         reason: 'Relics are only bought at the store and the census players never shop. The whole-run soak requires a relic to be bought, and the Deep Pockets and Long Look rooms walk their effects.'
     },
+    'inventory.deciding_relics': {
+        generation: 294,
+        reason: 'The rules-109 relics act only once bought at the stop, and the census players never shop. Their own hall rooms walk each one at two seeds, the unit tests hold the once-a-floor limits and the cap, and the whole-run soak buys them.'
+    },
     'board.element_groups': {
         generation: 267,
         reason: 'A cast happens on realm floors and the census builds realm-free floors to measure the pair curve. The whole-run soak counts casts and requires them, and was used to set the holds (popped groups only, one card, one turn of frost); four test hall rooms walk fire, water, frost and grove.'

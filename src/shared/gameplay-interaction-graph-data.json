@@ -1865,6 +1865,49 @@
             ]
         },
         {
+            "id": "inventory.deciding_relics",
+            "label": "Relics That Decide the Run",
+            "kind": "inventory",
+            "role": "from_rules_109_the_hearts_the_dial_and_second_wind_light_or_show_cards_give_lives_back_or_forgive_a_miss_within_the_floor",
+            "evidence": [
+                "src/shared/relic-decide-rules.ts",
+                "src/shared/relic-match-rules.ts",
+                "src/shared/relic-trigger-log.ts",
+                "src/shared/miss-bank.ts",
+                "src/shared/board-turn-transition.ts",
+                "src/shared/flurry-rules.ts"
+            ],
+            "reads": [
+                "relics",
+                "tileStates",
+                "flippedTileIds",
+                "flurryGrabsThisFloor",
+                "relicUsesThisFloor",
+                "relicTriggers",
+                "missBank",
+                "runSeed"
+            ],
+            "writes": [
+                "missBank",
+                "lanternLitTileIds",
+                "relicUsesThisFloor",
+                "relicTriggers"
+            ],
+            "enables": [],
+            "blocks": [],
+            "softlockGuards": [
+                "lives-never-past-the-cap",
+                "once-a-floor-limits",
+                "hidden-cards-only",
+                "a-floor-clearing-match-fires-nothing"
+            ],
+            "tests": [
+                "src/shared/relic-decide-rules.test.ts",
+                "src/shared/relic-design-rules.test.ts",
+                "src/shared/test-hall-rooms.test.ts"
+            ]
+        },
+        {
             "id": "hazard.skittish_cards",
             "label": "Skittish Cards",
             "kind": "hazard",
@@ -4714,6 +4757,12 @@
             "target": "feedback.gameplay_hud",
             "kind": "displays",
             "label": "the bell tool and count, the ring over the freed cards, the answer, and the bell"
+        },
+        {
+            "source": "inventory.deciding_relics",
+            "target": "feedback.gameplay_hud",
+            "kind": "displays",
+            "label": "each relic firing on the board, sized to what it did: the lit and shown cards, the life given back, the miss forgiven"
         }
     ],
     "coverage": {

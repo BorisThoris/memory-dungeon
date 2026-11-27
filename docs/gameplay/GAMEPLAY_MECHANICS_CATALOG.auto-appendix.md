@@ -1,20 +1,20 @@
 # Gameplay mechanics — machine snapshot
 
-**Generated:** 2026-11-12T00:01:23.363Z
+**Generated:** 2026-11-27T19:57:46.490Z
 
 > Regenerate with `yarn docs:mechanics-appendix`. Do not edit by hand.
 
 | Constant / count | Value |
 | --- | --- |
-| `GAME_RULES_VERSION` | 108 |
-| `ENCYCLOPEDIA_VERSION` | 139 |
+| `GAME_RULES_VERSION` | 109 |
+| `ENCYCLOPEDIA_VERSION` | 140 |
 | Mutator entries (`MUTATOR_CATALOG`) | 13 |
 | Achievement entries (`ACHIEVEMENT_CATALOG`) | 31 |
 | `GameMode` codex ids | endless |
 
 ## System refinement ledger
 
-Every system in the game, with the last generation that passed over it. 74 changed, 22 confirmed already in their refined state, 1 removed outright.
+Every system in the game, with the last generation that passed over it. 75 changed, 22 confirmed already in their refined state, 1 removed outright.
 
 | System | Verdict | Gen | What was found |
 | --- | --- | --- | --- |
@@ -112,6 +112,7 @@ Every system in the game, with the last generation that passed over it. 74 chang
 | `progression.store_stop` | changed | 261 | Rules 100 (2026-10-28): the stop is the player’s again - the automatic camp (rules 61) stops buying, and every third floor the stop opens with misses, a peek, a bomb and three relics drawn from the seed out of twelve, and any evolution on offer; Descend goes on. Before it every deep run bought the same four relics (240 over 60 careful soak runs). Rules 58 replace elemental purchases with camp every third floor. Gold buys three ranked run upgrades or misses, peeks and bombs. Descriptions show each next benefit and exact shortfall. The practice room buys Long Look; the soak verifies spending and the new economy. |
 | `power.bomb` | changed | 261 | Rules 51 start normal runs with one bomb. Aim it with one face-up card, and its pair goes with no turn, miss or score, never the floor’s last pair. Rules 58 camps replenish bombs with gold; rules 55–57 retain their historical elemental economy. The soak holds every bomb to costing exactly one charge. |
 | `inventory.relics` | changed | 261 | Rules 100 (2026-10-28): relics that grow - eight new ones (four Hearts, Minted Halo, Frenzy Dial, Glass Crown, Interest Coin), each multiplying every match by something the run does, and multiplying each other. The owner asked for a build that snowballs; in the 60-seed soak the careful player’s build peaked at ×24.6 and the planned player’s at ×46.9. Rules 76 (2026-10-21, DGE-013): four relic slots (RELIC_SLOTS); the camp never buys a fifth, and the Purse on a full set names the relic it replaces, its ranks gone with it. Today the camp sells three ranked relics and a Curio the Purse, so the ceiling is met but not passed; it is the ground DGE-014’s evolutions stand on. Rules 58 camps sell three ranks of Long Look, Deep Pockets and Gilded Chain. Ranks add study time, miss capacity or gold on every fifth consecutive match. Gold and ranks persist across floors and reset with a new run. Historical relics remain effective under their original rules. |
+| `inventory.deciding_relics` | changed | 294 | Rules 109 (2026-11-27): relics that decide the run. The store ablation found store-on and store-off reached the same depth, because most relics multiplied score and a run ends on the one floor whose misses pass the bank’s cap. So the four Hearts became four different relics acting on that floor - the Cinder Heart lights the cards beside an Ember match, the Tide Heart forgives two misses a floor that turn a Tide card, the Moss Heart gives a lost life back on a Moss match twice a floor, the Bone Heart shows one card on a Bone match - the Frenzy Dial holds a life above the cap for every two Flurry grabs (up to two a floor), and Second Wind forgives one miss a floor. Each records a trigger the board shows. Twin Hearts, the Gilded Heart and the Hearts’ and Dial’s awakenings retire with the score rule they read. A stop sells a life once at the gold held when the purse is short and the bank is not full (R11). Older rules are untouched. |
 | `surface.codex` | changed | 261 | Eleven entries still taught Destroy and Stray the day after both were removed: findables, powers, dense pickups, shifting spotlight, charges, perfect memory, recall focus, the scholar objective and the scholar contract. Gen 213 re-read the glossary against the powers that exist and found nothing left teaching either. |
 | `surface.audio` | changed | 261 | Two sampled effects and their manifest rows went with the powers that played them, along with the OGG and WAV files. The audio coverage gate confirms every remaining cue has a manifest entry and a file, and Gen 213 re-read the manifest: eleven entries, none of them named for a power that no longer exists. |
 | `surface.removed_powers` | removed | 261 | Destroy could never be pressed - no code path grants a charge - and Stray had only one legal target left, the wild joker, so pressing it deleted the player’s own wild match. Recorded in docs/REMOVED_POWERS.md, and Gen 213 re-greps both charge fields to prove the removal has not quietly come back. |

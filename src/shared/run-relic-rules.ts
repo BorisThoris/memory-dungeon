@@ -1,6 +1,8 @@
 import { plural, tr } from './i18n';
 import type { RelicId, RunState } from './contracts';
 import { SNOWBALL_RELICS } from './snowball-relic-rules';
+import { RELIC_BODIES_FROM_109, SECOND_WIND_RELIC } from './relic-decide-rules';
+import { relicsDecide } from './relic-design-rules';
 
 /**
  * Relics, back - bought, not drafted.
@@ -107,14 +109,27 @@ export const CURIO_RELIC_IDS: readonly RelicId[] = ['misers_purse'];
 export const misersPurseGold = (run: Pick<RunState, 'relics'>, gold: number): number =>
     (run.relics ?? []).includes('misers_purse') ? gold * MISERS_PURSE_GOLD_MULTIPLIER : gold;
 
+/** Relics only the rules-109 shelf sells (`relic-decide-rules.ts`): kept out of every older list so older shelves draw as they did. */
+export const DECIDING_RELICS: readonly RelicDefinition[] = [SECOND_WIND_RELIC];
+
 // The relics that grow (rules 100) are relics too: held, slotted and given up the same way. The legacy shelves never see them.
-export const RELIC_IDS: readonly RelicId[] = [...RELICS.map((relic) => relic.id), ...SNOWBALL_RELICS.map((relic) => relic.id)];
+export const RELIC_IDS: readonly RelicId[] = [...RELICS.map((relic) => relic.id), ...SNOWBALL_RELICS.map((relic) => relic.id), ...DECIDING_RELICS.map((relic) => relic.id)];
 
 export const isRelicId = (value: unknown): value is RelicId => RELIC_IDS.includes(value as RelicId);
 
 export const hasRelic = (run: Pick<RunState, 'relics'>, id: RelicId): boolean => (run.relics ?? []).includes(id);
 
-export const relicDefinition = (id: RelicId): RelicDefinition => RELICS.find((relic) => relic.id === id) ?? SNOWBALL_RELICS.find((relic) => relic.id === id)!;
+export const relicDefinition = (id: RelicId): RelicDefinition =>
+    RELICS.find((relic) => relic.id === id) ?? SNOWBALL_RELICS.find((relic) => relic.id === id) ?? DECIDING_RELICS.find((relic) => relic.id === id)!;
+
+/**
+ * A relic's name and words as the run's rules have it: from rules 109 the Hearts and the Frenzy Dial act on
+ * the floor rather than the score (`relic-decide-rules.ts`), and say so in one clause each (R4).
+ */
+export const relicText = (id: RelicId, run: Partial<Pick<RunState, 'runRulesVersion'>>): { title: string; body: string } => {
+    const definition = relicDefinition(id);
+    return { title: definition.title, body: (relicsDecide(run) ? RELIC_BODIES_FROM_109[id] : undefined) ?? definition.body };
+};
 
 /** Rules 58: camp upgrades have three ranks, bought with gold and kept for this run. */
 export const CAMP_RULES_VERSION = 58;

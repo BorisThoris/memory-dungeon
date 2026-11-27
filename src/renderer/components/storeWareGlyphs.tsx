@@ -132,6 +132,16 @@ const glyphs: Partial<Record<StoreItemId, ReactElement>> = {
             <path d="M20 16 L20 5 M15 10 L20 5 L25 10" fill="none" stroke={CYAN} strokeLinecap="round" strokeWidth="2" />
             <ellipse cx="20" cy="20.5" fill="#fff1c2" rx="4" ry="1.3" />
         </g>
+    ),
+    // Second Wind (rules 109): a breath curling up off a stone, the miss it lets go.
+    second_wind: (
+        <g>
+            <ellipse cx="20" cy="33" fill={GOLD_DARK} rx="10" ry="3" />
+            <path d="M12 31 Q20 26 28 31 Z" fill={PARCHMENT} stroke={INK} strokeOpacity="0.5" strokeWidth="1" />
+            <path d="M14 25 C8 20 12 12 19 14 C24 15 23 21 19 20" fill="none" stroke={CYAN} strokeLinecap="round" strokeWidth="2.2" />
+            <path d="M21 22 C27 19 30 12 25 8 C22 6 18 8 20 11" fill="none" stroke={CYAN} strokeLinecap="round" strokeOpacity="0.75" strokeWidth="1.8" />
+            <circle cx="26" cy="15" fill="#ffffff" fillOpacity="0.6" r="1.2" />
+        </g>
     )
 };
 

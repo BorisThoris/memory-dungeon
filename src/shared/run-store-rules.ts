@@ -3,7 +3,8 @@ import { DEPTH_STORE_PRICE_SHARE, depthHas } from './depth-rules';
 import type { ChainTier } from './chain-tier-rules';
 import type { RunState } from './contracts';
 import { grantMisses, missBankCap, missesLeft } from './miss-bank';
-import { hasRelic, isRelicId, RELICS, usesCampUpgrades, isCampUpgrade, relicRank, campUpgradeBenefit, CAMP_UPGRADE_MAX_RANK, CANDLE_RANKS_FROM, relicSlotsFull, type RelicId } from './run-relic-rules';
+import { hasRelic, isRelicId, RELICS, usesCampUpgrades, isCampUpgrade, relicRank, campUpgradeBenefit, CAMP_UPGRADE_MAX_RANK, CANDLE_RANKS_FROM, relicSlotsFull, DECIDING_RELICS, relicText, type RelicId } from './run-relic-rules';
+import { relicsDecide, RELICS_DECIDE_FROM } from './relic-design-rules';
 import { runNonNegativeInteger } from './run-number-guards';
 import { createMulberry32, hashStringToSeed, shuffleWithRng } from './rng';
 import { essenceOf, focusOf, FOCUS_EFFECTS, FOCUS_ESSENCE_COST, PRIME_ESSENCE_COST, isElementalStoreId, storeElement, usesElementalLoot, type ElementalStoreId } from './elemental-loot-rules';
@@ -120,15 +121,39 @@ export const SNOWBALL_STORE_ITEMS: readonly StoreItemDefinition[] = SNOWBALL_REL
 export const STOP_RELIC_OFFER = 3;
 const onStopChoice = (rulesVersion: number | undefined): boolean => (rulesVersion ?? 0) >= SNOWBALL_RELICS_FROM;
 
+/**
+ * Relics that decide the run (`relic-decide-rules.ts`, rules 109): the relics that grow say what they do on
+ * these rules, and the shelf sells Second Wind too.
+ */
+const DECIDING_STORE_ITEMS: readonly StoreItemDefinition[] = [
+    ...SNOWBALL_STORE_ITEMS.map((item) => (isRelicId(item.id) ? { ...item, body: relicText(item.id, { runRulesVersion: RELICS_DECIDE_FROM }).body } : item)),
+    ...DECIDING_RELICS.map((relic) => ({ id: relic.id, title: relic.title, body: relic.body, basePrice: relic.price, priceStep: 0, kind: 'relic' as const }))
+];
+
 /** Everything a camp-rules stop can sell: from rules 100 the relics that grow too. */
 const campShelfFor = (rulesVersion: number | undefined): readonly StoreItemDefinition[] =>
-    onStopChoice(rulesVersion) ? [...campItemsFor(rulesVersion), ...SNOWBALL_STORE_ITEMS] : campItemsFor(rulesVersion);
+    relicsDecide({ runRulesVersion: rulesVersion }) ? [...campItemsFor(rulesVersion), ...DECIDING_STORE_ITEMS]
+        : onStopChoice(rulesVersion) ? [...campItemsFor(rulesVersion), ...SNOWBALL_STORE_ITEMS] : campItemsFor(rulesVersion);
 
 export type StoreRun = Pick<
     RunState,
     'gold' | 'storePurchases' | 'missBank' | 'board' | 'peekCharges' | 'shuffleCharges' | 'bombCharges' | 'relics' | 'storeStock'
     | 'runRulesVersion' | 'elementalEssence' | 'elementalFocus' | 'elementStreak' | 'elementalPrimeFloor'
-> & Partial<Pick<RunState, 'depth'>>;
+> & Partial<Pick<RunState, 'depth' | 'storeMercyFloor'>>;
+
+/**
+ * **A stop never strands a run** (rules 109, R11 of `docs/product/PLAYER_RESEARCH_2026-11-27.md`). Hidden
+ * mercy, kept small: once a stop, when the bank holds under half its cap and the gold held will not pay for a life, the
+ * stop sells that life for the gold held, whatever it is - nothing at all on an empty purse. The price climbs
+ * for the next one as any purchase does, and a Depth that sells no lives still sells none. Hidden, as R11 asks:
+ * the row shows only its lower price, never a line saying why.
+ */
+export const missMercyOffered = (run: StoreRun, price: number): boolean => {
+    if (!relicsDecide(run) || run.storeMercyFloor === (run.board?.level ?? 0)) return false;
+    const left = missesLeft(run);
+    // Under half the cap: a run low on lives, not a purse spent to nothing on purpose (spending gold never empties the bank).
+    return left != null && left * 2 < missBankCap(run) && runGold(run) < price;
+};
 
 /**
  * What a stop has on its shelves. Rolled once from the seed and the floor, so a shared run
@@ -147,7 +172,9 @@ export const rollStoreStock = (runSeed: number, floor: number, owned: readonly R
         // Rules 100: misses, peeks and a bomb always; and three relics of the twelve, from the seed - the four that rank up,
         // and the eight that grow and are not yet held. Each stop draws again, so no two runs build alike.
         const rng = createMulberry32(hashStringToSeed(`store-choice:${Math.floor(runSeed)}:${Math.floor(floor)}`));
-        const relics = [...campItemsFor(rulesVersion).filter((item) => item.kind === 'relic').map((item) => item.id), ...SNOWBALL_RELICS.map((relic) => relic.id).filter((id) => !owned.includes(id))];
+        // Rules 109 (`relic-decide-rules.ts`): Second Wind joins the draw, after the others so older pools draw as they did.
+        const growing = [...SNOWBALL_RELICS, ...(relicsDecide({ runRulesVersion: rulesVersion }) ? DECIDING_RELICS : [])];
+        const relics = [...campItemsFor(rulesVersion).filter((item) => item.kind === 'relic').map((item) => item.id), ...growing.map((relic) => relic.id).filter((id) => !owned.includes(id))];
         return ['miss', 'peek', 'bomb', ...shuffleWithRng(rng, relics).slice(0, STOP_RELIC_OFFER)];
     }
     if (usesCampUpgrades({ runRulesVersion: rulesVersion })) return campItemsFor(rulesVersion).map(item => item.id);
@@ -190,6 +217,8 @@ export interface StoreOfferRow {
     goldShortfall?: number;
     essenceCost?: number;
     essenceHeld?: number;
+    /** A life sold at the gold held, once a stop (`missMercyOffered`, rules 109). */
+    mercy?: true;
 }
 
 /** The sheet's rows, priced for this run and marked with why each cannot be bought, if it cannot. */
@@ -199,7 +228,9 @@ export const storeOffer = (run: StoreRun): StoreOfferRow[] =>
         // Depth 2 (`depth-rules.ts`): the store sells no misses.
         .filter((item) => !(item.id === 'miss' && depthHas(run, 'no_misses_sold')))
         .map((item) => {
-        const price = storePrice(run, item.id);
+        const listed = storePrice(run, item.id);
+        const mercy = item.id === 'miss' && missMercyOffered(run, listed);
+        const price = mercy ? runGold(run) : listed;
         let blocked: StoreOfferRow['blocked'] = null;
         let essenceCost: number | undefined;
         let essenceHeld: number | undefined;
@@ -230,7 +261,7 @@ export const storeOffer = (run: StoreRun): StoreOfferRow[] =>
         // The relic slots (DGE-013): a relic not yet held needs a free slot; ranks of a held one do not.
         if (blocked === null && isRelicId(item.id) && !hasRelic(run, item.id) && relicSlotsFull(run)) blocked = 'slots';
         if (blocked === null && runGold(run) < price) blocked = 'gold';
-        return { id: item.id, title: item.title, body, price, blocked, kind: item.kind, rank, goldShortfall: Math.max(0, price - runGold(run)), ...(essenceCost === undefined ? {} : { essenceCost, essenceHeld }) };
+        return { id: item.id, title: item.title, body, price, blocked, kind: item.kind, rank, goldShortfall: Math.max(0, price - runGold(run)), ...(essenceCost === undefined ? {} : { essenceCost, essenceHeld }), ...(mercy ? { mercy: true as const } : {}) };
     });
 
 /** The purchase, or `null` when the sheet would have said no. */
@@ -254,7 +285,11 @@ export const buyStoreItem = <R extends StoreRun>(run: R, id: StoreItemId): R | n
     switch (id) {
         case 'miss':
             // Bought on this floor, so it lasts as long as a miss earned here would.
-            return { ...paid, missBank: grantMisses(run.missBank ?? [], run.board?.level ?? 1, 1, missBankCap(run)) };
+            return {
+                ...paid,
+                missBank: grantMisses(run.missBank ?? [], run.board?.level ?? 1, 1, missBankCap(run)),
+                ...(row.mercy ? { storeMercyFloor: run.board?.level ?? 0 } : {})
+            };
         case 'peek':
             return { ...paid, peekCharges: runNonNegativeInteger(run.peekCharges) + 1 };
         case 'shuffle':
