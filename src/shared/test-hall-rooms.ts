@@ -57,6 +57,8 @@ import type { BoardFold } from './board-fold-rules';
 import { layerKeyOf } from './board-layers-rules';
 import { BLUEPRINT_ORDER, BOSS_WILD_GOLD } from './boss-reward-rules';
 import { MISERS_VAULT_GOLD } from './relic-evolution-rules';
+import { RELICS_DECIDE_FROM } from './relic-design-rules';
+import { frenzyDialLivesLeft, MOSS_HEART_LIVES, TIDE_HEART_FREE_MISSES } from './relic-decide-rules';
 
 /**
  * The test hall: one small authored room per mechanic, the game-dev "flat" where every system can
@@ -184,6 +186,13 @@ export type TestHallRoomId =
     | 'deep-pockets'
     | 'long-look'
     | 'tallow-candle'
+    | 'cinder-heart'
+    | 'tide-heart'
+    | 'moss-heart'
+    | 'bone-heart'
+    | 'frenzy-dial-lives'
+    | 'second-wind'
+    | 'stop-mercy'
     | 'restless-floor'
     | 'magpie'
     | 'score-glint'
@@ -2129,6 +2138,135 @@ const BASE_TEST_HALL_ROOMS: readonly TestHallRoom[] = [
         script: [
             { step: { do: 'match', pairKey: 'x' }, says: 'the first match lights the cards beside it', expect: (r) => (r.lanternLitTileIds.length > 0 && r.peekRevealedTileIds.length === 0 ? null : `lit ${r.lanternLitTileIds.length}`) },
             { step: { do: 'match', pairKey: 'g' }, says: 'the second match lights nothing', expect: (r) => (r.lanternLitTileIds.length === 0 ? null : `lit ${r.lanternLitTileIds.join(',')}`) }
+        ]
+    },
+    // Relics that decide the run (`relic-decide-rules.ts`, `relic-match-rules.ts`, rules 109).
+    {
+        id: 'cinder-heart',
+        title: 'Cinder Heart',
+        mechanic: 'From rules 109 an Ember match lights the face-down cards beside it until the next flip; a match of another element lights nothing.',
+        graphMechanicIds: ['inventory.deciding_relics', 'board.lantern_light'],
+        tryThis: 'You hold the Cinder Heart. Match the fire pair in the middle: the cards around it show their faces. Then match the moss pair: nothing lights.',
+        build: () => room(['a:t b:t c:m d:b', 'e:m x:e x:e f:b', 'a:t b:t c:m d:b', 'e:m f:b g:m g:m'], { run: { relics: ['cinder_heart'], runRulesVersion: RELICS_DECIDE_FROM } }),
+        script: [
+            {
+                step: { do: 'match', pairKey: 'x' },
+                says: 'the Ember match lights one to three face-down neighbours, and the board is told the Heart fired',
+                expect: (r) => {
+                    const lit = r.lanternLitTileIds;
+                    const trigger = r.relicTriggers?.at(-1);
+                    return lit.length >= 1 && lit.length <= 3 && lit.every((id) => r.board!.tiles.find((t) => t.id === id)?.state === 'hidden') && trigger?.id === 'cinder_heart' && trigger.effect === 'light' && trigger.amount === lit.length
+                        ? null
+                        : `lit ${lit.join(',')}, trigger ${JSON.stringify(trigger)}`;
+                }
+            },
+            {
+                step: { do: 'match', pairKey: 'g' },
+                says: 'the flip put the light out, and a Moss match lights nothing',
+                expect: (r, b) => (r.lanternLitTileIds.length === 0 && (r.relicTriggers ?? []).length === (b.relicTriggers ?? []).length ? null : `lit ${r.lanternLitTileIds.join(',')}, triggers ${(r.relicTriggers ?? []).length}`)
+            }
+        ]
+    },
+    {
+        id: 'tide-heart',
+        title: 'Tide Heart',
+        mechanic: `From rules 109 the first ${TIDE_HEART_FREE_MISSES} misses each floor that turn a Tide card cost no life; a miss that turns none costs one as ever.`,
+        graphMechanicIds: ['inventory.deciding_relics', 'economy.miss_bank'],
+        tryThis: 'You hold the Tide Heart and three lives. Miss without a water card: a life goes. Miss twice turning a water card: nothing goes. A third such miss costs a life.',
+        build: () => room(['a:t b:e c:m d:b', 'a:t b:e c:m d:b'], { misses: 3, run: { relics: ['tide_heart'], runRulesVersion: RELICS_DECIDE_FROM } }),
+        script: [
+            { step: { do: 'miss', a: 'b-1', b: 'c-1' }, says: 'no Tide card turned: the miss costs a life', expect: (r) => (missesLeft(r) === 2 && (r.relicTriggers ?? []).length === 0 ? null : `misses ${missesLeft(r)}, triggers ${(r.relicTriggers ?? []).length}`) },
+            { step: { do: 'miss', a: 'a-1', b: 'b-1' }, says: 'a Tide card turned: the miss is free, and the board is told', expect: (r) => (missesLeft(r) === 2 && r.relicTriggers?.at(-1)?.effect === 'free_miss' && r.relicTriggers.at(-1)?.id === 'tide_heart' ? null : `misses ${missesLeft(r)}, trigger ${JSON.stringify(r.relicTriggers?.at(-1))}`) },
+            { step: { do: 'miss', a: 'a-1', b: 'c-1' }, says: 'the second such miss is free too', expect: (r) => (missesLeft(r) === 2 && r.relicUsesThisFloor?.tide_heart === TIDE_HEART_FREE_MISSES ? null : `misses ${missesLeft(r)}, uses ${r.relicUsesThisFloor?.tide_heart}`) },
+            { step: { do: 'miss', a: 'a-1', b: 'd-1' }, says: 'the third costs a life: the Heart is spent for the floor', expect: (r) => (missesLeft(r) === 1 ? null : `misses ${missesLeft(r)}`) }
+        ]
+    },
+    {
+        id: 'moss-heart',
+        title: 'Moss Heart',
+        mechanic: `From rules 109 a Moss match gives back a lost life, ${MOSS_HEART_LIVES} times a floor, never past the cap.`,
+        graphMechanicIds: ['inventory.deciding_relics', 'economy.miss_bank'],
+        tryThis: `You hold the Moss Heart, one life, and the Heart has given ${MOSS_HEART_LIVES - 1} back on this floor already. Miss, then match a moss pair: the life comes back. Miss again and match the other moss pair: nothing comes back.`,
+        // Three Moss pairs: probed, a Moss match that leaves one Moss pair standing takes that pair with it, so two must stay after the first.
+        build: () => room(['m:m a:e n:m b:t', 'a:e o:m b:t m:m', 'n:m c:b o:m d:e', 'c:b d:e e:t e:t'], { misses: 1, run: { relics: ['moss_heart'], relicUsesThisFloor: { moss_heart: MOSS_HEART_LIVES - 1 }, runRulesVersion: RELICS_DECIDE_FROM } }),
+        script: [
+            { step: { do: 'miss', a: 'a-1', b: 'm-1' }, says: 'the miss takes the last life', expect: (r) => (missesLeft(r) === 0 && r.status === 'playing' ? null : `misses ${missesLeft(r)}, status ${r.status}`) },
+            { step: { do: 'match', pairKey: 'm' }, says: 'a Moss match gives the life back, and the board is told', expect: (r) => (missesLeft(r) === 1 && r.relicTriggers?.at(-1)?.id === 'moss_heart' && r.relicTriggers.at(-1)?.effect === 'life' ? null : `misses ${missesLeft(r)}, trigger ${JSON.stringify(r.relicTriggers?.at(-1))}`) },
+            { step: { do: 'miss', a: 'a-1', b: 'b-1' }, says: 'another miss takes it again', expect: (r) => (missesLeft(r) === 0 && r.status === 'playing' ? null : `misses ${missesLeft(r)}, status ${r.status}`) },
+            { step: { do: 'match', pairKey: 'n' }, says: 'the next Moss match gives nothing: the Heart has given what it gives on a floor', expect: (r, b) => (missesLeft(r) === 0 && r.relicUsesThisFloor?.moss_heart === MOSS_HEART_LIVES && (r.relicTriggers ?? []).length === (b.relicTriggers ?? []).length ? null : `misses ${missesLeft(r)}, uses ${r.relicUsesThisFloor?.moss_heart}`) }
+        ]
+    },
+    {
+        id: 'bone-heart',
+        title: 'Bone Heart',
+        mechanic: 'From rules 109 a Bone match shows one face-down card until the next flip.',
+        graphMechanicIds: ['inventory.deciding_relics', 'board.lantern_light'],
+        tryThis: 'You hold the Bone Heart. Match the bone pair: one face-down card shows its face. Turn the next card and it goes back down.',
+        build: () => room(['a:b b:t c:m d:e', 'e:t f:m a:b b:t', 'c:m d:e e:t f:m'], { run: { relics: ['bone_heart'], runRulesVersion: RELICS_DECIDE_FROM } }),
+        script: [
+            {
+                step: { do: 'match', pairKey: 'a' },
+                says: 'one face-down card is shown, and the board is told the Heart fired on it',
+                expect: (r) => {
+                    const shown = r.lanternLitTileIds;
+                    const trigger = r.relicTriggers?.at(-1);
+                    return shown.length === 1 && r.board!.tiles.find((t) => t.id === shown[0])?.state === 'hidden' && trigger?.id === 'bone_heart' && trigger.effect === 'reveal' && trigger.tileIds?.[0] === shown[0] && r.peekRevealedTileIds.length === 0
+                        ? null
+                        : `shown ${shown.join(',')}, trigger ${JSON.stringify(trigger)}`;
+                }
+            },
+            { step: { do: 'match', pairKey: 'b' }, says: 'the next flip turns it back down; a Tide match shows nothing', expect: (r) => (r.lanternLitTileIds.length === 0 ? null : `shown ${r.lanternLitTileIds.join(',')}`) }
+        ]
+    },
+    {
+        id: 'frenzy-dial-lives',
+        title: 'Frenzy Dial: grabs hold lives',
+        mechanic: 'From rules 109 every two pairs grabbed in a Flurry hold a life above the cap for the floor, up to two; a miss spends one before the bank.',
+        graphMechanicIds: ['inventory.deciding_relics', 'board.flurry', 'economy.miss_bank'],
+        tryThis: 'You hold the Frenzy Dial and two lives. Grab two pairs in the study: the Dial holds a life. Then miss twice: the first miss costs the Dial its life, the second costs one of yours.',
+        build: () =>
+            room(['a:e b:t c:m d:b', 'e:e f:t g:m h:b', 'a:e b:t c:m d:b', 'e:e f:t g:m h:b'], {
+                level: 14,
+                misses: 2,
+                run: { relics: ['frenzy_dial'], runRulesVersion: RELICS_DECIDE_FROM, status: 'memorize', timerState: { ...createNewRun(0).timerState, memorizeRemainingMs: 20000 } }
+            }),
+        script: [
+            { step: { do: 'flurry', a: 'a-1', b: 'a-2' }, says: 'one grab: the Dial holds nothing yet', expect: (r) => (frenzyDialLivesLeft(r) === 0 && r.flurryGrabsThisFloor === 1 ? null : `dial ${frenzyDialLivesLeft(r)}, grabs ${r.flurryGrabsThisFloor}`) },
+            { step: { do: 'flurry', a: 'b-1', b: 'b-2' }, says: 'the second grab banks a life on the Dial, and the board is told', expect: (r) => (frenzyDialLivesLeft(r) === 1 && r.relicTriggers?.at(-1)?.id === 'frenzy_dial' && r.relicTriggers.at(-1)?.effect === 'life' ? null : `dial ${frenzyDialLivesLeft(r)}, trigger ${JSON.stringify(r.relicTriggers?.at(-1))}`) },
+            { step: { do: 'flurry', a: 'c-1', b: 'd-1' }, says: 'a wrong tap ends the study, with no miss', expect: (r) => (r.status === 'playing' && missesLeft(r) === 2 ? null : `status ${r.status}, misses ${missesLeft(r)}`) },
+            { step: { do: 'miss', a: 'c-1', b: 'd-1' }, says: 'the first miss spends the Dial’s life, not the bank', expect: (r) => (missesLeft(r) === 2 && frenzyDialLivesLeft(r) === 0 ? null : `misses ${missesLeft(r)}, dial ${frenzyDialLivesLeft(r)}`) },
+            { step: { do: 'miss', a: 'g-1', b: 'h-1' }, says: 'the second costs a life from the bank', expect: (r) => (missesLeft(r) === 1 ? null : `misses ${missesLeft(r)}`) }
+        ]
+    },
+    {
+        id: 'second-wind',
+        title: 'Second Wind',
+        mechanic: 'From rules 109 one miss on every floor costs no life, even on an empty bank.',
+        graphMechanicIds: ['inventory.deciding_relics', 'economy.miss_bank'],
+        tryThis: 'You hold Second Wind and no lives left. Miss once: the run goes on. Miss again: it ends.',
+        build: () => room(['a:e b:t c:m d:b', 'a:e b:t c:m d:b'], { misses: 0, run: { relics: ['second_wind'], runRulesVersion: RELICS_DECIDE_FROM } }),
+        script: [
+            { step: { do: 'miss', a: 'a-1', b: 'b-1' }, says: 'the first miss on an empty bank costs nothing: the run goes on', expect: (r) => (r.status === 'playing' && r.relicTriggers?.at(-1)?.id === 'second_wind' && r.relicTriggers.at(-1)?.effect === 'free_miss' ? null : `status ${r.status}, trigger ${JSON.stringify(r.relicTriggers?.at(-1))}`) },
+            { step: { do: 'miss', a: 'a-1', b: 'c-1' }, says: 'the second ends the run', expect: (r) => (r.status === 'gameOver' && r.runEndReason === 'miss_budget' ? null : `status ${r.status}, reason ${r.runEndReason}`) }
+        ]
+    },
+    {
+        id: 'stop-mercy',
+        title: 'The stop never strands a run',
+        mechanic: 'From rules 109, once a stop, a life the purse cannot pay for is sold for the gold it holds while the bank is below its cap.',
+        graphMechanicIds: ['inventory.deciding_relics', 'economy.miss_bank'],
+        tryThis: 'Clear the floor with one life and a thin purse, where a life costs more than you hold. The stop sells you one for what you have; a second costs the full price.',
+        build: () => room(['a:e b:t', 'b:t a:e'], { level: 3, misses: 1, run: { gold: 0, storePurchases: { miss: 6 }, runRulesVersion: RELICS_DECIDE_FROM } }),
+        script: [
+            { step: { do: 'clear' }, says: 'the floor clears onto the stop', expect: statusIs('levelComplete') },
+            {
+                step: { do: 'buy', item: 'miss' },
+                says: 'the life is sold for the gold held, the purse is empty, and a second costs the full price it cannot pay',
+                expect: (r, b) =>
+                    missesLeft(r) === (missesLeft(b) ?? 0) + 1 && runGold(r) === 0 && r.storeMercyFloor === b.board?.level && storeOffer(r).find((row) => row.id === 'miss')?.blocked === 'gold'
+                        ? null
+                        : `misses ${missesLeft(b)} -> ${missesLeft(r)}, gold ${runGold(b)} -> ${runGold(r)}, mercy ${r.storeMercyFloor}, row ${JSON.stringify(storeOffer(r).find((row) => row.id === 'miss'))}`
+            }
         ]
     },
     {

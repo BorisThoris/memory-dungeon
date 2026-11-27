@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { CURIO_RELIC_IDS, RELIC_IDS } from './run-relic-rules';
+import { CURIO_RELIC_IDS, RELIC_IDS, relicText } from './run-relic-rules';
 import { RELIC_DESIGN, relicsDecide, RELICS_DECIDE_FROM } from './relic-design-rules';
 import type { RelicId } from './contracts';
 
@@ -23,6 +23,13 @@ describe('relics that decide the run (rules 109)', () => {
     it('has most of the pool act on what ends runs (R1)', () => {
         const decides = sold.filter((id) => ['lives', 'mistakes', 'knowledge'].includes(RELIC_DESIGN[id]!.actsOn));
         expect(decides.length / sold.length).toBeGreaterThan(0.5);
+    });
+
+    it('says every relic that is not a build-around piece in one clause on rules 109 (R4)', () => {
+        const long = sold
+            .filter((id) => !RELIC_DESIGN[id]?.buildAround)
+            .filter((id) => (relicText(id, { runRulesVersion: RELICS_DECIDE_FROM }).body.match(/\./g) ?? []).length > 1);
+        expect(long).toEqual([]);
     });
 
     it('starts at rules 109', () => {

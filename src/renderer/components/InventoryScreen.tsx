@@ -1,7 +1,8 @@
 import { COMPONENT_PROSE } from '../copy/componentProse';
 import { tr } from '../../shared/i18n';
 import { EVOLUTIONS } from '../../shared/relic-evolution-rules';
-import { AWAKENING_FROM, awakeningDefinition, fusionDefinition, isAwake, relicScoreFactors, SNOWBALL_RELIC_IDS, snowballRelicTitle } from '../../shared/snowball-relic-rules';
+import { awakeningDefinition, fusionDefinition, isAwake, relicAwakens, relicScoreFactors, SNOWBALL_RELIC_IDS, snowballRelicTitle } from '../../shared/snowball-relic-rules';
+import { isRecastRelic } from '../../shared/relic-decide-rules';
 import { runBlueprints } from '../../shared/boss-reward-rules';
 import { blueprintLine, EVOLUTION_LINES } from '../copy/relicEvolutionCopy';
 import { EvolutionGlyph } from './EvolutionGlyph';
@@ -19,7 +20,7 @@ import metaStyles from './MetaScreen.module.css';
 import { getMetaSubscreenLayout } from './metaStackedShellLayout';
 import { createInventoryQuantityMap, modeTitle } from './inventoryScreenModel';
 import styles from './InventoryScreen.module.css';
-import { campUpgradeIdsFor, CURIO_RELIC_IDS, hasRelic, usesCampUpgrades, relicRank, relicDefinition, campUpgradeBenefit, heldRelicIds, RELIC_SLOTS, RELIC_SLOTS_FROM } from '../../shared/run-relic-rules';
+import { campUpgradeIdsFor, CURIO_RELIC_IDS, DECIDING_RELICS, hasRelic, usesCampUpgrades, relicRank, relicDefinition, relicText, campUpgradeBenefit, heldRelicIds, RELIC_SLOTS, RELIC_SLOTS_FROM } from '../../shared/run-relic-rules';
 import { RELIC_SLOT_COPY } from '../copy/relicSlotCopy';
 import { runGold } from '../../shared/run-store-rules';
 import { canAimMeteor, meteorCharges } from '../../shared/meteor-rules';
@@ -169,13 +170,19 @@ const InventoryScreen = ({ stackedOnGameplay = false }: InventoryScreenProps) =>
                     <span>{relicDefinition(id).body}</span>
                 </li>)}
                 {/* The relics that grow (`snowball-relic-rules.ts`): what each multiplies every match by, now. */}
+                {/* Rules 109 (`relic-decide-rules.ts`): the recast relics say what they do on the floor, and show no score factor. */}
                 {SNOWBALL_RELIC_IDS.filter((id) => hasRelic(run, id)).map((id) => {
                     const factor = relicScoreFactors(run).find((entry) => entry.id === id)?.factor ?? 1;
+                    const body = relicText(id, run).body;
                     return <li className={styles.chip} data-testid={`inventory-relic-${id}`} key={id}>
-                        <strong>{snowballRelicTitle(run, id, relicDefinition(id).title)}{isAwake(run, id) ? tr.s(' · Awakened') : ''}{id === 'interest_coin' ? '' : ` · ×${factor.toFixed(2)}`}</strong>
-                        <span>{isAwake(run, id) ? awakeningDefinition(id).body : (run.runRulesVersion ?? 0) >= AWAKENING_FROM ? `${relicDefinition(id).body} ${awakeningDefinition(id).mark}` : relicDefinition(id).body}</span>
+                        <strong>{snowballRelicTitle(run, id, relicDefinition(id).title)}{isAwake(run, id) ? tr.s(' · Awakened') : ''}{id === 'interest_coin' || isRecastRelic(run, id) ? '' : ` · ×${factor.toFixed(2)}`}</strong>
+                        <span>{isAwake(run, id) ? awakeningDefinition(id).body : relicAwakens(run, id) ? `${body} ${awakeningDefinition(id).mark}` : body}</span>
                     </li>;
                 })}
+                {DECIDING_RELICS.filter((relic) => hasRelic(run, relic.id)).map((relic) => <li className={styles.chip} data-testid={`inventory-relic-${relic.id}`} key={relic.id}>
+                    <strong>{relic.title}</strong>
+                    <span>{relicText(relic.id, run).body}</span>
+                </li>)}
                 {/* Fusions (rules 102): two relics that grow, made one power at the stop. */}
                 {(run.fusions ?? []).map((id) => <li className={styles.chip} data-testid={`inventory-fusion-${id}`} key={`fusion-${id}`}>
                     <strong>{fusionDefinition(id).title} {tr.s("· Fused")}</strong>

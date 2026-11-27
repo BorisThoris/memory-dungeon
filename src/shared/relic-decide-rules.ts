@@ -1,0 +1,95 @@
+import { tr } from './i18n';
+import type { RelicId, RunState, TileSuit } from './contracts';
+import { relicsDecide } from './relic-design-rules';
+import { countRelicUse, recordRelicTrigger, relicUsesThisFloor } from './relic-trigger-log';
+import { runNonNegativeInteger } from './run-number-guards';
+
+/**
+ * **Relics that decide the run: the numbers, the words, and the miss they forgive** (rules 109, 2026-11-27).
+ *
+ * `relic-design-rules.ts` says why: a run ends on the one floor whose misses run past the bank's cap, so
+ * from rules 109 the four Hearts and the Frenzy Dial stop multiplying score and act on that floor instead,
+ * each through its element's own way on the board, and the shelf sells one more relic, Second Wind:
+ *
+ * - **Cinder Heart** (knowledge): an Ember match lights the face-down cards beside it until the next flip,
+ *   the lantern's light (`lantern-light-rules.ts`).
+ * - **Tide Heart** (mistakes): the first `TIDE_HEART_FREE_MISSES` misses each floor that turn a Tide card cost no life.
+ * - **Moss Heart** (lives): a Moss match gives back a lost life, `MOSS_HEART_LIVES` times a floor, never past the cap.
+ * - **Bone Heart** (knowledge): a Bone match shows one face-down card until the next flip.
+ * - **Frenzy Dial** (lives): every `DIAL_GRABS_PER_LIFE` pairs grabbed in a Flurry hold a life above the cap
+ *   for the floor, up to `DIAL_MAX_LIVES` - the bank is full when a floor opens, so the life has to sit above it.
+ * - **Second Wind** (mistakes): one miss on every floor costs no life.
+ *
+ * Every effect is fixed (R3) and every one records a trigger (`relic-trigger-log.ts`) the board shows. This
+ * module imports nothing that reads the miss bank, so `miss-bank.ts` can ask it which miss is forgiven.
+ */
+export const CINDER_HEART_MAX_LIT = 3;
+export const TIDE_HEART_FREE_MISSES = 2;
+export const MOSS_HEART_LIVES = 2;
+export const BONE_HEART_SHOWN = 1;
+export const DIAL_GRABS_PER_LIFE = 2;
+export const DIAL_MAX_LIVES = 2;
+export const SECOND_WIND_FREE_MISSES = 1;
+
+/** Second Wind: sold from rules 109 only, so the shelves of older rules never see it. */
+export const SECOND_WIND_RELIC = {
+    id: 'second_wind' as const,
+    title: tr.s('Second Wind'),
+    body: tr.s('One miss on every floor costs no life.'),
+    price: 10
+};
+
+/** What the relics recast at rules 109 say, one clause each (R4). */
+export const RELIC_BODIES_FROM_109: Readonly<Partial<Record<RelicId, string>>> = {
+    cinder_heart: tr.s('An Ember match lights the face-down cards beside it until your next flip.'),
+    tide_heart: tr`The first ${TIDE_HEART_FREE_MISSES} misses each floor that turn a Tide card cost no life.`,
+    moss_heart: tr`A Moss match gives back a lost life, ${MOSS_HEART_LIVES} times a floor.`,
+    bone_heart: tr.s('A Bone match shows one face-down card until your next flip.'),
+    frenzy_dial: tr`Every ${DIAL_GRABS_PER_LIFE} pairs you grab in a Flurry hold a life above your cap for the floor, up to ${DIAL_MAX_LIVES}.`,
+    second_wind: SECOND_WIND_RELIC.body
+};
+
+/** The relics whose rules 100-108 score rule (and its fusions and awakening) rules 109 retires. */
+export const RECAST_AT_109: readonly RelicId[] = ['cinder_heart', 'tide_heart', 'moss_heart', 'bone_heart', 'frenzy_dial'];
+
+export const isRecastRelic = (run: Partial<Pick<RunState, 'runRulesVersion'>>, id: RelicId): boolean => relicsDecide(run) && RECAST_AT_109.includes(id);
+
+type DecideRun = Partial<Pick<RunState, 'relics' | 'runRulesVersion' | 'relicUsesThisFloor' | 'relicTriggers' | 'board' | 'flurryGrabsThisFloor'>>;
+
+const holds = (run: DecideRun, id: RelicId): boolean => (run.relics ?? []).includes(id);
+
+/** The Frenzy Dial's lives held above the cap on this floor: banked by grabs, less the ones spent. */
+export const frenzyDialLivesLeft = (run: DecideRun): number =>
+    !relicsDecide(run) || !holds(run, 'frenzy_dial')
+        ? 0
+        : Math.max(0, Math.min(DIAL_MAX_LIVES, Math.floor(runNonNegativeInteger(run.flurryGrabsThisFloor) / DIAL_GRABS_PER_LIFE)) - relicUsesThisFloor(run, 'frenzy_dial'));
+
+/** A Flurry grab that banked one of the Dial's lives says so (`flurry-rules.ts`). */
+export const recordFrenzyDialGrab = <R extends DecideRun>(before: DecideRun, after: R): R => {
+    if (!relicsDecide(after) || !holds(after, 'frenzy_dial')) return after;
+    const banked = (run: DecideRun): number => Math.min(DIAL_MAX_LIVES, Math.floor(runNonNegativeInteger(run.flurryGrabsThisFloor) / DIAL_GRABS_PER_LIFE));
+    return banked(after) > banked(before) ? recordRelicTrigger(after, { id: 'frenzy_dial', effect: 'life', amount: banked(after) - banked(before) }) : after;
+};
+
+const turnedSuits = (run: DecideRun): (TileSuit | undefined)[] => {
+    const board = run.board;
+    if (!board) return [];
+    const flipped = new Set(board.flippedTileIds ?? []);
+    return board.tiles.filter((tile) => flipped.has(tile.id)).map((tile) => tile.suit);
+};
+
+/**
+ * The relic that forgives this miss, if one does: the run after the turn with the miss free, its use counted
+ * and its trigger recorded - or `null`, and the bank charges it as ever. `before` is the run as the turn was
+ * resolved (its flipped cards are the ones the miss turned). One miss spends one relic's waiver, the narrowest
+ * first: the Tide Heart (a Tide card was turned), then a life the Dial holds, then Second Wind. A forgiven miss
+ * is forgiven whole, a Heavy card's second try with it, and still breaks the chain and counts a try.
+ */
+export const relicMissWaiver = <R extends DecideRun>(before: DecideRun, after: R): R | null => {
+    if (!relicsDecide(after)) return null;
+    const waive = (id: RelicId): R => countRelicUse(recordRelicTrigger(after, { id, effect: 'free_miss', amount: 1, tileIds: [...(before.board?.flippedTileIds ?? [])] }), id);
+    if (holds(after, 'tide_heart') && relicUsesThisFloor(after, 'tide_heart') < TIDE_HEART_FREE_MISSES && turnedSuits(before).includes('tide')) return waive('tide_heart');
+    if (frenzyDialLivesLeft(after) > 0) return waive('frenzy_dial');
+    if (holds(after, 'second_wind') && relicUsesThisFloor(after, 'second_wind') < SECOND_WIND_FREE_MISSES) return waive('second_wind');
+    return null;
+};

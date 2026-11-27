@@ -1,6 +1,8 @@
 import { tr } from './i18n';
 import type { FusionId, RelicId, RunState, TileSuit } from './contracts';
 import { runNonNegativeInteger } from './run-number-guards';
+import { isRecastRelic } from './relic-decide-rules';
+import { relicsDecide } from './relic-design-rules';
 
 /**
  * **The stop, and relics that grow** (rules 100, 2026-10-28).
@@ -82,10 +84,11 @@ export const relicScoreFactors = (run: SnowballRun): RelicScoreFactor[] => {
     // Twin Hearts (rules 102): every held Heart counts the matches of every held Heart's element.
     const twinned = hasFusion(run, 'twin_hearts') ? heldHeartSuits(run).reduce((sum, suit) => sum + runNonNegativeInteger(run.elementMatchesThisRun?.[suit]), 0) : null;
     for (const [id, suit] of Object.entries(HEART_SUIT) as [SnowballRelicId, TileSuit][]) {
-        if (holds(run, id)) factors.push({ id, factor: 1 + HEART_STEP * awakeTimes(run, id) * (twinned ?? runNonNegativeInteger(run.elementMatchesThisRun?.[suit])) });
+        // Rules 109 (`relic-decide-rules.ts`): the Hearts act on the floor, not the score.
+        if (holds(run, id) && !isRecastRelic(run, id)) factors.push({ id, factor: 1 + HEART_STEP * awakeTimes(run, id) * (twinned ?? runNonNegativeInteger(run.elementMatchesThisRun?.[suit])) });
     }
     if (holds(run, 'minted_halo')) factors.push({ id: 'minted_halo', factor: 1 + Math.min(isAwake(run, 'minted_halo') ? AWAKENED_HALO_CAP : HALO_CAP, HALO_STEP * runNonNegativeInteger(run.gold)) });
-    if (holds(run, 'frenzy_dial')) factors.push({ id: 'frenzy_dial', factor: 1 + DIAL_STEP * awakeTimes(run, 'frenzy_dial') * runNonNegativeInteger(run.flurryGrabsThisRun) });
+    if (holds(run, 'frenzy_dial') && !isRecastRelic(run, 'frenzy_dial')) factors.push({ id: 'frenzy_dial', factor: 1 + DIAL_STEP * awakeTimes(run, 'frenzy_dial') * runNonNegativeInteger(run.flurryGrabsThisRun) });
     if (holds(run, 'glass_crown')) factors.push({ id: 'glass_crown', factor: 1 + CROWN_STEP * runNonNegativeInteger(run.cleanFloorStreak) });
     return factors.filter((entry) => entry.factor > 1);
 };
@@ -167,9 +170,18 @@ export const fusionDefinition = (id: FusionId): FusionDefinition => FUSIONS.find
 export const hasFusion = (run: Partial<Pick<RunState, 'fusions' | 'runRulesVersion'>>, id: FusionId): boolean =>
     (run.runRulesVersion ?? 0) >= FUSIONS_FROM && (run.fusions ?? []).includes(id);
 
+/**
+ * Rules 109 (`relic-decide-rules.ts`): the Hearts stop multiplying score, so the two fusions built on their
+ * score count - Twin Hearts and the Gilded Heart - are retired. The Storm Crown keeps the Crown's streak and the
+ * Compound Coin pays interest, neither reading a Heart's count, so both stay.
+ */
+export const FUSIONS_RETIRED_AT_109: readonly FusionId[] = ['twin_hearts', 'gilded_heart'];
+
+const fusionRetired = (run: SnowballRun, id: FusionId): boolean => relicsDecide(run) && FUSIONS_RETIRED_AT_109.includes(id);
+
 /** The fusions the stop offers: both parts held, not yet fused. */
 export const availableFusions = (run: SnowballRun): FusionDefinition[] =>
-    (run.runRulesVersion ?? 0) < FUSIONS_FROM ? [] : FUSIONS.filter((fusion) => !(run.fusions ?? []).includes(fusion.id) && fusion.ready(run));
+    (run.runRulesVersion ?? 0) < FUSIONS_FROM ? [] : FUSIONS.filter((fusion) => !(run.fusions ?? []).includes(fusion.id) && !fusionRetired(run, fusion.id) && fusion.ready(run));
 
 /** The run with a fusion bought, or null when it is not on offer or not affordable. */
 export const applyFusion = <R extends SnowballRun>(run: R, id: FusionId): R | null => {
@@ -180,7 +192,7 @@ export const applyFusion = <R extends SnowballRun>(run: R, id: FusionId): R | nu
 
 /** What the Gilded Heart pays for a match of `suit`. */
 export const heartGoldFor = (run: SnowballRun, suit: TileSuit | null | undefined): number =>
-    suit != null && hasFusion(run, 'gilded_heart') && heldHeartSuits(run).includes(suit) ? GILDED_HEART_GOLD : 0;
+    suit != null && hasFusion(run, 'gilded_heart') && !fusionRetired(run, 'gilded_heart') && heldHeartSuits(run).includes(suit) ? GILDED_HEART_GOLD : 0;
 
 /** Whether a floor cleared with `tries` spent keeps the Glass Crown's streak: none, or one with the Storm Crown. */
 export const floorKeepsCrown = (run: SnowballRun, tries: number): boolean => tries === 0 || (tries <= 1 && hasFusion(run, 'storm_crown'));
@@ -232,6 +244,14 @@ export const AWAKENINGS: readonly AwakeningDefinition[] = [
 
 export const awakeningDefinition = (id: SnowballRelicId): AwakeningDefinition => AWAKENINGS.find((entry) => entry.id === id)!;
 
+/**
+ * Whether the relic awakens under the run's rules: every relic that grows from rules 103, except that rules
+ * 109 (`relic-decide-rules.ts`) retires the awakenings of the Hearts and the Frenzy Dial with the score rule
+ * they doubled. The Halo, the Crown and the Coin still awaken.
+ */
+export const relicAwakens = (run: Partial<Pick<RunState, 'runRulesVersion'>>, id: string): id is SnowballRelicId =>
+    (run.runRulesVersion ?? 0) >= AWAKENING_FROM && isSnowballRelicId(id) && !isRecastRelic(run, id);
+
 /** True once the held relic has awakened. */
 export const isAwake = (run: Partial<Pick<RunState, 'awakened' | 'runRulesVersion'>>, id: SnowballRelicId): boolean =>
     (run.runRulesVersion ?? 0) >= AWAKENING_FROM && (run.awakened ?? []).includes(id);
@@ -249,7 +269,7 @@ export const snowballRelicTitle = (run: SnowballRun, id: SnowballRelicId, title:
  */
 export const awakenGrownRelics = <R extends SnowballRun & { lastLevelResult?: RunState['lastLevelResult'] }>(run: R): R => {
     if ((run.runRulesVersion ?? 0) < AWAKENING_FROM) return run;
-    const woke = AWAKENINGS.filter((entry) => holds(run, entry.id) && !isAwake(run, entry.id) && entry.reached(run)).map((entry) => entry.id);
+    const woke = AWAKENINGS.filter((entry) => holds(run, entry.id) && relicAwakens(run, entry.id) && !isAwake(run, entry.id) && entry.reached(run)).map((entry) => entry.id);
     if (woke.length === 0) return run;
     return {
         ...run,

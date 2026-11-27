@@ -9,7 +9,7 @@ import { STORE_SHEET_COPY } from '../copy/storeSheet';
 import { useModalFocusTrap } from '../hooks/useModalFocusTrap';
 import { storeWareGlyph } from './storeWareGlyphs';
 import styles from './Camp.module.css';
-import { AWAKENING_FROM, availableFusions, awakeningDefinition, BUILD_PAYS_FROM, FUSION_PRICE, isSnowballRelicId, relicScoreFactors, relicScoreMultiplier, snowballRelicTitle } from '../../shared/snowball-relic-rules';
+import { availableFusions, awakeningDefinition, BUILD_PAYS_FROM, FUSION_PRICE, relicAwakens, relicScoreFactors, relicScoreMultiplier, snowballRelicTitle } from '../../shared/snowball-relic-rules';
 import { relicDefinition } from '../../shared/run-relic-rules';
 import { availableEvolutions, EVOLUTION_PRICE } from '../../shared/relic-evolution-rules';
 import type { BlueprintId } from '../../shared/boss-reward-rules';
@@ -122,7 +122,7 @@ const StoreVault = ({ run, floor, onBuy, onDescend, onEvolve, onFuse }: StoreVau
                                     {[1, 2, 3].map(rank => <i key={rank} data-filled={rank <= row.rank!} />)}<span>{row.rank}/3</span>
                                 </span> : null}
                             </div>
-                            <p id={`${titleId}-${row.id}`}>{row.body}{(run.runRulesVersion ?? 0) >= AWAKENING_FROM && isSnowballRelicId(row.id) ? ` ${awakeningDefinition(row.id).mark}` : null}</p>
+                            <p id={`${titleId}-${row.id}`}>{row.body}{relicAwakens(run, row.id) ? ` ${awakeningDefinition(row.id).mark}` : null}</p>
                             <span className={styles.blocked}>
                                 {row.blocked === 'gold' ? tr`Need ${row.goldShortfall} more gold` : row.blocked === 'full' ? COMPONENT_PROSE.storeVaultYouHoldAllThe : row.blocked === 'max_rank' ? COMPONENT_PROSE.storeVaultFullyUpgradedForThis : row.blocked === 'no_bank' ? COMPONENT_PROSE.storeVaultThisModeHasNo : row.blocked === 'owned' ? tr.s('Already owned') : row.blocked === 'slots' ? tr.s('Your four slots are full') : '\u00a0'}
                             </span>

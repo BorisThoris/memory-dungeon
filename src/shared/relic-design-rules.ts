@@ -48,7 +48,8 @@ export const RELIC_DESIGN: Readonly<Partial<Record<RelicId, RelicDesign>>> = {
     frenzy_dial: { actsOn: 'lives', chance: false },
     minted_halo: { actsOn: 'score', chance: false, buildAround: true },
     glass_crown: { actsOn: 'score', chance: false, buildAround: true },
-    interest_coin: { actsOn: 'gold', chance: false }
+    interest_coin: { actsOn: 'gold', chance: false },
+    second_wind: { actsOn: 'mistakes', chance: false }
 };
 
 export const relicDesign = (id: RelicId): RelicDesign | undefined => RELIC_DESIGN[id];

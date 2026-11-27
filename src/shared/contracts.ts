@@ -180,7 +180,9 @@ export interface RealmEvent {
 /** A relic bought in the store (`run-relic-rules.ts`). */
 export type RelicId = 'deep_pockets' | 'gilded_chain' | 'long_look' | 'tallow_candle' | 'misers_purse'
     // The relics that grow (`snowball-relic-rules.ts`, rules 100).
-    | 'cinder_heart' | 'tide_heart' | 'moss_heart' | 'bone_heart' | 'minted_halo' | 'frenzy_dial' | 'glass_crown' | 'interest_coin';
+    | 'cinder_heart' | 'tide_heart' | 'moss_heart' | 'bone_heart' | 'minted_halo' | 'frenzy_dial' | 'glass_crown' | 'interest_coin'
+    // Relics that decide the run (`relic-decide-rules.ts`, rules 109).
+    | 'second_wind';
 /**
  * One relic firing (`relic-trigger-log.ts`, rules 109): the rule the board shows working, sized by `amount`.
  * `effect` says what it changed: a life given back, a miss that cost nothing, cards shown or lit, gold, score.
@@ -1167,6 +1169,8 @@ export interface RunState {
     relicUsesThisFloor?: Partial<Record<RelicId, number>>;
     /** The last relic triggers (`relic-trigger-log.ts`, rules 109), newest last: what the board shows firing. */
     relicTriggers?: readonly RelicTrigger[];
+    /** The floor whose stop sold a life at what the player held (`run-store-rules.ts`, rules 109, R11): once a stop. */
+    storeMercyFloor?: number;
     /** Fusions bought at the stop (`snowball-relic-rules.ts`, rules 102): two relics that grow, made one power. */
     fusions?: FusionId[];
     /** Relics that grow which have awakened (`snowball-relic-rules.ts`, rules 103): each grew past its mark, kept for the run. */

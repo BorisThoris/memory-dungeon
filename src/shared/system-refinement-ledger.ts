@@ -807,6 +807,13 @@ export const SYSTEM_REFINEMENT_LEDGER: readonly SystemRefinementEntry[] = [
         note: 'Rules 100 (2026-10-28): relics that grow - eight new ones (four Hearts, Minted Halo, Frenzy Dial, Glass Crown, Interest Coin), each multiplying every match by something the run does, and multiplying each other. The owner asked for a build that snowballs; in the 60-seed soak the careful player’s build peaked at ×24.6 and the planned player’s at ×46.9. Rules 76 (2026-10-21, DGE-013): four relic slots (RELIC_SLOTS); the camp never buys a fifth, and the Purse on a full set names the relic it replaces, its ranks gone with it. Today the camp sells three ranked relics and a Curio the Purse, so the ceiling is met but not passed; it is the ground DGE-014\u2019s evolutions stand on. Rules 58 camps sell three ranks of Long Look, Deep Pockets and Gilded Chain. Ranks add study time, miss capacity or gold on every fifth consecutive match. Gold and ranks persist across floors and reset with a new run. Historical relics remain effective under their original rules.'
     },
     {
+        id: 'inventory.deciding_relics',
+        verdict: 'changed',
+        generation: 294,
+        present: ['relicMissWaiver', 'applyRelicMatch', 'frenzyDialLivesLeft', 'recordFrenzyDialGrab', 'SECOND_WIND_RELIC', 'RELIC_BODIES_FROM_109', 'isRecastRelic', 'FUSIONS_RETIRED_AT_109', 'relicAwakens', 'missMercyOffered', 'relicText'],
+        note: 'Rules 109 (2026-11-27): relics that decide the run. The store ablation found store-on and store-off reached the same depth, because most relics multiplied score and a run ends on the one floor whose misses pass the bank’s cap. So the four Hearts became four different relics acting on that floor - the Cinder Heart lights the cards beside an Ember match, the Tide Heart forgives two misses a floor that turn a Tide card, the Moss Heart gives a lost life back on a Moss match twice a floor, the Bone Heart shows one card on a Bone match - the Frenzy Dial holds a life above the cap for every two Flurry grabs (up to two a floor), and Second Wind forgives one miss a floor. Each records a trigger the board shows. Twin Hearts, the Gilded Heart and the Hearts’ and Dial’s awakenings retire with the score rule they read. A stop sells a life once at the gold held when the purse is short and the bank is not full (R11). Older rules are untouched.'
+    },
+    {
         id: 'surface.codex',
         verdict: 'changed',
         generation: 261,

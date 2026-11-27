@@ -6,6 +6,7 @@ import type { MissBankGrant, RunState } from './contracts';
 import { clearResolveState } from './run-timer-rules';
 import { runNonNegativeInteger } from './run-number-guards';
 import { relicRank, gildedChainGold } from './run-relic-rules';
+import { relicMissWaiver } from './relic-decide-rules';
 
 /**
  * The miss bank: the run's budget for being wrong, counted in misses - and, since 2026-09-24,
@@ -202,6 +203,12 @@ export const applyMissBudget = (before: RunState, after: RunState): RunState => 
     const missed = runNonNegativeInteger(after.stats.mismatches) > runNonNegativeInteger(before.stats.mismatches);
     if (!missed) {
         return after;
+    }
+    // Rules 109 (`relic-decide-rules.ts`): a relic that forgives this miss takes it before the bank does, so it
+    // saves the run even on an empty bank.
+    const forgiven = relicMissWaiver(before, after);
+    if (forgiven) {
+        return forgiven;
     }
     /*
      * A miss costs what the turn charged in tries: one, or two on a Heavy card or a failed Gambit.

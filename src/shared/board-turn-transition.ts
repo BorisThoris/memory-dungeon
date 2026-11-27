@@ -38,6 +38,7 @@ import { selectGambitMatchedPair } from './gambit-match-rules';
 import { resolveMismatchTurnTransition } from './turn-mismatch-rules';
 import { comboCashInActive, potMatch } from './combo-cash-in-rules';
 import { applyMissBudget } from './miss-bank';
+import { applyRelicMatch } from './relic-match-rules';
 import { resolveTurnMatchFollowup } from './turn-match-followup-rules';
 import { resolveTurnMatchBoardCleanup, selectStickyFingersBlockIndex } from './turn-match-board-cleanup-rules';
 import { resolveTurnMatchProgress } from './turn-match-progress-rules';
@@ -422,10 +423,15 @@ export const createResolveBoardTurnTransition = ({
         }
         // The rung the HUD now shows, read the way it reads it, kept as the floor's and the run's peak.
         const shownTier = runChainTier(nextRun);
-        const cleanedNextRun = releaseStrandedStasisBlock({
+        // Relics that decide the run (`relic-match-rules.ts`, rules 109): the Hearts answer their element's match.
+        const cleanedNextRun = applyRelicMatch(run, releaseStrandedStasisBlock({
             ...nextRun,
             peakChainTierThisFloor: higherChainTier(run.peakChainTierThisFloor, shownTier),
             peakChainTierThisRun: higherChainTier(run.peakChainTierThisRun, shownTier)
+        }), {
+            suit: firstTile.suit,
+            matchedTileIds: [firstTile.id, secondTile.id],
+            candleLitTileIds: candleLit && !hasMutator(run, 'lantern_light') ? lanternLit : []
         });
         const completionBoard = cleanedNextRun.board ?? spun.board;
         return isBoardComplete(completionBoard) ? finalizeLevel(cleanedNextRun, completionBoard, execution) : cleanedNextRun;
