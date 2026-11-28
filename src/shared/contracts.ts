@@ -734,6 +734,10 @@ export interface LevelResult {
     goldEarned?: number;
     /** True when the Miser's Purse doubled it (`run-relic-rules.ts`). */
     goldDoubled?: boolean;
+    /** Rules 111 (`scarce-gold-rules.ts`): the part of `goldEarned` the floor's best combo rung paid. */
+    comboClearGold?: number;
+    /** Rules 111: the interest the stop paid on the gold held as it opened (not part of `goldEarned`). */
+    stopInterest?: number;
     /** The relics that grow which awakened on this clear (`snowball-relic-rules.ts`, rules 103). */
     awakened?: RelicId[];
     elementalDrops?: ElementalPouch;

@@ -408,6 +408,14 @@ class SoakMemory {
     }
 }
 
+/**
+ * Where a run's gold came from (ST-1): the combo's rungs as they were climbed, the combo's clear bonus (rules 111,
+ * `scarce-gold-rules.ts`), the rest of the floor clear, the stop's interest, and everything else (the board's
+ * weather and odd cards, the Colossus, a boss's purse, the Gilded Chain).
+ */
+export type SoakGoldSource = 'combo' | 'comboClear' | 'clear' | 'interest' | 'board';
+export const SOAK_GOLD_SOURCES: readonly SoakGoldSource[] = ['combo', 'comboClear', 'clear', 'interest', 'board'];
+
 /** One stop, as the run arrived at it (ST-1): its gold against the shelf's prices, and what could help. */
 export interface SoakStopRecord {
     /** 0 for the run's first stop. */
@@ -418,6 +426,8 @@ export interface SoakStopRecord {
     gold: number;
     /** Median price of the relics on the shelf not already owned or maxed; 0 when there were none. */
     medianRelicPrice: number;
+    /** The prices of those relics, in shelf order (ST-1). */
+    relicPrices: number[];
     /** Median price of every row on the shelf. */
     medianPrice: number;
     affordableRelics: number;
@@ -553,6 +563,10 @@ export interface SoakRunReport {
     finalScore: number;
     /** The gold the combo's rungs paid (`combo-pay-rules.ts`, rules 106). */
     comboGoldPaid: number;
+    /** ST-1: the run's income by where it came from (`SoakGoldSource`), summed to `goldEarned`. */
+    goldBySource: Record<SoakGoldSource, number>;
+    /** The gold the run held when it ended: what it never spent. */
+    goldAtEnd: number;
     /** Every rise in misses left, summed: floor grants, chain grants and bought misses. */
     missesGranted: number;
     relicsBought: number;
@@ -1447,6 +1461,27 @@ export const soakRun = ({
         }
     };
     for (const id of RELIC_IDS) ledgerOf(id);
+    // ST-1: every rise in the purse, by where it came from. Reads only the runs, so no die moves.
+    const goldBySource: Record<SoakGoldSource, number> = { combo: 0, comboClear: 0, clear: 0, interest: 0, board: 0 };
+    const sortGold = (before: RunState, next: RunState, rungGold: number): void => {
+        const gained = runGold(next) - runGold(before);
+        if (gained <= 0) return;
+        const take = (source: SoakGoldSource, amount: number, left: number): number => {
+            const taken = Math.max(0, Math.min(left, amount));
+            goldBySource[source] += taken;
+            return left - taken;
+        };
+        let left = take('combo', rungGold, gained);
+        if (next.status === 'levelComplete' && before.status !== 'levelComplete') {
+            const result = next.lastLevelResult;
+            // The stop's interest as the clear recorded it (rules 111); before, the Interest Coin's, read off the run.
+            left = take('interest', result?.stopInterest ?? (isStoreStopFloor(next.board?.level) ? interestFor(before) : 0), left);
+            const comboClear = runNonNegativeInteger(result?.comboClearGold);
+            left = take('comboClear', comboClear, left);
+            left = take('clear', runNonNegativeInteger(result?.goldEarned) - comboClear, left);
+        }
+        take('board', left, left);
+    };
     const stops: SoakStopRecord[] = [];
     let fourthRelicStop: number | null = null;
     const lastStopBought = new Map<RelicId, number>();
@@ -1548,7 +1583,9 @@ export const soakRun = ({
             violations.push({ seed, player: playerName, floor: run.board?.level ?? 0, step, action, invariant });
         }
         goldEarned += Math.max(0, runGold(next) - runGold(run));
-        comboGoldPaid += Math.max(0, runNonNegativeInteger(next.comboRungGold) - runNonNegativeInteger(run.comboRungGold));
+        const rungGold = Math.max(0, runNonNegativeInteger(next.comboRungGold) - runNonNegativeInteger(run.comboRungGold));
+        comboGoldPaid += rungGold;
+        sortGold(run, next, rungGold);
         missesGranted += Math.max(0, (missesLeft(next) ?? 0) - (missesLeft(run) ?? 0));
         relicsBought += Math.max(0, (next.relics ?? []).length - (run.relics ?? []).length);
         focusesForged += TILE_SUITS.reduce((sum, suit) => sum + Math.max(0, focusOf(next, suit) - focusOf(run, suit)), 0);
@@ -1678,6 +1715,7 @@ export const soakRun = ({
                     clearsAtStop: floorsCleared,
                     gold: runGold(run),
                     medianRelicPrice: median(relicRows.map((row) => row.price)),
+                    relicPrices: relicRows.map((row) => row.price),
                     medianPrice: median(shelf.map((row) => row.price)),
                     affordableRelics: sold.filter((row) => isRelicId(row.id)).length,
                     helpfulAffordable: sold.filter(rowHelpsSurvive).length,
@@ -2005,6 +2043,8 @@ export const soakRun = ({
         goldEarned,
         finalScore: run.stats.totalScore,
         comboGoldPaid,
+        goldBySource,
+        goldAtEnd: runGold(run),
         missesGranted,
         relicsBought,
         focusesForged,

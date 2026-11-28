@@ -26,6 +26,7 @@ import { join } from 'node:path';
 import type { RelicId } from '../src/shared/contracts';
 import { createMulberry32, hashStringToSeed, pickRngIndex } from '../src/shared/rng';
 import { RELIC_IDS } from '../src/shared/run-relic-rules';
+import { formatSoakEconomy } from './soak-economy-report';
 import {
     INFORMED_SOAK_PLAYERS,
     SOAK_PLAYERS,
@@ -40,7 +41,7 @@ import {
 type AblationRun = Pick<
     SoakRunReport,
     | 'floorsCleared' | 'ended' | 'purchases' | 'relicsBought' | 'evolutions' | 'firstEvolutionFloor' | 'fusions' | 'stops' | 'fourthRelicStop'
-    | 'relicLedger' | 'evolutionsOffered' | 'floorStarts' | 'deathFloor' | 'memory'
+    | 'relicLedger' | 'evolutionsOffered' | 'floorStarts' | 'deathFloor' | 'memory' | 'goldEarned' | 'goldBySource' | 'goldAtEnd'
 > & { player: string; arm: SoakStoreArm; seedIndex: number; violations: number };
 
 const SEED_BASE = 31_337;
@@ -103,6 +104,9 @@ const playTask = (options: Options, task: { player: string; arm: SoakStoreArm; s
         floorStarts: report.floorStarts,
         deathFloor: report.deathFloor,
         memory: report.memory,
+        goldEarned: report.goldEarned,
+        goldBySource: report.goldBySource,
+        goldAtEnd: report.goldAtEnd,
         violations: report.violations.length
     };
 };
@@ -267,6 +271,7 @@ const reportStore = (options: Options, runs: readonly AblationRun[]): string[] =
         out.push('\nPer stop index (ST-1): gold held on arrival against the median price of the relics on the shelf.');
         out.push(table(['stop', 'runs', 'floor', 'gold', 'relic price', 'gold/price', 'helpful', 'bank full'], stopRows));
         const fourth = at.map((run) => run.fourthRelicStop).filter((stop): stop is number => stop != null);
+        out.push(...formatSoakEconomy(`${player}, store ${arm}`, at));
         out.push(`Fourth relic held by stop index: median ${fixed(median(fourth), 0)} (${fourth.length}/${at.length} runs got there).`);
 
         // R11: stranded.
