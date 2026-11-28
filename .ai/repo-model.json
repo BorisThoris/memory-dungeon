@@ -831,8 +831,8 @@
     {
       "path": "docs/gameplay/GAMEPLAY_MECHANICS_CATALOG.auto-appendix.md",
       "category": "documentation",
-      "bytes": 134955,
-      "sha256": "51b9d7aeede198b8e6d87dd99afd2c420388c072904b659e0549c4ada400099d"
+      "bytes": 136264,
+      "sha256": "0d8c6cbbd1f9ff3ea912b5c6b506cbcc078b4e16d852add9f27e1e7af5ce7fa0"
     },
     {
       "path": "docs/gameplay/GAMEPLAY_MECHANICS_CATALOG.md",
@@ -1407,8 +1407,8 @@
     {
       "path": "docs/product/STORE_TRAITS_REDESIGN_2026-11-27.md",
       "category": "documentation",
-      "bytes": 20769,
-      "sha256": "410b520c83a3ff21d3b294705377dc78392ed1560f75b08169f6a089ef7ee3e1"
+      "bytes": 22097,
+      "sha256": "95c1413ac7032827883293a7ff2c5c4cadd1c5e96297a15a262405875beafac7"
     },
     {
       "path": "docs/product/TASK_RECONCILIATION_2026-10-22.md",
@@ -12093,8 +12093,8 @@
     {
       "path": "src/renderer/components/RelicTriggerChips.module.css",
       "category": "source",
-      "bytes": 2709,
-      "sha256": "1bfa8ef70af0c8eb185544acbfadfc9b2e1228a1960bdd637c54349290b91a8f"
+      "bytes": 2710,
+      "sha256": "950a18597685f57c09d3e68a9ad8e8e4b849de9cadd6f56ad293247d7a26b58a"
     },
     {
       "path": "src/renderer/components/RelicTriggerChips.test.tsx",
@@ -15297,8 +15297,8 @@
     {
       "path": "src/shared/__snapshots__/mechanics-catalog-appendix-builder.test.ts.snap",
       "category": "source",
-      "bytes": 135373,
-      "sha256": "23d94f3cef1fa8a7590a51c8f018939918f81a91f88fbb10ae9d740f34d4f65b"
+      "bytes": 136682,
+      "sha256": "9a4e8d5ccd24da236b81efbff781bfb8b60c7e558c31f3ba9ce211bc45ab7a5c"
     },
     {
       "path": "src/shared/accessibility-targets-audit.test.ts",
