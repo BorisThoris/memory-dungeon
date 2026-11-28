@@ -329,3 +329,6 @@
 | [product/STORE_TRAITS_REDESIGN_2026-11-27.md](../product/STORE_TRAITS_REDESIGN_2026-11-27.md) | Why the store and traits are weak (soak: a run without the store gets as far, prices that never bind, four relic choices a run, multiplier relics, traits with no build hook) and a stepwise redesign (2026-11-27) |
 | [product/PLAYER_RESEARCH_2026-11-27.md](../product/PLAYER_RESEARCH_2026-11-27.md) | What players actually like, from peer-reviewed studies and industry data, each marked for strength; the store ablation (no store, same depth); fifteen testable rules for the store and relics (2026-11-27) |
 | [product/MARKET_REVIEW_2026-11-27.md](../product/MARKET_REVIEW_2026-11-27.md) | Competitors on Steam, player gripes with comparable games ranked, shop and relic lessons, positioning (2026-11-27) |
+| [steam/steam-launch-plan.md](../steam/steam-launch-plan.md) | The Steam launch plan: page, festival, pricing and launch timing (2026-11-28) |
+| [steam/steam-store-page.md](../steam/steam-store-page.md) | Draft Steam store page text for the owner's review: no app id yet (2026-11-28) |
+| [steam/steam-store-i18n/README.md](../steam/steam-store-i18n/README.md) | The store page's translations: source text and one file per Steam language (2026-11-28) |

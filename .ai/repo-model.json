@@ -3,7 +3,7 @@
   "generator": "scripts/ai-repo-model.mjs",
   "repository": {
     "name": "memory-dungeon",
-    "trackedFileCount": 3503,
+    "trackedFileCount": 3513,
     "codeFileCount": 1390,
     "exportedSymbolCount": 4640,
     "contentItemCount": 16,
@@ -2525,6 +2525,66 @@
       "category": "documentation",
       "bytes": 10643,
       "sha256": "0db17e64ad25a1a5cdfd513d034d9f3b8fe94d8a6b51bbfaafba9df009bc707f"
+    },
+    {
+      "path": "docs/steam/steam-launch-plan.md",
+      "category": "documentation",
+      "bytes": 13227,
+      "sha256": "bef89f2072e6f45a5d6b6cd72555fbb352262996b1367b2b5b0f17d6c922617c"
+    },
+    {
+      "path": "docs/steam/steam-store-i18n/brazilian.txt",
+      "category": "documentation",
+      "bytes": 3166,
+      "sha256": "e6e863ea8b4396c38fb27558ec820cb67592dc80324055ba8e6b2bebcb8170a0"
+    },
+    {
+      "path": "docs/steam/steam-store-i18n/german.txt",
+      "category": "documentation",
+      "bytes": 3289,
+      "sha256": "459e2cddebd294122f573b15418b1a037bad0d97b9417d1d3c3e611984373a9e"
+    },
+    {
+      "path": "docs/steam/steam-store-i18n/japanese.txt",
+      "category": "documentation",
+      "bytes": 3923,
+      "sha256": "6ee052f6e967bf54273aaa3e85378826d927709babd46ca443702b82725d986f"
+    },
+    {
+      "path": "docs/steam/steam-store-i18n/koreana.txt",
+      "category": "documentation",
+      "bytes": 3769,
+      "sha256": "cf2d3b2bdfc1b22ef0a51fb983e53617743916b370e78a896f3b1d3522b12b8a"
+    },
+    {
+      "path": "docs/steam/steam-store-i18n/README.md",
+      "category": "documentation",
+      "bytes": 866,
+      "sha256": "6bbef2e775cc0a7108c25134b0f6f50d87d2996e2a5fa90a1c7e7cebb03d3025"
+    },
+    {
+      "path": "docs/steam/steam-store-i18n/schinese.txt",
+      "category": "documentation",
+      "bytes": 3079,
+      "sha256": "62e1ad3552c79a14b3ac78ebbc0f282258ac60e7c025cd830ee8846eb58aeb75"
+    },
+    {
+      "path": "docs/steam/steam-store-i18n/source-en.txt",
+      "category": "documentation",
+      "bytes": 2843,
+      "sha256": "568de4392e0b2c636d9968e28096fc1b40aff3938a33493f0ea7e4402764e778"
+    },
+    {
+      "path": "docs/steam/steam-store-i18n/spanish.txt",
+      "category": "documentation",
+      "bytes": 3188,
+      "sha256": "f7eff33abc340fdb6316faaf21e54e479debba4d20dce791a7436af5162d8773"
+    },
+    {
+      "path": "docs/steam/steam-store-page.md",
+      "category": "documentation",
+      "bytes": 23430,
+      "sha256": "4df4690263493e91e28e0bb6feb7810306f7167549797830134e839670348312"
     },
     {
       "path": "docs/SYMBOL_GUIDELINES.md",
