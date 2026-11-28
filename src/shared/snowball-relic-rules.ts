@@ -4,6 +4,7 @@ import { runNonNegativeInteger } from './run-number-guards';
 import { isRecastRelic } from './relic-decide-rules';
 import { relicsDecide } from './relic-design-rules';
 import { relicRework } from './relic-rework-rules';
+import { scarceGold, stopInterestFor, STOP_INTEREST_CAP, STOP_INTEREST_PER } from './scarce-gold-rules';
 
 /**
  * **The stop, and relics that grow** (rules 100, 2026-10-28).
@@ -109,10 +110,22 @@ export const nextCleanFloorStreak = (run: SnowballRun, clean: boolean): number =
 
 /** What the Interest Coin pays at a stop, on the gold the run holds as it opens. */
 export const interestFor = (run: SnowballRun): number => {
-    if (!onSnowball(run) || !holds(run, 'interest_coin')) return 0;
+    // Rules 111 (`scarce-gold-rules.ts`): interest is the stop's rule, paid by `clearInterestFor`.
+    if (!onSnowball(run) || !holds(run, 'interest_coin') || scarceGold(run)) return 0;
     const compound = hasFusion(run, 'compound_coin');
     return Math.min((compound ? COMPOUND_INTEREST_CAP : INTEREST_CAP) + (isAwake(run, 'interest_coin') ? AWAKENED_INTEREST_BONUS : 0), Math.floor(runNonNegativeInteger(run.gold) / (compound ? COMPOUND_INTEREST_PER : INTEREST_PER)));
 };
+
+/**
+ * The interest a floor clear pays from rules 111 (`scarce-gold-rules.ts`), on `gold`, what the run holds once the
+ * clear has paid: the stop's own on a stop's floor, and with the Interest Coin (reworked, R8) on every floor's clear.
+ * Nothing before rules 111, where the Coin's own `interestFor` pays.
+ */
+export const clearInterestFor = (run: SnowballRun, gold: number, stopFloor: boolean): number =>
+    scarceGold(run) && (stopFloor || holds(run, 'interest_coin')) ? stopInterestFor(gold) : 0;
+
+/** What the Interest Coin says from rules 111: the stop's interest, on every floor. */
+export const INTEREST_COIN_BODY_FROM_111 = tr`Every floor’s clear pays you interest: 1 gold for every ${STOP_INTEREST_PER} you hold, up to ${STOP_INTEREST_CAP}.`;
 
 /**
  * **The build pays** (rules 101, 2026-10-28). Through rules 100 the multiplier fell on score alone, and in the
@@ -125,7 +138,8 @@ export const BUILD_PAYS_FROM = 101;
 
 /** A clear's gold through the build: the base times every held relic's factor, from rules 101. */
 export const buildPaidGold = (run: SnowballRun, gold: number): number =>
-    (run.runRulesVersion ?? 0) >= BUILD_PAYS_FROM ? Math.floor(runNonNegativeInteger(gold) * relicScoreMultiplier(run)) : gold;
+    // Rules 111 (`scarce-gold-rules.ts`): the build multiplies score only.
+    (run.runRulesVersion ?? 0) >= BUILD_PAYS_FROM && !scarceGold(run) ? Math.floor(runNonNegativeInteger(gold) * relicScoreMultiplier(run)) : gold;
 
 /** The Glass Crown's price through rules 109, taken from the miss bank's cap; from rules 110 (`relic-rework-rules.ts`) it costs no life. */
 export const snowballBankCapDelta = (run: SnowballRun): number =>
@@ -183,8 +197,11 @@ export const FUSIONS_RETIRED_AT_109: readonly FusionId[] = ['twin_hearts', 'gild
 /** Rules 110: the Storm Crown gave the Crown's life back, and the Crown no longer takes one; the Dial holds lives, not score. */
 export const FUSIONS_RETIRED_AT_110: readonly FusionId[] = ['storm_crown'];
 
+/** Rules 111 (scarce-gold-rules.ts): interest is the stop's rule and the Coin pays it every floor, so the Compound Coin goes. */
+export const FUSIONS_RETIRED_AT_111: readonly FusionId[] = ['compound_coin'];
+
 const fusionRetired = (run: SnowballRun, id: FusionId): boolean =>
-    (relicsDecide(run) && FUSIONS_RETIRED_AT_109.includes(id)) || (relicRework(run) && FUSIONS_RETIRED_AT_110.includes(id));
+    (relicsDecide(run) && FUSIONS_RETIRED_AT_109.includes(id)) || (relicRework(run) && FUSIONS_RETIRED_AT_110.includes(id)) || (scarceGold(run) && FUSIONS_RETIRED_AT_111.includes(id));
 
 /** The fusions the stop offers: both parts held, not yet fused. */
 export const availableFusions = (run: SnowballRun): FusionDefinition[] =>
@@ -257,7 +274,8 @@ export const awakeningDefinition = (id: SnowballRelicId): AwakeningDefinition =>
  * they doubled. The Halo, the Crown and the Coin still awaken.
  */
 export const relicAwakens = (run: Partial<Pick<RunState, 'runRulesVersion'>>, id: string): id is SnowballRelicId =>
-    (run.runRulesVersion ?? 0) >= AWAKENING_FROM && isSnowballRelicId(id) && !isRecastRelic(run, id);
+    // Rules 111 (scarce-gold-rules.ts): the Coin no longer pays its own interest, so the Treasury Coin's bonus goes with it.
+    (run.runRulesVersion ?? 0) >= AWAKENING_FROM && isSnowballRelicId(id) && !isRecastRelic(run, id) && !(id === 'interest_coin' && scarceGold(run));
 
 /** True once the held relic has awakened. */
 export const isAwake = (run: Partial<Pick<RunState, 'awakened' | 'runRulesVersion'>>, id: SnowballRelicId): boolean =>

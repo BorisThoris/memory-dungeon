@@ -1,6 +1,7 @@
 import { plural, tr } from './i18n';
 import type { RelicId, RunState } from './contracts';
-import { GLASS_CROWN_BODY_FROM_110, SNOWBALL_RELICS } from './snowball-relic-rules';
+import { GLASS_CROWN_BODY_FROM_110, INTEREST_COIN_BODY_FROM_111, SNOWBALL_RELICS } from './snowball-relic-rules';
+import { scarceGold } from './scarce-gold-rules';
 import { longLookMissesFrom110, RELIC_BODIES_FROM_110, relicRework, tallowCandleMatchesFrom110 } from './relic-rework-rules';
 import { RELIC_BODIES_FROM_109, SECOND_WIND_RELIC } from './relic-decide-rules';
 import { relicsDecide } from './relic-design-rules';
@@ -131,7 +132,9 @@ export const relicDefinition = (id: RelicId): RelicDefinition =>
 export const relicText = (id: RelicId, run: Partial<Pick<RunState, 'runRulesVersion'>>): { title: string; body: string } => {
     const definition = relicDefinition(id);
     const from110 = relicRework(run) ? (id === 'glass_crown' ? GLASS_CROWN_BODY_FROM_110 : RELIC_BODIES_FROM_110[id]) : undefined;
-    return { title: definition.title, body: from110 ?? (relicsDecide(run) ? RELIC_BODIES_FROM_109[id] : undefined) ?? definition.body };
+    // Rules 111 (scarce-gold-rules.ts): the Interest Coin pays the stop's interest on every floor.
+    const from111 = scarceGold(run) && id === 'interest_coin' ? INTEREST_COIN_BODY_FROM_111 : undefined;
+    return { title: definition.title, body: from111 ?? from110 ?? (relicsDecide(run) ? RELIC_BODIES_FROM_109[id] : undefined) ?? definition.body };
 };
 
 /** Rules 58: camp upgrades have three ranks, bought with gold and kept for this run. */

@@ -44,6 +44,7 @@ import { hasMutator } from './mutators';
 import { gildedChainGold, hasRelic, usesCampUpgrades, heldRelicIds, isRelicId, relicRank, relicSlotsFull, RELIC_IDS, RELIC_SLOTS, RELIC_SLOTS_FROM } from './run-relic-rules';
 import { createMulberry32, hashStringToSeed, pickRngIndex } from './rng';
 import { buyStoreItem, isStoreStopFloor, rollStoreStock, runGold, storeOffer, type StoreItemId, type StoreOfferRow } from './run-store-rules';
+import { scarceGold, STOP_INTEREST_CAP, STOP_INTEREST_PER } from './scarce-gold-rules';
 import { essenceOf, focusOf, isElementalStoreId, storeElement } from './elemental-loot-rules';
 import { TILE_SUITS } from './tile-suit-rules';
 import { isSingletonUtilityPairKey, isWildPairKey } from './tile-identity';
@@ -1040,6 +1041,21 @@ export const SOAK_INVARIANTS: Readonly<Record<string, Check>> = {
         const price = storeOffer(before).find((row) => row.id === id)?.price ?? Number.NaN;
         return runGold(before) - runGold(run) === price ? null : `gold ${runGold(before)} -> ${runGold(run)} for ${id} at ${price}`;
     },
+    // Rules 111 (`scarce-gold-rules.ts`): interest is the stop's, capped, and off a stop only with the Interest Coin.
+    'interest is paid at a stop or with the Interest Coin, on the gold held, never past its cap': (before, run) => {
+        if (!before || run.status !== 'levelComplete' || before.status === 'levelComplete') return null;
+        const interest = run.lastLevelResult?.stopInterest;
+        if (!scarceGold(run)) return interest === undefined ? null : `rules ${run.runRulesVersion} recorded interest ${interest}`;
+        const paid = runNonNegativeInteger(interest);
+        if (paid > STOP_INTEREST_CAP) return `interest ${paid} over the cap ${STOP_INTEREST_CAP}`;
+        if (paid > 0 && !isStoreStopFloor(run.board?.level) && !hasRelic(run, 'interest_coin')) return `interest ${paid} off a stop without the Coin`;
+        return paid * STOP_INTEREST_PER <= runGold(run) ? null : `interest ${paid} on ${runGold(run)} gold held`;
+    },
+    'the combo’s clear bonus is part of what the clear paid': (before, run) => {
+        if (!before || run.status !== 'levelComplete' || before.status === 'levelComplete') return null;
+        const result = run.lastLevelResult;
+        return runNonNegativeInteger(result?.comboClearGold) <= runNonNegativeInteger(result?.goldEarned) ? null : `combo bonus ${result?.comboClearGold} of a clear paying ${result?.goldEarned}`;
+    },
     'elemental purchases spend exactly their essence and never create negative resources': (before, run, action) => {
         for (const suit of TILE_SUITS) {
             for (const value of [run.elementalEssence?.[suit] ?? 0, run.elementalFocus?.[suit] ?? 0]) {
@@ -1453,7 +1469,9 @@ export const soakRun = ({
             }
             case 'gold':
                 if (id === 'gilded_chain') return action === 'resolve' && gildedChainGold(next) > 0 && comboMissesEarned(before.stats.currentStreak, next.stats.currentStreak) > 0;
-                return next.status === 'levelComplete' && before.status !== 'levelComplete' && isStoreStopFloor(next.board?.level) && interestFor(before) > 0;
+                if (next.status !== 'levelComplete' || before.status === 'levelComplete') return false;
+                // Rules 111 (`scarce-gold-rules.ts`): every stop pays interest; the Coin's own is a clear's off the stop.
+                return scarceGold(next) ? !isStoreStopFloor(next.board?.level) && runNonNegativeInteger(next.lastLevelResult?.stopInterest) > 0 : isStoreStopFloor(next.board?.level) && interestFor(before) > 0;
             case 'score':
                 return action === 'resolve' && relicScoreFactors(next).some((factor) => factor.id === id && factor.factor > 1);
             default:

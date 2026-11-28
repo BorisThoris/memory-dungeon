@@ -12,6 +12,9 @@ import { TILE_SUITS } from './tile-suit-rules';
 import { ELEMENT_NAMES } from './element-alchemy-rules';
 import { SNOWBALL_RELICS, SNOWBALL_RELICS_FROM } from './snowball-relic-rules';
 import { longLookMissesFrom110, relicRework, relicShelvedAt, tallowCandleMatchesFrom110 } from './relic-rework-rules';
+import { scarceStorePrice } from './scarce-gold-rules';
+import { descentActForLevel, type DescentActId } from './floor-mutator-schedule';
+import { descentLengthFor } from './descent-length-rules';
 
 /** Every third clear is a camp reward point. Rules 61 fund one reward automatically.
  * Legacy stores remain deterministic for older replay rules. Shared tables skip the stop. */
@@ -201,9 +204,17 @@ export const runGold = (run: Pick<RunState, 'gold'>): number => runNonNegativeIn
 export const storePurchaseCount = (run: Pick<RunState, 'storePurchases'>, id: StoreItemId): number =>
     runNonNegativeInteger(run.storePurchases?.[id] ?? 0);
 
-export const storePrice = (run: Pick<RunState, 'storePurchases'> & Partial<Pick<RunState, 'runRulesVersion' | 'depth'>>, id: StoreItemId): number => {
+/** The act a stop on the run's floor belongs to, or Endless past the Warden. */
+const stopActOf = (run: Partial<Pick<RunState, 'runRulesVersion' | 'board'>>): DescentActId | 'endless' => {
+    const level = Math.max(1, runNonNegativeInteger(run.board?.level ?? 1));
+    return level > descentLengthFor(run.runRulesVersion) ? 'endless' : descentActForLevel(level, run.runRulesVersion).id;
+};
+
+export const storePrice = (run: Pick<RunState, 'storePurchases'> & Partial<Pick<RunState, 'runRulesVersion' | 'depth' | 'board'>>, id: StoreItemId): number => {
     const item = (usesCampUpgrades(run) ? campShelfFor(run.runRulesVersion) : ALL_STORE_ITEMS).find((candidate) => candidate.id === id)!;
-    const price = item.basePrice + item.priceStep * storePurchaseCount(run, id);
+    const listed = item.basePrice + item.priceStep * storePurchaseCount(run, id);
+    // Rules 111 (`scarce-gold-rules.ts`): prices set against the combo's purse, climbing by act.
+    const price = scarceStorePrice(run, listed, stopActOf(run), item.kind === 'relic');
     // Depth 6 (`depth-rules.ts`): a quarter more, rounded up.
     return depthHas(run, 'dearer_store') ? Math.ceil(price * DEPTH_STORE_PRICE_SHARE) : price;
 };
