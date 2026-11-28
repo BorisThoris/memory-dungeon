@@ -1,0 +1,44 @@
+SHORT DESCRIPTION:
+The memory roguelite where matches set off chain reactions. Match one element twice, then another, and the reaction bursts the nearest pairs of both. Buy relics at the camp and descend forty floors to the Warden, then on into Endless. Plays offline, with mouse, keyboard or controller.
+
+ABOUT THIS GAME:
+[h2]Remember it. Match it. Set the board off.[/h2]
+Memory Dungeon is a memory game that turns into a roguelite. Study the cards, watch them turn face down, find the pairs. Then find them in the right order: every card is an element, and two elements matched one after the other react and burst pairs off the board for you. Keep the chain going and every pair pays more.
+
+[h2]A chain worth protecting[/h2]
+[list]
+[*]Every card is Fire, Water, Frost or Grove. Match the same element twice and the next match of a different one makes them react.
+[*]A reaction bursts the nearest pairs of both elements, more the longer your streak. Steam shows hidden faces, Blaze burns away vines, Thaw frees frozen cards, Freeze-over holds the floor still.
+[*]Matches in a row climb the chain: Clean, Sharp, then Fever. Each step doubles what every pair is worth.
+[*]Your combo carries from floor to floor. Only a miss puts it out, and misses come from a small bank.
+[/list]
+
+[h2]Build a different run every time[/h2]
+[list]
+[*]Every third floor the camp opens: three relics drawn for this run, plus misses, a peek and a bomb for your gold.
+[*]Relics change what the board shows you: cards beside a match light up, a miss costs nothing, a spent miss comes back. Carry four at most.
+[*]Tools in the dock: shuffle, peek, pin, bomb and more, each with its own charges.
+[/list]
+
+[h2]Four acts, one Warden[/h2]
+[list]
+[*]Descend through the Gate, the Living Dungeon, the Deep and the Abyss, forty floors in all.
+[*]Boss floors raise the Colossus, a card two wide and two tall that you crack with matches of its element.
+[*]Face the Keeper of Halls and the Cartographer, then the Warden, where every turn past par costs a miss.
+[*]Fell the Warden and take the win, or go on into Endless. Each fall opens the next of twenty Depths, each adding one named rule to the run.
+[/list]
+
+[h2]Realms and their weather[/h2]
+[list]
+[*]Five realms, Frost, Ember, Tide, Storm and Grove, each with weather that works on the cards while you play.
+[*]Wanderers that walk, Sleepers, masks, layered floors and spirals arrive as you go deeper.
+[*]Deep in the Descent the dungeon tells you what it has learned about how you play, and uses it.
+[/list]
+
+[h2]Made for a desk, a sofa or a table[/h2]
+[list]
+[*]Mouse, keyboard or controller on every screen, with rebindable keys.
+[*]Pass and Play: two to four people take turns on one device.
+[*]Reduce Motion, and colour-blind safe marks on card traits.
+[*]31 achievements. No account needed; it plays offline.
+[/list]

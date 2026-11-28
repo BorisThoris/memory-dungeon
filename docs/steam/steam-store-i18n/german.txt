@@ -1,0 +1,44 @@
+SHORT DESCRIPTION:
+Das Memory-Roguelite, bei dem Kombinationen Kettenreaktionen auslösen. Kombiniere ein Element zweimal, dann ein anderes, und die Reaktion zerstört die nächsten Paare beider Elemente. Kauft Relikte am Lagerfeuer und steigt vierzig Etagen hinab zum Wächter, dann weiter ins Endlose. Spielt offline, mit Maus, Tastatur oder Controller.
+
+ABOUT THIS GAME:
+[h2]Merken. Kombinieren. Das Brett in Brand stecken.[/h2]
+Memory Dungeon ist ein Memory-Spiel, das sich in ein Roguelite verwandelt. Studiere die Karten, beobachte, wie sie sich umdrehen, und finde die Paare. Dann finde sie in der richtigen Reihenfolge: Jede Karte ist ein Element, und zwei nacheinander kombinierte Elemente reagieren und sprengen Paare vom Brett. Halte die Kette am Laufen und jedes Paar zahlt mehr.
+
+[h2]Eine Kette, die es zu schützen gilt[/h2]
+[list]
+[*]Jede Karte ist Fire, Water, Frost oder Grove. Kombiniere dasselbe Element zweimal und die nächste Kombination eines anderen Elements lässt sie reagieren.
+[*]Eine Reaktion sprengt die nächsten Paare beider Elemente, je länger deine Serie, desto mehr. Steam zeigt verdeckte Seiten, Blaze verbrennt Ranken, Thaw befreit eingefrorene Karten, Freeze-over hält den Boden still.
+[*]Kombinationen in Folge klettern die Kette hinauf: Clean, Sharp, dann Fever. Jeder Schritt verdoppelt den Wert jedes Paares.
+[*]Deine Combo trägt sich von Etage zu Etage. Nur ein Fehler löscht sie aus, und Fehler stammen aus einem kleinen Vorrat.
+[/list]
+
+[h2]Baue jeden Lauf anders[/h2]
+[list]
+[*]Alle dritte Etage öffnet sich das Lager: drei für diesen Lauf gezogene Relikte, plus Fehler, ein Blick und eine Bombe für dein Gold.
+[*]Relikte verändern, was das Brett dir zeigt: Karten neben einer Kombination leuchten auf, ein Fehler kostet nichts, ein verbrauchter Fehler kommt zurück. Nimm höchstens vier mit.
+[*]Werkzeuge im Dock: shuffle, peek, pin, bomb und mehr, jedes mit eigenen Aufladungen.
+[/list]
+
+[h2]Vier Akte, ein Wächter[/h2]
+[list]
+[*]Steige durch das Tor, das Lebende Dungeon, die Tiefe und die Abgründe, vierzig Etagen insgesamt.
+[*]Boss-Etagen erwecken den Colossus, eine zwei breite und zwei hohe Karte, die du mit Kombinationen ihres Elements knackst.
+[*]Stelle dich dem Keeper of Halls und dem Cartographer, dann dem Wächter, wo jeder Zug über Par einen Fehler kostet.
+[*]Besiege den Wächter und sichere dir den Sieg, oder gehe weiter ins Endlose. Jeder Fall öffnet die nächste von zwanzig Tiefen, jede fügt eine benannte Regel zum Lauf hinzu.
+[/list]
+
+[h2]Reiche und ihr Wetter[/h2]
+[list]
+[*]Fünf Reiche, Frost, Ember, Tide, Storm und Grove, jedes mit Wetter, das während des Spiels auf die Karten wirkt.
+[*]Wanderer, die gehen, Sleepers, Masken, geschichtete Etagen und Spiralen erscheinen, je tiefer du gehst.
+[*]Tief im Abstieg verrät dir das Dungeon, was es über deinen Spielstil gelernt hat, und nutzt es.
+[/list]
+
+[h2]Gemacht für Schreibtisch, Sofa oder Tisch[/h2]
+[list]
+[*]Maus, Tastatur oder Controller auf jedem Bildschirm, mit umzuweisbaren Tasten.
+[*]Pass and Play: zwei bis vier Personen wechseln sich auf einem Gerät ab.
+[*]Reduce Motion, und farbenblinde sichere Markierungen auf Karteneigenschaften.
+[*]31 Errungenschaften. Kein Konto nötig; es spielt offline.
+[/list]

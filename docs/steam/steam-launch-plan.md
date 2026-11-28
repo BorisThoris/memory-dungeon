@@ -1,0 +1,163 @@
+# Memory Dungeon Steam launch plan
+
+Written 2026-11-28, at the same bar as VoiceDrift's (`E:\Repos\voxshift\docs\steam-launch-plan.md`). It builds
+on `docs/product/STEAM_RELEASE_PLAN_2026-11-27.md` (the code and Steamworks work, SR-A to SR-G) and
+`docs/product/MARKET_REVIEW_2026-11-27.md` (player gripes, shop lessons); it does not repeat them. Nothing
+here has been done in Steamworks or posted anywhere. Each step that pays, changes Steam or posts publicly needs
+the owner's OK.
+
+## The comparable games on Steam (checked live 2026-11-28)
+
+Prices and short descriptions from Steam's `appdetails` API (`cc=us`); demos, languages, screenshot and
+trailer counts from the same; tags from the store pages. **Review figures come from the store pages' review
+tooltip**, because the `appreviews` endpoint returned nothing from this PC (also noted in the market review).
+Balatro's and Peglin's figures are "in your language" (English) counts; the five small titles show one
+all-language figure. Raw responses: `D:\agent-work\memory-dungeon\2026-11-28-steam\api\`.
+
+| Game (app id) | Released | Price | Reviews | Short description opens with | Demo | Languages | Shots / trailers | Controller |
+|---|---|---|---|---|---|---|---|---|
+| **Replicat** (3509430) | 18 Nov 2025 | $9.99 | 99% of 222 | "A roguelike memory deckbuilder where you bend the rules of card matching..." | **yes** | 15 | 9 / 3 | full |
+| **Pairs & Perils** (3179860) | 20 Jan 2025 | $9.99 | 75% of 138 | "...a memory-game roguelike and dungeon crawler. Match cards to attack enemies..." | no | 14 | 10 / 1 | full |
+| Memoria Arcana (4134700) | 1 May 2026 | $4.99 | 100% of 28 | "...a mystical memory roguelike where hidden pairs become powerful poker hands." | **yes** | 7 | 7 / 1 | none listed |
+| Neuroflip (5372430) | 4 Nov 2026 | $5.99 | 100% of 12 | "A card-based memory roguelike. Flip cards, remember where each face appeared..." | no | 19 | 7 / 2 | full |
+| Lost Mastery (3021720) | 27 Aug 2024 | $7.99 | 84% of 13 | "Roguelike deckbuilding meets memory gameplay." | no | 6 | 7 / 1 | none listed |
+| Balatro (2379780), the genre's model | 20 Feb 2024 | $14.99 | 98% of 106,125 EN | "The poker roguelike." | no | 12 | | full |
+| Peglin (1296610), adjacent | 27 Aug 2024 | $19.99 | 88% of 10,400 EN | "Peglin is a Pachinko Roguelike..." | no | 13 | | full |
+
+What the table says:
+- **The niche is small and $5-10.** Five memory roguelikes are out; the biggest has a couple of hundred reviews.
+  Nobody has broken out, so there is no leader to copy, only Balatro's pattern one genre over.
+- **Replicat is the bar**: $9.99, 99%, a demo, 15 languages, three trailers, and a short description that says
+  what is new (bending the matching rules) in its first sentence. Its tags lead with Cats and Cozy: it sells a
+  mood as much as a mechanic.
+- **Pairs & Perils is the warning**: the closest fiction to Memory Dungeon (a memory dungeon crawler with relics
+  and a merchant) at the same price, and 75%. The market review's reading: its shop items change nothing and
+  its runs feel the same (G2), and its negatives come in the first 0.4-3 hours.
+- **Every one of them is a "deckbuilder" or a "card battler"** in its tags. Memory Dungeon is neither; its
+  difference is the board itself (reactions, chains, realms, bosses that are cards). The store page leads with
+  that.
+- **Languages are table stakes**: 6-19 in the niche. Memory Dungeon has six locales besides English drafted, none reviewed.
+- **Two of five have a demo**, the two best-reviewed per review count (Replicat) and per score (Memoria Arcana).
+
+## What the leaders do, applied
+
+1. **Short description, leader pattern** (drafted, `steam-store-page.md`): "The memory roguelite where matches
+   set off chain reactions." then the rule in one sentence, then the run, then offline and controller.
+2. **Tags**: Roguelite first, not Deckbuilding (there is no deck). Puzzle and Card Game for the memory half.
+3. **A free demo as its own Steam app**, for Next Fest. The content lock exists (`src/shared/content-lock.ts`);
+   SR-A1 (the demo unlocks achievements because the flavour is read at run time) and SR-A6 (the demo ledger
+   advertises removed modes) must land first. A demo gets its own one-time wishlist email within two weeks of
+   its release.
+4. **A gameplay trailer first** (none exists in Steam format): lead with a reaction bursting pairs at Fever, not
+   the menu. Replicat has three trailers.
+5. **Store page in more languages** once the native review is done: Simplified Chinese, Russian, Spanish,
+   Brazilian Portuguese, German and French are already drafted in the game (`src/shared/i18n.ts`). The
+   English source for the store text is `steam-store-i18n/source-en.txt`; translate it in the same pass.
+6. **A Steam Deck badge**: neither Replicat's nor Pairs & Perils' page shows a Deck rating (market review);
+   the 1280x800 fit contract and controller navigation are done, the hardware check is not (SR-C4, O8).
+
+## Price (owner decides)
+
+**Recommended: $9.99, with a 20% launch discount ($7.99) for the first week.**
+$9.99 sits exactly with the two titles players will compare it to (Replicat, Pairs & Perils) and above the
+$4.99-$7.99 hobby releases. What Memory Dungeon brings to that comparison: forty floors in four acts, three
+named bosses, Endless and twenty Depths after the Warden, five realms, Pass and Play, 31 achievements, full
+controller support. (Nobody here has played the competitors to compare their length; pricing under the two
+$9.99 titles would still signal "smaller".)
+The 20% launch discount puts it under $8 on the day the wishlist emails go out. (The October and 27 November
+plans assumed $9.99 with 10-15%; VoiceDrift's plan uses 20% on the reading that 20% is what triggers Steam's
+discount email to wishlisters. Check that rule on the live Steamworks discounting page before choosing between
+15% and 20%; Valve caps a launch discount at 40%.)
+
+Things that weigh on the price, for the owner:
+- **The free browser beta on itch** (`boristhoris.itch.io/memory-dungeon`, free with optional donations, and the
+  public Cloudflare build the portfolio embeds). Steam has no rule that prices must match elsewhere, but a free
+  full web version next to a $9.99 Steam one invites "it's free in the browser" reviews. Options: cap the web
+  build at the demo's content (the content lock already exists), or keep it free and accept that.
+- **Reviews decide this niche**: one 75% title at $9.99 shows what a weak first session costs. Price is not the
+  lever; the first 90 seconds are (Workstream G of the release plan).
+- Regional prices: Steamworks' Propose Pricing tool. After launch, no other discount for 30 days; seasonal sales
+  are exempt.
+
+## Demo advice
+
+Yes: a separate free demo app, released for the February 2027 Next Fest (or June if February slips).
+- Scope (a suggestion; the existing lock decides what it actually cuts): the Gate (floors 1-8), Classic Run only, achievements off (SR-A1), a clear
+  "the Descent goes on for forty floors" end screen with the wishlist button (`VITE_STEAM_STORE_URL` exists).
+  `docs/STEAM_DEMO_CYCLE.md` has the earlier demo/full matrix; re-cut it against the current single mode.
+- The demo must show a reaction and a chain within its first floors: that is the hook nobody else has, and the
+  playtests show runs ending around floor 9-21 (`descent-length-rules.ts` comment), so most demo players will
+  never reach Act II anyway.
+- Benchmarks (from the release plan, sourced there): the median February 2026 Next Fest demo gained about 200
+  wishlists, the top 5% about 7,000; the median demo-player-to-wishlist rate was 19.3%.
+
+## Launch timeline
+
+The release plan's dates stand (February Next Fest, release about 15 April 2027). The Steam rules behind them:
+
+| Rule | What it means here |
+|---|---|
+| Steam Direct app fee, $100 per app (Valve pays it back once the app earns enough; the threshold, commonly cited as $1,000, was not checked here) | The account's only credit went to VoiceDrift; Memory Dungeon needs its own (O1). Paying starts a waiting period before release: 21 or 30 days, the two plans disagree (see Unverified in `steam-store-page.md`). Either is long past by April. |
+| Store page review, 3-5 business days (the release plan, from Steamworks' releasing page) | Submit by Thu 10 Dec, the release plan's date; Valve's holiday staffing is unverified, so don't slip. |
+| Coming Soon page public at least 2 weeks before release | Coming Soon from mid-December collects wishlists through the Winter Sale traffic and Next Fest. |
+| Build review, separate from the page (a few business days, like the page; not checked here) | Submit the release build about three weeks before the date (the plan says ~22 Mar for ~15 Apr). |
+| Demo: its own app, its own page and build review | Created and reviewed before the Next Fest press preview (submit ~18 Jan). |
+| Next Fest registration | Register by **Sun 10 Jan 2027, 23:59 PST** for the 22 Feb - 1 Mar Fest. |
+| Don't launch inside a big sale | Avoid the Winter Sale (17 Dec - 4 Jan) and the Spring Sale (18-25 Mar). |
+
+| When | What |
+|---|---|
+| Week of 30 Nov | Owner: pay the fee, choose price and name. Fix SR-A1, A2, A3, A6 (small). Screenshot pass at normal pace (shot list in `steam-store-page.md`). |
+| By Thu 10 Dec | Store page filled (this draft, the art in `project-media/steam-art/`, real screenshots) and submitted for review. |
+| Mid-December | Coming Soon live. Trailer v1. SteamPipe pipeline (SR-A5). |
+| By 10 Jan | Next Fest registration (go/no-go). Demo app created. |
+| ~18 Jan | Demo build and page submitted. |
+| 22 Feb - 1 Mar | Next Fest. |
+| ~22 Mar | Release build submitted, launch discount set up. |
+| ~Thu 15 Apr 2027 | Release. |
+
+## The desktop build: already there, missing the Steam pipe
+
+There is no need for a new wrapper: Memory Dungeon **is** an Electron app.
+- Electron 42.11.16, main and preload in `src/main/` and `src/preload/`, built with tsup; electron-builder
+  26.18.1 with an NSIS x64 target (`yarn package:win`, `yarn package:dir`, `yarn package:win:demo`).
+- steamworks.js 0.4.0 behind a main-process adapter with a mock fallback (`src/main/steam.ts`): achievements,
+  rich presence. `scripts/write-steam-appid.mjs` refuses the test app 480 in packaged builds.
+- Saves in a single versioned file with export/import; Auto-Cloud rows are derived (`yarn steam:cloud-config`).
+
+What is missing before Steam takes a build (release plan Workstream A):
+- **SR-A5, SteamPipe**: no `app_build.vdf`, no depots, no steamcmd upload. Copy VoiceDrift's `npm run steam` /
+  `steam:upload` (live on Steam) or Ringer 3D's `E:\Repos\ringer3d\steam\`; build the `dir` target, not the
+  NSIS installer (Steam installs it).
+- **SR-A2**, the overlay switches are appended after `app.whenReady()`, so the Steam overlay likely does not
+  render. **SR-A3**, `restartAppIfNecessary` is never called.
+- **SR-A1**, the demo flavour is read from an environment variable at run time; bake it in at build time.
+- **SR-A4**, no pause when the window loses focus or the overlay opens.
+- **SR-A7, A8**, machine-specific settings in the synced save; dev assets shipped in every build.
+- steamworks.js 0.4.0 has no leaderboards (last release 2024); if the owner wants Steam leaderboards
+  (SR-B5), use the `@pipelab/steamworks.js` fork or the koffi flat API as Ringer 3D did.
+
+Shortest route to a reviewable build: SR-A1, A2, A3, A5 (the release plan schedules them in its weeks 0-1), then the packaged smoke test in the isolated window station (SR-D2).
+
+## Owner decisions
+
+1. **Pay the $100 Steam Direct fee** for a Memory Dungeon app (the account's credit went to VoiceDrift).
+2. **Price**: $9.99 with a 20% launch discount recommended; or $9.99 with 10-15% as the 27 November plan
+   assumed.
+3. **Desktop wrapper**: keep Electron (already built and Steam-wired; recommended) and fund the SR-A list, or
+   anything else. No reason found to switch.
+4. **AI content disclosure**: approve or edit the survey text in `steam-store-page.md` (SDXL card art, Z-Image
+   achievement icons, AI-made backgrounds, ACE-Step music and sound effects, AI-drafted translations,
+   AI-assisted code; nothing generated live). Confirm where the background paintings and card plates came
+   from.
+5. **Audio rights (blocks a paid release)**: every shipped cue and the run music were steered by a rip of
+   Ballance (2004) as reference audio (`scripts/audio-pipeline/RIGHTS.md`). Get clearance, or re-render the
+   cues with text-only or licensed references before release.
+6. **The free browser version**: keep the full game free on itch and the web, or cap it at the demo's content.
+7. **Name**: "Memory Dungeon" alone (recommended), or with a genre subtitle ("Memory Dungeon: A Memory
+   Roguelite"); keep "Seeker of Shards" in the logo either way.
+8. **Languages at launch**: English only (recommended until a native review), or the drafted locales after a
+   paid review.
+9. **Demo for Next Fest** (recommended) and whether to aim at February or June 2027.
+10. **The global record on the title screen**: keep it on Steam, replace it with Steam leaderboards, or hide it.
+11. **Who checks a Steam Deck** (none on the LAN; the Kinhank and RT7 can't stand in).
