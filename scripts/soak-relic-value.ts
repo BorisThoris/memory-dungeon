@@ -84,7 +84,7 @@ interface ValueRun extends Task {
     giftFloor: number | null;
     paybackFloor: number | null;
     /** R10: lives each gamble held this run won and cost (`SoakRelicRecord.won`, `lost`). */
-    gambles: Partial<Record<RelicId, { won: number; lost: number }>>;
+    gambles: Partial<Record<RelicId, { won: number; spent: number; lost: number }>>;
     stops: Array<Pick<SoakStopRecord, 'floor' | 'act' | 'shelf' | 'bought' | 'passed'>>;
 }
 
@@ -152,7 +152,7 @@ const playTask = (options: Options, task: Task, values: Values): ValueRun => {
                       .map(([id, entry]) => ({ id, boughtFloor: entry.boughtFloor!, paybackFloor: entry.paybackFloor }))
                 : [],
         gambles: Object.fromEntries(
-            GAMBLES.filter((id) => report.relicLedger[id]?.boughtFloor != null).map((id) => [id, { won: report.relicLedger[id]!.won, lost: report.relicLedger[id]!.lost }])
+            GAMBLES.filter((id) => report.relicLedger[id]?.boughtFloor != null).map((id) => [id, { won: report.relicLedger[id]!.won, spent: report.relicLedger[id]!.spent, lost: report.relicLedger[id]!.lost }])
         ),
         giftFloor: record?.gifted ? record.boughtFloor : null,
         paybackFloor: record?.gifted ? record.paybackFloor : null,
@@ -385,7 +385,8 @@ const gambleLines = (options: Options, runs: readonly ValueRun[], players: reado
             const held = runs.filter((run) => run.phase === 'A' && run.arm === id && run.player === player && run.gambles[id]);
             const won = held.reduce((sum, run) => sum + run.gambles[id]!.won, 0);
             const lost = held.reduce((sum, run) => sum + run.gambles[id]!.lost, 0);
-            rows.push([`gift, ${player}`, String(held.length), String(won), String(lost), ratio(won, lost), '-', '-']);
+            const spent = held.reduce((sum, run) => sum + run.gambles[id]!.spent, 0);
+            rows.push([`gift, ${player}`, String(held.length), String(won), String(spent), String(lost), ratio(won, lost), ratio(spent, lost), '-', '-']);
         }
         for (const buyer of BUYERS) {
             for (const player of players) {
@@ -394,14 +395,15 @@ const gambleLines = (options: Options, runs: readonly ValueRun[], players: reado
                 const held = at.filter((run) => run.gambles[id]);
                 const won = held.reduce((sum, run) => sum + run.gambles[id]!.won, 0);
                 const lost = held.reduce((sum, run) => sum + run.gambles[id]!.lost, 0);
+            const spent = held.reduce((sum, run) => sum + run.gambles[id]!.spent, 0);
                 const stops = at.flatMap((run) => run.stops);
                 const offered = stops.filter((stop) => stop.shelf.includes(id));
                 const affordable = stops.filter((stop) => stop.passed.includes(id) || stop.bought.includes(id));
                 const bought = offered.filter((stop) => stop.bought.includes(id));
-                rows.push([`${buyer}, ${player}`, String(held.length), String(won), String(lost), ratio(won, lost), `${pct(bought.length, offered.length)} (${offered.length})`, pct(bought.length, affordable.length)]);
+                rows.push([`${buyer}, ${player}`, String(held.length), String(won), String(spent), String(lost), ratio(won, lost), ratio(spent, lost), `${pct(bought.length, offered.length)} (${offered.length})`, pct(bought.length, affordable.length)]);
             }
         }
-        lines.push(`\n${id}:`, table(['who', 'holders', 'lives won', 'lives lost', 'won:lost', 'taken when offered (n)', 'if affordable'], rows));
+        lines.push(`\n${id}:`, table(['who', 'holders', 'lives won', 'of them spent', 'lives lost', 'won:lost', 'spent:lost', 'taken when offered (n)', 'if affordable'], rows));
     }
     return lines;
 };

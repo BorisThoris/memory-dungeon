@@ -75,12 +75,13 @@ export const RELIC_DESIGN_FROM_110: Readonly<Partial<Record<RelicId, RelicDesign
 
 /**
  * Relics on a streak (rules 112, `relic-streak-rules.ts`): the Gambler's Purse is the pool's first gamble (R10). Its
- * `winPerLoss` is the soak's measure, rounded down from the lowest player and seed base (`yarn soak --relic-value`): lives
- * won on clears at Sharp against lives lost to misses at Sharp, over every run that held it.
+ * `winPerLoss` is the soak's measure, rounded down from the lowest player and seed base (`yarn soak --relic-value`), counted
+ * the strict way: lives the Purse won that a miss then spent, against lives lost to misses at Sharp (3.65:1 at the lowest;
+ * 7.9:1 counting every life won).
  */
 export const RELIC_DESIGN_FROM_112: Readonly<Partial<Record<RelicId, RelicDesign>>> = {
     ...RELIC_DESIGN_FROM_110,
-    gamblers_purse: { actsOn: 'lives', chance: false, downside: 'gamble', gamble: { winPerLoss: 5, offeredOnStreak: true } }
+    gamblers_purse: { actsOn: 'lives', chance: false, downside: 'gamble', gamble: { winPerLoss: 3, offeredOnStreak: true } }
 };
 
 /** A relic's design on the run's rules (the current rules when none is given). */

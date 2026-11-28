@@ -222,6 +222,26 @@ describe('the relic-value instruments (R7, R9, R14)', () => {
         expect(runs.every(({ base, given }) => base.floorStarts[0]!.bank === given.floorStarts[0]!.bank)).toBe(true);
     });
 
+    it('plays the relics on a streak (rules 112): the Purse given only after a clean floor, winning and losing; the Dial and the Tide Heart firing', () => {
+        const average = INFORMED_SOAK_PLAYERS['informed-average'];
+        const purse = [8_001, 8_002, 8_003, 8_004, 8_005, 8_006].map((seed) => soakRun({ seed, player: average, playerName: 'informed-average', maxFloors: 14, storeArm: 'none', giftRelic: 'gamblers_purse' }));
+        for (const report of purse) {
+            expect(report.violations).toEqual([]);
+            const record = report.relicLedger.gamblers_purse!;
+            if (!record.gifted) continue;
+            // Given at the first stop whose floor was cleared without a miss: the stop's own floor shows it.
+            expect(report.stops.find((stop) => stop.floor === record.boughtFloor)?.bought).toContain('gamblers_purse');
+        }
+        expect(purse.some((report) => report.relicLedger.gamblers_purse!.gifted), 'no run reached a stop on a streak').toBe(true);
+        expect(purse.reduce((sum, report) => sum + report.relicLedger.gamblers_purse!.won, 0), 'the Purse never won').toBeGreaterThan(0);
+        expect(purse.reduce((sum, report) => sum + report.relicLedger.gamblers_purse!.lost, 0), 'the Purse never lost').toBeGreaterThan(0);
+        for (const id of ['frenzy_dial', 'tide_heart'] as const) {
+            const runs = [8_101, 8_102, 8_103].map((seed) => soakRun({ seed, player: average, playerName: 'informed-average', maxFloors: 8, storeArm: 'none', giftRelic: id }));
+            expect(runs.flatMap((report) => report.violations)).toEqual([]);
+            expect(runs.reduce((sum, report) => sum + report.relicLedger[id]!.triggers, 0), `${id} never fired`).toBeGreaterThan(0);
+        }
+    });
+
     it('records every stop: its act, its shelf, what was bought and what was passed over', () => {
         const values = Object.fromEntries(pool.map((id, index) => [id, index + 1]));
         for (const buyer of ['random-relic', 'value', 'planned'] as const) {

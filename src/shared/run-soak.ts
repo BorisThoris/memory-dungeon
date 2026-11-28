@@ -465,8 +465,9 @@ export interface SoakRelicRecord {
     paybackFloor: number | null;
     /** Given free at the first stop (`giftRelic`), not bought. */
     gifted: boolean;
-    /** A gamble (rules 112, the Gambler's Purse): lives it won and lives it cost over the run (R10). */
+    /** A gamble (rules 112, the Gambler's Purse): lives it won, of those the ones a miss spent, and lives it cost over the run (R10). */
     won: number;
+    spent: number;
     lost: number;
 }
 
@@ -1476,7 +1477,7 @@ export const soakRun = ({
     // The store ledger (R14, ST-1, R11): none of it draws a die, so the players above play as they always did.
     const relicLedger: Partial<Record<RelicId, SoakRelicRecord>> = {};
     const ledgerOf = (id: RelicId): SoakRelicRecord =>
-        (relicLedger[id] ??= { offered: 0, affordable: 0, bought: 0, boughtAtStops: 0, over: {}, boughtFloor: null, firstTriggerFloor: null, triggers: 0, heldAtEnd: false, paybackFloor: null, gifted: false, won: 0, lost: 0 });
+        (relicLedger[id] ??= { offered: 0, affordable: 0, bought: 0, boughtAtStops: 0, over: {}, boughtFloor: null, firstTriggerFloor: null, triggers: 0, heldAtEnd: false, paybackFloor: null, gifted: false, won: 0, spent: 0, lost: 0 });
     /** Deep Pockets' payback (`slot`): the bank has stood above the cap it would have without the relic. */
     let pocketSlotFilled = false;
     /** R9: whether this action is one on which a held relic paid (`soakPaybackKind`). Logged triggers are read in `act`. */
@@ -1606,6 +1607,7 @@ export const soakRun = ({
                 continue;
             }
             if (trigger.id === 'gamblers_purse' && trigger.effect === 'life') record.won += trigger.amount;
+            if (trigger.id === 'gamblers_purse' && trigger.effect === 'free_miss') record.spent += trigger.amount;
             record.triggers += 1;
             record.firstTriggerFloor ??= trigger.floor;
             if (record.boughtFloor != null) record.paybackFloor ??= trigger.floor;
