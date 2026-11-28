@@ -41,8 +41,6 @@ export interface RelicDesign {
     gamble?: { winPerLoss: number; offeredOnStreak: boolean };
 }
 
-/** The least a gamble may pay for each unit it can take (R10: most players refuse below 3:1 to 4:1). */
-export const RELIC_GAMBLE_MIN_WIN_PER_LOSS = 3;
 
 /**
  * The rules-109 shelf's relics and what each acts on. A relic sold from rules 109 must have an entry; the

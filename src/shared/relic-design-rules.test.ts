@@ -1,8 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { CURIO_RELIC_IDS, RELIC_IDS, relicText } from './run-relic-rules';
-import { RELIC_DESIGN, RELIC_GAMBLE_MIN_WIN_PER_LOSS, relicDesign, relicsDecide, RELICS_DECIDE_FROM } from './relic-design-rules';
+import { RELIC_DESIGN, relicDesign, relicsDecide, RELICS_DECIDE_FROM } from './relic-design-rules';
 import { RELIC_REWORK_FROM } from './relic-rework-rules';
 import type { RelicId } from './contracts';
+
+/** The least a gamble may pay for each unit it can take (R10: most players refuse below 3:1 to 4:1). */
+const RELIC_GAMBLE_MIN_WIN_PER_LOSS = 3;
 
 const sold: RelicId[] = RELIC_IDS.filter((id) => !CURIO_RELIC_IDS.includes(id));
 
