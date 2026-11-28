@@ -11,7 +11,7 @@ import { storeWareGlyph } from './storeWareGlyphs';
 import styles from './Camp.module.css';
 import { availableFusions, awakeningDefinition, BUILD_PAYS_FROM, FUSION_PRICE, relicAwakens, relicScoreFactors, relicScoreMultiplier, snowballRelicTitle } from '../../shared/snowball-relic-rules';
 import { relicDefinition } from '../../shared/run-relic-rules';
-import { availableEvolutions, EVOLUTION_PRICE } from '../../shared/relic-evolution-rules';
+import { availableEvolutions, EVOLUTION_PRICE, evolutionRank } from '../../shared/relic-evolution-rules';
 import type { BlueprintId } from '../../shared/boss-reward-rules';
 import { EVOLUTION_LINES } from '../copy/relicEvolutionCopy';
 import { scarceGold, STOP_INTEREST_CAP, STOP_INTEREST_PER } from '../../shared/scarce-gold-rules';
@@ -106,7 +106,7 @@ const StoreVault = ({ run, floor, onBuy, onDescend, onEvolve, onFuse }: StoreVau
                     )}</div>
                 </section> : null}
                 {evolutions.length > 0 ? <section className={styles.section} aria-label={tr.s("Evolutions")}>
-                    <div className={styles.sectionHead}><h3>{tr.s("Evolve")}</h3><span>{COMPONENT_PROSE.storeVaultTwoRelicsAtRank}</span></div>
+                    <div className={styles.sectionHead}><h3>{tr.s("Evolve")}</h3><span>{tr`Two relics at rank ${evolutionRank(run)} and a boss's blueprint · Kept to the end of the run`}</span></div>
                     <div className={styles.grid}>{evolutions.map((recipe) =>
                         <article className={styles.card} key={recipe.id} data-testid={`store-evolve-${recipe.id}`}>
                             <div className={styles.cardHead}><h4>{recipe.title}</h4></div>

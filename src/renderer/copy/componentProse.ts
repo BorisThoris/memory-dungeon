@@ -22,7 +22,6 @@ export const COMPONENT_PROSE = {
     storeVaultMakeTheNextFloors: tr.s("Make the next floors yours"),
     storeVaultBuildYourRunOr: tr.s("Build your run or stock up for the next floor. The stop comes back every 3 floors, with a new shelf."),
     storeVaultTwoRelicsThatGrow: tr.s("Two relics that grow, made one power · Both kept · No slot taken"),
-    storeVaultTwoRelicsAtRank: tr.s("Two relics at rank 3 and a boss's blueprint · Kept to the end of the run"),
     storeVaultThreeOnThisShelf: tr.s("Three on this shelf, drawn for this run · Four slots · Kept to the end of the run"),
     storeVaultOneChargePerPurchase: tr.s("One charge per purchase · Repeat purchases cost more"),
     storeVaultYouHoldAllThe: tr.s("You hold all the lives you can"),

@@ -163,7 +163,7 @@ const InventoryScreen = ({ stackedOnGameplay = false }: InventoryScreenProps) =>
                 </li>)}
                 {runBlueprints(run).filter((id) => !(run.evolutions ?? []).includes(id)).map((id) => <li className={styles.chip} data-testid={`inventory-blueprint-${id}`} key={`blueprint-${id}`}>
                     <strong><EvolutionGlyph className={styles.chipGlyph} id={id} />{tr.s("Blueprint:")} {EVOLUTIONS.find((recipe) => recipe.id === id)?.title ?? id}</strong>
-                    <span>{blueprintLine(id)}</span>
+                    <span>{blueprintLine(id, run)}</span>
                 </li>)}
                 {CURIO_RELIC_IDS.filter((id) => hasRelic(run, id)).map((id) => <li className={styles.chip} data-testid={`inventory-relic-${id}`} key={id}>
                     <strong>{relicDefinition(id).title}</strong>

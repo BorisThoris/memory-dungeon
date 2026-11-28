@@ -1,6 +1,7 @@
 import { tr } from '../../shared/i18n';
-import { EVOLUTIONS, KEYSTONE_HEART_PAIRS, MISERS_VAULT_GOLD, CARTOGRAPHERS_THREAD_TURNS } from '../../shared/relic-evolution-rules';
+import { EVOLUTIONS, evolutionRank, KEYSTONE_HEART_PAIRS, MISERS_VAULT_GOLD, CARTOGRAPHERS_THREAD_TURNS } from '../../shared/relic-evolution-rules';
 import type { BlueprintId } from '../../shared/boss-reward-rules';
+import type { RunState } from '../../shared/contracts';
 
 /** Relic evolutions (`relic-evolution-rules.ts`, DGE-014): what each does, and what a blueprint needs. */
 export const EVOLUTION_LINES: Readonly<Record<BlueprintId, string>> = {
@@ -14,8 +15,8 @@ export const EVOLUTION_LINES: Readonly<Record<BlueprintId, string>> = {
 
 const TITLES: Readonly<Record<string, string>> = { long_look: tr.s('Long Look'), deep_pockets: tr.s('Deep Pockets'), gilded_chain: tr.s('Gilded Chain'), tallow_candle: tr.s('Tallow Candle') };
 
-/** A blueprint held, not yet evolved: the two relics at rank 3 it waits for. */
-export const blueprintLine = (id: BlueprintId): string => {
+/** A blueprint held, not yet evolved: the two relics at the run's evolution rank it waits for. */
+export const blueprintLine = (id: BlueprintId, run: Pick<RunState, 'runRulesVersion'>): string => {
     const recipe = EVOLUTIONS.find((candidate) => candidate.id === id);
-    return recipe ? tr`Evolves at camp with ${TITLES[recipe.from[0]]} and ${TITLES[recipe.from[1]]} both at rank 3.` : '';
+    return recipe ? tr`Evolves at camp with ${TITLES[recipe.from[0]]} and ${TITLES[recipe.from[1]]} both at rank ${evolutionRank(run)}.` : '';
 };
