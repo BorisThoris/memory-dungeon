@@ -64,7 +64,7 @@
 }
 
 .chip[data-beat='small'] {
-    font-size: 0.7rem;
+    font-size: 0.75rem;
     padding: 0.2rem 0.5rem;
     border-color: color-mix(in srgb, var(--margin-gold, #d8b25a) 30%, transparent);
 }

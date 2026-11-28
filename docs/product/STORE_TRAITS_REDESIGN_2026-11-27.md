@@ -33,6 +33,23 @@ run past the cap: careful runs die on floors averaging 21 pairs after spending 5
 depth only by giving a life back **within** a floor, raising the cap, making a miss cost nothing, or showing
 cards so the player misses less. Rules 109 is built on that (`src/shared/relic-design-rules.ts`).
 
+**ST-0 result (rules 109, 2026-11-27).** The soak gained informed players that remember what they saw (study,
+flips, peeks, lit and shown cards; calibrated so that with the store off they reach today's depths) and a fixed
+buyer, and `yarn soak --ablate-store` now reports the paired per-seed difference. Rules 109 recast the Hearts and
+the Frenzy Dial to act on lives, mistakes and knowledge, added Second Wind, and gave the stop a hidden mercy life
+(R11). On 200 paired seeds to floor 60:
+
+| Player | Store on minus store off, rules 108 (measured before the Spiral soak fix below) | Rules 109 |
+|---|---|---|
+| informed-average | +2.45 floors [1.71, 3.22] | **+4.15 [3.31, 5.05]**, median +3, better on 125 seeds, worse on 28 |
+| informed-careful | +4.91 [3.37, 6.48] | **+7.73 [5.99, 9.45]** |
+
+The step-0 bar (at least 3 floors for the average player) is met. Two things the new soak exposed were fixed on the
+way: a softlock where a board cleared with a Sleeper that had nowhere to wake went on with nothing face down, and a
+soak gap that stopped Spiral floors with a Hold in hand (it had cut off up to 40% of careful runs). Still to come:
+gold is 5-230x the median relic price at a stop (ST-2), and the score relics are picked least (Glass Crown 36%,
+Minted Halo 48% of the stops they were affordable at), as R2 expected.
+
 The research agrees on what this means: enjoyment and continued play follow felt competence and the sense that
 your actions change the game (Ryan, Rigby & Przybylski 2006; Klimmt et al. 2007; Peng et al. 2012), and optional
 score-only rewards have the weakest case of any reward, with one large A/B study finding they *reduced* play
