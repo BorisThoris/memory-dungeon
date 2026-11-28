@@ -114,7 +114,11 @@ describe('the run soak', () => {
         expect(reports.filter((report) => report.turncoatFloors > 0).length, 'a Turncoat was dealt on rules that retired it').toBe(0);
         expect(reports.some((report) => report.flurryGrabs > 0), 'no pair was ever grabbed in a Flurry').toBe(true);
         expect(reports.some((report) => report.growingRelics > 0 && report.peakRelicMultiplier > 1), 'no relic that grows was ever bought and grew').toBe(true);
-        expect(reports.some((report) => report.fusions > 0), 'no fusion was ever bought').toBe(true);
+        // Rules 111 (`scarce-gold-rules.ts`): the last fusion, the Compound Coin, retired with the Coin's own interest.
+        expect(reports.every((report) => report.fusions === 0), 'a fusion was bought on rules that retired every one').toBe(true);
+        // Rules 111: the combo's clear bonus and the stop's interest are paid.
+        expect(reports.some((report) => report.goldBySource.comboClear > 0), 'no clear ever paid the combo’s bonus').toBe(true);
+        expect(reports.some((report) => report.goldBySource.interest > 0), 'no stop ever paid interest').toBe(true);
         expect(reports.some((report) => report.awakened > 0), 'no relic that grows ever awakened').toBe(true);
         expect(reports.some((report) => report.hourglassFloors > 0), 'no Hourglass was ever dealt').toBe(true);
         expect(reports.some((report) => report.hourglassesCaught > 0), 'no Hourglass prize was ever caught').toBe(true);
