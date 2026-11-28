@@ -207,7 +207,7 @@ const GameOverScreen = ({ run }: GameOverScreenProps) => {
     // How bad the dungeon had become where the run ended: the run bar's own table (`dread-rules.ts`).
     const dreadReached = isPassAndPlayRun(run.passAndPlay) ? null : dreadTier(dreadForRun(run));
     const stampActions: RunEndStampAction[] = [
-        { id: 'play-again', label: RUN_END_STAMP_COPY.playAgain, ariaLabel: gameOverScreenCopy.playAgainAriaLabel, onClick: restartRun },
+        { id: 'play-again', label: RUN_END_STAMP_COPY.playAgain, ariaLabel: gameOverScreenCopy.playAgainAriaLabel, testId: 'game-over-play-again', onClick: restartRun },
         ...(rematchKey !== null
             ? [{ id: 'rematch' as const, label: RUN_END_STAMP_COPY.rematch, ariaLabel: gameOverScreenCopy.rematchAriaLabel, testId: 'game-over-rematch', onClick: startRematch }]
             : []),

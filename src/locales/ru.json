@@ -2218,6 +2218,7 @@
   "Run {0} floor {1}": "Забег {0}, этаж {1}",
   "Run-floor memory meter: clean remembered matches build it, mistakes and memory aids break it, and forgotten tile markers settle when recalled pairs are matched.": "Шкала памяти этажа забега: чистые удачные воспоминания наращивают её, ошибки и подсказки памяти ломают, а забытые метки карт оседают, когда вспомненные пары совпадают.",
   "Rung reached": "Ступень достигнута",
+  "Runs started again: {0} of {1}": "Забеги, после которых начат новый: {0} из {1}",
   "Rush": "Рывок",
   "Rush Recall": "Быстрое вспоминание",
   "S++ only": "Только S++",

@@ -110,6 +110,7 @@ import {
 } from '../audio/uiSfx';
 import type { StoreNavigationAction } from './navigationModel';
 import { runPersistenceInBackground } from './backgroundPersistence';
+import { withReplayRunStart } from './replayRecordHooks';
 import { createHydratedAppStatePatch, SAVE_RECOVERY_FAILED_NOTICE } from './hydrationController';
 import { createRunLifecycleController } from './runLifecycleController';
 import { createAppStoreInitialState } from './appStoreInitialState';
@@ -217,11 +218,25 @@ const runLifecycleController = createRunLifecycleController({
     setState: (patch) => useAppStore.setState(patch)
 });
 
+/**
+ * Voluntary replay (R13, `replay-record.ts`): a run that really started marks the newest run end as
+ * followed, saying whether the player came straight from the results screen. Kept on the device.
+ */
+const noteReplayAfterRunStart = (before: Pick<AppState, 'run' | 'view'>): void => {
+    const state = useAppStore.getState();
+    if (!state.run || state.run === before.run) return;
+    const nextSave = withReplayRunStart(state.saveData, { fromResults: before.view === 'gameOver' });
+    if (!nextSave) return;
+    useAppStore.setState({ saveData: nextSave });
+    runPersistenceInBackground(() => persistSaveDataSafely(nextSave));
+};
+
 const executeStoreRunStartRequest = (
     request: RunStartRequest,
     set: (patch: Partial<AppState>) => void,
     get: () => AppState
 ): void => {
+    const { run, view } = get();
     executeRunStartRequest(request, {
         clearAllTimers,
         getState: get,
@@ -230,6 +245,7 @@ const executeStoreRunStartRequest = (
         setState: set,
         trackRunStart: (payload) => trackEvent('run_start', payload)
     });
+    noteReplayAfterRunStart({ run, view });
 };
 
 const executeStoreMetaOverlayOpen = (
@@ -974,7 +990,9 @@ export const useAppStore = create<AppState>((set, get) => ({
     },
 
     restartRun: () => {
+        const { run, view } = get();
         runLifecycleController.restartRun();
+        noteReplayAfterRunStart({ run, view });
     },
 
     endRun: () => {

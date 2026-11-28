@@ -14,6 +14,7 @@ import { useAppStore } from './useAppStore';
 import { MEMORIZE_SKIP_MOMENTUM_MAX } from '../../shared/memorize-skip-reward-rules';
 import { runChainMomentumPairs, runChainTier } from '../../shared/chain-tier-rules';
 import { readSuspendedRun, summarizeSuspendedRun, writeSuspendedRun } from './suspendedRun';
+import { summarizeReplayRecord } from '../../shared/replay-record';
 
 const gameSfxMocks = vi.hoisted(() => ({
     playDeepGameSfx: vi.fn(),
@@ -1073,5 +1074,69 @@ describe('a run put down and picked up again', () => {
         expect(useAppStore.getState().run?.status).toBe('paused');
         useAppStore.getState().goToMenu();
         expect(readSuspendedRun()).toBeNull();
+    });
+});
+
+describe('useAppStore replay record (R13)', () => {
+    beforeEach(() => {
+        window.localStorage.clear();
+        vi.useFakeTimers();
+        resetStore();
+    });
+
+    afterEach(() => {
+        vi.runOnlyPendingTimers();
+        vi.useRealTimers();
+    });
+
+    /** Ends a run through the store's own resolution path: a paused resolve with no board is game over. */
+    const endARun = (): void => {
+        const run = createNewRun(0);
+        useAppStore.setState({
+            view: 'playing',
+            run: {
+                ...run,
+                status: 'paused',
+                board: null,
+                timerState: { ...run.timerState, resolveRemainingMs: 250, pausedFromStatus: 'resolving' }
+            }
+        });
+        useAppStore.getState().resume();
+        expect(useAppStore.getState().view).toBe('gameOver');
+    };
+
+    const replay = () => summarizeReplayRecord(useAppStore.getState().saveData.playerStats?.replayRecord);
+
+    it('records the end, then Play again from the results screen as one replay', () => {
+        endARun();
+        expect(replay()).toMatchObject({ runsEnded: 1, replays: 0, awaitingReplay: true });
+
+        vi.advanceTimersByTime(42_000);
+        useAppStore.getState().restartRun();
+        expect(replay()).toMatchObject({
+            runsEnded: 1,
+            replays: 1,
+            replaysFromResults: 1,
+            replaysSameSession: 1,
+            replaysWithinTenMinutes: 1,
+            medianSecondsToNextRun: 42,
+            awaitingReplay: false
+        });
+
+        // A restart in the middle of the next run follows no end: nothing more is counted.
+        useAppStore.getState().restartRun();
+        expect(replay().replays).toBe(1);
+    });
+
+    it('counts a run started from the menu after an end, but not as one from the results screen', () => {
+        endARun();
+        useAppStore.getState().goToMenu();
+        useAppStore.getState().startRun();
+        expect(replay()).toMatchObject({ runsEnded: 1, replays: 1, replaysFromResults: 0 });
+    });
+
+    it('counts nothing for a first run with no end before it', () => {
+        useAppStore.getState().startRun();
+        expect(useAppStore.getState().saveData.playerStats?.replayRecord).toBeUndefined();
     });
 });

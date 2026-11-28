@@ -128,6 +128,14 @@
     color: var(--margin-gold);
 }
 
+/* The runs tab's one line of voluntary replay (R13): a quiet tally, not a seventh number. */
+.ledgerNote {
+    font-size: 0.75rem;
+    font-style: italic;
+    color: var(--margin-paper-dim);
+    font-variant-numeric: lining-nums tabular-nums;
+}
+
 .ledgerTabs {
     display: flex;
     gap: 0 1.2rem;

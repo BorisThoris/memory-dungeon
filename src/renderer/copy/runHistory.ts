@@ -20,6 +20,8 @@ export const RUN_HISTORY_COPY = {
     bestAriaLabel: tr.s('Your highest scoring recorded run'),
     empty: tr.s('Finished runs are recorded here.'),
     label: tr.s('Recent runs'),
+    /** Voluntary replay (R13, `replay-record.ts`): how many finished runs the player followed with another. */
+    replayed: (replays: number, runsEnded: number): string => tr`Runs started again: ${replays} of ${runsEnded}`,
     /** `Floor 12 · 3,400` — the two numbers a player compares runs by. */
     result: (record: RunHistoryRecord): string =>
         tr`Floor ${record.highestLevel} · ${record.totalScore.toLocaleString('en-US')}`

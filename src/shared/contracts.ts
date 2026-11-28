@@ -1328,6 +1328,27 @@ export interface PlayerStatsPersisted {
     runsFinished?: number;
     /** The Descent's record (DGE-031); absent on an older profile and read as empty. */
     descent?: DescentRecordPersisted;
+    /** Voluntary replay (R13, `replay-record.ts`); absent on an older profile and read as empty. */
+    replayRecord?: ReplayRecordPersisted;
+}
+
+/** One counted run end, and the run that followed it, if one has (`replay-record.ts`). */
+export interface ReplayEndEntryPersisted {
+    /** Epoch milliseconds the run ended. */
+    endedAtMs: number;
+    /** The boot of the game the run ended in, so "the same session" can be told apart. */
+    sessionId: string;
+    replay: { afterSeconds: number; fromResults: boolean; sameSession: boolean } | null;
+}
+
+/** Voluntary replay kept on the device: totals over every counted end, the last fifty ends in full. */
+export interface ReplayRecordPersisted {
+    runsEnded: number;
+    replays: number;
+    replaysSameSession: number;
+    replaysWithinTenMinutes: number;
+    replaysFromResults: number;
+    recent: ReplayEndEntryPersisted[];
 }
 
 /**

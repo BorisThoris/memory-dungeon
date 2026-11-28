@@ -10,6 +10,7 @@ import {
 import { getObjectiveBoardItems } from '../../shared/objective-board';
 import { runNonNegativeInteger } from '../../shared/run-number-guards';
 import { getProfileSummaryRows } from '../../shared/profile-summary';
+import { summarizeReplayRecord } from '../../shared/replay-record';
 import { playUiBackSfx, playUiClickSfx, resumeUiSfxContext, uiSfxGainFromSettings } from '../audio/uiSfx';
 import {
     PROFILE_PROGRESS_COPY,
@@ -75,6 +76,8 @@ const ProfileScreen = () => {
      */
     const bestRecordedScore = runHistory.reduce((best, entry) => Math.max(best, entry.totalScore), 0);
     const modeRecords = getModeRecords(runHistory);
+    // Voluntary replay (R13): how many finished runs were followed by another, beside the runs themselves.
+    const replayRecord = summarizeReplayRecord(saveData.playerStats?.replayRecord);
     // One copy state per screen would make every row read "Copied" at once, so each row owns which
     // one of them was pressed.
     const [copiedRunKey, setCopiedRunKey] = useState<string | null>(null);
@@ -126,6 +129,11 @@ const ProfileScreen = () => {
             <section aria-label={PROFILE_LEDGER_COPY.label} className={styles.ledger} data-testid="profile-ledger">
                 <div className={styles.ledgerHeader}>
                     <h2 className={styles.ledgerHeading}>{PROFILE_LEDGER_COPY.label}</h2>
+                    {ledgerView === 'runs' && replayRecord.runsEnded > 0 ? (
+                        <span className={styles.ledgerNote} data-testid="profile-replay-record">
+                            {RUN_HISTORY_COPY.replayed(replayRecord.replays, replayRecord.runsEnded)}
+                        </span>
+                    ) : null}
                     <div aria-label={PROFILE_LEDGER_COPY.tabAriaLabel} className={styles.ledgerTabs} role="tablist">
                         {PROFILE_LEDGER_VIEWS.map((view) => (
                             <button
