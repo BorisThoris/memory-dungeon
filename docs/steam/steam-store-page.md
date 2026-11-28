@@ -1,0 +1,309 @@
+# Steam store page: Memory Dungeon (no app id yet)
+
+What goes into Steamworks → Edit Store Page. A draft for the owner's review (2026-11-28); nothing here has been
+entered in Steamworks or submitted. Facts were read from branch `relics-decide` at `5b34f934` (28 Nov 2026):
+the Codex (`src/shared/mechanics-encyclopedia.ts`), the rules modules it is built from, the run-mode catalog
+and the 2026-11-27 product docs (`docs/product/`). The README, `MEMORY_DUNGEON_PROJECT_REPORT.md` and
+`STEAM_READINESS.md` are older than the mode collapse and the forty-floor Descent; they were not used for
+counts. The launch side (price, dates, competitors, desktop build) is in `steam-launch-plan.md`.
+
+How the images are made:
+1. `project-media/steam-art/steam-art.json` is the config for the shared art script
+   (`D:\agent-work\steam-kit\steam-art-kit.py`, generalised from VoiceDrift's `steam-art.py`):
+   `py D:\agent-work\steam-kit\steam-art-kit.py project-media\steam-art\steam-art.json <out dir>`.
+2. The icon is the shard crest from the main menu (`src/renderer/assets/ui/brand-crest.svg`), rasterised
+   without its square glow plate to `project-media/steam-art/crest-icon.png` by
+   `D:\agent-work\memory-dungeon\2026-11-28-steam\crest.py`. The wordmark is "MEMORY DUNGEON" in capitals, as
+   on the title screen, in Palatino Linotype Bold (`palab.ttf`; the game's own display font stack falls back
+   to Palatino Linotype). Colours come from the game: gold `#F5D39A`/`#E1AD66` (the crest's frame and
+   `--margin-gold`), the violet of the shard (`#9C69F2`), the near-black `#05050A` of the menu.
+3. Hero style: `particles`, gold and violet diamond motes, the shards of "Seeker of Shards".
+4. The art set (store and library capsules, hero, logo, icons) was copied into `project-media/steam-art/`; the
+   full output with `steam-review.html` and the 1920x1080 screenshots is in
+   `D:\agent-work\memory-dungeon\2026-11-28-steam\art`.
+
+Steam's upload dialog asks, per capsule, for a legible logo filling at least a third of the image and no text
+besides the logo; the library hero has no text or logo at all. The kit follows that: the lockup is big, the
+gameplay behind it is out of focus, the hero is abstract.
+
+Steam's text rules: no links in the description, no time-based text ("Now available", "new update"), no review
+scores or awards in images, screenshots must show the game itself. Also this repo's own rule (SR-E4 in
+`STEAM_RELEASE_PLAN_2026-11-27.md`): no cognitive-benefit claims. "Test your mind" is fine; "train your memory"
+or "improve your memory" is not.
+
+## Product name
+Memory Dungeon
+
+Name check, 2026-11-28: Steam search for "memory dungeon" returns one app, *Dungeon Nightmares II : The Memory*
+(382090), a horror game; nothing is called Memory Dungeon. A subtitle would add little to search: the name
+already holds "memory" and "dungeon", the two words a player looking for this genre types, and none of the
+five memory roguelikes on Steam uses one (see `steam-launch-plan.md`). The game's own subtitle, "Seeker of
+Shards" (`project.meta.json`, the title screen), can stay in the logo and the trailer without being in the Steam
+name. If the owner wants the genre in the name, "Memory Dungeon: A Memory Roguelite" is the form; it is the
+owner's call (Owner decisions).
+
+## Short description (plain text; VoiceDrift's doc says "a few hundred characters at most", the commonly cited cap is 300; this one is 285)
+The memory roguelite where matches set off chain reactions. Match one element twice, then another, and the reaction bursts the nearest pairs of both. Buy relics at the camp and descend forty floors to the Warden, then on into Endless. Plays offline, with mouse, keyboard or controller.
+
+(Leader pattern, checked on the live store 2026-11-28: Balatro opens "The poker roguelike."; Replicat "A
+roguelike memory deckbuilder where you bend the rules of card matching..."; Pairs & Perils "...is a memory-game
+roguelike and dungeon crawler." One plain sentence of what it is, then the proof (the reaction rule, the camp,
+forty floors to the Warden), then what the competitors' pages do not say: chain reactions, offline, and a
+controller on every screen. Replicat and Pairs & Perils list full controller support; Memoria Arcana and Lost
+Mastery list none.)
+
+## About this game (Steam's description editor; `[h2]` and `[list]` are its BBCode)
+
+```
+[h2]Remember it. Match it. Set the board off.[/h2]
+Memory Dungeon is a memory game that turns into a roguelite. Study the cards, watch them turn face down, find the pairs. Then find them in the right order: every card is an element, and two elements matched one after the other react and burst pairs off the board for you. Keep the chain going and every pair pays more.
+
+[h2]A chain worth protecting[/h2]
+[list]
+[*]Every card is Fire, Water, Frost or Grove. Match the same element twice and the next match of a different one makes them react.
+[*]A reaction bursts the nearest pairs of both elements, more the longer your streak. Steam shows hidden faces, Blaze burns away vines, Thaw frees frozen cards, Freeze-over holds the floor still.
+[*]Matches in a row climb the chain: Clean, Sharp, then Fever. Each step doubles what every pair is worth.
+[*]Your combo carries from floor to floor. Only a miss puts it out, and misses come from a small bank.
+[/list]
+
+[h2]Build a different run every time[/h2]
+[list]
+[*]Every third floor the camp opens: three relics drawn for this run, plus misses, a peek and a bomb for your gold.
+[*]Relics change what the board shows you: cards beside a match light up, a miss costs nothing, a spent miss comes back. Carry four at most.
+[*]Tools in the dock: shuffle, peek, pin, bomb and more, each with its own charges.
+[/list]
+
+[h2]Four acts, one Warden[/h2]
+[list]
+[*]Descend through the Gate, the Living Dungeon, the Deep and the Abyss, forty floors in all.
+[*]Boss floors raise the Colossus, a card two wide and two tall that you crack with matches of its element.
+[*]Face the Keeper of Halls and the Cartographer, then the Warden, where every turn past par costs a miss.
+[*]Fell the Warden and take the win, or go on into Endless. Each fall opens the next of twenty Depths, each adding one named rule to the run.
+[/list]
+
+[h2]Realms and their weather[/h2]
+[list]
+[*]Five realms, Frost, Ember, Tide, Storm and Grove, each with weather that works on the cards while you play.
+[*]Wanderers that walk, Sleepers, masks, layered floors and spirals arrive as you go deeper.
+[*]Deep in the Descent the dungeon tells you what it has learned about how you play, and uses it.
+[/list]
+
+[h2]Made for a desk, a sofa or a table[/h2]
+[list]
+[*]Mouse, keyboard or controller on every screen, with rebindable keys.
+[*]Pass and Play: two to four people take turns on one device.
+[*]Reduce Motion, and colour-blind safe marks on card traits.
+[*]31 achievements. No account needed; it plays offline.
+[/list]
+```
+
+Where each line comes from (all in `src/shared/` unless noted):
+
+| Claim | Source |
+|---|---|
+| Four elements, the streak, reactions bursting the nearest pairs of both, Steam/Blaze/Thaw/Freeze-over | Codex `element_resonance`, `element_groups`, `Alchemy` |
+| Every floor of a run is a realm floor, where what pops is the reaction | Codex `Chain, chunk and Fever` (first sentence) |
+| Clean/Sharp/Fever, x1/x2/x4/x8, combo carries floor to floor until a miss | Codex `Chain, chunk and Fever` |
+| Camp every third floor, three relics drawn for the run, misses/peek/bomb, four relic slots | Codex `Gold, the stop and relics`; `run-relic-rules.ts` `RELIC_SLOTS = 4` |
+| Relic effects named (lit cards, free miss, miss back) | Tallow Candle, Tide Heart, Moss Heart in the same topic |
+| Four acts, forty floors | `floor-mutator-schedule.ts` `DESCENT_ACTS`; `descent-length-rules.ts` (rules 93: forty floors; `GAME_RULES_VERSION` is 110) |
+| Colossus, Keeper of Halls, Cartographer, Warden turn-past-par rule | Codex `The Colossus`, `The Keeper of Halls`, `The Cartographer`, `The Warden` |
+| Win or go on into Endless after the Warden; each fall opens the next Depth, twenty, one rule each, chosen at run setup | Codex `The Warden`, `The Depths`; `depth-rules.ts` `DEPTH_RUNGS` (20 rungs) |
+| Five realms and weather | `realm-rules.ts` (frost, ember, tide, storm, grove); Codex `Realms and their weather` |
+| Wanderers, Sleepers, masks, Layers, the Spiral; "It learned you" | Codex topics of those names |
+| Controller on every screen, rebinding | `e2e/controller-navigation.spec.ts`, `src/renderer/components/KeyBindingsEditor.tsx` |
+| Pass and Play, 2-4 players | `run-mode-catalog.ts`, `pass-and-play-rules.ts` (`PASS_AND_PLAY_FLOORS = 3`) |
+| Reduce Motion, trait marks | title screen notice; `STEAM_READINESS.md` colour-blind row |
+| 31 achievements | `steam-achievement-api-names.ts` (31 API names; `achievements.ts` also contains `ACH_FLOORS`, which has no Steam API name) |
+| Offline, no account | `docs/product/COMPLETE_PRODUCT_DEFINITION_OF_DONE.md`; the global record on the menu is optional |
+
+Deliberately left out: Steam Cloud (rows not entered, never round-tripped), Steam leaderboards (not built,
+SR-B5), Steam Deck Verified (no hardware check, SR-C4), a demo (no demo app yet), the daily composed music
+(true, see below, but hard to say in one line without sounding like generative AI), languages other than
+English (machine drafts, no native review), and any mode count beyond the two that ship. The removed modes
+(Daily, Puzzle, Gauntlet, Meditation; `docs/REMOVED_MODES.md`) must not appear anywhere on the page.
+
+## System requirements
+
+**Minimum**
+- OS: Windows 10 64-bit
+- Processor: dual-core 2 GHz
+- Memory: 4 GB RAM
+- Graphics: a GPU with WebGL 2 (DirectX 11 class), 1 GB
+- Storage: 600 MB available space
+- Additional notes: 1280x800 or larger. Plays offline.
+
+**Recommended**
+- OS: Windows 11 64-bit
+- Processor: quad-core
+- Memory: 8 GB RAM
+- Graphics: a dedicated GPU from the last six years
+- Storage: 600 MB available space
+
+(Not measured. Electron 42 supports Windows 10 and later; the renderer bundle is 26 MB (`dist/`), an Electron
+app unpacks to roughly 300-400 MB, and `public/wip-assets` plus the 7 MB reel still ship inside every build
+(SR-A8), so 600 MB leaves room. The board is WebGL with graphics tiers (`getSceneEffectTier`). Nobody has timed
+a packaged build on a low-end PC or a Deck: SR-D2 in the release plan. Replace these with measured numbers
+before the store review.)
+
+## Basic info
+- Type: Game.
+- Genres: **Casual**, **Indie**, **Strategy**. All five memory roguelikes on Steam use Casual + Indie +
+  Strategy (Pairs & Perils adds RPG). Memory Dungeon has no combat, so not RPG.
+- Tags, most relevant first (Steamworks takes tags only from its own list; the cap, commonly 20, and the weight of the first few are not checked here):
+  Roguelite, Card Game, Puzzle, Roguelike, Strategy, Casual, Singleplayer, Local Multiplayer, Dark Fantasy,
+  Fantasy, Replay Value, Difficult, Atmospheric, Controller, Family Friendly, 2D, Indie, Turn-Based.
+  Replicat (99%, the best-reviewed in the niche) leads with Roguelike, Deckbuilding, Roguelike Deckbuilder;
+  Memory Dungeon has no deck, so leave out Deckbuilding and Roguelike Deckbuilder, which would bring players
+  who expect one. "Puzzle" is the closest Steam tag to a memory game. "Local Multiplayer" is for Pass and Play
+  (hot seat on one device; also tick the Shared/Split Screen category only if Steam's definition fits a
+  turn-taking game, which it may not).
+- Languages: **English** (interface and subtitles; no voice). The other six locales in `src/shared/i18n.ts`
+  (`zh-Hans`, `ru`, `es`, `pt-BR`, `de`, `fr`) are machine drafts (`docs/LOCALIZATION_PLAN.md`); list them only
+  after a native review (O6 in the release plan), because Valve checks every listed language.
+- Controller support: Full (Xbox and generic pads through the browser gamepad API). There are no controller
+  glyphs yet (SR-C2); fix that before ticking "Full controller support" in the Steam Deck survey.
+- Developer / Publisher: the owner's name or studio as shown in Steamworks.
+- Website: `https://boristhoris.itch.io/memory-dungeon` (the itch page, published 2026-10-11 as a free browser beta with optional donations per `D:\agent-work\memory-dungeon\2026-10-11-itch-publish\artful-page\final-delivery.json`; its current state was not checked live). Steam allows a
+  website link in the basic info, not in the description. Whether to keep a free browser version next to a
+  paid Steam one is an owner decision (`steam-launch-plan.md`).
+- Price: the owner's call; recommended $9.99 with a 20% launch discount (see `steam-launch-plan.md`).
+
+## Content questionnaires (the owner answers these)
+
+- **Mature content survey:** no violence against people, no blood, no nudity, no sexual content, no gambling.
+  Dark-fantasy dungeon art; no real-money purchases inside the game. Flashing lights: storms
+  and big moments flash; the game warns at first start and offers Reduce Motion (title screen notice). Say so
+  in the survey's photosensitivity note.
+- **AI content disclosure.** Steam's survey has two parts: *pre-generated* content (made with AI tools during
+  development and shipped) and *live-generated* content (made by AI while the game runs). Draft text, from
+  what the repo shows:
+
+  > **Pre-generated.** Some of the art and the recorded music and sound effects in Memory Dungeon were made
+  > with AI tools during development, then selected, edited and composited by the developer:
+  > - the 80 card illustrations, generated with Stable Diffusion XL on the developer's own PC;
+  > - the achievement icons, generated with Z-Image-Turbo;
+  > - painted background scenes, made with AI image tools, then cut into animated light layers by the
+  >   developer's own scripts;
+  > - the recorded music loops and the sound effects, generated with ACE-Step 1.5, an open-source music
+  >   model, then trimmed and mixed;
+  > - the translations of the interface, drafted by an AI model (only if a language other than English is
+  >   listed at launch);
+  > - the game's code, written with heavy AI assistance.
+  >
+  > **Live-generated.** None. The game does not use AI while it runs. Its daily music is written by a
+  > composer in the game's own code (a seeded random choice of chords, rhythm and melody), not by an AI model.
+
+  Notes for the owner, not for the survey:
+  - Sources for each line: card panels `scripts/card-pipeline/batch_local_face_panels.py` (SDXL; the shipped
+    set per `docs/new_design/CARD_TEXTURE_AI_BRIEF.md` §7); achievement icons
+    `D:\agent-work\memory-dungeon\2026-10-24-steam-icons\zimage-last-run.json` (model `Tongyi-MAI/Z-Image-Turbo`);
+    backgrounds `scripts/scene-pipeline/` (tool per file not recorded, see Unverified); audio
+    `docs/AUDIO_ASSET_INVENTORY.md`, `scripts/audio-pipeline/`; translations `docs/LOCALIZATION_PLAN.md`
+    ("machine drafts written by Claude agents"); daily music `src/shared/daily-music-composer.ts`.
+  - The store capsules and library art are drawn by a script from the game's crest and screenshots (no AI);
+    the blurred screenshots behind the logo contain the AI-made art above.
+  - **The audio's reference recordings need clearance before a paid release** (`scripts/audio-pipeline/RIGHTS.md`):
+    every shipped cue and the run music were steered by `reference_audio` from a rip of Ballance (Atari /
+    Cyparade, 2004) in `src/renderer/assets/audio/dont_modify/`. The rip itself does not ship, but RIGHTS.md
+    says either clearance or a re-render with text-only or licensed references is needed for Steam.
+  - The `ai:model` script (`scripts/ai-repo-model.mjs`, `.ai/repo-model.json`) generates no content: it is a
+    deterministic index of the repository (files, imports, gameplay rules) that AI coding agents read. It is
+    evidence for the "code written with AI assistance" line, nothing else.
+  - The card backs and face plate (`reference-back.png`, `front-face.png`, "painted" in
+    `scripts/card-pipeline/README.md`) have no recorded tool either; see Unverified.
+
+## EULA
+None in the repo yet. Steam's default subscriber agreement covers a game without one; a custom EULA is
+optional.
+
+## Images
+
+All art in `project-media/steam-art/` (generated 2026-11-28). Screenshots in
+`D:\agent-work\memory-dungeon\2026-11-28-steam\art\screenshots\` (1920x1080, upscaled from the sources below).
+
+| Steam slot | Size | File |
+|---|---|---|
+| Header capsule | 920x430 | `header_capsule.png` |
+| Small capsule | 462x174 | `small_capsule.png` |
+| Main capsule | 1232x706 | `main_capsule.png` |
+| Vertical capsule | 748x896 | `vertical_capsule.png` |
+| Page background | 1438x810 | `page_background.png` |
+| Screenshots | 1920x1080 (10) | `screenshots/01-forest-match.png` ... `10-main-menu.png` |
+| Shortcut icon | 256x256 | `shortcut_icon.png` |
+| App (community) icon | 184x184 JPG | `community_icon.jpg` |
+| Library capsule | 600x900 | `library_capsule.png` |
+| Library header | 920x430 | `library_header.png` |
+| Library hero | 3840x1240, no text | `library_hero.png` |
+| Library logo | 1280x720 transparent | `library_logo.png` |
+
+### Screenshots, in page order, with captions and sources
+
+Steam shows no captions on the page, but the first four appear in search hovers and the order matters. Each
+line names the original file; `steam-art.json` points at copies under `D:\agent-work\memory-dungeon\2026-11-28-steam\shots\`.
+
+| # | File | Caption (for the owner's notes / alt text) | Source (D:\agent-work\memory-dungeon\...) | Native size | Problem |
+|---|---|---|---|---|---|
+| 1 | `01-forest-match.png` | A pair lands in the Grove: +2 on both cards | `2026-11-27-review\shots\run-step1.png` | 1600x900 | HUD shows "TEST" (test pace) |
+| 2 | `02-storm-inferno-combo.png` | Storm realm, combo 20 at Inferno, pops across the board | `...\run-step4.png` | 1600x900 | "TEST"; busy, small cards |
+| 3 | `03-water-realm-board.png` | A Tide floor dealt face down, the Hourglass above | `...\run-step2.png` | 1600x900 | "TEST" |
+| 4 | `04-frozen-cards.png` | Frost locks cards until you thaw them | `2026-11-27-review\playtest\sloppy\02-floor-2.png` | 1280x720 | upscaled 1.5x |
+| 5 | `05-triples-floor.png` | A Triples floor: three of a kind | `...\playtest\sloppy\05-floor-4.png` | 1280x720 | upscaled 1.5x |
+| 6 | `06-camp-store.png` | The camp: relics, fusions and supplies | `2026-11-27-review\shots\fuse-stop-store.png` | 1600x900 | the store is being redesigned (`STORE_TRAITS_REDESIGN_2026-11-27.md`); text-heavy |
+| 7 | `07-forest-chain.png` | Combo 4, Warm: twelve cards in three elements | `...\shots\run-step0.png` | 1600x900 | "TEST" |
+| 8 | `08-storm-colossus.png` | The Colossus stands over a storm floor | `...\shots\run-step3.png` | 1600x900 | "TEST" |
+| 9 | `09-floor-intro.png` | Floor 3 of a Classic Run | `...\shots\fuse-stop-board.png` | 1600x900 | a loading screen ("Dealing the board"); weak, drop when better shots exist |
+| 10 | `10-main-menu.png` | The title screen | `...\shots\build-stop-0.png` | 1600x900 | shows a real player's name and score on the world record panel; menu shots rank low on Steam |
+
+**These ten are placeholders, not store shots.** Nothing was captured for this draft (no GUI may be launched on
+this PC for it); the set is the best of what already existed. Problems that need a screenshot pass:
+- Five of the strongest shots carry the "TEST" badge of the test-pace playtest in the HUD. Store shots must be
+  taken at normal pace.
+- No source is native 1920x1080; all are upscaled from 1600x900 or 1280x720 (Steam's minimum is 1280x720, so
+  they would be accepted, but they are soft).
+- The `project-media/` portfolio shots (`card.jpg`, `desktop.jpg` and others) are all the title screen with the
+  Reduce Motion notice; none is usable.
+- No shot shows a reaction bursting pairs (the headline), Fever, a boss (Keeper, Cartographer, Warden), the
+  Colossus cracking, weather striking, Pass and Play, or a controller focus ring.
+
+**Shot list for a screenshot pass** (1920x1080, normal pace, isolated window station, the trailer pipeline or
+the test hall can stage each): 1 a reaction mid-burst (Steam or Blaze) with pairs flying; 2 Fever with the
+combo burning and the cards lit; 3 the Colossus cracking on a boss floor; 4 the Warden's hall; 5 a realm's
+weather striking (Storm lightning, Frost); 6 the camp with three relics on the shelf (after the redesign
+lands); 7 Wanderers or masks on a deep floor; 8 Pass and Play with two scores; 9 the run-end screen with a
+good result; 10 a calm early floor at study time, to show what a new player sees first.
+
+## Trailer (optional, strongly recommended)
+None in Steam format yet. The only video is a 10 s portrait reel (`public/trailers/reel.mp4`, 1080x1920,
+"Remember this. Find its pair. Break the chain.") made for social posts. Steam wants landscape MP4 (H.264,
+AAC), 1920x1080, gameplay in the first seconds (Steam cuts its microtrailers from the first trailer). The
+release plan's Workstream F lists what it should show.
+
+## Unverified
+- **Steam Direct waiting period after paying the app fee:** `STEAM_RELEASE_PLAN_2026-11-27.md` says 21 days,
+  VoiceDrift's `steam-launch-plan.md` says 30. Check the live appfee page before planning dates on it.
+- **Boss floor numbers:** the Codex prints "Floor 40" for the Cartographer while the forty-floor Descent puts
+  the Warden on 40; the Cartographer's displayed floor is mapped from content floor 40 by `floorOf`. The copy
+  names the bosses without floor numbers until this is checked in a run.
+- **Relics:** the relic set is being reworked on this very branch (`relics-decide`, the 2026-11-28 relic
+  rework). The Codex says three relics are drawn "out of thirteen"; `RelicId` has fourteen ids including one
+  curio. The copy names effects, not a count. Re-read before submitting.
+- **Mutator count:** `MUTATOR_CATALOG` has 13 entries, `STEAM_READINESS.md` says 12. The copy gives no number.
+- **Achievement count:** 31 Steam API names (`steam-achievement-api-names.ts`) against 32 distinct `ACH_` ids
+  in `achievements.ts`, and 17 / 20 in older docs (SR-B1). "31" is the number Steamworks will show only once
+  31 rows are entered.
+- **Where the background paintings came from:** `scripts/scene-pipeline/README.md` calls them paintings; the
+  repo has OpenAI (`scripts/card-pipeline/image_gen.mjs`) and Z-Image (`yarn ui-art:local`) pipelines for
+  backgrounds, but no record of which tool made each shipped plate. Also the card back and face plates.
+  Owner to confirm before signing the AI survey.
+- **Controller on every screen** is proven by the e2e controller census against a stubbed pad, not on a real
+  pad in a packaged build.
+- **System requirements** are estimates; nothing was measured.
+- **"Colour-blind safe marks"** is gated in tests against three simulated deficiencies; nobody with colour
+  blindness has played it.
+- **Steam rule numbers not re-read for this draft:** the 300-character short description cap, the tag cap,
+  the app-fee recoup threshold, build review time, and whether 20% (vs 10-15%) is what triggers the
+  wishlist discount email. Check each on the live Steamworks pages before relying on it.
+- **The itch page** (free browser beta, optional donations) is as published on 2026-10-11; not checked live.
+- **The world record panel** on the title screen talks to a custom online service. "Plays offline" is true
+  (the game runs without it), but the Steam build's privacy text must say what it sends (SR-E2).

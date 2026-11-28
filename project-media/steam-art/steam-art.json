@@ -1,0 +1,72 @@
+{
+  "name": "MEMORY DUNGEON",
+  "icon": "crest-icon.png",
+  "font": "palab.ttf",
+  "wordmark": [
+    [
+      255,
+      250,
+      240
+    ],
+    [
+      245,
+      211,
+      154
+    ],
+    [
+      225,
+      173,
+      102
+    ]
+  ],
+  "bg": [
+    [
+      122,
+      86,
+      40
+    ],
+    [
+      30,
+      22,
+      22
+    ],
+    [
+      6,
+      6,
+      10
+    ]
+  ],
+  "accent": [
+    156,
+    105,
+    242
+  ],
+  "hero": "particles",
+  "hero_colors": [
+    [
+      245,
+      211,
+      154
+    ],
+    [
+      156,
+      105,
+      242
+    ]
+  ],
+  "key": "shots/forest-chain.jpg",
+  "second": "shots/water-realm-board.jpg",
+  "screenshots": [
+    "shots/forest-match.jpg",
+    "shots/storm-inferno-combo.jpg",
+    "shots/water-realm-board.jpg",
+    "shots/frozen-cards.jpg",
+    "shots/triples-floor.jpg",
+    "shots/camp-store.jpg",
+    "shots/forest-chain.jpg",
+    "shots/storm-colossus.jpg",
+    "shots/floor-intro.jpg",
+    "shots/main-menu.jpg"
+  ],
+  "wordmark_text": "MEMORY\nDUNGEON"
+}

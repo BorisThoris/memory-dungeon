@@ -1,0 +1,44 @@
+SHORT DESCRIPTION:
+O roguelite de memória em que pares disparam reações em cadeia. Forme dois pares de um elemento e depois um de outro: a reação estoura os pares mais próximos de ambos. Compre relíquias no acampamento, desça 40 andares até o Warden e siga para o Endless. Offline; mouse, teclado ou controle.
+
+ABOUT THIS GAME:
+[h2]Lembre. Combine. Faça o tabuleiro explodir.[/h2]
+Memory Dungeon é um jogo da memória que vira um roguelite. Estude as cartas, veja-as virarem para baixo e encontre os pares. Depois, encontre-os na ordem certa: cada carta é um elemento, e dois elementos formados em pares um após o outro reagem e estouram pares do tabuleiro para você. Mantenha a cadeia ativa e cada par vale mais.
+
+[h2]Uma cadeia que vale a pena proteger[/h2]
+[list]
+[*]Cada carta é Fire, Water, Frost ou Grove. Forme pares do mesmo elemento duas vezes e o próximo par de um elemento diferente faz os dois reagirem.
+[*]Uma reação estoura os pares mais próximos dos dois elementos, e quanto maior a sua sequência, mais pares. Steam revela faces ocultas, Blaze queima as vinhas, Thaw liberta cartas congeladas, Freeze-over mantém o andar parado.
+[*]Acertos seguidos sobem a cadeia: Clean, Sharp e depois Fever. Cada nível dobra o valor de cada par.
+[*]Seu combo continua de andar em andar. Só um erro o apaga, e os erros saem de uma pequena reserva.
+[/list]
+
+[h2]Uma partida diferente a cada vez[/h2]
+[list]
+[*]A cada três andares o acampamento abre: três relíquias sorteadas para esta partida, além de erros extras, uma espiada e uma bomba em troca do seu ouro.
+[*]Relíquias mudam o que o tabuleiro mostra: cartas ao lado de um acerto se acendem, um erro não custa nada, um erro gasto volta. Leve no máximo quatro.
+[*]Ferramentas no dock: embaralhar, espiada, fixar, bomba e mais, cada uma com suas próprias cargas.
+[/list]
+
+[h2]Quatro atos, um Warden[/h2]
+[list]
+[*]Desça pelo Gate, pelo Living Dungeon, pelo Deep e pelo Abyss, quarenta andares no total.
+[*]Os andares de chefe trazem o Colossus, uma carta com duas casas de largura e duas de altura que você quebra com pares do elemento dele.
+[*]Enfrente o Keeper of Halls e o Cartographer, depois o Warden, onde cada turno acima do par custa um erro.
+[*]Derrote o Warden e garanta a vitória, ou siga para o Endless. Cada vitória sobre ele abre a próxima de vinte Depths, e cada uma acrescenta uma regra com nome à partida.
+[/list]
+
+[h2]Reinos e seu clima[/h2]
+[list]
+[*]Cinco reinos, Frost, Ember, Tide, Storm e Grove, cada um com um clima que afeta as cartas enquanto você joga.
+[*]Wanderers que andam pelo tabuleiro, Sleepers, máscaras, andares em camadas e espirais aparecem conforme você desce.
+[*]No fundo do Descent, a masmorra conta o que aprendeu sobre o seu jeito de jogar, e usa isso.
+[/list]
+
+[h2]Feito para a escrivaninha, o sofá ou a mesa[/h2]
+[list]
+[*]Mouse, teclado ou controle em todas as telas, com teclas reconfiguráveis.
+[*]Pass and Play: de duas a quatro pessoas se revezam em um único dispositivo.
+[*]Reduce Motion e marcas seguras para daltônicos nas características das cartas.
+[*]31 conquistas. Não precisa de conta; funciona offline.
+[/list]
