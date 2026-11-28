@@ -132,6 +132,13 @@ interface GameplayMusicParams {
 export const MUSIC_CROSSFADE_MS = 1200;
 const FADE_TICK_MS = 50;
 
+/**
+ * How far a crossfade has come, 0 to 1. Clamped at both ends: a clock that steps back (a system time change, or a
+ * test's clock) made it negative, and a negative volume throws on an HTMLMediaElement (rules-111 Endless playtest).
+ */
+export const fadeProgress = (startedAt: number, now: number = Date.now()): number =>
+    Math.max(0, Math.min(1, (now - startedAt) / MUSIC_CROSSFADE_MS));
+
 interface GameplayMusicPlaybackController {
     requestPlay: () => void;
     suspend: () => void;
@@ -265,7 +272,7 @@ export function useGameplayMusic({ active, track, realm = null, masterVolume, mu
             fadeInRef.current = { el, startedAt };
             el.volume = 0;
             fadeInTimer = setInterval(() => {
-                const into = Math.min(1, (Date.now() - startedAt) / MUSIC_CROSSFADE_MS);
+                const into = fadeProgress(startedAt);
                 el.volume = targetVolumeRef.current * into;
                 if (into >= 1 && fadeInTimer) {
                     clearInterval(fadeInTimer);
@@ -364,7 +371,7 @@ export function useGameplayMusic({ active, track, realm = null, masterVolume, mu
                 const from = el.volume;
                 const startedAt = Date.now();
                 const fadeOut = setInterval(() => {
-                    const left = 1 - Math.min(1, (Date.now() - startedAt) / MUSIC_CROSSFADE_MS);
+                    const left = 1 - fadeProgress(startedAt);
                     el.volume = from * left;
                     if (left <= 0) {
                         clearInterval(fadeOut);
@@ -388,7 +395,7 @@ export function useGameplayMusic({ active, track, realm = null, masterVolume, mu
         const target = musicGainFromSettings(masterVolume, musicVolume);
         targetVolumeRef.current = target;
         const fading = fadeInRef.current?.el === el ? fadeInRef.current : null;
-        el.volume = fading ? target * Math.min(1, (Date.now() - fading.startedAt) / MUSIC_CROSSFADE_MS) : target;
+        el.volume = fading ? target * fadeProgress(fading.startedAt) : target;
 
         if (!active || suppressed || !pageVisible || audioUnavailableRef.current) {
             playbackControllerRef.current?.suspend();

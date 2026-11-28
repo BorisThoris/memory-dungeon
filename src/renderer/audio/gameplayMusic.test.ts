@@ -2,7 +2,7 @@ import { act, renderHook, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import type { RealmId, RunState } from '../../shared/contracts';
-import { getAdaptiveMusicState, musicGainFromSettings, musicTrackKey, MUSIC_CROSSFADE_MS, playableTrackUrl, resolveAdaptiveMusicState, setDailyTrackUrl, useGameplayMusic } from './gameplayMusic';
+import { fadeProgress, getAdaptiveMusicState, musicGainFromSettings, musicTrackKey, MUSIC_CROSSFADE_MS, playableTrackUrl, resolveAdaptiveMusicState, setDailyTrackUrl, useGameplayMusic } from './gameplayMusic';
 
 class MockAudioElement {
     static instances: MockAudioElement[] = [];
@@ -47,6 +47,15 @@ const installMockAudio = (): void => {
 afterEach(() => {
     vi.unstubAllGlobals();
     MockAudioElement.instances = [];
+});
+
+describe('fadeProgress', () => {
+    it('stays between 0 and 1, even when the clock steps back', () => {
+        expect(fadeProgress(1000, 1000)).toBe(0);
+        expect(fadeProgress(1000, 1000 + MUSIC_CROSSFADE_MS / 2)).toBeCloseTo(0.5);
+        expect(fadeProgress(1000, 1000 + MUSIC_CROSSFADE_MS * 3)).toBe(1);
+        expect(fadeProgress(1000, 900)).toBe(0);
+    });
 });
 
 describe('musicGainFromSettings', () => {
