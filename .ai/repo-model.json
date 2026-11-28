@@ -9,7 +9,7 @@
     "contentItemCount": 16,
     "mechanicCount": 92,
     "stateFieldCount": 169,
-    "relationshipCount": 13121
+    "relationshipCount": 13122
   },
   "inventory": [
     {
@@ -1407,8 +1407,8 @@
     {
       "path": "docs/product/STORE_TRAITS_REDESIGN_2026-11-27.md",
       "category": "documentation",
-      "bytes": 24045,
-      "sha256": "43d86f0eea989dbb2effd2a28a0d59b417071c665ec22b129026c4095a0a66ac"
+      "bytes": 25773,
+      "sha256": "fa2d62a5ad21f8179fe708ea7c0b93b3c8705091842180a1b47e798c85f6eb5d"
     },
     {
       "path": "docs/product/TASK_RECONCILIATION_2026-10-22.md",
@@ -2608,7 +2608,7 @@
       "path": "docs/system-diagrams/README.md",
       "category": "documentation",
       "bytes": 33563,
-      "sha256": "65b353f67a28f2cc529612dfe9accc28f6428ff75d7ade01a7f26db6c071ca4f"
+      "sha256": "59e5d08660cd283af60c08107ecdea4bd09135ab362c77a98946741b963d5889"
     },
     {
       "path": "docs/THESIS_THE_ADDICTIVE_LOOP.md",
@@ -6177,44 +6177,44 @@
     {
       "path": "src/locales/de.json",
       "category": "source",
-      "bytes": 389499,
-      "sha256": "2f88c2991a550f9b602318b002502c6c60fd849fafdbcc42a56bed317740c348"
+      "bytes": 389507,
+      "sha256": "394769b0fe78c5fbd64568100d9b245304699e2e94aa50403f66a68bcd85c67e"
     },
     {
       "path": "src/locales/en.json",
       "category": "source",
-      "bytes": 359603,
-      "sha256": "4ff81ebd31df09d1ecd58d7372194b82f8812d9addd61e68a5e91874857fe717"
+      "bytes": 359611,
+      "sha256": "a9f8e84a90c37553e239f1ef8022791f22dfd5374276bcddf9346bb7bbac4e71"
     },
     {
       "path": "src/locales/es.json",
       "category": "source",
-      "bytes": 391933,
-      "sha256": "0df712bbe27c8574c6819582fd28b1427815c0029746c1f11d31f24fa7b7fb48"
+      "bytes": 391941,
+      "sha256": "30c6fcd740aeda7f754d2a1a9f9fceb5bf036b8bdd6ad5eb63d28bc34426f7f4"
     },
     {
       "path": "src/locales/fr.json",
       "category": "source",
-      "bytes": 400253,
-      "sha256": "714636957d45af4283cce062cf0c02207f83248f69722cfc3045206b5b26077f"
+      "bytes": 400261,
+      "sha256": "b38a5693ce4c8bb097b293ffa7b91fe6fda3875e95a0740c3d6b813478b20b5c"
     },
     {
       "path": "src/locales/pt-BR.json",
       "category": "source",
-      "bytes": 389754,
-      "sha256": "f28414b19d6429300eebefa64a6a0381042ccc5e69a9fedfce05f390405c51f6"
+      "bytes": 389762,
+      "sha256": "a55b4f38b099b951a54a06a55ab2f715609d383ece4cfba28f1ddad386c98fc0"
     },
     {
       "path": "src/locales/ru.json",
       "category": "source",
-      "bytes": 516079,
-      "sha256": "1cd6f388c71a586624b6549f16f2a9143d7e369d266cb9783d1f6b3d586665ee"
+      "bytes": 516087,
+      "sha256": "3aaec50775660cb673cd537dac2bbc3cd4e06edb693a31b05943ab31feac9fd7"
     },
     {
       "path": "src/locales/zh-Hans.json",
       "category": "source",
-      "bytes": 356990,
-      "sha256": "9bc378273b85e29551ec52c138c82ddb48ff0ae5a0f294193af5b3d8ac201cd5"
+      "bytes": 356998,
+      "sha256": "c0e3aa48564717ccd440cd3d3bffaa81bc16586bc3a410f5f52e5494c396edb4"
     },
     {
       "path": "src/main/app-protocol.test.ts",
@@ -11697,8 +11697,8 @@
     {
       "path": "src/renderer/components/InventoryScreen.tsx",
       "category": "source",
-      "bytes": 17603,
-      "sha256": "f5d120595eb9f6bf504fa6c039b32f694f187f14b1dfeb3b7b240d5c7070ff17"
+      "bytes": 17608,
+      "sha256": "9526cb14408cbf1fe96637a27b205d8541ff2cec6ad7ef3f564aff645fe4b03d"
     },
     {
       "path": "src/renderer/components/inventoryScreenModel.test.ts",
@@ -12573,8 +12573,8 @@
     {
       "path": "src/renderer/components/StoreVault.tsx",
       "category": "source",
-      "bytes": 10914,
-      "sha256": "8619179f11aae658b9ea88cb2393d7baa4a66a303986a2e7b25647c815f39332"
+      "bytes": 10985,
+      "sha256": "5c088ca800f810c2c0c02a7406c2e0100fd68b3b6c092a3ef8c9ef4cb1579619"
     },
     {
       "path": "src/renderer/components/storeWareGlyphs.test.tsx",
@@ -13665,8 +13665,8 @@
     {
       "path": "src/renderer/copy/componentProse.ts",
       "category": "source",
-      "bytes": 3258,
-      "sha256": "e04588593843c11d631b272f1c2ce94795746b71b8f4bad72f5b4b5749b368bd"
+      "bytes": 3144,
+      "sha256": "e53da5f96897b434788bf89c7f4e1bf5e887a1dd138bd19a1e50e7566e7b3dcb"
     },
     {
       "path": "src/renderer/copy/diagnosticsSettings.ts",
@@ -13887,8 +13887,8 @@
     {
       "path": "src/renderer/copy/relicEvolutionCopy.ts",
       "category": "source",
-      "bytes": 1538,
-      "sha256": "6052fe67b9669373d696e774889313c129d710178da4325ec90e069d6902bbf6"
+      "bytes": 1687,
+      "sha256": "35546af05e61829bfe97c120e617afd98280ea1c0523dbd607bc10899ac7e6bc"
     },
     {
       "path": "src/renderer/copy/relicSlotCopy.ts",
@@ -32021,7 +32021,7 @@
       "path": "src/renderer/copy/componentProse.ts",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 36,
+      "lineCount": 35,
       "imports": [
         "file:src/shared/i18n.ts"
       ],
@@ -32647,9 +32647,10 @@
       "path": "src/renderer/copy/relicEvolutionCopy.ts",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 22,
+      "lineCount": 23,
       "imports": [
         "file:src/shared/boss-reward-rules.ts",
+        "file:src/shared/contracts.ts",
         "file:src/shared/i18n.ts",
         "file:src/shared/relic-evolution-rules.ts"
       ],
@@ -61409,7 +61410,7 @@
       "kind": "value",
       "file": "src/renderer/copy/componentProse.ts",
       "line": 7,
-      "endLine": 35
+      "endLine": 34
     },
     {
       "id": "symbol:src/renderer/copy/diagnosticsSettings.ts#DIAGNOSTICS_COPY",
@@ -62056,16 +62057,16 @@
       "name": "blueprintLine",
       "kind": "value",
       "file": "src/renderer/copy/relicEvolutionCopy.ts",
-      "line": 18,
-      "endLine": 21
+      "line": 19,
+      "endLine": 22
     },
     {
       "id": "symbol:src/renderer/copy/relicEvolutionCopy.ts#EVOLUTION_LINES",
       "name": "EVOLUTION_LINES",
       "kind": "value",
       "file": "src/renderer/copy/relicEvolutionCopy.ts",
-      "line": 6,
-      "endLine": 13
+      "line": 7,
+      "endLine": 14
     },
     {
       "id": "symbol:src/renderer/copy/relicSlotCopy.ts#RELIC_SLOT_COPY",
@@ -137201,6 +137202,12 @@
       "id": "imports:src/renderer/copy/relicEvolutionCopy.ts->src/shared/boss-reward-rules.ts",
       "source": "file:src/renderer/copy/relicEvolutionCopy.ts",
       "target": "file:src/shared/boss-reward-rules.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/copy/relicEvolutionCopy.ts->src/shared/contracts.ts",
+      "source": "file:src/renderer/copy/relicEvolutionCopy.ts",
+      "target": "file:src/shared/contracts.ts",
       "kind": "imports"
     },
     {
