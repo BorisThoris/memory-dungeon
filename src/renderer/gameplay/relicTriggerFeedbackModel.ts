@@ -54,7 +54,7 @@ const effectLabel = (effect: RelicTrigger['effect']): string => {
         case 'light':
             return tr.s('Cards lit');
         case 'cap':
-            return tr.s('Life cap up');
+            return tr.s('Extra life spent');
         case 'time':
             return tr.s('Longer look');
         case 'gold':

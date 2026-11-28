@@ -59,7 +59,7 @@ describe('relic trigger feedback (R5-R6)', () => {
         const all = relicTriggerFeedback(run, 0);
         expect(all.nextSeq).toBe(5);
         expect(relicTriggerFeedback(run, 1).items.map((item) => item.label)).toEqual(['Longer look', 'Gold', 'Score']);
-        expect(relicTriggerFeedback(withTriggers({}, { id: 'long_look', effect: 'reveal', amount: 2 }, { id: 'deep_pockets', effect: 'cap', amount: 1 }), 0).items.map((item) => item.label)).toEqual(['Cards shown', 'Life cap up']);
+        expect(relicTriggerFeedback(withTriggers({}, { id: 'long_look', effect: 'reveal', amount: 2 }, { id: 'deep_pockets', effect: 'cap', amount: 1 }), 0).items.map((item) => item.label)).toEqual(['Cards shown', 'Extra life spent']);
     });
 
     it('sizes the beat by what happened: survival is big, knowledge medium, a little gold small', () => {

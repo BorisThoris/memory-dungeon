@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { GAME_RULES_VERSION, type RelicId } from './contracts';
 import { descentLengthFor } from './descent-length-rules';
 import { createNewRun } from './game';
-import { flagRelicValues, INFORMED_SOAK_PLAYERS, SOAK_INVARIANTS, SOAK_PLAYERS, soakActOf, soakRun, storeRelicPool, type SoakRelicValue } from './run-soak';
+import { flagRelicValues, INFORMED_SOAK_PLAYERS, SOAK_INVARIANTS, SOAK_PLAYERS, soakActOf, soakRelicMeasure, soakRun, storeRelicPool, type SoakRelicValue } from './run-soak';
 import { RELIC_IDS } from './run-relic-rules';
 
 const SOAK_SEEDS = Number(process.env.RUN_SOAK_SEEDS ?? 12);
@@ -198,22 +198,22 @@ describe('the relic-value instruments (R7, R9, R14)', () => {
     it('gives a relic free at the first stop, with the store off, and dates its payback', () => {
         const runs = [7_001, 7_002, 7_003].map((seed) => ({
             base: soakRun({ seed, player: informed, playerName: 'informed-careful', maxFloors: 7, storeArm: 'none' }),
-            given: soakRun({ seed, player: informed, playerName: 'informed-careful', maxFloors: 7, storeArm: 'none', giftRelic: 'long_look' })
+            given: soakRun({ seed, player: informed, playerName: 'informed-careful', maxFloors: 7, storeArm: 'none', giftRelic: 'tallow_candle' })
         }));
         for (const { base, given } of runs) {
             expect(given.violations).toEqual([]);
             expect(given.purchases).toBe(0);
             if (given.stops.length === 0) continue;
-            const record = given.relicLedger.long_look!;
+            const record = given.relicLedger.tallow_candle!;
             // Given after the first stop's floor, through the store's purchase, with the purse untouched.
             expect(record.gifted).toBe(true);
             expect(record.boughtFloor).toBe(given.stops[0]!.floor);
-            expect(given.stops[0]!.bought).toEqual(['long_look']);
+            expect(given.stops[0]!.bought).toEqual(['tallow_candle']);
             expect(given.stops[0]!.gold).toBe(base.stops[0]!.gold);
-            // Long Look pays on the next study (`study`): one floor after the stop.
+            // The Candle pays on the next floor's first match (`trigger`): one floor after the stop.
             if (given.floorsCleared > given.stops[0]!.floor) expect(record.paybackFloor).toBe(record.boughtFloor! + 1);
         }
-        expect(runs.filter(({ given }) => given.relicLedger.long_look!.paybackFloor != null).length, 'no gifted run reached its payback').toBeGreaterThan(0);
+        expect(runs.filter(({ given }) => given.relicLedger.tallow_candle!.paybackFloor != null).length, 'no gifted run reached its payback').toBeGreaterThan(0);
         // Up to the stop the twin runs are the same run.
         expect(runs.every(({ base, given }) => base.floorStarts[0]!.bank === given.floorStarts[0]!.bank)).toBe(true);
     });
@@ -242,6 +242,13 @@ describe('the relic-value instruments (R7, R9, R14)', () => {
         const value = (id: RelicId, mean: number, low: number): SoakRelicValue => ({ id, mean, low, high: mean + 1, median: mean, better: 0, same: 0, worse: 0 });
         const flags = flagRelicValues([value('deep_pockets', 5, 3), value('long_look', 1, 0.6), value('tallow_candle', 1.2, 0.7), value('gilded_chain', 0.3, -0.2)]);
         expect(flags.map((entry) => entry.flag)).toEqual(['dominant', null, null, 'useless']);
+        // Rules 110: a gold or score relic is judged in its own measure, never against floors, and never dominant.
+        const priced = (id: RelicId, measure: 'gold' | 'score', mean: number, low: number): SoakRelicValue => ({ ...value(id, mean, low), measure });
+        const mixed = flagRelicValues([value('tide_heart', 2, 1.5), value('moss_heart', 1.8, 1.2), priced('gilded_chain', 'gold', 30, 25), priced('interest_coin', 'gold', 0.2, 0.05), priced('minted_halo', 'score', 300_000, 250_000), priced('glass_crown', 'score', 4_000, -100)]);
+        expect(mixed.map((entry) => entry.flag)).toEqual([null, null, null, null, null, 'useless']);
+        expect(soakRelicMeasure('gilded_chain')).toBe('gold');
+        expect(soakRelicMeasure('glass_crown')).toBe('score');
+        expect(soakRelicMeasure('long_look')).toBe('floors');
         // Twice the median but its interval not clear of the next best: not dominant.
         expect(flagRelicValues([value('deep_pockets', 5, 1), value('long_look', 1, 0.6), value('tallow_candle', 1.2, 0.7)])[0]!.flag).toBeNull();
     });

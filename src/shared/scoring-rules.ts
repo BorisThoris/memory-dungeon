@@ -15,6 +15,7 @@ import {
 } from './contracts';
 import { hasMutator } from './mutators';
 import { relicRank, LONG_LOOK_MS } from './run-relic-rules';
+import { relicRework } from './relic-rework-rules';
 import { runFiniteNumber, runFiniteNumberOrFallback, runNonNegativeInteger } from './run-number-guards';
 import { pairsForFloor } from './pair-curve';
 import { isWildPairKey } from './tile-identity';
@@ -88,8 +89,9 @@ export const getMemorizeDurationForRun = (run: RunState, level: number): number 
     if (Number.isFinite(run.resolveDelayMultiplier) && run.resolveDelayMultiplier > 1) {
         ms = Math.floor(ms * 1.55);
     }
-    // Long Look (`run-relic-rules.ts`), bought in the store: a second more on every floor.
-    if (relicRank(run, 'long_look') > 0) {
+    // Long Look (`run-relic-rules.ts`), bought in the store: a second more on every floor, through rules 109; from
+    // rules 110 it lights a miss's partners instead (`relic-rework-rules.ts`).
+    if (relicRank(run, 'long_look') > 0 && !relicRework(run)) {
         ms += LONG_LOOK_MS * relicRank(run, 'long_look');
     }
     // The smoke of fires that burnt out on the floor before hangs in this one (`realm-carryover-rules.ts`).

@@ -16,7 +16,8 @@ import { isWandererStepTurn, WANDERER_MIN_PAIRS, wandererCountFor, wandererFootp
 import { BLUEPRINT_ORDER, offersBossDoors, runBlueprints } from './boss-reward-rules';
 import { applyEvolution, availableEvolutions, EVOLUTIONS, footprintTurns, hasEvolution } from './relic-evolution-rules';
 import { lastRelicTriggerSeq, relicTriggersSince } from './relic-trigger-log';
-import { DIAL_MAX_LIVES, MOSS_HEART_LIVES, SECOND_WIND_FREE_MISSES, TIDE_HEART_FREE_MISSES } from './relic-decide-rules';
+import { longLookMissesFrom110, RELIC_REWORK_FROM, relicShelvedAt } from './relic-rework-rules';
+import { dialMaxLives, MOSS_HEART_LIVES, SECOND_WIND_FREE_MISSES, TIDE_HEART_FREE_MISSES } from './relic-decide-rules';
 import { relicDesign } from './relic-design-rules';
 import { getMemorizeDurationForRun } from './scoring-rules';
 import { foldDoorOpenFor, foldRoomOf } from './board-fold-rules';
@@ -265,11 +266,29 @@ export const SOAK_PAYBACK_KIND: Readonly<Partial<Record<RelicId, SoakPaybackKind
     minted_halo: 'score',
     glass_crown: 'score'
 };
-export const soakPaybackKind = (id: RelicId): SoakPaybackKind => SOAK_PAYBACK_KIND[id] ?? 'trigger';
+/**
+ * From rules 110 (`relic-rework-rules.ts`) Long Look and Deep Pockets log what they do (a miss's partners lit; a miss
+ * paid from the life Deep Pockets adds), so they pay by `trigger` like every relic that logs.
+ */
+export const SOAK_PAYBACK_KIND_FROM_110: Readonly<Partial<Record<RelicId, SoakPaybackKind>>> = { ...SOAK_PAYBACK_KIND, deep_pockets: 'trigger', long_look: 'trigger' };
+export const soakPaybackKind = (id: RelicId, rulesVersion: number = GAME_RULES_VERSION): SoakPaybackKind =>
+    (rulesVersion >= RELIC_REWORK_FROM ? SOAK_PAYBACK_KIND_FROM_110 : SOAK_PAYBACK_KIND)[id] ?? 'trigger';
 
-/** One relic's measured value (R7): paired floor gains of runs given it against the same runs without. */
+/**
+ * What a relic's value is counted in (R7, rules 110): floors cleared for a relic that acts on lives, mistakes or
+ * knowledge; gold earned for a gold relic and score for a score relic (`RELIC_DESIGN.actsOn`). Gold is plentiful
+ * while the store sells what it does and score ends no run, so a gold or score relic is judged by what it acts on.
+ */
+export type SoakRelicMeasure = 'floors' | 'gold' | 'score';
+export const soakRelicMeasure = (id: RelicId): SoakRelicMeasure => {
+    const actsOn = relicDesign(id)?.actsOn;
+    return actsOn === 'gold' ? 'gold' : actsOn === 'score' ? 'score' : 'floors';
+};
+
+/** One relic's measured value (R7): paired gains of runs given it against the same runs without, in its `measure` (floors when unset). */
 export interface SoakRelicValue {
     id: RelicId;
+    measure?: SoakRelicMeasure;
     mean: number;
     low: number;
     high: number;
@@ -280,21 +299,25 @@ export interface SoakRelicValue {
 }
 
 /**
- * The R7 flags, from each relic's paired gain and its bootstrap 95% interval.
+ * The R7 flags, from each relic's paired gain and its bootstrap 95% interval, each relic set against the relics
+ * counted in the same measure (`soakRelicMeasure`): floors against floors, gold against gold.
  * - **dominant**: its mean gain is more than twice the median relic's mean gain (the median floored at
  *   `DOMINANT_MEDIAN_FLOOR` floors, so a pool of near-zero relics does not flag noise) **and** its interval's low
- *   end is above the next-best relic's mean - it beats the field by more than chance.
- * - **useless**: its interval reaches 0, or its mean gain is under `USELESS_GAIN` floors.
+ *   end is above the next-best relic's mean - it beats the field by more than chance. Only a relic counted in
+ *   floors can dominate: the gold and score pieces are two each, greed pieces beside the main course (R2), and
+ *   a relic that is always taken is one that always buys depth.
+ * - **useless**: its interval reaches 0, or, counted in floors, its mean gain is under `USELESS_GAIN` floors.
  */
 export const DOMINANT_MEDIAN_FLOOR = 0.25;
 export const USELESS_GAIN = 0.5;
 export const flagRelicValues = (values: readonly SoakRelicValue[]): Array<SoakRelicValue & { flag: 'dominant' | 'useless' | null }> => {
-    const means = values.map((value) => value.mean);
-    const medianGain = Math.max(DOMINANT_MEDIAN_FLOOR, median(means));
+    const measureOf = (value: SoakRelicValue): SoakRelicMeasure => value.measure ?? 'floors';
     return values.map((value) => {
-        const nextBest = Math.max(Number.NEGATIVE_INFINITY, ...values.filter((other) => other.id !== value.id).map((other) => other.mean));
-        const dominant = value.mean > 2 * medianGain && value.low > nextBest;
-        const useless = value.low <= 0 || value.mean < USELESS_GAIN;
+        const peers = values.filter((other) => measureOf(other) === measureOf(value));
+        const medianGain = Math.max(DOMINANT_MEDIAN_FLOOR, median(peers.map((other) => other.mean)));
+        const nextBest = Math.max(Number.NEGATIVE_INFINITY, ...peers.filter((other) => other.id !== value.id).map((other) => other.mean));
+        const dominant = measureOf(value) === 'floors' && value.mean > 2 * medianGain && value.low > nextBest;
+        const useless = value.low <= 0 || (measureOf(value) === 'floors' && value.mean < USELESS_GAIN);
         return { ...value, flag: dominant ? 'dominant' : useless ? 'useless' : null };
     });
 };
@@ -526,6 +549,8 @@ export interface SoakRunReport {
     dreadTierPeak: number;
     /** Every rise in the purse, summed: gold paid at floor clears. */
     goldEarned: number;
+    /** The run's score when it ended (R7: a score relic is judged by it). */
+    finalScore: number;
     /** The gold the combo's rungs paid (`combo-pay-rules.ts`, rules 106). */
     comboGoldPaid: number;
     /** Every rise in misses left, summed: floor grants, chain grants and bought misses. */
@@ -770,8 +795,8 @@ export const SOAK_INVARIANTS: Readonly<Record<string, Check>> = {
         if (!before || hasMutator(run, 'lantern_light') || hasRelic(run, 'tallow_candle') || hasRelic(before, 'tallow_candle')) return null;
         // Lantern of Recall keeps what it lit lit for the floor (`relic-evolution-rules.ts`).
         if (hasEvolution(run, 'lantern_of_recall')) return null;
-        // The Cinder and Bone Hearts (`relic-match-rules.ts`, rules 109) light and show cards of their own, and say so.
-        if ((run.relicTriggers ?? []).some((entry) => (entry.id === 'cinder_heart' || entry.id === 'bone_heart') && entry.seq > lastRelicTriggerSeq(before))) return null;
+        // The Cinder and Bone Hearts (`relic-match-rules.ts`, rules 109) and Long Look (rules 110) light and show cards of their own, and say so.
+        if ((run.relicTriggers ?? []).some((entry) => (entry.id === 'cinder_heart' || entry.id === 'bone_heart' || entry.id === 'long_look') && entry.seq > lastRelicTriggerSeq(before))) return null;
         // A Zone replays several turns in one action, and the combo its matches build lights the
         // later ones: the heat carried into the action is not the heat the last turn resolved on.
         if (action === 'zone-flip' || action === 'zone-resolve') return null;
@@ -952,9 +977,20 @@ export const SOAK_INVARIANTS: Readonly<Record<string, Check>> = {
     },
     'a relic never fires past its once-a-floor allowance': (_before, run) => {
         const uses = run.relicUsesThisFloor ?? {};
-        const limits: Partial<Record<RelicId, number>> = { tide_heart: TIDE_HEART_FREE_MISSES, moss_heart: MOSS_HEART_LIVES, frenzy_dial: DIAL_MAX_LIVES, second_wind: SECOND_WIND_FREE_MISSES };
+        // Rules 110 (`relic-rework-rules.ts`): Long Look answers one miss a floor per rank, while it is held: given up for the
+        // Miser's Purse after it fired, its rank is gone and its uses stay counted to the stairs.
+        const limits: Partial<Record<RelicId, number>> = {
+            tide_heart: TIDE_HEART_FREE_MISSES,
+            moss_heart: MOSS_HEART_LIVES,
+            frenzy_dial: dialMaxLives(run),
+            second_wind: SECOND_WIND_FREE_MISSES,
+            ...(hasRelic(run, 'long_look') ? { long_look: longLookMissesFrom110(relicRank(run, 'long_look')) } : {})
+        };
         const over = (Object.entries(limits) as [RelicId, number][]).filter(([id, limit]) => (uses[id] ?? 0) > limit);
-        return over.length === 0 ? null : `over the floor's allowance: ${over.map(([id]) => `${id}=${uses[id]}`).join(', ')}`;
+        if (over.length > 0) return `over the floor's allowance: ${over.map(([id]) => `${id}=${uses[id]}`).join(', ')}`;
+        // The Moss Heart's lives held above the cap are lives it gave on this floor, not yet spent.
+        const held = run.relicLivesHeldThisFloor?.moss_heart ?? 0;
+        return held >= 0 && held <= (uses.moss_heart ?? 0) ? null : `the Moss Heart holds ${held} lives, having given ${uses.moss_heart ?? 0}`;
     },
     'a miss costs the tries it charged, as far as the bank covers them': (before, run, action) => {
         if (!before || action !== 'resolve' || run.stats.mismatches <= before.stats.mismatches) return null;
@@ -1385,7 +1421,7 @@ export const soakRun = ({
     let pocketSlotFilled = false;
     /** R9: whether this action is one on which a held relic paid (`soakPaybackKind`). Logged triggers are read in `act`. */
     const paidOn = (id: RelicId, before: RunState, next: RunState, action: string): boolean => {
-        switch (soakPaybackKind(id)) {
+        switch (soakPaybackKind(id, next.runRulesVersion)) {
             case 'slot': {
                 const rank = relicRank(next, id);
                 const left = missesLeft(next);
@@ -1652,7 +1688,9 @@ export const soakRun = ({
                     bought: [],
                     passed: sold.filter((row) => isRelicId(row.id)).map((row) => row.id as RelicId)
                 });
-                if (giftRelic && stops.length === 1 && !hasRelic(run, giftRelic)) {
+                // The run's first stop that may shelve it (`relicShelvedAt`: from rules 110 the Frenzy Dial waits for the Flurry).
+                const giftFloor = run.lastLevelResult?.level ?? run.board?.level ?? 0;
+                if (giftRelic && !ledgerOf(giftRelic).gifted && !hasRelic(run, giftRelic) && relicShelvedAt(giftRelic, giftFloor, run.runRulesVersion)) {
                     // R7: the gift, through the store's own purchase, with the purse and the shelf put back.
                     const stocked = { ...run, gold: runGold(run) + 999, storeStock: [...(run.storeStock ?? []), giftRelic] };
                     const given = buyStoreItem(stocked, giftRelic);
@@ -1965,6 +2003,7 @@ export const soakRun = ({
         reprises,
         dreadTierPeak: dreadTier(dreadForRun(run)).index,
         goldEarned,
+        finalScore: run.stats.totalScore,
         comboGoldPaid,
         missesGranted,
         relicsBought,

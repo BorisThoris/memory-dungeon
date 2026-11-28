@@ -3,6 +3,7 @@ import type { FusionId, RelicId, RunState, TileSuit } from './contracts';
 import { runNonNegativeInteger } from './run-number-guards';
 import { isRecastRelic } from './relic-decide-rules';
 import { relicsDecide } from './relic-design-rules';
+import { relicRework } from './relic-rework-rules';
 
 /**
  * **The stop, and relics that grow** (rules 100, 2026-10-28).
@@ -126,9 +127,12 @@ export const BUILD_PAYS_FROM = 101;
 export const buildPaidGold = (run: SnowballRun, gold: number): number =>
     (run.runRulesVersion ?? 0) >= BUILD_PAYS_FROM ? Math.floor(runNonNegativeInteger(gold) * relicScoreMultiplier(run)) : gold;
 
-/** The Glass Crown's price, taken from the miss bank's cap. */
+/** The Glass Crown's price through rules 109, taken from the miss bank's cap; from rules 110 (`relic-rework-rules.ts`) it costs no life. */
 export const snowballBankCapDelta = (run: SnowballRun): number =>
-    onSnowball(run) && holds(run, 'glass_crown') && !hasFusion(run, 'storm_crown') ? -1 : 0;
+    onSnowball(run) && !relicRework(run) && holds(run, 'glass_crown') && !hasFusion(run, 'storm_crown') ? -1 : 0;
+
+/** What the Glass Crown says from rules 110: its life off the cap is gone, and a miss breaking the streak is its price. */
+export const GLASS_CROWN_BODY_FROM_110 = tr`Every floor in a row cleared without a miss adds ${pct(CROWN_STEP)} to every match's score.`;
 
 /**
  * **Fusions** (rules 102, 2026-10-28): two relics that grow, held together, are offered as one power at the
@@ -176,8 +180,11 @@ export const hasFusion = (run: Partial<Pick<RunState, 'fusions' | 'runRulesVersi
  * Compound Coin pays interest, neither reading a Heart's count, so both stay.
  */
 export const FUSIONS_RETIRED_AT_109: readonly FusionId[] = ['twin_hearts', 'gilded_heart'];
+/** Rules 110: the Storm Crown gave the Crown's life back, and the Crown no longer takes one; the Dial holds lives, not score. */
+export const FUSIONS_RETIRED_AT_110: readonly FusionId[] = ['storm_crown'];
 
-const fusionRetired = (run: SnowballRun, id: FusionId): boolean => relicsDecide(run) && FUSIONS_RETIRED_AT_109.includes(id);
+const fusionRetired = (run: SnowballRun, id: FusionId): boolean =>
+    (relicsDecide(run) && FUSIONS_RETIRED_AT_109.includes(id)) || (relicRework(run) && FUSIONS_RETIRED_AT_110.includes(id));
 
 /** The fusions the stop offers: both parts held, not yet fused. */
 export const availableFusions = (run: SnowballRun): FusionDefinition[] =>

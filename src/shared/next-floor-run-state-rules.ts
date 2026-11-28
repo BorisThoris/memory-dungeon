@@ -100,6 +100,7 @@ export const createNextFloorRunState = (
         elementPairsRekeyedThisFloor: 0,
         flurryGrabsThisFloor: 0,
         relicUsesThisFloor: {},
+        relicLivesHeldThisFloor: {},
         triplesClaimedThisFloor: 0,
         turncoatTurnsThisFloor: 0,
         hourglassesSpentThisFloor: 0,
