@@ -2209,6 +2209,7 @@
   "Run {0} floor {1}": "第 {0} 局第 {1} 层",
   "Run-floor memory meter: clean remembered matches build it, mistakes and memory aids break it, and forgotten tile markers settle when recalled pairs are matched.": "本局层记忆计量：干净的记忆配对会建立它，失误和记忆辅助会打破它，配成已回忆的对时，遗忘的牌标记会消除。",
   "Rung reached": "已达档位",
+  "Runs started again: {0} of {1}": "结束后又开新局：{1} 局中的 {0} 局",
   "Rush": "冲刺",
   "Rush Recall": "疾速回忆",
   "S++ only": "仅 S++",

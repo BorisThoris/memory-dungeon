@@ -2212,6 +2212,7 @@
   "Run {0} floor {1}": "Run {0} Ebene {1}",
   "Run-floor memory meter: clean remembered matches build it, mistakes and memory aids break it, and forgotten tile markers settle when recalled pairs are matched.": "Erinnerungsanzeige der Run-Ebene: Saubere erinnerte Treffer bauen sie auf, Fehler und Gedächtnishilfen brechen sie, und vergessene Kartenmarker legen sich, wenn erinnerte Paare getroffen werden.",
   "Rung reached": "Stufe erreicht",
+  "Runs started again: {0} of {1}": "Runs, auf die ein neuer folgte: {0} von {1}",
   "Rush": "Ansturm",
   "Rush Recall": "Ansturm-Rückblick",
   "S++ only": "S++ only",

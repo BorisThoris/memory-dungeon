@@ -44,6 +44,7 @@ import { hardwareBackApplies, useHardwareBack } from './hooks/useHardwareBack';
 import { setVibrationEnabled } from './input/vibrationSwitch';
 import { preloadRunAssets } from './assets/preloadRunAssets';
 import { getNavigationShellChromeContract } from './store/navigationModel';
+import { summarizeReplayRecord, type ReplayRecordSummary } from '../shared/replay-record';
 
 /** Landmark id for A11Y-002 skip link (`href` / programmatic focus). */
 export const APP_MAIN_LANDMARK_ID = 'app-main';
@@ -285,6 +286,8 @@ const App = () => {
         const w = window as Window & {
             __memoryDungeonE2e?: {
                 forceGameOver: () => void;
+                /** Voluntary replay (R13, `replay-record.ts`): the playtest's headline number, read off the save. */
+                replayRecord: () => ReplayRecordSummary;
                 startClassicGameOver: () => void;
                 startFixture: (id: PlayablePathFixtureId) => Promise<void>;
                 startTestHallRoom: (id: string) => Promise<boolean>;
@@ -348,6 +351,7 @@ const App = () => {
         };
         w.__memoryDungeonE2e = {
             forceGameOver: forceCurrentRunGameOver,
+            replayRecord: () => summarizeReplayRecord(useAppStore.getState().saveData.playerStats?.replayRecord),
             setRunProgress,
             startClassicGameOver: () => {
                 useAppStore.getState().startRun();

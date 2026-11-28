@@ -44,6 +44,7 @@ import { isPassAndPlayRun } from '../../shared/pass-and-play-rules';
 import { getChainTier } from '../../shared/chain-tier-rules';
 import { runNonNegativeInteger } from '../../shared/run-number-guards';
 import { withRunAssist } from './runAssist';
+import { withReplayRunEnd } from './replayRecordHooks';
 
 interface RunResolutionState {
     run: RunState | null;
@@ -178,6 +179,8 @@ export const createRunResolutionController = ({
                 // Counted before the unlocks are evaluated, so the run that reaches a rung is the
                 // run that unlocks it. The history cannot do this job: it is capped at twenty.
                 nextSave = mergeRunsFinished(nextSave);
+                // Voluntary replay (R13, `replay-record.ts`): the end waits to see whether another run follows it.
+                nextSave = withReplayRunEnd(nextSave);
                 // The Descent's record (DGE-031): depth, Dread, Warden clears and the Endless unlock.
                 nextSave = normalizeSaveData(recordDescent(nextSave, nextRun));
                 nextSave = mergeEncoreFromRun(nextSave, nextRun.matchedPairKeysThisRun);

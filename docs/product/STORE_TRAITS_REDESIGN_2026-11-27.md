@@ -265,6 +265,8 @@ worth remembering, because the player's build pays for it.
 | ST-7 | The stop's new look: relic art, rarity frames, synergy highlight, what-if line, Escape confirm. | The playtest screenshots of the stop, checked by eye at 1600x900 and 1280x800. |
 | ST-8 | Cold playtest (the October plan's six-then-twelve players): "which relic did you build around, and why?", plus the PENS questionnaire (R13) and whether they start another run unprompted. | At least 8 of 12 name a relic and the decision it changed; voluntary replay is the headline number. |
 
+ST-8's headline number is read from each tester's own save, not from memory: the replay record (`src/shared/replay-record.ts`, `playerStats.replayRecord`) counts every finished run the profile records (a test-pace run or a pass-and-play table records none), the ones followed by another run (in the same session, within ten minutes, straight from the results screen) and the median seconds to the next run, and shows "Runs started again" on the Profile's Recent runs tab and on the e2e seam (`window.__memoryDungeonE2e.replayRecord()`).
+
 ST-0 is first because nothing else matters until the store changes the run. ST-2 and ST-3 together are the minimum
 that makes the store a decision. ST-4 is the content that makes it worth
 coming back to. Everything ships behind a rules version, so the old shelves stay replayable.

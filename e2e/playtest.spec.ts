@@ -267,6 +267,28 @@ test.describe('Playtest', () => {
         expect(result.errors).toEqual([]);
         expect(result.ended).toBe('gameOver');
         await expect(page.getByTestId('game-over-end-reason')).toHaveText(/ran out of misses/);
+        /*
+         * R13: the playtest's headline number is voluntary replay, read off the save's replay record
+         * (`replay-record.ts`). This player presses Play again on the results screen: one run ended,
+         * one followed by another, straight from the results, in the same session.
+         */
+        await page.getByTestId('game-over-play-again').click();
+        const readReplay = () =>
+            page.evaluate(() => {
+                const hooks = window as unknown as {
+                    __memoryDungeonE2e?: { replayRecord(): { runsEnded: number; replays: number; replaysFromResults: number; replaysSameSession: number } };
+                };
+                return hooks.__memoryDungeonE2e?.replayRecord() ?? null;
+            });
+        await expect.poll(readReplay, { timeout: 30_000 }).toMatchObject({
+            runsEnded: 1,
+            replays: 1,
+            replaysFromResults: 1,
+            replaysSameSession: 1
+        });
+        const replay = await readReplay();
+        console.log(`[playtest] sloppy replay record: ${JSON.stringify(replay)}`);
+        expect(result.errors).toEqual([]);
     });
 
     /*

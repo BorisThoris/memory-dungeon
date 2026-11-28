@@ -2215,6 +2215,7 @@
   "Run {0} floor {1}": "Partida {0} piso {1}",
   "Run-floor memory meter: clean remembered matches build it, mistakes and memory aids break it, and forgotten tile markers settle when recalled pairs are matched.": "Medidor de memoria del piso: las parejas limpias recordadas lo construyen, los errores y las ayudas de memoria lo rompen, y los marcadores de losetas olvidadas se asientan al emparejar las parejas recordadas.",
   "Rung reached": "Escalón alcanzado",
+  "Runs started again: {0} of {1}": "Partidas seguidas de otra: {0} de {1}",
   "Rush": "Prisa",
   "Rush Recall": "Recuerdo Apresurado",
   "S++ only": "Solo S++",

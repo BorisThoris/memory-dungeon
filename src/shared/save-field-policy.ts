@@ -16,7 +16,7 @@ export interface SaveFieldPolicy {
     recoveryPolicy: string;
 }
 
-export const SAVE_FIELD_POLICY_VERSION = 'save-224-v10';
+export const SAVE_FIELD_POLICY_VERSION = 'save-224-v11';
 
 const SAVE_FIELD_POLICIES: readonly SaveFieldPolicy[] = [
     {
@@ -108,6 +108,14 @@ const SAVE_FIELD_POLICIES: readonly SaveFieldPolicy[] = [
         owner: 'PlayerStatsPersisted',
         migrationRequiredWhenChanged: true,
         recoveryPolicy: 'A missing or invalid Fever-floor count reads as zero.'
+    },
+    {
+        field: 'playerStats.replayRecord',
+        scope: 'persisted_save',
+        owner: 'PlayerStatsPersisted',
+        migrationRequiredWhenChanged: true,
+        recoveryPolicy:
+            'A profile without the record reads as no run ended yet; a damaged entry is dropped, a damaged total reads as what the kept history shows, and the history keeps the last fifty ends.'
     },
     {
         field: 'settings.cameraViewportModePreference',
