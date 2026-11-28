@@ -1,6 +1,8 @@
 import { bankKeeps, canCashIn, cashInCombo, comboCashInActive, comboPotHasValue, runComboPot } from './combo-cash-in-rules';
 import { LEARNED_RULE_TABLE, mostMatchedSuit } from './learned-rule-rules';
-import { applyFusion, availableFusions, isSnowballRelicId, relicScoreMultiplier } from './snowball-relic-rules';
+import { applyFusion, availableFusions, interestFor, isSnowballRelicId, relicScoreFactors, relicScoreMultiplier } from './snowball-relic-rules';
+import { descentActForLevel, type DescentActId } from './floor-mutator-schedule';
+import { descentLengthFor } from './descent-length-rules';
 import { dreadComposes, dreadPurchase, NO_DREAD_PURCHASE } from './dread-composition-rules';
 import { MASK_MIN_PAIRS, maskCountFor } from './mask-rules';
 import { gateOmenCount, runGateOmens } from './run-signature-rules';
@@ -31,16 +33,16 @@ import { runNonNegativeInteger } from './run-number-guards';
 import { applyCrucible, crucibleTargetTileId } from './crucible-rules';
 import { applyBomb, applyPeek, applyShuffle, bombTargetTileId } from './board-power-actions';
 import { COLOSSUS_BREAK_PAIRS, COLOSSUS_CHIPS_PER_HIT, COLOSSUS_MAX_SPLIT_PAIRS } from './colossus-rules';
-import type { BoardState, RelicId, RunState, Tile, TileSuit } from './contracts';
+import { GAME_RULES_VERSION, type BoardState, type RelicId, type RunState, type Tile, type TileSuit } from './contracts';
 import { inspectBoardFairness, allBoardCards } from './board-inspection';
 import { advanceToNextLevel, createNewRun, createWildRun, flipTile, resolveBoardTurn } from './game';
 import { studyWithFlurry } from './flurry-rules';
-import { applyMissBudget, missBankCap, missBankGrantLastFloor, missesLeft } from './miss-bank';
+import { applyMissBudget, comboMissesEarned, missBankCap,missBankGrantLastFloor, missesLeft } from './miss-bank';
 import { runComboHeatPerks } from './combo-heat-perks';
 import { hasMutator } from './mutators';
-import { hasRelic, usesCampUpgrades, heldRelicIds, isRelicId, relicRank, relicSlotsFull, RELIC_IDS, RELIC_SLOTS, RELIC_SLOTS_FROM } from './run-relic-rules';
+import { gildedChainGold, hasRelic, usesCampUpgrades, heldRelicIds, isRelicId, relicRank, relicSlotsFull, RELIC_IDS, RELIC_SLOTS, RELIC_SLOTS_FROM } from './run-relic-rules';
 import { createMulberry32, hashStringToSeed, pickRngIndex } from './rng';
-import { buyStoreItem, isStoreStopFloor, runGold, storeOffer, type StoreItemId, type StoreOfferRow } from './run-store-rules';
+import { buyStoreItem, isStoreStopFloor, rollStoreStock, runGold, storeOffer, type StoreItemId, type StoreOfferRow } from './run-store-rules';
 import { essenceOf, focusOf, isElementalStoreId, storeElement } from './elemental-loot-rules';
 import { TILE_SUITS } from './tile-suit-rules';
 import { isSingletonUtilityPairKey, isWildPairKey } from './tile-identity';
@@ -99,8 +101,16 @@ export interface SoakPlayer {
      * `missRate` then only sets its wrong taps in a Flurry and on a Triples third.
      */
     readonly memory?: SoakMemoryModel;
-    /** How it shops at a stop: at random (unset), or by the fixed plan of `planStorePurchase`. */
-    readonly buyer?: 'planned';
+    /**
+     * How it shops at a stop: at random (unset), or by the fixed plan of `planStorePurchase`. `random-relic` and
+     * `value` (R7, R14) take at most one relic a stop - a choice, so a pick rate when offered means something -
+     * then buy consumables by the plan: `random-relic` takes any affordable relic at even odds, `value` the one
+     * with the highest `relicValue` (measured gain in floors, `scripts/soak-relic-value.ts`), and none when every
+     * value on the shelf is 0 or less.
+     */
+    readonly buyer?: 'planned' | 'random-relic' | 'value';
+    /** The value buyer's table: floors a relic is worth, by id. */
+    readonly relicValue?: Readonly<Partial<Record<RelicId, number>>>;
 }
 
 /**
@@ -213,6 +223,86 @@ export const planStorePurchase = (run: RunState, arm: SoakStoreArm): StoreOfferR
     return null;
 };
 
+/**
+ * The one relic a `random-relic` or `value` buyer takes at a stop (R7, R14), or null. `roll` is the buyer's own
+ * die, never the player's, so a stop's choice does not move the turns after it.
+ */
+export const chooseStopRelic = (run: RunState, player: SoakPlayer, arm: SoakStoreArm, roll: () => number): (StoreOfferRow & { id: RelicId }) | null => {
+    const relics = storeOffer(run).filter((row): row is StoreOfferRow & { id: RelicId } => row.blocked === null && armSells(arm, row) && isRelicId(row.id));
+    if (relics.length === 0) return null;
+    if (player.buyer === 'random-relic') return relics[pickRngIndex(roll, relics.length)]!;
+    const valueOf = (id: RelicId): number => player.relicValue?.[id] ?? 0;
+    const best = [...relics].sort((a, b) => valueOf(b.id) - valueOf(a.id) || a.price - b.price || RELIC_IDS.indexOf(a.id) - RELIC_IDS.indexOf(b.id))[0]!;
+    return valueOf(best.id) > 0 ? best : null;
+};
+
+/** Every relic a stop on these rules can put on its shelf: the union of the seeded draws over many seeds and stops. */
+export const storeRelicPool = (rulesVersion: number = GAME_RULES_VERSION): RelicId[] => {
+    const seen = new Set<RelicId>();
+    for (let seed = 1; seed <= 400; seed += 1) for (const id of rollStoreStock(seed * 7_919, 3 * (1 + (seed % 13)), [], rulesVersion)) if (isRelicId(id)) seen.add(id);
+    return RELIC_IDS.filter((id) => seen.has(id));
+};
+
+/**
+ * How the soak decides a relic has paid for itself (R9: "a relic pays within a floor or two"). Floors to payback
+ * are counted from the floor it was bought after (the stop's floor) to the floor this first happens on.
+ * - `trigger`: its first entry in the trigger log (`relic-trigger-log.ts`): a light, a reveal, a life, a free miss.
+ * - `slot` (Deep Pockets, a passive with no trigger): the first miss that leaves the bank below the slots it adds,
+ *   on a floor where the bank has stood above the cap the run would have had without it - the miss a run without
+ *   the relic could not have paid (an estimate: it does not replay the bank without the slot).
+ * - `study` (Long Look): the first study that ran longer than it would have without it.
+ * - `gold` (Gilded Chain, Interest Coin): the first gold it pays (a rung of the chain, a stop's interest). Gold
+ *   only buys depth at a later stop, so this is when it starts paying, not when it pays back its price.
+ * - `score` (Minted Halo, Glass Crown): the first resolve on which its score factor is above 1. Score does not end a
+ *   run, so this pays in score only.
+ */
+export type SoakPaybackKind = 'trigger' | 'slot' | 'study' | 'gold' | 'score';
+export const SOAK_PAYBACK_KIND: Readonly<Partial<Record<RelicId, SoakPaybackKind>>> = {
+    deep_pockets: 'slot',
+    long_look: 'study',
+    gilded_chain: 'gold',
+    interest_coin: 'gold',
+    minted_halo: 'score',
+    glass_crown: 'score'
+};
+export const soakPaybackKind = (id: RelicId): SoakPaybackKind => SOAK_PAYBACK_KIND[id] ?? 'trigger';
+
+/** One relic's measured value (R7): paired floor gains of runs given it against the same runs without. */
+export interface SoakRelicValue {
+    id: RelicId;
+    mean: number;
+    low: number;
+    high: number;
+    median: number;
+    better: number;
+    same: number;
+    worse: number;
+}
+
+/**
+ * The R7 flags, from each relic's paired gain and its bootstrap 95% interval.
+ * - **dominant**: its mean gain is more than twice the median relic's mean gain (the median floored at
+ *   `DOMINANT_MEDIAN_FLOOR` floors, so a pool of near-zero relics does not flag noise) **and** its interval's low
+ *   end is above the next-best relic's mean - it beats the field by more than chance.
+ * - **useless**: its interval reaches 0, or its mean gain is under `USELESS_GAIN` floors.
+ */
+export const DOMINANT_MEDIAN_FLOOR = 0.25;
+export const USELESS_GAIN = 0.5;
+export const flagRelicValues = (values: readonly SoakRelicValue[]): Array<SoakRelicValue & { flag: 'dominant' | 'useless' | null }> => {
+    const means = values.map((value) => value.mean);
+    const medianGain = Math.max(DOMINANT_MEDIAN_FLOOR, median(means));
+    return values.map((value) => {
+        const nextBest = Math.max(Number.NEGATIVE_INFINITY, ...values.filter((other) => other.id !== value.id).map((other) => other.mean));
+        const dominant = value.mean > 2 * medianGain && value.low > nextBest;
+        const useless = value.low <= 0 || value.mean < USELESS_GAIN;
+        return { ...value, flag: dominant ? 'dominant' : useless ? 'useless' : null };
+    });
+};
+
+/** The Descent's act a run's floor belongs to (R14), or `endless` past the Warden. */
+export const soakActOf = (level: number, rulesVersion: number | undefined): DescentActId | 'endless' =>
+    level > descentLengthFor(rulesVersion) ? 'endless' : descentActForLevel(level, rulesVersion).id;
+
 interface Remembered {
     readonly cell: number;
     readonly pairKey: string;
@@ -312,6 +402,13 @@ export interface SoakStopRecord {
     helpfulAffordable: number;
     bank: number | null;
     cap: number;
+    /** The act the stop's floor belongs to (R14). */
+    act: DescentActId | 'endless';
+    /** The relics on the shelf, not owned or maxed (R14). */
+    shelf: RelicId[];
+    /** The relics bought here (a gift included), and the affordable ones on sale that were passed over. */
+    bought: RelicId[];
+    passed: RelicId[];
 }
 
 /** One relic over one run (R14): on how many shelves, bought or not, over what, and when it first fired. */
@@ -327,6 +424,10 @@ export interface SoakRelicRecord {
     firstTriggerFloor: number | null;
     triggers: number;
     heldAtEnd: boolean;
+    /** R9: the floor it first paid on, by `soakPaybackKind` (`SOAK_PAYBACK_KIND`); null while it never has. */
+    paybackFloor: number | null;
+    /** Given free at the first stop (`giftRelic`), not bought. */
+    gifted: boolean;
 }
 
 /** What an informed player knew when it turned (G8 bypass). */
@@ -1143,6 +1244,7 @@ export const soakRun = ({
     campPreference,
     depth = 0,
     storeArm = 'normal',
+    giftRelic,
     observe
 }: {
     seed: number;
@@ -1158,6 +1260,11 @@ export const soakRun = ({
      * player's dice, so the arms are paired seed by seed.
      */
     storeArm?: SoakStoreArm;
+    /**
+     * R7: a relic handed over free at the run's first stop, before the buyer shops (the relic-value report plays it
+     * with the store off). Gold, the shelf and the dice are left as they were, so the run is paired with its twin.
+     */
+    giftRelic?: RelicId;
     /** Sees every action as it is taken, for an instrument measuring something the report does not count. */
     observe?: (before: RunState, next: RunState, action: string) => void;
 }): SoakRunReport => {
@@ -1273,7 +1380,36 @@ export const soakRun = ({
     // The store ledger (R14, ST-1, R11): none of it draws a die, so the players above play as they always did.
     const relicLedger: Partial<Record<RelicId, SoakRelicRecord>> = {};
     const ledgerOf = (id: RelicId): SoakRelicRecord =>
-        (relicLedger[id] ??= { offered: 0, affordable: 0, bought: 0, boughtAtStops: 0, over: {}, boughtFloor: null, firstTriggerFloor: null, triggers: 0, heldAtEnd: false });
+        (relicLedger[id] ??= { offered: 0, affordable: 0, bought: 0, boughtAtStops: 0, over: {}, boughtFloor: null, firstTriggerFloor: null, triggers: 0, heldAtEnd: false, paybackFloor: null, gifted: false });
+    /** Deep Pockets' payback (`slot`): the bank has stood above the cap it would have without the relic. */
+    let pocketSlotFilled = false;
+    /** R9: whether this action is one on which a held relic paid (`soakPaybackKind`). Logged triggers are read in `act`. */
+    const paidOn = (id: RelicId, before: RunState, next: RunState, action: string): boolean => {
+        switch (soakPaybackKind(id)) {
+            case 'slot': {
+                const rank = relicRank(next, id);
+                const left = missesLeft(next);
+                if (rank <= 0 || left == null) return false;
+                // Filled on this floor: a bank carried in full refills it on the floor's first action.
+                if (before.board?.level !== next.board?.level) pocketSlotFilled = false;
+                if (left > missBankCap(next) - rank) pocketSlotFilled = true;
+                const paid = before.board?.level === next.board?.level && left < (missesLeft(before) ?? 0);
+                return pocketSlotFilled && paid && left < rank;
+            }
+            case 'study': {
+                if (action !== 'study' || !next.board) return false;
+                const without = { ...before, relics: (before.relics ?? []).filter((held) => held !== id) };
+                return getMemorizeDurationForRun(before, next.board.level) > getMemorizeDurationForRun(without, next.board.level);
+            }
+            case 'gold':
+                if (id === 'gilded_chain') return action === 'resolve' && gildedChainGold(next) > 0 && comboMissesEarned(before.stats.currentStreak, next.stats.currentStreak) > 0;
+                return next.status === 'levelComplete' && before.status !== 'levelComplete' && isStoreStopFloor(next.board?.level) && interestFor(before) > 0;
+            case 'score':
+                return action === 'resolve' && relicScoreFactors(next).some((factor) => factor.id === id && factor.factor > 1);
+            default:
+                return false;
+        }
+    };
     for (const id of RELIC_IDS) ledgerOf(id);
     const stops: SoakStopRecord[] = [];
     let fourthRelicStop: number | null = null;
@@ -1288,11 +1424,17 @@ export const soakRun = ({
         floorStarts.push({ floor: state.board?.level ?? 0, bank: missesLeft(state), cap: missBankCap(state), pairs: pairsDealt(state.board) });
         missesPaidThisFloor = 0;
     };
-    const recordPurchase = (before: RunState, id: StoreItemId): void => {
+    const recordPurchase = (before: RunState, id: StoreItemId, gifted = false): void => {
         if (!isRelicId(id)) return;
         const record = ledgerOf(id);
         record.bought += 1;
         record.boughtFloor ??= before.board?.level ?? 0;
+        if (gifted) record.gifted = true;
+        const stop = stops[stops.length - 1];
+        if (stop && !stop.bought.includes(id)) {
+            stop.bought.push(id);
+            stop.passed = stop.passed.filter((other) => other !== id);
+        }
         if (lastStopBought.get(id) === stops.length) return;
         // What it was taken over is read once a stop: the first purchase there was the choice.
         lastStopBought.set(id, stops.length);
@@ -1341,9 +1483,14 @@ export const soakRun = ({
             const record = ledgerOf(trigger.id);
             record.triggers += 1;
             record.firstTriggerFloor ??= trigger.floor;
+            if (record.boughtFloor != null) record.paybackFloor ??= trigger.floor;
             if (memory && next.board && (trigger.effect === 'reveal' || trigger.effect === 'light') && trigger.tileIds) memory.see(next.board, trigger.tileIds);
         }
         triggerSeq = lastRelicTriggerSeq(next);
+        for (const id of heldRelicIds(next)) {
+            const record = ledgerOf(id);
+            if (record.boughtFloor != null && record.paybackFloor == null && paidOn(id, run, next, action)) record.paybackFloor = next.board?.level ?? run.board?.level ?? 0;
+        }
         observeMemory(run, next, action);
         if (action === 'descend') masksDealt += (next.board?.tiles ?? []).filter((tile) => tile.mask != null).length;
         if (next.status === 'levelComplete' && run.status !== 'levelComplete' && next.spiralSurvived) spiralFloors += 1;
@@ -1499,10 +1646,53 @@ export const soakRun = ({
                     affordableRelics: sold.filter((row) => isRelicId(row.id)).length,
                     helpfulAffordable: sold.filter(rowHelpsSurvive).length,
                     bank: missesLeft(run),
-                    cap: missBankCap(run)
+                    cap: missBankCap(run),
+                    act: soakActOf(run.lastLevelResult?.level ?? run.board?.level ?? 1, run.runRulesVersion),
+                    shelf: relicRows.map((row) => row.id as RelicId),
+                    bought: [],
+                    passed: sold.filter((row) => isRelicId(row.id)).map((row) => row.id as RelicId)
                 });
+                if (giftRelic && stops.length === 1 && !hasRelic(run, giftRelic)) {
+                    // R7: the gift, through the store's own purchase, with the purse and the shelf put back.
+                    const stocked = { ...run, gold: runGold(run) + 999, storeStock: [...(run.storeStock ?? []), giftRelic] };
+                    const given = buyStoreItem(stocked, giftRelic);
+                    if (given) {
+                        recordPurchase(run, giftRelic, true);
+                        act(`gift:${giftRelic}`, { ...given, gold: run.gold, storeStock: run.storeStock });
+                    }
+                }
                 const relicsSold = storeArm === 'normal' || storeArm === 'relics';
-                if (player.buyer === 'planned') {
+                if (player.buyer === 'random-relic' || player.buyer === 'value') {
+                    // R7, R14: one relic chosen, by the buyer's own die or by its table, then consumables by the plan.
+                    if (relicsSold) {
+                        for (const recipe of availableEvolutions(run)) {
+                            evolutionsOffered += 1;
+                            const evolved = applyEvolution(run, recipe.id);
+                            if (evolved) act(`evolve:${recipe.id}`, evolved);
+                        }
+                        for (const fusion of availableFusions(run)) {
+                            const fused = applyFusion(run, fusion.id);
+                            if (fused) act(`fuse:${fusion.id}`, fused);
+                        }
+                    }
+                    const buyerRoll = createMulberry32(hashStringToSeed(`soak-buyer:${seed}:${playerName}:${stops.length}`));
+                    const relic = chooseStopRelic(run, player, storeArm, buyerRoll);
+                    const boughtRelic = relic ? buyStoreItem(run, relic.id) : null;
+                    if (relic && boughtRelic) {
+                        purchases += 1;
+                        if (isSnowballRelicId(relic.id)) growingRelics += 1;
+                        recordPurchase(run, relic.id);
+                        act(`buy:${relic.id}`, boughtRelic);
+                    }
+                    const consumables: SoakStoreArm = storeArm === 'normal' || storeArm === 'consumables' ? 'consumables' : 'none';
+                    for (let tries = 0; tries < 12; tries += 1) {
+                        const row = planStorePurchase(run, consumables);
+                        const bought = row ? buyStoreItem(run, row.id) : null;
+                        if (!row || !bought) break;
+                        purchases += 1;
+                        act(`buy:${row.id}`, bought);
+                    }
+                } else if (player.buyer === 'planned') {
                     // The planned buyer (ST-1) tries an evolution first, then a fusion, then its plan.
                     if (relicsSold) {
                         for (const recipe of availableEvolutions(run)) {

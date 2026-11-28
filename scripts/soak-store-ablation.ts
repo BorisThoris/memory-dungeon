@@ -128,21 +128,21 @@ const runShards = async (options: Options, argv: readonly string[]): Promise<Abl
 
 // ---- statistics ----
 
-const mean = (values: readonly number[]): number => (values.length === 0 ? Number.NaN : values.reduce((sum, value) => sum + value, 0) / values.length);
-const quantile = (values: readonly number[], q: number): number => {
+export const mean = (values: readonly number[]): number => (values.length === 0 ? Number.NaN : values.reduce((sum, value) => sum + value, 0) / values.length);
+export const quantile = (values: readonly number[], q: number): number => {
     if (values.length === 0) return Number.NaN;
     const sorted = [...values].sort((a, b) => a - b);
     const at = (sorted.length - 1) * q;
     const low = Math.floor(at);
     return sorted[low]! + (sorted[Math.min(sorted.length - 1, low + 1)]! - sorted[low]!) * (at - low);
 };
-const median = (values: readonly number[]): number => quantile(values, 0.5);
+export const median = (values: readonly number[]): number => quantile(values, 0.5);
 const sd = (values: readonly number[]): number => {
     const m = mean(values);
     return Math.sqrt(values.reduce((sum, value) => sum + (value - m) ** 2, 0) / Math.max(1, values.length - 1));
 };
 /** A seeded percentile bootstrap of the mean: the same numbers every time it is run on the same runs. */
-const bootstrapMean = (values: readonly number[], resamples = 4000): [number, number] => {
+export const bootstrapMean = (values: readonly number[], resamples = 4000): [number, number] => {
     const rng = createMulberry32(hashStringToSeed(`soak-ablation-bootstrap:${values.length}`));
     const means = Array.from({ length: resamples }, () => {
         let sum = 0;
@@ -151,10 +151,10 @@ const bootstrapMean = (values: readonly number[], resamples = 4000): [number, nu
     });
     return [quantile(means, 0.025), quantile(means, 0.975)];
 };
-const fixed = (value: number, digits = 1): string => (Number.isFinite(value) ? value.toFixed(digits) : '-');
-const pct = (part: number, whole: number): string => (whole > 0 ? `${((100 * part) / whole).toFixed(0)}%` : '-');
+export const fixed = (value: number, digits = 1): string => (Number.isFinite(value) ? value.toFixed(digits) : '-');
+export const pct = (part: number, whole: number): string => (whole > 0 ? `${((100 * part) / whole).toFixed(0)}%` : '-');
 
-const table = (header: readonly string[], rows: ReadonlyArray<readonly string[]>): string => {
+export const table = (header: readonly string[], rows: ReadonlyArray<readonly string[]>): string => {
     const widths = header.map((cell, column) => Math.max(cell.length, ...rows.map((row) => (row[column] ?? '').length)));
     const line = (row: readonly string[]) => row.map((cell, column) => (column === 0 ? cell.padEnd(widths[column]!) : cell.padStart(widths[column]!))).join('  ');
     return [line(header), widths.map((width) => '-'.repeat(width)).join('  '), ...rows.map(line)].join('\n');

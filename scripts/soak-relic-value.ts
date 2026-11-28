@@ -1,0 +1,328 @@
+/**
+ * The relic-value report (R7, R9, R14 of `docs/product/PLAYER_RESEARCH_2026-11-27.md`). Run:
+ *
+ *   yarn soak --relic-value [--seeds=200] [--floors=60] [--jobs=8] [--players=informed-average] [--json=out.json]
+ *
+ * The store ablation's planned buyer ranks relics by a fixed order, so "Deep Pockets bought every time it is
+ * offered" says nothing about whether it is worth more than the others. This measures it.
+ *
+ * **Phase A, value (R7).** For every relic a stop on the current rules can shelve (`storeRelicPool`), each informed
+ * player plays the same seeds with the store off (arm `none`), once given that relic free at the run's **first
+ * stop** (after floor 3; `giftRelic`) and once with nothing. A run that dies before the stop is the same run in
+ * both arms (a paired difference of 0), so every gain is diluted by the share of runs that never reach floor 3,
+ * equally for every relic. Per relic: the mean paired gain in floors cleared with a seeded bootstrap 95% interval,
+ * the median, better/same/worse, and the flags of `flagRelicValues` (dominant: over twice the median relic's gain
+ * and its interval above the next-best mean; useless: the interval reaches 0 or the gain is under half a floor).
+ *
+ * **Payback (R9).** From the gifted runs (every one holds the relic from floor 3): floors from the stop to the
+ * floor it first paid, by `soakPaybackKind` (a logged trigger; for passives, the slot, study, gold or score rule
+ * in `run-soak.ts`), median and the share of holders it ever paid. The rule: median at most 2.
+ *
+ * **Phase B, choice (R14).** The same seeds with the store on, under three buyers: the fixed `planned` one, a
+ * `random-relic` buyer (one relic a stop at even odds) and a `value` buyer (one relic a stop, the highest measured
+ * gain of phase A for that player). Per relic and act: pick rate when on the shelf, and when affordable, and the
+ * relics it was most often taken over.
+ *
+ * `--jobs=N` splits each phase over N child processes (`--shard=k/N`). Not a gate: a report, reached by `yarn soak`.
+ */
+import { spawn } from 'node:child_process';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+
+import type { RelicId } from '../src/shared/contracts';
+import { DESCENT_ACTS } from '../src/shared/floor-mutator-schedule';
+import {
+    flagRelicValues,
+    INFORMED_SOAK_PLAYERS,
+    soakPaybackKind,
+    soakRun,
+    storeRelicPool,
+    type SoakPlayer,
+    type SoakRelicValue,
+    type SoakStopRecord,
+    type SoakStoreArm
+} from '../src/shared/run-soak';
+import { bootstrapMean, fixed, mean, median, pct, table } from './soak-store-ablation';
+
+const SEED_BASE = 31_337;
+const SEED_STEP = 7_919;
+const BUYERS = ['planned', 'random-relic', 'value'] as const;
+type Buyer = (typeof BUYERS)[number];
+const ACTS = [...DESCENT_ACTS.map((act) => act.id), 'endless'] as const;
+
+interface Task {
+    phase: 'A' | 'B';
+    player: string;
+    /** Phase A: `base` or the relic given; phase B: the buyer. */
+    arm: string;
+    seedIndex: number;
+}
+
+interface ValueRun extends Task {
+    floorsCleared: number;
+    violations: number;
+    /** Stopped by the floor cap or the action budget (a Spiral stall) rather than by the dungeon: censored. */
+    capped: boolean;
+    /** Phase B: every relic the run bought, when, and the floor it first paid (R9 per relic bought). */
+    bought: Array<{ id: RelicId; boughtFloor: number; paybackFloor: number | null }>;
+    /** Phase A, a gifted run: the stop's floor and the floor it first paid, when it did. */
+    giftFloor: number | null;
+    paybackFloor: number | null;
+    stops: Array<Pick<SoakStopRecord, 'floor' | 'act' | 'shelf' | 'bought' | 'passed'>>;
+}
+
+type Values = Record<string, Partial<Record<RelicId, number>>>;
+
+const parseArgs = (argv: readonly string[]) => {
+    const value = (name: string): string | undefined => argv.find((arg) => arg.startsWith(`--${name}=`))?.slice(name.length + 3);
+    const count = (name: string, fallback: number): number => {
+        const parsed = Number.parseInt(value(name) ?? '', 10);
+        return Number.isFinite(parsed) && parsed > 0 ? parsed : fallback;
+    };
+    const players: Record<string, SoakPlayer> = { ...INFORMED_SOAK_PLAYERS };
+    const only = value('players')?.split(',');
+    if (only) for (const name of Object.keys(players)) if (!only.includes(name)) delete players[name];
+    const shard = value('shard')?.split('/').map((part) => Number.parseInt(part, 10));
+    return {
+        seeds: count('seeds', 200),
+        floors: count('floors', 60),
+        jobs: count('jobs', 1),
+        players,
+        pool: storeRelicPool(),
+        phase: (value('phase') ?? 'A') as 'A' | 'B',
+        values: value('values'),
+        shard: shard && shard.length === 2 ? { index: shard[0]!, of: shard[1]! } : null,
+        out: value('out'),
+        json: value('json')
+    };
+};
+type Options = ReturnType<typeof parseArgs>;
+
+const tasksOf = (options: Options, phase: 'A' | 'B'): Task[] => {
+    const arms = phase === 'A' ? ['base', ...options.pool] : [...BUYERS];
+    return Object.keys(options.players).flatMap((player) => arms.flatMap((arm) => Array.from({ length: options.seeds }, (_unused, seedIndex) => ({ phase, player, arm, seedIndex }))));
+};
+
+const playTask = (options: Options, task: Task, values: Values): ValueRun => {
+    const base = options.players[task.player]!;
+    const gift = task.phase === 'A' && task.arm !== 'base' ? (task.arm as RelicId) : undefined;
+    const player: SoakPlayer = task.phase === 'A' ? base : { ...base, buyer: task.arm as Buyer, relicValue: values[task.player] ?? {} };
+    const storeArm: SoakStoreArm = task.phase === 'A' ? 'none' : 'normal';
+    const report = soakRun({
+        seed: SEED_BASE + task.seedIndex * SEED_STEP,
+        player,
+        // The same name in every arm: it seeds the dice, so the arms are paired seed by seed.
+        playerName: task.player,
+        maxFloors: options.floors,
+        maxActions: options.floors * 400,
+        storeArm,
+        giftRelic: gift
+    });
+    const record = gift ? report.relicLedger[gift] : undefined;
+    return {
+        ...task,
+        floorsCleared: report.floorsCleared,
+        violations: report.violations.length,
+        capped: report.deathFloor == null,
+        bought:
+            task.phase === 'B'
+                ? (Object.entries(report.relicLedger) as Array<[RelicId, NonNullable<(typeof report.relicLedger)[RelicId]>]>)
+                      .filter(([, entry]) => entry.boughtFloor != null)
+                      .map(([id, entry]) => ({ id, boughtFloor: entry.boughtFloor!, paybackFloor: entry.paybackFloor }))
+                : [],
+        giftFloor: record?.gifted ? record.boughtFloor : null,
+        paybackFloor: record?.gifted ? record.paybackFloor : null,
+        stops: task.phase === 'B' ? report.stops.map(({ floor, act, shelf, bought, passed }) => ({ floor, act, shelf, bought, passed })) : []
+    };
+};
+
+const runPhase = async (options: Options, argv: readonly string[], phase: 'A' | 'B', values: Values): Promise<ValueRun[]> => {
+    const tasks = tasksOf(options, phase);
+    if (options.jobs <= 1) return tasks.map((task) => playTask(options, task, values));
+    const dir = mkdtempSync(join(tmpdir(), 'soak-relic-value-'));
+    const valuesFile = join(dir, 'values.json');
+    writeFileSync(valuesFile, JSON.stringify(values));
+    const passOn = argv.filter((arg) => !/^--(jobs|json|phase|values|shard|out)=/u.test(arg));
+    try {
+        const files = await Promise.all(
+            Array.from({ length: options.jobs }, (_unused, index) => {
+                const out = join(dir, `shard-${index}.json`);
+                return new Promise<string>((resolvePromise, reject) => {
+                    const child = spawn(
+                        process.execPath,
+                        [...process.execArgv, process.argv[1]!, ...passOn, `--phase=${phase}`, `--values=${valuesFile}`, `--shard=${index}/${options.jobs}`, `--out=${out}`],
+                        { stdio: ['ignore', 'ignore', 'inherit'] }
+                    );
+                    child.on('exit', (code) => (code === 0 ? resolvePromise(out) : reject(new Error(`shard ${index} exited ${code}`))));
+                });
+            })
+        );
+        return files.flatMap((file) => JSON.parse(readFileSync(file, 'utf8')) as ValueRun[]);
+    } finally {
+        rmSync(dir, { recursive: true, force: true });
+    }
+};
+
+// ---- phase A: value ----
+
+const relicValues = (options: Options, runs: readonly ValueRun[], player: string | null): SoakRelicValue[] => {
+    const of = (arm: string) => runs.filter((run) => run.phase === 'A' && run.arm === arm && (player === null || run.player === player)).sort((a, b) => a.player.localeCompare(b.player) || a.seedIndex - b.seedIndex);
+    const base = of('base');
+    return options.pool.map((id) => {
+        const given = of(id);
+        const diffs = given.map((run, index) => run.floorsCleared - base[index]!.floorsCleared);
+        const [low, high] = bootstrapMean(diffs);
+        return {
+            id,
+            mean: mean(diffs),
+            low,
+            high,
+            median: median(diffs),
+            better: diffs.filter((d) => d > 0).length,
+            same: diffs.filter((d) => d === 0).length,
+            worse: diffs.filter((d) => d < 0).length
+        };
+    });
+};
+
+const valueTable = (values: ReturnType<typeof flagRelicValues>): string =>
+    table(
+        ['relic', 'mean gain', '95% bootstrap', 'median', 'better/same/worse', 'flag'],
+        [...values]
+            .sort((a, b) => b.mean - a.mean)
+            .map((value) => [value.id, fixed(value.mean, 2), `[${fixed(value.low, 2)}, ${fixed(value.high, 2)}]`, fixed(value.median), `${value.better}/${value.same}/${value.worse}`, value.flag ?? '-'])
+    );
+
+// ---- payback ----
+
+const paybackRows = (options: Options, runs: readonly ValueRun[]) =>
+    options.pool.map((id) => {
+        const holders = runs.filter((run) => run.phase === 'A' && run.arm === id && run.giftFloor != null);
+        const lags = holders.filter((run) => run.paybackFloor != null).map((run) => run.paybackFloor! - run.giftFloor!);
+        const med = median(lags);
+        return { id, kind: soakPaybackKind(id), holders: holders.length, paid: lags.length, median: med, pass: lags.length > 0 && med <= 2 };
+    });
+
+/** R9 per relic bought, under one buyer: floors from the stop it was bought at to the floor it first paid. */
+const boughtPaybackRows = (options: Options, runs: readonly ValueRun[], buyer: Buyer) =>
+    options.pool.map((id) => {
+        const bought = runs.filter((run) => run.phase === 'B' && run.arm === buyer).flatMap((run) => run.bought.filter((entry) => entry.id === id));
+        const lags = bought.filter((entry) => entry.paybackFloor != null).map((entry) => entry.paybackFloor! - entry.boughtFloor);
+        return { id, bought: bought.length, paid: lags.length, median: median(lags) };
+    });
+
+// ---- phase B: choice ----
+
+const pickRows = (options: Options, runs: readonly ValueRun[], buyer: Buyer) => {
+    const stops = runs.filter((run) => run.phase === 'B' && run.arm === buyer).flatMap((run) => run.stops);
+    return options.pool.map((id) => {
+        const byAct = Object.fromEntries(
+            ACTS.map((act) => {
+                const at = stops.filter((stop) => stop.act === act && stop.shelf.includes(id));
+                return [act, { offered: at.length, bought: at.filter((stop) => stop.bought.includes(id)).length }];
+            })
+        ) as Record<(typeof ACTS)[number], { offered: number; bought: number }>;
+        const offered = stops.filter((stop) => stop.shelf.includes(id));
+        const affordable = stops.filter((stop) => stop.passed.includes(id) || stop.bought.includes(id));
+        const bought = offered.filter((stop) => stop.bought.includes(id));
+        const over: Record<string, number> = {};
+        for (const stop of bought) for (const other of stop.passed) over[other] = (over[other] ?? 0) + 1;
+        const topOver = Object.entries(over).sort((a, b) => b[1] - a[1]).slice(0, 3);
+        return { id, byAct, offered: offered.length, affordable: affordable.length, bought: bought.length, topOver };
+    });
+};
+
+const pickTable = (rows: ReturnType<typeof pickRows>): string =>
+    table(
+        ['relic', ...ACTS.map((act) => act.replace('living_dungeon', 'living')), 'all (n)', 'if affordable', 'taken over (top 3)'],
+        rows.map((row) => [
+            row.id,
+            ...ACTS.map((act) => pct(row.byAct[act].bought, row.byAct[act].offered)),
+            `${pct(row.bought, row.offered)} (${row.offered})`,
+            pct(row.bought, row.affordable),
+            row.topOver.map(([other, n]) => `${other} ${n}`).join(', ') || '-'
+        ])
+    );
+
+export const runRelicValue = async (argv: readonly string[]): Promise<void> => {
+    const options = parseArgs(argv);
+    if (options.shard) {
+        const values = options.values ? (JSON.parse(readFileSync(options.values, 'utf8')) as Values) : {};
+        const mine = tasksOf(options, options.phase).filter((_task, index) => index % options.shard!.of === options.shard!.index);
+        writeFileSync(options.out!, JSON.stringify(mine.map((task) => playTask(options, task, values))));
+        return;
+    }
+    const started = Date.now();
+    const phaseA = await runPhase(options, argv, 'A', {});
+    const players = Object.keys(options.players);
+    const flagged = Object.fromEntries(players.map((player) => [player, flagRelicValues(relicValues(options, phaseA, player))]));
+    const pooled = flagRelicValues(relicValues(options, phaseA, null));
+    const values: Values = Object.fromEntries(players.map((player) => [player, Object.fromEntries(flagged[player]!.map((value) => [value.id, value.mean]))]));
+    const phaseB = await runPhase(options, argv, 'B', values);
+    const runs = [...phaseA, ...phaseB];
+    const payback = paybackRows(options, runs);
+    const picks = Object.fromEntries(BUYERS.map((buyer) => [buyer, pickRows(options, runs, buyer)]));
+
+    const lines = [
+        `# Relic value: ${options.seeds} seeds x ${players.length} players, pool of ${options.pool.length} relics, cap ${options.floors} floors (${((Date.now() - started) / 1000).toFixed(0)} s)`,
+        '\n## R7: paired floor gain of a relic given free at the first stop (store otherwise off)'
+    ];
+    for (const player of players) {
+        const baseRuns = phaseA.filter((run) => run.player === player && run.arm === 'base');
+        const capped = phaseA.filter((run) => run.player === player && run.capped).length;
+        lines.push(
+            `\n${player}: store off ${fixed(mean(baseRuns.map((run) => run.floorsCleared)), 2)} floors mean; ${pct(baseRuns.filter((run) => run.floorsCleared >= 3).length, baseRuns.length)} reach the first stop; ` +
+                `censored (the cap or a stall, not a death) ${capped} of ${baseRuns.length * (options.pool.length + 1)} runs (${pct(baseRuns.filter((run) => run.capped).length, baseRuns.length)} of store-off runs)`,
+            valueTable(flagged[player]!)
+        );
+    }
+    lines.push(`\nBoth players pooled (${options.seeds * players.length} pairs):`, valueTable(pooled));
+    lines.push(
+        '\n## R9: floors from the first stop to the relic first paying (gifted runs; rule: median <= 2). `study` and `score` are its first effect,' +
+            ' `gold` the first gold it pays (Interest Coin only pays at a stop, three floors on), `slot` the first miss a bank without it could not have paid.'
+    );
+    lines.push(
+        table(
+            ['relic', 'payback by', 'holders', 'ever paid', 'median floors', 'R9'],
+            payback.map((row) => [row.id, row.kind, String(row.holders), pct(row.paid, row.holders), row.paid > 0 ? fixed(row.median) : 'never', row.pass ? 'pass' : 'FAIL'])
+        )
+    );
+    lines.push('\nR9 per relic bought (store on): runs that bought it, share it ever paid, median floors from purchase to paying.');
+    const boughtPayback = Object.fromEntries(BUYERS.map((buyer) => [buyer, boughtPaybackRows(options, runs, buyer)]));
+    lines.push(
+        table(
+            ['relic', ...BUYERS.flatMap((buyer) => [`${buyer} n`, 'paid', 'median'])],
+            options.pool.map((id, index) => [
+                id,
+                ...BUYERS.flatMap((buyer) => {
+                    const row = boughtPayback[buyer]![index]!;
+                    return [String(row.bought), pct(row.paid, row.bought), row.paid > 0 ? fixed(row.median) : '-'];
+                })
+            ])
+        )
+    );
+    lines.push('\n## R14: pick rate when on the shelf, by act, both players (store on)');
+    for (const buyer of BUYERS) lines.push(`\n${buyer} buyer:`, pickTable(picks[buyer]!));
+    const depth = BUYERS.map((buyer) => {
+        const at = phaseB.filter((run) => run.arm === buyer).map((run) => run.floorsCleared);
+        return `${buyer} ${fixed(mean(at), 2)}`;
+    });
+    const base = phaseA.filter((run) => run.arm === 'base').map((run) => run.floorsCleared);
+    lines.push(`\nMean floors cleared: store off ${fixed(mean(base), 2)}; ${depth.join('; ')}.`);
+    process.stdout.write(`${lines.join('\n')}\n`);
+
+    if (options.json) {
+        writeFileSync(
+            options.json,
+            JSON.stringify({ options: { seeds: options.seeds, floors: options.floors, players, pool: options.pool }, values: { byPlayer: flagged, pooled }, payback, boughtPayback, picks, runs })
+        );
+    }
+    const violations = runs.reduce((sum, run) => sum + run.violations, 0);
+    if (violations > 0) {
+        process.stderr.write(`Relic value: ${violations} invariant violations (replay with yarn soak)\n`);
+        process.exitCode = 1;
+    }
+};
+
+if (/soak-relic-value\.ts$/u.test(process.argv[1] ?? '')) void runRelicValue(process.argv.slice(2));
