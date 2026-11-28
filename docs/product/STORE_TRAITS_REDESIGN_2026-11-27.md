@@ -280,6 +280,23 @@ the combo 43-45% of the gold; the fourth relic held from the third stop; store-o
 [3.57, 5.62] (average) and +8.91 (careful); stranded runs 0% and 0.5%. Unspent gold at a run's end: median 0.8 and 1.3
 stops' worth, p90 2.1 and 2.9 (the careful player, its slots and ranks full, has little left to buy late).
 
+**Where the research rules stand after rules 111 (`main` 47ad806e, 2026-11-28).** Re-measured on the pushed tree after
+evolutions moved to rank 2 (a rank now costs nine times what it did; at rank 3 no soak player and no deep-census floor
+saw one). `yarn soak --seeds=40 --check`: 0 violations across all eight players. Store ablation, 200 paired seeds:
++4.58 floors [3.56, 5.61] for informed-average, +8.70 [6.82, 10.65] for informed-careful. Relic value on a second seed
+base (`--seed-base=777001`), both players pooled: no relic flagged, the depth relics +0.81 (Frenzy Dial) to +2.98
+(Tallow Candle) floors, every CI above zero. Still open, for ST-4:
+- **R7 per player.** The Frenzy Dial is flagged useless for the average player on both seed bases (+0.16 floors on the
+  second): Flurry floors are rare and that player grabs little in them. The Tallow Candle came out dominant for one
+  player on the second seed base (+2.81, CI above the next best). R7 holds pooled, not for each player.
+- **R9.** The Tide Heart pays back in a median 3 floors (rule: 2); every other relic passes.
+- **ST-2's bars.** About half of single stops fall inside 1-2x the median relic price; the careful player ends over the
+  "about two stops of unspent gold" bar in 25% of runs. Evolutions stay at a flat 30 gold; they bind by rarity (a
+  raging-door blueprint and two relics at rank 2), not by price - ST-6 decides whether they stay.
+- **Measured by people, not the soak:** R4 (testers predict a relic from its text), R6 (they notice its chip), R8 (fun
+  and power rated apart), R10 (no gamble is on the shelf yet; the design rules hold any future one to 3:1 on a streak),
+  R13 (the replay record counts restarts; test-pace runs record none).
+
 ST-0 is first because nothing else matters until the store changes the run. ST-2 and ST-3 together are the minimum
 that makes the store a decision. ST-4 is the content that makes it worth
 coming back to. Everything ships behind a rules version, so the old shelves stay replayable.
