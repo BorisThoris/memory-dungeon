@@ -23,7 +23,9 @@ const hotRun = (cashIn: boolean): RunState => {
     let run = start(cashIn);
     while (run.status === 'playing') run = playPair(run);
     run = finishMemorizePhase(advanceToNextLevel(run));
-    for (let turn = 0; turn < 3 && run.status === 'playing'; turn += 1) run = playPair(run);
+    // Stop with pairs still face down, whatever size of floor the rules version deals: a cleared floor offers no Cash in.
+    const pairsLeft = (r: RunState) => r.board!.tiles.filter((tile) => tile.state === 'hidden').length / 2;
+    for (let turn = 0; turn < 3 && run.status === 'playing' && pairsLeft(run) > 2; turn += 1) run = playPair(run);
     return run;
 };
 
