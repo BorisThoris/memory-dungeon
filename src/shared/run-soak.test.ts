@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest';
 
+import { GAME_RULES_VERSION, type RelicId } from './contracts';
+import { descentLengthFor } from './descent-length-rules';
 import { createNewRun } from './game';
-import { INFORMED_SOAK_PLAYERS, SOAK_INVARIANTS, SOAK_PLAYERS, soakRun } from './run-soak';
+import { flagRelicValues, INFORMED_SOAK_PLAYERS, SOAK_INVARIANTS, SOAK_PLAYERS, soakActOf, soakRun, storeRelicPool, type SoakRelicValue } from './run-soak';
 import { RELIC_IDS } from './run-relic-rules';
 
 const SOAK_SEEDS = Number(process.env.RUN_SOAK_SEEDS ?? 12);
@@ -178,5 +180,69 @@ describe('the run soak', () => {
         expect(check(null, base, 'study')).toBeNull();
         expect(check(null, { ...base, gold: -1 }, 'buy:peek')).not.toBeNull();
         expect(check(null, { ...base, bombCharges: 1.5 }, 'bomb')).not.toBeNull();
+    });
+});
+
+describe('the relic-value instruments (R7, R9, R14)', () => {
+    const informed = INFORMED_SOAK_PLAYERS['informed-careful'];
+    const pool = storeRelicPool();
+
+    it('knows the shelf: every relic a stop can sell, and none the Curio gives', () => {
+        expect(pool.length).toBeGreaterThanOrEqual(10);
+        expect(pool).toEqual(expect.arrayContaining(['deep_pockets', 'long_look', 'tallow_candle', 'second_wind']));
+        expect(pool).not.toContain('misers_purse');
+        expect(soakActOf(1, GAME_RULES_VERSION)).toBe('gate');
+        expect(soakActOf(descentLengthFor(GAME_RULES_VERSION) + 1, GAME_RULES_VERSION)).toBe('endless');
+    });
+
+    it('gives a relic free at the first stop, with the store off, and dates its payback', () => {
+        const runs = [7_001, 7_002, 7_003].map((seed) => ({
+            base: soakRun({ seed, player: informed, playerName: 'informed-careful', maxFloors: 7, storeArm: 'none' }),
+            given: soakRun({ seed, player: informed, playerName: 'informed-careful', maxFloors: 7, storeArm: 'none', giftRelic: 'long_look' })
+        }));
+        for (const { base, given } of runs) {
+            expect(given.violations).toEqual([]);
+            expect(given.purchases).toBe(0);
+            if (given.stops.length === 0) continue;
+            const record = given.relicLedger.long_look!;
+            // Given after the first stop's floor, through the store's purchase, with the purse untouched.
+            expect(record.gifted).toBe(true);
+            expect(record.boughtFloor).toBe(given.stops[0]!.floor);
+            expect(given.stops[0]!.bought).toEqual(['long_look']);
+            expect(given.stops[0]!.gold).toBe(base.stops[0]!.gold);
+            // Long Look pays on the next study (`study`): one floor after the stop.
+            if (given.floorsCleared > given.stops[0]!.floor) expect(record.paybackFloor).toBe(record.boughtFloor! + 1);
+        }
+        expect(runs.filter(({ given }) => given.relicLedger.long_look!.paybackFloor != null).length, 'no gifted run reached its payback').toBeGreaterThan(0);
+        // Up to the stop the twin runs are the same run.
+        expect(runs.every(({ base, given }) => base.floorStarts[0]!.bank === given.floorStarts[0]!.bank)).toBe(true);
+    });
+
+    it('records every stop: its act, its shelf, what was bought and what was passed over', () => {
+        const values = Object.fromEntries(pool.map((id, index) => [id, index + 1]));
+        for (const buyer of ['random-relic', 'value', 'planned'] as const) {
+            const player = { ...informed, buyer, relicValue: values };
+            const reports = [7_001, 7_002, 7_003].map((seed) => soakRun({ seed, player, playerName: 'informed-careful', maxFloors: 9 }));
+            expect(reports.flatMap((report) => report.violations)).toEqual([]);
+            const stops = reports.flatMap((report) => report.stops);
+            expect(stops.length).toBeGreaterThan(0);
+            for (const stop of stops) {
+                expect(['gate', 'living_dungeon', 'deep', 'abyss', 'endless']).toContain(stop.act);
+                for (const id of [...stop.bought, ...stop.passed]) expect(stop.shelf).toContain(id);
+                expect(stop.bought.filter((id) => stop.passed.includes(id))).toEqual([]);
+                // The choosing buyers take one relic a stop at most; the value buyer the dearest-valued it could afford.
+                if (buyer !== 'planned') expect(stop.bought.length).toBeLessThanOrEqual(1);
+                if (buyer === 'value' && stop.bought.length === 1) for (const other of stop.passed) expect(values[other]!).toBeLessThan(values[stop.bought[0]!]!);
+            }
+            if (buyer !== 'planned') expect(stops.some((stop) => stop.bought.length === 1), `${buyer} never bought a relic`).toBe(true);
+        }
+    });
+
+    it('flags a dominant relic and a useless one by the documented rule', () => {
+        const value = (id: RelicId, mean: number, low: number): SoakRelicValue => ({ id, mean, low, high: mean + 1, median: mean, better: 0, same: 0, worse: 0 });
+        const flags = flagRelicValues([value('deep_pockets', 5, 3), value('long_look', 1, 0.6), value('tallow_candle', 1.2, 0.7), value('gilded_chain', 0.3, -0.2)]);
+        expect(flags.map((entry) => entry.flag)).toEqual(['dominant', null, null, 'useless']);
+        // Twice the median but its interval not clear of the next best: not dominant.
+        expect(flagRelicValues([value('deep_pockets', 5, 1), value('long_look', 1, 0.6), value('tallow_candle', 1.2, 0.7)])[0]!.flag).toBeNull();
     });
 });
