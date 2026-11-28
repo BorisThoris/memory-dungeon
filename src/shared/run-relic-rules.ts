@@ -5,6 +5,7 @@ import { scarceGold } from './scarce-gold-rules';
 import { longLookMissesFrom110, RELIC_BODIES_FROM_110, relicRework, tallowCandleMatchesFrom110 } from './relic-rework-rules';
 import { RELIC_BODIES_FROM_109, SECOND_WIND_RELIC } from './relic-decide-rules';
 import { relicsDecide } from './relic-design-rules';
+import { GAMBLERS_PURSE_RELIC, RELIC_BODIES_FROM_112, relicStreak, tallowCandleMatchesFrom112 } from './relic-streak-rules';
 
 /**
  * Relics, back - bought, not drafted.
@@ -114,27 +115,36 @@ export const misersPurseGold = (run: Pick<RunState, 'relics'>, gold: number): nu
 /** Relics only the rules-109 shelf sells (`relic-decide-rules.ts`): kept out of every older list so older shelves draw as they did. */
 export const DECIDING_RELICS: readonly RelicDefinition[] = [SECOND_WIND_RELIC];
 
+/** Relics only the rules-112 shelf sells, and only on a streak (`relic-streak-rules.ts`): kept last, so older lists draw as they did. */
+export const STREAK_RELICS: readonly RelicDefinition[] = [GAMBLERS_PURSE_RELIC];
+
 // The relics that grow (rules 100) are relics too: held, slotted and given up the same way. The legacy shelves never see them.
-export const RELIC_IDS: readonly RelicId[] = [...RELICS.map((relic) => relic.id), ...SNOWBALL_RELICS.map((relic) => relic.id), ...DECIDING_RELICS.map((relic) => relic.id)];
+export const RELIC_IDS: readonly RelicId[] = [
+    ...RELICS.map((relic) => relic.id),
+    ...SNOWBALL_RELICS.map((relic) => relic.id),
+    ...DECIDING_RELICS.map((relic) => relic.id),
+    ...STREAK_RELICS.map((relic) => relic.id)
+];
 
 export const isRelicId = (value: unknown): value is RelicId => RELIC_IDS.includes(value as RelicId);
 
 export const hasRelic = (run: Pick<RunState, 'relics'>, id: RelicId): boolean => (run.relics ?? []).includes(id);
 
 export const relicDefinition = (id: RelicId): RelicDefinition =>
-    RELICS.find((relic) => relic.id === id) ?? SNOWBALL_RELICS.find((relic) => relic.id === id) ?? DECIDING_RELICS.find((relic) => relic.id === id)!;
+    RELICS.find((relic) => relic.id === id) ?? SNOWBALL_RELICS.find((relic) => relic.id === id) ?? DECIDING_RELICS.find((relic) => relic.id === id) ?? STREAK_RELICS.find((relic) => relic.id === id)!;
 
 /**
  * A relic's name and words as the run's rules have it: from rules 109 the Hearts and the Frenzy Dial act on
  * the floor rather than the score (`relic-decide-rules.ts`), and say so in one clause each (R4); from rules 110
- * the reworked relics say what they do now (`relic-rework-rules.ts`).
+ * the reworked relics say what they do now (`relic-rework-rules.ts`); from rules 112 the relics recast on a streak (`relic-streak-rules.ts`).
  */
 export const relicText = (id: RelicId, run: Partial<Pick<RunState, 'runRulesVersion'>>): { title: string; body: string } => {
     const definition = relicDefinition(id);
     const from110 = relicRework(run) ? (id === 'glass_crown' ? GLASS_CROWN_BODY_FROM_110 : RELIC_BODIES_FROM_110[id]) : undefined;
     // Rules 111 (scarce-gold-rules.ts): the Interest Coin pays the stop's interest on every floor.
     const from111 = scarceGold(run) && id === 'interest_coin' ? INTEREST_COIN_BODY_FROM_111 : undefined;
-    return { title: definition.title, body: from111 ?? from110 ?? (relicsDecide(run) ? RELIC_BODIES_FROM_109[id] : undefined) ?? definition.body };
+    const from112 = relicStreak(run) ? RELIC_BODIES_FROM_112[id] : undefined;
+    return { title: definition.title, body: from112 ?? from111 ?? from110 ?? (relicsDecide(run) ? RELIC_BODIES_FROM_109[id] : undefined) ?? definition.body };
 };
 
 /** Rules 58: camp upgrades have three ranks, bought with gold and kept for this run. */
@@ -166,6 +176,8 @@ export const gildedChainGold = (run: RelicRun): number => {
 export const campUpgradeBenefit = (id: CampUpgradeId, rank: number, run: Partial<Pick<RunState, 'runRulesVersion'>> = {}): string => {
     // Rules 110 (`relic-rework-rules.ts`): Long Look answers misses, and the Candle lights two more matches.
     if (relicRework(run) && id === 'long_look') return tr`Lights the partners after the first ${plural(longLookMissesFrom110(rank), { one: '{0} miss', other: '{0} misses' })} of every floor`;
+    // Rules 112 (`relic-streak-rules.ts`): the Candle lights one match fewer at every rank.
+    if (relicStreak(run) && id === 'tallow_candle') return tr`Lights the first ${plural(tallowCandleMatchesFrom112(rank), { one: '{0} match', other: '{0} matches' })} of every floor`;
     if (relicRework(run) && id === 'tallow_candle') return tr`Lights the first ${plural(tallowCandleMatchesFrom110(rank), { one: '{0} match', other: '{0} matches' })} of every floor`;
     if (id === 'long_look') return tr`+${rank} sec to study every floor`;
     if (id === 'deep_pockets') return tr`${4 + rank} miss capacity`;

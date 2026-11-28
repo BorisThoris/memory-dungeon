@@ -17,7 +17,8 @@ import { BLUEPRINT_ORDER, offersBossDoors, runBlueprints } from './boss-reward-r
 import { applyEvolution, availableEvolutions, EVOLUTIONS, footprintTurns, hasEvolution } from './relic-evolution-rules';
 import { lastRelicTriggerSeq, relicTriggersSince } from './relic-trigger-log';
 import { longLookMissesFrom110, RELIC_REWORK_FROM, relicShelvedAt } from './relic-rework-rules';
-import { dialMaxLives, MOSS_HEART_LIVES, SECOND_WIND_FREE_MISSES, TIDE_HEART_FREE_MISSES } from './relic-decide-rules';
+import { dialMaxLives, MOSS_HEART_LIVES, SECOND_WIND_FREE_MISSES, tideHeartFreeMisses } from './relic-decide-rules';
+import { clearedOnStreak, GAMBLERS_PURSE_LIVES, gamblersPurseExtraCost, relicStreak, streakRelicOffered, TIDE_HEART_PAIRS_SHOWN } from './relic-streak-rules';
 import { relicDesign } from './relic-design-rules';
 import { getMemorizeDurationForRun } from './scoring-rules';
 import { foldDoorOpenFor, foldRoomOf } from './board-fold-rules';
@@ -193,15 +194,16 @@ const median = (values: readonly number[]): number => {
 
 /** What a relic is bought for, in the planned buyer's order: lives first, score last (`relic-design-rules.ts`). */
 const ACTS_ON_ORDER = ['lives', 'knowledge', 'mistakes', 'gold', 'score'] as const;
-const actsOnRank = (id: RelicId): number => {
-    const actsOn = relicDesign(id)?.actsOn;
+// Read on the run's rules: from rules 112 the Tide Heart acts on knowledge, and an older run's buyer ranks it as its rules did.
+const actsOnRank = (id: RelicId, rulesVersion?: number): number => {
+    const actsOn = relicDesign(id, rulesVersion)?.actsOn;
     // A relic with no design entry yet sits between gold and score.
     return actsOn === undefined ? 3.5 : ACTS_ON_ORDER.indexOf(actsOn);
 };
 
 /** Whether a row would help a run that is short of lives: a miss, a peek, a bomb, or a relic for lives, mistakes or knowledge. */
-const rowHelpsSurvive = (row: StoreOfferRow): boolean =>
-    row.id === 'miss' || row.id === 'peek' || row.id === 'bomb' || (isRelicId(row.id) && actsOnRank(row.id) <= 2);
+const rowHelpsSurvive = (row: StoreOfferRow, rulesVersion?: number): boolean =>
+    row.id === 'miss' || row.id === 'peek' || row.id === 'bomb' || (isRelicId(row.id) && actsOnRank(row.id, rulesVersion) <= 2);
 
 /**
  * The planned buyer's next purchase at a stop, or null to stop shopping. No dice: the same shelf and purse buy
@@ -217,7 +219,7 @@ export const planStorePurchase = (run: RunState, arm: SoakStoreArm): StoreOfferR
     const wanted = new Set<RelicId>(EVOLUTIONS.filter((recipe) => runBlueprints(run).includes(recipe.id) && !hasEvolution(run, recipe.id)).flatMap((recipe) => recipe.from));
     const relics = rows
         .filter((row): row is StoreOfferRow & { id: RelicId } => isRelicId(row.id))
-        .sort((a, b) => Number(wanted.has(b.id)) - Number(wanted.has(a.id)) || actsOnRank(a.id) - actsOnRank(b.id) || a.price - b.price || RELIC_IDS.indexOf(a.id) - RELIC_IDS.indexOf(b.id));
+        .sort((a, b) => Number(wanted.has(b.id)) - Number(wanted.has(a.id)) || actsOnRank(a.id, run.runRulesVersion) - actsOnRank(b.id, run.runRulesVersion) || a.price - b.price || RELIC_IDS.indexOf(a.id) - RELIC_IDS.indexOf(b.id));
     if (relics[0]) return relics[0];
     if (find('miss')) return find('miss');
     if (run.peekCharges < 3 && find('peek')) return find('peek');
@@ -241,7 +243,8 @@ export const chooseStopRelic = (run: RunState, player: SoakPlayer, arm: SoakStor
 /** Every relic a stop on these rules can put on its shelf: the union of the seeded draws over many seeds and stops. */
 export const storeRelicPool = (rulesVersion: number = GAME_RULES_VERSION): RelicId[] => {
     const seen = new Set<RelicId>();
-    for (let seed = 1; seed <= 400; seed += 1) for (const id of rollStoreStock(seed * 7_919, 3 * (1 + (seed % 13)), [], rulesVersion)) if (isRelicId(id)) seen.add(id);
+    // Every other draw on a streak (rules 112, `relic-streak-rules.ts`), so the relics only a streak shelves are counted too.
+    for (let seed = 1; seed <= 400; seed += 1) for (const id of rollStoreStock(seed * 7_919, 3 * (1 + (seed % 13)), [], rulesVersion, seed % 2 === 0)) if (isRelicId(id)) seen.add(id);
     return RELIC_IDS.filter((id) => seen.has(id));
 };
 
@@ -462,6 +465,10 @@ export interface SoakRelicRecord {
     paybackFloor: number | null;
     /** Given free at the first stop (`giftRelic`), not bought. */
     gifted: boolean;
+    /** A gamble (rules 112, the Gambler's Purse): lives it won, of those the ones a miss spent, and lives it cost over the run (R10). */
+    won: number;
+    spent: number;
+    lost: number;
 }
 
 /** What an informed player knew when it turned (G8 bypass). */
@@ -810,8 +817,8 @@ export const SOAK_INVARIANTS: Readonly<Record<string, Check>> = {
         if (!before || hasMutator(run, 'lantern_light') || hasRelic(run, 'tallow_candle') || hasRelic(before, 'tallow_candle')) return null;
         // Lantern of Recall keeps what it lit lit for the floor (`relic-evolution-rules.ts`).
         if (hasEvolution(run, 'lantern_of_recall')) return null;
-        // The Cinder and Bone Hearts (`relic-match-rules.ts`, rules 109) and Long Look (rules 110) light and show cards of their own, and say so.
-        if ((run.relicTriggers ?? []).some((entry) => (entry.id === 'cinder_heart' || entry.id === 'bone_heart' || entry.id === 'long_look') && entry.seq > lastRelicTriggerSeq(before))) return null;
+        // The Cinder and Bone Hearts (`relic-match-rules.ts`, rules 109), Long Look (rules 110) and the Tide Heart (rules 112) light and show cards of their own, and say so.
+        if ((run.relicTriggers ?? []).some((entry) => (entry.id === 'cinder_heart' || entry.id === 'bone_heart' || entry.id === 'long_look' || (entry.id === 'tide_heart' && entry.effect === 'reveal')) && entry.seq > lastRelicTriggerSeq(before))) return null;
         // A Zone replays several turns in one action, and the combo its matches build lights the
         // later ones: the heat carried into the action is not the heat the last turn resolved on.
         if (action === 'zone-flip' || action === 'zone-resolve') return null;
@@ -995,17 +1002,24 @@ export const SOAK_INVARIANTS: Readonly<Record<string, Check>> = {
         // Rules 110 (`relic-rework-rules.ts`): Long Look answers one miss a floor per rank, while it is held: given up for the
         // Miser's Purse after it fired, its rank is gone and its uses stay counted to the stairs.
         const limits: Partial<Record<RelicId, number>> = {
-            tide_heart: TIDE_HEART_FREE_MISSES,
+            tide_heart: tideHeartFreeMisses(run),
             moss_heart: MOSS_HEART_LIVES,
             frenzy_dial: dialMaxLives(run),
             second_wind: SECOND_WIND_FREE_MISSES,
             ...(hasRelic(run, 'long_look') ? { long_look: longLookMissesFrom110(relicRank(run, 'long_look')) } : {})
         };
         const over = (Object.entries(limits) as [RelicId, number][]).filter(([id, limit]) => (uses[id] ?? 0) > limit);
+        // Rules 112: the Tide Heart shows its pairs on a count of its own.
+        if (runNonNegativeInteger(run.tideHeartShownThisFloor) > TIDE_HEART_PAIRS_SHOWN) return `the Tide Heart showed ${run.tideHeartShownThisFloor} pairs`;
         if (over.length > 0) return `over the floor's allowance: ${over.map(([id]) => `${id}=${uses[id]}`).join(', ')}`;
-        // The Moss Heart's lives held above the cap are lives it gave on this floor, not yet spent.
+        // The Moss Heart's lives held above the cap are lives it gave on this floor, not yet spent; from rules 112 the Dial's too.
         const held = run.relicLivesHeldThisFloor?.moss_heart ?? 0;
-        return held >= 0 && held <= (uses.moss_heart ?? 0) ? null : `the Moss Heart holds ${held} lives, having given ${uses.moss_heart ?? 0}`;
+        if (held < 0 || held > (uses.moss_heart ?? 0)) return `the Moss Heart holds ${held} lives, having given ${uses.moss_heart ?? 0}`;
+        const dialHeld = relicStreak(run) ? (run.relicLivesHeldThisFloor?.frenzy_dial ?? 0) : 0;
+        if (dialHeld < 0 || dialHeld > (uses.frenzy_dial ?? 0)) return `the Frenzy Dial holds ${dialHeld} lives, having given ${uses.frenzy_dial ?? 0}`;
+        // The Gambler's Purse holds what it won on the last clear, at most `GAMBLERS_PURSE_LIVES`.
+        const purseHeld = run.relicLivesHeldThisFloor?.gamblers_purse ?? 0;
+        return purseHeld >= 0 && purseHeld <= GAMBLERS_PURSE_LIVES ? null : `the Gambler's Purse holds ${purseHeld} lives`;
     },
     'a miss costs the tries it charged, as far as the bank covers them': (before, run, action) => {
         if (!before || action !== 'resolve' || run.stats.mismatches <= before.stats.mismatches) return null;
@@ -1020,9 +1034,23 @@ export const SOAK_INVARIANTS: Readonly<Record<string, Check>> = {
         }
         // The Miser's Vault (`relic-evolution-rules.ts`) buys the run off once a floor, for gold.
         if (had === 0) return run.status === 'gameOver' || (run.misersVaultUsedThisFloor && !before.misersVaultUsedThisFloor) ? null : 'a miss on an empty bank did not end the run';
-        const owed = Math.min(had, Math.max(1, run.stats.tries - before.stats.tries) + warden);
+        // The Gambler's Purse (rules 112): a life more for a miss made at Sharp or better.
+        const owed = Math.min(had, Math.max(1, run.stats.tries - before.stats.tries) + warden + gamblersPurseExtraCost(before));
         const paid = had - (missesLeft(run) ?? 0);
         return paid === owed ? null : `paid ${paid} of ${owed} (tries ${before.stats.tries} -> ${run.stats.tries})`;
+    },
+    // The gamble (rules 112, `relic-streak-rules.ts`): its win and its loss each come from the one event its words name.
+    'the Gambler’s Purse wins only on a clear at Sharp or better, costs only a miss made at Sharp or better, and the next floor holds what it won': (before, run) => {
+        if (!before) return null;
+        for (const entry of (run.relicTriggers ?? []).filter((trigger) => trigger.id === 'gamblers_purse' && trigger.seq > lastRelicTriggerSeq(before))) {
+            if (entry.effect === 'loss' && gamblersPurseExtraCost(before) === 0) return `a loss of ${entry.amount} on a turn that began below Sharp`;
+            const tier = run.lastLevelResult?.momentumBonusTier;
+            if (entry.effect === 'life' && (run.status !== 'levelComplete' || (tier !== 'sharp' && tier !== 'fever') || run.lastLevelResult?.gamblersPurseLives !== entry.amount)) return `won ${entry.amount} with status ${run.status}, clear tier ${tier}`;
+        }
+        if (!before.board || !run.board || before.board.level === run.board.level || !hasRelic(run, 'gamblers_purse')) return null;
+        const held = run.relicLivesHeldThisFloor?.gamblers_purse ?? 0;
+        const won = before.lastLevelResult?.gamblersPurseLives ?? 0;
+        return held === won ? null : `the floor opened holding ${held}, the clear won ${won}`;
     },
     /*
      * The board inspector's structural checks - pairs whole, counters honest, a way left to finish.
@@ -1311,7 +1339,8 @@ export const soakRun = ({
     depth = 0,
     storeArm = 'normal',
     giftRelic,
-    observe
+    observe,
+    rulesVersion
 }: {
     seed: number;
     player: SoakPlayer;
@@ -1333,6 +1362,8 @@ export const soakRun = ({
     giftRelic?: RelicId;
     /** Sees every action as it is taken, for an instrument measuring something the report does not count. */
     observe?: (before: RunState, next: RunState, action: string) => void;
+    /** Plays an older rules version (a replay check after a bump); the current rules when unset. */
+    rulesVersion?: number;
 }): SoakRunReport => {
     const rng = createMulberry32(hashStringToSeed(`soak:${seed}:${playerName}`));
     /*
@@ -1358,7 +1389,7 @@ export const soakRun = ({
     const runsFinished = seed % 12;
     const created: RunState = player.wild
         ? createWildRun(0, { echoFeedbackEnabled: false, gameMode: 'endless', runSeed: seed, campPreference, depth, runsFinished })
-        : createNewRun(0, { echoFeedbackEnabled: false, gameMode: 'endless', runSeed: seed, campPreference, depth, runsFinished });
+        : createNewRun(0, { echoFeedbackEnabled: false, gameMode: 'endless', runSeed: seed, campPreference, depth, runsFinished, ...(rulesVersion != null ? { runRulesVersionOverride: rulesVersion } : {}) });
     let run: RunState = player.cashInPot != null ? { ...created, comboCashIn: true } : created;
     let step = 0;
     let turns = 0;
@@ -1446,7 +1477,7 @@ export const soakRun = ({
     // The store ledger (R14, ST-1, R11): none of it draws a die, so the players above play as they always did.
     const relicLedger: Partial<Record<RelicId, SoakRelicRecord>> = {};
     const ledgerOf = (id: RelicId): SoakRelicRecord =>
-        (relicLedger[id] ??= { offered: 0, affordable: 0, bought: 0, boughtAtStops: 0, over: {}, boughtFloor: null, firstTriggerFloor: null, triggers: 0, heldAtEnd: false, paybackFloor: null, gifted: false });
+        (relicLedger[id] ??= { offered: 0, affordable: 0, bought: 0, boughtAtStops: 0, over: {}, boughtFloor: null, firstTriggerFloor: null, triggers: 0, heldAtEnd: false, paybackFloor: null, gifted: false, won: 0, spent: 0, lost: 0 });
     /** Deep Pockets' payback (`slot`): the bank has stood above the cap it would have without the relic. */
     let pocketSlotFilled = false;
     /** R9: whether this action is one on which a held relic paid (`soakPaybackKind`). Logged triggers are read in `act`. */
@@ -1570,6 +1601,13 @@ export const soakRun = ({
         } else missesPaidThisFloor += Math.max(0, (missesLeft(run) ?? 0) - (missesLeft(next) ?? 0));
         for (const trigger of relicTriggersSince(next, triggerSeq)) {
             const record = ledgerOf(trigger.id);
+            // A gamble's loss (rules 112) is what it cost, not what it paid: counted apart, and never its payback.
+            if (trigger.effect === 'loss') {
+                record.lost += trigger.amount;
+                continue;
+            }
+            if (trigger.id === 'gamblers_purse' && trigger.effect === 'life') record.won += trigger.amount;
+            if (trigger.id === 'gamblers_purse' && trigger.effect === 'free_miss') record.spent += trigger.amount;
             record.triggers += 1;
             record.firstTriggerFloor ??= trigger.floor;
             if (record.boughtFloor != null) record.paybackFloor ??= trigger.floor;
@@ -1736,7 +1774,7 @@ export const soakRun = ({
                     relicPrices: relicRows.map((row) => row.price),
                     medianPrice: median(shelf.map((row) => row.price)),
                     affordableRelics: sold.filter((row) => isRelicId(row.id)).length,
-                    helpfulAffordable: sold.filter(rowHelpsSurvive).length,
+                    helpfulAffordable: sold.filter((row) => rowHelpsSurvive(row, run.runRulesVersion)).length,
                     bank: missesLeft(run),
                     cap: missBankCap(run),
                     act: soakActOf(run.lastLevelResult?.level ?? run.board?.level ?? 1, run.runRulesVersion),
@@ -1746,7 +1784,8 @@ export const soakRun = ({
                 });
                 // The run's first stop that may shelve it (`relicShelvedAt`: from rules 110 the Frenzy Dial waits for the Flurry).
                 const giftFloor = run.lastLevelResult?.level ?? run.board?.level ?? 0;
-                if (giftRelic && !ledgerOf(giftRelic).gifted && !hasRelic(run, giftRelic) && relicShelvedAt(giftRelic, giftFloor, run.runRulesVersion)) {
+                // From rules 112 the Gambler's Purse waits for a stop on a streak (`streakRelicOffered`).
+                if (giftRelic && !ledgerOf(giftRelic).gifted && !hasRelic(run, giftRelic) && relicShelvedAt(giftRelic, giftFloor, run.runRulesVersion) && streakRelicOffered(giftRelic, run.runRulesVersion, clearedOnStreak(run))) {
                     // R7: the gift, through the store's own purchase, with the purse and the shelf put back.
                     const stocked = { ...run, gold: runGold(run) + 999, storeStock: [...(run.storeStock ?? []), giftRelic] };
                     const given = buyStoreItem(stocked, giftRelic);

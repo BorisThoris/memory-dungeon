@@ -3,7 +3,8 @@ import { DEPTH_STORE_PRICE_SHARE, depthHas } from './depth-rules';
 import type { ChainTier } from './chain-tier-rules';
 import type { RunState } from './contracts';
 import { grantMisses, missBankCap, missesLeft } from './miss-bank';
-import { hasRelic, isRelicId, RELICS, usesCampUpgrades, isCampUpgrade, relicRank, campUpgradeBenefit, CAMP_UPGRADE_MAX_RANK, CANDLE_RANKS_FROM, relicSlotsFull, DECIDING_RELICS, relicText, type RelicId } from './run-relic-rules';
+import { hasRelic, isRelicId, RELICS, usesCampUpgrades, isCampUpgrade, relicRank, campUpgradeBenefit, CAMP_UPGRADE_MAX_RANK, CANDLE_RANKS_FROM, relicSlotsFull, DECIDING_RELICS, STREAK_RELICS, relicText, type RelicId } from './run-relic-rules';
+import { relicStreak, streakRelicOffered, tallowCandleMatchesFrom112 } from './relic-streak-rules';
 import { relicsDecide, RELICS_DECIDE_FROM } from './relic-design-rules';
 import { runNonNegativeInteger } from './run-number-guards';
 import { createMulberry32, hashStringToSeed, shuffleWithRng } from './rng';
@@ -134,9 +135,13 @@ const DECIDING_STORE_ITEMS: readonly StoreItemDefinition[] = [
     ...DECIDING_RELICS.map((relic) => ({ id: relic.id, title: relic.title, body: relic.body, basePrice: relic.price, priceStep: 0, kind: 'relic' as const }))
 ];
 
+/** Relics on a streak (`relic-streak-rules.ts`, rules 112): the Gambler's Purse, stocked only on a streak. */
+const STREAK_STORE_ITEMS: readonly StoreItemDefinition[] = STREAK_RELICS.map((relic) => ({ id: relic.id, title: relic.title, body: relic.body, basePrice: relic.price, priceStep: 0, kind: 'relic' as const }));
+
 /** Everything a camp-rules stop can sell: from rules 100 the relics that grow too. */
 const campShelfFor = (rulesVersion: number | undefined): readonly StoreItemDefinition[] =>
-    relicsDecide({ runRulesVersion: rulesVersion }) ? [...campItemsFor(rulesVersion), ...DECIDING_STORE_ITEMS]
+    relicStreak({ runRulesVersion: rulesVersion }) ? [...campItemsFor(rulesVersion), ...DECIDING_STORE_ITEMS, ...STREAK_STORE_ITEMS]
+        : relicsDecide({ runRulesVersion: rulesVersion }) ? [...campItemsFor(rulesVersion), ...DECIDING_STORE_ITEMS]
         : onStopChoice(rulesVersion) ? [...campItemsFor(rulesVersion), ...SNOWBALL_STORE_ITEMS] : campItemsFor(rulesVersion);
 
 export type StoreRun = Pick<
@@ -169,15 +174,21 @@ export const missMercyOffered = (run: StoreRun, price: number): boolean => {
  * - of the other consumables, each is in about two stops of three;
  * - of the relics not yet owned, two.
  *
- * Older rules retain their seeded stock; current camp rewards use the fixed upgrade stock.
+ * Older rules retain their seeded stock; current camp rewards use the fixed upgrade stock. From rules 112 a stop whose
+ * floor was cleared without a miss (`onStreak`) may also draw the Gambler's Purse (`relic-streak-rules.ts`).
  */
-export const rollStoreStock = (runSeed: number, floor: number, owned: readonly RelicId[], rulesVersion = 54): StoreItemId[] => {
+export const rollStoreStock = (runSeed: number, floor: number, owned: readonly RelicId[], rulesVersion = 54, onStreak = false): StoreItemId[] => {
     if (onStopChoice(rulesVersion)) {
         // Rules 100: misses, peeks and a bomb always; and three relics of the twelve, from the seed - the four that rank up,
         // and the eight that grow and are not yet held. Each stop draws again, so no two runs build alike.
         const rng = createMulberry32(hashStringToSeed(`store-choice:${Math.floor(runSeed)}:${Math.floor(floor)}`));
         // Rules 109 (`relic-decide-rules.ts`): Second Wind joins the draw, after the others so older pools draw as they did.
-        const growing = [...SNOWBALL_RELICS, ...(relicsDecide({ runRulesVersion: rulesVersion }) ? DECIDING_RELICS : [])];
+        // Rules 112: the streak relics after those, so a stop off a streak draws from the same list as rules 111 did.
+        const growing = [
+            ...SNOWBALL_RELICS,
+            ...(relicsDecide({ runRulesVersion: rulesVersion }) ? DECIDING_RELICS : []),
+            ...(relicStreak({ runRulesVersion: rulesVersion }) ? STREAK_RELICS.filter((relic) => streakRelicOffered(relic.id, rulesVersion, onStreak)) : [])
+        ];
         // Rules 110 (`relic-rework-rules.ts`): a relic waits for the stops where it can pay (the Dial, for the Flurry).
         const relics = [...campItemsFor(rulesVersion).filter((item) => item.kind === 'relic').map((item) => item.id), ...growing.map((relic) => relic.id).filter((id) => !owned.includes(id))]
             .filter((id) => !isRelicId(id) || relicShelvedAt(id, floor, rulesVersion));
@@ -270,6 +281,7 @@ export const storeOffer = (run: StoreRun): StoreOfferRow[] =>
                 // Rules 110 (`relic-rework-rules.ts`): a reworked relic not yet held says what it does; a rank says what it adds.
                 : reworked && rank === 0 ? relicText(item.id, run).body
                 : reworked && item.id === 'long_look' ? tr`Lights the partners after the first ${longLookMissesFrom110(rank)} → ${longLookMissesFrom110(rank + 1)} misses of every floor.`
+                : reworked && item.id === 'tallow_candle' && relicStreak(run) ? tr`Lights the cards beside the first ${tallowCandleMatchesFrom112(rank)} → ${tallowCandleMatchesFrom112(rank + 1)} matches of every floor.`
                 : reworked ? tr`Lights the cards beside the first ${tallowCandleMatchesFrom110(rank)} → ${tallowCandleMatchesFrom110(rank + 1)} matches of every floor.`
                 : item.id === 'long_look' ? tr`Study time: +${rank} → +${rank + 1} seconds on every floor.`
                 : item.id === 'deep_pockets' ? tr`Miss capacity: ${4 + rank} → ${5 + rank}. Restores 1 miss now, lasting three floors.`

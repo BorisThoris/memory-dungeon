@@ -8,6 +8,8 @@ import { runNonNegativeInteger } from './run-number-guards';
 import { relicRank, gildedChainGold } from './run-relic-rules';
 import { relicMissWaiver } from './relic-decide-rules';
 import { applyLongLookMiss, recordDeepPocketsPaid } from './relic-rework-rules';
+import { applyFrenzyDialChain, gamblersPurseExtraCost } from './relic-streak-rules';
+import { recordRelicTrigger } from './relic-trigger-log';
 
 /**
  * The miss bank: the run's budget for being wrong, counted in misses - and, since 2026-09-24,
@@ -192,7 +194,9 @@ export const applyMissBudget = (before: RunState, turned: RunState): RunState =>
     }
     const missedTurn = runNonNegativeInteger(turned.stats.mismatches) > runNonNegativeInteger(before.stats.mismatches);
     // Rules 110 (`relic-rework-rules.ts`): Long Look lights where a miss's partners lie, whatever the miss costs.
-    const after = missedTurn ? applyLongLookMiss(before, turned, relicRank(turned, 'long_look')) : turned;
+    const looked = missedTurn ? applyLongLookMiss(before, turned, relicRank(turned, 'long_look')) : turned;
+    // Rules 112 (`relic-streak-rules.ts`): the Frenzy Dial holds a life for every third match in a row the turn crossed.
+    const after = applyFrenzyDialChain(before.stats.currentStreak, looked.stats.currentStreak, looked);
     if (after.missBank == null) {
         return after;
     }
@@ -226,12 +230,17 @@ export const applyMissBudget = (before: RunState, turned: RunState): RunState =>
      */
     const left = missesLeft(after) ?? 0;
     if (left > 0) {
-        const cost = Math.max(1, runNonNegativeInteger(after.stats.tries) - runNonNegativeInteger(before.stats.tries));
+        const charged = Math.max(1, runNonNegativeInteger(after.stats.tries) - runNonNegativeInteger(before.stats.tries));
+        // Rules 112 (`relic-streak-rules.ts`): the Gambler's Purse charges a miss made at Sharp or better a life more, as far as the bank covers it.
+        const wager = gamblersPurseExtraCost(before);
+        const cost = charged + wager;
         let missBank = after.missBank;
         for (let spent = 0; spent < Math.min(cost, left); spent += 1) missBank = spendMiss(missBank);
         // Rules 110: a miss paid from the life Deep Pockets adds says so.
         const paid = recordDeepPocketsPaid(after, left, missBankCap(after) - relicRank(after, 'deep_pockets'));
-        return { ...paid, missBank, missesSpentThisRun: (before.missesSpentThisRun ?? 0) + Math.min(cost, left) };
+        const lost = Math.min(cost, left) - Math.min(charged, left);
+        const told = lost > 0 ? recordRelicTrigger(paid, { id: 'gamblers_purse', effect: 'loss', amount: lost }) : paid;
+        return { ...told, missBank, missesSpentThisRun: (before.missesSpentThisRun ?? 0) + Math.min(cost, left) };
     }
     if (after.status !== 'playing') {
         return after;

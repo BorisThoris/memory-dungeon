@@ -40,6 +40,7 @@ import { comboCashInActive, potMatch } from './combo-cash-in-rules';
 import { applyMissBudget } from './miss-bank';
 import { applyRelicMatch } from './relic-match-rules';
 import { relicRework, tallowCandleMatchesFrom110 } from './relic-rework-rules';
+import { relicStreak, tallowCandleMatchesFrom112 } from './relic-streak-rules';
 import { resolveTurnMatchFollowup } from './turn-match-followup-rules';
 import { resolveTurnMatchBoardCleanup, selectStickyFingersBlockIndex } from './turn-match-board-cleanup-rules';
 import { resolveTurnMatchProgress } from './turn-match-progress-rules';
@@ -280,8 +281,8 @@ export const createResolveBoardTurnTransition = ({
         // the run carried into the turn.
         // From rules 77 the Candle has ranks: it lights the floor's first one, two or three matches (DGE-014).
         // From rules 110 it lights the floor's first five matches, one more a rank, counted as matches made rather
-        // than pairs gone, so a pop does not spend it (`relic-rework-rules.ts`).
-        const candleMatches = relicRework(run) ? tallowCandleMatchesFrom110(relicRank(run, 'tallow_candle')) : (run.runRulesVersion ?? 0) >= CANDLE_RANKS_FROM ? relicRank(run, 'tallow_candle') : 1;
+        // than pairs gone, so a pop does not spend it (`relic-rework-rules.ts`). From rules 112 one fewer (`relic-streak-rules.ts`).
+        const candleMatches = relicStreak(run) ? tallowCandleMatchesFrom112(relicRank(run, 'tallow_candle')) : relicRework(run) ? tallowCandleMatchesFrom110(relicRank(run, 'tallow_candle')) : (run.runRulesVersion ?? 0) >= CANDLE_RANKS_FROM ? relicRank(run, 'tallow_candle') : 1;
         const candleCount = relicRework(run) ? runNonNegativeInteger(run.matchResolutionsThisFloor) : runNonNegativeInteger(sourceBoard.matchedPairs);
         const candleLit = hasRelic(run, 'tallow_candle') && candleCount < candleMatches;
         const heatPerks = runComboHeatPerks(run);

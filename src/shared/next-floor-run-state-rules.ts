@@ -12,6 +12,7 @@ import { createTimerState } from './run-timer-rules';
 import { calculateRating } from './scoring-rules';
 import { normalizeSessionStats } from './session-stats-rules';
 import { runNonNegativeInteger } from './run-number-guards';
+import { gamblersPurseHeldNextFloor } from './relic-streak-rules';
 
 export interface CreateNextFloorRunStateOptions {
     activeMutators: MutatorId[];
@@ -100,7 +101,9 @@ export const createNextFloorRunState = (
         elementPairsRekeyedThisFloor: 0,
         flurryGrabsThisFloor: 0,
         relicUsesThisFloor: {},
-        relicLivesHeldThisFloor: {},
+        // Rules 112 (`relic-streak-rules.ts`): the lives the Gambler's Purse won on the clear, held above the cap.
+        relicLivesHeldThisFloor: gamblersPurseHeldNextFloor(run),
+        tideHeartShownThisFloor: 0,
         triplesClaimedThisFloor: 0,
         turncoatTurnsThisFloor: 0,
         hourglassesSpentThisFloor: 0,

@@ -142,6 +142,19 @@ const glyphs: Partial<Record<StoreItemId, ReactElement>> = {
             <path d="M21 22 C27 19 30 12 25 8 C22 6 18 8 20 11" fill="none" stroke={CYAN} strokeLinecap="round" strokeOpacity="0.75" strokeWidth="1.8" />
             <circle cx="26" cy="15" fill="#ffffff" fillOpacity="0.6" r="1.2" />
         </g>
+    ),
+    // Gambler's Purse (rules 112): a tied pouch, two coins spilling one way and one the other - two won for one lost.
+    gamblers_purse: (
+        <g>
+            <ellipse cx="20" cy="34" fill={GOLD_DARK} rx="11" ry="2.4" />
+            <path d="M13 14 C8 20 8 31 20 32 C32 31 32 20 27 14 Z" fill={PARCHMENT} stroke={INK} strokeOpacity="0.6" strokeWidth="1" />
+            <path d="M14 14 L26 14 L24 10 L16 10 Z" fill={PARCHMENT} stroke={INK} strokeOpacity="0.6" strokeWidth="1" />
+            <path d="M14.5 14.5 L25.5 14.5" stroke={GOLD_DARK} strokeWidth="1.6" />
+            <circle cx="9" cy="9" fill={GOLD} r="3" stroke={GOLD_DARK} strokeWidth="0.8" />
+            <circle cx="6" cy="15" fill={GOLD} r="2.6" stroke={GOLD_DARK} strokeWidth="0.8" />
+            <circle cx="33" cy="10" fill={INK} r="2.6" stroke={CYAN} strokeWidth="1" />
+            <path d="M17 22 L23 22 M20 19 L20 25" stroke={GOLD_DARK} strokeLinecap="round" strokeWidth="1.6" />
+        </g>
     )
 };
 
