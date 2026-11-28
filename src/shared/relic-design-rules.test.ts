@@ -51,7 +51,7 @@ describe('relics that decide the run (rules 109)', () => {
     });
 
     it('never names a fixed number of lives, since the cap grows with the floor (R15)', () => {
-        const fixed = RELIC_IDS.filter((id) => /(two|three|four|five|six|seven|d+) lives/i.test(relicText(id, { runRulesVersion: RELICS_DECIDE_FROM }).body));
+        const fixed = RELIC_IDS.filter((id) => /\b(two|three|four|five|six|seven|\d+) lives\b/i.test(relicText(id, { runRulesVersion: RELICS_DECIDE_FROM }).body));
         expect(fixed).toEqual([]);
     });
 
