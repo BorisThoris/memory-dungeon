@@ -237,9 +237,9 @@ const flagValues = (values: readonly RelicValue[]) => flagRelicValues(values).ma
 
 // ---- payback ----
 
-const paybackRows = (options: Options, runs: readonly ValueRun[]) =>
+const paybackRows = (options: Options, runs: readonly ValueRun[], player: string | null = null) =>
     options.pool.map((id) => {
-        const holders = runs.filter((run) => run.phase === 'A' && run.arm === id && run.giftFloor != null);
+        const holders = runs.filter((run) => run.phase === 'A' && run.arm === id && run.giftFloor != null && (player === null || run.player === player));
         const lags = holders.filter((run) => run.paybackFloor != null).map((run) => run.paybackFloor! - run.giftFloor!);
         const med = median(lags);
         return { id, kind: soakPaybackKind(id), holders: holders.length, paid: lags.length, median: med, pass: lags.length > 0 && med <= 2 };
@@ -330,13 +330,28 @@ export const runRelicValue = async (argv: readonly string[]): Promise<void> => {
             payback.map((row) => [row.id, row.kind, String(row.holders), pct(row.paid, row.holders), row.paid > 0 ? fixed(row.median) : 'never', row.pass ? 'pass' : 'FAIL'])
         )
     );
+    // R9 for each player apart (rules 112): a pooled median can pass while the careful player, who rarely misses early, waits longer.
+    const paybackByPlayer = Object.fromEntries(players.map((player) => [player, paybackRows(options, runs, player)]));
+    lines.push('\nR9 per player (gifted runs): ever paid, median floors, pass.');
+    lines.push(
+        table(
+            ['relic', ...players.flatMap((player) => [`${player} paid`, 'median', 'R9'])],
+            options.pool.map((id, index) => [
+                id,
+                ...players.flatMap((player) => {
+                    const row = paybackByPlayer[player]![index]!;
+                    return [pct(row.paid, row.holders), row.paid > 0 ? fixed(row.median) : 'never', row.pass ? 'pass' : 'FAIL'];
+                })
+            ])
+        )
+    );
     if (options.choice) lines.push(...choiceLines(options, runs, phaseA, phaseB, picks));
     process.stdout.write(`${lines.join('\n')}\n`);
 
     if (options.json) {
         writeFileSync(
             options.json,
-            JSON.stringify({ options: { seeds: options.seeds, floors: options.floors, players, pool: options.pool }, values: { byPlayer: flagged, pooled }, payback, picks, runs })
+            JSON.stringify({ options: { seeds: options.seeds, floors: options.floors, players, pool: options.pool }, values: { byPlayer: flagged, pooled }, payback, paybackByPlayer, picks, runs })
         );
     }
     const violations = runs.reduce((sum, run) => sum + run.violations, 0);

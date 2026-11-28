@@ -1311,7 +1311,8 @@ export const soakRun = ({
     depth = 0,
     storeArm = 'normal',
     giftRelic,
-    observe
+    observe,
+    rulesVersion
 }: {
     seed: number;
     player: SoakPlayer;
@@ -1333,6 +1334,8 @@ export const soakRun = ({
     giftRelic?: RelicId;
     /** Sees every action as it is taken, for an instrument measuring something the report does not count. */
     observe?: (before: RunState, next: RunState, action: string) => void;
+    /** Plays an older rules version (a replay check after a bump); the current rules when unset. */
+    rulesVersion?: number;
 }): SoakRunReport => {
     const rng = createMulberry32(hashStringToSeed(`soak:${seed}:${playerName}`));
     /*
@@ -1358,7 +1361,7 @@ export const soakRun = ({
     const runsFinished = seed % 12;
     const created: RunState = player.wild
         ? createWildRun(0, { echoFeedbackEnabled: false, gameMode: 'endless', runSeed: seed, campPreference, depth, runsFinished })
-        : createNewRun(0, { echoFeedbackEnabled: false, gameMode: 'endless', runSeed: seed, campPreference, depth, runsFinished });
+        : createNewRun(0, { echoFeedbackEnabled: false, gameMode: 'endless', runSeed: seed, campPreference, depth, runsFinished, ...(rulesVersion != null ? { runRulesVersionOverride: rulesVersion } : {}) });
     let run: RunState = player.cashInPot != null ? { ...created, comboCashIn: true } : created;
     let step = 0;
     let turns = 0;
