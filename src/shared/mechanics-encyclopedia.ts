@@ -43,7 +43,7 @@ import { GAME_RULES_VERSION } from './contracts';
 import { descentLengthFor, lastLevelForDescentFloor, levelForDescentFloor } from './descent-length-rules';
 
 /** Monotonic reference doc version (increment when the encyclopedia meaningfully changes). */
-export const ENCYCLOPEDIA_VERSION = 142 as const;
+export const ENCYCLOPEDIA_VERSION = 143 as const;
 
 /** A floor the rules were written for, as the run numbers it today (`descent-length-rules.ts`: forty floors from rules 93). */
 const floorOf = (descentFloor: number): number => levelForDescentFloor(descentFloor, GAME_RULES_VERSION);
@@ -593,7 +593,7 @@ export const ENCYCLOPEDIA_SCORING_AND_SURVIVAL_TOPICS: readonly EncyclopediaTopi
         id: 'sys_relic_evolutions',
         title: tr.s('Relic evolutions'),
         description:
-            tr`A **blueprint** from a boss met behind the raging door, and two relics at **rank 3** beside it, let the next stop **evolve** them, once, for ${EVOLUTION_PRICE} gold - an evolution waits at every stop until you buy it. The evolution takes its first relic's slot and keeps both relics working. **Lantern of Recall** (Long Look and Tallow Candle): what a match lights stays lit for the floor. **Miser's Vault** (Deep Pockets and Gilded Chain): once a floor, a miss on an empty bank costs ${MISERS_VAULT_GOLD} gold instead of the run. **Cartographer's Thread** (Long Look and Gilded Chain): the Wanderers' footprints last three turns. **Keystone Heart** (Deep Pockets and Tallow Candle): a Hold released at ten pairs or more refills a miss. **Unmasking Glass** (Tallow Candle and Gilded Chain): every **mask** drops as a floor is dealt. **Echo Chamber** (Long Look and Deep Pockets): **Reprise** replays five turns, not three.`
+            tr`A **blueprint** from a boss met behind the raging door, and two relics at **rank 2** beside it, let the next stop **evolve** them, once, for ${EVOLUTION_PRICE} gold - an evolution waits at every stop until you buy it. The evolution takes its first relic's slot and keeps both relics working. **Lantern of Recall** (Long Look and Tallow Candle): what a match lights stays lit for the floor. **Miser's Vault** (Deep Pockets and Gilded Chain): once a floor, a miss on an empty bank costs ${MISERS_VAULT_GOLD} gold instead of the run. **Cartographer's Thread** (Long Look and Gilded Chain): the Wanderers' footprints last three turns. **Keystone Heart** (Deep Pockets and Tallow Candle): a Hold released at ten pairs or more refills a miss. **Unmasking Glass** (Tallow Candle and Gilded Chain): every **mask** drops as a floor is dealt. **Echo Chamber** (Long Look and Deep Pockets): **Reprise** replays five turns, not three.`
     },
     {
         id: 'sys_boss_rewards',

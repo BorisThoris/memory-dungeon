@@ -42,10 +42,13 @@ describe('relic evolutions (DGE-014)', () => {
         expect(relicRank(maxedRun(), 'tallow_candle')).toBe(3);
     });
 
-    it('offers an evolution only with its blueprint and both ingredients at rank 3', () => {
+    it('offers an evolution only with its blueprint and both ingredients at the evolution rank (3, and 2 from rules 111)', () => {
         expect(availableEvolutions(maxedRun()).map((recipe) => recipe.id)).toEqual(['lantern_of_recall']);
         expect(availableEvolutions(maxedRun({ blueprints: [] }))).toEqual([]);
-        expect(availableEvolutions(maxedRun({ storePurchases: { long_look: 2, deep_pockets: 3, gilded_chain: 3, tallow_candle: 3 } }))).toEqual([]);
+        const rankTwo = { long_look: 2, deep_pockets: 3, gilded_chain: 3, tallow_candle: 3 };
+        expect(availableEvolutions(maxedRun({ storePurchases: rankTwo, runRulesVersion: 110 }))).toEqual([]);
+        expect(availableEvolutions(maxedRun({ storePurchases: rankTwo })).map((recipe) => recipe.id)).toEqual(['lantern_of_recall']);
+        expect(availableEvolutions(maxedRun({ storePurchases: { ...rankTwo, long_look: 1 } }))).toEqual([]);
         expect(availableEvolutions(maxedRun({ runRulesVersion: 76 }))).toEqual([]);
         expect(EVOLUTIONS).toHaveLength(6);
     });

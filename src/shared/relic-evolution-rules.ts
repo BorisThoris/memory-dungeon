@@ -52,10 +52,20 @@ export const evolutionRecipe = (id: BlueprintId): EvolutionRecipe => EVOLUTIONS.
 
 export const hasEvolution = (run: Pick<RunState, 'evolutions'>, id: BlueprintId): boolean => (run.evolutions ?? []).includes(id);
 
-const maxed = (run: Pick<RunState, 'relics' | 'storePurchases' | 'runRulesVersion'>, id: CampUpgradeId): boolean =>
-    hasRelic(run, id) && relicRank(run, id) >= CAMP_UPGRADE_MAX_RANK;
+/**
+ * The rank both relics must reach. From rules 111 (`scarce-gold-rules.ts`, `SCARCE_GOLD_FROM`) a rank costs nine times
+ * what it did, and at rules 111 no soak player reached two relics at rank 3 in 320 runs (4 had at rules 110), while
+ * the deep census saw no evolution to floor 46; so the evolution asks for rank 2 (R8: rework, not cut). The version is
+ * read straight off the run, since this module keeps its imports light.
+ */
+const EVOLUTION_RANK_FROM_111 = 2;
+export const evolutionRank = (run: Pick<RunState, 'runRulesVersion'>): number =>
+    runNonNegativeInteger(run.runRulesVersion) >= 111 ? EVOLUTION_RANK_FROM_111 : CAMP_UPGRADE_MAX_RANK;
 
-/** The evolutions this camp offers: blueprint held, both ingredients at rank 3, the first not spent on another. */
+const maxed = (run: Pick<RunState, 'relics' | 'storePurchases' | 'runRulesVersion'>, id: CampUpgradeId): boolean =>
+    hasRelic(run, id) && relicRank(run, id) >= evolutionRank(run);
+
+/** The evolutions this camp offers: blueprint held, both ingredients at the evolution rank, the first not spent on another. */
 export const availableEvolutions = (run: RunState): EvolutionRecipe[] => {
     if ((run.runRulesVersion ?? 0) < EVOLUTION_RULES_FROM) return [];
     // Read straight off the run: the miss bank and the Wanderers import this module, so it keeps its imports light.
