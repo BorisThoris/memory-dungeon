@@ -248,8 +248,8 @@ export const storeRelicPool = (rulesVersion: number = GAME_RULES_VERSION): Relic
  * are counted from the floor it was bought after (the stop's floor) to the floor this first happens on.
  * - `trigger`: its first entry in the trigger log (`relic-trigger-log.ts`): a light, a reveal, a life, a free miss.
  * - `slot` (Deep Pockets, a passive with no trigger): the first miss that leaves the bank below the slots it adds,
- *   after the bank has once stood above the cap the run would have had without it - the miss a run without the
- *   relic could not have paid (an upper bound: it does not replay the bank without the slot).
+ *   on a floor where the bank has stood above the cap the run would have had without it - the miss a run without
+ *   the relic could not have paid (an estimate: it does not replay the bank without the slot).
  * - `study` (Long Look): the first study that ran longer than it would have without it.
  * - `gold` (Gilded Chain, Interest Coin): the first gold it pays (a rung of the chain, a stop's interest). Gold
  *   only buys depth at a later stop, so this is when it starts paying, not when it pays back its price.
@@ -1390,6 +1390,8 @@ export const soakRun = ({
                 const rank = relicRank(next, id);
                 const left = missesLeft(next);
                 if (rank <= 0 || left == null) return false;
+                // Filled on this floor: a bank carried in full refills it on the floor's first action.
+                if (before.board?.level !== next.board?.level) pocketSlotFilled = false;
                 if (left > missBankCap(next) - rank) pocketSlotFilled = true;
                 const paid = before.board?.level === next.board?.level && left < (missesLeft(before) ?? 0);
                 return pocketSlotFilled && paid && left < rank;
