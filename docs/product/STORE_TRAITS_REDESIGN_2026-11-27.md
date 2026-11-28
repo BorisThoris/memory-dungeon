@@ -308,10 +308,12 @@ base (`--seed-base=777001`), both players pooled: no relic flagged, the depth re
   it. Average player +1.35 / +1.25 floors (was +0.23 / +0.16).
 - **Tallow Candle.** A floor's first three matches, not four: average player +1.47 / +1.41 (was +1.67 / +2.81, dominant
   on the second base).
-- **Gambler's Purse (R10).** A floor cleared at Sharp or better holds two more lives above the cap on the next floor; a
-  miss at Sharp or better costs a life more; shelved only after a floor cleared without a miss. Lives won per life lost:
-  5.2-19.8 to 1 across players, buyers and seed bases. Taken when offered: planned buyer 26-44%, random 14-26%, value
-  6-15%. Average player +0.77 / +0.79 floors.
+- **Gambler's Purse (R10).** A floor cleared at Sharp or better holds three more lives above the cap on the next floor;
+  a miss at Sharp or better costs a life more (waived, like a Heavy card's second try, when the bank cannot cover it, and
+  not charged when another relic forgives the miss); shelved only after a floor cleared without a miss. Counted strictly
+  (lives won that a miss then spent, against lives lost) 3.65 to 13 to 1 across players, buyers and seed bases; 7.9 to 40
+  to 1 counting every life won. With two lives the strict count was 2.3-2.9 for the average player, so it wins three.
+  Taken when offered: planned buyer 26-44%, random 14-26%, value 12-39%. Average player +1.36 / +1.30 floors.
 - Per player on both bases no relic is flagged but the Bone Heart for the average player on the default base (+0.55,
   interval touching zero; it was -0.05 at rules 111).
 
