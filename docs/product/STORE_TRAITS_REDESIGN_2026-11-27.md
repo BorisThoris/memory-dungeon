@@ -267,6 +267,19 @@ worth remembering, because the player's build pays for it.
 
 ST-8's headline number is read from each tester's own save, not from memory: the replay record (`src/shared/replay-record.ts`, `playerStats.replayRecord`) counts every finished run the profile records (a test-pace run or a pass-and-play table records none), the ones followed by another run (in the same session, within ten minutes, straight from the results screen) and the median seconds to the next run, and shows "Runs started again" on the Profile's Recent runs tab and on the e2e seam (`window.__memoryDungeonE2e.replayRecord()`).
 
+**ST-1 and ST-2 result (rules 111, 2026-11-28, `scarce-gold-rules.ts`).** ST-1's report (`scripts/soak-economy-report.ts`,
+printed by `yarn soak` and `--ablate-store`) split the rules-110 gold by source: about 54% came from the board (the
+realm's harvests, vine cuts, douses and reactions, about 30 gold a floor), 37-40% from the floor clear, 5% from the
+combo; stops opened holding 8-315x the median relic price by act, and the fourth relic was held from the second stop.
+The realm's payouts are written into its rules and words ("+2 gold", "2-gold blooms"), so rules 111 leaves them and moves
+the rest: the build multiplies score only; each combo rung pays 2 gold and the clear 3 per step of the floor's best rung
+(no flat base); every stop pays interest (1 per 5 held, up to 10) and the reworked Interest Coin pays it on every
+floor; prices are set against that purse (relics x9, supplies x5 the rules-110 figures) and climb by act (x1, x2, x3.5,
+x4, Endless x5). On 200 paired seeds: gold held over the median relic price, by act, 1.04-1.81 for both informed players;
+the combo 43-45% of the gold; the fourth relic held from the third stop; store-on minus store-off +4.58 floors
+[3.57, 5.62] (average) and +8.91 (careful); stranded runs 0% and 0.5%. Unspent gold at a run's end: median 0.8 and 1.3
+stops' worth, p90 2.1 and 2.9 (the careful player, its slots and ranks full, has little left to buy late).
+
 ST-0 is first because nothing else matters until the store changes the run. ST-2 and ST-3 together are the minimum
 that makes the store a decision. ST-4 is the content that makes it worth
 coming back to. Everything ships behind a rules version, so the old shelves stay replayable.
