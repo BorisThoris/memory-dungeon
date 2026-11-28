@@ -15,7 +15,22 @@ import type { ChainTier } from './chain-tier-rules';
  * than doubles the payoff. The ladder was never thin; the measurement was, and the interface
  * inherited it. What the meter shows is the multiplier, because that is what the player is paid.
  */
-export const CHAIN_RUNG_SCORE_MULTIPLIER: Readonly<Record<ChainTier, number>> = CHAIN_MULT;
+// Getters, not a copy: this module is reached inside an import cycle of chunk-break-rules (rules 111's floor clear
+// imports combo-pay-rules), where `CHAIN_MULT` is not yet initialised when this file loads.
+export const CHAIN_RUNG_SCORE_MULTIPLIER: Readonly<Record<ChainTier, number>> = {
+    get none() {
+        return CHAIN_MULT.none;
+    },
+    get clean() {
+        return CHAIN_MULT.clean;
+    },
+    get sharp() {
+        return CHAIN_MULT.sharp;
+    },
+    get fever() {
+        return CHAIN_MULT.fever;
+    }
+};
 
 /**
  * The pairs a break takes at each rung, measured by `simulatePopReach` over eight seeds and twelve
