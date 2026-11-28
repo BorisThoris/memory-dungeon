@@ -43,6 +43,16 @@ describe('the Warden (DGE-005)', () => {
         expect(after.wardenOutcome).toBe('fell');
     });
 
+    it('leaves no Wanderer footprint on the floor its charge ends (2026-11-28 soak)', () => {
+        const run = wardenRun();
+        const empty = { ...run, missBank: [], turnsThisFloor: parTurnsForRun(run) + 3 };
+        const tiles = empty.board!.tiles.map((tile, index) => (index === 0 ? { ...tile, footprint: 1 } : tile));
+        const stepped = turned(empty, { board: { ...empty.board!, tiles } });
+        const after = applyWardenTurn(empty, stepped);
+        expect(after.status).toBe('gameOver');
+        expect(after.board!.tiles.some((tile) => tile.footprint)).toBe(false);
+    });
+
     it('does not charge the turn that clears the floor: that turn is the win', () => {
         const run = wardenRun();
         const last = { ...run, turnsThisFloor: parTurnsForRun(run) + 2 };

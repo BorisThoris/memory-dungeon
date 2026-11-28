@@ -11,6 +11,7 @@ import { TILE_SUITS } from './tile-suit-rules';
 import { freshBoardFaces } from './void-spew-rules';
 import { runNonNegativeInteger } from './run-number-guards';
 import { clearResolveState } from './run-timer-rules';
+import { wipeFootprints } from './wanderer-rules';
 
 /**
  * The Warden (DGE-005, 2026-10-20): the Descent's designed end, on floor 60.
@@ -120,7 +121,8 @@ export const applyWardenTurn = (before: RunState, after: RunState): RunState => 
                       ...run,
                       status: 'gameOver',
                       runEndReason: 'miss_budget',
-                      board: { ...run.board!, flippedTileIds: [] },
+                      // The Wanderer stepped before the charge ended the run; a floor that ended keeps no footprint (2026-11-28 soak).
+                      board: { ...wipeFootprints(run.board!), flippedTileIds: [] },
                       timerState: clearResolveState(run)
                   };
     }
