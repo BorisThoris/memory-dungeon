@@ -15,6 +15,11 @@ import type { RelicId, RunState } from './contracts';
  * - R2: pure score relics are under a fifth of the pool, kept as rare greed pieces.
  * - R3: under a fifth of the pool has a chance-based trigger; effects are fixed, the shelf is random.
  * - R4: the body is one clause (no more than one full stop) for every relic that is not marked `buildAround`.
+ * - R10: a relic that can cost the player is a `trade` (a fixed price, paid whatever happens) or a `gamble`
+ *   (a cost that depends on how the floor goes). A gamble pays at least 3 for every 1 it can take, and the shelf
+ *   offers it only on a streak, when players take more risk (Tomé et al. 2020). The rules-109 pool has no gamble;
+ *   the first one must carry its numbers here, and the test holds them.
+ * - R15: the text is honest: it never names a fixed number of lives, since the cap grows with the floor.
  */
 export const RELICS_DECIDE_FROM = 109;
 
@@ -29,7 +34,14 @@ export interface RelicDesign {
     chance: boolean;
     /** A build-around piece, allowed a longer body (R4). */
     buildAround?: true;
+    /** What the relic can cost the player (R10): a fixed `trade`, or a `gamble` that depends on play. */
+    downside?: 'trade' | 'gamble';
+    /** A gamble's terms (R10): what it pays per unit it can take, and whether the shelf waits for a streak. */
+    gamble?: { winPerLoss: number; offeredOnStreak: boolean };
 }
+
+/** The least a gamble may pay for each unit it can take (R10: most players refuse below 3:1 to 4:1). */
+export const RELIC_GAMBLE_MIN_WIN_PER_LOSS = 3;
 
 /**
  * The rules-109 shelf's relics and what each acts on. A relic sold from rules 109 must have an entry; the
@@ -40,14 +52,14 @@ export const RELIC_DESIGN: Readonly<Partial<Record<RelicId, RelicDesign>>> = {
     long_look: { actsOn: 'knowledge', chance: false },
     tallow_candle: { actsOn: 'knowledge', chance: false },
     gilded_chain: { actsOn: 'gold', chance: false },
-    misers_purse: { actsOn: 'gold', chance: false, buildAround: true },
+    misers_purse: { actsOn: 'gold', chance: false, buildAround: true, downside: 'trade' },
     cinder_heart: { actsOn: 'knowledge', chance: false },
     tide_heart: { actsOn: 'mistakes', chance: false },
     moss_heart: { actsOn: 'lives', chance: false },
     bone_heart: { actsOn: 'knowledge', chance: false },
     frenzy_dial: { actsOn: 'lives', chance: false },
     minted_halo: { actsOn: 'score', chance: false, buildAround: true },
-    glass_crown: { actsOn: 'score', chance: false, buildAround: true },
+    glass_crown: { actsOn: 'score', chance: false, buildAround: true, downside: 'trade' },
     interest_coin: { actsOn: 'gold', chance: false },
     second_wind: { actsOn: 'mistakes', chance: false }
 };

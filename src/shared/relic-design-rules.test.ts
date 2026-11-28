@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { CURIO_RELIC_IDS, RELIC_IDS, relicText } from './run-relic-rules';
-import { RELIC_DESIGN, relicsDecide, RELICS_DECIDE_FROM } from './relic-design-rules';
+import { RELIC_DESIGN, RELIC_GAMBLE_MIN_WIN_PER_LOSS, relicsDecide, RELICS_DECIDE_FROM } from './relic-design-rules';
 import type { RelicId } from './contracts';
 
 const sold: RelicId[] = RELIC_IDS.filter((id) => !CURIO_RELIC_IDS.includes(id));
@@ -30,6 +30,21 @@ describe('relics that decide the run (rules 109)', () => {
             .filter((id) => !RELIC_DESIGN[id]?.buildAround)
             .filter((id) => (relicText(id, { runRulesVersion: RELICS_DECIDE_FROM }).body.match(/\./g) ?? []).length > 1);
         expect(long).toEqual([]);
+    });
+
+    it('names what every relic that can cost the player takes, and prices any gamble at 3:1 on a streak (R10)', () => {
+        const all = RELIC_IDS.filter((id) => RELIC_DESIGN[id] != null);
+        const costs = all.filter((id) => /fewer|costs? (a|one) life|lose/i.test(relicText(id, { runRulesVersion: RELICS_DECIDE_FROM }).body));
+        expect(costs.filter((id) => RELIC_DESIGN[id]?.downside == null)).toEqual([]);
+        for (const id of all.filter((id) => RELIC_DESIGN[id]?.downside === 'gamble')) {
+            expect(RELIC_DESIGN[id]?.gamble?.winPerLoss ?? 0, id).toBeGreaterThanOrEqual(RELIC_GAMBLE_MIN_WIN_PER_LOSS);
+            expect(RELIC_DESIGN[id]?.gamble?.offeredOnStreak, id).toBe(true);
+        }
+    });
+
+    it('never names a fixed number of lives, since the cap grows with the floor (R15)', () => {
+        const fixed = RELIC_IDS.filter((id) => /(two|three|four|five|six|seven|d+) lives/i.test(relicText(id, { runRulesVersion: RELICS_DECIDE_FROM }).body));
+        expect(fixed).toEqual([]);
     });
 
     it('starts at rules 109', () => {

@@ -37,7 +37,7 @@ export const RELICS: readonly RelicDefinition[] = [
     {
         id: 'deep_pockets',
         title: tr.s('Deep Pockets'),
-        body: tr.s('You can hold five lives instead of four.'),
+        body: tr.s('You can hold one more life on every floor.'),
         price: 9
     },
     {
