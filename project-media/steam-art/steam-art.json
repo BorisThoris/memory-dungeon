@@ -54,19 +54,19 @@
       242
     ]
   ],
-  "key": "D:/agent-work/memory-dungeon/2026-11-28-steam/shots/forest-chain.png",
-  "second": "D:/agent-work/memory-dungeon/2026-11-28-steam/shots/water-realm-board.png",
+  "key": "shots/forest-chain.jpg",
+  "second": "shots/water-realm-board.jpg",
   "screenshots": [
-    "D:/agent-work/memory-dungeon/2026-11-28-steam/shots/forest-match.png",
-    "D:/agent-work/memory-dungeon/2026-11-28-steam/shots/storm-inferno-combo.png",
-    "D:/agent-work/memory-dungeon/2026-11-28-steam/shots/water-realm-board.png",
-    "D:/agent-work/memory-dungeon/2026-11-28-steam/shots/frozen-cards.png",
-    "D:/agent-work/memory-dungeon/2026-11-28-steam/shots/triples-floor.png",
-    "D:/agent-work/memory-dungeon/2026-11-28-steam/shots/camp-store.png",
-    "D:/agent-work/memory-dungeon/2026-11-28-steam/shots/forest-chain.png",
-    "D:/agent-work/memory-dungeon/2026-11-28-steam/shots/storm-colossus.png",
-    "D:/agent-work/memory-dungeon/2026-11-28-steam/shots/floor-intro.png",
-    "D:/agent-work/memory-dungeon/2026-11-28-steam/shots/main-menu.png"
+    "shots/forest-match.jpg",
+    "shots/storm-inferno-combo.jpg",
+    "shots/water-realm-board.jpg",
+    "shots/frozen-cards.jpg",
+    "shots/triples-floor.jpg",
+    "shots/camp-store.jpg",
+    "shots/forest-chain.jpg",
+    "shots/storm-colossus.jpg",
+    "shots/floor-intro.jpg",
+    "shots/main-menu.jpg"
   ],
   "wordmark_text": "MEMORY\nDUNGEON"
 }

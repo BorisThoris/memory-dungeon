@@ -1,44 +1,44 @@
 SHORT DESCRIPTION:
-El roguelite de memoria donde las combinaciones desencadenan reacciones en cadena. Combina un elemento dos veces, luego otro, y la reacción estallará las parejas más cercanas de ambos. Compra reliquias en el campamento y desciende cuarenta pisos hasta el Guardián, para luego continuar en el modo Endless. Funciona sin conexión, con ratón, teclado o mando.
+El roguelite de memoria donde las parejas desatan reacciones en cadena. Dos parejas de un elemento y una de otro: la reacción revienta las parejas cercanas de ambos. Compra reliquias en el campamento, baja 40 pisos hasta el Warden y sigue en Endless. Sin conexión; ratón, teclado o mando.
 
 ABOUT THIS GAME:
-[h2]Recuérdalo. Combínalo. Desencadena el tablero.[/h2]
-Memory Dungeon es un juego de memoria que se convierte en un roguelite. Estudia las cartas, observa cómo se giran boca abajo, encuentra las parejas. Luego, encuéntralos en el orden correcto: cada carta es un elemento, y dos elementos combinados uno tras otro reaccionan y estallan parejas del tablero por ti. Mantén la cadena y cada pareja pagará más.
+[h2]Recuerda. Empareja. Haz estallar el tablero.[/h2]
+Memory Dungeon es un juego de memoria que se convierte en un roguelite. Estudia las cartas, mira cómo se dan la vuelta y encuentra las parejas. Después, encuéntralas en el orden correcto: cada carta es un elemento, y dos elementos emparejados uno tras otro reaccionan y te revientan parejas del tablero. Mantén la cadena y cada pareja valdrá más.
 
-[h2]Una cadena que vale la pena proteger[/h2]
+[h2]Una cadena que merece la pena proteger[/h2]
 [list]
-[*]Cada carta es Fire, Water, Frost o Grove. Combina el mismo elemento dos veces y la siguiente combinación de uno diferente hará que reaccionen.
-[*]Una reacción estalla las parejas más cercanas de ambos elementos, más cuanto más larga sea tu racha. Steam muestra caras ocultas, Blaze quema las enredaderas, Thaw libera las cartas congeladas y Freeze-over mantiene el suelo quieto.
-[*]Las combinaciones consecutivas suben en la cadena: Clean, Sharp, luego Fever. Cada paso duplica el valor de cada pareja.
-[*]Tu combo se mantiene de un piso a otro. Solo un fallo lo apaga, y los fallos provienen de un banco pequeño.
+[*]Cada carta es Fire, Water, Frost o Grove. Empareja el mismo elemento dos veces y la siguiente pareja de un elemento distinto los hará reaccionar.
+[*]Una reacción revienta las parejas más cercanas de ambos elementos, más cuanto más larga sea tu racha. Steam revela caras ocultas, Blaze quema las enredaderas, Thaw libera las cartas congeladas y Freeze-over detiene el piso.
+[*]Los aciertos seguidos hacen subir la cadena: Clean, Sharp y luego Fever. Cada nivel duplica lo que vale cada pareja.
+[*]Tu combo se mantiene de un piso a otro. Solo un fallo lo corta, y los fallos salen de una pequeña reserva.
 [/list]
 
-[h2]Construye una partida diferente cada vez[/h2]
+[h2]Una partida distinta cada vez[/h2]
 [list]
-[*]Cada tercer piso se abre el campamento: tres reliquias extraídas para esta partida, más fallos, una mirada y una bomba por tu oro.
-[*]Las reliquias cambian lo que el tablero te muestra: las cartas junto a una combinación se iluminan, un fallo no cuesta nada, un fallo gastado vuelve. Lleva como máximo cuatro.
-[*]Herramientas en el dock: shuffle, peek, pin, bomb y más, cada una con sus propias cargas.
+[*]Cada tres pisos se abre el campamento: tres reliquias sacadas para esta partida, además de fallos, un vistazo y una bomba a cambio de oro.
+[*]Las reliquias cambian lo que te muestra el tablero: las cartas junto a un acierto se iluminan, un fallo no cuesta nada, un fallo gastado vuelve. Puedes llevar cuatro como máximo.
+[*]Herramientas en el dock: barajar, vistazo, fijar, bomba y más, cada una con sus propias cargas.
 [/list]
 
-[h2]Cuatro actos, un solo Warden[/h2]
+[h2]Cuatro actos, un Warden[/h2]
 [list]
-[*]Desciende a través de la Gate, la Living Dungeon, la Deep y la Abyss, cuarenta pisos en total.
-[*]Los pisos de jefe levantan al Colossus, una carta de dos de ancho y dos de alto que rompes con combinaciones de su elemento.
-[*]Enfrenta al Keeper of Halls y al Cartographer, luego al Warden, donde cada turno pasado el par cuesta un fallo.
-[*]Derrota al Warden y consigue la victoria, o continúa en Endless. Cada caída abre la siguiente de veinte Depths, cada una añadiendo una regla nombrada a la partida.
+[*]Desciende por el Gate, el Living Dungeon, el Deep y el Abyss: cuarenta pisos en total.
+[*]En los pisos de jefe se alza el Colossus, una carta de dos de ancho por dos de alto que rompes con parejas de su elemento.
+[*]Enfréntate al Keeper of Halls y al Cartographer, y después al Warden, donde cada turno por encima del par cuesta un fallo.
+[*]Derrota al Warden y llévate la victoria, o sigue en Endless. Cada vez que cae se abre la siguiente de veinte Depths, y cada una añade una regla con nombre a la partida.
 [/list]
 
 [h2]Reinos y su clima[/h2]
 [list]
-[*]Cinco reinos, Frost, Ember, Tide, Storm y Grove, cada uno con un clima que actúa sobre las cartas mientras juegas.
-[*]Los Wanderers que caminan, los Sleepers, las máscaras, los pisos superpuestos y los espirales llegan a medida que desciendes.
-[*]Profundo en el Descent, la mazmorra te dice lo que ha aprendido sobre cómo juegas, y lo usa.
+[*]Cinco reinos, Frost, Ember, Tide, Storm y Grove, cada uno con un clima que afecta a las cartas mientras juegas.
+[*]Wanderers que se desplazan, Sleepers, máscaras, pisos por capas y espirales aparecen a medida que bajas.
+[*]En lo más hondo del Descent, la mazmorra te dice lo que ha aprendido de tu forma de jugar, y lo usa.
 [/list]
 
-[h2]Hecho para un escritorio, un sofá o una mesa[/h2]
+[h2]Para el escritorio, el sofá o la mesa[/h2]
 [list]
-[*]Ratón, teclado o mando en cada pantalla, con teclas reasignables.
-[*]Pass and Play: de dos a cuatro personas toman turnos en un solo dispositivo.
-[*]Reduce Motion, y marcas seguras para daltónicos en los rasgos de las cartas.
-[*]31 logros. No se necesita cuenta; funciona sin conexión.
+[*]Ratón, teclado o mando en todas las pantallas, con teclas reasignables.
+[*]Pass and Play: de dos a cuatro personas se turnan en un mismo dispositivo.
+[*]Reduce Motion y marcas aptas para daltónicos en los rasgos de las cartas.
+[*]31 logros. No hace falta cuenta; funciona sin conexión.
 [/list]
