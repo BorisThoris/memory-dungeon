@@ -29,6 +29,8 @@ import { realmAttunementLevel, realmCarryoverAtClear } from './realm-carryover-r
 import { usesCampUpgrades } from './run-relic-rules';
 import { addEssence, floorElementalDrops, usesElementalLoot } from './elemental-loot-rules';
 import { wipeFootprints } from './wanderer-rules';
+import { gamblersPurseWin } from './relic-streak-rules';
+import { recordRelicTrigger } from './relic-trigger-log';
 
 export const finalizeLevel = (run: RunState, clearedBoard: BoardState): RunState => {
     if (run.status === 'levelComplete' && run.lastLevelResult?.level === clearedBoard.level) return run;
@@ -148,6 +150,9 @@ export const finalizeLevel = (run: RunState, clearedBoard: BoardState): RunState
     const interest = clearInterestFor(run, runGold(run) + goldEarned, isStoreStopFloor(board.level));
     // What the floor sends on: smoke, chill, and the attunement a clean clear earned.
     const carryover = realmCarryoverAtClear(run, realmId, turnsTaken, parTurns);
+    // Rules 112 (`relic-streak-rules.ts`): the Gambler's Purse wins lives for the next floor on a clear at Sharp or better.
+    const purseLives = gamblersPurseWin(run, momentumBonus.tier);
+    const toldPurse = <R extends RunState>(next: R): R => (purseLives > 0 ? recordRelicTrigger(next, { id: 'gamblers_purse', effect: 'life', amount: purseLives, floor: board.level }) : next);
     const lastLevelResult = createFloorClearLevelResult({
         bonusTags,
         featuredObjectiveCompleted,
@@ -171,7 +176,7 @@ export const finalizeLevel = (run: RunState, clearedBoard: BoardState): RunState
     const bossDoors = offersBossDoors(run);
     // Endless's rent (`endless-rent-rules.ts`): a clear that paid less than it owed ends the run here.
     // An act boss's reward first, for the severity it was met at (`boss-reward-rules.ts`).
-    return settleEndlessRent(applyBossReward(awakenGrownRelics({
+    return settleEndlessRent(applyBossReward(awakenGrownRelics(toldPurse({
         ...run,
         clearedTurnsRelativeToPar: (run.clearedTurnsRelativeToPar ?? 0) + turnsTaken - parTurns,
         status: 'levelComplete',
@@ -220,13 +225,14 @@ export const finalizeLevel = (run: RunState, clearedBoard: BoardState): RunState
               }
             : {}),
         // The stop's shelves are stocked as it opens, from the seed and the floor.
-        ...(isStoreStopFloor(board.level) ? { storeStock: rollStoreStock(run.runSeed, board.level, run.relics ?? [], run.runRulesVersion) } : {}),
+        ...(isStoreStopFloor(board.level) ? { storeStock: rollStoreStock(run.runSeed, board.level, run.relics ?? [], run.runRulesVersion, perfect) } : {}),
         timerState: clearResolveState(run),
         lastLevelResult: {
             ...lastLevelResult,
             goldEarned,
             ...(goldDoubled && goldEarned > 0 ? { goldDoubled: true } : {}),
             ...(scarce ? { comboClearGold: comboClear, stopInterest: interest } : {}),
+            ...(purseLives > 0 ? { gamblersPurseLives: purseLives } : {}),
             ...(usesElementalLoot(run) ? { elementalDrops } : {}),
             ...(floorChainTier === 'none' ? {} : { chainTier: floorChainTier }),
             ...(realmId
@@ -238,5 +244,5 @@ export const finalizeLevel = (run: RunState, clearedBoard: BoardState): RunState
                   }
                 : {})
         }
-    }), board.level, realmId ? runRealmSeverity(run) : null), scoreGained);
+    })), board.level, realmId ? runRealmSeverity(run) : null), scoreGained);
 };

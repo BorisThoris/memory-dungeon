@@ -61,6 +61,8 @@ const effectLabel = (effect: RelicTrigger['effect']): string => {
             return tr.s('Gold');
         case 'score':
             return tr.s('Score');
+        case 'loss':
+            return tr.s('Life lost');
     }
 };
 
@@ -76,6 +78,7 @@ export const relicTriggerBeat = (effect: RelicTrigger['effect'], amount: number)
     switch (effect) {
         case 'life':
         case 'free_miss':
+        case 'loss':
             return 'big';
         case 'cap':
             return n >= 2 ? 'big' : 'medium';
@@ -100,6 +103,9 @@ const effectBadge = (effect: RelicTrigger['effect'], amount: number): string | n
             return String(n);
         case 'free_miss':
             return n > 1 ? `×${n}` : null;
+        // A gamble's loss (rules 112): what it cost, as a minus.
+        case 'loss':
+            return `−${n}`;
         default:
             return `+${n.toLocaleString()}`;
     }
@@ -123,7 +129,8 @@ export const relicTriggerFeedbackItem = (trigger: RelicTrigger, board: RunState[
         relicId: trigger.id,
         relicTitle: relicTriggerTitle(trigger.id),
         effect: trigger.effect,
-        label: effectLabel(trigger.effect) ?? tr.s('Relic'),
+        // The Gambler's Purse (rules 112) wins lives for the next floor rather than giving one back.
+        label: trigger.id === 'gamblers_purse' && trigger.effect === 'life' ? tr.s('Lives won') : (effectLabel(trigger.effect) ?? tr.s('Relic')),
         badge: effectBadge(trigger.effect, trigger.amount),
         beat,
         tileIds,

@@ -5,6 +5,7 @@ import { grantMisses, missBankCap, missesLeft } from './miss-bank';
 import { BONE_HEART_SHOWN, CINDER_HEART_MAX_LIT, MOSS_HEART_LIVES, relicLivesHeld } from './relic-decide-rules';
 import { relicRework } from './relic-rework-rules';
 import { relicsDecide } from './relic-design-rules';
+import { applyTideHeartMatch } from './relic-streak-rules';
 import { countRelicUse, recordRelicTrigger, relicUsesThisFloor } from './relic-trigger-log';
 import { createMulberry32, hashStringToSeed, pickRngIndex } from './rng';
 import { runNonNegativeInteger } from './run-number-guards';
@@ -21,6 +22,7 @@ import { runNonNegativeInteger } from './run-number-guards';
  *   bank holds it above the cap for the floor (`relic-rework-rules.ts`); through rules 109 at the cap it does
  *   nothing and spends nothing.
  * - **Tallow Candle**: records the light it already gives, so the board can show it firing.
+ * - **Tide Heart** (rules 112, `relic-streak-rules.ts`): a floor's first Tide matches each show a face-down Tide pair.
  *
  * A match that clears the floor fires none of them: the clear opens a fresh bank and darkens every light.
  */
@@ -65,6 +67,7 @@ export const applyRelicMatch = (before: RunState, next: RunState, { suit, matche
             run = recordRelicTrigger({ ...run, lanternLitTileIds: [...lit, ...shown] }, { id: 'bone_heart', effect: 'reveal', amount: shown.length, tileIds: shown });
         }
     }
+    run = applyTideHeartMatch(run, suit);
     if (suit === 'moss' && holds(run, 'moss_heart') && run.missBank != null && relicUsesThisFloor(run, 'moss_heart') < MOSS_HEART_LIVES) {
         const cap = missBankCap(run);
         if ((missesLeft(run) ?? 0) < cap) {

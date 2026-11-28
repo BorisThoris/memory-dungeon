@@ -3,6 +3,7 @@ import type { BoardState, RelicId, RunState } from './contracts';
 import { descentActForLevel } from './floor-mutator-schedule';
 import { countRelicUse, recordRelicTrigger, relicUsesThisFloor } from './relic-trigger-log';
 import { runNonNegativeInteger } from './run-number-guards';
+import { RELIC_STREAK_FROM } from './relic-streak-rules';
 
 /**
  * **The relic rework** (rules 110, 2026-11-28): every relic a trade-off that pays within a floor or two.
@@ -86,10 +87,11 @@ export const recordDeepPocketsPaid = <R extends ReworkRun>(run: R, left: number,
 
 /**
  * Whether a stop on `floor` may put the relic on its shelf. From rules 110 the Frenzy Dial waits for the stop
- * whose next floor has a Flurry (past the Gate, `flurry-rules.ts`): bought before, it could not pay for floors.
+ * whose next floor has a Flurry (past the Gate, `flurry-rules.ts`): bought before, it could not pay for floors. From rules
+ * 112 (`relic-streak-rules.ts`) the Dial answers the combo, which every floor has, and every stop may shelve it again.
  */
 export const relicShelvedAt = (id: RelicId, floor: number, rulesVersion: number | undefined): boolean =>
-    id !== 'frenzy_dial' || (rulesVersion ?? 0) < RELIC_REWORK_FROM || descentActForLevel(runNonNegativeInteger(floor) + 1, rulesVersion).id !== 'gate';
+    id !== 'frenzy_dial' || (rulesVersion ?? 0) < RELIC_REWORK_FROM || (rulesVersion ?? 0) >= RELIC_STREAK_FROM || descentActForLevel(runNonNegativeInteger(floor) + 1, rulesVersion).id !== 'gate';
 
 /** What the relics reworked at rules 110 say, one clause each (R4). */
 export const RELIC_BODIES_FROM_110: Readonly<Partial<Record<RelicId, string>>> = {

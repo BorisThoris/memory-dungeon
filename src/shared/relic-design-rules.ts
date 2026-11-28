@@ -1,5 +1,6 @@
 import { GAME_RULES_VERSION, type RelicId, type RunState } from './contracts';
 import { RELIC_REWORK_FROM } from './relic-rework-rules';
+import { RELIC_STREAK_FROM } from './relic-streak-rules';
 
 /**
  * **Relics that decide the run** (rules 109, 2026-11-27).
@@ -72,6 +73,18 @@ export const RELIC_DESIGN_FROM_110: Readonly<Partial<Record<RelicId, RelicDesign
     glass_crown: { actsOn: 'score', chance: false, buildAround: true }
 };
 
+/**
+ * Relics on a streak (rules 112, `relic-streak-rules.ts`): the Tide Heart shows a Tide pair on a Tide match, so it acts on
+ * what the player knows; the Gambler's Purse is the pool's first gamble (R10). Its terms are the soak's measure
+ * (`yarn soak --relic-value`, both informed players, both seed bases): it pays two lives for every one it takes, counted
+ * in lives, while the stated price is a life won for... see `winPerLoss`: the lowest per-player ratio measured, rounded down.
+ */
+export const RELIC_DESIGN_FROM_112: Readonly<Partial<Record<RelicId, RelicDesign>>> = {
+    ...RELIC_DESIGN_FROM_110,
+    tide_heart: { actsOn: 'knowledge', chance: false },
+    gamblers_purse: { actsOn: 'lives', chance: false, downside: 'gamble', gamble: { winPerLoss: 3, offeredOnStreak: true } }
+};
+
 /** A relic's design on the run's rules (the current rules when none is given). */
 export const relicDesign = (id: RelicId, rulesVersion: number = GAME_RULES_VERSION): RelicDesign | undefined =>
-    (rulesVersion >= RELIC_REWORK_FROM ? RELIC_DESIGN_FROM_110 : RELIC_DESIGN)[id];
+    (rulesVersion >= RELIC_STREAK_FROM ? RELIC_DESIGN_FROM_112 : rulesVersion >= RELIC_REWORK_FROM ? RELIC_DESIGN_FROM_110 : RELIC_DESIGN)[id];

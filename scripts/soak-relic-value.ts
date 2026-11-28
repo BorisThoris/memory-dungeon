@@ -52,8 +52,11 @@ import {
     type SoakStoreArm
 } from '../src/shared/run-soak';
 import { bootstrapMean, fixed, mean, median, pct, table } from './soak-store-ablation';
+import { relicDesign } from '../src/shared/relic-design-rules';
 
 const DEFAULT_SEED_BASE = 31_337;
+/** The gambles in the pool (R10): relics whose cost depends on how the run is played (`RELIC_DESIGN.downside`). */
+const GAMBLES: readonly RelicId[] = storeRelicPool().filter((id) => relicDesign(id)?.downside === 'gamble');
 const SEED_STEP = 7_919;
 const BUYERS = ['planned', 'random-relic', 'value'] as const;
 type Buyer = (typeof BUYERS)[number];
@@ -80,6 +83,8 @@ interface ValueRun extends Task {
     /** Phase A, a gifted run: the stop's floor and the floor it first paid, when it did. */
     giftFloor: number | null;
     paybackFloor: number | null;
+    /** R10: lives each gamble held this run won and cost (`SoakRelicRecord.won`, `lost`). */
+    gambles: Partial<Record<RelicId, { won: number; lost: number }>>;
     stops: Array<Pick<SoakStopRecord, 'floor' | 'act' | 'shelf' | 'bought' | 'passed'>>;
 }
 
@@ -146,6 +151,9 @@ const playTask = (options: Options, task: Task, values: Values): ValueRun => {
                       .filter(([, entry]) => entry.boughtFloor != null)
                       .map(([id, entry]) => ({ id, boughtFloor: entry.boughtFloor!, paybackFloor: entry.paybackFloor }))
                 : [],
+        gambles: Object.fromEntries(
+            GAMBLES.filter((id) => report.relicLedger[id]?.boughtFloor != null).map((id) => [id, { won: report.relicLedger[id]!.won, lost: report.relicLedger[id]!.lost }])
+        ),
         giftFloor: record?.gifted ? record.boughtFloor : null,
         paybackFloor: record?.gifted ? record.paybackFloor : null,
         stops: task.phase === 'B' ? report.stops.map(({ floor, act, shelf, bought, passed }) => ({ floor, act, shelf, bought, passed })) : []
@@ -345,6 +353,7 @@ export const runRelicValue = async (argv: readonly string[]): Promise<void> => {
             ])
         )
     );
+    lines.push(...gambleLines(options, runs, players));
     if (options.choice) lines.push(...choiceLines(options, runs, phaseA, phaseB, picks));
     process.stdout.write(`${lines.join('\n')}\n`);
 
@@ -359,6 +368,42 @@ export const runRelicValue = async (argv: readonly string[]): Promise<void> => {
         process.stderr.write(`Relic value: ${violations} invariant violations (replay with yarn soak)\n`);
         process.exitCode = 1;
     }
+};
+
+/**
+ * R10: each gamble's lives won and lost, per player in the gifted runs and per buyer with the store on, and how often
+ * a buyer took it when a stop offered it (its acceptance) and when it could also afford it.
+ */
+const gambleLines = (options: Options, runs: readonly ValueRun[], players: readonly string[]): string[] => {
+    const gambles = GAMBLES.filter((id) => options.pool.includes(id));
+    if (gambles.length === 0) return [];
+    const ratio = (won: number, lost: number): string => (lost > 0 ? `${fixed(won / lost, 2)}:1` : won > 0 ? 'no loss' : '-');
+    const lines = ['\n## R10: gambles - lives won per life lost (rule: at least 3:1), and acceptance when offered on a streak'];
+    for (const id of gambles) {
+        const rows: string[][] = [];
+        for (const player of players) {
+            const held = runs.filter((run) => run.phase === 'A' && run.arm === id && run.player === player && run.gambles[id]);
+            const won = held.reduce((sum, run) => sum + run.gambles[id]!.won, 0);
+            const lost = held.reduce((sum, run) => sum + run.gambles[id]!.lost, 0);
+            rows.push([`gift, ${player}`, String(held.length), String(won), String(lost), ratio(won, lost), '-', '-']);
+        }
+        for (const buyer of BUYERS) {
+            for (const player of players) {
+                const at = runs.filter((run) => run.phase === 'B' && run.arm === buyer && run.player === player);
+                if (at.length === 0) continue;
+                const held = at.filter((run) => run.gambles[id]);
+                const won = held.reduce((sum, run) => sum + run.gambles[id]!.won, 0);
+                const lost = held.reduce((sum, run) => sum + run.gambles[id]!.lost, 0);
+                const stops = at.flatMap((run) => run.stops);
+                const offered = stops.filter((stop) => stop.shelf.includes(id));
+                const affordable = stops.filter((stop) => stop.passed.includes(id) || stop.bought.includes(id));
+                const bought = offered.filter((stop) => stop.bought.includes(id));
+                rows.push([`${buyer}, ${player}`, String(held.length), String(won), String(lost), ratio(won, lost), `${pct(bought.length, offered.length)} (${offered.length})`, pct(bought.length, affordable.length)]);
+            }
+        }
+        lines.push(`\n${id}:`, table(['who', 'holders', 'lives won', 'lives lost', 'won:lost', 'taken when offered (n)', 'if affordable'], rows));
+    }
+    return lines;
 };
 
 /** Phase B's lines: R9 per relic bought, the R14 pick tables and the depth under each buyer. */
