@@ -5,11 +5,11 @@
     "name": "memory-dungeon",
     "trackedFileCount": 3515,
     "codeFileCount": 1391,
-    "exportedSymbolCount": 4662,
+    "exportedSymbolCount": 4663,
     "contentItemCount": 16,
     "mechanicCount": 92,
     "stateFieldCount": 169,
-    "relationshipCount": 13122
+    "relationshipCount": 13123
   },
   "inventory": [
     {
@@ -10449,14 +10449,14 @@
     {
       "path": "src/renderer/audio/gameplayMusic.test.ts",
       "category": "test",
-      "bytes": 16432,
-      "sha256": "bcaca76424851234a6473627da8c93cc2fc671b41cd51e7e459385309405c377"
+      "bytes": 16822,
+      "sha256": "44f564dd7ced2e8eff16693c741f8f158cd6545341b24c8af35998f5cc95e966"
     },
     {
       "path": "src/renderer/audio/gameplayMusic.ts",
       "category": "source",
-      "bytes": 16098,
-      "sha256": "ebab9c7d0d69f5681436340b6b4ac29d10cb534fc7a0f6470f4a546d56845ff0"
+      "bytes": 16389,
+      "sha256": "8038162816b9cd17e750935fd76c3d56a11b6066e43cc243c7b7ae97030698e5"
     },
     {
       "path": "src/renderer/audio/gameSfx.test.ts",
@@ -22549,7 +22549,7 @@
       "path": "src/renderer/audio/gameplayMusic.test.ts",
       "layer": "renderer",
       "role": "test",
-      "lineCount": 466,
+      "lineCount": 475,
       "imports": [
         "file:src/renderer/audio/gameplayMusic.ts",
         "file:src/shared/contracts.ts"
@@ -22562,12 +22562,13 @@
       "path": "src/renderer/audio/gameplayMusic.ts",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 402,
+      "lineCount": 409,
       "imports": [
         "file:src/shared/contracts.ts",
         "file:src/shared/run-lifecycle-machine.ts"
       ],
       "exports": [
+        "symbol:src/renderer/audio/gameplayMusic.ts#fadeProgress",
         "symbol:src/renderer/audio/gameplayMusic.ts#getAdaptiveMusicState",
         "symbol:src/renderer/audio/gameplayMusic.ts#MUSIC_CROSSFADE_MS",
         "symbol:src/renderer/audio/gameplayMusic.ts#musicGainFromSettings",
@@ -50549,12 +50550,20 @@
       "endLine": 42
     },
     {
+      "id": "symbol:src/renderer/audio/gameplayMusic.ts#fadeProgress",
+      "name": "fadeProgress",
+      "kind": "value",
+      "file": "src/renderer/audio/gameplayMusic.ts",
+      "line": 139,
+      "endLine": 140
+    },
+    {
       "id": "symbol:src/renderer/audio/gameplayMusic.ts#getAdaptiveMusicState",
       "name": "getAdaptiveMusicState",
       "kind": "value",
       "file": "src/renderer/audio/gameplayMusic.ts",
-      "line": 201,
-      "endLine": 220
+      "line": 208,
+      "endLine": 227
     },
     {
       "id": "symbol:src/renderer/audio/gameplayMusic.ts#MUSIC_CROSSFADE_MS",
@@ -50617,8 +50626,8 @@
       "name": "resolveAdaptiveMusicState",
       "kind": "value",
       "file": "src/renderer/audio/gameplayMusic.ts",
-      "line": 156,
-      "endLine": 199
+      "line": 163,
+      "endLine": 206
     },
     {
       "id": "symbol:src/renderer/audio/gameplayMusic.ts#setDailyTrackUrl",
@@ -50633,8 +50642,8 @@
       "name": "useGameplayMusic",
       "kind": "function",
       "file": "src/renderer/audio/gameplayMusic.ts",
-      "line": 226,
-      "endLine": 401
+      "line": 233,
+      "endLine": 408
     },
     {
       "id": "symbol:src/renderer/audio/gameSfx.ts#__resetGameSfxEngineForTests",
@@ -94972,6 +94981,12 @@
       "id": "exports:src/renderer/audio/feverDuck.ts->symbol:src/renderer/audio/feverDuck.ts#useFeverDuck",
       "source": "file:src/renderer/audio/feverDuck.ts",
       "target": "symbol:src/renderer/audio/feverDuck.ts#useFeverDuck",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/audio/gameplayMusic.ts->symbol:src/renderer/audio/gameplayMusic.ts#fadeProgress",
+      "source": "file:src/renderer/audio/gameplayMusic.ts",
+      "target": "symbol:src/renderer/audio/gameplayMusic.ts#fadeProgress",
       "kind": "exports"
     },
     {
