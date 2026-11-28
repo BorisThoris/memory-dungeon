@@ -14,10 +14,12 @@ import { runNonNegativeInteger } from './run-number-guards';
  *
  * - **Tide Heart** (R9: it paid in a median 3 floors for the average player, 4 for the careful one). Every floor after the
  *   first stop deals Tide cards (200 of 200 floors 4 to 8 held two to six Tide pairs), so a shelf rule would not have
- *   helped: what was rare was the miss - the careful player missed at all on one floor 4 in nine. From rules 112 it acts
- *   on what the player knows instead, on the Tide match, which comes about twice a floor: a floor's first
- *   `TIDE_HEART_PAIRS_SHOWN` Tide matches each show a face-down Tide pair until the next flip. It no longer forgives a
- *   miss, so it is not Second Wind (one free miss a floor) and not the Moss Heart (a life on its match).
+ *   helped: what was rare was the miss - the careful player missed at all on one floor 4 in nine. From rules 112 it also
+ *   pays on the Tide match, which comes about twice a floor: it forgives a floor's first Tide miss (two before), and a
+ *   floor's first Tide match shows a face-down Tide pair until the next flip. Tried alone (two pairs shown, no miss
+ *   forgiven) it measured under a floor for both players, the interval reaching zero; with two misses forgiven as well,
+ *   +2.25 floors for the average player, at the edge of dominant; with one, +1.88 and +1.13 on the two seed bases.
+ *   It is not Second Wind (one free miss a floor, any miss) and not the Moss Heart (a life on its match).
  * - **Frenzy Dial** (R7: useless for the average player, +0.16 floors). The Flurry starts past the Gate, so the Dial
  *   waited for the third stop, and the average player's run ends a few floors later. From rules 112 it answers the
  *   combo, which every floor has: every `DIAL_MATCHES_PER_LIFE` matches in a row hold a life above the cap for the
@@ -35,8 +37,10 @@ export const RELIC_STREAK_FROM = 112;
 
 export const relicStreak = (run: Partial<Pick<RunState, 'runRulesVersion'>>): boolean => runNonNegativeInteger(run.runRulesVersion) >= RELIC_STREAK_FROM;
 
-/** Tide matches a floor that each show a face-down Tide pair (rules 112). */
-export const TIDE_HEART_PAIRS_SHOWN = 2;
+/** The Tide misses the Heart forgives a floor from rules 112 (rules 109's `TIDE_HEART_FREE_MISSES` before). */
+export const TIDE_HEART_FREE_MISSES_112 = 1;
+/** Tide matches a floor that show a face-down Tide pair (rules 112), beside the Tide misses it forgives. */
+export const TIDE_HEART_PAIRS_SHOWN = 1;
 /** Matches in a row per life the Frenzy Dial holds above the cap (rules 112). */
 export const DIAL_MATCHES_PER_LIFE = 3;
 /** The most lives the Frenzy Dial holds above the cap on a floor (rules 112). */
@@ -60,13 +64,14 @@ export const GAMBLERS_PURSE_RELIC = {
 
 /** What the relics recast at rules 112 say, one clause each (R4). */
 export const RELIC_BODIES_FROM_112: Readonly<Partial<Record<RelicId, string>>> = {
-    tide_heart: tr`Your first ${TIDE_HEART_PAIRS_SHOWN} Tide matches on every floor each show a face-down Tide pair until your next flip.`,
+    // One miss and one pair (`TIDE_HEART_FREE_MISSES_112`, `TIDE_HEART_PAIRS_SHOWN`): the words say "first" for both.
+    tide_heart: tr.s('Your first miss each floor that turns a Tide card costs no life, and your first Tide match each floor shows a face-down Tide pair until your next flip.'),
     frenzy_dial: tr`Every ${DIAL_MATCHES_PER_LIFE} matches in a row hold a life above your cap for the floor, up to ${DIAL_MAX_LIVES_FROM_112}.`,
     tallow_candle: tr`Your first ${TALLOW_CANDLE_MATCHES_FROM_112} matches on every floor light the face-down cards beside them until your next flip.`,
     gamblers_purse: GAMBLERS_PURSE_RELIC.body
 };
 
-type StreakRun = Partial<Pick<RunState, 'relics' | 'runRulesVersion' | 'relicUsesThisFloor' | 'relicLivesHeldThisFloor' | 'relicTriggers' | 'board' | 'lanternLitTileIds' | 'runSeed' | 'turnsThisFloor'>>;
+type StreakRun = Partial<Pick<RunState, 'relics' | 'runRulesVersion' | 'relicUsesThisFloor' | 'relicLivesHeldThisFloor' | 'tideHeartShownThisFloor' | 'relicTriggers' | 'board' | 'lanternLitTileIds' | 'runSeed' | 'turnsThisFloor'>>;
 
 const holds = (run: Pick<StreakRun, 'relics'>, id: RelicId): boolean => (run.relics ?? []).includes(id);
 
@@ -91,7 +96,7 @@ export const clearedOnStreak = (run: Partial<Pick<RunState, 'lastLevelResult'>>)
  * drawn from the run's seed, the floor and the turn; with none left face down, nothing is shown and nothing is spent.
  */
 export const applyTideHeartMatch = <R extends StreakRun>(run: R, suit: TileSuit | null | undefined): R => {
-    if (!relicStreak(run) || suit !== 'tide' || !holds(run, 'tide_heart') || !run.board || relicUsesThisFloor(run, 'tide_heart') >= TIDE_HEART_PAIRS_SHOWN) return run;
+    if (!relicStreak(run) || suit !== 'tide' || !holds(run, 'tide_heart') || !run.board || runNonNegativeInteger(run.tideHeartShownThisFloor) >= TIDE_HEART_PAIRS_SHOWN) return run;
     const lit = new Set(run.lanternLitTileIds ?? []);
     const byPair = new Map<string, string[]>();
     for (const tile of run.board.tiles) {
@@ -102,7 +107,7 @@ export const applyTideHeartMatch = <R extends StreakRun>(run: R, suit: TileSuit 
     if (pairs.length === 0) return run;
     const rng = createMulberry32(hashStringToSeed(`tide-heart:${run.runSeed ?? 0}:${run.runRulesVersion}:${run.board.level}:${runNonNegativeInteger(run.turnsThisFloor)}`));
     const shown = pairs[pickRngIndex(rng, pairs.length)]!;
-    return countRelicUse(recordRelicTrigger({ ...run, lanternLitTileIds: [...lit, ...shown] }, { id: 'tide_heart', effect: 'reveal', amount: shown.length, tileIds: shown }), 'tide_heart');
+    return recordRelicTrigger({ ...run, lanternLitTileIds: [...lit, ...shown], tideHeartShownThisFloor: runNonNegativeInteger(run.tideHeartShownThisFloor) + 1 }, { id: 'tide_heart', effect: 'reveal', amount: shown.length, tileIds: shown });
 };
 
 // ---- Frenzy Dial ----

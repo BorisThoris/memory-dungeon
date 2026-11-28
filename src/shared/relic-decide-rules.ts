@@ -4,7 +4,7 @@ import { relicsDecide } from './relic-design-rules';
 import { countRelicUse, recordRelicTrigger, relicUsesThisFloor } from './relic-trigger-log';
 import { runNonNegativeInteger } from './run-number-guards';
 import { DIAL_GRABS_PER_LIFE_FROM_110, DIAL_MAX_LIVES_FROM_110, relicRework } from './relic-rework-rules';
-import { DIAL_MAX_LIVES_FROM_112, relicStreak } from './relic-streak-rules';
+import { DIAL_MAX_LIVES_FROM_112, relicStreak, TIDE_HEART_FREE_MISSES_112 } from './relic-streak-rules';
 
 /**
  * **Relics that decide the run: the numbers, the words, and the miss they forgive** (rules 109, 2026-11-27).
@@ -90,6 +90,9 @@ export const recordFrenzyDialGrab = <R extends DecideRun>(before: DecideRun, aft
     return banked(after) > banked(before) ? recordRelicTrigger(after, { id: 'frenzy_dial', effect: 'life', amount: banked(after) - banked(before) }) : after;
 };
 
+/** The Tide misses the Heart forgives a floor, on the run's rules (`relic-streak-rules.ts` from rules 112). */
+export const tideHeartFreeMisses = (run: Partial<Pick<RunState, 'runRulesVersion'>>): number => (relicStreak(run) ? TIDE_HEART_FREE_MISSES_112 : TIDE_HEART_FREE_MISSES);
+
 const turnedSuits = (run: DecideRun): (TileSuit | undefined)[] => {
     const board = run.board;
     if (!board) return [];
@@ -101,15 +104,14 @@ const turnedSuits = (run: DecideRun): (TileSuit | undefined)[] => {
  * The relic that forgives this miss, if one does: the run after the turn with the miss free, its use counted
  * and its trigger recorded - or `null`, and the bank charges it as ever. `before` is the run as the turn was
  * resolved (its flipped cards are the ones the miss turned). One miss spends one relic's waiver, the narrowest
- * first: the Tide Heart (a Tide card was turned; through rules 111), then a life the Moss Heart holds above the cap
+ * first: the Tide Heart (a Tide card was turned), then a life the Moss Heart holds above the cap
  * (rules 110), then a life the Dial holds, then (rules 112) a life the Gambler's Purse holds, then Second Wind. A forgiven miss
  * is forgiven whole, a Heavy card's second try with it, and still breaks the chain and counts a try.
  */
 export const relicMissWaiver = <R extends DecideRun>(before: DecideRun, after: R): R | null => {
     if (!relicsDecide(after)) return null;
     const waive = (id: RelicId): R => countRelicUse(recordRelicTrigger(after, { id, effect: 'free_miss', amount: 1, tileIds: [...(before.board?.flippedTileIds ?? [])] }), id);
-    // Rules 112 (`relic-streak-rules.ts`): the Tide Heart shows Tide pairs instead, and forgives nothing.
-    if (!relicStreak(after) && holds(after, 'tide_heart') && relicUsesThisFloor(after, 'tide_heart') < TIDE_HEART_FREE_MISSES && turnedSuits(before).includes('tide')) return waive('tide_heart');
+    if (holds(after, 'tide_heart') && relicUsesThisFloor(after, 'tide_heart') < tideHeartFreeMisses(after) && turnedSuits(before).includes('tide')) return waive('tide_heart');
     const spendHeld = (id: RelicId): R => {
         const spent = { ...after, relicLivesHeldThisFloor: { ...after.relicLivesHeldThisFloor, [id]: relicLivesHeld(after, id) - 1 } };
         return recordRelicTrigger(spent, { id, effect: 'free_miss', amount: 1, tileIds: [...(before.board?.flippedTileIds ?? [])] });

@@ -1180,6 +1180,8 @@ export interface RunState {
      * floor and has not yet spent (the Moss Heart's, given on a full bank). Reset on the stairs.
      */
     relicLivesHeldThisFloor?: Partial<Record<RelicId, number>>;
+    /** Relics on a streak (`relic-streak-rules.ts`, rules 112): Tide pairs the Tide Heart has shown on this floor. Reset on the stairs. */
+    tideHeartShownThisFloor?: number;
     /** The last relic triggers (`relic-trigger-log.ts`, rules 109), newest last: what the board shows firing. */
     relicTriggers?: readonly RelicTrigger[];
     /** The floor whose stop sold a life at what the player held (`run-store-rules.ts`, rules 109, R11): once a stop. */

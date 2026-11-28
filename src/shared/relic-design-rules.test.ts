@@ -127,7 +127,6 @@ describe('relics on a streak (rules 112)', () => {
     it('rewords only the Tide Heart, the Frenzy Dial and the Tallow Candle, and leaves the rules-111 words alone', () => {
         const changed = sold.filter((id) => relicText(id, at112).body !== relicText(id, { runRulesVersion: RELIC_STREAK_FROM - 1 }).body);
         expect(changed.sort()).toEqual(['frenzy_dial', 'tallow_candle', 'tide_heart']);
-        expect(design('tide_heart')?.actsOn).toBe('knowledge');
-        expect(relicDesign('tide_heart', RELIC_STREAK_FROM - 1)?.actsOn).toBe('mistakes');
+        expect(design('tide_heart')?.actsOn).toBe('mistakes');
     });
 });

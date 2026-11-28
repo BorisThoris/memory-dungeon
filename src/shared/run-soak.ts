@@ -17,7 +17,7 @@ import { BLUEPRINT_ORDER, offersBossDoors, runBlueprints } from './boss-reward-r
 import { applyEvolution, availableEvolutions, EVOLUTIONS, footprintTurns, hasEvolution } from './relic-evolution-rules';
 import { lastRelicTriggerSeq, relicTriggersSince } from './relic-trigger-log';
 import { longLookMissesFrom110, RELIC_REWORK_FROM, relicShelvedAt } from './relic-rework-rules';
-import { dialMaxLives, MOSS_HEART_LIVES, SECOND_WIND_FREE_MISSES, TIDE_HEART_FREE_MISSES } from './relic-decide-rules';
+import { dialMaxLives, MOSS_HEART_LIVES, SECOND_WIND_FREE_MISSES, tideHeartFreeMisses } from './relic-decide-rules';
 import { clearedOnStreak, GAMBLERS_PURSE_LIVES, gamblersPurseExtraCost, relicStreak, streakRelicOffered, TIDE_HEART_PAIRS_SHOWN } from './relic-streak-rules';
 import { relicDesign } from './relic-design-rules';
 import { getMemorizeDurationForRun } from './scoring-rules';
@@ -1001,13 +1001,15 @@ export const SOAK_INVARIANTS: Readonly<Record<string, Check>> = {
         // Rules 110 (`relic-rework-rules.ts`): Long Look answers one miss a floor per rank, while it is held: given up for the
         // Miser's Purse after it fired, its rank is gone and its uses stay counted to the stairs.
         const limits: Partial<Record<RelicId, number>> = {
-            tide_heart: relicStreak(run) ? TIDE_HEART_PAIRS_SHOWN : TIDE_HEART_FREE_MISSES,
+            tide_heart: tideHeartFreeMisses(run),
             moss_heart: MOSS_HEART_LIVES,
             frenzy_dial: dialMaxLives(run),
             second_wind: SECOND_WIND_FREE_MISSES,
             ...(hasRelic(run, 'long_look') ? { long_look: longLookMissesFrom110(relicRank(run, 'long_look')) } : {})
         };
         const over = (Object.entries(limits) as [RelicId, number][]).filter(([id, limit]) => (uses[id] ?? 0) > limit);
+        // Rules 112: the Tide Heart shows its pairs on a count of its own.
+        if (runNonNegativeInteger(run.tideHeartShownThisFloor) > TIDE_HEART_PAIRS_SHOWN) return `the Tide Heart showed ${run.tideHeartShownThisFloor} pairs`;
         if (over.length > 0) return `over the floor's allowance: ${over.map(([id]) => `${id}=${uses[id]}`).join(', ')}`;
         // The Moss Heart's lives held above the cap are lives it gave on this floor, not yet spent; from rules 112 the Dial's too.
         const held = run.relicLivesHeldThisFloor?.moss_heart ?? 0;

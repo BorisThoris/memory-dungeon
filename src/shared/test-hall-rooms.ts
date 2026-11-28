@@ -61,7 +61,7 @@ import { MISERS_VAULT_GOLD } from './relic-evolution-rules';
 import { RELICS_DECIDE_FROM } from './relic-design-rules';
 import { frenzyDialLivesLeft, MOSS_HEART_LIVES, relicLivesHeld, TIDE_HEART_FREE_MISSES } from './relic-decide-rules';
 import { LONG_LOOK_MISSES, RELIC_REWORK_FROM, TALLOW_CANDLE_MATCHES } from './relic-rework-rules';
-import { DIAL_MATCHES_PER_LIFE, GAMBLERS_PURSE_LIVES, RELIC_STREAK_FROM, TALLOW_CANDLE_MATCHES_FROM_112, TIDE_HEART_PAIRS_SHOWN } from './relic-streak-rules';
+import { DIAL_MATCHES_PER_LIFE, GAMBLERS_PURSE_LIVES, RELIC_STREAK_FROM, TALLOW_CANDLE_MATCHES_FROM_112, TIDE_HEART_FREE_MISSES_112, TIDE_HEART_PAIRS_SHOWN } from './relic-streak-rules';
 
 /**
  * The test hall: one small authored room per mechanic, the game-dev "flat" where every system can
@@ -2481,10 +2481,10 @@ const BASE_TEST_HALL_ROOMS: readonly TestHallRoom[] = [
     // Relics on a streak (`relic-streak-rules.ts`, rules 112). The boards are checkerboards of two elements, so no match pops a neighbour.
     {
         id: 'tide-heart-shows-pair',
-        title: 'Tide Heart: a Tide match shows a Tide pair',
-        mechanic: `From rules 112 a floor's first ${TIDE_HEART_PAIRS_SHOWN} Tide matches each show a face-down Tide pair until the next flip; the next Tide match shows nothing, and a miss costs its life.`,
+        title: 'Tide Heart: a Tide pair shown, a Tide miss forgiven',
+        mechanic: `From rules 112 a floor's first Tide match shows a face-down Tide pair until the next flip (${TIDE_HEART_PAIRS_SHOWN} a floor), and its first ${TIDE_HEART_FREE_MISSES_112} miss that turns a Tide card costs no life; other misses cost what they always did.`,
         graphMechanicIds: ['inventory.deciding_relics', 'board.lantern_light'],
-        tryThis: 'You hold the Tide Heart. Match a Tide pair: two face-down Tide cards of one pair light up. Match another Tide pair: two more. A third Tide match lights nothing.',
+        tryThis: 'You hold the Tide Heart. Match a Tide pair: two face-down Tide cards of one pair light up. Match another: nothing more. Miss on two Ember cards: a life goes. Miss turning a Tide card: it costs nothing. Do it again: a life goes.',
         build: () => room(['a:t b:e c:t d:e', 'e:e f:t g:e h:t', 'a:t b:e c:t d:e', 'e:e f:t g:e h:t'], { misses: 3, run: { relics: ['tide_heart'], runRulesVersion: RELIC_STREAK_FROM } }),
         script: [
             {
@@ -2498,9 +2498,10 @@ const BASE_TEST_HALL_ROOMS: readonly TestHallRoom[] = [
                         : `lit ${r.lanternLitTileIds.join(',')}, trigger ${JSON.stringify(trigger)}`;
                 }
             },
-            { step: { do: 'match', pairKey: 'c' }, says: 'a second Tide match shows another Tide pair', expect: (r) => (r.lanternLitTileIds.length === 2 && r.relicUsesThisFloor?.tide_heart === TIDE_HEART_PAIRS_SHOWN && r.relicTriggers?.at(-1)?.id === 'tide_heart' ? null : `lit ${r.lanternLitTileIds.join(',')}, uses ${r.relicUsesThisFloor?.tide_heart}`) },
-            { step: { do: 'match', pairKey: 'f' }, says: 'the third shows nothing: the Heart is spent for the floor', expect: (r, b) => (r.lanternLitTileIds.length === 0 && (r.relicTriggers ?? []).length === (b.relicTriggers ?? []).length ? null : `lit ${r.lanternLitTileIds.join(',')}`) },
-            { step: { do: 'miss', a: 'b-1', b: 'd-1' }, says: 'a miss costs its life: the Heart no longer forgives one', expect: (r, b) => (missesLeft(r) === (missesLeft(b) ?? 0) - 1 ? null : `misses ${missesLeft(b)} -> ${missesLeft(r)}`) }
+            { step: { do: 'match', pairKey: 'c' }, says: 'the second Tide match shows nothing: one pair a floor', expect: (r, b) => (r.lanternLitTileIds.length === 0 && r.tideHeartShownThisFloor === TIDE_HEART_PAIRS_SHOWN && (r.relicTriggers ?? []).length === (b.relicTriggers ?? []).length ? null : `lit ${r.lanternLitTileIds.join(',')}, shown ${r.tideHeartShownThisFloor}`) },
+            { step: { do: 'miss', a: 'b-1', b: 'd-1' }, says: 'a miss on two Ember cards costs its life', expect: (r, b) => (missesLeft(r) === (missesLeft(b) ?? 0) - 1 ? null : `misses ${missesLeft(b)} -> ${missesLeft(r)}`) },
+            { step: { do: 'miss', a: 'b-1', b: 'h-1' }, says: 'a miss that turns a Tide card costs no life, and the board is told', expect: (r, b) => (missesLeft(r) === missesLeft(b) && r.relicTriggers?.at(-1)?.id === 'tide_heart' && r.relicTriggers?.at(-1)?.effect === 'free_miss' ? null : `misses ${missesLeft(b)} -> ${missesLeft(r)}, trigger ${JSON.stringify(r.relicTriggers?.at(-1))}`) },
+            { step: { do: 'miss', a: 'd-1', b: 'h-1' }, says: 'the next Tide miss costs a life: one a floor', expect: (r, b) => (missesLeft(r) === (missesLeft(b) ?? 0) - 1 ? null : `misses ${missesLeft(b)} -> ${missesLeft(r)}`) }
         ]
     },
     {

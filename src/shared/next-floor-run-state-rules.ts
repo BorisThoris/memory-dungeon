@@ -103,6 +103,7 @@ export const createNextFloorRunState = (
         relicUsesThisFloor: {},
         // Rules 112 (`relic-streak-rules.ts`): the lives the Gambler's Purse won on the clear, held above the cap.
         relicLivesHeldThisFloor: gamblersPurseHeldNextFloor(run),
+        tideHeartShownThisFloor: 0,
         triplesClaimedThisFloor: 0,
         turncoatTurnsThisFloor: 0,
         hourglassesSpentThisFloor: 0,
