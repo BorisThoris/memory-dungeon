@@ -43,6 +43,8 @@ export const DIAL_MATCHES_PER_LIFE = 3;
 export const DIAL_MAX_LIVES_FROM_112 = 2;
 /** Matches a rank-1 Tallow Candle lights the cards beside (rules 112; each rank adds one). */
 export const TALLOW_CANDLE_MATCHES_FROM_112 = 3;
+/** Cards the Tallow Candle lights beside each match it lights (rules 112; the lantern's three before). */
+export const TALLOW_CANDLE_LIT_FROM_112 = 3;
 /** Lives the Gambler's Purse holds above the cap on the floor after a clear at Sharp or better. */
 export const GAMBLERS_PURSE_LIVES = 2;
 /** What a miss made at Sharp or better costs more while the Gambler's Purse is held. */
@@ -52,7 +54,7 @@ export const GAMBLERS_PURSE_EXTRA_COST = 1;
 export const GAMBLERS_PURSE_RELIC = {
     id: 'gamblers_purse' as const,
     title: tr.s('Gambler’s Purse'),
-    body: tr`Clear a floor at Sharp or better and the next floor holds ${GAMBLERS_PURSE_LIVES} lives above your cap; a miss at Sharp or better costs a life more.`,
+    body: tr`Clear a floor at Sharp or better and the next floor holds ${GAMBLERS_PURSE_LIVES} more lives above your cap; a miss at Sharp or better costs a life more.`,
     price: 10
 };
 

@@ -40,7 +40,7 @@ import { comboCashInActive, potMatch } from './combo-cash-in-rules';
 import { applyMissBudget } from './miss-bank';
 import { applyRelicMatch } from './relic-match-rules';
 import { relicRework, tallowCandleMatchesFrom110 } from './relic-rework-rules';
-import { relicStreak, tallowCandleMatchesFrom112 } from './relic-streak-rules';
+import { relicStreak, TALLOW_CANDLE_LIT_FROM_112, tallowCandleMatchesFrom112 } from './relic-streak-rules';
 import { resolveTurnMatchFollowup } from './turn-match-followup-rules';
 import { resolveTurnMatchBoardCleanup, selectStickyFingersBlockIndex } from './turn-match-board-cleanup-rules';
 import { resolveTurnMatchProgress } from './turn-match-progress-rules';
@@ -287,7 +287,9 @@ export const createResolveBoardTurnTransition = ({
         const candleLit = hasRelic(run, 'tallow_candle') && candleCount < candleMatches;
         const heatPerks = runComboHeatPerks(run);
         const lanternLights = hasMutator(run, 'lantern_light') || candleLit;
-        const lanternMax = lanternLights ? LANTERN_MAX_LIT : heatPerks.afterglow;
+        // Rules 112 (`relic-streak-rules.ts`): the Candle alone lights `TALLOW_CANDLE_LIT_FROM_112` cards beside a match.
+        const candleMax = relicStreak(run) && !hasMutator(run, 'lantern_light') ? TALLOW_CANDLE_LIT_FROM_112 : LANTERN_MAX_LIT;
+        const lanternMax = lanternLights ? candleMax : heatPerks.afterglow;
         const lanternLit =
             lanternMax > 0
                 ? resolveLanternLight({

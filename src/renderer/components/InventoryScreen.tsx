@@ -20,7 +20,7 @@ import metaStyles from './MetaScreen.module.css';
 import { getMetaSubscreenLayout } from './metaStackedShellLayout';
 import { createInventoryQuantityMap, modeTitle } from './inventoryScreenModel';
 import styles from './InventoryScreen.module.css';
-import { campUpgradeIdsFor, CURIO_RELIC_IDS, DECIDING_RELICS, hasRelic, usesCampUpgrades, relicRank, relicDefinition, relicText, campUpgradeBenefit, heldRelicIds, RELIC_SLOTS, RELIC_SLOTS_FROM } from '../../shared/run-relic-rules';
+import { campUpgradeIdsFor, CURIO_RELIC_IDS, DECIDING_RELICS, STREAK_RELICS, hasRelic, usesCampUpgrades, relicRank, relicDefinition, relicText, campUpgradeBenefit, heldRelicIds, RELIC_SLOTS, RELIC_SLOTS_FROM } from '../../shared/run-relic-rules';
 import { RELIC_SLOT_COPY } from '../copy/relicSlotCopy';
 import { runGold } from '../../shared/run-store-rules';
 import { canAimMeteor, meteorCharges } from '../../shared/meteor-rules';
@@ -179,7 +179,8 @@ const InventoryScreen = ({ stackedOnGameplay = false }: InventoryScreenProps) =>
                         <span>{isAwake(run, id) ? awakeningDefinition(id).body : relicAwakens(run, id) ? `${body} ${awakeningDefinition(id).mark}` : body}</span>
                     </li>;
                 })}
-                {DECIDING_RELICS.filter((relic) => hasRelic(run, relic.id)).map((relic) => <li className={styles.chip} data-testid={`inventory-relic-${relic.id}`} key={relic.id}>
+                {/* Relics that decide the run (rules 109), and from rules 112 the Gambler's Purse. */}
+                {[...DECIDING_RELICS, ...STREAK_RELICS].filter((relic) => hasRelic(run, relic.id)).map((relic) => <li className={styles.chip} data-testid={`inventory-relic-${relic.id}`} key={relic.id}>
                     <strong>{relic.title}</strong>
                     <span>{relicText(relic.id, run).body}</span>
                 </li>)}

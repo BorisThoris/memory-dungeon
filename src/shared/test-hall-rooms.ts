@@ -61,6 +61,7 @@ import { MISERS_VAULT_GOLD } from './relic-evolution-rules';
 import { RELICS_DECIDE_FROM } from './relic-design-rules';
 import { frenzyDialLivesLeft, MOSS_HEART_LIVES, relicLivesHeld, TIDE_HEART_FREE_MISSES } from './relic-decide-rules';
 import { LONG_LOOK_MISSES, RELIC_REWORK_FROM, TALLOW_CANDLE_MATCHES } from './relic-rework-rules';
+import { DIAL_MATCHES_PER_LIFE, GAMBLERS_PURSE_LIVES, RELIC_STREAK_FROM, TALLOW_CANDLE_MATCHES_FROM_112, TIDE_HEART_PAIRS_SHOWN } from './relic-streak-rules';
 
 /**
  * The test hall: one small authored room per mechanic, the game-dev "flat" where every system can
@@ -205,6 +206,11 @@ export type TestHallRoomId =
     | 'stop-interest'
     | 'interest-coin-every-floor'
     | 'relic-prices-by-act'
+    | 'tide-heart-shows-pair'
+    | 'frenzy-dial-combo'
+    | 'tallow-candle-three'
+    | 'gamblers-purse-loss'
+    | 'gamblers-purse-win'
     | 'restless-floor'
     | 'magpie'
     | 'score-glint'
@@ -461,6 +467,8 @@ const room = (
 
 /** A boss floor of two elements in a checkerboard (nothing pops), four pairs each, with its Colossus raised: fire first, then water. */
 const COLOSSUS_FLOOR = ['a:e b:t c:e d:t', 'b:t a:e d:t c:e', 'e:e f:t g:e h:t', 'f:t e:e h:t g:e'] as const;
+/** The relics on a streak's floor (rules 112): twenty-four pairs, no two cards of an element touching, so a match seldom pops. */
+const STREAK_RELIC_FLOOR = ['a:e g:t m:m s:b b:e h:t', 'n:m t:b c:e i:t o:m u:b', 'd:e j:t p:m v:b e:e k:t', 'q:m w:b f:e l:t r:m x:b', 'a:e g:t m:m s:b b:e h:t', 'n:m t:b c:e i:t o:m u:b', 'd:e j:t p:m v:b e:e k:t', 'q:m w:b f:e l:t r:m x:b'] as const;
 /** Cash in's floor: twelve pairs over four elements, so a pop leaves enough on the board to play on. */
 const CASH_IN_FLOOR = ['a:e b:t c:m d:b', 'b:t a:e d:b c:m', 'e:e f:t g:m h:b', 'f:t e:e h:b g:m', 'i:e j:t k:m l:b', 'j:t i:e l:b k:m'] as const;
 const colossusRoom = (edit: (colossus: ColossusState) => ColossusState = (c) => c): RunState => {
@@ -2468,6 +2476,98 @@ const BASE_TEST_HALL_ROOMS: readonly TestHallRoom[] = [
                         : `life ${life}, Long Look ${storePrice(r, 'long_look')}, Living Dungeon ${storePrice(living, 'long_look')} / ${storePrice(living, 'miss')}`;
                 }
             }
+        ]
+    },
+    // Relics on a streak (`relic-streak-rules.ts`, rules 112). The boards are checkerboards of two elements, so no match pops a neighbour.
+    {
+        id: 'tide-heart-shows-pair',
+        title: 'Tide Heart: a Tide match shows a Tide pair',
+        mechanic: `From rules 112 a floor's first ${TIDE_HEART_PAIRS_SHOWN} Tide matches each show a face-down Tide pair until the next flip; the next Tide match shows nothing, and a miss costs its life.`,
+        graphMechanicIds: ['inventory.deciding_relics', 'board.lantern_light'],
+        tryThis: 'You hold the Tide Heart. Match a Tide pair: two face-down Tide cards of one pair light up. Match another Tide pair: two more. A third Tide match lights nothing.',
+        build: () => room(['a:t b:e c:t d:e', 'e:e f:t g:e h:t', 'a:t b:e c:t d:e', 'e:e f:t g:e h:t'], { misses: 3, run: { relics: ['tide_heart'], runRulesVersion: RELIC_STREAK_FROM } }),
+        script: [
+            {
+                step: { do: 'match', pairKey: 'a' },
+                says: 'the Tide match shows both cards of one face-down Tide pair, and the board is told',
+                expect: (r) => {
+                    const lit = r.lanternLitTileIds.map((id) => r.board!.tiles.find((t) => t.id === id)!);
+                    const trigger = r.relicTriggers?.at(-1);
+                    return lit.length === 2 && lit.every((t) => t.suit === 'tide' && t.state === 'hidden' && t.pairKey === lit[0]!.pairKey) && trigger?.id === 'tide_heart' && trigger.effect === 'reveal' && trigger.amount === 2
+                        ? null
+                        : `lit ${r.lanternLitTileIds.join(',')}, trigger ${JSON.stringify(trigger)}`;
+                }
+            },
+            { step: { do: 'match', pairKey: 'c' }, says: 'a second Tide match shows another Tide pair', expect: (r) => (r.lanternLitTileIds.length === 2 && r.relicUsesThisFloor?.tide_heart === TIDE_HEART_PAIRS_SHOWN && r.relicTriggers?.at(-1)?.id === 'tide_heart' ? null : `lit ${r.lanternLitTileIds.join(',')}, uses ${r.relicUsesThisFloor?.tide_heart}`) },
+            { step: { do: 'match', pairKey: 'f' }, says: 'the third shows nothing: the Heart is spent for the floor', expect: (r, b) => (r.lanternLitTileIds.length === 0 && (r.relicTriggers ?? []).length === (b.relicTriggers ?? []).length ? null : `lit ${r.lanternLitTileIds.join(',')}`) },
+            { step: { do: 'miss', a: 'b-1', b: 'd-1' }, says: 'a miss costs its life: the Heart no longer forgives one', expect: (r, b) => (missesLeft(r) === (missesLeft(b) ?? 0) - 1 ? null : `misses ${missesLeft(b)} -> ${missesLeft(r)}`) }
+        ]
+    },
+    {
+        id: 'frenzy-dial-combo',
+        title: 'Frenzy Dial: three in a row holds a life',
+        mechanic: `From rules 112 every ${DIAL_MATCHES_PER_LIFE} matches in a row hold a life above the cap for the floor, up to two; a miss spends a held life before the bank.`,
+        graphMechanicIds: ['inventory.deciding_relics', 'board.chain_chunk_fever', 'economy.miss_bank'],
+        tryThis: 'You hold the Frenzy Dial and a full bank. Match three pairs in a row: the Dial holds a life. Three more: two. Then miss three times: the Dial pays twice, the bank the third.',
+        build: () => room(STREAK_RELIC_FLOOR, { misses: 4, run: { relics: ['frenzy_dial'], runRulesVersion: RELIC_STREAK_FROM } }),
+        script: [
+            { step: { do: 'matchOther' }, says: 'one in a row: nothing yet', expect: (r) => (frenzyDialLivesLeft(r) === 0 ? null : `dial ${frenzyDialLivesLeft(r)}`) },
+            { step: { do: 'matchOther' }, says: 'two in a row: nothing yet', expect: (r) => (frenzyDialLivesLeft(r) === 0 ? null : `dial ${frenzyDialLivesLeft(r)}`) },
+            { step: { do: 'matchOther' }, says: 'three in a row: the Dial holds a life above the cap, and the board is told', expect: (r) => (frenzyDialLivesLeft(r) === 1 && r.relicTriggers?.at(-1)?.id === 'frenzy_dial' && r.relicTriggers?.at(-1)?.effect === 'life' ? null : `dial ${frenzyDialLivesLeft(r)}, trigger ${JSON.stringify(r.relicTriggers?.at(-1))}`) },
+            { step: { do: 'matchOther' }, says: 'four', expect: (r) => (frenzyDialLivesLeft(r) === 1 ? null : `dial ${frenzyDialLivesLeft(r)}`) },
+            { step: { do: 'matchOther' }, says: 'five', expect: (r) => (frenzyDialLivesLeft(r) === 1 ? null : `dial ${frenzyDialLivesLeft(r)}`) },
+            { step: { do: 'matchOther' }, says: 'six in a row: two held', expect: (r) => (frenzyDialLivesLeft(r) === 2 ? null : `dial ${frenzyDialLivesLeft(r)}`) },
+            { step: { do: 'missAny' }, says: 'the first miss spends a held life, not the bank', expect: (r, b) => (missesLeft(r) === missesLeft(b) && frenzyDialLivesLeft(r) === 1 && r.relicTriggers?.at(-1)?.effect === 'free_miss' ? null : `misses ${missesLeft(b)} -> ${missesLeft(r)}, dial ${frenzyDialLivesLeft(r)}`) },
+            { step: { do: 'missAny' }, says: 'the second spends the other', expect: (r, b) => (missesLeft(r) === missesLeft(b) && frenzyDialLivesLeft(r) === 0 ? null : `misses ${missesLeft(b)} -> ${missesLeft(r)}, dial ${frenzyDialLivesLeft(r)}`) },
+            { step: { do: 'missAny' }, says: 'the third costs a life from the bank', expect: (r, b) => (missesLeft(r) === (missesLeft(b) ?? 0) - 1 ? null : `misses ${missesLeft(b)} -> ${missesLeft(r)}`) }
+        ]
+    },
+    {
+        id: 'tallow-candle-three',
+        title: 'Tallow Candle: one match fewer',
+        mechanic: `From rules 112 the Tallow Candle lights the face-down cards beside each of a floor's first ${TALLOW_CANDLE_MATCHES_FROM_112} matches until the next flip; the next match lights nothing.`,
+        graphMechanicIds: ['inventory.relics', 'board.lantern_light'],
+        tryThis: `You hold the Tallow Candle. Match ${TALLOW_CANDLE_MATCHES_FROM_112} pairs: each lights the cards beside it. The next lights nothing.`,
+        build: () =>
+            room(['a:e b:t c:m d:b e:e', 'f:t g:m h:b i:e j:t', 'a:e b:t c:m d:b e:e', 'f:t g:m h:b i:e j:t'], { run: { relics: ['tallow_candle'], runRulesVersion: RELIC_STREAK_FROM } }),
+        script: (['a', 'b', 'c', 'd', 'e'] as const).map((pairKey, index) =>
+            index < TALLOW_CANDLE_MATCHES_FROM_112
+                ? {
+                      step: { do: 'match' as const, pairKey },
+                      says: `match ${index + 1} lights the cards beside it, and the board is told`,
+                      expect: (r: RunState) => {
+                          const lit = r.lanternLitTileIds;
+                          const trigger = r.relicTriggers?.at(-1);
+                          return lit.length > 0 && trigger?.id === 'tallow_candle' && trigger.effect === 'light' && trigger.amount === lit.length ? null : `lit ${lit.join(',')}, trigger ${JSON.stringify(trigger)}`;
+                      }
+                  }
+                : { step: { do: 'match' as const, pairKey }, says: 'the next match lights nothing', expect: (r: RunState) => (r.lanternLitTileIds.length === 0 ? null : `lit ${r.lanternLitTileIds.join(',')}`) }
+        )
+    },
+    {
+        id: 'gamblers-purse-loss',
+        title: 'Gambler’s Purse: a miss at Sharp costs a life more',
+        mechanic: 'From rules 112, while the Gambler’s Purse is held, a miss made with the combo at Sharp or better costs a life more, and the board says so; below Sharp a miss costs what it always did.',
+        graphMechanicIds: ['inventory.deciding_relics', 'board.chain_chunk_fever', 'economy.miss_bank'],
+        tryThis: 'You hold the Gambler’s Purse, four lives and a combo of five, Sharp on this floor. Miss: two lives go. Miss again, the combo broken: one goes.',
+        build: () => room(['a:t b:e c:t d:e', 'e:e f:t g:e h:t', 'a:t b:e c:t d:e', 'e:e f:t g:e h:t'], { misses: 4, streak: 5, run: { relics: ['gamblers_purse'], runRulesVersion: RELIC_STREAK_FROM } }),
+        script: [
+            { step: { do: 'missAny' }, says: 'the combo stands at Sharp on this floor of eight pairs: the miss costs two lives, and the board shows the life the Purse lost', expect: (r, b) => (runChainTier(b) === 'sharp' && missesLeft(r) === (missesLeft(b) ?? 0) - 2 && r.relicTriggers?.at(-1)?.id === 'gamblers_purse' && r.relicTriggers?.at(-1)?.effect === 'loss' ? null : `tier ${runChainTier(b)}, misses ${missesLeft(b)} -> ${missesLeft(r)}, trigger ${JSON.stringify(r.relicTriggers?.at(-1))}`) },
+            { step: { do: 'missAny' }, says: 'the miss broke the combo: below Sharp the next miss costs one life, as ever', expect: (r, b) => (missesLeft(r) === (missesLeft(b) ?? 0) - 1 && (r.relicTriggers ?? []).length === (b.relicTriggers ?? []).length ? null : `misses ${missesLeft(b)} -> ${missesLeft(r)}`) }
+        ]
+    },
+    {
+        id: 'gamblers-purse-win',
+        title: 'Gambler’s Purse: a clear at Sharp wins lives',
+        mechanic: `From rules 112 a floor cleared with the combo at Sharp or better, while the Gambler’s Purse is held, holds ${GAMBLERS_PURSE_LIVES} lives above the cap on the next floor; a miss there spends one before the bank.`,
+        graphMechanicIds: ['inventory.deciding_relics', 'board.chain_chunk_fever', 'economy.miss_bank'],
+        tryThis: 'You hold the Gambler’s Purse. Clear this floor without a miss: the combo clears at Sharp and the Purse wins two lives. Go down: the next floor holds them above your cap. Miss: a held life goes, not yours.',
+        build: () => room(['a:t b:e c:t', 'd:e e:t f:e', 'a:t b:e c:t', 'd:e e:t f:e'], { level: 6, misses: 4, run: { relics: ['gamblers_purse'], runRulesVersion: RELIC_STREAK_FROM } }),
+        script: [
+            { step: { do: 'clear' }, says: 'cleared at Sharp: the Purse wins two lives for the next floor, and the board is told', expect: (r) => (r.status === 'levelComplete' && r.lastLevelResult?.gamblersPurseLives === GAMBLERS_PURSE_LIVES && r.relicTriggers?.at(-1)?.id === 'gamblers_purse' && r.relicTriggers?.at(-1)?.effect === 'life' ? null : `status ${r.status}, won ${r.lastLevelResult?.gamblersPurseLives}, tier ${r.lastLevelResult?.momentumBonusTier}`) },
+            { step: { do: 'advance' }, says: 'the next floor opens holding them above the cap', expect: (r) => (relicLivesHeld(r, 'gamblers_purse') === GAMBLERS_PURSE_LIVES ? null : `held ${relicLivesHeld(r, 'gamblers_purse')}`) },
+            { step: { do: 'study' }, says: 'the study ends', expect: (r) => (r.status === 'playing' ? null : `status ${r.status}`) },
+            { step: { do: 'missAny' }, says: 'a miss spends a held life, not the bank', expect: (r, b) => (missesLeft(r) === missesLeft(b) && relicLivesHeld(r, 'gamblers_purse') === GAMBLERS_PURSE_LIVES - 1 ? null : `misses ${missesLeft(b)} -> ${missesLeft(r)}, held ${relicLivesHeld(r, 'gamblers_purse')}`) }
         ]
     },
     {

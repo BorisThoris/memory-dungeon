@@ -816,8 +816,8 @@ export const SOAK_INVARIANTS: Readonly<Record<string, Check>> = {
         if (!before || hasMutator(run, 'lantern_light') || hasRelic(run, 'tallow_candle') || hasRelic(before, 'tallow_candle')) return null;
         // Lantern of Recall keeps what it lit lit for the floor (`relic-evolution-rules.ts`).
         if (hasEvolution(run, 'lantern_of_recall')) return null;
-        // The Cinder and Bone Hearts (`relic-match-rules.ts`, rules 109) and Long Look (rules 110) light and show cards of their own, and say so.
-        if ((run.relicTriggers ?? []).some((entry) => (entry.id === 'cinder_heart' || entry.id === 'bone_heart' || entry.id === 'long_look') && entry.seq > lastRelicTriggerSeq(before))) return null;
+        // The Cinder and Bone Hearts (`relic-match-rules.ts`, rules 109), Long Look (rules 110) and the Tide Heart (rules 112) light and show cards of their own, and say so.
+        if ((run.relicTriggers ?? []).some((entry) => (entry.id === 'cinder_heart' || entry.id === 'bone_heart' || entry.id === 'long_look' || (entry.id === 'tide_heart' && entry.effect === 'reveal')) && entry.seq > lastRelicTriggerSeq(before))) return null;
         // A Zone replays several turns in one action, and the combo its matches build lights the
         // later ones: the heat carried into the action is not the heat the last turn resolved on.
         if (action === 'zone-flip' || action === 'zone-resolve') return null;
