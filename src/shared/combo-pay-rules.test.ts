@@ -4,7 +4,9 @@ import { COMBO_FEVER_BLOWS, COMBO_PAST_FEVER_STEP, COMBO_PAYS_FROM, COMBO_RUNG_G
 import type { RunState } from './contracts';
 import { createNewRun, finishMemorizePhase, flipTile, resolveBoardTurn } from './game';
 
-const playing = (version: number): RunState => ({ ...finishMemorizePhase(createNewRun(0, { runSeed: 7 })), runRulesVersion: version });
+// The board the test was written on, dealt on rules 111: a later bump deals another (rules 112's pops reach Sharp on the third match).
+const BOARD_RULES = 111;
+const playing = (version: number): RunState => ({ ...finishMemorizePhase(createNewRun(0, { runSeed: 7, runRulesVersionOverride: BOARD_RULES })), runRulesVersion: version });
 
 /** One match: the first hidden card and its partner. */
 const matchOnce = (run: RunState): RunState => {
