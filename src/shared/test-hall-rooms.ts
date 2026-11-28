@@ -2452,7 +2452,7 @@ const BASE_TEST_HALL_ROOMS: readonly TestHallRoom[] = [
     {
         id: 'relic-prices-by-act',
         title: 'Prices climb by act',
-        mechanic: 'From rules 111 a relic costs nine times its old price at the Gate’s stops, and more each act after: twice that in the Living Dungeon, three times in the Deep, four in the Abyss. A supply costs five times its old price, by the same steps.',
+        mechanic: 'From rules 111 a relic costs nine times its old price at the Gate’s stops, and more each act after: twice that in the Living Dungeon, three and a half in the Deep, four in the Abyss. A supply costs five times its old price, by the same steps.',
         graphMechanicIds: ['progression.store_stop', 'economy.gold'],
         tryThis: 'Clear floor 3 and read the prices on the shelf; then compare a stop in the Living Dungeon.',
         build: () => room(['a:e b:t', 'b:t a:e'], { level: 3, run: { gold: 0, runRulesVersion: SCARCE_GOLD_FROM } }),

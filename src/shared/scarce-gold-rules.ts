@@ -43,11 +43,11 @@ export const SUPPLY_PRICE_SCALE = 5;
 export const STOP_INTEREST_PER = 5;
 export const STOP_INTEREST_CAP = 10;
 
-/** Prices by act: the Gate's, then half as much again each act, and Endless three times the Gate's. */
+/** Prices by act against the Gate's: picked by soak (`yarn soak --ablate-store`, ST-1's report) so a stop opens holding about 1.5 relics' worth. */
 export const PRICE_FACTOR_BY_ACT: Readonly<Record<DescentActId | 'endless', number>> = {
     gate: 1,
     living_dungeon: 2,
-    deep: 3,
+    deep: 3.5,
     abyss: 4,
     endless: 5
 };
