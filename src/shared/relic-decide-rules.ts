@@ -3,6 +3,7 @@ import type { RelicId, RunState, TileSuit } from './contracts';
 import { relicsDecide } from './relic-design-rules';
 import { countRelicUse, recordRelicTrigger, relicUsesThisFloor } from './relic-trigger-log';
 import { runNonNegativeInteger } from './run-number-guards';
+import { DIAL_GRABS_PER_LIFE_FROM_110, DIAL_MAX_LIVES_FROM_110, relicRework } from './relic-rework-rules';
 
 /**
  * **Relics that decide the run: the numbers, the words, and the miss they forgive** (rules 109, 2026-11-27).
@@ -19,6 +20,9 @@ import { runNonNegativeInteger } from './run-number-guards';
  * - **Frenzy Dial** (lives): every `DIAL_GRABS_PER_LIFE` pairs grabbed in a Flurry hold a life above the cap
  *   for the floor, up to `DIAL_MAX_LIVES` - the bank is full when a floor opens, so the life has to sit above it.
  * - **Second Wind** (mistakes): one miss on every floor costs no life.
+ *
+ * Rules 110 reworks the Moss Heart, the Frenzy Dial and four other relics (`relic-rework-rules.ts`); the numbers
+ * here are the rules-109 ones, and the functions below read the rules-110 ones where they changed.
  *
  * Every effect is fixed (R3) and every one records a trigger (`relic-trigger-log.ts`) the board shows. This
  * module imports nothing that reads the miss bank, so `miss-bank.ts` can ask it which miss is forgiven.
@@ -54,20 +58,28 @@ export const RECAST_AT_109: readonly RelicId[] = ['cinder_heart', 'tide_heart', 
 
 export const isRecastRelic = (run: Partial<Pick<RunState, 'runRulesVersion'>>, id: RelicId): boolean => relicsDecide(run) && RECAST_AT_109.includes(id);
 
-type DecideRun = Partial<Pick<RunState, 'relics' | 'runRulesVersion' | 'relicUsesThisFloor' | 'relicTriggers' | 'board' | 'flurryGrabsThisFloor'>>;
+type DecideRun = Partial<Pick<RunState, 'relics' | 'runRulesVersion' | 'relicUsesThisFloor' | 'relicTriggers' | 'board' | 'flurryGrabsThisFloor' | 'relicLivesHeldThisFloor'>>;
 
 const holds = (run: DecideRun, id: RelicId): boolean => (run.relics ?? []).includes(id);
+
+/** Flurry grabs per life the Dial holds: two, and from rules 110 (`relic-rework-rules.ts`) every grab. */
+const dialGrabsPerLife = (run: DecideRun): number => (relicRework(run) ? DIAL_GRABS_PER_LIFE_FROM_110 : DIAL_GRABS_PER_LIFE);
+/** The most lives the Dial holds on a floor, on the run's rules. */
+export const dialMaxLives = (run: Partial<Pick<RunState, 'runRulesVersion'>>): number => (relicRework(run) ? DIAL_MAX_LIVES_FROM_110 : DIAL_MAX_LIVES);
+
+/** Lives a relic holds above the cap on this floor (rules 110: the Moss Heart's, given on a full bank), not yet spent. */
+export const relicLivesHeld = (run: DecideRun, id: RelicId): number => runNonNegativeInteger(run.relicLivesHeldThisFloor?.[id]);
 
 /** The Frenzy Dial's lives held above the cap on this floor: banked by grabs, less the ones spent. */
 export const frenzyDialLivesLeft = (run: DecideRun): number =>
     !relicsDecide(run) || !holds(run, 'frenzy_dial')
         ? 0
-        : Math.max(0, Math.min(DIAL_MAX_LIVES, Math.floor(runNonNegativeInteger(run.flurryGrabsThisFloor) / DIAL_GRABS_PER_LIFE)) - relicUsesThisFloor(run, 'frenzy_dial'));
+        : Math.max(0, Math.min(dialMaxLives(run), Math.floor(runNonNegativeInteger(run.flurryGrabsThisFloor) / dialGrabsPerLife(run))) - relicUsesThisFloor(run, 'frenzy_dial'));
 
 /** A Flurry grab that banked one of the Dial's lives says so (`flurry-rules.ts`). */
 export const recordFrenzyDialGrab = <R extends DecideRun>(before: DecideRun, after: R): R => {
     if (!relicsDecide(after) || !holds(after, 'frenzy_dial')) return after;
-    const banked = (run: DecideRun): number => Math.min(DIAL_MAX_LIVES, Math.floor(runNonNegativeInteger(run.flurryGrabsThisFloor) / DIAL_GRABS_PER_LIFE));
+    const banked = (run: DecideRun): number => Math.min(dialMaxLives(run), Math.floor(runNonNegativeInteger(run.flurryGrabsThisFloor) / dialGrabsPerLife(run)));
     return banked(after) > banked(before) ? recordRelicTrigger(after, { id: 'frenzy_dial', effect: 'life', amount: banked(after) - banked(before) }) : after;
 };
 
@@ -82,13 +94,18 @@ const turnedSuits = (run: DecideRun): (TileSuit | undefined)[] => {
  * The relic that forgives this miss, if one does: the run after the turn with the miss free, its use counted
  * and its trigger recorded - or `null`, and the bank charges it as ever. `before` is the run as the turn was
  * resolved (its flipped cards are the ones the miss turned). One miss spends one relic's waiver, the narrowest
- * first: the Tide Heart (a Tide card was turned), then a life the Dial holds, then Second Wind. A forgiven miss
+ * first: the Tide Heart (a Tide card was turned), then a life the Moss Heart holds above the cap (rules 110), then a
+ * life the Dial holds, then Second Wind. A forgiven miss
  * is forgiven whole, a Heavy card's second try with it, and still breaks the chain and counts a try.
  */
 export const relicMissWaiver = <R extends DecideRun>(before: DecideRun, after: R): R | null => {
     if (!relicsDecide(after)) return null;
     const waive = (id: RelicId): R => countRelicUse(recordRelicTrigger(after, { id, effect: 'free_miss', amount: 1, tileIds: [...(before.board?.flippedTileIds ?? [])] }), id);
     if (holds(after, 'tide_heart') && relicUsesThisFloor(after, 'tide_heart') < TIDE_HEART_FREE_MISSES && turnedSuits(before).includes('tide')) return waive('tide_heart');
+    if (holds(after, 'moss_heart') && relicLivesHeld(after, 'moss_heart') > 0) {
+        const spent = { ...after, relicLivesHeldThisFloor: { ...after.relicLivesHeldThisFloor, moss_heart: relicLivesHeld(after, 'moss_heart') - 1 } };
+        return recordRelicTrigger(spent, { id: 'moss_heart', effect: 'free_miss', amount: 1, tileIds: [...(before.board?.flippedTileIds ?? [])] });
+    }
     if (frenzyDialLivesLeft(after) > 0) return waive('frenzy_dial');
     if (holds(after, 'second_wind') && relicUsesThisFloor(after, 'second_wind') < SECOND_WIND_FREE_MISSES) return waive('second_wind');
     return null;

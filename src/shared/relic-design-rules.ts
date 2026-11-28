@@ -1,4 +1,5 @@
-import type { RelicId, RunState } from './contracts';
+import { GAME_RULES_VERSION, type RelicId, type RunState } from './contracts';
+import { RELIC_REWORK_FROM } from './relic-rework-rules';
 
 /**
  * **Relics that decide the run** (rules 109, 2026-11-27).
@@ -64,4 +65,15 @@ export const RELIC_DESIGN: Readonly<Partial<Record<RelicId, RelicDesign>>> = {
     second_wind: { actsOn: 'mistakes', chance: false }
 };
 
-export const relicDesign = (id: RelicId): RelicDesign | undefined => RELIC_DESIGN[id];
+/**
+ * What the relic rework changes in the table (rules 110, `relic-rework-rules.ts`): the Glass Crown no longer takes a
+ * life off the cap, so it can cost the player nothing but the streak a miss breaks - no `downside` (R10).
+ */
+export const RELIC_DESIGN_FROM_110: Readonly<Partial<Record<RelicId, RelicDesign>>> = {
+    ...RELIC_DESIGN,
+    glass_crown: { actsOn: 'score', chance: false, buildAround: true }
+};
+
+/** A relic's design on the run's rules (the current rules when none is given). */
+export const relicDesign = (id: RelicId, rulesVersion: number = GAME_RULES_VERSION): RelicDesign | undefined =>
+    (rulesVersion >= RELIC_REWORK_FROM ? RELIC_DESIGN_FROM_110 : RELIC_DESIGN)[id];

@@ -1,6 +1,7 @@
 import { plural, tr } from './i18n';
 import type { RelicId, RunState } from './contracts';
-import { SNOWBALL_RELICS } from './snowball-relic-rules';
+import { GLASS_CROWN_BODY_FROM_110, SNOWBALL_RELICS } from './snowball-relic-rules';
+import { longLookMissesFrom110, RELIC_BODIES_FROM_110, relicRework, tallowCandleMatchesFrom110 } from './relic-rework-rules';
 import { RELIC_BODIES_FROM_109, SECOND_WIND_RELIC } from './relic-decide-rules';
 import { relicsDecide } from './relic-design-rules';
 
@@ -124,11 +125,13 @@ export const relicDefinition = (id: RelicId): RelicDefinition =>
 
 /**
  * A relic's name and words as the run's rules have it: from rules 109 the Hearts and the Frenzy Dial act on
- * the floor rather than the score (`relic-decide-rules.ts`), and say so in one clause each (R4).
+ * the floor rather than the score (`relic-decide-rules.ts`), and say so in one clause each (R4); from rules 110
+ * the reworked relics say what they do now (`relic-rework-rules.ts`).
  */
 export const relicText = (id: RelicId, run: Partial<Pick<RunState, 'runRulesVersion'>>): { title: string; body: string } => {
     const definition = relicDefinition(id);
-    return { title: definition.title, body: (relicsDecide(run) ? RELIC_BODIES_FROM_109[id] : undefined) ?? definition.body };
+    const from110 = relicRework(run) ? (id === 'glass_crown' ? GLASS_CROWN_BODY_FROM_110 : RELIC_BODIES_FROM_110[id]) : undefined;
+    return { title: definition.title, body: from110 ?? (relicsDecide(run) ? RELIC_BODIES_FROM_109[id] : undefined) ?? definition.body };
 };
 
 /** Rules 58: camp upgrades have three ranks, bought with gold and kept for this run. */
@@ -157,7 +160,10 @@ export const gildedChainGold = (run: RelicRun): number => {
     const rank = relicRank(run, 'gilded_chain');
     return rank > 0 ? GILDED_CHAIN_GOLD + rank - 1 : 0;
 };
-export const campUpgradeBenefit = (id: CampUpgradeId, rank: number): string => {
+export const campUpgradeBenefit = (id: CampUpgradeId, rank: number, run: Partial<Pick<RunState, 'runRulesVersion'>> = {}): string => {
+    // Rules 110 (`relic-rework-rules.ts`): Long Look answers misses, and the Candle lights two more matches.
+    if (relicRework(run) && id === 'long_look') return tr`Lights the partners after the first ${plural(longLookMissesFrom110(rank), { one: '{0} miss', other: '{0} misses' })} of every floor`;
+    if (relicRework(run) && id === 'tallow_candle') return tr`Lights the first ${plural(tallowCandleMatchesFrom110(rank), { one: '{0} match', other: '{0} matches' })} of every floor`;
     if (id === 'long_look') return tr`+${rank} sec to study every floor`;
     if (id === 'deep_pockets') return tr`${4 + rank} miss capacity`;
     if (id === 'tallow_candle') return tr`Lights the first ${plural(rank, { one: '{0} match', other: '{0} matches' })} of every floor`;

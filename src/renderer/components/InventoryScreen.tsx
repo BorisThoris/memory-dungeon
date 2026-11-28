@@ -155,7 +155,7 @@ const InventoryScreen = ({ stackedOnGameplay = false }: InventoryScreenProps) =>
                 ) : null}
                 <ul className={styles.chips}>{campUpgradeIdsFor(run).map(id => <li className={styles.chip} key={id}>
                     <strong>{relicDefinition(id).title} {tr.s("· Rank")} {relicRank(run, id)}/3</strong>
-                    <span>{campUpgradeBenefit(id, relicRank(run, id))}</span>
+                    <span>{campUpgradeBenefit(id, relicRank(run, id), run)}</span>
                 </li>)}
                 {(run.evolutions ?? []).map((id) => <li className={styles.chip} data-testid={`inventory-evolution-${id}`} key={id}>
                     <strong><EvolutionGlyph className={styles.chipGlyph} id={id} />{EVOLUTIONS.find((recipe) => recipe.id === id)?.title ?? id} {tr.s("· Evolved")}</strong>

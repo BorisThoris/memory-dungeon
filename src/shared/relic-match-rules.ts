@@ -2,7 +2,8 @@ import type { BoardState, RelicId, RunState, TileSuit } from './contracts';
 import { isBoardComplete } from './board-inspection';
 import { resolveLanternLight } from './lantern-light-rules';
 import { grantMisses, missBankCap, missesLeft } from './miss-bank';
-import { BONE_HEART_SHOWN, CINDER_HEART_MAX_LIT, MOSS_HEART_LIVES } from './relic-decide-rules';
+import { BONE_HEART_SHOWN, CINDER_HEART_MAX_LIT, MOSS_HEART_LIVES, relicLivesHeld } from './relic-decide-rules';
+import { relicRework } from './relic-rework-rules';
 import { relicsDecide } from './relic-design-rules';
 import { countRelicUse, recordRelicTrigger, relicUsesThisFloor } from './relic-trigger-log';
 import { createMulberry32, hashStringToSeed, pickRngIndex } from './rng';
@@ -16,7 +17,8 @@ import { runNonNegativeInteger } from './run-number-guards';
  *   lantern and the Candle have not lit already, until the next flip.
  * - **Bone Heart**: a Bone match shows `BONE_HEART_SHOWN` face-down card, drawn from the run's seed, until the
  *   next flip. It goes in the lantern's field, not the peek's, so no objective that forbids peeking is tripped.
- * - **Moss Heart**: a Moss match gives a lost life back, `MOSS_HEART_LIVES` times a floor; at the cap it does
+ * - **Moss Heart**: a Moss match gives a lost life back, `MOSS_HEART_LIVES` times a floor; from rules 110 a full
+ *   bank holds it above the cap for the floor (`relic-rework-rules.ts`); through rules 109 at the cap it does
  *   nothing and spends nothing.
  * - **Tallow Candle**: records the light it already gives, so the board can show it firing.
  *
@@ -67,6 +69,10 @@ export const applyRelicMatch = (before: RunState, next: RunState, { suit, matche
         const cap = missBankCap(run);
         if ((missesLeft(run) ?? 0) < cap) {
             run = countRelicUse(recordRelicTrigger({ ...run, missBank: grantMisses(run.missBank!, Math.max(1, board.level), 1, cap) }, { id: 'moss_heart', effect: 'life', amount: 1 }), 'moss_heart');
+        } else if (relicRework(run)) {
+            // Rules 110 (`relic-rework-rules.ts`): on a full bank the life is held above the cap for the floor.
+            const held = { ...run.relicLivesHeldThisFloor, moss_heart: relicLivesHeld(run, 'moss_heart') + 1 };
+            run = countRelicUse(recordRelicTrigger({ ...run, relicLivesHeldThisFloor: held }, { id: 'moss_heart', effect: 'life', amount: 1 }), 'moss_heart');
         }
     }
     return run;

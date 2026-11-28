@@ -11,6 +11,7 @@ import { essenceOf, focusOf, FOCUS_EFFECTS, FOCUS_ESSENCE_COST, PRIME_ESSENCE_CO
 import { TILE_SUITS } from './tile-suit-rules';
 import { ELEMENT_NAMES } from './element-alchemy-rules';
 import { SNOWBALL_RELICS, SNOWBALL_RELICS_FROM } from './snowball-relic-rules';
+import { longLookMissesFrom110, relicRework, relicShelvedAt, tallowCandleMatchesFrom110 } from './relic-rework-rules';
 
 /** Every third clear is a camp reward point. Rules 61 fund one reward automatically.
  * Legacy stores remain deterministic for older replay rules. Shared tables skip the stop. */
@@ -174,7 +175,9 @@ export const rollStoreStock = (runSeed: number, floor: number, owned: readonly R
         const rng = createMulberry32(hashStringToSeed(`store-choice:${Math.floor(runSeed)}:${Math.floor(floor)}`));
         // Rules 109 (`relic-decide-rules.ts`): Second Wind joins the draw, after the others so older pools draw as they did.
         const growing = [...SNOWBALL_RELICS, ...(relicsDecide({ runRulesVersion: rulesVersion }) ? DECIDING_RELICS : [])];
-        const relics = [...campItemsFor(rulesVersion).filter((item) => item.kind === 'relic').map((item) => item.id), ...growing.map((relic) => relic.id).filter((id) => !owned.includes(id))];
+        // Rules 110 (`relic-rework-rules.ts`): a relic waits for the stops where it can pay (the Dial, for the Flurry).
+        const relics = [...campItemsFor(rulesVersion).filter((item) => item.kind === 'relic').map((item) => item.id), ...growing.map((relic) => relic.id).filter((id) => !owned.includes(id))]
+            .filter((id) => !isRelicId(id) || relicShelvedAt(id, floor, rulesVersion));
         return ['miss', 'peek', 'bomb', ...shuffleWithRng(rng, relics).slice(0, STOP_RELIC_OFFER)];
     }
     if (usesCampUpgrades({ runRulesVersion: rulesVersion })) return campItemsFor(rulesVersion).map(item => item.id);
@@ -234,7 +237,8 @@ export const storeOffer = (run: StoreRun): StoreOfferRow[] =>
         let blocked: StoreOfferRow['blocked'] = null;
         let essenceCost: number | undefined;
         let essenceHeld: number | undefined;
-        let body = item.body;
+        // Rules 110 (`relic-rework-rules.ts`): a relic says what it does on the run's rules.
+        let body = relicRework(run) && isRelicId(item.id) ? relicText(item.id, run).body : item.body;
         if (isElementalStoreId(item.id)) {
             const suit = storeElement(item.id);
             essenceCost = item.kind === 'focus' ? FOCUS_ESSENCE_COST : PRIME_ESSENCE_COST;
@@ -250,7 +254,12 @@ export const storeOffer = (run: StoreRun): StoreOfferRow[] =>
         }
         const rank = usesCampUpgrades(run) && isCampUpgrade(item.id) ? relicRank(run, item.id) : undefined;
         if (rank !== undefined && isCampUpgrade(item.id)) {
-            body = rank >= CAMP_UPGRADE_MAX_RANK ? `${campUpgradeBenefit(item.id, rank)}. Maximum rank.`
+            const reworked = relicRework(run) && (item.id === 'long_look' || item.id === 'tallow_candle');
+            body = rank >= CAMP_UPGRADE_MAX_RANK ? `${campUpgradeBenefit(item.id, rank, run)}. Maximum rank.`
+                // Rules 110 (`relic-rework-rules.ts`): a reworked relic not yet held says what it does; a rank says what it adds.
+                : reworked && rank === 0 ? relicText(item.id, run).body
+                : reworked && item.id === 'long_look' ? tr`Lights the partners after the first ${longLookMissesFrom110(rank)} → ${longLookMissesFrom110(rank + 1)} misses of every floor.`
+                : reworked ? tr`Lights the cards beside the first ${tallowCandleMatchesFrom110(rank)} → ${tallowCandleMatchesFrom110(rank + 1)} matches of every floor.`
                 : item.id === 'long_look' ? tr`Study time: +${rank} → +${rank + 1} seconds on every floor.`
                 : item.id === 'deep_pockets' ? tr`Miss capacity: ${4 + rank} → ${5 + rank}. Restores 1 miss now, lasting three floors.`
                 : item.id === 'tallow_candle' ? tr`Lights the cards beside the first ${rank} → ${rank + 1} matches of every floor.`

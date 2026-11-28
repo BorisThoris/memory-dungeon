@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { CURIO_RELIC_IDS, RELIC_IDS, relicText } from './run-relic-rules';
-import { RELIC_DESIGN, RELIC_GAMBLE_MIN_WIN_PER_LOSS, relicsDecide, RELICS_DECIDE_FROM } from './relic-design-rules';
+import { RELIC_DESIGN, RELIC_GAMBLE_MIN_WIN_PER_LOSS, relicDesign, relicsDecide, RELICS_DECIDE_FROM } from './relic-design-rules';
+import { RELIC_REWORK_FROM } from './relic-rework-rules';
 import type { RelicId } from './contracts';
 
 const sold: RelicId[] = RELIC_IDS.filter((id) => !CURIO_RELIC_IDS.includes(id));
@@ -50,5 +51,35 @@ describe('relics that decide the run (rules 109)', () => {
     it('starts at rules 109', () => {
         expect(relicsDecide({ runRulesVersion: RELICS_DECIDE_FROM - 1 })).toBe(false);
         expect(relicsDecide({ runRulesVersion: RELICS_DECIDE_FROM })).toBe(true);
+    });
+});
+
+describe('the relic rework (rules 110)', () => {
+    const at110 = { runRulesVersion: RELIC_REWORK_FROM };
+    const design = (id: RelicId) => relicDesign(id, RELIC_REWORK_FROM);
+
+    it('says every relic that is not a build-around piece in one clause (R4)', () => {
+        const long = sold.filter((id) => !design(id)?.buildAround).filter((id) => (relicText(id, at110).body.match(/\./g) ?? []).length > 1);
+        expect(long).toEqual([]);
+    });
+
+    it('declares a downside for every relic whose words name a cost, and none for the Glass Crown, which no longer takes a life (R10)', () => {
+        const all = RELIC_IDS.filter((id) => design(id) != null);
+        const costs = all.filter((id) => /fewer|costs? (a|one) life|lose/i.test(relicText(id, at110).body));
+        expect(costs.filter((id) => design(id)?.downside == null)).toEqual([]);
+        expect(design('glass_crown')?.downside).toBeUndefined();
+        expect(relicText('glass_crown', at110).body).not.toMatch(/fewer/i);
+        // Rules 109 still say what the Crown charged there.
+        expect(relicDesign('glass_crown', RELICS_DECIDE_FROM)?.downside).toBe('trade');
+    });
+
+    it('never names a fixed number of lives (R15)', () => {
+        expect(RELIC_IDS.filter((id) => /(two|three|four|five|six|seven|\d+) lives/i.test(relicText(id, at110).body))).toEqual([]);
+    });
+
+    it('rewords only the relics it reworks, and leaves the rules-109 words alone', () => {
+        const changed = RELIC_IDS.filter((id) => relicText(id, at110).body !== relicText(id, { runRulesVersion: RELICS_DECIDE_FROM }).body);
+        expect(changed.sort()).toEqual(['frenzy_dial', 'glass_crown', 'long_look', 'moss_heart', 'tallow_candle']);
+        expect(relicText('long_look', { runRulesVersion: RELICS_DECIDE_FROM }).body).toBe(relicText('long_look', {}).body);
     });
 });

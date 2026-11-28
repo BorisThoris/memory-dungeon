@@ -7,6 +7,7 @@ import { clearResolveState } from './run-timer-rules';
 import { runNonNegativeInteger } from './run-number-guards';
 import { relicRank, gildedChainGold } from './run-relic-rules';
 import { relicMissWaiver } from './relic-decide-rules';
+import { applyLongLookMiss, recordDeepPocketsPaid } from './relic-rework-rules';
 
 /**
  * The miss bank: the run's budget for being wrong, counted in misses - and, since 2026-09-24,
@@ -185,7 +186,13 @@ export const comboMissesEarned = (before: number, after: number): number => {
  * on the same turn has already left `playing`, and still banks what its last chain earned, so the
  * next floor opens with it.
  */
-export const applyMissBudget = (before: RunState, after: RunState): RunState => {
+export const applyMissBudget = (before: RunState, turned: RunState): RunState => {
+    if (turned.missBank == null) {
+        return turned;
+    }
+    const missedTurn = runNonNegativeInteger(turned.stats.mismatches) > runNonNegativeInteger(before.stats.mismatches);
+    // Rules 110 (`relic-rework-rules.ts`): Long Look lights where a miss's partners lie, whatever the miss costs.
+    const after = missedTurn ? applyLongLookMiss(before, turned, relicRank(turned, 'long_look')) : turned;
     if (after.missBank == null) {
         return after;
     }
@@ -222,7 +229,9 @@ export const applyMissBudget = (before: RunState, after: RunState): RunState => 
         const cost = Math.max(1, runNonNegativeInteger(after.stats.tries) - runNonNegativeInteger(before.stats.tries));
         let missBank = after.missBank;
         for (let spent = 0; spent < Math.min(cost, left); spent += 1) missBank = spendMiss(missBank);
-        return { ...after, missBank, missesSpentThisRun: (before.missesSpentThisRun ?? 0) + Math.min(cost, left) };
+        // Rules 110: a miss paid from the life Deep Pockets adds says so.
+        const paid = recordDeepPocketsPaid(after, left, missBankCap(after) - relicRank(after, 'deep_pockets'));
+        return { ...paid, missBank, missesSpentThisRun: (before.missesSpentThisRun ?? 0) + Math.min(cost, left) };
     }
     if (after.status !== 'playing') {
         return after;

@@ -58,7 +58,8 @@ import { layerKeyOf } from './board-layers-rules';
 import { BLUEPRINT_ORDER, BOSS_WILD_GOLD } from './boss-reward-rules';
 import { MISERS_VAULT_GOLD } from './relic-evolution-rules';
 import { RELICS_DECIDE_FROM } from './relic-design-rules';
-import { frenzyDialLivesLeft, MOSS_HEART_LIVES, TIDE_HEART_FREE_MISSES } from './relic-decide-rules';
+import { frenzyDialLivesLeft, MOSS_HEART_LIVES, relicLivesHeld, TIDE_HEART_FREE_MISSES } from './relic-decide-rules';
+import { LONG_LOOK_MISSES, RELIC_REWORK_FROM, TALLOW_CANDLE_MATCHES } from './relic-rework-rules';
 
 /**
  * The test hall: one small authored room per mechanic, the game-dev "flat" where every system can
@@ -192,6 +193,12 @@ export type TestHallRoomId =
     | 'bone-heart'
     | 'frenzy-dial-lives'
     | 'second-wind'
+    | 'moss-heart-holds'
+    | 'frenzy-dial-every-grab'
+    | 'tallow-candle-matches'
+    | 'long-look-partners'
+    | 'deep-pockets-paid'
+    | 'glass-crown-no-life'
     | 'stop-mercy'
     | 'restless-floor'
     | 'magpie'
@@ -2248,6 +2255,100 @@ const BASE_TEST_HALL_ROOMS: readonly TestHallRoom[] = [
         script: [
             { step: { do: 'miss', a: 'a-1', b: 'b-1' }, says: 'the first miss on an empty bank costs nothing: the run goes on', expect: (r) => (r.status === 'playing' && r.relicTriggers?.at(-1)?.id === 'second_wind' && r.relicTriggers.at(-1)?.effect === 'free_miss' ? null : `status ${r.status}, trigger ${JSON.stringify(r.relicTriggers?.at(-1))}`) },
             { step: { do: 'miss', a: 'a-1', b: 'c-1' }, says: 'the second ends the run', expect: (r) => (r.status === 'gameOver' && r.runEndReason === 'miss_budget' ? null : `status ${r.status}, reason ${r.runEndReason}`) }
+        ]
+    },
+    // The relic rework (`relic-rework-rules.ts`, rules 110).
+    {
+        id: 'moss-heart-holds',
+        title: 'Moss Heart: a life above the cap',
+        mechanic: `From rules 110 a Moss match on a full bank holds a life above the cap for the floor, ${MOSS_HEART_LIVES} lives a floor in all; a miss spends it before the bank.`,
+        graphMechanicIds: ['inventory.deciding_relics', 'economy.miss_bank'],
+        tryThis: 'You hold the Moss Heart and a full bank. Match a moss pair: the Heart holds a life above your cap. Miss: the held life goes, not one of yours. Miss again: one of yours goes.',
+        build: () => room(['m:m a:e n:m b:t', 'a:e o:m b:t m:m', 'n:m c:b o:m d:e', 'c:b d:e e:t e:t'], { misses: 5, run: { relics: ['moss_heart'], runRulesVersion: RELIC_REWORK_FROM } }),
+        script: [
+            { step: { do: 'match', pairKey: 'm' }, says: 'the bank is full, so the Heart holds the life above the cap, and the board is told', expect: (r) => (missesLeft(r) === missBankCap(r) && relicLivesHeld(r, 'moss_heart') === 1 && r.relicTriggers?.at(-1)?.id === 'moss_heart' && r.relicTriggers?.at(-1)?.effect === 'life' ? null : `misses ${missesLeft(r)}/${missBankCap(r)}, held ${relicLivesHeld(r, 'moss_heart')}, trigger ${JSON.stringify(r.relicTriggers?.at(-1))}`) },
+            { step: { do: 'miss', a: 'a-1', b: 'b-1' }, says: 'the miss spends the held life, not the bank', expect: (r, b) => (missesLeft(r) === missesLeft(b) && relicLivesHeld(r, 'moss_heart') === 0 && r.relicTriggers?.at(-1)?.id === 'moss_heart' && r.relicTriggers?.at(-1)?.effect === 'free_miss' ? null : `misses ${missesLeft(b)} -> ${missesLeft(r)}, held ${relicLivesHeld(r, 'moss_heart')}`) },
+            { step: { do: 'miss', a: 'a-1', b: 'c-1' }, says: 'the next miss costs a life from the bank', expect: (r, b) => (missesLeft(r) === (missesLeft(b) ?? 0) - 1 ? null : `misses ${missesLeft(b)} -> ${missesLeft(r)}`) }
+        ]
+    },
+    {
+        id: 'frenzy-dial-every-grab',
+        title: 'Frenzy Dial: every grab holds a life',
+        mechanic: 'From rules 110 every pair grabbed in a Flurry holds a life above the cap for the floor, up to three.',
+        graphMechanicIds: ['inventory.deciding_relics', 'board.flurry', 'economy.miss_bank'],
+        tryThis: 'You hold the Frenzy Dial and two lives. Grab a pair in the study: the Dial holds a life. Grab another: two. Then miss three times: the Dial pays twice, the bank the third.',
+        build: () =>
+            room(['a:e b:t c:m d:b', 'e:e f:t g:m h:b', 'a:e b:t c:m d:b', 'e:e f:t g:m h:b'], {
+                level: 14,
+                misses: 2,
+                run: { relics: ['frenzy_dial'], runRulesVersion: RELIC_REWORK_FROM, status: 'memorize', timerState: { ...createNewRun(0).timerState, memorizeRemainingMs: 20000 } }
+            }),
+        script: [
+            { step: { do: 'flurry', a: 'a-1', b: 'a-2' }, says: 'one grab: the Dial holds a life, and the board is told', expect: (r) => (frenzyDialLivesLeft(r) === 1 && r.relicTriggers?.at(-1)?.id === 'frenzy_dial' && r.relicTriggers?.at(-1)?.effect === 'life' ? null : `dial ${frenzyDialLivesLeft(r)}, trigger ${JSON.stringify(r.relicTriggers?.at(-1))}`) },
+            { step: { do: 'flurry', a: 'b-1', b: 'b-2' }, says: 'a second grab: two', expect: (r) => (frenzyDialLivesLeft(r) === 2 && r.flurryGrabsThisFloor === 2 ? null : `dial ${frenzyDialLivesLeft(r)}, grabs ${r.flurryGrabsThisFloor}`) },
+            { step: { do: 'flurry', a: 'c-1', b: 'd-1' }, says: 'a wrong tap ends the study, with no miss', expect: (r) => (r.status === 'playing' && missesLeft(r) === 2 && frenzyDialLivesLeft(r) === 2 ? null : `status ${r.status}, misses ${missesLeft(r)}, dial ${frenzyDialLivesLeft(r)}`) },
+            { step: { do: 'miss', a: 'c-1', b: 'd-1' }, says: 'the first miss spends one of the Dial\u2019s lives', expect: (r) => (missesLeft(r) === 2 && frenzyDialLivesLeft(r) === 1 ? null : `misses ${missesLeft(r)}, dial ${frenzyDialLivesLeft(r)}`) },
+            { step: { do: 'miss', a: 'g-1', b: 'h-1' }, says: 'the second spends the other', expect: (r) => (missesLeft(r) === 2 && frenzyDialLivesLeft(r) === 0 ? null : `misses ${missesLeft(r)}, dial ${frenzyDialLivesLeft(r)}`) },
+            { step: { do: 'miss', a: 'c-1', b: 'h-1' }, says: 'the third costs a life from the bank', expect: (r) => (missesLeft(r) === 1 ? null : `misses ${missesLeft(r)}`) }
+        ]
+    },
+    {
+        id: 'tallow-candle-matches',
+        title: 'Tallow Candle: a floor’s first matches',
+        mechanic: `From rules 110 the Tallow Candle lights the face-down cards beside each of a floor's first ${TALLOW_CANDLE_MATCHES} matches until the next flip; the next match lights nothing.`,
+        graphMechanicIds: ['inventory.relics', 'board.lantern_light'],
+        tryThis: `You hold the Tallow Candle. Match ${TALLOW_CANDLE_MATCHES} pairs: each lights the cards beside it. The next lights nothing.`,
+        build: () =>
+            room(['a:e b:t c:m d:b e:e', 'f:t g:m h:b i:e j:t', 'a:e b:t c:m d:b e:e', 'f:t g:m h:b i:e j:t'], { run: { relics: ['tallow_candle'], runRulesVersion: RELIC_REWORK_FROM } }),
+        // Probed: matches here pop a neighbouring pair now and then, so pairs gone outrun matches made; the Candle counts matches.
+        script: (['a', 'b', 'c', 'd', 'e', 'f'] as const).map((pairKey, index) =>
+            index < TALLOW_CANDLE_MATCHES
+                ? {
+                      step: { do: 'match' as const, pairKey },
+                      says: `match ${index + 1} lights the cards beside it, and the board is told`,
+                      expect: (r: RunState) => {
+                          const lit = r.lanternLitTileIds;
+                          const trigger = r.relicTriggers?.at(-1);
+                          return lit.length > 0 && trigger?.id === 'tallow_candle' && trigger.effect === 'light' && trigger.amount === lit.length ? null : `lit ${lit.join(',')}, trigger ${JSON.stringify(trigger)}`;
+                      }
+                  }
+                : { step: { do: 'match' as const, pairKey }, says: 'the next match lights nothing', expect: (r: RunState) => (r.lanternLitTileIds.length === 0 ? null : `lit ${r.lanternLitTileIds.join(',')}`) }
+        )
+    },
+    {
+        id: 'long-look-partners',
+        title: 'Long Look: a miss shows the partners',
+        mechanic: `From rules 110 a floor's first ${LONG_LOOK_MISSES} misses light the face-down partners of both cards turned until the next flip; the next miss lights nothing.`,
+        graphMechanicIds: ['inventory.relics', 'board.lantern_light'],
+        tryThis: 'You hold Long Look. Miss: the partners of both cards light up. Miss again: two more light. A third miss lights nothing.',
+        build: () => room(['a:e b:t c:m d:b', 'e:e f:t g:m h:b', 'a:e b:t c:m d:b', 'e:e f:t g:m h:b'], { misses: 4, run: { relics: ['long_look'], storePurchases: { long_look: 1 }, runRulesVersion: RELIC_REWORK_FROM } }),
+        script: [
+            { step: { do: 'miss', a: 'a-1', b: 'b-1' }, says: 'the miss lights where both partners lie, still costs its life, and the board is told', expect: (r) => (r.lanternLitTileIds.join(',') === 'a-2,b-2' && missesLeft(r) === 3 && r.relicTriggers?.at(-1)?.id === 'long_look' && r.relicTriggers?.at(-1)?.effect === 'reveal' ? null : `lit ${r.lanternLitTileIds.join(',')}, misses ${missesLeft(r)}, trigger ${JSON.stringify(r.relicTriggers?.at(-1))}`) },
+            { step: { do: 'miss', a: 'c-1', b: 'd-1' }, says: 'the second miss lights its partners too', expect: (r) => (r.lanternLitTileIds.join(',') === 'c-2,d-2' && r.relicUsesThisFloor?.long_look === LONG_LOOK_MISSES ? null : `lit ${r.lanternLitTileIds.join(',')}, uses ${r.relicUsesThisFloor?.long_look}`) },
+            { step: { do: 'miss', a: 'e-1', b: 'f-1' }, says: 'the third lights nothing: Long Look is spent for the floor', expect: (r, b) => (r.lanternLitTileIds.length === 0 && (r.relicTriggers ?? []).length === (b.relicTriggers ?? []).length ? null : `lit ${r.lanternLitTileIds.join(',')}`) }
+        ]
+    },
+    {
+        id: 'deep-pockets-paid',
+        title: 'Deep Pockets: the life it adds, spent',
+        mechanic: 'From rules 110 a miss paid from the life Deep Pockets adds above the cap says so on the board; a miss paid from the lives under it does not.',
+        graphMechanicIds: ['inventory.relics', 'economy.miss_bank'],
+        tryThis: 'You hold Deep Pockets and a full bank. Miss: the board says the life came out of your pocket. Miss again: an ordinary life goes, and nothing is said.',
+        build: () => room(['a:e b:t c:m d:b', 'a:e b:t c:m d:b'], { misses: 6, run: { relics: ['deep_pockets'], storePurchases: { deep_pockets: 1 }, runRulesVersion: RELIC_REWORK_FROM } }),
+        script: [
+            { step: { do: 'miss', a: 'a-1', b: 'b-1' }, says: 'the life spent was the one the relic adds, and the board says so', expect: (r) => (missesLeft(r) === missBankCap(r) - 1 && r.relicTriggers?.at(-1)?.id === 'deep_pockets' && r.relicTriggers?.at(-1)?.effect === 'cap' ? null : `misses ${missesLeft(r)}/${missBankCap(r)}, trigger ${JSON.stringify(r.relicTriggers?.at(-1))}`) },
+            { step: { do: 'miss', a: 'a-1', b: 'c-1' }, says: 'the next is an ordinary life, and nothing is said', expect: (r, b) => (missesLeft(r) === (missesLeft(b) ?? 0) - 1 && (r.relicTriggers ?? []).length === (b.relicTriggers ?? []).length ? null : `misses ${missesLeft(r)}, triggers ${(r.relicTriggers ?? []).length}`) }
+        ]
+    },
+    {
+        id: 'glass-crown-no-life',
+        title: 'Glass Crown: no life off the cap',
+        mechanic: 'From rules 110 the Glass Crown takes no life off the bank\'s cap; a clean floor still grows its streak.',
+        graphMechanicIds: ['inventory.deciding_relics', 'economy.miss_bank'],
+        tryThis: 'You hold the Glass Crown. Clear the floor without a miss: the bank holds as many lives as it would without the Crown, and the streak grows.',
+        build: () => room(['a:e b:t', 'b:t a:e'], { level: 3, misses: 3, run: { relics: ['glass_crown'], runRulesVersion: RELIC_REWORK_FROM } }),
+        script: [
+            { step: { do: 'clear' }, says: 'the cap is what it is without the Crown, and the streak grows', expect: (r) => (r.status === 'levelComplete' && missBankCap(r) === missBankCap({ ...r, relics: [] }) && missBankCap({ ...r, runRulesVersion: RELIC_REWORK_FROM - 1 }) === missBankCap(r) - 1 && r.cleanFloorStreak === 1 ? null : `status ${r.status}, cap ${missBankCap(r)} vs ${missBankCap({ ...r, relics: [] })}, streak ${r.cleanFloorStreak}`) }
         ]
     },
     {

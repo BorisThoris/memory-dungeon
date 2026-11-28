@@ -6,6 +6,7 @@ import { MISS_BANK_CAP, MISS_BANK_COMBO_RUNG, missBankCap, missesLeft } from './
 import { GILDED_CHAIN_GOLD, LONG_LOOK_MS, RELICS } from './run-relic-rules';
 import { buyStoreItem, runGold, storeOffer } from './run-store-rules';
 import { getMemorizeDurationForRun } from './scoring-rules';
+import { RELIC_REWORK_FROM } from './relic-rework-rules';
 import { makeRun, makeTile } from './test/game-fixtures';
 
 /*
@@ -71,12 +72,17 @@ describe('what each relic does', () => {
         expect(runGold(gilded)).toBe(GILDED_CHAIN_GOLD);
     });
 
-    it('Long Look: a second more to study, on every floor', () => {
-        const run = createNewRun(0, { runSeed: 7, gameMode: 'endless' });
+    it('Long Look: a second more to study, on every floor, through rules 109', () => {
+        const run = { ...createNewRun(0, { runSeed: 7, gameMode: 'endless' }), runRulesVersion: RELIC_REWORK_FROM - 1 };
         for (const level of [1, 8, 30]) {
             expect(getMemorizeDurationForRun({ ...run, relics: ['long_look'] }, level)).toBe(
                 getMemorizeDurationForRun(run, level) + LONG_LOOK_MS
             );
         }
+    });
+
+    it('Long Look: from rules 110 it lights a miss instead, and leaves the study as it is', () => {
+        const run = { ...createNewRun(0, { runSeed: 7, gameMode: 'endless' }), runRulesVersion: RELIC_REWORK_FROM };
+        for (const level of [1, 8, 30]) expect(getMemorizeDurationForRun({ ...run, relics: ['long_look'] }, level)).toBe(getMemorizeDurationForRun(run, level));
     });
 });
