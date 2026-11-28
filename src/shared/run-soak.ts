@@ -44,6 +44,7 @@ import { hasMutator } from './mutators';
 import { gildedChainGold, hasRelic, usesCampUpgrades, heldRelicIds, isRelicId, relicRank, relicSlotsFull, RELIC_IDS, RELIC_SLOTS, RELIC_SLOTS_FROM } from './run-relic-rules';
 import { createMulberry32, hashStringToSeed, pickRngIndex } from './rng';
 import { buyStoreItem, isStoreStopFloor, rollStoreStock, runGold, storeOffer, type StoreItemId, type StoreOfferRow } from './run-store-rules';
+import { scarceGold, STOP_INTEREST_CAP, STOP_INTEREST_PER } from './scarce-gold-rules';
 import { essenceOf, focusOf, isElementalStoreId, storeElement } from './elemental-loot-rules';
 import { TILE_SUITS } from './tile-suit-rules';
 import { isSingletonUtilityPairKey, isWildPairKey } from './tile-identity';
@@ -408,6 +409,14 @@ class SoakMemory {
     }
 }
 
+/**
+ * Where a run's gold came from (ST-1): the combo's rungs as they were climbed, the combo's clear bonus (rules 111,
+ * `scarce-gold-rules.ts`), the rest of the floor clear, the stop's interest, and everything else (the board's
+ * weather and odd cards, the Colossus, a boss's purse, the Gilded Chain).
+ */
+export type SoakGoldSource = 'combo' | 'comboClear' | 'clear' | 'interest' | 'board';
+export const SOAK_GOLD_SOURCES: readonly SoakGoldSource[] = ['combo', 'comboClear', 'clear', 'interest', 'board'];
+
 /** One stop, as the run arrived at it (ST-1): its gold against the shelf's prices, and what could help. */
 export interface SoakStopRecord {
     /** 0 for the run's first stop. */
@@ -418,6 +427,8 @@ export interface SoakStopRecord {
     gold: number;
     /** Median price of the relics on the shelf not already owned or maxed; 0 when there were none. */
     medianRelicPrice: number;
+    /** The prices of those relics, in shelf order (ST-1). */
+    relicPrices: number[];
     /** Median price of every row on the shelf. */
     medianPrice: number;
     affordableRelics: number;
@@ -553,6 +564,10 @@ export interface SoakRunReport {
     finalScore: number;
     /** The gold the combo's rungs paid (`combo-pay-rules.ts`, rules 106). */
     comboGoldPaid: number;
+    /** ST-1: the run's income by where it came from (`SoakGoldSource`), summed to `goldEarned`. */
+    goldBySource: Record<SoakGoldSource, number>;
+    /** The gold the run held when it ended: what it never spent. */
+    goldAtEnd: number;
     /** Every rise in misses left, summed: floor grants, chain grants and bought misses. */
     missesGranted: number;
     relicsBought: number;
@@ -1026,6 +1041,21 @@ export const SOAK_INVARIANTS: Readonly<Record<string, Check>> = {
         const price = storeOffer(before).find((row) => row.id === id)?.price ?? Number.NaN;
         return runGold(before) - runGold(run) === price ? null : `gold ${runGold(before)} -> ${runGold(run)} for ${id} at ${price}`;
     },
+    // Rules 111 (`scarce-gold-rules.ts`): interest is the stop's, capped, and off a stop only with the Interest Coin.
+    'interest is paid at a stop or with the Interest Coin, on the gold held, never past its cap': (before, run) => {
+        if (!before || run.status !== 'levelComplete' || before.status === 'levelComplete') return null;
+        const interest = run.lastLevelResult?.stopInterest;
+        if (!scarceGold(run)) return interest === undefined ? null : `rules ${run.runRulesVersion} recorded interest ${interest}`;
+        const paid = runNonNegativeInteger(interest);
+        if (paid > STOP_INTEREST_CAP) return `interest ${paid} over the cap ${STOP_INTEREST_CAP}`;
+        if (paid > 0 && !isStoreStopFloor(run.board?.level) && !hasRelic(run, 'interest_coin')) return `interest ${paid} off a stop without the Coin`;
+        return paid * STOP_INTEREST_PER <= runGold(run) ? null : `interest ${paid} on ${runGold(run)} gold held`;
+    },
+    'the combo’s clear bonus is part of what the clear paid': (before, run) => {
+        if (!before || run.status !== 'levelComplete' || before.status === 'levelComplete') return null;
+        const result = run.lastLevelResult;
+        return runNonNegativeInteger(result?.comboClearGold) <= runNonNegativeInteger(result?.goldEarned) ? null : `combo bonus ${result?.comboClearGold} of a clear paying ${result?.goldEarned}`;
+    },
     'elemental purchases spend exactly their essence and never create negative resources': (before, run, action) => {
         for (const suit of TILE_SUITS) {
             for (const value of [run.elementalEssence?.[suit] ?? 0, run.elementalFocus?.[suit] ?? 0]) {
@@ -1439,7 +1469,9 @@ export const soakRun = ({
             }
             case 'gold':
                 if (id === 'gilded_chain') return action === 'resolve' && gildedChainGold(next) > 0 && comboMissesEarned(before.stats.currentStreak, next.stats.currentStreak) > 0;
-                return next.status === 'levelComplete' && before.status !== 'levelComplete' && isStoreStopFloor(next.board?.level) && interestFor(before) > 0;
+                if (next.status !== 'levelComplete' || before.status === 'levelComplete') return false;
+                // Rules 111 (`scarce-gold-rules.ts`): every stop pays interest; the Coin's own is a clear's off the stop.
+                return scarceGold(next) ? !isStoreStopFloor(next.board?.level) && runNonNegativeInteger(next.lastLevelResult?.stopInterest) > 0 : isStoreStopFloor(next.board?.level) && interestFor(before) > 0;
             case 'score':
                 return action === 'resolve' && relicScoreFactors(next).some((factor) => factor.id === id && factor.factor > 1);
             default:
@@ -1447,6 +1479,27 @@ export const soakRun = ({
         }
     };
     for (const id of RELIC_IDS) ledgerOf(id);
+    // ST-1: every rise in the purse, by where it came from. Reads only the runs, so no die moves.
+    const goldBySource: Record<SoakGoldSource, number> = { combo: 0, comboClear: 0, clear: 0, interest: 0, board: 0 };
+    const sortGold = (before: RunState, next: RunState, rungGold: number): void => {
+        const gained = runGold(next) - runGold(before);
+        if (gained <= 0) return;
+        const take = (source: SoakGoldSource, amount: number, left: number): number => {
+            const taken = Math.max(0, Math.min(left, amount));
+            goldBySource[source] += taken;
+            return left - taken;
+        };
+        let left = take('combo', rungGold, gained);
+        if (next.status === 'levelComplete' && before.status !== 'levelComplete') {
+            const result = next.lastLevelResult;
+            // The stop's interest as the clear recorded it (rules 111); before, the Interest Coin's, read off the run.
+            left = take('interest', result?.stopInterest ?? (isStoreStopFloor(next.board?.level) ? interestFor(before) : 0), left);
+            const comboClear = runNonNegativeInteger(result?.comboClearGold);
+            left = take('comboClear', comboClear, left);
+            left = take('clear', runNonNegativeInteger(result?.goldEarned) - comboClear, left);
+        }
+        take('board', left, left);
+    };
     const stops: SoakStopRecord[] = [];
     let fourthRelicStop: number | null = null;
     const lastStopBought = new Map<RelicId, number>();
@@ -1548,7 +1601,9 @@ export const soakRun = ({
             violations.push({ seed, player: playerName, floor: run.board?.level ?? 0, step, action, invariant });
         }
         goldEarned += Math.max(0, runGold(next) - runGold(run));
-        comboGoldPaid += Math.max(0, runNonNegativeInteger(next.comboRungGold) - runNonNegativeInteger(run.comboRungGold));
+        const rungGold = Math.max(0, runNonNegativeInteger(next.comboRungGold) - runNonNegativeInteger(run.comboRungGold));
+        comboGoldPaid += rungGold;
+        sortGold(run, next, rungGold);
         missesGranted += Math.max(0, (missesLeft(next) ?? 0) - (missesLeft(run) ?? 0));
         relicsBought += Math.max(0, (next.relics ?? []).length - (run.relics ?? []).length);
         focusesForged += TILE_SUITS.reduce((sum, suit) => sum + Math.max(0, focusOf(next, suit) - focusOf(run, suit)), 0);
@@ -1678,6 +1733,7 @@ export const soakRun = ({
                     clearsAtStop: floorsCleared,
                     gold: runGold(run),
                     medianRelicPrice: median(relicRows.map((row) => row.price)),
+                    relicPrices: relicRows.map((row) => row.price),
                     medianPrice: median(shelf.map((row) => row.price)),
                     affordableRelics: sold.filter((row) => isRelicId(row.id)).length,
                     helpfulAffordable: sold.filter(rowHelpsSurvive).length,
@@ -2005,6 +2061,8 @@ export const soakRun = ({
         goldEarned,
         finalScore: run.stats.totalScore,
         comboGoldPaid,
+        goldBySource,
+        goldAtEnd: runGold(run),
         missesGranted,
         relicsBought,
         focusesForged,

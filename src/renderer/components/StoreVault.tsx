@@ -14,6 +14,7 @@ import { relicDefinition } from '../../shared/run-relic-rules';
 import { availableEvolutions, EVOLUTION_PRICE } from '../../shared/relic-evolution-rules';
 import type { BlueprintId } from '../../shared/boss-reward-rules';
 import { EVOLUTION_LINES } from '../copy/relicEvolutionCopy';
+import { scarceGold, STOP_INTEREST_CAP, STOP_INTEREST_PER } from '../../shared/scarce-gold-rules';
 
 interface StoreVaultProps {
     run: RunState;
@@ -45,6 +46,8 @@ const StoreVault = ({ run, floor, onBuy, onDescend, onEvolve, onFuse }: StoreVau
     const build = relicScoreFactors(run);
     const evolutions = availableEvolutions(run);
     const fusions = availableFusions(run);
+    // Rules 111 (`scarce-gold-rules.ts`): the interest this stop paid as it opened, as the clear recorded it.
+    const interest = scarceGold(run) ? run.lastLevelResult?.stopInterest : undefined;
 
     useModalFocusTrap({
         containerRef: rootRef,
@@ -77,11 +80,16 @@ const StoreVault = ({ run, floor, onBuy, onDescend, onEvolve, onFuse }: StoreVau
             <p className={styles.subtitle} data-testid="store-subtitle" id={subtitleId}>
                 {COMPONENT_PROSE.storeVaultBuildYourRunOr}
             </p>
+            {interest !== undefined ? (
+                <p className={styles.subtitle} data-testid="store-interest">
+                    {tr`Interest +${interest} gold: the stop pays 1 for every ${STOP_INTEREST_PER} gold you hold as it opens, up to ${STOP_INTEREST_CAP}.`}
+                </p>
+            ) : null}
             <div className={styles.scroll} ref={spotsRef} data-testid="store-rows">
                 {build.length > 0 ? (
                     <p className={styles.subtitle} data-testid="store-build">
                         {tr.s("Your build:")} {build.map((entry) => `${snowballRelicTitle(run, entry.id, relicDefinition(entry.id).title)} ×${entry.factor.toFixed(2)}`).join(' · ')}
-                        {(run.runRulesVersion ?? 0) >= BUILD_PAYS_FROM ? tr` · every match and every clear’s gold ×${relicScoreMultiplier(run).toFixed(2)}` : null}
+                        {scarceGold(run) ? tr` · every match’s score ×${relicScoreMultiplier(run).toFixed(2)}` : (run.runRulesVersion ?? 0) >= BUILD_PAYS_FROM ? tr` · every match and every clear’s gold ×${relicScoreMultiplier(run).toFixed(2)}` : null}
                     </p>
                 ) : null}
                 {fusions.length > 0 ? <section className={styles.section} aria-label={tr.s("Fusions")}>

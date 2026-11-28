@@ -2,6 +2,7 @@ import { chainMomentum, chainTierRungs, getChainTier, runChainMomentumPairs, run
 import { chainRungScoreMultiplier } from './chain-rung-value-rules';
 import type { RunState } from './contracts';
 import { runNonNegativeInteger } from './run-number-guards';
+import { COMBO_RUNG_GOLD_FROM_111, scarceGold } from './scarce-gold-rules';
 
 /**
  * The combo pays (rules 106, 2026-10-30).
@@ -40,13 +41,20 @@ export const comboMultiplierFor = (momentum: number, pairsOnFloor: number | null
 };
 
 /** The steps of the ladder up to this multiplier: x1 is the first, x2, x4, x8 the next three, then one a step. */
-const comboStep = (multiplier: number): number => {
+export const comboStep = (multiplier: number): number => {
     const fever = chainRungScoreMultiplier('fever');
     if (multiplier >= fever) return 3 + (multiplier - fever);
     if (multiplier >= chainRungScoreMultiplier('sharp')) return 2;
     if (multiplier >= chainRungScoreMultiplier('clean')) return 1;
     return 0;
 };
+
+/**
+ * The steps of the best rung a floor reached (rules 111, `scarce-gold-rules.ts`): its best streak, or the momentum it
+ * cleared on if that stood higher, as steps of the ladder - one per rung past Fever too, without end.
+ */
+export const comboClearSteps = (bestChain: number, clearMomentum: number, pairsOnFloor: number | null | undefined): number =>
+    comboStep(comboMultiplierFor(Math.max(runNonNegativeInteger(bestChain), runNonNegativeInteger(clearMomentum)), pairsOnFloor));
 
 /** The run's live multiplier: what its next match would be paid at if the streak held where it stands. */
 export const runComboMultiplier = (run: Pick<RunState, 'stats' | 'board' | 'runRulesVersion'> & ChainMomentumRun): number =>
@@ -61,7 +69,8 @@ export const comboRungGold = (
     const pairs = after.board?.pairCount ?? null;
     const from = comboStep(comboMultiplierFor(chainMomentum(runLadderChain(before), runChainMomentumPairs(before)), pairs));
     const to = comboStep(comboMultiplierFor(chainMomentum(runLadderChain(after), runChainMomentumPairs(after)), pairs));
-    return Math.max(0, to - from) * COMBO_RUNG_GOLD;
+    // Rules 111 (`scarce-gold-rules.ts`): the combo is the purse, and a rung pays more.
+    return Math.max(0, to - from) * (scarceGold(after) ? COMBO_RUNG_GOLD_FROM_111 : COMBO_RUNG_GOLD);
 };
 
 /**

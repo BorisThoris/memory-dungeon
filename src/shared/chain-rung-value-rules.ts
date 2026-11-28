@@ -75,7 +75,8 @@ export const CHAIN_RUNG_PAIRS: Readonly<Record<ChainTier, number>> = {
 export const CHAIN_RUNG_PAIRS_TOLERANCE = 0.6;
 
 /** What a break at this rung multiplies its score by: the ladder as the player is paid it. */
-export const chainRungScoreMultiplier = (tier: ChainTier): number => CHAIN_RUNG_SCORE_MULTIPLIER[tier];
+// Read through the live binding at call time: floor-clear-transition reaches this module inside an import cycle of chunk-break-rules.
+export const chainRungScoreMultiplier = (tier: ChainTier): number => CHAIN_MULT[tier];
 
 /** The pairs a break at this rung takes, for the sentence that explains the multiplier. */
 export const chainRungPairs = (tier: ChainTier): number => CHAIN_RUNG_PAIRS[tier];

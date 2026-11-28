@@ -29,8 +29,9 @@ import { FLURRY_FROM, flurryPress } from './flurry-rules';
 import { canAimMeteor, callMeteor } from './meteor-rules';
 import { applyMissBudget, missBankCap, missesLeft, missBankFloorGrant } from './miss-bank';
 import { canReprise, reprise } from './reprise-rules';
-import { buyStoreItem, isStoreStopFloor, runGold, storeOffer, type StoreItemId } from './run-store-rules';
-import { applyFusion, AWAKENING_FROM, FUSION_PRICE, FUSIONS_FROM, HEART_AWAKENS_AT, isAwake, isSnowballRelicId, relicScoreMultiplier, SNOWBALL_RELICS_FROM } from './snowball-relic-rules';
+import { buyStoreItem, isStoreStopFloor, runGold, storeOffer, storePrice, type StoreItemId } from './run-store-rules';
+import { COMBO_CLEAR_GOLD_PER_STEP, COMBO_RUNG_GOLD_FROM_111, RELIC_PRICE_SCALE, SCARCE_GOLD_FROM, SCARCE_PAR_GOLD_CAP, STOP_INTEREST_CAP, stopInterestFor, SUPPLY_PRICE_SCALE } from './scarce-gold-rules';
+import { applyFusion, AWAKENING_FROM, buildPaidGold, FUSION_PRICE, FUSIONS_FROM, HEART_AWAKENS_AT, interestFor, isAwake, isSnowballRelicId, relicScoreMultiplier, SNOWBALL_RELICS_FROM } from './snowball-relic-rules';
 import { getMemorizeDurationForRun } from './scoring-rules';
 import { anchorMarkedTileId } from './n-back-anchor-rules';
 import { orthogonalNeighbourIndices } from './skittish-cards-rules';
@@ -200,6 +201,10 @@ export type TestHallRoomId =
     | 'deep-pockets-paid'
     | 'glass-crown-no-life'
     | 'stop-mercy'
+    | 'combo-income'
+    | 'stop-interest'
+    | 'interest-coin-every-floor'
+    | 'relic-prices-by-act'
     | 'restless-floor'
     | 'magpie'
     | 'score-glint'
@@ -2367,6 +2372,101 @@ const BASE_TEST_HALL_ROOMS: readonly TestHallRoom[] = [
                     missesLeft(r) === (missesLeft(b) ?? 0) + 1 && runGold(r) === 0 && r.storeMercyFloor === b.board?.level && storeOffer(r).find((row) => row.id === 'miss')?.blocked === 'gold'
                         ? null
                         : `misses ${missesLeft(b)} -> ${missesLeft(r)}, gold ${runGold(b)} -> ${runGold(r)}, mercy ${r.storeMercyFloor}, row ${JSON.stringify(storeOffer(r).find((row) => row.id === 'miss'))}`
+            }
+        ]
+    },
+    {
+        id: 'combo-income',
+        title: 'The combo is the purse',
+        mechanic: 'From rules 111 each rung the combo climbs pays two gold, and the clear pays three for every step of the best rung the floor reached. The clear pays nothing flat, and the relic build multiplies score only.',
+        graphMechanicIds: ['board.chain_chunk_fever', 'economy.gold'],
+        tryThis: 'You wear the Minted Halo and your combo stands at two. Match a: Clean, two gold. Match b: Sharp, two more. Miss, then clear the floor: the clear pays for Sharp, the best rung you reached, not for where the combo ended.',
+        build: () => room(['a:e b:t c:m d:b', 'd:b c:m b:t a:e'], { streak: 2, run: { gold: 0, relics: ['minted_halo'], runRulesVersion: SCARCE_GOLD_FROM } }),
+        script: [
+            {
+                step: { do: 'match', pairKey: 'a' },
+                says: 'Clean: the rung pays two gold',
+                expect: expectAll(isGone('a'), goldIs(COMBO_RUNG_GOLD_FROM_111), (r) => (runComboMultiplier(r) === 2 ? null : `multiplier x${runComboMultiplier(r)}`))
+            },
+            {
+                step: { do: 'match', pairKey: 'b' },
+                says: 'Sharp: another two',
+                expect: expectAll(isGone('b'), goldIs(2 * COMBO_RUNG_GOLD_FROM_111), (r) => (runComboMultiplier(r) === 4 ? null : `multiplier x${runComboMultiplier(r)}`))
+            },
+            {
+                step: { do: 'miss', a: 'c-1', b: 'd-1' },
+                says: 'the miss pays nothing and the combo falls to x1',
+                expect: expectAll(goldIs(2 * COMBO_RUNG_GOLD_FROM_111), (r) => (runComboMultiplier(r) === 1 ? null : `multiplier x${runComboMultiplier(r)}`))
+            },
+            {
+                step: { do: 'clear' },
+                says: 'the clear pays three gold for each of Sharp’s two steps, plus at most three for turns under par; the Halo multiplies score, not the clear',
+                expect: (r) => {
+                    const result = r.lastLevelResult;
+                    const combo = result?.comboClearGold ?? -1;
+                    const par = (result?.goldEarned ?? 0) - combo;
+                    return r.status === 'levelComplete' && combo === 2 * COMBO_CLEAR_GOLD_PER_STEP && par >= 0 && par <= SCARCE_PAR_GOLD_CAP && relicScoreMultiplier(r) > 1 && buildPaidGold(r, 100) === 100
+                        ? null
+                        : `status ${r.status}, combo bonus ${combo}, rest ${par}, build x${relicScoreMultiplier(r).toFixed(2)} pays 100 -> ${buildPaidGold(r, 100)}`;
+                }
+            }
+        ]
+    },
+    {
+        id: 'stop-interest',
+        title: 'The stop pays interest',
+        mechanic: 'From rules 111 every stop pays one gold for every five held as it opens, up to ten; a floor that is not a stop pays none.',
+        graphMechanicIds: ['progression.store_stop', 'economy.gold'],
+        tryThis: 'Clear floor 3 holding 23 gold: the stop opens with interest on all you hold, and says so. Descend and clear floor 4: no stop, no interest.',
+        build: () => room(['a:e b:t', 'b:t a:e'], { level: 3, run: { gold: 23, runRulesVersion: SCARCE_GOLD_FROM } }),
+        script: [
+            {
+                step: { do: 'clear' },
+                says: 'the stop opens and pays one gold for every five held, the clear’s own pay counted',
+                expect: (r) => {
+                    const interest = r.lastLevelResult?.stopInterest ?? -1;
+                    const held = runGold(r) - interest;
+                    return r.status === 'levelComplete' && interest >= 4 && interest === stopInterestFor(held) && interest <= STOP_INTEREST_CAP ? null : `status ${r.status}, interest ${interest} on ${held}`;
+                }
+            },
+            { step: { do: 'advance' }, says: 'floor 4 opens', expect: (r) => (r.board?.level === 4 ? null : `floor ${r.board?.level}`) },
+            { step: { do: 'study' }, says: 'the study ends', expect: statusIs('playing') },
+            { step: { do: 'clear' }, says: 'floor 4 is not a stop: its clear pays no interest', expect: (r) => (r.status === 'levelComplete' && r.lastLevelResult?.stopInterest === 0 ? null : `status ${r.status}, interest ${r.lastLevelResult?.stopInterest}`) }
+        ]
+    },
+    {
+        id: 'interest-coin-every-floor',
+        title: 'The Interest Coin pays every floor',
+        mechanic: 'From rules 111 the Interest Coin pays the stop’s interest on every floor’s clear, not only at the stop - capped the same way.',
+        graphMechanicIds: ['inventory.relics', 'economy.gold'],
+        tryThis: 'You hold the Interest Coin and 80 gold on floor 4, which is not a stop. Clear it: interest, up to its cap of ten.',
+        build: () => room(['a:e b:t', 'b:t a:e'], { level: 4, run: { gold: 80, relics: ['interest_coin'], runRulesVersion: SCARCE_GOLD_FROM } }),
+        script: [
+            {
+                step: { do: 'clear' },
+                says: 'the clear pays the full interest, ten, though floor 4 is no stop',
+                expect: (r) => (r.status === 'levelComplete' && r.lastLevelResult?.stopInterest === STOP_INTEREST_CAP && interestFor(r) === 0 ? null : `status ${r.status}, interest ${r.lastLevelResult?.stopInterest}`)
+            }
+        ]
+    },
+    {
+        id: 'relic-prices-by-act',
+        title: 'Prices climb by act',
+        mechanic: 'From rules 111 a relic costs nine times its old price at the Gate’s stops, and more each act after: twice that in the Living Dungeon, three and a half in the Deep, four in the Abyss. A supply costs five times its old price, by the same steps.',
+        graphMechanicIds: ['progression.store_stop', 'economy.gold'],
+        tryThis: 'Clear floor 3 and read the prices on the shelf; then compare a stop in the Living Dungeon.',
+        build: () => room(['a:e b:t', 'b:t a:e'], { level: 3, run: { gold: 0, runRulesVersion: SCARCE_GOLD_FROM } }),
+        script: [
+            {
+                step: { do: 'clear' },
+                says: 'the Gate’s stop: a life costs 20, a relic nine times its old price; the same shelf a floor into the Living Dungeon costs twice that',
+                expect: (r) => {
+                    const life = storePrice(r, 'miss');
+                    const living = { ...r, board: { ...r.board!, level: 12 } };
+                    return life === 4 * SUPPLY_PRICE_SCALE && storePrice(r, 'long_look') === 8 * RELIC_PRICE_SCALE && storePrice(living, 'long_look') === 2 * 8 * RELIC_PRICE_SCALE && storePrice(living, 'miss') === 2 * 4 * SUPPLY_PRICE_SCALE
+                        ? null
+                        : `life ${life}, Long Look ${storePrice(r, 'long_look')}, Living Dungeon ${storePrice(living, 'long_look')} / ${storePrice(living, 'miss')}`;
+                }
             }
         ]
     },

@@ -11,6 +11,7 @@ import { MAX_DEPTH } from '../src/shared/depth-rules';
 import { INFORMED_SOAK_PLAYERS, SOAK_PLAYERS, soakRun } from '../src/shared/run-soak';
 import { runRelicValue } from './soak-relic-value';
 import { runStoreAblation } from './soak-store-ablation';
+import { formatSoakEconomy } from './soak-economy-report';
 
 const argv = process.argv.slice(2);
 // `yarn soak --ablate-store`: the same seeds with the store on and off, paired (`scripts/soak-store-ablation.ts`).
@@ -60,6 +61,8 @@ for (const [name, player] of ablate || relicValue ? [] : Object.entries({ ...SOA
         process.stdout.write(`  by depth: ${byDepth.join('; ')}
 `);
     }
+    // ST-1: gold at each stop against the shelf, the fourth relic, where the gold came from.
+    process.stdout.write(`${formatSoakEconomy(name, reports).join('\n')}\n`);
     for (const violation of found.slice(0, 10)) {
         process.stdout.write(`  ${JSON.stringify(violation)}\n`);
     }

@@ -1,5 +1,7 @@
 import { depthHas } from './depth-rules';
-import { awakenGrownRelics, buildPaidGold, floorKeepsCrown, interestFor, nextCleanFloorStreak, SNOWBALL_RELICS_FROM } from './snowball-relic-rules';
+import { awakenGrownRelics, buildPaidGold, clearInterestFor, floorKeepsCrown, interestFor, nextCleanFloorStreak, SNOWBALL_RELICS_FROM } from './snowball-relic-rules';
+import { comboClearGold, scarceGold, scarceParGold } from './scarce-gold-rules';
+import { comboClearSteps } from './combo-pay-rules';
 import { sealSpiralRings, spiralHolds } from './spiral-rules';
 import { SLEEPER_RULES_FROM, wakeAllSleepers } from './sleeper-rules';
 import { applyBossReward, offersBossDoors } from './boss-reward-rules';
@@ -20,7 +22,7 @@ import { getFloorClearObjectiveResult } from './secondary-objective-rules';
 import { clearResolveState } from './run-timer-rules';
 import { normalizeSessionStats } from './session-stats-rules';
 import { runNonNegativeInteger } from './run-number-guards';
-import { getChainTier, higherChainTier, runChainMomentumPairs, runLadderChain } from './chain-tier-rules';
+import { chainMomentum, getChainTier, higherChainTier, runChainMomentumPairs, runLadderChain } from './chain-tier-rules';
 import { floorClearGold, isStoreStopFloor, rollStoreStock, runGold } from './run-store-rules';
 import { realmClearGold, rollRealmDoors, runRealmId, runRealmSecondaryId, runRealmSeverity } from './realm-rules';
 import { realmAttunementLevel, realmCarryoverAtClear } from './realm-carryover-rules';
@@ -128,16 +130,22 @@ export const finalizeLevel = (run: RunState, clearedBoard: BoardState): RunState
     // A realm's weather multiplies it: the harder the door the floor was entered by, the more it pays.
     const realmId = runRealmId(run);
     const goldDoubled = hasRelic(run, 'misers_purse');
+    // Rules 111 (`scarce-gold-rules.ts`): the clear pays the combo's best rung and the turns under par, nothing flat.
+    const scarce = scarceGold(run);
+    const comboSteps = scarce ? comboClearSteps(run.bestChainThisFloor, chainMomentum(runLadderChain({ ...run, stats }), runChainMomentumPairs(run)), board.pairCount) : 0;
+    const comboBase = comboClearGold(comboSteps);
+    const clearBase = scarce
+        ? comboBase + scarceParGold(floorBonus.turnsUnderPar)
+        // The build pays (rules 101): the clear's gold through every held relic's factor.
+        : buildPaidGold(run, floorClearGold({ tier: momentumBonus.tier, turnsUnderPar: floorBonus.turnsUnderPar }));
     const goldEarned = misersPurseGold(
         run,
-        realmClearGold(
-            // The build pays (rules 101): the clear's gold through every held relic's factor.
-            buildPaidGold(run, floorClearGold({ tier: momentumBonus.tier, turnsUnderPar: floorBonus.turnsUnderPar })),
-            realmId ? runRealmSeverity(run) : null,
-            runRealmSecondaryId(run) != null,
-            realmAttunementLevel(run, realmId)
-        )
+        realmClearGold(clearBase, realmId ? runRealmSeverity(run) : null, runRealmSecondaryId(run) != null, realmAttunementLevel(run, realmId))
     );
+    // The combo's part of the clear, after the realm and the Purse multiplied it with the rest.
+    const comboClear = scarce && clearBase > 0 ? Math.floor((goldEarned * comboBase) / clearBase) : 0;
+    // Interest (rules 111): the stop's, on the gold held once the clear has paid; with the Interest Coin, every floor's.
+    const interest = clearInterestFor(run, runGold(run) + goldEarned, isStoreStopFloor(board.level));
     // What the floor sends on: smoke, chill, and the attunement a clean clear earned.
     const carryover = realmCarryoverAtClear(run, realmId, turnsTaken, parTurns);
     const lastLevelResult = createFloorClearLevelResult({
@@ -193,7 +201,7 @@ export const finalizeLevel = (run: RunState, clearedBoard: BoardState): RunState
         },
         peakChainTierThisRun: higherChainTier(run.peakChainTierThisRun, floorChainTier),
         // The Interest Coin (`snowball-relic-rules.ts`) pays at a stop, on the gold held as it opens.
-        gold: runGold(run) + goldEarned + (isStoreStopFloor(board.level) ? interestFor(run) : 0),
+        gold: runGold(run) + goldEarned + (isStoreStopFloor(board.level) ? interestFor(run) : 0) + interest,
         // The Glass Crown's count: floors in a row cleared without a try spent.
         ...((run.runRulesVersion ?? 0) >= SNOWBALL_RELICS_FROM ? { cleanFloorStreak: nextCleanFloorStreak(run, floorKeepsCrown(run, tries)) } : {}),
         ...(usesElementalLoot(run) ? { elementalEssence: addEssence(run.elementalEssence, elementalDrops) } : {}),
@@ -218,6 +226,7 @@ export const finalizeLevel = (run: RunState, clearedBoard: BoardState): RunState
             ...lastLevelResult,
             goldEarned,
             ...(goldDoubled && goldEarned > 0 ? { goldDoubled: true } : {}),
+            ...(scarce ? { comboClearGold: comboClear, stopInterest: interest } : {}),
             ...(usesElementalLoot(run) ? { elementalDrops } : {}),
             ...(floorChainTier === 'none' ? {} : { chainTier: floorChainTier }),
             ...(realmId
