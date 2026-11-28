@@ -297,6 +297,24 @@ base (`--seed-base=777001`), both players pooled: no relic flagged, the depth re
   and power rated apart), R10 (no gamble is on the shelf yet; the design rules hold any future one to 3:1 on a streak),
   R13 (the replay record counts restarts; test-pace runs record none).
 
+**Rules 112, relics on a streak (`relic-streak-rules.ts`, 2026-11-29).** Measured per player on both seed bases
+(`yarn soak --relic-value`, 200 seeds; the report now prints R9 per player and an R10 section):
+- **Tide Heart.** Every floor 4-8 deals Tide cards (200 of 200); what was rare was the miss (the careful player missed
+  on one floor 4 in nine), so a shelf rule could not help. It now forgives a floor's first Tide miss (two before) and
+  its first Tide match shows a face-down Tide pair. R9: median 1 floor (average), 2 (careful), on both bases.
+  Shown pairs alone measured under a floor with an interval reaching zero; two misses forgiven plus the pair sat at
+  the edge of dominant.
+- **Frenzy Dial.** Every three matches in a row hold a life above the cap for the floor, up to two; every stop shelves
+  it. Average player +1.35 / +1.25 floors (was +0.23 / +0.16).
+- **Tallow Candle.** A floor's first three matches, not four: average player +1.47 / +1.41 (was +1.67 / +2.81, dominant
+  on the second base).
+- **Gambler's Purse (R10).** A floor cleared at Sharp or better holds two more lives above the cap on the next floor; a
+  miss at Sharp or better costs a life more; shelved only after a floor cleared without a miss. Lives won per life lost:
+  5.2-19.8 to 1 across players, buyers and seed bases. Taken when offered: planned buyer 26-44%, random 14-26%, value
+  6-15%. Average player +0.77 / +0.79 floors.
+- Per player on both bases no relic is flagged but the Bone Heart for the average player on the default base (+0.55,
+  interval touching zero; it was -0.05 at rules 111).
+
 ST-0 is first because nothing else matters until the store changes the run. ST-2 and ST-3 together are the minimum
 that makes the store a decision. ST-4 is the content that makes it worth
 coming back to. Everything ships behind a rules version, so the old shelves stay replayable.
