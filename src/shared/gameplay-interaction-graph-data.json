@@ -1871,6 +1871,7 @@
             "role": "from_rules_109_the_hearts_the_dial_and_second_wind_light_or_show_cards_give_lives_back_or_forgive_a_miss_within_the_floor",
             "evidence": [
                 "src/shared/relic-decide-rules.ts",
+                "src/shared/relic-streak-rules.ts",
                 "src/shared/relic-match-rules.ts",
                 "src/shared/relic-trigger-log.ts",
                 "src/shared/miss-bank.ts",
@@ -1885,10 +1886,13 @@
                 "relicUsesThisFloor",
                 "relicTriggers",
                 "missBank",
+                "tideHeartShownThisFloor",
+                "lastLevelResult",
                 "runSeed"
             ],
             "writes": [
                 "missBank",
+                "tideHeartShownThisFloor",
                 "lanternLitTileIds",
                 "relicUsesThisFloor",
                 "relicTriggers"
