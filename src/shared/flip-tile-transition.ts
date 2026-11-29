@@ -5,6 +5,7 @@ import { computeFlipResolveDelayMs, tilesArePairMatch } from './scoring-rules';
 import { runFilteredStringArrayOrNull } from './run-array-guards';
 import { isTileFlipBlocked, shedSnow } from './realm-weather-rules';
 import { isTripleKey, pendingTripleKey, tilesMatchOnBoard } from './match-rule-rules';
+import { onPoolFlip } from './relic-pool-rules';
 
 interface FlipTileTransitionDeps {
     finalizeLevel: (run: RunState, board: BoardState) => RunState;
@@ -132,7 +133,8 @@ export const createFlipTileTransition = (_deps: FlipTileTransitionDeps) =>
 
         // The first flip of a masked card drops its mask (`mask-rules.ts`), and the floor counts it.
         const turned = board.tiles.find((candidate) => candidate.id === tileId);
-        return {
+        // Rules 114 (`relic-pool-rules.ts`): the pool's relics answer the flip (Chalk Mark's first card).
+        return onPoolFlip(run, {
             ...(turned ? unmaskOnFlip(runAfterFlashClear, turned) : runAfterFlashClear),
             peekRevealedTileIds,
             status: flippedTileIds.length >= 2 && !opensThree ? 'resolving' : 'playing',
@@ -148,5 +150,5 @@ export const createFlipTileTransition = (_deps: FlipTileTransitionDeps) =>
                 ...runAfterFlashClear.timerState,
                 resolveRemainingMs
             }
-        };
+        }, tileId);
     };

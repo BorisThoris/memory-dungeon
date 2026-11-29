@@ -3,6 +3,7 @@ import { CURIO_RELIC_IDS, RELIC_IDS, relicText, STREAK_RELICS } from './run-reli
 import { RELIC_DESIGN, relicDesign, relicsDecide, RELICS_DECIDE_FROM } from './relic-design-rules';
 import { RELIC_REWORK_FROM } from './relic-rework-rules';
 import { RELIC_STREAK_FROM } from './relic-streak-rules';
+import { RELIC_POOL_FROM, RELIC_POOL_IDS } from './relic-pool-rules';
 import type { RelicId } from './contracts';
 
 /** The least a gamble may pay for each unit it can take (R10: most players refuse below 3:1 to 4:1). */
@@ -10,8 +11,11 @@ const RELIC_GAMBLE_MIN_WIN_PER_LOSS = 3;
 
 /** The relics only the rules-112 shelf sells (`relic-streak-rules.ts`): the rules-109 and -110 tables never list them. */
 const STREAK_RELIC_IDS: readonly RelicId[] = STREAK_RELICS.map((relic) => relic.id);
-const sold: RelicId[] = RELIC_IDS.filter((id) => !CURIO_RELIC_IDS.includes(id) && !STREAK_RELIC_IDS.includes(id));
-const soldAt112: RelicId[] = RELIC_IDS.filter((id) => !CURIO_RELIC_IDS.includes(id));
+/** The relic pool's new relics (`relic-pool-rules.ts`, rules 114): no table before rules 114 lists them. */
+const POOL_IDS: readonly RelicId[] = RELIC_POOL_IDS;
+const sold: RelicId[] = RELIC_IDS.filter((id) => !CURIO_RELIC_IDS.includes(id) && !STREAK_RELIC_IDS.includes(id) && !POOL_IDS.includes(id));
+const soldAt112: RelicId[] = RELIC_IDS.filter((id) => !CURIO_RELIC_IDS.includes(id) && !POOL_IDS.includes(id));
+const soldAt114: RelicId[] = RELIC_IDS.filter((id) => !CURIO_RELIC_IDS.includes(id));
 
 describe('relics that decide the run (rules 109)', () => {
     it('describes every relic the shelf sells', () => {
@@ -128,5 +132,35 @@ describe('relics on a streak (rules 112)', () => {
         const changed = sold.filter((id) => relicText(id, at112).body !== relicText(id, { runRulesVersion: RELIC_STREAK_FROM - 1 }).body);
         expect(changed.sort()).toEqual(['frenzy_dial', 'tallow_candle', 'tide_heart']);
         expect(design('tide_heart')?.actsOn).toBe('mistakes');
+    });
+});
+
+describe('the relic pool (rules 114)', () => {
+    const at114 = { runRulesVersion: RELIC_POOL_FROM };
+    const design = (id: RelicId) => relicDesign(id, RELIC_POOL_FROM);
+
+    it('describes every relic, the pool with it', () => {
+        expect(soldAt114.filter((id) => design(id) == null)).toEqual([]);
+    });
+
+    it('keeps score relics under a fifth, chance under a fifth, and most of the pool on what ends runs (R1-R3)', () => {
+        expect(soldAt114.filter((id) => design(id)?.actsOn === 'score').length / soldAt114.length).toBeLessThan(0.2);
+        expect(soldAt114.filter((id) => design(id)?.chance).length / soldAt114.length).toBeLessThan(0.2);
+        expect(soldAt114.filter((id) => ['lives', 'mistakes', 'knowledge'].includes(design(id)!.actsOn)).length / soldAt114.length).toBeGreaterThan(0.5);
+    });
+
+    it('says every relic in one clause (R4), names no fixed number of lives (R15), and prices every gamble at 3:1 on a streak (R10)', () => {
+        expect(soldAt114.filter((id) => !design(id)?.buildAround).filter((id) => (relicText(id, at114).body.match(/\./g) ?? []).length > 1)).toEqual([]);
+        expect(RELIC_IDS.filter((id) => /(two|three|four|five|six|seven|\d+) lives/i.test(relicText(id, at114).body))).toEqual([]);
+        for (const id of soldAt114.filter((id) => design(id)?.downside === 'gamble')) {
+            expect(design(id)?.gamble?.winPerLoss ?? 0, id).toBeGreaterThanOrEqual(RELIC_GAMBLE_MIN_WIN_PER_LOSS);
+            expect(design(id)?.gamble?.offeredOnStreak, id).toBe(true);
+        }
+        const costs = soldAt114.filter((id) => /fewer|costs? (a|one) life|lose/i.test(relicText(id, at114).body));
+        expect(costs.filter((id) => design(id)?.downside == null)).toEqual([]);
+    });
+
+    it('rewords no relic of the older pool while no rework is ready', () => {
+        expect(soldAt112.filter((id) => relicText(id, at114).body !== relicText(id, { runRulesVersion: RELIC_POOL_FROM - 1 }).body)).toEqual([]);
     });
 });

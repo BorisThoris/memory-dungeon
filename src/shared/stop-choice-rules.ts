@@ -4,6 +4,7 @@ import { descentLengthFor } from './descent-length-rules';
 import { createMulberry32, hashStringToSeed, pickRngIndex } from './rng';
 import { runNonNegativeInteger } from './run-number-guards';
 import { PRICE_FACTOR_BY_ACT, RELIC_PRICE_SCALE } from './scarce-gold-rules';
+import { relicPoolReworks } from './relic-pool-rules';
 
 /**
  * **Every stop a real choice** (rules 113, 2026-11-29; ST-3 of `docs/product/STORE_TRAITS_REDESIGN_2026-11-27.md`).
@@ -51,10 +52,36 @@ export const RELIC_RARITY: Readonly<Partial<Record<RelicId, { rarity: RelicRarit
     bone_heart: { rarity: 'uncommon', why: 'Keyed to the Bone cards: it pays where its element is dealt.' },
     minted_halo: { rarity: 'rare', why: 'A build-around greed piece (R4): it asks the run to hoard.' },
     glass_crown: { rarity: 'rare', why: 'A build-around greed piece (R4): it asks for floor after floor without a miss.' },
-    gamblers_purse: { rarity: 'uncommon', why: 'The pool’s one gamble, offered only on a streak (R10): rare on top of that, the shelf showed it a quarter as often as rules 112 did.' }
+    gamblers_purse: { rarity: 'uncommon', why: 'The pool’s one gamble, offered only on a streak (R10): rare on top of that, the shelf showed it a quarter as often as rules 112 did.' },
+    // The relic pool (`relic-pool-rules.ts`, rules 114): the roster's rarities. Shelved only once ready.
+    heavy_mallet: { rarity: 'common', why: 'Gold for a trait every floor deals: a small, steady reason to remember the Heavy cards.' },
+    lead_apron: { rarity: 'common', why: 'Softens one Heavy miss a floor: a narrow safety net, keyed to a trait.' },
+    conduit_lens: { rarity: 'uncommon', why: 'Combo links feed the miss bank and the purse: strong in a combo build, so found rather than bought every run.' },
+    conduit_coil: { rarity: 'common', why: 'A small light keyed to a trait, like the Candle but only on Conduit matches.' },
+    stasis_anchor: { rarity: 'uncommon', why: 'Turns a Stasis lock into knowledge: a card held face up is a strong read.' },
+    stasis_seal: { rarity: 'common', why: 'Gold for a trait, as the Heavy Mallet: steady, no decision on the board beyond remembering the marks.' },
+    echo_bell: { rarity: 'common', why: 'One lit card on an Echo match: a small, trait-keyed light.' },
+    echo_drum: { rarity: 'uncommon', why: 'Saves a combo once a floor: a mercy piece for combo builds.' },
+    chalk_mark: { rarity: 'common', why: 'One card marked a floor: knowledge every floor asks for, small.' },
+    whisper_coin: { rarity: 'common', why: 'A light on the combo’s fifth link: it pays where the Gilded Chain pays.' },
+    spyglass: { rarity: 'uncommon', why: 'A pair shown as every floor opens: knowledge on every floor, strong enough to be found.' },
+    cartographers_pin: { rarity: 'common', why: 'A light keyed to where the player flips: the edges.' },
+    cornerstone: { rarity: 'common', why: 'A gold for a corner match: small and positional.' },
+    keystone: { rarity: 'rare', why: 'Two links for a middle match each floor: a build-around piece for the combo.' },
+    hot_streak: { rarity: 'uncommon', why: 'A purse that answers Fever and a cost at Fever: a risk piece for players who hold their combo.' },
+    blood_price: { rarity: 'rare', why: 'Gold for misses at Sharp: a greed piece that asks the player to push their combo.' },
+    mend_thread: { rarity: 'common', why: 'A life back after a bad run of misses: a plain recovery piece.' },
+    clean_sweep: { rarity: 'common', why: 'Gold for a clean floor: a small purse for careful play.' }
 };
 
-export const relicRarity = (id: RelicId): RelicRarity => RELIC_RARITY[id]?.rarity ?? 'common';
+/**
+ * The rarity a relic's rules-114 rework gives it, once the rework is ready (`relicPoolReworks`): the Cinder Heart is the
+ * roster's common light. Older rules, and a rework not yet ready, keep `RELIC_RARITY`.
+ */
+export const RELIC_RARITY_FROM_114: Readonly<Partial<Record<RelicId, RelicRarity>>> = { cinder_heart: 'common' };
+
+export const relicRarity = (id: RelicId, rulesVersion?: number): RelicRarity =>
+    (relicPoolReworks({ runRulesVersion: rulesVersion }, id) ? RELIC_RARITY_FROM_114[id] : undefined) ?? RELIC_RARITY[id]?.rarity ?? 'common';
 
 /** The rarity draw by act, in percent: about 70/25/5 at the Gate, the rare share rising by act. */
 export const RARITY_WEIGHTS_BY_ACT: Readonly<Record<DescentActId | 'endless', Readonly<Record<RelicRarity, number>>>> = {
@@ -73,8 +100,10 @@ export const RARITY_WEIGHTS_BY_ACT: Readonly<Record<DescentActId | 'endless', Re
  * - `sight`: relics that light or show face-down cards.
  * - `mercy`: relics that forgive a miss or hold a life past the cap.
  * - `hoard`: relics that pay for gold held or earned.
+ * - `heavy`, `conduit`, `stasis`, `echo` (rules 114, `relic-pool-rules.ts`): the trait relics, two to a trait, read off
+ *   the cards that wear it (section 4 of the redesign: traits are the build's suits).
  */
-export type RelicTag = 'camp' | 'element' | 'combo' | 'sight' | 'mercy' | 'hoard';
+export type RelicTag = 'camp' | 'element' | 'combo' | 'sight' | 'mercy' | 'hoard' | 'heavy' | 'conduit' | 'stasis' | 'echo';
 
 export const RELIC_WORKS_WITH: Readonly<Partial<Record<RelicId, readonly RelicTag[]>>> = {
     deep_pockets: ['camp', 'mercy'],
@@ -90,7 +119,27 @@ export const RELIC_WORKS_WITH: Readonly<Partial<Record<RelicId, readonly RelicTa
     glass_crown: ['combo'],
     interest_coin: ['hoard'],
     second_wind: ['mercy'],
-    gamblers_purse: ['combo', 'mercy']
+    gamblers_purse: ['combo', 'mercy'],
+    // The relic pool (rules 114): the roster's "works with", as tags (a trait names its tag; a relic, a tag it holds).
+    heavy_mallet: ['heavy'],
+    lead_apron: ['heavy', 'mercy'],
+    conduit_lens: ['conduit', 'combo'],
+    conduit_coil: ['conduit', 'sight'],
+    stasis_anchor: ['stasis', 'sight'],
+    stasis_seal: ['stasis'],
+    echo_bell: ['echo', 'sight'],
+    echo_drum: ['echo', 'combo'],
+    chalk_mark: ['sight'],
+    whisper_coin: ['combo', 'sight'],
+    spyglass: ['sight'],
+    // The roster names nothing; it lights a card, which is what `sight` means.
+    cartographers_pin: ['sight'],
+    cornerstone: ['hoard'],
+    keystone: ['combo'],
+    hot_streak: ['combo', 'hoard'],
+    blood_price: ['combo'],
+    mend_thread: ['mercy'],
+    clean_sweep: ['combo', 'hoard']
 };
 
 /** The held relic `id` works with first, in the order the run holds them, or null. A held relic works with none: it is not offered. */
@@ -133,13 +182,15 @@ const FALLBACK: Readonly<Record<RelicRarity, readonly RelicRarity[]>> = {
  * a relic and none of the shelf works with it, the last draw is swapped for one that does, if any candidate does.
  * `avoid` (the shelf a reroll replaces) is drawn from only when the rest run out.
  */
-export const drawStopShelf = ({ rng, candidates, held, act, kept = [], avoid = [] }: {
+export const drawStopShelf = ({ rng, candidates, held, act, kept = [], avoid = [], rulesVersion }: {
     rng: () => number;
     candidates: readonly RelicId[];
     held: readonly RelicId[];
     act: DescentActId | 'endless';
     kept?: readonly RelicId[];
     avoid?: readonly RelicId[];
+    /** The run's rules, for a rarity a rules-114 rework changed (`relicRarity`). */
+    rulesVersion?: number;
 }): RelicId[] => {
     const shelf: RelicId[] = kept.filter((id) => !held.includes(id)).slice(0, STOP_SHELF_RELICS);
     const fresh = candidates.filter((id) => !held.includes(id) && !shelf.includes(id) && !avoid.includes(id));
@@ -150,7 +201,7 @@ export const drawStopShelf = ({ rng, candidates, held, act, kept = [], avoid = [
         const pool = left.length > 0 ? left : stale.filter((id) => !drawn.includes(id));
         if (pool.length === 0) break;
         const wanted = rollRarity(rng, act);
-        const bucket = FALLBACK[wanted].map((rarity) => pool.filter((id) => relicRarity(id) === rarity)).find((ids) => ids.length > 0)!;
+        const bucket = FALLBACK[wanted].map((rarity) => pool.filter((id) => relicRarity(id, rulesVersion) === rarity)).find((ids) => ids.length > 0)!;
         drawn.push(bucket[pickRngIndex(rng, bucket.length)]!);
     }
     if (held.length > 0 && drawn.length > 0 && ![...shelf, ...drawn].some((id) => worksWithHeld(id, held) !== null)) {

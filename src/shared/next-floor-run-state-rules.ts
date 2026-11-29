@@ -13,6 +13,7 @@ import { calculateRating } from './scoring-rules';
 import { normalizeSessionStats } from './session-stats-rules';
 import { runNonNegativeInteger } from './run-number-guards';
 import { gamblersPurseHeldNextFloor } from './relic-streak-rules';
+import { onPoolFloorStart, relicPool } from './relic-pool-rules';
 
 export interface CreateNextFloorRunStateOptions {
     activeMutators: MutatorId[];
@@ -104,6 +105,8 @@ export const createNextFloorRunState = (
         // Rules 112 (`relic-streak-rules.ts`): the lives the Gambler's Purse won on the clear, held above the cap.
         relicLivesHeldThisFloor: gamblersPurseHeldNextFloor(run),
         tideHeartShownThisFloor: 0,
+        // Rules 114 (`relic-pool-rules.ts`): each pool relic's floor scratch starts empty.
+        ...(relicPool(run) ? { relicPoolFloorState: {} } : {}),
         triplesClaimedThisFloor: 0,
         turncoatTurnsThisFloor: 0,
         hourglassesSpentThisFloor: 0,
@@ -140,8 +143,9 @@ export const createNextFloorRunState = (
      * charge and their token are part of the floor the player is about to be handed,
      * not a bonus applied to a floor already underway.
      */
-    return applyFloorCurio(
+    // Rules 114 (`relic-pool-rules.ts`): the pool's relics answer the floor opening, once the curio has moved in.
+    return onPoolFloorStart(run, applyFloorCurio(
         nextRun,
         pickFloorCurio(run.runSeed, nextBoard.level, run.runRulesVersion)
-    );
+    ));
 };

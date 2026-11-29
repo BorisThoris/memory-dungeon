@@ -31,6 +31,7 @@ import { usesCampUpgrades } from './run-relic-rules';
 import { addEssence, floorElementalDrops, usesElementalLoot } from './elemental-loot-rules';
 import { wipeFootprints } from './wanderer-rules';
 import { gamblersPurseWin } from './relic-streak-rules';
+import { onPoolFloorClear } from './relic-pool-rules';
 import { recordRelicTrigger } from './relic-trigger-log';
 
 export const finalizeLevel = (run: RunState, clearedBoard: BoardState): RunState => {
@@ -177,7 +178,8 @@ export const finalizeLevel = (run: RunState, clearedBoard: BoardState): RunState
     const bossDoors = offersBossDoors(run);
     // Endless's rent (`endless-rent-rules.ts`): a clear that paid less than it owed ends the run here.
     // An act boss's reward first, for the severity it was met at (`boss-reward-rules.ts`).
-    return settleEndlessRent(applyBossReward(awakenGrownRelics(toldPurse({
+    // Rules 114 (`relic-pool-rules.ts`): the pool's relics answer the clear (Clean Sweep), the clear's result written.
+    return settleEndlessRent(applyBossReward(awakenGrownRelics(onPoolFloorClear(run, toldPurse({
         ...run,
         clearedTurnsRelativeToPar: (run.clearedTurnsRelativeToPar ?? 0) + turnsTaken - parTurns,
         status: 'levelComplete',
@@ -247,5 +249,5 @@ export const finalizeLevel = (run: RunState, clearedBoard: BoardState): RunState
                   }
                 : {})
         }
-    })), board.level, realmId ? runRealmSeverity(run) : null), scoreGained);
+    }))), board.level, realmId ? runRealmSeverity(run) : null), scoreGained);
 };

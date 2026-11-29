@@ -1,0 +1,206 @@
+import { tr } from './i18n';
+import type { RelicId, RunState, Tile } from './contracts';
+import type { RelicPoolHook, PoolMatchContext, PoolMissContext } from './relic-pool-hooks';
+import { BOARD_POOL_HOOKS, BOARD_POOL_READY } from './relic-pool-board';
+import { RISK_POOL_HOOKS, RISK_POOL_READY } from './relic-pool-risk';
+import { TRAIT_POOL_HOOKS, TRAIT_POOL_READY } from './relic-pool-trait';
+import { runNonNegativeInteger } from './run-number-guards';
+
+export { lightPoolCards, payPoolGold, poolFloorScratch, poolRunScratch, withPoolFloorScratch, withPoolRunScratch } from './relic-pool-hooks';
+export type { RelicPoolHook, RelicPoolScratch } from './relic-pool-hooks';
+
+/**
+ * **The relic pool rewrite** (rules 114, ST-4 of `docs/product/STORE_TRAITS_REDESIGN_2026-11-27.md`; the roster is the
+ * coordinator's, `D:\agent-work\memory-dungeon\2026-11-29-st4\roster.md`): eighteen new relics and the Cinder and Bone
+ * Hearts reworked, about a third keyed to a board mark (a trait or an element), each one trigger, one effect, one
+ * number a player reads, and a trigger chip when it acts (`recordRelicTrigger`).
+ *
+ * This module is the seam. It names the relics (`POOL_RELICS`, `RELIC_POOL_IDS`), gates them, and dispatches the run's
+ * events to three family modules that build the effects in parallel: `relic-pool-trait.ts` (the trait relics),
+ * `relic-pool-board.ts` (the Hearts, information and position) and `relic-pool-risk.ts` (risk, recovery, greed).
+ *
+ * - **Readiness.** A new relic is shelved only from rules 114 and only once it is in its family's ready list, the union of
+ *   which is `RELIC_POOL_READY`; a reworked Heart acts on its new rule, and says so, only once ready. With nothing ready,
+ *   rules 114 plays exactly as rules 113 did.
+ * - **Hooks.** One dispatcher per event (`onPoolMatch`, `onPoolMiss`, ...), wired into the real seams; each calls the
+ *   hooks of the ready relics the run holds, in registry order, and with none returns the run it was given.
+ *
+ * Every switch reads `relicPool`, so rules-113 runs replay exactly.
+ */
+export const RELIC_POOL_FROM = 114;
+
+export const relicPool = (run: Partial<Pick<RunState, 'runRulesVersion'>>): boolean => runNonNegativeInteger(run.runRulesVersion) >= RELIC_POOL_FROM;
+
+/** Every relic that ships from rules 114: each family's ready list, together. Empty when the seam landed. */
+export const RELIC_POOL_READY: ReadonlySet<RelicId> = new Set<RelicId>([...TRAIT_POOL_READY, ...BOARD_POOL_READY, ...RISK_POOL_READY]);
+
+/** Every relic's hooks, family by family. */
+export const RELIC_POOL_HOOKS: readonly RelicPoolHook[] = [...TRAIT_POOL_HOOKS, ...BOARD_POOL_HOOKS, ...RISK_POOL_HOOKS];
+
+/** The relics the rules-114 roster adds, and their family (the owner who builds it). */
+export const RELIC_POOL_FAMILY = {
+    heavy_mallet: 'trait',
+    lead_apron: 'trait',
+    conduit_lens: 'trait',
+    conduit_coil: 'trait',
+    stasis_anchor: 'trait',
+    stasis_seal: 'trait',
+    echo_bell: 'trait',
+    echo_drum: 'trait',
+    chalk_mark: 'board',
+    whisper_coin: 'board',
+    spyglass: 'board',
+    cartographers_pin: 'board',
+    cornerstone: 'board',
+    keystone: 'board',
+    hot_streak: 'risk',
+    blood_price: 'risk',
+    mend_thread: 'risk',
+    clean_sweep: 'risk'
+} as const satisfies Partial<Record<RelicId, 'trait' | 'board' | 'risk'>>;
+
+export type RelicPoolId = keyof typeof RELIC_POOL_FAMILY;
+
+/** The relics the pool reworks rather than adds: their old rule stands until the rework is ready. */
+export const RELIC_POOL_REWORKS: readonly RelicId[] = ['cinder_heart', 'bone_heart'];
+
+/**
+ * A relic's old figure before the rules-111 scale (`scarceStorePrice` multiplies a relic's by `RELIC_PRICE_SCALE` and the
+ * act), by rarity: the pool's commons sit with the Interest Coin and the Gilded Chain, its uncommons with the Hearts, its
+ * rares a little above the Glass Crown.
+ */
+export const POOL_PRICE_BY_RARITY = { common: 7, uncommon: 9, rare: 11 } as const;
+
+/** A pool relic's name, words and price (the shape of `RelicDefinition` in `run-relic-rules.ts`). */
+export interface PoolRelicDefinition {
+    id: RelicPoolId;
+    title: string;
+    body: string;
+    price: number;
+}
+
+/** The eighteen new relics, one clause each (R4), in the roster's order. The numbers are the roster's starting points. */
+export const POOL_RELICS: readonly PoolRelicDefinition[] = [
+    { id: 'heavy_mallet', title: tr.s('Heavy Mallet'), body: tr.s('Every Heavy pair you match pays 2 gold.'), price: POOL_PRICE_BY_RARITY.common },
+    { id: 'lead_apron', title: tr.s('Lead Apron'), body: tr.s('Once a floor, a miss on a Heavy card costs no extra life.'), price: POOL_PRICE_BY_RARITY.common },
+    { id: 'conduit_lens', title: tr.s('Conduit Lens'), body: tr.s('Every Conduit match counts as two links of your combo.'), price: POOL_PRICE_BY_RARITY.uncommon },
+    { id: 'conduit_coil', title: tr.s('Conduit Coil'), body: tr.s('A Conduit match lights up to 2 face-down cards beside it until your next flip.'), price: POOL_PRICE_BY_RARITY.common },
+    { id: 'stasis_anchor', title: tr.s('Stasis Anchor'), body: tr.s('A Stasis lock also holds the locked card face up until your next flip.'), price: POOL_PRICE_BY_RARITY.uncommon },
+    { id: 'stasis_seal', title: tr.s('Stasis Seal'), body: tr.s('Every Stasis pair you match pays 2 gold.'), price: POOL_PRICE_BY_RARITY.common },
+    { id: 'echo_bell', title: tr.s('Echo Bell'), body: tr.s('An Echo match lights one face-down card beside it until your next flip.'), price: POOL_PRICE_BY_RARITY.common },
+    { id: 'echo_drum', title: tr.s('Echo Drum'), body: tr.s('Once a floor, an Echo match keeps your combo through your next miss.'), price: POOL_PRICE_BY_RARITY.uncommon },
+    { id: 'chalk_mark', title: tr.s('Chalk Mark'), body: tr.s('The first card you flip each floor stays marked with its element for the floor.'), price: POOL_PRICE_BY_RARITY.common },
+    { id: 'whisper_coin', title: tr.s('Whisper Coin'), body: tr.s('Every fifth link of a combo lights one face-down card until your next flip.'), price: POOL_PRICE_BY_RARITY.common },
+    { id: 'spyglass', title: tr.s('Spyglass'), body: tr.s('As each floor opens, one pair’s two cards flash for a beat.'), price: POOL_PRICE_BY_RARITY.uncommon },
+    { id: 'cartographers_pin', title: tr.s('Cartographer’s Pin'), body: tr.s('A match on the board’s edge lights the card on the opposite edge until your next flip.'), price: POOL_PRICE_BY_RARITY.common },
+    { id: 'cornerstone', title: tr.s('Cornerstone'), body: tr.s('Every match in a corner pays 1 gold.'), price: POOL_PRICE_BY_RARITY.common },
+    { id: 'keystone', title: tr.s('Keystone'), body: tr.s('Your first match in the board’s middle each floor counts as two links of your combo.'), price: POOL_PRICE_BY_RARITY.rare },
+    { id: 'hot_streak', title: tr.s('Hot Streak'), body: tr.s('At Fever every match pays 1 gold, and a miss at Fever costs 1 gold.'), price: POOL_PRICE_BY_RARITY.uncommon },
+    { id: 'blood_price', title: tr.s('Blood Price'), body: tr.s('A miss at Sharp or better pays 3 gold.'), price: POOL_PRICE_BY_RARITY.rare },
+    { id: 'mend_thread', title: tr.s('Mend Thread'), body: tr.s('Once a floor, your next match after three misses in a row gives back a life.'), price: POOL_PRICE_BY_RARITY.common },
+    { id: 'clean_sweep', title: tr.s('Clean Sweep'), body: tr.s('A floor cleared without a miss pays 3 gold.'), price: POOL_PRICE_BY_RARITY.common }
+];
+
+export const RELIC_POOL_IDS: readonly RelicPoolId[] = POOL_RELICS.map((relic) => relic.id);
+
+/** What the reworked Hearts say once their rework is ready (`relicPoolBody`). */
+export const RELIC_BODIES_FROM_114: Readonly<Partial<Record<RelicId, string>>> = {
+    cinder_heart: tr.s('An Ember match lights up to 2 face-down cards beside it until your next flip.'),
+    bone_heart: tr.s('Your first Bone match each floor shows every face-down Bone card for a beat.')
+};
+
+/** Whether the relic is in a family's ready list. */
+export const relicPoolIsReady = (id: RelicId, ready: ReadonlySet<RelicId> = RELIC_POOL_READY): boolean => ready.has(id);
+
+/** Whether a stop on these rules may shelve a pool relic: from rules 114, once ready. Every other relic: yes. */
+export const relicPoolOffered = (id: RelicId, rulesVersion: number | undefined, ready: ReadonlySet<RelicId> = RELIC_POOL_READY): boolean =>
+    !(id in RELIC_POOL_FAMILY) || (runNonNegativeInteger(rulesVersion) >= RELIC_POOL_FROM && ready.has(id));
+
+/** Whether a reworked relic acts on its rules-114 rule on this run (its old branch then stands aside). */
+export const relicPoolReworks = (run: Partial<Pick<RunState, 'runRulesVersion'>>, id: RelicId, ready: ReadonlySet<RelicId> = RELIC_POOL_READY): boolean =>
+    RELIC_POOL_REWORKS.includes(id) && relicPool(run) && ready.has(id);
+
+/** A reworked relic's rules-114 words, when its rework is ready on this run; otherwise undefined. */
+export const relicPoolBody = (id: RelicId, run: Partial<Pick<RunState, 'runRulesVersion'>>, ready: ReadonlySet<RelicId> = RELIC_POOL_READY): string | undefined =>
+    relicPoolReworks(run, id, ready) ? RELIC_BODIES_FROM_114[id] : undefined;
+
+/**
+ * The Codex's lines for the pool (`mechanics-encyclopedia.ts`): one `**name**: rule` per ready relic, empty while none
+ * is. Read once at load, so the Codex grows as relics ship without anyone editing its paragraph.
+ */
+export const relicPoolCodexText = (ready: ReadonlySet<RelicId> = RELIC_POOL_READY): string =>
+    POOL_RELICS.filter((relic) => ready.has(relic.id)).map((relic) => `**${relic.title}**: ${relic.body} `).join('');
+
+// ---- dispatch ----
+
+/** The dispatchers over a registry and a ready set; the module's own are over the three families (below). */
+export const createRelicPoolDispatch = (hooks: readonly RelicPoolHook[], ready: ReadonlySet<RelicId>) => {
+    /** The hooks that act on this run: rules 114 or later, the relic ready, and held. */
+    const live = (run: Partial<Pick<RunState, 'runRulesVersion' | 'relics'>>): readonly RelicPoolHook[] => {
+        if (ready.size === 0 || !relicPool(run)) return [];
+        const held = run.relics ?? [];
+        return hooks.filter((hook) => ready.has(hook.id) && held.includes(hook.id));
+    };
+    const fold = <C>(before: RunState, run: RunState, pick: (hook: RelicPoolHook) => ((run: RunState, ctx: C) => RunState) | undefined, ctx: C): RunState => {
+        let next = run;
+        for (const hook of live(before)) {
+            const fn = pick(hook);
+            if (fn) next = fn(next, ctx);
+        }
+        return next;
+    };
+    return {
+        live,
+        /** After a match resolved (`board-turn-transition.ts`, after `applyRelicMatch`). */
+        onPoolMatch: (before: RunState, run: RunState, ctx: Omit<PoolMatchContext, 'before'>): RunState => fold(before, run, (hook) => hook.onMatch, { ...ctx, before }),
+        /** Extra combo links a match adds (`board-turn-transition.ts`, beside the Anchor Chain's). 0 when no relic adds any. */
+        poolComboLinks: (before: RunState, tiles: readonly [Tile, Tile]): number =>
+            live(before).reduce((sum, hook) => sum + runNonNegativeInteger(hook.comboLinks?.(before, { before, tiles }) ?? 0), 0),
+        /** On a missed turn, before a relic forgives it and the bank charges it (`miss-bank.ts`). */
+        onPoolMiss: (before: RunState, run: RunState, ctx: Omit<PoolMissContext, 'before'>): RunState => fold(before, run, (hook) => hook.onMiss, { ...ctx, before }),
+        /** What a miss charges after the pool (`miss-bank.ts`): `charged` unchanged when no relic changes it, never under 1. */
+        poolMissCost: (before: RunState, after: RunState, charged: number): number =>
+            live(before).reduce((cost, hook) => (hook.missCost ? Math.max(1, Math.floor(hook.missCost(before, after, cost))) : cost), charged),
+        /** A miss about to break the combo (`turn-mismatch-rules.ts`): the run that keeps it standing, or null to let it break. */
+        poolComboShield: (before: RunState, tiles: readonly Tile[]): RunState | null => {
+            const streak = runNonNegativeInteger(before.stats?.currentStreak);
+            if (streak <= 0) return null;
+            for (const hook of live(before)) {
+                const kept = hook.onComboBreak?.(before, { before, tiles, streak });
+                if (kept) return kept;
+            }
+            return null;
+        },
+        /** After a card was turned (`flip-tile-transition.ts`). */
+        onPoolFlip: (before: RunState, run: RunState, tileId: string): RunState => fold(before, run, (hook) => hook.onFlip, { before, tileId }),
+        /** After a resolved turn grew the chain, before the bank pays its rung (`miss-bank.ts`). */
+        onPoolChainLink: (before: RunState, run: RunState): RunState => {
+            const linksBefore = runNonNegativeInteger(before.stats?.currentStreak);
+            const linksAfter = runNonNegativeInteger(run.stats?.currentStreak);
+            return linksAfter > linksBefore ? fold(before, run, (hook) => hook.onChainLink, { before, linksBefore, linksAfter }) : run;
+        },
+        /** After a match set a Stasis lock (`board-turn-transition.ts`). */
+        onPoolStasisLock: (before: RunState, run: RunState, lockedIndex: number): RunState => fold(before, run, (hook) => hook.onStasisLock, { before, lockedIndex }),
+        /** As the next floor opens (`next-floor-run-state-rules.ts`). */
+        onPoolFloorStart: (before: RunState, run: RunState): RunState => fold(before, run, (hook) => hook.onFloorStart, { before }),
+        /** On a floor clear, with `lastLevelResult` written (`floor-clear-transition.ts`). */
+        onPoolFloorClear: (before: RunState, run: RunState): RunState => fold(before, run, (hook) => hook.onFloorClear, { before }),
+        /** Each held, ready relic's once-a-floor limit, for the soak's allowance invariant (`run-soak.ts`). */
+        poolFloorLimits: (run: RunState): Partial<Record<RelicId, number>> =>
+            Object.fromEntries(live(run).filter((hook) => hook.maxUsesPerFloor).map((hook) => [hook.id, hook.maxUsesPerFloor!(run)]))
+    };
+};
+
+const dispatch = createRelicPoolDispatch(RELIC_POOL_HOOKS, RELIC_POOL_READY);
+
+export const onPoolMatch = dispatch.onPoolMatch;
+export const poolComboLinks = dispatch.poolComboLinks;
+export const onPoolMiss = dispatch.onPoolMiss;
+export const poolMissCost = dispatch.poolMissCost;
+export const poolComboShield = dispatch.poolComboShield;
+export const onPoolFlip = dispatch.onPoolFlip;
+export const onPoolChainLink = dispatch.onPoolChainLink;
+export const onPoolStasisLock = dispatch.onPoolStasisLock;
+export const onPoolFloorStart = dispatch.onPoolFloorStart;
+export const onPoolFloorClear = dispatch.onPoolFloorClear;
+export const poolFloorLimits = dispatch.poolFloorLimits;

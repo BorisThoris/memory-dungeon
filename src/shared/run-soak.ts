@@ -19,6 +19,7 @@ import { lastRelicTriggerSeq, relicTriggersSince } from './relic-trigger-log';
 import { longLookMissesFrom110, RELIC_REWORK_FROM, relicShelvedAt } from './relic-rework-rules';
 import { dialMaxLives, MOSS_HEART_LIVES, SECOND_WIND_FREE_MISSES, tideHeartFreeMisses } from './relic-decide-rules';
 import { clearedOnStreak, GAMBLERS_PURSE_LIVES, gamblersPurseExtraCost, relicStreak, streakRelicOffered, TIDE_HEART_PAIRS_SHOWN } from './relic-streak-rules';
+import { poolFloorLimits } from './relic-pool-rules';
 import { relicDesign } from './relic-design-rules';
 import { getMemorizeDurationForRun } from './scoring-rules';
 import { foldDoorOpenFor, foldRoomOf } from './board-fold-rules';
@@ -1062,7 +1063,9 @@ export const SOAK_INVARIANTS: Readonly<Record<string, Check>> = {
             moss_heart: MOSS_HEART_LIVES,
             frenzy_dial: dialMaxLives(run),
             second_wind: SECOND_WIND_FREE_MISSES,
-            ...(hasRelic(run, 'long_look') ? { long_look: longLookMissesFrom110(relicRank(run, 'long_look')) } : {})
+            ...(hasRelic(run, 'long_look') ? { long_look: longLookMissesFrom110(relicRank(run, 'long_look')) } : {}),
+            // Rules 114 (`relic-pool-rules.ts`): each ready pool relic the run holds names its own allowance (`maxUsesPerFloor`).
+            ...poolFloorLimits(run)
         };
         const over = (Object.entries(limits) as [RelicId, number][]).filter(([id, limit]) => (uses[id] ?? 0) > limit);
         // Rules 112: the Tide Heart shows its pairs on a count of its own.

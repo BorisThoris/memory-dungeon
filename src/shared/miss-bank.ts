@@ -9,6 +9,7 @@ import { relicRank, gildedChainGold } from './run-relic-rules';
 import { relicMissWaiver } from './relic-decide-rules';
 import { applyLongLookMiss, recordDeepPocketsPaid } from './relic-rework-rules';
 import { applyFrenzyDialChain, gamblersPurseExtraCost } from './relic-streak-rules';
+import { onPoolChainLink, onPoolMiss, poolMissCost } from './relic-pool-rules';
 import { recordRelicTrigger } from './relic-trigger-log';
 
 /**
@@ -196,7 +197,8 @@ export const applyMissBudget = (before: RunState, turned: RunState): RunState =>
     // Rules 110 (`relic-rework-rules.ts`): Long Look lights where a miss's partners lie, whatever the miss costs.
     const looked = missedTurn ? applyLongLookMiss(before, turned, relicRank(turned, 'long_look')) : turned;
     // Rules 112 (`relic-streak-rules.ts`): the Frenzy Dial holds a life for every third match in a row the turn crossed.
-    const after = applyFrenzyDialChain(before.stats.currentStreak, looked.stats.currentStreak, looked);
+    // Rules 114 (`relic-pool-rules.ts`): the pool's relics answer a chain that grew (Whisper Coin), before the rung pays.
+    const after = onPoolChainLink(before, applyFrenzyDialChain(before.stats.currentStreak, looked.stats.currentStreak, looked));
     if (after.missBank == null) {
         return after;
     }
@@ -215,6 +217,16 @@ export const applyMissBudget = (before: RunState, turned: RunState): RunState =>
     if (!missed) {
         return after;
     }
+    // A miss costs what the turn charged in tries (below); rules 114 (`relic-pool-rules.ts`) lets a pool relic change that
+    // (Lead Apron), and the pool's relics answer the miss before a relic forgives it or the bank charges it.
+    const chargedBase = Math.max(1, runNonNegativeInteger(after.stats.tries) - runNonNegativeInteger(before.stats.tries));
+    const charged = poolMissCost(before, after, chargedBase);
+    const struck = onPoolMiss(before, after, { chargedBase, charged });
+    return chargeMiss(before, struck, charged);
+};
+
+/** The rest of `applyMissBudget` on a missed turn: forgiven, charged to the bank, or the run's end. */
+const chargeMiss = (before: RunState, after: RunState, charged: number): RunState => {
     // Rules 109 (`relic-decide-rules.ts`): a relic that forgives this miss takes it before the bank does, so it
     // saves the run even on an empty bank.
     const forgiven = relicMissWaiver(before, after);
@@ -230,11 +242,10 @@ export const applyMissBudget = (before: RunState, turned: RunState): RunState =>
      */
     const left = missesLeft(after) ?? 0;
     if (left > 0) {
-        const charged = Math.max(1, runNonNegativeInteger(after.stats.tries) - runNonNegativeInteger(before.stats.tries));
         // Rules 112 (`relic-streak-rules.ts`): the Gambler's Purse charges a miss made at Sharp or better a life more, as far as the bank covers it.
         const wager = gamblersPurseExtraCost(before);
         const cost = charged + wager;
-        let missBank = after.missBank;
+        let missBank = after.missBank ?? [];
         for (let spent = 0; spent < Math.min(cost, left); spent += 1) missBank = spendMiss(missBank);
         // Rules 110: a miss paid from the life Deep Pockets adds says so.
         const paid = recordDeepPocketsPaid(after, left, missBankCap(after) - relicRank(after, 'deep_pockets'));

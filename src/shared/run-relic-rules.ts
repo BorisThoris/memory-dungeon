@@ -6,6 +6,7 @@ import { longLookMissesFrom110, RELIC_BODIES_FROM_110, relicRework, tallowCandle
 import { RELIC_BODIES_FROM_109, SECOND_WIND_RELIC } from './relic-decide-rules';
 import { relicsDecide } from './relic-design-rules';
 import { GAMBLERS_PURSE_RELIC, RELIC_BODIES_FROM_112, relicStreak, tallowCandleMatchesFrom112 } from './relic-streak-rules';
+import { POOL_RELICS, relicPoolBody } from './relic-pool-rules';
 
 /**
  * Relics, back - bought, not drafted.
@@ -118,12 +119,16 @@ export const DECIDING_RELICS: readonly RelicDefinition[] = [SECOND_WIND_RELIC];
 /** Relics only the rules-112 shelf sells, and only on a streak (`relic-streak-rules.ts`): kept last, so older lists draw as they did. */
 export const STREAK_RELICS: readonly RelicDefinition[] = [GAMBLERS_PURSE_RELIC];
 
+/** The relic pool's new relics (`relic-pool-rules.ts`, rules 114): shelved only once ready, kept last so older lists draw as they did. */
+export const POOL_RELIC_DEFINITIONS: readonly RelicDefinition[] = POOL_RELICS;
+
 // The relics that grow (rules 100) are relics too: held, slotted and given up the same way. The legacy shelves never see them.
 export const RELIC_IDS: readonly RelicId[] = [
     ...RELICS.map((relic) => relic.id),
     ...SNOWBALL_RELICS.map((relic) => relic.id),
     ...DECIDING_RELICS.map((relic) => relic.id),
-    ...STREAK_RELICS.map((relic) => relic.id)
+    ...STREAK_RELICS.map((relic) => relic.id),
+    ...POOL_RELIC_DEFINITIONS.map((relic) => relic.id)
 ];
 
 export const isRelicId = (value: unknown): value is RelicId => RELIC_IDS.includes(value as RelicId);
@@ -131,7 +136,7 @@ export const isRelicId = (value: unknown): value is RelicId => RELIC_IDS.include
 export const hasRelic = (run: Pick<RunState, 'relics'>, id: RelicId): boolean => (run.relics ?? []).includes(id);
 
 export const relicDefinition = (id: RelicId): RelicDefinition =>
-    RELICS.find((relic) => relic.id === id) ?? SNOWBALL_RELICS.find((relic) => relic.id === id) ?? DECIDING_RELICS.find((relic) => relic.id === id) ?? STREAK_RELICS.find((relic) => relic.id === id)!;
+    RELICS.find((relic) => relic.id === id) ?? SNOWBALL_RELICS.find((relic) => relic.id === id) ?? DECIDING_RELICS.find((relic) => relic.id === id) ?? STREAK_RELICS.find((relic) => relic.id === id) ?? POOL_RELIC_DEFINITIONS.find((relic) => relic.id === id)!;
 
 /**
  * A relic's name and words as the run's rules have it: from rules 109 the Hearts and the Frenzy Dial act on
@@ -144,7 +149,9 @@ export const relicText = (id: RelicId, run: Partial<Pick<RunState, 'runRulesVers
     // Rules 111 (scarce-gold-rules.ts): the Interest Coin pays the stop's interest on every floor.
     const from111 = scarceGold(run) && id === 'interest_coin' ? INTEREST_COIN_BODY_FROM_111 : undefined;
     const from112 = relicStreak(run) ? RELIC_BODIES_FROM_112[id] : undefined;
-    return { title: definition.title, body: from112 ?? from111 ?? from110 ?? (relicsDecide(run) ? RELIC_BODIES_FROM_109[id] : undefined) ?? definition.body };
+    // Rules 114 (`relic-pool-rules.ts`): a reworked Heart says what it does once its rework is ready.
+    const from114 = relicPoolBody(id, run);
+    return { title: definition.title, body: from114 ?? from112 ?? from111 ?? from110 ?? (relicsDecide(run) ? RELIC_BODIES_FROM_109[id] : undefined) ?? definition.body };
 };
 
 /** Rules 58: camp upgrades have three ranks, bought with gold and kept for this run. */

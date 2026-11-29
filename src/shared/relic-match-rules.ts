@@ -6,6 +6,7 @@ import { BONE_HEART_SHOWN, CINDER_HEART_MAX_LIT, MOSS_HEART_LIVES, relicLivesHel
 import { relicRework } from './relic-rework-rules';
 import { relicsDecide } from './relic-design-rules';
 import { applyTideHeartMatch } from './relic-streak-rules';
+import { relicPoolReworks } from './relic-pool-rules';
 import { countRelicUse, recordRelicTrigger, relicUsesThisFloor } from './relic-trigger-log';
 import { createMulberry32, hashStringToSeed, pickRngIndex } from './rng';
 import { runNonNegativeInteger } from './run-number-guards';
@@ -50,14 +51,15 @@ export const applyRelicMatch = (before: RunState, next: RunState, { suit, matche
     if (candleLitTileIds.length > 0) run = recordRelicTrigger(run, { id: 'tallow_candle', effect: 'light', amount: candleLitTileIds.length, tileIds: [...candleLitTileIds] });
     const board = run.board!;
     const turns = runNonNegativeInteger(run.turnsThisFloor);
-    if (suit === 'ember' && holds(run, 'cinder_heart')) {
+    // Rules 114 (`relic-pool-rules.ts`): a Heart whose rework is ready acts through its pool hook instead.
+    if (suit === 'ember' && holds(run, 'cinder_heart') && !relicPoolReworks(run, 'cinder_heart')) {
         const lit = new Set(run.lanternLitTileIds ?? []);
         const fresh = resolveLanternLight({ board: withLitTurned(board, lit), matchedTileIds, turnsThisFloor: turns, runSeed: run.runSeed, rulesVersion: run.runRulesVersion, maxLit: CINDER_HEART_MAX_LIT });
         if (fresh.length > 0) {
             run = recordRelicTrigger({ ...run, lanternLitTileIds: [...lit, ...fresh] }, { id: 'cinder_heart', effect: 'light', amount: fresh.length, tileIds: fresh });
         }
     }
-    if (suit === 'bone' && holds(run, 'bone_heart')) {
+    if (suit === 'bone' && holds(run, 'bone_heart') && !relicPoolReworks(run, 'bone_heart')) {
         const lit = new Set(run.lanternLitTileIds ?? []);
         const dark = board.tiles.filter((tile) => tile.state === 'hidden' && !lit.has(tile.id)).map((tile) => tile.id);
         const rng = createMulberry32(hashStringToSeed(`bone-heart:${run.runSeed}:${run.runRulesVersion}:${board.level}:${turns}`));

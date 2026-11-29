@@ -1,6 +1,7 @@
 import { GAME_RULES_VERSION, type RelicId, type RunState } from './contracts';
 import { RELIC_REWORK_FROM } from './relic-rework-rules';
 import { RELIC_STREAK_FROM } from './relic-streak-rules';
+import { RELIC_POOL_FROM } from './relic-pool-rules';
 
 /**
  * **Relics that decide the run** (rules 109, 2026-11-27).
@@ -84,6 +85,33 @@ export const RELIC_DESIGN_FROM_112: Readonly<Partial<Record<RelicId, RelicDesign
     gamblers_purse: { actsOn: 'lives', chance: false, downside: 'gamble', gamble: { winPerLoss: 3, offeredOnStreak: true } }
 };
 
+/**
+ * The relic pool (rules 114, `relic-pool-rules.ts`): what each roster relic acts on, read by the soak's buyers and its
+ * value report. Hot Streak is the pool's second gamble (its loss is gold at Fever); its `winPerLoss` is the R10 floor, a
+ * target for its owner to measure (`yarn soak --relic-value`), and like the Purse the shelf offers it only on a streak.
+ */
+export const RELIC_DESIGN_FROM_114: Readonly<Partial<Record<RelicId, RelicDesign>>> = {
+    ...RELIC_DESIGN_FROM_112,
+    heavy_mallet: { actsOn: 'gold', chance: false },
+    lead_apron: { actsOn: 'mistakes', chance: false },
+    conduit_lens: { actsOn: 'lives', chance: false },
+    conduit_coil: { actsOn: 'knowledge', chance: false },
+    stasis_anchor: { actsOn: 'knowledge', chance: false },
+    stasis_seal: { actsOn: 'gold', chance: false },
+    echo_bell: { actsOn: 'knowledge', chance: false },
+    echo_drum: { actsOn: 'mistakes', chance: false },
+    chalk_mark: { actsOn: 'knowledge', chance: false },
+    whisper_coin: { actsOn: 'knowledge', chance: false },
+    spyglass: { actsOn: 'knowledge', chance: false },
+    cartographers_pin: { actsOn: 'knowledge', chance: false },
+    cornerstone: { actsOn: 'gold', chance: false },
+    keystone: { actsOn: 'lives', chance: false, buildAround: true },
+    hot_streak: { actsOn: 'gold', chance: false, downside: 'gamble', gamble: { winPerLoss: 3, offeredOnStreak: true } },
+    blood_price: { actsOn: 'gold', chance: false },
+    mend_thread: { actsOn: 'lives', chance: false },
+    clean_sweep: { actsOn: 'gold', chance: false }
+};
+
 /** A relic's design on the run's rules (the current rules when none is given). */
 export const relicDesign = (id: RelicId, rulesVersion: number = GAME_RULES_VERSION): RelicDesign | undefined =>
-    (rulesVersion >= RELIC_STREAK_FROM ? RELIC_DESIGN_FROM_112 : rulesVersion >= RELIC_REWORK_FROM ? RELIC_DESIGN_FROM_110 : RELIC_DESIGN)[id];
+    (rulesVersion >= RELIC_POOL_FROM ? RELIC_DESIGN_FROM_114 : rulesVersion >= RELIC_STREAK_FROM ? RELIC_DESIGN_FROM_112 : rulesVersion >= RELIC_REWORK_FROM ? RELIC_DESIGN_FROM_110 : RELIC_DESIGN)[id];

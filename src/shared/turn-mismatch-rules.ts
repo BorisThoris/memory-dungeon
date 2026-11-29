@@ -16,6 +16,7 @@ import { addTileTraitCountStats, normalizeSessionStats } from './session-stats-r
 import { rotateRunShiftingSpotlight } from './shifting-spotlight-rules';
 import { hideTileAfterTurn } from './tile-state-rules';
 import { calculateTileTraitMismatchPenalty } from './tile-trait-rules';
+import { poolComboShield } from './relic-pool-rules';
 
 /**
  * What a miss costs (thesis §34, §42.2, §67). No life, because there are no lives: a miss is a
@@ -61,8 +62,13 @@ export interface MismatchTurnTransitionInput {
 }
 
 /** A miss. Under cash-in (`combo-cash-in-rules.ts`) the combo it breaks takes its pot with it. */
-export const resolveMismatchTurnTransition = (input: MismatchTurnTransitionInput): RunState =>
-    forfeitPotOnBreak(input.run, resolveMissTurn(input));
+export const resolveMismatchTurnTransition = (input: MismatchTurnTransitionInput): RunState => {
+    // Rules 114 (`relic-pool-rules.ts`): a pool relic may keep the combo standing through this miss (Echo Drum), decided
+    // before anything reads the streak the miss would end; a combo kept keeps its pot.
+    const shield = poolComboShield(input.run, input.sourceTiles);
+    const missed = resolveMissTurn(input, shield);
+    return shield ? missed : forfeitPotOnBreak(input.run, missed);
+};
 
 const resolveMissTurn = ({
     run,
@@ -70,7 +76,7 @@ const resolveMissTurn = ({
     tileIds,
     sourceTiles,
     triesDelta,
-}: MismatchTurnTransitionInput): RunState => {
+}: MismatchTurnTransitionInput, shield: RunState | null = null): RunState => {
     const stats = normalizeSessionStats(run.stats);
     const normalizedRun = { ...run, stats };
     const traitPenalty = calculateTileTraitMismatchPenalty(normalizedRun, sourceTiles, board);
@@ -127,7 +133,7 @@ const resolveMissTurn = ({
      */
     const spew = resolveVoidSpew({
         board: boardAfterDrift,
-        comboLost: runNonNegativeInteger(stats.currentStreak),
+        comboLost: shield ? 0 : runNonNegativeInteger(stats.currentStreak),
         runSeed: run.runSeed,
         rulesVersion: run.runRulesVersion,
         mismatchCount: runNonNegativeInteger(stats.mismatches) + 1
@@ -145,7 +151,7 @@ const resolveMissTurn = ({
     });
 
     const missed: RunState = {
-        ...run,
+        ...(shield ?? run),
         ...applyRealmTurnToRun(run, realmTurn),
         status: penalty.status,
         runEndReason: penalty.contractFail ? 'contract' : run.runEndReason ?? null,
@@ -174,14 +180,15 @@ const resolveMissTurn = ({
         // less, still well clear of the 0.92 a cold room burns at, because half a remembered
         // streak is still a streak. Anything wanting the fire to actually gutter has to say so
         // itself; this line only takes the cascade away.
-        chunkPairsThisChain: 0,
-        skipMomentumThisChain: 0,
-        comboLinksCarried: 0,
+        // Rules 114: a combo a pool relic kept (`poolComboShield`) keeps all of it.
+        ...(shield
+            ? {}
+            : { chunkPairsThisChain: 0, skipMomentumThisChain: 0, comboLinksCarried: 0 }),
         stats: {
             ...stats,
             tries: penalty.tries,
             mismatches: runNonNegativeInteger(stats.mismatches) + 1,
-            currentStreak: 0,
+            currentStreak: shield ? runNonNegativeInteger(stats.currentStreak) : 0,
             rating: calculateRating(penalty.tries),
             highestLevel: Math.max(runNonNegativeInteger(stats.highestLevel), runNonNegativeInteger(board.level)),
             tileTraitMismatches: addTileTraitCountStats(stats.tileTraitMismatches, sourceTiles)

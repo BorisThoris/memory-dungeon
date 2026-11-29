@@ -1,0 +1,217 @@
+import { describe, expect, it } from 'vitest';
+import type { RelicId, RunState } from './contracts';
+import { createNewRun, finishMemorizePhase, flipTile, resolveBoardTurn } from './game';
+import type { RelicPoolHook } from './relic-pool-hooks';
+import {
+    createRelicPoolDispatch,
+    onPoolChainLink,
+    onPoolFlip,
+    onPoolFloorClear,
+    onPoolFloorStart,
+    onPoolMatch,
+    onPoolMiss,
+    onPoolStasisLock,
+    POOL_PRICE_BY_RARITY,
+    POOL_RELICS,
+    poolComboLinks,
+    poolComboShield,
+    poolFloorLimits,
+    poolMissCost,
+    RELIC_POOL_FAMILY,
+    RELIC_POOL_FROM,
+    RELIC_POOL_IDS,
+    RELIC_POOL_READY,
+    relicPool,
+    relicPoolBody,
+    relicPoolCodexText,
+    relicPoolOffered,
+    relicPoolReworks
+} from './relic-pool-rules';
+import { relicDesign } from './relic-design-rules';
+import { isRelicId, relicText } from './run-relic-rules';
+import { rollStoreStock } from './run-store-rules';
+import { storeRelicPool } from './run-soak';
+import { RELIC_RARITY, RELIC_WORKS_WITH, relicRarity, worksWithHeld } from './stop-choice-rules';
+
+const at113 = { runRulesVersion: RELIC_POOL_FROM - 1 };
+const at114 = { runRulesVersion: RELIC_POOL_FROM };
+
+/** A run on the board at `rulesVersion`, holding every pool relic, so a live hook would have every chance to act. */
+const poolRun = (rulesVersion: number): RunState => {
+    const run = finishMemorizePhase(createNewRun(0, { echoFeedbackEnabled: false, gameMode: 'endless', runSeed: 114_001 }));
+    return { ...run, runRulesVersion: rulesVersion, relics: [...RELIC_POOL_IDS, 'cinder_heart', 'bone_heart'] };
+};
+
+/** The roster's "works with" column, as pairs of a pool relic and a relic it names (traits are tags, not relics). */
+const ROSTER_PAIRS: ReadonlyArray<readonly [RelicId, RelicId]> = [
+    ['lead_apron', 'deep_pockets'],
+    ['conduit_lens', 'frenzy_dial'],
+    ['conduit_lens', 'gilded_chain'],
+    ['conduit_coil', 'tallow_candle'],
+    ['stasis_anchor', 'long_look'],
+    ['echo_bell', 'tallow_candle'],
+    ['echo_drum', 'frenzy_dial'],
+    ['bone_heart', 'long_look'],
+    ['chalk_mark', 'long_look'],
+    ['whisper_coin', 'gilded_chain'],
+    ['spyglass', 'tallow_candle'],
+    ['cornerstone', 'interest_coin'],
+    ['keystone', 'gilded_chain'],
+    ['hot_streak', 'frenzy_dial'],
+    ['hot_streak', 'gamblers_purse'],
+    ['blood_price', 'gamblers_purse'],
+    ['mend_thread', 'deep_pockets'],
+    ['mend_thread', 'second_wind'],
+    ['clean_sweep', 'interest_coin'],
+    // Two relics of one trait work together.
+    ['heavy_mallet', 'lead_apron'],
+    ['conduit_lens', 'conduit_coil'],
+    ['stasis_anchor', 'stasis_seal'],
+    ['echo_bell', 'echo_drum']
+];
+
+describe('the relic pool seam (rules 114)', () => {
+    it('starts at rules 114, with nothing ready yet', () => {
+        expect(relicPool(at113)).toBe(false);
+        expect(relicPool(at114)).toBe(true);
+        expect([...RELIC_POOL_READY]).toEqual([]);
+    });
+
+    it('reserves all eighteen roster relics, each a relic id with a family, a rarity, tags and a design', () => {
+        expect(RELIC_POOL_IDS).toHaveLength(18);
+        expect(Object.keys(RELIC_POOL_FAMILY).sort()).toEqual([...RELIC_POOL_IDS].sort());
+        for (const id of RELIC_POOL_IDS) {
+            expect(isRelicId(id), id).toBe(true);
+            expect(RELIC_RARITY[id], id).toBeDefined();
+            expect(RELIC_WORKS_WITH[id]?.length ?? 0, id).toBeGreaterThan(0);
+            expect(relicDesign(id, RELIC_POOL_FROM), id).toBeDefined();
+            expect(relicDesign(id, RELIC_POOL_FROM - 1), id).toBeUndefined();
+        }
+        const families = Object.values(RELIC_POOL_FAMILY);
+        expect(families.filter((family) => family === 'trait')).toHaveLength(8);
+        expect(families.filter((family) => family === 'board')).toHaveLength(6);
+        expect(families.filter((family) => family === 'risk')).toHaveLength(4);
+    });
+
+    it('prices each by its rarity and says it in one clause (R4)', () => {
+        for (const relic of POOL_RELICS) {
+            expect(relic.price, relic.id).toBe(POOL_PRICE_BY_RARITY[RELIC_RARITY[relic.id]!.rarity]);
+            expect((relic.body.match(/\./g) ?? []).length, relic.id).toBe(1);
+            expect(relicText(relic.id, at114)).toEqual({ title: relic.title, body: relic.body });
+        }
+    });
+
+    it('makes every pairing the roster names a works-with pairing', () => {
+        for (const [id, other] of ROSTER_PAIRS) expect(worksWithHeld(id, [other]), `${id} with ${other}`).toBe(other);
+    });
+
+    it('shelves no pool relic until it is ready, and none before rules 114 even when ready', () => {
+        for (const rulesVersion of [RELIC_POOL_FROM - 1, RELIC_POOL_FROM]) {
+            expect(storeRelicPool(rulesVersion).filter((id) => id in RELIC_POOL_FAMILY)).toEqual([]);
+        }
+        const ready = new Set<RelicId>(['heavy_mallet']);
+        expect(relicPoolOffered('heavy_mallet', RELIC_POOL_FROM)).toBe(false);
+        expect(relicPoolOffered('heavy_mallet', RELIC_POOL_FROM, ready)).toBe(true);
+        expect(relicPoolOffered('heavy_mallet', RELIC_POOL_FROM - 1, ready)).toBe(false);
+        expect(relicPoolOffered('second_wind', RELIC_POOL_FROM - 1)).toBe(true);
+    });
+
+    it('draws a rules-114 shelf exactly as rules 113 drew it while nothing is ready', () => {
+        for (let seed = 1; seed <= 80; seed += 1) {
+            const floor = 3 * (1 + (seed % 13));
+            for (const onStreak of [false, true]) {
+                expect(rollStoreStock(seed * 7_919, floor, [], RELIC_POOL_FROM, onStreak)).toEqual(rollStoreStock(seed * 7_919, floor, [], RELIC_POOL_FROM - 1, onStreak));
+                expect(rollStoreStock(seed * 31, floor, ['long_look', 'moss_heart'], RELIC_POOL_FROM, onStreak)).toEqual(rollStoreStock(seed * 31, floor, ['long_look', 'moss_heart'], RELIC_POOL_FROM - 1, onStreak));
+            }
+        }
+    });
+
+    it('keeps the Hearts on their old rule, words and rarity until their rework is ready', () => {
+        expect(relicPoolReworks(at114, 'cinder_heart')).toBe(false);
+        expect(relicPoolBody('bone_heart', at114)).toBeUndefined();
+        expect(relicRarity('cinder_heart', RELIC_POOL_FROM)).toBe('uncommon');
+        expect(relicText('bone_heart', at114)).toEqual(relicText('bone_heart', at113));
+        const ready = new Set<RelicId>(['cinder_heart', 'bone_heart']);
+        expect(relicPoolReworks(at114, 'cinder_heart', ready)).toBe(true);
+        expect(relicPoolReworks(at113, 'cinder_heart', ready)).toBe(false);
+        expect(relicPoolBody('bone_heart', at114, ready)).toMatch(/Bone/);
+        expect(relicPoolReworks(at114, 'heavy_mallet', new Set<RelicId>(['heavy_mallet']))).toBe(false);
+    });
+
+    it('adds nothing to the Codex until a relic ships, then its line', () => {
+        expect(relicPoolCodexText()).toBe('');
+        expect(relicPoolCodexText(new Set<RelicId>(['spyglass']))).toContain('**Spyglass**');
+    });
+
+    it('returns the very run it was given from every hook while nothing is ready, at rules 114 with every pool relic held', () => {
+        const run = poolRun(RELIC_POOL_FROM);
+        const tiles = run.board!.tiles;
+        const next = { ...run, turnsThisFloor: 1 };
+        expect(onPoolMatch(run, next, { tiles: [tiles[0]!, tiles[1]!], clears: false, extraLinks: 0 })).toBe(next);
+        expect(onPoolMiss(run, next, { chargedBase: 2, charged: 2 })).toBe(next);
+        expect(onPoolFlip(run, next, tiles[0]!.id)).toBe(next);
+        expect(onPoolChainLink(run, { ...next, stats: { ...next.stats, currentStreak: 9 } }).stats.currentStreak).toBe(9);
+        expect(onPoolStasisLock(run, next, 0)).toBe(next);
+        expect(onPoolFloorStart(run, next)).toBe(next);
+        expect(onPoolFloorClear(run, next)).toBe(next);
+        expect(poolComboLinks(run, [tiles[0]!, tiles[1]!])).toBe(0);
+        expect(poolMissCost(run, next, 2)).toBe(2);
+        expect(poolComboShield({ ...run, stats: { ...run.stats, currentStreak: 7 } }, [tiles[0]!])).toBeNull();
+        expect(poolFloorLimits(run)).toEqual({});
+    });
+
+    it('plays a rules-114 floor turn for turn as rules 113 plays it, every pool relic held', () => {
+        const play = (rulesVersion: number): RunState[] => {
+            let run = poolRun(rulesVersion);
+            const seen: RunState[] = [];
+            const hidden = () => run.board!.tiles.filter((tile) => tile.state === 'hidden');
+            for (let turn = 0; turn < 12 && run.status === 'playing' && hidden().length >= 2; turn += 1) {
+                const [a, b] = turn % 2 === 0 ? [hidden()[0]!, hidden().find((tile) => tile.pairKey === hidden()[0]!.pairKey && tile.id !== hidden()[0]!.id) ?? hidden()[1]!] : [hidden()[0]!, hidden().find((tile) => tile.pairKey !== hidden()[0]!.pairKey) ?? hidden()[1]!];
+                run = resolveBoardTurn(flipTile(flipTile(run, a.id), b.id));
+                seen.push({ ...run, runRulesVersion: 0 });
+            }
+            return seen;
+        };
+        const old = play(RELIC_POOL_FROM - 1);
+        expect(old.length).toBeGreaterThan(4);
+        expect(play(RELIC_POOL_FROM)).toEqual(old);
+    });
+});
+
+describe('the pool dispatch, given hooks', () => {
+    const calls: string[] = [];
+    const hook: RelicPoolHook = {
+        id: 'heavy_mallet',
+        maxUsesPerFloor: () => 1,
+        onMatch: (run) => {
+            calls.push('match');
+            return { ...run, gold: (run.gold ?? 0) + 2 };
+        },
+        comboLinks: () => 1,
+        missCost: (_before, _after, charged) => charged - 1,
+        onComboBreak: (run) => ({ ...run, turnsThisFloor: 99 })
+    };
+    const ready = new Set<RelicId>(['heavy_mallet']);
+    const dispatch = createRelicPoolDispatch([hook], ready);
+    const base = poolRun(RELIC_POOL_FROM);
+    const tiles = base.board!.tiles;
+    const ctx = { tiles: [tiles[0]!, tiles[1]!] as const, clears: false, extraLinks: 0 };
+
+    it('calls a hook only on rules 114, for a ready relic the run holds', () => {
+        const gold = base.gold ?? 0;
+        expect(dispatch.onPoolMatch(base, base, ctx).gold).toBe(gold + 2);
+        expect(dispatch.onPoolMatch({ ...base, runRulesVersion: RELIC_POOL_FROM - 1 }, base, ctx)).toBe(base);
+        expect(dispatch.onPoolMatch({ ...base, relics: ['second_wind'] }, base, ctx)).toBe(base);
+        expect(createRelicPoolDispatch([hook], new Set()).onPoolMatch(base, base, ctx)).toBe(base);
+        expect(calls).toEqual(['match']);
+    });
+
+    it('sums links, folds miss costs never under one, and asks for a shield only with a combo standing', () => {
+        expect(dispatch.poolComboLinks(base, ctx.tiles)).toBe(1);
+        expect(dispatch.poolMissCost(base, base, 2)).toBe(1);
+        expect(dispatch.poolMissCost(base, base, 1)).toBe(1);
+        expect(dispatch.poolComboShield({ ...base, stats: { ...base.stats, currentStreak: 0 } }, [])).toBeNull();
+        expect(dispatch.poolComboShield({ ...base, stats: { ...base.stats, currentStreak: 4 } }, [])?.turnsThisFloor).toBe(99);
+        expect(dispatch.poolFloorLimits(base)).toEqual({ heavy_mallet: 1 });
+    });
+});

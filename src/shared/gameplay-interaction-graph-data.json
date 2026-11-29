@@ -1882,6 +1882,11 @@
             "evidence": [
                 "src/shared/relic-decide-rules.ts",
                 "src/shared/relic-streak-rules.ts",
+                "src/shared/relic-pool-rules.ts",
+                "src/shared/relic-pool-hooks.ts",
+                "src/shared/relic-pool-trait.ts",
+                "src/shared/relic-pool-board.ts",
+                "src/shared/relic-pool-risk.ts",
                 "src/shared/relic-match-rules.ts",
                 "src/shared/relic-trigger-log.ts",
                 "src/shared/miss-bank.ts",
@@ -1918,6 +1923,7 @@
             "tests": [
                 "src/shared/relic-decide-rules.test.ts",
                 "src/shared/relic-design-rules.test.ts",
+                "src/shared/relic-pool-rules.test.ts",
                 "src/shared/test-hall-rooms.test.ts"
             ]
         },

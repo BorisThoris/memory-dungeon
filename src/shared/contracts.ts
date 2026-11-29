@@ -184,7 +184,14 @@ export type RelicId = 'deep_pockets' | 'gilded_chain' | 'long_look' | 'tallow_ca
     // Relics that decide the run (`relic-decide-rules.ts`, rules 109).
     | 'second_wind'
     // Relics on a streak (`relic-streak-rules.ts`, rules 112).
-    | 'gamblers_purse';
+    | 'gamblers_purse'
+    // The relic pool rewrite (`relic-pool-rules.ts`, rules 114, ST-4): reserved here, shelved only once ready.
+    // Trait relics (`relic-pool-trait.ts`).
+    | 'heavy_mallet' | 'lead_apron' | 'conduit_lens' | 'conduit_coil' | 'stasis_anchor' | 'stasis_seal' | 'echo_bell' | 'echo_drum'
+    // Information and position (`relic-pool-board.ts`, with the Cinder and Bone Hearts' reworks).
+    | 'chalk_mark' | 'whisper_coin' | 'spyglass' | 'cartographers_pin' | 'cornerstone' | 'keystone'
+    // Risk, recovery and greed (`relic-pool-risk.ts`).
+    | 'hot_streak' | 'blood_price' | 'mend_thread' | 'clean_sweep';
 /**
  * One relic firing (`relic-trigger-log.ts`, rules 109): the rule the board shows working, sized by `amount`.
  * `effect` says what it changed: a life given back, a miss that cost nothing, cards shown or lit, gold, score, or (rules 112, a gamble) a life it cost.
@@ -1182,6 +1189,10 @@ export interface RunState {
     relicLivesHeldThisFloor?: Partial<Record<RelicId, number>>;
     /** Relics on a streak (`relic-streak-rules.ts`, rules 112): Tide pairs the Tide Heart has shown on this floor. Reset on the stairs. */
     tideHeartShownThisFloor?: number;
+    /** The relic pool (`relic-pool-hooks.ts`, rules 114): each pool relic's own scratch on this floor (a count, cards, a flag). Reset on the stairs. */
+    relicPoolFloorState?: Partial<Record<RelicId, { count?: number; tileIds?: string[]; armed?: boolean }>>;
+    /** The relic pool (rules 114): each pool relic's own scratch for the run, kept across floors. */
+    relicPoolRunState?: Partial<Record<RelicId, { count?: number; tileIds?: string[]; armed?: boolean }>>;
     /** The last relic triggers (`relic-trigger-log.ts`, rules 109), newest last: what the board shows firing. */
     relicTriggers?: readonly RelicTrigger[];
     /** The floor whose stop sold a life at what the player held (`run-store-rules.ts`, rules 109, R11): once a stop. */

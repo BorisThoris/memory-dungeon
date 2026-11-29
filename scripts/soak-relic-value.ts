@@ -282,6 +282,40 @@ const pickRows = (options: Options, runs: readonly ValueRun[], buyer: Buyer) => 
     });
 };
 
+/**
+ * ST-4's bar (`docs/product/STORE_TRAITS_REDESIGN_2026-11-27.md`): each relic's share of all relic purchases, per player,
+ * under one buyer (store on). A purchase is a relic first bought (`ValueRun.bought`); a camp relic's later ranks are not
+ * counted. The bar: no relic under 3% or over 25% of picks for the careful and the average player.
+ */
+export const pickShares = (pool: readonly RelicId[], runs: readonly Pick<ValueRun, 'phase' | 'arm' | 'player' | 'bought'>[], buyer: string, player: string) => {
+    const bought = runs.filter((run) => run.phase === 'B' && run.arm === buyer && run.player === player).flatMap((run) => run.bought.map((entry) => entry.id));
+    return { total: bought.length, shares: pool.map((id) => ({ id, picks: bought.filter((other) => other === id).length, share: bought.length > 0 ? bought.filter((other) => other === id).length / bought.length : 0 })) };
+};
+
+const PICK_SHARE_LOW = 0.03;
+const PICK_SHARE_HIGH = 0.25;
+
+const pickShareLines = (options: Options, runs: readonly ValueRun[], players: readonly string[]): string[] => {
+    const lines = [`\n## ST-4: each relic's share of all relic purchases, per player (store on; bar: ${PICK_SHARE_LOW * 100}% to ${PICK_SHARE_HIGH * 100}%, first purchases, ranks not counted)`];
+    for (const buyer of BUYERS) {
+        const byPlayer = players.map((player) => pickShares(options.pool, runs, buyer, player));
+        lines.push(
+            `\n${buyer} buyer (${players.map((player, index) => `${player} ${byPlayer[index]!.total} picks`).join(', ')}):`,
+            table(
+                ['relic', ...players.flatMap((player) => [`${player} share`, 'bar'])],
+                options.pool.map((id, row) => [
+                    id,
+                    ...byPlayer.flatMap((shares) => {
+                        const share = shares.shares[row]!.share;
+                        return [pct(shares.shares[row]!.picks, shares.total), shares.total === 0 ? '-' : share < PICK_SHARE_LOW ? 'LOW' : share > PICK_SHARE_HIGH ? 'HIGH' : 'ok'];
+                    })
+                ])
+            )
+        );
+    }
+    return lines;
+};
+
 const pickTable = (rows: ReturnType<typeof pickRows>): string =>
     table(
         ['relic', ...ACTS.map((act) => act.replace('living_dungeon', 'living')), 'all (n)', 'if affordable', 'taken over (top 3)'],
@@ -354,13 +388,13 @@ export const runRelicValue = async (argv: readonly string[]): Promise<void> => {
         )
     );
     lines.push(...gambleLines(options, runs, players));
-    if (options.choice) lines.push(...choiceLines(options, runs, phaseA, phaseB, picks));
+    if (options.choice) lines.push(...choiceLines(options, runs, phaseA, phaseB, picks), ...pickShareLines(options, runs, players));
     process.stdout.write(`${lines.join('\n')}\n`);
 
     if (options.json) {
         writeFileSync(
             options.json,
-            JSON.stringify({ options: { seeds: options.seeds, floors: options.floors, players, pool: options.pool }, values: { byPlayer: flagged, pooled }, payback, paybackByPlayer, picks, runs })
+            JSON.stringify({ options: { seeds: options.seeds, floors: options.floors, players, pool: options.pool }, values: { byPlayer: flagged, pooled }, payback, paybackByPlayer, picks, pickShares: Object.fromEntries(BUYERS.map((buyer) => [buyer, Object.fromEntries(players.map((player) => [player, pickShares(options.pool, runs, buyer, player)]))])), runs })
         );
     }
     const violations = runs.reduce((sum, run) => sum + run.violations, 0);

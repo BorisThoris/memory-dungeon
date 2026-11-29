@@ -3,10 +3,11 @@ import { DEPTH_STORE_PRICE_SHARE, depthHas } from './depth-rules';
 import type { ChainTier } from './chain-tier-rules';
 import type { RunState } from './contracts';
 import { grantMisses, missBankCap, missesLeft } from './miss-bank';
-import { giveUpRelic, heldRelicIds, hasRelic, isRelicId, RELICS, usesCampUpgrades, isCampUpgrade, relicRank, campUpgradeBenefit, CAMP_UPGRADE_MAX_RANK, CANDLE_RANKS_FROM, relicSlotsFull, DECIDING_RELICS, STREAK_RELICS, relicText, type RelicId } from './run-relic-rules';
+import { giveUpRelic, heldRelicIds, hasRelic, isRelicId, RELICS, usesCampUpgrades, isCampUpgrade, relicRank, campUpgradeBenefit, CAMP_UPGRADE_MAX_RANK, CANDLE_RANKS_FROM, relicSlotsFull, DECIDING_RELICS, STREAK_RELICS, POOL_RELIC_DEFINITIONS, relicText, type RelicId } from './run-relic-rules';
 import { clearedOnStreak, relicStreak, streakRelicOffered, tallowCandleMatchesFrom112 } from './relic-streak-rules';
 import { canSetAsideRelic, drawStopShelf, relicRarity, relicSellValue, stopActForLevel, stopChoice, stopRerollPrice, stopShelfRng, worksWithHeld, type RelicRarity } from './stop-choice-rules';
-import { relicsDecide, RELICS_DECIDE_FROM } from './relic-design-rules';
+import { relicDesign, relicsDecide, RELICS_DECIDE_FROM } from './relic-design-rules';
+import { RELIC_POOL_FAMILY, relicPool, relicPoolOffered } from './relic-pool-rules';
 import { runNonNegativeInteger } from './run-number-guards';
 import { createMulberry32, hashStringToSeed, shuffleWithRng } from './rng';
 import { essenceOf, focusOf, FOCUS_EFFECTS, FOCUS_ESSENCE_COST, PRIME_ESSENCE_COST, isElementalStoreId, storeElement, usesElementalLoot, type ElementalStoreId } from './elemental-loot-rules';
@@ -139,9 +140,20 @@ const DECIDING_STORE_ITEMS: readonly StoreItemDefinition[] = [
 /** Relics on a streak (`relic-streak-rules.ts`, rules 112): the Gambler's Purse, stocked only on a streak. */
 const STREAK_STORE_ITEMS: readonly StoreItemDefinition[] = STREAK_RELICS.map((relic) => ({ id: relic.id, title: relic.title, body: relic.body, basePrice: relic.price, priceStep: 0, kind: 'relic' as const }));
 
-/** Everything a camp-rules stop can sell: from rules 100 the relics that grow too. */
+/** The relic pool (`relic-pool-rules.ts`, rules 114): its new relics, each sold once it is ready. */
+const POOL_STORE_ITEMS: readonly StoreItemDefinition[] = POOL_RELIC_DEFINITIONS.map((relic) => ({ id: relic.id, title: relic.title, body: relic.body, basePrice: relic.price, priceStep: 0, kind: 'relic' as const }));
+
+/**
+ * Whether a rules-114 stop may shelve the pool relic: once ready, and a gamble (`RelicDesign.gamble.offeredOnStreak`)
+ * only on a streak, as the Gambler's Purse. Every relic outside the pool: yes.
+ */
+export const poolRelicShelved = (id: RelicId, rulesVersion: number | undefined, onStreak: boolean): boolean =>
+    relicPoolOffered(id, rulesVersion) && (!(id in RELIC_POOL_FAMILY) || !relicDesign(id, rulesVersion)?.gamble?.offeredOnStreak || onStreak);
+
+/** Everything a camp-rules stop can sell: from rules 100 the relics that grow too; from rules 114 the pool's ready relics. */
 const campShelfFor = (rulesVersion: number | undefined): readonly StoreItemDefinition[] =>
-    relicStreak({ runRulesVersion: rulesVersion }) ? [...campItemsFor(rulesVersion), ...DECIDING_STORE_ITEMS, ...STREAK_STORE_ITEMS]
+    relicPool({ runRulesVersion: rulesVersion }) ? [...campItemsFor(rulesVersion), ...DECIDING_STORE_ITEMS, ...STREAK_STORE_ITEMS, ...POOL_STORE_ITEMS.filter((item) => isRelicId(item.id) && relicPoolOffered(item.id, rulesVersion))]
+        : relicStreak({ runRulesVersion: rulesVersion }) ? [...campItemsFor(rulesVersion), ...DECIDING_STORE_ITEMS, ...STREAK_STORE_ITEMS]
         : relicsDecide({ runRulesVersion: rulesVersion }) ? [...campItemsFor(rulesVersion), ...DECIDING_STORE_ITEMS]
         : onStopChoice(rulesVersion) ? [...campItemsFor(rulesVersion), ...SNOWBALL_STORE_ITEMS] : campItemsFor(rulesVersion);
 
@@ -187,7 +199,8 @@ export const rollStoreStock = (runSeed: number, floor: number, owned: readonly R
             candidates: stopShelfCandidates(floor, owned, rulesVersion, onStreak),
             held: owned.filter(isRelicId),
             act: stopActForLevel(floor, rulesVersion),
-            kept: setAside ? [setAside] : []
+            kept: setAside ? [setAside] : [],
+            rulesVersion
         })];
     }
     if (onStopChoice(rulesVersion)) {
@@ -224,7 +237,9 @@ const stopShelfCandidates = (floor: number, owned: readonly RelicId[], rulesVers
         ...campItemsFor(rulesVersion).filter((item) => item.kind === 'relic').map((item) => item.id).filter(isRelicId),
         ...SNOWBALL_RELICS.map((relic) => relic.id),
         ...DECIDING_RELICS.map((relic) => relic.id),
-        ...STREAK_RELICS.filter((relic) => streakRelicOffered(relic.id, rulesVersion, onStreak)).map((relic) => relic.id)
+        ...STREAK_RELICS.filter((relic) => streakRelicOffered(relic.id, rulesVersion, onStreak)).map((relic) => relic.id),
+        // Rules 114 (`relic-pool-rules.ts`): the pool's relics, each once ready; none before rules 114.
+        ...POOL_RELIC_DEFINITIONS.filter((relic) => poolRelicShelved(relic.id, rulesVersion, onStreak)).map((relic) => relic.id)
     ].filter((id) => !owned.includes(id) && relicShelvedAt(id, floor, rulesVersion));
 
 /** The relics on the stop's shelf (`storeStock`), in shelf order. */
@@ -281,7 +296,7 @@ export interface StoreOfferRow {
 const stopShelfNotes = (run: StoreRun, id: RelicId): Pick<StoreOfferRow, 'rarity' | 'worksWith' | 'setAside' | 'returned'> => {
     const worksWith = worksWithHeld(id, heldRelicIds(run));
     return {
-        rarity: relicRarity(id),
+        rarity: relicRarity(id, run.runRulesVersion),
         ...(worksWith ? { worksWith } : {}),
         ...(run.stopSetAside === id ? { setAside: true as const } : {}),
         ...(run.stopReturned === id ? { returned: true as const } : {})
@@ -418,7 +433,8 @@ export const rerollStopShelf = <R extends StoreRun>(run: R): R | null => {
         held: owned.filter(isRelicId),
         act: stopActForLevel(floor, run.runRulesVersion),
         kept,
-        avoid: shown
+        avoid: shown,
+        rulesVersion: run.runRulesVersion
     });
     return { ...run, gold: gold - price, stopRerolls: rerolls, storeStock: [...run.storeStock.filter((id) => !isRelicId(id)), ...shelf] };
 };

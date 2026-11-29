@@ -41,6 +41,7 @@ import { applyMissBudget } from './miss-bank';
 import { applyRelicMatch } from './relic-match-rules';
 import { relicRework, tallowCandleMatchesFrom110 } from './relic-rework-rules';
 import { relicStreak, tallowCandleMatchesFrom112 } from './relic-streak-rules';
+import { onPoolMatch, onPoolStasisLock, poolComboLinks } from './relic-pool-rules';
 import { resolveTurnMatchFollowup } from './turn-match-followup-rules';
 import { resolveTurnMatchBoardCleanup, selectStickyFingersBlockIndex } from './turn-match-board-cleanup-rules';
 import { resolveTurnMatchProgress } from './turn-match-progress-rules';
@@ -341,7 +342,9 @@ export const createResolveBoardTurnTransition = ({
                   matchResolutions: runNonNegativeInteger(run.matchResolutionsThisFloor)
               })
             : null;
-        const streakAfter = runNonNegativeInteger(scoring.currentStreak) + (anchor?.anchorMatched ? ANCHOR_BONUS_LINKS : 0);
+        // Rules 114 (`relic-pool-rules.ts`): a pool relic may count the match as more links (Conduit Lens, Keystone), as the anchor does.
+        const poolLinks = poolComboLinks(run, [firstTile, secondTile]);
+        const streakAfter = runNonNegativeInteger(scoring.currentStreak) + (anchor?.anchorMatched ? ANCHOR_BONUS_LINKS : 0) + poolLinks;
 
         const journaledRun = execution
             ? wildMatch.run
@@ -438,8 +441,12 @@ export const createResolveBoardTurnTransition = ({
             matchedTileIds: [firstTile.id, secondTile.id],
             candleLitTileIds: candleLit && !hasMutator(run, 'lantern_light') ? lanternLit : []
         });
-        const completionBoard = cleanedNextRun.board ?? spun.board;
-        return isBoardComplete(completionBoard) ? finalizeLevel(cleanedNextRun, completionBoard, execution) : cleanedNextRun;
+        // Rules 114 (`relic-pool-rules.ts`): the pool's relics answer the match, a clearing one too (`clears`), and a Stasis lock it set.
+        const clears = isBoardComplete(cleanedNextRun.board ?? spun.board);
+        const pooledRun = onPoolMatch(run, cleanedNextRun, { tiles: [firstTile, secondTile], clears, extraLinks: poolLinks });
+        const lockedRun = traitReward.stickyBlockIndex != null ? onPoolStasisLock(run, pooledRun, traitReward.stickyBlockIndex) : pooledRun;
+        const completionBoard = lockedRun.board ?? spun.board;
+        return isBoardComplete(completionBoard) ? finalizeLevel(lockedRun, completionBoard, execution) : lockedRun;
     };
 
     const resolveGambitThree = (
