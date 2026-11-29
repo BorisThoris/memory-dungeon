@@ -114,6 +114,12 @@ describe('the trait relics (rules 114)', () => {
         expect(missesLeft(lastLife)).toBe(0);
         expect(lastLife.status).toBe('playing');
         expect(lastLife.relicUsesThisFloor?.lead_apron ?? 0).toBe(0);
+        // Two lives at Sharp with the Gambler's Purse: its wager takes the life the Apron would spare, so the Apron waits.
+        const sharp = traitRun(['lead_apron', 'gamblers_purse'], 'heavy', { misses: 2 });
+        const wagered = turn({ ...sharp, stats: { ...sharp.stats, currentStreak: 5 } }, 'a-1', 'b-1');
+        expect(missesLeft(wagered)).toBe(0);
+        expect(wagered.relicUsesThisFloor?.lead_apron ?? 0).toBe(0);
+        expect(triggersOf(wagered, 'lead_apron')).toEqual([]);
     });
 
     it('Conduit Lens counts a Conduit match as two links', () => {

@@ -1,6 +1,7 @@
 import type { RelicId, RunState, Tile, TileTraitKind } from './contracts';
 import type { RelicPoolHook } from './relic-pool-hooks';
 import { countRelicUse, lightPoolCards, payPoolGold, poolFloorScratch, recordRelicTrigger, withPoolFloorScratch } from './relic-pool-hooks';
+import { gamblersPurseExtraCost } from './relic-streak-rules';
 import { relicUsesThisFloor } from './relic-trigger-log';
 import { createMulberry32, hashStringToSeed, pickRngIndex } from './rng';
 import { runNonNegativeInteger } from './run-number-guards';
@@ -104,7 +105,8 @@ const leadApron: RelicPoolHook = {
     missCost: (before, _after, charged) => (charged >= 2 && apronCovers(before) ? charged - 1 : charged),
     onMiss: (run, { before, chargedBase, charged, forgiven }) => {
         // The spared life is real only when the bank would have paid it: not forgiven whole, and enough in the bank for both.
-        if (forgiven || chargedBase < 2 || charged >= chargedBase || !apronCovers(before) || bankHolds(run) < chargedBase) return run;
+        // The Gambler's Purse's wager rides on top of the charge, so the bank must hold that as well.
+        if (forgiven || chargedBase < 2 || charged >= chargedBase || !apronCovers(before) || bankHolds(run) < chargedBase + gamblersPurseExtraCost(before)) return run;
         const heavy = turnedTiles(before).filter((tile) => tile.tileTraitKind === 'heavy').map((tile) => tile.id);
         return countRelicUse(recordRelicTrigger(run, { id: 'lead_apron', effect: 'life', amount: 1, tileIds: heavy }), 'lead_apron');
     }
