@@ -1,7 +1,7 @@
 {
   "$schema": "./scripts/project.meta.schema.json",
   "schemaVersion": 1,
-  "generatedAt": "2026-11-13T23:19:27.176Z",
+  "generatedAt": "2026-11-29T16:31:41.166Z",
   "generatedBy": "scripts/generate-project-meta.mjs",
   "identity": {
     "slug": "memory-dungeon",
@@ -85,6 +85,7 @@
       "gate:security",
       "gate:build-output",
       "gate:desktop-build",
+      "gate:offline",
       "gate:changed",
       "gate:sim-health",
       "gate:sim-softlock-seeds",
@@ -192,6 +193,9 @@
       "docs:visual-inventory",
       "docs:mechanics-appendix",
       "docs:system-diagrams",
+      "i18n:extract",
+      "i18n:prune",
+      "i18n:status",
       "gate:module-graph",
       "docs:release-checklist",
       "docs:release-checklist:check",
@@ -322,46 +326,46 @@
         "profile": "card",
         "file": "card.jpg",
         "path": "project-media/card.jpg",
-        "bytes": 106945,
+        "bytes": 103821,
         "width": 1600,
         "height": 900,
-        "capturedAt": "2026-11-13T23:18:01.456Z"
+        "capturedAt": "2026-11-29T16:30:09.708Z"
       },
       {
         "profile": "desktop",
         "file": "desktop.jpg",
         "path": "project-media/desktop.jpg",
-        "bytes": 104307,
+        "bytes": 101870,
         "width": 1440,
         "height": 900,
-        "capturedAt": "2026-11-13T23:18:21.280Z"
+        "capturedAt": "2026-11-29T16:30:31.484Z"
       },
       {
         "profile": "full",
         "file": "full.jpg",
         "path": "project-media/full.jpg",
-        "bytes": 123424,
+        "bytes": 88355,
         "width": 1440,
         "height": 900,
-        "capturedAt": "2026-11-13T23:19:05.344Z"
+        "capturedAt": "2026-11-29T16:31:17.120Z"
       },
       {
         "profile": "mobile",
         "file": "mobile.jpg",
         "path": "project-media/mobile.jpg",
-        "bytes": 58622,
+        "bytes": 58706,
         "width": 430,
         "height": 932,
-        "capturedAt": "2026-11-13T23:18:46.256Z"
+        "capturedAt": "2026-11-29T16:30:53.396Z"
       },
       {
         "profile": "og",
         "file": "og.jpg",
         "path": "project-media/og.jpg",
-        "bytes": 89949,
+        "bytes": 86988,
         "width": 1200,
         "height": 630,
-        "capturedAt": "2026-11-13T23:19:24.360Z"
+        "capturedAt": "2026-11-29T16:31:36.784Z"
       },
       {
         "profile": "reel-cover-break-the-chain",
@@ -370,7 +374,7 @@
         "bytes": 139355,
         "width": 1080,
         "height": 1920,
-        "capturedAt": "2026-11-13T23:14:09.868Z"
+        "capturedAt": "2026-11-29T16:27:15.532Z"
       },
       {
         "profile": "reel-cover-gameplay",
@@ -379,7 +383,7 @@
         "bytes": 149787,
         "width": 1080,
         "height": 1920,
-        "capturedAt": "2026-11-13T23:14:09.872Z"
+        "capturedAt": "2026-11-29T16:27:15.532Z"
       },
       {
         "profile": "reel-cover-remember-this",
@@ -388,7 +392,7 @@
         "bytes": 322090,
         "width": 1080,
         "height": 1920,
-        "capturedAt": "2026-11-13T23:14:09.872Z"
+        "capturedAt": "2026-11-29T16:27:15.536Z"
       },
       {
         "profile": "reel-end-card",
@@ -397,7 +401,7 @@
         "bytes": 1192916,
         "width": 1080,
         "height": 1920,
-        "capturedAt": "2026-11-13T23:14:09.876Z"
+        "capturedAt": "2026-11-29T16:27:15.540Z"
       }
     ],
     "trailers": [
@@ -504,7 +508,7 @@
       },
       {
         "name": "electron",
-        "version": "41.10.7"
+        "version": "42.11.16"
       },
       {
         "name": "typescript",
@@ -524,21 +528,21 @@
     "devDependencyCount": 47
   },
   "metrics": {
-    "sourceFiles": 1595,
-    "testFiles": 690,
-    "sourceLines": 244319,
+    "sourceFiles": 1656,
+    "testFiles": 713,
+    "sourceLines": 252921,
     "largestDirectories": [
       {
         "directory": "src",
-        "files": 1389
+        "files": 1437
       },
       {
         "directory": "scripts",
-        "files": 103
+        "files": 109
       },
       {
         "directory": "e2e",
-        "files": 80
+        "files": 84
       },
       {
         "directory": "packages",
@@ -546,7 +550,7 @@
       },
       {
         "directory": ".",
-        "files": 5
+        "files": 7
       }
     ],
     "hasReadme": true,
@@ -565,10 +569,10 @@
   "analysisNotes": "Deep game project with renderer build, Electron path, visual/gameplay gates, assets, and stable local/deployed demo flow.",
   "git": {
     "branch": "main",
-    "head": "9c8e3e7f",
-    "lastCommitDate": "2026-11-13T22:20:54+02:00",
-    "lastCommitSubject": "Refresh the repo model after merging main",
-    "commitCount": 2757,
+    "head": "98ac7fbc",
+    "lastCommitDate": "2026-11-29T14:34:04+02:00",
+    "lastCommitSubject": "Refresh the repo model",
+    "commitCount": 2866,
     "remote": "https://github.com/BorisThoris/memory-dungeon"
   },
   "readme": {
