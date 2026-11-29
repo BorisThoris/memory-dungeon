@@ -343,6 +343,12 @@ identically (eight players, 12 seeds each, hashed before and after).
   (0.85 and 1.27; careful p90 2.93 to 1.55, runs over two stops' worth 26% to 3%). Not split: part of the gain is ranks
   always on sale beside a held relic (Deep Pockets purchases, ranks included, 134 to 282 for the average player), part
   the choices.
+- `gate:warden-reach` passes (it plays without items, so only the bump's reseed moves it: median floor 40 at 10% and 15%
+  misses, "warden cleared/fell" 98/0 and 68/6 at rules 113 against 95/0 and 74/3 at 112). Relic value (R7, store off, both seed bases): the bump alone reseeds every board,
+  and the R7 tables of the bump-only tree and of rules 113 are identical row for row, so ST-3 adds no flag. The reseed
+  does: on the default base the careful player's Tallow Candle, Long Look, Bone and Cinder Hearts now have intervals
+  touching zero (gains +1.1 to +1.5); on `--seed-base=777001` the Tallow Candle and Bone Heart (average) and the Bone
+  Heart and Long Look (careful). No relic is dominant anywhere. ST-4's pool rewrite should take these up.
 
 ST-0 is first because nothing else matters until the store changes the run. ST-2 and ST-3 together are the minimum
 that makes the store a decision. ST-4 is the content that makes it worth
