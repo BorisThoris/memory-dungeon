@@ -1,7 +1,7 @@
 import { canCashIn, cashInCombo, runComboPot, type ComboPot } from './combo-cash-in-rules';
 import { earnedFeats, FEATS, type FeatId } from './feat-unlocks';
 import { canCarve, carve } from './carve-rules';
-import type { CarveDirection, FusionId } from './contracts';
+import type { CarveDirection, FusionId, RelicId } from './contracts';
 import { applyStillBell, canRingStillBell } from './still-bell-rules';
 import { takeMisersPurse } from './misers-purse-rules';
 import { applyStormGlass, canBreakStormGlass } from './storm-glass-rules';
@@ -29,7 +29,8 @@ import { FLURRY_FROM, flurryPress } from './flurry-rules';
 import { canAimMeteor, callMeteor } from './meteor-rules';
 import { applyMissBudget, missBankCap, missesLeft, missBankFloorGrant } from './miss-bank';
 import { canReprise, reprise } from './reprise-rules';
-import { buyStoreItem, isStoreStopFloor, runGold, storeOffer, storePrice, type StoreItemId } from './run-store-rules';
+import { buyStoreItem, isStoreStopFloor, rerollPrice, rerollStopShelf, runGold, sellRelic, setAsideRelic, stopShelfRelics, storeOffer, storePrice, type StoreItemId } from './run-store-rules';
+import { canSetAsideRelic, relicSellValue, STOP_CHOICE_FROM, STOP_SHELF_RELICS, worksWithHeld } from './stop-choice-rules';
 import { COMBO_CLEAR_GOLD_PER_STEP, COMBO_RUNG_GOLD_FROM_111, RELIC_PRICE_SCALE, SCARCE_GOLD_FROM, SCARCE_PAR_GOLD_CAP, STOP_INTEREST_CAP, stopInterestFor, SUPPLY_PRICE_SCALE } from './scarce-gold-rules';
 import { applyFusion, AWAKENING_FROM, buildPaidGold, FUSION_PRICE, FUSIONS_FROM, HEART_AWAKENS_AT, interestFor, isAwake, isSnowballRelicId, relicScoreMultiplier, SNOWBALL_RELICS_FROM } from './snowball-relic-rules';
 import { getMemorizeDurationForRun } from './scoring-rules';
@@ -204,6 +205,10 @@ export type TestHallRoomId =
     | 'stop-mercy'
     | 'combo-income'
     | 'stop-interest'
+    | 'stop-reroll'
+    | 'stop-sell'
+    | 'stop-hold'
+    | 'stop-synergy'
     | 'interest-coin-every-floor'
     | 'relic-prices-by-act'
     | 'tide-heart-shows-pair'
@@ -335,6 +340,10 @@ export type TestHallStep =
     | { readonly do: 'buy'; readonly item: StoreItemId }
     /** The stop (rules 100): buy the first relic its shelf can sell, one that grows if it has one. */
     | { readonly do: 'buy-shelf-relic' }
+    /** The stop (rules 113, `stop-choice-rules.ts`): draw the shelf's relics again; sell a held relic; set the first shelf relic that can be aside. */
+    | { readonly do: 'reroll' }
+    | { readonly do: 'sell'; readonly relic: RelicId }
+    | { readonly do: 'set-aside' }
     /** The stop (rules 102): fuse two relics that grow into one power. */
     | { readonly do: 'fuse'; readonly fusion: FusionId }
     /** The Zone: ignite it, turn a card inside it, or end it early. */
@@ -2443,6 +2452,101 @@ const BASE_TEST_HALL_ROOMS: readonly TestHallRoom[] = [
         ]
     },
     {
+        id: 'stop-reroll',
+        title: 'Reroll the shelf',
+        mechanic: 'From rules 113 a stop can draw its three relics again: 18 gold at the Gate, 9 more for each reroll at the same stop, twice that a stop in the Living Dungeon. The new three come from the seed, never one already shown while others are left, never one held, and never past what the purse holds.',
+        graphMechanicIds: ['progression.store_stop', 'economy.gold'],
+        tryThis: 'Clear floor 3 with a full purse. Reroll: the shelf changes and costs 18. Reroll again: 27. A purse short of the price cannot reroll at all.',
+        build: () => room(['a:e b:t', 'b:t a:e'], { level: 3, run: { gold: 200, runRulesVersion: STOP_CHOICE_FROM } }),
+        script: [
+            { step: { do: 'clear' }, says: 'the stop opens with three relics on its shelf, none held', expect: (r) => (r.status === 'levelComplete' && stopShelfRelics(r).length === STOP_SHELF_RELICS && r.stopRerolls === 0 ? null : `status ${r.status}, shelf ${stopShelfRelics(r).join('/')}, rerolls ${r.stopRerolls}`) },
+            {
+                step: { do: 'reroll' },
+                says: 'a reroll costs 18 and draws three relics not on the shelf before',
+                expect: (r, b) => {
+                    const shown = stopShelfRelics(b);
+                    const now = stopShelfRelics(r);
+                    return runGold(b) - runGold(r) === 18 && r.stopRerolls === 1 && now.length === STOP_SHELF_RELICS && now.every((id) => !shown.includes(id)) ? null : `gold ${runGold(b)} -> ${runGold(r)}, shelf ${shown.join('/')} -> ${now.join('/')}`;
+                }
+            },
+            {
+                step: { do: 'reroll' },
+                says: 'the second costs 27, and a purse one short of the next price cannot reroll',
+                expect: (r, b) => (runGold(b) - runGold(r) === 27 && rerollPrice(r) === 36 && rerollStopShelf({ ...r, gold: rerollPrice(r) - 1 }) === null && runGold(r) >= 0 ? null : `gold ${runGold(b)} -> ${runGold(r)}, next ${rerollPrice(r)}`)
+            }
+        ]
+    },
+    {
+        id: 'stop-sell',
+        title: 'Sell a relic',
+        mechanic: 'From rules 113 a held relic sells at the stop for half the gold paid for it and its ranks. Its slot is free again and nothing of it is kept, so a full build is a decision, not a dead end.',
+        graphMechanicIds: ['progression.store_stop', 'inventory.relics', 'economy.gold'],
+        tryThis: 'You hold four relics, the Minted Halo bought for 63, and no gold. Clear floor 3: the shelf says your slots are full. Sell the Halo: 31 gold back, a slot free.',
+        build: () => room(['a:e b:t', 'b:t a:e'], { level: 3, run: { gold: 0, relics: ['second_wind', 'minted_halo', 'glass_crown', 'interest_coin'], relicPaid: { second_wind: 72, minted_halo: 63, glass_crown: 90, interest_coin: 54 }, runRulesVersion: STOP_CHOICE_FROM } }),
+        script: [
+            {
+                step: { do: 'clear' },
+                says: 'the stop opens, and every relic on the shelf waits for a free slot',
+                expect: (r) => (r.status === 'levelComplete' && storeOffer(r).filter((row) => stopShelfRelics(r).includes(row.id as RelicId)).every((row) => row.blocked === 'slots') ? null : `status ${r.status}, rows ${storeOffer(r).filter((row) => row.kind === 'relic').map((row) => `${row.id}:${row.blocked}`).join(' ')}`)
+            },
+            {
+                step: { do: 'sell', relic: 'minted_halo' },
+                says: 'the Halo sells for half of 63, its slot is free, and the shelf no longer says the slots are full',
+                expect: (r, b) =>
+                    runGold(r) - runGold(b) === 31 && relicSellValue(b, 'minted_halo') === 31 && !(r.relics ?? []).includes('minted_halo') && (r.relics ?? []).length === 3 && r.relicPaid?.minted_halo === undefined
+                    && storeOffer(r).filter((row) => stopShelfRelics(r).includes(row.id as RelicId)).every((row) => row.blocked !== 'slots')
+                        ? null : `gold ${runGold(b)} -> ${runGold(r)}, relics ${(r.relics ?? []).join('/')}`
+            }
+        ]
+    },
+    {
+        id: 'stop-hold',
+        title: 'Set a relic aside',
+        mechanic: 'From rules 113 one relic on a stop’s shelf can be set aside for the next stop, where it takes one of the three places at that stop’s price and says it was set aside. A reroll keeps it on the shelf; buying it takes the mark off.',
+        graphMechanicIds: ['progression.store_stop', 'inventory.relics'],
+        tryThis: 'You set Second Wind aside at the stop on floor 3. Clear floor 6: it is on the shelf, marked. Set it aside again, reroll - it stays - then buy it, and nothing is set aside any more.',
+        build: () => room(['a:e b:t', 'b:t a:e'], { level: 6, run: { gold: 400, stopSetAside: 'second_wind', runRulesVersion: STOP_CHOICE_FROM } }),
+        script: [
+            {
+                step: { do: 'clear' },
+                says: 'the stop on floor 6 has Second Wind on its shelf, set aside at the last stop, and nothing set aside for the next',
+                expect: (r) => (r.status === 'levelComplete' && stopShelfRelics(r).includes('second_wind') && r.stopReturned === 'second_wind' && r.stopSetAside === undefined && storeOffer(r).find((row) => row.id === 'second_wind')?.returned === true
+                    ? null : `status ${r.status}, shelf ${stopShelfRelics(r).join('/')}, returned ${r.stopReturned}, set aside ${r.stopSetAside}`)
+            },
+            { step: { do: 'set-aside' }, says: 'the first relic on the shelf, Second Wind, is set aside again, and the shelf says so', expect: (r) => (r.stopSetAside === 'second_wind' && storeOffer(r).find((row) => row.id === 'second_wind')?.setAside === true ? null : `set aside ${r.stopSetAside}`) },
+            {
+                step: { do: 'reroll' },
+                says: 'a reroll draws the other two places again and keeps Second Wind',
+                expect: (r, b) => {
+                    const before = stopShelfRelics(b).filter((id) => id !== 'second_wind');
+                    const now = stopShelfRelics(r);
+                    return now.includes('second_wind') && now.length === STOP_SHELF_RELICS && now.filter((id) => id !== 'second_wind').every((id) => !before.includes(id)) && r.stopSetAside === 'second_wind' ? null : `shelf ${stopShelfRelics(b).join('/')} -> ${now.join('/')}`;
+                }
+            },
+            { step: { do: 'buy', item: 'second_wind' }, says: 'buying it takes the mark off', expect: (r) => ((r.relics ?? []).includes('second_wind') && r.stopSetAside === undefined ? null : `relics ${(r.relics ?? []).join('/')}, set aside ${r.stopSetAside}`) }
+        ]
+    },
+    {
+        id: 'stop-synergy',
+        title: 'A relic that works with yours',
+        mechanic: 'From rules 113 the shelf draws its three relics by rarity, never one you hold, and when you hold a relic at least one of the three works with it (a shared tag: an evolution partner, an element, the combo, sight, mercy or the hoard). The shelf names which relic it works with.',
+        graphMechanicIds: ['progression.store_stop', 'inventory.relics'],
+        tryThis: 'You hold the Glass Crown. Clear floor 3: one relic on the shelf says it works with your Glass Crown, and the Crown itself is not on the shelf.',
+        build: () => room(['a:e b:t', 'b:t a:e'], { level: 3, run: { gold: 0, relics: ['glass_crown'], runRulesVersion: STOP_CHOICE_FROM } }),
+        script: [
+            {
+                step: { do: 'clear' },
+                says: 'the shelf holds three relics, none held, and one says it works with the Glass Crown',
+                expect: (r) => {
+                    const shelf = stopShelfRelics(r);
+                    const rows = storeOffer(r).filter((row) => shelf.includes(row.id as RelicId));
+                    return r.status === 'levelComplete' && shelf.length === STOP_SHELF_RELICS && !shelf.includes('glass_crown') && shelf.some((id) => worksWithHeld(id, ['glass_crown']) === 'glass_crown') && rows.some((row) => row.worksWith === 'glass_crown') && rows.every((row) => row.rarity !== undefined)
+                        ? null : `status ${r.status}, shelf ${shelf.join('/')}`;
+                }
+            }
+        ]
+    },
+    {
         id: 'interest-coin-every-floor',
         title: 'The Interest Coin pays every floor',
         mechanic: 'From rules 111 the Interest Coin pays the stop’s interest on every floor’s clear, not only at the stop - capped the same way.',
@@ -4328,6 +4432,14 @@ export const playTestHallStep = (run: RunState, step: TestHallStep): RunState | 
         }
         case 'buy':
             return buyStoreItem(run, step.item);
+        case 'reroll':
+            return rerollStopShelf(run);
+        case 'sell':
+            return sellRelic(run, step.relic);
+        case 'set-aside': {
+            const id = stopShelfRelics(run).find((relic) => canSetAsideRelic(relic) && !(run.relics ?? []).includes(relic));
+            return id ? setAsideRelic(run, id) : null;
+        }
         case 'fuse':
             return applyFusion(run, step.fusion);
         case 'buy-shelf-relic': {

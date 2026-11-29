@@ -30,6 +30,19 @@
 .footer { display: flex; align-items: center; justify-content: space-between; gap: 0.7rem 1.4rem; border-top: 1px solid #b9a57f50; padding-top: 0.7rem; }
 .footer p { margin: 0; font-size: 0.8rem; line-height: 1.5; max-width: 40rem; color: #dccfb9; }
 .continue { flex-shrink: 0; }
+/* Rules 113 (`stop-choice-rules.ts`): the shelf's rarity, what an offer works with, reroll, sell and set aside. */
+.chips { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-top: 0.45rem; }
+.chip { padding: 0.1rem 0.45rem; border: 1px solid #8a7b6280; border-radius: 0.8rem; font-size: 0.75rem; color: #e6dccb; }
+.chip[data-rarity='uncommon'] { border-color: #7fb4d6; color: #cfe6f5; }
+.chip[data-rarity='rare'] { border-color: #e2b45a; border-style: double; border-width: 3px; color: #ffe2a3; }
+.chip[data-note='works'] { border-color: #8fc39b; color: #d4f0da; }
+.chip[data-note='aside'] { border-color: #d9bb80; border-style: dashed; color: #f2dfb6; }
+.card[data-set-aside='true'] { border-style: dashed; border-color: #d9bb80; }
+.rowActions { display: flex; gap: 0.4rem; }
+.rowActions > button:first-child { flex: 1; }
+.camp button[aria-pressed='true'] { background: #5c492a; border-style: dashed; }
+.heldList { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.held { display: flex; align-items: center; gap: 0.6rem; padding: 0.35rem 0.4rem 0.35rem 0.75rem; border: 1px solid #82715380; border-radius: 0.5rem; background: #171d27; font-size: 0.85rem; }
 @media (max-width: 650px) {
     .camp { padding-inline: max(0.75rem, env(safe-area-inset-left)); }
     .grid { grid-template-columns: 1fr; }

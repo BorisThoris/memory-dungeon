@@ -574,6 +574,9 @@ const GameScreen = ({ achievements, run, suppressStatusOverlays = false }: GameS
             continueToNextLevel: state.continueToNextLevel,
             travelThroughRealmDoor: state.travelThroughRealmDoor,
             buyStoreItem: state.buyStoreItem,
+            rerollAtStop: state.rerollAtStop,
+            sellRelicAtStop: state.sellRelicAtStop,
+            setAsideAtStop: state.setAsideAtStop,
             evolveAtStop: state.evolveAtStop,
             fuseAtStop: state.fuseAtStop,
             descendIntoEndlessAction: state.descendIntoEndless,
@@ -895,6 +898,9 @@ const GameScreen = ({ achievements, run, suppressStatusOverlays = false }: GameS
         continueToNextLevel,
         travelThroughRealmDoor,
         buyStoreItem,
+        rerollAtStop,
+        sellRelicAtStop,
+        setAsideAtStop,
         evolveAtStop,
         fuseAtStop,
         descendIntoEndlessAction,
@@ -2861,6 +2867,15 @@ const GameScreen = ({ achievements, run, suppressStatusOverlays = false }: GameS
                             playMenuOpen();
                             fuseAtStop(id);
                         }}
+                        onReroll={() => {
+                            playMenuOpen();
+                            rerollAtStop();
+                        }}
+                        onSell={(id) => {
+                            playMenuOpen();
+                            sellRelicAtStop(id);
+                        }}
+                        onSetAside={setAsideAtStop}
                         onBuy={(id) => {
                             const before = useAppStore.getState().run;
                             playMenuOpen();

@@ -1,0 +1,179 @@
+import type { RelicId, RunState } from './contracts';
+import { descentActForLevel, type DescentActId } from './floor-mutator-schedule';
+import { descentLengthFor } from './descent-length-rules';
+import { createMulberry32, hashStringToSeed, pickRngIndex } from './rng';
+import { runNonNegativeInteger } from './run-number-guards';
+import { PRICE_FACTOR_BY_ACT, RELIC_PRICE_SCALE } from './scarce-gold-rules';
+
+/**
+ * **Every stop a real choice** (rules 113, 2026-11-29; ST-3 of `docs/product/STORE_TRAITS_REDESIGN_2026-11-27.md`).
+ *
+ * Up to rules 112 a stop put three relics from the seed on its shelf and the player bought or walked on: a bad
+ * shelf decided the stop, a full build was a dead end, and a relic the purse could not pay for was gone. The most
+ * common complaint about the genre's shops is that bad offers decide the run (market review G1). From rules 113:
+ *
+ * - **A rarity shelf.** The three relics are drawn by rarity (`RELIC_RARITY`: common, uncommon, rare, about 70/25/5
+ *   at the Gate and the rare share rising by act, `RARITY_WEIGHTS_BY_ACT`), never one the run holds, and when the run
+ *   holds a relic, at least one of the three works with it (`RELIC_WORKS_WITH`, a small set of tags) - the "bounded
+ *   synergy" rule `docs/gameplay-depth/03-mutators-as-spine-relics-as-build.md` argued for. Build-around relics are
+ *   rare (R4 of `docs/product/PLAYER_RESEARCH_2026-11-27.md`). The ranks of a held relic are sold beside it, in the
+ *   player's own relics, so a shelf place is never spent on a relic the run already has.
+ * - **Reroll** the shelf: the spec's 2 gold and 1 more for every reroll at this stop, scaled the way rules 111 scaled
+ *   relic prices (`RELIC_PRICE_SCALE`, by act): 18, 27, 36 at the Gate, a quarter of a relic, then an eighth more.
+ *   Drawn from the seed, the floor and the reroll's count, so a replay rerolls into the same shelf.
+ * - **Sell** a held relic for half the gold paid for it and its ranks (`relicPaid`), never half the shelf's price
+ *   now, which the act multiplier would make a profit; the slot is free and nothing is kept.
+ * - **Set aside** one relic on the shelf for the next stop, where it takes one of the three places at that stop's
+ *   price. Not Lock, Pin or Hold: the run already uses those words. The Gambler's Purse is offered only on a streak
+ *   (`relic-streak-rules.ts`), so it cannot be set aside past one.
+ *
+ * Every switch reads `stopChoice`, so rules-112 runs replay exactly.
+ */
+export const STOP_CHOICE_FROM = 113;
+
+export const stopChoice = (run: Partial<Pick<RunState, 'runRulesVersion'>>): boolean => runNonNegativeInteger(run.runRulesVersion) >= STOP_CHOICE_FROM;
+
+export type RelicRarity = 'common' | 'uncommon' | 'rare';
+export const RELIC_RARITIES: readonly RelicRarity[] = ['common', 'uncommon', 'rare'];
+
+/** Each shelf relic's rarity, and why. A relic with no entry is common. */
+export const RELIC_RARITY: Readonly<Partial<Record<RelicId, { rarity: RelicRarity; why: string }>>> = {
+    deep_pockets: { rarity: 'common', why: 'The plain safety net: one more life in the bank, useful in any build.' },
+    long_look: { rarity: 'common', why: 'Knowledge every floor asks for, and the start of three evolutions.' },
+    gilded_chain: { rarity: 'common', why: 'Gold for the combo the player already plays for.' },
+    interest_coin: { rarity: 'common', why: 'A small, steady purse; it changes no decision on the board.' },
+    frenzy_dial: { rarity: 'common', why: 'Lives above the cap for a streak; it pays on every floor, but little.' },
+    tallow_candle: { rarity: 'uncommon', why: 'Measured dominant for one player (rules 112): strong enough to be found, not bought every run.' },
+    second_wind: { rarity: 'uncommon', why: 'Forgives a miss on every floor, whatever the build: a strong general piece.' },
+    cinder_heart: { rarity: 'uncommon', why: 'Keyed to the Ember cards: it pays where its element is dealt.' },
+    tide_heart: { rarity: 'uncommon', why: 'Keyed to the Tide cards: it pays where its element is dealt.' },
+    moss_heart: { rarity: 'uncommon', why: 'Keyed to the Moss cards: it pays where its element is dealt.' },
+    bone_heart: { rarity: 'uncommon', why: 'Keyed to the Bone cards: it pays where its element is dealt.' },
+    minted_halo: { rarity: 'rare', why: 'A build-around greed piece (R4): it asks the run to hoard.' },
+    glass_crown: { rarity: 'rare', why: 'A build-around greed piece (R4): it asks for floor after floor without a miss.' },
+    gamblers_purse: { rarity: 'uncommon', why: 'The pool’s one gamble, offered only on a streak (R10): rare on top of that, the shelf showed it a quarter as often as rules 112 did.' }
+};
+
+export const relicRarity = (id: RelicId): RelicRarity => RELIC_RARITY[id]?.rarity ?? 'common';
+
+/** The rarity draw by act, in percent: about 70/25/5 at the Gate, the rare share rising by act. */
+export const RARITY_WEIGHTS_BY_ACT: Readonly<Record<DescentActId | 'endless', Readonly<Record<RelicRarity, number>>>> = {
+    gate: { common: 70, uncommon: 25, rare: 5 },
+    living_dungeon: { common: 65, uncommon: 27, rare: 8 },
+    deep: { common: 60, uncommon: 28, rare: 12 },
+    abyss: { common: 55, uncommon: 30, rare: 15 },
+    endless: { common: 50, uncommon: 30, rare: 20 }
+};
+
+/**
+ * What a relic works with: two relics sharing a tag work together. The tags are what the pool already pairs:
+ * - `camp`: the four relics that rank up; any two of them make an evolution (`relic-evolution-rules.ts`).
+ * - `element`: the four Hearts, each read off its element's cards (and two Hearts were the Twin Hearts fusion).
+ * - `combo`: relics that pay for matches in a row or floors without a miss.
+ * - `sight`: relics that light or show face-down cards.
+ * - `mercy`: relics that forgive a miss or hold a life past the cap.
+ * - `hoard`: relics that pay for gold held or earned.
+ */
+export type RelicTag = 'camp' | 'element' | 'combo' | 'sight' | 'mercy' | 'hoard';
+
+export const RELIC_WORKS_WITH: Readonly<Partial<Record<RelicId, readonly RelicTag[]>>> = {
+    deep_pockets: ['camp', 'mercy'],
+    long_look: ['camp', 'sight'],
+    tallow_candle: ['camp', 'sight'],
+    gilded_chain: ['camp', 'combo', 'hoard'],
+    cinder_heart: ['element', 'sight'],
+    tide_heart: ['element', 'sight', 'mercy'],
+    moss_heart: ['element', 'mercy'],
+    bone_heart: ['element', 'sight'],
+    frenzy_dial: ['combo', 'mercy'],
+    minted_halo: ['hoard'],
+    glass_crown: ['combo'],
+    interest_coin: ['hoard'],
+    second_wind: ['mercy'],
+    gamblers_purse: ['combo', 'mercy']
+};
+
+/** The held relic `id` works with first, in the order the run holds them, or null. A held relic works with none: it is not offered. */
+export const worksWithHeld = (id: RelicId, held: readonly RelicId[]): RelicId | null => {
+    if (held.includes(id)) return null;
+    const tags = RELIC_WORKS_WITH[id] ?? [];
+    return held.find((other) => (RELIC_WORKS_WITH[other] ?? []).some((tag) => tags.includes(tag))) ?? null;
+};
+
+/** How many relics the shelf shows from rules 113: three, as before. */
+export const STOP_SHELF_RELICS = 3;
+
+/** The act a stop on `level` belongs to, or Endless past the Warden. */
+export const stopActForLevel = (level: number, rulesVersion: number | undefined): DescentActId | 'endless' => {
+    const floor = Math.max(1, runNonNegativeInteger(level));
+    return floor > descentLengthFor(rulesVersion) ? 'endless' : descentActForLevel(floor, rulesVersion).id;
+};
+
+const rollRarity = (rng: () => number, act: DescentActId | 'endless'): RelicRarity => {
+    const weights = RARITY_WEIGHTS_BY_ACT[act];
+    const total = RELIC_RARITIES.reduce((sum, rarity) => sum + weights[rarity], 0);
+    let roll = pickRngIndex(rng, total);
+    for (const rarity of RELIC_RARITIES) {
+        if (roll < weights[rarity]) return rarity;
+        roll -= weights[rarity];
+    }
+    return 'common';
+};
+
+/** The other rarities to fall back on when a draw's bucket is empty: the nearer first, the commoner on a tie. */
+const FALLBACK: Readonly<Record<RelicRarity, readonly RelicRarity[]>> = {
+    common: ['common', 'uncommon', 'rare'],
+    uncommon: ['uncommon', 'common', 'rare'],
+    rare: ['rare', 'uncommon', 'common']
+};
+
+/**
+ * The shelf's relics: `kept` (the relic set aside at the last stop, or on a reroll the one set aside at this stop)
+ * first, then draws by rarity from `candidates` up to `STOP_SHELF_RELICS`, never a held relic. When the run holds
+ * a relic and none of the shelf works with it, the last draw is swapped for one that does, if any candidate does.
+ * `avoid` (the shelf a reroll replaces) is drawn from only when the rest run out.
+ */
+export const drawStopShelf = ({ rng, candidates, held, act, kept = [], avoid = [] }: {
+    rng: () => number;
+    candidates: readonly RelicId[];
+    held: readonly RelicId[];
+    act: DescentActId | 'endless';
+    kept?: readonly RelicId[];
+    avoid?: readonly RelicId[];
+}): RelicId[] => {
+    const shelf: RelicId[] = kept.filter((id) => !held.includes(id)).slice(0, STOP_SHELF_RELICS);
+    const fresh = candidates.filter((id) => !held.includes(id) && !shelf.includes(id) && !avoid.includes(id));
+    const stale = candidates.filter((id) => !held.includes(id) && !shelf.includes(id) && avoid.includes(id));
+    const drawn: RelicId[] = [];
+    while (shelf.length + drawn.length < STOP_SHELF_RELICS) {
+        const left = fresh.filter((id) => !drawn.includes(id));
+        const pool = left.length > 0 ? left : stale.filter((id) => !drawn.includes(id));
+        if (pool.length === 0) break;
+        const wanted = rollRarity(rng, act);
+        const bucket = FALLBACK[wanted].map((rarity) => pool.filter((id) => relicRarity(id) === rarity)).find((ids) => ids.length > 0)!;
+        drawn.push(bucket[pickRngIndex(rng, bucket.length)]!);
+    }
+    if (held.length > 0 && drawn.length > 0 && ![...shelf, ...drawn].some((id) => worksWithHeld(id, held) !== null)) {
+        const pairs = [...fresh, ...stale].filter((id) => !drawn.includes(id) && worksWithHeld(id, held) !== null);
+        if (pairs.length > 0) drawn[drawn.length - 1] = pairs[pickRngIndex(rng, pairs.length)]!;
+    }
+    return [...shelf, ...drawn];
+};
+
+/** The die a stop's shelf is drawn with: the seed, the floor and the reroll's count (0 as the stop opens). */
+export const stopShelfRng = (runSeed: number, floor: number, reroll: number): (() => number) =>
+    createMulberry32(hashStringToSeed(`stop-shelf:${Math.floor(runSeed)}:${Math.floor(floor)}:${runNonNegativeInteger(reroll)}`));
+
+/** A reroll's price before the act: the spec's 2 gold, and 1 more for each reroll already made at this stop. */
+export const STOP_REROLL_BASE = 2;
+export const STOP_REROLL_STEP = 1;
+
+/** What the next reroll at this stop costs: the spec's figure scaled as rules 111 scaled relic prices, by act. */
+export const stopRerollPrice = (rerollsMade: number, act: DescentActId | 'endless'): number =>
+    Math.ceil((STOP_REROLL_BASE + STOP_REROLL_STEP * runNonNegativeInteger(rerollsMade)) * RELIC_PRICE_SCALE * PRICE_FACTOR_BY_ACT[act]);
+
+/** What selling a relic pays: half the gold paid for it and its ranks, rounded down; a relic given, nothing. */
+export const relicSellValue = (run: Partial<Pick<RunState, 'relicPaid'>>, id: RelicId): number => Math.floor(runNonNegativeInteger(run.relicPaid?.[id]) / 2);
+
+/** Whether the relic may be set aside for the next stop: any relic the shelf shows, but a streak's offer waits for a streak. */
+export const canSetAsideRelic = (id: RelicId): boolean => id !== 'gamblers_purse';
