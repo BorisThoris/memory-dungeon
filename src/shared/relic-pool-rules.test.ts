@@ -21,6 +21,7 @@ import {
     RELIC_POOL_FROM,
     RELIC_POOL_IDS,
     RELIC_POOL_READY,
+    RELIC_POOL_REWORKS,
     relicPool,
     relicPoolBody,
     relicPoolCodexText,
@@ -36,10 +37,13 @@ import { RELIC_RARITY, RELIC_WORKS_WITH, relicRarity, worksWithHeld } from './st
 const at113 = { runRulesVersion: RELIC_POOL_FROM - 1 };
 const at114 = { runRulesVersion: RELIC_POOL_FROM };
 
-/** A run on the board at `rulesVersion`, holding every pool relic, so a live hook would have every chance to act. */
+/**
+ * A run on the board at `rulesVersion`, holding every pool relic not yet ready (and the Hearts while their rework is
+ * not), so a hook that is not live would have every chance to act. Ready relics are their own family's tests' business.
+ */
 const poolRun = (rulesVersion: number): RunState => {
     const run = finishMemorizePhase(createNewRun(0, { echoFeedbackEnabled: false, gameMode: 'endless', runSeed: 114_001 }));
-    return { ...run, runRulesVersion: rulesVersion, relics: [...RELIC_POOL_IDS, 'cinder_heart', 'bone_heart'] };
+    return { ...run, runRulesVersion: rulesVersion, relics: [...RELIC_POOL_IDS, 'cinder_heart', 'bone_heart'].filter((id) => !RELIC_POOL_READY.has(id as RelicId)) as RelicId[] };
 };
 
 /** The roster's "works with" column, as pairs of a pool relic and a relic it names (traits are tags, not relics). */
@@ -71,10 +75,10 @@ const ROSTER_PAIRS: ReadonlyArray<readonly [RelicId, RelicId]> = [
 ];
 
 describe('the relic pool seam (rules 114)', () => {
-    it('starts at rules 114, with nothing ready yet', () => {
+    it('starts at rules 114, and readies only roster relics', () => {
         expect(relicPool(at113)).toBe(false);
         expect(relicPool(at114)).toBe(true);
-        expect([...RELIC_POOL_READY]).toEqual([]);
+        for (const id of RELIC_POOL_READY) expect(id in RELIC_POOL_FAMILY || RELIC_POOL_REWORKS.includes(id), id).toBe(true);
     });
 
     it('reserves all eighteen roster relics, each a relic id with a family, a rarity, tags and a design', () => {
@@ -106,9 +110,8 @@ describe('the relic pool seam (rules 114)', () => {
     });
 
     it('shelves no pool relic until it is ready, and none before rules 114 even when ready', () => {
-        for (const rulesVersion of [RELIC_POOL_FROM - 1, RELIC_POOL_FROM]) {
-            expect(storeRelicPool(rulesVersion).filter((id) => id in RELIC_POOL_FAMILY)).toEqual([]);
-        }
+        expect(storeRelicPool(RELIC_POOL_FROM - 1).filter((id) => id in RELIC_POOL_FAMILY)).toEqual([]);
+        expect(storeRelicPool(RELIC_POOL_FROM).filter((id) => id in RELIC_POOL_FAMILY).sort()).toEqual(RELIC_POOL_IDS.filter((id) => RELIC_POOL_READY.has(id)).sort());
         const ready = new Set<RelicId>(['heavy_mallet']);
         expect(relicPoolOffered('heavy_mallet', RELIC_POOL_FROM)).toBe(false);
         expect(relicPoolOffered('heavy_mallet', RELIC_POOL_FROM, ready)).toBe(true);
@@ -116,7 +119,8 @@ describe('the relic pool seam (rules 114)', () => {
         expect(relicPoolOffered('second_wind', RELIC_POOL_FROM - 1)).toBe(true);
     });
 
-    it('draws a rules-114 shelf exactly as rules 113 drew it while nothing is ready', () => {
+    // Only while no new relic is ready: a ready one joins the shelf's draw by design.
+    it.runIf(RELIC_POOL_IDS.every((id) => !RELIC_POOL_READY.has(id)))('draws a rules-114 shelf exactly as rules 113 drew it while nothing is ready', () => {
         for (let seed = 1; seed <= 80; seed += 1) {
             const floor = 3 * (1 + (seed % 13));
             for (const onStreak of [false, true]) {
@@ -139,8 +143,9 @@ describe('the relic pool seam (rules 114)', () => {
     });
 
     it('adds nothing to the Codex until a relic ships, then its line', () => {
-        expect(relicPoolCodexText()).toBe('');
+        expect(relicPoolCodexText(new Set())).toBe('');
         expect(relicPoolCodexText(new Set<RelicId>(['spyglass']))).toContain('**Spyglass**');
+        for (const relic of POOL_RELICS) expect(relicPoolCodexText().includes(`**${relic.title}**`), relic.id).toBe(RELIC_POOL_READY.has(relic.id));
     });
 
     it('returns the very run it was given from every hook while nothing is ready, at rules 114 with every pool relic held', () => {
