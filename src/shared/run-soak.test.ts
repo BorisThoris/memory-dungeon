@@ -4,6 +4,7 @@ import { GAME_RULES_VERSION, type RelicId } from './contracts';
 import { descentLengthFor } from './descent-length-rules';
 import { createNewRun } from './game';
 import { flagRelicValues, INFORMED_SOAK_PLAYERS, SOAK_INVARIANTS, SOAK_PLAYERS, soakActOf, soakRelicMeasure, soakRun, storeRelicPool, type SoakRelicValue } from './run-soak';
+import { STOP_CHOICE_FROM } from './stop-choice-rules';
 import { RELIC_IDS } from './run-relic-rules';
 
 const SOAK_SEEDS = Number(process.env.RUN_SOAK_SEEDS ?? 12);
@@ -259,7 +260,7 @@ describe('the relic-value instruments (R7, R9, R14)', () => {
         // The planned buyer's choices are rules, not dice: it rerolls a shelf with nothing it wants, and sells for one it needs more.
         const planned = tallies.filter((report) => report.stopChoice && report.memory != null);
         expect(planned.some((report) => report.stopChoice!.rerolls + report.stopChoice!.sells + report.stopChoice!.setAsides > 0)).toBe(true);
-        const old = soakRun({ seed: 17_011, player: SOAK_PLAYERS.average, playerName: 'average', maxFloors: 12, rulesVersion: GAME_RULES_VERSION - 1 });
+        const old = soakRun({ seed: 17_011, player: SOAK_PLAYERS.average, playerName: 'average', maxFloors: 12, rulesVersion: STOP_CHOICE_FROM - 1 });
         expect(old.stopChoice).toBeUndefined();
     });
 
