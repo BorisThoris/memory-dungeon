@@ -77,8 +77,11 @@ describe('the relic pool, board family (rules 114)', () => {
         expect(ragged.tiles).toHaveLength(7);
         expect(inBoardCorner(ragged, 5)).toBe(true);
         expect(inBoardMiddle(ragged, 4)).toBe(false);
-        expect(acrossBoard(ragged, 0)).toBe(6);
-        expect(acrossBoard(ragged, 3)).toBe(-1);
+        // Row and column mirrored: across from a top corner lies the short row's gap, so no card; across the left edge, the right.
+        expect(acrossBoard(ragged, 0)).toBe(-1);
+        expect(acrossBoard(ragged, 2)).toBe(6);
+        expect(acrossBoard(ragged, 3)).toBe(5);
+        expect(acrossBoard(ragged, 4)).toBe(-1);
     });
 
     it('Cinder Heart: an Ember match lights up to its number of dark cards beside it; another element or a clear lights none', () => {

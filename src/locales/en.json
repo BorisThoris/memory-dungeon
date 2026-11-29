@@ -3109,7 +3109,7 @@
   "Your build:": "Your build:",
   "Your charges, run upgrades and the floor's mutators show here once a descent is under way.": "Your charges, run upgrades and the floor's mutators show here once a descent is under way.",
   "The first Bone card you turn each floor shows every other face-down Bone card until your next flip.": "The first Bone card you turn each floor shows every other face-down Bone card until your next flip.",
-  "Your first {0} matches in the board’s middle each floor count as {1} links of your combo.": "Your first {0} matches in the board’s middle each floor count as {1} links of your combo.",
+  "Your first match in the board’s middle each floor counts as {0} links of your combo.": "Your first match in the board’s middle each floor counts as {0} links of your combo.",
   "Your first match on every floor lights the face-down cards beside it until your next flip.": "Your first match on every floor lights the face-down cards beside it until your next flip.",
   "Your first miss each floor that turns a Tide card costs no life, and your first Tide match each floor shows a face-down Tide pair until your next flip.": "Your first miss each floor that turns a Tide card costs no life, and your first Tide match each floor shows a face-down Tide pair until your next flip.",
   "Your first pair": "Your first pair",

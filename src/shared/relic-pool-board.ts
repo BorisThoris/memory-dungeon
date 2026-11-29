@@ -29,10 +29,11 @@ import { isSingletonUtilityPairKey, WILD_PAIR_KEY } from './tile-identity';
  * - **Whisper Coin**: every `WHISPER_COIN_EVERY_LINKS`-th link of a combo lights one face-down card.
  * - **Spyglass**: as a floor opens, one face-down pair's two cards are lit through the study until the first flip.
  * - **Cartographer's Pin**: a match with a card on the board's edge lights the card straight across the board from it
- *   (the cell mirrored through the board's centre: the opposite edge, the opposite corner from a corner).
+ *   (its row and column mirrored: the opposite edge, the opposite corner from a corner; none where a short last row has a
+ *   gap). The renderer lays a short last row from the left (`tileBoardTransform.ts`), as these cells assume.
  * - **Cornerstone**: a match with a card in one of the board's four corners pays `CORNERSTONE_GOLD` gold.
- * - **Keystone**: a floor's first `KEYSTONE_MATCHES_PER_FLOOR` matches with a card in the board's middle (a cell on no
- *   edge) each count as `KEYSTONE_LINKS` links of the combo.
+ * - **Keystone**: a floor's first match with a card in the board's middle (a cell on no edge) counts as `KEYSTONE_LINKS`
+ *   links of the combo (`KEYSTONE_MATCHES_PER_FLOOR` a floor).
  *
  * Positions are read where the matched cards lay when the turn began (`ctx.tiles` on `ctx.before.board`); what is lit is
  * looked up on the board the turn left. A match that clears the floor lights nothing (the clear darkens every light) but
@@ -57,8 +58,8 @@ export const CARTOGRAPHERS_PIN_CARDS = 1;
 export const CORNERSTONE_GOLD = 2;
 /** Links a floor's first middle match counts as under the Keystone (one more than a match's own). */
 export const KEYSTONE_LINKS = 2;
-/** Middle matches a floor the Keystone counts twice (probed: one a floor is a single link, nothing for a rare). */
-export const KEYSTONE_MATCHES_PER_FLOOR = 3;
+/** Middle matches a floor the Keystone counts twice (three a floor measured no better than one: `yarn soak --relic-value`, 100 seeds). */
+export const KEYSTONE_MATCHES_PER_FLOOR = 1;
 
 type Run = RunState;
 
@@ -96,10 +97,16 @@ export const inBoardCorner = (board: BoardState, index: number): boolean => onBo
 /** In the board's middle: a cell on no edge. A board two rows or two columns wide has no middle. */
 export const inBoardMiddle = (board: BoardState, index: number): boolean => onBoard(board, index) && sidesTouching(board, index) === 4;
 
-/** The cell straight across the board, mirrored through its centre in reading order, or -1 for the centre cell itself. */
+/**
+ * The cell straight across the board: its row and its column mirrored (the opposite edge, the opposite corner from a
+ * corner). -1 for a cell that is its own mirror, and for a mirror that falls in a short last row's gap: no card lies there.
+ */
 export const acrossBoard = (board: BoardState, index: number): number => {
-    const across = board.tiles.length - 1 - index;
-    return onBoard(board, index) && across !== index ? across : -1;
+    if (!onBoard(board, index)) return -1;
+    const cols = Math.max(1, Math.floor(board.columns));
+    const rows = Math.ceil(board.tiles.length / cols);
+    const across = (rows - 1 - Math.floor(index / cols)) * cols + (cols - 1 - (index % cols));
+    return across !== index && onBoard(board, across) ? across : -1;
 };
 
 /** Where the two matched cards lay as the turn began. */

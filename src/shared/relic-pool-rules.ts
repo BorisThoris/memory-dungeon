@@ -1,7 +1,7 @@
 import { tr } from './i18n';
 import type { RelicId, RunState, Tile } from './contracts';
 import type { RelicPoolHook, PoolMatchContext, PoolMissContext } from './relic-pool-hooks';
-import { BOARD_POOL_HOOKS, BOARD_POOL_READY, CINDER_HEART_LIT_FROM_114, CORNERSTONE_GOLD, KEYSTONE_LINKS, KEYSTONE_MATCHES_PER_FLOOR, WHISPER_COIN_EVERY_LINKS } from './relic-pool-board';
+import { BOARD_POOL_HOOKS, BOARD_POOL_READY, CINDER_HEART_LIT_FROM_114, CORNERSTONE_GOLD, KEYSTONE_LINKS, WHISPER_COIN_EVERY_LINKS } from './relic-pool-board';
 import { RISK_POOL_HOOKS, RISK_POOL_READY } from './relic-pool-risk';
 import { TRAIT_POOL_HOOKS, TRAIT_POOL_READY } from './relic-pool-trait';
 import { runNonNegativeInteger } from './run-number-guards';
@@ -94,7 +94,7 @@ export const POOL_RELICS: readonly PoolRelicDefinition[] = [
     { id: 'spyglass', title: tr.s('Spyglass'), body: tr.s('As each floor opens, one pair’s two cards stay lit until your first flip.'), price: POOL_PRICE_BY_RARITY.uncommon },
     { id: 'cartographers_pin', title: tr.s('Cartographer’s Pin'), body: tr.s('A match on the board’s edge lights the card straight across the board until your next flip.'), price: POOL_PRICE_BY_RARITY.common },
     { id: 'cornerstone', title: tr.s('Cornerstone'), body: tr`Every match in a corner pays ${CORNERSTONE_GOLD} gold.`, price: POOL_PRICE_BY_RARITY.common },
-    { id: 'keystone', title: tr.s('Keystone'), body: tr`Your first ${KEYSTONE_MATCHES_PER_FLOOR} matches in the board’s middle each floor count as ${KEYSTONE_LINKS} links of your combo.`, price: POOL_PRICE_BY_RARITY.rare },
+    { id: 'keystone', title: tr.s('Keystone'), body: tr`Your first match in the board’s middle each floor counts as ${KEYSTONE_LINKS} links of your combo.`, price: POOL_PRICE_BY_RARITY.rare },
     { id: 'hot_streak', title: tr.s('Hot Streak'), body: tr.s('At Fever every match pays 1 gold, and a miss at Fever costs 1 gold.'), price: POOL_PRICE_BY_RARITY.uncommon },
     { id: 'blood_price', title: tr.s('Blood Price'), body: tr.s('A miss at Sharp or better pays 3 gold.'), price: POOL_PRICE_BY_RARITY.rare },
     { id: 'mend_thread', title: tr.s('Mend Thread'), body: tr.s('Once a floor, your next match after three misses in a row gives back a life.'), price: POOL_PRICE_BY_RARITY.common },

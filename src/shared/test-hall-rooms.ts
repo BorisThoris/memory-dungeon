@@ -2413,24 +2413,23 @@ const BASE_TEST_HALL_ROOMS: readonly TestHallRoom[] = [
     },
     {
         id: 'keystone-middle-links',
-        title: 'Keystone: middle matches count twice',
-        mechanic: `From rules 114 a floor's first ${KEYSTONE_MATCHES_PER_FLOOR} matches with a card in the board's middle each count as ${KEYSTONE_LINKS} links of the combo; edge matches, and middle matches past them, count one.`,
+        title: 'Keystone: the first middle match counts twice',
+        mechanic: `From rules 114 a floor's first match with a card in the board's middle counts as ${KEYSTONE_LINKS} links of the combo (${KEYSTONE_MATCHES_PER_FLOOR} a floor); edge matches, and the middle matches after it, count one.`,
         graphMechanicIds: ['inventory.deciding_relics', 'board.chain_chunk_fever'],
-        tryThis: `You hold the Keystone, and ${KEYSTONE_MATCHES_PER_FLOOR - 2} middle match has counted twice on this floor already. Match the pair on the top edge: the combo is 1. Match two pairs touching the middle: each adds ${KEYSTONE_LINKS}. The next middle pair adds one.`,
-        // Five by four in a checkerboard: p lies in the middle, r and s have one card there; a, on the top edge, has none.
-        // Probed: matching q takes s with it, and matching s then takes q, so the room starts with the floor's share partly spent.
-        build: () => room(['a:t s:e r:t f:e a:t', 'g:e p:t q:e r:t f:e', 'c:t q:e p:t s:e c:t', 'g:e d:t h:e d:t h:e'], { run: { relics: ['keystone'], relicUsesThisFloor: { keystone: KEYSTONE_MATCHES_PER_FLOOR - 2 }, runRulesVersion: RELIC_POOL_FROM } }),
+        tryThis: `You hold the Keystone. Match the pair on the top edge: the combo is 1. Match the pair in the middle: it is ${1 + KEYSTONE_LINKS}. Match another pair touching the middle: one more, once a floor.`,
+        // Five by four in a checkerboard: p lies in the middle, s has one card there; a, on the top edge, has none.
+        build: () => room(['a:t s:e r:t f:e a:t', 'g:e p:t q:e r:t f:e', 'c:t q:e p:t s:e c:t', 'g:e d:t h:e d:t h:e'], { run: { relics: ['keystone'], runRulesVersion: RELIC_POOL_FROM } }),
         script: [
             { step: { do: 'match', pairKey: 'a' }, says: 'an edge match counts one link', expect: (r, b) => (r.stats.currentStreak === 1 && !newPoolTrigger(r, b, 'keystone') ? null : `streak ${r.stats.currentStreak}`) },
-            ...(['p', 's'] as const).map((pairKey, index) => ({
-                step: { do: 'match' as const, pairKey },
-                says: `a middle match counts ${KEYSTONE_LINKS}, and the board is told`,
-                expect: (r: RunState, b: RunState) => {
+            {
+                step: { do: 'match', pairKey: 'p' },
+                says: `the floor's first middle match counts ${KEYSTONE_LINKS}, and the board is told`,
+                expect: (r, b) => {
                     const trigger = newPoolTrigger(r, b, 'keystone');
-                    return r.stats.currentStreak === 1 + (index + 1) * KEYSTONE_LINKS && trigger?.effect === 'link' && trigger.amount === KEYSTONE_LINKS - 1 && r.relicUsesThisFloor?.keystone === KEYSTONE_MATCHES_PER_FLOOR - 1 + index ? null : `streak ${r.stats.currentStreak}, trigger ${JSON.stringify(trigger)}`;
+                    return r.stats.currentStreak === 1 + KEYSTONE_LINKS && trigger?.effect === 'link' && trigger.amount === KEYSTONE_LINKS - 1 && r.relicUsesThisFloor?.keystone === KEYSTONE_MATCHES_PER_FLOOR ? null : `streak ${r.stats.currentStreak}, trigger ${JSON.stringify(trigger)}`;
                 }
-            })),
-            { step: { do: 'match', pairKey: 'r' }, says: 'the next middle match counts one: the floor has had its share', expect: (r, b) => (r.stats.currentStreak === 2 + 2 * KEYSTONE_LINKS && !newPoolTrigger(r, b, 'keystone') ? null : `streak ${r.stats.currentStreak}`) }
+            },
+            { step: { do: 'match', pairKey: 's' }, says: 'the next middle match counts one: once a floor', expect: (r, b) => (r.stats.currentStreak === 2 + KEYSTONE_LINKS && !newPoolTrigger(r, b, 'keystone') ? null : `streak ${r.stats.currentStreak}`) }
         ]
     },
     {

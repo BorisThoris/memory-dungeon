@@ -3121,7 +3121,7 @@
   "Your build:": "Ваша сборка:",
   "Your charges, run upgrades and the floor's mutators show here once a descent is under way.": "Ваши заряды, улучшения забега и мутаторы этажа показываются здесь, когда спуск идёт.",
   "The first Bone card you turn each floor shows every other face-down Bone card until your next flip.": "Первая карта Кости, которую вы открываете на каждом этаже, показывает все остальные карты Кости рубашкой вверх, пока вы не откроете следующую.",
-  "Your first {0} matches in the board’s middle each floor count as {1} links of your combo.": "Ваши первые {0} совпадения в центре поля на каждом этаже считаются за {1} звена вашего комбо.",
+  "Your first match in the board’s middle each floor counts as {0} links of your combo.": "Ваше первое совпадение в центре поля на каждом этаже считается за {0} звена вашего комбо.",
   "Your first match on every floor lights the face-down cards beside it until your next flip.": "Ваше первое совпадение на каждом этаже освещает карты рубашкой вверх рядом, пока вы не откроете следующую.",
   "Your first miss each floor that turns a Tide card costs no life, and your first Tide match each floor shows a face-down Tide pair until your next flip.": "Ваш первый промах на этаже, открывающий карту Прилива, не стоит жизни, а ваше первое совпадение Прилива на этаже показывает пару Прилива рубашкой вверх до вашего следующего открытия.",
   "Your first pair": "Ваша первая пара",

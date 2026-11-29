@@ -3109,7 +3109,7 @@
   "Your build:": "Dein Aufbau:",
   "Your charges, run upgrades and the floor's mutators show here once a descent is under way.": "Deine Ladungen, Run-Upgrades und die Mutatoren der Ebene erscheinen hier, sobald ein Abstieg läuft.",
   "The first Bone card you turn each floor shows every other face-down Bone card until your next flip.": "Die erste Knochen-Karte, die du auf jeder Ebene aufdeckst, zeigt alle anderen verdeckten Knochen-Karten bis zu deinem nächsten Zug.",
-  "Your first {0} matches in the board’s middle each floor count as {1} links of your combo.": "Deine ersten {0} Treffer in der Mitte des Bretts auf jeder Ebene zählen als je {1} Glieder deiner Combo.",
+  "Your first match in the board’s middle each floor counts as {0} links of your combo.": "Dein erster Treffer in der Mitte des Bretts auf jeder Ebene zählt als {0} Glieder deiner Combo.",
   "Your first match on every floor lights the face-down cards beside it until your next flip.": "Dein erster Treffer auf jeder Ebene beleuchtet die verdeckten Karten daneben bis zu deinem nächsten Zug.",
   "Your first miss each floor that turns a Tide card costs no life, and your first Tide match each floor shows a face-down Tide pair until your next flip.": "Dein erster Fehlgriff pro Ebene, der eine Gezeiten-Karte umdreht, kostet kein Leben, und dein erster Gezeiten-Treffer pro Ebene zeigt ein verdecktes Gezeiten-Paar bis zu deinem nächsten Zug.",
   "Your first pair": "Dein erstes Paar",

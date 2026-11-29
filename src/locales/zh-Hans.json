@@ -3103,7 +3103,7 @@
   "Your build:": "你的构筑：",
   "Your charges, run upgrades and the floor's mutators show here once a descent is under way.": "下潜开始后，你的充能、本局升级和本层的变异会显示在这里。",
   "The first Bone card you turn each floor shows every other face-down Bone card until your next flip.": "你每层翻开的第一张骨牌，会让其余所有未翻开的骨牌显现，直到你下一次翻牌。",
-  "Your first {0} matches in the board’s middle each floor count as {1} links of your combo.": "你每层在牌面中间的前 {0} 次配对，每次算作你连击的 {1} 环。",
+  "Your first match in the board’s middle each floor counts as {0} links of your combo.": "你每层在牌面中间的第一次配对算作你连击的 {0} 环。",
   "Your first match on every floor lights the face-down cards beside it until your next flip.": "你在每层的第一次配对，会点亮它旁边未翻开的牌，直到你下一次翻牌。",
   "Your first miss each floor that turns a Tide card costs no life, and your first Tide match each floor shows a face-down Tide pair until your next flip.": "每层你第一次翻开潮汐牌的失误不消耗命，且每层你第一次潮汐配对会展示一对未翻开的潮汐牌，直到你下一次翻牌。",
   "Your first pair": "你的第一对",
