@@ -149,7 +149,7 @@ export type StoreRun = Pick<
     RunState,
     'gold' | 'storePurchases' | 'missBank' | 'board' | 'peekCharges' | 'shuffleCharges' | 'bombCharges' | 'relics' | 'storeStock'
     | 'runRulesVersion' | 'elementalEssence' | 'elementalFocus' | 'elementStreak' | 'elementalPrimeFloor'
-> & Partial<Pick<RunState, 'depth' | 'storeMercyFloor' | 'stopRerolls' | 'stopSetAside' | 'stopReturned' | 'relicPaid' | 'runSeed' | 'lastLevelResult'>>;
+> & Partial<Pick<RunState, 'depth' | 'storeMercyFloor' | 'stopRerolls' | 'stopSetAside' | 'stopReturned' | 'relicPaid' | 'runSeed' | 'lastLevelResult' | 'awakened'>>;
 
 /**
  * **A stop never strands a run** (rules 109, R11 of `docs/product/PLAYER_RESEARCH_2026-11-27.md`). Hidden
@@ -430,7 +430,8 @@ export const canSellRelic = (run: StoreRun, id: RelicId): boolean => stopChoice(
 export const sellRelic = <R extends StoreRun>(run: R, id: RelicId): R | null => {
     if (!canSellRelic(run, id)) return null;
     const { [id]: _paid, ...relicPaid } = run.relicPaid ?? {};
-    const sold: R = { ...giveUpRelic(run, id), gold: runGold(run) + relicSellValue(run, id), relicPaid };
+    // Nothing of it is kept: its ranks, what was paid, and its awakening (`snowball-relic-rules.ts`), so bought again it starts asleep.
+    const sold: R = { ...giveUpRelic(run, id), gold: runGold(run) + relicSellValue(run, id), relicPaid, ...(run.awakened?.includes(id) ? { awakened: run.awakened.filter((awake) => awake !== id) } : {}) };
     // A relic that widened the bank (Deep Pockets) takes its slot with it: the bank holds no more than its cap.
     return sold.missBank != null ? { ...sold, missBank: grantMisses(sold.missBank, sold.board?.level ?? 1, 0, missBankCap(sold)) } : sold;
 };

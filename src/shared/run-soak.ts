@@ -696,12 +696,13 @@ export interface SoakStopChoiceTally {
     /** Stops that opened with a relic set aside at the last one, and those relics bought there. */
     returned: number;
     returnedBought: number;
-    /** Stops whose shelf held a relic that works with one held (the run holding any), and relics bought that did. */
+    /** Stops where the run held a relic; of those, stops whose shelf held a relic that works with one; and relics bought that did. */
+    stopsHolding: number;
     worksWithOffered: number;
     worksWithBought: number;
 }
 
-const emptyStopChoiceTally = (): SoakStopChoiceTally => ({ stops: 0, stopsWithChoice: 0, stopsRerolled: 0, stopsSold: 0, stopsSetAside: 0, rerolls: 0, rerollGold: 0, sells: 0, sellGold: 0, setAsides: 0, returned: 0, returnedBought: 0, worksWithOffered: 0, worksWithBought: 0 });
+const emptyStopChoiceTally = (): SoakStopChoiceTally => ({ stops: 0, stopsWithChoice: 0, stopsRerolled: 0, stopsSold: 0, stopsSetAside: 0, stopsHolding: 0, rerolls: 0, rerollGold: 0, sells: 0, sellGold: 0, setAsides: 0, returned: 0, returnedBought: 0, worksWithOffered: 0, worksWithBought: 0 });
 
 /** Whether this is the step that opened a stop: the clear onto a stop floor. */
 const opensStop = (before: RunState | null, run: RunState, action: string): boolean =>
@@ -1865,6 +1866,7 @@ export const soakRun = ({
                 if (stopChoice(run)) {
                     stopTally.stops += 1;
                     if (run.stopReturned) stopTally.returned += 1;
+                    if (heldRelicIds(run).length > 0) stopTally.stopsHolding += 1;
                     if (heldRelicIds(run).length > 0 && storeOffer(run).some((row) => row.worksWith)) stopTally.worksWithOffered += 1;
                 }
                 const reroll = (): boolean => {

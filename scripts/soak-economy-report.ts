@@ -28,7 +28,7 @@ export const formatStopChoices = (player: string, tallies: readonly SoakStopChoi
     return `  ${player} stop choices (rules 113): ${stops} stops, ${sum('stopsWithChoice')} with a reroll, sale or set-aside (${share(sum('stopsWithChoice'))}: rerolled ${share(sum('stopsRerolled'))}, sold ${share(sum('stopsSold'))}, set aside ${share(sum('stopsSetAside'))}); ` +
         `${sum('rerolls')} rerolls (${(sum('rerolls') / Math.max(1, stops)).toFixed(2)} a stop, ${sum('rerollGold')} gold), ` +
         `${sum('sells')} sales (${sum('sellGold')} gold back), ${sum('setAsides')} set aside (${sum('returned')} came back, ${sum('returnedBought')} bought); ` +
-        `a relic that works with the build on ${share(sum('worksWithOffered'))} of shelves, ${sum('worksWithBought')} such bought.${purse}`;
+        `a relic that works with the build on ${sum('stopsHolding') > 0 ? ((100 * sum('worksWithOffered')) / sum('stopsHolding')).toFixed(1) : '-'}% of the shelves of stops holding a relic,${sum('worksWithBought')} such bought.${purse}`;
 };
 
 export type SoakEconomyRun = Pick<SoakRunReport, 'floorsCleared' | 'stops' | 'fourthRelicStop' | 'goldEarned' | 'goldBySource' | 'goldAtEnd'>;

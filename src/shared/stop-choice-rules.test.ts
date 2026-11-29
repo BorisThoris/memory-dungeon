@@ -120,6 +120,22 @@ describe('reroll, sell and set aside (rules 113)', () => {
         expect(sellRelic(start, 'glass_crown')).toBeNull();
     });
 
+    it('keeps nothing of a sold relic: an awakened one bought back starts asleep', () => {
+        const run = stopRun({ relics: ['minted_halo'], awakened: ['minted_halo'], relicPaid: { minted_halo: 63 } });
+        expect(sellRelic(run, 'minted_halo')!.awakened ?? []).not.toContain('minted_halo');
+    });
+
+    it('makes no cheap life of Deep Pockets: selling and buying it back costs more than a life on the shelf', () => {
+        // Sold for half (36 at the Gate), bought back at its full 72: a life won that way costs 36 gold and a shelf that shows it,
+        // against 20 for the shelf's first life.
+        const run = { ...stopRun(), gold: 2_000 };
+        const bought = buyStoreItem(run, 'deep_pockets') ?? buyStoreItem({ ...run, storeStock: [...run.storeStock!, 'deep_pockets'] }, 'deep_pockets')!;
+        const paid = runGold(run) - runGold(bought);
+        const sold = sellRelic(bought, 'deep_pockets')!;
+        const loop = paid - (runGold(sold) - runGold(bought));
+        expect(loop).toBeGreaterThan(storePrice(run, 'miss'));
+    });
+
     it('takes Deep Pockets’ slot with it when sold: the bank holds no more than its cap', () => {
         const base = stopRun({ relics: ['deep_pockets'], storePurchases: { deep_pockets: 1 }, relicPaid: { deep_pockets: 72 } });
         const full = { ...base, missBank: [{ floor: base.board!.level, misses: missBankCap(base) }] };
