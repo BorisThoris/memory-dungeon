@@ -3,7 +3,7 @@ import type { RelicId, RunState, Tile } from './contracts';
 import type { RelicPoolHook, PoolMatchContext, PoolMissContext } from './relic-pool-hooks';
 import { BOARD_POOL_HOOKS, BOARD_POOL_READY } from './relic-pool-board';
 import { RISK_POOL_HOOKS, RISK_POOL_READY } from './relic-pool-risk';
-import { TRAIT_POOL_HOOKS, TRAIT_POOL_READY } from './relic-pool-trait';
+import { CONDUIT_COIL_CARDS, CONDUIT_LENS_LINKS, HEAVY_MALLET_GOLD, STASIS_SEAL_GOLD, TRAIT_POOL_HOOKS, TRAIT_POOL_READY } from './relic-pool-trait';
 import { runNonNegativeInteger } from './run-number-guards';
 
 export { lightPoolCards, payPoolGold, poolFloorScratch, poolRunScratch, withPoolFloorScratch, withPoolRunScratch } from './relic-pool-hooks';
@@ -81,12 +81,12 @@ export interface PoolRelicDefinition {
 
 /** The eighteen new relics, one clause each (R4), in the roster's order. The numbers are the roster's starting points. */
 export const POOL_RELICS: readonly PoolRelicDefinition[] = [
-    { id: 'heavy_mallet', title: tr.s('Heavy Mallet'), body: tr.s('Every Heavy pair you match pays 2 gold.'), price: POOL_PRICE_BY_RARITY.common },
-    { id: 'lead_apron', title: tr.s('Lead Apron'), body: tr.s('Once a floor, a miss on a Heavy card costs no extra life.'), price: POOL_PRICE_BY_RARITY.common },
-    { id: 'conduit_lens', title: tr.s('Conduit Lens'), body: tr.s('Every Conduit match counts as two links of your combo.'), price: POOL_PRICE_BY_RARITY.uncommon },
-    { id: 'conduit_coil', title: tr.s('Conduit Coil'), body: tr.s('A Conduit match lights up to 2 face-down cards beside it until your next flip.'), price: POOL_PRICE_BY_RARITY.common },
+    { id: 'heavy_mallet', title: tr.s('Heavy Mallet'), body: tr`Every Heavy pair you match pays ${HEAVY_MALLET_GOLD} gold.`, price: POOL_PRICE_BY_RARITY.common },
+    { id: 'lead_apron', title: tr.s('Lead Apron'), body: tr.s('Once a floor, a miss on a Heavy card spends one from the bank, not two.'), price: POOL_PRICE_BY_RARITY.common },
+    { id: 'conduit_lens', title: tr.s('Conduit Lens'), body: tr`Every Conduit match counts as ${CONDUIT_LENS_LINKS} links of your combo.`, price: POOL_PRICE_BY_RARITY.uncommon },
+    { id: 'conduit_coil', title: tr.s('Conduit Coil'), body: tr`A Conduit match lights up to ${CONDUIT_COIL_CARDS} face-down cards beside it until your next flip.`, price: POOL_PRICE_BY_RARITY.common },
     { id: 'stasis_anchor', title: tr.s('Stasis Anchor'), body: tr.s('A Stasis lock also holds the locked card face up until your next flip.'), price: POOL_PRICE_BY_RARITY.uncommon },
-    { id: 'stasis_seal', title: tr.s('Stasis Seal'), body: tr.s('Every Stasis pair you match pays 2 gold.'), price: POOL_PRICE_BY_RARITY.common },
+    { id: 'stasis_seal', title: tr.s('Stasis Seal'), body: tr`Every Stasis pair you match pays ${STASIS_SEAL_GOLD} gold.`, price: POOL_PRICE_BY_RARITY.common },
     { id: 'echo_bell', title: tr.s('Echo Bell'), body: tr.s('An Echo match lights one face-down card beside it until your next flip.'), price: POOL_PRICE_BY_RARITY.common },
     { id: 'echo_drum', title: tr.s('Echo Drum'), body: tr.s('Once a floor, an Echo match keeps your combo through your next miss.'), price: POOL_PRICE_BY_RARITY.uncommon },
     { id: 'chalk_mark', title: tr.s('Chalk Mark'), body: tr.s('The first card you flip each floor stays marked with its element for the floor.'), price: POOL_PRICE_BY_RARITY.common },

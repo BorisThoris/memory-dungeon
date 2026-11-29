@@ -42,6 +42,12 @@ const poolRun = (rulesVersion: number): RunState => {
     return { ...run, runRulesVersion: rulesVersion, relics: [...RELIC_POOL_IDS, 'cinder_heart', 'bone_heart'] };
 };
 
+/** The same run holding only the pool relics not ready yet: what the seam must leave untouched as families ship. */
+const unreadyPoolRun = (rulesVersion: number): RunState => {
+    const run = poolRun(rulesVersion);
+    return { ...run, relics: (run.relics ?? []).filter((id) => !RELIC_POOL_READY.has(id)) };
+};
+
 /** The roster's "works with" column, as pairs of a pool relic and a relic it names (traits are tags, not relics). */
 const ROSTER_PAIRS: ReadonlyArray<readonly [RelicId, RelicId]> = [
     ['lead_apron', 'deep_pockets'],
@@ -71,10 +77,10 @@ const ROSTER_PAIRS: ReadonlyArray<readonly [RelicId, RelicId]> = [
 ];
 
 describe('the relic pool seam (rules 114)', () => {
-    it('starts at rules 114, with nothing ready yet', () => {
+    it('starts at rules 114, and readies only roster relics', () => {
         expect(relicPool(at113)).toBe(false);
         expect(relicPool(at114)).toBe(true);
-        expect([...RELIC_POOL_READY]).toEqual([]);
+        expect([...RELIC_POOL_READY].filter((id) => !(id in RELIC_POOL_FAMILY) && !['cinder_heart', 'bone_heart'].includes(id))).toEqual([]);
     });
 
     it('reserves all eighteen roster relics, each a relic id with a family, a rarity, tags and a design', () => {
@@ -106,22 +112,24 @@ describe('the relic pool seam (rules 114)', () => {
     });
 
     it('shelves no pool relic until it is ready, and none before rules 114 even when ready', () => {
-        for (const rulesVersion of [RELIC_POOL_FROM - 1, RELIC_POOL_FROM]) {
-            expect(storeRelicPool(rulesVersion).filter((id) => id in RELIC_POOL_FAMILY)).toEqual([]);
-        }
+        expect(storeRelicPool(RELIC_POOL_FROM - 1).filter((id) => id in RELIC_POOL_FAMILY)).toEqual([]);
+        expect(storeRelicPool(RELIC_POOL_FROM).filter((id) => id in RELIC_POOL_FAMILY && !RELIC_POOL_READY.has(id))).toEqual([]);
         const ready = new Set<RelicId>(['heavy_mallet']);
-        expect(relicPoolOffered('heavy_mallet', RELIC_POOL_FROM)).toBe(false);
+        expect(relicPoolOffered('heavy_mallet', RELIC_POOL_FROM, new Set<RelicId>())).toBe(false);
         expect(relicPoolOffered('heavy_mallet', RELIC_POOL_FROM, ready)).toBe(true);
         expect(relicPoolOffered('heavy_mallet', RELIC_POOL_FROM - 1, ready)).toBe(false);
         expect(relicPoolOffered('second_wind', RELIC_POOL_FROM - 1)).toBe(true);
     });
 
-    it('draws a rules-114 shelf exactly as rules 113 drew it while nothing is ready', () => {
+    it('shelves a pool relic on a rules-114 shelf only once it is ready, and never on a rules-113 one', () => {
         for (let seed = 1; seed <= 80; seed += 1) {
             const floor = 3 * (1 + (seed % 13));
             for (const onStreak of [false, true]) {
-                expect(rollStoreStock(seed * 7_919, floor, [], RELIC_POOL_FROM, onStreak)).toEqual(rollStoreStock(seed * 7_919, floor, [], RELIC_POOL_FROM - 1, onStreak));
-                expect(rollStoreStock(seed * 31, floor, ['long_look', 'moss_heart'], RELIC_POOL_FROM, onStreak)).toEqual(rollStoreStock(seed * 31, floor, ['long_look', 'moss_heart'], RELIC_POOL_FROM - 1, onStreak));
+                for (const held of [[], ['long_look', 'moss_heart']] as RelicId[][]) {
+                    const pool = (rulesVersion: number) => rollStoreStock(seed * 7_919, floor, held, rulesVersion, onStreak).filter((item) => item in RELIC_POOL_FAMILY);
+                    expect(pool(RELIC_POOL_FROM - 1)).toEqual([]);
+                    expect(pool(RELIC_POOL_FROM).filter((id) => !RELIC_POOL_READY.has(id as RelicId))).toEqual([]);
+                }
             }
         }
     });
@@ -139,12 +147,12 @@ describe('the relic pool seam (rules 114)', () => {
     });
 
     it('adds nothing to the Codex until a relic ships, then its line', () => {
-        expect(relicPoolCodexText()).toBe('');
+        expect(relicPoolCodexText(new Set<RelicId>())).toBe('');
         expect(relicPoolCodexText(new Set<RelicId>(['spyglass']))).toContain('**Spyglass**');
     });
 
-    it('returns the very run it was given from every hook while nothing is ready, at rules 114 with every pool relic held', () => {
-        const run = poolRun(RELIC_POOL_FROM);
+    it('returns the very run it was given from every hook of a relic not ready, at rules 114 with every such relic held', () => {
+        const run = unreadyPoolRun(RELIC_POOL_FROM);
         const tiles = run.board!.tiles;
         const next = { ...run, turnsThisFloor: 1 };
         expect(onPoolMatch(run, next, { tiles: [tiles[0]!, tiles[1]!], clears: false, extraLinks: 0 })).toBe(next);

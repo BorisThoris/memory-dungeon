@@ -63,6 +63,8 @@ import { RELICS_DECIDE_FROM } from './relic-design-rules';
 import { frenzyDialLivesLeft, MOSS_HEART_LIVES, relicLivesHeld, TIDE_HEART_FREE_MISSES } from './relic-decide-rules';
 import { LONG_LOOK_MISSES, RELIC_REWORK_FROM, TALLOW_CANDLE_MATCHES } from './relic-rework-rules';
 import { DIAL_MATCHES_PER_LIFE, GAMBLERS_PURSE_LIVES, RELIC_STREAK_FROM, TALLOW_CANDLE_MATCHES_FROM_112, TIDE_HEART_FREE_MISSES_112, TIDE_HEART_PAIRS_SHOWN } from './relic-streak-rules';
+import { RELIC_POOL_FROM } from './relic-pool-rules';
+import { CONDUIT_COIL_CARDS, CONDUIT_LENS_LINKS, ECHO_BELL_CARDS, HEAVY_MALLET_GOLD, STASIS_SEAL_GOLD } from './relic-pool-trait';
 
 /**
  * The test hall: one small authored room per mechanic, the game-dev "flat" where every system can
@@ -232,6 +234,14 @@ export type TestHallRoomId =
     | 'wild'
     | 'conduit'
     | 'stasis'
+    | 'heavy-mallet'
+    | 'lead-apron'
+    | 'conduit-lens'
+    | 'conduit-coil'
+    | 'stasis-anchor'
+    | 'stasis-seal'
+    | 'echo-bell'
+    | 'echo-drum'
     | 'sticky-fingers'
     | 'skittish'
     | 'lantern'
@@ -596,6 +606,41 @@ const costsNothing = (run: RunState, before: RunState): string | null =>
     run.turnsThisFloor !== before.turnsThisFloor ? 'it counted a turn' : missesLeft(run) !== missesLeft(before) ? 'it cost a miss' : null;
 const withTrait = (pairKey: string, kind: TileTraitKind) => (tiles: Tile[]) =>
     tiles.map((t) => (t.pairKey === pairKey ? { ...t, tileTraitKind: kind } : t));
+/** The trait relics (rules 114, `relic-pool-trait.ts`): triggers the step recorded for `id`, newer than the run before it. */
+const freshTriggers = (run: RunState, before: RunState, id: RelicId) => {
+    const seq = (before.relicTriggers ?? []).at(-1)?.seq ?? 0;
+    return (run.relicTriggers ?? []).filter((t) => t.seq > seq && t.id === id);
+};
+/** The step recorded exactly one trigger for `id`, with this effect and amount: the board was told. */
+const poolTold = (id: RelicId, effect: string, amount: number) => (run: RunState, before: RunState): string | null => {
+    const fresh = freshTriggers(run, before, id);
+    return fresh.length === 1 && fresh[0]!.effect === effect && fresh[0]!.amount === amount ? null : `${id} told ${JSON.stringify(fresh)}, expected one ${effect} of ${amount}`;
+};
+/** The step recorded nothing for `id`. */
+const poolQuiet = (id: RelicId) => (run: RunState, before: RunState): string | null => {
+    const fresh = freshTriggers(run, before, id);
+    return fresh.length === 0 ? null : `${id} told ${JSON.stringify(fresh)}, expected nothing`;
+};
+/** Gold the step paid more than the same step played without `id` held: what the relic itself paid. */
+const relicGoldIs = (id: RelicId, step: TestHallStep, gold: number) => (run: RunState, before: RunState): string | null => {
+    const without = playTestHallStep({ ...before, relics: (before.relics ?? []).filter((held) => held !== id) }, step);
+    const paidMore = (run.gold ?? 0) - (without?.gold ?? 0);
+    return without && paidMore === gold ? null : `${id} paid ${paidMore} gold, expected ${gold}`;
+};
+/** Exactly `count` cards lit, each face down and beside a card of the matched pair. */
+const litBeside = (pairKey: string, count: number) => (run: RunState): string | null => {
+    const board = run.board!;
+    const beside = new Set(
+        board.tiles.flatMap((t, index) => (t.pairKey === pairKey ? orthogonalNeighbourIndices(index, board.columns, board.tiles.length, board.fold).map((cell) => board.tiles[cell]!.id) : []))
+    );
+    const lit = run.lanternLitTileIds;
+    const fits = lit.every((id) => beside.has(id) && board.tiles.find((t) => t.id === id)?.state === 'hidden');
+    return lit.length === count && fits ? null : `lit ${lit.join(',')}, expected ${count} face-down card(s) beside ${pairKey}`;
+};
+/** The trait relics' floor: eight pairs over two elements in a checkerboard, so no match pops a neighbour. */
+const TRAIT_RELIC_FLOOR = ['a:e b:t c:e d:t', 'e:t f:e g:t h:e', 'a:e b:t c:e d:t', 'e:t f:e g:t h:e'] as const;
+const traitRelicRoom = (relics: RelicId[], pairKey: string, kind: TileTraitKind, misses = 3): RunState =>
+    room(TRAIT_RELIC_FLOOR, { misses, run: { relics, gold: 0, runRulesVersion: RELIC_POOL_FROM }, tiles: withTrait(pairKey, kind) });
 const turnsAre = (n: number) => (run: RunState) => (run.turnsThisFloor === n ? null : `turns ${run.turnsThisFloor}, expected ${n}`);
 const paid = (run: RunState, before: RunState): number => run.stats.totalScore - before.stats.totalScore;
 /**
@@ -2938,6 +2983,118 @@ const BASE_TEST_HALL_ROOMS: readonly TestHallRoom[] = [
             { step: { do: 'match', pairKey: 's' }, says: 'the Stasis match locks h-1', expect: (r) => (r.stickyBlockIndex === positionOf(r, 'h-1') ? null : `lock at ${r.stickyBlockIndex}`) },
             { step: { do: 'flip', tileId: 'a-1' }, says: 'a first card elsewhere is fine', expect: statusIs('playing') },
             { step: { do: 'flip', tileId: 'h-1' }, says: 'the locked card opens as the second card', expect: (r) => (r.board?.flippedTileIds.includes('h-1') ? null : 'the locked card would not open second') }
+        ]
+    },
+    // The trait relics (rules 114, `relic-pool-trait.ts`): each reads one trait mark, and the board says when it acts.
+    {
+        id: 'heavy-mallet',
+        title: 'Heavy Mallet: a Heavy pair pays gold',
+        mechanic: `From rules 114, while the Heavy Mallet is held, every Heavy pair matched pays ${HEAVY_MALLET_GOLD} gold; a plain pair pays it nothing.`,
+        graphMechanicIds: ['inventory.deciding_relics', 'trait.heavy'],
+        tryThis: `You hold the Heavy Mallet. Match the plain pair b: nothing. Match the Heavy pair a: ${HEAVY_MALLET_GOLD} gold, and the board says so.`,
+        build: () => traitRelicRoom(['heavy_mallet'], 'a', 'heavy'),
+        script: [
+            { step: { do: 'match', pairKey: 'b' }, says: 'a plain pair: the Mallet pays nothing', expect: expectAll(poolQuiet('heavy_mallet'), relicGoldIs('heavy_mallet', { do: 'match', pairKey: 'b' }, 0)) },
+            { step: { do: 'match', pairKey: 'a' }, says: 'the Heavy pair pays its gold, and the board is told', expect: expectAll(poolTold('heavy_mallet', 'gold', HEAVY_MALLET_GOLD), relicGoldIs('heavy_mallet', { do: 'match', pairKey: 'a' }, HEAVY_MALLET_GOLD)) }
+        ]
+    },
+    {
+        id: 'lead-apron',
+        title: 'Lead Apron: a Heavy miss costs one life, once a floor',
+        mechanic: 'From rules 114, while the Lead Apron is held, the first miss each floor that turns a Heavy card costs one life instead of two; the next costs two, as ever.',
+        graphMechanicIds: ['inventory.deciding_relics', 'trait.heavy', 'economy.miss_bank'],
+        tryThis: 'You hold the Lead Apron and four lives; pair a is Heavy. Miss turning a Heavy card: one life goes, not two. Do it again: two go.',
+        build: () => traitRelicRoom(['lead_apron'], 'a', 'heavy', 4),
+        script: [
+            { step: { do: 'miss', a: 'a-1', b: 'b-1' }, says: 'the first Heavy miss costs one life, and the board shows the life spared', expect: expectAll(missesAre(3), poolTold('lead_apron', 'life', 1)) },
+            { step: { do: 'miss', a: 'a-1', b: 'c-1' }, says: 'the second Heavy miss costs two: once a floor', expect: expectAll(missesAre(1), poolQuiet('lead_apron')) }
+        ]
+    },
+    {
+        id: 'conduit-lens',
+        title: 'Conduit Lens: a Conduit match is two links',
+        mechanic: `From rules 114, while the Conduit Lens is held, every Conduit match counts as ${CONDUIT_LENS_LINKS} links of the combo; a plain match counts one.`,
+        graphMechanicIds: ['inventory.deciding_relics', 'trait.conduit', 'board.chain_chunk_fever'],
+        tryThis: `You hold the Conduit Lens; pair a is Conduit. Match a: the combo jumps to ${CONDUIT_LENS_LINKS}. Match b: one more.`,
+        build: () => traitRelicRoom(['conduit_lens'], 'a', 'conduit'),
+        script: [
+            { step: { do: 'match', pairKey: 'a' }, says: 'the Conduit match counts as two links, and the board is told', expect: expectAll(comboIs(CONDUIT_LENS_LINKS), poolTold('conduit_lens', 'links', CONDUIT_LENS_LINKS - 1)) },
+            { step: { do: 'match', pairKey: 'b' }, says: 'a plain match adds one link', expect: expectAll(comboIs(CONDUIT_LENS_LINKS + 1), poolQuiet('conduit_lens')) }
+        ]
+    },
+    {
+        id: 'conduit-coil',
+        title: 'Conduit Coil: a Conduit match lights its neighbours',
+        mechanic: `From rules 114, while the Conduit Coil is held, a Conduit match lights up to ${CONDUIT_COIL_CARDS} face-down cards beside it until the next flip; a plain match lights nothing.`,
+        graphMechanicIds: ['inventory.deciding_relics', 'trait.conduit', 'board.lantern_light'],
+        tryThis: `You hold the Conduit Coil; pair a is Conduit, with four face-down cards beside it. Match a: ${CONDUIT_COIL_CARDS} of them light up. Match c: the light goes, and nothing new is lit.`,
+        build: () => traitRelicRoom(['conduit_coil'], 'a', 'conduit'),
+        script: [
+            { step: { do: 'match', pairKey: 'a' }, says: 'the Conduit match lights two of the face-down cards beside it, and the board is told', expect: expectAll(litBeside('a', CONDUIT_COIL_CARDS), poolTold('conduit_coil', 'light', CONDUIT_COIL_CARDS)) },
+            { step: { do: 'match', pairKey: 'c' }, says: 'the next flip put the light out, and a plain match lights nothing', expect: expectAll(litBeside('c', 0), poolQuiet('conduit_coil')) }
+        ]
+    },
+    {
+        id: 'stasis-anchor',
+        title: 'Stasis Anchor: the locked card shows',
+        mechanic: 'From rules 114, while the Stasis Anchor is held, a Stasis lock also shows the locked card face up until the next flip; it still cannot open the next turn.',
+        graphMechanicIds: ['inventory.deciding_relics', 'trait.stasis', 'board.lantern_light'],
+        tryThis: 'You hold the Stasis Anchor. Match the Stasis pair (s): the Heavy card it locks shows its face. Flip another card first: the face goes dark again.',
+        build: () =>
+            room(['s:e h:t a:m b:b', 'c:b d:m h:t s:e', 'a:m b:b c:b d:m'], {
+                run: { relics: ['stasis_anchor'], runRulesVersion: RELIC_POOL_FROM },
+                tiles: (tiles) => withTrait('h', 'heavy')(withTrait('s', 'stasis')(tiles))
+            }),
+        script: [
+            {
+                step: { do: 'match', pairKey: 's' },
+                says: 'the Stasis match locks h-1 and shows it, and the board is told',
+                expect: expectAll(
+                    (r) => (r.stickyBlockIndex === positionOf(r, 'h-1') && r.lanternLitTileIds.length === 1 && r.lanternLitTileIds[0] === 'h-1' ? null : `lock at ${r.stickyBlockIndex}, lit ${r.lanternLitTileIds.join(',')}`),
+                    poolTold('stasis_anchor', 'reveal', 1)
+                )
+            },
+            { step: { do: 'flip', tileId: 'a-1' }, says: 'the next flip puts the shown card out', expect: (r) => (r.lanternLitTileIds.length === 0 ? null : `lit ${r.lanternLitTileIds.join(',')}`) }
+        ]
+    },
+    {
+        id: 'stasis-seal',
+        title: 'Stasis Seal: a Stasis pair pays gold',
+        mechanic: `From rules 114, while the Stasis Seal is held, every Stasis pair matched pays ${STASIS_SEAL_GOLD} gold; a plain pair pays it nothing.`,
+        graphMechanicIds: ['inventory.deciding_relics', 'trait.stasis'],
+        tryThis: `You hold the Stasis Seal. Match the plain pair b: nothing. Match the Stasis pair a: ${STASIS_SEAL_GOLD} gold, and the board says so.`,
+        build: () => traitRelicRoom(['stasis_seal'], 'a', 'stasis'),
+        script: [
+            { step: { do: 'match', pairKey: 'b' }, says: 'a plain pair: the Seal pays nothing', expect: expectAll(poolQuiet('stasis_seal'), relicGoldIs('stasis_seal', { do: 'match', pairKey: 'b' }, 0)) },
+            { step: { do: 'match', pairKey: 'a' }, says: 'the Stasis pair pays its gold, and the board is told', expect: expectAll(poolTold('stasis_seal', 'gold', STASIS_SEAL_GOLD), relicGoldIs('stasis_seal', { do: 'match', pairKey: 'a' }, STASIS_SEAL_GOLD)) }
+        ]
+    },
+    {
+        id: 'echo-bell',
+        title: 'Echo Bell: an Echo match lights a neighbour',
+        mechanic: `From rules 114, while the Echo Bell is held, an Echo match lights ${ECHO_BELL_CARDS} face-down card beside it until the next flip; a plain match lights nothing.`,
+        graphMechanicIds: ['inventory.deciding_relics', 'trait.echo', 'board.lantern_light'],
+        tryThis: 'You hold the Echo Bell; pair a is Echo. Match a: one face-down card beside it lights up. Match c: the light goes, and nothing new is lit.',
+        build: () => traitRelicRoom(['echo_bell'], 'a', 'echo'),
+        script: [
+            { step: { do: 'match', pairKey: 'a' }, says: 'the Echo match lights one face-down card beside it, and the board is told', expect: expectAll(litBeside('a', ECHO_BELL_CARDS), poolTold('echo_bell', 'light', ECHO_BELL_CARDS)) },
+            { step: { do: 'match', pairKey: 'c' }, says: 'the next flip put the light out, and a plain match lights nothing', expect: expectAll(litBeside('c', 0), poolQuiet('echo_bell')) }
+        ]
+    },
+    {
+        id: 'echo-drum',
+        title: 'Echo Drum: the combo survives a miss, once a floor',
+        mechanic: 'From rules 114, while the Echo Drum is held, an Echo match keeps the combo standing through the next miss on that floor, once a floor; the miss still costs its life.',
+        graphMechanicIds: ['inventory.deciding_relics', 'trait.echo', 'board.chain_chunk_fever'],
+        tryThis: 'You hold the Echo Drum; pair a is Echo. Match h, then miss: the combo breaks as ever. Match g, then a: two in a row, and the Drum is armed. Miss: a life goes but the combo stands. Miss again: it breaks.',
+        build: () => traitRelicRoom(['echo_drum'], 'a', 'echo', 4),
+        script: [
+            { step: { do: 'match', pairKey: 'h' }, says: 'a plain match: one link, the Drum not armed', expect: comboIs(1) },
+            { step: { do: 'miss', a: 'b-1', b: 'c-1' }, says: 'unarmed, a miss breaks the combo', expect: expectAll(comboIs(0), missesAre(3), poolQuiet('echo_drum')) },
+            { step: { do: 'match', pairKey: 'g' }, says: 'one link', expect: comboIs(1) },
+            { step: { do: 'match', pairKey: 'a' }, says: 'the Echo match arms the Drum: two links', expect: expectAll(comboIs(2), poolQuiet('echo_drum')) },
+            { step: { do: 'miss', a: 'b-1', b: 'c-1' }, says: 'the miss costs its life, but the combo stands at two, and the board is told', expect: expectAll(comboIs(2), missesAre(2), poolTold('echo_drum', 'combo', 2)) },
+            { step: { do: 'miss', a: 'b-1', b: 'c-1' }, says: 'the next miss breaks it: once a floor', expect: expectAll(comboIs(0), missesAre(1), poolQuiet('echo_drum')) }
         ]
     },
     {

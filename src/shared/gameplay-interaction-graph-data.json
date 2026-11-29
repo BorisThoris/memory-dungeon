@@ -1924,6 +1924,7 @@
                 "src/shared/relic-decide-rules.test.ts",
                 "src/shared/relic-design-rules.test.ts",
                 "src/shared/relic-pool-rules.test.ts",
+                "src/shared/relic-pool-trait.test.ts",
                 "src/shared/test-hall-rooms.test.ts"
             ]
         },

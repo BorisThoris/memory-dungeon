@@ -63,6 +63,10 @@ const effectLabel = (effect: RelicTrigger['effect']): string => {
             return tr.s('Score');
         case 'loss':
             return tr.s('Life lost');
+        case 'links':
+            return tr.s('Combo links');
+        case 'combo':
+            return tr.s('Combo kept');
     }
 };
 
@@ -91,6 +95,11 @@ export const relicTriggerBeat = (effect: RelicTrigger['effect'], amount: number)
             return n >= 25 ? 'big' : n >= 10 ? 'medium' : 'small';
         case 'score':
             return n >= 1000 ? 'big' : n >= 250 ? 'medium' : 'small';
+        // Rules 114: a link more is a little; a combo kept through a miss is what the run rides on.
+        case 'links':
+            return 'small';
+        case 'combo':
+            return 'big';
     }
 };
 
@@ -106,6 +115,9 @@ const effectBadge = (effect: RelicTrigger['effect'], amount: number): string | n
         // A gamble's loss (rules 112): what it cost, as a minus.
         case 'loss':
             return `−${n}`;
+        // A combo kept (rules 114): the links it still stands at.
+        case 'combo':
+            return String(n);
         default:
             return `+${n.toLocaleString()}`;
     }

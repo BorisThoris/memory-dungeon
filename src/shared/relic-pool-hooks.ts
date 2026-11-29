@@ -34,6 +34,8 @@ export interface PoolMissContext {
     readonly chargedBase: number;
     /** What the miss will charge after the pool's `missCost` hooks. */
     readonly charged: number;
+    /** True when a relic will forgive this miss whole (`relicMissWaiver`), so what it charges is never paid (Lead Apron). */
+    readonly forgiven?: boolean;
 }
 
 /** A miss about to break the combo (`turn-mismatch-rules.ts`): the cards it turned and the streak it would end. */

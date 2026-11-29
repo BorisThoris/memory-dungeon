@@ -195,13 +195,14 @@ export type RelicId = 'deep_pockets' | 'gilded_chain' | 'long_look' | 'tallow_ca
 /**
  * One relic firing (`relic-trigger-log.ts`, rules 109): the rule the board shows working, sized by `amount`.
  * `effect` says what it changed: a life given back, a miss that cost nothing, cards shown or lit, gold, score, or (rules 112, a gamble) a life it cost.
+ * Rules 114 (`relic-pool-trait.ts`): `links` added to the combo by one match, `combo` a combo of `amount` links kept through a miss.
  */
 export interface RelicTrigger {
     /** Rising through the run, so a reader shows each trigger once. */
     readonly seq: number;
     readonly id: RelicId;
     readonly floor: number;
-    readonly effect: 'life' | 'free_miss' | 'reveal' | 'light' | 'cap' | 'time' | 'gold' | 'score' | 'loss';
+    readonly effect: 'life' | 'free_miss' | 'reveal' | 'light' | 'cap' | 'time' | 'gold' | 'score' | 'loss' | 'links' | 'combo';
     readonly amount: number;
     /** The cards it acted on, when it acted on cards. */
     readonly tileIds?: readonly string[];

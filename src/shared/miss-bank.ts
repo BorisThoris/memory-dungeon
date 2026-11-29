@@ -221,7 +221,7 @@ export const applyMissBudget = (before: RunState, turned: RunState): RunState =>
     // (Lead Apron), and the pool's relics answer the miss before a relic forgives it or the bank charges it.
     const chargedBase = Math.max(1, runNonNegativeInteger(after.stats.tries) - runNonNegativeInteger(before.stats.tries));
     const charged = poolMissCost(before, after, chargedBase);
-    const struck = onPoolMiss(before, after, { chargedBase, charged });
+    const struck = onPoolMiss(before, after, { chargedBase, charged, forgiven: relicMissWaiver(before, after) !== null });
     return chargeMiss(before, struck, charged);
 };
 

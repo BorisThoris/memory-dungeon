@@ -19,7 +19,7 @@ import { lastRelicTriggerSeq, relicTriggersSince } from './relic-trigger-log';
 import { longLookMissesFrom110, RELIC_REWORK_FROM, relicShelvedAt } from './relic-rework-rules';
 import { dialMaxLives, MOSS_HEART_LIVES, SECOND_WIND_FREE_MISSES, tideHeartFreeMisses } from './relic-decide-rules';
 import { clearedOnStreak, GAMBLERS_PURSE_LIVES, gamblersPurseExtraCost, relicStreak, streakRelicOffered, TIDE_HEART_PAIRS_SHOWN } from './relic-streak-rules';
-import { poolFloorLimits } from './relic-pool-rules';
+import { poolFloorLimits, RELIC_POOL_FAMILY } from './relic-pool-rules';
 import { relicDesign } from './relic-design-rules';
 import { getMemorizeDurationForRun } from './scoring-rules';
 import { foldDoorOpenFor, foldRoomOf } from './board-fold-rules';
@@ -876,6 +876,8 @@ export const SOAK_INVARIANTS: Readonly<Record<string, Check>> = {
         if (hasEvolution(run, 'lantern_of_recall')) return null;
         // The Cinder and Bone Hearts (`relic-match-rules.ts`, rules 109), Long Look (rules 110) and the Tide Heart (rules 112) light and show cards of their own, and say so.
         if ((run.relicTriggers ?? []).some((entry) => (entry.id === 'cinder_heart' || entry.id === 'bone_heart' || entry.id === 'long_look' || (entry.id === 'tide_heart' && entry.effect === 'reveal')) && entry.seq > lastRelicTriggerSeq(before))) return null;
+        // Rules 114 (`relic-pool-rules.ts`): so does a pool relic that lights or shows cards (Conduit Coil, Echo Bell, Stasis Anchor).
+        if ((run.relicTriggers ?? []).some((entry) => entry.id in RELIC_POOL_FAMILY && (entry.effect === 'light' || entry.effect === 'reveal') && entry.seq > lastRelicTriggerSeq(before))) return null;
         // A Zone replays several turns in one action, and the combo its matches build lights the
         // later ones: the heat carried into the action is not the heat the last turn resolved on.
         if (action === 'zone-flip' || action === 'zone-resolve') return null;
@@ -1094,7 +1096,9 @@ export const SOAK_INVARIANTS: Readonly<Record<string, Check>> = {
         // The Miser's Vault (`relic-evolution-rules.ts`) buys the run off once a floor, for gold.
         if (had === 0) return run.status === 'gameOver' || (run.misersVaultUsedThisFloor && !before.misersVaultUsedThisFloor) ? null : 'a miss on an empty bank did not end the run';
         // The Gambler's Purse (rules 112): a life more for a miss made at Sharp or better.
-        const owed = Math.min(had, Math.max(1, run.stats.tries - before.stats.tries) + warden + gamblersPurseExtraCost(before));
+        // Rules 114 (`relic-pool-trait.ts`): the Lead Apron spares a Heavy miss's extra life once a floor, and says so.
+        const apron = (run.relicTriggers ?? []).filter((entry) => entry.id === 'lead_apron' && entry.seq > lastRelicTriggerSeq(before)).length;
+        const owed = Math.min(had, Math.max(1, run.stats.tries - before.stats.tries - apron) + warden + gamblersPurseExtraCost(before));
         const paid = had - (missesLeft(run) ?? 0);
         return paid === owed ? null : `paid ${paid} of ${owed} (tries ${before.stats.tries} -> ${run.stats.tries})`;
     },

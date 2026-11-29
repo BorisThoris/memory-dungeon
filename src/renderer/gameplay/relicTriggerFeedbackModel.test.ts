@@ -73,6 +73,10 @@ describe('relic trigger feedback (R5-R6)', () => {
         expect(relicTriggerBeat('gold', 12)).toBe('medium');
         expect(relicTriggerBeat('gold', 40)).toBe('big');
         expect(relicTriggerBeat('score', 50)).toBe('small');
+        // Rules 114: a link more is small; a combo kept through a miss is big, and says the links it stands at.
+        expect(relicTriggerBeat('links', 1)).toBe('small');
+        expect(relicTriggerBeat('combo', 4)).toBe('big');
+        expect(relicTriggerFeedback(withTriggers({}, { id: 'conduit_lens', effect: 'links', amount: 1 }, { id: 'echo_drum', effect: 'combo', amount: 4 }), 0).items.map((item) => [item.label, item.badge])).toEqual([['Combo links', '+1'], ['Combo kept', '4']]);
         // A big beat stays up longer than a small one.
         const run = withTriggers({}, { id: 'moss_heart', effect: 'life', amount: 1 }, { id: 'interest_coin', effect: 'gold', amount: 1 });
         const [life, gold] = relicTriggerFeedback(run, 0).items;
