@@ -51,7 +51,7 @@ export const RELIC_RARITY: Readonly<Partial<Record<RelicId, { rarity: RelicRarit
     bone_heart: { rarity: 'uncommon', why: 'Keyed to the Bone cards: it pays where its element is dealt.' },
     minted_halo: { rarity: 'rare', why: 'A build-around greed piece (R4): it asks the run to hoard.' },
     glass_crown: { rarity: 'rare', why: 'A build-around greed piece (R4): it asks for floor after floor without a miss.' },
-    gamblers_purse: { rarity: 'rare', why: 'The pool’s one gamble, offered only on a streak (R10).' }
+    gamblers_purse: { rarity: 'uncommon', why: 'The pool’s one gamble, offered only on a streak (R10): rare on top of that, the shelf showed it a quarter as often as rules 112 did.' }
 };
 
 export const relicRarity = (id: RelicId): RelicRarity => RELIC_RARITY[id]?.rarity ?? 'common';
