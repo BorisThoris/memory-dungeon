@@ -1,0 +1,51 @@
+import type { ReactElement } from 'react';
+import type { RelicPoolId } from '../../shared/relic-pool-rules';
+
+/**
+ * The relic pool's wares as drawings (rules 114, `relic-pool-rules.ts`): one small SVG per roster relic in the store's
+ * 40x40 box and inks (`storeWareGlyphs.tsx` takes them in). Each is a token in its family's ink - trait relics in the
+ * trait's colour, the rest in gold or parchment - with a mark for what it does. Placeholders a family's owner may
+ * redraw: edit only your own relic's entry.
+ */
+const GOLD = '#e8b96a';
+const GOLD_DARK = '#8a5a12';
+const PARCHMENT = '#f1e3c4';
+const INK = '#2a1e16';
+/** The trait inks, as `tile-trait-rules.ts` keeps them readable (Stasis blue, Echo cyan). */
+const HEAVY = '#9a8f86';
+const CONDUIT = '#f2c94c';
+const STASIS = '#2146fd';
+const ECHO = '#5fe0e6';
+const BLOOD = '#b3263a';
+
+const token = (ink: string, mark: ReactElement): ReactElement => (
+    <g>
+        <ellipse cx="20" cy="34" fill={GOLD_DARK} rx="11" ry="2.4" />
+        <circle cx="20" cy="20" fill={ink} r="12" stroke={INK} strokeOpacity="0.6" strokeWidth="1" />
+        {mark}
+        <circle cx="15" cy="14" fill="#ffffff" fillOpacity="0.45" r="1.6" />
+    </g>
+);
+
+const line = (d: string, stroke = INK, width = 2): ReactElement => <path d={d} fill="none" stroke={stroke} strokeLinecap="round" strokeLinejoin="round" strokeWidth={width} />;
+
+export const RELIC_POOL_GLYPHS: Readonly<Record<RelicPoolId, ReactElement>> = {
+    heavy_mallet: token(HEAVY, <g>{line('M14 27 L24 17')}<rect fill={INK} height="6" rx="1" transform="rotate(-45 25 15)" width="10" x="20" y="12" /></g>),
+    lead_apron: token(HEAVY, line('M15 13 L25 13 L27 29 L13 29 Z M17 13 L17 10 M23 13 L23 10')),
+    conduit_lens: token(CONDUIT, <g><circle cx="20" cy="20" fill="none" r="6" stroke={INK} strokeWidth="2" />{line('M8 20 L14 20 M26 20 L32 20')}</g>),
+    conduit_coil: token(CONDUIT, line('M12 20 C14 12 16 28 18 20 C20 12 22 28 24 20 C26 12 28 28 28 20')),
+    stasis_anchor: token(STASIS, line('M20 11 L20 29 M14 24 C15 29 25 29 26 24 M16 14 L24 14', PARCHMENT)),
+    stasis_seal: token(STASIS, <g><circle cx="20" cy="20" fill="none" r="6" stroke={PARCHMENT} strokeWidth="2" />{line('M20 16 L20 24 M16 20 L24 20', PARCHMENT)}</g>),
+    echo_bell: token(ECHO, line('M14 26 C14 16 16 12 20 12 C24 12 26 16 26 26 Z M19 29 L21 29')),
+    echo_drum: token(ECHO, line('M13 16 L27 16 L27 26 L13 26 Z M13 16 L27 26 M27 16 L13 26')),
+    chalk_mark: token(PARCHMENT, line('M13 27 L27 13 M23 13 L27 13 L27 17', INK, 2.4)),
+    whisper_coin: token(GOLD, line('M14 18 C17 15 23 15 26 18 M16 22 C18 20 22 20 24 22 M19 26 L21 26', GOLD_DARK)),
+    spyglass: token(PARCHMENT, line('M12 26 L27 15 M25 13 L29 18', INK, 3)),
+    cartographers_pin: token(PARCHMENT, <g>{line('M12 12 L28 12 L28 28 L12 28 Z', GOLD_DARK, 1.4)}<circle cx="13" cy="20" fill={BLOOD} r="2.4" /><circle cx="27" cy="20" fill={GOLD_DARK} r="2.4" /></g>),
+    cornerstone: token(GOLD, line('M13 13 L13 27 L27 27', GOLD_DARK, 3)),
+    keystone: token(GOLD, line('M15 13 L25 13 L23 27 L17 27 Z', GOLD_DARK, 2.2)),
+    hot_streak: token(GOLD, line('M20 10 C26 17 25 22 22 25 C23 21 20 19 19 17 C18 21 14 23 16 28 C10 24 13 15 20 10 Z', BLOOD, 1.6)),
+    blood_price: token(GOLD, <path d="M20 11 C24 17 26 21 26 24 C26 28 23 30 20 30 C17 30 14 28 14 24 C14 21 16 17 20 11 Z" fill={BLOOD} stroke={INK} strokeOpacity="0.6" strokeWidth="1" />),
+    mend_thread: token(PARCHMENT, <g>{line('M12 28 C16 20 22 26 26 14', BLOOD, 1.8)}<rect fill={INK} height="2" rx="1" transform="rotate(-50 26 14)" width="9" x="22" y="13" /></g>),
+    clean_sweep: token(PARCHMENT, line('M24 11 L17 23 M13 22 L21 26 L17 30 L11 27 Z', GOLD_DARK, 2))
+};

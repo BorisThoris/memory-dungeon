@@ -1,5 +1,6 @@
 import type { ReactElement } from 'react';
 import type { StoreItemId } from '../../shared/run-store-rules';
+import { RELIC_POOL_GLYPHS } from './relicPoolGlyphs';
 
 /**
  * The wares as drawings. When a thing is in stock it is *there*, drawn on its shelf or on the
@@ -171,4 +172,4 @@ function heartGlyph(ink: string, mark: ReactElement): ReactElement {
 }
 
 /** The drawing for a ware, in a 40x40 viewBox. */
-export const storeWareGlyph = (id: StoreItemId): ReactElement => glyphs[id] ?? <circle cx="20" cy="20" r="12" fill={CYAN} />;
+export const storeWareGlyph = (id: StoreItemId): ReactElement => glyphs[id] ?? (RELIC_POOL_GLYPHS as Partial<Record<StoreItemId, ReactElement>>)[id] ?? <circle cx="20" cy="20" r="12" fill={CYAN} />;
