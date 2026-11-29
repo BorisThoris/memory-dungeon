@@ -228,7 +228,7 @@ export const MECHANIC_CENSUS_EXEMPTIONS: Record<string, MechanicCensusExemption>
     },
     'progression.store_stop': {
         generation: 262,
-        reason: 'The census players never shop, so a row would read zero on a working store. The whole-run soak shops at every stop it reaches and the store-stop test hall room walks one.'
+        reason: 'The census players never shop, so a row would read zero on a working store. The whole-run soak shops at every stop it reaches, rerolls, sells and sets aside and counts each, and the store-stop, stop-reroll, stop-sell, stop-hold and stop-synergy hall rooms walk them.'
     },
     'power.bomb': {
         generation: 262,

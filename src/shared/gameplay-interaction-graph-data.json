@@ -1782,11 +1782,17 @@
             "role": "every_third_floor_spend_stop",
             "evidence": [
                 "src/shared/run-store-rules.ts",
+                "src/shared/stop-choice-rules.ts",
                 "src/renderer/components/GameScreen.tsx"
             ],
             "reads": [
                 "gold",
                 "storePurchases",
+                "relics",
+                "relicPaid",
+                "stopRerolls",
+                "stopSetAside",
+                "stopReturned",
                 "levelComplete",
                 "nextFloor"
             ],
@@ -1797,6 +1803,10 @@
                 "relics",
                 "peekCharges",
                 "shuffleCharges",
+                "relicPaid",
+                "stopRerolls",
+                "stopSetAside",
+                "stopReturned",
                 "missBank"
             ],
             "enables": [
