@@ -684,6 +684,10 @@ export interface SoakStopChoiceTally {
     stops: number;
     /** Stops where the player rerolled, sold or set a relic aside. */
     stopsWithChoice: number;
+    /** Stops where it rerolled, sold, or set a relic aside (each counted once a stop). */
+    stopsRerolled: number;
+    stopsSold: number;
+    stopsSetAside: number;
     rerolls: number;
     rerollGold: number;
     sells: number;
@@ -697,7 +701,7 @@ export interface SoakStopChoiceTally {
     worksWithBought: number;
 }
 
-const emptyStopChoiceTally = (): SoakStopChoiceTally => ({ stops: 0, stopsWithChoice: 0, rerolls: 0, rerollGold: 0, sells: 0, sellGold: 0, setAsides: 0, returned: 0, returnedBought: 0, worksWithOffered: 0, worksWithBought: 0 });
+const emptyStopChoiceTally = (): SoakStopChoiceTally => ({ stops: 0, stopsWithChoice: 0, stopsRerolled: 0, stopsSold: 0, stopsSetAside: 0, rerolls: 0, rerollGold: 0, sells: 0, sellGold: 0, setAsides: 0, returned: 0, returnedBought: 0, worksWithOffered: 0, worksWithBought: 0 });
 
 /** Whether this is the step that opened a stop: the clear onto a stop floor. */
 const opensStop = (before: RunState | null, run: RunState, action: string): boolean =>
@@ -1856,6 +1860,7 @@ export const soakRun = ({
                 // shopper's own die (never the player's), and only where relics are sold. The R7/R14 buyers measure relics, not this.
                 const choosing = stopChoice(run) && relicsSold && (player.buyer === 'planned' || player.buyer === undefined);
                 const choicesBefore = stopTally.rerolls + stopTally.sells + stopTally.setAsides;
+                const [rerollsBefore, sellsBefore, asidesBefore] = [stopTally.rerolls, stopTally.sells, stopTally.setAsides];
                 const stopRoll = createMulberry32(hashStringToSeed(`soak-stop:${seed}:${playerName}:${stops.length}`));
                 if (stopChoice(run)) {
                     stopTally.stops += 1;
@@ -1885,12 +1890,19 @@ export const soakRun = ({
                     act(`setaside:${id}`, next);
                 };
                 if (choosing && player.buyer === 'planned') {
-                    // A shelf with nothing for lives, mistakes or knowledge, a free slot and the gold to buy after: reroll, twice at most.
+                    // A free slot and the gold to buy after a reroll, and a shelf with nothing for lives, mistakes or knowledge it can
+                    // pay for, or nothing that works with what it holds: reroll, twice at most, first setting aside the relic it
+                    // wants and cannot yet pay for, so the reroll keeps it.
                     for (let tries = 0; tries < 2; tries += 1) {
-                        const shelf = storeOffer(run).filter((row) => isRelicId(row.id) && !hasRelic(run, row.id));
-                        const wanted = shelf.some((row) => actsOnRank(row.id as RelicId, run.runRulesVersion) <= 2);
+                        const shelf = storeOffer(run).filter((row): row is StoreOfferRow & { id: RelicId } => isRelicId(row.id) && !hasRelic(run, row.id));
+                        const wanted = shelf.filter((row) => actsOnRank(row.id, run.runRulesVersion) <= 2);
+                        const buyable = wanted.some((row) => row.price <= runGold(run));
+                        const fits = heldRelicIds(run).length === 0 || shelf.some((row) => row.worksWith);
                         const cheapest = Math.min(...shelf.map((row) => row.price));
-                        if (wanted || relicSlotsFull(run) || shelf.length === 0 || runGold(run) < rerollPrice(run) + cheapest || !reroll()) break;
+                        if ((buyable && fits) || relicSlotsFull(run) || shelf.length === 0 || runGold(run) < rerollPrice(run) + cheapest) break;
+                        const later = wanted.filter((row) => row.price > runGold(run) && canSetAsideRelic(row.id)).sort((a, b) => actsOnRank(a.id, run.runRulesVersion) - actsOnRank(b.id, run.runRulesVersion) || a.price - b.price)[0];
+                        if (later && run.stopSetAside !== later.id) setAside(later.id);
+                        if (!reroll()) break;
                     }
                     // A full build and a shelf relic for something it needs more: sell the held relic that acts on the least.
                     if (relicSlotsFull(run)) {
@@ -1992,6 +2004,9 @@ export const soakRun = ({
                         if (want) setAside(want.id);
                     } else if (left.length > 0 && stopRoll() < 0.5) setAside(left[pickRngIndex(stopRoll, left.length)]!.id);
                     if (stopTally.rerolls + stopTally.sells + stopTally.setAsides > choicesBefore) stopTally.stopsWithChoice += 1;
+                    if (stopTally.rerolls > rerollsBefore) stopTally.stopsRerolled += 1;
+                    if (stopTally.sells > sellsBefore) stopTally.stopsSold += 1;
+                    if (stopTally.setAsides > asidesBefore) stopTally.stopsSetAside += 1;
                 }
                 if (fourthRelicStop === null && heldRelicIds(run).length >= 4) fourthRelicStop = stops.length - 1;
             }

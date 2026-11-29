@@ -65,7 +65,7 @@ for (const [name, player] of ablate || relicValue ? [] : Object.entries({ ...SOA
     process.stdout.write(`${formatSoakEconomy(name, reports).join('\n')}\n`);
     // Rules 113 (`stop-choice-rules.ts`): how often a stop was a choice, not only a purchase.
     const tallies = reports.flatMap((report) => (report.stopChoice ? [report.stopChoice] : []));
-    if (tallies.length > 0) process.stdout.write(`${formatStopChoices(name, tallies)}\n`);
+    if (tallies.length > 0) process.stdout.write(`${formatStopChoices(name, tallies, reports.flatMap((report) => report.stops))}\n`);
     for (const violation of found.slice(0, 10)) {
         process.stdout.write(`  ${JSON.stringify(violation)}\n`);
     }

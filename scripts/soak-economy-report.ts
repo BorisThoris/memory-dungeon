@@ -8,20 +8,27 @@
  * - where the gold came from (`SoakGoldSource`), and the combo's share (ST-2's bar: 40-60% of a careful run);
  * - the gold a run never spent, in stops' worth of its own income (ST-2's bar: about two at most).
  */
+import { stopRerollPrice } from '../src/shared/stop-choice-rules';
 import { SOAK_GOLD_SOURCES, type SoakGoldSource, type SoakRunReport, type SoakStopChoiceTally } from '../src/shared/run-soak';
 
 /**
  * Every stop a real choice (rules 113, `stop-choice-rules.ts`): the share of stops where the player rerolled, sold or set
  * a relic aside, and what each cost or paid.
  */
-export const formatStopChoices = (player: string, tallies: readonly SoakStopChoiceTally[]): string => {
+export const formatStopChoices = (player: string, tallies: readonly SoakStopChoiceTally[], stops: readonly SoakEconomyRun['stops'][number][] = []): string => {
+    // What a first reroll costs against the purse the stop opened with: the price is a real but affordable choice when most
+    // stops can pay it and it is a small part of the purse.
+    const firstReroll = stops.map((stop) => ({ gold: stop.gold, price: stopRerollPrice(0, stop.act) }));
+    const purse = firstReroll.length > 0
+        ? ` A first reroll is affordable at ${pct(firstReroll.filter((stop) => stop.gold >= stop.price).length, firstReroll.length)} of stops and costs a median ${fixed(100 * median(firstReroll.filter((stop) => stop.gold > 0).map((stop) => stop.price / stop.gold)), 0)}% of the purse held (the median relic: ${fixed(median(stops.filter((stop) => stop.gold > 0 && stop.medianRelicPrice > 0).map((stop) => (100 * stop.medianRelicPrice) / stop.gold)), 0)}%).`
+        : '';
     const sum = (key: keyof SoakStopChoiceTally): number => tallies.reduce((total, tally) => total + tally[key], 0);
     const stops = sum('stops');
     const share = (part: number): string => (stops > 0 ? `${((100 * part) / stops).toFixed(1)}%` : '-');
-    return `  ${player} stop choices (rules 113): ${stops} stops, ${sum('stopsWithChoice')} with a reroll, sale or set-aside (${share(sum('stopsWithChoice'))}); ` +
+    return `  ${player} stop choices (rules 113): ${stops} stops, ${sum('stopsWithChoice')} with a reroll, sale or set-aside (${share(sum('stopsWithChoice'))}: rerolled ${share(sum('stopsRerolled'))}, sold ${share(sum('stopsSold'))}, set aside ${share(sum('stopsSetAside'))}); ` +
         `${sum('rerolls')} rerolls (${(sum('rerolls') / Math.max(1, stops)).toFixed(2)} a stop, ${sum('rerollGold')} gold), ` +
         `${sum('sells')} sales (${sum('sellGold')} gold back), ${sum('setAsides')} set aside (${sum('returned')} came back, ${sum('returnedBought')} bought); ` +
-        `a relic that works with the build on ${share(sum('worksWithOffered'))} of shelves, ${sum('worksWithBought')} such bought`;
+        `a relic that works with the build on ${share(sum('worksWithOffered'))} of shelves, ${sum('worksWithBought')} such bought.${purse}`;
 };
 
 export type SoakEconomyRun = Pick<SoakRunReport, 'floorsCleared' | 'stops' | 'fourthRelicStop' | 'goldEarned' | 'goldBySource' | 'goldAtEnd'>;

@@ -274,7 +274,7 @@ const reportStore = (options: Options, runs: readonly AblationRun[]): string[] =
         const fourth = at.map((run) => run.fourthRelicStop).filter((stop): stop is number => stop != null);
         out.push(...formatSoakEconomy(`${player}, store ${arm}`, at));
         const tallies = at.flatMap((run) => (run.stopChoice ? [run.stopChoice] : []));
-        if (tallies.length > 0) out.push(formatStopChoices(`${player}, store ${arm}`, tallies));
+        if (tallies.length > 0) out.push(formatStopChoices(`${player}, store ${arm}`, tallies, at.flatMap((run) => run.stops)));
         out.push(`Fourth relic held by stop index: median ${fixed(median(fourth), 0)} (${fourth.length}/${at.length} runs got there).`);
 
         // R11: stranded.
