@@ -63,6 +63,9 @@ const effectLabel = (effect: RelicTrigger['effect']): string => {
             return tr.s('Score');
         case 'loss':
             return tr.s('Life lost');
+        // Rules 114 (`relic-pool-board.ts`): a match counted as more links of the combo (the Keystone).
+        case 'link':
+            return tr.s('Combo link');
     }
 };
 
@@ -86,6 +89,7 @@ export const relicTriggerBeat = (effect: RelicTrigger['effect'], amount: number)
         case 'light':
             return n >= 4 ? 'big' : n <= 1 ? 'small' : 'medium';
         case 'time':
+        case 'link':
             return 'medium';
         case 'gold':
             return n >= 25 ? 'big' : n >= 10 ? 'medium' : 'small';

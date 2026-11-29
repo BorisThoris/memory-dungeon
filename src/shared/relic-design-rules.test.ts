@@ -3,7 +3,7 @@ import { CURIO_RELIC_IDS, RELIC_IDS, relicText, STREAK_RELICS } from './run-reli
 import { RELIC_DESIGN, relicDesign, relicsDecide, RELICS_DECIDE_FROM } from './relic-design-rules';
 import { RELIC_REWORK_FROM } from './relic-rework-rules';
 import { RELIC_STREAK_FROM } from './relic-streak-rules';
-import { RELIC_POOL_FROM, RELIC_POOL_IDS } from './relic-pool-rules';
+import { RELIC_POOL_FROM, RELIC_POOL_IDS, RELIC_POOL_READY, RELIC_POOL_REWORKS } from './relic-pool-rules';
 import type { RelicId } from './contracts';
 
 /** The least a gamble may pay for each unit it can take (R10: most players refuse below 3:1 to 4:1). */
@@ -160,7 +160,8 @@ describe('the relic pool (rules 114)', () => {
         expect(costs.filter((id) => design(id)?.downside == null)).toEqual([]);
     });
 
-    it('rewords no relic of the older pool while no rework is ready', () => {
-        expect(soldAt112.filter((id) => relicText(id, at114).body !== relicText(id, { runRulesVersion: RELIC_POOL_FROM - 1 }).body)).toEqual([]);
+    it('rewords no relic of the older pool but a rework that is ready', () => {
+        const reworded = soldAt112.filter((id) => relicText(id, at114).body !== relicText(id, { runRulesVersion: RELIC_POOL_FROM - 1 }).body);
+        expect(reworded.sort()).toEqual(RELIC_POOL_REWORKS.filter((id) => RELIC_POOL_READY.has(id)).sort());
     });
 });

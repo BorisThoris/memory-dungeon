@@ -7,6 +7,7 @@ import { DREAD_BOUGHT_COPY } from '../copy/dreadBoughtCopy';
 import { GATE_OMEN_COPY, MATCH_RULE_COPY, FLURRY_COPY, VERB_ARRIVAL_COPY } from '../copy/verbArrivalCopy';
 import { pendingTripleKey } from '../../shared/match-rule-rules';
 import { canFlurryGrab } from '../../shared/flurry-rules';
+import { chalkMarkedTileIds } from '../../shared/relic-pool-board';
 import { SNOWBALL_RELICS_FROM } from '../../shared/snowball-relic-rules';
 import { isStoreStopFloor } from '../../shared/run-store-rules';
 import StoreVault from './StoreVault';
@@ -1190,10 +1191,12 @@ const GameScreen = ({ achievements, run, suppressStatusOverlays = false }: GameS
             ...run.flashPairRevealedTileIds,
             // Lantern light shows faces the same way; it lives in its own field so it never counts as a peek.
             ...(run.lanternLitTileIds ?? []),
-            ...(run.realmLitTileIds ?? [])
+            ...(run.realmLitTileIds ?? []),
+            // The Chalk Mark (rules 114, `relic-pool-board.ts`): the floor's first card turned keeps its face showing.
+            ...chalkMarkedTileIds(run)
         ]);
         return [...merged];
-    }, [run.peekRevealedTileIds, run.flashPairRevealedTileIds, run.lanternLitTileIds, run.realmLitTileIds]);
+    }, [run.peekRevealedTileIds, run.flashPairRevealedTileIds, run.lanternLitTileIds, run.realmLitTileIds, run.relicPoolFloorState, run.relics, run.board]);
     const allowGambitThirdFlip = run.gambitAvailableThisFloor && !run.gambitThirdFlipUsed;
     const activeSeatLabel = run.passAndPlay
         ? (run.passAndPlay.seats[run.passAndPlay.activeSeatIndex]?.label ?? null)

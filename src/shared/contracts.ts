@@ -201,7 +201,7 @@ export interface RelicTrigger {
     readonly seq: number;
     readonly id: RelicId;
     readonly floor: number;
-    readonly effect: 'life' | 'free_miss' | 'reveal' | 'light' | 'cap' | 'time' | 'gold' | 'score' | 'loss';
+    readonly effect: 'life' | 'free_miss' | 'reveal' | 'light' | 'cap' | 'time' | 'gold' | 'score' | 'loss' | 'link';
     readonly amount: number;
     /** The cards it acted on, when it acted on cards. */
     readonly tileIds?: readonly string[];

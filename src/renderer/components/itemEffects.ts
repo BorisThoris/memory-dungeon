@@ -234,7 +234,8 @@ const RELIC_EFFECT_TINT: Readonly<Record<RelicTrigger['effect'], string>> = {
     time: '#e8f6ff',
     gold: '#ffd56a',
     score: '#ffd56a',
-    loss: '#fff1c4'
+    loss: '#fff1c4',
+    link: '#fff1c4'
 };
 
 /** The board effect of a relic firing on cards; null when it acted on none. */

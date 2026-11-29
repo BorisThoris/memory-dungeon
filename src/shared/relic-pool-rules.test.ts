@@ -14,6 +14,8 @@ import {
     POOL_PRICE_BY_RARITY,
     POOL_RELICS,
     poolComboLinks,
+    RELIC_POOL_HOOKS,
+    RELIC_POOL_REWORKS,
     poolComboShield,
     poolFloorLimits,
     poolMissCost,
@@ -71,10 +73,11 @@ const ROSTER_PAIRS: ReadonlyArray<readonly [RelicId, RelicId]> = [
 ];
 
 describe('the relic pool seam (rules 114)', () => {
-    it('starts at rules 114, with nothing ready yet', () => {
+    it('starts at rules 114, and readies only roster relics and the reworked Hearts', () => {
         expect(relicPool(at113)).toBe(false);
         expect(relicPool(at114)).toBe(true);
-        expect([...RELIC_POOL_READY]).toEqual([]);
+        // The families ship their relics one by one (`*_POOL_READY`): only roster ids and the two reworks may be ready.
+        expect([...RELIC_POOL_READY].filter((id) => !(id in RELIC_POOL_FAMILY) && !RELIC_POOL_REWORKS.includes(id))).toEqual([]);
     });
 
     it('reserves all eighteen roster relics, each a relic id with a family, a rarity, tags and a design', () => {
@@ -106,9 +109,8 @@ describe('the relic pool seam (rules 114)', () => {
     });
 
     it('shelves no pool relic until it is ready, and none before rules 114 even when ready', () => {
-        for (const rulesVersion of [RELIC_POOL_FROM - 1, RELIC_POOL_FROM]) {
-            expect(storeRelicPool(rulesVersion).filter((id) => id in RELIC_POOL_FAMILY)).toEqual([]);
-        }
+        expect(storeRelicPool(RELIC_POOL_FROM - 1).filter((id) => id in RELIC_POOL_FAMILY)).toEqual([]);
+        expect(storeRelicPool(RELIC_POOL_FROM).filter((id) => id in RELIC_POOL_FAMILY && !RELIC_POOL_READY.has(id))).toEqual([]);
         const ready = new Set<RelicId>(['heavy_mallet']);
         expect(relicPoolOffered('heavy_mallet', RELIC_POOL_FROM)).toBe(false);
         expect(relicPoolOffered('heavy_mallet', RELIC_POOL_FROM, ready)).toBe(true);
@@ -116,7 +118,8 @@ describe('the relic pool seam (rules 114)', () => {
         expect(relicPoolOffered('second_wind', RELIC_POOL_FROM - 1)).toBe(true);
     });
 
-    it('draws a rules-114 shelf exactly as rules 113 drew it while nothing is ready', () => {
+    // Only while no new relic is ready: a ready one joins the rules-114 shelf (a reworked Heart was on it already).
+    it.skipIf([...RELIC_POOL_READY].some((id) => id in RELIC_POOL_FAMILY))('draws a rules-114 shelf exactly as rules 113 drew it while nothing is ready', () => {
         for (let seed = 1; seed <= 80; seed += 1) {
             const floor = 3 * (1 + (seed % 13));
             for (const onStreak of [false, true]) {
@@ -127,10 +130,11 @@ describe('the relic pool seam (rules 114)', () => {
     });
 
     it('keeps the Hearts on their old rule, words and rarity until their rework is ready', () => {
-        expect(relicPoolReworks(at114, 'cinder_heart')).toBe(false);
-        expect(relicPoolBody('bone_heart', at114)).toBeUndefined();
-        expect(relicRarity('cinder_heart', RELIC_POOL_FROM)).toBe('uncommon');
-        expect(relicText('bone_heart', at114)).toEqual(relicText('bone_heart', at113));
+        const none = new Set<RelicId>();
+        expect(relicPoolReworks(at114, 'cinder_heart', none)).toBe(false);
+        expect(relicPoolBody('bone_heart', at114, none)).toBeUndefined();
+        expect(relicRarity('cinder_heart', RELIC_POOL_FROM - 1)).toBe('uncommon');
+        expect(relicText('bone_heart', at113)).toEqual(relicText('bone_heart', { runRulesVersion: RELIC_POOL_FROM - 2 }));
         const ready = new Set<RelicId>(['cinder_heart', 'bone_heart']);
         expect(relicPoolReworks(at114, 'cinder_heart', ready)).toBe(true);
         expect(relicPoolReworks(at113, 'cinder_heart', ready)).toBe(false);
@@ -139,11 +143,13 @@ describe('the relic pool seam (rules 114)', () => {
     });
 
     it('adds nothing to the Codex until a relic ships, then its line', () => {
-        expect(relicPoolCodexText()).toBe('');
+        expect(relicPoolCodexText(new Set<RelicId>())).toBe('');
         expect(relicPoolCodexText(new Set<RelicId>(['spyglass']))).toContain('**Spyglass**');
     });
 
     it('returns the very run it was given from every hook while nothing is ready, at rules 114 with every pool relic held', () => {
+        // The gate itself: the real hooks behind a ready list that is empty.
+        const { onPoolMatch, onPoolMiss, onPoolFlip, onPoolChainLink, onPoolStasisLock, onPoolFloorStart, onPoolFloorClear, poolComboLinks, poolMissCost, poolComboShield, poolFloorLimits } = createRelicPoolDispatch(RELIC_POOL_HOOKS, new Set<RelicId>());
         const run = poolRun(RELIC_POOL_FROM);
         const tiles = run.board!.tiles;
         const next = { ...run, turnsThisFloor: 1 };
@@ -160,9 +166,10 @@ describe('the relic pool seam (rules 114)', () => {
         expect(poolFloorLimits(run)).toEqual({});
     });
 
-    it('plays a rules-114 floor turn for turn as rules 113 plays it, every pool relic held', () => {
+    it('plays a rules-114 floor turn for turn as rules 113 plays it, every pool relic not yet ready held', () => {
+        const unready = [...RELIC_POOL_IDS, ...RELIC_POOL_REWORKS].filter((id) => !RELIC_POOL_READY.has(id));
         const play = (rulesVersion: number): RunState[] => {
-            let run = poolRun(rulesVersion);
+            let run: RunState = { ...poolRun(rulesVersion), relics: unready };
             const seen: RunState[] = [];
             const hidden = () => run.board!.tiles.filter((tile) => tile.state === 'hidden');
             for (let turn = 0; turn < 12 && run.status === 'playing' && hidden().length >= 2; turn += 1) {
