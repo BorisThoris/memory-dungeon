@@ -1186,6 +1186,14 @@ export interface RunState {
     relicTriggers?: readonly RelicTrigger[];
     /** The floor whose stop sold a life at what the player held (`run-store-rules.ts`, rules 109, R11): once a stop. */
     storeMercyFloor?: number;
+    /** Every stop a real choice (`stop-choice-rules.ts`, rules 113): rerolls made at the stop now open. Reset as a stop opens. */
+    stopRerolls?: number;
+    /** The relic set aside at this stop for the next one (rules 113): it takes one of the next shelf's three places. */
+    stopSetAside?: RelicId;
+    /** The relic set aside at the last stop, on this stop's shelf because of it (rules 113). Reset as a stop opens. */
+    stopReturned?: RelicId;
+    /** Gold paid for each held relic and its ranks (rules 113): selling one pays half. Gone with the relic. */
+    relicPaid?: Partial<Record<RelicId, number>>;
     /** Fusions bought at the stop (`snowball-relic-rules.ts`, rules 102): two relics that grow, made one power. */
     fusions?: FusionId[];
     /** Relics that grow which have awakened (`snowball-relic-rules.ts`, rules 103): each grew past its mark, kept for the run. */
