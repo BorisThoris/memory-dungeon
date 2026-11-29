@@ -38,7 +38,11 @@
 .chip[data-note='works'] { border-color: #8fc39b; color: #d4f0da; }
 .chip[data-note='aside'] { border-color: #d9bb80; border-style: dashed; color: #f2dfb6; }
 .card[data-set-aside='true'] { border-style: dashed; border-color: #d9bb80; }
-.rowActions { display: flex; gap: 0.4rem; }
+.rowActions { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+/* A held camp relic's ranks join the three relics: four in one row on a wide screen, so the supplies stay in view. */
+@media (min-width: 1000px) {
+    .grid[data-count='4'] { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
 .rowActions > button:first-child { flex: 1; }
 .camp button[aria-pressed='true'] { background: #5c492a; border-style: dashed; }
 .heldList { display: flex; flex-wrap: wrap; gap: 0.5rem; }

@@ -145,7 +145,7 @@ const StoreVault = ({ run, floor, onBuy, onDescend, onEvolve, onFuse, onReroll, 
                                 {tr`Reroll · ${reroll} gold`}
                             </button>
                         ) : null}</div>
-                    <div className={styles.grid}>{offer.filter(row => row.kind === kind).map(row =>
+                    <div className={styles.grid} data-count={offer.filter(row => row.kind === kind).length}>{offer.filter(row => row.kind === kind).map(row =>
                         <article className={styles.card} key={row.id} data-testid={`store-row-${row.id}`} data-maxed={row.blocked === 'max_rank'} data-set-aside={row.setAside === true}>
                             <div className={styles.cardHead}>
                                 <svg className={styles.ware} viewBox="0 0 40 40" aria-hidden="true">{storeWareGlyph(row.id)}</svg>

@@ -349,6 +349,15 @@ identically (eight players, 12 seeds each, hashed before and after).
   does: on the default base the careful player's Tallow Candle, Long Look, Bone and Cinder Hearts now have intervals
   touching zero (gains +1.1 to +1.5); on `--seed-base=777001` the Tallow Candle and Bone Heart (average) and the Bone
   Heart and Long Look (careful). No relic is dominant anywhere. ST-4's pool rewrite should take these up.
+  Flags that appear and vanish with a reseed mean 200 seeds sit at the noise floor for gains whose interval nears
+  zero, so the rules-112 "no flag per player" was partly luck: rerun a flagged relic with `--relics=` at more seeds
+  before tuning it. The Bone Heart has been flagged or borderline at 111, 112 and 113; treat it as real. The Tallow
+  Candle went from dominant (rules 111) to flagged useless after the cut from four matches to three, which may be an
+  overshoot.
+- R9 and R10 at rules 113 (`--relic-value`, both seed bases): every relic pays back within two floors for both players
+  (Tide Heart median 1 floor average, 2 careful); the Gambler's Purse wins at least 3.52 lives that a miss then spent
+  per life it cost (gifted, average player; 7.5:1 counting every life won), and is taken at 50-55% of the planned
+  buyer's streak stops.
 
 ST-0 is first because nothing else matters until the store changes the run. ST-2 and ST-3 together are the minimum
 that makes the store a decision. ST-4 is the content that makes it worth
