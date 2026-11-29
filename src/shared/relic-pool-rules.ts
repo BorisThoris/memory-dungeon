@@ -1,7 +1,7 @@
 import { tr } from './i18n';
 import type { RelicId, RunState, Tile } from './contracts';
 import type { RelicPoolHook, PoolMatchContext, PoolMissContext } from './relic-pool-hooks';
-import { BOARD_POOL_HOOKS, BOARD_POOL_READY } from './relic-pool-board';
+import { BOARD_POOL_HOOKS, BOARD_POOL_READY, CINDER_HEART_LIT_FROM_114, CORNERSTONE_GOLD, KEYSTONE_LINKS, WHISPER_COIN_EVERY_LINKS } from './relic-pool-board';
 import { RISK_POOL_HOOKS, RISK_POOL_READY } from './relic-pool-risk';
 import { CONDUIT_COIL_CARDS, CONDUIT_LENS_LINKS, HEAVY_MALLET_GOLD, STASIS_SEAL_GOLD, TRAIT_POOL_HOOKS, TRAIT_POOL_READY } from './relic-pool-trait';
 import { runNonNegativeInteger } from './run-number-guards';
@@ -89,12 +89,12 @@ export const POOL_RELICS: readonly PoolRelicDefinition[] = [
     { id: 'stasis_seal', title: tr.s('Stasis Seal'), body: tr`Every Stasis pair you match pays ${STASIS_SEAL_GOLD} gold.`, price: POOL_PRICE_BY_RARITY.common },
     { id: 'echo_bell', title: tr.s('Echo Bell'), body: tr.s('An Echo match lights one face-down card beside it until your next flip.'), price: POOL_PRICE_BY_RARITY.common },
     { id: 'echo_drum', title: tr.s('Echo Drum'), body: tr.s('Once a floor, an Echo match keeps your combo through your next miss.'), price: POOL_PRICE_BY_RARITY.uncommon },
-    { id: 'chalk_mark', title: tr.s('Chalk Mark'), body: tr.s('The first card you flip each floor stays marked with its element for the floor.'), price: POOL_PRICE_BY_RARITY.common },
-    { id: 'whisper_coin', title: tr.s('Whisper Coin'), body: tr.s('Every fifth link of a combo lights one face-down card until your next flip.'), price: POOL_PRICE_BY_RARITY.common },
-    { id: 'spyglass', title: tr.s('Spyglass'), body: tr.s('As each floor opens, one pair’s two cards flash for a beat.'), price: POOL_PRICE_BY_RARITY.uncommon },
-    { id: 'cartographers_pin', title: tr.s('Cartographer’s Pin'), body: tr.s('A match on the board’s edge lights the card on the opposite edge until your next flip.'), price: POOL_PRICE_BY_RARITY.common },
-    { id: 'cornerstone', title: tr.s('Cornerstone'), body: tr.s('Every match in a corner pays 1 gold.'), price: POOL_PRICE_BY_RARITY.common },
-    { id: 'keystone', title: tr.s('Keystone'), body: tr.s('Your first match in the board’s middle each floor counts as two links of your combo.'), price: POOL_PRICE_BY_RARITY.rare },
+    { id: 'chalk_mark', title: tr.s('Chalk Mark'), body: tr.s('The first card you flip each floor keeps its face showing for the rest of the floor.'), price: POOL_PRICE_BY_RARITY.common },
+    { id: 'whisper_coin', title: tr.s('Whisper Coin'), body: tr`Every ${WHISPER_COIN_EVERY_LINKS} links of a combo light one face-down card until your next flip.`, price: POOL_PRICE_BY_RARITY.common },
+    { id: 'spyglass', title: tr.s('Spyglass'), body: tr.s('As each floor opens, one pair’s two cards stay lit until your first flip.'), price: POOL_PRICE_BY_RARITY.uncommon },
+    { id: 'cartographers_pin', title: tr.s('Cartographer’s Pin'), body: tr.s('A match on the board’s edge lights the card straight across the board until your next flip.'), price: POOL_PRICE_BY_RARITY.common },
+    { id: 'cornerstone', title: tr.s('Cornerstone'), body: tr`Every match in a corner pays ${CORNERSTONE_GOLD} gold.`, price: POOL_PRICE_BY_RARITY.common },
+    { id: 'keystone', title: tr.s('Keystone'), body: tr`Your first match in the board’s middle each floor counts as ${KEYSTONE_LINKS} links of your combo.`, price: POOL_PRICE_BY_RARITY.rare },
     { id: 'hot_streak', title: tr.s('Hot Streak'), body: tr.s('At Fever every match pays 1 gold, and a miss at Fever costs 1 gold.'), price: POOL_PRICE_BY_RARITY.uncommon },
     { id: 'blood_price', title: tr.s('Blood Price'), body: tr.s('A miss at Sharp or better pays 3 gold.'), price: POOL_PRICE_BY_RARITY.rare },
     { id: 'mend_thread', title: tr.s('Mend Thread'), body: tr.s('Once a floor, your next match after three misses in a row gives back a life.'), price: POOL_PRICE_BY_RARITY.common },
@@ -105,8 +105,8 @@ export const RELIC_POOL_IDS: readonly RelicPoolId[] = POOL_RELICS.map((relic) =>
 
 /** What the reworked Hearts say once their rework is ready (`relicPoolBody`). */
 export const RELIC_BODIES_FROM_114: Readonly<Partial<Record<RelicId, string>>> = {
-    cinder_heart: tr.s('An Ember match lights up to 2 face-down cards beside it until your next flip.'),
-    bone_heart: tr.s('Your first Bone match each floor shows every face-down Bone card for a beat.')
+    cinder_heart: tr`An Ember match lights up to ${CINDER_HEART_LIT_FROM_114} face-down cards beside it until your next flip.`,
+    bone_heart: tr.s('The first Bone card you turn each floor shows every other face-down Bone card until your next flip.')
 };
 
 /** Whether a stop on these rules may shelve a pool relic: from rules 114, once ready. Every other relic: yes. */

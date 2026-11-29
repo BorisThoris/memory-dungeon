@@ -14,6 +14,8 @@ import {
     POOL_PRICE_BY_RARITY,
     POOL_RELICS,
     poolComboLinks,
+    RELIC_POOL_HOOKS,
+    RELIC_POOL_REWORKS,
     poolComboShield,
     poolFloorLimits,
     poolMissCost,
@@ -77,10 +79,11 @@ const ROSTER_PAIRS: ReadonlyArray<readonly [RelicId, RelicId]> = [
 ];
 
 describe('the relic pool seam (rules 114)', () => {
-    it('starts at rules 114, and readies only roster relics', () => {
+    it('starts at rules 114, and readies only roster relics and the reworked Hearts', () => {
         expect(relicPool(at113)).toBe(false);
         expect(relicPool(at114)).toBe(true);
-        expect([...RELIC_POOL_READY].filter((id) => !(id in RELIC_POOL_FAMILY) && !['cinder_heart', 'bone_heart'].includes(id))).toEqual([]);
+        // The families ship their relics one by one (`*_POOL_READY`): only roster ids and the two reworks may be ready.
+        expect([...RELIC_POOL_READY].filter((id) => !(id in RELIC_POOL_FAMILY) && !RELIC_POOL_REWORKS.includes(id))).toEqual([]);
     });
 
     it('reserves all eighteen roster relics, each a relic id with a family, a rarity, tags and a design', () => {
@@ -135,10 +138,11 @@ describe('the relic pool seam (rules 114)', () => {
     });
 
     it('keeps the Hearts on their old rule, words and rarity until their rework is ready', () => {
-        expect(relicPoolReworks(at114, 'cinder_heart')).toBe(false);
-        expect(relicPoolBody('bone_heart', at114)).toBeUndefined();
-        expect(relicRarity('cinder_heart', RELIC_POOL_FROM)).toBe('uncommon');
-        expect(relicText('bone_heart', at114)).toEqual(relicText('bone_heart', at113));
+        const none = new Set<RelicId>();
+        expect(relicPoolReworks(at114, 'cinder_heart', none)).toBe(false);
+        expect(relicPoolBody('bone_heart', at114, none)).toBeUndefined();
+        expect(relicRarity('cinder_heart', RELIC_POOL_FROM - 1)).toBe('uncommon');
+        expect(relicText('bone_heart', at113)).toEqual(relicText('bone_heart', { runRulesVersion: RELIC_POOL_FROM - 2 }));
         const ready = new Set<RelicId>(['cinder_heart', 'bone_heart']);
         expect(relicPoolReworks(at114, 'cinder_heart', ready)).toBe(true);
         expect(relicPoolReworks(at113, 'cinder_heart', ready)).toBe(false);
@@ -168,9 +172,10 @@ describe('the relic pool seam (rules 114)', () => {
         expect(poolFloorLimits(run)).toEqual({});
     });
 
-    it('plays a rules-114 floor turn for turn as rules 113 plays it, every pool relic held', () => {
+    it('plays a rules-114 floor turn for turn as rules 113 plays it, every pool relic not yet ready held', () => {
+        const unready = [...RELIC_POOL_IDS, ...RELIC_POOL_REWORKS].filter((id) => !RELIC_POOL_READY.has(id));
         const play = (rulesVersion: number): RunState[] => {
-            let run = poolRun(rulesVersion);
+            let run: RunState = { ...poolRun(rulesVersion), relics: unready };
             const seen: RunState[] = [];
             const hidden = () => run.board!.tiles.filter((tile) => tile.state === 'hidden');
             for (let turn = 0; turn < 12 && run.status === 'playing' && hidden().length >= 2; turn += 1) {

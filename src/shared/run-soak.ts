@@ -20,6 +20,7 @@ import { longLookMissesFrom110, RELIC_REWORK_FROM, relicShelvedAt } from './reli
 import { dialMaxLives, MOSS_HEART_LIVES, SECOND_WIND_FREE_MISSES, tideHeartFreeMisses } from './relic-decide-rules';
 import { clearedOnStreak, GAMBLERS_PURSE_LIVES, gamblersPurseExtraCost, relicStreak, streakRelicOffered, TIDE_HEART_PAIRS_SHOWN } from './relic-streak-rules';
 import { poolFloorLimits, RELIC_POOL_FAMILY } from './relic-pool-rules';
+import { boardPoolLit, chalkMarkedTileIds } from './relic-pool-board';
 import { relicDesign } from './relic-design-rules';
 import { getMemorizeDurationForRun } from './scoring-rules';
 import { foldDoorOpenFor, foldRoomOf } from './board-fold-rules';
@@ -876,8 +877,8 @@ export const SOAK_INVARIANTS: Readonly<Record<string, Check>> = {
         if (hasEvolution(run, 'lantern_of_recall')) return null;
         // The Cinder and Bone Hearts (`relic-match-rules.ts`, rules 109), Long Look (rules 110) and the Tide Heart (rules 112) light and show cards of their own, and say so.
         if ((run.relicTriggers ?? []).some((entry) => (entry.id === 'cinder_heart' || entry.id === 'bone_heart' || entry.id === 'long_look' || (entry.id === 'tide_heart' && entry.effect === 'reveal')) && entry.seq > lastRelicTriggerSeq(before))) return null;
-        // Rules 114 (`relic-pool-rules.ts`): so does a pool relic that lights or shows cards (Conduit Coil, Echo Bell, Stasis Anchor).
-        if ((run.relicTriggers ?? []).some((entry) => entry.id in RELIC_POOL_FAMILY && (entry.effect === 'light' || entry.effect === 'reveal') && entry.seq > lastRelicTriggerSeq(before))) return null;
+        // Rules 114 (`relic-pool-rules.ts`): so does a pool relic that lights or shows cards (Conduit Coil, Echo Bell, Stasis Anchor; the board family and the reworked Hearts, `relic-pool-board.ts`).
+        if ((run.relicTriggers ?? []).some((entry) => ((entry.id in RELIC_POOL_FAMILY && (entry.effect === 'light' || entry.effect === 'reveal')) || boardPoolLit(entry)) && entry.seq > lastRelicTriggerSeq(before))) return null;
         // A Zone replays several turns in one action, and the combo its matches build lights the
         // later ones: the heat carried into the action is not the heat the last turn resolved on.
         if (action === 'zone-flip' || action === 'zone-resolve') return null;
@@ -1639,11 +1640,13 @@ export const soakRun = ({
             memoryReport.studies += 1;
             memoryReport.studyFixed += memory.size;
         }
+        if (action === 'study') memory.see(board, next.lanternLitTileIds ?? []); // Rules 114: what still glows as play starts (the Spyglass's pair) is the last thing seen, not pushed out by the study.
         const sameFloor = before.board?.level === board.level;
         memory.see(board, fresh(board.flippedTileIds, sameFloor ? before.board?.flippedTileIds : []));
         memory.see(board, fresh(next.peekRevealedTileIds, sameFloor ? before.peekRevealedTileIds : []));
         memory.see(board, fresh(next.lanternLitTileIds, sameFloor ? before.lanternLitTileIds : []));
         memory.see(board, fresh(next.realmLitTileIds, sameFloor ? before.realmLitTileIds : []));
+        memory.see(board, chalkMarkedTileIds(next)); // Rules 114: the Chalk Mark's card shows its face for the floor, so every action sees it again.
         if (action === 'resolve') memory.tick();
         if (!sameFloor || action === 'study' || !before.board) return;
         const goneBefore = new Set(before.board.tiles.filter(isGone).map((tile) => tile.pairKey));

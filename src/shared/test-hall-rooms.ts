@@ -63,7 +63,9 @@ import { RELICS_DECIDE_FROM } from './relic-design-rules';
 import { frenzyDialLivesLeft, MOSS_HEART_LIVES, relicLivesHeld, TIDE_HEART_FREE_MISSES } from './relic-decide-rules';
 import { LONG_LOOK_MISSES, RELIC_REWORK_FROM, TALLOW_CANDLE_MATCHES } from './relic-rework-rules';
 import { DIAL_MATCHES_PER_LIFE, GAMBLERS_PURSE_LIVES, RELIC_STREAK_FROM, TALLOW_CANDLE_MATCHES_FROM_112, TIDE_HEART_FREE_MISSES_112, TIDE_HEART_PAIRS_SHOWN } from './relic-streak-rules';
+import { BONE_HEART_SHOWS_FROM_114, CARTOGRAPHERS_PIN_CARDS, chalkMarkedTileIds, CHALK_MARK_CARDS, CINDER_HEART_LIT_FROM_114, CORNERSTONE_GOLD, KEYSTONE_LINKS, KEYSTONE_MATCHES_PER_FLOOR, SPYGLASS_PAIRS, WHISPER_COIN_CARDS, WHISPER_COIN_EVERY_LINKS } from './relic-pool-board';
 import { RELIC_POOL_FROM } from './relic-pool-rules';
+import { lastRelicTriggerSeq } from './relic-trigger-log';
 import { CONDUIT_COIL_CARDS, CONDUIT_LENS_LINKS, ECHO_BELL_CARDS, HEAVY_MALLET_GOLD, STASIS_SEAL_GOLD } from './relic-pool-trait';
 
 /**
@@ -218,6 +220,14 @@ export type TestHallRoomId =
     | 'tallow-candle-three'
     | 'gamblers-purse-loss'
     | 'gamblers-purse-win'
+    | 'cinder-heart-lights-two'
+    | 'bone-heart-shows-bones'
+    | 'chalk-mark-first-card'
+    | 'whisper-coin-fifth-link'
+    | 'spyglass-floor-opens'
+    | 'pin-lights-across'
+    | 'cornerstone-corner-gold'
+    | 'keystone-middle-links'
     | 'restless-floor'
     | 'magpie'
     | 'score-glint'
@@ -551,6 +561,28 @@ const leftStanding = (pairKeys: readonly string[]) => (run: RunState) => {
     return gone.length === 0 ? null : `the pop reached through the wall to ${gone.join(', ')}`;
 };
 const FOLD_HALL: BoardFold = { afterColumn: 2, doorRows: [1] };
+/** The relic pool's position floor (rules 114): four by four in a checkerboard of two elements, so nothing pops; pairs m and n lie in the middle, a has a corner card, b lies on two edges. */
+const POOL_POSITION_FLOOR = ['a:t b:e c:t d:e', 'b:e m:t n:e a:t', 'c:t n:e m:t d:e', 'e:e f:t e:e f:t'] as const;
+/** The trigger the relic recorded on this step, if it recorded one. */
+const newPoolTrigger = (run: RunState, before: RunState, id: RelicId) => (run.relicTriggers ?? []).find((entry) => entry.seq > lastRelicTriggerSeq(before) && entry.id === id);
+/** The relic lit exactly `want` cards on this step: face down, in the light, and said so. */
+const poolLitCheck = (run: RunState, before: RunState, id: RelicId, ok: (ids: readonly string[]) => boolean): string | null => {
+    const trigger = newPoolTrigger(run, before, id);
+    const ids = trigger?.tileIds ?? [];
+    const lit = new Set(run.lanternLitTileIds);
+    return trigger?.effect === 'light' && trigger.amount === ids.length && ids.every((tileId) => lit.has(tileId) && run.board!.tiles.find((t) => t.id === tileId)?.state === 'hidden') && ok(ids)
+        ? null
+        : `lit ${run.lanternLitTileIds.join(',')}, trigger ${JSON.stringify(trigger)}`;
+};
+const poolLitExactly = (run: RunState, before: RunState, id: RelicId, want: readonly string[]) => poolLitCheck(run, before, id, (ids) => ids.join() === want.join());
+const poolLitAnywhere = (run: RunState, before: RunState, id: RelicId, count: number) => poolLitCheck(run, before, id, (ids) => ids.length === count);
+/** `count` cards lit, each beside one of the matched cards where they lay as the turn began. */
+const poolLitBeside = (run: RunState, before: RunState, id: RelicId, matched: readonly string[], count: number) =>
+    poolLitCheck(run, before, id, (ids) => {
+        const board = before.board!;
+        const beside = new Set(matched.flatMap((tileId) => orthogonalNeighbourIndices(cellOfTile(before, tileId), board.columns, board.tiles.length, board.fold)).map((cell) => board.tiles[cell]!.id));
+        return ids.length === count && ids.every((tileId) => beside.has(tileId));
+    });
 
 /**
  * A two-deck room (`board-layers-rules.ts`): `under` has the top rows' shape, `.` for a cell with nothing
@@ -2290,6 +2322,158 @@ const BASE_TEST_HALL_ROOMS: readonly TestHallRoom[] = [
                 }
             },
             { step: { do: 'match', pairKey: 'b' }, says: 'the next flip turns it back down; a Tide match shows nothing', expect: (r) => (r.lanternLitTileIds.length === 0 ? null : `shown ${r.lanternLitTileIds.join(',')}`) }
+        ]
+    },
+    // The relic pool, board family (`relic-pool-board.ts`, rules 114): the Hearts reworked, information and position.
+    {
+        id: 'cinder-heart-lights-two',
+        title: 'Cinder Heart: every Ember match lights two',
+        mechanic: `From rules 114 every Ember match lights up to ${CINDER_HEART_LIT_FROM_114} face-down cards beside it until the next flip; a match of another element lights nothing.`,
+        graphMechanicIds: ['inventory.deciding_relics', 'board.lantern_light'],
+        tryThis: `You hold the Cinder Heart. Match the fire pair in the middle: ${CINDER_HEART_LIT_FROM_114} of the cards around it show their faces. Match a moss pair: nothing lights. Match the lower fire pair: two light again.`,
+        // Three Ember pairs: probed, an Ember match that leaves one Ember pair standing takes that pair with it, so two must stay after the first.
+        build: () => room(['z:e a:t b:m c:b', 'a:t d:m c:b b:m', 'd:m x:e x:e e:t', 'f:b g:t e:t h:m', 'g:t y:e y:e f:b', 'h:m i:b i:b z:e'], { run: { relics: ['cinder_heart'], runRulesVersion: RELIC_POOL_FROM } }),
+        script: [
+            { step: { do: 'match', pairKey: 'x' }, says: `the Ember match lights ${CINDER_HEART_LIT_FROM_114} face-down cards beside it, and the board is told`, expect: (r, b) => poolLitBeside(r, b, 'cinder_heart', ['x-1', 'x-2'], CINDER_HEART_LIT_FROM_114) },
+            { step: { do: 'match', pairKey: 'h' }, says: 'the flip put the light out, and a Moss match lights nothing', expect: (r, b) => (r.lanternLitTileIds.length === 0 && !newPoolTrigger(r, b, 'cinder_heart') ? null : `lit ${r.lanternLitTileIds.join(',')}`) },
+            { step: { do: 'match', pairKey: 'y' }, says: 'the next Ember match lights again: every one does, not once a floor', expect: (r, b) => poolLitBeside(r, b, 'cinder_heart', ['y-1', 'y-2'], CINDER_HEART_LIT_FROM_114) }
+        ]
+    },
+    {
+        id: 'bone-heart-shows-bones',
+        title: 'Bone Heart: the first Bone card shows every Bone card',
+        mechanic: `From rules 114 the first Bone card turned on a floor (${BONE_HEART_SHOWS_FROM_114} a floor) shows every other face-down Bone card until the next flip, so the turn's second card is picked knowing them; later Bone cards show nothing.`,
+        graphMechanicIds: ['inventory.deciding_relics', 'board.lantern_light'],
+        tryThis: 'You hold the Bone Heart. Turn a bone card: the five other bone cards show their faces. Turn its partner: a match, and they go back down. Turn another bone card: nothing is shown, once a floor.',
+        build: () => room(['a:b b:t c:b d:e', 'e:t f:b g:e h:t', 'a:b b:t c:b d:e', 'e:t f:b g:e h:t'], { run: { relics: ['bone_heart'], runRulesVersion: RELIC_POOL_FROM } }),
+        script: [
+            {
+                step: { do: 'flip', tileId: 'a-1' },
+                says: 'every other face-down Bone card is shown, and the board is told how many',
+                expect: (r) => {
+                    const bones = r.board!.tiles.filter((t) => t.suit === 'bone' && t.state === 'hidden').map((t) => t.id).sort();
+                    const trigger = r.relicTriggers?.at(-1);
+                    return bones.length === 5 && [...r.lanternLitTileIds].sort().join() === bones.join() && trigger?.id === 'bone_heart' && trigger.effect === 'reveal' && trigger.amount === 5 && r.relicUsesThisFloor?.bone_heart === BONE_HEART_SHOWS_FROM_114 && r.peekRevealedTileIds.length === 0
+                        ? null
+                        : `bones ${bones.join(',')}, shown ${r.lanternLitTileIds.join(',')}, trigger ${JSON.stringify(trigger)}`;
+                }
+            },
+            { step: { do: 'turn', a: 'a-1', b: 'a-2' }, says: 'the partner, shown, is turned: a match, and the shown cards go back down', expect: (r) => (r.board!.tiles.filter((t) => t.pairKey === 'a').every((t) => t.state !== 'hidden') && r.lanternLitTileIds.length === 0 && r.stats.mismatches === 0 ? null : `a ${r.board!.tiles.filter((t) => t.pairKey === 'a').map((t) => t.state).join('/')}, shown ${r.lanternLitTileIds.join(',')}`) },
+            { step: { do: 'miss', a: 'c-1', b: 'd-1' }, says: 'the next Bone card turned shows nothing: once a floor', expect: (r, b) => (!newPoolTrigger(r, b, 'bone_heart') ? null : 'the Heart showed the Bone cards twice on one floor') }
+        ]
+    },
+    {
+        id: 'chalk-mark-first-card',
+        title: 'Chalk Mark: the first card keeps its face',
+        mechanic: `From rules 114 the first card turned on a floor (${CHALK_MARK_CARDS} a floor) keeps its face showing, face down, until it is matched or the floor ends; the cards turned after it do not.`,
+        graphMechanicIds: ['inventory.deciding_relics'],
+        tryThis: 'You hold the Chalk Mark. Turn a water card and a fire card: they go back down, but the water card keeps its face showing. Miss again: those two go dark as ever. Match the chalked card: the mark goes with it.',
+        build: () => room(['a:t b:e c:t d:e', 'b:e a:t d:e c:t'], { run: { relics: ['chalk_mark'], runRulesVersion: RELIC_POOL_FROM } }),
+        script: [
+            {
+                step: { do: 'miss', a: 'a-1', b: 'b-1' },
+                says: 'the first card turned is chalked: face down, it keeps its face showing, and the board is told',
+                expect: (r) => {
+                    const trigger = r.relicTriggers?.at(-1);
+                    return chalkMarkedTileIds(r).join() === 'a-1' && r.board!.tiles.find((t) => t.id === 'a-1')?.state === 'hidden' && trigger?.id === 'chalk_mark' && trigger.effect === 'reveal' && trigger.amount === CHALK_MARK_CARDS
+                        ? null
+                        : `chalked ${chalkMarkedTileIds(r).join(',')}, trigger ${JSON.stringify(trigger)}`;
+                }
+            },
+            { step: { do: 'miss', a: 'c-1', b: 'd-1' }, says: 'the cards turned after it are not chalked: one a floor', expect: (r, b) => (chalkMarkedTileIds(r).join() === 'a-1' && r.relicUsesThisFloor?.chalk_mark === CHALK_MARK_CARDS && !newPoolTrigger(r, b, 'chalk_mark') ? null : `chalked ${chalkMarkedTileIds(r).join(',')}`) },
+            { step: { do: 'match', pairKey: 'a' }, says: 'matched, the chalked card leaves the board and its mark with it', expect: (r) => (chalkMarkedTileIds(r).length === 0 ? null : `chalked ${chalkMarkedTileIds(r).join(',')}`) }
+        ]
+    },
+    {
+        id: 'whisper-coin-fifth-link',
+        title: 'Whisper Coin: every fifth link lights a card',
+        mechanic: `From rules 114 every ${WHISPER_COIN_EVERY_LINKS} links of a combo light ${WHISPER_COIN_CARDS} face-down card until the next flip; the links between light nothing.`,
+        graphMechanicIds: ['inventory.deciding_relics', 'board.lantern_light', 'board.chain_chunk_fever'],
+        tryThis: `You hold the Whisper Coin. Match ${WHISPER_COIN_EVERY_LINKS} pairs in a row: on the ${WHISPER_COIN_EVERY_LINKS}th one face-down card lights. Five more and another lights.`,
+        build: () => room(STREAK_RELIC_FLOOR, { misses: 4, run: { relics: ['whisper_coin'], runRulesVersion: RELIC_POOL_FROM } }),
+        script: Array.from({ length: 2 * WHISPER_COIN_EVERY_LINKS }, (_, index) => {
+            const links = index + 1;
+            return links % WHISPER_COIN_EVERY_LINKS === 0
+                ? { step: { do: 'matchOther' as const }, says: `link ${links}: one face-down card lights, and the board is told`, expect: (r: RunState, b: RunState) => poolLitAnywhere(r, b, 'whisper_coin', WHISPER_COIN_CARDS) }
+                : { step: { do: 'matchOther' as const }, says: `link ${links}: the coin is quiet`, expect: (r: RunState, b: RunState) => (r.stats.currentStreak === links && !newPoolTrigger(r, b, 'whisper_coin') ? null : `streak ${r.stats.currentStreak}, whispered on link ${links}`) };
+        })
+    },
+    {
+        id: 'spyglass-floor-opens',
+        title: 'Spyglass: a pair lit as the floor opens',
+        mechanic: `From rules 114, as each floor opens, ${SPYGLASS_PAIRS} face-down pair's two cards are lit through the study until the first flip.`,
+        graphMechanicIds: ['inventory.deciding_relics', 'board.lantern_light', 'progression.run_flow'],
+        tryThis: 'You hold the Spyglass. Clear this floor and go down: as the next floor opens, two cards of one pair glow. End the study: they still show. Turn any card: they go dark.',
+        build: () => room(['a:t b:e c:t', 'd:e e:t f:e', 'a:t b:e c:t', 'd:e e:t f:e'], { level: 6, run: { relics: ['spyglass'], runRulesVersion: RELIC_POOL_FROM } }),
+        script: [
+            { step: { do: 'clear' }, says: 'the floor is cleared: nothing is lit on a cleared board', expect: (r) => (r.status === 'levelComplete' ? null : `status ${r.status}`) },
+            {
+                step: { do: 'advance' },
+                says: 'the next floor opens on its study with one pair lit, and the board is told',
+                expect: (r) => {
+                    const lit = r.lanternLitTileIds.map((id) => r.board!.tiles.find((t) => t.id === id));
+                    const trigger = r.relicTriggers?.at(-1);
+                    return r.status === 'memorize' && lit.length === 2 && lit.every((t) => t?.state === 'hidden' && t.pairKey === lit[0]?.pairKey) && trigger?.id === 'spyglass' && trigger.effect === 'reveal' && trigger.amount === 2 && r.relicUsesThisFloor?.spyglass === SPYGLASS_PAIRS
+                        ? null
+                        : `status ${r.status}, lit ${r.lanternLitTileIds.join(',')}, trigger ${JSON.stringify(trigger)}`;
+                }
+            },
+            { step: { do: 'study' }, says: 'the study ends and the pair still shows', expect: (r, b) => (r.status === 'playing' && r.lanternLitTileIds.join() === b.lanternLitTileIds.join() && r.lanternLitTileIds.length === 2 ? null : `status ${r.status}, lit ${r.lanternLitTileIds.join(',')}`) },
+            { step: { do: 'missAny' }, says: 'the first flip puts it out', expect: (r) => (r.lanternLitTileIds.length === 0 ? null : `lit ${r.lanternLitTileIds.join(',')}`) }
+        ]
+    },
+    {
+        id: 'pin-lights-across',
+        title: 'Cartographer’s Pin: an edge match lights the card across',
+        mechanic: `From rules 114 a match with a card on the board's edge lights ${CARTOGRAPHERS_PIN_CARDS} card straight across the board from it until the next flip; a match in the middle lights nothing.`,
+        graphMechanicIds: ['inventory.deciding_relics', 'board.lantern_light'],
+        tryThis: 'You hold the Cartographer’s Pin. Match the pair in the middle: nothing lights. Match the pair with a corner card: the card in the opposite corner lights. Match the pair on the top and left edges: one card across from the top one lights.',
+        build: () => room(POOL_POSITION_FLOOR, { run: { relics: ['cartographers_pin'], runRulesVersion: RELIC_POOL_FROM } }),
+        script: [
+            { step: { do: 'match', pairKey: 'm' }, says: 'both cards in the middle: the pin lights nothing', expect: (r, b) => (!newPoolTrigger(r, b, 'cartographers_pin') ? null : 'the pin lit on a middle match') },
+            { step: { do: 'match', pairKey: 'a' }, says: 'a corner card: the card in the opposite corner lights, and the board is told', expect: (r, b) => poolLitExactly(r, b, 'cartographers_pin', ['f-2']) },
+            { step: { do: 'match', pairKey: 'b' }, says: 'both cards on an edge: one card lights, across from the first', expect: (r, b) => poolLitExactly(r, b, 'cartographers_pin', ['e-2']) }
+        ]
+    },
+    {
+        id: 'cornerstone-corner-gold',
+        title: 'Cornerstone: a corner match pays',
+        mechanic: `From rules 114 a match with a card in a corner of the board pays ${CORNERSTONE_GOLD} gold; a match on an edge or in the middle pays nothing more.`,
+        graphMechanicIds: ['inventory.deciding_relics'],
+        tryThis: `You hold the Cornerstone. Match the pair in the middle: no gold from it. Match the pair on the edges: none. Match the pair with a corner card: ${CORNERSTONE_GOLD} gold.`,
+        build: () => room(POOL_POSITION_FLOOR, { run: { relics: ['cornerstone'], gold: 0, runRulesVersion: RELIC_POOL_FROM } }),
+        script: [
+            { step: { do: 'match', pairKey: 'm' }, says: 'a middle match pays the Cornerstone nothing', expect: (r, b) => (!newPoolTrigger(r, b, 'cornerstone') ? null : 'the Cornerstone paid on a middle match') },
+            { step: { do: 'match', pairKey: 'b' }, says: 'an edge match that is not a corner pays it nothing', expect: (r, b) => (!newPoolTrigger(r, b, 'cornerstone') ? null : 'the Cornerstone paid on an edge match') },
+            {
+                step: { do: 'match', pairKey: 'a' },
+                says: `a corner match pays ${CORNERSTONE_GOLD} gold, and the board is told`,
+                expect: (r, b) => {
+                    const trigger = newPoolTrigger(r, b, 'cornerstone');
+                    return trigger?.effect === 'gold' && trigger.amount === CORNERSTONE_GOLD && runGold(r) - runGold(b) >= CORNERSTONE_GOLD ? null : `gold ${runGold(b)} -> ${runGold(r)}, trigger ${JSON.stringify(trigger)}`;
+                }
+            }
+        ]
+    },
+    {
+        id: 'keystone-middle-links',
+        title: 'Keystone: the first middle match counts twice',
+        mechanic: `From rules 114 a floor's first match with a card in the board's middle counts as ${KEYSTONE_LINKS} links of the combo (${KEYSTONE_MATCHES_PER_FLOOR} a floor); edge matches, and the middle matches after it, count one.`,
+        graphMechanicIds: ['inventory.deciding_relics', 'board.chain_chunk_fever'],
+        tryThis: `You hold the Keystone. Match the pair on the top edge: the combo is 1. Match the pair in the middle: it is ${1 + KEYSTONE_LINKS}. Match another pair touching the middle: one more, once a floor.`,
+        // Five by four in a checkerboard: p lies in the middle, s has one card there; a, on the top edge, has none.
+        build: () => room(['a:t s:e r:t f:e a:t', 'g:e p:t q:e r:t f:e', 'c:t q:e p:t s:e c:t', 'g:e d:t h:e d:t h:e'], { run: { relics: ['keystone'], runRulesVersion: RELIC_POOL_FROM } }),
+        script: [
+            { step: { do: 'match', pairKey: 'a' }, says: 'an edge match counts one link', expect: (r, b) => (r.stats.currentStreak === 1 && !newPoolTrigger(r, b, 'keystone') ? null : `streak ${r.stats.currentStreak}`) },
+            {
+                step: { do: 'match', pairKey: 'p' },
+                says: `the floor's first middle match counts ${KEYSTONE_LINKS}, and the board is told`,
+                expect: (r, b) => {
+                    const trigger = newPoolTrigger(r, b, 'keystone');
+                    return r.stats.currentStreak === 1 + KEYSTONE_LINKS && trigger?.effect === 'links' && trigger.amount === KEYSTONE_LINKS - 1 && r.relicUsesThisFloor?.keystone === KEYSTONE_MATCHES_PER_FLOOR ? null : `streak ${r.stats.currentStreak}, trigger ${JSON.stringify(trigger)}`;
+                }
+            },
+            { step: { do: 'match', pairKey: 's' }, says: 'the next middle match counts one: once a floor', expect: (r, b) => (r.stats.currentStreak === 2 + KEYSTONE_LINKS && !newPoolTrigger(r, b, 'keystone') ? null : `streak ${r.stats.currentStreak}`) }
         ]
     },
     {
