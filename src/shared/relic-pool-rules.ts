@@ -109,9 +109,6 @@ export const RELIC_BODIES_FROM_114: Readonly<Partial<Record<RelicId, string>>> =
     bone_heart: tr.s('Your first Bone match each floor shows every face-down Bone card for a beat.')
 };
 
-/** Whether the relic is in a family's ready list. */
-export const relicPoolIsReady = (id: RelicId, ready: ReadonlySet<RelicId> = RELIC_POOL_READY): boolean => ready.has(id);
-
 /** Whether a stop on these rules may shelve a pool relic: from rules 114, once ready. Every other relic: yes. */
 export const relicPoolOffered = (id: RelicId, rulesVersion: number | undefined, ready: ReadonlySet<RelicId> = RELIC_POOL_READY): boolean =>
     !(id in RELIC_POOL_FAMILY) || (runNonNegativeInteger(rulesVersion) >= RELIC_POOL_FROM && ready.has(id));
