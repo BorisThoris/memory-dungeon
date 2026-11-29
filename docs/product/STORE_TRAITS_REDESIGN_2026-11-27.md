@@ -317,6 +317,33 @@ base (`--seed-base=777001`), both players pooled: no relic flagged, the depth re
 - Per player on both bases no relic is flagged but the Bone Heart for the average player on the default base (+0.55,
   interval touching zero; it was -0.05 at rules 111).
 
+**ST-3 result: rules 113, every stop a real choice (`stop-choice-rules.ts`, 2026-11-29).** Rules-112 soak runs replay
+identically (eight players, 12 seeds each, hashed before and after).
+- **Rarity shelf.** Three relics drawn common/uncommon/rare at 70/25/5 at the Gate, rising to 65/27/8, 60/28/12,
+  55/30/15 and 50/30/20 in Endless; never a held relic (a held relic's ranks are sold beside it instead of taking a
+  shelf place). Rare: the Minted Halo and Glass Crown (build-around, R4). Uncommon: the four Hearts, Tallow Candle,
+  Second Wind and the Gambler's Purse (first made rare, it was shelved at 30 of 1,011 average-player stops against 130
+  at rules 112; uncommon brings it to 64). Common: Deep Pockets, Long Look, Gilded Chain, Interest Coin, Frenzy Dial.
+  When the run holds a relic, one of the three shares a tag with it (`RELIC_WORKS_WITH`: camp, element, combo, sight,
+  mercy, hoard) whenever any candidate does: 89-98% of stops holding a relic per player (the rest hold only relics with
+  no partner left in the pool, such as the Miser's Purse).
+- **Reroll** costs the spec's 2 gold, +1 per reroll at the stop, scaled as relic prices were (x9, by act): 18, 27, 36 at
+  the Gate. In the soak a first reroll is affordable at every stop for every player, and costs a median 16-21% of the
+  purse a stop opens with (a relic: 72-84%). Use is not price-sensitive in the soak (the shoppers decide by die, the
+  planned buyer by rule), so the price is argued from the purse, not tuned.
+- **Sell** pays half the gold paid for the relic and its ranks (`relicPaid`), never half the current act's price; the
+  slot frees, the ranks and an awakening go. A Deep Pockets sell-and-rebuy costs more than the shelf's first life.
+- **Set aside** one shelf relic: it takes one of the next stop's three places and says so; a reroll keeps it.
+- Measured (`yarn soak --seeds=40 --check`: 0 violations, eight players). Share of stops where each choice was used,
+  `yarn soak` default seeds: informed-average rerolled 5.7%, sold 23.1%, set aside 77.8%; informed-careful 3.1%, 27.5%,
+  85.6%; the shopping players rerolled 33-38% and sold 3-11% of stops. Set-aside is free, so it is used at most stops; a
+  set-aside relic was bought at the next stop 12-33% of the time.
+- Store ablation, 200 paired seeds: informed-average **+4.14 floors [3.22, 5.08]** (rules 112: +3.46 [2.60, 4.32]),
+  informed-careful +9.50 [7.65, 11.32] (+9.03). Unspent gold at a run's end fell to a median 0.66 and 0.88 stops' worth
+  (0.85 and 1.27; careful p90 2.93 to 1.55, runs over two stops' worth 26% to 3%). Not split: part of the gain is ranks
+  always on sale beside a held relic (Deep Pockets purchases, ranks included, 134 to 282 for the average player), part
+  the choices.
+
 ST-0 is first because nothing else matters until the store changes the run. ST-2 and ST-3 together are the minimum
 that makes the store a decision. ST-4 is the content that makes it worth
 coming back to. Everything ships behind a rules version, so the old shelves stay replayable.
