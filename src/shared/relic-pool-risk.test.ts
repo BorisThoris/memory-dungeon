@@ -43,9 +43,10 @@ describe('the relic pool risk family (rules 114)', () => {
         expect(body('hot_streak')).toContain(`costs ${HOT_STREAK_MISS_GOLD} gold`);
         expect(body('blood_price')).toContain(`pays ${BLOOD_PRICE_GOLD} gold`);
         expect(body('clean_sweep')).toContain(`pays ${CLEAN_SWEEP_GOLD} gold`);
-        expect(MEND_THREAD_MISSES).toBe(3);
+        expect(MEND_THREAD_MISSES).toBe(1);
         expect(MEND_THREAD_LIVES).toBe(1);
-        expect(body('mend_thread')).toMatch(/Once a floor.*three misses in a row.*a spent miss back/);
+        expect(body('mend_thread')).toMatch(/Once a floor.*first match after a miss.*a spent miss back/);
+        expect(body('blood_price')).toContain('breaks your combo');
     });
 
     it('prices Hot Streak as a gamble offered on a streak, at least 3:1 (R10)', () => {
@@ -68,35 +69,43 @@ describe('the relic pool risk family (rules 114)', () => {
         const broke = { ...fever, gold: 0 };
         expect(dispatch.onPoolMiss(broke, broke, { chargedBase: 1, charged: 1 })).toBe(broke);
         expect(hotStreakLoss({ gold: 0 })).toEqual({ gold: 0 });
+        // A purse holding less than the loss gives what it holds, and the chip says how much.
+        const thin = hotStreakLoss<Pick<RunState, 'gold' | 'relicTriggers'>>({ gold: HOT_STREAK_MISS_GOLD - 1, relicTriggers: [] });
+        expect(thin.gold).toBe(0);
+        expect(thin.relicTriggers?.at(-1)).toMatchObject({ effect: 'loss', amount: HOT_STREAK_MISS_GOLD - 1 });
         expect(dispatch.onPoolMatch(base, base, { tiles: tiles(base), clears: false, extraLinks: 0 })).toBe(base);
         expect(dispatch.onPoolMiss(base, base, { chargedBase: 1, charged: 1 })).toBe(base);
     });
 
-    it('Blood Price: a miss begun at Sharp or Fever pays, nothing below', () => {
+    it('Blood Price: a miss that breaks a combo pays, whatever its size; nothing with none standing or with it kept', () => {
         const base = riskRun(['blood_price']);
         const rungs = chainTierRungs(pairs(base));
-        for (const streak of [rungs.sharp, rungs.fever]) {
-            const at = { ...base, stats: { ...base.stats, currentStreak: streak } };
-            const paid = dispatch.onPoolMiss(at, at, { chargedBase: 1, charged: 1 });
+        const withStreak = (streak: number): RunState => ({ ...base, stats: { ...base.stats, currentStreak: streak } });
+        for (const streak of [1, rungs.clean, rungs.sharp, rungs.fever]) {
+            const paid = dispatch.onPoolMiss(withStreak(streak), withStreak(0), { chargedBase: 1, charged: 1 });
             expect(paid.gold).toBe(5 + BLOOD_PRICE_GOLD);
             expect(paid.relicTriggers?.at(-1)).toMatchObject({ id: 'blood_price', effect: 'gold', amount: BLOOD_PRICE_GOLD });
         }
-        const clean = { ...base, stats: { ...base.stats, currentStreak: rungs.clean } };
-        expect(dispatch.onPoolMiss(clean, clean, { chargedBase: 1, charged: 1 })).toBe(clean);
-        expect(dispatch.onPoolMatch(clean, clean, { tiles: tiles(clean), clears: false, extraLinks: 0 })).toBe(clean);
+        const none = withStreak(0);
+        expect(dispatch.onPoolMiss(none, none, { chargedBase: 1, charged: 1 })).toBe(none);
+        // A relic that keeps the combo through the miss (Echo Drum): nothing broke, nothing paid.
+        const kept = withStreak(4);
+        expect(dispatch.onPoolMiss(kept, kept, { chargedBase: 1, charged: 1 })).toBe(kept);
+        expect(dispatch.onPoolMatch(kept, kept, { tiles: tiles(kept), clears: false, extraLinks: 0 })).toBe(kept);
     });
 
-    it('Mend Thread: counts misses in a row, a match after three arms one life, the bank pays it once a floor and never past the cap', () => {
+    it('Mend Thread: counts the floor’s misses, the first match after one arms one life, the bank pays it once a floor and never past the cap', () => {
+        const miss = (from: RunState): RunState => dispatch.onPoolMiss(from, from, { chargedBase: 1, charged: 1 });
+        const match = (from: RunState): RunState => dispatch.onPoolMatch(from, from, { tiles: tiles(from), clears: false, extraLinks: 0 });
         let run = riskRun(['mend_thread']);
-        const ctx = { tiles: tiles(run), clears: false, extraLinks: 0 };
-        for (let miss = 0; miss < MEND_THREAD_MISSES - 1; miss += 1) run = dispatch.onPoolMiss(run, run, { chargedBase: 1, charged: 1 });
-        expect(mendThreadState(run)).toEqual({ misses: MEND_THREAD_MISSES - 1, armed: false });
-        const early = dispatch.onPoolMatch(run, run, ctx);
-        expect(mendThreadState(early)).toEqual({ misses: 0, armed: false });
-        for (let miss = 0; miss < MEND_THREAD_MISSES; miss += 1) run = dispatch.onPoolMiss(run, run, { chargedBase: 1, charged: 1 });
-        const armed = dispatch.onPoolMatch(run, run, ctx);
-        expect(mendThreadState(armed)).toEqual({ misses: 0, armed: true });
-        // The bank lends its rules: below the cap a life is granted and the use counted; full, nothing is.
+        // A match before any miss arms nothing.
+        const early = match(run);
+        expect(early).toBe(run);
+        run = miss(early);
+        expect(mendThreadState(run)).toEqual({ misses: MEND_THREAD_MISSES, armed: false });
+        const armed = match(run);
+        expect(mendThreadState(armed)).toEqual({ misses: MEND_THREAD_MISSES, armed: true });
+        // The bank lends its rules: below the cap a life is granted and the use counted; full, nothing is, and it waits.
         const bank = (left: number, cap: number) => ({ left: () => left, cap: () => cap, grant: (next: RunState) => ({ ...next, turnsThisFloor: 77 }) });
         const mended = mendThreadLife(armed, bank(2, 4));
         expect(mended.turnsThisFloor).toBe(77);
@@ -107,11 +116,11 @@ describe('the relic pool risk family (rules 114)', () => {
         expect(full.turnsThisFloor).not.toBe(77);
         expect(full.relicUsesThisFloor?.mend_thread ?? 0).toBe(0);
         expect(mendThreadState(full).armed).toBe(false);
+        expect(mendThreadState(match(full)).armed).toBe(true);
         expect(mendThreadLife(early, bank(0, 4))).toBe(early);
-        // Spent for the floor: three more misses and a match arm nothing.
-        let spent = mended;
-        for (let miss = 0; miss < MEND_THREAD_MISSES; miss += 1) spent = dispatch.onPoolMiss(spent, spent, { chargedBase: 1, charged: 1 });
-        expect(mendThreadState(dispatch.onPoolMatch(spent, spent, ctx)).armed).toBe(false);
+        // Spent for the floor: more misses and a match arm nothing.
+        const spent = miss(miss(mended));
+        expect(match(spent)).toBe(spent);
         expect(dispatch.poolFloorLimits(spent)).toEqual({ mend_thread: MEND_THREAD_LIVES });
     });
 

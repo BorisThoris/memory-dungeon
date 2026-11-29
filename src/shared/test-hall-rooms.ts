@@ -63,7 +63,7 @@ import { RELICS_DECIDE_FROM } from './relic-design-rules';
 import { frenzyDialLivesLeft, MOSS_HEART_LIVES, relicLivesHeld, TIDE_HEART_FREE_MISSES } from './relic-decide-rules';
 import { LONG_LOOK_MISSES, RELIC_REWORK_FROM, TALLOW_CANDLE_MATCHES } from './relic-rework-rules';
 import { DIAL_MATCHES_PER_LIFE, GAMBLERS_PURSE_LIVES, RELIC_STREAK_FROM, TALLOW_CANDLE_MATCHES_FROM_112, TIDE_HEART_FREE_MISSES_112, TIDE_HEART_PAIRS_SHOWN } from './relic-streak-rules';
-import { BLOOD_PRICE_GOLD, CLEAN_SWEEP_GOLD, HOT_STREAK_MATCH_GOLD, HOT_STREAK_MISS_GOLD, MEND_THREAD_LIVES, MEND_THREAD_MISSES } from './relic-pool-risk';
+import { BLOOD_PRICE_GOLD, CLEAN_SWEEP_GOLD, HOT_STREAK_MATCH_GOLD, HOT_STREAK_MISS_GOLD, MEND_THREAD_LIVES } from './relic-pool-risk';
 import { RELIC_POOL_FROM } from './relic-pool-rules';
 
 /**
@@ -2708,14 +2708,14 @@ const BASE_TEST_HALL_ROOMS: readonly TestHallRoom[] = [
         title: 'Hot Streak: Fever pays, a miss at Fever costs',
         mechanic: `From rules 114, while Hot Streak is held, every match made with the combo at Fever pays ${HOT_STREAK_MATCH_GOLD} gold, and a miss made at Fever costs ${HOT_STREAK_MISS_GOLD}; below Fever it does nothing.`,
         graphMechanicIds: ['inventory.deciding_relics', 'board.chain_chunk_fever', 'economy.gold'],
-        tryThis: 'You hold Hot Streak, 5 gold and a combo at Fever on this floor of twenty-four pairs. Match twice: a gold each. Miss: a gold goes. Miss again, the combo broken: nothing.',
+        tryThis: 'You hold Hot Streak, 5 gold and a combo at Fever on this floor of twenty-four pairs. Match twice: a gold each. Miss: three gold go. Miss again, the combo broken: nothing.',
         build: () => room(STREAK_RELIC_FLOOR, { misses: 4, streak: chainTierRungs(24).fever, run: { relics: ['hot_streak'], gold: 5, runRulesVersion: RELIC_POOL_FROM } }),
         script: [
             { step: { do: 'match', pairKey: 'a' }, says: 'a match at Fever pays a gold, and the board is told', expect: (r, b) => hotStreakPaid(r, b) },
             { step: { do: 'match', pairKey: 'b' }, says: 'so does the next', expect: (r, b) => hotStreakPaid(r, b) },
             {
                 step: { do: 'missAny' },
-                says: 'a miss at Fever costs a gold, and the board shows the loss',
+                says: 'a miss at Fever costs three gold, and the board shows the loss',
                 expect: (r, b) => {
                     const lost = newTriggers(r, b).find((entry) => entry.id === 'hot_streak');
                     return runChainTier(b) === 'fever' && runGold(r) === runGold(b) - HOT_STREAK_MISS_GOLD && lost?.effect === 'loss' && lost.amount === HOT_STREAK_MISS_GOLD ? null : `tier ${runChainTier(b)}, gold ${runGold(b)} -> ${runGold(r)}, trigger ${JSON.stringify(lost)}`;
@@ -2737,51 +2737,45 @@ const BASE_TEST_HALL_ROOMS: readonly TestHallRoom[] = [
     },
     {
         id: 'blood-price',
-        title: 'Blood Price: a miss at Sharp pays gold',
-        mechanic: `From rules 114, while Blood Price is held, a miss made with the combo at Sharp or better pays ${BLOOD_PRICE_GOLD} gold; it still costs its life and breaks the combo.`,
+        title: 'Blood Price: a miss that breaks a combo pays gold',
+        mechanic: `From rules 114, while Blood Price is held, a miss that breaks a combo, however short, pays ${BLOOD_PRICE_GOLD} gold; it still costs its life.`,
         graphMechanicIds: ['inventory.deciding_relics', 'board.chain_chunk_fever', 'economy.gold', 'economy.miss_bank'],
-        tryThis: 'You hold Blood Price and a combo at Sharp. Miss: a life goes and 3 gold comes. Miss again, the combo broken: only the life goes.',
-        build: () => room(STREAK_RELIC_FLOOR, { misses: 4, streak: chainTierRungs(24).sharp, run: { relics: ['blood_price'], gold: 5, runRulesVersion: RELIC_POOL_FROM } }),
+        tryThis: 'You hold Blood Price and a combo of two. Miss: a life goes and 3 gold comes. Miss again, with no combo left to break: only the life goes.',
+        build: () => room(STREAK_RELIC_FLOOR, { misses: 4, streak: 2, run: { relics: ['blood_price'], gold: 5, runRulesVersion: RELIC_POOL_FROM } }),
         script: [
             {
                 step: { do: 'missAny' },
-                says: 'the miss at Sharp costs a life and pays 3 gold, and the board is told',
+                says: 'the miss breaks the combo of two: a life goes, 3 gold comes, and the board is told',
                 expect: (r, b) => {
                     const paid = newTriggers(r, b).find((entry) => entry.id === 'blood_price');
-                    return runChainTier(b) === 'sharp' && missesLeft(r) === (missesLeft(b) ?? 0) - 1 && runGold(r) === runGold(b) + BLOOD_PRICE_GOLD && paid?.effect === 'gold' && paid.amount === BLOOD_PRICE_GOLD ? null : `tier ${runChainTier(b)}, misses ${missesLeft(b)} -> ${missesLeft(r)}, gold ${runGold(b)} -> ${runGold(r)}, trigger ${JSON.stringify(paid)}`;
+                    return b.stats.currentStreak === 2 && r.stats.currentStreak === 0 && missesLeft(r) === (missesLeft(b) ?? 0) - 1 && runGold(r) === runGold(b) + BLOOD_PRICE_GOLD && paid?.effect === 'gold' && paid.amount === BLOOD_PRICE_GOLD ? null : `combo ${b.stats.currentStreak} -> ${r.stats.currentStreak}, misses ${missesLeft(b)} -> ${missesLeft(r)}, gold ${runGold(b)} -> ${runGold(r)}, trigger ${JSON.stringify(paid)}`;
                 }
             },
-            { step: { do: 'missAny' }, says: 'below Sharp a miss pays nothing', expect: (r, b) => (missesLeft(r) === (missesLeft(b) ?? 0) - 1 && runGold(r) === runGold(b) && newTriggers(r, b).length === 0 ? null : `misses ${missesLeft(b)} -> ${missesLeft(r)}, gold ${runGold(b)} -> ${runGold(r)}`) }
+            { step: { do: 'missAny' }, says: 'with no combo standing a miss pays nothing', expect: (r, b) => (missesLeft(r) === (missesLeft(b) ?? 0) - 1 && runGold(r) === runGold(b) && newTriggers(r, b).length === 0 ? null : `misses ${missesLeft(b)} -> ${missesLeft(r)}, gold ${runGold(b)} -> ${runGold(r)}`) }
         ]
     },
     {
         id: 'mend-thread',
-        title: 'Mend Thread: a life back after three misses in a row',
-        mechanic: `From rules 114, while the Mend Thread is held, the first match after ${MEND_THREAD_MISSES} misses in a row gives back ${MEND_THREAD_LIVES} life, once a floor; a match after fewer misses gives nothing and starts the count again.`,
+        title: 'Mend Thread: a life back on the match after a miss',
+        mechanic: `From rules 114, while the Mend Thread is held, the first match after a miss gives back ${MEND_THREAD_LIVES} life, once a floor; a match before any miss gives nothing.`,
         graphMechanicIds: ['inventory.deciding_relics', 'economy.miss_bank'],
-        tryThis: 'You hold the Mend Thread and six lives. Miss twice and match: nothing, the count starts over. Miss three times and match: a life comes back.',
-        build: () => room(STREAK_RELIC_FLOOR, { misses: 6, run: { relics: ['mend_thread'], runRulesVersion: RELIC_POOL_FROM } }),
+        tryThis: 'You hold the Mend Thread and four lives. Match: nothing, nothing was lost. Miss, then match: the life comes back.',
+        build: () => room(STREAK_RELIC_FLOOR, { misses: 4, run: { relics: ['mend_thread'], runRulesVersion: RELIC_POOL_FROM } }),
         script: [
-            { step: { do: 'missAny' }, says: 'one miss', expect: statusIs('playing') },
-            { step: { do: 'missAny' }, says: 'two misses', expect: statusIs('playing') },
-            { step: { do: 'match', pairKey: 'a' }, says: 'a match after two misses gives nothing back', expect: (r, b) => (missesLeft(r) === missesLeft(b) && newTriggers(r, b).length === 0 ? null : `misses ${missesLeft(b)} -> ${missesLeft(r)}, triggers ${JSON.stringify(newTriggers(r, b))}`) },
-            { step: { do: 'missAny' }, says: 'one miss, counted again', expect: statusIs('playing') },
-            { step: { do: 'missAny' }, says: 'two', expect: statusIs('playing') },
-            { step: { do: 'missAny' }, says: 'three in a row', expect: statusIs('playing') },
-            { step: { do: 'match', pairKey: 'b' }, says: 'the match gives a life back, and the board is told', expect: (r, b) => mendThreadMended(r, b) }
+            { step: { do: 'match', pairKey: 'a' }, says: 'a match before any miss gives nothing back', expect: (r, b) => (missesLeft(r) === missesLeft(b) && newTriggers(r, b).length === 0 ? null : `misses ${missesLeft(b)} -> ${missesLeft(r)}, triggers ${JSON.stringify(newTriggers(r, b))}`) },
+            { step: { do: 'missAny' }, says: 'a miss costs a life', expect: (r, b) => (missesLeft(r) === (missesLeft(b) ?? 0) - 1 ? null : `misses ${missesLeft(b)} -> ${missesLeft(r)}`) },
+            { step: { do: 'match', pairKey: 'b' }, says: 'the next match gives it back, and the board is told', expect: (r, b) => mendThreadMended(r, b) }
         ]
     },
     {
         id: 'mend-thread-once',
         title: 'Mend Thread: once a floor',
-        mechanic: 'The Mend Thread gives back one life a floor: once it has, three more misses in a row and a match give nothing until the next floor.',
+        mechanic: 'The Mend Thread gives back one life a floor: once it has, more misses and a match give nothing until the next floor.',
         graphMechanicIds: ['inventory.deciding_relics', 'economy.miss_bank'],
-        tryThis: 'You hold the Mend Thread, already spent on this floor. Miss three times and match: no life comes back.',
+        tryThis: 'You hold the Mend Thread, already spent on this floor. Miss and match: no life comes back.',
         build: () => room(STREAK_RELIC_FLOOR, { misses: 5, run: { relics: ['mend_thread'], relicUsesThisFloor: { mend_thread: MEND_THREAD_LIVES }, runRulesVersion: RELIC_POOL_FROM } }),
         script: [
-            { step: { do: 'missAny' }, says: 'one miss', expect: statusIs('playing') },
-            { step: { do: 'missAny' }, says: 'two', expect: statusIs('playing') },
-            { step: { do: 'missAny' }, says: 'three in a row', expect: statusIs('playing') },
+            { step: { do: 'missAny' }, says: 'a miss', expect: statusIs('playing') },
             { step: { do: 'match', pairKey: 'a' }, says: 'the thread is spent for this floor: no life comes back', expect: (r, b) => (missesLeft(r) === missesLeft(b) && newTriggers(r, b).length === 0 && (r.relicUsesThisFloor?.mend_thread ?? 0) === MEND_THREAD_LIVES ? null : `misses ${missesLeft(b)} -> ${missesLeft(r)}, triggers ${JSON.stringify(newTriggers(r, b))}`) }
         ]
     },

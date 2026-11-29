@@ -95,9 +95,9 @@ export const POOL_RELICS: readonly PoolRelicDefinition[] = [
     { id: 'cartographers_pin', title: tr.s('Cartographer’s Pin'), body: tr.s('A match on the board’s edge lights the card on the opposite edge until your next flip.'), price: POOL_PRICE_BY_RARITY.common },
     { id: 'cornerstone', title: tr.s('Cornerstone'), body: tr.s('Every match in a corner pays 1 gold.'), price: POOL_PRICE_BY_RARITY.common },
     { id: 'keystone', title: tr.s('Keystone'), body: tr.s('Your first match in the board’s middle each floor counts as two links of your combo.'), price: POOL_PRICE_BY_RARITY.rare },
-    { id: 'hot_streak', title: tr.s('Hot Streak'), body: tr.s('At Fever every match pays 1 gold, and a miss at Fever costs 1 gold.'), price: POOL_PRICE_BY_RARITY.uncommon },
-    { id: 'blood_price', title: tr.s('Blood Price'), body: tr.s('A miss at Sharp or better pays 3 gold.'), price: POOL_PRICE_BY_RARITY.rare },
-    { id: 'mend_thread', title: tr.s('Mend Thread'), body: tr.s('Once a floor, your next match after three misses in a row puts a spent miss back in the bank.'), price: POOL_PRICE_BY_RARITY.common },
+    { id: 'hot_streak', title: tr.s('Hot Streak'), body: tr.s('At Fever every match pays 1 gold, and a miss at Fever costs 3 gold.'), price: POOL_PRICE_BY_RARITY.uncommon },
+    { id: 'blood_price', title: tr.s('Blood Price'), body: tr.s('A miss that breaks your combo pays 3 gold.'), price: POOL_PRICE_BY_RARITY.rare },
+    { id: 'mend_thread', title: tr.s('Mend Thread'), body: tr.s('Once a floor, your first match after a miss puts a spent miss back in the bank.'), price: POOL_PRICE_BY_RARITY.common },
     { id: 'clean_sweep', title: tr.s('Clean Sweep'), body: tr.s('A floor cleared without a miss pays 3 gold.'), price: POOL_PRICE_BY_RARITY.common }
 ];
 

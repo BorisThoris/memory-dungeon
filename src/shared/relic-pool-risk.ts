@@ -14,14 +14,23 @@ import { runNonNegativeInteger } from './run-number-guards';
  *   Fever costs `HOT_STREAK_MISS_GOLD`, never more than the purse holds. The tier is the one the turn began on (the
  *   combo the match added to, or the one the miss broke). The shelf offers it only on a streak
  *   (`RelicDesign.gamble.offeredOnStreak`, `poolRelicShelved`). A Fever run holds many matches for the one miss that
- *   ends it, so the win side outweighs the loss side; measured with `yarn soak --relic-value` (R10).
- * - **Blood Price**: a miss made with the combo at Sharp or better pays `BLOOD_PRICE_GOLD`. A trade, not a reason to
- *   miss: the miss still costs its life (a life on the shelf costs 20 gold at the Gate, 100 in Endless) and breaks the
- *   combo, so a deliberate miss sells a life for a seventh of its price or less.
- * - **Mend Thread**: the first match after `MEND_THREAD_MISSES` misses in a row gives a life back, once a floor
- *   (`MEND_THREAD_LIVES`); never past the bank's cap, and a full bank (nothing lost to give back) spends nothing.
- *   The match arms it (`onMatch`); the miss bank pays it on the same turn (`mendThreadLife`, called by `miss-bank.ts`,
- *   which this module cannot import: `relic-pool-rules.ts` imports this one at load).
+ *   ends it, so the win side outweighs the loss side. Measured (`yarn soak --relic-value`, 100 seeds, gifted): with the
+ *   roster's one-gold loss it won 13:1 (informed-average) and 28:1 (informed-careful) - a loss nobody would notice - so
+ *   a miss at Fever costs three, about 4:1 and 9:1, inside R10's "at least 3:1 to 4:1" and a stake a player feels.
+ * - **Blood Price**: a miss that breaks a combo (one link or more, and the combo falls) pays `BLOOD_PRICE_GOLD`. The
+ *   roster's trigger, a miss at Sharp or better, paid back in a median 3 and 5 floors (R9: 2) and at Clean or better in
+ *   3 and 4: a player who remembers misses mostly before a combo forms. A trade, not a reason to miss: the miss still
+ *   costs its life (a life on the shelf costs 20 gold at the Gate, 100 in Endless; Blood Price pays 3) and the combo,
+ *   whose rungs the climb back only pays again; the one free case, a miss a relic forgives (Second Wind's, unused on a
+ *   floor's last pairs), sells a free miss for 3 gold at most once a floor.
+ * - **Mend Thread**: once a floor, the first match after a miss (`MEND_THREAD_MISSES` on the floor) gives a life back
+ *   (`MEND_THREAD_LIVES`); never past the bank's cap: on a full bank (nothing lost to give back) it waits for the next
+ *   match. The roster's "three misses in a row" came about once a run (ever paid in 52-61% of gifted runs, median payback
+ *   9-11 floors against R9's 2), two in a row in a median 5, the floor's second miss in 4: a player who remembers
+ *   misses on about every other floor (Second Wind, on the first miss, pays in 2). It is not Second Wind: the life comes
+ *   back on the match after, so it never saves the miss that would end the run. The match arms it (`onMatch`); the
+ *   miss bank pays it on the same turn (`mendThreadLife`, called by `miss-bank.ts`, which this module cannot import:
+ *   `relic-pool-rules.ts` imports this one at load).
  * - **Clean Sweep**: a floor cleared without a miss (`lastLevelResult.perfect`) pays `CLEAN_SWEEP_GOLD`.
  *
  * Gated by `relic-pool-rules.ts` (rules 114, ready, held); never a value import of it from here.
@@ -30,21 +39,20 @@ import { runNonNegativeInteger } from './run-number-guards';
 /** Gold a Hot Streak match pays, made with the combo at Fever. */
 export const HOT_STREAK_MATCH_GOLD = 1;
 /** Gold a Hot Streak miss costs, made with the combo at Fever (never below an empty purse). */
-export const HOT_STREAK_MISS_GOLD = 1;
-/** Gold a Blood Price miss pays, made with the combo at Sharp or better. */
+export const HOT_STREAK_MISS_GOLD = 3;
+/** Gold a Blood Price miss pays, made breaking a combo. */
 export const BLOOD_PRICE_GOLD = 3;
-/** Misses in a row before the Mend Thread's next match gives a life back. */
-export const MEND_THREAD_MISSES = 3;
+/** Misses on a floor before the Mend Thread's next match gives a life back. */
+export const MEND_THREAD_MISSES = 1;
 /** Lives the Mend Thread gives back a floor. */
 export const MEND_THREAD_LIVES = 1;
 /** Gold a floor cleared without a miss pays under the Clean Sweep. */
 export const CLEAN_SWEEP_GOLD = 3;
 
 const atFever = (run: RunState): boolean => runChainTier(run) === 'fever';
-const atSharp = (run: RunState): boolean => {
-    const tier = runChainTier(run);
-    return tier === 'sharp' || tier === 'fever';
-};
+/** A miss broke a combo: one stood as the turn began, and it fell (a relic that keeps the combo standing, nothing broke). */
+export const brokeCombo = (before: RunState, after: RunState): boolean =>
+    runNonNegativeInteger(before.stats?.currentStreak) > 0 && runNonNegativeInteger(after.stats?.currentStreak) < runNonNegativeInteger(before.stats?.currentStreak);
 
 // ---- Hot Streak ----
 
@@ -64,12 +72,12 @@ const HOT_STREAK: RelicPoolHook = {
 
 const BLOOD_PRICE: RelicPoolHook = {
     id: 'blood_price',
-    onMiss: (run, { before }) => (atSharp(before) ? payPoolGold(run, 'blood_price', BLOOD_PRICE_GOLD) : run)
+    onMiss: (run, { before }) => (brokeCombo(before, run) ? payPoolGold(run, 'blood_price', BLOOD_PRICE_GOLD) : run)
 };
 
 // ---- Mend Thread ----
 
-/** The Mend Thread's misses in a row on this floor (reset by a match), and whether a match has armed its life. */
+/** The Mend Thread's misses on this floor, and whether a match has armed its life. */
 export const mendThreadState = (run: Partial<Pick<RunState, 'relicPoolFloorState'>>): { misses: number; armed: boolean } => {
     const scratch = poolFloorScratch(run, 'mend_thread');
     return { misses: runNonNegativeInteger(scratch.count), armed: scratch.armed === true };
@@ -81,9 +89,7 @@ const MEND_THREAD: RelicPoolHook = {
     onMiss: (run) => withPoolFloorScratch(run, 'mend_thread', { count: mendThreadState(run).misses + 1 }),
     onMatch: (run) => {
         const { misses } = mendThreadState(run);
-        if (misses === 0) return run;
-        const armed = misses >= MEND_THREAD_MISSES && relicUsesThisFloor(run, 'mend_thread') < MEND_THREAD_LIVES;
-        return withPoolFloorScratch(run, 'mend_thread', armed ? { count: 0, armed: true } : { count: 0 });
+        return misses >= MEND_THREAD_MISSES && relicUsesThisFloor(run, 'mend_thread') < MEND_THREAD_LIVES ? withPoolFloorScratch(run, 'mend_thread', { count: misses, armed: true }) : run;
     }
 };
 
@@ -96,12 +102,13 @@ export interface PoolBank<R> {
 
 /**
  * The life an armed Mend Thread owes, paid by the miss bank on the turn the match armed it (`miss-bank.ts`): one life
- * back, its use counted and the board told; on a full bank nothing is given and nothing spent. Only a live hook arms
- * it, so this needs no gating of its own; the run as it was when nothing is owed.
+ * back, its use counted and the board told; on a full bank nothing is given and nothing spent, and the next match arms
+ * it again. Only a live hook arms it, so this needs no gating of its own; the run as it was when nothing is owed.
  */
 export const mendThreadLife = <R extends RunState>(run: R, bank: PoolBank<R>): R => {
-    if (!mendThreadState(run).armed) return run;
-    const settled = withPoolFloorScratch(run, 'mend_thread', { count: 0 });
+    const { misses, armed } = mendThreadState(run);
+    if (!armed) return run;
+    const settled = withPoolFloorScratch(run, 'mend_thread', { count: misses });
     const left = bank.left(settled);
     if (left == null || left >= bank.cap(settled)) return settled;
     return countRelicUse(recordRelicTrigger(bank.grant(settled), { id: 'mend_thread', effect: 'life', amount: MEND_THREAD_LIVES }), 'mend_thread');

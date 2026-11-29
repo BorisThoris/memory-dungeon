@@ -432,7 +432,7 @@ const gambleLines = (options: Options, runs: readonly ValueRun[], players: reado
             const won = held.reduce((sum, run) => sum + run.gambles[id]!.won, 0);
             const lost = held.reduce((sum, run) => sum + run.gambles[id]!.lost, 0);
             const spent = held.reduce((sum, run) => sum + run.gambles[id]!.spent, 0);
-            rows.push([`gift, ${player}`, String(held.length), String(won), String(spent), String(lost), ratio(won, lost), ratio(spent, lost), '-', '-']);
+            rows.push([`gift, ${player}`, String(held.length), String(won), String(spent), String(lost), ratio(won, lost), (unit === 'gold' ? '-' : ratio(spent, lost)), '-', '-']);
         }
         for (const buyer of BUYERS) {
             for (const player of players) {
@@ -446,7 +446,7 @@ const gambleLines = (options: Options, runs: readonly ValueRun[], players: reado
                 const offered = stops.filter((stop) => stop.shelf.includes(id));
                 const affordable = stops.filter((stop) => stop.passed.includes(id) || stop.bought.includes(id));
                 const bought = offered.filter((stop) => stop.bought.includes(id));
-                rows.push([`${buyer}, ${player}`, String(held.length), String(won), String(spent), String(lost), ratio(won, lost), ratio(spent, lost), `${pct(bought.length, offered.length)} (${offered.length})`, pct(bought.length, affordable.length)]);
+                rows.push([`${buyer}, ${player}`, String(held.length), String(won), String(spent), String(lost), ratio(won, lost), (unit === 'gold' ? '-' : ratio(spent, lost)), `${pct(bought.length, offered.length)} (${offered.length})`, pct(bought.length, affordable.length)]);
             }
         }
         lines.push(`\n${id} (${unit}):`, table(['who', 'holders', `${unit} won`, 'of them spent', `${unit} lost`, 'won:lost', 'spent:lost', 'taken when offered (n)', 'if affordable'], rows));

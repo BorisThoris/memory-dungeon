@@ -1130,7 +1130,7 @@ export const SOAK_INVARIANTS: Readonly<Record<string, Check>> = {
      * The relic pool's risk family (rules 114, `relic-pool-risk.ts`): each acts only on the event its words name, by its own
      * number, and gold never goes below 0 - Hot Streak's loss takes at most what the purse holds.
      */
-    'the risk relics act only on their own event: Hot Streak on a match or miss at Fever (never below 0 gold), Blood Price on a miss at Sharp, Mend Thread on a match, Clean Sweep on a clean clear': (before, run, action) => {
+    'the risk relics act only on their own event: Hot Streak on a match or miss at Fever (never below 0 gold), Blood Price on a miss that breaks a combo, Mend Thread on a match, Clean Sweep on a clean clear': (before, run, action) => {
         if (runGold(run) < 0) return `gold ${runGold(run)}`;
         if (!before) return null;
         const missed = run.stats.mismatches > before.stats.mismatches;
@@ -1142,7 +1142,8 @@ export const SOAK_INVARIANTS: Readonly<Record<string, Check>> = {
                 if (entry.effect === 'gold' && (tier !== 'fever' || !matched || entry.amount !== HOT_STREAK_MATCH_GOLD)) return `Hot Streak paid ${entry.amount} at ${tier}, matched ${matched}`;
                 if (entry.effect === 'loss' && (tier !== 'fever' || !missed || entry.amount > HOT_STREAK_MISS_GOLD || entry.amount > runGold(before))) return `Hot Streak took ${entry.amount} of ${runGold(before)} at ${tier}, missed ${missed}`;
             }
-            if (entry.id === 'blood_price' && ((tier !== 'sharp' && tier !== 'fever') || !missed || entry.amount !== BLOOD_PRICE_GOLD)) return `Blood Price paid ${entry.amount} at ${tier}, missed ${missed}`;
+            const broke = action !== 'resolve' || (before.stats.currentStreak > 0 && run.stats.currentStreak < before.stats.currentStreak);
+            if (entry.id === 'blood_price' && (!broke || !missed || entry.amount !== BLOOD_PRICE_GOLD)) return `Blood Price paid ${entry.amount}, combo ${before.stats.currentStreak} -> ${run.stats.currentStreak}, missed ${missed}`;
             if (entry.id === 'mend_thread' && (!matched || entry.effect !== 'life' || entry.amount !== MEND_THREAD_LIVES)) return `Mend Thread gave ${entry.amount} ${entry.effect}, matched ${matched}`;
             if (entry.id === 'clean_sweep' && (run.status !== 'levelComplete' || run.lastLevelResult?.perfect !== true || entry.amount !== CLEAN_SWEEP_GOLD)) return `Clean Sweep paid ${entry.amount} with status ${run.status}, perfect ${run.lastLevelResult?.perfect}`;
         }
