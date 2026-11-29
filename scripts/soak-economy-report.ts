@@ -15,12 +15,12 @@ import { SOAK_GOLD_SOURCES, type SoakGoldSource, type SoakRunReport, type SoakSt
  * Every stop a real choice (rules 113, `stop-choice-rules.ts`): the share of stops where the player rerolled, sold or set
  * a relic aside, and what each cost or paid.
  */
-export const formatStopChoices = (player: string, tallies: readonly SoakStopChoiceTally[], stops: readonly SoakEconomyRun['stops'][number][] = []): string => {
+export const formatStopChoices = (player: string, tallies: readonly SoakStopChoiceTally[], stopRecords: readonly SoakEconomyRun['stops'][number][] = []): string => {
     // What a first reroll costs against the purse the stop opened with: the price is a real but affordable choice when most
     // stops can pay it and it is a small part of the purse.
-    const firstReroll = stops.map((stop) => ({ gold: stop.gold, price: stopRerollPrice(0, stop.act) }));
+    const firstReroll = stopRecords.map((stop) => ({ gold: stop.gold, price: stopRerollPrice(0, stop.act) }));
     const purse = firstReroll.length > 0
-        ? ` A first reroll is affordable at ${pct(firstReroll.filter((stop) => stop.gold >= stop.price).length, firstReroll.length)} of stops and costs a median ${fixed(100 * median(firstReroll.filter((stop) => stop.gold > 0).map((stop) => stop.price / stop.gold)), 0)}% of the purse held (the median relic: ${fixed(median(stops.filter((stop) => stop.gold > 0 && stop.medianRelicPrice > 0).map((stop) => (100 * stop.medianRelicPrice) / stop.gold)), 0)}%).`
+        ? ` A first reroll is affordable at ${pct(firstReroll.filter((stop) => stop.gold >= stop.price).length, firstReroll.length)} of stops and costs a median ${fixed(100 * median(firstReroll.filter((stop) => stop.gold > 0).map((stop) => stop.price / stop.gold)), 0)}% of the purse held (the median relic: ${fixed(median(stopRecords.filter((stop) => stop.gold > 0 && stop.medianRelicPrice > 0).map((stop) => (100 * stop.medianRelicPrice) / stop.gold)), 0)}%).`
         : '';
     const sum = (key: keyof SoakStopChoiceTally): number => tallies.reduce((total, tally) => total + tally[key], 0);
     const stops = sum('stops');
