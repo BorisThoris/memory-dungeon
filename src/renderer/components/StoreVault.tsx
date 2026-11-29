@@ -138,7 +138,7 @@ const StoreVault = ({ run, floor, onBuy, onDescend, onEvolve, onFuse, onReroll, 
                 </section> : null}
                 {(['relic', 'consumable'] as const).map(kind => <section key={kind} className={styles.section} aria-label={kind === 'relic' ? tr.s('Run upgrades') : tr.s('Supplies')}>
                     <div className={styles.sectionHead}><h3>{kind === 'relic' ? tr.s('Build your run') : tr.s('Need help now?')}</h3>
-                        <span>{kind === 'relic' ? (choice ? tr.s('Three relics by rarity, one that works with what you hold; set one aside for the next stop.') : COMPONENT_PROSE.storeVaultThreeOnThisShelf) : COMPONENT_PROSE.storeVaultOneChargePerPurchase}</span>
+                        <span>{kind === 'relic' ? (choice ? STORE_SHEET_COPY.choiceShelf : COMPONENT_PROSE.storeVaultThreeOnThisShelf) : COMPONENT_PROSE.storeVaultOneChargePerPurchase}</span>
                         {kind === 'relic' && choice && onReroll ? (
                             <button data-testid="store-reroll" disabled={gold < reroll} type="button" onClick={onReroll}
                                 aria-label={tr`Reroll the shelf's relics for ${reroll} gold`}>
@@ -158,8 +158,8 @@ const StoreVault = ({ run, floor, onBuy, onDescend, onEvolve, onFuse, onReroll, 
                                 <div className={styles.chips} data-testid={`store-chips-${row.id}`}>
                                     <span className={styles.chip} data-rarity={row.rarity}>{RARITY_LABEL[row.rarity]}</span>
                                     {row.worksWith ? <span className={styles.chip} data-note="works" data-testid={`store-works-${row.id}`}>{tr`Works with your ${relicDefinition(row.worksWith).title}`}</span> : null}
-                                    {row.returned ? <span className={styles.chip} data-note="aside">{tr.s('Set aside at the last stop')}</span> : null}
-                                    {row.setAside ? <span className={styles.chip} data-note="aside">{tr.s('Set aside for the next stop')}</span> : null}
+                                    {row.returned ? <span className={styles.chip} data-note="aside">{STORE_SHEET_COPY.setAsideLast}</span> : null}
+                                    {row.setAside ? <span className={styles.chip} data-note="aside">{STORE_SHEET_COPY.setAsideNext}</span> : null}
                                 </div>
                             ) : null}
                             <p id={`${titleId}-${row.id}`}>{row.body}{relicAwakens(run, row.id) ? ` ${awakeningDefinition(row.id).mark}` : null}</p>
@@ -184,7 +184,7 @@ const StoreVault = ({ run, floor, onBuy, onDescend, onEvolve, onFuse, onReroll, 
                     )}</div>
                 </section>)}
                 {choice && held.length > 0 && onSell ? <section className={styles.section} aria-label={tr.s('Your relics')} data-testid="store-held">
-                    <div className={styles.sectionHead}><h3>{tr.s('Your relics')}</h3><span>{tr.s('Sell one for half what you paid for it and its ranks; the slot is free again.')}</span></div>
+                    <div className={styles.sectionHead}><h3>{tr.s('Your relics')}</h3><span>{STORE_SHEET_COPY.sellHint}</span></div>
                     <div className={styles.heldList}>{held.map((id) =>
                         <div className={styles.held} key={id} data-testid={`store-held-${id}`}>
                             <span>{isSnowballRelicId(id) ? snowballRelicTitle(run, id, relicDefinition(id).title) : relicDefinition(id).title}</span>

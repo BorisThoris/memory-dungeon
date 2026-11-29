@@ -4,6 +4,11 @@ import type { StoreOfferRow } from '../../shared/run-store-rules';
 /** The store stop, after every third floor (`run-store-rules.ts`). */
 export const STORE_SHEET_COPY = {
     title: tr.s('Camp'),
+    /** Rules 113 (`stop-choice-rules.ts`): every stop a real choice. */
+    choiceShelf: tr.s('Three relics by rarity, one that works with what you hold; set one aside for the next stop.'),
+    setAsideLast: tr.s('Set aside at the last stop'),
+    setAsideNext: tr.s('Set aside for the next stop'),
+    sellHint: tr.s('Sell one for half what you paid for it and its ranks; the slot is free again.'),
     subtitle: (floor: number, gold: number): string =>
         tr`Floor ${floor} cleared. You have ${gold} gold to spend before you descend; prices climb with each thing you buy.`,
     /** The price on a row's own button; the row beside it already says what it is. */
