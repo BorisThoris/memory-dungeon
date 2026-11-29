@@ -7,7 +7,7 @@ import { reflowRunBoard } from '../../shared/board-layout-rules';
 import { createGameplayFinalPairRevealCommand } from '../../shared/gameplay-core-contracts';
 import { BOARD_FLOATER_POP_CLEAR } from './matchScorePop';
 import { createGameplayReflowCommand } from '../../shared/gameplay-core-contracts';
-import { buyStoreItem, isStoreStopFloor } from '../../shared/run-store-rules';
+import { buyStoreItem, isStoreStopFloor, rerollStopShelf, sellRelic, setAsideRelic } from '../../shared/run-store-rules';
 import { canAimMeteor } from '../../shared/meteor-rules';
 import { createGameplayMeteorCommand } from '../../shared/gameplay-core-contracts';
 import { chooseRealmDoor } from '../../shared/realm-rules';
@@ -701,6 +701,28 @@ export const useAppStore = create<AppState>((set, get) => ({
         if (bought) {
             set({ run: bought });
         }
+    },
+
+    // Rules 113 (`stop-choice-rules.ts`): reroll, sell and set aside, only while the stop is open.
+    rerollAtStop: () => {
+        const { run } = get();
+        if (!run || run.status !== 'levelComplete' || !isStoreStopFloor(run.lastLevelResult?.level)) return;
+        const next = rerollStopShelf(run);
+        if (next) set({ run: next });
+    },
+
+    sellRelicAtStop: (id) => {
+        const { run } = get();
+        if (!run || run.status !== 'levelComplete' || !isStoreStopFloor(run.lastLevelResult?.level)) return;
+        const next = sellRelic(run, id);
+        if (next) set({ run: next });
+    },
+
+    setAsideAtStop: (id) => {
+        const { run } = get();
+        if (!run || run.status !== 'levelComplete' || !isStoreStopFloor(run.lastLevelResult?.level)) return;
+        const next = setAsideRelic(run, id);
+        if (next) set({ run: next });
     },
 
     evolveAtStop: (id) => {

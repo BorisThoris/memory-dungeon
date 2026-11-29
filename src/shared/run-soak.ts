@@ -44,7 +44,8 @@ import { runComboHeatPerks } from './combo-heat-perks';
 import { hasMutator } from './mutators';
 import { gildedChainGold, hasRelic, usesCampUpgrades, heldRelicIds, isRelicId, relicRank, relicSlotsFull, RELIC_IDS, RELIC_SLOTS, RELIC_SLOTS_FROM } from './run-relic-rules';
 import { createMulberry32, hashStringToSeed, pickRngIndex } from './rng';
-import { buyStoreItem, isStoreStopFloor, rollStoreStock, runGold, storeOffer, type StoreItemId, type StoreOfferRow } from './run-store-rules';
+import { buyStoreItem, isStoreStopFloor, rerollPrice, rerollStopShelf, rollStoreStock, runGold, sellRelic, setAsideRelic, stopShelfRelics, storeOffer, type StoreItemId, type StoreOfferRow } from './run-store-rules';
+import { canSetAsideRelic, relicSellValue, stopChoice } from './stop-choice-rules';
 import { scarceGold, STOP_INTEREST_CAP, STOP_INTEREST_PER } from './scarce-gold-rules';
 import { essenceOf, focusOf, isElementalStoreId, storeElement } from './elemental-loot-rules';
 import { TILE_SUITS } from './tile-suit-rules';
@@ -651,6 +652,8 @@ export interface SoakRunReport {
     relicLedger: Partial<Record<RelicId, SoakRelicRecord>>;
     /** Evolutions the planned buyer could have bought at a stop, and bought. */
     evolutionsOffered: number;
+    /** Every stop a real choice (rules 113, `stop-choice-rules.ts`): absent on older rules, so their reports read as they did. */
+    stopChoice?: SoakStopChoiceTally;
     /** The bank as each floor opened, against its cap. */
     floorStarts: Array<{ floor: number; bank: number | null; cap: number; pairs: number }>;
     /** The floor the run died on: its pairs, the bank it opened with and its cap, and the misses it paid. */
@@ -675,7 +678,55 @@ const isGone = (tile: Tile): boolean => tile.state === 'matched' || tile.state =
 const nonNegativeInteger = (value: unknown): boolean => typeof value === 'number' && Number.isInteger(value) && value >= 0;
 
 /** Every invariant, in the order a failure is most useful to read. */
+/** What the players did with the rules-113 stop's choices (`stop-choice-rules.ts`). */
+export interface SoakStopChoiceTally {
+    /** Stops on rules 113 or later. */
+    stops: number;
+    /** Stops where the player rerolled, sold or set a relic aside. */
+    stopsWithChoice: number;
+    rerolls: number;
+    rerollGold: number;
+    sells: number;
+    sellGold: number;
+    setAsides: number;
+    /** Stops that opened with a relic set aside at the last one, and those relics bought there. */
+    returned: number;
+    returnedBought: number;
+    /** Stops whose shelf held a relic that works with one held (the run holding any), and relics bought that did. */
+    worksWithOffered: number;
+    worksWithBought: number;
+}
+
+const emptyStopChoiceTally = (): SoakStopChoiceTally => ({ stops: 0, stopsWithChoice: 0, rerolls: 0, rerollGold: 0, sells: 0, sellGold: 0, setAsides: 0, returned: 0, returnedBought: 0, worksWithOffered: 0, worksWithBought: 0 });
+
+/** Whether this is the step that opened a stop: the clear onto a stop floor. */
+const opensStop = (before: RunState | null, run: RunState, action: string): boolean =>
+    before != null && before.status !== 'levelComplete' && run.status === 'levelComplete' && isStoreStopFloor(run.board?.level) && action !== 'reroll';
+
 export const SOAK_INVARIANTS: Readonly<Record<string, Check>> = {
+    // Rules 113 (`stop-choice-rules.ts`): every stop a real choice.
+    'gold never negative after a reroll, and a reroll costs exactly its price': (before, run, action) => {
+        if (!before || action !== 'reroll') return null;
+        if (runGold(run) < 0 || (run.gold ?? 0) < 0) return `gold ${run.gold} after a reroll`;
+        return runGold(before) - runGold(run) === rerollPrice(before) ? null : `gold ${runGold(before)} -> ${runGold(run)} for a reroll at ${rerollPrice(before)}`;
+    },
+    'a stop never offers a held relic': (before, run, action) => {
+        if (!stopChoice(run) || !(opensStop(before, run, action) || action === 'reroll')) return null;
+        const held = stopShelfRelics(run).filter((id) => heldRelicIds(run).includes(id));
+        return held.length === 0 ? null : `the shelf offers ${held.join(', ')}, held`;
+    },
+    'the relic set aside is on the next stop’s shelf': (before, run, action) => {
+        if (!before || !stopChoice(run) || !opensStop(before, run, action) || !before.stopSetAside || hasRelic(before, before.stopSetAside)) return null;
+        return stopShelfRelics(run).includes(before.stopSetAside) && run.stopReturned === before.stopSetAside && run.stopSetAside === undefined
+            ? null : `set aside ${before.stopSetAside}, shelf ${stopShelfRelics(run).join('/')}, returned ${run.stopReturned}`;
+    },
+    'a sold relic leaves its slot free and pays half what was paid for it': (before, run, action) => {
+        if (!before || !action.startsWith('sell:')) return null;
+        const id = action.slice(5) as RelicId;
+        if (hasRelic(run, id)) return `${id} still held`;
+        if (heldRelicIds(run).length !== heldRelicIds(before).length - 1) return `slots ${heldRelicIds(before).length} -> ${heldRelicIds(run).length}`;
+        return runGold(run) - runGold(before) === relicSellValue(before, id) ? null : `gold ${runGold(before)} -> ${runGold(run)} for ${id} paid ${before.relicPaid?.[id]}`;
+    },
     // The combo pays (`combo-pay-rules.ts`, rules 106): its gold comes only from a streak that grew.
     'the combo pays gold only on a turn its streak grew, or that a miss then reset': (before, run) => {
         if (!before) return null;
@@ -1388,7 +1439,7 @@ export const soakRun = ({
     // Profiles of every age (`run-signature-rules.ts`, rules 92): 0 to 11 finished runs, so the Gate deals every omen and both draws.
     const runsFinished = seed % 12;
     const created: RunState = player.wild
-        ? createWildRun(0, { echoFeedbackEnabled: false, gameMode: 'endless', runSeed: seed, campPreference, depth, runsFinished })
+        ? createWildRun(0, { echoFeedbackEnabled: false, gameMode: 'endless', runSeed: seed, campPreference, depth, runsFinished, ...(rulesVersion != null ? { runRulesVersionOverride: rulesVersion } : {}) })
         : createNewRun(0, { echoFeedbackEnabled: false, gameMode: 'endless', runSeed: seed, campPreference, depth, runsFinished, ...(rulesVersion != null ? { runRulesVersionOverride: rulesVersion } : {}) });
     let run: RunState = player.cashInPot != null ? { ...created, comboCashIn: true } : created;
     let step = 0;
@@ -1535,6 +1586,7 @@ export const soakRun = ({
     let fourthRelicStop: number | null = null;
     const lastStopBought = new Map<RelicId, number>();
     let evolutionsOffered = 0;
+    const stopTally = emptyStopChoiceTally();
     const floorStarts: SoakRunReport['floorStarts'] = [];
     let missesPaidThisFloor = 0;
     let triggerSeq = lastRelicTriggerSeq(run);
@@ -1595,6 +1647,11 @@ export const soakRun = ({
 
     const act = (action: string, next: RunState): void => {
         step += 1;
+        if (stopChoice(run) && action.startsWith('buy:')) {
+            const id = action.slice(4);
+            if (id === run.stopReturned) stopTally.returnedBought += 1;
+            if (storeOffer(run).find((row) => row.id === id)?.worksWith) stopTally.worksWithBought += 1;
+        }
         if (next.board && next.board.level !== run.board?.level) {
             openFloor(next);
             reseedFloor(next.board.level);
@@ -1795,6 +1852,63 @@ export const soakRun = ({
                     }
                 }
                 const relicsSold = storeArm === 'normal' || storeArm === 'relics';
+                // Rules 113 (`stop-choice-rules.ts`): reroll, sell and set aside, by the planned buyer's fixed rules or the
+                // shopper's own die (never the player's), and only where relics are sold. The R7/R14 buyers measure relics, not this.
+                const choosing = stopChoice(run) && relicsSold && (player.buyer === 'planned' || player.buyer === undefined);
+                const choicesBefore = stopTally.rerolls + stopTally.sells + stopTally.setAsides;
+                const stopRoll = createMulberry32(hashStringToSeed(`soak-stop:${seed}:${playerName}:${stops.length}`));
+                if (stopChoice(run)) {
+                    stopTally.stops += 1;
+                    if (run.stopReturned) stopTally.returned += 1;
+                    if (heldRelicIds(run).length > 0 && storeOffer(run).some((row) => row.worksWith)) stopTally.worksWithOffered += 1;
+                }
+                const reroll = (): boolean => {
+                    const price = rerollPrice(run);
+                    const next = rerollStopShelf(run);
+                    if (!next) return false;
+                    stopTally.rerolls += 1;
+                    stopTally.rerollGold += price;
+                    act('reroll', next);
+                    return true;
+                };
+                const sell = (id: RelicId): void => {
+                    const next = sellRelic(run, id);
+                    if (!next) return;
+                    stopTally.sells += 1;
+                    stopTally.sellGold += relicSellValue(run, id);
+                    act(`sell:${id}`, next);
+                };
+                const setAside = (id: RelicId): void => {
+                    const next = setAsideRelic(run, id);
+                    if (!next || next.stopSetAside !== id) return;
+                    stopTally.setAsides += 1;
+                    act(`setaside:${id}`, next);
+                };
+                if (choosing && player.buyer === 'planned') {
+                    // A shelf with nothing for lives, mistakes or knowledge, a free slot and the gold to buy after: reroll, twice at most.
+                    for (let tries = 0; tries < 2; tries += 1) {
+                        const shelf = storeOffer(run).filter((row) => isRelicId(row.id) && !hasRelic(run, row.id));
+                        const wanted = shelf.some((row) => actsOnRank(row.id as RelicId, run.runRulesVersion) <= 2);
+                        const cheapest = Math.min(...shelf.map((row) => row.price));
+                        if (wanted || relicSlotsFull(run) || shelf.length === 0 || runGold(run) < rerollPrice(run) + cheapest || !reroll()) break;
+                    }
+                    // A full build and a shelf relic for something it needs more: sell the held relic that acts on the least.
+                    if (relicSlotsFull(run)) {
+                        const held = heldRelicIds(run).sort((a, b) => actsOnRank(b, run.runRulesVersion) - actsOnRank(a, run.runRulesVersion) || relicSellValue(run, a) - relicSellValue(run, b));
+                        const worst = held[0];
+                        const best = storeOffer(run)
+                            .filter((row): row is StoreOfferRow & { id: RelicId } => isRelicId(row.id) && row.blocked === 'slots')
+                            .sort((a, b) => actsOnRank(a.id, run.runRulesVersion) - actsOnRank(b.id, run.runRulesVersion) || a.price - b.price)[0];
+                        if (worst && best && actsOnRank(best.id, run.runRulesVersion) <= 2 && actsOnRank(best.id, run.runRulesVersion) < actsOnRank(worst, run.runRulesVersion) && runGold(run) + relicSellValue(run, worst) >= best.price) sell(worst);
+                    }
+                } else if (choosing) {
+                    // The shopper: a reroll a third of the time it can pay, and a sale of a random relic a quarter of the time the build is full.
+                    if (stopRoll() < 0.35) reroll();
+                    if (relicSlotsFull(run) && stopRoll() < 0.25) {
+                        const held = heldRelicIds(run);
+                        sell(held[pickRngIndex(stopRoll, held.length)]!);
+                    }
+                }
                 if (player.buyer === 'random-relic' || player.buyer === 'value') {
                     // R7, R14: one relic chosen, by the buyer's own die or by its table, then consumables by the plan.
                     if (relicsSold) {
@@ -1867,6 +1981,17 @@ export const soakRun = ({
                         recordPurchase(run, row.id);
                         act(`buy:${row.id}`, bought);
                     }
+                }
+                if (choosing) {
+                    const left = storeOffer(run).filter((row): row is StoreOfferRow & { id: RelicId } => isRelicId(row.id) && !hasRelic(run, row.id) && canSetAsideRelic(row.id));
+                    if (player.buyer === 'planned') {
+                        // The planned buyer sets aside the relic it wanted and could not pay for or fit.
+                        const want = left
+                            .filter((row) => (row.blocked === 'gold' || row.blocked === 'slots') && actsOnRank(row.id, run.runRulesVersion) <= 2)
+                            .sort((a, b) => actsOnRank(a.id, run.runRulesVersion) - actsOnRank(b.id, run.runRulesVersion) || a.price - b.price)[0];
+                        if (want) setAside(want.id);
+                    } else if (left.length > 0 && stopRoll() < 0.5) setAside(left[pickRngIndex(stopRoll, left.length)]!.id);
+                    if (stopTally.rerolls + stopTally.sells + stopTally.setAsides > choicesBefore) stopTally.stopsWithChoice += 1;
                 }
                 if (fourthRelicStop === null && heldRelicIds(run).length >= 4) fourthRelicStop = stops.length - 1;
             }
@@ -2156,6 +2281,7 @@ export const soakRun = ({
             Object.entries(relicLedger).map(([id, record]) => [id, { ...record, heldAtEnd: heldRelicIds(run).includes(id as RelicId) }])
         ) as Partial<Record<RelicId, SoakRelicRecord>>,
         evolutionsOffered,
+        ...(stopChoice(run) ? { stopChoice: stopTally } : {}),
         floorStarts,
         deathFloor:
             run.status === 'gameOver'

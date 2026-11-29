@@ -242,6 +242,27 @@ describe('the relic-value instruments (R7, R9, R14)', () => {
         }
     });
 
+    it('makes every stop a choice (rules 113): rerolls, sales and set-asides happen, each counted, and older rules report none', () => {
+        const players = { careful: SOAK_PLAYERS.careful, average: SOAK_PLAYERS.average, ...INFORMED_SOAK_PLAYERS };
+        const tallies = Object.entries(players).flatMap(([name, player]) =>
+            Array.from({ length: 4 }, (_unused, index) => soakRun({ seed: 17_011 + index * 7_919, player, playerName: name, maxFloors: 24 }))
+        );
+        expect(tallies.flatMap((report) => report.violations)).toEqual([]);
+        const sum = (key: keyof NonNullable<(typeof tallies)[number]['stopChoice']>): number => tallies.reduce((total, report) => total + (report.stopChoice?.[key] ?? 0), 0);
+        expect(sum('stops')).toBeGreaterThan(0);
+        expect(sum('rerolls'), 'no player ever rerolled').toBeGreaterThan(0);
+        expect(sum('sells'), 'no player ever sold a relic').toBeGreaterThan(0);
+        expect(sum('setAsides'), 'no player ever set a relic aside').toBeGreaterThan(0);
+        expect(sum('returned'), 'no set-aside relic ever came back').toBeGreaterThan(0);
+        expect(sum('worksWithOffered'), 'no shelf ever offered a relic that works with the build').toBeGreaterThan(0);
+        expect(sum('stopsWithChoice')).toBeLessThanOrEqual(sum('stops'));
+        // The planned buyer's choices are rules, not dice: it rerolls a shelf with nothing it wants, and sells for one it needs more.
+        const planned = tallies.filter((report) => report.stopChoice && report.memory != null);
+        expect(planned.some((report) => report.stopChoice!.rerolls + report.stopChoice!.sells + report.stopChoice!.setAsides > 0)).toBe(true);
+        const old = soakRun({ seed: 17_011, player: SOAK_PLAYERS.average, playerName: 'average', maxFloors: 12, rulesVersion: GAME_RULES_VERSION - 1 });
+        expect(old.stopChoice).toBeUndefined();
+    });
+
     it('records every stop: its act, its shelf, what was bought and what was passed over', () => {
         const values = Object.fromEntries(pool.map((id, index) => [id, index + 1]));
         for (const buyer of ['random-relic', 'value', 'planned'] as const) {

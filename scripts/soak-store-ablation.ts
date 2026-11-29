@@ -26,7 +26,7 @@ import { join } from 'node:path';
 import type { RelicId } from '../src/shared/contracts';
 import { createMulberry32, hashStringToSeed, pickRngIndex } from '../src/shared/rng';
 import { RELIC_IDS } from '../src/shared/run-relic-rules';
-import { formatSoakEconomy } from './soak-economy-report';
+import { formatSoakEconomy, formatStopChoices } from './soak-economy-report';
 import {
     INFORMED_SOAK_PLAYERS,
     SOAK_PLAYERS,
@@ -41,7 +41,7 @@ import {
 type AblationRun = Pick<
     SoakRunReport,
     | 'floorsCleared' | 'ended' | 'purchases' | 'relicsBought' | 'evolutions' | 'firstEvolutionFloor' | 'fusions' | 'stops' | 'fourthRelicStop'
-    | 'relicLedger' | 'evolutionsOffered' | 'floorStarts' | 'deathFloor' | 'memory' | 'goldEarned' | 'goldBySource' | 'goldAtEnd'
+    | 'relicLedger' | 'evolutionsOffered' | 'floorStarts' | 'deathFloor' | 'memory' | 'goldEarned' | 'goldBySource' | 'goldAtEnd' | 'stopChoice'
 > & { player: string; arm: SoakStoreArm; seedIndex: number; violations: number };
 
 const SEED_BASE = 31_337;
@@ -107,6 +107,7 @@ const playTask = (options: Options, task: { player: string; arm: SoakStoreArm; s
         goldEarned: report.goldEarned,
         goldBySource: report.goldBySource,
         goldAtEnd: report.goldAtEnd,
+        ...(report.stopChoice ? { stopChoice: report.stopChoice } : {}),
         violations: report.violations.length
     };
 };
@@ -272,6 +273,8 @@ const reportStore = (options: Options, runs: readonly AblationRun[]): string[] =
         out.push(table(['stop', 'runs', 'floor', 'gold', 'relic price', 'gold/price', 'helpful', 'bank full'], stopRows));
         const fourth = at.map((run) => run.fourthRelicStop).filter((stop): stop is number => stop != null);
         out.push(...formatSoakEconomy(`${player}, store ${arm}`, at));
+        const tallies = at.flatMap((run) => (run.stopChoice ? [run.stopChoice] : []));
+        if (tallies.length > 0) out.push(formatStopChoices(`${player}, store ${arm}`, tallies));
         out.push(`Fourth relic held by stop index: median ${fixed(median(fourth), 0)} (${fourth.length}/${at.length} runs got there).`);
 
         // R11: stranded.

@@ -8,7 +8,21 @@
  * - where the gold came from (`SoakGoldSource`), and the combo's share (ST-2's bar: 40-60% of a careful run);
  * - the gold a run never spent, in stops' worth of its own income (ST-2's bar: about two at most).
  */
-import { SOAK_GOLD_SOURCES, type SoakGoldSource, type SoakRunReport } from '../src/shared/run-soak';
+import { SOAK_GOLD_SOURCES, type SoakGoldSource, type SoakRunReport, type SoakStopChoiceTally } from '../src/shared/run-soak';
+
+/**
+ * Every stop a real choice (rules 113, `stop-choice-rules.ts`): the share of stops where the player rerolled, sold or set
+ * a relic aside, and what each cost or paid.
+ */
+export const formatStopChoices = (player: string, tallies: readonly SoakStopChoiceTally[]): string => {
+    const sum = (key: keyof SoakStopChoiceTally): number => tallies.reduce((total, tally) => total + tally[key], 0);
+    const stops = sum('stops');
+    const share = (part: number): string => (stops > 0 ? `${((100 * part) / stops).toFixed(1)}%` : '-');
+    return `  ${player} stop choices (rules 113): ${stops} stops, ${sum('stopsWithChoice')} with a reroll, sale or set-aside (${share(sum('stopsWithChoice'))}); ` +
+        `${sum('rerolls')} rerolls (${(sum('rerolls') / Math.max(1, stops)).toFixed(2)} a stop, ${sum('rerollGold')} gold), ` +
+        `${sum('sells')} sales (${sum('sellGold')} gold back), ${sum('setAsides')} set aside (${sum('returned')} came back, ${sum('returnedBought')} bought); ` +
+        `a relic that works with the build on ${share(sum('worksWithOffered'))} of shelves, ${sum('worksWithBought')} such bought`;
+};
 
 export type SoakEconomyRun = Pick<SoakRunReport, 'floorsCleared' | 'stops' | 'fourthRelicStop' | 'goldEarned' | 'goldBySource' | 'goldAtEnd'>;
 

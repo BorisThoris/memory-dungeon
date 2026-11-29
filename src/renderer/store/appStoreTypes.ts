@@ -1,4 +1,4 @@
-import type { CarveDirection, FusionId } from '../../shared/contracts';
+import type { CarveDirection, FusionId, RelicId } from '../../shared/contracts';
 import type { BlueprintId } from '../../shared/boss-reward-rules';
 import type { StoreItemId } from '../../shared/run-store-rules';
 import type { ClassicRunSetup } from '../../shared/classic-run-setup';
@@ -93,6 +93,12 @@ export interface AppState {
     evolveAtStop: (id: BlueprintId) => void;
     /** At the stop (rules 102): fuse two relics that grow into one power (`snowball-relic-rules.ts`). */
     fuseAtStop: (id: FusionId) => void;
+    /** At the stop (rules 113, `stop-choice-rules.ts`): draw the shelf's relics again, for a price. */
+    rerollAtStop: () => void;
+    /** At the stop (rules 113): sell a held relic for half what was paid for it. */
+    sellRelicAtStop: (id: RelicId) => void;
+    /** At the stop (rules 113): set a shelf relic aside for the next stop, or take it back. */
+    setAsideAtStop: (id: RelicId) => void;
     /** Walks through a travel door at a floor clear (`realm-rules.ts`) and builds the next floor there. */
     travelThroughRealmDoor: (index: number) => void;
     /** The Warden's clear (DGE-006): the same run goes on into Endless instead of ending as the win. */
