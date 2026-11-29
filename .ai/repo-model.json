@@ -5,11 +5,11 @@
     "name": "memory-dungeon",
     "trackedFileCount": 3520,
     "codeFileCount": 1395,
-    "exportedSymbolCount": 4711,
+    "exportedSymbolCount": 4713,
     "contentItemCount": 16,
     "mechanicCount": 92,
     "stateFieldCount": 174,
-    "relationshipCount": 13242
+    "relationshipCount": 13244
   },
   "inventory": [
     {
@@ -6105,8 +6105,8 @@
     {
       "path": "scripts/soak-store-ablation.ts",
       "category": "script",
-      "bytes": 20558,
-      "sha256": "36d996ffe493d2ecd4dea6100352f98266046467d1debe133a83eb7c9dffb628"
+      "bytes": 24480,
+      "sha256": "5c3c9ec87e6dd07a2a5b6773773c6559f6051ff1c0619d3489f0a1ff6ccd5870"
     },
     {
       "path": "scripts/steam-cloud-config.ts",
@@ -17961,14 +17961,14 @@
     {
       "path": "src/shared/run-soak.test.ts",
       "category": "test",
-      "bytes": 25260,
-      "sha256": "a2b58806e805b108435b50289c1e7867e4aa03783e5d17f5b504b6eb59c2f6f3"
+      "bytes": 27347,
+      "sha256": "393e8be786101965e57fa4c916da668de7362ed8c772d1fc95f07f70e54adf33"
     },
     {
       "path": "src/shared/run-soak.ts",
       "category": "source",
-      "bytes": 149838,
-      "sha256": "5cf2ed15cd266d83c08272169603c322f0dccd66f9e4f20222722bd95f310ed9"
+      "bytes": 152124,
+      "sha256": "66aa22b7b27104ba200184085919bae4cb5d6318f844704ea54eca4bf9642e38"
     },
     {
       "path": "src/shared/run-store-rules.test.ts",
@@ -46391,7 +46391,7 @@
       "path": "src/shared/run-soak.test.ts",
       "layer": "shared",
       "role": "test",
-      "lineCount": 301,
+      "lineCount": 324,
       "imports": [
         "file:src/shared/contracts.ts",
         "file:src/shared/descent-length-rules.ts",
@@ -46407,7 +46407,7 @@
       "path": "src/shared/run-soak.ts",
       "layer": "shared",
       "role": "production",
-      "lineCount": 2317,
+      "lineCount": 2347,
       "imports": [
         "file:src/shared/board-fold-rules.ts",
         "file:src/shared/board-inspection.ts",
@@ -46473,6 +46473,7 @@
         "symbol:src/shared/run-soak.ts#DOMINANT_MEDIAN_FLOOR",
         "symbol:src/shared/run-soak.ts#flagRelicValues",
         "symbol:src/shared/run-soak.ts#INFORMED_SOAK_PLAYERS",
+        "symbol:src/shared/run-soak.ts#isHeldRankRow",
         "symbol:src/shared/run-soak.ts#planStorePurchase",
         "symbol:src/shared/run-soak.ts#SOAK_GOLD_SOURCES",
         "symbol:src/shared/run-soak.ts#SOAK_INVARIANTS",
@@ -46481,6 +46482,7 @@
         "symbol:src/shared/run-soak.ts#SOAK_PLAYERS",
         "symbol:src/shared/run-soak.ts#SOAK_STORE_ARMS",
         "symbol:src/shared/run-soak.ts#soakActOf",
+        "symbol:src/shared/run-soak.ts#soakArmChooses",
         "symbol:src/shared/run-soak.ts#SoakGoldSource",
         "symbol:src/shared/run-soak.ts#SoakMemoryModel",
         "symbol:src/shared/run-soak.ts#SoakMemoryReport",
@@ -82145,24 +82147,24 @@
       "name": "chooseStopRelic",
       "kind": "value",
       "file": "src/shared/run-soak.ts",
-      "line": 235,
-      "endLine": 242
+      "line": 255,
+      "endLine": 262
     },
     {
       "id": "symbol:src/shared/run-soak.ts#DOMINANT_MEDIAN_FLOOR",
       "name": "DOMINANT_MEDIAN_FLOOR",
       "kind": "value",
       "file": "src/shared/run-soak.ts",
-      "line": 316,
-      "endLine": 316
+      "line": 336,
+      "endLine": 336
     },
     {
       "id": "symbol:src/shared/run-soak.ts#flagRelicValues",
       "name": "flagRelicValues",
       "kind": "value",
       "file": "src/shared/run-soak.ts",
-      "line": 318,
-      "endLine": 328
+      "line": 338,
+      "endLine": 348
     },
     {
       "id": "symbol:src/shared/run-soak.ts#INFORMED_SOAK_PLAYERS",
@@ -82173,44 +82175,52 @@
       "endLine": 180
     },
     {
+      "id": "symbol:src/shared/run-soak.ts#isHeldRankRow",
+      "name": "isHeldRankRow",
+      "kind": "value",
+      "file": "src/shared/run-soak.ts",
+      "line": 200,
+      "endLine": 201
+    },
+    {
       "id": "symbol:src/shared/run-soak.ts#planStorePurchase",
       "name": "planStorePurchase",
       "kind": "value",
       "file": "src/shared/run-soak.ts",
-      "line": 215,
-      "endLine": 229
+      "line": 235,
+      "endLine": 249
     },
     {
       "id": "symbol:src/shared/run-soak.ts#SOAK_GOLD_SOURCES",
       "name": "SOAK_GOLD_SOURCES",
       "kind": "value",
       "file": "src/shared/run-soak.ts",
-      "line": 422,
-      "endLine": 422
+      "line": 442,
+      "endLine": 442
     },
     {
       "id": "symbol:src/shared/run-soak.ts#SOAK_INVARIANTS",
       "name": "SOAK_INVARIANTS",
       "kind": "value",
       "file": "src/shared/run-soak.ts",
-      "line": 711,
-      "endLine": 1376
+      "line": 735,
+      "endLine": 1400
     },
     {
       "id": "symbol:src/shared/run-soak.ts#SOAK_PAYBACK_KIND",
       "name": "SOAK_PAYBACK_KIND",
       "kind": "value",
       "file": "src/shared/run-soak.ts",
-      "line": 266,
-      "endLine": 273
+      "line": 286,
+      "endLine": 293
     },
     {
       "id": "symbol:src/shared/run-soak.ts#SOAK_PAYBACK_KIND_FROM_110",
       "name": "SOAK_PAYBACK_KIND_FROM_110",
       "kind": "value",
       "file": "src/shared/run-soak.ts",
-      "line": 278,
-      "endLine": 278
+      "line": 298,
+      "endLine": 298
     },
     {
       "id": "symbol:src/shared/run-soak.ts#SOAK_PLAYERS",
@@ -82225,24 +82235,32 @@
       "name": "SOAK_STORE_ARMS",
       "kind": "value",
       "file": "src/shared/run-soak.ts",
-      "line": 184,
-      "endLine": 184
+      "line": 190,
+      "endLine": 190
     },
     {
       "id": "symbol:src/shared/run-soak.ts#soakActOf",
       "name": "soakActOf",
       "kind": "value",
       "file": "src/shared/run-soak.ts",
-      "line": 331,
-      "endLine": 332
+      "line": 351,
+      "endLine": 352
+    },
+    {
+      "id": "symbol:src/shared/run-soak.ts#soakArmChooses",
+      "name": "soakArmChooses",
+      "kind": "value",
+      "file": "src/shared/run-soak.ts",
+      "line": 197,
+      "endLine": 197
     },
     {
       "id": "symbol:src/shared/run-soak.ts#SoakGoldSource",
       "name": "SoakGoldSource",
       "kind": "type",
       "file": "src/shared/run-soak.ts",
-      "line": 421,
-      "endLine": 421
+      "line": 441,
+      "endLine": 441
     },
     {
       "id": "symbol:src/shared/run-soak.ts#SoakMemoryModel",
@@ -82257,24 +82275,24 @@
       "name": "SoakMemoryReport",
       "kind": "interface",
       "file": "src/shared/run-soak.ts",
-      "line": 476,
-      "endLine": 491
+      "line": 496,
+      "endLine": 511
     },
     {
       "id": "symbol:src/shared/run-soak.ts#soakPaybackKind",
       "name": "soakPaybackKind",
       "kind": "value",
       "file": "src/shared/run-soak.ts",
-      "line": 279,
-      "endLine": 280
+      "line": 299,
+      "endLine": 300
     },
     {
       "id": "symbol:src/shared/run-soak.ts#SoakPaybackKind",
       "name": "SoakPaybackKind",
       "kind": "type",
       "file": "src/shared/run-soak.ts",
-      "line": 265,
-      "endLine": 265
+      "line": 285,
+      "endLine": 285
     },
     {
       "id": "symbol:src/shared/run-soak.ts#SoakPlayer",
@@ -82289,96 +82307,96 @@
       "name": "soakRelicMeasure",
       "kind": "value",
       "file": "src/shared/run-soak.ts",
-      "line": 288,
-      "endLine": 291
+      "line": 308,
+      "endLine": 311
     },
     {
       "id": "symbol:src/shared/run-soak.ts#SoakRelicMeasure",
       "name": "SoakRelicMeasure",
       "kind": "type",
       "file": "src/shared/run-soak.ts",
-      "line": 287,
-      "endLine": 287
+      "line": 307,
+      "endLine": 307
     },
     {
       "id": "symbol:src/shared/run-soak.ts#SoakRelicRecord",
       "name": "SoakRelicRecord",
       "kind": "interface",
       "file": "src/shared/run-soak.ts",
-      "line": 453,
-      "endLine": 473
+      "line": 473,
+      "endLine": 493
     },
     {
       "id": "symbol:src/shared/run-soak.ts#SoakRelicValue",
       "name": "SoakRelicValue",
       "kind": "interface",
       "file": "src/shared/run-soak.ts",
-      "line": 294,
-      "endLine": 304
+      "line": 314,
+      "endLine": 324
     },
     {
       "id": "symbol:src/shared/run-soak.ts#soakRun",
       "name": "soakRun",
       "kind": "value",
       "file": "src/shared/run-soak.ts",
-      "line": 1388,
-      "endLine": 2316
+      "line": 1412,
+      "endLine": 2346
     },
     {
       "id": "symbol:src/shared/run-soak.ts#SoakRunReport",
       "name": "SoakRunReport",
       "kind": "interface",
       "file": "src/shared/run-soak.ts",
-      "line": 502,
-      "endLine": 664
+      "line": 522,
+      "endLine": 684
     },
     {
       "id": "symbol:src/shared/run-soak.ts#SoakStopChoiceTally",
       "name": "SoakStopChoiceTally",
       "kind": "interface",
       "file": "src/shared/run-soak.ts",
-      "line": 682,
-      "endLine": 703
+      "line": 702,
+      "endLine": 727
     },
     {
       "id": "symbol:src/shared/run-soak.ts#SoakStopRecord",
       "name": "SoakStopRecord",
       "kind": "interface",
       "file": "src/shared/run-soak.ts",
-      "line": 425,
-      "endLine": 450
+      "line": 445,
+      "endLine": 470
     },
     {
       "id": "symbol:src/shared/run-soak.ts#SoakStoreArm",
       "name": "SoakStoreArm",
       "kind": "type",
       "file": "src/shared/run-soak.ts",
-      "line": 183,
-      "endLine": 183
+      "line": 189,
+      "endLine": 189
     },
     {
       "id": "symbol:src/shared/run-soak.ts#SoakViolation",
       "name": "SoakViolation",
       "kind": "interface",
       "file": "src/shared/run-soak.ts",
-      "line": 493,
-      "endLine": 500
+      "line": 513,
+      "endLine": 520
     },
     {
       "id": "symbol:src/shared/run-soak.ts#storeRelicPool",
       "name": "storeRelicPool",
       "kind": "value",
       "file": "src/shared/run-soak.ts",
-      "line": 245,
-      "endLine": 250
+      "line": 265,
+      "endLine": 270
     },
     {
       "id": "symbol:src/shared/run-soak.ts#USELESS_GAIN",
       "name": "USELESS_GAIN",
       "kind": "value",
       "file": "src/shared/run-soak.ts",
-      "line": 317,
-      "endLine": 317
+      "line": 337,
+      "endLine": 337
     },
     {
       "id": "symbol:src/shared/run-store-rules.ts#buyStoreItem",
@@ -87782,7 +87800,7 @@
         },
         {
           "path": "src/shared/run-soak.test.ts",
-          "line": 275
+          "line": 298
         }
       ],
       "enables": [],
@@ -119191,6 +119209,12 @@
       "kind": "exports"
     },
     {
+      "id": "exports:src/shared/run-soak.ts->symbol:src/shared/run-soak.ts#isHeldRankRow",
+      "source": "file:src/shared/run-soak.ts",
+      "target": "symbol:src/shared/run-soak.ts#isHeldRankRow",
+      "kind": "exports"
+    },
+    {
       "id": "exports:src/shared/run-soak.ts->symbol:src/shared/run-soak.ts#planStorePurchase",
       "source": "file:src/shared/run-soak.ts",
       "target": "symbol:src/shared/run-soak.ts#planStorePurchase",
@@ -119236,6 +119260,12 @@
       "id": "exports:src/shared/run-soak.ts->symbol:src/shared/run-soak.ts#soakActOf",
       "source": "file:src/shared/run-soak.ts",
       "target": "symbol:src/shared/run-soak.ts#soakActOf",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/run-soak.ts->symbol:src/shared/run-soak.ts#soakArmChooses",
+      "source": "file:src/shared/run-soak.ts",
+      "target": "symbol:src/shared/run-soak.ts#soakArmChooses",
       "kind": "exports"
     },
     {

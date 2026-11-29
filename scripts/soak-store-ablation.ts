@@ -3,6 +3,10 @@
  *
  *   yarn soak --ablate-store [--seeds=200] [--floors=60] [--arms=none,normal | --arms=all] [--legacy] [--jobs=8] [--json=out.json]
  *
+ * The rules-113 split: `--arms=none,normal,no-held-ranks,no-choices,no-ranks-no-choices` (`SoakStoreArm`) adds the
+ * paired differences against `normal`, the overlap of the held relic's ranks row and the stop's choices, and per arm
+ * the ranks bought, Deep Pockets bought, the choices made and the gold left at the end. `--seed-base=N` moves the seeds.
+ *
  * Plays the same seeds with the store on and off, per informed player (`INFORMED_SOAK_PLAYERS`, who remember
  * what they see and shop by a fixed plan), and prints the **paired per-seed difference** in floors cleared with a
  * 95% interval. Bare medians at 60 seeds swing about two floors, so a gate on them reads noise; the paired
@@ -46,6 +50,7 @@ type AblationRun = Pick<
 
 const SEED_BASE = 31_337;
 const SEED_STEP = 7_919;
+const SPLIT_ARMS: readonly SoakStoreArm[] = ['no-held-ranks', 'no-choices', 'no-ranks-no-choices'];
 
 const parseArgs = (argv: readonly string[]) => {
     const value = (name: string): string | undefined => argv.find((arg) => arg.startsWith(`--${name}=`))?.slice(name.length + 3);
@@ -62,6 +67,8 @@ const parseArgs = (argv: readonly string[]) => {
     if (only) for (const name of Object.keys(players)) if (!only.includes(name)) delete players[name];
     const shard = value('shard')?.split('/').map((part) => Number.parseInt(part, 10));
     return {
+        // `--seed-base=N` plays another set of seeds, for a second look at a randomised result.
+        seedBase: count('seed-base', SEED_BASE),
         seeds: count('seeds', 200),
         floors: count('floors', 60),
         jobs: count('jobs', 1),
@@ -80,7 +87,7 @@ const tasksOf = (options: Options) =>
 
 const playTask = (options: Options, task: { player: string; arm: SoakStoreArm; seedIndex: number }): AblationRun => {
     const report = soakRun({
-        seed: SEED_BASE + task.seedIndex * SEED_STEP,
+        seed: options.seedBase + task.seedIndex * SEED_STEP,
         player: options.players[task.player]!,
         // The same name in every arm: it seeds the dice, so the arms are paired seed by seed.
         playerName: task.player,
@@ -214,7 +221,56 @@ const reportDepth = (options: Options, runs: readonly AblationRun[]): string[] =
             out.push(`\nPaired per-seed difference in floors cleared (${player}):`);
             out.push(table(['arms', 'mean diff', '95% bootstrap', '95% normal', 'median diff', 'better/same/worse'], paired));
         }
+        out.push(...reportSplit(options, player, byArm));
     }
+    return out;
+};
+
+/** A per-seed series' mean with its bootstrap and normal 95% intervals, as table cells. */
+const pairedCells = (label: string, diffs: readonly number[]): string[] => {
+    const [low, high] = bootstrapMean(diffs);
+    const se = sd(diffs) / Math.sqrt(diffs.length);
+    return [label, fixed(mean(diffs), 2), `[${fixed(low, 2)}, ${fixed(high, 2)}]`, `[${fixed(mean(diffs) - 1.96 * se, 2)}, ${fixed(mean(diffs) + 1.96 * se, 2)}]`, `${diffs.filter((d) => d > 0).length}/${diffs.filter((d) => d === 0).length}/${diffs.filter((d) => d < 0).length}`];
+};
+
+/** The rules-113 split: what the held relic's ranks row and the stop's choices each add, against `normal`, and their overlap. */
+const reportSplit = (options: Options, player: string, byArm: ReadonlyMap<SoakStoreArm, AblationRun[]>): string[] => {
+    const split = options.arms.filter((arm) => SPLIT_ARMS.includes(arm));
+    const normal = byArm.get('normal');
+    if (split.length === 0 || !normal) return [];
+    const floors = (arm: SoakStoreArm): number[] => byArm.get(arm)!.map((run) => run.floorsCleared);
+    const minus = (a: readonly number[], b: readonly number[]): number[] => a.map((value, index) => value - b[index]!);
+    const out: string[] = [];
+    const rows = split.map((arm) => pairedCells(`normal - ${arm}`, minus(floors('normal'), floors(arm))));
+    if (split.includes('no-held-ranks') && split.includes('no-choices') && split.includes('no-ranks-no-choices')) {
+        // Overlap (interaction): normal - ranks - choices + both. Positive: the two parts add more together than apart.
+        const both = floors('no-ranks-no-choices');
+        rows.push(pairedCells('interaction (N - R - C + both)', floors('normal').map((value, index) => value - floors('no-held-ranks')[index]! - floors('no-choices')[index]! + both[index]!)));
+    }
+    out.push(`\nThe rules-113 split (${player}): what normal gains over each arm, paired by seed.`);
+    out.push(table(['arms', 'mean diff', '95% bootstrap', '95% normal', 'better/same/worse'], rows));
+    const per = (at: readonly AblationRun[], read: (run: AblationRun) => number): string => fixed(mean(at.map(read)), 2);
+    out.push(
+        table(
+            ['arm', 'ranks row buys/run', 'of them DP', 'ranks gold/run', 'DP bought/run', 'relics/run', 'rerolls/run', 'sells/run', 'set-asides/run', 'evolutions/run', 'gold at end'],
+            options.arms.map((arm) => {
+                const at = byArm.get(arm)!;
+                return [
+                    arm,
+                    per(at, (run) => run.stopChoice?.heldRankBuys ?? 0),
+                    per(at, (run) => run.stopChoice?.heldRankDeepPockets ?? 0),
+                    per(at, (run) => run.stopChoice?.heldRankGold ?? 0),
+                    per(at, (run) => run.relicLedger.deep_pockets?.bought ?? 0),
+                    per(at, (run) => run.relicsBought),
+                    per(at, (run) => run.stopChoice?.rerolls ?? 0),
+                    per(at, (run) => run.stopChoice?.sells ?? 0),
+                    per(at, (run) => run.stopChoice?.setAsides ?? 0),
+                    per(at, (run) => run.evolutions),
+                    per(at, (run) => run.goldAtEnd)
+                ];
+            })
+        )
+    );
     return out;
 };
 
@@ -327,7 +383,7 @@ export const runStoreAblation = async (argv: readonly string[]): Promise<void> =
     const runs = options.jobs > 1 ? await runShards(options, argv) : tasks.map((task) => playTask(options, task));
     if (options.json) writeFileSync(options.json, JSON.stringify(runs));
     const lines = [
-        `# Store ablation: ${options.seeds} seeds x ${Object.keys(options.players).length} players x arms ${options.arms.join('/')}, cap ${options.floors} floors (${((Date.now() - started) / 1000).toFixed(0)} s)`,
+        `# Store ablation: ${options.seeds} seeds from ${options.seedBase} x ${Object.keys(options.players).length} players x arms ${options.arms.join('/')}, cap ${options.floors} floors (${((Date.now() - started) / 1000).toFixed(0)} s)`,
         ...reportDepth(options, runs),
         ...reportStore(options, runs)
     ];
