@@ -13,8 +13,9 @@ import type { RelicRarity } from './stop-choice-rules';
  * - **The ranked relics** (`RANKED_RELIC_IDS`): Long Look, Deep Pockets, Gilded Chain and the Tallow Candle, the four the
  *   camp ranked (`campUpgradeIdsFor`). Each still has three strengths (`campUpgradeBenefit`, unchanged); the shelf decides
  *   which one is on offer: common is rank 1, uncommon rank 2, rare rank 3 (`RANK_OF_RARITY`).
- * - **The shelf** draws a ranked relic in any of the three rarities: it sits in every rarity's bucket of the draw
- *   (`drawStopShelfRanked`), and the bucket it was drawn from is the rank it is offered at (`stopOfferRanks`). A shelf never
+ * - **The shelf** draws a ranked relic in any of the three rarities: it sits in its own rarity's bucket as before, and in
+ *   each other bucket the four share one place (`drawStopShelfRanked`), so the rare relics keep their share of the shelf;
+ *   the bucket it was drawn from is the rank it is offered at (`stopOfferRanks`). A shelf never
  *   shows one relic twice, and never a relic the run holds, so a held relic is never offered stronger: no rank is ever
  *   bought again. A relic set aside keeps the rarity it was drawn at.
  * - **The price** of an offer is what its ranks cost before (`rankedOfferListedPrice`): the first rank's price, and each

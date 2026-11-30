@@ -206,6 +206,7 @@ export interface StopShelfDraw {
 /** `drawStopShelf` with the rank each ranked relic was drawn at (rules 116); `ranks` is empty when `ranked` is. */
 export const drawStopShelfRanked = ({ rng, candidates, held, act, kept = [], avoid = [], rulesVersion, ranked = [], keptRanks = {} }: StopShelfDraw): { shelf: RelicId[]; ranks: Partial<Record<RelicId, number>> } => {
     const ranks: Partial<Record<RelicId, number>> = {};
+    // A ranked relic (rules 116) can be drawn at any rarity; every other relic only at its own.
     const inBucket = (id: RelicId, rarity: RelicRarity): boolean => ranked.includes(id) || relicRarity(id, rulesVersion) === rarity;
     const shelf: RelicId[] = kept.filter((id) => !held.includes(id)).slice(0, STOP_SHELF_RELICS);
     for (const id of shelf) if (ranked.includes(id)) ranks[id] = keptRanks[id] ?? 1;
@@ -218,8 +219,12 @@ export const drawStopShelfRanked = ({ rng, candidates, held, act, kept = [], avo
         if (pool.length === 0) break;
         const wanted = rollRarity(rng, act);
         const rarity = FALLBACK[wanted].find((candidate) => pool.some((id) => inBucket(id, candidate)))!;
-        const bucket = pool.filter((id) => inBucket(id, rarity));
-        const id = bucket[pickRngIndex(rng, bucket.length)]!;
+        // Rules 116: a ranked relic away from its own rarity sits in the bucket as one place shared by all of them, so the four
+        // do not crowd out a bucket's own relics (the rare bucket holds three of its own: four more places would halve each).
+        const home = pool.filter((id) => relicRarity(id, rulesVersion) === rarity);
+        const away = pool.filter((id) => ranked.includes(id) && relicRarity(id, rulesVersion) !== rarity);
+        const pick = pickRngIndex(rng, home.length + (away.length > 0 ? 1 : 0));
+        const id = pick < home.length ? home[pick]! : away[pickRngIndex(rng, away.length)]!;
         drawn.push(id);
         if (ranked.includes(id)) ranks[id] = RANK_OF_RARITY[rarity];
     }
