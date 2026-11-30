@@ -2738,9 +2738,9 @@ const BASE_TEST_HALL_ROOMS: readonly TestHallRoom[] = [
     {
         id: 'blood-price',
         title: 'Blood Price: a miss that breaks a combo pays gold',
-        mechanic: `From rules 114, while Blood Price is held, a miss that breaks a combo, however short, pays ${BLOOD_PRICE_GOLD} gold; it still costs its life.`,
+        mechanic: `From rules 114, while Blood Price is held, once a floor a miss that breaks a combo, however short, pays ${BLOOD_PRICE_GOLD} gold; it still costs its life.`,
         graphMechanicIds: ['inventory.deciding_relics', 'board.chain_chunk_fever', 'economy.gold', 'economy.miss_bank'],
-        tryThis: 'You hold Blood Price and a combo of two. Miss: a life goes and 3 gold comes. Miss again, with no combo left to break: only the life goes.',
+        tryThis: 'You hold Blood Price and a combo of two. Miss: a life goes and 3 gold comes. Miss again, with no combo left to break: only the life goes. Match, then miss: the combo breaks, but Blood Price has paid this floor.',
         build: () => room(STREAK_RELIC_FLOOR, { misses: 4, streak: 2, run: { relics: ['blood_price'], gold: 5, runRulesVersion: RELIC_POOL_FROM } }),
         script: [
             {
@@ -2751,7 +2751,9 @@ const BASE_TEST_HALL_ROOMS: readonly TestHallRoom[] = [
                     return b.stats.currentStreak === 2 && r.stats.currentStreak === 0 && missesLeft(r) === (missesLeft(b) ?? 0) - 1 && runGold(r) === runGold(b) + BLOOD_PRICE_GOLD && paid?.effect === 'gold' && paid.amount === BLOOD_PRICE_GOLD ? null : `combo ${b.stats.currentStreak} -> ${r.stats.currentStreak}, misses ${missesLeft(b)} -> ${missesLeft(r)}, gold ${runGold(b)} -> ${runGold(r)}, trigger ${JSON.stringify(paid)}`;
                 }
             },
-            { step: { do: 'missAny' }, says: 'with no combo standing a miss pays nothing', expect: (r, b) => (missesLeft(r) === (missesLeft(b) ?? 0) - 1 && runGold(r) === runGold(b) && newTriggers(r, b).length === 0 ? null : `misses ${missesLeft(b)} -> ${missesLeft(r)}, gold ${runGold(b)} -> ${runGold(r)}`) }
+            { step: { do: 'missAny' }, says: 'with no combo standing a miss pays nothing', expect: (r, b) => (missesLeft(r) === (missesLeft(b) ?? 0) - 1 && runGold(r) === runGold(b) && newTriggers(r, b).length === 0 ? null : `misses ${missesLeft(b)} -> ${missesLeft(r)}, gold ${runGold(b)} -> ${runGold(r)}`) },
+            { step: { do: 'match', pairKey: 'a' }, says: 'a match starts a combo again', expect: (r) => (r.stats.currentStreak > 0 ? null : `combo ${r.stats.currentStreak}`) },
+            { step: { do: 'missAny' }, says: 'it breaks, but Blood Price has paid once this floor', expect: (r, b) => (b.stats.currentStreak > 0 && r.stats.currentStreak === 0 && runGold(r) === runGold(b) && newTriggers(r, b).length === 0 ? null : `combo ${b.stats.currentStreak} -> ${r.stats.currentStreak}, gold ${runGold(b)} -> ${runGold(r)}, triggers ${JSON.stringify(newTriggers(r, b))}`) }
         ]
     },
     {

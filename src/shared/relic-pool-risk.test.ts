@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 // The family module first: it must load without the seam that imports it (no cycle back through `relic-pool-rules.ts`).
 import {
     BLOOD_PRICE_GOLD,
+    BLOOD_PRICE_PER_FLOOR,
     CLEAN_SWEEP_GOLD,
     HOT_STREAK_MATCH_GOLD,
     HOT_STREAK_MISS_GOLD,
@@ -46,7 +47,8 @@ describe('the relic pool risk family (rules 114)', () => {
         expect(MEND_THREAD_MISSES).toBe(1);
         expect(MEND_THREAD_LIVES).toBe(1);
         expect(body('mend_thread')).toMatch(/Once a floor.*first match after a miss.*a spent miss back/);
-        expect(body('blood_price')).toContain('breaks your combo');
+        expect(body('blood_price')).toMatch(/^Once a floor, a miss that breaks your combo/);
+        expect(BLOOD_PRICE_PER_FLOOR).toBe(1);
     });
 
     it('prices Hot Streak as a gamble offered on a streak, at least 3:1 (R10)', () => {
@@ -88,6 +90,13 @@ describe('the relic pool risk family (rules 114)', () => {
         }
         const none = withStreak(0);
         expect(dispatch.onPoolMiss(none, none, { chargedBase: 1, charged: 1 })).toBe(none);
+        // Once a floor: the second broken combo pays nothing, and the soak's allowance reads the cap.
+        const once = dispatch.onPoolMiss(withStreak(3), withStreak(0), { chargedBase: 1, charged: 1 });
+        expect(once.relicUsesThisFloor?.blood_price).toBe(BLOOD_PRICE_PER_FLOOR);
+        const again = { ...once, stats: { ...once.stats, currentStreak: 3 } };
+        const after = { ...once, stats: { ...once.stats, currentStreak: 0 } };
+        expect(dispatch.onPoolMiss(again, after, { chargedBase: 1, charged: 1 })).toBe(after);
+        expect(dispatch.poolFloorLimits(once)).toEqual({ blood_price: BLOOD_PRICE_PER_FLOOR });
         // A relic that keeps the combo through the miss (Echo Drum): nothing broke, nothing paid.
         const kept = withStreak(4);
         expect(dispatch.onPoolMiss(kept, kept, { chargedBase: 1, charged: 1 })).toBe(kept);

@@ -17,12 +17,14 @@ import { runNonNegativeInteger } from './run-number-guards';
  *   ends it, so the win side outweighs the loss side. Measured (`yarn soak --relic-value`, 100 seeds, gifted): with the
  *   roster's one-gold loss it won 13:1 (informed-average) and 28:1 (informed-careful) - a loss nobody would notice - so
  *   a miss at Fever costs three, about 4:1 and 9:1, inside R10's "at least 3:1 to 4:1" and a stake a player feels.
- * - **Blood Price**: a miss that breaks a combo (one link or more, and the combo falls) pays `BLOOD_PRICE_GOLD`. The
- *   roster's trigger, a miss at Sharp or better, paid back in a median 3 and 5 floors (R9: 2) and at Clean or better in
- *   3 and 4: a player who remembers misses mostly before a combo forms. A trade, not a reason to miss: the miss still
- *   costs its life (a life on the shelf costs 20 gold at the Gate, 100 in Endless; Blood Price pays 3) and the combo,
- *   whose rungs the climb back only pays again; the one free case, a miss a relic forgives (Second Wind's, unused on a
- *   floor's last pairs), sells a free miss for 3 gold at most once a floor.
+ * - **Blood Price**: once a floor (`BLOOD_PRICE_PER_FLOOR`), a miss that breaks a combo (one link or more, and the combo
+ *   falls) pays `BLOOD_PRICE_GOLD`. The roster's trigger, a miss at Sharp or better, paid back in a median 3 and 5 floors
+ *   (R9: 2) and at Clean or better in 3 and 4: a player who remembers misses mostly before a combo forms. A trade, not a
+ *   reason to miss: the miss still costs its life (a life on the shelf costs 20 gold at the Gate, 100 in Endless; Blood
+ *   Price pays 3) and the combo, whose rungs the climb back only pays again. A miss a relic forgives (Tide Heart, Second
+ *   Wind, the lives the Moss Heart, the Dial and the Purse hold) is paid too, since the pool answers a miss before a
+ *   relic forgives it; those waivers expire at the stairs, so the once-a-floor cap is what keeps them from each being
+ *   sold for 3 gold: at most 3 gold a floor, for a combo broken on purpose.
  * - **Mend Thread**: once a floor, the first match after a miss (`MEND_THREAD_MISSES` on the floor) gives a life back
  *   (`MEND_THREAD_LIVES`); never past the bank's cap: on a full bank (nothing lost to give back) it waits for the next
  *   match. The roster's "three misses in a row" came about once a run (ever paid in 52-61% of gifted runs, median payback
@@ -42,6 +44,8 @@ export const HOT_STREAK_MATCH_GOLD = 1;
 export const HOT_STREAK_MISS_GOLD = 3;
 /** Gold a Blood Price miss pays, made breaking a combo. */
 export const BLOOD_PRICE_GOLD = 3;
+/** Blood Price misses paid a floor: once, so the waivers that expire at the stairs cannot each be sold for gold. */
+export const BLOOD_PRICE_PER_FLOOR = 1;
 /** Misses on a floor before the Mend Thread's next match gives a life back. */
 export const MEND_THREAD_MISSES = 1;
 /** Lives the Mend Thread gives back a floor. */
@@ -72,7 +76,9 @@ const HOT_STREAK: RelicPoolHook = {
 
 const BLOOD_PRICE: RelicPoolHook = {
     id: 'blood_price',
-    onMiss: (run, { before }) => (brokeCombo(before, run) ? payPoolGold(run, 'blood_price', BLOOD_PRICE_GOLD) : run)
+    maxUsesPerFloor: () => BLOOD_PRICE_PER_FLOOR,
+    onMiss: (run, { before }) =>
+        brokeCombo(before, run) && relicUsesThisFloor(run, 'blood_price') < BLOOD_PRICE_PER_FLOOR ? countRelicUse(payPoolGold(run, 'blood_price', BLOOD_PRICE_GOLD), 'blood_price') : run
 };
 
 // ---- Mend Thread ----

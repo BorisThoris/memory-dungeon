@@ -222,6 +222,27 @@ const relicValues = (options: Options, runs: readonly ValueRun[], player: string
     });
 };
 
+/** Below the smallest floors gain worth buying for, so a gold or score relic is taken only when no floors relic is. */
+export const NON_FLOOR_VALUE_CEILING = 0.001;
+
+/**
+ * The value buyer's table (ST-4): a floors relic is worth its floors gain; a gold or score relic gains exactly 0 floors
+ * with the store off, so by that alone the buyer never took one (Hot Streak, Blood Price and the Clean Sweep at 0 of
+ * 94, 124 and 493 offers) and every such relic read LOW by construction. One whose own gain is above 0 at the low end
+ * of its interval is worth a small positive value instead, below every floors relic worth buying, ordered by its gain
+ * against the best of its measure.
+ */
+export const buyerValues = (values: readonly (SoakRelicValue & { gains: Record<SoakRelicMeasure, number> })[]): Partial<Record<RelicId, number>> => {
+    const best = (measure: SoakRelicMeasure): number => Math.max(0, ...values.filter((value) => value.measure === measure).map((value) => value.mean));
+    return Object.fromEntries(
+        values.map((value) => {
+            if ((value.measure ?? 'floors') === 'floors') return [value.id, value.gains.floors];
+            const top = best(value.measure!);
+            return [value.id, value.low > 0 && top > 0 ? (NON_FLOOR_VALUE_CEILING * value.mean) / top : 0];
+        })
+    );
+};
+
 const MEASURE_ORDER: readonly SoakRelicMeasure[] = ['floors', 'gold', 'score'];
 const valueTable = (values: ReadonlyArray<RelicValue & { flag: 'dominant' | 'useless' | null }>): string =>
     table(
@@ -351,8 +372,8 @@ export const runRelicValue = async (argv: readonly string[]): Promise<void> => {
     const players = Object.keys(options.players);
     const flagged = Object.fromEntries(players.map((player) => [player, flagValues(relicValues(options, phaseA, player))]));
     const pooled = flagValues(relicValues(options, phaseA, null));
-    // The value buyer ranks by floors: a gold or score relic's own gain is counted in other units.
-    const values: Values = Object.fromEntries(players.map((player) => [player, Object.fromEntries(flagged[player]!.map((value) => [value.id, value.gains.floors]))]));
+    // The value buyer ranks by floors: a gold or score relic's own gain is counted in other units (`buyerValues`).
+    const values: Values = Object.fromEntries(players.map((player) => [player, buyerValues(flagged[player]!)]));
     const phaseB = options.choice ? await runPhase(options, argv, 'B', values) : [];
     const runs = [...phaseA, ...phaseB];
     const payback = paybackRows(options, runs);
