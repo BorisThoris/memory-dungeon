@@ -923,10 +923,11 @@ export const SOAK_INVARIANTS: Readonly<Record<string, Check>> = {
         if (action === 'zone-flip' || action === 'zone-resolve') return null;
         // So does a sim's study with Flurry grabs in it (`studyWithFlurry`): a player's grabs are one press each.
         if (action === 'study' && runNonNegativeInteger(run.flurryGrabsThisFloor) > runNonNegativeInteger(before.flurryGrabsThisFloor)) return null;
-        // What this action lit: light carried over unchanged (a Candle since given up, a no-op flip) is not the afterglow's.
+        // What this action lit: light carried over unchanged (a Candle since given up, a no-op flip) is not the afterglow's,
+        // and nor is carried light that only shrank (a crucible taking a pair a relic had lit, rules 114's Bone Heart).
         const wasLit = new Set(before.lanternLitTileIds ?? []);
         const nowLit = run.lanternLitTileIds ?? [];
-        if (nowLit.length === wasLit.size && nowLit.every((id) => wasLit.has(id))) return null;
+        if (nowLit.every((id) => wasLit.has(id))) return null;
         const lit = Array.isArray(run.lanternLitTileIds) ? run.lanternLitTileIds.length : 0;
         const allowed = runComboHeatPerks(before).afterglow;
         return lit <= allowed ? null : `${lit} lit at a combo of ${before.stats.currentStreak}, which allows ${allowed}`;
