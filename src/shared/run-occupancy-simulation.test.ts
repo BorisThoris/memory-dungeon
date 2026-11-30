@@ -87,6 +87,20 @@ describe('the run census', () => {
         expect(verdict.ok).toBe(true);
     });
 
+    it('lets only the peek carry its own ceiling, run-scoped, above its cadence and under 1', () => {
+        // An own ceiling is an argued exception (the peek's comment), not a way to quiet a band: a second one should be argued here too.
+        const own = SYSTEM_OCCUPANCY_COUNTERS.filter((counter) => counter.runBandMax !== undefined);
+        expect(own.map((counter) => counter.id)).toEqual(['peek']);
+        for (const counter of own) {
+            expect(counter.scope).toBe('run');
+            expect(counter.runBandMax!).toBeGreaterThan(SYSTEM_OCCUPANCY_BANDS[counter.cadence].max);
+            expect(counter.runBandMax!).toBeLessThan(1);
+        }
+        // And the judge reads it: past the ceiling, the peek is dominant again.
+        const over = { ...report, rows: report.rows.map((row) => (row.key === 'peek' ? { ...row, runFloorShare: 0.96 } : row)) };
+        expect(judgeRunOccupancy(over).dominant.join(' ')).toContain('peek');
+    });
+
     it('leaves the run-scoped charges to this census and not to the floor one', () => {
         /*
          * The floor census still reports them - the numbers are real, they are just numbers about

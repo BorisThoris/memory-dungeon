@@ -82,6 +82,13 @@ export interface SystemOccupancyCounter {
      */
     cadence: 'core' | 'common' | 'rare';
     /**
+     * A run-scoped charge's own ceiling for the run census (`judgeRunOccupancy`), in place of its cadence's `max`.
+     * Only for a share that sits on the line between two cadences and crosses it with reseeds and shelf changes that
+     * leave the system itself alone; the comment at the counter argues the number. `common.max` is `core.min`, so
+     * widening the shared band would move every core system's floor with it.
+     */
+    runBandMax?: number;
+    /**
      * How the field records the system happening.
      *
      * `tally` counts up from zero as the thing occurs. `spend` counts *down*: a charge the run was
@@ -199,7 +206,14 @@ export const SYSTEM_OCCUPANCY_COUNTERS: readonly SystemOccupancyCounter[] = [
     // forty runs had read as 0.902 - common is where it lives; the sample was the flap.
     // Rules 83 (the Reprise reseed, 2026-10-22): 0.900 over 160 runs, a hair over the line, and 0.895 over
     // the 200-run census it now plays (`RUN_OCCUPANCY_SEEDS`); 200 keeps one floor above the rare band's floor.
-    { id: 'peek', key: 'peekCharges', label: 'A peek was spent on a hidden tile', family: 'tools', cadence: 'common', kind: 'spend', player: 'tooled', scope: 'run' },
+    // Rules 114 (ST-4, 2026-11-30): 0.903, over the line, and the relic pool on the shelf is why, not anything the peek
+    // does. The census's automatic camp never buys a roster relic, but eighteen of them now share the shelf with the
+    // relic ranks it does buy (Gilded Chain bought at 762 stops against 1,023 with the pool kept off the shelf, Long
+    // Look 462 against 842), so it falls through to buying a peek more often (170 stops against 94) and spends one on
+    // more floors: 0.890 with the pool off the shelf, 0.903 with it. Re-classing it `core` would only flap back on
+    // the next reseed (it has read 0.871 to 0.933), so it keeps `common` with its own ceiling of 0.95: a tool spent
+    // on nearly every floor of a run, still not on every one, which is what `core` would mean.
+    { id: 'peek', key: 'peekCharges', label: 'A peek was spent on a hidden tile', family: 'tools', cadence: 'common', runBandMax: 0.95, kind: 'spend', player: 'tooled', scope: 'run' },
     // Was `core` on the floor census's 1.000. A run starts with one shuffle charge and one curio
     // grants another, so it lands on 0.196 of a run's floors: a tool you keep for when you need it.
     { id: 'shuffle', key: 'shuffleCharges', label: 'The board was shuffled', family: 'tools', cadence: 'common', kind: 'spend', player: 'tooled', scope: 'run' },
@@ -1125,6 +1139,9 @@ export const judgeRunOccupancy = (
     const banded = new Set(
         SYSTEM_OCCUPANCY_COUNTERS.filter((counter) => counter.scope === 'run').map((counter) => counter.id)
     );
+    const ceilingOf = new Map(
+        SYSTEM_OCCUPANCY_COUNTERS.filter((counter) => counter.runBandMax !== undefined).map((counter) => [counter.id, counter.runBandMax!])
+    );
     for (const row of report.rows) {
         if (row.lastFloorSeen === 1 && report.deepestFloor > 1 && row.runFloorShare > 0) {
             onceOnly.push(
@@ -1142,9 +1159,10 @@ export const judgeRunOccupancy = (
                 `${row.key} runFloorShare ${row.runFloorShare.toFixed(3)} below ${band.min} for a ${row.cadence} system`
             );
         }
-        if (row.runFloorShare > band.max) {
+        const max = ceilingOf.get(row.key) ?? band.max;
+        if (row.runFloorShare > max) {
             dominant.push(
-                `${row.key} (${row.label}) fired on ${row.runFloorShare.toFixed(3)} of a run's floors, above ${band.max} for a ${row.cadence} system`
+                `${row.key} (${row.label}) fired on ${row.runFloorShare.toFixed(3)} of a run's floors, above ${max} for a ${row.cadence} system`
             );
         }
     }
