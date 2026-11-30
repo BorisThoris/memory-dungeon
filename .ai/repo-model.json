@@ -4383,8 +4383,8 @@
     {
       "path": "e2e/traitMarkLegibility.ts",
       "category": "test",
-      "bytes": 7897,
-      "sha256": "1077c61b90d3053228321584fceb3ee40c2dc9a5178f35831faa81f810f930a1"
+      "bytes": 7982,
+      "sha256": "b736ffc0bb5e41be7124e4d751cd6ad6eff8ca1f4f7d846ca3d28474a374defa"
     },
     {
       "path": "e2e/ui-design-reference.spec.ts",
