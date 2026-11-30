@@ -4,12 +4,14 @@ import { GAME_RULES_VERSION, type RelicId } from './contracts';
 import { descentLengthFor } from './descent-length-rules';
 import { createNewRun } from './game';
 import { flagRelicValues, INFORMED_SOAK_PLAYERS, SOAK_INVARIANTS, SOAK_PLAYERS, soakActOf, soakPoolPurchases, soakRelicMeasure, soakRun, storeRelicPool, type SoakRelicValue, type SoakStoreArm } from './run-soak';
-import { STOP_CHOICE_FROM } from './stop-choice-rules';
+import { relicRarity, STOP_CHOICE_FROM } from './stop-choice-rules';
 import { RELIC_IDS } from './run-relic-rules';
 
 const SOAK_SEEDS = Number(process.env.RUN_SOAK_SEEDS ?? 12);
 /** The most seeds (each played by every soak player) the ST-4 test plays looking for a purchase of every ready pool relic. */
-const POOL_SOAK_SEED_CAP = 24;
+const POOL_SOAK_SEED_CAP = 8;
+/** The most seeds a buyer that wants only a still-unbought rare relic plays to buy it (it took one for Blood Price). */
+const POOL_SOAK_TARGET_SEEDS = 12;
 
 /*
  * Whole runs, every action checked (`run-soak.ts`). The seed count is small for the unit suite;
@@ -256,8 +258,25 @@ describe('the relic-value instruments (R7, R9, R14)', () => {
             missing = soakPoolPurchases(reports).filter((entry) => entry.bought === 0).map((entry) => entry.id);
         }
         expect(reports.flatMap((report) => report.violations)).toEqual([]);
-        expect(missing, `never bought by any soak player: ${missing.join(', ')}`).toEqual([]);
-        // Measured with the four risk relics ready (2026-11-30): the last of them, Blood Price (rare), first bought on the sixth seed, ~50 s.
+        /*
+         * With all eighteen ready (2026-11-30) a rare relic can outlast any sane cap: over 60 seeds (480 runs) Blood Price
+         * was shelved 84 times, affordable 22, bought 5, first on the 45th seed; every other relic by the fifth. So a relic
+         * the soak players have not bought by the cap is bought by a buyer that wants only it (the `value` buyer, from a
+         * real seeded shelf with its own gold, never a gift), which proves it can be bought; and only a rare one may need
+         * that, so a common or uncommon relic nobody buys still fails here. Blood Price: the careful value buyer takes it
+         * on its first seed (measured 2026-11-30).
+         */
+        const wanted: RelicId[] = [];
+        for (const id of missing) {
+            expect(relicRarity(id), `${id} is not rare, yet no soak player bought it in ${POOL_SOAK_SEED_CAP} seeds`).toBe('rare');
+            const player = { ...SOAK_PLAYERS.careful, buyer: 'value' as const, relicValue: { [id]: 1 } };
+            for (let index = 0; index < POOL_SOAK_TARGET_SEEDS && !wanted.includes(id); index += 1) {
+                const report = soakRun({ seed: 61_001 + index * 7_919, player, playerName: `wants-${id}`, maxFloors: 30 });
+                expect(report.violations).toEqual([]);
+                if (soakPoolPurchases([report]).some((entry) => entry.id === id && entry.bought > 0)) wanted.push(id);
+            }
+        }
+        expect(missing.filter((id) => !wanted.includes(id)), 'never bought, even by a buyer that wants nothing else').toEqual([]);
     }, 300_000);
 
     it('plays the risk relics (rules 114): each fires when given, Hot Streak wins and loses gold, and none breaks an invariant', () => {
@@ -295,9 +314,12 @@ describe('the relic-value instruments (R7, R9, R14)', () => {
         expect(old.stopChoice).toBeUndefined();
     });
 
-    it('splits the rules-113 store: no-held-ranks never buys a held relic\'s ranks row, no-choices never rerolls, sells or sets aside', () => {
+    it('splits the rules-113 store at today\'s rules: no-held-ranks never buys a held relic\'s ranks row, no-choices never rerolls, sells or sets aside', () => {
+        // Played at the current rules, where the ablation is used. With the rules-114 pool on the shelf the normal store
+        // buys a held relic's ranks on 3 of these ten seeds (indexes 3, 6 and 9; measured 2026-11-30), where three seeds
+        // had been enough at rules 113 (2 0 0 on the first three): fewer seeds would find no ranks buy to split off.
         const play = (storeArm: SoakStoreArm) =>
-            Array.from({ length: 3 }, (_unused, index) => soakRun({ seed: 17_011 + index * 7_919, player: informed, playerName: 'informed-careful', maxFloors: 18, storeArm }));
+            Array.from({ length: 10 }, (_unused, index) => soakRun({ seed: 17_011 + index * 7_919, player: informed, playerName: 'informed-careful', maxFloors: 18, storeArm }));
         const sum = (reports: ReturnType<typeof play>, key: keyof NonNullable<ReturnType<typeof play>[number]['stopChoice']>): number => reports.reduce((total, report) => total + (report.stopChoice?.[key] ?? 0), 0);
         const normal = play('normal');
         const noRanks = play('no-held-ranks');
@@ -316,7 +338,7 @@ describe('the relic-value instruments (R7, R9, R14)', () => {
         const runsOf = (reports: ReturnType<typeof play>) => JSON.stringify(reports.map((report) => [report.floorsCleared, report.purchases, report.goldAtEnd]));
         expect(runsOf(noRanks)).not.toBe(runsOf(normal));
         expect(runsOf(noChoices)).not.toBe(runsOf(normal));
-    });
+    }, 300_000);
 
     it('records every stop: its act, its shelf, what was bought and what was passed over', () => {
         const values = Object.fromEntries(pool.map((id, index) => [id, index + 1]));
