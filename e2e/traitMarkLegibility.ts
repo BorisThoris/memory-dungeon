@@ -1,4 +1,5 @@
 import type { Page } from '@playwright/test';
+import type { TileTraitKind } from '../src/shared/contracts';
 import { buildVisualSaveJson, gotoWithSaveAndQuery } from './visualScreenHelpers';
 
 /**
@@ -13,7 +14,7 @@ export const TRAIT_MARK_BAR = { markPx: 22, glyphPx: 9, gapPx: 4 } as const;
 
 /** Glyphs each trait draws (`src/shared/tile-trait-marks.ts`). */
 const EXPECTED_GLYPHS = { echo: 2, heavy: 3, conduit: 1, stasis: 1 } as const;
-type Kind = keyof typeof EXPECTED_GLYPHS;
+type Kind = keyof typeof EXPECTED_GLYPHS & TileTraitKind;
 const KINDS = Object.keys(EXPECTED_GLYPHS) as Kind[];
 
 interface Box {
@@ -65,7 +66,7 @@ export const dealEveryTraitFaceUp = async (page: Page, floor: number): Promise<s
             useAppStore.setState({ run: { ...run, status: 'playing', board: { ...board, tiles, flippedTileIds: [] } } });
             return up;
         },
-        { level: floor, kinds: KINDS as string[] }
+        { level: floor, kinds: KINDS as TileTraitKind[] }
     ) as Promise<string[]>;
 
 const readCard = (page: Page, tileId: string): Promise<Box | null> =>
