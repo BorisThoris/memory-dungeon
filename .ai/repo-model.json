@@ -9,7 +9,7 @@
     "contentItemCount": 16,
     "mechanicCount": 92,
     "stateFieldCount": 174,
-    "relationshipCount": 13475
+    "relationshipCount": 13477
   },
   "inventory": [
     {
@@ -832,7 +832,7 @@
       "path": "docs/gameplay/GAMEPLAY_MECHANICS_CATALOG.auto-appendix.md",
       "category": "documentation",
       "bytes": 144309,
-      "sha256": "57cdd5f8f3db0b039698255aac4d7a537090d051878c6dc8a73d88b00766ad5f"
+      "sha256": "abc4c94000000ede287320ec4bda558807ac11daf78f175547016af57983184e"
     },
     {
       "path": "docs/gameplay/GAMEPLAY_MECHANICS_CATALOG.md",
@@ -1413,8 +1413,8 @@
     {
       "path": "docs/product/STORE_TRAITS_REDESIGN_2026-11-27.md",
       "category": "documentation",
-      "bytes": 34539,
-      "sha256": "382ab2cd4797e40cd6f3edf985ecac7b5af586cd584aacf809b1cec896620862"
+      "bytes": 36139,
+      "sha256": "858135faa8befa281518e262d5dc30fa8c4c15bb0c5c7c3900572e75d3df3e3b"
     },
     {
       "path": "docs/product/TASK_RECONCILIATION_2026-10-22.md",
@@ -2614,7 +2614,7 @@
       "path": "docs/system-diagrams/README.md",
       "category": "documentation",
       "bytes": 33563,
-      "sha256": "6a7b69d601b97a98bafdbaa6653df13077886ebdb155a56071b6bf9a10ab612b"
+      "sha256": "afed5191dad1d20310c0de64343455c3702ed1a3f3b7f7c59972538b7f338141"
     },
     {
       "path": "docs/THESIS_THE_ADDICTIVE_LOOP.md",
@@ -5613,8 +5613,8 @@
     {
       "path": "scripts/mechanic-accountability.ts",
       "category": "script",
-      "bytes": 25604,
-      "sha256": "ce827984dc1b9fe7e57652222f97cc2da92ed9f69f6f26b90a00947c420f0792"
+      "bytes": 25678,
+      "sha256": "7b1b729d80b89d41e2fba55f462313bde50bc91dc75603fa80020511c2141c74"
     },
     {
       "path": "scripts/min-type-size.ts",
@@ -17643,8 +17643,8 @@
     {
       "path": "src/shared/relic-pool-held-back.test.ts",
       "category": "test",
-      "bytes": 6100,
-      "sha256": "f848284b5f094abdb8e1379b1151d8156af3dbe40f852b219b1897a51d0b5442"
+      "bytes": 6168,
+      "sha256": "b6d00032f249ac923c108ed05df8855fa2c354a50e6b1645f6c9489be44b8e35"
     },
     {
       "path": "src/shared/relic-pool-hooks.ts",
@@ -45376,11 +45376,12 @@
       "path": "src/shared/relic-pool-held-back.test.ts",
       "layer": "shared",
       "role": "test",
-      "lineCount": 106,
+      "lineCount": 107,
       "imports": [
         "file:src/shared/contracts.ts",
         "file:src/shared/game.ts",
         "file:src/shared/miss-bank.ts",
+        "file:src/shared/relic-pool-hooks.ts",
         "file:src/shared/relic-pool-rules.ts",
         "file:src/shared/relic-pool-trait.ts"
       ],
@@ -45419,6 +45420,7 @@
       ],
       "testedBy": [
         "file:src/shared/relic-pool-board.test.ts",
+        "file:src/shared/relic-pool-held-back.test.ts",
         "file:src/shared/relic-pool-rules.test.ts"
       ]
     },
@@ -153298,6 +153300,12 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/shared/relic-pool-held-back.test.ts->src/shared/relic-pool-hooks.ts",
+      "source": "file:src/shared/relic-pool-held-back.test.ts",
+      "target": "file:src/shared/relic-pool-hooks.ts",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/shared/relic-pool-held-back.test.ts->src/shared/relic-pool-rules.ts",
       "source": "file:src/shared/relic-pool-held-back.test.ts",
       "target": "file:src/shared/relic-pool-rules.ts",
@@ -171660,6 +171668,12 @@
       "id": "tested_by:src/shared/relic-pool-hooks.ts->file:src/shared/relic-pool-board.test.ts",
       "source": "file:src/shared/relic-pool-hooks.ts",
       "target": "file:src/shared/relic-pool-board.test.ts",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:src/shared/relic-pool-hooks.ts->file:src/shared/relic-pool-held-back.test.ts",
+      "source": "file:src/shared/relic-pool-hooks.ts",
+      "target": "file:src/shared/relic-pool-held-back.test.ts",
       "kind": "tested_by"
     },
     {

@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 import type { RelicId, RunState, Tile, TileTraitKind } from './contracts';
 import { createNewRun, finishMemorizePhase, flipTile, resolveBoardTurn } from './game';
 import { missesLeft } from './miss-bank';
+import type { RelicPoolHook } from './relic-pool-hooks';
 import { poolFloorLimits, RELIC_POOL_FROM, RELIC_POOL_READY } from './relic-pool-rules';
 import { CONDUIT_LENS_LINKS, ECHO_BELL_CARDS, ECHO_DRUM_PER_FLOOR, HEAVY_MALLET_GOLD, STASIS_SEAL_GOLD } from './relic-pool-trait';
 
@@ -11,7 +12,7 @@ import { CONDUIT_LENS_LINKS, ECHO_BELL_CARDS, ECHO_DRUM_PER_FLOOR, HEAVY_MALLET_
  * every trait relic, which the shipped game does not.
  */
 vi.mock('./relic-pool-trait', async (importOriginal) => {
-    const actual = await importOriginal<typeof import('./relic-pool-trait')>();
+    const actual = await importOriginal<{ TRAIT_POOL_HOOKS: readonly RelicPoolHook[] }>();
     return { ...actual, TRAIT_POOL_READY: actual.TRAIT_POOL_HOOKS.map((hook) => hook.id) };
 });
 
