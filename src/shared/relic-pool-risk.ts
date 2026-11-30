@@ -30,7 +30,9 @@ import { runNonNegativeInteger } from './run-number-guards';
  *   match. The roster's "three misses in a row" came about once a run (ever paid in 52-61% of gifted runs, median payback
  *   9-11 floors against R9's 2), two in a row in a median 5, the floor's second miss in 4: a player who remembers
  *   misses on about every other floor (Second Wind, on the first miss, pays in 2). It is not Second Wind: the life comes
- *   back on the match after, so it never saves the miss that would end the run. The match arms it (`onMatch`); the
+ *   back on the match after, so it never saves the miss that would end the run. A miss a relic forgives
+ *   (`PoolMissContext.forgiven`: Second Wind, Tide Heart, a held life) does not count: it cost no life, and counting it
+ *   let a free miss and a match bank one. The match arms it (`onMatch`); the
  *   miss bank pays it on the same turn (`mendThreadLife`, called by `miss-bank.ts`, which this module cannot import:
  *   `relic-pool-rules.ts` imports this one at load).
  * - **Clean Sweep**: a floor cleared without a miss (`lastLevelResult.perfect`) pays `CLEAN_SWEEP_GOLD`.
@@ -92,7 +94,8 @@ export const mendThreadState = (run: Partial<Pick<RunState, 'relicPoolFloorState
 const MEND_THREAD: RelicPoolHook = {
     id: 'mend_thread',
     maxUsesPerFloor: () => MEND_THREAD_LIVES,
-    onMiss: (run) => withPoolFloorScratch(run, 'mend_thread', { count: mendThreadState(run).misses + 1 }),
+    // A miss a relic forgives (Second Wind, Tide Heart, a held life) cost no life, so it gives the thread nothing to mend.
+    onMiss: (run, { forgiven }) => (forgiven ? run : withPoolFloorScratch(run, 'mend_thread', { count: mendThreadState(run).misses + 1 })),
     onMatch: (run) => {
         const { misses } = mendThreadState(run);
         return misses >= MEND_THREAD_MISSES && relicUsesThisFloor(run, 'mend_thread') < MEND_THREAD_LIVES ? withPoolFloorScratch(run, 'mend_thread', { count: misses, armed: true }) : run;
@@ -127,8 +130,15 @@ const CLEAN_SWEEP: RelicPoolHook = {
     onFloorClear: (run) => (run.lastLevelResult?.perfect === true ? payPoolGold(run, 'clean_sweep', CLEAN_SWEEP_GOLD) : run)
 };
 
-/** The relics of this family that ship: shelved from rules 114, their hooks live. */
-export const RISK_POOL_READY: readonly RelicId[] = ['hot_streak', 'blood_price', 'mend_thread', 'clean_sweep'];
+/**
+ * The relics of this family that ship: shelved from rules 114, their hooks live. Rules 114 ships nine of the pool's twenty.
+ * Clean Sweep is built but held back: the R7 flags measured it useless or negative, or it diluted the store's gain. In
+ * 200-seed store ablations (store on minus off, in floors, for the informed-average player, at seed bases 31337 / 1000003),
+ * all twenty ready gained +3.04 / +3.36 against +4.63 / +4.55 with the price bump alone, and the nine shipped +4.10 / +4.98.
+ * `RELIC_POOL_READY` is not version-gated: readying a held-back relic later changes rules-114 shelves, so it needs a
+ * rules-version gate of its own.
+ */
+export const RISK_POOL_READY: readonly RelicId[] = ['hot_streak', 'blood_price', 'mend_thread'];
 
 /** One entry per relic of this family, keyed by its id. */
 export const RISK_POOL_HOOKS: readonly RelicPoolHook[] = [HOT_STREAK, BLOOD_PRICE, MEND_THREAD, CLEAN_SWEEP];

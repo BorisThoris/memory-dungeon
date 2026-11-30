@@ -63,11 +63,11 @@ import { RELICS_DECIDE_FROM } from './relic-design-rules';
 import { frenzyDialLivesLeft, MOSS_HEART_LIVES, relicLivesHeld, TIDE_HEART_FREE_MISSES } from './relic-decide-rules';
 import { LONG_LOOK_MISSES, RELIC_REWORK_FROM, TALLOW_CANDLE_MATCHES } from './relic-rework-rules';
 import { DIAL_MATCHES_PER_LIFE, GAMBLERS_PURSE_LIVES, RELIC_STREAK_FROM, TALLOW_CANDLE_MATCHES_FROM_112, TIDE_HEART_FREE_MISSES_112, TIDE_HEART_PAIRS_SHOWN } from './relic-streak-rules';
-import { BLOOD_PRICE_GOLD, CLEAN_SWEEP_GOLD, HOT_STREAK_MATCH_GOLD, HOT_STREAK_MISS_GOLD, MEND_THREAD_LIVES } from './relic-pool-risk';
+import { BLOOD_PRICE_GOLD, HOT_STREAK_MATCH_GOLD, HOT_STREAK_MISS_GOLD, MEND_THREAD_LIVES } from './relic-pool-risk';
 import { RELIC_POOL_FROM } from './relic-pool-rules';
-import { BONE_HEART_SHOWS_FROM_114, CARTOGRAPHERS_PIN_CARDS, chalkMarkedTileIds, CHALK_MARK_CARDS, CINDER_HEART_LIT_FROM_114, CORNERSTONE_GOLD, KEYSTONE_LINKS, KEYSTONE_MATCHES_PER_FLOOR, SPYGLASS_PAIRS, WHISPER_COIN_CARDS, WHISPER_COIN_EVERY_LINKS } from './relic-pool-board';
+import { BONE_HEART_SHOWS_FROM_114, CARTOGRAPHERS_PIN_CARDS, CINDER_HEART_LIT_FROM_114 } from './relic-pool-board';
 import { lastRelicTriggerSeq } from './relic-trigger-log';
-import { CONDUIT_COIL_CARDS, CONDUIT_LENS_LINKS, ECHO_BELL_CARDS, HEAVY_MALLET_GOLD, STASIS_SEAL_GOLD } from './relic-pool-trait';
+import { CONDUIT_COIL_CARDS } from './relic-pool-trait';
 
 /**
  * The test hall: one small authored room per mechanic, the game-dev "flat" where every system can
@@ -223,19 +223,13 @@ export type TestHallRoomId =
     | 'gamblers-purse-win'
     | 'cinder-heart-lights-two'
     | 'bone-heart-shows-bones'
-    | 'chalk-mark-first-card'
-    | 'whisper-coin-fifth-link'
-    | 'spyglass-floor-opens'
     | 'pin-lights-across'
-    | 'cornerstone-corner-gold'
-    | 'keystone-middle-links'
     | 'hot-streak'
     | 'hot-streak-empty-purse'
     | 'blood-price'
     | 'mend-thread'
     | 'mend-thread-once'
-    | 'clean-sweep'
-    | 'clean-sweep-missed'
+    | 'mend-thread-forgiven'
     | 'restless-floor'
     | 'magpie'
     | 'score-glint'
@@ -252,14 +246,9 @@ export type TestHallRoomId =
     | 'wild'
     | 'conduit'
     | 'stasis'
-    | 'heavy-mallet'
     | 'lead-apron'
-    | 'conduit-lens'
     | 'conduit-coil'
     | 'stasis-anchor'
-    | 'stasis-seal'
-    | 'echo-bell'
-    | 'echo-drum'
     | 'sticky-fingers'
     | 'skittish'
     | 'lantern'
@@ -583,7 +572,6 @@ const poolLitCheck = (run: RunState, before: RunState, id: RelicId, ok: (ids: re
         : `lit ${run.lanternLitTileIds.join(',')}, trigger ${JSON.stringify(trigger)}`;
 };
 const poolLitExactly = (run: RunState, before: RunState, id: RelicId, want: readonly string[]) => poolLitCheck(run, before, id, (ids) => ids.join() === want.join());
-const poolLitAnywhere = (run: RunState, before: RunState, id: RelicId, count: number) => poolLitCheck(run, before, id, (ids) => ids.length === count);
 /** `count` cards lit, each beside one of the matched cards where they lay as the turn began. */
 const poolLitBeside = (run: RunState, before: RunState, id: RelicId, matched: readonly string[], count: number) =>
     poolLitCheck(run, before, id, (ids) => {
@@ -651,13 +639,6 @@ const mendThreadMended = (run: RunState, before: RunState): string | null => {
     const mended = newTriggers(run, before).find((entry) => entry.id === 'mend_thread');
     return missesLeft(run) === (missesLeft(before) ?? 0) + MEND_THREAD_LIVES && mended?.effect === 'life' && (run.relicUsesThisFloor?.mend_thread ?? 0) === MEND_THREAD_LIVES ? null : `misses ${missesLeft(before)} -> ${missesLeft(run)}, trigger ${JSON.stringify(mended)}`;
 };
-/** The Clean Sweep paid on the clear when the floor had no miss, and nothing when it had one. */
-const cleanSweepPaid = (run: RunState, _before: RunState, clean: boolean): string | null => {
-    const swept = (run.relicTriggers ?? []).filter((entry) => entry.id === 'clean_sweep');
-    if (run.status !== 'levelComplete' || run.lastLevelResult?.perfect !== clean) return `status ${run.status}, perfect ${run.lastLevelResult?.perfect}`;
-    if (!clean) return swept.length === 0 ? null : `paid ${JSON.stringify(swept)}`;
-    return swept.length === 1 && swept[0]!.effect === 'gold' && swept[0]!.amount === CLEAN_SWEEP_GOLD ? null : `paid ${JSON.stringify(swept)}`;
-};
 const order = (run: RunState): string => (run.board?.tiles ?? []).map((t) => t.id).join(',');
 const positionOf = (run: RunState, tileId: string): number => (run.board?.tiles ?? []).findIndex((t) => t.id === tileId);
 /** A power that is not a turn: no turn counted, no miss spent. */
@@ -679,12 +660,6 @@ const poolTold = (id: RelicId, effect: string, amount: number) => (run: RunState
 const poolQuiet = (id: RelicId) => (run: RunState, before: RunState): string | null => {
     const fresh = freshTriggers(run, before, id);
     return fresh.length === 0 ? null : `${id} told ${JSON.stringify(fresh)}, expected nothing`;
-};
-/** Gold the step paid more than the same step played without `id` held: what the relic itself paid. */
-const relicGoldIs = (id: RelicId, step: TestHallStep, gold: number) => (run: RunState, before: RunState): string | null => {
-    const without = playTestHallStep({ ...before, relics: (before.relics ?? []).filter((held) => held !== id) }, step);
-    const paidMore = (run.gold ?? 0) - (without?.gold ?? 0);
-    return without && paidMore === gold ? null : `${id} paid ${paidMore} gold, expected ${gold}`;
 };
 /** Exactly `count` cards lit, each face down and beside a card of the matched pair. */
 const litBeside = (pairKey: string, count: number) => (run: RunState): string | null => {
@@ -2352,6 +2327,7 @@ const BASE_TEST_HALL_ROOMS: readonly TestHallRoom[] = [
         ]
     },
     // The relic pool, board family (`relic-pool-board.ts`, rules 114): the Hearts reworked, information and position.
+    // Held back at rules 114 (built, not offered): Heavy Mallet, Conduit Lens, Stasis Seal, Echo Bell, Echo Drum, Chalk Mark, Whisper Coin, Spyglass, Cornerstone, Keystone and Clean Sweep; their rooms return when they ship.
     {
         id: 'cinder-heart-lights-two',
         title: 'Cinder Heart: every Ember match lights two',
@@ -2390,66 +2366,6 @@ const BASE_TEST_HALL_ROOMS: readonly TestHallRoom[] = [
         ]
     },
     {
-        id: 'chalk-mark-first-card',
-        title: 'Chalk Mark: the first card keeps its face',
-        mechanic: `From rules 114 the first card turned on a floor (${CHALK_MARK_CARDS} a floor) keeps its face showing, face down, until it is matched or the floor ends; the cards turned after it do not.`,
-        graphMechanicIds: ['inventory.deciding_relics'],
-        tryThis: 'You hold the Chalk Mark. Turn a water card and a fire card: they go back down, but the water card keeps its face showing. Miss again: those two go dark as ever. Match the chalked card: the mark goes with it.',
-        build: () => room(['a:t b:e c:t d:e', 'b:e a:t d:e c:t'], { run: { relics: ['chalk_mark'], runRulesVersion: RELIC_POOL_FROM } }),
-        script: [
-            {
-                step: { do: 'miss', a: 'a-1', b: 'b-1' },
-                says: 'the first card turned is chalked: face down, it keeps its face showing, and the board is told',
-                expect: (r) => {
-                    const trigger = r.relicTriggers?.at(-1);
-                    return chalkMarkedTileIds(r).join() === 'a-1' && r.board!.tiles.find((t) => t.id === 'a-1')?.state === 'hidden' && trigger?.id === 'chalk_mark' && trigger.effect === 'reveal' && trigger.amount === CHALK_MARK_CARDS
-                        ? null
-                        : `chalked ${chalkMarkedTileIds(r).join(',')}, trigger ${JSON.stringify(trigger)}`;
-                }
-            },
-            { step: { do: 'miss', a: 'c-1', b: 'd-1' }, says: 'the cards turned after it are not chalked: one a floor', expect: (r, b) => (chalkMarkedTileIds(r).join() === 'a-1' && r.relicUsesThisFloor?.chalk_mark === CHALK_MARK_CARDS && !newPoolTrigger(r, b, 'chalk_mark') ? null : `chalked ${chalkMarkedTileIds(r).join(',')}`) },
-            { step: { do: 'match', pairKey: 'a' }, says: 'matched, the chalked card leaves the board and its mark with it', expect: (r) => (chalkMarkedTileIds(r).length === 0 ? null : `chalked ${chalkMarkedTileIds(r).join(',')}`) }
-        ]
-    },
-    {
-        id: 'whisper-coin-fifth-link',
-        title: 'Whisper Coin: every fifth link lights a card',
-        mechanic: `From rules 114 every ${WHISPER_COIN_EVERY_LINKS} links of a combo light ${WHISPER_COIN_CARDS} face-down card until the next flip; the links between light nothing.`,
-        graphMechanicIds: ['inventory.deciding_relics', 'board.lantern_light', 'board.chain_chunk_fever'],
-        tryThis: `You hold the Whisper Coin. Match ${WHISPER_COIN_EVERY_LINKS} pairs in a row: on the ${WHISPER_COIN_EVERY_LINKS}th one face-down card lights. Five more and another lights.`,
-        build: () => room(STREAK_RELIC_FLOOR, { misses: 4, run: { relics: ['whisper_coin'], runRulesVersion: RELIC_POOL_FROM } }),
-        script: Array.from({ length: 2 * WHISPER_COIN_EVERY_LINKS }, (_, index) => {
-            const links = index + 1;
-            return links % WHISPER_COIN_EVERY_LINKS === 0
-                ? { step: { do: 'matchOther' as const }, says: `link ${links}: one face-down card lights, and the board is told`, expect: (r: RunState, b: RunState) => poolLitAnywhere(r, b, 'whisper_coin', WHISPER_COIN_CARDS) }
-                : { step: { do: 'matchOther' as const }, says: `link ${links}: the coin is quiet`, expect: (r: RunState, b: RunState) => (r.stats.currentStreak === links && !newPoolTrigger(r, b, 'whisper_coin') ? null : `streak ${r.stats.currentStreak}, whispered on link ${links}`) };
-        })
-    },
-    {
-        id: 'spyglass-floor-opens',
-        title: 'Spyglass: a pair lit as the floor opens',
-        mechanic: `From rules 114, as each floor opens, ${SPYGLASS_PAIRS} face-down pair's two cards are lit through the study until the first flip.`,
-        graphMechanicIds: ['inventory.deciding_relics', 'board.lantern_light', 'progression.run_flow'],
-        tryThis: 'You hold the Spyglass. Clear this floor and go down: as the next floor opens, two cards of one pair glow. End the study: they still show. Turn any card: they go dark.',
-        build: () => room(['a:t b:e c:t', 'd:e e:t f:e', 'a:t b:e c:t', 'd:e e:t f:e'], { level: 6, run: { relics: ['spyglass'], runRulesVersion: RELIC_POOL_FROM } }),
-        script: [
-            { step: { do: 'clear' }, says: 'the floor is cleared: nothing is lit on a cleared board', expect: (r) => (r.status === 'levelComplete' ? null : `status ${r.status}`) },
-            {
-                step: { do: 'advance' },
-                says: 'the next floor opens on its study with one pair lit, and the board is told',
-                expect: (r) => {
-                    const lit = r.lanternLitTileIds.map((id) => r.board!.tiles.find((t) => t.id === id));
-                    const trigger = r.relicTriggers?.at(-1);
-                    return r.status === 'memorize' && lit.length === 2 && lit.every((t) => t?.state === 'hidden' && t.pairKey === lit[0]?.pairKey) && trigger?.id === 'spyglass' && trigger.effect === 'reveal' && trigger.amount === 2 && r.relicUsesThisFloor?.spyglass === SPYGLASS_PAIRS
-                        ? null
-                        : `status ${r.status}, lit ${r.lanternLitTileIds.join(',')}, trigger ${JSON.stringify(trigger)}`;
-                }
-            },
-            { step: { do: 'study' }, says: 'the study ends and the pair still shows', expect: (r, b) => (r.status === 'playing' && r.lanternLitTileIds.join() === b.lanternLitTileIds.join() && r.lanternLitTileIds.length === 2 ? null : `status ${r.status}, lit ${r.lanternLitTileIds.join(',')}`) },
-            { step: { do: 'missAny' }, says: 'the first flip puts it out', expect: (r) => (r.lanternLitTileIds.length === 0 ? null : `lit ${r.lanternLitTileIds.join(',')}`) }
-        ]
-    },
-    {
         id: 'pin-lights-across',
         title: 'Cartographer’s Pin: an edge match lights the card across',
         mechanic: `From rules 114 a match with a card on the board's edge lights ${CARTOGRAPHERS_PIN_CARDS} card straight across the board from it until the next flip; a match in the middle lights nothing.`,
@@ -2460,47 +2376,6 @@ const BASE_TEST_HALL_ROOMS: readonly TestHallRoom[] = [
             { step: { do: 'match', pairKey: 'm' }, says: 'both cards in the middle: the pin lights nothing', expect: (r, b) => (!newPoolTrigger(r, b, 'cartographers_pin') ? null : 'the pin lit on a middle match') },
             { step: { do: 'match', pairKey: 'a' }, says: 'a corner card: the card in the opposite corner lights, and the board is told', expect: (r, b) => poolLitExactly(r, b, 'cartographers_pin', ['f-2']) },
             { step: { do: 'match', pairKey: 'b' }, says: 'both cards on an edge: one card lights, across from the first', expect: (r, b) => poolLitExactly(r, b, 'cartographers_pin', ['e-2']) }
-        ]
-    },
-    {
-        id: 'cornerstone-corner-gold',
-        title: 'Cornerstone: a corner match pays',
-        mechanic: `From rules 114 a match with a card in a corner of the board pays ${CORNERSTONE_GOLD} gold; a match on an edge or in the middle pays nothing more.`,
-        graphMechanicIds: ['inventory.deciding_relics'],
-        tryThis: `You hold the Cornerstone. Match the pair in the middle: no gold from it. Match the pair on the edges: none. Match the pair with a corner card: ${CORNERSTONE_GOLD} gold.`,
-        build: () => room(POOL_POSITION_FLOOR, { run: { relics: ['cornerstone'], gold: 0, runRulesVersion: RELIC_POOL_FROM } }),
-        script: [
-            { step: { do: 'match', pairKey: 'm' }, says: 'a middle match pays the Cornerstone nothing', expect: (r, b) => (!newPoolTrigger(r, b, 'cornerstone') ? null : 'the Cornerstone paid on a middle match') },
-            { step: { do: 'match', pairKey: 'b' }, says: 'an edge match that is not a corner pays it nothing', expect: (r, b) => (!newPoolTrigger(r, b, 'cornerstone') ? null : 'the Cornerstone paid on an edge match') },
-            {
-                step: { do: 'match', pairKey: 'a' },
-                says: `a corner match pays ${CORNERSTONE_GOLD} gold, and the board is told`,
-                expect: (r, b) => {
-                    const trigger = newPoolTrigger(r, b, 'cornerstone');
-                    return trigger?.effect === 'gold' && trigger.amount === CORNERSTONE_GOLD && runGold(r) - runGold(b) >= CORNERSTONE_GOLD ? null : `gold ${runGold(b)} -> ${runGold(r)}, trigger ${JSON.stringify(trigger)}`;
-                }
-            }
-        ]
-    },
-    {
-        id: 'keystone-middle-links',
-        title: 'Keystone: the first middle match counts twice',
-        mechanic: `From rules 114 a floor's first match with a card in the board's middle counts as ${KEYSTONE_LINKS} links of the combo (${KEYSTONE_MATCHES_PER_FLOOR} a floor); edge matches, and the middle matches after it, count one.`,
-        graphMechanicIds: ['inventory.deciding_relics', 'board.chain_chunk_fever'],
-        tryThis: `You hold the Keystone. Match the pair on the top edge: the combo is 1. Match the pair in the middle: it is ${1 + KEYSTONE_LINKS}. Match another pair touching the middle: one more, once a floor.`,
-        // Five by four in a checkerboard: p lies in the middle, s has one card there; a, on the top edge, has none.
-        build: () => room(['a:t s:e r:t f:e a:t', 'g:e p:t q:e r:t f:e', 'c:t q:e p:t s:e c:t', 'g:e d:t h:e d:t h:e'], { run: { relics: ['keystone'], runRulesVersion: RELIC_POOL_FROM } }),
-        script: [
-            { step: { do: 'match', pairKey: 'a' }, says: 'an edge match counts one link', expect: (r, b) => (r.stats.currentStreak === 1 && !newPoolTrigger(r, b, 'keystone') ? null : `streak ${r.stats.currentStreak}`) },
-            {
-                step: { do: 'match', pairKey: 'p' },
-                says: `the floor's first middle match counts ${KEYSTONE_LINKS}, and the board is told`,
-                expect: (r, b) => {
-                    const trigger = newPoolTrigger(r, b, 'keystone');
-                    return r.stats.currentStreak === 1 + KEYSTONE_LINKS && trigger?.effect === 'links' && trigger.amount === KEYSTONE_LINKS - 1 && r.relicUsesThisFloor?.keystone === KEYSTONE_MATCHES_PER_FLOOR ? null : `streak ${r.stats.currentStreak}, trigger ${JSON.stringify(trigger)}`;
-                }
-            },
-            { step: { do: 'match', pairKey: 's' }, says: 'the next middle match counts one: once a floor', expect: (r, b) => (r.stats.currentStreak === 2 + KEYSTONE_LINKS && !newPoolTrigger(r, b, 'keystone') ? null : `streak ${r.stats.currentStreak}`) }
         ]
     },
     {
@@ -3010,24 +2885,17 @@ const BASE_TEST_HALL_ROOMS: readonly TestHallRoom[] = [
         ]
     },
     {
-        id: 'clean-sweep',
-        title: 'Clean Sweep: a clean floor pays gold',
-        mechanic: `From rules 114, while the Clean Sweep is held, a floor cleared without a miss pays ${CLEAN_SWEEP_GOLD} gold on the clear.`,
-        graphMechanicIds: ['inventory.deciding_relics', 'economy.gold'],
-        tryThis: 'You hold the Clean Sweep. Clear this floor without a miss: 3 gold more on the clear.',
-        build: () => room(['a:t b:e c:t', 'd:e e:t f:e', 'a:t b:e c:t', 'd:e e:t f:e'], { level: 6, misses: 4, run: { relics: ['clean_sweep'], runRulesVersion: RELIC_POOL_FROM } }),
-        script: [{ step: { do: 'clear' }, says: 'cleared without a miss: the Clean Sweep pays 3 gold, and the board is told', expect: (r, b) => cleanSweepPaid(r, b, true) }]
-    },
-    {
-        id: 'clean-sweep-missed',
-        title: 'Clean Sweep: one miss and it pays nothing',
-        mechanic: 'A floor with a miss on it pays the Clean Sweep nothing on its clear.',
-        graphMechanicIds: ['inventory.deciding_relics', 'economy.gold'],
-        tryThis: 'You hold the Clean Sweep. Miss once, then clear the floor: no gold from it.',
-        build: () => room(['a:t b:e c:t', 'd:e e:t f:e', 'a:t b:e c:t', 'd:e e:t f:e'], { level: 6, misses: 4, run: { relics: ['clean_sweep'], runRulesVersion: RELIC_POOL_FROM } }),
+        id: 'mend-thread-forgiven',
+        title: 'Mend Thread: a forgiven miss mends nothing',
+        mechanic: 'A miss another relic forgives (Second Wind, the Tide Heart, a held life) cost no life, so the Mend Thread does not count it: the match after it gives nothing back.',
+        graphMechanicIds: ['inventory.deciding_relics', 'economy.miss_bank'],
+        tryThis: 'You hold the Second Wind and the Mend Thread, two lives of four. Miss: the Second Wind forgives it. Match: no life comes back. Miss again, paid this time, and match: the life comes back.',
+        build: () => room(STREAK_RELIC_FLOOR, { misses: 2, run: { relics: ['second_wind', 'mend_thread'], runRulesVersion: RELIC_POOL_FROM } }),
         script: [
-            { step: { do: 'missAny' }, says: 'one miss', expect: statusIs('playing') },
-            { step: { do: 'clear' }, says: 'cleared with a miss on it: nothing from the Clean Sweep', expect: (r, b) => cleanSweepPaid(r, b, false) }
+            { step: { do: 'missAny' }, says: 'the Second Wind forgives the miss: no life spent', expect: (r, b) => (missesLeft(r) === missesLeft(b) && newTriggers(r, b).some((entry) => entry.id === 'second_wind') ? null : `misses ${missesLeft(b)} -> ${missesLeft(r)}, triggers ${JSON.stringify(newTriggers(r, b))}`) },
+            { step: { do: 'match', pairKey: 'a' }, says: 'nothing was lost, so the thread gives nothing back', expect: (r, b) => (missesLeft(r) === missesLeft(b) && !newTriggers(r, b).some((entry) => entry.id === 'mend_thread') ? null : `misses ${missesLeft(b)} -> ${missesLeft(r)}, triggers ${JSON.stringify(newTriggers(r, b))}`) },
+            { step: { do: 'missAny' }, says: 'the next miss is paid from the bank', expect: (r, b) => (missesLeft(r) === (missesLeft(b) ?? 0) - 1 ? null : `misses ${missesLeft(b)} -> ${missesLeft(r)}`) },
+            { step: { do: 'match', pairKey: 'b' }, says: 'the match after it gives the life back, and the board is told', expect: (r, b) => mendThreadMended(r, b) }
         ]
     },
     {
@@ -3297,18 +3165,6 @@ const BASE_TEST_HALL_ROOMS: readonly TestHallRoom[] = [
     },
     // The trait relics (rules 114, `relic-pool-trait.ts`): each reads one trait mark, and the board says when it acts.
     {
-        id: 'heavy-mallet',
-        title: 'Heavy Mallet: a Heavy pair pays gold',
-        mechanic: `From rules 114, while the Heavy Mallet is held, every Heavy pair matched pays ${HEAVY_MALLET_GOLD} gold; a plain pair pays it nothing.`,
-        graphMechanicIds: ['inventory.deciding_relics', 'trait.heavy'],
-        tryThis: `You hold the Heavy Mallet. Match the plain pair b: nothing. Match the Heavy pair a: ${HEAVY_MALLET_GOLD} gold, and the board says so.`,
-        build: () => traitRelicRoom(['heavy_mallet'], 'a', 'heavy'),
-        script: [
-            { step: { do: 'match', pairKey: 'b' }, says: 'a plain pair: the Mallet pays nothing', expect: expectAll(poolQuiet('heavy_mallet'), relicGoldIs('heavy_mallet', { do: 'match', pairKey: 'b' }, 0)) },
-            { step: { do: 'match', pairKey: 'a' }, says: 'the Heavy pair pays its gold, and the board is told', expect: expectAll(poolTold('heavy_mallet', 'gold', HEAVY_MALLET_GOLD), relicGoldIs('heavy_mallet', { do: 'match', pairKey: 'a' }, HEAVY_MALLET_GOLD)) }
-        ]
-    },
-    {
         id: 'lead-apron',
         title: 'Lead Apron: a Heavy miss costs one life, once a floor',
         mechanic: 'From rules 114, while the Lead Apron is held, the first miss each floor that turns a Heavy card costs one life instead of two; the next costs two, as ever.',
@@ -3318,18 +3174,6 @@ const BASE_TEST_HALL_ROOMS: readonly TestHallRoom[] = [
         script: [
             { step: { do: 'miss', a: 'a-1', b: 'b-1' }, says: 'the first Heavy miss costs one life, and the board shows the life spared', expect: expectAll(missesAre(3), poolTold('lead_apron', 'life', 1)) },
             { step: { do: 'miss', a: 'a-1', b: 'c-1' }, says: 'the second Heavy miss costs two: once a floor', expect: expectAll(missesAre(1), poolQuiet('lead_apron')) }
-        ]
-    },
-    {
-        id: 'conduit-lens',
-        title: 'Conduit Lens: a Conduit match is two links',
-        mechanic: `From rules 114, while the Conduit Lens is held, every Conduit match counts as ${CONDUIT_LENS_LINKS} links of the combo; a plain match counts one.`,
-        graphMechanicIds: ['inventory.deciding_relics', 'trait.conduit', 'board.chain_chunk_fever'],
-        tryThis: `You hold the Conduit Lens; pair a is Conduit. Match a: the combo jumps to ${CONDUIT_LENS_LINKS}. Match b: one more.`,
-        build: () => traitRelicRoom(['conduit_lens'], 'a', 'conduit'),
-        script: [
-            { step: { do: 'match', pairKey: 'a' }, says: 'the Conduit match counts as two links, and the board is told', expect: expectAll(comboIs(CONDUIT_LENS_LINKS), poolTold('conduit_lens', 'links', CONDUIT_LENS_LINKS - 1)) },
-            { step: { do: 'match', pairKey: 'b' }, says: 'a plain match adds one link', expect: expectAll(comboIs(CONDUIT_LENS_LINKS + 1), poolQuiet('conduit_lens')) }
         ]
     },
     {
@@ -3365,46 +3209,6 @@ const BASE_TEST_HALL_ROOMS: readonly TestHallRoom[] = [
                 )
             },
             { step: { do: 'flip', tileId: 'a-1' }, says: 'the next flip puts the shown card out', expect: (r) => (r.lanternLitTileIds.length === 0 ? null : `lit ${r.lanternLitTileIds.join(',')}`) }
-        ]
-    },
-    {
-        id: 'stasis-seal',
-        title: 'Stasis Seal: a Stasis pair pays gold',
-        mechanic: `From rules 114, while the Stasis Seal is held, every Stasis pair matched pays ${STASIS_SEAL_GOLD} gold; a plain pair pays it nothing.`,
-        graphMechanicIds: ['inventory.deciding_relics', 'trait.stasis'],
-        tryThis: `You hold the Stasis Seal. Match the plain pair b: nothing. Match the Stasis pair a: ${STASIS_SEAL_GOLD} gold, and the board says so.`,
-        build: () => traitRelicRoom(['stasis_seal'], 'a', 'stasis'),
-        script: [
-            { step: { do: 'match', pairKey: 'b' }, says: 'a plain pair: the Seal pays nothing', expect: expectAll(poolQuiet('stasis_seal'), relicGoldIs('stasis_seal', { do: 'match', pairKey: 'b' }, 0)) },
-            { step: { do: 'match', pairKey: 'a' }, says: 'the Stasis pair pays its gold, and the board is told', expect: expectAll(poolTold('stasis_seal', 'gold', STASIS_SEAL_GOLD), relicGoldIs('stasis_seal', { do: 'match', pairKey: 'a' }, STASIS_SEAL_GOLD)) }
-        ]
-    },
-    {
-        id: 'echo-bell',
-        title: 'Echo Bell: an Echo match lights a neighbour',
-        mechanic: `From rules 114, while the Echo Bell is held, an Echo match lights ${ECHO_BELL_CARDS} face-down card beside it until the next flip; a plain match lights nothing.`,
-        graphMechanicIds: ['inventory.deciding_relics', 'trait.echo', 'board.lantern_light'],
-        tryThis: 'You hold the Echo Bell; pair a is Echo. Match a: one face-down card beside it lights up. Match c: the light goes, and nothing new is lit.',
-        build: () => traitRelicRoom(['echo_bell'], 'a', 'echo'),
-        script: [
-            { step: { do: 'match', pairKey: 'a' }, says: 'the Echo match lights one face-down card beside it, and the board is told', expect: expectAll(litBeside('a', ECHO_BELL_CARDS), poolTold('echo_bell', 'light', ECHO_BELL_CARDS)) },
-            { step: { do: 'match', pairKey: 'c' }, says: 'the next flip put the light out, and a plain match lights nothing', expect: expectAll(litBeside('c', 0), poolQuiet('echo_bell')) }
-        ]
-    },
-    {
-        id: 'echo-drum',
-        title: 'Echo Drum: the combo survives a miss, once a floor',
-        mechanic: 'From rules 114, while the Echo Drum is held, an Echo match keeps the combo standing through the next miss on that floor, once a floor; the miss still costs its life.',
-        graphMechanicIds: ['inventory.deciding_relics', 'trait.echo', 'board.chain_chunk_fever'],
-        tryThis: 'You hold the Echo Drum; pair a is Echo. Match h, then miss: the combo breaks as ever. Match g, then a: two in a row, and the Drum is armed. Miss: a life goes but the combo stands. Miss again: it breaks.',
-        build: () => traitRelicRoom(['echo_drum'], 'a', 'echo', 4),
-        script: [
-            { step: { do: 'match', pairKey: 'h' }, says: 'a plain match: one link, the Drum not armed', expect: comboIs(1) },
-            { step: { do: 'miss', a: 'b-1', b: 'c-1' }, says: 'unarmed, a miss breaks the combo', expect: expectAll(comboIs(0), missesAre(3), poolQuiet('echo_drum')) },
-            { step: { do: 'match', pairKey: 'g' }, says: 'one link', expect: comboIs(1) },
-            { step: { do: 'match', pairKey: 'a' }, says: 'the Echo match arms the Drum: two links', expect: expectAll(comboIs(2), poolQuiet('echo_drum')) },
-            { step: { do: 'miss', a: 'b-1', b: 'c-1' }, says: 'the miss costs its life, but the combo stands at two, and the board is told', expect: expectAll(comboIs(2), missesAre(2), poolTold('echo_drum', 'combo', 2)) },
-            { step: { do: 'miss', a: 'b-1', b: 'c-1' }, says: 'the next miss breaks it: once a floor', expect: expectAll(comboIs(0), missesAre(1), poolQuiet('echo_drum')) }
         ]
     },
     {

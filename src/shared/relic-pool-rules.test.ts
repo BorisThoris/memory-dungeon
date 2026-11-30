@@ -82,11 +82,20 @@ describe('the relic pool seam (rules 114)', () => {
         for (const id of RELIC_POOL_READY) expect(id in RELIC_POOL_FAMILY || RELIC_POOL_REWORKS.includes(id), id).toBe(true);
     });
 
-    it('ships all three families: every roster relic and both reworked Hearts are ready, each hook a ready relic', () => {
-        expect([...RELIC_POOL_READY].sort()).toEqual([...RELIC_POOL_IDS, ...RELIC_POOL_REWORKS].sort());
+    it('ships exactly the rules-114 set: nine of the twenty, frozen', () => {
+        /*
+         * `RELIC_POOL_READY` is not gated by a rules version: every rules-114 run (and its replay, its seed's shelves, the
+         * soak's baselines) reads today's list. So this set is frozen for rules 114. A held-back relic that ships later
+         * needs its own rules-version gate (a `RELIC_POOL_READY_FROM_<n>` list read through `relicPoolOffered` and the
+         * dispatcher), not a line added here: adding it here would change rules-114 shelves and runs after the fact.
+         * The eleven held back (built, hall-walked, not offered) were measured useless or negative by the R7 flags, or
+         * diluting the store's gain (200-seed store ablations, `docs/product/STORE_TRAITS_REDESIGN_2026-11-27.md`).
+         */
+        expect([...RELIC_POOL_READY].sort()).toEqual(['blood_price', 'bone_heart', 'cartographers_pin', 'cinder_heart', 'conduit_coil', 'hot_streak', 'lead_apron', 'mend_thread', 'stasis_anchor']);
         const hooked = RELIC_POOL_HOOKS.map((hook) => hook.id);
         expect(new Set(hooked).size, 'one hook per relic').toBe(hooked.length);
-        for (const id of hooked) expect(RELIC_POOL_READY.has(id), id).toBe(true);
+        expect(hooked.sort()).toEqual([...RELIC_POOL_IDS, ...RELIC_POOL_REWORKS].sort());
+        for (const id of RELIC_POOL_READY) expect(hooked.includes(id), id).toBe(true);
     });
 
     it('reserves all eighteen roster relics, each a relic id with a family, a rarity, tags and a design', () => {

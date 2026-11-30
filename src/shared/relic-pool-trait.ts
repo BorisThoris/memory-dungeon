@@ -160,8 +160,15 @@ const echoDrum: RelicPoolHook = {
     }
 };
 
-/** The relics of this family that ship: shelved from rules 114, their hooks live. */
-export const TRAIT_POOL_READY: readonly RelicId[] = ['heavy_mallet', 'lead_apron', 'conduit_lens', 'conduit_coil', 'stasis_anchor', 'stasis_seal', 'echo_bell', 'echo_drum'];
+/**
+ * The relics of this family that ship: shelved from rules 114, their hooks live. Rules 114 ships nine of the pool's twenty.
+ * Heavy Mallet, Conduit Lens, Stasis Seal, Echo Bell and Echo Drum are built but held back: the R7 flags measured them
+ * useless or negative, or they diluted the store's gain. In 200-seed store ablations (store on minus off, in floors, for
+ * the informed-average player, at seed bases 31337 / 1000003), all twenty ready gained +3.04 / +3.36 against +4.63 / +4.55
+ * with the price bump alone, and the nine shipped +4.10 / +4.98. `RELIC_POOL_READY` is not version-gated: readying a
+ * held-back relic later changes rules-114 shelves, so it needs a rules-version gate of its own.
+ */
+export const TRAIT_POOL_READY: readonly RelicId[] = ['lead_apron', 'conduit_coil', 'stasis_anchor'];
 
 /** One entry per relic of this family, keyed by its id. */
 export const TRAIT_POOL_HOOKS: readonly RelicPoolHook[] = [heavyMallet, leadApron, conduitLens, conduitCoil, stasisAnchor, stasisSeal, echoBell, echoDrum];

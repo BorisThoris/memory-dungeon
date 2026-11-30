@@ -281,7 +281,8 @@ describe('the relic-value instruments (R7, R9, R14)', () => {
 
     it('plays the risk relics (rules 114): each fires when given, Hot Streak wins and loses gold, and none breaks an invariant', () => {
         const average = INFORMED_SOAK_PLAYERS['informed-average'];
-        for (const id of ['hot_streak', 'blood_price', 'mend_thread', 'clean_sweep'] as const) {
+        // The three that ship; the Clean Sweep is held back at rules 114 (`RISK_POOL_READY`), so given, it never acts.
+        for (const id of ['hot_streak', 'blood_price', 'mend_thread'] as const) {
             const runs = [8_201, 8_202, 8_203, 8_204, 8_205, 8_206].map((seed) => soakRun({ seed, player: average, playerName: 'informed-average', maxFloors: 14, storeArm: 'none', giftRelic: id }));
             expect(runs.flatMap((report) => report.violations)).toEqual([]);
             expect(runs.some((report) => report.relicLedger[id]!.gifted), `${id} was never given`).toBe(true);

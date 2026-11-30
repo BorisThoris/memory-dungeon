@@ -250,8 +250,15 @@ const keystone: RelicPoolHook = {
         keystoneCounts(before, tiles) ? countRelicUse(recordRelicTrigger(run, { id: 'keystone', effect: 'links', amount: KEYSTONE_LINKS - 1, tileIds: tiles.map((tile) => tile.id) }), 'keystone') : run
 };
 
-/** The relics of this family that ship: shelved from rules 114, their hooks live. */
-export const BOARD_POOL_READY: readonly RelicId[] = ['cinder_heart', 'bone_heart', 'chalk_mark', 'whisper_coin', 'spyglass', 'cartographers_pin', 'cornerstone', 'keystone'];
+/**
+ * The relics of this family that ship: shelved from rules 114, their hooks live. Rules 114 ships nine of the pool's twenty.
+ * Chalk Mark, Whisper Coin, Spyglass, Cornerstone and Keystone are built but held back: the R7 flags measured them
+ * useless or negative, or they diluted the store's gain. In 200-seed store ablations (store on minus off, in floors, for
+ * the informed-average player, at seed bases 31337 / 1000003), all twenty ready gained +3.04 / +3.36 against +4.63 / +4.55
+ * with the price bump alone, and the nine shipped +4.10 / +4.98. `RELIC_POOL_READY` is not version-gated: readying a
+ * held-back relic later changes rules-114 shelves, so it needs a rules-version gate of its own.
+ */
+export const BOARD_POOL_READY: readonly RelicId[] = ['cinder_heart', 'bone_heart', 'cartographers_pin'];
 
 /** One entry per relic of this family, keyed by its id. */
 export const BOARD_POOL_HOOKS: readonly RelicPoolHook[] = [cinderHeart, boneHeart, chalkMark, whisperCoin, spyglass, cartographersPin, cornerstone, keystone];

@@ -16,12 +16,13 @@ import {
 } from './relic-pool-risk';
 import type { RelicId, RunState, Tile } from './contracts';
 import { chainTierRungs, runChainTier } from './chain-tier-rules';
-import { createNewRun, finishMemorizePhase } from './game';
+import { createNewRun, finishMemorizePhase, flipTile, resolveBoardTurn } from './game';
+import { missesLeft } from './miss-bank';
 import { createRelicPoolDispatch, POOL_RELICS, RELIC_POOL_FROM, RELIC_POOL_READY } from './relic-pool-rules';
 import { relicDesign } from './relic-design-rules';
 
-const ready = new Set<RelicId>(RISK_POOL_READY);
-const dispatch = createRelicPoolDispatch(RISK_POOL_HOOKS, ready);
+// Every risk relic readied, the held-back Clean Sweep too, so its code stays tested; the shipped set is the seam's.
+const dispatch = createRelicPoolDispatch(RISK_POOL_HOOKS, new Set<RelicId>(RISK_POOL_HOOKS.map((hook) => hook.id)));
 
 /** A rules-114 run holding `relics`, with `gold` and the combo at `streak` on its dealt board. */
 const riskRun = (relics: RelicId[], { gold = 5, streak = 0 } = {}): RunState => {
@@ -31,11 +32,42 @@ const riskRun = (relics: RelicId[], { gold = 5, streak = 0 } = {}): RunState => 
 const pairs = (run: RunState): number => run.board!.pairCount;
 const tiles = (run: RunState): readonly [Tile, Tile] => [run.board!.tiles[0]!, run.board!.tiles[1]!];
 
+/** A rules-114 run on a checkerboard of two elements (no match pops a neighbour), `misses` in the bank, below its cap. */
+const boardRun = (relics: RelicId[], misses: number): RunState => {
+    const base = finishMemorizePhase(createNewRun(0, { echoFeedbackEnabled: false, gameMode: 'endless', runSeed: 114_304, realm: null }));
+    const rows = ['a:e b:t c:e d:t', 'e:t f:e g:t h:e', 'a:e b:t c:e d:t', 'e:t f:e g:t h:e'];
+    const seen = new Map<string, number>();
+    const dealt: Tile[] = rows.flatMap((row) =>
+        row.split(' ').map((cell) => {
+            const [pairKey, suit] = cell.split(':') as [string, string];
+            const half = (seen.get(pairKey) ?? 0) + 1;
+            seen.set(pairKey, half);
+            return { id: `${pairKey}-${half}`, pairKey, symbol: pairKey, label: pairKey, state: 'hidden', suit: suit === 'e' ? 'ember' : 'tide' } as Tile;
+        })
+    );
+    return {
+        ...base,
+        runRulesVersion: RELIC_POOL_FROM,
+        status: 'playing',
+        activeMutators: [],
+        relics,
+        gold: 0,
+        missBank: [{ floor: 4, misses }],
+        turnsThisFloor: 0,
+        chunkPairsThisChain: 0,
+        skipMomentumThisChain: 0,
+        board: { ...base.board!, level: 4, columns: 4, rows: 4, pairCount: 8, matchedPairs: 0, flippedTileIds: [], cursedPairKey: null, wardPairKey: null, bountyPairKey: null, featuredObjectiveId: null, tiles: dealt },
+        stats: { ...base.stats, currentStreak: 0, highestLevel: 4 }
+    };
+};
+const playTurn = (run: RunState, a: string, b: string): RunState => resolveBoardTurn(flipTile(flipTile(run, a), b));
+
 describe('the relic pool risk family (rules 114)', () => {
-    it('ships all four, each with one hook entry, and joins the seam’s ready list', () => {
-        expect([...RISK_POOL_READY].sort()).toEqual(['blood_price', 'clean_sweep', 'hot_streak', 'mend_thread']);
-        expect(RISK_POOL_HOOKS.map((hook) => hook.id).sort()).toEqual([...RISK_POOL_READY].sort());
+    it('builds all four, each with one hook entry, and ships three in the seam’s ready list (Clean Sweep held back)', () => {
+        expect([...RISK_POOL_READY].sort()).toEqual(['blood_price', 'hot_streak', 'mend_thread']);
+        expect(RISK_POOL_HOOKS.map((hook) => hook.id).sort()).toEqual(['blood_price', 'clean_sweep', 'hot_streak', 'mend_thread']);
         for (const id of RISK_POOL_READY) expect(RELIC_POOL_READY.has(id), id).toBe(true);
+        expect(RELIC_POOL_READY.has('clean_sweep')).toBe(false);
     });
 
     it('says its own numbers in its one clause', () => {
@@ -131,6 +163,28 @@ describe('the relic pool risk family (rules 114)', () => {
         const spent = miss(miss(mended));
         expect(match(spent)).toBe(spent);
         expect(dispatch.poolFloorLimits(spent)).toEqual({ mend_thread: MEND_THREAD_LIVES });
+    });
+
+    it('Mend Thread: a miss a relic forgave counts for nothing, so a free miss and a match never bank a life', () => {
+        const run = riskRun(['mend_thread']);
+        const forgiven = dispatch.onPoolMiss(run, run, { chargedBase: 1, charged: 1, forgiven: true });
+        expect(forgiven).toBe(run);
+        expect(dispatch.onPoolMatch(forgiven, forgiven, { tiles: tiles(forgiven), clears: false, extraLinks: 0 })).toBe(forgiven);
+        // Through the real turn seams: Second Wind forgives the floor's first miss, so the match after it mends nothing;
+        // the next miss is paid from the bank, and the match after that gives the life back.
+        const start = boardRun(['second_wind', 'mend_thread'], 2);
+        const free = playTurn(start, 'a-1', 'b-1');
+        expect(missesLeft(free)).toBe(2);
+        expect(free.relicTriggers?.at(-1)).toMatchObject({ id: 'second_wind', effect: 'free_miss' });
+        expect(mendThreadState(free).misses).toBe(0);
+        const unmended = playTurn(free, 'c-1', 'c-2');
+        expect(missesLeft(unmended)).toBe(2);
+        expect((unmended.relicTriggers ?? []).filter((entry) => entry.id === 'mend_thread')).toEqual([]);
+        const paid = playTurn(unmended, 'a-1', 'b-1');
+        expect(missesLeft(paid)).toBe(1);
+        const mended = playTurn(paid, 'd-1', 'd-2');
+        expect(missesLeft(mended)).toBe(2);
+        expect(mended.relicTriggers?.at(-1)).toMatchObject({ id: 'mend_thread', effect: 'life', amount: MEND_THREAD_LIVES });
     });
 
     it('Clean Sweep: a perfect clear pays, any other clear does not', () => {
