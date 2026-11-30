@@ -14,13 +14,12 @@ import {
     POOL_PRICE_BY_RARITY,
     POOL_RELICS,
     poolComboLinks,
-    RELIC_POOL_HOOKS,
-    RELIC_POOL_REWORKS,
     poolComboShield,
     poolFloorLimits,
     poolMissCost,
     RELIC_POOL_FAMILY,
     RELIC_POOL_FROM,
+    RELIC_POOL_HOOKS,
     RELIC_POOL_IDS,
     RELIC_POOL_READY,
     RELIC_POOL_REWORKS,
@@ -40,18 +39,12 @@ const at113 = { runRulesVersion: RELIC_POOL_FROM - 1 };
 const at114 = { runRulesVersion: RELIC_POOL_FROM };
 
 /**
- * A run on the board at `rulesVersion`, holding every pool relic not yet ready (and the Hearts while their rework is
- * not), so a hook that is not live would have every chance to act. Ready relics are their own family's tests' business.
+ * A run on the board at `rulesVersion`, holding `relics` (by default all eighteen roster relics), so a hook that
+ * should not act has every chance to. What each ready relic does is its own family's tests' business.
  */
-const poolRun = (rulesVersion: number): RunState => {
+const poolRun = (rulesVersion: number, relics: readonly RelicId[] = RELIC_POOL_IDS): RunState => {
     const run = finishMemorizePhase(createNewRun(0, { echoFeedbackEnabled: false, gameMode: 'endless', runSeed: 114_001 }));
-    return { ...run, runRulesVersion: rulesVersion, relics: [...RELIC_POOL_IDS, 'cinder_heart', 'bone_heart'].filter((id) => !RELIC_POOL_READY.has(id as RelicId)) as RelicId[] };
-};
-
-/** The same run holding only the pool relics not ready yet: what the seam must leave untouched as families ship. */
-const unreadyPoolRun = (rulesVersion: number): RunState => {
-    const run = poolRun(rulesVersion);
-    return { ...run, relics: (run.relics ?? []).filter((id) => !RELIC_POOL_READY.has(id)) };
+    return { ...run, runRulesVersion: rulesVersion, relics: [...relics] };
 };
 
 /** The roster's "works with" column, as pairs of a pool relic and a relic it names (traits are tags, not relics). */
@@ -89,6 +82,13 @@ describe('the relic pool seam (rules 114)', () => {
         for (const id of RELIC_POOL_READY) expect(id in RELIC_POOL_FAMILY || RELIC_POOL_REWORKS.includes(id), id).toBe(true);
     });
 
+    it('ships all three families: every roster relic and both reworked Hearts are ready, each hook a ready relic', () => {
+        expect([...RELIC_POOL_READY].sort()).toEqual([...RELIC_POOL_IDS, ...RELIC_POOL_REWORKS].sort());
+        const hooked = RELIC_POOL_HOOKS.map((hook) => hook.id);
+        expect(new Set(hooked).size, 'one hook per relic').toBe(hooked.length);
+        for (const id of hooked) expect(RELIC_POOL_READY.has(id), id).toBe(true);
+    });
+
     it('reserves all eighteen roster relics, each a relic id with a family, a rarity, tags and a design', () => {
         expect(RELIC_POOL_IDS).toHaveLength(18);
         expect(Object.keys(RELIC_POOL_FAMILY).sort()).toEqual([...RELIC_POOL_IDS].sort());
@@ -117,7 +117,7 @@ describe('the relic pool seam (rules 114)', () => {
         for (const [id, other] of ROSTER_PAIRS) expect(worksWithHeld(id, [other]), `${id} with ${other}`).toBe(other);
     });
 
-    it('shelves no pool relic until it is ready, and none before rules 114 even when ready', () => {
+    it('shelves exactly the ready pool relics at rules 114 and none at rules 113, and offers one only once ready', () => {
         expect(storeRelicPool(RELIC_POOL_FROM - 1).filter((id) => id in RELIC_POOL_FAMILY)).toEqual([]);
         expect(storeRelicPool(RELIC_POOL_FROM).filter((id) => id in RELIC_POOL_FAMILY).sort()).toEqual(RELIC_POOL_IDS.filter((id) => RELIC_POOL_READY.has(id)).sort());
         const ready = new Set<RelicId>(['heavy_mallet']);
@@ -127,14 +127,14 @@ describe('the relic pool seam (rules 114)', () => {
         expect(relicPoolOffered('second_wind', RELIC_POOL_FROM - 1)).toBe(true);
     });
 
-    it('shelves a pool relic on a rules-114 shelf only once it is ready, and never on a rules-113 one', () => {
+    it('puts no pool relic on any rules-113 shelf, and only ready ones on a rules-114 shelf, streak or not, relics held or not', () => {
         for (let seed = 1; seed <= 80; seed += 1) {
             const floor = 3 * (1 + (seed % 13));
             for (const onStreak of [false, true]) {
                 for (const held of [[], ['long_look', 'moss_heart']] as RelicId[][]) {
                     const pool = (rulesVersion: number) => rollStoreStock(seed * 7_919, floor, held, rulesVersion, onStreak).filter((item) => item in RELIC_POOL_FAMILY);
                     expect(pool(RELIC_POOL_FROM - 1)).toEqual([]);
-                    expect(pool(RELIC_POOL_FROM).filter((id) => !RELIC_POOL_READY.has(id as RelicId))).toEqual([]);
+                    for (const id of pool(RELIC_POOL_FROM)) expect(RELIC_POOL_READY.has(id as RelicId), id).toBe(true);
                 }
             }
         }
@@ -159,39 +159,46 @@ describe('the relic pool seam (rules 114)', () => {
         for (const relic of POOL_RELICS) expect(relicPoolCodexText().includes(`**${relic.title}**`), relic.id).toBe(RELIC_POOL_READY.has(relic.id));
     });
 
-    it('returns the very run it was given from every hook of a relic not ready, at rules 114 with every such relic held', () => {
-        const run = unreadyPoolRun(RELIC_POOL_FROM);
-        const tiles = run.board!.tiles;
-        const next = { ...run, turnsThisFloor: 1 };
-        expect(onPoolMatch(run, next, { tiles: [tiles[0]!, tiles[1]!], clears: false, extraLinks: 0 })).toBe(next);
-        expect(onPoolMiss(run, next, { chargedBase: 2, charged: 2 })).toBe(next);
-        expect(onPoolFlip(run, next, tiles[0]!.id)).toBe(next);
-        expect(onPoolChainLink(run, { ...next, stats: { ...next.stats, currentStreak: 9 } }).stats.currentStreak).toBe(9);
-        expect(onPoolStasisLock(run, next, 0)).toBe(next);
-        expect(onPoolFloorStart(run, next)).toBe(next);
-        expect(onPoolFloorClear(run, next)).toBe(next);
-        expect(poolComboLinks(run, [tiles[0]!, tiles[1]!])).toBe(0);
-        expect(poolMissCost(run, next, 2)).toBe(2);
-        expect(poolComboShield({ ...run, stats: { ...run.stats, currentStreak: 7 } }, [tiles[0]!])).toBeNull();
-        expect(poolFloorLimits(run)).toEqual({});
+    it('returns the very run it was given from every real hook when it may not act: rules 113, or nothing ready, every pool relic held', () => {
+        const unready = createRelicPoolDispatch(RELIC_POOL_HOOKS, new Set<RelicId>());
+        const cases = [
+            { name: 'rules 113, the shipped ready set', run: poolRun(RELIC_POOL_FROM - 1, [...RELIC_POOL_IDS, ...RELIC_POOL_REWORKS]), seam: { onPoolMatch, onPoolMiss, onPoolFlip, onPoolChainLink, onPoolStasisLock, onPoolFloorStart, onPoolFloorClear, poolComboLinks, poolMissCost, poolComboShield, poolFloorLimits } },
+            { name: 'rules 114, nothing ready', run: poolRun(RELIC_POOL_FROM, [...RELIC_POOL_IDS, ...RELIC_POOL_REWORKS]), seam: unready }
+        ];
+        for (const { name, run, seam } of cases) {
+            const tiles = run.board!.tiles;
+            const next = { ...run, turnsThisFloor: 1 };
+            expect(seam.onPoolMatch(run, next, { tiles: [tiles[0]!, tiles[1]!], clears: false, extraLinks: 0 }), name).toBe(next);
+            expect(seam.onPoolMiss(run, next, { chargedBase: 2, charged: 2 }), name).toBe(next);
+            expect(seam.onPoolFlip(run, next, tiles[0]!.id), name).toBe(next);
+            const linked = { ...next, stats: { ...next.stats, currentStreak: 9 } };
+            expect(seam.onPoolChainLink(run, linked), name).toBe(linked);
+            expect(seam.onPoolStasisLock(run, next, 0), name).toBe(next);
+            expect(seam.onPoolFloorStart(run, next), name).toBe(next);
+            expect(seam.onPoolFloorClear(run, next), name).toBe(next);
+            expect(seam.poolComboLinks(run, [tiles[0]!, tiles[1]!]), name).toBe(0);
+            expect(seam.poolMissCost(run, next, 2), name).toBe(2);
+            expect(seam.poolComboShield({ ...run, stats: { ...run.stats, currentStreak: 7 } }, [tiles[0]!]), name).toBeNull();
+            expect(seam.poolFloorLimits(run), name).toEqual({});
+        }
     });
 
-    it('plays a rules-114 floor turn for turn as rules 113 plays it, every pool relic not yet ready held', () => {
-        const unready = [...RELIC_POOL_IDS, ...RELIC_POOL_REWORKS].filter((id) => !RELIC_POOL_READY.has(id));
-        const play = (rulesVersion: number): RunState[] => {
-            let run: RunState = { ...poolRun(rulesVersion), relics: unready };
+    it('plays a rules-113 floor turn for turn the same holding all eighteen roster relics as holding none', () => {
+        // The reworked Hearts are left out: at rules 113 they act on their old rule, as they always have.
+        const play = (relics: readonly RelicId[]): RunState[] => {
+            let run: RunState = poolRun(RELIC_POOL_FROM - 1, relics);
             const seen: RunState[] = [];
             const hidden = () => run.board!.tiles.filter((tile) => tile.state === 'hidden');
             for (let turn = 0; turn < 12 && run.status === 'playing' && hidden().length >= 2; turn += 1) {
                 const [a, b] = turn % 2 === 0 ? [hidden()[0]!, hidden().find((tile) => tile.pairKey === hidden()[0]!.pairKey && tile.id !== hidden()[0]!.id) ?? hidden()[1]!] : [hidden()[0]!, hidden().find((tile) => tile.pairKey !== hidden()[0]!.pairKey) ?? hidden()[1]!];
                 run = resolveBoardTurn(flipTile(flipTile(run, a.id), b.id));
-                seen.push({ ...run, runRulesVersion: 0 });
+                seen.push({ ...run, relics: [] });
             }
             return seen;
         };
-        const old = play(RELIC_POOL_FROM - 1);
-        expect(old.length).toBeGreaterThan(4);
-        expect(play(RELIC_POOL_FROM)).toEqual(old);
+        const bare = play([]);
+        expect(bare.length).toBeGreaterThan(4);
+        expect(play(RELIC_POOL_IDS)).toEqual(bare);
     });
 });
 
@@ -210,7 +217,7 @@ describe('the pool dispatch, given hooks', () => {
     };
     const ready = new Set<RelicId>(['heavy_mallet']);
     const dispatch = createRelicPoolDispatch([hook], ready);
-    const base = poolRun(RELIC_POOL_FROM);
+    const base = poolRun(RELIC_POOL_FROM, ['heavy_mallet']);
     const tiles = base.board!.tiles;
     const ctx = { tiles: [tiles[0]!, tiles[1]!] as const, clears: false, extraLinks: 0 };
 
