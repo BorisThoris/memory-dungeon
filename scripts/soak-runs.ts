@@ -8,7 +8,7 @@
  * enough to replay it exactly.
  */
 import { MAX_DEPTH } from '../src/shared/depth-rules';
-import { INFORMED_SOAK_PLAYERS, SOAK_PLAYERS, soakRun } from '../src/shared/run-soak';
+import { INFORMED_SOAK_PLAYERS, SOAK_PLAYERS, soakPoolPurchases, soakRun } from '../src/shared/run-soak';
 import { runRelicValue } from './soak-relic-value';
 import { runStoreAblation } from './soak-store-ablation';
 import { formatSoakEconomy, formatStopChoices } from './soak-economy-report';
@@ -66,6 +66,9 @@ for (const [name, player] of ablate || relicValue ? [] : Object.entries({ ...SOA
     // Rules 113 (`stop-choice-rules.ts`): how often a stop was a choice, not only a purchase.
     const tallies = reports.flatMap((report) => (report.stopChoice ? [report.stopChoice] : []));
     if (tallies.length > 0) process.stdout.write(`${formatStopChoices(name, tallies, reports.flatMap((report) => report.stops))}\n`);
+    // ST-4 (rules 114): the stops each ready pool relic was bought at; the soak test requires every one bought by some player.
+    const pool = soakPoolPurchases(reports);
+    if (pool.length > 0) process.stdout.write(`  pool relics bought (stops): ${pool.map((entry) => `${entry.id} ${entry.bought}`).join(', ')}\n`);
     for (const violation of found.slice(0, 10)) {
         process.stdout.write(`  ${JSON.stringify(violation)}\n`);
     }

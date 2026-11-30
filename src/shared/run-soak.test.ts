@@ -3,11 +3,13 @@ import { describe, expect, it } from 'vitest';
 import { GAME_RULES_VERSION, type RelicId } from './contracts';
 import { descentLengthFor } from './descent-length-rules';
 import { createNewRun } from './game';
-import { flagRelicValues, INFORMED_SOAK_PLAYERS, SOAK_INVARIANTS, SOAK_PLAYERS, soakActOf, soakRelicMeasure, soakRun, storeRelicPool, type SoakRelicValue } from './run-soak';
+import { flagRelicValues, INFORMED_SOAK_PLAYERS, SOAK_INVARIANTS, SOAK_PLAYERS, soakActOf, soakPoolPurchases, soakRelicMeasure, soakRun, storeRelicPool, type SoakRelicValue } from './run-soak';
 import { STOP_CHOICE_FROM } from './stop-choice-rules';
 import { RELIC_IDS } from './run-relic-rules';
 
 const SOAK_SEEDS = Number(process.env.RUN_SOAK_SEEDS ?? 12);
+/** The most seeds (each played by every soak player) the ST-4 test plays looking for a purchase of every ready pool relic. */
+const POOL_SOAK_SEED_CAP = 24;
 
 /*
  * Whole runs, every action checked (`run-soak.ts`). The seed count is small for the unit suite;
@@ -240,6 +242,35 @@ describe('the relic-value instruments (R7, R9, R14)', () => {
             const runs = [8_101, 8_102, 8_103].map((seed) => soakRun({ seed, player: average, playerName: 'informed-average', maxFloors: 8, storeArm: 'none', giftRelic: id }));
             expect(runs.flatMap((report) => report.violations)).toEqual([]);
             expect(runs.reduce((sum, report) => sum + report.relicLedger[id]!.triggers, 0), `${id} never fired`).toBeGreaterThan(0);
+        }
+    });
+
+    it('buys every ready pool relic somewhere across the soak players, and counts it in the report (ST-4, rules 114)', () => {
+        // The requirement grows as the families mark relics ready. Seeds are played, every player each, until each ready
+        // relic has been bought at a stop, up to a cap: a rare relic, or a gamble shelved only on a streak, can take a while.
+        const players = Object.entries({ ...SOAK_PLAYERS, ...INFORMED_SOAK_PLAYERS });
+        const reports: ReturnType<typeof soakRun>[] = [];
+        let missing = soakPoolPurchases(reports).map((entry) => entry.id);
+        for (let index = 0; index < POOL_SOAK_SEED_CAP && missing.length > 0; index += 1) {
+            for (const [name, player] of players) reports.push(soakRun({ seed: 31_337 + index * 7_919, player, playerName: name, maxFloors: 30 }));
+            missing = soakPoolPurchases(reports).filter((entry) => entry.bought === 0).map((entry) => entry.id);
+        }
+        expect(reports.flatMap((report) => report.violations)).toEqual([]);
+        expect(missing, `never bought by any soak player: ${missing.join(', ')}`).toEqual([]);
+        // Measured with the four risk relics ready (2026-11-30): the last of them, Blood Price (rare), first bought on the sixth seed, ~50 s.
+    }, 300_000);
+
+    it('plays the risk relics (rules 114): each fires when given, Hot Streak wins and loses gold, and none breaks an invariant', () => {
+        const average = INFORMED_SOAK_PLAYERS['informed-average'];
+        for (const id of ['hot_streak', 'blood_price', 'mend_thread', 'clean_sweep'] as const) {
+            const runs = [8_201, 8_202, 8_203, 8_204, 8_205, 8_206].map((seed) => soakRun({ seed, player: average, playerName: 'informed-average', maxFloors: 14, storeArm: 'none', giftRelic: id }));
+            expect(runs.flatMap((report) => report.violations)).toEqual([]);
+            expect(runs.some((report) => report.relicLedger[id]!.gifted), `${id} was never given`).toBe(true);
+            expect(runs.reduce((sum, report) => sum + report.relicLedger[id]!.triggers, 0), `${id} never fired`).toBeGreaterThan(0);
+            if (id === 'hot_streak') {
+                expect(runs.reduce((sum, report) => sum + report.relicLedger[id]!.won, 0), 'Hot Streak never won').toBeGreaterThan(0);
+                expect(runs.reduce((sum, report) => sum + report.relicLedger[id]!.lost, 0), 'Hot Streak never lost').toBeGreaterThan(0);
+            }
         }
     });
 

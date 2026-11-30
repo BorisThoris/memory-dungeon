@@ -69,7 +69,7 @@ export const RELIC_RARITY: Readonly<Partial<Record<RelicId, { rarity: RelicRarit
     cornerstone: { rarity: 'common', why: 'Two gold for a corner match: small and positional.' },
     keystone: { rarity: 'rare', why: 'Two links for a middle match each floor: a build-around piece for the combo.' },
     hot_streak: { rarity: 'uncommon', why: 'A purse that answers Fever and a cost at Fever: a risk piece for players who hold their combo.' },
-    blood_price: { rarity: 'rare', why: 'Gold for misses at Sharp: a greed piece that asks the player to push their combo.' },
+    blood_price: { rarity: 'rare', why: 'Gold for misses made with a combo standing: a greed piece that softens a broken combo, never a life.' },
     mend_thread: { rarity: 'common', why: 'A life back after a bad run of misses: a plain recovery piece.' },
     clean_sweep: { rarity: 'common', why: 'Gold for a clean floor: a small purse for careful play.' }
 };

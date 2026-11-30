@@ -19,8 +19,10 @@ import { lastRelicTriggerSeq, relicTriggersSince } from './relic-trigger-log';
 import { longLookMissesFrom110, RELIC_REWORK_FROM, relicShelvedAt } from './relic-rework-rules';
 import { dialMaxLives, MOSS_HEART_LIVES, SECOND_WIND_FREE_MISSES, tideHeartFreeMisses } from './relic-decide-rules';
 import { clearedOnStreak, GAMBLERS_PURSE_LIVES, gamblersPurseExtraCost, relicStreak, streakRelicOffered, TIDE_HEART_PAIRS_SHOWN } from './relic-streak-rules';
-import { poolFloorLimits, RELIC_POOL_FAMILY } from './relic-pool-rules';
+import { poolFloorLimits, RELIC_POOL_FAMILY, RELIC_POOL_READY } from './relic-pool-rules';
 import { boardPoolLit, chalkMarkedTileIds } from './relic-pool-board';
+import { BLOOD_PRICE_GOLD, CLEAN_SWEEP_GOLD, HOT_STREAK_MATCH_GOLD, HOT_STREAK_MISS_GOLD, MEND_THREAD_LIVES } from './relic-pool-risk';
+import { runChainTier } from './chain-tier-rules';
 import { relicDesign } from './relic-design-rules';
 import { getMemorizeDurationForRun } from './scoring-rules';
 import { foldDoorOpenFor, foldRoomOf } from './board-fold-rules';
@@ -46,7 +48,7 @@ import { runComboHeatPerks } from './combo-heat-perks';
 import { hasMutator } from './mutators';
 import { gildedChainGold, hasRelic, usesCampUpgrades, heldRelicIds, isRelicId, relicRank, relicSlotsFull, RELIC_IDS, RELIC_SLOTS, RELIC_SLOTS_FROM } from './run-relic-rules';
 import { createMulberry32, hashStringToSeed, pickRngIndex } from './rng';
-import { buyStoreItem, isStoreStopFloor, rerollPrice, rerollStopShelf, rollStoreStock, runGold, sellRelic, setAsideRelic, stopShelfRelics, storeOffer, type StoreItemId, type StoreOfferRow } from './run-store-rules';
+import { buyStoreItem, isStoreStopFloor, poolRelicShelved, rerollPrice, rerollStopShelf, rollStoreStock, runGold, sellRelic, setAsideRelic, stopShelfRelics, storeOffer, type StoreItemId, type StoreOfferRow } from './run-store-rules';
 import { canSetAsideRelic, relicSellValue, stopChoice } from './stop-choice-rules';
 import { scarceGold, STOP_INTEREST_CAP, STOP_INTEREST_PER } from './scarce-gold-rules';
 import { essenceOf, focusOf, isElementalStoreId, storeElement } from './elemental-loot-rules';
@@ -242,6 +244,16 @@ export const chooseStopRelic = (run: RunState, player: SoakPlayer, arm: SoakStor
     const best = [...relics].sort((a, b) => valueOf(b.id) - valueOf(a.id) || a.price - b.price || RELIC_IDS.indexOf(a.id) - RELIC_IDS.indexOf(b.id))[0]!;
     return valueOf(best.id) > 0 ? best : null;
 };
+
+/**
+ * ST-4 (rules 114): each ready pool relic (`RELIC_POOL_READY`, the new relics, not the reworked Hearts) and the stops it was
+ * bought at across `reports`, gifts not counted. Grows as the families mark relics ready; the soak test requires every
+ * count above 0 (`run-soak.test.ts`).
+ */
+export const soakPoolPurchases = (reports: readonly Pick<SoakRunReport, 'relicLedger'>[]): Array<{ id: RelicId; bought: number }> =>
+    [...RELIC_POOL_READY]
+        .filter((id) => id in RELIC_POOL_FAMILY)
+        .map((id) => ({ id, bought: reports.reduce((sum, report) => sum + (report.relicLedger[id]?.gifted ? 0 : (report.relicLedger[id]?.boughtAtStops ?? 0)), 0) }));
 
 /** Every relic a stop on these rules can put on its shelf: the union of the seeded draws over many seeds and stops. */
 export const storeRelicPool = (rulesVersion: number = GAME_RULES_VERSION): RelicId[] => {
@@ -468,7 +480,10 @@ export interface SoakRelicRecord {
     paybackFloor: number | null;
     /** Given free at the first stop (`giftRelic`), not bought. */
     gifted: boolean;
-    /** A gamble (rules 112, the Gambler's Purse): lives it won, of those the ones a miss spent, and lives it cost over the run (R10). */
+    /**
+     * A gamble (`RelicDesign.downside`, R10): what it won, of that what a miss spent, and what it cost over the run - lives
+     * for the Gambler's Purse (rules 112), gold for Hot Streak (rules 114, which spends nothing).
+     */
     won: number;
     spent: number;
     lost: number;
@@ -1117,6 +1132,29 @@ export const SOAK_INVARIANTS: Readonly<Record<string, Check>> = {
         return held === won ? null : `the floor opened holding ${held}, the clear won ${won}`;
     },
     /*
+     * The relic pool's risk family (rules 114, `relic-pool-risk.ts`): each acts only on the event its words name, by its own
+     * number, and gold never goes below 0 - Hot Streak's loss takes at most what the purse holds.
+     */
+    'the risk relics act only on their own event: Hot Streak on a match or miss at Fever (never below 0 gold), Blood Price on a miss that breaks a combo, Mend Thread on a match, Clean Sweep on a clean clear': (before, run, action) => {
+        if (runGold(run) < 0) return `gold ${runGold(run)}`;
+        if (!before) return null;
+        const missed = run.stats.mismatches > before.stats.mismatches;
+        const matched = run.stats.matchesFound > before.stats.matchesFound;
+        // The tier a turn began on is the action's own only for one turn: a study's Flurry grabs climb it within the action.
+        const tier = action === 'resolve' ? runChainTier(before) : 'fever';
+        for (const entry of relicTriggersSince(run, lastRelicTriggerSeq(before))) {
+            if (entry.id === 'hot_streak') {
+                if (entry.effect === 'gold' && (tier !== 'fever' || !matched || entry.amount !== HOT_STREAK_MATCH_GOLD)) return `Hot Streak paid ${entry.amount} at ${tier}, matched ${matched}`;
+                if (entry.effect === 'loss' && (tier !== 'fever' || !missed || entry.amount > HOT_STREAK_MISS_GOLD || entry.amount > runGold(before))) return `Hot Streak took ${entry.amount} of ${runGold(before)} at ${tier}, missed ${missed}`;
+            }
+            const broke = action !== 'resolve' || (before.stats.currentStreak > 0 && run.stats.currentStreak < before.stats.currentStreak);
+            if (entry.id === 'blood_price' && (!broke || !missed || entry.amount !== BLOOD_PRICE_GOLD)) return `Blood Price paid ${entry.amount}, combo ${before.stats.currentStreak} -> ${run.stats.currentStreak}, missed ${missed}`;
+            if (entry.id === 'mend_thread' && (!matched || entry.effect !== 'life' || entry.amount !== MEND_THREAD_LIVES)) return `Mend Thread gave ${entry.amount} ${entry.effect}, matched ${matched}`;
+            if (entry.id === 'clean_sweep' && (run.status !== 'levelComplete' || run.lastLevelResult?.perfect !== true || entry.amount !== CLEAN_SWEEP_GOLD)) return `Clean Sweep paid ${entry.amount} with status ${run.status}, perfect ${run.lastLevelResult?.perfect}`;
+        }
+        return null;
+    },
+    /*
      * The board inspector's structural checks - pairs whole, counters honest, a way left to finish.
      * It existed and nothing ran it over live play: the wild joker claimed a card and left its
      * partner face down with nothing to pair, and the floor could never clear. Only between turns,
@@ -1678,8 +1716,11 @@ export const soakRun = ({
                 record.lost += trigger.amount;
                 continue;
             }
-            if (trigger.id === 'gamblers_purse' && trigger.effect === 'life') record.won += trigger.amount;
-            if (trigger.id === 'gamblers_purse' && trigger.effect === 'free_miss') record.spent += trigger.amount;
+            // A gamble's win (`RelicDesign.downside`): the Purse's lives won, of them the ones a miss spent; Hot Streak's gold (rules 114).
+            if (relicDesign(trigger.id, next.runRulesVersion)?.downside === 'gamble') {
+                if (trigger.effect === 'free_miss') record.spent += trigger.amount;
+                else record.won += trigger.amount;
+            }
             record.triggers += 1;
             record.firstTriggerFloor ??= trigger.floor;
             if (record.boughtFloor != null) record.paybackFloor ??= trigger.floor;
@@ -1856,8 +1897,9 @@ export const soakRun = ({
                 });
                 // The run's first stop that may shelve it (`relicShelvedAt`: from rules 110 the Frenzy Dial waits for the Flurry).
                 const giftFloor = run.lastLevelResult?.level ?? run.board?.level ?? 0;
-                // From rules 112 the Gambler's Purse waits for a stop on a streak (`streakRelicOffered`).
-                if (giftRelic && !ledgerOf(giftRelic).gifted && !hasRelic(run, giftRelic) && relicShelvedAt(giftRelic, giftFloor, run.runRulesVersion) && streakRelicOffered(giftRelic, run.runRulesVersion, clearedOnStreak(run))) {
+                // From rules 112 the Gambler's Purse waits for a stop on a streak (`streakRelicOffered`); from rules 114 so does a
+                // pool gamble, and a pool relic is given only once its rules shelve it (`poolRelicShelved`).
+                if (giftRelic && !ledgerOf(giftRelic).gifted && !hasRelic(run, giftRelic) && relicShelvedAt(giftRelic, giftFloor, run.runRulesVersion) && streakRelicOffered(giftRelic, run.runRulesVersion, clearedOnStreak(run)) && poolRelicShelved(giftRelic, run.runRulesVersion, clearedOnStreak(run))) {
                     // R7: the gift, through the store's own purchase, with the purse and the shelf put back.
                     const stocked = { ...run, gold: runGold(run) + 999, storeStock: [...(run.storeStock ?? []), giftRelic] };
                     const given = buyStoreItem(stocked, giftRelic);

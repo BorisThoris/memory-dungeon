@@ -222,6 +222,27 @@ const relicValues = (options: Options, runs: readonly ValueRun[], player: string
     });
 };
 
+/** Below the smallest floors gain worth buying for, so a gold or score relic is taken only when no floors relic is. */
+export const NON_FLOOR_VALUE_CEILING = 0.001;
+
+/**
+ * The value buyer's table (ST-4): a floors relic is worth its floors gain; a gold or score relic gains exactly 0 floors
+ * with the store off, so by that alone the buyer never took one (Hot Streak, Blood Price and the Clean Sweep at 0 of
+ * 94, 124 and 493 offers) and every such relic read LOW by construction. One whose own gain is above 0 at the low end
+ * of its interval is worth a small positive value instead, below every floors relic worth buying, ordered by its gain
+ * against the best of its measure.
+ */
+export const buyerValues = (values: readonly (SoakRelicValue & { gains: Record<SoakRelicMeasure, number> })[]): Partial<Record<RelicId, number>> => {
+    const best = (measure: SoakRelicMeasure): number => Math.max(0, ...values.filter((value) => value.measure === measure).map((value) => value.mean));
+    return Object.fromEntries(
+        values.map((value) => {
+            if ((value.measure ?? 'floors') === 'floors') return [value.id, value.gains.floors];
+            const top = best(value.measure!);
+            return [value.id, value.low > 0 && top > 0 ? (NON_FLOOR_VALUE_CEILING * value.mean) / top : 0];
+        })
+    );
+};
+
 const MEASURE_ORDER: readonly SoakRelicMeasure[] = ['floors', 'gold', 'score'];
 const valueTable = (values: ReadonlyArray<RelicValue & { flag: 'dominant' | 'useless' | null }>): string =>
     table(
@@ -285,18 +306,28 @@ const pickRows = (options: Options, runs: readonly ValueRun[], buyer: Buyer) => 
 /**
  * ST-4's bar (`docs/product/STORE_TRAITS_REDESIGN_2026-11-27.md`): each relic's share of all relic purchases, per player,
  * under one buyer (store on). A purchase is a relic first bought (`ValueRun.bought`); a camp relic's later ranks are not
- * counted. The bar: no relic under 3% or over 25% of picks for the careful and the average player.
+ * counted. The bar: no relic under half an even share (`pickShareLow`) or over 25% of picks for the careful and the
+ * average player.
  */
 export const pickShares = (pool: readonly RelicId[], runs: readonly Pick<ValueRun, 'phase' | 'arm' | 'player' | 'bought'>[], buyer: string, player: string) => {
     const bought = runs.filter((run) => run.phase === 'B' && run.arm === buyer && run.player === player).flatMap((run) => run.bought.map((entry) => entry.id));
     return { total: bought.length, shares: pool.map((id) => ({ id, picks: bought.filter((other) => other === id).length, share: bought.length > 0 ? bought.filter((other) => other === id).length / bought.length : 0 })) };
 };
 
-const PICK_SHARE_LOW = 0.03;
+/**
+ * The LOW flag: under half an even share, 1/(2N) of picks, N the relics the rules can shelve (`storeRelicPool`, not the
+ * `--relics=` subset). With ~33 relics an even share is about 3%, so a fixed 3% floor would flag half the pool by
+ * construction; the bar grows tighter as the pool shrinks and looser as it grows.
+ */
+export const pickShareLow = (shelvable: number): number => (shelvable > 0 ? 1 / (2 * shelvable) : 0);
 const PICK_SHARE_HIGH = 0.25;
 
 const pickShareLines = (options: Options, runs: readonly ValueRun[], players: readonly string[]): string[] => {
-    const lines = [`\n## ST-4: each relic's share of all relic purchases, per player (store on; bar: ${PICK_SHARE_LOW * 100}% to ${PICK_SHARE_HIGH * 100}%, first purchases, ranks not counted)`];
+    const shelvable = storeRelicPool().length;
+    const shareLow = pickShareLow(shelvable);
+    const lines = [
+        `\n## ST-4: each relic's share of all relic purchases, per player (store on; first purchases, ranks not counted; bar: LOW under half an even share, 1/(2N) with N = ${shelvable} relics the rules can shelve = ${fixed(shareLow * 100, 2)}%; HIGH over ${PICK_SHARE_HIGH * 100}%)`
+    ];
     for (const buyer of BUYERS) {
         const byPlayer = players.map((player) => pickShares(options.pool, runs, buyer, player));
         lines.push(
@@ -307,7 +338,7 @@ const pickShareLines = (options: Options, runs: readonly ValueRun[], players: re
                     id,
                     ...byPlayer.flatMap((shares) => {
                         const share = shares.shares[row]!.share;
-                        return [pct(shares.shares[row]!.picks, shares.total), shares.total === 0 ? '-' : share < PICK_SHARE_LOW ? 'LOW' : share > PICK_SHARE_HIGH ? 'HIGH' : 'ok'];
+                        return [pct(shares.shares[row]!.picks, shares.total), shares.total === 0 ? '-' : share < shareLow ? 'LOW' : share > PICK_SHARE_HIGH ? 'HIGH' : 'ok'];
                     })
                 ])
             )
@@ -341,8 +372,8 @@ export const runRelicValue = async (argv: readonly string[]): Promise<void> => {
     const players = Object.keys(options.players);
     const flagged = Object.fromEntries(players.map((player) => [player, flagValues(relicValues(options, phaseA, player))]));
     const pooled = flagValues(relicValues(options, phaseA, null));
-    // The value buyer ranks by floors: a gold or score relic's own gain is counted in other units.
-    const values: Values = Object.fromEntries(players.map((player) => [player, Object.fromEntries(flagged[player]!.map((value) => [value.id, value.gains.floors]))]));
+    // The value buyer ranks by floors: a gold or score relic's own gain is counted in other units (`buyerValues`).
+    const values: Values = Object.fromEntries(players.map((player) => [player, buyerValues(flagged[player]!)]));
     const phaseB = options.choice ? await runPhase(options, argv, 'B', values) : [];
     const runs = [...phaseA, ...phaseB];
     const payback = paybackRows(options, runs);
@@ -412,15 +443,17 @@ const gambleLines = (options: Options, runs: readonly ValueRun[], players: reado
     const gambles = GAMBLES.filter((id) => options.pool.includes(id));
     if (gambles.length === 0) return [];
     const ratio = (won: number, lost: number): string => (lost > 0 ? `${fixed(won / lost, 2)}:1` : won > 0 ? 'no loss' : '-');
-    const lines = ['\n## R10: gambles - lives won per life lost (rule: at least 3:1), and acceptance when offered on a streak'];
+    const lines = ['\n## R10: gambles - won per unit lost (rule: at least 3:1), and acceptance when offered on a streak'];
     for (const id of gambles) {
+        // What the gamble stakes: lives for the Gambler's Purse, gold for a gamble that acts on gold (Hot Streak, rules 114).
+        const unit = relicDesign(id)?.actsOn === 'gold' ? 'gold' : 'lives';
         const rows: string[][] = [];
         for (const player of players) {
             const held = runs.filter((run) => run.phase === 'A' && run.arm === id && run.player === player && run.gambles[id]);
             const won = held.reduce((sum, run) => sum + run.gambles[id]!.won, 0);
             const lost = held.reduce((sum, run) => sum + run.gambles[id]!.lost, 0);
             const spent = held.reduce((sum, run) => sum + run.gambles[id]!.spent, 0);
-            rows.push([`gift, ${player}`, String(held.length), String(won), String(spent), String(lost), ratio(won, lost), ratio(spent, lost), '-', '-']);
+            rows.push([`gift, ${player}`, String(held.length), String(won), String(spent), String(lost), ratio(won, lost), (unit === 'gold' ? '-' : ratio(spent, lost)), '-', '-']);
         }
         for (const buyer of BUYERS) {
             for (const player of players) {
@@ -434,10 +467,10 @@ const gambleLines = (options: Options, runs: readonly ValueRun[], players: reado
                 const offered = stops.filter((stop) => stop.shelf.includes(id));
                 const affordable = stops.filter((stop) => stop.passed.includes(id) || stop.bought.includes(id));
                 const bought = offered.filter((stop) => stop.bought.includes(id));
-                rows.push([`${buyer}, ${player}`, String(held.length), String(won), String(spent), String(lost), ratio(won, lost), ratio(spent, lost), `${pct(bought.length, offered.length)} (${offered.length})`, pct(bought.length, affordable.length)]);
+                rows.push([`${buyer}, ${player}`, String(held.length), String(won), String(spent), String(lost), ratio(won, lost), (unit === 'gold' ? '-' : ratio(spent, lost)), `${pct(bought.length, offered.length)} (${offered.length})`, pct(bought.length, affordable.length)]);
             }
         }
-        lines.push(`\n${id}:`, table(['who', 'holders', 'lives won', 'of them spent', 'lives lost', 'won:lost', 'spent:lost', 'taken when offered (n)', 'if affordable'], rows));
+        lines.push(`\n${id} (${unit}):`, table(['who', 'holders', `${unit} won`, 'of them spent', `${unit} lost`, 'won:lost', 'spent:lost', 'taken when offered (n)', 'if affordable'], rows));
     }
     return lines;
 };

@@ -142,7 +142,8 @@ export const relicTriggerFeedbackItem = (trigger: RelicTrigger, board: RunState[
         relicTitle: relicTriggerTitle(trigger.id),
         effect: trigger.effect,
         // The Gambler's Purse (rules 112) wins lives for the next floor rather than giving one back.
-        label: trigger.id === 'gamblers_purse' && trigger.effect === 'life' ? tr.s('Lives won') : (effectLabel(trigger.effect) ?? tr.s('Relic')),
+        // Hot Streak (rules 114) stakes gold, not a life: its loss says so.
+        label: trigger.id === 'gamblers_purse' && trigger.effect === 'life' ? tr.s('Lives won') : trigger.id === 'hot_streak' && trigger.effect === 'loss' ? tr.s('Gold lost') : (effectLabel(trigger.effect) ?? tr.s('Relic')),
         badge: effectBadge(trigger.effect, trigger.amount),
         beat,
         tileIds,

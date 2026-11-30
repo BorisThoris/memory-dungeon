@@ -260,7 +260,7 @@ export const MECHANIC_CENSUS_EXEMPTIONS: Record<string, MechanicCensusExemption>
     },
     'inventory.deciding_relics': {
         generation: 294,
-        reason: 'The rules-109, rules-112 and rules-114 relics act only once bought at the stop, and the census players never shop. Their own hall rooms walk each one at two seeds (the trait relics of rules 114 on boards that carry the trait they read, since the census deals traits only from floor 4), the unit tests hold the once-a-floor limits and the cap, the whole-run soak buys them, and the relic-value soak gifts each one and counts its triggers.'
+        reason: 'The rules-109, rules-112 and rules-114 relics act only once bought at the stop, and the census players never shop. Their own hall rooms walk each one at two seeds (the trait relics of rules 114 on boards that carry the trait they read, since the census deals traits only from floor 4), the unit tests hold the once-a-floor limits and the cap, the whole-run soak buys every ready one, and the relic-value soak gifts each one and counts its triggers.'
     },
     'board.element_groups': {
         generation: 267,

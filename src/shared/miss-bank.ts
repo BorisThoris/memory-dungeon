@@ -10,6 +10,7 @@ import { relicMissWaiver } from './relic-decide-rules';
 import { applyLongLookMiss, recordDeepPocketsPaid } from './relic-rework-rules';
 import { applyFrenzyDialChain, gamblersPurseExtraCost } from './relic-streak-rules';
 import { onPoolChainLink, onPoolMiss, poolMissCost } from './relic-pool-rules';
+import { mendThreadLife } from './relic-pool-risk';
 import { recordRelicTrigger } from './relic-trigger-log';
 
 /**
@@ -193,6 +194,8 @@ export const applyMissBudget = (before: RunState, turned: RunState): RunState =>
     if (turned.missBank == null) {
         return turned;
     }
+    // Rules 114 (`relic-pool-risk.ts`): the life a Mend Thread match owes goes back in the bank first, never past the cap.
+    turned = mendThreadLife(turned, { left: missesLeft, cap: missBankCap, grant: (run) => ({ ...run, missBank: grantMisses(run.missBank!, Math.max(1, runNonNegativeInteger(run.board?.level ?? 1)), 1, missBankCap(run)) }) });
     const missedTurn = runNonNegativeInteger(turned.stats.mismatches) > runNonNegativeInteger(before.stats.mismatches);
     // Rules 110 (`relic-rework-rules.ts`): Long Look lights where a miss's partners lie, whatever the miss costs.
     const looked = missedTurn ? applyLongLookMiss(before, turned, relicRank(turned, 'long_look')) : turned;
