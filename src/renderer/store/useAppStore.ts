@@ -17,7 +17,7 @@ import { canStartHold, releaseHold as releaseHoldRule, startHold as startHoldRul
 import { canCashIn, cashInCombo as cashInComboRule } from '../../shared/combo-cash-in-rules';
 import { canIgniteZone, igniteZone as igniteZoneRule, isZoneActive, resolveZone as resolveZoneRule, zoneFlipTile } from '../../shared/zone-rules';
 import { canFlurryGrab, flurryPress, returnFlurryHeld } from '../../shared/flurry-rules';
-import { createGameplayBombCommand, createGameplayCrucibleCommand, createGameplayStillBellCommand, createGameplayStormGlassCommand, createGameplayTakeRelicCommand } from '../../shared/gameplay-core-contracts';
+import { createGameplayBombCommand, createGameplayInscribeCommand, createGameplaySweepCommand, createGameplayCrucibleCommand, createGameplayStillBellCommand, createGameplayStormGlassCommand, createGameplayTakeRelicCommand } from '../../shared/gameplay-core-contracts';
 import { canTakeMisersPurse } from '../../shared/misers-purse-rules';
 import { canRingStillBell } from '../../shared/still-bell-rules';
 import { canBreakStormGlass } from '../../shared/storm-glass-rules';
@@ -806,6 +806,26 @@ export const useAppStore = create<AppState>((set, get) => ({
             return;
         }
         // The blast's own sound plays off the journal (`useItemEffectPublisher`), with its effect.
+        void resumeAudioContext();
+        set({ run: appendGameplayJournal(result.run, [command], result.events) });
+    },
+
+    useSweep: (trait) => {
+        const { run, view } = get();
+        if (!run || view !== 'playing') return;
+        const command = createGameplaySweepCommand(`sweep:${run.runSeed}:${run.board?.level ?? 0}:${runNonNegativeInteger(run.sweepsThisFloor)}:${trait}`, trait);
+        const result = reduceGameplayCommand(run, command);
+        if (!result.accepted) return;
+        // The pair goes the bomb's way on the board, off the journal (`useItemEffectPublisher`).
+        void resumeAudioContext();
+        set({ run: appendGameplayJournal(result.run, [command], result.events) });
+    },
+    useInscribe: (tileId, trait) => {
+        const { run, view } = get();
+        if (!run || view !== 'playing') return;
+        const command = createGameplayInscribeCommand(`inscribe:${run.runSeed}:${run.board?.level ?? 0}:${runNonNegativeInteger(run.inscriptionsThisFloor)}:${tileId}`, tileId, trait);
+        const result = reduceGameplayCommand(run, command);
+        if (!result.accepted) return;
         void resumeAudioContext();
         set({ run: appendGameplayJournal(result.run, [command], result.events) });
     },

@@ -21,6 +21,10 @@ import type { BoardState, Tile } from './contracts';
  *   its turning cannot be watched from across the board; its face shows what it is now and what
  *   it turns to next.
  *
+ * One exception (rules 115, `trait-charge-rules.ts`): a pair the player **inscribed** (`Tile.inscribed`) keeps its trait
+ * face down. The player turned both of its cards and chose the mark, so the back tells them only what they wrote; no deal
+ * ever sets the flag, so a dealt trait stays on the face.
+ *
  * Every renderer path that draws or describes a face-down card is handed this board, so a new
  * marker cannot leak by forgetting a check. The rules keep the whole board.
  */
@@ -41,8 +45,9 @@ export const playerVisibleTile = (tile: Tile): Tile => {
         return playerVisibleTile({ ...honest, suit: mask });
     }
     if (!PAIR_IDENTITY_FIELDS.some((field) => tile[field] != null)) return tile;
-    const { findableKind: _f, tileTraitKind: _t, hourglass: _h, turncoat: _c, wanderer: _w, sleeper: _s, turncoatDealt, ...rest } = tile;
-    return turncoatDealt != null ? { ...rest, suit: turncoatDealt } : rest;
+    const { findableKind: _f, tileTraitKind, hourglass: _h, turncoat: _c, wanderer: _w, sleeper: _s, turncoatDealt, ...rest } = tile;
+    const shown = tile.inscribed && tileTraitKind != null ? { ...rest, tileTraitKind } : rest;
+    return turncoatDealt != null ? { ...shown, suit: turncoatDealt } : shown;
 };
 
 /**

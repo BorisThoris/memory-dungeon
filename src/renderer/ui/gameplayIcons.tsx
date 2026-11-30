@@ -187,6 +187,29 @@ export function GameplayBombIcon({ className, ...rest }: GameplayIconProps) {
     );
 }
 
+/** The Sweep (rules 115): a broom sweeping two cards away, the trait charge that thins a board. */
+export function GameplaySweepIcon({ className, ...rest }: GameplayIconProps) {
+    return (
+        <svg {...base} className={className} {...rest}>
+            <path d="M19 3 11.5 12.5" />
+            <path d="M11.5 12.5 7 14.5l-3 5.5 6-2.5 2-4.5Z" fill="none" />
+            <path d="M6 17l2.5-1M7.5 19l2-1.2" />
+            <path d="M15 17h5M17 20h3" />
+        </svg>
+    );
+}
+
+/** The Inscription (rules 115): a stylus writing a mark on a card. */
+export function GameplayInscribeIcon({ className, ...rest }: GameplayIconProps) {
+    return (
+        <svg {...base} className={className} {...rest}>
+            <rect x="4" y="6" width="10" height="14" rx="1.5" fill="none" />
+            <path d="M7 15h4M7 12h2" />
+            <path d="m13 13 7-7.5 1.5 1.5-7 7.5-2 .5Z" fill="none" />
+        </svg>
+    );
+}
+
 /** The Crucible: a melting pot over a flame, the dock's curio that recasts an element. */
 export function GameplayCrucibleIcon({ className, ...rest }: GameplayIconProps) {
     return (

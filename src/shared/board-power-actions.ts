@@ -28,6 +28,7 @@ import { hideTileAfterTurn } from './tile-state-rules';
 import { runFilteredStringArray } from './run-array-guards';
 import { decrementRunCounter, runNonNegativeInteger } from './run-number-guards';
 import { isSingletonUtilityPairKey } from './tile-identity';
+import { recordSighting } from './trait-sighting';
 
 const SHUFFLE_SCORE_TAX_FACTOR = 0.94;
 
@@ -284,14 +285,15 @@ export const applyPeek = (run: RunState, tileId: string): RunState => {
     if (peekRevealedTileIds.includes(tileId)) {
         return run;
     }
-    return {
+    // Rules 115 (`trait-charge-rules.ts`): a peeked card is one the player has seen, for an Inscription.
+    return recordSighting({
         ...run,
         peekCharges: decrementRunCounter(run.peekCharges),
         powersUsedThisRun: true,
         recallFocus: decreaseRecallFocus(run),
         forgottenTileIdsThisFloor: rememberForgottenTiles(run.forgottenTileIdsThisFloor, [tileId]),
         peekRevealedTileIds: [...peekRevealedTileIds, tileId]
-    };
+    }, [tileId]);
 };
 
 /**
@@ -349,7 +351,17 @@ export const applyBomb = (run: RunState, tileId: string): RunState => {
         return run;
     }
     const tile = run.board.tiles.find((candidate) => candidate.id === tileId)!;
-    const pairTileIds = run.board.tiles.filter((candidate) => candidate.pairKey === tile.pairKey).map((candidate) => candidate.id);
+    return takePairOffBoard({ ...run, bombCharges: decrementRunCounter(run.bombCharges) }, tile.pairKey);
+};
+
+/**
+ * A pair leaves the board the way a bomb takes it: no score, no miss, no turn, counted toward the clear, its pins
+ * gone and its cells taking what lay beneath them. The bomb's path, shared with the Sweep charge
+ * (`trait-charge-rules.ts`, rules 115); the caller has already checked the pair may go (never the floor's last).
+ */
+export const takePairOffBoard = (run: RunState, pairKey: string): RunState => {
+    if (!run.board) return run;
+    const pairTileIds = run.board.tiles.filter((candidate) => candidate.pairKey === pairKey).map((candidate) => candidate.id);
     const tiles = run.board.tiles.map((candidate) =>
         pairTileIds.includes(candidate.id)
             ? { ...candidate, state: 'removed' as const, findableKind: undefined, turncoat: undefined, hourglass: undefined }
@@ -360,7 +372,6 @@ export const applyBomb = (run: RunState, tileId: string): RunState => {
     // The cells it cleared take what lay beneath them (`board-layers-rules.ts`).
     return promoteRunBeneath({
         ...run,
-        bombCharges: decrementRunCounter(run.bombCharges),
         powersUsedThisRun: true,
         pinnedTileIds: runFilteredStringArray(run.pinnedTileIds).filter((id) => !pairTileIds.includes(id)),
         board: {

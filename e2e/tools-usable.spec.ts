@@ -211,6 +211,70 @@ test.describe('Every tool can be used from the dock', () => {
         expect((await read(page)).bombs).toBe(0);
     });
 
+    // The trait charges (rules 115, `trait-charge-rules.ts`): bought at the stop, spent through the dock and the board's pick.
+    const charges = (page: Page) =>
+        page.evaluate(async () => {
+            const run = (await import('/src/renderer/store/useAppStore.ts')).useAppStore.getState().run!;
+            return { sweeps: run.sweepCharges ?? 0, inscriptions: run.inscribeCharges ?? 0, traits: Object.fromEntries(run.board!.tiles.map((tile) => [tile.id, tile.tileTraitKind ?? null])) };
+        });
+
+    // A face-down card shows no trait (`player-visible-board.ts`), so the Sweep's target is a trait named in its picker, not a card.
+    test('sweep: press Sweep, name Heavy in its picker, and one Heavy pair leaves the board', async ({ page }) => {
+        await openRoom(page, 'sweep');
+        await openItemsIfFolded(page);
+        await expect(page.getByTestId('tool-sweep')).toBeEnabled();
+        await page.getByTestId('tool-sweep').click();
+        const picker = page.getByTestId('sweep-picker');
+        await expect(picker).toBeVisible();
+        // Only Heavy pairs lie face down: the other traits are greyed, and say why.
+        await expect(picker.getByRole('button', { name: /^echo: no face-down pair/i })).toBeDisabled();
+        await picker.getByRole('button', { name: /^heavy$/i }).click();
+        await expect(picker).toHaveCount(0);
+        await expect.poll(async () => (await charges(page)).sweeps).toBe(0);
+        const states = (await read(page)).states;
+        // One of the two Heavy pairs, drawn from the seed; the other stands, and nothing was turned.
+        expect([states['a-1'] === 'removed' && states['a-2'] === 'removed', states['e-1'] === 'removed' && states['e-2'] === 'removed'].filter(Boolean)).toHaveLength(1);
+        expect((await read(page)).flipped).toEqual([]);
+        await openRoom(page, 'sweep-last-pair');
+        await openItemsIfFolded(page);
+        await expect(page.getByTestId('tool-sweep')).toBeDisabled();
+        await expect(page.getByTestId('tool-sweep')).toHaveAccessibleName(/last pair/i);
+    });
+
+    test('inscribe: peek both cards of a pair, press Inscribe, pick Conduit, pick the pair', async ({ page }) => {
+        await openRoom(page, 'inscribe');
+        await openItemsIfFolded(page);
+        // No pair seen yet: the Inscription is greyed, and says why.
+        await expect(page.getByTestId('tool-inscribe')).toBeDisabled();
+        for (const id of ['a-1', 'a-2']) {
+            await openItemsIfFolded(page);
+            await tool(page, /peek/i).click();
+            await pick(page, id);
+            await expect.poll(async () => (await read(page)).peeked, { timeout: 30_000 }).toContain(id);
+        }
+        await openItemsIfFolded(page);
+        await expect(page.getByTestId('tool-inscribe')).toBeEnabled();
+        await page.getByTestId('tool-inscribe').click();
+        await expect(page.getByTestId('inscribe-picker')).toBeVisible();
+        await expect(page.getByTestId('inscribe-picker').getByRole('button', { name: /^heavy/i })).toHaveCount(0);
+        await page.getByTestId('inscribe-picker').getByRole('button', { name: /^conduit/i }).click();
+        await expect(page.getByTestId('inscribe-picker')).toHaveCount(0);
+        // An unseen pair is not a choice; a card of the seen pair is.
+        await pick(page, 'c-1');
+        expect((await charges(page)).inscriptions).toBe(1);
+        await pick(page, 'a-1');
+        await expect.poll(async () => (await charges(page)).inscriptions).toBe(0);
+        const traits = (await charges(page)).traits;
+        expect([traits['a-1'], traits['a-2'], traits['c-1']]).toEqual(['conduit', 'conduit', null]);
+        // What the player sees: the inscribed backs carry the mark (`player-visible-board.ts`).
+        const shown = await page.evaluate(async () => {
+            const { playerVisibleTile } = await import('/src/shared/player-visible-board.ts');
+            const run = (await import('/src/renderer/store/useAppStore.ts')).useAppStore.getState().run!;
+            return run.board!.tiles.filter((tile) => tile.pairKey === 'a').map((tile) => playerVisibleTile(tile).tileTraitKind ?? null);
+        });
+        expect(shown).toEqual(['conduit', 'conduit']);
+    });
+
     test('crucible: turn a card, press Crucible, its pair melts and its element is recast', async ({ page }) => {
         await openRoom(page, 'crucible');
         await expect(page.getByTestId('tool-crucible')).toBeDisabled();

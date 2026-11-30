@@ -52,6 +52,23 @@ const glyphs: Partial<Record<StoreItemId, ReactElement>> = {
             <circle cx="20" cy="31" fill={GOLD_DARK} r="1.8" />
         </g>
     ),
+    // The trait charges (rules 115): a broom with two cards before it; a stylus over a card.
+    sweep: (
+        <g>
+            <path d="M30 4 L18 22" stroke={GOLD_DARK} strokeWidth="2" />
+            <path d="M18 22 L11 25 L7 34 L16 30 L19 23 Z" fill={GOLD} stroke={GOLD_DARK} strokeWidth="1" />
+            <rect fill={PARCHMENT} height="9" rx="1" stroke={INK} strokeWidth="0.8" width="6" x="24" y="26" />
+            <rect fill={PARCHMENT} height="9" rx="1" stroke={INK} strokeWidth="0.8" width="6" x="31" y="24" />
+        </g>
+    ),
+    inscribe: (
+        <g>
+            <rect fill={PARCHMENT} height="24" rx="2" stroke={INK} strokeWidth="1" width="17" x="6" y="10" />
+            <path d="M10 26 L18 26 M10 21 L14 21" stroke={INK} strokeWidth="1.2" />
+            <path d="M21 23 L33 9 L36 12 L24 26 L20 27 Z" fill={GOLD} stroke={GOLD_DARK} strokeWidth="1" />
+            <circle cx="14" cy="16" fill={CYAN} r="2" />
+        </g>
+    ),
     deep_pockets: (
         <g>
             <path d="M6 10 Q20 6 34 10 L34 30 Q20 26 6 30 Z" fill={PARCHMENT} stroke={INK} strokeWidth="1" />

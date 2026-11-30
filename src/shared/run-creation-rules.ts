@@ -22,6 +22,7 @@ import { buildBoard } from './board-build-rules';
 import { createPassAndPlayState } from './pass-and-play-rules';
 import { enterRealmFloor, openingRealmDoor } from './realm-rules';
 import { gateOmensFor, OMEN_DISCOVERY_FROM } from './run-signature-rules';
+import { traitCharges } from './trait-sighting';
 
 export interface CreateRunOptions {
     campPreference?: RunState['campPreference'];
@@ -154,6 +155,8 @@ export const createNewRun = (bestScore: number, options: CreateRunOptions = {}):
         stormGlassCharges: 0,
         misersPurseOffers: 0,
         stillBellCharges: 0,
+        // Rules 115 (`trait-charge-rules.ts`): the trait charges, bought at the stop; none in hand at the start, no card seen yet.
+        ...(traitCharges({ runRulesVersion: rulesVersion }) ? { sweepCharges: 0, inscribeCharges: 0, sightedTileIds: [], sweepsThisFloor: 0, inscriptionsThisFloor: 0 } : {}),
         meteorArmed: false,
         peekRevealedTileIds: [],
         undoUsesThisFloor: 1,

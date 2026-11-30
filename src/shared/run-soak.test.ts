@@ -5,6 +5,7 @@ import { descentLengthFor } from './descent-length-rules';
 import { createNewRun } from './game';
 import { flagRelicValues, INFORMED_SOAK_PLAYERS, SOAK_INVARIANTS, SOAK_PLAYERS, soakActOf, soakPoolPurchases, soakRelicMeasure, soakRun, storeRelicPool, type SoakRelicValue, type SoakStoreArm } from './run-soak';
 import { relicRarity, STOP_CHOICE_FROM } from './stop-choice-rules';
+import { TRAIT_CHARGES_FROM } from './trait-sighting';
 import { RELIC_IDS } from './run-relic-rules';
 
 const SOAK_SEEDS = Number(process.env.RUN_SOAK_SEEDS ?? 12);
@@ -339,6 +340,28 @@ describe('the relic-value instruments (R7, R9, R14)', () => {
         const runsOf = (reports: ReturnType<typeof play>) => JSON.stringify(reports.map((report) => [report.floorsCleared, report.purchases, report.goldAtEnd]));
         expect(runsOf(noRanks)).not.toBe(runsOf(normal));
         expect(runsOf(noChoices)).not.toBe(runsOf(normal));
+    }, 300_000);
+
+    it('buys and spends the trait charges (rules 115), counts them, and the no-charges arm sells neither', () => {
+        // Informed players at today's rules, where the charges are on the shelf; the planned buy takes one of each with what is left.
+        const play = (storeArm: SoakStoreArm, player: 'informed-careful' | 'informed-average') =>
+            Array.from({ length: 6 }, (_unused, index) => soakRun({ seed: 23_011 + index * 7_919, player: INFORMED_SOAK_PLAYERS[player], playerName: player, maxFloors: 18, storeArm }));
+        const normal = [...play('normal', 'informed-careful'), ...play('normal', 'informed-average')];
+        const without = play('no-charges', 'informed-careful');
+        for (const reports of [normal, without]) expect(reports.flatMap((report) => report.violations)).toEqual([]);
+        const total = (reports: typeof normal, read: (report: (typeof normal)[number]) => number): number => reports.reduce((sum, report) => sum + read(report), 0);
+        expect(total(normal, (r) => r.sweepsBought), 'no run bought a sweep').toBeGreaterThan(0);
+        expect(total(normal, (r) => r.sweepsUsed), 'no run spent a sweep').toBeGreaterThan(0);
+        expect(total(normal, (r) => r.inscriptionsBought), 'no run bought an inscription').toBeGreaterThan(0);
+        expect(total(normal, (r) => r.inscriptionsUsed), 'no run spent an inscription').toBeGreaterThan(0);
+        expect(total(without, (r) => r.sweepsBought + r.inscriptionsBought + r.sweepsUsed + r.inscriptionsUsed)).toBe(0);
+        // The bypass guard's counts: matched pairs, and of them those with a half never seen.
+        const memories = normal.flatMap((report) => (report.memory ? [report.memory] : []));
+        expect(memories.reduce((sum, memory) => sum + memory.pairsMatched, 0)).toBeGreaterThan(0);
+        expect(memories.every((memory) => memory.unseenMatched <= memory.pairsMatched && memory.pairsMatched <= memory.pairsGone)).toBe(true);
+        // Older rules shelve neither, so a rules-114 run buys none.
+        const old = soakRun({ seed: 23_011, player: INFORMED_SOAK_PLAYERS['informed-careful'], playerName: 'informed-careful', maxFloors: 12, rulesVersion: TRAIT_CHARGES_FROM - 1 });
+        expect(old.sweepsBought + old.inscriptionsBought + old.sweepsUsed + old.inscriptionsUsed).toBe(0);
     }, 300_000);
 
     it('records every stop: its act, its shelf, what was bought and what was passed over', () => {

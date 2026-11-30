@@ -89,7 +89,7 @@ describe('every mechanic answers for itself', () => {
         // each exempt with the soak as its proof rather than counted, because no census player shops.
         // 53 to 56 on 2026-09-30: realm weather, omens and realm travel, exempt with the soak as proof.
         // 92 on 2026-11-27: relics that decide the run (rules 109), exempt with the soak as proof.
-        expect(gameplayInteractionGraph.mechanics.length).toBe(92);
+        expect(gameplayInteractionGraph.mechanics.length).toBe(94);
         /*
          * Nothing is blind by family any more: every remaining mechanic carries its own argued
          * exemption. Ten of them.

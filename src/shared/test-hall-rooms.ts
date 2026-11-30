@@ -29,7 +29,7 @@ import { FLURRY_FROM, flurryPress } from './flurry-rules';
 import { canAimMeteor, callMeteor } from './meteor-rules';
 import { applyMissBudget, missBankCap, missesLeft, missBankFloorGrant } from './miss-bank';
 import { canReprise, reprise } from './reprise-rules';
-import { buyStoreItem, isStoreStopFloor, rerollPrice, rerollStopShelf, runGold, sellRelic, setAsideRelic, stopShelfRelics, storeOffer, storePrice, type StoreItemId } from './run-store-rules';
+import { buyStoreItem, isStoreStopFloor, rerollPrice, rerollStopShelf, rollStoreStock, runGold, sellRelic, setAsideRelic, stopShelfRelics, storeOffer, storePrice, type StoreItemId } from './run-store-rules';
 import { canSetAsideRelic, relicSellValue, STOP_CHOICE_FROM, STOP_SHELF_RELICS, worksWithHeld } from './stop-choice-rules';
 import { COMBO_CLEAR_GOLD_PER_STEP, COMBO_RUNG_GOLD_FROM_111, RELIC_PRICE_SCALE, SCARCE_GOLD_FROM, SCARCE_PAR_GOLD_CAP, STOP_INTEREST_CAP, stopInterestFor, SUPPLY_PRICE_SCALE } from './scarce-gold-rules';
 import { applyFusion, AWAKENING_FROM, buildPaidGold, FUSION_PRICE, FUSIONS_FROM, HEART_AWAKENS_AT, interestFor, isAwake, isSnowballRelicId, relicScoreMultiplier, SNOWBALL_RELICS_FROM } from './snowball-relic-rules';
@@ -68,6 +68,8 @@ import { RELIC_POOL_FROM } from './relic-pool-rules';
 import { BONE_HEART_SHOWS_FROM_114, CARTOGRAPHERS_PIN_CARDS, CINDER_HEART_LIT_FROM_114 } from './relic-pool-board';
 import { lastRelicTriggerSeq } from './relic-trigger-log';
 import { CONDUIT_COIL_CARDS } from './relic-pool-trait';
+import { applyInscribe, applySweep, inscribeBlocked, sweepBlocked } from './trait-charge-rules';
+import { sightedTileIds, TRAIT_CHARGES_FROM } from './trait-sighting';
 
 /**
  * The test hall: one small authored room per mechanic, the game-dev "flat" where every system can
@@ -249,6 +251,12 @@ export type TestHallRoomId =
     | 'lead-apron'
     | 'conduit-coil'
     | 'stasis-anchor'
+    | 'sweep'
+    | 'sweep-last-pair'
+    | 'sweep-no-pair'
+    | 'inscribe'
+    | 'inscribe-unseen'
+    | 'stop-trait-charges'
     | 'sticky-fingers'
     | 'skittish'
     | 'lantern'
@@ -336,6 +344,12 @@ export type TestHallStep =
     | { readonly do: 'flurry'; readonly a: string; readonly b: string }
     | { readonly do: 'flip'; readonly tileId: string }
     | { readonly do: 'bomb' }
+    /** The trait charges (`trait-charge-rules.ts`, rules 115): spend a Sweep on a trait, or an Inscription on a card's pair. */
+    | { readonly do: 'sweep'; readonly trait: TileTraitKind }
+    | { readonly do: 'inscribe'; readonly tileId: string; readonly trait: TileTraitKind }
+    /** The same, where the rules must refuse: the step plays only when the charge is not spent (an accepted one fails it). */
+    | { readonly do: 'sweep-refused'; readonly trait: TileTraitKind }
+    | { readonly do: 'inscribe-refused'; readonly tileId: string; readonly trait: TileTraitKind }
     | { readonly do: 'crucible' }
     | { readonly do: 'stormGlass' }
     | { readonly do: 'takePurse' }
@@ -3211,6 +3225,108 @@ const BASE_TEST_HALL_ROOMS: readonly TestHallRoom[] = [
             { step: { do: 'flip', tileId: 'a-1' }, says: 'the next flip puts the shown card out', expect: (r) => (r.lanternLitTileIds.length === 0 ? null : `lit ${r.lanternLitTileIds.join(',')}`) }
         ]
     },
+    // The trait charges (rules 115, `trait-charge-rules.ts`): bought at the stop, spent on the board.
+    {
+        id: 'sweep',
+        title: 'Sweep: a pair of the trait you name leaves the board',
+        mechanic: 'From rules 115 a Sweep names a trait, and one face-down pair carrying it leaves the board at once: no flip, no turn, no miss, no score. It takes a pair you have not turned a card of, when there is one.',
+        graphMechanicIds: ['power.sweep', 'trait.heavy'],
+        tryThis: 'Pairs a and e are Heavy (their backs do not say so). Peek at a card of a, then press Sweep and name Heavy: pair e goes, the one you knew nothing of, and a stays for you to match. With no sweep left, the tool stays dark.',
+        build: () => room(TRAIT_RELIC_FLOOR, { run: { sweepCharges: 1, peekCharges: 1, runRulesVersion: TRAIT_CHARGES_FROM }, tiles: (tiles) => withTrait('e', 'heavy')(withTrait('a', 'heavy')(tiles)) }),
+        script: [
+            { step: { do: 'peek', tileId: 'a-1' }, says: 'a-1 is turned, so pair a is half known; no face-down back shows a trait', expect: (r) => (sightedTileIds(r).includes('a-1') && r.board!.tiles.filter((t) => t.state === 'hidden').every((t) => playerVisibleTile(t).tileTraitKind === undefined) ? null : `sighted ${sightedTileIds(r).join(',')}`) },
+            {
+                step: { do: 'sweep', trait: 'heavy' },
+                says: 'the sweep takes pair e, the Heavy pair not yet seen, and costs nothing else',
+                expect: expectAll(isGone('e'), isStanding('a'), costsNothing, (r, b) => (r.stats.totalScore === b.stats.totalScore && r.sweepCharges === 0 && r.board!.matchedPairs === b.board!.matchedPairs + 1 ? null : `score ${b.stats.totalScore} -> ${r.stats.totalScore}, sweeps ${r.sweepCharges}, pairs ${r.board!.matchedPairs}`))
+            },
+            { step: { do: 'sweep-refused', trait: 'heavy' }, says: 'with no sweep left, nothing more goes', expect: (r) => (sweepBlocked(r, 'heavy') === 'charges' && standing(r, 'a') ? null : `blocked ${sweepBlocked(r, 'heavy')}`) }
+        ]
+    },
+    {
+        id: 'sweep-last-pair',
+        title: 'Sweep and the last pair',
+        mechanic: 'A Sweep never takes the floor\'s last pair, whatever its trait: that pair is the clear, and the clear is a match.',
+        graphMechanicIds: ['power.sweep', 'objective.floor_clear'],
+        tryThis: 'One Heavy pair and a joker left, a sweep in hand: Sweep stays dark. Match the pair instead.',
+        build: () =>
+            room(['a:e b:t', 'a:e b:t'], {
+                run: { sweepCharges: 1, runRulesVersion: TRAIT_CHARGES_FROM },
+                board: { matchedPairs: 1, rows: 3 },
+                tiles: (tiles) => [...withTrait('b', 'heavy')(tiles).map((t) => (t.pairKey === 'a' ? { ...t, state: 'matched' as const } : t)), tile('joker', WILD_PAIR_KEY, 'bone')]
+            }),
+        script: [
+            { step: { do: 'sweep-refused', trait: 'heavy' }, says: 'the sweep has no target on the last pair', expect: (r) => (sweepBlocked(r, 'heavy') === 'last_pair' && standing(r, 'b') && r.sweepCharges === 1 ? null : `blocked ${sweepBlocked(r, 'heavy')}, sweeps ${r.sweepCharges}`) },
+            { step: { do: 'match', pairKey: 'b' }, says: 'the pair is matched the way a floor ends', expect: isGone('b') }
+        ]
+    },
+    {
+        id: 'sweep-no-pair',
+        title: 'Sweep names a trait the board holds',
+        mechanic: 'A Sweep of a trait no face-down pair carries does nothing and keeps the charge; the tool says why. A trait the board does carry still sweeps.',
+        graphMechanicIds: ['power.sweep', 'trait.stasis', 'trait.conduit'],
+        tryThis: 'Only pair c carries a trait, Conduit. Press Sweep: Stasis, Echo and Heavy are greyed, no face-down pair carries them. Name Conduit: pair c goes.',
+        build: () => room(TRAIT_RELIC_FLOOR, { run: { sweepCharges: 1, runRulesVersion: TRAIT_CHARGES_FROM }, tiles: withTrait('c', 'conduit') }),
+        script: [
+            { step: { do: 'sweep-refused', trait: 'stasis' }, says: 'no Stasis pair: the sweep is kept', expect: (r) => (sweepBlocked(r, 'stasis') === 'no_pair' && r.sweepCharges === 1 ? null : `blocked ${sweepBlocked(r, 'stasis')}, sweeps ${r.sweepCharges}`) },
+            { step: { do: 'sweep', trait: 'conduit' }, says: 'the Conduit pair goes', expect: expectAll(isGone('c'), costsNothing) }
+        ]
+    },
+    {
+        id: 'inscribe',
+        title: 'Inscription: write a trait onto a pair you have seen',
+        mechanic: `From rules 115 an Inscription writes Echo, Conduit or Stasis onto a face-down pair whose two cards you have turned this floor. The pair then plays by that trait, its backs show the mark you wrote (a dealt trait stays on the face), and so does a relic that reads it: with the Conduit Coil, an inscribed Conduit match lights ${CONDUIT_COIL_CARDS} cards beside it.`,
+        graphMechanicIds: ['power.inscribe', 'trait.conduit', 'inventory.deciding_relics'],
+        tryThis: `You hold the Conduit Coil and an inscription. Peek at both cards of pair a, inscribe it Conduit, then match it: ${CONDUIT_COIL_CARDS} cards beside it light up.`,
+        build: () => room(TRAIT_RELIC_FLOOR, { run: { relics: ['conduit_coil'], inscribeCharges: 1, peekCharges: 2, runRulesVersion: TRAIT_CHARGES_FROM } }),
+        script: [
+            { step: { do: 'peek', tileId: 'a-1' }, says: 'one card of a turned', expect: (r) => (sightedTileIds(r).includes('a-1') ? null : 'a-1 not sighted') },
+            { step: { do: 'peek', tileId: 'a-2' }, says: 'both cards of a turned', expect: (r) => (inscribeBlocked(r, 'a-1', 'conduit') === null ? null : `blocked ${inscribeBlocked(r, 'a-1', 'conduit')}`) },
+            {
+                step: { do: 'inscribe', tileId: 'a-1', trait: 'conduit' },
+                says: 'pair a now carries Conduit, and the inscription cost nothing else',
+                expect: expectAll(costsNothing, (r) => (r.board!.tiles.filter((t) => t.pairKey === 'a').every((t) => t.tileTraitKind === 'conduit' && playerVisibleTile(t).tileTraitKind === 'conduit') && r.inscribeCharges === 0 ? null : 'pair a is not Conduit, or its backs do not show it'))
+            },
+            { step: { do: 'match', pairKey: 'a' }, says: 'the inscribed Conduit match lights its neighbours through the Coil', expect: expectAll(litBeside('a', CONDUIT_COIL_CARDS), poolTold('conduit_coil', 'light', CONDUIT_COIL_CARDS)) }
+        ]
+    },
+    {
+        id: 'inscribe-unseen',
+        title: 'Inscription asks for a pair you have seen',
+        mechanic: 'An Inscription refuses a pair one of whose cards you have not turned this floor, and it never writes Heavy (a second life at risk that no relic pays for). Echo on a seen pair pays a peek when matched.',
+        graphMechanicIds: ['power.inscribe', 'trait.echo', 'trait.heavy'],
+        tryThis: 'Peek at a-1 only and try to inscribe pair a: refused. Peek at a-2 too: Heavy is still refused, Echo is written, and matching a gives a peek back.',
+        build: () => room(TRAIT_RELIC_FLOOR, { run: { inscribeCharges: 1, peekCharges: 2, runRulesVersion: TRAIT_CHARGES_FROM } }),
+        script: [
+            { step: { do: 'peek', tileId: 'a-1' }, says: 'one card of a turned', expect: (r) => (sightedTileIds(r).includes('a-1') ? null : 'a-1 not sighted') },
+            { step: { do: 'inscribe-refused', tileId: 'a-1', trait: 'echo' }, says: 'half a pair seen is refused, and the charge is kept', expect: (r) => (inscribeBlocked(r, 'a-1', 'echo') === 'unseen' && r.inscribeCharges === 1 ? null : `blocked ${inscribeBlocked(r, 'a-1', 'echo')}`) },
+            { step: { do: 'peek', tileId: 'a-2' }, says: 'both cards of a turned', expect: (r) => (inscribeBlocked(r, 'a-1', 'echo') === null ? null : `blocked ${inscribeBlocked(r, 'a-1', 'echo')}`) },
+            { step: { do: 'inscribe-refused', tileId: 'a-1', trait: 'heavy' }, says: 'Heavy is never written', expect: (r) => (inscribeBlocked(r, 'a-1', 'heavy') === 'trait' ? null : `blocked ${inscribeBlocked(r, 'a-1', 'heavy')}`) },
+            { step: { do: 'inscribe', tileId: 'a-2', trait: 'echo' }, says: 'Echo is written onto both cards of a', expect: (r) => (r.board!.tiles.filter((t) => t.pairKey === 'a').every((t) => t.tileTraitKind === 'echo') ? null : 'pair a is not Echo') },
+            { step: { do: 'match', pairKey: 'a' }, says: 'the inscribed Echo match gives a peek back', expect: (r, b) => (r.peekCharges === b.peekCharges + 1 ? null : `peeks ${b.peekCharges} -> ${r.peekCharges}`) }
+        ]
+    },
+    {
+        id: 'stop-trait-charges',
+        title: 'The stop sells the trait charges',
+        mechanic: 'From rules 115 every stop shelves a Sweep and an Inscription beside the miss, the peek and the bomb, each dearer for every one already bought this run. A rules-114 stop shelves neither.',
+        graphMechanicIds: ['progression.store_stop', 'power.sweep', 'power.inscribe', 'economy.gold'],
+        tryThis: 'Clear floor 3 with a full purse. Buy a sweep and an inscription: each joins the dock. The next sweep costs more.',
+        build: () => room(['a:e b:t', 'b:t a:e'], { level: 3, run: { gold: 400, runRulesVersion: TRAIT_CHARGES_FROM } }),
+        script: [
+            {
+                step: { do: 'clear' },
+                says: 'the stop opens with a sweep and an inscription on its shelf; a rules-114 stop has neither',
+                expect: (r) => (r.status === 'levelComplete' && r.storeStock?.includes('sweep') && r.storeStock.includes('inscribe') && !rollStoreStock(r.runSeed, 3, [], TRAIT_CHARGES_FROM - 1).some((id) => id === 'sweep' || id === 'inscribe') ? null : `status ${r.status}, shelf ${(r.storeStock ?? []).join('/')}`)
+            },
+            {
+                step: { do: 'buy', item: 'sweep' },
+                says: 'a sweep is bought, and the next costs more',
+                expect: (r, b) => (r.sweepCharges === 1 && runGold(b) - runGold(r) === storePrice(b, 'sweep') && storePrice(r, 'sweep') > storePrice(b, 'sweep') ? null : `sweeps ${r.sweepCharges}, gold ${runGold(b)} -> ${runGold(r)}`)
+            },
+            { step: { do: 'buy', item: 'inscribe' }, says: 'an inscription is bought', expect: (r, b) => (r.inscribeCharges === 1 && runGold(b) - runGold(r) === storePrice(b, 'inscribe') ? null : `inscriptions ${r.inscribeCharges}`) }
+        ]
+    },
     {
         id: 'sticky-fingers',
         title: 'Sticky fingers',
@@ -4634,6 +4750,18 @@ export const playTestHallStep = (run: RunState, step: TestHallStep): RunState | 
             const target = bombTargetTileId(run);
             return target ? applyBomb(run, target) : null;
         }
+        case 'sweep': {
+            const swept = applySweep(run, step.trait);
+            return swept === run ? null : swept;
+        }
+        case 'sweep-refused':
+            return sweepBlocked(run, step.trait) !== null && applySweep(run, step.trait) === run ? run : null;
+        case 'inscribe': {
+            const inscribed = applyInscribe(run, step.tileId, step.trait);
+            return inscribed === run ? null : inscribed;
+        }
+        case 'inscribe-refused':
+            return inscribeBlocked(run, step.tileId, step.trait) !== null && applyInscribe(run, step.tileId, step.trait) === run ? run : null;
         case 'stillBell':
             return applyStillBell(run)?.run ?? null;
         case 'cashIn':

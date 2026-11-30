@@ -38,8 +38,10 @@ import { applyStormGlass, canBreakStormGlass } from './storm-glass-rules';
 import { runNonNegativeInteger } from './run-number-guards';
 import { applyCrucible, crucibleTargetTileId } from './crucible-rules';
 import { applyBomb, applyPeek, applyShuffle, bombTargetTileId } from './board-power-actions';
+import { applyInscribe, applySweep, inscribableTileIds, inscribeBlocked, sweepableTraits, sweepablePairs, SWEEP_TRAITS } from './trait-charge-rules';
+import { sightedTileIds } from './trait-sighting';
 import { COLOSSUS_BREAK_PAIRS, COLOSSUS_CHIPS_PER_HIT, COLOSSUS_MAX_SPLIT_PAIRS } from './colossus-rules';
-import { GAME_RULES_VERSION, type BoardState, type RelicId, type RunState, type Tile, type TileSuit } from './contracts';
+import { GAME_RULES_VERSION, type BoardState, type RelicId, type RunState, type Tile, type TileSuit, type TileTraitKind } from './contracts';
 import { inspectBoardFairness, allBoardCards } from './board-inspection';
 import { advanceToNextLevel, createNewRun, createWildRun, flipTile, resolveBoardTurn } from './game';
 import { studyWithFlurry } from './flurry-rules';
@@ -48,7 +50,7 @@ import { runComboHeatPerks } from './combo-heat-perks';
 import { hasMutator } from './mutators';
 import { gildedChainGold, hasRelic, isCampUpgrade, usesCampUpgrades, heldRelicIds, isRelicId, relicRank, relicSlotsFull, RELIC_IDS, RELIC_SLOTS, RELIC_SLOTS_FROM } from './run-relic-rules';
 import { createMulberry32, hashStringToSeed, pickRngIndex } from './rng';
-import { buyStoreItem, isStocked, isStoreStopFloor, poolRelicShelved, rerollPrice, rerollStopShelf, rollStoreStock, runGold, sellRelic, setAsideRelic, stopShelfRelics, storeOffer, type StoreItemId, type StoreOfferRow } from './run-store-rules';
+import { buyStoreItem, isStocked, isStoreStopFloor, poolRelicShelved, rerollPrice, rerollStopShelf, rollStoreStock, runGold, sellRelic, setAsideRelic, stopShelfRelics, storeOffer, storePurchaseCount, type StoreItemId, type StoreOfferRow } from './run-store-rules';
 import { canSetAsideRelic, relicSellValue, stopChoice } from './stop-choice-rules';
 import { scarceGold, STOP_INTEREST_CAP, STOP_INTEREST_PER } from './scarce-gold-rules';
 import { essenceOf, focusOf, isElementalStoreId, storeElement } from './elemental-loot-rules';
@@ -190,12 +192,13 @@ export const INFORMED_SOAK_PLAYERS: Readonly<Record<'informed-average' | 'inform
  * this stop's shelf ranks up as before); `no-choices` is the normal store but the soak never rerolls, sells or sets
  * aside; `no-ranks-no-choices` is both, so the two parts' overlap can be read.
  */
-export type SoakStoreArm = 'normal' | 'none' | 'consumables' | 'relics' | 'no-held-ranks' | 'no-choices' | 'no-ranks-no-choices';
-export const SOAK_STORE_ARMS: readonly SoakStoreArm[] = ['none', 'consumables', 'relics', 'normal', 'no-held-ranks', 'no-choices', 'no-ranks-no-choices'];
+export type SoakStoreArm = 'normal' | 'none' | 'consumables' | 'relics' | 'no-held-ranks' | 'no-choices' | 'no-ranks-no-choices' | 'no-charges';
+/** `no-charges` (rules 115): the normal shelves without the Sweep and the Inscription, for the charges' paired difference. */
+export const SOAK_STORE_ARMS: readonly SoakStoreArm[] = ['none', 'consumables', 'relics', 'normal', 'no-held-ranks', 'no-choices', 'no-ranks-no-choices', 'no-charges'];
 
 /** The arm's shelves: the split arms sell what `normal` sells. */
 const shelfArm = (arm: SoakStoreArm): 'normal' | 'none' | 'consumables' | 'relics' =>
-    arm === 'no-held-ranks' || arm === 'no-choices' || arm === 'no-ranks-no-choices' ? 'normal' : arm;
+    arm === 'no-held-ranks' || arm === 'no-choices' || arm === 'no-ranks-no-choices' || arm === 'no-charges' ? 'normal' : arm;
 const armHidesHeldRanks = (arm: SoakStoreArm): boolean => arm === 'no-held-ranks' || arm === 'no-ranks-no-choices';
 /** Whether the soak's players use the rules-113 stop's reroll, sale and set-aside in this arm. */
 export const soakArmChooses = (arm: SoakStoreArm): boolean => arm !== 'no-choices' && arm !== 'no-ranks-no-choices';
@@ -206,6 +209,7 @@ export const isHeldRankRow = (run: RunState, row: Pick<StoreOfferRow, 'id'>): bo
 
 const armSells = (arm: SoakStoreArm, row: Pick<StoreOfferRow, 'kind' | 'id'>, run?: RunState): boolean => {
     if (run && armHidesHeldRanks(arm) && isHeldRankRow(run, row)) return false;
+    if (arm === 'no-charges' && (row.id === 'sweep' || row.id === 'inscribe')) return false;
     const shelves = shelfArm(arm);
     return shelves === 'normal' || (shelves === 'relics' ? row.kind === 'relic' : shelves === 'consumables' ? row.kind !== 'relic' : false);
 };
@@ -249,7 +253,30 @@ export const planStorePurchase = (run: RunState, arm: SoakStoreArm): StoreOfferR
     if (find('miss')) return find('miss');
     if (run.peekCharges < 3 && find('peek')) return find('peek');
     if (run.bombCharges < 1 && find('bomb')) return find('bomb');
+    // The trait charges (rules 115): one of each in hand, bought with what the plan above leaves.
+    if (runNonNegativeInteger(run.sweepCharges) < 1 && find('sweep')) return find('sweep');
+    if (runNonNegativeInteger(run.inscribeCharges) < 1 && find('inscribe')) return find('inscribe');
     return null;
+};
+
+/**
+ * The trait a soak player sweeps at the top of a turn (rules 115), or null to keep the charge: Heavy first, whose miss costs
+ * a second life (unless the Lead Apron is held), then the trait with the most face-down pairs, never one a held relic pays
+ * for (the Conduit Coil's Conduit, the Stasis Anchor's Stasis). Spent only with four pairs or more left, so it thins a board.
+ */
+export const soakSweepTrait = (run: RunState): TileTraitKind | null => {
+    const traits = sweepableTraits(run).filter((trait) => !(trait === 'conduit' && hasRelic(run, 'conduit_coil')) && !(trait === 'stasis' && hasRelic(run, 'stasis_anchor')));
+    if (traits.length === 0 || !run.board || run.board.pairCount - run.board.matchedPairs < 4) return null;
+    if (traits.includes('heavy') && !hasRelic(run, 'lead_apron')) return 'heavy';
+    return [...traits].sort((a, b) => sweepablePairs(run, b).length - sweepablePairs(run, a).length || SWEEP_TRAITS.indexOf(a) - SWEEP_TRAITS.indexOf(b))[0]!;
+};
+
+/** The pair and trait a soak player inscribes (rules 115): the trait a held relic pays for (Conduit, then Stasis), else Echo, on the first pair it can mark. */
+export const soakInscription = (run: RunState): { tileId: string; trait: TileTraitKind } | null => {
+    const tileId = inscribableTileIds(run)[0];
+    if (!tileId) return null;
+    const trait: TileTraitKind = hasRelic(run, 'conduit_coil') ? 'conduit' : hasRelic(run, 'stasis_anchor') ? 'stasis' : 'echo';
+    return { tileId, trait };
 };
 
 /**
@@ -521,6 +548,9 @@ export interface SoakMemoryReport {
     pairsGone: number;
     unrememberedPairs: number;
     unseenPairs: number;
+    /** G8 with the trait charges (rules 115): pairs gone on a turn's resolve (matched, or popped by it), and those with a half never seen. A bomb's, a sweep's or a melt's pair is not counted here. */
+    pairsMatched: number;
+    unseenMatched: number;
     peeks: number;
     /** Cards a study fixed, summed, and studies. */
     studyFixed: number;
@@ -544,6 +574,11 @@ export interface SoakRunReport {
     ended: string;
     purchases: number;
     bombsUsed: number;
+    /** The trait charges (rules 115): bought, and spent on the board. */
+    sweepsBought: number;
+    sweepsUsed: number;
+    inscriptionsBought: number;
+    inscriptionsUsed: number;
     /** Curios matched (`curio-rules.ts`) and crucibles melted, every one the run was given. */
     curiosClaimed: number;
     cruciblesUsed: number;
@@ -897,6 +932,8 @@ export const SOAK_INVARIANTS: Readonly<Record<string, Check>> = {
             ['peekCharges', run.peekCharges],
             ['flashPairCharges', run.flashPairCharges],
             ['bombCharges', run.bombCharges],
+            ['sweepCharges', run.sweepCharges ?? 0],
+            ['inscribeCharges', run.inscribeCharges ?? 0],
             ['crucibleCharges', run.crucibleCharges ?? 0],
             ['stormGlassCharges', run.stormGlassCharges ?? 0],
             ['stillBellCharges', run.stillBellCharges ?? 0],
@@ -983,6 +1020,38 @@ export const SOAK_INVARIANTS: Readonly<Record<string, Check>> = {
         if (run.stats.totalScore !== before.stats.totalScore) return 'a bomb paid score';
         if (run.bombCharges !== before.bombCharges - 1) return `bombs ${before.bombCharges} -> ${run.bombCharges}`;
         return null;
+    },
+    'a sweep costs one charge and takes one face-down pair of its trait, never the last: no turn, no miss and no score': (before, run, action) => {
+        if (!before?.board || !run.board || !action.startsWith('sweep:')) return null;
+        const trait = action.slice('sweep:'.length);
+        if (run.turnsThisFloor !== before.turnsThisFloor) return 'a sweep counted a turn';
+        if (run.stats.mismatches !== before.stats.mismatches) return 'a sweep counted a miss';
+        if (run.stats.totalScore !== before.stats.totalScore) return 'a sweep paid score';
+        if (runNonNegativeInteger(run.sweepCharges) !== runNonNegativeInteger(before.sweepCharges) - 1) return `sweeps ${before.sweepCharges} -> ${run.sweepCharges}`;
+        // On a Layers floor the cell takes the card beneath and the swept card leaves the grid (`board-layers-rules.ts`): gone counts as taken.
+        const taken = before.board.tiles.filter((tile) => tile.state === 'hidden' && (run.board!.tiles.find((after) => after.id === tile.id)?.state ?? 'removed') === 'removed');
+        if (taken.length !== 2 || taken[0]!.pairKey !== taken[1]!.pairKey || taken.some((tile) => tile.tileTraitKind !== trait)) return `swept ${taken.map((tile) => `${tile.id}:${tile.tileTraitKind}`).join(',')} for ${trait}`;
+        return run.status === 'playing' && run.board.tiles.some((tile) => tile.state === 'hidden' && !isSingletonUtilityPairKey(tile.pairKey)) ? null : `a sweep left the floor ${run.status} with nothing to match`;
+    },
+    'an inscription marks a face-down pair both of whose cards were turned this floor, with a trait it may write, and costs nothing else': (before, run, action) => {
+        if (!before?.board || !run.board || !action.startsWith('inscribe:')) return null;
+        const [, tileId, trait] = action.split(':');
+        const pairKey = before.board.tiles.find((tile) => tile.id === tileId)?.pairKey;
+        const pair = before.board.tiles.filter((tile) => tile.pairKey === pairKey);
+        const seen = new Set(sightedTileIds(before));
+        if (pair.length !== 2 || pair.some((tile) => tile.state !== 'hidden' || tile.tileTraitKind != null || !seen.has(tile.id))) return `inscribed ${pair.map((tile) => `${tile.id}:${tile.state}:${tile.tileTraitKind ?? '-'}`).join(',')} (seen ${[...seen].join(',')})`;
+        if (trait === 'heavy' || inscribeBlocked(before, tileId!, trait as TileTraitKind) !== null) return `wrote ${trait}`;
+        if (!run.board.tiles.filter((tile) => tile.pairKey === pairKey).every((tile) => tile.tileTraitKind === trait)) return 'the pair does not carry the trait';
+        if (run.turnsThisFloor !== before.turnsThisFloor || run.stats.mismatches !== before.stats.mismatches || run.stats.totalScore !== before.stats.totalScore) return 'an inscription cost a turn, a miss or score';
+        return runNonNegativeInteger(run.inscribeCharges) === runNonNegativeInteger(before.inscribeCharges) - 1 ? null : `inscriptions ${before.inscribeCharges} -> ${run.inscribeCharges}`;
+    },
+    // A sighting may outlive its card's place in the board array (a Sleeper, a fold, a layer takes it out): it only ever grows on a floor.
+    'sightings start empty on every floor, and only grow on it': (before, run) => {
+        if (!before?.board || !run.board || run.sightedTileIds === undefined) return null;
+        if (before.board.level !== run.board.level) return run.status !== 'playing' && sightedTileIds(run).length > 0 ? `floor ${run.board.level} opened with ${sightedTileIds(run).length} sightings` : null;
+        const now = new Set(sightedTileIds(run));
+        const lost = sightedTileIds(before).filter((id) => !now.has(id));
+        return lost.length === 0 ? null : `sightings ${lost.join(',')} lost on the floor`;
     },
     'a crucible costs one charge and one pair: no turn, no miss and no score': (before, run, action) => {
         if (!before?.board || !run.board || action !== 'crucible') return null;
@@ -1502,7 +1571,7 @@ export const soakRun = ({
     const pick = <T>(items: readonly T[]): T => items[pickRngIndex(roll, items.length)]!;
     const memory = player.memory ? new SoakMemory(player.memory) : null;
     const memoryReport: SoakMemoryReport | null = memory
-        ? { rememberedTurns: 0, slips: 0, guessTurns: 0, guessMatches: 0, pairsGone: 0, unrememberedPairs: 0, unseenPairs: 0, peeks: 0, studyFixed: 0, studies: 0 }
+        ? { rememberedTurns: 0, slips: 0, guessTurns: 0, guessMatches: 0, pairsGone: 0, unrememberedPairs: 0, unseenPairs: 0, pairsMatched: 0, unseenMatched: 0, peeks: 0, studyFixed: 0, studies: 0 }
         : null;
     const reseedFloor = (level: number): void => {
         if (!memory) return;
@@ -1522,6 +1591,8 @@ export const soakRun = ({
     let turns = 0;
     let purchases = 0;
     let bombsUsed = 0;
+    let sweepsUsed = 0;
+    let inscriptionsUsed = 0;
     let cruciblesUsed = 0;
     let stormGlassesBroken = 0;
     let stillBellsRung = 0;
@@ -1717,7 +1788,12 @@ export const soakRun = ({
         for (const key of newlyGone) {
             memoryReport.pairsGone += 1;
             if (!rememberedAtTurnStart.has(key)) memoryReport.unrememberedPairs += 1;
-            if (board.tiles.some((tile) => tile.pairKey === key && !memory.seen.has(tile.id))) memoryReport.unseenPairs += 1;
+            const unseen = board.tiles.some((tile) => tile.pairKey === key && !memory.seen.has(tile.id));
+            if (unseen) memoryReport.unseenPairs += 1;
+            if (action === 'resolve') {
+                memoryReport.pairsMatched += 1;
+                if (unseen) memoryReport.unseenMatched += 1;
+            }
         }
     };
     openFloor(run);
@@ -2066,9 +2142,12 @@ export const soakRun = ({
                             if (fused) act(`fuse:${fusion.id}`, fused);
                         }
                     }
-                    // Shop like a player with a plan: buy what can be bought until the purse says no.
+                    // Shop like a player with a plan: buy what can be bought until the purse says no. The trait charges (rules 115) are
+                    // not in the draw: they would thin the shelf the shopper draws from (two more supplies against three relics and a
+                    // life; twelve careful seeds measured about three floors shallower than with the charges off the shelf). It takes one of
+                    // each it lacks afterwards.
                     for (let tries = 0; tries < 6; tries += 1) {
-                        const affordable = storeOffer(run).filter((row) => row.blocked === null && armSells(storeArm, row, run));
+                        const affordable = storeOffer(run).filter((row) => row.blocked === null && armSells(storeArm, row, run) && row.id !== 'sweep' && row.id !== 'inscribe');
                         if (affordable.length === 0) break;
                         const row = pick(affordable);
                         const bought = buyStoreItem(run, row.id);
@@ -2077,6 +2156,14 @@ export const soakRun = ({
                         if (isSnowballRelicId(row.id)) growingRelics += 1;
                         recordPurchase(run, row.id);
                         act(`buy:${row.id}`, bought);
+                    }
+                    for (const id of ['sweep', 'inscribe'] as const) {
+                        const held = id === 'sweep' ? run.sweepCharges : run.inscribeCharges;
+                        const row = runNonNegativeInteger(held) < 1 ? storeOffer(run).find((candidate) => candidate.id === id && candidate.blocked === null && armSells(storeArm, candidate, run)) : undefined;
+                        const bought = row ? buyStoreItem(run, id) : null;
+                        if (!bought) continue;
+                        purchases += 1;
+                        act(`buy:${id}`, bought);
                     }
                 }
                 if (choosing) {
@@ -2239,6 +2326,26 @@ export const soakRun = ({
                 continue;
             }
         }
+        // The trait charges (rules 115): a sweep thins the board, an inscription marks a pair both of whose cards were turned.
+        // Read off the run, never off the dice, so a rules-114 run draws exactly what it did.
+        const sweepTrait = soakSweepTrait(run);
+        if (sweepTrait) {
+            const swept = applySweep(run, sweepTrait);
+            if (swept !== run) {
+                sweepsUsed += 1;
+                act(`sweep:${sweepTrait}`, swept);
+                continue;
+            }
+        }
+        const inscription = soakInscription(run);
+        if (inscription) {
+            const inscribed = applyInscribe(run, inscription.tileId, inscription.trait);
+            if (inscribed !== run) {
+                inscriptionsUsed += 1;
+                act(`inscribe:${inscription.tileId}:${inscription.trait}`, inscribed);
+                continue;
+            }
+        }
         act('flip', flipTile(run, first.id));
         // A previously refused opener can leave one card up. This flip may already complete
         // that pair; resolve it before looking for a second hidden card (there may be none free).
@@ -2286,6 +2393,10 @@ export const soakRun = ({
         ended: run.status === 'gameOver' ? String(run.runEndReason) : run.status,
         purchases,
         bombsUsed,
+        sweepsBought: storePurchaseCount(run, 'sweep'),
+        sweepsUsed,
+        inscriptionsBought: storePurchaseCount(run, 'inscribe'),
+        inscriptionsUsed,
         curiosClaimed: runNonNegativeInteger(run.curiosClaimedThisRun),
         cruciblesUsed,
         stormGlassesBroken,

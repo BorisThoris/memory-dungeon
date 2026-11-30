@@ -406,13 +406,46 @@ Cinder and Bone Hearts reworked), each walked in a hall room; nine ship, eleven 
   no trait since 2026-10-08 (`player-visible-board.ts`, called by `GameScreen`), so a face-up trait card showed only a
   coloured border. The would-be back mark measured 5-6 px (a dot) and 5x2 px (a bar) at 1280x800 on floor 60. The
   mark is now drawn on the face, below the art, in the trait's colour on a dark plate (`traitMarkLayout.ts`; the back
-  keeps the same mark for a card that keeps its trait face down, which Inscription will need: the stripping applies to it).
+  keeps the same mark for a card that keeps its trait face down: an inscribed pair, the one exception rules 115 makes).
 - **The bar** (`e2e/traitMarkLegibility.ts`, run by `ui-fit-contract.spec.ts` at 1280x800 on floors 4 and 60): the
   mark spans at least 22 px (0.1 inch on the Deck's 215 ppi, about 22 arcminutes at 40 cm, ANSI/HFES 100's preferred
   character height), every glyph is at least 9 px thick (Valve's smallest Deck text) and glyphs stand 4 px apart.
 - **Measured at 1280x800, floor 60** (card 72-75 px wide): Conduit dot 24.7 px, Stasis bar 10.3x24.3, Heavy three bars
   10.5x24.6 (gap 4.7), Echo two dots 17.0 px (mark 38.6 px, gap 4.6). Floor 4 (card 120 px): 27-41 px marks. At
   1600x900 the marks grow with the card; on a 390x844 phone at floor 60 they are 16.6 px marks with 7 px bars.
+
+**ST-5 result, the charges half: rules 115, the trait charges (`trait-charge-rules.ts`, 2026-11-30).** The marks' size for
+the Deck is the other half, not here. Every stop shelves a **Sweep** (price 5 +2 a purchase, scaled like the bomb) and an
+**Inscription** (4 +2), spent through the dock.
+- **Sweep**: the player names a trait in a picker (a face-down card shows no trait, `player-visible-board.ts`, so there is no
+  card to aim at, and aiming through one would leak its hidden trait); one face-down pair of that trait leaves the bomb's way (no turn, miss
+  or score, never the floor's last pair, both cards must carry the trait; each trait greyed with "no face-down pair" when it cannot go, the tool with its reason). The pair is drawn
+  from the seed (`pickRngIndex`) among the pairs of that trait the player has not turned a card of, so the half-known pair is
+  left to be matched for its score and its link.
+- **Inscription**: writes Echo, Conduit or Stasis onto a plain face-down pair both of whose cards the player turned this floor
+  (a flip or a peek; the study does not count, or every pair would be "seen"). Probed four ways before offering: Echo pays a
+  peek, Conduit scores traited neighbours and fires the Conduit Coil, Stasis locks a traited neighbour and is the only way the
+  Stasis Anchor fires; none is ever worse than the plain pair. **Heavy is left out**: score does not end runs, so Heavy only
+  adds a life at risk, and the Lead Apron only refunds that life. It never overwrites a trait. An inscribed pair is the one exception to the face-down rule: its backs show the trait the
+  player wrote (`Tile.inscribed`, never set by a deal); a dealt trait stays on the face.
+- Rules-114 runs replay exactly: 96 soak runs (eight players, 12 seeds, 24 floors) hash identical before and after, and
+  `trait-charge-rules.test.ts` holds that a rules-114 run keeps no sighting and shelves no charge. Hall rooms `sweep`,
+  `sweep-last-pair`, `sweep-no-pair`, `inscribe`, `inscribe-unseen`, `stop-trait-charges`.
+- Measured on commit 70abb88b (after it only the bookkeeping, the Codex text and zero charges written at run creation changed;
+  `a1b9433d` for rules 114). **Pick shares** (`--relic-value`,
+  planned buyer, informed-average / informed-careful), rules 114 -> 115: default base Lead Apron 3/4% -> 4/4%, Conduit Coil
+  11/11% -> 11/11%, Stasis Anchor 1/1% -> 2/2% (LOW); base 777001 Lead Apron 4/3% -> 3/2% (the careful share now LOW), Coil 10/11% -> 11/11%, Anchor
+  2/1% -> 2/1% (LOW). The trait relics are picked, but the charges did not move their shares: no soak buyer values a relic by
+  the charges it holds (the planned buyer ranks by what a relic acts on, the value buyer by store-off gains).
+- **Store ablation** (200 paired seeds, `--legacy`, arms none/normal/no-charges): normal minus none, rules 114 -> 115:
+  informed-average +4.10 -> +4.96 [4.00, 5.96], informed-careful +10.36 -> +7.76, average +1.43 -> +1.25, careful +4.30 ->
+  +1.38; the no-charges arm at rules 115 reads +4.83, +7.79, +1.61, +1.85, so the move is the bump's reseed. **The charges
+  themselves** (normal minus no-charges): +0.14 [-0.72, 0.95], -0.04, -0.36, -0.47 floors: nothing measurable. Sweeps spent
+  0.8-2.0 a run by the informed players, inscriptions 0.6-1.3.
+- **Bypass guard** (G8): pairs matched with a half never seen, 1% (informed-average) and 2% (informed-careful) with the
+  charges and without them. It counts matched pairs, so it cannot see the Sweep itself: swept pairs were 0.4% (165 of 39,375)
+  and 0.5% (397 of 76,198) of the pairs that left the board.
+- `gate:warden-reach` passes (97/0 and 65/3 warden cleared/fell at 10% and 15% misses; 96/0 and 71/2 at rules 114).
 
 ST-0 is first because nothing else matters until the store changes the run. ST-2 and ST-3 together are the minimum
 that makes the store a decision. ST-4 is the content that makes it worth

@@ -1800,6 +1800,8 @@
                 "gold",
                 "storePurchases",
                 "bombCharges",
+                "sweepCharges",
+                "inscribeCharges",
                 "relics",
                 "peekCharges",
                 "shuffleCharges",
@@ -1811,6 +1813,8 @@
             ],
             "enables": [
                 "power.bomb",
+                "power.sweep",
+                "power.inscribe",
                 "inventory.relics"
             ],
             "blocks": [],
@@ -1850,6 +1854,81 @@
             "softlockGuards": [],
             "tests": [
                 "src/shared/board-power-actions.test.ts",
+                "src/shared/test-hall-rooms.test.ts",
+                "src/shared/run-soak.test.ts"
+            ]
+        },
+        {
+            "id": "power.sweep",
+            "label": "Sweep",
+            "kind": "power",
+            "role": "bought_trait_pair_thinning_resource",
+            "evidence": [
+                "src/shared/trait-charge-rules.ts",
+                "src/shared/gameplay-core.ts",
+                "src/renderer/components/runShellToolCatalog.ts"
+            ],
+            "reads": [
+                "sweepCharges",
+                "sweepsThisFloor",
+                "tileTraitKind",
+                "sightedTileIds",
+                "tileStates",
+                "pairKeys",
+                "runStatus"
+            ],
+            "writes": [
+                "sweepCharges",
+                "sweepsThisFloor",
+                "tileStates",
+                "matchedPairs",
+                "gameplayCommands",
+                "gameplayEvents"
+            ],
+            "enables": [
+                "objective.floor_clear"
+            ],
+            "blocks": [],
+            "softlockGuards": [],
+            "tests": [
+                "src/shared/trait-charge-rules.test.ts",
+                "src/shared/test-hall-rooms.test.ts",
+                "src/shared/run-soak.test.ts"
+            ]
+        },
+        {
+            "id": "power.inscribe",
+            "label": "Inscription",
+            "kind": "power",
+            "role": "bought_trait_mark_on_a_remembered_pair",
+            "evidence": [
+                "src/shared/trait-charge-rules.ts",
+                "src/shared/gameplay-core.ts",
+                "src/renderer/components/runShellToolCatalog.ts"
+            ],
+            "reads": [
+                "inscribeCharges",
+                "sightedTileIds",
+                "tileTraitKind",
+                "tileStates",
+                "pairKeys",
+                "runStatus"
+            ],
+            "writes": [
+                "inscribeCharges",
+                "tileTraitKind",
+                "gameplayCommands",
+                "gameplayEvents"
+            ],
+            "enables": [
+                "trait.echo",
+                "trait.conduit",
+                "trait.stasis"
+            ],
+            "blocks": [],
+            "softlockGuards": [],
+            "tests": [
+                "src/shared/trait-charge-rules.test.ts",
                 "src/shared/test-hall-rooms.test.ts",
                 "src/shared/run-soak.test.ts"
             ]
@@ -4215,6 +4294,42 @@
             "target": "power.bomb",
             "kind": "grants",
             "label": "bombs are bought"
+        },
+        {
+            "source": "progression.store_stop",
+            "target": "power.sweep",
+            "kind": "grants",
+            "label": "sweeps are bought"
+        },
+        {
+            "source": "progression.store_stop",
+            "target": "power.inscribe",
+            "kind": "grants",
+            "label": "inscriptions are bought"
+        },
+        {
+            "source": "power.sweep",
+            "target": "objective.floor_clear",
+            "kind": "enables",
+            "label": "takes a face-down pair of a named trait, never the last one"
+        },
+        {
+            "source": "power.sweep",
+            "target": "feedback.gameplay_hud",
+            "kind": "displays",
+            "label": "sweep tool and charges in the dock"
+        },
+        {
+            "source": "power.inscribe",
+            "target": "trait.conduit",
+            "kind": "modifies",
+            "label": "writes a trait onto a pair the player has seen both cards of"
+        },
+        {
+            "source": "power.inscribe",
+            "target": "feedback.gameplay_hud",
+            "kind": "displays",
+            "label": "inscription tool, its trait picker and the new mark on the pair"
         },
         {
             "source": "progression.store_stop",

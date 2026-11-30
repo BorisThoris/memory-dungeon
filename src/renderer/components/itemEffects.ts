@@ -121,6 +121,13 @@ export const itemEffectsFromEvents = (
             case 'board.bombed':
                 effects.push({ key, kind: 'bomb', tileIds: cardsOf(boardBefore ?? boardAfter, event.targetTileId) });
                 break;
+            // The trait charges (rules 115): a swept pair goes the bomb's way; an inscribed pair is marked like a pin, both cards.
+            case 'board.swept':
+                effects.push({ key, kind: 'bomb', tileIds: [...event.tileIds] });
+                break;
+            case 'board.inscribed':
+                effects.push({ key, kind: 'pin', tileIds: cardsOf(boardBefore ?? boardAfter, event.targetTileId) });
+                break;
             case 'run.relic_taken': {
                 // The purse opens over the board: its gold falls on the face-down cards.
                 const hidden = (boardAfter ?? boardBefore)?.tiles.filter((tile) => tile.state === 'hidden').map((tile) => tile.id) ?? [];

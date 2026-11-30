@@ -18,8 +18,8 @@ export interface MissBankGrant {
     floor: number;
     misses: number;
 }
-/** Bump when generation or player-visible gameplay rules change. 65: Wild runs follow the floor schedule, chaos set on top. 70: the Wanderers are dealt from floor 13 (`wanderer-rules.ts`). 71: the Fold (`board-fold-rules.ts`). 72: Layers (`board-layers-rules.ts`). 73: the miss bank grows with the floor (`miss-bank.ts`). 74: Layers off the restless hall (`board-layers-rules.ts`). 75: doors before act bosses, rewards by the door (`boss-reward-rules.ts`). 76: four relic slots (`run-relic-rules.ts`). 77: a ranked Tallow Candle and relic evolutions (`relic-evolution-rules.ts`). 78: the complete Warden (`warden-rules.ts`). 79: Carve (`carve-rules.ts`). 80: Masks (`mask-rules.ts`). 81: the Keeper of Halls (`keeper-rules.ts`). 82: the Cartographer (`cartographer-rules.ts`). 83: Reprise (`reprise-rules.ts`). 84: Sleepers (`sleeper-rules.ts`). 85: the Spiral (`spiral-rules.ts`). 86: the dungeon learns you (`learned-rule-rules.ts`). 87: the Dread spends on the families (`dread-composition-rules.ts`) and the Fold's rooms keep their weather (`realm-weather-rules.ts`). 88: a meteor on a Fold floor keeps to its room (`meteor-rules.ts`). 89: Hold, Carve and Reprise climb the Gate (`verb-staircase-rules.ts`). 90: a run's own Gate, its rooms' order and its omen (`run-signature-rules.ts`). 91: a Hold release always breaks (`hold-rules.ts`). 92: the Gate's omens grow with the runs played (`run-signature-rules.ts`). 93: the Descent is forty floors (`descent-length-rules.ts`). 94: match rules, Opposites first (`match-rule-rules.ts`). 95: Element pairs (`match-rule-rules.ts`). 96: Triples (`match-rule-rules.ts`). 97: Sequences (`match-rule-rules.ts`). 98: rule floors grow with depth (`match-rule-rules.ts`). 99: the Flurry (`flurry-rules.ts`). 100: the stop is yours again, and relics that grow (`snowball-relic-rules.ts`). 105: the crawl (rules 104) is retired; a turn is flip-two again. 106: the combo pays, the match at the ladder's multiplier and gold at its rungs (`combo-pay-rules.ts`). 107: a Colossus hit at Fever lands twice (`combo-pay-rules.ts`). 108: the Turncoat is no longer dealt (`odd-card-rules.ts`). 109: relics that decide the run (`relic-decide-rules.ts`). 110: the relic rework, every relic a trade-off that pays within two floors (`relic-rework-rules.ts`). 111: gold is scarce again, the combo the purse and interest the stop's rule (`scarce-gold-rules.ts`). 112: relics on a streak, the Tide Heart, Frenzy Dial and Tallow Candle recast and the Gambler's Purse on the shelf (`relic-streak-rules.ts`). 113: every stop a real choice, a rarity shelf with a relic that works with the build, reroll, sell and set one aside (`stop-choice-rules.ts`). 114: the relic pool rewrite, eighteen relics reserved and shelved once ready, the Cinder and Bone Hearts reworked once ready (`relic-pool-rules.ts`). */
-export const GAME_RULES_VERSION = 114;
+/** Bump when generation or player-visible gameplay rules change. 65: Wild runs follow the floor schedule, chaos set on top. 70: the Wanderers are dealt from floor 13 (`wanderer-rules.ts`). 71: the Fold (`board-fold-rules.ts`). 72: Layers (`board-layers-rules.ts`). 73: the miss bank grows with the floor (`miss-bank.ts`). 74: Layers off the restless hall (`board-layers-rules.ts`). 75: doors before act bosses, rewards by the door (`boss-reward-rules.ts`). 76: four relic slots (`run-relic-rules.ts`). 77: a ranked Tallow Candle and relic evolutions (`relic-evolution-rules.ts`). 78: the complete Warden (`warden-rules.ts`). 79: Carve (`carve-rules.ts`). 80: Masks (`mask-rules.ts`). 81: the Keeper of Halls (`keeper-rules.ts`). 82: the Cartographer (`cartographer-rules.ts`). 83: Reprise (`reprise-rules.ts`). 84: Sleepers (`sleeper-rules.ts`). 85: the Spiral (`spiral-rules.ts`). 86: the dungeon learns you (`learned-rule-rules.ts`). 87: the Dread spends on the families (`dread-composition-rules.ts`) and the Fold's rooms keep their weather (`realm-weather-rules.ts`). 88: a meteor on a Fold floor keeps to its room (`meteor-rules.ts`). 89: Hold, Carve and Reprise climb the Gate (`verb-staircase-rules.ts`). 90: a run's own Gate, its rooms' order and its omen (`run-signature-rules.ts`). 91: a Hold release always breaks (`hold-rules.ts`). 92: the Gate's omens grow with the runs played (`run-signature-rules.ts`). 93: the Descent is forty floors (`descent-length-rules.ts`). 94: match rules, Opposites first (`match-rule-rules.ts`). 95: Element pairs (`match-rule-rules.ts`). 96: Triples (`match-rule-rules.ts`). 97: Sequences (`match-rule-rules.ts`). 98: rule floors grow with depth (`match-rule-rules.ts`). 99: the Flurry (`flurry-rules.ts`). 100: the stop is yours again, and relics that grow (`snowball-relic-rules.ts`). 105: the crawl (rules 104) is retired; a turn is flip-two again. 106: the combo pays, the match at the ladder's multiplier and gold at its rungs (`combo-pay-rules.ts`). 107: a Colossus hit at Fever lands twice (`combo-pay-rules.ts`). 108: the Turncoat is no longer dealt (`odd-card-rules.ts`). 109: relics that decide the run (`relic-decide-rules.ts`). 110: the relic rework, every relic a trade-off that pays within two floors (`relic-rework-rules.ts`). 111: gold is scarce again, the combo the purse and interest the stop's rule (`scarce-gold-rules.ts`). 112: relics on a streak, the Tide Heart, Frenzy Dial and Tallow Candle recast and the Gambler's Purse on the shelf (`relic-streak-rules.ts`). 113: every stop a real choice, a rarity shelf with a relic that works with the build, reroll, sell and set one aside (`stop-choice-rules.ts`). 114: the relic pool rewrite, eighteen relics reserved and shelved once ready, the Cinder and Bone Hearts reworked once ready (`relic-pool-rules.ts`). 115: the trait charges, Sweep and Inscription bought at the stop and spent on the board (`trait-charge-rules.ts`). */
+export const GAME_RULES_VERSION = 115;
 /** Hard cap on life total during a run; HUD renders this many heart slots (PLAY-004 — honest max, not mock’s three). */
 export const MATCH_DELAY_MS = 850;
 export const FEATURED_OBJECTIVE_STREAK_BONUS_PER_STEP = 10;
@@ -479,6 +479,11 @@ export interface Tile {
     findableKind?: FindableKind;
     /** Optional lightweight pair modifier: adds match rewards or mismatch drawbacks without changing pair identity. */
     tileTraitKind?: TileTraitKind;
+    /**
+     * The trait charges (`trait-charge-rules.ts`, rules 115): the player wrote this pair's trait with an Inscription, so its
+     * back shows it (`player-visible-board.ts`). Never set by a deal.
+     */
+    inscribed?: boolean;
     /** A Turncoat (`odd-card-rules.ts`): this pair's element turns every turn, and this is what it turns to next. */
     turncoat?: TileSuit;
     /**
@@ -1097,7 +1102,7 @@ export interface RunState {
     strongestReactionThisRun?: number;
     missesSpentThisRun?: number;
     clearedTurnsRelativeToPar?: number;
-    storePurchases?: Partial<Record<'miss' | 'peek' | 'shuffle' | 'bomb' | RelicId | ElementalStoreId, number>>;
+    storePurchases?: Partial<Record<'miss' | 'peek' | 'shuffle' | 'bomb' | 'sweep' | 'inscribe' | RelicId | ElementalStoreId, number>>;
     /** Historical rules 55–57: essence finds and focus purchases. Not awarded in current runs. */
     elementalEssence?: ElementalPouch;
     elementalFocus?: ElementalPouch;
@@ -1108,7 +1113,7 @@ export interface RunState {
      * when the stop opens: six camp wares in rules 58, elemental recipes in rules 55–57, legacy stock before that.
      * Absent stock reads as that rule version's complete catalog.
      */
-    storeStock?: Array<'miss' | 'peek' | 'shuffle' | 'bomb' | RelicId | ElementalStoreId>;
+    storeStock?: Array<'miss' | 'peek' | 'shuffle' | 'bomb' | 'sweep' | 'inscribe' | RelicId | ElementalStoreId>;
     /** Relics bought in the store this run (`run-relic-rules.ts`), kept to the end of it. */
     relics?: RelicId[];
     /** The biggest single break's score this floor: what band N5 reads the largest break's share from. */
@@ -1190,6 +1195,18 @@ export interface RunState {
     relicLivesHeldThisFloor?: Partial<Record<RelicId, number>>;
     /** Relics on a streak (`relic-streak-rules.ts`, rules 112): Tide pairs the Tide Heart has shown on this floor. Reset on the stairs. */
     tideHeartShownThisFloor?: number;
+    /**
+     * The trait charges (`trait-charge-rules.ts`, rules 115), bought at the stop and spent on the board. A Sweep takes one
+     * face-down pair of a trait the player picks; an Inscription writes a trait onto a face-down pair both of whose cards the
+     * player has turned this floor. Absent before rules 115.
+     */
+    sweepCharges?: number;
+    inscribeCharges?: number;
+    /** Rules 115: the cards the player has turned face up this floor, by a flip or a peek (what an Inscription asks for). Reset on the stairs. */
+    sightedTileIds?: string[];
+    /** Rules 115: Sweeps and Inscriptions spent on this floor. Reset on the stairs. */
+    sweepsThisFloor?: number;
+    inscriptionsThisFloor?: number;
     /** The relic pool (`relic-pool-hooks.ts`, rules 114): each pool relic's own scratch on this floor (a count, cards, a flag). Reset on the stairs. */
     relicPoolFloorState?: Partial<Record<RelicId, { count?: number; tileIds?: string[]; armed?: boolean }>>;
     /** The relic pool (rules 114): each pool relic's own scratch for the run, kept across floors. */

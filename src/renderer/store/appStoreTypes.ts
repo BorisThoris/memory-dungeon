@@ -1,4 +1,4 @@
-import type { CarveDirection, FusionId, RelicId } from '../../shared/contracts';
+import type { CarveDirection, FusionId, RelicId, TileTraitKind } from '../../shared/contracts';
 import type { BlueprintId } from '../../shared/boss-reward-rules';
 import type { StoreItemId } from '../../shared/run-store-rules';
 import type { ClassicRunSetup } from '../../shared/classic-run-setup';
@@ -105,6 +105,10 @@ export interface AppState {
     descendIntoEndless: () => void;
     /** Spends a bomb on the one card face up (`applyBomb`), or does nothing when it cannot. */
     useBomb: () => void;
+    /** Spends a Sweep on a trait (`trait-charge-rules.ts`, rules 115): one face-down pair of it leaves the board. */
+    useSweep: (trait: TileTraitKind) => void;
+    /** Spends an Inscription: the card's pair, both of whose cards were turned this floor, carries the trait (rules 115). */
+    useInscribe: (tileId: string, trait: TileTraitKind) => void;
     /** Melt the face-up card's pair and recast its element (`crucible-rules.ts`). */
     useCrucible: () => void;
     /** Break a storm glass: the realm's peak weather now (`storm-glass-rules.ts`). */

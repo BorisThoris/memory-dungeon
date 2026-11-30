@@ -21,6 +21,8 @@ import { maxPinnedTilesForRun, togglePinnedTile } from './board-power-state';
 import { callMeteor, meteorCharges } from './meteor-rules';
 import type { TileTraitInteractionTag } from './tile-trait-rules';
 import { createFlipTileTransition } from './flip-tile-transition';
+import { applyInscribe, applySweep, sweepTargetPair } from './trait-charge-rules';
+import { TILE_TRAIT_COPY } from './tile-trait-rules';
 import { type FindableKind, type RunState } from './contracts';
 import {
     gameplayCommandSchema,
@@ -86,6 +88,8 @@ export interface GameplayReplayResult {
 const SYSTEM_SOURCE: GameplaySource = { kind: 'system', id: 'gameplay-core' };
 const PEEK_SOURCE: GameplaySource = { kind: 'power', id: 'peek' };
 const BOMB_SOURCE: GameplaySource = { kind: 'power', id: 'bomb' };
+const SWEEP_SOURCE: GameplaySource = { kind: 'power', id: 'sweep' };
+const INSCRIBE_SOURCE: GameplaySource = { kind: 'power', id: 'inscribe' };
 const CRUCIBLE_SOURCE: GameplaySource = { kind: 'power', id: CRUCIBLE_SOURCE_ID };
 const STORM_GLASS_SOURCE: GameplaySource = { kind: 'power', id: STORM_GLASS_SOURCE_ID };
 const STILL_BELL_SOURCE: GameplaySource = { kind: 'power', id: STILL_BELL_SOURCE_ID };
@@ -250,6 +254,65 @@ const applyBombCommand = (
         type: 'feedback.requested',
         cue: 'power.bomb.used',
         message: tr`Bomb took that card and its twin off the board; ${chargesLeft(after, 'bomb')}.`,
+        tone: 'information'
+    });
+    return { run: nextRun, command, events, accepted: true };
+};
+
+/** A Sweep (`trait-charge-rules.ts`, rules 115): one face-down pair of the named trait leaves the board. */
+const applySweepCommand = (
+    run: RunState,
+    command: Extract<GameplayCommand, { type: 'board.sweep' }>
+): GameplayCommandResult => {
+    const pairKey = sweepTargetPair(run, command.trait);
+    const nextRun = applySweep(run, command.trait);
+    if (nextRun === run || !pairKey) {
+        return rejectedResult(run, command.commandId, tr.s('A sweep needs nothing face up and a face-down pair of that trait that is not the last on the floor.'), command);
+    }
+    const events: GameplayEvent[] = [];
+    const writeEvent = makeEventWriter(command.commandId, SWEEP_SOURCE, events);
+    const after = runNonNegativeInteger(nextRun.sweepCharges);
+    writeEvent({
+        type: 'board.swept',
+        trait: command.trait,
+        pairKey,
+        tileIds: (run.board?.tiles ?? []).filter((tile) => tile.pairKey === pairKey).map((tile) => tile.id),
+        sweepChargesBefore: runNonNegativeInteger(run.sweepCharges),
+        sweepChargesAfter: after
+    });
+    writeEvent({
+        type: 'feedback.requested',
+        cue: 'power.sweep.used',
+        message: tr`Sweep took a ${TILE_TRAIT_COPY[command.trait].label} pair off the board; ${chargesLeft(after, 'sweep')}.`,
+        tone: 'information'
+    });
+    return { run: nextRun, command, events, accepted: true };
+};
+
+/** An Inscription (rules 115): a trait written onto a face-down pair both of whose cards the player has turned this floor. */
+const applyInscribeCommand = (
+    run: RunState,
+    command: Extract<GameplayCommand, { type: 'board.inscribe' }>
+): GameplayCommandResult => {
+    const nextRun = applyInscribe(run, command.targetTileId, command.trait);
+    if (nextRun === run) {
+        return rejectedResult(run, command.commandId, tr.s('An inscription needs nothing face up and a face-down pair with no trait whose two cards you have turned this floor.'), command);
+    }
+    const events: GameplayEvent[] = [];
+    const writeEvent = makeEventWriter(command.commandId, INSCRIBE_SOURCE, events);
+    const after = runNonNegativeInteger(nextRun.inscribeCharges);
+    writeEvent({
+        type: 'board.inscribed',
+        targetTileId: command.targetTileId,
+        pairKey: run.board?.tiles.find((tile) => tile.id === command.targetTileId)?.pairKey ?? 'unknown',
+        trait: command.trait,
+        inscribeChargesBefore: runNonNegativeInteger(run.inscribeCharges),
+        inscribeChargesAfter: after
+    });
+    writeEvent({
+        type: 'feedback.requested',
+        cue: 'power.inscribe.used',
+        message: tr`That pair now carries ${TILE_TRAIT_COPY[command.trait].label}; ${chargesLeft(after, 'inscription')}.`,
         tone: 'information'
     });
     return { run: nextRun, command, events, accepted: true };
@@ -1145,6 +1208,12 @@ export const reduceGameplayCommand = (run: RunState, input: unknown): GameplayCo
     }
     if (command.type === 'board.bomb') {
         return applyBombCommand(run, command);
+    }
+    if (command.type === 'board.sweep') {
+        return applySweepCommand(run, command);
+    }
+    if (command.type === 'board.inscribe') {
+        return applyInscribeCommand(run, command);
     }
     if (command.type === 'board.pin_toggle') {
         return applyPinToggleCommand(run, command);

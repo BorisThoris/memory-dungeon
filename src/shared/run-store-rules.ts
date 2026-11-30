@@ -18,6 +18,8 @@ import { longLookMissesFrom110, relicRework, relicShelvedAt, tallowCandleMatches
 import { scarceStorePrice } from './scarce-gold-rules';
 import { descentActForLevel, type DescentActId } from './floor-mutator-schedule';
 import { descentLengthFor } from './descent-length-rules';
+import { TRAIT_CHARGE_STORE_ITEMS } from './trait-charge-rules';
+import { traitCharges } from './trait-sighting';
 
 /** Every third clear is a camp reward point. Rules 61 fund one reward automatically.
  * Legacy stores remain deterministic for older replay rules. Shared tables skip the stop. */
@@ -41,7 +43,7 @@ export const floorClearGold = ({ tier, turnsUnderPar }: { tier: ChainTier; turns
     GOLD_BY_CLEAR_TIER[tier] +
     Math.min(GOLD_UNDER_PAR_CAP, runNonNegativeInteger(turnsUnderPar)) * GOLD_PER_TURN_UNDER_PAR;
 
-export type StoreItemId = 'miss' | 'peek' | 'shuffle' | 'bomb' | RelicId | ElementalStoreId;
+export type StoreItemId = 'miss' | 'peek' | 'shuffle' | 'bomb' | 'sweep' | 'inscribe' | RelicId | ElementalStoreId;
 
 export interface StoreItemDefinition {
     id: StoreItemId;
@@ -150,9 +152,13 @@ const POOL_STORE_ITEMS: readonly StoreItemDefinition[] = POOL_RELIC_DEFINITIONS.
 export const poolRelicShelved = (id: RelicId, rulesVersion: number | undefined, onStreak: boolean): boolean =>
     relicPoolOffered(id, rulesVersion) && (!(id in RELIC_POOL_FAMILY) || !relicDesign(id, rulesVersion)?.gamble?.offeredOnStreak || onStreak);
 
-/** Everything a camp-rules stop can sell: from rules 100 the relics that grow too; from rules 114 the pool's ready relics. */
+/** The trait charges (`trait-charge-rules.ts`, rules 115): a Sweep and an Inscription beside the miss, the peek and the bomb. */
+const traitChargeItemsFor = (rulesVersion: number | undefined): readonly StoreItemDefinition[] =>
+    traitCharges({ runRulesVersion: rulesVersion }) ? TRAIT_CHARGE_STORE_ITEMS : [];
+
+/** Everything a camp-rules stop can sell: from rules 100 the relics that grow too; from rules 114 the pool's ready relics; from rules 115 the trait charges. */
 const campShelfFor = (rulesVersion: number | undefined): readonly StoreItemDefinition[] =>
-    relicPool({ runRulesVersion: rulesVersion }) ? [...campItemsFor(rulesVersion), ...DECIDING_STORE_ITEMS, ...STREAK_STORE_ITEMS, ...POOL_STORE_ITEMS.filter((item) => isRelicId(item.id) && relicPoolOffered(item.id, rulesVersion))]
+    relicPool({ runRulesVersion: rulesVersion }) ? [...campItemsFor(rulesVersion), ...traitChargeItemsFor(rulesVersion), ...DECIDING_STORE_ITEMS, ...STREAK_STORE_ITEMS, ...POOL_STORE_ITEMS.filter((item) => isRelicId(item.id) && relicPoolOffered(item.id, rulesVersion))]
         : relicStreak({ runRulesVersion: rulesVersion }) ? [...campItemsFor(rulesVersion), ...DECIDING_STORE_ITEMS, ...STREAK_STORE_ITEMS]
         : relicsDecide({ runRulesVersion: rulesVersion }) ? [...campItemsFor(rulesVersion), ...DECIDING_STORE_ITEMS]
         : onStopChoice(rulesVersion) ? [...campItemsFor(rulesVersion), ...SNOWBALL_STORE_ITEMS] : campItemsFor(rulesVersion);
@@ -161,7 +167,7 @@ export type StoreRun = Pick<
     RunState,
     'gold' | 'storePurchases' | 'missBank' | 'board' | 'peekCharges' | 'shuffleCharges' | 'bombCharges' | 'relics' | 'storeStock'
     | 'runRulesVersion' | 'elementalEssence' | 'elementalFocus' | 'elementStreak' | 'elementalPrimeFloor'
-> & Partial<Pick<RunState, 'depth' | 'storeMercyFloor' | 'stopRerolls' | 'stopSetAside' | 'stopReturned' | 'relicPaid' | 'runSeed' | 'lastLevelResult' | 'awakened'>>;
+> & Partial<Pick<RunState, 'sweepCharges' | 'inscribeCharges' | 'depth' | 'storeMercyFloor' | 'stopRerolls' | 'stopSetAside' | 'stopReturned' | 'relicPaid' | 'runSeed' | 'lastLevelResult' | 'awakened'>>;
 
 /**
  * **A stop never strands a run** (rules 109, R11 of `docs/product/PLAYER_RESEARCH_2026-11-27.md`). Hidden
@@ -194,7 +200,8 @@ export const rollStoreStock = (runSeed: number, floor: number, owned: readonly R
     if (stopChoice({ runRulesVersion: rulesVersion })) {
         // Rules 113 (`stop-choice-rules.ts`): three relics by rarity, never one held, one that works with the build, and
         // the relic set aside at the last stop in one of the three places.
-        return ['miss', 'peek', 'bomb', ...drawStopShelf({
+        // Rules 115 (`trait-charge-rules.ts`): a Sweep and an Inscription always on the shelf, beside the bomb.
+        return ['miss', 'peek', 'bomb', ...(traitCharges({ runRulesVersion: rulesVersion }) ? (['sweep', 'inscribe'] as const) : []), ...drawStopShelf({
             rng: stopShelfRng(runSeed, floor, 0),
             candidates: stopShelfCandidates(floor, owned, rulesVersion, onStreak),
             held: owned.filter(isRelicId),
@@ -388,6 +395,10 @@ export const buyStoreItem = <R extends StoreRun>(run: R, id: StoreItemId): R | n
             return { ...paid, shuffleCharges: runNonNegativeInteger(run.shuffleCharges) + 1 };
         case 'bomb':
             return { ...paid, bombCharges: runNonNegativeInteger(run.bombCharges) + 1 };
+        case 'sweep':
+            return { ...paid, sweepCharges: runNonNegativeInteger(run.sweepCharges) + 1 };
+        case 'inscribe':
+            return { ...paid, inscribeCharges: runNonNegativeInteger(run.inscribeCharges) + 1 };
         default: {
             const held: R = {
                 ...paid, relics: [...new Set([...(run.relics ?? []), id])],

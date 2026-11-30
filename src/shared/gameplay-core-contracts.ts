@@ -320,6 +320,9 @@ export const gameplayCommandSchema = z.discriminatedUnion('type', [
         })
         .strict(),
     z.object({ ...commandBase, type: z.literal('board.meteor'), targetTileId: z.string().min(1).max(160) }).strict(),
+    // The trait charges (`trait-charge-rules.ts`, rules 115): a Sweep names a trait; an Inscription a card's pair and a trait.
+    z.object({ ...commandBase, type: z.literal('board.sweep'), trait: z.enum(GAMEPLAY_TILE_TRAIT_KINDS) }).strict(),
+    z.object({ ...commandBase, type: z.literal('board.inscribe'), targetTileId: z.string().min(1).max(160), trait: z.enum(GAMEPLAY_TILE_TRAIT_KINDS) }).strict(),
     z.object({ ...commandBase, type: z.literal('board.crucible'), targetTileId: z.string().min(1).max(160) }).strict(),
     z.object({ ...commandBase, type: z.literal('board.storm_glass') }).strict(),
     z.object({ ...commandBase, type: z.literal('board.still_bell') }).strict(),
@@ -686,6 +689,28 @@ export const gameplayEventSchema = z.discriminatedUnion('type', [
     z
         .object({
             ...eventBase,
+            type: z.literal('board.swept'),
+            trait: z.enum(GAMEPLAY_TILE_TRAIT_KINDS),
+            pairKey: z.string().min(1).max(160),
+            tileIds: z.array(z.string().min(1).max(160)).max(4),
+            sweepChargesBefore: z.number().int().nonnegative(),
+            sweepChargesAfter: z.number().int().nonnegative()
+        })
+        .strict(),
+    z
+        .object({
+            ...eventBase,
+            type: z.literal('board.inscribed'),
+            targetTileId: z.string().min(1).max(160),
+            pairKey: z.string().min(1).max(160),
+            trait: z.enum(GAMEPLAY_TILE_TRAIT_KINDS),
+            inscribeChargesBefore: z.number().int().nonnegative(),
+            inscribeChargesAfter: z.number().int().nonnegative()
+        })
+        .strict(),
+    z
+        .object({
+            ...eventBase,
             type: z.literal('board.peeked'),
             targetTileId: z.string().min(1).max(160),
             peekChargesBefore: z.number().int().nonnegative(),
@@ -802,6 +827,12 @@ export const createGameplayPeekCommand = (commandId: string, targetTileId: strin
         type: 'board.peek',
         targetTileId
     });
+
+export const createGameplaySweepCommand = (commandId: string, trait: TileTraitKind): GameplayCommand =>
+    gameplayCommandSchema.parse({ schemaVersion: GAMEPLAY_CORE_SCHEMA_VERSION, commandId, type: 'board.sweep', trait });
+
+export const createGameplayInscribeCommand = (commandId: string, targetTileId: string, trait: TileTraitKind): GameplayCommand =>
+    gameplayCommandSchema.parse({ schemaVersion: GAMEPLAY_CORE_SCHEMA_VERSION, commandId, type: 'board.inscribe', targetTileId, trait });
 
 export const createGameplayBombCommand = (commandId: string, targetTileId: string): GameplayCommand =>
     gameplayCommandSchema.parse({

@@ -46,6 +46,7 @@ type AblationRun = Pick<
     SoakRunReport,
     | 'floorsCleared' | 'ended' | 'purchases' | 'relicsBought' | 'evolutions' | 'firstEvolutionFloor' | 'fusions' | 'stops' | 'fourthRelicStop'
     | 'relicLedger' | 'evolutionsOffered' | 'floorStarts' | 'deathFloor' | 'memory' | 'goldEarned' | 'goldBySource' | 'goldAtEnd' | 'stopChoice'
+    | 'sweepsBought' | 'sweepsUsed' | 'inscriptionsBought' | 'inscriptionsUsed'
 > & { player: string; arm: SoakStoreArm; seedIndex: number; violations: number };
 
 const SEED_BASE = 31_337;
@@ -114,6 +115,10 @@ const playTask = (options: Options, task: { player: string; arm: SoakStoreArm; s
         goldEarned: report.goldEarned,
         goldBySource: report.goldBySource,
         goldAtEnd: report.goldAtEnd,
+        sweepsBought: report.sweepsBought,
+        sweepsUsed: report.sweepsUsed,
+        inscriptionsBought: report.inscriptionsBought,
+        inscriptionsUsed: report.inscriptionsUsed,
         ...(report.stopChoice ? { stopChoice: report.stopChoice } : {}),
         violations: report.violations.length
     };
@@ -274,6 +279,27 @@ const reportSplit = (options: Options, player: string, byArm: ReadonlyMap<SoakSt
     return out;
 };
 
+/**
+ * ST-5 (rules 115): what the trait charges add, `normal` against `no-charges` paired by seed, and the bypass guard (market review G8):
+ * the share of pairs matched with a half the player never saw, with the charges and without them.
+ */
+const reportCharges = (options: Options, runs: readonly AblationRun[]): string[] => {
+    if (!options.arms.includes('no-charges') || !options.arms.includes('normal')) return [];
+    const rows = Object.keys(options.players).map((player) => {
+        const of = (arm: SoakStoreArm) => runs.filter((run) => run.player === player && run.arm === arm).sort((a, b) => a.seedIndex - b.seedIndex);
+        const normal = of('normal');
+        const without = of('no-charges');
+        const unseen = (at: readonly AblationRun[]): string => {
+            const memories = at.flatMap((run) => (run.memory ? [run.memory] : []));
+            const matched = memories.reduce((sum, memory) => sum + (memory.pairsMatched ?? 0), 0);
+            return memories.length === 0 ? '-' : pct(memories.reduce((sum, memory) => sum + (memory.unseenMatched ?? 0), 0), matched);
+        };
+        const perRun = (read: (run: AblationRun) => number): string => fixed(mean(normal.map(read)), 2);
+        return [...pairedCells(player, normal.map((run, index) => run.floorsCleared - without[index]!.floorsCleared)), unseen(normal), unseen(without), perRun((run) => run.sweepsUsed), perRun((run) => run.inscriptionsUsed)];
+    });
+    return ['\nThe trait charges (rules 115): normal minus no-charges, floors cleared, paired by seed; G8 bypass = pairs matched with a half never seen.', table(['player', 'mean diff', '95% bootstrap', '95% normal', 'better/same/worse', 'unseen matched (charges)', 'unseen matched (none)', 'sweeps/run', 'inscriptions/run'], rows)];
+};
+
 const reportStore = (options: Options, runs: readonly AblationRun[]): string[] => {
     const out: string[] = [];
     const arm: SoakStoreArm = options.arms.includes('normal') ? 'normal' : options.arms[options.arms.length - 1]!;
@@ -358,9 +384,14 @@ const reportStore = (options: Options, runs: readonly AblationRun[]): string[] =
             out.push(
                 `G8: ${pct(sum((m) => m.unrememberedPairs), sum((m) => m.pairsGone))} of ${sum((m) => m.pairsGone)} pairs left the board with no half remembered at the turn's start; ` +
                     `${pct(sum((m) => m.unseenPairs), sum((m) => m.pairsGone))} with a half never seen. Guesses ${sum((m) => m.guessTurns)} (${pct(sum((m) => m.guessMatches), sum((m) => m.guessTurns))} matched), ` +
+                    `matched: ${pct(sum((m) => m.unseenMatched ?? 0), sum((m) => m.pairsMatched ?? 0))} of ${sum((m) => m.pairsMatched ?? 0)} pairs matched with a half never seen (bypass with the trait charges, rules 115: compare the no-charges arm). ` +
                     `remembered turns ${sum((m) => m.rememberedTurns)}, slips ${sum((m) => m.slips)}, peeks ${fixed(sum((m) => m.peeks) / memories.length)}/run, cards fixed per study ${fixed(sum((m) => m.studyFixed) / Math.max(1, sum((m) => m.studies)))}.`
             );
         }
+
+        // ST-5 (rules 115): the trait charges bought and spent.
+        const charges = (read: (run: AblationRun) => number) => at.reduce((total, run) => total + (read(run) ?? 0), 0);
+        out.push(`Trait charges: sweeps bought ${charges((r) => r.sweepsBought)}, spent ${charges((r) => r.sweepsUsed)}; inscriptions bought ${charges((r) => r.inscriptionsBought)}, spent ${charges((r) => r.inscriptionsUsed)} (${at.length} runs).`);
 
         // ST-1: evolutions and fusions.
         const evolved = at.filter((run) => run.evolutions > 0);
@@ -385,7 +416,8 @@ export const runStoreAblation = async (argv: readonly string[]): Promise<void> =
     const lines = [
         `# Store ablation: ${options.seeds} seeds from ${options.seedBase} x ${Object.keys(options.players).length} players x arms ${options.arms.join('/')}, cap ${options.floors} floors (${((Date.now() - started) / 1000).toFixed(0)} s)`,
         ...reportDepth(options, runs),
-        ...reportStore(options, runs)
+        ...reportStore(options, runs),
+        ...reportCharges(options, runs)
     ];
     process.stdout.write(`${lines.join('\n')}\n`);
     const violations = runs.reduce((sum, run) => sum + run.violations, 0);

@@ -18,7 +18,9 @@ import { canReprise, repriseTurnsFor, isRepriseUnlocked } from '../../shared/rep
 import { REPRISE_TOOL_COPY } from '../copy/repriseToolCopy';
 import { CARTOGRAPHER_RULES_FROM, cartographerTurnEvery, isCartographerFloor } from '../../shared/cartographer-rules';
 import { KEEPER_RULES_FROM, isKeeperFloor, keeperSwapEvery } from '../../shared/keeper-rules';
-import type { CarveDirection } from '../../shared/contracts';
+import type { CarveDirection, TileTraitKind } from '../../shared/contracts';
+import { INSCRIBE_TRAITS, inscribableTileIds, inscribeBlocked, sweepableTraits, sweepBlocked, SWEEP_TRAITS } from '../../shared/trait-charge-rules';
+import { INSCRIBE_TOOL_COPY, SWEEP_TOOL_COPY } from '../copy/traitChargeToolCopy';
 import { heldRelicIds, relicRank, relicSlotsFull, RELIC_SLOTS } from '../../shared/run-relic-rules';
 import { RELIC_SLOT_COPY } from '../copy/relicSlotCopy';
 import RealmTravel from './RealmTravel';
@@ -551,10 +553,15 @@ const GameScreen = ({ achievements, run, suppressStatusOverlays = false }: GameS
     const [shortcutsHelpOpen, setShortcutsHelpOpen] = useState(false);
     // Targeting belongs to this exact run snapshot; a pause, floor change or other action cancels it.
     const [bombArmedFor, setBombArmedFor] = useState<RunState | null>(null);
+    // The trait charges (rules 115): the Sweep's trait picker; an Inscription armed with its trait, after its own picker.
+    const [sweepPickerOpen, setSweepPickerOpen] = useState(false);
+    const [inscribeArmed, setInscribeArmed] = useState<{ run: RunState; trait: TileTraitKind } | null>(null);
+    const [inscribePickerOpen, setInscribePickerOpen] = useState(false);
     useEffect(() => useAppStore.subscribe((state, previous) => {
         if (state.run !== previous.run || state.view !== previous.view || state.boardPinMode ||
             state.peekModeArmed || state.regionShuffleArmed || state.tileSwapArmed) {
             setBombArmedFor(null);
+            setInscribeArmed(null);
         }
     }), []);
     const gamepadConnected = useGamepadConnected();
@@ -650,6 +657,9 @@ const GameScreen = ({ achievements, run, suppressStatusOverlays = false }: GameS
     const bombChoices = useMemo(() => bombSelectableTileIds(run), [run]);
     const bombArmed = bombArmedFor === run && bombChoices.length > 0 &&
         !boardPinMode && !peekModeArmed && !regionShuffleArmed && !tileSwapArmed;
+    const sweepTraits = useMemo(() => sweepableTraits(run), [run]);
+    const inscribeChoices = useMemo(() => inscribableTileIds(run), [run]);
+    const inscribeTrait = inscribeArmed?.run === run && inscribeChoices.length > 0 ? inscribeArmed.trait : null;
     const reduceMotion = useEffectiveReducedMotion(settingsReduceMotion);
 
     const { matchScorePop, mismatchScorePop, dismissMatchScorePop, dismissMismatchScorePop } = useAppStore(
@@ -961,6 +971,7 @@ const GameScreen = ({ achievements, run, suppressStatusOverlays = false }: GameS
 
     const pauseShortcutStateRef = useLatestRef({
         bombArmed,
+        inscribeTrait,
         abandonRunConfirmOpen,
         lastLevelResult: run.lastLevelResult,
         pause,
@@ -1018,6 +1029,11 @@ const GameScreen = ({ achievements, run, suppressStatusOverlays = false }: GameS
             if (event.key === 'Escape' && state.bombArmed) {
                 event.preventDefault();
                 setBombArmedFor(null);
+                return;
+            }
+            if (event.key === 'Escape' && state.inscribeTrait) {
+                event.preventDefault();
+                setInscribeArmed(null);
                 return;
             }
             if (state.shortcutsHelpOpen) {
@@ -1649,11 +1665,18 @@ const GameScreen = ({ achievements, run, suppressStatusOverlays = false }: GameS
 
     // R3F commits separately from the dock. A stable callback reads the current arm state even
     // when a fast card click reaches a canvas frame from before the Bomb button was pressed.
-    const bombPickState = useLatestRef({ bombArmed, bombChoices, run });
+    const bombPickState = useLatestRef({ bombArmed, bombChoices, run, inscribeTrait, inscribeChoices });
     const handleTileSelect = useCallback((tileId: string): void => {
-        const { bombArmed, bombChoices, run } = bombPickState.current;
+        const { bombArmed, bombChoices, run, inscribeTrait, inscribeChoices } = bombPickState.current;
         const state = useAppStore.getState();
         if (state.run?.meteorArmed) { state.useMeteor(tileId); return; }
+        // An Inscription marks the picked card's pair (`trait-charge-rules.ts`).
+        if (inscribeTrait && state.run === run) {
+            if (!inscribeChoices.includes(tileId)) return;
+            state.useInscribe(tileId, inscribeTrait);
+            setInscribeArmed(null);
+            return;
+        }
         if (bombArmed && state.run === run) {
             if (!bombChoices.includes(tileId)) return;
             state.pressTile(tileId);
@@ -2100,6 +2123,40 @@ const GameScreen = ({ achievements, run, suppressStatusOverlays = false }: GameS
                     }
                 }
             },
+            // The trait charges (rules 115): armed here like the bomb, and greyed with the reason when they cannot be spent.
+            {
+                ...toolSpec('sweep'),
+                glyph: RUN_SHELL_GLYPHS.sweep,
+                charges: run.sweepCharges ?? 0,
+                armed: sweepPickerOpen,
+                disabled: sweepTraits.length === 0,
+                // A face-down card shows no trait (`player-visible-board.ts`), so the Sweep names the trait in a picker, never through a card.
+                title: sweepTraits.length > 0 ? SWEEP_TOOL_COPY.ready(sweepTraits)
+                    : SWEEP_TOOL_COPY.blocked(SWEEP_TRAITS.map((trait) => sweepBlocked(run, trait)).find((block) => block !== 'no_pair') ?? 'no_pair'),
+                onClick: () => {
+                    if (sweepTraits.length === 0) return;
+                    useAppStore.setState({ boardPinMode: false, peekModeArmed: false, regionShuffleArmed: false, tileSwapArmed: false, tileSwapFirstTileId: null });
+                    setSweepPickerOpen(true);
+                }
+            },
+            {
+                ...toolSpec('inscribe'),
+                glyph: RUN_SHELL_GLYPHS.inscribe,
+                charges: run.inscribeCharges ?? 0,
+                armed: inscribeTrait !== null,
+                disabled: inscribeChoices.length === 0,
+                title: inscribeTrait ? INSCRIBE_TOOL_COPY.armed(inscribeTrait)
+                    : inscribeChoices.length > 0 ? INSCRIBE_TOOL_COPY.ready
+                    : INSCRIBE_TOOL_COPY.blocked(run.board.tiles.map((tile) => inscribeBlocked(run, tile.id)).find((block) => block === 'status' || block === 'flipped') ?? 'none'),
+                onClick: () => {
+                    if (inscribeTrait) {
+                        setInscribeArmed(null);
+                    } else if (inscribeChoices.length > 0) {
+                        useAppStore.setState({ boardPinMode: false, peekModeArmed: false, regionShuffleArmed: false, tileSwapArmed: false, tileSwapFirstTileId: null });
+                        setInscribePickerOpen(true);
+                    }
+                }
+            },
             ...(isZoneActive(run) || canIgniteZone(run) || run.status === 'playing' && comboHeatLevelsNow.stageIndex >= comboHeatStageIndex('inferno')
                 ? [
                       {
@@ -2347,14 +2404,14 @@ const GameScreen = ({ achievements, run, suppressStatusOverlays = false }: GameS
                         data-html-ui-layer="gameplay-chrome-v2"
                     >
                         <RunShell
-                            feedback={run.meteorArmed ? METEOR_TOOL_COPY.armed : bombArmed ? BOMB_TOOL_COPY.armed : ''}
+                            feedback={run.meteorArmed ? METEOR_TOOL_COPY.armed : bombArmed ? BOMB_TOOL_COPY.armed : inscribeTrait ? INSCRIBE_TOOL_COPY.armed(inscribeTrait) : ''}
                             onboardingLine={!bombArmed && onboardingStep && run.status === 'playing' ? onboardingStep.prompt : null}
                             hintLine={bombArmed || run.meteorArmed ? null : curioItemHint(run)}
                             onPause={pause}
                             onGreetResident={greetFloorResident}
                             personalBestDepth={run.achievementsEnabled && (run.board?.level ?? 0) > profileDeepestFloor(saveData)}
                             musicCredit={settingsDailyMusicEnabled ? dailyMusicCreditLine(runRealmId(run)) : null}
-                            politeAnnouncement={run.meteorArmed ? METEOR_TOOL_COPY.armed : bombArmed ? BOMB_TOOL_COPY.armed : politeHudAnnouncement}
+                            politeAnnouncement={run.meteorArmed ? METEOR_TOOL_COPY.armed : bombArmed ? BOMB_TOOL_COPY.armed : inscribeTrait ? INSCRIBE_TOOL_COPY.armed(inscribeTrait) : politeHudAnnouncement}
                             reduceMotion={reduceMotion}
                             run={run}
                             sfxGain={shuffleSfxGain}
@@ -2363,6 +2420,7 @@ const GameScreen = ({ achievements, run, suppressStatusOverlays = false }: GameS
                                 ...tool,
                                 onClick: () => {
                                     if (tool.id !== 'bomb') setBombArmedFor(null);
+                                    if (tool.id !== 'inscribe') setInscribeArmed(null);
                                     if (tool.id !== 'meteor' && useAppStore.getState().run?.meteorArmed) useAppStore.getState().armMeteor();
                                     tool.onClick();
                                 }
@@ -2834,6 +2892,49 @@ const GameScreen = ({ achievements, run, suppressStatusOverlays = false }: GameS
                         subtitle={RELIC_SLOT_COPY.body(RELIC_SLOTS)}
                         testId="relic-replace"
                         title={RELIC_SLOT_COPY.title}
+                    />
+                ) : null}
+
+                {/* The Sweep's picker (rules 115): one of the four traits, each greyed with its reason when no face-down pair of it can go. */}
+                {!suppressStatusOverlays && sweepPickerOpen && sweepTraits.length > 0 ? (
+                    <OverlayModal
+                        actions={[
+                            ...SWEEP_TRAITS.map((trait) => ({
+                                label: SWEEP_TOOL_COPY.trait(trait, sweepBlocked(run, trait)),
+                                disabled: sweepBlocked(run, trait) !== null,
+                                onClick: () => {
+                                    setSweepPickerOpen(false);
+                                    useAppStore.getState().useSweep(trait);
+                                },
+                                variant: 'secondary' as const
+                            })),
+                            { label: SWEEP_TOOL_COPY.cancel, onClick: () => setSweepPickerOpen(false), variant: 'primary' as const }
+                        ]}
+                        subtitle={SWEEP_TOOL_COPY.pickerBody}
+                        testId="sweep-picker"
+                        title={SWEEP_TOOL_COPY.pickerTitle}
+                    />
+                ) : null}
+
+                {/* The Inscription's picker (rules 115): the trait to write, then the pair on the board. */}
+                {!suppressStatusOverlays && inscribePickerOpen && inscribeChoices.length > 0 ? (
+                    <OverlayModal
+                        actions={[
+                            ...INSCRIBE_TRAITS.map((trait) => ({
+                                label: INSCRIBE_TOOL_COPY.trait[trait],
+                                onClick: () => {
+                                    setInscribePickerOpen(false);
+                                    setInscribeArmed({ run, trait });
+                                    void resumeAudioContext();
+                                    playPowerArmSfx(shuffleSfxGain);
+                                },
+                                variant: 'secondary' as const
+                            })),
+                            { label: INSCRIBE_TOOL_COPY.cancel, onClick: () => setInscribePickerOpen(false), variant: 'primary' as const }
+                        ]}
+                        subtitle={INSCRIBE_TOOL_COPY.pickerBody}
+                        testId="inscribe-picker"
+                        title={INSCRIBE_TOOL_COPY.pickerTitle}
                     />
                 ) : null}
 

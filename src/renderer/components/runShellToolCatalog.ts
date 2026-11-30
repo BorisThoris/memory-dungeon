@@ -21,6 +21,8 @@ export type RunShellToolId =
     | 'pin'
     | 'peek'
     | 'bomb'
+    | 'sweep'
+    | 'inscribe'
     | 'meteor'
     | 'crucible'
     | 'storm_glass'
@@ -42,6 +44,8 @@ export type RunPowerChargeField = Extract<
     | 'regionShuffleCharges'
     | 'peekCharges'
     | 'bombCharges'
+    | 'sweepCharges'
+    | 'inscribeCharges'
     | 'meteorCharges'
     | 'crucibleCharges'
     | 'stormGlassCharges'
@@ -68,6 +72,9 @@ export const RUN_SHELL_TOOL_CATALOG: readonly RunShellToolSpec[] = [
     { conditional: false, id: 'peek', label: tr.s('Peek'), spends: 'peekCharges' },
     // Bought at the store stop (2026-09-24). Hidden like every tool with no charges left.
     { conditional: false, id: 'bomb', label: tr.s('Bomb'), spends: 'bombCharges' },
+    // The trait charges (`trait-charge-rules.ts`, rules 115), bought at the stop: hidden like every tool with no charges left.
+    { conditional: false, id: 'sweep', label: tr.s('Sweep'), spends: 'sweepCharges' },
+    { conditional: false, id: 'inscribe', label: tr.s('Inscribe'), spends: 'inscribeCharges' },
     { conditional: false, id:'meteor',label:tr.s('Meteor'),spends:'meteorCharges' },
     // A Curio's item (`curio-rules.ts`): hidden like every tool with no charges left.
     // 'Crucible' ran wider than its button into its neighbours (1024-1366 wide, 2026-10-19): the dock says what it does.

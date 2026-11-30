@@ -1,5 +1,7 @@
 import {
     GameplayBombIcon,
+    GameplaySweepIcon,
+    GameplayInscribeIcon,
     GameplayCrucibleIcon,
     GameplayStormGlassIcon,
     GameplayPurseIcon,
@@ -23,6 +25,8 @@ export const RUN_SHELL_GLYPHS = {
     pin: <GameplayPinIcon />,
     peek: <GameplayPeekIcon />,
     bomb: <GameplayBombIcon />,
+    sweep: <GameplaySweepIcon />,
+    inscribe: <GameplayInscribeIcon />,
     crucible: <GameplayCrucibleIcon />,
     storm_glass: <GameplayStormGlassIcon />,
     misers_purse: <GameplayPurseIcon />,

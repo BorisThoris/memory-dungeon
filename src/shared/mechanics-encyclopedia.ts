@@ -44,7 +44,7 @@ import { GAME_RULES_VERSION } from './contracts';
 import { descentLengthFor, lastLevelForDescentFloor, levelForDescentFloor } from './descent-length-rules';
 
 /** Monotonic reference doc version (increment when the encyclopedia meaningfully changes). */
-export const ENCYCLOPEDIA_VERSION = 146 as const;
+export const ENCYCLOPEDIA_VERSION = 147 as const;
 
 /** A floor the rules were written for, as the run numbers it today (`descent-length-rules.ts`: forty floors from rules 93). */
 const floorOf = (descentFloor: number): number => levelForDescentFloor(descentFloor, GAME_RULES_VERSION);
@@ -449,6 +449,8 @@ export const CODEX_CORE_TOPICS: CodexCoreTopic[] = [
             // Rules 114 (`relic-pool-rules.ts`): one line per pool relic once it ships; empty while none is ready.
             relicPoolCodexText() +
             tr.s('A run carries **four relics** at most: a fifth needs a free slot, and a relic found beyond the four asks which one to give up, its ranks with it. At a stop you can **sell** a relic for half what you paid for it and its ranks, and its slot is free again. Misses, peeks and bombs are the cheapest things on the shelf, each repeat a little more. Every stop pays **interest** as it opens: a gold for every five you hold, up to ten, so saving is a choice. New runs start with one bomb; the last pair must be matched. ') +
+            // Rules 115 (`trait-charge-rules.ts`): the trait charges.
+            tr.s('The shelf also sells two **trait charges**, spent on the board through the dock. A **Sweep**: name a trait and one face-down pair carrying it leaves the board, with no flip, no miss and no turn - a pair you have not turned a card of when there is one, never the floor’s last. An **Inscription**: turn both cards of a plain pair first, then write **Echo**, **Conduit** or **Stasis** onto it; the pair plays by that trait from then on, its backs show the mark you wrote, and a relic that reads the trait reads it too. Heavy is never written: it only adds a miss at risk. ') +
             tr.s('Unspent gold carries between floors. Gold and relics reset when the run ends. The next arena is chosen for you, except on the clear before an act boss, which offers three doors.')
     },
     {

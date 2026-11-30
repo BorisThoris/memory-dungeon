@@ -14,6 +14,7 @@ import { normalizeSessionStats } from './session-stats-rules';
 import { runNonNegativeInteger } from './run-number-guards';
 import { gamblersPurseHeldNextFloor } from './relic-streak-rules';
 import { onPoolFloorStart, relicPool } from './relic-pool-rules';
+import { traitChargeFloorReset } from './trait-charge-rules';
 
 export interface CreateNextFloorRunStateOptions {
     activeMutators: MutatorId[];
@@ -105,6 +106,8 @@ export const createNextFloorRunState = (
         // Rules 112 (`relic-streak-rules.ts`): the lives the Gambler's Purse won on the clear, held above the cap.
         relicLivesHeldThisFloor: gamblersPurseHeldNextFloor(run),
         tideHeartShownThisFloor: 0,
+        // Rules 115 (`trait-charge-rules.ts`): no card seen yet on the new floor, no charge spent on it.
+        ...traitChargeFloorReset(run),
         // Rules 114 (`relic-pool-rules.ts`): each pool relic's floor scratch starts empty.
         ...(relicPool(run) ? { relicPoolFloorState: {} } : {}),
         triplesClaimedThisFloor: 0,
