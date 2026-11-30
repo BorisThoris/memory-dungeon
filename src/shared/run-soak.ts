@@ -46,9 +46,9 @@ import { studyWithFlurry } from './flurry-rules';
 import { applyMissBudget, comboMissesEarned, missBankCap,missBankGrantLastFloor, missesLeft } from './miss-bank';
 import { runComboHeatPerks } from './combo-heat-perks';
 import { hasMutator } from './mutators';
-import { gildedChainGold, hasRelic, usesCampUpgrades, heldRelicIds, isRelicId, relicRank, relicSlotsFull, RELIC_IDS, RELIC_SLOTS, RELIC_SLOTS_FROM } from './run-relic-rules';
+import { gildedChainGold, hasRelic, isCampUpgrade, usesCampUpgrades, heldRelicIds, isRelicId, relicRank, relicSlotsFull, RELIC_IDS, RELIC_SLOTS, RELIC_SLOTS_FROM } from './run-relic-rules';
 import { createMulberry32, hashStringToSeed, pickRngIndex } from './rng';
-import { buyStoreItem, isStoreStopFloor, poolRelicShelved, rerollPrice, rerollStopShelf, rollStoreStock, runGold, sellRelic, setAsideRelic, stopShelfRelics, storeOffer, type StoreItemId, type StoreOfferRow } from './run-store-rules';
+import { buyStoreItem, isStocked, isStoreStopFloor, poolRelicShelved, rerollPrice, rerollStopShelf, rollStoreStock, runGold, sellRelic, setAsideRelic, stopShelfRelics, storeOffer, type StoreItemId, type StoreOfferRow } from './run-store-rules';
 import { canSetAsideRelic, relicSellValue, stopChoice } from './stop-choice-rules';
 import { scarceGold, STOP_INTEREST_CAP, STOP_INTEREST_PER } from './scarce-gold-rules';
 import { essenceOf, focusOf, isElementalStoreId, storeElement } from './elemental-loot-rules';
@@ -183,12 +183,32 @@ export const INFORMED_SOAK_PLAYERS: Readonly<Record<'informed-average' | 'inform
     }
 };
 
-/** Which shelves a stop sells in the store ablation: everything, nothing, only consumables, or only relics. */
-export type SoakStoreArm = 'normal' | 'none' | 'consumables' | 'relics';
-export const SOAK_STORE_ARMS: readonly SoakStoreArm[] = ['none', 'consumables', 'relics', 'normal'];
+/**
+ * Which shelves a stop sells in the store ablation: everything, nothing, only consumables, or only relics. The
+ * last three split the rules-113 store's gain (soak-only, the rules are untouched): `no-held-ranks` is the normal
+ * store but the soak never buys a held camp relic's ranks from the row rules 113 added beside it (a relic still on
+ * this stop's shelf ranks up as before); `no-choices` is the normal store but the soak never rerolls, sells or sets
+ * aside; `no-ranks-no-choices` is both, so the two parts' overlap can be read.
+ */
+export type SoakStoreArm = 'normal' | 'none' | 'consumables' | 'relics' | 'no-held-ranks' | 'no-choices' | 'no-ranks-no-choices';
+export const SOAK_STORE_ARMS: readonly SoakStoreArm[] = ['none', 'consumables', 'relics', 'normal', 'no-held-ranks', 'no-choices', 'no-ranks-no-choices'];
 
-const armSells = (arm: SoakStoreArm, row: Pick<StoreOfferRow, 'kind'>): boolean =>
-    arm === 'normal' || (arm === 'relics' ? row.kind === 'relic' : arm === 'consumables' ? row.kind !== 'relic' : false);
+/** The arm's shelves: the split arms sell what `normal` sells. */
+const shelfArm = (arm: SoakStoreArm): 'normal' | 'none' | 'consumables' | 'relics' =>
+    arm === 'no-held-ranks' || arm === 'no-choices' || arm === 'no-ranks-no-choices' ? 'normal' : arm;
+const armHidesHeldRanks = (arm: SoakStoreArm): boolean => arm === 'no-held-ranks' || arm === 'no-ranks-no-choices';
+/** Whether the soak's players use the rules-113 stop's reroll, sale and set-aside in this arm. */
+export const soakArmChooses = (arm: SoakStoreArm): boolean => arm !== 'no-choices' && arm !== 'no-ranks-no-choices';
+
+/** A row rules 113 added: the ranks of a held camp relic sold beside it, not from a shelf place (`storeOffer`). */
+export const isHeldRankRow = (run: RunState, row: Pick<StoreOfferRow, 'id'>): boolean =>
+    stopChoice(run) && isCampUpgrade(row.id) && hasRelic(run, row.id) && !isStocked(run, row.id);
+
+const armSells = (arm: SoakStoreArm, row: Pick<StoreOfferRow, 'kind' | 'id'>, run?: RunState): boolean => {
+    if (run && armHidesHeldRanks(arm) && isHeldRankRow(run, row)) return false;
+    const shelves = shelfArm(arm);
+    return shelves === 'normal' || (shelves === 'relics' ? row.kind === 'relic' : shelves === 'consumables' ? row.kind !== 'relic' : false);
+};
 
 const median = (values: readonly number[]): number => {
     if (values.length === 0) return 0;
@@ -217,7 +237,7 @@ const rowHelpsSurvive = (row: StoreOfferRow, rulesVersion?: number): boolean =>
  * below cap, a peek while it holds fewer than three, and one bomb.
  */
 export const planStorePurchase = (run: RunState, arm: SoakStoreArm): StoreOfferRow | null => {
-    const rows = storeOffer(run).filter((row) => row.blocked === null && armSells(arm, row));
+    const rows = storeOffer(run).filter((row) => row.blocked === null && armSells(arm, row, run));
     const find = (id: StoreItemId) => rows.find((row) => row.id === id) ?? null;
     const left = missesLeft(run);
     if (left != null && left <= missBankCap(run) - 2 && find('miss')) return find('miss');
@@ -237,7 +257,7 @@ export const planStorePurchase = (run: RunState, arm: SoakStoreArm): StoreOfferR
  * die, never the player's, so a stop's choice does not move the turns after it.
  */
 export const chooseStopRelic = (run: RunState, player: SoakPlayer, arm: SoakStoreArm, roll: () => number): (StoreOfferRow & { id: RelicId }) | null => {
-    const relics = storeOffer(run).filter((row): row is StoreOfferRow & { id: RelicId } => row.blocked === null && armSells(arm, row) && isRelicId(row.id));
+    const relics = storeOffer(run).filter((row): row is StoreOfferRow & { id: RelicId } => row.blocked === null && armSells(arm, row, run) && isRelicId(row.id));
     if (relics.length === 0) return null;
     if (player.buyer === 'random-relic') return relics[pickRngIndex(roll, relics.length)]!;
     const valueOf = (id: RelicId): number => player.relicValue?.[id] ?? 0;
@@ -717,9 +737,13 @@ export interface SoakStopChoiceTally {
     stopsHolding: number;
     worksWithOffered: number;
     worksWithBought: number;
+    /** Ranks bought from the row rules 113 added beside a held camp relic (`isHeldRankRow`), and the gold paid; Deep Pockets' share. */
+    heldRankBuys: number;
+    heldRankGold: number;
+    heldRankDeepPockets: number;
 }
 
-const emptyStopChoiceTally = (): SoakStopChoiceTally => ({ stops: 0, stopsWithChoice: 0, stopsRerolled: 0, stopsSold: 0, stopsSetAside: 0, stopsHolding: 0, rerolls: 0, rerollGold: 0, sells: 0, sellGold: 0, setAsides: 0, returned: 0, returnedBought: 0, worksWithOffered: 0, worksWithBought: 0 });
+const emptyStopChoiceTally = (): SoakStopChoiceTally => ({ stops: 0, stopsWithChoice: 0, stopsRerolled: 0, stopsSold: 0, stopsSetAside: 0, stopsHolding: 0, rerolls: 0, rerollGold: 0, sells: 0, sellGold: 0, setAsides: 0, returned: 0, returnedBought: 0, worksWithOffered: 0, worksWithBought: 0, heldRankBuys: 0, heldRankGold: 0, heldRankDeepPockets: 0 });
 
 /** Whether this is the step that opened a stop: the clear onto a stop floor. */
 const opensStop = (before: RunState | null, run: RunState, action: string): boolean =>
@@ -1662,7 +1686,7 @@ export const soakRun = ({
         // What it was taken over is read once a stop: the first purchase there was the choice.
         lastStopBought.set(id, stops.length);
         record.boughtAtStops += 1;
-        for (const row of storeOffer(before)) if (row.id !== id && row.blocked === null && isRelicId(row.id) && armSells(storeArm, row)) record.over[row.id] = (record.over[row.id] ?? 0) + 1;
+        for (const row of storeOffer(before)) if (row.id !== id && row.blocked === null && isRelicId(row.id) && armSells(storeArm, row, before)) record.over[row.id] = (record.over[row.id] ?? 0) + 1;
     };
     const fresh = (now: readonly string[] | undefined, was: readonly string[] | undefined): string[] => {
         const before = new Set(was ?? []);
@@ -1703,7 +1727,13 @@ export const soakRun = ({
         if (stopChoice(run) && action.startsWith('buy:')) {
             const id = action.slice(4);
             if (id === run.stopReturned) stopTally.returnedBought += 1;
-            if (storeOffer(run).find((row) => row.id === id)?.worksWith) stopTally.worksWithBought += 1;
+            const row = storeOffer(run).find((candidate) => candidate.id === id);
+            if (row?.worksWith) stopTally.worksWithBought += 1;
+            if (row && isHeldRankRow(run, row)) {
+                stopTally.heldRankBuys += 1;
+                stopTally.heldRankGold += row.price;
+                if (id === 'deep_pockets') stopTally.heldRankDeepPockets += 1;
+            }
         }
         if (next.board && next.board.level !== run.board?.level) {
             openFloor(next);
@@ -1877,7 +1907,7 @@ export const soakRun = ({
                     record.offered += 1;
                     if (row.blocked === null) record.affordable += 1;
                 }
-                const sold = shelf.filter((row) => row.blocked === null && armSells(storeArm, row));
+                const sold = shelf.filter((row) => row.blocked === null && armSells(storeArm, row, run));
                 stops.push({
                     index: stops.length,
                     floor: run.lastLevelResult?.level ?? run.board?.level ?? 0,
@@ -1908,10 +1938,10 @@ export const soakRun = ({
                         act(`gift:${giftRelic}`, { ...given, gold: run.gold, storeStock: run.storeStock });
                     }
                 }
-                const relicsSold = storeArm === 'normal' || storeArm === 'relics';
+                const relicsSold = shelfArm(storeArm) === 'normal' || shelfArm(storeArm) === 'relics';
                 // Rules 113 (`stop-choice-rules.ts`): reroll, sell and set aside, by the planned buyer's fixed rules or the
                 // shopper's own die (never the player's), and only where relics are sold. The R7/R14 buyers measure relics, not this.
-                const choosing = stopChoice(run) && relicsSold && (player.buyer === 'planned' || player.buyer === undefined);
+                const choosing = stopChoice(run) && relicsSold && soakArmChooses(storeArm) && (player.buyer === 'planned' || player.buyer === undefined);
                 const choicesBefore = stopTally.rerolls + stopTally.sells + stopTally.setAsides;
                 const [rerollsBefore, sellsBefore, asidesBefore] = [stopTally.rerolls, stopTally.sells, stopTally.setAsides];
                 const stopRoll = createMulberry32(hashStringToSeed(`soak-stop:${seed}:${playerName}:${stops.length}`));
@@ -1997,7 +2027,7 @@ export const soakRun = ({
                         recordPurchase(run, relic.id);
                         act(`buy:${relic.id}`, boughtRelic);
                     }
-                    const consumables: SoakStoreArm = storeArm === 'normal' || storeArm === 'consumables' ? 'consumables' : 'none';
+                    const consumables: SoakStoreArm = shelfArm(storeArm) === 'normal' || shelfArm(storeArm) === 'consumables' ? 'consumables' : 'none';
                     for (let tries = 0; tries < 12; tries += 1) {
                         const row = planStorePurchase(run, consumables);
                         const bought = row ? buyStoreItem(run, row.id) : null;
@@ -2037,7 +2067,7 @@ export const soakRun = ({
                     }
                     // Shop like a player with a plan: buy what can be bought until the purse says no.
                     for (let tries = 0; tries < 6; tries += 1) {
-                        const affordable = storeOffer(run).filter((row) => row.blocked === null && armSells(storeArm, row));
+                        const affordable = storeOffer(run).filter((row) => row.blocked === null && armSells(storeArm, row, run));
                         if (affordable.length === 0) break;
                         const row = pick(affordable);
                         const bought = buyStoreItem(run, row.id);

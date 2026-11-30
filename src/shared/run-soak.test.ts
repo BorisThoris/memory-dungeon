@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { GAME_RULES_VERSION, type RelicId } from './contracts';
 import { descentLengthFor } from './descent-length-rules';
 import { createNewRun } from './game';
-import { flagRelicValues, INFORMED_SOAK_PLAYERS, SOAK_INVARIANTS, SOAK_PLAYERS, soakActOf, soakPoolPurchases, soakRelicMeasure, soakRun, storeRelicPool, type SoakRelicValue } from './run-soak';
+import { flagRelicValues, INFORMED_SOAK_PLAYERS, SOAK_INVARIANTS, SOAK_PLAYERS, soakActOf, soakPoolPurchases, soakRelicMeasure, soakRun, storeRelicPool, type SoakRelicValue, type SoakStoreArm } from './run-soak';
 import { STOP_CHOICE_FROM } from './stop-choice-rules';
 import { RELIC_IDS } from './run-relic-rules';
 
@@ -293,6 +293,29 @@ describe('the relic-value instruments (R7, R9, R14)', () => {
         expect(planned.some((report) => report.stopChoice!.rerolls + report.stopChoice!.sells + report.stopChoice!.setAsides > 0)).toBe(true);
         const old = soakRun({ seed: 17_011, player: SOAK_PLAYERS.average, playerName: 'average', maxFloors: 12, rulesVersion: STOP_CHOICE_FROM - 1 });
         expect(old.stopChoice).toBeUndefined();
+    });
+
+    it('splits the rules-113 store: no-held-ranks never buys a held relic\'s ranks row, no-choices never rerolls, sells or sets aside', () => {
+        const play = (storeArm: SoakStoreArm) =>
+            Array.from({ length: 3 }, (_unused, index) => soakRun({ seed: 17_011 + index * 7_919, player: informed, playerName: 'informed-careful', maxFloors: 18, storeArm }));
+        const sum = (reports: ReturnType<typeof play>, key: keyof NonNullable<ReturnType<typeof play>[number]['stopChoice']>): number => reports.reduce((total, report) => total + (report.stopChoice?.[key] ?? 0), 0);
+        const normal = play('normal');
+        const noRanks = play('no-held-ranks');
+        const noChoices = play('no-choices');
+        const neither = play('no-ranks-no-choices');
+        for (const reports of [normal, noRanks, noChoices, neither]) expect(reports.flatMap((report) => report.violations)).toEqual([]);
+        // The normal store buys from the ranks row and makes choices; each split arm drops exactly its part.
+        expect(sum(normal, 'heldRankBuys'), 'the normal store never bought a held relic\'s ranks').toBeGreaterThan(0);
+        expect(sum(normal, 'rerolls') + sum(normal, 'sells') + sum(normal, 'setAsides')).toBeGreaterThan(0);
+        expect(sum(noRanks, 'heldRankBuys')).toBe(0);
+        expect(sum(noRanks, 'rerolls') + sum(noRanks, 'sells') + sum(noRanks, 'setAsides')).toBeGreaterThan(0);
+        expect(sum(noChoices, 'rerolls') + sum(noChoices, 'sells') + sum(noChoices, 'setAsides')).toBe(0);
+        expect(sum(noChoices, 'heldRankBuys')).toBeGreaterThan(0);
+        expect(sum(neither, 'heldRankBuys') + sum(neither, 'rerolls') + sum(neither, 'sells') + sum(neither, 'setAsides')).toBe(0);
+        // They are not the normal store under another name.
+        const runsOf = (reports: ReturnType<typeof play>) => JSON.stringify(reports.map((report) => [report.floorsCleared, report.purchases, report.goldAtEnd]));
+        expect(runsOf(noRanks)).not.toBe(runsOf(normal));
+        expect(runsOf(noChoices)).not.toBe(runsOf(normal));
     });
 
     it('records every stop: its act, its shelf, what was bought and what was passed over', () => {
