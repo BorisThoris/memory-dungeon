@@ -27,9 +27,9 @@ describe('one upgrade path (rules 116): a ranked relic is the rarity it was foun
         expect([1, 2, 3].map(rarityOfRank)).toEqual(['common', 'uncommon', 'rare']);
     });
 
-    it('prices an offer at what its ranks cost before: the first rank, and each higher one on top', () => {
-        expect([1, 2, 3].map((rank) => rankedOfferListedPrice(8, 6, rank))).toEqual([8, 22, 42]);
-        expect([1, 2, 3].map((rank) => rankedOfferListedPrice(6, 5, rank))).toEqual([6, 17, 33]);
+    it('prices an offer at what its rank cost on its own at rules 115', () => {
+        expect([1, 2, 3].map((rank) => rankedOfferListedPrice(8, 6, rank))).toEqual([8, 14, 20]);
+        expect([1, 2, 3].map((rank) => rankedOfferListedPrice(6, 5, rank))).toEqual([6, 11, 16]);
     });
 
     it('draws a rules-115 shelf exactly as before when nothing is ranked', () => {
@@ -84,7 +84,7 @@ describe('one upgrade path (rules 116): a ranked relic is the rarity it was foun
         const bought = buyStoreItem(stop, 'deep_pockets')!;
         expect(relicRank(bought, 'deep_pockets')).toBe(3);
         expect((missesLeft(bought) ?? 0) - (missesLeft(stop) ?? 0)).toBe(3);
-        expect(storePrice(stop, 'deep_pockets')).toBe(Math.ceil(42 * RELIC_PRICE_SCALE));
+        expect(storePrice(stop, 'deep_pockets')).toBe(Math.ceil(20 * RELIC_PRICE_SCALE));
     });
 
     it('keeps a set-aside relic’s rarity through a reroll', () => {

@@ -3337,14 +3337,14 @@ const BASE_TEST_HALL_ROOMS: readonly TestHallRoom[] = [
     {
         id: 'stop-rarity-rank',
         title: 'A rare Long Look is the rank-3 one',
-        mechanic: 'From rules 116 a ranked relic (Long Look, Deep Pockets, Gilded Chain, the Tallow Candle) is offered at the rarity the shelf drew it at, and that rarity is its rank: common 1, uncommon 2, rare 3. It costs what those ranks cost, is held at that rank to the end of the run, and a set-aside relic keeps its rarity. A held relic is never shelved again, so no rank is ever bought.',
+        mechanic: 'From rules 116 a ranked relic (Long Look, Deep Pockets, Gilded Chain, the Tallow Candle) is offered at the rarity the shelf drew it at, and that rarity is its rank: common 1, uncommon 2, rare 3. It costs what that rank cost on its own, is held at that rank to the end of the run, and a set-aside relic keeps its rarity. A held relic is never shelved again, so no rank is ever bought.',
         graphMechanicIds: ['inventory.rarity_ranks', 'progression.store_stop', 'inventory.relics'],
         tryThis: 'You set a rare Long Look aside at the stop on floor 3. Clear floor 6: it is back, still rare, lighting partners after four misses. Buy it: it is yours at rank 3. Reroll: it never comes back.',
         build: () => room(['a:e b:t', 'b:t a:e'], { level: 6, run: { gold: 900, stopSetAside: 'long_look', stopOfferRanks: { long_look: 3 }, runRulesVersion: RARITY_RANKS_FROM } }),
         script: [
             {
                 step: { do: 'clear' },
-                says: 'the stop shelves the Long Look set aside, still rare: after four misses, at the price of three ranks',
+                says: 'the stop shelves the Long Look set aside, still rare: after four misses, at the price its third rank cost',
                 expect: (r) => {
                     const row = storeOffer(r).find((candidate) => candidate.id === 'long_look');
                     const price = Math.ceil(rankedOfferListedPrice(8, 6, 3) * RELIC_PRICE_SCALE * PRICE_FACTOR_BY_ACT[stopActForLevel(6, RARITY_RANKS_FROM)]);

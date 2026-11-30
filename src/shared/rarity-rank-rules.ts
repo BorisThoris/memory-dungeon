@@ -18,8 +18,10 @@ import type { RelicRarity } from './stop-choice-rules';
  *   the bucket it was drawn from is the rank it is offered at (`stopOfferRanks`). A shelf never
  *   shows one relic twice, and never a relic the run holds, so a held relic is never offered stronger: no rank is ever
  *   bought again. A relic set aside keeps the rarity it was drawn at.
- * - **The price** of an offer is what its ranks cost before (`rankedOfferListedPrice`): the first rank's price, and each
- *   higher rank's on top, so a rare offer costs what buying three ranks cost.
+ * - **The price** of an offer is what its rank cost on its own at rules 115 (`rankedOfferListedPrice`): a rare Long Look
+ *   costs what its third rank did, 2.5 times a common one. Measured on 200 seeds against two dearer curves (the three ranks'
+ *   sum, and the first rank's price times the rank): at the sum no rare offer was ever affordable as a stop opened and an
+ *   uncommon one 4% of the time; at this price 18% and 5%, and the informed players' store gain is the bump's.
  * - **Bought**, the relic holds the offer's rank to the end of the run (read by `relicRank`, so the miss bank, the Candle
  *   and every other reader are untouched); Deep Pockets restores a miss for every rank, as three rank purchases did.
  *
@@ -49,9 +51,9 @@ export const offerRank = (run: Partial<Pick<RunState, 'stopOfferRanks'>>, id: Re
 export const stopSetAsideRank = (run: Partial<Pick<RunState, 'runRulesVersion' | 'stopSetAside' | 'stopOfferRanks'>>): number | undefined =>
     run.stopSetAside && isRankedOffer(run, run.stopSetAside) ? offerRank(run, run.stopSetAside) : undefined;
 
-/** The listed price of a ranked offer before the act's scaling: the first rank's price and each higher rank's (`base + step * (k - 1)`). */
+/** The listed price of a ranked offer before the act's scaling: what its rank cost on its own at rules 115 (`base + step * (k - 1)`). */
 export const rankedOfferListedPrice = (basePrice: number, priceStep: number, rank: number): number => {
     const ranks = Math.min(3, Math.max(1, Math.floor(rank)));
-    return basePrice * ranks + (priceStep * ranks * (ranks - 1)) / 2;
+    return basePrice + priceStep * (ranks - 1);
 };
 
