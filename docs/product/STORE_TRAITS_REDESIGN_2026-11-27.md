@@ -359,6 +359,34 @@ identically (eight players, 12 seeds each, hashed before and after).
   per life it cost (gifted, average player; 7.5:1 counting every life won), and is taken at 50-55% of the planned
   buyer's streak stops.
 
+**ST-4 result: rules 114, the relic pool (`relic-pool-rules.ts`, 2026-11-30).** Twenty relics built (eighteen new, the
+Cinder and Bone Hearts reworked), each walked in a hall room; nine ship, eleven are held back.
+- **Nine ship:** Lead Apron, Conduit Coil, Stasis Anchor (trait); the Cinder and Bone Hearts, Cartographer's Pin
+  (board); Hot Streak, Blood Price, Mend Thread (risk). **Held back** (code kept, not offered, their hall rooms out of
+  the hall until they ship): Heavy Mallet, Conduit Lens, Stasis Seal, Echo Bell, Echo Drum, Chalk Mark, Whisper Coin,
+  Spyglass, Cornerstone, Keystone, Clean Sweep: measured useless or negative by the R7 flags, or diluting the store's
+  gain. Store ablations, 200 paired seeds (store on minus off, floors; seed bases 31337 / 1000003):
+
+  | Player | bump only | all 20 ready | the 9 shipped |
+  |---|---|---|---|
+  | informed-average | +4.63 / +4.55 | +3.04 / +3.36 | +4.10 / +4.98 |
+  | informed-careful | +10.75 / +9.61 | +8.36 / +6.48 | +10.36 / +8.27 |
+  | average | +2.06 / +2.43 | +0.70 / +1.04 | +1.43 / +2.17 |
+  | careful | +5.42 / +5.59 | +2.33 / +1.58 | +4.30 / +2.56 |
+
+  Bump only: at base 31337 the seam tree, at 1000003 every ready list emptied. Every relic ready dilutes the store for
+  every player; the nine bring it back near the bump. Measured before the Mend Thread fix below.
+- **Departures from the roster:** Chalk Mark shows the card's face, not its element; the Bone Heart fires on the first
+  Bone card turned each floor; the Cornerstone pays 2 gold; "for a beat" became "until your next flip"; Hot Streak's
+  loss is 3 gold (measured win:loss about 4.4:1 average, 9-10:1 careful); the Mend Thread arms after one miss; Blood
+  Price pays on a miss that breaks the combo, once a floor.
+- **Mend Thread** no longer counts a miss another relic forgave (Second Wind, the Tide Heart, a held life), so a free
+  miss and a match cannot bank a life.
+- **Gating.** `RELIC_POOL_READY` is not version-gated: a test freezes the rules-114 set at these nine, and a relic
+  readied later needs a rules-version gate of its own.
+- **ST-4's 30-40 is not met at launch:** 9 of 20 ship, so the shelf's pool is 24. The pick-share low bar reads as under
+  1/(2N) of first purchases, N the relics the rules can shelve.
+
 ST-0 is first because nothing else matters until the store changes the run. ST-2 and ST-3 together are the minimum
 that makes the store a decision. ST-4 is the content that makes it worth
 coming back to. Everything ships behind a rules version, so the old shelves stay replayable.
