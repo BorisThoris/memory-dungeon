@@ -1,5 +1,5 @@
 import { CircleGeometry, DoubleSide, PlaneGeometry, type BufferGeometry } from 'three';
-import type { BoardState, Tile } from '../../shared/contracts';
+import type { BoardState, Tile, TileTraitKind } from '../../shared/contracts';
 import { noopMeshRaycast } from './tileBoardPick';
 import { CARD_PLANE_HEIGHT, CARD_PLANE_WIDTH } from './tileShatter';
 import { DUNGEON_BOARD_STAGE_LAYER_POLICY } from './tileBoardStageLayers';
@@ -13,7 +13,8 @@ import {
     getTraitRouteReadabilityBeatTier
 } from './tileBoardReadability';
 import { getTileTraitInteractionPreviewLines, tileTraitColor } from '../../shared/tile-trait-rules';
-import { tileTraitMark, traitMarkOffsets } from '../../shared/tile-trait-marks';
+import { tileTraitMark } from '../../shared/tile-trait-marks';
+import { TRAIT_MARK_CENTER_Y, TRAIT_MARK_PLATE, traitMarkGlyphLayout } from './traitMarkLayout';
 import type { TraitInteractionLaneId } from '../copy/traitInteractionLaneMap';
 
 const CARD_WIDTH = CARD_PLANE_WIDTH;
@@ -23,10 +24,10 @@ const CARD_FACE_HEIGHT = CARD_HEIGHT - CARD_FACE_INSET * 2;
 const HOVER_GOLD_RIM_STRIP = 0.0036;
 
 const BOARD_READABILITY_PIP_GEOMETRY = new CircleGeometry(0.043, 20);
-/** Trait marks are smaller than a lane pip so three of them still fit across the 0.26 rail. */
-const BOARD_READABILITY_TRAIT_MARK_PIP_GEOMETRY = new CircleGeometry(0.03, 16);
-const BOARD_READABILITY_TRAIT_MARK_BAR_GEOMETRY = new PlaneGeometry(0.05, 0.022, 1, 1);
-const TRAIT_MARK_SPACING = 0.075;
+/** A unit disc and a unit square, scaled to each glyph `traitMarkLayout` places (ST-5: sized for a 7-inch Deck). */
+const TRAIT_MARK_PIP_GEOMETRY = new CircleGeometry(0.5, 32);
+const TRAIT_MARK_BAR_GEOMETRY = new PlaneGeometry(1, 1, 1, 1);
+const TRAIT_MARK_PLATE_GEOMETRY = new PlaneGeometry(TRAIT_MARK_PLATE.width, TRAIT_MARK_PLATE.height, 1, 1);
 const BOARD_READABILITY_LARGE_PIP_GEOMETRY = new CircleGeometry(0.057, 22);
 const BOARD_READABILITY_BAR_GEOMETRY = new PlaneGeometry(0.2, 0.032, 1, 1);
 const BOARD_READABILITY_SHORT_BAR_GEOMETRY = new PlaneGeometry(0.13, 0.03, 1, 1);
@@ -175,6 +176,53 @@ const SignalCapRow = ({
     />
 );
 
+/**
+ * A trait's mark: its shape and count (`tile-trait-marks`, listed in the Codex) in the trait's
+ * colour on a dark plate. The same mark on the face, where a trait is shown today, and on the back,
+ * which only a card that keeps its trait face down reaches (`player-visible-board.ts` strips it from
+ * every hidden card). `userData` lets the fit contract find and measure it
+ * (`getTraitMarkClientRectsFromBoard`).
+ */
+const TraitMark = ({ kind, side, tileId }: { kind: TileTraitKind; side: 'face' | 'back'; tileId: string }) => {
+    const color = tileTraitColor(kind);
+    return (
+        <group
+            // On the face, above the panel's relief (`cardDisplacementScale` lifts it up to 0.0059), or the art pokes through the glyphs.
+            position={[0, TRAIT_MARK_CENTER_Y[side], side === 'face' ? 0.0068 : 0.00057]}
+            userData={{ traitMarkKind: kind, traitMarkSide: side, traitMarkTileId: tileId }}
+        >
+            <ReadabilityMaterialMesh
+                color="#07060b"
+                geometry={TRAIT_MARK_PLATE_GEOMETRY}
+                opacity={0.78}
+                renderOrder={DUNGEON_BOARD_STAGE_LAYER_POLICY.objectiveRing.renderOrder}
+            />
+            {traitMarkGlyphLayout(tileTraitMark(kind)).map((glyph, index) => (
+                <mesh
+                    geometry={glyph.shape === 'bar' ? TRAIT_MARK_BAR_GEOMETRY : TRAIT_MARK_PIP_GEOMETRY}
+                    key={`trait-mark-${index}`}
+                    position={[glyph.x, 0, 0.00004]}
+                    raycast={noopMeshRaycast}
+                    renderOrder={DUNGEON_BOARD_STAGE_LAYER_POLICY.objectiveGlyph.renderOrder}
+                    scale={[glyph.width, glyph.height, 1]}
+                    userData={{ traitMarkGlyph: glyph.shape }}
+                >
+                    <meshBasicMaterial
+                        forceSinglePass
+                        color={color}
+                        depthTest
+                        depthWrite={false}
+                        opacity={0.98}
+                        side={DoubleSide}
+                        toneMapped={false}
+                        transparent
+                    />
+                </mesh>
+            ))}
+        </group>
+    );
+};
+
 export const TileBoardReadabilityMarkers = ({
     faceUp,
     faceZ,
@@ -298,7 +346,6 @@ export const TileBoardReadabilityMarkers = ({
     const faceUpTraitPreviewTone = hasFaceUpTraitPreview
         ? getTraitPreviewReadabilityTone(faceUpTraitPreviewLines.length)
         : 'ready';
-    const traitMark = tile.tileTraitKind ? tileTraitMark(tile.tileTraitKind) : null;
     const faceUpTraitPreviewAccentColor =
         faceUpTraitPreviewTone === 'cashout'
             ? '#ffe48a'
@@ -541,56 +588,7 @@ export const TileBoardReadabilityMarkers = ({
                             />
                         </mesh>
                     ) : null}
-                    {tile.tileTraitKind ? (
-                        <group position={[0, -CARD_HEIGHT * 0.39, 0.00057]}>
-                            <mesh
-                                geometry={BOARD_READABILITY_STATE_RAIL_GEOMETRY}
-                                raycast={noopMeshRaycast}
-                                renderOrder={DUNGEON_BOARD_STAGE_LAYER_POLICY.objectiveRing.renderOrder}
-                            >
-                                <meshBasicMaterial
-                                    forceSinglePass
-                                    color={tileTraitColor(tile.tileTraitKind)}
-                                    depthTest
-                                    depthWrite={false}
-                                    opacity={0.92}
-                                    side={DoubleSide}
-                                    toneMapped={false}
-                                    transparent
-                                />
-                            </mesh>
-                            {/*
-                              * The trait's mark. Every trait used to draw this same rotated pip, so
-                              * hue was the only thing separating the rules — and on a hidden tile
-                              * in a memory game a shape is the more memorable of the two anyway.
-                              * Shape and count come from `tile-trait-marks`; the Codex lists them.
-                              */}
-                            {traitMarkOffsets(traitMark?.count ?? 1, TRAIT_MARK_SPACING).map((offsetX, index) => (
-                                <mesh
-                                    geometry={
-                                        traitMark?.shape === 'bar'
-                                            ? BOARD_READABILITY_TRAIT_MARK_BAR_GEOMETRY
-                                            : BOARD_READABILITY_TRAIT_MARK_PIP_GEOMETRY
-                                    }
-                                    key={`trait-mark-${index}`}
-                                    position={[offsetX, 0.034, 0.00004]}
-                                    raycast={noopMeshRaycast}
-                                    renderOrder={DUNGEON_BOARD_STAGE_LAYER_POLICY.objectiveGlyph.renderOrder}
-                                >
-                                    <meshBasicMaterial
-                                        forceSinglePass
-                                        color="#100d14"
-                                        depthTest
-                                        depthWrite={false}
-                                        opacity={0.78}
-                                        side={DoubleSide}
-                                        toneMapped={false}
-                                        transparent
-                                    />
-                                </mesh>
-                            ))}
-                        </group>
-                    ) : null}
+                    {tile.tileTraitKind ? <TraitMark kind={tile.tileTraitKind} side="back" tileId={tile.id} /> : null}
                     {traitLaneReadabilityColor && traitLaneReadabilityId ? (
                         <group
                             position={[0, CARD_HEIGHT * 0.39, 0.00067]}
@@ -1364,6 +1362,7 @@ export const TileBoardReadabilityMarkers = ({
                         position={[CARD_WIDTH * 0.35, CARD_HEIGHT * 0.39, 0.00072]}
                         renderOrder={DUNGEON_BOARD_STAGE_LAYER_POLICY.objectiveGlyph.renderOrder}
                     />
+                    {tile.tileTraitKind ? <TraitMark kind={tile.tileTraitKind} side="face" tileId={tile.id} /> : null}
                     {hasFaceUpTraitPreview && tile.tileTraitKind ? (
                         <group position={[-CARD_WIDTH * 0.24, CARD_HEIGHT * 0.39, 0.00074]}>
                             <ReadabilityMaterialMesh

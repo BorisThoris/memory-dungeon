@@ -111,8 +111,11 @@ hides it, which is worth knowing before trusting a green CI badge.
 - **Crash telemetry.** Records are written locally and never leave the machine, so a crash is
   invisible until a player volunteers the file. Sending them needs a backend and a consent flow.
 - **Borderless on macOS.** Electron's `setSimpleFullScreen` is the route; untested here.
-- **Legibility of the trait marks at final art scale.** Each trait now draws a distinct mark on
-  its rail (three shapes across three counts), measured to fit the rail and to contrast with it on
-  all nine colours, and captured on a running board to confirm it renders. Whether one, two and
-  three marks are countable at a glance on a 7-inch Deck screen is a judgement to make on real
-  hardware, not from a desktop capture.
+- **Legibility of the trait marks at final art scale.** ST-5 (2026-11-30) found the shape-and-count
+  marks were not drawn in play at all: they lived on the card back, and since 2026-10-08 a
+  face-down card wears no trait (`player-visible-board.ts`), so a face-up trait card showed only a
+  coloured border. The mark (dots or bars, one to three) is now drawn on the face, below the art,
+  in the trait's colour on a dark plate (`traitMarkLayout.ts`), and the fit contract measures it on
+  the Deck's 1280x800 window at floors 4 and 60: the mark spans at least 22 px (0.1 inch on the
+  Deck), every glyph is at least 9 px thick and glyphs stand at least 4 px apart. Whether that
+  reads at a glance on a real Deck in the hand is still a judgement for the hardware.

@@ -4,6 +4,7 @@ import { openModeDetail, openPlayablePathFixture, openRunMenuItem } from './play
 import { describeFit } from './uiFit';
 import { findUnreachableControls } from './uiReachability';
 import { dismissStartupIntro } from './startupIntroHelpers';
+import { dealEveryTraitFaceUp, measureTraitMarks, openTraitMarkBoard } from './traitMarkLegibility';
 import {
     buildPopulatedProfileSaveJson,
     buildVisualSaveJson,
@@ -159,6 +160,26 @@ test.describe('UI fit contract', () => {
             await page.getByRole('button', { name: 'Play', exact: true }).click();
             await page.waitForTimeout(800);
         });
+    });
+
+    /*
+     * ST-5: the trait marks read on the Deck. Fitting is not enough for a mark - it has to be big
+     * enough to count on a 7-inch screen - so the Deck's window measures each face-up trait card's
+     * mark on the floor where traits arrive (4) and on the Descent's densest board (60).
+     */
+    test('trait marks read at 7 inches on the Deck', async ({ page }) => {
+        test.setTimeout(420_000);
+        const deck = VIEWPORTS.find((viewport) => viewport.id === 'steamdeck')!;
+        await page.setViewportSize({ width: deck.width, height: deck.height });
+        await openTraitMarkBoard(page);
+        const failures: string[] = [];
+        for (const floor of [4, 60]) {
+            const faceUp = await dealEveryTraitFaceUp(page, floor);
+            const report = await measureTraitMarks(page, faceUp, `floor ${floor} @ ${deck.id}`);
+            for (const row of report.rows) console.log(`TRAIT MARK ${row}`);
+            failures.push(...report.failures);
+        }
+        expect(failures, failures.join('\n')).toEqual([]);
     });
 
     test('the board fits every window', async ({ page }) => {

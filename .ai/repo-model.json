@@ -3,13 +3,13 @@
   "generator": "scripts/ai-repo-model.mjs",
   "repository": {
     "name": "memory-dungeon",
-    "trackedFileCount": 3531,
-    "codeFileCount": 1406,
-    "exportedSymbolCount": 4814,
+    "trackedFileCount": 3534,
+    "codeFileCount": 1408,
+    "exportedSymbolCount": 4824,
     "contentItemCount": 16,
     "mechanicCount": 92,
     "stateFieldCount": 174,
-    "relationshipCount": 13477
+    "relationshipCount": 13495
   },
   "inventory": [
     {
@@ -1413,8 +1413,8 @@
     {
       "path": "docs/product/STORE_TRAITS_REDESIGN_2026-11-27.md",
       "category": "documentation",
-      "bytes": 36139,
-      "sha256": "858135faa8befa281518e262d5dc30fa8c4c15bb0c5c7c3900572e75d3df3e3b"
+      "bytes": 37503,
+      "sha256": "eaf0a6568f978099b21a38f1efb56b3e5e94a6afd67a109bc17bb2502f1837fb"
     },
     {
       "path": "docs/product/TASK_RECONCILIATION_2026-10-22.md",
@@ -2529,8 +2529,8 @@
     {
       "path": "docs/STEAM_READINESS.md",
       "category": "documentation",
-      "bytes": 10643,
-      "sha256": "0db17e64ad25a1a5cdfd513d034d9f3b8fe94d8a6b51bbfaafba9df009bc707f"
+      "bytes": 10982,
+      "sha256": "0a9e1b783b5e3604970ef604d416e8a675e99a37788a3e0444e1eb7137583fa1"
     },
     {
       "path": "docs/steam/steam-launch-plan.md",
@@ -2614,7 +2614,7 @@
       "path": "docs/system-diagrams/README.md",
       "category": "documentation",
       "bytes": 33563,
-      "sha256": "afed5191dad1d20310c0de64343455c3702ed1a3f3b7f7c59972538b7f338141"
+      "sha256": "1ce226c1ccef1d871abf22edeaacc82a3bda49b57f32c377261f34a02819e79c"
     },
     {
       "path": "docs/THESIS_THE_ADDICTIVE_LOOP.md",
@@ -4381,6 +4381,12 @@
       "sha256": "bb01fd62deb0d966ee3ae6c0ec840c1c53d8723b868938e6eedd07d3d75378f5"
     },
     {
+      "path": "e2e/traitMarkLegibility.ts",
+      "category": "test",
+      "bytes": 7982,
+      "sha256": "b736ffc0bb5e41be7124e4d751cd6ad6eff8ca1f4f7d846ca3d28474a374defa"
+    },
+    {
       "path": "e2e/ui-design-reference.spec.ts",
       "category": "test",
       "bytes": 2179,
@@ -4389,8 +4395,8 @@
     {
       "path": "e2e/ui-fit-contract.spec.ts",
       "category": "test",
-      "bytes": 16466,
-      "sha256": "fac932493ab096cb1c3aca275c96ba9055b5db79f236f9e0f90a16bb22064025"
+      "bytes": 17626,
+      "sha256": "6b80125f5858277f440f8e95c3b8fa4413a4c04874744e74b0dcba01adeee4ff"
     },
     {
       "path": "e2e/ui-reachability-gate.spec.ts",
@@ -12633,8 +12639,8 @@
     {
       "path": "src/renderer/components/TileBoard.tsx",
       "category": "source",
-      "bytes": 150482,
-      "sha256": "ab4fa4b812e54a4ff39a31da149da60643fbc27492717e10b9bea3d3911930d3"
+      "bytes": 150747,
+      "sha256": "7491b8800d645e6af2f88a90b9e684e34b3956456dcd8c5605f39ae571abf856"
     },
     {
       "path": "src/renderer/components/tileBoardBreakWave.test.ts",
@@ -12927,8 +12933,8 @@
     {
       "path": "src/renderer/components/tileBoardImperativeHandle.ts",
       "category": "source",
-      "bytes": 3025,
-      "sha256": "e9dc979cd25f95363a2f050889b610b5aeb7337826dd9b2fbf1290ed5e13e604"
+      "bytes": 4822,
+      "sha256": "7a4dd8bde401fe9df372fce5fd89f2cb8c33fb6be237483954d2bbd9fce5ed9c"
     },
     {
       "path": "src/renderer/components/tileBoardInitialCardTint.test.ts",
@@ -13053,8 +13059,8 @@
     {
       "path": "src/renderer/components/TileBoardReadabilityMarkers.tsx",
       "category": "source",
-      "bytes": 76365,
-      "sha256": "908a7ff6871ee819baa9d21d92ade4b8e168d0ba5cba6b6f0833dc407cc581d4"
+      "bytes": 75933,
+      "sha256": "b73919da2bc6be24e5e45e13d5cbf361bfd86edc3c68b13a876f23855d344cec"
     },
     {
       "path": "src/renderer/components/tileBoardRegistry.test.ts",
@@ -13441,6 +13447,18 @@
       "sha256": "f775fa1443f66959c18f00492825c7c646b7abd5a411de4a24f35e813e912905"
     },
     {
+      "path": "src/renderer/components/traitMarkLayout.test.ts",
+      "category": "test",
+      "bytes": 2555,
+      "sha256": "fcd7ea795fbdfed1714b75be56b56e2685cb0df0446584cb51b3a2b5e0cb15cb"
+    },
+    {
+      "path": "src/renderer/components/traitMarkLayout.ts",
+      "category": "source",
+      "bytes": 3085,
+      "sha256": "9599831f0a5e9e1b869324a84187e8c968d5bbb851316c8ddd7e9c86754953bb"
+    },
+    {
       "path": "src/renderer/components/TutorialHall.module.css",
       "category": "source",
       "bytes": 4695,
@@ -13515,8 +13533,8 @@
     {
       "path": "src/renderer/components/useTileBoardSceneImperativeHandle.ts",
       "category": "source",
-      "bytes": 2281,
-      "sha256": "2c407b1e6306de16bf300781fbe81085142b216e48b36ea5c3e6ced7accf82f1"
+      "bytes": 2674,
+      "sha256": "524932b95b8d538fcf14690d63b92bf9e20bc91bb73a33514d4730fd35041309"
     },
     {
       "path": "src/renderer/components/useTileBoardSceneResources.ts",
@@ -28918,7 +28936,7 @@
       "path": "src/renderer/components/TileBoard.tsx",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 3363,
+      "lineCount": 3366,
       "imports": [
         "file:src/renderer/audio/gameSfx.ts",
         "file:src/renderer/breakpoints.ts",
@@ -29855,16 +29873,18 @@
       "path": "src/renderer/components/tileBoardImperativeHandle.ts",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 105,
+      "lineCount": 149,
       "imports": [
         "file:src/renderer/components/tileBoardPointerPick.ts",
         "file:src/renderer/components/tileBoardScreenRect.ts"
       ],
       "exports": [
         "symbol:src/renderer/components/tileBoardImperativeHandle.ts#getTileClientRectByIdFromBoard",
+        "symbol:src/renderer/components/tileBoardImperativeHandle.ts#getTraitMarkClientRectsFromBoard",
         "symbol:src/renderer/components/tileBoardImperativeHandle.ts#pickTileAtClientPointFromBoard",
         "symbol:src/renderer/components/tileBoardImperativeHandle.ts#TileBoardDomElementLike",
-        "symbol:src/renderer/components/tileBoardImperativeHandle.ts#TileBoardRaycasterLike"
+        "symbol:src/renderer/components/tileBoardImperativeHandle.ts#TileBoardRaycasterLike",
+        "symbol:src/renderer/components/tileBoardImperativeHandle.ts#TraitMarkClientRects"
       ],
       "testedBy": [
         "file:src/renderer/components/tileBoardImperativeHandle.test.ts"
@@ -30238,12 +30258,13 @@
       "path": "src/renderer/components/TileBoardReadabilityMarkers.tsx",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 1447,
+      "lineCount": 1446,
       "imports": [
         "file:src/renderer/components/tileBoardPick.ts",
         "file:src/renderer/components/tileBoardReadability.ts",
         "file:src/renderer/components/tileBoardStageLayers.ts",
         "file:src/renderer/components/tileShatter.ts",
+        "file:src/renderer/components/traitMarkLayout.ts",
         "file:src/renderer/copy/traitInteractionLaneMap.ts",
         "file:src/shared/contracts.ts",
         "file:src/shared/tile-trait-marks.ts",
@@ -31383,7 +31404,8 @@
         "file:src/renderer/components/colossusStoneLayout.test.ts",
         "file:src/renderer/components/tileBoardTransform.test.ts",
         "file:src/renderer/components/tileShatter.test.ts",
-        "file:src/renderer/components/tileTextures.test.ts"
+        "file:src/renderer/components/tileTextures.test.ts",
+        "file:src/renderer/components/traitMarkLayout.test.ts"
       ]
     },
     {
@@ -31494,6 +31516,43 @@
         "symbol:src/renderer/components/tileTextureWarmup.ts#uploadBoardTileTextures"
       ],
       "testedBy": []
+    },
+    {
+      "id": "file:src/renderer/components/traitMarkLayout.test.ts",
+      "path": "src/renderer/components/traitMarkLayout.test.ts",
+      "layer": "renderer",
+      "role": "test",
+      "lineCount": 52,
+      "imports": [
+        "file:src/renderer/components/tileShatter.ts",
+        "file:src/renderer/components/traitMarkLayout.ts",
+        "file:src/shared/tile-trait-marks.ts"
+      ],
+      "exports": [],
+      "testedBy": []
+    },
+    {
+      "id": "file:src/renderer/components/traitMarkLayout.ts",
+      "path": "src/renderer/components/traitMarkLayout.ts",
+      "layer": "renderer",
+      "role": "production",
+      "lineCount": 60,
+      "imports": [
+        "file:src/shared/tile-trait-marks.ts"
+      ],
+      "exports": [
+        "symbol:src/renderer/components/traitMarkLayout.ts#TRAIT_MARK_BAR_WIDTH",
+        "symbol:src/renderer/components/traitMarkLayout.ts#TRAIT_MARK_CENTER_Y",
+        "symbol:src/renderer/components/traitMarkLayout.ts#TRAIT_MARK_GAP",
+        "symbol:src/renderer/components/traitMarkLayout.ts#TRAIT_MARK_HEIGHT",
+        "symbol:src/renderer/components/traitMarkLayout.ts#TRAIT_MARK_PAIRED_PIP_DIAMETER",
+        "symbol:src/renderer/components/traitMarkLayout.ts#TRAIT_MARK_PLATE",
+        "symbol:src/renderer/components/traitMarkLayout.ts#traitMarkGlyphLayout",
+        "symbol:src/renderer/components/traitMarkLayout.ts#TraitMarkGlyphLayout"
+      ],
+      "testedBy": [
+        "file:src/renderer/components/traitMarkLayout.test.ts"
+      ]
     },
     {
       "id": "file:src/renderer/components/TutorialHall.tsx",
@@ -31653,7 +31712,7 @@
       "path": "src/renderer/components/useTileBoardSceneImperativeHandle.ts",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 76,
+      "lineCount": 82,
       "imports": [
         "file:src/renderer/components/tileBoardImperativeHandle.ts"
       ],
@@ -48889,6 +48948,7 @@
         "symbol:src/shared/tile-trait-marks.ts#TraitMarkSignature"
       ],
       "testedBy": [
+        "file:src/renderer/components/traitMarkLayout.test.ts",
         "file:src/shared/release-checklist.test.ts",
         "file:src/shared/tile-trait-codex.test.ts",
         "file:src/shared/tile-trait-marks.test.ts"
@@ -58138,8 +58198,8 @@
       "name": "default",
       "kind": "ExportAssignment",
       "file": "src/renderer/components/TileBoard.tsx",
-      "line": 3362,
-      "endLine": 3362
+      "line": 3365,
+      "endLine": 3365
     },
     {
       "id": "symbol:src/renderer/components/TileBoard.tsx#TileBoardClientRect",
@@ -59334,6 +59394,14 @@
       "endLine": 59
     },
     {
+      "id": "symbol:src/renderer/components/tileBoardImperativeHandle.ts#getTraitMarkClientRectsFromBoard",
+      "name": "getTraitMarkClientRectsFromBoard",
+      "kind": "value",
+      "file": "src/renderer/components/tileBoardImperativeHandle.ts",
+      "line": 121,
+      "endLine": 148
+    },
+    {
       "id": "symbol:src/renderer/components/tileBoardImperativeHandle.ts#pickTileAtClientPointFromBoard",
       "name": "pickTileAtClientPointFromBoard",
       "kind": "value",
@@ -59356,6 +59424,14 @@
       "file": "src/renderer/components/tileBoardImperativeHandle.ts",
       "line": 15,
       "endLine": 18
+    },
+    {
+      "id": "symbol:src/renderer/components/tileBoardImperativeHandle.ts#TraitMarkClientRects",
+      "name": "TraitMarkClientRects",
+      "kind": "interface",
+      "file": "src/renderer/components/tileBoardImperativeHandle.ts",
+      "line": 107,
+      "endLine": 113
     },
     {
       "id": "symbol:src/renderer/components/tileBoardInitialCardTint.ts#initialTileBoardCardTint",
@@ -59722,8 +59798,8 @@
       "name": "TileBoardReadabilityMarkers",
       "kind": "value",
       "file": "src/renderer/components/TileBoardReadabilityMarkers.tsx",
-      "line": 178,
-      "endLine": 1446
+      "line": 226,
+      "endLine": 1445
     },
     {
       "id": "symbol:src/renderer/components/tileBoardRegistry.ts#createTileBoardItemRegistry",
@@ -61406,6 +61482,70 @@
       "endLine": 97
     },
     {
+      "id": "symbol:src/renderer/components/traitMarkLayout.ts#TRAIT_MARK_BAR_WIDTH",
+      "name": "TRAIT_MARK_BAR_WIDTH",
+      "kind": "value",
+      "file": "src/renderer/components/traitMarkLayout.ts",
+      "line": 30,
+      "endLine": 30
+    },
+    {
+      "id": "symbol:src/renderer/components/traitMarkLayout.ts#TRAIT_MARK_CENTER_Y",
+      "name": "TRAIT_MARK_CENTER_Y",
+      "kind": "value",
+      "file": "src/renderer/components/traitMarkLayout.ts",
+      "line": 38,
+      "endLine": 38
+    },
+    {
+      "id": "symbol:src/renderer/components/traitMarkLayout.ts#TRAIT_MARK_GAP",
+      "name": "TRAIT_MARK_GAP",
+      "kind": "value",
+      "file": "src/renderer/components/traitMarkLayout.ts",
+      "line": 32,
+      "endLine": 32
+    },
+    {
+      "id": "symbol:src/renderer/components/traitMarkLayout.ts#TRAIT_MARK_HEIGHT",
+      "name": "TRAIT_MARK_HEIGHT",
+      "kind": "value",
+      "file": "src/renderer/components/traitMarkLayout.ts",
+      "line": 28,
+      "endLine": 28
+    },
+    {
+      "id": "symbol:src/renderer/components/traitMarkLayout.ts#TRAIT_MARK_PAIRED_PIP_DIAMETER",
+      "name": "TRAIT_MARK_PAIRED_PIP_DIAMETER",
+      "kind": "value",
+      "file": "src/renderer/components/traitMarkLayout.ts",
+      "line": 34,
+      "endLine": 34
+    },
+    {
+      "id": "symbol:src/renderer/components/traitMarkLayout.ts#TRAIT_MARK_PLATE",
+      "name": "TRAIT_MARK_PLATE",
+      "kind": "value",
+      "file": "src/renderer/components/traitMarkLayout.ts",
+      "line": 36,
+      "endLine": 36
+    },
+    {
+      "id": "symbol:src/renderer/components/traitMarkLayout.ts#traitMarkGlyphLayout",
+      "name": "traitMarkGlyphLayout",
+      "kind": "value",
+      "file": "src/renderer/components/traitMarkLayout.ts",
+      "line": 48,
+      "endLine": 59
+    },
+    {
+      "id": "symbol:src/renderer/components/traitMarkLayout.ts#TraitMarkGlyphLayout",
+      "name": "TraitMarkGlyphLayout",
+      "kind": "interface",
+      "file": "src/renderer/components/traitMarkLayout.ts",
+      "line": 40,
+      "endLine": 46
+    },
+    {
       "id": "symbol:src/renderer/components/TutorialHall.tsx#default",
       "name": "default",
       "kind": "function",
@@ -61490,16 +61630,16 @@
       "name": "TileBoardSceneHandle",
       "kind": "interface",
       "file": "src/renderer/components/useTileBoardSceneImperativeHandle.ts",
-      "line": 20,
-      "endLine": 25
+      "line": 22,
+      "endLine": 29
     },
     {
       "id": "symbol:src/renderer/components/useTileBoardSceneImperativeHandle.ts#useTileBoardSceneImperativeHandle",
       "name": "useTileBoardSceneImperativeHandle",
       "kind": "value",
       "file": "src/renderer/components/useTileBoardSceneImperativeHandle.ts",
-      "line": 36,
-      "endLine": 75
+      "line": 40,
+      "endLine": 81
     },
     {
       "id": "symbol:src/renderer/components/useTileBoardSceneResources.ts#useTileBoardSceneResources",
@@ -103024,6 +103164,12 @@
       "kind": "exports"
     },
     {
+      "id": "exports:src/renderer/components/tileBoardImperativeHandle.ts->symbol:src/renderer/components/tileBoardImperativeHandle.ts#getTraitMarkClientRectsFromBoard",
+      "source": "file:src/renderer/components/tileBoardImperativeHandle.ts",
+      "target": "symbol:src/renderer/components/tileBoardImperativeHandle.ts#getTraitMarkClientRectsFromBoard",
+      "kind": "exports"
+    },
+    {
       "id": "exports:src/renderer/components/tileBoardImperativeHandle.ts->symbol:src/renderer/components/tileBoardImperativeHandle.ts#pickTileAtClientPointFromBoard",
       "source": "file:src/renderer/components/tileBoardImperativeHandle.ts",
       "target": "symbol:src/renderer/components/tileBoardImperativeHandle.ts#pickTileAtClientPointFromBoard",
@@ -103039,6 +103185,12 @@
       "id": "exports:src/renderer/components/tileBoardImperativeHandle.ts->symbol:src/renderer/components/tileBoardImperativeHandle.ts#TileBoardRaycasterLike",
       "source": "file:src/renderer/components/tileBoardImperativeHandle.ts",
       "target": "symbol:src/renderer/components/tileBoardImperativeHandle.ts#TileBoardRaycasterLike",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/components/tileBoardImperativeHandle.ts->symbol:src/renderer/components/tileBoardImperativeHandle.ts#TraitMarkClientRects",
+      "source": "file:src/renderer/components/tileBoardImperativeHandle.ts",
+      "target": "symbol:src/renderer/components/tileBoardImperativeHandle.ts#TraitMarkClientRects",
       "kind": "exports"
     },
     {
@@ -104575,6 +104727,54 @@
       "id": "exports:src/renderer/components/tileTextureWarmup.ts->symbol:src/renderer/components/tileTextureWarmup.ts#uploadBoardTileTextures",
       "source": "file:src/renderer/components/tileTextureWarmup.ts",
       "target": "symbol:src/renderer/components/tileTextureWarmup.ts#uploadBoardTileTextures",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/components/traitMarkLayout.ts->symbol:src/renderer/components/traitMarkLayout.ts#TRAIT_MARK_BAR_WIDTH",
+      "source": "file:src/renderer/components/traitMarkLayout.ts",
+      "target": "symbol:src/renderer/components/traitMarkLayout.ts#TRAIT_MARK_BAR_WIDTH",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/components/traitMarkLayout.ts->symbol:src/renderer/components/traitMarkLayout.ts#TRAIT_MARK_CENTER_Y",
+      "source": "file:src/renderer/components/traitMarkLayout.ts",
+      "target": "symbol:src/renderer/components/traitMarkLayout.ts#TRAIT_MARK_CENTER_Y",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/components/traitMarkLayout.ts->symbol:src/renderer/components/traitMarkLayout.ts#TRAIT_MARK_GAP",
+      "source": "file:src/renderer/components/traitMarkLayout.ts",
+      "target": "symbol:src/renderer/components/traitMarkLayout.ts#TRAIT_MARK_GAP",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/components/traitMarkLayout.ts->symbol:src/renderer/components/traitMarkLayout.ts#TRAIT_MARK_HEIGHT",
+      "source": "file:src/renderer/components/traitMarkLayout.ts",
+      "target": "symbol:src/renderer/components/traitMarkLayout.ts#TRAIT_MARK_HEIGHT",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/components/traitMarkLayout.ts->symbol:src/renderer/components/traitMarkLayout.ts#TRAIT_MARK_PAIRED_PIP_DIAMETER",
+      "source": "file:src/renderer/components/traitMarkLayout.ts",
+      "target": "symbol:src/renderer/components/traitMarkLayout.ts#TRAIT_MARK_PAIRED_PIP_DIAMETER",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/components/traitMarkLayout.ts->symbol:src/renderer/components/traitMarkLayout.ts#TRAIT_MARK_PLATE",
+      "source": "file:src/renderer/components/traitMarkLayout.ts",
+      "target": "symbol:src/renderer/components/traitMarkLayout.ts#TRAIT_MARK_PLATE",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/components/traitMarkLayout.ts->symbol:src/renderer/components/traitMarkLayout.ts#traitMarkGlyphLayout",
+      "source": "file:src/renderer/components/traitMarkLayout.ts",
+      "target": "symbol:src/renderer/components/traitMarkLayout.ts#traitMarkGlyphLayout",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/components/traitMarkLayout.ts->symbol:src/renderer/components/traitMarkLayout.ts#TraitMarkGlyphLayout",
+      "source": "file:src/renderer/components/traitMarkLayout.ts",
+      "target": "symbol:src/renderer/components/traitMarkLayout.ts#TraitMarkGlyphLayout",
       "kind": "exports"
     },
     {
@@ -137718,6 +137918,12 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/renderer/components/TileBoardReadabilityMarkers.tsx->src/renderer/components/traitMarkLayout.ts",
+      "source": "file:src/renderer/components/TileBoardReadabilityMarkers.tsx",
+      "target": "file:src/renderer/components/traitMarkLayout.ts",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/renderer/components/TileBoardReadabilityMarkers.tsx->src/renderer/copy/traitInteractionLaneMap.ts",
       "source": "file:src/renderer/components/TileBoardReadabilityMarkers.tsx",
       "target": "file:src/renderer/copy/traitInteractionLaneMap.ts",
@@ -139077,6 +139283,30 @@
       "id": "imports:src/renderer/components/tileTextureWarmup.ts->src/shared/contracts.ts",
       "source": "file:src/renderer/components/tileTextureWarmup.ts",
       "target": "file:src/shared/contracts.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/traitMarkLayout.test.ts->src/renderer/components/tileShatter.ts",
+      "source": "file:src/renderer/components/traitMarkLayout.test.ts",
+      "target": "file:src/renderer/components/tileShatter.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/traitMarkLayout.test.ts->src/renderer/components/traitMarkLayout.ts",
+      "source": "file:src/renderer/components/traitMarkLayout.test.ts",
+      "target": "file:src/renderer/components/traitMarkLayout.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/traitMarkLayout.test.ts->src/shared/tile-trait-marks.ts",
+      "source": "file:src/renderer/components/traitMarkLayout.test.ts",
+      "target": "file:src/shared/tile-trait-marks.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/traitMarkLayout.ts->src/shared/tile-trait-marks.ts",
+      "source": "file:src/renderer/components/traitMarkLayout.ts",
+      "target": "file:src/shared/tile-trait-marks.ts",
       "kind": "imports"
     },
     {
@@ -165047,6 +165277,12 @@
       "kind": "tested_by"
     },
     {
+      "id": "tested_by:src/renderer/components/tileShatter.ts->file:src/renderer/components/traitMarkLayout.test.ts",
+      "source": "file:src/renderer/components/tileShatter.ts",
+      "target": "file:src/renderer/components/traitMarkLayout.test.ts",
+      "kind": "tested_by"
+    },
+    {
       "id": "tested_by:src/renderer/components/tileTextures.ts->file:src/renderer/components/cardDepartureResources.test.ts",
       "source": "file:src/renderer/components/tileTextures.ts",
       "target": "file:src/renderer/components/cardDepartureResources.test.ts",
@@ -165068,6 +165304,12 @@
       "id": "tested_by:src/renderer/components/tileTextures.ts->file:src/renderer/components/tileTextures.test.ts",
       "source": "file:src/renderer/components/tileTextures.ts",
       "target": "file:src/renderer/components/tileTextures.test.ts",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:src/renderer/components/traitMarkLayout.ts->file:src/renderer/components/traitMarkLayout.test.ts",
+      "source": "file:src/renderer/components/traitMarkLayout.ts",
+      "target": "file:src/renderer/components/traitMarkLayout.test.ts",
       "kind": "tested_by"
     },
     {
@@ -173660,6 +173902,12 @@
       "id": "tested_by:src/shared/tile-trait-codex.ts->file:src/shared/tile-trait-codex.test.ts",
       "source": "file:src/shared/tile-trait-codex.ts",
       "target": "file:src/shared/tile-trait-codex.test.ts",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:src/shared/tile-trait-marks.ts->file:src/renderer/components/traitMarkLayout.test.ts",
+      "source": "file:src/shared/tile-trait-marks.ts",
+      "target": "file:src/renderer/components/traitMarkLayout.test.ts",
       "kind": "tested_by"
     },
     {
