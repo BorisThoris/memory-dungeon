@@ -1,5 +1,13 @@
 import { tr } from '../../shared/i18n';
 import type { StoreOfferRow } from '../../shared/run-store-rules';
+import type { RelicRarity } from '../../shared/stop-choice-rules';
+
+/** A relic's rarity on the shelf (rules 113), and from rules 116 a ranked relic's rank held (`rarity-rank-rules.ts`). */
+export const RELIC_RARITY_LABEL: Readonly<Record<RelicRarity, string>> = {
+    common: tr.s('Common'),
+    uncommon: tr.s('Uncommon'),
+    rare: tr.s('Rare')
+};
 
 /** The store stop, after every third floor (`run-store-rules.ts`). */
 export const STORE_SHEET_COPY = {

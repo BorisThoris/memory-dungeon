@@ -3,9 +3,10 @@ import { describe, expect, it } from 'vitest';
 import { GAME_RULES_VERSION, type RelicId } from './contracts';
 import { descentLengthFor } from './descent-length-rules';
 import { createNewRun } from './game';
-import { flagRelicValues, INFORMED_SOAK_PLAYERS, SOAK_INVARIANTS, SOAK_PLAYERS, soakActOf, soakPoolPurchases, soakRelicMeasure, soakRun, storeRelicPool, type SoakRelicValue, type SoakStoreArm } from './run-soak';
+import { evolvingSoakPlayer, flagRelicValues, INFORMED_SOAK_PLAYERS, SOAK_INVARIANTS, SOAK_PLAYERS, soakActOf, soakPoolPurchases, soakRelicMeasure, soakRun, storeRelicPool, type SoakRelicValue, type SoakStoreArm } from './run-soak';
 import { relicRarity, STOP_CHOICE_FROM } from './stop-choice-rules';
 import { TRAIT_CHARGES_FROM } from './trait-sighting';
+import { RARITY_RANKS_FROM } from './rarity-rank-rules';
 import { RELIC_IDS } from './run-relic-rules';
 
 const SOAK_SEEDS = Number(process.env.RUN_SOAK_SEEDS ?? 12);
@@ -316,12 +317,12 @@ describe('the relic-value instruments (R7, R9, R14)', () => {
         expect(old.stopChoice).toBeUndefined();
     });
 
-    it('splits the rules-113 store at today\'s rules: no-held-ranks never buys a held relic\'s ranks row, no-choices never rerolls, sells or sets aside', () => {
-        // Played at the current rules, where the ablation is used. With the rules-114 pool on the shelf the normal store
+    it('splits the rules-113 store at rules 115: no-held-ranks never buys a held relic\'s ranks row, no-choices never rerolls, sells or sets aside', () => {
+        // Played at rules 115, the last rules with a ranks row (rules 116 sells no rank, `rarity-rank-rules.ts`). With the rules-114 pool on the shelf the normal store
         // buys a held relic's ranks on 3 of these ten seeds (indexes 3, 6 and 9; measured 2026-11-30), where three seeds
         // had been enough at rules 113 (2 0 0 on the first three): fewer seeds would find no ranks buy to split off.
         const play = (storeArm: SoakStoreArm) =>
-            Array.from({ length: 10 }, (_unused, index) => soakRun({ seed: 17_011 + index * 7_919, player: informed, playerName: 'informed-careful', maxFloors: 18, storeArm }));
+            Array.from({ length: 10 }, (_unused, index) => soakRun({ seed: 17_011 + index * 7_919, player: informed, playerName: 'informed-careful', maxFloors: 18, storeArm, rulesVersion: RARITY_RANKS_FROM - 1 }));
         const sum = (reports: ReturnType<typeof play>, key: keyof NonNullable<ReturnType<typeof play>[number]['stopChoice']>): number => reports.reduce((total, report) => total + (report.stopChoice?.[key] ?? 0), 0);
         const normal = play('normal');
         const noRanks = play('no-held-ranks');
@@ -340,6 +341,29 @@ describe('the relic-value instruments (R7, R9, R14)', () => {
         const runsOf = (reports: ReturnType<typeof play>) => JSON.stringify(reports.map((report) => [report.floorsCleared, report.purchases, report.goldAtEnd]));
         expect(runsOf(noRanks)).not.toBe(runsOf(normal));
         expect(runsOf(noChoices)).not.toBe(runsOf(normal));
+    }, 300_000);
+
+    it('buys ranked relics at the rarity they were found at (rules 116), counts them by rarity, and buys no rank', () => {
+        const players = { careful: SOAK_PLAYERS.careful, average: SOAK_PLAYERS.average, ...INFORMED_SOAK_PLAYERS };
+        const reports = Object.entries(players).flatMap(([name, player]) =>
+            Array.from({ length: 4 }, (_unused, index) => soakRun({ seed: 29_011 + index * 7_919, player, playerName: name, maxFloors: 24 }))
+        );
+        expect(reports.flatMap((report) => report.violations)).toEqual([]);
+        const bought = [0, 1, 2].map((rank) => reports.reduce((sum, report) => sum + report.rankedOffersBought[rank]!, 0));
+        expect(bought[0], 'no common ranked relic bought').toBeGreaterThan(0);
+        expect(bought[1]! + bought[2]!, 'no uncommon or rare ranked relic bought').toBeGreaterThan(0);
+        expect(reports.reduce((sum, report) => sum + (report.stopChoice?.heldRankBuys ?? 0), 0)).toBe(0);
+        // Rules 115 sold ranks one by one, so its runs count no ranked offer.
+        const old = soakRun({ seed: 29_011, player: INFORMED_SOAK_PLAYERS['informed-careful'], playerName: 'informed-careful', maxFloors: 12, rulesVersion: RARITY_RANKS_FROM - 1 });
+        expect(old.rankedOffersBought).toEqual([0, 0, 0]);
+    }, 300_000);
+
+    it('plays the evolution chaser (ST-6): the raging door before the boss, a blueprint, and an evolution on some seed', () => {
+        const chaser = evolvingSoakPlayer(INFORMED_SOAK_PLAYERS['informed-careful']);
+        const reports = Array.from({ length: 6 }, (_unused, index) => soakRun({ seed: 31_337 + index * 7_919, player: chaser, playerName: 'informed-careful', maxFloors: 24, rulesVersion: RARITY_RANKS_FROM - 1 }));
+        expect(reports.flatMap((report) => report.violations)).toEqual([]);
+        expect(reports.some((report) => report.blueprints > 0), 'the chaser never took a blueprint').toBe(true);
+        expect(reports.some((report) => report.evolutions > 0), 'the chaser never evolved').toBe(true);
     }, 300_000);
 
     it('buys and spends the trait charges (rules 115), counts them, and the no-charges arm sells neither', () => {

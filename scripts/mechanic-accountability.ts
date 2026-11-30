@@ -234,6 +234,10 @@ export const MECHANIC_CENSUS_EXEMPTIONS: Record<string, MechanicCensusExemption>
         generation: 262,
         reason: 'Bombs are only bought at the store and the census players never shop. The whole-run soak throws them and requires one to land; two test hall rooms walk the aim and the last-pair guard.'
     },
+    'inventory.rarity_ranks': {
+        generation: 295,
+        reason: 'Ranked offers are only bought at the store and the census players never shop. The whole-run soak counts the ranked relics bought by rarity and holds each purchase to its offer, and the stop-rarity-rank, stop-no-held-ranks and evolve-from-rarity rooms walk the offer, the missing ranks row and the evolution.'
+    },
     'power.sweep': {
         generation: 294,
         reason: 'Sweeps are only bought at the store and the census players never shop. The whole-run soak buys and spends them and requires both, and the sweep, sweep-last-pair and sweep-no-pair hall rooms walk the pick and the guards.'

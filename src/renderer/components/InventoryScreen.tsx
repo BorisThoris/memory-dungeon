@@ -22,6 +22,8 @@ import { createInventoryQuantityMap, modeTitle } from './inventoryScreenModel';
 import styles from './InventoryScreen.module.css';
 import { campUpgradeIdsFor, CURIO_RELIC_IDS, DECIDING_RELICS, STREAK_RELICS, POOL_RELIC_DEFINITIONS, hasRelic, usesCampUpgrades, relicRank, relicDefinition, relicText, campUpgradeBenefit, heldRelicIds, RELIC_SLOTS, RELIC_SLOTS_FROM } from '../../shared/run-relic-rules';
 import { RELIC_SLOT_COPY } from '../copy/relicSlotCopy';
+import { rarityOfRank, rarityRanks } from '../../shared/rarity-rank-rules';
+import { RELIC_RARITY_LABEL } from '../copy/storeSheet';
 import { runGold } from '../../shared/run-store-rules';
 import { canAimMeteor, meteorCharges } from '../../shared/meteor-rules';
 
@@ -153,8 +155,9 @@ const InventoryScreen = ({ stackedOnGameplay = false }: InventoryScreenProps) =>
                 {run.runRulesVersion >= RELIC_SLOTS_FROM ? (
                     <p className={styles.upgradesNote} data-testid="inventory-relic-slots">{RELIC_SLOT_COPY.slotsLine(heldRelicIds(run).length, RELIC_SLOTS)}</p>
                 ) : null}
-                <ul className={styles.chips}>{campUpgradeIdsFor(run).map(id => <li className={styles.chip} key={id}>
-                    <strong>{relicDefinition(id).title} {tr.s("· Rank")} {relicRank(run, id)}/3</strong>
+                {/* Rules 116 (`rarity-rank-rules.ts`): a ranked relic is the rarity it was found at; only the ones held are listed. */}
+                <ul className={styles.chips}>{campUpgradeIdsFor(run).filter((id) => !rarityRanks(run) || relicRank(run, id) > 0).map(id => <li className={styles.chip} key={id}>
+                    <strong>{rarityRanks(run) ? `${relicDefinition(id).title} · ${RELIC_RARITY_LABEL[rarityOfRank(relicRank(run, id))]}` : <>{relicDefinition(id).title} {tr.s("· Rank")} {relicRank(run, id)}/3</>}</strong>
                     <span>{campUpgradeBenefit(id, relicRank(run, id), run)}</span>
                 </li>)}
                 {(run.evolutions ?? []).map((id) => <li className={styles.chip} data-testid={`inventory-evolution-${id}`} key={id}>

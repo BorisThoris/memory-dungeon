@@ -27,7 +27,8 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-import type { RelicId } from '../src/shared/contracts';
+import { GAME_RULES_VERSION, type RelicId } from '../src/shared/contracts';
+import { isActBossLevel } from '../src/shared/floor-mutator-schedule';
 import { createMulberry32, hashStringToSeed, pickRngIndex } from '../src/shared/rng';
 import { RELIC_IDS } from '../src/shared/run-relic-rules';
 import { formatSoakEconomy, formatStopChoices } from './soak-economy-report';
@@ -51,6 +52,8 @@ type AblationRun = Pick<
 > & { player: string; arm: SoakStoreArm; seedIndex: number; violations: number };
 
 const SEED_BASE = 31_337;
+/** The first act boss's floor on the current rules: the first floor a blueprint can drop (ST-6's evolution report). */
+const FIRST_BOSS_LEVEL = Array.from({ length: 200 }, (_unused, index) => index + 1).find((level) => isActBossLevel(level, GAME_RULES_VERSION)) ?? 0;
 const SEED_STEP = 7_919;
 const SPLIT_ARMS: readonly SoakStoreArm[] = ['no-held-ranks', 'no-choices', 'no-ranks-no-choices'];
 
@@ -400,7 +403,7 @@ const reportStore = (options: Options, runs: readonly AblationRun[]): string[] =
         // ST-1: evolutions and fusions.
         const evolved = at.filter((run) => run.evolutions > 0);
         out.push(
-            `Evolutions: ${at.filter((run) => run.floorsCleared >= 27).length}/${at.length} runs reached floor 27's stop, ${at.filter((run) => (run.blueprints ?? 0) > 0).length} held a blueprint; offered ${at.reduce((sum, run) => sum + run.evolutionsOffered, 0)} times, ${evolved.length}/${at.length} runs evolved (first at floor ${fixed(median(evolved.map((run) => run.firstEvolutionFloor ?? 0)), 0)}); fusions ${at.reduce((sum, run) => sum + run.fusions, 0)}.`
+            `Evolutions: ${at.filter((run) => run.floorsCleared >= FIRST_BOSS_LEVEL).length}/${at.length} runs cleared the first act boss (floor ${FIRST_BOSS_LEVEL}), ${at.filter((run) => (run.blueprints ?? 0) > 0).length} held a blueprint (${evolved.length}/${at.filter((run) => (run.blueprints ?? 0) > 0).length} of them evolved); offered ${at.reduce((sum, run) => sum + run.evolutionsOffered, 0)} times, ${evolved.length}/${at.length} runs evolved (first at floor ${fixed(median(evolved.map((run) => run.firstEvolutionFloor ?? 0)), 0)}); fusions ${at.reduce((sum, run) => sum + run.fusions, 0)}.`
         );
     }
     return out;

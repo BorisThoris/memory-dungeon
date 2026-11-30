@@ -3,10 +3,10 @@ import { tr } from '../../shared/i18n';
 import { useEffect, useId, useRef, useState, type ReactElement } from 'react';
 import type { FusionId, RunState } from '../../shared/contracts';
 import { canSellRelic, rerollPrice, runGold, storeOffer, type StoreItemId, type StoreOfferRow } from '../../shared/run-store-rules';
-import { canSetAsideRelic, relicSellValue, stopChoice, type RelicRarity } from '../../shared/stop-choice-rules';
+import { canSetAsideRelic, relicSellValue, stopChoice } from '../../shared/stop-choice-rules';
 import { useFocusLossRecovery } from '../a11y/focusLossRecovery';
 import { acquireToolbarRovingPause } from '../a11y/toolbarRoving';
-import { STORE_SHEET_COPY } from '../copy/storeSheet';
+import { RELIC_RARITY_LABEL, STORE_SHEET_COPY } from '../copy/storeSheet';
 import { useModalFocusTrap } from '../hooks/useModalFocusTrap';
 import { storeWareGlyph } from './storeWareGlyphs';
 import styles from './Camp.module.css';
@@ -14,6 +14,7 @@ import { availableFusions, awakeningDefinition, BUILD_PAYS_FROM, FUSION_PRICE, i
 import { heldRelicIds, isRelicId, relicDefinition } from '../../shared/run-relic-rules';
 import type { RelicId } from '../../shared/contracts';
 import { availableEvolutions, EVOLUTION_PRICE, evolutionRank } from '../../shared/relic-evolution-rules';
+import { rarityRanks } from '../../shared/rarity-rank-rules';
 import type { BlueprintId } from '../../shared/boss-reward-rules';
 import { EVOLUTION_LINES } from '../copy/relicEvolutionCopy';
 import { scarceGold, STOP_INTEREST_CAP, STOP_INTEREST_PER } from '../../shared/scarce-gold-rules';
@@ -37,11 +38,7 @@ interface StoreVaultProps {
     onSetAside?: (id: RelicId) => void;
 }
 
-const RARITY_LABEL: Readonly<Record<RelicRarity, string>> = {
-    common: tr.s('Common'),
-    uncommon: tr.s('Uncommon'),
-    rare: tr.s('Rare')
-};
+const RARITY_LABEL = RELIC_RARITY_LABEL;
 
 /**
  * The stop every third floor (rules 100: the player's again, `snowball-relic-rules.ts`): three relics from the
@@ -124,7 +121,7 @@ const StoreVault = ({ run, floor, onBuy, onDescend, onEvolve, onFuse, onReroll, 
                     )}</div>
                 </section> : null}
                 {evolutions.length > 0 ? <section className={styles.section} aria-label={tr.s("Evolutions")}>
-                    <div className={styles.sectionHead}><h3>{tr.s("Evolve")}</h3><span>{tr`Two relics at rank ${evolutionRank(run)} and a boss's blueprint · Kept to the end of the run`}</span></div>
+                    <div className={styles.sectionHead}><h3>{tr.s("Evolve")}</h3><span>{rarityRanks(run) ? tr.s("Two relics found uncommon or rarer and a boss's blueprint · Kept to the end of the run") : tr`Two relics at rank ${evolutionRank(run)} and a boss's blueprint · Kept to the end of the run`}</span></div>
                     <div className={styles.grid}>{evolutions.map((recipe) =>
                         <article className={styles.card} key={recipe.id} data-testid={`store-evolve-${recipe.id}`}>
                             <div className={styles.cardHead}><h4>{recipe.title}</h4></div>

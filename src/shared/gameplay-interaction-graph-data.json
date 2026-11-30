@@ -1793,6 +1793,7 @@
                 "stopRerolls",
                 "stopSetAside",
                 "stopReturned",
+                "stopOfferRanks",
                 "levelComplete",
                 "nextFloor"
             ],
@@ -1809,6 +1810,7 @@
                 "stopRerolls",
                 "stopSetAside",
                 "stopReturned",
+                "stopOfferRanks",
                 "missBank"
             ],
             "enables": [
@@ -2753,6 +2755,47 @@
             ],
             "tests": [
                 "src/shared/relic-evolution-rules.test.ts",
+                "src/shared/test-hall-rooms.test.ts",
+                "src/shared/run-soak.test.ts"
+            ]
+        },
+        {
+            "id": "inventory.rarity_ranks",
+            "label": "Rarity ranks",
+            "kind": "inventory",
+            "role": "a_ranked_relics_strength_is_the_rarity_the_shelf_offered_it_at_common_rank_1_uncommon_rank_2_rare_rank_3_and_no_rank_is_bought",
+            "evidence": [
+                "src/shared/rarity-rank-rules.ts",
+                "src/shared/stop-choice-rules.ts",
+                "src/shared/run-store-rules.ts",
+                "src/shared/floor-clear-transition.ts",
+                "src/renderer/components/StoreVault.tsx",
+                "src/renderer/components/InventoryScreen.tsx"
+            ],
+            "reads": [
+                "runRulesVersion",
+                "storeStock",
+                "stopOfferRanks",
+                "stopSetAside",
+                "relics"
+            ],
+            "writes": [
+                "stopOfferRanks",
+                "storePurchases",
+                "relicPaid",
+                "missBank"
+            ],
+            "enables": [
+                "inventory.relics",
+                "inventory.relic_evolutions"
+            ],
+            "blocks": [],
+            "softlockGuards": [
+                "a-ranked-relic-keeps-the-rank-it-was-bought-at",
+                "offer-ranks-name-only-ranked-relics-on-the-shelf"
+            ],
+            "tests": [
+                "src/shared/rarity-rank-rules.test.ts",
                 "src/shared/test-hall-rooms.test.ts",
                 "src/shared/run-soak.test.ts"
             ]
@@ -4330,6 +4373,30 @@
             "target": "feedback.gameplay_hud",
             "kind": "displays",
             "label": "inscription tool, its trait picker and the new mark on the pair"
+        },
+        {
+            "source": "progression.store_stop",
+            "target": "inventory.rarity_ranks",
+            "kind": "grants",
+            "label": "a ranked relic is offered at the rarity it was drawn at"
+        },
+        {
+            "source": "inventory.rarity_ranks",
+            "target": "inventory.relics",
+            "kind": "modifies",
+            "label": "the offer's rarity is the rank the relic is held at"
+        },
+        {
+            "source": "inventory.rarity_ranks",
+            "target": "inventory.relic_evolutions",
+            "kind": "enables",
+            "label": "two ingredients found uncommon or rarer meet the evolution's rank"
+        },
+        {
+            "source": "inventory.rarity_ranks",
+            "target": "feedback.gameplay_hud",
+            "kind": "displays",
+            "label": "the shelf's rarity chip and the strength it offers; the inventory names the rarity held"
         },
         {
             "source": "progression.store_stop",
