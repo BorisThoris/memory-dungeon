@@ -384,8 +384,22 @@ Cinder and Bone Hearts reworked), each walked in a hall room; nine ship, eleven 
   miss and a match cannot bank a life.
 - **Gating.** `RELIC_POOL_READY` is not version-gated: a test freezes the rules-114 set at these nine, and a relic
   readied later needs a rules-version gate of its own.
-- **ST-4's 30-40 is not met at launch:** 9 of 20 ship, so the shelf's pool is 24. The pick-share low bar reads as under
-  1/(2N) of first purchases, N the relics the rules can shelve.
+- **ST-4's 30-40 is not met at launch:** 9 of 20 ship, so the shelf's pool is 21 relics (`storeRelicPool`, the N the
+  relic-value report prints). The pick-share low bar reads as under 1/(2N) of first purchases: 2.38%.
+- **The nine, measured after the Mend Thread fix** (`yarn soak --relic-value`, 200 seeds, default base / 777001; 0
+  invariant violations on both). R7, store off, floors gained by a gift: informed-average Mend Thread +0.77 / +0.78,
+  Cartographer's Pin +0.33 / +1.22, Bone Heart +0.11 / +1.01, Cinder Heart +0.26 / +0.59, Lead Apron +0.46 / +0.37,
+  Conduit Coil -0.04 / +0.15, Stasis Anchor -0.38 / +0.24 (all but the Mend Thread flagged useless on at least one base);
+  informed-careful Pin +2.58 / +3.10, Bone Heart +1.62 / +3.47, Mend Thread +1.59 / +2.26, Cinder +1.74 / +1.84, Lead
+  Apron +0.77 / +1.32, Conduit Coil +1.14 / +1.51 (flagged on the default base), Stasis Anchor +1.06 / +0.70 (flagged on
+  both). Pooled, only the Stasis Anchor is flagged on both bases (+0.34 / +0.47). Hot Streak pays +43 / +42 gold and
+  Blood Price +17 / +17 (pooled). R9: the Lead Apron fails on both bases (median 5 floors; it pays in 82-83% of gifted
+  runs, since it waits for a Heavy miss); Blood Price fails pooled on the default base (median 3) and for the careful
+  player on both (4). R10: Hot Streak wins 4.71 / 4.58 gold per gold lost (average) and 9.71 / 9.79 (careful). Pick
+  share (planned buyer, both players, both bases): Mend Thread 13-14%, Conduit Coil 10-11%, the Pin 8-9%, the Cinder
+  Heart 4-6%, the Lead Apron 3-4%; LOW: Hot Streak and Blood Price 0% (rare or offered only on a streak, and the planned
+  buyer passes them), the Stasis Anchor 1-2%, the Bone Heart 2-3% (LOW on 777001, and for the careful player on the
+  default base); none over 25%.
 
 ST-0 is first because nothing else matters until the store changes the run. ST-2 and ST-3 together are the minimum
 that makes the store a decision. ST-4 is the content that makes it worth
