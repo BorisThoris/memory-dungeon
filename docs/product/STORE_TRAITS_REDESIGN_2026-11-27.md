@@ -401,6 +401,19 @@ Cinder and Bone Hearts reworked), each walked in a hall room; nine ship, eleven 
   buyer passes them), the Stasis Anchor 1-2%, the Bone Heart 2-3% (LOW on 777001, and for the careful player on the
   default base); none over 25%.
 
+**ST-5 result, the trait-mark half (2026-11-30, renderer only, no rules bump).**
+- **The marks were not drawn in play.** The shape-and-count mark lived on the card back, and a face-down card has worn
+  no trait since 2026-10-08 (`player-visible-board.ts`, called by `GameScreen`), so a face-up trait card showed only a
+  coloured border. The would-be back mark measured 5-6 px (a dot) and 5x2 px (a bar) at 1280x800 on floor 60. The
+  mark is now drawn on the face, below the art, in the trait's colour on a dark plate (`traitMarkLayout.ts`; the back
+  keeps the same mark for a card that keeps its trait face down, which Inscription will need: the stripping applies to it).
+- **The bar** (`e2e/traitMarkLegibility.ts`, run by `ui-fit-contract.spec.ts` at 1280x800 on floors 4 and 60): the
+  mark spans at least 22 px (0.1 inch on the Deck's 215 ppi, about 22 arcminutes at 40 cm, ANSI/HFES 100's preferred
+  character height), every glyph is at least 9 px thick (Valve's smallest Deck text) and glyphs stand 4 px apart.
+- **Measured at 1280x800, floor 60** (card 72-75 px wide): Conduit dot 24.7 px, Stasis bar 10.3x24.3, Heavy three bars
+  10.5x24.6 (gap 4.7), Echo two dots 17.0 px (mark 38.6 px, gap 4.6). Floor 4 (card 120 px): 27-41 px marks. At
+  1600x900 the marks grow with the card; on a 390x844 phone at floor 60 they are 16.6 px marks with 7 px bars.
+
 ST-0 is first because nothing else matters until the store changes the run. ST-2 and ST-3 together are the minimum
 that makes the store a decision. ST-4 is the content that makes it worth
 coming back to. Everything ships behind a rules version, so the old shelves stay replayable.

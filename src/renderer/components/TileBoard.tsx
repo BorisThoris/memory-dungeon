@@ -2368,6 +2368,7 @@ const TileBoard = forwardRef<TileBoardHandle, TileBoardProps>(function TileBoard
                 col: number
             ) => { bottom: number; height: number; left: number; right: number; top: number; width: number } | null;
             __e2eGetTileIdAtGrid1?: (row: number, col: number) => string | null;
+            __e2eGetTraitMarkClientRects?: () => ReturnType<TileBoardSceneHandle['getTraitMarkClientRects']>;
             __e2eGetTileStateAtGrid1?: (row: number, col: number) => string | null;
             __e2ePanBoardBy?: (panX: number, panY: number) => void;
             __e2ePickTileAtGrid1?: (row: number, col: number) => void;
@@ -2393,6 +2394,7 @@ const TileBoard = forwardRef<TileBoardHandle, TileBoardProps>(function TileBoard
             }
             return board.tiles[r * board.columns + c]?.state ?? null;
         };
+        w.__e2eGetTraitMarkClientRects = () => sceneHandleRef.current?.getTraitMarkClientRects() ?? [];
         w.__e2eGetTileClientRectAtGrid1 = (row: number, col: number) => {
             const r = row - 1;
             const c = col - 1;
@@ -2436,6 +2438,7 @@ const TileBoard = forwardRef<TileBoardHandle, TileBoardProps>(function TileBoard
         return () => {
             delete w.__e2eGetTileClientRectAtGrid1;
             delete w.__e2eGetTileIdAtGrid1;
+            delete w.__e2eGetTraitMarkClientRects;
             delete w.__e2eGetTileStateAtGrid1;
             delete w.__e2ePanBoardBy;
             delete w.__e2ePickTileAtGrid1;

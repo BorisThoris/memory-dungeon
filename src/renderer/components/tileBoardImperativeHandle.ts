@@ -102,3 +102,47 @@ export const pickTileAtClientPointFromBoard = ({
     onTilePick(tileId);
     return true;
 };
+
+/** One trait mark as the camera draws it: the card it sits on, its trait, and each glyph's client box. */
+export interface TraitMarkClientRects {
+    glyphs: ClientBoxRect[];
+    kind: string;
+    /** The face (where a trait shows today) or the back. */
+    side: 'face' | 'back';
+    tileId: string;
+}
+
+/**
+ * Every trait mark on the board, projected to client pixels (ST-5: the marks have to read on a
+ * 7-inch Deck screen, so the fit contract measures what is drawn rather than the geometry's
+ * numbers). Marks are found by the `userData` `TileBoardReadabilityMarkers` puts on them; a mark
+ * on a card the camera does not draw (an instanced distant card) or a side turned away is not listed.
+ */
+export const getTraitMarkClientRectsFromBoard = ({
+    boardGroup,
+    camera,
+    domElement
+}: {
+    boardGroup: Object3D | null;
+    camera: Camera;
+    domElement: TileBoardDomElementLike;
+}): TraitMarkClientRects[] => {
+    const rect = domElement.getBoundingClientRect();
+    if (!boardGroup || !isUsableClientRect(rect)) {
+        return [];
+    }
+    boardGroup.updateWorldMatrix(true, true);
+    const marks: TraitMarkClientRects[] = [];
+    boardGroup.traverseVisible((object) => {
+        const tileId = object.userData?.traitMarkTileId as string | undefined;
+        if (!tileId) {
+            return;
+        }
+        const glyphs = object.children
+            .filter((child) => child.userData?.traitMarkGlyph && child.visible)
+            .map((child) => objectClientRectFromCameraProjection({ camera, object: child, rect }))
+            .filter((box): box is ClientBoxRect => box != null);
+        marks.push({ glyphs, kind: String(object.userData.traitMarkKind ?? ''), side: object.userData.traitMarkSide === 'back' ? 'back' : 'face', tileId });
+    });
+    return marks;
+};
