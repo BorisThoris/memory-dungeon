@@ -35,6 +35,7 @@ import {
     INFORMED_SOAK_PLAYERS,
     SOAK_PLAYERS,
     SOAK_STORE_ARMS,
+    evolvingSoakPlayer,
     soakRun,
     type SoakPlayer,
     type SoakRunReport,
@@ -46,7 +47,7 @@ type AblationRun = Pick<
     SoakRunReport,
     | 'floorsCleared' | 'ended' | 'purchases' | 'relicsBought' | 'evolutions' | 'firstEvolutionFloor' | 'fusions' | 'stops' | 'fourthRelicStop'
     | 'relicLedger' | 'evolutionsOffered' | 'floorStarts' | 'deathFloor' | 'memory' | 'goldEarned' | 'goldBySource' | 'goldAtEnd' | 'stopChoice'
-    | 'sweepsBought' | 'sweepsUsed' | 'inscriptionsBought' | 'inscriptionsUsed'
+    | 'sweepsBought' | 'sweepsUsed' | 'inscriptionsBought' | 'inscriptionsUsed' | 'blueprints'
 > & { player: string; arm: SoakStoreArm; seedIndex: number; violations: number };
 
 const SEED_BASE = 31_337;
@@ -65,6 +66,8 @@ const parseArgs = (argv: readonly string[]) => {
     if (!arms.includes('none')) arms.unshift('none');
     const players: Record<string, SoakPlayer> = { ...INFORMED_SOAK_PLAYERS, ...(argv.includes('--legacy') ? { average: SOAK_PLAYERS.average, careful: SOAK_PLAYERS.careful } : {}) };
     const only = value('players')?.split(',');
+    // ST-6: `--evolve` plays each player as the evolution chaser (`evolvingSoakPlayer`), under its own name.
+    if (argv.includes('--evolve')) for (const [name, player] of Object.entries(players)) players[name] = evolvingSoakPlayer(player);
     if (only) for (const name of Object.keys(players)) if (!only.includes(name)) delete players[name];
     const shard = value('shard')?.split('/').map((part) => Number.parseInt(part, 10));
     return {
@@ -119,6 +122,7 @@ const playTask = (options: Options, task: { player: string; arm: SoakStoreArm; s
         sweepsUsed: report.sweepsUsed,
         inscriptionsBought: report.inscriptionsBought,
         inscriptionsUsed: report.inscriptionsUsed,
+        blueprints: report.blueprints,
         ...(report.stopChoice ? { stopChoice: report.stopChoice } : {}),
         violations: report.violations.length
     };
@@ -396,7 +400,7 @@ const reportStore = (options: Options, runs: readonly AblationRun[]): string[] =
         // ST-1: evolutions and fusions.
         const evolved = at.filter((run) => run.evolutions > 0);
         out.push(
-            `Evolutions: offered ${at.reduce((sum, run) => sum + run.evolutionsOffered, 0)} times, ${evolved.length}/${at.length} runs evolved (first at floor ${fixed(median(evolved.map((run) => run.firstEvolutionFloor ?? 0)), 0)}); fusions ${at.reduce((sum, run) => sum + run.fusions, 0)}.`
+            `Evolutions: ${at.filter((run) => run.floorsCleared >= 27).length}/${at.length} runs reached floor 27's stop, ${at.filter((run) => (run.blueprints ?? 0) > 0).length} held a blueprint; offered ${at.reduce((sum, run) => sum + run.evolutionsOffered, 0)} times, ${evolved.length}/${at.length} runs evolved (first at floor ${fixed(median(evolved.map((run) => run.firstEvolutionFloor ?? 0)), 0)}); fusions ${at.reduce((sum, run) => sum + run.fusions, 0)}.`
         );
     }
     return out;

@@ -14,7 +14,7 @@ import { isKeeperFloor } from './keeper-rules';
 import { canCarve, carve, CARVE_DIRECTIONS, carveLinksFor } from './carve-rules';
 import { isWandererStepTurn, WANDERER_MIN_PAIRS, wandererCountFor, wandererFootprintCells } from './wanderer-rules';
 import { BLUEPRINT_ORDER, offersBossDoors, runBlueprints } from './boss-reward-rules';
-import { applyEvolution, availableEvolutions, EVOLUTIONS, footprintTurns, hasEvolution } from './relic-evolution-rules';
+import { applyEvolution, availableEvolutions, EVOLUTION_RULES_FROM, EVOLUTIONS, evolutionRank, footprintTurns, hasEvolution } from './relic-evolution-rules';
 import { lastRelicTriggerSeq, relicTriggersSince } from './relic-trigger-log';
 import { longLookMissesFrom110, RELIC_REWORK_FROM, relicShelvedAt } from './relic-rework-rules';
 import { dialMaxLives, MOSS_HEART_LIVES, SECOND_WIND_FREE_MISSES, tideHeartFreeMisses } from './relic-decide-rules';
@@ -121,7 +121,18 @@ export interface SoakPlayer {
     readonly buyer?: 'planned' | 'random-relic' | 'value';
     /** The value buyer's table: floors a relic is worth, by id. */
     readonly relicValue?: Readonly<Partial<Record<RelicId, number>>>;
+    /**
+     * ST-6: a planned buyer that goes for an evolution on purpose (`relic-evolution-rules.ts`). It takes the raging door
+     * before every act boss (the blueprint), buys the ingredients of the next blueprint it can earn (the first, Lantern of
+     * Recall, from the first stop) and their ranks up to the evolution's rank before any other relic, sets an ingredient it
+     * cannot pay for aside, and rerolls a shelf that shows none it lacks. Its own door die, so the board's dice are the
+     * planned buyer's until the first boss door.
+     */
+    readonly evolve?: boolean;
 }
+
+/** The player as an evolution chaser (ST-6): the planned buyer with `evolve` on. */
+export const evolvingSoakPlayer = (player: SoakPlayer): SoakPlayer => ({ ...player, buyer: 'planned', evolve: true });
 
 /**
  * How an informed player remembers. A card it sees is fixed in memory by chance, held until it is forgotten
@@ -235,17 +246,39 @@ const rowHelpsSurvive = (row: StoreOfferRow, rulesVersion?: number): boolean =>
     row.id === 'miss' || row.id === 'peek' || row.id === 'bomb' || (isRelicId(row.id) && actsOnRank(row.id, rulesVersion) <= 2);
 
 /**
+ * What the evolution chaser (ST-6) still needs: the ingredients of the first evolution it can still make (in blueprint
+ * order, so the blueprint the next raging door gives counts before it drops), each not held or below the evolution's rank.
+ * Empty when no evolution is left to make, or none is offered on the run's rules.
+ */
+/** Whether the run's rules offer no evolution at all. */
+const availableEvolutionsRetired = (run: RunState): boolean => (run.runRulesVersion ?? 0) < EVOLUTION_RULES_FROM;
+
+export const evolverWants = (run: RunState): RelicId[] => {
+    if (availableEvolutionsRetired(run)) return [];
+    const evolved = new Set(run.evolutions ?? []);
+    const declined = new Set(run.declinedEvolutions ?? []);
+    const firstsSpent = new Set(EVOLUTIONS.filter((recipe) => evolved.has(recipe.id)).map((recipe) => recipe.from[0]));
+    const target = BLUEPRINT_ORDER.map((id) => EVOLUTIONS.find((recipe) => recipe.id === id)!)
+        .find((recipe) => !evolved.has(recipe.id) && !declined.has(recipe.id) && !firstsSpent.has(recipe.from[0]));
+    if (!target) return [];
+    return target.from.filter((id) => !hasRelic(run, id) || relicRank(run, id) < evolutionRank(run));
+};
+
+/**
  * The planned buyer's next purchase at a stop, or null to stop shopping. No dice: the same shelf and purse buy
  * the same thing. A miss first when the bank is two or more below its cap; then relics, the ingredients of a
  * blueprint held first (toward an evolution), then by what they act on, then the cheaper; then a miss when
  * below cap, a peek while it holds fewer than three, and one bomb.
  */
-export const planStorePurchase = (run: RunState, arm: SoakStoreArm): StoreOfferRow | null => {
+export const planStorePurchase = (run: RunState, arm: SoakStoreArm, evolve = false): StoreOfferRow | null => {
     const rows = storeOffer(run).filter((row) => row.blocked === null && armSells(arm, row, run));
     const find = (id: StoreItemId) => rows.find((row) => row.id === id) ?? null;
     const left = missesLeft(run);
     if (left != null && left <= missBankCap(run) - 2 && find('miss')) return find('miss');
-    const wanted = new Set<RelicId>(EVOLUTIONS.filter((recipe) => runBlueprints(run).includes(recipe.id) && !hasEvolution(run, recipe.id)).flatMap((recipe) => recipe.from));
+    const wanted = evolve ? new Set<RelicId>(evolverWants(run))
+        : new Set<RelicId>(EVOLUTIONS.filter((recipe) => runBlueprints(run).includes(recipe.id) && !hasEvolution(run, recipe.id)).flatMap((recipe) => recipe.from));
+    // The evolution chaser (ST-6) saves its gold for the ingredients and their ranks until both stand at the evolution's rank.
+    if (evolve && wanted.size > 0) return rows.find((row) => isRelicId(row.id) && wanted.has(row.id)) ?? null;
     const relics = rows
         .filter((row): row is StoreOfferRow & { id: RelicId } => isRelicId(row.id))
         .sort((a, b) => Number(wanted.has(b.id)) - Number(wanted.has(a.id)) || actsOnRank(a.id, run.runRulesVersion) - actsOnRank(b.id, run.runRulesVersion) || a.price - b.price || RELIC_IDS.indexOf(a.id) - RELIC_IDS.indexOf(b.id));
@@ -2050,7 +2083,21 @@ export const soakRun = ({
                     stopTally.setAsides += 1;
                     act(`setaside:${id}`, next);
                 };
-                if (choosing && player.buyer === 'planned') {
+                if (choosing && player.evolve) {
+                    // The evolution chaser (ST-6): an ingredient it lacks on the shelf is set aside when it cannot pay for it; a shelf
+                    // with none it lacks is rerolled, twice at most, while the gold would still buy one after the reroll.
+                    for (let tries = 0; tries < 2; tries += 1) {
+                        const lacking = evolverWants(run).filter((id) => !hasRelic(run, id));
+                        if (lacking.length === 0 || relicSlotsFull(run)) break;
+                        const shown = storeOffer(run).filter((row): row is StoreOfferRow & { id: RelicId } => isRelicId(row.id) && lacking.includes(row.id));
+                        if (shown.length > 0) {
+                            const later = shown.find((row) => row.price > runGold(run) && canSetAsideRelic(row.id));
+                            if (later && run.stopSetAside !== later.id) setAside(later.id);
+                            break;
+                        }
+                        if (runGold(run) < rerollPrice(run) * 3 || !reroll()) break;
+                    }
+                } else if (choosing && player.buyer === 'planned') {
                     // A free slot and the gold to buy after a reroll, and a shelf with nothing for lives, mistakes or knowledge it can
                     // pay for, or nothing that works with what it holds: reroll, twice at most, first setting aside the relic it
                     // wants and cannot yet pay for, so the reroll keeps it.
@@ -2126,7 +2173,7 @@ export const soakRun = ({
                         }
                     }
                     for (let tries = 0; tries < 12; tries += 1) {
-                        const row = planStorePurchase(run, storeArm);
+                        const row = planStorePurchase(run, storeArm, player.evolve === true);
                         const bought = row ? buyStoreItem(run, row.id) : null;
                         if (!row || !bought) break;
                         purchases += 1;
@@ -2168,7 +2215,9 @@ export const soakRun = ({
                 }
                 if (choosing) {
                     const left = storeOffer(run).filter((row): row is StoreOfferRow & { id: RelicId } => isRelicId(row.id) && !hasRelic(run, row.id) && canSetAsideRelic(row.id));
-                    if (player.buyer === 'planned') {
+                    if (player.evolve) {
+                        // The evolution chaser set its ingredient aside before it shopped.
+                    } else if (player.buyer === 'planned') {
                         // The planned buyer sets aside the relic it wanted and could not pay for or fit.
                         const want = left
                             .filter((row) => (row.blocked === 'gold' || row.blocked === 'slots') && actsOnRank(row.id, run.runRulesVersion) <= 2)
@@ -2187,7 +2236,9 @@ export const soakRun = ({
             if (Array.isArray(run.realmDoors) && run.realmDoors.length > 0) {
                 realmDoors += 1;
                 if (offersBossDoors(run)) bossDoorsTaken += 1;
-                act('travel', chooseRealmDoor(run, pickRngIndex(roll, run.realmDoors.length)));
+                // The evolution chaser (ST-6) takes the raging door before an act boss: the blueprint is its reason to go.
+                const raging = player.evolve && offersBossDoors(run) ? run.realmDoors.findIndex((door) => door.severity === 'raging') : -1;
+                act('travel', chooseRealmDoor(run, raging >= 0 ? raging : pickRngIndex(roll, run.realmDoors.length)));
             }
             // A soak that runs past the Warden goes on into Endless (DGE-006), where the rent is charged.
             if (awaitsWardenChoice(run)) act('endless', descendIntoEndless(run));
