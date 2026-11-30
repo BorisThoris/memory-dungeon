@@ -438,7 +438,7 @@ export const buyStoreItem = <R extends StoreRun>(run: R, id: StoreItemId): R | n
                     ...(run.stopSetAside === id ? { stopSetAside: undefined } : {})
                 };
                 return id === 'deep_pockets' && ranked.missBank != null
-                    ? { ...ranked, missBank: grantMisses(ranked.missBank, ranked.board?.level ?? 1, rank, missBankCap(ranked)) }
+                    ? { ...ranked, missBank: grantMisses(ranked.missBank, ranked.board?.level ?? 1, rank, 4 + rank) }
                     : ranked;
             }
             const held: R = {

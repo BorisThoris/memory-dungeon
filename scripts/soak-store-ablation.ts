@@ -48,7 +48,7 @@ type AblationRun = Pick<
     SoakRunReport,
     | 'floorsCleared' | 'ended' | 'purchases' | 'relicsBought' | 'evolutions' | 'firstEvolutionFloor' | 'fusions' | 'stops' | 'fourthRelicStop'
     | 'relicLedger' | 'evolutionsOffered' | 'floorStarts' | 'deathFloor' | 'memory' | 'goldEarned' | 'goldBySource' | 'goldAtEnd' | 'stopChoice'
-    | 'sweepsBought' | 'sweepsUsed' | 'inscriptionsBought' | 'inscriptionsUsed' | 'blueprints'
+    | 'sweepsBought' | 'sweepsUsed' | 'inscriptionsBought' | 'inscriptionsUsed' | 'blueprints' | 'rankedOffersShown' | 'rankedOffersAffordable' | 'rankedOffersBought'
 > & { player: string; arm: SoakStoreArm; seedIndex: number; violations: number };
 
 const SEED_BASE = 31_337;
@@ -70,7 +70,8 @@ const parseArgs = (argv: readonly string[]) => {
     const players: Record<string, SoakPlayer> = { ...INFORMED_SOAK_PLAYERS, ...(argv.includes('--legacy') ? { average: SOAK_PLAYERS.average, careful: SOAK_PLAYERS.careful } : {}) };
     const only = value('players')?.split(',');
     // ST-6: `--evolve` plays each player as the evolution chaser (`evolvingSoakPlayer`), under its own name.
-    if (argv.includes('--evolve')) for (const [name, player] of Object.entries(players)) players[name] = evolvingSoakPlayer(player);
+    // `--evolve=soft` plays the soft chaser: ingredients first, then the plan, its gold not saved for them.
+    if (argv.some((arg) => arg === '--evolve' || arg === '--evolve=soft')) for (const [name, player] of Object.entries(players)) players[name] = evolvingSoakPlayer(player, argv.includes('--evolve=soft') ? 'soft' : true);
     if (only) for (const name of Object.keys(players)) if (!only.includes(name)) delete players[name];
     const shard = value('shard')?.split('/').map((part) => Number.parseInt(part, 10));
     return {
@@ -126,6 +127,9 @@ const playTask = (options: Options, task: { player: string; arm: SoakStoreArm; s
         inscriptionsBought: report.inscriptionsBought,
         inscriptionsUsed: report.inscriptionsUsed,
         blueprints: report.blueprints,
+        rankedOffersShown: report.rankedOffersShown,
+        rankedOffersAffordable: report.rankedOffersAffordable,
+        rankedOffersBought: report.rankedOffersBought,
         ...(report.stopChoice ? { stopChoice: report.stopChoice } : {}),
         violations: report.violations.length
     };
@@ -399,6 +403,10 @@ const reportStore = (options: Options, runs: readonly AblationRun[]): string[] =
         // ST-5 (rules 115): the trait charges bought and spent.
         const charges = (read: (run: AblationRun) => number) => at.reduce((total, run) => total + (read(run) ?? 0), 0);
         out.push(`Trait charges: sweeps bought ${charges((r) => r.sweepsBought)}, spent ${charges((r) => r.sweepsUsed)}; inscriptions bought ${charges((r) => r.inscriptionsBought)}, spent ${charges((r) => r.inscriptionsUsed)} (${at.length} runs).`);
+
+        // ST-6 (rules 116): ranked offers by rank (common, uncommon, rare): on a shelf, affordable as the stop opened, bought.
+        const byRank = (read: (run: AblationRun) => readonly number[] | undefined) => [0, 1, 2].map((rank) => at.reduce((total, run) => total + (read(run)?.[rank] ?? 0), 0)).join('/');
+        out.push(`Ranked offers (common/uncommon/rare): shown ${byRank((r) => r.rankedOffersShown)}, affordable ${byRank((r) => r.rankedOffersAffordable)}, bought ${byRank((r) => r.rankedOffersBought)}.`);
 
         // ST-1: evolutions and fusions.
         const evolved = at.filter((run) => run.evolutions > 0);
