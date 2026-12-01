@@ -28,7 +28,7 @@ def main() -> None:
     parser.add_argument("--manifest", type=Path, default=HERE / "relics.zimage.manifest.json")
     parser.add_argument("--picks", type=Path, default=HERE / "relics.zimage.picks.json")
     parser.add_argument("--size", type=int, default=192)
-    parser.add_argument("--crop", type=float, default=0.08, help="Share of each side cropped away before scaling.")
+    parser.add_argument("--crop", type=float, default=0.12, help="Share of each side cropped away before scaling.")
     parser.add_argument("--quality", type=int, default=82)
     args = parser.parse_args()
 

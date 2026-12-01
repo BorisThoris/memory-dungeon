@@ -2,21 +2,13 @@ import type { ReactElement } from 'react';
 import type { RelicId, RunState } from '../../shared/contracts';
 import { tr } from '../../shared/i18n';
 import { canSellRelic } from '../../shared/run-store-rules';
-import { heldRelicIds, relicDefinition, relicRank, RELIC_SLOTS } from '../../shared/run-relic-rules';
-import { isRankedOffer, rarityOfRank } from '../../shared/rarity-rank-rules';
-import { isSnowballRelicId, snowballRelicTitle } from '../../shared/snowball-relic-rules';
-import { relicRarity, relicSellValue, type RelicRarity } from '../../shared/stop-choice-rules';
+import { heldRelicIds, relicDefinition, RELIC_SLOTS } from '../../shared/run-relic-rules';
+import { relicSellValue } from '../../shared/stop-choice-rules';
+import { heldRelicRarity, heldRelicTitle } from './storeHeldRelic';
 import { STORE_LOOK_COPY } from '../copy/storeLook';
 import { STORE_SHEET_COPY } from '../copy/storeSheet';
 import StoreRelicArt from './StoreRelicArt';
 import styles from './StoreLook.module.css';
-
-/** The rarity a held relic was found at: a ranked one's rank from rules 116 (`rarity-rank-rules.ts`), else the shelf's. */
-export const heldRelicRarity = (run: RunState, id: RelicId): RelicRarity =>
-    isRankedOffer(run, id) ? rarityOfRank(relicRank(run, id)) : relicRarity(id, run.runRulesVersion);
-
-export const heldRelicTitle = (run: RunState, id: RelicId): string =>
-    isSnowballRelicId(id) ? snowballRelicTitle(run, id, relicDefinition(id).title) : relicDefinition(id).title;
 
 /**
  * **The build rail** (ST-7): the relics the run holds, one framed slot each, always in view at the top of the stop.

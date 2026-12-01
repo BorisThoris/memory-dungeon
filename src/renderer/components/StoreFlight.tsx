@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef, type ReactElement, type RefObject } from 'react';
 import type { RelicId } from '../../shared/contracts';
 import type { RelicRarity } from '../../shared/stop-choice-rules';
+import { useLatestRef } from '../hooks/useLatestRef';
 import StoreRelicArt from './StoreRelicArt';
 import styles from './StoreLook.module.css';
 
@@ -21,8 +22,7 @@ export const STORE_FLIGHT_MS = 650;
  */
 const StoreFlight = ({ plan, rootRef, onDone }: { plan: StoreFlightPlan; rootRef: RefObject<HTMLElement | null>; onDone: () => void }): ReactElement => {
     const flyer = useRef<HTMLDivElement | null>(null);
-    const done = useRef(onDone);
-    done.current = onDone;
+    const done = useLatestRef(onDone);
 
     useLayoutEffect(() => {
         const node = flyer.current;
@@ -52,7 +52,7 @@ const StoreFlight = ({ plan, rootRef, onDone }: { plan: StoreFlightPlan; rootRef
             animation.oncancel = null;
             animation.cancel();
         };
-    }, [plan, rootRef]);
+    }, [done, plan, rootRef]);
 
     return (
         <div aria-hidden="true" className={styles.flight} data-testid="store-flight" ref={flyer}
