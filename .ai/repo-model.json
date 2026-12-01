@@ -832,7 +832,7 @@
       "path": "docs/gameplay/GAMEPLAY_MECHANICS_CATALOG.auto-appendix.md",
       "category": "documentation",
       "bytes": 148548,
-      "sha256": "f22d313280d275ed08a6b72afbdab6538bb0f2fa2e6d990d8bb8cd4b37c05368"
+      "sha256": "ac130c831631d508aed43145094a45290f7c2c1885a0f6cf28acdda32b71f524"
     },
     {
       "path": "docs/gameplay/GAMEPLAY_MECHANICS_CATALOG.md",
@@ -12591,8 +12591,8 @@
     {
       "path": "src/renderer/components/StoreVault.tsx",
       "category": "source",
-      "bytes": 15329,
-      "sha256": "8958b107c59ff1a19ac5b0ecd8e2f006db378ddeab87f3a3c5f697b5a3dd96db"
+      "bytes": 15267,
+      "sha256": "5b15923d34c5a03de3171cd9cb547ff08527e4bc7b392fa328e9cfc5f4a50eef"
     },
     {
       "path": "src/renderer/components/storeWareGlyphs.test.tsx",
@@ -13995,8 +13995,8 @@
     {
       "path": "src/renderer/copy/storeSheet.ts",
       "category": "source",
-      "bytes": 4094,
-      "sha256": "cf1ec749ace19374148c9efab431f82c6fa4ce530609301a4d28974f756cef92"
+      "bytes": 4335,
+      "sha256": "0abad80766878614e87f6dedb3c491aa286eed87ef0ba5fedb1ac2ae620b809b"
     },
     {
       "path": "src/renderer/copy/suspendedRunCopy.ts",
@@ -15412,7 +15412,7 @@
       "path": "src/shared/__snapshots__/mechanics-catalog-appendix-builder.test.ts.snap",
       "category": "source",
       "bytes": 148972,
-      "sha256": "87b03b16ac75a6c4c73a407d15e5a7d9afae87c59b4155962509c7c5c736e4f4"
+      "sha256": "687a36eed66285f2f889ee9f54402b85f490e021137ce93cd034b37c13081835"
     },
     {
       "path": "src/shared/accessibility-targets-audit.test.ts",
@@ -18418,7 +18418,7 @@
       "path": "src/shared/system-refinement-ledger.ts",
       "category": "source",
       "bytes": 174811,
-      "sha256": "1377dfcd0caa8b31220d4e610a795d2949abb360d764badb254ce39921984ba3"
+      "sha256": "8b35cd8419e21992a3117671c626c7b74a058c5fe4615d2fd54f2704087c52b7"
     },
     {
       "path": "src/shared/telemetry.test.ts",
@@ -18730,7 +18730,7 @@
       "path": "src/shared/version-gate.test.ts",
       "category": "test",
       "bytes": 7364,
-      "sha256": "c2433c24a5b8ee00447f585dc2280d0482ca4d15cf6b7b754982288f00b4b621"
+      "sha256": "3503298446ad74109043a7dca904e47ca124925b33ee6febb8d3eeb26137557e"
     },
     {
       "path": "src/shared/version-gate.ts",
@@ -33120,7 +33120,7 @@
       "path": "src/renderer/copy/storeSheet.ts",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 63,
+      "lineCount": 65,
       "imports": [
         "file:src/shared/i18n.ts",
         "file:src/shared/run-store-rules.ts",
@@ -63443,8 +63443,8 @@
       "name": "BOMB_TOOL_COPY",
       "kind": "value",
       "file": "src/renderer/copy/storeSheet.ts",
-      "line": 54,
-      "endLine": 62
+      "line": 56,
+      "endLine": 64
     },
     {
       "id": "symbol:src/renderer/copy/storeSheet.ts#RELIC_RARITY_LABEL",
@@ -63460,7 +63460,7 @@
       "kind": "value",
       "file": "src/renderer/copy/storeSheet.ts",
       "line": 13,
-      "endLine": 51
+      "endLine": 53
     },
     {
       "id": "symbol:src/renderer/copy/suspendedRunCopy.ts#SUSPENDED_RUN_COPY",
