@@ -299,7 +299,8 @@ describe('the deep game in the Codex (DGE-029)', () => {
         const text = JSON.stringify(Codex).toLowerCase();
         const { DESCENT_ACTS } = await import('./floor-mutator-schedule');
         const { DREAD_TIERS } = await import('./dread-rules');
-        const { EVOLUTIONS } = await import('./relic-evolution-rules');
+        const { EVOLUTIONS, evolutionsRetired } = await import('./relic-evolution-rules');
+        const { GAME_RULES_VERSION } = await import('./contracts');
         const { FEATS } = await import('./feat-unlocks');
         const { DEPTH_RUNGS } = await import('./depth-rules');
         const names = [
@@ -308,7 +309,8 @@ describe('the deep game in the Codex (DGE-029)', () => {
             'The Cartographer',
             'The Warden',
             ...DREAD_TIERS.map((tier) => tier.name),
-            ...EVOLUTIONS.map((recipe) => recipe.title),
+            // Retired from rules 116 (ST-6): the Codex describes today's rules.
+            ...(evolutionsRetired({ runRulesVersion: GAME_RULES_VERSION }) ? [] : EVOLUTIONS.map((recipe) => recipe.title)),
             ...FEATS.map((feat) => feat.name),
             ...DEPTH_RUNGS.map((rung) => rung.name)
         ];

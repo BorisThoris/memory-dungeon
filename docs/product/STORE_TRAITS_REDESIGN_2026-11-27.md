@@ -448,16 +448,19 @@ the Deck is the other half, not here. Every stop shelves a **Sweep** (price 5 +2
 - `gate:warden-reach` passes (97/0 and 65/3 warden cleared/fell at 10% and 15% misses; 96/0 and 71/2 at rules 114).
 
 **ST-6 result: rules 116, one upgrade path (`rarity-rank-rules.ts`, 2026-12-01).** Before numbers on 58802eaf (the content of
-082aaee8 plus a soak player; its other players' runs hash identical to 082aaee8), after numbers on c772cb33.
-- **Evolutions measured first, kept.** A new soak player chases them (`evolvingSoakPlayer`: the raging door before every
+082aaee8 plus a soak player; its other players' runs hash identical to 082aaee8). After numbers on c772cb33 (evolutions still
+  kept); the store ablation and the warden gate were rerun on the final tip with evolutions retired (marked *final*).
+- **Evolutions measured, then retired at rules 116.** A new soak player chases them (`evolvingSoakPlayer`: the raging door before every
   act boss, the next blueprint's ingredients and their ranks before anything else, set aside and rerolled for). At rules
   115, 200 seeds, default base / 1000003, runs that evolved: informed-careful 50% / 53%, careful 33% / 35%,
   informed-average 13% / 13%, average 1% / 2.5%. The planned buyers that do not chase: 0 of 200 for every player. Over the
-  one-in-five bar for both careful players, so evolutions stay, asking for two ingredients held **uncommon or rarer**.
-  **At rules 116 the same chaser falls under the bar:** informed-careful 7.5% / 7.5%, careful 9% / 7%, informed-average
+  one-in-five bar for both careful players at rules 115. **At rules 116, with ranks folded into rarity and two ingredients held
+  uncommon or rarer, the same chaser falls under it:** informed-careful 7.5% / 7.5%, careful 9% / 7%, informed-average
   5.5% / 5%, average 1% / 0%; a soft chaser (ingredients first, then the plan) 3.5% / 1.5% and 2.5% / 1.5% for the careful
-  players. Uncommon and rare offers are seldom affordable (below), so two uncommon ingredients rarely meet. Whether to retire
-  them at 116 is the owner's call; the rule ("uncommon or rarer") was not loosened to clear the bar.
+  players. Uncommon and rare offers are seldom affordable (below), so two uncommon ingredients rarely meet. The planned buyers and the
+  deep census evolved in no run, and `gate:deep-census` failed on it. So rules 116 retires them: no new run offers or applies
+  one, the raging door pays the wild gold (12) instead of a blueprint, and older rules keep every branch. The recipe was not
+  loosened to clear the bar. The `first_evolution` feat and the Evolve camp preference stay, for the owner to decide.
 - **Ranks folded into rarity.** Long Look, Deep Pockets, Gilded Chain and the Tallow Candle (the only relics with ranks) are
   offered at the rarity the shelf draws them at: common rank 1, uncommon 2, rare 3. Each sits in its own rarity's bucket as
   before and the four share one place in each other bucket (at full weight in every bucket they halved the Minted Halo's,
@@ -486,7 +489,7 @@ the Deck is the other half, not here. Every stop shelves a **Sweep** (price 5 +2
   relics (planned buyer, informed-average / informed-careful): Deep Pockets 12/12%, Long Look 8/9%, Tallow Candle 5/7%,
   Gilded Chain 2/2% (LOW, as at 115).
 - **Fusion has nothing to keep:** all four fusions were retired by rules 111 (the soak bought 0 at 115 and 116). Awakening
-  is the Minted Halo's and the Glass Crown's. The Codex page **How a relic grows** names rarity, awakening and evolution.
+  is the Minted Halo's and the Glass Crown's. The Codex page **How a relic grows** names the two left: rarity and awakening; the evolutions page is gone.
 - Rules-115 runs replay identically: 96 soak runs (eight players, 12 seeds, 24 floors) hash `bcedb300...637a` before and
   after, and `rarity-rank-rules.test.ts` pins a smaller hash. Hall rooms `stop-rarity-rank`, `stop-no-held-ranks`,
   `evolve-from-rarity`. `gate:warden-reach` passes (99/0 and 72/2 warden cleared/fell at 10% and 15% misses; 97/0 and 65/3

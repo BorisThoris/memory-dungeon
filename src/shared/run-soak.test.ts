@@ -66,7 +66,8 @@ describe('the run soak', () => {
         );
         expect(reports.some((report) => report.largestRelease >= 5), 'the planned player never released a stack of five').toBe(true);
         expect(reports.some((report) => report.bossDoorsTaken > 0), 'no run ever met a boss door').toBe(true);
-        expect(reports.some((report) => report.blueprints > 0), 'no boss ever dropped a blueprint').toBe(true);
+        // Blueprints drop no more from rules 116 (evolutions retired, `relic-evolution-rules.ts`); the raging door pays gold.
+        expect(reports.every((report) => report.blueprints === 0), 'a boss dropped a blueprint at rules 116').toBe(true);
         expect(reports.some((report) => report.carvesSpent > 0), 'the planned player never spent a carve').toBe(true);
         expect(reports.some((report) => report.masksDropped > 0), 'no run ever dropped a mask').toBe(true);
     });

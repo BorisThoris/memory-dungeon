@@ -2993,7 +2993,7 @@ const GameScreen = ({ achievements, run, suppressStatusOverlays = false }: GameS
                 {!suppressStatusOverlays && travelOpen && run.realmDoors ? (
                     <RealmTravel
                         attunement={run.realmAttunement ?? {}}
-                        bossReward={(door) => bossDoorRewardLine(door, runBlueprints(run))}
+                        bossReward={(door) => bossDoorRewardLine(door, runBlueprints(run), run.runRulesVersion)}
                         doors={run.realmDoors}
                         endedIn={runRealmId(run)}
                         floorsIn={run.realmFloorsThisRun ?? {}}

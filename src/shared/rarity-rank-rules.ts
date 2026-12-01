@@ -22,6 +22,8 @@ import type { RelicRarity } from './stop-choice-rules';
  *   costs what its third rank did, 2.5 times a common one. Measured on 200 seeds against two dearer curves (the three ranks'
  *   sum, and the first rank's price times the rank): at the sum no rare offer was ever affordable as a stop opened and an
  *   uncommon one 4% of the time; at this price 18% and 5%, and the informed players' store gain is the bump's.
+ * - **Evolutions are retired** from rules 116 (`relic-evolution-rules.ts`, `EVOLUTIONS_RETIRED_FROM`): measured with the fold,
+ *   two ingredients at rank 2 met in under one careful run in ten.
  * - **Bought**, the relic holds the offer's rank to the end of the run (read by `relicRank`, so the miss bank, the Candle
  *   and every other reader are untouched); Deep Pockets restores a miss for every rank, as three rank purchases did.
  *

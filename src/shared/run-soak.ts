@@ -14,7 +14,7 @@ import { isKeeperFloor } from './keeper-rules';
 import { canCarve, carve, CARVE_DIRECTIONS, carveLinksFor } from './carve-rules';
 import { isWandererStepTurn, WANDERER_MIN_PAIRS, wandererCountFor, wandererFootprintCells } from './wanderer-rules';
 import { BLUEPRINT_ORDER, offersBossDoors, runBlueprints } from './boss-reward-rules';
-import { applyEvolution, availableEvolutions, EVOLUTION_RULES_FROM, EVOLUTIONS, evolutionRank, footprintTurns, hasEvolution } from './relic-evolution-rules';
+import { applyEvolution, availableEvolutions, EVOLUTION_RULES_FROM, EVOLUTIONS, evolutionRank, evolutionsRetired, footprintTurns, hasEvolution } from './relic-evolution-rules';
 import { lastRelicTriggerSeq, relicTriggersSince } from './relic-trigger-log';
 import { longLookMissesFrom110, RELIC_REWORK_FROM, relicShelvedAt } from './relic-rework-rules';
 import { dialMaxLives, MOSS_HEART_LIVES, SECOND_WIND_FREE_MISSES, tideHeartFreeMisses } from './relic-decide-rules';
@@ -252,8 +252,8 @@ const rowHelpsSurvive = (row: StoreOfferRow, rulesVersion?: number): boolean =>
  * order, so the blueprint the next raging door gives counts before it drops), each not held or below the evolution's rank.
  * Empty when no evolution is left to make, or none is offered on the run's rules.
  */
-/** Whether the run's rules offer no evolution at all. */
-const availableEvolutionsRetired = (run: RunState): boolean => (run.runRulesVersion ?? 0) < EVOLUTION_RULES_FROM;
+/** Whether the run's rules offer no evolution at all: before rules 77, or retired from rules 116. */
+const availableEvolutionsRetired = (run: RunState): boolean => (run.runRulesVersion ?? 0) < EVOLUTION_RULES_FROM || evolutionsRetired(run);
 
 const evolverWants = (run: RunState): RelicId[] => {
     if (availableEvolutionsRetired(run)) return [];
@@ -1197,6 +1197,12 @@ export const SOAK_INVARIANTS: Readonly<Record<string, Check>> = {
         if (missing.length > 0) return `evolved without a blueprint: ${missing.join(',')}`;
         const firsts = evolved.map((id) => EVOLUTIONS.find((recipe) => recipe.id === id)?.from[0]);
         return new Set(firsts).size === firsts.length ? null : `two evolutions on one first ingredient: ${evolved.join(',')}`;
+    },
+    // Rules 116 (`relic-evolution-rules.ts`): evolutions are retired, and no blueprint drops for them.
+    'from rules 116 no evolution is bought and no blueprint drops': (before, run) => {
+        if (!before || !evolutionsRetired(run)) return null;
+        if ((run.evolutions ?? []).length > (before.evolutions ?? []).length) return `evolved ${(run.evolutions ?? []).join(',')}`;
+        return (run.blueprints ?? []).length > (before.blueprints ?? []).length ? `a blueprint dropped: ${(run.blueprints ?? []).join(',')}` : null;
     },
     'blueprints drop in order and never twice': (_before, run) => {
         const held = run.blueprints ?? [];

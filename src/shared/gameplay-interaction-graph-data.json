@@ -2786,8 +2786,7 @@
                 "missBank"
             ],
             "enables": [
-                "inventory.relics",
-                "inventory.relic_evolutions"
+                "inventory.relics"
             ],
             "blocks": [],
             "softlockGuards": [
@@ -4385,12 +4384,6 @@
             "target": "inventory.relics",
             "kind": "modifies",
             "label": "the offer's rarity is the rank the relic is held at"
-        },
-        {
-            "source": "inventory.rarity_ranks",
-            "target": "inventory.relic_evolutions",
-            "kind": "enables",
-            "label": "two ingredients found uncommon or rarer meet the evolution's rank"
         },
         {
             "source": "inventory.rarity_ranks",

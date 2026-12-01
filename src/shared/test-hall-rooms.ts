@@ -57,8 +57,8 @@ import { dealMatchRule, dealOpposites, inSequenceOrder, pendingTripleKey } from 
 import { playerVisibleTile } from './player-visible-board';
 import type { BoardFold } from './board-fold-rules';
 import { layerKeyOf } from './board-layers-rules';
-import { BLUEPRINT_ORDER, BOSS_WILD_GOLD, type BlueprintId } from './boss-reward-rules';
-import { applyEvolution, availableEvolutions, EVOLUTION_PRICE, MISERS_VAULT_GOLD } from './relic-evolution-rules';
+import { BLUEPRINT_ORDER, BOSS_WILD_GOLD, bossRewardFor, type BlueprintId } from './boss-reward-rules';
+import { applyEvolution, availableEvolutions, EVOLUTIONS_RETIRED_FROM, MISERS_VAULT_GOLD } from './relic-evolution-rules';
 import { RARITY_RANKS_FROM, rankedOfferListedPrice } from './rarity-rank-rules';
 import { relicRank } from './run-relic-rules';
 import { RELICS_DECIDE_FROM } from './relic-design-rules';
@@ -261,7 +261,7 @@ export type TestHallRoomId =
     | 'stop-trait-charges'
     | 'stop-rarity-rank'
     | 'stop-no-held-ranks'
-    | 'evolve-from-rarity'
+    | 'no-evolution-at-116'
     | 'sticky-fingers'
     | 'skittish'
     | 'lantern'
@@ -3385,20 +3385,24 @@ const BASE_TEST_HALL_ROOMS: readonly TestHallRoom[] = [
         ]
     },
     {
-        id: 'evolve-from-rarity',
-        title: 'An evolution from two uncommon relics',
-        mechanic: 'From rules 116 an evolution asks for its two relics found uncommon or rarer (rank 2 or 3), beside the boss\u2019s blueprint, and is bought at the stop for its gold. A common one never grows, so it never meets the recipe.',
-        graphMechanicIds: ['inventory.rarity_ranks', 'inventory.relic_evolutions', 'progression.store_stop'],
-        tryThis: 'You hold an uncommon Long Look, an uncommon Tallow Candle and the Lantern of Recall blueprint. Clear floor 3: the stop offers the Lantern. With a common Long Look it would not.',
-        build: () => room(['a:e b:t', 'b:t a:e'], { level: 3, run: { gold: 900, relics: ['long_look', 'tallow_candle'] as RunState['relics'], storePurchases: { long_look: 2, tallow_candle: 2 }, blueprints: ['lantern_of_recall'], runRulesVersion: RARITY_RANKS_FROM } }),
+        id: 'no-evolution-at-116',
+        title: 'No evolution from rules 116',
+        mechanic: 'From rules 116 evolutions are retired: a stop offers none, whatever relics and blueprint the run holds, and the raging door before an act boss pays the wild gold instead of a blueprint. A rules-115 run holding the same offers the evolution and gets the blueprint.',
+        graphMechanicIds: ['inventory.relic_evolutions', 'progression.boss_reward', 'inventory.rarity_ranks'],
+        tryThis: 'You hold a rare Long Look, a rare Tallow Candle and the Lantern of Recall blueprint. Clear floor 3: no evolution is offered. On rules 115 the same stop would offer the Lantern.',
+        build: () => room(['a:e b:t', 'b:t a:e'], { level: 3, run: { gold: 900, relics: ['long_look', 'tallow_candle'] as RunState['relics'], storePurchases: { long_look: 3, tallow_candle: 3 }, blueprints: ['lantern_of_recall'], runRulesVersion: EVOLUTIONS_RETIRED_FROM } }),
         script: [
             {
                 step: { do: 'clear' },
-                says: 'the stop offers the Lantern of Recall; with a common Long Look it offers nothing',
-                expect: (r) => (r.status === 'levelComplete' && availableEvolutions(r).map((recipe) => recipe.id).join() === 'lantern_of_recall' && availableEvolutions({ ...r, storePurchases: { ...r.storePurchases, long_look: 1 } }).length === 0
-                    ? null : `status ${r.status}, offered ${availableEvolutions(r).map((recipe) => recipe.id).join('/')}`)
-            },
-            { step: { do: 'evolve', recipe: 'lantern_of_recall' }, says: 'the Lantern is bought for its gold', expect: (r, b) => ((r.evolutions ?? []).includes('lantern_of_recall') && runGold(b) - runGold(r) === EVOLUTION_PRICE ? null : `evolutions ${String(r.evolutions)}, gold ${runGold(b)} -> ${runGold(r)}`) }
+                says: 'no evolution on offer and none can be bought; rules 115 offers the Lantern, and its raging door a blueprint where rules 116 pays gold',
+                expect: (r) => {
+                    const old = { ...r, runRulesVersion: EVOLUTIONS_RETIRED_FROM - 1 };
+                    return r.status === 'levelComplete' && availableEvolutions(r).length === 0 && applyEvolution(r, 'lantern_of_recall') === null
+                        && availableEvolutions(old).map((recipe) => recipe.id).join() === 'lantern_of_recall'
+                        && bossRewardFor('raging', [], EVOLUTIONS_RETIRED_FROM).kind === 'gold' && bossRewardFor('raging', [], EVOLUTIONS_RETIRED_FROM - 1).kind === 'blueprint'
+                        ? null : `status ${r.status}, offered ${availableEvolutions(r).map((recipe) => recipe.id).join('/')}`;
+                }
+            }
         ]
     },
     {

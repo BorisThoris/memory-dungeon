@@ -49,7 +49,6 @@ export const DEEP_OCCUPANCY_COUNTERS: readonly SystemOccupancyCounter[] = [
     { id: 'deep.depthRules', key: 'depth', read: (run) => (depthRung(run) ? 1 : 0), label: 'A Depth added its rule to the floor', family: 'memory', cadence: 'common', kind: 'state', player: 'reference', scope: 'run' },
     { id: 'deep.rentOwed', key: 'endless', read: (run) => (run.endless && run.board != null && contentFloor(run.board) > DESCENT_FLOOR_COUNT ? 1 : 0), label: 'An Endless floor owed its rent', family: 'reward', cadence: 'rare', kind: 'state', player: 'reference', scope: 'run' },
     { id: 'deep.bossRewards', key: 'lastBossReward', read: (run) => (run.lastBossReward ? 1 : 0), label: 'A boss door’s reward was in hand', family: 'reward', cadence: 'rare', kind: 'state', player: 'reference', scope: 'run' },
-    { id: 'deep.evolutions', key: 'evolutions', read: (run) => (run.evolutions ?? []).length, label: 'An evolution was in play', family: 'reward', cadence: 'rare', kind: 'state', player: 'reference', scope: 'run' },
     // The verbs, pressed by the planned player.
     { id: 'deep.holdReleases', key: 'holdsReleasedThisFloor', label: 'A Hold was released', family: 'cascade', cadence: 'common', kind: 'tally', player: 'planned', scope: 'run' },
     { id: 'deep.carvesSpent', key: 'carvesSpentThisFloor', label: 'A pop walked the carved way', family: 'cascade', cadence: 'common', kind: 'tally', player: 'planned', scope: 'run' },

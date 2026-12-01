@@ -39,7 +39,6 @@ import { CARTOGRAPHER_TURN_EVERY_MATCHES } from './cartographer-rules';
 import { WANDERER_FROM_FLOOR, WANDERER_STEP_EVERY_TURNS } from './wanderer-rules';
 import { FOLD_FROM_FLOOR } from './board-fold-rules';
 import { BOSS_WILD_GOLD } from './boss-reward-rules';
-import { EVOLUTION_PRICE, MISERS_VAULT_GOLD } from './relic-evolution-rules';
 import { CROWN_AWAKENS_AT, HALO_AWAKENS_AT } from './snowball-relic-rules';
 import { GAME_RULES_VERSION } from './contracts';
 import { descentLengthFor, lastLevelForDescentFloor, levelForDescentFloor } from './descent-length-rules';
@@ -596,25 +595,19 @@ export const ENCYCLOPEDIA_SCORING_AND_SURVIVAL_TOPICS: readonly EncyclopediaTopi
             '. Past the last, it only deepens.'
     },
     {
-        id: 'sys_relic_evolutions',
-        title: tr.s('Relic evolutions'),
-        description:
-            tr`A **blueprint** from a boss met behind the raging door, and two relics held **uncommon or rarer** beside it, let the next stop **evolve** them, once, for ${EVOLUTION_PRICE} gold - an evolution waits at every stop until you buy it. The evolution takes its first relic's slot and keeps both relics working. **Lantern of Recall** (Long Look and Tallow Candle): what a match lights stays lit for the floor. **Miser's Vault** (Deep Pockets and Gilded Chain): once a floor, a miss on an empty bank costs ${MISERS_VAULT_GOLD} gold instead of the run. **Cartographer's Thread** (Long Look and Gilded Chain): the Wanderers' footprints last three turns. **Keystone Heart** (Deep Pockets and Tallow Candle): a Hold released at ten pairs or more refills a miss. **Unmasking Glass** (Tallow Candle and Gilded Chain): every **mask** drops as a floor is dealt. **Echo Chamber** (Long Look and Deep Pockets): **Reprise** replays five turns, not three.`
-    },
-    {
         // Rules 116 (`rarity-rank-rules.ts`, ST-6): every way a relic grows, on one page.
         id: 'sys_relic_growth',
         title: tr.s('How a relic grows'),
         description:
-            tr`A relic grows three ways, and no other. **Its rarity**: Long Look, Deep Pockets, Gilded Chain and the Tallow Candle each come in three strengths, and the shelf’s rarity is the one on offer - **common** the first, **uncommon** the second, **rare** the third. It keeps that strength to the end of the run. A relic you hold is never on the shelf, so a stronger one is found, not bought: sell yours, and it can come back rarer. ` +
+            tr`A relic grows two ways, and no other. **Its rarity**: Long Look, Deep Pockets, Gilded Chain and the Tallow Candle each come in three strengths, and the shelf’s rarity is the one on offer - **common** the first, **uncommon** the second, **rare** the third. It keeps that strength to the end of the run. A relic you hold is never on the shelf, so a stronger one is found, not bought: sell yours, and it can come back rarer. ` +
             tr`**Awakening**: the **Minted Halo** awakens on the floor clear that ends with ${HALO_AWAKENS_AT} gold held, and the **Glass Crown** on the clear that makes ${CROWN_AWAKENS_AT} clean floors in a row; each takes a new name and keeps a stronger rule to the end of the run, and the clear says so. ` +
-            tr`**Evolution**: a boss met behind the raging door gives a **blueprint**; with its two relics held uncommon or rarer, every stop offers their evolution until you buy it, once, for ${EVOLUTION_PRICE} gold (see **Relic evolutions**). No other relic grows, and no rank is sold.`
+            tr.s('No other relic grows, and no rank is sold.')
     },
     {
         id: 'sys_boss_rewards',
         title: tr.s('Doors before the boss'),
         description:
-            tr`When the next floor is an act boss - the Keeper, the Deep's boss, the Warden - the clear offers **three doors** again: calm, wild and raging. The door you take is how hard the boss floor's weather blows, and what the boss gives when it falls: **calm** the clear and nothing more, **wild** ${BOSS_WILD_GOLD} gold, **raging** the next **blueprint**. Blueprints come in a fixed order, whichever boss gives them.`
+            tr`When the next floor is an act boss - the Keeper, the Deep's boss, the Warden - the clear offers **three doors** again: calm, wild and raging. The door you take is how hard the boss floor's weather blows, and what the boss gives when it falls: **calm** the clear and nothing more, **wild** and **raging** ${BOSS_WILD_GOLD} gold.`
     },
     {
         id: 'sys_layers',

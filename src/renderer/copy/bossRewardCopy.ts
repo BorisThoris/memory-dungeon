@@ -28,7 +28,7 @@ const describe = (reward: BossReward): string =>
           : tr`Blueprint: ${BLUEPRINT_TITLES[reward.blueprint as BlueprintId] ?? reward.blueprint}`;
 
 /** The line on a door before an act boss. */
-export const bossDoorRewardLine = (door: RealmDoor, held: readonly BlueprintId[]): string => describe(bossRewardFor(door.severity, held));
+export const bossDoorRewardLine = (door: RealmDoor, held: readonly BlueprintId[], rulesVersion?: number): string => describe(bossRewardFor(door.severity, held, rulesVersion));
 
 /** What the fallen boss gave, for the clear's notes. */
 export const bossRewardNote = (reward: BossReward | null | undefined): string | null =>
