@@ -49,6 +49,7 @@ the build. The rows keep their original intent so the motif is still findable.
 
 | Path | Role (as designed) | Source / tool | Notes |
 |------|------|---------------|-------|
+| `ui/relics/relic-*.webp` (21 files, 192x192) | The relics as objects on the store stop (ST-7, `StoreRelicArt`, `relicArt.ts`): one per relic the rules-116 shelf can offer | **AI-generated**: local **Z-Image-Turbo** batch (`py -3.12 scripts/card-pipeline/batch_local_zimage.py --manifest scripts/card-pipeline/relics.zimage.manifest.json`), take in `relics.zimage.picks.json`, cut by `scripts/card-pipeline/relic-art-export.py` | Positive-only prompts, one object each in the gold-teal card style, rarity-neutral (the CSS frame carries rarity). PNG masters are not kept in the repo (regenerable from the manifest and seeds). Disclosed under SR-B6 with the rest of the pre-generated art. Preloaded with the run (`preloadUiRasterImagesFully`). |
 | `ui/icons/icon-inventory-bag-v1.svg` | Gameplay left rail / flyout inventory glyph | Authored SVG | `currentColor` strokes; superseded by `gameplayIcons.tsx` |
 | `ui/icons/icon-codex-book-v1.svg` | Gameplay left rail / flyout codex glyph | Authored SVG | Same |
 | `ui/icons/icon-main-menu-v1.svg` | Gameplay left rail main menu (abandon) glyph | Authored SVG | Same |
