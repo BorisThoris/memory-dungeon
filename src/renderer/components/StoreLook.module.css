@@ -61,8 +61,16 @@
 .confirm p { margin: 0 0 0.9rem; font-size: 0.88rem; line-height: 1.5; color: #e4dbcd; }
 .confirmActions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.5rem; }
 
+/* A phone: the rail is one row of four framed relics, each with its Sell under it; the names stay for screen readers. */
 @media (max-width: 650px) {
-    .railSlots { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .rail { padding: 0.35rem 0.45rem; }
+    .railHead { margin-bottom: 0.25rem; }
+    .railSlots { gap: 0.35rem; }
+    .slot { position: relative; grid-template-columns: minmax(0, 1fr); justify-items: center; padding: 0.25rem; }
+    .slot > span:first-child, .emptyFrame { grid-row: auto; }
+    .slotName { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .slot button { justify-self: stretch; padding: 0.2rem 0.25rem !important; font-size: 0.72rem !important; line-height: 1.2; }
+    .slot button .tagInline { display: block; margin-left: 0; }
     .railHint { display: none; }
     .frame { width: 3.8rem; height: 3.8rem; }
     .frame[data-size='rail'] { width: 2.8rem; height: 2.8rem; }

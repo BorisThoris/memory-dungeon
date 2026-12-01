@@ -12,13 +12,14 @@ test.use({ headless: true, launchOptions: { args: ['--mute-audio'] } });
  */
 const dir = 'test-results/store-look';
 
-const openStop = async (page: Page, reduceMotion: boolean): Promise<void> => {
+const openStop = async (page: Page, reduceMotion: boolean, setAside?: string): Promise<void> => {
     await gotoWithSaveAndQuery(page, buildVisualSaveJson(true, reduceMotion), 'hallRoom=stop-rarity-rank');
     await expect(page.getByTestId('game-hud')).toBeVisible({ timeout: 180_000 });
-    await page.evaluate(async () => {
+    await page.evaluate(async (aside) => {
         const { useAppStore } = await import('/src/renderer/store/useAppStore.ts');
-        useAppStore.setState((state) => ({ run: { ...state.run!, relics: ['cinder_heart'], relicPaid: { cinder_heart: 60 }, cleanFloorStreak: 2 } }));
-    });
+        // A held Cinder Heart for the synergy line; a clean streak, and (asked) the Glass Crown set aside, for the what-if line.
+        useAppStore.setState((state) => ({ run: { ...state.run!, relics: ['cinder_heart'], relicPaid: { cinder_heart: 60 }, cleanFloorStreak: 2, ...(aside ? { stopSetAside: aside, stopOfferRanks: {} } : {}) } }) as never);
+    }, setAside ?? null);
     for (const pair of ['a', 'b']) {
         await page.evaluate(async (key) => {
             const store = (await import('/src/renderer/store/useAppStore.ts')).useAppStore.getState();
@@ -47,12 +48,12 @@ test.describe('ST-7 store look', () => {
             const errors: string[] = [];
             page.on('pageerror', (error) => errors.push(error.message));
             await page.setViewportSize({ width, height });
-            await openStop(page, false);
+            await openStop(page, false, name === '1600x900' ? 'glass_crown' : undefined);
             await noSideways(page);
             await expect(page.getByTestId('store-held')).toBeVisible();
             await expect(page.locator('[data-testid^="store-works-"]').first()).toContainText('With your Cinder Heart');
             await page.screenshot({ path: `${dir}/${name}-01-stop.png` });
-            if (await page.getByTestId('store-what-if-glass_crown').isVisible().catch(() => false)) await page.getByTestId('store-what-if-glass_crown').scrollIntoViewIfNeeded();
+            if (name === '1600x900') await expect(page.getByTestId('store-what-if-glass_crown')).toContainText('clean floors in a row');
 
             await page.keyboard.press('Escape');
             await expect(page.getByTestId('store-leave-confirm')).toBeVisible();
@@ -62,10 +63,23 @@ test.describe('ST-7 store look', () => {
 
             const buy = page.locator('[data-testid^="store-row-"][data-rarity] [data-testid^="store-buy-"]:enabled').first();
             const id = (await buy.getAttribute('data-testid'))!.replace('store-buy-', '');
+            // The flight is frozen halfway for the screenshot (headless frames are too slow to catch it on the clock).
+            await page.evaluate(() => {
+                (window as unknown as { __flightSeen?: boolean }).__flightSeen = false;
+                new MutationObserver((_, observer) => {
+                    const flyer = document.querySelector<HTMLElement>('[data-testid="store-flight"]');
+                    const animation = flyer?.getAnimations()[0];
+                    if (!animation) return;
+                    animation.pause();
+                    animation.currentTime = 320;
+                    (window as unknown as { __flightSeen?: boolean }).__flightSeen = true;
+                    observer.disconnect();
+                }).observe(document.body, { childList: true, subtree: true });
+            });
             await buy.click();
-            await expect(page.getByTestId('store-flight')).toBeVisible({ timeout: 2_000 }).catch(() => undefined);
-            await page.waitForTimeout(220);
+            await expect.poll(() => page.evaluate(() => (window as unknown as { __flightSeen?: boolean }).__flightSeen), { timeout: 5_000 }).toBe(true);
             await page.screenshot({ path: `${dir}/${name}-03-flight.png` });
+            await page.evaluate(() => document.querySelector<HTMLElement>('[data-testid="store-flight"]')?.getAnimations().forEach((animation) => animation.play()));
             await expect(page.getByTestId(`store-held-${id}`)).toBeVisible();
             await expect(page.getByTestId('store-flight')).toHaveCount(0, { timeout: 10_000 });
             await page.screenshot({ path: `${dir}/${name}-04-bought.png` });
