@@ -121,7 +121,7 @@ const StoreVault = ({ run, floor, onBuy, onDescend, onEvolve, onFuse, onReroll, 
                     )}</div>
                 </section> : null}
                 {evolutions.length > 0 ? <section className={styles.section} aria-label={tr.s("Evolutions")}>
-                    <div className={styles.sectionHead}><h3>{tr.s("Evolve")}</h3><span>{rarityRanks(run) ? tr.s("Two relics found uncommon or rarer and a boss's blueprint · Kept to the end of the run") : tr`Two relics at rank ${evolutionRank(run)} and a boss's blueprint · Kept to the end of the run`}</span></div>
+                    <div className={styles.sectionHead}><h3>{tr.s("Evolve")}</h3><span>{rarityRanks(run) ? STORE_SHEET_COPY.evolveFromRarity : tr`Two relics at rank ${evolutionRank(run)} and a boss's blueprint · Kept to the end of the run`}</span></div>
                     <div className={styles.grid}>{evolutions.map((recipe) =>
                         <article className={styles.card} key={recipe.id} data-testid={`store-evolve-${recipe.id}`}>
                             <div className={styles.cardHead}><h4>{recipe.title}</h4></div>

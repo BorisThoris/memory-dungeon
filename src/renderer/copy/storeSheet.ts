@@ -17,6 +17,8 @@ export const STORE_SHEET_COPY = {
     setAsideLast: tr.s('Set aside at the last stop'),
     setAsideNext: tr.s('Set aside for the next stop'),
     sellHint: tr.s('Sell one for half what you paid for it and its ranks; the slot is free again.'),
+    /** Rules 116 (`rarity-rank-rules.ts`): what an evolution asks for once ranks are the rarity a relic was found at. */
+    evolveFromRarity: tr.s("Two relics found uncommon or rarer and a boss's blueprint · Kept to the end of the run"),
     subtitle: (floor: number, gold: number): string =>
         tr`Floor ${floor} cleared. You have ${gold} gold to spend before you descend; prices climb with each thing you buy.`,
     /** The price on a row's own button; the row beside it already says what it is. */
