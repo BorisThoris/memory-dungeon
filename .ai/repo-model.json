@@ -832,7 +832,7 @@
       "path": "docs/gameplay/GAMEPLAY_MECHANICS_CATALOG.auto-appendix.md",
       "category": "documentation",
       "bytes": 148548,
-      "sha256": "308a63d797953518070e8d4a5eb6c1bc752fcf2b22283e2dd80b7a62b92660f3"
+      "sha256": "f22d313280d275ed08a6b72afbdab6538bb0f2fa2e6d990d8bb8cd4b37c05368"
     },
     {
       "path": "docs/gameplay/GAMEPLAY_MECHANICS_CATALOG.md",
@@ -1413,8 +1413,8 @@
     {
       "path": "docs/product/STORE_TRAITS_REDESIGN_2026-11-27.md",
       "category": "documentation",
-      "bytes": 41199,
-      "sha256": "9e20f54fafa4fb8954a359af10c223d1ad0287e87e4603677a398706a0047704"
+      "bytes": 45467,
+      "sha256": "72c462136201c6daac83f52d3100ab51b4cb79a9d3c40c48ec36b6d190a810e8"
     },
     {
       "path": "docs/product/TASK_RECONCILIATION_2026-10-22.md",

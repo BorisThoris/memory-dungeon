@@ -1,6 +1,6 @@
 # Gameplay mechanics — machine snapshot
 
-**Generated:** 2026-12-01T00:16:25.095Z
+**Generated:** 2026-12-01T00:20:40.191Z
 
 > Regenerate with `yarn docs:mechanics-appendix`. Do not edit by hand.
 
