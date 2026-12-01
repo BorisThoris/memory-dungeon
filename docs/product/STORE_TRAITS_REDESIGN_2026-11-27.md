@@ -447,6 +447,51 @@ the Deck is the other half, not here. Every stop shelves a **Sweep** (price 5 +2
   and 0.5% (397 of 76,198) of the pairs that left the board.
 - `gate:warden-reach` passes (97/0 and 65/3 warden cleared/fell at 10% and 15% misses; 96/0 and 71/2 at rules 114).
 
+**ST-6 result: rules 116, one upgrade path (`rarity-rank-rules.ts`, 2026-12-01).** Before numbers on 58802eaf (the content of
+082aaee8 plus a soak player; its other players' runs hash identical to 082aaee8), after numbers on c772cb33.
+- **Evolutions measured first, kept.** A new soak player chases them (`evolvingSoakPlayer`: the raging door before every
+  act boss, the next blueprint's ingredients and their ranks before anything else, set aside and rerolled for). At rules
+  115, 200 seeds, default base / 1000003, runs that evolved: informed-careful 50% / 53%, careful 33% / 35%,
+  informed-average 13% / 13%, average 1% / 2.5%. The planned buyers that do not chase: 0 of 200 for every player. Over the
+  one-in-five bar for both careful players, so evolutions stay, asking for two ingredients held **uncommon or rarer**.
+  **At rules 116 the same chaser falls under the bar:** informed-careful 7.5% / 7.5%, careful 9% / 7%, informed-average
+  5.5% / 5%, average 1% / 0%; a soft chaser (ingredients first, then the plan) 3.5% / 1.5% and 2.5% / 1.5% for the careful
+  players. Uncommon and rare offers are seldom affordable (below), so two uncommon ingredients rarely meet. Whether to retire
+  them at 116 is the owner's call; the rule ("uncommon or rarer") was not loosened to clear the bar.
+- **Ranks folded into rarity.** Long Look, Deep Pockets, Gilded Chain and the Tallow Candle (the only relics with ranks) are
+  offered at the rarity the shelf draws them at: common rank 1, uncommon 2, rare 3. Each sits in its own rarity's bucket as
+  before and the four share one place in each other bucket (at full weight in every bucket they halved the Minted Halo's,
+  Glass Crown's and Blood Price's offers). Bought, a relic keeps the rank; no rank is sold; a held relic is never shelved
+  (sold, it can come back rarer); a set-aside relic keeps its rarity; a rare Deep Pockets restores three misses under the old
+  per-rank cap. **Price:** what that rank cost on its own at rules 115 (a rare Long Look 180 at the Gate). The three ranks'
+  sum left rare offers never affordable as a stop opened (0 of 79) and uncommon ones 4%; this price 5% and 18%
+  (informed-average, default base). Ranked offers bought, common/uncommon/rare, informed-average 241/27/0, informed-careful
+  332/32/5. In practice ranks 2 and 3 are rare finds, not a path.
+- **Store gain** (store on minus off, floors, 200 paired seeds, default base / 1000003): rules 115 -> 116 bump only (ranks
+  still sold) -> 116:
+
+  | Player | rules 115 | bump only | rules 116 |
+  |---|---|---|---|
+  | informed-average | +4.96 / +4.16 | +4.86 / +4.42 | +4.86 / +4.43 |
+  | informed-careful | +7.76 / +10.09 | +9.78 / +9.20 | +9.96 / +9.81 |
+  | average | +1.25 / +2.27 | +0.99 / +2.12 | +1.07 / +2.23 |
+  | careful | +1.38 / +2.19 | +5.55 / +3.71 | +4.01 / +4.64 |
+
+  Against the bump alone the fold costs the plain careful player 1.5 floors on the default base (gains 0.9 on the other);
+  every other player is within 0.7 either way. All of these sit inside each other's intervals. Unspent gold at a run's end:
+  median 0.65-0.86 stops' worth, 0-1% of runs over two.
+- **Relic value** (`--relic-value`, pooled): no relic dominant on either base; useless flags at 116 Stasis Anchor and
+  Conduit Coil (default), Cinder Heart and Stasis Anchor (777001), against Stasis Anchor and Lead Apron, and Tide Heart,
+  Cartographer's Pin, Stasis Anchor and Conduit Coil at 115. A ranked relic is gifted at rank 1. Pick shares of the ranked
+  relics (planned buyer, informed-average / informed-careful): Deep Pockets 12/12%, Long Look 8/9%, Tallow Candle 5/7%,
+  Gilded Chain 2/2% (LOW, as at 115).
+- **Fusion has nothing to keep:** all four fusions were retired by rules 111 (the soak bought 0 at 115 and 116). Awakening
+  is the Minted Halo's and the Glass Crown's. The Codex page **How a relic grows** names rarity, awakening and evolution.
+- Rules-115 runs replay identically: 96 soak runs (eight players, 12 seeds, 24 floors) hash `bcedb300...637a` before and
+  after, and `rarity-rank-rules.test.ts` pins a smaller hash. Hall rooms `stop-rarity-rank`, `stop-no-held-ranks`,
+  `evolve-from-rarity`. `gate:warden-reach` passes (99/0 and 72/2 warden cleared/fell at 10% and 15% misses; 97/0 and 65/3
+  at rules 115).
+
 ST-0 is first because nothing else matters until the store changes the run. ST-2 and ST-3 together are the minimum
 that makes the store a decision. ST-4 is the content that makes it worth
 coming back to. Everything ships behind a rules version, so the old shelves stay replayable.
