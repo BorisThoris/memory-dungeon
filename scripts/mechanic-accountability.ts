@@ -90,9 +90,9 @@ export const MECHANIC_CENSUS_COUNTERS: Record<string, readonly string[]> = assem
     'board.cleanup': mechanicBlockSlot('board.cleanup'),
     'core.board_turn_resolution': ['matchResolutions'],
     'economy.score_and_rewards': ['recallMatches'],
-    'findable.score_glint': ['findablesClaimed'],
+    'findable.score_glint': mechanicBlockSlot('findable.score_glint'),
     'objective.floor_clear': ['matchResolutions'],
-    'stats.session_tracking': ['recallMistakes'],
+    'stats.session_tracking': mechanicBlockSlot('stats.session_tracking'),
     // Gen 216: countable since the run census shipped at Gen 207; see the exemption note below.
     'objective.featured_streak': mechanicBlockSlot('objective.featured_streak'),
     'hazard.magpie_thief': mechanicBlockSlot('hazard.magpie_thief'),
@@ -122,7 +122,7 @@ export const MECHANIC_CENSUS_COUNTERS: Record<string, readonly string[]> = assem
     'inventory.wild_match_token': mechanicBlockSlot('inventory.wild_match_token'),
     'inventory.gambit_token': mechanicBlockSlot('inventory.gambit_token'),
     'board.wild_joker_tile': mechanicBlockSlot('board.wild_joker_tile'),
-    'mode.wild_run': ['wildMatch'],
+    'mode.wild_run': mechanicBlockSlot('mode.wild_run'),
     'progression.run_setup': mechanicBlockSlot('progression.run_setup'),
     'trait.echo': mechanicBlockSlot('trait.echo'),
     'trait.heavy': mechanicBlockSlot('trait.heavy'),
@@ -196,26 +196,14 @@ export const MECHANIC_CENSUS_EXEMPTIONS: Record<string, MechanicCensusExemption>
         generation: 217,
         reason: 'A projection of the run rather than an event in it. Its coverage gate is the HUD reach test, which holds every feedback branch to an announcement the game can actually produce.'
     },
-    'persistence.run_summary': {
-        generation: 217,
-        reason: 'Written once when a run ends, and no censused run ends: all ten reference runs reach the floor cap at 24 without a game over, so there is no summary for the census to see. The save-field policy gate covers the shape instead.'
-    },
-    'phase.memorize': {
-        generation: 217,
-        reason: 'Every floor opens with it, so a counter would read 1.00 on every row and prove nothing. What can be pressed is pressed: the mutator-effect audit moves the window and requires the change to show.'
-    },
+    'persistence.run_summary': mechanicBlockSlot('persistence.run_summary'),
+    'phase.memorize': mechanicBlockSlot('phase.memorize'),
     'progression.run_flow': {
         generation: 217,
         reason: 'The frame the census itself steps, so it cannot observe the thing stepping it. The endless simulation clearing 1.00 of floors at every miss rate is what stands behind it instead.'
     },
-    'safety.softlock_fairness': {
-        generation: 217,
-        reason: 'A guarantee rather than an occurrence: a counter would read zero on a healthy game and zero on a broken one. Its gate is the softlock seed sweep, which proves it never fails.'
-    },
-    'simulation.build_evaluation': {
-        generation: 217,
-        reason: 'A tool for tuning the game rather than a rule inside it; it feeds the long-run depth gate, so a broken evaluator fails a gate rather than quietly agreeing with whatever it is asked.'
-    },
+    'safety.softlock_fairness': mechanicBlockSlot('safety.softlock_fairness'),
+    'simulation.build_evaluation': mechanicBlockSlot('simulation.build_evaluation'),
     'simulation.gameplay_replay': mechanicBlockSlot('simulation.gameplay_replay'),
     'inventory.contract_loadout': mechanicBlockSlot('inventory.contract_loadout'),
     'economy.miss_bank': mechanicBlockSlot('economy.miss_bank'),
@@ -236,10 +224,7 @@ export const MECHANIC_CENSUS_EXEMPTIONS: Record<string, MechanicCensusExemption>
     'board.element_groups': mechanicBlockSlot('board.element_groups'),
     'board.realm_sway': mechanicBlockSlot('board.realm_sway'),
     'board.realm_weather': mechanicBlockSlot('board.realm_weather'),
-    'findable.meteor_shard': {
-        generation: 268,
-        reason: 'The census counts findables claimed as one channel and the shard is one of two kinds in it; the whole-run soak claims shards across its runs, and the item-drop tests read a claimed shard off the journal.'
-    },
+    'findable.meteor_shard': mechanicBlockSlot('findable.meteor_shard'),
     'inventory.meteor_charge': mechanicBlockSlot('inventory.meteor_charge'),
     'board.element_alchemy': mechanicBlockSlot('board.element_alchemy'),
     'findable.curio': mechanicBlockSlot('findable.curio'),

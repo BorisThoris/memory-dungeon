@@ -144,13 +144,7 @@ export const SYSTEM_REFINEMENT_LEDGER: readonly SystemRefinementEntry[] = assemb
     mechanicBlockSlot('board.wild_joker_tile'),
 
     // ---- Memory, board and floor. --------------------------------------------------------------
-    {
-        id: 'phase.memorize',
-        verdict: 'confirmed',
-        generation: 261,
-        present: ['memorizeMs'],
-        note: 'Exempt from the census by argument rather than omission: every floor opens with it, so a counter would read 1.00 on every row and prove nothing. What can be checked is that the window is still a run-creation value a mutator can move, which is what the mutator-effect audit presses it through.'
-    },
+    mechanicBlockSlot('phase.memorize'),
     mechanicBlockSlot('hazard.magpie_thief'),
     mechanicBlockSlot('board.n_back_anchor'),
     mechanicBlockSlot('board.lantern_light'),
@@ -169,27 +163,9 @@ export const SYSTEM_REFINEMENT_LEDGER: readonly SystemRefinementEntry[] = assemb
     mechanicBlockSlot('economy.realm_travel'),
     mechanicBlockSlot('hazard.skittish_cards'),
     mechanicBlockSlot('hazard.restless_floor'),
-    {
-        id: 'safety.softlock_fairness',
-        verdict: 'confirmed',
-        generation: 261,
-        present: ['runSoftlockSeedGate'],
-        note: 'A guarantee rather than an occurrence, so its gate is the softlock seed sweep - 0 issue floors across the endless health check - not an occupancy row. Re-run at Gen 261 against the par Gens 220 and 259 set and the palette Gen 260 dealt: 430 of 430 playable floors and 0 fairness issues on every seed in the sweep, which is the first time this has been checked since par stopped being one rate for every palette.'
-    },
-    {
-        id: 'findable.score_glint',
-        verdict: 'changed',
-        generation: 261,
-        gone: ['destroyText', 'forfeited by destroying the carrier'],
-        note: 'Its reward row carried a field saying Destroy forfeits the score. Replaced with the rule that is true: a break which takes the carrier spills the glint and pays it. Gen 213 found the same dead promise a second time in the economy row for findable pickups and repointed it; Gen 214 found that row had no reader at all and removed it, so the rule now lives in one place rather than two.'
-    },
-    {
-        id: 'findable.meteor_shard',
-        verdict: 'changed',
-        generation: 268,
-        present: ['meteor_shard', 'meteorCharges', 'itemDropsBetween'],
-        note: 'The meteor shard (2026-10-08): a pickup pair that grants a meteor. Its face-down carrier no longer wears a corner diamond or an orange ring (player-visible-board.ts strips pickup identity off face-down cards: the owner, the dots on the bottom right gave pairs away), and claiming it is an item drop, rare, rather than a stamp gone in under a second.'
-    },
+    mechanicBlockSlot('safety.softlock_fairness'),
+    mechanicBlockSlot('findable.score_glint'),
+    mechanicBlockSlot('findable.meteor_shard'),
     mechanicBlockSlot('inventory.relic_evolutions'),
     mechanicBlockSlot('inventory.rarity_ranks'),
     mechanicBlockSlot('progression.boss_reward'),
@@ -226,13 +202,7 @@ export const SYSTEM_REFINEMENT_LEDGER: readonly SystemRefinementEntry[] = assemb
         present: ['turn-match-scoring-summary-rules', 'level-clear-rules'],
         note: 'Gen 200 took the Destroy and Stray rows out of the economy projection rather than showing them at zero; Gen 213 read the rows that stayed and found both still describing sinks the game does not have - a pickup "forfeited by destroying the carrier", charges spent on "destroy" and "stray-remove". Gen 214 then asked who reads that projection and the answer was nobody: it hung off the dead Inventory screen model, and it is gone. The score itself is unaffected and always was somewhere else - the two modules named here are what the interaction graph has always cited as this mechanic.'
     },
-    {
-        id: 'stats.session_tracking',
-        verdict: 'changed',
-        generation: 261,
-        gone: ['pairsDestroyed'],
-        note: 'The destroyed-pairs stat could only ever be zero once Destroy left - it had no other writer. The field, its normalizer entry and the long-run feedback branch that listed "destroy pair" among a player’s actions are all gone, and no live source names it.'
-    },
+    mechanicBlockSlot('stats.session_tracking'),
 
     // ---- Run shape, setup and persistence. -----------------------------------------------------
     {
@@ -243,23 +213,10 @@ export const SYSTEM_REFINEMENT_LEDGER: readonly SystemRefinementEntry[] = assemb
         note: 'Exempt from the census because it is the frame the census steps; a floor ends when the board is empty, proven by the endless simulation clearing 1.00 of floors at every miss rate. The advance is still one typed command rather than a screen between boards, which is what Gen 182 left. Re-run at Gen 261: 430 sampled floors, 0 issue floors, 997 trait floors and 0 dead ones over a thousand-floor sweep.'
     },
     mechanicBlockSlot('progression.run_setup'),
-    {
-        id: 'mode.wild_run',
-        verdict: 'changed',
-        generation: 261,
-        gone: ['stray-remove'],
-        present: ['CHAOS_MUTATORS'],
-        note: 'The one surviving setup flavour, and after Gen 111 it is a setup rather than a mode: the catalog now offers Classic and Pass and Play, and every preset row is the record of where its options went. Gen 213 found that record still crediting Wild with a stray-remove charge, three generations after the charge left, and corrected it to the joker and the three mutators the setup actually builds.'
-    },
+    mechanicBlockSlot('mode.wild_run'),
     mechanicBlockSlot('inventory.mutator_loadout'),
     mechanicBlockSlot('inventory.contract_loadout'),
-    {
-        id: 'persistence.run_summary',
-        verdict: 'confirmed',
-        generation: 261,
-        present: ['createValidatedGameOverRunSummary'],
-        note: 'Written once when a run ends, so the floor census cannot see it; the save-field policy gate covers it instead, and no removed field is written back. The summary still goes through validation on the way out, which is what stops a run ending with a shape the save cannot read.'
-    },
+    mechanicBlockSlot('persistence.run_summary'),
 
     // ---- The machinery around the game. --------------------------------------------------------
     {
@@ -278,13 +235,7 @@ export const SYSTEM_REFINEMENT_LEDGER: readonly SystemRefinementEntry[] = assemb
         note: 'Twenty-one branches of the in-run feedback rail watched for announcements the game cannot produce - guard caches, patrol paths, shop gold. Removed, and gated so no branch can outlive its announcement. Gen 212 then checked the rail the other way, laying the HUD out around the seven-digit score a sixty-floor run really carries rather than the three digits floor one produces. Gen 261 brought the entry up to the chrome that shipped after it, because the rail was the most-changed surface in the game and this note stopped forty-nine generations short: the chain HUD overlapped at 1.1 (Gen 239), the chain rail was drawn over the floor-clear beat at the same scale (Gen 240, 257 - the box never contained its own read), and the dock declared a toolbar it had wired none of (Gen 258). All three were painted-versus-layout px, all three are now measured by the fit contract and gate:controller at every scale the slider offers.'
     },
     mechanicBlockSlot('simulation.gameplay_replay'),
-    {
-        id: 'simulation.build_evaluation',
-        verdict: 'confirmed',
-        generation: 261,
-        present: ['runBalanceSimulation'],
-        note: 'A tool for tuning rather than a rule. It is the thing that produced the re-bands in this ledger, which is the argument for exempting it from being censused by itself - but not from being checked: it still feeds the long-run depth gate, so a broken evaluator fails a gate rather than quietly agreeing with whatever it is asked.'
-    },
+    mechanicBlockSlot('simulation.build_evaluation'),
 
     // ---- Systems the interaction graph does not model, checked anyway. --------------------------
     {

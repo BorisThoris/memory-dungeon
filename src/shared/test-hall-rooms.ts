@@ -198,7 +198,6 @@ export type TestHallRoomId =
     | 'mend-thread'
     | 'mend-thread-once'
     | 'mend-thread-forgiven'
-    | 'score-glint'
     | 'peek'
     | 'shuffle'
     | 'tile-swap'
@@ -242,7 +241,6 @@ export type TestHallRoomId =
     | 'wild-run'
     | 'wild-boss'
     | 'no-shuffle'
-    | 'session-stats'
     | 'journal'
     | 'realm-wildfire'
     | 'realm-burnout'
@@ -1873,24 +1871,7 @@ const BASE_TEST_HALL_ROOMS: readonly TestHallRoom[] = assembleList<TestHallRoom>
     },
     mechanicBlockSlot('hazard.restless_floor'),
     mechanicBlockSlot('hazard.magpie_thief'),
-    {
-        id: 'score-glint',
-        title: 'The score glint',
-        mechanic: 'A glint pair pays 25 on top of its match.',
-        graphMechanicIds: ['findable.score_glint'],
-        tryThis: 'Match the glint pair, then a plain one, and compare what each paid.',
-        build: () =>
-            room(['a:e b:t', 'c:m a:e', 'b:t c:m'], {
-                tiles: (tiles) => tiles.map((t) => (t.pairKey === 'a' ? { ...t, findableKind: 'score_glint' as const } : t))
-            }),
-        script: [
-            {
-                step: { do: 'match', pairKey: 'a' },
-                says: 'the glint pays its 25',
-                expect: (r, before) => (r.stats.totalScore - before.stats.totalScore >= 25 && r.findablesClaimedThisFloor === 1 ? null : `paid ${r.stats.totalScore - before.stats.totalScore}, claimed ${r.findablesClaimedThisFloor}`)
-            }
-        ]
-    },
+    mechanicBlockSlot('findable.score_glint'),
     {
         id: 'peek',
         title: 'Peek',
@@ -2755,24 +2736,7 @@ const BASE_TEST_HALL_ROOMS: readonly TestHallRoom[] = assembleList<TestHallRoom>
             }
         ]
     },
-    {
-        id: 'session-stats',
-        title: 'Session stats',
-        mechanic: 'The run counts matches, misses, tries, the best chain, trait cards and floors cleared.',
-        graphMechanicIds: ['stats.session_tracking'],
-        tryThis: 'Miss with the Echo card, match it and one more, then clear: watch each count move once.',
-        build: () => room(['a:e b:t c:m d:b', 'e:e f:t a:e b:t', 'c:m d:b e:e f:t'], { tiles: withTrait('a', 'echo') }),
-        script: [
-            {
-                step: { do: 'miss', a: 'a-1', b: 'b-1' },
-                says: 'one mismatch, one try, one Echo card missed',
-                expect: (r) => (r.stats.mismatches === 1 && r.stats.tries === 1 && r.stats.tileTraitMismatches.echo === 1 ? null : `mismatches ${r.stats.mismatches}, tries ${r.stats.tries}, echo missed ${r.stats.tileTraitMismatches.echo}`)
-            },
-            { step: { do: 'match', pairKey: 'a' }, says: 'one match, one Echo pair matched', expect: (r) => (r.stats.matchesFound === 1 && r.stats.tileTraitMatches.echo === 1 ? null : `matches ${r.stats.matchesFound}, echo matched ${r.stats.tileTraitMatches.echo}`) },
-            { step: { do: 'match', pairKey: 'c' }, says: 'two in a row is the best chain', expect: (r) => (r.stats.matchesFound === 2 && r.stats.bestStreak === 2 ? null : `matches ${r.stats.matchesFound}, best chain ${r.stats.bestStreak}`) },
-            { step: { do: 'clear' }, says: 'one floor cleared, and the miss still counted', expect: (r, b) => (r.stats.levelsCleared === b.stats.levelsCleared + 1 && r.stats.mismatches === 1 ? null : `cleared ${r.stats.levelsCleared}, mismatches ${r.stats.mismatches}`) }
-        ]
-    },
+    mechanicBlockSlot('stats.session_tracking'),
     {
         id: 'journal',
         title: 'The command journal',
@@ -3598,11 +3562,11 @@ export const MIN_TEST_HALL_CHECKS = 2;
  */
 export const TEST_HALL_CHECKED_ELSEWHERE: Readonly<Record<string, string>> = assembleRecord<string>('the hall\'s checked-elsewhere list', {
     'progression.run_setup': mechanicBlockSlot('progression.run_setup'),
-    'persistence.run_summary': 'The run summary is written when a run ends: the soak finishes runs to it, and the playtest reads it on the results screen.',
+    'persistence.run_summary': mechanicBlockSlot('persistence.run_summary'),
     'board.dread_composition': mechanicBlockSlot('board.dread_composition'),
     'progression.depths': mechanicBlockSlot('progression.depths'),
     'simulation.gameplay_replay': mechanicBlockSlot('simulation.gameplay_replay'),
-    'simulation.build_evaluation': 'Build evaluation scores whole runs, not a board: the balance simulation and the seed sweep gate drive it over many seeds.'
+    'simulation.build_evaluation': mechanicBlockSlot('simulation.build_evaluation')
 }, MECHANIC_BLOCKS, (block) => ('checkedElsewhere' in block.hall ? [block.id, block.hall.checkedElsewhere] : null));
 
 /** How many walks check each interaction-graph mechanic. */

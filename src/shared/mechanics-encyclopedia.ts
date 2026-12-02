@@ -816,10 +816,5 @@ export const ENCYCLOPEDIA_FEATURED_RUN_TOPICS: readonly EncyclopediaTopic[] = wi
         description:
             tr.s('Two to four players, one device, one board. Find a pair and you go again; miss and the device moves on. The floor’s turns are shared - they are the clock the table races. The table plays **three floors** and the highest total wins. Achievements are off at a shared table.')
     },
-    {
-        id: 'featured_wild',
-        title: tr.s('Wild / joker run'),
-        description:
-            tr.s('A descent with a **joker** in hand: it pairs with any card, and one you do not spend comes down to the next floor with you. Every floor also carries the Wild set of **Sticky fingers**, **Short memorize** and **Dense pickups**, on top of that floor’s own schedule - its boss floors and **Colossus**, breathers, featured goals and mutators, the same as any classic descent.')
-    }
+    mechanicBlockSlot('mode.wild_run')
 ]);
