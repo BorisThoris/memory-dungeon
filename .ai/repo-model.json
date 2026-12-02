@@ -6279,8 +6279,8 @@
     {
       "path": "scripts/vite-e2e-bundle.ts",
       "category": "script",
-      "bytes": 6083,
-      "sha256": "fbbd39445320522cea9a24d53053a654a53d572f4e7a0cf1a742f2b556b22b82"
+      "bytes": 6407,
+      "sha256": "4893585592415a33ed2d21de3a97d25823c5e4caff2c1927dfcd6dd6c96966fc"
     },
     {
       "path": "scripts/write-steam-appid.mjs",
