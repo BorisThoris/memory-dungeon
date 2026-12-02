@@ -18,6 +18,8 @@ import { join } from 'node:path';
  * is the whole question, and a number lets a newly orphaned gate hide inside a total.
  */
 export const STANDALONE_GATES: Record<string, string> = {
+    'mechanics:check':
+        'The mechanic blocks check, for an agent to run after editing a block. The full test run already holds the repository to it: `src/mechanics/mechanic-blocks.test.ts` calls the same checkMechanicBlocks.',
     'audit:unused-exports':
         'Reports types exported as API and helpers only tests import. Zeroing it would mean deleting exports tests need, so it stays advisory rather than a permanently red light.',
     'audit:copy-locality':

@@ -105,6 +105,8 @@ const readLiveSource = (): { path: string; text: string }[] => {
         .filter((path) => extname(path) === '.ts' || extname(path) === '.tsx')
         .filter((path) => !/\.test\.tsx?$/.test(path))
         .filter((path) => path !== join('src', 'shared', 'system-refinement-ledger.ts'))
+        // A mechanic block (`src/mechanics/<name>/mechanic.ts`) quotes its ledger tokens the way the ledger does.
+        .filter((path) => !/^src[\\/]mechanics[\\/][^\\/]+[\\/]mechanic\.ts$/u.test(path))
         .map((path) => ({
             path,
             text: readFileSync(join(root, path), 'utf8')

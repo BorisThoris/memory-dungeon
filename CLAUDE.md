@@ -77,7 +77,22 @@ weather strikes in the background, and gold lies where it fell.
   card art, tiles, scene art, every sound, the music and every font face load at boot and the run's
   loading screen waits on them. A new asset a run uses must join that preload, or the e2e test that
   holds post-board asset requests to zero fails.
-- **Every mechanic in the graph** must also have: a `system-refinement-ledger.ts` entry with
+- **How to add a mechanic now: a mechanic block** ([`MECHANIC_BLOCKS.md`](docs/internal-wiki/MECHANIC_BLOCKS.md)).
+  1. `yarn new:mechanic <family>.<name> [--mutator <MutatorId>]` writes `src/mechanics/<name>/mechanic.ts`
+     and `hall.ts`.
+  2. Write the rules in `src/shared` as before; a new mutator id still goes in `contracts.ts`.
+  3. Fill in every `TODO(scaffold)` in the block. One file holds the graph node and every edge touching it,
+     the ledger entry, the census counters or the exemption, the hall rooms, the Codex copy (`tr.s`
+     literals) and any soak invariants (`soak.ts`). Then write the hall room, which fails until written.
+  4. `yarn mechanics:sync` writes the node and edges into the graph JSON (in place, or appended) and
+     regenerates the indexes. Run `yarn i18n:extract` for new copy.
+  5. `yarn mechanics:check` lists in plain words whatever still disagrees.
+
+  Do not hand-edit a block mechanic's node or edges in the JSON, or the generated `src/mechanics/*index.ts`:
+  sync overwrites them. To change a block mechanic, edit its block, then sync and check.
+  `yarn mechanics:migrate <id> [--mutator <id>]` moves a legacy mechanic into a block, one at a time.
+  The checklist below still applies to mechanics that are not blocks yet.
+- **Every legacy mechanic in the graph** (not yet a block) must also have: a `system-refinement-ledger.ts` entry with
   `present` tokens that exist in source; a census counter or an argued exemption (over 40
   characters, ending with a full stop) in `scripts/mechanic-accountability.ts`; the mechanic count
   in `mechanic-accountability.test.ts`; every `writes` read by some node; player-visible writes

@@ -35,6 +35,9 @@ import { resolve } from 'node:path';
 import { gameplayInteractionGraph } from '../src/shared/gameplay-interaction-graph';
 import { SYSTEM_OCCUPANCY_COUNTERS } from '../src/shared/system-occupancy-simulation';
 import { DEEP_OCCUPANCY_COUNTERS } from '../src/shared/deep-census';
+import { assembleRecord } from '../src/mechanics/assemble';
+import { MECHANIC_BLOCKS } from '../src/mechanics/index';
+import { mechanicBlockSlot } from '../src/mechanics/define';
 
 const ROOT = resolve(import.meta.dirname, '..');
 
@@ -54,7 +57,7 @@ const ROOT = resolve(import.meta.dirname, '..');
  * answered by a counter the reference player meets on the way to the Warden. Until 2026-10-23 every
  * one of these carried an exemption saying the census stopped at floor 24.
  */
-export const MECHANIC_DEEP_CENSUS_COUNTERS: Record<string, readonly string[]> = {
+export const MECHANIC_DEEP_CENSUS_COUNTERS: Record<string, readonly string[]> = assembleRecord<readonly string[]>('the deep census map', {
     'hazard.keeper': ['deep.keeperSwaps'],
     'hazard.cartographer': ['deep.cartographerTurns'],
     'hazard.warden': ['deep.wardenRedeals'],
@@ -76,9 +79,13 @@ export const MECHANIC_DEEP_CENSUS_COUNTERS: Record<string, readonly string[]> = 
     'power.hold': ['deep.holdReleases'],
     'power.carve': ['deep.carvesSpent'],
     'power.reprise': ['deep.reprises']
-};
+}, MECHANIC_BLOCKS, (block) => ('deepCounters' in block.census ? [block.id, block.census.deepCounters] : null));
 
-export const MECHANIC_CENSUS_COUNTERS: Record<string, readonly string[]> = {
+/**
+ * The census rows written here, plus each mechanic block's `census.counters`
+ * (`mechanic.ts` in `src/mechanics`); a migrated mechanic leaves a `mechanicBlockSlot`.
+ */
+export const MECHANIC_CENSUS_COUNTERS: Record<string, readonly string[]> = assembleRecord<readonly string[]>('the census map', {
     'board.chain_chunk_fever': ['chunkBreaks', 'chunkPairsDropped', 'feverBreaks'],
     'board.cleanup': ['matchResolutions'],
     'core.board_turn_resolution': ['matchResolutions'],
@@ -92,7 +99,7 @@ export const MECHANIC_CENSUS_COUNTERS: Record<string, readonly string[]> = {
     'hazard.restless_floor': ['restlessDrifts'],
     'hazard.skittish_cards': ['skittishFlinches'],
     'board.wanderers': ['wandererSteps'],
-    'board.lantern_light': ['lanternLights'],
+    'board.lantern_light': mechanicBlockSlot('board.lantern_light'),
     'hazard.looking_glass': ['lookingGlassTurns'],
     'board.combo_heat_perks': ['heatPerkTurns'],
     'board.n_back_anchor': ['anchorClaims'],
@@ -121,7 +128,7 @@ export const MECHANIC_CENSUS_COUNTERS: Record<string, readonly string[]> = {
     'trait.heavy': ['trait.heavy'],
     'trait.conduit': ['trait.conduit'],
     'trait.stasis': ['trait.stasis']
-};
+}, MECHANIC_BLOCKS, (block) => ('counters' in block.census ? [block.id, block.census.counters] : null));
 
 /**
  * Mechanics the census cannot reach, each with the reason, because "why is this uncounted" is the
@@ -180,7 +187,7 @@ export const MECHANIC_CENSUS_EXEMPTION_SWEEP_GENERATION = 217;
  *
  * The other eight arguments held, and are restated in current terms rather than left as they were.
  */
-export const MECHANIC_CENSUS_EXEMPTIONS: Record<string, MechanicCensusExemption> = {
+export const MECHANIC_CENSUS_EXEMPTIONS: Record<string, MechanicCensusExemption> = assembleRecord<MechanicCensusExemption>('the census exemptions', {
     'core.gameplay_commands': {
         generation: 217,
         reason: 'The command bus every other mechanic runs on, so every counter in the census is already a count of it; a row of its own would be the census counting itself.'
@@ -329,7 +336,7 @@ export const MECHANIC_CENSUS_EXEMPTIONS: Record<string, MechanicCensusExemption>
         generation: 217,
         reason: 'Not a run setup - the schedule hands a different mutator to every floor - but a per-floor selection rather than an event, and the census counts what accumulates within a floor. Its accountability is the mutator-effect audit, which presses all ten and requires each to move a channel a player could notice.'
     }
-};
+}, MECHANIC_BLOCKS, (block) => ('exemption' in block.census ? [block.id, block.census.exemption] : null));
 
 /*
  * The blanket blind-spot list is empty as of Gen 199, and the empty list is the point.
