@@ -3,6 +3,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { extractKeys, requiredKeysFor, type ExtractedKeys } from '../../scripts/i18n-catalog';
 import {
+    batchUnits,
     buildPrompt,
     checkProblems,
     diffCatalog,
@@ -139,6 +140,26 @@ describe('draft validation', () => {
         expect(validateDraft('de', 'Keep the combo', 'Halte die Combo', context)).toEqual([]);
     });
 
+    it('rejects a short label copied as it is, unless the catalog already uses the word', () => {
+        expect(validateDraft('de', 'Map', 'Map', context).join()).toMatch(/identical to the English \(Map\)/u);
+        expect(validateDraft('de', 'Run', 'Run', context)).toEqual([]);
+        expect(validateDraft('de', '+{0}', '+{0}', context)).toEqual([]);
+    });
+
+    it('splits drafting into requests by item count and by length', () => {
+        const units = draftUnits(['a'.repeat(1000), 'b'.repeat(1000), 'c'.repeat(1000), 'd', 'e'], extracted([]));
+        expect(batchUnits(units, 20, 2500).map((batch) => batch.length)).toEqual([2, 3]);
+        expect(batchUnits(units, 2, 99_999).map((batch) => batch.length)).toEqual([2, 2, 1]);
+    });
+
+    it('names a transport failure instead of calling it a bad draft', async () => {
+        const source = extracted(['The last floor']);
+        const result = await draftLocale('de', draftUnits(['The last floor'], source), source, context, async () => {
+            throw new Error('local model: HTTP 500 out of memory');
+        });
+        expect(result.failures[0]?.problems).toEqual(['no draft: local model: HTTP 500 out of memory']);
+    });
+
     it('rejects a draft far longer or shorter than the English', () => {
         expect(validateDraft('de', 'A long sentence about the floor.', 'Ebene.', context).join()).toMatch(/length/u);
         expect(validateDraft('de', 'Floor cleared.', `Die Ebene ist ${'sehr '.repeat(10)}gründlich geschafft.`, context).join()).toMatch(/length/u);
@@ -183,6 +204,14 @@ describe('drafting with the model (mocked)', () => {
         expect(units.filter((unit) => !unit.plural)).toHaveLength(2);
     });
 
+    it('sends a stale key with its previous translation, and a plural with where it is used', () => {
+        const withWhere = extracted(['The last floor'], { '{0} floors': { one: '{0} floor', other: '{0} floors', where: 'src/hud.ts:9' } });
+        const units = draftUnits(['The last floor', '{0} floors#one', '{0} floors#other'], withWhere, { 'The last floor': 'Die letzte Ebene', '{0} floors#one': '{0} Ebene' });
+        const items = (JSON.parse(buildPrompt('de', units, GLOSSARY).user) as { items: Record<string, unknown>[] }).items;
+        expect(items[0]).toMatchObject({ en: 'The last floor', previousTranslation: 'Die letzte Ebene', where: 'src/x.ts:1' });
+        expect(items[1]).toMatchObject({ where: 'src/hud.ts:9', previousTranslation: { one: '{0} Ebene' } });
+    });
+
     it('puts the glossary terms the batch uses into the prompt', () => {
         const prompt = buildPrompt('de', draftUnits(['The last floor'], source), GLOSSARY);
         expect(prompt.system).toContain('floor -> Ebene');
@@ -225,7 +254,7 @@ describe('drafting with the model (mocked)', () => {
     it('fails every unit of a batch whose reply is not JSON rather than guess', async () => {
         const result = await draftLocale('de', draftUnits(['The last floor'], source), source, context, async () => 'no json here');
         expect(result.drafts).toEqual({});
-        expect(result.failures[0]?.problems).toEqual(['empty or not a string']);
+        expect(result.failures[0]?.problems.join()).toMatch(/no draft: model reply is not JSON/u);
     });
 });
 

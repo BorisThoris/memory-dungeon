@@ -25,6 +25,8 @@
  */
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { request as httpRequest } from 'node:http';
+import { request as httpsRequest } from 'node:https';
 import { join } from 'node:path';
 import { SHIPPING_LOCALES } from '../src/shared/i18n';
 import { extractKeys, placeholders, requiredKeysFor, type ExtractedKeys } from './i18n-catalog';
@@ -337,6 +339,16 @@ export const validateDraft = (locale: string, english: string, translation: unkn
     });
     if (leftover.length > 0) {
         problems.push(`untranslated English: ${[...new Set(leftover)].join(', ')}`);
+    } else if (translation.trim() === english.trim()) {
+        // Short labels slip under the word and length thresholds; a copy of the English passes only if
+        // every word in it is a kept name or a word the catalog already uses.
+        const foreign = english
+            .replace(/\{[^}]*\}/gu, ' ')
+            .split(/[^A-Za-z]+/u)
+            .filter((word) => word.length >= 2 && !kept.has(word.toLowerCase()) && !context.vocabulary.has(word.toLowerCase()));
+        if (foreign.length > 0) {
+            problems.push(`untranslated English: identical to the English (${foreign.join(', ')})`);
+        }
     }
     const ratio = context.glossary.lengthRatio[locale];
     const bare = (text: string): number => text.replace(/\{\d+\}/gu, '').trim().length;
@@ -374,10 +386,15 @@ export interface DraftUnit {
     readonly english?: string;
     readonly plural?: { readonly one: string; readonly other: string; readonly categories: readonly string[] };
     readonly where?: string;
+    /** The translation a stale key had: the English changed, so it is revised rather than redone. */
+    readonly previous?: string | Readonly<Record<string, string>>;
 }
 
-/** Group a locale's to-do keys into units: a plain key each, a plural's categories together. */
-export const draftUnits = (keys: readonly string[], extracted: ExtractedKeys): DraftUnit[] => {
+/**
+ * Group a locale's to-do keys into units: a plain key each, a plural's categories together. A key the
+ * catalog already holds (a stale one) carries its current translation along.
+ */
+export const draftUnits = (keys: readonly string[], extracted: ExtractedKeys, catalog: Readonly<Record<string, string>> = {}): DraftUnit[] => {
     const units: DraftUnit[] = [];
     const plurals = new Map<string, string[]>();
     for (const key of keys) {
@@ -385,16 +402,19 @@ export const draftUnits = (keys: readonly string[], extracted: ExtractedKeys): D
         if (base !== null && extracted.plurals.has(base)) {
             plurals.set(base, [...(plurals.get(base) ?? []), key]);
         } else {
-            units.push({ id: String(units.length + 1), keys: [key], english: key, where: extracted.keys.get(key)?.[0] });
+            units.push({ id: String(units.length + 1), keys: [key], english: key, where: extracted.keys.get(key)?.[0], ...(catalog[key] ? { previous: catalog[key] } : {}) });
         }
     }
     for (const [base, pluralKeys] of plurals) {
         const forms = extracted.plurals.get(base);
         if (!forms) continue;
+        const previous = Object.fromEntries(pluralKeys.filter((key) => catalog[key]).map((key) => [key.slice(base.length + 1), catalog[key] as string]));
         units.push({
             id: String(units.length + 1),
             keys: pluralKeys.sort(),
             plural: { one: forms.one, other: forms.other, categories: pluralKeys.map((key) => key.slice(base.length + 1)).sort() },
+            ...(forms.where ? { where: forms.where } : {}),
+            ...(Object.keys(previous).length > 0 ? { previous } : {}),
         });
     }
     return units;
@@ -426,14 +446,17 @@ export const buildPrompt = (locale: string, units: readonly DraftUnit[], glossar
         `- Use the game's own terms exactly as this glossary gives them (inflect them as the grammar needs):`,
         ...(glossaryLines.length > 0 ? glossaryLines : ['- (no glossary terms in this batch)']),
         `- For a plural item, give one translation per requested category, each a full sentence for that count. ${PLURAL_HELP[locale] ?? ''}`,
+        '- An item with "where" names the source file and line that shows it: read the file name for the sense (a word like "dealt" means cards dealt, not damage).',
+        '- An item with "previousTranslation" is a revision: its English changed slightly. Keep the previous wording and sense wherever the new English still says the same.',
         'Reply with only a JSON object: each item id mapped to its translation (a string), or for a plural item to an object of category -> translation.',
     ].join('\n');
     const items = units.map((unit) => {
         const notes = retryNotes?.get(unit.id);
         const base = unit.plural
             ? { id: unit.id, plural: { one: unit.plural.one, other: unit.plural.other }, categories: unit.plural.categories }
-            : { id: unit.id, en: unit.english, ...(unit.where ? { where: unit.where } : {}) };
-        return notes ? { ...base, previousAttemptRejected: notes } : base;
+            : { id: unit.id, en: unit.english };
+        const withContext = { ...base, ...(unit.where ? { where: unit.where } : {}), ...(unit.previous ? { previousTranslation: unit.previous } : {}) };
+        return notes ? { ...withContext, previousAttemptRejected: notes } : withContext;
     });
     return { system, user: JSON.stringify({ items }, null, 1) };
 };
@@ -452,6 +475,26 @@ export interface DraftResult {
     readonly failures: { key: string; problems: string[]; draft?: unknown }[];
 }
 
+const unitLength = (unit: DraftUnit): number => (unit.english ?? `${unit.plural?.one} ${unit.plural?.other}`).length;
+
+/** Split units into requests of at most `maxUnits` items and about `maxChars` characters of English. */
+export const batchUnits = (units: readonly DraftUnit[], maxUnits = 20, maxChars = 2500): DraftUnit[][] => {
+    const batches: DraftUnit[][] = [];
+    let current: DraftUnit[] = [];
+    let chars = 0;
+    for (const unit of units) {
+        if (current.length > 0 && (current.length >= maxUnits || chars + unitLength(unit) > maxChars)) {
+            batches.push(current);
+            current = [];
+            chars = 0;
+        }
+        current.push(unit);
+        chars += unitLength(unit);
+    }
+    if (current.length > 0) batches.push(current);
+    return batches;
+};
+
 /** Draft and validate units against the model, one request per batch, retrying failed units once. */
 export const draftLocale = async (
     locale: string,
@@ -467,13 +510,19 @@ export const draftLocale = async (
     const attempt = async (batch: readonly DraftUnit[], notes?: Map<string, string[]>): Promise<Map<string, { problems: string[]; draft?: unknown }>> => {
         const prompt = buildPrompt(locale, batch, context.glossary, notes);
         let reply: Record<string, unknown> = {};
+        let transportError: string | null = null;
         try {
             reply = parseReply(await chat([{ role: 'system', content: prompt.system }, { role: 'user', content: prompt.user }]));
         } catch (error) {
-            log(`${locale}: ${(error as Error).message}`);
+            transportError = (error as Error).message.slice(0, 300);
+            log(`${locale}: ${transportError}`);
         }
         const failed = new Map<string, { problems: string[]; draft?: unknown }>();
         for (const unit of batch) {
+            if (transportError !== null) {
+                failed.set(unit.id, { problems: [`no draft: ${transportError}`] });
+                continue;
+            }
             const answer = reply[unit.id];
             const unitDrafts: Record<string, string> = {};
             const problems: string[] = [];
@@ -494,9 +543,8 @@ export const draftLocale = async (
         }
         return failed;
     };
-    for (let at = 0; at < units.length; at += batchSize) {
-        const batch = units.slice(at, at + batchSize);
-        log(`${locale}: drafting ${at + 1}-${at + batch.length} of ${units.length}`);
+    for (const [index, batch] of batchUnits(units, batchSize).entries()) {
+        log(`${locale}: drafting batch ${index + 1} (${batch.length} item(s), ${units.length} in all)`);
         const failed = await attempt(batch);
         if (failed.size === 0) continue;
         const retry = batch.filter((unit) => failed.has(unit.id));
@@ -512,19 +560,43 @@ export const draftLocale = async (
     return { drafts, failures };
 };
 
+/**
+ * POST JSON over node:http, waiting as long as `timeoutMs`: a busy shared GPU can take minutes before
+ * the first byte, past fetch's fixed five-minute header timeout.
+ */
+const postJson = (url: string, payload: unknown, timeoutMs: number): Promise<{ status: number; text: string }> =>
+    new Promise((resolve, reject) => {
+        const target = new URL(url);
+        const send = target.protocol === 'https:' ? httpsRequest : httpRequest;
+        const body = JSON.stringify(payload);
+        const request = send(target, { method: 'POST', headers: { 'content-type': 'application/json', 'content-length': Buffer.byteLength(body) } }, (response) => {
+            const chunks: Buffer[] = [];
+            response.on('data', (chunk: Buffer) => chunks.push(chunk));
+            response.on('end', () => resolve({ status: response.statusCode ?? 0, text: Buffer.concat(chunks).toString('utf8') }));
+            response.on('error', reject);
+        });
+        request.setTimeout(timeoutMs, () => request.destroy(new Error(`local model: no reply within ${Math.round(timeoutMs / 1000)} s`)));
+        request.on('error', (error) => reject(new Error(`local model unreachable at ${url}: ${error.message}`)));
+        request.end(body);
+    });
+
 /** The OpenAI-compatible chat call to the local model, thinking off, JSON out. */
 export const ollamaChat =
-    (baseUrl = process.env.I18N_LLM_BASE_URL ?? 'http://127.0.0.1:11434/v1', model = process.env.I18N_LLM_MODEL ?? 'qwen3.8:27b-mtp-q4_K_M'): ChatFn =>
+    (
+        baseUrl = process.env.I18N_LLM_BASE_URL ?? 'http://127.0.0.1:11434/v1',
+        model = process.env.I18N_LLM_MODEL ?? 'qwen3.8:27b-mtp-q4_K_M',
+        timeoutMs = Number(process.env.I18N_LLM_TIMEOUT_MS ?? 30 * 60_000)
+    ): ChatFn =>
     async (messages) => {
-        const response = await fetch(`${baseUrl.replace(/\/$/u, '')}/chat/completions`, {
-            method: 'POST',
-            headers: { 'content-type': 'application/json' },
-            body: JSON.stringify({ model, messages, temperature: 0.2, reasoning_effort: 'none', response_format: { type: 'json_object' } }),
-        });
-        if (!response.ok) {
-            throw new Error(`local model: HTTP ${response.status} ${await response.text()}`);
+        const response = await postJson(
+            `${baseUrl.replace(/\/$/u, '')}/chat/completions`,
+            { model, messages, temperature: 0.2, reasoning_effort: 'none', response_format: { type: 'json_object' } },
+            timeoutMs
+        );
+        if (response.status < 200 || response.status >= 300) {
+            throw new Error(`local model: HTTP ${response.status} ${response.text}`);
         }
-        const body = (await response.json()) as { choices?: { message?: { content?: string } }[] };
+        const body = JSON.parse(response.text) as { choices?: { message?: { content?: string } }[] };
         return body.choices?.[0]?.message?.content ?? '';
     };
 
@@ -667,7 +739,7 @@ const main = async (): Promise<void> => {
         let result: DraftResult = { drafts: {}, failures: [] };
         if (todo.length > 0) {
             const context = { glossary, vocabulary: catalogVocabulary(locale, catalog) };
-            result = await draftLocale(locale, draftUnits(todo, extracted), extracted, context, chat, 20, (line) => console.log(line));
+            result = await draftLocale(locale, draftUnits(todo, extracted, catalog), extracted, context, chat, 20, (line) => console.log(line));
         }
         for (const [key, value] of Object.entries(result.drafts)) {
             const category = pluralBase(key) === null ? '' : ` [${key.slice(key.lastIndexOf('#') + 1)}]`;
