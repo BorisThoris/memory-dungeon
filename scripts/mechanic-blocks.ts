@@ -829,16 +829,35 @@ const isPlainCopy = (node: ts.Expression): boolean => {
  */
 const pruneUnusedImports = (path: string, text: string, candidates: ReadonlySet<string>): string => {
     const sf = parse(path, text);
-    const uses = new Map<string, number>();
+    // Resolve names by scope, so a local that shadows an import (a `const gone` in one room) is not
+    // taken for a use of it: a one-file program with nothing resolved is enough for the binder.
+    const host = ts.createCompilerHost({ noLib: true, noResolve: true, types: [] });
+    const program = ts.createProgram({
+        rootNames: [path],
+        options: { noLib: true, noResolve: true, types: [] },
+        host: { ...host, getSourceFile: (name) => (name === path ? sf : undefined), fileExists: (name) => name === path, readFile: (name) => (name === path ? text : undefined) }
+    });
+    const checker = program.getTypeChecker();
+    const symbolOf = (node: ts.Identifier): ts.Symbol | undefined => {
+        if (ts.isShorthandPropertyAssignment(node.parent) && node.parent.name === node) return checker.getShorthandAssignmentValueSymbol(node.parent);
+        if (ts.isExportSpecifier(node.parent)) return checker.getExportSpecifierLocalTargetSymbol(node.parent);
+        return checker.getSymbolAtLocation(node);
+    };
+    const uses = new Map<ts.Symbol, number>();
     walk(sf, (node) => {
-        if (ts.isIdentifier(node)) uses.set(node.text, (uses.get(node.text) ?? 0) + 1);
+        if (!ts.isIdentifier(node) || ts.isImportSpecifier(node.parent)) return;
+        const symbol = symbolOf(node);
+        if (symbol) uses.set(symbol, (uses.get(symbol) ?? 0) + 1);
     });
     const spans: Span[] = [];
     for (const statement of sf.statements) {
         if (!ts.isImportDeclaration(statement) || !statement.importClause?.namedBindings || !ts.isNamedImports(statement.importClause.namedBindings) || statement.importClause.name) continue;
         const elements = statement.importClause.namedBindings.elements;
-        // The specifier's own local name is one use; anything more is a use in the file.
-        const unused = elements.filter((element) => candidates.has(element.name.text) && (uses.get(element.name.text) ?? 0) <= 1);
+        const unused = elements.filter((element) => {
+            if (!candidates.has(element.name.text)) return false;
+            const symbol = checker.getSymbolAtLocation(element.name);
+            return symbol !== undefined && (uses.get(symbol) ?? 0) === 0;
+        });
         if (unused.length === 0) continue;
         const kept = elements.filter((element) => !unused.includes(element));
         if (kept.length === 0) {
