@@ -213,8 +213,8 @@
     {
       "path": "CLAUDE.md",
       "category": "other",
-      "bytes": 11160,
-      "sha256": "252b8536ea7c6285d610d775ddf4e452358a582886a24ae7126758f1eba18ba6"
+      "bytes": 11267,
+      "sha256": "265613c6e482b9aeef4d3189d5206b782fb923a66a817567c6744c2c64fe94fd"
     },
     {
       "path": "CONTRIBUTING.md",
@@ -5601,14 +5601,14 @@
     {
       "path": "scripts/i18n-catalog.ts",
       "category": "script",
-      "bytes": 8467,
-      "sha256": "8794c1ee465ecafe1fdd913d6743a8e7c80a66c9cd5feb540c1be3ee360bd018"
+      "bytes": 8506,
+      "sha256": "4e1693b2522ed6a78d6fdddaac0cb372721814cc35ddc88506ca08233290bd55"
     },
     {
       "path": "scripts/i18n-fill.ts",
       "category": "script",
-      "bytes": 36073,
-      "sha256": "f33cc225edaaaf35464a875b3872e3dae1491f16a66f7b405dbeed338f251c48"
+      "bytes": 40269,
+      "sha256": "86af9caa247aa298039e03856f387e4be827cc4f148215aec4f0bd29f66ee32f"
     },
     {
       "path": "scripts/i18n-unwrap-ids.ts",
@@ -16875,8 +16875,8 @@
     {
       "path": "src/shared/i18n-fill.test.ts",
       "category": "test",
-      "bytes": 14451,
-      "sha256": "ec62cf6bc00529b772a6a71f48e03da0dca6034f788db461f395ed4cdabaef07"
+      "bytes": 16473,
+      "sha256": "c90d3e0b0e96c3d807be9509a59539e91399be5b8ed2fe8879518040b6977bd8"
     },
     {
       "path": "src/shared/i18n-rules-isolation.test.ts",
@@ -42579,7 +42579,7 @@
       "path": "src/shared/i18n-fill.test.ts",
       "layer": "shared",
       "role": "test",
-      "lineCount": 260,
+      "lineCount": 289,
       "imports": [],
       "exports": [],
       "testedBy": []
