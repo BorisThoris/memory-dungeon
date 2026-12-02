@@ -58,10 +58,12 @@ export default defineMechanic({
         present: ['noShuffle'],
         note: 'The no-destroy clause went with Destroy, so a contract is a no-shuffle contract - and because the row-shuffle charge is what the tile swap spends, the one flag forbids board shuffle, row shuffle and swap alike. Gen 213 re-read the flag against what it gates rather than against its name, and repointed the last sentence that still said otherwise.'
     },
-    census: { exemption: {
-        generation: 217,
-        reason: 'Chosen at run creation and unchanged by any floor, and no census pass takes a contract - so the census could only ever report it absent. What it gates is censused: the shuffle charges it forbids each carry a row.'
-    } },
+    census: {
+        exemption: {
+            generation: 217,
+            reason: 'Chosen at run creation and unchanged by any floor, and no census pass takes a contract - so the census could only ever report it absent. What it gates is censused: the shuffle charges it forbids each carry a row.'
+        }
+    },
     hall: { rooms: ['no-shuffle'] },
     codex: {
         see: [

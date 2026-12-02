@@ -61,10 +61,12 @@ export default defineMechanic({
         present: ['bombTargetTileId', 'applyBomb', 'bombCharges'],
         note: 'Rules 51 start normal runs with one bomb. Aim it with one face-up card, and its pair goes with no turn, miss or score, never the floor’s last pair. Rules 58 camps replenish bombs with gold; rules 55–57 retain their historical elemental economy. The soak holds every bomb to costing exactly one charge.'
     },
-    census: { exemption: {
-        generation: 262,
-        reason: 'Bombs are only bought at the store and the census players never shop. The whole-run soak throws them and requires one to land; two test hall rooms walk the aim and the last-pair guard.'
-    } },
+    census: {
+        exemption: {
+            generation: 262,
+            reason: 'Bombs are only bought at the store and the census players never shop. The whole-run soak throws them and requires one to land; two test hall rooms walk the aim and the last-pair guard.'
+        }
+    },
     hall: { rooms: ['bomb', 'bomb-last-pair'] },
     codex: { see: [{ list: 'core', topic: 'store' }] }
 });

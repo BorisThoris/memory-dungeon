@@ -51,10 +51,12 @@ export default defineMechanic({
         present: ['availableEvolutions', 'applyEvolution', 'misersVaultCatches', 'footprintTurns', 'KEYSTONE_HEART_PAIRS', 'campUpgradeIdsFor', 'EVOLUTIONS_RETIRED_FROM'],
         note: 'Retired from rules 116 (2026-12-01, ST-6): with ranks folded into rarity two ingredients at rank 2 rarely meet. A soak player chasing evolutions on purpose (the raging door, the ingredients first) reached one in 33-53% of careful runs at rules 115 and one in 7-9% at rules 116, the planned buyers and the deep census none, under ST-6\u2019s one-in-five bar; so no new run offers one and the raging door pays the wild gold instead of a blueprint. A run begun before keeps every branch. Relic evolutions (2026-10-21, DGE-014, rules 77): two relics at rank 3 (rank 2 from rules 111) plus the act boss\u2019s blueprint evolve at camp, once, for thirty gold. Live until rules 116: Lantern of Recall, Miser\u2019s Vault, Cartographer\u2019s Thread, Keystone Heart, Unmasking Glass and Echo Chamber.'
     },
-    census: { exemption: {
-        generation: 295,
-        reason: 'Retired from rules 116: no new run offers an evolution and no blueprint drops, so the deep census counter that watched them was removed. A run begun before keeps them; the soak requires that none is bought and no blueprint drops at rules 116, and the evolution-at-camp and no-evolution-at-116 rooms walk both sides.'
-    } },
+    census: {
+        exemption: {
+            generation: 295,
+            reason: 'Retired from rules 116: no new run offers an evolution and no blueprint drops, so the deep census counter that watched them was removed. A run begun before keeps them; the soak requires that none is bought and no blueprint drops at rules 116, and the evolution-at-camp and no-evolution-at-116 rooms walk both sides.'
+        }
+    },
     hall: { rooms: [
         'evolution-at-camp',
         'misers-vault',

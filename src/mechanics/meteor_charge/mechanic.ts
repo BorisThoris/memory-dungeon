@@ -44,10 +44,12 @@ export default defineMechanic({
         present: ['callMeteor', 'canAimMeteor', 'meteor_charge', 'METEOR_IMPACT_DELAY_SECONDS'],
         note: 'The meteor (2026-10-08): the owner asked for actual effects on meteors and bombs. A strike now lands with two shockwaves, a crater of fire, thrown molten shards and dust, the largest trauma pulse an item adds (0.85, shake scaled by the Screen shake setting), and a CC0 impact under its own falling whistle, timed to the strike shader.'
     },
-    census: { exemption: {
-        generation: 268,
-        reason: 'The census players never spend a meteor, which is aimed by the player. Its strike is covered by the meteor rules and the item-effects tests, which check the impact recipe, its timing and its trauma.'
-    } },
+    census: {
+        exemption: {
+            generation: 268,
+            reason: 'The census players never spend a meteor, which is aimed by the player. Its strike is covered by the meteor rules and the item-effects tests, which check the impact recipe, its timing and its trauma.'
+        }
+    },
     hall: { rooms: ['meteor-strike', 'meteor-shard'] },
     codex: { none: 'The Codex has no entry for the meteor: its findables entry names only the score glint.' }
 });

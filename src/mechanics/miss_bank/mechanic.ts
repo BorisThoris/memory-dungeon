@@ -67,10 +67,12 @@ export default defineMechanic({
         present: ['grantMisses', 'missBankCap', 'missBankGrantLastFloor'],
         note: 'The miss budget became an earned, expiring bank: three to start, one per floor clear and one per fifth link, each grant kept for three floors, capped at four (five with Deep Pockets). Not in the graph until the test hall asked for it. `yarn soak` checks the cap and the shelf on every action of every run; the run-soak test requires grants to happen.'
     },
-    census: { exemption: {
-        generation: 262,
-        reason: 'Every run has it and the census never ends one: its reference runs reach the floor cap. What proves grants happen and hold their rules is the whole-run soak, which checks the cap and the three-floor shelf on every action and requires grants to occur.'
-    } },
+    census: {
+        exemption: {
+            generation: 262,
+            reason: 'Every run has it and the census never ends one: its reference runs reach the floor cap. What proves grants happen and hold their rules is the whole-run soak, which checks the cap and the three-floor shelf on every action and requires grants to occur.'
+        }
+    },
     hall: { rooms: [
         'miss-bank-edge',
         'chain-earns-miss',

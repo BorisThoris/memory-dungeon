@@ -67,10 +67,12 @@ export default defineMechanic({
         present: ['crucibleTargetTileId', 'applyCrucible', 'crucibleCharges', 'board.transmuted'],
         note: 'The Crucible (2026-10-18), the first curio item: aimed at the one face-up card, it melts that pair (no turn, miss or score, never the last pair) and recasts every other face-down pair of its element as the element it puts out, new faces shuffled among the same cells. The pro is a free pair and a board leaning to another element; the con is that everything memorised about that element is gone. Its effect melts the pair its element\u2019s way and runs a wave of the new element across the recast cards, with a molten hiss and an A-E chime.'
     },
-    census: { exemption: {
-        generation: 270,
-        reason: 'Crucibles come only from Curios and are aimed by the player; the census players never spend one. The whole-run soak uses every crucible it is given and holds each to one charge and one more pair gone, and two hall rooms walk the melt and the last-pair guard.'
-    } },
+    census: {
+        exemption: {
+            generation: 270,
+            reason: 'Crucibles come only from Curios and are aimed by the player; the census players never spend one. The whole-run soak uses every crucible it is given and holds each to one charge and one more pair gone, and two hall rooms walk the melt and the last-pair guard.'
+        }
+    },
     hall: { rooms: ['crucible', 'crucible-last-pair', 'curio'] },
     codex: {
         topic: {

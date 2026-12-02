@@ -59,10 +59,12 @@ export default defineMechanic({
         present: ['floorClearGold', 'GOLD_BY_CLEAR_TIER', 'runGold'],
         note: 'Gold came back with the store: paid at each floor clear by chain tier and turns under par, never negative, spent only at the stop. The soak holds every purchase to its exact price and requires a run to earn some.'
     },
-    census: { exemption: {
-        generation: 262,
-        reason: 'Paid at every floor clear, so a floor counter would read the clear rate back. The whole-run soak requires gold to be earned and holds every purchase to its exact price.'
-    } },
+    census: {
+        exemption: {
+            generation: 262,
+            reason: 'Paid at every floor clear, so a floor counter would read the clear rate back. The whole-run soak requires gold to be earned and holds every purchase to its exact price.'
+        }
+    },
     hall: { rooms: [
         'camp-survive',
         'camp-study',

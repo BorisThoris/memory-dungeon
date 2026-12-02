@@ -65,10 +65,12 @@ export default defineMechanic({
         present: ['RELICS', 'hasRelic', 'LONG_LOOK_MS', 'tallow_candle', 'misers_purse', 'misersPurseGold', 'RELIC_SLOTS', 'giveUpRelic', 'SNOWBALL_RELICS', 'relicScoreMultiplier', 'countElementMatch', 'interestFor', 'availableFusions', 'applyFusion', 'heartGoldFor', 'floorKeepsCrown', 'AWAKENINGS', 'awakenGrownRelics', 'snowballRelicTitle'],
         note: 'Rules 100 (2026-10-28): relics that grow - eight new ones (four Hearts, Minted Halo, Frenzy Dial, Glass Crown, Interest Coin), each multiplying every match by something the run does, and multiplying each other. The owner asked for a build that snowballs; in the 60-seed soak the careful player’s build peaked at ×24.6 and the planned player’s at ×46.9. Rules 76 (2026-10-21, DGE-013): four relic slots (RELIC_SLOTS); the camp never buys a fifth, and the Purse on a full set names the relic it replaces, its ranks gone with it. Today the camp sells three ranked relics and a Curio the Purse, so the ceiling is met but not passed; it is the ground DGE-014\u2019s evolutions stand on. Rules 58 camps sell three ranks of Long Look, Deep Pockets and Gilded Chain. Ranks add study time, miss capacity or gold on every fifth consecutive match. Gold and ranks persist across floors and reset with a new run. Historical relics remain effective under their original rules.'
     },
-    census: { exemption: {
-        generation: 262,
-        reason: 'Relics are only bought at the store and the census players never shop. The whole-run soak requires a relic to be bought, and the Deep Pockets and Long Look rooms walk their effects.'
-    } },
+    census: {
+        exemption: {
+            generation: 262,
+            reason: 'Relics are only bought at the store and the census players never shop. The whole-run soak requires a relic to be bought, and the Deep Pockets and Long Look rooms walk their effects.'
+        }
+    },
     hall: { rooms: [
         'relic-awakens',
         'misers-purse-offer',

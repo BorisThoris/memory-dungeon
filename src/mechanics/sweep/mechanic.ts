@@ -71,10 +71,12 @@ export default defineMechanic({
         present: ['TRAIT_CHARGES_FROM', 'sweepBlocked', 'sweepTargetPair', 'applySweep', 'takePairOffBoard', 'sweepCharges'],
         note: 'Rules 115 (2026-11-30, ST-5): the stop sells a Sweep beside the bomb, priced like it and dearer each time. Spent on the board, it names a trait by a card picked through the dock, and one face-down pair carrying that trait leaves the bomb’s way: no turn, miss or score, never the floor’s last pair, and greyed with the reason when no pair can go. The pair is drawn from the seed among those the player has not turned a card of. The soak holds every sweep to one charge and one pair of its trait.'
     },
-    census: { exemption: {
-        generation: 294,
-        reason: 'Sweeps are only bought at the store and the census players never shop. The whole-run soak buys and spends them and requires both, and the sweep, sweep-last-pair and sweep-no-pair hall rooms walk the pick and the guards.'
-    } },
+    census: {
+        exemption: {
+            generation: 294,
+            reason: 'Sweeps are only bought at the store and the census players never shop. The whole-run soak buys and spends them and requires both, and the sweep, sweep-last-pair and sweep-no-pair hall rooms walk the pick and the guards.'
+        }
+    },
     hall: { rooms: ['sweep', 'sweep-last-pair', 'sweep-no-pair', 'stop-trait-charges'] },
     codex: { see: [{ list: 'core', topic: 'store' }] }
 });

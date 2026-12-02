@@ -78,10 +78,12 @@ export default defineMechanic({
         present: ['raiseColossus', 'resolveColossusTurn', 'COLOSSUS_CHIPS_PER_HIT', 'colossusHitsThisFloor', 'ColossusCard', 'COLOSSUS_FIXED_FROM', 'COLOSSUS_BREAK_PAIRS', 'ColossusStone', 'comboColossusBlows'],
         note: 'Rules 107 (2026-10-30): a hit landed with the combo at Fever lands twice (`comboColossusBlows`); the boss reads the combo the player built. Rules 63 (2026-10-09): the Colossus stands on the board, two cells by two at the head of the grid (ColossusStone), shows one element all fight long that the floor holds enough pairs of, takes a hit only from a turn that takes a pair of it (no chips), cracks as it is hit, and out of turns breaks into two face-down pairs of its own element; the rules-62 turning Colossus is kept for runs dealt under it. The soak checks the break (pairs of its element, face down). The Colossus (2026-10-07), rules 62. The owner asked for bigger boss cards that need matches of the element they currently are, switch element every turn, and split into more cards when not matched in time, all of it fair. A boss floor was a tag and a multiplier; now a great card stands over it. It turns through the elements the floor\u2019s deck holds in an order fixed at the deal and shown whole, takes a hit from a pair of the element it shows (the pop\u2019s pairs count), and a chip from any other pair, two chips to a hit: without the chip, taking every pair you know spends the pairs the fight needs and the boss becomes unbeatable without the player seeing why. Two to four hits by floor size, twice that and two turns to do it. Out of turns it splits once into a pair per hit left, two at most, dealt into cleared cells and shown face up until the next flip. Felled, it pays score and gold. It is not on the grid (cells are indices and the grid reflows) and never holds the floor open. No census row (the census has no boss floors with a realm deck); the soak requires a fall and a split.'
     },
-    census: { exemption: {
-        generation: 265,
-        reason: 'The Colossus stands only on boss floors and its cycle is the deck the realm dealt; the floor census builds realm-free floors with no boss tag. The whole-run soak requires one to be felled and one to split, and the colossus room walks the hit, the chip, the turn of element and the split.'
-    } },
+    census: {
+        exemption: {
+            generation: 265,
+            reason: 'The Colossus stands only on boss floors and its cycle is the deck the realm dealt; the floor census builds realm-free floors with no boss tag. The whole-run soak requires one to be felled and one to split, and the colossus room walks the hit, the chip, the turn of element and the split.'
+        }
+    },
     hall: { rooms: ['colossus', 'colossus-split', 'wild-boss', 'colossus-fever', 'feat-colossus-felled'] },
     codex: {
         topic: {
@@ -91,11 +93,11 @@ export default defineMechanic({
                 title: tr.s('The Colossus'),
                 description:
                     tr.s('On a **boss floor** a great card stands at the head of the board, two cards wide and two tall: the **Colossus**. It shows **one element for the whole fight**, picked when the floor is dealt from the elements this floor holds enough pairs of to beat it. ') +
-            tr.s('**Each turn that takes a pair of its element is a hit**, and the card cracks. A pair a reaction bursts counts too, but **a turn lands one blow** however many pairs it took - **two with your combo at Fever**, so the streak you built is a weapon here. Nothing else hurts it: a match of any other element, a miss, a tool. ') +
-            tr.s('It takes two hits on a small floor, three on most, four on a large one, and gives you twice that many turns and two more. The card counts both down. ') +
-            tr.s('**Out of turns, it breaks**: its four cells\' worth of cards, **two new pairs of its own element**, dealt **face down** into cells you have already cleared, or onto the end of the board. They are pairs like any other, to be found and matched. It breaks once and is gone. ') +
-            tr.s('**Felled**, it pays 90 score and 2 gold for every hit it took. It never holds the floor: clear every pair and the floor ends whether it stands or not. ') +
-            tr.s('A tool that takes no turn - a bomb, a peek, a shuffle - does not move its clock. (A run begun before this Colossus keeps the one it started with, which turned to a new element every turn.)')
+                    tr.s('**Each turn that takes a pair of its element is a hit**, and the card cracks. A pair a reaction bursts counts too, but **a turn lands one blow** however many pairs it took - **two with your combo at Fever**, so the streak you built is a weapon here. Nothing else hurts it: a match of any other element, a miss, a tool. ') +
+                    tr.s('It takes two hits on a small floor, three on most, four on a large one, and gives you twice that many turns and two more. The card counts both down. ') +
+                    tr.s('**Out of turns, it breaks**: its four cells\' worth of cards, **two new pairs of its own element**, dealt **face down** into cells you have already cleared, or onto the end of the board. They are pairs like any other, to be found and matched. It breaks once and is gone. ') +
+                    tr.s('**Felled**, it pays 90 score and 2 gold for every hit it took. It never holds the floor: clear every pair and the floor ends whether it stands or not. ') +
+                    tr.s('A tool that takes no turn - a bomb, a peek, a shuffle - does not move its clock. (A run begun before this Colossus keeps the one it started with, which turned to a new element every turn.)')
             }
         }
     }

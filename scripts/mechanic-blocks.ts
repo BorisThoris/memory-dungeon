@@ -7,8 +7,9 @@
  *                                   edges into the graph JSON (in place, or appended)
  *   yarn new:mechanic <id>          scaffold src/mechanics/<name>/ (mechanic.ts + a hall room that
  *                                   fails until written); --mutator <id> for a mutator; --dry-run
- *   yarn mechanics:migrate <id>     move a legacy mechanic into a block, one at a time; --mutator <id>
- *                                   moves its Codex entry; --dry-run prints what would change
+ *   yarn mechanics:migrate <id>     move a legacy mechanic into a block; its Codex facet from --mutator <id>,
+ *                                   --topic <list>:<id>, --see <refs> or --codex-none "<why>"; --batch
+ *                                   <file.json> for a list of them; --dry-run prints what would change
  *
  * The block files are plain data the game imports; everything that touches the disk is here.
  */
@@ -852,6 +853,26 @@ const pruneUnusedImports = (path: string, text: string, candidates: ReadonlySet<
     return applySpans(text, spans);
 };
 
+/**
+ * A node's source text for a new place `indent` spaces in: the first line goes where the caller puts
+ * it, and every later line shifts by as many spaces as the first line moved.
+ */
+const reindent = (source: string, node: ts.Node, indent: number): string => {
+    const lineStart = source.lastIndexOf('\n', node.getStart() - 1) + 1;
+    const from = /^ */u.exec(source.slice(lineStart))![0].length;
+    const delta = indent - from;
+    return node
+        .getText()
+        .split('\n')
+        .map((line, index) => {
+            if (index === 0 || line.trim() === '') return line;
+            if (delta >= 0) return ' '.repeat(delta) + line;
+            const lead = /^ */u.exec(line)![0].length;
+            return line.slice(Math.min(lead, -delta));
+        })
+        .join('\n');
+};
+
 /** Whether the elements sit next to each other, in order, in one array literal. */
 const contiguous = (nodes: readonly ts.Node[]): boolean => {
     const parent = nodes[0]?.parent;
@@ -928,7 +949,8 @@ export const planMigration = (id: string, { root = ROOT, mutator, topic, see, co
     for (const [record, facet] of [['MECHANIC_CENSUS_COUNTERS', 'counters'], ['MECHANIC_DEEP_CENSUS_COUNTERS', 'deepCounters'], ['MECHANIC_CENSUS_EXEMPTIONS', 'exemption']] as const) {
         const prop = findProperty(censusSf, record, id);
         if (!prop) continue;
-        census = `{ ${facet}: ${prop.initializer.getText()} }`;
+        const answer = prop.initializer.getText();
+        census = answer.includes('\n') ? `{\n        ${facet}: ${reindent(censusText, prop.initializer, 8)}\n    }` : `{ ${facet}: ${answer} }`;
         files[censusPath] = ensureSlotImport(applySpans(censusText, [{ start: prop.initializer.getStart(), end: prop.initializer.getEnd(), text: slot }]), censusPath);
         notes.push(`${censusPath}: the ${record} row became ${slot}`);
         break;
@@ -1052,20 +1074,21 @@ export const planMigration = (id: string, { root = ROOT, mutator, topic, see, co
     let codex = `{ none: ${quote(`${SCAFFOLD_MARK} say why the Codex has nothing on it, or move its topic into codex.topic`)} }`;
     let usesTr = false;
     const encyclopediaPath = 'src/shared/mechanics-encyclopedia.ts';
-    const copyField = (entry: ts.ObjectLiteralExpression, key: string, what: string): string => {
+    /** The copy's source text, moved to `indent` spaces: its later lines shift as far as its first. */
+    const copyField = (source: string, entry: ts.ObjectLiteralExpression, key: string, what: string, indent: number): string => {
         const found = entry.properties.find((candidate) => propName(candidate) === key);
         if (!found || !ts.isPropertyAssignment(found)) throw new Error(`${encyclopediaPath}: ${what} has no ${key}`);
         if (!isPlainCopy(found.initializer)) {
             throw new Error(`${encyclopediaPath}: ${what}'s ${key} is not plain tr.s copy (a tr template or a constant), so a block cannot hold it: name it with --see instead`);
         }
-        return found.initializer.getText();
+        return reindent(source, found.initializer, indent);
     };
     if (mutator) {
         const encyclopediaText = read(root, encyclopediaPath);
         const prop = findProperty(parse(encyclopediaPath, encyclopediaText), 'MUTATOR_CATALOG', mutator);
         if (!prop || !ts.isObjectLiteralExpression(prop.initializer)) throw new Error(`${encyclopediaPath}: MUTATOR_CATALOG has no entry ${mutator}`);
         const entry = prop.initializer;
-        codex = `{\n        mutator: {\n            id: ${quote(mutator)},\n            title: ${copyField(entry, 'title', mutator)},\n            description:\n                ${copyField(entry, 'description', mutator)}\n        }\n    }`;
+        codex = `{\n        mutator: {\n            id: ${quote(mutator)},\n            title: ${copyField(encyclopediaText, entry, 'title', mutator, 12)},\n            description:\n                ${copyField(encyclopediaText, entry, 'description', mutator, 16)}\n        }\n    }`;
         usesTr = /\btr\b/u.test(codex);
         files[encyclopediaPath] = ensureSlotImport(applySpans(encyclopediaText, [{ start: prop.initializer.getStart(), end: prop.initializer.getEnd(), text: slot }]), encyclopediaPath);
         notes.push(`${encyclopediaPath}: the MUTATOR_CATALOG entry ${mutator} became ${slot}`);
@@ -1084,7 +1107,7 @@ export const planMigration = (id: string, { root = ROOT, mutator, topic, see, co
         const extra = found.properties.map(propName).filter((key) => key !== 'id' && key !== 'title' && key !== 'description');
         if (extra.length > 0) throw new Error(`${encyclopediaPath}: the topic ${topic.id} has ${extra.join(', ')} beside id, title and description`);
         const what = `the ${topic.list} topic ${topic.id}`;
-        codex = `{\n        topic: {\n            list: ${quote(topic.list)},\n            entry: {\n                id: ${quote(topic.id)},\n                title: ${copyField(found, 'title', what)},\n                description:\n                    ${copyField(found, 'description', what)}\n            }\n        }\n    }`;
+        codex = `{\n        topic: {\n            list: ${quote(topic.list)},\n            entry: {\n                id: ${quote(topic.id)},\n                title: ${copyField(encyclopediaText, found, 'title', what, 16)},\n                description:\n                    ${copyField(encyclopediaText, found, 'description', what, 20)}\n            }\n        }\n    }`;
         usesTr = /\btr\b/u.test(codex);
         files[encyclopediaPath] = ensureSlotImport(applySpans(encyclopediaText, [{ start: found.getStart(), end: found.getEnd(), text: slot }]), encyclopediaPath);
         notes.push(`${encyclopediaPath}: ${what} became ${slot}`);

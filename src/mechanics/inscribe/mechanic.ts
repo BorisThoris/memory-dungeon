@@ -62,10 +62,12 @@ export default defineMechanic({
         present: ['INSCRIBE_TRAITS', 'inscribeBlocked', 'applyInscribe', 'recordSighting', 'sightedTileIds', 'inscribeCharges'],
         note: 'Rules 115 (2026-11-30, ST-5): an Inscription writes Echo, Conduit or Stasis onto a plain face-down pair both of whose cards the player turned this floor (a flip or a peek; the study does not count), and the pair then plays by that trait and feeds the relics that read it. Heavy is left out: it only adds a life at risk, which the Lead Apron merely refunds. The soak holds every inscription to a seen pair and a trait it may write.'
     },
-    census: { exemption: {
-        generation: 294,
-        reason: 'Inscriptions are only bought at the store and ask for pairs the player has turned, which the census players never track. The whole-run soak buys and spends them and requires both, and the inscribe and inscribe-unseen rooms walk the mark and its refusals.'
-    } },
+    census: {
+        exemption: {
+            generation: 294,
+            reason: 'Inscriptions are only bought at the store and ask for pairs the player has turned, which the census players never track. The whole-run soak buys and spends them and requires both, and the inscribe and inscribe-unseen rooms walk the mark and its refusals.'
+        }
+    },
     hall: { rooms: ['inscribe', 'inscribe-unseen', 'stop-trait-charges'] },
     codex: { see: [{ list: 'core', topic: 'store' }] }
 });

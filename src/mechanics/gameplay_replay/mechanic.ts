@@ -63,10 +63,12 @@ export default defineMechanic({
         present: ['runGameplayCoreSimulation'],
         note: 'A tool for verifying the game rather than a rule in it. Its 384-step run stays deterministic and schema-clean after the command slots were compacted, and Gen 261 re-ran it against the par Gen 259 made palette-aware and the deal Gen 260 changed: 384 steps, replayDeterministic true, no invariant violations - so the determinism is the simulation rather than the boards it happened to be given.'
     },
-    census: { exemption: {
-        generation: 217,
-        reason: 'A tool for verifying the game rather than a rule inside it; its own gate is the 384-step deterministic, schema-clean run.'
-    } },
+    census: {
+        exemption: {
+            generation: 217,
+            reason: 'A tool for verifying the game rather than a rule inside it; its own gate is the 384-step deterministic, schema-clean run.'
+        }
+    },
     hall: { checkedElsewhere: 'Replay re-runs a recorded journal: the endless sim verifies a replay on every floor it plays, at every seed it tops up.' },
     codex: { none: 'Replay is a developer gate that re-runs a recorded journal; a player never sees it, so the Codex has nothing to say.' }
 });

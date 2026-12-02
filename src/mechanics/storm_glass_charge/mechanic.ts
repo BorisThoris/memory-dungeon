@@ -56,10 +56,12 @@ export default defineMechanic({
         present: ['canBreakStormGlass', 'applyStormGlass', 'callRealmWeather', 'stormGlassCharges'],
         note: 'The Storm Glass (2026-10-18), the second curio item and the owner\u2019s arena trigger: on a realm floor with nothing face up it calls the realm\u2019s peak now - whiteout, firestorm, springtide, thunderclap, bloom - on top of the clock, which keeps its count. On calm and wild floors, where the clock never runs, it is the only weather there is. A called storm blows at least as hard as a raging one and is struck again if it found nothing (fire that only met its own kind charges those cards instead); the cards a moving storm moved stay lit until the next flip. Its effect is glass shards and the realm\u2019s light on every card it reached, a bolt running card to card, and a high shatter over a rolling storm.'
     },
-    census: { exemption: {
-        generation: 271,
-        reason: 'Storm glasses come only from Curios and are broken by the player; the census players never spend one. The whole-run soak breaks every glass it is given and holds each to one charge with the weather clock untouched, and two hall rooms walk a called springtide and the glass dark off a realm.'
-    } },
+    census: {
+        exemption: {
+            generation: 271,
+            reason: 'Storm glasses come only from Curios and are broken by the player; the census players never spend one. The whole-run soak breaks every glass it is given and holds each to one charge with the weather clock untouched, and two hall rooms walk a called springtide and the glass dark off a realm.'
+        }
+    },
     hall: { rooms: ['storm-glass-dark', 'storm-glass'] },
     codex: { see: [{ list: 'power', topic: 'power_crucible' }] }
 });

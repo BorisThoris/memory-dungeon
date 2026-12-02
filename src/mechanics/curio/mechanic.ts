@@ -50,10 +50,12 @@ export default defineMechanic({
         present: ['curioReplacesGlint', 'claimCurio', 'CURIO_GLINT_SHARE', 'lastCurioDrop'],
         note: 'The Curio (2026-10-18): the owner asked for more items that do interesting and different things. With no store screen, items reach the player on the board: a fifth of the score glints from floor 2 on are Curios, on their own seeded roll so no other pickup moves, and matching one puts a curio item in hand with an epic drop. One pickup carries every curio item, so the next items need no new marker.'
     },
-    census: { exemption: {
-        generation: 270,
-        reason: 'A Curio is a score glint turned over by its own roll, and the census counts findables claimed as one channel. The whole-run soak requires Curios to be claimed across its runs, and the curio room in the test hall walks a claim putting a crucible in hand.'
-    } },
+    census: {
+        exemption: {
+            generation: 270,
+            reason: 'A Curio is a score glint turned over by its own roll, and the census counts findables claimed as one channel. The whole-run soak requires Curios to be claimed across its runs, and the curio room in the test hall walks a claim putting a crucible in hand.'
+        }
+    },
     hall: { rooms: ['curio'] },
     codex: { see: [{ list: 'power', topic: 'power_crucible' }] }
 });

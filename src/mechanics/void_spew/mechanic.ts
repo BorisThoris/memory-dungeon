@@ -57,10 +57,12 @@ export default defineMechanic({
         present: ['resolveVoidSpew', 'voidSpewPairs', 'VOID_SPEW_FROM', 'voidSpewsThisFloor'],
         note: 'The void spews (2026-10-01). The black hole had been the room only: a great combo died and the dungeon plate turned to the void while the board went on as before. The owner asked for it to spawn new cards and reshuffle the entire board. A miss that kills a combo of Inferno or better now lays brand-new pairs - fresh pair keys, faces the floor has not shown - into the cells of pairs already cleared (one, plus one for every ten links over sixteen, three at most; pop casualties first), and then every face-down card on the board trades places, pinned ones included. Every card glides to its new cell. No census row (the floor census never reaches Inferno); the soak requires a spew.'
     },
-    census: { exemption: {
-        generation: 264,
-        reason: 'The void needs a combo of Inferno or better to die on a miss, and the floor census starts every floor cold. The whole-run soak requires the void to spit, and the void-spew room walks the new pairs, the reshuffle and the matched count.'
-    } },
+    census: {
+        exemption: {
+            generation: 264,
+            reason: 'The void needs a combo of Inferno or better to die on a miss, and the floor census starts every floor cold. The whole-run soak requires the void to spit, and the void-spew room walks the new pairs, the reshuffle and the matched count.'
+        }
+    },
     hall: { rooms: ['void-spew'] },
     codex: {
         topic: {

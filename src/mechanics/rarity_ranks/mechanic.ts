@@ -55,10 +55,12 @@ export default defineMechanic({
         present: ['RARITY_RANKS_FROM', 'RANKED_RELIC_IDS', 'offerRank', 'rankedOfferListedPrice', 'drawStopShelfRanked', 'rollStopOfferRanks', 'stopOfferRanks'],
         note: 'Rules 116 (2026-11-30, ST-6): one upgrade path a player can name. Long Look, Deep Pockets, Gilded Chain and the Tallow Candle no longer sell ranks: each sits in its own rarity bucket of the shelf draw and shares one place in each other bucket (so the rare relics keep their share), and is offered at the rank of the bucket it came from (common 1, uncommon 2, rare 3), priced at what that rank cost on its own, and held at that rank to the end of the run. A held relic is never shelved, so no rank is bought again; a set-aside relic keeps its rarity. Evolutions are retired at rules 116 (`relic-evolution-rules.ts`): the chasing soak player reached one in a third to a half of careful runs at rules 115 and one in 7-9% at rules 116. The soak holds every ranked purchase to its offer and every held rank still.'
     },
-    census: { exemption: {
-        generation: 295,
-        reason: 'Ranked offers are only bought at the store and the census players never shop. The whole-run soak counts the ranked relics bought by rarity and holds each purchase to its offer, and the stop-rarity-rank and stop-no-held-ranks rooms walk the offer and the missing ranks row.'
-    } },
+    census: {
+        exemption: {
+            generation: 295,
+            reason: 'Ranked offers are only bought at the store and the census players never shop. The whole-run soak counts the ranked relics bought by rarity and holds each purchase to its offer, and the stop-rarity-rank and stop-no-held-ranks rooms walk the offer and the missing ranks row.'
+        }
+    },
     hall: { rooms: ['stop-rarity-rank', 'stop-no-held-ranks', 'no-evolution-at-116'] },
     codex: { see: [{ list: 'core', topic: 'store' }, { list: 'scoring', topic: 'sys_relic_growth' }] }
 });

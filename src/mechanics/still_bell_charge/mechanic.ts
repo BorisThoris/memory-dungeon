@@ -56,10 +56,12 @@ export default defineMechanic({
         present: ['canRingStillBell', 'applyStillBell', 'stillBellCharges', 'realm.stilled'],
         note: 'The Still Bell (2026-10-19), the fourth curio item and the owner\u2019s neutralizer: on a realm floor with nothing face up and cards held, every frozen, snowed, vined or burning card is let go at once, and the realm answers with one strike of its everyday weather on top of its clock, which keeps its count. A freed fire or vine pays nothing. Its effect is a still white ring and a breath of vapour on each card let go, then the answer sparking in the realm\u2019s colour, over a long hand bell on A.'
     },
-    census: { exemption: {
-        generation: 272,
-        reason: 'Still bells come only from Curios and are rung by the player when the realm holds cards; the census players never ring one. The whole-run soak rings every bell it can and holds each to one charge with the clock untouched, and two hall rooms walk a thaw answered by a blizzard and a bell with nothing to free.'
-    } },
+    census: {
+        exemption: {
+            generation: 272,
+            reason: 'Still bells come only from Curios and are rung by the player when the realm holds cards; the census players never ring one. The whole-run soak rings every bell it can and holds each to one charge with the clock untouched, and two hall rooms walk a thaw answered by a blizzard and a bell with nothing to free.'
+        }
+    },
     hall: { rooms: ['still-bell-quiet', 'still-bell'] },
     codex: { see: [{ list: 'power', topic: 'power_crucible' }] }
 });

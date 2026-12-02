@@ -70,10 +70,12 @@ export default defineMechanic({
         present: ['MUTATOR_IDS'],
         note: 'Exempt from the census as a pre-floor choice, but its documentation still listed a mutator removed in Gen 183. The document now lists the ten in the id list and says why the eleventh went. Gen 209 went further and made every one of the ten prove it changes the game, so the loadout is covered by measurement as well as by inventory.'
     },
-    census: { exemption: {
-        generation: 217,
-        reason: 'Not a run setup - the schedule hands a different mutator to every floor - but a per-floor selection rather than an event, and the census counts what accumulates within a floor. Its accountability is the mutator-effect audit, which presses all ten and requires each to move a channel a player could notice.'
-    } },
+    census: {
+        exemption: {
+            generation: 217,
+            reason: 'Not a run setup - the schedule hands a different mutator to every floor - but a per-floor selection rather than an event, and the census counts what accumulates within a floor. Its accountability is the mutator-effect audit, which presses all ten and requires each to move a channel a player could notice.'
+        }
+    },
     hall: { rooms: ['next-floor', 'short-memorize', 'dense-pickups'] },
     codex: { see: [{ list: 'core', topic: 'mutators' }] }
 });
