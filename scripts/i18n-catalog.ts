@@ -22,7 +22,7 @@ export const SAME_IN_EVERY_LANGUAGE = new Set(['Memory Dungeon', 'OK', 'Steam', 
 
 export interface ExtractedKeys {
     readonly keys: Map<string, string[]>;
-    readonly plurals: Map<string, { one: string; other: string }>;
+    readonly plurals: Map<string, { one: string; other: string; where?: string }>;
 }
 
 const sourceFiles = (dir: string): string[] =>
@@ -43,7 +43,7 @@ const literalText = (node: ts.Node | undefined): string | null =>
 
 export const extractKeys = (files: readonly string[] = sourceFiles(join(ROOT, 'src'))): ExtractedKeys => {
     const keys = new Map<string, string[]>();
-    const plurals = new Map<string, { one: string; other: string }>();
+    const plurals = new Map<string, { one: string; other: string; where?: string }>();
     const add = (key: string, where: string): void => {
         keys.set(key, [...(keys.get(key) ?? []), where]);
     };
@@ -77,7 +77,7 @@ export const extractKeys = (files: readonly string[] = sourceFiles(join(ROOT, 's
                     const one = read('one');
                     const other = read('other');
                     if (one !== null && other !== null) {
-                        plurals.set(other, { one, other });
+                        plurals.set(other, { one, other, where });
                     }
                 }
             }

@@ -48,9 +48,13 @@ claim more than the owner has checked, and Settings says so beside the language 
 
 ## Adding or changing copy
 
-Write it inside `tr` / `tr.s` / `plural` in a copy module, run `yarn i18n:extract`, and add the
-new keys to every `src/locales/<locale>.json` (`yarn i18n:status` lists what is missing;
-`yarn i18n:prune` drops keys no code uses). Never wrap an id, a seed string, a CSS value, a
+Write it inside `tr` / `tr.s` / `plural` in a copy module and run `yarn i18n:fill`
+(`scripts/i18n-fill.ts`): it rewrites `en.json`'s key list line by line, drops keys no code uses,
+and drafts every missing or stale translation with the local Ollama model. Each draft must keep its
+placeholders, `**` marks and edge spaces, leave no stray English, stay within a length ratio, and use
+the glossary (`scripts/i18n/glossary.json`, built from these catalogs); one that fails twice is not
+written. `scripts/i18n/sources.json` records the English each key was translated from, so a plural
+whose `one` form changes goes stale. `yarn i18n:fill --check` fails on a missing or stale key. Never wrap an id, a seed string, a CSS value, a
 selector or shader source; never build a sentence by gluing translated fragments, and never
 inflect an English word with a ternary (`card${n === 1 ? '' : 's'}`): use `plural`. Code that
 must recognise text another module made uses `isCopy`, `startsWithCopyPrefix` or `englishOf`.

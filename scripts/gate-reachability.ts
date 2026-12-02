@@ -22,6 +22,8 @@ export const STANDALONE_GATES: Record<string, string> = {
         'Reports types exported as API and helpers only tests import. Zeroing it would mean deleting exports tests need, so it stays advisory rather than a permanently red light.',
     'audit:copy-locality':
         'A command-line view of a check that already runs as src/shared/copy-locality.test.ts, which the full test run covers.',
+    'i18n:fill:check':
+        'A command-line view of a check that already runs as src/shared/i18n-fill.test.ts, which the full test run covers.',
     'gate:asset-rendering':
         'Selects the asset test files plus audit:renderer-assets; fullcheck runs that audit directly and the tests with everything else.',
     'gate:demo-readiness':
