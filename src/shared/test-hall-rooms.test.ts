@@ -6,7 +6,10 @@ import {
     TEST_HALL_CHECKED_ELSEWHERE,
     TEST_HALL_RESEEDS,
     TEST_HALL_ROOMS,
+    playTestHallStep,
     testHallChecksByMechanic,
+    testHallRoom,
+    testHallStepRefusal,
     walkTestHallRoom
 } from './test-hall-rooms';
 
@@ -27,6 +30,31 @@ describe('the test hall', () => {
             });
         }
     }
+
+    it('fails a turn step the rules refuse a card of, and says which card and why, rather than half-playing it', () => {
+        // After the cohort room's first miss both water pairs are frozen; the fire card a-2 is free.
+        const frozenRoom = testHallRoom('realm-frost-cohort');
+        const run = playTestHallStep(frozenRoom.build(), frozenRoom.script[0]!.step)!;
+        expect(run.board!.tiles.find((t) => t.id === 'b-2')!.frost).toBe(2);
+        const refusedSteps = [
+            { do: 'turn', a: 'a-2', b: 'b-2' },
+            { do: 'miss', a: 'a-2', b: 'e-1' },
+            { do: 'gambit', a: 'a-2', b: 'd-1', third: 'b-2' },
+            { do: 'match', pairKey: 'b' }
+        ] as const;
+        for (const step of refusedSteps) {
+            expect(playTestHallStep(run, step), JSON.stringify(step)).toBeNull();
+            expect(testHallStepRefusal(run, step), JSON.stringify(step)).toMatch(/is frozen \(2 turns of ice\)$/u);
+        }
+        // A turn of free cards plays whole: both cards turned, a try counted, nothing left face up.
+        const played = playTestHallStep(run, { do: 'turn', a: 'a-2', b: 'd-1' })!;
+        expect(played.stats.tries).toBe(run.stats.tries + 1);
+        expect(played.board!.flippedTileIds).toEqual([]);
+        expect(testHallStepRefusal(run, { do: 'turn', a: 'a-2', b: 'd-1' })).toBeNull();
+        // The walk names the refusal in the room's failure.
+        const report = walkTestHallRoom({ ...frozenRoom, script: [frozenRoom.script[0]!, { step: { do: 'turn', a: 'a-2', b: 'b-2' }, says: 'a frozen second card', expect: () => null }] });
+        expect(report.failures).toEqual([expect.stringContaining('could not be played (the rules refused card b-2: b-2 is frozen')]);
+    });
 
     it('checks every mechanic at least twice, or names where it is checked instead', () => {
         const checks = testHallChecksByMechanic();

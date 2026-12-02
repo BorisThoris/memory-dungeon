@@ -64,9 +64,11 @@ describe('game lab', () => {
         expect(JSON.stringify(session.run)).toBe(before);
         const { board } = inspectSession(session, ['board']) as { board: { grid: string[] } };
         expect(gridCells(board.grid)[1]).toMatch(/!$/u);
-        // The hall's own turn step half-plays here (a card left up, no try): the lab flags it rather than passing it.
+        // The hall's own turn step refuses the half turn (a card left up, no try) and the lab names it, frozen card and all.
         const [half] = actOnSessionAll(session, [{ step: { do: 'turn', a: '1-3-A', b: '1-2-B' } }]);
         expect(half).toMatchObject({ ok: false, error: { kind: 'half-turn' } });
+        expect(half!.error!.message).toContain('1-2-B is frozen');
+        expect(JSON.stringify(session.run)).toBe(before);
         expect(session.run.stats.tries).toBe(1);
     });
 

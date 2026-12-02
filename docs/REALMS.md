@@ -35,7 +35,7 @@ floor is played.
 
 | Realm | Weather (wild interval) | Answers the player | Pressure / reward |
 |-------|-------------------------|--------------------|-------------------|
-| Frost - The Frozen Reach | Blizzard (4): one row of face-down cards slides with the wind; their backs are snowed over (suit hidden until turned) | A miss freezes both cards for 2 turns (3 raging): they cannot be turned. A match shatters ice beside it | Holds what you just learned out of reach; erases the suit map |
+| Frost - The Frozen Reach | Blizzard (4): one row of face-down cards slides with the wind; their backs are snowed over (suit hidden until turned) | A miss freezes the cards it showed for 2 turns (3 raging), never a fire card (fire melts frost) or a frost card (it drinks the cold), and always as whole pairs: each frozen card's partner, at least two pairs in all, with another pair free (`realm-hold-policy.ts`). Frozen cards cannot be turned. A match shatters ice beside it | Holds what you just learned out of reach; erases the suit map |
 | Ember - The Cinder Deep | Wildfire (3): a card catches on a 3-turn fuse (at most 4 burning) | Matched in time: doused, +2 gold. Fuse out: -1 gold, spreads to a neighbour | A standing offer that punishes neglect |
 | Tide - The Drowned Vault | Current (3): one column cycles down a step, sweeping across the room | - | Predictable movement to track |
 | Storm - The Thunder Spire | Lightning (4): two cards swap and stay lit until the next flip | - | Chaos that pays in information |
