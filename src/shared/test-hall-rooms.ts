@@ -340,7 +340,10 @@ export type TestHallStep =
     | { readonly do: 'greet' }
     | { readonly do: 'match'; readonly pairKey: string }
     | { readonly do: 'miss'; readonly a: string; readonly b: string }
-    /** Turn two named cards and resolve, whatever they make (`match-rule-rules.ts`: on Element pairs two pictures can pair). */
+    /**
+     * Turn two named cards and resolve, whatever they make (`match-rule-rules.ts`: on Element pairs two pictures can pair).
+     * Played whole or not at all; a card a `flip` step already turned this turn is taken as the turn's first card.
+     */
     | { readonly do: 'turn'; readonly a: string; readonly b: string }
     /** Triples (`match-rule-rules.ts`): turn two of the board's first three, then its third - or, with `miss`, another card. */
     | { readonly do: 'three'; readonly miss?: boolean }

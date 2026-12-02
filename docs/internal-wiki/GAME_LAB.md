@@ -44,7 +44,8 @@ Each action is an object with exactly one key. A tile can be named by its index 
 - `{"step": {...}}` plays any `TestHallStep`: sweep, inscribe, reroll, sell, set-aside, hold, carve, travel, meteor and more.
   A turn step (`turn`, `miss`, `gambit`, `match`, `wild`) is played whole or not at all: when the rules refuse one of its
   cards (frozen, vined, already gone), the hall's step fails (`playTestHallStep` returns `null`) and the lab reports
-  `half-turn`, naming the card and why (`testHallStepRefusal`). The run is left as it was.
+  `half-turn`, naming the card and why (`testHallStepRefusal`). The run is left as it was. A card a `flip` step already
+  turned this turn is the turn's first card: the step goes on from it, and fails only if it turns nothing new.
 - `{"command": {"type": ...}}` sends any gameplay command (`gameplay-core-contracts.ts`). `schemaVersion` and `commandId` are filled in.
 - `{"walk": true}` plays the hall room's scripted walkthrough from where the session stands. It checks each line's `expect`, as `walkTestHallRoom` does.
 - `{"autoplay": {"floors": 3, "player": "average"}}` plays whole floors with a soak player. The soak's invariants are checked after every action.

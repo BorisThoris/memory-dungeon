@@ -933,8 +933,8 @@
     {
       "path": "docs/internal-wiki/GAME_LAB.md",
       "category": "documentation",
-      "bytes": 6458,
-      "sha256": "ec4145a8ecf08782f9763bb47983a85f640a7cda0237aa754bf7e62ac160fd00"
+      "bytes": 6598,
+      "sha256": "38b1c28f2d75dd600ad1f5a3e817e19eefa8f9747a407b2ed6e7b857b685c441"
     },
     {
       "path": "docs/internal-wiki/LEGACY_AND_CAVEATS.md",
@@ -6261,8 +6261,8 @@
     {
       "path": "src/locales/es.json",
       "category": "source",
-      "bytes": 405652,
-      "sha256": "a2af7bebdbdee4a655c5b035b26d4557fd8408f5c85ea98d7be48194dd7d1dd7"
+      "bytes": 405648,
+      "sha256": "0ae33afad2cc667edbdd342c602eab95d83e32b9cc7c2d3d4aa6772b67026fac"
     },
     {
       "path": "src/locales/fr.json",
@@ -6279,8 +6279,8 @@
     {
       "path": "src/locales/ru.json",
       "category": "source",
-      "bytes": 534954,
-      "sha256": "7f3411373b82b474e58da543b759c0ad586475b4461de471ebccd41c3543aaab"
+      "bytes": 534947,
+      "sha256": "028b0220d61ee6188813184b844b7e4ac56c5eb64b264b1fa0ea903d7fbc8e60"
     },
     {
       "path": "src/locales/zh-Hans.json",
@@ -18699,8 +18699,8 @@
     {
       "path": "src/shared/test-hall-rooms.ts",
       "category": "source",
-      "bytes": 368398,
-      "sha256": "568622683a34f18f911d23276f73e890e784d2b4ac85b2b51b69ee3c2d63c791"
+      "bytes": 368526,
+      "sha256": "d22b0fc677065bbce1c4de1ec55203528784aa0705a6bd4e241e9eaa6f1a0a8a"
     },
     {
       "path": "src/shared/test-only-export-audit.test.ts",
@@ -49074,7 +49074,7 @@
       "path": "src/shared/test-hall-rooms.ts",
       "layer": "shared",
       "role": "production",
-      "lineCount": 5137,
+      "lineCount": 5140,
       "imports": [
         "file:src/shared/board-fold-rules.ts",
         "file:src/shared/board-inspection.ts",
@@ -87399,64 +87399,64 @@
       "name": "MIN_TEST_HALL_CHECKS",
       "kind": "value",
       "file": "src/shared/test-hall-rooms.ts",
-      "line": 5093,
-      "endLine": 5093
+      "line": 5096,
+      "endLine": 5096
     },
     {
       "id": "symbol:src/shared/test-hall-rooms.ts#playTestHallStep",
       "name": "playTestHallStep",
       "kind": "value",
       "file": "src/shared/test-hall-rooms.ts",
-      "line": 4891,
-      "endLine": 5070
+      "line": 4894,
+      "endLine": 5073
     },
     {
       "id": "symbol:src/shared/test-hall-rooms.ts#TEST_HALL_CHECKED_ELSEWHERE",
       "name": "TEST_HALL_CHECKED_ELSEWHERE",
       "kind": "value",
       "file": "src/shared/test-hall-rooms.ts",
-      "line": 5099,
-      "endLine": 5106
+      "line": 5102,
+      "endLine": 5109
     },
     {
       "id": "symbol:src/shared/test-hall-rooms.ts#TEST_HALL_RESEEDS",
       "name": "TEST_HALL_RESEEDS",
       "kind": "value",
       "file": "src/shared/test-hall-rooms.ts",
-      "line": 5083,
-      "endLine": 5083
+      "line": 5086,
+      "endLine": 5086
     },
     {
       "id": "symbol:src/shared/test-hall-rooms.ts#TEST_HALL_ROOMS",
       "name": "TEST_HALL_ROOMS",
       "kind": "value",
       "file": "src/shared/test-hall-rooms.ts",
-      "line": 4808,
-      "endLine": 4808
+      "line": 4811,
+      "endLine": 4811
     },
     {
       "id": "symbol:src/shared/test-hall-rooms.ts#testHallChecksByMechanic",
       "name": "testHallChecksByMechanic",
       "kind": "value",
       "file": "src/shared/test-hall-rooms.ts",
-      "line": 5109,
-      "endLine": 5115
+      "line": 5112,
+      "endLine": 5118
     },
     {
       "id": "symbol:src/shared/test-hall-rooms.ts#testHallRoom",
       "name": "testHallRoom",
       "kind": "value",
       "file": "src/shared/test-hall-rooms.ts",
-      "line": 5136,
-      "endLine": 5136
+      "line": 5139,
+      "endLine": 5139
     },
     {
       "id": "symbol:src/shared/test-hall-rooms.ts#TestHallRoom",
       "name": "TestHallRoom",
       "kind": "interface",
       "file": "src/shared/test-hall-rooms.ts",
-      "line": 418,
-      "endLine": 435
+      "line": 421,
+      "endLine": 438
     },
     {
       "id": "symbol:src/shared/test-hall-rooms.ts#TestHallRoomId",
@@ -87471,16 +87471,16 @@
       "name": "TestHallRoomReport",
       "kind": "interface",
       "file": "src/shared/test-hall-rooms.ts",
-      "line": 5072,
-      "endLine": 5075
+      "line": 5075,
+      "endLine": 5078
     },
     {
       "id": "symbol:src/shared/test-hall-rooms.ts#TestHallScriptLine",
       "name": "TestHallScriptLine",
       "kind": "interface",
       "file": "src/shared/test-hall-rooms.ts",
-      "line": 411,
-      "endLine": 416
+      "line": 414,
+      "endLine": 419
     },
     {
       "id": "symbol:src/shared/test-hall-rooms.ts#TestHallStep",
@@ -87488,31 +87488,31 @@
       "kind": "type",
       "file": "src/shared/test-hall-rooms.ts",
       "line": 339,
-      "endLine": 409
+      "endLine": 412
     },
     {
       "id": "symbol:src/shared/test-hall-rooms.ts#testHallStepRefusal",
       "name": "testHallStepRefusal",
       "kind": "value",
       "file": "src/shared/test-hall-rooms.ts",
-      "line": 4880,
-      "endLine": 4883
+      "line": 4883,
+      "endLine": 4886
     },
     {
       "id": "symbol:src/shared/test-hall-rooms.ts#testHallWalks",
       "name": "testHallWalks",
       "kind": "value",
       "file": "src/shared/test-hall-rooms.ts",
-      "line": 5086,
-      "endLine": 5090
+      "line": 5089,
+      "endLine": 5093
     },
     {
       "id": "symbol:src/shared/test-hall-rooms.ts#walkTestHallRoom",
       "name": "walkTestHallRoom",
       "kind": "value",
       "file": "src/shared/test-hall-rooms.ts",
-      "line": 5117,
-      "endLine": 5134
+      "line": 5120,
+      "endLine": 5137
     },
     {
       "id": "symbol:src/shared/test/game-fixtures.ts#makeBoard",
