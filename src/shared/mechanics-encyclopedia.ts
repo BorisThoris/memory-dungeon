@@ -10,7 +10,7 @@
  */
 import { tr } from './i18n';
 import { assembleList, assembleRecord } from '../mechanics/assemble';
-import { blockMutatorCodex, type MechanicBlockCodexList, type MechanicBlockSlot } from '../mechanics/define';
+import { blockMutatorCodex, type MechanicBlockCodexList, type MechanicBlockSlot, mechanicBlockSlot } from '../mechanics/define';
 import { MECHANIC_BLOCKS } from '../mechanics/index';
 import { relicPoolCodexText } from './relic-pool-rules';
 import {
@@ -422,12 +422,7 @@ export const MUTATOR_CATALOG: Record<MutatorId, MutatorDefinition> = withBlockMu
         description:
             tr.s('Every **third match** of the floor turns the board over in a **mirror**: each card trades places with its reflection across the board\u2019s long side - left and right on a wide board, top and bottom on a tall one. Everything you know stays true, only reflected. **Pinned** cards stay put, and so does the pair you just matched.')
     },
-    lantern_light: {
-        id: 'lantern_light',
-        title: tr.s('Lantern light'),
-        description:
-            tr.s('Every **match** lights the cards beside it: up to **three** of the face-down cards touching the matched pair show their faces until you **turn the next card**. Nothing is spent. A pair matched at the edge lights little; one matched where you have not looked lights the most - so choose where to match.')
-    },
+    lantern_light: mechanicBlockSlot('board.lantern_light'),
     skittish_cards: {
         id: 'skittish_cards',
         title: tr.s('Skittish cards'),

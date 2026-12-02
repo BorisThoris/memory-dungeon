@@ -551,6 +551,8 @@ export const toTsLiteral = (value: unknown, indent = 0): string => {
     if (value === null) return 'null';
     if (Array.isArray(value)) {
         if (value.length === 0) return '[]';
+        const inline = `[${value.map((item) => toTsLiteral(item, indent)).join(', ')}]`;
+        if (value.every((item) => typeof item !== 'object' || item === null) && inline.length + indent <= 100) return inline;
         return `[\n${value.map((item) => pad + toTsLiteral(item, indent + 4)).join(',\n')}\n${end}]`;
     }
     const entries = Object.entries(value as Record<string, unknown>).filter(([, item]) => item !== undefined);
@@ -839,6 +841,7 @@ export const planMigration = (id: string, { root = ROOT, mutator }: { root?: str
         notes.push(`${hallPath}: the checked-elsewhere line became ${slot}`);
     } else {
         hallFacet = `{ rooms: ${toTsLiteral([...moved.map((room) => room.id), ...referenced], 4)} }`;
+        if (moved.length + referenced.length === 0) notes.push(`${id} has no room of its own in the hall: write one in ${blockDir}/hall.ts`);
     }
     if (hallSpans.length > 0) {
         hallText = applySpans(hallText, hallSpans);
@@ -884,9 +887,9 @@ export const planMigration = (id: string, { root = ROOT, mutator }: { root?: str
 /**
  * ${node.label}: ${node.role.replace(/_/gu, ' ')}.
  *
- * Moved out of the legacy registries by \`yarn mechanics:migrate ${id}\`: this file is now the only
- * place its graph node and edges, ledger entry, census answer, hall rooms and Codex copy are written
- * (docs/internal-wiki/MECHANIC_BLOCKS.md).
+ * Moved out of the legacy registries by \`yarn mechanics:migrate\`: this file is now the only place
+ * its graph node and edges, ledger entry, census answer, hall rooms and Codex copy are written
+ * (docs/internal-wiki/MECHANIC_BLOCKS.md). The rules stay in src/shared.
  */
 export default defineMechanic({
     id: ${quote(id)},

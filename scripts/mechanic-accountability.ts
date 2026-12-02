@@ -37,6 +37,7 @@ import { SYSTEM_OCCUPANCY_COUNTERS } from '../src/shared/system-occupancy-simula
 import { DEEP_OCCUPANCY_COUNTERS } from '../src/shared/deep-census';
 import { assembleRecord } from '../src/mechanics/assemble';
 import { MECHANIC_BLOCKS } from '../src/mechanics/index';
+import { mechanicBlockSlot } from '../src/mechanics/define';
 
 const ROOT = resolve(import.meta.dirname, '..');
 
@@ -98,7 +99,7 @@ export const MECHANIC_CENSUS_COUNTERS: Record<string, readonly string[]> = assem
     'hazard.restless_floor': ['restlessDrifts'],
     'hazard.skittish_cards': ['skittishFlinches'],
     'board.wanderers': ['wandererSteps'],
-    'board.lantern_light': ['lanternLights'],
+    'board.lantern_light': mechanicBlockSlot('board.lantern_light'),
     'hazard.looking_glass': ['lookingGlassTurns'],
     'board.combo_heat_perks': ['heatPerkTurns'],
     'board.n_back_anchor': ['anchorClaims'],

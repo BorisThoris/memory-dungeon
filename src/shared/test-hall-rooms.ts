@@ -76,6 +76,7 @@ import { layout, room, tile } from './test-hall-kit';
 import { assembleList, assembleRecord } from '../mechanics/assemble';
 import { BLOCK_HALL_ROOMS, type BlockHallRoomId } from '../mechanics/hall-index';
 import { MECHANIC_BLOCKS } from '../mechanics/index';
+import { mechanicBlockSlot } from '../mechanics/define';
 
 /**
  * The test hall: one small authored room per mechanic, the game-dev "flat" where every system can
@@ -268,7 +269,6 @@ export type TestHallRoomId =
     | 'no-evolution-at-116'
     | 'sticky-fingers'
     | 'skittish'
-    | 'lantern'
     | 'looking-glass'
     | 'heat-afterglow'
     | 'heat-pop'
@@ -3392,25 +3392,7 @@ const BASE_TEST_HALL_ROOMS: readonly TestHallRoom[] = assembleList<TestHallRoom>
             { step: { do: 'match', pairKey: 'h' }, says: 'a match never flinches', expect: expectAll(isGone('h'), (r) => (r.skittishFlinchesThisFloor === 1 ? null : `flinches ${r.skittishFlinchesThisFloor}`)) }
         ]
     },
-    {
-        id: 'lantern',
-        title: 'Lantern light',
-        mechanic: 'A match lights up to three face-down cards touching it, until the next card is turned. It is not a peek.',
-        graphMechanicIds: ['board.lantern_light'],
-        tryThis: 'Match x in the middle and read the faces that light up around it, then turn a card: they go dark.',
-        build: () => room(['a:e b:t c:m d:b', 'e:e x:t x:t f:b', 'a:e b:t c:m d:b', 'e:e f:b g:m g:m'], { mutators: ['lantern_light'] }),
-        script: [
-            {
-                step: { do: 'match', pairKey: 'x' },
-                says: 'three cards beside x light up, and no peek is spent or recorded',
-                expect: (r) =>
-                    r.lanternLitTileIds.length === 3 && r.peekRevealedTileIds.length === 0 && r.lanternLightsThisFloor === 1
-                        ? null
-                        : `lit ${r.lanternLitTileIds.join(',')}, peeks ${r.peekRevealedTileIds.length}`
-            },
-            { step: { do: 'flip', tileId: 'g-1' }, says: 'the next flip puts the light out', expect: (r) => (r.lanternLitTileIds.length === 0 ? null : `still lit ${r.lanternLitTileIds.join(',')}`) }
-        ]
-    },
+    mechanicBlockSlot('board.lantern_light'),
     {
         id: 'looking-glass',
         title: 'Looking glass',
