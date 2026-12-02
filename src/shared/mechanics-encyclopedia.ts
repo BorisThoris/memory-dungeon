@@ -9,6 +9,9 @@
  * Gameplay rules remain in `game.ts`; this file is **labels + reference only**.
  */
 import { tr } from './i18n';
+import { assembleList, assembleRecord } from '../mechanics/assemble';
+import { blockMutatorCodex, type MechanicBlockCodexList, type MechanicBlockSlot } from '../mechanics/define';
+import { MECHANIC_BLOCKS } from '../mechanics/index';
 import { relicPoolCodexText } from './relic-pool-rules';
 import {
     CURSED_LAST_BONUS_SCORE,
@@ -48,6 +51,24 @@ export const ENCYCLOPEDIA_VERSION = 148 as const;
 
 /** A floor the rules were written for, as the run numbers it today (`descent-length-rules.ts`: forty floors from rules 93). */
 const floorOf = (descentFloor: number): number => levelForDescentFloor(descentFloor, GAME_RULES_VERSION);
+
+/**
+ * The Codex entries written here, plus the mechanic blocks' `codex` (`src/mechanics/<name>/mechanic.ts`):
+ * a migrated mechanic leaves a `mechanicBlockSlot` where its entry was, so the Codex keeps its order,
+ * and a new block's entry is appended (`docs/internal-wiki/MECHANIC_BLOCKS.md`).
+ */
+const withBlockMutators = (
+    legacy: Partial<Record<MutatorId, MutatorDefinition | MechanicBlockSlot>>
+): Record<MutatorId, MutatorDefinition> =>
+    assembleRecord<MutatorDefinition>('the mutator Codex', legacy as Record<string, MutatorDefinition | MechanicBlockSlot>, MECHANIC_BLOCKS, (block) => {
+        const entry = blockMutatorCodex(block);
+        return entry ? [entry.id, entry] : null;
+    }) as Record<MutatorId, MutatorDefinition>;
+
+const withBlockTopics = (list: MechanicBlockCodexList, legacy: ReadonlyArray<CodexCoreTopic | MechanicBlockSlot>): CodexCoreTopic[] =>
+    assembleList<CodexCoreTopic>(`the Codex ${list} topics`, legacy, MECHANIC_BLOCKS, (block) =>
+        'topic' in block.codex && block.codex.topic.list === list ? [{ ...block.codex.topic.entry }] : []
+    );
 
 export interface MutatorDefinition {
     id: MutatorId;
@@ -336,7 +357,7 @@ export const ACHIEVEMENT_CATALOG: Record<AchievementId, AchievementCodexEntry> =
 /**
  * Mutators — must include **every** `MutatorId`.
  */
-export const MUTATOR_CATALOG: Record<MutatorId, MutatorDefinition> = {
+export const MUTATOR_CATALOG: Record<MutatorId, MutatorDefinition> = withBlockMutators({
     sticky_fingers: {
         id: 'sticky_fingers',
         title: tr.s('Sticky fingers'),
@@ -413,7 +434,7 @@ export const MUTATOR_CATALOG: Record<MutatorId, MutatorDefinition> = {
         description:
             tr.s('The cards on this floor do not like being looked at. When you **miss**, each of the two cards you just saw **flinches one step** — up, down, left or right — into a face-down neighbour’s cell. A card you missed is still **next to where you saw it**: check beside it first. A clean floor never flinches, and a **pinned** card never moves.')
     }
-};
+});
 
 export const GAME_MODE_CODEX: GameModeCodexEntry[] = [
     {
@@ -425,7 +446,7 @@ export const GAME_MODE_CODEX: GameModeCodexEntry[] = [
 ];
 
 /** High-level topics — see also granular `ENCYCLOPEDIA_POWER_TOPICS` etc. */
-export const CODEX_CORE_TOPICS: CodexCoreTopic[] = [
+export const CODEX_CORE_TOPICS: CodexCoreTopic[] = withBlockTopics('core', [
     {
         id: 'pairs',
         title: tr.s('Pairs and matching'),
@@ -477,10 +498,10 @@ export const CODEX_CORE_TOPICS: CodexCoreTopic[] = [
         description:
             tr.s('Classic chapters telegraph mutators before play: the banner names the chapter theme, active pressure, featured objective, and pacing tag so the player knows how to adapt.')
     }
-];
+]);
 
 /** Toolbar / store powers and related actions (one entry per major mechanic). */
-export const ENCYCLOPEDIA_POWER_TOPICS: readonly EncyclopediaTopic[] = [
+export const ENCYCLOPEDIA_POWER_TOPICS: readonly EncyclopediaTopic[] = withBlockTopics('power', [
     {
         id: 'power_zone',
         title: tr.s('The Zone (Ignite)'),
@@ -541,12 +562,12 @@ export const ENCYCLOPEDIA_POWER_TOPICS: readonly EncyclopediaTopic[] = [
         description:
             tr.s('From floor 2 some pickups are **Curios**, a violet ring on the card once it is face up: match the pair and a **curio item** is yours, kept in the dock until you use it. A break that takes a Curio smashes it. A Curio holds a **Crucible**, a **Storm Glass**, a **Still Bell** or, once a run, the **Miser\'s Purse**. The **Crucible**: Turn a card over and press **Crucible**: that card and its twin **melt** off the board with no turn, no miss and no score (never the last pair on the floor). Then every other face-down pair of the **same element** is **recast** as the element it puts out (Fire becomes Frost, Frost becomes Grove, Grove becomes Water, Water becomes Fire), under **faces you have never seen**, shuffled among the same cells. A free pair and a board leaning to a new element, at the price of everything you remembered about the old one. Cards the realm is holding and an Hourglass keep their element. The **Storm Glass**: on a realm floor with nothing face up, break it and the realm\'s **peak** strikes now (whiteout, firestorm, springtide, thunderclap, bloom), on top of its own clock, which keeps its count. On a calm or wild floor, where the weather never comes by itself, it is the only storm there is. The cards a moving storm carried stay **lit face up until your next flip**, so you see where they went; a firestorm or a bloom lays out fires to douse and vines to cut, which pay gold. Fire that meets only Fire cards charges them instead. The **Miser\'s Purse** is offered, not forced: it waits in your dock until you press **Purse**, and once taken up it is kept to the end of the run. Every floor clear pays **twice the gold**, so the camps buy their ranks sooner, but the miss bank holds **one fewer** (and gives up its soonest-to-expire miss if it was full). The **Still Bell**: on a realm floor with nothing face up and cards held, ring it and every frozen, snowed, vined or burning card is **let go** at once - but the realm **answers** with one strike of its everyday weather, on top of its own clock. A fire or vine the bell frees pays nothing.')
     }
-];
+]);
 
 /**
  * Floor bonuses, streak rewards, and optional rules that affect score — mirrors `finalizeLevel` / match resolution in `game.ts`.
  */
-export const ENCYCLOPEDIA_SCORING_AND_SURVIVAL_TOPICS: readonly EncyclopediaTopic[] = [
+export const ENCYCLOPEDIA_SCORING_AND_SURVIVAL_TOPICS: readonly EncyclopediaTopic[] = withBlockTopics('scoring', [
     {
         // Built from the schedule's own act table (`DESCENT_ACTS`), so the Codex cannot drift from the run.
         id: 'sys_descent',
@@ -766,12 +787,12 @@ export const ENCYCLOPEDIA_SCORING_AND_SURVIVAL_TOPICS: readonly EncyclopediaTopi
         description:
             tr.s('**Wide recall**, **Silhouette twist**, and **Distraction channel** apply a small **flat penalty to each successful match score** while active (rules stay consistent between logic and renderer).')
     }
-];
+]);
 
 /**
  * Settings, optional assists, pacing systems, and dev-only notes — do not duplicate full numeric tables from `contracts.ts`.
  */
-export const ENCYCLOPEDIA_SETTINGS_AND_ASSISTS_TOPICS: readonly EncyclopediaTopic[] = [
+export const ENCYCLOPEDIA_SETTINGS_AND_ASSISTS_TOPICS: readonly EncyclopediaTopic[] = withBlockTopics('settings', [
     {
         id: 'assist_pair_proximity',
         title: tr.s('Pair proximity hints'),
@@ -815,10 +836,10 @@ export const ENCYCLOPEDIA_SETTINGS_AND_ASSISTS_TOPICS: readonly EncyclopediaTopi
         description:
             tr.s('Development builds may expose an extra **face-reveal** window for debugging. It is not part of shipped balance; turn it off when validating fair play.')
     }
-];
+]);
 
 /** Bonus pickups and special tile types. */
-export const ENCYCLOPEDIA_PICKUP_AND_BOARD_TOPICS: readonly EncyclopediaTopic[] = [
+export const ENCYCLOPEDIA_PICKUP_AND_BOARD_TOPICS: readonly EncyclopediaTopic[] = withBlockTopics('pickup_and_board', [
     {
         id: 'chain_chunk_fever',
         title: tr.s('Chain, chunk and Fever'),
@@ -952,10 +973,10 @@ export const ENCYCLOPEDIA_PICKUP_AND_BOARD_TOPICS: readonly EncyclopediaTopic[] 
         description:
             tr.s('With **Shifting spotlight**, a Ward pair scores less if matched while highlighted; a Bounty pair grants extra score. Rotates on match, miss, or gambit.')
     }
-];
+]);
 
 /** Challenge runs and contract flags (endless + flags, not separate `GameMode`). */
-export const ENCYCLOPEDIA_CONTRACT_TOPICS: readonly EncyclopediaTopic[] = [
+export const ENCYCLOPEDIA_CONTRACT_TOPICS: readonly EncyclopediaTopic[] = withBlockTopics('contract', [
     {
         id: 'contract_scholar',
         title: tr.s('Scholar contract'),
@@ -973,10 +994,10 @@ export const ENCYCLOPEDIA_CONTRACT_TOPICS: readonly EncyclopediaTopic[] = [
         description:
             tr.s('Optional hard cap on mismatch resolutions; exceeding it ends the run immediately (can combine with presentation mutators).')
     }
-];
+]);
 
 /** Featured menu entries that are not separate `GameMode` ids — still encyclopedia entries. */
-export const ENCYCLOPEDIA_FEATURED_RUN_TOPICS: readonly EncyclopediaTopic[] = [
+export const ENCYCLOPEDIA_FEATURED_RUN_TOPICS: readonly EncyclopediaTopic[] = withBlockTopics('featured_run', [
     {
         id: 'featured_practice',
         title: tr.s('Practice'),
@@ -994,4 +1015,4 @@ export const ENCYCLOPEDIA_FEATURED_RUN_TOPICS: readonly EncyclopediaTopic[] = [
         description:
             tr.s('A descent with a **joker** in hand: it pairs with any card, and one you do not spend comes down to the next floor with you. Every floor also carries the Wild set of **Sticky fingers**, **Short memorize** and **Dense pickups**, on top of that floor’s own schedule - its boss floors and **Colossus**, breathers, featured goals and mutators, the same as any classic descent.')
     }
-];
+]);

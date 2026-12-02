@@ -72,6 +72,10 @@ import { lastRelicTriggerSeq } from './relic-trigger-log';
 import { CONDUIT_COIL_CARDS } from './relic-pool-trait';
 import { applyInscribe, applySweep, inscribeBlocked, sweepBlocked } from './trait-charge-rules';
 import { sightedTileIds, TRAIT_CHARGES_FROM } from './trait-sighting';
+import { layout, room, tile } from './test-hall-kit';
+import { assembleList, assembleRecord } from '../mechanics/assemble';
+import { BLOCK_HALL_ROOMS, type BlockHallRoomId } from '../mechanics/hall-index';
+import { MECHANIC_BLOCKS } from '../mechanics/index';
 
 /**
  * The test hall: one small authored room per mechanic, the game-dev "flat" where every system can
@@ -333,7 +337,9 @@ export type TestHallRoomId =
     | 'turncoat'
     | 'hourglass'
     | 'hourglass-runs-out'
-    | 'cash-in';
+    | 'cash-in'
+    // The rooms written in mechanic blocks' own `hall.ts` (`src/mechanics/hall-index.ts`).
+    | BlockHallRoomId;
 
 export type TestHallStep =
     | { readonly do: 'greet' }
@@ -435,82 +441,7 @@ export interface TestHallRoom {
 
 // ---- Building rooms ------------------------------------------------------------------------
 
-const tile = (id: string, pairKey: string, suit: TileSuit, extra: Partial<Tile> = {}): Tile => ({
-    id,
-    pairKey,
-    symbol: pairKey.toUpperCase(),
-    label: pairKey.toUpperCase(),
-    state: 'hidden',
-    suit,
-    ...extra
-});
-
-/** A row-major layout: each string is a row, each cell `pairKey:suit` (suit e/t/m/b). */
-const layout = (rows: readonly string[]): { tiles: Tile[]; columns: number } => {
-    const suits: Record<string, TileSuit> = { e: 'ember', t: 'tide', m: 'moss', b: 'bone' };
-    const seen = new Map<string, number>();
-    const tiles: Tile[] = [];
-    for (const row of rows) {
-        for (const cell of row.trim().split(/\s+/)) {
-            const [pairKey, suitCode] = cell.split(':') as [string, string];
-            const half = (seen.get(pairKey) ?? 0) + 1;
-            seen.set(pairKey, half);
-            tiles.push(tile(`${pairKey}-${half}`, pairKey, suits[suitCode] ?? 'ember'));
-        }
-    }
-    return { tiles, columns: rows[0]!.trim().split(/\s+/).length };
-};
-
-const room = (
-    rows: readonly string[],
-    {
-        level = 4,
-        misses = 3,
-        streak = 0,
-        mutators = [] as MutatorId[],
-        run: extra = {} as Partial<RunState>,
-        board: boardExtra = {} as Partial<BoardState>,
-        tiles: editTiles = (tiles: Tile[]) => tiles
-    } = {}
-): RunState => {
-    const base = finishMemorizePhase(createNewRun(0, { echoFeedbackEnabled: false, gameMode: 'endless', runSeed: 90_210, realm: null }));
-    const { tiles, columns } = layout(rows);
-    const laid = editTiles(tiles);
-    const board: BoardState = {
-        ...base.board!,
-        level,
-        columns,
-        rows: rows.length,
-        // The joker is a single card, not a pair: counting it made every Wild room's board fail the
-        // fairness inspector's tile count.
-        pairCount: new Set(laid.filter((t) => t.pairKey !== WILD_PAIR_KEY).map((t) => t.pairKey)).size,
-        matchedPairs: 0,
-        flippedTileIds: [],
-        cursedPairKey: null,
-        wardPairKey: null,
-        bountyPairKey: null,
-        featuredObjectiveId: null,
-        tiles: laid,
-        ...boardExtra
-    };
-    return {
-        ...base,
-        // A room names the floor its content was written for (`descent-length-rules.ts`): it plays on the sixty-floor
-        // numbering, the last rules before the Descent was forty floors. The shorter Descent has its own room.
-        runRulesVersion: DESCENT_STRIDE_FROM - 1,
-        board,
-        status: 'playing',
-        activeMutators: mutators,
-        missBank: [{ floor: level, misses }],
-        turnsThisFloor: 0,
-        findablesClaimedThisFloor: 0,
-        findablesTotalThisFloor: laid.filter((t) => t.findableKind).length / 2,
-        chunkPairsThisChain: 0,
-        skipMomentumThisChain: 0,
-        stats: { ...base.stats, currentStreak: streak, highestLevel: level },
-        ...extra
-    };
-};
+// `tile`, `layout` and `room` live in `test-hall-kit.ts`, so a mechanic block's own `hall.ts` builds rooms the same way.
 
 /** A boss floor of two elements in a checkerboard (nothing pops), four pairs each, with its Colossus raised: fire first, then water. */
 const COLOSSUS_FLOOR = ['a:e b:t c:e d:t', 'b:t a:e d:t c:e', 'e:e f:t g:e h:t', 'f:t e:e h:t g:e'] as const;
@@ -783,7 +714,12 @@ const reactedOnce = (kind: NonNullable<RunState['lastRealmEvent']>['kind'], pote
         (r) => ((r.elementReactionsThisFloor ?? 0) === 1 ? null : `reactions ${r.elementReactionsThisFloor}`)
     );
 
-const BASE_TEST_HALL_ROOMS: readonly TestHallRoom[] = [
+/**
+ * The rooms written here, plus the rooms of the mechanic blocks (`src/mechanics/<name>/hall.ts`): a
+ * migrated mechanic leaves a `mechanicBlockSlot` where its rooms were, and a new block's rooms come
+ * after these.
+ */
+const BASE_TEST_HALL_ROOMS: readonly TestHallRoom[] = assembleList<TestHallRoom>('the test hall', [
     ...(['survive', 'study', 'score'] as const).map((preference): TestHallRoom => ({
         id: `camp-${preference}`,
         title: `Camp: ${preference}`,
@@ -4705,7 +4641,7 @@ const BASE_TEST_HALL_ROOMS: readonly TestHallRoom[] = [
             { step: { do: 'clear' }, says: 'the floor still clears', expect: statusIs('levelComplete') }
         ]
     }
-];
+], MECHANIC_BLOCKS, (block) => BLOCK_HALL_ROOMS[block.id] ?? []);
 
 
 /**
@@ -4995,14 +4931,14 @@ export const MIN_TEST_HALL_CHECKS = 2;
  * Graph mechanics no room can stand in, with where they are checked instead: they act before a
  * board exists or after a run ends, and the hall's rooms start on a board.
  */
-export const TEST_HALL_CHECKED_ELSEWHERE: Readonly<Record<string, string>> = {
+export const TEST_HALL_CHECKED_ELSEWHERE: Readonly<Record<string, string>> = assembleRecord<string>('the hall\'s checked-elsewhere list', {
     'progression.run_setup': 'Run setup happens before any board: the soak plays whole runs from it at every setup, and the playtest starts runs from the main menu.',
     'persistence.run_summary': 'The run summary is written when a run ends: the soak finishes runs to it, and the playtest reads it on the results screen.',
     'board.dread_composition': 'The Dread buys from Awake, past floor 20 in most runs: the soak checks every descent against its purchase, and the unit tests walk the table.',
     'progression.depths': 'A Depth is chosen before any board: the soak plays every rung with --depths, and the unit tests walk each rung against the constant it names.',
     'simulation.gameplay_replay': 'Replay re-runs a recorded journal: the endless sim verifies a replay on every floor it plays, at every seed it tops up.',
     'simulation.build_evaluation': 'Build evaluation scores whole runs, not a board: the balance simulation and the seed sweep gate drive it over many seeds.'
-};
+}, MECHANIC_BLOCKS, (block) => ('checkedElsewhere' in block.hall ? [block.id, block.hall.checkedElsewhere] : null));
 
 /** How many walks check each interaction-graph mechanic. */
 export const testHallChecksByMechanic = (): ReadonlyMap<string, number> => {

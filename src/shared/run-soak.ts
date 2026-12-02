@@ -63,6 +63,7 @@ import { elementWouldLand, tileCharge } from './element-alchemy-rules';
 import { isStreakPrimed, runElementStreak } from './element-resonance-rules';
 import { chooseRealmDoor, REALM_DOOR_COUNT } from './realm-rules';
 import { isElementPairable, pendingTripleKey, turnTripleThird } from './match-rule-rules';
+import { BLOCK_SOAK_INVARIANTS } from '../mechanics/soak-index';
 
 /**
  * The run soak: whole runs, played by seeded random players, with the run's invariants checked after
@@ -778,7 +779,9 @@ export interface SoakRunReport {
     violations: SoakViolation[];
 }
 
-type Check = (before: RunState | null, after: RunState, action: string) => string | null;
+/** One soak invariant: `null` when it holds after the action, the reason when it does not. */
+export type SoakCheck = (before: RunState | null, after: RunState, action: string) => string | null;
+type Check = SoakCheck;
 
 
 /** Pairs over every card the floor was dealt: a second deck’s and the cards a rising one took the cell of count too (`board-layers-rules.ts`). */
@@ -827,6 +830,7 @@ const emptyStopChoiceTally = (): SoakStopChoiceTally => ({ stops: 0, stopsWithCh
 const opensStop = (before: RunState | null, run: RunState, action: string): boolean =>
     before != null && before.status !== 'levelComplete' && run.status === 'levelComplete' && isStoreStopFloor(run.board?.level) && action !== 'reroll';
 
+/** The invariants written here, plus those of the mechanic blocks (`src/mechanics/<name>/soak.ts`). */
 export const SOAK_INVARIANTS: Readonly<Record<string, Check>> = {
     // Rules 113 (`stop-choice-rules.ts`): every stop a real choice.
     'gold never negative after a reroll, and a reroll costs exactly its price': (before, run, action) => {
@@ -1582,7 +1586,8 @@ export const SOAK_INVARIANTS: Readonly<Record<string, Check>> = {
         const was = order.indexOf(before.peakChainTierThisFloor ?? 'none');
         const is = order.indexOf(run.peakChainTierThisFloor ?? 'none');
         return is >= was ? null : `peak ${before.peakChainTierThisFloor} -> ${run.peakChainTierThisFloor}`;
-    }
+    },
+    ...BLOCK_SOAK_INVARIANTS
 };
 
 const checkAll = (before: RunState | null, after: RunState, action: string): string[] =>

@@ -1,4 +1,7 @@
 import { gameplayInteractionGraph } from './gameplay-interaction-graph';
+import { assembleList } from '../mechanics/assemble';
+import { blockLedgerEntry } from '../mechanics/define';
+import { MECHANIC_BLOCKS } from '../mechanics/index';
 
 /**
  * What was examined, and what came of it, for every system in the game.
@@ -89,7 +92,12 @@ export interface SystemRefinementEntry {
     readonly present?: readonly string[];
 }
 
-export const SYSTEM_REFINEMENT_LEDGER: readonly SystemRefinementEntry[] = [
+/**
+ * The entries written here, plus the mechanic blocks' (`src/mechanics/<name>/mechanic.ts`): a
+ * migrated mechanic leaves a `mechanicBlockSlot` where its entry was, so the printed order holds,
+ * and a new block's entry is appended (`docs/internal-wiki/MECHANIC_BLOCKS.md`).
+ */
+export const SYSTEM_REFINEMENT_LEDGER: readonly SystemRefinementEntry[] = assembleList<SystemRefinementEntry>('the refinement ledger', [
     // ---- The cascade: the loop the game is actually about. -------------------------------------
     {
         id: 'board.chain_chunk_fever',
@@ -857,7 +865,7 @@ export const SYSTEM_REFINEMENT_LEDGER: readonly SystemRefinementEntry[] = [
         gone: ['destroyPairCharges', 'strayRemoveCharges'],
         note: 'Destroy could never be pressed - no code path grants a charge - and Stray had only one legal target left, the wild joker, so pressing it deleted the player’s own wild match. Recorded in docs/REMOVED_POWERS.md, and Gen 213 re-greps both charge fields to prove the removal has not quietly come back.'
     }
-];
+], MECHANIC_BLOCKS, (block) => [blockLedgerEntry(block)]);
 
 export const systemRefinementLedgerById = (): Map<string, SystemRefinementEntry> =>
     new Map(SYSTEM_REFINEMENT_LEDGER.map((entry) => [entry.id, entry]));
