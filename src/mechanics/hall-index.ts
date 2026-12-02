@@ -3,42 +3,54 @@
 import type { TestHallRoom } from '../shared/test-hall-rooms';
 import { rooms as bombRooms } from './bomb/hall';
 import { rooms as carveRooms } from './carve/hall';
+import { rooms as chainChunkFeverRooms } from './chain_chunk_fever/hall';
 import { rooms as colossusRooms } from './colossus/hall';
 import { rooms as crucibleChargeRooms } from './crucible_charge/hall';
+import { rooms as elementGroupsRooms } from './element_groups/hall';
+import { rooms as elementResonanceRooms } from './element_resonance/hall';
 import { rooms as endlessRentRooms } from './endless_rent/hall';
 import { rooms as flurryRooms } from './flurry/hall';
 import { rooms as holdRooms } from './hold/hall';
+import { rooms as hourglassPairRooms } from './hourglass_pair/hall';
 import { rooms as lanternLightRooms } from './lantern_light/hall';
 import { rooms as magpieThiefRooms } from './magpie_thief/hall';
 import { rooms as meteorChargeRooms } from './meteor_charge/hall';
+import { rooms as realmWeatherRooms } from './realm_weather/hall';
 import { rooms as relicsRooms } from './relics/hall';
 import { rooms as repriseRooms } from './reprise/hall';
 import { rooms as restlessFloorRooms } from './restless_floor/hall';
 import { rooms as spiralRooms } from './spiral/hall';
 import { rooms as stillBellChargeRooms } from './still_bell_charge/hall';
 import { rooms as stormGlassChargeRooms } from './storm_glass_charge/hall';
+import { rooms as turncoatPairRooms } from './turncoat_pair/hall';
 import { rooms as wardenRooms } from './warden/hall';
 
 /** Each block's own test hall rooms, by mechanic id. */
 export const BLOCK_HALL_ROOMS: Readonly<Record<string, readonly TestHallRoom[]>> = {
     'power.bomb': bombRooms,
     'power.carve': carveRooms,
+    'board.chain_chunk_fever': chainChunkFeverRooms,
     'hazard.colossus': colossusRooms,
     'inventory.crucible_charge': crucibleChargeRooms,
+    'board.element_groups': elementGroupsRooms,
+    'board.element_resonance': elementResonanceRooms,
     'hazard.endless_rent': endlessRentRooms,
     'board.flurry': flurryRooms,
     'power.hold': holdRooms,
+    'findable.hourglass_pair': hourglassPairRooms,
     'board.lantern_light': lanternLightRooms,
     'hazard.magpie_thief': magpieThiefRooms,
     'inventory.meteor_charge': meteorChargeRooms,
+    'board.realm_weather': realmWeatherRooms,
     'inventory.relics': relicsRooms,
     'power.reprise': repriseRooms,
     'hazard.restless_floor': restlessFloorRooms,
     'board.spiral': spiralRooms,
     'inventory.still_bell_charge': stillBellChargeRooms,
     'inventory.storm_glass_charge': stormGlassChargeRooms,
+    'board.turncoat_pair': turncoatPairRooms,
     'hazard.warden': wardenRooms
 };
 
 /** The ids of those rooms, joined to `TestHallRoomId`. */
-export type BlockHallRoomId = 'bomb' | 'carve-right' | 'carve-no-target' | 'colossus' | 'colossus-split' | 'crucible' | 'endless-rent-unpaid' | 'flurry-study' | 'verb-staircase-hold' | 'hold-miss-halves' | 'lantern' | 'magpie' | 'meteor-strike' | 'relic-awakens' | 'reprise-pays' | 'restless-floor' | 'spiral-ring' | 'still-bell-quiet' | 'storm-glass-dark' | 'warden-redeal' | 'warden-deals-again';
+export type BlockHallRoomId = 'bomb' | 'carve-right' | 'carve-no-target' | 'clean-pop' | 'fever-bridge' | 'cash-in' | 'colossus' | 'colossus-split' | 'crucible' | 'element-fire' | 'element-water' | 'featured-amplified-reaction' | 'featured-calm-reaction' | 'element-resonance' | 'element-steam' | 'element-flood' | 'endless-rent-unpaid' | 'flurry-study' | 'verb-staircase-hold' | 'hold-miss-halves' | 'hourglass-runs-out' | 'lantern' | 'magpie' | 'meteor-strike' | 'realm-frostbite' | 'realm-frost-cohort' | 'realm-blizzard' | 'realm-current' | 'realm-lightning' | 'realm-whiteout' | 'realm-thunderclap' | 'realm-undertow' | 'realm-static' | 'relic-awakens' | 'reprise-pays' | 'restless-floor' | 'spiral-ring' | 'still-bell-quiet' | 'storm-glass-dark' | 'turncoat' | 'warden-redeal' | 'warden-deals-again';

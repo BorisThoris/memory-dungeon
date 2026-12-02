@@ -630,12 +630,7 @@ export const ENCYCLOPEDIA_SCORING_AND_SURVIVAL_TOPICS: readonly EncyclopediaTopi
             tr`From floor ${floorOf(VERB_STAIRCASE_FIRST_FLOORS.hold)}, every link of your chain fills the **Hold** meter, ${HOLD_METER_SEGMENTS} to arm it. Press **Hold** and every pair you match keeps its pop: it scores and counts, but nothing breaks around it. Press **Release** and every held pair breaks at once, at the chain you hold then - one break for each element. On a realm floor an element that meets no other **bursts its own**: its nearest face-down pairs go, one for each pair of it you held. A miss while holding drops the oldest half of what you hold, but never all of it.`
     },
     mechanicBlockSlot('hazard.void_spew'),
-    {
-        id: 'sys_combo_heat_perks',
-        title: tr.s('Heat: what a hot combo changes'),
-        description:
-            tr.s('Your **combo** carries from floor to floor until a miss, and past **Warm** (3) it gets hot: **Hot** at 6, **Blazing** at 10, **Inferno** at 16, **Legendary** at 25, and an **ascension** every 25 after. Heat changes the board, not just the room. **Afterglow**: from Hot, every match lights face-down cards touching it until your next flip - **one** at Hot, **two** at Blazing, **three** from Inferno - nothing spent, not a peek. **The wider pop**: from Blazing a break may take **one pair more** than its rung allows. **The longer reach**: from Inferno the first wave walks **a step further** along the clump. The heat you carry **into** a turn is what counts, and it buys **no misses**: a miss at any heat ends the combo and costs the bank the same.')
-    },
+    mechanicBlockSlot('board.combo_heat_perks'),
     {
         id: 'sys_floor_schedule_and_featured_objective',
         title: tr.s('Floor schedule, featured objectives, and the objective streak'),
@@ -750,79 +745,14 @@ export const ENCYCLOPEDIA_SETTINGS_AND_ASSISTS_TOPICS: readonly EncyclopediaTopi
 
 /** Bonus pickups and special tile types. */
 export const ENCYCLOPEDIA_PICKUP_AND_BOARD_TOPICS: readonly EncyclopediaTopic[] = withBlockTopics('pickup_and_board', [
-    {
-        id: 'chain_chunk_fever',
-        title: tr.s('Chain, chunk and Fever'),
-        description:
-            tr.s('**On a realm floor - every floor of a run - a match takes its own pair and nothing else. What pops is the reaction** (see **Resonance and reactions**): match one element twice, then another, and the reaction bursts the nearest pairs of both, as many of each as its potency. The rungs below still multiply what a burst pays and still climb with every pair it takes; the contact rule that follows is the old pop, which a floor outside any realm still plays by. ') +
-            tr.s('A match on its own just matches. Build a chain of three (Clean) and matches start to **pop**: a same-suit pair the two tiles you matched are touching breaks away with them. ') +
-            tr.s('A pop only ever takes what it is touching - a pair goes when the wave holds **both** halves, and nothing is ever taken across a gap - and it is capped by the rung: up to one extra pair at Clean, two at Sharp, four at Fever, nearest first. These are extra pairs beyond the pair you matched, and the layout decides how many are in reach. A **breather** allows one extra pair at every rung, including before Clean. ') +
-            tr.s('Sharp, a little over half the floor\'s pairs of momentum and four at least, runs the reaction one wave on from where the pop stopped. ') +
-            tr.s('Fever, three quarters and seven at least, runs it three waves and lets it **bridge** into the one clump its cards were touching, whatever that suit is. Every pair a break takes adds to the chain\'s momentum. ') +
-            tr.s('Treasure inside a break spills and pays as if you had matched it. Each popped pair starts at **60% of a base match\'s score**, then the break multiplies by its tier (Clean ×2, Sharp ×4, Fever ×8) and ripple (×1.75 for a second wave, up to ×6). **The combo pays:** the pair you matched is paid at the same multiplier, so the ×N beside the combo is what every match is worth - ×1 Lone, ×2 Clean, ×4 Sharp, ×8 Fever, and past Fever one more for every three links, without end. Each step the multiplier climbs drops a coin into the purse, so a long streak buys the store’s items. A miss drops it all back to ×1. Broken pairs give no recall credit - memory still pays best - but they ') +
-            tr.s('clear the floor faster, and a longer ripple pays more. A miss ends the chain and puts the fire out. ') +
-            tr.s('A suit that can no longer pop - no two of its pairs within reach of each other - loses its last pair on its own: that is the drop, and it happens at any chain, so the last pair of a suit is never a pair you have to grind out. ') +
-            tr.s('A break with a shape gets a name on the run line: a ripple that ran on, a drop, a long clump, a bridge into the suit next door, a treasure spill, a clean sweep of a suit. ') +
-            tr.s('Clear the floor with momentum still standing and the floor-end bonus multiplies with the tier: 1.5x at Clean, 2.5x at Sharp, 5x at Fever - Extreme Fever. Never the rating. ') +
-            tr.s('Your **combo carries from floor to floor until you miss** - the chain, its tier, its cascade and early-start momentum, all of it. A floor cleared at Fever opens the next one at Fever, and the only thing that ends it is a miss. ') +
-            tr.s('Past Fever the combo keeps heating: **Warm** from 3, **Hot** from 6, **Blazing** from 10, **Inferno** from 16, **Legendary** from 25. The heat changes nothing a rule reads - the rungs still decide what a break takes - but the whole game answers it: flames climb the chain rail, the combo number burns, embers rise off the cards, the torches and the ring go wild, lightning through every pop forks and thickens, and the edges of the screen glow in the stage\'s colour. ') +
-            tr.s('Every run has a **temper**, rolled from its seed: most burn **Ember**; some run **Frost**, and the combo goes cold instead - Chill, Cold, Frozen, Glacial, Absolute Zero - with snow drifting down off the cards; some run **Storm**. One run in fifty is **Prismatic**, the rare one: every colour at once, and its stamps say so. The temper changes nothing a rule reads, and on a floor in a realm the heat burns in the realm\u2019s own element instead - frost, ember, storm, tide or grove. A combo of fifty, and of every hundred, gets a stamp of its own.')
-    },
-    {
-        id: 'odd_cards',
-        title: tr.s('Odd cards: the Hourglass'),
-        description:
-            tr.s('Some floors deal a pair that is not like the others, and the board names it. Face down an odd card looks like any card of its element - no mark gives its pair away - and its mark is on its **face**: turn one to find it. ') +
-            tr.s('An **Hourglass** shows its **turns of sand** on its face. Every turn spends one. Match its pair, or burst it, while sand is left and it pays **3 gold and 60 score**. When the sand runs out the mark is gone and the pair is a plain pair: you lose the prize and nothing else. A bomb takes the pair without the prize. Floors from three on can have one.')
-    },
+    mechanicBlockSlot('board.chain_chunk_fever'),
+    mechanicBlockSlot('findable.hourglass_pair'),
     mechanicBlockSlot('hazard.colossus'),
-    {
-        id: 'realms',
-        title: tr.s('Realms and their weather'),
-        description:
-            tr.s('Every floor is in a **realm**. On a calm or wild floor the realm is the place - its look, its sound, which element reaches furthest - and everything that happens to the board comes from your matches (see **The elements**). On a **raging** floor the realm also plays the board with you: its weather comes on a clock you wind yourself - every few turns, match or miss - and the chip at the top says how many turns are left. ') +
-            tr.s('**The Frozen Reach**: a miss can freeze the cards it showed for two turns (three when raging), and the ice never holds a lone card: each frozen card takes its partner with it, at least two whole pairs freeze together, and another pair is always left free. A fire card never freezes, and a frost card drinks the cold instead. A frozen card cannot be turned; a **blizzard** slides one row of face-down cards with the wind and snows their backs over, so their suits cannot be read until you turn them. ') +
-            tr.s('**The Cinder Deep**: **wildfire** lights a card on a three-turn fuse. Match it and its partner in time and the fire is **doused** for two gold; let the fuse run out and it burns a gold and spreads to a neighbour. ') +
-            tr.s('**The Drowned Vault**: the **current** runs one column of face-down cards down a step, the bottom card to the top, and sweeps across the room. ') +
-            tr.s('**The Thunder Spire**: **lightning** swaps two face-down cards and leaves both lit until your next flip - what it shows you is where they landed. ') +
-            tr.s('**The Overgrown Crypt**: **vines** creep over a card and hold it so it cannot be turned; a match beside vines cuts them, a gold for every vine. ') +
-            tr.s('Every third weather of a raging floor is the realm\u2019s **peak**: a **Whiteout** snows over every back on the board; a **Firestorm** lights a fire and spreads every fire at once; a **Spring Tide** runs two columns; a **Thunderclap** lights a whole row until your next flip and moves nothing; a **Bloom** flowers the vines, and a bloom you cut pays three gold. The chip at the top names the peak when it is next. ') +
-            tr.s('A **Raging** realm strikes back at a miss, on the two cards you just saw: the Cinder Deep **scalds** them, both burning on a two-turn fuse; the Drowned Vault\u2019s **undertow** drags each a cell down its column; the Thunder Spire\u2019s **static** throws each across the board, unlit; the Overgrown Crypt **snares** both in vines. ') +
-            tr.s('Matching beside frozen cards shatters their ice. However the weather falls, a floor always keeps a pair you can turn: if the ice and the vines would leave none, they give way.')
-    },
-    {
-        id: 'element_alchemy',
-        title: tr.s('Alchemy'),
-        description:
-            tr.s('Every card is made of its element, and you can see which: **Fire** is char split by molten veins, **Water** is deep blue under a web of light, **Frost** is faceted ice, **Grove** is moss and leaves. When an element reaches a face-down card - your casts, the realm\u2019s weather, a raging backlash, the frostbite of a miss - the card answers first. ') +
-            tr.s('Its **own** element it drinks: nothing happens to it, and it gains a **charge** and glows, brighter the more it holds - there is no limit. Every cast also charges the cards of its own element right beside it. Match a charged card and its charge joins its element\u2019s **resonance**, with a gold for every four charges; miss it and the charge is lost. ') +
-            tr.s('The element its own **puts out** is **neutralized** and does nothing: **water puts out fire**, **fire melts frost**, **frost kills growth**, and **roots hold against water**. The other two elements land as always. ') +
-            tr.s('So a fire card never burns and never freezes, a water card is never carried off or set alight, and a frost or grove card shrugs off what its element beats. Casts skip immune cards to find a vulnerable target; even when none remain, the ground changes.')
-    },
-    {
-        id: 'element_resonance',
-        title: tr.s('Resonance and reactions'),
-        description:
-            tr.s('The elements **stack, and never stop**. Every pair you match of an element - the pairs its pop takes too - is a stack of its **resonance** for the whole run, and the strip beside the board counts all four. Each stack is score on that element\u2019s matches, and every **tier** (at 2, 6, 12, 20, 30 stacks and on) widens its cast by a step. A card you miss sheds a stack of its element. ') +
-            tr.s('Match the **same element again** and you build a **streak**, floor to floor; a miss breaks it. At two in a row the streak is **primed**, and the next match of a **different** element spends it: the two elements **react**. The potency is the streak, plus half the spent element\u2019s tier, plus half your depth in the Thunder Spire. ') +
-            tr.s('**Every amplified streak reaction bursts cards**: as many pairs of each of the two elements as its potency, the nearest to your match first, gone from the floor and paid as a pop at your combo\u2019s rung. A plain match pops nothing. On top of the burst, each reaction does its own thing. ') +
-            tr.s('**Steam** (fire and water) shows that many of the nearest faces until your next flip. **Blaze** (fire and grove) burns every vine on the floor and pays a gold for every two of its potency. **Thaw** (fire and frost) frees every card of ice and snow and scores 25 times its potency squared. **Freeze-over** (water and frost) holds the floor still for its potency plus one turns: no weather, no backlash, no frostbite, no fuse burning down. **Flood** (water and grove) adds its potency to both elements\u2019 resonance. **Frostbloom** (frost and grove) charges that many of the nearest cards. ') +
-            tr.s('So every turn asks: the same element again, and deeper - or a different one now, and the reaction.')
-    },
-    {
-        id: 'element_groups',
-        title: tr.s('The elements'),
-        description:
-            tr.s('Every elemental match casts, even a single pair: **Fire** clears ice and vines and ignites a vulnerable block on three-turn fuses; **Water** douses fires and carries unanchored cards; **Frost** freezes vulnerable blocks, preventing flips until thawed; **Grove** binds vulnerable blocks with vines, preventing flips and drift. Match nearby to break ice or cut vines for gold, or cast Fire to clear them. Vines carry seeds worth 1 gold when eventually matched; Water or strong casts grow 2-gold seeds. Fire burns seeds away. Calm pauses weather but never prevents player ignition; Steam or Thaw quenches it. ') +
-            tr.s('Casts start at two steps of reach, three in their own realm (either half of a confluence). Every three combo and every resonance tier adds a step. Casts start with a two-card budget. Touching cards of the same element carry the cast through their whole block, beyond the initial reach and budget. Every six combo, two resonance tiers, extra popped pair and multiplier doubling adds to that budget, up to six before finishing the last block. Short material bursts show casts, muted sparks show counters, and gold motes show absorbed charges. Combo six or tier two grows blooming vines worth 3 gold when cut. Frost lasts 1 turn at base power, 2 at power 3, and 3 at power 6. All holds cover at least two complete pairs with a common treatment, leaving another pair free; cutting an incomplete cohort releases it. Every cast shows its outcome or a reason it was resisted or blocked. A persistent result beside the elements opens the full receipt. ') +
-            tr.s('Every match leaves **ground** under its cells and their neighbours, surviving even after the cards leave. Ice anchors cards against elemental movement; a later match on planted roots harvests one gold. The first different material under the matched cards, in board order, reacts locally at power 1. Neighbour patches cannot choose the reaction. Steam douses fires and reveals a face; Thaw melts ice, snow and rime for 25 score; Blaze burns vines, seeds and blooms for one gold; Freeze-over douses fires, plants ice and calms the arena for two turns; Flood plants roots, ripens seeds and grants one Water and Grove resonance; Frostbloom charges a card. Bare cells use the arena material; Storm reveals an extra face. Amplified streak reactions use these same recipes at greater power across the board. Open **Casts** for the last match receipt, upcoming reactions, counters and current strength.')
-    },
-    {
-        id: 'realm_sway',
-        title: tr.s('The sway'),
-        description:
-            tr.s('Your matches lean the world. Every suit belongs to a realm - **ember** to the Cinder Deep, **tide** to the Drowned Vault, **moss** to the Overgrown Crypt, **bone** to the Frozen Reach - and every pair you match of a suit whose realm you are not in, pops included, leans the floor toward it. The lean comes with you down the stairs like your combo, and like your combo a miss wipes it. At **five pairs** of one suit the floor **tips** into that realm: a named reaction (frost meeting ember is a **Thaw**), at the same severity, once a floor. A tip clears nothing and pays nothing - what the old weather left stays. The realm chip counts the lean, and the backs of the leaning suit take on the realm that is coming. The Thunder Spire has no suit: you can lean your way out of a storm, never into one.')
-    },
+    mechanicBlockSlot('board.realm_weather'),
+    mechanicBlockSlot('board.element_alchemy'),
+    mechanicBlockSlot('board.element_resonance'),
+    mechanicBlockSlot('board.element_groups'),
+    mechanicBlockSlot('board.realm_sway'),
     mechanicBlockSlot('economy.realm_travel'),
     {
         id: 'tile_suits',
@@ -841,12 +771,7 @@ export const ENCYCLOPEDIA_PICKUP_AND_BOARD_TOPICS: readonly EncyclopediaTopic[] 
         description:
             tr.s('Procedural floors spawn **real** pickup pairs by default: floors 1–3 have one pair, later floors have one or two, and **Dense pickups** guarantees two. There is one kind: the **score glint**, +25 score. Matching the carrier pair claims it, a chunk break that takes it spills it and pays it out, and Peek only reveals it.')
     },
-    {
-        id: 'board_wild_tile',
-        title: tr.s('Wild / joker tile'),
-        description:
-            tr.s('Optional tile that can match a normal symbol per run rules. Typically one use per run; shown as Wild in copy.')
-    },
+    mechanicBlockSlot('board.wild_joker_tile'),
     {
         id: 'board_cursed_pair',
         title: tr.s('Cursed pair objective'),

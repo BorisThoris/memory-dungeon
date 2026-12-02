@@ -86,7 +86,7 @@ export const MECHANIC_DEEP_CENSUS_COUNTERS: Record<string, readonly string[]> = 
  * (`mechanic.ts` in `src/mechanics`); a migrated mechanic leaves a `mechanicBlockSlot`.
  */
 export const MECHANIC_CENSUS_COUNTERS: Record<string, readonly string[]> = assembleRecord<readonly string[]>('the census map', {
-    'board.chain_chunk_fever': ['chunkBreaks', 'chunkPairsDropped', 'feverBreaks'],
+    'board.chain_chunk_fever': mechanicBlockSlot('board.chain_chunk_fever'),
     'board.cleanup': ['matchResolutions'],
     'core.board_turn_resolution': ['matchResolutions'],
     'economy.score_and_rewards': ['recallMatches'],
@@ -101,7 +101,7 @@ export const MECHANIC_CENSUS_COUNTERS: Record<string, readonly string[]> = assem
     'board.wanderers': ['wandererSteps'],
     'board.lantern_light': mechanicBlockSlot('board.lantern_light'),
     'hazard.looking_glass': mechanicBlockSlot('hazard.looking_glass'),
-    'board.combo_heat_perks': ['heatPerkTurns'],
+    'board.combo_heat_perks': mechanicBlockSlot('board.combo_heat_perks'),
     'board.n_back_anchor': mechanicBlockSlot('board.n_back_anchor'),
     'power.peek': mechanicBlockSlot('power.peek'),
     'power.shuffle': mechanicBlockSlot('power.shuffle'),
@@ -121,7 +121,7 @@ export const MECHANIC_CENSUS_COUNTERS: Record<string, readonly string[]> = assem
     'inventory.flash_pair_charge': mechanicBlockSlot('inventory.flash_pair_charge'),
     'inventory.wild_match_token': mechanicBlockSlot('inventory.wild_match_token'),
     'inventory.gambit_token': mechanicBlockSlot('inventory.gambit_token'),
-    'board.wild_joker_tile': ['wildMatch'],
+    'board.wild_joker_tile': mechanicBlockSlot('board.wild_joker_tile'),
     'mode.wild_run': ['wildMatch'],
     'progression.run_setup': ['wildMatch'],
     'trait.echo': ['trait.echo'],
@@ -227,47 +227,26 @@ export const MECHANIC_CENSUS_EXEMPTIONS: Record<string, MechanicCensusExemption>
     'power.sweep': mechanicBlockSlot('power.sweep'),
     'power.inscribe': mechanicBlockSlot('power.inscribe'),
     'hazard.void_spew': mechanicBlockSlot('hazard.void_spew'),
-    'board.turncoat_pair': {
-        generation: 265,
-        reason: 'Retired from rules 108: no new run deals a Turncoat, and the whole-run soak now requires that none is ever dealt. A run begun before keeps dealing it at the floor transition from floor five; its three soak invariants still hold over any that stands, and the turncoat room walks every kind of turn.'
-    },
-    'findable.hourglass_pair': {
-        generation: 265,
-        reason: 'An Hourglass is dealt at the floor transition, which the floor census does not run, and its prize is gold the census players never count. The whole-run soak requires one caught and one run out, and two hall rooms walk the catch and the run-out.'
-    },
+    'board.turncoat_pair': mechanicBlockSlot('board.turncoat_pair'),
+    'findable.hourglass_pair': mechanicBlockSlot('findable.hourglass_pair'),
     'hazard.colossus': mechanicBlockSlot('hazard.colossus'),
     'power.ignition_zone': mechanicBlockSlot('power.ignition_zone'),
     'inventory.relics': mechanicBlockSlot('inventory.relics'),
     'inventory.deciding_relics': mechanicBlockSlot('inventory.deciding_relics'),
-    'board.element_groups': {
-        generation: 267,
-        reason: 'A cast happens on realm floors and the census builds realm-free floors to measure the pair curve. The whole-run soak counts casts and requires them, and was used to set the holds (popped groups only, one card, one turn of frost); four test hall rooms walk fire, water, frost and grove.'
-    },
-    'board.realm_sway': {
-        generation: 266,
-        reason: 'The sway lives on realm floors and the census builds realm-free floors to measure the pair curve. The whole-run soak counts tips across its runs and requires one to happen, and the sway room in the test hall walks a tip, a lean from nothing and a miss wiping it.'
-    },
-    'board.realm_weather': {
-        generation: 265,
-        reason: 'The census builds each floor fresh with no realm, because it measures the pair curve and the par it is judged against. The whole-run soak plays every realm through its doors, requires weather, frostbite, a raging backlash, a doused fire and a cut vine to happen, and checks after every action that a turnable pair remains; a test hall room walks each realm.'
-    },
+    'board.element_groups': mechanicBlockSlot('board.element_groups'),
+    'board.realm_sway': mechanicBlockSlot('board.realm_sway'),
+    'board.realm_weather': mechanicBlockSlot('board.realm_weather'),
     'findable.meteor_shard': {
         generation: 268,
         reason: 'The census counts findables claimed as one channel and the shard is one of two kinds in it; the whole-run soak claims shards across its runs, and the item-drop tests read a claimed shard off the journal.'
     },
     'inventory.meteor_charge': mechanicBlockSlot('inventory.meteor_charge'),
-    'board.element_alchemy': {
-        generation: 268,
-        reason: 'Alchemy answers elements on realm floors, and the census builds realm-free floors to measure the pair curve. The whole-run soak counts empowered and neutralized cards across its runs and requires both, and the kin and counter rooms in the test hall walk a card drinking frost and paying for it and a fire card melting a frostbite.'
-    },
+    'board.element_alchemy': mechanicBlockSlot('board.element_alchemy'),
     'findable.curio': mechanicBlockSlot('findable.curio'),
     'inventory.crucible_charge': mechanicBlockSlot('inventory.crucible_charge'),
     'inventory.storm_glass_charge': mechanicBlockSlot('inventory.storm_glass_charge'),
     'inventory.still_bell_charge': mechanicBlockSlot('inventory.still_bell_charge'),
-    'board.element_resonance': {
-        generation: 269,
-        reason: 'Resonance, the streak and the reactions live on realm floors, and the census builds realm-free floors to measure the pair curve. The whole-run soak requires a reaction, a stack past five, a card holding more than one charge and a realm deeper than the old cap of three, and checks every turn that a reaction spent a primed streak; eight test hall rooms walk the stacks, each of the six reactions and a deep realm striking back.'
-    },
+    'board.element_resonance': mechanicBlockSlot('board.element_resonance'),
     'economy.realm_travel': mechanicBlockSlot('economy.realm_travel'),
     'inventory.mutator_loadout': mechanicBlockSlot('inventory.mutator_loadout')
 }, MECHANIC_BLOCKS, (block) => ('exemption' in block.census ? [block.id, block.census.exemption] : null));
