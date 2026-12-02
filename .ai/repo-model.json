@@ -3,13 +3,13 @@
   "generator": "scripts/ai-repo-model.mjs",
   "repository": {
     "name": "memory-dungeon",
-    "trackedFileCount": 3538,
-    "codeFileCount": 1412,
+    "trackedFileCount": 3544,
+    "codeFileCount": 1413,
     "exportedSymbolCount": 4851,
     "contentItemCount": 16,
     "mechanicCount": 94,
     "stateFieldCount": 178,
-    "relationshipCount": 13617
+    "relationshipCount": 13621
   },
   "inventory": [
     {
@@ -95,6 +95,12 @@
       "category": "other",
       "bytes": 167,
       "sha256": "6323e12648862a0a96fc0d7877672817d6cd91e2c2a3c3d78f1090db23c6e88e"
+    },
+    {
+      "path": ".mcp.json",
+      "category": "configuration",
+      "bytes": 160,
+      "sha256": "265e793c5f5866583cdd0ce4a03788a320e8f88891252c00cc13a55d94668996"
     },
     {
       "path": ".node-version",
@@ -213,8 +219,8 @@
     {
       "path": "CLAUDE.md",
       "category": "other",
-      "bytes": 10732,
-      "sha256": "04852b2b38ec361057bbadd26843f4aff0c0696dec74dd96f814b1a809798fc7"
+      "bytes": 11107,
+      "sha256": "b24ce0e6effd0e20a2e5c45f39c7623b45370815d286a48fa6a9c51575d0bc35"
     },
     {
       "path": "CONTRIBUTING.md",
@@ -915,14 +921,20 @@
     {
       "path": "docs/internal-wiki/DOCS_CATALOG.md",
       "category": "documentation",
-      "bytes": 23138,
-      "sha256": "61fc365386d3c1fa321657116df3f4ef6e7e69fdec3239f18b8bee26cc680a67"
+      "bytes": 23350,
+      "sha256": "acf1f4061dc76c332586c0e5d23f14f30cb6e696193905554ec5acb210788eaf"
     },
     {
       "path": "docs/internal-wiki/E2E_AND_QA.md",
       "category": "documentation",
       "bytes": 4815,
       "sha256": "c63b403f2bc56be58a2b64dc9983c6b80c3d0481cecb04b9474757bf5d228e4f"
+    },
+    {
+      "path": "docs/internal-wiki/GAME_LAB.md",
+      "category": "documentation",
+      "bytes": 6128,
+      "sha256": "6d65c18aab10f538a6f3015bb871de45808243661418690167c0027bae3a047a"
     },
     {
       "path": "docs/internal-wiki/LEGACY_AND_CAVEATS.md",
@@ -2614,7 +2626,7 @@
       "path": "docs/system-diagrams/README.md",
       "category": "documentation",
       "bytes": 33563,
-      "sha256": "f6f35d93fe9cc13613297a2661247d05b1a0e595163036eb93f883cbb1d27e44"
+      "sha256": "f0aa353cda71117859383f2fbe90efbb6bfd383bd9added40e7be933225b48c4"
     },
     {
       "path": "docs/THESIS_THE_ADDICTIVE_LOOP.md",
@@ -4599,8 +4611,8 @@
     {
       "path": "package.json",
       "category": "configuration",
-      "bytes": 34689,
-      "sha256": "c595c6501c0d4dc13fc92896dec254e3d2e0f51175ea39911336d259180cec3f"
+      "bytes": 34816,
+      "sha256": "e61aa6a0b13169a3c3ec1058de953cf82056914b8c3ea4cc531bc593b79e7dfa"
     },
     {
       "path": "packages/notifications/package.json",
@@ -5507,6 +5519,24 @@
       "category": "script",
       "bytes": 7573,
       "sha256": "679653e35714f655656c5cf943502c48f1799cd2e73273236f13a6c882900e6e"
+    },
+    {
+      "path": "scripts/game-lab-core.ts",
+      "category": "script",
+      "bytes": 31627,
+      "sha256": "463b439aefa797dec3c2551e2d5ea6245990ea71eecfcbd0ed484a3e10979fd6"
+    },
+    {
+      "path": "scripts/game-lab-mcp.ts",
+      "category": "script",
+      "bytes": 10249,
+      "sha256": "d731c2328cfc9fe71c96a717a3eb950c073bb590337f1bb266ef919a0e368756"
+    },
+    {
+      "path": "scripts/game-lab.ts",
+      "category": "script",
+      "bytes": 1656,
+      "sha256": "d9da6a7778940e0b3d7eae5423a128082f87cb91b8ec3ed78ea6c20c5d17e204"
     },
     {
       "path": "scripts/gate-changed.mjs",
@@ -16567,6 +16597,12 @@
       "sha256": "8766729351e3d2e1439dc961b8fe6f2a980ee25cc85a998ce625d526dc530b2b"
     },
     {
+      "path": "src/shared/game-lab-core.test.ts",
+      "category": "test",
+      "bytes": 6847,
+      "sha256": "3edcfa46a349f9d258c5f7358099c5082dec74343f9617d320347ae583ced4d0"
+    },
+    {
       "path": "src/shared/game-over-next-run.test.ts",
       "category": "test",
       "bytes": 8307,
@@ -21237,8 +21273,8 @@
     {
       "path": "yarn.lock",
       "category": "other",
-      "bytes": 298949,
-      "sha256": "3792ea96a5e5bd52f98291b3ebf0abe07914b829e5785834b2a8b3a1f77d6192"
+      "bytes": 318749,
+      "sha256": "b2d7fbeadf6cf9439a7786d9a5dd9fb5504a8151060de20918127757cabacbe3"
     }
   ],
   "files": [
@@ -39192,6 +39228,7 @@
         "file:src/shared/focusDimmedTileIds.test.ts",
         "file:src/shared/gambit-match-rules.test.ts",
         "file:src/shared/game-catalog.test.ts",
+        "file:src/shared/game-lab-core.test.ts",
         "file:src/shared/game-over-next-run.test.ts",
         "file:src/shared/game.test.ts",
         "file:src/shared/gameplay-core-playthrough-solver.test.ts",
@@ -41397,6 +41434,19 @@
         "file:src/shared/store-stock.test.ts",
         "file:src/shared/storm-glass-rules.test.ts"
       ]
+    },
+    {
+      "id": "file:src/shared/game-lab-core.test.ts",
+      "path": "src/shared/game-lab-core.test.ts",
+      "layer": "shared",
+      "role": "test",
+      "lineCount": 118,
+      "imports": [
+        "file:src/shared/contracts.ts",
+        "file:src/shared/test-hall-rooms.ts"
+      ],
+      "exports": [],
+      "testedBy": []
     },
     {
       "id": "file:src/shared/game-over-next-run.test.ts",
@@ -48603,6 +48653,7 @@
         "file:src/renderer/components/elementCastParticles.test.ts",
         "file:src/shared/element-every-match.test.ts",
         "file:src/shared/elemental-loot-rules.test.ts",
+        "file:src/shared/game-lab-core.test.ts",
         "file:src/shared/relic-pool-board.test.ts",
         "file:src/shared/test-hall-rooms.test.ts",
         "file:src/shared/trait-charge-rules.test.ts"
@@ -149592,6 +149643,18 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/shared/game-lab-core.test.ts->src/shared/contracts.ts",
+      "source": "file:src/shared/game-lab-core.test.ts",
+      "target": "file:src/shared/contracts.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/game-lab-core.test.ts->src/shared/test-hall-rooms.ts",
+      "source": "file:src/shared/game-lab-core.test.ts",
+      "target": "file:src/shared/test-hall-rooms.ts",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/shared/game-over-next-run.test.ts->src/shared/contracts.ts",
       "source": "file:src/shared/game-over-next-run.test.ts",
       "target": "file:src/shared/contracts.ts",
@@ -169260,6 +169323,12 @@
       "kind": "tested_by"
     },
     {
+      "id": "tested_by:src/shared/contracts.ts->file:src/shared/game-lab-core.test.ts",
+      "source": "file:src/shared/contracts.ts",
+      "target": "file:src/shared/game-lab-core.test.ts",
+      "kind": "tested_by"
+    },
+    {
       "id": "tested_by:src/shared/contracts.ts->file:src/shared/game-over-next-run.test.ts",
       "source": "file:src/shared/contracts.ts",
       "target": "file:src/shared/game-over-next-run.test.ts",
@@ -174567,6 +174636,12 @@
       "id": "tested_by:src/shared/test-hall-rooms.ts->file:src/shared/elemental-loot-rules.test.ts",
       "source": "file:src/shared/test-hall-rooms.ts",
       "target": "file:src/shared/elemental-loot-rules.test.ts",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:src/shared/test-hall-rooms.ts->file:src/shared/game-lab-core.test.ts",
+      "source": "file:src/shared/test-hall-rooms.ts",
+      "target": "file:src/shared/game-lab-core.test.ts",
       "kind": "tested_by"
     },
     {

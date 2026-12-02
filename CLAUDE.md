@@ -35,11 +35,15 @@ weather strikes in the background, and gold lies where it fell.
 
 ## Testing and bug avoidance (the tooling to use, not just to keep green)
 
+- **Game lab** (`yarn -s lab`, the `game-lab` MCP server in `.mcp.json`, `docs/internal-wiki/GAME_LAB.md`):
+  probe what a rule does with it instead of a scratch `tsx` script. Start a run by seed, rules version,
+  pace or hall room, act through the game's own commands and hall steps, read the truth and
+  player-visible boards, walk a room's script, autoplay floors with a soak player.
 - **Test hall** (`src/shared/test-hall-rooms.ts`): one authored room per mechanic with a scripted
   walkthrough the rules must agree with. Dev route `/__hall` (Play, Run all, graph coverage),
   `/?hallRoom=<id>` boots a room, `window.__memoryDungeonE2e.startTestHallRoom(id)` is the seam,
   `yarn test:e2e:hall` loads every room in a browser. **A new or changed mechanic gets a room
-  first**; probe the real behaviour with a scratch `tsx` script before writing the expectations,
+  first**; probe the real behaviour with `yarn lab` before writing the expectations,
   and treat a mismatch between the rule text and the probe as a bug to chase (that is how Heavy's
   dead miss penalty was found). A step that cannot be played must fail the room, never no-op.
 - **Soak** (`yarn soak [--seeds=200]`, `src/shared/run-soak.ts`): whole runs by four players
