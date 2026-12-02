@@ -2,9 +2,9 @@ import { canCashIn, cashInCombo } from './combo-cash-in-rules';
 import { earnedFeats, FEATS, type FeatId } from './feat-unlocks';
 import { canCarve, carve } from './carve-rules';
 import type { CarveDirection, FusionId, RelicId } from './contracts';
-import { applyStillBell, canRingStillBell } from './still-bell-rules';
+import { applyStillBell } from './still-bell-rules';
 import { takeMisersPurse } from './misers-purse-rules';
-import { applyStormGlass, canBreakStormGlass } from './storm-glass-rules';
+import { applyStormGlass } from './storm-glass-rules';
 import { applyCrucible, crucibleTargetTileId } from './crucible-rules';
 import {
     applyBomb,
@@ -46,7 +46,6 @@ import { tileCharge } from './element-alchemy-rules';
 import { dreadForRun, dreadTier } from './dread-rules';
 import { endlessRentForFloor } from './endless-rent-rules';
 import { canStartHold, heldPairCount, releaseHold, startHold } from './hold-rules';
-import { verbArrivingOn } from './verb-staircase-rules';
 import { dealWanderers, WANDERER_STEP_EVERY_TURNS } from './wanderer-rules';
 import { gateOmensToldOn } from './run-signature-rules';
 import { dealMasks } from './mask-rules';
@@ -102,19 +101,15 @@ export type TestHallRoomId =
     | 'clean-pop'
     | 'severance-drop'
     | 'fever-bridge'
-    | 'bomb'
     | 'meteor-strike'
     | 'meteor-shard'
     | 'bomb-last-pair'
-    | 'crucible'
     | 'crucible-last-pair'
     | 'curio'
     | 'storm-glass'
-    | 'storm-glass-dark'
     | 'misers-purse'
     | 'misers-purse-offer'
     | 'still-bell'
-    | 'still-bell-quiet'
     | 'store-stop'
     | 'dread-stirs'
     | 'cartographer-turn'
@@ -136,7 +131,6 @@ export type TestHallRoomId =
     | 'fold-blocked'
     | 'wanderers-step'
     | 'hold-release'
-    | 'verb-staircase-hold'
     | 'gate-omen'
     | 'gate-omens-remembered'
     | 'match-rule-opposites'
@@ -181,12 +175,8 @@ export type TestHallRoomId =
     | 'sleeper-wakes'
     | 'sleeper-chain'
     | 'mask-drops'
-    | 'reprise-pays'
     | 'reprise-miss'
-    | 'carve-right'
-    | 'carve-no-target'
     | 'carve-through-hold'
-    | 'hold-miss-halves'
     | 'hold-last-pair'
     | 'camp-survive'
     | 'camp-study'
@@ -680,19 +670,7 @@ const BASE_TEST_HALL_ROOMS: readonly TestHallRoom[] = assembleList<TestHallRoom>
             }
         ]
     },
-    {
-        id: 'bomb',
-        title: 'The bomb',
-        mechanic: 'Flip a card, bomb it: its pair leaves the board with no miss, no turn, no score.',
-        graphMechanicIds: ['power.bomb'],
-        tryThis: 'Press Bomb, then choose a card. You can also flip a card first and press Bomb.',
-        // Uses the normal starting inventory, so this room catches an unreachable starter bomb.
-        build: () => room(['a:e b:t', 'c:m a:e', 'b:t c:m']),
-        script: [
-            { step: { do: 'flip', tileId: 'b-1' }, says: 'one card face up lights the bomb', expect: (r) => (bombTargetTileId(r) === 'b-1' ? null : 'the bomb is not aimed at the flipped card') },
-            { step: { do: 'bomb' }, says: 'pair b is gone, nothing else moved', expect: expectAll(isGone('b'), missesAre(3), turnsAre(0), (r) => (r.bombCharges === 0 ? null : `bombs ${r.bombCharges}`)) }
-        ]
-    },
+    mechanicBlockSlot('power.bomb'),
     {
         id: 'meteor-strike',
         title: 'The meteor',
@@ -744,29 +722,7 @@ const BASE_TEST_HALL_ROOMS: readonly TestHallRoom[] = assembleList<TestHallRoom>
             { step: { do: 'flip', tileId: 'b-1' }, says: 'the bomb has no target on the last pair', expect: (r) => (bombTargetTileId(r) === null ? null : 'the bomb would take the last pair') }
         ]
     },
-    {
-        id: 'crucible',
-        title: 'The crucible',
-        mechanic: 'Flip a card and use the crucible: its pair melts with no miss, turn or score, and every other face-down pair of its element is recast as the element it puts out, new faces in the same cells.',
-        graphMechanicIds: ['inventory.crucible_charge'],
-        tryThis: 'Flip a Fire card and press Crucible. Its pair melts, and the other Fire pair turns to Frost with faces you have never seen.',
-        build: () => room(['a:e b:t c:e d:m', 'c:e d:m a:e b:t'], { run: { crucibleCharges: 1 } }),
-        script: [
-            { step: { do: 'flip', tileId: 'a-1' }, says: 'one card face up readies the crucible', expect: (r) => (crucibleTargetTileId(r) === 'a-1' ? null : 'the crucible is not aimed at the flipped card') },
-            {
-                step: { do: 'crucible' },
-                says: 'pair a melts; pair c is Frost now, under new faces; Water and Grove stand untouched',
-                expect: expectAll(isGone('a'), isStanding('b'), isStanding('d'), missesAre(3), turnsAre(0), (r) => {
-                    const tiles = r.board?.tiles ?? [];
-                    if (tiles.some((t) => t.state === 'hidden' && t.suit === 'ember')) return 'a Fire card is still face down';
-                    const recast = tiles.filter((t) => t.pairKey.includes('crucible'));
-                    if (recast.length !== 2 || recast.some((t) => t.suit !== 'bone' || t.state !== 'hidden')) return `recast ${recast.map((t) => t.suit).join(',')}`;
-                    if (recast.some((t) => t.symbol === 'C')) return 'the recast pair kept its old face';
-                    return r.crucibleCharges === 0 && r.board?.matchedPairs === 1 ? null : `crucibles ${r.crucibleCharges}, matched ${r.board?.matchedPairs}`;
-                })
-            }
-        ]
-    },
+    mechanicBlockSlot('inventory.crucible_charge'),
     {
         id: 'crucible-last-pair',
         title: 'The crucible and the last pair',
@@ -833,17 +789,7 @@ const BASE_TEST_HALL_ROOMS: readonly TestHallRoom[] = assembleList<TestHallRoom>
             { step: { do: 'flip', tileId: 'a-1' }, says: 'a flip puts the lights out', expect: (r) => ((r.realmLitTileIds ?? []).length === 0 ? null : 'the storm lights outlived the flip') }
         ]
     },
-    {
-        id: 'storm-glass-dark',
-        title: 'The storm glass with no realm',
-        mechanic: 'Off a realm floor there is no weather to call: the storm glass stays dark, and so it does with a card face up.',
-        graphMechanicIds: ['inventory.storm_glass_charge'],
-        tryThis: 'No realm here: the Storm Glass will not break. Neither will it on a tide floor while a card is face up.',
-        build: () => room(['a:e b:t', 'b:t a:e'], { run: { stormGlassCharges: 1 } }),
-        script: [
-            { step: { do: 'flip', tileId: 'a-1' }, says: 'no realm, a card up: the glass is dark', expect: (r) => (canBreakStormGlass(r) || canBreakStormGlass({ ...r, board: { ...r.board!, flippedTileIds: [] } }) ? 'the glass would break off a realm' : null) }
-        ]
-    },
+    mechanicBlockSlot('inventory.storm_glass_charge'),
     {
         id: 'still-bell',
         title: 'The still bell',
@@ -868,17 +814,7 @@ const BASE_TEST_HALL_ROOMS: readonly TestHallRoom[] = assembleList<TestHallRoom>
             }
         ]
     },
-    {
-        id: 'still-bell-quiet',
-        title: 'The still bell with nothing held',
-        mechanic: 'The still bell only rings when the realm is holding cards: on a free board, or off a realm floor, it stays silent.',
-        graphMechanicIds: ['inventory.still_bell_charge'],
-        tryThis: 'A frost floor with nothing frozen: the Bell will not ring.',
-        build: () => room(['a:e b:t', 'b:t a:e'], { run: realmRun('frost', 'calm', { stillBellCharges: 1 }) }),
-        script: [
-            { step: { do: 'flip', tileId: 'a-1' }, says: 'nothing held: the bell is silent, with or without a card up', expect: (r) => (canRingStillBell(r) || canRingStillBell({ ...r, board: { ...r.board!, flippedTileIds: [] } }) ? 'the bell would ring over a free board' : null) }
-        ]
-    },
+    mechanicBlockSlot('inventory.still_bell_charge'),
     {
         id: 'misers-purse-offer',
         title: "The Miser's Purse on offer",
@@ -1502,29 +1438,7 @@ const BASE_TEST_HALL_ROOMS: readonly TestHallRoom[] = assembleList<TestHallRoom>
             { step: { do: 'match', pairKey: 'a' }, says: 'the match casts its true element, fire', expect: expectAll(resonanceIs('ember', 1), resonanceIs('tide', 0)) }
         ]
     },
-    {
-        id: 'reprise-pays',
-        title: 'Reprise pays three matches again',
-        mechanic: 'From floor 11, once a floor, Reprise pays the last three turns again: each match its score and a link of the chain. No card moves, and no turn is counted.',
-        graphMechanicIds: ['power.reprise'],
-        tryThis: 'Match three pairs, then press Reprise: the three matches score again, and the chain climbs three more.',
-        build: () => room(['a:e b:t c:m d:b', 'e:e f:t g:m h:b', 'i:m j:b k:e l:t', 'a:e b:t c:m d:b', 'e:e f:t g:m h:b', 'i:m j:b k:e l:t'], { level: 41, misses: 4 }),
-        script: [
-            { step: { do: 'match', pairKey: 'a' }, says: 'one', expect: statusIs('playing') },
-            { step: { do: 'match', pairKey: 'b' }, says: 'two', expect: statusIs('playing') },
-            { step: { do: 'match', pairKey: 'c' }, says: 'three', expect: statusIs('playing') },
-            {
-                step: { do: 'reprise' },
-                says: 'Reprise pays the three again, for no turn',
-                expect: (r, b) => {
-                    const owed = (b.repriseTurns ?? []).slice(-3).reduce((sum, turn) => sum + turn.score, 0);
-                    return r.stats.totalScore - b.stats.totalScore === owed && owed > 0 && r.stats.currentStreak === b.stats.currentStreak + 3 && r.turnsThisFloor === b.turnsThisFloor && r.repriseUsedThisFloor
-                        ? null
-                        : `paid ${r.stats.totalScore - b.stats.totalScore} of ${owed}, chain ${b.stats.currentStreak} -> ${r.stats.currentStreak}, turns ${b.turnsThisFloor} -> ${r.turnsThisFloor}`;
-                }
-            }
-        ]
-    },
+    mechanicBlockSlot('power.reprise'),
     {
         id: 'reprise-miss',
         title: 'Reprise pays a miss again too',
@@ -1539,38 +1453,7 @@ const BASE_TEST_HALL_ROOMS: readonly TestHallRoom[] = assembleList<TestHallRoom>
             { step: { do: 'reprise' }, says: 'the replayed miss takes one more from the bank', expect: (r, b) => (missesLeft(r) === (missesLeft(b) ?? 0) - 1 && r.repriseUsedThisFloor ? null : `misses ${missesLeft(b)} -> ${missesLeft(r)}`) }
         ]
     },
-    {
-        id: 'carve-right',
-        title: 'Carve right',
-        mechanic: 'From floor 7, Carve spends two links of the chain to aim the next pop: it takes the cards on the carved side first and walks one further along it.',
-        graphMechanicIds: ['power.carve'],
-        tryThis: 'Carve right and match m: the pop takes b, to the right, where it would have taken a.',
-        build: () => room(['a:e a:e m:e m:e b:e b:e', 'c:t d:m c:t d:m e:b e:b', 'x:e y:e x:e y:e z:t z:t'], { level: 25, misses: 4, streak: 3, run: { holdLinks: 4 } }),
-        script: [
-            { step: { do: 'carve', direction: 'right' }, says: 'two links aim the pop right', expect: (r) => (r.carveDirection === 'right' && r.holdLinks === 2 && r.turnsThisFloor === 0 ? null : `carve ${String(r.carveDirection)}, links ${String(r.holdLinks)}, turns ${r.turnsThisFloor}`) },
-            {
-                step: { do: 'match', pairKey: 'm' },
-                says: 'the pop takes the pair to the right, and the carve is spent',
-                expect: (r) => (carvedGone(r, 'b') && !carvedGone(r, 'a') && r.carveDirection == null ? null : `a gone ${carvedGone(r, 'a')}, b gone ${carvedGone(r, 'b')}, carve ${String(r.carveDirection)}`)
-            }
-        ]
-    },
-    {
-        id: 'carve-no-target',
-        title: 'Carve has no target',
-        mechanic: 'A carve with nothing on its side still spends its links: the pop falls back to its plain order, and the carve is gone.',
-        graphMechanicIds: ['power.carve'],
-        tryThis: 'Carve up from the top row and match m: the pop takes a as it always would.',
-        build: () => room(['a:e a:e m:e m:e b:e b:e', 'c:t d:m c:t d:m e:b e:b', 'x:e y:e x:e y:e z:t z:t'], { level: 25, misses: 4, streak: 3, run: { holdLinks: 4 } }),
-        script: [
-            { step: { do: 'carve', direction: 'up' }, says: 'the carve points off the board', expect: (r) => (r.carveDirection === 'up' ? null : `carve ${String(r.carveDirection)}`) },
-            {
-                step: { do: 'match', pairKey: 'm' },
-                says: 'the plain pop takes a, and the carve is spent all the same',
-                expect: (r) => (carvedGone(r, 'a') && !carvedGone(r, 'b') && r.carveDirection == null && r.carvesSpentThisFloor === 1 ? null : `a gone ${carvedGone(r, 'a')}, b gone ${carvedGone(r, 'b')}, carve ${String(r.carveDirection)}`)
-            }
-        ]
-    },
+    mechanicBlockSlot('power.carve'),
     {
         id: 'carve-through-hold',
         title: 'A carve waits through the Hold',
@@ -1616,44 +1499,7 @@ const BASE_TEST_HALL_ROOMS: readonly TestHallRoom[] = assembleList<TestHallRoom>
             }
         ]
     },
-    {
-        id: 'verb-staircase-hold',
-        title: 'The Hold on floor 5',
-        mechanic: 'From rules 89 the Hold comes on floor 5, Carve on floor 7 and Reprise on floor 11: the deep verbs climb the Gate, and each is named on the floor it arrives.',
-        graphMechanicIds: ['power.hold'],
-        tryThis: 'On floor 5, with six links, Hold and match the fire pair a: Release breaks the fire beside it.',
-        build: () => room(['a:e b:e c:e d:t', 'a:e b:e c:e d:t', 'e:m f:b g:m h:b', 'e:m f:b g:m h:b'], { level: 5, misses: 4, streak: 6, run: { holdLinks: 6 } }),
-        script: [
-            { step: { do: 'hold' }, says: 'floor 5 has the Hold, and six links arm it', expect: (r) => (r.holding && verbArrivingOn(r) === 'hold' ? null : `holding ${String(r.holding)}, arriving ${String(verbArrivingOn(r))}`) },
-            { step: { do: 'match', pairKey: 'a' }, says: 'a held match', expect: (r) => (heldPairCount(r) === 1 ? null : `held ${heldPairCount(r)}`) },
-            {
-                step: { do: 'release' },
-                says: 'the release breaks what the held pair reaches',
-                expect: (r, b) => (r.board!.matchedPairs - b.board!.matchedPairs >= 1 && !r.holding ? null : `popped ${r.board!.matchedPairs - b.board!.matchedPairs}`)
-            }
-        ]
-    },
-    {
-        id: 'hold-miss-halves',
-        title: 'A miss halves the hold',
-        mechanic: 'A miss while holding drops the oldest half of the held pairs; the stack never empties.',
-        graphMechanicIds: ['power.hold'],
-        tryThis: 'Hold, match a and d, then miss: one held pair is left, the newest.',
-        build: () => room(['a:e b:e c:e d:t', 'a:e b:e c:e d:t', 'e:m f:b g:m h:b', 'e:m f:b g:m h:b'], { level: 13, misses: 4, streak: 6, run: { holdLinks: 6 } }),
-        script: [
-            { step: { do: 'hold' }, says: 'the Hold starts', expect: (r) => (r.holding ? null : 'the Hold did not start') },
-            { step: { do: 'match', pairKey: 'a' }, says: 'one held', expect: (r) => (heldPairCount(r) === 1 ? null : `held ${heldPairCount(r)}`) },
-            { step: { do: 'match', pairKey: 'd' }, says: 'two held', expect: (r) => (heldPairCount(r) === 2 ? null : `held ${heldPairCount(r)}`) },
-            {
-                step: { do: 'missAny' },
-                says: 'the miss drops the oldest half: d is left, still held',
-                expect: (r) => {
-                    const left = r.heldSeedIds ?? [];
-                    return r.holding && left.length === 2 && left.every((id) => id.startsWith('d-')) ? null : `held ${left.join(',')}`;
-                }
-            }
-        ]
-    },
+    mechanicBlockSlot('power.hold'),
     {
         id: 'hold-last-pair',
         title: 'Hold the last pair',

@@ -430,30 +430,9 @@ export const SYSTEM_REFINEMENT_LEDGER: readonly SystemRefinementEntry[] = assemb
         counter: 'deep.masksDropped',
         note: 'Rules 116 census (2026-11-30): 0.611 x 1.26 with one upgrade path. Rules 114 census (2026-11-29): 0.589 x 1.26 with the relic pool seam. Rules 113 census (2026-11-29): 0.623 x 1.32 with the stop’s choices. Rules 112 census (2026-11-29): 0.625 x 1.25 with the streak relics. Rules 110 census (2026-11-28): 0.620 x 1.26 with the relic rework. Rules 109 census (2026-11-27): 0.612 x 1.31 with relics that decide the run. Rules 108 census (2026-11-09): 0.614 x 1.26 with the Turncoat retired. Rules 106 census (2026-10-30): 0.583 with the combo that pays. Rules 105 census (2026-10-29): 0.589 with the crawl retired. Rules 103 census (2026-10-28): 0.571 with relics that awaken. Rules 102 census (2026-10-28): 0.609 with fusions. Rules 100 census (2026-10-28): 0.594 with the stop and relics that grow. Rules 99 census (2026-10-27): 0.607 with the Flurry. Rules 98 census (2026-10-27): 0.645 with rule floors grown by depth. Rules 96 census (2026-10-26): 0.630 with Triples. Rules 95 census (2026-10-26): 0.636 with Element pairs. Rules 94 census (2026-10-25): 0.627 with the match rules. Rules 93 census (2026-10-25): 0.638 on the forty-floor Descent. Rules 92 census (2026-10-25): 0.650 after the omens began to grow with the runs played. Rules 91 census (2026-10-25): 0.648 after the Hold release learned to burst. Rules 90 census (2026-10-24): 0.646 after each run took its own Gate. Rules 89 census (2026-10-24): 0.605 after the verb staircase. Deep census (2026-10-24, `deep-census.ts`: the reference player in its realm, at a Depth that walks the ladder, to floor 66; the verbs by the planned player): 0.610 of a run’s floors. Rules 88 census (2026-10-24): 0.563 after the meteor-wall reseed. Masks (2026-10-21, DGE-016, rules 80): from the Deep two cards a floor (three from floor 33) wear a back of an element not their own until first turned; never both cards of a pair. The lie lives only in the player-visible board, as a Turncoat\u2019s dealt element does, so every rule reads the true element. The Unmasking Glass evolution drops them all as the floor is dealt. The plan\u2019s Dread price (6) became a floor count: no priced table was ever built.'
     },
-    {
-        id: 'power.reprise',
-        verdict: 'changed',
-        generation: 286,
-        present: ['canReprise', 'recordRepriseTurn', 'repriseTurnsFor', 'verbReached'],
-        counter: 'deep.reprises',
-        note: 'Rules 114 census (2026-11-29): 0.826 with the relic pool seam. Rules 96 census (2026-10-26): 0.824 with Triples. Rules 94 census (2026-10-25): 0.826 with the match rules. Rules 93 census (2026-10-25): 0.822 on the forty-floor Descent. Rules 92 census (2026-10-25): 0.848 after the omens began to grow with the runs played. Rules 91 census (2026-10-25): 0.846 after the Hold release learned to burst. Rules 89 census (2026-10-24): 0.847 after the verb staircase. Deep census (2026-10-24, `deep-census.ts`: the reference player in its realm, at a Depth that walks the ladder, to floor 66; the verbs by the planned player): 0.394 of a run’s floors. Reprise (2026-10-22, DGE-019, rules 83): from the Abyss, once a floor, the last three turns pay again in order - each match its score and a chain link, each miss its miss and the chain. No card moves, no turn counts. The owner chose replaying outcomes over cells or cards. The Echo Chamber evolution replays five and is live.'
-    },
-    {
-        id: 'power.carve',
-        verdict: 'changed',
-        generation: 282,
-        present: ['canCarve', 'spendCarveOnPop', 'onCarvedSide', 'CARVE_LINKS', 'CARVE_BURST_EXTRA_PAIRS'],
-        counter: 'deep.carvesSpent',
-        note: 'Rules 115 census (2026-11-30): 0.609 x 0.95 with the trait charges. Rules 114 census (2026-11-29): 0.639 x 0.97 with the relic pool seam. Rules 113 census (2026-11-29): 0.621 x 0.96 with the stop’s choices. Rules 112 census (2026-11-29): 0.603 x 0.90 with the streak relics. Rules 110 census (2026-11-28): 0.643 x 0.96 with the relic rework. Rules 109 census (2026-11-27): 0.600 x 0.93 with relics that decide the run. Rules 108 census (2026-11-09): 0.596 x 0.92 with the Turncoat retired. Rules 106 census (2026-10-30): 0.616 with the combo that pays. Rules 105 census (2026-10-29): 0.612 with the crawl retired. Rules 103 census (2026-10-28): 0.598 with relics that awaken. Rules 102 census (2026-10-28): 0.601 with fusions. Rules 101 census (2026-10-28): 0.625 with the build that pays. Rules 99 census (2026-10-27): 0.592 with the Flurry. Rules 98 census (2026-10-27): 0.605 with rule floors grown by depth. Rules 97 census (2026-10-27): 0.654 with Sequences. Rules 96 census (2026-10-26): 0.649 with Triples. Rules 95 census (2026-10-26): 0.607 with Element pairs. Rules 94 census (2026-10-25): 0.618 with the match rules. Rules 93 census (2026-10-25): 0.639 on the forty-floor Descent. Rules 92 census (2026-10-25): 0.699 after the omens began to grow with the runs played. Rules 91 census (2026-10-25): 0.693 after the Hold release learned to burst. Rules 90 census (2026-10-24): 0.663 after each run took its own Gate. Rules 89 census (2026-10-24): 0.633 after the verb staircase. Deep census (2026-10-24, `deep-census.ts`: the reference player in its realm, at a Depth that walks the ladder, to floor 66; the verbs by the planned player): 0.485 of a run’s floors. Carve (2026-10-21, DGE-015, rules 79): from the Deep, two links of the Hold\u2019s meter aim the next pop. A realm\u2019s reaction burst takes the pairs on the carved side first and one pair more of each element; a contact pop takes the carved side first under its cap and walks one more step along the axis. A held match pops nothing, so a carve waits through the Hold and shapes the release. A carve with nothing on its side is spent by the plain pop. Never a turn or a miss.'
-    },
-    {
-        id: 'power.hold',
-        verdict: 'changed',
-        generation: 276,
-        present: ['startHold', 'releaseHold', 'applyHoldTurn', 'heldSeedIds', 'HOLD_METER_SEGMENTS'],
-        counter: 'deep.holdReleases',
-        note: 'Rules 116 census (2026-11-30): 0.600 x 0.74 with one upgrade path. Rules 115 census (2026-11-30): 0.612 x 0.73 with the trait charges. Rules 114 census (2026-11-29): 0.596 x 0.73 with the relic pool seam. Rules 113 census (2026-11-29): 0.583 x 0.71 with the stop’s choices. Rules 110 census (2026-11-28): 0.592 x 0.72 with the relic rework. Rules 106 census (2026-10-30): 0.621 with the combo that pays. Rules 105 census (2026-10-29): 0.630 with the crawl retired. Rules 102 census (2026-10-28): 0.616 with fusions. Rules 101 census (2026-10-28): 0.609 with the build that pays. Rules 100 census (2026-10-28): 0.620 with the stop and relics that grow. Rules 99 census (2026-10-27): 0.578 with the Flurry. Rules 98 census (2026-10-27): 0.569 with rule floors grown by depth. Rules 97 census (2026-10-27): 0.596 with Sequences. Rules 96 census (2026-10-26): 0.603 with Triples. Rules 95 census (2026-10-26): 0.591 with Element pairs. Rules 94 census (2026-10-25): 0.587 with the match rules. Rules 93 census (2026-10-25): 0.585 on the forty-floor Descent. Rules 92 census (2026-10-25): 0.655 after the omens began to grow with the runs played. Rules 91 census (2026-10-25): 0.628 after the Hold release learned to burst. Rules 90 census (2026-10-24): 0.668 after each run took its own Gate. Rules 89 census (2026-10-24): 0.634 after the verb staircase. Deep census (2026-10-24, `deep-census.ts`: the reference player in its realm, at a Depth that walks the ladder, to floor 66; the verbs by the planned player): 0.611 of a run’s floors. The Hold (2026-10-20, DGE-008): from floor 13, six links of the chain arm it; held matches score and cast as ever but keep their pops, and the release fires every held pair\u2019s break at once, one per suit, at the chain the run holds then, the multiplier applied once per break. A miss halves the stack (the oldest half), never empties it. The probe before it (BALANCE_NOTES) found it cannot raise the late pop share - deferring a pop takes targets from it - and the owner chose to build it as planned, a verb of timing and score.'
-    },
+    mechanicBlockSlot('power.reprise'),
+    mechanicBlockSlot('power.carve'),
+    mechanicBlockSlot('power.hold'),
     mechanicBlockSlot('hazard.endless_rent'),
     mechanicBlockSlot('hazard.cartographer'),
     mechanicBlockSlot('hazard.keeper'),
@@ -466,34 +445,10 @@ export const SYSTEM_REFINEMENT_LEDGER: readonly SystemRefinementEntry[] = assemb
         counter: 'deep.dreadAwake',
         note: 'Rules 93 census (2026-10-25): 0.612 on the forty-floor Descent. Deep census (2026-10-24, `deep-census.ts`: the reference player in its realm, at a Depth that walks the ladder, to floor 66; the verbs by the planned player): 0.730 of a run’s floors. Dread (2026-10-19, DGE-003): one number, three per floor multiplied by 1.15 for every raging floor and 1.05 for every wild floor entered, read as eight named tiers from Quiet to It is coming, the next always named on the run bar before it arrives. Realm severities are seeded at each clear and a sway tip keeps the severity, so play never moves it; it never falls, and past the last tier it counts doublings. The priced composition arrives with DGE-009, whose board builder spends it, in one rules bump.'
     },
-    {
-        id: 'inventory.still_bell_charge',
-        verdict: 'changed',
-        generation: 272,
-        present: ['canRingStillBell', 'applyStillBell', 'stillBellCharges', 'realm.stilled'],
-        note: 'The Still Bell (2026-10-19), the fourth curio item and the owner\u2019s neutralizer: on a realm floor with nothing face up and cards held, every frozen, snowed, vined or burning card is let go at once, and the realm answers with one strike of its everyday weather on top of its clock, which keeps its count. A freed fire or vine pays nothing. Its effect is a still white ring and a breath of vapour on each card let go, then the answer sparking in the realm\u2019s colour, over a long hand bell on A.'
-    },
-    {
-        id: 'inventory.storm_glass_charge',
-        verdict: 'changed',
-        generation: 271,
-        present: ['canBreakStormGlass', 'applyStormGlass', 'callRealmWeather', 'stormGlassCharges'],
-        note: 'The Storm Glass (2026-10-18), the second curio item and the owner\u2019s arena trigger: on a realm floor with nothing face up it calls the realm\u2019s peak now - whiteout, firestorm, springtide, thunderclap, bloom - on top of the clock, which keeps its count. On calm and wild floors, where the clock never runs, it is the only weather there is. A called storm blows at least as hard as a raging one and is struck again if it found nothing (fire that only met its own kind charges those cards instead); the cards a moving storm moved stay lit until the next flip. Its effect is glass shards and the realm\u2019s light on every card it reached, a bolt running card to card, and a high shatter over a rolling storm.'
-    },
-    {
-        id: 'findable.curio',
-        verdict: 'changed',
-        generation: 270,
-        present: ['curioReplacesGlint', 'claimCurio', 'CURIO_GLINT_SHARE', 'lastCurioDrop'],
-        note: 'The Curio (2026-10-18): the owner asked for more items that do interesting and different things. With no store screen, items reach the player on the board: a fifth of the score glints from floor 2 on are Curios, on their own seeded roll so no other pickup moves, and matching one puts a curio item in hand with an epic drop. One pickup carries every curio item, so the next items need no new marker.'
-    },
-    {
-        id: 'inventory.crucible_charge',
-        verdict: 'changed',
-        generation: 270,
-        present: ['crucibleTargetTileId', 'applyCrucible', 'crucibleCharges', 'board.transmuted'],
-        note: 'The Crucible (2026-10-18), the first curio item: aimed at the one face-up card, it melts that pair (no turn, miss or score, never the last pair) and recasts every other face-down pair of its element as the element it puts out, new faces shuffled among the same cells. The pro is a free pair and a board leaning to another element; the con is that everything memorised about that element is gone. Its effect melts the pair its element\u2019s way and runs a wave of the new element across the recast cards, with a molten hiss and an A-E chime.'
-    },
+    mechanicBlockSlot('inventory.still_bell_charge'),
+    mechanicBlockSlot('inventory.storm_glass_charge'),
+    mechanicBlockSlot('findable.curio'),
+    mechanicBlockSlot('inventory.crucible_charge'),
     {
         id: 'inventory.meteor_charge',
         verdict: 'changed',
@@ -643,21 +598,9 @@ export const SYSTEM_REFINEMENT_LEDGER: readonly SystemRefinementEntry[] = assemb
         present: ['STORE_STOP_EVERY_FLOORS', 'isStoreStopFloor', 'buyStoreItem', 'STOP_RELIC_OFFER', 'evolveAtStop', 'STOP_CHOICE_FROM', 'drawStopShelf', 'RELIC_RARITY', 'RELIC_WORKS_WITH', 'worksWithHeld', 'stopRerollPrice', 'relicSellValue', 'rerollStopShelf', 'sellRelic', 'setAsideRelic', 'stopShelfRelics'],
         note: 'Rules 113 (2026-11-29, ST-3): every stop a real choice. The shelf draws three relics by rarity (70/25/5 at the Gate, rising to 50/30/20 in Endless), never one held, and swaps the last for one that works with the build when none does; a reroll costs the spec’s 2 gold +1 per reroll scaled like relic prices (18, 27, 36 at the Gate); a relic sells for half the gold paid for it and its ranks, freeing the slot; one shelf relic can be set aside to the next stop. In the 200-seed ablation the store is worth +4.14 floors to the average player (+3.46 at rules 112) and +9.50 to the careful one, and careful runs ending with over two stops of gold fell from 26% to 3%. Rules 100 (2026-10-28): the stop is the player’s again - the automatic camp (rules 61) stops buying, and every third floor the stop opens with misses, a peek, a bomb and three relics drawn from the seed out of twelve, and any evolution on offer; Descend goes on. Before it every deep run bought the same four relics (240 over 60 careful soak runs). Rules 58 replace elemental purchases with camp every third floor. Gold buys three ranked run upgrades or misses, peeks and bombs. Descriptions show each next benefit and exact shortfall. The practice room buys Long Look; the soak verifies spending and the new economy.'
     },
-    {
-        id: 'power.bomb',
-        verdict: 'changed',
-        generation: 261,
-        present: ['bombTargetTileId', 'applyBomb', 'bombCharges'],
-        note: 'Rules 51 start normal runs with one bomb. Aim it with one face-up card, and its pair goes with no turn, miss or score, never the floor’s last pair. Rules 58 camps replenish bombs with gold; rules 55–57 retain their historical elemental economy. The soak holds every bomb to costing exactly one charge.'
-    },
+    mechanicBlockSlot('power.bomb'),
     mechanicBlockSlot('power.sweep'),
-    {
-        id: 'power.inscribe',
-        verdict: 'changed',
-        generation: 294,
-        present: ['INSCRIBE_TRAITS', 'inscribeBlocked', 'applyInscribe', 'recordSighting', 'sightedTileIds', 'inscribeCharges'],
-        note: 'Rules 115 (2026-11-30, ST-5): an Inscription writes Echo, Conduit or Stasis onto a plain face-down pair both of whose cards the player turned this floor (a flip or a peek; the study does not count), and the pair then plays by that trait and feeds the relics that read it. Heavy is left out: it only adds a life at risk, which the Lead Apron merely refunds. The soak holds every inscription to a seen pair and a trait it may write.'
-    },
+    mechanicBlockSlot('power.inscribe'),
     {
         id: 'inventory.relics',
         verdict: 'changed',

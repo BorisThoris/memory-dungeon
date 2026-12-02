@@ -76,9 +76,9 @@ export const MECHANIC_DEEP_CENSUS_COUNTERS: Record<string, readonly string[]> = 
     'progression.depths': ['deep.depthRules'],
     'hazard.endless_rent': mechanicBlockSlot('hazard.endless_rent'),
     'progression.boss_reward': ['deep.bossRewards'],
-    'power.hold': ['deep.holdReleases'],
-    'power.carve': ['deep.carvesSpent'],
-    'power.reprise': ['deep.reprises']
+    'power.hold': mechanicBlockSlot('power.hold'),
+    'power.carve': mechanicBlockSlot('power.carve'),
+    'power.reprise': mechanicBlockSlot('power.reprise')
 }, MECHANIC_BLOCKS, (block) => ('deepCounters' in block.census ? [block.id, block.census.deepCounters] : null));
 
 /**
@@ -233,10 +233,7 @@ export const MECHANIC_CENSUS_EXEMPTIONS: Record<string, MechanicCensusExemption>
         generation: 262,
         reason: 'The census players never shop, so a row would read zero on a working store. The whole-run soak shops at every stop it reaches, rerolls, sells and sets aside and counts each, and the store-stop, stop-reroll, stop-sell, stop-hold and stop-synergy hall rooms walk them.'
     },
-    'power.bomb': {
-        generation: 262,
-        reason: 'Bombs are only bought at the store and the census players never shop. The whole-run soak throws them and requires one to land; two test hall rooms walk the aim and the last-pair guard.'
-    },
+    'power.bomb': mechanicBlockSlot('power.bomb'),
     'inventory.relic_evolutions': {
         generation: 295,
         reason: 'Retired from rules 116: no new run offers an evolution and no blueprint drops, so the deep census counter that watched them was removed. A run begun before keeps them; the soak requires that none is bought and no blueprint drops at rules 116, and the evolution-at-camp and no-evolution-at-116 rooms walk both sides.'
@@ -246,10 +243,7 @@ export const MECHANIC_CENSUS_EXEMPTIONS: Record<string, MechanicCensusExemption>
         reason: 'Ranked offers are only bought at the store and the census players never shop. The whole-run soak counts the ranked relics bought by rarity and holds each purchase to its offer, and the stop-rarity-rank and stop-no-held-ranks rooms walk the offer and the missing ranks row.'
     },
     'power.sweep': mechanicBlockSlot('power.sweep'),
-    'power.inscribe': {
-        generation: 294,
-        reason: 'Inscriptions are only bought at the store and ask for pairs the player has turned, which the census players never track. The whole-run soak buys and spends them and requires both, and the inscribe and inscribe-unseen rooms walk the mark and its refusals.'
-    },
+    'power.inscribe': mechanicBlockSlot('power.inscribe'),
     'hazard.void_spew': mechanicBlockSlot('hazard.void_spew'),
     'board.turncoat_pair': {
         generation: 265,
@@ -293,22 +287,10 @@ export const MECHANIC_CENSUS_EXEMPTIONS: Record<string, MechanicCensusExemption>
         generation: 268,
         reason: 'Alchemy answers elements on realm floors, and the census builds realm-free floors to measure the pair curve. The whole-run soak counts empowered and neutralized cards across its runs and requires both, and the kin and counter rooms in the test hall walk a card drinking frost and paying for it and a fire card melting a frostbite.'
     },
-    'findable.curio': {
-        generation: 270,
-        reason: 'A Curio is a score glint turned over by its own roll, and the census counts findables claimed as one channel. The whole-run soak requires Curios to be claimed across its runs, and the curio room in the test hall walks a claim putting a crucible in hand.'
-    },
-    'inventory.crucible_charge': {
-        generation: 270,
-        reason: 'Crucibles come only from Curios and are aimed by the player; the census players never spend one. The whole-run soak uses every crucible it is given and holds each to one charge and one more pair gone, and two hall rooms walk the melt and the last-pair guard.'
-    },
-    'inventory.storm_glass_charge': {
-        generation: 271,
-        reason: 'Storm glasses come only from Curios and are broken by the player; the census players never spend one. The whole-run soak breaks every glass it is given and holds each to one charge with the weather clock untouched, and two hall rooms walk a called springtide and the glass dark off a realm.'
-    },
-    'inventory.still_bell_charge': {
-        generation: 272,
-        reason: 'Still bells come only from Curios and are rung by the player when the realm holds cards; the census players never ring one. The whole-run soak rings every bell it can and holds each to one charge with the clock untouched, and two hall rooms walk a thaw answered by a blizzard and a bell with nothing to free.'
-    },
+    'findable.curio': mechanicBlockSlot('findable.curio'),
+    'inventory.crucible_charge': mechanicBlockSlot('inventory.crucible_charge'),
+    'inventory.storm_glass_charge': mechanicBlockSlot('inventory.storm_glass_charge'),
+    'inventory.still_bell_charge': mechanicBlockSlot('inventory.still_bell_charge'),
     'board.element_resonance': {
         generation: 269,
         reason: 'Resonance, the streak and the reactions live on realm floors, and the census builds realm-free floors to measure the pair curve. The whole-run soak requires a reaction, a stack past five, a card holding more than one charge and a realm deeper than the old cap of three, and checks every turn that a reaction spent a primed streak; eight test hall rooms walk the stacks, each of the six reactions and a deep realm striking back.'
