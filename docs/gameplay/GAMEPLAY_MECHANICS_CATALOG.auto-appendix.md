@@ -1,13 +1,13 @@
 # Gameplay mechanics — machine snapshot
 
-**Generated:** 2026-12-02T15:43:30.239Z
+**Generated:** 2026-12-02T18:13:56.789Z
 
 > Regenerate with `yarn docs:mechanics-appendix`. Do not edit by hand.
 
 | Constant / count | Value |
 | --- | --- |
 | `GAME_RULES_VERSION` | 116 |
-| `ENCYCLOPEDIA_VERSION` | 148 |
+| `ENCYCLOPEDIA_VERSION` | 149 |
 | Mutator entries (`MUTATOR_CATALOG`) | 13 |
 | Achievement entries (`ACHIEVEMENT_CATALOG`) | 31 |
 | `GameMode` codex ids | endless |

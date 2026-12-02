@@ -73,7 +73,7 @@ describe('realm weather', () => {
         expect(result.events).toEqual([]);
     });
 
-    it('frost: a miss freezes both cards, and a frozen card cannot be turned until the ice goes', () => {
+    it('frost: a miss freezes both cards with their partners (a cohort of four), and a frozen card cannot be turned until the ice goes', () => {
         const b = board(sixteen());
         const result = turn(runIn('frost'), b, 'miss', ['a1', 'b1'], 1);
         const a1 = result.board.tiles.find((t) => t.id === 'a1')!;

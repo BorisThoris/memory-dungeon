@@ -44,7 +44,7 @@ import { GAME_RULES_VERSION } from './contracts';
 import { descentLengthFor, lastLevelForDescentFloor, levelForDescentFloor } from './descent-length-rules';
 
 /** Monotonic reference doc version (increment when the encyclopedia meaningfully changes). */
-export const ENCYCLOPEDIA_VERSION = 148 as const;
+export const ENCYCLOPEDIA_VERSION = 149 as const;
 
 /** A floor the rules were written for, as the run numbers it today (`descent-length-rules.ts`: forty floors from rules 93). */
 const floorOf = (descentFloor: number): number => levelForDescentFloor(descentFloor, GAME_RULES_VERSION);
@@ -860,7 +860,7 @@ export const ENCYCLOPEDIA_PICKUP_AND_BOARD_TOPICS: readonly EncyclopediaTopic[] 
         title: tr.s('Realms and their weather'),
         description:
             tr.s('Every floor is in a **realm**. On a calm or wild floor the realm is the place - its look, its sound, which element reaches furthest - and everything that happens to the board comes from your matches (see **The elements**). On a **raging** floor the realm also plays the board with you: its weather comes on a clock you wind yourself - every few turns, match or miss - and the chip at the top says how many turns are left. ') +
-            tr.s('**The Frozen Reach**: a miss freezes both cards it showed for two turns, and a frozen card cannot be turned; a **blizzard** slides one row of face-down cards with the wind and snows their backs over, so their suits cannot be read until you turn them. ') +
+            tr.s('**The Frozen Reach**: a miss can freeze the cards it showed for two turns (three when raging), and the ice never holds a lone card: each frozen card takes its partner with it, at least two whole pairs freeze together, and another pair is always left free. A fire card never freezes, and a frost card drinks the cold instead. A frozen card cannot be turned; a **blizzard** slides one row of face-down cards with the wind and snows their backs over, so their suits cannot be read until you turn them. ') +
             tr.s('**The Cinder Deep**: **wildfire** lights a card on a three-turn fuse. Match it and its partner in time and the fire is **doused** for two gold; let the fuse run out and it burns a gold and spreads to a neighbour. ') +
             tr.s('**The Drowned Vault**: the **current** runs one column of face-down cards down a step, the bottom card to the top, and sweeps across the room. ') +
             tr.s('**The Thunder Spire**: **lightning** swaps two face-down cards and leaves both lit until your next flip - what it shows you is where they landed. ') +

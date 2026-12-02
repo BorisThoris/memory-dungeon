@@ -21,7 +21,7 @@ import { isStoreStopFloor, runGold, storeOffer } from '../src/shared/run-store-r
 import { playerVisibleBoard } from '../src/shared/player-visible-board';
 import { isTileFlipBlocked } from '../src/shared/realm-weather-rules';
 import { INFORMED_SOAK_PLAYERS, SOAK_PLAYERS, soakRun, type SoakPlayer } from '../src/shared/run-soak';
-import { playTestHallStep, TEST_HALL_ROOMS, type TestHallRoom, type TestHallStep } from '../src/shared/test-hall-rooms';
+import { playTestHallStep, testHallStepRefusal, TEST_HALL_ROOMS, type TestHallRoom, type TestHallStep } from '../src/shared/test-hall-rooms';
 
 // ---- Inputs --------------------------------------------------------------------------------------
 
@@ -399,11 +399,18 @@ const applyStep = (session: LabSession, step: TestHallStep): LabActResult => {
         throw new LabError('a step is an object with "do" (a TestHallStep, `test-hall-rooms.ts`)', { got: step });
     }
     const next = playTestHallStep(session.run, step);
-    if (next === null) return { ok: false, played: { step }, error: { kind: 'refused', message: 'the step could not be played (the rules refused it, or what it names is not there)' } };
+    if (next === null) {
+        // A turn step whose card the rules refuse (a frozen or vined card) fails whole in the hall (`playTestHallStep`):
+        // the lab names it as the half turn it would have been, with the card and the reason.
+        const refused = testHallStepRefusal(session.run, step);
+        return refused
+            ? { ok: false, played: { step }, error: { kind: 'half-turn', message: `the turn cannot be played whole: ${refused}` } }
+            : { ok: false, played: { step }, error: { kind: 'refused', message: 'the step could not be played (the rules refused it, or what it names is not there)' } };
+    }
     // A step that changed nothing is reported, not hidden (a new object can still hold the same run).
     const unchanged = next === session.run || JSON.stringify(next) === JSON.stringify(session.run);
-    // A turn step whose second flip the rules refused (a frozen card) comes back non-null with a card left up and no
-    // try counted: the hall cannot tell, so the lab says so.
+    // The hall now fails a turn step whose card the rules refuse (above). This stays as a backstop: a turn step that
+    // ever comes back with a card left up and no try counted is reported, not passed.
     const turnStep = step.do === 'turn' || step.do === 'miss' || step.do === 'gambit';
     const halfTurn = turnStep && next.status === 'playing' && (next.board?.flippedTileIds.length ?? 0) > 0 && next.stats.tries === session.run.stats.tries;
     session.run = next;
@@ -425,7 +432,10 @@ const walkRoom = (session: LabSession): LabActResult => {
     const lines = room.script.map((line, index) => {
         const before = session.run;
         const next = playTestHallStep(before, line.step);
-        if (next === null) return { line: index + 1, says: line.says, step: line.step, ok: false, problem: 'could not be played' };
+        if (next === null) {
+            const refused = testHallStepRefusal(before, line.step);
+            return { line: index + 1, says: line.says, step: line.step, ok: false, problem: `could not be played${refused ? ` (${refused})` : ''}` };
+        }
         session.run = next;
         session.actionsApplied += 1;
         const problem = line.expect(next, before);

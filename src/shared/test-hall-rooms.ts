@@ -288,6 +288,7 @@ export type TestHallRoomId =
     | 'session-stats'
     | 'journal'
     | 'realm-frostbite'
+    | 'realm-frost-cohort'
     | 'realm-blizzard'
     | 'realm-wildfire'
     | 'realm-burnout'
@@ -2382,7 +2383,7 @@ const BASE_TEST_HALL_ROOMS: readonly TestHallRoom[] = [
                         : `bones ${bones.join(',')}, shown ${r.lanternLitTileIds.join(',')}, trigger ${JSON.stringify(trigger)}`;
                 }
             },
-            { step: { do: 'turn', a: 'a-1', b: 'a-2' }, says: 'the partner, shown, is turned: a match, and the shown cards go back down', expect: (r) => (r.board!.tiles.filter((t) => t.pairKey === 'a').every((t) => t.state !== 'hidden') && r.lanternLitTileIds.length === 0 && r.stats.mismatches === 0 ? null : `a ${r.board!.tiles.filter((t) => t.pairKey === 'a').map((t) => t.state).join('/')}, shown ${r.lanternLitTileIds.join(',')}`) },
+            { step: { do: 'turn', a: 'a-1', b: 'a-2' }, says: 'the partner, shown, is turned after the face-up a-1: a match, and the shown cards go back down', expect: (r) => (r.board!.tiles.filter((t) => t.pairKey === 'a').every((t) => t.state !== 'hidden') && r.lanternLitTileIds.length === 0 && r.stats.mismatches === 0 ? null : `a ${r.board!.tiles.filter((t) => t.pairKey === 'a').map((t) => t.state).join('/')}, shown ${r.lanternLitTileIds.join(',')}`) },
             { step: { do: 'miss', a: 'c-1', b: 'd-1' }, says: 'the next Bone card turned shows nothing: once a floor', expect: (r, b) => (!newPoolTrigger(r, b, 'bone_heart') ? null : 'the Heart showed the Bone cards twice on one floor') }
         ]
     },
@@ -3937,10 +3938,44 @@ const BASE_TEST_HALL_ROOMS: readonly TestHallRoom[] = [
         tryThis: 'Miss a against b, then try to turn a: it is frozen. Two more turns and the ice is gone.',
         build: () => room(['a:m b:t c:t d:m', 'e:e f:b a:m b:t', 'c:t d:m e:e f:b'], { misses: 4, run: realmRun('frost', 'calm') }),
         script: [
-            { step: { do: 'miss', a: 'a-1', b: 'b-1' }, says: 'both cards freeze for two turns', expect: expectAll(frostIs('a-1', 2), frostIs('b-1', 2), realmEventIs('frostbite'), (r) => (r.realmFrozenThisFloor === 4 ? null : `frozen ${r.realmFrozenThisFloor}`)) },
+            { step: { do: 'miss', a: 'a-1', b: 'b-1' }, says: 'both cards freeze for two turns, each with its partner: two whole pairs', expect: expectAll(frostIs('a-1', 2), frostIs('b-1', 2), realmEventIs('frostbite'), (r) => (r.realmFrozenThisFloor === 4 ? null : `frozen ${r.realmFrozenThisFloor}`)) },
             { step: { do: 'flip', tileId: 'a-1' }, says: 'a frozen card will not turn', expect: (r) => ((r.board?.flippedTileIds.length ?? 0) === 0 ? null : 'the frozen card turned') },
             { step: { do: 'miss', a: 'c-1', b: 'd-1' }, says: 'a turn later the ice is thinner', expect: expectAll(frostIs('a-1', 1), frostIs('c-1', 1)) },
             { step: { do: 'miss', a: 'e-1', b: 'f-1' }, says: 'and then it is gone', expect: expectAll(frostIs('a-1', undefined), frostIs('b-1', undefined)) }
+        ]
+    },
+    {
+        id: 'realm-frost-cohort',
+        title: 'Frostbite takes whole pairs, and fire melts it',
+        mechanic: 'A miss in the Frozen Reach freezes no Fire card (fire melts frost) and no Frost card (it drinks the cold); the ice it lays covers at least two complete pairs of the cards it can hold, never one lone card, with another pair free.',
+        graphMechanicIds: ['board.realm_weather'],
+        tryThis: 'Miss the fire card a against the water card b: a stays free, and b freezes with its partner and the other water pair, all four for two turns. Miss frost against fire: neither freezes, and the frost card takes a charge.',
+        build: () => room(['a:e b:t c:b d:e', 'e:t f:b a:e b:t', 'c:b d:e e:t f:b'], { misses: 5, run: realmRun('frost', 'calm') }),
+        script: [
+            {
+                step: { do: 'miss', a: 'a-1', b: 'b-1' },
+                says: 'the fire card melts the frost; the water card freezes, and the ice takes both water pairs whole',
+                expect: expectAll(
+                    frostIs('a-1', undefined),
+                    frostIs('b-1', 2), frostIs('b-2', 2), frostIs('e-1', 2), frostIs('e-2', 2),
+                    realmEventIs('frostbite'),
+                    (r) => (r.realmFrozenThisFloor === 4 ? null : `frozen ${r.realmFrozenThisFloor}, expected the cohort's 4`),
+                    (r) => ((r.board?.tiles ?? []).filter((t) => (t.frost ?? 0) > 0).every((t) => t.suit === 'tide') ? null : 'a card that is not water froze'),
+                    (r) => ([...(r.lastRealmEvent?.tileIds ?? [])].sort().join() === 'b-1,b-2,e-1,e-2' ? null : `the frostbite named ${r.lastRealmEvent?.tileIds.join(',')}`)
+                )
+            },
+            {
+                step: { do: 'miss', a: 'c-1', b: 'd-1' },
+                says: 'frost against fire: neither freezes, the frost card drinks the cold, and the water pairs\' ice thins',
+                expect: expectAll(
+                    frostIs('c-1', undefined), frostIs('d-1', undefined),
+                    (r) => (tileCharge(tileById(r, 'c-1')!) === 1 ? null : `c-1 holds ${tileCharge(tileById(r, 'c-1')!)} charges, expected 1`),
+                    frostIs('b-1', 1), frostIs('e-2', 1),
+                    (r) => (r.realmFrozenThisFloor === 4 ? null : `frozen ${r.realmFrozenThisFloor}, expected still 4`)
+                )
+            },
+            { step: { do: 'miss', a: 'f-1', b: 'd-2' }, says: 'a turn later the ice is gone', expect: expectAll(frostIs('b-1', undefined), frostIs('b-2', undefined), frostIs('e-1', undefined), frostIs('e-2', undefined)) },
+            { step: { do: 'clear' }, says: 'every pair can be turned again, and the floor clears', expect: statusIs('levelComplete') }
         ]
     },
     {
@@ -4776,6 +4811,77 @@ export const TEST_HALL_ROOMS: readonly TestHallRoom[] = [...BASE_TEST_HALL_ROOMS
 const halvesOf = (run: RunState, pairKey: string): Tile[] =>
     (run.board?.tiles ?? []).filter((t) => t.pairKey === pairKey && t.state === 'hidden');
 
+/** Why the rules refuse to turn this card now, in words for a failing room. */
+const flipRefusedBecause = (run: RunState, tileId: string): string => {
+    const board = run.board;
+    const tile = board?.tiles.find((candidate) => candidate.id === tileId);
+    if (!board) return 'there is no board';
+    if (!tile) return `there is no card ${tileId}`;
+    if (board.flippedTileIds.includes(tileId)) return `${tileId} is already face up`;
+    if (tile.state !== 'hidden') return `${tileId} is ${tile.state}, not face down`;
+    if ((tile.frost ?? 0) > 0) return `${tileId} is frozen (${tile.frost} turn${tile.frost === 1 ? '' : 's'} of ice)`;
+    if (tile.vined === true) return `${tileId} is held by vines`;
+    if (board.flippedTileIds.length === 0 && run.stickyBlockIndex !== null && board.tiles[run.stickyBlockIndex]?.id === tileId) return `${tileId} is stuck (sticky fingers)`;
+    if (run.status !== 'playing') return `the run is ${run.status}, not waiting for a card`;
+    return `the turn has no room for ${tileId} (${board.flippedTileIds.length} card${board.flippedTileIds.length === 1 ? '' : 's'} already up)`;
+};
+
+/**
+ * Turns the cards one after another, or says which card the rules refused and why. `flipTile`
+ * hands back the run it was given whenever it refuses a card; a turn step that went on regardless
+ * left one card face up with no try counted (a frozen second card), and its room passed a step
+ * it never played.
+ */
+const flipEach = (run: RunState, tileIds: readonly string[]): { run: RunState; refused: null } | { run: null; refused: string } => {
+    // A card a `flip` step already turned this turn is the turn's own first card: the turn goes on from it.
+    const alreadyUp = new Set(run.board?.flippedTileIds ?? []);
+    let next = run;
+    for (const tileId of tileIds) {
+        if (alreadyUp.has(tileId)) continue;
+        const flipped = flipTile(next, tileId);
+        if (flipped === next) return { run: null, refused: `the rules refused card ${tileId}: ${flipRefusedBecause(next, tileId)}` };
+        next = flipped;
+    }
+    if (next === run) return { run: null, refused: `every card it names (${tileIds.join(', ')}) is already face up: there is nothing left to turn` };
+    return { run: next, refused: null };
+};
+
+/** Flip every card and resolve the turn, or `null` when any flip is refused: a turn is played whole or not at all. */
+const playWholeTurn = (run: RunState, tileIds: readonly string[]): RunState | null => {
+    const flipped = flipEach(run, tileIds).run;
+    return flipped ? resolveBoardTurn(flipped) : null;
+};
+
+/** The cards a turn-shaped step turns, in order, or `null` for a step that is not a plain turn. */
+const turnStepCards = (run: RunState, step: TestHallStep): readonly string[] | null => {
+    switch (step.do) {
+        case 'miss':
+        case 'turn':
+            return [step.a, step.b];
+        case 'gambit':
+            return [step.a, step.b, step.third];
+        case 'match': {
+            const [first, second] = halvesOf(run, step.pairKey);
+            return first && second ? [first.id, second.id] : null;
+        }
+        case 'wild': {
+            const joker = (run.board?.tiles ?? []).find((t) => t.pairKey === WILD_PAIR_KEY && t.state === 'hidden');
+            return joker ? [joker.id, step.tileId] : null;
+        }
+        default:
+            return null;
+    }
+};
+
+/**
+ * Why a step cannot be played, when it is a turn whose cards the rules refuse - `null` when the step
+ * is not a turn or its cards all turn. The walk and the game lab name the card and the reason.
+ */
+export const testHallStepRefusal = (run: RunState, step: TestHallStep): string | null => {
+    const cards = turnStepCards(run, step);
+    return cards ? flipEach(run, cards).refused : null;
+};
+
 /**
  * One step through the game's own functions, or `null` when the step cannot be played at all - a
  * pair already gone, a bomb with nothing to aim at. A step that silently did nothing would let a
@@ -4788,14 +4894,15 @@ export const playTestHallStep = (run: RunState, step: TestHallStep): RunState | 
             const greeted = greetFloorCurio(run);
             return greeted === run ? null : greeted;
         }
-        case 'match': {
-            const [first, second] = halvesOf(run, step.pairKey);
-            if (!first || !second) return null;
-            return resolveBoardTurn(flipTile(flipTile(run, first.id), second.id));
-        }
+        // A turn is played whole or not at all: a card the rules refuse (frozen, vined) fails the step.
+        case 'match':
         case 'miss':
         case 'turn':
-            return resolveBoardTurn(flipTile(flipTile(run, step.a), step.b));
+        case 'gambit':
+        case 'wild': {
+            const cards = turnStepCards(run, step);
+            return cards ? playWholeTurn(run, cards) : null;
+        }
         case 'flurry': {
             const held = flurryPress(run, step.a);
             if (held === run) return null;
@@ -4820,7 +4927,7 @@ export const playTestHallStep = (run: RunState, step: TestHallStep): RunState | 
             if (two.status !== 'playing' || pendingTripleKey(two.board) !== key) return null;
             const other = run.board!.tiles.find((tile) => tile.pairKey !== key && tile.state === 'hidden');
             const third = step.miss ? other : three[2];
-            return third ? resolveBoardTurn(flipTile(two, third.id)) : null;
+            return third ? playWholeTurn(two, [third.id]) : null;
         }
         case 'flip':
             return flipTile(run, step.tileId);
@@ -4900,12 +5007,6 @@ export const playTestHallStep = (run: RunState, step: TestHallStep): RunState | 
         case 'zoneResolve': {
             const next = resolveZone(run);
             return next === run ? null : next;
-        }
-        case 'gambit':
-            return resolveBoardTurn(flipTile(flipTile(flipTile(run, step.a), step.b), step.third));
-        case 'wild': {
-            const joker = (run.board?.tiles ?? []).find((t) => t.pairKey === WILD_PAIR_KEY && t.state === 'hidden');
-            return joker ? resolveBoardTurn(flipTile(flipTile(run, joker.id), step.tileId)) : null;
         }
         case 'buy':
             return buyStoreItem(run, step.item);
@@ -5021,7 +5122,8 @@ export const walkTestHallRoom = (hallRoom: TestHallRoom, runSeed: number | null 
         const before = run;
         const next = playTestHallStep(run, line.step);
         if (next === null) {
-            failures.push(`step ${index + 1} (${line.says}): could not be played - ${JSON.stringify(line.step)}`);
+            const refused = testHallStepRefusal(run, line.step);
+            failures.push(`step ${index + 1} (${line.says}): could not be played${refused ? ` (${refused})` : ''} - ${JSON.stringify(line.step)}`);
             return;
         }
         run = next;

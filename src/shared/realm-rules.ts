@@ -27,8 +27,9 @@ import { countDreadFloor } from './dread-rules';
  *   clock the player winds (resolved turns, match or miss), the way the restless floor does:
  *   a blizzard slides a row and snows the backs over, wildfire lights a card on a fuse, the tide
  *   runs a column down, lightning swaps two cards and leaves them lit, vines hold cards down;
- * - each realm also answers the player's own turns: a miss in the frost freezes the two cards it
- *   showed, a match beside a vine cuts it, a burning card matched in time is doused for gold;
+ * - each realm also answers the player's own turns: a miss in the frost freezes the cards it
+ *   showed that the cold can hold, each with its partner, in a cohort of at least two whole pairs
+ *   (`realm-hold-policy.ts`), a match beside a vine cuts it, a burning card matched in time is doused for gold;
  * - every card is made of its suit's element (`element-alchemy-rules.ts`): a card is untouched by
  *   its own element (it drinks it and is empowered) and by the one its element puts out, and the
  *   sway of the player's matches can turn the floor into another realm (`realm-sway-rules.ts`);

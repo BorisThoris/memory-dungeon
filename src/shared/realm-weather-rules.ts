@@ -40,7 +40,10 @@ import { weatherGuardedRecipeTileIds } from './secondary-objective-rules';
  *
  * 1. the sway of the player's matches may tip the realm (`realm-sway-rules.ts`), a reaction;
  * 2. the realm answers the turn: a match douses a burning card, cuts the vines beside it and
- *    shatters the ice beside it; a miss in the frost freezes the cards it showed, and a miss in any
+ *    shatters the ice beside it; a miss in the frost asks to freeze the cards it showed (a fire card
+ *    melts it, a frost card drinks it), and step 5's hold policy (`realm-hold-policy.ts`) makes the
+ *    ice whole pairs: each frozen card's partner and at least two pairs in all, with another pair
+ *    free, or no ice at all; a miss in any
  *    other realm at its raging pitch is struck back at (`resolveRealmBacklash`);
  * 2b. the matched group casts its element on the cards around it (`element-group-rules.ts`):
  *    Fire scorches, Water washes, Frost freezes, Grove entangles;
