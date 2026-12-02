@@ -23,7 +23,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { spawnSync } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
+import os from 'node:os';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.join(__dirname, '..');
@@ -264,11 +265,64 @@ const readSearchFile = (rel) => {
     }
 };
 
+/*
+ * One `rg` per asset basename, six hundred and more of them, took minutes one after another, and
+ * where rg is not installed every one of those spawns still failed slowly before the fallback ran
+ * (two minutes on the WSL VM, whose PATH walks every Windows directory over the 9P mount and ends in
+ * EACCES). So: ask once whether rg runs, and when it does, run the same searches a few at a time;
+ * they are independent and read-only, so the hits are the same. When it does not, every search used
+ * the in-process fallback anyway.
+ */
+const rgProbe = spawnSync('rg', ['--version'], { stdio: 'ignore', shell: false });
+const rgAvailable = rgProbe.error == null && rgProbe.status === 0;
+const rgFindsBasenameAsync = (basename) =>
+    new Promise((resolve) => {
+        const child = spawn('rg', ['-l', '--fixed-strings', '--glob', '!**/node_modules/**', basename, ...SEARCH_DIRS], {
+            cwd: root,
+            shell: false
+        });
+        let stdout = '';
+        child.stdout.setEncoding('utf8');
+        child.stdout.on('data', (chunk) => {
+            stdout += chunk;
+        });
+        child.on('error', () => resolve(null));
+        child.on('close', (status) => {
+            if (status === 0 && stdout) {
+                resolve(
+                    stdout
+                        .trim()
+                        .split('\n')
+                        .filter(Boolean)
+                        .map((line) => line.replace(/\\/g, '/'))
+                );
+            } else {
+                resolve(status === 1 ? [] : null);
+            }
+        });
+    });
+
+const rgHitsByBasename = new Map();
+if (rgAvailable) {
+    const basenames = [...new Set(allAssetPaths.map((assetAbs) => path.basename(assetAbs)))];
+    const width = Math.max(1, Math.min(8, os.availableParallelism()));
+    let next = 0;
+    await Promise.all(
+        Array.from({ length: width }, async () => {
+            while (next < basenames.length) {
+                const basename = basenames[next];
+                next += 1;
+                rgHitsByBasename.set(basename, await rgFindsBasenameAsync(basename));
+            }
+        })
+    );
+}
+
 for (const assetAbs of allAssetPaths) {
     const basename = path.basename(assetAbs);
     const selfRel = path.relative(root, assetAbs).replace(/\\/g, '/');
 
-    let hits = rgFindsBasename(basename);
+    let hits = !rgAvailable ? null : rgHitsByBasename.has(basename) ? rgHitsByBasename.get(basename) : rgFindsBasename(basename);
     if (hits === null) {
         hits = fallbackFindsBasename(basename);
     }

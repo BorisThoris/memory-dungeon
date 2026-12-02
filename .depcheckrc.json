@@ -5,6 +5,7 @@
         "@fontsource/cormorant-garamond",
         "@fontsource/lora",
         "@fontsource/source-sans-3",
+        "@typescript/native-preview",
         "cross-env",
         "rimraf"
     ]

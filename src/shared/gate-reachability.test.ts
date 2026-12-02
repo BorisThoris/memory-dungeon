@@ -30,6 +30,21 @@ describe('gate reachability', () => {
         expect(reachableFrom(scripts, 'fullcheck')).toEqual(new Set(['fullcheck', 'middle', 'deep']));
     });
 
+    it('follows the scripts the parallel gate runner is handed', () => {
+        const scripts = {
+            fullcheck: 'yarn gate:fast',
+            'gate:fast': 'node scripts/gate-run.mjs gate:serial other --no-cache',
+            'gate:serial': 'yarn audit:a && yarn audit:b',
+            'audit:a': 'tsx a.ts',
+            'audit:b': 'tsx b.ts',
+            other: 'echo other'
+        };
+
+        expect(reachableFrom(scripts, 'fullcheck')).toEqual(
+            new Set(['fullcheck', 'gate:fast', 'gate:serial', 'other', 'audit:a', 'audit:b'])
+        );
+    });
+
     it('reports a gate nothing reaches', () => {
         expect(
             findUnrunGates({ fullcheck: 'yarn lint', lint: 'eslint .', 'gate:orphan': 'node check.mjs' })

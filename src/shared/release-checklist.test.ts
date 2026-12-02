@@ -697,12 +697,13 @@ describe('release checklist', () => {
     });
 
     /*
-     * A minute, not the default ten seconds. The cascade row replays forty-eight seeds of the
-     * balance simulation, six seconds on an idle machine and more than ten under the full suite's
-     * load, and a verifier that fails on the machine's timing rather than the game's is noise.
+     * Three minutes, not the default. The cascade row replays forty-eight seeds of the balance
+     * simulation: six seconds on an idle machine, 40s alone on the shared WSL VM and more than 60s
+     * beside the full suite on every core (2026-12-02). A verifier that fails on the machine's timing
+     * rather than the game's is noise.
      */
     for (const [id, verify] of Object.entries(VERIFIERS)) {
-        it(`proves the "${id}" row is still true`, verify, 60_000);
+        it(`proves the "${id}" row is still true`, verify, 180_000);
     }
 
     it('renders every row into the generated document', () => {

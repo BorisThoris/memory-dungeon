@@ -39,3 +39,5 @@ steam_appid.txt.bak
 project-media/.captures/
 # Per-checkout Vite dependency cache (vite.config.mts cacheDir)
 .vite-cache/
+# Green-step records and per-step logs of scripts/gate-run.mjs and scripts/regen.mjs
+.gate-cache/

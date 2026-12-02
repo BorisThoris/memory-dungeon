@@ -38,5 +38,7 @@ describe('late floors keep the original cards and matching model',()=>{
         for(const tile of next.board!.tiles) if(tile.state==='hidden') remaining.set(tile.pairKey,(remaining.get(tile.pairKey)??0)+1);
         expect([...remaining.values()].every(count=>count===2)).toBe(true);
         expect(next.board!.meteorImpact!.cards).toBeGreaterThan(100);
-    },30000);
+        /* Building and checking 8192 cards is about 22s of one core on the shared VM alone, and more
+           beside a full parallel run; 30s timed out on the machine's load, not the game. */
+    },120_000);
 });

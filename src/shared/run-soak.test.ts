@@ -166,7 +166,9 @@ describe('the run soak', () => {
         expect(wild.some((report) => report.wildMatches > 0), 'no wild run ever played its joker').toBe(true);
         expect(wild.flatMap((report) => report.violations)).toEqual([]);
         expect(Object.keys(SOAK_INVARIANTS).length).toBeGreaterThanOrEqual(15);
-    });
+        /* Fifteen whole runs; beside a full parallel run the 30s default timed out. Its siblings
+           that play whole runs already take five minutes. */
+    }, 300_000);
 
     it('resolves a pair completed by an opener instead of stopping on two face-up cards', () => {
         const report = soakRun({ seed: 78_851, player: SOAK_PLAYERS.wild, playerName: 'wild', maxFloors: 40 });
