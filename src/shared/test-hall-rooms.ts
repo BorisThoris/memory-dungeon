@@ -49,7 +49,7 @@ import { dealMasks } from './mask-rules';
 import { dealSleepers } from './sleeper-rules';
 import { inSequenceOrder, pendingTripleKey } from './match-rule-rules';
 import { playerVisibleTile } from './player-visible-board';
-import { BLUEPRINT_ORDER, BOSS_WILD_GOLD, bossRewardFor, type BlueprintId } from './boss-reward-rules';
+import { BOSS_WILD_GOLD, bossRewardFor, type BlueprintId } from './boss-reward-rules';
 import { applyEvolution, availableEvolutions, EVOLUTIONS_RETIRED_FROM, MISERS_VAULT_GOLD } from './relic-evolution-rules';
 import { RARITY_RANKS_FROM, rankedOfferListedPrice } from './rarity-rank-rules';
 import { relicRank } from './run-relic-rules';
@@ -115,8 +115,6 @@ export type TestHallRoomId =
     | 'endless-rent-paid'
     | 'evolution-at-camp'
     | 'misers-vault'
-    | 'boss-doors'
-    | 'boss-raging-blueprint'
     | 'boss-wild-gold'
     | 'layers-pop-risen'
     | 'fold-cross'
@@ -238,7 +236,6 @@ export type TestHallRoomId =
     | 'silhouette'
     | 'floor-pay'
     | 'featured-streak'
-    | 'featured-streak-miss'
     | 'next-floor'
     | 'short-memorize'
     | 'dense-pickups'
@@ -936,41 +933,7 @@ const BASE_TEST_HALL_ROOMS: readonly TestHallRoom[] = assembleList<TestHallRoom>
             { step: { do: 'miss', a: 'a-1', b: 'c-1' }, says: 'once a floor: the second ends the run', expect: statusIs('gameOver') }
         ]
     },
-    {
-        id: 'boss-doors',
-        title: 'Doors before the boss',
-        mechanic: 'The clear before an act boss offers three doors again - calm, wild, raging - and the one you take is how hard the boss fights and what it gives.',
-        graphMechanicIds: ['progression.boss_reward'],
-        tryThis: 'Clear floor 23: three doors, each naming the boss reward behind it, and no realm picked for you.',
-        build: () => room(['a:e b:t', 'b:t a:e'], { level: 23, run: realmRun('storm', 'calm') }),
-        script: [
-            {
-                step: { do: 'clear' },
-                says: 'the clear before the boss offers three doors, one of each severity',
-                expect: (r) => {
-                    const doors = r.realmDoors ?? [];
-                    if (r.status !== 'levelComplete') return `status ${r.status}`;
-                    if (doors.length !== 3 || new Set(doors.map((door) => door.severity)).size !== 3) return `doors ${doors.map((door) => door.severity).join(',')}`;
-                    return r.nextRealm ? 'a realm was picked for the player' : null;
-                }
-            }
-        ]
-    },
-    {
-        id: 'boss-raging-blueprint',
-        title: 'A raging boss drops a blueprint',
-        mechanic: 'An act boss met behind the raging door drops the next blueprint, in order, whichever boss it is.',
-        graphMechanicIds: ['progression.boss_reward'],
-        tryThis: 'Clear the Deep\u2019s boss on raging with no blueprints yet: it drops the first, the Lantern of Recall.',
-        build: () => room(['a:e b:t', 'b:t a:e'], { level: 40, board: { floorTag: 'boss' }, run: { ...realmRun('storm', 'raging'), blueprints: [] } }),
-        script: [
-            {
-                step: { do: 'clear' },
-                says: 'the boss drops the first blueprint',
-                expect: (r) => (r.blueprints?.length === 1 && r.blueprints[0] === BLUEPRINT_ORDER[0] && r.lastBossReward?.kind === 'blueprint' ? null : `blueprints ${String(r.blueprints)}`)
-            }
-        ]
-    },
+    mechanicBlockSlot('progression.boss_reward'),
     {
         id: 'boss-wild-gold',
         title: 'A wild boss pays gold',
@@ -2650,31 +2613,7 @@ const BASE_TEST_HALL_ROOMS: readonly TestHallRoom[] = assembleList<TestHallRoom>
             }
         ]
     },
-    {
-        id: 'featured-streak-miss',
-        title: 'The objective streak, missed',
-        mechanic: 'Clearing a floor without its featured objective takes two off the objective streak.',
-        graphMechanicIds: ['objective.featured_streak'],
-        tryThis: 'Your streak is three and the floor features Flip par. Miss three times, then clear: over par, the streak drops to one.',
-        build: () => room(['a:e b:t c:m d:b', 'e:e f:t a:e b:t', 'c:m d:b e:e f:t'], { run: { featuredObjectiveStreak: 3 }, board: { featuredObjectiveId: 'flip_par' } }),
-        script: [
-            { step: { do: 'miss', a: 'a-1', b: 'b-1' }, says: 'a miss', expect: missesAre(2) },
-            { step: { do: 'miss', a: 'c-1', b: 'd-1' }, says: 'a miss', expect: missesAre(1) },
-            { step: { do: 'miss', a: 'e-1', b: 'f-1' }, says: 'a miss', expect: missesAre(0) },
-            {
-                step: { do: 'clear' },
-                says: 'over par: no objective, no kicker, the streak falls by two',
-                expect: (r) => {
-                    const result = r.lastLevelResult;
-                    if (r.status !== 'levelComplete' || !result) return `status ${r.status}`;
-                    if ((result.turnsTaken ?? 0) <= (result.parTurns ?? 0)) return `took ${result.turnsTaken}, inside a par of ${result.parTurns}`;
-                    return r.featuredObjectiveStreak === 1 && !result.featuredObjectiveCompleted && !result.objectiveBonusScore && !result.featuredObjectiveStreakBonus
-                        ? null
-                        : `streak ${r.featuredObjectiveStreak}, objective ${result.objectiveBonusScore}, kicker ${result.featuredObjectiveStreakBonus}`;
-                }
-            }
-        ]
-    },
+    mechanicBlockSlot('objective.featured_streak'),
     {
         id: 'next-floor',
         title: 'The next floor',
@@ -3658,10 +3597,10 @@ export const MIN_TEST_HALL_CHECKS = 2;
  * board exists or after a run ends, and the hall's rooms start on a board.
  */
 export const TEST_HALL_CHECKED_ELSEWHERE: Readonly<Record<string, string>> = assembleRecord<string>('the hall\'s checked-elsewhere list', {
-    'progression.run_setup': 'Run setup happens before any board: the soak plays whole runs from it at every setup, and the playtest starts runs from the main menu.',
+    'progression.run_setup': mechanicBlockSlot('progression.run_setup'),
     'persistence.run_summary': 'The run summary is written when a run ends: the soak finishes runs to it, and the playtest reads it on the results screen.',
     'board.dread_composition': mechanicBlockSlot('board.dread_composition'),
-    'progression.depths': 'A Depth is chosen before any board: the soak plays every rung with --depths, and the unit tests walk each rung against the constant it names.',
+    'progression.depths': mechanicBlockSlot('progression.depths'),
     'simulation.gameplay_replay': mechanicBlockSlot('simulation.gameplay_replay'),
     'simulation.build_evaluation': 'Build evaluation scores whole runs, not a board: the balance simulation and the seed sweep gate drive it over many seeds.'
 }, MECHANIC_BLOCKS, (block) => ('checkedElsewhere' in block.hall ? [block.id, block.hall.checkedElsewhere] : null));

@@ -73,9 +73,9 @@ export const MECHANIC_DEEP_CENSUS_COUNTERS: Record<string, readonly string[]> = 
     'board.layers': mechanicBlockSlot('board.layers'),
     'progression.dread': mechanicBlockSlot('progression.dread'),
     'board.learned_rule': mechanicBlockSlot('board.learned_rule'),
-    'progression.depths': ['deep.depthRules'],
+    'progression.depths': mechanicBlockSlot('progression.depths'),
     'hazard.endless_rent': mechanicBlockSlot('hazard.endless_rent'),
-    'progression.boss_reward': ['deep.bossRewards'],
+    'progression.boss_reward': mechanicBlockSlot('progression.boss_reward'),
     'power.hold': mechanicBlockSlot('power.hold'),
     'power.carve': mechanicBlockSlot('power.carve'),
     'power.reprise': mechanicBlockSlot('power.reprise')
@@ -94,7 +94,7 @@ export const MECHANIC_CENSUS_COUNTERS: Record<string, readonly string[]> = assem
     'objective.floor_clear': ['matchResolutions'],
     'stats.session_tracking': ['recallMistakes'],
     // Gen 216: countable since the run census shipped at Gen 207; see the exemption note below.
-    'objective.featured_streak': ['featuredStreak'],
+    'objective.featured_streak': mechanicBlockSlot('objective.featured_streak'),
     'hazard.magpie_thief': mechanicBlockSlot('hazard.magpie_thief'),
     'hazard.restless_floor': mechanicBlockSlot('hazard.restless_floor'),
     'hazard.skittish_cards': mechanicBlockSlot('hazard.skittish_cards'),
@@ -123,11 +123,11 @@ export const MECHANIC_CENSUS_COUNTERS: Record<string, readonly string[]> = assem
     'inventory.gambit_token': mechanicBlockSlot('inventory.gambit_token'),
     'board.wild_joker_tile': mechanicBlockSlot('board.wild_joker_tile'),
     'mode.wild_run': ['wildMatch'],
-    'progression.run_setup': ['wildMatch'],
-    'trait.echo': ['trait.echo'],
-    'trait.heavy': ['trait.heavy'],
-    'trait.conduit': ['trait.conduit'],
-    'trait.stasis': ['trait.stasis']
+    'progression.run_setup': mechanicBlockSlot('progression.run_setup'),
+    'trait.echo': mechanicBlockSlot('trait.echo'),
+    'trait.heavy': mechanicBlockSlot('trait.heavy'),
+    'trait.conduit': mechanicBlockSlot('trait.conduit'),
+    'trait.stasis': mechanicBlockSlot('trait.stasis')
 }, MECHANIC_BLOCKS, (block) => ('counters' in block.census ? [block.id, block.census.counters] : null));
 
 /**

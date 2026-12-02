@@ -2,6 +2,7 @@
 
 import type { TestHallRoom } from '../shared/test-hall-rooms';
 import { rooms as bombRooms } from './bomb/hall';
+import { rooms as bossRewardRooms } from './boss_reward/hall';
 import { rooms as carveRooms } from './carve/hall';
 import { rooms as chainChunkFeverRooms } from './chain_chunk_fever/hall';
 import { rooms as cleanupRooms } from './cleanup/hall';
@@ -11,6 +12,7 @@ import { rooms as dreadRooms } from './dread/hall';
 import { rooms as elementGroupsRooms } from './element_groups/hall';
 import { rooms as elementResonanceRooms } from './element_resonance/hall';
 import { rooms as endlessRentRooms } from './endless_rent/hall';
+import { rooms as featuredStreakRooms } from './featured_streak/hall';
 import { rooms as flurryRooms } from './flurry/hall';
 import { rooms as foldRooms } from './fold/hall';
 import { rooms as holdRooms } from './hold/hall';
@@ -37,6 +39,7 @@ import { rooms as wardenRooms } from './warden/hall';
 /** Each block's own test hall rooms, by mechanic id. */
 export const BLOCK_HALL_ROOMS: Readonly<Record<string, readonly TestHallRoom[]>> = {
     'power.bomb': bombRooms,
+    'progression.boss_reward': bossRewardRooms,
     'power.carve': carveRooms,
     'board.chain_chunk_fever': chainChunkFeverRooms,
     'board.cleanup': cleanupRooms,
@@ -46,6 +49,7 @@ export const BLOCK_HALL_ROOMS: Readonly<Record<string, readonly TestHallRoom[]>>
     'board.element_groups': elementGroupsRooms,
     'board.element_resonance': elementResonanceRooms,
     'hazard.endless_rent': endlessRentRooms,
+    'objective.featured_streak': featuredStreakRooms,
     'board.flurry': flurryRooms,
     'board.fold': foldRooms,
     'power.hold': holdRooms,
@@ -71,4 +75,4 @@ export const BLOCK_HALL_ROOMS: Readonly<Record<string, readonly TestHallRoom[]>>
 };
 
 /** The ids of those rooms, joined to `TestHallRoomId`. */
-export type BlockHallRoomId = 'bomb' | 'carve-right' | 'carve-no-target' | 'clean-pop' | 'fever-bridge' | 'cash-in' | 'sticky-fingers' | 'colossus' | 'colossus-split' | 'crucible' | 'dread-stirs' | 'element-fire' | 'element-water' | 'featured-amplified-reaction' | 'featured-calm-reaction' | 'element-resonance' | 'element-steam' | 'element-flood' | 'endless-rent-unpaid' | 'flurry-study' | 'fold-blocked' | 'verb-staircase-hold' | 'hold-miss-halves' | 'hourglass-runs-out' | 'lantern' | 'layers-rise' | 'learned-rule' | 'magpie' | 'mask-drops' | 'match-rule-opposites' | 'match-rule-element-pairs' | 'match-rule-triples' | 'match-rule-sequences' | 'meteor-strike' | 'realm-frostbite' | 'realm-frost-cohort' | 'realm-blizzard' | 'realm-current' | 'realm-lightning' | 'realm-whiteout' | 'realm-thunderclap' | 'realm-undertow' | 'realm-static' | 'relic-awakens' | 'reprise-pays' | 'restless-floor' | 'sleeper-wakes' | 'spiral-ring' | 'still-bell-quiet' | 'storm-glass-dark' | 'turncoat' | 'gate-omen' | 'wanderers-step' | 'warden-redeal' | 'warden-deals-again';
+export type BlockHallRoomId = 'bomb' | 'boss-doors' | 'boss-raging-blueprint' | 'carve-right' | 'carve-no-target' | 'clean-pop' | 'fever-bridge' | 'cash-in' | 'sticky-fingers' | 'colossus' | 'colossus-split' | 'crucible' | 'dread-stirs' | 'element-fire' | 'element-water' | 'featured-amplified-reaction' | 'featured-calm-reaction' | 'element-resonance' | 'element-steam' | 'element-flood' | 'endless-rent-unpaid' | 'featured-streak-miss' | 'flurry-study' | 'fold-blocked' | 'verb-staircase-hold' | 'hold-miss-halves' | 'hourglass-runs-out' | 'lantern' | 'layers-rise' | 'learned-rule' | 'magpie' | 'mask-drops' | 'match-rule-opposites' | 'match-rule-element-pairs' | 'match-rule-triples' | 'match-rule-sequences' | 'meteor-strike' | 'realm-frostbite' | 'realm-frost-cohort' | 'realm-blizzard' | 'realm-current' | 'realm-lightning' | 'realm-whiteout' | 'realm-thunderclap' | 'realm-undertow' | 'realm-static' | 'relic-awakens' | 'reprise-pays' | 'restless-floor' | 'sleeper-wakes' | 'spiral-ring' | 'still-bell-quiet' | 'storm-glass-dark' | 'turncoat' | 'gate-omen' | 'wanderers-step' | 'warden-redeal' | 'warden-deals-again';
