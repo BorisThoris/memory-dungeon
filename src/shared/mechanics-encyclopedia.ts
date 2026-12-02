@@ -364,12 +364,7 @@ export const MUTATOR_CATALOG: Record<MutatorId, MutatorDefinition> = withBlockMu
         description:
             tr.s('After a match, a **face-down card touching** the first card of the pair **sticks**: your **next turn cannot open on it**, though it can still be the second card. The stuck card is marked on the board. Nothing sticks when the match has no face-down neighbour, or when one pair is left.')
     },
-    restless_floor: {
-        id: 'restless_floor',
-        title: tr.s('Restless floor'),
-        description:
-            tr.s('The floor keeps changing while you play it. Every **third turn**, match or miss, hidden cards trade places — one pair the first time, two the second, three from then on. Matched, flipped and pinned cards stay put. Clear what you know before the floor takes it back.')
-    },
+    restless_floor: mechanicBlockSlot('hazard.restless_floor'),
     short_memorize: {
         id: 'short_memorize',
         title: tr.s('Short memorize'),
@@ -386,12 +381,7 @@ export const MUTATOR_CATALOG: Record<MutatorId, MutatorDefinition> = withBlockMu
         title: tr.s('Silhouette twist'),
         description: tr.s('Silhouette-style face reads during play; each successful match scores slightly less.')
     },
-    n_back_anchor: {
-        id: 'n_back_anchor',
-        title: tr.s('The anchor'),
-        description:
-            tr.s('After your first match, the floor picks a pair still face down as the **anchor** and **marks one of its cards**. You know where half of it is: find the other half and match them for an **extra chain link**. Leave it for two matches and the anchor moves to another pair.')
-    },
+    n_back_anchor: mechanicBlockSlot('board.n_back_anchor'),
     distraction_channel: {
         id: 'distraction_channel',
         title: tr.s('Distraction channel'),
@@ -411,19 +401,9 @@ export const MUTATOR_CATALOG: Record<MutatorId, MutatorDefinition> = withBlockMu
             tr.s('Each flip sequence (match, miss, or gambit) moves a Ward pair (lower match score) and a Bounty pair (bonus score) among remaining pairs. Distinct from the cursed “match last” pair.')
     },
     magpie_thief: mechanicBlockSlot('hazard.magpie_thief'),
-    looking_glass: {
-        id: 'looking_glass',
-        title: tr.s('Looking glass'),
-        description:
-            tr.s('Every **third match** of the floor turns the board over in a **mirror**: each card trades places with its reflection across the board\u2019s long side - left and right on a wide board, top and bottom on a tall one. Everything you know stays true, only reflected. **Pinned** cards stay put, and so does the pair you just matched.')
-    },
+    looking_glass: mechanicBlockSlot('hazard.looking_glass'),
     lantern_light: mechanicBlockSlot('board.lantern_light'),
-    skittish_cards: {
-        id: 'skittish_cards',
-        title: tr.s('Skittish cards'),
-        description:
-            tr.s('The cards on this floor do not like being looked at. When you **miss**, each of the two cards you just saw **flinches one step** — up, down, left or right — into a face-down neighbour’s cell. A card you missed is still **next to where you saw it**: check beside it first. A clean floor never flinches, and a **pinned** card never moves.')
-    }
+    skittish_cards: mechanicBlockSlot('hazard.skittish_cards')
 });
 
 export const GAME_MODE_CODEX: GameModeCodexEntry[] = [
@@ -699,12 +679,7 @@ export const ENCYCLOPEDIA_SCORING_AND_SURVIVAL_TOPICS: readonly EncyclopediaTopi
         description:
             tr`From floor ${floorOf(VERB_STAIRCASE_FIRST_FLOORS.hold)}, every link of your chain fills the **Hold** meter, ${HOLD_METER_SEGMENTS} to arm it. Press **Hold** and every pair you match keeps its pop: it scores and counts, but nothing breaks around it. Press **Release** and every held pair breaks at once, at the chain you hold then - one break for each element. On a realm floor an element that meets no other **bursts its own**: its nearest face-down pairs go, one for each pair of it you held. A miss while holding drops the oldest half of what you hold, but never all of it.`
     },
-    {
-        id: 'sys_void_spew',
-        title: tr.s('The void spews'),
-        description:
-            tr.s('Lose a combo of **Inferno** (16) or better to a miss and the room collapses into the **void** - and the void spits. It lays **brand-new pairs**, faces you have not seen on this floor, face down into cells you had already cleared (one, plus one for every ten links over sixteen, three at most), and then **reshuffles every face-down card on the board**, pinned ones too. A big combo lost costs what you knew, and leaves more to find.')
-    },
+    mechanicBlockSlot('hazard.void_spew'),
     {
         id: 'sys_combo_heat_perks',
         title: tr.s('Heat: what a hot combo changes'),
@@ -850,17 +825,7 @@ export const ENCYCLOPEDIA_PICKUP_AND_BOARD_TOPICS: readonly EncyclopediaTopic[] 
             tr.s('Some floors deal a pair that is not like the others, and the board names it. Face down an odd card looks like any card of its element - no mark gives its pair away - and its mark is on its **face**: turn one to find it. ') +
             tr.s('An **Hourglass** shows its **turns of sand** on its face. Every turn spends one. Match its pair, or burst it, while sand is left and it pays **3 gold and 60 score**. When the sand runs out the mark is gone and the pair is a plain pair: you lose the prize and nothing else. A bomb takes the pair without the prize. Floors from three on can have one.')
     },
-    {
-        id: 'colossus',
-        title: tr.s('The Colossus'),
-        description:
-            tr.s('On a **boss floor** a great card stands at the head of the board, two cards wide and two tall: the **Colossus**. It shows **one element for the whole fight**, picked when the floor is dealt from the elements this floor holds enough pairs of to beat it. ') +
-            tr.s('**Each turn that takes a pair of its element is a hit**, and the card cracks. A pair a reaction bursts counts too, but **a turn lands one blow** however many pairs it took - **two with your combo at Fever**, so the streak you built is a weapon here. Nothing else hurts it: a match of any other element, a miss, a tool. ') +
-            tr.s('It takes two hits on a small floor, three on most, four on a large one, and gives you twice that many turns and two more. The card counts both down. ') +
-            tr.s('**Out of turns, it breaks**: its four cells\' worth of cards, **two new pairs of its own element**, dealt **face down** into cells you have already cleared, or onto the end of the board. They are pairs like any other, to be found and matched. It breaks once and is gone. ') +
-            tr.s('**Felled**, it pays 90 score and 2 gold for every hit it took. It never holds the floor: clear every pair and the floor ends whether it stands or not. ') +
-            tr.s('A tool that takes no turn - a bomb, a peek, a shuffle - does not move its clock. (A run begun before this Colossus keeps the one it started with, which turned to a new element every turn.)')
-    },
+    mechanicBlockSlot('hazard.colossus'),
     {
         id: 'realms',
         title: tr.s('Realms and their weather'),

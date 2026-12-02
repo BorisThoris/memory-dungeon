@@ -67,7 +67,7 @@ import { BONE_HEART_SHOWS_FROM_114, CARTOGRAPHERS_PIN_CARDS, CINDER_HEART_LIT_FR
 import { CONDUIT_COIL_CARDS } from './relic-pool-trait';
 import { applyInscribe, applySweep, inscribeBlocked, sweepBlocked } from './trait-charge-rules';
 import { sightedTileIds, TRAIT_CHARGES_FROM } from './trait-sighting';
-import { carvedGone, CASH_IN_FLOOR, chargeIs, COLOSSUS_FLOOR, colossusEventIs, colossusIs, colossusRoom, comboIs, costsNothing, EIGHT_PAIRS, EIGHT_PAIRS_GROWN, EIGHT_PAIRS_THAWED, expectAll, finishable, FOLD_HALL, frostIs, goldIs, gone, hotStreakPaid, isGone, isStanding, journaledOneTurn, layeredRoom, leftStanding, litBeside, mendThreadMended, missesAre, newPoolTrigger, newTriggers, noFootprints, oddRoom, order, paid, POOL_POSITION_FLOOR, poolLitBeside, poolLitExactly, poolQuiet, poolTold, positionOf, potIs, reactedOnce, realmEventIs, realmRun, resonanceIs, risenAt, room, sandIs, scheduled, SIX_ELEMENTS, standing, statusIs, STREAK_RELIC_FLOOR, streakIs, suitIs, takenFrom, tile, tileById, TRAIT_RELIC_FLOOR, traitRelicRoom, turnsAre, wanderersStepped, wanderersStill, withoutMutators, withTrait } from './test-hall-kit';
+import { carvedGone, CASH_IN_FLOOR, chargeIs, COLOSSUS_FLOOR, colossusEventIs, colossusIs, comboIs, costsNothing, EIGHT_PAIRS, EIGHT_PAIRS_GROWN, EIGHT_PAIRS_THAWED, expectAll, finishable, FOLD_HALL, frostIs, goldIs, gone, hotStreakPaid, isGone, isStanding, journaledOneTurn, layeredRoom, leftStanding, litBeside, mendThreadMended, missesAre, newPoolTrigger, newTriggers, noFootprints, oddRoom, order, paid, POOL_POSITION_FLOOR, poolLitBeside, poolLitExactly, poolQuiet, poolTold, positionOf, potIs, reactedOnce, realmEventIs, realmRun, resonanceIs, risenAt, room, sandIs, scheduled, SIX_ELEMENTS, standing, statusIs, STREAK_RELIC_FLOOR, streakIs, suitIs, takenFrom, tile, tileById, TRAIT_RELIC_FLOOR, traitRelicRoom, turnsAre, wanderersStepped, wanderersStill, withoutMutators, withTrait } from './test-hall-kit';
 import { assembleList, assembleRecord } from '../mechanics/assemble';
 import { BLOCK_HALL_ROOMS, type BlockHallRoomId } from '../mechanics/hall-index';
 import { MECHANIC_BLOCKS } from '../mechanics/index';
@@ -122,11 +122,8 @@ export type TestHallRoomId =
     | 'keeper-swap'
     | 'keeper-pin'
     | 'warden-past-par'
-    | 'warden-redeal'
-    | 'warden-deals-again'
     | 'warden-hold-waits'
     | 'warden-felled'
-    | 'endless-rent-unpaid'
     | 'endless-rent-paid'
     | 'evolution-at-camp'
     | 'misers-vault'
@@ -232,7 +229,6 @@ export type TestHallRoomId =
     | 'mend-thread'
     | 'mend-thread-once'
     | 'mend-thread-forgiven'
-    | 'restless-floor'
     | 'score-glint'
     | 'peek'
     | 'shuffle'
@@ -324,9 +320,7 @@ export type TestHallRoomId =
     | 'element-flood'
     | 'element-frostbloom'
     | 'realm-depth'
-    | 'colossus'
     | 'colossus-fever'
-    | 'colossus-split'
     | 'turncoat'
     | 'hourglass'
     | 'hourglass-runs-out'
@@ -1030,46 +1024,7 @@ const BASE_TEST_HALL_ROOMS: readonly TestHallRoom[] = assembleList<TestHallRoom>
             }
         ]
     },
-    {
-        id: 'warden-redeal',
-        title: 'The Warden re-deals on turn five',
-        mechanic: "On the Warden's floor every fifth turn deals the face-down cards again among their cells; a pinned card stays where it is.",
-        graphMechanicIds: ['hazard.warden'],
-        tryThis: 'Pin a-1 and miss once on the fifth turn: the face-down cards are dealt again, the pin holds a-1 in place.',
-        build: () =>
-            room(['a:e b:t c:m d:b', 'c:m d:b a:e b:t'], { level: 60, misses: 4, board: { floorArchetypeId: 'warden_hall', floorTag: 'boss' }, run: { turnsThisFloor: 4 } }),
-        script: [
-            { step: { do: 'pin', tileId: 'a-1' }, says: 'a-1 carries a pin', expect: (r) => (r.pinnedTileIds.includes('a-1') ? null : 'a-1 is not pinned') },
-            {
-                step: { do: 'missAny' },
-                says: 'the fifth turn re-deals the face-down cards, and the pinned card stays',
-                expect: (r, b) => {
-                    if (r.wardenRedealsThisFloor !== 1) return `re-deals ${String(r.wardenRedealsThisFloor)}`;
-                    const at = (run: RunState) => run.board?.tiles.findIndex((t) => t.id === 'a-1');
-                    return at(r) === at(b) ? null : `a-1 moved from ${at(b)} to ${at(r)}`;
-                }
-            }
-        ]
-    },
-    {
-        id: 'warden-deals-again',
-        title: 'Behind the wild door the Warden deals again',
-        mechanic: 'Met behind the wild or raging door, the Warden is not beaten by an empty board: it deals fresh pairs into the cleared cells, and the floor goes on.',
-        graphMechanicIds: ['hazard.warden'],
-        tryThis: 'Clear both pairs of this wild Warden: two fresh pairs are dealt into their cells, and the floor is still yours to finish.',
-        build: () => room(['a:e b:t', 'b:t a:e'], { level: 60, misses: 4, board: { floorArchetypeId: 'warden_hall', floorTag: 'boss' }, run: { realmSeverity: 'wild' } }),
-        script: [
-            { step: { do: 'match', pairKey: 'a' }, says: 'one pair taken', expect: statusIs('playing') },
-            {
-                step: { do: 'match', pairKey: 'b' },
-                says: 'the board is empty, and the Warden deals again',
-                expect: (r) => {
-                    const hidden = (r.board?.tiles ?? []).filter((t) => t.state === 'hidden').length;
-                    return r.status === 'playing' && r.wardenDealsAgainThisFloor === 1 && hidden === 4 ? null : `status ${r.status}, dealt ${String(r.wardenDealsAgainThisFloor)}, hidden ${hidden}`;
-                }
-            }
-        ]
-    },
+    mechanicBlockSlot('hazard.warden'),
     {
         id: 'warden-hold-waits',
         title: 'The Warden waits on a Hold',
@@ -1099,26 +1054,7 @@ const BASE_TEST_HALL_ROOMS: readonly TestHallRoom[] = assembleList<TestHallRoom>
             }
         ]
     },
-    {
-        id: 'endless-rent-unpaid',
-        title: 'Endless: a floor that does not pay its rent',
-        mechanic: "Past the Warden every floor owes a score; a clear that pays less than the floor's rent ends the run there.",
-        graphMechanicIds: ['hazard.endless_rent'],
-        tryThis: 'Clear this two-pair Endless floor with no chain behind you: it cannot pay floor 61\u2019s rent, and the run ends.',
-        build: () => room(['a:e b:t', 'b:t a:e'], { level: 61, run: { endless: true, wardenOutcome: 'cleared' } }),
-        script: [
-            {
-                step: { do: 'clear' },
-                says: 'the clear pays less than the rent, and the depths collect',
-                expect: (r) => {
-                    const paid = r.lastLevelResult?.scoreGained ?? 0;
-                    const rent = endlessRentForFloor(61, r.runRulesVersion);
-                    if (paid >= rent) return `the floor paid ${paid} of a ${rent} rent`;
-                    return r.status === 'gameOver' && r.runEndReason === 'rent_unpaid' ? null : `status ${r.status}, reason ${String(r.runEndReason)}`;
-                }
-            }
-        ]
-    },
+    mechanicBlockSlot('hazard.endless_rent'),
     {
         id: 'endless-rent-paid',
         title: 'Endless: a long chain pays the rent',
@@ -2537,27 +2473,7 @@ const BASE_TEST_HALL_ROOMS: readonly TestHallRoom[] = assembleList<TestHallRoom>
             { step: { do: 'match', pairKey: 'b' }, says: 'the match after it gives the life back, and the board is told', expect: (r, b) => mendThreadMended(r, b) }
         ]
     },
-    {
-        id: 'restless-floor',
-        title: 'The restless floor',
-        mechanic: 'Every third turn, hidden cards trade places.',
-        graphMechanicIds: ['hazard.restless_floor'],
-        tryThis: 'Play three turns and watch two face-down cards trade places on the third.',
-        build: () => room(['a:e b:t c:m d:b', 'e:e f:t a:e b:t', 'c:m d:b e:e f:t'], { mutators: ['restless_floor'] }),
-        script: [
-            { step: { do: 'miss', a: 'a-1', b: 'b-1' }, says: 'turn one, nothing moves', expect: (r) => (r.restlessDriftsThisFloor ?? 0) === 0 ? null : 'drifted on turn one' },
-            { step: { do: 'miss', a: 'c-1', b: 'd-1' }, says: 'turn two, nothing moves', expect: (r) => (r.restlessDriftsThisFloor ?? 0) === 0 ? null : 'drifted on turn two' },
-            {
-                step: { do: 'miss', a: 'e-1', b: 'f-1' },
-                says: 'turn three, hidden cards trade places',
-                expect: (r, before) => {
-                    if ((r.restlessDriftsThisFloor ?? 0) !== 1) return `drifts ${r.restlessDriftsThisFloor}`;
-                    const order = (run: RunState) => (run.board?.tiles ?? []).map((t) => t.id).join(',');
-                    return order(r) !== order(before) ? null : 'no card moved';
-                }
-            }
-        ]
-    },
+    mechanicBlockSlot('hazard.restless_floor'),
     mechanicBlockSlot('hazard.magpie_thief'),
     {
         id: 'score-glint',
@@ -4185,23 +4101,7 @@ const BASE_TEST_HALL_ROOMS: readonly TestHallRoom[] = assembleList<TestHallRoom>
             { step: { do: 'clear' }, says: 'the floor still clears', expect: statusIs('levelComplete') }
         ]
     },
-    {
-        id: 'colossus',
-        title: 'Colossus: the boss card',
-        mechanic: 'On a boss floor a great card stands at the head of the board showing one element, for the whole fight. Each turn that takes a pair of its element is a hit; nothing else hurts it. Fell it in time and it pays.',
-        graphMechanicIds: ['hazard.colossus'],
-        tryThis: 'It shows fire and takes two hits. Match a fire pair (a) for a hit, then a water pair (b): nothing. Miss, then match fire again (c) to fell it.',
-        // The element is the room's, not the seed's: the deal picks one the floor can beat it with.
-        build: () => colossusRoom((colossus) => ({ ...colossus, cycle: ['ember'] })),
-        script: [
-            { step: { do: 'match', pairKey: 'a' }, says: 'fire on fire is a hit, and it keeps showing fire', expect: expectAll(colossusEventIs('hit'), colossusIs({ hits: 1, chips: 0, turnsLeft: 5, showing: 'ember', status: 'standing' }), (r) => (r.colossusHitsThisFloor === 1 ? null : `hits counted ${r.colossusHitsThisFloor}`)) },
-            { step: { do: 'match', pairKey: 'b' }, says: 'a water pair does not hurt a fire Colossus: no hit, no chip, and its clock runs', expect: expectAll(colossusEventIs('turn'), colossusIs({ hits: 1, chips: 0, turnsLeft: 4, showing: 'ember' })) },
-            { step: { do: 'miss', a: 'c-1', b: 'd-1' }, says: 'a miss lands nothing either', expect: expectAll(colossusEventIs('turn'), colossusIs({ hits: 1, turnsLeft: 3, showing: 'ember' })) },
-            { step: { do: 'match', pairKey: 'c' }, says: 'the second fire pair fells it, and it pays score and gold for both hits', expect: expectAll(colossusEventIs('felled'), colossusIs({ hits: 0, status: 'felled' }), (r, before) => (runGold(r) - runGold(before) >= 4 ? null : `gold rose by ${runGold(r) - runGold(before)}, expected its 4`), (r) => (r.colossiFelledThisRun === 1 ? null : `felled counted ${r.colossiFelledThisRun}`)) },
-            { step: { do: 'match', pairKey: 'd' }, says: 'felled, it is out of the fight: a match is only a match', expect: expectAll(colossusIs({ status: 'felled' }), colossusEventIs('felled')) },
-            { step: { do: 'clear' }, says: 'the floor clears', expect: statusIs('levelComplete') }
-        ]
-    },
+    mechanicBlockSlot('hazard.colossus', 'colossus'),
     {
         id: 'cash-in',
         title: 'Cash in: the combo as push your luck (prototype)',
@@ -4244,36 +4144,7 @@ const BASE_TEST_HALL_ROOMS: readonly TestHallRoom[] = assembleList<TestHallRoom>
             { step: { do: 'clear' }, says: 'the floor clears', expect: statusIs('levelComplete') }
         ]
     },
-    {
-        id: 'colossus-split',
-        title: 'Colossus: out of time, it breaks',
-        mechanic: 'A Colossus still standing when its turns run out breaks into its four cells\' worth of cards: two new pairs of its own element, dealt face down into cleared cells or onto the end of the board. They are pairs like any other, so the floor can always be finished.',
-        graphMechanicIds: ['hazard.colossus'],
-        tryThis: 'It shows fire, has two turns left and two hits in it. Land one hit (a), then miss: it breaks into two fire pairs, face down, one where the matched pair was.',
-        build: () => colossusRoom((colossus) => ({ ...colossus, cycle: ['ember'], turnsLeft: 2 })),
-        script: [
-            { step: { do: 'match', pairKey: 'a' }, says: 'a hit, with one turn left', expect: colossusIs({ hits: 1, turnsLeft: 1, status: 'standing' }) },
-            {
-                step: { do: 'miss', a: 'c-1', b: 'd-1' },
-                says: 'time is up: it breaks into two fire pairs, face down, the first where the matched pair was',
-                expect: expectAll(
-                    colossusEventIs('split'),
-                    colossusIs({ status: 'split', turnsLeft: 0 }),
-                    (r) => (r.colossusSplitsThisFloor === 1 ? null : `splits counted ${r.colossusSplitsThisFloor}`),
-                    (r, before) => (r.board!.tiles.length === before.board!.tiles.length + 2 ? null : `the board has ${r.board!.tiles.length} cards, expected one reused pair and one new`),
-                    (r) => {
-                        const shards = r.board!.tiles.filter((t) => t.pairKey.startsWith('7-colossus-'));
-                        return shards.length === 4 && shards.every((t) => t.state === 'hidden' && t.suit === 'ember' && !(r.realmLitTileIds ?? []).includes(t.id)) ? null : 'the break is not four face-down fire cards';
-                    },
-                    (r) => (r.board!.matchedPairs === 0 && r.board!.pairCount === 9 ? null : `matched ${r.board!.matchedPairs} of ${r.board!.pairCount}, expected 0 of 9`),
-                    finishable
-                )
-            },
-            { step: { do: 'match', pairKey: '7-colossus-0' }, says: 'the broken pieces are pairs like any other, and it does not break twice', expect: expectAll(isGone('7-colossus-0'), colossusIs({ status: 'split' })) },
-            { step: { do: 'match', pairKey: '7-colossus-1' }, says: 'the second piece too', expect: isGone('7-colossus-1') },
-            { step: { do: 'clear' }, says: 'the floor still clears', expect: statusIs('levelComplete') }
-        ]
-    },
+    mechanicBlockSlot('hazard.colossus', 'colossus-split'),
     {
         id: 'turncoat',
         title: 'Turncoat (runs before rules 108): the pair that changes element',

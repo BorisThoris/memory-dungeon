@@ -58,9 +58,9 @@ const ROOT = resolve(import.meta.dirname, '..');
  * one of these carried an exemption saying the census stopped at floor 24.
  */
 export const MECHANIC_DEEP_CENSUS_COUNTERS: Record<string, readonly string[]> = assembleRecord<readonly string[]>('the deep census map', {
-    'hazard.keeper': ['deep.keeperSwaps'],
-    'hazard.cartographer': ['deep.cartographerTurns'],
-    'hazard.warden': ['deep.wardenRedeals'],
+    'hazard.keeper': mechanicBlockSlot('hazard.keeper'),
+    'hazard.cartographer': mechanicBlockSlot('hazard.cartographer'),
+    'hazard.warden': mechanicBlockSlot('hazard.warden'),
     'board.masks': ['deep.masksDropped'],
     'board.sleepers': ['deep.sleepersWoken'],
     'board.spiral': mechanicBlockSlot('board.spiral'),
@@ -74,7 +74,7 @@ export const MECHANIC_DEEP_CENSUS_COUNTERS: Record<string, readonly string[]> = 
     'progression.dread': ['deep.dreadAwake'],
     'board.learned_rule': ['deep.learnedRules'],
     'progression.depths': ['deep.depthRules'],
-    'hazard.endless_rent': ['deep.rentOwed'],
+    'hazard.endless_rent': mechanicBlockSlot('hazard.endless_rent'),
     'progression.boss_reward': ['deep.bossRewards'],
     'power.hold': ['deep.holdReleases'],
     'power.carve': ['deep.carvesSpent'],
@@ -96,13 +96,13 @@ export const MECHANIC_CENSUS_COUNTERS: Record<string, readonly string[]> = assem
     // Gen 216: countable since the run census shipped at Gen 207; see the exemption note below.
     'objective.featured_streak': ['featuredStreak'],
     'hazard.magpie_thief': mechanicBlockSlot('hazard.magpie_thief'),
-    'hazard.restless_floor': ['restlessDrifts'],
-    'hazard.skittish_cards': ['skittishFlinches'],
+    'hazard.restless_floor': mechanicBlockSlot('hazard.restless_floor'),
+    'hazard.skittish_cards': mechanicBlockSlot('hazard.skittish_cards'),
     'board.wanderers': ['wandererSteps'],
     'board.lantern_light': mechanicBlockSlot('board.lantern_light'),
-    'hazard.looking_glass': ['lookingGlassTurns'],
+    'hazard.looking_glass': mechanicBlockSlot('hazard.looking_glass'),
     'board.combo_heat_perks': ['heatPerkTurns'],
-    'board.n_back_anchor': ['anchorClaims'],
+    'board.n_back_anchor': mechanicBlockSlot('board.n_back_anchor'),
     'power.peek': ['peek'],
     'power.shuffle': ['shuffle'],
     'power.region_shuffle': ['regionShuffle'],
@@ -250,10 +250,7 @@ export const MECHANIC_CENSUS_EXEMPTIONS: Record<string, MechanicCensusExemption>
         generation: 294,
         reason: 'Inscriptions are only bought at the store and ask for pairs the player has turned, which the census players never track. The whole-run soak buys and spends them and requires both, and the inscribe and inscribe-unseen rooms walk the mark and its refusals.'
     },
-    'hazard.void_spew': {
-        generation: 264,
-        reason: 'The void needs a combo of Inferno or better to die on a miss, and the floor census starts every floor cold. The whole-run soak requires the void to spit, and the void-spew room walks the new pairs, the reshuffle and the matched count.'
-    },
+    'hazard.void_spew': mechanicBlockSlot('hazard.void_spew'),
     'board.turncoat_pair': {
         generation: 265,
         reason: 'Retired from rules 108: no new run deals a Turncoat, and the whole-run soak now requires that none is ever dealt. A run begun before keeps dealing it at the floor transition from floor five; its three soak invariants still hold over any that stands, and the turncoat room walks every kind of turn.'
@@ -262,10 +259,7 @@ export const MECHANIC_CENSUS_EXEMPTIONS: Record<string, MechanicCensusExemption>
         generation: 265,
         reason: 'An Hourglass is dealt at the floor transition, which the floor census does not run, and its prize is gold the census players never count. The whole-run soak requires one caught and one run out, and two hall rooms walk the catch and the run-out.'
     },
-    'hazard.colossus': {
-        generation: 265,
-        reason: 'The Colossus stands only on boss floors and its cycle is the deck the realm dealt; the floor census builds realm-free floors with no boss tag. The whole-run soak requires one to be felled and one to split, and the colossus room walks the hit, the chip, the turn of element and the split.'
-    },
+    'hazard.colossus': mechanicBlockSlot('hazard.colossus'),
     'power.ignition_zone': {
         generation: 264,
         reason: 'The Zone is ignited by the player at Inferno or better, and the census players never spend a combo on anything. The whole-run soak ignites it on half the turns it may, walks its flips and requires a Zone to open and to match a pair; the zone room walks the burn, the free flips, the resolve, the miss and the bonus.'
