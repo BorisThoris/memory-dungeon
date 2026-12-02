@@ -15,6 +15,7 @@ import { rooms as endlessRentRooms } from './endless_rent/hall';
 import { rooms as featuredStreakRooms } from './featured_streak/hall';
 import { rooms as flurryRooms } from './flurry/hall';
 import { rooms as foldRooms } from './fold/hall';
+import { rooms as gameplayCommandsRooms } from './gameplay_commands/hall';
 import { rooms as holdRooms } from './hold/hall';
 import { rooms as hourglassPairRooms } from './hourglass_pair/hall';
 import { rooms as lanternLightRooms } from './lantern_light/hall';
@@ -54,6 +55,7 @@ export const BLOCK_HALL_ROOMS: Readonly<Record<string, readonly TestHallRoom[]>>
     'objective.featured_streak': featuredStreakRooms,
     'board.flurry': flurryRooms,
     'board.fold': foldRooms,
+    'core.gameplay_commands': gameplayCommandsRooms,
     'power.hold': holdRooms,
     'findable.hourglass_pair': hourglassPairRooms,
     'board.lantern_light': lanternLightRooms,
@@ -79,4 +81,4 @@ export const BLOCK_HALL_ROOMS: Readonly<Record<string, readonly TestHallRoom[]>>
 };
 
 /** The ids of those rooms, joined to `TestHallRoomId`. */
-export type BlockHallRoomId = 'bomb' | 'boss-doors' | 'boss-raging-blueprint' | 'carve-right' | 'carve-no-target' | 'clean-pop' | 'fever-bridge' | 'cash-in' | 'sticky-fingers' | 'colossus' | 'colossus-split' | 'crucible' | 'dread-stirs' | 'element-fire' | 'element-water' | 'featured-amplified-reaction' | 'featured-calm-reaction' | 'element-resonance' | 'element-steam' | 'element-flood' | 'endless-rent-unpaid' | 'featured-streak-miss' | 'flurry-study' | 'fold-blocked' | 'verb-staircase-hold' | 'hold-miss-halves' | 'hourglass-runs-out' | 'lantern' | 'layers-rise' | 'learned-rule' | 'magpie' | 'mask-drops' | 'match-rule-opposites' | 'match-rule-element-pairs' | 'match-rule-triples' | 'match-rule-sequences' | 'meteor-strike' | 'realm-frostbite' | 'realm-frost-cohort' | 'realm-blizzard' | 'realm-current' | 'realm-lightning' | 'realm-whiteout' | 'realm-thunderclap' | 'realm-undertow' | 'realm-static' | 'relic-awakens' | 'reprise-pays' | 'restless-floor' | 'score-glint' | 'session-stats' | 'sleeper-wakes' | 'spiral-ring' | 'still-bell-quiet' | 'storm-glass-dark' | 'turncoat' | 'gate-omen' | 'wanderers-step' | 'warden-redeal' | 'warden-deals-again';
+export type BlockHallRoomId = 'bomb' | 'boss-doors' | 'boss-raging-blueprint' | 'carve-right' | 'carve-no-target' | 'clean-pop' | 'fever-bridge' | 'cash-in' | 'sticky-fingers' | 'colossus' | 'colossus-split' | 'crucible' | 'dread-stirs' | 'element-fire' | 'element-water' | 'featured-amplified-reaction' | 'featured-calm-reaction' | 'element-resonance' | 'element-steam' | 'element-flood' | 'endless-rent-unpaid' | 'featured-streak-miss' | 'flurry-study' | 'fold-blocked' | 'journal' | 'verb-staircase-hold' | 'hold-miss-halves' | 'hourglass-runs-out' | 'lantern' | 'layers-rise' | 'learned-rule' | 'magpie' | 'mask-drops' | 'match-rule-opposites' | 'match-rule-element-pairs' | 'match-rule-triples' | 'match-rule-sequences' | 'meteor-strike' | 'realm-frostbite' | 'realm-frost-cohort' | 'realm-blizzard' | 'realm-current' | 'realm-lightning' | 'realm-whiteout' | 'realm-thunderclap' | 'realm-undertow' | 'realm-static' | 'relic-awakens' | 'reprise-pays' | 'restless-floor' | 'score-glint' | 'session-stats' | 'sleeper-wakes' | 'spiral-ring' | 'still-bell-quiet' | 'storm-glass-dark' | 'turncoat' | 'gate-omen' | 'wanderers-step' | 'warden-redeal' | 'warden-deals-again';

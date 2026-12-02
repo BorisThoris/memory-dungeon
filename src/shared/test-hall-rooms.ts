@@ -63,7 +63,7 @@ import { BONE_HEART_SHOWS_FROM_114, CARTOGRAPHERS_PIN_CARDS, CINDER_HEART_LIT_FR
 import { CONDUIT_COIL_CARDS } from './relic-pool-trait';
 import { applyInscribe, applySweep, inscribeBlocked, sweepBlocked } from './trait-charge-rules';
 import { sightedTileIds, TRAIT_CHARGES_FROM } from './trait-sighting';
-import { carvedGone, chargeIs, COLOSSUS_FLOOR, colossusEventIs, colossusIs, costsNothing, EIGHT_PAIRS_GROWN, EIGHT_PAIRS_THAWED, expectAll, finishable, FOLD_HALL, frostIs, goldIs, hotStreakPaid, isGone, isStanding, journaledOneTurn, layeredRoom, litBeside, mendThreadMended, missesAre, newPoolTrigger, newTriggers, oddRoom, order, paid, POOL_POSITION_FLOOR, poolLitBeside, poolLitExactly, poolQuiet, poolTold, positionOf, reactedOnce, realmEventIs, realmRun, resonanceIs, risenAt, room, sandIs, scheduled, SIX_ELEMENTS, standing, statusIs, STREAK_RELIC_FLOOR, takenFrom, tile, tileById, TRAIT_RELIC_FLOOR, traitRelicRoom, turnsAre, withoutMutators, withTrait } from './test-hall-kit';
+import { carvedGone, chargeIs, COLOSSUS_FLOOR, colossusEventIs, colossusIs, costsNothing, EIGHT_PAIRS_GROWN, EIGHT_PAIRS_THAWED, expectAll, finishable, FOLD_HALL, frostIs, goldIs, hotStreakPaid, isGone, isStanding, layeredRoom, litBeside, mendThreadMended, missesAre, newPoolTrigger, newTriggers, oddRoom, order, paid, POOL_POSITION_FLOOR, poolLitBeside, poolLitExactly, poolQuiet, poolTold, positionOf, reactedOnce, realmEventIs, realmRun, resonanceIs, risenAt, room, sandIs, scheduled, SIX_ELEMENTS, standing, statusIs, STREAK_RELIC_FLOOR, takenFrom, tile, tileById, TRAIT_RELIC_FLOOR, traitRelicRoom, turnsAre, withoutMutators, withTrait } from './test-hall-kit';
 import { assembleList, assembleRecord } from '../mechanics/assemble';
 import { BLOCK_HALL_ROOMS, type BlockHallRoomId } from '../mechanics/hall-index';
 import { MECHANIC_BLOCKS } from '../mechanics/index';
@@ -241,7 +241,6 @@ export type TestHallRoomId =
     | 'wild-run'
     | 'wild-boss'
     | 'no-shuffle'
-    | 'journal'
     | 'realm-wildfire'
     | 'realm-burnout'
     | 'realm-vines'
@@ -2737,18 +2736,7 @@ const BASE_TEST_HALL_ROOMS: readonly TestHallRoom[] = assembleList<TestHallRoom>
         ]
     },
     mechanicBlockSlot('stats.session_tracking'),
-    {
-        id: 'journal',
-        title: 'The command journal',
-        mechanic: 'Every turn is journaled as one command, match or miss, so a run can be replayed.',
-        graphMechanicIds: ['core.gameplay_commands'],
-        tryThis: 'Match a pair, then miss: each turn adds one line to the journal.',
-        build: () => room(['a:e b:t c:m d:b', 'e:e f:t a:e b:t', 'c:m d:b e:e f:t']),
-        script: [
-            { step: { do: 'match', pairKey: 'a' }, says: 'the match is one journaled turn', expect: (r, b) => journaledOneTurn(r, b) },
-            { step: { do: 'miss', a: 'b-1', b: 'c-1' }, says: 'the miss is one more', expect: (r, b) => journaledOneTurn(r, b) }
-        ]
-    },
+    mechanicBlockSlot('core.gameplay_commands'),
     mechanicBlockSlot('board.realm_weather', 'realm-frostbite'),
     mechanicBlockSlot('board.realm_weather', 'realm-frost-cohort'),
     mechanicBlockSlot('board.realm_weather', 'realm-blizzard'),

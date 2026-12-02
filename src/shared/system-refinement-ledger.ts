@@ -101,20 +101,8 @@ export const SYSTEM_REFINEMENT_LEDGER: readonly SystemRefinementEntry[] = assemb
     // ---- The cascade: the loop the game is actually about. -------------------------------------
     mechanicBlockSlot('board.chain_chunk_fever'),
     mechanicBlockSlot('board.cleanup'),
-    {
-        id: 'core.board_turn_resolution',
-        counter: 'matchResolutions',
-        verdict: 'confirmed',
-        generation: 261,
-        note: 'Rules 116 census (2026-11-30): 1.000 x 8.62 with one upgrade path. Rules 115 census (2026-11-30): 1.000 x 8.49 with the trait charges. Rules 114 census (2026-11-29): 1.000 x 8.63 with the relic pool seam. Rules 113 census (2026-11-29): 1.000 x 8.74 with the stop’s choices. Rules 112 census (2026-11-29): 1.000 x 8.50 with the streak relics. Rules 111 census (2026-11-28): 1.000 x 8.49 with scarce gold. Rules 110 census (2026-11-28): 1.000 x 8.54 with the relic rework. Rules 109 census (2026-11-27): 1.000 x 8.57 with relics that decide the run. Rules 108 census (2026-11-09): 1.000 x 8.52 with the Turncoat retired. Rules 107 census (2026-10-30): 1.000 x 8.59 with the Colossus that reads the combo. Rules 106 census (2026-10-30): 1.000 x 8.55 with the combo that pays. Rules 105 census (2026-10-29): 1.000 x 8.57 with the crawl retired. Rules 103 census (2026-10-28): 1.000 x 8.48 with relics that awaken. Rules 102 census (2026-10-28): 1.000 x 8.56 with fusions. Rules 101 census (2026-10-28): 1.000 x 8.55 with the build that pays. Rules 100 census (2026-10-28): 1.000 x 8.65 with the stop and relics that grow. Rules 99 census (2026-10-27): 1.000 x 8.58 with the Flurry. Rules 97 census (2026-10-27): 1.000 x 8.63 with Sequences. Rules 95 census (2026-10-26): 1.000 x 8.60 with Element pairs. Rules 94 census (2026-10-25): 1.000 x 8.63 with the match rules. Rules 93 census (2026-10-25): 1.000 x 8.58 on the forty-floor Descent. Rules 92 census (2026-10-25): 1.000 x 8.42 after the omens began to grow with the runs played. Rules 91 census (2026-10-25): 1.000 x 8.39 after the Hold release learned to burst. Rules 90 census (2026-10-24): 1.000 x 8.47 after each run took its own Gate. Rules 89 census (2026-10-24): 1.000 x 8.57 after the verb staircase. Rules 88 census (2026-10-24): 1.000 x 8.54 after the meteor-wall reseed. Rules 87 census (2026-10-23): 1.000 x 8.45 after the Dread-spends reseed. Rules 86 census (2026-10-22): 1.000 x 8.34 after the learned-rule reseed. Rules 85 census (2026-10-22): 1.000 x 8.45 after the Spiral reseed. Rules 84 census (2026-10-22): 1.000 x 8.46 after the Sleepers reseed. Rules 83 census (2026-10-22): 1.000 x 8.49 after the Reprise reseed. Rules 82 census (2026-10-22): 1.000 x 8.52 after the Cartographer reseed. Rules 81 census (2026-10-22): 1.000 x 8.55 after the Keeper reseed. Rules 79 census (2026-10-21): 1.000 x 8.47 after the Carve reseed. Rules 78 census (2026-10-21): 1.000 x 8.34 after the complete Warden reseed. Rules 77 census (2026-10-21): 1.000 x 8.56 after the evolutions reseed. Rules 76 census (2026-10-21): 1.000 x 8.47 after the relic-slots reseed. Rules 75 census (2026-10-21): 1.000 x 8.41 after the boss-doors reseed. Rules 74 census (2026-10-21): 1.000 x 8.49 after the Layers-apart reseed. Rules 73 census (2026-10-21): 1.000 x 8.54 after the miss bank reseed. Rules 72 census (2026-10-20): 1.000 x 8.55 after the Layers reseed. Rules 71 census (2026-10-20): 1.000 x 8.41 after the Fold reseed. Descent census (2026-10-19, floor 24 an act boss): 1.000 x 8.49. Rules 69 census (2026-10-19): 1.000 x 8.50 after the Still Bell reseed. Rules 68 census (2026-10-18): 1.000 x 8.41 after the Miser\u2019s Purse reseed. Rules 67 census (2026-10-18): 1.000 x 8.52 after the reseed that brought the Storm Glass. Rules 66 census (2026-10-18): 1.000 x 8.50 after the reseed that brought the Curios. Looking-glass census (2026-10-17): 1.000 x 8.55 after the looking-glass hall took floor 9 of the first cycle. Rules 65 census (2026-10-15): 1.000 x 8.58 after the Wild-schedule reseed. Rules 64 census (2026-10-14): 1.000 x 8.50. Rules 63 census (2026-10-09): 1.000 x 8.71 after the fixed-element Colossus reseed. Rules 62 census (2026-10-07): 1.000 x 8.59 after the Colossus and odd-card reseed. Rules 57 census (2026-10-04): 1.000 x 8.68 after the rules-version reseed. Rules 55 census (2026-10-03): 1.000 x 8.51 after the elemental forge and deal reseed. Rules 54 census (2026-10-02): 1.000 x 8.62 after the elemental cast rules and deal reseed. Combo carry census (2026-09-29): 1.000 x 8.48, after a miss began ending the combo. Rules 51 census (2026-09-28): 1.000 x 8.35 with the starter bomb and rules-version reseed. Rules 50 census (2026-09-28): 1.000 x 8.41 after the seeded opening and rules-version reseed. Re-measured 2026-09-25 once sticky fingers blocked a card that could still be played: 1.000 x 8.40. Before: Re-measured 2026-09-23 after the pop was capped by rung: 1.000 x 8.43, because a floor is matched by hand now and takes twice the turns it did. Before: The census reads 1.000 x 4.80 on the reference pass: every floor resolves turns, which is the one row that would be alarming at any other value. Re-measured at Gen 213 against par as Gen 211 left it; Gen 260 took it from 4.95 to 4.80 a floor, because a narrow palette on the recovery floor clears in fewer turns. Par follows it - `parTurnsForBoard` reads the palette since Gen 259 - so this is the shorter floor rather than a looser one. Gen 263: 8.40 to 8.41 turns a floor once floor 11 began moving the cards a miss showed. The lantern hall took it to 8.43.'
-    },
-    {
-        id: 'objective.floor_clear',
-        verdict: 'changed',
-        generation: 261,
-        gone: ['exit is ready'],
-        note: 'The in-run line at zero remaining pairs said "Next: exit is ready." There is no exit; a floor ends when the board does. It now says the floor is clear, and the phrase survives only in the comment recording that it went.'
-    },
+    mechanicBlockSlot('core.board_turn_resolution'),
+    mechanicBlockSlot('objective.floor_clear'),
 
     // ---- The four traits. ----------------------------------------------------------------------
     mechanicBlockSlot('trait.echo'),
@@ -194,24 +182,11 @@ export const SYSTEM_REFINEMENT_LEDGER: readonly SystemRefinementEntry[] = assemb
     mechanicBlockSlot('inventory.crucible_charge'),
     mechanicBlockSlot('inventory.meteor_charge'),
     mechanicBlockSlot('objective.featured_streak'),
-    {
-        id: 'economy.score_and_rewards',
-        verdict: 'changed',
-        generation: 261,
-        gone: ['stray-remove', 'RUN_ECONOMY_DEFINITIONS'],
-        present: ['turn-match-scoring-summary-rules', 'level-clear-rules'],
-        note: 'Gen 200 took the Destroy and Stray rows out of the economy projection rather than showing them at zero; Gen 213 read the rows that stayed and found both still describing sinks the game does not have - a pickup "forfeited by destroying the carrier", charges spent on "destroy" and "stray-remove". Gen 214 then asked who reads that projection and the answer was nobody: it hung off the dead Inventory screen model, and it is gone. The score itself is unaffected and always was somewhere else - the two modules named here are what the interaction graph has always cited as this mechanic.'
-    },
+    mechanicBlockSlot('economy.score_and_rewards'),
     mechanicBlockSlot('stats.session_tracking'),
 
     // ---- Run shape, setup and persistence. -----------------------------------------------------
-    {
-        id: 'progression.run_flow',
-        verdict: 'confirmed',
-        generation: 261,
-        present: ['createGameplayFloorAdvanceCommand'],
-        note: 'Exempt from the census because it is the frame the census steps; a floor ends when the board is empty, proven by the endless simulation clearing 1.00 of floors at every miss rate. The advance is still one typed command rather than a screen between boards, which is what Gen 182 left. Re-run at Gen 261: 430 sampled floors, 0 issue floors, 997 trait floors and 0 dead ones over a thousand-floor sweep.'
-    },
+    mechanicBlockSlot('progression.run_flow'),
     mechanicBlockSlot('progression.run_setup'),
     mechanicBlockSlot('mode.wild_run'),
     mechanicBlockSlot('inventory.mutator_loadout'),
@@ -219,21 +194,8 @@ export const SYSTEM_REFINEMENT_LEDGER: readonly SystemRefinementEntry[] = assemb
     mechanicBlockSlot('persistence.run_summary'),
 
     // ---- The machinery around the game. --------------------------------------------------------
-    {
-        id: 'core.gameplay_commands',
-        verdict: 'changed',
-        generation: 261,
-        present: ['GAMEPLAY_CONTENT_DEFINITIONS', 'definitions.length + 8', 'definitions.length + 7'],
-        note: 'The simulation drew from a slot range with a dead slot in it after the destroy and stray commands left, wasting one pick in every n on nothing. The slots were compacted, and Gen 213 re-checked the arithmetic rather than the story: the range is the definition count plus eight and the last special slot is plus seven, so every slot in the range still reaches a command.'
-    },
-    {
-        id: 'feedback.gameplay_hud',
-        verdict: 'changed',
-        generation: 261,
-        present: ['FloorResident', 'resident-conversation', 'resident-reply'],
-        gone: ['guard cache', 'patrol path'],
-        note: 'Twenty-one branches of the in-run feedback rail watched for announcements the game cannot produce - guard caches, patrol paths, shop gold. Removed, and gated so no branch can outlive its announcement. Gen 212 then checked the rail the other way, laying the HUD out around the seven-digit score a sixty-floor run really carries rather than the three digits floor one produces. Gen 261 brought the entry up to the chrome that shipped after it, because the rail was the most-changed surface in the game and this note stopped forty-nine generations short: the chain HUD overlapped at 1.1 (Gen 239), the chain rail was drawn over the floor-clear beat at the same scale (Gen 240, 257 - the box never contained its own read), and the dock declared a toolbar it had wired none of (Gen 258). All three were painted-versus-layout px, all three are now measured by the fit contract and gate:controller at every scale the slider offers.'
-    },
+    mechanicBlockSlot('core.gameplay_commands'),
+    mechanicBlockSlot('feedback.gameplay_hud'),
     mechanicBlockSlot('simulation.gameplay_replay'),
     mechanicBlockSlot('simulation.build_evaluation'),
 

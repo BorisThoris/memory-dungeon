@@ -88,10 +88,10 @@ export const MECHANIC_DEEP_CENSUS_COUNTERS: Record<string, readonly string[]> = 
 export const MECHANIC_CENSUS_COUNTERS: Record<string, readonly string[]> = assembleRecord<readonly string[]>('the census map', {
     'board.chain_chunk_fever': mechanicBlockSlot('board.chain_chunk_fever'),
     'board.cleanup': mechanicBlockSlot('board.cleanup'),
-    'core.board_turn_resolution': ['matchResolutions'],
-    'economy.score_and_rewards': ['recallMatches'],
+    'core.board_turn_resolution': mechanicBlockSlot('core.board_turn_resolution'),
+    'economy.score_and_rewards': mechanicBlockSlot('economy.score_and_rewards'),
     'findable.score_glint': mechanicBlockSlot('findable.score_glint'),
-    'objective.floor_clear': ['matchResolutions'],
+    'objective.floor_clear': mechanicBlockSlot('objective.floor_clear'),
     'stats.session_tracking': mechanicBlockSlot('stats.session_tracking'),
     // Gen 216: countable since the run census shipped at Gen 207; see the exemption note below.
     'objective.featured_streak': mechanicBlockSlot('objective.featured_streak'),
@@ -188,20 +188,11 @@ export const MECHANIC_CENSUS_EXEMPTION_SWEEP_GENERATION = 217;
  * The other eight arguments held, and are restated in current terms rather than left as they were.
  */
 export const MECHANIC_CENSUS_EXEMPTIONS: Record<string, MechanicCensusExemption> = assembleRecord<MechanicCensusExemption>('the census exemptions', {
-    'core.gameplay_commands': {
-        generation: 217,
-        reason: 'The command bus every other mechanic runs on, so every counter in the census is already a count of it; a row of its own would be the census counting itself.'
-    },
-    'feedback.gameplay_hud': {
-        generation: 217,
-        reason: 'A projection of the run rather than an event in it. Its coverage gate is the HUD reach test, which holds every feedback branch to an announcement the game can actually produce.'
-    },
+    'core.gameplay_commands': mechanicBlockSlot('core.gameplay_commands'),
+    'feedback.gameplay_hud': mechanicBlockSlot('feedback.gameplay_hud'),
     'persistence.run_summary': mechanicBlockSlot('persistence.run_summary'),
     'phase.memorize': mechanicBlockSlot('phase.memorize'),
-    'progression.run_flow': {
-        generation: 217,
-        reason: 'The frame the census itself steps, so it cannot observe the thing stepping it. The endless simulation clearing 1.00 of floors at every miss rate is what stands behind it instead.'
-    },
+    'progression.run_flow': mechanicBlockSlot('progression.run_flow'),
     'safety.softlock_fairness': mechanicBlockSlot('safety.softlock_fairness'),
     'simulation.build_evaluation': mechanicBlockSlot('simulation.build_evaluation'),
     'simulation.gameplay_replay': mechanicBlockSlot('simulation.gameplay_replay'),
