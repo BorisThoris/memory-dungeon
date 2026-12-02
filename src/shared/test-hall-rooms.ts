@@ -42,14 +42,12 @@ import { igniteZone, resolveZone, zoneFlipTile } from './zone-rules';
 import { chooseRealmDoor } from './realm-rules';
 import { isTileFlipBlocked } from './realm-weather-rules';
 import { lookingGlassSwaps } from './looking-glass-rules';
-import { dreadForRun, dreadTier } from './dread-rules';
 import { endlessRentForFloor } from './endless-rent-rules';
 import { canStartHold, heldPairCount, releaseHold, startHold } from './hold-rules';
-import { dealWanderers, WANDERER_STEP_EVERY_TURNS } from './wanderer-rules';
 import { gateOmensToldOn } from './run-signature-rules';
 import { dealMasks } from './mask-rules';
 import { dealSleepers } from './sleeper-rules';
-import { dealMatchRule, dealOpposites, inSequenceOrder, pendingTripleKey } from './match-rule-rules';
+import { inSequenceOrder, pendingTripleKey } from './match-rule-rules';
 import { playerVisibleTile } from './player-visible-board';
 import { BLUEPRINT_ORDER, BOSS_WILD_GOLD, bossRewardFor, type BlueprintId } from './boss-reward-rules';
 import { applyEvolution, availableEvolutions, EVOLUTIONS_RETIRED_FROM, MISERS_VAULT_GOLD } from './relic-evolution-rules';
@@ -65,7 +63,7 @@ import { BONE_HEART_SHOWS_FROM_114, CARTOGRAPHERS_PIN_CARDS, CINDER_HEART_LIT_FR
 import { CONDUIT_COIL_CARDS } from './relic-pool-trait';
 import { applyInscribe, applySweep, inscribeBlocked, sweepBlocked } from './trait-charge-rules';
 import { sightedTileIds, TRAIT_CHARGES_FROM } from './trait-sighting';
-import { carvedGone, chargeIs, COLOSSUS_FLOOR, colossusEventIs, colossusIs, costsNothing, EIGHT_PAIRS_GROWN, EIGHT_PAIRS_THAWED, expectAll, finishable, FOLD_HALL, frostIs, goldIs, hotStreakPaid, isGone, isStanding, journaledOneTurn, layeredRoom, leftStanding, litBeside, mendThreadMended, missesAre, newPoolTrigger, newTriggers, noFootprints, oddRoom, order, paid, POOL_POSITION_FLOOR, poolLitBeside, poolLitExactly, poolQuiet, poolTold, positionOf, reactedOnce, realmEventIs, realmRun, resonanceIs, risenAt, room, sandIs, scheduled, SIX_ELEMENTS, standing, statusIs, STREAK_RELIC_FLOOR, takenFrom, tile, tileById, TRAIT_RELIC_FLOOR, traitRelicRoom, turnsAre, wanderersStepped, wanderersStill, withoutMutators, withTrait } from './test-hall-kit';
+import { carvedGone, chargeIs, COLOSSUS_FLOOR, colossusEventIs, colossusIs, costsNothing, EIGHT_PAIRS_GROWN, EIGHT_PAIRS_THAWED, expectAll, finishable, FOLD_HALL, frostIs, goldIs, hotStreakPaid, isGone, isStanding, journaledOneTurn, layeredRoom, litBeside, mendThreadMended, missesAre, newPoolTrigger, newTriggers, oddRoom, order, paid, POOL_POSITION_FLOOR, poolLitBeside, poolLitExactly, poolQuiet, poolTold, positionOf, reactedOnce, realmEventIs, realmRun, resonanceIs, risenAt, room, sandIs, scheduled, SIX_ELEMENTS, standing, statusIs, STREAK_RELIC_FLOOR, takenFrom, tile, tileById, TRAIT_RELIC_FLOOR, traitRelicRoom, turnsAre, withoutMutators, withTrait } from './test-hall-kit';
 import { assembleList, assembleRecord } from '../mechanics/assemble';
 import { BLOCK_HALL_ROOMS, type BlockHallRoomId } from '../mechanics/hall-index';
 import { MECHANIC_BLOCKS } from '../mechanics/index';
@@ -107,7 +105,6 @@ export type TestHallRoomId =
     | 'misers-purse-offer'
     | 'still-bell'
     | 'store-stop'
-    | 'dread-stirs'
     | 'cartographer-turn'
     | 'cartographer-pin'
     | 'keeper-swap'
@@ -121,21 +118,12 @@ export type TestHallRoomId =
     | 'boss-doors'
     | 'boss-raging-blueprint'
     | 'boss-wild-gold'
-    | 'layers-rise'
     | 'layers-pop-risen'
     | 'fold-cross'
-    | 'fold-blocked'
-    | 'wanderers-step'
     | 'hold-release'
-    | 'gate-omen'
     | 'gate-omens-remembered'
-    | 'match-rule-opposites'
-    | 'match-rule-element-pairs'
-    | 'match-rule-triples'
-    | 'match-rule-sequences'
     | 'build-stop'
     | 'fuse-stop'
-    | 'learned-rule'
     | 'feat-held-twelve'
     | 'feat-warden-felled'
     | 'feat-first-evolution'
@@ -167,9 +155,7 @@ export type TestHallRoomId =
     | 'feat-confluence'
     | 'feat-endless-floor'
     | 'spiral-par'
-    | 'sleeper-wakes'
     | 'sleeper-chain'
-    | 'mask-drops'
     | 'reprise-miss'
     | 'carve-through-hold'
     | 'hold-last-pair'
@@ -240,7 +226,6 @@ export type TestHallRoomId =
     | 'stop-rarity-rank'
     | 'stop-no-held-ranks'
     | 'no-evolution-at-116'
-    | 'sticky-fingers'
     | 'skittish'
     | 'looking-glass'
     | 'heat-afterglow'
@@ -1001,20 +986,7 @@ const BASE_TEST_HALL_ROOMS: readonly TestHallRoom[] = assembleList<TestHallRoom>
             }
         ]
     },
-    {
-        id: 'layers-rise',
-        title: 'A pair reveals two beneath',
-        mechanic: 'In the Deep some cells hide a second card. When the card on top leaves, the card beneath rises into its cell, face down, and the floor is not done until nothing is left beneath.',
-        graphMechanicIds: ['board.layers'],
-        tryThis: 'Match the fire pair a: the two bone cards x rise into its cells, face down. Match them, then the rest, and the floor clears.',
-        build: () => layeredRoom(['a:e b:t c:m', 'a:e b:t c:m'], ['x:b . .', 'x:b . .'], { level: 25, misses: 4 }),
-        script: [
-            { step: { do: 'match', pairKey: 'a' }, says: 'the cards beneath rise into the cells a left', expect: expectAll(risenAt(0, 'x-1'), risenAt(3, 'x-2'), finishable) },
-            { step: { do: 'match', pairKey: 'x' }, says: 'the risen pair is a pair like any other', expect: expectAll(isGone('x'), finishable) },
-            { step: { do: 'match', pairKey: 'b' }, says: 'one more pair', expect: statusIs('playing') },
-            { step: { do: 'match', pairKey: 'c' }, says: 'nothing waits beneath, so the floor clears', expect: statusIs('levelComplete') }
-        ]
-    },
+    mechanicBlockSlot('board.layers'),
     {
         id: 'layers-pop-risen',
         title: 'A risen card pops like any other',
@@ -1042,43 +1014,8 @@ const BASE_TEST_HALL_ROOMS: readonly TestHallRoom[] = assembleList<TestHallRoom>
             }),
         script: [{ step: { do: 'match', pairKey: 'a' }, says: 'the pop goes through the doorway into the far room', expect: expectAll(takenFrom(['d']), finishable) }]
     },
-    {
-        id: 'fold-blocked',
-        title: 'Blocked at the doorway',
-        mechanic: 'A match anywhere but the doorway keeps its pop on its own side of the wall, even when the pop reaches the doorway itself.',
-        graphMechanicIds: ['board.fold'],
-        tryThis: 'Match the fire pair a on the top row: the fire beside it goes, right up to the doorway, and stops. Nothing in the far room moves.',
-        build: () =>
-            room(['x:t a:e a:e c:e c:e y:t', 'k:e k:e k2:e d:e d:e v:t', 'g:e g:e k2:e h:e h:e v:t', 'x:t q:b q:b z:m z:m y:t'], {
-                level: 16,
-                misses: 4,
-                streak: 30,
-                board: { fold: FOLD_HALL }
-            }),
-        script: [{ step: { do: 'match', pairKey: 'a' }, says: 'the pop reaches the doorway and stops at the wall', expect: expectAll(takenFrom(['k2']), leftStanding(['c', 'd', 'h']), finishable) }]
-    },
-    {
-        id: 'gate-omen',
-        title: 'The omen walks the Gate',
-        mechanic: 'From rules 90 every run has an omen: a Wanderer pair or a mask on each Gate floor from 6 that can hold one, the deep family met early. The hall’s seed draws the Wanderer.',
-        graphMechanicIds: ['board.wanderers'],
-        seedPinned: 'The omen is drawn from the run seed: the hall seed draws the Wanderer, and another seed may draw the mask.',
-        tryThis: 'Floor 6 of this run: one pair is a Wanderer, and the crown names the omen. Match a plain pair; the board keeps a way to finish.',
-        build: () => {
-            const run = room(['a:e b:t c:m d:b', 'e:e f:t g:m h:b', 'a:e b:t c:m d:b', 'e:e f:t g:m h:b'], { level: 6, misses: 4 });
-            return { ...run, board: dealWanderers(run.board!, { runSeed: run.runSeed, rulesVersion: run.runRulesVersion }) };
-        },
-        script: [
-            {
-                step: { do: 'match', pairKey: 'h' },
-                says: 'one Wanderer pair on floor 6, and the crown tells the omen',
-                expect: (r) => {
-                    const wanderers = new Set(r.board!.tiles.filter((t) => t.wanderer).map((t) => t.pairKey)).size;
-                    return wanderers === 1 && gateOmensToldOn(r).join() === 'wanderer' && finishable(r) === null ? null : `wanderers ${wanderers}, told ${gateOmensToldOn(r).join()}`;
-                }
-            }
-        ]
-    },
+    mechanicBlockSlot('board.fold'),
+    mechanicBlockSlot('board.wanderers', 'gate-omen'),
     {
         id: 'gate-omens-remembered',
         title: 'A seasoned Gate holds two omens',
@@ -1102,171 +1039,10 @@ const BASE_TEST_HALL_ROOMS: readonly TestHallRoom[] = assembleList<TestHallRoom>
             }
         ]
     },
-    {
-        id: 'match-rule-opposites',
-        title: 'Opposites: one picture, two elements',
-        mechanic: 'From rules 94 one plain floor of every act changes what makes a pair. On Opposites every pair is one picture in two opposite elements: one card of each pair shows ember for tide, moss for bone, back and face; each is still its true element to every rule.',
-        graphMechanicIds: ['board.match_rule'],
-        tryThis: 'Every pair here has one card in its opposite colour: match a pair, and its two cards show two elements.',
-        build: () => {
-            const base = room(['a:e b:t c:m d:b', 'e:e f:t g:m h:b', 'a:e b:t c:m d:b', 'e:e f:t g:m h:b'], { level: 4, misses: 4 });
-            return { ...base, board: dealOpposites(base.board!, base.runSeed) };
-        },
-        script: [
-            {
-                step: { do: 'match', pairKey: 'a' },
-                says: 'a pair of one picture in two elements matches, and every pair shows one card in its opposite',
-                expect: (r) => {
-                    const shown = r.board!.tiles.filter((t) => t.shownSuit != null);
-                    const pairs = new Set(r.board!.tiles.map((t) => t.pairKey)).size;
-                    const a = r.board!.tiles.filter((t) => t.pairKey === 'a').map((t) => playerVisibleTile(t).suit);
-                    return r.board!.matchRule === 'opposites' && shown.length === pairs && a[0] !== a[1] && r.board!.tiles.filter((t) => t.pairKey === 'a').every((t) => t.state !== 'hidden') && finishable(r) === null
-                        ? null
-                        : `rule ${String(r.board!.matchRule)}, shown ${shown.length} of ${pairs}, a shows ${a.join('/')}`;
-                }
-            }
-        ]
-    },
-    {
-        id: 'match-rule-element-pairs',
-        title: 'Element pairs: any two of one colour',
-        mechanic: 'From rules 95 a floor’s match rule may be Element pairs: any two plain cards of one element are a pair, whatever the picture, and the backs keep their element hidden. The two cards left behind become one pair, so every pair stays whole.',
-        graphMechanicIds: ['board.match_rule'],
-        tryThis: 'Turn the ember cards of pairs a and e together: two pictures, one element, one pair. Their partners are a pair now too.',
-        build: () => {
-            const base = room(['a:e b:t c:m d:b', 'e:e f:t g:m h:b', 'a:e b:t c:m d:b', 'e:e f:t g:m h:b'], { level: 9, misses: 4 });
-            return { ...base, board: dealMatchRule(base.board!, 'element_pairs', base.runSeed) };
-        },
-        script: [
-            {
-                step: { do: 'turn', a: 'a-1', b: 'e-1' },
-                says: 'two pictures of one element are a pair: no miss, and the cards left behind pair with each other',
-                expect: (r, b) => {
-                    const turned = r.board!.tiles.filter((t) => t.id === 'a-1' || t.id === 'e-1');
-                    const left = r.board!.tiles.filter((t) => t.id === 'a-2' || t.id === 'e-2');
-                    return r.stats.mismatches === b.stats.mismatches && turned.every((t) => t.state !== 'hidden') && left.length === 2 && left[0]!.pairKey === left[1]!.pairKey && finishable(r) === null
-                        ? null
-                        : `misses ${b.stats.mismatches} -> ${r.stats.mismatches}, turned ${turned.map((t) => t.state).join('/')}, left ${left.map((t) => t.pairKey).join('/')}`;
-                }
-            }
-        ]
-    },
-    {
-        id: 'match-rule-triples',
-        title: 'Triples: the third claims the three',
-        mechanic: 'From rules 96 a floor’s match rule may be Triples: three plain pairs are dealt as two threes, each card of a three wearing three pips on its back. Two of a three wait face up and the turn goes on: the third claims all three as one match; any other card is a miss and all three turn back.',
-        graphMechanicIds: ['board.match_rule'],
-        tryThis: 'Find the cards with three pips. Turn two of one picture: they stay up. Turn a wrong card and all three go down, a miss; turn the third and the three is claimed.',
-        build: () => {
-            const base = room(['a:e b:t c:m d:b', 'e:e f:t g:m h:b', 'a:e b:t c:m d:b', 'e:e f:t g:m h:b'], { level: 9, misses: 4 });
-            return { ...base, board: dealMatchRule(base.board!, 'triples', base.runSeed) };
-        },
-        script: [
-            {
-                step: { do: 'three', miss: true },
-                says: 'two of a three wait for the third; a wrong third is one miss, and all three turn back',
-                expect: (r, b) => {
-                    const key = r.board!.tripleKeys?.[0];
-                    const three = r.board!.tiles.filter((t) => t.pairKey === key);
-                    return r.board!.matchRule === 'triples' && r.stats.mismatches === b.stats.mismatches + 1 && three.length === 3 && three.every((t) => t.state === 'hidden' && t.three) && finishable(r) === null
-                        ? null
-                        : `rule ${String(r.board!.matchRule)}, misses ${b.stats.mismatches} -> ${r.stats.mismatches}, three ${three.map((t) => t.state).join('/')}`;
-                }
-            },
-            {
-                step: { do: 'three' },
-                says: 'the third card claims all three as one match, with no miss',
-                expect: (r, b) => {
-                    const key = r.board!.tripleKeys?.[0];
-                    const three = r.board!.tiles.filter((t) => t.pairKey === key);
-                    return r.stats.mismatches === b.stats.mismatches && three.every((t) => t.state !== 'hidden') && r.board!.matchedPairs >= b.board!.matchedPairs + 1 && (r.triplesClaimedThisFloor ?? 0) === 1 && finishable(r) === null
-                        ? null
-                        : `misses ${b.stats.mismatches} -> ${r.stats.mismatches}, three ${three.map((t) => t.state).join('/')}, sets ${b.board!.matchedPairs} -> ${r.board!.matchedPairs}`;
-                }
-            }
-        ]
-    },
-    {
-        id: 'match-rule-sequences',
-        title: 'Sequences: one, two, three in order',
-        mechanic: 'From rules 97 a floor past the Gate may take Sequences: Triples whose cards wear one, two or three pips on their backs, their place in the three. Only a one then a two wait face up for the three; two of a three turned out of order are a miss at once, and the three claims all three.',
-        graphMechanicIds: ['board.match_rule'],
-        tryThis: 'Find the cards with pips. Turn a two before its one: both go down, a miss. Turn the one, then the two, then the three of one picture: the three is claimed.',
-        build: () => {
-            const base = room(['a:e b:t c:m d:b', 'e:e f:t g:m h:b', 'a:e b:t c:m d:b', 'e:e f:t g:m h:b'], { level: 14, misses: 4 });
-            return { ...base, board: dealMatchRule(base.board!, 'sequences', base.runSeed) };
-        },
-        script: [
-            {
-                step: { do: 'three-out-of-order' },
-                says: 'a two turned before its one waits for nothing: a miss at once, and both go back down',
-                expect: (r, b) => {
-                    const key = r.board!.tripleKeys?.[0];
-                    const three = r.board!.tiles.filter((t) => t.pairKey === key);
-                    const places = three.map((t) => t.seq).sort().join('');
-                    return r.board!.matchRule === 'sequences' && places === '123' && r.stats.mismatches === b.stats.mismatches + 1 && three.every((t) => t.state === 'hidden') && finishable(r) === null
-                        ? null
-                        : `rule ${String(r.board!.matchRule)}, places ${places}, misses ${b.stats.mismatches} -> ${r.stats.mismatches}, three ${three.map((t) => t.state).join('/')}`;
-                }
-            },
-            {
-                step: { do: 'three' },
-                says: 'one, two, three of one picture claim all three as one match, with no miss',
-                expect: (r, b) => {
-                    const key = r.board!.tripleKeys?.[0];
-                    const three = r.board!.tiles.filter((t) => t.pairKey === key);
-                    return r.stats.mismatches === b.stats.mismatches && three.every((t) => t.state !== 'hidden') && r.board!.matchedPairs === b.board!.matchedPairs + 1 && (r.triplesClaimedThisFloor ?? 0) === 1 && finishable(r) === null
-                        ? null
-                        : `misses ${b.stats.mismatches} -> ${r.stats.mismatches}, three ${three.map((t) => t.state).join('/')}, sets ${b.board!.matchedPairs} -> ${r.board!.matchedPairs}`;
-                }
-            }
-        ]
-    },
+    mechanicBlockSlot('board.match_rule'),
     mechanicBlockSlot('board.flurry'),
-    {
-        id: 'wanderers-step',
-        title: 'Wanderers step on turn three',
-        mechanic: `From the Living Dungeon some pairs are Wanderers: every ${WANDERER_STEP_EVERY_TURNS}rd turn each one face down steps a cell into a face-down neighbour and leaves a footprint for one turn.`,
-        graphMechanicIds: ['board.wanderers'],
-        tryThis: 'Miss three times with the corner cards: on the third, both halves of the fire pair a step one cell and leave a footprint where they stood. Play one more turn and the footprints are gone.',
-        build: () =>
-            room(['b:t c:m d:b e:e', 'f:t a:e g:m h:b', 'b:t c:m a:e e:e', 'f:t d:b g:m h:b'], {
-                level: 13,
-                misses: 6,
-                tiles: (tiles) => tiles.map((t) => (t.pairKey === 'a' ? { ...t, wanderer: true } : t))
-            }),
-        script: [
-            { step: { do: 'miss', a: 'b-1', b: 'c-1' }, says: 'one turn: the Wanderers wait', expect: expectAll(wanderersStill(['a-1', 'a-2']), noFootprints) },
-            { step: { do: 'miss', a: 'b-1', b: 'c-1' }, says: 'two turns: still waiting', expect: expectAll(wanderersStill(['a-1', 'a-2']), noFootprints) },
-            {
-                step: { do: 'miss', a: 'b-1', b: 'c-1' },
-                says: 'the third turn: each Wanderer steps one cell and leaves a footprint',
-                expect: expectAll(wanderersStepped(['a-1', 'a-2']), finishable)
-            },
-            { step: { do: 'match', pairKey: 'h' }, says: 'one turn later the footprints are gone', expect: expectAll(noFootprints, wanderersStill(['a-1', 'a-2']), finishable) }
-        ]
-    },
-    {
-        id: 'learned-rule',
-        title: 'It learned you',
-        mechanic: 'From floor 41 every floor tells one rule from a fixed table about the element the run matched most - masks, Wanderers or Sleepers land on it; a rule only chooses which pairs a dealer lands on, never how many.',
-        graphMechanicIds: ['board.learned_rule'],
-        tryThis: 'You have matched Water most. Clear floor 40: floor 41 says what it learned, and the masks, the Wanderers or the Sleepers it names are Water.',
-        build: () => room(['a:e b:t', 'b:t a:e'], { level: 40, misses: 4, run: { elementResonance: { tide: 12 } } }),
-        script: [
-            { step: { do: 'clear' }, says: 'floor 40 clears', expect: statusIs('levelComplete') },
-            {
-                step: { do: 'advance' },
-                says: 'floor 41 is told a rule of the table, and the dealer it names lands on Water',
-                expect: (r) => {
-                    const rule = r.learnedRule;
-                    if (!rule || rule.suit !== 'tide') return `rule ${JSON.stringify(rule)}`;
-                    const named = (r.board?.tiles ?? []).filter((tile) => (rule.id === 'masked_suit' ? tile.mask != null : rule.id === 'wandering_suit' ? tile.wanderer === true : tile.sleeper === true));
-                    return named.some((tile) => tile.suit === 'tide') ? null : `${rule.id} landed on ${named.map((tile) => tile.suit).join(',')}`;
-                }
-            }
-        ]
-    },
+    mechanicBlockSlot('board.wanderers', 'wanderers-step'),
+    mechanicBlockSlot('board.learned_rule'),
     mechanicBlockSlot('board.spiral'),
     {
         id: 'spiral-par',
@@ -1283,33 +1059,7 @@ const BASE_TEST_HALL_ROOMS: readonly TestHallRoom[] = assembleList<TestHallRoom>
             }
         ]
     },
-    {
-        id: 'sleeper-wakes',
-        title: 'Sleeper wakes',
-        mechanic: 'From the Abyss some pairs are Sleepers: matched on a chain under three, they come back face down four turns later, in other cleared cells.',
-        graphMechanicIds: ['board.sleepers'],
-        tryThis: 'Match s with no chain behind you, then play four turns: s comes back, face down, somewhere else.',
-        build: () => {
-            const run = room(['s:e a:t b:m c:b', 'd:e e:t f:m g:b', 's:e a:t b:m c:b', 'd:e e:t f:m g:b'], { level: 41, misses: 6, streak: 0 });
-            return { ...run, board: { ...run.board!, tiles: run.board!.tiles.map((tile) => (tile.pairKey === 's' ? { ...tile, sleeper: true } : tile)) } };
-        },
-        script: [
-            { step: { do: 'match', pairKey: 's' }, says: 'a match under the chain of three: the Sleeper sleeps', expect: (r) => ((r.sleepingPairs ?? []).length === 1 ? null : `asleep ${(r.sleepingPairs ?? []).length}`) },
-            { step: { do: 'match', pairKey: 'a' }, says: 'one turn', expect: statusIs('playing') },
-            { step: { do: 'match', pairKey: 'b' }, says: 'two', expect: statusIs('playing') },
-            { step: { do: 'missAny' }, says: 'three', expect: statusIs('playing') },
-            {
-                step: { do: 'missAny' },
-                says: 'the fourth turn wakes it, face down, in other cells',
-                expect: (r) => {
-                    const cards = (r.board?.tiles ?? []).map((tile, index) => ({ tile, index })).filter(({ tile }) => tile.pairKey === 's');
-                    return r.sleepersWokenThisFloor === 1 && cards.every(({ tile }) => tile.state === 'hidden') && cards.every(({ index }) => index !== 0 && index !== 8)
-                        ? null
-                        : `woken ${String(r.sleepersWokenThisFloor)}, s at ${cards.map(({ index, tile }) => `${index}:${tile.state}`).join(' ')}`;
-                }
-            }
-        ]
-    },
+    mechanicBlockSlot('board.sleepers'),
     {
         id: 'sleeper-chain',
         title: 'Chain keeps it down',
@@ -1324,28 +1074,7 @@ const BASE_TEST_HALL_ROOMS: readonly TestHallRoom[] = assembleList<TestHallRoom>
             { step: { do: 'match', pairKey: 's' }, says: 'the third link keeps the Sleeper down', expect: (r) => ((r.sleepingPairs ?? []).length === 0 && r.sleepersKeptDownThisFloor === 1 ? null : `asleep ${(r.sleepingPairs ?? []).length}, kept ${String(r.sleepersKeptDownThisFloor)}`) }
         ]
     },
-    {
-        id: 'mask-drops',
-        title: 'A mask drops',
-        mechanic: 'From the Deep a few backs lie: a masked card shows an element not its own until it is first turned, and only one card of a pair is ever masked. To every rule it is its true element.',
-        graphMechanicIds: ['board.masks'],
-        tryThis: 'a-1 is fire under a water back. Turn it on a miss: the mask drops and its back is fire. Match a: fire stacks, not water.',
-        build: () => {
-            const run = room(SIX_ELEMENTS, { level: 25, misses: 4, run: realmRun('storm', 'calm') });
-            return { ...run, board: { ...run.board!, tiles: run.board!.tiles.map((tile) => (tile.id === 'a-1' ? { ...tile, mask: 'tide' as const } : tile)) } };
-        },
-        script: [
-            {
-                step: { do: 'miss', a: 'a-1', b: 'e-1' },
-                says: 'the first flip drops the mask, and the floor counts it',
-                expect: (r) => {
-                    const card = r.board?.tiles.find((tile) => tile.id === 'a-1');
-                    return card && card.mask == null && r.masksDroppedThisFloor === 1 ? null : `mask ${String(card?.mask)}, dropped ${String(r.masksDroppedThisFloor)}`;
-                }
-            },
-            { step: { do: 'match', pairKey: 'a' }, says: 'the match casts its true element, fire', expect: expectAll(resonanceIs('ember', 1), resonanceIs('tide', 0)) }
-        ]
-    },
+    mechanicBlockSlot('board.masks'),
     mechanicBlockSlot('power.reprise'),
     {
         id: 'reprise-miss',
@@ -1424,33 +1153,7 @@ const BASE_TEST_HALL_ROOMS: readonly TestHallRoom[] = assembleList<TestHallRoom>
             }
         ]
     },
-    {
-        id: 'dread-stirs',
-        title: 'Dread stirs',
-        mechanic: 'Dread rises with every floor and never falls; floor 2 is always Quiet and the third floor of every run is Stirring.',
-        graphMechanicIds: ['progression.dread'],
-        tryThis: 'Clear floor 2 and descend: the run bar beside the floor turns from Quiet to Stirring, and named Stirring before it came.',
-        build: () => room(['a:e b:t', 'b:t a:e'], { level: 2 }),
-        script: [
-            {
-                step: { do: 'clear' },
-                says: 'floor 2 clears, still Quiet, with Stirring named as the next tier',
-                expect: (r) => {
-                    const reading = dreadTier(dreadForRun(r));
-                    return reading.tier.id === 'quiet' && reading.next.id === 'stirring' ? null : `floor 2 reads ${reading.tier.name}, next ${reading.next.name}`;
-                }
-            },
-            {
-                step: { do: 'advance' },
-                says: 'floor 3 opens Stirring, and Dread rose',
-                expect: (r, b) => {
-                    if (r.board?.level !== 3) return `descended to ${r.board?.level}`;
-                    if (dreadForRun(r) <= dreadForRun(b)) return `Dread ${dreadForRun(b)} -> ${dreadForRun(r)}`;
-                    return dreadTier(dreadForRun(r)).tier.id === 'stirring' ? null : `floor 3 reads ${dreadTier(dreadForRun(r)).tier.name}`;
-                }
-            }
-        ]
-    },
+    mechanicBlockSlot('progression.dread'),
     {
         id: 'store-stop',
         title: 'Camp upgrades',
@@ -2658,28 +2361,7 @@ const BASE_TEST_HALL_ROOMS: readonly TestHallRoom[] = assembleList<TestHallRoom>
             }
         ]
     },
-    {
-        id: 'sticky-fingers',
-        title: 'Sticky fingers',
-        mechanic: 'After a match, the first face-down card touching it cannot be the first card of the next turn (the Trap Hall).',
-        graphMechanicIds: ['board.cleanup'],
-        tryThis: 'Match a in the corner. b-1 beside it is marked: it will not open first, but it opens second.',
-        build: () => room(['a:e b:t c:m d:b', 'e:m f:b g:e h:t', 'a:e b:t c:m d:b', 'e:m f:b g:e h:t'], { mutators: ['sticky_fingers'] }),
-        script: [
-            {
-                step: { do: 'match', pairKey: 'a' },
-                says: 'the match locks b-1, the face-down card beside a-1 - not the matched card',
-                expect: (r) => (r.stickyBlockIndex === positionOf(r, 'b-1') ? null : `lock at ${r.stickyBlockIndex}`)
-            },
-            {
-                step: { do: 'flip', tileId: 'b-1' },
-                says: 'b-1 will not open the turn',
-                expect: (r) => ((r.board?.flippedTileIds.length ?? 0) === 0 ? null : 'the locked card opened a turn')
-            },
-            { step: { do: 'flip', tileId: 'c-1' }, says: 'a first card elsewhere is fine', expect: statusIs('playing') },
-            { step: { do: 'flip', tileId: 'b-1' }, says: 'the locked card opens as the second card', expect: (r) => (r.board?.flippedTileIds.includes('b-1') ? null : 'the locked card would not open second') }
-        ]
-    },
+    mechanicBlockSlot('board.cleanup'),
     {
         id: 'skittish',
         title: 'Skittish cards',
@@ -3978,7 +3660,7 @@ export const MIN_TEST_HALL_CHECKS = 2;
 export const TEST_HALL_CHECKED_ELSEWHERE: Readonly<Record<string, string>> = assembleRecord<string>('the hall\'s checked-elsewhere list', {
     'progression.run_setup': 'Run setup happens before any board: the soak plays whole runs from it at every setup, and the playtest starts runs from the main menu.',
     'persistence.run_summary': 'The run summary is written when a run ends: the soak finishes runs to it, and the playtest reads it on the results screen.',
-    'board.dread_composition': 'The Dread buys from Awake, past floor 20 in most runs: the soak checks every descent against its purchase, and the unit tests walk the table.',
+    'board.dread_composition': mechanicBlockSlot('board.dread_composition'),
     'progression.depths': 'A Depth is chosen before any board: the soak plays every rung with --depths, and the unit tests walk each rung against the constant it names.',
     'simulation.gameplay_replay': mechanicBlockSlot('simulation.gameplay_replay'),
     'simulation.build_evaluation': 'Build evaluation scores whole runs, not a board: the balance simulation and the seed sweep gate drive it over many seeds.'

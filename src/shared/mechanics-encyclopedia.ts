@@ -550,12 +550,7 @@ export const ENCYCLOPEDIA_SCORING_AND_SURVIVAL_TOPICS: readonly EncyclopediaTopi
         description:
             tr`When the next floor is an act boss - the Keeper, the Deep's boss, the Warden - the clear offers **three doors** again: calm, wild and raging. The door you take is how hard the boss floor's weather blows, and what the boss gives when it falls: **calm** the clear and nothing more, **wild** and **raging** ${BOSS_WILD_GOLD} gold.`
     },
-    {
-        id: 'sys_layers',
-        title: tr.s('Layers'),
-        description:
-            tr.s('In the Deep, some cells hide a second card underneath. When the card on top leaves its cell - matched, popped, bombed or melted - the card beneath **rises** into it, face down. You never see the lower deck at the start of a floor, and its pairs come in just two elements, so the longest chains of a run are dug out from under the board you learned. A floor is cleared only when nothing is left beneath.')
-    },
+    mechanicBlockSlot('board.layers'),
     {
         id: 'sys_fold',
         title: tr.s('The Fold'),
@@ -617,12 +612,7 @@ export const ENCYCLOPEDIA_SCORING_AND_SURVIVAL_TOPICS: readonly EncyclopediaTopi
             tr`From floor ${floorOf(VERB_STAIRCASE_FIRST_FLOORS.carve)}, **Carve** spends ${CARVE_LINKS} links of the Hold meter to aim your next pop: up, right, down or left, drawn on the board until it is used. A realm's reaction takes the pairs on that side first and ${CARVE_BURST_EXTRA_PAIRS} more of each element; a plain pop takes that side first and reaches one card further along it. A held match pops nothing, so a carve set while holding shapes the **release**. A carve with nothing on its side is spent by the next pop all the same. It never costs a turn or a miss, and the floor's end takes it.`
     },
     mechanicBlockSlot('board.flurry'),
-    {
-        id: 'sys_match_rules',
-        title: tr.s('Match rules'),
-        description:
-            tr.s('Plain floors change **what makes a pair**, more of them the deeper you go - one in the Gate, two in the Living Dungeon, three in the Deep, and in the Abyss every plain floor after its first - and the crown says so before your first flip. On **Opposites** every pair is one picture in two **opposite elements** - ember with tide, moss with bone: one card of each pair wears its opposite on its back and its face, so a card’s partner wears the other colour. Each card is still its true element to everything it does: what it casts, what it pops, how it reacts. On **Element pairs** any two plain cards of **one element** are a pair, whatever the picture, and the backs keep their element hidden: remember the colours you turn. A marked card - a Wanderer, a mask, a Sleeper, an odd card - keeps its own partner, and the two cards left behind by an element match become a pair of their own. On **Triples** some pictures come in **threes**, and each card of a three wears three pips on its back. Turn two of a three and they wait face up: the **third** claims all three as one match; any other card is a miss, and all three turn back. Past the Gate a floor may take **Sequences**: threes whose cards wear one, two or three pips, their **place** in the three. Turn the one, then the two, then the three of one picture to claim them; a two before its one, or a three before its two, is a miss at once.')
-    },
+    mechanicBlockSlot('board.match_rule'),
     {
         id: 'sys_hold',
         title: tr.s('The Hold'),

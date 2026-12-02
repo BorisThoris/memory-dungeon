@@ -100,13 +100,7 @@ export interface SystemRefinementEntry {
 export const SYSTEM_REFINEMENT_LEDGER: readonly SystemRefinementEntry[] = assembleList<SystemRefinementEntry>('the refinement ledger', [
     // ---- The cascade: the loop the game is actually about. -------------------------------------
     mechanicBlockSlot('board.chain_chunk_fever'),
-    {
-        id: 'board.cleanup',
-        counter: 'chunkPairsDropped',
-        verdict: 'confirmed',
-        generation: 261,
-        note: 'Rules 115 census (2026-11-30): 0.996 x 2.98 with the trait charges. Rules 114 census (2026-11-29): 0.983 x 2.90 with the relic pool seam. Rules 113 census (2026-11-29): 0.971 x 2.91 with the stop’s choices. Rules 112 census (2026-11-29): 1.000 x 3.04 with the streak relics. Rules 111 census (2026-11-28): 0.983 x 2.92 with scarce gold. Rules 110 census (2026-11-28): 0.992 x 2.90 with the relic rework. Rules 109 census (2026-11-27): 0.983 x 2.86 with relics that decide the run. Rules 107 census (2026-10-30): 0.992 x 2.94 with the Colossus that reads the combo. Rules 106 census (2026-10-30): 1.000 x 2.92 with the combo that pays. Rules 105 census (2026-10-29): 0.996 x 2.86 with the crawl retired. Rules 103 census (2026-10-28): 0.988 x 2.90 with relics that awaken. Rules 102 census (2026-10-28): 0.996 x 2.96 with fusions. Rules 101 census (2026-10-28): 0.988 x 2.91 with the build that pays. Rules 100 census (2026-10-28): 0.983 x 2.92 with the stop and relics that grow. Rules 99 census (2026-10-27): 0.992 x 2.95 with the Flurry. Rules 98 census (2026-10-27): 0.996 x 2.90 with rule floors grown by depth. Rules 97 census (2026-10-27): 0.992 x 2.92 with Sequences. Rules 95 census (2026-10-26): 0.983 x 2.83 with Element pairs. Rules 94 census (2026-10-25): 0.988 x 2.88 with the match rules. Rules 92 census (2026-10-25): 0.996 x 2.84 after the omens began to grow with the runs played. Rules 91 census (2026-10-25): 0.996 x 2.85 after the Hold release learned to burst. Rules 89 census (2026-10-24): 0.971 x 2.82 after the verb staircase. Rules 88 census (2026-10-24): 0.967 x 2.83 after the meteor-wall reseed. Rules 87 census (2026-10-23): 0.983 x 2.84 after the Dread-spends reseed. Rules 86 census (2026-10-22): 1.000 x 2.88 after the learned-rule reseed. Rules 85 census (2026-10-22): 0.988 x 2.85 after the Spiral reseed. Rules 84 census (2026-10-22): 0.992 x 2.85 after the Sleepers reseed. Rules 83 census (2026-10-22): 0.988 x 2.83 after the Reprise reseed. Rules 82 census (2026-10-22): 0.988 x 2.85 after the Cartographer reseed. Rules 81 census (2026-10-22): 0.992 x 2.94 after the Keeper reseed. Rules 80 census (2026-10-21): 0.967 x 2.85 after the Masks reseed. Rules 79 census (2026-10-21): 0.996 x 2.87 after the Carve reseed. Rules 78 census (2026-10-21): 0.996 x 2.80 after the complete Warden reseed. Rules 77 census (2026-10-21): 0.996 x 2.84 after the evolutions reseed. Rules 76 census (2026-10-21): 0.992 x 2.90 after the relic-slots reseed. Rules 74 census (2026-10-21): 0.983 x 2.77 after the Layers-apart reseed. Rules 73 census (2026-10-21): 0.988 x 2.77 after the miss bank reseed. Rules 72 census (2026-10-20): 0.983 x 2.83 after the Layers reseed. Rules 71 census (2026-10-20): 0.988 x 2.87 after the Fold reseed. Rules 70 census (2026-10-20): 0.996 x 2.80 after the Wanderers reseed. Descent census (2026-10-19, floor 24 an act boss): 0.992 x 2.81. Rules 69 census (2026-10-19): 0.992 x 2.82 after the Still Bell reseed. Rules 68 census (2026-10-18): 0.992 x 2.81 after the Miser\u2019s Purse reseed. Rules 67 census (2026-10-18): 0.975 x 2.79 after the reseed that brought the Storm Glass. Rules 66 census (2026-10-18): 0.979 after the reseed that brought the Curios. Looking-glass census (2026-10-17): 0.996 x 2.81 after the looking-glass hall took floor 9 of the first cycle. Rules 65 census (2026-10-15): 0.996 x 2.78 after the Wild-schedule reseed. Rules 64 census (2026-10-14): 1.000 x 2.84. Rules 63 census (2026-10-09): 0.983 x 2.81 after the fixed-element Colossus reseed. Rules 57 census (2026-10-04): 0.992 x 2.76 after the rules-version reseed. Rules 55 census (2026-10-03): 0.988 x 2.84 after the elemental forge and deal reseed. Rules 54 census (2026-10-02): 0.983 x 2.75 after the elemental cast rules and deal reseed. Combo carry census (2026-09-29): 1.000 x 2.87, a touch more cleanup per floor once a miss ends the combo and the ladder restarts from zero. Rules 51 census (2026-09-28): 1.000 x 2.83 with the starter bomb and rules-version reseed. Rules 50 census (2026-09-28): 0.983 x 2.75 after the seeded opening and rules-version reseed. Re-measured 2026-09-25 once sticky fingers blocked a card that could still be played: 0.988 x 2.79. On 2026-09-23, after the pop was capped by rung (docs/CHAIN_CHUNK_FEVER_DESIGN.md §13): 0.988 x 2.80, the drop is the last-pair mercy and fires on nearly every floor, banded core. Before: The pop takes only cards in contact (Gen 197), and the drop fires on 0.397 of chain-one matches at 1.38 pairs a drop in sim:pop. The census reads the same mechanism from the other side: the drop takes a severed suit on 0.854 of floors. Gen 260 moved it from 0.871 with the recovery floor’s two-suit deal - a narrow palette leaves fewer suits to sever, and a floor that ends sooner gives the drop fewer chances. Both are measurements rather than the rule being read back.'
-    },
+    mechanicBlockSlot('board.cleanup'),
     {
         id: 'core.board_turn_resolution',
         counter: 'matchResolutions',
@@ -232,47 +226,12 @@ export const SYSTEM_REFINEMENT_LEDGER: readonly SystemRefinementEntry[] = assemb
         counter: 'deep.bossRewards',
         note: 'Rules 93 census (2026-10-25): 0.045 on the forty-floor Descent. Deep census (2026-10-24, `deep-census.ts`: the reference player in its realm, at a Depth that walks the ladder, to floor 66; the verbs by the planned player): 0.032 of a run’s floors. Boss rewards by the door (2026-10-21, DGE-026, rules 75): doors were retired between floors, so they return on one clear only, the one before an act boss: calm pays the clear, wild twelve gold, raging the next blueprint in order (a later boss beaten first still drops the first). The owner asked for what retention research favours; autonomy predicts replay most strongly, and Dead Cells throttles boss blueprints by the tier the player opts into. Blueprints are kept on the run for DGE-014.'
     },
-    {
-        id: 'board.layers',
-        verdict: 'changed',
-        generation: 279,
-        present: ['dealLayers', 'promoteBeneath', 'promoteRunBeneath', 'allBoardCards', 'LAYERS_COVER'],
-        counter: 'deep.layerFloors',
-        note: 'Rules 93 census (2026-10-25): 0.127 on the forty-floor Descent. Rules 90 census (2026-10-24): 0.176 after each run took its own Gate. Deep census (2026-10-24, `deep-census.ts`: the reference player in its realm, at a Depth that walks the ladder, to floor 66; the verbs by the planned player): 0.167 of a run’s floors. Layers (2026-10-20, DGE-017, rules 72): the Deep\u2019s floors (not its boss, not a Fold) hide a second deck under two cells in five, its own pairs in two elements, fresh faces, never shown at the study window. A card rises face down, with the id it was dealt, when the card above leaves its cell: after every turn and after the bomb, the meteor, the Crucible, the release and the shuffles. A held cell waits for the release. When no whole pair is face down on the grid while cards wait beneath (a card moved over its partner, two over each other\u2019s, a held cell over the last one\u2019s), a waiting card steps out into the nearest open cell. The floor completes only when nothing waits beneath, and the inspector and the soak count both decks and the cards risen over (spent). Two in five, not half: half took floors 37-39 past the curve\u2019s 24 turns.'
-    },
-    {
-        id: 'board.match_rule',
-        verdict: 'changed',
-        generation: 292,
-        present: ['dealOpposites', 'matchRuleFor', 'OPPOSITE_SUIT', 'shownSuit', 'dealTriples', 'pendingTripleKey', 'dealSequences', 'inSequenceOrder', 'matchRuleFloorsFor', 'ruleFloorCountFor'],
-        counter: 'deep.matchRuleFloors',
-        note: 'Rules 98 census (2026-10-27): 0.217 with rule floors grown by depth. Rules 98 (2026-10-27): rule floors grow with depth - the Gate keeps one, the Living Dungeon takes two, the Deep three, the Abyss every plain floor after its first; a 40-floor run meets 10 rule floors, up from 4, and Warden reach at 15% misses went from 65 to 69 of 100. Rules 97 (2026-10-27): Sequences, past the Gate - Triples whose cards wear their place (one, two, three pips) and are claimed only in that order; 171 scheduled floors in 200 Descents, none in the Gate. Rules 96 (2026-10-26): Triples joins Opposites and Element pairs - three plain pairs dealt as two threes, two of a three wait face up for the third. Rules 94 census (2026-10-25): 0.087 with the match rules. The owner: more powers, but the core turn never changes. One plain floor of every act changes what makes a pair; Opposites first.'
-    },
+    mechanicBlockSlot('board.layers'),
+    mechanicBlockSlot('board.match_rule'),
     mechanicBlockSlot('board.flurry'),
-    {
-        id: 'board.fold',
-        verdict: 'changed',
-        generation: 278,
-        present: ['foldCutsEdge', 'foldDoorOpenFor', 'foldBoard', 'FOLD_CYCLE_FLOORS'],
-        counter: 'deep.foldFloors',
-        note: 'Rules 93 census (2026-10-25): 0.152 on the forty-floor Descent. Deep census (2026-10-24, `deep-census.ts`: the reference player in its realm, at a Depth that walks the ladder, to floor 66; the verbs by the planned player): 0.121 of a run’s floors. Rules 88 (2026-10-24): a meteor aimed into one room keeps its blast there; its struck pairs still go whole. Rules 87 (2026-10-23): the realm’s row-wide weather keeps to one room. The Fold (2026-10-20, DGE-010, rules 71): from floor 13 the fourth and eleventh floor of every twelve (never a boss) are two rooms with a wall down the middle and a two-row doorway; each room leans to two elements. The wall is a cut in adjacency on the whole grid, so every pair is still two cards and every index still row-major; every neighbour walk asks foldCutsEdge, and the pop crosses the doorway only when the match stood in it. A Fold board is never reflowed.'
-    },
-    {
-        id: 'board.wanderers',
-        verdict: 'changed',
-        generation: 277,
-        present: ['dealWanderers', 'applyWandererTurn', 'wandererFootprintCells', 'WANDERER_STEP_EVERY_TURNS'],
-        counter: 'wandererSteps',
-        note: 'Rules 116 census (2026-11-30): 0.437 x 2.48 with one upgrade path. Rules 115 census (2026-11-30): 0.448 x 2.52 with the trait charges. Rules 114 census (2026-11-29): 0.447 x 2.54 with the relic pool seam. Rules 113 census (2026-11-29): 0.437 x 2.44 with the stop’s choices. Rules 112 census (2026-11-29): 0.445 x 2.53 with the streak relics. Rules 111 census (2026-11-28): 0.443 x 2.52 with scarce gold. Rules 110 census (2026-11-28): 0.444 x 2.49 with the relic rework. Rules 107 census (2026-10-30): 0.432 with the Colossus that reads the combo. Rules 106 census (2026-10-30): 0.423 with the combo that pays. Rules 105 census (2026-10-29): 0.434 with the crawl retired. Rules 103 census (2026-10-28): 0.427 with relics that awaken. Rules 102 census (2026-10-28): 0.424 with fusions. Rules 101 census (2026-10-28): 0.433 with the build that pays. Rules 100 census (2026-10-28): 0.435 with the stop and relics that grow. Rules 99 census (2026-10-27): 0.422 with the Flurry. Rules 98 census (2026-10-27): 0.556 with rule floors grown by depth. Rules 97 census (2026-10-27): 0.550 with Sequences. Rules 96 census (2026-10-26): 0.562 with Triples. Rules 94 census (2026-10-25): 0.552 with the match rules. Rules 93 census (2026-10-25): 0.557 on the forty-floor Descent. Rules 92 census (2026-10-25): 0.450 after the omens began to grow with the runs played. Rules 91 census (2026-10-25): 0.441 after the Hold release learned to burst. Rules 90 census (2026-10-24): 0.447 after each run took its own Gate. Rules 89 census (2026-10-24): 0.371 after the verb staircase. Rules 87 census (2026-10-23): 0.381 after the Dread-spends reseed. Rules 85 census (2026-10-22): 0.379 after the Spiral reseed. Rules 82 census (2026-10-22): 0.384 after the Cartographer reseed. Rules 80 census (2026-10-21): 0.377 after the Masks reseed. Rules 76 census (2026-10-21): 0.380 after the relic-slots reseed. Rules 75 census (2026-10-21): 0.385 after the boss-doors reseed. Rules 74 census (2026-10-21): 0.386 after the Layers-apart reseed. Rules 73 census (2026-10-21): 0.382 after the miss bank reseed. Rules 72 census (2026-10-20): 0.383 after the Layers reseed. Rules 71 census (2026-10-20): 0.376 after the Fold reseed. The Wanderers (2026-10-20, DGE-009, rules 70): two pairs a floor from 13, three from 25, step one cell every third turn into a face-down unpinned neighbour and leave a footprint for one turn. The back mark the plan asked for was left off: nothing face down may set a pair apart (player-visible-board.ts). Run census: the Wanderers step on 0.388 of a run’s floors, which bands them common, from the floor-13 deal on.'
-    },
-    {
-        id: 'board.dread_composition',
-        verdict: 'changed',
-        generation: 291,
-        present: ['dreadPurchase', 'dreadBudget', 'DREAD_PRICES', 'wandererCountFor', 'maskCountFor', 'sleeperCountFor'],
-        counter: 'deep.dreadBuys',
-        note: 'Rules 93 census (2026-10-25): 0.612 on the forty-floor Descent. Deep census (2026-10-24, `deep-census.ts`: the reference player in its realm, at a Depth that walks the ladder, to floor 66; the verbs by the planned player): 0.730 of a run’s floors. The Dread spends (2026-10-23, DGE-003/009, rules 87; the owner chose it layered on the schedules): from Awake each floor has six points a doubling of its Dread, spent round the plan’s priced table dearest first (Sleeper pair 9, mask 6, Wanderer pair 4), up to two more of each family the floor already deals, skipping a family under an eighth of the budget. Told on the board crown. Rules 87 also keeps the realm’s row-wide weather inside one room of a Fold floor (DGE-010).'
-    },
+    mechanicBlockSlot('board.fold'),
+    mechanicBlockSlot('board.wanderers'),
+    mechanicBlockSlot('board.dread_composition'),
     {
         id: 'progression.depths',
         verdict: 'changed',
@@ -281,31 +240,10 @@ export const SYSTEM_REFINEMENT_LEDGER: readonly SystemRefinementEntry[] = assemb
         counter: 'deep.depthRules',
         note: 'Deep census (2026-10-24, `deep-census.ts`: the reference player in its realm, at a Depth that walks the ladder, to floor 66; the verbs by the planned player): 0.917 of a run’s floors. The Depths (2026-10-22, DGE-025): felling the Warden at Depth n opens n + 1, up to twenty. Each rung is one existing constant made a step harder (a shorter study, no misses sold, two to open, no calm boss door, a smaller bank, a dearer camp, the boss clocks wound, the families earlier and larger, a dearer Hold and Carve, no opening shuffle, the Warden complete behind every door), named on the board crown. Depth 0 is the game as it was, so no rules-version reseed.'
     },
-    {
-        id: 'board.learned_rule',
-        verdict: 'changed',
-        generation: 289,
-        present: ['pickLearnedRule', 'mostMatchedSuit', 'preferredDrawIndex', 'LEARNED_RULE_TABLE'],
-        counter: 'deep.learnedRules',
-        note: 'Rules 93 census (2026-10-25): 0.435 on the forty-floor Descent. Deep census (2026-10-24, `deep-census.ts`: the reference player in its realm, at a Depth that walks the ladder, to floor 66; the verbs by the planned player): 0.394 of a run’s floors. The dungeon learns you (2026-10-22, DGE-022, rules 86): from floor 41 each floor tells one rule from a fixed table about the element the run matched most - it hides behind the masks, it wanders, or it sleeps. Each rule only chooses which pairs a dealer lands on, never how many; the rule is drawn from the run seed and the floor, so the same run gets the same rule. Told on the board crown before the first flip (thesis \u00a725.13: no hidden adjustment).'
-    },
+    mechanicBlockSlot('board.learned_rule'),
     mechanicBlockSlot('board.spiral'),
-    {
-        id: 'board.sleepers',
-        verdict: 'changed',
-        generation: 287,
-        present: ['dealSleepers', 'applySleeperTurn', 'wakeSleeper', 'wakeAllSleepers', 'SLEEPER_CHAIN_HOLDS'],
-        counter: 'deep.sleepersWoken',
-        note: 'Rules 116 census (2026-11-30): 0.107 x 0.14 with one upgrade path. Rules 114 census (2026-11-29): 0.141 x 0.20 with the relic pool seam. Rules 111 census (2026-11-28): 0.109 x 0.16 with scarce gold. Rules 107 census (2026-10-30): 0.114 with the Colossus that reads the combo. Rules 103 census (2026-10-28): 0.118 with relics that awaken. Rules 102 census (2026-10-28): 0.096 with fusions. Rules 101 census (2026-10-28): 0.132 with the build that pays. Rules 100 census (2026-10-28): 0.121 with the stop and relics that grow. Rules 99 census (2026-10-27): 0.120 with the Flurry. Rules 98 census (2026-10-27): 0.138 with rule floors grown by depth. Rules 97 census (2026-10-27): 0.154 with Sequences. Rules 96 census (2026-10-26): 0.123 with Triples. Rules 95 census (2026-10-26): 0.143 with Element pairs. Rules 94 census (2026-10-25): 0.129 with the match rules. Rules 92 census (2026-10-25): 0.134 after the omens began to grow with the runs played. Rules 91 census (2026-10-25): 0.146 after the Hold release learned to burst. Rules 90 census (2026-10-24): 0.145 after each run took its own Gate. Rules 89 census (2026-10-24): 0.140 after the verb staircase. Deep census (2026-10-24, `deep-census.ts`: the reference player in its realm, at a Depth that walks the ladder, to floor 66; the verbs by the planned player): 0.136 of a run’s floors. Rules 88 census (2026-10-24): 0.131 after the meteor-wall reseed. Sleepers (2026-10-22, DGE-020, rules 84): from the Abyss two pairs a floor (three from 51) come back face down in other cleared cells four turns after a match on a chain under three; a chain of three keeps them down. A board cleared with one asleep wakes it. Face only, never on the back (the owner\u2019s rule for face-down cards); the plan\u2019s Dread price became a floor count.'
-    },
-    {
-        id: 'board.masks',
-        verdict: 'changed',
-        generation: 283,
-        present: ['dealMasks', 'dropMask', 'unmaskOnFlip', 'unmaskBoard', 'MASK_FROM_FLOOR'],
-        counter: 'deep.masksDropped',
-        note: 'Rules 116 census (2026-11-30): 0.611 x 1.26 with one upgrade path. Rules 114 census (2026-11-29): 0.589 x 1.26 with the relic pool seam. Rules 113 census (2026-11-29): 0.623 x 1.32 with the stop’s choices. Rules 112 census (2026-11-29): 0.625 x 1.25 with the streak relics. Rules 110 census (2026-11-28): 0.620 x 1.26 with the relic rework. Rules 109 census (2026-11-27): 0.612 x 1.31 with relics that decide the run. Rules 108 census (2026-11-09): 0.614 x 1.26 with the Turncoat retired. Rules 106 census (2026-10-30): 0.583 with the combo that pays. Rules 105 census (2026-10-29): 0.589 with the crawl retired. Rules 103 census (2026-10-28): 0.571 with relics that awaken. Rules 102 census (2026-10-28): 0.609 with fusions. Rules 100 census (2026-10-28): 0.594 with the stop and relics that grow. Rules 99 census (2026-10-27): 0.607 with the Flurry. Rules 98 census (2026-10-27): 0.645 with rule floors grown by depth. Rules 96 census (2026-10-26): 0.630 with Triples. Rules 95 census (2026-10-26): 0.636 with Element pairs. Rules 94 census (2026-10-25): 0.627 with the match rules. Rules 93 census (2026-10-25): 0.638 on the forty-floor Descent. Rules 92 census (2026-10-25): 0.650 after the omens began to grow with the runs played. Rules 91 census (2026-10-25): 0.648 after the Hold release learned to burst. Rules 90 census (2026-10-24): 0.646 after each run took its own Gate. Rules 89 census (2026-10-24): 0.605 after the verb staircase. Deep census (2026-10-24, `deep-census.ts`: the reference player in its realm, at a Depth that walks the ladder, to floor 66; the verbs by the planned player): 0.610 of a run’s floors. Rules 88 census (2026-10-24): 0.563 after the meteor-wall reseed. Masks (2026-10-21, DGE-016, rules 80): from the Deep two cards a floor (three from floor 33) wear a back of an element not their own until first turned; never both cards of a pair. The lie lives only in the player-visible board, as a Turncoat\u2019s dealt element does, so every rule reads the true element. The Unmasking Glass evolution drops them all as the floor is dealt. The plan\u2019s Dread price (6) became a floor count: no priced table was ever built.'
-    },
+    mechanicBlockSlot('board.sleepers'),
+    mechanicBlockSlot('board.masks'),
     mechanicBlockSlot('power.reprise'),
     mechanicBlockSlot('power.carve'),
     mechanicBlockSlot('power.hold'),
@@ -313,14 +251,7 @@ export const SYSTEM_REFINEMENT_LEDGER: readonly SystemRefinementEntry[] = assemb
     mechanicBlockSlot('hazard.cartographer'),
     mechanicBlockSlot('hazard.keeper'),
     mechanicBlockSlot('hazard.warden'),
-    {
-        id: 'progression.dread',
-        verdict: 'changed',
-        generation: 273,
-        present: ['dreadForRun', 'dreadTier', 'DREAD_TIERS', 'countDreadFloor', 'dreadRagingFloors'],
-        counter: 'deep.dreadAwake',
-        note: 'Rules 93 census (2026-10-25): 0.612 on the forty-floor Descent. Deep census (2026-10-24, `deep-census.ts`: the reference player in its realm, at a Depth that walks the ladder, to floor 66; the verbs by the planned player): 0.730 of a run’s floors. Dread (2026-10-19, DGE-003): one number, three per floor multiplied by 1.15 for every raging floor and 1.05 for every wild floor entered, read as eight named tiers from Quiet to It is coming, the next always named on the run bar before it arrives. Realm severities are seeded at each clear and a sway tip keeps the severity, so play never moves it; it never falls, and past the last tier it counts doublings. The priced composition arrives with DGE-009, whose board builder spends it, in one rules bump.'
-    },
+    mechanicBlockSlot('progression.dread'),
     mechanicBlockSlot('inventory.still_bell_charge'),
     mechanicBlockSlot('inventory.storm_glass_charge'),
     mechanicBlockSlot('findable.curio'),
