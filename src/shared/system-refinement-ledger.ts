@@ -93,7 +93,7 @@ export interface SystemRefinementEntry {
 }
 
 /**
- * The entries written here, plus the mechanic blocks' (`src/mechanics/<name>/mechanic.ts`): a
+ * The entries written here, plus the mechanic blocks' (`mechanic.ts` in `src/mechanics`): a
  * migrated mechanic leaves a `mechanicBlockSlot` where its entry was, so the printed order holds,
  * and a new block's entry is appended (`docs/internal-wiki/MECHANIC_BLOCKS.md`).
  */

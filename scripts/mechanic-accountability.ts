@@ -83,7 +83,7 @@ export const MECHANIC_DEEP_CENSUS_COUNTERS: Record<string, readonly string[]> = 
 
 /**
  * The census rows written here, plus each mechanic block's `census.counters`
- * (`src/mechanics/<name>/mechanic.ts`); a migrated mechanic leaves a `mechanicBlockSlot`.
+ * (`mechanic.ts` in `src/mechanics`); a migrated mechanic leaves a `mechanicBlockSlot`.
  */
 export const MECHANIC_CENSUS_COUNTERS: Record<string, readonly string[]> = assembleRecord<readonly string[]>('the census map', {
     'board.chain_chunk_fever': ['chunkBreaks', 'chunkPairsDropped', 'feverBreaks'],

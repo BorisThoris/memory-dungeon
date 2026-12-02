@@ -77,7 +77,7 @@ describe('every mechanic answers for itself', () => {
         // line.
         const censused = Object.keys(MECHANIC_CENSUS_COUNTERS).length;
         /*
-         * 2026-12-02: a mechanic block (`src/mechanics/<name>/mechanic.ts`) counts itself, so the
+         * 2026-12-02: a mechanic block (`mechanic.ts` in `src/mechanics`) counts itself, so the
          * numbers below are the legacy rows plus the blocks' and a new block needs no edit here.
          * Lantern light was the first block: one census row moved out of the legacy map.
          */

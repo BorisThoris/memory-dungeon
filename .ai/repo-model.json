@@ -3,13 +3,13 @@
   "generator": "scripts/ai-repo-model.mjs",
   "repository": {
     "name": "memory-dungeon",
-    "trackedFileCount": 3576,
-    "codeFileCount": 1424,
-    "exportedSymbolCount": 4882,
+    "trackedFileCount": 3587,
+    "codeFileCount": 1433,
+    "exportedSymbolCount": 4908,
     "contentItemCount": 16,
     "mechanicCount": 95,
     "stateFieldCount": 181,
-    "relationshipCount": 13766
+    "relationshipCount": 13829
   },
   "inventory": [
     {
@@ -213,8 +213,8 @@
     {
       "path": "CLAUDE.md",
       "category": "other",
-      "bytes": 10732,
-      "sha256": "04852b2b38ec361057bbadd26843f4aff0c0696dec74dd96f814b1a809798fc7"
+      "bytes": 12026,
+      "sha256": "081d4d959c95699a803ee2ee910a4b1cfee6ae746b02ea80a70ccd58ad9740df"
     },
     {
       "path": "CONTRIBUTING.md",
@@ -915,8 +915,8 @@
     {
       "path": "docs/internal-wiki/DOCS_CATALOG.md",
       "category": "documentation",
-      "bytes": 23138,
-      "sha256": "61fc365386d3c1fa321657116df3f4ef6e7e69fdec3239f18b8bee26cc680a67"
+      "bytes": 23390,
+      "sha256": "e0826bdafd0dec10c1628cdb3a1459e269f46f7dffe2b993912f90207da90f76"
     },
     {
       "path": "docs/internal-wiki/E2E_AND_QA.md",
@@ -929,6 +929,12 @@
       "category": "documentation",
       "bytes": 1389,
       "sha256": "4cb0a309ba5b26c7fa3352cab09ce5261ec0aad5fa15b42fe84cde88fee4fef4"
+    },
+    {
+      "path": "docs/internal-wiki/MECHANIC_BLOCKS.md",
+      "category": "documentation",
+      "bytes": 12027,
+      "sha256": "27bf73affdfa30745d629eddb7e96316994766a65e8c1a461fb125c1df2c2e58"
     },
     {
       "path": "docs/internal-wiki/multiple-agents.md",
@@ -2614,7 +2620,7 @@
       "path": "docs/system-diagrams/README.md",
       "category": "documentation",
       "bytes": 33563,
-      "sha256": "5d1649e08d9cc630e5a19b2b52a4a7ec3d20e6c621830f00a20c3c8189d7e319"
+      "sha256": "6287ffb3e584aa271c596affc7670a9e1cf987f8683c3a4d67eaa7fdfba2f0b4"
     },
     {
       "path": "docs/THESIS_THE_ADDICTIVE_LOOP.md",
@@ -4605,8 +4611,8 @@
     {
       "path": "package.json",
       "category": "configuration",
-      "bytes": 34689,
-      "sha256": "c595c6501c0d4dc13fc92896dec254e3d2e0f51175ea39911336d259180cec3f"
+      "bytes": 34938,
+      "sha256": "a9e45641192a7ac69df0a8290d40e9aefa8652c9ad4ef2f91fb6090ecd6a4b3f"
     },
     {
       "path": "packages/notifications/package.json",
@@ -5547,8 +5553,8 @@
     {
       "path": "scripts/gate-reachability.ts",
       "category": "script",
-      "bytes": 7192,
-      "sha256": "de004dc3ec20b3f1e0853fdc44c6f0d99ecc66431ce9aae060769a0a7e605b1f"
+      "bytes": 7426,
+      "sha256": "582c41be2c9a34fb60498de88327080b7aa74f7e934d5cf14c1a6c478d845e4e"
     },
     {
       "path": "scripts/gate-softlock-seeds.ts",
@@ -5643,8 +5649,14 @@
     {
       "path": "scripts/mechanic-accountability.ts",
       "category": "script",
-      "bytes": 27000,
-      "sha256": "292d389eba38fcec863c9dcd0e290c9a4f4ef7224b667b587a19b3108f1780a6"
+      "bytes": 27867,
+      "sha256": "43778df5cc35c0ad306713aefc2f52a65f45dcbaa344318f252bdfdf2b42fc6c"
+    },
+    {
+      "path": "scripts/mechanic-blocks.ts",
+      "category": "script",
+      "bytes": 56313,
+      "sha256": "823cc7b023946413b4fa62d5bb805038f588d0fe7ffbcccd082ab826df57da79"
     },
     {
       "path": "scripts/min-type-size.ts",
@@ -6449,6 +6461,54 @@
       "category": "source",
       "bytes": 5504,
       "sha256": "b4af5f2b535a6ec7ec34a67d9041f1a1d665d2d8d4ad17370a65aed6e9d58e32"
+    },
+    {
+      "path": "src/mechanics/assemble.ts",
+      "category": "source",
+      "bytes": 3981,
+      "sha256": "4002bdf356e916953079ecb72cb29e6f12c79a1dccebf992a2870068fc22e7d3"
+    },
+    {
+      "path": "src/mechanics/define.ts",
+      "category": "source",
+      "bytes": 5433,
+      "sha256": "3f5d591d5b08d2b82908524add462c9ff3c5ef7cae9e4311f30299df82b65e57"
+    },
+    {
+      "path": "src/mechanics/hall-index.ts",
+      "category": "source",
+      "bytes": 549,
+      "sha256": "a9eee5bbe09ff10fcb4c1285a837c397265eb587c8cea1f2053fbd5c5ec9fc46"
+    },
+    {
+      "path": "src/mechanics/index.ts",
+      "category": "source",
+      "bytes": 347,
+      "sha256": "a66704957a1d0cb7e6d5d4b75fd6277fc416a120807c30533fc6d1dde3d8b016"
+    },
+    {
+      "path": "src/mechanics/lantern_light/hall.ts",
+      "category": "source",
+      "bytes": 1466,
+      "sha256": "139068776a546c2a42320c9e3e17d6de421bd8fff7660a678afb45be88d4914c"
+    },
+    {
+      "path": "src/mechanics/lantern_light/mechanic.ts",
+      "category": "source",
+      "bytes": 7203,
+      "sha256": "0ec92816b13c67c546817703546f9041ad42c7231b372f91e75b76cd715394ee"
+    },
+    {
+      "path": "src/mechanics/mechanic-blocks.test.ts",
+      "category": "test",
+      "bytes": 11817,
+      "sha256": "4b1fcac662ba5301e3c9cc6b499f731160d20ff6ea1dda402514f4429dbe8ac9"
+    },
+    {
+      "path": "src/mechanics/soak-index.ts",
+      "category": "source",
+      "bytes": 336,
+      "sha256": "183e7fb5fcaebe2370e940ceb2ec1a623272daffde3c6c969e52addb2714e19b"
     },
     {
       "path": "src/preload/index.ts",
@@ -17271,8 +17331,8 @@
     {
       "path": "src/shared/mechanic-accountability.test.ts",
       "category": "test",
-      "bytes": 6682,
-      "sha256": "790d5980ad4104831a5c1591bf962c113cd298038ac41686277c0d85e84a4c04"
+      "bytes": 7313,
+      "sha256": "ea6cb61388ee0e6da851c1d80143c6c8cd0bf12e245a34a16ed0de0385fb560d"
     },
     {
       "path": "src/shared/mechanic-feedback.test.ts",
@@ -17307,8 +17367,8 @@
     {
       "path": "src/shared/mechanics-encyclopedia.ts",
       "category": "source",
-      "bytes": 82573,
-      "sha256": "29a2d4531fb5d53c4feb5481332cf5a1601e276901878b61b54a2b3da13b0192"
+      "bytes": 83770,
+      "sha256": "c3bd23aeb5726ab0b18708559fcf9b8f06a6113af638cde01ff1cc5a132d16f8"
     },
     {
       "path": "src/shared/memorize-phase-rules.test.ts",
@@ -18285,8 +18345,8 @@
     {
       "path": "src/shared/run-soak.ts",
       "category": "source",
-      "bytes": 175030,
-      "sha256": "db8e9fbd0b6a60306b21e6d216645b80f117ad4428158e8b8736f6c67b39b78e"
+      "bytes": 175359,
+      "sha256": "6b1f16f3d6902cd33bc4f744b32d4c2379589817a2afbf10a265289705f7224d"
     },
     {
       "path": "src/shared/run-store-rules.test.ts",
@@ -18627,14 +18687,14 @@
     {
       "path": "src/shared/system-refinement-ledger.test.ts",
       "category": "test",
-      "bytes": 11065,
-      "sha256": "d650ef0cec247ddeaf228814bd43dcc883bf77343b0c4815d39d6850c195bf01"
+      "bytes": 11271,
+      "sha256": "8918cf32cbbe722cff5ec48fefef137fe36a79183d2cdcf25653af7ac7edd3fd"
     },
     {
       "path": "src/shared/system-refinement-ledger.ts",
       "category": "source",
-      "bytes": 174034,
-      "sha256": "4ed03e2282ede0d40410250994dc32639a5e722f5dd6dfa2fa495530db6e561f"
+      "bytes": 170263,
+      "sha256": "bd4e6edb370d184f8357f52c493287c280bda034d7bc9afa1bb8e12224bf092a"
     },
     {
       "path": "src/shared/telemetry.test.ts",
@@ -18649,6 +18709,12 @@
       "sha256": "76ac16244aed945c869ea02172f7818b06c2b00370ecabc3503eb99a92a7d13a"
     },
     {
+      "path": "src/shared/test-hall-kit.ts",
+      "category": "source",
+      "bytes": 3516,
+      "sha256": "35015e6e9bdc5a0bc37159af66c13ce0e8ef2bac9224d99a796712ae75b6be72"
+    },
+    {
       "path": "src/shared/test-hall-rooms.test.ts",
       "category": "test",
       "bytes": 3472,
@@ -18657,8 +18723,8 @@
     {
       "path": "src/shared/test-hall-rooms.ts",
       "category": "source",
-      "bytes": 362098,
-      "sha256": "782f36d9edc008f747a05d0ad2084b2fab24a5b8f3cfbf88551cdefd37c66357"
+      "bytes": 359018,
+      "sha256": "45da094cc7e39eb45312f8ed8364bd1bd77c55a51f61733c377dbcceb58017da"
     },
     {
       "path": "src/shared/test-only-export-audit.test.ts",
@@ -22019,6 +22085,146 @@
         "file:src/main/window-bounds.test.ts",
         "file:src/shared/release-checklist.test.ts"
       ]
+    },
+    {
+      "id": "file:src/mechanics/assemble.ts",
+      "path": "src/mechanics/assemble.ts",
+      "layer": "other",
+      "role": "production",
+      "lineCount": 92,
+      "imports": [
+        "file:src/mechanics/define.ts"
+      ],
+      "exports": [
+        "symbol:src/mechanics/assemble.ts#assembleList",
+        "symbol:src/mechanics/assemble.ts#assembleRecord"
+      ],
+      "testedBy": [
+        "file:src/mechanics/mechanic-blocks.test.ts"
+      ]
+    },
+    {
+      "id": "file:src/mechanics/define.ts",
+      "path": "src/mechanics/define.ts",
+      "layer": "other",
+      "role": "production",
+      "lineCount": 100,
+      "imports": [
+        "file:src/shared/contracts.ts",
+        "file:src/shared/gameplay-interaction-graph.ts",
+        "file:src/shared/mechanics-encyclopedia.ts",
+        "file:src/shared/system-refinement-ledger.ts"
+      ],
+      "exports": [
+        "symbol:src/mechanics/define.ts#blockGraphNode",
+        "symbol:src/mechanics/define.ts#blockLedgerEntry",
+        "symbol:src/mechanics/define.ts#blockMutatorCodex",
+        "symbol:src/mechanics/define.ts#defineMechanic",
+        "symbol:src/mechanics/define.ts#isMechanicBlockSlot",
+        "symbol:src/mechanics/define.ts#MechanicBlock",
+        "symbol:src/mechanics/define.ts#MechanicBlockCensus",
+        "symbol:src/mechanics/define.ts#MechanicBlockCodex",
+        "symbol:src/mechanics/define.ts#MechanicBlockCodexList",
+        "symbol:src/mechanics/define.ts#MechanicBlockDefinition",
+        "symbol:src/mechanics/define.ts#MechanicBlockHall",
+        "symbol:src/mechanics/define.ts#mechanicBlockSlot",
+        "symbol:src/mechanics/define.ts#MechanicBlockSlot",
+        "symbol:src/mechanics/define.ts#MechanicBlockSoak"
+      ],
+      "testedBy": [
+        "file:src/mechanics/mechanic-blocks.test.ts"
+      ]
+    },
+    {
+      "id": "file:src/mechanics/hall-index.ts",
+      "path": "src/mechanics/hall-index.ts",
+      "layer": "other",
+      "role": "production",
+      "lineCount": 13,
+      "imports": [
+        "file:src/mechanics/lantern_light/hall.ts",
+        "file:src/shared/test-hall-rooms.ts"
+      ],
+      "exports": [
+        "symbol:src/mechanics/hall-index.ts#BLOCK_HALL_ROOMS",
+        "symbol:src/mechanics/hall-index.ts#BlockHallRoomId"
+      ],
+      "testedBy": []
+    },
+    {
+      "id": "file:src/mechanics/index.ts",
+      "path": "src/mechanics/index.ts",
+      "layer": "other",
+      "role": "production",
+      "lineCount": 8,
+      "imports": [
+        "file:src/mechanics/define.ts",
+        "file:src/mechanics/lantern_light/mechanic.ts"
+      ],
+      "exports": [
+        "symbol:src/mechanics/index.ts#MECHANIC_BLOCKS"
+      ],
+      "testedBy": [
+        "file:src/shared/mechanic-accountability.test.ts"
+      ]
+    },
+    {
+      "id": "file:src/mechanics/lantern_light/hall.ts",
+      "path": "src/mechanics/lantern_light/hall.ts",
+      "layer": "other",
+      "role": "production",
+      "lineCount": 26,
+      "imports": [
+        "file:src/shared/test-hall-kit.ts",
+        "file:src/shared/test-hall-rooms.ts"
+      ],
+      "exports": [
+        "symbol:src/mechanics/lantern_light/hall.ts#rooms"
+      ],
+      "testedBy": []
+    },
+    {
+      "id": "file:src/mechanics/lantern_light/mechanic.ts",
+      "path": "src/mechanics/lantern_light/mechanic.ts",
+      "layer": "other",
+      "role": "production",
+      "lineCount": 79,
+      "imports": [
+        "file:src/mechanics/define.ts",
+        "file:src/shared/i18n.ts"
+      ],
+      "exports": [
+        "symbol:src/mechanics/lantern_light/mechanic.ts#default"
+      ],
+      "testedBy": []
+    },
+    {
+      "id": "file:src/mechanics/mechanic-blocks.test.ts",
+      "path": "src/mechanics/mechanic-blocks.test.ts",
+      "layer": "other",
+      "role": "test",
+      "lineCount": 231,
+      "imports": [
+        "file:src/mechanics/assemble.ts",
+        "file:src/mechanics/define.ts",
+        "file:src/shared/gameplay-interaction-graph.ts"
+      ],
+      "exports": [],
+      "testedBy": []
+    },
+    {
+      "id": "file:src/mechanics/soak-index.ts",
+      "path": "src/mechanics/soak-index.ts",
+      "layer": "other",
+      "role": "production",
+      "lineCount": 7,
+      "imports": [
+        "file:src/shared/run-soak.ts"
+      ],
+      "exports": [
+        "symbol:src/mechanics/soak-index.ts#BLOCK_SOAK_INVARIANTS"
+      ],
+      "testedBy": []
     },
     {
       "id": "file:src/preload/index.ts",
@@ -42562,6 +42768,7 @@
         "symbol:src/shared/gameplay-interaction-graph.ts#validateGameplayInteractionGraph"
       ],
       "testedBy": [
+        "file:src/mechanics/mechanic-blocks.test.ts",
         "file:src/shared/gameplay-interaction-graph.test.ts",
         "file:src/shared/mechanic-accountability.test.ts",
         "file:src/shared/system-refinement-ledger.test.ts",
@@ -43653,8 +43860,9 @@
       "path": "src/shared/mechanic-accountability.test.ts",
       "layer": "shared",
       "role": "test",
-      "lineCount": 111,
+      "lineCount": 119,
       "imports": [
+        "file:src/mechanics/index.ts",
         "file:src/shared/gameplay-interaction-graph.ts",
         "file:src/shared/system-occupancy-simulation.ts"
       ],
@@ -43759,8 +43967,11 @@
       "path": "src/shared/mechanics-encyclopedia.ts",
       "layer": "shared",
       "role": "production",
-      "lineCount": 998,
+      "lineCount": 1014,
       "imports": [
+        "file:src/mechanics/assemble.ts",
+        "file:src/mechanics/define.ts",
+        "file:src/mechanics/index.ts",
         "file:src/shared/board-fold-rules.ts",
         "file:src/shared/boss-reward-rules.ts",
         "file:src/shared/cartographer-rules.ts",
@@ -47415,8 +47626,9 @@
       "path": "src/shared/run-soak.ts",
       "layer": "shared",
       "role": "production",
-      "lineCount": 2612,
+      "lineCount": 2617,
       "imports": [
+        "file:src/mechanics/soak-index.ts",
         "file:src/shared/board-fold-rules.ts",
         "file:src/shared/board-inspection.ts",
         "file:src/shared/board-power-actions.ts",
@@ -47499,6 +47711,7 @@
         "symbol:src/shared/run-soak.ts#SOAK_STORE_ARMS",
         "symbol:src/shared/run-soak.ts#soakActOf",
         "symbol:src/shared/run-soak.ts#soakArmChooses",
+        "symbol:src/shared/run-soak.ts#SoakCheck",
         "symbol:src/shared/run-soak.ts#SoakGoldSource",
         "symbol:src/shared/run-soak.ts#soakInscription",
         "symbol:src/shared/run-soak.ts#SoakMemoryModel",
@@ -48930,7 +49143,7 @@
       "path": "src/shared/system-refinement-ledger.test.ts",
       "layer": "shared",
       "role": "test",
-      "lineCount": 211,
+      "lineCount": 213,
       "imports": [
         "file:src/shared/deep-census.ts",
         "file:src/shared/gameplay-interaction-graph.ts",
@@ -48945,8 +49158,11 @@
       "path": "src/shared/system-refinement-ledger.ts",
       "layer": "shared",
       "role": "production",
-      "lineCount": 896,
+      "lineCount": 897,
       "imports": [
+        "file:src/mechanics/assemble.ts",
+        "file:src/mechanics/define.ts",
+        "file:src/mechanics/index.ts",
         "file:src/shared/gameplay-interaction-graph.ts"
       ],
       "exports": [
@@ -49000,6 +49216,25 @@
       ]
     },
     {
+      "id": "file:src/shared/test-hall-kit.ts",
+      "path": "src/shared/test-hall-kit.ts",
+      "layer": "shared",
+      "role": "production",
+      "lineCount": 89,
+      "imports": [
+        "file:src/shared/contracts.ts",
+        "file:src/shared/descent-length-rules.ts",
+        "file:src/shared/game.ts",
+        "file:src/shared/tile-identity.ts"
+      ],
+      "exports": [
+        "symbol:src/shared/test-hall-kit.ts#layout",
+        "symbol:src/shared/test-hall-kit.ts#room",
+        "symbol:src/shared/test-hall-kit.ts#tile"
+      ],
+      "testedBy": []
+    },
+    {
       "id": "file:src/shared/test-hall-rooms.test.ts",
       "path": "src/shared/test-hall-rooms.test.ts",
       "layer": "shared",
@@ -49017,8 +49252,12 @@
       "path": "src/shared/test-hall-rooms.ts",
       "layer": "shared",
       "role": "production",
-      "lineCount": 5035,
+      "lineCount": 4952,
       "imports": [
+        "file:src/mechanics/assemble.ts",
+        "file:src/mechanics/define.ts",
+        "file:src/mechanics/hall-index.ts",
+        "file:src/mechanics/index.ts",
         "file:src/shared/board-fold-rules.ts",
         "file:src/shared/board-inspection.ts",
         "file:src/shared/board-layers-rules.ts",
@@ -49033,7 +49272,6 @@
         "file:src/shared/combo-pay-rules.ts",
         "file:src/shared/contracts.ts",
         "file:src/shared/crucible-rules.ts",
-        "file:src/shared/descent-length-rules.ts",
         "file:src/shared/dread-rules.ts",
         "file:src/shared/element-alchemy-rules.ts",
         "file:src/shared/endless-rent-rules.ts",
@@ -49077,6 +49315,7 @@
         "file:src/shared/still-bell-rules.ts",
         "file:src/shared/stop-choice-rules.ts",
         "file:src/shared/storm-glass-rules.ts",
+        "file:src/shared/test-hall-kit.ts",
         "file:src/shared/tile-identity.ts",
         "file:src/shared/trait-charge-rules.ts",
         "file:src/shared/trait-sighting.ts",
@@ -50974,6 +51213,182 @@
       "file": "src/main/window-bounds.ts",
       "line": 102,
       "endLine": 108
+    },
+    {
+      "id": "symbol:src/mechanics/assemble.ts#assembleList",
+      "name": "assembleList",
+      "kind": "value",
+      "file": "src/mechanics/assemble.ts",
+      "line": 25,
+      "endLine": 52
+    },
+    {
+      "id": "symbol:src/mechanics/assemble.ts#assembleRecord",
+      "name": "assembleRecord",
+      "kind": "value",
+      "file": "src/mechanics/assemble.ts",
+      "line": 59,
+      "endLine": 91
+    },
+    {
+      "id": "symbol:src/mechanics/define.ts#blockGraphNode",
+      "name": "blockGraphNode",
+      "kind": "value",
+      "file": "src/mechanics/define.ts",
+      "line": 95,
+      "endLine": 95
+    },
+    {
+      "id": "symbol:src/mechanics/define.ts#blockLedgerEntry",
+      "name": "blockLedgerEntry",
+      "kind": "value",
+      "file": "src/mechanics/define.ts",
+      "line": 92,
+      "endLine": 92
+    },
+    {
+      "id": "symbol:src/mechanics/define.ts#blockMutatorCodex",
+      "name": "blockMutatorCodex",
+      "kind": "value",
+      "file": "src/mechanics/define.ts",
+      "line": 98,
+      "endLine": 99
+    },
+    {
+      "id": "symbol:src/mechanics/define.ts#defineMechanic",
+      "name": "defineMechanic",
+      "kind": "value",
+      "file": "src/mechanics/define.ts",
+      "line": 75,
+      "endLine": 75
+    },
+    {
+      "id": "symbol:src/mechanics/define.ts#isMechanicBlockSlot",
+      "name": "isMechanicBlockSlot",
+      "kind": "value",
+      "file": "src/mechanics/define.ts",
+      "line": 88,
+      "endLine": 89
+    },
+    {
+      "id": "symbol:src/mechanics/define.ts#MechanicBlock",
+      "name": "MechanicBlock",
+      "kind": "type",
+      "file": "src/mechanics/define.ts",
+      "line": 72,
+      "endLine": 72
+    },
+    {
+      "id": "symbol:src/mechanics/define.ts#MechanicBlockCensus",
+      "name": "MechanicBlockCensus",
+      "kind": "type",
+      "file": "src/mechanics/define.ts",
+      "line": 22,
+      "endLine": 28
+    },
+    {
+      "id": "symbol:src/mechanics/define.ts#MechanicBlockCodex",
+      "name": "MechanicBlockCodex",
+      "kind": "type",
+      "file": "src/mechanics/define.ts",
+      "line": 44,
+      "endLine": 47
+    },
+    {
+      "id": "symbol:src/mechanics/define.ts#MechanicBlockCodexList",
+      "name": "MechanicBlockCodexList",
+      "kind": "type",
+      "file": "src/mechanics/define.ts",
+      "line": 41,
+      "endLine": 41
+    },
+    {
+      "id": "symbol:src/mechanics/define.ts#MechanicBlockDefinition",
+      "name": "MechanicBlockDefinition",
+      "kind": "interface",
+      "file": "src/mechanics/define.ts",
+      "line": 54,
+      "endLine": 70
+    },
+    {
+      "id": "symbol:src/mechanics/define.ts#MechanicBlockHall",
+      "name": "MechanicBlockHall",
+      "kind": "type",
+      "file": "src/mechanics/define.ts",
+      "line": 31,
+      "endLine": 38
+    },
+    {
+      "id": "symbol:src/mechanics/define.ts#mechanicBlockSlot",
+      "name": "mechanicBlockSlot",
+      "kind": "value",
+      "file": "src/mechanics/define.ts",
+      "line": 86,
+      "endLine": 86
+    },
+    {
+      "id": "symbol:src/mechanics/define.ts#MechanicBlockSlot",
+      "name": "MechanicBlockSlot",
+      "kind": "interface",
+      "file": "src/mechanics/define.ts",
+      "line": 82,
+      "endLine": 84
+    },
+    {
+      "id": "symbol:src/mechanics/define.ts#MechanicBlockSoak",
+      "name": "MechanicBlockSoak",
+      "kind": "interface",
+      "file": "src/mechanics/define.ts",
+      "line": 50,
+      "endLine": 52
+    },
+    {
+      "id": "symbol:src/mechanics/hall-index.ts#BLOCK_HALL_ROOMS",
+      "name": "BLOCK_HALL_ROOMS",
+      "kind": "value",
+      "file": "src/mechanics/hall-index.ts",
+      "line": 7,
+      "endLine": 9
+    },
+    {
+      "id": "symbol:src/mechanics/hall-index.ts#BlockHallRoomId",
+      "name": "BlockHallRoomId",
+      "kind": "type",
+      "file": "src/mechanics/hall-index.ts",
+      "line": 12,
+      "endLine": 12
+    },
+    {
+      "id": "symbol:src/mechanics/index.ts#MECHANIC_BLOCKS",
+      "name": "MECHANIC_BLOCKS",
+      "kind": "value",
+      "file": "src/mechanics/index.ts",
+      "line": 7,
+      "endLine": 7
+    },
+    {
+      "id": "symbol:src/mechanics/lantern_light/hall.ts#rooms",
+      "name": "rooms",
+      "kind": "value",
+      "file": "src/mechanics/lantern_light/hall.ts",
+      "line": 5,
+      "endLine": 25
+    },
+    {
+      "id": "symbol:src/mechanics/lantern_light/mechanic.ts#default",
+      "name": "default",
+      "kind": "ExportAssignment",
+      "file": "src/mechanics/lantern_light/mechanic.ts",
+      "line": 11,
+      "endLine": 78
+    },
+    {
+      "id": "symbol:src/mechanics/soak-index.ts#BLOCK_SOAK_INVARIANTS",
+      "name": "BLOCK_SOAK_INVARIANTS",
+      "kind": "value",
+      "file": "src/mechanics/soak-index.ts",
+      "line": 6,
+      "endLine": 6
     },
     {
       "id": "symbol:src/renderer/a11y/focusables.ts#FOCUSABLE_SELECTOR",
@@ -78348,160 +78763,160 @@
       "name": "ACHIEVEMENT_CATALOG",
       "kind": "value",
       "file": "src/shared/mechanics-encyclopedia.ts",
-      "line": 163,
-      "endLine": 334
+      "line": 184,
+      "endLine": 355
     },
     {
       "id": "symbol:src/shared/mechanics-encyclopedia.ts#AchievementCodexEntry",
       "name": "AchievementCodexEntry",
       "kind": "interface",
       "file": "src/shared/mechanics-encyclopedia.ts",
-      "line": 59,
-      "endLine": 63
+      "line": 80,
+      "endLine": 84
     },
     {
       "id": "symbol:src/shared/mechanics-encyclopedia.ts#CODEX_CORE_TOPICS",
       "name": "CODEX_CORE_TOPICS",
       "kind": "value",
       "file": "src/shared/mechanics-encyclopedia.ts",
-      "line": 428,
-      "endLine": 480
+      "line": 444,
+      "endLine": 496
     },
     {
       "id": "symbol:src/shared/mechanics-encyclopedia.ts#CodexCoreTopic",
       "name": "CodexCoreTopic",
       "kind": "interface",
       "file": "src/shared/mechanics-encyclopedia.ts",
-      "line": 71,
-      "endLine": 75
+      "line": 92,
+      "endLine": 96
     },
     {
       "id": "symbol:src/shared/mechanics-encyclopedia.ts#ENCYCLOPEDIA_CONTRACT_TOPICS",
       "name": "ENCYCLOPEDIA_CONTRACT_TOPICS",
       "kind": "value",
       "file": "src/shared/mechanics-encyclopedia.ts",
-      "line": 958,
-      "endLine": 976
+      "line": 974,
+      "endLine": 992
     },
     {
       "id": "symbol:src/shared/mechanics-encyclopedia.ts#ENCYCLOPEDIA_FEATURED_RUN_TOPICS",
       "name": "ENCYCLOPEDIA_FEATURED_RUN_TOPICS",
       "kind": "value",
       "file": "src/shared/mechanics-encyclopedia.ts",
-      "line": 979,
-      "endLine": 997
+      "line": 995,
+      "endLine": 1013
     },
     {
       "id": "symbol:src/shared/mechanics-encyclopedia.ts#ENCYCLOPEDIA_PICKUP_AND_BOARD_TOPICS",
       "name": "ENCYCLOPEDIA_PICKUP_AND_BOARD_TOPICS",
       "kind": "value",
       "file": "src/shared/mechanics-encyclopedia.ts",
-      "line": 821,
-      "endLine": 955
+      "line": 837,
+      "endLine": 971
     },
     {
       "id": "symbol:src/shared/mechanics-encyclopedia.ts#ENCYCLOPEDIA_POWER_TOPICS",
       "name": "ENCYCLOPEDIA_POWER_TOPICS",
       "kind": "value",
       "file": "src/shared/mechanics-encyclopedia.ts",
-      "line": 483,
-      "endLine": 544
+      "line": 499,
+      "endLine": 560
     },
     {
       "id": "symbol:src/shared/mechanics-encyclopedia.ts#ENCYCLOPEDIA_SCORING_AND_SURVIVAL_TOPICS",
       "name": "ENCYCLOPEDIA_SCORING_AND_SURVIVAL_TOPICS",
       "kind": "value",
       "file": "src/shared/mechanics-encyclopedia.ts",
-      "line": 549,
-      "endLine": 769
+      "line": 565,
+      "endLine": 785
     },
     {
       "id": "symbol:src/shared/mechanics-encyclopedia.ts#ENCYCLOPEDIA_SETTINGS_AND_ASSISTS_TOPICS",
       "name": "ENCYCLOPEDIA_SETTINGS_AND_ASSISTS_TOPICS",
       "kind": "value",
       "file": "src/shared/mechanics-encyclopedia.ts",
-      "line": 774,
-      "endLine": 818
+      "line": 790,
+      "endLine": 834
     },
     {
       "id": "symbol:src/shared/mechanics-encyclopedia.ts#ENCYCLOPEDIA_VERSION",
       "name": "ENCYCLOPEDIA_VERSION",
       "kind": "value",
       "file": "src/shared/mechanics-encyclopedia.ts",
-      "line": 47,
-      "endLine": 47
+      "line": 50,
+      "endLine": 50
     },
     {
       "id": "symbol:src/shared/mechanics-encyclopedia.ts#EncyclopediaTopic",
       "name": "EncyclopediaTopic",
       "kind": "type",
       "file": "src/shared/mechanics-encyclopedia.ts",
-      "line": 78,
-      "endLine": 78
+      "line": 99,
+      "endLine": 99
     },
     {
       "id": "symbol:src/shared/mechanics-encyclopedia.ts#GAME_MODE_CODEX",
       "name": "GAME_MODE_CODEX",
       "kind": "value",
       "file": "src/shared/mechanics-encyclopedia.ts",
-      "line": 418,
-      "endLine": 425
+      "line": 434,
+      "endLine": 441
     },
     {
       "id": "symbol:src/shared/mechanics-encyclopedia.ts#GameModeCodexEntry",
       "name": "GameModeCodexEntry",
       "kind": "interface",
       "file": "src/shared/mechanics-encyclopedia.ts",
-      "line": 65,
-      "endLine": 69
+      "line": 86,
+      "endLine": 90
     },
     {
       "id": "symbol:src/shared/mechanics-encyclopedia.ts#glossaryTermById",
       "name": "glossaryTermById",
       "kind": "value",
       "file": "src/shared/mechanics-encyclopedia.ts",
-      "line": 155,
-      "endLine": 156
+      "line": 176,
+      "endLine": 177
     },
     {
       "id": "symbol:src/shared/mechanics-encyclopedia.ts#MECHANICS_GLOSSARY",
       "name": "MECHANICS_GLOSSARY",
       "kind": "value",
       "file": "src/shared/mechanics-encyclopedia.ts",
-      "line": 158,
-      "endLine": 158
+      "line": 179,
+      "endLine": 179
     },
     {
       "id": "symbol:src/shared/mechanics-encyclopedia.ts#MECHANICS_GLOSSARY_TERMS",
       "name": "MECHANICS_GLOSSARY_TERMS",
       "kind": "value",
       "file": "src/shared/mechanics-encyclopedia.ts",
-      "line": 95,
-      "endLine": 145
+      "line": 116,
+      "endLine": 166
     },
     {
       "id": "symbol:src/shared/mechanics-encyclopedia.ts#MechanicsGlossaryTerm",
       "name": "MechanicsGlossaryTerm",
       "kind": "interface",
       "file": "src/shared/mechanics-encyclopedia.ts",
-      "line": 80,
-      "endLine": 93
+      "line": 101,
+      "endLine": 114
     },
     {
       "id": "symbol:src/shared/mechanics-encyclopedia.ts#MUTATOR_CATALOG",
       "name": "MUTATOR_CATALOG",
       "kind": "value",
       "file": "src/shared/mechanics-encyclopedia.ts",
-      "line": 339,
-      "endLine": 416
+      "line": 360,
+      "endLine": 432
     },
     {
       "id": "symbol:src/shared/mechanics-encyclopedia.ts#MutatorDefinition",
       "name": "MutatorDefinition",
       "kind": "interface",
       "file": "src/shared/mechanics-encyclopedia.ts",
-      "line": 52,
-      "endLine": 56
+      "line": 73,
+      "endLine": 77
     },
     {
       "id": "symbol:src/shared/memorize-phase-rules.ts#finishMemorizePhase",
@@ -84420,288 +84835,296 @@
       "name": "chooseStopRelic",
       "kind": "value",
       "file": "src/shared/run-soak.ts",
-      "line": 324,
-      "endLine": 331
+      "line": 325,
+      "endLine": 332
     },
     {
       "id": "symbol:src/shared/run-soak.ts#DOMINANT_MEDIAN_FLOOR",
       "name": "DOMINANT_MEDIAN_FLOOR",
       "kind": "value",
       "file": "src/shared/run-soak.ts",
-      "line": 415,
-      "endLine": 415
+      "line": 416,
+      "endLine": 416
     },
     {
       "id": "symbol:src/shared/run-soak.ts#evolvingSoakPlayer",
       "name": "evolvingSoakPlayer",
       "kind": "value",
       "file": "src/shared/run-soak.ts",
-      "line": 137,
-      "endLine": 137
+      "line": 138,
+      "endLine": 138
     },
     {
       "id": "symbol:src/shared/run-soak.ts#flagRelicValues",
       "name": "flagRelicValues",
       "kind": "value",
       "file": "src/shared/run-soak.ts",
-      "line": 417,
-      "endLine": 427
+      "line": 418,
+      "endLine": 428
     },
     {
       "id": "symbol:src/shared/run-soak.ts#INFORMED_SOAK_PLAYERS",
       "name": "INFORMED_SOAK_PLAYERS",
       "kind": "value",
       "file": "src/shared/run-soak.ts",
-      "line": 190,
-      "endLine": 199
+      "line": 191,
+      "endLine": 200
     },
     {
       "id": "symbol:src/shared/run-soak.ts#isHeldRankRow",
       "name": "isHeldRankRow",
       "kind": "value",
       "file": "src/shared/run-soak.ts",
-      "line": 220,
-      "endLine": 221
+      "line": 221,
+      "endLine": 222
     },
     {
       "id": "symbol:src/shared/run-soak.ts#planStorePurchase",
       "name": "planStorePurchase",
       "kind": "value",
       "file": "src/shared/run-soak.ts",
-      "line": 278,
-      "endLine": 298
+      "line": 279,
+      "endLine": 299
     },
     {
       "id": "symbol:src/shared/run-soak.ts#SOAK_GOLD_SOURCES",
       "name": "SOAK_GOLD_SOURCES",
       "kind": "value",
       "file": "src/shared/run-soak.ts",
-      "line": 521,
-      "endLine": 521
+      "line": 522,
+      "endLine": 522
     },
     {
       "id": "symbol:src/shared/run-soak.ts#SOAK_INVARIANTS",
       "name": "SOAK_INVARIANTS",
       "kind": "value",
       "file": "src/shared/run-soak.ts",
-      "line": 830,
-      "endLine": 1586
+      "line": 834,
+      "endLine": 1591
     },
     {
       "id": "symbol:src/shared/run-soak.ts#SOAK_PAYBACK_KIND",
       "name": "SOAK_PAYBACK_KIND",
       "kind": "value",
       "file": "src/shared/run-soak.ts",
-      "line": 365,
-      "endLine": 372
+      "line": 366,
+      "endLine": 373
     },
     {
       "id": "symbol:src/shared/run-soak.ts#SOAK_PAYBACK_KIND_FROM_110",
       "name": "SOAK_PAYBACK_KIND_FROM_110",
       "kind": "value",
       "file": "src/shared/run-soak.ts",
-      "line": 377,
-      "endLine": 377
+      "line": 378,
+      "endLine": 378
     },
     {
       "id": "symbol:src/shared/run-soak.ts#SOAK_PLAYERS",
       "name": "SOAK_PLAYERS",
       "kind": "value",
       "file": "src/shared/run-soak.ts",
-      "line": 159,
-      "endLine": 173
+      "line": 160,
+      "endLine": 174
     },
     {
       "id": "symbol:src/shared/run-soak.ts#SOAK_STORE_ARMS",
       "name": "SOAK_STORE_ARMS",
       "kind": "value",
       "file": "src/shared/run-soak.ts",
-      "line": 210,
-      "endLine": 210
+      "line": 211,
+      "endLine": 211
     },
     {
       "id": "symbol:src/shared/run-soak.ts#soakActOf",
       "name": "soakActOf",
       "kind": "value",
       "file": "src/shared/run-soak.ts",
-      "line": 430,
-      "endLine": 431
+      "line": 431,
+      "endLine": 432
     },
     {
       "id": "symbol:src/shared/run-soak.ts#soakArmChooses",
       "name": "soakArmChooses",
       "kind": "value",
       "file": "src/shared/run-soak.ts",
-      "line": 217,
-      "endLine": 217
+      "line": 218,
+      "endLine": 218
+    },
+    {
+      "id": "symbol:src/shared/run-soak.ts#SoakCheck",
+      "name": "SoakCheck",
+      "kind": "type",
+      "file": "src/shared/run-soak.ts",
+      "line": 783,
+      "endLine": 783
     },
     {
       "id": "symbol:src/shared/run-soak.ts#SoakGoldSource",
       "name": "SoakGoldSource",
       "kind": "type",
       "file": "src/shared/run-soak.ts",
-      "line": 520,
-      "endLine": 520
+      "line": 521,
+      "endLine": 521
     },
     {
       "id": "symbol:src/shared/run-soak.ts#soakInscription",
       "name": "soakInscription",
       "kind": "value",
       "file": "src/shared/run-soak.ts",
-      "line": 313,
-      "endLine": 318
+      "line": 314,
+      "endLine": 319
     },
     {
       "id": "symbol:src/shared/run-soak.ts#SoakMemoryModel",
       "name": "SoakMemoryModel",
       "kind": "interface",
       "file": "src/shared/run-soak.ts",
-      "line": 144,
-      "endLine": 157
+      "line": 145,
+      "endLine": 158
     },
     {
       "id": "symbol:src/shared/run-soak.ts#SoakMemoryReport",
       "name": "SoakMemoryReport",
       "kind": "interface",
       "file": "src/shared/run-soak.ts",
-      "line": 578,
-      "endLine": 596
+      "line": 579,
+      "endLine": 597
     },
     {
       "id": "symbol:src/shared/run-soak.ts#soakPaybackKind",
       "name": "soakPaybackKind",
       "kind": "value",
       "file": "src/shared/run-soak.ts",
-      "line": 378,
-      "endLine": 379
+      "line": 379,
+      "endLine": 380
     },
     {
       "id": "symbol:src/shared/run-soak.ts#SoakPaybackKind",
       "name": "SoakPaybackKind",
       "kind": "type",
       "file": "src/shared/run-soak.ts",
-      "line": 364,
-      "endLine": 364
+      "line": 365,
+      "endLine": 365
     },
     {
       "id": "symbol:src/shared/run-soak.ts#SoakPlayer",
       "name": "SoakPlayer",
       "kind": "interface",
       "file": "src/shared/run-soak.ts",
-      "line": 81,
-      "endLine": 134
+      "line": 82,
+      "endLine": 135
     },
     {
       "id": "symbol:src/shared/run-soak.ts#soakPoolPurchases",
       "name": "soakPoolPurchases",
       "kind": "value",
       "file": "src/shared/run-soak.ts",
-      "line": 338,
-      "endLine": 341
+      "line": 339,
+      "endLine": 342
     },
     {
       "id": "symbol:src/shared/run-soak.ts#soakRelicMeasure",
       "name": "soakRelicMeasure",
       "kind": "value",
       "file": "src/shared/run-soak.ts",
-      "line": 387,
-      "endLine": 390
+      "line": 388,
+      "endLine": 391
     },
     {
       "id": "symbol:src/shared/run-soak.ts#SoakRelicMeasure",
       "name": "SoakRelicMeasure",
       "kind": "type",
       "file": "src/shared/run-soak.ts",
-      "line": 386,
-      "endLine": 386
+      "line": 387,
+      "endLine": 387
     },
     {
       "id": "symbol:src/shared/run-soak.ts#SoakRelicRecord",
       "name": "SoakRelicRecord",
       "kind": "interface",
       "file": "src/shared/run-soak.ts",
-      "line": 552,
-      "endLine": 575
+      "line": 553,
+      "endLine": 576
     },
     {
       "id": "symbol:src/shared/run-soak.ts#SoakRelicValue",
       "name": "SoakRelicValue",
       "kind": "interface",
       "file": "src/shared/run-soak.ts",
-      "line": 393,
-      "endLine": 403
+      "line": 394,
+      "endLine": 404
     },
     {
       "id": "symbol:src/shared/run-soak.ts#soakRun",
       "name": "soakRun",
       "kind": "value",
       "file": "src/shared/run-soak.ts",
-      "line": 1598,
-      "endLine": 2611
+      "line": 1603,
+      "endLine": 2616
     },
     {
       "id": "symbol:src/shared/run-soak.ts#SoakRunReport",
       "name": "SoakRunReport",
       "kind": "interface",
       "file": "src/shared/run-soak.ts",
-      "line": 607,
-      "endLine": 779
+      "line": 608,
+      "endLine": 780
     },
     {
       "id": "symbol:src/shared/run-soak.ts#SoakStopChoiceTally",
       "name": "SoakStopChoiceTally",
       "kind": "interface",
       "file": "src/shared/run-soak.ts",
-      "line": 797,
-      "endLine": 822
+      "line": 800,
+      "endLine": 825
     },
     {
       "id": "symbol:src/shared/run-soak.ts#SoakStopRecord",
       "name": "SoakStopRecord",
       "kind": "interface",
       "file": "src/shared/run-soak.ts",
-      "line": 524,
-      "endLine": 549
+      "line": 525,
+      "endLine": 550
     },
     {
       "id": "symbol:src/shared/run-soak.ts#SoakStoreArm",
       "name": "SoakStoreArm",
       "kind": "type",
       "file": "src/shared/run-soak.ts",
-      "line": 208,
-      "endLine": 208
+      "line": 209,
+      "endLine": 209
     },
     {
       "id": "symbol:src/shared/run-soak.ts#soakSweepTrait",
       "name": "soakSweepTrait",
       "kind": "value",
       "file": "src/shared/run-soak.ts",
-      "line": 305,
-      "endLine": 310
+      "line": 306,
+      "endLine": 311
     },
     {
       "id": "symbol:src/shared/run-soak.ts#SoakViolation",
       "name": "SoakViolation",
       "kind": "interface",
       "file": "src/shared/run-soak.ts",
-      "line": 598,
-      "endLine": 605
+      "line": 599,
+      "endLine": 606
     },
     {
       "id": "symbol:src/shared/run-soak.ts#storeRelicPool",
       "name": "storeRelicPool",
       "kind": "value",
       "file": "src/shared/run-soak.ts",
-      "line": 344,
-      "endLine": 349
+      "line": 345,
+      "endLine": 350
     },
     {
       "id": "symbol:src/shared/run-soak.ts#USELESS_GAIN",
       "name": "USELESS_GAIN",
       "kind": "value",
       "file": "src/shared/run-soak.ts",
-      "line": 416,
-      "endLine": 416
+      "line": 417,
+      "endLine": 417
     },
     {
       "id": "symbol:src/shared/run-store-rules.ts#buyStoreItem",
@@ -87196,72 +87619,72 @@
       "name": "staleLedgerIds",
       "kind": "value",
       "file": "src/shared/system-refinement-ledger.ts",
-      "line": 892,
-      "endLine": 895
+      "line": 893,
+      "endLine": 896
     },
     {
       "id": "symbol:src/shared/system-refinement-ledger.ts#strandedLedgerIds",
       "name": "strandedLedgerIds",
       "kind": "value",
       "file": "src/shared/system-refinement-ledger.ts",
-      "line": 872,
-      "endLine": 877
+      "line": 873,
+      "endLine": 878
     },
     {
       "id": "symbol:src/shared/system-refinement-ledger.ts#SYSTEM_REFINEMENT_LEDGER",
       "name": "SYSTEM_REFINEMENT_LEDGER",
       "kind": "value",
       "file": "src/shared/system-refinement-ledger.ts",
-      "line": 92,
-      "endLine": 860
+      "line": 100,
+      "endLine": 861
     },
     {
       "id": "symbol:src/shared/system-refinement-ledger.ts#SYSTEM_REFINEMENT_SWEEP_GENERATION",
       "name": "SYSTEM_REFINEMENT_SWEEP_GENERATION",
       "kind": "value",
       "file": "src/shared/system-refinement-ledger.ts",
-      "line": 51,
-      "endLine": 51
+      "line": 54,
+      "endLine": 54
     },
     {
       "id": "symbol:src/shared/system-refinement-ledger.ts#SystemRefinementEntry",
       "name": "SystemRefinementEntry",
       "kind": "interface",
       "file": "src/shared/system-refinement-ledger.ts",
-      "line": 53,
-      "endLine": 90
+      "line": 56,
+      "endLine": 93
     },
     {
       "id": "symbol:src/shared/system-refinement-ledger.ts#systemRefinementLedgerById",
       "name": "systemRefinementLedgerById",
       "kind": "value",
       "file": "src/shared/system-refinement-ledger.ts",
-      "line": 862,
-      "endLine": 863
+      "line": 863,
+      "endLine": 864
     },
     {
       "id": "symbol:src/shared/system-refinement-ledger.ts#SystemRefinementVerdict",
       "name": "SystemRefinementVerdict",
       "kind": "type",
       "file": "src/shared/system-refinement-ledger.ts",
-      "line": 22,
-      "endLine": 22
+      "line": 25,
+      "endLine": 25
     },
     {
       "id": "symbol:src/shared/system-refinement-ledger.ts#unevidencedLedgerIds",
       "name": "unevidencedLedgerIds",
       "kind": "value",
       "file": "src/shared/system-refinement-ledger.ts",
-      "line": 886,
-      "endLine": 889
+      "line": 887,
+      "endLine": 890
     },
     {
       "id": "symbol:src/shared/system-refinement-ledger.ts#unexaminedSystemIds",
       "name": "unexaminedSystemIds",
       "kind": "value",
       "file": "src/shared/system-refinement-ledger.ts",
-      "line": 866,
-      "endLine": 869
+      "line": 867,
+      "endLine": 870
     },
     {
       "id": "symbol:src/shared/telemetry.ts#classifyTelemetryEvent",
@@ -87344,116 +87767,140 @@
       "endLine": 132
     },
     {
+      "id": "symbol:src/shared/test-hall-kit.ts#layout",
+      "name": "layout",
+      "kind": "value",
+      "file": "src/shared/test-hall-kit.ts",
+      "line": 24,
+      "endLine": 37
+    },
+    {
+      "id": "symbol:src/shared/test-hall-kit.ts#room",
+      "name": "room",
+      "kind": "value",
+      "file": "src/shared/test-hall-kit.ts",
+      "line": 39,
+      "endLine": 88
+    },
+    {
+      "id": "symbol:src/shared/test-hall-kit.ts#tile",
+      "name": "tile",
+      "kind": "value",
+      "file": "src/shared/test-hall-kit.ts",
+      "line": 13,
+      "endLine": 21
+    },
+    {
       "id": "symbol:src/shared/test-hall-rooms.ts#MIN_TEST_HALL_CHECKS",
       "name": "MIN_TEST_HALL_CHECKS",
       "kind": "value",
       "file": "src/shared/test-hall-rooms.ts",
-      "line": 4992,
-      "endLine": 4992
+      "line": 4909,
+      "endLine": 4909
     },
     {
       "id": "symbol:src/shared/test-hall-rooms.ts#playTestHallStep",
       "name": "playTestHallStep",
       "kind": "value",
       "file": "src/shared/test-hall-rooms.ts",
-      "line": 4785,
-      "endLine": 4969
+      "line": 4702,
+      "endLine": 4886
     },
     {
       "id": "symbol:src/shared/test-hall-rooms.ts#TEST_HALL_CHECKED_ELSEWHERE",
       "name": "TEST_HALL_CHECKED_ELSEWHERE",
       "kind": "value",
       "file": "src/shared/test-hall-rooms.ts",
-      "line": 4998,
-      "endLine": 5005
+      "line": 4915,
+      "endLine": 4922
     },
     {
       "id": "symbol:src/shared/test-hall-rooms.ts#TEST_HALL_RESEEDS",
       "name": "TEST_HALL_RESEEDS",
       "kind": "value",
       "file": "src/shared/test-hall-rooms.ts",
-      "line": 4982,
-      "endLine": 4982
+      "line": 4899,
+      "endLine": 4899
     },
     {
       "id": "symbol:src/shared/test-hall-rooms.ts#TEST_HALL_ROOMS",
       "name": "TEST_HALL_ROOMS",
       "kind": "value",
       "file": "src/shared/test-hall-rooms.ts",
-      "line": 4773,
-      "endLine": 4773
+      "line": 4690,
+      "endLine": 4690
     },
     {
       "id": "symbol:src/shared/test-hall-rooms.ts#testHallChecksByMechanic",
       "name": "testHallChecksByMechanic",
       "kind": "value",
       "file": "src/shared/test-hall-rooms.ts",
-      "line": 5008,
-      "endLine": 5014
+      "line": 4925,
+      "endLine": 4931
     },
     {
       "id": "symbol:src/shared/test-hall-rooms.ts#testHallRoom",
       "name": "testHallRoom",
       "kind": "value",
       "file": "src/shared/test-hall-rooms.ts",
-      "line": 5034,
-      "endLine": 5034
+      "line": 4951,
+      "endLine": 4951
     },
     {
       "id": "symbol:src/shared/test-hall-rooms.ts#TestHallRoom",
       "name": "TestHallRoom",
       "kind": "interface",
       "file": "src/shared/test-hall-rooms.ts",
-      "line": 417,
-      "endLine": 434
+      "line": 422,
+      "endLine": 439
     },
     {
       "id": "symbol:src/shared/test-hall-rooms.ts#TestHallRoomId",
       "name": "TestHallRoomId",
       "kind": "type",
       "file": "src/shared/test-hall-rooms.ts",
-      "line": 94,
-      "endLine": 336
+      "line": 98,
+      "endLine": 341
     },
     {
       "id": "symbol:src/shared/test-hall-rooms.ts#TestHallRoomReport",
       "name": "TestHallRoomReport",
       "kind": "interface",
       "file": "src/shared/test-hall-rooms.ts",
-      "line": 4971,
-      "endLine": 4974
+      "line": 4888,
+      "endLine": 4891
     },
     {
       "id": "symbol:src/shared/test-hall-rooms.ts#TestHallScriptLine",
       "name": "TestHallScriptLine",
       "kind": "interface",
       "file": "src/shared/test-hall-rooms.ts",
-      "line": 410,
-      "endLine": 415
+      "line": 415,
+      "endLine": 420
     },
     {
       "id": "symbol:src/shared/test-hall-rooms.ts#TestHallStep",
       "name": "TestHallStep",
       "kind": "type",
       "file": "src/shared/test-hall-rooms.ts",
-      "line": 338,
-      "endLine": 408
+      "line": 343,
+      "endLine": 413
     },
     {
       "id": "symbol:src/shared/test-hall-rooms.ts#testHallWalks",
       "name": "testHallWalks",
       "kind": "value",
       "file": "src/shared/test-hall-rooms.ts",
-      "line": 4985,
-      "endLine": 4989
+      "line": 4902,
+      "endLine": 4906
     },
     {
       "id": "symbol:src/shared/test-hall-rooms.ts#walkTestHallRoom",
       "name": "walkTestHallRoom",
       "kind": "value",
       "file": "src/shared/test-hall-rooms.ts",
-      "line": 5016,
-      "endLine": 5032
+      "line": 4933,
+      "endLine": 4949
     },
     {
       "id": "symbol:src/shared/test/game-fixtures.ts#makeBoard",
@@ -97732,6 +98179,138 @@
       "id": "exports:src/main/window-bounds.ts->symbol:src/main/window-bounds.ts#WindowStateSource",
       "source": "file:src/main/window-bounds.ts",
       "target": "symbol:src/main/window-bounds.ts#WindowStateSource",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/mechanics/assemble.ts->symbol:src/mechanics/assemble.ts#assembleList",
+      "source": "file:src/mechanics/assemble.ts",
+      "target": "symbol:src/mechanics/assemble.ts#assembleList",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/mechanics/assemble.ts->symbol:src/mechanics/assemble.ts#assembleRecord",
+      "source": "file:src/mechanics/assemble.ts",
+      "target": "symbol:src/mechanics/assemble.ts#assembleRecord",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/mechanics/define.ts->symbol:src/mechanics/define.ts#blockGraphNode",
+      "source": "file:src/mechanics/define.ts",
+      "target": "symbol:src/mechanics/define.ts#blockGraphNode",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/mechanics/define.ts->symbol:src/mechanics/define.ts#blockLedgerEntry",
+      "source": "file:src/mechanics/define.ts",
+      "target": "symbol:src/mechanics/define.ts#blockLedgerEntry",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/mechanics/define.ts->symbol:src/mechanics/define.ts#blockMutatorCodex",
+      "source": "file:src/mechanics/define.ts",
+      "target": "symbol:src/mechanics/define.ts#blockMutatorCodex",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/mechanics/define.ts->symbol:src/mechanics/define.ts#defineMechanic",
+      "source": "file:src/mechanics/define.ts",
+      "target": "symbol:src/mechanics/define.ts#defineMechanic",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/mechanics/define.ts->symbol:src/mechanics/define.ts#isMechanicBlockSlot",
+      "source": "file:src/mechanics/define.ts",
+      "target": "symbol:src/mechanics/define.ts#isMechanicBlockSlot",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/mechanics/define.ts->symbol:src/mechanics/define.ts#MechanicBlock",
+      "source": "file:src/mechanics/define.ts",
+      "target": "symbol:src/mechanics/define.ts#MechanicBlock",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/mechanics/define.ts->symbol:src/mechanics/define.ts#MechanicBlockCensus",
+      "source": "file:src/mechanics/define.ts",
+      "target": "symbol:src/mechanics/define.ts#MechanicBlockCensus",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/mechanics/define.ts->symbol:src/mechanics/define.ts#MechanicBlockCodex",
+      "source": "file:src/mechanics/define.ts",
+      "target": "symbol:src/mechanics/define.ts#MechanicBlockCodex",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/mechanics/define.ts->symbol:src/mechanics/define.ts#MechanicBlockCodexList",
+      "source": "file:src/mechanics/define.ts",
+      "target": "symbol:src/mechanics/define.ts#MechanicBlockCodexList",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/mechanics/define.ts->symbol:src/mechanics/define.ts#MechanicBlockDefinition",
+      "source": "file:src/mechanics/define.ts",
+      "target": "symbol:src/mechanics/define.ts#MechanicBlockDefinition",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/mechanics/define.ts->symbol:src/mechanics/define.ts#MechanicBlockHall",
+      "source": "file:src/mechanics/define.ts",
+      "target": "symbol:src/mechanics/define.ts#MechanicBlockHall",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/mechanics/define.ts->symbol:src/mechanics/define.ts#mechanicBlockSlot",
+      "source": "file:src/mechanics/define.ts",
+      "target": "symbol:src/mechanics/define.ts#mechanicBlockSlot",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/mechanics/define.ts->symbol:src/mechanics/define.ts#MechanicBlockSlot",
+      "source": "file:src/mechanics/define.ts",
+      "target": "symbol:src/mechanics/define.ts#MechanicBlockSlot",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/mechanics/define.ts->symbol:src/mechanics/define.ts#MechanicBlockSoak",
+      "source": "file:src/mechanics/define.ts",
+      "target": "symbol:src/mechanics/define.ts#MechanicBlockSoak",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/mechanics/hall-index.ts->symbol:src/mechanics/hall-index.ts#BLOCK_HALL_ROOMS",
+      "source": "file:src/mechanics/hall-index.ts",
+      "target": "symbol:src/mechanics/hall-index.ts#BLOCK_HALL_ROOMS",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/mechanics/hall-index.ts->symbol:src/mechanics/hall-index.ts#BlockHallRoomId",
+      "source": "file:src/mechanics/hall-index.ts",
+      "target": "symbol:src/mechanics/hall-index.ts#BlockHallRoomId",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/mechanics/index.ts->symbol:src/mechanics/index.ts#MECHANIC_BLOCKS",
+      "source": "file:src/mechanics/index.ts",
+      "target": "symbol:src/mechanics/index.ts#MECHANIC_BLOCKS",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/mechanics/lantern_light/hall.ts->symbol:src/mechanics/lantern_light/hall.ts#rooms",
+      "source": "file:src/mechanics/lantern_light/hall.ts",
+      "target": "symbol:src/mechanics/lantern_light/hall.ts#rooms",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/mechanics/lantern_light/mechanic.ts->symbol:src/mechanics/lantern_light/mechanic.ts#default",
+      "source": "file:src/mechanics/lantern_light/mechanic.ts",
+      "target": "symbol:src/mechanics/lantern_light/mechanic.ts#default",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/mechanics/soak-index.ts->symbol:src/mechanics/soak-index.ts#BLOCK_SOAK_INVARIANTS",
+      "source": "file:src/mechanics/soak-index.ts",
+      "target": "symbol:src/mechanics/soak-index.ts#BLOCK_SOAK_INVARIANTS",
       "kind": "exports"
     },
     {
@@ -122905,6 +123484,12 @@
       "kind": "exports"
     },
     {
+      "id": "exports:src/shared/run-soak.ts->symbol:src/shared/run-soak.ts#SoakCheck",
+      "source": "file:src/shared/run-soak.ts",
+      "target": "symbol:src/shared/run-soak.ts#SoakCheck",
+      "kind": "exports"
+    },
+    {
       "id": "exports:src/shared/run-soak.ts->symbol:src/shared/run-soak.ts#SoakGoldSource",
       "source": "file:src/shared/run-soak.ts",
       "target": "symbol:src/shared/run-soak.ts#SoakGoldSource",
@@ -125008,6 +125593,24 @@
       "id": "exports:src/shared/telemetry.ts->symbol:src/shared/telemetry.ts#trackEvent",
       "source": "file:src/shared/telemetry.ts",
       "target": "symbol:src/shared/telemetry.ts#trackEvent",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/test-hall-kit.ts->symbol:src/shared/test-hall-kit.ts#layout",
+      "source": "file:src/shared/test-hall-kit.ts",
+      "target": "symbol:src/shared/test-hall-kit.ts#layout",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/test-hall-kit.ts->symbol:src/shared/test-hall-kit.ts#room",
+      "source": "file:src/shared/test-hall-kit.ts",
+      "target": "symbol:src/shared/test-hall-kit.ts#room",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/test-hall-kit.ts->symbol:src/shared/test-hall-kit.ts#tile",
+      "source": "file:src/shared/test-hall-kit.ts",
+      "target": "symbol:src/shared/test-hall-kit.ts#tile",
       "kind": "exports"
     },
     {
@@ -129591,6 +130194,108 @@
       "id": "imports:src/main/window-bounds.test.ts->src/main/window-bounds.ts",
       "source": "file:src/main/window-bounds.test.ts",
       "target": "file:src/main/window-bounds.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/mechanics/assemble.ts->src/mechanics/define.ts",
+      "source": "file:src/mechanics/assemble.ts",
+      "target": "file:src/mechanics/define.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/mechanics/define.ts->src/shared/contracts.ts",
+      "source": "file:src/mechanics/define.ts",
+      "target": "file:src/shared/contracts.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/mechanics/define.ts->src/shared/gameplay-interaction-graph.ts",
+      "source": "file:src/mechanics/define.ts",
+      "target": "file:src/shared/gameplay-interaction-graph.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/mechanics/define.ts->src/shared/mechanics-encyclopedia.ts",
+      "source": "file:src/mechanics/define.ts",
+      "target": "file:src/shared/mechanics-encyclopedia.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/mechanics/define.ts->src/shared/system-refinement-ledger.ts",
+      "source": "file:src/mechanics/define.ts",
+      "target": "file:src/shared/system-refinement-ledger.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/mechanics/hall-index.ts->src/mechanics/lantern_light/hall.ts",
+      "source": "file:src/mechanics/hall-index.ts",
+      "target": "file:src/mechanics/lantern_light/hall.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/mechanics/hall-index.ts->src/shared/test-hall-rooms.ts",
+      "source": "file:src/mechanics/hall-index.ts",
+      "target": "file:src/shared/test-hall-rooms.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/mechanics/index.ts->src/mechanics/define.ts",
+      "source": "file:src/mechanics/index.ts",
+      "target": "file:src/mechanics/define.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/mechanics/index.ts->src/mechanics/lantern_light/mechanic.ts",
+      "source": "file:src/mechanics/index.ts",
+      "target": "file:src/mechanics/lantern_light/mechanic.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/mechanics/lantern_light/hall.ts->src/shared/test-hall-kit.ts",
+      "source": "file:src/mechanics/lantern_light/hall.ts",
+      "target": "file:src/shared/test-hall-kit.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/mechanics/lantern_light/hall.ts->src/shared/test-hall-rooms.ts",
+      "source": "file:src/mechanics/lantern_light/hall.ts",
+      "target": "file:src/shared/test-hall-rooms.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/mechanics/lantern_light/mechanic.ts->src/mechanics/define.ts",
+      "source": "file:src/mechanics/lantern_light/mechanic.ts",
+      "target": "file:src/mechanics/define.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/mechanics/lantern_light/mechanic.ts->src/shared/i18n.ts",
+      "source": "file:src/mechanics/lantern_light/mechanic.ts",
+      "target": "file:src/shared/i18n.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/mechanics/mechanic-blocks.test.ts->src/mechanics/assemble.ts",
+      "source": "file:src/mechanics/mechanic-blocks.test.ts",
+      "target": "file:src/mechanics/assemble.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/mechanics/mechanic-blocks.test.ts->src/mechanics/define.ts",
+      "source": "file:src/mechanics/mechanic-blocks.test.ts",
+      "target": "file:src/mechanics/define.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/mechanics/mechanic-blocks.test.ts->src/shared/gameplay-interaction-graph.ts",
+      "source": "file:src/mechanics/mechanic-blocks.test.ts",
+      "target": "file:src/shared/gameplay-interaction-graph.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/mechanics/soak-index.ts->src/shared/run-soak.ts",
+      "source": "file:src/mechanics/soak-index.ts",
+      "target": "file:src/shared/run-soak.ts",
       "kind": "imports"
     },
     {
@@ -152988,6 +153693,12 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/shared/mechanic-accountability.test.ts->src/mechanics/index.ts",
+      "source": "file:src/shared/mechanic-accountability.test.ts",
+      "target": "file:src/mechanics/index.ts",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/shared/mechanic-accountability.test.ts->src/shared/gameplay-interaction-graph.ts",
       "source": "file:src/shared/mechanic-accountability.test.ts",
       "target": "file:src/shared/gameplay-interaction-graph.ts",
@@ -153099,6 +153810,24 @@
       "id": "imports:src/shared/mechanics-encyclopedia.test.ts->src/shared/secondary-objective-rules.ts",
       "source": "file:src/shared/mechanics-encyclopedia.test.ts",
       "target": "file:src/shared/secondary-objective-rules.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/mechanics-encyclopedia.ts->src/mechanics/assemble.ts",
+      "source": "file:src/shared/mechanics-encyclopedia.ts",
+      "target": "file:src/mechanics/assemble.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/mechanics-encyclopedia.ts->src/mechanics/define.ts",
+      "source": "file:src/shared/mechanics-encyclopedia.ts",
+      "target": "file:src/mechanics/define.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/mechanics-encyclopedia.ts->src/mechanics/index.ts",
+      "source": "file:src/shared/mechanics-encyclopedia.ts",
+      "target": "file:src/mechanics/index.ts",
       "kind": "imports"
     },
     {
@@ -157272,6 +158001,12 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/shared/run-soak.ts->src/mechanics/soak-index.ts",
+      "source": "file:src/shared/run-soak.ts",
+      "target": "file:src/mechanics/soak-index.ts",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/shared/run-soak.ts->src/shared/board-fold-rules.ts",
       "source": "file:src/shared/run-soak.ts",
       "target": "file:src/shared/board-fold-rules.ts",
@@ -159390,6 +160125,24 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/shared/system-refinement-ledger.ts->src/mechanics/assemble.ts",
+      "source": "file:src/shared/system-refinement-ledger.ts",
+      "target": "file:src/mechanics/assemble.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/system-refinement-ledger.ts->src/mechanics/define.ts",
+      "source": "file:src/shared/system-refinement-ledger.ts",
+      "target": "file:src/mechanics/define.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/system-refinement-ledger.ts->src/mechanics/index.ts",
+      "source": "file:src/shared/system-refinement-ledger.ts",
+      "target": "file:src/mechanics/index.ts",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/shared/system-refinement-ledger.ts->src/shared/gameplay-interaction-graph.ts",
       "source": "file:src/shared/system-refinement-ledger.ts",
       "target": "file:src/shared/gameplay-interaction-graph.ts",
@@ -159402,6 +160155,30 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/shared/test-hall-kit.ts->src/shared/contracts.ts",
+      "source": "file:src/shared/test-hall-kit.ts",
+      "target": "file:src/shared/contracts.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/test-hall-kit.ts->src/shared/descent-length-rules.ts",
+      "source": "file:src/shared/test-hall-kit.ts",
+      "target": "file:src/shared/descent-length-rules.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/test-hall-kit.ts->src/shared/game.ts",
+      "source": "file:src/shared/test-hall-kit.ts",
+      "target": "file:src/shared/game.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/test-hall-kit.ts->src/shared/tile-identity.ts",
+      "source": "file:src/shared/test-hall-kit.ts",
+      "target": "file:src/shared/tile-identity.ts",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/shared/test-hall-rooms.test.ts->src/shared/gameplay-interaction-graph.ts",
       "source": "file:src/shared/test-hall-rooms.test.ts",
       "target": "file:src/shared/gameplay-interaction-graph.ts",
@@ -159411,6 +160188,30 @@
       "id": "imports:src/shared/test-hall-rooms.test.ts->src/shared/test-hall-rooms.ts",
       "source": "file:src/shared/test-hall-rooms.test.ts",
       "target": "file:src/shared/test-hall-rooms.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/test-hall-rooms.ts->src/mechanics/assemble.ts",
+      "source": "file:src/shared/test-hall-rooms.ts",
+      "target": "file:src/mechanics/assemble.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/test-hall-rooms.ts->src/mechanics/define.ts",
+      "source": "file:src/shared/test-hall-rooms.ts",
+      "target": "file:src/mechanics/define.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/test-hall-rooms.ts->src/mechanics/hall-index.ts",
+      "source": "file:src/shared/test-hall-rooms.ts",
+      "target": "file:src/mechanics/hall-index.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/test-hall-rooms.ts->src/mechanics/index.ts",
+      "source": "file:src/shared/test-hall-rooms.ts",
+      "target": "file:src/mechanics/index.ts",
       "kind": "imports"
     },
     {
@@ -159495,12 +160296,6 @@
       "id": "imports:src/shared/test-hall-rooms.ts->src/shared/crucible-rules.ts",
       "source": "file:src/shared/test-hall-rooms.ts",
       "target": "file:src/shared/crucible-rules.ts",
-      "kind": "imports"
-    },
-    {
-      "id": "imports:src/shared/test-hall-rooms.ts->src/shared/descent-length-rules.ts",
-      "source": "file:src/shared/test-hall-rooms.ts",
-      "target": "file:src/shared/descent-length-rules.ts",
       "kind": "imports"
     },
     {
@@ -159759,6 +160554,12 @@
       "id": "imports:src/shared/test-hall-rooms.ts->src/shared/storm-glass-rules.ts",
       "source": "file:src/shared/test-hall-rooms.ts",
       "target": "file:src/shared/storm-glass-rules.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/test-hall-rooms.ts->src/shared/test-hall-kit.ts",
+      "source": "file:src/shared/test-hall-rooms.ts",
+      "target": "file:src/shared/test-hall-kit.ts",
       "kind": "imports"
     },
     {
@@ -166042,6 +166843,24 @@
       "id": "tested_by:src/main/window-bounds.ts->file:src/shared/release-checklist.test.ts",
       "source": "file:src/main/window-bounds.ts",
       "target": "file:src/shared/release-checklist.test.ts",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:src/mechanics/assemble.ts->file:src/mechanics/mechanic-blocks.test.ts",
+      "source": "file:src/mechanics/assemble.ts",
+      "target": "file:src/mechanics/mechanic-blocks.test.ts",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:src/mechanics/define.ts->file:src/mechanics/mechanic-blocks.test.ts",
+      "source": "file:src/mechanics/define.ts",
+      "target": "file:src/mechanics/mechanic-blocks.test.ts",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:src/mechanics/index.ts->file:src/shared/mechanic-accountability.test.ts",
+      "source": "file:src/mechanics/index.ts",
+      "target": "file:src/shared/mechanic-accountability.test.ts",
       "kind": "tested_by"
     },
     {
@@ -173506,6 +174325,12 @@
       "id": "tested_by:src/shared/gameplay-feedback-facts.ts->file:src/shared/gameplay-feedback-completeness.test.ts",
       "source": "file:src/shared/gameplay-feedback-facts.ts",
       "target": "file:src/shared/gameplay-feedback-completeness.test.ts",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:src/shared/gameplay-interaction-graph.ts->file:src/mechanics/mechanic-blocks.test.ts",
+      "source": "file:src/shared/gameplay-interaction-graph.ts",
+      "target": "file:src/mechanics/mechanic-blocks.test.ts",
       "kind": "tested_by"
     },
     {
