@@ -117,5 +117,7 @@ describe('the archetype pressure simulation', () => {
         // Three seeds on one floor cannot establish a balance trend after a rules-version reseed.
         // Check the actual pacing contract over the same 120 boards per archetype as the gate.
         expect(judgeArchetypePressure(simulateArchetypePressure())).toEqual([]);
-    });
+        /* The whole census is about 35s of one core on the shared VM even alone, and twice that beside
+           a full parallel run: the 30s default timed out on the machine, not the game. */
+    }, 180_000);
 });

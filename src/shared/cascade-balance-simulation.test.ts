@@ -61,7 +61,8 @@ describe('the cascade, measured', () => {
     it('is the same report on a replay', () => {
         const again = runCascadeBalanceSimulation({ seeds: SEEDS, floors: FLOORS, missRates: MISS_RATES });
         expect(again.bands).toEqual(report.bands);
-    }, 60_000);
+        /* 60s was not enough beside a full suite on every core of the shared VM (2026-12-02). */
+    }, 180_000);
 
     it('never leaves a floor stuck at any miss rate, and a clean player clears every one', () => {
         for (const band of report.bands) {

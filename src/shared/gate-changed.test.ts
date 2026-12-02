@@ -114,11 +114,13 @@ describe('gate:changed selector', () => {
     });
 
     it('keeps selector and simulation contract tests wired into their selected gates', () => {
-        expect(packageScripts['gate:systems']).toContain('src/shared/gate-changed.test.ts');
+        expect(packageScripts['gate:systems']).toBe('node scripts/gate-run.mjs gate:systems:serial');
+        expect(packageScripts['gate:systems:serial']).toContain('src/shared/gate-changed.test.ts');
         expect(packageScripts['gate:long-run']).toContain('src/shared/gate-long-run-script.test.ts');
         expect(packageScripts['gate:long-run']).toContain('src/shared/seed-sweep-options.test.ts');
         expect(packageScripts['gate:long-run']).toContain('src/shared/sim-endless-output.test.ts');
-        expect(packageScripts.test).toBe('vitest run --maxWorkers=2');
+        /* The worker count is vitest.config.mts's: one per core on Linux, two on Windows. */
+        expect(packageScripts.test).toBe('vitest run');
         expect(packageScripts['gate:gameplay']).toContain('yarn test');
         expect(packageScripts['gate:gameplay']).not.toContain('yarn test --maxWorkers=2');
         expect(packageScripts['gate:long-run']).toContain('--maxWorkers=1');

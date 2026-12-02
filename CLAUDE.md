@@ -21,17 +21,31 @@ weather strikes in the background, and gold lies where it fell.
 
 ## Before every commit
 
-1. `yarn docs:system-diagrams` (new files or import edges change the counts), then `yarn ai:model`
-   (it hashes the diagrams, so this order). Check with `yarn ai:model:check` run bare, not piped
-   through `grep`/`tail`, whose exit code would hide a stale model.
-2. If the interaction graph or the encyclopedia changed: `yarn docs:mechanics-appendix`, then
-   `yarn vitest run src/shared/mechanics-catalog-appendix-builder.test.ts -u`.
-3. `yarn gate:systems` must exit 0. It does not run the whole unit suite, so also run
-   `yarn vitest run` (or `yarn verify`). `ai-repo-model.test.ts`, `release-checklist.test.ts` and
-   `gate-changed.test.ts` time out, and `gameplay-journal-cost.test.ts` misjudges its timing, when the machine is loaded: re-run them alone before believing it.
-4. Player-facing Codex text changed: bump `ENCYCLOPEDIA_VERSION` in `mechanics-encyclopedia.ts`.
+1. `yarn regen` refreshes every generated file in the right order: the system diagrams (new files or
+   import edges change the counts), the mechanics appendix and its snapshot (`-u`), then the repo
+   model last (it hashes the others), then `ai:model:check` and `docs:system-diagrams:check`. It skips
+   a generator whose inputs did not change since its last run and lists the files it changed. Run it
+   bare, not piped through `grep`/`tail`, whose exit code would hide a failure. (The single scripts,
+   `docs:system-diagrams`, `docs:mechanics-appendix`, `ai:model`, still work, in that order.)
+2. `yarn ship:check` must exit 0: regen, then `typecheck`, every step of `gate:systems` and the whole
+   `yarn vitest run`, all at once (`scripts/gate-run.mjs`). It names every failing step and prints
+   the tail of its log; the logs are in `.gate-cache/logs/`. `yarn gate:systems` alone runs the gate's
+   steps in parallel the same way; `yarn gate:systems:serial` is the old one-after-another chain.
+   - A step that went green on exactly the same inputs is skipped (`.gate-cache/`, git-ignored; how a
+     skip is decided is in `scripts/gate-cache.mjs`). `GATE_CACHE=0` or `--no-cache` runs everything.
+   - Run it in the WSL VM: vitest takes a worker per core there and 2 on Windows; `GATE_JOBS` and
+     `VITEST_MAX_WORKERS` lower the budget when the VM is busy.
+   - `yarn typecheck` is tsgo (`@typescript/native-preview`), which reports exactly tsc's errors here at
+     a tenth of the time; `yarn typecheck:tsc` (or `TYPECHECK_TSC=1`) is tsc, and a checkout whose
+     node_modules lacks tsgo falls back to tsc by itself.
+   - The census files (whole-run sims, the soak) and the timing-sensitive ones (`ai-repo-model`,
+     `release-checklist`, `gate-changed`, `gameplay-journal-cost`) are vitest's `census` project
+     (`vitest.config.mts`): they run after the light files, a core each, five minutes a test. Beside
+     the light files on every core they timed out on the VM's load. A new test that plays whole runs
+     joins `CENSUS_TEST_FILES`. If one still times out on a loaded machine, re-run it alone first.
+3. Player-facing Codex text changed: bump `ENCYCLOPEDIA_VERSION` in `mechanics-encyclopedia.ts`.
    A new `docs/**/*.md` file needs a row in `docs/internal-wiki/DOCS_CATALOG.md`.
-5. Do not bump `GAME_RULES_VERSION` for a schedule-only change: it reseeds every baseline.
+4. Do not bump `GAME_RULES_VERSION` for a schedule-only change: it reseeds every baseline.
 
 ## Testing and bug avoidance (the tooling to use, not just to keep green)
 

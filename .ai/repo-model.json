@@ -3,8 +3,8 @@
   "generator": "scripts/ai-repo-model.mjs",
   "repository": {
     "name": "memory-dungeon",
-    "trackedFileCount": 3538,
-    "codeFileCount": 1412,
+    "trackedFileCount": 3544,
+    "codeFileCount": 1413,
     "exportedSymbolCount": 4851,
     "contentItemCount": 16,
     "mechanicCount": 94,
@@ -27,8 +27,8 @@
     {
       "path": ".depcheckrc.json",
       "category": "configuration",
-      "bytes": 230,
-      "sha256": "3f82068384571bac3295d28af904243b4ea58da128cc8c07263b2df1020965f0"
+      "bytes": 268,
+      "sha256": "45a70a72f80ced44f792508923fdca08b4828af23f9447c950f8682fd6d453db"
     },
     {
       "path": ".gitattributes",
@@ -63,8 +63,8 @@
     {
       "path": ".gitignore",
       "category": "other",
-      "bytes": 900,
-      "sha256": "25a9d6607638f82ddb89dea3287ef2a32fc1a9b4afc336f0a010394435cc889a"
+      "bytes": 998,
+      "sha256": "c04e6f4129d120ff60aaa9dbaad04a26b037c4a27f01684c992e261c0f048746"
     },
     {
       "path": ".idea/.gitignore",
@@ -213,8 +213,8 @@
     {
       "path": "CLAUDE.md",
       "category": "other",
-      "bytes": 10732,
-      "sha256": "04852b2b38ec361057bbadd26843f4aff0c0696dec74dd96f814b1a809798fc7"
+      "bytes": 12073,
+      "sha256": "b8012862ffe63a08415ef8663f618b805189a1143c7e46f074e22ab348666aa6"
     },
     {
       "path": "CONTRIBUTING.md",
@@ -832,7 +832,7 @@
       "path": "docs/gameplay/GAMEPLAY_MECHANICS_CATALOG.auto-appendix.md",
       "category": "documentation",
       "bytes": 146470,
-      "sha256": "5fffe0346a21be92ce7de4f3b59293ecc22a7ef2c5c34eff1e7cdddc23c4cf97"
+      "sha256": "58bdfaacc226f1a2afb44189a13aa79fd855adf429fab27fb6a143fc9fb984e0"
     },
     {
       "path": "docs/gameplay/GAMEPLAY_MECHANICS_CATALOG.md",
@@ -2614,7 +2614,7 @@
       "path": "docs/system-diagrams/README.md",
       "category": "documentation",
       "bytes": 33563,
-      "sha256": "f6f35d93fe9cc13613297a2661247d05b1a0e595163036eb93f883cbb1d27e44"
+      "sha256": "74371a7327daf8140c7e9c852d720a5b746311eb97490836695d90aa1529db4c"
     },
     {
       "path": "docs/THESIS_THE_ADDICTIVE_LOOP.md",
@@ -4515,8 +4515,8 @@
     {
       "path": "knip.json",
       "category": "configuration",
-      "bytes": 2076,
-      "sha256": "a6b83f4e37b7ad82333a07193c4abae5dacb2c7d8b9e996aaf110d94514d6f3a"
+      "bytes": 2106,
+      "sha256": "8c6e52038bd5d640f3c9eff7b07d3fb0d451a25a19aa4debbb8ef0ea576b7d4c"
     },
     {
       "path": "leaderboard/check-api.mjs",
@@ -4599,8 +4599,8 @@
     {
       "path": "package.json",
       "category": "configuration",
-      "bytes": 34689,
-      "sha256": "c595c6501c0d4dc13fc92896dec254e3d2e0f51175ea39911336d259180cec3f"
+      "bytes": 35022,
+      "sha256": "765d720563ce871fe1af2d94dcc73e70aa892b1243ebec15efd740dfe6276498"
     },
     {
       "path": "packages/notifications/package.json",
@@ -5169,8 +5169,8 @@
     {
       "path": "scripts/audit-renderer-assets.mjs",
       "category": "script",
-      "bytes": 12312,
-      "sha256": "23476e5c72c5429c88cec310ae594011af8e62c75357059ef4f0b2ea4f9008e9"
+      "bytes": 14573,
+      "sha256": "6481f096a924315e6a060b0521705f0e3a067df7e402cf6f3060df257bb14608"
     },
     {
       "path": "scripts/audit-summary.mjs",
@@ -5509,6 +5509,12 @@
       "sha256": "679653e35714f655656c5cf943502c48f1799cd2e73273236f13a6c882900e6e"
     },
     {
+      "path": "scripts/gate-cache.mjs",
+      "category": "script",
+      "bytes": 13701,
+      "sha256": "bcf7f0fdeff5b97b28f59001d44581d44f04eabd2688248182ff7a4d6978b33d"
+    },
+    {
       "path": "scripts/gate-changed.mjs",
       "category": "script",
       "bytes": 22166,
@@ -5523,8 +5529,14 @@
     {
       "path": "scripts/gate-reachability.ts",
       "category": "script",
-      "bytes": 7192,
-      "sha256": "de004dc3ec20b3f1e0853fdc44c6f0d99ecc66431ce9aae060769a0a7e605b1f"
+      "bytes": 7798,
+      "sha256": "8129528381dbff9c728e927980eb8fb3ebeeaf3369aa8422e8eb08c619471077"
+    },
+    {
+      "path": "scripts/gate-run.mjs",
+      "category": "script",
+      "bytes": 12954,
+      "sha256": "650cd7e705ae577c794ec473ae9346cf71421a68400514b9dac38cf78598b06a"
     },
     {
       "path": "scripts/gate-softlock-seeds.ts",
@@ -5837,6 +5849,12 @@
       "category": "script",
       "bytes": 8328,
       "sha256": "c0043dee72b82928e012d0a9a6473908c0a2227e9dba9a91b0589f25bc20ac43"
+    },
+    {
+      "path": "scripts/regen.mjs",
+      "category": "script",
+      "bytes": 8760,
+      "sha256": "e02d0da7dbe7c078e4d7bfc43f270a321a5471a46ec6d91d3cbf6374b85272b7"
     },
     {
       "path": "scripts/release-checklist.ts",
@@ -6161,6 +6179,12 @@
       "category": "script",
       "bytes": 8330,
       "sha256": "7095350cb37a0f476e9fd245ce6421788b9f3d58e63b833df55da18777dce5a4"
+    },
+    {
+      "path": "scripts/typecheck.mjs",
+      "category": "script",
+      "bytes": 1421,
+      "sha256": "1284adc2bfea8588ff00dbc81bd028c24a44bab3cf0b41ee65111637b1fba321"
     },
     {
       "path": "scripts/vite-dev-blueprint-api.mjs",
@@ -15441,14 +15465,14 @@
     {
       "path": "src/shared/ai-repo-model.test.ts",
       "category": "test",
-      "bytes": 4526,
-      "sha256": "6d9a3aae20ffbdf5e402e923feaf464a7b1dcd24e465ff2ca9584ce1ecd04376"
+      "bytes": 4745,
+      "sha256": "098ed67910462d989d1d7c56bca19f60c40bc67f95aa5ed1e0268eeefb8bb88f"
     },
     {
       "path": "src/shared/archetype-pressure-simulation.test.ts",
       "category": "test",
-      "bytes": 6080,
-      "sha256": "92fa99cdb2df1e9edea0375f711af366234e5e6c7ef816312c4371f3556d3e17"
+      "bytes": 6284,
+      "sha256": "77f8ae83f1494e45d7ead6a6ab86b3fb94d6420f41c235a8806fb694fbfa5dfa"
     },
     {
       "path": "src/shared/audit-summary-script.test.ts",
@@ -15777,8 +15801,8 @@
     {
       "path": "src/shared/cascade-balance-simulation.test.ts",
       "category": "test",
-      "bytes": 5208,
-      "sha256": "c8d21778eb8ead438ceb69a6842396f3471c1d68c9927effa7289693b73d5e31"
+      "bytes": 5307,
+      "sha256": "3b4c9dabb9a6f03aa0f097cd4693a102d48ad8e8d362b63cbe9a18df60c8c2bd"
     },
     {
       "path": "src/shared/cascade-balance-simulation.ts",
@@ -16743,8 +16767,8 @@
     {
       "path": "src/shared/gate-changed.test.ts",
       "category": "test",
-      "bytes": 35308,
-      "sha256": "9c1b174b239c2b58a7a891db6ce077643a2a747ea7851c41b51d7a9a13a3c878"
+      "bytes": 35496,
+      "sha256": "b6898ce0d6114c8d9fb11dcd5c6bb1258bd4ff00e0cbefcdf02e42e3154e9887"
     },
     {
       "path": "src/shared/gate-long-run-script.test.ts",
@@ -16755,8 +16779,14 @@
     {
       "path": "src/shared/gate-reachability.test.ts",
       "category": "test",
-      "bytes": 2262,
-      "sha256": "711e518e96baeb5ec9c216f852bc43cf489757e0fff6f7febc33fb1bca16d45b"
+      "bytes": 2833,
+      "sha256": "eca6031ffa515fee7cac8c74b17bc1273b2fcf2580d0f6d3c946a9e4d9a8d4d9"
+    },
+    {
+      "path": "src/shared/gate-run.test.ts",
+      "category": "test",
+      "bytes": 8762,
+      "sha256": "bd8b985269bd25b258879baef82eb875d0ac0bedc983a83963e3e8789c34b176"
     },
     {
       "path": "src/shared/generated/blueprintGlossaryGen.ts",
@@ -16917,8 +16947,8 @@
     {
       "path": "src/shared/late-board.test.ts",
       "category": "test",
-      "bytes": 2590,
-      "sha256": "44994b84307a18cb09be89fabcb994b634a86c05185c005787ad4013d7b69a5b"
+      "bytes": 2787,
+      "sha256": "b605b3d2f3c23e1b756f2679d26558e97d5d051f373cc80ae9d5d9fb5cc96da1"
     },
     {
       "path": "src/shared/learned-rule-rules.test.ts",
@@ -17601,8 +17631,8 @@
     {
       "path": "src/shared/release-checklist.test.ts",
       "category": "test",
-      "bytes": 41331,
-      "sha256": "5cf74d1366e5975703dda92cf966d46d74747e3831c7b193453ce8b052ef2ffb"
+      "bytes": 41381,
+      "sha256": "f924c80687c32d24ba21d689aeb80d78edded3ea8a09a8e53140bb023f4322cb"
     },
     {
       "path": "src/shared/release-checklist.ts",
@@ -18051,8 +18081,8 @@
     {
       "path": "src/shared/run-soak.test.ts",
       "category": "test",
-      "bytes": 34397,
-      "sha256": "8cdb03e4e5f63b99abb31ed76f6f96bbd1650b2f4825b76d81b2024f2f1a7e2d"
+      "bytes": 34566,
+      "sha256": "fe05bfc586a44ea8e3f6fe28b46f630c65670a027f4c34ea82adfc8a6d1e0a13"
     },
     {
       "path": "src/shared/run-soak.ts",
@@ -21223,6 +21253,12 @@
       "sha256": "9d35c3fdb9266f97ebaaca97664f0e509c12523385914e8b251acf225e5329eb"
     },
     {
+      "path": "vitest.config.mts",
+      "category": "configuration",
+      "bytes": 3066,
+      "sha256": "0223992ae0b4e5bab64f747768b158efe457f56804799977b65b62040c7dee66"
+    },
+    {
       "path": "vitest.setup.ts",
       "category": "configuration",
       "bytes": 4880,
@@ -21237,8 +21273,8 @@
     {
       "path": "yarn.lock",
       "category": "other",
-      "bytes": 298949,
-      "sha256": "3792ea96a5e5bd52f98291b3ebf0abe07914b829e5785834b2a8b3a1f77d6192"
+      "bytes": 302437,
+      "sha256": "2cc1cbc81bce76c52a71d9abb9d22a8d85e300bf9e4da85773f78fef3809fcc2"
     }
   ],
   "files": [
@@ -36869,7 +36905,7 @@
       "path": "src/shared/ai-repo-model.test.ts",
       "layer": "shared",
       "role": "test",
-      "lineCount": 85,
+      "lineCount": 87,
       "imports": [],
       "exports": [],
       "testedBy": []
@@ -36879,7 +36915,7 @@
       "path": "src/shared/archetype-pressure-simulation.test.ts",
       "layer": "shared",
       "role": "test",
-      "lineCount": 122,
+      "lineCount": 124,
       "imports": [
         "file:src/shared/floor-mutator-schedule.ts",
         "file:src/shared/floor-par.ts",
@@ -38068,7 +38104,7 @@
       "path": "src/shared/cascade-balance-simulation.test.ts",
       "layer": "shared",
       "role": "test",
-      "lineCount": 93,
+      "lineCount": 94,
       "imports": [
         "file:src/shared/cascade-balance-simulation.ts"
       ],
@@ -42240,7 +42276,7 @@
       "path": "src/shared/gate-changed.test.ts",
       "layer": "shared",
       "role": "test",
-      "lineCount": 784,
+      "lineCount": 786,
       "imports": [],
       "exports": [],
       "testedBy": []
@@ -42260,7 +42296,17 @@
       "path": "src/shared/gate-reachability.test.ts",
       "layer": "shared",
       "role": "test",
-      "lineCount": 54,
+      "lineCount": 69,
+      "imports": [],
+      "exports": [],
+      "testedBy": []
+    },
+    {
+      "id": "file:src/shared/gate-run.test.ts",
+      "path": "src/shared/gate-run.test.ts",
+      "layer": "shared",
+      "role": "test",
+      "lineCount": 188,
       "imports": [],
       "exports": [],
       "testedBy": []
@@ -42748,7 +42794,7 @@
       "path": "src/shared/late-board.test.ts",
       "layer": "shared",
       "role": "test",
-      "lineCount": 43,
+      "lineCount": 45,
       "imports": [
         "file:src/shared/board-build-rules.ts",
         "file:src/shared/meteor-rules.ts",
@@ -45183,7 +45229,7 @@
       "path": "src/shared/release-checklist.test.ts",
       "layer": "shared",
       "role": "test",
-      "lineCount": 717,
+      "lineCount": 718,
       "imports": [
         "file:src/main/crash-log.ts",
         "file:src/main/save-recovery.ts",
@@ -46912,7 +46958,7 @@
       "path": "src/shared/run-soak.test.ts",
       "layer": "shared",
       "role": "test",
-      "lineCount": 402,
+      "lineCount": 404,
       "imports": [
         "file:src/shared/contracts.ts",
         "file:src/shared/descent-length-rules.ts",
@@ -89539,7 +89585,7 @@
         },
         {
           "path": "src/shared/run-soak.test.ts",
-          "line": 376
+          "line": 378
         }
       ],
       "enables": [],
@@ -92355,7 +92401,7 @@
         },
         {
           "path": "src/shared/run-soak.test.ts",
-          "line": 355
+          "line": 357
         }
       ],
       "enables": [
@@ -92638,7 +92684,7 @@
         },
         {
           "path": "src/shared/run-soak.test.ts",
-          "line": 285
+          "line": 287
         }
       ],
       "enables": [

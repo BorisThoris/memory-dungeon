@@ -27,6 +27,8 @@ export const STANDALONE_GATES: Record<string, string> = {
     'gate:demo-readiness':
         'The whole first-run path from a clean browser, counting any console error as blocking. Repaired and its timeouts widened, and still about one run in ten fails here with a bare timeout naming no pending action. Gating on that would cost more than it catches; the one thing in it worth gating — that a click picks a tile — is asserted by gate:ui-reachability instead.',
     'gate:changed': 'Selects gates by what a branch touched; it is the selector, not a gate.',
+    'ship:check':
+        'The before-every-commit chain for one change (regen, then typecheck, gate:systems and the whole unit suite at once); fullcheck already runs each of those pieces itself.',
     'gate:difficulty-curve-endless':
         'Plays twenty seeds to floor 120, a minute and more on its own: bar 4 past the Warden, run by hand before an Endless change and at release, since gate:difficulty-curve already holds floors 1-60 on every commit.',
     'gate:long-run':
@@ -86,6 +88,14 @@ export const reachableFrom = (scripts: Record<string, string>, root: string): Se
         }
         seen.add(name);
         const body = scripts[name] ?? '';
+        /* `node scripts/gate-run.mjs <script>...` runs those scripts' steps in parallel. */
+        for (const runner of body.matchAll(/gate-run\.mjs((?:\s+[^\s&|;]+)*)/gu)) {
+            for (const arg of (runner[1] ?? '').trim().split(/\s+/u)) {
+                if (arg.length > 0 && !arg.startsWith('-') && arg in scripts) {
+                    queue.push(arg);
+                }
+            }
+        }
         for (const candidate of Object.keys(scripts)) {
             if (candidate !== name && new RegExp(`yarn ${candidate.replace(/[:*+?^${}()|[\]\\]/gu, '\\$&')}\\b`).test(body)) {
                 queue.push(candidate);

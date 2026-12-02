@@ -79,6 +79,8 @@ describe('AI repository model', () => {
         expect(packageJson.scripts['ai:model']).toBe('node scripts/ai-repo-model.mjs --write');
         expect(packageJson.scripts['ai:model:check']).toBe('node scripts/ai-repo-model.mjs --check');
         expect(packageJson.scripts['ai:model:query']).toBe('node scripts/ai-repo-model.mjs --query');
-        expect(packageJson.scripts['gate:systems']).toContain('yarn ai:model:check');
+        /* `gate:systems` runs the steps of `gate:systems:serial` in parallel (scripts/gate-run.mjs). */
+        expect(packageJson.scripts['gate:systems']).toBe('node scripts/gate-run.mjs gate:systems:serial');
+        expect(packageJson.scripts['gate:systems:serial']).toContain('yarn ai:model:check');
     });
 });
