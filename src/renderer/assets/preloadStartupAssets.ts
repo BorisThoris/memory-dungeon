@@ -138,7 +138,7 @@ const loadAndDecodeRaster = (url: string, timeoutMs: number): Promise<void> => {
 /** The gameplay scene's backdrops, light layers and sprite strips, loaded, decoded and held (not the boot's 250ms glance). */
 export const preloadUiRasterImagesFully = async (timeoutMs = 6000): Promise<void> => {
     // With the chemistry paintings this device will draw: the room paints them on its canvas mid-run.
-    const urls = [...new Set([...getUiArtRows().map((row) => row.assetUrl), ...getSceneSpriteSheetUrls(), ...getElementSceneArtUrls(), ...getRealmRoomArtUrls(), ...getRelicArtUrls()])];
+    const urls = [...new Set([...getUiArtRows().map((row) => row.assetUrl), ...getSceneSpriteSheetUrls(), ...getElementSceneArtUrls(), ...getRealmRoomArtUrls()])];
     let cursor = 0;
     const worker = async (): Promise<void> => {
         while (cursor < urls.length) {
@@ -148,6 +148,23 @@ export const preloadUiRasterImagesFully = async (timeoutMs = 6000): Promise<void
         }
     };
     await Promise.all(Array.from({ length: Math.min(4, urls.length) }, () => worker()));
+};
+
+/**
+ * The store stop's relic paintings (ST-7, `relicArt.ts`): 21 files of a few KB, loaded and decoded on two workers of
+ * their own beside the scene's, so they never queue behind its large room plates and land long before the board.
+ */
+export const preloadRelicArtImages = async (timeoutMs = 6000): Promise<void> => {
+    const urls = getRelicArtUrls();
+    let cursor = 0;
+    const worker = async (): Promise<void> => {
+        while (cursor < urls.length) {
+            const url = urls[cursor];
+            cursor += 1;
+            if (url) await loadAndDecodeRaster(url, timeoutMs);
+        }
+    };
+    await Promise.all(Array.from({ length: Math.min(2, urls.length) }, () => worker()));
 };
 
 export const preloadModePosterRasterImages = (): Promise<void> => {

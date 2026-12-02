@@ -15,5 +15,5 @@ const RELIC_ART: Readonly<Partial<Record<RelicId, string>>> = Object.fromEntries
 
 export const relicArtUrl = (id: string): string | null => RELIC_ART[id as RelicId] ?? null;
 
-/** Every relic painting, for the run preload (`preloadUiRasterImagesFully`): nothing streams in play. */
+/** Every relic painting, for the run preload (`preloadRelicArtImages`): nothing streams in play. */
 export const getRelicArtUrls = (): string[] => Object.values(RELIC_ART).filter((url): url is string => typeof url === 'string');

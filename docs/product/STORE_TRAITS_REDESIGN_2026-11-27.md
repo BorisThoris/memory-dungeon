@@ -498,7 +498,7 @@ rule reads changed, so no replay moves.
   Z-Image-Turbo batch (`scripts/card-pipeline/relics.zimage.manifest.json`, two takes each, picks in
   `relics.zimage.picks.json`), positive-only prompts for one object in the card art's gold and teal on a plain slate
   ground, cut to 192x192 WebP (75 KB in all, `src/renderer/assets/ui/relics/`, `relicArt.ts`). They join the run preload
-  (`preloadUiRasterImagesFully`) and are disclosed in `ASSET_SOURCES.md` under SR-B6. A relic without a painting (a
+  (`preloadRelicArtImages`, beside the scene step's plates) and are disclosed in `ASSET_SOURCES.md` under SR-B6. A relic without a painting (a
   legacy or held-back one a run can still hold) shows its glyph in the same frame.
 - **Rarity frames** (`StoreRelicArt`) say the rarity three ways: shape (common a plain square, uncommon cut corners, rare
   a doubled border with corner studs), pips (one round, two diamonds, three stars) and colour (stone, sky blue, amber,
