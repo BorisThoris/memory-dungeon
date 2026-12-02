@@ -63,13 +63,13 @@ export const MECHANIC_DEEP_CENSUS_COUNTERS: Record<string, readonly string[]> = 
     'hazard.warden': ['deep.wardenRedeals'],
     'board.masks': ['deep.masksDropped'],
     'board.sleepers': ['deep.sleepersWoken'],
-    'board.spiral': ['deep.spiralRings'],
+    'board.spiral': mechanicBlockSlot('board.spiral'),
     'board.dread_composition': ['deep.dreadBuys'],
     // 2026-10-24: with each seed's realm, a Depth that walks the ladder, Endless past the Warden and a player
     // who presses the verbs, the deep census reaches the rest of the pack.
     'board.fold': ['deep.foldFloors'],
     'board.match_rule': ['deep.matchRuleFloors'],
-    'board.flurry': ['deep.flurryGrabs'],
+    'board.flurry': mechanicBlockSlot('board.flurry'),
     'board.layers': ['deep.layerFloors'],
     'progression.dread': ['deep.dreadAwake'],
     'board.learned_rule': ['deep.learnedRules'],
@@ -95,7 +95,7 @@ export const MECHANIC_CENSUS_COUNTERS: Record<string, readonly string[]> = assem
     'stats.session_tracking': ['recallMistakes'],
     // Gen 216: countable since the run census shipped at Gen 207; see the exemption note below.
     'objective.featured_streak': ['featuredStreak'],
-    'hazard.magpie_thief': ['magpieThefts'],
+    'hazard.magpie_thief': mechanicBlockSlot('hazard.magpie_thief'),
     'hazard.restless_floor': ['restlessDrifts'],
     'hazard.skittish_cards': ['skittishFlinches'],
     'board.wanderers': ['wandererSteps'],
@@ -216,10 +216,7 @@ export const MECHANIC_CENSUS_EXEMPTIONS: Record<string, MechanicCensusExemption>
         generation: 217,
         reason: 'A tool for tuning the game rather than a rule inside it; it feeds the long-run depth gate, so a broken evaluator fails a gate rather than quietly agreeing with whatever it is asked.'
     },
-    'simulation.gameplay_replay': {
-        generation: 217,
-        reason: 'A tool for verifying the game rather than a rule inside it; its own gate is the 384-step deterministic, schema-clean run.'
-    },
+    'simulation.gameplay_replay': mechanicBlockSlot('simulation.gameplay_replay'),
     'inventory.contract_loadout': {
         generation: 217,
         reason: 'Chosen at run creation and unchanged by any floor, and no census pass takes a contract - so the census could only ever report it absent. What it gates is censused: the shuffle charges it forbids each carry a row.'
@@ -248,10 +245,7 @@ export const MECHANIC_CENSUS_EXEMPTIONS: Record<string, MechanicCensusExemption>
         generation: 295,
         reason: 'Ranked offers are only bought at the store and the census players never shop. The whole-run soak counts the ranked relics bought by rarity and holds each purchase to its offer, and the stop-rarity-rank and stop-no-held-ranks rooms walk the offer and the missing ranks row.'
     },
-    'power.sweep': {
-        generation: 294,
-        reason: 'Sweeps are only bought at the store and the census players never shop. The whole-run soak buys and spends them and requires both, and the sweep, sweep-last-pair and sweep-no-pair hall rooms walk the pick and the guards.'
-    },
+    'power.sweep': mechanicBlockSlot('power.sweep'),
     'power.inscribe': {
         generation: 294,
         reason: 'Inscriptions are only bought at the store and ask for pairs the player has turned, which the census players never track. The whole-run soak buys and spends them and requires both, and the inscribe and inscribe-unseen rooms walk the mark and its refusals.'

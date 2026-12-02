@@ -24,7 +24,7 @@ import { CHAOS_MUTATORS } from './floor-mutator-schedule';
 import { FLOOR_CURIOS, MIN_CURIO_MEMORIZE_MS } from './floor-curio-rules';
 import { greetFloorCurio } from './floor-curio-greeting-rules';
 import { advanceToNextLevel, createNewRun, finishMemorizePhase, flipTile, resolveBoardTurn } from './game';
-import { FLURRY_FROM, flurryPress } from './flurry-rules';
+import { flurryPress } from './flurry-rules';
 import { canAimMeteor, callMeteor } from './meteor-rules';
 import { applyMissBudget, missBankCap, missesLeft, missBankFloorGrant } from './miss-bank';
 import { canReprise, reprise } from './reprise-rules';
@@ -146,7 +146,6 @@ export type TestHallRoomId =
     | 'match-rule-element-pairs'
     | 'match-rule-triples'
     | 'match-rule-sequences'
-    | 'flurry-study'
     | 'build-stop'
     | 'fuse-stop'
     | 'relic-awakens'
@@ -181,7 +180,6 @@ export type TestHallRoomId =
     | 'feat-realm-peak'
     | 'feat-confluence'
     | 'feat-endless-floor'
-    | 'spiral-ring'
     | 'spiral-par'
     | 'sleeper-wakes'
     | 'sleeper-chain'
@@ -235,7 +233,6 @@ export type TestHallRoomId =
     | 'mend-thread-once'
     | 'mend-thread-forgiven'
     | 'restless-floor'
-    | 'magpie'
     | 'score-glint'
     | 'peek'
     | 'shuffle'
@@ -1445,37 +1442,7 @@ const BASE_TEST_HALL_ROOMS: readonly TestHallRoom[] = assembleList<TestHallRoom>
             }
         ]
     },
-    {
-        id: 'flurry-study',
-        title: 'The Flurry: grab pairs while the faces are up',
-        mechanic: 'From rules 99 the study of every plain floor past the Gate is a Flurry: two cards of a pair tapped while the faces are shown are claimed at once, through the floor’s own turn; two that are not a pair end the study, with no miss. It stops when half the floor’s pairs are gone.',
-        graphMechanicIds: ['board.flurry'],
-        tryThis: 'While the faces are up, tap both cards of one picture: they are yours, the study goes on. Then tap two different pictures: the faces go down, no miss, and the floor is memory again.',
-        build: () =>
-            room(['a:e b:t c:m d:b', 'e:e f:t g:m h:b', 'a:e b:t c:m d:b', 'e:e f:t g:m h:b'], {
-                level: 14,
-                misses: 4,
-                run: { runRulesVersion: FLURRY_FROM, status: 'memorize', timerState: { ...createNewRun(0).timerState, memorizeRemainingMs: 20000 } }
-            }),
-        script: [
-            {
-                step: { do: 'flurry', a: 'a-1', b: 'a-2' },
-                says: 'both cards of a pair, tapped in the study, are claimed at once: matched, no miss, the study still running',
-                expect: (r, b) =>
-                    r.status === 'memorize' && r.stats.mismatches === b.stats.mismatches && r.board!.tiles.filter((t) => t.pairKey === 'a').every((t) => t.state === 'matched') && (r.flurryGrabsThisFloor ?? 0) === 1
-                        ? null
-                        : `status ${r.status}, misses ${b.stats.mismatches} -> ${r.stats.mismatches}, a ${r.board!.tiles.filter((t) => t.pairKey === 'a').map((t) => t.state).join('/')}, grabs ${r.flurryGrabsThisFloor ?? 0}`
-            },
-            {
-                step: { do: 'flurry', a: 'b-1', b: 'c-1' },
-                says: 'two that are not a pair end the study: both go back down, and no miss is charged',
-                expect: (r, b) =>
-                    r.status === 'playing' && r.stats.mismatches === b.stats.mismatches && r.board!.flippedTileIds.length === 0 && r.board!.tiles.filter((t) => t.state === 'hidden').length === b.board!.tiles.filter((t) => t.state === 'hidden').length && finishable(r) === null
-                        ? null
-                        : `status ${r.status}, misses ${b.stats.mismatches} -> ${r.stats.mismatches}, hidden ${b.board!.tiles.filter((t) => t.state === 'hidden').length} -> ${r.board!.tiles.filter((t) => t.state === 'hidden').length}`
-            }
-        ]
-    },
+    mechanicBlockSlot('board.flurry'),
     {
         id: 'wanderers-step',
         title: 'Wanderers step on turn three',
@@ -1520,30 +1487,7 @@ const BASE_TEST_HALL_ROOMS: readonly TestHallRoom[] = assembleList<TestHallRoom>
             }
         ]
     },
-    {
-        id: 'spiral-ring',
-        title: 'The outer ring falls',
-        mechanic: 'On a Spiral the board is rings: clear the outer ring and it seals, off the board for the floor, and fresh pairs are dealt into the cleared cells inside it.',
-        graphMechanicIds: ['board.spiral'],
-        tryThis: 'Match y inside, then the six pairs round the edge: the edge seals, and a fresh pair is dealt where y stood.',
-        build: () => room(['a:e b:t c:e d:t', 'e:m y:b z:m f:b', 'f:b z:m y:b e:m', 'd:t c:e b:t a:e'], { level: 44, misses: 6, board: { floorArchetypeId: 'spiral_hall', floorTag: 'normal' }, run: realmRun('storm', 'calm') }),
-        script: [
-            { step: { do: 'match', pairKey: 'y' }, says: 'an inner pair first', expect: statusIs('playing') },
-            // No element twice in a row: nothing primes a reaction, so nothing pops (a calm realm pops only on a reaction).
-            ...(['a', 'b', 'c', 'd', 'e'] as const).map((pairKey) => ({ step: { do: 'match' as const, pairKey }, says: `the edge: ${pairKey}`, expect: statusIs('playing') })),
-            {
-                step: { do: 'match', pairKey: 'f' },
-                says: 'the last of the edge seals it, and a fresh pair fills the cleared cells inside',
-                expect: (r) => {
-                    const sealed = (r.board?.tiles ?? []).filter((tile) => tile.sealed).length;
-                    const hidden = (r.board?.tiles ?? []).filter((tile) => tile.state === 'hidden');
-                    return r.status === 'playing' && r.board?.spiralRingsSealed === 1 && sealed === 12 && hidden.length === 4 && hidden.some((tile) => tile.pairKey.includes('spiral'))
-                        ? null
-                        : `status ${r.status}, rings ${String(r.board?.spiralRingsSealed)}, sealed ${sealed}, hidden ${hidden.map((tile) => tile.id).join(',')}`;
-                }
-            }
-        ]
-    },
+    mechanicBlockSlot('board.spiral'),
     {
         id: 'spiral-par',
         title: 'Survive to par',
@@ -2614,20 +2558,7 @@ const BASE_TEST_HALL_ROOMS: readonly TestHallRoom[] = assembleList<TestHallRoom>
             }
         ]
     },
-    {
-        id: 'magpie',
-        title: 'The magpie',
-        mechanic: 'Every third miss of the run, the magpie takes a matched pair back.',
-        graphMechanicIds: ['hazard.magpie_thief'],
-        tryThis: 'Match a, then miss three times: the bird puts a pair back face down.',
-        build: () => room(['a:e b:t c:m d:b', 'a:e b:t c:m d:b'], { mutators: ['magpie_thief'], misses: 4 }),
-        script: [
-            { step: { do: 'match', pairKey: 'a' }, says: 'a is matched', expect: isGone('a') },
-            { step: { do: 'miss', a: 'b-1', b: 'c-1' }, says: 'miss one', expect: (r) => (r.magpieTheftsThisFloor === 0 ? null : 'stole on miss one') },
-            { step: { do: 'miss', a: 'b-1', b: 'd-1' }, says: 'miss two', expect: (r) => (r.magpieTheftsThisFloor === 0 ? null : 'stole on miss two') },
-            { step: { do: 'miss', a: 'c-1', b: 'd-1' }, says: 'miss three: the bird takes a back', expect: (r) => (r.magpieTheftsThisFloor === 1 && standing(r, 'a') ? null : `thefts ${r.magpieTheftsThisFloor}, a standing ${standing(r, 'a')}`) }
-        ]
-    },
+    mechanicBlockSlot('hazard.magpie_thief'),
     {
         id: 'score-glint',
         title: 'The score glint',
@@ -4756,7 +4687,7 @@ export const TEST_HALL_CHECKED_ELSEWHERE: Readonly<Record<string, string>> = ass
     'persistence.run_summary': 'The run summary is written when a run ends: the soak finishes runs to it, and the playtest reads it on the results screen.',
     'board.dread_composition': 'The Dread buys from Awake, past floor 20 in most runs: the soak checks every descent against its purchase, and the unit tests walk the table.',
     'progression.depths': 'A Depth is chosen before any board: the soak plays every rung with --depths, and the unit tests walk each rung against the constant it names.',
-    'simulation.gameplay_replay': 'Replay re-runs a recorded journal: the endless sim verifies a replay on every floor it plays, at every seed it tops up.',
+    'simulation.gameplay_replay': mechanicBlockSlot('simulation.gameplay_replay'),
     'simulation.build_evaluation': 'Build evaluation scores whole runs, not a board: the balance simulation and the seed sweep gate drive it over many seeds.'
 }, MECHANIC_BLOCKS, (block) => ('checkedElsewhere' in block.hall ? [block.id, block.hall.checkedElsewhere] : null));
 

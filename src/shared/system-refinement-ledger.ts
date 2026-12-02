@@ -294,13 +294,7 @@ export const SYSTEM_REFINEMENT_LEDGER: readonly SystemRefinementEntry[] = assemb
         present: ['memorizeMs'],
         note: 'Exempt from the census by argument rather than omission: every floor opens with it, so a counter would read 1.00 on every row and prove nothing. What can be checked is that the window is still a run-creation value a mutator can move, which is what the mutator-effect audit presses it through.'
     },
-    {
-        id: 'hazard.magpie_thief',
-        counter: 'magpieThefts',
-        verdict: 'changed',
-        generation: 261,
-        note: 'Rules 98 census (2026-10-27): 0.004 x 0.00 with rule floors grown by depth. Rules 95 census (2026-10-26): 0.003 x 0.00 with Element pairs. Rules 93 census (2026-10-25): 0.002 x 0.00 on the forty-floor Descent. Rules 81 census (2026-10-22): 0.015 x 0.02 after the Keeper reseed. Rules 80 census (2026-10-21): 0.024 x 0.03 after the Masks reseed. Rules 75 census (2026-10-21): 0.022 x 0.02 after the boss-doors reseed. Rules 73 census (2026-10-21): 0.018 x 0.02 after the miss bank reseed. Rules 68 census (2026-10-18): 0.019 x 0.02 after the Miser\u2019s Purse reseed. Rules 66 census (2026-10-18): 0.021 x 0.02 after the reseed that brought the Curios. Looking-glass census (2026-10-17): 0.020 x 0.02 after the looking-glass hall took floor 9 of the first cycle. Rules 65 census (2026-10-15): 0.016 x 0.02 over the forty-run census (960 floors). Rules 65 census (2026-10-15): 0.021 x 0.03 after the Wild-schedule reseed. Rules 64 census (2026-10-14): 0.021 x 0.02. Rules 62 census (2026-10-07): 0.025 x 0.04 after the Colossus and odd-card reseed. Rules 57 census (2026-10-04): 0.008 x 0.01 after the rules-version reseed. Rules 55 census (2026-10-03): 0.013 x 0.01 after the elemental forge and deal reseed. Rules 54 census (2026-10-02): 0.017 x 0.02 after the elemental cast rules and deal reseed. Ladder carry census (2026-09-29): 0.017 x 0.02, once the whole chain ladder began crossing floors. Rules 51 census (2026-09-28): 0.025 x 0.03 with the starter bomb and rules-version reseed. Re-measured 2026-09-23 after the pop was capped by rung (docs/CHAIN_CHUNK_FEVER_DESIGN.md §13): 0.029 x 0.03, a floor takes twice the turns, so the third miss of the run arrives while the bird\'s floor is still open. Before:Occupancy 0.008 across whole runs, banded rare, and until Gen 208 it had no counter at all and was not in the interaction graph - so the ledger claim to cover every system had never covered the one mechanic that takes finished work back off the player. The floor census reads it SILENT, true of 240 first floors and false of the game: the bird arrives on every third mismatch OF THE RUN, so a census that restarts every floor almost never reaches it. It is announced when it steals (Gen 113) and the graph now records that reader. Gen 260 took it from 0.013 to 0.008: the breather it rides deals two suits now, so the floor ends in fewer turns and the bird’s every-third-miss trigger lands on it less often. Still reachable and still banded by the run census, but the nest is the wrong floor for it now - a thief is not relief, and a pressure floor would give it more to take.'
-    },
+    mechanicBlockSlot('hazard.magpie_thief'),
     {
         id: 'board.n_back_anchor',
         counter: 'anchorClaims',
@@ -480,14 +474,7 @@ export const SYSTEM_REFINEMENT_LEDGER: readonly SystemRefinementEntry[] = assemb
         counter: 'deep.matchRuleFloors',
         note: 'Rules 98 census (2026-10-27): 0.217 with rule floors grown by depth. Rules 98 (2026-10-27): rule floors grow with depth - the Gate keeps one, the Living Dungeon takes two, the Deep three, the Abyss every plain floor after its first; a 40-floor run meets 10 rule floors, up from 4, and Warden reach at 15% misses went from 65 to 69 of 100. Rules 97 (2026-10-27): Sequences, past the Gate - Triples whose cards wear their place (one, two, three pips) and are claimed only in that order; 171 scheduled floors in 200 Descents, none in the Gate. Rules 96 (2026-10-26): Triples joins Opposites and Element pairs - three plain pairs dealt as two threes, two of a three wait face up for the third. Rules 94 census (2026-10-25): 0.087 with the match rules. The owner: more powers, but the core turn never changes. One plain floor of every act changes what makes a pair; Opposites first.'
     },
-    {
-        id: 'board.flurry',
-        verdict: 'changed',
-        generation: 293,
-        present: ['flurryPress', 'canFlurryGrab', 'isFlurryFloor', 'returnFlurryHeld', 'FLURRY_KEEPS_SHARE', 'studyWithFlurry'],
-        counter: 'deep.flurryGrabs',
-        note: 'Rules 116 census (2026-11-30): 0.379 x 0.38 with one upgrade path. Rules 115 census (2026-11-30): 0.366 x 0.37 with the trait charges. Rules 114 census (2026-11-29): 0.375 x 0.38 with the relic pool seam. Rules 112 census (2026-11-29): 0.368 x 0.37 with the streak relics. Rules 110 census (2026-11-28): 0.373 x 0.37 with the relic rework. Rules 107 census (2026-10-30): 0.370 with the Colossus that reads the combo. Rules 103 census (2026-10-28): 0.375 with relics that awaken. Rules 101 census (2026-10-28): 0.377 with the build that pays. Rules 100 census (2026-10-28): 0.382 with the stop and relics that grow. Rules 99 census (2026-10-27): 0.380 with the Flurry. Rules 99 (2026-10-27): the Flurry - past the Gate the study is a grab: two cards of a pair tapped while the faces are up are claimed at once through the floor’s turn, two that are not end the study with no miss, and it stops when half the floor’s pairs are gone. The first rule since 90 that changes what the hands do rather than what is dealt; the owner said rules 98 was still samey. Warden reach at 15% misses 72/100 (69 before), at 10% 98.'
-    },
+    mechanicBlockSlot('board.flurry'),
     {
         id: 'board.fold',
         verdict: 'changed',
@@ -528,14 +515,7 @@ export const SYSTEM_REFINEMENT_LEDGER: readonly SystemRefinementEntry[] = assemb
         counter: 'deep.learnedRules',
         note: 'Rules 93 census (2026-10-25): 0.435 on the forty-floor Descent. Deep census (2026-10-24, `deep-census.ts`: the reference player in its realm, at a Depth that walks the ladder, to floor 66; the verbs by the planned player): 0.394 of a run’s floors. The dungeon learns you (2026-10-22, DGE-022, rules 86): from floor 41 each floor tells one rule from a fixed table about the element the run matched most - it hides behind the masks, it wanders, or it sleeps. Each rule only chooses which pairs a dealer lands on, never how many; the rule is drawn from the run seed and the floor, so the same run gets the same rule. Told on the board crown before the first flip (thesis \u00a725.13: no hidden adjustment).'
     },
-    {
-        id: 'board.spiral',
-        verdict: 'changed',
-        generation: 288,
-        present: ['sealSpiralRings', 'applySpiralTurn', 'spiralHolds', 'spiral_hall', 'SPIRAL_DESCENT_FLOORS'],
-        counter: 'deep.spiralRings',
-        note: 'Rules 114 census (2026-11-29): 0.036 x 0.06 with the relic pool seam. Rules 110 census (2026-11-28): 0.043 x 0.07 with the relic rework. Rules 100 census (2026-10-28): 0.034 with the stop and relics that grow. Rules 97 census (2026-10-27): 0.038 with Sequences. Rules 96 census (2026-10-26): 0.040 with Triples. Rules 94 census (2026-10-25): 0.036 with the match rules. Rules 93 census (2026-10-25): 0.042 on the forty-floor Descent. Rules 91 census (2026-10-25): 0.028 after the Hold release learned to burst. Rules 90 census (2026-10-24): 0.027 after each run took its own Gate. Deep census (2026-10-24, `deep-census.ts`: the reference player in its realm, at a Depth that walks the ladder, to floor 66; the verbs by the planned player): 0.030 of a run’s floors. Rules 88 census (2026-10-24): 0.032 after the meteor-wall reseed. The Spiral (2026-10-22, DGE-021, rules 85): floors 44 and 56 are survived, not cleared. A cleared live ring (outside in, \u0060boardRings\u0060) seals, and fresh pairs are dealt into the cleared cells inside it; the floor ends at par or with the last ring. Sealed cells take nothing: the void spew and the Sleepers skip them. A sealed ring is a slab of stone on the board (SpiralSeals.tsx, DGE-030).'
-    },
+    mechanicBlockSlot('board.spiral'),
     {
         id: 'board.sleepers',
         verdict: 'changed',
@@ -739,13 +719,7 @@ export const SYSTEM_REFINEMENT_LEDGER: readonly SystemRefinementEntry[] = assemb
         gone: ['guard cache', 'patrol path'],
         note: 'Twenty-one branches of the in-run feedback rail watched for announcements the game cannot produce - guard caches, patrol paths, shop gold. Removed, and gated so no branch can outlive its announcement. Gen 212 then checked the rail the other way, laying the HUD out around the seven-digit score a sixty-floor run really carries rather than the three digits floor one produces. Gen 261 brought the entry up to the chrome that shipped after it, because the rail was the most-changed surface in the game and this note stopped forty-nine generations short: the chain HUD overlapped at 1.1 (Gen 239), the chain rail was drawn over the floor-clear beat at the same scale (Gen 240, 257 - the box never contained its own read), and the dock declared a toolbar it had wired none of (Gen 258). All three were painted-versus-layout px, all three are now measured by the fit contract and gate:controller at every scale the slider offers.'
     },
-    {
-        id: 'simulation.gameplay_replay',
-        verdict: 'confirmed',
-        generation: 261,
-        present: ['runGameplayCoreSimulation'],
-        note: 'A tool for verifying the game rather than a rule in it. Its 384-step run stays deterministic and schema-clean after the command slots were compacted, and Gen 261 re-ran it against the par Gen 259 made palette-aware and the deal Gen 260 changed: 384 steps, replayDeterministic true, no invariant violations - so the determinism is the simulation rather than the boards it happened to be given.'
-    },
+    mechanicBlockSlot('simulation.gameplay_replay'),
     {
         id: 'simulation.build_evaluation',
         verdict: 'confirmed',
@@ -806,14 +780,7 @@ export const SYSTEM_REFINEMENT_LEDGER: readonly SystemRefinementEntry[] = assemb
         present: ['bombTargetTileId', 'applyBomb', 'bombCharges'],
         note: 'Rules 51 start normal runs with one bomb. Aim it with one face-up card, and its pair goes with no turn, miss or score, never the floor’s last pair. Rules 58 camps replenish bombs with gold; rules 55–57 retain their historical elemental economy. The soak holds every bomb to costing exactly one charge.'
     },
-    {
-        id: 'power.sweep',
-        verdict: 'changed',
-        generation: 294,
-        // The trait charges (rules 115, `trait-charge-rules.ts`).
-        present: ['TRAIT_CHARGES_FROM', 'sweepBlocked', 'sweepTargetPair', 'applySweep', 'takePairOffBoard', 'sweepCharges'],
-        note: 'Rules 115 (2026-11-30, ST-5): the stop sells a Sweep beside the bomb, priced like it and dearer each time. Spent on the board, it names a trait by a card picked through the dock, and one face-down pair carrying that trait leaves the bomb’s way: no turn, miss or score, never the floor’s last pair, and greyed with the reason when no pair can go. The pair is drawn from the seed among those the player has not turned a card of. The soak holds every sweep to one charge and one pair of its trait.'
-    },
+    mechanicBlockSlot('power.sweep'),
     {
         id: 'power.inscribe',
         verdict: 'changed',

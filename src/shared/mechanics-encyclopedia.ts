@@ -410,12 +410,7 @@ export const MUTATOR_CATALOG: Record<MutatorId, MutatorDefinition> = withBlockMu
         description:
             tr.s('Each flip sequence (match, miss, or gambit) moves a Ward pair (lower match score) and a Bounty pair (bonus score) among remaining pairs. Distinct from the cursed “match last” pair.')
     },
-    magpie_thief: {
-        id: 'magpie_thief',
-        title: tr.s('The magpie'),
-        description:
-            tr.s('Something bright-eyed is nesting on this floor. Every **third miss** it drops in, takes a **pair you already cleared**, and hides it again somewhere you have never looked. Your **score keeps the points** — what it takes is the knowing.')
-    },
+    magpie_thief: mechanicBlockSlot('hazard.magpie_thief'),
     looking_glass: {
         id: 'looking_glass',
         title: tr.s('Looking glass'),
@@ -691,12 +686,7 @@ export const ENCYCLOPEDIA_SCORING_AND_SURVIVAL_TOPICS: readonly EncyclopediaTopi
         description:
             tr`From floor ${floorOf(VERB_STAIRCASE_FIRST_FLOORS.carve)}, **Carve** spends ${CARVE_LINKS} links of the Hold meter to aim your next pop: up, right, down or left, drawn on the board until it is used. A realm's reaction takes the pairs on that side first and ${CARVE_BURST_EXTRA_PAIRS} more of each element; a plain pop takes that side first and reaches one card further along it. A held match pops nothing, so a carve set while holding shapes the **release**. A carve with nothing on its side is spent by the next pop all the same. It never costs a turn or a miss, and the floor's end takes it.`
     },
-    {
-        id: 'sys_flurry',
-        title: tr.s('The Flurry'),
-        description:
-            tr.s('Past the Gate the study is a **Flurry**. While the faces are up and the clock runs, tap both cards of a pair and they are yours at once - matched, scored, the chain climbing - and the study goes on. Tap two that are not a pair and the study ends there: the faces go down, no miss is charged, and the floor is memory again. Every pair you grab is one you need not remember, and a wrong tap throws away the study you were using to remember the rest. A Flurry stops when half the floor’s pairs are gone; a three, a boss floor and the Spiral keep their quiet study.')
-    },
+    mechanicBlockSlot('board.flurry'),
     {
         id: 'sys_match_rules',
         title: tr.s('Match rules'),

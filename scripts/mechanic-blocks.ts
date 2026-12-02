@@ -400,6 +400,9 @@ export const checkMechanicBlocks = async (root = ROOT): Promise<string[]> => {
             }
             const readers = new Set(graph.mechanics.filter((mechanic) => mechanic.id !== block.id).flatMap((mechanic) => mechanic.reads));
             for (const field of block.node.writes) {
+                // A report or a plan is an output for a person or a gate, as the graph's own audit
+                // (`gameplay-interaction-graph.ts`) allows.
+                if (field.endsWith('Report') || field.endsWith('Plan')) continue;
                 if (!readers.has(field) && !block.node.reads.includes(field)) issues.push(`${block.id}: it writes ${field}, which no mechanic in the graph reads`);
             }
         }
@@ -801,6 +804,37 @@ const isPlainCopy = (node: ts.Expression): boolean => {
     );
 };
 
+/**
+ * Removes the named imports in `candidates` that the file no longer references, and an import
+ * declaration left with none. Only the candidates are touched, so an import kept for its side
+ * effects, or one the moved code did not use, is left alone.
+ */
+const pruneUnusedImports = (path: string, text: string, candidates: ReadonlySet<string>): string => {
+    const sf = parse(path, text);
+    const uses = new Map<string, number>();
+    walk(sf, (node) => {
+        if (ts.isIdentifier(node)) uses.set(node.text, (uses.get(node.text) ?? 0) + 1);
+    });
+    const spans: Span[] = [];
+    for (const statement of sf.statements) {
+        if (!ts.isImportDeclaration(statement) || !statement.importClause?.namedBindings || !ts.isNamedImports(statement.importClause.namedBindings) || statement.importClause.name) continue;
+        const elements = statement.importClause.namedBindings.elements;
+        // The specifier's own local name is one use; anything more is a use in the file.
+        const unused = elements.filter((element) => candidates.has(element.name.text) && (uses.get(element.name.text) ?? 0) <= 1);
+        if (unused.length === 0) continue;
+        const kept = elements.filter((element) => !unused.includes(element));
+        if (kept.length === 0) {
+            let end = statement.getEnd();
+            if (text[end] === '\n') end += 1;
+            spans.push({ start: statement.getStart(), end, text: '' });
+        } else {
+            const bindings = statement.importClause.namedBindings;
+            spans.push({ start: bindings.getStart(), end: bindings.getEnd(), text: `{ ${kept.map((element) => element.getText()).join(', ')} }` });
+        }
+    }
+    return applySpans(text, spans);
+};
+
 /** Whether the elements sit next to each other, in order, in one array literal. */
 const contiguous = (nodes: readonly ts.Node[]): boolean => {
     const parent = nodes[0]?.parent;
@@ -922,8 +956,13 @@ export const planMigration = (id: string, { root = ROOT, mutator, topic, see, co
         const roomId = stringProp(roomNode, 'id')!;
         const imports = new Map<string, Set<string>>();
         const blockers = new Set<string>();
+        // Names the room declares itself (parameters, locals) shadow the hall's: (tile) => ... is not the kit's tile.
+        const ownNames = new Set<string>();
         walk(roomNode, (inner) => {
-            if (!ts.isIdentifier(inner)) return;
+            if ((ts.isParameter(inner) || ts.isVariableDeclaration(inner) || ts.isBindingElement(inner)) && ts.isIdentifier(inner.name)) ownNames.add(inner.name.text);
+        });
+        walk(roomNode, (inner) => {
+            if (!ts.isIdentifier(inner) || ownNames.has(inner.text)) return;
             const parent = inner.parent;
             if ((ts.isPropertyAssignment(parent) && parent.name === inner) || (ts.isPropertyAccessExpression(parent) && parent.name === inner)) return;
             const origin = topLevel.get(inner.text);
@@ -967,6 +1006,9 @@ export const planMigration = (id: string, { root = ROOT, mutator, topic, see, co
     if (hallSpans.length > 0) {
         hallText = applySpans(hallText, hallSpans);
         for (const room of moved) hallText = hallText.replace(`\n    | ${quote(room.id)}\n`, '\n');
+        // Imports only the moved rooms used are now unused in the hall: drop them.
+        const usedByMoved = new Set(moved.flatMap((room) => [...room.imports.values()].flatMap((names) => [...names])));
+        hallText = pruneUnusedImports(hallPath, hallText, usedByMoved);
         files[hallPath] = ensureSlotImport(hallText, hallPath);
     }
     if (moved.length > 0) {
@@ -1023,7 +1065,9 @@ export const planMigration = (id: string, { root = ROOT, mutator, topic, see, co
         notes.push(`${encyclopediaPath}: ${what} became ${slot}`);
     } else if (see) {
         if (see.length === 0) throw new Error(`${id}: --see names no entry`);
-        codex = `{ see: ${toTsLiteral(see, 4)} }`;
+        const refs = see.map((ref) => ('mutator' in ref ? `{ mutator: ${quote(ref.mutator)} }` : `{ list: ${quote(ref.list)}, topic: ${quote(ref.topic)} }`));
+        const inline = `{ see: [${refs.join(', ')}] }`;
+        codex = inline.length <= 100 ? inline : `{\n        see: [\n            ${refs.join(',\n            ')}\n        ]\n    }`;
         notes.push(`the Codex: the block names ${see.map((ref) => ('mutator' in ref ? `the mutator ${ref.mutator}` : `the ${ref.list} topic ${ref.topic}`)).join(', ')}, which stay where they are written`);
     } else if (codexNone !== undefined) {
         codex = `{ none: ${quote(codexNone)} }`;
