@@ -3,13 +3,13 @@
   "generator": "scripts/ai-repo-model.mjs",
   "repository": {
     "name": "memory-dungeon",
-    "trackedFileCount": 3535,
-    "codeFileCount": 1410,
-    "exportedSymbolCount": 4841,
+    "trackedFileCount": 3538,
+    "codeFileCount": 1412,
+    "exportedSymbolCount": 4851,
     "contentItemCount": 16,
     "mechanicCount": 94,
     "stateFieldCount": 178,
-    "relationshipCount": 13599
+    "relationshipCount": 13617
   },
   "inventory": [
     {
@@ -832,7 +832,7 @@
       "path": "docs/gameplay/GAMEPLAY_MECHANICS_CATALOG.auto-appendix.md",
       "category": "documentation",
       "bytes": 146470,
-      "sha256": "7d1ef7e91ea17b2c255a0e86feee5ac216235052f0bfb4896eb72abade20882c"
+      "sha256": "5fffe0346a21be92ce7de4f3b59293ecc22a7ef2c5c34eff1e7cdddc23c4cf97"
     },
     {
       "path": "docs/gameplay/GAMEPLAY_MECHANICS_CATALOG.md",
@@ -1413,8 +1413,8 @@
     {
       "path": "docs/product/STORE_TRAITS_REDESIGN_2026-11-27.md",
       "category": "documentation",
-      "bytes": 39839,
-      "sha256": "fa652309bfbaa7acb1e064fbf0a6981553a6192599d9bef3929a0d7ee94eadc1"
+      "bytes": 41199,
+      "sha256": "9e20f54fafa4fb8954a359af10c223d1ad0287e87e4603677a398706a0047704"
     },
     {
       "path": "docs/product/TASK_RECONCILIATION_2026-10-22.md",
@@ -2614,7 +2614,7 @@
       "path": "docs/system-diagrams/README.md",
       "category": "documentation",
       "bytes": 33563,
-      "sha256": "922cf43c5312e3d095b1737017015eb0215ebd99a2c937be279fdcd7058a75d3"
+      "sha256": "f6f35d93fe9cc13613297a2661247d05b1a0e595163036eb93f883cbb1d27e44"
     },
     {
       "path": "docs/THESIS_THE_ADDICTIVE_LOOP.md",
@@ -4707,8 +4707,8 @@
     {
       "path": "playwright.config.ts",
       "category": "configuration",
-      "bytes": 4053,
-      "sha256": "5504bdffb089b00fb50dc95174d59fb8f5648903c49be501160eea7ab3c24e90"
+      "bytes": 5253,
+      "sha256": "d302a75436ab0d529ca19884231fca4c454a0d07566ee5f0cdf982e5b002e55a"
     },
     {
       "path": "playwright.desktop.config.ts",
@@ -4791,8 +4791,8 @@
     {
       "path": "public/og-image.jpg",
       "category": "asset",
-      "bytes": 87002,
-      "sha256": "f9d38420f2f66c7e6f309c3e49d88098f6c8161a6e02b4817d35b52cb085077d"
+      "bytes": 87011,
+      "sha256": "cecabca8cede437d33aa255e19fa3b17b49d88a9e3698fa3cf6093106f01a93d"
     },
     {
       "path": "public/privacy.html",
