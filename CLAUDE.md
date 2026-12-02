@@ -32,6 +32,11 @@ weather strikes in the background, and gold lies where it fell.
 4. Player-facing Codex text changed: bump `ENCYCLOPEDIA_VERSION` in `mechanics-encyclopedia.ts`.
    A new `docs/**/*.md` file needs a row in `docs/internal-wiki/DOCS_CATALOG.md`.
 5. Do not bump `GAME_RULES_VERSION` for a schedule-only change: it reseeds every baseline.
+6. Added or changed English strings (`tr`, `tr.s`, `plural`): run `yarn i18n:fill` from Windows (it
+   needs Ollama at 127.0.0.1:11434). It updates `en.json`, drops dead keys and drafts the six other
+   catalogs, held to the glossary in `scripts/i18n/glossary.json`. Do not translate by hand; fix a
+   rejected draft, or a glossary entry, instead. `yarn i18n:fill:check` (also a vitest test) fails on a
+   missing or stale key.
 
 ## Testing and bug avoidance (the tooling to use, not just to keep green)
 

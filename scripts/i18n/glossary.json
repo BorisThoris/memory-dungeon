@@ -1,0 +1,354 @@
+{
+    "about": "The game's own terms and how each shipping catalog renders them. Built from the catalogs (yarn i18n:fill --propose-glossary: the most frequent rendering of each term in the translations of keys that use it), then reviewed by hand; yarn i18n:fill --calibrate shows how often each catalog already uses each rendering. `forms` are whole words; a trailing * lets a word take an ending, a leading * lets it sit inside a compound (German); Chinese matches by substring. `enforce: false` means the model is told the term but a draft is not rejected for lacking it, because the catalog itself renders it more than one way.",
+    "keepEnglish": ["Memory Dungeon", "OK", "Steam", "Steam Cloud", "Android", "Electron", "Codex"],
+    "lengthRatio": {
+        "de": { "min": 0.4, "max": 2.6 },
+        "es": { "min": 0.4, "max": 2.6 },
+        "fr": { "min": 0.4, "max": 2.6 },
+        "pt-BR": { "min": 0.4, "max": 2.6 },
+        "ru": { "min": 0.4, "max": 2.6 },
+        "zh-Hans": { "min": 0.1, "max": 1.4 }
+    },
+    "terms": [
+        {
+            "en": "floor",
+            "pattern": "\\bfloors?\\b",
+            "note": "a level of the dungeon, never the ground",
+            "locales": {
+                "de": { "term": "Ebene", "forms": ["*ebene*"] },
+                "es": { "term": "piso", "forms": ["piso*"] },
+                "fr": { "term": "étage", "forms": ["étage*"] },
+                "pt-BR": { "term": "andar", "forms": ["andar", "andares"] },
+                "ru": { "term": "этаж", "forms": ["этаж*"] },
+                "zh-Hans": { "term": "层", "forms": ["层"] }
+            }
+        },
+        {
+            "en": "pair",
+            "pattern": "\\bpairs?\\b",
+            "locales": {
+                "de": { "term": "Paar", "forms": ["*paar*"] },
+                "es": { "term": "pareja", "forms": ["pareja*", "empareja*"] },
+                "fr": { "term": "paire", "forms": ["paire*"] },
+                "pt-BR": { "term": "par", "forms": ["par", "pares"] },
+                "ru": { "term": "пара", "forms": ["пар", "пара*", "пары", "пару", "парой", "паре"] },
+                "zh-Hans": { "term": "对", "forms": ["对"] }
+            }
+        },
+        {
+            "en": "miss",
+            "pattern": "\\bmiss(es)?\\b",
+            "note": "a failed match, the thing the miss bank counts",
+            "locales": {
+                "de": { "term": "Fehlgriff", "forms": ["*fehlgriff*"] },
+                "es": { "term": "fallo", "forms": ["fallo*"] },
+                "fr": { "term": "raté", "forms": ["raté*"] },
+                "pt-BR": { "term": "erro", "forms": ["erro*"] },
+                "ru": { "term": "промах", "forms": ["промах*"] },
+                "zh-Hans": { "term": "失误", "forms": ["失误"] }
+            }
+        },
+        {
+            "en": "relic",
+            "pattern": "\\brelics?\\b",
+            "locales": {
+                "de": { "term": "Relikt", "forms": ["*relikt*"] },
+                "es": { "term": "reliquia", "forms": ["reliquia*"] },
+                "fr": { "term": "relique", "forms": ["relique*"] },
+                "pt-BR": { "term": "relíquia", "forms": ["relíquia*"] },
+                "ru": { "term": "реликвия", "forms": ["реликви*"] },
+                "zh-Hans": { "term": "遗物", "forms": ["遗物"] }
+            }
+        },
+        {
+            "en": "the stop",
+            "pattern": "\\b(the|every|each|next|last|per|a|this|that) stops?\\b|\\bstore stop\\b",
+            "note": "the store stop that opens every third floor",
+            "locales": {
+                "de": { "term": "Rast", "forms": ["*rast*"] },
+                "es": { "term": "parada", "forms": ["parada*"] },
+                "fr": { "term": "halte", "forms": ["halte*"] },
+                "pt-BR": { "term": "parada", "forms": ["parada*"] },
+                "ru": { "term": "остановка", "forms": ["остановк*"] },
+                "zh-Hans": { "term": "营地", "forms": ["营地"] }
+            }
+        },
+        {
+            "en": "Warden",
+            "pattern": "\\bWardens?\\b",
+            "caseSensitive": true,
+            "note": "the final boss",
+            "locales": {
+                "de": { "term": "Wächter", "forms": ["*wächter*"] },
+                "es": { "term": "Guardián", "forms": ["guardián", "guardianes"] },
+                "fr": { "term": "Geôlier", "forms": ["geôlier*"] },
+                "pt-BR": { "term": "Carcereiro", "forms": ["carcereiro*"] },
+                "ru": { "term": "Страж", "forms": ["страж*"] },
+                "zh-Hans": { "term": "典狱长", "forms": ["典狱长"] }
+            }
+        },
+        {
+            "en": "match",
+            "pattern": "\\bmatch(es)?\\b",
+            "note": "turning up both cards of a pair",
+            "locales": {
+                "de": { "term": "Treffer", "forms": ["*treffer*", "triff*", "*paar*"] },
+                "es": { "term": "pareja", "forms": ["pareja*", "empareja*"] },
+                "fr": { "term": "paire", "forms": ["paire*", "associ*"] },
+                "pt-BR": { "term": "combinação", "forms": ["combina*", "combine*", "par", "pares"] },
+                "ru": { "term": "совпадение", "forms": ["совпад*"] },
+                "zh-Hans": { "term": "配对", "forms": ["配"] }
+            }
+        },
+        {
+            "en": "combo",
+            "pattern": "\\bcombos?\\b",
+            "locales": {
+                "de": { "term": "Combo", "forms": ["*combo*"] },
+                "es": { "term": "combo", "forms": ["combo*"] },
+                "fr": { "term": "combo", "forms": ["combo*"] },
+                "pt-BR": { "term": "combo", "forms": ["combo*"] },
+                "ru": { "term": "комбо", "forms": ["комбо"] },
+                "zh-Hans": { "term": "连击", "forms": ["连击"] }
+            }
+        },
+        {
+            "en": "chain",
+            "pattern": "\\bchains?\\b",
+            "locales": {
+                "de": { "term": "Kette", "forms": ["*kette*"] },
+                "es": { "term": "cadena", "forms": ["cadena*"] },
+                "fr": { "term": "chaîne", "forms": ["chaîne*"] },
+                "pt-BR": { "term": "corrente", "forms": ["corrente*"] },
+                "ru": { "term": "цепочка", "forms": ["цепоч*", "цеп*"] },
+                "zh-Hans": { "term": "连锁", "forms": ["连锁", "连"] }
+            }
+        },
+        {
+            "en": "card",
+            "pattern": "\\bcards?\\b",
+            "locales": {
+                "de": { "term": "Karte", "forms": ["*karte*"] },
+                "es": { "term": "carta", "forms": ["carta*"] },
+                "fr": { "term": "carte", "forms": ["carte*"] },
+                "pt-BR": { "term": "carta", "forms": ["carta*"] },
+                "ru": { "term": "карта", "forms": ["карт*"] },
+                "zh-Hans": { "term": "牌", "forms": ["牌"] }
+            }
+        },
+        {
+            "en": "board",
+            "pattern": "\\bboards?\\b",
+            "note": "the grid of cards on a floor",
+            "locales": {
+                "de": { "term": "Brett", "forms": ["*brett*"] },
+                "es": { "term": "tablero", "forms": ["tablero*"] },
+                "fr": { "term": "plateau", "forms": ["plateau*"] },
+                "pt-BR": { "term": "tabuleiro", "forms": ["tabuleiro*"] },
+                "ru": { "term": "поле", "forms": ["поле", "поля", "полю", "полем", "полях", "полей"] },
+                "zh-Hans": { "term": "棋盘", "forms": ["盘"] }
+            }
+        },
+        {
+            "en": "run",
+            "pattern": "\\b(the|a|this|your|each|every|next|whole|one|per|that|test|daily|endless) runs?\\b",
+            "note": "one descent from floor 1 until it ends",
+            "locales": {
+                "de": { "term": "Run", "forms": ["*run", "*runs", "*run-*", "*runs-*"] },
+                "es": { "term": "partida", "forms": ["partida*"] },
+                "fr": { "term": "run", "forms": ["run", "runs"] },
+                "pt-BR": { "term": "partida", "forms": ["partida*"] },
+                "ru": { "term": "забег", "forms": ["забег*"] },
+                "zh-Hans": { "term": "局", "forms": ["局"] }
+            }
+        },
+        {
+            "en": "turn",
+            "pattern": "\\b(a|the|this|that|each|every|next|per|one|your|its|whole|same) turns?\\b|\\bturns? (costs?|ends?|charges?)\\b|\\b\\{\\d+\\} turns?\\b",
+            "note": "two flips: one attempt at a pair",
+            "locales": {
+                "de": { "term": "Zug", "forms": ["*zug*", "*züge*"] },
+                "es": { "term": "turno", "forms": ["turno*"] },
+                "fr": { "term": "tour", "forms": ["tour", "tours"] },
+                "pt-BR": { "term": "turno", "forms": ["turno*"] },
+                "ru": { "term": "ход", "forms": ["ход*"] },
+                "zh-Hans": { "term": "回合", "forms": ["回合"] }
+            }
+        },
+        {
+            "en": "peek",
+            "pattern": "\\bpeeks?\\b",
+            "locales": {
+                "de": { "term": "Blick", "forms": ["*blick*"] },
+                "es": { "term": "vistazo", "forms": ["vistazo*"] },
+                "fr": { "term": "coup d'œil", "forms": ["œil", "yeux"] },
+                "pt-BR": { "term": "espiada", "forms": ["espia*", "espie*"] },
+                "ru": { "term": "подсмотр", "forms": ["подсмотр*", "подсмотр"] },
+                "zh-Hans": { "term": "窥视", "forms": ["窥"] }
+            }
+        },
+        {
+            "en": "shuffle",
+            "pattern": "\\bshuffles?\\b",
+            "locales": {
+                "de": { "term": "Mischen", "forms": ["*misch*"] },
+                "es": { "term": "baraja", "forms": ["baraj*"] },
+                "fr": { "term": "mélange", "forms": ["mélang*"] },
+                "pt-BR": { "term": "embaralhar", "forms": ["embaralh*"] },
+                "ru": { "term": "перетасовка", "forms": ["перетасов*", "тасов*"] },
+                "zh-Hans": { "term": "洗牌", "forms": ["洗"] }
+            }
+        },
+        {
+            "en": "bomb",
+            "pattern": "\\bbombs?\\b",
+            "locales": {
+                "de": { "term": "Bombe", "forms": ["*bombe*"] },
+                "es": { "term": "bomba", "forms": ["bomba*"] },
+                "fr": { "term": "bombe", "forms": ["bombe*"] },
+                "pt-BR": { "term": "bomba", "forms": ["bomba*"] },
+                "ru": { "term": "бомба", "forms": ["бомб*"] },
+                "zh-Hans": { "term": "炸弹", "forms": ["炸弹"] }
+            }
+        },
+        {
+            "en": "Fever",
+            "pattern": "\\bFever\\b",
+            "caseSensitive": true,
+            "locales": {
+                "de": { "term": "Fieber", "forms": ["*fieber*"] },
+                "es": { "term": "Fiebre", "forms": ["fiebre"] },
+                "fr": { "term": "Fièvre", "forms": ["fièvre"] },
+                "pt-BR": { "term": "Febre", "forms": ["febre"] },
+                "ru": { "term": "Лихорадка", "forms": ["лихорад*"] },
+                "zh-Hans": { "term": "狂热", "forms": ["狂热"] }
+            }
+        },
+        {
+            "en": "Dread",
+            "pattern": "\\bDread\\b",
+            "caseSensitive": true,
+            "locales": {
+                "de": { "term": "Grauen", "forms": ["*grauen*"] },
+                "es": { "term": "Pavor", "forms": ["pavor"] },
+                "fr": { "term": "Effroi", "forms": ["effroi"] },
+                "pt-BR": { "term": "Pavor", "forms": ["pavor"] },
+                "ru": { "term": "Ужас", "forms": ["ужас*"] },
+                "zh-Hans": { "term": "惊惧", "forms": ["惊惧"] }
+            }
+        },
+        {
+            "en": "realm",
+            "pattern": "\\brealms?\\b",
+            "locales": {
+                "de": { "term": "Reich", "forms": ["*reich*"] },
+                "es": { "term": "reino", "forms": ["reino*"] },
+                "fr": { "term": "royaume", "forms": ["royaume*"] },
+                "pt-BR": { "term": "reino", "forms": ["reino*"] },
+                "ru": { "term": "царство", "forms": ["царств*"] },
+                "zh-Hans": { "term": "领域", "forms": ["领域"] }
+            }
+        },
+        {
+            "en": "essence",
+            "pattern": "\\bessence\\b",
+            "locales": {
+                "de": { "term": "Essenz", "forms": ["*essenz*"] },
+                "es": { "term": "esencia", "forms": ["esencia*"] },
+                "fr": { "term": "essence", "forms": ["essence*"] },
+                "pt-BR": { "term": "essência", "forms": ["essência*"] },
+                "ru": { "term": "эссенция", "forms": ["эссенци*"] },
+                "zh-Hans": { "term": "精魄", "forms": ["精魄"] }
+            }
+        },
+        {
+            "en": "gold",
+            "pattern": "\\bgold\\b",
+            "locales": {
+                "de": { "term": "Gold", "forms": ["*gold*"] },
+                "es": { "term": "oro", "forms": ["oro"] },
+                "fr": { "term": "or", "forms": ["or", "d'or", "l'or"] },
+                "pt-BR": { "term": "ouro", "forms": ["ouro"] },
+                "ru": { "term": "золото", "forms": ["золот*"] },
+                "zh-Hans": { "term": "金币", "forms": ["金"] }
+            }
+        },
+        {
+            "en": "mutator",
+            "pattern": "\\bmutators?\\b",
+            "locales": {
+                "de": { "term": "Mutator", "forms": ["*mutator*"] },
+                "es": { "term": "mutador", "forms": ["mutador*"] },
+                "fr": { "term": "mutateur", "forms": ["mutateur*"] },
+                "pt-BR": { "term": "mutador", "forms": ["mutador*"] },
+                "ru": { "term": "мутатор", "forms": ["мутатор*"] },
+                "zh-Hans": { "term": "变异", "forms": ["变异"] }
+            }
+        },
+        {
+            "en": "Endless",
+            "pattern": "\\bEndless\\b",
+            "caseSensitive": true,
+            "note": "the mode after the Warden",
+            "locales": {
+                "de": { "term": "Endlos", "forms": ["*endlos*"] },
+                "es": { "term": "Sin fin", "forms": ["fin"] },
+                "fr": { "term": "Sans fin", "forms": ["fin"] },
+                "pt-BR": { "term": "Infinito", "forms": ["infinit*", "fim"] },
+                "ru": { "term": "Бесконечный", "forms": ["бесконечн*"] },
+                "zh-Hans": { "term": "无尽", "forms": ["无尽"] }
+            }
+        },
+        {
+            "en": "act",
+            "pattern": "\\b(the|an|each|every|this|next|first|second|third|fourth|four|three) acts?\\b|\\bAct \\{?\\w",
+            "note": "one of the four acts of a run",
+            "locales": {
+                "de": { "term": "Akt", "forms": ["*akt", "*akte", "*akts", "*aktes", "*akten"] },
+                "es": { "term": "acto", "forms": ["acto*"] },
+                "fr": { "term": "acte", "forms": ["acte*"] },
+                "pt-BR": { "term": "ato", "forms": ["ato", "atos"] },
+                "ru": { "term": "акт", "forms": ["акт*"] },
+                "zh-Hans": { "term": "幕", "forms": ["幕"] }
+            }
+        },
+        {
+            "en": "score",
+            "pattern": "\\bscores?\\b",
+            "locales": {
+                "de": { "term": "Punkte", "forms": ["*punkt*", "*wertung*"], "enforce": false },
+                "es": { "term": "puntuación", "forms": ["puntua*", "punto*"] },
+                "fr": { "term": "score", "forms": ["score*"] },
+                "pt-BR": { "term": "pontuação", "forms": ["pontua*", "ponto*"] },
+                "ru": { "term": "очки", "forms": ["очк*", "счёт*", "счет*", "рекорд*"] },
+                "zh-Hans": { "term": "分", "forms": ["分"] }
+            }
+        },
+        {
+            "en": "tool",
+            "pattern": "\\btools?\\b",
+            "note": "the dock's tools: peek, shuffle, bomb and the rest",
+            "locales": {
+                "de": { "term": "Werkzeug", "forms": ["*werkzeug*"] },
+                "es": { "term": "herramienta", "forms": ["herramienta*"] },
+                "fr": { "term": "outil", "forms": ["outil*"] },
+                "pt-BR": { "term": "ferramenta", "forms": ["ferramenta*"] },
+                "ru": { "term": "инструмент", "forms": ["инструмент*"] },
+                "zh-Hans": { "term": "道具", "forms": ["道具"] }
+            }
+        },
+        {
+            "en": "flip",
+            "pattern": "\\bflips?\\b",
+            "note": "turning one card face up",
+            "locales": {
+                "de": { "term": "Aufdecken", "forms": ["*aufdeck*", "*deck*", "*zug*", "*züge*"], "enforce": false },
+                "es": { "term": "volteo", "forms": ["volte*", "volt*"], "enforce": false },
+                "fr": { "term": "retournement", "forms": ["retourn*"], "enforce": false },
+                "pt-BR": { "term": "virada", "forms": ["vira*", "vire*"], "enforce": false },
+                "ru": { "term": "переворот", "forms": ["перевор*", "переверн*"], "enforce": false },
+                "zh-Hans": { "term": "翻牌", "forms": ["翻"], "enforce": false }
+            }
+        }
+    ]
+}
