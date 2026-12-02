@@ -30,8 +30,8 @@ import { canAimMeteor, callMeteor } from './meteor-rules';
 import { applyMissBudget, missBankCap, missesLeft, missBankFloorGrant } from './miss-bank';
 import { canReprise, reprise } from './reprise-rules';
 import { buyStoreItem, isStoreStopFloor, rerollPrice, rerollStopShelf, rollStoreStock, runGold, sellRelic, setAsideRelic, stopShelfRelics, storeOffer, storePrice, type StoreItemId } from './run-store-rules';
-import { canSetAsideRelic, relicSellValue, STOP_CHOICE_FROM, STOP_SHELF_RELICS, worksWithHeld } from './stop-choice-rules';
-import { COMBO_CLEAR_GOLD_PER_STEP, COMBO_RUNG_GOLD_FROM_111, RELIC_PRICE_SCALE, SCARCE_GOLD_FROM, SCARCE_PAR_GOLD_CAP, STOP_INTEREST_CAP, stopInterestFor, SUPPLY_PRICE_SCALE } from './scarce-gold-rules';
+import { canSetAsideRelic, relicSellValue, STOP_CHOICE_FROM, STOP_SHELF_RELICS, stopActForLevel, worksWithHeld } from './stop-choice-rules';
+import { COMBO_CLEAR_GOLD_PER_STEP, COMBO_RUNG_GOLD_FROM_111, PRICE_FACTOR_BY_ACT, RELIC_PRICE_SCALE, SCARCE_GOLD_FROM, SCARCE_PAR_GOLD_CAP, STOP_INTEREST_CAP, stopInterestFor, SUPPLY_PRICE_SCALE } from './scarce-gold-rules';
 import { applyFusion, AWAKENING_FROM, buildPaidGold, FUSION_PRICE, FUSIONS_FROM, HEART_AWAKENS_AT, interestFor, isAwake, isSnowballRelicId, relicScoreMultiplier, SNOWBALL_RELICS_FROM } from './snowball-relic-rules';
 import { getMemorizeDurationForRun } from './scoring-rules';
 import { anchorMarkedTileId } from './n-back-anchor-rules';
@@ -57,8 +57,10 @@ import { dealMatchRule, dealOpposites, inSequenceOrder, pendingTripleKey } from 
 import { playerVisibleTile } from './player-visible-board';
 import type { BoardFold } from './board-fold-rules';
 import { layerKeyOf } from './board-layers-rules';
-import { BLUEPRINT_ORDER, BOSS_WILD_GOLD } from './boss-reward-rules';
-import { MISERS_VAULT_GOLD } from './relic-evolution-rules';
+import { BLUEPRINT_ORDER, BOSS_WILD_GOLD, bossRewardFor, type BlueprintId } from './boss-reward-rules';
+import { applyEvolution, availableEvolutions, EVOLUTIONS_RETIRED_FROM, MISERS_VAULT_GOLD } from './relic-evolution-rules';
+import { RARITY_RANKS_FROM, rankedOfferListedPrice } from './rarity-rank-rules';
+import { relicRank } from './run-relic-rules';
 import { RELICS_DECIDE_FROM } from './relic-design-rules';
 import { frenzyDialLivesLeft, MOSS_HEART_LIVES, relicLivesHeld, TIDE_HEART_FREE_MISSES } from './relic-decide-rules';
 import { LONG_LOOK_MISSES, RELIC_REWORK_FROM, TALLOW_CANDLE_MATCHES } from './relic-rework-rules';
@@ -257,6 +259,9 @@ export type TestHallRoomId =
     | 'inscribe'
     | 'inscribe-unseen'
     | 'stop-trait-charges'
+    | 'stop-rarity-rank'
+    | 'stop-no-held-ranks'
+    | 'no-evolution-at-116'
     | 'sticky-fingers'
     | 'skittish'
     | 'lantern'
@@ -375,6 +380,8 @@ export type TestHallStep =
     | { readonly do: 'reroll' }
     | { readonly do: 'sell'; readonly relic: RelicId }
     | { readonly do: 'set-aside' }
+    /** The stop (rules 77, `relic-evolution-rules.ts`): buy an evolution on offer. */
+    | { readonly do: 'evolve'; readonly recipe: BlueprintId }
     /** The stop (rules 102): fuse two relics that grow into one power. */
     | { readonly do: 'fuse'; readonly fusion: FusionId }
     /** The Zone: ignite it, turn a card inside it, or end it early. */
@@ -3328,6 +3335,77 @@ const BASE_TEST_HALL_ROOMS: readonly TestHallRoom[] = [
         ]
     },
     {
+        id: 'stop-rarity-rank',
+        title: 'A rare Long Look is the rank-3 one',
+        mechanic: 'From rules 116 a ranked relic (Long Look, Deep Pockets, Gilded Chain, the Tallow Candle) is offered at the rarity the shelf drew it at, and that rarity is its rank: common 1, uncommon 2, rare 3. It costs what that rank cost on its own, is held at that rank to the end of the run, and a set-aside relic keeps its rarity. A held relic is never shelved again, so no rank is ever bought.',
+        graphMechanicIds: ['inventory.rarity_ranks', 'progression.store_stop', 'inventory.relics'],
+        tryThis: 'You set a rare Long Look aside at the stop on floor 3. Clear floor 6: it is back, still rare, lighting partners after four misses. Buy it: it is yours at rank 3. Reroll: it never comes back.',
+        build: () => room(['a:e b:t', 'b:t a:e'], { level: 6, run: { gold: 900, stopSetAside: 'long_look', stopOfferRanks: { long_look: 3 }, runRulesVersion: RARITY_RANKS_FROM } }),
+        script: [
+            {
+                step: { do: 'clear' },
+                says: 'the stop shelves the Long Look set aside, still rare: after four misses, at the price its third rank cost',
+                expect: (r) => {
+                    const row = storeOffer(r).find((candidate) => candidate.id === 'long_look');
+                    const price = Math.ceil(rankedOfferListedPrice(8, 6, 3) * RELIC_PRICE_SCALE * PRICE_FACTOR_BY_ACT[stopActForLevel(6, RARITY_RANKS_FROM)]);
+                    return r.status === 'levelComplete' && r.stopOfferRanks?.long_look === 3 && row?.rarity === 'rare' && row.rank === undefined && row.price === price && row.body.includes('4 misses') && row.returned === true
+                        ? null : `status ${r.status}, ranks ${JSON.stringify(r.stopOfferRanks)}, row ${JSON.stringify(row)}, price ${price}`;
+                }
+            },
+            {
+                step: { do: 'buy', item: 'long_look' },
+                says: 'bought, it is held at rank 3, and the stop sells no rank of it',
+                expect: (r, b) => (relicRank(r, 'long_look') === 3 && runGold(b) - runGold(r) === storePrice(b, 'long_look') && r.relicPaid?.long_look === storePrice(b, 'long_look') && storeOffer(r).filter((row) => row.id === 'long_look').every((row) => row.blocked === 'owned')
+                    ? null : `rank ${relicRank(r, 'long_look')}, gold ${runGold(b)} -> ${runGold(r)}, rows ${storeOffer(r).filter((row) => row.id === 'long_look').map((row) => row.blocked).join('/')}`)
+            },
+            {
+                step: { do: 'reroll' },
+                says: 'a reroll never shelves the held Long Look again, and its rank stands',
+                expect: (r) => (!stopShelfRelics(r).includes('long_look') && relicRank(r, 'long_look') === 3 && Object.keys(r.stopOfferRanks ?? {}).every((id) => stopShelfRelics(r).includes(id as RelicId)) ? null : `shelf ${stopShelfRelics(r).join('/')}, ranks ${JSON.stringify(r.stopOfferRanks)}`)
+            }
+        ]
+    },
+    {
+        id: 'stop-no-held-ranks',
+        title: 'No ranks row from rules 116',
+        mechanic: 'From rules 116 a held ranked relic has no row of ranks beside it at the stop: the strength it was found at is the strength it keeps. A rules-115 stop sells the next rank beside it.',
+        graphMechanicIds: ['inventory.rarity_ranks', 'progression.store_stop'],
+        tryThis: 'You hold a common Deep Pockets and a full purse. Clear floor 3: the stop sells no rank of it. On rules 115 the same stop would sell rank 2.',
+        build: () => room(['a:e b:t', 'b:t a:e'], { level: 3, run: { gold: 900, relics: ['deep_pockets'] as RunState['relics'], storePurchases: { deep_pockets: 1 }, runRulesVersion: RARITY_RANKS_FROM } }),
+        script: [
+            {
+                step: { do: 'clear' },
+                says: 'the stop has no Deep Pockets row; the rules-115 stop shows its rank-2 row',
+                expect: (r) => {
+                    const old = storeOffer({ ...r, runRulesVersion: RARITY_RANKS_FROM - 1 }).find((row) => row.id === 'deep_pockets');
+                    return r.status === 'levelComplete' && !storeOffer(r).some((row) => row.id === 'deep_pockets') && old?.rank === 1 && old.blocked === null && relicRank(r, 'deep_pockets') === 1
+                        ? null : `status ${r.status}, rows ${storeOffer(r).map((row) => row.id).join('/')}, old ${JSON.stringify(old)}`;
+                }
+            }
+        ]
+    },
+    {
+        id: 'no-evolution-at-116',
+        title: 'No evolution from rules 116',
+        mechanic: 'From rules 116 evolutions are retired: a stop offers none, whatever relics and blueprint the run holds, and the raging door before an act boss pays the wild gold instead of a blueprint. A rules-115 run holding the same offers the evolution and gets the blueprint.',
+        graphMechanicIds: ['inventory.relic_evolutions', 'progression.boss_reward', 'inventory.rarity_ranks'],
+        tryThis: 'You hold a rare Long Look, a rare Tallow Candle and the Lantern of Recall blueprint. Clear floor 3: no evolution is offered. On rules 115 the same stop would offer the Lantern.',
+        build: () => room(['a:e b:t', 'b:t a:e'], { level: 3, run: { gold: 900, relics: ['long_look', 'tallow_candle'] as RunState['relics'], storePurchases: { long_look: 3, tallow_candle: 3 }, blueprints: ['lantern_of_recall'], runRulesVersion: EVOLUTIONS_RETIRED_FROM } }),
+        script: [
+            {
+                step: { do: 'clear' },
+                says: 'no evolution on offer and none can be bought; rules 115 offers the Lantern, and its raging door a blueprint where rules 116 pays gold',
+                expect: (r) => {
+                    const old = { ...r, runRulesVersion: EVOLUTIONS_RETIRED_FROM - 1 };
+                    return r.status === 'levelComplete' && availableEvolutions(r).length === 0 && applyEvolution(r, 'lantern_of_recall') === null
+                        && availableEvolutions(old).map((recipe) => recipe.id).join() === 'lantern_of_recall'
+                        && bossRewardFor('raging', [], EVOLUTIONS_RETIRED_FROM).kind === 'gold' && bossRewardFor('raging', [], EVOLUTIONS_RETIRED_FROM - 1).kind === 'blueprint'
+                        ? null : `status ${r.status}, offered ${availableEvolutions(r).map((recipe) => recipe.id).join('/')}`;
+                }
+            }
+        ]
+    },
+    {
         id: 'sticky-fingers',
         title: 'Sticky fingers',
         mechanic: 'After a match, the first face-down card touching it cannot be the first card of the next turn (the Trap Hall).',
@@ -4839,6 +4917,8 @@ export const playTestHallStep = (run: RunState, step: TestHallStep): RunState | 
             const id = stopShelfRelics(run).find((relic) => canSetAsideRelic(relic) && !(run.relics ?? []).includes(relic));
             return id ? setAsideRelic(run, id) : null;
         }
+        case 'evolve':
+            return applyEvolution(run, step.recipe);
         case 'fuse':
             return applyFusion(run, step.fusion);
         case 'buy-shelf-relic': {

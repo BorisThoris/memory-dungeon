@@ -73,7 +73,6 @@ export const MECHANIC_DEEP_CENSUS_COUNTERS: Record<string, readonly string[]> = 
     'progression.depths': ['deep.depthRules'],
     'hazard.endless_rent': ['deep.rentOwed'],
     'progression.boss_reward': ['deep.bossRewards'],
-    'inventory.relic_evolutions': ['deep.evolutions'],
     'power.hold': ['deep.holdReleases'],
     'power.carve': ['deep.carvesSpent'],
     'power.reprise': ['deep.reprises']
@@ -233,6 +232,14 @@ export const MECHANIC_CENSUS_EXEMPTIONS: Record<string, MechanicCensusExemption>
     'power.bomb': {
         generation: 262,
         reason: 'Bombs are only bought at the store and the census players never shop. The whole-run soak throws them and requires one to land; two test hall rooms walk the aim and the last-pair guard.'
+    },
+    'inventory.relic_evolutions': {
+        generation: 295,
+        reason: 'Retired from rules 116: no new run offers an evolution and no blueprint drops, so the deep census counter that watched them was removed. A run begun before keeps them; the soak requires that none is bought and no blueprint drops at rules 116, and the evolution-at-camp and no-evolution-at-116 rooms walk both sides.'
+    },
+    'inventory.rarity_ranks': {
+        generation: 295,
+        reason: 'Ranked offers are only bought at the store and the census players never shop. The whole-run soak counts the ranked relics bought by rarity and holds each purchase to its offer, and the stop-rarity-rank and stop-no-held-ranks rooms walk the offer and the missing ranks row.'
     },
     'power.sweep': {
         generation: 294,

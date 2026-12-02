@@ -27,7 +27,8 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-import type { RelicId } from '../src/shared/contracts';
+import { GAME_RULES_VERSION, type RelicId } from '../src/shared/contracts';
+import { isActBossLevel } from '../src/shared/floor-mutator-schedule';
 import { createMulberry32, hashStringToSeed, pickRngIndex } from '../src/shared/rng';
 import { RELIC_IDS } from '../src/shared/run-relic-rules';
 import { formatSoakEconomy, formatStopChoices } from './soak-economy-report';
@@ -35,6 +36,7 @@ import {
     INFORMED_SOAK_PLAYERS,
     SOAK_PLAYERS,
     SOAK_STORE_ARMS,
+    evolvingSoakPlayer,
     soakRun,
     type SoakPlayer,
     type SoakRunReport,
@@ -46,10 +48,12 @@ type AblationRun = Pick<
     SoakRunReport,
     | 'floorsCleared' | 'ended' | 'purchases' | 'relicsBought' | 'evolutions' | 'firstEvolutionFloor' | 'fusions' | 'stops' | 'fourthRelicStop'
     | 'relicLedger' | 'evolutionsOffered' | 'floorStarts' | 'deathFloor' | 'memory' | 'goldEarned' | 'goldBySource' | 'goldAtEnd' | 'stopChoice'
-    | 'sweepsBought' | 'sweepsUsed' | 'inscriptionsBought' | 'inscriptionsUsed'
+    | 'sweepsBought' | 'sweepsUsed' | 'inscriptionsBought' | 'inscriptionsUsed' | 'blueprints' | 'rankedOffersShown' | 'rankedOffersAffordable' | 'rankedOffersBought'
 > & { player: string; arm: SoakStoreArm; seedIndex: number; violations: number };
 
 const SEED_BASE = 31_337;
+/** The first act boss's floor on the current rules: the first floor a blueprint can drop (ST-6's evolution report). */
+const FIRST_BOSS_LEVEL = Array.from({ length: 200 }, (_unused, index) => index + 1).find((level) => isActBossLevel(level, GAME_RULES_VERSION)) ?? 0;
 const SEED_STEP = 7_919;
 const SPLIT_ARMS: readonly SoakStoreArm[] = ['no-held-ranks', 'no-choices', 'no-ranks-no-choices'];
 
@@ -65,6 +69,9 @@ const parseArgs = (argv: readonly string[]) => {
     if (!arms.includes('none')) arms.unshift('none');
     const players: Record<string, SoakPlayer> = { ...INFORMED_SOAK_PLAYERS, ...(argv.includes('--legacy') ? { average: SOAK_PLAYERS.average, careful: SOAK_PLAYERS.careful } : {}) };
     const only = value('players')?.split(',');
+    // ST-6: `--evolve` plays each player as the evolution chaser (`evolvingSoakPlayer`), under its own name.
+    // `--evolve=soft` plays the soft chaser: ingredients first, then the plan, its gold not saved for them.
+    if (argv.some((arg) => arg === '--evolve' || arg === '--evolve=soft')) for (const [name, player] of Object.entries(players)) players[name] = evolvingSoakPlayer(player, argv.includes('--evolve=soft') ? 'soft' : true);
     if (only) for (const name of Object.keys(players)) if (!only.includes(name)) delete players[name];
     const shard = value('shard')?.split('/').map((part) => Number.parseInt(part, 10));
     return {
@@ -119,6 +126,10 @@ const playTask = (options: Options, task: { player: string; arm: SoakStoreArm; s
         sweepsUsed: report.sweepsUsed,
         inscriptionsBought: report.inscriptionsBought,
         inscriptionsUsed: report.inscriptionsUsed,
+        blueprints: report.blueprints,
+        rankedOffersShown: report.rankedOffersShown,
+        rankedOffersAffordable: report.rankedOffersAffordable,
+        rankedOffersBought: report.rankedOffersBought,
         ...(report.stopChoice ? { stopChoice: report.stopChoice } : {}),
         violations: report.violations.length
     };
@@ -393,10 +404,14 @@ const reportStore = (options: Options, runs: readonly AblationRun[]): string[] =
         const charges = (read: (run: AblationRun) => number) => at.reduce((total, run) => total + (read(run) ?? 0), 0);
         out.push(`Trait charges: sweeps bought ${charges((r) => r.sweepsBought)}, spent ${charges((r) => r.sweepsUsed)}; inscriptions bought ${charges((r) => r.inscriptionsBought)}, spent ${charges((r) => r.inscriptionsUsed)} (${at.length} runs).`);
 
+        // ST-6 (rules 116): ranked offers by rank (common, uncommon, rare): on a shelf, affordable as the stop opened, bought.
+        const byRank = (read: (run: AblationRun) => readonly number[] | undefined) => [0, 1, 2].map((rank) => at.reduce((total, run) => total + (read(run)?.[rank] ?? 0), 0)).join('/');
+        out.push(`Ranked offers (common/uncommon/rare): shown ${byRank((r) => r.rankedOffersShown)}, affordable ${byRank((r) => r.rankedOffersAffordable)}, bought ${byRank((r) => r.rankedOffersBought)}.`);
+
         // ST-1: evolutions and fusions.
         const evolved = at.filter((run) => run.evolutions > 0);
         out.push(
-            `Evolutions: offered ${at.reduce((sum, run) => sum + run.evolutionsOffered, 0)} times, ${evolved.length}/${at.length} runs evolved (first at floor ${fixed(median(evolved.map((run) => run.firstEvolutionFloor ?? 0)), 0)}); fusions ${at.reduce((sum, run) => sum + run.fusions, 0)}.`
+            `Evolutions: ${at.filter((run) => run.floorsCleared >= FIRST_BOSS_LEVEL).length}/${at.length} runs cleared the first act boss (floor ${FIRST_BOSS_LEVEL}), ${at.filter((run) => (run.blueprints ?? 0) > 0).length} held a blueprint (${evolved.length}/${at.filter((run) => (run.blueprints ?? 0) > 0).length} of them evolved); offered ${at.reduce((sum, run) => sum + run.evolutionsOffered, 0)} times, ${evolved.length}/${at.length} runs evolved (first at floor ${fixed(median(evolved.map((run) => run.firstEvolutionFloor ?? 0)), 0)}); fusions ${at.reduce((sum, run) => sum + run.fusions, 0)}.`
         );
     }
     return out;

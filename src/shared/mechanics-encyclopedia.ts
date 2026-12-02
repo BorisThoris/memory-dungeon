@@ -39,12 +39,12 @@ import { CARTOGRAPHER_TURN_EVERY_MATCHES } from './cartographer-rules';
 import { WANDERER_FROM_FLOOR, WANDERER_STEP_EVERY_TURNS } from './wanderer-rules';
 import { FOLD_FROM_FLOOR } from './board-fold-rules';
 import { BOSS_WILD_GOLD } from './boss-reward-rules';
-import { EVOLUTION_PRICE, MISERS_VAULT_GOLD } from './relic-evolution-rules';
+import { CROWN_AWAKENS_AT, HALO_AWAKENS_AT } from './snowball-relic-rules';
 import { GAME_RULES_VERSION } from './contracts';
 import { descentLengthFor, lastLevelForDescentFloor, levelForDescentFloor } from './descent-length-rules';
 
 /** Monotonic reference doc version (increment when the encyclopedia meaningfully changes). */
-export const ENCYCLOPEDIA_VERSION = 147 as const;
+export const ENCYCLOPEDIA_VERSION = 148 as const;
 
 /** A floor the rules were written for, as the run numbers it today (`descent-length-rules.ts`: forty floors from rules 93). */
 const floorOf = (descentFloor: number): number => levelForDescentFloor(descentFloor, GAME_RULES_VERSION);
@@ -444,7 +444,7 @@ export const CODEX_CORE_TOPICS: CodexCoreTopic[] = [
         description:
             tr.s('Build combos to earn **gold**: every rung the combo climbs pays 2, and the clear pays 3 for every step of the floor’s best rung (Clean one, Sharp two, Fever three, one more for every rung past Fever), plus up to three for turns under par. Arena difficulty can increase the payout. ') +
             tr.s('Every third floor the **stop** opens: misses, a peek and a bomb, and **three relics** drawn by rarity - **common**, **uncommon** or **rare**, rare ones a little likelier every act - never one you hold. When you hold a relic, at least one of the three **works with it**, and the shelf says which. Not what you need? **Reroll** the three for gold, a little more each time at the same stop. **Set aside** one relic to find it on the next stop’s shelf. Buy what you like, then **Descend**. ') +
-            tr.s('**Long Look** lights where both cards’ partners lie after the first two, three or four misses of every floor. **Deep Pockets** adds one miss slot and restores one miss per rank, up to seven slots, and the board says when a miss is paid from it. **Gilded Chain** pays 2, 3 or 4 gold every five matches in a row. **Tallow Candle** lights the cards beside the first three, four or five matches of every floor. Each has three ranks, sold beside it once you hold it, and every price on the shelf climbs with each act. ') +
+            tr.s('**Long Look** lights where both cards’ partners lie after the first two, three or four misses of every floor. **Deep Pockets** adds one miss slot and restores one miss per rank, up to seven slots, and the board says when a miss is paid from it. **Gilded Chain** pays 2, 3 or 4 gold every five matches in a row. **Tallow Candle** lights the cards beside the first three, four or five matches of every floor. Each comes in three strengths, and the shelf’s rarity says which: **common** the first, **uncommon** the second, **rare** the third. It keeps that strength to the end of the run and costs what it is worth, and every price on the shelf climbs with each act. ') +
             tr.s('Most relics act on the floor that would end your run: they show you cards, put misses back in the bank, or let a miss cost nothing, and the board shows each one firing. **Cinder Heart**: an Ember match lights up to two face-down cards beside it until your next flip. **Tide Heart**: the first miss each floor that turns a Tide card costs nothing, and the first Tide match each floor shows a face-down Tide pair until your next flip. **Moss Heart**: a Moss match puts a spent miss back in the bank, or holds one above its cap when the bank is full, twice a floor. **Bone Heart**: the first Bone card you turn each floor shows every other face-down Bone card until your next flip. **Frenzy Dial**: every three matches in a row hold a miss above the bank’s cap for that floor, up to two. **Second Wind**: one miss on every floor costs nothing. **Gambler’s Purse**, offered only at a stop after a floor cleared without a miss: a floor cleared at Sharp or better holds three more misses above the bank’s cap on the next floor, and a miss made at Sharp or better costs one more. **Interest Coin**: every floor’s clear pays the stop’s interest too. Two rare relics **grow** and multiply the score of every match: **Minted Halo** 2% for every gold you hold, up to ×3; **Glass Crown** 25% for every floor in a row cleared without a miss, and a miss breaks the streak. Relics that multiply multiply each other, but only your score: never your gold. A relic that grows, held, **awakens** on the floor clear where its own count reaches its mark, and keeps a stronger rule to the end of the run: the **Sovereign Halo**, holding 30 gold, climbs to ×5; the **Diamond Crown**, at three clean floors in a row, halves a broken streak instead of losing it. ') +
             // Rules 114 (`relic-pool-rules.ts`): one line per pool relic once it ships; empty while none is ready.
             relicPoolCodexText() +
@@ -595,16 +595,19 @@ export const ENCYCLOPEDIA_SCORING_AND_SURVIVAL_TOPICS: readonly EncyclopediaTopi
             '. Past the last, it only deepens.'
     },
     {
-        id: 'sys_relic_evolutions',
-        title: tr.s('Relic evolutions'),
+        // Rules 116 (`rarity-rank-rules.ts`, ST-6): every way a relic grows, on one page.
+        id: 'sys_relic_growth',
+        title: tr.s('How a relic grows'),
         description:
-            tr`A **blueprint** from a boss met behind the raging door, and two relics at **rank 2** beside it, let the next stop **evolve** them, once, for ${EVOLUTION_PRICE} gold - an evolution waits at every stop until you buy it. The evolution takes its first relic's slot and keeps both relics working. **Lantern of Recall** (Long Look and Tallow Candle): what a match lights stays lit for the floor. **Miser's Vault** (Deep Pockets and Gilded Chain): once a floor, a miss on an empty bank costs ${MISERS_VAULT_GOLD} gold instead of the run. **Cartographer's Thread** (Long Look and Gilded Chain): the Wanderers' footprints last three turns. **Keystone Heart** (Deep Pockets and Tallow Candle): a Hold released at ten pairs or more refills a miss. **Unmasking Glass** (Tallow Candle and Gilded Chain): every **mask** drops as a floor is dealt. **Echo Chamber** (Long Look and Deep Pockets): **Reprise** replays five turns, not three.`
+            tr`A relic grows two ways, and no other. **Its rarity**: Long Look, Deep Pockets, Gilded Chain and the Tallow Candle each come in three strengths, and the shelf’s rarity is the one on offer - **common** the first, **uncommon** the second, **rare** the third. It keeps that strength to the end of the run. A relic you hold is never on the shelf, so a stronger one is found, not bought: sell yours, and it can come back rarer. ` +
+            tr`**Awakening**: the **Minted Halo** awakens on the floor clear that ends with ${HALO_AWAKENS_AT} gold held, and the **Glass Crown** on the clear that makes ${CROWN_AWAKENS_AT} clean floors in a row; each takes a new name and keeps a stronger rule to the end of the run, and the clear says so. ` +
+            tr.s('No other relic grows, and no rank is sold.')
     },
     {
         id: 'sys_boss_rewards',
         title: tr.s('Doors before the boss'),
         description:
-            tr`When the next floor is an act boss - the Keeper, the Deep's boss, the Warden - the clear offers **three doors** again: calm, wild and raging. The door you take is how hard the boss floor's weather blows, and what the boss gives when it falls: **calm** the clear and nothing more, **wild** ${BOSS_WILD_GOLD} gold, **raging** the next **blueprint**. Blueprints come in a fixed order, whichever boss gives them.`
+            tr`When the next floor is an act boss - the Keeper, the Deep's boss, the Warden - the clear offers **three doors** again: calm, wild and raging. The door you take is how hard the boss floor's weather blows, and what the boss gives when it falls: **calm** the clear and nothing more, **wild** and **raging** ${BOSS_WILD_GOLD} gold.`
     },
     {
         id: 'sys_layers',

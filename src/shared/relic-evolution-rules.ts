@@ -24,6 +24,15 @@ import { runNonNegativeInteger } from './run-number-guards';
  *   their mechanics (Masks, Echo) are not built; they can be evolved and do nothing yet.
  */
 export const EVOLUTION_RULES_FROM = 77;
+/**
+ * **Retired from rules 116** (ST-6, `rarity-rank-rules.ts`): with a ranked relic's rank the rarity it was found at, two
+ * ingredients at rank 2 rarely meet. Measured at rules 116 on 200 seeds at two bases, a soak player chasing them on purpose
+ * reached one in 7-9% of careful runs and the planned buyers and the deep census in none, under ST-6's one-in-five bar
+ * (at rules 115 the same chaser reached one in 33-53%). No rules-116 run offers or applies one, and the raging door pays the
+ * wild gold instead of a blueprint (`boss-reward-rules.ts`); older rules keep every branch here for their replays.
+ */
+export const EVOLUTIONS_RETIRED_FROM = 116;
+export const evolutionsRetired = (run: Partial<Pick<RunState, 'runRulesVersion'>>): boolean => runNonNegativeInteger(run.runRulesVersion) >= EVOLUTIONS_RETIRED_FROM;
 export const EVOLUTION_PRICE = 30;
 export const MISERS_VAULT_GOLD = 10;
 export const KEYSTONE_HEART_PAIRS = 10;
@@ -67,7 +76,7 @@ const maxed = (run: Pick<RunState, 'relics' | 'storePurchases' | 'runRulesVersio
 
 /** The evolutions this camp offers: blueprint held, both ingredients at the evolution rank, the first not spent on another. */
 export const availableEvolutions = (run: RunState): EvolutionRecipe[] => {
-    if ((run.runRulesVersion ?? 0) < EVOLUTION_RULES_FROM) return [];
+    if ((run.runRulesVersion ?? 0) < EVOLUTION_RULES_FROM || evolutionsRetired(run)) return [];
     // Read straight off the run: the miss bank and the Wanderers import this module, so it keeps its imports light.
     const blueprints = run.blueprints ?? [];
     const evolved = new Set(run.evolutions ?? []);

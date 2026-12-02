@@ -23,7 +23,8 @@ import { clearResolveState } from './run-timer-rules';
 import { normalizeSessionStats } from './session-stats-rules';
 import { runNonNegativeInteger } from './run-number-guards';
 import { chainMomentum, getChainTier, higherChainTier, runChainMomentumPairs, runLadderChain } from './chain-tier-rules';
-import { floorClearGold, isStoreStopFloor, rollStoreStock, runGold } from './run-store-rules';
+import { floorClearGold, isStoreStopFloor, rollStopOfferRanks, rollStoreStock, runGold } from './run-store-rules';
+import { rarityRanks, stopSetAsideRank } from './rarity-rank-rules';
 import { stopChoice } from './stop-choice-rules';
 import { realmClearGold, rollRealmDoors, runRealmId, runRealmSecondaryId, runRealmSeverity } from './realm-rules';
 import { realmAttunementLevel, realmCarryoverAtClear } from './realm-carryover-rules';
@@ -228,7 +229,9 @@ export const finalizeLevel = (run: RunState, clearedBoard: BoardState): RunState
               }
             : {}),
         // The stop's shelves are stocked as it opens, from the seed and the floor.
-        ...(isStoreStopFloor(board.level) ? { storeStock: rollStoreStock(run.runSeed, board.level, run.relics ?? [], run.runRulesVersion, perfect, stopChoice(run) ? run.stopSetAside : undefined) } : {}),
+        ...(isStoreStopFloor(board.level) ? { storeStock: rollStoreStock(run.runSeed, board.level, run.relics ?? [], run.runRulesVersion, perfect, stopChoice(run) ? run.stopSetAside : undefined, stopSetAsideRank(run)) } : {}),
+        // Rules 116 (`rarity-rank-rules.ts`): the rank each ranked relic on the shelf is offered at, by the shelf's own die.
+        ...(isStoreStopFloor(board.level) && rarityRanks(run) ? { stopOfferRanks: rollStopOfferRanks(run.runSeed, board.level, run.relics ?? [], run.runRulesVersion ?? 0, perfect, run.stopSetAside, stopSetAsideRank(run)) } : {}),
         // Rules 113 (`stop-choice-rules.ts`): a stop opens with no rerolls made, and the relic set aside at the last one on its shelf.
         ...(isStoreStopFloor(board.level) && stopChoice(run) ? { stopRerolls: 0, stopSetAside: undefined, stopReturned: run.stopSetAside && !hasRelic(run, run.stopSetAside) ? run.stopSetAside : undefined } : {}),
         timerState: clearResolveState(run),

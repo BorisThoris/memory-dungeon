@@ -84,12 +84,13 @@ describe('every mechanic answers for itself', () => {
         const deepCensused = Object.keys(MECHANIC_DEEP_CENSUS_COUNTERS).length;
         // 2026-10-25: the match rules (`match-rule-rules.ts`).
         // 2026-10-27: the Flurry (`flurry-rules.ts`).
-        expect(deepCensused).toBe(20);
+        // 2026-12-01: the relic evolutions leave it, retired from rules 116 (`relic-evolution-rules.ts`).
+        expect(deepCensused).toBe(19);
         // 43 to 48 in Gen 262: the miss bank, gold, the store stop, bombs and relics joined the graph,
         // each exempt with the soak as its proof rather than counted, because no census player shops.
         // 53 to 56 on 2026-09-30: realm weather, omens and realm travel, exempt with the soak as proof.
         // 92 on 2026-11-27: relics that decide the run (rules 109), exempt with the soak as proof.
-        expect(gameplayInteractionGraph.mechanics.length).toBe(94);
+        expect(gameplayInteractionGraph.mechanics.length).toBe(95);
         /*
          * Nothing is blind by family any more: every remaining mechanic carries its own argued
          * exemption. Ten of them.

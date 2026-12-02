@@ -3,10 +3,10 @@ import { tr } from '../../shared/i18n';
 import { useEffect, useId, useRef, useState, type ReactElement } from 'react';
 import type { FusionId, RunState } from '../../shared/contracts';
 import { canSellRelic, rerollPrice, runGold, storeOffer, type StoreItemId, type StoreOfferRow } from '../../shared/run-store-rules';
-import { canSetAsideRelic, relicSellValue, stopChoice, type RelicRarity } from '../../shared/stop-choice-rules';
+import { canSetAsideRelic, relicSellValue, stopChoice } from '../../shared/stop-choice-rules';
 import { useFocusLossRecovery } from '../a11y/focusLossRecovery';
 import { acquireToolbarRovingPause } from '../a11y/toolbarRoving';
-import { STORE_SHEET_COPY } from '../copy/storeSheet';
+import { RELIC_RARITY_LABEL, STORE_SHEET_COPY } from '../copy/storeSheet';
 import { useModalFocusTrap } from '../hooks/useModalFocusTrap';
 import { storeWareGlyph } from './storeWareGlyphs';
 import styles from './Camp.module.css';
@@ -37,11 +37,7 @@ interface StoreVaultProps {
     onSetAside?: (id: RelicId) => void;
 }
 
-const RARITY_LABEL: Readonly<Record<RelicRarity, string>> = {
-    common: tr.s('Common'),
-    uncommon: tr.s('Uncommon'),
-    rare: tr.s('Rare')
-};
+const RARITY_LABEL = RELIC_RARITY_LABEL;
 
 /**
  * The stop every third floor (rules 100: the player's again, `snowball-relic-rules.ts`): three relics from the

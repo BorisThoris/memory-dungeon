@@ -5,6 +5,7 @@ import { createMulberry32, hashStringToSeed, pickRngIndex } from './rng';
 import { runNonNegativeInteger } from './run-number-guards';
 import { PRICE_FACTOR_BY_ACT, RELIC_PRICE_SCALE } from './scarce-gold-rules';
 import { relicPoolReworks } from './relic-pool-rules';
+import { RANK_OF_RARITY } from './rarity-rank-rules';
 
 /**
  * **Every stop a real choice** (rules 113, 2026-11-29; ST-3 of `docs/product/STORE_TRAITS_REDESIGN_2026-11-27.md`).
@@ -182,7 +183,9 @@ const FALLBACK: Readonly<Record<RelicRarity, readonly RelicRarity[]>> = {
  * a relic and none of the shelf works with it, the last draw is swapped for one that does, if any candidate does.
  * `avoid` (the shelf a reroll replaces) is drawn from only when the rest run out.
  */
-export const drawStopShelf = ({ rng, candidates, held, act, kept = [], avoid = [], rulesVersion }: {
+export const drawStopShelf = (args: StopShelfDraw): RelicId[] => drawStopShelfRanked(args).shelf;
+
+export interface StopShelfDraw {
     rng: () => number;
     candidates: readonly RelicId[];
     held: readonly RelicId[];
@@ -191,8 +194,22 @@ export const drawStopShelf = ({ rng, candidates, held, act, kept = [], avoid = [
     avoid?: readonly RelicId[];
     /** The run's rules, for a rarity a rules-114 rework changed (`relicRarity`). */
     rulesVersion?: number;
-}): RelicId[] => {
+    /**
+     * Rules 116 (`rarity-rank-rules.ts`): the relics whose rank is the rarity they are drawn at. Each sits in every
+     * rarity's bucket, and the bucket it is drawn from is its rank. Empty before rules 116, and the draw is rules 113's.
+     */
+    ranked?: readonly RelicId[];
+    /** Rules 116: the ranks the kept relics were drawn at, at the stop that set them aside. */
+    keptRanks?: Readonly<Partial<Record<RelicId, number>>>;
+}
+
+/** `drawStopShelf` with the rank each ranked relic was drawn at (rules 116); `ranks` is empty when `ranked` is. */
+export const drawStopShelfRanked = ({ rng, candidates, held, act, kept = [], avoid = [], rulesVersion, ranked = [], keptRanks = {} }: StopShelfDraw): { shelf: RelicId[]; ranks: Partial<Record<RelicId, number>> } => {
+    const ranks: Partial<Record<RelicId, number>> = {};
+    // A ranked relic (rules 116) can be drawn at any rarity; every other relic only at its own.
+    const inBucket = (id: RelicId, rarity: RelicRarity): boolean => ranked.includes(id) || relicRarity(id, rulesVersion) === rarity;
     const shelf: RelicId[] = kept.filter((id) => !held.includes(id)).slice(0, STOP_SHELF_RELICS);
+    for (const id of shelf) if (ranked.includes(id)) ranks[id] = keptRanks[id] ?? 1;
     const fresh = candidates.filter((id) => !held.includes(id) && !shelf.includes(id) && !avoid.includes(id));
     const stale = candidates.filter((id) => !held.includes(id) && !shelf.includes(id) && avoid.includes(id));
     const drawn: RelicId[] = [];
@@ -201,14 +218,29 @@ export const drawStopShelf = ({ rng, candidates, held, act, kept = [], avoid = [
         const pool = left.length > 0 ? left : stale.filter((id) => !drawn.includes(id));
         if (pool.length === 0) break;
         const wanted = rollRarity(rng, act);
-        const bucket = FALLBACK[wanted].map((rarity) => pool.filter((id) => relicRarity(id, rulesVersion) === rarity)).find((ids) => ids.length > 0)!;
-        drawn.push(bucket[pickRngIndex(rng, bucket.length)]!);
+        const rarity = FALLBACK[wanted].find((candidate) => pool.some((id) => inBucket(id, candidate)))!;
+        // Rules 116: a ranked relic away from its own rarity sits in the bucket as one place shared by all of them, so the four
+        // do not crowd out a bucket's own relics (the rare bucket holds three of its own: four more places would halve each).
+        const home = pool.filter((id) => relicRarity(id, rulesVersion) === rarity);
+        const away = pool.filter((id) => ranked.includes(id) && relicRarity(id, rulesVersion) !== rarity);
+        const pick = pickRngIndex(rng, home.length + (away.length > 0 ? 1 : 0));
+        const id = pick < home.length ? home[pick]! : away[pickRngIndex(rng, away.length)]!;
+        drawn.push(id);
+        if (ranked.includes(id)) ranks[id] = RANK_OF_RARITY[rarity];
     }
     if (held.length > 0 && drawn.length > 0 && ![...shelf, ...drawn].some((id) => worksWithHeld(id, held) !== null)) {
         const pairs = [...fresh, ...stale].filter((id) => !drawn.includes(id) && worksWithHeld(id, held) !== null);
-        if (pairs.length > 0) drawn[drawn.length - 1] = pairs[pickRngIndex(rng, pairs.length)]!;
+        if (pairs.length > 0) {
+            const replaced = drawn[drawn.length - 1]!;
+            const swapped = pairs[pickRngIndex(rng, pairs.length)]!;
+            drawn[drawn.length - 1] = swapped;
+            // Rules 116: a ranked relic swapped in takes the rarity of the place it fills, a ranked relic swapped out leaves its rank behind.
+            const placeRank = ranks[replaced] ?? RANK_OF_RARITY[relicRarity(replaced, rulesVersion)];
+            delete ranks[replaced];
+            if (ranked.includes(swapped)) ranks[swapped] = placeRank;
+        }
     }
-    return [...shelf, ...drawn];
+    return { shelf: [...shelf, ...drawn], ranks };
 };
 
 /** The die a stop's shelf is drawn with: the seed, the floor and the reroll's count (0 as the stop opens). */

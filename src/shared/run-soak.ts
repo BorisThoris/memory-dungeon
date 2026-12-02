@@ -14,7 +14,7 @@ import { isKeeperFloor } from './keeper-rules';
 import { canCarve, carve, CARVE_DIRECTIONS, carveLinksFor } from './carve-rules';
 import { isWandererStepTurn, WANDERER_MIN_PAIRS, wandererCountFor, wandererFootprintCells } from './wanderer-rules';
 import { BLUEPRINT_ORDER, offersBossDoors, runBlueprints } from './boss-reward-rules';
-import { applyEvolution, availableEvolutions, EVOLUTIONS, footprintTurns, hasEvolution } from './relic-evolution-rules';
+import { applyEvolution, availableEvolutions, EVOLUTION_RULES_FROM, EVOLUTIONS, evolutionRank, evolutionsRetired, footprintTurns, hasEvolution } from './relic-evolution-rules';
 import { lastRelicTriggerSeq, relicTriggersSince } from './relic-trigger-log';
 import { longLookMissesFrom110, RELIC_REWORK_FROM, relicShelvedAt } from './relic-rework-rules';
 import { dialMaxLives, MOSS_HEART_LIVES, SECOND_WIND_FREE_MISSES, tideHeartFreeMisses } from './relic-decide-rules';
@@ -52,6 +52,7 @@ import { gildedChainGold, hasRelic, isCampUpgrade, usesCampUpgrades, heldRelicId
 import { createMulberry32, hashStringToSeed, pickRngIndex } from './rng';
 import { buyStoreItem, isStocked, isStoreStopFloor, poolRelicShelved, rerollPrice, rerollStopShelf, rollStoreStock, runGold, sellRelic, setAsideRelic, stopShelfRelics, storeOffer, storePurchaseCount, type StoreItemId, type StoreOfferRow } from './run-store-rules';
 import { canSetAsideRelic, relicSellValue, stopChoice } from './stop-choice-rules';
+import { isRankedOffer, offerRank, RANKED_RELIC_IDS, rarityRanks } from './rarity-rank-rules';
 import { scarceGold, STOP_INTEREST_CAP, STOP_INTEREST_PER } from './scarce-gold-rules';
 import { essenceOf, focusOf, isElementalStoreId, storeElement } from './elemental-loot-rules';
 import { TILE_SUITS } from './tile-suit-rules';
@@ -121,7 +122,19 @@ export interface SoakPlayer {
     readonly buyer?: 'planned' | 'random-relic' | 'value';
     /** The value buyer's table: floors a relic is worth, by id. */
     readonly relicValue?: Readonly<Partial<Record<RelicId, number>>>;
+    /**
+     * ST-6: a planned buyer that goes for an evolution on purpose (`relic-evolution-rules.ts`). It takes the raging door
+     * before every act boss (the blueprint), buys the ingredients of the next blueprint it can earn (the first, Lantern of
+     * Recall, from the first stop) and their ranks up to the evolution's rank before any other relic, sets an ingredient it
+     * cannot pay for aside, and rerolls a shelf that shows none it lacks. Its own door die, so the board's dice are the
+     * planned buyer's until the first boss door. `'soft'`: the same doors, rerolls and set-asides, but it puts the ingredients first
+     * and then shops by the plan, without saving its gold for them.
+     */
+    readonly evolve?: boolean | 'soft';
 }
+
+/** The player as an evolution chaser (ST-6): the planned buyer with `evolve` on. */
+export const evolvingSoakPlayer = (player: SoakPlayer, mode: true | 'soft' = true): SoakPlayer => ({ ...player, buyer: 'planned', evolve: mode });
 
 /**
  * How an informed player remembers. A card it sees is fixed in memory by chance, held until it is forgotten
@@ -235,17 +248,42 @@ const rowHelpsSurvive = (row: StoreOfferRow, rulesVersion?: number): boolean =>
     row.id === 'miss' || row.id === 'peek' || row.id === 'bomb' || (isRelicId(row.id) && actsOnRank(row.id, rulesVersion) <= 2);
 
 /**
+ * What the evolution chaser (ST-6) still needs: the ingredients of the first evolution it can still make (in blueprint
+ * order, so the blueprint the next raging door gives counts before it drops), each not held or below the evolution's rank.
+ * Empty when no evolution is left to make, or none is offered on the run's rules.
+ */
+/** Whether the run's rules offer no evolution at all: before rules 77, or retired from rules 116. */
+const availableEvolutionsRetired = (run: RunState): boolean => (run.runRulesVersion ?? 0) < EVOLUTION_RULES_FROM || evolutionsRetired(run);
+
+const evolverWants = (run: RunState): RelicId[] => {
+    if (availableEvolutionsRetired(run)) return [];
+    const evolved = new Set(run.evolutions ?? []);
+    const declined = new Set(run.declinedEvolutions ?? []);
+    const firstsSpent = new Set(EVOLUTIONS.filter((recipe) => evolved.has(recipe.id)).map((recipe) => recipe.from[0]));
+    const target = BLUEPRINT_ORDER.map((id) => EVOLUTIONS.find((recipe) => recipe.id === id)!)
+        .find((recipe) => !evolved.has(recipe.id) && !declined.has(recipe.id) && !firstsSpent.has(recipe.from[0]));
+    if (!target) return [];
+    return target.from.filter((id) => !hasRelic(run, id) || relicRank(run, id) < evolutionRank(run));
+};
+
+/** Whether the chaser takes this ingredient's offer: any, before rules 116; from rules 116 only one found at the evolution's rank or rarer, since a held relic never grows. */
+const evolverTakesOffer = (run: RunState, id: RelicId): boolean => !isRankedOffer(run, id) || offerRank(run, id) >= evolutionRank(run);
+
+/**
  * The planned buyer's next purchase at a stop, or null to stop shopping. No dice: the same shelf and purse buy
  * the same thing. A miss first when the bank is two or more below its cap; then relics, the ingredients of a
  * blueprint held first (toward an evolution), then by what they act on, then the cheaper; then a miss when
  * below cap, a peek while it holds fewer than three, and one bomb.
  */
-export const planStorePurchase = (run: RunState, arm: SoakStoreArm): StoreOfferRow | null => {
+export const planStorePurchase = (run: RunState, arm: SoakStoreArm, evolve: boolean | 'soft' = false): StoreOfferRow | null => {
     const rows = storeOffer(run).filter((row) => row.blocked === null && armSells(arm, row, run));
     const find = (id: StoreItemId) => rows.find((row) => row.id === id) ?? null;
     const left = missesLeft(run);
     if (left != null && left <= missBankCap(run) - 2 && find('miss')) return find('miss');
-    const wanted = new Set<RelicId>(EVOLUTIONS.filter((recipe) => runBlueprints(run).includes(recipe.id) && !hasEvolution(run, recipe.id)).flatMap((recipe) => recipe.from));
+    const wanted = evolve ? new Set<RelicId>(evolverWants(run).filter((id) => evolverTakesOffer(run, id)))
+        : new Set<RelicId>(EVOLUTIONS.filter((recipe) => runBlueprints(run).includes(recipe.id) && !hasEvolution(run, recipe.id)).flatMap((recipe) => recipe.from));
+    // The evolution chaser (ST-6) saves its gold for the ingredients and their ranks until both stand at the evolution's rank.
+    if (evolve === true && wanted.size > 0) return rows.find((row) => isRelicId(row.id) && wanted.has(row.id) && evolverTakesOffer(run, row.id)) ?? null;
     const relics = rows
         .filter((row): row is StoreOfferRow & { id: RelicId } => isRelicId(row.id))
         .sort((a, b) => Number(wanted.has(b.id)) - Number(wanted.has(a.id)) || actsOnRank(a.id, run.runRulesVersion) - actsOnRank(b.id, run.runRulesVersion) || a.price - b.price || RELIC_IDS.indexOf(a.id) - RELIC_IDS.indexOf(b.id));
@@ -576,6 +614,11 @@ export interface SoakRunReport {
     bombsUsed: number;
     /** The trait charges (rules 115): bought, and spent on the board. */
     sweepsBought: number;
+    /** Rules 116 (`rarity-rank-rules.ts`): ranked relics bought, by the rank (rarity) of the offer: [common, uncommon, rare]. */
+    rankedOffersBought: [number, number, number];
+    /** Rules 116: ranked offers on the shelves the run's stops opened with, and of them the ones the purse could pay for, by rank. */
+    rankedOffersShown: [number, number, number];
+    rankedOffersAffordable: [number, number, number];
     sweepsUsed: number;
     inscriptionsBought: number;
     inscriptionsUsed: number;
@@ -807,6 +850,27 @@ export const SOAK_INVARIANTS: Readonly<Record<string, Check>> = {
         if (hasRelic(run, id)) return `${id} still held`;
         if (heldRelicIds(run).length !== heldRelicIds(before).length - 1) return `slots ${heldRelicIds(before).length} -> ${heldRelicIds(run).length}`;
         return runGold(run) - runGold(before) === relicSellValue(before, id) ? null : `gold ${runGold(before)} -> ${runGold(run)} for ${id} paid ${before.relicPaid?.[id]}`;
+    },
+    // Rules 116 (`rarity-rank-rules.ts`): one upgrade path, a ranked relic's rank is the rarity it was found at.
+    'from rules 116 a ranked relic is bought at its offer’s rank and its rank never changes while it is held': (before, run, action) => {
+        if (!before || !rarityRanks(run)) return null;
+        for (const id of RANKED_RELIC_IDS) {
+            if (hasRelic(before, id) && hasRelic(run, id) && relicRank(before, id) !== relicRank(run, id)) return `${id} held at rank ${relicRank(before, id)} -> ${relicRank(run, id)} (${action})`;
+            if (!hasRelic(before, id) && hasRelic(run, id) && action === `buy:${id}` && relicRank(run, id) !== offerRank(before, id)) return `${id} offered at rank ${offerRank(before, id)}, bought at ${relicRank(run, id)}`;
+        }
+        return null;
+    },
+    'from rules 116 the shelf’s offer ranks name only ranked relics on it, at rank 1 to 3, and a set-aside relic keeps its rank': (before, run, action) => {
+        if (!rarityRanks(run) || !(opensStop(before, run, action) || action === 'reroll')) return null;
+        const ranks = run.stopOfferRanks ?? {};
+        const shelf = stopShelfRelics(run);
+        for (const [id, rank] of Object.entries(ranks) as [RelicId, number][]) {
+            if (!RANKED_RELIC_IDS.includes(id) || !shelf.includes(id) || !Number.isInteger(rank) || rank < 1 || rank > 3) return `offer rank ${id}:${rank} on shelf ${shelf.join('/')}`;
+        }
+        const unranked = shelf.filter((id) => RANKED_RELIC_IDS.includes(id) && ranks[id] === undefined);
+        if (unranked.length > 0) return `${unranked.join(',')} on the shelf with no rank`;
+        const kept = action === 'reroll' ? before?.stopSetAside : before?.stopSetAside && !hasRelic(before, before.stopSetAside) ? before.stopSetAside : undefined;
+        return kept && before && RANKED_RELIC_IDS.includes(kept) && ranks[kept] !== offerRank(before, kept) ? `${kept} set aside at rank ${offerRank(before, kept)}, back at ${ranks[kept]}` : null;
     },
     // The combo pays (`combo-pay-rules.ts`, rules 106): its gold comes only from a streak that grew.
     'the combo pays gold only on a turn its streak grew, or that a miss then reset': (before, run) => {
@@ -1133,6 +1197,12 @@ export const SOAK_INVARIANTS: Readonly<Record<string, Check>> = {
         if (missing.length > 0) return `evolved without a blueprint: ${missing.join(',')}`;
         const firsts = evolved.map((id) => EVOLUTIONS.find((recipe) => recipe.id === id)?.from[0]);
         return new Set(firsts).size === firsts.length ? null : `two evolutions on one first ingredient: ${evolved.join(',')}`;
+    },
+    // Rules 116 (`relic-evolution-rules.ts`): evolutions are retired, and no blueprint drops for them.
+    'from rules 116 no evolution is bought and no blueprint drops': (before, run) => {
+        if (!before || !evolutionsRetired(run)) return null;
+        if ((run.evolutions ?? []).length > (before.evolutions ?? []).length) return `evolved ${(run.evolutions ?? []).join(',')}`;
+        return (run.blueprints ?? []).length > (before.blueprints ?? []).length ? `a blueprint dropped: ${(run.blueprints ?? []).join(',')}` : null;
     },
     'blueprints drop in order and never twice': (_before, run) => {
         const held = run.blueprints ?? [];
@@ -1743,8 +1813,12 @@ export const soakRun = ({
         floorStarts.push({ floor: state.board?.level ?? 0, bank: missesLeft(state), cap: missBankCap(state), pairs: pairsDealt(state.board) });
         missesPaidThisFloor = 0;
     };
+    const rankedOffersBought: [number, number, number] = [0, 0, 0];
+    const rankedOffersShown: [number, number, number] = [0, 0, 0];
+    const rankedOffersAffordable: [number, number, number] = [0, 0, 0];
     const recordPurchase = (before: RunState, id: StoreItemId, gifted = false): void => {
         if (!isRelicId(id)) return;
+        if (!gifted && isRankedOffer(before, id) && !hasRelic(before, id)) rankedOffersBought[offerRank(before, id) - 1] += 1;
         const record = ledgerOf(id);
         record.bought += 1;
         record.boughtFloor ??= before.board?.level ?? 0;
@@ -1983,6 +2057,11 @@ export const soakRun = ({
                     const record = ledgerOf(row.id as RelicId);
                     record.offered += 1;
                     if (row.blocked === null) record.affordable += 1;
+                    // Rules 116: a ranked offer, by its rank.
+                    if (isRankedOffer(run, row.id) && !hasRelic(run, row.id as RelicId)) {
+                        rankedOffersShown[offerRank(run, row.id as RelicId) - 1] += 1;
+                        if (row.blocked === null) rankedOffersAffordable[offerRank(run, row.id as RelicId) - 1] += 1;
+                    }
                 }
                 const sold = shelf.filter((row) => row.blocked === null && armSells(storeArm, row, run));
                 stops.push({
@@ -2008,7 +2087,8 @@ export const soakRun = ({
                 // pool gamble, and a pool relic is given only once its rules shelve it (`poolRelicShelved`).
                 if (giftRelic && !ledgerOf(giftRelic).gifted && !hasRelic(run, giftRelic) && relicShelvedAt(giftRelic, giftFloor, run.runRulesVersion) && streakRelicOffered(giftRelic, run.runRulesVersion, clearedOnStreak(run)) && poolRelicShelved(giftRelic, run.runRulesVersion, clearedOnStreak(run))) {
                     // R7: the gift, through the store's own purchase, with the purse and the shelf put back.
-                    const stocked = { ...run, gold: runGold(run) + 999, storeStock: [...(run.storeStock ?? []), giftRelic] };
+                    // Rules 116: a ranked relic is given at rank 1, whatever this shelf offers it at, so R7 compares one strength.
+                    const stocked = { ...run, gold: runGold(run) + 999, storeStock: [...(run.storeStock ?? []), giftRelic], ...(isRankedOffer(run, giftRelic) ? { stopOfferRanks: { ...run.stopOfferRanks, [giftRelic]: 1 } } : {}) };
                     const given = buyStoreItem(stocked, giftRelic);
                     if (given) {
                         recordPurchase(run, giftRelic, true);
@@ -2050,7 +2130,21 @@ export const soakRun = ({
                     stopTally.setAsides += 1;
                     act(`setaside:${id}`, next);
                 };
-                if (choosing && player.buyer === 'planned') {
+                if (choosing && player.evolve) {
+                    // The evolution chaser (ST-6): an ingredient it lacks on the shelf is set aside when it cannot pay for it; a shelf
+                    // with none it lacks is rerolled, twice at most, while the gold would still buy one after the reroll.
+                    for (let tries = 0; tries < 2; tries += 1) {
+                        const lacking = evolverWants(run).filter((id) => !hasRelic(run, id));
+                        if (lacking.length === 0 || relicSlotsFull(run)) break;
+                        const shown = storeOffer(run).filter((row): row is StoreOfferRow & { id: RelicId } => isRelicId(row.id) && lacking.includes(row.id) && evolverTakesOffer(run, row.id));
+                        if (shown.length > 0) {
+                            const later = shown.find((row) => row.price > runGold(run) && canSetAsideRelic(row.id));
+                            if (later && run.stopSetAside !== later.id) setAside(later.id);
+                            break;
+                        }
+                        if (runGold(run) < rerollPrice(run) * 3 || !reroll()) break;
+                    }
+                } else if (choosing && player.buyer === 'planned') {
                     // A free slot and the gold to buy after a reroll, and a shelf with nothing for lives, mistakes or knowledge it can
                     // pay for, or nothing that works with what it holds: reroll, twice at most, first setting aside the relic it
                     // wants and cannot yet pay for, so the reroll keeps it.
@@ -2126,7 +2220,7 @@ export const soakRun = ({
                         }
                     }
                     for (let tries = 0; tries < 12; tries += 1) {
-                        const row = planStorePurchase(run, storeArm);
+                        const row = planStorePurchase(run, storeArm, player.evolve ?? false);
                         const bought = row ? buyStoreItem(run, row.id) : null;
                         if (!row || !bought) break;
                         purchases += 1;
@@ -2168,7 +2262,9 @@ export const soakRun = ({
                 }
                 if (choosing) {
                     const left = storeOffer(run).filter((row): row is StoreOfferRow & { id: RelicId } => isRelicId(row.id) && !hasRelic(run, row.id) && canSetAsideRelic(row.id));
-                    if (player.buyer === 'planned') {
+                    if (player.evolve) {
+                        // The evolution chaser set its ingredient aside before it shopped.
+                    } else if (player.buyer === 'planned') {
                         // The planned buyer sets aside the relic it wanted and could not pay for or fit.
                         const want = left
                             .filter((row) => (row.blocked === 'gold' || row.blocked === 'slots') && actsOnRank(row.id, run.runRulesVersion) <= 2)
@@ -2187,7 +2283,9 @@ export const soakRun = ({
             if (Array.isArray(run.realmDoors) && run.realmDoors.length > 0) {
                 realmDoors += 1;
                 if (offersBossDoors(run)) bossDoorsTaken += 1;
-                act('travel', chooseRealmDoor(run, pickRngIndex(roll, run.realmDoors.length)));
+                // The evolution chaser (ST-6) takes the raging door before an act boss: the blueprint is its reason to go.
+                const raging = player.evolve && offersBossDoors(run) ? run.realmDoors.findIndex((door) => door.severity === 'raging') : -1;
+                act('travel', chooseRealmDoor(run, raging >= 0 ? raging : pickRngIndex(roll, run.realmDoors.length)));
             }
             // A soak that runs past the Warden goes on into Endless (DGE-006), where the rent is charged.
             if (awaitsWardenChoice(run)) act('endless', descendIntoEndless(run));
@@ -2394,6 +2492,9 @@ export const soakRun = ({
         purchases,
         bombsUsed,
         sweepsBought: storePurchaseCount(run, 'sweep'),
+        rankedOffersBought,
+        rankedOffersShown,
+        rankedOffersAffordable,
         sweepsUsed,
         inscriptionsBought: storePurchaseCount(run, 'inscribe'),
         inscriptionsUsed,

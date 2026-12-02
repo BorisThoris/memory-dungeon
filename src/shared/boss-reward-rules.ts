@@ -45,10 +45,16 @@ export const runBlueprints = (run: Pick<RunState, 'blueprints'>): BlueprintId[] 
 export const offersBossDoors = (run: Pick<RunState, 'runRulesVersion' | 'descentPace' | 'board'>): boolean =>
     (run.runRulesVersion ?? 0) >= BOSS_REWARD_RULES_FROM && !!run.board && isActBossLevel(nextDescentLevel(run), run.runRulesVersion);
 
-/** What a boss gives at a severity, with the blueprints already held. */
-export const bossRewardFor = (severity: RealmSeverity, held: readonly BlueprintId[]): BossReward => {
+/**
+ * Blueprints drop no more from rules 116 (`relic-evolution-rules.ts`, `EVOLUTIONS_RETIRED_FROM`: evolutions are retired), so
+ * the raging door pays the wild gold. Read off the version here: that module imports this one.
+ */
+export const BLUEPRINTS_RETIRED_FROM = 116;
+
+/** What a boss gives at a severity, with the blueprints already held, on the run's rules. */
+export const bossRewardFor = (severity: RealmSeverity, held: readonly BlueprintId[], rulesVersion?: number): BossReward => {
     if (severity === 'calm') return { kind: 'clear' };
-    if (severity === 'raging') {
+    if (severity === 'raging' && runNonNegativeInteger(rulesVersion) < BLUEPRINTS_RETIRED_FROM) {
         const next = BLUEPRINT_ORDER.find((id) => !held.includes(id));
         if (next) return { kind: 'blueprint', blueprint: next };
     }
@@ -58,7 +64,7 @@ export const bossRewardFor = (severity: RealmSeverity, held: readonly BlueprintI
 /** Applied at an act boss's clear (`finalizeLevel`): the reward for the severity the floor was met at. */
 export const applyBossReward = (run: RunState, level: number, severity: RealmSeverity | null): RunState => {
     if ((run.runRulesVersion ?? 0) < BOSS_REWARD_RULES_FROM || !isActBossLevel(level, run.runRulesVersion) || severity == null) return run;
-    const reward = bossRewardFor(severity, runBlueprints(run));
+    const reward = bossRewardFor(severity, runBlueprints(run), run.runRulesVersion);
     if (reward.kind === 'clear') return { ...run, lastBossReward: reward };
     if (reward.kind === 'gold') return { ...run, gold: runNonNegativeInteger(run.gold ?? 0) + reward.gold, lastBossReward: reward };
     return { ...run, blueprints: [...runBlueprints(run), reward.blueprint], lastBossReward: reward };

@@ -1,11 +1,11 @@
-import { tr } from './i18n';
+import { plural, tr } from './i18n';
 import { DEPTH_STORE_PRICE_SHARE, depthHas } from './depth-rules';
 import type { ChainTier } from './chain-tier-rules';
 import type { RunState } from './contracts';
 import { grantMisses, missBankCap, missesLeft } from './miss-bank';
 import { giveUpRelic, heldRelicIds, hasRelic, isRelicId, RELICS, usesCampUpgrades, isCampUpgrade, relicRank, campUpgradeBenefit, CAMP_UPGRADE_MAX_RANK, CANDLE_RANKS_FROM, relicSlotsFull, DECIDING_RELICS, STREAK_RELICS, POOL_RELIC_DEFINITIONS, relicText, type RelicId } from './run-relic-rules';
 import { clearedOnStreak, relicStreak, streakRelicOffered, tallowCandleMatchesFrom112 } from './relic-streak-rules';
-import { canSetAsideRelic, drawStopShelf, relicRarity, relicSellValue, stopActForLevel, stopChoice, stopRerollPrice, stopShelfRng, worksWithHeld, type RelicRarity } from './stop-choice-rules';
+import { canSetAsideRelic, drawStopShelfRanked, relicRarity, relicSellValue, stopActForLevel, stopChoice, stopRerollPrice, stopShelfRng, worksWithHeld, type RelicRarity } from './stop-choice-rules';
 import { relicDesign, relicsDecide, RELICS_DECIDE_FROM } from './relic-design-rules';
 import { RELIC_POOL_FAMILY, relicPool, relicPoolOffered } from './relic-pool-rules';
 import { runNonNegativeInteger } from './run-number-guards';
@@ -20,6 +20,7 @@ import { descentActForLevel, type DescentActId } from './floor-mutator-schedule'
 import { descentLengthFor } from './descent-length-rules';
 import { TRAIT_CHARGE_STORE_ITEMS } from './trait-charge-rules';
 import { traitCharges } from './trait-sighting';
+import { isRankedOffer, offerRank, RANKED_RELIC_IDS, rankedOfferListedPrice, rarityOfRank, rarityRanks } from './rarity-rank-rules';
 
 /** Every third clear is a camp reward point. Rules 61 fund one reward automatically.
  * Legacy stores remain deterministic for older replay rules. Shared tables skip the stop. */
@@ -167,7 +168,7 @@ export type StoreRun = Pick<
     RunState,
     'gold' | 'storePurchases' | 'missBank' | 'board' | 'peekCharges' | 'shuffleCharges' | 'bombCharges' | 'relics' | 'storeStock'
     | 'runRulesVersion' | 'elementalEssence' | 'elementalFocus' | 'elementStreak' | 'elementalPrimeFloor'
-> & Partial<Pick<RunState, 'sweepCharges' | 'inscribeCharges' | 'depth' | 'storeMercyFloor' | 'stopRerolls' | 'stopSetAside' | 'stopReturned' | 'relicPaid' | 'runSeed' | 'lastLevelResult' | 'awakened'>>;
+> & Partial<Pick<RunState, 'sweepCharges' | 'inscribeCharges' | 'depth' | 'storeMercyFloor' | 'stopRerolls' | 'stopSetAside' | 'stopReturned' | 'relicPaid' | 'runSeed' | 'lastLevelResult' | 'awakened' | 'stopOfferRanks'>>;
 
 /**
  * **A stop never strands a run** (rules 109, R11 of `docs/product/PLAYER_RESEARCH_2026-11-27.md`). Hidden
@@ -196,19 +197,12 @@ export const missMercyOffered = (run: StoreRun, price: number): boolean => {
  * Older rules retain their seeded stock; current camp rewards use the fixed upgrade stock. From rules 112 a stop whose
  * floor was cleared without a miss (`onStreak`) may also draw the Gambler's Purse (`relic-streak-rules.ts`).
  */
-export const rollStoreStock = (runSeed: number, floor: number, owned: readonly RelicId[], rulesVersion = 54, onStreak = false, setAside?: RelicId): StoreItemId[] => {
+export const rollStoreStock = (runSeed: number, floor: number, owned: readonly RelicId[], rulesVersion = 54, onStreak = false, setAside?: RelicId, setAsideRank?: number): StoreItemId[] => {
     if (stopChoice({ runRulesVersion: rulesVersion })) {
         // Rules 113 (`stop-choice-rules.ts`): three relics by rarity, never one held, one that works with the build, and
         // the relic set aside at the last stop in one of the three places.
         // Rules 115 (`trait-charge-rules.ts`): a Sweep and an Inscription always on the shelf, beside the bomb.
-        return ['miss', 'peek', 'bomb', ...(traitCharges({ runRulesVersion: rulesVersion }) ? (['sweep', 'inscribe'] as const) : []), ...drawStopShelf({
-            rng: stopShelfRng(runSeed, floor, 0),
-            candidates: stopShelfCandidates(floor, owned, rulesVersion, onStreak),
-            held: owned.filter(isRelicId),
-            act: stopActForLevel(floor, rulesVersion),
-            kept: setAside ? [setAside] : [],
-            rulesVersion
-        })];
+        return ['miss', 'peek', 'bomb', ...(traitCharges({ runRulesVersion: rulesVersion }) ? (['sweep', 'inscribe'] as const) : []), ...openingShelf(runSeed, floor, owned, rulesVersion, onStreak, setAside, setAsideRank).shelf];
     }
     if (onStopChoice(rulesVersion)) {
         // Rules 100: misses, peeks and a bomb always; and three relics of the twelve, from the seed - the four that rank up,
@@ -237,6 +231,29 @@ export const rollStoreStock = (runSeed: number, floor: number, owned: readonly R
     const picked = shuffleWithRng(rng, [...relics]).slice(0, 2).sort((a, b) => relics.indexOf(a) - relics.indexOf(b));
     return [...stock, ...picked];
 };
+
+/** The relics a rules-116 shelf offers at a rarity that sets their rank (`rarity-rank-rules.ts`); none before. */
+const rankedFor = (rulesVersion: number | undefined): readonly RelicId[] => (rarityRanks({ runRulesVersion: rulesVersion }) ? RANKED_RELIC_IDS : []);
+
+/** A rules-113 stop's opening shelf, and from rules 116 the rank each ranked relic on it is offered at. */
+const openingShelf = (runSeed: number, floor: number, owned: readonly RelicId[], rulesVersion: number, onStreak: boolean, setAside?: RelicId, setAsideRank?: number) =>
+    drawStopShelfRanked({
+        rng: stopShelfRng(runSeed, floor, 0),
+        candidates: stopShelfCandidates(floor, owned, rulesVersion, onStreak),
+        held: owned.filter(isRelicId),
+        act: stopActForLevel(floor, rulesVersion),
+        kept: setAside ? [setAside] : [],
+        rulesVersion,
+        ranked: rankedFor(rulesVersion),
+        keptRanks: setAside && setAsideRank ? { [setAside]: setAsideRank } : {}
+    });
+
+/**
+ * Rules 116 (`rarity-rank-rules.ts`): the ranks the opening shelf of `rollStoreStock` offers its ranked relics at, drawn by the
+ * same die, so the two always agree. Empty before rules 116.
+ */
+export const rollStopOfferRanks = (runSeed: number, floor: number, owned: readonly RelicId[], rulesVersion: number, onStreak = false, setAside?: RelicId, setAsideRank?: number): Partial<Record<RelicId, number>> =>
+    rarityRanks({ runRulesVersion: rulesVersion }) ? openingShelf(runSeed, floor, owned, rulesVersion, onStreak, setAside, setAsideRank).ranks : {};
 
 /** Every relic a rules-113 stop may draw for its shelf: the rules-112 pool, held relics left out (their ranks sit beside them). */
 const stopShelfCandidates = (floor: number, owned: readonly RelicId[], rulesVersion: number, onStreak: boolean): RelicId[] =>
@@ -267,9 +284,11 @@ const stopActOf = (run: Partial<Pick<RunState, 'runRulesVersion' | 'board'>>): D
     return level > descentLengthFor(run.runRulesVersion) ? 'endless' : descentActForLevel(level, run.runRulesVersion).id;
 };
 
-export const storePrice = (run: Pick<RunState, 'storePurchases'> & Partial<Pick<RunState, 'runRulesVersion' | 'depth' | 'board'>>, id: StoreItemId): number => {
+export const storePrice = (run: Pick<RunState, 'storePurchases'> & Partial<Pick<RunState, 'runRulesVersion' | 'depth' | 'board' | 'relics' | 'stopOfferRanks'>>, id: StoreItemId): number => {
     const item = (usesCampUpgrades(run) ? campShelfFor(run.runRulesVersion) : ALL_STORE_ITEMS).find((candidate) => candidate.id === id)!;
-    const listed = item.basePrice + item.priceStep * storePurchaseCount(run, id);
+    // Rules 116 (`rarity-rank-rules.ts`): a ranked relic not held costs what the ranks of its offer cost.
+    const listed = isRankedOffer(run, id) && !hasRelic({ relics: run.relics ?? [] }, id) ? rankedOfferListedPrice(item.basePrice, item.priceStep, offerRank(run, id))
+        : item.basePrice + item.priceStep * storePurchaseCount(run, id);
     // Rules 111 (`scarce-gold-rules.ts`): prices set against the combo's purse, climbing by act.
     const price = scarceStorePrice(run, listed, stopActOf(run), item.kind === 'relic');
     // Depth 6 (`depth-rules.ts`): a quarter more, rounded up.
@@ -303,7 +322,8 @@ export interface StoreOfferRow {
 const stopShelfNotes = (run: StoreRun, id: RelicId): Pick<StoreOfferRow, 'rarity' | 'worksWith' | 'setAside' | 'returned'> => {
     const worksWith = worksWithHeld(id, heldRelicIds(run));
     return {
-        rarity: relicRarity(id, run.runRulesVersion),
+        // Rules 116 (`rarity-rank-rules.ts`): a ranked relic is the rarity its offer was drawn at.
+        rarity: isRankedOffer(run, id) ? rarityOfRank(offerRank(run, id)) : relicRarity(id, run.runRulesVersion),
         ...(worksWith ? { worksWith } : {}),
         ...(run.stopSetAside === id ? { setAside: true as const } : {}),
         ...(run.stopReturned === id ? { returned: true as const } : {})
@@ -314,7 +334,8 @@ const stopShelfNotes = (run: StoreRun, id: RelicId): Pick<StoreOfferRow, 'rarity
 export const storeOffer = (run: StoreRun): StoreOfferRow[] =>
     (usesCampUpgrades(run) ? campShelfFor(run.runRulesVersion) : usesElementalLoot(run) ? ELEMENTAL_STORE_ITEMS : STORE_ITEMS)
         // Rules 113 (`stop-choice-rules.ts`): a held relic's ranks are sold beside it, never from a shelf place.
-        .filter((item) => isStocked(run, item.id) || (stopChoice(run) && isCampUpgrade(item.id) && hasRelic(run, item.id)))
+        // Rules 116 (`rarity-rank-rules.ts`): no rank is bought, so the row goes.
+        .filter((item) => isStocked(run, item.id) || (stopChoice(run) && !rarityRanks(run) && isCampUpgrade(item.id) && hasRelic(run, item.id)))
         // Depth 2 (`depth-rules.ts`): the store sells no misses.
         .filter((item) => !(item.id === 'miss' && depthHas(run, 'no_misses_sold')))
         .map((item) => {
@@ -339,7 +360,13 @@ export const storeOffer = (run: StoreRun): StoreOfferRow[] =>
             if (left == null) blocked = 'no_bank';
             else if (left >= missBankCap(run)) blocked = 'full';
         }
-        const rank = usesCampUpgrades(run) && isCampUpgrade(item.id) ? relicRank(run, item.id) : undefined;
+        // Rules 116 (`rarity-rank-rules.ts`): a ranked relic on the shelf says what its offer's rank does, and has no rank to buy.
+        const rankedOffer = isRankedOffer(run, item.id) && isCampUpgrade(item.id);
+        if (rankedOffer && isCampUpgrade(item.id)) {
+            const offered = offerRank(run, item.id);
+            body = item.id === 'deep_pockets' ? tr`${campUpgradeBenefit(item.id, offered, run)}. Restores ${plural(offered, { one: '{0} miss', other: '{0} misses' })} now, lasting three floors.` : `${campUpgradeBenefit(item.id, offered, run)}.`;
+        }
+        const rank = usesCampUpgrades(run) && isCampUpgrade(item.id) && !rankedOffer ? relicRank(run, item.id) : undefined;
         if (rank !== undefined && isCampUpgrade(item.id)) {
             const reworked = relicRework(run) && (item.id === 'long_look' || item.id === 'tallow_candle');
             body = rank >= CAMP_UPGRADE_MAX_RANK ? `${campUpgradeBenefit(item.id, rank, run)}. Maximum rank.`
@@ -400,6 +427,20 @@ export const buyStoreItem = <R extends StoreRun>(run: R, id: StoreItemId): R | n
         case 'inscribe':
             return { ...paid, inscribeCharges: runNonNegativeInteger(run.inscribeCharges) + 1 };
         default: {
+            // Rules 116 (`rarity-rank-rules.ts`): a ranked relic holds the rank its offer was drawn at, and Deep Pockets restores a miss for each.
+            if (isRankedOffer(run, id)) {
+                const rank = offerRank(run, id);
+                const ranked: R = {
+                    ...paid,
+                    relics: [...new Set([...(run.relics ?? []), id])],
+                    storePurchases: { ...run.storePurchases, [id]: rank },
+                    relicPaid: { ...run.relicPaid, [id]: runNonNegativeInteger(run.relicPaid?.[id]) + row.price },
+                    ...(run.stopSetAside === id ? { stopSetAside: undefined } : {})
+                };
+                return id === 'deep_pockets' && ranked.missBank != null
+                    ? { ...ranked, missBank: grantMisses(ranked.missBank, ranked.board?.level ?? 1, rank, 4 + rank) }
+                    : ranked;
+            }
             const held: R = {
                 ...paid, relics: [...new Set([...(run.relics ?? []), id])],
                 // Rules 113 (`stop-choice-rules.ts`): what was paid, for the sale; a relic bought is no longer set aside.
@@ -438,16 +479,19 @@ export const rerollStopShelf = <R extends StoreRun>(run: R): R | null => {
     const shown = stopShelfRelics(run);
     const owned = run.relics ?? [];
     const kept = run.stopSetAside && shown.includes(run.stopSetAside) ? [run.stopSetAside] : [];
-    const shelf = drawStopShelf({
+    const { shelf, ranks } = drawStopShelfRanked({
         rng: stopShelfRng(run.runSeed ?? 0, floor, rerolls),
         candidates: stopShelfCandidates(floor, owned, run.runRulesVersion ?? 0, clearedOnStreak(run)),
         held: owned.filter(isRelicId),
         act: stopActForLevel(floor, run.runRulesVersion),
         kept,
         avoid: shown,
-        rulesVersion: run.runRulesVersion
+        rulesVersion: run.runRulesVersion,
+        // Rules 116 (`rarity-rank-rules.ts`): the relic kept keeps the rarity it was drawn at.
+        ranked: rankedFor(run.runRulesVersion),
+        keptRanks: Object.fromEntries(kept.map((id) => [id, offerRank(run, id)]))
     });
-    return { ...run, gold: gold - price, stopRerolls: rerolls, storeStock: [...run.storeStock.filter((id) => !isRelicId(id)), ...shelf] };
+    return { ...run, gold: gold - price, stopRerolls: rerolls, storeStock: [...run.storeStock.filter((id) => !isRelicId(id)), ...shelf], ...(rarityRanks(run) ? { stopOfferRanks: ranks } : {}) };
 };
 
 /** Whether a held relic can be sold here: from rules 113, any relic the run holds. */

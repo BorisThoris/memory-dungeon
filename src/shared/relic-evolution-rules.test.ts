@@ -12,8 +12,7 @@ import {
     footprintTurns,
     misersVaultCatches,
     MISERS_VAULT_GOLD,
-    KEYSTONE_HEART_PAIRS
-} from './relic-evolution-rules';
+    KEYSTONE_HEART_PAIRS, EVOLUTIONS_RETIRED_FROM, evolutionsRetired } from './relic-evolution-rules';
 import { heldPairCount, releaseHold, startHold } from './hold-rules';
 import { campUpgradeIdsFor, relicRank } from './run-relic-rules';
 import { storeOffer } from './run-store-rules';
@@ -23,7 +22,8 @@ const maxedRun = (extra: Partial<RunState> = {}): RunState => {
     return {
         ...base,
         status: 'playing',
-        runRulesVersion: GAME_RULES_VERSION,
+        // The last rules that offer one: evolutions are retired from rules 116.
+        runRulesVersion: EVOLUTIONS_RETIRED_FROM - 1,
         relics: ['long_look', 'deep_pockets', 'gilded_chain', 'tallow_candle'] as RunState['relics'],
         storePurchases: { long_look: 3, deep_pockets: 3, gilded_chain: 3, tallow_candle: 3 },
         gold: 100,
@@ -51,6 +51,13 @@ describe('relic evolutions (DGE-014)', () => {
         expect(availableEvolutions(maxedRun({ storePurchases: { ...rankTwo, long_look: 1 } }))).toEqual([]);
         expect(availableEvolutions(maxedRun({ runRulesVersion: 76 }))).toEqual([]);
         expect(EVOLUTIONS).toHaveLength(6);
+    });
+
+    it('offers and applies none from rules 116, whatever the run holds (ST-6)', () => {
+        const retired = maxedRun({ runRulesVersion: EVOLUTIONS_RETIRED_FROM });
+        expect(availableEvolutions(retired)).toEqual([]);
+        expect(applyEvolution(retired, 'lantern_of_recall')).toBeNull();
+        expect(evolutionsRetired({ runRulesVersion: GAME_RULES_VERSION })).toBe(true);
     });
 
     it('the camp buys it first, and one it cannot pay for is gone for the run', () => {
