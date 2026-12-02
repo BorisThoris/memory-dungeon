@@ -217,6 +217,8 @@ export interface GlossaryTerm {
 }
 
 export interface Glossary {
+    /** How each catalog addresses the player; `forbid` words betray the other form of address. */
+    readonly register?: Readonly<Record<string, { readonly note: string; readonly forbid?: readonly string[] }>>;
     readonly keepEnglish: readonly string[];
     readonly lengthRatio: Readonly<Record<string, { readonly min: number; readonly max: number }>>;
     readonly terms: readonly GlossaryTerm[];
@@ -344,6 +346,10 @@ export const validateDraft = (locale: string, english: string, translation: unkn
             problems.push(`length: ${value.toFixed(2)}x the English, outside ${ratio.min}-${ratio.max}x`);
         }
     }
+    const forbidden = (context.glossary.register?.[locale]?.forbid ?? []).filter((word) => usesForm(locale, translation, [word]) && !usesForm(locale, english, [word]));
+    if (forbidden.length > 0) {
+        problems.push(`register: ${forbidden.join(', ')}; ${context.glossary.register?.[locale]?.note ?? ''}`);
+    }
     problems.push(...glossaryProblems(locale, english, translation, context.glossary));
     return problems;
 };
@@ -415,6 +421,7 @@ export const buildPrompt = (locale: string, units: readonly DraftUnit[], glossar
         '- Translate every item fully and naturally, in the register of a game interface. Keep the meaning exact: do not add or drop information.',
         '- Keep every placeholder such as {0} or {1} exactly as written, the same number of times. Keep **bold marks** around the matching words.',
         '- Keep leading and trailing spaces and punctuation exactly as in the English.',
+        ...(glossary.register?.[locale] ? [`- ${glossary.register[locale].note}`] : []),
         `- Keep these names in English: ${glossary.keepEnglish.join(', ')}.`,
         `- Use the game's own terms exactly as this glossary gives them (inflect them as the grammar needs):`,
         ...(glossaryLines.length > 0 ? glossaryLines : ['- (no glossary terms in this batch)']),
@@ -641,8 +648,9 @@ const main = async (): Promise<void> => {
         const enPath = join(LOCALES_DIR, 'en.json');
         const required = new Set(englishKeys);
         const set = Object.fromEntries(englishKeys.filter((key) => english[key] !== key).map((key) => [key, key]));
-        write(enPath, editCatalogText(readFileSync(enPath, 'utf8'), { set, remove: Object.keys(english).filter((key) => !required.has(key)) }));
-        console.log(`src/locales/en.json: ${Object.keys(set).length} key(s) added`);
+        const remove = Object.keys(english).filter((key) => !required.has(key));
+        write(enPath, editCatalogText(readFileSync(enPath, 'utf8'), { set, remove }));
+        console.log(`src/locales/en.json: ${Object.keys(set).length} key(s) added, ${remove.length} removed`);
     }
 
     const glossary = readGlossary();
@@ -661,7 +669,10 @@ const main = async (): Promise<void> => {
             const context = { glossary, vocabulary: catalogVocabulary(locale, catalog) };
             result = await draftLocale(locale, draftUnits(todo, extracted), extracted, context, chat, 20, (line) => console.log(line));
         }
-        for (const [key, value] of Object.entries(result.drafts)) console.log(`  ${locale} ${JSON.stringify(englishFor(key, extracted))}\n      -> ${JSON.stringify(value)}`);
+        for (const [key, value] of Object.entries(result.drafts)) {
+            const category = pluralBase(key) === null ? '' : ` [${key.slice(key.lastIndexOf('#') + 1)}]`;
+            console.log(`  ${locale}${category} ${JSON.stringify(englishFor(key, extracted))}\n      -> ${JSON.stringify(value)}`);
+        }
         for (const failure of result.failures) {
             failedKeys.add(failure.key);
             failureCount += 1;

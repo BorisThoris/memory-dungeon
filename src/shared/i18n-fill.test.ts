@@ -151,6 +151,14 @@ describe('draft validation', () => {
         expect(glossaryProblems('ru', 'Floors cleared', 'Этажи пройдены', GLOSSARY)).toEqual([]);
     });
 
+    it('rejects the wrong form of address and tells the model which one to use', () => {
+        const withRegister: Glossary = { ...GLOSSARY, register: { fr: { note: 'Address the player with tu.', forbid: ['vous', 'votre'] } } };
+        const registerContext = { glossary: withRegister, vocabulary: new Set<string>() };
+        expect(validateDraft('fr', 'Keep your peek', 'Gardez votre coup d’œil', registerContext).join()).toMatch(/register: votre/u);
+        expect(validateDraft('fr', 'Keep your peek', 'Garde ton coup d’œil', registerContext)).toEqual([]);
+        expect(buildPrompt('fr', draftUnits(['Keep your peek'], extracted(['Keep your peek'])), withRegister).system).toContain('Address the player with tu.');
+    });
+
     it('matches forms as whole words, prefixes, compounds or Chinese substrings', () => {
         expect(usesForm('pt-BR', 'para o andar', ['par', 'pares'])).toBe(false);
         expect(usesForm('pt-BR', 'um par', ['par', 'pares'])).toBe(true);

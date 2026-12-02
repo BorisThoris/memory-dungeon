@@ -1,5 +1,13 @@
 {
     "about": "The game's own terms and how each shipping catalog renders them. Built from the catalogs (yarn i18n:fill --propose-glossary: the most frequent rendering of each term in the translations of keys that use it), then reviewed by hand; yarn i18n:fill --calibrate shows how often each catalog already uses each rendering. `forms` are whole words; a trailing * lets a word take an ending, a leading * lets it sit inside a compound (German); Chinese matches by substring. `enforce: false` means the model is told the term but a draft is not rejected for lacking it, because the catalog itself renders it more than one way.",
+    "register": {
+        "de": { "note": "Address the player informally with du (deine, dir); imperatives in the du form (Decke auf, Triff)." },
+        "es": { "note": "Address the player informally with tú (tu, te); imperatives in the tú form (Empareja, Usa)." },
+        "fr": { "note": "Address the player informally with tu (ton, ta, tes); imperatives in the tu form (Utilise, Garde). Never vous.", "forbid": ["vous", "votre", "vos"] },
+        "pt-BR": { "note": "Address the player as você (seu, sua); imperatives in the você form (Combine, Use)." },
+        "ru": { "note": "Address the player formally with вы (ваш, вам); imperatives in the вы form (Используйте, Сохраните). Never ты.", "forbid": ["ты", "твой", "твоя", "твоё", "твои", "твоих", "тебя", "тебе", "тобой"] },
+        "zh-Hans": { "note": "Address the player as 你." }
+    },
     "keepEnglish": ["Memory Dungeon", "OK", "Steam", "Steam Cloud", "Android", "Electron", "Codex"],
     "lengthRatio": {
         "de": { "min": 0.4, "max": 2.6 },
