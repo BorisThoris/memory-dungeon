@@ -295,6 +295,7 @@
 | [ARCHITECTURE.md](./ARCHITECTURE.md) | Layer diagram + entry points |
 | [SOURCE_MAP.md](./SOURCE_MAP.md) | `src/` module map; [renderer dev sandbox](SOURCE_MAP.md#renderer-dev-sandbox) (`src/renderer/dev/`) |
 | [TOOLING.md](./TOOLING.md) | Scripts and tooling |
+| [MECHANIC_BLOCKS.md](./MECHANIC_BLOCKS.md) | Mechanic blocks: one `src/mechanics/<name>/mechanic.ts` per mechanic feeds the graph, ledger, census, hall, Codex and soak (`yarn new:mechanic`, `mechanics:sync`, `mechanics:check`, `mechanics:migrate`) |
 | [E2E_AND_QA.md](./E2E_AND_QA.md) | Playwright spec matrix |
 | [DOCS_CATALOG.md](./DOCS_CATALOG.md) | This file |
 | [LEGACY_AND_CAVEATS.md](./LEGACY_AND_CAVEATS.md) | Legacy + doc caveats |

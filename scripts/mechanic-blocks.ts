@@ -754,7 +754,7 @@ export const planMigration = (id: string, { root = ROOT, mutator }: { root?: str
         });
     }
     const edges = graph.edges.filter((edge) => (edge.source === id || edge.target === id) && !otherBlockEdges.has(edgeKey(edge)));
-    const { id: _id, ...nodeRest } = node;
+    const nodeRest = Object.fromEntries(Object.entries(node).filter(([key]) => key !== 'id'));
 
     // The ledger.
     const ledgerPath = 'src/shared/system-refinement-ledger.ts';

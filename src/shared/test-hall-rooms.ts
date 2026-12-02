@@ -17,7 +17,7 @@ import {
     cancelResolvingWithUndo
 } from './board-power-actions';
 import { inspectRunFairness } from './board-inspection';
-import type { BoardState, ColossusState, MutatorId, RunState, Tile, TileSuit, TileTraitKind } from './contracts';
+import type { ColossusState, RunState, Tile, TileSuit, TileTraitKind } from './contracts';
 import { colossusElement, raiseColossus } from './colossus-rules';
 import { togglePinnedTile } from './board-power-state';
 import { countFindablePairs } from './board-tile-generation-rules';
@@ -48,7 +48,6 @@ import { dreadForRun, dreadTier } from './dread-rules';
 import { endlessRentForFloor } from './endless-rent-rules';
 import { canStartHold, heldPairCount, releaseHold, startHold } from './hold-rules';
 import { verbArrivingOn } from './verb-staircase-rules';
-import { DESCENT_STRIDE_FROM } from './descent-length-rules';
 import { dealWanderers, WANDERER_STEP_EVERY_TURNS, wandererFootprintCells } from './wanderer-rules';
 import { gateOmensToldOn } from './run-signature-rules';
 import { dealMasks } from './mask-rules';
@@ -72,7 +71,7 @@ import { lastRelicTriggerSeq } from './relic-trigger-log';
 import { CONDUIT_COIL_CARDS } from './relic-pool-trait';
 import { applyInscribe, applySweep, inscribeBlocked, sweepBlocked } from './trait-charge-rules';
 import { sightedTileIds, TRAIT_CHARGES_FROM } from './trait-sighting';
-import { layout, room, tile } from './test-hall-kit';
+import { room, tile } from './test-hall-kit';
 import { assembleList, assembleRecord } from '../mechanics/assemble';
 import { BLOCK_HALL_ROOMS, type BlockHallRoomId } from '../mechanics/hall-index';
 import { MECHANIC_BLOCKS } from '../mechanics/index';
