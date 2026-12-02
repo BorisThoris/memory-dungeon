@@ -107,10 +107,10 @@ export const MECHANIC_CENSUS_COUNTERS: Record<string, readonly string[]> = assem
     'power.shuffle': mechanicBlockSlot('power.shuffle'),
     'power.region_shuffle': mechanicBlockSlot('power.region_shuffle'),
     'power.undo_resolve': mechanicBlockSlot('power.undo_resolve'),
-    'inventory.peek_charge': ['peek'],
-    'inventory.shuffle_charge': ['shuffle'],
-    'inventory.region_shuffle_charge': ['regionShuffle'],
-    'inventory.undo_charge': ['undo'],
+    'inventory.peek_charge': mechanicBlockSlot('inventory.peek_charge'),
+    'inventory.shuffle_charge': mechanicBlockSlot('inventory.shuffle_charge'),
+    'inventory.region_shuffle_charge': mechanicBlockSlot('inventory.region_shuffle_charge'),
+    'inventory.undo_charge': mechanicBlockSlot('inventory.undo_charge'),
 
     /* The setup pass (Gen 199): every mechanic a run setup puts on the board, and the traits. */
     'power.flash_pair': mechanicBlockSlot('power.flash_pair'),
@@ -118,9 +118,9 @@ export const MECHANIC_CENSUS_COUNTERS: Record<string, readonly string[]> = assem
     'power.tile_swap': mechanicBlockSlot('power.tile_swap'),
     'power.gambit': mechanicBlockSlot('power.gambit'),
     'power.pin': mechanicBlockSlot('power.pin'),
-    'inventory.flash_pair_charge': ['flashPair'],
-    'inventory.wild_match_token': ['wildMatch'],
-    'inventory.gambit_token': ['gambit'],
+    'inventory.flash_pair_charge': mechanicBlockSlot('inventory.flash_pair_charge'),
+    'inventory.wild_match_token': mechanicBlockSlot('inventory.wild_match_token'),
+    'inventory.gambit_token': mechanicBlockSlot('inventory.gambit_token'),
     'board.wild_joker_tile': ['wildMatch'],
     'mode.wild_run': ['wildMatch'],
     'progression.run_setup': ['wildMatch'],
@@ -217,10 +217,7 @@ export const MECHANIC_CENSUS_EXEMPTIONS: Record<string, MechanicCensusExemption>
         reason: 'A tool for tuning the game rather than a rule inside it; it feeds the long-run depth gate, so a broken evaluator fails a gate rather than quietly agreeing with whatever it is asked.'
     },
     'simulation.gameplay_replay': mechanicBlockSlot('simulation.gameplay_replay'),
-    'inventory.contract_loadout': {
-        generation: 217,
-        reason: 'Chosen at run creation and unchanged by any floor, and no census pass takes a contract - so the census could only ever report it absent. What it gates is censused: the shuffle charges it forbids each carry a row.'
-    },
+    'inventory.contract_loadout': mechanicBlockSlot('inventory.contract_loadout'),
     'economy.miss_bank': {
         generation: 262,
         reason: 'Every run has it and the census never ends one: its reference runs reach the floor cap. What proves grants happen and hold their rules is the whole-run soak, which checks the cap and the three-floor shelf on every action and requires grants to occur.'
@@ -279,10 +276,7 @@ export const MECHANIC_CENSUS_EXEMPTIONS: Record<string, MechanicCensusExemption>
         generation: 268,
         reason: 'The census counts findables claimed as one channel and the shard is one of two kinds in it; the whole-run soak claims shards across its runs, and the item-drop tests read a claimed shard off the journal.'
     },
-    'inventory.meteor_charge': {
-        generation: 268,
-        reason: 'The census players never spend a meteor, which is aimed by the player. Its strike is covered by the meteor rules and the item-effects tests, which check the impact recipe, its timing and its trauma.'
-    },
+    'inventory.meteor_charge': mechanicBlockSlot('inventory.meteor_charge'),
     'board.element_alchemy': {
         generation: 268,
         reason: 'Alchemy answers elements on realm floors, and the census builds realm-free floors to measure the pair curve. The whole-run soak counts empowered and neutralized cards across its runs and requires both, and the kin and counter rooms in the test hall walk a card drinking frost and paying for it and a fire card melting a frostbite.'
@@ -299,10 +293,7 @@ export const MECHANIC_CENSUS_EXEMPTIONS: Record<string, MechanicCensusExemption>
         generation: 265,
         reason: 'The doors open between floors and the census never walks the stairs through them. The whole-run soak takes a door at every clear and checks that the next floor is built in the realm it walked into and that the realm a floor ended in is always offered.'
     },
-    'inventory.mutator_loadout': {
-        generation: 217,
-        reason: 'Not a run setup - the schedule hands a different mutator to every floor - but a per-floor selection rather than an event, and the census counts what accumulates within a floor. Its accountability is the mutator-effect audit, which presses all ten and requires each to move a channel a player could notice.'
-    }
+    'inventory.mutator_loadout': mechanicBlockSlot('inventory.mutator_loadout')
 }, MECHANIC_BLOCKS, (block) => ('exemption' in block.census ? [block.id, block.census.exemption] : null));
 
 /*

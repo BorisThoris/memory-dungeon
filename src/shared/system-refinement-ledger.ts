@@ -174,56 +174,13 @@ export const SYSTEM_REFINEMENT_LEDGER: readonly SystemRefinementEntry[] = assemb
     mechanicBlockSlot('power.wild_match'),
 
     // ---- The charges behind those powers. ------------------------------------------------------
-    {
-        id: 'inventory.peek_charge',
-        verdict: 'confirmed',
-        generation: 261,
-        present: ['peekCharges'],
-        note: 'Spent as a fall rather than read as a value, so an Echo refund mid-floor cannot hide a spend. That distinction is the reason the census reports charges the way it does, and the field is still the one the dock, the HUD announcement and the tool catalog all read.'
-    },
-    {
-        id: 'inventory.shuffle_charge',
-        verdict: 'confirmed',
-        generation: 261,
-        present: ['shuffleCharges'],
-        note: 'One charge, one dock tool, one spend path; the run-shell tool catalog gate proves no charge field exists without a tool that spends it. Gen 213 re-checked the other direction too - the field is still read by the catalog, so the tool has not been left pointing at nothing.'
-    },
-    {
-        id: 'inventory.region_shuffle_charge',
-        verdict: 'confirmed',
-        generation: 261,
-        present: ['regionShuffleCharges'],
-        note: 'Shared by the row shuffle and the tile swap, which is why the census gives them separate counter ids on separate passes rather than one row - and why a Scholar contract, which gates this field, forbids the swap as well as the two shuffles.'
-    },
-    {
-        id: 'inventory.flash_pair_charge',
-        counter: 'flashPair',
-        verdict: 'confirmed',
-        generation: 261,
-        present: ['flashPairCharges'],
-        note: 'Rules 114 census (2026-11-29): 0.042 x 0.04 with the relic pool seam. Rules 75 census (2026-10-21): 0.041 x 0.04 after the boss-doors reseed. Rules 64 census (2026-10-14): 0.042 x 0.04. Rules 57 census (2026-10-04): 0.042 x 0.04 after the rules-version reseed. Rules 55 census (2026-10-03): 0.042 x 0.04 after the elemental forge and deal reseed. Rules 54 census (2026-10-02): 0.042 x 0.04 after the elemental cast rules and deal reseed. Granted by a run setup rather than a plain endless run, which is exactly why the setup pass exists; its spend tracks the flash at 0.042 of the floors in a run. The field is still wired to the dock and to the arming sound.'
-    },
-    {
-        id: 'inventory.undo_charge',
-        verdict: 'confirmed',
-        generation: 261,
-        present: ['undoUsesThisFloor'],
-        note: 'A per-floor budget rather than a run charge, and the field name says so. The one condition - a pair mid-resolution - is told to the player in the tool reason and taken by the dock from the same rule, so the button and the sentence cannot disagree.'
-    },
-    {
-        id: 'inventory.gambit_token',
-        verdict: 'confirmed',
-        generation: 261,
-        present: ['gambitAvailableThisFloor', 'gambitThirdFlipUsed'],
-        note: 'A per-floor flag rather than a tally, read through the census as 0 or 1, because the gambit either happened on a floor or did not. Two fields carry it - whether the window is open and whether the flip was taken - and both are still written by the floor transition.'
-    },
-    {
-        id: 'inventory.wild_match_token',
-        verdict: 'confirmed',
-        generation: 261,
-        present: ['wildMatchesRemaining'],
-        note: 'The token and the joker tile are two halves of one system and move together: the count the run carries is the count of joker matches left, and Gen 207 showed both landing on floor one of a setup run and nowhere else.'
-    },
+    mechanicBlockSlot('inventory.peek_charge'),
+    mechanicBlockSlot('inventory.shuffle_charge'),
+    mechanicBlockSlot('inventory.region_shuffle_charge'),
+    mechanicBlockSlot('inventory.flash_pair_charge'),
+    mechanicBlockSlot('inventory.undo_charge'),
+    mechanicBlockSlot('inventory.gambit_token'),
+    mechanicBlockSlot('inventory.wild_match_token'),
     {
         id: 'board.wild_joker_tile',
         verdict: 'confirmed',
@@ -449,13 +406,7 @@ export const SYSTEM_REFINEMENT_LEDGER: readonly SystemRefinementEntry[] = assemb
     mechanicBlockSlot('inventory.storm_glass_charge'),
     mechanicBlockSlot('findable.curio'),
     mechanicBlockSlot('inventory.crucible_charge'),
-    {
-        id: 'inventory.meteor_charge',
-        verdict: 'changed',
-        generation: 268,
-        present: ['callMeteor', 'canAimMeteor', 'meteor_charge', 'METEOR_IMPACT_DELAY_SECONDS'],
-        note: 'The meteor (2026-10-08): the owner asked for actual effects on meteors and bombs. A strike now lands with two shockwaves, a crater of fire, thrown molten shards and dust, the largest trauma pulse an item adds (0.85, shake scaled by the Screen shake setting), and a CC0 impact under its own falling whistle, timed to the strike shader.'
-    },
+    mechanicBlockSlot('inventory.meteor_charge'),
     {
         id: 'objective.featured_streak',
         counter: 'featuredStreak',
@@ -504,22 +455,8 @@ export const SYSTEM_REFINEMENT_LEDGER: readonly SystemRefinementEntry[] = assemb
         present: ['CHAOS_MUTATORS'],
         note: 'The one surviving setup flavour, and after Gen 111 it is a setup rather than a mode: the catalog now offers Classic and Pass and Play, and every preset row is the record of where its options went. Gen 213 found that record still crediting Wild with a stray-remove charge, three generations after the charge left, and corrected it to the joker and the three mutators the setup actually builds.'
     },
-    {
-        id: 'inventory.mutator_loadout',
-        verdict: 'changed',
-        generation: 261,
-        gone: ['score_parasite'],
-        present: ['MUTATOR_IDS'],
-        note: 'Exempt from the census as a pre-floor choice, but its documentation still listed a mutator removed in Gen 183. The document now lists the ten in the id list and says why the eleventh went. Gen 209 went further and made every one of the ten prove it changes the game, so the loadout is covered by measurement as well as by inventory.'
-    },
-    {
-        id: 'inventory.contract_loadout',
-        verdict: 'changed',
-        generation: 261,
-        gone: ['noDestroy'],
-        present: ['noShuffle'],
-        note: 'The no-destroy clause went with Destroy, so a contract is a no-shuffle contract - and because the row-shuffle charge is what the tile swap spends, the one flag forbids board shuffle, row shuffle and swap alike. Gen 213 re-read the flag against what it gates rather than against its name, and repointed the last sentence that still said otherwise.'
-    },
+    mechanicBlockSlot('inventory.mutator_loadout'),
+    mechanicBlockSlot('inventory.contract_loadout'),
     {
         id: 'persistence.run_summary',
         verdict: 'confirmed',

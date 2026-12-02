@@ -10,6 +10,7 @@ import { rooms as flurryRooms } from './flurry/hall';
 import { rooms as holdRooms } from './hold/hall';
 import { rooms as lanternLightRooms } from './lantern_light/hall';
 import { rooms as magpieThiefRooms } from './magpie_thief/hall';
+import { rooms as meteorChargeRooms } from './meteor_charge/hall';
 import { rooms as repriseRooms } from './reprise/hall';
 import { rooms as restlessFloorRooms } from './restless_floor/hall';
 import { rooms as spiralRooms } from './spiral/hall';
@@ -28,6 +29,7 @@ export const BLOCK_HALL_ROOMS: Readonly<Record<string, readonly TestHallRoom[]>>
     'power.hold': holdRooms,
     'board.lantern_light': lanternLightRooms,
     'hazard.magpie_thief': magpieThiefRooms,
+    'inventory.meteor_charge': meteorChargeRooms,
     'power.reprise': repriseRooms,
     'hazard.restless_floor': restlessFloorRooms,
     'board.spiral': spiralRooms,
@@ -37,4 +39,4 @@ export const BLOCK_HALL_ROOMS: Readonly<Record<string, readonly TestHallRoom[]>>
 };
 
 /** The ids of those rooms, joined to `TestHallRoomId`. */
-export type BlockHallRoomId = 'bomb' | 'carve-right' | 'carve-no-target' | 'colossus' | 'colossus-split' | 'crucible' | 'endless-rent-unpaid' | 'flurry-study' | 'verb-staircase-hold' | 'hold-miss-halves' | 'lantern' | 'magpie' | 'reprise-pays' | 'restless-floor' | 'spiral-ring' | 'still-bell-quiet' | 'storm-glass-dark' | 'warden-redeal' | 'warden-deals-again';
+export type BlockHallRoomId = 'bomb' | 'carve-right' | 'carve-no-target' | 'colossus' | 'colossus-split' | 'crucible' | 'endless-rent-unpaid' | 'flurry-study' | 'verb-staircase-hold' | 'hold-miss-halves' | 'lantern' | 'magpie' | 'meteor-strike' | 'reprise-pays' | 'restless-floor' | 'spiral-ring' | 'still-bell-quiet' | 'storm-glass-dark' | 'warden-redeal' | 'warden-deals-again';
