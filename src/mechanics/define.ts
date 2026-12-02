@@ -40,10 +40,21 @@ export type MechanicBlockHall =
 /** The Codex lists a topic can join (`mechanics-encyclopedia.ts`). */
 export type MechanicBlockCodexList = 'core' | 'power' | 'scoring' | 'settings' | 'pickup_and_board' | 'contract' | 'featured_run';
 
+/** A Codex entry written somewhere else: in `mechanics-encyclopedia.ts`, or in another block. */
+export type MechanicBlockCodexRef =
+    | { readonly mutator: MutatorId }
+    | { readonly list: MechanicBlockCodexList; readonly topic: string };
+
 /** What the Codex says about it. Copy is written with `tr.s('...')` literals so `yarn i18n:extract` finds it. */
 export type MechanicBlockCodex =
     | { readonly mutator: { readonly id: MutatorId; readonly title: string; readonly description: string } }
     | { readonly topic: { readonly list: MechanicBlockCodexList; readonly entry: CodexCoreTopic } }
+    /**
+     * The entries that tell the player about it are written elsewhere: one shared with other
+     * mechanics, one a `tr` template over rule constants (which a block may not import), or one of
+     * several. `mechanics:check` verifies each is in the assembled Codex.
+     */
+    | { readonly see: readonly MechanicBlockCodexRef[] }
     | { readonly none: string };
 
 /** The whole-run soak (`run-soak.ts`): names of the invariants the block's `soak.ts` adds. */
@@ -81,9 +92,16 @@ export const defineMechanic = (block: MechanicBlockDefinition): MechanicBlock =>
  */
 export interface MechanicBlockSlot {
     readonly mechanicBlockSlot: string;
+    /**
+     * One item of the block's, by its key (a hall room's id), for a block whose items stood apart in
+     * the legacy list. A block is slotted whole or by parts, never both; items no part names follow
+     * the legacy list like a new block's.
+     */
+    readonly part?: string;
 }
 
-export const mechanicBlockSlot = (id: string): MechanicBlockSlot => ({ mechanicBlockSlot: id });
+export const mechanicBlockSlot = (id: string, part?: string): MechanicBlockSlot =>
+    part === undefined ? { mechanicBlockSlot: id } : { mechanicBlockSlot: id, part };
 
 export const isMechanicBlockSlot = (value: unknown): value is MechanicBlockSlot =>
     typeof value === 'object' && value !== null && typeof (value as MechanicBlockSlot).mechanicBlockSlot === 'string';

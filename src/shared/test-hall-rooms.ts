@@ -1,4 +1,4 @@
-import { canCashIn, cashInCombo, runComboPot, type ComboPot } from './combo-cash-in-rules';
+import { canCashIn, cashInCombo } from './combo-cash-in-rules';
 import { earnedFeats, FEATS, type FeatId } from './feat-unlocks';
 import { canCarve, carve } from './carve-rules';
 import type { CarveDirection, FusionId, RelicId } from './contracts';
@@ -16,12 +16,11 @@ import {
     bombTargetTileId,
     cancelResolvingWithUndo
 } from './board-power-actions';
-import { inspectRunFairness } from './board-inspection';
-import type { ColossusState, RunState, Tile, TileSuit, TileTraitKind } from './contracts';
-import { colossusElement, raiseColossus } from './colossus-rules';
+import type { RunState, Tile, TileTraitKind } from './contracts';
+import { raiseColossus } from './colossus-rules';
 import { togglePinnedTile } from './board-power-state';
 import { countFindablePairs } from './board-tile-generation-rules';
-import { CHAOS_MUTATORS, pickFloorScheduleEntry } from './floor-mutator-schedule';
+import { CHAOS_MUTATORS } from './floor-mutator-schedule';
 import { FLOOR_CURIOS, MIN_CURIO_MEMORIZE_MS } from './floor-curio-rules';
 import { greetFloorCurio } from './floor-curio-greeting-rules';
 import { advanceToNextLevel, createNewRun, finishMemorizePhase, flipTile, resolveBoardTurn } from './game';
@@ -48,14 +47,12 @@ import { dreadForRun, dreadTier } from './dread-rules';
 import { endlessRentForFloor } from './endless-rent-rules';
 import { canStartHold, heldPairCount, releaseHold, startHold } from './hold-rules';
 import { verbArrivingOn } from './verb-staircase-rules';
-import { dealWanderers, WANDERER_STEP_EVERY_TURNS, wandererFootprintCells } from './wanderer-rules';
+import { dealWanderers, WANDERER_STEP_EVERY_TURNS } from './wanderer-rules';
 import { gateOmensToldOn } from './run-signature-rules';
 import { dealMasks } from './mask-rules';
 import { dealSleepers } from './sleeper-rules';
 import { dealMatchRule, dealOpposites, inSequenceOrder, pendingTripleKey } from './match-rule-rules';
 import { playerVisibleTile } from './player-visible-board';
-import type { BoardFold } from './board-fold-rules';
-import { layerKeyOf } from './board-layers-rules';
 import { BLUEPRINT_ORDER, BOSS_WILD_GOLD, bossRewardFor, type BlueprintId } from './boss-reward-rules';
 import { applyEvolution, availableEvolutions, EVOLUTIONS_RETIRED_FROM, MISERS_VAULT_GOLD } from './relic-evolution-rules';
 import { RARITY_RANKS_FROM, rankedOfferListedPrice } from './rarity-rank-rules';
@@ -67,11 +64,10 @@ import { DIAL_MATCHES_PER_LIFE, GAMBLERS_PURSE_LIVES, RELIC_STREAK_FROM, TALLOW_
 import { BLOOD_PRICE_GOLD, HOT_STREAK_MATCH_GOLD, HOT_STREAK_MISS_GOLD, MEND_THREAD_LIVES } from './relic-pool-risk';
 import { RELIC_POOL_FROM } from './relic-pool-rules';
 import { BONE_HEART_SHOWS_FROM_114, CARTOGRAPHERS_PIN_CARDS, CINDER_HEART_LIT_FROM_114 } from './relic-pool-board';
-import { lastRelicTriggerSeq } from './relic-trigger-log';
 import { CONDUIT_COIL_CARDS } from './relic-pool-trait';
 import { applyInscribe, applySweep, inscribeBlocked, sweepBlocked } from './trait-charge-rules';
 import { sightedTileIds, TRAIT_CHARGES_FROM } from './trait-sighting';
-import { room, tile } from './test-hall-kit';
+import { carvedGone, CASH_IN_FLOOR, chargeIs, COLOSSUS_FLOOR, colossusEventIs, colossusIs, colossusRoom, comboIs, costsNothing, EIGHT_PAIRS, EIGHT_PAIRS_GROWN, EIGHT_PAIRS_THAWED, expectAll, finishable, FOLD_HALL, frostIs, goldIs, gone, hotStreakPaid, isGone, isStanding, journaledOneTurn, layeredRoom, leftStanding, litBeside, mendThreadMended, missesAre, newPoolTrigger, newTriggers, noFootprints, oddRoom, order, paid, POOL_POSITION_FLOOR, poolLitBeside, poolLitExactly, poolQuiet, poolTold, positionOf, potIs, reactedOnce, realmEventIs, realmRun, resonanceIs, risenAt, room, sandIs, scheduled, SIX_ELEMENTS, standing, statusIs, STREAK_RELIC_FLOOR, streakIs, suitIs, takenFrom, tile, tileById, TRAIT_RELIC_FLOOR, traitRelicRoom, turnsAre, wanderersStepped, wanderersStill, withoutMutators, withTrait } from './test-hall-kit';
 import { assembleList, assembleRecord } from '../mechanics/assemble';
 import { BLOCK_HALL_ROOMS, type BlockHallRoomId } from '../mechanics/hall-index';
 import { MECHANIC_BLOCKS } from '../mechanics/index';
@@ -441,197 +437,6 @@ export interface TestHallRoom {
      */
     readonly seedPinned?: string;
 }
-
-// ---- Building rooms ------------------------------------------------------------------------
-
-// `tile`, `layout` and `room` live in `test-hall-kit.ts`, so a mechanic block's own `hall.ts` builds rooms the same way.
-
-/** A boss floor of two elements in a checkerboard (nothing pops), four pairs each, with its Colossus raised: fire first, then water. */
-const COLOSSUS_FLOOR = ['a:e b:t c:e d:t', 'b:t a:e d:t c:e', 'e:e f:t g:e h:t', 'f:t e:e h:t g:e'] as const;
-/** The relics on a streak's floor (rules 112): twenty-four pairs, no two cards of an element touching, so a match seldom pops. */
-const STREAK_RELIC_FLOOR = ['a:e g:t m:m s:b b:e h:t', 'n:m t:b c:e i:t o:m u:b', 'd:e j:t p:m v:b e:e k:t', 'q:m w:b f:e l:t r:m x:b', 'a:e g:t m:m s:b b:e h:t', 'n:m t:b c:e i:t o:m u:b', 'd:e j:t p:m v:b e:e k:t', 'q:m w:b f:e l:t r:m x:b'] as const;
-/** Cash in's floor: twelve pairs over four elements, so a pop leaves enough on the board to play on. */
-const CASH_IN_FLOOR = ['a:e b:t c:m d:b', 'b:t a:e d:b c:m', 'e:e f:t g:m h:b', 'f:t e:e h:b g:m', 'i:e j:t k:m l:b', 'j:t i:e l:b k:m'] as const;
-const colossusRoom = (edit: (colossus: ColossusState) => ColossusState = (c) => c): RunState => {
-    const base = room(COLOSSUS_FLOOR, { level: 7, board: { floorTag: 'boss' } });
-    const raised = raiseColossus(base.board!, { runSeed: base.runSeed, rulesVersion: base.runRulesVersion });
-    return { ...base, board: { ...raised, colossus: raised.colossus ? edit(raised.colossus) : undefined } };
-};
-const colossusIs =
-    (want: Partial<Pick<ColossusState, 'hits' | 'chips' | 'turnsLeft' | 'status'>> & { showing?: TileSuit }) =>
-    (run: RunState): string | null => {
-        const colossus = run.board?.colossus;
-        if (!colossus) return 'no Colossus stands over the floor';
-        if (want.showing && colossusElement(colossus) !== want.showing) return `it shows ${colossusElement(colossus)}, expected ${want.showing}`;
-        for (const key of ['hits', 'chips', 'turnsLeft', 'status'] as const) {
-            if (want[key] !== undefined && colossus[key] !== want[key]) return `its ${key} is ${colossus[key]}, expected ${want[key]}`;
-        }
-        return null;
-    };
-const colossusEventIs = (kind: NonNullable<RunState['lastColossusEvent']>['kind']) => (run: RunState) =>
-    run.lastColossusEvent?.kind === kind ? null : `the Colossus beat was ${run.lastColossusEvent?.kind ?? 'nothing'}, expected ${kind}`;
-
-/** The Colossus's checkerboard without the boss, and one pair marked odd (`odd-card-rules.ts`). */
-const oddRoom = (mark: (tile: Tile) => Tile, pairKey = 'a'): RunState =>
-    room(COLOSSUS_FLOOR, { level: 6, tiles: (tiles) => tiles.map((t) => (t.pairKey === pairKey ? mark(t) : t)) });
-const suitIs = (pairKey: string, suit: TileSuit, next?: TileSuit) => (run: RunState) => {
-    const halves = (run.board?.tiles ?? []).filter((t) => t.pairKey === pairKey);
-    if (halves.some((t) => t.suit !== suit)) return `pair ${pairKey} is ${halves.map((t) => t.suit).join('/')}, expected ${suit}`;
-    return next === undefined || halves.every((t) => t.turncoat === next) ? null : `pair ${pairKey} promises ${halves.map((t) => t.turncoat).join('/')}, expected ${next}`;
-};
-const sandIs = (pairKey: string, sand: number | undefined) => (run: RunState) => {
-    const halves = (run.board?.tiles ?? []).filter((t) => t.pairKey === pairKey);
-    return halves.every((t) => t.hourglass === sand) ? null : `pair ${pairKey} holds ${halves.map((t) => t.hourglass).join('/')} turns of sand, expected ${sand}`;
-};
-
-/** Where a card sits on the board, by id. */
-const cellOfTile = (run: RunState, id: string): number => (run.board?.tiles ?? []).findIndex((t) => t.id === id);
-/** The Wanderers' step (`wanderer-rules.ts`): each one moved a single orthogonal cell and left a footprint there. */
-const wanderersStepped = (ids: readonly string[]) => (run: RunState, before: RunState) => {
-    const columns = run.board!.columns;
-    for (const id of ids) {
-        const from = cellOfTile(before, id);
-        const to = cellOfTile(run, id);
-        if (from === to) return `${id} did not move from cell ${from}`;
-        const orthogonal = Math.abs(from - to) === columns || (Math.abs(from - to) === 1 && Math.floor(from / columns) === Math.floor(to / columns));
-        if (!orthogonal) return `${id} jumped from cell ${from} to ${to}`;
-        if (!wandererFootprintCells(run.board).includes(from)) return `no footprint on cell ${from}, which ${id} left`;
-    }
-    return null;
-};
-const wanderersStill = (ids: readonly string[]) => (run: RunState, before: RunState) =>
-    ids.find((id) => cellOfTile(run, id) !== cellOfTile(before, id)) ? 'a Wanderer moved before its turn' : null;
-/** The Fold's two rooms (`board-fold-rules.ts`): what a turn took, by room. */
-const takenFrom = (pairKeys: readonly string[]) => (run: RunState, before: RunState) => {
-    const was = new Set((before.board?.tiles ?? []).filter((t) => t.state === 'hidden').map((t) => t.id));
-    const taken = new Set((run.board?.tiles ?? []).filter((t) => was.has(t.id) && t.state !== 'hidden').map((t) => t.pairKey));
-    const missing = pairKeys.filter((pairKey) => !taken.has(pairKey));
-    return missing.length === 0 ? null : `the pop did not take ${missing.join(', ')} (took ${[...taken].join(', ') || 'nothing'})`;
-};
-const leftStanding = (pairKeys: readonly string[]) => (run: RunState) => {
-    const gone = pairKeys.filter((pairKey) => (run.board?.tiles ?? []).some((t) => t.pairKey === pairKey && t.state !== 'hidden'));
-    return gone.length === 0 ? null : `the pop reached through the wall to ${gone.join(', ')}`;
-};
-const FOLD_HALL: BoardFold = { afterColumn: 2, doorRows: [1] };
-/** The relic pool's position floor (rules 114): four by four in a checkerboard of two elements, so nothing pops; pairs m and n lie in the middle, a has a corner card, b lies on two edges. */
-const POOL_POSITION_FLOOR = ['a:t b:e c:t d:e', 'b:e m:t n:e a:t', 'c:t n:e m:t d:e', 'e:e f:t e:e f:t'] as const;
-/** The trigger the relic recorded on this step, if it recorded one. */
-const newPoolTrigger = (run: RunState, before: RunState, id: RelicId) => (run.relicTriggers ?? []).find((entry) => entry.seq > lastRelicTriggerSeq(before) && entry.id === id);
-/** The relic lit exactly `want` cards on this step: face down, in the light, and said so. */
-const poolLitCheck = (run: RunState, before: RunState, id: RelicId, ok: (ids: readonly string[]) => boolean): string | null => {
-    const trigger = newPoolTrigger(run, before, id);
-    const ids = trigger?.tileIds ?? [];
-    const lit = new Set(run.lanternLitTileIds);
-    return trigger?.effect === 'light' && trigger.amount === ids.length && ids.every((tileId) => lit.has(tileId) && run.board!.tiles.find((t) => t.id === tileId)?.state === 'hidden') && ok(ids)
-        ? null
-        : `lit ${run.lanternLitTileIds.join(',')}, trigger ${JSON.stringify(trigger)}`;
-};
-const poolLitExactly = (run: RunState, before: RunState, id: RelicId, want: readonly string[]) => poolLitCheck(run, before, id, (ids) => ids.join() === want.join());
-/** `count` cards lit, each beside one of the matched cards where they lay as the turn began. */
-const poolLitBeside = (run: RunState, before: RunState, id: RelicId, matched: readonly string[], count: number) =>
-    poolLitCheck(run, before, id, (ids) => {
-        const board = before.board!;
-        const beside = new Set(matched.flatMap((tileId) => orthogonalNeighbourIndices(cellOfTile(before, tileId), board.columns, board.tiles.length, board.fold)).map((cell) => board.tiles[cell]!.id));
-        return ids.length === count && ids.every((tileId) => beside.has(tileId));
-    });
-
-/**
- * A two-deck room (`board-layers-rules.ts`): `under` has the top rows' shape, `.` for a cell with nothing
- * beneath. The pairs of both decks count, and the room keys on every id both decks were dealt.
- */
-const layeredRoom = (rows: readonly string[], under: readonly string[], options: Parameters<typeof room>[1] = {}): RunState => {
-    const seen = new Map<string, number>();
-    const beneath: (Tile | null)[] = under.flatMap((row) =>
-        row.trim().split(/\s+/).map((cell) => {
-            if (cell === '.') return null;
-            const [pairKey, suitCode] = cell.split(':') as [string, string];
-            const half = (seen.get(pairKey) ?? 0) + 1;
-            seen.set(pairKey, half);
-            return tile(`${pairKey}-${half}`, pairKey, ({ e: 'ember', t: 'tide', m: 'moss', b: 'bone' } as const)[suitCode as 'e' | 't' | 'm' | 'b'] ?? 'ember');
-        })
-    );
-    const built = room(rows, options);
-    return { ...built, board: { ...built.board!, beneath, pairCount: built.board!.pairCount + seen.size, layerKey: layerKeyOf(built.board!.tiles, beneath) } };
-};
-const risenAt = (cell: number, id: string) => (run: RunState) => {
-    const there = run.board?.tiles[cell];
-    return there?.id === id && there.state === 'hidden' ? null : `cell ${cell} holds ${there?.id ?? 'nothing'} (${there?.state ?? '-'}), not ${id} face down`;
-};
-
-const noFootprints = (run: RunState): string | null => (wandererFootprintCells(run.board).length === 0 ? null : `footprints left on ${wandererFootprintCells(run.board).join(', ')}`);
-
-// ---- Expectations ----------------------------------------------------------------------------
-
-const gone = (run: RunState, pairKey: string): boolean =>
-    (run.board?.tiles ?? []).filter((t) => t.pairKey === pairKey).every((t) => t.state === 'matched' || t.state === 'removed');
-const standing = (run: RunState, pairKey: string): boolean =>
-    (run.board?.tiles ?? []).filter((t) => t.pairKey === pairKey).every((t) => t.state === 'hidden');
-const expectAll =
-    (...checks: Array<(run: RunState, before: RunState) => string | null>) =>
-    (run: RunState, before: RunState): string | null => {
-        for (const check of checks) {
-            const problem = check(run, before);
-            if (problem) return problem;
-        }
-        return null;
-    };
-const isGone = (pairKey: string) => (run: RunState) => (gone(run, pairKey) ? null : `pair ${pairKey} is still on the board`);
-const isStanding = (pairKey: string) => (run: RunState) => (standing(run, pairKey) ? null : `pair ${pairKey} left the board`);
-const missesAre = (n: number) => (run: RunState) => (missesLeft(run) === n ? null : `misses left ${missesLeft(run)}, expected ${n}`);
-/** Cash in's pot (`combo-cash-in-rules.ts`), read as the HUD reads it. */
-const potIs = (holds: (pot: ComboPot) => boolean) => (run: RunState) => (holds(runComboPot(run)) ? null : `pot ${JSON.stringify(runComboPot(run))}`);
-const comboIs = (combo: number) => (run: RunState) => (run.stats.currentStreak === combo ? null : `combo ${run.stats.currentStreak}, expected ${combo}`);
-const statusIs = (status: RunState['status']) => (run: RunState) => (run.status === status ? null : `status ${run.status}, expected ${status}`);
-/** The relic triggers a step recorded (rules 114's risk rooms). */
-const newTriggers = (run: RunState, before: RunState) => (run.relicTriggers ?? []).filter((entry) => entry.seq > (before.relicTriggers?.at(-1)?.seq ?? 0));
-/** Hot Streak paid its gold on a match made at Fever: the trigger says so, and the purse holds at least that much more. */
-const hotStreakPaid = (run: RunState, before: RunState): string | null => {
-    const paid = newTriggers(run, before).find((entry) => entry.id === 'hot_streak');
-    return runChainTier(before) === 'fever' && paid?.effect === 'gold' && paid.amount === HOT_STREAK_MATCH_GOLD && runGold(run) >= runGold(before) + HOT_STREAK_MATCH_GOLD ? null : `tier ${runChainTier(before)}, gold ${runGold(before)} -> ${runGold(run)}, trigger ${JSON.stringify(paid)}`;
-};
-/** The Mend Thread gave a life back on this match: one more life, its use counted, the board told. */
-const mendThreadMended = (run: RunState, before: RunState): string | null => {
-    const mended = newTriggers(run, before).find((entry) => entry.id === 'mend_thread');
-    return missesLeft(run) === (missesLeft(before) ?? 0) + MEND_THREAD_LIVES && mended?.effect === 'life' && (run.relicUsesThisFloor?.mend_thread ?? 0) === MEND_THREAD_LIVES ? null : `misses ${missesLeft(before)} -> ${missesLeft(run)}, trigger ${JSON.stringify(mended)}`;
-};
-const order = (run: RunState): string => (run.board?.tiles ?? []).map((t) => t.id).join(',');
-const positionOf = (run: RunState, tileId: string): number => (run.board?.tiles ?? []).findIndex((t) => t.id === tileId);
-/** A power that is not a turn: no turn counted, no miss spent. */
-const costsNothing = (run: RunState, before: RunState): string | null =>
-    run.turnsThisFloor !== before.turnsThisFloor ? 'it counted a turn' : missesLeft(run) !== missesLeft(before) ? 'it cost a miss' : null;
-const withTrait = (pairKey: string, kind: TileTraitKind) => (tiles: Tile[]) =>
-    tiles.map((t) => (t.pairKey === pairKey ? { ...t, tileTraitKind: kind } : t));
-/** The trait relics (rules 114, `relic-pool-trait.ts`): triggers the step recorded for `id`, newer than the run before it. */
-const freshTriggers = (run: RunState, before: RunState, id: RelicId) => {
-    const seq = (before.relicTriggers ?? []).at(-1)?.seq ?? 0;
-    return (run.relicTriggers ?? []).filter((t) => t.seq > seq && t.id === id);
-};
-/** The step recorded exactly one trigger for `id`, with this effect and amount: the board was told. */
-const poolTold = (id: RelicId, effect: string, amount: number) => (run: RunState, before: RunState): string | null => {
-    const fresh = freshTriggers(run, before, id);
-    return fresh.length === 1 && fresh[0]!.effect === effect && fresh[0]!.amount === amount ? null : `${id} told ${JSON.stringify(fresh)}, expected one ${effect} of ${amount}`;
-};
-/** The step recorded nothing for `id`. */
-const poolQuiet = (id: RelicId) => (run: RunState, before: RunState): string | null => {
-    const fresh = freshTriggers(run, before, id);
-    return fresh.length === 0 ? null : `${id} told ${JSON.stringify(fresh)}, expected nothing`;
-};
-/** Exactly `count` cards lit, each face down and beside a card of the matched pair. */
-const litBeside = (pairKey: string, count: number) => (run: RunState): string | null => {
-    const board = run.board!;
-    const beside = new Set(
-        board.tiles.flatMap((t, index) => (t.pairKey === pairKey ? orthogonalNeighbourIndices(index, board.columns, board.tiles.length, board.fold).map((cell) => board.tiles[cell]!.id) : []))
-    );
-    const lit = run.lanternLitTileIds;
-    const fits = lit.every((id) => beside.has(id) && board.tiles.find((t) => t.id === id)?.state === 'hidden');
-    return lit.length === count && fits ? null : `lit ${lit.join(',')}, expected ${count} face-down card(s) beside ${pairKey}`;
-};
-/** The trait relics' floor: eight pairs over two elements in a checkerboard, so no match pops a neighbour. */
-const TRAIT_RELIC_FLOOR = ['a:e b:t c:e d:t', 'e:t f:e g:t h:e', 'a:e b:t c:e d:t', 'e:t f:e g:t h:e'] as const;
-const traitRelicRoom = (relics: RelicId[], pairKey: string, kind: TileTraitKind, misses = 3): RunState =>
-    room(TRAIT_RELIC_FLOOR, { misses, run: { relics, gold: 0, runRulesVersion: RELIC_POOL_FROM }, tiles: withTrait(pairKey, kind) });
-const turnsAre = (n: number) => (run: RunState) => (run.turnsThisFloor === n ? null : `turns ${run.turnsThisFloor}, expected ${n}`);
-const paid = (run: RunState, before: RunState): number => run.stats.totalScore - before.stats.totalScore;
 /**
  * The match pays `delta` against the same match played on `plain(before)` - the room with the
  * thing under test taken away - so a room states a difference instead of a total it would have to
@@ -646,76 +451,6 @@ const matchPaysBeside =
         const difference = paid(run, before) - paid(plainRun, without);
         return difference === delta ? null : `paid ${paid(run, before)} against ${paid(plainRun, without)} plain (${difference}), expected ${delta}`;
     };
-const withoutMutators = (run: RunState): RunState => ({ ...run, activeMutators: [] });
-/** The board inspector's "a way left to finish": no issue, and a route to the clear. */
-const finishable = (run: RunState): string | null => {
-    const report = inspectRunFairness(run);
-    return report.issues.length === 0 && report.hasCompletionRoute ? null : `fairness: ${report.issues.map((i) => i.code).join(',') || 'no completion route'}`;
-};
-const journaledOneTurn = (run: RunState, before: RunState): string | null => {
-    const added = (run.gameplayCommandJournal ?? []).slice((before.gameplayCommandJournal ?? []).length);
-    return added.length === 1 && added[0]?.type === 'board.turn_resolve' ? null : `journaled ${added.map((c) => c.type).join(',') || 'nothing'}`;
-};
-const scheduled = (run: RunState) => pickFloorScheduleEntry(run.runSeed, run.runRulesVersion, run.board?.level ?? 0, run.gameMode);
-
-// ---- The rooms --------------------------------------------------------------------------------
-
-// ---- Realms -----------------------------------------------------------------------------------
-
-/** Whether a pair is off the board (matched or popped). */
-const carvedGone = (r: RunState, key: string) => (r.board?.tiles ?? []).filter((t) => t.pairKey === key).every((t) => t.state !== 'hidden');
-
-const tileById = (run: RunState, id: string): Tile | undefined => (run.board?.tiles ?? []).find((t) => t.id === id);
-const realmRun = (realmId: NonNullable<RunState['realmId']>, realmSeverity: NonNullable<RunState['realmSeverity']>, extra: Partial<RunState> = {}): Partial<RunState> => ({
-    realmId,
-    realmSeverity,
-    realmWeatherThisFloor: 0,
-    realmReactionsThisFloor: 0,
-    realmDousedThisFloor: 0,
-    realmBurnoutsThisFloor: 0,
-    realmVinesCutThisFloor: 0,
-    realmFrozenThisFloor: 0,
-    realmLitTileIds: [],
-    realmPeaksThisFloor: 0,
-    realmSecondaryId: null,
-    lastRealmEvent: null,
-    ...extra
-});
-const realmEventIs = (kind: NonNullable<RunState['lastRealmEvent']>['kind']) => (run: RunState) =>
-    run.lastRealmEvent?.kind === kind ? null : `the realm's last event was ${run.lastRealmEvent?.kind ?? 'nothing'}, expected ${kind}`;
-const goldIs = (n: number) => (run: RunState) => (runGold(run) === n ? null : `gold ${runGold(run)}, expected ${n}`);
-const frostIs = (id: string, n: number | undefined) => (run: RunState) =>
-    tileById(run, id)?.frost === n ? null : `${id} frost ${tileById(run, id)?.frost}, expected ${n}`;
-// A checkerboard of two suits: no card touches one of its own suit, so a match takes its own pair
-// and nothing else, and a room can count turns without a pop clearing pairs it means to play.
-const EIGHT_PAIRS = ['a:e b:t c:e d:t', 'f:t e:e h:t g:e', 'c:e d:t a:e b:t', 'h:t g:e f:t e:e'];
-/**
- * The same board in other elements (`element-alchemy-rules.ts`): a card is untouched by its own
- * element and by the one it puts out, so a room about fire is dealt grove and frost cards, and a
- * room about frost grove and water cards.
- */
-const EIGHT_PAIRS_GROWN = EIGHT_PAIRS.map((row) => row.replace(/:e/g, ':m').replace(/:t/g, ':b'));
-const EIGHT_PAIRS_THAWED = EIGHT_PAIRS.map((row) => row.replace(/:e/g, ':m'));
-/**
- * The resonance rooms' floor (`element-resonance-rules.ts`): fire and water along the top and the
- * bottom, grove and frost between them. On a realm floor a plain match takes its own pair and
- * nothing else; only a reaction bursts more (`elementPopSpec`).
- */
-const SIX_ELEMENTS = ['a:e b:t a:e b:t', 'e:m f:b e:m f:b', 'c:e d:t c:e d:t'];
-const resonanceIs = (suit: TileSuit, stacks: number) => (run: RunState) =>
-    (run.elementResonance?.[suit] ?? 0) === stacks ? null : `${suit} resonance ${run.elementResonance?.[suit] ?? 0}, expected ${stacks}`;
-const streakIs = (suit: TileSuit | null, links = 0) => (run: RunState) =>
-    (suit === null ? run.elementStreak == null : run.elementStreak?.suit === suit && run.elementStreak.links === links)
-        ? null
-        : `streak ${JSON.stringify(run.elementStreak ?? null)}, expected ${suit ? `${suit} x${links}` : 'none'}`;
-const chargeIs = (id: string, charge: number) => (run: RunState) =>
-    tileCharge(tileById(run, id)) === charge ? null : `${id} charge ${tileCharge(tileById(run, id))}, expected ${charge}`;
-const reactedOnce = (kind: NonNullable<RunState['lastRealmEvent']>['kind'], potency: number) =>
-    expectAll(
-        realmEventIs(kind),
-        (r) => (r.lastRealmEvent?.potency === potency ? null : `potency ${r.lastRealmEvent?.potency}, expected ${potency}`),
-        (r) => ((r.elementReactionsThisFloor ?? 0) === 1 ? null : `reactions ${r.elementReactionsThisFloor}`)
-    );
 
 /**
  * The rooms written here, plus the rooms of the mechanic blocks (`src/mechanics/<name>/hall.ts`): a
@@ -4660,7 +4395,7 @@ const BASE_TEST_HALL_ROOMS: readonly TestHallRoom[] = assembleList<TestHallRoom>
             { step: { do: 'clear' }, says: 'the floor still clears', expect: statusIs('levelComplete') }
         ]
     }
-], MECHANIC_BLOCKS, (block) => BLOCK_HALL_ROOMS[block.id] ?? []);
+], MECHANIC_BLOCKS, (block) => BLOCK_HALL_ROOMS[block.id] ?? [], (room) => room.id);
 
 
 /**

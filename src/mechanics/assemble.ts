@@ -21,15 +21,21 @@ const blockById = (blocks: readonly MechanicBlock[]): Map<string, MechanicBlock>
 /**
  * An array registry: each slot becomes the block's items (none, one or several), then the items of
  * every block without a slot, in block order.
+ *
+ * With `keyOf`, a slot may name one item by its key (`mechanicBlockSlot(id, key)`), for a block whose
+ * items stood apart in the legacy list: each part slot becomes that one item, and the block's items
+ * no part names follow the legacy list, in block order.
  */
 export const assembleList = <T>(
     registry: string,
     legacy: ReadonlyArray<T | MechanicBlockSlot>,
     blocks: readonly MechanicBlock[],
-    itemsOf: (block: MechanicBlock) => readonly T[]
+    itemsOf: (block: MechanicBlock) => readonly T[],
+    keyOf?: (item: T) => string
 ): T[] => {
     const byId = blockById(blocks);
     const slotted = new Set<string>();
+    const parted = new Map<string, Set<string>>();
     const out: T[] = [];
     for (const entry of legacy) {
         if (!isMechanicBlockSlot(entry)) {
@@ -39,14 +45,29 @@ export const assembleList = <T>(
         const id = entry.mechanicBlockSlot;
         const block = byId.get(id);
         if (!block) throw new Error(`${registry}: a slot names ${id}, which has no block in src/mechanics`);
+        if (entry.part !== undefined) {
+            if (!keyOf) throw new Error(`${registry}: ${id} is slotted by part (${entry.part}), which this registry does not take`);
+            if (slotted.has(id)) throw new Error(`${registry}: ${id} is slotted whole and by parts`);
+            const parts = parted.get(id) ?? new Set<string>();
+            if (parts.has(entry.part)) throw new Error(`${registry}: ${id}'s part ${entry.part} is slotted twice`);
+            const item = itemsOf(block).find((candidate) => keyOf(candidate) === entry.part);
+            if (item === undefined) throw new Error(`${registry}: a slot names ${id}'s part ${entry.part}, which its block does not have`);
+            parts.add(entry.part);
+            parted.set(id, parts);
+            out.push(item);
+            continue;
+        }
         if (slotted.has(id)) throw new Error(`${registry}: ${id} is slotted twice`);
+        if (parted.has(id)) throw new Error(`${registry}: ${id} is slotted whole and by parts`);
         slotted.add(id);
         const items = itemsOf(block);
         if (items.length === 0) throw new Error(`${registry}: ${id} is slotted but its block puts nothing in this registry`);
         out.push(...items);
     }
     for (const block of blocks) {
-        if (!slotted.has(block.id)) out.push(...itemsOf(block));
+        if (slotted.has(block.id)) continue;
+        const parts = parted.get(block.id);
+        out.push(...(parts && keyOf ? itemsOf(block).filter((item) => !parts.has(keyOf(item))) : itemsOf(block)));
     }
     return out;
 };

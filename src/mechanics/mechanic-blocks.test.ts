@@ -59,6 +59,27 @@ describe('assembleList', () => {
         expect(assembleList('t', ['a', mechanicBlockSlot('board.one'), 'b'], [one, two], ids)).toEqual(['a', 'board.one', 'b', 'board.two']);
     });
 
+    describe('part slots', () => {
+        const items = (block: MechanicBlock) => (block.id === 'board.one' ? ['x', 'y', 'z'] : [block.id]);
+        const key = (item: string) => item;
+
+        it('puts each part where its slot is and appends the parts no slot names', () => {
+            const legacy = ['a', mechanicBlockSlot('board.one', 'y'), 'b', mechanicBlockSlot('board.one', 'x'), 'c'];
+            expect(assembleList('t', legacy, [one, two], items, key)).toEqual(['a', 'y', 'b', 'x', 'c', 'z', 'board.two']);
+        });
+
+        it('throws on a part the block does not have, a part slotted twice, or a block slotted whole and by parts', () => {
+            expect(() => assembleList('t', [mechanicBlockSlot('board.one', 'q')], [one], items, key)).toThrow(/does not have/u);
+            expect(() => assembleList('t', [mechanicBlockSlot('board.one', 'x'), mechanicBlockSlot('board.one', 'x')], [one], items, key)).toThrow(/slotted twice/u);
+            expect(() => assembleList('t', [mechanicBlockSlot('board.one', 'x'), mechanicBlockSlot('board.one')], [one], items, key)).toThrow(/whole and by parts/u);
+            expect(() => assembleList('t', [mechanicBlockSlot('board.one'), mechanicBlockSlot('board.one', 'x')], [one], items, key)).toThrow(/whole and by parts/u);
+        });
+
+        it('refuses a part slot in a registry without keys', () => {
+            expect(() => assembleList('t', [mechanicBlockSlot('board.one', 'x')], [one], items)).toThrow(/does not take/u);
+        });
+    });
+
     it('throws on a slot naming no block', () => {
         expect(() => assembleList('t', ['a', mechanicBlockSlot('board.one')], [], ids)).toThrow(/no block/);
     });
