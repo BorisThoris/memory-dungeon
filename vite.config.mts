@@ -8,6 +8,7 @@ import { buildContentSecurityPolicy } from './src/shared/content-security-policy
 /* Plain ESM helper (`.mjs`); no `allowJs` typings -- Vite load-time only. */
 // @ts-expect-error TS7016
 import { viteDevBlueprintApi } from './scripts/vite-dev-blueprint-api.mjs';
+import { E2E_MODE, e2eBundlePlugin } from './scripts/vite-e2e-bundle';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -65,6 +66,8 @@ export default defineConfig(({ mode }) => ({
         viteDevBlueprintApi(),
         pruneWipPublicAssetsFromBuild(),
         writeAssetManifest(),
+        /* The e2e bundle (`yarn e2e:build`): Playwright on a build, not the dev server; see the module. */
+        mode === E2E_MODE ? e2eBundlePlugin(__dirname, rendererOutDir) : null,
         react(),
         process.env.VITE_BUNDLE_ANALYZE === '1'
             ? visualizer({
@@ -121,7 +124,7 @@ export default defineConfig(({ mode }) => ({
             allow: [__dirname, fs.realpathSync(path.join(__dirname, 'node_modules'))]
         },
         watch: {
-            ignored: ['**/.vite-cache/**', '**/.codex-run/**', '**/output/**', '**/release/**', '**/dist/**', '**/dist-build/**', '**/dist-electron/**']
+            ignored: ['**/.vite-cache/**', '**/.codex-run/**', '**/output/**', '**/release/**', '**/dist/**', '**/dist-build/**', '**/dist-e2e*/**', '**/dist-electron/**']
         }
     },
     test: {

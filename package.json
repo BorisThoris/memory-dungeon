@@ -26,6 +26,7 @@
     "analyze:bundle": "cross-env VITE_BUNDLE_ANALYZE=1 VITE_OUT_DIR=dist-analyze vite build",
     "build:renderer:locked-dist": "cross-env VITE_SKIP_EMPTY_OUT_DIR=1 vite build",
     "build:renderer:alt-out": "cross-env VITE_OUT_DIR=dist-build vite build",
+    "e2e:build": "cross-env NODE_ENV=development VITE_OUT_DIR=dist-e2e VITE_KEEP_WIP_PUBLIC_ASSETS=1 vite build --mode e2e",
     "build:electron": "tsup --config tsup.config.ts",
     "build:electron:sourcemap": "cross-env ELECTRON_SOURCEMAP=1 tsup --config tsup.config.ts",
     "clean": "rimraf dist dist-build dist-electron release",

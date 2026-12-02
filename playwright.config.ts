@@ -56,6 +56,23 @@ const parsedPort = Number.parseInt(process.env.PLAYWRIGHT_PORT ?? '', 10);
 const port = Number.isFinite(parsedPort) && parsedPort > 0 ? parsedPort : 5173;
 const baseURL = `http://127.0.0.1:${port}`;
 
+/**
+ * PLAYWRIGHT_SERVE=preview runs the suites against the e2e bundle (`scripts/vite-e2e-bundle.ts`): one build,
+ * then `vite preview`, instead of the dev server's ~929 module requests per boot. Each port gets its own
+ * output directory so parallel agent sessions do not overwrite each other's build. E2E_SKIP_BUILD=1 reuses
+ * the last build (only after no source change).
+ */
+const servePreview = process.env.PLAYWRIGHT_SERVE === 'preview';
+const e2eOutDir = `dist-e2e-${port}`;
+const previewCommand = [
+    process.env.E2E_SKIP_BUILD === '1'
+        ? null
+        : `cross-env NODE_ENV=development VITE_OUT_DIR=${e2eOutDir} VITE_KEEP_WIP_PUBLIC_ASSETS=1 vite build --mode e2e --logLevel warn`,
+    `cross-env VITE_OUT_DIR=${e2eOutDir} vite preview --mode e2e --host 127.0.0.1 --port ${port} --strictPort`
+]
+    .filter(Boolean)
+    .join(' && ');
+
 
 const parsedWorkers = Number.parseInt(process.env.PLAYWRIGHT_WORKERS ?? '', 10);
 const workers = Number.isFinite(parsedWorkers) && parsedWorkers > 0 ? parsedWorkers : 1;
@@ -98,7 +115,7 @@ const config: PlaywrightTestConfig = {
         }
     ],
     webServer: {
-        command: `cross-env E2E_DISABLE_HMR=1 yarn vite --host 127.0.0.1 --port ${port} --strictPort`,
+        command: servePreview ? previewCommand : `cross-env E2E_DISABLE_HMR=1 yarn vite --host 127.0.0.1 --port ${port} --strictPort`,
         url: baseURL,
         reuseExistingServer: !process.env.CI,
         /** Cold caches / busy agents: avoid false failures while Vite prebundles (default 60s is tight). */

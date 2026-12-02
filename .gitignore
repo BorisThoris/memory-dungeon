@@ -6,6 +6,7 @@ node_modules/
 .codex-run/
 dist/
 dist-build/
+dist-e2e*/
 dist-electron/
 release/
 output/

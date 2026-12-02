@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { MutatorId, RunState } from './contracts';
-import { MUTATOR_CATALOG, hasMutator } from './mutators';
+import { MUTATOR_CATALOG } from './mechanics-encyclopedia';
+import { hasMutator } from './mutators';
 
 const MUTATOR_ID_SLUG = /^[a-z][a-z0-9_]*$/;
 
