@@ -6,6 +6,7 @@ import { getUiArtRows, MODE_CARD_ART, MODE_POSTER_KEYS } from './ui';
 import { getSceneSpriteSheetUrls } from './ui/sprites';
 import { getElementSceneArtUrls } from '../components/elementSceneArt';
 import { getRealmRoomArtUrls } from '../components/realmRoomArt';
+import { getRelicArtUrls } from './ui/relics/relicArt';
 import { offerSceneImage } from '../components/sceneBitmaps';
 
 type IdleWindow = Window &
@@ -147,6 +148,23 @@ export const preloadUiRasterImagesFully = async (timeoutMs = 6000): Promise<void
         }
     };
     await Promise.all(Array.from({ length: Math.min(4, urls.length) }, () => worker()));
+};
+
+/**
+ * The store stop's relic paintings (ST-7, `relicArt.ts`): 21 files of a few KB, loaded and decoded on two workers of
+ * their own beside the scene's, so they never queue behind its large room plates and land long before the board.
+ */
+export const preloadRelicArtImages = async (timeoutMs = 6000): Promise<void> => {
+    const urls = getRelicArtUrls();
+    let cursor = 0;
+    const worker = async (): Promise<void> => {
+        while (cursor < urls.length) {
+            const url = urls[cursor];
+            cursor += 1;
+            if (url) await loadAndDecodeRaster(url, timeoutMs);
+        }
+    };
+    await Promise.all(Array.from({ length: Math.min(2, urls.length) }, () => worker()));
 };
 
 export const preloadModePosterRasterImages = (): Promise<void> => {

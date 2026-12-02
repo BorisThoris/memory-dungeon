@@ -1,0 +1,96 @@
+/* ST-7, the stop's look: relic art in rarity frames, the price tag, the build rail, the synergy and what-if lines. */
+
+/* Rarity colours sit apart for every common colour vision (Okabe-Ito stone, sky blue, amber); the shape and pip
+   count say the same thing without the colour. */
+.frame { --rarity: #b9b2a6; --rarity-glow: #b9b2a630; position: relative; display: inline-grid; place-items: center; flex: 0 0 auto; width: 4.6rem; height: 4.6rem; box-sizing: border-box; border: 2px solid var(--rarity); border-radius: 0.35rem; background: radial-gradient(circle at 50% 40%, #2a3546, #10151e 75%); box-shadow: 0 0 0 1px #00000080, 0 0.3rem 0.9rem #00000070, inset 0 0 0.9rem var(--rarity-glow); }
+.frame[data-rarity='uncommon'] { --rarity: #56b4e9; --rarity-glow: #56b4e940; border-radius: 0; clip-path: polygon(0.7rem 0, calc(100% - 0.7rem) 0, 100% 0.7rem, 100% calc(100% - 0.7rem), calc(100% - 0.7rem) 100%, 0.7rem 100%, 0 calc(100% - 0.7rem), 0 0.7rem); border-width: 3px; }
+/* Cut corners clip the border; a second outline drawn inside keeps the cut edges ruled. */
+.frame[data-rarity='uncommon']::before { content: ''; position: absolute; inset: 3px; clip-path: inherit; border: 1px solid #56b4e9a0; pointer-events: none; }
+.frame[data-rarity='rare'] { --rarity: #e69f00; --rarity-glow: #e69f0050; border-style: double; border-width: 5px; border-radius: 0.2rem; }
+.frame[data-rarity='rare']::after { content: ''; position: absolute; inset: -6px; pointer-events: none; background:
+    radial-gradient(circle, #ffd27a 0 3px, transparent 3.5px) top left / 12px 12px no-repeat,
+    radial-gradient(circle, #ffd27a 0 3px, transparent 3.5px) top right / 12px 12px no-repeat,
+    radial-gradient(circle, #ffd27a 0 3px, transparent 3.5px) bottom left / 12px 12px no-repeat,
+    radial-gradient(circle, #ffd27a 0 3px, transparent 3.5px) bottom right / 12px 12px no-repeat; }
+.frame[data-size='rail'] { width: 3.4rem; height: 3.4rem; }
+.art { width: 100%; height: 100%; object-fit: cover; display: block; }
+.frame[data-art='glyph'] .art { width: 70%; height: 70%; }
+.pips { position: absolute; bottom: 0.2rem; left: 50%; display: flex; gap: 0.18rem; transform: translateX(-50%); padding: 0.1rem 0.25rem; border-radius: 0.5rem; background: #0b0f16d0; }
+.pips i { display: block; width: 0.38rem; height: 0.38rem; border-radius: 50%; background: var(--rarity); }
+.frame[data-rarity='uncommon'] .pips i { border-radius: 0; transform: rotate(45deg) scale(0.85); }
+.frame[data-rarity='rare'] .pips i { clip-path: polygon(50% 0, 61% 35%, 100% 38%, 68% 60%, 79% 100%, 50% 75%, 21% 100%, 32% 60%, 0 38%, 39% 35%); width: 0.5rem; height: 0.5rem; border-radius: 0; }
+
+/* An offer: the frame, the title and chips, the price tag. */
+.offer[data-rarity='uncommon'] { border-color: #56b4e980; }
+.offer[data-rarity='rare'] { border-color: #e69f00a0; background: linear-gradient(145deg, #e69f0024, transparent 55%), #171d27; }
+.offer[data-synergy='true'] { box-shadow: 0 0 0 1px #8fc39b70, 0 0 1.1rem #8fc39b22; }
+.offerHead { display: flex; align-items: flex-start; gap: 0.7rem; }
+.offerTitle { flex: 1; min-width: 0; }
+.offerTitle h4 { margin: 0.1rem 0 0; font-weight: 500; font-size: 1.05rem; line-height: 1.25; }
+.priceTag { position: relative; flex: 0 0 auto; margin-top: 0.1rem; margin-left: auto; padding: 0.22rem 0.55rem 0.22rem 0.85rem; color: #2a1d08; background: linear-gradient(#ffe2a0, #e2b45a); font-size: 0.85rem; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; clip-path: polygon(0.5rem 0, 100% 0, 100% 100%, 0.5rem 100%, 0 50%); }
+.priceTag::before { content: ''; position: absolute; left: 0.42rem; top: 50%; width: 0.22rem; height: 0.22rem; border-radius: 50%; background: #2a1d08; transform: translateY(-50%); }
+.priceTag[data-short='true'] { color: #f3e6cf; background: linear-gradient(#5d5345, #3e372e); }
+.priceTag[data-short='true']::before { background: #f3e6cf; }
+.tagInline { margin-left: 0.25rem; color: #ffdc85; font-variant-numeric: tabular-nums; }
+.synergy { display: flex; align-items: baseline; gap: 0.35rem; margin: 0.55rem 0 0 !important; padding: 0.25rem 0.5rem; border-left: 3px solid #8fc39b; background: #8fc39b18; color: #d4f0da !important; font-size: 0.82rem !important; flex: 0 0 auto !important; }
+.synergyMark { color: #8fc39b; }
+.whatIf { margin: 0 0 0.35rem !important; padding-left: 0.5rem; border-left: 3px dotted #d9bb80; color: #f2dfb6 !important; font-style: italic; font-size: 0.8rem !important; flex: 0 0 auto !important; }
+
+/* The build rail: held relics, one slot each, always in view above the shelves. */
+.rail { width: min(68rem, 100%); margin-inline: auto; padding: 0.45rem 0.6rem; box-sizing: border-box; border: 1px solid #82715360; border-radius: 0.6rem; background: #121821e0; }
+.railHead { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0.2rem 0.8rem; margin-bottom: 0.35rem; }
+.railHead h3 { margin: 0; font-size: 0.95rem; font-weight: 500; }
+.railHead span { color: #beb6ad; font-size: 0.75rem; }
+.railHint { flex: 1 1 18rem; }
+.railSlots { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
+.slot { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto; align-items: center; gap: 0.2rem 0.5rem; min-width: 0; padding: 0.3rem; border-radius: 0.45rem; background: #171d27; }
+.slot > span:first-child { grid-row: 1 / span 2; display: inline-flex; }
+.slotName { min-width: 0; overflow: hidden; font-size: 0.8rem; line-height: 1.25; color: #e4dbcd; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.slot[data-empty='true'] .slotName { color: #8f97a3; font-style: italic; }
+.slot button { padding: 0.3rem 0.5rem !important; font-size: 0.78rem !important; justify-self: start; }
+.emptyFrame { grid-row: 1 / span 2; width: 3.4rem; height: 3.4rem; box-sizing: border-box; border: 2px dashed #5a6270; border-radius: 0.35rem; }
+.slot[data-landing='true'] { outline: 2px solid #ffdc85; outline-offset: 1px; }
+
+/* The purchase: a copy of the bought relic's frame flies from its offer to its slot (none under reduced motion). */
+.flight { position: fixed; z-index: 40; margin: 0; pointer-events: none; transform-origin: 0 0; }
+
+/* Escape's question, over the sheet. */
+.confirmScrim { position: absolute; inset: 0; z-index: 30; display: grid; place-items: center; padding: 1rem; background: #05070bc0; }
+.confirm { width: min(26rem, 100%); padding: 1.1rem 1.2rem; box-sizing: border-box; border: 1px solid #c9a15d; border-radius: 0.6rem; background: #171d27; }
+.confirm h3 { margin: 0 0 0.4rem; font-weight: 500; font-size: 1.15rem; }
+.confirm p { margin: 0 0 0.9rem; font-size: 0.88rem; line-height: 1.5; color: #e4dbcd; }
+.confirmActions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.5rem; }
+
+/* A phone: the rail is one row of four framed relics, each with its Sell under it; the names stay for screen readers. */
+@media (max-width: 650px) {
+    .rail { padding: 0.35rem 0.45rem; }
+    .railHead { margin-bottom: 0.25rem; }
+    .railSlots { gap: 0.35rem; }
+    .slot { position: relative; grid-template-columns: minmax(0, 1fr); justify-items: center; padding: 0.25rem; }
+    .slot > span:first-child, .emptyFrame { grid-row: auto; }
+    .slotName { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .slot button { justify-self: stretch; padding: 0.2rem 0.25rem !important; font-size: 0.72rem !important; line-height: 1.2; }
+    .slot button .tagInline { display: block; margin-left: 0; }
+    .railHint { display: none; }
+    .frame { width: 3.8rem; height: 3.8rem; }
+    .frame[data-size='rail'] { width: 2.8rem; height: 2.8rem; }
+    .emptyFrame { width: 2.8rem; height: 2.8rem; }
+}
+/* A laptop's height: the rail's heading moves beside its slots, so the supplies start higher on the sheet. */
+@media (max-height: 800px) and (min-width: 651px) {
+    .rail { display: flex; align-items: center; gap: 0.8rem; padding-block: 0.3rem; }
+    .railHead { flex-direction: column; flex-wrap: nowrap; align-items: flex-start; margin: 0; }
+    .railSlots { flex: 1; min-width: 0; }
+    .slot { grid-template-columns: auto minmax(0, 1fr) auto; grid-template-rows: auto; padding: 0.2rem; }
+    .slot > span:first-child, .emptyFrame { grid-row: auto; }
+    .slot button { justify-self: end; }
+    .frame { width: 3.9rem; height: 3.9rem; }
+    .frame[data-size='rail'] { width: 2.9rem; height: 2.9rem; }
+    .emptyFrame { width: 2.9rem; height: 2.9rem; }
+    .railHint { display: none; }
+}
+@media (max-height: 500px) {
+    .rail { padding-block: 0.25rem; }
+    .railHead { display: none; }
+    .slotName { display: none; }
+}

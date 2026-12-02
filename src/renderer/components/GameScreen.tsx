@@ -2980,6 +2980,7 @@ const GameScreen = ({ achievements, run, suppressStatusOverlays = false }: GameS
                             sellRelicAtStop(id);
                         }}
                         onSetAside={setAsideAtStop}
+                        reduceMotion={reduceMotion}
                         onBuy={(id) => {
                             const before = useAppStore.getState().run;
                             playMenuOpen();

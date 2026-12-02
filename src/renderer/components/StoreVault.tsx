@@ -1,17 +1,23 @@
 import { COMPONENT_PROSE } from '../copy/componentProse';
 import { tr } from '../../shared/i18n';
-import { useEffect, useId, useRef, useState, type ReactElement } from 'react';
+import { useEffect, useId, useRef, useState, type MouseEvent, type ReactElement } from 'react';
 import type { FusionId, RunState } from '../../shared/contracts';
-import { canSellRelic, rerollPrice, runGold, storeOffer, type StoreItemId, type StoreOfferRow } from '../../shared/run-store-rules';
-import { canSetAsideRelic, relicSellValue, stopChoice } from '../../shared/stop-choice-rules';
+import { rerollPrice, runGold, storeOffer, type StoreItemId, type StoreOfferRow } from '../../shared/run-store-rules';
+import { canSetAsideRelic, stopChoice } from '../../shared/stop-choice-rules';
+import { STORE_LOOK_COPY } from '../copy/storeLook';
+import StoreBuildRail from './StoreBuildRail';
+import StoreRelicCard from './StoreRelicCard';
+import StoreFlight, { type StoreFlightPlan } from './StoreFlight';
+import { leaveNeedsAsking } from './storeLeave';
+import lookStyles from './StoreLook.module.css';
 import { useFocusLossRecovery } from '../a11y/focusLossRecovery';
 import { acquireToolbarRovingPause } from '../a11y/toolbarRoving';
 import { RELIC_RARITY_LABEL, STORE_SHEET_COPY } from '../copy/storeSheet';
 import { useModalFocusTrap } from '../hooks/useModalFocusTrap';
 import { storeWareGlyph } from './storeWareGlyphs';
 import styles from './Camp.module.css';
-import { availableFusions, awakeningDefinition, BUILD_PAYS_FROM, FUSION_PRICE, isSnowballRelicId, relicAwakens, relicScoreFactors, relicScoreMultiplier, snowballRelicTitle } from '../../shared/snowball-relic-rules';
-import { heldRelicIds, isRelicId, relicDefinition } from '../../shared/run-relic-rules';
+import { availableFusions, awakeningDefinition, BUILD_PAYS_FROM, FUSION_PRICE, relicAwakens, relicScoreFactors, relicScoreMultiplier, snowballRelicTitle } from '../../shared/snowball-relic-rules';
+import { isRelicId, relicDefinition } from '../../shared/run-relic-rules';
 import type { RelicId } from '../../shared/contracts';
 import { availableEvolutions, EVOLUTION_PRICE, evolutionRank } from '../../shared/relic-evolution-rules';
 import type { BlueprintId } from '../../shared/boss-reward-rules';
@@ -35,6 +41,8 @@ interface StoreVaultProps {
     onSell?: (id: RelicId) => void;
     /** Rules 113: sets a shelf relic aside for the next stop, or takes it back. */
     onSetAside?: (id: RelicId) => void;
+    /** ST-7: no purchase flight under reduced motion; the relic is simply in its slot. */
+    reduceMotion?: boolean;
 }
 
 const RARITY_LABEL = RELIC_RARITY_LABEL;
@@ -44,13 +52,19 @@ const RARITY_LABEL = RELIC_RARITY_LABEL;
  * run's seed, misses and tools, bought with the run's gold; Descend goes on. What the run's growing relics
  * multiply by now is read at the top, so a build is something the player watches climb.
  */
-const StoreVault = ({ run, floor, onBuy, onDescend, onEvolve, onFuse, onReroll, onSell, onSetAside }: StoreVaultProps): ReactElement => {
+const StoreVault = ({ run, floor, onBuy, onDescend, onEvolve, onFuse, onReroll, onSell, onSetAside, reduceMotion = false }: StoreVaultProps): ReactElement => {
     const rootRef = useRef<HTMLDivElement | null>(null);
     const spotsRef = useRef<HTMLDivElement | null>(null);
     const descendRef = useRef<HTMLButtonElement | null>(null);
+    const stayRef = useRef<HTMLButtonElement | null>(null);
     const titleId = useId();
     const subtitleId = useId();
+    const confirmTitleId = useId();
     const [receipt, setReceipt] = useState<StoreOfferRow | null>(null);
+    // ST-7: the bought relic's flight to the build rail, the slot it lands in, and Escape's question.
+    const [flight, setFlight] = useState<StoreFlightPlan | null>(null);
+    const [landing, setLanding] = useState<RelicId | null>(null);
+    const [asking, setAsking] = useState(false);
     const offer = storeOffer(run);
     const gold = runGold(run);
     const build = relicScoreFactors(run);
@@ -61,7 +75,8 @@ const StoreVault = ({ run, floor, onBuy, onDescend, onEvolve, onFuse, onReroll, 
     // Rules 113 (`stop-choice-rules.ts`): every stop a real choice.
     const choice = stopChoice(run);
     const reroll = choice ? rerollPrice(run) : 0;
-    const held = choice ? heldRelicIds(run) : [];
+    // ST-7: Escape asks first while gold is unspent and a shelf relic is affordable (`storeLeave.ts`).
+    const reachable = choice ? leaveNeedsAsking(offer) : null;
 
     useModalFocusTrap({
         containerRef: rootRef,
@@ -69,7 +84,9 @@ const StoreVault = ({ run, floor, onBuy, onDescend, onEvolve, onFuse, onReroll, 
         onDocumentKeyDown: (event) => {
             if (event.key === 'Escape' && !event.defaultPrevented && !event.repeat && !event.altKey && !event.ctrlKey && !event.metaKey) {
                 event.preventDefault();
-                onDescend();
+                if (asking) setAsking(false);
+                else if (reachable) setAsking(true);
+                else onDescend();
                 return true;
             }
             return false;
@@ -78,6 +95,20 @@ const StoreVault = ({ run, floor, onBuy, onDescend, onEvolve, onFuse, onReroll, 
     useEffect(() => {
         descendRef.current?.focus();
     }, []);
+    useEffect(() => {
+        if (asking) stayRef.current?.focus();
+        else if (rootRef.current?.contains(document.activeElement) !== true) descendRef.current?.focus();
+    }, [asking]);
+
+    const buy = (row: StoreOfferRow, event: MouseEvent<HTMLButtonElement>): void => {
+        // The offer's frame is measured before the purchase: once bought, the row leaves the shelf for the rail.
+        const from = event.currentTarget.closest('article')?.querySelector(`[data-offer-art="${row.id}"]`)?.getBoundingClientRect() ?? null;
+        if (!onBuy(row.id)) return;
+        setReceipt(row);
+        if (row.kind !== 'relic' || !isRelicId(row.id)) return;
+        setLanding(row.id);
+        setFlight(!reduceMotion && from ? { id: row.id, rarity: row.rarity, from } : null);
+    };
     useFocusLossRecovery(spotsRef, {
         selector: 'button',
         fallback: () => descendRef.current
@@ -99,6 +130,7 @@ const StoreVault = ({ run, floor, onBuy, onDescend, onEvolve, onFuse, onReroll, 
                     {tr`Interest +${interest} gold: the stop pays 1 for every ${STOP_INTEREST_PER} gold you hold as it opens, up to ${STOP_INTEREST_CAP}.`}
                 </p>
             ) : null}
+            {choice ? <StoreBuildRail landing={landing} onSell={onSell} run={run} /> : null}
             <div className={styles.scroll} ref={spotsRef} data-testid="store-rows">
                 {build.length > 0 ? (
                     <p className={styles.subtitle} data-testid="store-build">
@@ -138,14 +170,16 @@ const StoreVault = ({ run, floor, onBuy, onDescend, onEvolve, onFuse, onReroll, 
                         {kind === 'relic' && choice && onReroll ? (
                             <button data-testid="store-reroll" disabled={gold < reroll} type="button" onClick={onReroll}
                                 aria-label={tr`Reroll the shelf's relics for ${reroll} gold`}>
-                                {tr`Reroll · ${reroll} gold`}
+                                {STORE_LOOK_COPY.reroll} <span className={lookStyles.tagInline}>{STORE_LOOK_COPY.priceTag(reroll)}</span>
                             </button>
                         ) : null}</div>
-                    <div className={styles.grid} data-count={offer.filter(row => row.kind === kind).length}>{offer.filter(row => row.kind === kind).map(row =>
+                    <div className={styles.grid} data-count={offer.filter(row => row.kind === kind).length}>{offer.filter(row => row.kind === kind).map(row => row.rarity && choice ?
+                        <StoreRelicCard bodyId={`${titleId}-${row.id}`} key={row.id} onBuy={buy} onSetAside={onSetAside} row={row} run={run} /> :
                         <article className={styles.card} key={row.id} data-testid={`store-row-${row.id}`} data-maxed={row.blocked === 'max_rank'} data-set-aside={row.setAside === true}>
                             <div className={styles.cardHead}>
                                 <svg className={styles.ware} viewBox="0 0 40 40" aria-hidden="true">{storeWareGlyph(row.id)}</svg>
                                 <h4>{row.title}</h4>
+                                {choice ? <span className={lookStyles.priceTag} data-short={row.blocked === 'gold' ? 'true' : undefined} data-testid={`store-price-${row.id}`}>{STORE_LOOK_COPY.priceTag(row.price)}</span> : null}
                                 {row.rank !== undefined ? <span className={styles.rank} aria-label={tr`Rank ${row.rank} of 3`}>
                                     {[1, 2, 3].map(rank => <i key={rank} data-filled={rank <= row.rank!} />)}<span>{row.rank}/3</span>
                                 </span> : null}
@@ -166,7 +200,7 @@ const StoreVault = ({ run, floor, onBuy, onDescend, onEvolve, onFuse, onReroll, 
                                 <button aria-label={STORE_SHEET_COPY.buyAriaLabel(row)} aria-describedby={`${titleId}-${row.id}`}
                                     data-testid={`store-buy-${row.id}`} disabled={row.blocked !== null} type="button"
                                     onClick={() => { if (onBuy(row.id)) setReceipt(row); }}>
-                                    {row.blocked === 'max_rank' ? tr.s('Max rank') : row.blocked === 'owned' ? tr.s('Owned') : row.blocked === 'slots' ? tr.s('No slot') : tr`${row.rank === undefined ? tr.s('Buy') : row.rank ? tr.s('Upgrade') : tr.s('Unlock')} · ${row.price} gold`}
+                                    {row.blocked === 'max_rank' ? tr.s('Max rank') : row.blocked === 'owned' ? tr.s('Owned') : row.blocked === 'slots' ? tr.s('No slot') : choice && row.rank === undefined ? STORE_LOOK_COPY.buy : tr`${row.rank === undefined ? tr.s('Buy') : row.rank ? tr.s('Upgrade') : tr.s('Unlock')} · ${row.price} gold`}
                                 </button>
                                 {row.rarity && onSetAside && isRelicId(row.id) && canSetAsideRelic(row.id) ? (
                                     <button aria-pressed={row.setAside === true} data-testid={`store-set-aside-${row.id}`} type="button"
@@ -179,19 +213,6 @@ const StoreVault = ({ run, floor, onBuy, onDescend, onEvolve, onFuse, onReroll, 
                         </article>
                     )}</div>
                 </section>)}
-                {choice && held.length > 0 && onSell ? <section className={styles.section} aria-label={tr.s('Your relics')} data-testid="store-held">
-                    <div className={styles.sectionHead}><h3>{tr.s('Your relics')}</h3><span>{STORE_SHEET_COPY.sellHint}</span></div>
-                    <div className={styles.heldList}>{held.map((id) =>
-                        <div className={styles.held} key={id} data-testid={`store-held-${id}`}>
-                            <span>{isSnowballRelicId(id) ? snowballRelicTitle(run, id, relicDefinition(id).title) : relicDefinition(id).title}</span>
-                            <button data-testid={`store-sell-${id}`} disabled={!canSellRelic(run, id)} type="button"
-                                aria-label={tr`Sell ${relicDefinition(id).title} for ${relicSellValue(run, id)} gold`}
-                                onClick={() => onSell(id)}>
-                                {tr`Sell · ${relicSellValue(run, id)} gold`}
-                            </button>
-                        </div>
-                    )}</div>
-                </section> : null}
             </div>
             <footer className={styles.footer}>
                 <p aria-atomic="true" aria-live="polite" data-testid="store-receipt" role="status">
@@ -201,6 +222,19 @@ const StoreVault = ({ run, floor, onBuy, onDescend, onEvolve, onFuse, onReroll, 
                     {tr.s("Descend to floor")} {floor + 1} <span aria-hidden="true">→</span>
                 </button>
             </footer>
+            {flight ? <StoreFlight key={`${flight.id}-${flight.from.left}-${flight.from.top}`} onDone={() => setFlight(null)} plan={flight} rootRef={rootRef} /> : null}
+            {asking && reachable ? (
+                <div className={lookStyles.confirmScrim} data-testid="store-leave-confirm">
+                    <div aria-labelledby={confirmTitleId} aria-modal="true" className={lookStyles.confirm} role="alertdialog">
+                        <h3 id={confirmTitleId}>{STORE_LOOK_COPY.leaveTitle}</h3>
+                        <p>{STORE_LOOK_COPY.leaveBody(gold, reachable.title)}</p>
+                        <div className={lookStyles.confirmActions}>
+                            <button data-testid="store-leave-anyway" type="button" onClick={() => { setAsking(false); onDescend(); }}>{STORE_LOOK_COPY.leaveConfirm}</button>
+                            <button data-testid="store-leave-stay" ref={stayRef} type="button" onClick={() => setAsking(false)}>{STORE_LOOK_COPY.leaveStay}</button>
+                        </div>
+                    </div>
+                </div>
+            ) : null}
         </div>
     );
 };

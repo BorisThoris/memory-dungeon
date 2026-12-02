@@ -11,7 +11,7 @@ import {
 import { preloadCardRankOpentypeFont } from '../cardFace/opentypeCardRankFont';
 import { preloadTileTextureImages } from '../components/tileTextures';
 import type { GraphicsQualityPreset } from '../../shared/contracts';
-import { preloadUiRasterImagesFully } from './preloadStartupAssets';
+import { preloadRelicArtImages, preloadUiRasterImagesFully } from './preloadStartupAssets';
 
 /**
  * Everything a run touches, loaded and decoded before the board appears.
@@ -142,7 +142,8 @@ export const preloadRunAssets = (options: { graphicsQuality?: GraphicsQualityPre
     started = Promise.all([
         track('art', waitForCardArt(getAllCardIllustrationUrls())),
         track('tiles', preloadTileTextureImages()),
-        track('scene', preloadUiRasterImagesFully()),
+        // The room's plates, and the store stop's relic paintings on workers of their own (ST-7).
+        track('scene', Promise.all([preloadUiRasterImagesFully(), preloadRelicArtImages()])),
         track('sound', Promise.all([preloadSampledSfx(), preloadUiSfx()])),
         // The recorded loops, and the day's own pieces composed and rendered for this player (`dailyMusic.ts`).
         track('music', Promise.all([preloadGameplayMusic(), prepareDailyMusic()])),
