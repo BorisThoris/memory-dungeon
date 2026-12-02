@@ -103,21 +103,21 @@ export const MECHANIC_CENSUS_COUNTERS: Record<string, readonly string[]> = assem
     'hazard.looking_glass': mechanicBlockSlot('hazard.looking_glass'),
     'board.combo_heat_perks': ['heatPerkTurns'],
     'board.n_back_anchor': mechanicBlockSlot('board.n_back_anchor'),
-    'power.peek': ['peek'],
-    'power.shuffle': ['shuffle'],
-    'power.region_shuffle': ['regionShuffle'],
-    'power.undo_resolve': ['undo'],
+    'power.peek': mechanicBlockSlot('power.peek'),
+    'power.shuffle': mechanicBlockSlot('power.shuffle'),
+    'power.region_shuffle': mechanicBlockSlot('power.region_shuffle'),
+    'power.undo_resolve': mechanicBlockSlot('power.undo_resolve'),
     'inventory.peek_charge': ['peek'],
     'inventory.shuffle_charge': ['shuffle'],
     'inventory.region_shuffle_charge': ['regionShuffle'],
     'inventory.undo_charge': ['undo'],
 
     /* The setup pass (Gen 199): every mechanic a run setup puts on the board, and the traits. */
-    'power.flash_pair': ['flashPair'],
-    'power.wild_match': ['wildMatch'],
-    'power.tile_swap': ['tileSwap'],
-    'power.gambit': ['gambit'],
-    'power.pin': ['pin'],
+    'power.flash_pair': mechanicBlockSlot('power.flash_pair'),
+    'power.wild_match': mechanicBlockSlot('power.wild_match'),
+    'power.tile_swap': mechanicBlockSlot('power.tile_swap'),
+    'power.gambit': mechanicBlockSlot('power.gambit'),
+    'power.pin': mechanicBlockSlot('power.pin'),
     'inventory.flash_pair_charge': ['flashPair'],
     'inventory.wild_match_token': ['wildMatch'],
     'inventory.gambit_token': ['gambit'],
@@ -260,10 +260,7 @@ export const MECHANIC_CENSUS_EXEMPTIONS: Record<string, MechanicCensusExemption>
         reason: 'An Hourglass is dealt at the floor transition, which the floor census does not run, and its prize is gold the census players never count. The whole-run soak requires one caught and one run out, and two hall rooms walk the catch and the run-out.'
     },
     'hazard.colossus': mechanicBlockSlot('hazard.colossus'),
-    'power.ignition_zone': {
-        generation: 264,
-        reason: 'The Zone is ignited by the player at Inferno or better, and the census players never spend a combo on anything. The whole-run soak ignites it on half the turns it may, walks its flips and requires a Zone to open and to match a pair; the zone room walks the burn, the free flips, the resolve, the miss and the bonus.'
-    },
+    'power.ignition_zone': mechanicBlockSlot('power.ignition_zone'),
     'inventory.relics': {
         generation: 262,
         reason: 'Relics are only bought at the store and the census players never shop. The whole-run soak requires a relic to be bought, and the Deep Pockets and Long Look rooms walk their effects.'

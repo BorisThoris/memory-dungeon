@@ -472,60 +472,15 @@ export const CODEX_CORE_TOPICS: CodexCoreTopic[] = withBlockTopics('core', [
 
 /** Toolbar / store powers and related actions (one entry per major mechanic). */
 export const ENCYCLOPEDIA_POWER_TOPICS: readonly EncyclopediaTopic[] = withBlockTopics('power', [
-    {
-        id: 'power_zone',
-        title: tr.s('The Zone (Ignite)'),
-        description:
-            tr.s('At **Inferno** or better, with nothing face up, press **Ignite**. Your combo **burns to zero** and the Zone opens for **three pairs** (**four** at Legendary, one more for every ascension, six at most). Inside it, time stops: every card you turn **stays up** and **nothing resolves**. Turn the last allowed card, or press **Resolve**, and everything face up plays at once: every complete pair **matches first**, so the chain climbs and the pop widens through them; what is left is played as **misses**, two cards at a time, at full price from the bank (a lone leftover card costs nothing). On top, a Zone bonus of **100 × pairs matched²**. A perfect Zone leaves a fresh combo standing; a bad one costs what those cards would have cost as turns.')
-    },
-    {
-        id: 'power_full_shuffle',
-        title: tr.s('Full-board shuffle'),
-        description:
-            tr.s('Spends a shuffle charge to permute hidden tiles (rules may use weaker “rows only” shuffle). May incur shuffle score tax when enabled.')
-    },
-    {
-        id: 'power_region_shuffle',
-        title: tr.s('Row / region shuffle'),
-        description:
-            tr.s('Shuffles tiles within a single row (charges per run). Distinct from full-board shuffle.')
-    },
-    {
-        id: 'power_peek',
-        title: tr.s('Peek'),
-        description:
-            tr.s('Reveals a hidden tile briefly without committing a full flip sequence (charges). Peeking a findable shows it without claiming it. Useful for verification; still counts as a power where perfect-clear rules apply.')
-    },
-    {
-        id: 'power_pin',
-        title: tr.s('Pin tiles'),
-        description:
-            tr.s('Marks tiles to track mentally (pin budget per run; scholar contracts may cap total pins). Pins do **not** disqualify perfect clear by themselves.')
-    },
-    {
-        id: 'power_flash_pair',
-        title: tr.s('Flash pair'),
-        description:
-            tr.s('Briefly reveals a pair (practice / wild-style paths). Treated as a power for perfect-clear and FTUE tracking where applicable.')
-    },
-    {
-        id: 'power_undo_resolve',
-        title: tr.s('Undo (during resolve)'),
-        description:
-            tr.s('Cancels the pending mismatch/match window before it resolves, restoring flips (limited undos per floor). Counts as a power for perfect clear.')
-    },
-    {
-        id: 'power_gambit',
-        title: tr.s('Gambit (third flip)'),
-        description:
-            tr.s('Once per floor, after two flips, you may try a third card to complete a pair; a wrong gambit still costs a miss. Counts as a power for perfect clear when used. Resolve **feel** can differ from a normal two-flip miss when **Echo** is on—see **Resolve timing & echo**.')
-    },
-    {
-        id: 'power_wild',
-        title: tr.s('Wild / joker match'),
-        description:
-            tr.s('Special wild tile can pair with a real symbol under rules shown on the board. Wild use counts as a power for perfect-clear tracking.')
-    },
+    mechanicBlockSlot('power.ignition_zone'),
+    mechanicBlockSlot('power.shuffle'),
+    mechanicBlockSlot('power.region_shuffle'),
+    mechanicBlockSlot('power.peek'),
+    mechanicBlockSlot('power.pin'),
+    mechanicBlockSlot('power.flash_pair'),
+    mechanicBlockSlot('power.undo_resolve'),
+    mechanicBlockSlot('power.gambit'),
+    mechanicBlockSlot('power.wild_match'),
     {
         id: 'power_crucible',
         title: tr.s('Curios and the Crucible'),
