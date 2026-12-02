@@ -87,6 +87,13 @@ const config: PlaywrightTestConfig = {
      * startup, WebGL contexts, and route fixtures. Shards may opt into more workers through env.
      */
     fullyParallel: process.env.PLAYWRIGHT_FULLY_PARALLEL === '1',
+    /*
+     * 120 s, not Playwright's 30 s. A test that raises its own budget with `test.setTimeout` in its body
+     * only gets it once its fixtures exist, so on a loaded machine `newPage`/`newContext` hit the default
+     * 30 s first: those were most of the hall's failures (measured 2026-12-02, 30 rooms, load 27-49).
+     * A hung test still fails, two minutes later.
+     */
+    timeout: 120_000,
     workers,
     forbidOnly: Boolean(process.env.CI),
     retries: process.env.CI ? 2 : 0,

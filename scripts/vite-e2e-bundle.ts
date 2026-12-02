@@ -7,6 +7,12 @@
  * took 19-27 s on the dev server and 2.8-5.6 s on the build. The dev server's per-module requests are
  * what made parallel workers time out in `newPage` and made boots miss their 30 s budgets under load.
  *
+ * What it did not buy (same day, 30 test-hall rooms, two interleaved rounds, VM load 15-49 from other
+ * agents): one worker took 833/868 s on the dev server and 698/911 s on this bundle, a wash, because a
+ * room's time is its walkthrough, not its boot. Four and eight workers took 445-478 s and 293-414 s but
+ * failed 10-14 rooms, most in `newPage`/`newContext` under that load. So it stays opt-in
+ * (PLAYWRIGHT_SERVE=preview) until parallel runs are measured reliable on a quiet VM.
+ *
  * How it stays a drop-in for the dev server:
  * - It builds with `NODE_ENV=development` and `--mode e2e`, so `import.meta.env.DEV` stays true and
  *   every dev seam (`window.__memoryDungeonE2e`, `?hallRoom=`, `/__hall`) is in the bundle.
