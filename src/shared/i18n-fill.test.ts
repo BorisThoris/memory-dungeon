@@ -30,7 +30,7 @@ import {
  * The model is mocked; the last block holds the real catalogs to `--check`.
  */
 
-const extracted = (keys: string[], plurals: Record<string, { one: string; other: string }> = {}): ExtractedKeys => ({
+const extracted = (keys: string[], plurals: Record<string, { one: string; other: string; where?: string }> = {}): ExtractedKeys => ({
     keys: new Map(keys.map((key) => [key, ['src/x.ts:1']])),
     plurals: new Map(Object.entries(plurals)),
 });
