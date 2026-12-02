@@ -333,6 +333,23 @@ const codexTopicList = (encyclopedia: Encyclopedia, list: MechanicBlockCodexList
         featured_run: encyclopedia.ENCYCLOPEDIA_FEATURED_RUN_TOPICS
     })[list];
 
+/**
+ * Whether the copy is a locale key, or several joined end to end: an entry written as
+ * `tr.s('one paragraph. ') + tr.s('the next.')` is two keys, and its text is their concatenation.
+ */
+const composedOfKeys = (text: string, keys: Readonly<Record<string, string>>): boolean => {
+    if (Object.prototype.hasOwnProperty.call(keys, text)) return true;
+    const reachable = new Array<boolean>(text.length + 1).fill(false);
+    reachable[0] = true;
+    for (let start = 0; start < text.length; start += 1) {
+        if (!reachable[start]) continue;
+        for (let end = start + 1; end <= text.length; end += 1) {
+            if (!reachable[end] && Object.prototype.hasOwnProperty.call(keys, text.slice(start, end))) reachable[end] = true;
+        }
+    }
+    return reachable[text.length]!;
+};
+
 /** The `withBlockTopics(list, ...)` call each Codex list is written in, in mechanics-encyclopedia.ts. */
 const CODEX_LISTS: readonly MechanicBlockCodexList[] = ['core', 'power', 'scoring', 'settings', 'pickup_and_board', 'contract', 'featured_run'];
 
@@ -516,7 +533,7 @@ export const checkMechanicBlocks = async (root = ROOT): Promise<string[]> => {
         }
         for (const text of copy) {
             if (text.trim().length === 0) issues.push(`${block.id}: a Codex string is empty`);
-            else if (!text.includes(SCAFFOLD_MARK) && !(text in english)) issues.push(`${block.id}: the Codex string "${text.slice(0, 60)}" is not in src/locales/en.json: write it as tr.s('...') and run yarn i18n:extract`);
+            else if (!text.includes(SCAFFOLD_MARK) && !composedOfKeys(text, english)) issues.push(`${block.id}: the Codex string "${text.slice(0, 60)}" is not in src/locales/en.json: write it as tr.s('...') and run yarn i18n:extract`);
         }
     }
     if (encyclopedia && contracts) {
@@ -926,13 +943,20 @@ export const planMigration = (id: string, { root = ROOT, mutator, topic, see, co
     let hallText = read(root, hallPath);
     const hallSf = parse(hallPath, hallText);
     const topLevel = new Map<string, 'local' | string>();
+    /** Names the hall imports as types only, which a block's hall.ts imports as types too. */
+    const typeOnlyNames = new Set<string>(['TestHallRoom']);
     for (const statement of hallSf.statements) {
         if (ts.isVariableStatement(statement)) for (const declaration of statement.declarationList.declarations) if (ts.isIdentifier(declaration.name)) topLevel.set(declaration.name.text, 'local');
         if (ts.isFunctionDeclaration(statement) && statement.name) topLevel.set(statement.name.text, 'local');
         if (ts.isImportDeclaration(statement) && statement.importClause && ts.isStringLiteral(statement.moduleSpecifier)) {
             const from = statement.moduleSpecifier.text;
             const bindings = statement.importClause.namedBindings;
-            if (bindings && ts.isNamedImports(bindings)) for (const element of bindings.elements) topLevel.set(element.name.text, from);
+            if (bindings && ts.isNamedImports(bindings)) {
+                for (const element of bindings.elements) {
+                    topLevel.set(element.name.text, from);
+                    if (statement.importClause.isTypeOnly || element.isTypeOnly) typeOnlyNames.add(element.name.text);
+                }
+            }
         }
     }
     const kitExports = new Set(['tile', 'layout', 'room']);
@@ -1012,11 +1036,12 @@ export const planMigration = (id: string, { root = ROOT, mutator, topic, see, co
         files[hallPath] = ensureSlotImport(hallText, hallPath);
     }
     if (moved.length > 0) {
-        const importLines = new Map<string, Set<string>>([['../../shared/test-hall-rooms', new Set(['type TestHallRoom'])]]);
+        const importLines = new Map<string, Set<string>>([['../../shared/test-hall-rooms', new Set(['TestHallRoom'])]]);
         for (const room of moved) for (const [from, names] of room.imports) importLines.set(from, new Set([...(importLines.get(from) ?? []), ...names]));
         const header = [...importLines].map(([from, names]) => {
-            const list = [...names].sort();
-            return list.length === 1 && list[0]!.startsWith('type ') ? `import type { ${list[0]!.slice(5)} } from '${from}';` : `import { ${list.join(', ')} } from '${from}';`;
+            const list = [...names].sort((a, b) => a.localeCompare(b));
+            if (list.every((name) => typeOnlyNames.has(name))) return `import type { ${list.join(', ')} } from '${from}';`;
+            return `import { ${list.map((name) => (typeOnlyNames.has(name) ? `type ${name}` : name)).join(', ')} } from '${from}';`;
         });
         files[`${blockDir}/hall.ts`] = `${header.join('\n')}\n\n/** ${node.label}'s rooms in the test hall, moved out of test-hall-rooms.ts by \`yarn mechanics:migrate\`. */\nexport const rooms: readonly TestHallRoom[] = [\n    ${moved.map((room) => room.text).join(',\n    ')}\n];\n`;
         notes.push(`${hallPath}: moved the room(s) ${moved.map((room) => room.id).join(', ')} into ${blockDir}/hall.ts and left ${together ? `${slot} where the first stood` : 'a part slot where each stood'}`);
