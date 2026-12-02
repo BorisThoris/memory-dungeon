@@ -58,27 +58,27 @@ const ROOT = resolve(import.meta.dirname, '..');
  * one of these carried an exemption saying the census stopped at floor 24.
  */
 export const MECHANIC_DEEP_CENSUS_COUNTERS: Record<string, readonly string[]> = assembleRecord<readonly string[]>('the deep census map', {
-    'hazard.keeper': ['deep.keeperSwaps'],
-    'hazard.cartographer': ['deep.cartographerTurns'],
-    'hazard.warden': ['deep.wardenRedeals'],
-    'board.masks': ['deep.masksDropped'],
-    'board.sleepers': ['deep.sleepersWoken'],
-    'board.spiral': ['deep.spiralRings'],
-    'board.dread_composition': ['deep.dreadBuys'],
+    'hazard.keeper': mechanicBlockSlot('hazard.keeper'),
+    'hazard.cartographer': mechanicBlockSlot('hazard.cartographer'),
+    'hazard.warden': mechanicBlockSlot('hazard.warden'),
+    'board.masks': mechanicBlockSlot('board.masks'),
+    'board.sleepers': mechanicBlockSlot('board.sleepers'),
+    'board.spiral': mechanicBlockSlot('board.spiral'),
+    'board.dread_composition': mechanicBlockSlot('board.dread_composition'),
     // 2026-10-24: with each seed's realm, a Depth that walks the ladder, Endless past the Warden and a player
     // who presses the verbs, the deep census reaches the rest of the pack.
-    'board.fold': ['deep.foldFloors'],
-    'board.match_rule': ['deep.matchRuleFloors'],
-    'board.flurry': ['deep.flurryGrabs'],
-    'board.layers': ['deep.layerFloors'],
-    'progression.dread': ['deep.dreadAwake'],
-    'board.learned_rule': ['deep.learnedRules'],
-    'progression.depths': ['deep.depthRules'],
-    'hazard.endless_rent': ['deep.rentOwed'],
-    'progression.boss_reward': ['deep.bossRewards'],
-    'power.hold': ['deep.holdReleases'],
-    'power.carve': ['deep.carvesSpent'],
-    'power.reprise': ['deep.reprises']
+    'board.fold': mechanicBlockSlot('board.fold'),
+    'board.match_rule': mechanicBlockSlot('board.match_rule'),
+    'board.flurry': mechanicBlockSlot('board.flurry'),
+    'board.layers': mechanicBlockSlot('board.layers'),
+    'progression.dread': mechanicBlockSlot('progression.dread'),
+    'board.learned_rule': mechanicBlockSlot('board.learned_rule'),
+    'progression.depths': mechanicBlockSlot('progression.depths'),
+    'hazard.endless_rent': mechanicBlockSlot('hazard.endless_rent'),
+    'progression.boss_reward': mechanicBlockSlot('progression.boss_reward'),
+    'power.hold': mechanicBlockSlot('power.hold'),
+    'power.carve': mechanicBlockSlot('power.carve'),
+    'power.reprise': mechanicBlockSlot('power.reprise')
 }, MECHANIC_BLOCKS, (block) => ('deepCounters' in block.census ? [block.id, block.census.deepCounters] : null));
 
 /**
@@ -86,48 +86,48 @@ export const MECHANIC_DEEP_CENSUS_COUNTERS: Record<string, readonly string[]> = 
  * (`mechanic.ts` in `src/mechanics`); a migrated mechanic leaves a `mechanicBlockSlot`.
  */
 export const MECHANIC_CENSUS_COUNTERS: Record<string, readonly string[]> = assembleRecord<readonly string[]>('the census map', {
-    'board.chain_chunk_fever': ['chunkBreaks', 'chunkPairsDropped', 'feverBreaks'],
-    'board.cleanup': ['matchResolutions'],
-    'core.board_turn_resolution': ['matchResolutions'],
-    'economy.score_and_rewards': ['recallMatches'],
-    'findable.score_glint': ['findablesClaimed'],
-    'objective.floor_clear': ['matchResolutions'],
-    'stats.session_tracking': ['recallMistakes'],
+    'board.chain_chunk_fever': mechanicBlockSlot('board.chain_chunk_fever'),
+    'board.cleanup': mechanicBlockSlot('board.cleanup'),
+    'core.board_turn_resolution': mechanicBlockSlot('core.board_turn_resolution'),
+    'economy.score_and_rewards': mechanicBlockSlot('economy.score_and_rewards'),
+    'findable.score_glint': mechanicBlockSlot('findable.score_glint'),
+    'objective.floor_clear': mechanicBlockSlot('objective.floor_clear'),
+    'stats.session_tracking': mechanicBlockSlot('stats.session_tracking'),
     // Gen 216: countable since the run census shipped at Gen 207; see the exemption note below.
-    'objective.featured_streak': ['featuredStreak'],
-    'hazard.magpie_thief': ['magpieThefts'],
-    'hazard.restless_floor': ['restlessDrifts'],
-    'hazard.skittish_cards': ['skittishFlinches'],
-    'board.wanderers': ['wandererSteps'],
+    'objective.featured_streak': mechanicBlockSlot('objective.featured_streak'),
+    'hazard.magpie_thief': mechanicBlockSlot('hazard.magpie_thief'),
+    'hazard.restless_floor': mechanicBlockSlot('hazard.restless_floor'),
+    'hazard.skittish_cards': mechanicBlockSlot('hazard.skittish_cards'),
+    'board.wanderers': mechanicBlockSlot('board.wanderers'),
     'board.lantern_light': mechanicBlockSlot('board.lantern_light'),
-    'hazard.looking_glass': ['lookingGlassTurns'],
-    'board.combo_heat_perks': ['heatPerkTurns'],
-    'board.n_back_anchor': ['anchorClaims'],
-    'power.peek': ['peek'],
-    'power.shuffle': ['shuffle'],
-    'power.region_shuffle': ['regionShuffle'],
-    'power.undo_resolve': ['undo'],
-    'inventory.peek_charge': ['peek'],
-    'inventory.shuffle_charge': ['shuffle'],
-    'inventory.region_shuffle_charge': ['regionShuffle'],
-    'inventory.undo_charge': ['undo'],
+    'hazard.looking_glass': mechanicBlockSlot('hazard.looking_glass'),
+    'board.combo_heat_perks': mechanicBlockSlot('board.combo_heat_perks'),
+    'board.n_back_anchor': mechanicBlockSlot('board.n_back_anchor'),
+    'power.peek': mechanicBlockSlot('power.peek'),
+    'power.shuffle': mechanicBlockSlot('power.shuffle'),
+    'power.region_shuffle': mechanicBlockSlot('power.region_shuffle'),
+    'power.undo_resolve': mechanicBlockSlot('power.undo_resolve'),
+    'inventory.peek_charge': mechanicBlockSlot('inventory.peek_charge'),
+    'inventory.shuffle_charge': mechanicBlockSlot('inventory.shuffle_charge'),
+    'inventory.region_shuffle_charge': mechanicBlockSlot('inventory.region_shuffle_charge'),
+    'inventory.undo_charge': mechanicBlockSlot('inventory.undo_charge'),
 
     /* The setup pass (Gen 199): every mechanic a run setup puts on the board, and the traits. */
-    'power.flash_pair': ['flashPair'],
-    'power.wild_match': ['wildMatch'],
-    'power.tile_swap': ['tileSwap'],
-    'power.gambit': ['gambit'],
-    'power.pin': ['pin'],
-    'inventory.flash_pair_charge': ['flashPair'],
-    'inventory.wild_match_token': ['wildMatch'],
-    'inventory.gambit_token': ['gambit'],
-    'board.wild_joker_tile': ['wildMatch'],
-    'mode.wild_run': ['wildMatch'],
-    'progression.run_setup': ['wildMatch'],
-    'trait.echo': ['trait.echo'],
-    'trait.heavy': ['trait.heavy'],
-    'trait.conduit': ['trait.conduit'],
-    'trait.stasis': ['trait.stasis']
+    'power.flash_pair': mechanicBlockSlot('power.flash_pair'),
+    'power.wild_match': mechanicBlockSlot('power.wild_match'),
+    'power.tile_swap': mechanicBlockSlot('power.tile_swap'),
+    'power.gambit': mechanicBlockSlot('power.gambit'),
+    'power.pin': mechanicBlockSlot('power.pin'),
+    'inventory.flash_pair_charge': mechanicBlockSlot('inventory.flash_pair_charge'),
+    'inventory.wild_match_token': mechanicBlockSlot('inventory.wild_match_token'),
+    'inventory.gambit_token': mechanicBlockSlot('inventory.gambit_token'),
+    'board.wild_joker_tile': mechanicBlockSlot('board.wild_joker_tile'),
+    'mode.wild_run': mechanicBlockSlot('mode.wild_run'),
+    'progression.run_setup': mechanicBlockSlot('progression.run_setup'),
+    'trait.echo': mechanicBlockSlot('trait.echo'),
+    'trait.heavy': mechanicBlockSlot('trait.heavy'),
+    'trait.conduit': mechanicBlockSlot('trait.conduit'),
+    'trait.stasis': mechanicBlockSlot('trait.stasis')
 }, MECHANIC_BLOCKS, (block) => ('counters' in block.census ? [block.id, block.census.counters] : null));
 
 /**
@@ -188,154 +188,43 @@ export const MECHANIC_CENSUS_EXEMPTION_SWEEP_GENERATION = 217;
  * The other eight arguments held, and are restated in current terms rather than left as they were.
  */
 export const MECHANIC_CENSUS_EXEMPTIONS: Record<string, MechanicCensusExemption> = assembleRecord<MechanicCensusExemption>('the census exemptions', {
-    'core.gameplay_commands': {
-        generation: 217,
-        reason: 'The command bus every other mechanic runs on, so every counter in the census is already a count of it; a row of its own would be the census counting itself.'
-    },
-    'feedback.gameplay_hud': {
-        generation: 217,
-        reason: 'A projection of the run rather than an event in it. Its coverage gate is the HUD reach test, which holds every feedback branch to an announcement the game can actually produce.'
-    },
-    'persistence.run_summary': {
-        generation: 217,
-        reason: 'Written once when a run ends, and no censused run ends: all ten reference runs reach the floor cap at 24 without a game over, so there is no summary for the census to see. The save-field policy gate covers the shape instead.'
-    },
-    'phase.memorize': {
-        generation: 217,
-        reason: 'Every floor opens with it, so a counter would read 1.00 on every row and prove nothing. What can be pressed is pressed: the mutator-effect audit moves the window and requires the change to show.'
-    },
-    'progression.run_flow': {
-        generation: 217,
-        reason: 'The frame the census itself steps, so it cannot observe the thing stepping it. The endless simulation clearing 1.00 of floors at every miss rate is what stands behind it instead.'
-    },
-    'safety.softlock_fairness': {
-        generation: 217,
-        reason: 'A guarantee rather than an occurrence: a counter would read zero on a healthy game and zero on a broken one. Its gate is the softlock seed sweep, which proves it never fails.'
-    },
-    'simulation.build_evaluation': {
-        generation: 217,
-        reason: 'A tool for tuning the game rather than a rule inside it; it feeds the long-run depth gate, so a broken evaluator fails a gate rather than quietly agreeing with whatever it is asked.'
-    },
-    'simulation.gameplay_replay': {
-        generation: 217,
-        reason: 'A tool for verifying the game rather than a rule inside it; its own gate is the 384-step deterministic, schema-clean run.'
-    },
-    'inventory.contract_loadout': {
-        generation: 217,
-        reason: 'Chosen at run creation and unchanged by any floor, and no census pass takes a contract - so the census could only ever report it absent. What it gates is censused: the shuffle charges it forbids each carry a row.'
-    },
-    'economy.miss_bank': {
-        generation: 262,
-        reason: 'Every run has it and the census never ends one: its reference runs reach the floor cap. What proves grants happen and hold their rules is the whole-run soak, which checks the cap and the three-floor shelf on every action and requires grants to occur.'
-    },
-    'economy.gold': {
-        generation: 262,
-        reason: 'Paid at every floor clear, so a floor counter would read the clear rate back. The whole-run soak requires gold to be earned and holds every purchase to its exact price.'
-    },
-    'progression.store_stop': {
-        generation: 262,
-        reason: 'The census players never shop, so a row would read zero on a working store. The whole-run soak shops at every stop it reaches, rerolls, sells and sets aside and counts each, and the store-stop, stop-reroll, stop-sell, stop-hold and stop-synergy hall rooms walk them.'
-    },
-    'power.bomb': {
-        generation: 262,
-        reason: 'Bombs are only bought at the store and the census players never shop. The whole-run soak throws them and requires one to land; two test hall rooms walk the aim and the last-pair guard.'
-    },
-    'inventory.relic_evolutions': {
-        generation: 295,
-        reason: 'Retired from rules 116: no new run offers an evolution and no blueprint drops, so the deep census counter that watched them was removed. A run begun before keeps them; the soak requires that none is bought and no blueprint drops at rules 116, and the evolution-at-camp and no-evolution-at-116 rooms walk both sides.'
-    },
-    'inventory.rarity_ranks': {
-        generation: 295,
-        reason: 'Ranked offers are only bought at the store and the census players never shop. The whole-run soak counts the ranked relics bought by rarity and holds each purchase to its offer, and the stop-rarity-rank and stop-no-held-ranks rooms walk the offer and the missing ranks row.'
-    },
-    'power.sweep': {
-        generation: 294,
-        reason: 'Sweeps are only bought at the store and the census players never shop. The whole-run soak buys and spends them and requires both, and the sweep, sweep-last-pair and sweep-no-pair hall rooms walk the pick and the guards.'
-    },
-    'power.inscribe': {
-        generation: 294,
-        reason: 'Inscriptions are only bought at the store and ask for pairs the player has turned, which the census players never track. The whole-run soak buys and spends them and requires both, and the inscribe and inscribe-unseen rooms walk the mark and its refusals.'
-    },
-    'hazard.void_spew': {
-        generation: 264,
-        reason: 'The void needs a combo of Inferno or better to die on a miss, and the floor census starts every floor cold. The whole-run soak requires the void to spit, and the void-spew room walks the new pairs, the reshuffle and the matched count.'
-    },
-    'board.turncoat_pair': {
-        generation: 265,
-        reason: 'Retired from rules 108: no new run deals a Turncoat, and the whole-run soak now requires that none is ever dealt. A run begun before keeps dealing it at the floor transition from floor five; its three soak invariants still hold over any that stands, and the turncoat room walks every kind of turn.'
-    },
-    'findable.hourglass_pair': {
-        generation: 265,
-        reason: 'An Hourglass is dealt at the floor transition, which the floor census does not run, and its prize is gold the census players never count. The whole-run soak requires one caught and one run out, and two hall rooms walk the catch and the run-out.'
-    },
-    'hazard.colossus': {
-        generation: 265,
-        reason: 'The Colossus stands only on boss floors and its cycle is the deck the realm dealt; the floor census builds realm-free floors with no boss tag. The whole-run soak requires one to be felled and one to split, and the colossus room walks the hit, the chip, the turn of element and the split.'
-    },
-    'power.ignition_zone': {
-        generation: 264,
-        reason: 'The Zone is ignited by the player at Inferno or better, and the census players never spend a combo on anything. The whole-run soak ignites it on half the turns it may, walks its flips and requires a Zone to open and to match a pair; the zone room walks the burn, the free flips, the resolve, the miss and the bonus.'
-    },
-    'inventory.relics': {
-        generation: 262,
-        reason: 'Relics are only bought at the store and the census players never shop. The whole-run soak requires a relic to be bought, and the Deep Pockets and Long Look rooms walk their effects.'
-    },
-    'inventory.deciding_relics': {
-        generation: 294,
-        reason: 'The rules-109, rules-112 and rules-114 relics act only once bought at the stop, and the census players never shop. Their own hall rooms walk each one that ships at two seeds (the trait relics of rules 114 on boards that carry the trait they read, since the census deals traits only from floor 4), the unit tests hold the once-a-floor limits and the cap and keep the eleven held-back pool relics tested off the shelf, the whole-run soak buys every ready one, and the relic-value soak gifts each one and counts its triggers.'
-    },
-    'board.element_groups': {
-        generation: 267,
-        reason: 'A cast happens on realm floors and the census builds realm-free floors to measure the pair curve. The whole-run soak counts casts and requires them, and was used to set the holds (popped groups only, one card, one turn of frost); four test hall rooms walk fire, water, frost and grove.'
-    },
-    'board.realm_sway': {
-        generation: 266,
-        reason: 'The sway lives on realm floors and the census builds realm-free floors to measure the pair curve. The whole-run soak counts tips across its runs and requires one to happen, and the sway room in the test hall walks a tip, a lean from nothing and a miss wiping it.'
-    },
-    'board.realm_weather': {
-        generation: 265,
-        reason: 'The census builds each floor fresh with no realm, because it measures the pair curve and the par it is judged against. The whole-run soak plays every realm through its doors, requires weather, frostbite, a raging backlash, a doused fire and a cut vine to happen, and checks after every action that a turnable pair remains; a test hall room walks each realm.'
-    },
-    'findable.meteor_shard': {
-        generation: 268,
-        reason: 'The census counts findables claimed as one channel and the shard is one of two kinds in it; the whole-run soak claims shards across its runs, and the item-drop tests read a claimed shard off the journal.'
-    },
-    'inventory.meteor_charge': {
-        generation: 268,
-        reason: 'The census players never spend a meteor, which is aimed by the player. Its strike is covered by the meteor rules and the item-effects tests, which check the impact recipe, its timing and its trauma.'
-    },
-    'board.element_alchemy': {
-        generation: 268,
-        reason: 'Alchemy answers elements on realm floors, and the census builds realm-free floors to measure the pair curve. The whole-run soak counts empowered and neutralized cards across its runs and requires both, and the kin and counter rooms in the test hall walk a card drinking frost and paying for it and a fire card melting a frostbite.'
-    },
-    'findable.curio': {
-        generation: 270,
-        reason: 'A Curio is a score glint turned over by its own roll, and the census counts findables claimed as one channel. The whole-run soak requires Curios to be claimed across its runs, and the curio room in the test hall walks a claim putting a crucible in hand.'
-    },
-    'inventory.crucible_charge': {
-        generation: 270,
-        reason: 'Crucibles come only from Curios and are aimed by the player; the census players never spend one. The whole-run soak uses every crucible it is given and holds each to one charge and one more pair gone, and two hall rooms walk the melt and the last-pair guard.'
-    },
-    'inventory.storm_glass_charge': {
-        generation: 271,
-        reason: 'Storm glasses come only from Curios and are broken by the player; the census players never spend one. The whole-run soak breaks every glass it is given and holds each to one charge with the weather clock untouched, and two hall rooms walk a called springtide and the glass dark off a realm.'
-    },
-    'inventory.still_bell_charge': {
-        generation: 272,
-        reason: 'Still bells come only from Curios and are rung by the player when the realm holds cards; the census players never ring one. The whole-run soak rings every bell it can and holds each to one charge with the clock untouched, and two hall rooms walk a thaw answered by a blizzard and a bell with nothing to free.'
-    },
-    'board.element_resonance': {
-        generation: 269,
-        reason: 'Resonance, the streak and the reactions live on realm floors, and the census builds realm-free floors to measure the pair curve. The whole-run soak requires a reaction, a stack past five, a card holding more than one charge and a realm deeper than the old cap of three, and checks every turn that a reaction spent a primed streak; eight test hall rooms walk the stacks, each of the six reactions and a deep realm striking back.'
-    },
-    'economy.realm_travel': {
-        generation: 265,
-        reason: 'The doors open between floors and the census never walks the stairs through them. The whole-run soak takes a door at every clear and checks that the next floor is built in the realm it walked into and that the realm a floor ended in is always offered.'
-    },
-    'inventory.mutator_loadout': {
-        generation: 217,
-        reason: 'Not a run setup - the schedule hands a different mutator to every floor - but a per-floor selection rather than an event, and the census counts what accumulates within a floor. Its accountability is the mutator-effect audit, which presses all ten and requires each to move a channel a player could notice.'
-    }
+    'core.gameplay_commands': mechanicBlockSlot('core.gameplay_commands'),
+    'feedback.gameplay_hud': mechanicBlockSlot('feedback.gameplay_hud'),
+    'persistence.run_summary': mechanicBlockSlot('persistence.run_summary'),
+    'phase.memorize': mechanicBlockSlot('phase.memorize'),
+    'progression.run_flow': mechanicBlockSlot('progression.run_flow'),
+    'safety.softlock_fairness': mechanicBlockSlot('safety.softlock_fairness'),
+    'simulation.build_evaluation': mechanicBlockSlot('simulation.build_evaluation'),
+    'simulation.gameplay_replay': mechanicBlockSlot('simulation.gameplay_replay'),
+    'inventory.contract_loadout': mechanicBlockSlot('inventory.contract_loadout'),
+    'economy.miss_bank': mechanicBlockSlot('economy.miss_bank'),
+    'economy.gold': mechanicBlockSlot('economy.gold'),
+    'progression.store_stop': mechanicBlockSlot('progression.store_stop'),
+    'power.bomb': mechanicBlockSlot('power.bomb'),
+    'inventory.relic_evolutions': mechanicBlockSlot('inventory.relic_evolutions'),
+    'inventory.rarity_ranks': mechanicBlockSlot('inventory.rarity_ranks'),
+    'power.sweep': mechanicBlockSlot('power.sweep'),
+    'power.inscribe': mechanicBlockSlot('power.inscribe'),
+    'hazard.void_spew': mechanicBlockSlot('hazard.void_spew'),
+    'board.turncoat_pair': mechanicBlockSlot('board.turncoat_pair'),
+    'findable.hourglass_pair': mechanicBlockSlot('findable.hourglass_pair'),
+    'hazard.colossus': mechanicBlockSlot('hazard.colossus'),
+    'power.ignition_zone': mechanicBlockSlot('power.ignition_zone'),
+    'inventory.relics': mechanicBlockSlot('inventory.relics'),
+    'inventory.deciding_relics': mechanicBlockSlot('inventory.deciding_relics'),
+    'board.element_groups': mechanicBlockSlot('board.element_groups'),
+    'board.realm_sway': mechanicBlockSlot('board.realm_sway'),
+    'board.realm_weather': mechanicBlockSlot('board.realm_weather'),
+    'findable.meteor_shard': mechanicBlockSlot('findable.meteor_shard'),
+    'inventory.meteor_charge': mechanicBlockSlot('inventory.meteor_charge'),
+    'board.element_alchemy': mechanicBlockSlot('board.element_alchemy'),
+    'findable.curio': mechanicBlockSlot('findable.curio'),
+    'inventory.crucible_charge': mechanicBlockSlot('inventory.crucible_charge'),
+    'inventory.storm_glass_charge': mechanicBlockSlot('inventory.storm_glass_charge'),
+    'inventory.still_bell_charge': mechanicBlockSlot('inventory.still_bell_charge'),
+    'board.element_resonance': mechanicBlockSlot('board.element_resonance'),
+    'economy.realm_travel': mechanicBlockSlot('economy.realm_travel'),
+    'inventory.mutator_loadout': mechanicBlockSlot('inventory.mutator_loadout')
 }, MECHANIC_BLOCKS, (block) => ('exemption' in block.census ? [block.id, block.census.exemption] : null));
 
 /*

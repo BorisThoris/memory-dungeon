@@ -1,10 +1,10 @@
-import { canCashIn, cashInCombo, runComboPot, type ComboPot } from './combo-cash-in-rules';
+import { canCashIn, cashInCombo } from './combo-cash-in-rules';
 import { earnedFeats, FEATS, type FeatId } from './feat-unlocks';
 import { canCarve, carve } from './carve-rules';
 import type { CarveDirection, FusionId, RelicId } from './contracts';
-import { applyStillBell, canRingStillBell } from './still-bell-rules';
+import { applyStillBell } from './still-bell-rules';
 import { takeMisersPurse } from './misers-purse-rules';
-import { applyStormGlass, canBreakStormGlass } from './storm-glass-rules';
+import { applyStormGlass } from './storm-glass-rules';
 import { applyCrucible, crucibleTargetTileId } from './crucible-rules';
 import {
     applyBomb,
@@ -16,23 +16,22 @@ import {
     bombTargetTileId,
     cancelResolvingWithUndo
 } from './board-power-actions';
-import { inspectRunFairness } from './board-inspection';
-import type { ColossusState, RunState, Tile, TileSuit, TileTraitKind } from './contracts';
-import { colossusElement, raiseColossus } from './colossus-rules';
+import type { RunState, Tile, TileTraitKind } from './contracts';
+import { raiseColossus } from './colossus-rules';
 import { togglePinnedTile } from './board-power-state';
 import { countFindablePairs } from './board-tile-generation-rules';
-import { CHAOS_MUTATORS, pickFloorScheduleEntry } from './floor-mutator-schedule';
+import { CHAOS_MUTATORS } from './floor-mutator-schedule';
 import { FLOOR_CURIOS, MIN_CURIO_MEMORIZE_MS } from './floor-curio-rules';
 import { greetFloorCurio } from './floor-curio-greeting-rules';
 import { advanceToNextLevel, createNewRun, finishMemorizePhase, flipTile, resolveBoardTurn } from './game';
-import { FLURRY_FROM, flurryPress } from './flurry-rules';
+import { flurryPress } from './flurry-rules';
 import { canAimMeteor, callMeteor } from './meteor-rules';
 import { applyMissBudget, missBankCap, missesLeft, missBankFloorGrant } from './miss-bank';
 import { canReprise, reprise } from './reprise-rules';
 import { buyStoreItem, isStoreStopFloor, rerollPrice, rerollStopShelf, rollStoreStock, runGold, sellRelic, setAsideRelic, stopShelfRelics, storeOffer, storePrice, type StoreItemId } from './run-store-rules';
 import { canSetAsideRelic, relicSellValue, STOP_CHOICE_FROM, STOP_SHELF_RELICS, stopActForLevel, worksWithHeld } from './stop-choice-rules';
 import { COMBO_CLEAR_GOLD_PER_STEP, COMBO_RUNG_GOLD_FROM_111, PRICE_FACTOR_BY_ACT, RELIC_PRICE_SCALE, SCARCE_GOLD_FROM, SCARCE_PAR_GOLD_CAP, STOP_INTEREST_CAP, stopInterestFor, SUPPLY_PRICE_SCALE } from './scarce-gold-rules';
-import { applyFusion, AWAKENING_FROM, buildPaidGold, FUSION_PRICE, FUSIONS_FROM, HEART_AWAKENS_AT, interestFor, isAwake, isSnowballRelicId, relicScoreMultiplier, SNOWBALL_RELICS_FROM } from './snowball-relic-rules';
+import { applyFusion, buildPaidGold, FUSION_PRICE, FUSIONS_FROM, interestFor, isSnowballRelicId, relicScoreMultiplier, SNOWBALL_RELICS_FROM } from './snowball-relic-rules';
 import { getMemorizeDurationForRun } from './scoring-rules';
 import { anchorMarkedTileId } from './n-back-anchor-rules';
 import { orthogonalNeighbourIndices } from './skittish-cards-rules';
@@ -43,20 +42,14 @@ import { igniteZone, resolveZone, zoneFlipTile } from './zone-rules';
 import { chooseRealmDoor } from './realm-rules';
 import { isTileFlipBlocked } from './realm-weather-rules';
 import { lookingGlassSwaps } from './looking-glass-rules';
-import { tileCharge } from './element-alchemy-rules';
-import { dreadForRun, dreadTier } from './dread-rules';
 import { endlessRentForFloor } from './endless-rent-rules';
 import { canStartHold, heldPairCount, releaseHold, startHold } from './hold-rules';
-import { verbArrivingOn } from './verb-staircase-rules';
-import { dealWanderers, WANDERER_STEP_EVERY_TURNS, wandererFootprintCells } from './wanderer-rules';
 import { gateOmensToldOn } from './run-signature-rules';
 import { dealMasks } from './mask-rules';
 import { dealSleepers } from './sleeper-rules';
-import { dealMatchRule, dealOpposites, inSequenceOrder, pendingTripleKey } from './match-rule-rules';
+import { inSequenceOrder, pendingTripleKey } from './match-rule-rules';
 import { playerVisibleTile } from './player-visible-board';
-import type { BoardFold } from './board-fold-rules';
-import { layerKeyOf } from './board-layers-rules';
-import { BLUEPRINT_ORDER, BOSS_WILD_GOLD, bossRewardFor, type BlueprintId } from './boss-reward-rules';
+import { BOSS_WILD_GOLD, bossRewardFor, type BlueprintId } from './boss-reward-rules';
 import { applyEvolution, availableEvolutions, EVOLUTIONS_RETIRED_FROM, MISERS_VAULT_GOLD } from './relic-evolution-rules';
 import { RARITY_RANKS_FROM, rankedOfferListedPrice } from './rarity-rank-rules';
 import { relicRank } from './run-relic-rules';
@@ -67,11 +60,10 @@ import { DIAL_MATCHES_PER_LIFE, GAMBLERS_PURSE_LIVES, RELIC_STREAK_FROM, TALLOW_
 import { BLOOD_PRICE_GOLD, HOT_STREAK_MATCH_GOLD, HOT_STREAK_MISS_GOLD, MEND_THREAD_LIVES } from './relic-pool-risk';
 import { RELIC_POOL_FROM } from './relic-pool-rules';
 import { BONE_HEART_SHOWS_FROM_114, CARTOGRAPHERS_PIN_CARDS, CINDER_HEART_LIT_FROM_114 } from './relic-pool-board';
-import { lastRelicTriggerSeq } from './relic-trigger-log';
 import { CONDUIT_COIL_CARDS } from './relic-pool-trait';
 import { applyInscribe, applySweep, inscribeBlocked, sweepBlocked } from './trait-charge-rules';
 import { sightedTileIds, TRAIT_CHARGES_FROM } from './trait-sighting';
-import { room, tile } from './test-hall-kit';
+import { carvedGone, chargeIs, COLOSSUS_FLOOR, colossusEventIs, colossusIs, costsNothing, EIGHT_PAIRS_GROWN, EIGHT_PAIRS_THAWED, expectAll, finishable, FOLD_HALL, frostIs, goldIs, hotStreakPaid, isGone, isStanding, layeredRoom, litBeside, mendThreadMended, missesAre, newPoolTrigger, newTriggers, oddRoom, order, paid, POOL_POSITION_FLOOR, poolLitBeside, poolLitExactly, poolQuiet, poolTold, positionOf, reactedOnce, realmEventIs, realmRun, resonanceIs, risenAt, room, sandIs, scheduled, SIX_ELEMENTS, standing, statusIs, STREAK_RELIC_FLOOR, takenFrom, tile, tileById, TRAIT_RELIC_FLOOR, traitRelicRoom, turnsAre, withoutMutators, withTrait } from './test-hall-kit';
 import { assembleList, assembleRecord } from '../mechanics/assemble';
 import { BLOCK_HALL_ROOMS, type BlockHallRoomId } from '../mechanics/hall-index';
 import { MECHANIC_BLOCKS } from '../mechanics/index';
@@ -103,58 +95,33 @@ export type TestHallRoomId =
     | 'combo-ends-on-miss'
     | 'miss-bank-edge'
     | 'chain-earns-miss'
-    | 'clean-pop'
     | 'severance-drop'
-    | 'fever-bridge'
-    | 'bomb'
-    | 'meteor-strike'
     | 'meteor-shard'
     | 'bomb-last-pair'
-    | 'crucible'
     | 'crucible-last-pair'
     | 'curio'
     | 'storm-glass'
-    | 'storm-glass-dark'
     | 'misers-purse'
     | 'misers-purse-offer'
     | 'still-bell'
-    | 'still-bell-quiet'
     | 'store-stop'
-    | 'dread-stirs'
     | 'cartographer-turn'
     | 'cartographer-pin'
     | 'keeper-swap'
     | 'keeper-pin'
     | 'warden-past-par'
-    | 'warden-redeal'
-    | 'warden-deals-again'
     | 'warden-hold-waits'
     | 'warden-felled'
-    | 'endless-rent-unpaid'
     | 'endless-rent-paid'
     | 'evolution-at-camp'
     | 'misers-vault'
-    | 'boss-doors'
-    | 'boss-raging-blueprint'
     | 'boss-wild-gold'
-    | 'layers-rise'
     | 'layers-pop-risen'
     | 'fold-cross'
-    | 'fold-blocked'
-    | 'wanderers-step'
     | 'hold-release'
-    | 'verb-staircase-hold'
-    | 'gate-omen'
     | 'gate-omens-remembered'
-    | 'match-rule-opposites'
-    | 'match-rule-element-pairs'
-    | 'match-rule-triples'
-    | 'match-rule-sequences'
-    | 'flurry-study'
     | 'build-stop'
     | 'fuse-stop'
-    | 'relic-awakens'
-    | 'learned-rule'
     | 'feat-held-twelve'
     | 'feat-warden-felled'
     | 'feat-first-evolution'
@@ -185,17 +152,10 @@ export type TestHallRoomId =
     | 'feat-realm-peak'
     | 'feat-confluence'
     | 'feat-endless-floor'
-    | 'spiral-ring'
     | 'spiral-par'
-    | 'sleeper-wakes'
     | 'sleeper-chain'
-    | 'mask-drops'
-    | 'reprise-pays'
     | 'reprise-miss'
-    | 'carve-right'
-    | 'carve-no-target'
     | 'carve-through-hold'
-    | 'hold-miss-halves'
     | 'hold-last-pair'
     | 'camp-survive'
     | 'camp-study'
@@ -238,9 +198,6 @@ export type TestHallRoomId =
     | 'mend-thread'
     | 'mend-thread-once'
     | 'mend-thread-forgiven'
-    | 'restless-floor'
-    | 'magpie'
-    | 'score-glint'
     | 'peek'
     | 'shuffle'
     | 'tile-swap'
@@ -266,7 +223,6 @@ export type TestHallRoomId =
     | 'stop-rarity-rank'
     | 'stop-no-held-ranks'
     | 'no-evolution-at-116'
-    | 'sticky-fingers'
     | 'skittish'
     | 'looking-glass'
     | 'heat-afterglow'
@@ -279,65 +235,41 @@ export type TestHallRoomId =
     | 'silhouette'
     | 'floor-pay'
     | 'featured-streak'
-    | 'featured-amplified-reaction'
-    | 'featured-calm-reaction'
-    | 'featured-streak-miss'
     | 'next-floor'
     | 'short-memorize'
     | 'dense-pickups'
     | 'wild-run'
     | 'wild-boss'
     | 'no-shuffle'
-    | 'session-stats'
-    | 'journal'
-    | 'realm-frostbite'
-    | 'realm-frost-cohort'
-    | 'realm-blizzard'
     | 'realm-wildfire'
     | 'realm-burnout'
-    | 'realm-current'
-    | 'realm-lightning'
     | 'realm-vines'
     | 'realm-overgrowth'
     | 'realm-travel'
-    | 'realm-whiteout'
-    | 'realm-thunderclap'
     | 'realm-bloom'
     | 'realm-confluence'
     | 'realm-attunement'
     | 'realm-smoke'
     | 'realm-chill'
     | 'realm-scald'
-    | 'realm-undertow'
-    | 'realm-static'
     | 'realm-snare'
     | 'realm-sway'
-    | 'element-fire'
     | 'element-single-fire'
     | 'element-single-water'
     | 'element-single-frost'
     | 'element-single-grove'
-    | 'element-water'
     | 'element-frost'
     | 'element-grove'
     | 'element-blocks'
     | 'element-kin'
     | 'element-neutralize'
-    | 'element-resonance'
-    | 'element-steam'
     | 'element-blaze'
     | 'element-thaw'
     | 'element-freezeover'
-    | 'element-flood'
     | 'element-frostbloom'
     | 'realm-depth'
-    | 'colossus'
     | 'colossus-fever'
-    | 'colossus-split'
-    | 'turncoat'
     | 'hourglass'
-    | 'hourglass-runs-out'
-    | 'cash-in'
     // The rooms written in mechanic blocks' own `hall.ts` (`src/mechanics/hall-index.ts`).
     | BlockHallRoomId;
 
@@ -441,197 +373,6 @@ export interface TestHallRoom {
      */
     readonly seedPinned?: string;
 }
-
-// ---- Building rooms ------------------------------------------------------------------------
-
-// `tile`, `layout` and `room` live in `test-hall-kit.ts`, so a mechanic block's own `hall.ts` builds rooms the same way.
-
-/** A boss floor of two elements in a checkerboard (nothing pops), four pairs each, with its Colossus raised: fire first, then water. */
-const COLOSSUS_FLOOR = ['a:e b:t c:e d:t', 'b:t a:e d:t c:e', 'e:e f:t g:e h:t', 'f:t e:e h:t g:e'] as const;
-/** The relics on a streak's floor (rules 112): twenty-four pairs, no two cards of an element touching, so a match seldom pops. */
-const STREAK_RELIC_FLOOR = ['a:e g:t m:m s:b b:e h:t', 'n:m t:b c:e i:t o:m u:b', 'd:e j:t p:m v:b e:e k:t', 'q:m w:b f:e l:t r:m x:b', 'a:e g:t m:m s:b b:e h:t', 'n:m t:b c:e i:t o:m u:b', 'd:e j:t p:m v:b e:e k:t', 'q:m w:b f:e l:t r:m x:b'] as const;
-/** Cash in's floor: twelve pairs over four elements, so a pop leaves enough on the board to play on. */
-const CASH_IN_FLOOR = ['a:e b:t c:m d:b', 'b:t a:e d:b c:m', 'e:e f:t g:m h:b', 'f:t e:e h:b g:m', 'i:e j:t k:m l:b', 'j:t i:e l:b k:m'] as const;
-const colossusRoom = (edit: (colossus: ColossusState) => ColossusState = (c) => c): RunState => {
-    const base = room(COLOSSUS_FLOOR, { level: 7, board: { floorTag: 'boss' } });
-    const raised = raiseColossus(base.board!, { runSeed: base.runSeed, rulesVersion: base.runRulesVersion });
-    return { ...base, board: { ...raised, colossus: raised.colossus ? edit(raised.colossus) : undefined } };
-};
-const colossusIs =
-    (want: Partial<Pick<ColossusState, 'hits' | 'chips' | 'turnsLeft' | 'status'>> & { showing?: TileSuit }) =>
-    (run: RunState): string | null => {
-        const colossus = run.board?.colossus;
-        if (!colossus) return 'no Colossus stands over the floor';
-        if (want.showing && colossusElement(colossus) !== want.showing) return `it shows ${colossusElement(colossus)}, expected ${want.showing}`;
-        for (const key of ['hits', 'chips', 'turnsLeft', 'status'] as const) {
-            if (want[key] !== undefined && colossus[key] !== want[key]) return `its ${key} is ${colossus[key]}, expected ${want[key]}`;
-        }
-        return null;
-    };
-const colossusEventIs = (kind: NonNullable<RunState['lastColossusEvent']>['kind']) => (run: RunState) =>
-    run.lastColossusEvent?.kind === kind ? null : `the Colossus beat was ${run.lastColossusEvent?.kind ?? 'nothing'}, expected ${kind}`;
-
-/** The Colossus's checkerboard without the boss, and one pair marked odd (`odd-card-rules.ts`). */
-const oddRoom = (mark: (tile: Tile) => Tile, pairKey = 'a'): RunState =>
-    room(COLOSSUS_FLOOR, { level: 6, tiles: (tiles) => tiles.map((t) => (t.pairKey === pairKey ? mark(t) : t)) });
-const suitIs = (pairKey: string, suit: TileSuit, next?: TileSuit) => (run: RunState) => {
-    const halves = (run.board?.tiles ?? []).filter((t) => t.pairKey === pairKey);
-    if (halves.some((t) => t.suit !== suit)) return `pair ${pairKey} is ${halves.map((t) => t.suit).join('/')}, expected ${suit}`;
-    return next === undefined || halves.every((t) => t.turncoat === next) ? null : `pair ${pairKey} promises ${halves.map((t) => t.turncoat).join('/')}, expected ${next}`;
-};
-const sandIs = (pairKey: string, sand: number | undefined) => (run: RunState) => {
-    const halves = (run.board?.tiles ?? []).filter((t) => t.pairKey === pairKey);
-    return halves.every((t) => t.hourglass === sand) ? null : `pair ${pairKey} holds ${halves.map((t) => t.hourglass).join('/')} turns of sand, expected ${sand}`;
-};
-
-/** Where a card sits on the board, by id. */
-const cellOfTile = (run: RunState, id: string): number => (run.board?.tiles ?? []).findIndex((t) => t.id === id);
-/** The Wanderers' step (`wanderer-rules.ts`): each one moved a single orthogonal cell and left a footprint there. */
-const wanderersStepped = (ids: readonly string[]) => (run: RunState, before: RunState) => {
-    const columns = run.board!.columns;
-    for (const id of ids) {
-        const from = cellOfTile(before, id);
-        const to = cellOfTile(run, id);
-        if (from === to) return `${id} did not move from cell ${from}`;
-        const orthogonal = Math.abs(from - to) === columns || (Math.abs(from - to) === 1 && Math.floor(from / columns) === Math.floor(to / columns));
-        if (!orthogonal) return `${id} jumped from cell ${from} to ${to}`;
-        if (!wandererFootprintCells(run.board).includes(from)) return `no footprint on cell ${from}, which ${id} left`;
-    }
-    return null;
-};
-const wanderersStill = (ids: readonly string[]) => (run: RunState, before: RunState) =>
-    ids.find((id) => cellOfTile(run, id) !== cellOfTile(before, id)) ? 'a Wanderer moved before its turn' : null;
-/** The Fold's two rooms (`board-fold-rules.ts`): what a turn took, by room. */
-const takenFrom = (pairKeys: readonly string[]) => (run: RunState, before: RunState) => {
-    const was = new Set((before.board?.tiles ?? []).filter((t) => t.state === 'hidden').map((t) => t.id));
-    const taken = new Set((run.board?.tiles ?? []).filter((t) => was.has(t.id) && t.state !== 'hidden').map((t) => t.pairKey));
-    const missing = pairKeys.filter((pairKey) => !taken.has(pairKey));
-    return missing.length === 0 ? null : `the pop did not take ${missing.join(', ')} (took ${[...taken].join(', ') || 'nothing'})`;
-};
-const leftStanding = (pairKeys: readonly string[]) => (run: RunState) => {
-    const gone = pairKeys.filter((pairKey) => (run.board?.tiles ?? []).some((t) => t.pairKey === pairKey && t.state !== 'hidden'));
-    return gone.length === 0 ? null : `the pop reached through the wall to ${gone.join(', ')}`;
-};
-const FOLD_HALL: BoardFold = { afterColumn: 2, doorRows: [1] };
-/** The relic pool's position floor (rules 114): four by four in a checkerboard of two elements, so nothing pops; pairs m and n lie in the middle, a has a corner card, b lies on two edges. */
-const POOL_POSITION_FLOOR = ['a:t b:e c:t d:e', 'b:e m:t n:e a:t', 'c:t n:e m:t d:e', 'e:e f:t e:e f:t'] as const;
-/** The trigger the relic recorded on this step, if it recorded one. */
-const newPoolTrigger = (run: RunState, before: RunState, id: RelicId) => (run.relicTriggers ?? []).find((entry) => entry.seq > lastRelicTriggerSeq(before) && entry.id === id);
-/** The relic lit exactly `want` cards on this step: face down, in the light, and said so. */
-const poolLitCheck = (run: RunState, before: RunState, id: RelicId, ok: (ids: readonly string[]) => boolean): string | null => {
-    const trigger = newPoolTrigger(run, before, id);
-    const ids = trigger?.tileIds ?? [];
-    const lit = new Set(run.lanternLitTileIds);
-    return trigger?.effect === 'light' && trigger.amount === ids.length && ids.every((tileId) => lit.has(tileId) && run.board!.tiles.find((t) => t.id === tileId)?.state === 'hidden') && ok(ids)
-        ? null
-        : `lit ${run.lanternLitTileIds.join(',')}, trigger ${JSON.stringify(trigger)}`;
-};
-const poolLitExactly = (run: RunState, before: RunState, id: RelicId, want: readonly string[]) => poolLitCheck(run, before, id, (ids) => ids.join() === want.join());
-/** `count` cards lit, each beside one of the matched cards where they lay as the turn began. */
-const poolLitBeside = (run: RunState, before: RunState, id: RelicId, matched: readonly string[], count: number) =>
-    poolLitCheck(run, before, id, (ids) => {
-        const board = before.board!;
-        const beside = new Set(matched.flatMap((tileId) => orthogonalNeighbourIndices(cellOfTile(before, tileId), board.columns, board.tiles.length, board.fold)).map((cell) => board.tiles[cell]!.id));
-        return ids.length === count && ids.every((tileId) => beside.has(tileId));
-    });
-
-/**
- * A two-deck room (`board-layers-rules.ts`): `under` has the top rows' shape, `.` for a cell with nothing
- * beneath. The pairs of both decks count, and the room keys on every id both decks were dealt.
- */
-const layeredRoom = (rows: readonly string[], under: readonly string[], options: Parameters<typeof room>[1] = {}): RunState => {
-    const seen = new Map<string, number>();
-    const beneath: (Tile | null)[] = under.flatMap((row) =>
-        row.trim().split(/\s+/).map((cell) => {
-            if (cell === '.') return null;
-            const [pairKey, suitCode] = cell.split(':') as [string, string];
-            const half = (seen.get(pairKey) ?? 0) + 1;
-            seen.set(pairKey, half);
-            return tile(`${pairKey}-${half}`, pairKey, ({ e: 'ember', t: 'tide', m: 'moss', b: 'bone' } as const)[suitCode as 'e' | 't' | 'm' | 'b'] ?? 'ember');
-        })
-    );
-    const built = room(rows, options);
-    return { ...built, board: { ...built.board!, beneath, pairCount: built.board!.pairCount + seen.size, layerKey: layerKeyOf(built.board!.tiles, beneath) } };
-};
-const risenAt = (cell: number, id: string) => (run: RunState) => {
-    const there = run.board?.tiles[cell];
-    return there?.id === id && there.state === 'hidden' ? null : `cell ${cell} holds ${there?.id ?? 'nothing'} (${there?.state ?? '-'}), not ${id} face down`;
-};
-
-const noFootprints = (run: RunState): string | null => (wandererFootprintCells(run.board).length === 0 ? null : `footprints left on ${wandererFootprintCells(run.board).join(', ')}`);
-
-// ---- Expectations ----------------------------------------------------------------------------
-
-const gone = (run: RunState, pairKey: string): boolean =>
-    (run.board?.tiles ?? []).filter((t) => t.pairKey === pairKey).every((t) => t.state === 'matched' || t.state === 'removed');
-const standing = (run: RunState, pairKey: string): boolean =>
-    (run.board?.tiles ?? []).filter((t) => t.pairKey === pairKey).every((t) => t.state === 'hidden');
-const expectAll =
-    (...checks: Array<(run: RunState, before: RunState) => string | null>) =>
-    (run: RunState, before: RunState): string | null => {
-        for (const check of checks) {
-            const problem = check(run, before);
-            if (problem) return problem;
-        }
-        return null;
-    };
-const isGone = (pairKey: string) => (run: RunState) => (gone(run, pairKey) ? null : `pair ${pairKey} is still on the board`);
-const isStanding = (pairKey: string) => (run: RunState) => (standing(run, pairKey) ? null : `pair ${pairKey} left the board`);
-const missesAre = (n: number) => (run: RunState) => (missesLeft(run) === n ? null : `misses left ${missesLeft(run)}, expected ${n}`);
-/** Cash in's pot (`combo-cash-in-rules.ts`), read as the HUD reads it. */
-const potIs = (holds: (pot: ComboPot) => boolean) => (run: RunState) => (holds(runComboPot(run)) ? null : `pot ${JSON.stringify(runComboPot(run))}`);
-const comboIs = (combo: number) => (run: RunState) => (run.stats.currentStreak === combo ? null : `combo ${run.stats.currentStreak}, expected ${combo}`);
-const statusIs = (status: RunState['status']) => (run: RunState) => (run.status === status ? null : `status ${run.status}, expected ${status}`);
-/** The relic triggers a step recorded (rules 114's risk rooms). */
-const newTriggers = (run: RunState, before: RunState) => (run.relicTriggers ?? []).filter((entry) => entry.seq > (before.relicTriggers?.at(-1)?.seq ?? 0));
-/** Hot Streak paid its gold on a match made at Fever: the trigger says so, and the purse holds at least that much more. */
-const hotStreakPaid = (run: RunState, before: RunState): string | null => {
-    const paid = newTriggers(run, before).find((entry) => entry.id === 'hot_streak');
-    return runChainTier(before) === 'fever' && paid?.effect === 'gold' && paid.amount === HOT_STREAK_MATCH_GOLD && runGold(run) >= runGold(before) + HOT_STREAK_MATCH_GOLD ? null : `tier ${runChainTier(before)}, gold ${runGold(before)} -> ${runGold(run)}, trigger ${JSON.stringify(paid)}`;
-};
-/** The Mend Thread gave a life back on this match: one more life, its use counted, the board told. */
-const mendThreadMended = (run: RunState, before: RunState): string | null => {
-    const mended = newTriggers(run, before).find((entry) => entry.id === 'mend_thread');
-    return missesLeft(run) === (missesLeft(before) ?? 0) + MEND_THREAD_LIVES && mended?.effect === 'life' && (run.relicUsesThisFloor?.mend_thread ?? 0) === MEND_THREAD_LIVES ? null : `misses ${missesLeft(before)} -> ${missesLeft(run)}, trigger ${JSON.stringify(mended)}`;
-};
-const order = (run: RunState): string => (run.board?.tiles ?? []).map((t) => t.id).join(',');
-const positionOf = (run: RunState, tileId: string): number => (run.board?.tiles ?? []).findIndex((t) => t.id === tileId);
-/** A power that is not a turn: no turn counted, no miss spent. */
-const costsNothing = (run: RunState, before: RunState): string | null =>
-    run.turnsThisFloor !== before.turnsThisFloor ? 'it counted a turn' : missesLeft(run) !== missesLeft(before) ? 'it cost a miss' : null;
-const withTrait = (pairKey: string, kind: TileTraitKind) => (tiles: Tile[]) =>
-    tiles.map((t) => (t.pairKey === pairKey ? { ...t, tileTraitKind: kind } : t));
-/** The trait relics (rules 114, `relic-pool-trait.ts`): triggers the step recorded for `id`, newer than the run before it. */
-const freshTriggers = (run: RunState, before: RunState, id: RelicId) => {
-    const seq = (before.relicTriggers ?? []).at(-1)?.seq ?? 0;
-    return (run.relicTriggers ?? []).filter((t) => t.seq > seq && t.id === id);
-};
-/** The step recorded exactly one trigger for `id`, with this effect and amount: the board was told. */
-const poolTold = (id: RelicId, effect: string, amount: number) => (run: RunState, before: RunState): string | null => {
-    const fresh = freshTriggers(run, before, id);
-    return fresh.length === 1 && fresh[0]!.effect === effect && fresh[0]!.amount === amount ? null : `${id} told ${JSON.stringify(fresh)}, expected one ${effect} of ${amount}`;
-};
-/** The step recorded nothing for `id`. */
-const poolQuiet = (id: RelicId) => (run: RunState, before: RunState): string | null => {
-    const fresh = freshTriggers(run, before, id);
-    return fresh.length === 0 ? null : `${id} told ${JSON.stringify(fresh)}, expected nothing`;
-};
-/** Exactly `count` cards lit, each face down and beside a card of the matched pair. */
-const litBeside = (pairKey: string, count: number) => (run: RunState): string | null => {
-    const board = run.board!;
-    const beside = new Set(
-        board.tiles.flatMap((t, index) => (t.pairKey === pairKey ? orthogonalNeighbourIndices(index, board.columns, board.tiles.length, board.fold).map((cell) => board.tiles[cell]!.id) : []))
-    );
-    const lit = run.lanternLitTileIds;
-    const fits = lit.every((id) => beside.has(id) && board.tiles.find((t) => t.id === id)?.state === 'hidden');
-    return lit.length === count && fits ? null : `lit ${lit.join(',')}, expected ${count} face-down card(s) beside ${pairKey}`;
-};
-/** The trait relics' floor: eight pairs over two elements in a checkerboard, so no match pops a neighbour. */
-const TRAIT_RELIC_FLOOR = ['a:e b:t c:e d:t', 'e:t f:e g:t h:e', 'a:e b:t c:e d:t', 'e:t f:e g:t h:e'] as const;
-const traitRelicRoom = (relics: RelicId[], pairKey: string, kind: TileTraitKind, misses = 3): RunState =>
-    room(TRAIT_RELIC_FLOOR, { misses, run: { relics, gold: 0, runRulesVersion: RELIC_POOL_FROM }, tiles: withTrait(pairKey, kind) });
-const turnsAre = (n: number) => (run: RunState) => (run.turnsThisFloor === n ? null : `turns ${run.turnsThisFloor}, expected ${n}`);
-const paid = (run: RunState, before: RunState): number => run.stats.totalScore - before.stats.totalScore;
 /**
  * The match pays `delta` against the same match played on `plain(before)` - the room with the
  * thing under test taken away - so a room states a difference instead of a total it would have to
@@ -646,76 +387,6 @@ const matchPaysBeside =
         const difference = paid(run, before) - paid(plainRun, without);
         return difference === delta ? null : `paid ${paid(run, before)} against ${paid(plainRun, without)} plain (${difference}), expected ${delta}`;
     };
-const withoutMutators = (run: RunState): RunState => ({ ...run, activeMutators: [] });
-/** The board inspector's "a way left to finish": no issue, and a route to the clear. */
-const finishable = (run: RunState): string | null => {
-    const report = inspectRunFairness(run);
-    return report.issues.length === 0 && report.hasCompletionRoute ? null : `fairness: ${report.issues.map((i) => i.code).join(',') || 'no completion route'}`;
-};
-const journaledOneTurn = (run: RunState, before: RunState): string | null => {
-    const added = (run.gameplayCommandJournal ?? []).slice((before.gameplayCommandJournal ?? []).length);
-    return added.length === 1 && added[0]?.type === 'board.turn_resolve' ? null : `journaled ${added.map((c) => c.type).join(',') || 'nothing'}`;
-};
-const scheduled = (run: RunState) => pickFloorScheduleEntry(run.runSeed, run.runRulesVersion, run.board?.level ?? 0, run.gameMode);
-
-// ---- The rooms --------------------------------------------------------------------------------
-
-// ---- Realms -----------------------------------------------------------------------------------
-
-/** Whether a pair is off the board (matched or popped). */
-const carvedGone = (r: RunState, key: string) => (r.board?.tiles ?? []).filter((t) => t.pairKey === key).every((t) => t.state !== 'hidden');
-
-const tileById = (run: RunState, id: string): Tile | undefined => (run.board?.tiles ?? []).find((t) => t.id === id);
-const realmRun = (realmId: NonNullable<RunState['realmId']>, realmSeverity: NonNullable<RunState['realmSeverity']>, extra: Partial<RunState> = {}): Partial<RunState> => ({
-    realmId,
-    realmSeverity,
-    realmWeatherThisFloor: 0,
-    realmReactionsThisFloor: 0,
-    realmDousedThisFloor: 0,
-    realmBurnoutsThisFloor: 0,
-    realmVinesCutThisFloor: 0,
-    realmFrozenThisFloor: 0,
-    realmLitTileIds: [],
-    realmPeaksThisFloor: 0,
-    realmSecondaryId: null,
-    lastRealmEvent: null,
-    ...extra
-});
-const realmEventIs = (kind: NonNullable<RunState['lastRealmEvent']>['kind']) => (run: RunState) =>
-    run.lastRealmEvent?.kind === kind ? null : `the realm's last event was ${run.lastRealmEvent?.kind ?? 'nothing'}, expected ${kind}`;
-const goldIs = (n: number) => (run: RunState) => (runGold(run) === n ? null : `gold ${runGold(run)}, expected ${n}`);
-const frostIs = (id: string, n: number | undefined) => (run: RunState) =>
-    tileById(run, id)?.frost === n ? null : `${id} frost ${tileById(run, id)?.frost}, expected ${n}`;
-// A checkerboard of two suits: no card touches one of its own suit, so a match takes its own pair
-// and nothing else, and a room can count turns without a pop clearing pairs it means to play.
-const EIGHT_PAIRS = ['a:e b:t c:e d:t', 'f:t e:e h:t g:e', 'c:e d:t a:e b:t', 'h:t g:e f:t e:e'];
-/**
- * The same board in other elements (`element-alchemy-rules.ts`): a card is untouched by its own
- * element and by the one it puts out, so a room about fire is dealt grove and frost cards, and a
- * room about frost grove and water cards.
- */
-const EIGHT_PAIRS_GROWN = EIGHT_PAIRS.map((row) => row.replace(/:e/g, ':m').replace(/:t/g, ':b'));
-const EIGHT_PAIRS_THAWED = EIGHT_PAIRS.map((row) => row.replace(/:e/g, ':m'));
-/**
- * The resonance rooms' floor (`element-resonance-rules.ts`): fire and water along the top and the
- * bottom, grove and frost between them. On a realm floor a plain match takes its own pair and
- * nothing else; only a reaction bursts more (`elementPopSpec`).
- */
-const SIX_ELEMENTS = ['a:e b:t a:e b:t', 'e:m f:b e:m f:b', 'c:e d:t c:e d:t'];
-const resonanceIs = (suit: TileSuit, stacks: number) => (run: RunState) =>
-    (run.elementResonance?.[suit] ?? 0) === stacks ? null : `${suit} resonance ${run.elementResonance?.[suit] ?? 0}, expected ${stacks}`;
-const streakIs = (suit: TileSuit | null, links = 0) => (run: RunState) =>
-    (suit === null ? run.elementStreak == null : run.elementStreak?.suit === suit && run.elementStreak.links === links)
-        ? null
-        : `streak ${JSON.stringify(run.elementStreak ?? null)}, expected ${suit ? `${suit} x${links}` : 'none'}`;
-const chargeIs = (id: string, charge: number) => (run: RunState) =>
-    tileCharge(tileById(run, id)) === charge ? null : `${id} charge ${tileCharge(tileById(run, id))}, expected ${charge}`;
-const reactedOnce = (kind: NonNullable<RunState['lastRealmEvent']>['kind'], potency: number) =>
-    expectAll(
-        realmEventIs(kind),
-        (r) => (r.lastRealmEvent?.potency === potency ? null : `potency ${r.lastRealmEvent?.potency}, expected ${potency}`),
-        (r) => ((r.elementReactionsThisFloor ?? 0) === 1 ? null : `reactions ${r.elementReactionsThisFloor}`)
-    );
 
 /**
  * The rooms written here, plus the rooms of the mechanic blocks (`src/mechanics/<name>/hall.ts`): a
@@ -740,32 +411,8 @@ const BASE_TEST_HALL_ROOMS: readonly TestHallRoom[] = assembleList<TestHallRoom>
             } }
         ]
     })),
-    {
-        id: 'featured-amplified-reaction', title: 'Featured elemental circuit',
-        mechanic: 'Two matching element pairs prime a reaction; the catalyst secures the featured score reward.',
-        graphMechanicIds: ['board.element_resonance'],
-        tryThis: 'Match a, then c, then b: Fire, Fire, Water.',
-        build: () => room(SIX_ELEMENTS, { board: { featuredObjectiveId: 'amplified_reaction' }, run: realmRun('storm', 'calm') }),
-        script: [
-            { step: { do: 'match', pairKey: 'a' }, says: 'first primer', expect: streakIs('ember', 1) },
-            { step: { do: 'match', pairKey: 'c' }, says: 'second primer', expect: streakIs('ember', 2) },
-            { step: { do: 'match', pairKey: 'b' }, says: 'goal secured by Steam', expect: r => r.amplifiedGoalThisFloor ? null : 'goal not secured' },
-            { step: { do: 'clear' }, says: 'featured reward pays on clear', expect: r => r.lastLevelResult?.featuredObjectiveCompleted ? null : 'featured reward missing' }
-        ]
-    },
-    {
-        id: 'featured-calm-reaction', title: 'Featured Water and Ice ribbon',
-        mechanic: 'Water, Water, Ice makes Freeze-over and secures the calm-hazards featured score reward.',
-        graphMechanicIds: ['board.element_resonance'],
-        tryThis: 'Match a, then c, then b: Water, Water, Ice.',
-        build: () => room(SIX_ELEMENTS.map(row => row.replace(/:e/g, ':t').replace(/b:t/g, 'b:b').replace(/d:t/g, 'd:b')), { board: { featuredObjectiveId: 'calm_reaction' }, run: realmRun('storm', 'calm') }),
-        script: [
-            { step: { do: 'match', pairKey: 'a' }, says: 'first Water primer', expect: streakIs('tide', 1) },
-            { step: { do: 'match', pairKey: 'c' }, says: 'second Water primer', expect: streakIs('tide', 2) },
-            { step: { do: 'match', pairKey: 'b' }, says: 'Freeze-over calms hazards', expect: r => r.calmGoalThisFloor && (r.realmStillTurns ?? 0) > 0 ? null : 'realm not calmed' },
-            { step: { do: 'clear' }, says: 'featured reward pays on clear', expect: r => r.lastLevelResult?.featuredObjectiveCompleted ? null : 'featured reward missing' }
-        ]
-    },
+    mechanicBlockSlot('board.element_resonance', 'featured-amplified-reaction'),
+    mechanicBlockSlot('board.element_resonance', 'featured-calm-reaction'),
     {
         id: 'resident-greeting',
         title: 'Meet the torchbearer',
@@ -912,17 +559,7 @@ const BASE_TEST_HALL_ROOMS: readonly TestHallRoom[] = assembleList<TestHallRoom>
             { step: { do: 'miss', a: 'b-1', b: 'c-1' }, says: 'a miss spends it again', expect: missesAre(2) }
         ]
     },
-    {
-        id: 'clean-pop',
-        title: 'The Clean pop',
-        mechanic: 'At Clean a match pops the one same-suit pair it is touching; below Clean it pops nothing.',
-        graphMechanicIds: ['board.chain_chunk_fever'],
-        tryThis: 'Your chain is at two. Match a: it reaches Clean and pops b, which is touching it.',
-        build: () => room(['a:e a:e b:e b:e c:e c:e d:e d:e t:t t:t s:t s:t'], { streak: 2 }),
-        script: [
-            { step: { do: 'match', pairKey: 'a' }, says: 'Clean pops b and nothing further', expect: expectAll(isGone('a'), isGone('b'), isStanding('c'), isStanding('d')) }
-        ]
-    },
+    mechanicBlockSlot('board.chain_chunk_fever', 'clean-pop'),
     {
         id: 'severance-drop',
         title: 'The drop',
@@ -934,55 +571,9 @@ const BASE_TEST_HALL_ROOMS: readonly TestHallRoom[] = assembleList<TestHallRoom>
             { step: { do: 'match', pairKey: 'a' }, says: 'b pops and c drops', expect: expectAll(isGone('b'), isGone('c'), isStanding('d')) }
         ]
     },
-    {
-        id: 'fever-bridge',
-        title: 'The Fever bridge',
-        mechanic: 'At Fever a break crosses into the clump its cards were touching, up to four pairs.',
-        graphMechanicIds: ['board.chain_chunk_fever'],
-        tryThis: 'Chain at Fever. Match a: the ember clump breaks and the fire bridges into tide.',
-        build: () => room(['a:e b:e c:e d:t', 'a:e b:e e:t f:t', 'd:t c:e e:t f:t'], { streak: 9 }),
-        script: [
-            {
-                step: { do: 'match', pairKey: 'a' },
-                says: 'b and c break, then the bridge takes tide up to the cap of four',
-                expect: (run, before) => {
-                    const took = (run.board?.matchedPairs ?? 0) - (before.board?.matchedPairs ?? 0) - 1;
-                    if (!gone(run, 'b') || !gone(run, 'c')) return 'the ember clump did not break';
-                    if (!['d', 'e', 'f'].some((key) => gone(run, key))) return 'the fire did not bridge into tide';
-                    return took <= 5 ? null : `the break took ${took} pairs, past the cap`;
-                }
-            }
-        ]
-    },
-    {
-        id: 'bomb',
-        title: 'The bomb',
-        mechanic: 'Flip a card, bomb it: its pair leaves the board with no miss, no turn, no score.',
-        graphMechanicIds: ['power.bomb'],
-        tryThis: 'Press Bomb, then choose a card. You can also flip a card first and press Bomb.',
-        // Uses the normal starting inventory, so this room catches an unreachable starter bomb.
-        build: () => room(['a:e b:t', 'c:m a:e', 'b:t c:m']),
-        script: [
-            { step: { do: 'flip', tileId: 'b-1' }, says: 'one card face up lights the bomb', expect: (r) => (bombTargetTileId(r) === 'b-1' ? null : 'the bomb is not aimed at the flipped card') },
-            { step: { do: 'bomb' }, says: 'pair b is gone, nothing else moved', expect: expectAll(isGone('b'), missesAre(3), turnsAre(0), (r) => (r.bombCharges === 0 ? null : `bombs ${r.bombCharges}`)) }
-        ]
-    },
-    {
-        id: 'meteor-strike',
-        title: 'The meteor',
-        mechanic: 'A meteor called on a card takes every pair it lands within reach of, partners and all, with no turn, no miss and no score.',
-        graphMechanicIds: ['inventory.meteor_charge'],
-        tryThis: 'Press Meteor, then choose the top-left card: it and its three neighbours go, and their partners with them.',
-        build: () => room(['a:e b:t c:m d:b e:e', 'f:t g:e h:b i:m j:t', 'a:e b:t c:m d:b e:e', 'f:t g:e h:b i:m j:t'], { run: { meteorCharges: 1, meteorArmed: true } }),
-        script: [
-            {
-                step: { do: 'meteor', tileId: 'a-1' },
-                says: 'the corner and the three cards touching it go, with their partners across the board',
-                expect: expectAll(isGone('a'), isGone('b'), isGone('f'), isGone('g'), isStanding('c'), isStanding('h'), missesAre(3), turnsAre(0), (r) =>
-                    r.meteorCharges === 0 && r.board?.matchedPairs === 4 ? null : `meteors ${r.meteorCharges}, matched ${r.board?.matchedPairs}`)
-            }
-        ]
-    },
+    mechanicBlockSlot('board.chain_chunk_fever', 'fever-bridge'),
+    mechanicBlockSlot('power.bomb'),
+    mechanicBlockSlot('inventory.meteor_charge'),
     {
         id: 'meteor-shard',
         title: 'The meteor shard',
@@ -1018,29 +609,7 @@ const BASE_TEST_HALL_ROOMS: readonly TestHallRoom[] = assembleList<TestHallRoom>
             { step: { do: 'flip', tileId: 'b-1' }, says: 'the bomb has no target on the last pair', expect: (r) => (bombTargetTileId(r) === null ? null : 'the bomb would take the last pair') }
         ]
     },
-    {
-        id: 'crucible',
-        title: 'The crucible',
-        mechanic: 'Flip a card and use the crucible: its pair melts with no miss, turn or score, and every other face-down pair of its element is recast as the element it puts out, new faces in the same cells.',
-        graphMechanicIds: ['inventory.crucible_charge'],
-        tryThis: 'Flip a Fire card and press Crucible. Its pair melts, and the other Fire pair turns to Frost with faces you have never seen.',
-        build: () => room(['a:e b:t c:e d:m', 'c:e d:m a:e b:t'], { run: { crucibleCharges: 1 } }),
-        script: [
-            { step: { do: 'flip', tileId: 'a-1' }, says: 'one card face up readies the crucible', expect: (r) => (crucibleTargetTileId(r) === 'a-1' ? null : 'the crucible is not aimed at the flipped card') },
-            {
-                step: { do: 'crucible' },
-                says: 'pair a melts; pair c is Frost now, under new faces; Water and Grove stand untouched',
-                expect: expectAll(isGone('a'), isStanding('b'), isStanding('d'), missesAre(3), turnsAre(0), (r) => {
-                    const tiles = r.board?.tiles ?? [];
-                    if (tiles.some((t) => t.state === 'hidden' && t.suit === 'ember')) return 'a Fire card is still face down';
-                    const recast = tiles.filter((t) => t.pairKey.includes('crucible'));
-                    if (recast.length !== 2 || recast.some((t) => t.suit !== 'bone' || t.state !== 'hidden')) return `recast ${recast.map((t) => t.suit).join(',')}`;
-                    if (recast.some((t) => t.symbol === 'C')) return 'the recast pair kept its old face';
-                    return r.crucibleCharges === 0 && r.board?.matchedPairs === 1 ? null : `crucibles ${r.crucibleCharges}, matched ${r.board?.matchedPairs}`;
-                })
-            }
-        ]
-    },
+    mechanicBlockSlot('inventory.crucible_charge'),
     {
         id: 'crucible-last-pair',
         title: 'The crucible and the last pair',
@@ -1107,17 +676,7 @@ const BASE_TEST_HALL_ROOMS: readonly TestHallRoom[] = assembleList<TestHallRoom>
             { step: { do: 'flip', tileId: 'a-1' }, says: 'a flip puts the lights out', expect: (r) => ((r.realmLitTileIds ?? []).length === 0 ? null : 'the storm lights outlived the flip') }
         ]
     },
-    {
-        id: 'storm-glass-dark',
-        title: 'The storm glass with no realm',
-        mechanic: 'Off a realm floor there is no weather to call: the storm glass stays dark, and so it does with a card face up.',
-        graphMechanicIds: ['inventory.storm_glass_charge'],
-        tryThis: 'No realm here: the Storm Glass will not break. Neither will it on a tide floor while a card is face up.',
-        build: () => room(['a:e b:t', 'b:t a:e'], { run: { stormGlassCharges: 1 } }),
-        script: [
-            { step: { do: 'flip', tileId: 'a-1' }, says: 'no realm, a card up: the glass is dark', expect: (r) => (canBreakStormGlass(r) || canBreakStormGlass({ ...r, board: { ...r.board!, flippedTileIds: [] } }) ? 'the glass would break off a realm' : null) }
-        ]
-    },
+    mechanicBlockSlot('inventory.storm_glass_charge'),
     {
         id: 'still-bell',
         title: 'The still bell',
@@ -1142,17 +701,7 @@ const BASE_TEST_HALL_ROOMS: readonly TestHallRoom[] = assembleList<TestHallRoom>
             }
         ]
     },
-    {
-        id: 'still-bell-quiet',
-        title: 'The still bell with nothing held',
-        mechanic: 'The still bell only rings when the realm is holding cards: on a free board, or off a realm floor, it stays silent.',
-        graphMechanicIds: ['inventory.still_bell_charge'],
-        tryThis: 'A frost floor with nothing frozen: the Bell will not ring.',
-        build: () => room(['a:e b:t', 'b:t a:e'], { run: realmRun('frost', 'calm', { stillBellCharges: 1 }) }),
-        script: [
-            { step: { do: 'flip', tileId: 'a-1' }, says: 'nothing held: the bell is silent, with or without a card up', expect: (r) => (canRingStillBell(r) || canRingStillBell({ ...r, board: { ...r.board!, flippedTileIds: [] } }) ? 'the bell would ring over a free board' : null) }
-        ]
-    },
+    mechanicBlockSlot('inventory.still_bell_charge'),
     {
         id: 'misers-purse-offer',
         title: "The Miser's Purse on offer",
@@ -1298,46 +847,7 @@ const BASE_TEST_HALL_ROOMS: readonly TestHallRoom[] = assembleList<TestHallRoom>
             }
         ]
     },
-    {
-        id: 'warden-redeal',
-        title: 'The Warden re-deals on turn five',
-        mechanic: "On the Warden's floor every fifth turn deals the face-down cards again among their cells; a pinned card stays where it is.",
-        graphMechanicIds: ['hazard.warden'],
-        tryThis: 'Pin a-1 and miss once on the fifth turn: the face-down cards are dealt again, the pin holds a-1 in place.',
-        build: () =>
-            room(['a:e b:t c:m d:b', 'c:m d:b a:e b:t'], { level: 60, misses: 4, board: { floorArchetypeId: 'warden_hall', floorTag: 'boss' }, run: { turnsThisFloor: 4 } }),
-        script: [
-            { step: { do: 'pin', tileId: 'a-1' }, says: 'a-1 carries a pin', expect: (r) => (r.pinnedTileIds.includes('a-1') ? null : 'a-1 is not pinned') },
-            {
-                step: { do: 'missAny' },
-                says: 'the fifth turn re-deals the face-down cards, and the pinned card stays',
-                expect: (r, b) => {
-                    if (r.wardenRedealsThisFloor !== 1) return `re-deals ${String(r.wardenRedealsThisFloor)}`;
-                    const at = (run: RunState) => run.board?.tiles.findIndex((t) => t.id === 'a-1');
-                    return at(r) === at(b) ? null : `a-1 moved from ${at(b)} to ${at(r)}`;
-                }
-            }
-        ]
-    },
-    {
-        id: 'warden-deals-again',
-        title: 'Behind the wild door the Warden deals again',
-        mechanic: 'Met behind the wild or raging door, the Warden is not beaten by an empty board: it deals fresh pairs into the cleared cells, and the floor goes on.',
-        graphMechanicIds: ['hazard.warden'],
-        tryThis: 'Clear both pairs of this wild Warden: two fresh pairs are dealt into their cells, and the floor is still yours to finish.',
-        build: () => room(['a:e b:t', 'b:t a:e'], { level: 60, misses: 4, board: { floorArchetypeId: 'warden_hall', floorTag: 'boss' }, run: { realmSeverity: 'wild' } }),
-        script: [
-            { step: { do: 'match', pairKey: 'a' }, says: 'one pair taken', expect: statusIs('playing') },
-            {
-                step: { do: 'match', pairKey: 'b' },
-                says: 'the board is empty, and the Warden deals again',
-                expect: (r) => {
-                    const hidden = (r.board?.tiles ?? []).filter((t) => t.state === 'hidden').length;
-                    return r.status === 'playing' && r.wardenDealsAgainThisFloor === 1 && hidden === 4 ? null : `status ${r.status}, dealt ${String(r.wardenDealsAgainThisFloor)}, hidden ${hidden}`;
-                }
-            }
-        ]
-    },
+    mechanicBlockSlot('hazard.warden'),
     {
         id: 'warden-hold-waits',
         title: 'The Warden waits on a Hold',
@@ -1367,26 +877,7 @@ const BASE_TEST_HALL_ROOMS: readonly TestHallRoom[] = assembleList<TestHallRoom>
             }
         ]
     },
-    {
-        id: 'endless-rent-unpaid',
-        title: 'Endless: a floor that does not pay its rent',
-        mechanic: "Past the Warden every floor owes a score; a clear that pays less than the floor's rent ends the run there.",
-        graphMechanicIds: ['hazard.endless_rent'],
-        tryThis: 'Clear this two-pair Endless floor with no chain behind you: it cannot pay floor 61\u2019s rent, and the run ends.',
-        build: () => room(['a:e b:t', 'b:t a:e'], { level: 61, run: { endless: true, wardenOutcome: 'cleared' } }),
-        script: [
-            {
-                step: { do: 'clear' },
-                says: 'the clear pays less than the rent, and the depths collect',
-                expect: (r) => {
-                    const paid = r.lastLevelResult?.scoreGained ?? 0;
-                    const rent = endlessRentForFloor(61, r.runRulesVersion);
-                    if (paid >= rent) return `the floor paid ${paid} of a ${rent} rent`;
-                    return r.status === 'gameOver' && r.runEndReason === 'rent_unpaid' ? null : `status ${r.status}, reason ${String(r.runEndReason)}`;
-                }
-            }
-        ]
-    },
+    mechanicBlockSlot('hazard.endless_rent'),
     {
         id: 'endless-rent-paid',
         title: 'Endless: a long chain pays the rent',
@@ -1439,41 +930,7 @@ const BASE_TEST_HALL_ROOMS: readonly TestHallRoom[] = assembleList<TestHallRoom>
             { step: { do: 'miss', a: 'a-1', b: 'c-1' }, says: 'once a floor: the second ends the run', expect: statusIs('gameOver') }
         ]
     },
-    {
-        id: 'boss-doors',
-        title: 'Doors before the boss',
-        mechanic: 'The clear before an act boss offers three doors again - calm, wild, raging - and the one you take is how hard the boss fights and what it gives.',
-        graphMechanicIds: ['progression.boss_reward'],
-        tryThis: 'Clear floor 23: three doors, each naming the boss reward behind it, and no realm picked for you.',
-        build: () => room(['a:e b:t', 'b:t a:e'], { level: 23, run: realmRun('storm', 'calm') }),
-        script: [
-            {
-                step: { do: 'clear' },
-                says: 'the clear before the boss offers three doors, one of each severity',
-                expect: (r) => {
-                    const doors = r.realmDoors ?? [];
-                    if (r.status !== 'levelComplete') return `status ${r.status}`;
-                    if (doors.length !== 3 || new Set(doors.map((door) => door.severity)).size !== 3) return `doors ${doors.map((door) => door.severity).join(',')}`;
-                    return r.nextRealm ? 'a realm was picked for the player' : null;
-                }
-            }
-        ]
-    },
-    {
-        id: 'boss-raging-blueprint',
-        title: 'A raging boss drops a blueprint',
-        mechanic: 'An act boss met behind the raging door drops the next blueprint, in order, whichever boss it is.',
-        graphMechanicIds: ['progression.boss_reward'],
-        tryThis: 'Clear the Deep\u2019s boss on raging with no blueprints yet: it drops the first, the Lantern of Recall.',
-        build: () => room(['a:e b:t', 'b:t a:e'], { level: 40, board: { floorTag: 'boss' }, run: { ...realmRun('storm', 'raging'), blueprints: [] } }),
-        script: [
-            {
-                step: { do: 'clear' },
-                says: 'the boss drops the first blueprint',
-                expect: (r) => (r.blueprints?.length === 1 && r.blueprints[0] === BLUEPRINT_ORDER[0] && r.lastBossReward?.kind === 'blueprint' ? null : `blueprints ${String(r.blueprints)}`)
-            }
-        ]
-    },
+    mechanicBlockSlot('progression.boss_reward'),
     {
         id: 'boss-wild-gold',
         title: 'A wild boss pays gold',
@@ -1489,20 +946,7 @@ const BASE_TEST_HALL_ROOMS: readonly TestHallRoom[] = assembleList<TestHallRoom>
             }
         ]
     },
-    {
-        id: 'layers-rise',
-        title: 'A pair reveals two beneath',
-        mechanic: 'In the Deep some cells hide a second card. When the card on top leaves, the card beneath rises into its cell, face down, and the floor is not done until nothing is left beneath.',
-        graphMechanicIds: ['board.layers'],
-        tryThis: 'Match the fire pair a: the two bone cards x rise into its cells, face down. Match them, then the rest, and the floor clears.',
-        build: () => layeredRoom(['a:e b:t c:m', 'a:e b:t c:m'], ['x:b . .', 'x:b . .'], { level: 25, misses: 4 }),
-        script: [
-            { step: { do: 'match', pairKey: 'a' }, says: 'the cards beneath rise into the cells a left', expect: expectAll(risenAt(0, 'x-1'), risenAt(3, 'x-2'), finishable) },
-            { step: { do: 'match', pairKey: 'x' }, says: 'the risen pair is a pair like any other', expect: expectAll(isGone('x'), finishable) },
-            { step: { do: 'match', pairKey: 'b' }, says: 'one more pair', expect: statusIs('playing') },
-            { step: { do: 'match', pairKey: 'c' }, says: 'nothing waits beneath, so the floor clears', expect: statusIs('levelComplete') }
-        ]
-    },
+    mechanicBlockSlot('board.layers'),
     {
         id: 'layers-pop-risen',
         title: 'A risen card pops like any other',
@@ -1530,43 +974,8 @@ const BASE_TEST_HALL_ROOMS: readonly TestHallRoom[] = assembleList<TestHallRoom>
             }),
         script: [{ step: { do: 'match', pairKey: 'a' }, says: 'the pop goes through the doorway into the far room', expect: expectAll(takenFrom(['d']), finishable) }]
     },
-    {
-        id: 'fold-blocked',
-        title: 'Blocked at the doorway',
-        mechanic: 'A match anywhere but the doorway keeps its pop on its own side of the wall, even when the pop reaches the doorway itself.',
-        graphMechanicIds: ['board.fold'],
-        tryThis: 'Match the fire pair a on the top row: the fire beside it goes, right up to the doorway, and stops. Nothing in the far room moves.',
-        build: () =>
-            room(['x:t a:e a:e c:e c:e y:t', 'k:e k:e k2:e d:e d:e v:t', 'g:e g:e k2:e h:e h:e v:t', 'x:t q:b q:b z:m z:m y:t'], {
-                level: 16,
-                misses: 4,
-                streak: 30,
-                board: { fold: FOLD_HALL }
-            }),
-        script: [{ step: { do: 'match', pairKey: 'a' }, says: 'the pop reaches the doorway and stops at the wall', expect: expectAll(takenFrom(['k2']), leftStanding(['c', 'd', 'h']), finishable) }]
-    },
-    {
-        id: 'gate-omen',
-        title: 'The omen walks the Gate',
-        mechanic: 'From rules 90 every run has an omen: a Wanderer pair or a mask on each Gate floor from 6 that can hold one, the deep family met early. The hall’s seed draws the Wanderer.',
-        graphMechanicIds: ['board.wanderers'],
-        seedPinned: 'The omen is drawn from the run seed: the hall seed draws the Wanderer, and another seed may draw the mask.',
-        tryThis: 'Floor 6 of this run: one pair is a Wanderer, and the crown names the omen. Match a plain pair; the board keeps a way to finish.',
-        build: () => {
-            const run = room(['a:e b:t c:m d:b', 'e:e f:t g:m h:b', 'a:e b:t c:m d:b', 'e:e f:t g:m h:b'], { level: 6, misses: 4 });
-            return { ...run, board: dealWanderers(run.board!, { runSeed: run.runSeed, rulesVersion: run.runRulesVersion }) };
-        },
-        script: [
-            {
-                step: { do: 'match', pairKey: 'h' },
-                says: 'one Wanderer pair on floor 6, and the crown tells the omen',
-                expect: (r) => {
-                    const wanderers = new Set(r.board!.tiles.filter((t) => t.wanderer).map((t) => t.pairKey)).size;
-                    return wanderers === 1 && gateOmensToldOn(r).join() === 'wanderer' && finishable(r) === null ? null : `wanderers ${wanderers}, told ${gateOmensToldOn(r).join()}`;
-                }
-            }
-        ]
-    },
+    mechanicBlockSlot('board.fold'),
+    mechanicBlockSlot('board.wanderers', 'gate-omen'),
     {
         id: 'gate-omens-remembered',
         title: 'A seasoned Gate holds two omens',
@@ -1590,225 +999,11 @@ const BASE_TEST_HALL_ROOMS: readonly TestHallRoom[] = assembleList<TestHallRoom>
             }
         ]
     },
-    {
-        id: 'match-rule-opposites',
-        title: 'Opposites: one picture, two elements',
-        mechanic: 'From rules 94 one plain floor of every act changes what makes a pair. On Opposites every pair is one picture in two opposite elements: one card of each pair shows ember for tide, moss for bone, back and face; each is still its true element to every rule.',
-        graphMechanicIds: ['board.match_rule'],
-        tryThis: 'Every pair here has one card in its opposite colour: match a pair, and its two cards show two elements.',
-        build: () => {
-            const base = room(['a:e b:t c:m d:b', 'e:e f:t g:m h:b', 'a:e b:t c:m d:b', 'e:e f:t g:m h:b'], { level: 4, misses: 4 });
-            return { ...base, board: dealOpposites(base.board!, base.runSeed) };
-        },
-        script: [
-            {
-                step: { do: 'match', pairKey: 'a' },
-                says: 'a pair of one picture in two elements matches, and every pair shows one card in its opposite',
-                expect: (r) => {
-                    const shown = r.board!.tiles.filter((t) => t.shownSuit != null);
-                    const pairs = new Set(r.board!.tiles.map((t) => t.pairKey)).size;
-                    const a = r.board!.tiles.filter((t) => t.pairKey === 'a').map((t) => playerVisibleTile(t).suit);
-                    return r.board!.matchRule === 'opposites' && shown.length === pairs && a[0] !== a[1] && r.board!.tiles.filter((t) => t.pairKey === 'a').every((t) => t.state !== 'hidden') && finishable(r) === null
-                        ? null
-                        : `rule ${String(r.board!.matchRule)}, shown ${shown.length} of ${pairs}, a shows ${a.join('/')}`;
-                }
-            }
-        ]
-    },
-    {
-        id: 'match-rule-element-pairs',
-        title: 'Element pairs: any two of one colour',
-        mechanic: 'From rules 95 a floor’s match rule may be Element pairs: any two plain cards of one element are a pair, whatever the picture, and the backs keep their element hidden. The two cards left behind become one pair, so every pair stays whole.',
-        graphMechanicIds: ['board.match_rule'],
-        tryThis: 'Turn the ember cards of pairs a and e together: two pictures, one element, one pair. Their partners are a pair now too.',
-        build: () => {
-            const base = room(['a:e b:t c:m d:b', 'e:e f:t g:m h:b', 'a:e b:t c:m d:b', 'e:e f:t g:m h:b'], { level: 9, misses: 4 });
-            return { ...base, board: dealMatchRule(base.board!, 'element_pairs', base.runSeed) };
-        },
-        script: [
-            {
-                step: { do: 'turn', a: 'a-1', b: 'e-1' },
-                says: 'two pictures of one element are a pair: no miss, and the cards left behind pair with each other',
-                expect: (r, b) => {
-                    const turned = r.board!.tiles.filter((t) => t.id === 'a-1' || t.id === 'e-1');
-                    const left = r.board!.tiles.filter((t) => t.id === 'a-2' || t.id === 'e-2');
-                    return r.stats.mismatches === b.stats.mismatches && turned.every((t) => t.state !== 'hidden') && left.length === 2 && left[0]!.pairKey === left[1]!.pairKey && finishable(r) === null
-                        ? null
-                        : `misses ${b.stats.mismatches} -> ${r.stats.mismatches}, turned ${turned.map((t) => t.state).join('/')}, left ${left.map((t) => t.pairKey).join('/')}`;
-                }
-            }
-        ]
-    },
-    {
-        id: 'match-rule-triples',
-        title: 'Triples: the third claims the three',
-        mechanic: 'From rules 96 a floor’s match rule may be Triples: three plain pairs are dealt as two threes, each card of a three wearing three pips on its back. Two of a three wait face up and the turn goes on: the third claims all three as one match; any other card is a miss and all three turn back.',
-        graphMechanicIds: ['board.match_rule'],
-        tryThis: 'Find the cards with three pips. Turn two of one picture: they stay up. Turn a wrong card and all three go down, a miss; turn the third and the three is claimed.',
-        build: () => {
-            const base = room(['a:e b:t c:m d:b', 'e:e f:t g:m h:b', 'a:e b:t c:m d:b', 'e:e f:t g:m h:b'], { level: 9, misses: 4 });
-            return { ...base, board: dealMatchRule(base.board!, 'triples', base.runSeed) };
-        },
-        script: [
-            {
-                step: { do: 'three', miss: true },
-                says: 'two of a three wait for the third; a wrong third is one miss, and all three turn back',
-                expect: (r, b) => {
-                    const key = r.board!.tripleKeys?.[0];
-                    const three = r.board!.tiles.filter((t) => t.pairKey === key);
-                    return r.board!.matchRule === 'triples' && r.stats.mismatches === b.stats.mismatches + 1 && three.length === 3 && three.every((t) => t.state === 'hidden' && t.three) && finishable(r) === null
-                        ? null
-                        : `rule ${String(r.board!.matchRule)}, misses ${b.stats.mismatches} -> ${r.stats.mismatches}, three ${three.map((t) => t.state).join('/')}`;
-                }
-            },
-            {
-                step: { do: 'three' },
-                says: 'the third card claims all three as one match, with no miss',
-                expect: (r, b) => {
-                    const key = r.board!.tripleKeys?.[0];
-                    const three = r.board!.tiles.filter((t) => t.pairKey === key);
-                    return r.stats.mismatches === b.stats.mismatches && three.every((t) => t.state !== 'hidden') && r.board!.matchedPairs >= b.board!.matchedPairs + 1 && (r.triplesClaimedThisFloor ?? 0) === 1 && finishable(r) === null
-                        ? null
-                        : `misses ${b.stats.mismatches} -> ${r.stats.mismatches}, three ${three.map((t) => t.state).join('/')}, sets ${b.board!.matchedPairs} -> ${r.board!.matchedPairs}`;
-                }
-            }
-        ]
-    },
-    {
-        id: 'match-rule-sequences',
-        title: 'Sequences: one, two, three in order',
-        mechanic: 'From rules 97 a floor past the Gate may take Sequences: Triples whose cards wear one, two or three pips on their backs, their place in the three. Only a one then a two wait face up for the three; two of a three turned out of order are a miss at once, and the three claims all three.',
-        graphMechanicIds: ['board.match_rule'],
-        tryThis: 'Find the cards with pips. Turn a two before its one: both go down, a miss. Turn the one, then the two, then the three of one picture: the three is claimed.',
-        build: () => {
-            const base = room(['a:e b:t c:m d:b', 'e:e f:t g:m h:b', 'a:e b:t c:m d:b', 'e:e f:t g:m h:b'], { level: 14, misses: 4 });
-            return { ...base, board: dealMatchRule(base.board!, 'sequences', base.runSeed) };
-        },
-        script: [
-            {
-                step: { do: 'three-out-of-order' },
-                says: 'a two turned before its one waits for nothing: a miss at once, and both go back down',
-                expect: (r, b) => {
-                    const key = r.board!.tripleKeys?.[0];
-                    const three = r.board!.tiles.filter((t) => t.pairKey === key);
-                    const places = three.map((t) => t.seq).sort().join('');
-                    return r.board!.matchRule === 'sequences' && places === '123' && r.stats.mismatches === b.stats.mismatches + 1 && three.every((t) => t.state === 'hidden') && finishable(r) === null
-                        ? null
-                        : `rule ${String(r.board!.matchRule)}, places ${places}, misses ${b.stats.mismatches} -> ${r.stats.mismatches}, three ${three.map((t) => t.state).join('/')}`;
-                }
-            },
-            {
-                step: { do: 'three' },
-                says: 'one, two, three of one picture claim all three as one match, with no miss',
-                expect: (r, b) => {
-                    const key = r.board!.tripleKeys?.[0];
-                    const three = r.board!.tiles.filter((t) => t.pairKey === key);
-                    return r.stats.mismatches === b.stats.mismatches && three.every((t) => t.state !== 'hidden') && r.board!.matchedPairs === b.board!.matchedPairs + 1 && (r.triplesClaimedThisFloor ?? 0) === 1 && finishable(r) === null
-                        ? null
-                        : `misses ${b.stats.mismatches} -> ${r.stats.mismatches}, three ${three.map((t) => t.state).join('/')}, sets ${b.board!.matchedPairs} -> ${r.board!.matchedPairs}`;
-                }
-            }
-        ]
-    },
-    {
-        id: 'flurry-study',
-        title: 'The Flurry: grab pairs while the faces are up',
-        mechanic: 'From rules 99 the study of every plain floor past the Gate is a Flurry: two cards of a pair tapped while the faces are shown are claimed at once, through the floor’s own turn; two that are not a pair end the study, with no miss. It stops when half the floor’s pairs are gone.',
-        graphMechanicIds: ['board.flurry'],
-        tryThis: 'While the faces are up, tap both cards of one picture: they are yours, the study goes on. Then tap two different pictures: the faces go down, no miss, and the floor is memory again.',
-        build: () =>
-            room(['a:e b:t c:m d:b', 'e:e f:t g:m h:b', 'a:e b:t c:m d:b', 'e:e f:t g:m h:b'], {
-                level: 14,
-                misses: 4,
-                run: { runRulesVersion: FLURRY_FROM, status: 'memorize', timerState: { ...createNewRun(0).timerState, memorizeRemainingMs: 20000 } }
-            }),
-        script: [
-            {
-                step: { do: 'flurry', a: 'a-1', b: 'a-2' },
-                says: 'both cards of a pair, tapped in the study, are claimed at once: matched, no miss, the study still running',
-                expect: (r, b) =>
-                    r.status === 'memorize' && r.stats.mismatches === b.stats.mismatches && r.board!.tiles.filter((t) => t.pairKey === 'a').every((t) => t.state === 'matched') && (r.flurryGrabsThisFloor ?? 0) === 1
-                        ? null
-                        : `status ${r.status}, misses ${b.stats.mismatches} -> ${r.stats.mismatches}, a ${r.board!.tiles.filter((t) => t.pairKey === 'a').map((t) => t.state).join('/')}, grabs ${r.flurryGrabsThisFloor ?? 0}`
-            },
-            {
-                step: { do: 'flurry', a: 'b-1', b: 'c-1' },
-                says: 'two that are not a pair end the study: both go back down, and no miss is charged',
-                expect: (r, b) =>
-                    r.status === 'playing' && r.stats.mismatches === b.stats.mismatches && r.board!.flippedTileIds.length === 0 && r.board!.tiles.filter((t) => t.state === 'hidden').length === b.board!.tiles.filter((t) => t.state === 'hidden').length && finishable(r) === null
-                        ? null
-                        : `status ${r.status}, misses ${b.stats.mismatches} -> ${r.stats.mismatches}, hidden ${b.board!.tiles.filter((t) => t.state === 'hidden').length} -> ${r.board!.tiles.filter((t) => t.state === 'hidden').length}`
-            }
-        ]
-    },
-    {
-        id: 'wanderers-step',
-        title: 'Wanderers step on turn three',
-        mechanic: `From the Living Dungeon some pairs are Wanderers: every ${WANDERER_STEP_EVERY_TURNS}rd turn each one face down steps a cell into a face-down neighbour and leaves a footprint for one turn.`,
-        graphMechanicIds: ['board.wanderers'],
-        tryThis: 'Miss three times with the corner cards: on the third, both halves of the fire pair a step one cell and leave a footprint where they stood. Play one more turn and the footprints are gone.',
-        build: () =>
-            room(['b:t c:m d:b e:e', 'f:t a:e g:m h:b', 'b:t c:m a:e e:e', 'f:t d:b g:m h:b'], {
-                level: 13,
-                misses: 6,
-                tiles: (tiles) => tiles.map((t) => (t.pairKey === 'a' ? { ...t, wanderer: true } : t))
-            }),
-        script: [
-            { step: { do: 'miss', a: 'b-1', b: 'c-1' }, says: 'one turn: the Wanderers wait', expect: expectAll(wanderersStill(['a-1', 'a-2']), noFootprints) },
-            { step: { do: 'miss', a: 'b-1', b: 'c-1' }, says: 'two turns: still waiting', expect: expectAll(wanderersStill(['a-1', 'a-2']), noFootprints) },
-            {
-                step: { do: 'miss', a: 'b-1', b: 'c-1' },
-                says: 'the third turn: each Wanderer steps one cell and leaves a footprint',
-                expect: expectAll(wanderersStepped(['a-1', 'a-2']), finishable)
-            },
-            { step: { do: 'match', pairKey: 'h' }, says: 'one turn later the footprints are gone', expect: expectAll(noFootprints, wanderersStill(['a-1', 'a-2']), finishable) }
-        ]
-    },
-    {
-        id: 'learned-rule',
-        title: 'It learned you',
-        mechanic: 'From floor 41 every floor tells one rule from a fixed table about the element the run matched most - masks, Wanderers or Sleepers land on it; a rule only chooses which pairs a dealer lands on, never how many.',
-        graphMechanicIds: ['board.learned_rule'],
-        tryThis: 'You have matched Water most. Clear floor 40: floor 41 says what it learned, and the masks, the Wanderers or the Sleepers it names are Water.',
-        build: () => room(['a:e b:t', 'b:t a:e'], { level: 40, misses: 4, run: { elementResonance: { tide: 12 } } }),
-        script: [
-            { step: { do: 'clear' }, says: 'floor 40 clears', expect: statusIs('levelComplete') },
-            {
-                step: { do: 'advance' },
-                says: 'floor 41 is told a rule of the table, and the dealer it names lands on Water',
-                expect: (r) => {
-                    const rule = r.learnedRule;
-                    if (!rule || rule.suit !== 'tide') return `rule ${JSON.stringify(rule)}`;
-                    const named = (r.board?.tiles ?? []).filter((tile) => (rule.id === 'masked_suit' ? tile.mask != null : rule.id === 'wandering_suit' ? tile.wanderer === true : tile.sleeper === true));
-                    return named.some((tile) => tile.suit === 'tide') ? null : `${rule.id} landed on ${named.map((tile) => tile.suit).join(',')}`;
-                }
-            }
-        ]
-    },
-    {
-        id: 'spiral-ring',
-        title: 'The outer ring falls',
-        mechanic: 'On a Spiral the board is rings: clear the outer ring and it seals, off the board for the floor, and fresh pairs are dealt into the cleared cells inside it.',
-        graphMechanicIds: ['board.spiral'],
-        tryThis: 'Match y inside, then the six pairs round the edge: the edge seals, and a fresh pair is dealt where y stood.',
-        build: () => room(['a:e b:t c:e d:t', 'e:m y:b z:m f:b', 'f:b z:m y:b e:m', 'd:t c:e b:t a:e'], { level: 44, misses: 6, board: { floorArchetypeId: 'spiral_hall', floorTag: 'normal' }, run: realmRun('storm', 'calm') }),
-        script: [
-            { step: { do: 'match', pairKey: 'y' }, says: 'an inner pair first', expect: statusIs('playing') },
-            // No element twice in a row: nothing primes a reaction, so nothing pops (a calm realm pops only on a reaction).
-            ...(['a', 'b', 'c', 'd', 'e'] as const).map((pairKey) => ({ step: { do: 'match' as const, pairKey }, says: `the edge: ${pairKey}`, expect: statusIs('playing') })),
-            {
-                step: { do: 'match', pairKey: 'f' },
-                says: 'the last of the edge seals it, and a fresh pair fills the cleared cells inside',
-                expect: (r) => {
-                    const sealed = (r.board?.tiles ?? []).filter((tile) => tile.sealed).length;
-                    const hidden = (r.board?.tiles ?? []).filter((tile) => tile.state === 'hidden');
-                    return r.status === 'playing' && r.board?.spiralRingsSealed === 1 && sealed === 12 && hidden.length === 4 && hidden.some((tile) => tile.pairKey.includes('spiral'))
-                        ? null
-                        : `status ${r.status}, rings ${String(r.board?.spiralRingsSealed)}, sealed ${sealed}, hidden ${hidden.map((tile) => tile.id).join(',')}`;
-                }
-            }
-        ]
-    },
+    mechanicBlockSlot('board.match_rule'),
+    mechanicBlockSlot('board.flurry'),
+    mechanicBlockSlot('board.wanderers', 'wanderers-step'),
+    mechanicBlockSlot('board.learned_rule'),
+    mechanicBlockSlot('board.spiral'),
     {
         id: 'spiral-par',
         title: 'Survive to par',
@@ -1824,33 +1019,7 @@ const BASE_TEST_HALL_ROOMS: readonly TestHallRoom[] = assembleList<TestHallRoom>
             }
         ]
     },
-    {
-        id: 'sleeper-wakes',
-        title: 'Sleeper wakes',
-        mechanic: 'From the Abyss some pairs are Sleepers: matched on a chain under three, they come back face down four turns later, in other cleared cells.',
-        graphMechanicIds: ['board.sleepers'],
-        tryThis: 'Match s with no chain behind you, then play four turns: s comes back, face down, somewhere else.',
-        build: () => {
-            const run = room(['s:e a:t b:m c:b', 'd:e e:t f:m g:b', 's:e a:t b:m c:b', 'd:e e:t f:m g:b'], { level: 41, misses: 6, streak: 0 });
-            return { ...run, board: { ...run.board!, tiles: run.board!.tiles.map((tile) => (tile.pairKey === 's' ? { ...tile, sleeper: true } : tile)) } };
-        },
-        script: [
-            { step: { do: 'match', pairKey: 's' }, says: 'a match under the chain of three: the Sleeper sleeps', expect: (r) => ((r.sleepingPairs ?? []).length === 1 ? null : `asleep ${(r.sleepingPairs ?? []).length}`) },
-            { step: { do: 'match', pairKey: 'a' }, says: 'one turn', expect: statusIs('playing') },
-            { step: { do: 'match', pairKey: 'b' }, says: 'two', expect: statusIs('playing') },
-            { step: { do: 'missAny' }, says: 'three', expect: statusIs('playing') },
-            {
-                step: { do: 'missAny' },
-                says: 'the fourth turn wakes it, face down, in other cells',
-                expect: (r) => {
-                    const cards = (r.board?.tiles ?? []).map((tile, index) => ({ tile, index })).filter(({ tile }) => tile.pairKey === 's');
-                    return r.sleepersWokenThisFloor === 1 && cards.every(({ tile }) => tile.state === 'hidden') && cards.every(({ index }) => index !== 0 && index !== 8)
-                        ? null
-                        : `woken ${String(r.sleepersWokenThisFloor)}, s at ${cards.map(({ index, tile }) => `${index}:${tile.state}`).join(' ')}`;
-                }
-            }
-        ]
-    },
+    mechanicBlockSlot('board.sleepers'),
     {
         id: 'sleeper-chain',
         title: 'Chain keeps it down',
@@ -1865,51 +1034,8 @@ const BASE_TEST_HALL_ROOMS: readonly TestHallRoom[] = assembleList<TestHallRoom>
             { step: { do: 'match', pairKey: 's' }, says: 'the third link keeps the Sleeper down', expect: (r) => ((r.sleepingPairs ?? []).length === 0 && r.sleepersKeptDownThisFloor === 1 ? null : `asleep ${(r.sleepingPairs ?? []).length}, kept ${String(r.sleepersKeptDownThisFloor)}`) }
         ]
     },
-    {
-        id: 'mask-drops',
-        title: 'A mask drops',
-        mechanic: 'From the Deep a few backs lie: a masked card shows an element not its own until it is first turned, and only one card of a pair is ever masked. To every rule it is its true element.',
-        graphMechanicIds: ['board.masks'],
-        tryThis: 'a-1 is fire under a water back. Turn it on a miss: the mask drops and its back is fire. Match a: fire stacks, not water.',
-        build: () => {
-            const run = room(SIX_ELEMENTS, { level: 25, misses: 4, run: realmRun('storm', 'calm') });
-            return { ...run, board: { ...run.board!, tiles: run.board!.tiles.map((tile) => (tile.id === 'a-1' ? { ...tile, mask: 'tide' as const } : tile)) } };
-        },
-        script: [
-            {
-                step: { do: 'miss', a: 'a-1', b: 'e-1' },
-                says: 'the first flip drops the mask, and the floor counts it',
-                expect: (r) => {
-                    const card = r.board?.tiles.find((tile) => tile.id === 'a-1');
-                    return card && card.mask == null && r.masksDroppedThisFloor === 1 ? null : `mask ${String(card?.mask)}, dropped ${String(r.masksDroppedThisFloor)}`;
-                }
-            },
-            { step: { do: 'match', pairKey: 'a' }, says: 'the match casts its true element, fire', expect: expectAll(resonanceIs('ember', 1), resonanceIs('tide', 0)) }
-        ]
-    },
-    {
-        id: 'reprise-pays',
-        title: 'Reprise pays three matches again',
-        mechanic: 'From floor 11, once a floor, Reprise pays the last three turns again: each match its score and a link of the chain. No card moves, and no turn is counted.',
-        graphMechanicIds: ['power.reprise'],
-        tryThis: 'Match three pairs, then press Reprise: the three matches score again, and the chain climbs three more.',
-        build: () => room(['a:e b:t c:m d:b', 'e:e f:t g:m h:b', 'i:m j:b k:e l:t', 'a:e b:t c:m d:b', 'e:e f:t g:m h:b', 'i:m j:b k:e l:t'], { level: 41, misses: 4 }),
-        script: [
-            { step: { do: 'match', pairKey: 'a' }, says: 'one', expect: statusIs('playing') },
-            { step: { do: 'match', pairKey: 'b' }, says: 'two', expect: statusIs('playing') },
-            { step: { do: 'match', pairKey: 'c' }, says: 'three', expect: statusIs('playing') },
-            {
-                step: { do: 'reprise' },
-                says: 'Reprise pays the three again, for no turn',
-                expect: (r, b) => {
-                    const owed = (b.repriseTurns ?? []).slice(-3).reduce((sum, turn) => sum + turn.score, 0);
-                    return r.stats.totalScore - b.stats.totalScore === owed && owed > 0 && r.stats.currentStreak === b.stats.currentStreak + 3 && r.turnsThisFloor === b.turnsThisFloor && r.repriseUsedThisFloor
-                        ? null
-                        : `paid ${r.stats.totalScore - b.stats.totalScore} of ${owed}, chain ${b.stats.currentStreak} -> ${r.stats.currentStreak}, turns ${b.turnsThisFloor} -> ${r.turnsThisFloor}`;
-                }
-            }
-        ]
-    },
+    mechanicBlockSlot('board.masks'),
+    mechanicBlockSlot('power.reprise'),
     {
         id: 'reprise-miss',
         title: 'Reprise pays a miss again too',
@@ -1924,38 +1050,7 @@ const BASE_TEST_HALL_ROOMS: readonly TestHallRoom[] = assembleList<TestHallRoom>
             { step: { do: 'reprise' }, says: 'the replayed miss takes one more from the bank', expect: (r, b) => (missesLeft(r) === (missesLeft(b) ?? 0) - 1 && r.repriseUsedThisFloor ? null : `misses ${missesLeft(b)} -> ${missesLeft(r)}`) }
         ]
     },
-    {
-        id: 'carve-right',
-        title: 'Carve right',
-        mechanic: 'From floor 7, Carve spends two links of the chain to aim the next pop: it takes the cards on the carved side first and walks one further along it.',
-        graphMechanicIds: ['power.carve'],
-        tryThis: 'Carve right and match m: the pop takes b, to the right, where it would have taken a.',
-        build: () => room(['a:e a:e m:e m:e b:e b:e', 'c:t d:m c:t d:m e:b e:b', 'x:e y:e x:e y:e z:t z:t'], { level: 25, misses: 4, streak: 3, run: { holdLinks: 4 } }),
-        script: [
-            { step: { do: 'carve', direction: 'right' }, says: 'two links aim the pop right', expect: (r) => (r.carveDirection === 'right' && r.holdLinks === 2 && r.turnsThisFloor === 0 ? null : `carve ${String(r.carveDirection)}, links ${String(r.holdLinks)}, turns ${r.turnsThisFloor}`) },
-            {
-                step: { do: 'match', pairKey: 'm' },
-                says: 'the pop takes the pair to the right, and the carve is spent',
-                expect: (r) => (carvedGone(r, 'b') && !carvedGone(r, 'a') && r.carveDirection == null ? null : `a gone ${carvedGone(r, 'a')}, b gone ${carvedGone(r, 'b')}, carve ${String(r.carveDirection)}`)
-            }
-        ]
-    },
-    {
-        id: 'carve-no-target',
-        title: 'Carve has no target',
-        mechanic: 'A carve with nothing on its side still spends its links: the pop falls back to its plain order, and the carve is gone.',
-        graphMechanicIds: ['power.carve'],
-        tryThis: 'Carve up from the top row and match m: the pop takes a as it always would.',
-        build: () => room(['a:e a:e m:e m:e b:e b:e', 'c:t d:m c:t d:m e:b e:b', 'x:e y:e x:e y:e z:t z:t'], { level: 25, misses: 4, streak: 3, run: { holdLinks: 4 } }),
-        script: [
-            { step: { do: 'carve', direction: 'up' }, says: 'the carve points off the board', expect: (r) => (r.carveDirection === 'up' ? null : `carve ${String(r.carveDirection)}`) },
-            {
-                step: { do: 'match', pairKey: 'm' },
-                says: 'the plain pop takes a, and the carve is spent all the same',
-                expect: (r) => (carvedGone(r, 'a') && !carvedGone(r, 'b') && r.carveDirection == null && r.carvesSpentThisFloor === 1 ? null : `a gone ${carvedGone(r, 'a')}, b gone ${carvedGone(r, 'b')}, carve ${String(r.carveDirection)}`)
-            }
-        ]
-    },
+    mechanicBlockSlot('power.carve'),
     {
         id: 'carve-through-hold',
         title: 'A carve waits through the Hold',
@@ -2001,44 +1096,7 @@ const BASE_TEST_HALL_ROOMS: readonly TestHallRoom[] = assembleList<TestHallRoom>
             }
         ]
     },
-    {
-        id: 'verb-staircase-hold',
-        title: 'The Hold on floor 5',
-        mechanic: 'From rules 89 the Hold comes on floor 5, Carve on floor 7 and Reprise on floor 11: the deep verbs climb the Gate, and each is named on the floor it arrives.',
-        graphMechanicIds: ['power.hold'],
-        tryThis: 'On floor 5, with six links, Hold and match the fire pair a: Release breaks the fire beside it.',
-        build: () => room(['a:e b:e c:e d:t', 'a:e b:e c:e d:t', 'e:m f:b g:m h:b', 'e:m f:b g:m h:b'], { level: 5, misses: 4, streak: 6, run: { holdLinks: 6 } }),
-        script: [
-            { step: { do: 'hold' }, says: 'floor 5 has the Hold, and six links arm it', expect: (r) => (r.holding && verbArrivingOn(r) === 'hold' ? null : `holding ${String(r.holding)}, arriving ${String(verbArrivingOn(r))}`) },
-            { step: { do: 'match', pairKey: 'a' }, says: 'a held match', expect: (r) => (heldPairCount(r) === 1 ? null : `held ${heldPairCount(r)}`) },
-            {
-                step: { do: 'release' },
-                says: 'the release breaks what the held pair reaches',
-                expect: (r, b) => (r.board!.matchedPairs - b.board!.matchedPairs >= 1 && !r.holding ? null : `popped ${r.board!.matchedPairs - b.board!.matchedPairs}`)
-            }
-        ]
-    },
-    {
-        id: 'hold-miss-halves',
-        title: 'A miss halves the hold',
-        mechanic: 'A miss while holding drops the oldest half of the held pairs; the stack never empties.',
-        graphMechanicIds: ['power.hold'],
-        tryThis: 'Hold, match a and d, then miss: one held pair is left, the newest.',
-        build: () => room(['a:e b:e c:e d:t', 'a:e b:e c:e d:t', 'e:m f:b g:m h:b', 'e:m f:b g:m h:b'], { level: 13, misses: 4, streak: 6, run: { holdLinks: 6 } }),
-        script: [
-            { step: { do: 'hold' }, says: 'the Hold starts', expect: (r) => (r.holding ? null : 'the Hold did not start') },
-            { step: { do: 'match', pairKey: 'a' }, says: 'one held', expect: (r) => (heldPairCount(r) === 1 ? null : `held ${heldPairCount(r)}`) },
-            { step: { do: 'match', pairKey: 'd' }, says: 'two held', expect: (r) => (heldPairCount(r) === 2 ? null : `held ${heldPairCount(r)}`) },
-            {
-                step: { do: 'missAny' },
-                says: 'the miss drops the oldest half: d is left, still held',
-                expect: (r) => {
-                    const left = r.heldSeedIds ?? [];
-                    return r.holding && left.length === 2 && left.every((id) => id.startsWith('d-')) ? null : `held ${left.join(',')}`;
-                }
-            }
-        ]
-    },
+    mechanicBlockSlot('power.hold'),
     {
         id: 'hold-last-pair',
         title: 'Hold the last pair',
@@ -2055,33 +1113,7 @@ const BASE_TEST_HALL_ROOMS: readonly TestHallRoom[] = assembleList<TestHallRoom>
             }
         ]
     },
-    {
-        id: 'dread-stirs',
-        title: 'Dread stirs',
-        mechanic: 'Dread rises with every floor and never falls; floor 2 is always Quiet and the third floor of every run is Stirring.',
-        graphMechanicIds: ['progression.dread'],
-        tryThis: 'Clear floor 2 and descend: the run bar beside the floor turns from Quiet to Stirring, and named Stirring before it came.',
-        build: () => room(['a:e b:t', 'b:t a:e'], { level: 2 }),
-        script: [
-            {
-                step: { do: 'clear' },
-                says: 'floor 2 clears, still Quiet, with Stirring named as the next tier',
-                expect: (r) => {
-                    const reading = dreadTier(dreadForRun(r));
-                    return reading.tier.id === 'quiet' && reading.next.id === 'stirring' ? null : `floor 2 reads ${reading.tier.name}, next ${reading.next.name}`;
-                }
-            },
-            {
-                step: { do: 'advance' },
-                says: 'floor 3 opens Stirring, and Dread rose',
-                expect: (r, b) => {
-                    if (r.board?.level !== 3) return `descended to ${r.board?.level}`;
-                    if (dreadForRun(r) <= dreadForRun(b)) return `Dread ${dreadForRun(b)} -> ${dreadForRun(r)}`;
-                    return dreadTier(dreadForRun(r)).tier.id === 'stirring' ? null : `floor 3 reads ${dreadTier(dreadForRun(r)).tier.name}`;
-                }
-            }
-        ]
-    },
+    mechanicBlockSlot('progression.dread'),
     {
         id: 'store-stop',
         title: 'Camp upgrades',
@@ -2142,29 +1174,7 @@ const BASE_TEST_HALL_ROOMS: readonly TestHallRoom[] = assembleList<TestHallRoom>
             }
         ]
     },
-    {
-        id: 'relic-awakens',
-        title: 'A relic that grows awakens',
-        mechanic: 'From rules 103 a relic that grows awakens on the clear where its own count reaches its mark: the Cinder Heart becomes the Inferno Heart at 24 Ember matches, and every Ember match counts double toward it from then on.',
-        graphMechanicIds: ['inventory.relics'],
-        tryThis: 'You hold the Cinder Heart and 23 Ember matches. Match the Ember pair, clear the floor, and read the clear: Awakened, the Inferno Heart.',
-        build: () => room(['a:e b:t', 'b:t a:e'], { level: 2, run: { relics: ['cinder_heart'], elementMatchesThisRun: { ember: HEART_AWAKENS_AT - 1 }, runRulesVersion: AWAKENING_FROM } }),
-        script: [
-            {
-                step: { do: 'match', pairKey: 'a' },
-                says: 'the Ember match reaches the mark, and the Heart waits for the clear to awaken',
-                expect: (r) => (r.elementMatchesThisRun?.ember === HEART_AWAKENS_AT && !isAwake(r, 'cinder_heart') ? null : `ember ${r.elementMatchesThisRun?.ember}, awake ${isAwake(r, 'cinder_heart')}`)
-            },
-            {
-                step: { do: 'clear' },
-                says: 'the clear awakens the Inferno Heart, says so, and every Ember match now counts double: x1.72 becomes x2.44',
-                expect: (r, b) =>
-                    r.status === 'levelComplete' && isAwake(r, 'cinder_heart') && (r.lastLevelResult?.awakened ?? []).includes('cinder_heart') && relicScoreMultiplier(r) > relicScoreMultiplier(b) * 1.35
-                        ? null
-                        : `status ${r.status}, awake ${isAwake(r, 'cinder_heart')}, said ${(r.lastLevelResult?.awakened ?? []).join('/')}, build x${relicScoreMultiplier(b).toFixed(2)} -> x${relicScoreMultiplier(r).toFixed(2)}`
-            }
-        ]
-    },
+    mechanicBlockSlot('inventory.relics'),
     {
         id: 'deep-pockets',
         title: 'Deep Pockets',
@@ -2858,59 +1868,9 @@ const BASE_TEST_HALL_ROOMS: readonly TestHallRoom[] = assembleList<TestHallRoom>
             { step: { do: 'match', pairKey: 'b' }, says: 'the match after it gives the life back, and the board is told', expect: (r, b) => mendThreadMended(r, b) }
         ]
     },
-    {
-        id: 'restless-floor',
-        title: 'The restless floor',
-        mechanic: 'Every third turn, hidden cards trade places.',
-        graphMechanicIds: ['hazard.restless_floor'],
-        tryThis: 'Play three turns and watch two face-down cards trade places on the third.',
-        build: () => room(['a:e b:t c:m d:b', 'e:e f:t a:e b:t', 'c:m d:b e:e f:t'], { mutators: ['restless_floor'] }),
-        script: [
-            { step: { do: 'miss', a: 'a-1', b: 'b-1' }, says: 'turn one, nothing moves', expect: (r) => (r.restlessDriftsThisFloor ?? 0) === 0 ? null : 'drifted on turn one' },
-            { step: { do: 'miss', a: 'c-1', b: 'd-1' }, says: 'turn two, nothing moves', expect: (r) => (r.restlessDriftsThisFloor ?? 0) === 0 ? null : 'drifted on turn two' },
-            {
-                step: { do: 'miss', a: 'e-1', b: 'f-1' },
-                says: 'turn three, hidden cards trade places',
-                expect: (r, before) => {
-                    if ((r.restlessDriftsThisFloor ?? 0) !== 1) return `drifts ${r.restlessDriftsThisFloor}`;
-                    const order = (run: RunState) => (run.board?.tiles ?? []).map((t) => t.id).join(',');
-                    return order(r) !== order(before) ? null : 'no card moved';
-                }
-            }
-        ]
-    },
-    {
-        id: 'magpie',
-        title: 'The magpie',
-        mechanic: 'Every third miss of the run, the magpie takes a matched pair back.',
-        graphMechanicIds: ['hazard.magpie_thief'],
-        tryThis: 'Match a, then miss three times: the bird puts a pair back face down.',
-        build: () => room(['a:e b:t c:m d:b', 'a:e b:t c:m d:b'], { mutators: ['magpie_thief'], misses: 4 }),
-        script: [
-            { step: { do: 'match', pairKey: 'a' }, says: 'a is matched', expect: isGone('a') },
-            { step: { do: 'miss', a: 'b-1', b: 'c-1' }, says: 'miss one', expect: (r) => (r.magpieTheftsThisFloor === 0 ? null : 'stole on miss one') },
-            { step: { do: 'miss', a: 'b-1', b: 'd-1' }, says: 'miss two', expect: (r) => (r.magpieTheftsThisFloor === 0 ? null : 'stole on miss two') },
-            { step: { do: 'miss', a: 'c-1', b: 'd-1' }, says: 'miss three: the bird takes a back', expect: (r) => (r.magpieTheftsThisFloor === 1 && standing(r, 'a') ? null : `thefts ${r.magpieTheftsThisFloor}, a standing ${standing(r, 'a')}`) }
-        ]
-    },
-    {
-        id: 'score-glint',
-        title: 'The score glint',
-        mechanic: 'A glint pair pays 25 on top of its match.',
-        graphMechanicIds: ['findable.score_glint'],
-        tryThis: 'Match the glint pair, then a plain one, and compare what each paid.',
-        build: () =>
-            room(['a:e b:t', 'c:m a:e', 'b:t c:m'], {
-                tiles: (tiles) => tiles.map((t) => (t.pairKey === 'a' ? { ...t, findableKind: 'score_glint' as const } : t))
-            }),
-        script: [
-            {
-                step: { do: 'match', pairKey: 'a' },
-                says: 'the glint pays its 25',
-                expect: (r, before) => (r.stats.totalScore - before.stats.totalScore >= 25 && r.findablesClaimedThisFloor === 1 ? null : `paid ${r.stats.totalScore - before.stats.totalScore}, claimed ${r.findablesClaimedThisFloor}`)
-            }
-        ]
-    },
+    mechanicBlockSlot('hazard.restless_floor'),
+    mechanicBlockSlot('hazard.magpie_thief'),
+    mechanicBlockSlot('findable.score_glint'),
     {
         id: 'peek',
         title: 'Peek',
@@ -3344,28 +2304,7 @@ const BASE_TEST_HALL_ROOMS: readonly TestHallRoom[] = assembleList<TestHallRoom>
             }
         ]
     },
-    {
-        id: 'sticky-fingers',
-        title: 'Sticky fingers',
-        mechanic: 'After a match, the first face-down card touching it cannot be the first card of the next turn (the Trap Hall).',
-        graphMechanicIds: ['board.cleanup'],
-        tryThis: 'Match a in the corner. b-1 beside it is marked: it will not open first, but it opens second.',
-        build: () => room(['a:e b:t c:m d:b', 'e:m f:b g:e h:t', 'a:e b:t c:m d:b', 'e:m f:b g:e h:t'], { mutators: ['sticky_fingers'] }),
-        script: [
-            {
-                step: { do: 'match', pairKey: 'a' },
-                says: 'the match locks b-1, the face-down card beside a-1 - not the matched card',
-                expect: (r) => (r.stickyBlockIndex === positionOf(r, 'b-1') ? null : `lock at ${r.stickyBlockIndex}`)
-            },
-            {
-                step: { do: 'flip', tileId: 'b-1' },
-                says: 'b-1 will not open the turn',
-                expect: (r) => ((r.board?.flippedTileIds.length ?? 0) === 0 ? null : 'the locked card opened a turn')
-            },
-            { step: { do: 'flip', tileId: 'c-1' }, says: 'a first card elsewhere is fine', expect: statusIs('playing') },
-            { step: { do: 'flip', tileId: 'b-1' }, says: 'the locked card opens as the second card', expect: (r) => (r.board?.flippedTileIds.includes('b-1') ? null : 'the locked card would not open second') }
-        ]
-    },
+    mechanicBlockSlot('board.cleanup'),
     {
         id: 'skittish',
         title: 'Skittish cards',
@@ -3654,31 +2593,7 @@ const BASE_TEST_HALL_ROOMS: readonly TestHallRoom[] = assembleList<TestHallRoom>
             }
         ]
     },
-    {
-        id: 'featured-streak-miss',
-        title: 'The objective streak, missed',
-        mechanic: 'Clearing a floor without its featured objective takes two off the objective streak.',
-        graphMechanicIds: ['objective.featured_streak'],
-        tryThis: 'Your streak is three and the floor features Flip par. Miss three times, then clear: over par, the streak drops to one.',
-        build: () => room(['a:e b:t c:m d:b', 'e:e f:t a:e b:t', 'c:m d:b e:e f:t'], { run: { featuredObjectiveStreak: 3 }, board: { featuredObjectiveId: 'flip_par' } }),
-        script: [
-            { step: { do: 'miss', a: 'a-1', b: 'b-1' }, says: 'a miss', expect: missesAre(2) },
-            { step: { do: 'miss', a: 'c-1', b: 'd-1' }, says: 'a miss', expect: missesAre(1) },
-            { step: { do: 'miss', a: 'e-1', b: 'f-1' }, says: 'a miss', expect: missesAre(0) },
-            {
-                step: { do: 'clear' },
-                says: 'over par: no objective, no kicker, the streak falls by two',
-                expect: (r) => {
-                    const result = r.lastLevelResult;
-                    if (r.status !== 'levelComplete' || !result) return `status ${r.status}`;
-                    if ((result.turnsTaken ?? 0) <= (result.parTurns ?? 0)) return `took ${result.turnsTaken}, inside a par of ${result.parTurns}`;
-                    return r.featuredObjectiveStreak === 1 && !result.featuredObjectiveCompleted && !result.objectiveBonusScore && !result.featuredObjectiveStreakBonus
-                        ? null
-                        : `streak ${r.featuredObjectiveStreak}, objective ${result.objectiveBonusScore}, kicker ${result.featuredObjectiveStreakBonus}`;
-                }
-            }
-        ]
-    },
+    mechanicBlockSlot('objective.featured_streak'),
     {
         id: 'next-floor',
         title: 'The next floor',
@@ -3820,107 +2735,11 @@ const BASE_TEST_HALL_ROOMS: readonly TestHallRoom[] = assembleList<TestHallRoom>
             }
         ]
     },
-    {
-        id: 'session-stats',
-        title: 'Session stats',
-        mechanic: 'The run counts matches, misses, tries, the best chain, trait cards and floors cleared.',
-        graphMechanicIds: ['stats.session_tracking'],
-        tryThis: 'Miss with the Echo card, match it and one more, then clear: watch each count move once.',
-        build: () => room(['a:e b:t c:m d:b', 'e:e f:t a:e b:t', 'c:m d:b e:e f:t'], { tiles: withTrait('a', 'echo') }),
-        script: [
-            {
-                step: { do: 'miss', a: 'a-1', b: 'b-1' },
-                says: 'one mismatch, one try, one Echo card missed',
-                expect: (r) => (r.stats.mismatches === 1 && r.stats.tries === 1 && r.stats.tileTraitMismatches.echo === 1 ? null : `mismatches ${r.stats.mismatches}, tries ${r.stats.tries}, echo missed ${r.stats.tileTraitMismatches.echo}`)
-            },
-            { step: { do: 'match', pairKey: 'a' }, says: 'one match, one Echo pair matched', expect: (r) => (r.stats.matchesFound === 1 && r.stats.tileTraitMatches.echo === 1 ? null : `matches ${r.stats.matchesFound}, echo matched ${r.stats.tileTraitMatches.echo}`) },
-            { step: { do: 'match', pairKey: 'c' }, says: 'two in a row is the best chain', expect: (r) => (r.stats.matchesFound === 2 && r.stats.bestStreak === 2 ? null : `matches ${r.stats.matchesFound}, best chain ${r.stats.bestStreak}`) },
-            { step: { do: 'clear' }, says: 'one floor cleared, and the miss still counted', expect: (r, b) => (r.stats.levelsCleared === b.stats.levelsCleared + 1 && r.stats.mismatches === 1 ? null : `cleared ${r.stats.levelsCleared}, mismatches ${r.stats.mismatches}`) }
-        ]
-    },
-    {
-        id: 'journal',
-        title: 'The command journal',
-        mechanic: 'Every turn is journaled as one command, match or miss, so a run can be replayed.',
-        graphMechanicIds: ['core.gameplay_commands'],
-        tryThis: 'Match a pair, then miss: each turn adds one line to the journal.',
-        build: () => room(['a:e b:t c:m d:b', 'e:e f:t a:e b:t', 'c:m d:b e:e f:t']),
-        script: [
-            { step: { do: 'match', pairKey: 'a' }, says: 'the match is one journaled turn', expect: (r, b) => journaledOneTurn(r, b) },
-            { step: { do: 'miss', a: 'b-1', b: 'c-1' }, says: 'the miss is one more', expect: (r, b) => journaledOneTurn(r, b) }
-        ]
-    },
-    {
-        id: 'realm-frostbite',
-        title: 'Frostbite',
-        mechanic: 'In the Frozen Reach a miss can freeze at least two complete pairs together, with another pair free. New ice joins the current expiry.',
-        graphMechanicIds: ['board.realm_weather'],
-        tryThis: 'Miss a against b, then try to turn a: it is frozen. Two more turns and the ice is gone.',
-        build: () => room(['a:m b:t c:t d:m', 'e:e f:b a:m b:t', 'c:t d:m e:e f:b'], { misses: 4, run: realmRun('frost', 'calm') }),
-        script: [
-            { step: { do: 'miss', a: 'a-1', b: 'b-1' }, says: 'both cards freeze for two turns, each with its partner: two whole pairs', expect: expectAll(frostIs('a-1', 2), frostIs('b-1', 2), realmEventIs('frostbite'), (r) => (r.realmFrozenThisFloor === 4 ? null : `frozen ${r.realmFrozenThisFloor}`)) },
-            { step: { do: 'flip', tileId: 'a-1' }, says: 'a frozen card will not turn', expect: (r) => ((r.board?.flippedTileIds.length ?? 0) === 0 ? null : 'the frozen card turned') },
-            { step: { do: 'miss', a: 'c-1', b: 'd-1' }, says: 'a turn later the ice is thinner', expect: expectAll(frostIs('a-1', 1), frostIs('c-1', 1)) },
-            { step: { do: 'miss', a: 'e-1', b: 'f-1' }, says: 'and then it is gone', expect: expectAll(frostIs('a-1', undefined), frostIs('b-1', undefined)) }
-        ]
-    },
-    {
-        id: 'realm-frost-cohort',
-        title: 'Frostbite takes whole pairs, and fire melts it',
-        mechanic: 'A miss in the Frozen Reach freezes no Fire card (fire melts frost) and no Frost card (it drinks the cold); the ice it lays covers at least two complete pairs of the cards it can hold, never one lone card, with another pair free.',
-        graphMechanicIds: ['board.realm_weather'],
-        tryThis: 'Miss the fire card a against the water card b: a stays free, and b freezes with its partner and the other water pair, all four for two turns. Miss frost against fire: neither freezes, and the frost card takes a charge.',
-        build: () => room(['a:e b:t c:b d:e', 'e:t f:b a:e b:t', 'c:b d:e e:t f:b'], { misses: 5, run: realmRun('frost', 'calm') }),
-        script: [
-            {
-                step: { do: 'miss', a: 'a-1', b: 'b-1' },
-                says: 'the fire card melts the frost; the water card freezes, and the ice takes both water pairs whole',
-                expect: expectAll(
-                    frostIs('a-1', undefined),
-                    frostIs('b-1', 2), frostIs('b-2', 2), frostIs('e-1', 2), frostIs('e-2', 2),
-                    realmEventIs('frostbite'),
-                    (r) => (r.realmFrozenThisFloor === 4 ? null : `frozen ${r.realmFrozenThisFloor}, expected the cohort's 4`),
-                    (r) => ((r.board?.tiles ?? []).filter((t) => (t.frost ?? 0) > 0).every((t) => t.suit === 'tide') ? null : 'a card that is not water froze'),
-                    (r) => ([...(r.lastRealmEvent?.tileIds ?? [])].sort().join() === 'b-1,b-2,e-1,e-2' ? null : `the frostbite named ${r.lastRealmEvent?.tileIds.join(',')}`)
-                )
-            },
-            {
-                step: { do: 'miss', a: 'c-1', b: 'd-1' },
-                says: 'frost against fire: neither freezes, the frost card drinks the cold, and the water pairs\' ice thins',
-                expect: expectAll(
-                    frostIs('c-1', undefined), frostIs('d-1', undefined),
-                    (r) => (tileCharge(tileById(r, 'c-1')!) === 1 ? null : `c-1 holds ${tileCharge(tileById(r, 'c-1')!)} charges, expected 1`),
-                    frostIs('b-1', 1), frostIs('e-2', 1),
-                    (r) => (r.realmFrozenThisFloor === 4 ? null : `frozen ${r.realmFrozenThisFloor}, expected still 4`)
-                )
-            },
-            { step: { do: 'miss', a: 'f-1', b: 'd-2' }, says: 'a turn later the ice is gone', expect: expectAll(frostIs('b-1', undefined), frostIs('b-2', undefined), frostIs('e-1', undefined), frostIs('e-2', undefined)) },
-            { step: { do: 'clear' }, says: 'every pair can be turned again, and the floor clears', expect: statusIs('levelComplete') }
-        ]
-    },
-    {
-        id: 'realm-blizzard',
-        title: 'Blizzard',
-        mechanic: 'On a raging floor the realm keeps its own clock: every third turn in the Frozen Reach a blizzard slides one row of face-down cards with the wind and snows their backs over.',
-        graphMechanicIds: ['board.realm_weather'],
-        tryThis: 'Take three turns on a raging floor and watch the third slide a row and bury its suits in snow.',
-        build: () => room(EIGHT_PAIRS, { level: 6, misses: 5, run: realmRun('frost', 'raging') }),
-        script: [
-            { step: { do: 'miss', a: 'a-1', b: 'b-1' }, says: 'turn one, no weather', expect: (r) => (r.realmWeatherThisFloor === 0 ? null : 'weather on turn one') },
-            { step: { do: 'missAny' }, says: 'turn two, no weather', expect: (r) => (r.realmWeatherThisFloor === 0 ? null : 'weather on turn two') },
-            {
-                step: { do: 'miss', a: 'e-1', b: 'f-1' },
-                says: 'turn three: a row slides and its backs are snowed over',
-                expect: expectAll(realmEventIs('blizzard'), (r, b) => {
-                    const snowed = (r.board?.tiles ?? []).map((t, index) => ({ t, index })).filter(({ t }) => t.snowed);
-                    if (snowed.length < 2) return `${snowed.length} cards snowed`;
-                    const cols = r.board!.columns;
-                    if (new Set(snowed.map(({ index }) => Math.floor(index / cols))).size !== 1) return 'snow on more than one row';
-                    return order(r) !== order(b) ? null : 'no card moved';
-                })
-            }
-        ]
-    },
+    mechanicBlockSlot('stats.session_tracking'),
+    mechanicBlockSlot('core.gameplay_commands'),
+    mechanicBlockSlot('board.realm_weather', 'realm-frostbite'),
+    mechanicBlockSlot('board.realm_weather', 'realm-frost-cohort'),
+    mechanicBlockSlot('board.realm_weather', 'realm-blizzard'),
     {
         id: 'realm-wildfire',
         title: 'Wildfire',
@@ -3957,48 +2776,8 @@ const BASE_TEST_HALL_ROOMS: readonly TestHallRoom[] = assembleList<TestHallRoom>
             }
         ]
     },
-    {
-        id: 'realm-current',
-        title: 'The current',
-        mechanic: 'Every second turn on a raging Drowned Vault the tide runs one column of face-down cards down a step, the bottom card to the top, and sweeps across the room.',
-        graphMechanicIds: ['board.realm_weather'],
-        tryThis: 'One turn into a raging floor, match c: the tide runs the first column down a step.',
-        build: () => room(['a:e b:t c:m d:b', 'e:e f:t a:e b:t', 'c:m d:b e:e f:t'], { misses: 4, run: realmRun('tide', 'raging', { turnsThisFloor: 1 }) }),
-        script: [
-            {
-                // Grove can hold a card, but the elemental current still moves this unanchored column.
-                step: { do: 'match', pairKey: 'c' },
-                says: 'turn two: the first column runs down a step, the bottom card to the top',
-                expect: expectAll(realmEventIs('current'), (r, b) => {
-                    const cols = b.board!.columns;
-                    const column = b.board!.tiles.map((t, i) => ({ t, i })).filter(({ t, i }) => i % cols === 0 && t.state === 'hidden' && t.pairKey !== 'c');
-                    return column.every(({ t }, k) => r.board!.tiles[column[(k + 1) % column.length]!.i]!.id === t.id)
-                        ? null
-                        : `column 0 reads ${[0, 4, 8].map((i) => r.board!.tiles[i]!.id).join(',')}`;
-                })
-            }
-        ]
-    },
-    {
-        id: 'realm-lightning',
-        title: 'Lightning',
-        mechanic: 'Every third turn on a raging Thunder Spire lightning strikes twice: two swaps of face-down cards, all four left lit until the next flip.',
-        graphMechanicIds: ['board.realm_weather'],
-        tryThis: 'Two turns into a raging floor, match c: lightning swaps two pairs of cards, and they show where they landed.',
-        build: () => room(['a:e b:t c:m d:b', 'e:e f:t a:e b:t', 'c:m d:b e:e f:t'], { misses: 5, run: realmRun('storm', 'raging', { turnsThisFloor: 2 }) }),
-        script: [
-            {
-                step: { do: 'match', pairKey: 'c' },
-                says: 'turn three: four cards swap and stay lit',
-                expect: expectAll(realmEventIs('lightning'), (r, b) => {
-                    const lit = r.lastRealmEvent?.tileIds ?? [];
-                    if (lit.length !== 4) return `${lit.length} lit`;
-                    return lit.every((id) => positionOf(r, id) !== positionOf(b, id)) ? null : 'a lit card did not move';
-                })
-            },
-            { step: { do: 'flip', tileId: 'd-1' }, says: 'the next flip puts the light out', expect: (r) => ((r.realmLitTileIds ?? []).length === 0 ? null : 'still lit') }
-        ]
-    },
+    mechanicBlockSlot('board.realm_weather', 'realm-current'),
+    mechanicBlockSlot('board.realm_weather', 'realm-lightning'),
     {
         id: 'realm-vines',
         title: 'Vines',
@@ -4044,40 +2823,8 @@ const BASE_TEST_HALL_ROOMS: readonly TestHallRoom[] = assembleList<TestHallRoom>
             { step: { do: 'advance' }, says: 'the next floor uses the selected arena', expect: (r, b) => r.realmId === b.nextRealm?.realmId && r.realmSeverity === b.nextRealm?.severity ? null : 'destination changed' }
         ]
     },
-    {
-        id: 'realm-whiteout',
-        title: 'Whiteout',
-        mechanic: 'Every third weather of a floor is the realm\u2019s peak; the Frozen Reach\u2019s is a whiteout that snows over every face-down card.',
-        graphMechanicIds: ['board.realm_weather'],
-        tryThis: 'Two blizzards have blown already. Take one turn: the whiteout buries every suit on the board.',
-        build: () => room(EIGHT_PAIRS_THAWED, { level: 6, misses: 3, run: realmRun('frost', 'raging', { realmWeatherThisFloor: 2, turnsThisFloor: 2 }) }),
-        script: [
-            {
-                step: { do: 'miss', a: 'a-1', b: 'b-1' },
-                says: 'the peak: every face-down card is snowed over',
-                expect: expectAll(realmEventIs('whiteout'), (r) =>
-                    (r.board?.tiles ?? []).filter((t) => t.state === 'hidden').every((t) => t.snowed) ? null : 'a face-down card has no snow', (r) =>
-                    r.realmPeaksThisFloor === 1 ? null : `peaks ${r.realmPeaksThisFloor}`)
-            }
-        ]
-    },
-    {
-        id: 'realm-thunderclap',
-        title: 'Thunderclap',
-        mechanic: 'The Thunder Spire\u2019s peak lights a whole row of face-down cards until the next flip, and moves nothing.',
-        graphMechanicIds: ['board.realm_weather'],
-        tryThis: 'Two strikes have fallen. Take one turn: a whole row shows its faces. Read it before you flip.',
-        build: () => room(EIGHT_PAIRS, { level: 6, misses: 3, run: realmRun('storm', 'raging', { realmWeatherThisFloor: 2, turnsThisFloor: 2 }) }),
-        script: [
-            {
-                // A match, not a miss: a raging storm throws a miss's cards, and this peak moves nothing.
-                step: { do: 'match', pairKey: 'a' },
-                says: 'a whole row lit, and nothing moved',
-                expect: expectAll(realmEventIs('thunderclap'), (r) => ((r.realmLitTileIds ?? []).length === 4 ? null : `${(r.realmLitTileIds ?? []).length} lit`), (r, b) =>
-                    order(r) === order(b) ? null : 'a card moved')
-            }
-        ]
-    },
+    mechanicBlockSlot('board.realm_weather', 'realm-whiteout'),
+    mechanicBlockSlot('board.realm_weather', 'realm-thunderclap'),
     {
         id: 'realm-bloom',
         title: 'Bloom',
@@ -4183,51 +2930,8 @@ const BASE_TEST_HALL_ROOMS: readonly TestHallRoom[] = assembleList<TestHallRoom>
             { step: { do: 'match', pairKey: 'a' }, says: 'matching douses the scald for two gold; Grove on Fire ground adds one Blaze gold', expect: expectAll(goldIs(3), (r) => (r.realmDousedThisFloor === 1 ? null : `doused ${r.realmDousedThisFloor}`)) }
         ]
     },
-    {
-        id: 'realm-undertow',
-        title: 'Undertow',
-        mechanic: 'A raging Drowned Vault strikes back at a miss: the undertow drags each card it showed one cell down its column.',
-        graphMechanicIds: ['board.realm_weather'],
-        tryThis: 'Miss a against b along the top row: each is dragged a cell down, and the cards below rise to take their places.',
-        build: () => room(['a:e b:b c:m d:t', 'e:e f:b a:e b:b', 'c:m d:t e:e f:b'], { misses: 4, run: realmRun('tide', 'raging') }),
-        script: [
-            {
-                step: { do: 'miss', a: 'a-1', b: 'b-1' },
-                says: 'both cards are dragged one cell down',
-                expect: expectAll(realmEventIs('undertow'), (r, b) => {
-                    const cols = b.board!.columns;
-                    const a = positionOf(b, 'a-1');
-                    const bb = positionOf(b, 'b-1');
-                    if (positionOf(r, 'a-1') !== a + cols) return `a-1 at ${positionOf(r, 'a-1')}, expected ${a + cols}`;
-                    if (positionOf(r, 'b-1') !== bb + cols) return `b-1 at ${positionOf(r, 'b-1')}, expected ${bb + cols}`;
-                    return r.realmBacklashesThisFloor === 1 ? null : `backlashes ${r.realmBacklashesThisFloor}`;
-                })
-            },
-            { step: { do: 'clear' }, says: 'the floor still clears', expect: statusIs('levelComplete') }
-        ]
-    },
-    {
-        id: 'realm-static',
-        title: 'Static',
-        mechanic: 'A raging Thunder Spire strikes back at a miss: static throws each card it showed across the board, swapped with a card of another pair, and lights neither.',
-        graphMechanicIds: ['board.realm_weather'],
-        tryThis: 'Miss a against b: both are thrown somewhere else, and nothing shows you where.',
-        build: () => room(['a:e b:t c:m d:b', 'e:e f:t a:e b:t', 'c:m d:b e:e f:t'], { misses: 4, run: realmRun('storm', 'raging') }),
-        script: [
-            {
-                step: { do: 'miss', a: 'a-1', b: 'b-1' },
-                says: 'both cards are thrown elsewhere, unlit',
-                expect: expectAll(realmEventIs('static'), (r, b) => {
-                    if (positionOf(r, 'a-1') === positionOf(b, 'a-1') || positionOf(r, 'b-1') === positionOf(b, 'b-1')) return 'a missed card stayed put';
-                    if ((r.realmLitTileIds ?? []).length > 0) return 'static lit a card';
-                    const into = (id: string) => r.board!.tiles[positionOf(b, id)]!;
-                    if (into('a-1').pairKey === 'a' || into('b-1').pairKey === 'b') return 'a card swapped with its own pair';
-                    return null;
-                }, finishable)
-            },
-            { step: { do: 'clear' }, says: 'the floor still clears', expect: statusIs('levelComplete') }
-        ]
-    },
+    mechanicBlockSlot('board.realm_weather', 'realm-undertow'),
+    mechanicBlockSlot('board.realm_weather', 'realm-static'),
     {
         id: 'realm-snare',
         title: 'Snare',
@@ -4272,44 +2976,7 @@ const BASE_TEST_HALL_ROOMS: readonly TestHallRoom[] = assembleList<TestHallRoom>
             { step: { do: 'missAny' }, says: 'a miss wipes the sway (the grove has snared some of the cards around its match)', expect: (r) => (Object.keys(r.realmSway ?? {}).length === 0 ? null : `sway ${JSON.stringify(r.realmSway)}`) }
         ]
     },
-    {
-        id: 'element-fire',
-        title: 'Fire',
-        mechanic: 'The suits are the elements, and a matched group casts its own. An ember group is Fire: it burns vines, ice and snow off the face-down cards within two steps of every card in the group, for nothing.',
-        graphMechanicIds: ['board.element_groups'],
-        tryThis: 'c-2 is vined and d-2 frozen, out of reach of a plain match. Match a: its pop takes e, and the fire from all four cards burns both clear.',
-        build: () =>
-            room(['a:e b:t c:m d:b', 'e:e f:t a:e b:t', 'c:m d:b e:e f:t'], {
-                run: realmRun('frost', 'calm'),
-                tiles: (tiles) => tiles.map((t) => (t.id === 'c-2' ? { ...t, vined: true } : t.id === 'd-2' ? { ...t, frost: 3 } : t))
-            }),
-        script: [
-            {
-                step: { do: 'match', pairKey: 'a' },
-                says: 'the fire group burns the vine and the ice away',
-                expect: expectAll(realmEventIs('scorch'), (r) => (tileById(r, 'c-2')?.vined == null && tileById(r, 'd-2')?.frost == null ? null : `c-2 vined ${tileById(r, 'c-2')?.vined}, d-2 frost ${tileById(r, 'd-2')?.frost}`), (r) => ((r.elementCastsThisFloor ?? 0) === 1 ? null : `casts ${r.elementCastsThisFloor}`))
-            }
-        ]
-    },
-    {
-        id: 'element-water',
-        title: 'Water',
-        mechanic: 'A tide group is Water: it puts out every fire within two steps of the group and washes the face-down cards it reaches one place along.',
-        graphMechanicIds: ['board.element_groups'],
-        tryThis: 'e-1, a fire card, is burning. Match b: the water puts the fire out and the cards around it drift.',
-        build: () =>
-            room(['a:e b:t c:m d:b', 'e:e f:t a:e b:t', 'c:m d:b e:e f:t'], { run: realmRun('tide', 'calm'), tiles: (tiles) => tiles.map((t) => (t.id === 'e-1' ? { ...t, fuse: 2 } : t)) }),
-        script: [
-            {
-                step: { do: 'match', pairKey: 'b' },
-                says: 'the fire is out and the cards around the group have moved',
-                expect: expectAll(realmEventIs('wash'), (r) => (tileById(r, 'e-1')?.fuse == null ? null : 'e-1 still burning'), (r, b) => {
-                    const moved = (r.board?.tiles ?? []).filter((t, i) => t.state === 'hidden' && b.board!.tiles[i]?.id !== t.id);
-                    return moved.length >= 2 ? null : `${moved.length} cards moved`;
-                })
-            }
-        ]
-    },
+    mechanicBlockSlot('board.element_groups'),
     {
         id: 'element-frost',
         title: 'Frost',
@@ -4391,37 +3058,8 @@ const BASE_TEST_HALL_ROOMS: readonly TestHallRoom[] = assembleList<TestHallRoom>
             { step: { do: 'clear' }, says: 'the floor still clears', expect: statusIs('levelComplete') }
         ]
     },
-    {
-        id: 'element-resonance',
-        title: 'Resonance: the elements stack',
-        mechanic: 'Every pair matched of an element is a stack of it for the run, with no cap; a plain match takes its own pair and nothing else, and is one link of the streak. A missed card sheds a stack of its element and loses its charge, and the miss breaks the streak.',
-        graphMechanicIds: ['board.element_resonance'],
-        tryThis: 'Water already stands at 40 stacks. Match a (fire): one pair, one stack, one link, and nothing pops with it. Miss a water card: water sheds a stack and the streak is gone. Match water: it climbs again, past forty.',
-        build: () => room(SIX_ELEMENTS, { misses: 4, run: realmRun('storm', 'calm', { elementResonance: { tide: 40 } }) }),
-        script: [
-            { step: { do: 'match', pairKey: 'a' }, says: 'the match is a stack of fire and a link in hand, and the other fire pair stands: nothing pops without a reaction', expect: expectAll(isStanding('c'), resonanceIs('ember', 1), streakIs('ember', 1)) },
-            { step: { do: 'miss', a: 'b-1', b: 'e-1' }, says: 'the missed water card sheds a stack of water, and the streak breaks', expect: expectAll(resonanceIs('tide', 39), resonanceIs('ember', 1), streakIs(null)) },
-            { step: { do: 'match', pairKey: 'b' }, says: 'water stacks on, with no cap to stop at', expect: expectAll(isStanding('d'), resonanceIs('tide', 40), streakIs('tide', 1)) },
-            { step: { do: 'clear' }, says: 'the floor still clears', expect: statusIs('levelComplete') }
-        ]
-    },
-    {
-        id: 'element-steam',
-        title: 'Steam: fire meets water',
-        mechanic: 'Two matches of one element in a row prime the streak. A different element matched next spends it: the two react, with a potency of the links in hand plus half the spent element\'s tier, and the reaction bursts that many of the nearest pairs of each of its two elements - the only pop there is. Fire and water make Steam: that many face-down cards nearest the match also show their faces until the next flip.',
-        graphMechanicIds: ['board.element_resonance'],
-        tryThis: 'One fire match is in hand from the floor above. Match fire again (a): nothing pops. Then a water pair (b): Steam bursts the other fire pair and the other water pair, and two cards beside the match show their faces.',
-        build: () => room(SIX_ELEMENTS, { run: realmRun('storm', 'calm', { elementStreak: { suit: 'ember', links: 1 } }) }),
-        script: [
-            { step: { do: 'match', pairKey: 'a' }, says: 'two links: the streak is primed, nothing has reacted, and nothing popped', expect: expectAll(streakIs('ember', 2), isStanding('c'), (r) => ((r.elementReactionsThisFloor ?? 0) === 0 ? null : 'reacted early')) },
-            {
-                step: { do: 'match', pairKey: 'b' },
-                says: 'water on the primed fire is Steam at potency two: the other fire pair and the other water pair burst, two faces lit, and the hand is water now',
-                expect: expectAll(reactedOnce('steam', 2), isGone('c'), isGone('d'), streakIs('tide', 1), (r) => ((r.realmLitTileIds ?? []).length >= 2 ? null : `lit ${(r.realmLitTileIds ?? []).length}`))
-            },
-            { step: { do: 'clear' }, says: 'the floor still clears', expect: statusIs('levelComplete') }
-        ]
-    },
+    mechanicBlockSlot('board.element_resonance', 'element-resonance'),
+    mechanicBlockSlot('board.element_resonance', 'element-steam'),
     {
         id: 'element-blaze',
         title: 'Blaze: fire meets grove',
@@ -4479,18 +3117,7 @@ const BASE_TEST_HALL_ROOMS: readonly TestHallRoom[] = assembleList<TestHallRoom>
             { step: { do: 'clear' }, says: 'the floor still clears', expect: statusIs('levelComplete') }
         ]
     },
-    {
-        id: 'element-flood',
-        title: 'Flood: water meets grove',
-        mechanic: 'Water and grove make a Flood: both elements gain its potency in resonance. The potency is the links in hand plus half the spent element\'s tier, so deep water floods deeper.',
-        graphMechanicIds: ['board.element_resonance'],
-        tryThis: 'Two water matches are in hand and water stands at six stacks (tier two). Match the grove pair (e): the Flood is potency three, it bursts both water pairs, and both elements rise by three.',
-        build: () => room(SIX_ELEMENTS, { run: realmRun('storm', 'calm', { elementStreak: { suit: 'tide', links: 2 }, elementResonance: { tide: 6, moss: 1 } }) }),
-        script: [
-            { step: { do: 'match', pairKey: 'e' }, says: 'water rises by three and by the two pairs the Flood burst, and grove by its pair and three', expect: expectAll(reactedOnce('flood', 3), isGone('b'), isGone('d'), resonanceIs('tide', 11), resonanceIs('moss', 5)) },
-            { step: { do: 'clear' }, says: 'the floor still clears', expect: statusIs('levelComplete') }
-        ]
-    },
+    mechanicBlockSlot('board.element_resonance', 'element-flood'),
     {
         id: 'element-frostbloom',
         title: 'Frostbloom: frost meets grove',
@@ -4519,48 +3146,8 @@ const BASE_TEST_HALL_ROOMS: readonly TestHallRoom[] = assembleList<TestHallRoom>
             { step: { do: 'clear' }, says: 'the floor still clears', expect: statusIs('levelComplete') }
         ]
     },
-    {
-        id: 'colossus',
-        title: 'Colossus: the boss card',
-        mechanic: 'On a boss floor a great card stands at the head of the board showing one element, for the whole fight. Each turn that takes a pair of its element is a hit; nothing else hurts it. Fell it in time and it pays.',
-        graphMechanicIds: ['hazard.colossus'],
-        tryThis: 'It shows fire and takes two hits. Match a fire pair (a) for a hit, then a water pair (b): nothing. Miss, then match fire again (c) to fell it.',
-        // The element is the room's, not the seed's: the deal picks one the floor can beat it with.
-        build: () => colossusRoom((colossus) => ({ ...colossus, cycle: ['ember'] })),
-        script: [
-            { step: { do: 'match', pairKey: 'a' }, says: 'fire on fire is a hit, and it keeps showing fire', expect: expectAll(colossusEventIs('hit'), colossusIs({ hits: 1, chips: 0, turnsLeft: 5, showing: 'ember', status: 'standing' }), (r) => (r.colossusHitsThisFloor === 1 ? null : `hits counted ${r.colossusHitsThisFloor}`)) },
-            { step: { do: 'match', pairKey: 'b' }, says: 'a water pair does not hurt a fire Colossus: no hit, no chip, and its clock runs', expect: expectAll(colossusEventIs('turn'), colossusIs({ hits: 1, chips: 0, turnsLeft: 4, showing: 'ember' })) },
-            { step: { do: 'miss', a: 'c-1', b: 'd-1' }, says: 'a miss lands nothing either', expect: expectAll(colossusEventIs('turn'), colossusIs({ hits: 1, turnsLeft: 3, showing: 'ember' })) },
-            { step: { do: 'match', pairKey: 'c' }, says: 'the second fire pair fells it, and it pays score and gold for both hits', expect: expectAll(colossusEventIs('felled'), colossusIs({ hits: 0, status: 'felled' }), (r, before) => (runGold(r) - runGold(before) >= 4 ? null : `gold rose by ${runGold(r) - runGold(before)}, expected its 4`), (r) => (r.colossiFelledThisRun === 1 ? null : `felled counted ${r.colossiFelledThisRun}`)) },
-            { step: { do: 'match', pairKey: 'd' }, says: 'felled, it is out of the fight: a match is only a match', expect: expectAll(colossusIs({ status: 'felled' }), colossusEventIs('felled')) },
-            { step: { do: 'clear' }, says: 'the floor clears', expect: statusIs('levelComplete') }
-        ]
-    },
-    {
-        id: 'cash-in',
-        title: 'Cash in: the combo as push your luck (prototype)',
-        mechanic: 'Behind ?combo2=1 only. A match banks what it would pay at x1; what the combo multiplier adds, and the gold a rung pays, wait in a pot under the combo. Bank pays the pot and halves the combo. A miss that breaks the combo loses the pot.',
-        graphMechanicIds: ['board.chain_chunk_fever'],
-        tryThis: 'Your combo stands at two. Match a: Clean, and the pot fills. Match b: it grows (the pop takes the tide and fire pairs). Bank: the pot pays and the combo halves to two. Match d, then miss on two moss cards: the new pot goes with the combo.',
-        // Rules 107: the combo pays from 106, and the hall's own rules version predates it.
-        build: () => room(CASH_IN_FLOOR, { level: 4, streak: 2, run: { comboCashIn: true, runRulesVersion: COMBO_STRIKES_FROM } }),
-        script: [
-            { step: { do: 'match', pairKey: 'a' }, says: 'the third link reaches Clean: what the multiplier adds goes into the pot, not the score', expect: expectAll(potIs((pot) => pot.score > 0 && pot.gold > 0), comboIs(3)) },
-            { step: { do: 'match', pairKey: 'b' }, says: 'the fourth: the pot grows', expect: expectAll(potIs((pot) => pot.score > 60), comboIs(4)) },
-            {
-                step: { do: 'cashIn' },
-                says: 'Bank: the pot pays into the score and the combo halves to two',
-                expect: expectAll(potIs((pot) => pot.score === 0 && pot.gold === 0), comboIs(2), (r) => (r.lastComboCashIn && r.lastComboCashIn.score > 0 && r.lastComboCashIn.combo === 4 ? null : `last cash-in ${JSON.stringify(r.lastComboCashIn)}`))
-            },
-            { step: { do: 'match', pairKey: 'd' }, says: 'the third link again: a new pot', expect: expectAll(potIs((pot) => pot.score > 0), comboIs(3)) },
-            {
-                step: { do: 'miss', a: 'c-1', b: 'g-1' },
-                says: 'the miss breaks the combo and takes the pot with it',
-                expect: expectAll(potIs((pot) => pot.score === 0), comboIs(0), (r) => (r.comboPotsLost === 1 && (r.lastComboPotLoss?.score ?? 0) > 0 ? null : `pots lost ${r.comboPotsLost}`))
-            },
-            { step: { do: 'clear' }, says: 'the floor clears', expect: statusIs('levelComplete') }
-        ]
-    },
+    mechanicBlockSlot('hazard.colossus', 'colossus'),
+    mechanicBlockSlot('board.chain_chunk_fever', 'cash-in'),
     {
         id: 'colossus-fever',
         title: 'Colossus: the combo strikes it',
@@ -4578,51 +3165,8 @@ const BASE_TEST_HALL_ROOMS: readonly TestHallRoom[] = assembleList<TestHallRoom>
             { step: { do: 'clear' }, says: 'the floor clears', expect: statusIs('levelComplete') }
         ]
     },
-    {
-        id: 'colossus-split',
-        title: 'Colossus: out of time, it breaks',
-        mechanic: 'A Colossus still standing when its turns run out breaks into its four cells\' worth of cards: two new pairs of its own element, dealt face down into cleared cells or onto the end of the board. They are pairs like any other, so the floor can always be finished.',
-        graphMechanicIds: ['hazard.colossus'],
-        tryThis: 'It shows fire, has two turns left and two hits in it. Land one hit (a), then miss: it breaks into two fire pairs, face down, one where the matched pair was.',
-        build: () => colossusRoom((colossus) => ({ ...colossus, cycle: ['ember'], turnsLeft: 2 })),
-        script: [
-            { step: { do: 'match', pairKey: 'a' }, says: 'a hit, with one turn left', expect: colossusIs({ hits: 1, turnsLeft: 1, status: 'standing' }) },
-            {
-                step: { do: 'miss', a: 'c-1', b: 'd-1' },
-                says: 'time is up: it breaks into two fire pairs, face down, the first where the matched pair was',
-                expect: expectAll(
-                    colossusEventIs('split'),
-                    colossusIs({ status: 'split', turnsLeft: 0 }),
-                    (r) => (r.colossusSplitsThisFloor === 1 ? null : `splits counted ${r.colossusSplitsThisFloor}`),
-                    (r, before) => (r.board!.tiles.length === before.board!.tiles.length + 2 ? null : `the board has ${r.board!.tiles.length} cards, expected one reused pair and one new`),
-                    (r) => {
-                        const shards = r.board!.tiles.filter((t) => t.pairKey.startsWith('7-colossus-'));
-                        return shards.length === 4 && shards.every((t) => t.state === 'hidden' && t.suit === 'ember' && !(r.realmLitTileIds ?? []).includes(t.id)) ? null : 'the break is not four face-down fire cards';
-                    },
-                    (r) => (r.board!.matchedPairs === 0 && r.board!.pairCount === 9 ? null : `matched ${r.board!.matchedPairs} of ${r.board!.pairCount}, expected 0 of 9`),
-                    finishable
-                )
-            },
-            { step: { do: 'match', pairKey: '7-colossus-0' }, says: 'the broken pieces are pairs like any other, and it does not break twice', expect: expectAll(isGone('7-colossus-0'), colossusIs({ status: 'split' })) },
-            { step: { do: 'match', pairKey: '7-colossus-1' }, says: 'the second piece too', expect: isGone('7-colossus-1') },
-            { step: { do: 'clear' }, says: 'the floor still clears', expect: statusIs('levelComplete') }
-        ]
-    },
-    {
-        id: 'turncoat',
-        title: 'Turncoat (runs before rules 108): the pair that changes element',
-        mechanic: 'A Turncoat pair turns to its next element every turn, match or miss, both halves together. Its back shows what it is; its badge shows what it will be. It counts as what it is when it is matched.',
-        graphMechanicIds: ['board.turncoat_pair'],
-        tryThis: 'Pair a is a Turncoat: fire now, water next. Miss anything and watch both of its backs turn to water; match anything and they turn back.',
-        build: () => oddRoom((t) => ({ ...t, turncoat: 'tide' as const })),
-        script: [
-            { step: { do: 'miss', a: 'c-1', b: 'd-1' }, says: 'a miss is a turn: both halves are water now, and promise fire', expect: expectAll(suitIs('a', 'tide', 'ember'), (r) => (r.turncoatTurnsThisFloor === 1 ? null : `turns counted ${r.turncoatTurnsThisFloor}`), finishable) },
-            { step: { do: 'match', pairKey: 'h' }, says: 'a match is a turn too: it is fire again', expect: expectAll(suitIs('a', 'ember', 'tide'), finishable) },
-            { step: { do: 'peek', tileId: 'b-1' }, says: 'a peek is not a turn, and it does not turn', expect: expectAll(suitIs('a', 'ember', 'tide'), costsNothing) },
-            { step: { do: 'match', pairKey: 'a' }, says: 'matched, it is a pair like any other and leaves its mark behind', expect: expectAll(isGone('a'), (r) => (r.board!.tiles.some((t) => t.turncoat != null) ? 'a gone card is still a Turncoat' : null)) },
-            { step: { do: 'clear' }, says: 'the floor still clears', expect: statusIs('levelComplete') }
-        ]
-    },
+    mechanicBlockSlot('hazard.colossus', 'colossus-split'),
+    mechanicBlockSlot('board.turncoat_pair'),
     {
         id: 'hourglass',
         title: 'Hourglass: a prize on a clock',
@@ -4647,20 +3191,8 @@ const BASE_TEST_HALL_ROOMS: readonly TestHallRoom[] = assembleList<TestHallRoom>
             { step: { do: 'clear' }, says: 'the floor still clears', expect: statusIs('levelComplete') }
         ]
     },
-    {
-        id: 'hourglass-runs-out',
-        title: 'Hourglass: the sand runs out',
-        mechanic: 'An Hourglass whose sand runs out loses its prize and nothing else: it is a pair like any other from then on.',
-        graphMechanicIds: ['findable.hourglass_pair'],
-        tryThis: 'Pair a has one turn of sand. Take a turn elsewhere: the mark is gone, and matching it pays what any pair pays.',
-        build: () => oddRoom((t) => ({ ...t, hourglass: 1 })),
-        script: [
-            { step: { do: 'match', pairKey: 'h' }, says: 'the last of the sand goes with the turn, and the mark with it', expect: expectAll(sandIs('a', undefined), isStanding('a'), (r) => (r.lastHourglassEvent?.kind === 'spent' && r.hourglassesSpentThisFloor === 1 ? null : 'the hourglass did not report running out')) },
-            { step: { do: 'match', pairKey: 'a' }, says: 'it matches as a plain pair: no prize, no penalty', expect: expectAll(isGone('a'), (r) => ((r.hourglassesCaughtThisRun ?? 0) === 0 ? null : 'a spent hourglass paid'), (r) => (r.lastHourglassEvent?.kind === 'spent' ? null : 'a second hourglass beat fired')) },
-            { step: { do: 'clear' }, says: 'the floor still clears', expect: statusIs('levelComplete') }
-        ]
-    }
-], MECHANIC_BLOCKS, (block) => BLOCK_HALL_ROOMS[block.id] ?? []);
+    mechanicBlockSlot('findable.hourglass_pair')
+], MECHANIC_BLOCKS, (block) => BLOCK_HALL_ROOMS[block.id] ?? [], (room) => room.id);
 
 
 /**
@@ -5017,12 +3549,12 @@ export const MIN_TEST_HALL_CHECKS = 2;
  * board exists or after a run ends, and the hall's rooms start on a board.
  */
 export const TEST_HALL_CHECKED_ELSEWHERE: Readonly<Record<string, string>> = assembleRecord<string>('the hall\'s checked-elsewhere list', {
-    'progression.run_setup': 'Run setup happens before any board: the soak plays whole runs from it at every setup, and the playtest starts runs from the main menu.',
-    'persistence.run_summary': 'The run summary is written when a run ends: the soak finishes runs to it, and the playtest reads it on the results screen.',
-    'board.dread_composition': 'The Dread buys from Awake, past floor 20 in most runs: the soak checks every descent against its purchase, and the unit tests walk the table.',
-    'progression.depths': 'A Depth is chosen before any board: the soak plays every rung with --depths, and the unit tests walk each rung against the constant it names.',
-    'simulation.gameplay_replay': 'Replay re-runs a recorded journal: the endless sim verifies a replay on every floor it plays, at every seed it tops up.',
-    'simulation.build_evaluation': 'Build evaluation scores whole runs, not a board: the balance simulation and the seed sweep gate drive it over many seeds.'
+    'progression.run_setup': mechanicBlockSlot('progression.run_setup'),
+    'persistence.run_summary': mechanicBlockSlot('persistence.run_summary'),
+    'board.dread_composition': mechanicBlockSlot('board.dread_composition'),
+    'progression.depths': mechanicBlockSlot('progression.depths'),
+    'simulation.gameplay_replay': mechanicBlockSlot('simulation.gameplay_replay'),
+    'simulation.build_evaluation': mechanicBlockSlot('simulation.build_evaluation')
 }, MECHANIC_BLOCKS, (block) => ('checkedElsewhere' in block.hall ? [block.id, block.hall.checkedElsewhere] : null));
 
 /** How many walks check each interaction-graph mechanic. */

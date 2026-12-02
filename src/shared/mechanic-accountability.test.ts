@@ -79,26 +79,28 @@ describe('every mechanic answers for itself', () => {
         /*
          * 2026-12-02: a mechanic block (`mechanic.ts` in `src/mechanics`) counts itself, so the
          * numbers below are the legacy rows plus the blocks' and a new block needs no edit here.
-         * Lantern light was the first block: one census row moved out of the legacy map.
+         * Lantern light was the first block: one census row moved out of the legacy map. The other
+         * 94 followed it the same day, so no legacy row is left: every count below is the blocks'.
+         * (A migrated row leaves a slot in the legacy map, and the map still lists it once.)
          */
         const blockCensused = MECHANIC_BLOCKS.filter((block) => 'counters' in block.census).length;
         const blockDeepCensused = MECHANIC_BLOCKS.filter((block) => 'deepCounters' in block.census).length;
         // 34 in Gen 263: skittish cards joined with their own census row.
         // 37 on 2026-09-30: the heat perks joined with their own census row.
         // 39 on 2026-10-20: the Wanderers joined with a run-census row.
-        expect(censused).toBe(38 + blockCensused);
+        expect(censused).toBe(blockCensused);
         // 2026-10-23: seven deep mechanics answer to the deep census (`deep-census.ts`) instead of an exemption;
         // 2026-10-24: eleven more, with the realm, the Depths, Endless and the planned player.
         const deepCensused = Object.keys(MECHANIC_DEEP_CENSUS_COUNTERS).length;
         // 2026-10-25: the match rules (`match-rule-rules.ts`).
         // 2026-10-27: the Flurry (`flurry-rules.ts`).
         // 2026-12-01: the relic evolutions leave it, retired from rules 116 (`relic-evolution-rules.ts`).
-        expect(deepCensused).toBe(19 + blockDeepCensused);
+        expect(deepCensused).toBe(blockDeepCensused);
         // 43 to 48 in Gen 262: the miss bank, gold, the store stop, bombs and relics joined the graph,
         // each exempt with the soak as its proof rather than counted, because no census player shops.
         // 53 to 56 on 2026-09-30: realm weather, omens and realm travel, exempt with the soak as proof.
         // 92 on 2026-11-27: relics that decide the run (rules 109), exempt with the soak as proof.
-        expect(gameplayInteractionGraph.mechanics.length).toBe(94 + MECHANIC_BLOCKS.length);
+        expect(gameplayInteractionGraph.mechanics.length).toBe(MECHANIC_BLOCKS.length);
         /*
          * Nothing is blind by family any more: every remaining mechanic carries its own argued
          * exemption. Ten of them.

@@ -7,8 +7,9 @@
  *                                   edges into the graph JSON (in place, or appended)
  *   yarn new:mechanic <id>          scaffold src/mechanics/<name>/ (mechanic.ts + a hall room that
  *                                   fails until written); --mutator <id> for a mutator; --dry-run
- *   yarn mechanics:migrate <id>     move a legacy mechanic into a block, one at a time; --mutator <id>
- *                                   moves its Codex entry; --dry-run prints what would change
+ *   yarn mechanics:migrate <id>     move a legacy mechanic into a block; its Codex facet from --mutator <id>,
+ *                                   --topic <list>:<id>, --see <refs> or --codex-none "<why>"; --batch
+ *                                   <file.json> for a list of them; --dry-run prints what would change
  *
  * The block files are plain data the game imports; everything that touches the disk is here.
  */
@@ -16,7 +17,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSy
 import { dirname, extname, join, relative, resolve } from 'node:path';
 import ts from 'typescript';
 
-import type { MechanicBlock } from '../src/mechanics/define';
+import type { MechanicBlock, MechanicBlockCodexList } from '../src/mechanics/define';
 import type { GameplayInteractionEdge, GameplayInteractionMechanic } from '../src/shared/gameplay-interaction-graph';
 
 export const ROOT = resolve(import.meta.dirname, '..');
@@ -319,6 +320,40 @@ const strings = (value: unknown, at: string, out: Array<[string, string]>): void
     else if (value && typeof value === 'object') for (const [key, item] of Object.entries(value)) strings(item, at ? `${at}.${key}` : key, out);
 };
 
+type Encyclopedia = typeof import('../src/shared/mechanics-encyclopedia');
+
+/** The assembled Codex topic list a block's `codex.topic.list` names. */
+const codexTopicList = (encyclopedia: Encyclopedia, list: MechanicBlockCodexList): readonly { id: string; description: string }[] =>
+    ({
+        core: encyclopedia.CODEX_CORE_TOPICS,
+        power: encyclopedia.ENCYCLOPEDIA_POWER_TOPICS,
+        scoring: encyclopedia.ENCYCLOPEDIA_SCORING_AND_SURVIVAL_TOPICS,
+        settings: encyclopedia.ENCYCLOPEDIA_SETTINGS_AND_ASSISTS_TOPICS,
+        pickup_and_board: encyclopedia.ENCYCLOPEDIA_PICKUP_AND_BOARD_TOPICS,
+        contract: encyclopedia.ENCYCLOPEDIA_CONTRACT_TOPICS,
+        featured_run: encyclopedia.ENCYCLOPEDIA_FEATURED_RUN_TOPICS
+    })[list];
+
+/**
+ * Whether the copy is a locale key, or several joined end to end: an entry written as
+ * `tr.s('one paragraph. ') + tr.s('the next.')` is two keys, and its text is their concatenation.
+ */
+const composedOfKeys = (text: string, keys: Readonly<Record<string, string>>): boolean => {
+    if (Object.prototype.hasOwnProperty.call(keys, text)) return true;
+    const reachable = new Array<boolean>(text.length + 1).fill(false);
+    reachable[0] = true;
+    for (let start = 0; start < text.length; start += 1) {
+        if (!reachable[start]) continue;
+        for (let end = start + 1; end <= text.length; end += 1) {
+            if (!reachable[end] && Object.prototype.hasOwnProperty.call(keys, text.slice(start, end))) reachable[end] = true;
+        }
+    }
+    return reachable[text.length]!;
+};
+
+/** The `withBlockTopics(list, ...)` call each Codex list is written in, in mechanics-encyclopedia.ts. */
+const CODEX_LISTS: readonly MechanicBlockCodexList[] = ['core', 'power', 'scoring', 'settings', 'pickup_and_board', 'contract', 'featured_run'];
+
 // ---- The check ------------------------------------------------------------------------------
 
 /**
@@ -383,6 +418,9 @@ export const checkMechanicBlocks = async (root = ROOT): Promise<string[]> => {
             }
             const readers = new Set(graph.mechanics.filter((mechanic) => mechanic.id !== block.id).flatMap((mechanic) => mechanic.reads));
             for (const field of block.node.writes) {
+                // A report or a plan is an output for a person or a gate, as the graph's own audit
+                // (`gameplay-interaction-graph.ts`) allows.
+                if (field.endsWith('Report') || field.endsWith('Plan')) continue;
                 if (!readers.has(field) && !block.node.reads.includes(field)) issues.push(`${block.id}: it writes ${field}, which no mechanic in the graph reads`);
             }
         }
@@ -477,13 +515,26 @@ export const checkMechanicBlocks = async (root = ROOT): Promise<string[]> => {
             if (encyclopedia && encyclopedia.MUTATOR_CATALOG[id]?.description !== description) issues.push(`${block.id}: the assembled mutator Codex does not carry its entry for ${id}`);
             copy.push(title, description);
         } else if ('topic' in block.codex) {
-            copy.push(block.codex.topic.entry.title, block.codex.topic.entry.description);
+            const { list, entry } = block.codex.topic;
+            copy.push(entry.title, entry.description);
+            if (encyclopedia && !codexTopicList(encyclopedia, list).some((topic) => topic.id === entry.id && topic.description === entry.description)) {
+                issues.push(`${block.id}: the assembled Codex ${list} topics do not carry its entry ${entry.id}`);
+            }
+        } else if ('see' in block.codex) {
+            if (block.codex.see.length === 0) issues.push(`${block.id}: codex.see names no entry; use codex.none to say why the Codex has nothing on it`);
+            for (const ref of block.codex.see) {
+                if ('mutator' in ref) {
+                    if (encyclopedia && !encyclopedia.MUTATOR_CATALOG[ref.mutator]) issues.push(`${block.id}: codex.see names the mutator ${ref.mutator}, which the Codex has no entry for`);
+                } else if (encyclopedia && !codexTopicList(encyclopedia, ref.list).some((topic) => topic.id === ref.topic)) {
+                    issues.push(`${block.id}: codex.see names the ${ref.list} topic ${ref.topic}, which the Codex does not have`);
+                }
+            }
         } else if (block.codex.none.trim().length < 20) {
             issues.push(`${block.id}: codex.none must say why the Codex has nothing on it`);
         }
         for (const text of copy) {
             if (text.trim().length === 0) issues.push(`${block.id}: a Codex string is empty`);
-            else if (!text.includes(SCAFFOLD_MARK) && !(text in english)) issues.push(`${block.id}: the Codex string "${text.slice(0, 60)}" is not in src/locales/en.json: write it as tr.s('...') and run yarn i18n:extract`);
+            else if (!text.includes(SCAFFOLD_MARK) && !composedOfKeys(text, english)) issues.push(`${block.id}: the Codex string "${text.slice(0, 60)}" is not in src/locales/en.json: write it as tr.s('...') and run yarn i18n:extract`);
         }
     }
     if (encyclopedia && contracts) {
@@ -508,7 +559,7 @@ export const checkMechanicBlocks = async (root = ROOT): Promise<string[]> => {
 
     // Slots naming no block (the assembler throws on these at load; this says which file).
     for (const path of ['src/shared/system-refinement-ledger.ts', 'scripts/mechanic-accountability.ts', 'src/shared/test-hall-rooms.ts', 'src/shared/mechanics-encyclopedia.ts']) {
-        for (const match of read(root, path).matchAll(/mechanicBlockSlot\('([^']+)'\)/gu)) {
+        for (const match of read(root, path).matchAll(/mechanicBlockSlot\('([^']+)'(?:, '[^']+')?\)/gu)) {
             if (!blockIds.has(match[1]!)) issues.push(`${path} has a slot for ${match[1]}, which has no block`);
         }
     }
@@ -717,18 +768,160 @@ export interface MigrationPlan {
     readonly notes: readonly string[];
 }
 
+/** A Codex entry named on the command line: `mutator:<id>` or `<list>:<topic id>`. */
+export type CodexRefArg = { readonly mutator: string } | { readonly list: MechanicBlockCodexList; readonly topic: string };
+
+export interface MigrationOptions {
+    readonly root?: string;
+    /** Move this `MUTATOR_CATALOG` entry into the block (`codex.mutator`). */
+    readonly mutator?: string;
+    /** Move this topic out of its Codex list into the block (`codex.topic`). */
+    readonly topic?: { readonly list: MechanicBlockCodexList; readonly id: string };
+    /** Name Codex entries that stay where they are written (`codex.see`). */
+    readonly see?: readonly CodexRefArg[];
+    /** Why the Codex has nothing on it (`codex.none`). */
+    readonly codexNone?: string;
+    /**
+     * Every hall room that names the mechanic, in hall order, read from the assembled hall (rooms a
+     * helper builds have no literal id the AST can find). Without it, only literal rooms are listed.
+     */
+    readonly hallRoomIds?: readonly string[];
+}
+
+export const parseCodexRef = (text: string): CodexRefArg => {
+    const [head, ...rest] = text.split(':');
+    const tail = rest.join(':');
+    if (!head || !tail) throw new Error(`a Codex entry is mutator:<id> or <list>:<topic id>, not ${text}`);
+    if (head === 'mutator') return { mutator: tail };
+    if (!(CODEX_LISTS as readonly string[]).includes(head)) throw new Error(`${head} is not a Codex list (${CODEX_LISTS.join(', ')})`);
+    return { list: head as MechanicBlockCodexList, topic: tail };
+};
+
+const parseTopicArg = (text: string): { list: MechanicBlockCodexList; id: string } => {
+    const ref = parseCodexRef(text);
+    if ('mutator' in ref) throw new Error(`a topic is <list>:<id>, not ${text} (use --mutator for a mutator)`);
+    return { list: ref.list, id: ref.topic };
+};
+
+/**
+ * Copy a block may hold: `tr.s('...')` calls and string literals, joined with `+`. A `tr` template,
+ * a constant or a helper call would need an import a block may not make (`define.ts`).
+ */
+const isPlainCopy = (node: ts.Expression): boolean => {
+    if (ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node)) return true;
+    if (ts.isParenthesizedExpression(node)) return isPlainCopy(node.expression);
+    if (ts.isBinaryExpression(node) && node.operatorToken.kind === ts.SyntaxKind.PlusToken) return isPlainCopy(node.left) && isPlainCopy(node.right);
+    return (
+        ts.isCallExpression(node) &&
+        ts.isPropertyAccessExpression(node.expression) &&
+        ts.isIdentifier(node.expression.expression) &&
+        node.expression.expression.text === 'tr' &&
+        node.expression.name.text === 's' &&
+        node.arguments.length === 1 &&
+        (ts.isStringLiteral(node.arguments[0]!) || ts.isNoSubstitutionTemplateLiteral(node.arguments[0]!))
+    );
+};
+
+/**
+ * Removes the named imports in `candidates` that the file no longer references, and an import
+ * declaration left with none. Only the candidates are touched, so an import kept for its side
+ * effects, or one the moved code did not use, is left alone.
+ */
+const pruneUnusedImports = (path: string, text: string, candidates: ReadonlySet<string>): string => {
+    const sf = parse(path, text);
+    // Resolve names by scope, so a local that shadows an import (a `const gone` in one room) is not
+    // taken for a use of it: a one-file program with nothing resolved is enough for the binder.
+    const host = ts.createCompilerHost({ noLib: true, noResolve: true, types: [] });
+    const program = ts.createProgram({
+        rootNames: [path],
+        options: { noLib: true, noResolve: true, types: [] },
+        host: { ...host, getSourceFile: (name) => (name === path ? sf : undefined), fileExists: (name) => name === path, readFile: (name) => (name === path ? text : undefined) }
+    });
+    const checker = program.getTypeChecker();
+    const symbolOf = (node: ts.Identifier): ts.Symbol | undefined => {
+        if (ts.isShorthandPropertyAssignment(node.parent) && node.parent.name === node) return checker.getShorthandAssignmentValueSymbol(node.parent);
+        if (ts.isExportSpecifier(node.parent)) return checker.getExportSpecifierLocalTargetSymbol(node.parent);
+        return checker.getSymbolAtLocation(node);
+    };
+    const uses = new Map<ts.Symbol, number>();
+    walk(sf, (node) => {
+        if (!ts.isIdentifier(node) || ts.isImportSpecifier(node.parent)) return;
+        const symbol = symbolOf(node);
+        if (symbol) uses.set(symbol, (uses.get(symbol) ?? 0) + 1);
+    });
+    const spans: Span[] = [];
+    for (const statement of sf.statements) {
+        if (!ts.isImportDeclaration(statement) || !statement.importClause?.namedBindings || !ts.isNamedImports(statement.importClause.namedBindings) || statement.importClause.name) continue;
+        const elements = statement.importClause.namedBindings.elements;
+        const unused = elements.filter((element) => {
+            if (!candidates.has(element.name.text)) return false;
+            const symbol = checker.getSymbolAtLocation(element.name);
+            return symbol !== undefined && (uses.get(symbol) ?? 0) === 0;
+        });
+        if (unused.length === 0) continue;
+        const kept = elements.filter((element) => !unused.includes(element));
+        if (kept.length === 0) {
+            let end = statement.getEnd();
+            if (text[end] === '\n') end += 1;
+            spans.push({ start: statement.getStart(), end, text: '' });
+        } else {
+            const bindings = statement.importClause.namedBindings;
+            spans.push({ start: bindings.getStart(), end: bindings.getEnd(), text: `{ ${kept.map((element) => element.getText()).join(', ')} }` });
+        }
+    }
+    return applySpans(text, spans);
+};
+
+/**
+ * A node's source text for a new place `indent` spaces in: the first line goes where the caller puts
+ * it, and every later line shifts by as many spaces as the first line moved.
+ */
+const reindent = (source: string, node: ts.Node, indent: number): string => {
+    const lineStart = source.lastIndexOf('\n', node.getStart() - 1) + 1;
+    const from = /^ */u.exec(source.slice(lineStart))![0].length;
+    const delta = indent - from;
+    return node
+        .getText()
+        .split('\n')
+        .map((line, index) => {
+            if (index === 0 || line.trim() === '') return line;
+            if (delta >= 0) return ' '.repeat(delta) + line;
+            const lead = /^ */u.exec(line)![0].length;
+            return line.slice(Math.min(lead, -delta));
+        })
+        .join('\n');
+};
+
+/** Whether the elements sit next to each other, in order, in one array literal. */
+const contiguous = (nodes: readonly ts.Node[]): boolean => {
+    const parent = nodes[0]?.parent;
+    if (!parent || !ts.isArrayLiteralExpression(parent)) return false;
+    const at = nodes.map((candidate) => (candidate.parent === parent ? parent.elements.indexOf(candidate as ts.Expression) : -1));
+    return at.every((index, k) => index >= 0 && (k === 0 || index === at[k - 1]! + 1));
+};
+
+/** An import specifier written in `src/shared/test-hall-rooms.ts`, as `src/mechanics/<name>/hall.ts` must write it. */
+const hallImportFrom = (origin: string, blockDir: string): string => {
+    if (!origin.startsWith('.')) return origin;
+    const target = join('src/shared', origin).split('\\').join('/');
+    const out = relative(blockDir, target).split('\\').join('/');
+    return out.startsWith('.') ? out : `./${out}`;
+};
+
 /**
  * Plans moving one legacy mechanic into a block: its node and edges from the graph JSON, its
  * ledger entry, its census row or exemption, its own hall rooms (where they build with the kit),
  * its checked-elsewhere line and, with `mutator`, its Codex entry. The legacy text is cut by span
  * and a `mechanicBlockSlot` left where each entry was, so every assembled registry keeps its order.
  */
-export const planMigration = (id: string, { root = ROOT, mutator }: { root?: string; mutator?: string } = {}): MigrationPlan => {
+export const planMigration = (id: string, { root = ROOT, mutator, topic, see, codexNone, hallRoomIds }: MigrationOptions = {}): MigrationPlan => {
     const { name } = splitId(id);
     const notes: string[] = [];
     const files: Record<string, string> = {};
     const blockDir = `${MECHANICS_DIR}/${name}`;
     if (existsSync(join(root, blockDir, 'mechanic.ts'))) throw new Error(`${blockDir}/mechanic.ts already exists`);
+    const codexChoices = [mutator, topic, see, codexNone].filter((choice) => choice !== undefined).length;
+    if (codexChoices > 1) throw new Error(`${id}: give one of --mutator, --topic, --see and --codex-none, not ${codexChoices}`);
     const slot = `mechanicBlockSlot(${quote(id)})`;
     const slotImport = "import { mechanicBlockSlot } from '../mechanics/define';\n";
     const ensureSlotImport = (text: string, path: string): string => {
@@ -775,7 +968,8 @@ export const planMigration = (id: string, { root = ROOT, mutator }: { root?: str
     for (const [record, facet] of [['MECHANIC_CENSUS_COUNTERS', 'counters'], ['MECHANIC_DEEP_CENSUS_COUNTERS', 'deepCounters'], ['MECHANIC_CENSUS_EXEMPTIONS', 'exemption']] as const) {
         const prop = findProperty(censusSf, record, id);
         if (!prop) continue;
-        census = `{ ${facet}: ${prop.initializer.getText()} }`;
+        const answer = prop.initializer.getText();
+        census = answer.includes('\n') ? `{\n        ${facet}: ${reindent(censusText, prop.initializer, 8)}\n    }` : `{ ${facet}: ${answer} }`;
         files[censusPath] = ensureSlotImport(applySpans(censusText, [{ start: prop.initializer.getStart(), end: prop.initializer.getEnd(), text: slot }]), censusPath);
         notes.push(`${censusPath}: the ${record} row became ${slot}`);
         break;
@@ -790,32 +984,50 @@ export const planMigration = (id: string, { root = ROOT, mutator }: { root?: str
     let hallText = read(root, hallPath);
     const hallSf = parse(hallPath, hallText);
     const topLevel = new Map<string, 'local' | string>();
+    /** Names the hall imports as types only, which a block's hall.ts imports as types too. */
+    const typeOnlyNames = new Set<string>(['TestHallRoom']);
     for (const statement of hallSf.statements) {
         if (ts.isVariableStatement(statement)) for (const declaration of statement.declarationList.declarations) if (ts.isIdentifier(declaration.name)) topLevel.set(declaration.name.text, 'local');
         if (ts.isFunctionDeclaration(statement) && statement.name) topLevel.set(statement.name.text, 'local');
         if (ts.isImportDeclaration(statement) && statement.importClause && ts.isStringLiteral(statement.moduleSpecifier)) {
             const from = statement.moduleSpecifier.text;
             const bindings = statement.importClause.namedBindings;
-            if (bindings && ts.isNamedImports(bindings)) for (const element of bindings.elements) topLevel.set(element.name.text, from);
+            if (bindings && ts.isNamedImports(bindings)) {
+                for (const element of bindings.elements) {
+                    topLevel.set(element.name.text, from);
+                    if (statement.importClause.isTypeOnly || element.isTypeOnly) typeOnlyNames.add(element.name.text);
+                }
+            }
         }
     }
     const kitExports = new Set(['tile', 'layout', 'room']);
     const candidateRooms: ts.ObjectLiteralExpression[] = [];
+    const sharedRooms: string[] = [];
     walk(hallSf, (nodeIn) => {
         if (!ts.isObjectLiteralExpression(nodeIn) || !ts.isArrayLiteralExpression(nodeIn.parent)) return;
         const ids = nodeIn.properties.find((prop) => propName(prop) === 'graphMechanicIds');
         if (!ids || !ts.isPropertyAssignment(ids) || !ts.isArrayLiteralExpression(ids.initializer)) return;
         const named = ids.initializer.elements.map((element) => (ts.isStringLiteralLike(element) ? element.text : null));
-        if (named.length === 1 && named[0] === id && stringProp(nodeIn, 'id')) candidateRooms.push(nodeIn);
+        const roomId = stringProp(nodeIn, 'id');
+        if (named.length === 1 && named[0] === id && roomId) candidateRooms.push(nodeIn);
+        else if (named.length > 1 && named.includes(id) && roomId) sharedRooms.push(roomId);
     });
+    // Rooms whose ids are computed (a map over a list) cannot be named; the room ids the block lists
+    // are only the ones the hall writes as literals.
     const moved: { id: string; text: string; imports: Map<string, Set<string>>; node: ts.ObjectLiteralExpression }[] = [];
     const referenced: string[] = [];
+    const blockedBy = new Set<string>();
     for (const roomNode of candidateRooms) {
         const roomId = stringProp(roomNode, 'id')!;
         const imports = new Map<string, Set<string>>();
-        let movable = true;
+        const blockers = new Set<string>();
+        // Names the room declares itself (parameters, locals) shadow the hall's: (tile) => ... is not the kit's tile.
+        const ownNames = new Set<string>();
         walk(roomNode, (inner) => {
-            if (!ts.isIdentifier(inner)) return;
+            if ((ts.isParameter(inner) || ts.isVariableDeclaration(inner) || ts.isBindingElement(inner)) && ts.isIdentifier(inner.name)) ownNames.add(inner.name.text);
+        });
+        walk(roomNode, (inner) => {
+            if (!ts.isIdentifier(inner) || ownNames.has(inner.text)) return;
             const parent = inner.parent;
             if ((ts.isPropertyAssignment(parent) && parent.name === inner) || (ts.isPropertyAccessExpression(parent) && parent.name === inner)) return;
             const origin = topLevel.get(inner.text);
@@ -823,16 +1035,28 @@ export const planMigration = (id: string, { root = ROOT, mutator }: { root?: str
             if (kitExports.has(inner.text)) {
                 imports.set('../../shared/test-hall-kit', (imports.get('../../shared/test-hall-kit') ?? new Set()).add(inner.text));
             } else if (origin === 'local') {
-                movable = false;
+                blockers.add(inner.text);
             } else {
-                const from = origin.startsWith('./') ? `../../shared/${origin.slice(2)}` : origin;
+                const from = hallImportFrom(origin, blockDir);
                 imports.set(from, (imports.get(from) ?? new Set()).add(inner.text));
             }
         });
-        if (movable) moved.push({ id: roomId, text: roomNode.getText(), imports, node: roomNode });
-        else referenced.push(roomId);
+        if (blockers.size === 0) moved.push({ id: roomId, text: roomNode.getText(), imports, node: roomNode });
+        else {
+            referenced.push(roomId);
+            for (const name of blockers) blockedBy.add(name);
+        }
     }
-    const hallSpans: Span[] = moved.map((room, index) => (index === 0 ? { start: room.node.getStart(), end: room.node.getEnd(), text: slot } : elementRemoval(hallText, room.node)));
+    // Rooms that stood together leave one slot where the first stood; rooms that stood apart each
+    // leave a part slot, so the assembled hall keeps its order.
+    const together = moved.length <= 1 || contiguous(moved.map((room) => room.node));
+    const hallSpans: Span[] = moved.map((room, index) =>
+        together
+            ? index === 0
+                ? { start: room.node.getStart(), end: room.node.getEnd(), text: slot }
+                : elementRemoval(hallText, room.node)
+            : { start: room.node.getStart(), end: room.node.getEnd(), text: `mechanicBlockSlot(${quote(id)}, ${quote(room.id)})` }
+    );
     const elsewhere = findProperty(hallSf, 'TEST_HALL_CHECKED_ELSEWHERE', id);
     let hallFacet: string;
     if (elsewhere) {
@@ -840,45 +1064,83 @@ export const planMigration = (id: string, { root = ROOT, mutator }: { root?: str
         hallFacet = `{ checkedElsewhere: ${elsewhere.initializer.getText()} }`;
         notes.push(`${hallPath}: the checked-elsewhere line became ${slot}`);
     } else {
-        hallFacet = `{ rooms: ${toTsLiteral([...moved.map((room) => room.id), ...referenced], 4)} }`;
-        if (moved.length + referenced.length === 0) notes.push(`${id} has no room of its own in the hall: write one in ${blockDir}/hall.ts`);
+        const listed = [...new Set([...moved.map((room) => room.id), ...referenced, ...(hallRoomIds ?? sharedRooms)])];
+        hallFacet = `{ rooms: ${toTsLiteral(listed, 4)} }`;
+        if (moved.length + referenced.length === 0) notes.push(`${id} has no room of its own in the hall${sharedRooms.length ? `; it is walked in ${sharedRooms.length} room(s) it shares, which the block names` : `: write one in ${blockDir}/hall.ts`}`);
     }
     if (hallSpans.length > 0) {
         hallText = applySpans(hallText, hallSpans);
         for (const room of moved) hallText = hallText.replace(`\n    | ${quote(room.id)}\n`, '\n');
+        // Imports only the moved rooms used are now unused in the hall: drop them.
+        const usedByMoved = new Set(moved.flatMap((room) => [...room.imports.values()].flatMap((names) => [...names])));
+        hallText = pruneUnusedImports(hallPath, hallText, usedByMoved);
         files[hallPath] = ensureSlotImport(hallText, hallPath);
     }
     if (moved.length > 0) {
-        const importLines = new Map<string, Set<string>>([['../../shared/test-hall-rooms', new Set(['type TestHallRoom'])]]);
+        const importLines = new Map<string, Set<string>>([['../../shared/test-hall-rooms', new Set(['TestHallRoom'])]]);
         for (const room of moved) for (const [from, names] of room.imports) importLines.set(from, new Set([...(importLines.get(from) ?? []), ...names]));
         const header = [...importLines].map(([from, names]) => {
-            const list = [...names].sort();
-            return list.length === 1 && list[0]!.startsWith('type ') ? `import type { ${list[0]!.slice(5)} } from '${from}';` : `import { ${list.join(', ')} } from '${from}';`;
+            const list = [...names].sort((a, b) => a.localeCompare(b));
+            if (list.every((name) => typeOnlyNames.has(name))) return `import type { ${list.join(', ')} } from '${from}';`;
+            return `import { ${list.map((name) => (typeOnlyNames.has(name) ? `type ${name}` : name)).join(', ')} } from '${from}';`;
         });
         files[`${blockDir}/hall.ts`] = `${header.join('\n')}\n\n/** ${node.label}'s rooms in the test hall, moved out of test-hall-rooms.ts by \`yarn mechanics:migrate\`. */\nexport const rooms: readonly TestHallRoom[] = [\n    ${moved.map((room) => room.text).join(',\n    ')}\n];\n`;
-        notes.push(`${hallPath}: moved the room(s) ${moved.map((room) => room.id).join(', ')} into ${blockDir}/hall.ts and left ${slot} where the first stood`);
+        notes.push(`${hallPath}: moved the room(s) ${moved.map((room) => room.id).join(', ')} into ${blockDir}/hall.ts and left ${together ? `${slot} where the first stood` : 'a part slot where each stood'}`);
     }
-    if (referenced.length > 0) notes.push(`${hallPath}: the room(s) ${referenced.join(', ')} use helpers local to that file, so they stay there and the block names them`);
+    if (referenced.length > 0) notes.push(`${hallPath}: the room(s) ${referenced.join(', ')} use helpers local to that file (${[...blockedBy].sort().join(', ')}), so they stay there and the block names them`);
 
     // The Codex.
     let codex = `{ none: ${quote(`${SCAFFOLD_MARK} say why the Codex has nothing on it, or move its topic into codex.topic`)} }`;
     let usesTr = false;
+    const encyclopediaPath = 'src/shared/mechanics-encyclopedia.ts';
+    /** The copy's source text, moved to `indent` spaces: its later lines shift as far as its first. */
+    const copyField = (source: string, entry: ts.ObjectLiteralExpression, key: string, what: string, indent: number): string => {
+        const found = entry.properties.find((candidate) => propName(candidate) === key);
+        if (!found || !ts.isPropertyAssignment(found)) throw new Error(`${encyclopediaPath}: ${what} has no ${key}`);
+        if (!isPlainCopy(found.initializer)) {
+            throw new Error(`${encyclopediaPath}: ${what}'s ${key} is not plain tr.s copy (a tr template or a constant), so a block cannot hold it: name it with --see instead`);
+        }
+        return reindent(source, found.initializer, indent);
+    };
     if (mutator) {
-        const encyclopediaPath = 'src/shared/mechanics-encyclopedia.ts';
         const encyclopediaText = read(root, encyclopediaPath);
         const prop = findProperty(parse(encyclopediaPath, encyclopediaText), 'MUTATOR_CATALOG', mutator);
         if (!prop || !ts.isObjectLiteralExpression(prop.initializer)) throw new Error(`${encyclopediaPath}: MUTATOR_CATALOG has no entry ${mutator}`);
-        const field = (key: string): string => {
-            const found = (prop.initializer as ts.ObjectLiteralExpression).properties.find((candidate) => propName(candidate) === key);
-            if (!found || !ts.isPropertyAssignment(found)) throw new Error(`${encyclopediaPath}: ${mutator} has no ${key}`);
-            return found.initializer.getText();
-        };
-        codex = `{\n        mutator: {\n            id: ${quote(mutator)},\n            title: ${field('title')},\n            description:\n                ${field('description')}\n        }\n    }`;
+        const entry = prop.initializer;
+        codex = `{\n        mutator: {\n            id: ${quote(mutator)},\n            title: ${copyField(encyclopediaText, entry, 'title', mutator, 12)},\n            description:\n                ${copyField(encyclopediaText, entry, 'description', mutator, 16)}\n        }\n    }`;
         usesTr = /\btr\b/u.test(codex);
         files[encyclopediaPath] = ensureSlotImport(applySpans(encyclopediaText, [{ start: prop.initializer.getStart(), end: prop.initializer.getEnd(), text: slot }]), encyclopediaPath);
         notes.push(`${encyclopediaPath}: the MUTATOR_CATALOG entry ${mutator} became ${slot}`);
+    } else if (topic) {
+        const encyclopediaText = read(root, encyclopediaPath);
+        const sf = parse(encyclopediaPath, encyclopediaText);
+        let entry: ts.ObjectLiteralExpression | null = null;
+        walk(sf, (candidate) => {
+            if (entry || !ts.isCallExpression(candidate) || !ts.isIdentifier(candidate.expression) || candidate.expression.text !== 'withBlockTopics') return;
+            const [listArg, items] = candidate.arguments;
+            if (!listArg || !ts.isStringLiteralLike(listArg) || listArg.text !== topic.list || !items || !ts.isArrayLiteralExpression(items)) return;
+            entry = (items.elements.find((element) => ts.isObjectLiteralExpression(element) && stringProp(element, 'id') === topic.id) as ts.ObjectLiteralExpression | undefined) ?? null;
+        });
+        const found = entry as ts.ObjectLiteralExpression | null;
+        if (!found) throw new Error(`${encyclopediaPath}: the ${topic.list} topics have no entry ${topic.id}`);
+        const extra = found.properties.map(propName).filter((key) => key !== 'id' && key !== 'title' && key !== 'description');
+        if (extra.length > 0) throw new Error(`${encyclopediaPath}: the topic ${topic.id} has ${extra.join(', ')} beside id, title and description`);
+        const what = `the ${topic.list} topic ${topic.id}`;
+        codex = `{\n        topic: {\n            list: ${quote(topic.list)},\n            entry: {\n                id: ${quote(topic.id)},\n                title: ${copyField(encyclopediaText, found, 'title', what, 16)},\n                description:\n                    ${copyField(encyclopediaText, found, 'description', what, 20)}\n            }\n        }\n    }`;
+        usesTr = /\btr\b/u.test(codex);
+        files[encyclopediaPath] = ensureSlotImport(applySpans(encyclopediaText, [{ start: found.getStart(), end: found.getEnd(), text: slot }]), encyclopediaPath);
+        notes.push(`${encyclopediaPath}: ${what} became ${slot}`);
+    } else if (see) {
+        if (see.length === 0) throw new Error(`${id}: --see names no entry`);
+        const refs = see.map((ref) => ('mutator' in ref ? `{ mutator: ${quote(ref.mutator)} }` : `{ list: ${quote(ref.list)}, topic: ${quote(ref.topic)} }`));
+        const inline = `{ see: [${refs.join(', ')}] }`;
+        codex = inline.length <= 100 ? inline : `{\n        see: [\n            ${refs.join(',\n            ')}\n        ]\n    }`;
+        notes.push(`the Codex: the block names ${see.map((ref) => ('mutator' in ref ? `the mutator ${ref.mutator}` : `the ${ref.list} topic ${ref.topic}`)).join(', ')}, which stay where they are written`);
+    } else if (codexNone !== undefined) {
+        codex = `{ none: ${quote(codexNone)} }`;
+        notes.push('the Codex: the block says why it has nothing on it');
     } else {
-        notes.push('the Codex entry was not moved (pass --mutator <id> for a mutator); codex is left as a placeholder');
+        notes.push('the Codex entry was not moved (pass --mutator, --topic, --see or --codex-none); codex is left as a placeholder');
     }
     notes.push('the soak: nothing moved; a mechanic-specific invariant can move into the block\'s soak.ts by hand');
 
@@ -956,19 +1218,47 @@ const main = async (): Promise<void> => {
         return;
     }
     if (command === 'migrate') {
-        const id = args.find((arg) => !arg.startsWith('--') && arg !== flag(args, '--mutator'));
-        if (!id) throw new Error('usage: yarn mechanics:migrate <family>.<name> [--mutator <MutatorId>] [--dry-run]');
-        const plan = planMigration(id, { mutator: flag(args, '--mutator') });
-        for (const note of plan.notes) console.log(`  ${note}`);
-        if (dryRun) {
-            console.log(`\nwould write:\n${Object.keys(plan.files).map((path) => `  ${path}`).join('\n')}`);
-            return;
+        const valued = new Set(['--mutator', '--topic', '--see', '--codex-none', '--batch'].map((name) => flag(args, name)).filter((value) => value !== undefined));
+        const id = args.find((arg) => !arg.startsWith('--') && !valued.has(arg));
+        const batchPath = flag(args, '--batch');
+        const usage = 'usage: yarn mechanics:migrate <family>.<name> [--mutator <MutatorId> | --topic <list>:<id> | --see <ref>[,<ref>...] | --codex-none "<why>"] [--dry-run]\n       yarn mechanics:migrate --batch <file.json> [--dry-run]   (an array of { id, mutator?, topic?, see?, codexNone? })';
+        if (!id && !batchPath) throw new Error(usage);
+        const topicArg = flag(args, '--topic');
+        const jobs: Array<{ id: string } & MigrationOptions> = batchPath
+            ? (JSON.parse(readFileSync(resolve(batchPath), 'utf8')) as Array<{ id: string; mutator?: string; topic?: string; see?: readonly string[]; codexNone?: string }>).map((job) => ({
+                  id: job.id,
+                  mutator: job.mutator,
+                  topic: job.topic ? parseTopicArg(job.topic) : undefined,
+                  see: job.see?.map(parseCodexRef),
+                  codexNone: job.codexNone
+              }))
+            : [
+                  {
+                      id: id!,
+                      mutator: flag(args, '--mutator'),
+                      topic: topicArg ? parseTopicArg(topicArg) : undefined,
+                      see: flag(args, '--see')?.split(',').map(parseCodexRef),
+                      codexNone: flag(args, '--codex-none')
+                  }
+              ];
+        // The assembled hall, read once: room ids do not change when a room moves into a block.
+        const { TEST_HALL_ROOMS } = await import('../src/shared/test-hall-rooms');
+        for (const job of jobs) {
+            console.log(`${job.id}:`);
+            const plan = planMigration(job.id, { ...job, hallRoomIds: TEST_HALL_ROOMS.filter((room) => room.graphMechanicIds.includes(job.id)).map((room) => room.id) });
+            for (const note of plan.notes) console.log(`  ${note}`);
+            if (dryRun) {
+                console.log(`  would write: ${Object.keys(plan.files).join(', ')}`);
+                if (jobs.length > 1) console.log('  (a dry run plans each job against the files as they are, so later jobs do not see earlier ones)');
+                continue;
+            }
+            for (const [path, text] of Object.entries(plan.files)) {
+                mkdirSync(dirname(join(ROOT, path)), { recursive: true });
+                writeFileSync(join(ROOT, path), text);
+                console.log(`  wrote ${path}`);
+            }
         }
-        for (const [path, text] of Object.entries(plan.files)) {
-            mkdirSync(dirname(join(ROOT, path)), { recursive: true });
-            writeFileSync(join(ROOT, path), text);
-            console.log(`  wrote ${path}`);
-        }
+        if (dryRun) return;
         for (const change of await syncMechanicBlocks(ROOT, { indexesOnly: true })) console.log(`  ${change}`);
         console.log('\nNext: yarn mechanics:sync (the graph JSON should not change) and yarn mechanics:check.');
         return;
