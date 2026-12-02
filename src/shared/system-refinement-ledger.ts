@@ -261,13 +261,7 @@ export const SYSTEM_REFINEMENT_LEDGER: readonly SystemRefinementEntry[] = assemb
         present: ['resonanceAfterMatch', 'resonanceAfterMiss', 'resonanceTier', 'STREAK_PRIMED', 'ELEMENT_REACTIONS', 'resolveElementReaction', 'reactionPotency', 'elementResonance', 'elementStreak', 'realmStillTurns', 'attunementGoldBonus', 'realmBacklashRuns', 'deepenFloorDeck', 'ElementResonanceStrip', 'elementPopSpec', 'resolveReactionBurst'],
         note: 'Resonance, reactions and depth (2026-10-02). The owner: expand the elemental system, make the elements infinitely stacking - keep picking the same zone or element and it should stack without end - have the cards show their type through the particle system, and make the alchemy combinations matter; theorycraft it first. The theory is in docs/REALMS.md. Three numbers lost their caps: every pair matched of an element is a stack of its resonance for the run (score on its matches, a step of cast reach a tier at 2, 6, 12, 20 ... stacks), a card’s charge is a count and a cast charges its own kind a step short of its reach, and attunement is the realm’s depth: a level a clear, two a clean one, every other realm fading by one, with gold that keeps climbing, the realm’s element taking over a pair of the floor a level, and the realm striking back at misses from wild at depth three and calm at six. Alchemy got a body: two matches of one element in a row prime the streak, and a different element matched next spends it as one of six reactions - Steam lights cards, Blaze burns every vine for gold, Thaw frees all ice for score, Freeze-over holds the floor still, Flood feeds both elements, Frostbloom charges the cards nearest. Measured with the soak, 60 seeds a player, before and after: careful 27.0 floors a run to 28.5 and 15.6 gold a floor to 19.5, average 10.2 to 10.0 and 11.6 to 12.8, sloppy 2.4 to 2.5; a first cut that counted the streak in pairs reacted on 42% of turns and paid two and a half times the gold, so the streak counts turns, a charge pays a gold in four and the deep gold step is a twentieth. No census row: realm-free census floors. Then the owner said what was meant: the reactions should be the chain reaction, not sit beside it. So on a realm floor a plain match takes its own pair and nothing pops, and a reaction bursts the nearest pairs of the two elements that met, as many of each as its potency (elementPopSpec, resolveReactionBurst); a run with no realm keeps the contact pop. Measured: the old contact rule under a reaction popped nothing 42% of the time, so the burst takes the nearest pairs; careful 28.5 floors to 30.8, average 10.0 to 11.2, sloppy 2.5 to 1.7.'
     },
-    {
-        id: 'economy.realm_travel',
-        verdict: 'changed',
-        generation: 265,
-        present: ['rollRealmDoors', 'chooseRealmDoor', 'nextFloorRealmDoor', 'realmClearGold', 'REALM_SEVERITIES', 'CONFLUENCE_GOLD_MULTIPLIER', 'realmCarryoverAtClear', 'applyRealmChill', 'applyRealmSmokeToStudy'],
-        note: 'Realm travel (2026-09-30), the Shape of Dreams paths the owner asked for. Every floor clear offers three doors - three realms, one calm, one wild, one raging - after the beat and after the store on a store floor. Calm weather comes a turn later and pays the base gold; raging comes a turn sooner, takes two cards a time, and pays half again at the clear. A run opens in a seeded calm realm. Consequences carry (2026-10-01): every fire that burnt out leaves smoke that cuts the next floor\u2019s study twelve per cent (up to three), a floor that froze four cards sends a chill that holds at least two complete pairs on the next, and a realm floor cleared clean by its own measure (no frostbite, no burnout, within par, two vines cut) attunes the player to that realm, a quarter more gold on its clears per level, up to three - so the route is a build. From the fourth floor about one clear in three turns its wild door into a confluence: two realms at once, their weather by turns, both answering the player, double gold. A shared table takes the first door without stopping. The scene, the snow, the embers and the combo\u2019s stamps follow the realm the floor is in, so the place is felt as well as played.'
-    },
+    mechanicBlockSlot('economy.realm_travel'),
     mechanicBlockSlot('hazard.skittish_cards'),
     mechanicBlockSlot('hazard.restless_floor'),
     {
@@ -291,20 +285,8 @@ export const SYSTEM_REFINEMENT_LEDGER: readonly SystemRefinementEntry[] = assemb
         present: ['meteor_shard', 'meteorCharges', 'itemDropsBetween'],
         note: 'The meteor shard (2026-10-08): a pickup pair that grants a meteor. Its face-down carrier no longer wears a corner diamond or an orange ring (player-visible-board.ts strips pickup identity off face-down cards: the owner, the dots on the bottom right gave pairs away), and claiming it is an item drop, rare, rather than a stamp gone in under a second.'
     },
-    {
-        id: 'inventory.relic_evolutions',
-        verdict: 'changed',
-        generation: 295,
-        present: ['availableEvolutions', 'applyEvolution', 'misersVaultCatches', 'footprintTurns', 'KEYSTONE_HEART_PAIRS', 'campUpgradeIdsFor', 'EVOLUTIONS_RETIRED_FROM'],
-        note: 'Retired from rules 116 (2026-12-01, ST-6): with ranks folded into rarity two ingredients at rank 2 rarely meet. A soak player chasing evolutions on purpose (the raging door, the ingredients first) reached one in 33-53% of careful runs at rules 115 and one in 7-9% at rules 116, the planned buyers and the deep census none, under ST-6\u2019s one-in-five bar; so no new run offers one and the raging door pays the wild gold instead of a blueprint. A run begun before keeps every branch. Relic evolutions (2026-10-21, DGE-014, rules 77): two relics at rank 3 (rank 2 from rules 111) plus the act boss\u2019s blueprint evolve at camp, once, for thirty gold. Live until rules 116: Lantern of Recall, Miser\u2019s Vault, Cartographer\u2019s Thread, Keystone Heart, Unmasking Glass and Echo Chamber.'
-    },
-    {
-        id: 'inventory.rarity_ranks',
-        verdict: 'changed',
-        generation: 295,
-        present: ['RARITY_RANKS_FROM', 'RANKED_RELIC_IDS', 'offerRank', 'rankedOfferListedPrice', 'drawStopShelfRanked', 'rollStopOfferRanks', 'stopOfferRanks'],
-        note: 'Rules 116 (2026-11-30, ST-6): one upgrade path a player can name. Long Look, Deep Pockets, Gilded Chain and the Tallow Candle no longer sell ranks: each sits in its own rarity bucket of the shelf draw and shares one place in each other bucket (so the rare relics keep their share), and is offered at the rank of the bucket it came from (common 1, uncommon 2, rare 3), priced at what that rank cost on its own, and held at that rank to the end of the run. A held relic is never shelved, so no rank is bought again; a set-aside relic keeps its rarity. Evolutions are retired at rules 116 (`relic-evolution-rules.ts`): the chasing soak player reached one in a third to a half of careful runs at rules 115 and one in 7-9% at rules 116. The soak holds every ranked purchase to its offer and every held rank still.'
-    },
+    mechanicBlockSlot('inventory.relic_evolutions'),
+    mechanicBlockSlot('inventory.rarity_ranks'),
     {
         id: 'progression.boss_reward',
         verdict: 'changed',
@@ -514,44 +496,14 @@ export const SYSTEM_REFINEMENT_LEDGER: readonly SystemRefinementEntry[] = assemb
         present: ['TraitInteractionLaneId'],
         note: 'Seven lanes for four interactions. The shard, guard and risk lanes went with their colours and their beat tiers - except on the board, which Gen 213 found still publishing all seven in its lane contract, cast to the lane id type to make it compile, and defaulting the audio cue to the shard the game lost in Gen 184. The score lane was being announced under a dead currency name. The contract is now the lane order itself and every lane names its own cue.'
     },
-    {
-        id: 'economy.miss_bank',
-        verdict: 'changed',
-        generation: 261,
-        present: ['grantMisses', 'missBankCap', 'missBankGrantLastFloor'],
-        note: 'The miss budget became an earned, expiring bank: three to start, one per floor clear and one per fifth link, each grant kept for three floors, capped at four (five with Deep Pockets). Not in the graph until the test hall asked for it. `yarn soak` checks the cap and the shelf on every action of every run; the run-soak test requires grants to happen.'
-    },
-    {
-        id: 'economy.gold',
-        verdict: 'changed',
-        generation: 261,
-        present: ['floorClearGold', 'GOLD_BY_CLEAR_TIER', 'runGold'],
-        note: 'Gold came back with the store: paid at each floor clear by chain tier and turns under par, never negative, spent only at the stop. The soak holds every purchase to its exact price and requires a run to earn some.'
-    },
-    {
-        id: 'progression.store_stop',
-        verdict: 'changed',
-        generation: 261,
-        present: ['STORE_STOP_EVERY_FLOORS', 'isStoreStopFloor', 'buyStoreItem', 'STOP_RELIC_OFFER', 'evolveAtStop', 'STOP_CHOICE_FROM', 'drawStopShelf', 'RELIC_RARITY', 'RELIC_WORKS_WITH', 'worksWithHeld', 'stopRerollPrice', 'relicSellValue', 'rerollStopShelf', 'sellRelic', 'setAsideRelic', 'stopShelfRelics'],
-        note: 'Rules 113 (2026-11-29, ST-3): every stop a real choice. The shelf draws three relics by rarity (70/25/5 at the Gate, rising to 50/30/20 in Endless), never one held, and swaps the last for one that works with the build when none does; a reroll costs the spec’s 2 gold +1 per reroll scaled like relic prices (18, 27, 36 at the Gate); a relic sells for half the gold paid for it and its ranks, freeing the slot; one shelf relic can be set aside to the next stop. In the 200-seed ablation the store is worth +4.14 floors to the average player (+3.46 at rules 112) and +9.50 to the careful one, and careful runs ending with over two stops of gold fell from 26% to 3%. Rules 100 (2026-10-28): the stop is the player’s again - the automatic camp (rules 61) stops buying, and every third floor the stop opens with misses, a peek, a bomb and three relics drawn from the seed out of twelve, and any evolution on offer; Descend goes on. Before it every deep run bought the same four relics (240 over 60 careful soak runs). Rules 58 replace elemental purchases with camp every third floor. Gold buys three ranked run upgrades or misses, peeks and bombs. Descriptions show each next benefit and exact shortfall. The practice room buys Long Look; the soak verifies spending and the new economy.'
-    },
+    mechanicBlockSlot('economy.miss_bank'),
+    mechanicBlockSlot('economy.gold'),
+    mechanicBlockSlot('progression.store_stop'),
     mechanicBlockSlot('power.bomb'),
     mechanicBlockSlot('power.sweep'),
     mechanicBlockSlot('power.inscribe'),
-    {
-        id: 'inventory.relics',
-        verdict: 'changed',
-        generation: 261,
-        present: ['RELICS', 'hasRelic', 'LONG_LOOK_MS', 'tallow_candle', 'misers_purse', 'misersPurseGold', 'RELIC_SLOTS', 'giveUpRelic', 'SNOWBALL_RELICS', 'relicScoreMultiplier', 'countElementMatch', 'interestFor', 'availableFusions', 'applyFusion', 'heartGoldFor', 'floorKeepsCrown', 'AWAKENINGS', 'awakenGrownRelics', 'snowballRelicTitle'],
-        note: 'Rules 100 (2026-10-28): relics that grow - eight new ones (four Hearts, Minted Halo, Frenzy Dial, Glass Crown, Interest Coin), each multiplying every match by something the run does, and multiplying each other. The owner asked for a build that snowballs; in the 60-seed soak the careful player’s build peaked at ×24.6 and the planned player’s at ×46.9. Rules 76 (2026-10-21, DGE-013): four relic slots (RELIC_SLOTS); the camp never buys a fifth, and the Purse on a full set names the relic it replaces, its ranks gone with it. Today the camp sells three ranked relics and a Curio the Purse, so the ceiling is met but not passed; it is the ground DGE-014\u2019s evolutions stand on. Rules 58 camps sell three ranks of Long Look, Deep Pockets and Gilded Chain. Ranks add study time, miss capacity or gold on every fifth consecutive match. Gold and ranks persist across floors and reset with a new run. Historical relics remain effective under their original rules.'
-    },
-    {
-        id: 'inventory.deciding_relics',
-        verdict: 'changed',
-        generation: 294,
-        present: ['relicMissWaiver', 'applyRelicMatch', 'frenzyDialLivesLeft', 'recordFrenzyDialGrab', 'SECOND_WIND_RELIC', 'RELIC_BODIES_FROM_109', 'isRecastRelic', 'FUSIONS_RETIRED_AT_109', 'relicAwakens', 'missMercyOffered', 'relicText', 'RELIC_STREAK_FROM', 'applyTideHeartMatch', 'applyFrenzyDialChain', 'gamblersPurseWin', 'gamblersPurseExtraCost', 'streakRelicOffered', 'RELIC_POOL_FROM', 'RELIC_POOL_READY', 'poolComboShield', 'TRAIT_POOL_HOOKS', 'traitLightBeside', 'HEAVY_MALLET_GOLD', 'CONDUIT_LENS_LINKS', 'ECHO_DRUM_PER_FLOOR', 'BOARD_POOL_HOOKS', 'chalkMarkedTileIds', 'boardPoolLit', 'KEYSTONE_LINKS', 'RISK_POOL_HOOKS', 'HOT_STREAK_MATCH_GOLD', 'BLOOD_PRICE_GOLD', 'mendThreadLife', 'CLEAN_SWEEP_GOLD'],
-        note: 'Rules 112 (2026-11-29): the relic-value soak held per player on two seed bases. The Tide Heart forgives one miss a floor and its first Tide match shows a face-down Tide pair (it paid back too late at rules 111); the Frenzy Dial holds a life for every three matches in a row, up to two, at every stop; the Tallow Candle lights three matches, not four; and Gambler’s Purse, offered only after a floor cleared without a miss, gives three lives over the cap after a Sharp clear and charges a life more for a miss at Sharp or better (at least 3.65 lives won and spent per life lost). Rules 109 (2026-11-27): relics that decide the run. The store ablation found store-on and store-off reached the same depth, because most relics multiplied score and a run ends on the one floor whose misses pass the bank’s cap. So the four Hearts became four different relics acting on that floor - the Cinder Heart lights the cards beside an Ember match, the Tide Heart forgives two misses a floor that turn a Tide card, the Moss Heart gives a lost life back on a Moss match twice a floor, the Bone Heart shows one card on a Bone match - the Frenzy Dial holds a life above the cap for every two Flurry grabs (up to two a floor), and Second Wind forgives one miss a floor. Each records a trigger the board shows. Twin Hearts, the Gilded Heart and the Hearts’ and Dial’s awakenings retire with the score rule they read. A stop sells a life once at the gold held when the purse is short and the bank holds under half its cap (R11). Older rules are untouched.'
-    },
+    mechanicBlockSlot('inventory.relics'),
+    mechanicBlockSlot('inventory.deciding_relics'),
     {
         id: 'surface.codex',
         verdict: 'changed',

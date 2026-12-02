@@ -218,27 +218,12 @@ export const MECHANIC_CENSUS_EXEMPTIONS: Record<string, MechanicCensusExemption>
     },
     'simulation.gameplay_replay': mechanicBlockSlot('simulation.gameplay_replay'),
     'inventory.contract_loadout': mechanicBlockSlot('inventory.contract_loadout'),
-    'economy.miss_bank': {
-        generation: 262,
-        reason: 'Every run has it and the census never ends one: its reference runs reach the floor cap. What proves grants happen and hold their rules is the whole-run soak, which checks the cap and the three-floor shelf on every action and requires grants to occur.'
-    },
-    'economy.gold': {
-        generation: 262,
-        reason: 'Paid at every floor clear, so a floor counter would read the clear rate back. The whole-run soak requires gold to be earned and holds every purchase to its exact price.'
-    },
-    'progression.store_stop': {
-        generation: 262,
-        reason: 'The census players never shop, so a row would read zero on a working store. The whole-run soak shops at every stop it reaches, rerolls, sells and sets aside and counts each, and the store-stop, stop-reroll, stop-sell, stop-hold and stop-synergy hall rooms walk them.'
-    },
+    'economy.miss_bank': mechanicBlockSlot('economy.miss_bank'),
+    'economy.gold': mechanicBlockSlot('economy.gold'),
+    'progression.store_stop': mechanicBlockSlot('progression.store_stop'),
     'power.bomb': mechanicBlockSlot('power.bomb'),
-    'inventory.relic_evolutions': {
-        generation: 295,
-        reason: 'Retired from rules 116: no new run offers an evolution and no blueprint drops, so the deep census counter that watched them was removed. A run begun before keeps them; the soak requires that none is bought and no blueprint drops at rules 116, and the evolution-at-camp and no-evolution-at-116 rooms walk both sides.'
-    },
-    'inventory.rarity_ranks': {
-        generation: 295,
-        reason: 'Ranked offers are only bought at the store and the census players never shop. The whole-run soak counts the ranked relics bought by rarity and holds each purchase to its offer, and the stop-rarity-rank and stop-no-held-ranks rooms walk the offer and the missing ranks row.'
-    },
+    'inventory.relic_evolutions': mechanicBlockSlot('inventory.relic_evolutions'),
+    'inventory.rarity_ranks': mechanicBlockSlot('inventory.rarity_ranks'),
     'power.sweep': mechanicBlockSlot('power.sweep'),
     'power.inscribe': mechanicBlockSlot('power.inscribe'),
     'hazard.void_spew': mechanicBlockSlot('hazard.void_spew'),
@@ -252,14 +237,8 @@ export const MECHANIC_CENSUS_EXEMPTIONS: Record<string, MechanicCensusExemption>
     },
     'hazard.colossus': mechanicBlockSlot('hazard.colossus'),
     'power.ignition_zone': mechanicBlockSlot('power.ignition_zone'),
-    'inventory.relics': {
-        generation: 262,
-        reason: 'Relics are only bought at the store and the census players never shop. The whole-run soak requires a relic to be bought, and the Deep Pockets and Long Look rooms walk their effects.'
-    },
-    'inventory.deciding_relics': {
-        generation: 294,
-        reason: 'The rules-109, rules-112 and rules-114 relics act only once bought at the stop, and the census players never shop. Their own hall rooms walk each one that ships at two seeds (the trait relics of rules 114 on boards that carry the trait they read, since the census deals traits only from floor 4), the unit tests hold the once-a-floor limits and the cap and keep the eleven held-back pool relics tested off the shelf, the whole-run soak buys every ready one, and the relic-value soak gifts each one and counts its triggers.'
-    },
+    'inventory.relics': mechanicBlockSlot('inventory.relics'),
+    'inventory.deciding_relics': mechanicBlockSlot('inventory.deciding_relics'),
     'board.element_groups': {
         generation: 267,
         reason: 'A cast happens on realm floors and the census builds realm-free floors to measure the pair curve. The whole-run soak counts casts and requires them, and was used to set the holds (popped groups only, one card, one turn of frost); four test hall rooms walk fire, water, frost and grove.'
@@ -289,10 +268,7 @@ export const MECHANIC_CENSUS_EXEMPTIONS: Record<string, MechanicCensusExemption>
         generation: 269,
         reason: 'Resonance, the streak and the reactions live on realm floors, and the census builds realm-free floors to measure the pair curve. The whole-run soak requires a reaction, a stack past five, a card holding more than one charge and a realm deeper than the old cap of three, and checks every turn that a reaction spent a primed streak; eight test hall rooms walk the stacks, each of the six reactions and a deep realm striking back.'
     },
-    'economy.realm_travel': {
-        generation: 265,
-        reason: 'The doors open between floors and the census never walks the stairs through them. The whole-run soak takes a door at every clear and checks that the next floor is built in the realm it walked into and that the realm a floor ended in is always offered.'
-    },
+    'economy.realm_travel': mechanicBlockSlot('economy.realm_travel'),
     'inventory.mutator_loadout': mechanicBlockSlot('inventory.mutator_loadout')
 }, MECHANIC_BLOCKS, (block) => ('exemption' in block.census ? [block.id, block.census.exemption] : null));
 
