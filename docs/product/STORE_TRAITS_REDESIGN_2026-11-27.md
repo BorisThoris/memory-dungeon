@@ -492,6 +492,35 @@ the Deck is the other half, not here. Every stop shelves a **Sweep** (price 5 +2
   `evolve-from-rarity`. `gate:warden-reach` passes (99/0 and 72/2 warden cleared/fell at 10% and 15% misses; 97/0 and 65/3
   at rules 115).
 
+**ST-7 result: the stop looks like a shop (2026-12-02, renderer only, no rules bump).** Built on rules 116; nothing a
+rule reads changed, so no replay moves.
+- **Relics as objects.** Every relic the rules-116 shelf can offer (`storeRelicPool`, 21) has a painting: a local
+  Z-Image-Turbo batch (`scripts/card-pipeline/relics.zimage.manifest.json`, two takes each, picks in
+  `relics.zimage.picks.json`), positive-only prompts for one object in the card art's gold and teal on a plain slate
+  ground, cut to 192x192 WebP (75 KB in all, `src/renderer/assets/ui/relics/`, `relicArt.ts`). They join the run preload
+  (`preloadUiRasterImagesFully`) and are disclosed in `ASSET_SOURCES.md` under SR-B6. A relic without a painting (a
+  legacy or held-back one a run can still hold) shows its glyph in the same frame.
+- **Rarity frames** (`StoreRelicArt`) say the rarity three ways: shape (common a plain square, uncommon cut corners, rare
+  a doubled border with corner studs), pips (one round, two diamonds, three stars) and colour (stone, sky blue, amber,
+  Okabe-Ito). The painting is rarity-neutral, since a ranked relic is offered at every rarity.
+- **A price tag** on every offer and **one verb per button**: Buy, Set aside, Sell, Reroll (the price rides beside the
+  verb). Evolve and Fuse were left as they were: evolutions are retired at rules 116 and every fusion by rules 111.
+- **The build rail** (`StoreBuildRail`): the four relic slots at the top of the stop, always in view, each with its Sell.
+  A bought relic **flies** from its offer to its slot (`StoreFlight`, 650 ms, an arc and a shrink); under reduced motion
+  nothing flies and the slot is simply marked. On a phone the rail is one row of four.
+- **Synergy**: an offer that works with a held relic (`worksWith`, ST-3's rule) carries "With your Cinder Heart" and a
+  green edge. Traits are not matched: no rule says which relic a trait works with, and inventing one would be a rules
+  change.
+- **What-if** (`storeWhatIf.ts`), only where the run's record settles it exactly: the Glass Crown from the clean-floor
+  streak the run always counts ("Your 3 clean floors in a row: every match would score ×1.75 from now"); Second Wind and
+  the Mend Thread from the cleared floor's misses, silent when a held relic forgives misses. Every other relic shows no
+  line: the run keeps no per-floor record of element matches, Fever matches or combo breaks to compute one from.
+- **Escape asks** before leaving with gold unspent and a shelf relic affordable ("Leave the camp?", Keep shopping /
+  Leave anyway); the Descend button never asks.
+- New strings in all seven catalogs (local qwen3.8 27B drafts, reviewed against each catalog's terms). Checked by
+  `StoreVault.test.tsx` and `e2e/store-look.spec.ts` (1600x900, 1280x800, 390x844; screenshots in
+  `test-results/store-look/`).
+
 ST-0 is first because nothing else matters until the store changes the run. ST-2 and ST-3 together are the minimum
 that makes the store a decision. ST-4 is the content that makes it worth
 coming back to. Everything ships behind a rules version, so the old shelves stay replayable.
