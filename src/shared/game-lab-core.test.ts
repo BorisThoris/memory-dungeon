@@ -52,7 +52,8 @@ describe('game lab', () => {
     });
 
     it('plays a turn whole or not at all: a frozen card refuses it and leaves no half turn', () => {
-        // Seed 42 opens in the frost realm: the miss freezes the tide cards, among them the second card turned.
+        // Seed 42 opens in the frost realm: this first-turn miss leaves the tide cards frozen (a first-turn match does not),
+        // among them the second card turned.
         const session = startLabSession({ seed: 42 });
         actOnSessionAll(session, [{ study: true }, { turn: [0, 1] }]);
         expect(session.run.stats.tries).toBe(1);
@@ -63,6 +64,10 @@ describe('game lab', () => {
         expect(JSON.stringify(session.run)).toBe(before);
         const { board } = inspectSession(session, ['board']) as { board: { grid: string[] } };
         expect(gridCells(board.grid)[1]).toMatch(/!$/u);
+        // The hall's own turn step half-plays here (a card left up, no try): the lab flags it rather than passing it.
+        const [half] = actOnSessionAll(session, [{ step: { do: 'turn', a: '1-3-A', b: '1-2-B' } }]);
+        expect(half).toMatchObject({ ok: false, error: { kind: 'half-turn' } });
+        expect(session.run.stats.tries).toBe(1);
     });
 
     it('shows the truth board and the player-visible board, which never names a face-down pair', () => {

@@ -402,9 +402,20 @@ const applyStep = (session: LabSession, step: TestHallStep): LabActResult => {
     if (next === null) return { ok: false, played: { step }, error: { kind: 'refused', message: 'the step could not be played (the rules refused it, or what it names is not there)' } };
     // A step that changed nothing is reported, not hidden (a new object can still hold the same run).
     const unchanged = next === session.run || JSON.stringify(next) === JSON.stringify(session.run);
+    // A turn step whose second flip the rules refused (a frozen card) comes back non-null with a card left up and no
+    // try counted: the hall cannot tell, so the lab says so.
+    const turnStep = step.do === 'turn' || step.do === 'miss' || step.do === 'gambit';
+    const halfTurn = turnStep && next.status === 'playing' && (next.board?.flippedTileIds.length ?? 0) > 0 && next.stats.tries === session.run.stats.tries;
     session.run = next;
     if (!unchanged) session.actionsApplied += 1;
-    return { ok: true, played: { step }, after: shortRun(session.run), ...(unchanged ? { report: { unchanged: true } } : {}) };
+    const warning = halfTurn ? 'the turn did not resolve: a card was left face up and no try was counted (a refused flip?)' : null;
+    return {
+        ok: !halfTurn,
+        played: { step },
+        after: shortRun(session.run),
+        ...(unchanged ? { report: { unchanged: true } } : {}),
+        ...(warning ? { error: { kind: 'half-turn', message: warning } } : {})
+    };
 };
 
 /** Walk the session's hall room's script from where the session stands, line by line, as `walkTestHallRoom` does. */

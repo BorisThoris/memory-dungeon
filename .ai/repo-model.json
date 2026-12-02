@@ -933,8 +933,8 @@
     {
       "path": "docs/internal-wiki/GAME_LAB.md",
       "category": "documentation",
-      "bytes": 6128,
-      "sha256": "6d65c18aab10f538a6f3015bb871de45808243661418690167c0027bae3a047a"
+      "bytes": 6339,
+      "sha256": "0800e4053bbdb4d4e7c52d103469d93a9d908458e1ff4a4bcf369ab18625c610"
     },
     {
       "path": "docs/internal-wiki/LEGACY_AND_CAVEATS.md",
@@ -4611,8 +4611,8 @@
     {
       "path": "package.json",
       "category": "configuration",
-      "bytes": 34816,
-      "sha256": "e61aa6a0b13169a3c3ec1058de953cf82056914b8c3ea4cc531bc593b79e7dfa"
+      "bytes": 34847,
+      "sha256": "76831856873b349c3db822455d0bfc417b0b6f07b97999c166e068e8b12fbd88"
     },
     {
       "path": "packages/notifications/package.json",
@@ -5523,8 +5523,8 @@
     {
       "path": "scripts/game-lab-core.ts",
       "category": "script",
-      "bytes": 31627,
-      "sha256": "463b439aefa797dec3c2551e2d5ea6245990ea71eecfcbd0ed484a3e10979fd6"
+      "bytes": 32303,
+      "sha256": "bd13f04a2f6bf011f8721e701afdbf4af03aa2594f312e81739914d05f0ae4de"
     },
     {
       "path": "scripts/game-lab-mcp.ts",
@@ -16599,8 +16599,8 @@
     {
       "path": "src/shared/game-lab-core.test.ts",
       "category": "test",
-      "bytes": 6847,
-      "sha256": "3edcfa46a349f9d258c5f7358099c5082dec74343f9617d320347ae583ced4d0"
+      "bytes": 7256,
+      "sha256": "d618411bd1d03af7a0f89492a4212b31626153f07064dabc7bce574042fde462"
     },
     {
       "path": "src/shared/game-over-next-run.test.ts",
@@ -21273,8 +21273,8 @@
     {
       "path": "yarn.lock",
       "category": "other",
-      "bytes": 318749,
-      "sha256": "b2d7fbeadf6cf9439a7786d9a5dd9fb5504a8151060de20918127757cabacbe3"
+      "bytes": 319014,
+      "sha256": "c6931de688accb291571ca3cbfe8a4a79b93e0a8b9d83fe45e14332f303b70ec"
     }
   ],
   "files": [
@@ -41440,7 +41440,7 @@
       "path": "src/shared/game-lab-core.test.ts",
       "layer": "shared",
       "role": "test",
-      "lineCount": 118,
+      "lineCount": 123,
       "imports": [
         "file:src/shared/contracts.ts",
         "file:src/shared/test-hall-rooms.ts"
