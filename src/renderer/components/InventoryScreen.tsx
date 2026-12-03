@@ -7,7 +7,7 @@ import { isRecastRelic } from '../../shared/relic-decide-rules';
 import { runBlueprints } from '../../shared/boss-reward-rules';
 import { blueprintLine, EVOLUTION_LINES } from '../copy/relicEvolutionCopy';
 import { EvolutionGlyph } from './EvolutionGlyph';
-import { useRef, useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import { useShallow } from 'zustand/react/shallow';
 import { MUTATOR_CATALOG } from '../../shared/game-catalog';
 import { getUiStateCopy } from '../../shared/ui-state-copy';
@@ -57,6 +57,13 @@ const CHARGE_ROWS: readonly { id: string; label: string }[] = [
  * for mid-run. A window this short or narrow gets them; everything else keeps the two columns.
  * Narrow means wherever the stylesheet stacks the columns (860px): a tablet held upright stacked
  * them too and the Mutators fell under the body's edge (2026-11-03, the fit contract at 834x1112).
+ *
+ * A desktop window gets the same tabs when the build outgrows the two columns: four long relics, an
+ * evolution and three mutators were 757px of left column in a 627px body at 1440x900 (2026-12-03),
+ * and the body scrolled at every desktop size. The columns are laid out first and measured before
+ * the frame is painted; if they would scroll, the tabs replace them. A new window size or a change
+ * to what the build holds lays the columns out and measures again, so a light build keeps its
+ * overview and a heavy one never scrolls.
  */
 const INVENTORY_TABS_MAX_WIDTH = 860;
 const INVENTORY_TABS_MAX_HEIGHT = 560;
@@ -71,10 +78,9 @@ const InventoryScreen = ({ stackedOnGameplay = false }: InventoryScreenProps) =>
     const bodyScrollRef = useRef<HTMLDivElement | null>(null);
     const [tab, setTab] = useState<InventoryTab>('charges');
     const { height: viewportHeight, width: viewportWidth } = useViewportSize();
-    const tabbed =
-        stackedOnGameplay &&
-        ((viewportWidth > 0 && viewportWidth <= INVENTORY_TABS_MAX_WIDTH) ||
-            (viewportHeight > 0 && viewportHeight <= INVENTORY_TABS_MAX_HEIGHT));
+    const compactTabbed =
+        (viewportWidth > 0 && viewportWidth <= INVENTORY_TABS_MAX_WIDTH) ||
+        (viewportHeight > 0 && viewportHeight <= INVENTORY_TABS_MAX_HEIGHT);
     const { closeSubscreen, openModeSelect, run, settings } = useAppStore(
         useShallow((state) => ({
             closeSubscreen: state.closeSubscreen,
@@ -83,6 +89,29 @@ const InventoryScreen = ({ stackedOnGameplay = false }: InventoryScreenProps) =>
             settings: state.settings
         }))
     );
+    // What the columns hold and the window they are laid out in: when this changes, measure again.
+    const fitKey = run
+        ? [
+              viewportWidth,
+              viewportHeight,
+              settings.uiScale,
+              run.runRulesVersion,
+              (run.relics ?? []).join(),
+              (run.evolutions ?? []).join(),
+              (run.fusions ?? []).join(),
+              (run.awakened ?? []).join(),
+              runBlueprints(run).join(),
+              run.activeMutators.join()
+          ].join('|')
+        : '';
+    const [overflow, setOverflow] = useState<{ key: string; tabbed: boolean }>({ key: '', tabbed: false });
+    const measuring = stackedOnGameplay && !compactTabbed && run !== null && overflow.key !== fitKey;
+    const tabbed = stackedOnGameplay && (compactTabbed || (overflow.key === fitKey && overflow.tabbed));
+    useLayoutEffect(() => {
+        if (!measuring) return;
+        const body = bodyScrollRef.current;
+        setOverflow({ key: fitKey, tabbed: body !== null && body.scrollHeight > body.clientHeight + 1 });
+    }, [fitKey, measuring]);
 
     const { shellStageClass, panelClassName, titleLevel } = getMetaSubscreenLayout(stackedOnGameplay, {
         panel: inRunFramedPanel.inRunPanel,
