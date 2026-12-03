@@ -737,16 +737,7 @@ export interface RunOccupancyReport {
  */
 export const RUN_OCCUPANCY_SEEDS: readonly number[] = Array.from({ length: 200 }, (_unused, index) => 1_000 + index * 7_919);
 
-export const simulateRunOccupancy = ({
-    floors = 24,
-    seeds = RUN_OCCUPANCY_SEEDS,
-    missRate = 0.15,
-    maxTurns = 240,
-    counters: watched = SYSTEM_OCCUPANCY_COUNTERS,
-    withRealm = false,
-    depthFor = () => 0,
-    endless = false
-}: {
+export interface RunOccupancyOptions {
     floors?: number;
     seeds?: readonly number[];
     missRate?: number;
@@ -757,94 +748,145 @@ export const simulateRunOccupancy = ({
     withRealm?: boolean;
     depthFor?: (seedIndex: number) => number;
     endless?: boolean;
-} = {}): RunOccupancyReport => {
+}
+
+/**
+ * What one seed's runs (every pass) added to the census. Seeds are independent, so the gate plays
+ * them in shards (`scripts/sim-run-occupancy.ts`, `scripts/gate-shard.ts`) and folds the tallies
+ * back in seed order with `foldRunOccupancyTallies`, which is exactly what `simulateRunOccupancy` does.
+ */
+export interface RunOccupancySeedTally {
+    /** Floors the reference pass played, and the deepest floor any pass reached. */
+    played: number;
+    deepestFloor: number;
+    /** How the reference pass's run ended; null when no watched counter belongs to that pass, so it was not played. */
+    ended: string | null;
+    hits: Record<string, { floors: number; total: number; lastFloor: number }>;
+}
+
+export const playRunOccupancySeed = (
+    seed: number,
+    seedIndex: number,
+    {
+        floors = 24,
+        missRate = 0.15,
+        maxTurns = 240,
+        counters: watched = SYSTEM_OCCUPANCY_COUNTERS,
+        withRealm = false,
+        depthFor = () => 0,
+        endless = false
+    }: RunOccupancyOptions = {}
+): RunOccupancySeedTally => {
     const hits = new Map<string, { floors: number; total: number; lastFloor: number }>();
-    const endReasons: Record<string, number> = {};
+    let endedReference: string | null = null;
     let played = 0;
     let deepestFloor = 0;
     const passes: Array<SystemOccupancyCounter['player']> = ['reference', 'tooled', 'setup', 'planned'];
 
-    for (const [seedIndex, seed] of seeds.entries()) {
-        for (const pass of passes) {
-            const counters = watched.filter((counter) => counter.player === pass);
-            if (counters.length === 0) continue;
-            const setup = pass === 'setup';
-            const firstBoard = scheduledFloorBoard(seed, 1, setup);
-            let run: RunState = finishMemorizePhase(
-                setup
-                    ? createWildRun(0, { echoFeedbackEnabled: false, gameMode: 'endless', runSeed: seed, realm: null })
-                    : createNewRun(0, { echoFeedbackEnabled: false, gameMode: 'endless', runSeed: seed, ...(withRealm ? {} : { realm: null }), depth: depthFor(seedIndex) })
-            );
-            run = {
-                ...run,
-                ...(endless ? { endless: true } : {}),
-                /*
-                 * The census holds the miss bank open: it measures what a run meets floor by floor,
-                 * not how long one survives, and at the census's miss rate the bank (`miss-bank.ts`)
-                 * would end most runs inside the first few floors and leave the deep floors unread.
-                 * Without a carry a run has no budget and never ends this way.
-                 */
-                missBank: undefined,
-                // Floor 1 needs its mutators put on by hand for the same reason (Gen 208); every
-                // floor after it gets them from `advanceToNextLevel`, which is the game's own path.
-                activeMutators: filterMutatorsByContentLock(
-                    pickFloorScheduleEntry(seed, GAME_RULES_VERSION, 1, 'endless').mutators
-                ),
-                board: firstBoard,
-                status: 'playing',
-                findablesTotalThisFloor: countFindablePairs(firstBoard.tiles)
-            };
-            let floor = 1;
-            let ended = 'reached the cap';
-            while (floor <= floors) {
-                /*
-                 * What each counter read when the floor opened. A tally that resets on the floor
-                 * transition reads zero here and the delta is the floor's own count; a tally the run
-                 * keeps - the pins placed this run, the trait matches in the session stats - does
-                 * not reset, and reading its end-of-floor value would report a running total as a
-                 * rate and call every floor after the first one busy. Deltas make both honest.
-                 */
-                const before = new Map(counters.map((counter) => [counter.id, readCounter(counter, run)]));
-                const result = playFloorFrom(run, seed, floor, missRate, maxTurns, pass);
-                // Only the reference pass counts a floor, so a floor is counted once however many
-                // passes walk it - the same arithmetic the floor census uses.
-                if (pass === 'reference') played += 1;
-                deepestFloor = Math.max(deepestFloor, floor);
-                for (const counter of counters) {
-                    const value =
-                        counter.kind === 'spend'
-                            ? result.spends.get(counter.id) ?? 0
-                            : counter.kind === 'state'
-                              ? readCounter(counter, result.run)
-                              : Math.max(0, readCounter(counter, result.run) - (before.get(counter.id) ?? 0));
-                    const row = hits.get(counter.id) ?? { floors: 0, total: 0, lastFloor: 0 };
-                    if (value > 0) {
-                        row.floors += 1;
-                        row.lastFloor = Math.max(row.lastFloor, floor);
-                    }
-                    row.total += value;
-                    hits.set(counter.id, row);
+    for (const pass of passes) {
+        const counters = watched.filter((counter) => counter.player === pass);
+        if (counters.length === 0) continue;
+        const setup = pass === 'setup';
+        const firstBoard = scheduledFloorBoard(seed, 1, setup);
+        let run: RunState = finishMemorizePhase(
+            setup
+                ? createWildRun(0, { echoFeedbackEnabled: false, gameMode: 'endless', runSeed: seed, realm: null })
+                : createNewRun(0, { echoFeedbackEnabled: false, gameMode: 'endless', runSeed: seed, ...(withRealm ? {} : { realm: null }), depth: depthFor(seedIndex) })
+        );
+        run = {
+            ...run,
+            ...(endless ? { endless: true } : {}),
+            /*
+             * The census holds the miss bank open: it measures what a run meets floor by floor,
+             * not how long one survives, and at the census's miss rate the bank (`miss-bank.ts`)
+             * would end most runs inside the first few floors and leave the deep floors unread.
+             * Without a carry a run has no budget and never ends this way.
+             */
+            missBank: undefined,
+            // Floor 1 needs its mutators put on by hand for the same reason (Gen 208); every
+            // floor after it gets them from `advanceToNextLevel`, which is the game's own path.
+            activeMutators: filterMutatorsByContentLock(
+                pickFloorScheduleEntry(seed, GAME_RULES_VERSION, 1, 'endless').mutators
+            ),
+            board: firstBoard,
+            status: 'playing',
+            findablesTotalThisFloor: countFindablePairs(firstBoard.tiles)
+        };
+        let floor = 1;
+        let ended = 'reached the cap';
+        while (floor <= floors) {
+            /*
+             * What each counter read when the floor opened. A tally that resets on the floor
+             * transition reads zero here and the delta is the floor's own count; a tally the run
+             * keeps - the pins placed this run, the trait matches in the session stats - does
+             * not reset, and reading its end-of-floor value would report a running total as a
+             * rate and call every floor after the first one busy. Deltas make both honest.
+             */
+            const before = new Map(counters.map((counter) => [counter.id, readCounter(counter, run)]));
+            const result = playFloorFrom(run, seed, floor, missRate, maxTurns, pass);
+            // Only the reference pass counts a floor, so a floor is counted once however many
+            // passes walk it - the same arithmetic the floor census uses.
+            if (pass === 'reference') played += 1;
+            deepestFloor = Math.max(deepestFloor, floor);
+            for (const counter of counters) {
+                const value =
+                    counter.kind === 'spend'
+                        ? result.spends.get(counter.id) ?? 0
+                        : counter.kind === 'state'
+                          ? readCounter(counter, result.run)
+                          : Math.max(0, readCounter(counter, result.run) - (before.get(counter.id) ?? 0));
+                const row = hits.get(counter.id) ?? { floors: 0, total: 0, lastFloor: 0 };
+                if (value > 0) {
+                    row.floors += 1;
+                    row.lastFloor = Math.max(row.lastFloor, floor);
                 }
-                run = result.run;
-                if (run.status === 'gameOver') {
-                    ended = run.runEndReason ?? 'gameOver';
-                    break;
-                }
-                // The game's own transition, so the run census cannot drift from the run a player
-                // is handed: the charges it does not refill are the charges the player does not get.
-                const next = advanceToNextLevel(automaticCampReward({ ...run, status: 'levelComplete' }).run);
-                if (!next.board || next.board.level === floor) {
-                    ended = 'the floor did not advance';
-                    break;
-                }
-                run = { ...studyWithFlurry(next, createMulberry32(hashStringToSeed(`occupancy-flurry:${seed}:${floor}:${missRate}`)), missRate), missBank: undefined };
-                floor += 1;
+                row.total += value;
+                hits.set(counter.id, row);
             }
-            if (pass === 'reference') endReasons[ended] = (endReasons[ended] ?? 0) + 1;
+            run = result.run;
+            if (run.status === 'gameOver') {
+                ended = run.runEndReason ?? 'gameOver';
+                break;
+            }
+            // The game's own transition, so the run census cannot drift from the run a player
+            // is handed: the charges it does not refill are the charges the player does not get.
+            const next = advanceToNextLevel(automaticCampReward({ ...run, status: 'levelComplete' }).run);
+            if (!next.board || next.board.level === floor) {
+                ended = 'the floor did not advance';
+                break;
+            }
+            run = { ...studyWithFlurry(next, createMulberry32(hashStringToSeed(`occupancy-flurry:${seed}:${floor}:${missRate}`)), missRate), missBank: undefined };
+            floor += 1;
+        }
+        if (pass === 'reference') endedReference = ended;
+    }
+
+    return { played, deepestFloor, ended: endedReference, hits: Object.fromEntries(hits) };
+};
+
+/** The census over every seed's tally, folded in seed order. */
+export const foldRunOccupancyTallies = (
+    tallies: readonly RunOccupancySeedTally[],
+    watched: readonly SystemOccupancyCounter[] = SYSTEM_OCCUPANCY_COUNTERS
+): RunOccupancyReport => {
+    const hits = new Map<string, { floors: number; total: number; lastFloor: number }>();
+    const endReasons: Record<string, number> = {};
+    let played = 0;
+    let deepestFloor = 0;
+    for (const tally of tallies) {
+        played += tally.played;
+        deepestFloor = Math.max(deepestFloor, tally.deepestFloor);
+        if (tally.ended !== null) endReasons[tally.ended] = (endReasons[tally.ended] ?? 0) + 1;
+        for (const [id, seedRow] of Object.entries(tally.hits)) {
+            const row = hits.get(id) ?? { floors: 0, total: 0, lastFloor: 0 };
+            row.floors += seedRow.floors;
+            row.total += seedRow.total;
+            row.lastFloor = Math.max(row.lastFloor, seedRow.lastFloor);
+            hits.set(id, row);
         }
     }
 
-    const runs = seeds.length;
+    const runs = tallies.length;
     return {
         runs,
         floors: played,
@@ -865,6 +907,12 @@ export const simulateRunOccupancy = ({
         })
     };
 };
+
+export const simulateRunOccupancy = ({ seeds = RUN_OCCUPANCY_SEEDS, ...options }: RunOccupancyOptions = {}): RunOccupancyReport =>
+    foldRunOccupancyTallies(
+        seeds.map((seed, seedIndex) => playRunOccupancySeed(seed, seedIndex, options)),
+        options.counters ?? SYSTEM_OCCUPANCY_COUNTERS
+    );
 
 export const summarizeRunOccupancy = (report: RunOccupancyReport): string =>
     [...report.rows]

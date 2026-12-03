@@ -3,13 +3,13 @@
   "generator": "scripts/ai-repo-model.mjs",
   "repository": {
     "name": "memory-dungeon",
-    "trackedFileCount": 3735,
-    "codeFileCount": 1567,
-    "exportedSymbolCount": 5111,
+    "trackedFileCount": 3741,
+    "codeFileCount": 1570,
+    "exportedSymbolCount": 5115,
     "contentItemCount": 16,
     "mechanicCount": 95,
     "stateFieldCount": 181,
-    "relationshipCount": 14397
+    "relationshipCount": 14409
   },
   "inventory": [
     {
@@ -219,8 +219,8 @@
     {
       "path": "CLAUDE.md",
       "category": "other",
-      "bytes": 14708,
-      "sha256": "2b07a16c94573b316a214076c4ab1a7b8e89d7af4622caa9bc47efedc3262df0"
+      "bytes": 15299,
+      "sha256": "0fb8f8e824cdb57f0e13826e39a8b2e82aacc689599b3d34ca1827dc080330ac"
     },
     {
       "path": "CONTRIBUTING.md",
@@ -838,7 +838,7 @@
       "path": "docs/gameplay/GAMEPLAY_MECHANICS_CATALOG.auto-appendix.md",
       "category": "documentation",
       "bytes": 147777,
-      "sha256": "785445bb1be660a68adb90b55d939bd9c6432e96627d48e02eb007ef3a6e0249"
+      "sha256": "25bd02bb20f36bdd47da554e63236b2cff33919e58dd5170458d8ba4292a3d98"
     },
     {
       "path": "docs/gameplay/GAMEPLAY_MECHANICS_CATALOG.md",
@@ -2632,7 +2632,7 @@
       "path": "docs/system-diagrams/README.md",
       "category": "documentation",
       "bytes": 33563,
-      "sha256": "4816416ce8e44ff938f1e4956eae35dea7f11fec6199a284be9f711061a4a4e1"
+      "sha256": "febd1c90a1976b7de639fa992bbf13f1eca2c9feb791b3be37db7b1ea96a949b"
     },
     {
       "path": "docs/THESIS_THE_ADDICTIVE_LOOP.md",
@@ -4623,8 +4623,8 @@
     {
       "path": "package.json",
       "category": "configuration",
-      "bytes": 35658,
-      "sha256": "fc4088b268dd58ceadbaa766b88b4f680c1abd9e8b95886ae7559d8a11e44bd8"
+      "bytes": 35899,
+      "sha256": "6bc26beebbec559398a8c7084c243f466dea001e89a929b9bac4564affc1c76c"
     },
     {
       "path": "packages/notifications/package.json",
@@ -5571,14 +5571,14 @@
     {
       "path": "scripts/gate-cache.mjs",
       "category": "script",
-      "bytes": 13701,
-      "sha256": "bcf7f0fdeff5b97b28f59001d44581d44f04eabd2688248182ff7a4d6978b33d"
+      "bytes": 14187,
+      "sha256": "90042772d6ad2383538ef57a0074a502b880a52d84d04401b5084258a50d29eb"
     },
     {
       "path": "scripts/gate-changed.mjs",
       "category": "script",
-      "bytes": 22166,
-      "sha256": "c93d9aaa16ae47e0e6b551c637b5e2f7ffbe965787e291238ccdecc0fc9c817b"
+      "bytes": 22521,
+      "sha256": "839c53a9fe18b283705754838f48e30ce9081ea959ebab2bab263fb79d4740c2"
     },
     {
       "path": "scripts/gate-long-run.ts",
@@ -5595,14 +5595,32 @@
     {
       "path": "scripts/gate-run.mjs",
       "category": "script",
-      "bytes": 12954,
-      "sha256": "650cd7e705ae577c794ec473ae9346cf71421a68400514b9dac38cf78598b06a"
+      "bytes": 15665,
+      "sha256": "fb14a8169cf89a1fb1b50069993c9e8469fda0ca3b6c7f5b230fb8232a181eed"
+    },
+    {
+      "path": "scripts/gate-shard-tasks.mjs",
+      "category": "script",
+      "bytes": 1793,
+      "sha256": "823e9f17817deb0fbba385b840c4494c28f10d5295beaad6a4937224a4f555a3"
+    },
+    {
+      "path": "scripts/gate-shard.ts",
+      "category": "script",
+      "bytes": 5724,
+      "sha256": "73d6468fcf832c9dd9759785afff1ee9dd1ffa4936f00fbbbafea18b490cd3d1"
+    },
+    {
+      "path": "scripts/gate-shards.mjs",
+      "category": "script",
+      "bytes": 5973,
+      "sha256": "a4864a130ba027a772e87e04d55330422d96f5d35d532458d5ac6732927d8082"
     },
     {
       "path": "scripts/gate-softlock-seeds.ts",
       "category": "script",
-      "bytes": 2852,
-      "sha256": "7ceb3faa20c3453a0b861967a24182d3d72cd86bd74a9db29ad181f5856a3f98"
+      "bytes": 4653,
+      "sha256": "130dbcb98d1092ab06917f559f6a3bca62cb67d1cf8316200da4d85b3ba8613d"
     },
     {
       "path": "scripts/gen-face-panel-raster-urls.mjs",
@@ -6135,14 +6153,14 @@
     {
       "path": "scripts/sim-difficulty-curve.ts",
       "category": "script",
-      "bytes": 20682,
-      "sha256": "ecc55f1144b404c8ff4cb30e091b4cab9b52009c3b483ccac8af8dec571430bd"
+      "bytes": 22255,
+      "sha256": "5b5b9a480e6dca31543b6466ead00503fe6ceaa4e6246b55011721e0f57f425e"
     },
     {
       "path": "scripts/sim-endless.ts",
       "category": "script",
-      "bytes": 31274,
-      "sha256": "99375ee1f6c5eaa7be106c0c656c2159ca5c8bad01c7f31a48fcbdc37e7f0c9b"
+      "bytes": 37197,
+      "sha256": "2f9b260b1ceec52a22f948a7baa183b1d6fe285820abf0bbe99f1caaa886fe3b"
     },
     {
       "path": "scripts/sim-gameplay-core.ts",
@@ -6183,14 +6201,14 @@
     {
       "path": "scripts/sim-run-occupancy.ts",
       "category": "script",
-      "bytes": 2128,
-      "sha256": "7465ee3fc2ba8f1097c95d3feece1e50ec7a59f7576370eb5d5d4f56cf9464a7"
+      "bytes": 2923,
+      "sha256": "4a6efddfe80d0d2ab9cb53fc2f6589ea380a3e50b9f19979cd6207cc48a5e777"
     },
     {
       "path": "scripts/sim-survival.ts",
       "category": "script",
-      "bytes": 13041,
-      "sha256": "48462628749d5270cb5f3bc2e4edc921ec140dce9a0b93a1a9917f76d94f5664"
+      "bytes": 13951,
+      "sha256": "fa1caa5cbd1a01d4cfc8ccdb8c84b567b42fce3c665d5861f1fa0cb70204c774"
     },
     {
       "path": "scripts/soak-economy-report.ts",
@@ -17911,6 +17929,12 @@
       "sha256": "bd8b985269bd25b258879baef82eb875d0ac0bedc983a83963e3e8789c34b176"
     },
     {
+      "path": "src/shared/gate-shard.test.ts",
+      "category": "test",
+      "bytes": 9515,
+      "sha256": "1b1cc215a028c8a92801b3c0ac5450cb02608b3bad43d33fa07452476c762869"
+    },
+    {
       "path": "src/shared/generated/blueprintGlossaryGen.ts",
       "category": "source",
       "bytes": 278,
@@ -19219,10 +19243,16 @@
       "sha256": "44cbf113b7249a45db85ebef86eff0d66226a587abc278071a092ebbeeae0f46"
     },
     {
+      "path": "src/shared/run-soak-relics.test.ts",
+      "category": "test",
+      "bytes": 20976,
+      "sha256": "23806d144929ed34463649975ca08c03fac1d0fd51c5c86bed1f0cca59c16ee3"
+    },
+    {
       "path": "src/shared/run-soak.test.ts",
       "category": "test",
-      "bytes": 36893,
-      "sha256": "301d77c8064d40f781a5850638aac0e26c6bc7d3d91ab3ed0b00bb64a1be57cb"
+      "bytes": 16295,
+      "sha256": "81e2003c0280bbb1cd21b2121d6423fb4d9d7c0720ea22942d3ac72f2be08893"
     },
     {
       "path": "src/shared/run-soak.ts",
@@ -19405,10 +19435,16 @@
       "sha256": "12ee63845c9f2a7074685fe50341f6f0b607673636c59113cf3e6ecb9f0b4995"
     },
     {
+      "path": "src/shared/sim-endless-health.test.ts",
+      "category": "test",
+      "bytes": 2222,
+      "sha256": "e69267a2187b837e8c7b0c11485c460e825295ece36815451dd04dc7a16bd902"
+    },
+    {
       "path": "src/shared/sim-endless-output.test.ts",
       "category": "test",
-      "bytes": 11880,
-      "sha256": "278b4026059eb89dff2db60a85bfb60c03be6383acf5627fa5657a48d1882f86"
+      "bytes": 10332,
+      "sha256": "45191059784a745a2c9f3a465d3f4aa303bbcee5f82cab50ade3172ff9b45eb0"
     },
     {
       "path": "src/shared/skittish-cards-rules.test.ts",
@@ -19563,8 +19599,8 @@
     {
       "path": "src/shared/system-occupancy-simulation.ts",
       "category": "source",
-      "bytes": 66300,
-      "sha256": "31ac47844f7c1370f2bff09a3eeafe159ce106a69977a2c2bda93d6259269c63"
+      "bytes": 68145,
+      "sha256": "60e4778bc9e93921b3893d6858cb4d2763b25c4cdd3bb3b8ecf9abb94938aaa1"
     },
     {
       "path": "src/shared/system-refinement-ledger.test.ts",
@@ -22401,8 +22437,8 @@
     {
       "path": "vitest.config.mts",
       "category": "configuration",
-      "bytes": 3066,
-      "sha256": "0223992ae0b4e5bab64f747768b158efe457f56804799977b65b62040c7dee66"
+      "bytes": 3426,
+      "sha256": "7b112a3e8400c4c3f02a819c2891709ba7a8e7c8a9e4044e68f6eab9cfab8fbb"
     },
     {
       "path": "vitest.setup.ts",
@@ -42840,7 +42876,7 @@
         "file:src/shared/run-relic-rules.test.ts",
         "file:src/shared/run-settings-rules.test.ts",
         "file:src/shared/run-signature-rules.test.ts",
-        "file:src/shared/run-soak.test.ts",
+        "file:src/shared/run-soak-relics.test.ts",
         "file:src/shared/run-store-rules.test.ts",
         "file:src/shared/run-summary-rules.test.ts",
         "file:src/shared/run-timer-rules.test.ts",
@@ -43359,7 +43395,8 @@
         "file:src/shared/long-run-depth.test.ts",
         "file:src/shared/mask-rules.test.ts",
         "file:src/shared/match-rule-rules.test.ts",
-        "file:src/shared/run-soak.test.ts",
+        "file:src/shared/run-soak-relics.test.ts",
+        "file:src/shared/sim-endless-health.test.ts",
         "file:src/shared/sim-endless-output.test.ts",
         "file:src/shared/sleeper-rules.test.ts",
         "file:src/shared/spiral-rules.test.ts",
@@ -44310,6 +44347,7 @@
         "file:src/shared/balance-simulation.test.ts",
         "file:src/shared/findables.test.ts",
         "file:src/shared/gameplay-interaction-graph.test.ts",
+        "file:src/shared/sim-endless-health.test.ts",
         "file:src/shared/sim-endless-output.test.ts"
       ]
     },
@@ -45875,6 +45913,18 @@
       "role": "test",
       "lineCount": 188,
       "imports": [],
+      "exports": [],
+      "testedBy": []
+    },
+    {
+      "id": "file:src/shared/gate-shard.test.ts",
+      "path": "src/shared/gate-shard.test.ts",
+      "layer": "shared",
+      "role": "test",
+      "lineCount": 182,
+      "imports": [
+        "file:src/shared/system-occupancy-simulation.ts"
+      ],
       "exports": [],
       "testedBy": []
     },
@@ -48501,7 +48551,7 @@
       ],
       "testedBy": [
         "file:src/shared/rarity-rank-rules.test.ts",
-        "file:src/shared/run-soak.test.ts"
+        "file:src/shared/run-soak-relics.test.ts"
       ]
     },
     {
@@ -50587,20 +50637,32 @@
       ]
     },
     {
+      "id": "file:src/shared/run-soak-relics.test.ts",
+      "path": "src/shared/run-soak-relics.test.ts",
+      "layer": "shared",
+      "role": "test",
+      "lineCount": 250,
+      "imports": [
+        "file:src/shared/contracts.ts",
+        "file:src/shared/descent-length-rules.ts",
+        "file:src/shared/rarity-rank-rules.ts",
+        "file:src/shared/run-soak.ts",
+        "file:src/shared/stop-choice-rules.ts",
+        "file:src/shared/trait-sighting.ts"
+      ],
+      "exports": [],
+      "testedBy": []
+    },
+    {
       "id": "file:src/shared/run-soak.test.ts",
       "path": "src/shared/run-soak.test.ts",
       "layer": "shared",
       "role": "test",
-      "lineCount": 429,
+      "lineCount": 190,
       "imports": [
-        "file:src/shared/contracts.ts",
-        "file:src/shared/descent-length-rules.ts",
         "file:src/shared/game.ts",
-        "file:src/shared/rarity-rank-rules.ts",
         "file:src/shared/run-relic-rules.ts",
-        "file:src/shared/run-soak.ts",
-        "file:src/shared/stop-choice-rules.ts",
-        "file:src/shared/trait-sighting.ts"
+        "file:src/shared/run-soak.ts"
       ],
       "exports": [],
       "testedBy": []
@@ -50722,6 +50784,7 @@
         "file:src/renderer/components/StoreVault.test.tsx",
         "file:src/shared/rarity-rank-rules.test.ts",
         "file:src/shared/relic-pool-rules.test.ts",
+        "file:src/shared/run-soak-relics.test.ts",
         "file:src/shared/run-soak.test.ts",
         "file:src/shared/stop-choice-rules.test.ts",
         "file:src/shared/trait-charge-rules.test.ts"
@@ -51453,11 +51516,24 @@
       ]
     },
     {
+      "id": "file:src/shared/sim-endless-health.test.ts",
+      "path": "src/shared/sim-endless-health.test.ts",
+      "layer": "shared",
+      "role": "test",
+      "lineCount": 44,
+      "imports": [
+        "file:src/shared/descent-length-rules.ts",
+        "file:src/shared/findables.ts"
+      ],
+      "exports": [],
+      "testedBy": []
+    },
+    {
       "id": "file:src/shared/sim-endless-output.test.ts",
       "path": "src/shared/sim-endless-output.test.ts",
       "layer": "shared",
       "role": "test",
-      "lineCount": 224,
+      "lineCount": 192,
       "imports": [
         "file:src/shared/descent-length-rules.ts",
         "file:src/shared/findables.ts"
@@ -51977,7 +52053,7 @@
       "testedBy": [
         "file:src/shared/rarity-rank-rules.test.ts",
         "file:src/shared/relic-pool-rules.test.ts",
-        "file:src/shared/run-soak.test.ts",
+        "file:src/shared/run-soak-relics.test.ts",
         "file:src/shared/stop-choice-rules.test.ts"
       ]
     },
@@ -52066,7 +52142,7 @@
       "path": "src/shared/system-occupancy-simulation.ts",
       "layer": "shared",
       "role": "production",
-      "lineCount": 1200,
+      "lineCount": 1248,
       "imports": [
         "file:src/shared/automatic-camp-rules.ts",
         "file:src/shared/board-generation.ts",
@@ -52097,13 +52173,17 @@
       "exports": [
         "symbol:src/shared/system-occupancy-simulation.ts#dominantSystemKeys",
         "symbol:src/shared/system-occupancy-simulation.ts#floorBandedRows",
+        "symbol:src/shared/system-occupancy-simulation.ts#foldRunOccupancyTallies",
         "symbol:src/shared/system-occupancy-simulation.ts#judgeRunOccupancy",
         "symbol:src/shared/system-occupancy-simulation.ts#judgeSystemOccupancy",
         "symbol:src/shared/system-occupancy-simulation.ts#judgeSystemOccupancyAgainstBaseline",
         "symbol:src/shared/system-occupancy-simulation.ts#OCCUPANCY_SEEDS",
         "symbol:src/shared/system-occupancy-simulation.ts#OccupancyFloorResult",
+        "symbol:src/shared/system-occupancy-simulation.ts#playRunOccupancySeed",
         "symbol:src/shared/system-occupancy-simulation.ts#RUN_OCCUPANCY_SEEDS",
+        "symbol:src/shared/system-occupancy-simulation.ts#RunOccupancyOptions",
         "symbol:src/shared/system-occupancy-simulation.ts#RunOccupancyReport",
+        "symbol:src/shared/system-occupancy-simulation.ts#RunOccupancySeedTally",
         "symbol:src/shared/system-occupancy-simulation.ts#simulateRunOccupancy",
         "symbol:src/shared/system-occupancy-simulation.ts#simulateSystemOccupancy",
         "symbol:src/shared/system-occupancy-simulation.ts#summarizeRunOccupancy",
@@ -52116,6 +52196,7 @@
         "symbol:src/shared/system-occupancy-simulation.ts#SystemOccupancyReport"
       ],
       "testedBy": [
+        "file:src/shared/gate-shard.test.ts",
         "file:src/shared/mechanic-accountability.test.ts",
         "file:src/shared/run-occupancy-simulation.test.ts",
         "file:src/shared/system-occupancy-simulation.test.ts",
@@ -53038,7 +53119,7 @@
         "symbol:src/shared/trait-sighting.ts#traitCharges"
       ],
       "testedBy": [
-        "file:src/shared/run-soak.test.ts",
+        "file:src/shared/run-soak-relics.test.ts",
         "file:src/shared/trait-charge-rules.test.ts"
       ]
     },
@@ -91621,48 +91702,56 @@
       "name": "dominantSystemKeys",
       "kind": "value",
       "file": "src/shared/system-occupancy-simulation.ts",
-      "line": 1178,
-      "endLine": 1181
+      "line": 1226,
+      "endLine": 1229
     },
     {
       "id": "symbol:src/shared/system-occupancy-simulation.ts#floorBandedRows",
       "name": "floorBandedRows",
       "kind": "value",
       "file": "src/shared/system-occupancy-simulation.ts",
-      "line": 1091,
-      "endLine": 1096
+      "line": 1139,
+      "endLine": 1144
+    },
+    {
+      "id": "symbol:src/shared/system-occupancy-simulation.ts#foldRunOccupancyTallies",
+      "name": "foldRunOccupancyTallies",
+      "kind": "value",
+      "file": "src/shared/system-occupancy-simulation.ts",
+      "line": 868,
+      "endLine": 909
     },
     {
       "id": "symbol:src/shared/system-occupancy-simulation.ts#judgeRunOccupancy",
       "name": "judgeRunOccupancy",
       "kind": "value",
       "file": "src/shared/system-occupancy-simulation.ts",
-      "line": 1132,
-      "endLine": 1176
+      "line": 1180,
+      "endLine": 1224
     },
     {
       "id": "symbol:src/shared/system-occupancy-simulation.ts#judgeSystemOccupancy",
       "name": "judgeSystemOccupancy",
       "kind": "value",
       "file": "src/shared/system-occupancy-simulation.ts",
-      "line": 1098,
-      "endLine": 1120
+      "line": 1146,
+      "endLine": 1168
     },
     {
       "id": "symbol:src/shared/system-occupancy-simulation.ts#judgeSystemOccupancyAgainstBaseline",
       "name": "judgeSystemOccupancyAgainstBaseline",
       "kind": "value",
       "file": "src/shared/system-occupancy-simulation.ts",
-      "line": 1058,
-      "endLine": 1081
+      "line": 1106,
+      "endLine": 1129
     },
     {
       "id": "symbol:src/shared/system-occupancy-simulation.ts#OCCUPANCY_SEEDS",
       "name": "OCCUPANCY_SEEDS",
       "kind": "value",
       "file": "src/shared/system-occupancy-simulation.ts",
-      "line": 879,
-      "endLine": 879
+      "line": 927,
+      "endLine": 927
     },
     {
       "id": "symbol:src/shared/system-occupancy-simulation.ts#OccupancyFloorResult",
@@ -91673,12 +91762,28 @@
       "endLine": 465
     },
     {
+      "id": "symbol:src/shared/system-occupancy-simulation.ts#playRunOccupancySeed",
+      "name": "playRunOccupancySeed",
+      "kind": "value",
+      "file": "src/shared/system-occupancy-simulation.ts",
+      "line": 767,
+      "endLine": 865
+    },
+    {
       "id": "symbol:src/shared/system-occupancy-simulation.ts#RUN_OCCUPANCY_SEEDS",
       "name": "RUN_OCCUPANCY_SEEDS",
       "kind": "value",
       "file": "src/shared/system-occupancy-simulation.ts",
       "line": 738,
       "endLine": 738
+    },
+    {
+      "id": "symbol:src/shared/system-occupancy-simulation.ts#RunOccupancyOptions",
+      "name": "RunOccupancyOptions",
+      "kind": "interface",
+      "file": "src/shared/system-occupancy-simulation.ts",
+      "line": 740,
+      "endLine": 751
     },
     {
       "id": "symbol:src/shared/system-occupancy-simulation.ts#RunOccupancyReport",
@@ -91689,60 +91794,68 @@
       "endLine": 731
     },
     {
+      "id": "symbol:src/shared/system-occupancy-simulation.ts#RunOccupancySeedTally",
+      "name": "RunOccupancySeedTally",
+      "kind": "interface",
+      "file": "src/shared/system-occupancy-simulation.ts",
+      "line": 758,
+      "endLine": 765
+    },
+    {
       "id": "symbol:src/shared/system-occupancy-simulation.ts#simulateRunOccupancy",
       "name": "simulateRunOccupancy",
       "kind": "value",
       "file": "src/shared/system-occupancy-simulation.ts",
-      "line": 740,
-      "endLine": 867
+      "line": 911,
+      "endLine": 915
     },
     {
       "id": "symbol:src/shared/system-occupancy-simulation.ts#simulateSystemOccupancy",
       "name": "simulateSystemOccupancy",
       "kind": "value",
       "file": "src/shared/system-occupancy-simulation.ts",
-      "line": 881,
-      "endLine": 926
+      "line": 929,
+      "endLine": 974
     },
     {
       "id": "symbol:src/shared/system-occupancy-simulation.ts#summarizeRunOccupancy",
       "name": "summarizeRunOccupancy",
       "kind": "value",
       "file": "src/shared/system-occupancy-simulation.ts",
-      "line": 869,
-      "endLine": 877
+      "line": 917,
+      "endLine": 925
     },
     {
       "id": "symbol:src/shared/system-occupancy-simulation.ts#summarizeSystemOccupancy",
       "name": "summarizeSystemOccupancy",
       "kind": "value",
       "file": "src/shared/system-occupancy-simulation.ts",
-      "line": 1183,
-      "endLine": 1199
+      "line": 1231,
+      "endLine": 1247
     },
     {
       "id": "symbol:src/shared/system-occupancy-simulation.ts#SYSTEM_OCCUPANCY_BANDS",
       "name": "SYSTEM_OCCUPANCY_BANDS",
       "kind": "value",
       "file": "src/shared/system-occupancy-simulation.ts",
-      "line": 933,
-      "endLine": 962
+      "line": 981,
+      "endLine": 1010
     },
     {
       "id": "symbol:src/shared/system-occupancy-simulation.ts#SYSTEM_OCCUPANCY_BASELINE",
       "name": "SYSTEM_OCCUPANCY_BASELINE",
       "kind": "value",
       "file": "src/shared/system-occupancy-simulation.ts",
-      "line": 1012,
-      "endLine": 1032
+      "line": 1060,
+      "endLine": 1080
     },
     {
       "id": "symbol:src/shared/system-occupancy-simulation.ts#SYSTEM_OCCUPANCY_BASELINE_FLOORS",
       "name": "SYSTEM_OCCUPANCY_BASELINE_FLOORS",
       "kind": "value",
       "file": "src/shared/system-occupancy-simulation.ts",
-      "line": 1049,
-      "endLine": 1049
+      "line": 1097,
+      "endLine": 1097
     },
     {
       "id": "symbol:src/shared/system-occupancy-simulation.ts#SYSTEM_OCCUPANCY_COUNTERS",
@@ -94986,7 +95099,7 @@
         },
         {
           "path": "src/shared/run-soak.test.ts",
-          "line": 134
+          "line": 125
         }
       ],
       "enables": [
@@ -95038,7 +95151,7 @@
         },
         {
           "path": "src/shared/run-soak.test.ts",
-          "line": 102
+          "line": 93
         }
       ],
       "enables": [],
@@ -95084,7 +95197,7 @@
         },
         {
           "path": "src/shared/run-soak.test.ts",
-          "line": 113
+          "line": 104
         }
       ],
       "enables": [
@@ -95131,7 +95244,7 @@
         },
         {
           "path": "src/shared/run-soak.test.ts",
-          "line": 113
+          "line": 104
         }
       ],
       "enables": [
@@ -95178,7 +95291,7 @@
         },
         {
           "path": "src/shared/run-soak.test.ts",
-          "line": 113
+          "line": 104
         }
       ],
       "enables": [
@@ -95221,7 +95334,7 @@
         },
         {
           "path": "src/shared/run-soak.test.ts",
-          "line": 123
+          "line": 114
         }
       ],
       "enables": [],
@@ -95270,7 +95383,7 @@
         },
         {
           "path": "src/shared/run-soak.test.ts",
-          "line": 105
+          "line": 96
         }
       ],
       "enables": [],
@@ -95363,7 +95476,7 @@
         },
         {
           "path": "src/shared/run-soak.test.ts",
-          "line": 6
+          "line": 4
         }
       ],
       "enables": [],
@@ -95418,7 +95531,7 @@
         },
         {
           "path": "src/shared/run-soak.test.ts",
-          "line": 403
+          "line": 1
         }
       ],
       "enables": [],
@@ -95468,7 +95581,7 @@
         },
         {
           "path": "src/shared/run-soak.test.ts",
-          "line": 72
+          "line": 63
         }
       ],
       "enables": [],
@@ -95514,7 +95627,7 @@
         },
         {
           "path": "src/shared/run-soak.test.ts",
-          "line": 3
+          "line": 5
         }
       ],
       "enables": [],
@@ -95596,7 +95709,7 @@
         },
         {
           "path": "src/shared/run-soak.test.ts",
-          "line": 139
+          "line": 130
         }
       ],
       "enables": [
@@ -95647,7 +95760,7 @@
         },
         {
           "path": "src/shared/run-soak.test.ts",
-          "line": 139
+          "line": 130
         }
       ],
       "enables": [
@@ -95809,7 +95922,7 @@
         },
         {
           "path": "src/shared/run-soak.test.ts",
-          "line": 114
+          "line": 105
         }
       ],
       "enables": [
@@ -95857,7 +95970,7 @@
         },
         {
           "path": "src/shared/run-soak.test.ts",
-          "line": 104
+          "line": 95
         }
       ],
       "enables": [],
@@ -96071,7 +96184,7 @@
         },
         {
           "path": "src/shared/run-soak.test.ts",
-          "line": 46
+          "line": 37
         }
       ],
       "enables": [
@@ -96107,7 +96220,7 @@
         },
         {
           "path": "src/shared/run-soak.test.ts",
-          "line": 46
+          "line": 37
         },
         {
           "path": "src/shared/test-hall-rooms.test.ts",
@@ -96149,7 +96262,7 @@
         },
         {
           "path": "src/shared/run-soak.test.ts",
-          "line": 139
+          "line": 130
         }
       ],
       "enables": [
@@ -96343,7 +96456,7 @@
         },
         {
           "path": "src/shared/run-soak.test.ts",
-          "line": 114
+          "line": 105
         }
       ],
       "enables": [],
@@ -96535,7 +96648,7 @@
         },
         {
           "path": "src/shared/run-soak.test.ts",
-          "line": 93
+          "line": 84
         }
       ],
       "enables": [
@@ -96838,7 +96951,7 @@
         },
         {
           "path": "src/shared/run-soak.test.ts",
-          "line": 90
+          "line": 81
         }
       ],
       "enables": [
@@ -96992,7 +97105,7 @@
         },
         {
           "path": "src/shared/run-soak.test.ts",
-          "line": 8
+          "line": 89
         }
       ],
       "enables": [
@@ -97367,7 +97480,7 @@
         },
         {
           "path": "src/shared/run-soak.test.ts",
-          "line": 7
+          "line": 1
         }
       ],
       "enables": [
@@ -97472,7 +97585,7 @@
         },
         {
           "path": "src/shared/run-soak.test.ts",
-          "line": 3
+          "line": 5
         }
       ],
       "enables": [],
@@ -97588,7 +97701,7 @@
         },
         {
           "path": "src/shared/run-soak.test.ts",
-          "line": 8
+          "line": 92
         }
       ],
       "enables": [
@@ -97636,7 +97749,7 @@
         },
         {
           "path": "src/shared/run-soak.test.ts",
-          "line": 8
+          "line": 90
         }
       ],
       "enables": [
@@ -97994,7 +98107,7 @@
         },
         {
           "path": "src/shared/run-soak.test.ts",
-          "line": 30
+          "line": 21
         }
       ],
       "enables": [
@@ -98042,7 +98155,7 @@
         },
         {
           "path": "src/shared/run-soak.test.ts",
-          "line": 71
+          "line": 62
         }
       ],
       "enables": [],
@@ -98194,7 +98307,7 @@
         },
         {
           "path": "src/shared/run-soak.test.ts",
-          "line": 81
+          "line": 72
         }
       ],
       "enables": [],
@@ -98244,7 +98357,7 @@
         },
         {
           "path": "src/shared/run-soak.test.ts",
-          "line": 136
+          "line": 127
         }
       ],
       "enables": [
@@ -98289,7 +98402,7 @@
         },
         {
           "path": "src/shared/run-soak.test.ts",
-          "line": 382
+          "line": 1
         }
       ],
       "enables": [
@@ -98572,7 +98685,7 @@
         },
         {
           "path": "src/shared/run-soak.test.ts",
-          "line": 289
+          "line": 1
         }
       ],
       "enables": [
@@ -98767,7 +98880,7 @@
         },
         {
           "path": "src/shared/run-soak.test.ts",
-          "line": 68
+          "line": 59
         }
       ],
       "enables": [],
@@ -98862,7 +98975,7 @@
         },
         {
           "path": "src/shared/run-soak.test.ts",
-          "line": 102
+          "line": 93
         },
         {
           "path": "src/renderer/components/RunShell.test.tsx",
@@ -130884,6 +130997,12 @@
       "kind": "exports"
     },
     {
+      "id": "exports:src/shared/system-occupancy-simulation.ts->symbol:src/shared/system-occupancy-simulation.ts#foldRunOccupancyTallies",
+      "source": "file:src/shared/system-occupancy-simulation.ts",
+      "target": "symbol:src/shared/system-occupancy-simulation.ts#foldRunOccupancyTallies",
+      "kind": "exports"
+    },
+    {
       "id": "exports:src/shared/system-occupancy-simulation.ts->symbol:src/shared/system-occupancy-simulation.ts#judgeRunOccupancy",
       "source": "file:src/shared/system-occupancy-simulation.ts",
       "target": "symbol:src/shared/system-occupancy-simulation.ts#judgeRunOccupancy",
@@ -130914,15 +131033,33 @@
       "kind": "exports"
     },
     {
+      "id": "exports:src/shared/system-occupancy-simulation.ts->symbol:src/shared/system-occupancy-simulation.ts#playRunOccupancySeed",
+      "source": "file:src/shared/system-occupancy-simulation.ts",
+      "target": "symbol:src/shared/system-occupancy-simulation.ts#playRunOccupancySeed",
+      "kind": "exports"
+    },
+    {
       "id": "exports:src/shared/system-occupancy-simulation.ts->symbol:src/shared/system-occupancy-simulation.ts#RUN_OCCUPANCY_SEEDS",
       "source": "file:src/shared/system-occupancy-simulation.ts",
       "target": "symbol:src/shared/system-occupancy-simulation.ts#RUN_OCCUPANCY_SEEDS",
       "kind": "exports"
     },
     {
+      "id": "exports:src/shared/system-occupancy-simulation.ts->symbol:src/shared/system-occupancy-simulation.ts#RunOccupancyOptions",
+      "source": "file:src/shared/system-occupancy-simulation.ts",
+      "target": "symbol:src/shared/system-occupancy-simulation.ts#RunOccupancyOptions",
+      "kind": "exports"
+    },
+    {
       "id": "exports:src/shared/system-occupancy-simulation.ts->symbol:src/shared/system-occupancy-simulation.ts#RunOccupancyReport",
       "source": "file:src/shared/system-occupancy-simulation.ts",
       "target": "symbol:src/shared/system-occupancy-simulation.ts#RunOccupancyReport",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/system-occupancy-simulation.ts->symbol:src/shared/system-occupancy-simulation.ts#RunOccupancySeedTally",
+      "source": "file:src/shared/system-occupancy-simulation.ts",
+      "target": "symbol:src/shared/system-occupancy-simulation.ts#RunOccupancySeedTally",
       "kind": "exports"
     },
     {
@@ -160811,6 +160948,12 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/shared/gate-shard.test.ts->src/shared/system-occupancy-simulation.ts",
+      "source": "file:src/shared/gate-shard.test.ts",
+      "target": "file:src/shared/system-occupancy-simulation.ts",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/shared/graphicsQuality.test.ts->src/renderer/components/gameplayVisualConfig.ts",
       "source": "file:src/shared/graphicsQuality.test.ts",
       "target": "file:src/renderer/components/gameplayVisualConfig.ts",
@@ -165983,27 +166126,45 @@
       "kind": "imports"
     },
     {
-      "id": "imports:src/shared/run-soak.test.ts->src/shared/contracts.ts",
-      "source": "file:src/shared/run-soak.test.ts",
+      "id": "imports:src/shared/run-soak-relics.test.ts->src/shared/contracts.ts",
+      "source": "file:src/shared/run-soak-relics.test.ts",
       "target": "file:src/shared/contracts.ts",
       "kind": "imports"
     },
     {
-      "id": "imports:src/shared/run-soak.test.ts->src/shared/descent-length-rules.ts",
-      "source": "file:src/shared/run-soak.test.ts",
+      "id": "imports:src/shared/run-soak-relics.test.ts->src/shared/descent-length-rules.ts",
+      "source": "file:src/shared/run-soak-relics.test.ts",
       "target": "file:src/shared/descent-length-rules.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/run-soak-relics.test.ts->src/shared/rarity-rank-rules.ts",
+      "source": "file:src/shared/run-soak-relics.test.ts",
+      "target": "file:src/shared/rarity-rank-rules.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/run-soak-relics.test.ts->src/shared/run-soak.ts",
+      "source": "file:src/shared/run-soak-relics.test.ts",
+      "target": "file:src/shared/run-soak.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/run-soak-relics.test.ts->src/shared/stop-choice-rules.ts",
+      "source": "file:src/shared/run-soak-relics.test.ts",
+      "target": "file:src/shared/stop-choice-rules.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/run-soak-relics.test.ts->src/shared/trait-sighting.ts",
+      "source": "file:src/shared/run-soak-relics.test.ts",
+      "target": "file:src/shared/trait-sighting.ts",
       "kind": "imports"
     },
     {
       "id": "imports:src/shared/run-soak.test.ts->src/shared/game.ts",
       "source": "file:src/shared/run-soak.test.ts",
       "target": "file:src/shared/game.ts",
-      "kind": "imports"
-    },
-    {
-      "id": "imports:src/shared/run-soak.test.ts->src/shared/rarity-rank-rules.ts",
-      "source": "file:src/shared/run-soak.test.ts",
-      "target": "file:src/shared/rarity-rank-rules.ts",
       "kind": "imports"
     },
     {
@@ -166016,18 +166177,6 @@
       "id": "imports:src/shared/run-soak.test.ts->src/shared/run-soak.ts",
       "source": "file:src/shared/run-soak.test.ts",
       "target": "file:src/shared/run-soak.ts",
-      "kind": "imports"
-    },
-    {
-      "id": "imports:src/shared/run-soak.test.ts->src/shared/stop-choice-rules.ts",
-      "source": "file:src/shared/run-soak.test.ts",
-      "target": "file:src/shared/stop-choice-rules.ts",
-      "kind": "imports"
-    },
-    {
-      "id": "imports:src/shared/run-soak.test.ts->src/shared/trait-sighting.ts",
-      "source": "file:src/shared/run-soak.test.ts",
-      "target": "file:src/shared/trait-sighting.ts",
       "kind": "imports"
     },
     {
@@ -167162,6 +167311,18 @@
       "id": "imports:src/shared/shifting-spotlight-rules.ts->src/shared/tile-identity.ts",
       "source": "file:src/shared/shifting-spotlight-rules.ts",
       "target": "file:src/shared/tile-identity.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/sim-endless-health.test.ts->src/shared/descent-length-rules.ts",
+      "source": "file:src/shared/sim-endless-health.test.ts",
+      "target": "file:src/shared/descent-length-rules.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/sim-endless-health.test.ts->src/shared/findables.ts",
+      "source": "file:src/shared/sim-endless-health.test.ts",
+      "target": "file:src/shared/findables.ts",
       "kind": "imports"
     },
     {
@@ -180156,9 +180317,9 @@
       "kind": "tested_by"
     },
     {
-      "id": "tested_by:src/shared/contracts.ts->file:src/shared/run-soak.test.ts",
+      "id": "tested_by:src/shared/contracts.ts->file:src/shared/run-soak-relics.test.ts",
       "source": "file:src/shared/contracts.ts",
-      "target": "file:src/shared/run-soak.test.ts",
+      "target": "file:src/shared/run-soak-relics.test.ts",
       "kind": "tested_by"
     },
     {
@@ -180594,9 +180755,15 @@
       "kind": "tested_by"
     },
     {
-      "id": "tested_by:src/shared/descent-length-rules.ts->file:src/shared/run-soak.test.ts",
+      "id": "tested_by:src/shared/descent-length-rules.ts->file:src/shared/run-soak-relics.test.ts",
       "source": "file:src/shared/descent-length-rules.ts",
-      "target": "file:src/shared/run-soak.test.ts",
+      "target": "file:src/shared/run-soak-relics.test.ts",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:src/shared/descent-length-rules.ts->file:src/shared/sim-endless-health.test.ts",
+      "source": "file:src/shared/descent-length-rules.ts",
+      "target": "file:src/shared/sim-endless-health.test.ts",
       "kind": "tested_by"
     },
     {
@@ -180921,6 +181088,12 @@
       "id": "tested_by:src/shared/findables.ts->file:src/shared/gameplay-interaction-graph.test.ts",
       "source": "file:src/shared/findables.ts",
       "target": "file:src/shared/gameplay-interaction-graph.test.ts",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:src/shared/findables.ts->file:src/shared/sim-endless-health.test.ts",
+      "source": "file:src/shared/findables.ts",
+      "target": "file:src/shared/sim-endless-health.test.ts",
       "kind": "tested_by"
     },
     {
@@ -183366,9 +183539,9 @@
       "kind": "tested_by"
     },
     {
-      "id": "tested_by:src/shared/rarity-rank-rules.ts->file:src/shared/run-soak.test.ts",
+      "id": "tested_by:src/shared/rarity-rank-rules.ts->file:src/shared/run-soak-relics.test.ts",
       "source": "file:src/shared/rarity-rank-rules.ts",
-      "target": "file:src/shared/run-soak.test.ts",
+      "target": "file:src/shared/run-soak-relics.test.ts",
       "kind": "tested_by"
     },
     {
@@ -184302,6 +184475,12 @@
       "kind": "tested_by"
     },
     {
+      "id": "tested_by:src/shared/run-soak.ts->file:src/shared/run-soak-relics.test.ts",
+      "source": "file:src/shared/run-soak.ts",
+      "target": "file:src/shared/run-soak-relics.test.ts",
+      "kind": "tested_by"
+    },
+    {
       "id": "tested_by:src/shared/run-soak.ts->file:src/shared/run-soak.test.ts",
       "source": "file:src/shared/run-soak.ts",
       "target": "file:src/shared/run-soak.test.ts",
@@ -185106,9 +185285,9 @@
       "kind": "tested_by"
     },
     {
-      "id": "tested_by:src/shared/stop-choice-rules.ts->file:src/shared/run-soak.test.ts",
+      "id": "tested_by:src/shared/stop-choice-rules.ts->file:src/shared/run-soak-relics.test.ts",
       "source": "file:src/shared/stop-choice-rules.ts",
-      "target": "file:src/shared/run-soak.test.ts",
+      "target": "file:src/shared/run-soak-relics.test.ts",
       "kind": "tested_by"
     },
     {
@@ -185121,6 +185300,12 @@
       "id": "tested_by:src/shared/storm-glass-rules.ts->file:src/shared/storm-glass-rules.test.ts",
       "source": "file:src/shared/storm-glass-rules.ts",
       "target": "file:src/shared/storm-glass-rules.test.ts",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:src/shared/system-occupancy-simulation.ts->file:src/shared/gate-shard.test.ts",
+      "source": "file:src/shared/system-occupancy-simulation.ts",
+      "target": "file:src/shared/gate-shard.test.ts",
       "kind": "tested_by"
     },
     {
@@ -185778,9 +185963,9 @@
       "kind": "tested_by"
     },
     {
-      "id": "tested_by:src/shared/trait-sighting.ts->file:src/shared/run-soak.test.ts",
+      "id": "tested_by:src/shared/trait-sighting.ts->file:src/shared/run-soak-relics.test.ts",
       "source": "file:src/shared/trait-sighting.ts",
-      "target": "file:src/shared/run-soak.test.ts",
+      "target": "file:src/shared/run-soak-relics.test.ts",
       "kind": "tested_by"
     },
     {

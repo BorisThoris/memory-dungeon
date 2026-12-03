@@ -267,6 +267,8 @@ export const ENVIRONMENT_FILES = [
     'node_modules/.yarn-integrity'
 ];
 
+const SHARDED_STEP = /^node\s+scripts\/gate-shards\.mjs\s+\d+\s+(.+)$/su;
+
 const CLOSURE_ENTRY = /^(?:cross-env\s+(?:[A-Z_]+=\S*\s+)*)?(?:tsx|node)\s+(scripts\/[\w./-]+\.(?:ts|mts|mjs|js|cjs))(?:\s|$)/u;
 
 /**
@@ -275,6 +277,12 @@ const CLOSURE_ENTRY = /^(?:cross-env\s+(?:[A-Z_]+=\S*\s+)*)?(?:tsx|node)\s+(scri
  * just ran green is skipped by the gate on the same content.
  */
 export const stepInputs = (root, command, tree) => {
+    /* `node scripts/gate-shards.mjs <n> <command>` runs `<command>` in shards and merges them over pipes
+       (`gate-shard.ts`): its inputs are `<command>`'s. The driver itself is in `runnerHash`. */
+    const sharded = SHARDED_STEP.exec(command)?.[1];
+    if (sharded) {
+        return stepInputs(root, sharded.trim(), tree);
+    }
     const entry = CLOSURE_ENTRY.exec(command)?.[1];
     if (entry && fs.existsSync(path.join(root, entry))) {
         const closure = importClosure(root, [entry], { command });
@@ -340,6 +348,8 @@ export const runnerHash = (root) =>
     hashFiles(root, [
         'scripts/gate-cache.mjs',
         'scripts/gate-run.mjs',
+        'scripts/gate-shards.mjs',
+        'scripts/gate-shard-tasks.mjs',
         'scripts/regen.mjs',
         'scripts/typecheck.mjs',
         'vitest.config.mts',

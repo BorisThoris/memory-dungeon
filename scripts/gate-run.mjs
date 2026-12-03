@@ -12,7 +12,9 @@
  * `yarn <script>` steps are expanded to the commands they run, duplicates run once, and every
  * `vitest run <files>` step is merged into one vitest run (dropped altogether when a root runs the
  * whole suite). The steps then run in parallel within a core budget: a vitest run is weighed at its
- * worker count, everything else at one core, the longest-known steps first.
+ * worker count, everything else at one core, the longest-known steps first. A sharded simulation
+ * (`node scripts/gate-shards.mjs <n> ...`) runs as n one-core shard tasks and then its merge
+ * (`gate-shard-tasks.mjs`).
  *
  * Exit code: 0 when every step passed or was green on the same inputs, 1 otherwise. Unlike the `&&`
  * chain, a failure does not stop the others, so one run names every failing step. Each step's output
@@ -38,6 +40,8 @@ import {
     treeFingerprint,
     writeDurations
 } from './gate-cache.mjs';
+import { mergeTaskFor, shardTasksFor } from './gate-shard-tasks.mjs';
+import { parseShardedCommand } from './gate-shards.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -144,9 +148,13 @@ const runStep = (step, logFile, env) =>
             cwd: ROOT,
             shell: true,
             env,
-            stdio: ['ignore', fd, fd],
+            stdio: [step.input === undefined ? 'ignore' : 'pipe', fd, fd],
             detached: process.platform !== 'win32'
         });
+        if (step.input !== undefined) {
+            child.stdin.on('error', () => {});
+            child.stdin.end(step.input);
+        }
         step.child = child;
         child.on('error', (error) => {
             fs.writeSync(fd, `\n${String(error)}\n`);
@@ -194,7 +202,10 @@ const main = async () => {
         step.key = stepKey({ command: step.command, inputsHash: step.inputsHash, envNames: step.envNames, runnerHash: runner });
         step.cached = !noCache && isGreen(ROOT, step.key);
         step.weight = step.vitest ? vitestWorkersFor(step) : 1;
-        step.expectedMs = durations[step.command] ?? (step.vitest ? 600_000 : 60_000);
+        /* Unknown sharded steps are the old long sims: start them early, not behind the audits. */
+        step.expectedMs =
+            durations[step.command] ?? (step.vitest ? 600_000 : parseShardedCommand(step.command) ? 300_000 : 60_000);
+        step.shardTasks = shardTasksFor(step);
     }
 
     process.stdout.write(
@@ -204,7 +215,8 @@ const main = async () => {
     if (listOnly) {
         for (const step of steps) {
             const why = step.tier === 'closure' ? `${step.files} files` : step.why;
-            process.stdout.write(`  ${step.cached ? 'cached' : 'run   '}  ${step.tier.padEnd(7)} w${step.weight}  ${step.command}   [${why}]\n`);
+            const weight = step.shardTasks ? `${step.shardTasks.length}x1` : `w${step.weight}`;
+            process.stdout.write(`  ${step.cached ? 'cached' : 'run   '}  ${step.tier.padEnd(7)} ${weight}  ${step.command}   [${why}]\n`);
         }
         return;
     }
@@ -216,7 +228,12 @@ const main = async () => {
     const pathKey = Object.keys(process.env).find((key) => key.toUpperCase() === 'PATH') ?? 'PATH';
     const baseEnv = { ...process.env, [pathKey]: `${binDir}${path.delimiter}${process.env[pathKey] ?? ''}`, FORCE_COLOR: '0' };
 
-    const pending = steps.filter((step) => !step.cached).sort((a, b) => b.expectedMs - a.expectedMs);
+    /* A sharded step joins the queue as its shard tasks, and its merge task joins once they are done
+       (`gate-shard-tasks.mjs`); everything else is one task. */
+    const pending = steps
+        .filter((step) => !step.cached)
+        .flatMap((step) => step.shardTasks ?? [step])
+        .sort((a, b) => b.expectedMs - a.expectedMs);
     const running = new Set();
     let free = budget;
     const results = [];
@@ -238,21 +255,56 @@ const main = async () => {
             if (interrupted) {
                 return;
             }
+            const finish = (step, code, ms) => {
+                step.code = code;
+                step.ms = ms;
+                results.push(step);
+                process.stdout.write(`${code === 0 ? 'ok  ' : 'FAIL'} ${seconds(ms).padStart(7)}  ${step.command}\n`);
+            };
+            /* A shard or merge task reports to its step: the step fails on the first failing shard (its
+               log is that shard's) or ends with its merge, timed from its first shard's start. */
+            const settle = (task, code) => {
+                const step = task.parent;
+                if (task.kind === 'merge') {
+                    step.log = task.log;
+                    finish(step, code, Date.now() - step.startedAt);
+                    return;
+                }
+                step.shardsDone = (step.shardsDone ?? 0) + 1;
+                if (code !== 0 && step.code === undefined) {
+                    step.log = task.log;
+                    finish(step, code, Date.now() - step.startedAt);
+                }
+                if (step.shardsDone === step.shardTasks.length && step.code === undefined) {
+                    pending.unshift(mergeTaskFor(step, step.shardTasks));
+                }
+            };
             for (let index = 0; index < pending.length; ) {
                 const step = pending[index];
+                if (step.parent?.code !== undefined) {
+                    /* A shard of a step that already failed: nothing left to learn from it. */
+                    pending.splice(index, 1);
+                    continue;
+                }
                 if (step.weight <= free || running.size === 0) {
                     pending.splice(index, 1);
                     free -= step.weight;
                     running.add(step);
-                    step.log = path.join(logDir, `${String(steps.indexOf(step) + 1).padStart(2, '0')}-${slug(step.command)}.log`);
+                    const number = String(steps.indexOf(step.parent ?? step) + 1).padStart(2, '0');
+                    const part = step.kind === 'shard' ? `s${step.index + 1}-` : '';
+                    step.log = path.join(logDir, `${number}-${part}${slug(step.command)}.log`);
+                    if (step.parent && step.parent.startedAt === undefined) {
+                        step.parent.startedAt = Date.now();
+                    }
                     const env = step.vitest ? { ...baseEnv, VITEST_MAX_WORKERS: String(step.weight) } : baseEnv;
                     runStep(step, step.log, env).then(({ code, ms }) => {
                         running.delete(step);
                         free += step.weight;
-                        step.code = code;
-                        step.ms = ms;
-                        results.push(step);
-                        process.stdout.write(`${code === 0 ? 'ok  ' : 'FAIL'} ${seconds(ms).padStart(7)}  ${step.command}\n`);
+                        if (step.parent) {
+                            settle(step, code);
+                        } else {
+                            finish(step, code, ms);
+                        }
                         if (pending.length === 0 && running.size === 0) {
                             resolveAll();
                         } else {

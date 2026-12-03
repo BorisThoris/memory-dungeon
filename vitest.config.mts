@@ -16,10 +16,16 @@ import viteConfig from './vite.config.mts';
  * run, a different set each time). So they are their own project, run after the light files
  * finish (`sequence.groupOrder`), each on a core of its own. The timing-sensitive files CLAUDE.md
  * names are here for the same reason: they spawn the repo's scripts or measure their own speed.
+ *
+ * A file runs on one core start to finish, so the longest file is the census's floor: the soak and
+ * the endless report were split by describe and by test (2026-12-03) to keep any one file near two
+ * minutes. Split a new census file the same way once it is the tail.
  */
 export const CENSUS_TEST_FILES = [
     'src/shared/sim-endless-output.test.ts',
+    'src/shared/sim-endless-health.test.ts',
     'src/shared/run-soak.test.ts',
+    'src/shared/run-soak-relics.test.ts',
     'src/shared/archetype-pressure-simulation.test.ts',
     'src/shared/release-checklist.test.ts',
     'src/shared/cascade-balance-simulation.test.ts',

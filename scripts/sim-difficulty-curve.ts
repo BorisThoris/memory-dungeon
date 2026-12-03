@@ -51,6 +51,7 @@ import { createMulberry32, hashStringToSeed, pickRngIndex } from '../src/shared/
 import { SCATTERED_SUIT_CEILING, boardPaletteWidth } from '../src/shared/tile-suit-rules';
 import { isSingletonUtilityPairKey } from '../src/shared/tile-identity';
 import { CLASSIC_DESCENT_LENGTH, descentLengthFor } from '../src/shared/descent-length-rules';
+import { measureSharded, readShardMode } from './gate-shard';
 
 /**
  * The curve's players: the original ten, then ninety more. Ten seeds read the narrow-palette gap
@@ -79,89 +80,119 @@ export interface CurveFloorRow {
     poppedPairs: number;
 }
 
-export const simulateDifficultyCurve = ({
-    seeds = CURVE_SEEDS,
-    floors = CURVE_FLOORS,
-    missRate = 0.15,
-    endless = false
-}: { seeds?: readonly number[]; floors?: number; missRate?: number; endless?: boolean } = {}): CurveFloorRow[] => {
-    const gathered = new Map<number, { turns: number[]; suits: number[]; popped: number[]; pars: number[] }>();
-    for (const seed of seeds) {
-        const entry = pickFloorScheduleEntry(seed, GAME_RULES_VERSION, 1, 'endless');
-        const mutators = filterMutatorsByContentLock(entry.mutators);
-        const board = buildBoard(1, {
-            runSeed: seed,
-            runRulesVersion: GAME_RULES_VERSION,
-            gameMode: 'endless',
-            activeMutators: mutators,
-            floorTag: entry.floorTag,
-            floorArchetypeId: entry.floorArchetypeId,
-            featuredObjectiveId: entry.featuredObjectiveId,
-            cycleFloor: entry.cycleFloor
-        });
-        let run: RunState = {
-            // No realm: this is the pair curve and the par it is judged against. The realms' weather is
-            // a layer on top, paid for in gold at the clear, and the soak plays it (`run-soak.ts`).
-            ...finishMemorizePhase(createNewRun(0, { echoFeedbackEnabled: false, gameMode: 'endless', runSeed: seed, realm: null })),
-            // The bank is held open, as in every census: this measures the curve, not survival.
-            missBank: undefined,
-            activeMutators: mutators,
-            board,
-            status: 'playing',
-            findablesTotalThisFloor: countFindablePairs(board.tiles),
-            // Endless (DGE-006): the run descends past the Warden instead of taking the win.
-            ...(endless ? { endless: true } : {})
-        };
-        for (let floor = 1; floor <= floors; floor += 1) {
-            const rng = createMulberry32(hashStringToSeed(`opening:${seed}:${floor}:${missRate}`));
-            const suits = boardPaletteWidth(run.board);
-            // Par is read off the board rather than off the floor number, because the palette a
-            // floor deals is part of it (`floor-par.ts`) and two seeds can deal the same floor
-            // different archetypes.
-            const par = parTurnsForBoard(run.board);
-            let turns = 0;
-            // Past 60 the boards double every 30 floors; the cap follows the par, not a fixed eighty.
-            while (run.status === 'playing' && turns < Math.max(80, par * 3)) {
-                const groups = getUnresolvedPlayablePairGroups(run.board!).filter((group) =>
-                    group.every((tile) => tile.state === 'hidden' || tile.state === 'flipped')
-                );
-                if (groups.length === 0) break;
-                const hidden = run.board!.tiles.filter(
-                    (tile) => tile.state === 'hidden' && !isSingletonUtilityPairKey(tile.pairKey)
-                );
-                const wantsMiss = rng() < missRate && hidden.length >= 3;
-                let first;
-                let second;
-                if (wantsMiss) {
-                    first = hidden[pickRngIndex(rng, hidden.length)]!;
-                    const others = hidden.filter((tile) => tile.pairKey !== first!.pairKey);
-                    if (others.length === 0) break;
-                    second = others[pickRngIndex(rng, others.length)]!;
-                } else {
-                    const group = groups[pickRngIndex(rng, groups.length)]!;
-                    [first, second] = [group[0]!, group[1]!];
-                }
-                // A stuck card (sticky fingers, a Stasis lock) cannot open a turn but can close
-                // one, so the player opens on the other card. Until sticky fingers blocked a card
-                // that could still be played, nothing here ever met a lock that mattered.
-                const stuck = run.stickyBlockIndex;
-                if (stuck != null && run.board!.tiles[stuck]?.id === first.id) {
-                    [first, second] = [second, first];
-                }
-                run = resolveBoardTurn(turnTripleThird(flipTile(flipTile(run, first.id), second.id), flipTile));
-                turns += 1;
+export interface CurveOptions {
+    seeds?: readonly number[];
+    floors?: number;
+    missRate?: number;
+    endless?: boolean;
+}
+
+/** What one seed's run measured on each floor it reached, floor 1 first. */
+export interface CurveSeedFloor {
+    turns: number;
+    suits: number;
+    par: number;
+    popped: number;
+}
+
+export const simulateDifficultyCurve = ({ seeds = CURVE_SEEDS, ...options }: CurveOptions = {}): CurveFloorRow[] =>
+    foldCurveSeeds(seeds.map((seed) => playCurveSeed(seed, options)));
+
+/**
+ * One seed's run up the curve. Seeds are independent, so the gate plays them in shards
+ * (`gate-shard.ts`) and folds them back in seed order, which is what `simulateDifficultyCurve` does.
+ */
+export const playCurveSeed = (
+    seed: number,
+    { floors = CURVE_FLOORS, missRate = 0.15, endless = false }: Omit<CurveOptions, 'seeds'> = {}
+): CurveSeedFloor[] => {
+    const reached: CurveSeedFloor[] = [];
+    const entry = pickFloorScheduleEntry(seed, GAME_RULES_VERSION, 1, 'endless');
+    const mutators = filterMutatorsByContentLock(entry.mutators);
+    const board = buildBoard(1, {
+        runSeed: seed,
+        runRulesVersion: GAME_RULES_VERSION,
+        gameMode: 'endless',
+        activeMutators: mutators,
+        floorTag: entry.floorTag,
+        floorArchetypeId: entry.floorArchetypeId,
+        featuredObjectiveId: entry.featuredObjectiveId,
+        cycleFloor: entry.cycleFloor
+    });
+    let run: RunState = {
+        // No realm: this is the pair curve and the par it is judged against. The realms' weather is
+        // a layer on top, paid for in gold at the clear, and the soak plays it (`run-soak.ts`).
+        ...finishMemorizePhase(createNewRun(0, { echoFeedbackEnabled: false, gameMode: 'endless', runSeed: seed, realm: null })),
+        // The bank is held open, as in every census: this measures the curve, not survival.
+        missBank: undefined,
+        activeMutators: mutators,
+        board,
+        status: 'playing',
+        findablesTotalThisFloor: countFindablePairs(board.tiles),
+        // Endless (DGE-006): the run descends past the Warden instead of taking the win.
+        ...(endless ? { endless: true } : {})
+    };
+    for (let floor = 1; floor <= floors; floor += 1) {
+        const rng = createMulberry32(hashStringToSeed(`opening:${seed}:${floor}:${missRate}`));
+        const suits = boardPaletteWidth(run.board);
+        // Par is read off the board rather than off the floor number, because the palette a
+        // floor deals is part of it (`floor-par.ts`) and two seeds can deal the same floor
+        // different archetypes.
+        const par = parTurnsForBoard(run.board);
+        let turns = 0;
+        // Past 60 the boards double every 30 floors; the cap follows the par, not a fixed eighty.
+        while (run.status === 'playing' && turns < Math.max(80, par * 3)) {
+            const groups = getUnresolvedPlayablePairGroups(run.board!).filter((group) =>
+                group.every((tile) => tile.state === 'hidden' || tile.state === 'flipped')
+            );
+            if (groups.length === 0) break;
+            const hidden = run.board!.tiles.filter(
+                (tile) => tile.state === 'hidden' && !isSingletonUtilityPairKey(tile.pairKey)
+            );
+            const wantsMiss = rng() < missRate && hidden.length >= 3;
+            let first;
+            let second;
+            if (wantsMiss) {
+                first = hidden[pickRngIndex(rng, hidden.length)]!;
+                const others = hidden.filter((tile) => tile.pairKey !== first!.pairKey);
+                if (others.length === 0) break;
+                second = others[pickRngIndex(rng, others.length)]!;
+            } else {
+                const group = groups[pickRngIndex(rng, groups.length)]!;
+                [first, second] = [group[0]!, group[1]!];
             }
+            // A stuck card (sticky fingers, a Stasis lock) cannot open a turn but can close
+            // one, so the player opens on the other card. Until sticky fingers blocked a card
+            // that could still be played, nothing here ever met a lock that mattered.
+            const stuck = run.stickyBlockIndex;
+            if (stuck != null && run.board!.tiles[stuck]?.id === first.id) {
+                [first, second] = [second, first];
+            }
+            run = resolveBoardTurn(turnTripleThird(flipTile(flipTile(run, first.id), second.id), flipTile));
+            turns += 1;
+        }
+        reached.push({ turns, suits, par, popped: run.chunkPairsBrokenThisFloor ?? 0 });
+        if (run.status !== 'playing') {
+            const next = advanceToNextLevel({ ...run, status: 'levelComplete' });
+            if (!next.board || next.board.level === floor) break;
+            run = finishMemorizePhase(next);
+        } else break;
+    }
+    return reached;
+};
+
+/** The curve's rows from every seed's floors, gathered floor by floor in seed order. */
+export const foldCurveSeeds = (perSeed: readonly (readonly CurveSeedFloor[])[]): CurveFloorRow[] => {
+    const gathered = new Map<number, { turns: number[]; suits: number[]; popped: number[]; pars: number[] }>();
+    for (const floors of perSeed) {
+        for (const [index, measured] of floors.entries()) {
+            const floor = index + 1;
             const row = gathered.get(floor) ?? { turns: [], suits: [], popped: [], pars: [] };
-            row.turns.push(turns);
-            row.suits.push(suits);
-            row.pars.push(par);
-            row.popped.push(run.chunkPairsBrokenThisFloor ?? 0);
+            row.turns.push(measured.turns);
+            row.suits.push(measured.suits);
+            row.pars.push(measured.par);
+            row.popped.push(measured.popped);
             gathered.set(floor, row);
-            if (run.status !== 'playing') {
-                const next = advanceToNextLevel({ ...run, status: 'levelComplete' });
-                if (!next.board || next.board.level === floor) break;
-                run = finishMemorizePhase(next);
-            } else break;
         }
     }
     const mean = (values: number[]): number => values.reduce((sum, value) => sum + value, 0) / values.length;
@@ -311,8 +342,19 @@ export const judgeEndlessCurve = (rows: readonly CurveFloorRow[]): string[] => {
     return deep.filter((row) => row.turns > row.par + CURVE_BANDS.parHeadroom).map((row) => `Endless floor ${row.floor} takes ${row.turns.toFixed(1)} turns against a par of ${row.par.toFixed(1)}`);
 };
 
-const mainEndless = (): void => {
-    const measured = simulateDifficultyCurve({ seeds: ENDLESS_CURVE_SEEDS, floors: ENDLESS_CURVE_FLOORS, endless: true, missRate: ENDLESS_CURVE_MISS_RATE });
+/*
+ * The CLI plays its seeds through `measureSharded`: `--shard=i/n` plays every n-th seed and prints it,
+ * `--merge` folds every shard's seeds back in order and reports and checks as one process does
+ * (`gate-shard.ts`, `gate-shards.mjs`).
+ */
+const measureCurveCli = async (seeds: readonly number[], options: Omit<CurveOptions, 'seeds'>): Promise<CurveFloorRow[] | null> => {
+    const perSeed = await measureSharded(readShardMode(process.argv), seeds.length, (index) => playCurveSeed(seeds[index]!, options));
+    return perSeed === null ? null : foldCurveSeeds(perSeed);
+};
+
+const mainEndless = async (): Promise<void> => {
+    const measured = await measureCurveCli(ENDLESS_CURVE_SEEDS, { floors: ENDLESS_CURVE_FLOORS, endless: true, missRate: ENDLESS_CURVE_MISS_RATE });
+    if (measured === null) return;
     process.stdout.write('Endless: floor  pairs  turns   par  of par\n');
     for (const row of measured.filter((entry) => ENDLESS_CURVE_REPORT_FLOORS.includes(entry.floor))) {
         process.stdout.write(`         ${String(row.floor).padStart(3)}   ${String(row.pairs).padStart(4)}  ${row.turns.toFixed(1).padStart(5)} ${row.par.toFixed(1).padStart(5)}   ${curveParRatio(row).toFixed(3)}\n`);
@@ -329,12 +371,13 @@ const mainEndless = (): void => {
     }
 };
 
-const main = (): void => {
+const main = async (): Promise<void> => {
     if (process.argv.includes('--endless')) {
-        mainEndless();
+        await mainEndless();
         return;
     }
-    const measured = simulateDifficultyCurve();
+    const measured = await measureCurveCli(CURVE_SEEDS, {});
+    if (measured === null) return;
     const rows = measured.filter((row) => CURVE_REPORT_FLOORS.includes(row.floor));
     process.stdout.write('floor  pairs  suits  turns   par  of par  pairs popped\n');
     for (const row of rows) {
@@ -359,5 +402,5 @@ const main = (): void => {
 };
 
 if (process.argv[1]?.includes('sim-difficulty-curve')) {
-    main();
+    void main();
 }

@@ -1,6 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
-    analyzeEndlessSimulationHealth,
     buildEndlessSimulationCsv,
     buildEndlessSimulationSummary,
     endlessMechanicKeys,
@@ -85,37 +84,6 @@ describe('sim-endless CSV output', () => {
         expect(summary).toContain('dead trait floors.');
         expect(summary).toContain('one-swap setup floors.');
     });
-
-    it('turns endless route, reward, and trait health into a gateable report', () => {
-        // Two hundred floors, as the gate runs it: past that a board is thousands of pairs (the deep
-        // sample below covers those sizes).
-        const health = analyzeEndlessSimulationHealth({
-            floors: 200,
-            runSeed: 42_001,
-            rulesVersion: CLASSIC_DESCENT_RULES
-        });
-
-        expect(health.ok).toBe(true);
-        expect(health.issues).toEqual([]);
-        expect(health.metrics).toMatchObject({
-            deadTraitFloors: 0,
-            fairnessIssueCodes: [],
-            fairnessIssueFloors: 0,
-            fairnessIssueTypes: 0,
-            playableFailureDetails: [],
-            playableIssueFloors: 0,
-            playableIssueReasons: [],
-            rewardKinds: getFindableSpawnWeightRows().length
-        });
-        expect(health.metrics.playableCheckedFloors).toBeGreaterThan(80);
-        expect(health.metrics.mechanicsUnderPlayed).toEqual([]);
-        expect(health.metrics.routeKinds).toBeGreaterThanOrEqual(8);
-        expect(health.metrics.traitFloorShare).toBeGreaterThanOrEqual(0.8);
-        expect(health.metrics.traitMatchRouteFloorShare).toBeGreaterThanOrEqual(0.95);
-        expect(health.metrics.traitRewardFloorShare).toBeGreaterThanOrEqual(0.8);
-        expect(health.metrics.traitBoardPowerInteractionFloorShare).toBeGreaterThanOrEqual(0.7);
-        expect(health.metrics.traitSwapSetupFloorShare).toBeGreaterThanOrEqual(0.1);
-    }, 300_000);
 
 
     it('plays every mechanic at least twice, topping up from later seeds when one run deals it once', () => {
