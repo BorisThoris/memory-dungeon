@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { PlaytestRunRecordPersisted, SaveData } from './contracts';
 import { GAME_RULES_VERSION } from './contracts';
-import { createNewRun } from './game-core';
+import { advanceToNextLevel, createNewRun } from './game-core';
 import { buildPlaytestReport, buildPlaytestRunRecord } from './playtest-report';
 import { appendPlaytestRun, normalizePlaytestRuns, PLAYTEST_RUN_LIMIT } from './playtest-run-log';
 import { recordRelicTrigger } from './relic-trigger-log';
@@ -124,6 +124,22 @@ describe('the per-run record', () => {
                 { floor: 2, id: 'tallow_candle', times: 1, amount: 2 }
             ]
         });
+    });
+
+    it('keeps every floor’s triggers across the stairs (the floor read off the board, as the rules record it)', () => {
+        let run = { ...createNewRun(0, { runSeed: 23, gameMode: 'endless' }), relics: ['tallow_candle' as const] };
+        const floor1 = run.board!.level;
+        run = recordRelicTrigger(run, { id: 'tallow_candle', effect: 'light', amount: 2 });
+        run = advanceToNextLevel({ ...run, status: 'levelComplete' });
+        const floor2 = run.board!.level;
+        expect(floor2).toBeGreaterThan(floor1);
+        run = recordRelicTrigger(run, { id: 'tallow_candle', effect: 'light', amount: 1 });
+        // A suspended run is kept as JSON and read back whole (`suspendedRun.ts`): the totals ride along.
+        run = JSON.parse(JSON.stringify(run)) as typeof run;
+        expect(buildPlaytestRunRecord(run, T1).triggers).toEqual([
+            { floor: floor1, id: 'tallow_candle', times: 1, amount: 2 },
+            { floor: floor2, id: 'tallow_candle', times: 1, amount: 1 }
+        ]);
     });
 
     it('keeps the last thirty runs', () => {

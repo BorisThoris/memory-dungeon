@@ -31,7 +31,7 @@ The control is not hidden behind a switch: it sits beside Export progress in Set
 same on the web build and the desktop build, and reads only what the save keeps. An ordinary player who presses it gets
 a summary of their own runs and nothing else happens.
 
-The report keeps the last 30 recorded runs (the first line says how many of how many) and is recorded from the build
+The report keeps the last 30 recorded runs (its "Runs in this report: X of Y" line says how many of how many) and is recorded from the build
 of 2026-12-03 on: a run played on an older build has no relic lines. Test-pace runs (`?pace=fast`, the test site)
 record nothing, so play the normal build.
 
@@ -179,9 +179,9 @@ Report pasted and labelled with the player id: [ ]
 
 ## The relics a player can meet (rules 116)
 
-Sampled from the rules-116 stop (`rollStoreStock`, 3,000 seeds, stops on floors 3 to 33, on and off a streak), so the
-facilitator can recognise each name on the shelf and in the report. 21 relics; the rest of the rules-114 pool is not
-shelved yet. Rarity is the shelf's: the four ranked relics (marked *) are offered at any rarity from rules 116, and
+Read off the rules-116 stop on 2026-12-03 (the shelf's candidate rules in `run-store-rules.ts` for every relic id, and
+the same 21 seen in `rollStoreStock` over 3,000 seeds), so the facilitator can recognise each name on the shelf and in
+the report. Twelve rules-114 pool relics are not shelved yet, and the Miser's Purse comes from a Curio, not a stop. Rarity is the shelf's: the four ranked relics (marked *) are offered at any rarity from rules 116, and
 their rarity is their rank (common 1, uncommon 2, rare 3).
 
 | Rarity | Relics |
