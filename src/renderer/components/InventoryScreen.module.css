@@ -128,7 +128,9 @@
     color: var(--margin-paper-soft);
 }
 
-.chip strong {
+/* The chip's title only: a mutator's description marks its key words in <strong> too, and those
+   took the title's 1.1rem heading face mid-line (2026-12-03). */
+.chip > strong {
     font-family: var(--margin-heading-font);
     font-size: 1.1rem;
     font-weight: 600;
@@ -163,13 +165,15 @@
  * there on a rules-116 run once four ranked relics are held). Two per row halves the stack.
  */
 @media (min-width: 861px) {
-    .columns .chips {
+    .columns .chips,
+    .tabPanel .chips {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 0.45rem 1rem;
     }
 
-    .columns .chip {
+    .columns .chip,
+    .tabPanel .chip {
         max-width: none;
     }
 }
@@ -338,8 +342,9 @@
 }
 
 /*
- * A phone, either way up (`INVENTORY_TABS_MAX_WIDTH` / `_HEIGHT` in the component): one section to
- * a page under a row of tabs, so nothing scrolls. The tabs are Profile's ledger tabs.
+ * A phone, either way up (`INVENTORY_TABS_MAX_WIDTH` / `_HEIGHT` in the component), or a desktop
+ * window whose build outgrew the two columns: one section to a page under a row of tabs, so nothing
+ * scrolls. The tabs are Profile's ledger tabs.
  */
 .tabbed {
     display: flex;
@@ -383,9 +388,13 @@
     color: var(--margin-gold);
 }
 
+/* A page still taller than the body (a heavy build's Upgrades on a phone) scrolls inside itself
+   rather than being cut off by the tabbed body's hidden overflow: reachable, if not yet fitting. */
 .tabPanel {
     flex: 1 1 auto;
     min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
 }
 
 /* A page is the section alone: the panel's own frame and padding are the tabs' to lose. */
@@ -397,8 +406,12 @@
     box-shadow: none;
 }
 
-/* Sideways: the upgrades and the charges read two abreast, the meteor beside its counts. */
-@media (orientation: landscape) {
+/*
+ * Sideways on a phone: the upgrades and the charges read two abreast, the meteor beside its counts.
+ * Only where the tabs are the phone's (`INVENTORY_TABS_MAX_WIDTH` / `_HEIGHT`): a desktop window is
+ * landscape too, and its tabs (a heavy build) keep the gold note, the slots line and full-size rows.
+ */
+@media (orientation: landscape) and (max-height: 560px), (orientation: landscape) and (max-width: 860px) {
     /* The title keeps the gold; the line explaining it is the 30px the second row of upgrades needs. */
     .tabPanel .upgradesNote {
         display: none;

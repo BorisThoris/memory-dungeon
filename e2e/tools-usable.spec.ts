@@ -355,6 +355,10 @@ test.describe('Every tool can be used from the dock', () => {
         await page.evaluate(async () => (await import('/src/renderer/store/useAppStore.ts')).useAppStore.getState().continueToNextLevel());
         await expect.poll(async () => page.evaluate(async () => (await import('/src/renderer/store/useAppStore.ts')).useAppStore.getState().run!.evolutions ?? []), { timeout: 30_000 }).toContain('lantern_of_recall');
         await page.evaluate(async () => (await import('/src/renderer/store/useAppStore.ts')).useAppStore.getState().openInventoryFromPlaying());
+        await expect(page.getByTestId('inventory-meta-frame-run')).toBeVisible({ timeout: 30_000 });
+        // A build that outgrows the two columns reads as tabs, charges first: the evolution is on Upgrades.
+        const upgradesTab = page.getByTestId('inventory-tab-upgrades');
+        if (await upgradesTab.isVisible().catch(() => false)) await upgradesTab.click();
         await expect(page.getByTestId('inventory-evolution-lantern_of_recall')).toBeVisible({ timeout: 30_000 });
         // The evolution wears its mark beside its name.
         await expect(page.getByTestId('inventory-evolution-lantern_of_recall').locator('svg[data-evolution-glyph="lantern_of_recall"]')).toBeVisible();

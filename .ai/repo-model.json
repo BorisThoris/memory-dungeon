@@ -838,7 +838,7 @@
       "path": "docs/gameplay/GAMEPLAY_MECHANICS_CATALOG.auto-appendix.md",
       "category": "documentation",
       "bytes": 147777,
-      "sha256": "e4b708caca2772e1e6065bf13c5c635ee2e647c415c65bbc5ab558f3ba693593"
+      "sha256": "5e0fa166e87e01f8826d3a6f83c88909165c9543033a65fa08861ea11e2fc8f4"
     },
     {
       "path": "docs/gameplay/GAMEPLAY_MECHANICS_CATALOG.md",
@@ -4407,8 +4407,8 @@
     {
       "path": "e2e/tools-usable.spec.ts",
       "category": "test",
-      "bytes": 33773,
-      "sha256": "6ddbe7582dbcf192c69d4c7021e850b78164b138cb52b79782781cf9588ed9c2"
+      "bytes": 34144,
+      "sha256": "53b371a67c00b7aef4914a7a27b7de5d4d4f6a24c5d4a9597b52d9e19214b1e0"
     },
     {
       "path": "e2e/traitMarkLegibility.ts",
@@ -4425,8 +4425,8 @@
     {
       "path": "e2e/ui-fit-contract.spec.ts",
       "category": "test",
-      "bytes": 17626,
-      "sha256": "6b80125f5858277f440f8e95c3b8fa4413a4c04874744e74b0dcba01adeee4ff"
+      "bytes": 25425,
+      "sha256": "2b2c52c91266a9123ff11c51908b9de8abe491348a25a261a833ef17642c4f9c"
     },
     {
       "path": "e2e/ui-reachability-gate.spec.ts",
@@ -12795,8 +12795,8 @@
     {
       "path": "src/renderer/components/InventoryScreen.module.css",
       "category": "source",
-      "bytes": 10667,
-      "sha256": "1eb635169603b8a7108ab978546e6ab8a88b32450d7b98cafb4e63a07e27aee0"
+      "bytes": 11480,
+      "sha256": "a7cb7a78fb0992385b12192833c469977862cb9ba188b0c2fa471e2bba03880b"
     },
     {
       "path": "src/renderer/components/InventoryScreen.test.tsx",
@@ -12807,8 +12807,8 @@
     {
       "path": "src/renderer/components/InventoryScreen.tsx",
       "category": "source",
-      "bytes": 18395,
-      "sha256": "a984ca797d242022fdbc941e34919b3cff34b30d48bbefb05b57a21b161f2604"
+      "bytes": 20028,
+      "sha256": "235d085cd5d3940c051d58cf01bf5b2364604dd3a3e2395beb7371784fc84cba"
     },
     {
       "path": "src/renderer/components/inventoryScreenModel.test.ts",
@@ -29784,7 +29784,7 @@
       "path": "src/renderer/components/InventoryScreen.tsx",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 318,
+      "lineCount": 347,
       "imports": [
         "file:src/renderer/audio/uiSfx.ts",
         "file:src/renderer/components/EvolutionGlyph.tsx",
@@ -60564,8 +60564,8 @@
       "name": "default",
       "kind": "ExportAssignment",
       "file": "src/renderer/components/InventoryScreen.tsx",
-      "line": 317,
-      "endLine": 317
+      "line": 346,
+      "endLine": 346
     },
     {
       "id": "symbol:src/renderer/components/inventoryScreenModel.ts#createInventoryQuantityMap",
