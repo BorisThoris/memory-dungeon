@@ -150,6 +150,30 @@
     color: var(--margin-paper-dim);
 }
 
+/* The notes under Run upgrades: the section's gap spaces them, not a paragraph's 1em margins. */
+.upgradesNote {
+    margin: 0;
+}
+
+/*
+ * Two abreast in the wide two-column layout. Each chip is capped at 22rem, so in the left
+ * column (a 466px panel at 1024 wide) the flex row held one per line, and four held relics
+ * stacked the Run upgrades panel 20px past the body's edge at 1024x768: a scrollbar
+ * (`ui-fit-contract`, failing since rules 114 on an empty run's four rank-0 chips, and still
+ * there on a rules-116 run once four ranked relics are held). Two per row halves the stack.
+ */
+@media (min-width: 861px) {
+    .columns .chips {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.45rem 1rem;
+    }
+
+    .columns .chip {
+        max-width: none;
+    }
+}
+
 .charges {
     display: grid;
     gap: 0.4rem;

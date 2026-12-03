@@ -838,7 +838,7 @@
       "path": "docs/gameplay/GAMEPLAY_MECHANICS_CATALOG.auto-appendix.md",
       "category": "documentation",
       "bytes": 147777,
-      "sha256": "ca6af41490d0cbc8358d9fb427d0ede742423de80c49be5f6bdaa84350587908"
+      "sha256": "036c76172c6f4de367429ac328051b8304db99aed0d739007879104bfaf052fe"
     },
     {
       "path": "docs/gameplay/GAMEPLAY_MECHANICS_CATALOG.md",
@@ -5703,8 +5703,8 @@
     {
       "path": "scripts/i18n/sources.json",
       "category": "script",
-      "bytes": 252937,
-      "sha256": "51efb3b60f2c0cc75031bcfe2b54c8a842229515c40c4aee7fd6cd8751280a2a"
+      "bytes": 252931,
+      "sha256": "e2292de9a40aa46dfb678f7e350f27f245fbe9ca7c17e33f38a22e91858bdd03"
     },
     {
       "path": "scripts/mechanic-accountability.ts",
@@ -6303,44 +6303,44 @@
     {
       "path": "src/locales/de.json",
       "category": "source",
-      "bytes": 403554,
-      "sha256": "a6e1fb977a6d48149df8c09cea098bedc7582b84bc94c6fc0e8a01ac97989950"
+      "bytes": 403522,
+      "sha256": "c809cd356cc4a346b50cc7f78ea31b96daee74be5b0e420f691353415f2d7b82"
     },
     {
       "path": "src/locales/en.json",
       "category": "source",
-      "bytes": 372243,
-      "sha256": "e90737c4f5dcc916e1019f3e8466e4daafd56ce271092f7024e682529d3c6ae4"
+      "bytes": 372231,
+      "sha256": "cb53a57ae91f226fd0bdbbaa5f7934298fe318d910cd9352955dbe7009260c53"
     },
     {
       "path": "src/locales/es.json",
       "category": "source",
-      "bytes": 405649,
-      "sha256": "690fafc69023a22352ba66ef557394da91a5fb17a9bb6290e3145bf279c70c48"
+      "bytes": 405672,
+      "sha256": "f46361bfb511865441ea51cdc78e9c425b4f61c7ece4f7e86b6489c3f2c3e9e3"
     },
     {
       "path": "src/locales/fr.json",
       "category": "source",
-      "bytes": 414506,
-      "sha256": "c10009a89eee9cfc24ac939f50c0f4fc0951fbee94ca9d995b01302a56daf866"
+      "bytes": 414518,
+      "sha256": "86ea094a572756fc2b300dd7a6f2697a4917cfa13716639067dd03409889a695"
     },
     {
       "path": "src/locales/pt-BR.json",
       "category": "source",
-      "bytes": 403576,
-      "sha256": "3d470c7394d5201c169a1177dc3c47859308585f9b58faf9c0da7bb213787adf"
+      "bytes": 403603,
+      "sha256": "3388a4a4232b8ac2821ce45801077cb9c39f0dcee9d2bf2874c40d34b7c7eb9e"
     },
     {
       "path": "src/locales/ru.json",
       "category": "source",
-      "bytes": 534948,
-      "sha256": "eedbc0abd2bd5cee0409148a7f48b087b560c0fa144d80891ee22fd227ec8f27"
+      "bytes": 535136,
+      "sha256": "3b76fb8805b63edbf36e51fc373aadbc402f85bca559bb7655ee60ae8c37594a"
     },
     {
       "path": "src/locales/zh-Hans.json",
       "category": "source",
-      "bytes": 369599,
-      "sha256": "de7d35a8dc3736b61ac36b3df3e1711b35dce91059978b1ff2ea230e1a3b9797"
+      "bytes": 369635,
+      "sha256": "80ab290a6c935d366a543f3952032c88b4ea517300415116edfa3a73071a7af5"
     },
     {
       "path": "src/main/app-protocol.test.ts",
@@ -12771,8 +12771,8 @@
     {
       "path": "src/renderer/components/InventoryScreen.module.css",
       "category": "source",
-      "bytes": 9853,
-      "sha256": "d7f3888e714ab71128bb2fd6c7b48cea7f3b5a50ac3c4b9a559cd28aba85aff6"
+      "bytes": 10667,
+      "sha256": "1eb635169603b8a7108ab978546e6ab8a88b32450d7b98cafb4e63a07e27aee0"
     },
     {
       "path": "src/renderer/components/InventoryScreen.test.tsx",
@@ -15129,8 +15129,8 @@
     {
       "path": "src/renderer/copy/storeSheet.ts",
       "category": "source",
-      "bytes": 4094,
-      "sha256": "cf1ec749ace19374148c9efab431f82c6fa4ce530609301a4d28974f756cef92"
+      "bytes": 4310,
+      "sha256": "a8e4a99e43448a1b2eb564981d0925eccccaffe6982afeeefc8433330f22a7fc"
     },
     {
       "path": "src/renderer/copy/suspendedRunCopy.ts",
@@ -16546,7 +16546,7 @@
       "path": "src/shared/__snapshots__/mechanics-catalog-appendix-builder.test.ts.snap",
       "category": "source",
       "bytes": 148201,
-      "sha256": "0142f120d1ef130873b6021e7576a83e42fa28c05f0080b175f882c9646fe024"
+      "sha256": "b2d81755f15c44feda6fe0300f29afe0a3fea02f1d7a79f3e8b202549984cc65"
     },
     {
       "path": "src/shared/accessibility-targets-audit.test.ts",
@@ -18243,8 +18243,8 @@
     {
       "path": "src/shared/mechanics-encyclopedia.ts",
       "category": "source",
-      "bytes": 55080,
-      "sha256": "5dceb6e29369b7316d29cc1557f637e2bb96440a1d531ded897af0e48dd28659"
+      "bytes": 55077,
+      "sha256": "38a2eea4f35b9e9143b7aad8c31c7215883823d885ed1e0392052479cf33cffb"
     },
     {
       "path": "src/shared/memorize-phase-rules.test.ts",
@@ -36634,7 +36634,7 @@
       "path": "src/renderer/copy/storeSheet.ts",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 63,
+      "lineCount": 67,
       "imports": [
         "file:src/shared/i18n.ts",
         "file:src/shared/run-store-rules.ts",
@@ -68441,8 +68441,8 @@
       "name": "BOMB_TOOL_COPY",
       "kind": "value",
       "file": "src/renderer/copy/storeSheet.ts",
-      "line": 54,
-      "endLine": 62
+      "line": 58,
+      "endLine": 66
     },
     {
       "id": "symbol:src/renderer/copy/storeSheet.ts#RELIC_RARITY_LABEL",
@@ -68458,7 +68458,7 @@
       "kind": "value",
       "file": "src/renderer/copy/storeSheet.ts",
       "line": 13,
-      "endLine": 51
+      "endLine": 55
     },
     {
       "id": "symbol:src/renderer/copy/suspendedRunCopy.ts#SUSPENDED_RUN_COPY",

@@ -16,7 +16,11 @@ export const STORE_SHEET_COPY = {
     choiceShelf: tr.s('Three relics by rarity, one that works with what you hold; set one aside for the next stop.'),
     setAsideLast: tr.s('Set aside at the last stop'),
     setAsideNext: tr.s('Set aside for the next stop'),
-    sellHint: tr.s('Sell one for half what you paid for it and its ranks; the slot is free again.'),
+    /**
+     * True on every rules version: before rules 116 a held relic's ranks were bought beside it and
+     * counted in what was paid for it; from rules 116 the rank comes with the relic and none is sold.
+     */
+    sellHint: tr.s('Sell one for half of all the gold you paid for it; the slot is free again.'),
     subtitle: (floor: number, gold: number): string =>
         tr`Floor ${floor} cleared. You have ${gold} gold to spend before you descend; prices climb with each thing you buy.`,
     /** The price on a row's own button; the row beside it already says what it is. */
