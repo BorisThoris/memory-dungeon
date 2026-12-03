@@ -1365,8 +1365,8 @@
     {
       "path": "docs/product/PLAYTEST_KIT_RESEARCH_RULES.md",
       "category": "documentation",
-      "bytes": 10710,
-      "sha256": "4687946addc8cc1fffdb31585bbbe61c1ab917d5215670a1abaf2af27c6ea893"
+      "bytes": 10840,
+      "sha256": "b70f157d64e716e384dddde8ce601aebd9c06866640a4bd73122a9f3e1ec9525"
     },
     {
       "path": "docs/product/STEAM_AUDIT_VERIFICATION_2026-10-22.md",
@@ -18585,8 +18585,8 @@
     {
       "path": "src/shared/playtest-report.test.ts",
       "category": "test",
-      "bytes": 8658,
-      "sha256": "1f369a97e3c8e958c6076e53a9a2fef572d29811f3dc3d7440c122b090afb533"
+      "bytes": 9702,
+      "sha256": "95bcd8a590ad9569daa8b0f3496aba3a5a74fba2b97eb3f715624d1d011dd114"
     },
     {
       "path": "src/shared/playtest-report.ts",
@@ -48143,7 +48143,7 @@
       "path": "src/shared/playtest-report.test.ts",
       "layer": "shared",
       "role": "test",
-      "lineCount": 181,
+      "lineCount": 197,
       "imports": [
         "file:src/shared/contracts.ts",
         "file:src/shared/game-core.ts",
