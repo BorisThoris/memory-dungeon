@@ -13,9 +13,14 @@
  */
 import type { PlaytestRunRecordPersisted } from './contracts';
 
-export const PLAYTEST_RUN_LIMIT = 30;
+/*
+ * Every player's save carries this, not only a tester's, so it is held small: a trigger row is about 60 bytes of
+ * JSON, and 12 runs of 240 rows (60 floors x 4 relics, one row per relic per floor) is about 170 KB at worst
+ * (30 runs of 400 was 720 KB). A 45-minute playtest session finishes a handful of runs.
+ */
+export const PLAYTEST_RUN_LIMIT = 12;
 export const PLAYTEST_RUN_RELIC_LIMIT = 24;
-export const PLAYTEST_RUN_TRIGGER_LIMIT = 400;
+export const PLAYTEST_RUN_TRIGGER_LIMIT = 240;
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
     typeof value === 'object' && value !== null && !Array.isArray(value);

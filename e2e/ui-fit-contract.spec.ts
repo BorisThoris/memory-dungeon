@@ -328,6 +328,18 @@ test.describe('UI fit contract', () => {
         test.setTimeout(600_000);
         await openLevel1Play(page);
         await waitLevel1PlayReady(page);
+        // The other half of the switch: a light build keeps its two-column overview on a desktop window.
+        // The tabs are for a build that would scroll, not a layout every desktop player is moved to.
+        const lightTabs: string[] = [];
+        for (const viewport of [{ id: 'fullhd', width: 1920, height: 1080 }, ...VIEWPORTS.slice(0, 3)]) {
+            await page.setViewportSize({ width: viewport.width, height: viewport.height });
+            if (!(await page.getByTestId('inventory-meta-frame-run').isVisible().catch(() => false))) {
+                await openRunMenuItem(page, 'inventory');
+            }
+            await page.waitForTimeout(700);
+            if ((await page.getByRole('tab').count()) > 0) lightTabs.push(viewport.id);
+        }
+        expect(lightTabs, 'a light build was moved to the tabs on a desktop window').toEqual([]);
         const expected = await seedHeavyInventoryBuild(page);
         console.log(`HEAVY BUILD ${JSON.stringify(expected)}`);
         const failures: string[] = [];

@@ -113,7 +113,10 @@ const buildInventory = (repoRoot) =>
     listRepositoryFiles(repoRoot).flatMap((file) => {
         const absolute = path.join(repoRoot, file);
         if (!fs.existsSync(absolute) || !fs.statSync(absolute).isFile()) return [];
-        const content = fs.readFileSync(absolute);
+        const raw = fs.readFileSync(absolute);
+        // Text is hashed with LF line ends, so a Windows checkout (CRLF) and the Linux VM agree on the model;
+        // a file holding a NUL byte is binary and hashed as it is.
+        const content = raw.includes(0) ? raw : Buffer.from(raw.toString('latin1').replace(/\r\n/g, '\n'), 'latin1');
         return [{ path: file, category: classifyTrackedFile(file), bytes: content.byteLength, sha256: sha256(content) }];
     });
 

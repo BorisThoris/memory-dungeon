@@ -31,7 +31,7 @@ The control is not hidden behind a switch: it sits beside Export progress in Set
 same on the web build and the desktop build, and reads only what the save keeps. An ordinary player who presses it gets
 a summary of their own runs and nothing else happens.
 
-The report keeps the last 30 recorded runs (its "Runs in this report: X of Y" line says how many of how many) and is recorded from the build
+The report keeps the last 12 recorded runs (take it after each tester's session) (its "Runs in this report: X of Y" line says how many of how many) and is recorded from the build
 of 2026-12-03 on: a run played on an older build has no relic lines. Test-pace runs (`?pace=fast`, the test site)
 record nothing, so play the normal build.
 
