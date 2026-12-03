@@ -2,6 +2,7 @@ import { preloadSampledSfx } from '../audio/sampledSfx';
 import { preloadUiSfx } from '../audio/uiSfx';
 import { preloadGameplayMusic } from '../audio/gameplayMusic';
 import { prepareDailyMusic } from '../audio/dailyMusic';
+import { unfinishedAudioPreloadUrls } from '../audio/preloadAudioBuffers';
 import { getAllCardIllustrationUrls } from '../cardFace/cardIllustrationRegistry';
 import {
     getCardIllustrationImageByUrl,
@@ -11,7 +12,7 @@ import {
 import { preloadCardRankOpentypeFont } from '../cardFace/opentypeCardRankFont';
 import { preloadTileTextureImages } from '../components/tileTextures';
 import type { GraphicsQualityPreset } from '../../shared/contracts';
-import { preloadRelicArtImages, preloadUiRasterImagesFully } from './preloadStartupAssets';
+import { preloadRelicArtImages, preloadUiRasterImagesFully, unfinishedSceneRasterUrls } from './preloadStartupAssets';
 
 /**
  * Everything a run touches, loaded and decoded before the board appears.
@@ -53,9 +54,12 @@ export const RUN_ASSET_STEP_TOTAL = Object.keys(RUN_ASSET_STEP_LABELS).length;
 /** No single step may hold the board back longer than this; what is still missing loads lazily as before. */
 export const RUN_ASSET_STEP_CAP_MS = 12_000;
 
-const withCap = <T,>(operation: Promise<T>, capMs = RUN_ASSET_STEP_CAP_MS): Promise<T | undefined> =>
+const withCap = <T,>(operation: Promise<T>, capMs = RUN_ASSET_STEP_CAP_MS, onCap?: () => void): Promise<T | undefined> =>
     new Promise((resolve) => {
-        const timer = globalThis.setTimeout(() => resolve(undefined), capMs);
+        const timer = globalThis.setTimeout(() => {
+            onCap?.();
+            resolve(undefined);
+        }, capMs);
         operation.then(
             (value) => {
                 globalThis.clearTimeout(timer);
@@ -118,7 +122,40 @@ export const subscribeRunAssetProgress = (listener: (progress: RunAssetProgress)
     };
 };
 
+/** True once the loading screen stops waiting: every step done, or let go by its cap (`runAssetRelease` says which). */
 export const runAssetsReady = (): boolean => finished;
+
+/**
+ * How the loading screen let the board go: the steps it stopped waiting for at `RUN_ASSET_STEP_CAP_MS`, and the
+ * assets those steps still had to bring in when the board was let mount (as the preload asks for them), which then
+ * arrive with the board up. On a healthy device both are empty. On a starved one (the WSL VM at load 6-44,
+ * 2026-12-03) the scene, art and sound queues are still fetching when the board appears - the last realm and
+ * boss-room plates, the last samples: the cap doing its job, not an asset missing from the preload
+ * (`e2e/asset-streaming.spec.ts` holds every other request from the release on to zero).
+ */
+export interface RunAssetRelease {
+    cappedSteps: RunAssetStepId[];
+    unfinishedUrls: string[];
+    /**
+     * `performance.now()` when the run's loading screen had its code and this preload and let the board mount
+     * (`noteRunBoardReleased`), or null before the first run. From then on nothing new is fetched.
+     */
+    boardReleasedAt: number | null;
+}
+
+let release: Omit<RunAssetRelease, 'boardReleasedAt'> | null = null;
+let boardReleasedAt: number | null = null;
+let readUnfinishedUrls: (() => string[]) | null = null;
+
+export const runAssetRelease = (): RunAssetRelease | null => (release ? { ...release, boardReleasedAt } : null);
+
+/** The run's loading screen calls this as it lets the first board mount (`App.tsx`). */
+export const noteRunBoardReleased = (): void => {
+    if (boardReleasedAt !== null) return;
+    boardReleasedAt = performance.now();
+    // Taken again now: what landed between the cap and the board (the menu may sit in between) is not still to come.
+    if (release && readUnfinishedUrls) release = { ...release, unfinishedUrls: readUnfinishedUrls() };
+};
 
 /**
  * Starts (once) and returns the run-asset preload. Safe to call from boot and again at run start:
@@ -133,14 +170,25 @@ export const preloadRunAssets = (options: { graphicsQuality?: GraphicsQualityPre
         return started;
     }
     let completed = 0;
+    const cappedSteps: RunAssetStepId[] = [];
     const track = (step: RunAssetStepId, operation: Promise<unknown>): Promise<void> =>
-        withCap(operation).then(() => {
+        withCap(operation, RUN_ASSET_STEP_CAP_MS, () => cappedSteps.push(step)).then(() => {
             completed += 1;
             lastProgress = { completed, total: RUN_ASSET_STEP_TOTAL, step, label: RUN_ASSET_STEP_LABELS[step] };
             for (const listener of listeners) listener(lastProgress);
         });
+    const cardArtUrls = getAllCardIllustrationUrls();
+    // What a capped step had not brought in when the board was let go. The steps that load through queues of
+    // workers (card art, scene, sound samples) still ask for more after that; tiles, the music and the type make
+    // all their requests at once, at boot (a 2026-12-03 bundle run caught the sound queue's last samples).
+    const unfinishedUrls = (): string[] => [
+        ...(cappedSteps.includes('art') ? cardArtUrls.filter((url) => !getCardIllustrationImageByUrl(url)?.naturalWidth) : []),
+        ...(cappedSteps.includes('scene') ? unfinishedSceneRasterUrls() : []),
+        ...(cappedSteps.includes('sound') ? unfinishedAudioPreloadUrls() : [])
+    ];
+    readUnfinishedUrls = unfinishedUrls;
     started = Promise.all([
-        track('art', waitForCardArt(getAllCardIllustrationUrls())),
+        track('art', waitForCardArt(cardArtUrls)),
         track('tiles', preloadTileTextureImages()),
         // The room's plates, and the store stop's relic paintings on workers of their own (ST-7).
         track('scene', Promise.all([preloadUiRasterImagesFully(), preloadRelicArtImages()])),
@@ -152,6 +200,7 @@ export const preloadRunAssets = (options: { graphicsQuality?: GraphicsQualityPre
             Promise.all([loadDocumentFonts(), preloadCardRankOpentypeFont(options.graphicsQuality ?? 'high')])
         )
     ]).then(() => {
+        release = { cappedSteps: [...cappedSteps], unfinishedUrls: unfinishedUrls() };
         finished = true;
     });
     return started;
@@ -160,6 +209,9 @@ export const preloadRunAssets = (options: { graphicsQuality?: GraphicsQualityPre
 export const resetRunAssetPreloadForTests = (): void => {
     started = null;
     finished = false;
+    release = null;
+    boardReleasedAt = null;
+    readUnfinishedUrls = null;
     lastProgress = null;
     listeners.clear();
 };

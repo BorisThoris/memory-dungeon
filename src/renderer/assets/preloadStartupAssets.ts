@@ -110,11 +110,21 @@ export const preloadUiRasterImages = (): Promise<void> => {
  */
 const retainedImages = new Map<string, HTMLImageElement>();
 
+/**
+ * Scene rasters the run preload has queued and not yet seen arrive or fail. When the run's loading screen stops
+ * waiting for the scene step (`RUN_ASSET_STEP_CAP_MS`), these are the ones still to come with the board up: the
+ * only images the cap lets load in play (`runAssetRelease`, `e2e/asset-streaming.spec.ts`).
+ */
+const unfinishedSceneRasters = new Set<string>();
+
+export const unfinishedSceneRasterUrls = (): string[] => [...unfinishedSceneRasters];
+
 const loadAndDecodeRaster = (url: string, timeoutMs: number): Promise<void> => {
     if (retainedImages.has(url)) return Promise.resolve();
     return new Promise((resolve) => {
         const image = new Image();
         image.decoding = 'async';
+        // On a timeout the worker moves on; the image is still on its way and counts as unfinished until it lands.
         const timer = window.setTimeout(resolve, timeoutMs);
         const done = (): void => {
             window.clearTimeout(timer);
@@ -122,6 +132,7 @@ const loadAndDecodeRaster = (url: string, timeoutMs: number): Promise<void> => {
         };
         image.onload = () => {
             retainedImages.set(url, image);
+            unfinishedSceneRasters.delete(url);
             void (image.decode?.() ?? Promise.resolve())
                 .catch(() => undefined)
                 .then(() => {
@@ -130,24 +141,34 @@ const loadAndDecodeRaster = (url: string, timeoutMs: number): Promise<void> => {
                     done();
                 });
         };
-        image.onerror = done;
+        image.onerror = () => {
+            // The preload does not ask for a broken image again.
+            unfinishedSceneRasters.delete(url);
+            done();
+        };
         image.src = url;
     });
+};
+
+const loadAndDecodeRasterQueue = async (urls: readonly string[], workers: number, timeoutMs: number): Promise<void> => {
+    const queue = [...new Set(urls)].filter(Boolean);
+    for (const url of queue) if (!retainedImages.has(url)) unfinishedSceneRasters.add(url);
+    let cursor = 0;
+    const worker = async (): Promise<void> => {
+        while (cursor < queue.length) {
+            const url = queue[cursor];
+            cursor += 1;
+            if (url) await loadAndDecodeRaster(url, timeoutMs);
+        }
+    };
+    await Promise.all(Array.from({ length: Math.min(workers, queue.length) }, () => worker()));
 };
 
 /** The gameplay scene's backdrops, light layers and sprite strips, loaded, decoded and held (not the boot's 250ms glance). */
 export const preloadUiRasterImagesFully = async (timeoutMs = 6000): Promise<void> => {
     // With the chemistry paintings this device will draw: the room paints them on its canvas mid-run.
-    const urls = [...new Set([...getUiArtRows().map((row) => row.assetUrl), ...getSceneSpriteSheetUrls(), ...getElementSceneArtUrls(), ...getRealmRoomArtUrls()])];
-    let cursor = 0;
-    const worker = async (): Promise<void> => {
-        while (cursor < urls.length) {
-            const url = urls[cursor];
-            cursor += 1;
-            if (url) await loadAndDecodeRaster(url, timeoutMs);
-        }
-    };
-    await Promise.all(Array.from({ length: Math.min(4, urls.length) }, () => worker()));
+    const urls = [...getUiArtRows().map((row) => row.assetUrl), ...getSceneSpriteSheetUrls(), ...getElementSceneArtUrls(), ...getRealmRoomArtUrls()];
+    await loadAndDecodeRasterQueue(urls, 4, timeoutMs);
 };
 
 /**
@@ -155,16 +176,7 @@ export const preloadUiRasterImagesFully = async (timeoutMs = 6000): Promise<void
  * their own beside the scene's, so they never queue behind its large room plates and land long before the board.
  */
 export const preloadRelicArtImages = async (timeoutMs = 6000): Promise<void> => {
-    const urls = getRelicArtUrls();
-    let cursor = 0;
-    const worker = async (): Promise<void> => {
-        while (cursor < urls.length) {
-            const url = urls[cursor];
-            cursor += 1;
-            if (url) await loadAndDecodeRaster(url, timeoutMs);
-        }
-    };
-    await Promise.all(Array.from({ length: Math.min(2, urls.length) }, () => worker()));
+    await loadAndDecodeRasterQueue(getRelicArtUrls(), 2, timeoutMs);
 };
 
 export const preloadModePosterRasterImages = (): Promise<void> => {
