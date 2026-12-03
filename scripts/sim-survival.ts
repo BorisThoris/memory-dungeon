@@ -36,6 +36,7 @@ import { canTakeMisersPurse, takeMisersPurse } from '../src/shared/misers-purse-
 import { applyStillBell, canRingStillBell } from '../src/shared/still-bell-rules';
 import { applyStormGlass, canBreakStormGlass } from '../src/shared/storm-glass-rules';
 import { descentLengthFor } from '../src/shared/descent-length-rules';
+import { measureSharded, readShardMode } from './gate-shard';
 
 /** The curio items a player who uses them would use before turning a card, or the run unchanged. */
 const useItemsAtTurnStart = (run: RunState): RunState => {
@@ -170,20 +171,22 @@ export const simulateSurvival = ({
     useItems = false,
     depth = 0
 }: { rates?: readonly number[]; seeds?: readonly number[]; floorCap?: number; useItems?: boolean; depth?: number } = {}): SurvivalRow[] =>
-    rates.map((missRate) => {
-        const runs = seeds.map((seed) => simulateSurvivalRun(seed, missRate, floorCap, useItems, depth));
-        const floors = runs.map((run) => run.floorReached);
-        return {
-            missRate,
-            medianFloor: median(floors),
-            meanFloor: mean(floors),
-            minFloor: Math.min(...floors),
-            comboEarnedPerFloor: mean(runs.map((run) => run.comboEarned / run.floorReached)),
-            expiredPerFloor: mean(runs.map((run) => run.expired / run.floorReached)),
-            wardenCleared: runs.filter((run) => run.warden === 'cleared').length,
-            wardenFell: runs.filter((run) => run.warden === 'fell').length
-        };
-    });
+    rates.map((missRate) => summarizeSurvivalRuns(missRate, seeds.map((seed) => simulateSurvivalRun(seed, missRate, floorCap, useItems, depth))));
+
+/** One miss rate's row from its runs, in seed order (the gate's shards hand them back that way). */
+export const summarizeSurvivalRuns = (missRate: number, runs: readonly SurvivalRun[]): SurvivalRow => {
+    const floors = runs.map((run) => run.floorReached);
+    return {
+        missRate,
+        medianFloor: median(floors),
+        meanFloor: mean(floors),
+        minFloor: Math.min(...floors),
+        comboEarnedPerFloor: mean(runs.map((run) => run.comboEarned / run.floorReached)),
+        expiredPerFloor: mean(runs.map((run) => run.expired / run.floorReached)),
+        wardenCleared: runs.filter((run) => run.warden === 'cleared').length,
+        wardenFell: runs.filter((run) => run.warden === 'fell').length
+    };
+};
 
 /**
  * DGE-032's first bar, set by the owner on 2026-10-21: at 15% misses at least half of runs reach the
@@ -206,7 +209,7 @@ export const judgeWardenReach = (rows: readonly { missRate: number; wardenCleare
 };
 
 const isMain = process.argv[1]?.replace(/\\/g, '/').endsWith('scripts/sim-survival.ts');
-if (isMain) {
+const runSurvivalCli = async (): Promise<void> => {
     const arg = (name: string): string | undefined => {
         const index = process.argv.indexOf(`--${name}`);
         return index >= 0 ? process.argv[index + 1] : undefined;
@@ -216,7 +219,16 @@ if (isMain) {
     const useItems = process.argv.includes('--items');
     // The Depths (`depth-rules.ts`): `--depth n` plays every run at Depth n; the gate plays Depth 0.
     const depth = Number(arg('depth') ?? 0);
-    const rows = simulateSurvival({ rates, seeds: SURVIVAL_GATE_SEEDS.slice(0, seedCount), useItems, depth });
+    const seeds = SURVIVAL_GATE_SEEDS.slice(0, seedCount);
+    // Every (rate, seed) run is independent: `--shard=i/n` plays every n-th, `--merge` takes them all back
+    // in order and reports and checks as one process would (`gate-shard.ts`, `gate-shards.mjs`).
+    const runs = await measureSharded(readShardMode(process.argv), rates.length * seeds.length, (index) =>
+        simulateSurvivalRun(seeds[index % seeds.length]!, rates[Math.floor(index / seeds.length)]!, SURVIVAL_FLOOR_CAP, useItems, depth)
+    );
+    if (runs === null) return;
+    const rows = rates.map((missRate, rateIndex) =>
+        summarizeSurvivalRuns(missRate, runs.slice(rateIndex * seeds.length, (rateIndex + 1) * seeds.length))
+    );
     if (process.argv.includes('--check')) {
         const issues = judgeWardenReach(rows, Math.min(seedCount, SURVIVAL_GATE_SEEDS.length));
         for (const issue of issues) console.error(issue);
@@ -233,4 +245,6 @@ if (isMain) {
                 .padStart(10)}     ${row.wardenCleared}/${row.wardenFell}`
         );
     }
-}
+};
+
+if (isMain) void runSurvivalCli();

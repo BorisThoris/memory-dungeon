@@ -89,12 +89,15 @@ export const selectGatesForChangedPaths = (paths) => {
         file === 'src/shared/game.test.ts' ||
         file.startsWith('src/shared/game-core') ||
         file.startsWith('src/shared/floor-completion');
+    /* The shard driver and helper both sharded sim gates run through (`gate-shards.mjs`, `gate-shard.ts`). */
+    const isGateShardFile = (file) => file === 'scripts/gate-shard.ts' || file === 'scripts/gate-shards.mjs';
     const isSeedSweepContractFile = (file) =>
         file === 'scripts/seed-sweep-options.ts' || file === 'src/shared/seed-sweep-options.test.ts';
     const isLongRunGateContractFile = (file) =>
         file === 'scripts/gate-long-run.ts' ||
         file === 'src/shared/gate-long-run-script.test.ts' ||
-        file === 'src/shared/sim-endless-output.test.ts';
+        file === 'src/shared/sim-endless-output.test.ts' ||
+        file === 'src/shared/sim-endless-health.test.ts';
     const isFullSoftlockGateFile = (file) =>
         file === 'scripts/gate-softlock-seeds.ts' ||
         isSeedSweepContractFile(file) ||
@@ -218,6 +221,7 @@ export const selectGatesForChangedPaths = (paths) => {
         if (
             file === 'scripts/sim-endless.ts' ||
             file === 'scripts/gate-softlock-seeds.ts' ||
+            isGateShardFile(file) ||
             isSeedSweepContractFile(file) ||
             file.startsWith('src/shared/floor-mutator-schedule') ||
             file.startsWith('src/shared/board-generation') ||
@@ -238,6 +242,7 @@ export const selectGatesForChangedPaths = (paths) => {
         if (
             file === 'scripts/sim-endless.ts' ||
             file === 'scripts/gate-softlock-seeds.ts' ||
+            isGateShardFile(file) ||
             isSeedSweepContractFile(file) ||
             file.startsWith('src/shared/playthrough-solver') ||
                 file.startsWith('src/shared/softlock') ||

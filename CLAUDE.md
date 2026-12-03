@@ -35,6 +35,11 @@ weather strikes in the background, and gold lies where it fell.
      skip is decided is in `scripts/gate-cache.mjs`). `GATE_CACHE=0` or `--no-cache` runs everything.
    - Run it in the WSL VM: vitest takes a worker per core there and 2 on Windows; `GATE_JOBS` and
      `VITEST_MAX_WORKERS` lower the budget when the VM is busy.
+   - The long sims run as shards: a gate step `node scripts/gate-shards.mjs <n> <command>` runs
+     `<command> --shard=i/n` at once and then `<command> --merge`, which folds every shard's items
+     back in order and reports and checks exactly as the unsharded command (still runnable bare).
+     A script joins by measuring through `measureSharded` (`scripts/gate-shard.ts`); see
+     `sim-run-occupancy.ts` for the pattern. Aggregates stay whole: only independent items are split.
    - `yarn typecheck` is tsgo (`@typescript/native-preview`), which reports exactly tsc's errors here at
      a tenth of the time; `yarn typecheck:tsc` (or `TYPECHECK_TSC=1`) is tsc, and a checkout whose
      node_modules lacks tsgo falls back to tsc by itself.

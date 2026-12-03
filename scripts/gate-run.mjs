@@ -12,7 +12,8 @@
  * `yarn <script>` steps are expanded to the commands they run, duplicates run once, and every
  * `vitest run <files>` step is merged into one vitest run (dropped altogether when a root runs the
  * whole suite). The steps then run in parallel within a core budget: a vitest run is weighed at its
- * worker count, everything else at one core, the longest-known steps first.
+ * worker count, a sharded simulation (`node scripts/gate-shards.mjs <n> ...`) at up to n cores,
+ * everything else at one core, the longest-known steps first.
  *
  * Exit code: 0 when every step passed or was green on the same inputs, 1 otherwise. Unlike the `&&`
  * chain, a failure does not stop the others, so one run names every failing step. Each step's output
@@ -38,6 +39,7 @@ import {
     treeFingerprint,
     writeDurations
 } from './gate-cache.mjs';
+import { parseShardedCommand } from './gate-shards.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -193,8 +195,10 @@ const main = async () => {
         Object.assign(step, stepInputs(ROOT, step.command, tree));
         step.key = stepKey({ command: step.command, inputsHash: step.inputsHash, envNames: step.envNames, runnerHash: runner });
         step.cached = !noCache && isGreen(ROOT, step.key);
-        step.weight = step.vitest ? vitestWorkersFor(step) : 1;
-        step.expectedMs = durations[step.command] ?? (step.vitest ? 600_000 : 60_000);
+        step.shards = parseShardedCommand(step.command)?.count ?? 0;
+        step.weight = step.vitest ? vitestWorkersFor(step) : step.shards > 0 ? Math.min(step.shards, budget) : 1;
+        /* Unknown sharded steps are the old long sims: start them early, not behind the audits. */
+        step.expectedMs = durations[step.command] ?? (step.vitest ? 600_000 : step.shards > 0 ? 300_000 : 60_000);
     }
 
     process.stdout.write(
@@ -240,6 +244,13 @@ const main = async () => {
             }
             for (let index = 0; index < pending.length; ) {
                 const step = pending[index];
+                /* A sharded step (`gate-shards.mjs`) starts as soon as one core is free, as it did when
+                   it was a one-core step, and is charged what is free up to its shard count. It still
+                   runs every shard at once: started on one core it would otherwise play its shards
+                   one after another for its whole life, slower than it ran unsharded. */
+                if (step.shards > 0 && free >= 1) {
+                    step.weight = Math.min(step.weight, free);
+                }
                 if (step.weight <= free || running.size === 0) {
                     pending.splice(index, 1);
                     free -= step.weight;

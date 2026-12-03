@@ -32,6 +32,7 @@ import {
     hasTraitSwapSetupOpportunity
 } from '../src/shared/tile-trait-rules';
 import { readFlooredNumericCliArg, readPositiveFlooredNumericCliArg } from './seed-sweep-options';
+import { measureSharded, readShardMode } from './gate-shard';
 
 export interface EndlessSimulationCsvInput {
     floors: number;
@@ -186,14 +187,175 @@ const buildScheduledBoard = (runSeed: number, rulesVersion: number, level: numbe
     return { entry, board };
 };
 
-export const buildEndlessSimulationCsv = ({
-    floors,
-    runSeed,
-    rulesVersion = GAME_RULES_VERSION,
-    deepFloors = []
-}: EndlessSimulationCsvInput): string => {
-    const safeFloors = Math.max(1, Math.floor(floors));
-    const safeRunSeed = Math.floor(runSeed);
+/**
+ * What one scheduled floor of the run contributes to the report. Floors are independent of each
+ * other (each is built from the seed and its level), so the gate measures them in shards
+ * (`gate-shard.ts`) and `buildEndlessSimulationCsv` folds them back in floor order.
+ */
+export interface EndlessFloorRecord {
+    floorTag: string;
+    floorArchetypeId: string | null;
+    mutators: string[];
+    fairnessIssueCodes: string[];
+    playable: {
+        replayIssue: boolean;
+        rejectedCommands: boolean;
+        invariantViolations: boolean;
+        mechanicKeys: string[];
+        failure: { reason: string; detail: string } | null;
+    } | null;
+    findableKinds: Partial<Record<FindableKind, number>>;
+    trait: {
+        interactionLines: number;
+        matchRoute: boolean;
+        swapSetup: boolean;
+        reward: boolean;
+        boardPower: boolean;
+    } | null;
+}
+
+/** A scheduled floor (`floor`) or a cherry-picked deep floor's report row (`deep`). */
+export type EndlessMeasuredItem = { floor: EndlessFloorRecord } | { deep: string };
+
+const normalizeEndlessInput = ({ floors, runSeed, rulesVersion = GAME_RULES_VERSION, deepFloors = [] }: EndlessSimulationCsvInput) => ({
+    safeFloors: Math.max(1, Math.floor(floors)),
+    safeRunSeed: Math.floor(runSeed),
+    rulesVersion,
+    deepFloors
+});
+
+const measureEndlessFloor = (safeRunSeed: number, rulesVersion: number, level: number): EndlessFloorRecord => {
+    const { mutators, floorTag, floorArchetypeId, featuredObjectiveId, cycleFloor } = pickFloorScheduleEntry(
+        safeRunSeed,
+        rulesVersion,
+        level,
+        'endless'
+    );
+    const board = buildBoard(level, {
+        runSeed: safeRunSeed,
+        runRulesVersion: rulesVersion,
+        activeMutators: mutators,
+        floorTag,
+        floorArchetypeId,
+        featuredObjectiveId,
+        cycleFloor,
+        gameMode: 'endless'
+    });
+    const record: EndlessFloorRecord = {
+        floorTag,
+        floorArchetypeId: floorArchetypeId ?? null,
+        mutators: [...mutators],
+        fairnessIssueCodes: [...new Set(inspectBoardFairness(board).issues.map((issue) => issue.code))],
+        playable: null,
+        findableKinds: {},
+        trait: null
+    };
+    if (shouldCheckPlayableBoard(board)) {
+        // Solved through the command path rather than direct transitions, so the
+        // endless gate exercises the same reducer the game runs and can report
+        // whether the command journal replays deterministically.
+        // The solver's default of 160 turns was a ceiling for the old pair curve; late boards now
+        // hold hundreds of pairs, and a clean clear of n pairs takes about n turns.
+        const trace = solveRunThroughGameplayCoreWithTrace(
+            createGeneratedBoardSolverRun(board, safeRunSeed, rulesVersion),
+            Math.max(160, board.pairCount * 3)
+        );
+        record.playable = {
+            replayIssue: !trace.replayVerified || !trace.replayDeterministic,
+            rejectedCommands: trace.rejectedCommandIds.length > 0,
+            invariantViolations: trace.invariantViolations.length > 0,
+            mechanicKeys: boardMechanicKeys(board, mutators, floorArchetypeId),
+            failure:
+                trace.run.status === 'levelComplete'
+                    ? null
+                    : {
+                          reason: trace.stopReason,
+                          detail: [
+                              `floor=${level}`,
+                              `reason=${trace.stopReason}`,
+                              `status=${trace.run.status}`,
+                              `turns=${trace.turns}`,
+                              `lastPair=${trace.lastPairKey ?? 'none'}`,
+                              `lastTiles=${trace.lastTileIds.join('+') || 'none'}`,
+                              `archetype=${floorArchetypeId ?? 'none'}`
+                          ].join('|')
+                      }
+        };
+    }
+    const seenFindablePairs = new Set<string>();
+    const traitPairKeys = new Set<string>();
+    for (const tile of board.tiles) {
+        if (tile.tileTraitKind) {
+            traitPairKeys.add(tile.pairKey);
+        }
+        if (tile.findableKind && !seenFindablePairs.has(tile.pairKey)) {
+            seenFindablePairs.add(tile.pairKey);
+            record.findableKinds[tile.findableKind] = (record.findableKinds[tile.findableKind] ?? 0) + 1;
+        }
+    }
+    const traitInteractionLines = getBoardTraitInteractionPreviewLines(board).length;
+    const traitComboOpportunityPairs = countTraitComboOpportunityPairs(board);
+    const hasSwapSetup = hasTraitSwapSetupOpportunity(board);
+    if (traitPairKeys.size > 0) {
+        record.trait = {
+            interactionLines: traitInteractionLines,
+            matchRoute: traitComboOpportunityPairs > 0,
+            swapSetup: hasSwapSetup,
+            reward: hasTraitRewardInteractionFloor(board),
+            boardPower: hasTraitBoardPowerInteractionOpportunity(board, hasSwapSetup)
+        };
+    }
+    return record;
+};
+
+const measureDeepFloor = (safeRunSeed: number, rulesVersion: number, level: number): string => {
+    const built = buildScheduledBoard(safeRunSeed, rulesVersion, level).board;
+    // The lower deck is dealt in the floor transition, not by the schedule: deal it here too, so a
+    // Deep floor among the samples (260) plays Layers on a late board (DGE-017).
+    const board = dealLayers(built, { runSeed: safeRunSeed, rulesVersion });
+    const fairness = inspectBoardFairness(board).issues.map((issue) => issue.code);
+    const capped = board.pairCount > DEEP_FULL_CLEAR_PAIRS;
+    const played = playFloor(board, safeRunSeed, rulesVersion, capped ? DEEP_CAPPED_TURNS : board.pairCount * 3, capped);
+    const ok = played.ok && fairness.length === 0;
+    return `deepFloor,floor=${level}|pairs=${board.pairCount}|layers=${board.beneath?.some(Boolean) ? 'yes' : 'no'}|mode=${capped ? `capped${DEEP_CAPPED_TURNS}` : 'clear'}|${played.detail}|fairness=${fairness.join('+') || 'ok'}|${ok ? 'ok' : 'FAIL'},1`;
+};
+
+/** How many independently measured items the run has: its floors, then its deep floors. */
+export const endlessSimulationItemCount = (input: EndlessSimulationCsvInput): number => {
+    const { safeFloors, deepFloors } = normalizeEndlessInput(input);
+    return safeFloors + deepFloors.length;
+};
+
+/**
+ * The order shards deal the items in, costliest first: the deep floors deepest first (a floor-300
+ * board is most of a shard on its own), then the floors deepest first, since boards grow with depth.
+ */
+export const endlessSimulationDealOrder = (input: EndlessSimulationCsvInput): number[] => {
+    const { safeFloors, deepFloors } = normalizeEndlessInput(input);
+    const deep = deepFloors.map((level, offset) => ({ level, index: safeFloors + offset })).sort((a, b) => b.level - a.level || a.index - b.index);
+    return [...deep.map((item) => item.index), ...Array.from({ length: safeFloors }, (_unused, offset) => safeFloors - 1 - offset)];
+};
+
+/** Item `index` of the run: floor `index + 1`, or past the floors the deep floors in order. */
+export const measureEndlessSimulationItem = (input: EndlessSimulationCsvInput, index: number): EndlessMeasuredItem => {
+    const { safeFloors, safeRunSeed, rulesVersion, deepFloors } = normalizeEndlessInput(input);
+    return index < safeFloors
+        ? { floor: measureEndlessFloor(safeRunSeed, rulesVersion, index + 1) }
+        : { deep: measureDeepFloor(safeRunSeed, rulesVersion, deepFloors[index - safeFloors]!) };
+};
+
+const measureEndlessSimulation = (input: EndlessSimulationCsvInput): EndlessMeasuredItem[] =>
+    Array.from({ length: endlessSimulationItemCount(input) }, (_unused, index) => measureEndlessSimulationItem(input, index));
+
+/** The CSV report; `measured` is every item in order (measured here when not given). */
+export const buildEndlessSimulationCsv = (
+    input: EndlessSimulationCsvInput,
+    measured: readonly EndlessMeasuredItem[] = measureEndlessSimulation(input)
+): string => {
+    const { safeFloors, safeRunSeed, rulesVersion } = normalizeEndlessInput(input);
+    if (measured.length !== endlessSimulationItemCount(input)) {
+        throw new Error(`expected ${endlessSimulationItemCount(input)} measured items, got ${measured.length}`);
+    }
     const mutatorCounts: Record<string, number> = {};
     const floorTagCounts: Record<string, number> = {};
     const floorArchetypeCounts: Record<string, number> = {};
@@ -223,97 +385,53 @@ export const buildEndlessSimulationCsv = ({
     const deepRows: string[] = [];
 
     for (let level = 1; level <= safeFloors; level++) {
-        const { mutators, floorTag, floorArchetypeId, featuredObjectiveId, cycleFloor } = pickFloorScheduleEntry(
-            safeRunSeed,
-            rulesVersion,
-            level,
-            'endless'
-        );
-        floorTagCounts[floorTag] = (floorTagCounts[floorTag] ?? 0) + 1;
-        floorArchetypeCounts[floorArchetypeId ?? 'none'] = (floorArchetypeCounts[floorArchetypeId ?? 'none'] ?? 0) + 1;
-        for (const m of mutators) {
+        const item = measured[level - 1]!;
+        if (!('floor' in item)) {
+            throw new Error(`measured item ${level - 1} is not floor ${level}`);
+        }
+        const record = item.floor;
+        floorTagCounts[record.floorTag] = (floorTagCounts[record.floorTag] ?? 0) + 1;
+        floorArchetypeCounts[record.floorArchetypeId ?? 'none'] = (floorArchetypeCounts[record.floorArchetypeId ?? 'none'] ?? 0) + 1;
+        for (const m of record.mutators) {
             mutatorCounts[m] = (mutatorCounts[m] ?? 0) + 1;
         }
-        const board = buildBoard(level, {
-            runSeed: safeRunSeed,
-            runRulesVersion: rulesVersion,
-            activeMutators: mutators,
-            floorTag,
-            floorArchetypeId,
-            featuredObjectiveId,
-            cycleFloor,
-            gameMode: 'endless'
-        });
-        const fairnessIssueCodes = new Set(inspectBoardFairness(board).issues.map((issue) => issue.code));
-        if (fairnessIssueCodes.size > 0) {
+        if (record.fairnessIssueCodes.length > 0) {
             fairnessIssueCounts.floorWithIssue = (fairnessIssueCounts.floorWithIssue ?? 0) + 1;
-            for (const code of fairnessIssueCodes) {
+            for (const code of record.fairnessIssueCodes) {
                 fairnessIssueCounts[code] = (fairnessIssueCounts[code] ?? 0) + 1;
             }
         }
-        if (shouldCheckPlayableBoard(board)) {
+        if (record.playable) {
             playableCheckedFloors += 1;
-            // Solved through the command path rather than direct transitions, so the
-            // endless gate exercises the same reducer the game runs and can report
-            // whether the command journal replays deterministically.
-            // The solver's default of 160 turns was a ceiling for the old pair curve; late boards now
-            // hold hundreds of pairs, and a clean clear of n pairs takes about n turns.
-            const trace = solveRunThroughGameplayCoreWithTrace(
-                createGeneratedBoardSolverRun(board, safeRunSeed, rulesVersion),
-                Math.max(160, board.pairCount * 3)
-            );
             coreReplayCheckedFloors += 1;
-            if (!trace.replayVerified || !trace.replayDeterministic) {
+            if (record.playable.replayIssue) {
                 coreReplayIssueFloors += 1;
             }
-            if (trace.rejectedCommandIds.length > 0) {
+            if (record.playable.rejectedCommands) {
                 coreReplayRejectedCommandFloors += 1;
             }
-            if (trace.invariantViolations.length > 0) {
+            if (record.playable.invariantViolations) {
                 coreReplayInvariantViolationFloors += 1;
             }
-            countPlayed(boardMechanicKeys(board, mutators, floorArchetypeId));
-            if (trace.run.status !== 'levelComplete') {
-                const reason = trace.stopReason;
+            countPlayed(record.playable.mechanicKeys);
+            if (record.playable.failure) {
+                const { reason, detail } = record.playable.failure;
                 playableIssueCounts.floorWithIssue = (playableIssueCounts.floorWithIssue ?? 0) + 1;
                 playableIssueCounts[reason] = (playableIssueCounts[reason] ?? 0) + 1;
-                playableFailureDetails.push(
-                    [
-                        `floor=${level}`,
-                        `reason=${reason}`,
-                        `status=${trace.run.status}`,
-                        `turns=${trace.turns}`,
-                        `lastPair=${trace.lastPairKey ?? 'none'}`,
-                        `lastTiles=${trace.lastTileIds.join('+') || 'none'}`,
-                        `archetype=${floorArchetypeId ?? 'none'}`
-                    ].join('|')
-                );
+                playableFailureDetails.push(detail);
             }
         }
-        const seenFindablePairs = new Set<string>();
-        const traitPairKeys = new Set<string>();
-        for (const tile of board.tiles) {
-            if (tile.tileTraitKind) {
-                traitPairKeys.add(tile.pairKey);
-            }
-            if (tile.findableKind && !seenFindablePairs.has(tile.pairKey)) {
-                seenFindablePairs.add(tile.pairKey);
-                findableKindCounts[tile.findableKind] += 1;
-            }
+        for (const [kind, count] of Object.entries(record.findableKinds) as Array<[FindableKind, number]>) {
+            findableKindCounts[kind] += count;
         }
-        const traitInteractionLines = getBoardTraitInteractionPreviewLines(board).length;
-        const traitComboOpportunityPairs = countTraitComboOpportunityPairs(board);
-        const hasSwapSetup = hasTraitSwapSetupOpportunity(board);
-        if (traitPairKeys.size > 0) {
+        if (record.trait) {
             traitMetricCounts.traitFloors += 1;
-            traitMetricCounts.traitInteractionLines += traitInteractionLines;
-            traitMetricCounts.traitMatchRouteFloors += traitComboOpportunityPairs > 0 ? 1 : 0;
-            traitMetricCounts.traitSwapSetupFloors += hasSwapSetup ? 1 : 0;
-            traitMetricCounts.traitRewardFloors += hasTraitRewardInteractionFloor(board) ? 1 : 0;
-            traitMetricCounts.traitBoardPowerInteractionFloors += hasTraitBoardPowerInteractionOpportunity(board, hasSwapSetup)
-                ? 1
-                : 0;
-            if (traitInteractionLines === 0) {
+            traitMetricCounts.traitInteractionLines += record.trait.interactionLines;
+            traitMetricCounts.traitMatchRouteFloors += record.trait.matchRoute ? 1 : 0;
+            traitMetricCounts.traitSwapSetupFloors += record.trait.swapSetup ? 1 : 0;
+            traitMetricCounts.traitRewardFloors += record.trait.reward ? 1 : 0;
+            traitMetricCounts.traitBoardPowerInteractionFloors += record.trait.boardPower ? 1 : 0;
+            if (record.trait.interactionLines === 0) {
                 traitMetricCounts.deadTraitFloors += 1;
             }
         }
@@ -348,19 +466,12 @@ export const buildEndlessSimulationCsv = ({
         }
     }
 
-    // Cherry-picked deep floors, one per late board size.
-    for (const level of deepFloors) {
-        const built = buildScheduledBoard(safeRunSeed, rulesVersion, level).board;
-        // The lower deck is dealt in the floor transition, not by the schedule: deal it here too, so a
-        // Deep floor among the samples (260) plays Layers on a late board (DGE-017).
-        const board = dealLayers(built, { runSeed: safeRunSeed, rulesVersion });
-        const fairness = inspectBoardFairness(board).issues.map((issue) => issue.code);
-        const capped = board.pairCount > DEEP_FULL_CLEAR_PAIRS;
-        const played = playFloor(board, safeRunSeed, rulesVersion, capped ? DEEP_CAPPED_TURNS : board.pairCount * 3, capped);
-        const ok = played.ok && fairness.length === 0;
-        deepRows.push(
-            `deepFloor,floor=${level}|pairs=${board.pairCount}|layers=${board.beneath?.some(Boolean) ? 'yes' : 'no'}|mode=${capped ? `capped${DEEP_CAPPED_TURNS}` : 'clear'}|${played.detail}|fairness=${fairness.join('+') || 'ok'}|${ok ? 'ok' : 'FAIL'},1`
-        );
+    // Cherry-picked deep floors, one per late board size, measured after the floors.
+    for (const item of measured.slice(safeFloors)) {
+        if (!('deep' in item)) {
+            throw new Error('a measured item past the floors is not a deep floor');
+        }
+        deepRows.push(item.deep);
     }
 
     const lines = [
@@ -418,8 +529,11 @@ const parseCsvCounts = (csv: string): Record<string, Record<string, number>> => 
 const sumCounts = (counts: Record<string, number> | undefined): number =>
     Object.values(counts ?? {}).reduce((sum, value) => sum + value, 0);
 
-const readEndlessSimulationMetrics = (input: EndlessSimulationCsvInput): EndlessSimulationHealthMetrics => {
-    const csv = buildEndlessSimulationCsv(input);
+const readEndlessSimulationMetrics = (
+    input: EndlessSimulationCsvInput,
+    measured?: readonly EndlessMeasuredItem[]
+): EndlessSimulationHealthMetrics => {
+    const csv = buildEndlessSimulationCsv(input, measured);
     const counts = parseCsvCounts(csv);
     const floors = Math.max(1, Math.floor(input.floors));
     const routeKinds = Object.keys(counts.floorArchetype ?? {}).filter((key) => key !== 'none').length;
@@ -522,8 +636,11 @@ export const evaluateEndlessSimulationHealth = (
     return { ok: issues.length === 0, issues, metrics };
 };
 
-export const analyzeEndlessSimulationHealth = (input: EndlessSimulationCsvInput): EndlessSimulationHealthReport => {
-    const metrics = readEndlessSimulationMetrics(input);
+export const analyzeEndlessSimulationHealth = (
+    input: EndlessSimulationCsvInput,
+    measured?: readonly EndlessMeasuredItem[]
+): EndlessSimulationHealthReport => {
+    const metrics = readEndlessSimulationMetrics(input, measured);
     const floors = Math.max(1, Math.floor(input.floors));
     return evaluateEndlessSimulationHealth(metrics, floors);
 };
@@ -553,8 +670,8 @@ const formatEndlessSimulationSummary = (
     ].join('\n');
 };
 
-export const buildEndlessSimulationSummary = (input: EndlessSimulationCsvInput): string =>
-    formatEndlessSimulationSummary(input, readEndlessSimulationMetrics(input));
+export const buildEndlessSimulationSummary = (input: EndlessSimulationCsvInput, measured?: readonly EndlessMeasuredItem[]): string =>
+    formatEndlessSimulationSummary(input, readEndlessSimulationMetrics(input, measured));
 
 const readDeepFloors = (argv: readonly string[]): number[] => {
     const raw = argv.find((arg) => arg.startsWith('--deep-floors='))?.slice('--deep-floors='.length);
@@ -579,15 +696,29 @@ export const parseEndlessSimulationCliOptions = (argv: readonly string[]): Endle
     };
 };
 
-const runCli = (argv: readonly string[]): void => {
+/*
+ * `--shard=i/n` measures every n-th item (floors, then deep floors) and prints them; `--merge` takes
+ * every shard's items in order and reports exactly as a whole run does: the fold, the coverage top-ups
+ * and the check all run in the merge (`gate-shard.ts`, `gate-shards.mjs`).
+ */
+const runCli = async (argv: readonly string[]): Promise<void> => {
     const { floors, runSeed, summaryMode, checkMode, deepFloors, out } = parseEndlessSimulationCliOptions(argv);
     const input = { floors, runSeed, deepFloors };
-    const health = checkMode ? analyzeEndlessSimulationHealth(input) : null;
+    const measured = await measureSharded(
+        readShardMode(argv),
+        endlessSimulationItemCount(input),
+        (index) => measureEndlessSimulationItem(input, index),
+        endlessSimulationDealOrder(input)
+    );
+    if (measured === null) {
+        return;
+    }
+    const health = checkMode ? analyzeEndlessSimulationHealth(input, measured) : null;
     const output = health
         ? formatEndlessSimulationSummary(input, health.metrics)
         : summaryMode
-          ? buildEndlessSimulationSummary(input)
-          : buildEndlessSimulationCsv(input);
+          ? buildEndlessSimulationSummary(input, measured)
+          : buildEndlessSimulationCsv(input, measured);
     process.stdout.write(output);
     if (health) {
         if (health.ok) {
@@ -604,5 +735,5 @@ const runCli = (argv: readonly string[]): void => {
 };
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
-    runCli(process.argv.slice(2));
+    void runCli(process.argv.slice(2));
 }
