@@ -219,8 +219,8 @@
     {
       "path": "CLAUDE.md",
       "category": "other",
-      "bytes": 14277,
-      "sha256": "63aec7e008f6b966be9c3c6d138d655007824fd1c67652f6c8ea12c7252f362e"
+      "bytes": 14439,
+      "sha256": "b672fce720bfc12f2528e5ffa719d75c085f438c40e5fbc5edd65a2d7ac1d3a6"
     },
     {
       "path": "CONTRIBUTING.md",
@@ -6279,8 +6279,8 @@
     {
       "path": "scripts/vite-e2e-bundle.ts",
       "category": "script",
-      "bytes": 6407,
-      "sha256": "4893585592415a33ed2d21de3a97d25823c5e4caff2c1927dfcd6dd6c96966fc"
+      "bytes": 6505,
+      "sha256": "a2177ffea95f69e6a25b8363e2cc5157c6b3e98ac6863483e7027d656fbd845c"
     },
     {
       "path": "scripts/write-steam-appid.mjs",

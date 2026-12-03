@@ -104,14 +104,15 @@ weather strikes in the background, and gold lies where it fell.
 
   Do not hand-edit a block mechanic's node or edges in the JSON, or the generated `src/mechanics/*index.ts`:
   sync overwrites them. To change a block mechanic, edit its block, then sync and check.
-  `yarn mechanics:migrate <id> [--mutator <id>]` moves a legacy mechanic into a block, one at a time.
-  The checklist below still applies to mechanics that are not blocks yet.
-- **Every legacy mechanic in the graph** (not yet a block) must also have: a `system-refinement-ledger.ts` entry with
-  `present` tokens that exist in source; a census counter or an argued exemption (over 40
-  characters, ending with a full stop) in `scripts/mechanic-accountability.ts`; the mechanic count
-  in `mechanic-accountability.test.ts`; every `writes` read by some node; player-visible writes
-  joined to `feedback.gameplay_hud` by a `displays` edge. Every hall room names at least one
-  node (tested); the hall's coverage panel lists the mechanics still without a room - shrink it.
+  **Every mechanic in the graph is a block** (95 since 2026-12-03); there is no legacy checklist left.
+  The legacy files still hold what several mechanics share, and a block points at it: shared hall rooms
+  stay in `test-hall-rooms.ts` (the block lists them by id in `hall.rooms`), shared or templated Codex
+  topics stay in the encyclopedia (`codex.see`), soak invariants stay in `run-soak.ts`, and the
+  `assemble*` slots keep the ledger and census order. `mechanic-accountability.test.ts` counts blocks.
+  What `mechanics:check` still enforces: ledger `present` tokens that exist in source; a census counter
+  or an argued exemption (over 40 characters, ending with a full stop); every `writes` read by some node;
+  player-visible writes joined to `feedback.gameplay_hud` by a `displays` edge. Every hall room names at
+  least one node (tested); the hall's coverage panel lists the mechanics still without a room - shrink it.
 - **Every mechanic checked at least twice.** Each hall room is walked at its own seed and again at
   `TEST_HALL_RESEEDS`; a room whose script reads a random draw says why in `seedPinned`. The hall
   test fails a graph mechanic with fewer than two walks unless `TEST_HALL_CHECKED_ELSEWHERE` names

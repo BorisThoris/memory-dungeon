@@ -10,11 +10,12 @@
  * What it did not buy (same day, 30 test-hall rooms, two interleaved rounds, VM load 15-49 from other
  * agents): one worker took 833/868 s on the dev server and 698/911 s on this bundle, a wash, because a
  * room's time is its walkthrough, not its boot. Four and eight workers took 445-478 s and 293-414 s but
- * failed 10-14 rooms, most in `newPage`/`newContext` under that load. Measured again on a quieter VM
- * (2026-12-02, load 9-11, the whole hall spec, four workers, fully parallel): 54 of 248 tests failed in
- * an hour, 41 of them `newPage` timing out at 120 s, and every failed room passed when rerun at one worker
- * on the dev server. The stall is in starting the browser pages on the shared GPU, not in the server,
- * so it stays opt-in (PLAYWRIGHT_SERVE=preview) and the hall stays at one worker.
+ * failed 10-14 rooms, most in `newPage`/`newContext` under that load. Measured again the same night
+ * (the whole hall spec, four workers, fully parallel, load 9-11 at the start while another agent's gates
+ * ran beside it): 54 of 248 tests failed in an hour, 41 of them `newPage` timing out at 120 s, and every
+ * failed room passed when rerun at one worker on the dev server. That rerun changed both the server and
+ * the worker count, so the cause is not pinned down. It stays opt-in (PLAYWRIGHT_SERVE=preview) and the
+ * hall stays at one worker until a parallel run is measured on an idle VM.
  *
  * How it stays a drop-in for the dev server:
  * - It builds with `NODE_ENV=development` and `--mode e2e`, so `import.meta.env.DEV` stays true and
