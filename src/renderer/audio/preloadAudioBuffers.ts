@@ -24,6 +24,15 @@ const defaultFetchArrayBuffer = async (url: string): Promise<ArrayBuffer | null>
 };
 
 /**
+ * Sample files a preload has queued whose fetch has not settled yet, the ones no worker has started included. When
+ * the run's loading screen stops waiting for the sound step (`RUN_ASSET_STEP_CAP_MS`), these are the requests still
+ * to come with the board on its way (`runAssetRelease`, `e2e/asset-streaming.spec.ts`).
+ */
+const unfinishedAudioUrls = new Set<string>();
+
+export const unfinishedAudioPreloadUrls = (): string[] => [...unfinishedAudioUrls];
+
+/**
  * Preload audio samples in small batches so the first user gesture does not kick
  * off a large burst of concurrent network reads and audio decodes.
  */
@@ -39,6 +48,10 @@ export const preloadAudioBuffers = async <Key extends string>({
     const safeConcurrency = positiveIntegerOption(concurrency, DEFAULT_AUDIO_PRELOAD_CONCURRENCY);
     const safeTimeoutMs = positiveIntegerOption(timeoutMs, DEFAULT_AUDIO_PRELOAD_TIMEOUT_MS);
     const uniqueKeys = [...new Set(keys)];
+    for (const key of uniqueKeys) {
+        const url = urlForKey(key);
+        if (url) unfinishedAudioUrls.add(url);
+    }
     const workerCount = Math.max(1, Math.min(safeConcurrency, uniqueKeys.length));
     let cursor = 0;
 
@@ -71,7 +84,13 @@ export const preloadAudioBuffers = async <Key extends string>({
             }
 
             try {
-                const arrayBuffer = await withTimeout(fetchArrayBuffer(url));
+                // Unfinished until the fetch itself settles, however long after its timeout that is.
+                const fetching = fetchArrayBuffer(url);
+                const settle = (): void => {
+                    unfinishedAudioUrls.delete(url);
+                };
+                void fetching.then(settle, settle);
+                const arrayBuffer = await withTimeout(fetching);
                 if (!arrayBuffer) {
                     continue;
                 }

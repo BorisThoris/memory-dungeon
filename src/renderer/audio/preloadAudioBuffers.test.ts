@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { preloadAudioBuffers } from './preloadAudioBuffers';
+import { preloadAudioBuffers, unfinishedAudioPreloadUrls } from './preloadAudioBuffers';
 
 describe('preloadAudioBuffers', () => {
     it('limits concurrent fetch and decode work', async () => {
@@ -55,6 +55,45 @@ describe('preloadAudioBuffers', () => {
 
         expect([...loaded.keys()]).toEqual(['good']);
         expect(decode).toHaveBeenCalledTimes(1);
+    });
+
+    it('counts a queued sample unfinished until its fetch settles, past its timeout included', async () => {
+        vi.useFakeTimers();
+        const pending = new Map<string, { resolve: (buffer: ArrayBuffer) => void; reject: (error: Error) => void }>();
+        const fetchArrayBuffer = vi.fn(
+            (url: string) =>
+                new Promise<ArrayBuffer>((resolve, reject) => {
+                    pending.set(url, { resolve, reject });
+                })
+        );
+        const decode = vi.fn(async () => ({ duration: 0.1 }) as AudioBuffer);
+        try {
+            const preload = preloadAudioBuffers({
+                concurrency: 1,
+                decode,
+                fetchArrayBuffer,
+                keys: ['u-first', 'u-second', 'u-third'],
+                timeoutMs: 100,
+                urlForKey: (key) => `${key}.wav`
+            });
+            // Queued and not started yet counts too: the step's cap may let the board go before a worker reaches it.
+            expect(unfinishedAudioPreloadUrls()).toEqual(expect.arrayContaining(['u-first.wav', 'u-second.wav', 'u-third.wav']));
+            await vi.advanceTimersByTimeAsync(0);
+            pending.get('u-first.wav')?.resolve(new ArrayBuffer(8));
+            await vi.advanceTimersByTimeAsync(0);
+            expect(unfinishedAudioPreloadUrls()).not.toContain('u-first.wav');
+            pending.get('u-second.wav')?.reject(new Error('gone'));
+            // The third times out: the preload ends without it, and it is still on its way.
+            await vi.advanceTimersByTimeAsync(200);
+            await preload;
+            expect(unfinishedAudioPreloadUrls()).not.toContain('u-second.wav');
+            expect(unfinishedAudioPreloadUrls()).toContain('u-third.wav');
+            pending.get('u-third.wav')?.resolve(new ArrayBuffer(8));
+            await vi.advanceTimersByTimeAsync(0);
+            expect(unfinishedAudioPreloadUrls()).not.toContain('u-third.wav');
+        } finally {
+            vi.useRealTimers();
+        }
     });
 
     it('dedupes repeated sample keys before fetching and decoding', async () => {

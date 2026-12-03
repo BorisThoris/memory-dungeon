@@ -5,11 +5,11 @@
     "name": "memory-dungeon",
     "trackedFileCount": 3735,
     "codeFileCount": 1567,
-    "exportedSymbolCount": 5106,
+    "exportedSymbolCount": 5111,
     "contentItemCount": 16,
     "mechanicCount": 95,
     "stateFieldCount": 181,
-    "relationshipCount": 14391
+    "relationshipCount": 14397
   },
   "inventory": [
     {
@@ -219,8 +219,8 @@
     {
       "path": "CLAUDE.md",
       "category": "other",
-      "bytes": 14439,
-      "sha256": "b672fce720bfc12f2528e5ffa719d75c085f438c40e5fbc5edd65a2d7ac1d3a6"
+      "bytes": 14708,
+      "sha256": "2b07a16c94573b316a214076c4ab1a7b8e89d7af4622caa9bc47efedc3262df0"
     },
     {
       "path": "CONTRIBUTING.md",
@@ -838,7 +838,7 @@
       "path": "docs/gameplay/GAMEPLAY_MECHANICS_CATALOG.auto-appendix.md",
       "category": "documentation",
       "bytes": 147777,
-      "sha256": "036c76172c6f4de367429ac328051b8304db99aed0d739007879104bfaf052fe"
+      "sha256": "785445bb1be660a68adb90b55d939bd9c6432e96627d48e02eb007ef3a6e0249"
     },
     {
       "path": "docs/gameplay/GAMEPLAY_MECHANICS_CATALOG.md",
@@ -2632,7 +2632,7 @@
       "path": "docs/system-diagrams/README.md",
       "category": "documentation",
       "bytes": 33563,
-      "sha256": "c893082bc17488a93869898fe896f8fec0426c3fae3df44188e6305f29986558"
+      "sha256": "4816416ce8e44ff938f1e4956eae35dea7f11fec6199a284be9f711061a4a4e1"
     },
     {
       "path": "docs/THESIS_THE_ADDICTIVE_LOOP.md",
@@ -4011,8 +4011,8 @@
     {
       "path": "e2e/asset-streaming.spec.ts",
       "category": "test",
-      "bytes": 4124,
-      "sha256": "a34f58d717c4fa8ce7c315315693af4f45c3c2e01f1b57489d5d5eaee30cb4a5"
+      "bytes": 8309,
+      "sha256": "05b7faf147eb22800f2cedac29426e676fc22845d1721e625fec196c20a446a0"
     },
     {
       "path": "e2e/blueprint-explorer.spec.ts",
@@ -7437,8 +7437,8 @@
     {
       "path": "src/renderer/App.tsx",
       "category": "source",
-      "bytes": 29321,
-      "sha256": "8e28ed866b2dd99c20bfe8a116fdfa78f0657f36c9afbef4251a8261f1764c1e"
+      "bytes": 29484,
+      "sha256": "864ba9b14b80257575ac70c6e08dbaa081d42d14f16565a448f88f4ad19c59f7"
     },
     {
       "path": "src/renderer/assets/ASSET_SOURCES.md",
@@ -9219,20 +9219,20 @@
     {
       "path": "src/renderer/assets/preloadRunAssets.ts",
       "category": "source",
-      "bytes": 7378,
-      "sha256": "700b118974a433bcfbe2ea68cb8c0f7489fff7bab1f0d62a237dbdef742c5ad7"
+      "bytes": 10423,
+      "sha256": "54261513978e0e77e68ac064d4bf3849902fa78948e19282ea73125d37fe2a7f"
     },
     {
       "path": "src/renderer/assets/preloadStartupAssets.test.ts",
       "category": "test",
-      "bytes": 13143,
-      "sha256": "7a4cfd2676a6ac4e3c1b1c2e370144c3d2de51c892e752c646d72ce0e817301a"
+      "bytes": 15195,
+      "sha256": "53edbc85f02fc19a5dc1e6f55307edfa60b865e898bbbfa2ac4ce911c9355464"
     },
     {
       "path": "src/renderer/assets/preloadStartupAssets.ts",
       "category": "source",
-      "bytes": 11035,
-      "sha256": "58b45d4281aac800947676e36daff7f890341cbce0319ed8eedb1ff835ca38cf"
+      "bytes": 11826,
+      "sha256": "d73775c2a35bab04e571379aa4681d6d9041c10a98a05481037443111707634d"
     },
     {
       "path": "src/renderer/assets/README.md",
@@ -11577,14 +11577,14 @@
     {
       "path": "src/renderer/audio/preloadAudioBuffers.test.ts",
       "category": "test",
-      "bytes": 6265,
-      "sha256": "0733dabc37230982d599218e5f87ac848b50d95afb687490a6cfcdfff8e18c84"
+      "bytes": 8318,
+      "sha256": "3c95d025864804724d6c115685b8f90ff4eaf8cdc413e33dd2a3f7f8f24b71b0"
     },
     {
       "path": "src/renderer/audio/preloadAudioBuffers.ts",
       "category": "source",
-      "bytes": 3182,
-      "sha256": "ea81516ad1fd20b3b3c34a44e8115f35a7f1048a6dcf2b13e9f05e9ce2eafee7"
+      "bytes": 4084,
+      "sha256": "8beb9fdddf8eb8764b6ff2e1045ae1565c40661770cd8c6fc0a08eed6d7dbe23"
     },
     {
       "path": "src/renderer/audio/realmAmbientBed.test.ts",
@@ -25325,7 +25325,7 @@
       "path": "src/renderer/App.tsx",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 574,
+      "lineCount": 576,
       "imports": [
         "file:src/renderer/assets/preloadRunAssets.ts",
         "file:src/renderer/audio/feverDuck.ts",
@@ -25437,11 +25437,12 @@
       "path": "src/renderer/assets/preloadRunAssets.ts",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 166,
+      "lineCount": 218,
       "imports": [
         "file:src/renderer/assets/preloadStartupAssets.ts",
         "file:src/renderer/audio/dailyMusic.ts",
         "file:src/renderer/audio/gameplayMusic.ts",
+        "file:src/renderer/audio/preloadAudioBuffers.ts",
         "file:src/renderer/audio/sampledSfx.ts",
         "file:src/renderer/audio/uiSfx.ts",
         "file:src/renderer/cardFace/cardIllustrationImages.ts",
@@ -25451,11 +25452,14 @@
         "file:src/shared/contracts.ts"
       ],
       "exports": [
+        "symbol:src/renderer/assets/preloadRunAssets.ts#noteRunBoardReleased",
         "symbol:src/renderer/assets/preloadRunAssets.ts#preloadRunAssets",
         "symbol:src/renderer/assets/preloadRunAssets.ts#resetRunAssetPreloadForTests",
         "symbol:src/renderer/assets/preloadRunAssets.ts#RUN_ASSET_STEP_CAP_MS",
         "symbol:src/renderer/assets/preloadRunAssets.ts#RUN_ASSET_STEP_TOTAL",
         "symbol:src/renderer/assets/preloadRunAssets.ts#RunAssetProgress",
+        "symbol:src/renderer/assets/preloadRunAssets.ts#runAssetRelease",
+        "symbol:src/renderer/assets/preloadRunAssets.ts#RunAssetRelease",
         "symbol:src/renderer/assets/preloadRunAssets.ts#runAssetsReady",
         "symbol:src/renderer/assets/preloadRunAssets.ts#RunAssetStepId",
         "symbol:src/renderer/assets/preloadRunAssets.ts#subscribeRunAssetProgress"
@@ -25467,7 +25471,7 @@
       "path": "src/renderer/assets/preloadStartupAssets.test.ts",
       "layer": "renderer",
       "role": "test",
-      "lineCount": 313,
+      "lineCount": 350,
       "imports": [],
       "exports": [],
       "testedBy": []
@@ -25477,7 +25481,7 @@
       "path": "src/renderer/assets/preloadStartupAssets.ts",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 292,
+      "lineCount": 304,
       "imports": [
         "file:src/renderer/assets/ui/index.ts",
         "file:src/renderer/assets/ui/relics/relicArt.ts",
@@ -25501,6 +25505,7 @@
         "symbol:src/renderer/assets/preloadStartupAssets.ts#STARTUP_PRELOAD_STEP_TOTAL",
         "symbol:src/renderer/assets/preloadStartupAssets.ts#StartupPreloadProgress",
         "symbol:src/renderer/assets/preloadStartupAssets.ts#StartupPreloadStepId",
+        "symbol:src/renderer/assets/preloadStartupAssets.ts#unfinishedSceneRasterUrls",
         "symbol:src/renderer/assets/preloadStartupAssets.ts#warmCardIllustrationsInBackground",
         "symbol:src/renderer/assets/preloadStartupAssets.ts#warmModePosterRasterImagesInBackground"
       ],
@@ -26233,7 +26238,7 @@
       "path": "src/renderer/audio/preloadAudioBuffers.test.ts",
       "layer": "renderer",
       "role": "test",
-      "lineCount": 169,
+      "lineCount": 208,
       "imports": [
         "file:src/renderer/audio/preloadAudioBuffers.ts"
       ],
@@ -26245,12 +26250,13 @@
       "path": "src/renderer/audio/preloadAudioBuffers.ts",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 93,
+      "lineCount": 112,
       "imports": [
         "file:src/shared/run-number-guards.ts"
       ],
       "exports": [
-        "symbol:src/renderer/audio/preloadAudioBuffers.ts#preloadAudioBuffers"
+        "symbol:src/renderer/audio/preloadAudioBuffers.ts#preloadAudioBuffers",
+        "symbol:src/renderer/audio/preloadAudioBuffers.ts#unfinishedAudioPreloadUrls"
       ],
       "testedBy": [
         "file:src/renderer/audio/preloadAudioBuffers.test.ts"
@@ -55631,8 +55637,8 @@
       "name": "default",
       "kind": "ExportAssignment",
       "file": "src/renderer/App.tsx",
-      "line": 573,
-      "endLine": 573
+      "line": 575,
+      "endLine": 575
     },
     {
       "id": "symbol:src/renderer/assets/assetDropInReadiness.ts#ASSET_DROP_IN_CATEGORIES",
@@ -55683,92 +55689,116 @@
       "endLine": 95
     },
     {
+      "id": "symbol:src/renderer/assets/preloadRunAssets.ts#noteRunBoardReleased",
+      "name": "noteRunBoardReleased",
+      "kind": "value",
+      "file": "src/renderer/assets/preloadRunAssets.ts",
+      "line": 153,
+      "endLine": 158
+    },
+    {
       "id": "symbol:src/renderer/assets/preloadRunAssets.ts#preloadRunAssets",
       "name": "preloadRunAssets",
       "kind": "value",
       "file": "src/renderer/assets/preloadRunAssets.ts",
-      "line": 127,
-      "endLine": 158
+      "line": 164,
+      "endLine": 207
     },
     {
       "id": "symbol:src/renderer/assets/preloadRunAssets.ts#resetRunAssetPreloadForTests",
       "name": "resetRunAssetPreloadForTests",
       "kind": "value",
       "file": "src/renderer/assets/preloadRunAssets.ts",
-      "line": 160,
-      "endLine": 165
+      "line": 209,
+      "endLine": 217
     },
     {
       "id": "symbol:src/renderer/assets/preloadRunAssets.ts#RUN_ASSET_STEP_CAP_MS",
       "name": "RUN_ASSET_STEP_CAP_MS",
       "kind": "value",
       "file": "src/renderer/assets/preloadRunAssets.ts",
-      "line": 54,
-      "endLine": 54
+      "line": 55,
+      "endLine": 55
     },
     {
       "id": "symbol:src/renderer/assets/preloadRunAssets.ts#RUN_ASSET_STEP_TOTAL",
       "name": "RUN_ASSET_STEP_TOTAL",
       "kind": "value",
       "file": "src/renderer/assets/preloadRunAssets.ts",
-      "line": 51,
-      "endLine": 51
+      "line": 52,
+      "endLine": 52
     },
     {
       "id": "symbol:src/renderer/assets/preloadRunAssets.ts#RunAssetProgress",
       "name": "RunAssetProgress",
       "kind": "interface",
       "file": "src/renderer/assets/preloadRunAssets.ts",
-      "line": 35,
-      "endLine": 40
+      "line": 36,
+      "endLine": 41
+    },
+    {
+      "id": "symbol:src/renderer/assets/preloadRunAssets.ts#runAssetRelease",
+      "name": "runAssetRelease",
+      "kind": "value",
+      "file": "src/renderer/assets/preloadRunAssets.ts",
+      "line": 150,
+      "endLine": 150
+    },
+    {
+      "id": "symbol:src/renderer/assets/preloadRunAssets.ts#RunAssetRelease",
+      "name": "RunAssetRelease",
+      "kind": "interface",
+      "file": "src/renderer/assets/preloadRunAssets.ts",
+      "line": 136,
+      "endLine": 144
     },
     {
       "id": "symbol:src/renderer/assets/preloadRunAssets.ts#runAssetsReady",
       "name": "runAssetsReady",
       "kind": "value",
       "file": "src/renderer/assets/preloadRunAssets.ts",
-      "line": 121,
-      "endLine": 121
+      "line": 126,
+      "endLine": 126
     },
     {
       "id": "symbol:src/renderer/assets/preloadRunAssets.ts#RunAssetStepId",
       "name": "RunAssetStepId",
       "kind": "type",
       "file": "src/renderer/assets/preloadRunAssets.ts",
-      "line": 33,
-      "endLine": 33
+      "line": 34,
+      "endLine": 34
     },
     {
       "id": "symbol:src/renderer/assets/preloadRunAssets.ts#subscribeRunAssetProgress",
       "name": "subscribeRunAssetProgress",
       "kind": "value",
       "file": "src/renderer/assets/preloadRunAssets.ts",
-      "line": 113,
-      "endLine": 119
+      "line": 117,
+      "endLine": 123
     },
     {
       "id": "symbol:src/renderer/assets/preloadStartupAssets.ts#preloadModePosterRasterImages",
       "name": "preloadModePosterRasterImages",
       "kind": "value",
       "file": "src/renderer/assets/preloadStartupAssets.ts",
-      "line": 170,
-      "endLine": 173
+      "line": 182,
+      "endLine": 185
     },
     {
       "id": "symbol:src/renderer/assets/preloadStartupAssets.ts#preloadRelicArtImages",
       "name": "preloadRelicArtImages",
       "kind": "value",
       "file": "src/renderer/assets/preloadStartupAssets.ts",
-      "line": 157,
-      "endLine": 168
+      "line": 178,
+      "endLine": 180
     },
     {
       "id": "symbol:src/renderer/assets/preloadStartupAssets.ts#preloadStartupCriticalAssets",
       "name": "preloadStartupCriticalAssets",
       "kind": "value",
       "file": "src/renderer/assets/preloadStartupAssets.ts",
-      "line": 258,
-      "endLine": 291
+      "line": 270,
+      "endLine": 303
     },
     {
       "id": "symbol:src/renderer/assets/preloadStartupAssets.ts#preloadUiRasterImages",
@@ -55783,64 +55813,72 @@
       "name": "preloadUiRasterImagesFully",
       "kind": "value",
       "file": "src/renderer/assets/preloadStartupAssets.ts",
-      "line": 139,
-      "endLine": 151
+      "line": 168,
+      "endLine": 172
     },
     {
       "id": "symbol:src/renderer/assets/preloadStartupAssets.ts#resetStartupAssetPreloadStateForTests",
       "name": "resetStartupAssetPreloadStateForTests",
       "kind": "value",
       "file": "src/renderer/assets/preloadStartupAssets.ts",
-      "line": 204,
-      "endLine": 211
+      "line": 216,
+      "endLine": 223
     },
     {
       "id": "symbol:src/renderer/assets/preloadStartupAssets.ts#STARTUP_PRELOAD_INITIAL_LABEL",
       "name": "STARTUP_PRELOAD_INITIAL_LABEL",
       "kind": "value",
       "file": "src/renderer/assets/preloadStartupAssets.ts",
-      "line": 235,
-      "endLine": 235
+      "line": 247,
+      "endLine": 247
     },
     {
       "id": "symbol:src/renderer/assets/preloadStartupAssets.ts#STARTUP_PRELOAD_STEP_TOTAL",
       "name": "STARTUP_PRELOAD_STEP_TOTAL",
       "kind": "value",
       "file": "src/renderer/assets/preloadStartupAssets.ts",
-      "line": 237,
-      "endLine": 237
+      "line": 249,
+      "endLine": 249
     },
     {
       "id": "symbol:src/renderer/assets/preloadStartupAssets.ts#StartupPreloadProgress",
       "name": "StartupPreloadProgress",
       "kind": "interface",
       "file": "src/renderer/assets/preloadStartupAssets.ts",
-      "line": 216,
-      "endLine": 223
+      "line": 228,
+      "endLine": 235
     },
     {
       "id": "symbol:src/renderer/assets/preloadStartupAssets.ts#StartupPreloadStepId",
       "name": "StartupPreloadStepId",
       "kind": "type",
       "file": "src/renderer/assets/preloadStartupAssets.ts",
-      "line": 214,
-      "endLine": 214
+      "line": 226,
+      "endLine": 226
+    },
+    {
+      "id": "symbol:src/renderer/assets/preloadStartupAssets.ts#unfinishedSceneRasterUrls",
+      "name": "unfinishedSceneRasterUrls",
+      "kind": "value",
+      "file": "src/renderer/assets/preloadStartupAssets.ts",
+      "line": 120,
+      "endLine": 120
     },
     {
       "id": "symbol:src/renderer/assets/preloadStartupAssets.ts#warmCardIllustrationsInBackground",
       "name": "warmCardIllustrationsInBackground",
       "kind": "value",
       "file": "src/renderer/assets/preloadStartupAssets.ts",
-      "line": 189,
-      "endLine": 202
+      "line": 201,
+      "endLine": 214
     },
     {
       "id": "symbol:src/renderer/assets/preloadStartupAssets.ts#warmModePosterRasterImagesInBackground",
       "name": "warmModePosterRasterImagesInBackground",
       "kind": "value",
       "file": "src/renderer/assets/preloadStartupAssets.ts",
-      "line": 175,
-      "endLine": 187
+      "line": 187,
+      "endLine": 199
     },
     {
       "id": "symbol:src/renderer/assets/ui/index.ts#getUiArtRows",
@@ -56799,8 +56837,16 @@
       "name": "preloadAudioBuffers",
       "kind": "value",
       "file": "src/renderer/audio/preloadAudioBuffers.ts",
-      "line": 30,
-      "endLine": 92
+      "line": 39,
+      "endLine": 111
+    },
+    {
+      "id": "symbol:src/renderer/audio/preloadAudioBuffers.ts#unfinishedAudioPreloadUrls",
+      "name": "unfinishedAudioPreloadUrls",
+      "kind": "value",
+      "file": "src/renderer/audio/preloadAudioBuffers.ts",
+      "line": 33,
+      "endLine": 33
     },
     {
       "id": "symbol:src/renderer/audio/realmAmbientBed.ts#REALM_BED_ENABLED",
@@ -103880,6 +103926,12 @@
       "kind": "exports"
     },
     {
+      "id": "exports:src/renderer/assets/preloadRunAssets.ts->symbol:src/renderer/assets/preloadRunAssets.ts#noteRunBoardReleased",
+      "source": "file:src/renderer/assets/preloadRunAssets.ts",
+      "target": "symbol:src/renderer/assets/preloadRunAssets.ts#noteRunBoardReleased",
+      "kind": "exports"
+    },
+    {
       "id": "exports:src/renderer/assets/preloadRunAssets.ts->symbol:src/renderer/assets/preloadRunAssets.ts#preloadRunAssets",
       "source": "file:src/renderer/assets/preloadRunAssets.ts",
       "target": "symbol:src/renderer/assets/preloadRunAssets.ts#preloadRunAssets",
@@ -103907,6 +103959,18 @@
       "id": "exports:src/renderer/assets/preloadRunAssets.ts->symbol:src/renderer/assets/preloadRunAssets.ts#RunAssetProgress",
       "source": "file:src/renderer/assets/preloadRunAssets.ts",
       "target": "symbol:src/renderer/assets/preloadRunAssets.ts#RunAssetProgress",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/assets/preloadRunAssets.ts->symbol:src/renderer/assets/preloadRunAssets.ts#runAssetRelease",
+      "source": "file:src/renderer/assets/preloadRunAssets.ts",
+      "target": "symbol:src/renderer/assets/preloadRunAssets.ts#runAssetRelease",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/assets/preloadRunAssets.ts->symbol:src/renderer/assets/preloadRunAssets.ts#RunAssetRelease",
+      "source": "file:src/renderer/assets/preloadRunAssets.ts",
+      "target": "symbol:src/renderer/assets/preloadRunAssets.ts#RunAssetRelease",
       "kind": "exports"
     },
     {
@@ -103985,6 +104049,12 @@
       "id": "exports:src/renderer/assets/preloadStartupAssets.ts->symbol:src/renderer/assets/preloadStartupAssets.ts#StartupPreloadStepId",
       "source": "file:src/renderer/assets/preloadStartupAssets.ts",
       "target": "symbol:src/renderer/assets/preloadStartupAssets.ts#StartupPreloadStepId",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/assets/preloadStartupAssets.ts->symbol:src/renderer/assets/preloadStartupAssets.ts#unfinishedSceneRasterUrls",
+      "source": "file:src/renderer/assets/preloadStartupAssets.ts",
+      "target": "symbol:src/renderer/assets/preloadStartupAssets.ts#unfinishedSceneRasterUrls",
       "kind": "exports"
     },
     {
@@ -104717,6 +104787,12 @@
       "id": "exports:src/renderer/audio/preloadAudioBuffers.ts->symbol:src/renderer/audio/preloadAudioBuffers.ts#preloadAudioBuffers",
       "source": "file:src/renderer/audio/preloadAudioBuffers.ts",
       "target": "symbol:src/renderer/audio/preloadAudioBuffers.ts#preloadAudioBuffers",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/audio/preloadAudioBuffers.ts->symbol:src/renderer/audio/preloadAudioBuffers.ts#unfinishedAudioPreloadUrls",
+      "source": "file:src/renderer/audio/preloadAudioBuffers.ts",
+      "target": "symbol:src/renderer/audio/preloadAudioBuffers.ts#unfinishedAudioPreloadUrls",
       "kind": "exports"
     },
     {
@@ -138580,6 +138656,12 @@
       "id": "imports:src/renderer/assets/preloadRunAssets.ts->src/renderer/audio/gameplayMusic.ts",
       "source": "file:src/renderer/assets/preloadRunAssets.ts",
       "target": "file:src/renderer/audio/gameplayMusic.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/assets/preloadRunAssets.ts->src/renderer/audio/preloadAudioBuffers.ts",
+      "source": "file:src/renderer/assets/preloadRunAssets.ts",
+      "target": "file:src/renderer/audio/preloadAudioBuffers.ts",
       "kind": "imports"
     },
     {

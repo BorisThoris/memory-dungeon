@@ -289,6 +289,43 @@ describe('preloadStartupCriticalAssets', () => {
         });
     });
 
+    it('counts a queued scene raster unfinished until it lands or fails, a timed-out one included', async () => {
+        // Images that wait to be told: the run preload's workers move on from one only by its timeout.
+        const held: Array<{ url: string; image: { onload: (() => void) | null; onerror: (() => void) | null } }> = [];
+        class HeldImage {
+            decoding = 'auto';
+            onerror: (() => void) | null = null;
+            onload: (() => void) | null = null;
+            set src(value: string) {
+                held.push({ url: value, image: this });
+            }
+        }
+        vi.stubGlobal('Image', HeldImage);
+        Object.defineProperty(window, 'Image', { configurable: true, value: HeldImage });
+        const { preloadRelicArtImages, unfinishedSceneRasterUrls } = await import('./preloadStartupAssets');
+        const { getRelicArtUrls } = await import('./ui/relics/relicArt');
+        const urls = getRelicArtUrls();
+        expect(urls.length).toBeGreaterThan(3);
+
+        const done = preloadRelicArtImages(5);
+        // Every queued file is unfinished from the start, the ones no worker has asked for yet included.
+        expect(new Set(unfinishedSceneRasterUrls())).toEqual(new Set(urls));
+        await Promise.resolve();
+        expect(held.map((entry) => entry.url)).toEqual(urls.slice(0, 2));
+        held[0]?.image.onload?.();
+        held[1]?.image.onerror?.();
+        expect(unfinishedSceneRasterUrls()).not.toContain(urls[0]);
+        expect(unfinishedSceneRasterUrls()).not.toContain(urls[1]);
+        // The rest time out unanswered: the preload ends, and they are still on their way.
+        await done;
+        expect(held).toHaveLength(urls.length);
+        expect(new Set(unfinishedSceneRasterUrls())).toEqual(new Set(urls.slice(2)));
+        // One that lands after its timeout is finished then.
+        held[2]?.image.onload?.();
+        expect(unfinishedSceneRasterUrls()).not.toContain(urls[2]);
+        expect(unfinishedSceneRasterUrls()).toHaveLength(urls.length - 3);
+    });
+
     it('falls back to timer warmups when requestIdleCallback throws', async () => {
         Object.defineProperty(window, 'requestIdleCallback', {
             configurable: true,

@@ -42,7 +42,7 @@ import { useAppStore } from './store/useAppStore';
 import { hasDesktopBridge } from './desktop-client';
 import { hardwareBackApplies, useHardwareBack } from './hooks/useHardwareBack';
 import { setVibrationEnabled } from './input/vibrationSwitch';
-import { preloadRunAssets } from './assets/preloadRunAssets';
+import { noteRunBoardReleased, preloadRunAssets } from './assets/preloadRunAssets';
 import { getNavigationShellChromeContract } from './store/navigationModel';
 import { summarizeReplayRecord, type ReplayRecordSummary } from '../shared/replay-record';
 
@@ -57,6 +57,8 @@ export const APP_MAIN_LANDMARK_ID = 'app-main';
  */
 const GameScreen = lazy(async () => {
     const [module] = await Promise.all([import('./components/GameScreen'), preloadRunAssets()]);
+    // From here the board is on its way, and nothing new may be fetched for it (`e2e/asset-streaming.spec.ts`).
+    noteRunBoardReleased();
     // The first floor's card textures, drawn while the loading screen still covers the board (the
     // GPU half runs in `TileBoardScene` before its first frame). Imported here, not at the top, so
     // three.js stays in the gameplay chunk.

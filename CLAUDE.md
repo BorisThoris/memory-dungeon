@@ -90,7 +90,10 @@ weather strikes in the background, and gold lies where it fell.
 - **Nothing streams in play** (`src/renderer/assets/preloadRunAssets.ts`, `e2e/asset-streaming.spec.ts`):
   card art, tiles, scene art, every sound, the music and every font face load at boot and the run's
   loading screen waits on them. A new asset a run uses must join that preload, or the e2e test that
-  holds post-board asset requests to zero fails.
+  holds asset requests to zero fails. Its window opens when the loading screen lets the board mount
+  (`noteRunBoardReleased`). On a loaded machine a step can hit its 12 s cap (`runAssetRelease`,
+  logged as `run-asset cap`). The test then excuses only what that step's queue had not yet brought
+  in, each file once.
 - **How to add a mechanic now: a mechanic block** ([`MECHANIC_BLOCKS.md`](docs/internal-wiki/MECHANIC_BLOCKS.md)).
   1. `yarn new:mechanic <family>.<name> [--mutator <MutatorId>]` writes `src/mechanics/<name>/mechanic.ts`
      and `hall.ts`.
