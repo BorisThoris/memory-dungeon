@@ -16,7 +16,7 @@ export interface SaveFieldPolicy {
     recoveryPolicy: string;
 }
 
-export const SAVE_FIELD_POLICY_VERSION = 'save-224-v11';
+export const SAVE_FIELD_POLICY_VERSION = 'save-224-v12';
 
 const SAVE_FIELD_POLICIES: readonly SaveFieldPolicy[] = [
     {
@@ -116,6 +116,14 @@ const SAVE_FIELD_POLICIES: readonly SaveFieldPolicy[] = [
         migrationRequiredWhenChanged: true,
         recoveryPolicy:
             'A profile without the record reads as no run ended yet; a damaged entry is dropped, a damaged total reads as what the kept history shows, and the history keeps the last fifty ends.'
+    },
+    {
+        field: 'playerStats.playtestRuns',
+        scope: 'persisted_save',
+        owner: 'PlayerStatsPersisted',
+        migrationRequiredWhenChanged: true,
+        recoveryPolicy:
+            'A profile without the list reads as no recorded run (older runs are not reconstructed); a damaged run, relic or trigger row is dropped, and the list keeps the last thirty runs.'
     },
     {
         field: 'settings.cameraViewportModePreference',

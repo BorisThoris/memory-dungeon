@@ -518,7 +518,7 @@ describe('save normalization', () => {
     it('documents which persisted fields require save migrations', () => {
         const policies = getSaveFieldPolicies();
 
-        expect(SAVE_FIELD_POLICY_VERSION).toBe('save-224-v11');
+        expect(SAVE_FIELD_POLICY_VERSION).toBe('save-224-v12');
         expect(policies.map((policy) => policy.field)).toEqual([
             'runHistory',
             'runHistory.shareKey',
@@ -533,6 +533,7 @@ describe('save normalization', () => {
             'playerStats.sharpFloors',
             'playerStats.feverFloors',
             'playerStats.replayRecord',
+            'playerStats.playtestRuns',
             'settings.cameraViewportModePreference',
             'settings.pairProximityHintsEnabled',
             'settings.dailyMusicEnabled'

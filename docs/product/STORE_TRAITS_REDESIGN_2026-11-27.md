@@ -267,6 +267,13 @@ worth remembering, because the player's build pays for it.
 
 ST-8's headline number is read from each tester's own save, not from memory: the replay record (`src/shared/replay-record.ts`, `playerStats.replayRecord`) counts every finished run the profile records (a test-pace run or a pass-and-play table records none), the ones followed by another run (in the same session, within ten minutes, straight from the results screen) and the median seconds to the next run, and shows "Runs started again" on the Profile's Recent runs tab and on the e2e seam (`window.__memoryDungeonE2e.replayRecord()`).
 
+**ST-8 is runnable without a developer (2026-12-03).** Each recorded run now keeps its relics with rarity, every relic's
+triggers by floor and how it ended (`src/shared/playtest-run-log.ts`, `playerStats.playtestRuns`, the last 30 runs), and
+Settings > About > Move progress > **Copy playtest report** copies a text plus a JSON block with that and the replay
+record (`src/shared/playtest-report.ts`; `e2e/playtest-report.spec.ts` plays a run and checks the report against the
+save). The steps, a printable score sheet and how to read the report for R6 and R13 are in
+[`PLAYTEST_KIT_RESEARCH_RULES.md`](PLAYTEST_KIT_RESEARCH_RULES.md). What is left is finding the players.
+
 **ST-1 and ST-2 result (rules 111, 2026-11-28, `scarce-gold-rules.ts`).** ST-1's report (`scripts/soak-economy-report.ts`,
 printed by `yarn soak` and `--ablate-store`) split the rules-110 gold by source: about 54% came from the board (the
 realm's harvests, vine cuts, douses and reactions, about 30 gold a floor), 37-40% from the floor clear, 5% from the

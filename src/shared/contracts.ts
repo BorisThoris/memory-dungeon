@@ -207,6 +207,16 @@ export interface RelicTrigger {
     /** The cards it acted on, when it acted on cards. */
     readonly tileIds?: readonly string[];
 }
+/**
+ * How often one relic fired on one floor of a run, and how much it did in all (`relic-trigger-log.ts`). The trigger
+ * log is a feed of the last twelve; this is the run's whole count, kept so a playtest can read each floor afterwards.
+ */
+export interface RelicTriggerTotal {
+    readonly floor: number;
+    readonly id: RelicId;
+    readonly times: number;
+    readonly amount: number;
+}
 /** A fusion of two relics that grow (`snowball-relic-rules.ts`, rules 102). */
 export type FusionId = 'twin_hearts' | 'gilded_heart' | 'storm_crown' | 'compound_coin';
 export type FeaturedObjectiveId = 'scholar_style' | 'cursed_last' | 'flip_par' | 'amplified_reaction' | 'calm_reaction';
@@ -1213,6 +1223,8 @@ export interface RunState {
     relicPoolRunState?: Partial<Record<RelicId, { count?: number; tileIds?: string[]; armed?: boolean }>>;
     /** The last relic triggers (`relic-trigger-log.ts`, rules 109), newest last: what the board shows firing. */
     relicTriggers?: readonly RelicTrigger[];
+    /** Every relic trigger of the run counted by floor and relic (`relic-trigger-log.ts`): what the playtest report reads. */
+    relicTriggerTotals?: readonly RelicTriggerTotal[];
     /** The floor whose stop sold a life at what the player held (`run-store-rules.ts`, rules 109, R11): once a stop. */
     storeMercyFloor?: number;
     /** Every stop a real choice (`stop-choice-rules.ts`, rules 113): rerolls made at the stop now open. Reset as a stop opens. */
@@ -1384,6 +1396,25 @@ export interface PlayerStatsPersisted {
     descent?: DescentRecordPersisted;
     /** Voluntary replay (R13, `replay-record.ts`); absent on an older profile and read as empty. */
     replayRecord?: ReplayRecordPersisted;
+    /** The playtest's per-run record (`playtest-run-log.ts`, ST-8): the last thirty recorded runs; absent on an older profile. */
+    playtestRuns?: PlaytestRunRecordPersisted[];
+}
+
+/**
+ * One recorded run as the playtest report reads it (`playtest-run-log.ts`): written as the run ends, because the run
+ * state it is read from is gone afterwards. Nothing personal: no seed, no share key, no session id.
+ */
+export interface PlaytestRunRecordPersisted {
+    /** Epoch milliseconds the run ended: the same instant as its replay-record end, so the two are joined exactly. */
+    endedAtMs: number;
+    rulesVersion: number;
+    floorsReached: number;
+    /** How the run ended (`RunEndReason`), or 'unknown'. */
+    endReason: string;
+    /** The relics held at the end, with the rarity each was found at. */
+    relics: { id: string; rarity: string }[];
+    /** Every relic's triggers by floor, sold relics included. */
+    triggers: { floor: number; id: string; times: number; amount: number }[];
 }
 
 /** One counted run end, and the run that followed it, if one has (`replay-record.ts`). */

@@ -830,6 +830,28 @@
     outline-offset: 2px;
 }
 
+/* The playtest report's text, left on the page to select when the clipboard refuses. */
+.playtestReport {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 44rem;
+    margin: 0.4rem 0.2rem;
+    padding: 0.5rem 0.6rem;
+    border: 1px solid color-mix(in srgb, var(--margin-paper) 28%, transparent);
+    border-radius: 4px;
+    background: color-mix(in srgb, var(--margin-paper) 4%, transparent);
+    color: var(--margin-paper-soft);
+    font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+    font-size: 0.78rem;
+    line-height: 1.4;
+    resize: vertical;
+}
+
+.playtestReport:focus-visible {
+    outline: 2px solid var(--margin-gold);
+    outline-offset: 2px;
+}
+
 /* ------------------------------------------------------------------ the foot rule */
 .footer {
     flex-shrink: 0;

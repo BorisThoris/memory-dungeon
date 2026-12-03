@@ -1,4 +1,6 @@
-import type { SaveData } from '../../shared/contracts';
+import type { RunState, SaveData } from '../../shared/contracts';
+import { buildPlaytestRunRecord } from '../../shared/playtest-report';
+import { appendPlaytestRun } from '../../shared/playtest-run-log';
 import { normalizeReplayRecord, recordReplayRunEnd, recordReplayRunStart } from '../../shared/replay-record';
 
 /**
@@ -20,6 +22,20 @@ export const withReplayRunEnd = (save: SaveData, nowMs: number = Date.now()): Sa
         encorePairKeysLastRun: save.playerStats?.encorePairKeysLastRun ?? [],
         ...save.playerStats,
         replayRecord: recordReplayRunEnd(save.playerStats?.replayRecord, { nowMs, sessionId: SESSION_ID })
+    }
+});
+
+/**
+ * The save with the ended run's playtest record (`playtest-run-log.ts`, ST-8): its relics and their triggers by floor,
+ * at `endedAtMs`, the instant its replay-record end was written with.
+ */
+export const withPlaytestRun = (save: SaveData, run: RunState, endedAtMs: number): SaveData => ({
+    ...save,
+    playerStats: {
+        bestFloorNoPowers: save.playerStats?.bestFloorNoPowers ?? 0,
+        encorePairKeysLastRun: save.playerStats?.encorePairKeysLastRun ?? [],
+        ...save.playerStats,
+        playtestRuns: appendPlaytestRun(save.playerStats?.playtestRuns, buildPlaytestRunRecord(run, endedAtMs))
     }
 });
 

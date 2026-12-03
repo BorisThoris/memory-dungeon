@@ -48,7 +48,15 @@ export const ABOUT_COPY = {
         tr`The imported profile (best score ${bestScore.toLocaleString('en')}) replaces everything on this device, and any run in progress here is dropped. This cannot be undone.`,
     importConfirm: tr.s('Replace it'),
     importCancel: tr.s('Keep mine'),
-    importDone: tr.s('Progress imported.')
+    importDone: tr.s('Progress imported.'),
+    // The playtest report (ST-8, `playtest-report.ts`): the facilitator copies it from here; nothing is sent anywhere.
+    playtestTitle: tr.s('Playtest report'),
+    playtestLead:
+        tr.s('For playtests: copies a summary of your recorded runs (floors reached, relics and when they fired, whether you played again). Nothing personal is in it and nothing is sent.'),
+    playtestAction: tr.s('Copy playtest report'),
+    playtestCopied: tr.s('Copied. You can paste it now.'),
+    playtestCopyFailed: tr.s('Could not copy. Select the text below and copy it.'),
+    playtestTextLabel: tr.s('Playtest report text')
 } as const;
 
 export const CREDIT_GROUPS: readonly CreditGroup[] = [

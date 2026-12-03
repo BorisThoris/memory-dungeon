@@ -170,6 +170,32 @@ describe('About: credits, licences, the privacy policy and deleting progress', (
         expect(await screen.findByText('Progress imported.')).toBeInTheDocument();
     });
 
+    it('copies the playtest report and leaves its text on the page, even when the clipboard refuses', async () => {
+        const save = createDefaultSaveData();
+        useAppStore.setState({
+            saveData: {
+                ...save,
+                playerStats: {
+                    ...save.playerStats!,
+                    playtestRuns: [{ endedAtMs: 0, rulesVersion: 116, floorsReached: 3, endReason: 'miss_budget', relics: [{ id: 'tallow_candle', rarity: 'uncommon' }], triggers: [{ floor: 2, id: 'tallow_candle', times: 2, amount: 4 }] }]
+                }
+            }
+        });
+        const user = userEvent.setup();
+        render(<SettingsScreen presentation="page" />);
+        await user.click(screen.getByRole('button', { name: /about/i }));
+        await user.click(screen.getByRole('button', { name: /^move progress$/i }));
+        const writeText = vi.fn().mockRejectedValue(new Error('refused'));
+        Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText } });
+        await user.click(screen.getByTestId('settings-playtest-report-copy'));
+        const text = (screen.getByTestId('settings-playtest-report-text') as HTMLTextAreaElement).value;
+        expect(text).toContain('reached floor 3 - ran out of misses');
+        expect(text).toContain('F2: Tallow Candle x2');
+        expect(writeText).toHaveBeenCalledWith(text);
+        expect(await screen.findByTestId('settings-playtest-report-status')).toHaveTextContent('Could not copy');
+        useAppStore.setState({ saveData: save });
+    });
+
     it('does not offer it in the middle of a run', async () => {
         useAppStore.setState({ run: { status: 'playing' } as never });
         const user = userEvent.setup();

@@ -44,6 +44,8 @@ import OverlayModal from './OverlayModal';
 import { ABOUT_COPY, CREDIT_GROUPS, PRIVACY_POLICY_URL, SOFTWARE_LICENCES } from '../copy/aboutCopy';
 import { buildSupportMailto, currentSupportContext } from '../supportReport';
 import { downloadSaveExport, parseSaveExport } from '../saveTransfer';
+import { buildPlaytestReport } from '../../shared/playtest-report';
+import { useCopyToClipboard } from '../hooks/useCopyToClipboard';
 import { DEFAULT_KEY_BINDINGS, keyCodeLabel } from '../../shared/key-bindings';
 import { KEY_BINDINGS_COPY } from '../copy/keyBindingsCopy';
 import { PATCH_NOTES, PATCH_NOTES_COPY } from '../copy/patchNotesCopy';
@@ -119,6 +121,8 @@ const SettingsScreen = ({ presentation = 'page' }: SettingsScreenProps) => {
     const [progressDeleted, setProgressDeleted] = useState(false);
     const [importCandidate, setImportCandidate] = useState<SaveData | null>(null);
     const [transferNote, setTransferNote] = useState<string | null>(null);
+    const [playtestReportText, setPlaytestReportText] = useState<string | null>(null);
+    const { copy: copyPlaytestReport, state: playtestCopyState } = useCopyToClipboard();
     const [activeSubsection, setActiveSubsection] = useState<SettingsSubsection>(
         DEFAULT_SUBSECTION_BY_CATEGORY.gameplay
     );
@@ -820,6 +824,48 @@ const SettingsScreen = ({ presentation = 'page' }: SettingsScreenProps) => {
                                                     <p className={styles.headerCopy} data-testid="settings-transfer-note" role="status">
                                                         {transferNote}
                                                     </p>
+                                                ) : null}
+                                            </SettingsSection>
+                                        ) : null}
+
+                                        {/*
+                                         * The playtest report (ST-8, `playtest-report.ts`): one press copies it, and the
+                                         * text stays on the page so a refused clipboard still leaves it to select.
+                                         */}
+                                        {activeCategory === 'about' && showSubsection('transfer') ? (
+                                            <SettingsSection title={ABOUT_COPY.playtestTitle}>
+                                                <p className={styles.headerCopy}>{ABOUT_COPY.playtestLead}</p>
+                                                <button
+                                                    className={styles.word}
+                                                    data-testid="settings-playtest-report-copy"
+                                                    onClick={() => {
+                                                        playUiClick();
+                                                        const report = buildPlaytestReport(saveData, { nowMs: Date.now() });
+                                                        setPlaytestReportText(report.text);
+                                                        copyPlaytestReport(report.text);
+                                                    }}
+                                                    type="button"
+                                                >
+                                                    {ABOUT_COPY.playtestAction}
+                                                </button>
+                                                {playtestReportText !== null ? (
+                                                    <>
+                                                        {playtestCopyState !== 'idle' ? (
+                                                            <p className={styles.headerCopy} data-testid="settings-playtest-report-status" role="status">
+                                                                {playtestCopyState === 'copied' ? ABOUT_COPY.playtestCopied : ABOUT_COPY.playtestCopyFailed}
+                                                            </p>
+                                                        ) : null}
+                                                        <textarea
+                                                            aria-label={ABOUT_COPY.playtestTextLabel}
+                                                            className={styles.playtestReport}
+                                                            data-testid="settings-playtest-report-text"
+                                                            onFocus={(event) => event.currentTarget.select()}
+                                                            readOnly
+                                                            rows={10}
+                                                            spellCheck={false}
+                                                            value={playtestReportText}
+                                                        />
+                                                    </>
                                                 ) : null}
                                             </SettingsSection>
                                         ) : null}

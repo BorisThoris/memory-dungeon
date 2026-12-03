@@ -1,6 +1,7 @@
 import { FEAT_IDS, FEAT_OPTION_IDS, featOptionTag, featTag } from './feat-unlocks';
 import { ENDLESS_UNLOCK_TAG, normalizeDescentRecord } from './descent-record';
 import { normalizeReplayRecord } from './replay-record';
+import { normalizePlaytestRuns } from './playtest-run-log';
 import {
     MUTATOR_IDS,
     RESOLVE_DELAY_MULTIPLIER_MIN,
@@ -638,7 +639,9 @@ export const normalizeSaveData = (input?: SaveDataNormalizationInput | null): Sa
             // The Descent (DGE-031): kept only when the save carries one, read back whole.
             ...(psIn.descent !== undefined ? { descent: normalizeDescentRecord(psIn.descent) } : {}),
             // Voluntary replay (R13): kept only when the save carries one, a damaged entry dropped.
-            ...(psIn.replayRecord !== undefined ? { replayRecord: normalizeReplayRecord(psIn.replayRecord) } : {})
+            ...(psIn.replayRecord !== undefined ? { replayRecord: normalizeReplayRecord(psIn.replayRecord) } : {}),
+            // The playtest's per-run record (ST-8): kept only when the save carries one, a damaged run dropped.
+            ...(psIn.playtestRuns !== undefined ? { playtestRuns: normalizePlaytestRuns(psIn.playtestRuns) } : {})
         },
         unlocks: normalizeUnlocks(input.unlocks),
         powersFtueSeen: typeof input.powersFtueSeen === 'boolean' ? input.powersFtueSeen : defaults.powersFtueSeen ?? false

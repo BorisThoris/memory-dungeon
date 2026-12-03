@@ -11,6 +11,59 @@ simulated player can pass them. This kit turns each into a number from a session
 - A normal build at normal pace: not the test deployment and not `?pace=fast`, since test-pace runs record no replays.
 - One session each, about 45 minutes. The facilitator watches and does not explain. Each player keeps their own save.
 - The facilitator writes on the score sheet below. Questions are read out word for word.
+- Nothing has to be switched on before the session. The game records every normal-pace run's relics, their triggers
+  by floor and whether another run followed, on the tester's device only; the facilitator copies it at the end (below).
+
+## Taking the report (after the session, about one minute, no devtools)
+
+The playtest report (`src/shared/playtest-report.ts`, added 2026-12-03) is everything R6 and R13 need from the save,
+as one block of text. It holds no name, account, seed or share key, and the game sends nothing anywhere.
+
+1. Let the run in front of the tester end (a run still in play, or put down to the menu, is not in the report: only a
+   run that reached its results screen counts, as for "runs started again").
+2. From the main menu (or the pause menu in a run) open **Settings**, choose **About**, then **Move progress**.
+3. Under **Playtest report**, press **Copy playtest report**. The game says "Copied" and shows the text in a box
+   underneath. If it says it could not copy, click into the box (it selects everything) and press Ctrl+C.
+4. Paste it into the session's message or document, labelled with the player id. Keep the whole text, including the
+   `json` block at the end: that block is what gets totalled across players.
+
+The control is not hidden behind a switch: it sits beside Export progress in Settings > About > Move progress, works the
+same on the web build and the desktop build, and reads only what the save keeps. An ordinary player who presses it gets
+a summary of their own runs and nothing else happens.
+
+The report keeps the last 30 recorded runs (the first line says how many of how many) and is recorded from the build
+of 2026-12-03 on: a run played on an older build has no relic lines. Test-pace runs (`?pace=fast`, the test site)
+record nothing, so play the normal build.
+
+## How to read the report
+
+```
+MEMORY DUNGEON PLAYTEST REPORT
+Made 2026-12-03 15:00 UTC on build rules 116.
+
+R13 runs started again: 1 of 2 (from results 1, same session 1, within 10 min 1, median 42 s to the next run).
+Runs in this report: 2 of 2 finished on this profile.
+
+Run 1 - 2026-12-03 13:40 UTC - rules 116 - reached floor 4 - ran out of misses
+  Relics held: Tallow Candle (uncommon), Second Wind (uncommon)
+  R6 triggers by floor:
+    F3: Tallow Candle x2
+    F4: Tallow Candle x1, Second Wind x1
+  Next run: started again after 42 s, from the results screen, same session
+```
+
+- **R13.** The "runs started again: N of M" line is the headline number for this player; add N and M across players for
+  the overall share. Each run's "Next run" line is the per-run answer for the score sheet: "started again after S s,
+  from the results screen" (yes, with seconds) or "no run started after it". Depth, the second number, is each run's
+  "reached floor".
+- **R6.** "R6 triggers by floor" lists every floor on which a held relic fired and how many times (x2 = twice on that
+  floor). For each floor the player was asked about, a relic listed there is a trigger to score noticed / not noticed;
+  a floor with no line had no trigger, and an answer naming a relic there is a false alarm, not a notice. A relic sold
+  at a stop still shows on the floors it fired before it went.
+- **R8.** "Relics held" is the list to rate fun and power for, with the rarity each was found at (from rules 116 a
+  ranked relic's rarity is its rank: a rare Long Look is rank 3).
+- The `json` block carries the same numbers with relic ids (`replay.runsStartedAgain`, `replay.runsEnded`,
+  `runs[].triggers[]` with `floor`, `id`, `times` and `amount`, `runs[].nextRun`), for totalling in a sheet.
 
 ## R4: can a first-time player predict a relic from its text?
 
@@ -33,8 +86,8 @@ sized by how much it did).
 
 1. After each floor clear on which a held relic fired, ask before the next floor starts: "Did any of your relics do
    something on that floor? Which, and what?"
-2. Afterwards, compare the answers with the trigger log for that floor (read it from the save, or on the dev build
-   with `window.__memoryDungeonE2e`).
+2. Afterwards, compare the answers with that floor's line in the playtest report ("R6 triggers by floor", see
+   "Taking the report" below). No devtools: the report is copied from the tester's own build.
 3. Noticed = the player named the relic, or described its effect, for a floor on which it fired.
 
 A relic under 80% gets a bigger beat (its chip's size class in `relicTriggerFeedbackModel.ts`) or an on-board cue.
@@ -61,23 +114,81 @@ what the relic does for them, which is an R6 problem.
 
 - When a run ends, the facilitator says nothing and waits up to two minutes. Note whether the player starts another run
   and how long it takes.
-- After the session, read the player's save: Profile shows "Runs started again: N of M" (`src/shared/replay-record.ts`,
-  `playerStats.replayRecord`). It counts restarts from the results screen, from the menu, the same session and within
-  ten minutes. Take the numbers from the save, not from memory.
+- After the session, take the playtest report (below): its line "R13 runs started again: N of M" is the save's replay
+  record (`src/shared/replay-record.ts`, `playerStats.replayRecord`; Profile's Recent runs tab shows the same N of M).
+  It counts restarts from the results screen, from the menu, the same session and within ten minutes, and each run's
+  "Next run" line says how fast. Take the numbers from the report, not from memory.
 - Report N of M per player and overall, then depth (floors reached) as the second number.
 - Optional: the PENS questionnaire after the session (`PLAYER_RESEARCH_2026-11-27.md` names it as the validated
   measure of competence, autonomy and relatedness).
 
-## Score sheet (one per player)
+## Score sheet (print one page per player)
 
-| Item | Answer |
+Fill the R4, R6-asked and R8 columns during the session; fill the "from the report" columns afterwards from the
+playtest report. Questions are on the sheet so they are read word for word.
+
+**Player id:** ________ **Date:** ________ **Roguelite experience:** none / some / lots **Build:** web / desktop
+
+**R4 - before buying, per relic on the shelf:** "Without buying it, what do you think this does in play? When would
+you see it work?" (right = trigger and effect, half = one of them)
+
+| Stop | Relic | What the player said (short) | right / half / wrong |
+| --- | --- | --- | --- |
+| 1 | | | |
+| 1 | | | |
+| 1 | | | |
+| 2 | | | |
+| 2 | | | |
+| 2 | | | |
+
+**R6 - after each floor clear, before the next floor:** "Did any of your relics do something on that floor? Which,
+and what?"
+
+| Run | Floor | Player's answer (relic or effect) | From the report: relics fired on this floor | Noticed each? yes / no |
+| --- | --- | --- | --- | --- |
+| | | | | |
+| | | | | |
+| | | | | |
+| | | | | |
+| | | | | |
+| | | | | |
+
+**R8 - after the session, per relic held:** "How much did you enjoy having it?" (fun) and "How much did it help your
+run?" (power), 1 to 5.
+
+| Relic (and rarity, from the report) | Fun 1-5 | Power 1-5 |
+| --- | --- | --- |
+| | | |
+| | | |
+| | | |
+| | | |
+
+**R13 - when a run ends, say nothing and wait up to two minutes.**
+
+| Run | Seen: started another? yes / no, seconds | From the report: "Next run" | Reached floor |
+| --- | --- | --- | --- |
+| 1 | | | |
+| 2 | | | |
+| 3 | | | |
+
+From the report: **runs started again ____ of ____** (from results ____, same session ____, median ____ s).
+
+**ST-8:** "Which relic did you build around, and why?" ______________________________________________
+
+Report pasted and labelled with the player id: [ ]
+
+## The relics a player can meet (rules 116)
+
+Sampled from the rules-116 stop (`rollStoreStock`, 3,000 seeds, stops on floors 3 to 33, on and off a streak), so the
+facilitator can recognise each name on the shelf and in the report. 21 relics; the rest of the rules-114 pool is not
+shelved yet. Rarity is the shelf's: the four ranked relics (marked *) are offered at any rarity from rules 116, and
+their rarity is their rank (common 1, uncommon 2, rare 3).
+
+| Rarity | Relics |
 | --- | --- |
-| Player id, roguelite experience (none / some / lots) | |
-| R4: relic, prediction, right / half / wrong (one row per relic shown) | |
-| R6: floor, relic fired (from the log), noticed yes / no | |
-| R8: relic held, fun 1-5, power 1-5 | |
-| R13: runs ended, runs started again, seconds to restart, from results yes / no | |
-| Free comment: "Which relic did you build around, and why?" (ST-8's question) | |
+| Common | Cartographer's Pin, Cinder Heart, Conduit Coil, Deep Pockets*, Frenzy Dial, Gilded Chain*, Interest Coin, Lead Apron, Long Look*, Mend Thread |
+| Uncommon | Bone Heart, Gambler's Purse (only on a streak), Hot Streak, Moss Heart, Second Wind, Stasis Anchor, Tallow Candle*, Tide Heart |
+| Rare | Blood Price, Glass Crown, Minted Halo |
 
 ## Reporting
 
