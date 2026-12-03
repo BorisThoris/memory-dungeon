@@ -3,7 +3,7 @@
   "generator": "scripts/ai-repo-model.mjs",
   "repository": {
     "name": "memory-dungeon",
-    "trackedFileCount": 3739,
+    "trackedFileCount": 3740,
     "codeFileCount": 1569,
     "exportedSymbolCount": 5108,
     "contentItemCount": 16,
@@ -219,8 +219,8 @@
     {
       "path": "CLAUDE.md",
       "category": "other",
-      "bytes": 14923,
-      "sha256": "76274784bac94df52501046bce812e245af51b50dd5ccfa529228170fac5b450"
+      "bytes": 15030,
+      "sha256": "5932dcebca95c48504b235c6b781cbaa09da58490526202297c52b3aefd34623"
     },
     {
       "path": "CONTRIBUTING.md",
@@ -838,7 +838,7 @@
       "path": "docs/gameplay/GAMEPLAY_MECHANICS_CATALOG.auto-appendix.md",
       "category": "documentation",
       "bytes": 147777,
-      "sha256": "0fc8bf1ad3d1432610a90dae7d36ad0d7b71ce1acfe2f2bcf6dd6958fb7309fc"
+      "sha256": "787cac05086d45c62950bd3d7b4c5051bcc59116569379b2d303bd2da7fe33b1"
     },
     {
       "path": "docs/gameplay/GAMEPLAY_MECHANICS_CATALOG.md",
@@ -5571,8 +5571,8 @@
     {
       "path": "scripts/gate-cache.mjs",
       "category": "script",
-      "bytes": 14147,
-      "sha256": "51e0b2033a42663e5bf7ad664871146fbc2839d124c38dcbfd37dfd5f3fad7da"
+      "bytes": 14187,
+      "sha256": "90042772d6ad2383538ef57a0074a502b880a52d84d04401b5084258a50d29eb"
     },
     {
       "path": "scripts/gate-changed.mjs",
@@ -5595,8 +5595,14 @@
     {
       "path": "scripts/gate-run.mjs",
       "category": "script",
-      "bytes": 13872,
-      "sha256": "6e7cb83488cd681e367ca5a4a1b98b137ed686261ee7dc37789c8935b1dc098f"
+      "bytes": 15665,
+      "sha256": "fb14a8169cf89a1fb1b50069993c9e8469fda0ca3b6c7f5b230fb8232a181eed"
+    },
+    {
+      "path": "scripts/gate-shard-tasks.mjs",
+      "category": "script",
+      "bytes": 1793,
+      "sha256": "823e9f17817deb0fbba385b840c4494c28f10d5295beaad6a4937224a4f555a3"
     },
     {
       "path": "scripts/gate-shard.ts",
@@ -5607,8 +5613,8 @@
     {
       "path": "scripts/gate-shards.mjs",
       "category": "script",
-      "bytes": 5805,
-      "sha256": "4050eee520a40fbf0ec70b20ebffefe33bb39c905d8088e7f64b0a0730b37724"
+      "bytes": 5973,
+      "sha256": "a4864a130ba027a772e87e04d55330422d96f5d35d532458d5ac6732927d8082"
     },
     {
       "path": "scripts/gate-softlock-seeds.ts",
@@ -17919,8 +17925,8 @@
     {
       "path": "src/shared/gate-shard.test.ts",
       "category": "test",
-      "bytes": 7636,
-      "sha256": "0aa665665803490c16c070954a844af124308accd5eab3323bd0618befdd1d43"
+      "bytes": 9515,
+      "sha256": "1b1cc215a028c8a92801b3c0ac5450cb02608b3bad43d33fa07452476c762869"
     },
     {
       "path": "src/shared/generated/blueprintGlossaryGen.ts",
@@ -45887,7 +45893,7 @@
       "path": "src/shared/gate-shard.test.ts",
       "layer": "shared",
       "role": "test",
-      "lineCount": 154,
+      "lineCount": 182,
       "imports": [
         "file:src/shared/system-occupancy-simulation.ts"
       ],

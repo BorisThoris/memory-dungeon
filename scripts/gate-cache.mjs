@@ -349,6 +349,7 @@ export const runnerHash = (root) =>
         'scripts/gate-cache.mjs',
         'scripts/gate-run.mjs',
         'scripts/gate-shards.mjs',
+        'scripts/gate-shard-tasks.mjs',
         'scripts/regen.mjs',
         'scripts/typecheck.mjs',
         'vitest.config.mts',

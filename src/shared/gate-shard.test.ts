@@ -1,4 +1,5 @@
-import { readFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
@@ -100,6 +101,33 @@ describe('the gate shards', () => {
             command: 'tsx scripts/sim-run-occupancy.ts --check'
         });
         expect(shards.parseShardedCommand('tsx scripts/sim-run-occupancy.ts --check')).toBeNull();
+    });
+
+    it('queues a sharded step in the gate runner as one-core shard tasks, then a merge fed their partials', async () => {
+        // @ts-expect-error scripts are runtime ESM modules without generated TypeScript declarations.
+        const { mergeTaskFor, shardTasksFor } = (await import('../../scripts/gate-shard-tasks.mjs')) as {
+            shardTasksFor: (step: { command: string; expectedMs: number }) => Array<{ command: string; weight: number; log?: string }> | null;
+            mergeTaskFor: (step: { command: string }, shards: Array<{ log?: string }>) => { command: string; input: string };
+        };
+        const step = { command: 'node scripts/gate-shards.mjs 2 tsx scripts/sim-run-occupancy.ts --check', expectedMs: 1 };
+        expect(shardTasksFor({ command: 'tsx scripts/sim-run-occupancy.ts --check', expectedMs: 1 })).toBeNull();
+        const shards = shardTasksFor(step)!;
+        expect(shards.map((shard) => [shard.command, shard.weight])).toEqual([
+            ['tsx scripts/sim-run-occupancy.ts --check --shard=1/2', 1],
+            ['tsx scripts/sim-run-occupancy.ts --check --shard=2/2', 1]
+        ]);
+        const dir = mkdtempSync(path.join(tmpdir(), 'gate-shard-'));
+        try {
+            shards.forEach((shard, index) => {
+                shard.log = path.join(dir, `${index}.log`);
+                writeFileSync(shard.log, `$ ${shard.command}\n\nnoise\n${formatShardPartial([{ index, value: index * 10 }])}`);
+            });
+            const merge = mergeTaskFor(step, shards);
+            expect(merge.command).toBe('tsx scripts/sim-run-occupancy.ts --check --merge');
+            expect(assembleShardItems(2, parseShardPartials<number>(merge.input))).toEqual([0, 10]);
+        } finally {
+            rmSync(dir, { recursive: true, force: true });
+        }
     });
 
     it('keys a sharded step by the import closure of the command it shards, which stays pure', async () => {

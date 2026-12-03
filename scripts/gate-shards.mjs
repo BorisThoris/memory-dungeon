@@ -9,8 +9,10 @@
  * and applies the same check as `<command>` run whole (`gate-shard.ts` says how), and its exit code is
  * this one's. A shard that fails fails the step before any merge, with its output.
  *
- * The gate runner (`gate-run.mjs`) charges a step like this up to n cores of its budget;
- * `gate-cache.mjs` keys it by `<command>`'s own inputs (the closure tier) and the whole command line.
+ * This driver is what the serial chain (`yarn gate:systems:serial`) and a bare `yarn <gate>` run. The
+ * gate runner (`gate-run.mjs`) does not call it: it queues the same shard and merge commands as its
+ * own one-core tasks (`gate-shard-tasks.mjs`). `gate-cache.mjs` keys the step by `<command>`'s own
+ * inputs (the closure tier) and the whole command line.
  * GATE_SHARD_JOBS caps how many shards run at once by hand (for a busy machine); the output does
  * not depend on it, nor on n.
  */
