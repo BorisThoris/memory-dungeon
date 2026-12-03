@@ -92,31 +92,49 @@ export interface LocaleDiff {
     readonly unrecorded: string[];
     /** Present and required by no code. */
     readonly dead: string[];
+    /**
+     * Present, but with whitespace before or after it that the English does not have (or lacks what it has):
+     * the value each should have. Paragraphs are joined end to end, so a dropped trailing space glues two
+     * sentences together. Drafts are held to this by `validateDraft`; these slipped in by hand or by adoption.
+     */
+    readonly edges?: Readonly<Record<string, string>>;
 }
+
+/** `value` with exactly the whitespace `english` has at its two ends. */
+export const withEnglishEdges = (english: string, value: string): string => {
+    const [lead, tail] = edge(english);
+    return `${lead}${value.trim()}${tail}`;
+};
 
 export const diffCatalog = (
     locale: string,
     catalog: Readonly<Record<string, string>>,
     required: readonly string[],
     sources: Readonly<Record<string, string>>,
-    expected: ReadonlyMap<string, string>
+    expected: ReadonlyMap<string, string>,
+    englishOf: (key: string) => string = (key) => key
 ): LocaleDiff => {
     const requiredSet = new Set(required);
     const missing: string[] = [];
     const stale: string[] = [];
     const unrecorded: string[] = [];
+    const edges: Record<string, string> = {};
     for (const key of required) {
         const value = catalog[key];
         if (value === undefined || value.trim() === '') {
             missing.push(key);
-        } else if (sources[key] === undefined) {
+            continue;
+        }
+        if (sources[key] === undefined) {
             unrecorded.push(key);
         } else if (sources[key] !== expected.get(key)) {
             stale.push(key);
         }
+        const repaired = withEnglishEdges(englishOf(key), value);
+        if (repaired !== value) edges[key] = repaired;
     }
     const dead = Object.keys(catalog).filter((key) => !requiredSet.has(key));
-    return { locale, missing, stale, unrecorded, dead };
+    return { locale, missing, stale, unrecorded, dead, edges };
 };
 
 /** Every reason `--check` fails: missing, stale, unrecorded and dead keys, and sidecar entries no key has. */
@@ -127,6 +145,9 @@ export const checkProblems = (diffs: readonly LocaleDiff[], sources: Readonly<Re
         for (const key of diff.stale) problems.push(`${diff.locale}: stale (the English changed since it was translated) ${JSON.stringify(key)}`);
         for (const key of diff.unrecorded) problems.push(`${diff.locale}: no source hash recorded for ${JSON.stringify(key)}`);
         for (const key of diff.dead) problems.push(`${diff.locale}: dead key ${JSON.stringify(key)}`);
+        for (const key of Object.keys(diff.edges ?? {})) {
+            problems.push(`${diff.locale}: whitespace at the ends differs from the English (yarn i18n:fill repairs it) ${JSON.stringify(key)}`);
+        }
     }
     for (const key of Object.keys(sources)) {
         if (!expected.has(key)) problems.push(`scripts/i18n/sources.json: entry for a key no catalog needs ${JSON.stringify(key)}`);
@@ -700,7 +721,7 @@ const main = async (): Promise<void> => {
     const englishStale = englishKeys.length !== Object.keys(english).length || englishKeys.some((key) => english[key] !== key);
 
     if (args.has('--check')) {
-        const diffs = TARGET_LOCALES.map((locale) => diffCatalog(locale, readCatalog(locale), requiredKeysFor(locale, extracted), sources, expected));
+        const diffs = TARGET_LOCALES.map((locale) => diffCatalog(locale, readCatalog(locale), requiredKeysFor(locale, extracted), sources, expected, (key) => englishFor(key, extracted)));
         const problems = checkProblems(diffs, sources, expected);
         if (englishStale) problems.unshift('src/locales/en.json is stale');
         for (const problem of problems.slice(0, 40)) console.error(problem);
@@ -732,10 +753,11 @@ const main = async (): Promise<void> => {
     for (const locale of TARGET_LOCALES) {
         const path = join(LOCALES_DIR, `${locale}.json`);
         const catalog = readCatalog(locale);
-        const diff = diffCatalog(locale, catalog, requiredKeysFor(locale, extracted), sources, expected);
+        const diff = diffCatalog(locale, catalog, requiredKeysFor(locale, extracted), sources, expected, (key) => englishFor(key, extracted));
         const todo = [...diff.missing, ...diff.stale];
-        if (todo.length === 0 && diff.dead.length === 0) continue;
-        console.log(`${locale}: ${diff.missing.length} missing, ${diff.stale.length} stale, ${diff.dead.length} dead`);
+        const edges = diff.edges ?? {};
+        if (todo.length === 0 && diff.dead.length === 0 && Object.keys(edges).length === 0) continue;
+        console.log(`${locale}: ${diff.missing.length} missing, ${diff.stale.length} stale, ${diff.dead.length} dead, ${Object.keys(edges).length} with the wrong whitespace at the ends`);
         let result: DraftResult = { drafts: {}, failures: [] };
         if (todo.length > 0) {
             const context = { glossary, vocabulary: catalogVocabulary(locale, catalog) };
@@ -750,7 +772,7 @@ const main = async (): Promise<void> => {
             failureCount += 1;
             console.error(`  ${locale} REJECTED ${JSON.stringify(failure.key)}: ${failure.problems.join('; ')}; draft ${JSON.stringify(failure.draft)}`);
         }
-        write(path, editCatalogText(readFileSync(path, 'utf8'), { set: result.drafts, remove: diff.dead }));
+        write(path, editCatalogText(readFileSync(path, 'utf8'), { set: { ...edges, ...result.drafts }, remove: diff.dead }));
     }
 
     // Record a key's source once every catalog holds a translation of the current English.

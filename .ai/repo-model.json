@@ -4527,8 +4527,8 @@
     {
       "path": "eslint.config.mjs",
       "category": "configuration",
-      "bytes": 5254,
-      "sha256": "8ea9c5173fb6073aeae9c5d63ff456eda226f022a6b938ca0c4870d1a5b4158f"
+      "bytes": 5469,
+      "sha256": "520c466a0a5041d56a8800893622df8f7047db9b9e2b9cd965d08d5d1119a7db"
     },
     {
       "path": "index.html",
@@ -5679,8 +5679,8 @@
     {
       "path": "scripts/i18n-fill.ts",
       "category": "script",
-      "bytes": 40269,
-      "sha256": "86af9caa247aa298039e03856f387e4be827cc4f148215aec4f0bd29f66ee32f"
+      "bytes": 41611,
+      "sha256": "e2e98b75e5fb42647b34f1fc314d53e2ea7c961d1f7c0335e29d4b67fcbf360d"
     },
     {
       "path": "scripts/i18n-unwrap-ids.ts",
@@ -6303,8 +6303,8 @@
     {
       "path": "src/locales/de.json",
       "category": "source",
-      "bytes": 403553,
-      "sha256": "67a62e494f712f10499f8db916e69d62902b585ec9e8e2323d4c906ec0c04c95"
+      "bytes": 403554,
+      "sha256": "a6e1fb977a6d48149df8c09cea098bedc7582b84bc94c6fc0e8a01ac97989950"
     },
     {
       "path": "src/locales/en.json",
@@ -6315,32 +6315,32 @@
     {
       "path": "src/locales/es.json",
       "category": "source",
-      "bytes": 405648,
-      "sha256": "0ae33afad2cc667edbdd342c602eab95d83e32b9cc7c2d3d4aa6772b67026fac"
+      "bytes": 405649,
+      "sha256": "690fafc69023a22352ba66ef557394da91a5fb17a9bb6290e3145bf279c70c48"
     },
     {
       "path": "src/locales/fr.json",
       "category": "source",
-      "bytes": 414505,
-      "sha256": "bf66a4f2fa43e4bef6800f217e695cdbe0d91cd08d9ffc2ea929a82c3158e0f4"
+      "bytes": 414506,
+      "sha256": "c10009a89eee9cfc24ac939f50c0f4fc0951fbee94ca9d995b01302a56daf866"
     },
     {
       "path": "src/locales/pt-BR.json",
       "category": "source",
-      "bytes": 403575,
-      "sha256": "b319ad99d08632dfb62884147c1f54d868e011f33455d38bc968d34c03f77b9e"
+      "bytes": 403576,
+      "sha256": "3d470c7394d5201c169a1177dc3c47859308585f9b58faf9c0da7bb213787adf"
     },
     {
       "path": "src/locales/ru.json",
       "category": "source",
-      "bytes": 534947,
-      "sha256": "028b0220d61ee6188813184b844b7e4ac56c5eb64b264b1fa0ea903d7fbc8e60"
+      "bytes": 534948,
+      "sha256": "eedbc0abd2bd5cee0409148a7f48b087b560c0fa144d80891ee22fd227ec8f27"
     },
     {
       "path": "src/locales/zh-Hans.json",
       "category": "source",
-      "bytes": 369597,
-      "sha256": "e2a62031134a38c87c845544e0212105306b128ad93fb53e5a9b294d2191430a"
+      "bytes": 369599,
+      "sha256": "de7d35a8dc3736b61ac36b3df3e1711b35dce91059978b1ff2ea230e1a3b9797"
     },
     {
       "path": "src/main/app-protocol.test.ts",
@@ -18003,8 +18003,8 @@
     {
       "path": "src/shared/i18n-fill.test.ts",
       "category": "test",
-      "bytes": 16489,
-      "sha256": "cd05a8e7f12414767b30e91b6c8c6c5ba21afbc19739bf2fad0d5252688a9e11"
+      "bytes": 17495,
+      "sha256": "2445c0ff5857b909308320a13058ba2272f8873b441c896bf777cb7ee77adc3f"
     },
     {
       "path": "src/shared/i18n-rules-isolation.test.ts",
@@ -46140,7 +46140,7 @@
       "path": "src/shared/i18n-fill.test.ts",
       "layer": "shared",
       "role": "test",
-      "lineCount": 289,
+      "lineCount": 302,
       "imports": [],
       "exports": [],
       "testedBy": []

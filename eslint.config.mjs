@@ -45,6 +45,11 @@ export default tseslint.config(
         languageOptions: { globals: { ...globals.worker, ...globals.node } }
     },
     {
+        // Node tools kept beside their media (e.g. project-media/steam-art/translate.mjs).
+        files: ['project-media/**/*.{mjs,cjs,js}'],
+        languageOptions: { globals: { ...globals.node } }
+    },
+    {
         files: [
             'src/**/*.{ts,tsx}',
             'packages/notifications/src/**/*.{ts,tsx}',

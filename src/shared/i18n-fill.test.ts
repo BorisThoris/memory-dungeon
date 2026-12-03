@@ -10,6 +10,7 @@ import {
     draftLocale,
     draftUnits,
     editCatalogText,
+    englishFor,
     expectedSources,
     glossaryCompliance,
     glossaryProblems,
@@ -20,6 +21,7 @@ import {
     TARGET_LOCALES,
     usesForm,
     validateDraft,
+    withEnglishEdges,
     type ChatFn,
     type Glossary,
 } from '../../scripts/i18n-fill';
@@ -81,6 +83,17 @@ describe('the diff and stale detection', () => {
         const problems = checkProblems([diff], sources, expected);
         expect(problems).toContain('de: dead key "Old copy"');
         expect(problems.some((line) => line.includes('"Gone key"'))).toBe(true);
+    });
+
+    it('repairs the whitespace at the ends of a translation to the English', () => {
+        const expected = expectedSources(source, ['de']);
+        const sources = Object.fromEntries(expected);
+        const catalog = { 'Floor {0} cleared.': 'Ebene {0} geschafft. ', Descend: 'Hinab', '{0} pairs#one': '{0} Paar', '{0} pairs#other': '{0} Paare' };
+        const spaced = extracted(['Floor {0} cleared.', 'Descend '], { '{0} pairs': { one: '{0} pair', other: '{0} pairs' } });
+        const diff = diffCatalog('de', { ...catalog, 'Descend ': 'Hinab' }, ['Floor {0} cleared.', 'Descend '], sources, expected, (key) => englishFor(key, spaced));
+        expect(diff.edges).toEqual({ 'Floor {0} cleared.': 'Ebene {0} geschafft.', 'Descend ': 'Hinab ' });
+        expect(checkProblems([diff], {}, new Map()).filter((line) => line.includes('whitespace'))).toHaveLength(2);
+        expect(withEnglishEdges(' a ', 'b')).toBe(' b ');
     });
 });
 
@@ -281,7 +294,7 @@ describe('the reviewed glossary and the real catalogs', () => {
         const expected = expectedSources(real);
         const sources = JSON.parse(readFileSync(join(process.cwd(), 'scripts/i18n/sources.json'), 'utf8')) as Record<string, string>;
         const diffs = TARGET_LOCALES.map((locale) =>
-            diffCatalog(locale, JSON.parse(readFileSync(join(process.cwd(), `src/locales/${locale}.json`), 'utf8')) as Record<string, string>, requiredKeysFor(locale, real), sources, expected)
+            diffCatalog(locale, JSON.parse(readFileSync(join(process.cwd(), `src/locales/${locale}.json`), 'utf8')) as Record<string, string>, requiredKeysFor(locale, real), sources, expected, (key) => englishFor(key, real))
         );
         expect(checkProblems(diffs, sources, expected).slice(0, 20)).toEqual([]);
     }, 60_000);
