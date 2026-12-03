@@ -838,7 +838,7 @@
       "path": "docs/gameplay/GAMEPLAY_MECHANICS_CATALOG.auto-appendix.md",
       "category": "documentation",
       "bytes": 147777,
-      "sha256": "edb7acbb3a3138dd043fc1b91006c654cb57b4e122131d59866ab734964dc3bf"
+      "sha256": "036c76172c6f4de367429ac328051b8304db99aed0d739007879104bfaf052fe"
     },
     {
       "path": "docs/gameplay/GAMEPLAY_MECHANICS_CATALOG.md",
@@ -6321,8 +6321,8 @@
     {
       "path": "src/locales/fr.json",
       "category": "source",
-      "bytes": 414497,
-      "sha256": "f2e5dadafbf78d11b5b5be6038acd4ff5c59e53dff6bb1b8144e045e65c1af44"
+      "bytes": 414517,
+      "sha256": "2ade020b447a2f766a96b57ac6d95583174cebcd5172b7d18371f87c9fb9aa63"
     },
     {
       "path": "src/locales/pt-BR.json",
