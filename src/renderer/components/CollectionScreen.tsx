@@ -1,4 +1,5 @@
 import { plural, tr } from '../../shared/i18n';
+import { renderEmphasis } from '../copy/emphasis';
 import { useMemo, useState } from 'react';
 import { useShallow } from 'zustand/react/shallow';
 import { ACHIEVEMENT_BY_ID } from '../../shared/achievements';
@@ -153,7 +154,7 @@ const CollectionScreen = () => {
                             <span className={styles.cardStatus}>{entry.status}</span>
                         </span>
                         <strong className={styles.cardTitle}>{entry.title}</strong>
-                        <p className={styles.cardBody}>{entry.detail}</p>
+                        <p className={styles.cardBody}>{renderEmphasis(entry.detail)}</p>
                     </article>
                 )}
                 resetKey={activeSectionId}

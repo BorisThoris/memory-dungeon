@@ -1,5 +1,6 @@
 import { tr } from '../../shared/i18n';
-import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useState } from 'react';
+import { plainText, renderEmphasis } from '../copy/emphasis';
 import { useShallow } from 'zustand/react/shallow';
 import {
     ACHIEVEMENTS,
@@ -54,8 +55,6 @@ interface CodexSection {
 
 const sectionIdFromHref = (href: string): string => href.replace('#codex-', '');
 
-/** The encyclopedia writes emphasis as `**bold**`; a card shows the words, not the markers. */
-const plainText = (text: string): string => text.replace(/\*\*/gu, '');
 
 /**
  * The card's line: the sentence an entry leads with, cut on a word boundary at what three
@@ -105,15 +104,6 @@ const summarize = (description: string): string => {
     return `${(lastSpace > 40 ? cut.slice(0, lastSpace) : cut).replace(/[,;:.]$/u, '')}\u2026`;
 };
 
-/** Renders `**bold**` runs as emphasis so the entry reads as written. */
-const renderEmphasis = (text: string): ReactNode[] =>
-    text.split(/(\*\*[^*]+\*\*)/gu).map((part, index) =>
-        part.startsWith('**') && part.endsWith('**') && part.length > 4 ? (
-            <strong key={`bold-${index}`}>{part.slice(2, -2)}</strong>
-        ) : (
-            part
-        )
-    );
 
 const CodexScreen = ({ stackedOnGameplay = false }: CodexScreenProps) => {
     const { height: viewportHeight } = useViewportSize();

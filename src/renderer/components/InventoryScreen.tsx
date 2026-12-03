@@ -1,4 +1,5 @@
 import { COMPONENT_PROSE } from '../copy/componentProse';
+import { plainText, renderEmphasis } from '../copy/emphasis';
 import { tr } from '../../shared/i18n';
 import { EVOLUTIONS } from '../../shared/relic-evolution-rules';
 import { awakeningDefinition, fusionDefinition, isAwake, relicAwakens, relicScoreFactors, SNOWBALL_RELIC_IDS, snowballRelicTitle } from '../../shared/snowball-relic-rules';
@@ -207,9 +208,9 @@ const InventoryScreen = ({ stackedOnGameplay = false }: InventoryScreenProps) =>
                             {run.activeMutators.map((id) => {
                                 const def = MUTATOR_CATALOG[id];
                                 return (
-                                    <li className={styles.chip} key={id} title={def?.description}>
+                                    <li className={styles.chip} key={id} title={def?.description ? plainText(def.description) : undefined}>
                                         <strong>{def?.title ?? id}</strong>
-                                        {def?.description ? <span>{def.description}</span> : null}
+                                        {def?.description ? <span>{renderEmphasis(def.description)}</span> : null}
                                     </li>
                                 );
                             })}

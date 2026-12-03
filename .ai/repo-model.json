@@ -3,13 +3,13 @@
   "generator": "scripts/ai-repo-model.mjs",
   "repository": {
     "name": "memory-dungeon",
-    "trackedFileCount": 3734,
-    "codeFileCount": 1566,
-    "exportedSymbolCount": 5104,
+    "trackedFileCount": 3735,
+    "codeFileCount": 1567,
+    "exportedSymbolCount": 5106,
     "contentItemCount": 16,
     "mechanicCount": 95,
     "stateFieldCount": 181,
-    "relationshipCount": 14386
+    "relationshipCount": 14391
   },
   "inventory": [
     {
@@ -2632,7 +2632,7 @@
       "path": "docs/system-diagrams/README.md",
       "category": "documentation",
       "bytes": 33563,
-      "sha256": "8981db14871be6354f747d7a6c24c7a777d9b59e044c89777d4ad2588d19117a"
+      "sha256": "c893082bc17488a93869898fe896f8fec0426c3fae3df44188e6305f29986558"
     },
     {
       "path": "docs/THESIS_THE_ADDICTIVE_LOOP.md",
@@ -12267,8 +12267,8 @@
     {
       "path": "src/renderer/components/CodexScreen.tsx",
       "category": "source",
-      "bytes": 13749,
-      "sha256": "e2038e3dd198eb72351fd5e4e1bb5c288e91ddd6ea72a46d55b3f71d5569cfa6"
+      "bytes": 13247,
+      "sha256": "f7c5dd8edaa9e7799fa88498277405a5224038004ff573431615b4e5634ba478"
     },
     {
       "path": "src/renderer/components/codexScreenModel.test.ts",
@@ -12297,8 +12297,8 @@
     {
       "path": "src/renderer/components/CollectionScreen.tsx",
       "category": "source",
-      "bytes": 8060,
-      "sha256": "6996b51f4350bd0ee3307547b07ebe6f894d77a5335df1529337830ff1c954eb"
+      "bytes": 8127,
+      "sha256": "bd7d5101fc4c14a422bbfcc15725c2ef6ab1bd76f2dec89280704bc3444ec470"
     },
     {
       "path": "src/renderer/components/ColossusCard.module.css",
@@ -12783,8 +12783,8 @@
     {
       "path": "src/renderer/components/InventoryScreen.tsx",
       "category": "source",
-      "bytes": 18276,
-      "sha256": "d44bdbadc9e9a2a8c9fd3ba882d8a7590d0e4b106c4e8397383b1e2a407505fc"
+      "bytes": 18395,
+      "sha256": "a984ca797d242022fdbc941e34919b3cff34b30d48bbefb05b57a21b161f2604"
     },
     {
       "path": "src/renderer/components/inventoryScreenModel.test.ts",
@@ -14843,6 +14843,12 @@
       "category": "source",
       "bytes": 1151,
       "sha256": "d1cc0121f468d6909c6da6234f85bbba814b72516b4e6f40c6ed7c63078ec96d"
+    },
+    {
+      "path": "src/renderer/copy/emphasis.tsx",
+      "category": "source",
+      "bytes": 579,
+      "sha256": "f0c309166f2a72490f69f18321cd85cd5459dfc46e5e25a09576b58e63dd4579"
     },
     {
       "path": "src/renderer/copy/flashingLightsCopy.ts",
@@ -28202,10 +28208,11 @@
       "path": "src/renderer/components/CodexScreen.tsx",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 293,
+      "lineCount": 283,
       "imports": [
         "file:src/renderer/audio/uiSfx.ts",
         "file:src/renderer/components/codexScreenModel.ts",
+        "file:src/renderer/copy/emphasis.tsx",
         "file:src/renderer/copy/screenCopy.ts",
         "file:src/renderer/hooks/useViewportSize.ts",
         "file:src/renderer/store/useAppStore.ts",
@@ -28284,10 +28291,11 @@
       "path": "src/renderer/components/CollectionScreen.tsx",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 168,
+      "lineCount": 169,
       "imports": [
         "file:src/renderer/audio/uiSfx.ts",
         "file:src/renderer/copy/collectionStorageNote.ts",
+        "file:src/renderer/copy/emphasis.tsx",
         "file:src/renderer/desktop-client.ts",
         "file:src/renderer/store/useAppStore.ts",
         "file:src/renderer/ui/index.ts",
@@ -29710,13 +29718,14 @@
       "path": "src/renderer/components/InventoryScreen.tsx",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 317,
+      "lineCount": 318,
       "imports": [
         "file:src/renderer/audio/uiSfx.ts",
         "file:src/renderer/components/EvolutionGlyph.tsx",
         "file:src/renderer/components/inventoryScreenModel.ts",
         "file:src/renderer/components/metaStackedShellLayout.ts",
         "file:src/renderer/copy/componentProse.ts",
+        "file:src/renderer/copy/emphasis.tsx",
         "file:src/renderer/copy/relicEvolutionCopy.ts",
         "file:src/renderer/copy/relicSlotCopy.ts",
         "file:src/renderer/copy/storeSheet.ts",
@@ -35812,6 +35821,19 @@
         "symbol:src/renderer/copy/elementClarity.ts#ARENA_ACTION",
         "symbol:src/renderer/copy/elementClarity.ts#ELEMENT_ACTION",
         "symbol:src/renderer/copy/elementClarity.ts#focusSummary"
+      ],
+      "testedBy": []
+    },
+    {
+      "id": "file:src/renderer/copy/emphasis.tsx",
+      "path": "src/renderer/copy/emphasis.tsx",
+      "layer": "renderer",
+      "role": "production",
+      "lineCount": 11,
+      "imports": [],
+      "exports": [
+        "symbol:src/renderer/copy/emphasis.tsx#plainText",
+        "symbol:src/renderer/copy/emphasis.tsx#renderEmphasis"
       ],
       "testedBy": []
     },
@@ -59177,8 +59199,8 @@
       "name": "default",
       "kind": "ExportAssignment",
       "file": "src/renderer/components/CodexScreen.tsx",
-      "line": 292,
-      "endLine": 292
+      "line": 282,
+      "endLine": 282
     },
     {
       "id": "symbol:src/renderer/components/codexScreenModel.ts#buildCodexModeRows",
@@ -59257,8 +59279,8 @@
       "name": "default",
       "kind": "ExportAssignment",
       "file": "src/renderer/components/CollectionScreen.tsx",
-      "line": 167,
-      "endLine": 167
+      "line": 168,
+      "endLine": 168
     },
     {
       "id": "symbol:src/renderer/components/ColossusCard.tsx#ColossusCard",
@@ -60313,8 +60335,8 @@
       "name": "default",
       "kind": "ExportAssignment",
       "file": "src/renderer/components/InventoryScreen.tsx",
-      "line": 316,
-      "endLine": 316
+      "line": 317,
+      "endLine": 317
     },
     {
       "id": "symbol:src/renderer/components/inventoryScreenModel.ts#createInventoryQuantityMap",
@@ -67475,6 +67497,22 @@
       "file": "src/renderer/copy/elementClarity.ts",
       "line": 15,
       "endLine": 18
+    },
+    {
+      "id": "symbol:src/renderer/copy/emphasis.tsx#plainText",
+      "name": "plainText",
+      "kind": "value",
+      "file": "src/renderer/copy/emphasis.tsx",
+      "line": 4,
+      "endLine": 4
+    },
+    {
+      "id": "symbol:src/renderer/copy/emphasis.tsx#renderEmphasis",
+      "name": "renderEmphasis",
+      "kind": "value",
+      "file": "src/renderer/copy/emphasis.tsx",
+      "line": 7,
+      "endLine": 10
     },
     {
       "id": "symbol:src/renderer/copy/flashingLightsCopy.ts#FLASHING_NOTICE_COPY",
@@ -97269,7 +97307,7 @@
         },
         {
           "path": "src/renderer/components/InventoryScreen.tsx",
-          "line": 25
+          "line": 26
         }
       ],
       "tests": [
@@ -97374,7 +97412,7 @@
         },
         {
           "path": "src/renderer/components/InventoryScreen.tsx",
-          "line": 3
+          "line": 4
         }
       ],
       "tests": [
@@ -112701,6 +112739,18 @@
       "id": "exports:src/renderer/copy/elementClarity.ts->symbol:src/renderer/copy/elementClarity.ts#focusSummary",
       "source": "file:src/renderer/copy/elementClarity.ts",
       "target": "symbol:src/renderer/copy/elementClarity.ts#focusSummary",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/copy/emphasis.tsx->symbol:src/renderer/copy/emphasis.tsx#plainText",
+      "source": "file:src/renderer/copy/emphasis.tsx",
+      "target": "symbol:src/renderer/copy/emphasis.tsx#plainText",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/copy/emphasis.tsx->symbol:src/renderer/copy/emphasis.tsx#renderEmphasis",
+      "source": "file:src/renderer/copy/emphasis.tsx",
+      "target": "symbol:src/renderer/copy/emphasis.tsx#renderEmphasis",
       "kind": "exports"
     },
     {
@@ -140783,6 +140833,12 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/renderer/components/CodexScreen.tsx->src/renderer/copy/emphasis.tsx",
+      "source": "file:src/renderer/components/CodexScreen.tsx",
+      "target": "file:src/renderer/copy/emphasis.tsx",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/renderer/components/CodexScreen.tsx->src/renderer/copy/screenCopy.ts",
       "source": "file:src/renderer/components/CodexScreen.tsx",
       "target": "file:src/renderer/copy/screenCopy.ts",
@@ -140906,6 +140962,12 @@
       "id": "imports:src/renderer/components/CollectionScreen.tsx->src/renderer/copy/collectionStorageNote.ts",
       "source": "file:src/renderer/components/CollectionScreen.tsx",
       "target": "file:src/renderer/copy/collectionStorageNote.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/CollectionScreen.tsx->src/renderer/copy/emphasis.tsx",
+      "source": "file:src/renderer/components/CollectionScreen.tsx",
+      "target": "file:src/renderer/copy/emphasis.tsx",
       "kind": "imports"
     },
     {
@@ -143528,6 +143590,12 @@
       "id": "imports:src/renderer/components/InventoryScreen.tsx->src/renderer/copy/componentProse.ts",
       "source": "file:src/renderer/components/InventoryScreen.tsx",
       "target": "file:src/renderer/copy/componentProse.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/InventoryScreen.tsx->src/renderer/copy/emphasis.tsx",
+      "source": "file:src/renderer/components/InventoryScreen.tsx",
+      "target": "file:src/renderer/copy/emphasis.tsx",
       "kind": "imports"
     },
     {
