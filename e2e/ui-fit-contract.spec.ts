@@ -72,6 +72,73 @@ const fitFailures = async (page: Page, label: string, viewport: string): Promise
 };
 
 /**
+ * Give the live run the heaviest inventory a build reaches: of every relic the inventory can list,
+ * the four whose words as it shows them are longest (a relic that awakens counts awake, a ranked one
+ * at rank 3), the evolution with the longest line, and the three mutators with the longest
+ * descriptions. Chosen by measuring the copy, not by name, so a longer relic written later is the
+ * one tested. Rules 116 retires evolutions, but a run begun under older rules still shows the one it
+ * made, so the evolution stays in: the fixture is the heavier of the two. Returns the titles the
+ * inventory must show somewhere.
+ */
+const seedHeavyInventoryBuild = async (page: Page): Promise<{ titles: string[] }> =>
+    page.evaluate(async () => {
+        const { useAppStore } = await import('/src/renderer/store/useAppStore.ts');
+        const relicRules = await import('/src/shared/run-relic-rules.ts');
+        const snowball = await import('/src/shared/snowball-relic-rules.ts');
+        const evolutionRules = await import('/src/shared/relic-evolution-rules.ts');
+        const evolutionCopy = await import('/src/renderer/copy/relicEvolutionCopy.ts');
+        const { MUTATOR_CATALOG } = await import('/src/shared/game-catalog.ts');
+        const run = useAppStore.getState().run;
+        if (!run) throw new Error('no run to give a heavy build');
+        const camp = new Set<string>(relicRules.campUpgradeIdsFor(run));
+        const ids = [
+            ...new Set<string>([
+                ...camp,
+                ...relicRules.CURIO_RELIC_IDS,
+                ...snowball.SNOWBALL_RELIC_IDS,
+                ...[...relicRules.DECIDING_RELICS, ...relicRules.STREAK_RELICS, ...relicRules.POOL_RELIC_DEFINITIONS].map((relic) => relic.id)
+            ])
+        ];
+        type Id = Parameters<typeof relicRules.relicDefinition>[0];
+        const shown = (id: string): { id: string; words: number; awake: boolean } => {
+            const relic = id as Id;
+            const title = relicRules.relicDefinition(relic).title;
+            if (camp.has(id)) {
+                return { id, words: title.length + relicRules.campUpgradeBenefit(relic as never, 3, run).length, awake: false };
+            }
+            if (snowball.isSnowballRelicId(id) && snowball.relicAwakens(run, id)) {
+                const awakening = snowball.awakeningDefinition(id);
+                return { id, words: awakening.title.length + awakening.body.length, awake: true };
+            }
+            return { id, words: title.length + relicRules.relicText(relic, run).body.length, awake: false };
+        };
+        const relics = ids.map(shown).sort((a, b) => b.words - a.words).slice(0, relicRules.RELIC_SLOTS);
+        const lines = evolutionCopy.EVOLUTION_LINES as Record<string, string>;
+        const evolution = [...evolutionRules.EVOLUTIONS].sort((a, b) => (lines[b.id] ?? '').length - (lines[a.id] ?? '').length)[0]!;
+        const mutators = Object.values(MUTATOR_CATALOG)
+            .filter((entry) => entry && typeof entry.description === 'string')
+            .sort((a, b) => b.description.length - a.description.length)
+            .slice(0, 3);
+        useAppStore.setState({
+            run: {
+                ...run,
+                relics: relics.map((relic) => relic.id) as never,
+                storePurchases: { ...(run.storePurchases ?? {}), ...Object.fromEntries(relics.filter((relic) => camp.has(relic.id)).map((relic) => [relic.id, 3])) },
+                awakened: relics.filter((relic) => relic.awake).map((relic) => relic.id) as never,
+                evolutions: [evolution.id],
+                activeMutators: mutators.map((entry) => entry.id) as never
+            }
+        });
+        return {
+            titles: [
+                ...relics.map((relic) => (relic.awake ? snowball.awakeningDefinition(relic.id as never).title : relicRules.relicDefinition(relic.id as Id).title)),
+                evolution.title,
+                ...mutators.map((entry) => entry.title)
+            ]
+        };
+    });
+
+/**
  * `arrive` runs once per viewport for screens a navigation can reach cheaply. `settle` runs
  * after each resize for surfaces that cost a whole 3D run to reach: the run starts once and
  * the window changes around it, which is also closer to what a player does when they turn
@@ -244,6 +311,69 @@ test.describe('UI fit contract', () => {
             );
         });
     }
+
+    /*
+     * The inventory of a build that has grown: four relics with the longest words the inventory
+     * shows, an evolution and three mutators. The level-1 run above holds none of them, and a heavy
+     * build scrolled at every desktop size while that test stayed green (757px of relics and
+     * mutators in a 627px body at 1440x900, 2026-12-03). Every section is measured: where the
+     * inventory splits into tabs, each tab is opened and measured, and every relic, the evolution
+     * and every mutator has to be read on one of them.
+     *
+     * Held to the contract at the desktop sizes (and 1920x1080). The phone and tablet windows are
+     * measured and printed (`HEAVY COMPACT`) but not yet held: their tabs split the sections, and a
+     * heavy build's Upgrades or Mutators page alone is still taller than a phone's body (2026-12-03).
+     */
+    test('in-run inventory of a heavy build fits every desktop window', async ({ page }) => {
+        test.setTimeout(600_000);
+        await openLevel1Play(page);
+        await waitLevel1PlayReady(page);
+        const expected = await seedHeavyInventoryBuild(page);
+        console.log(`HEAVY BUILD ${JSON.stringify(expected)}`);
+        const failures: string[] = [];
+        const compact: string[] = [];
+        const desktopIds: readonly string[] = ['fullhd', 'desktop', 'steamdeck', 'laptop'];
+        for (const viewport of [{ id: 'fullhd', width: 1920, height: 1080 }, ...VIEWPORTS]) {
+            await page.setViewportSize({ width: viewport.width, height: viewport.height });
+            const held = desktopIds.includes(viewport.id) ? failures : compact;
+            const surface = page.getByTestId('inventory-meta-frame-run');
+            if (!(await surface.isVisible().catch(() => false))) {
+                await openRunMenuItem(page, 'inventory');
+            }
+            await page.waitForTimeout(700);
+            const region = page.getByRole('region', { name: /^inventory$/i });
+            const tabs = page.getByRole('tab');
+            const tabCount = await tabs.count();
+            const read = new Set<string>();
+            const readNow = async (): Promise<void> => {
+                const text = await region.innerText();
+                for (const title of expected.titles) if (text.includes(title)) read.add(title);
+            };
+            const shoot = (name: string) =>
+                page.screenshot({ path: `test-results/ui-fit/heavy-inventory-${viewport.width}x${viewport.height}-${name}.png` });
+            if (tabCount === 0) {
+                held.push(...(await fitFailures(page, 'in-run inventory (heavy)', viewport.id)));
+                await readNow();
+                await shoot('columns');
+            } else {
+                for (let index = 0; index < tabCount; index += 1) {
+                    const tab = tabs.nth(index);
+                    const name = (await tab.innerText()).trim().toLowerCase();
+                    await tab.click();
+                    await expect(tab).toHaveAttribute('aria-selected', 'true');
+                    await page.waitForTimeout(300);
+                    held.push(...(await fitFailures(page, `in-run inventory (heavy, ${name} tab)`, viewport.id)));
+                    await readNow();
+                    await shoot(name);
+                }
+                await tabs.first().click();
+            }
+            const unread = expected.titles.filter((title) => !read.has(title));
+            if (unread.length > 0) held.push(`in-run inventory (heavy) @ ${viewport.id}: never shown - ${unread.join(' | ')}`);
+        }
+        for (const row of compact) console.log(`HEAVY COMPACT ${row}`);
+        expect(failures, 'in-run inventory of a heavy build: does not fit every desktop window').toEqual([]);
+    });
 
     /*
      * Four seats is the crowded case for the run bar: it is the widest the HUD ever gets, and it
