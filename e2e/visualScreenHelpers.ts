@@ -11,6 +11,7 @@ import {
 } from './tileBoardGameFlow';
 import { readMemorizeSnapshot, type MemorizePairPositions } from './memorizeSnapshot';
 import { dismissStartupIntro } from './startupIntroHelpers';
+import { withBootDiagnostics } from './bootMilestones';
 
 const MATCH_SETTLE_MS = 950;
 
@@ -378,6 +379,18 @@ export function mainMenuPlayButton(page: Page) {
     return page.getByRole('group', { name: /primary actions/i }).getByRole('button', { name: /^play$/i });
 }
 
+/** Waits for the main menu's Play; a timeout reports how far the boot got (`describeBootState`). */
+export async function waitForMainMenuPlay(page: Page, timeout = 30_000): Promise<void> {
+    await withBootDiagnostics(page, 'waiting for the main menu Play button', () =>
+        mainMenuPlayButton(page).waitFor({ state: 'visible', timeout })
+    );
+}
+
+/** Waits for the run's HUD after a run starts; a timeout reports where the run's loading stood. */
+export async function waitForGameHud(page: Page, timeout = 60_000): Promise<void> {
+    await withBootDiagnostics(page, 'waiting for the run HUD', () => expect(page.getByTestId('game-hud')).toBeVisible({ timeout }));
+}
+
 export async function openChooseYourPath(page: Page): Promise<void> {
     const options=page.getByRole('region',{name:/choose your path/i});
     if(await options.isVisible().catch(()=>false))return;
@@ -541,21 +554,21 @@ export async function openMainMenuFromSave(page: Page, onboardingDismissed: bool
 
 export async function startClassicRunFromModeSelect(page: Page): Promise<void> {
     await page.getByRole('region',{name:/choose your path/i}).getByRole('button',{name:'Start run',exact:true}).click();
-    await expect(page.getByTestId('game-hud')).toBeVisible({timeout:60000});
+    await waitForGameHud(page, 60_000);
 }
 
 export async function openLevel1Play(page: Page): Promise<void> {
     await openMainMenuFromSave(page,true);
     await mainMenuPlayButton(page).click();
     await startClassicRunFromModeSelect(page);
-    await expect(page.getByTestId('game-hud')).toBeVisible({timeout:60000});
+    await waitForGameHud(page, 60_000);
 }
 
 export async function openLevel1PlayWithSave(page: Page, saveJson: string): Promise<void> {
     await gotoWithSave(page,saveJson);await dismissStartupIntro(page);
     await mainMenuPlayButton(page).click();
     await startClassicRunFromModeSelect(page);
-    await expect(page.getByTestId('game-hud')).toBeVisible({timeout:60000});
+    await waitForGameHud(page, 60_000);
 }
 
 type PairPositions = MemorizePairPositions;
@@ -753,7 +766,7 @@ async function restartLevel1FromMainMenu(page: Page): Promise<void> {
     await expect(mainMenuPlayButton(page)).toBeVisible({ timeout: 15000 });
     await mainMenuPlayButton(page).click();
     await startClassicRunFromModeSelect(page);
-    await expect(page.getByTestId('game-hud')).toBeVisible({timeout:60000});
+    await waitForGameHud(page, 60_000);
     await waitForPlayingAndHiddenCount(page, 4);
 }
 

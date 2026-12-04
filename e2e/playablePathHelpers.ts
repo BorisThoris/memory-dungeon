@@ -14,6 +14,7 @@ import {
 import { readDevPairPositionsFromFrame } from './memorizeSnapshot';
 import { flipTileAtGridCellViaDevHook, readFrameHiddenTileCount, waitForBoardPlayPhase } from './tileBoardGameFlow';
 import { dismissStartupIntro } from './startupIntroHelpers';
+import { withBootDiagnostics } from './bootMilestones';
 
 export type PlayablePathFixtureId =
     | 'freshProfile'
@@ -23,9 +24,11 @@ export type PlayablePathFixtureId =
     | 'gameOver';
 
 export async function expectGameplayReady(page: Page): Promise<void> {
-    await expect(page.getByRole('group', { name: /run stats/i })).toBeVisible({ timeout: 30_000 });
-    await expect(page.getByTestId('game-hud')).toBeVisible({ timeout: 30_000 });
-    await expect(page.getByTestId('tile-board-frame')).toBeVisible({ timeout: 30_000 });
+    await withBootDiagnostics(page, 'waiting for gameplay (run stats, HUD, board)', async () => {
+        await expect(page.getByRole('group', { name: /run stats/i })).toBeVisible({ timeout: 30_000 });
+        await expect(page.getByTestId('game-hud')).toBeVisible({ timeout: 30_000 });
+        await expect(page.getByTestId('tile-board-frame')).toBeVisible({ timeout: 30_000 });
+    });
 }
 
 export async function openModeLibrary(page: Page): Promise<void> {
