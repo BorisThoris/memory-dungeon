@@ -3,13 +3,13 @@
   "generator": "scripts/ai-repo-model.mjs",
   "repository": {
     "name": "memory-dungeon",
-    "trackedFileCount": 3755,
-    "codeFileCount": 1578,
+    "trackedFileCount": 3757,
+    "codeFileCount": 1579,
     "exportedSymbolCount": 5163,
     "contentItemCount": 16,
     "mechanicCount": 95,
     "stateFieldCount": 181,
-    "relationshipCount": 14507
+    "relationshipCount": 14509
   },
   "inventory": [
     {
@@ -63,8 +63,8 @@
     {
       "path": ".gitignore",
       "category": "other",
-      "bytes": 1134,
-      "sha256": "2bdbaae01cad55710d3de359c41699037b9b2ae7ea6850cc98b2f92261139a8f"
+      "bytes": 1154,
+      "sha256": "d00cf172e50c69f0eb0419490881cedf9a9890b67848ebff8033f2c598408f41"
     },
     {
       "path": ".idea/.gitignore",
@@ -2638,7 +2638,7 @@
       "path": "docs/system-diagrams/README.md",
       "category": "documentation",
       "bytes": 33563,
-      "sha256": "1d5592ed0fc19b442543cd0a57c827e1e241e4884191c908f226f4d63ca14743"
+      "sha256": "3cee34dc0f836d1aca7f66da94028fc43c5bd8aefe48ca22f292b309a88a1179"
     },
     {
       "path": "docs/THESIS_THE_ADDICTIVE_LOOP.md",
@@ -4647,8 +4647,8 @@
     {
       "path": "package.json",
       "category": "configuration",
-      "bytes": 35954,
-      "sha256": "2816a2c744e0dfe1c12777e8c6bc7ffc2ddfe3925baea391f8b23cb02aba8715"
+      "bytes": 36013,
+      "sha256": "fa3405c8cf596cc2a32e6a46b6324ff2c00cc15aaf5bc7c080dd418ed27064d4"
     },
     {
       "path": "packages/notifications/package.json",
@@ -5789,6 +5789,12 @@
       "category": "script",
       "bytes": 3505,
       "sha256": "596d9ada03de907534f193934f6349638743fd29b0fab3285629e60525756900"
+    },
+    {
+      "path": "scripts/playtest-dry-run.ts",
+      "category": "script",
+      "bytes": 13518,
+      "sha256": "076b54d37e96fc427986e7bff12afac173a9cbbde7a24bb39c2126b86c317e54"
     },
     {
       "path": "scripts/playtest-sheet.ts",
@@ -18637,6 +18643,12 @@
       "sha256": "ba7f7ee6bd0675e4de1765c97940b34543a69abe119d7c3a7387880a1dece08b"
     },
     {
+      "path": "src/shared/playtest-dry-run.test.ts",
+      "category": "test",
+      "bytes": 4192,
+      "sha256": "3330c70a13f5eedc1ec5e4026d030a438c98be7d0352898dff0322a43dd5d53d"
+    },
+    {
       "path": "src/shared/playtest-report.test.ts",
       "category": "test",
       "bytes": 17238,
@@ -22521,8 +22533,8 @@
     {
       "path": "vitest.config.mts",
       "category": "configuration",
-      "bytes": 3426,
-      "sha256": "7b112a3e8400c4c3f02a819c2891709ba7a8e7c8a9e4044e68f6eab9cfab8fbb"
+      "bytes": 3469,
+      "sha256": "319a1ea3179eb8f08a1ae9b5e30500fbedadcbab64c7f6a4c47fb0560b70082e"
     },
     {
       "path": "vitest.setup.ts",
@@ -48295,6 +48307,18 @@
       "testedBy": []
     },
     {
+      "id": "file:src/shared/playtest-dry-run.test.ts",
+      "path": "src/shared/playtest-dry-run.test.ts",
+      "layer": "shared",
+      "role": "test",
+      "lineCount": 82,
+      "imports": [
+        "file:src/shared/playtest-report.ts"
+      ],
+      "exports": [],
+      "testedBy": []
+    },
+    {
       "id": "file:src/shared/playtest-report.test.ts",
       "path": "src/shared/playtest-report.test.ts",
       "layer": "shared",
@@ -48338,6 +48362,7 @@
         "symbol:src/shared/playtest-report.ts#PlaytestReportRunAnswers"
       ],
       "testedBy": [
+        "file:src/shared/playtest-dry-run.test.ts",
         "file:src/shared/playtest-report.test.ts",
         "file:src/shared/playtest-tally.test.ts"
       ]
@@ -164394,6 +164419,12 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/shared/playtest-dry-run.test.ts->src/shared/playtest-report.ts",
+      "source": "file:src/shared/playtest-dry-run.test.ts",
+      "target": "file:src/shared/playtest-report.ts",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/shared/playtest-report.test.ts->src/shared/contracts.ts",
       "source": "file:src/shared/playtest-report.test.ts",
       "target": "file:src/shared/contracts.ts",
@@ -184630,6 +184661,12 @@
       "id": "tested_by:src/shared/player-visible-board.ts->file:src/shared/wanderer-rules.test.ts",
       "source": "file:src/shared/player-visible-board.ts",
       "target": "file:src/shared/wanderer-rules.test.ts",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:src/shared/playtest-report.ts->file:src/shared/playtest-dry-run.test.ts",
+      "source": "file:src/shared/playtest-report.ts",
+      "target": "file:src/shared/playtest-dry-run.test.ts",
       "kind": "tested_by"
     },
     {

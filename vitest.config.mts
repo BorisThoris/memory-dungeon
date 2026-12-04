@@ -37,7 +37,8 @@ export const CENSUS_TEST_FILES = [
     'src/shared/system-occupancy-simulation.test.ts',
     'src/shared/difficulty-curve-simulation.test.ts',
     'src/shared/gate-changed.test.ts',
-    'src/shared/gameplay-journal-cost.test.ts'
+    'src/shared/gameplay-journal-cost.test.ts',
+    'src/shared/playtest-dry-run.test.ts'
 ];
 
 const maxWorkers = process.platform === 'win32' ? 2 : Math.max(1, os.availableParallelism());

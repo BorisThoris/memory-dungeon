@@ -117,6 +117,7 @@
     "sim:run": "tsx scripts/sim-run-occupancy.ts",
     "playtest:tally": "tsx scripts/playtest-tally.ts",
     "soak": "tsx scripts/soak-runs.ts",
+    "playtest:dry-run": "tsx scripts/playtest-dry-run.ts",
     "lab": "tsx scripts/game-lab.ts",
     "lab:mcp": "tsx scripts/game-lab-mcp.ts",
     "sim:curve": "tsx scripts/sim-difficulty-curve.ts",
