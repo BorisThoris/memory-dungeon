@@ -152,6 +152,12 @@
     color: var(--margin-paper-dim);
 }
 
+/* A mutator's key phrase ("flinches one step") reads as one piece: broken over two lines its box
+   spanned both and ran into the line's other key word at 834x1112 (the fit contract, 2026-12-04). */
+.chip span strong {
+    white-space: nowrap;
+}
+
 /* The notes under Run upgrades: the section's gap spaces them, not a paragraph's 1em margins. */
 .upgradesNote {
     margin: 0;
@@ -388,13 +394,81 @@
     color: var(--margin-gold);
 }
 
-/* A page still taller than the body (a heavy build's Upgrades on a phone) scrolls inside itself
-   rather than being cut off by the tabbed body's hidden overflow: reachable, if not yet fitting. */
+/*
+ * A page taller than the body scrolls, and that is the design, not a leak: sideways on a phone a
+ * page is about 180px, and a heavy build's Upgrades (four long relics, an evolution, a fusion or a
+ * blueprint) cannot fit there at the 12px floor. It is the only scroller (the tabbed body keeps its
+ * overflow hidden), so nothing scrolls inside it and nothing around it moves. While there is more
+ * below, the page's lower edge fades out and a chevron sits under it (`data-more-below`, measured in
+ * the component); scrolled down, the upper edge fades too; at the end the fade and chevron are gone.
+ * A phone's scrollbar is an overlay that hides, so the fade is the signal and the thin gold bar a
+ * second one where the platform shows it.
+ */
+.tabbed {
+    position: relative;
+}
+
 .tabPanel {
     flex: 1 1 auto;
     min-height: 0;
     overflow-y: auto;
     overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--margin-gold) 55%, transparent) transparent;
+}
+
+.tabPanel[data-scrolls='true'] {
+    padding-right: 0.4rem;
+}
+
+.tabPanel[data-scrolls='true']:focus-visible {
+    outline: 1px solid color-mix(in srgb, var(--margin-gold) 60%, transparent);
+    outline-offset: 2px;
+}
+
+.tabPanel[data-more-below='true'] {
+    mask-image: linear-gradient(to bottom, #000 calc(100% - 2.2rem), transparent);
+}
+
+.tabPanel[data-more-above='true'] {
+    mask-image: linear-gradient(to bottom, transparent, #000 1.4rem);
+}
+
+.tabPanel[data-more-above='true'][data-more-below='true'] {
+    mask-image: linear-gradient(to bottom, transparent, #000 1.4rem, #000 calc(100% - 2.2rem), transparent);
+}
+
+/* A chevron drawn with borders, no text: a cue, not a control, and nothing to translate. */
+.moreBelow {
+    position: absolute;
+    bottom: 0.35rem;
+    left: 50%;
+    width: 0.7rem;
+    height: 0.7rem;
+    border-right: 2px solid var(--margin-gold);
+    border-bottom: 2px solid var(--margin-gold);
+    transform: translateX(-50%) rotate(45deg);
+    pointer-events: none;
+    animation: inventory-more-below 1.6s ease-in-out infinite;
+}
+
+@keyframes inventory-more-below {
+    0%,
+    100% {
+        translate: 0 0;
+        opacity: 0.65;
+    }
+
+    50% {
+        translate: 0 0.2rem;
+        opacity: 1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .moreBelow {
+        animation: none;
+    }
 }
 
 /* A page is the section alone: the panel's own frame and padding are the tabs' to lose. */

@@ -64,6 +64,11 @@ const CHARGE_ROWS: readonly { id: string; label: string }[] = [
  * the frame is painted; if they would scroll, the tabs replace them. A new window size or a change
  * to what the build holds lays the columns out and measures again, so a light build keeps its
  * overview and a heavy one never scrolls.
+ *
+ * On a phone even one page can outgrow the body: sideways a page is about 180px, and a heavy build's
+ * Upgrades are several times that at the 12px floor. Splitting it into more tabs would only hide
+ * relics behind more taps, and a fusion or blueprint makes the list longer still, so that page
+ * scrolls on purpose: the page alone, with a fade and a chevron while there is more below (2026-12-04).
  */
 const INVENTORY_TABS_MAX_WIDTH = 860;
 const INVENTORY_TABS_MAX_HEIGHT = 560;
@@ -112,6 +117,37 @@ const InventoryScreen = ({ stackedOnGameplay = false }: InventoryScreenProps) =>
         const body = bodyScrollRef.current;
         setOverflow({ key: fitKey, tabbed: body !== null && body.scrollHeight > body.clientHeight + 1 });
     }, [fitKey, measuring]);
+
+    /*
+     * A tab's page taller than the body scrolls, on purpose (`.tabPanel`): sideways on a phone the page
+     * is about 180px and a heavy build's Upgrades are several times that. Measured, not guessed from
+     * the window: a fusion or a blueprint can push any phone's page past its edge. While there is more
+     * below (or above), the page says so: its edge fades and a chevron sits under it; at the end both go.
+     */
+    const tabPanelRef = useRef<HTMLDivElement | null>(null);
+    const [pageScroll, setPageScroll] = useState<{ scrolls: boolean; above: boolean; below: boolean }>({ scrolls: false, above: false, below: false });
+    const measurePageScroll = (): void => {
+        const panel = tabPanelRef.current;
+        if (!panel) return;
+        const scrolls = panel.scrollHeight > panel.clientHeight + 1;
+        const above = scrolls && panel.scrollTop > 1;
+        const below = scrolls && panel.scrollTop + panel.clientHeight < panel.scrollHeight - 1;
+        setPageScroll((was) => (was.scrolls === scrolls && was.above === above && was.below === below ? was : { scrolls, above, below }));
+    };
+    useLayoutEffect(() => {
+        if (!tabbed) return;
+        const panel = tabPanelRef.current;
+        if (panel) panel.scrollTop = 0;
+        measurePageScroll();
+        // Fonts settling or a chip's text wrapping anew changes the page's height without a new key.
+        const observer = typeof ResizeObserver === 'undefined' || !panel ? null : new ResizeObserver(measurePageScroll);
+        if (observer && panel) {
+            observer.observe(panel);
+            for (const child of Array.from(panel.children)) observer.observe(child);
+        }
+        return () => observer?.disconnect();
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [tabbed, tab, fitKey]);
 
     const { shellStageClass, panelClassName, titleLevel } = getMetaSubscreenLayout(stackedOnGameplay, {
         panel: inRunFramedPanel.inRunPanel,
@@ -325,9 +361,23 @@ const InventoryScreen = ({ stackedOnGameplay = false }: InventoryScreenProps) =>
                             </button>
                         ))}
                     </div>
-                    <div aria-labelledby={`inventory-tab-${shownTab}`} className={styles.tabPanel} id={`inventory-tab-panel-${shownTab}`} role="tabpanel">
+                    <div
+                        ref={tabPanelRef}
+                        aria-labelledby={`inventory-tab-${shownTab}`}
+                        className={styles.tabPanel}
+                        data-more-above={pageScroll.above}
+                        data-more-below={pageScroll.below}
+                        data-scrolls={pageScroll.scrolls}
+                        data-testid="inventory-tab-panel"
+                        id={`inventory-tab-panel-${shownTab}`}
+                        key={shownTab}
+                        onScroll={measurePageScroll}
+                        role="tabpanel"
+                        tabIndex={pageScroll.scrolls ? 0 : undefined}
+                    >
                         {shownTab === 'charges' ? suppliesSection : shownTab === 'upgrades' ? upgradesSection : mutatorsSection}
                     </div>
+                    {pageScroll.below ? <span aria-hidden="true" className={styles.moreBelow} data-testid="inventory-more-below" /> : null}
                 </div>
             ) : (
                 <div ref={bodyScrollRef} className={`${metaStyles.body} ${styles.columns}`}>
