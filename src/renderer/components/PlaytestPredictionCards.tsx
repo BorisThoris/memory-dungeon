@@ -1,29 +1,10 @@
 import { useEffect, useId, useState, type ReactElement } from 'react';
-import type { RelicId, RunState } from '../../shared/contracts';
-import { PLAYTEST_TEXT_MAX, relicsToPredict, type PlaytestPredictionPersisted } from '../../shared/playtest-answers';
-import { isRelicId } from '../../shared/run-relic-rules';
-import { storeOffer } from '../../shared/run-store-rules';
-import { awakeningDefinition, relicAwakens } from '../../shared/snowball-relic-rules';
+import type { RunState } from '../../shared/contracts';
+import { PLAYTEST_TEXT_MAX, type PlaytestPredictionPersisted } from '../../shared/playtest-answers';
 import { PLAYTEST_COPY } from '../copy/playtestQuestionsCopy';
+import { shelfRelicsToPredict } from './playtestShelf';
 import OverlayModal from './OverlayModal';
 import styles from './PlaytestQuestions.module.css';
-
-interface ShelfRelic {
-    id: RelicId;
-    title: string;
-    body: string;
-}
-
-/** The shelf's relics as the stop shows them: the row's title, and its body with the awakening mark (`StoreRelicCard`). */
-export const shelfRelicsToPredict = (run: RunState, predictions: readonly PlaytestPredictionPersisted[]): ShelfRelic[] => {
-    const rows = storeOffer(run).filter((row) => row.kind === 'relic' && isRelicId(row.id) && row.blocked !== 'owned');
-    const ask = relicsToPredict(rows.map((row) => row.id as RelicId), predictions);
-    return ask.flatMap((id) => {
-        const row = rows.find((entry) => entry.id === id);
-        if (!row) return [];
-        return [{ id, title: row.title, body: `${row.body}${relicAwakens(run, id) ? ` ${awakeningDefinition(id).mark}` : ''}` }];
-    });
-};
 
 interface PlaytestPredictionCardsProps {
     run: RunState;

@@ -15,7 +15,6 @@ import PlaytestFloorQuestion from './PlaytestFloorQuestion';
 import PlaytestPredictionCards from './PlaytestPredictionCards';
 import { playtestFloorAnswersOf, playtestModeOn, playtestPredictionsOf } from '../store/playtestState';
 import { shouldAskFloorQuestion, type PlaytestFloorAnswer } from '../../shared/playtest-answers';
-import { snowballRelicTitle } from '../../shared/snowball-relic-rules';
 import { gateOmensToldOn } from '../../shared/run-signature-rules';
 import { verbArrivingOn } from '../../shared/verb-staircase-rules';
 import { spiralHolds } from '../../shared/spiral-rules';
@@ -2994,7 +2993,7 @@ const GameScreen = ({ achievements, run, suppressStatusOverlays = false }: GameS
                     <PlaytestFloorQuestion
                         floor={clearedFloor}
                         onContinue={answerPlaytestFloor}
-                        relics={heldRelicIds(run).map((id) => ({ id, title: snowballRelicTitle(run, id, relicDefinition(id).title) }))}
+                        relics={heldRelicIds(run).map((id) => ({ id, title: relicDefinition(id).title }))}
                     />
                 ) : null}
 

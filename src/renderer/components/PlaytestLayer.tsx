@@ -22,26 +22,28 @@ interface PlaytestLayerProps {
  * clock has not started and nothing on it can be pressed).
  */
 const PlaytestLayer = ({ ready }: PlaytestLayerProps): ReactElement | null => {
-    const { modeOn, runEndAsk, startPlaytest, answerPlaytestRunEnd } = useAppStore(
+    const { modeOn, runEndAsk, welcomeDue, startPlaytest, dismissPlaytestWelcome, answerPlaytestRunEnd } = useAppStore(
         useShallow((state) => ({
             modeOn: playtestModeOn(state.saveData),
             runEndAsk: state.playtestRunEndAsk,
+            welcomeDue: state.playtestWelcomeDue,
             startPlaytest: state.startPlaytest,
+            dismissPlaytestWelcome: state.dismissPlaytestWelcome,
             answerPlaytestRunEnd: state.answerPlaytestRunEnd
         }))
     );
-    const [notice, setNotice] = useState<'welcome' | 'normalBuild' | null>(null);
+    // Read once per boot: the address the tester was sent.
+    const [entry] = useState<'playtest' | 'normalBuild' | null>(() =>
+        playtestRequestedInSearch(window.location.search) ? (fastDescentRequested() ? 'normalBuild' : 'playtest') : null
+    );
+    const [normalBuildSeen, setNormalBuildSeen] = useState(false);
     const entered = useRef(false);
     useEffect(() => {
-        if (!ready || entered.current) return;
+        if (!ready || entered.current || entry !== 'playtest') return;
         entered.current = true;
-        if (!playtestRequestedInSearch(window.location.search)) return;
-        if (fastDescentRequested()) {
-            setNotice('normalBuild');
-            return;
-        }
-        if (startPlaytest()) setNotice('welcome');
-    }, [ready, startPlaytest]);
+        startPlaytest();
+    }, [ready, entry, startPlaytest]);
+    const notice = welcomeDue ? 'welcome' : entry === 'normalBuild' && !normalBuildSeen ? 'normalBuild' : null;
 
     if (!ready) return null;
     return createPortal(
@@ -53,8 +55,8 @@ const PlaytestLayer = ({ ready }: PlaytestLayerProps): ReactElement | null => {
             ) : null}
             {notice === 'welcome' ? (
                 <OverlayModal
-                    actions={[{ label: PLAYTEST_COPY.welcomeStart, onClick: () => setNotice(null), variant: 'primary' }]}
-                    onEscape={() => setNotice(null)}
+                    actions={[{ label: PLAYTEST_COPY.welcomeStart, onClick: dismissPlaytestWelcome, variant: 'primary' }]}
+                    onEscape={dismissPlaytestWelcome}
                     testId="playtest-welcome"
                     title={PLAYTEST_COPY.welcomeTitle}
                 >
@@ -68,8 +70,8 @@ const PlaytestLayer = ({ ready }: PlaytestLayerProps): ReactElement | null => {
             ) : null}
             {notice === 'normalBuild' ? (
                 <OverlayModal
-                    actions={[{ label: PLAYTEST_COPY.normalBuildOk, onClick: () => setNotice(null), variant: 'primary' }]}
-                    onEscape={() => setNotice(null)}
+                    actions={[{ label: PLAYTEST_COPY.normalBuildOk, onClick: () => setNormalBuildSeen(true), variant: 'primary' }]}
+                    onEscape={() => setNormalBuildSeen(true)}
                     subtitle={PLAYTEST_COPY.normalBuildBody}
                     testId="playtest-needs-normal-build"
                     title={PLAYTEST_COPY.normalBuildTitle}
