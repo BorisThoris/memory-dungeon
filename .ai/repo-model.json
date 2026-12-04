@@ -838,7 +838,7 @@
       "path": "docs/gameplay/GAMEPLAY_MECHANICS_CATALOG.auto-appendix.md",
       "category": "documentation",
       "bytes": 147777,
-      "sha256": "5e0fa166e87e01f8826d3a6f83c88909165c9543033a65fa08861ea11e2fc8f4"
+      "sha256": "eb3432d8c6ba5577d3894e30bf9a5e0a240c3e17e5bc4b63605d485f467ab8fa"
     },
     {
       "path": "docs/gameplay/GAMEPLAY_MECHANICS_CATALOG.md",
@@ -4203,8 +4203,8 @@
     {
       "path": "e2e/mobile-layout.spec.ts",
       "category": "test",
-      "bytes": 45724,
-      "sha256": "0312f5f549d02b59c063a2645dad723c849e973b7ec18da120d7f3d489dbdc07"
+      "bytes": 48044,
+      "sha256": "f857b99c46483092327181ef3045cb8c216898d1a1b4911acc495276e5de734c"
     },
     {
       "path": "e2e/mobileTouchHelpers.ts",
@@ -4821,8 +4821,8 @@
     {
       "path": "public/og-image.jpg",
       "category": "asset",
-      "bytes": 86986,
-      "sha256": "1e7fae9497577d26ce25297a5513168cf0fe8d68c774d22ce28f556510fb9286"
+      "bytes": 86937,
+      "sha256": "e54ea3e619914aa8652e8c083a78da570f1a653da676f92e5c686b823b87dad8"
     },
     {
       "path": "public/privacy.html",
