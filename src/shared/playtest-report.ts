@@ -6,7 +6,9 @@
  * It reads only what the save already keeps: the per-run record (`playtest-run-log.ts`: relics with rarity, each
  * relic's triggers by floor, how the run ended) and the replay record (`replay-record.ts`: whether the next run was
  * started, how fast, from the results screen), joined on the instant the run ended. A whitelist, never a spread of
- * the save: no seed, no share key, no session id, no install key, no settings.
+ * the save: no seed, no share key, no session id, no install key, no settings. Since version 2 it also carries the
+ * self-guided playtest's answers (`playtest-answers.ts`): the R4 predictions, and per run each floor's R6 answer beside
+ * what fired on it, the R8 ratings and the relic built around.
  *
  * The prose is English on purpose: it is a research record for the facilitator, and reports from testers playing in
  * different languages have to read the same. The relic names are the game's own (in the tester's language); the
@@ -14,6 +16,7 @@
  */
 import type { PlaytestRunRecordPersisted, RelicId, RunState, SaveData } from './contracts';
 import { GAME_RULES_VERSION } from './contracts';
+import { normalizePlaytestFloorAnswers, normalizePlaytestMode, normalizePlaytestPredictions } from './playtest-answers';
 import { normalizePlaytestRuns, PLAYTEST_RUN_RELIC_LIMIT, PLAYTEST_RUN_TRIGGER_LIMIT } from './playtest-run-log';
 import { isRankedOffer, rarityOfRank } from './rarity-rank-rules';
 import { normalizeReplayRecord, summarizeReplayRecord } from './replay-record';
@@ -37,7 +40,11 @@ export const buildPlaytestRunRecord = (run: RunState, endedAtMs: number): Playte
     triggers: [...(run.relicTriggerTotals ?? [])]
         .sort((a, b) => a.floor - b.floor)
         .slice(-PLAYTEST_RUN_TRIGGER_LIMIT)
-        .map((row) => ({ floor: row.floor, id: row.id, times: row.times, amount: row.amount }))
+        .map((row) => ({ floor: row.floor, id: row.id, times: row.times, amount: row.amount })),
+    // The self-guided playtest's R6 answers ride on the run (`playtest-answers.ts`); R8 and ST-8 join after the end.
+    ...((run.playtestFloorAnswers ?? []).length > 0
+        ? { answers: { floors: normalizePlaytestFloorAnswers(run.playtestFloorAnswers, isRelicId), ratings: [] } }
+        : {})
 });
 
 const END_REASON_TEXT: Readonly<Record<string, string>> = {
@@ -68,11 +75,34 @@ export interface PlaytestReportRun {
     triggers: { floor: number; id: string; name: string; times: number; amount: number }[];
     /** null: the replay record has no entry for this run (it keeps the last fifty ends). */
     nextRun: { startedAgain: boolean; afterSeconds: number | null; fromResults: boolean | null; sameSession: boolean | null } | null;
+    /** What the tester answered about this run in the self-guided playtest; null when nothing was asked. */
+    answers: PlaytestReportRunAnswers | null;
+}
+
+/** One run's answers (`playtest-answers.ts`), each floor's answer beside what really fired on it (noticed vs fired). */
+export interface PlaytestReportRunAnswers {
+    /** R6: `named` the relics the tester said did something; `none` they said none did; `fired` that floor's triggers. */
+    floors: { floor: number; named: { id: string; name: string }[]; none: boolean; said: string; fired: { id: string; name: string; times: number }[] }[];
+    /** R8, 1 to 5 per relic held. */
+    ratings: { id: string; name: string; fun: number; power: number }[];
+    /** ST-8: `id` and `name` null when the tester named none; the whole thing null until asked. */
+    builtAround: { id: string | null; name: string | null; why: string } | null;
+}
+
+/** R4: one prediction, made at a stop before buying. Scored by a person: right, half or wrong. */
+export interface PlaytestReportPrediction {
+    id: string;
+    name: string;
+    said: string;
+    /** The floor of the stop it was asked at. */
+    floor: number;
+    skipped: boolean;
 }
 
 export interface PlaytestReportData {
     kind: 'memory-dungeon-playtest-report';
-    version: 1;
+    /** 2 adds `playtestMode`, `predictions` and each run's `answers` (the self-guided playtest); a reader of 1 still reads it. */
+    version: 2;
     generatedAt: string;
     buildRulesVersion: number;
     /** R13's headline number over every counted run end: `runsStartedAgain` of `runsEnded`. */
@@ -88,6 +118,10 @@ export interface PlaytestReportData {
     runsFinished: number;
     runsInReport: number;
     runs: PlaytestReportRun[];
+    /** The self-guided playtest: when this profile turned it on, or null when it is off. */
+    playtestMode: { sinceMs: number } | null;
+    /** R4 predictions, in the order they were made. */
+    predictions: PlaytestReportPrediction[];
 }
 
 export interface PlaytestReport {
@@ -101,6 +135,58 @@ const describeNextRun = (next: PlaytestReportRun['nextRun']): string => {
     const where = next.fromResults ? 'from the results screen' : 'from the menu';
     const session = next.sameSession ? 'same session' : 'a later session';
     return `started again after ${next.afterSeconds ?? 0} s, ${where}, ${session}`;
+};
+
+/*
+ * A tester's own words go into the report twice, once inside the JSON block the tally finds by its closing fence: a
+ * backtick in them could end that block early, so they are swapped for a plain quote.
+ */
+const testerText = (value: string | undefined): string => (value ?? '').replace(/`/gu, "'");
+
+const reportRunAnswers = (record: PlaytestRunRecordPersisted): PlaytestReportRunAnswers | null => {
+    const answers = record.answers;
+    if (!answers) return null;
+    return {
+        floors: answers.floors.map((entry) => ({
+            floor: entry.floor,
+            named: entry.named.map((id) => ({ id, name: relicName(id) })),
+            none: entry.none,
+            said: testerText(entry.said),
+            fired: record.triggers
+                .filter((row) => row.floor === entry.floor)
+                .map((row) => ({ id: row.id, name: relicName(row.id), times: row.times }))
+        })),
+        ratings: answers.ratings.map((row) => ({ id: row.id, name: relicName(row.id), fun: row.fun, power: row.power })),
+        builtAround: answers.builtAround
+            ? {
+                  id: answers.builtAround.id,
+                  name: answers.builtAround.id === null ? null : relicName(answers.builtAround.id),
+                  why: testerText(answers.builtAround.why)
+              }
+            : null
+    };
+};
+
+const quoted = (said: string): string => (said ? ` ("${said}")` : '');
+
+const answerLines = (answers: PlaytestReportRunAnswers): string[] => {
+    const lines: string[] = [];
+    if (answers.floors.length === 0) {
+        lines.push('  R6 answers: none asked');
+    } else {
+        lines.push('  R6 answers (said | fired):');
+        for (const entry of answers.floors) {
+            const said = entry.named.length > 0 ? entry.named.map((relic) => relic.name).join(', ') : entry.none ? 'none' : 'no answer';
+            const fired = entry.fired.length > 0 ? entry.fired.map((row) => `${row.name} x${row.times}`).join(', ') : 'nothing';
+            lines.push(`    F${entry.floor}: said ${said}${quoted(entry.said)} | fired ${fired}`);
+        }
+    }
+    lines.push(
+        `  R8 ratings: ${answers.ratings.length === 0 ? 'none given' : answers.ratings.map((row) => `${row.name} fun ${row.fun} power ${row.power}`).join(', ')}`
+    );
+    const built = answers.builtAround;
+    lines.push(`  Built around: ${built === null ? 'not answered' : `${built.name ?? 'none named'}${built.why ? ` - "${built.why}"` : ''}`}`);
+    return lines;
 };
 
 /** The report for a save: the data, and the text the facilitator pastes (a readable part, then the data as JSON). */
@@ -123,12 +209,21 @@ export const buildPlaytestReport = (save: Pick<SaveData, 'playerStats'>, { nowMs
                 ? end.replay
                     ? { startedAgain: true, afterSeconds: end.replay.afterSeconds, fromResults: end.replay.fromResults, sameSession: end.replay.sameSession }
                     : { startedAgain: false, afterSeconds: null, fromResults: null, sameSession: null }
-                : null
+                : null,
+            answers: reportRunAnswers(record)
         };
     });
+    const mode = normalizePlaytestMode(save.playerStats?.playtestMode);
+    const predictions: PlaytestReportPrediction[] = normalizePlaytestPredictions(save.playerStats?.playtestPredictions, isRelicId).map((entry) => ({
+        id: entry.id,
+        name: relicName(entry.id),
+        said: testerText(entry.said),
+        floor: entry.floor,
+        skipped: entry.skipped === true
+    }));
     const data: PlaytestReportData = {
         kind: 'memory-dungeon-playtest-report',
-        version: 1,
+        version: 2,
         generatedAt: new Date(nowMs).toISOString(),
         buildRulesVersion: GAME_RULES_VERSION,
         replay: {
@@ -141,7 +236,9 @@ export const buildPlaytestReport = (save: Pick<SaveData, 'playerStats'>, { nowMs
         },
         runsFinished: Math.max(runNonNegativeInteger(save.playerStats?.runsFinished), runs.length),
         runsInReport: runs.length,
-        runs: reportRuns
+        runs: reportRuns,
+        playtestMode: mode ? { sinceMs: mode.sinceMs } : null,
+        predictions
     };
 
     const lines: string[] = [
@@ -153,6 +250,13 @@ export const buildPlaytestReport = (save: Pick<SaveData, 'playerStats'>, { nowMs
             `${data.replay.medianSecondsToNextRun === null ? '' : `, median ${data.replay.medianSecondsToNextRun} s to the next run`}).`,
         `Runs in this report: ${data.runsInReport} of ${data.runsFinished} finished on this profile.`
     ];
+    if (mode) lines.push(`Self-guided playtest on since ${formatInstant(mode.sinceMs)}.`);
+    if (predictions.length > 0) {
+        lines.push('', 'R4 predictions (score each right / half / wrong):');
+        for (const entry of predictions) {
+            lines.push(`  ${entry.name} (stop on floor ${entry.floor}): ${entry.skipped ? 'skipped' : entry.said ? `"${entry.said}"` : 'no answer'}`);
+        }
+    }
     if (reportRuns.length === 0) {
         lines.push('', 'No recorded run yet. Runs at the test pace (?pace=fast or the test site) are not recorded.');
     }
@@ -172,6 +276,7 @@ export const buildPlaytestReport = (save: Pick<SaveData, 'playerStats'>, { nowMs
                 lines.push(`    F${floor}: ${rows.map((row) => `${row.name} x${row.times}`).join(', ')}`);
             }
         }
+        if (run.answers) lines.push(...answerLines(run.answers));
         lines.push(`  Next run: ${describeNextRun(run.nextRun)}`);
     }
     lines.push('', 'DATA (paste whole, including this block):', '```json', JSON.stringify(data, null, 2), '```');

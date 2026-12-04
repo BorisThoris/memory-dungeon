@@ -268,6 +268,11 @@ for (const size of SIZES) {
         const records = ((await playerStats(page)).playtestRuns ?? []) as { endedAtMs: number; answers?: unknown }[];
         expect(records).toHaveLength(1);
         expect(records[0]!.answers).toMatchObject({
+            floors: [
+                { floor: 1, named: ['tallow_candle'], none: false },
+                { floor: 2, named: [], none: true },
+                { floor: 3, named: [], none: true }
+            ],
             ratings: [{ id: 'tallow_candle', fun: 4, power: 2 }],
             builtAround: { id: 'tallow_candle', why: 'It lit up the neighbours, so I matched in clusters.' }
         });
@@ -290,6 +295,15 @@ for (const size of SIZES) {
         const text = await box.inputValue();
         console.log(`[playtest-self-guided] report:\n${text}`);
         expect(text).toContain('R13 runs started again: 1 of 1');
+        // The answers are in the report the tester sends (`playtest-report.ts`).
+        expect(text).toContain('Self-guided playtest on since');
+        expect(text).toContain('R4 predictions (score each right / half / wrong):');
+        expect(text).toContain('(stop on floor 3): "It makes the next match worth more gold."');
+        expect(text).toMatch(/F1: said Tallow Candle \("The candle lit the cards next to my match\."\) \| fired \S/u);
+        expect(text).toContain('R8 ratings: Tallow Candle fun 4 power 2');
+        expect(text).toContain('Built around: Tallow Candle - "It lit up the neighbours, so I matched in clusters."');
+        const clipboard = await page.evaluate(() => navigator.clipboard.readText());
+        expect(clipboard).toBe(text);
         const end = page.getByTestId('settings-playtest-end');
         await end.scrollIntoViewIfNeeded();
         await shot('08-settings-end-playtest');

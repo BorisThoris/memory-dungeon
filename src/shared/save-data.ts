@@ -2,6 +2,8 @@ import { FEAT_IDS, FEAT_OPTION_IDS, featOptionTag, featTag } from './feat-unlock
 import { ENDLESS_UNLOCK_TAG, normalizeDescentRecord } from './descent-record';
 import { normalizeReplayRecord } from './replay-record';
 import { normalizePlaytestRuns } from './playtest-run-log';
+import { normalizePlaytestMode, normalizePlaytestPredictions } from './playtest-answers';
+import { isRelicId } from './run-relic-rules';
 import {
     MUTATOR_IDS,
     RESOLVE_DELAY_MULTIPLIER_MIN,
@@ -600,6 +602,7 @@ export const normalizeSaveData = (input?: SaveDataNormalizationInput | null): Sa
     const mergedAchievements = normalizeAchievements(input.achievements);
     const playerStatsDefaults = defaultPlayerStats();
     const psIn = isUnknownRecord(input.playerStats) ? input.playerStats : {};
+    const playtestMode = normalizePlaytestMode(psIn.playtestMode);
     const lastRunSummary =
         migrationGate.keepLastRunSummary ? normalizeRunSummary(input.lastRunSummary) : defaults.lastRunSummary;
 
@@ -641,7 +644,13 @@ export const normalizeSaveData = (input?: SaveDataNormalizationInput | null): Sa
             // Voluntary replay (R13): kept only when the save carries one, a damaged entry dropped.
             ...(psIn.replayRecord !== undefined ? { replayRecord: normalizeReplayRecord(psIn.replayRecord) } : {}),
             // The playtest's per-run record (ST-8): kept only when the save carries one, a damaged run dropped.
-            ...(psIn.playtestRuns !== undefined ? { playtestRuns: normalizePlaytestRuns(psIn.playtestRuns) } : {})
+            ...(psIn.playtestRuns !== undefined ? { playtestRuns: normalizePlaytestRuns(psIn.playtestRuns) } : {}),
+            // The self-guided playtest (ST-8): on only while the tester is in it; a damaged flag reads as off.
+            ...(playtestMode ? { playtestMode } : {}),
+            // Its R4 predictions: kept only when the save carries them, one per known relic.
+            ...(psIn.playtestPredictions !== undefined
+                ? { playtestPredictions: normalizePlaytestPredictions(psIn.playtestPredictions, isRelicId) }
+                : {})
         },
         unlocks: normalizeUnlocks(input.unlocks),
         powersFtueSeen: typeof input.powersFtueSeen === 'boolean' ? input.powersFtueSeen : defaults.powersFtueSeen ?? false

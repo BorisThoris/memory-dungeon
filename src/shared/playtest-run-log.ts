@@ -8,10 +8,11 @@
  * `PLAYTEST_RUN_LIMIT` runs, each with at most `PLAYTEST_RUN_RELIC_LIMIT` relics and `PLAYTEST_RUN_TRIGGER_LIMIT`
  * trigger rows. Nothing personal is kept: no seed, no share key, no session id.
  *
- * Kept light on purpose (contracts only): `save-data.ts` reads a stored list back through `normalizePlaytestRuns`.
+ * Kept light on purpose (contracts and the answers' normalizers only): `save-data.ts` reads a stored list back through `normalizePlaytestRuns`.
  * The record is built from a run in `playtest-report.ts`.
  */
-import type { PlaytestRunRecordPersisted } from './contracts';
+import type { PlaytestRunRecordPersisted, RelicId } from './contracts';
+import { normalizePlaytestRunAnswers } from './playtest-answers';
 
 /*
  * Every player's save carries this, not only a tester's, so it is held small: a trigger row is about 60 bytes of
@@ -33,6 +34,13 @@ const storedId = (value: unknown, max = 40): string | null =>
     typeof value === 'string' && value.length > 0 && value.length <= max && /^[a-z0-9_]+$/u.test(value) ? value : null;
 
 const RARITIES = new Set(['common', 'uncommon', 'rare']);
+
+/*
+ * The answers' relic ids are held to the same stored-id shape as the relics and triggers, not to this build's roster:
+ * the list is re-read on every append, so a stricter check would also have to be passed on every path, and a relic a
+ * newer build added must not take a tester's answers with it when an older build reads the save.
+ */
+const isStoredRelicId = (value: unknown): value is RelicId => storedId(value) !== null;
 
 /** One stored run read back, or null when it is not one this build can read. */
 export const normalizePlaytestRunRecord = (input: unknown): PlaytestRunRecordPersisted | null => {
@@ -59,13 +67,16 @@ export const normalizePlaytestRunRecord = (input: unknown): PlaytestRunRecordPer
         })
         .filter((entry): entry is { floor: number; id: string; times: number; amount: number } => entry !== null)
         .slice(0, PLAYTEST_RUN_TRIGGER_LIMIT);
+    // Kept only when the record carries answers (the self-guided playtest, `playtest-answers.ts`).
+    const answers = input.answers !== undefined ? normalizePlaytestRunAnswers(input.answers, isStoredRelicId) : undefined;
     return {
         endedAtMs,
         rulesVersion: count(input.rulesVersion),
         floorsReached: count(input.floorsReached),
         endReason: storedId(input.endReason) ?? 'unknown',
         relics,
-        triggers
+        triggers,
+        ...(answers ? { answers } : {})
     };
 };
 
