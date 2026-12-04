@@ -12813,8 +12813,8 @@
     {
       "path": "src/renderer/components/InventoryScreen.module.css",
       "category": "source",
-      "bytes": 13765,
-      "sha256": "a97ac85694365edb82e71a6730858d7226da4f43e5a3e80ed9f9f4efd3ab2ff4"
+      "bytes": 13981,
+      "sha256": "04ef0d6734ce398f7bdb39ca856b91bcee5ab6b7b9c47dd71f4adaa639a38191"
     },
     {
       "path": "src/renderer/components/InventoryScreen.test.tsx",
