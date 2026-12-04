@@ -8,6 +8,12 @@ The default Playwright config uses one worker. The app shares a strict-port Vite
 
 Config uses `trace: 'retain-on-failure'` and `video: 'retain-on-failure'` so passing runs stay light while failed attempts still upload Playwright traces/videos. Download artifacts from the CI job (or open `test-results/` after a local failure) and run `npx playwright show-trace path/to/trace.zip` to inspect.
 
+## Boot warm-up and boot diagnostics
+
+- Before the first test, `e2e/global-warmup.ts` (the config's `globalSetup`) boots the app once from the menu into a run, so the dev server has transformed the ~900 modules a boot asks for. Without it, the first test after the server started paid for that: on the WSL VM at load 16-27 (2026-12-04) its shell mounted 13 s after navigation (2-3 s warm), and its menu came 27-45 s in, past the 30 s boot waits. It logs `[e2e warm-up] dev server warmed in ...` and never fails the run; `E2E_WARMUP=0` skips it.
+- The app marks its boot with `performance` marks named `md:*` (`src/renderer/bootMilestones.ts`): `entry`, `locale`, `shell`, `hydrated`, each run-asset step (and `run-asset-capped:*` when a step hits `RUN_ASSET_STEP_CAP_MS`), `run-load-start`, `run-chunk`, `run-board-released`, `run-texture-modules`, `run-textures-drawn`.
+- The shared boot waits (`dismissStartupIntro`, `waitForMainMenuPlay`, `waitForGameHud`, `startClassicRunFromModeSelect`, `expectGameplayReady`, `navigateToLevel1PlayPhase`) fail through `withBootDiagnostics` (`e2e/bootMilestones.ts`): the error names the marks reached, the run loading screen's status, open dialogs and the slowest requests. A failure also keeps a screenshot, a trace and a video.
+
 ## Playable-path runtime tiers
 
 Use the named package scripts from the repo root so local and CI runs share the same Playwright file lists.

@@ -10,6 +10,7 @@ import {
     buildVisualSaveJson,
     gotoWithSave,
     mainMenuPlayButton,
+    waitForMainMenuPlay,
     openLevel1Play,
     waitLevel1PlayReady
 } from './visualScreenHelpers';
@@ -310,7 +311,7 @@ test.describe('UI fit contract', () => {
         const save = buildVisualSaveJson(true);
         await atEverySize(page, 'main menu', async () => {
             await gotoWithSave(page, save);
-            await mainMenuPlayButton(page).waitFor({ state: 'visible', timeout: 30_000 });
+            await waitForMainMenuPlay(page);
         });
     });
 
@@ -322,7 +323,7 @@ test.describe('UI fit contract', () => {
             const save = label === 'profile' ? buildPopulatedProfileSaveJson(true) : buildVisualSaveJson(true);
             await atEverySize(page, label, async () => {
                 await gotoWithSave(page, save);
-                await mainMenuPlayButton(page).waitFor({ state: 'visible', timeout: 30_000 });
+                await waitForMainMenuPlay(page);
                 await page.getByRole('button', { name: button }).click();
                 await page.waitForTimeout(500);
             });
@@ -334,7 +335,7 @@ test.describe('UI fit contract', () => {
         const save = buildVisualSaveJson(true);
         await atEverySize(page, 'play options', async () => {
             await gotoWithSave(page, save);
-            await mainMenuPlayButton(page).waitFor({ state: 'visible', timeout: 30_000 });
+            await waitForMainMenuPlay(page);
             await page.getByRole('button', { name: 'Play', exact: true }).click();
             await page.waitForTimeout(800);
         });
@@ -522,7 +523,7 @@ test.describe('UI fit contract', () => {
             'pass and play',
             async () => {
                 await gotoWithSave(page, save);
-                await mainMenuPlayButton(page).waitFor({ state: 'visible', timeout: 30_000 });
+                await waitForMainMenuPlay(page);
                 await mainMenuPlayButton(page).click();
                 await page.waitForTimeout(800);
                 // Filter rather than hunt: the browse grid is paged to fit, and on a phone that is
@@ -559,7 +560,7 @@ test.describe('UI fit contract', () => {
         }
         await atEverySize(page, `mode detail (${libraryMode.title})`, async () => {
             await gotoWithSave(page, save);
-            await mainMenuPlayButton(page).waitFor({ state: 'visible', timeout: 30_000 });
+            await waitForMainMenuPlay(page);
             await openModeDetail(page, libraryMode.title);
             await page.waitForTimeout(500);
         });

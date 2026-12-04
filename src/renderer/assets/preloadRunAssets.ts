@@ -12,6 +12,7 @@ import {
 import { preloadCardRankOpentypeFont } from '../cardFace/opentypeCardRankFont';
 import { preloadTileTextureImages } from '../components/tileTextures';
 import type { GraphicsQualityPreset } from '../../shared/contracts';
+import { noteBootMilestone } from '../bootMilestones';
 import { preloadRelicArtImages, preloadUiRasterImagesFully, unfinishedSceneRasterUrls } from './preloadStartupAssets';
 
 /**
@@ -172,7 +173,11 @@ export const preloadRunAssets = (options: { graphicsQuality?: GraphicsQualityPre
     let completed = 0;
     const cappedSteps: RunAssetStepId[] = [];
     const track = (step: RunAssetStepId, operation: Promise<unknown>): Promise<void> =>
-        withCap(operation, RUN_ASSET_STEP_CAP_MS, () => cappedSteps.push(step)).then(() => {
+        withCap(operation, RUN_ASSET_STEP_CAP_MS, () => {
+            cappedSteps.push(step);
+            noteBootMilestone(`run-asset-capped:${step}`);
+        }).then(() => {
+            noteBootMilestone(`run-asset:${step}`);
             completed += 1;
             lastProgress = { completed, total: RUN_ASSET_STEP_TOTAL, step, label: RUN_ASSET_STEP_LABELS[step] };
             for (const listener of listeners) listener(lastProgress);
@@ -187,6 +192,7 @@ export const preloadRunAssets = (options: { graphicsQuality?: GraphicsQualityPre
         ...(cappedSteps.includes('sound') ? unfinishedAudioPreloadUrls() : [])
     ];
     readUnfinishedUrls = unfinishedUrls;
+    noteBootMilestone('run-assets-start');
     started = Promise.all([
         track('art', waitForCardArt(cardArtUrls)),
         track('tiles', preloadTileTextureImages()),
@@ -202,6 +208,7 @@ export const preloadRunAssets = (options: { graphicsQuality?: GraphicsQualityPre
     ]).then(() => {
         release = { cappedSteps: [...cappedSteps], unfinishedUrls: unfinishedUrls() };
         finished = true;
+        noteBootMilestone('run-assets-done');
     });
     return started;
 };

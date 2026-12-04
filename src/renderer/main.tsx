@@ -1,7 +1,9 @@
+import { noteBootMilestone } from './bootMilestones';
 import { loadBootLocale } from './i18n/bootLocale';
 import { rememberAndroidAppSession } from './rateGame';
 import { registerServiceWorker, reloadOnStaleChunk } from './serviceWorker';
 
+noteBootMilestone('entry');
 registerServiceWorker();
 reloadOnStaleChunk();
 rememberAndroidAppSession();
@@ -12,4 +14,7 @@ rememberAndroidAppSession();
  */
 void loadBootLocale()
     .catch((error: unknown) => console.error('[i18n] boot locale failed; continuing in English', error))
-    .then(() => import('./mainAfterLocale'));
+    .then(() => {
+        noteBootMilestone('locale');
+        return import('./mainAfterLocale');
+    });

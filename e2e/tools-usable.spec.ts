@@ -1,5 +1,5 @@
 import { expect as baseExpect, test, type Page } from '@playwright/test';
-import { buildVisualSaveJson, gotoWithSaveAndQuery, mainMenuPlayButton, startClassicRunFromModeSelect } from './visualScreenHelpers';
+import { buildVisualSaveJson, gotoWithSaveAndQuery, mainMenuPlayButton, startClassicRunFromModeSelect, waitForGameHud } from './visualScreenHelpers';
 import { dismissStartupIntro } from './startupIntroHelpers';
 import { SCENE_CANVAS_PIXEL_BUDGET } from '../src/renderer/components/sceneCanvasLayout';
 
@@ -89,7 +89,7 @@ const tool = (page: Page, name: RegExp) => page.getByRole('toolbar', { name: /ga
 /** `reduceMotion: false` for a test that reads the board's particles: the setting turns them off. */
 const openRoom = async (page: Page, room: string, reduceMotion = true): Promise<void> => {
     await gotoWithSaveAndQuery(page, buildVisualSaveJson(true, reduceMotion), `hallRoom=${room}`);
-    await expect(page.getByTestId('game-hud')).toBeVisible({ timeout: 150_000 });
+    await waitForGameHud(page, 150_000);
     await expect.poll(async () => (await read(page)).status, { timeout: 30_000 }).toBe('playing');
 };
 
@@ -110,7 +110,7 @@ for (const display of [
             await dismissStartupIntro(page);
             await mainMenuPlayButton(page).click();
             await startClassicRunFromModeSelect(page);
-            await expect(page.getByTestId('game-hud')).toBeVisible({ timeout: 150_000 });
+            await waitForGameHud(page, 150_000);
             await expect.poll(async () => (await read(page)).status).toBe('playing');
             await openItemsIfFolded(page);
             const bomb = page.getByTestId('tool-bomb');

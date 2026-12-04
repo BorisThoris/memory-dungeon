@@ -5,6 +5,7 @@ import { StrictMode } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import App from './App';
 import { BootSplashTeardown } from './BootSplashTeardown';
+import { noteBootMilestone } from './bootMilestones';
 import { AppErrorBoundary } from './components/AppErrorBoundary';
 import { desktopClient, hasDesktopBridge } from './desktop-client';
 import { dropSuspendedRunIfJustContinued } from './store/suspendedRun';
@@ -67,6 +68,7 @@ export const getRendererRootElement = (documentRef: Document = document): HTMLEl
 
 /** Web entry: theme CSS variables + React root (single place for shell side effects). */
 export const bootstrapWebRenderer = (): void => {
+    noteBootMilestone('shell');
     const rootElement = getRendererRootElement();
     applyRendererThemeToDocument();
     // Before mounting: an error thrown during the first render is still an error worth recording.

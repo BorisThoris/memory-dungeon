@@ -2,6 +2,7 @@ import { expect, type Page } from '@playwright/test';
 import { SAVE_SCHEMA_VERSION, type GraphicsQualityPreset } from '../src/shared/contracts';
 import { readDevPairPositionsFromFrame, readMemorizeSnapshot, type MemorizePairPositions } from './memorizeSnapshot';
 import { dismissStartupIntro } from './startupIntroHelpers';
+import { withBootDiagnostics } from './bootMilestones';
 
 export const STORAGE_KEY = 'memory-dungeon-save-data';
 
@@ -84,7 +85,7 @@ export async function navigateToLevel1PlayPhase(
     await dismissStartupIntro(page);
     await page.getByRole('button', { name: /^play$/i }).click();
     await page.getByRole('button', { name: /^start run$/i }).click();
-    await expect(page.getByTestId('game-hud')).toBeVisible({timeout:60000});
+    await withBootDiagnostics(page, 'waiting for the run HUD', () => expect(page.getByTestId('game-hud')).toBeVisible({ timeout: 60_000 }));
     // Level title can be sr-only on compact viewports; attached is enough to proceed.
     await expect(page.getByRole('heading', { name: /level \d+/i })).toBeAttached({ timeout: 15_000 });
     await expect(page.getByRole('group', { name: /run stats/i })).toBeVisible({ timeout: 15_000 });

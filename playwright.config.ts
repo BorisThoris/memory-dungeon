@@ -94,6 +94,11 @@ const config: PlaywrightTestConfig = {
      * A hung test still fails, two minutes later.
      */
     timeout: 120_000,
+    /*
+     * One boot from the menu into a run before the first test, so the dev server has transformed the app's
+     * modules before a test's 30 s boot waits start counting (`e2e/global-warmup.ts`, E2E_WARMUP=0 skips it).
+     */
+    globalSetup: './e2e/global-warmup.ts',
     workers,
     forbidOnly: Boolean(process.env.CI),
     retries: process.env.CI ? 2 : 0,
@@ -108,7 +113,9 @@ const config: PlaywrightTestConfig = {
         serviceWorkers: 'block',
         /** Keeps CI artifacts smaller than `trace: 'on'` while preserving traces for flaky retries. */
         trace: 'retain-on-failure',
-        video: 'retain-on-failure'
+        video: 'retain-on-failure',
+        // A boot that timed out shows what was on screen (the splash, the intro, the run's loading screen).
+        screenshot: 'only-on-failure'
     },
     projects: [
         {

@@ -43,6 +43,7 @@ import { hasDesktopBridge } from './desktop-client';
 import { hardwareBackApplies, useHardwareBack } from './hooks/useHardwareBack';
 import { setVibrationEnabled } from './input/vibrationSwitch';
 import { noteRunBoardReleased, preloadRunAssets } from './assets/preloadRunAssets';
+import { noteBootMilestone } from './bootMilestones';
 import { getNavigationShellChromeContract } from './store/navigationModel';
 import { summarizeReplayRecord, type ReplayRecordSummary } from '../shared/replay-record';
 
@@ -56,7 +57,15 @@ export const APP_MAIN_LANDMARK_ID = 'app-main';
  * before Play is pressed and this resolves as soon as the chunk does.
  */
 const GameScreen = lazy(async () => {
-    const [module] = await Promise.all([import('./components/GameScreen'), preloadRunAssets()]);
+    noteBootMilestone('run-load-start');
+    const [module] = await Promise.all([
+        import('./components/GameScreen').then((loaded) => {
+            noteBootMilestone('run-chunk');
+            return loaded;
+        }),
+        preloadRunAssets().then(() => noteBootMilestone('run-assets-awaited'))
+    ]);
+    noteBootMilestone('run-board-released');
     // From here the board is on its way, and nothing new may be fetched for it (`e2e/asset-streaming.spec.ts`).
     noteRunBoardReleased();
     // The first floor's card textures, drawn while the loading screen still covers the board (the
@@ -68,10 +77,12 @@ const GameScreen = lazy(async () => {
             import('./components/tileTextureWarmup'),
             import('./components/cardFaceDetail')
         ]);
+        noteBootMilestone('run-texture-modules');
         const { graphicsQuality } = useAppStore.getState().settings;
         const faceHeight = cardFaceHeightFor(board, currentCardFaceView(), graphicsQuality);
         await drawBoardTileTextures(board, graphicsQuality, 4, faceHeight).catch(() => undefined);
     }
+    noteBootMilestone('run-textures-drawn');
     return module;
 });
 const DevBlueprintExplorer = import.meta.env.DEV ? lazy(() => import('./dev/BlueprintExplorer')) : null;
@@ -246,6 +257,7 @@ const App = () => {
      */
     useEffect(() => {
         if (hydrated) {
+            noteBootMilestone('hydrated');
             void preloadRunAssets({ graphicsQuality: settings.graphicsQuality });
         }
         // Once: a later quality change does not need a second preload.
