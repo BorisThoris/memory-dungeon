@@ -5787,8 +5787,8 @@
     {
       "path": "scripts/playtest-dry-run.ts",
       "category": "script",
-      "bytes": 12210,
-      "sha256": "278282f52c2ee9f7ef1c5c40e388b63a137353b66f5b64514338d5e582e28938"
+      "bytes": 13518,
+      "sha256": "076b54d37e96fc427986e7bff12afac173a9cbbde7a24bb39c2126b86c317e54"
     },
     {
       "path": "scripts/playtest-sheet.ts",
