@@ -859,7 +859,8 @@ const SettingsScreen = ({ presentation = 'page' }: SettingsScreenProps) => {
                                                     data-testid="settings-playtest-report-copy"
                                                     onClick={() => {
                                                         playUiClick();
-                                                        const report = buildPlaytestReport(saveData, { nowMs: Date.now() });
+                                                        // The run in play too: only an ended run is recorded, and a tester may copy mid-run.
+                                                        const report = buildPlaytestReport(saveData, { nowMs: Date.now(), currentRun: useAppStore.getState().run });
                                                         setPlaytestReportText(report.text);
                                                         copyPlaytestReport(report.text);
                                                     }}

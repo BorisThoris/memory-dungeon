@@ -21,27 +21,34 @@ import { isRelicId, relicDefinition } from '../src/shared/run-relic-rules';
 import type { PlaytestSheet, PredictionScore } from './playtest-sheet';
 
 /** The part of a report's json block the tally reads (`PlaytestReportData` in `src/shared/playtest-report.ts`). */
+type TallyRun = {
+    n: number;
+    floorsReached: number;
+    relics: { id: string; name: string; rarity: string }[];
+    triggers: { floor: number; id: string; name: string; times: number }[];
+    answers?: {
+        floors: { floor: number; named: { id: string; name: string }[]; none: boolean; said: string }[];
+        ratings: { id: string; name: string; fun: number; power: number }[];
+        builtAround: { id: string | null; name: string | null; why: string } | null;
+    } | null;
+};
+
 export interface TallyReport {
     kind: 'memory-dungeon-playtest-report';
     /** 1, or 2 with the self-guided playtest's answers; absent fields read as none. */
     version?: number;
     buildRulesVersion: number;
     replay: { runsEnded: number; runsStartedAgain: number; fromResults: number; sameSession: number; medianSecondsToNextRun: number | null };
-    runs: {
-        n: number;
-        floorsReached: number;
-        relics: { id: string; name: string; rarity: string }[];
-        triggers: { floor: number; id: string; name: string; times: number }[];
-        answers?: {
-            floors: { floor: number; named: { id: string; name: string }[]; none: boolean; said: string }[];
-            ratings: { id: string; name: string; fun: number; power: number }[];
-            builtAround: { id: string | null; name: string | null; why: string } | null;
-        } | null;
-    }[];
+    /** The run still in play when the report was copied: its floor answers count for R6, nothing else. */
+    unfinishedRun?: TallyRun | null;
+    runs: TallyRun[];
     predictions?: { id: string; name: string; said: string; floor: number; skipped: boolean }[];
 }
 
 /** A score sheet as the tally reads it: an R4 row taken from a report has no score until a person gives one. */
+/** The runs whose floor answers count for R6: the recorded ones, then the one still in play, if any. */
+const answeredRuns = (report: TallyReport): TallyRun[] => [...report.runs, ...(report.unfinishedRun ? [report.unfinishedRun] : [])];
+
 export type TallySheet = Omit<PlaytestSheet, 'r4'> & { r4?: { stop: number; relic: string; said?: string; score?: PredictionScore }[] };
 
 export interface TallyPlayer {
@@ -53,7 +60,7 @@ export interface TallyPlayer {
 
 /** Whether a report carries the self-guided playtest's answers, so it stands in for a score sheet. */
 export const reportHasAnswers = (report: TallyReport | null): boolean =>
-    report !== null && ((report.predictions ?? []).length > 0 || report.runs.some((run) => run.answers != null));
+    report !== null && ((report.predictions ?? []).length > 0 || answeredRuns(report).some((run) => run.answers != null));
 
 /**
  * The score sheet a self-guided report already is: R6 from each run's floor answers, R8 from the ratings (the latest
@@ -78,7 +85,7 @@ export const sheetFromReport = (player: string, report: TallyReport): TallySheet
     return {
         player,
         r4: (report.predictions ?? []).filter((entry) => !entry.skipped).map((entry) => ({ stop: entry.floor, relic: entry.id, said: entry.said })),
-        r6: report.runs.flatMap((run) =>
+        r6: answeredRuns(report).flatMap((run) =>
             (run.answers?.floors ?? []).map((entry) => ({ run: run.n, floor: entry.floor, said: entry.said, named: entry.named.map((relic) => relic.id) }))
         ),
         r8: [...r8.values()],
@@ -190,7 +197,7 @@ const squash = (value: string): string => value.toLowerCase().replace(/[^\p{L}\p
 
 /** Every relic a report names with its shown name: held, fired, predicted, noticed, rated or built around. */
 const reportRelicNames = (report: TallyReport): { id: string; name: string }[] => [
-    ...report.runs.flatMap((run) => [
+    ...answeredRuns(report).flatMap((run) => [
         ...run.relics,
         ...run.triggers,
         ...(run.answers?.floors ?? []).flatMap((entry) => entry.named),
@@ -328,7 +335,7 @@ export const tallyPlaytest = (players: readonly TallyPlayer[]): PlaytestTally =>
     const unmatched: string[] = [];
     for (const player of players) {
         for (const row of sheetOf(player)?.r6 ?? []) {
-            const run = player.report?.runs.find((candidate) => candidate.n === row.run);
+            const run = player.report ? answeredRuns(player.report).find((candidate) => candidate.n === row.run) : undefined;
             if (!run) {
                 unmatched.push(`${player.player}: run ${row.run} is not in the report`);
                 continue;

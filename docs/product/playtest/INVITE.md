@@ -17,9 +17,9 @@ What the owner sends to each tester, and what to do with what comes back. The me
 > 2. Play the way you normally would, for about 30-45 minutes, as many runs as you like. Now and then the game asks
 >    a short question (after a floor, at a shop, after a run). Answer in your own words; there are no wrong answers,
 >    and you can skip any question.
-> 3. When you are done, let the run you are on end first (play until it is over: a run you leave halfway is not
->    counted), answer the questions after it, then open Settings, then About, then Move progress, and press "Copy
->    playtest report". Paste the whole text into a reply to me, or save it as a text file and attach it.
+> 3. When you are done, if you can, let the run you are on end first and answer the questions after it (the questions
+>    about a whole run come at its end). Then open Settings, then About, then Move progress, and press "Copy playtest
+>    report". Paste the whole text into a reply to me, or save it as a text file and attach it.
 >
 > Nothing is sent anywhere by the game; the report is only what you paste. Please don't look up the game first or
 > ask anyone how it works: what you notice on your own is the point.

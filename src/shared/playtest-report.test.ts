@@ -292,6 +292,25 @@ describe('the self-guided playtest answers in the report (version 2)', () => {
         expect(buildPlaytestRunRecord(answered, T1).answers).toEqual({ floors: [{ floor: 1, named: ['tallow_candle'], none: false }], ratings: [] });
     });
 
+    it('a report copied mid-run carries the run in play and its floor answers, numbered after the recorded runs', () => {
+        const base: RunState = { ...createNewRun(0, { runSeed: 32, gameMode: 'endless' }), relics: ['tallow_candle'] };
+        const inPlay: RunState = { ...base, status: 'playing', playtestFloorAnswers: [{ floor: 1, named: ['tallow_candle'], none: false, said: 'it lit up' }] };
+        const report = buildPlaytestReport(ANSWERED, { nowMs: T2 + 5, currentRun: inPlay });
+        expect(report.data.unfinishedRun?.n).toBe(report.data.runs.length + 1);
+        expect(report.data.unfinishedRun?.answers?.floors).toEqual([
+            { floor: 1, named: [{ id: 'tallow_candle', name: 'Tallow Candle' }], none: false, said: 'it lit up', fired: [] }
+        ]);
+        expect(report.text).toContain(`Run ${report.data.runs.length + 1} - still in play`);
+        expect(report.text).toContain('F1: said Tallow Candle ("it lit up")');
+        // Recorded runs and R13 are untouched; R8 and ST-8 are not asked of a run in play.
+        expect(report.data.runs).toEqual(buildPlaytestReport(ANSWERED, { nowMs: T2 + 5 }).data.runs);
+        expect(report.text.split(/Run \d+ - still in play/u)[1]).not.toMatch(/R8 ratings|Built around/u);
+        // An ended run is recorded already; a test-pace or shared-table run never is.
+        for (const run of [{ ...inPlay, status: 'gameOver' as const }, { ...inPlay, descentPace: 'fast' as const }, null]) {
+            expect(buildPlaytestReport(ANSWERED, { nowMs: T2 + 5, currentRun: run }).data.unfinishedRun).toBeNull();
+        }
+    });
+
     it('an earlier run keeps its answers when the next run is appended, and through the save', () => {
         const runs = appendPlaytestRun(ANSWERED.playerStats!.playtestRuns, {
             endedAtMs: T2 + 1,

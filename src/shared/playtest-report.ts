@@ -17,6 +17,7 @@
 import type { PlaytestRunRecordPersisted, RelicId, RunState, SaveData } from './contracts';
 import { GAME_RULES_VERSION } from './contracts';
 import { normalizePlaytestFloorAnswers, normalizePlaytestMode, normalizePlaytestPredictions } from './playtest-answers';
+import { isPassAndPlayRun } from './pass-and-play-rules';
 import { normalizePlaytestRuns, PLAYTEST_RUN_RELIC_LIMIT, PLAYTEST_RUN_TRIGGER_LIMIT } from './playtest-run-log';
 import { isRankedOffer, rarityOfRank } from './rarity-rank-rules';
 import { normalizeReplayRecord, summarizeReplayRecord } from './replay-record';
@@ -122,7 +123,20 @@ export interface PlaytestReportData {
     playtestMode: { sinceMs: number } | null;
     /** R4 predictions, in the order they were made. */
     predictions: PlaytestReportPrediction[];
+    /**
+     * The run still being played when the report was copied (from the in-run settings), numbered after the recorded
+     * ones; null when there was none. Only an ended run is recorded, so without this a tester who copies mid-run would
+     * send none of that run's R6 answers. Absent in reports made before it (2026-12-05): read absent as null.
+     */
+    unfinishedRun?: PlaytestReportUnfinishedRun | null;
 }
+
+/** A run in play: what a recorded run carries, less its end and what followed it. Its R8 and ST-8 are never asked yet. */
+export type PlaytestReportUnfinishedRun = Omit<PlaytestReportRun, 'endedAt' | 'endReason' | 'nextRun'>;
+
+/** Whether a run in hand counts for the report: in play, and one the game would record when it ends. */
+export const isReportableUnfinishedRun = (run: RunState | null | undefined): run is RunState =>
+    !!run && run.status !== 'gameOver' && run.descentPace !== 'fast' && !isPassAndPlayRun(run.passAndPlay);
 
 export interface PlaytestReport {
     data: PlaytestReportData;
@@ -190,7 +204,10 @@ const answerLines = (answers: PlaytestReportRunAnswers): string[] => {
 };
 
 /** The report for a save: the data, and the text the facilitator pastes (a readable part, then the data as JSON). */
-export const buildPlaytestReport = (save: Pick<SaveData, 'playerStats'>, { nowMs }: { nowMs: number }): PlaytestReport => {
+export const buildPlaytestReport = (
+    save: Pick<SaveData, 'playerStats'>,
+    { nowMs, currentRun = null }: { nowMs: number; currentRun?: RunState | null }
+): PlaytestReport => {
     const runs = normalizePlaytestRuns(save.playerStats?.playtestRuns);
     const replayRecord = normalizeReplayRecord(save.playerStats?.replayRecord);
     const summary = summarizeReplayRecord(replayRecord);
@@ -213,6 +230,19 @@ export const buildPlaytestReport = (save: Pick<SaveData, 'playerStats'>, { nowMs
             answers: reportRunAnswers(record)
         };
     });
+    // The run in play, read the way its record would be written if it ended now.
+    let unfinishedRun: PlaytestReportUnfinishedRun | null = null;
+    if (isReportableUnfinishedRun(currentRun)) {
+        const record = buildPlaytestRunRecord(currentRun, nowMs);
+        unfinishedRun = {
+            n: runs.length + 1,
+            rulesVersion: record.rulesVersion,
+            floorsReached: record.floorsReached,
+            relics: record.relics.map((relic) => ({ ...relic, name: relicName(relic.id) })),
+            triggers: record.triggers.map((row) => ({ floor: row.floor, id: row.id, name: relicName(row.id), times: row.times, amount: row.amount })),
+            answers: reportRunAnswers(record)
+        };
+    }
     const mode = normalizePlaytestMode(save.playerStats?.playtestMode);
     const predictions: PlaytestReportPrediction[] = normalizePlaytestPredictions(save.playerStats?.playtestPredictions, isRelicId).map((entry) => ({
         id: entry.id,
@@ -238,7 +268,8 @@ export const buildPlaytestReport = (save: Pick<SaveData, 'playerStats'>, { nowMs
         runsInReport: runs.length,
         runs: reportRuns,
         playtestMode: mode ? { sinceMs: mode.sinceMs } : null,
-        predictions
+        predictions,
+        unfinishedRun
     };
 
     const lines: string[] = [
@@ -257,27 +288,36 @@ export const buildPlaytestReport = (save: Pick<SaveData, 'playerStats'>, { nowMs
             lines.push(`  ${entry.name} (stop on floor ${entry.floor}): ${entry.skipped ? 'skipped' : entry.said ? `"${entry.said}"` : 'no answer'}`);
         }
     }
-    if (reportRuns.length === 0) {
+    if (reportRuns.length === 0 && unfinishedRun === null) {
         lines.push('', 'No recorded run yet. Runs at the test pace (?pace=fast or the test site) are not recorded.');
     }
+    const runBody = (run: PlaytestReportUnfinishedRun): string[] => {
+        const body = [`  Relics held: ${run.relics.length === 0 ? 'none' : run.relics.map((relic) => `${relic.name} (${relic.rarity})`).join(', ')}`];
+        const floors = [...new Set(run.triggers.map((row) => row.floor))].sort((a, b) => a - b);
+        if (floors.length === 0) {
+            body.push('  R6 triggers: none');
+        } else {
+            body.push('  R6 triggers by floor:');
+            for (const floor of floors) {
+                const rows = run.triggers.filter((row) => row.floor === floor);
+                body.push(`    F${floor}: ${rows.map((row) => `${row.name} x${row.times}`).join(', ')}`);
+            }
+        }
+        return body;
+    };
     for (const run of reportRuns) {
         lines.push(
             '',
             `Run ${run.n} - ${formatInstant(Date.parse(run.endedAt))} - rules ${run.rulesVersion} - reached floor ${run.floorsReached} - ${END_REASON_TEXT[run.endReason] ?? run.endReason}`,
-            `  Relics held: ${run.relics.length === 0 ? 'none' : run.relics.map((relic) => `${relic.name} (${relic.rarity})`).join(', ')}`
+            ...runBody(run)
         );
-        const floors = [...new Set(run.triggers.map((row) => row.floor))].sort((a, b) => a - b);
-        if (floors.length === 0) {
-            lines.push('  R6 triggers: none');
-        } else {
-            lines.push('  R6 triggers by floor:');
-            for (const floor of floors) {
-                const rows = run.triggers.filter((row) => row.floor === floor);
-                lines.push(`    F${floor}: ${rows.map((row) => `${row.name} x${row.times}`).join(', ')}`);
-            }
-        }
         if (run.answers) lines.push(...answerLines(run.answers));
         lines.push(`  Next run: ${describeNextRun(run.nextRun)}`);
+    }
+    if (unfinishedRun) {
+        lines.push('', `Run ${unfinishedRun.n} - still in play - rules ${unfinishedRun.rulesVersion} - on floor ${unfinishedRun.floorsReached}`, ...runBody(unfinishedRun));
+        // Its R8 and ST-8 are asked when it ends; only the floors answered so far are in.
+        if (unfinishedRun.answers) lines.push(...answerLines(unfinishedRun.answers).filter((line) => !/^ {2}(R8 ratings|Built around):/u.test(line)));
     }
     lines.push('', 'DATA (paste whole, including this block):', '```json', JSON.stringify(data, null, 2), '```');
     return { data, text: lines.join('\n') };

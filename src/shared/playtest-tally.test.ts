@@ -66,6 +66,28 @@ describe('playtest tally (ST-8)', () => {
         expect(parseReportText('```json\n{oops\n```')).toMatch(/does not parse/u);
     });
 
+    it("counts the floor answers of a run still in play for R6, and nothing else of it", () => {
+        const report: TallyReport = {
+            kind: 'memory-dungeon-playtest-report',
+            version: 2,
+            buildRulesVersion: 116,
+            replay: { runsEnded: 0, runsStartedAgain: 0, fromResults: 0, sameSession: 0, medianSecondsToNextRun: null },
+            runs: [],
+            unfinishedRun: {
+                n: 1,
+                floorsReached: 4,
+                relics: [{ id: 'tallow_candle', name: 'Tallow Candle', rarity: 'uncommon' }],
+                triggers: [{ floor: 2, id: 'tallow_candle', name: 'Tallow Candle', times: 3 }],
+                answers: { floors: [{ floor: 2, named: [{ id: 'tallow_candle', name: 'Tallow Candle' }], none: false, said: '' }], ratings: [], builtAround: null }
+            }
+        };
+        expect(reportHasAnswers(report)).toBe(true);
+        const tally = tallyPlaytest([{ player: 'P01', report, sheet: null, problems: [] }]);
+        expect(tally.r6.noticed).toBe(1);
+        expect(tally.r6.triggers).toBe(1);
+        expect(tally.r13.meanFloorsReached).toBeNull();
+    });
+
     it('reads a report whose fence a chat app dropped, or whose long lines a mail client wrapped', () => {
         const { text } = buildPlaytestReport({ playerStats: undefined } as never, { nowMs: Date.UTC(2026, 11, 4) });
         const unfenced = text.replace(/```json\s*/u, '').replace(/```/gu, '');
