@@ -1,6 +1,6 @@
 {
   "slug": "memory-dungeon",
-  "capturedAt": "2026-12-03T20:17:05.916Z",
+  "capturedAt": "2026-12-04T14:20:14.872Z",
   "source": "deployment",
   "url": "https://memory-dungeon-git.pages.dev/",
   "recipe": {
@@ -41,7 +41,7 @@
       "file": "card.jpg",
       "width": 1600,
       "height": 900,
-      "bytes": 103838,
+      "bytes": 103870,
       "status": "captured",
       "stats": {
         "mean": 22,
@@ -59,7 +59,7 @@
       "file": "desktop.jpg",
       "width": 1440,
       "height": 900,
-      "bytes": 101729,
+      "bytes": 101766,
       "status": "captured",
       "stats": {
         "mean": 22,
@@ -77,14 +77,14 @@
       "file": "mobile.jpg",
       "width": 430,
       "height": 932,
-      "bytes": 58683,
+      "bytes": 58681,
       "status": "captured",
       "stats": {
         "mean": 27,
         "std": 19,
         "dark": 0.01,
         "light": 0,
-        "colours": 26
+        "colours": 24
       },
       "skipped": [
         "optional step skipped (leave the studio splash): locator.click: Timeout 10000ms exceeded."
@@ -95,14 +95,14 @@
       "file": "full.jpg",
       "width": 1440,
       "height": 900,
-      "bytes": 88379,
+      "bytes": 88333,
       "status": "captured",
       "stats": {
         "mean": 23,
         "std": 12,
         "dark": 0,
         "light": 0,
-        "colours": 10
+        "colours": 11
       },
       "skipped": [
         "optional step skipped (leave the studio splash): locator.click: Timeout 10000ms exceeded."
@@ -113,7 +113,7 @@
       "file": "og.jpg",
       "width": 1200,
       "height": 630,
-      "bytes": 86937,
+      "bytes": 86893,
       "status": "captured",
       "stats": {
         "mean": 23,
