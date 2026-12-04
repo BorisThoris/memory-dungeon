@@ -1,7 +1,6 @@
 import { expect, test, type Locator, type Page } from '@playwright/test';
 import { mkdirSync } from 'node:fs';
 import { expectGameplayReady, openRunMenuItem } from './playablePathHelpers';
-import { dismissStartupIntro } from './startupIntroHelpers';
 import { buildVisualSaveJson, gotoWithSaveAndQuery, mainMenuPlayButton } from './visualScreenHelpers';
 
 /**
@@ -98,6 +97,20 @@ const expectDialogFits = async (page: Page, dialog: Locator): Promise<void> => {
     expect(scroller, 'no sideways scroll in the dialog').toBeLessThanOrEqual(1);
 };
 
+/** The menu's own dialog stands over Play, so the shared intro helper (which waits for Play) cannot be used: skip the intro until `dialog` shows. */
+const skipIntroUntil = async (page: Page, dialog: Locator): Promise<void> => {
+    const intro = page.getByRole('dialog', { name: /startup relic intro/i });
+    await expect
+        .poll(
+            async () => {
+                if (await intro.isVisible().catch(() => false)) await intro.press('Escape', { timeout: 2_000 }).catch(() => {});
+                return dialog.isVisible().catch(() => false);
+            },
+            { timeout: 120_000, intervals: [1_000] }
+        )
+        .toBe(true);
+};
+
 const SIZES = [
     { name: 'desktop', width: 1280, height: 800 },
     { name: 'phone', width: 390, height: 844 }
@@ -116,9 +129,8 @@ for (const size of SIZES) {
 
         // The welcome, once the intro has gone; the mode is on and the corner tag says so.
         await gotoWithSaveAndQuery(page, buildVisualSaveJson(true), 'playtest=1');
-        await dismissStartupIntro(page);
         const welcome = page.getByTestId('playtest-welcome');
-        await expect(welcome).toBeVisible({ timeout: 30_000 });
+        await skipIntroUntil(page, welcome);
         await expect(welcome).toContainText(/no wrong answers/i);
         await expect(welcome).toContainText(/nothing leaves this device/i);
         await expect(welcome).toContainText(/copy playtest report/i);
@@ -298,9 +310,8 @@ test('the playtest asks for the normal build on the test pace', async ({ page })
     test.setTimeout(180_000);
     mkdirSync('test-results/playtest-self-guided', { recursive: true });
     await gotoWithSaveAndQuery(page, buildVisualSaveJson(true), 'playtest=1&pace=fast');
-    await dismissStartupIntro(page);
     const notice = page.getByTestId('playtest-needs-normal-build');
-    await expect(notice).toBeVisible({ timeout: 30_000 });
+    await skipIntroUntil(page, notice);
     await page.screenshot({ path: 'test-results/playtest-self-guided/10-needs-normal-build.png' });
     await notice.getByRole('button', { name: 'OK' }).click();
     await expect(notice).toBeHidden();
