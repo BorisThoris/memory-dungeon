@@ -252,6 +252,25 @@ async function pointInLocator(locator: Locator, xFactor: number, yFactor: number
     };
 }
 
+/**
+ * The app root that carries `data-viewport` / `data-density`, once React has mounted it.
+ *
+ * Until the bundle has loaded and committed, `#root` is empty and only the first-paint splash
+ * (`#boot-splash`, a sibling of `#root` in `index.html`) is on screen. Under the dev server a load
+ * measured 4.1 to 6.8 s from `goto` to the mount in the VM (2026-12-04), straddling the default 5 s
+ * expect timeout, so the phone test, the first in the file to need the bundle, failed with
+ * "element(s) not found" while the splash still read "Lighting the torches" on some runs and passed
+ * on others with the same code. Wait for the mount on a cold-load budget, then assert.
+ */
+async function gotoAndReadAppRoot(page: Page): Promise<Locator> {
+    // goto and the mount each get 90 s, so the test needs more than the file's 120 s.
+    test.setTimeout(200_000);
+    await page.goto('/', { waitUntil: 'domcontentloaded', timeout: 90_000 });
+    const root = page.locator('#root').locator('> div').first();
+    await expect(root, 'app root never mounted (still on the boot splash)').toBeAttached({ timeout: 90_000 });
+    return root;
+}
+
 test.describe('Mobile layout (renderer)', () => {
     test('viewport meta enables edge-to-edge safe area', async ({ page }) => {
         await page.goto('/');
@@ -261,46 +280,45 @@ test.describe('Mobile layout (renderer)', () => {
 
     test('phone portrait sets mobile viewport and compact density', async ({ page }) => {
         await page.setViewportSize({ width: 390, height: 844 });
-        await page.goto('/');
-        const root = page.locator('#root').locator('> div').first();
+        const root = await gotoAndReadAppRoot(page);
         await expect(root).toHaveAttribute('data-viewport', 'mobile');
         await expect(root).toHaveAttribute('data-density', 'compact');
     });
 
     test('wide desktop sets desktop viewport and roomy density', async ({ page }) => {
         await page.setViewportSize({ width: 1440, height: 900 });
-        await page.goto('/');
-        const root = page.locator('#root').locator('> div').first();
+        const root = await gotoAndReadAppRoot(page);
         await expect(root).toHaveAttribute('data-viewport', 'desktop');
         await expect(root).toHaveAttribute('data-density', 'roomy');
     });
 
     test('tablet width sets tablet label when both axes exceed compact height', async ({ page }) => {
         await page.setViewportSize({ width: 900, height: 900 });
-        await page.goto('/');
-        const root = page.locator('#root').locator('> div').first();
+        const root = await gotoAndReadAppRoot(page);
         await expect(root).toHaveAttribute('data-viewport', 'tablet');
         await expect(root).toHaveAttribute('data-density', 'roomy');
     });
 
-    test('phone portrait keeps condensed onboarding copy visible', async ({ page }) => {
-        await page.setViewportSize({ width: 390, height: 844 });
-        await openMainMenuFromSave(page, false);
-        await page.getByText(/^Open$/).click();
-        await expect(page.getByText(/first live board highlights a real pair/i)).toBeVisible();
-        await expect(page.getByText(/clean matches bank score and streak/i)).toBeVisible();
-        await expect(page.getByText(/runs turn into objective progress/i)).toBeVisible();
-        await expect(page.getByText(/codex is the deeper reference/i)).toBeVisible();
-    });
-
-    test('phone landscape keeps condensed onboarding copy readable', async ({ page }) => {
-        await page.setViewportSize({ width: 844, height: 390 });
-        await openMainMenuFromSave(page, false);
-        await page.getByText(/^Open$/).click();
-        await expect(page.getByText(/first live board highlights a real pair/i)).toBeVisible();
-        await expect(page.getByText(/clean matches bank score and streak/i)).toBeVisible();
-        await expect(page.getByText(/runs turn into objective progress/i)).toBeVisible();
-    });
+    /*
+     * The main menu's "How to play" disclosure (an Open summary over the first-run help rows) was
+     * replaced by the Tutorial Hall entry in 86573b88b ("Teach elemental combinations in an
+     * interactive Tutorial Hall", 2026-10-06), which left this spec untouched. A first run's help on
+     * a phone is that button now, so these hold it on screen at both phone shapes instead of
+     * opening a disclosure that no longer exists.
+     */
+    for (const shape of [
+        { width: 390, height: 844, name: 'phone portrait' },
+        { width: 844, height: 390, name: 'phone landscape' }
+    ]) {
+        test(`${shape.name} keeps the Tutorial Hall entry reachable on a first run`, async ({ page }) => {
+            await page.setViewportSize({ width: shape.width, height: shape.height });
+            await openMainMenuFromSave(page, false);
+            const tutorialHall = page.getByRole('button', { name: 'Tutorial Hall' });
+            await expect(tutorialHall).toBeVisible();
+            await expectLocatorFullyInWindowViewport(page, tutorialHall, 8);
+            await expectNoHorizontalOverflow(page);
+        });
+    }
 
     test('game HUD stays horizontal on compact viewport', async ({ page }) => {
         await page.setViewportSize({ width: 390, height: 844 });
@@ -308,13 +326,31 @@ test.describe('Mobile layout (renderer)', () => {
         const hud = page.getByTestId('game-hud');
         await expect(hud).toBeVisible();
         await expectGameplayHudWingsVisible(page);
-        // The bar stacks stats, feedback line and dock; the stats themselves stay one horizontal row.
-        const layout = await hud.getByRole('group', { name: /run stats/i }).evaluate((el) => {
+        /*
+         * The bar stacks stats, feedback line and dock; the stats themselves lay out across, not in
+         * a column. On a phone they are a grid of measured rows since dccf0d1d4 ("Refine mobile
+         * layouts...", 2026-10-06: "Compact instruments share measured rows"), with the floor and
+         * the score side by side on the first row, so this reads the arrangement, not `display`.
+         */
+        const stats = hud.getByRole('group', { name: /run stats/i });
+        const layout = await stats.evaluate((el) => {
             const s = getComputedStyle(el);
-            return { display: s.display, flexDirection: s.flexDirection };
+            return { columns: s.gridTemplateColumns.trim().split(/\s+/).length, display: s.display, flexDirection: s.flexDirection };
         });
-        expect(layout.display, 'HUD stats use flex layout').toMatch(/flex/);
-        expect(layout.flexDirection).toBe('row');
+        if (/flex/.test(layout.display)) {
+            expect(layout.flexDirection).toBe('row');
+        } else {
+            expect(layout.display, 'HUD stats lay out as a row or a grid').toMatch(/grid/);
+            expect(layout.columns, 'HUD stats grid has more than one column').toBeGreaterThan(1);
+        }
+        const floorBox = await hud.getByTestId('hud-floor').boundingBox();
+        const scoreBox = await hud.getByTestId('hud-score').boundingBox();
+        expect(floorBox).toBeTruthy();
+        expect(scoreBox).toBeTruthy();
+        // Same row: the score sits beside the floor, overlapping its vertical band, to its right.
+        expect(scoreBox!.y).toBeLessThan(floorBox!.y + floorBox!.height);
+        expect(scoreBox!.y + scoreBox!.height).toBeGreaterThan(floorBox!.y);
+        expect(scoreBox!.x).toBeGreaterThan(floorBox!.x);
     });
 
     /*
@@ -379,35 +415,27 @@ test.describe('Mobile layout (renderer)', () => {
         expect(dockBox).toBeTruthy();
 
         /*
-         * The full height between the chrome, and the full width between the margins: the stage
-         * is inset by the measured HUD and dock clearances (`useGameplayChromeClearance`), so no
-         * card row sits under the run stats or the tool dock — it used to bleed under both, and
-         * printed the score across two card faces at 1280x800 — and, since The Margin, by the
-         * chain ladder's column at the left and the head's gutter at the right, which the shell
-         * publishes as `--margin-stage-inline-start` / `--margin-stage-inline-end`.
+         * Full bleed, edge to edge, with the chrome floating over it. The stage used to be inset by
+         * the HUD and dock clearances and, on a desktop, by the ladder's column and the head's
+         * gutter (`--margin-stage-inline-start` / `-end`). f83540217 ("Slim gameplay HUD and let
+         * cards zoom beneath all controls", 2026-10-06) set the stage to `inset: 0` so the camera
+         * draws behind every HUD layer and zoom is clipped only at the screen edge; it rewrote
+         * `gameplay-chrome-clearance.spec.ts` to match and left this test asserting the old margins.
+         * The ladder now stands over the board's left edge rather than in a margin beside it.
          */
-        const hudBottom = hudBox!.y + hudBox!.height;
-        const frameBottom = frameBox!.y + frameBox!.height;
         const chainBox = await page.getByTestId('hud-chain').boundingBox();
-        // Read off the stage's resolved insets: a custom property's computed value keeps its
-        // `clamp()` unresolved, while `left` / `right` on the stage come back in pixels.
-        const margins = await page.getByTestId('board-stage').evaluate((el) => {
-            const style = getComputedStyle(el);
-            return { start: parseFloat(style.left) || 0, end: parseFloat(style.right) || 0 };
-        });
-        expect(margins.start, 'a desktop window keeps a margin for the ladder').toBeGreaterThan(0);
-        expect(Math.abs(frameBox!.x - (shellBox!.x + margins.start))).toBeLessThanOrEqual(2);
-        expect(Math.abs(frameBox!.width - (shellBox!.width - margins.start - margins.end))).toBeLessThanOrEqual(4);
-        // The ladder stands in that margin, clear of the cards.
+        expect(frameBox!.y).toBeLessThanOrEqual(shellBox!.y + 1);
+        expect(Math.abs(frameBox!.x - shellBox!.x)).toBeLessThanOrEqual(2);
+        expect(Math.abs(frameBox!.width - shellBox!.width)).toBeLessThanOrEqual(12);
+        expect(frameBox!.height).toBeGreaterThan(shellBox!.height * 0.62);
+        // The chrome floats over the board: the HUD over its top band, the dock over its bottom.
+        expect(hudBox!.y + hudBox!.height).toBeGreaterThan(frameBox!.y + 8);
+        expect(dockBox!.y).toBeLessThan(frameBox!.y + frameBox!.height - 8);
+        expect(dockBox!.y + dockBox!.height).toBeLessThanOrEqual(shellBox!.y + shellBox!.height + 2);
+        // The ladder is still on screen, at the shell's left side.
         expect(chainBox).toBeTruthy();
         expect(chainBox!.x).toBeGreaterThanOrEqual(shellBox!.x);
-        expect(chainBox!.x).toBeLessThan(frameBox!.x);
-        expect(frameBox!.y).toBeGreaterThanOrEqual(hudBottom - 2);
-        expect(frameBox!.y).toBeLessThanOrEqual(hudBottom + 12);
-        expect(frameBottom).toBeLessThanOrEqual(dockBox!.y + 2);
-        expect(frameBottom).toBeGreaterThanOrEqual(dockBox!.y - 12);
-        expect(frameBox!.height).toBeGreaterThan(shellBox!.height * 0.6);
-        expect(dockBox!.y + dockBox!.height).toBeLessThanOrEqual(shellBox!.y + shellBox!.height + 2);
+        expect(chainBox!.x).toBeLessThan(shellBox!.x + shellBox!.width / 2);
     });
 
     test('game control icons meet minimum touch target on compact touch viewport', async ({ page }) => {
@@ -682,7 +710,9 @@ test.describe('Mobile layout (renderer)', () => {
         const frame = page.getByTestId('tile-board-frame');
         const actionDock = page.getByTestId('game-action-dock');
 
-        await expect(page.getByRole('button', { name: /^fit board$/i })).toBeVisible();
+        // A phone folds the dock's tools, Fit board with them, into Items (96dd25693, "Phone play:
+        // fold the dock into Items", 2026-09-30); the Items toggle is what stays on the dock.
+        await expect(page.getByTestId('tool-tray-toggle')).toBeVisible();
         await expect(frame).toHaveAttribute('data-mobile-camera-mode', 'true');
 
         const shellBox = await shell.boundingBox();
@@ -753,10 +783,17 @@ test.describe('Mobile layout (renderer)', () => {
         // Zoom can leave the board animating; avoid Playwright "stable" actionability timeouts on the toolbar.
         await page.getByRole('button', { name: /^fit board$/i }).evaluate((el) => (el as HTMLButtonElement).click());
 
+        /*
+         * Fit board restores the fitted frame, which is not pan 0: since 77327addb ("Reflow cards
+         * to the screen and fit every new board to usable space", 2026-10-06) a fitted board is
+         * offset into the usable space (`createFittedBoardViewport(fitZoom, fitPanY, fitPanX)`),
+         * and `isBoardViewportAtRest` compares against that offset. So the reset is checked against
+         * the frame the board had before the pinch, which was the fitted one.
+         */
         await expect(async () => {
             const v = await readBoardViewportState(frame);
-            expect(Math.abs(v.panX)).toBeLessThan(0.02);
-            expect(Math.abs(v.panY)).toBeLessThan(0.02);
+            expect(Math.abs(v.panX - before.panX)).toBeLessThan(0.02);
+            expect(Math.abs(v.panY - before.panY)).toBeLessThan(0.02);
             expect(v.zoom).toBeCloseTo(1, 2);
         }).toPass({ timeout: 20_000 });
     });
