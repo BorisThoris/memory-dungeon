@@ -1269,3 +1269,20 @@
     font-size: 0.9rem;
     opacity: 0.78;
 }
+
+/* The self-guided playtest's "End playtest?" asked in place, beside the report (ST-8). */
+.playtestEndConfirm {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem 0.6rem;
+    margin: 0.3rem 0.2rem;
+    padding: 0.5rem 0.6rem;
+    border: 1px solid color-mix(in srgb, var(--margin-gold) 45%, transparent);
+    border-radius: 4px;
+}
+
+.playtestEndConfirm p {
+    flex: 1 1 100%;
+    margin: 0;
+}

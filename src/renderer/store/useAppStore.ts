@@ -111,6 +111,7 @@ import {
 import type { StoreNavigationAction } from './navigationModel';
 import { runPersistenceInBackground } from './backgroundPersistence';
 import { withReplayRunStart } from './replayRecordHooks';
+import { createPlaytestStoreSlice, playtestRunEndAskAfterLeaving } from './playtestStoreSlice';
 import { createHydratedAppStatePatch, SAVE_RECOVERY_FAILED_NOTICE } from './hydrationController';
 import { createRunLifecycleController } from './runLifecycleController';
 import { createAppStoreInitialState } from './appStoreInitialState';
@@ -226,9 +227,17 @@ const noteReplayAfterRunStart = (before: Pick<AppState, 'run' | 'view'>): void =
     const state = useAppStore.getState();
     if (!state.run || state.run === before.run) return;
     const nextSave = withReplayRunStart(state.saveData, { fromResults: before.view === 'gameOver' });
-    if (!nextSave) return;
-    useAppStore.setState({ saveData: nextSave });
-    runPersistenceInBackground(() => persistSaveDataSafely(nextSave));
+    if (nextSave) {
+        useAppStore.setState({ saveData: nextSave });
+        runPersistenceInBackground(() => persistSaveDataSafely(nextSave));
+    }
+    askPlaytestRunEndQuestions();
+};
+
+/** The self-guided playtest (ST-8): the finished run's questions, once the player has left its results screen. */
+const askPlaytestRunEndQuestions = (): void => {
+    const patch = playtestRunEndAskAfterLeaving(useAppStore.getState());
+    if (patch) useAppStore.setState(patch);
 };
 
 const executeStoreRunStartRequest = (
@@ -288,6 +297,7 @@ const executeStoreMetaOverlayClose = (
 
 export const useAppStore = create<AppState>((set, get) => ({
     ...createAppStoreInitialState(),
+    ...createPlaytestStoreSlice<AppState>({ get, set, persistSaveData: persistSaveDataSafely }),
     clearAchievementBridgeNotice: () => {
         set({ achievementBridgeNotice: null });
     },
@@ -416,6 +426,7 @@ export const useAppStore = create<AppState>((set, get) => ({
     goToMenu: () => {
         clearAllTimers();
         set(createMenuSurfacePatch());
+        askPlaytestRunEndQuestions();
     },
 
     leaveRunForLater: () => {

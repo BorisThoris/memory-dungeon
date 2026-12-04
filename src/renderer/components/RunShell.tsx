@@ -33,6 +33,7 @@ import FloorResident from './FloorResident';
 import styles from './RunShell.module.css';
 import { FEATURED_FLOOR_GOAL_COPY, MEMORIZE_SKIP_COPY, MISS_BANK_TITLE, RUN_SHELL_LABELS, RUN_SHELL_LINE_COPY, RUN_SHELL_PAR_COPY } from '../copy/runDialogCopy';
 import { PASS_AND_PLAY_COPY } from '../copy/passAndPlay';
+import { PLAYTEST_COPY } from '../copy/playtestQuestionsCopy';
 import { CHAIN_BEAT_COPY, CHAIN_TIER_LABELS } from '../copy/chainBeat';
 import { chainRungScoreMultiplier } from '../../shared/chain-rung-value-rules';
 import {
@@ -95,6 +96,8 @@ export interface RunShellTool {
 
 export interface RunShellProps {
     run: RunState;
+    /** The self-guided playtest is on (`playtest-answers.ts`, ST-8): a tag beside the floor, like the test pace's. */
+    playtest?: boolean;
     /**
      * True once this run's floor passes the profile's deepest on record and the run counts. The
      * marker is the one piece of the profile the head shows, because the moment it appears is the
@@ -371,6 +374,7 @@ const useMemorizeCountdown = (run: RunState): MemorizeCountdown | null => {
 
 const RunShell = ({
     run,
+    playtest = false,
     personalBestDepth,
     musicCredit = null,
     feedback,
@@ -687,6 +691,18 @@ const RunShell = ({
                                     title={RUN_SHELL_LABELS.testPaceAria}
                                 >
                                     {RUN_SHELL_LABELS.testPace}
+                                </span>
+                            ) : null}
+                            {playtest ? (
+                                <span
+                                    aria-label={PLAYTEST_COPY.tagAria}
+                                    className={styles.personalBest}
+                                    data-testid="hud-playtest"
+                                    role="img"
+                                    title={PLAYTEST_COPY.tagAria}
+                                >
+                                    {/* A phone's head row has no room for the word beside a deep score: a mark, named by its label. */}
+                                    {compactHud ? '?' : PLAYTEST_COPY.tag}
                                 </span>
                             ) : null}
                             {dread ? (

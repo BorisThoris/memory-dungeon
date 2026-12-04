@@ -11,6 +11,10 @@ import { chalkMarkedTileIds } from '../../shared/relic-pool-board';
 import { SNOWBALL_RELICS_FROM } from '../../shared/snowball-relic-rules';
 import { isStoreStopFloor } from '../../shared/run-store-rules';
 import StoreVault from './StoreVault';
+import PlaytestFloorQuestion from './PlaytestFloorQuestion';
+import PlaytestPredictionCards from './PlaytestPredictionCards';
+import { playtestFloorAnswersOf, playtestModeOn, playtestPredictionsOf } from '../store/playtestState';
+import { shouldAskFloorQuestion, type PlaytestFloorAnswer } from '../../shared/playtest-answers';
 import { gateOmensToldOn } from '../../shared/run-signature-rules';
 import { verbArrivingOn } from '../../shared/verb-staircase-rules';
 import { spiralHolds } from '../../shared/spiral-rules';
@@ -1416,6 +1420,9 @@ const GameScreen = ({ achievements, run, suppressStatusOverlays = false }: GameS
     const [travelKey, setTravelKey] = useState<string | null>(null);
     // The stop (rules 100, `snowball-relic-rules.ts`): the floor-clear key it opened on.
     const [storeKey, setStoreKey] = useState<string | null>(null);
+    // The self-guided playtest (ST-8, `playtest-answers.ts`): R6 asked after the beat, R4 before the shelf opens.
+    const [playtestFloorKey, setPlaytestFloorKey] = useState<string | null>(null);
+    const [playtestStopKey, setPlaytestStopKey] = useState<string | null>(null);
     const [purseReplaceOpen, setPurseReplaceOpen] = useState(false);
     // Carve's direction picker (`carve-rules.ts`): open from the dock, the arrow keys or a swipe pick a way.
     const [carvePickerOpen, setCarvePickerOpen] = useState(false);
@@ -1483,8 +1490,24 @@ const GameScreen = ({ achievements, run, suppressStatusOverlays = false }: GameS
         if (travelDue) setTravelKey(floorClearKey);
         else continueToNextLevel();
     };
+    const playtestOn = playtestModeOn(saveData) && !isPassAndPlayRun(run.passAndPlay);
+    const clearedFloor = run.lastLevelResult?.level ?? 0;
+    const playtestFloorDue =
+        playtestOn &&
+        run.status === 'levelComplete' &&
+        shouldAskFloorQuestion(clearedFloor, heldRelicIds(run).length) &&
+        !playtestFloorAnswersOf(run).some((answer) => answer.floor === clearedFloor);
+    const playtestFloorOpen = playtestFloorDue && playtestFloorKey === floorClearKey;
+    const playtestPredictOpen = playtestOn && storeOpen && playtestStopKey !== floorClearKey;
+    const finishPlaytestPredictions = useCallback(() => setPlaytestStopKey(floorClearKey), [floorClearKey]);
+    const answerPlaytestFloor = (answer: PlaytestFloorAnswer): void => {
+        useAppStore.getState().answerPlaytestFloor(answer);
+        if (storeDue) setStoreKey(floorClearKey);
+        else if (travelDue) setTravelKey(floorClearKey);
+        else continueToNextLevel();
+    };
     useEffect(() => {
-        if (!floorClearBeatShown || abandonRunConfirmOpen || wardenChoiceOpen || travelKey === floorClearKey || storeKey === floorClearKey) {
+        if (!floorClearBeatShown || abandonRunConfirmOpen || wardenChoiceOpen || travelKey === floorClearKey || storeKey === floorClearKey || playtestFloorKey === floorClearKey) {
             return undefined;
         }
         // The beat is given its time in *rendered* frames, not on the wall clock. A phone building
@@ -1495,7 +1518,13 @@ const GameScreen = ({ achievements, run, suppressStatusOverlays = false }: GameS
         let elapsed = 0;
         let last: number | null = null;
         let frame = 0;
-        const afterBeat = storeDue ? () => setStoreKey(floorClearKey) : travelDue ? () => setTravelKey(floorClearKey) : continueToNextLevel;
+        const afterBeat = playtestFloorDue
+            ? () => setPlaytestFloorKey(floorClearKey)
+            : storeDue
+              ? () => setStoreKey(floorClearKey)
+              : travelDue
+                ? () => setTravelKey(floorClearKey)
+                : continueToNextLevel;
         // Dev only: the fit contract holds the beat to measure it, rather than racing its 1.6s.
         const held = (): boolean =>
             import.meta.env.DEV && (window as Window & { __e2eHoldFloorClearBeat?: boolean }).__e2eHoldFloorClearBeat === true;
@@ -1539,7 +1568,7 @@ const GameScreen = ({ achievements, run, suppressStatusOverlays = false }: GameS
             window.cancelAnimationFrame(frame);
             window.clearTimeout(safety);
         };
-    }, [floorClearBeatShown, floorClearKey, abandonRunConfirmOpen, continueToNextLevel, wardenChoiceOpen, travelDue, travelKey, storeDue, storeKey]);
+    }, [floorClearBeatShown, floorClearKey, abandonRunConfirmOpen, continueToNextLevel, wardenChoiceOpen, travelDue, travelKey, storeDue, storeKey, playtestFloorDue, playtestFloorKey]);
 
     /*
      * The stamp's exit. The beat used to vanish in one frame as the next board arrived (recorded
@@ -2410,6 +2439,7 @@ const GameScreen = ({ achievements, run, suppressStatusOverlays = false }: GameS
                             onPause={pause}
                             onGreetResident={greetFloorResident}
                             personalBestDepth={run.achievementsEnabled && (run.board?.level ?? 0) > profileDeepestFloor(saveData)}
+                            playtest={playtestOn}
                             musicCredit={settingsDailyMusicEnabled ? dailyMusicCreditLine(runRealmId(run)) : null}
                             politeAnnouncement={run.meteorArmed ? METEOR_TOOL_COPY.armed : bombArmed ? BOMB_TOOL_COPY.armed : inscribeTrait ? INSCRIBE_TOOL_COPY.armed(inscribeTrait) : politeHudAnnouncement}
                             reduceMotion={reduceMotion}
@@ -2959,7 +2989,27 @@ const GameScreen = ({ achievements, run, suppressStatusOverlays = false }: GameS
                 ) : null}
 
                 {/* The doors before an act boss (DGE-026): the way in is the boss's reward. */}
-                {!suppressStatusOverlays && storeOpen ? (
+                {/* The self-guided playtest's R6 (ST-8): the held relics as plain choices, none marked as having fired. */}
+                {!suppressStatusOverlays && playtestFloorOpen ? (
+                    <PlaytestFloorQuestion
+                        floor={clearedFloor}
+                        onContinue={answerPlaytestFloor}
+                        relics={heldRelicIds(run).map((id) => ({ id, title: relicDefinition(id).title }))}
+                    />
+                ) : null}
+
+                {/* R4 (ST-8): each new relic on the shelf predicted from its text before the shelf can be bought from. */}
+                {!suppressStatusOverlays && playtestPredictOpen ? (
+                    <PlaytestPredictionCards
+                        floor={clearedFloor}
+                        onDone={finishPlaytestPredictions}
+                        onSave={(prediction) => useAppStore.getState().savePlaytestPrediction(prediction)}
+                        predictions={playtestPredictionsOf(saveData)}
+                        run={run}
+                    />
+                ) : null}
+
+                {!suppressStatusOverlays && storeOpen && !playtestPredictOpen ? (
                     <StoreVault
                         floor={run.lastLevelResult?.level ?? 0}
                         onDescend={leaveStore}

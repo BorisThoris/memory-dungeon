@@ -1,0 +1,213 @@
+/* The self-guided playtest's questions (ST-8): plain form controls on the Margin surface of `OverlayModal`. */
+
+.form {
+    display: grid;
+    gap: 0.7rem;
+    min-width: 0;
+}
+
+.eyebrow {
+    margin: 0;
+    color: var(--margin-gold, #e1ad66);
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.question {
+    margin: 0;
+    color: var(--margin-paper, #f8f4f4);
+    font-size: 1rem;
+    line-height: 1.4;
+}
+
+.relic {
+    display: grid;
+    gap: 0.25rem;
+    padding: 0.55rem 0.7rem;
+    border: 1px solid color-mix(in srgb, var(--margin-gold, #e1ad66) 40%, transparent);
+    border-radius: 4px;
+    background: color-mix(in srgb, var(--margin-paper, #f8f4f4) 4%, transparent);
+}
+
+.relic h4 {
+    margin: 0;
+    color: var(--margin-paper, #f8f4f4);
+    font-size: 1rem;
+}
+
+.relic p {
+    margin: 0;
+    color: var(--margin-paper-soft, #d7d3d3);
+    font-size: 0.9rem;
+    line-height: 1.4;
+}
+
+.label {
+    display: grid;
+    gap: 0.3rem;
+    color: var(--margin-paper-soft, #d7d3d3);
+    font-size: 0.85rem;
+}
+
+.text {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 2.6rem;
+    padding: 0.5rem 0.6rem;
+    border: 1px solid color-mix(in srgb, var(--margin-paper, #f8f4f4) 32%, transparent);
+    border-radius: 4px;
+    background: color-mix(in srgb, var(--margin-paper, #f8f4f4) 6%, transparent);
+    color: var(--margin-paper, #f8f4f4);
+    font: inherit;
+    font-size: 0.95rem;
+    line-height: 1.4;
+    resize: vertical;
+}
+
+.text:focus-visible,
+.choice input:focus-visible,
+.scale input:focus-visible + span {
+    outline: 2px solid var(--margin-gold, #e1ad66);
+    outline-offset: 2px;
+}
+
+.choices {
+    display: grid;
+    gap: 0.35rem;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+}
+
+.choices legend {
+    margin-bottom: 0.3rem;
+    padding: 0;
+    color: var(--margin-paper-soft, #d7d3d3);
+    font-size: 0.85rem;
+}
+
+.choice {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 2.75rem;
+    padding: 0 0.6rem;
+    border: 1px solid color-mix(in srgb, var(--margin-paper, #f8f4f4) 20%, transparent);
+    border-radius: 4px;
+    color: var(--margin-paper, #f8f4f4);
+    cursor: pointer;
+}
+
+.choice input {
+    width: 1.15rem;
+    height: 1.15rem;
+    margin: 0;
+    accent-color: var(--margin-gold, #e1ad66);
+}
+
+.rated {
+    display: grid;
+    gap: 0.4rem;
+    padding: 0.5rem 0 0.6rem;
+    border-bottom: 1px solid color-mix(in srgb, var(--margin-paper, #f8f4f4) 14%, transparent);
+}
+
+.rated h4 {
+    margin: 0;
+    color: var(--margin-paper, #f8f4f4);
+    font-size: 1rem;
+}
+
+.scaleRow {
+    display: grid;
+    gap: 0.25rem;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+}
+
+.scaleRow legend {
+    padding: 0;
+    color: var(--margin-paper-soft, #d7d3d3);
+    font-size: 0.85rem;
+}
+
+.scale {
+    display: flex;
+    gap: 0.35rem;
+}
+
+.scale label {
+    flex: 1 1 0;
+    min-width: 2.75rem;
+}
+
+.scale input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.scale span {
+    display: grid;
+    place-items: center;
+    min-height: 2.75rem;
+    border: 1px solid color-mix(in srgb, var(--margin-paper, #f8f4f4) 28%, transparent);
+    border-radius: 4px;
+    color: var(--margin-paper, #f8f4f4);
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.scale input:checked + span {
+    border-color: var(--margin-gold, #e1ad66);
+    background: color-mix(in srgb, var(--margin-gold, #e1ad66) 26%, transparent);
+    color: var(--margin-paper, #f8f4f4);
+    font-weight: 700;
+}
+
+.select {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0 0.5rem;
+    border: 1px solid color-mix(in srgb, var(--margin-paper, #f8f4f4) 32%, transparent);
+    border-radius: 4px;
+    background: var(--margin-ink, #131111);
+    color: var(--margin-paper, #f8f4f4);
+    font: inherit;
+}
+
+.lines {
+    display: grid;
+    gap: 0.55rem;
+    margin: 0;
+    color: var(--margin-paper-soft, #d7d3d3);
+    font-size: 0.95rem;
+    line-height: 1.45;
+}
+
+.lines p {
+    margin: 0;
+}
+
+/* The corner tag while the playtest is on: the test pace's TEST tag, out of the way of the menu and the HUD. */
+.tag {
+    position: fixed;
+    right: max(0.5rem, env(safe-area-inset-right));
+    bottom: max(0.4rem, env(safe-area-inset-bottom));
+    z-index: 20;
+    padding: 0.1rem 0.45rem;
+    border: 1px solid color-mix(in srgb, var(--margin-gold, #e1ad66) 60%, transparent);
+    border-radius: 3px;
+    background: color-mix(in srgb, var(--margin-ink, #131111) 70%, transparent);
+    color: var(--margin-gold, #e1ad66);
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+    line-height: 1.45;
+    text-transform: uppercase;
+    pointer-events: none;
+}
