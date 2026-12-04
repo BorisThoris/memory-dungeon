@@ -13455,8 +13455,8 @@
     {
       "path": "src/renderer/components/RunShell.tsx",
       "category": "source",
-      "bytes": 68073,
-      "sha256": "28b0f84334ce4163f9a897ce079e28e74f168f40d2d445590470b23fa606cf52"
+      "bytes": 68229,
+      "sha256": "9a481e0774dec3664fb293a1869e4434961dc1a8fbbf2c6059ee46aec0ccf685"
     },
     {
       "path": "src/renderer/components/RunShellFeaturedGoal.test.tsx",
@@ -31545,7 +31545,7 @@
       "path": "src/renderer/components/RunShell.tsx",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 1152,
+      "lineCount": 1153,
       "imports": [
         "file:src/renderer/a11y/focusLossRecovery.ts",
         "file:src/renderer/a11y/toolbarRoving.ts",
@@ -62756,8 +62756,8 @@
       "name": "default",
       "kind": "ExportAssignment",
       "file": "src/renderer/components/RunShell.tsx",
-      "line": 1151,
-      "endLine": 1151
+      "line": 1152,
+      "endLine": 1152
     },
     {
       "id": "symbol:src/renderer/components/RunShell.tsx#RunShellProps",
