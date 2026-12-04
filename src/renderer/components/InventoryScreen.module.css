@@ -153,9 +153,12 @@
 }
 
 /* A mutator's key phrase ("flinches one step") reads as one piece: broken over two lines its box
-   spanned both and ran into the line's other key word at 834x1112 (the fit contract, 2026-12-04). */
+   spanned both and ran into the line's other key word at 834x1112 (the fit contract, 2026-12-04).
+   An inline block, not nowrap: a short phrase moves to the next line whole, and a long one (a
+   translation can be twice the English) wraps inside its own box instead of running off a phone. */
 .chip span strong {
-    white-space: nowrap;
+    display: inline-block;
+    max-width: 100%;
 }
 
 /* The notes under Run upgrades: the section's gap spaces them, not a paragraph's 1em margins. */
