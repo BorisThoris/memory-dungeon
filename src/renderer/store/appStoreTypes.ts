@@ -13,8 +13,9 @@ import type {
 import type { MetaProgressionUnlockResult } from '../../shared/meta-progression';
 import type { MatchScorePop, MismatchScorePop } from './matchScorePop';
 import type { SuspendedRunSummary } from './suspendedRun';
+import type { PlaytestStoreSlice } from './playtestStoreSlice';
 
-export interface AppState {
+export interface AppState extends PlaytestStoreSlice {
     hydrated: boolean;
     hydrating: boolean;
     steamConnected: boolean;

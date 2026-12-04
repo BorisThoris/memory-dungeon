@@ -45,6 +45,8 @@ import { ABOUT_COPY, CREDIT_GROUPS, PRIVACY_POLICY_URL, SOFTWARE_LICENCES } from
 import { buildSupportMailto, currentSupportContext } from '../supportReport';
 import { downloadSaveExport, parseSaveExport } from '../saveTransfer';
 import { buildPlaytestReport } from '../../shared/playtest-report';
+import { PLAYTEST_COPY } from '../copy/playtestQuestionsCopy';
+import { playtestModeOn } from '../store/playtestState';
 import { useCopyToClipboard } from '../hooks/useCopyToClipboard';
 import { DEFAULT_KEY_BINDINGS, keyCodeLabel } from '../../shared/key-bindings';
 import { KEY_BINDINGS_COPY } from '../copy/keyBindingsCopy';
@@ -92,6 +94,7 @@ const SettingsScreen = ({ presentation = 'page' }: SettingsScreenProps) => {
         clearPersistenceWriteNotice,
         closeSettings,
         deleteAllProgress,
+        endPlaytest,
         importSaveData,
         runInProgress,
         persistenceWriteNotice,
@@ -105,6 +108,7 @@ const SettingsScreen = ({ presentation = 'page' }: SettingsScreenProps) => {
             clearPersistenceWriteNotice: state.clearPersistenceWriteNotice,
             closeSettings: state.closeSettings,
             deleteAllProgress: state.deleteAllProgress,
+            endPlaytest: state.endPlaytest,
             importSaveData: state.importSaveData,
             runInProgress: state.run !== null,
             persistenceWriteNotice: state.persistenceWriteNotice,
@@ -123,6 +127,10 @@ const SettingsScreen = ({ presentation = 'page' }: SettingsScreenProps) => {
     const [transferNote, setTransferNote] = useState<string | null>(null);
     const [playtestReportText, setPlaytestReportText] = useState<string | null>(null);
     const { copy: copyPlaytestReport, state: playtestCopyState } = useCopyToClipboard();
+    // The self-guided playtest (ST-8, `playtest-answers.ts`): ended here, once the report is copied.
+    const playtestOn = playtestModeOn(saveData);
+    const [endPlaytestConfirmOpen, setEndPlaytestConfirmOpen] = useState(false);
+    const [playtestEnded, setPlaytestEnded] = useState(false);
     const [activeSubsection, setActiveSubsection] = useState<SettingsSubsection>(
         DEFAULT_SUBSECTION_BY_CATEGORY.gameplay
     );
@@ -835,6 +843,16 @@ const SettingsScreen = ({ presentation = 'page' }: SettingsScreenProps) => {
                                         {activeCategory === 'about' && showSubsection('transfer') ? (
                                             <SettingsSection title={ABOUT_COPY.playtestTitle}>
                                                 <p className={styles.headerCopy}>{ABOUT_COPY.playtestLead}</p>
+                                                {playtestOn ? (
+                                                    <p className={styles.headerCopy} data-testid="settings-playtest-on">
+                                                        {PLAYTEST_COPY.settingsOn}
+                                                    </p>
+                                                ) : null}
+                                                {playtestEnded && !playtestOn ? (
+                                                    <p className={styles.headerCopy} data-testid="settings-playtest-ended" role="status">
+                                                        {PLAYTEST_COPY.endDone}
+                                                    </p>
+                                                ) : null}
                                                 <button
                                                     className={styles.word}
                                                     data-testid="settings-playtest-report-copy"
@@ -848,6 +866,19 @@ const SettingsScreen = ({ presentation = 'page' }: SettingsScreenProps) => {
                                                 >
                                                     {ABOUT_COPY.playtestAction}
                                                 </button>
+                                                {playtestOn ? (
+                                                    <button
+                                                        className={styles.word}
+                                                        data-testid="settings-playtest-end"
+                                                        onClick={() => {
+                                                            playUiClick();
+                                                            setEndPlaytestConfirmOpen(true);
+                                                        }}
+                                                        type="button"
+                                                    >
+                                                        {PLAYTEST_COPY.endAction}
+                                                    </button>
+                                                ) : null}
                                                 {playtestReportText !== null ? (
                                                     <>
                                                         {playtestCopyState !== 'idle' ? (
@@ -955,6 +986,36 @@ const SettingsScreen = ({ presentation = 'page' }: SettingsScreenProps) => {
                     subtitle={ABOUT_COPY.importConfirmBody(importCandidate.bestScore)}
                     testId="settings-import-progress-modal"
                     title={ABOUT_COPY.importConfirmTitle}
+                />
+            ) : null}
+            {endPlaytestConfirmOpen ? (
+                <OverlayModal
+                    actions={[
+                        {
+                            label: PLAYTEST_COPY.endConfirm,
+                            onClick: () => {
+                                setEndPlaytestConfirmOpen(false);
+                                endPlaytest();
+                                setPlaytestEnded(true);
+                            },
+                            variant: 'primary'
+                        },
+                        {
+                            label: PLAYTEST_COPY.endCancel,
+                            onClick: () => {
+                                playUiBack();
+                                setEndPlaytestConfirmOpen(false);
+                            },
+                            variant: 'secondary'
+                        }
+                    ]}
+                    onEscape={() => {
+                        playUiBack();
+                        setEndPlaytestConfirmOpen(false);
+                    }}
+                    subtitle={PLAYTEST_COPY.endConfirmBody}
+                    testId="settings-playtest-end-modal"
+                    title={PLAYTEST_COPY.endConfirmTitle}
                 />
             ) : null}
             {deleteConfirmOpen ? (

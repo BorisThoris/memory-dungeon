@@ -45,6 +45,8 @@ import { getChainTier } from '../../shared/chain-tier-rules';
 import { runNonNegativeInteger } from '../../shared/run-number-guards';
 import { withRunAssist } from './runAssist';
 import { withPlaytestRun, withReplayRunEnd } from './replayRecordHooks';
+import { heldRelicIds } from '../../shared/run-relic-rules';
+import type { PlaytestRunEnd } from './playtestState';
 
 interface RunResolutionState {
     run: RunState | null;
@@ -66,6 +68,8 @@ type RunResolutionPatch = Partial<{
     tileSwapArmed: boolean;
     tileSwapFirstTileId: string | null;
     view: ViewState;
+    /** The self-guided playtest's R8 and ST-8 questions are about this run end (`playtestStoreSlice.ts`). */
+    playtestLastRunEnd: PlaytestRunEnd | null;
 }>;
 
 interface RunResolutionControllerOptions {
@@ -175,6 +179,7 @@ export const createRunResolutionController = ({
             // The summary is built either way: the results screen reads it, and a shared game still
             // has to show the table what happened. Only the writes to the save are skipped.
             nextRun = createValidatedGameOverRunSummary(withRunAssist(nextRun), unlockedAchievements);
+            let playtestLastRunEnd: PlaytestRunEnd | null = null;
             if (!unrecorded) {
                 // Counted before the unlocks are evaluated, so the run that reaches a rung is the
                 // run that unlocks it. The history cannot do this job: it is capped at twenty.
@@ -185,6 +190,8 @@ export const createRunResolutionController = ({
                 nextSave = withReplayRunEnd(nextSave, endedAtMs);
                 // The playtest's per-run record (ST-8, `playtest-run-log.ts`): relics and their triggers by floor, kept past the run.
                 nextSave = withPlaytestRun(nextSave, nextRun, endedAtMs);
+                // The self-guided playtest asks about this run once the player has moved on (`playtestStoreSlice.ts`).
+                playtestLastRunEnd = { endedAtMs, relicIds: heldRelicIds(nextRun) };
                 // The Descent's record (DGE-031): depth, Dread, Warden clears and the Endless unlock.
                 nextSave = normalizeSaveData(recordDescent(nextSave, nextRun));
                 nextSave = mergeEncoreFromRun(nextSave, nextRun.matchedPairKeysThisRun);
@@ -225,6 +232,7 @@ export const createRunResolutionController = ({
                 saveData: nextSave,
                 settings: nextSave.settings,
                 newlyUnlockedAchievements: unlockedAchievements,
+                playtestLastRunEnd,
                 ...runSurfaceReset
             });
         } else {

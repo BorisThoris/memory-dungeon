@@ -10,6 +10,7 @@ import GameOverScreen from './components/GameOverScreen';
 import InventoryScreen from './components/InventoryScreen';
 import MainMenu from './components/MainMenu';
 import { RunLoadingScreen } from './components/RunLoadingScreen';
+import PlaytestLayer from './components/PlaytestLayer';
 import SettingsScreen from './components/SettingsScreen';
 import { GAMEPLAY_VISUAL_CSS_VARS } from './components/gameplayVisualConfig';
 import metaScreenStyles from './components/MetaScreen.module.css';
@@ -130,6 +131,7 @@ const App = () => {
         openInventoryFromMenu,
         openModeSelect,
         openSettings,
+        playtestRunEndAsk,
         run,
         saveData,
         settingsReturnView,
@@ -147,6 +149,7 @@ const App = () => {
             openInventoryFromMenu: state.openInventoryFromMenu,
             openModeSelect: state.openModeSelect,
             openSettings: state.openSettings,
+            playtestRunEndAsk: state.playtestRunEndAsk !== null,
             run: state.run,
             saveData: state.saveData,
             settingsReturnView: state.settingsReturnView,
@@ -517,9 +520,15 @@ const App = () => {
 
                         {hydrated && view === 'settings' && !inGameSettingsOverlay && <SettingsScreen />}
 
+                        {/* The self-guided playtest's questions about the last run come before the next run's board (`PlaytestLayer`). */}
+                        {hydrated && view === 'playing' && run && playtestRunEndAsk ? (
+                            <RunLoadingScreen quality={settings.graphicsQuality} reduceMotion={reduceMotion} run={run} />
+                        ) : null}
+
                         {hydrated &&
                             (view === 'playing' || shellChromeContract.boardMounted) &&
-                            run && (
+                            run &&
+                            !playtestRunEndAsk && (
                                 <Suspense
                                     fallback={
                                         <RunLoadingScreen
@@ -570,6 +579,8 @@ const App = () => {
                         ) : null}
 
                         {hydrated && view === 'gameOver' && run?.lastRunSummary && <GameOverScreen run={run} />}
+
+                        <PlaytestLayer ready={hydrated && !introOverlayVisible && !tutorial} />
 
                         {hallRoomId !== null && DevTestHallBadge && view === 'playing' ? (
                             <Suspense fallback={null}>
