@@ -17,6 +17,7 @@
  */
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { basename, join } from 'node:path';
+import { isRelicId, relicDefinition } from '../src/shared/run-relic-rules';
 import type { PlaytestSheet, PredictionScore } from './playtest-sheet';
 
 /** The part of a report's json block the tally reads (`PlaytestReportData` in `src/shared/playtest-report.ts`). */
@@ -231,7 +232,8 @@ export const tallyPlaytest = (players: readonly TallyPlayer[]): PlaytestTally =>
     const resolve = relicResolver(reports);
     const names = new Map<string, string>();
     for (const report of reports) for (const relic of reportRelicNames(report)) names.set(relic.id, relic.name);
-    const nameOf = (id: string): string => names.get(id) ?? id;
+    // A relic no report names (predicted on a facilitator's sheet, never held) takes the game's own name.
+    const nameOf = (id: string): string => names.get(id) ?? (isRelicId(id) ? relicDefinition(id).title : id);
     // Each player's sheet: the facilitator's, the self-guided report's answers, or both merged (the sheet wins).
     const sheets = new Map(
         players.map((player) => [
