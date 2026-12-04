@@ -9,7 +9,7 @@
 .eyebrow {
     margin: 0;
     color: var(--margin-gold, #e1ad66);
-    font-size: 0.74rem;
+    font-size: 0.75rem;
     letter-spacing: 0.14em;
     text-transform: uppercase;
 }
@@ -205,7 +205,7 @@
     border-radius: 3px;
     background: color-mix(in srgb, var(--margin-ink, #131111) 70%, transparent);
     color: var(--margin-gold, #e1ad66);
-    font-size: 0.7rem;
+    font-size: 0.75rem;
     letter-spacing: 0.14em;
     line-height: 1.45;
     text-transform: uppercase;
