@@ -4203,8 +4203,8 @@
     {
       "path": "e2e/mobile-layout.spec.ts",
       "category": "test",
-      "bytes": 45724,
-      "sha256": "0312f5f549d02b59c063a2645dad723c849e973b7ec18da120d7f3d489dbdc07"
+      "bytes": 48044,
+      "sha256": "f857b99c46483092327181ef3045cb8c216898d1a1b4911acc495276e5de734c"
     },
     {
       "path": "e2e/mobileTouchHelpers.ts",
@@ -5973,8 +5973,8 @@
     {
       "path": "scripts/run-mechanics-appendix.ts",
       "category": "script",
-      "bytes": 378,
-      "sha256": "d7c1ef802cb8ac250fc83c66965d0230084c5cb5da384a93299110ad04e32284"
+      "bytes": 1009,
+      "sha256": "8c52e60a3b8e689ebad03b118b700a3d40769cc98c643f4d8298a16c72065a8c"
     },
     {
       "path": "scripts/run-mode-scope.ts",
