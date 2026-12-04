@@ -9,6 +9,7 @@ import {
     withPlaytestPredictionSaved,
     withPlaytestRunEndAnswers
 } from './playtestAnswerHooks';
+import { withPlaytestRun } from './replayRecordHooks';
 
 const record = (endedAtMs: number, extra: Partial<PlaytestRunRecordPersisted> = {}): PlaytestRunRecordPersisted => ({
     endedAtMs,
@@ -61,6 +62,15 @@ describe('the self-guided playtest save hooks', () => {
             { floor: 2, named: [], none: true, said: 'nothing' },
             { floor: 3, named: ['second_wind'], none: false }
         ]);
+    });
+
+    it('the run end writes the run’s floor answers into its playtest record (withPlaytestRun)', () => {
+        const run = withPlaytestFloorAnswerOnRun(
+            { ...createNewRun(0, { runSeed: 7, gameMode: 'endless' }), relics: ['tallow_candle'] },
+            { floor: 1, named: ['tallow_candle'], none: false }
+        );
+        const saved = withPlaytestRun(createDefaultSaveData(), { ...run, status: 'gameOver', runEndReason: 'quit' }, 42);
+        expect(saved.playerStats?.playtestRuns?.at(-1)).toMatchObject({ endedAtMs: 42, answers: { floors: [{ floor: 1, named: ['tallow_candle'], none: false }], ratings: [] } });
     });
 
     it('a new run starts with no floor answers', () => {
