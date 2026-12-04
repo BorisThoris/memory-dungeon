@@ -131,6 +131,7 @@ const SettingsScreen = ({ presentation = 'page' }: SettingsScreenProps) => {
     const playtestOn = playtestModeOn(saveData);
     const [endPlaytestConfirmOpen, setEndPlaytestConfirmOpen] = useState(false);
     const [playtestEnded, setPlaytestEnded] = useState(false);
+    const endPlaytestTitleId = useId();
     const [activeSubsection, setActiveSubsection] = useState<SettingsSubsection>(
         DEFAULT_SUBSECTION_BY_CATEGORY.gameplay
     );
@@ -879,6 +880,36 @@ const SettingsScreen = ({ presentation = 'page' }: SettingsScreenProps) => {
                                                         {PLAYTEST_COPY.endAction}
                                                     </button>
                                                 ) : null}
+                                                {/* Asked in place, not in a dialog: a dialog here opened under the in-run settings shell. */}
+                                                {playtestOn && endPlaytestConfirmOpen ? (
+                                                    <div aria-labelledby={endPlaytestTitleId} className={styles.playtestEndConfirm} data-testid="settings-playtest-end-modal" role="alertdialog">
+                                                        <p className={styles.headerCopy} id={endPlaytestTitleId}>
+                                                            <strong>{PLAYTEST_COPY.endConfirmTitle}</strong> {PLAYTEST_COPY.endConfirmBody}
+                                                        </p>
+                                                        <button
+                                                            className={styles.word}
+                                                            onClick={() => {
+                                                                playUiClick();
+                                                                setEndPlaytestConfirmOpen(false);
+                                                                endPlaytest();
+                                                                setPlaytestEnded(true);
+                                                            }}
+                                                            type="button"
+                                                        >
+                                                            {PLAYTEST_COPY.endConfirm}
+                                                        </button>
+                                                        <button
+                                                            className={styles.word}
+                                                            onClick={() => {
+                                                                playUiBack();
+                                                                setEndPlaytestConfirmOpen(false);
+                                                            }}
+                                                            type="button"
+                                                        >
+                                                            {PLAYTEST_COPY.endCancel}
+                                                        </button>
+                                                    </div>
+                                                ) : null}
                                                 {playtestReportText !== null ? (
                                                     <>
                                                         {playtestCopyState !== 'idle' ? (
@@ -986,36 +1017,6 @@ const SettingsScreen = ({ presentation = 'page' }: SettingsScreenProps) => {
                     subtitle={ABOUT_COPY.importConfirmBody(importCandidate.bestScore)}
                     testId="settings-import-progress-modal"
                     title={ABOUT_COPY.importConfirmTitle}
-                />
-            ) : null}
-            {endPlaytestConfirmOpen ? (
-                <OverlayModal
-                    actions={[
-                        {
-                            label: PLAYTEST_COPY.endConfirm,
-                            onClick: () => {
-                                setEndPlaytestConfirmOpen(false);
-                                endPlaytest();
-                                setPlaytestEnded(true);
-                            },
-                            variant: 'primary'
-                        },
-                        {
-                            label: PLAYTEST_COPY.endCancel,
-                            onClick: () => {
-                                playUiBack();
-                                setEndPlaytestConfirmOpen(false);
-                            },
-                            variant: 'secondary'
-                        }
-                    ]}
-                    onEscape={() => {
-                        playUiBack();
-                        setEndPlaytestConfirmOpen(false);
-                    }}
-                    subtitle={PLAYTEST_COPY.endConfirmBody}
-                    testId="settings-playtest-end-modal"
-                    title={PLAYTEST_COPY.endConfirmTitle}
                 />
             ) : null}
             {deleteConfirmOpen ? (

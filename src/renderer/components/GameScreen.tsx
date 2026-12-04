@@ -2439,6 +2439,7 @@ const GameScreen = ({ achievements, run, suppressStatusOverlays = false }: GameS
                             onPause={pause}
                             onGreetResident={greetFloorResident}
                             personalBestDepth={run.achievementsEnabled && (run.board?.level ?? 0) > profileDeepestFloor(saveData)}
+                            playtest={playtestOn}
                             musicCredit={settingsDailyMusicEnabled ? dailyMusicCreditLine(runRealmId(run)) : null}
                             politeAnnouncement={run.meteorArmed ? METEOR_TOOL_COPY.armed : bombArmed ? BOMB_TOOL_COPY.armed : inscribeTrait ? INSCRIBE_TOOL_COPY.armed(inscribeTrait) : politeHudAnnouncement}
                             reduceMotion={reduceMotion}

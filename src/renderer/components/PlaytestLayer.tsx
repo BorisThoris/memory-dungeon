@@ -22,8 +22,10 @@ interface PlaytestLayerProps {
  * clock has not started and nothing on it can be pressed).
  */
 const PlaytestLayer = ({ ready }: PlaytestLayerProps): ReactElement | null => {
-    const { modeOn, runEndAsk, welcomeDue, startPlaytest, dismissPlaytestWelcome, answerPlaytestRunEnd } = useAppStore(
+    const { inRun, modeOn, runEndAsk, welcomeDue, startPlaytest, dismissPlaytestWelcome, answerPlaytestRunEnd } = useAppStore(
         useShallow((state) => ({
+            // In a run the tag sits beside the floor on the run bar (`RunShell`), out of the dock's way.
+            inRun: state.view === 'playing' && state.run !== null && state.playtestRunEndAsk === null,
             modeOn: playtestModeOn(state.saveData),
             runEndAsk: state.playtestRunEndAsk,
             welcomeDue: state.playtestWelcomeDue,
@@ -48,7 +50,7 @@ const PlaytestLayer = ({ ready }: PlaytestLayerProps): ReactElement | null => {
     if (!ready) return null;
     return createPortal(
         <>
-            {modeOn ? (
+            {modeOn && !inRun ? (
                 <span aria-label={PLAYTEST_COPY.tagAria} className={styles.tag} data-testid="playtest-tag" role="img" title={PLAYTEST_COPY.tagAria}>
                     {PLAYTEST_COPY.tag}
                 </span>

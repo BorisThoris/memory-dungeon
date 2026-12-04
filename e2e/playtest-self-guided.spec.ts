@@ -145,6 +145,9 @@ for (const size of SIZES) {
         await mainMenuPlayButton(page).click({ force: true });
         await page.getByRole('button', { name: 'Start run', exact: true }).click();
         await expectGameplayReady(page);
+        // In a run the tag sits beside the floor on the run bar, like the test pace's.
+        await expect(page.getByTestId('hud-playtest')).toBeVisible();
+        await expect(page.getByTestId('playtest-tag')).toBeHidden();
         await shot('02-run-with-tag');
         await page.evaluate(async () => {
             const { useAppStore } = await import('/src/renderer/store/useAppStore.ts');
@@ -310,7 +313,7 @@ for (const size of SIZES) {
         await end.click();
         const confirm = page.getByTestId('settings-playtest-end-modal');
         await expect(confirm).toBeVisible();
-        await expectDialogFits(page, confirm);
+        await confirm.scrollIntoViewIfNeeded();
         await shot('09-end-confirm');
         await confirm.getByRole('button', { name: 'End playtest' }).click();
         await expect(page.getByTestId('settings-playtest-ended')).toBeVisible();
