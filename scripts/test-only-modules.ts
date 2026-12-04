@@ -28,6 +28,8 @@ export const TEST_ONLY_EXEMPTIONS: Record<string, string> = {
     'illustrationRegressionPairKeys.ts': 'Dev-only list kept in sync with the e2e illustration fixture.',
     'localization-readiness.ts': 'Localization readiness record: what is source English, deferred or excluded.',
     'main-menu-hub-quality.ts': 'Hub quality contract: the four things the main menu must answer.',
+    // Wired by the self-guided playtest UI (2026-12-04): the save hooks land before the screens that call them.
+    'playtestAnswerHooks.ts': 'The self-guided playtest save hooks (ST-8), built ahead of the screens that call them; wired by the self-guided playtest UI (2026-12-04).',
     'regPhase5Hardening.ts': 'REG phase contract tokens; the record of what that phase closed.',
     'regPhase6Closure.ts': 'REG phase contract tokens; the record of what that phase closed.',
     'regPhase7Ship.ts': 'REG phase contract tokens; the record of what that phase closed.'

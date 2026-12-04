@@ -9,6 +9,7 @@
 import type { BoardFold } from './board-fold-rules';
 import type { KeyBindings } from './key-bindings';
 import type { ElementalPouch, ElementalStoreId } from './elemental-loot-rules';
+import type { PlaytestFloorAnswer, PlaytestModePersisted, PlaytestPredictionPersisted, PlaytestRunAnswers } from './playtest-answers';
 
 /** 10 (2026-10-20, DGE-031): `playerStats.descent` and the `descent:endless` unlock, the deep-game pack's one migration. */
 export const SAVE_SCHEMA_VERSION = 10;
@@ -1225,6 +1226,12 @@ export interface RunState {
     relicTriggers?: readonly RelicTrigger[];
     /** Every relic trigger of the run counted by floor and relic (`relic-trigger-log.ts`): what the playtest report reads. */
     relicTriggerTotals?: readonly RelicTriggerTotal[];
+    /**
+     * The self-guided playtest (`playtest-answers.ts`, ST-8): what the tester answered after each floor clear this run
+     * (R6). Rides along in a suspended run's snapshot and across the stairs; copied into the run's playtest record as it
+     * ends. Absent outside the playtest.
+     */
+    playtestFloorAnswers?: PlaytestFloorAnswer[];
     /** The floor whose stop sold a life at what the player held (`run-store-rules.ts`, rules 109, R11): once a stop. */
     storeMercyFloor?: number;
     /** Every stop a real choice (`stop-choice-rules.ts`, rules 113): rerolls made at the stop now open. Reset as a stop opens. */
@@ -1398,6 +1405,10 @@ export interface PlayerStatsPersisted {
     replayRecord?: ReplayRecordPersisted;
     /** The playtest's per-run record (`playtest-run-log.ts`, ST-8): the last thirty recorded runs; absent on an older profile. */
     playtestRuns?: PlaytestRunRecordPersisted[];
+    /** The self-guided playtest (`playtest-answers.ts`, ST-8): on while the tester is in it; absent otherwise. */
+    playtestMode?: PlaytestModePersisted;
+    /** The self-guided playtest's R4 predictions, one per relic, made at a stop before buying; absent until the first. */
+    playtestPredictions?: PlaytestPredictionPersisted[];
 }
 
 /**
@@ -1415,6 +1426,8 @@ export interface PlaytestRunRecordPersisted {
     relics: { id: string; rarity: string }[];
     /** Every relic's triggers by floor, sold relics included. */
     triggers: { floor: number; id: string; times: number; amount: number }[];
+    /** What the tester answered about this run in the self-guided playtest (R6, R8, ST-8); absent when nothing was asked. */
+    answers?: PlaytestRunAnswers;
 }
 
 /** One counted run end, and the run that followed it, if one has (`replay-record.ts`). */

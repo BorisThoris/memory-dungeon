@@ -5,6 +5,53 @@ Written 2026-11-29 for ST-8, the cold playtest in `STORE_TRAITS_REDESIGN_2026-11
 store ablation, the replay record). These four are about what a person understands, notices, enjoys or chooses, so no
 simulated player can pass them. This kit turns each into a number from a session. Nothing here has been run yet.
 
+## Self-guided remote playtest (the owner's choice, 2026-12-04)
+
+The owner chose this over a facilitated session: nobody watches. The tester plays alone on the normal build, the game
+asks the kit's questions at the moments a facilitator would have, and the answers go into the same playtest report. The
+facilitated kit below stays the alternative, and its score sheet can still be laid over a self-guided report.
+
+**The flow.**
+
+1. Send the tester the normal build's link with `?playtest=1` on the end (normal pace: not the test deployment, not
+   `?pace=fast`, whose runs are not recorded). Opening it once turns the playtest on for that profile
+   (`playerStats.playtestMode`); it stays on across reloads until the tester presses **End playtest** in Settings.
+2. They play as they like, about 45 minutes, a few runs.
+3. At the end they copy the report (Settings > About > Move progress > **Copy playtest report**, as below) and send it
+   whole, `json` block included. The answers already given stay in the report after the playtest is ended.
+
+**What the game asks, and when** (the rules: `src/shared/playtest-answers.ts`):
+
+- **R4, at a stop, before buying:** for each relic on the shelf this profile has not predicted yet, at most three a
+  stop: "Without buying it, what do you think this does in play? When would you see it work?" Free text, or Skip. Each
+  relic is predicted once per profile.
+- **R6, after a floor clear while relics are held:** on every floor up to floor 9, then every third floor, whether or
+  not a relic fired (so a false alarm counts too): "Did any of your relics do something on that floor? Which, and
+  what?" The held relics as choices, plus None, and an optional sentence. The answer rides on the run (it survives
+  putting the run down and continuing it) and joins the run's record when it ends.
+- **R8 and the ST-8 question, after a run that held a relic ends:** only once the tester has already pressed Play again
+  or gone to the menu, so the questions never stand between a finished run and the next one and R13 stays honest: fun
+  and power 1 to 5 per relic held, and "Which relic did you build around, and why? What did it change?"
+
+**What the report then holds** (data version 2): a line saying since when the playtest is on; an **R4 predictions**
+section, one line per relic with what the tester wrote (or "skipped"); and per run, beside the trigger log, **R6
+answers** as `F3: said Tallow Candle | fired Tallow Candle x2, Second Wind x1` (what they noticed against what really
+fired on that floor), **R8 ratings** and **Built around**.
+
+**Scoring and tallying.** Put each tester's report in a folder as `<player>.report.txt` and run
+`yarn playtest:tally <folder>`. R6, R8 and ST-8 are read from the answers (ST-8 counts a player as naming a relic if any
+of their runs names one with a reason; R8 takes each relic's latest rating). R4 needs a person: the tally lists every
+unscored prediction under "R4 predictions to score" and counts none of them. Read each against the relic's text and
+what it does (the roster below), then score it in `<player>.sheet.json`:
+
+```json
+{ "player": "P01", "r4": [{ "stop": 3, "relic": "Tallow Candle", "score": "half" }] }
+```
+
+A sheet's rows win over the report's row for row (R6 by run and floor, R8 by relic, ST-8 whole) and its R4 rows give
+the predictions their scores by relic. A self-guided report without a sheet is not listed as incomplete; a version-1
+report (from before the answers) still needs one. Only a skipped prediction is left out entirely.
+
 ## Who and how
 
 - Six players first, then twelve (the October plan). None has played Memory Dungeon; at least half play roguelites.

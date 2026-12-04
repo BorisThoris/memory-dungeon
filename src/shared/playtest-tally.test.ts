@@ -1,8 +1,15 @@
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
+    mergeSheets,
     parseReportText,
+    readPlaytestFolder,
     relicResolver,
     renderPlaytestTally,
+    reportHasAnswers,
+    sheetFromReport,
     tallyPlaytest,
     type TallyPlayer,
     type TallyReport
@@ -120,5 +127,124 @@ describe('playtest tally (ST-8)', () => {
         expect(markdown).toContain('| R4:');
         expect(markdown).toContain('To fix before trusting the numbers');
         expect(markdown).toContain('P02: no score sheet');
+    });
+});
+
+describe('playtest tally from a self-guided report (version 2)', () => {
+    /** A report as the game writes it with answers: the real builder, through its pasted text. */
+    const selfGuided = (): TallyReport => {
+        const T = Date.parse('2026-12-04T12:00:00.000Z');
+        const { text } = buildPlaytestReport(
+            {
+                playerStats: {
+                    bestFloorNoPowers: 0,
+                    encorePairKeysLastRun: [],
+                    playtestMode: { sinceMs: T - 60_000 },
+                    playtestPredictions: [
+                        { id: 'tallow_candle', said: 'lights cards after a match', floor: 3, atMs: 1 },
+                        { id: 'long_look', said: 'see more', floor: 3, atMs: 2 },
+                        { id: 'second_wind', said: '', floor: 3, atMs: 3, skipped: true }
+                    ],
+                    playtestRuns: [
+                        {
+                            endedAtMs: T,
+                            rulesVersion: 116,
+                            floorsReached: 4,
+                            endReason: 'miss_budget',
+                            relics: [
+                                { id: 'tallow_candle', rarity: 'uncommon' },
+                                { id: 'second_wind', rarity: 'uncommon' }
+                            ],
+                            triggers: [
+                                { floor: 3, id: 'tallow_candle', times: 2, amount: 4 },
+                                { floor: 3, id: 'second_wind', times: 1, amount: 1 }
+                            ],
+                            answers: {
+                                floors: [{ floor: 3, named: ['tallow_candle'], none: false }],
+                                ratings: [
+                                    { id: 'tallow_candle', fun: 4, power: 4 },
+                                    { id: 'second_wind', fun: 2, power: 2 }
+                                ],
+                                builtAround: { id: 'tallow_candle', why: 'bought peeks instead of misses' }
+                            }
+                        }
+                    ]
+                }
+            },
+            { nowMs: T }
+        );
+        return parseReportText(text) as TallyReport;
+    };
+
+    it('reads R6, R8 and ST-8 from the answers and lists R4 to score, counting none of it', () => {
+        const tally = tallyPlaytest([player('P01', null, selfGuided())]);
+        expect(tally.r6).toMatchObject({ noticed: 1, triggers: 2, falseAlarms: 0 });
+        expect(tally.r8.map((row) => [row.relic, row.fun, row.power])).toEqual([
+            ['second_wind', 2, 2],
+            ['tallow_candle', 4, 4]
+        ]);
+        expect(tally.st8).toMatchObject({ named: 1, asked: 1 });
+        expect(tally.r4).toMatchObject({ score: 0, of: 0, met: null });
+        expect(tally.r4.toScore).toEqual([
+            { player: 'P01', relic: 'tallow_candle', name: 'Tallow Candle', said: 'lights cards after a match' },
+            { player: 'P01', relic: 'long_look', name: 'Long Look', said: 'see more' }
+        ]);
+        expect(tally.complete).toBe(1);
+        const markdown = renderPlaytestTally(tally, { title: 'test', dryRun: false });
+        expect(markdown).toContain('R4 predictions to score (2, not counted above)');
+        expect(markdown).toContain('- P01, Long Look (long_look): "see more"');
+        expect(markdown).not.toContain('To fix before trusting the numbers');
+    });
+
+    it('a sheet beside it scores R4 by relic and wins row for row', () => {
+        const tally = tallyPlaytest([
+            player(
+                'P01',
+                {
+                    r4: [{ stop: 3, relic: 'Tallow Candle', score: 'right' }],
+                    r6: [{ run: 1, floor: 3, named: ['tallow_candle', 'second_wind'] }],
+                    r8: [{ relic: 'second_wind', fun: 5, power: 1 }],
+                    st8: { relic: null }
+                },
+                selfGuided()
+            )
+        ]);
+        expect(tally.r4).toMatchObject({ score: 1, of: 1 });
+        expect(tally.r4.toScore.map((row) => row.relic)).toEqual(['long_look']);
+        expect(tally.r6).toMatchObject({ noticed: 2, triggers: 2 });
+        expect(tally.r8.find((row) => row.relic === 'second_wind')).toMatchObject({ ratings: 1, fun: 5, power: 1 });
+        expect(tally.r8.find((row) => row.relic === 'tallow_candle')).toMatchObject({ ratings: 1, fun: 4 });
+        expect(tally.st8).toMatchObject({ named: 0, asked: 1 });
+    });
+
+    it('a report alone is incomplete only when it has no answers', () => {
+        const dir = mkdtempSync(join(tmpdir(), 'playtest-tally-'));
+        try {
+            const v2 = buildPlaytestReport({ playerStats: { bestFloorNoPowers: 0, encorePairKeysLastRun: [], playtestPredictions: [{ id: 'tallow_candle', said: 'x', floor: 3, atMs: 1 }] } }, { nowMs: 0 });
+            writeFileSync(join(dir, 'P01.report.txt'), v2.text);
+            writeFileSync(join(dir, 'P02.report.txt'), buildPlaytestReport({ playerStats: undefined } as never, { nowMs: 0 }).text);
+            const players = readPlaytestFolder(dir);
+            expect(players.find((row) => row.player === 'P01')!.problems).toEqual([]);
+            expect(players.find((row) => row.player === 'P02')!.problems).toEqual(['no score sheet']);
+        } finally {
+            rmSync(dir, { recursive: true, force: true });
+        }
+    });
+
+    it('still tallies a version-1 report, which has no answers fields', () => {
+        const v1 = { ...oneRun(), version: 1 };
+        expect(reportHasAnswers(v1)).toBe(false);
+        const tally = tallyPlaytest([player('P01', { r6: [{ run: 1, floor: 3, named: ['tallow_candle'] }] }, v1)]);
+        expect(tally.r6).toMatchObject({ noticed: 1, triggers: 2 });
+        expect(tally.r4.toScore).toEqual([]);
+    });
+
+    it('builds the sheet from the latest run that names a relic and why for ST-8, skipping skipped predictions', () => {
+        const report = selfGuided();
+        const second = { ...report.runs[0]!, n: 2, answers: { floors: [], ratings: [], builtAround: { id: null, name: null, why: '' } } };
+        const sheet = sheetFromReport('P01', { ...report, runs: [report.runs[0]!, second] });
+        expect(sheet.st8).toEqual({ relic: 'tallow_candle', why: 'bought peeks instead of misses', decisionChanged: 'bought peeks instead of misses' });
+        expect(sheet.r4!.map((row) => row.relic)).toEqual(['tallow_candle', 'long_look']);
+        expect(mergeSheets(sheet, null, (written) => written)).toBe(sheet);
     });
 });

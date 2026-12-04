@@ -194,3 +194,139 @@ describe('the save migration for the per-run record', () => {
         expect(normalizePlaytestRuns(JSON.parse(JSON.stringify(runs)))).toEqual(runs);
     });
 });
+
+describe('the self-guided playtest answers in the report (version 2)', () => {
+    const run1 = FIXTURE_SAVE.playerStats!.playtestRuns![0]!;
+    const ANSWERED: Pick<SaveData, 'playerStats'> = {
+        playerStats: {
+            ...FIXTURE_SAVE.playerStats!,
+            playtestMode: { sinceMs: Date.parse('2026-12-03T13:00:00.000Z') },
+            playtestPredictions: [
+                { id: 'tallow_candle', said: 'lights cards after a `match`', floor: 3, atMs: 1 },
+                { id: 'second_wind', said: '', floor: 3, atMs: 2, skipped: true }
+            ],
+            playtestRuns: [
+                {
+                    ...run1,
+                    answers: {
+                        floors: [
+                            { floor: 3, named: ['tallow_candle'], none: false, said: 'the candle showed two' },
+                            { floor: 4, named: [], none: true }
+                        ],
+                        ratings: [{ id: 'tallow_candle', fun: 4, power: 3 }],
+                        builtAround: { id: 'tallow_candle', why: 'took risks on big floors' }
+                    }
+                },
+                FIXTURE_SAVE.playerStats!.playtestRuns![1]!
+            ]
+        }
+    };
+    const report = buildPlaytestReport(ANSWERED, { nowMs: Date.parse('2026-12-03T15:00:00.000Z') });
+
+    it('carries the mode, the predictions and each floor answer beside what fired on that floor', () => {
+        expect(report.data.version).toBe(2);
+        expect(report.data.playtestMode).toEqual({ sinceMs: Date.parse('2026-12-03T13:00:00.000Z') });
+        expect(report.data.predictions).toEqual([
+            { id: 'tallow_candle', name: 'Tallow Candle', said: "lights cards after a 'match'", floor: 3, skipped: false },
+            { id: 'second_wind', name: 'Second Wind', said: '', floor: 3, skipped: true }
+        ]);
+        const [first, second] = report.data.runs;
+        expect(first!.answers).toEqual({
+            floors: [
+                {
+                    floor: 3,
+                    named: [{ id: 'tallow_candle', name: 'Tallow Candle' }],
+                    none: false,
+                    said: 'the candle showed two',
+                    fired: [{ id: 'tallow_candle', name: 'Tallow Candle', times: 2 }]
+                },
+                {
+                    floor: 4,
+                    named: [],
+                    none: true,
+                    said: '',
+                    fired: [
+                        { id: 'tallow_candle', name: 'Tallow Candle', times: 1 },
+                        { id: 'second_wind', name: 'Second Wind', times: 1 }
+                    ]
+                }
+            ],
+            ratings: [{ id: 'tallow_candle', name: 'Tallow Candle', fun: 4, power: 3 }],
+            builtAround: { id: 'tallow_candle', name: 'Tallow Candle', why: 'took risks on big floors' }
+        });
+        expect(second!.answers).toBeNull();
+    });
+
+    it('reads as sections a person can score', () => {
+        expect(report.text).toContain('Self-guided playtest on since 2026-12-03 13:00 UTC.');
+        expect(report.text).toContain('R4 predictions (score each right / half / wrong):');
+        expect(report.text).toContain(`  Tallow Candle (stop on floor 3): "lights cards after a 'match'"`);
+        expect(report.text).toContain('  Second Wind (stop on floor 3): skipped');
+        expect(report.text).toContain('    F3: said Tallow Candle ("the candle showed two") | fired Tallow Candle x2');
+        expect(report.text).toContain('    F4: said none | fired Tallow Candle x1, Second Wind x1');
+        expect(report.text).toContain('  R8 ratings: Tallow Candle fun 4 power 3');
+        expect(report.text).toContain('  Built around: Tallow Candle - "took risks on big floors"');
+    });
+
+    it('keeps a tester’s backticks from closing the data block early', () => {
+        const block = /```json\n([\s\S]*?)\n```/u.exec(report.text)?.[1];
+        expect(JSON.parse(block!)).toEqual(report.data);
+    });
+
+    it('reads a profile outside the playtest as off, with no predictions and no answers', () => {
+        const plain = buildPlaytestReport(FIXTURE_SAVE, { nowMs: 0 });
+        expect(plain.data.playtestMode).toBeNull();
+        expect(plain.data.predictions).toEqual([]);
+        expect(plain.data.runs.every((run) => run.answers === null)).toBe(true);
+        expect(plain.text).not.toContain('R4 predictions');
+        expect(plain.text).not.toContain('R6 answers');
+    });
+
+    it('the record copies the run’s floor answers as it ends, and a run without them gets no answers', () => {
+        const run: RunState = { ...createNewRun(0, { runSeed: 31, gameMode: 'endless' }), relics: ['tallow_candle'] };
+        expect('answers' in buildPlaytestRunRecord(run, T1)).toBe(false);
+        // Across the stairs and a suspend (`suspendedRun.ts` keeps the run as JSON), the answers ride along.
+        let answered: RunState = { ...run, playtestFloorAnswers: [{ floor: 1, named: ['tallow_candle'], none: false }] };
+        answered = advanceToNextLevel({ ...answered, status: 'levelComplete' });
+        answered = JSON.parse(JSON.stringify(answered)) as RunState;
+        expect(buildPlaytestRunRecord(answered, T1).answers).toEqual({ floors: [{ floor: 1, named: ['tallow_candle'], none: false }], ratings: [] });
+    });
+
+    it('an earlier run keeps its answers when the next run is appended, and through the save', () => {
+        const runs = appendPlaytestRun(ANSWERED.playerStats!.playtestRuns, {
+            endedAtMs: T2 + 1,
+            rulesVersion: 116,
+            floorsReached: 1,
+            endReason: 'quit',
+            relics: [],
+            triggers: []
+        });
+        expect(runs[0]!.answers).toEqual(ANSWERED.playerStats!.playtestRuns![0]!.answers);
+        const saved = normalizeSaveData({ ...createDefaultSaveData(), playerStats: ANSWERED.playerStats });
+        expect(saved.playerStats?.playtestRuns).toEqual(ANSWERED.playerStats!.playtestRuns);
+        expect(saved.playerStats?.playtestMode).toEqual(ANSWERED.playerStats!.playtestMode);
+        expect(saved.playerStats?.playtestPredictions).toEqual(ANSWERED.playerStats!.playtestPredictions);
+        expect(normalizeSaveData(JSON.parse(JSON.stringify(saved))).playerStats).toEqual(saved.playerStats);
+    });
+
+    it('drops what it cannot read: a damaged flag, an unknown relic, a second prediction, a rating out of range', () => {
+        const saved = normalizeSaveData({
+            ...createDefaultSaveData(),
+            playerStats: {
+                bestFloorNoPowers: 0,
+                encorePairKeysLastRun: [],
+                playtestMode: { sinceMs: 'yesterday' },
+                playtestPredictions: [
+                    { id: 'tallow_candle', said: 'a', floor: 1, atMs: 1 },
+                    { id: 'tallow_candle', said: 'b', floor: 2, atMs: 2 },
+                    { id: 'made_up_relic', said: 'c', floor: 2, atMs: 3 },
+                    'junk'
+                ],
+                playtestRuns: [{ ...run1, answers: { floors: [{ floor: 0 }, { floor: 2, named: ['tallow_candle', 7] }], ratings: [{ id: 'tallow_candle', fun: 0, power: 3 }] } }]
+            }
+        } as never);
+        expect(saved.playerStats?.playtestMode).toBeUndefined();
+        expect(saved.playerStats?.playtestPredictions).toEqual([{ id: 'tallow_candle', said: 'a', floor: 1, atMs: 1 }]);
+        expect(saved.playerStats?.playtestRuns?.[0]?.answers).toEqual({ floors: [{ floor: 2, named: ['tallow_candle'], none: false }], ratings: [] });
+    });
+});

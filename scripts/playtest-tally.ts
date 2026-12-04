@@ -6,6 +6,11 @@
  * json block included) and `<player>.sheet.json` (the facilitator's score sheet, `scripts/playtest-sheet.ts`). A tester
  * with only one of the two is still counted for what that file holds, and listed as incomplete.
  *
+ * A report from the self-guided playtest (version 2, `src/shared/playtest-answers.ts`) carries the answers a sheet
+ * would hold, so it stands alone: R6, R8 and ST-8 are read from it, and its R4 predictions wait for a person's score
+ * (listed under "R4 predictions to score" until a `<player>.sheet.json` gives one by relic). A sheet beside it wins
+ * row for row.
+ *
  * It writes the section the kit asks for under the ST-8 row of `STORE_TRAITS_REDESIGN_2026-11-27.md`: each bar, met or
  * not, with its numbers; the relics under R4's or R6's 80%; the fun/power table; runs started again, N of M. It
  * decides nothing about the game: a failed bar is a task for the next step.
@@ -17,6 +22,8 @@ import type { PlaytestSheet, PredictionScore } from './playtest-sheet';
 /** The part of a report's json block the tally reads (`PlaytestReportData` in `src/shared/playtest-report.ts`). */
 export interface TallyReport {
     kind: 'memory-dungeon-playtest-report';
+    /** 1, or 2 with the self-guided playtest's answers; absent fields read as none. */
+    version?: number;
     buildRulesVersion: number;
     replay: { runsEnded: number; runsStartedAgain: number; fromResults: number; sameSession: number; medianSecondsToNextRun: number | null };
     runs: {
@@ -24,8 +31,17 @@ export interface TallyReport {
         floorsReached: number;
         relics: { id: string; name: string; rarity: string }[];
         triggers: { floor: number; id: string; name: string; times: number }[];
+        answers?: {
+            floors: { floor: number; named: { id: string; name: string }[]; none: boolean; said: string }[];
+            ratings: { id: string; name: string; fun: number; power: number }[];
+            builtAround: { id: string | null; name: string | null; why: string } | null;
+        } | null;
     }[];
+    predictions?: { id: string; name: string; said: string; floor: number; skipped: boolean }[];
 }
+
+/** A score sheet as the tally reads it: an R4 row taken from a report has no score until a person gives one. */
+export type TallySheet = Omit<PlaytestSheet, 'r4'> & { r4?: { stop: number; relic: string; said?: string; score?: PredictionScore }[] };
 
 export interface TallyPlayer {
     player: string;
@@ -33,6 +49,66 @@ export interface TallyPlayer {
     sheet: PlaytestSheet | null;
     problems: string[];
 }
+
+/** Whether a report carries the self-guided playtest's answers, so it stands in for a score sheet. */
+export const reportHasAnswers = (report: TallyReport | null): boolean =>
+    report !== null && ((report.predictions ?? []).length > 0 || report.runs.some((run) => run.answers != null));
+
+/**
+ * The score sheet a self-guided report already is: R6 from each run's floor answers, R8 from the ratings (the latest
+ * run's, per relic: the kit asks once per relic held), ST-8 from the latest run that names a relic and why (else the
+ * latest answered), and R4 from the predictions, unscored. A skipped prediction is no answer and is left out.
+ */
+export const sheetFromReport = (player: string, report: TallyReport): TallySheet => {
+    const r8 = new Map<string, { relic: string; fun: number; power: number }>();
+    let st8: TallySheet['st8'];
+    let st8Names = false;
+    for (const run of report.runs) {
+        for (const row of run.answers?.ratings ?? []) r8.set(row.id, { relic: row.id, fun: row.fun, power: row.power });
+        const built = run.answers?.builtAround;
+        if (built) {
+            const names = built.id !== null && built.why.trim() !== '';
+            if (names || !st8Names) {
+                st8 = { relic: built.id, why: built.why, decisionChanged: built.why };
+                st8Names = names;
+            }
+        }
+    }
+    return {
+        player,
+        r4: (report.predictions ?? []).filter((entry) => !entry.skipped).map((entry) => ({ stop: entry.floor, relic: entry.id, said: entry.said })),
+        r6: report.runs.flatMap((run) =>
+            (run.answers?.floors ?? []).map((entry) => ({ run: run.n, floor: entry.floor, said: entry.said, named: entry.named.map((relic) => relic.id) }))
+        ),
+        r8: [...r8.values()],
+        ...(st8 ? { st8 } : {})
+    };
+};
+
+/**
+ * A report's answers and a facilitator's sheet together; the sheet wins row for row (R6 by run and floor, R8 by relic,
+ * ST-8 whole), and its R4 rows give the report's predictions their scores by relic.
+ */
+export const mergeSheets = (fromReport: TallySheet | null, sheet: PlaytestSheet | null, resolve: (written: string) => string): TallySheet | null => {
+    if (!fromReport) return sheet;
+    if (!sheet) return fromReport;
+    const sheetR4 = new Map((sheet.r4 ?? []).map((row) => [resolve(row.relic), row]));
+    const r4 = (fromReport.r4 ?? []).map((row) => {
+        const scored = sheetR4.get(resolve(row.relic));
+        return scored ? { ...row, said: scored.said ?? row.said, score: scored.score } : row;
+    });
+    const predicted = new Set(r4.map((row) => resolve(row.relic)));
+    const sheetR6 = new Set((sheet.r6 ?? []).map((row) => `${row.run}:${row.floor}`));
+    const sheetR8 = new Set((sheet.r8 ?? []).map((row) => resolve(row.relic)));
+    const st8 = sheet.st8 ?? fromReport.st8;
+    return {
+        ...sheet,
+        r4: [...r4, ...(sheet.r4 ?? []).filter((row) => !predicted.has(resolve(row.relic)))],
+        r6: [...(fromReport.r6 ?? []).filter((row) => !sheetR6.has(`${row.run}:${row.floor}`)), ...(sheet.r6 ?? [])],
+        r8: [...(fromReport.r8 ?? []).filter((row) => !sheetR8.has(resolve(row.relic))), ...(sheet.r8 ?? [])],
+        ...(st8 ? { st8 } : {})
+    };
+};
 
 /** The json block at the end of a pasted report, or why it could not be read. */
 export const parseReportText = (text: string): TallyReport | string => {
@@ -49,15 +125,27 @@ export const parseReportText = (text: string): TallyReport | string => {
 
 const squash = (value: string): string => value.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
 
+/** Every relic a report names with its shown name: held, fired, predicted, noticed, rated or built around. */
+const reportRelicNames = (report: TallyReport): { id: string; name: string }[] => [
+    ...report.runs.flatMap((run) => [
+        ...run.relics,
+        ...run.triggers,
+        ...(run.answers?.floors ?? []).flatMap((entry) => entry.named),
+        ...(run.answers?.ratings ?? []),
+        ...(run.answers?.builtAround?.id != null && run.answers.builtAround.name != null
+            ? [{ id: run.answers.builtAround.id, name: run.answers.builtAround.name }]
+            : [])
+    ]),
+    ...(report.predictions ?? [])
+];
+
 /** Resolves a relic as the facilitator wrote it (id or shown name, any case) to its id, using every report's names. */
 export const relicResolver = (reports: readonly TallyReport[]): ((written: string) => string) => {
     const byKey = new Map<string, string>();
     for (const report of reports) {
-        for (const run of report.runs) {
-            for (const relic of [...run.relics, ...run.triggers]) {
-                byKey.set(squash(relic.id), relic.id);
-                byKey.set(squash(relic.name), relic.id);
-            }
+        for (const relic of reportRelicNames(report)) {
+            byKey.set(squash(relic.id), relic.id);
+            byKey.set(squash(relic.name), relic.id);
         }
     }
     return (written) => byKey.get(squash(written)) ?? written.trim().toLowerCase().replace(/[^a-z0-9]+/gu, '_').replace(/^_|_$/gu, '');
@@ -92,7 +180,8 @@ export const readPlaytestFolder = (folder: string): TallyPlayer[] => {
     }
     for (const player of players.values()) {
         if (!player.report && !player.problems.some((line) => line.includes('.report.'))) player.problems.push('no report');
-        if (!player.sheet && !player.problems.some((line) => line.includes('.sheet.'))) player.problems.push('no score sheet');
+        // A self-guided report carries its own answers; only a facilitated one needs the sheet beside it.
+        if (!player.sheet && !reportHasAnswers(player.report) && !player.problems.some((line) => line.includes('.sheet.'))) player.problems.push('no score sheet');
     }
     return [...players.values()];
 };
@@ -121,7 +210,8 @@ export interface PlaytestTally {
     complete: number;
     roguelitePlayers: number;
     incomplete: { player: string; problems: string[] }[];
-    r4: { score: number; of: number; share: number | null; met: boolean | null; byRelic: RelicShare[] };
+    /** `toScore`: predictions from a report no sheet has scored yet; not counted until scored. */
+    r4: { score: number; of: number; share: number | null; met: boolean | null; byRelic: RelicShare[]; toScore: { player: string; relic: string; name: string; said: string }[] };
     r6: { noticed: number; triggers: number; share: number | null; met: boolean | null; falseAlarms: number; byRelic: RelicShare[]; unmatched: string[] };
     r8: FunPower[];
     r13: { startedAgain: number; runsEnded: number; share: number | null; fromResults: number; sameSession: number; meanFloorsReached: number | null; byPlayer: { player: string; startedAgain: number; runsEnded: number }[] };
@@ -140,14 +230,27 @@ export const tallyPlaytest = (players: readonly TallyPlayer[]): PlaytestTally =>
     const reports = players.flatMap((player) => (player.report ? [player.report] : []));
     const resolve = relicResolver(reports);
     const names = new Map<string, string>();
-    for (const report of reports) for (const run of report.runs) for (const relic of [...run.relics, ...run.triggers]) names.set(relic.id, relic.name);
+    for (const report of reports) for (const relic of reportRelicNames(report)) names.set(relic.id, relic.name);
     const nameOf = (id: string): string => names.get(id) ?? id;
+    // Each player's sheet: the facilitator's, the self-guided report's answers, or both merged (the sheet wins).
+    const sheets = new Map(
+        players.map((player) => [
+            player,
+            mergeSheets(player.report && reportHasAnswers(player.report) ? sheetFromReport(player.player, player.report) : null, player.sheet, resolve)
+        ])
+    );
+    const sheetOf = (player: TallyPlayer): TallySheet | null => sheets.get(player) ?? null;
 
-    // R4: predictions before buying, per relic.
+    // R4: predictions before buying, per relic; one taken from a report counts once a person has scored it.
     const r4ByRelic = new Map<string, { score: number; of: number }>();
+    const toScore: PlaytestTally['r4']['toScore'] = [];
     for (const player of players) {
-        for (const row of player.sheet?.r4 ?? []) {
+        for (const row of sheetOf(player)?.r4 ?? []) {
             const id = resolve(row.relic);
+            if (row.score === undefined) {
+                toScore.push({ player: player.player, relic: id, name: nameOf(id), said: row.said ?? '' });
+                continue;
+            }
             const slot = r4ByRelic.get(id) ?? { score: 0, of: 0 };
             slot.score += PREDICTION_POINTS[row.score] ?? 0;
             slot.of += 1;
@@ -160,7 +263,7 @@ export const tallyPlaytest = (players: readonly TallyPlayer[]): PlaytestTally =>
     let falseAlarms = 0;
     const unmatched: string[] = [];
     for (const player of players) {
-        for (const row of player.sheet?.r6 ?? []) {
+        for (const row of sheetOf(player)?.r6 ?? []) {
             const run = player.report?.runs.find((candidate) => candidate.n === row.run);
             if (!run) {
                 unmatched.push(`${player.player}: run ${row.run} is not in the report`);
@@ -181,7 +284,7 @@ export const tallyPlaytest = (players: readonly TallyPlayer[]): PlaytestTally =>
     // R8: fun against power, per relic.
     const r8ByRelic = new Map<string, { fun: number[]; power: number[] }>();
     for (const player of players) {
-        for (const row of player.sheet?.r8 ?? []) {
+        for (const row of sheetOf(player)?.r8 ?? []) {
             const id = resolve(row.relic);
             const slot = r8ByRelic.get(id) ?? { fun: [], power: [] };
             slot.fun.push(row.fun);
@@ -218,28 +321,33 @@ export const tallyPlaytest = (players: readonly TallyPlayer[]): PlaytestTally =>
     const startedAgain = byPlayer.reduce((total, row) => total + row.startedAgain, 0);
     const runsEnded = byPlayer.reduce((total, row) => total + row.runsEnded, 0);
 
-    const asked = players.filter((player) => player.sheet?.st8 !== undefined);
+    const asked = players.filter((player) => sheetOf(player)?.st8 !== undefined);
     const naming = asked.filter((player) => {
-        const answer = player.sheet!.st8!;
+        const answer = sheetOf(player)!.st8!;
         return answer.relic !== null && answer.relic.trim() !== '' && (answer.decisionChanged ?? answer.why ?? '').trim() !== '';
     });
     const st8ByRelic = new Map<string, number>();
     for (const player of naming) {
-        const id = resolve(player.sheet!.st8!.relic!);
+        const id = resolve(sheetOf(player)!.st8!.relic!);
         st8ByRelic.set(id, (st8ByRelic.get(id) ?? 0) + 1);
     }
 
     const pensOf = (key: 'competence' | 'autonomy' | 'relatedness'): number | null =>
-        mean(players.flatMap((player) => (typeof player.sheet?.pens?.[key] === 'number' ? [player.sheet.pens[key]!] : [])));
+        mean(
+            players.flatMap((player) => {
+                const value = sheetOf(player)?.pens?.[key];
+                return typeof value === 'number' ? [value] : [];
+            })
+        );
 
     const r4Share = ratio(r4Score, r4Of);
     const r6Share = ratio(r6Noticed, r6Triggers);
     return {
         players: players.length,
-        complete: players.filter((player) => player.report && player.sheet && player.problems.length === 0).length,
+        complete: players.filter((player) => player.report && (player.sheet || reportHasAnswers(player.report)) && player.problems.length === 0).length,
         roguelitePlayers: players.filter((player) => player.sheet?.roguelite === 'some' || player.sheet?.roguelite === 'lots').length,
         incomplete: players.filter((player) => player.problems.length > 0).map(({ player, problems }) => ({ player, problems })),
-        r4: { score: r4Score, of: r4Of, share: r4Share, met: r4Share === null ? null : r4Share >= BAR, byRelic: shares(r4ByRelic) },
+        r4: { score: r4Score, of: r4Of, share: r4Share, met: r4Share === null ? null : r4Share >= BAR, byRelic: shares(r4ByRelic), toScore },
         r6: { noticed: r6Noticed, triggers: r6Triggers, share: r6Share, met: r6Share === null ? null : r6Share >= BAR, falseAlarms, byRelic: shares(r6ByRelic), unmatched },
         r8,
         r13: {
@@ -270,7 +378,7 @@ export const renderPlaytestTally = (tally: PlaytestTally, { title, dryRun }: { t
     const lines: string[] = [`### ${title}`, ''];
     if (dryRun) lines.push('**DRY RUN: simulated players, not a result.** It only shows the tally works.', '');
     lines.push(
-        `Players: ${tally.players} (${tally.complete} with both a report and a score sheet; ${tally.roguelitePlayers} play roguelites).`,
+        `Players: ${tally.players} (${tally.complete} complete: a report with its answers or a score sheet; ${tally.roguelitePlayers} play roguelites, by their score sheets).`,
         '',
         '| Bar | Result | Numbers |',
         '| --- | --- | --- |',
@@ -293,6 +401,13 @@ export const renderPlaytestTally = (tally: PlaytestTally, { title, dryRun }: { t
     lines.push(`Runs started again by player: ${tally.r13.byPlayer.map((row) => `${row.player} ${row.startedAgain} of ${row.runsEnded}`).join(', ') || 'none'}.`);
     if (tally.pens.competence !== null || tally.pens.autonomy !== null || tally.pens.relatedness !== null) {
         lines.push(`PENS means: competence ${fixed(tally.pens.competence)}, autonomy ${fixed(tally.pens.autonomy)}, relatedness ${fixed(tally.pens.relatedness)}.`);
+    }
+    if (tally.r4.toScore.length > 0) {
+        lines.push(
+            '',
+            `R4 predictions to score (${tally.r4.toScore.length}, not counted above): add each to that player's sheet.json r4 as { "stop", "relic", "score": "right" | "half" | "wrong" }.`,
+            ...tally.r4.toScore.map((row) => `- ${row.player}, ${row.name} (${row.relic}): "${row.said}"`)
+        );
     }
     const problems = [...tally.incomplete.map((row) => `${row.player}: ${row.problems.join('; ')}`), ...tally.r6.unmatched];
     if (problems.length > 0) lines.push('', 'To fix before trusting the numbers:', ...problems.map((line) => `- ${line}`));

@@ -16,7 +16,7 @@ export interface SaveFieldPolicy {
     recoveryPolicy: string;
 }
 
-export const SAVE_FIELD_POLICY_VERSION = 'save-224-v12';
+export const SAVE_FIELD_POLICY_VERSION = 'save-224-v13';
 
 const SAVE_FIELD_POLICIES: readonly SaveFieldPolicy[] = [
     {
@@ -123,7 +123,23 @@ const SAVE_FIELD_POLICIES: readonly SaveFieldPolicy[] = [
         owner: 'PlayerStatsPersisted',
         migrationRequiredWhenChanged: true,
         recoveryPolicy:
-            'A profile without the list reads as no recorded run (older runs are not reconstructed); a damaged run, relic or trigger row is dropped, and the list keeps the last thirty runs.'
+            'A profile without the list reads as no recorded run (older runs are not reconstructed); a damaged run, relic or trigger row is dropped, and the list keeps the last thirty runs. A run\'s self-guided playtest answers are kept when present; a damaged answer row or a rating outside 1 to 5 is dropped and the rest of the run kept.'
+    },
+    {
+        field: 'playerStats.playtestMode',
+        scope: 'persisted_save',
+        owner: 'PlayerStatsPersisted',
+        migrationRequiredWhenChanged: true,
+        recoveryPolicy:
+            'A profile without the flag, or with a damaged one, is not in the self-guided playtest; the tester turns it back on by opening the build with ?playtest=1.'
+    },
+    {
+        field: 'playerStats.playtestPredictions',
+        scope: 'persisted_save',
+        owner: 'PlayerStatsPersisted',
+        migrationRequiredWhenChanged: true,
+        recoveryPolicy:
+            'A profile without the list has made no R4 prediction yet; an entry for a relic this build does not know, a second entry for the same relic or a damaged entry is dropped, text is cut to a sentence or two, and the list keeps the last forty-eight.'
     },
     {
         field: 'settings.cameraViewportModePreference',
