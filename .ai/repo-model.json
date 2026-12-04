@@ -1371,8 +1371,8 @@
     {
       "path": "docs/product/playtest/INVITE.md",
       "category": "documentation",
-      "bytes": 2263,
-      "sha256": "0d1bf04bd2d3c93d57d3cba7ddb5687daf4543ece2a3f80b2a4364f4f02b5d48"
+      "bytes": 2552,
+      "sha256": "d983a2fbffa313afeb643d014d738f68d1822f2c544e03da5105a658ee12baff"
     },
     {
       "path": "docs/product/playtest/P01.sheet.template.json",
@@ -5817,8 +5817,8 @@
     {
       "path": "scripts/playtest-tally.ts",
       "category": "script",
-      "bytes": 24100,
-      "sha256": "5f5e73da410a658be0795715e86baa744801f78e191756e6a9fea4e38d639312"
+      "bytes": 26505,
+      "sha256": "dd1518df71cf5cbd79e545e9cbcc9d6b1b68b27ac3ef7e280293e8df3614eeba"
     },
     {
       "path": "scripts/postinstall.cjs",
@@ -18741,8 +18741,8 @@
     {
       "path": "src/shared/playtest-tally.test.ts",
       "category": "test",
-      "bytes": 12637,
-      "sha256": "3424ef286287f075313199632edd70c1bc338a36eec41cad54940ec223bdc648"
+      "bytes": 13557,
+      "sha256": "a918b797ea573cab688a889ff94f2f6e49cd08c15d63c57587d9815d38f31d06"
     },
     {
       "path": "src/shared/playthrough-solver-rules.ts",
@@ -48639,7 +48639,7 @@
       "path": "src/shared/playtest-tally.test.ts",
       "layer": "shared",
       "role": "test",
-      "lineCount": 251,
+      "lineCount": 262,
       "imports": [
         "file:src/shared/playtest-report.ts"
       ],
