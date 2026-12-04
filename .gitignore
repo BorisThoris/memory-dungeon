@@ -41,3 +41,5 @@ project-media/.captures/
 .vite-cache/
 # Green-step records and per-step logs of scripts/gate-run.mjs and scripts/regen.mjs
 .gate-cache/
+# ST-8 playtest sessions: testers' runs stay out of the repo (docs/product/PLAYTEST_KIT_RESEARCH_RULES.md)
+playtest-round-*/

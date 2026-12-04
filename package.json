@@ -115,6 +115,7 @@
     "audit:generations": "tsx scripts/audit-generation-claims.ts",
     "audit:mutator-effects": "tsx scripts/mutator-effect-audit.ts",
     "sim:run": "tsx scripts/sim-run-occupancy.ts",
+    "playtest:tally": "tsx scripts/playtest-tally.ts",
     "soak": "tsx scripts/soak-runs.ts",
     "lab": "tsx scripts/game-lab.ts",
     "lab:mcp": "tsx scripts/game-lab-mcp.ts",

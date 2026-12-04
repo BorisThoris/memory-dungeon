@@ -1,0 +1,20 @@
+{
+    "player": "P01",
+    "roguelite": "some",
+    "build": "web",
+    "r4": [
+        { "stop": 1, "relic": "Tallow Candle", "said": "shows cards after a match", "score": "half" },
+        { "stop": 1, "relic": "Second Wind", "said": "", "score": "wrong" },
+        { "stop": 1, "relic": "Long Look", "said": "", "score": "right" }
+    ],
+    "r6": [
+        { "run": 1, "floor": 3, "said": "the candle showed two cards", "named": ["Tallow Candle"] },
+        { "run": 1, "floor": 4, "said": "nothing", "named": [] }
+    ],
+    "r8": [
+        { "relic": "Tallow Candle", "fun": 4, "power": 3 }
+    ],
+    "st8": { "relic": "Tallow Candle", "why": "it let me risk the big floors", "decisionChanged": "bought peeks instead of misses" },
+    "pens": { "competence": 5, "autonomy": 4, "relatedness": 2 },
+    "notes": ""
+}

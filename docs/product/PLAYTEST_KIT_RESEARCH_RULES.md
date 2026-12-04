@@ -192,6 +192,20 @@ their rarity is their rank (common 1, uncommon 2, rare 3).
 
 ## Reporting
 
+The numbers are totalled by `yarn playtest:tally <folder>` (`scripts/playtest-tally.ts`), not by hand:
+
+1. Make one folder per round (`playtest-round-1/`, six players; `playtest-round-2/`, twelve).
+2. Per player, save the pasted report as `<player>.report.txt` (the whole text, json block included) and the score
+   sheet as `<player>.sheet.json`: copy `docs/product/playtest/P01.sheet.template.json`, rename it, and replace its
+   example rows with the player's (the fields are described in `scripts/playtest-sheet.ts`). Write relics by the name the
+   shelf shows or by id; either is read. R6 run numbers are the report's ("Run 2"). A player who names no relic for ST-8
+   gets `"relic": null`. The paper sheet below holds the same columns, for a facilitator who copies it over afterwards.
+3. Run `yarn playtest:tally playtest-round-1 --out=playtest-round-1/result.md`. It prints and writes the section below:
+   each bar met or not with its numbers, the relics under R4's and R6's 80%, the fun/power table, runs started again,
+   and a list of anything to fix first (a missing sheet, an R6 row naming a run the report does not have).
+
+Keep the session folders out of the repository (they are a tester's runs); paste only `result.md`.
+
 Write the result into `STORE_TRAITS_REDESIGN_2026-11-27.md` under the ST-8 row:
 - each bar, met or not, with its numbers;
 - the relics that failed R4 or R6;
