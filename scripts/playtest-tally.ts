@@ -111,13 +111,75 @@ export const mergeSheets = (fromReport: TallySheet | null, sheet: PlaytestSheet 
     };
 };
 
+const REPORT_KIND = 'memory-dungeon-playtest-report';
+
+/**
+ * JSON that came back through a chat or an email: as written, or with the line breaks a mail client wrapped
+ * long lines at removed (the pretty-printed block needs none of them, and a wrap lands beside a space).
+ */
+const parseLenient = (json: string): unknown => {
+    try {
+        return JSON.parse(json);
+    } catch (error) {
+        try {
+            return JSON.parse(json.replace(/\r?\n/gu, ''));
+        } catch {
+            throw error;
+        }
+    }
+};
+
+/** The `{...}` that opens at `start`, braces inside strings ignored; undefined when it never closes. */
+const balancedObjectAt = (text: string, start: number): string | undefined => {
+    let depth = 0;
+    let inString = false;
+    for (let i = start; i < text.length; i += 1) {
+        const ch = text[i];
+        if (inString) {
+            if (ch === '\\') i += 1;
+            else if (ch === '"') inString = false;
+        } else if (ch === '"') inString = true;
+        else if (ch === '{') depth += 1;
+        else if (ch === '}') {
+            depth -= 1;
+            if (depth === 0) return text.slice(start, i + 1);
+        }
+    }
+    return undefined;
+};
+
+/**
+ * The report's object when the ```json fence did not survive the trip (a chat app that renders markdown drops
+ * it on copy): the outermost `{...}` around the report's `kind`.
+ */
+const unfencedReport = (raw: string): TallyReport | undefined => {
+    // A wrap can split the kind itself; the report needs no line breaks, so look again without them.
+    const text = raw.includes(`"${REPORT_KIND}"`) ? raw : raw.replace(/\r?\n/gu, '');
+    const kindAt = text.indexOf(`"${REPORT_KIND}"`);
+    if (kindAt < 0) return undefined;
+    // `start > 0` before stepping back: lastIndexOf reads a negative position as 0 and would find the same brace.
+    for (let start = text.lastIndexOf('{', kindAt); start >= 0; start = start > 0 ? text.lastIndexOf('{', start - 1) : -1) {
+        const candidate = balancedObjectAt(text, start);
+        if (!candidate || start + candidate.length <= kindAt) continue;
+        try {
+            const data = parseLenient(candidate) as TallyReport;
+            if (data?.kind === REPORT_KIND) return data;
+        } catch {
+            // An inner object of the report, or prose before it: try the next brace out.
+        }
+    }
+    return undefined;
+};
+
 /** The json block at the end of a pasted report, or why it could not be read. */
 export const parseReportText = (text: string): TallyReport | string => {
     const match = /```json\s*([\s\S]*?)```/u.exec(text);
-    if (!match) return 'no ```json block (paste the whole report, including the block at the end)';
+    if (!match) {
+        return unfencedReport(text) ?? 'no ```json block (paste the whole report, including the block at the end)';
+    }
     try {
-        const data = JSON.parse(match[1]) as TallyReport;
-        if (data?.kind !== 'memory-dungeon-playtest-report') return 'the json block is not a Memory Dungeon playtest report';
+        const data = parseLenient(match[1]) as TallyReport;
+        if (data?.kind !== REPORT_KIND) return 'the json block is not a Memory Dungeon playtest report';
         return data;
     } catch (error) {
         return `the json block does not parse: ${(error as Error).message}`;

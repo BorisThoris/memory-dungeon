@@ -66,6 +66,17 @@ describe('playtest tally (ST-8)', () => {
         expect(parseReportText('```json\n{oops\n```')).toMatch(/does not parse/u);
     });
 
+    it('reads a report whose fence a chat app dropped, or whose long lines a mail client wrapped', () => {
+        const { text } = buildPlaytestReport({ playerStats: undefined } as never, { nowMs: Date.UTC(2026, 11, 4) });
+        const unfenced = text.replace(/```json\s*/u, '').replace(/```/gu, '');
+        expect((parseReportText(`Hi! here it is\n${unfenced}\nbye {not json}`) as TallyReport).kind).toBe('memory-dungeon-playtest-report');
+        const block = /```json\s*([\s\S]*?)```/u.exec(text)![1];
+        const wrapped = block.replace(/(.{60})(?=.)/gu, '$1\n');
+        expect((parseReportText(`\`\`\`json\n${wrapped}\n\`\`\``) as TallyReport).kind).toBe('memory-dungeon-playtest-report');
+        expect((parseReportText(wrapped) as TallyReport).kind).toBe('memory-dungeon-playtest-report');
+        expect(parseReportText('{"kind":"memory-dungeon-playtest-report"')).toMatch(/no ```json block/u);
+    });
+
     it('resolves a relic written by id or by its shown name, in any case', () => {
         const resolve = relicResolver([oneRun()]);
         expect(resolve('tallow_candle')).toBe('tallow_candle');

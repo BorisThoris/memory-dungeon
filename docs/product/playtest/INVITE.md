@@ -17,8 +17,9 @@ What the owner sends to each tester, and what to do with what comes back. The me
 > 2. Play the way you normally would, for about 30-45 minutes, as many runs as you like. Now and then the game asks
 >    a short question (after a floor, at a shop, after a run). Answer in your own words; there are no wrong answers,
 >    and you can skip any question.
-> 3. When you are done, open Settings, then About, then Move progress, and press "Copy playtest report". Paste the
->    whole text into a reply to me.
+> 3. When you are done, let the run you are on end first (play until it is over: a run you leave halfway is not
+>    counted), answer the questions after it, then open Settings, then About, then Move progress, and press "Copy
+>    playtest report". Paste the whole text into a reply to me, or save it as a text file and attach it.
 >
 > Nothing is sent anywhere by the game; the report is only what you paste. Please don't look up the game first or
 > ask anyone how it works: what you notice on your own is the point.
@@ -26,7 +27,8 @@ What the owner sends to each tester, and what to do with what comes back. The me
 ## What comes back
 
 1. Save each reply as `<player>.report.txt` (P01, P02...) in a folder per round, e.g. `playtest-round-1/` (git
-   ignores `playtest-round-*/`). Keep the whole text, including the `json` block at the end.
+   ignores `playtest-round-*/`). Keep the whole text, including the `json` block at the end. The tally still finds
+   the block when a chat app dropped its ``` fence or a mail client wrapped its lines.
 2. Run `yarn playtest:tally playtest-round-1 --out=playtest-round-1/result.md`.
 3. The tally lists "R4 predictions to score": for each, write `right` (names what triggers it and what it does),
    `half` (one of the two) or `wrong` into `<player>.sheet.json` under `r4` (template:
