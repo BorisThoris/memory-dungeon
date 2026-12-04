@@ -139,6 +139,117 @@ const seedHeavyInventoryBuild = async (page: Page): Promise<{ titles: string[] }
     });
 
 /**
+ * One page of the tabbed inventory, held to the contract the way a page that may scroll is held.
+ *
+ * A page that fits is held to the whole contract (`fitFailures`), scrollbar included. A page that
+ * does not fit (`data-scrolls` on the tab panel: a heavy build's Upgrades sideways on a phone is
+ * several times the ~180px page) may scroll, but only as a deliberate scroll:
+ * - the tab panel is the one scroller on the screen (no nested scroller, no scrolling body around it);
+ * - at the top the page says there is more (`data-more-below`, the chevron), and at the end it stops saying so;
+ * - a real wheel over the page moves it;
+ * - every chip and every line of text in it can be scrolled fully into the page, uncovered;
+ * - everything else in the contract (text size, overlap, covered, clipped outside the page, reach) still holds.
+ * Text the page's own edge cuts while scrolled is what a scroll is, so only that is excused.
+ * `allowScroll` false holds a page that must fit (the Charges: the actions a player opens it for).
+ */
+const inventoryPageFailures = async (
+    page: Page,
+    label: string,
+    viewport: string,
+    shoot: (suffix: string) => Promise<unknown>,
+    allowScroll: boolean
+): Promise<string[]> => {
+    const panel = page.getByTestId('inventory-tab-panel');
+    const scrolls = (await panel.getAttribute('data-scrolls')) === 'true';
+    const chevron = page.getByTestId('inventory-more-below');
+    const summary = `${label} @ ${viewport}`;
+    if (!scrolls || !allowScroll) {
+        const failures = await fitFailures(page, label, viewport);
+        if (!scrolls && (await chevron.count()) > 0) failures.push(`${summary}: a "more below" chevron on a page that fits`);
+        if (scrolls && !allowScroll) failures.push(`${summary}: this page must fit and it scrolls`);
+        await shoot('');
+        return failures;
+    }
+    const failures: string[] = [];
+    await panel.evaluate((el) => {
+        el.scrollTop = 0;
+    });
+    await page.waitForTimeout(200);
+    const inPage = await panel.evaluate((root) => {
+        const name = (el: Element): string => {
+            const testId = el.getAttribute('data-testid');
+            const text = (el.textContent ?? '').trim().slice(0, 32);
+            return testId ? `[${testId}] ${text}` : `${el.tagName.toLowerCase()} ${text}`;
+        };
+        return { self: name(root), within: Array.from(root.querySelectorAll('*')).map(name) };
+    });
+    const within = new Set(inPage.within);
+    const report = { ...(await describeFit(page)), unreachable: await findUnreachableControls(page) };
+    for (const [kind, rows] of Object.entries(report)) {
+        const kept = rows.filter((row) => {
+            if (kind === 'scrollers') return row !== inPage.self;
+            // Cut by the page's edge, or laid out below the window inside the page: what scrolling is for.
+            if (kind === 'clipped' || kind === 'belowFold') return !within.has(row);
+            return true;
+        });
+        if (kept.length > 0) {
+            console.log(`FIT ${summary} | ${kind}: ${kept.join(' | ')}`);
+            failures.push(`${summary}: ${FAILURE_KIND[kind as keyof typeof FAILURE_KIND] ?? kind} - ${kept.join(' | ')}`);
+        }
+    }
+    if ((await panel.getAttribute('data-more-below')) !== 'true' || !(await chevron.isVisible())) {
+        failures.push(`${summary}: the page scrolls and nothing at its top says there is more below`);
+    }
+    await shoot('top');
+    const box = await panel.boundingBox();
+    if (box) {
+        await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+        await page.mouse.wheel(0, 120);
+        await page.waitForTimeout(300);
+        const moved = await panel.evaluate((el) => el.scrollTop);
+        if (moved <= 0) failures.push(`${summary}: a wheel over the page does not scroll it`);
+    }
+    const unreachable = await panel.evaluate(async (root) => {
+        const bad: string[] = [];
+        // Each chip and each line of text, not the wrappers that hold a whole section.
+        const targets = Array.from(root.querySelectorAll('li, h2, p, strong, span, dt, dd, button')).filter(
+            (el) => (el.textContent ?? '').trim().length > 0 && el.getBoundingClientRect().height > 0 && !el.querySelector('li, h2, p, dl')
+        );
+        for (const el of targets) {
+            el.scrollIntoView({ block: 'nearest' });
+            await new Promise((resolve) => requestAnimationFrame(() => resolve(null)));
+            const page = root.getBoundingClientRect();
+            const r = el.getBoundingClientRect();
+            const label = `${el.tagName.toLowerCase()} ${(el.textContent ?? '').trim().slice(0, 40)}`;
+            if (r.height > page.height + 1) {
+                bad.push(`${label}: taller than the page (${Math.round(r.height)}px in ${Math.round(page.height)}px)`);
+                continue;
+            }
+            if (r.top < page.top - 1 || r.bottom > page.bottom + 1 || r.bottom > window.innerHeight + 1) {
+                bad.push(`${label}: never wholly inside the page`);
+                continue;
+            }
+            const top = document.elementFromPoint(r.left + r.width / 2, r.top + Math.min(r.height / 2, 8));
+            if (top && top !== el && !el.contains(top) && !top.contains(el)) bad.push(`${label}: covered when scrolled to`);
+        }
+        return bad;
+    });
+    if (unreachable.length > 0) failures.push(`${summary}: not reachable by scrolling - ${unreachable.join(' | ')}`);
+    await panel.evaluate((el) => {
+        el.scrollTop = el.scrollHeight;
+    });
+    await page.waitForTimeout(300);
+    if ((await panel.getAttribute('data-more-below')) === 'true' || (await chevron.count()) > 0) {
+        failures.push(`${summary}: at the end of the page it still says there is more below`);
+    }
+    await shoot('end');
+    await panel.evaluate((el) => {
+        el.scrollTop = 0;
+    });
+    return failures;
+};
+
+/**
  * `arrive` runs once per viewport for screens a navigation can reach cheaply. `settle` runs
  * after each resize for surfaces that cost a whole 3D run to reach: the run starts once and
  * the window changes around it, which is also closer to what a player does when they turn
@@ -320,11 +431,14 @@ test.describe('UI fit contract', () => {
      * inventory splits into tabs, each tab is opened and measured, and every relic, the evolution
      * and every mutator has to be read on one of them.
      *
-     * Held to the contract at the desktop sizes (and 1920x1080). The phone and tablet windows are
-     * measured and printed (`HEAVY COMPACT`) but not yet held: their tabs split the sections, and a
-     * heavy build's Upgrades or Mutators page alone is still taller than a phone's body (2026-12-03).
+     * Held at every size. A desktop window fits outright, tabs or columns. A phone or a tablet held
+     * upright gets the tabs, and there a page that cannot fit may scroll on purpose
+     * (`inventoryPageFailures`): sideways on a phone the page is about 180px and this build's Upgrades
+     * are several times that at the 12px floor, so splitting them further would only hide relics behind
+     * more taps. The Charges page must fit at every size. Each tab's page height and scroll height is
+     * printed (`HEAVY PAGE`).
      */
-    test('in-run inventory of a heavy build fits every desktop window', async ({ page }) => {
+    test('in-run inventory of a heavy build fits every window, or scrolls one page on purpose', async ({ page }) => {
         test.setTimeout(600_000);
         await openLevel1Play(page);
         await waitLevel1PlayReady(page);
@@ -343,11 +457,10 @@ test.describe('UI fit contract', () => {
         const expected = await seedHeavyInventoryBuild(page);
         console.log(`HEAVY BUILD ${JSON.stringify(expected)}`);
         const failures: string[] = [];
-        const compact: string[] = [];
         const desktopIds: readonly string[] = ['fullhd', 'desktop', 'steamdeck', 'laptop'];
         for (const viewport of [{ id: 'fullhd', width: 1920, height: 1080 }, ...VIEWPORTS]) {
             await page.setViewportSize({ width: viewport.width, height: viewport.height });
-            const held = desktopIds.includes(viewport.id) ? failures : compact;
+            const compactWindow = !desktopIds.includes(viewport.id);
             const surface = page.getByTestId('inventory-meta-frame-run');
             if (!(await surface.isVisible().catch(() => false))) {
                 await openRunMenuItem(page, 'inventory');
@@ -364,7 +477,7 @@ test.describe('UI fit contract', () => {
             const shoot = (name: string) =>
                 page.screenshot({ path: `test-results/ui-fit/heavy-inventory-${viewport.width}x${viewport.height}-${name}.png` });
             if (tabCount === 0) {
-                held.push(...(await fitFailures(page, 'in-run inventory (heavy)', viewport.id)));
+                failures.push(...(await fitFailures(page, 'in-run inventory (heavy)', viewport.id)));
                 await readNow();
                 await shoot('columns');
             } else {
@@ -374,17 +487,25 @@ test.describe('UI fit contract', () => {
                     await tab.click();
                     await expect(tab).toHaveAttribute('aria-selected', 'true');
                     await page.waitForTimeout(300);
-                    held.push(...(await fitFailures(page, `in-run inventory (heavy, ${name} tab)`, viewport.id)));
+                    const size = await page.getByTestId('inventory-tab-panel').evaluate((el) => `${el.clientHeight}/${el.scrollHeight}px`);
+                    console.log(`HEAVY PAGE ${viewport.id} ${name}: page/content ${size}`);
                     await readNow();
-                    await shoot(name);
+                    failures.push(
+                        ...(await inventoryPageFailures(
+                            page,
+                            `in-run inventory (heavy, ${name} tab)`,
+                            viewport.id,
+                            (suffix) => shoot(suffix ? `${name}-${suffix}` : name),
+                            compactWindow && name !== 'charges'
+                        ))
+                    );
                 }
                 await tabs.first().click();
             }
             const unread = expected.titles.filter((title) => !read.has(title));
-            if (unread.length > 0) held.push(`in-run inventory (heavy) @ ${viewport.id}: never shown - ${unread.join(' | ')}`);
+            if (unread.length > 0) failures.push(`in-run inventory (heavy) @ ${viewport.id}: never shown - ${unread.join(' | ')}`);
         }
-        for (const row of compact) console.log(`HEAVY COMPACT ${row}`);
-        expect(failures, 'in-run inventory of a heavy build: does not fit every desktop window').toEqual([]);
+        expect(failures, 'in-run inventory of a heavy build: neither fits nor scrolls a page on purpose').toEqual([]);
     });
 
     /*
