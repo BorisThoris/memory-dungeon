@@ -3,7 +3,7 @@
   "generator": "scripts/ai-repo-model.mjs",
   "repository": {
     "name": "memory-dungeon",
-    "trackedFileCount": 3768,
+    "trackedFileCount": 3769,
     "codeFileCount": 1588,
     "exportedSymbolCount": 5177,
     "contentItemCount": 16,
@@ -921,8 +921,8 @@
     {
       "path": "docs/internal-wiki/DOCS_CATALOG.md",
       "category": "documentation",
-      "bytes": 23722,
-      "sha256": "9be95dd9e20d293dcec15f572a3a3ad18bbd53588e714e391ac3d1d4cf76ec74"
+      "bytes": 23927,
+      "sha256": "6bbe06ae13630e1f1f10df4a6ee4f64397d87ae4a279ccbcc5a3557dd5faae9b"
     },
     {
       "path": "docs/internal-wiki/E2E_AND_QA.md",
@@ -1367,6 +1367,12 @@
       "category": "documentation",
       "bytes": 15654,
       "sha256": "282ec0e0f7440d84e8627e5360f5cce89943aa0d97eeb6f1a742118e0dd59395"
+    },
+    {
+      "path": "docs/product/playtest/INVITE.md",
+      "category": "documentation",
+      "bytes": 2263,
+      "sha256": "0d1bf04bd2d3c93d57d3cba7ddb5687daf4543ece2a3f80b2a4364f4f02b5d48"
     },
     {
       "path": "docs/product/playtest/P01.sheet.template.json",
