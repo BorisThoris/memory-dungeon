@@ -116,6 +116,7 @@
     "audit:mutator-effects": "tsx scripts/mutator-effect-audit.ts",
     "sim:run": "tsx scripts/sim-run-occupancy.ts",
     "soak": "tsx scripts/soak-runs.ts",
+    "playtest:dry-run": "tsx scripts/playtest-dry-run.ts",
     "lab": "tsx scripts/game-lab.ts",
     "lab:mcp": "tsx scripts/game-lab-mcp.ts",
     "sim:curve": "tsx scripts/sim-difficulty-curve.ts",
