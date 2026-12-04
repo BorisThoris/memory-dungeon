@@ -990,6 +990,8 @@ const SettingsScreen = ({ presentation = 'page' }: SettingsScreenProps) => {
                 </div>
             </div>
         </section>
+            {/* In a run the shell is a fixed z-24 layer on <body> and these confirms' backdrop is z-21: lifted above it, or they open unseen behind the shell. */}
+            <div className={styles.confirmLayer}>
             {importCandidate ? (
                 <OverlayModal
                     actions={[
@@ -1089,6 +1091,7 @@ const SettingsScreen = ({ presentation = 'page' }: SettingsScreenProps) => {
                     title={tr.s("Unsaved settings")}
                 />
             ) : null}
+            </div>
         </>
     );
 };

@@ -52,6 +52,12 @@
     backdrop-filter: blur(8px);
 }
 
+/* The page's own confirms (unsaved, import, delete) stand over the in-run shell (z 24) and the write banner (z 25). */
+.confirmLayer {
+    position: relative;
+    z-index: 26;
+}
+
 .stackedShell,
 .stackedShell.shellModal {
     padding:

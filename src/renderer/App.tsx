@@ -416,6 +416,8 @@ const App = () => {
      *   21: OverlayModal backdrop (pause, floor clear, abandon).
      *   22: Meta in-run modal (inventory/codex) — MetaScreen.module.css .modalOverlay (+ META-010 .modalOverlayDesk / .modalInnerDesk).
      *   24: Settings shell modal — SettingsScreen.module.css (in-run modal portaled to `document.body`).
+     *   26: Settings' own confirms (unsaved, import, delete) — SettingsScreen.module.css .confirmLayer, over the shell
+     *       and the write banner (25); their OverlayModal backdrop alone is 21 and opened unseen behind the shell.
      *
      * In-game column (GameScreen.module.css — SIDE-010 / safe-area QA):
      *   `.gameForeground` 1 — frames the scrollport; children establish sub-stacks. 10 while the store or the
