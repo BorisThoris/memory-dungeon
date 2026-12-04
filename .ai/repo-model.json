@@ -9,7 +9,7 @@
     "contentItemCount": 16,
     "mechanicCount": 95,
     "stateFieldCount": 181,
-    "relationshipCount": 14505
+    "relationshipCount": 14507
   },
   "inventory": [
     {
@@ -2638,7 +2638,7 @@
       "path": "docs/system-diagrams/README.md",
       "category": "documentation",
       "bytes": 33563,
-      "sha256": "b06a46d0d210f8990e96604147bc82f10b3724d7243a03435039ce30ed52e665"
+      "sha256": "1d5592ed0fc19b442543cd0a57c827e1e241e4884191c908f226f4d63ca14743"
     },
     {
       "path": "docs/THESIS_THE_ADDICTIVE_LOOP.md",
@@ -16131,8 +16131,8 @@
     {
       "path": "src/renderer/store/playtestAnswerHooks.test.ts",
       "category": "test",
-      "bytes": 6028,
-      "sha256": "e279ae05defb08d2cc9657cc88b06da0f12eee3e7da31b3aa820416099beda6a"
+      "bytes": 6724,
+      "sha256": "479996c49020b9ab5c01b8725502643bc8d7a9ed7cd18448b18e012a186aeb1b"
     },
     {
       "path": "src/renderer/store/playtestAnswerHooks.ts",
@@ -39276,9 +39276,10 @@
       "path": "src/renderer/store/playtestAnswerHooks.test.ts",
       "layer": "renderer",
       "role": "test",
-      "lineCount": 115,
+      "lineCount": 125,
       "imports": [
         "file:src/renderer/store/playtestAnswerHooks.ts",
+        "file:src/renderer/store/replayRecordHooks.ts",
         "file:src/shared/contracts.ts",
         "file:src/shared/game-core.ts",
         "file:src/shared/save-data.ts"
@@ -39326,7 +39327,9 @@
         "symbol:src/renderer/store/replayRecordHooks.ts#withReplayRunEnd",
         "symbol:src/renderer/store/replayRecordHooks.ts#withReplayRunStart"
       ],
-      "testedBy": []
+      "testedBy": [
+        "file:src/renderer/store/playtestAnswerHooks.test.ts"
+      ]
     },
     {
       "id": "file:src/renderer/store/rowShuffleReachability.test.ts",
@@ -154257,6 +154260,12 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/renderer/store/playtestAnswerHooks.test.ts->src/renderer/store/replayRecordHooks.ts",
+      "source": "file:src/renderer/store/playtestAnswerHooks.test.ts",
+      "target": "file:src/renderer/store/replayRecordHooks.ts",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/renderer/store/playtestAnswerHooks.test.ts->src/shared/contracts.ts",
       "source": "file:src/renderer/store/playtestAnswerHooks.test.ts",
       "target": "file:src/shared/contracts.ts",
@@ -179088,6 +179097,12 @@
     {
       "id": "tested_by:src/renderer/store/playtestAnswerHooks.ts->file:src/renderer/store/playtestAnswerHooks.test.ts",
       "source": "file:src/renderer/store/playtestAnswerHooks.ts",
+      "target": "file:src/renderer/store/playtestAnswerHooks.test.ts",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:src/renderer/store/replayRecordHooks.ts->file:src/renderer/store/playtestAnswerHooks.test.ts",
+      "source": "file:src/renderer/store/replayRecordHooks.ts",
       "target": "file:src/renderer/store/playtestAnswerHooks.test.ts",
       "kind": "tested_by"
     },
