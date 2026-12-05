@@ -30,7 +30,9 @@ export async function dismissStartupIntro(page: Page): Promise<void> {
                 introVisible: await skipIntroIfUp(),
                 playVisible: await playButton.isVisible().catch(() => false)
             }),
-            { timeout: 30_000, intervals: [80, 150, 300, 500] }
+            // 60 s, like the run HUD's wait: under load the boot's run assets reach their caps near 29 s
+            // (`run-asset-capped:*` in the boot state), and a 30 s wait lost that race (2026-12-05, VM load 15-20).
+            { timeout: 60_000, intervals: [80, 150, 300, 500] }
         )
         .toEqual({
             introVisible: false,
