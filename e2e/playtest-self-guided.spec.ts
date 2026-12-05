@@ -134,8 +134,15 @@ for (const size of SIZES) {
         await expect(welcome).toContainText(/no wrong answers/i);
         await expect(welcome).toContainText(/nothing leaves this device/i);
         await expect(welcome).toContainText(/copy playtest report/i);
+        // Floor questions start once a relic is carried, and the welcome says so.
+        await expect(welcome).toContainText(/once you carry a relic/i);
         await expectDialogFits(page, welcome);
         await shot('01-welcome');
+        // Testers mash Escape through the startup intro: it must not close the welcome unread.
+        await page.keyboard.press('Escape');
+        await page.keyboard.press('Escape');
+        await page.waitForTimeout(500);
+        await expect(welcome).toBeVisible();
         await welcome.getByRole('button', { name: 'Start playing' }).click();
         await expect(welcome).toBeHidden();
         await expect(page.getByTestId('playtest-tag')).toBeVisible();
@@ -148,6 +155,8 @@ for (const size of SIZES) {
         // In a run the tag sits beside the floor on the run bar, like the test pace's.
         await expect(page.getByTestId('hud-playtest')).toBeVisible();
         await expect(page.getByTestId('playtest-tag')).toBeHidden();
+        // A word on both: the full one on a desktop, a short readable one on a phone (a touch screen shows no tooltip).
+        await expect(page.getByTestId('hud-playtest')).toHaveText(size.name === 'phone' ? /^test$/i : /^playtest$/i);
         await shot('02-run-with-tag');
         await page.evaluate(async () => {
             const { useAppStore } = await import('/src/renderer/store/useAppStore.ts');
@@ -169,6 +178,8 @@ for (const size of SIZES) {
                 await expect(floorQuestion.getByTestId('playtest-floor-relic-tallow_candle')).toBeVisible();
                 if (floorsAnswered.length === 0) {
                     await expectDialogFits(page, floorQuestion);
+                    // "No answer" is a deliberate Skip, not only an empty Continue.
+                    await expect(floorQuestion.getByRole('button', { name: 'Skip' })).toBeVisible();
                     await floorQuestion.getByTestId('playtest-floor-relic-tallow_candle').check();
                     await floorQuestion.getByTestId('playtest-floor-text').fill('The candle lit the cards next to my match.');
                     await shot('03-floor-question');
@@ -181,11 +192,12 @@ for (const size of SIZES) {
                 continue;
             }
             if (await prediction.isVisible().catch(() => false)) {
-                await expect(prediction).toContainText('Without buying it, what do you think this does in play?');
+                await expect(prediction).toContainText('In your own words: when would this kick in, and what would you notice in play?');
                 if (predicted === 0) {
                     await expectDialogFits(page, prediction);
                     await expect(prediction.getByRole('button', { name: 'Save' })).toBeDisabled();
                     await prediction.getByTestId('playtest-prediction-text').fill('It makes the next match worth more gold.');
+                    await expect(prediction.getByRole('button', { name: 'Save' })).toBeEnabled();
                     await shot('04-prediction');
                     await prediction.getByRole('button', { name: 'Save' }).click();
                 } else {
@@ -259,7 +271,8 @@ for (const size of SIZES) {
         await ratings.getByTestId('playtest-fun-tallow_candle-4').check({ force: true });
         await ratings.getByTestId('playtest-power-tallow_candle-2').check({ force: true });
         await shot('06-run-end-ratings');
-        await ratings.getByRole('button', { name: 'Next' }).click();
+        // Skip on the ratings page goes on to the question that matters most, keeping the ratings picked.
+        await ratings.getByRole('button', { name: 'Skip' }).click();
         const built = page.getByTestId('playtest-run-end-built');
         await expect(built).toBeVisible();
         await built.getByTestId('playtest-built-relic').selectOption('tallow_candle');
@@ -281,6 +294,21 @@ for (const size of SIZES) {
         });
         // The new run's board arrives now.
         await expectGameplayReady(page);
+        if (size.name === 'phone') {
+            // The short tag fits the compact run bar on the smallest phone too.
+            await page.setViewportSize({ width: 360, height: 640 });
+            await page.waitForTimeout(1_000);
+            const tag = page.getByTestId('hud-playtest');
+            await expect(tag).toBeVisible();
+            await expect(tag).toHaveText(/^test$/i);
+            const box = (await tag.boundingBox())!;
+            expect(box.x, 'the tag starts on screen').toBeGreaterThanOrEqual(0);
+            expect(box.x + box.width, 'the tag ends on screen').toBeLessThanOrEqual(360);
+            expect(box.height, 'the tag stays on one line').toBeLessThan(30);
+            await shot('07b-run-tag-360x640');
+            await page.setViewportSize({ width: size.width, height: size.height });
+            await page.waitForTimeout(500);
+        }
 
         // Settings, About, Move progress: the report, and "End playtest" beside it.
         await openRunMenuItem(page, 'settings');
@@ -295,6 +323,9 @@ for (const size of SIZES) {
         await copy.click();
         const box = page.getByTestId('settings-playtest-report-text');
         await expect(box).toBeVisible();
+        // The "Copied" status is brought into view, so the press is seen to have worked on a phone too.
+        await expect(page.getByTestId('settings-playtest-report-status')).toBeInViewport();
+        await shot('07c-report-copied');
         const text = await box.inputValue();
         console.log(`[playtest-self-guided] report:\n${text}`);
         expect(text).toContain('R13 runs started again: 1 of 1');

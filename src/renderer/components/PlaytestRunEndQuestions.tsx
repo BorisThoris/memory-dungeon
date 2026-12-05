@@ -1,17 +1,19 @@
 import { useId, useState, type ReactElement } from 'react';
 import type { RelicId } from '../../shared/contracts';
-import { PLAYTEST_TEXT_MAX, type PlaytestRunAnswers } from '../../shared/playtest-answers';
+import { PLAYTEST_TEXT_MAX } from '../../shared/playtest-answers';
 import { relicDefinition } from '../../shared/run-relic-rules';
 import { PLAYTEST_COPY } from '../copy/playtestQuestionsCopy';
 import OverlayModal from './OverlayModal';
 import styles from './PlaytestQuestions.module.css';
 
-type RunEndAnswers = { ratings: PlaytestRunAnswers['ratings']; builtAround?: { id: RelicId | null; why: string } };
+/** One relic's R8 ratings. A half the tester left unpicked is null, so a lone fun or power answer is still kept. */
+export type PlaytestRunEndRating = { id: RelicId; fun: number | null; power: number | null };
+export type PlaytestRunEndAnswers = { ratings: PlaytestRunEndRating[]; builtAround?: { id: RelicId | null; why: string } };
 
 interface PlaytestRunEndQuestionsProps {
     relicIds: readonly RelicId[];
-    /** The answers, or null for Skip on the first page. */
-    onDone: (answers: RunEndAnswers | null) => void;
+    /** The answers; `builtAround` is absent when the second page is skipped. */
+    onDone: (answers: PlaytestRunEndAnswers) => void;
 }
 
 const SCALE = [1, 2, 3, 4, 5] as const;
@@ -44,7 +46,8 @@ const RatingScale = ({ question, value, onPick, testId }: { question: string; va
 /**
  * R8 and the ST-8 question of the self-guided playtest (`playtest-answers.ts`), about the run just finished, shown only
  * after the player has already chosen Play again or the menu. Page one: fun and power, 1 to 5, per relic held. Page
- * two: the relic built around and why. Skip on page one keeps nothing; Skip on page two keeps the ratings.
+ * two: the relic built around and why, the question that matters most. Skip on page one goes on to page two and keeps
+ * any rating already picked; Skip on page two keeps the ratings and leaves that question unanswered.
  */
 const PlaytestRunEndQuestions = ({ relicIds, onDone }: PlaytestRunEndQuestionsProps): ReactElement => {
     const [page, setPage] = useState<'ratings' | 'built'>('ratings');
@@ -54,10 +57,10 @@ const PlaytestRunEndQuestions = ({ relicIds, onDone }: PlaytestRunEndQuestionsPr
     const selectId = useId();
     const whyId = useId();
     const titleOf = (id: RelicId): string => relicDefinition(id).title;
-    const rated = (): PlaytestRunAnswers['ratings'] =>
+    const rated = (): PlaytestRunEndRating[] =>
         relicIds.flatMap((id) => {
             const row = ratings[id];
-            return row?.fun !== undefined && row.power !== undefined ? [{ id, fun: row.fun, power: row.power }] : [];
+            return row && (row.fun !== undefined || row.power !== undefined) ? [{ id, fun: row.fun ?? null, power: row.power ?? null }] : [];
         });
     const pick = (id: RelicId, key: 'fun' | 'power', value: number): void =>
         setRatings((current) => ({ ...current, [id]: { ...current[id], [key]: value } }));
@@ -67,9 +70,10 @@ const PlaytestRunEndQuestions = ({ relicIds, onDone }: PlaytestRunEndQuestionsPr
             <OverlayModal
                 actions={[
                     { label: PLAYTEST_COPY.next, onClick: () => setPage('built'), variant: 'primary' },
-                    { label: PLAYTEST_COPY.skip, onClick: () => onDone(null), variant: 'secondary' }
+                    { label: PLAYTEST_COPY.skip, onClick: () => setPage('built'), variant: 'secondary' }
                 ]}
                 subtitle={PLAYTEST_COPY.runEndRatingsLead}
+                filledPrimary
                 testId="playtest-run-end-ratings"
                 title={PLAYTEST_COPY.runEndTitle}
             >
@@ -92,6 +96,7 @@ const PlaytestRunEndQuestions = ({ relicIds, onDone }: PlaytestRunEndQuestionsPr
                 { label: PLAYTEST_COPY.save, onClick: () => onDone({ ratings: rated(), builtAround: { id: built === '' ? null : built, why } }), variant: 'primary' },
                 { label: PLAYTEST_COPY.skip, onClick: () => onDone({ ratings: rated() }), variant: 'secondary' }
             ]}
+            filledPrimary
             testId="playtest-run-end-built"
             title={PLAYTEST_COPY.runEndTitle}
         >

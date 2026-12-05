@@ -66,6 +66,11 @@ interface OverlayModalProps {
      * list) rather than a sentence and a choice. Margin surface only.
      */
     wide?: boolean;
+    /**
+     * Margin surface: the primary action, while enabled, is a filled gold button rather than an outlined word, so a
+     * dialog whose secondary is a plain "Skip" never reads as if Skip were the way on. Disabled, it stays faint.
+     */
+    filledPrimary?: boolean;
 }
 
 const modalKindFor = (actions: readonly ModalAction[], hasChildren: boolean): 'alert' | 'decision' | 'sheet' => {
@@ -151,7 +156,8 @@ const OverlayModal = ({
     surface = 'margin',
     scrim = 'default',
     wide = false,
-    focusPrimaryActionFirst = false
+    focusPrimaryActionFirst = false,
+    filledPrimary = false
 }: OverlayModalProps) => {
     const modalRef = useRef<HTMLElement | null>(null);
     const titleId = useId();
@@ -209,6 +215,7 @@ const OverlayModal = ({
                     surface === 'margin' && wide ? styles.modalMarginWide : ''
                 }`.trim()}
                 data-surface={surface}
+                data-filled-primary={filledPrimary ? 'true' : undefined}
                 data-tone={headerPlateTone}
                 data-action-placement={resolvedActionPlacement}
                 data-modal-kind={modalKind}

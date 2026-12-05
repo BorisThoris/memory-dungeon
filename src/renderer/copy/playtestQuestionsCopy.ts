@@ -6,9 +6,11 @@ import { tr } from '../../shared/i18n';
  */
 export const PLAYTEST_COPY = {
     tag: tr.s('Playtest'),
+    /** The run bar's tag on a phone, where "Playtest" does not fit beside a deep score. */
+    tagShort: tr.s('Test'),
     tagAria: tr.s('Playtest on: a few questions will appear while you play'),
     welcomeTitle: tr.s('Thanks for playtesting'),
-    welcomeLead: tr.s('Play the way you normally would. Now and then a short question will appear: after a floor, at a stop and after a run.'),
+    welcomeLead: tr.s('Play the way you normally would. Now and then a short question will appear: at the store, after floors once you carry a relic, and after a run.'),
     welcomeAnswer: tr.s('Answer in your own words. There are no wrong answers, and you can skip any question.'),
     welcomePrivate: tr.s('Nothing leaves this device. Your answers are kept with your runs on this device only.'),
     welcomeReport: tr.s('When you are done, open Settings, About, Move progress, press Copy playtest report, and send the text to whoever invited you.'),
@@ -20,7 +22,7 @@ export const PLAYTEST_COPY = {
     // R4, at a stop, before buying.
     predictTitle: tr.s('Before you buy'),
     predictCount: (index: number, total: number): string => tr`Relic ${index} of ${total}`,
-    predictQuestion: tr.s('Without buying it, what do you think this does in play? When would you see it work?'),
+    predictQuestion: tr.s('In your own words: when would this kick in, and what would you notice in play?'),
     predictLabel: tr.s('Your guess'),
     save: tr.s('Save'),
     skip: tr.s('Skip'),
