@@ -701,8 +701,8 @@ const RunShell = ({
                                     role="img"
                                     title={PLAYTEST_COPY.tagAria}
                                 >
-                                    {/* A phone's head row has no room for the word beside a deep score: a mark, named by its label. */}
-                                    {compactHud ? '?' : PLAYTEST_COPY.tag}
+                                    {/* A phone's head row has no room for "Playtest" beside a deep score: a short word, readable without the tooltip a touch screen never shows. */}
+                                    {compactHud ? PLAYTEST_COPY.tagShort : PLAYTEST_COPY.tag}
                                 </span>
                             ) : null}
                             {dread ? (

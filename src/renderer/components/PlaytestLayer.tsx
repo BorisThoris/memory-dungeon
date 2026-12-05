@@ -7,7 +7,7 @@ import { useAppStore } from '../store/useAppStore';
 import { playtestModeOn } from '../store/playtestState';
 import { fastDescentRequested } from '../testPace';
 import OverlayModal from './OverlayModal';
-import PlaytestRunEndQuestions from './PlaytestRunEndQuestions';
+import PlaytestRunEndQuestions, { type PlaytestRunEndAnswers } from './PlaytestRunEndQuestions';
 import styles from './PlaytestQuestions.module.css';
 
 interface PlaytestLayerProps {
@@ -58,7 +58,7 @@ const PlaytestLayer = ({ ready }: PlaytestLayerProps): ReactElement | null => {
             {notice === 'welcome' ? (
                 <OverlayModal
                     actions={[{ label: PLAYTEST_COPY.welcomeStart, onClick: dismissPlaytestWelcome, variant: 'primary' }]}
-                    onEscape={dismissPlaytestWelcome}
+                    // No Escape: testers mash it through the startup intro, and one press closed this unread.
                     testId="playtest-welcome"
                     title={PLAYTEST_COPY.welcomeTitle}
                 >
@@ -80,7 +80,12 @@ const PlaytestLayer = ({ ready }: PlaytestLayerProps): ReactElement | null => {
                 />
             ) : null}
             {runEndAsk && notice === null ? (
-                <PlaytestRunEndQuestions key={runEndAsk.endedAtMs} onDone={answerPlaytestRunEnd} relicIds={runEndAsk.relicIds} />
+                <PlaytestRunEndQuestions
+                    key={runEndAsk.endedAtMs}
+                    // The store takes a half-rated relic as `{ fun | power: null }`; until its type says so, the cast narrows here.
+                    onDone={answerPlaytestRunEnd as (answers: PlaytestRunEndAnswers) => void}
+                    relicIds={runEndAsk.relicIds}
+                />
             ) : null}
         </>,
         document.body

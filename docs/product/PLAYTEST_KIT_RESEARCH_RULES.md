@@ -23,7 +23,9 @@ facilitated kit below stays the alternative, and its score sheet can still be la
 **What the game asks, and when** (the rules: `src/shared/playtest-answers.ts`):
 
 - **R4, at a stop, before buying:** for each relic on the shelf this profile has not predicted yet, at most three a
-  stop: "Without buying it, what do you think this does in play? When would you see it work?" Free text, or Skip. Each
+  stop: "In your own words: when would this kick in, and what would you notice in play?" (the card shows the relic's
+  text, so the self-guided wording asks for the trigger and the effect as the player pictures them, not a reading of the
+  card). Free text, or Skip. Each
   relic is predicted once per profile.
 - **R6, after a floor clear while relics are held:** on every floor up to floor 9, then every third floor, whether or
   not a relic fired (so a false alarm counts too): "Did any of your relics do something on that floor? Which, and

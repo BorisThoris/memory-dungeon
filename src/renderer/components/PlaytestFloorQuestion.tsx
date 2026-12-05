@@ -32,8 +32,11 @@ const PlaytestFloorQuestion = ({ floor, relics, onContinue }: PlaytestFloorQuest
                     label: PLAYTEST_COPY.continue,
                     onClick: () => onContinue({ floor, named: none ? [] : relics.map((relic) => relic.id).filter((id) => named.includes(id)), none, said }),
                     variant: 'primary'
-                }
+                },
+                // "No answer" on purpose: nothing named, not "None", nothing said.
+                { label: PLAYTEST_COPY.skip, onClick: () => onContinue({ floor, named: [], none: false, said: '' }), variant: 'secondary' }
             ]}
+            filledPrimary
             testId="playtest-floor-question"
             title={PLAYTEST_COPY.floorTitle(floor)}
         >

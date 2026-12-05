@@ -30,7 +30,8 @@ const PlaytestPredictionCards = ({ run, floor, predictions, onSave, onDone }: Pl
     }, [relic, onDone]);
     if (!relic) return null;
     const answer = (skipped: boolean): void => {
-        onSave({ id: relic.id, said: skipped ? '' : said, floor, atMs: Date.now(), ...(skipped ? { skipped: true } : {}) });
+        // A guess half typed and then skipped is still a guess: the text goes with the skip.
+        onSave({ id: relic.id, said, floor, atMs: Date.now(), ...(skipped ? { skipped: true } : {}) });
         setSaid('');
         setIndex((value) => value + 1);
     };
@@ -40,6 +41,7 @@ const PlaytestPredictionCards = ({ run, floor, predictions, onSave, onDone }: Pl
                 { label: PLAYTEST_COPY.save, onClick: () => answer(false), variant: 'primary', disabled: said.trim() === '' },
                 { label: PLAYTEST_COPY.skip, onClick: () => answer(true), variant: 'secondary' }
             ]}
+            filledPrimary
             key={relic.id}
             testId="playtest-prediction"
             title={PLAYTEST_COPY.predictTitle}

@@ -127,6 +127,15 @@ const SettingsScreen = ({ presentation = 'page' }: SettingsScreenProps) => {
     const [transferNote, setTransferNote] = useState<string | null>(null);
     const [playtestReportText, setPlaytestReportText] = useState<string | null>(null);
     const { copy: copyPlaytestReport, state: playtestCopyState } = useCopyToClipboard();
+    // On a phone the status and the text open below the fold, and the press seemed to do nothing: bring them into view.
+    const [playtestReportPresses, setPlaytestReportPresses] = useState(0);
+    const playtestReportStatusRef = useRef<HTMLParagraphElement | null>(null);
+    const playtestReportTextRef = useRef<HTMLTextAreaElement | null>(null);
+    useEffect(() => {
+        if (playtestReportPresses === 0) return;
+        playtestReportTextRef.current?.scrollIntoView?.({ block: 'nearest' });
+        playtestReportStatusRef.current?.scrollIntoView?.({ block: 'nearest' });
+    }, [playtestReportPresses, playtestCopyState]);
     // The self-guided playtest (ST-8, `playtest-answers.ts`): ended here, once the report is copied.
     const playtestOn = playtestModeOn(saveData);
     const [endPlaytestConfirmOpen, setEndPlaytestConfirmOpen] = useState(false);
@@ -862,6 +871,7 @@ const SettingsScreen = ({ presentation = 'page' }: SettingsScreenProps) => {
                                                         // The run in play too: only an ended run is recorded, and a tester may copy mid-run.
                                                         const report = buildPlaytestReport(saveData, { nowMs: Date.now(), currentRun: useAppStore.getState().run });
                                                         setPlaytestReportText(report.text);
+                                                        setPlaytestReportPresses((count) => count + 1);
                                                         copyPlaytestReport(report.text);
                                                     }}
                                                     type="button"
@@ -914,7 +924,7 @@ const SettingsScreen = ({ presentation = 'page' }: SettingsScreenProps) => {
                                                 {playtestReportText !== null ? (
                                                     <>
                                                         {playtestCopyState !== 'idle' ? (
-                                                            <p className={styles.headerCopy} data-testid="settings-playtest-report-status" role="status">
+                                                            <p className={styles.headerCopy} data-testid="settings-playtest-report-status" ref={playtestReportStatusRef} role="status">
                                                                 {playtestCopyState === 'copied' ? ABOUT_COPY.playtestCopied : ABOUT_COPY.playtestCopyFailed}
                                                             </p>
                                                         ) : null}
@@ -924,6 +934,7 @@ const SettingsScreen = ({ presentation = 'page' }: SettingsScreenProps) => {
                                                             data-testid="settings-playtest-report-text"
                                                             onFocus={(event) => event.currentTarget.select()}
                                                             readOnly
+                                                            ref={playtestReportTextRef}
                                                             rows={10}
                                                             spellCheck={false}
                                                             value={playtestReportText}

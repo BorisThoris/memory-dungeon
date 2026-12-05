@@ -582,6 +582,20 @@
     background: color-mix(in srgb, var(--margin-gold, #e1ad66) 12%, transparent);
 }
 
+/* `filledPrimary`: the way on is a filled gold button once it can be pressed; a plain "Skip" beside it stays a word. */
+.modalMargin[data-filled-primary='true'] .modalAction[data-variant='primary']:not(:disabled) {
+    border-color: var(--margin-gold, #e1ad66);
+    background: var(--margin-gold, #e1ad66);
+    color: var(--margin-ink, #131111);
+}
+
+.modalMargin[data-filled-primary='true'] .modalAction[data-variant='primary']:not(:disabled):hover,
+.modalMargin[data-filled-primary='true'] .modalAction[data-variant='primary']:not(:disabled):focus-visible {
+    border-color: var(--margin-fever, #f3c98a);
+    background: var(--margin-fever, #f3c98a);
+    color: var(--margin-ink, #131111);
+}
+
 .modalMargin .modalAction:focus-visible {
     outline: 2px solid var(--margin-gold, #e1ad66);
     outline-offset: 2px;
