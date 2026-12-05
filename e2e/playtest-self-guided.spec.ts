@@ -542,3 +542,35 @@ for (const size of FIT_SIZES) {
         expect(hintBox.y + hintBox.height, 'the hint ends on screen').toBeLessThanOrEqual(size.height);
     });
 }
+
+for (const size of FIT_SIZES) {
+    test(`the report shows in Settings opened from the run's pause menu (${size.name})`, async ({ page, context }) => {
+        test.setTimeout(300_000);
+        await page.setViewportSize({ width: size.width, height: size.height });
+        await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+        const dir = `test-results/playtest-self-guided/fit-${size.name}`;
+        mkdirSync(dir, { recursive: true });
+        await gotoWithSaveAndQuery(page, buildVisualSaveJson(true), 'playtest=1');
+        const welcome = page.getByTestId('playtest-welcome');
+        await skipIntroUntil(page, welcome);
+        await welcome.getByRole('button', { name: 'Start playing' }).click();
+        await mainMenuPlayButton(page).click({ force: true });
+        await page.getByRole('button', { name: 'Start run', exact: true }).click();
+        await expectGameplayReady(page);
+        await openRunMenuItem(page, 'settings');
+        const categoryMenu = page.getByTestId('settings-category-menu');
+        if (await categoryMenu.isVisible().catch(() => false)) await categoryMenu.selectOption('about');
+        else await page.getByRole('button', { name: 'About', exact: true }).click();
+        const subsections = page.getByTestId('settings-subsection-nav');
+        if (await subsections.isVisible().catch(() => false)) await subsections.getByRole('button', { name: 'Move progress', exact: true }).click();
+        const copy = page.getByTestId('settings-playtest-report-copy');
+        await copy.scrollIntoViewIfNeeded();
+        await copy.click();
+        await expect(page.getByTestId('settings-playtest-report-status')).toBeInViewport();
+        await page.waitForTimeout(500);
+        const lineHeight = await page.getByTestId('settings-playtest-report-text').evaluate((box) => Number.parseFloat(getComputedStyle(box).lineHeight));
+        const shown = await reportShownHeight(page);
+        await page.screenshot({ path: `${dir}/06-inrun-report-copied.png` });
+        expect(shown, 'at least six lines of the report show in the in-run Settings').toBeGreaterThanOrEqual(lineHeight * 6);
+    });
+}
