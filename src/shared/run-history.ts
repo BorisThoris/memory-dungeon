@@ -1,5 +1,5 @@
 import { tr } from './i18n';
-import type { MutatorId, RunState, SaveData, RunSummary } from './contracts';
+import type { MutatorId, RunState, RunSummary } from './contracts';
 import { runArray, runArrayCount } from './run-array-guards';
 import { runNonNegativeInteger } from './run-number-guards';
 
@@ -44,24 +44,6 @@ export interface RunHistoryEntry {
     piiFree: true;
     onlineRequired: false;
 }
-
-const getPersistedSummaryPayoffStack = (
-    summary: RunSummary | null
-): { label: string; lanes: number } | null => {
-    if (!summary) {
-        return null;
-    }
-    const bestStreak = runNonNegativeInteger(summary.bestStreak);
-    const payoffLanes = [
-        bestStreak >= 4,
-        runNonNegativeInteger(summary.payoffPickupTotal) > 0,
-        runNonNegativeInteger(summary.perfectClears) > 0
-    ].filter(Boolean).length;
-    if (payoffLanes < 3) {
-        return null;
-    }
-    return { label: bestStreak >= 10 ? tr.s('Combo burst') : tr.s('Payoff burst'), lanes: payoffLanes };
-};
 
 const contractLabel = (run: Pick<RunState, 'activeContract' | 'practiceMode'>): string => {
     if (run.activeContract?.noShuffle) {
@@ -168,9 +150,10 @@ export const buildRunHistoryEntry = (run: RunState): RunHistoryEntry => {
 /*
  * Gen 215: `buildRunJournalRows` read one field off `buildRunHistoryEntry` and had no caller.
  * Its test now builds the entry instead - which promptly showed that `buildRunJournalEntry` has
- * no caller either. The one journal builder the game reaches is `buildRunJournalRowsFromSave`,
- * through `profile-summary.ts`; the run-shaped pair are still listed as debt rather than quietly
- * relabelled as design.
+ * no caller either; the run-shaped pair are still listed as debt rather than quietly relabelled
+ * as design. `buildRunJournalRowsFromSave` went in 2026-12: its one caller, the profile's "Recent
+ * runs kept", counted its rows as runs (a fresh profile read "2 of 0 runs finished") and now
+ * counts `save.runHistory`.
  */
 export const buildRunJournalEntry = (run: RunState): {
     journalId: string;
@@ -187,41 +170,6 @@ export const buildRunJournalEntry = (run: RunState): {
         rows: entry.journalRows,
         localOnly: true
     };
-};
-
-export const buildRunJournalRowsFromSave = (save: SaveData): RunHistoryJournalRow[] => {
-    const summary = save.lastRunSummary;
-    const payoffStack = getPersistedSummaryPayoffStack(summary);
-    return [
-        {
-            id: 'last_summary',
-            label: tr.s('Last run summary'),
-            value: summary
-                ? tr`${summary.gameMode ?? 'classic'} · ${runNonNegativeInteger(summary.totalScore)} score · floor ${runNonNegativeInteger(summary.highestLevel)}`
-                : tr.s('No persisted run summary'),
-            persistence: 'persisted_summary',
-            exportSafe: true
-        },
-        ...(payoffStack
-            ? [
-                  {
-                      id: 'last_payoff_stack',
-                      label: tr.s('Last payoff stack'),
-                      value: tr`${payoffStack.label} · ${payoffStack.lanes} payoffs`,
-                      detail: tr.s('Persisted chain, route, pickup, clean-floor, and perk payoff routes.'),
-                      persistence: 'persisted_summary' as const,
-                      exportSafe: true
-                  }
-              ]
-            : []),
-        {
-            id: 'encore_pairs',
-            label: tr.s('Encore pair keys'),
-            value: tr`${runArrayCount(save.playerStats?.encorePairKeysLastRun)} pair keys remembered locally`,
-            persistence: 'persisted_summary',
-            exportSafe: false
-        }
-    ];
 };
 
 export const buildRunHistoryExportString = (run: RunState): string => {

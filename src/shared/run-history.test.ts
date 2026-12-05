@@ -5,10 +5,8 @@ import {
     buildRunHistoryEntry,
     buildRunHistoryExportString,
     buildRunJournalEntry,
-    buildRunJournalRowsFromSave,
     buildRunShareKey
 } from './run-history';
-import { createDefaultSaveData } from './save-data';
 
 const completedRun = (): RunState => {
     const run = createRunSummary(
@@ -79,56 +77,4 @@ describe('REG-085 run history, share keys, and journal', () => {
 
 
 
-    it('carries persisted payoff stacks into save-derived journal rows', () => {
-        const save = createDefaultSaveData();
-        save.lastRunSummary = {
-            totalScore: 24680,
-            bestScore: 24680,
-            levelsCleared: 5,
-            highestLevel: 6,
-            achievementsEnabled: true,
-            unlockedAchievements: [],
-            bestStreak: 13,
-            perfectClears: 2,
-            payoffPickupClaimed: 2,
-            payoffPickupTotal: 2,
-            gameMode: 'endless'
-        };
-
-        const rows = buildRunJournalRowsFromSave(save);
-
-        expect(rows.find((row) => row.id === 'last_payoff_stack')).toMatchObject({
-            label: 'Last payoff stack',
-            value: 'Combo burst · 3 payoffs',
-            persistence: 'persisted_summary',
-            exportSafe: true
-        });
-    });
-
-    it('normalizes malformed save-derived journal counters before rendering rows', () => {
-        const save = createDefaultSaveData();
-        save.lastRunSummary = {
-            totalScore: Number.NaN,
-            bestScore: 0,
-            levelsCleared: 0,
-            highestLevel: Number.POSITIVE_INFINITY,
-            achievementsEnabled: true,
-            unlockedAchievements: [],
-            bestStreak: 4,
-            perfectClears: 0,
-            payoffPickupClaimed: 0,
-            payoffPickupTotal: 0,
-            gameMode: 'endless'
-        };
-        save.playerStats = {
-            ...save.playerStats!,
-            encorePairKeysLastRun: Number.NaN as unknown as string[]
-        };
-
-        const rows = buildRunJournalRowsFromSave(save);
-
-        expect(rows.find((row) => row.id === 'last_summary')?.value).toBe('endless · 0 score · floor 0');
-        expect(rows.find((row) => row.id === 'last_payoff_stack')).toBeUndefined();
-        expect(rows.find((row) => row.id === 'encore_pairs')?.value).toBe('0 pair keys remembered locally');
-    });
 });
