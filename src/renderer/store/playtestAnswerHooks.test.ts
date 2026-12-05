@@ -7,7 +7,8 @@ import {
     withPlaytestModeOff,
     withPlaytestModeOn,
     withPlaytestPredictionSaved,
-    withPlaytestRunEndAnswers
+    withPlaytestRunEndAnswers,
+    withPlaytestRunEndSkipped
 } from './playtestAnswerHooks';
 import { withPlaytestRun } from './replayRecordHooks';
 
@@ -92,9 +93,47 @@ describe('the self-guided playtest save hooks', () => {
         expect(first).toEqual(record(10));
         expect(second!.answers).toEqual({
             floors,
-            ratings: [{ id: 'tallow_candle', fun: 4, power: 2 }],
+            // A half outside 1 to 5 reads as not given; the half that was given is kept.
+            ratings: [
+                { id: 'tallow_candle', fun: 4, power: 2 },
+                { id: 'second_wind', fun: null, power: 2 }
+            ],
             builtAround: { id: 'tallow_candle', why: 'took risks on big floors' }
         });
+    });
+
+    it('keeps a half rating (only fun, or only power) and drops a rating with neither half', () => {
+        const after = withPlaytestRunEndAnswers(withRuns([record(10)]), 10, {
+            ratings: [
+                { id: 'tallow_candle', fun: 4, power: null },
+                { id: 'second_wind', fun: null, power: 2 },
+                { id: 'gilded_chain' as RelicId, fun: null, power: null }
+            ]
+        });
+        expect(after.playerStats!.playtestRuns![0]!.answers!.ratings).toEqual([
+            { id: 'tallow_candle', fun: 4, power: null },
+            { id: 'second_wind', fun: null, power: 2 }
+        ]);
+    });
+
+    it('answering or skipping clears the run-end questions owed; a skip keeps the floor answers and says it was skipped', () => {
+        const floors = [{ floor: 2, named: ['tallow_candle' as RelicId], none: false }];
+        const owed = withRuns([record(10, { answersPending: true }), record(20, { answersPending: true, answers: { floors, ratings: [] } })]);
+        const answered = withPlaytestRunEndAnswers(owed, 20, { ratings: [{ id: 'tallow_candle', fun: 3, power: 3 }] });
+        expect('answersPending' in answered.playerStats!.playtestRuns![1]!).toBe(false);
+        // Only the run asked about changes: the older one still reads as never asked.
+        expect(answered.playerStats!.playtestRuns![0]!.answersPending).toBe(true);
+        const skipped = withPlaytestRunEndSkipped(owed, 20);
+        expect(skipped.playerStats!.playtestRuns![1]).toEqual(record(20, { answers: { floors, ratings: [], runEndSkipped: true } }));
+        expect(withPlaytestRunEndSkipped(owed, 99)).toBe(owed);
+        // Answering after a skip forgets the skip.
+        const late = withPlaytestRunEndAnswers(skipped, 20, { ratings: [{ id: 'tallow_candle', fun: 2, power: null }] });
+        expect(late.playerStats!.playtestRuns![1]!.answers).toEqual({ floors, ratings: [{ id: 'tallow_candle', fun: 2, power: null }] });
+    });
+
+    it('a skipped R4 prediction keeps the text typed before the skip', () => {
+        const save = withPlaytestPredictionSaved(createDefaultSaveData(), { id: 'tallow_candle', said: ' lights  up ', floor: 3, atMs: 1, skipped: true });
+        expect(save.playerStats?.playtestPredictions).toEqual([{ id: 'tallow_candle', said: 'lights up', floor: 3, atMs: 1, skipped: true }]);
     });
 
     it('creates the answers on a run that had no floor answers', () => {

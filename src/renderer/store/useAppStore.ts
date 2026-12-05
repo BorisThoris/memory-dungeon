@@ -111,7 +111,7 @@ import {
 import type { StoreNavigationAction } from './navigationModel';
 import { runPersistenceInBackground } from './backgroundPersistence';
 import { withReplayRunStart } from './replayRecordHooks';
-import { createPlaytestStoreSlice, playtestRunEndAskAfterLeaving } from './playtestStoreSlice';
+import { createPlaytestStoreSlice, playtestPendingRunEndAsk, playtestRunEndAskAfterLeaving } from './playtestStoreSlice';
 import { createHydratedAppStatePatch, SAVE_RECOVERY_FAILED_NOTICE } from './hydrationController';
 import { createRunLifecycleController } from './runLifecycleController';
 import { createAppStoreInitialState } from './appStoreInitialState';
@@ -1096,6 +1096,14 @@ useAppStore.subscribe((state, previous) => {
             console.warn('[suspended-run] could not snapshot the run', error);
         }
     }
+});
+
+// The self-guided playtest (ST-8): run-end questions a reload or a closed tab left owed are asked when the menu shows,
+// once the save is loaded (`playtestPendingRunEndAsk`). The normal path, leaving the results screen, asks first.
+useAppStore.subscribe((state, previous) => {
+    if (!state.hydrated || state.view !== 'menu' || (previous.hydrated && previous.view === 'menu')) return;
+    const patch = playtestPendingRunEndAsk(state);
+    if (patch) useAppStore.setState(patch);
 });
 
 // Pair-distance hints on at any point mark the run as assisted when it ends (`runAssist.ts`).

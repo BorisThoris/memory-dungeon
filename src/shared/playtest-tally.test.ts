@@ -250,6 +250,44 @@ describe('playtest tally from a self-guided report (version 2)', () => {
         expect(tally.st8).toMatchObject({ named: 0, asked: 1 });
     });
 
+    it('a half rating counts only the half given, never the missing half as 0', () => {
+        const T = Date.parse('2026-12-04T12:00:00.000Z');
+        const halfRated = (ratings: { id: 'tallow_candle' | 'second_wind'; fun: number | null; power: number | null }[], skipped = false): TallyReport =>
+            parseReportText(
+                buildPlaytestReport(
+                    {
+                        playerStats: {
+                            bestFloorNoPowers: 0,
+                            encorePairKeysLastRun: [],
+                            playtestRuns: [
+                                {
+                                    endedAtMs: T,
+                                    rulesVersion: 116,
+                                    floorsReached: 4,
+                                    endReason: 'quit',
+                                    relics: [{ id: 'tallow_candle', rarity: 'uncommon' }],
+                                    triggers: [],
+                                    answers: { floors: [], ratings, ...(skipped ? { runEndSkipped: true as const } : {}) }
+                                }
+                            ]
+                        }
+                    },
+                    { nowMs: T }
+                ).text
+            ) as TallyReport;
+        const tally = tallyPlaytest([
+            player('P01', null, halfRated([{ id: 'tallow_candle', fun: 4, power: null }])),
+            player('P02', null, halfRated([{ id: 'tallow_candle', fun: null, power: 2 }, { id: 'second_wind', fun: 1, power: null }])),
+            // A skip carries no rating and still tallies as a report with answers.
+            player('P03', null, halfRated([], true))
+        ]);
+        expect(tally.r8).toEqual([
+            { relic: 'second_wind', name: 'Second Wind', ratings: 1, fun: 1, power: null, verdict: 'fine' },
+            { relic: 'tallow_candle', name: 'Tallow Candle', ratings: 1, fun: 4, power: 2, verdict: 'rework upward' }
+        ]);
+        expect(renderPlaytestTally(tally, { title: 'test', dryRun: false })).toContain('| Second Wind | 1 | 1.0 | - | fine |');
+    });
+
     it('a report alone is incomplete only when it has no answers', () => {
         const dir = mkdtempSync(join(tmpdir(), 'playtest-tally-'));
         try {

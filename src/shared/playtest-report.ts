@@ -78,14 +78,22 @@ export interface PlaytestReportRun {
     nextRun: { startedAgain: boolean; afterSeconds: number | null; fromResults: boolean | null; sameSession: boolean | null } | null;
     /** What the tester answered about this run in the self-guided playtest; null when nothing was asked. */
     answers: PlaytestReportRunAnswers | null;
+    /**
+     * Where this run's R8 and ST-8 questions stand: `not_asked` still owed (the tester left before they showed, or a
+     * newer run was asked instead), `skipped`, `answered`, or null when the record cannot tell (a run without relics,
+     * the playtest off, or a record made before 2026-12-05). Absent in older reports: read absent as null.
+     */
+    runEndQuestions?: PlaytestRunEndQuestionsStatus | null;
 }
+
+export type PlaytestRunEndQuestionsStatus = 'not_asked' | 'skipped' | 'answered';
 
 /** One run's answers (`playtest-answers.ts`), each floor's answer beside what really fired on it (noticed vs fired). */
 export interface PlaytestReportRunAnswers {
     /** R6: `named` the relics the tester said did something; `none` they said none did; `fired` that floor's triggers. */
     floors: { floor: number; named: { id: string; name: string }[]; none: boolean; said: string; fired: { id: string; name: string; times: number }[] }[];
-    /** R8, 1 to 5 per relic held. */
-    ratings: { id: string; name: string; fun: number; power: number }[];
+    /** R8, 1 to 5 per relic held; either half null when the tester gave only the other (null in reports since 2026-12-05). */
+    ratings: { id: string; name: string; fun: number | null; power: number | null }[];
     /** ST-8: `id` and `name` null when the tester named none; the whole thing null until asked. */
     builtAround: { id: string | null; name: string | null; why: string } | null;
 }
@@ -132,7 +140,7 @@ export interface PlaytestReportData {
 }
 
 /** A run in play: what a recorded run carries, less its end and what followed it. Its R8 and ST-8 are never asked yet. */
-export type PlaytestReportUnfinishedRun = Omit<PlaytestReportRun, 'endedAt' | 'endReason' | 'nextRun'>;
+export type PlaytestReportUnfinishedRun = Omit<PlaytestReportRun, 'endedAt' | 'endReason' | 'nextRun' | 'runEndQuestions'>;
 
 /** Whether a run in hand counts for the report: in play, and one the game would record when it ends. */
 export const isReportableUnfinishedRun = (run: RunState | null | undefined): run is RunState =>
@@ -181,9 +189,28 @@ const reportRunAnswers = (record: PlaytestRunRecordPersisted): PlaytestReportRun
     };
 };
 
+const runEndQuestionsStatus = (record: PlaytestRunRecordPersisted): PlaytestRunEndQuestionsStatus | null => {
+    if (record.answersPending === true) return 'not_asked';
+    const answers = record.answers;
+    if (!answers) return null;
+    if (answers.ratings.length > 0 || answers.builtAround !== undefined) return 'answered';
+    return answers.runEndSkipped === true ? 'skipped' : null;
+};
+
 const quoted = (said: string): string => (said ? ` ("${said}")` : '');
 
-const answerLines = (answers: PlaytestReportRunAnswers): string[] => {
+const ratingText = (row: PlaytestReportRunAnswers['ratings'][number]): string =>
+    [row.name, ...(row.fun === null ? [] : [`fun ${row.fun}`]), ...(row.power === null ? [] : [`power ${row.power}`])].join(' ');
+
+/** The R8 and ST-8 lines of a run its record says were never asked, or skipped; null when they were answered or it cannot tell. */
+const runEndQuestionsLines = (status: PlaytestRunEndQuestionsStatus | null | undefined): string[] | null =>
+    status === 'not_asked'
+        ? ['  R8 ratings: not asked yet', '  Built around: not asked yet']
+        : status === 'skipped'
+          ? ['  R8 ratings: skipped', '  Built around: skipped']
+          : null;
+
+const answerLines = (answers: PlaytestReportRunAnswers, status: PlaytestRunEndQuestionsStatus | null = null): string[] => {
     const lines: string[] = [];
     if (answers.floors.length === 0) {
         lines.push('  R6 answers: none asked');
@@ -195,9 +222,9 @@ const answerLines = (answers: PlaytestReportRunAnswers): string[] => {
             lines.push(`    F${entry.floor}: said ${said}${quoted(entry.said)} | fired ${fired}`);
         }
     }
-    lines.push(
-        `  R8 ratings: ${answers.ratings.length === 0 ? 'none given' : answers.ratings.map((row) => `${row.name} fun ${row.fun} power ${row.power}`).join(', ')}`
-    );
+    const unanswered = runEndQuestionsLines(status);
+    if (unanswered) return [...lines, ...unanswered];
+    lines.push(`  R8 ratings: ${answers.ratings.length === 0 ? 'none given' : answers.ratings.map(ratingText).join(', ')}`);
     const built = answers.builtAround;
     lines.push(`  Built around: ${built === null ? 'not answered' : `${built.name ?? 'none named'}${built.why ? ` - "${built.why}"` : ''}`}`);
     return lines;
@@ -227,7 +254,8 @@ export const buildPlaytestReport = (
                     ? { startedAgain: true, afterSeconds: end.replay.afterSeconds, fromResults: end.replay.fromResults, sameSession: end.replay.sameSession }
                     : { startedAgain: false, afterSeconds: null, fromResults: null, sameSession: null }
                 : null,
-            answers: reportRunAnswers(record)
+            answers: reportRunAnswers(record),
+            runEndQuestions: runEndQuestionsStatus(record)
         };
     });
     // The run in play, read the way its record would be written if it ended now.
@@ -285,7 +313,8 @@ export const buildPlaytestReport = (
     if (predictions.length > 0) {
         lines.push('', 'R4 predictions (score each right / half / wrong):');
         for (const entry of predictions) {
-            lines.push(`  ${entry.name} (stop on floor ${entry.floor}): ${entry.skipped ? 'skipped' : entry.said ? `"${entry.said}"` : 'no answer'}`);
+            const answer = entry.skipped ? `skipped${quoted(entry.said)}` : entry.said ? `"${entry.said}"` : 'no answer';
+            lines.push(`  ${entry.name} (stop on floor ${entry.floor}): ${answer}`);
         }
     }
     if (reportRuns.length === 0 && unfinishedRun === null) {
@@ -311,7 +340,8 @@ export const buildPlaytestReport = (
             `Run ${run.n} - ${formatInstant(Date.parse(run.endedAt))} - rules ${run.rulesVersion} - reached floor ${run.floorsReached} - ${END_REASON_TEXT[run.endReason] ?? run.endReason}`,
             ...runBody(run)
         );
-        if (run.answers) lines.push(...answerLines(run.answers));
+        if (run.answers) lines.push(...answerLines(run.answers, run.runEndQuestions ?? null));
+        else lines.push(...(runEndQuestionsLines(run.runEndQuestions) ?? []));
         lines.push(`  Next run: ${describeNextRun(run.nextRun)}`);
     }
     if (unfinishedRun) {

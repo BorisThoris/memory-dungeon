@@ -76,7 +76,8 @@ export const normalizePlaytestRunRecord = (input: unknown): PlaytestRunRecordPer
         endReason: storedId(input.endReason) ?? 'unknown',
         relics,
         triggers,
-        ...(answers ? { answers } : {})
+        ...(answers ? { answers } : {}),
+        ...(input.answersPending === true ? { answersPending: true as const } : {})
     };
 };
 
@@ -87,6 +88,18 @@ export const normalizePlaytestRuns = (input: unknown): PlaytestRunRecordPersiste
         .filter((entry): entry is PlaytestRunRecordPersisted => entry !== null)
         .slice(-PLAYTEST_RUN_LIMIT);
 
-/** The list with one more run at the end; the oldest falls off past the cap. */
+/**
+ * The list with one more run at the end; the oldest falls off past the cap. An older run still marked `answersPending`
+ * keeps the mark: only the newest run's questions are ever asked (`playtestPendingRunEndAsk`), and the mark is what
+ * lets the report say an older one was never asked rather than skipped.
+ */
 export const appendPlaytestRun = (input: unknown, record: PlaytestRunRecordPersisted): PlaytestRunRecordPersisted[] =>
     normalizePlaytestRuns([...normalizePlaytestRuns(input), record]);
+
+/** The record with its run-end questions no longer owed. */
+export const withoutAnswersPending = (record: PlaytestRunRecordPersisted): PlaytestRunRecordPersisted => {
+    if (record.answersPending !== true) return record;
+    const next = { ...record };
+    delete next.answersPending;
+    return next;
+};

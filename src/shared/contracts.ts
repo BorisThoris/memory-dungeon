@@ -1428,6 +1428,11 @@ export interface PlaytestRunRecordPersisted {
     triggers: { floor: number; id: string; times: number; amount: number }[];
     /** What the tester answered about this run in the self-guided playtest (R6, R8, ST-8); absent when nothing was asked. */
     answers?: PlaytestRunAnswers;
+    /**
+     * True from the run's end while its R8 and ST-8 questions are owed (the playtest was on and the run held a relic)
+     * until they are answered or skipped, so a reload on the results screen still asks them at the next menu.
+     */
+    answersPending?: true;
 }
 
 /** One counted run end, and the run that followed it, if one has (`replay-record.ts`). */

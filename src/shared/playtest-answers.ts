@@ -43,7 +43,7 @@ export interface PlaytestPredictionPersisted {
     /** The floor of the stop it was asked at. */
     floor: number;
     atMs: number;
-    /** True when the tester chose "Skip" rather than answering. */
+    /** True when the tester chose "Skip" rather than answering; `said` then keeps whatever they had typed. */
     skipped?: boolean;
 }
 
@@ -58,10 +58,19 @@ export interface PlaytestFloorAnswer {
 /** What the tester answered about one run, stored on that run's playtest record (`playtest-run-log.ts`). */
 export interface PlaytestRunAnswers {
     floors: PlaytestFloorAnswer[];
-    /** R8, per relic held: 1 to 5. */
-    ratings: { id: RelicId; fun: number; power: number }[];
+    /** R8, per relic held: 1 to 5. Either half may be null when the tester gave only the other; a row with neither is dropped. */
+    ratings: PlaytestRating[];
     /** The ST-8 question; `id` null when the tester names none. Absent until asked. */
     builtAround?: { id: RelicId | null; why: string };
+    /** True when the tester chose "Skip" on the R8 and ST-8 questions, told apart from never asked. */
+    runEndSkipped?: true;
+}
+
+/** R8: one relic's rating. Both keys are always present; null is "not given". */
+export interface PlaytestRating {
+    id: RelicId;
+    fun: number | null;
+    power: number | null;
 }
 
 export const clipPlaytestText = (value: unknown): string =>
@@ -125,17 +134,18 @@ export const normalizePlaytestRunAnswers = (input: unknown, isRelic: (value: unk
         if (!isRecord(entry) || !isRelic(entry.id)) return [];
         const fun = rating(entry.fun);
         const power = rating(entry.power);
-        return fun === null || power === null ? [] : [{ id: entry.id, fun, power }];
+        return fun === null && power === null ? [] : [{ id: entry.id, fun, power }];
     });
     const built = isRecord(input.builtAround) ? input.builtAround : null;
     return {
         floors: normalizePlaytestFloorAnswers(input.floors, isRelic),
         ratings,
-        ...(built ? { builtAround: { id: isRelic(built.id) ? built.id : null, why: clipPlaytestText(built.why) } } : {})
+        ...(built ? { builtAround: { id: isRelic(built.id) ? built.id : null, why: clipPlaytestText(built.why) } } : {}),
+        ...(input.runEndSkipped === true ? { runEndSkipped: true as const } : {})
     };
 };
 
-/** The predictions with one more, the relic's earlier entry (if any) kept: a relic is predicted once. */
+/** The predictions with one more, the relic's earlier entry (if any) kept: a relic is predicted once. A skip keeps the text typed. */
 export const withPlaytestPrediction = (
     predictions: readonly PlaytestPredictionPersisted[],
     prediction: PlaytestPredictionPersisted
