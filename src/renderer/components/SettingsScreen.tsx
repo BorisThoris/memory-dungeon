@@ -153,8 +153,6 @@ const SettingsScreen = ({ presentation = 'page' }: SettingsScreenProps) => {
     const isShortLandscapeShell = isShortLandscapeViewport(viewportWidth, viewportHeight);
     const stackedSettingsShell = isPhoneViewport || isNarrowShortLandscapeForMenuStack(viewportWidth, viewportHeight);
     const shortLandscapeStackedShell = stackedSettingsShell && isShortLandscapeShell;
-    /** Stacked phone / narrow short-landscape: one subsection at a time. */
-    const compactDisclosure = shortLandscapeStackedShell;
     /** Non-stacked short-landscape wider than narrow-stack cap (961–1023px, etc.): same shell as 1280×720, not bare desktop. */
     const wideShortDesktopShell =
         !stackedSettingsShell &&
@@ -195,9 +193,12 @@ const SettingsScreen = ({ presentation = 'page' }: SettingsScreenProps) => {
         setDraft(settings);
     }, [settings]);
 
+    // A new category opens at its first subsection. A resize keeps the one open: the subsections depend only on the
+    // category, and a phone's soft keyboard or a rotation flips the short-landscape shells, which reset the page
+    // mid-task (the playtest report closed on the RT7 tablet when pasting opened the keyboard, 2026-12-05).
     useEffect(() => {
         setActiveSubsection(DEFAULT_SUBSECTION_BY_CATEGORY[activeCategory]);
-    }, [activeCategory, compactDisclosure, wideShortDesktopShell]);
+    }, [activeCategory]);
 
     useModalFocusTrap({ active: isModal, containerRef: modalShellRef });
 

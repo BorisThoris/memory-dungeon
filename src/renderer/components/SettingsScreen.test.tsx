@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { act, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { DesktopApi } from '../../shared/contracts';
@@ -7,6 +7,29 @@ import { useAppStore } from '../store/useAppStore';
 import SettingsScreen from './SettingsScreen';
 import { useDevOptions } from '../dev/useDevOptions';
 import { serializeSaveExport } from '../saveTransfer';
+
+/* The window's size as the screen reads it, set by a test (the test DOM's own resize does not reach the hook). */
+const viewport = vi.hoisted(() => {
+    let size = { width: 1024, height: 768 };
+    const listeners = new Set<() => void>();
+    return {
+        get: () => size,
+        set: (next: { width: number; height: number }) => {
+            size = next;
+            listeners.forEach((listener) => listener());
+        },
+        subscribe: (listener: () => void) => {
+            listeners.add(listener);
+            return () => {
+                listeners.delete(listener);
+            };
+        }
+    };
+});
+vi.mock('../hooks/useViewportSize', async () => {
+    const { useSyncExternalStore } = await import('react');
+    return { useViewportSize: () => useSyncExternalStore(viewport.subscribe, viewport.get) };
+});
 
 vi.mock('../hooks/useViewportSize', () => ({
     useViewportSize: () => ({ width: 1280, height: 800 })
@@ -194,6 +217,27 @@ describe('About: credits, licences, the privacy policy and deleting progress', (
         expect(writeText).toHaveBeenCalledWith(text);
         expect(await screen.findByTestId('settings-playtest-report-status')).toHaveTextContent('Could not copy');
         useAppStore.setState({ saveData: save });
+    });
+
+    it('keeps the open subsection and the report through a resize (a soft keyboard, a rotation)', async () => {
+        const user = userEvent.setup();
+        const { container } = render(<SettingsScreen presentation="page" />);
+        await user.click(screen.getByRole('button', { name: /about/i }));
+        await user.click(screen.getByRole('button', { name: /^move progress$/i }));
+        Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: vi.fn().mockResolvedValue(undefined) } });
+        await user.click(screen.getByTestId('settings-playtest-report-copy'));
+        const layoutBefore = container.querySelector('[data-settings-layout]')?.getAttribute('data-settings-layout');
+        const size = viewport.get();
+        const resizeTo = (width: number, height: number): void => act(() => viewport.set({ width, height }));
+        try {
+            // The shell changes (wide-short to a stacked phone), as it does when a keyboard opens or a device turns.
+            resizeTo(390, 844);
+            expect(container.querySelector('[data-settings-layout]')?.getAttribute('data-settings-layout')).not.toBe(layoutBefore);
+            expect(screen.getByTestId('settings-playtest-report-text')).toBeInTheDocument();
+            expect(screen.getByTestId('settings-export-progress')).toBeInTheDocument();
+        } finally {
+            resizeTo(size.width, size.height);
+        }
     });
 
     it('does not offer it in the middle of a run', async () => {
