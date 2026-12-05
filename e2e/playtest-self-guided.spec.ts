@@ -170,6 +170,7 @@ for (const size of SIZES) {
         const store = page.getByTestId('store-sheet');
         const floorsAnswered: number[] = [];
         let predicted = 0;
+        const pricesAsked = new Map<string, string>();
         for (let step = 0; step < 600 && !(await store.isVisible().catch(() => false)); step += 1) {
             if (await floorQuestion.isVisible().catch(() => false)) {
                 const floor = (await snapshot(page)).level;
@@ -193,12 +194,28 @@ for (const size of SIZES) {
             }
             if (await prediction.isVisible().catch(() => false)) {
                 await expect(prediction).toContainText('In your own words: when would this kick in, and what would you notice in play?');
+                // The card says whose relics these are and what the shelf will charge (checked against the shelf below).
+                await expect(prediction.getByTestId('playtest-prediction-lead')).toHaveText(
+                    'The store is selling these relics at this stop. Before you see the shelf, tell us what you think each one does.'
+                );
+                const relicCard = prediction.locator('[data-testid^="playtest-prediction-relic-"]');
+                const relicId = ((await relicCard.getAttribute('data-testid')) ?? '').replace('playtest-prediction-relic-', '');
+                const priceTag = prediction.getByTestId(`playtest-prediction-price-${relicId}`);
+                await expect(priceTag).toHaveText(/^\d+ gold$/);
+                pricesAsked.set(relicId, (await priceTag.textContent()) ?? '');
                 if (predicted === 0) {
                     await expectDialogFits(page, prediction);
                     await expect(prediction.getByRole('button', { name: 'Save' })).toBeDisabled();
                     await prediction.getByTestId('playtest-prediction-text').fill('It makes the next match worth more gold.');
                     await expect(prediction.getByRole('button', { name: 'Save' })).toBeEnabled();
                     await shot('04-prediction');
+                    if (size.name === 'phone') {
+                        // The smallest phone the game supports: the card, its price and both actions still fit.
+                        await page.setViewportSize({ width: 360, height: 640 });
+                        await expectDialogFits(page, prediction);
+                        await shot('04-prediction-360');
+                        await page.setViewportSize({ width: size.width, height: size.height });
+                    }
                     await prediction.getByRole('button', { name: 'Save' }).click();
                 } else {
                     await prediction.getByRole('button', { name: 'Skip' }).click();
@@ -213,6 +230,11 @@ for (const size of SIZES) {
         expect(floorsAnswered.slice(0, 3)).toEqual([1, 2, 3]);
         expect(predicted, 'every new relic on the shelf was asked about').toBeGreaterThan(0);
         await shot('05-store-after-predictions');
+        for (const [id, tag] of pricesAsked) {
+            // A relic bought or rerolled away is not on the shelf any more; the ones still there carry the price the card showed.
+            const shelfPrice = store.getByTestId(`store-price-${id}`);
+            if (await shelfPrice.isVisible().catch(() => false)) await expect(shelfPrice).toHaveText(tag);
+        }
         const afterStop = await page.evaluate(async () => {
             const { useAppStore } = await import('/src/renderer/store/useAppStore.ts');
             const { run, saveData } = useAppStore.getState();

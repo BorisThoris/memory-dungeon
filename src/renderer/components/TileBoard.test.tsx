@@ -112,6 +112,27 @@ describe('TileBoard touch and click controls', () => {
         installWebGLMock();
     });
 
+    it('says so when Enter lands on a card the guided floor does not allow, and does not flip it', async () => {
+        const onTileSelect = vi.fn();
+        renderBoard({
+            board,
+            debugPeekActive: false,
+            guidedTargetTileIds: ['b1'],
+            interactive: true,
+            onTileSelect,
+            previewActive: false,
+            reduceMotion: false
+        });
+        const app = screen.getByTestId('tile-board-application');
+        fireEvent.focus(app);
+        await waitFor(() =>
+            expect(screen.getByTestId('tile-board-live-region')).toHaveTextContent(/Focus: Hidden tile/i)
+        );
+        fireEvent.keyDown(app, { key: 'Enter' });
+        expect(screen.getByTestId('tile-board-live-region')).toHaveTextContent('Flip a marked tile');
+        expect(onTileSelect).not.toHaveBeenCalled();
+    });
+
     it('mounts the canvas application when WebGL is available', () => {
         renderBoard({
             board,

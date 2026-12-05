@@ -2,6 +2,7 @@ import { useEffect, useId, useState, type ReactElement } from 'react';
 import type { RunState } from '../../shared/contracts';
 import { PLAYTEST_TEXT_MAX, type PlaytestPredictionPersisted } from '../../shared/playtest-answers';
 import { PLAYTEST_COPY } from '../copy/playtestQuestionsCopy';
+import { STORE_LOOK_COPY } from '../copy/storeLook';
 import { shelfRelicsToPredict } from './playtestShelf';
 import OverlayModal from './OverlayModal';
 import styles from './PlaytestQuestions.module.css';
@@ -47,11 +48,15 @@ const PlaytestPredictionCards = ({ run, floor, predictions, onSave, onDone }: Pl
             title={PLAYTEST_COPY.predictTitle}
         >
             <div className={styles.form}>
+                <p className={styles.lead} data-testid="playtest-prediction-lead">{PLAYTEST_COPY.predictLead}</p>
                 <p className={styles.eyebrow}>
                     {PLAYTEST_COPY.questionEyebrow} · {PLAYTEST_COPY.predictCount(index + 1, relics.length)}
                 </p>
                 <article className={styles.relic} data-testid={`playtest-prediction-relic-${relic.id}`}>
-                    <h4>{relic.title}</h4>
+                    <div className={styles.relicHead}>
+                        <h4>{relic.title}</h4>
+                        <span className={styles.price} data-testid={`playtest-prediction-price-${relic.id}`}>{STORE_LOOK_COPY.priceTag(relic.price)}</span>
+                    </div>
                     <p>{relic.body}</p>
                 </article>
                 <p className={styles.question}>{PLAYTEST_COPY.predictQuestion}</p>
