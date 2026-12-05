@@ -1365,8 +1365,8 @@
     {
       "path": "docs/product/PLAYTEST_KIT_RESEARCH_RULES.md",
       "category": "documentation",
-      "bytes": 15807,
-      "sha256": "74484351fab13e5c8a5b7e79b912bd3ee4ada99c7caa849897f48eb11c0ee67f"
+      "bytes": 15872,
+      "sha256": "304a777883d88166c051f6327fe4a7cb5c844fda10db883dc5d267d50499f81c"
     },
     {
       "path": "docs/product/playtest/INVITE.md",
@@ -4857,8 +4857,8 @@
     {
       "path": "public/og-image.jpg",
       "category": "asset",
-      "bytes": 86962,
-      "sha256": "9e146c56daacf4b2047fe126353c9e4899cae18b9cc16de848f5fa8bed2f28e8"
+      "bytes": 86936,
+      "sha256": "e04a4c40040bbfd0e1be026eb6b0d77db3ee73e9f539d796d67cde52d4567a4b"
     },
     {
       "path": "public/privacy.html",
@@ -13887,14 +13887,14 @@
     {
       "path": "src/renderer/components/TileBoard.test.tsx",
       "category": "test",
-      "bytes": 25958,
-      "sha256": "0905ad8edde6f6c777f5e7681a50676d34268ee320293275dc2eba8233530226"
+      "bytes": 26817,
+      "sha256": "dc337782b8f0e6a2874935c95ef0b51c31c2d5500a1d66479758cc804afad778"
     },
     {
       "path": "src/renderer/components/TileBoard.tsx",
       "category": "source",
-      "bytes": 150747,
-      "sha256": "7491b8800d645e6af2f88a90b9e684e34b3956456dcd8c5605f39ae571abf856"
+      "bytes": 151441,
+      "sha256": "676e9eeae8b2e393eac38fdfde3e062ce632366c748a573b0d3c91a92cd6d34d"
     },
     {
       "path": "src/renderer/components/tileBoardBreakWave.test.ts",
@@ -32857,7 +32857,7 @@
       "path": "src/renderer/components/TileBoard.test.tsx",
       "layer": "renderer",
       "role": "test",
-      "lineCount": 694,
+      "lineCount": 715,
       "imports": [
         "file:src/renderer/components/TileBoard.tsx",
         "file:src/renderer/components/tileBoardStageLayers.ts",
@@ -32873,7 +32873,7 @@
       "path": "src/renderer/components/TileBoard.tsx",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 3366,
+      "lineCount": 3380,
       "imports": [
         "file:src/renderer/audio/gameSfx.ts",
         "file:src/renderer/breakpoints.ts",
@@ -64296,8 +64296,8 @@
       "name": "default",
       "kind": "ExportAssignment",
       "file": "src/renderer/components/TileBoard.tsx",
-      "line": 3365,
-      "endLine": 3365
+      "line": 3379,
+      "endLine": 3379
     },
     {
       "id": "symbol:src/renderer/components/TileBoard.tsx#TileBoardClientRect",

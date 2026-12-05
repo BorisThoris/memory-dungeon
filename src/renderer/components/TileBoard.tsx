@@ -2325,6 +2325,20 @@ const TileBoard = forwardRef<TileBoardHandle, TileBoardProps>(function TileBoard
             else if (event.key === 'ArrowRight') dir = 'right';
             else if (event.key === 'Enter' || event.key === ' ') {
                 event.preventDefault();
+                // The guided floor lets only its marked cards flip. Say so, once per press, when the
+                // focused card is playable but not one the guide allows; a held key stays quiet.
+                if (
+                    guidedPickable.length > 0 &&
+                    guidedPickable.length < rawPickable.length &&
+                    focusedTileId &&
+                    rawPickable.includes(focusedTileId) &&
+                    !guidedPickable.includes(focusedTileId)
+                ) {
+                    if (!event.repeat) {
+                        setBoardLiveMessage(tr.s('Flip a marked tile'));
+                    }
+                    return;
+                }
                 // A resumed or replaced board can have focus before its focus-id effect commits.
                 // Confirm should still select its first legal card, as arrow navigation does.
                 handleTileSelect(focusedTileId && pickable.includes(focusedTileId) ? focusedTileId : pickable[0]!);
