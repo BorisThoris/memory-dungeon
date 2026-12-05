@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { createDefaultSaveData } from '../shared/save-data';
 import { SAVE_SCHEMA_VERSION } from '../shared/contracts';
-import { parseSaveExport, saveExportFileName, serializeSaveExport } from './saveTransfer';
+import { parseSaveExport, playtestReportFileName, saveExportFileName, serializeSaveExport } from './saveTransfer';
 
 describe('carrying a profile to another device', () => {
     it('reads back exactly what it wrote, under a dated file name', () => {
@@ -21,5 +21,12 @@ describe('carrying a profile to another device', () => {
         });
         const future = { ...createDefaultSaveData(), schemaVersion: SAVE_SCHEMA_VERSION + 1 };
         expect(parseSaveExport(serializeSaveExport(future, new Date()))).toMatchObject({ ok: false });
+    });
+});
+
+describe('the playtest report as a file', () => {
+    it("is named by the tester's own day, zero-padded", () => {
+        expect(playtestReportFileName(new Date(2026, 0, 5, 23, 59))).toBe('memory-dungeon-playtest-report-2026-01-05.txt');
+        expect(playtestReportFileName(new Date(2026, 11, 25, 0, 1))).toBe('memory-dungeon-playtest-report-2026-12-25.txt');
     });
 });

@@ -2330,6 +2330,7 @@
   "Save could not be read": "Save could not be read",
   "Save keeps failing. Keep the app open; progress and setting changes may not persist after closing. Check disk space or file permissions, close programs locking the save, then trigger another save.": "Save keeps failing. Keep the app open; progress and setting changes may not persist after closing. Check disk space or file permissions, close programs locking the save, then trigger another save.",
   "Save read failed. Started a temporary in-memory profile and paused autosave to avoid overwriting recoverable data.": "Save read failed. Started a temporary in-memory profile and paused autosave to avoid overwriting recoverable data.",
+  "Save report as a file": "Save report as a file",
   "Save system healthy.": "Save system healthy.",
   "Save warnings focus on local retry, export, or support steps; they do not blame offline play or require accounts.": "Save warnings focus on local retry, export, or support steps; they do not blame offline play or require accounts.",
   "Save write failed. Current progress remains in memory, but may not persist after closing until the next successful save.": "Save write failed. Current progress remains in memory, but may not persist after closing until the next successful save.",

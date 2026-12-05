@@ -1,5 +1,5 @@
 import { expect, test, type Locator, type Page } from '@playwright/test';
-import { mkdirSync } from 'node:fs';
+import { mkdirSync, readFileSync } from 'node:fs';
 import { expectGameplayReady, openRunMenuItem } from './playablePathHelpers';
 import { buildVisualSaveJson, gotoWithSaveAndQuery, mainMenuPlayButton } from './visualScreenHelpers';
 
@@ -307,6 +307,12 @@ for (const size of SIZES) {
         expect(text).toContain('Built around: Tallow Candle - "It lit up the neighbours, so I matched in clusters."');
         const clipboard = await page.evaluate(() => navigator.clipboard.readText());
         expect(clipboard).toBe(text);
+        // "Save report as a file": the same report as a dated .txt download, matching the text shown.
+        const save = page.getByTestId('settings-playtest-report-save');
+        await save.scrollIntoViewIfNeeded();
+        const [download] = await Promise.all([page.waitForEvent('download'), save.click()]);
+        expect(download.suggestedFilename()).toMatch(/^memory-dungeon-playtest-report-\d{4}-\d{2}-\d{2}\.txt$/u);
+        expect(readFileSync(await download.path(), 'utf8')).toBe(await box.inputValue());
         const end = page.getByTestId('settings-playtest-end');
         await end.scrollIntoViewIfNeeded();
         await shot('08-settings-end-playtest');

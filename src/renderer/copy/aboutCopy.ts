@@ -54,6 +54,7 @@ export const ABOUT_COPY = {
     playtestLead:
         tr.s('For playtests: copies a summary of your recorded runs (floors reached, relics and when they fired, whether you played again). Nothing personal is in it and nothing is sent.'),
     playtestAction: tr.s('Copy playtest report'),
+    playtestSaveAction: tr.s('Save report as a file'),
     playtestCopied: tr.s('Copied. You can paste it now.'),
     playtestCopyFailed: tr.s('Could not copy. Select the text below and copy it.'),
     playtestTextLabel: tr.s('Playtest report text')

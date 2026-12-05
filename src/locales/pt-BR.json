@@ -2333,6 +2333,7 @@
   "Save could not be read": "Não foi possível ler o save",
   "Save keeps failing. Keep the app open; progress and setting changes may not persist after closing. Check disk space or file permissions, close programs locking the save, then trigger another save.": "O save continua falhando. Mantenha o app aberto; mudanças de progresso e configurações podem não persistir ao fechar. Verifique o espaço em disco ou as permissões de arquivo, feche programas que travam o save e dispare outro salvamento.",
   "Save read failed. Started a temporary in-memory profile and paused autosave to avoid overwriting recoverable data.": "A leitura do save falhou. Foi iniciado um perfil temporário em memória e o salvamento automático foi pausado para não sobrescrever dados recuperáveis.",
+  "Save report as a file": "Salvar relatório como arquivo",
   "Save system healthy.": "Sistema de save saudável.",
   "Save warnings focus on local retry, export, or support steps; they do not blame offline play or require accounts.": "Os avisos de save focam em tentar de novo local, exportar ou passos de suporte; não culpam o jogo offline nem exigem contas.",
   "Save write failed. Current progress remains in memory, but may not persist after closing until the next successful save.": "A gravação do save falhou. O progresso atual continua na memória, mas pode não persistir ao fechar até o próximo salvamento bem-sucedido.",

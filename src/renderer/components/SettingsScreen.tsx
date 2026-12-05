@@ -43,7 +43,7 @@ import { GAMEPLAY_VISUAL_CSS_VARS } from './gameplayVisualConfig';
 import OverlayModal from './OverlayModal';
 import { ABOUT_COPY, CREDIT_GROUPS, PRIVACY_POLICY_URL, SOFTWARE_LICENCES } from '../copy/aboutCopy';
 import { buildSupportMailto, currentSupportContext } from '../supportReport';
-import { downloadSaveExport, parseSaveExport } from '../saveTransfer';
+import { downloadPlaytestReport, downloadSaveExport, parseSaveExport } from '../saveTransfer';
 import { buildPlaytestReport } from '../../shared/playtest-report';
 import { PLAYTEST_COPY } from '../copy/playtestQuestionsCopy';
 import { playtestModeOn } from '../store/playtestState';
@@ -867,6 +867,20 @@ const SettingsScreen = ({ presentation = 'page' }: SettingsScreenProps) => {
                                                     type="button"
                                                 >
                                                     {ABOUT_COPY.playtestAction}
+                                                </button>
+                                                <button
+                                                    className={styles.word}
+                                                    data-testid="settings-playtest-report-save"
+                                                    onClick={() => {
+                                                        playUiClick();
+                                                        // The same report as Copy, shown below too, so the file and the text agree.
+                                                        const report = buildPlaytestReport(saveData, { nowMs: Date.now(), currentRun: useAppStore.getState().run });
+                                                        setPlaytestReportText(report.text);
+                                                        downloadPlaytestReport(report.text);
+                                                    }}
+                                                    type="button"
+                                                >
+                                                    {ABOUT_COPY.playtestSaveAction}
                                                 </button>
                                                 {playtestOn ? (
                                                     <button

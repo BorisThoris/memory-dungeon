@@ -2336,6 +2336,7 @@
   "Save could not be read": "Не удалось прочитать сохранение",
   "Save keeps failing. Keep the app open; progress and setting changes may not persist after closing. Check disk space or file permissions, close programs locking the save, then trigger another save.": "Сохранение постоянно не удаётся. Держите приложение открытым; прогресс и изменения настроек могут не сохраниться после закрытия. Проверьте место на диске или права доступа к файлу, закройте программы, блокирующие сохранение, затем вызовите сохранение снова.",
   "Save read failed. Started a temporary in-memory profile and paused autosave to avoid overwriting recoverable data.": "Не удалось прочитать сохранение. Запущен временный профиль в памяти, автосохранение приостановлено, чтобы не перезаписать восстановимые данные.",
+  "Save report as a file": "Сохранить отчёт в файл",
   "Save system healthy.": "Система сохранения исправна.",
   "Save warnings focus on local retry, export, or support steps; they do not blame offline play or require accounts.": "Предупреждения о сохранении сосредоточены на локальном повторе, экспорте или шагах поддержки; они не винят офлайн-игру и не требуют аккаунтов.",
   "Save write failed. Current progress remains in memory, but may not persist after closing until the next successful save.": "Не удалось записать сохранение. Текущий прогресс остаётся в памяти, но может не сохраниться после закрытия до следующего успешного сохранения.",
