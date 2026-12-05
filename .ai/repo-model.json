@@ -13173,8 +13173,8 @@
     {
       "path": "src/renderer/components/PlaytestLayer.tsx",
       "category": "source",
-      "bytes": 4844,
-      "sha256": "6f3c1f5d543a3b5ddfb0e890c053d74b87a2683f7bfeb5870382aef8cfb3f25f"
+      "bytes": 4998,
+      "sha256": "5c19f0d935294ca221f4bb06d34e07bc09b88615f92830a5c1525f8a1cb02a6d"
     },
     {
       "path": "src/renderer/components/PlaytestPredictionCards.tsx",
@@ -13695,8 +13695,8 @@
     {
       "path": "src/renderer/components/SettingsScreen.tsx",
       "category": "source",
-      "bytes": 73004,
-      "sha256": "fc07f5ae47399bd211e57cc11d76f915ee6bb7d008f60041ec3e5d334968bac5"
+      "bytes": 73193,
+      "sha256": "075996fbcd0c84fa410d320998734fe3b1ba84dc78c8927eed5e487dec7775b6"
     },
     {
       "path": "src/renderer/components/shaderFirstUse.test.ts",
@@ -30769,7 +30769,7 @@
       "path": "src/renderer/components/PlaytestLayer.tsx",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 96,
+      "lineCount": 98,
       "imports": [
         "file:src/renderer/components/OverlayModal.tsx",
         "file:src/renderer/components/PlaytestRunEndQuestions.tsx",
@@ -32262,7 +32262,7 @@
       "path": "src/renderer/components/SettingsScreen.tsx",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 1111,
+      "lineCount": 1113,
       "imports": [
         "file:src/renderer/audio/uiSfx.ts",
         "file:src/renderer/breakpoints.ts",
@@ -61850,8 +61850,8 @@
       "name": "default",
       "kind": "ExportAssignment",
       "file": "src/renderer/components/PlaytestLayer.tsx",
-      "line": 95,
-      "endLine": 95
+      "line": 97,
+      "endLine": 97
     },
     {
       "id": "symbol:src/renderer/components/PlaytestPredictionCards.tsx#default",
@@ -63874,8 +63874,8 @@
       "name": "default",
       "kind": "ExportAssignment",
       "file": "src/renderer/components/SettingsScreen.tsx",
-      "line": 1110,
-      "endLine": 1110
+      "line": 1112,
+      "endLine": 1112
     },
     {
       "id": "symbol:src/renderer/components/shaderFirstUse.ts#finishShaderProgramsOffFrame",

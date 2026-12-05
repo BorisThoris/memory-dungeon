@@ -58,7 +58,9 @@ const PlaytestLayer = ({ ready }: PlaytestLayerProps): ReactElement | null => {
             {notice === 'welcome' ? (
                 <OverlayModal
                     actions={[{ label: PLAYTEST_COPY.welcomeStart, onClick: dismissPlaytestWelcome, variant: 'primary' }]}
-                    // No Escape: testers mash it through the startup intro, and one press closed this unread.
+                    // Escape is swallowed, not obeyed: testers mash it through the startup intro, and one press closed
+                    // this unread. Taking it here also keeps it from reaching the screen behind.
+                    onEscape={() => undefined}
                     testId="playtest-welcome"
                     title={PLAYTEST_COPY.welcomeTitle}
                 >

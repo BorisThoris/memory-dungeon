@@ -127,15 +127,18 @@ const SettingsScreen = ({ presentation = 'page' }: SettingsScreenProps) => {
     const [transferNote, setTransferNote] = useState<string | null>(null);
     const [playtestReportText, setPlaytestReportText] = useState<string | null>(null);
     const { copy: copyPlaytestReport, state: playtestCopyState } = useCopyToClipboard();
-    // On a phone the status and the text open below the fold, and the press seemed to do nothing: bring them into view.
-    const [playtestReportPresses, setPlaytestReportPresses] = useState(0);
+    // On a phone the status and the text open below the fold, and the press seemed to do nothing: bring them into view
+    // whenever a status shows or the text is (re)built, whichever button did it; not when the status fades back.
     const playtestReportStatusRef = useRef<HTMLParagraphElement | null>(null);
     const playtestReportTextRef = useRef<HTMLTextAreaElement | null>(null);
+    const playtestReportShownRef = useRef<string | null>(null);
     useEffect(() => {
-        if (playtestReportPresses === 0) return;
+        const textChanged = playtestReportText !== playtestReportShownRef.current;
+        playtestReportShownRef.current = playtestReportText;
+        if (playtestReportText === null || (!textChanged && playtestCopyState === 'idle')) return;
         playtestReportTextRef.current?.scrollIntoView?.({ block: 'nearest' });
         playtestReportStatusRef.current?.scrollIntoView?.({ block: 'nearest' });
-    }, [playtestReportPresses, playtestCopyState]);
+    }, [playtestReportText, playtestCopyState]);
     // The self-guided playtest (ST-8, `playtest-answers.ts`): ended here, once the report is copied.
     const playtestOn = playtestModeOn(saveData);
     const [endPlaytestConfirmOpen, setEndPlaytestConfirmOpen] = useState(false);
@@ -871,7 +874,6 @@ const SettingsScreen = ({ presentation = 'page' }: SettingsScreenProps) => {
                                                         // The run in play too: only an ended run is recorded, and a tester may copy mid-run.
                                                         const report = buildPlaytestReport(saveData, { nowMs: Date.now(), currentRun: useAppStore.getState().run });
                                                         setPlaytestReportText(report.text);
-                                                        setPlaytestReportPresses((count) => count + 1);
                                                         copyPlaytestReport(report.text);
                                                     }}
                                                     type="button"
