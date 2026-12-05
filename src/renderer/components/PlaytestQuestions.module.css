@@ -30,6 +30,28 @@
     background: color-mix(in srgb, var(--margin-paper, #f8f4f4) 4%, transparent);
 }
 
+.lead {
+    margin: 0;
+    color: var(--margin-paper-soft, #d7d3d3);
+    font-size: 0.9rem;
+    line-height: 1.4;
+}
+
+.relicHead {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.25rem 0.6rem;
+}
+
+.price {
+    color: var(--margin-gold, #e1ad66);
+    font-size: 0.85rem;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
 .relic h4 {
     margin: 0;
     color: var(--margin-paper, #f8f4f4);

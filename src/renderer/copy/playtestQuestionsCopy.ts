@@ -20,7 +20,8 @@ export const PLAYTEST_COPY = {
     normalBuildOk: tr.s('OK'),
     questionEyebrow: tr.s('Playtest question'),
     // R4, at a stop, before buying.
-    predictTitle: tr.s('Before you buy'),
+    predictTitle: tr.s('Relics for sale'),
+    predictLead: tr.s('The store is selling these relics at this stop. Before you see the shelf, tell us what you think each one does.'),
     predictCount: (index: number, total: number): string => tr`Relic ${index} of ${total}`,
     predictQuestion: tr.s('In your own words: when would this kick in, and what would you notice in play?'),
     predictLabel: tr.s('Your guess'),

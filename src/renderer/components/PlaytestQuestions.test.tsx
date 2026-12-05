@@ -7,7 +7,7 @@ import PlaytestPredictionCards from './PlaytestPredictionCards';
 import PlaytestRunEndQuestions from './PlaytestRunEndQuestions';
 
 vi.mock('./playtestShelf', () => ({
-    shelfRelicsToPredict: () => [{ id: 'tallow_candle', title: 'Tallow Candle', body: 'A test body.' }]
+    shelfRelicsToPredict: () => [{ id: 'tallow_candle', title: 'Tallow Candle', body: 'A test body.', price: 72 }]
 }));
 
 describe('the self-guided playtest dialogs (ST-8)', () => {
@@ -45,6 +45,13 @@ describe('the self-guided playtest dialogs (ST-8)', () => {
         await user.click(screen.getByRole('button', { name: 'Skip' }));
         await user.click(screen.getByRole('button', { name: 'Skip' }));
         expect(onDone).toHaveBeenCalledWith(null);
+    });
+
+    it('the guess card says the relics are the store's and shows the shelf's price, and nothing more of the row', () => {
+        render(<PlaytestPredictionCards floor={3} onDone={vi.fn()} onSave={vi.fn()} predictions={[]} run={{} as RunState} />);
+        expect(screen.getByTestId('playtest-prediction-lead')).toHaveTextContent('The store is selling these relics at this stop.');
+        expect(screen.getByTestId('playtest-prediction-price-tallow_candle')).toHaveTextContent('72 gold');
+        expect(screen.getByTestId('playtest-prediction-relic-tallow_candle')).toHaveTextContent(/^Tallow Candle72 goldA test body.$/);
     });
 
     it('a guess typed before Skip goes with the skip', async () => {
