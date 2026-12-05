@@ -5,7 +5,7 @@
     "name": "memory-dungeon",
     "trackedFileCount": 3771,
     "codeFileCount": 1589,
-    "exportedSymbolCount": 5189,
+    "exportedSymbolCount": 5190,
     "contentItemCount": 16,
     "mechanicCount": 95,
     "stateFieldCount": 181,
@@ -4305,8 +4305,8 @@
     {
       "path": "e2e/playtest-self-guided.spec.ts",
       "category": "test",
-      "bytes": 24172,
-      "sha256": "033c17a66606b71f1f3db96c189c8a9ebb89cebea78a977563aada8186e49ce6"
+      "bytes": 33016,
+      "sha256": "e32b98a90b83efaff2318f415d6f6b7a9a281ef79cbe797bf0440f8c240d6e0c"
     },
     {
       "path": "e2e/playtest.spec.ts",
@@ -4857,8 +4857,8 @@
     {
       "path": "public/og-image.jpg",
       "category": "asset",
-      "bytes": 87017,
-      "sha256": "1fc58f708ca145eb6d08caffcbd2644dadb787009f2283fc9685b536b06cf3ef"
+      "bytes": 87006,
+      "sha256": "8a20d6875f79fe81790315cf4fe725b450c22e2afc7d8dadd31113c9ad42dd6a"
     },
     {
       "path": "public/privacy.html",
@@ -5763,8 +5763,8 @@
     {
       "path": "scripts/i18n/sources.json",
       "category": "script",
-      "bytes": 255787,
-      "sha256": "67dce95e61f5f57629d36d9631a5083f8aa44db7fa3294984ae93435625d1e29"
+      "bytes": 255324,
+      "sha256": "8890c2dffc9c2ea3a076070d900ddf56994447e912e8d310cce44108839635b9"
     },
     {
       "path": "scripts/mechanic-accountability.ts",
@@ -6381,44 +6381,44 @@
     {
       "path": "src/locales/de.json",
       "category": "source",
-      "bytes": 408175,
-      "sha256": "8ee73750da33651677a1718b6472b98a87e51acc938e96915eacdf3edd55496c"
+      "bytes": 407511,
+      "sha256": "43ac784d7a9cb1c46af887b8422f3dc18453f1a482ee4ba6c271a2266288d791"
     },
     {
       "path": "src/locales/en.json",
       "category": "source",
-      "bytes": 376515,
-      "sha256": "0aac38da912e8ae93b19f3cccadc597cd1e586bc203ef2885392a75e13cfb0a4"
+      "bytes": 375929,
+      "sha256": "eb9a818fc9a67c5c5f0019253516256e0cb56ad6a3677dcba3a53871c1d36ec2"
     },
     {
       "path": "src/locales/es.json",
       "category": "source",
-      "bytes": 410273,
-      "sha256": "f6637c7ca247eba672892900c8fb2f4da564af75f26325807000b7ca25f4acea"
+      "bytes": 409624,
+      "sha256": "305a74e011f79ec2ee0062592cd9d47b5ec801a7231fd75593af21a0ae6bde8b"
     },
     {
       "path": "src/locales/fr.json",
       "category": "source",
-      "bytes": 419283,
-      "sha256": "5a914172422bd712539f80501e299af93aeb83a54898f1b59b8f9580d514079b"
+      "bytes": 418648,
+      "sha256": "854c854bd925b410bcde350787706a0850e67f69a80c65ff84ce6255436afca5"
     },
     {
       "path": "src/locales/pt-BR.json",
       "category": "source",
-      "bytes": 408235,
-      "sha256": "629055f8a79e77ab949e3e498578ff97c0e7af08f77480b696ce5f223ea5d69c"
+      "bytes": 407586,
+      "sha256": "336f4f3c1df1e672353e889f7f9c25f293fa3c69a3058efcaea5e87b3d7eccc8"
     },
     {
       "path": "src/locales/ru.json",
       "category": "source",
-      "bytes": 541613,
-      "sha256": "dc35d9ef7f0b6f0eea5920686e77d8e6c61a4a759585a8c7f70fefad6cc081fe"
+      "bytes": 540782,
+      "sha256": "6d99e436cfc343dedebe3e8262aa843e929e16efd111b436e9d2146e1f779f21"
     },
     {
       "path": "src/locales/zh-Hans.json",
       "category": "source",
-      "bytes": 373991,
-      "sha256": "13cda643b277ba6f608b087d24debf78d016d041e4c525f2e8c3eface2e0a9fc"
+      "bytes": 373399,
+      "sha256": "b0053cac00f3cf12513095a25757c45c5dcb90829ca1020e901c2fba0734069b"
     },
     {
       "path": "src/main/app-protocol.test.ts",
@@ -12597,14 +12597,14 @@
     {
       "path": "src/renderer/components/FlashingLightsNotice.test.tsx",
       "category": "test",
-      "bytes": 2205,
-      "sha256": "c506b510ad4124a59ba3fb17e028ad3eec5d8eff697969b7c0f5d1fc32ec1cd2"
+      "bytes": 2986,
+      "sha256": "364bd10835f565a32a63a450e3bf82239aab1eef035f387b139bb4863d3ac1e0"
     },
     {
       "path": "src/renderer/components/FlashingLightsNotice.tsx",
       "category": "source",
-      "bytes": 2492,
-      "sha256": "207924291306c4a467d0aa91110f0e188deaa108806e558e4707d82cb64c3e08"
+      "bytes": 3175,
+      "sha256": "d57c4104dbd3ac62c22fdace7d17edeb41208bb6e59bf93fb4da9e941e39171f"
     },
     {
       "path": "src/renderer/components/flipFlameTrail.test.ts",
@@ -12753,8 +12753,8 @@
     {
       "path": "src/renderer/components/GameScreen.module.css",
       "category": "source",
-      "bytes": 58783,
-      "sha256": "767b2acef51d41b5315615732095def179e3f270ab64f634bd36dba1ed6d9d45"
+      "bytes": 59205,
+      "sha256": "3e4c870d5644a09d3c87f45c0d18cbcddf20d66f7e8a618ff53ccaef7a4e47fa"
     },
     {
       "path": "src/renderer/components/GameScreen.test.tsx",
@@ -13173,8 +13173,8 @@
     {
       "path": "src/renderer/components/PlaytestLayer.tsx",
       "category": "source",
-      "bytes": 4922,
-      "sha256": "2e9c7ed7a0eba8b2021f3746b532a4849f284cddef7301f91ce57e3c7a03fa82"
+      "bytes": 7360,
+      "sha256": "2880a7928e623e02e2330662cc111b7da86627a7f5bf25f78aff90285eaccc54"
     },
     {
       "path": "src/renderer/components/PlaytestPredictionCards.tsx",
@@ -13185,8 +13185,8 @@
     {
       "path": "src/renderer/components/PlaytestQuestions.module.css",
       "category": "source",
-      "bytes": 5071,
-      "sha256": "9dc2d5aaa2365641c4b97235a3703746232a3f70a15f13213cd4106bd09c57b7"
+      "bytes": 5479,
+      "sha256": "aecba411a414a30c62d56bb9947fdc2a16e5e5f7be3a1d2485b62bc58152aa07"
     },
     {
       "path": "src/renderer/components/PlaytestQuestions.test.tsx",
@@ -18825,14 +18825,14 @@
     {
       "path": "src/shared/profile-summary.test.ts",
       "category": "test",
-      "bytes": 5026,
-      "sha256": "77d757140891624a9acd7761c1715efab55d699b5b2f63a7a83628e248c0901f"
+      "bytes": 5905,
+      "sha256": "eb8c9e0014f72da8ce93afaba30ba5bfeeab3cfa5a6b113b4e1daa21a5beba48"
     },
     {
       "path": "src/shared/profile-summary.ts",
       "category": "source",
-      "bytes": 9036,
-      "sha256": "3d0ff274b52fe61e18bf34d8c8469ec61b122654202aa2efcf60153b9a525d90"
+      "bytes": 9356,
+      "sha256": "74f46b5861a29e85396be9236b055e4c7f944327a62e13e33131d11dd322889b"
     },
     {
       "path": "src/shared/qa/regPhase5Hardening.test.ts",
@@ -19263,14 +19263,14 @@
     {
       "path": "src/shared/run-history.test.ts",
       "category": "test",
-      "bytes": 5368,
-      "sha256": "98379fac3e19249fff2446fe4db2fa4834a94a0bb87c25959156cd8312d40d80"
+      "bytes": 3361,
+      "sha256": "a62685d86ba257e82142861b8dd85d8f726e5814bcb078d2b79a8ce95a9d8891"
     },
     {
       "path": "src/shared/run-history.ts",
       "category": "source",
-      "bytes": 8911,
-      "sha256": "f82c15fa793f5635d74b729dcb9006322488d195b804692dcd36334ffe74f7f5"
+      "bytes": 6968,
+      "sha256": "9550adb6fe3eb31f0d9b4d3b3aa436aaa33315df794c1b5769b76c748e7a126b"
     },
     {
       "path": "src/shared/run-inventory-contracts.ts",
@@ -29109,7 +29109,7 @@
       "path": "src/renderer/components/FlashingLightsNotice.test.tsx",
       "layer": "renderer",
       "role": "test",
-      "lineCount": 43,
+      "lineCount": 56,
       "imports": [
         "file:src/renderer/components/FlashingLightsNotice.tsx",
         "file:src/renderer/copy/flashingLightsCopy.ts",
@@ -29124,13 +29124,15 @@
       "path": "src/renderer/components/FlashingLightsNotice.tsx",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 64,
+      "lineCount": 74,
       "imports": [
         "file:src/renderer/copy/flashingLightsCopy.ts",
         "file:src/renderer/store/useAppStore.ts"
       ],
       "exports": [
-        "symbol:src/renderer/components/FlashingLightsNotice.tsx#default"
+        "symbol:src/renderer/components/FlashingLightsNotice.tsx#default",
+        "symbol:src/renderer/components/FlashingLightsNotice.tsx#flashingNoticeDue",
+        "symbol:src/renderer/components/FlashingLightsNotice.tsx#rememberFlashingNotice"
       ],
       "testedBy": [
         "file:src/renderer/components/FlashingLightsNotice.test.tsx"
@@ -30769,10 +30771,12 @@
       "path": "src/renderer/components/PlaytestLayer.tsx",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 98,
+      "lineCount": 138,
       "imports": [
+        "file:src/renderer/components/FlashingLightsNotice.tsx",
         "file:src/renderer/components/OverlayModal.tsx",
         "file:src/renderer/components/PlaytestRunEndQuestions.tsx",
+        "file:src/renderer/copy/flashingLightsCopy.ts",
         "file:src/renderer/copy/playtestQuestionsCopy.ts",
         "file:src/renderer/store/playtestState.ts",
         "file:src/renderer/store/useAppStore.ts",
@@ -48919,7 +48923,7 @@
       "path": "src/shared/profile-summary.test.ts",
       "layer": "shared",
       "role": "test",
-      "lineCount": 111,
+      "lineCount": 125,
       "imports": [
         "file:src/shared/feature-flags.ts",
         "file:src/shared/profile-summary.ts",
@@ -48933,7 +48937,7 @@
       "path": "src/shared/profile-summary.ts",
       "layer": "shared",
       "role": "production",
-      "lineCount": 192,
+      "lineCount": 194,
       "imports": [
         "file:src/shared/contracts.ts",
         "file:src/shared/cosmetics.ts",
@@ -48944,7 +48948,6 @@
         "file:src/shared/honorUnlocks.ts",
         "file:src/shared/i18n.ts",
         "file:src/shared/meta-progression.ts",
-        "file:src/shared/run-history.ts",
         "file:src/shared/run-number-guards.ts"
       ],
       "exports": [
@@ -50670,12 +50673,11 @@
       "path": "src/shared/run-history.test.ts",
       "layer": "shared",
       "role": "test",
-      "lineCount": 135,
+      "lineCount": 81,
       "imports": [
         "file:src/shared/contracts.ts",
         "file:src/shared/game-core.ts",
-        "file:src/shared/run-history.ts",
-        "file:src/shared/save-data.ts"
+        "file:src/shared/run-history.ts"
       ],
       "exports": [],
       "testedBy": []
@@ -50685,7 +50687,7 @@
       "path": "src/shared/run-history.ts",
       "layer": "shared",
       "role": "production",
-      "lineCount": 243,
+      "lineCount": 191,
       "imports": [
         "file:src/shared/contracts.ts",
         "file:src/shared/i18n.ts",
@@ -50696,7 +50698,6 @@
         "symbol:src/shared/run-history.ts#buildRunHistoryEntry",
         "symbol:src/shared/run-history.ts#buildRunHistoryExportString",
         "symbol:src/shared/run-history.ts#buildRunJournalEntry",
-        "symbol:src/shared/run-history.ts#buildRunJournalRowsFromSave",
         "symbol:src/shared/run-history.ts#buildRunReplayLink",
         "symbol:src/shared/run-history.ts#buildRunShareKey",
         "symbol:src/shared/run-history.ts#RunHistoryBuildSnapshot",
@@ -51699,7 +51700,6 @@
         "file:src/shared/release-checklist.test.ts",
         "file:src/shared/replay-record.test.ts",
         "file:src/shared/run-history-log.test.ts",
-        "file:src/shared/run-history.test.ts",
         "file:src/shared/run-mode-catalog.test.ts",
         "file:src/shared/run-settings-rules.test.ts",
         "file:src/shared/run-summary-rules.test.ts",
@@ -60417,8 +60417,24 @@
       "name": "default",
       "kind": "ExportAssignment",
       "file": "src/renderer/components/FlashingLightsNotice.tsx",
-      "line": 63,
-      "endLine": 63
+      "line": 73,
+      "endLine": 73
+    },
+    {
+      "id": "symbol:src/renderer/components/FlashingLightsNotice.tsx#flashingNoticeDue",
+      "name": "flashingNoticeDue",
+      "kind": "value",
+      "file": "src/renderer/components/FlashingLightsNotice.tsx",
+      "line": 32,
+      "endLine": 32
+    },
+    {
+      "id": "symbol:src/renderer/components/FlashingLightsNotice.tsx#rememberFlashingNotice",
+      "name": "rememberFlashingNotice",
+      "kind": "value",
+      "file": "src/renderer/components/FlashingLightsNotice.tsx",
+      "line": 23,
+      "endLine": 29
     },
     {
       "id": "symbol:src/renderer/components/flipFlameTrail.ts#FLIP_FLAME_BASE",
@@ -61873,8 +61889,8 @@
       "name": "default",
       "kind": "ExportAssignment",
       "file": "src/renderer/components/PlaytestLayer.tsx",
-      "line": 97,
-      "endLine": 97
+      "line": 137,
+      "endLine": 137
     },
     {
       "id": "symbol:src/renderer/components/PlaytestPredictionCards.tsx#default",
@@ -85977,56 +85993,56 @@
       "name": "buildProfileSaveShellSummary",
       "kind": "value",
       "file": "src/shared/profile-summary.ts",
-      "line": 54,
-      "endLine": 86
+      "line": 53,
+      "endLine": 88
     },
     {
       "id": "symbol:src/shared/profile-summary.ts#CloudSyncState",
       "name": "CloudSyncState",
       "kind": "type",
       "file": "src/shared/profile-summary.ts",
-      "line": 13,
-      "endLine": 13
+      "line": 12,
+      "endLine": 12
     },
     {
       "id": "symbol:src/shared/profile-summary.ts#getProfileSummaryRows",
       "name": "getProfileSummaryRows",
       "kind": "value",
       "file": "src/shared/profile-summary.ts",
-      "line": 114,
-      "endLine": 152
+      "line": 116,
+      "endLine": 154
     },
     {
       "id": "symbol:src/shared/profile-summary.ts#getSaveTrustRows",
       "name": "getSaveTrustRows",
       "kind": "value",
       "file": "src/shared/profile-summary.ts",
-      "line": 154,
-      "endLine": 191
+      "line": 156,
+      "endLine": 193
     },
     {
       "id": "symbol:src/shared/profile-summary.ts#ProfileSaveShellSummary",
       "name": "ProfileSaveShellSummary",
       "kind": "interface",
       "file": "src/shared/profile-summary.ts",
-      "line": 15,
-      "endLine": 38
+      "line": 14,
+      "endLine": 37
     },
     {
       "id": "symbol:src/shared/profile-summary.ts#ProfileSummaryRow",
       "name": "ProfileSummaryRow",
       "kind": "interface",
       "file": "src/shared/profile-summary.ts",
-      "line": 40,
-      "endLine": 45
+      "line": 39,
+      "endLine": 44
     },
     {
       "id": "symbol:src/shared/profile-summary.ts#SaveTrustRow",
       "name": "SaveTrustRow",
       "kind": "interface",
       "file": "src/shared/profile-summary.ts",
-      "line": 47,
-      "endLine": 52
+      "line": 46,
+      "endLine": 51
     },
     {
       "id": "symbol:src/shared/qa/regPhase5Hardening.ts#REG027_VISUAL_BASELINE_EPOCH",
@@ -89169,48 +89185,40 @@
       "name": "buildRunHistoryEntry",
       "kind": "value",
       "file": "src/shared/run-history.ts",
-      "line": 108,
-      "endLine": 166
+      "line": 90,
+      "endLine": 148
     },
     {
       "id": "symbol:src/shared/run-history.ts#buildRunHistoryExportString",
       "name": "buildRunHistoryExportString",
       "kind": "value",
       "file": "src/shared/run-history.ts",
-      "line": 227,
-      "endLine": 242
+      "line": 175,
+      "endLine": 190
     },
     {
       "id": "symbol:src/shared/run-history.ts#buildRunJournalEntry",
       "name": "buildRunJournalEntry",
       "kind": "value",
       "file": "src/shared/run-history.ts",
-      "line": 175,
-      "endLine": 190
-    },
-    {
-      "id": "symbol:src/shared/run-history.ts#buildRunJournalRowsFromSave",
-      "name": "buildRunJournalRowsFromSave",
-      "kind": "value",
-      "file": "src/shared/run-history.ts",
-      "line": 192,
-      "endLine": 225
+      "line": 158,
+      "endLine": 173
     },
     {
       "id": "symbol:src/shared/run-history.ts#buildRunReplayLink",
       "name": "buildRunReplayLink",
       "kind": "value",
       "file": "src/shared/run-history.ts",
-      "line": 106,
-      "endLine": 106
+      "line": 88,
+      "endLine": 88
     },
     {
       "id": "symbol:src/shared/run-history.ts#buildRunShareKey",
       "name": "buildRunShareKey",
       "kind": "value",
       "file": "src/shared/run-history.ts",
-      "line": 86,
-      "endLine": 104
+      "line": 68,
+      "endLine": 86
     },
     {
       "id": "symbol:src/shared/run-history.ts#RunHistoryBuildSnapshot",
@@ -108269,6 +108277,18 @@
       "id": "exports:src/renderer/components/FlashingLightsNotice.tsx->symbol:src/renderer/components/FlashingLightsNotice.tsx#default",
       "source": "file:src/renderer/components/FlashingLightsNotice.tsx",
       "target": "symbol:src/renderer/components/FlashingLightsNotice.tsx#default",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/components/FlashingLightsNotice.tsx->symbol:src/renderer/components/FlashingLightsNotice.tsx#flashingNoticeDue",
+      "source": "file:src/renderer/components/FlashingLightsNotice.tsx",
+      "target": "symbol:src/renderer/components/FlashingLightsNotice.tsx#flashingNoticeDue",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/components/FlashingLightsNotice.tsx->symbol:src/renderer/components/FlashingLightsNotice.tsx#rememberFlashingNotice",
+      "source": "file:src/renderer/components/FlashingLightsNotice.tsx",
+      "target": "symbol:src/renderer/components/FlashingLightsNotice.tsx#rememberFlashingNotice",
       "kind": "exports"
     },
     {
@@ -129848,12 +129868,6 @@
       "kind": "exports"
     },
     {
-      "id": "exports:src/shared/run-history.ts->symbol:src/shared/run-history.ts#buildRunJournalRowsFromSave",
-      "source": "file:src/shared/run-history.ts",
-      "target": "symbol:src/shared/run-history.ts#buildRunJournalRowsFromSave",
-      "kind": "exports"
-    },
-    {
       "id": "exports:src/shared/run-history.ts->symbol:src/shared/run-history.ts#buildRunReplayLink",
       "source": "file:src/shared/run-history.ts",
       "target": "symbol:src/shared/run-history.ts#buildRunReplayLink",
@@ -146377,6 +146391,12 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/renderer/components/PlaytestLayer.tsx->src/renderer/components/FlashingLightsNotice.tsx",
+      "source": "file:src/renderer/components/PlaytestLayer.tsx",
+      "target": "file:src/renderer/components/FlashingLightsNotice.tsx",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/renderer/components/PlaytestLayer.tsx->src/renderer/components/OverlayModal.tsx",
       "source": "file:src/renderer/components/PlaytestLayer.tsx",
       "target": "file:src/renderer/components/OverlayModal.tsx",
@@ -146386,6 +146406,12 @@
       "id": "imports:src/renderer/components/PlaytestLayer.tsx->src/renderer/components/PlaytestRunEndQuestions.tsx",
       "source": "file:src/renderer/components/PlaytestLayer.tsx",
       "target": "file:src/renderer/components/PlaytestRunEndQuestions.tsx",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/PlaytestLayer.tsx->src/renderer/copy/flashingLightsCopy.ts",
+      "source": "file:src/renderer/components/PlaytestLayer.tsx",
+      "target": "file:src/renderer/copy/flashingLightsCopy.ts",
       "kind": "imports"
     },
     {
@@ -165829,12 +165855,6 @@
       "kind": "imports"
     },
     {
-      "id": "imports:src/shared/profile-summary.ts->src/shared/run-history.ts",
-      "source": "file:src/shared/profile-summary.ts",
-      "target": "file:src/shared/run-history.ts",
-      "kind": "imports"
-    },
-    {
       "id": "imports:src/shared/profile-summary.ts->src/shared/run-number-guards.ts",
       "source": "file:src/shared/profile-summary.ts",
       "target": "file:src/shared/run-number-guards.ts",
@@ -167944,12 +167964,6 @@
       "id": "imports:src/shared/run-history.test.ts->src/shared/run-history.ts",
       "source": "file:src/shared/run-history.test.ts",
       "target": "file:src/shared/run-history.ts",
-      "kind": "imports"
-    },
-    {
-      "id": "imports:src/shared/run-history.test.ts->src/shared/save-data.ts",
-      "source": "file:src/shared/run-history.test.ts",
-      "target": "file:src/shared/save-data.ts",
       "kind": "imports"
     },
     {
@@ -187385,12 +187399,6 @@
       "id": "tested_by:src/shared/save-data.ts->file:src/shared/run-history-log.test.ts",
       "source": "file:src/shared/save-data.ts",
       "target": "file:src/shared/run-history-log.test.ts",
-      "kind": "tested_by"
-    },
-    {
-      "id": "tested_by:src/shared/save-data.ts->file:src/shared/run-history.test.ts",
-      "source": "file:src/shared/save-data.ts",
-      "target": "file:src/shared/run-history.test.ts",
       "kind": "tested_by"
     },
     {
