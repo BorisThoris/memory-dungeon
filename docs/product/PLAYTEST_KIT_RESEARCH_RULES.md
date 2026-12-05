@@ -119,7 +119,8 @@ Run 1 - 2026-12-03 13:40 UTC - rules 116 - reached floor 4 - ran out of misses
 **Bar:** 80% of predictions correct after one reading.
 
 1. At the player's first stop, before they buy, point at each of the three relics on the shelf in turn and ask:
-   "Without buying it, what do you think this does in play? When would you see it work?"
+   "In your own words: when would this kick in, and what would you notice in play?" (the same wording as the
+   self-guided card; ask it before they buy)
 2. Score each answer **right** (names the trigger and the effect), **half** (one of the two) or **wrong**.
 3. Repeat at the second stop for any relic not yet seen.
 
