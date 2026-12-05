@@ -2329,6 +2329,7 @@
   "Save could not be read": "Spielstand konnte nicht gelesen werden",
   "Save keeps failing. Keep the app open; progress and setting changes may not persist after closing. Check disk space or file permissions, close programs locking the save, then trigger another save.": "Das Speichern schlägt weiter fehl. Lass die App offen; Fortschritt und Einstellungsänderungen bleiben nach dem Schließen womöglich nicht erhalten. Prüfe Speicherplatz oder Dateiberechtigungen, schließe Programme, die den Spielstand sperren, und löse dann ein weiteres Speichern aus.",
   "Save read failed. Started a temporary in-memory profile and paused autosave to avoid overwriting recoverable data.": "Das Lesen des Spielstands schlug fehl. Ein temporäres Profil im Speicher wurde gestartet und das Autospeichern pausiert, um wiederherstellbare Daten nicht zu überschreiben.",
+  "Save report as a file": "Bericht als Datei speichern",
   "Save system healthy.": "Speichersystem gesund.",
   "Save warnings focus on local retry, export, or support steps; they do not blame offline play or require accounts.": "Speicherwarnungen konzentrieren sich auf lokales Wiederholen, Export oder Support-Schritte; sie geben dem Offline-Spiel keine Schuld und verlangen keine Konten.",
   "Save write failed. Current progress remains in memory, but may not persist after closing until the next successful save.": "Das Schreiben des Spielstands schlug fehl. Der aktuelle Fortschritt bleibt im Speicher, bleibt aber nach dem Schließen womöglich bis zum nächsten erfolgreichen Speichern nicht erhalten.",

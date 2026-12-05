@@ -5,11 +5,11 @@
     "name": "memory-dungeon",
     "trackedFileCount": 3770,
     "codeFileCount": 1588,
-    "exportedSymbolCount": 5179,
+    "exportedSymbolCount": 5182,
     "contentItemCount": 16,
     "mechanicCount": 95,
     "stateFieldCount": 181,
-    "relationshipCount": 14578
+    "relationshipCount": 14581
   },
   "inventory": [
     {
@@ -1371,8 +1371,8 @@
     {
       "path": "docs/product/playtest/INVITE.md",
       "category": "documentation",
-      "bytes": 2553,
-      "sha256": "6861e8d5005b5bd40989088f7835282b4aa2027eb0ed5a0200772858304a0b48"
+      "bytes": 2610,
+      "sha256": "d374efab74429ceb269ea483741b96a152cc4a40e33c29946bf39a03fe6c77f3"
     },
     {
       "path": "docs/product/playtest/P01.sheet.template.json",
@@ -4305,8 +4305,8 @@
     {
       "path": "e2e/playtest-self-guided.spec.ts",
       "category": "test",
-      "bytes": 19704,
-      "sha256": "ce5720777993ce2bcf8033b8dd2d47cedde3650f14f7a49826d548af63e78d09"
+      "bytes": 20235,
+      "sha256": "1b23c7ba908a1521050d341ef9b5663c6cc5db69d1d1c7c82a9026b4c05dd21e"
     },
     {
       "path": "e2e/playtest.spec.ts",
@@ -5763,8 +5763,8 @@
     {
       "path": "scripts/i18n/sources.json",
       "category": "script",
-      "bytes": 255589,
-      "sha256": "c97f65a0e6209a7373d73e853f5841384eae2eba0105e76285515da44175a8dc"
+      "bytes": 255632,
+      "sha256": "29bc19e81cf407de5f45de419a79227e4f7d3a5e2ad8a68a1e5cd685c4274602"
     },
     {
       "path": "scripts/mechanic-accountability.ts",
@@ -6381,44 +6381,44 @@
     {
       "path": "src/locales/de.json",
       "category": "source",
-      "bytes": 407825,
-      "sha256": "4fd8cbd805d8debbce668503ad30745366d3bbf5a43613babfc6b6bd9b839572"
+      "bytes": 407883,
+      "sha256": "278f83b10246dda6d3b2ff42a1f0795f439f1168ad921b34618b39377f7ad25d"
     },
     {
       "path": "src/locales/en.json",
       "category": "source",
-      "bytes": 376187,
-      "sha256": "42fe7fc72659cedd3983ca8616836fd00fbc17b8b14e0c324aec60ee668ab409"
+      "bytes": 376239,
+      "sha256": "3546386f30a000885b59f4d067c3b77aba46de1b55e0b5344a7988385c961e72"
     },
     {
       "path": "src/locales/es.json",
       "category": "source",
-      "bytes": 409910,
-      "sha256": "d144c3f1f863de0801fa3f783d0f39fe579f80bc6adf0ccb1d600ae45bebc505"
+      "bytes": 409972,
+      "sha256": "5ff64553e9ce4d5ba4bbdae319ddeb115f2107b24fc41757c06765d3a4de3fa3"
     },
     {
       "path": "src/locales/fr.json",
       "category": "source",
-      "bytes": 418906,
-      "sha256": "0e7e809d65498bbf65845043e2de419ebfa8867ce71c47c4e5b51643193d2c8e"
+      "bytes": 418979,
+      "sha256": "b136c0f0dc033945bf813ddcaf4b57582368b677759f7c40bbf86be18f9cde7f"
     },
     {
       "path": "src/locales/pt-BR.json",
       "category": "source",
-      "bytes": 407873,
-      "sha256": "2fe1886b3a233697116b7337239d981cdbe3f506df1f5ea129e62a4315b71182"
+      "bytes": 407934,
+      "sha256": "11132a8806461c1546ed0ed25488b83dacf8b70dfa086f6d9b8a1f18ce43e804"
     },
     {
       "path": "src/locales/ru.json",
       "category": "source",
-      "bytes": 541135,
-      "sha256": "2623196a5a37c7396b4bf5c0e68897bc8626c96bb6bbe49cdcb4f183044c8e2c"
+      "bytes": 541207,
+      "sha256": "1c5b6d7025296dba173cc0cc098996c74d0c9e88870a6314ab1236e03a92e583"
     },
     {
       "path": "src/locales/zh-Hans.json",
       "category": "source",
-      "bytes": 373655,
-      "sha256": "382c8e62b3082164dc4de52c6002091357829591aa5d550f6bf5f0dff1db5fe0"
+      "bytes": 373710,
+      "sha256": "8ec89529c05e1ffc272a767f5271455d8c6ce648bce365cc51268959b680ef1a"
     },
     {
       "path": "src/main/app-protocol.test.ts",
@@ -13689,8 +13689,8 @@
     {
       "path": "src/renderer/components/SettingsScreen.tsx",
       "category": "source",
-      "bytes": 72148,
-      "sha256": "3e6ac05b1092caaf88d16303f98dbc79496196b06ff3fc67b43eef3d1f92f0a3"
+      "bytes": 73336,
+      "sha256": "e1123bb0802bd5f0ec0dc5ef958e559bff7929a8745d95f193d137d4717e0593"
     },
     {
       "path": "src/renderer/components/shaderFirstUse.test.ts",
@@ -14811,8 +14811,8 @@
     {
       "path": "src/renderer/copy/aboutCopy.ts",
       "category": "source",
-      "bytes": 6438,
-      "sha256": "b65a8b9a7cf140f2c6cd2c2ad85fb8de28d8ea2672e957f88c1462d534ed217e"
+      "bytes": 6493,
+      "sha256": "a8edaf71e172e18964a424f365967ef082e0fb92ee5aee138ed6cce3dbc91acb"
     },
     {
       "path": "src/renderer/copy/anchorBeat.test.ts",
@@ -15945,14 +15945,14 @@
     {
       "path": "src/renderer/saveTransfer.test.ts",
       "category": "test",
-      "bytes": 1543,
-      "sha256": "ddb01fe1ec37ed3c47e397e216df1c01df6136b126b0920e38ec241755d93de0"
+      "bytes": 1942,
+      "sha256": "b03ae9f6a513f20589dd32f236ee227cef4bb3f8d24094a48324ea73b031d80d"
     },
     {
       "path": "src/renderer/saveTransfer.ts",
       "category": "source",
-      "bytes": 3204,
-      "sha256": "7559f154491d5abf468c1d01a915f4cd43ed3564227f9e469f70bbe719c70c74"
+      "bytes": 4013,
+      "sha256": "a0d86c53fd775bc80aa44335ec89f18e4f116821b64e0cabe1e27539d11d2bb7"
     },
     {
       "path": "src/renderer/serviceWorker.test.ts",
@@ -32233,7 +32233,7 @@
       "path": "src/renderer/components/SettingsScreen.tsx",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 1100,
+      "lineCount": 1114,
       "imports": [
         "file:src/renderer/audio/uiSfx.ts",
         "file:src/renderer/breakpoints.ts",
@@ -35701,7 +35701,7 @@
       "path": "src/renderer/copy/aboutCopy.ts",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 110,
+      "lineCount": 111,
       "imports": [
         "file:src/shared/i18n.ts"
       ],
@@ -38711,7 +38711,7 @@
       "path": "src/renderer/saveTransfer.test.ts",
       "layer": "renderer",
       "role": "test",
-      "lineCount": 26,
+      "lineCount": 33,
       "imports": [
         "file:src/renderer/saveTransfer.ts",
         "file:src/shared/contracts.ts",
@@ -38725,16 +38725,19 @@
       "path": "src/renderer/saveTransfer.ts",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 65,
+      "lineCount": 81,
       "imports": [
         "file:src/shared/contracts.ts",
         "file:src/shared/i18n.ts",
         "file:src/shared/save-data.ts"
       ],
       "exports": [
+        "symbol:src/renderer/saveTransfer.ts#downloadPlaytestReport",
         "symbol:src/renderer/saveTransfer.ts#downloadSaveExport",
+        "symbol:src/renderer/saveTransfer.ts#downloadTextFile",
         "symbol:src/renderer/saveTransfer.ts#ImportedSave",
         "symbol:src/renderer/saveTransfer.ts#parseSaveExport",
+        "symbol:src/renderer/saveTransfer.ts#playtestReportFileName",
         "symbol:src/renderer/saveTransfer.ts#SAVE_EXPORT_KIND",
         "symbol:src/renderer/saveTransfer.ts#saveExportFileName",
         "symbol:src/renderer/saveTransfer.ts#serializeSaveExport"
@@ -63828,8 +63831,8 @@
       "name": "default",
       "kind": "ExportAssignment",
       "file": "src/renderer/components/SettingsScreen.tsx",
-      "line": 1099,
-      "endLine": 1099
+      "line": 1113,
+      "endLine": 1113
     },
     {
       "id": "symbol:src/renderer/components/shaderFirstUse.ts#finishShaderProgramsOffFrame",
@@ -67701,15 +67704,15 @@
       "kind": "value",
       "file": "src/renderer/copy/aboutCopy.ts",
       "line": 24,
-      "endLine": 60
+      "endLine": 61
     },
     {
       "id": "symbol:src/renderer/copy/aboutCopy.ts#CREDIT_GROUPS",
       "name": "CREDIT_GROUPS",
       "kind": "value",
       "file": "src/renderer/copy/aboutCopy.ts",
-      "line": 62,
-      "endLine": 94
+      "line": 63,
+      "endLine": 95
     },
     {
       "id": "symbol:src/renderer/copy/aboutCopy.ts#CreditGroup",
@@ -67740,8 +67743,8 @@
       "name": "SOFTWARE_LICENCES",
       "kind": "value",
       "file": "src/renderer/copy/aboutCopy.ts",
-      "line": 97,
-      "endLine": 109
+      "line": 98,
+      "endLine": 110
     },
     {
       "id": "symbol:src/renderer/copy/anchorBeat.ts#ANCHOR_CLAIMED_ANNOUNCEMENT",
@@ -70848,8 +70851,24 @@
       "endLine": 41
     },
     {
+      "id": "symbol:src/renderer/saveTransfer.ts#downloadPlaytestReport",
+      "name": "downloadPlaytestReport",
+      "kind": "value",
+      "file": "src/renderer/saveTransfer.ts",
+      "line": 79,
+      "endLine": 80
+    },
+    {
       "id": "symbol:src/renderer/saveTransfer.ts#downloadSaveExport",
       "name": "downloadSaveExport",
+      "kind": "value",
+      "file": "src/renderer/saveTransfer.ts",
+      "line": 67,
+      "endLine": 68
+    },
+    {
+      "id": "symbol:src/renderer/saveTransfer.ts#downloadTextFile",
+      "name": "downloadTextFile",
       "kind": "value",
       "file": "src/renderer/saveTransfer.ts",
       "line": 54,
@@ -70870,6 +70889,14 @@
       "file": "src/renderer/saveTransfer.ts",
       "line": 22,
       "endLine": 51
+    },
+    {
+      "id": "symbol:src/renderer/saveTransfer.ts#playtestReportFileName",
+      "name": "playtestReportFileName",
+      "kind": "value",
+      "file": "src/renderer/saveTransfer.ts",
+      "line": 74,
+      "endLine": 77
     },
     {
       "id": "symbol:src/renderer/saveTransfer.ts#SAVE_EXPORT_KIND",
@@ -115999,9 +116026,21 @@
       "kind": "exports"
     },
     {
+      "id": "exports:src/renderer/saveTransfer.ts->symbol:src/renderer/saveTransfer.ts#downloadPlaytestReport",
+      "source": "file:src/renderer/saveTransfer.ts",
+      "target": "symbol:src/renderer/saveTransfer.ts#downloadPlaytestReport",
+      "kind": "exports"
+    },
+    {
       "id": "exports:src/renderer/saveTransfer.ts->symbol:src/renderer/saveTransfer.ts#downloadSaveExport",
       "source": "file:src/renderer/saveTransfer.ts",
       "target": "symbol:src/renderer/saveTransfer.ts#downloadSaveExport",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/saveTransfer.ts->symbol:src/renderer/saveTransfer.ts#downloadTextFile",
+      "source": "file:src/renderer/saveTransfer.ts",
+      "target": "symbol:src/renderer/saveTransfer.ts#downloadTextFile",
       "kind": "exports"
     },
     {
@@ -116014,6 +116053,12 @@
       "id": "exports:src/renderer/saveTransfer.ts->symbol:src/renderer/saveTransfer.ts#parseSaveExport",
       "source": "file:src/renderer/saveTransfer.ts",
       "target": "symbol:src/renderer/saveTransfer.ts#parseSaveExport",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/saveTransfer.ts->symbol:src/renderer/saveTransfer.ts#playtestReportFileName",
+      "source": "file:src/renderer/saveTransfer.ts",
+      "target": "symbol:src/renderer/saveTransfer.ts#playtestReportFileName",
       "kind": "exports"
     },
     {

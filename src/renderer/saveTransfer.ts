@@ -50,15 +50,31 @@ export const parseSaveExport = (text: string): ImportedSave => {
     }
 };
 
-/** Hands the export to the browser (or Electron's save dialog) as a download. */
-export const downloadSaveExport = (saveData: SaveData, now = new Date()): void => {
-    const blob = new Blob([serializeSaveExport(saveData, now)], { type: 'application/json' });
+/** Hands a text to the browser (or Electron's save dialog) as a downloaded file. */
+export const downloadTextFile = (text: string, fileName: string, type: string): void => {
+    const blob = new Blob([text], { type });
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = saveExportFileName(now);
+    link.download = fileName;
     document.body.appendChild(link);
     link.click();
     link.remove();
     setTimeout(() => URL.revokeObjectURL(url), 0);
 };
+
+/** Hands the export to the browser (or Electron's save dialog) as a download. */
+export const downloadSaveExport = (saveData: SaveData, now = new Date()): void =>
+    downloadTextFile(serializeSaveExport(saveData, now), saveExportFileName(now), 'application/json');
+
+/**
+ * The playtest report as a file (ST-8): a tester on a phone attaches it to a reply rather than
+ * pasting a long text. Named by the tester's own day, not UTC's.
+ */
+export const playtestReportFileName = (now: Date): string => {
+    const pad = (value: number): string => String(value).padStart(2, '0');
+    return `memory-dungeon-playtest-report-${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}.txt`;
+};
+
+export const downloadPlaytestReport = (text: string, now = new Date()): void =>
+    downloadTextFile(text, playtestReportFileName(now), 'text/plain;charset=utf-8');

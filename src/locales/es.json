@@ -2332,6 +2332,7 @@
   "Save could not be read": "No se pudo leer el guardado",
   "Save keeps failing. Keep the app open; progress and setting changes may not persist after closing. Check disk space or file permissions, close programs locking the save, then trigger another save.": "El guardado sigue fallando. Mantén la aplicación abierta; el progreso y los cambios de ajustes pueden no conservarse al cerrar. Revisa el espacio en disco o los permisos del archivo, cierra los programas que bloquean el guardado y vuelve a guardar.",
   "Save read failed. Started a temporary in-memory profile and paused autosave to avoid overwriting recoverable data.": "Falló la lectura del guardado. Se inició un perfil temporal en memoria y se pausó el autoguardado para no sobrescribir datos recuperables.",
+  "Save report as a file": "Guardar el informe como archivo",
   "Save system healthy.": "Sistema de guardado en buen estado.",
   "Save warnings focus on local retry, export, or support steps; they do not blame offline play or require accounts.": "Los avisos de guardado se centran en reintentar, exportar o pedir ayuda local; no culpan al juego sin conexión ni exigen cuentas.",
   "Save write failed. Current progress remains in memory, but may not persist after closing until the next successful save.": "Falló la escritura del guardado. El progreso actual sigue en memoria, pero puede no conservarse al cerrar hasta el siguiente guardado correcto.",

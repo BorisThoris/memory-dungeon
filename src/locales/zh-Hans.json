@@ -2327,6 +2327,7 @@
   "Save could not be read": "无法读取存档",
   "Save keeps failing. Keep the app open; progress and setting changes may not persist after closing. Check disk space or file permissions, close programs locking the save, then trigger another save.": "存档持续失败。请保持应用打开；关闭后，进度和设置更改可能无法保留。请检查磁盘空间或文件权限，关闭锁定存档的程序，然后再次触发保存。",
   "Save read failed. Started a temporary in-memory profile and paused autosave to avoid overwriting recoverable data.": "读取存档失败。已启动临时的内存档案，并暂停自动保存，以免覆盖可恢复的数据。",
+  "Save report as a file": "将报告保存为文件",
   "Save system healthy.": "存档系统正常。",
   "Save warnings focus on local retry, export, or support steps; they do not blame offline play or require accounts.": "存档警告着重于本地重试、导出或支持步骤；它们不会责怪离线游玩，也不要求账号。",
   "Save write failed. Current progress remains in memory, but may not persist after closing until the next successful save.": "写入存档失败。当前进度仍保留在内存中，但在下次成功保存前，关闭后可能无法保留。",
