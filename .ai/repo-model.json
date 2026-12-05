@@ -9,7 +9,7 @@
     "contentItemCount": 16,
     "mechanicCount": 95,
     "stateFieldCount": 181,
-    "relationshipCount": 14610
+    "relationshipCount": 14611
   },
   "inventory": [
     {
@@ -2644,7 +2644,7 @@
       "path": "docs/system-diagrams/README.md",
       "category": "documentation",
       "bytes": 33563,
-      "sha256": "478a404f37647ca880d9221097fd827ce4fe5a5f854999dfa1b1f6253d9eb838"
+      "sha256": "421dd8933aa52d327e2d6f7213d1662fc50a0e811a5fbe34705ccf96aa5cfe32"
     },
     {
       "path": "docs/THESIS_THE_ADDICTIVE_LOOP.md",
@@ -4305,8 +4305,8 @@
     {
       "path": "e2e/playtest-self-guided.spec.ts",
       "category": "test",
-      "bytes": 22427,
-      "sha256": "29a2bb0e9d2ba64d5d3eaef40a65a88dfff112baf335d211486350e1a57321d8"
+      "bytes": 24172,
+      "sha256": "033c17a66606b71f1f3db96c189c8a9ebb89cebea78a977563aada8186e49ce6"
     },
     {
       "path": "e2e/playtest.spec.ts",
@@ -4857,8 +4857,8 @@
     {
       "path": "public/og-image.jpg",
       "category": "asset",
-      "bytes": 86936,
-      "sha256": "e04a4c40040bbfd0e1be026eb6b0d77db3ee73e9f539d796d67cde52d4567a4b"
+      "bytes": 87017,
+      "sha256": "1fc58f708ca145eb6d08caffcbd2644dadb787009f2283fc9685b536b06cf3ef"
     },
     {
       "path": "public/privacy.html",
@@ -5763,8 +5763,8 @@
     {
       "path": "scripts/i18n/sources.json",
       "category": "script",
-      "bytes": 255653,
-      "sha256": "65e3b806ae5290c2475b150d378eaf0390094bf24112d510eaacc1ee25e3ad59"
+      "bytes": 255787,
+      "sha256": "67dce95e61f5f57629d36d9631a5083f8aa44db7fa3294984ae93435625d1e29"
     },
     {
       "path": "scripts/mechanic-accountability.ts",
@@ -6381,44 +6381,44 @@
     {
       "path": "src/locales/de.json",
       "category": "source",
-      "bytes": 407926,
-      "sha256": "2f89bde5ecf1f0577db56d379124caf5a07f1ee1c14c2c473014b77ff01a2551"
+      "bytes": 408175,
+      "sha256": "8ee73750da33651677a1718b6472b98a87e51acc938e96915eacdf3edd55496c"
     },
     {
       "path": "src/locales/en.json",
       "category": "source",
-      "bytes": 376281,
-      "sha256": "d4d8f81c12ce59ffa1f61f854697a86b6e7791a04cc8d180f1fb8903b5b23a92"
+      "bytes": 376515,
+      "sha256": "0aac38da912e8ae93b19f3cccadc597cd1e586bc203ef2885392a75e13cfb0a4"
     },
     {
       "path": "src/locales/es.json",
       "category": "source",
-      "bytes": 410030,
-      "sha256": "a0f823b13c88e752f5a610f7acadd80e2f994faaefa482911bbd07071dd9d6db"
+      "bytes": 410273,
+      "sha256": "f6637c7ca247eba672892900c8fb2f4da564af75f26325807000b7ca25f4acea"
     },
     {
       "path": "src/locales/fr.json",
       "category": "source",
-      "bytes": 419043,
-      "sha256": "c7481a019dd3dcd7ba6c040ae421cd0b3e835e2271931b0ca1a2f2da04f98f7c"
+      "bytes": 419283,
+      "sha256": "5a914172422bd712539f80501e299af93aeb83a54898f1b59b8f9580d514079b"
     },
     {
       "path": "src/locales/pt-BR.json",
       "category": "source",
-      "bytes": 407987,
-      "sha256": "05f303d2e6196ab786aec126ec8295e3356aec3992225d53abb688e036dd9a40"
+      "bytes": 408235,
+      "sha256": "629055f8a79e77ab949e3e498578ff97c0e7af08f77480b696ce5f223ea5d69c"
     },
     {
       "path": "src/locales/ru.json",
       "category": "source",
-      "bytes": 541257,
-      "sha256": "71b8819ce342533fbd5fdcaa6797874c69869becdea2c04e8687baf752eb1edf"
+      "bytes": 541613,
+      "sha256": "dc35d9ef7f0b6f0eea5920686e77d8e6c61a4a759585a8c7f70fefad6cc081fe"
     },
     {
       "path": "src/locales/zh-Hans.json",
       "category": "source",
-      "bytes": 373743,
-      "sha256": "ca3801e5845f5eeee22f1e199ce0568dc5aa7944ba48ad7b0648e826ae20edee"
+      "bytes": 373991,
+      "sha256": "13cda643b277ba6f608b087d24debf78d016d041e4c525f2e8c3eface2e0a9fc"
     },
     {
       "path": "src/main/app-protocol.test.ts",
@@ -13179,20 +13179,20 @@
     {
       "path": "src/renderer/components/PlaytestPredictionCards.tsx",
       "category": "source",
-      "bytes": 3356,
-      "sha256": "566dc6aacb37e6a615c0a939f9953760810d0fcd7959011b5528fff0a6dd6053"
+      "bytes": 3765,
+      "sha256": "2f16aac723a86d0b9a7ff87bf8096ab3aa38e566f37e4ca5afd51195d553dc9a"
     },
     {
       "path": "src/renderer/components/PlaytestQuestions.module.css",
       "category": "source",
-      "bytes": 4669,
-      "sha256": "a51504e7491a508aeaeef0b797a830c3b47280b5aca4d16d21a89267c7e11f59"
+      "bytes": 5071,
+      "sha256": "9dc2d5aaa2365641c4b97235a3703746232a3f70a15f13213cd4106bd09c57b7"
     },
     {
       "path": "src/renderer/components/PlaytestQuestions.test.tsx",
       "category": "test",
-      "bytes": 4113,
-      "sha256": "d18e0f2d96b77870a2964ac487412eed5011340091154886648f20ece6558acc"
+      "bytes": 4759,
+      "sha256": "e4023263c2d4371f86933026fc62453d8a8625a9f7535a43ea1c4ef374a61da6"
     },
     {
       "path": "src/renderer/components/PlaytestRunEndQuestions.tsx",
@@ -13203,8 +13203,8 @@
     {
       "path": "src/renderer/components/playtestShelf.ts",
       "category": "source",
-      "bytes": 1275,
-      "sha256": "1630cdcddc6a4ffdd412ad7a050b4af402a39a7aa9a5e1a17e6e999e1e396071"
+      "bytes": 1516,
+      "sha256": "b706d9ac5037ce7e0a44472348d4d952c40228ee6a69ed9fcca68b5dbb499f6d"
     },
     {
       "path": "src/renderer/components/PortalScene.test.tsx",
@@ -15165,8 +15165,8 @@
     {
       "path": "src/renderer/copy/playtestQuestionsCopy.ts",
       "category": "source",
-      "bytes": 3374,
-      "sha256": "7f6bbfa693a6c3fd2a4fb3f7193af7cd3867ad73333497071cfe94eeed3cb6e6"
+      "bytes": 3513,
+      "sha256": "b1e94fdf35bb1e4fefc90832a06733b926f021011482cd319940a77a7da4d575"
     },
     {
       "path": "src/renderer/copy/profileProgress.ts",
@@ -30789,11 +30789,12 @@
       "path": "src/renderer/components/PlaytestPredictionCards.tsx",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 76,
+      "lineCount": 81,
       "imports": [
         "file:src/renderer/components/OverlayModal.tsx",
         "file:src/renderer/components/playtestShelf.ts",
         "file:src/renderer/copy/playtestQuestionsCopy.ts",
+        "file:src/renderer/copy/storeLook.ts",
         "file:src/shared/contracts.ts",
         "file:src/shared/playtest-answers.ts"
       ],
@@ -30809,7 +30810,7 @@
       "path": "src/renderer/components/PlaytestQuestions.test.tsx",
       "layer": "renderer",
       "role": "test",
-      "lineCount": 72,
+      "lineCount": 79,
       "imports": [
         "file:src/renderer/components/PlaytestFloorQuestion.tsx",
         "file:src/renderer/components/PlaytestPredictionCards.tsx",
@@ -30846,7 +30847,7 @@
       "path": "src/renderer/components/playtestShelf.ts",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 27,
+      "lineCount": 30,
       "imports": [
         "file:src/shared/contracts.ts",
         "file:src/shared/playtest-answers.ts",
@@ -36726,7 +36727,7 @@
       "path": "src/renderer/copy/playtestQuestionsCopy.ts",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 56,
+      "lineCount": 57,
       "imports": [
         "file:src/shared/i18n.ts"
       ],
@@ -61880,8 +61881,8 @@
       "name": "default",
       "kind": "ExportAssignment",
       "file": "src/renderer/components/PlaytestPredictionCards.tsx",
-      "line": 75,
-      "endLine": 75
+      "line": 80,
+      "endLine": 80
     },
     {
       "id": "symbol:src/renderer/components/PlaytestRunEndQuestions.tsx#default",
@@ -61913,15 +61914,15 @@
       "kind": "interface",
       "file": "src/renderer/components/playtestShelf.ts",
       "line": 7,
-      "endLine": 11
+      "endLine": 13
     },
     {
       "id": "symbol:src/renderer/components/playtestShelf.ts#shelfRelicsToPredict",
       "name": "shelfRelicsToPredict",
       "kind": "value",
       "file": "src/renderer/components/playtestShelf.ts",
-      "line": 17,
-      "endLine": 26
+      "line": 20,
+      "endLine": 29
     },
     {
       "id": "symbol:src/renderer/components/PortalScene.tsx#PortalScene",
@@ -68849,7 +68850,7 @@
       "kind": "value",
       "file": "src/renderer/copy/playtestQuestionsCopy.ts",
       "line": 7,
-      "endLine": 55
+      "endLine": 56
     },
     {
       "id": "symbol:src/renderer/copy/profileProgress.ts#PROFILE_PROGRESS_COPY",
@@ -146433,6 +146434,12 @@
       "id": "imports:src/renderer/components/PlaytestPredictionCards.tsx->src/renderer/copy/playtestQuestionsCopy.ts",
       "source": "file:src/renderer/components/PlaytestPredictionCards.tsx",
       "target": "file:src/renderer/copy/playtestQuestionsCopy.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/PlaytestPredictionCards.tsx->src/renderer/copy/storeLook.ts",
+      "source": "file:src/renderer/components/PlaytestPredictionCards.tsx",
+      "target": "file:src/renderer/copy/storeLook.ts",
       "kind": "imports"
     },
     {
