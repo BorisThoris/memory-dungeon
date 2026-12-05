@@ -1,8 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" translate="no">
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+        <!-- The game ships its own languages; a browser's machine translation garbled its copy and can break React's DOM. -->
+        <meta name="google" content="notranslate" />
         <!-- Filled in at build time from src/shared/content-security-policy.ts: the dev server
              needs a websocket to localhost for hot reload and a packaged build must not. -->
         <meta http-equiv="Content-Security-Policy" content="%CONTENT_SECURITY_POLICY%" />
