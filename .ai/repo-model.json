@@ -9,7 +9,7 @@
     "contentItemCount": 16,
     "mechanicCount": 95,
     "stateFieldCount": 181,
-    "relationshipCount": 14593
+    "relationshipCount": 14597
   },
   "inventory": [
     {
@@ -2644,7 +2644,7 @@
       "path": "docs/system-diagrams/README.md",
       "category": "documentation",
       "bytes": 33563,
-      "sha256": "9056bc22cdd937ef75aa2a925c9aea79f148febf1c2b492bdbc66dadcaa9d21b"
+      "sha256": "69fbda372516e2dd59bbd56426504cc97dd6dad922f30378d9e642820350fca0"
     },
     {
       "path": "docs/THESIS_THE_ADDICTIVE_LOOP.md",
@@ -16407,8 +16407,8 @@
     {
       "path": "src/renderer/store/useAppStore.test.ts",
       "category": "test",
-      "bytes": 47434,
-      "sha256": "a9670d9e480015c6a94bda102825b27823b80b06443ca60e149483bf43ed363f"
+      "bytes": 49684,
+      "sha256": "16421a2c9511bf3cfc71d489343ebb9aacfa007a52ac1a9810ed6ea3d6678d75"
     },
     {
       "path": "src/renderer/store/useAppStore.ts",
@@ -39514,7 +39514,8 @@
       ],
       "testedBy": [
         "file:src/renderer/store/playtestAnswerHooks.test.ts",
-        "file:src/renderer/store/playtestStoreSlice.test.ts"
+        "file:src/renderer/store/playtestStoreSlice.test.ts",
+        "file:src/renderer/store/useAppStore.test.ts"
       ]
     },
     {
@@ -39598,7 +39599,8 @@
       ],
       "testedBy": [
         "file:src/renderer/store/playtestAnswerHooks.test.ts",
-        "file:src/renderer/store/playtestStoreSlice.test.ts"
+        "file:src/renderer/store/playtestStoreSlice.test.ts",
+        "file:src/renderer/store/useAppStore.test.ts"
       ]
     },
     {
@@ -40163,9 +40165,11 @@
       "path": "src/renderer/store/useAppStore.test.ts",
       "layer": "renderer",
       "role": "test",
-      "lineCount": 1143,
+      "lineCount": 1176,
       "imports": [
         "file:src/renderer/store/matchScorePop.ts",
+        "file:src/renderer/store/playtestAnswerHooks.ts",
+        "file:src/renderer/store/replayRecordHooks.ts",
         "file:src/renderer/store/suspendedRun.ts",
         "file:src/renderer/store/useAppStore.ts",
         "file:src/shared/board-generation.ts",
@@ -156037,6 +156041,18 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/renderer/store/useAppStore.test.ts->src/renderer/store/playtestAnswerHooks.ts",
+      "source": "file:src/renderer/store/useAppStore.test.ts",
+      "target": "file:src/renderer/store/playtestAnswerHooks.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/store/useAppStore.test.ts->src/renderer/store/replayRecordHooks.ts",
+      "source": "file:src/renderer/store/useAppStore.test.ts",
+      "target": "file:src/renderer/store/replayRecordHooks.ts",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/renderer/store/useAppStore.test.ts->src/renderer/store/suspendedRun.ts",
       "source": "file:src/renderer/store/useAppStore.test.ts",
       "target": "file:src/renderer/store/suspendedRun.ts",
@@ -180044,6 +180060,12 @@
       "kind": "tested_by"
     },
     {
+      "id": "tested_by:src/renderer/store/playtestAnswerHooks.ts->file:src/renderer/store/useAppStore.test.ts",
+      "source": "file:src/renderer/store/playtestAnswerHooks.ts",
+      "target": "file:src/renderer/store/useAppStore.test.ts",
+      "kind": "tested_by"
+    },
+    {
       "id": "tested_by:src/renderer/store/playtestStoreSlice.ts->file:src/renderer/store/playtestStoreSlice.test.ts",
       "source": "file:src/renderer/store/playtestStoreSlice.ts",
       "target": "file:src/renderer/store/playtestStoreSlice.test.ts",
@@ -180059,6 +180081,12 @@
       "id": "tested_by:src/renderer/store/replayRecordHooks.ts->file:src/renderer/store/playtestStoreSlice.test.ts",
       "source": "file:src/renderer/store/replayRecordHooks.ts",
       "target": "file:src/renderer/store/playtestStoreSlice.test.ts",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:src/renderer/store/replayRecordHooks.ts->file:src/renderer/store/useAppStore.test.ts",
+      "source": "file:src/renderer/store/replayRecordHooks.ts",
+      "target": "file:src/renderer/store/useAppStore.test.ts",
       "kind": "tested_by"
     },
     {

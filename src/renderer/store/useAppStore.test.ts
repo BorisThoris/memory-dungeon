@@ -15,6 +15,8 @@ import { MEMORIZE_SKIP_MOMENTUM_MAX } from '../../shared/memorize-skip-reward-ru
 import { runChainMomentumPairs, runChainTier } from '../../shared/chain-tier-rules';
 import { readSuspendedRun, summarizeSuspendedRun, writeSuspendedRun } from './suspendedRun';
 import { summarizeReplayRecord } from '../../shared/replay-record';
+import { withPlaytestModeOn } from './playtestAnswerHooks';
+import { withPlaytestRun } from './replayRecordHooks';
 
 const gameSfxMocks = vi.hoisted(() => ({
     playDeepGameSfx: vi.fn(),
@@ -294,6 +296,37 @@ describe('useAppStore timers', () => {
         expect(useAppStore.getState().saveData.powersFtueSeen).toBe(true);
         expect(useAppStore.getState().saveData.onboardingDismissed).toBe(false);
         expect(window.localStorage.getItem('memory-dungeon-save-data')).toBe('{not-valid-json');
+    });
+
+    it('ST-8: a tester who reloaded on the results screen is asked the run-end questions once the menu shows', async () => {
+        const ended: RunState = { ...createNewRun(0, { runSeed: 7, gameMode: 'endless' }), relics: ['tallow_candle'], status: 'gameOver', runEndReason: 'quit' };
+        const saved = withPlaytestRun(withPlaytestModeOn(createDefaultSaveData(), 500), ended, 1_000);
+        window.localStorage.setItem('memory-dungeon-save-data', JSON.stringify(saved));
+        useAppStore.setState({ hydrated: false, hydrating: false, view: 'boot', playtestLastRunEnd: null, playtestRunEndAsk: null });
+
+        await useAppStore.getState().hydrate();
+
+        expect(useAppStore.getState().view).toBe('menu');
+        expect(useAppStore.getState().playtestRunEndAsk).toEqual({ endedAtMs: 1_000, relicIds: ['tallow_candle'] });
+        // Skipped, the record stops owing them: the next visit to the menu asks nothing.
+        useAppStore.getState().answerPlaytestRunEnd(null);
+        expect(useAppStore.getState().playtestRunEndAsk).toBeNull();
+        useAppStore.setState({ view: 'settings' });
+        useAppStore.setState({ view: 'menu' });
+        expect(useAppStore.getState().playtestRunEndAsk).toBeNull();
+        expect(useAppStore.getState().saveData.playerStats?.playtestRuns?.at(-1)?.answers?.runEndSkipped).toBe(true);
+    });
+
+    it('ST-8: leaving the results screen for the menu still asks about the run that just ended', () => {
+        const ended: RunState = { ...createNewRun(0, { runSeed: 7, gameMode: 'endless' }), relics: ['tallow_candle'], status: 'gameOver', runEndReason: 'quit' };
+        const saveData = withPlaytestRun(withPlaytestModeOn(createDefaultSaveData(), 500), ended, 1_000);
+        const lastEnd = { endedAtMs: 1_000, relicIds: ['tallow_candle' as const] };
+        useAppStore.setState({ saveData, run: ended, view: 'gameOver', playtestLastRunEnd: lastEnd, playtestRunEndAsk: null });
+
+        useAppStore.getState().goToMenu();
+
+        expect(useAppStore.getState().playtestLastRunEnd).toBeNull();
+        expect(useAppStore.getState().playtestRunEndAsk).toEqual(lastEnd);
     });
 
     it('treats valid JSON with a non-object save root as a protected read failure', async () => {
