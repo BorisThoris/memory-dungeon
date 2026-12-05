@@ -335,10 +335,23 @@
     opacity: 0.62;
 }
 
+/*
+ * Hung under the run bar by the clearance the chrome publishes (`useGameplayChromeClearance`), like the pass and the
+ * callouts: in the flow it landed at the top of the foreground, on "Floor 1" under the bar (RT7 tablet, 2026-12-05).
+ */
 .gambitOpportunityHint {
+    position: absolute;
+    top: calc(var(--gameplay-hud-top-clearance, calc(env(safe-area-inset-top, 0px) + 4rem)) + 0.3rem);
+    left: 50%;
+    z-index: 7;
+    box-sizing: border-box;
+    width: max-content;
+    max-width: min(92%, 32rem);
+    transform: translateX(-50%);
+    pointer-events: none;
     display: grid;
     gap: 0.34rem;
-    margin: 0 0 0.4rem;
+    margin: 0;
     padding: 0.38rem 0.55rem;
     border-radius: var(--ui-radius-md, 10px);
     border: 1px solid color-mix(in srgb, var(--theme-gold-bright) 28%, var(--theme-border-strong));
@@ -1108,11 +1121,6 @@ subdued cool palette. */
 
 .shell:not([data-mobile-camera-mode='true']) .hudRow {
     box-sizing: border-box;
-}
-
-.shell:not([data-mobile-camera-mode='true']) .gambitOpportunityHint {
-    position: relative;
-    z-index: 6;
 }
 
 .actionDock {

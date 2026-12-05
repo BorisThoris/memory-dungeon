@@ -39,4 +39,17 @@ describe('the word about flashing light', () => {
         render(<FlashingLightsNotice />);
         expect(screen.queryByTestId('flashing-lights-notice')).toBeNull();
     });
+
+    it('waits behind the playtest welcome, which says it, and stays away once the welcome has put it away', () => {
+        newPlayer(false);
+        useAppStore.setState({ playtestWelcomeDue: true });
+        const { rerender } = render(<FlashingLightsNotice />);
+        expect(screen.queryByTestId('flashing-lights-notice')).toBeNull();
+        // The welcome closed with the note read (`PlaytestLayer` remembers it): the menu does not ask a second time.
+        window.localStorage.setItem(FLASHING_NOTICE_STORAGE_KEY, 'yes');
+        useAppStore.setState({ playtestWelcomeDue: false });
+        rerender(<FlashingLightsNotice />);
+        expect(screen.queryByTestId('flashing-lights-notice')).toBeNull();
+        useAppStore.setState({ playtestWelcomeDue: false });
+    });
 });

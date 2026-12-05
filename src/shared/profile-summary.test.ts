@@ -26,6 +26,20 @@ describe('REG-032 profile summary and save trust shell', () => {
         expect(rows.every((row) => row.source.length > 0)).toBe(true);
     });
 
+    it('counts kept runs, not journal rows, and never more kept than finished', () => {
+        // A fresh profile read "Recent runs kept 2 of 0 runs finished": the journal screen's two rows were counted.
+        const fresh = getProfileSummaryRows(createDefaultSaveData()).find((row) => row.id === 'history');
+        expect(fresh?.value).toBe('0');
+        expect(fresh?.source).toBe('of 0 runs finished');
+        // A save older than the counter: three runs kept, none counted.
+        const old = createDefaultSaveData();
+        old.runHistory = [{}, {}, {}] as unknown as NonNullable<typeof old.runHistory>;
+        old.playerStats = { ...old.playerStats!, runsFinished: 0 };
+        const oldRow = getProfileSummaryRows(old).find((row) => row.id === 'history');
+        expect(oldRow?.value).toBe('3');
+        expect(oldRow?.source).toBe('of 3 runs finished');
+    });
+
     it('normalizes malformed best score before building profile summary rows', () => {
         const save = createDefaultSaveData();
         save.bestScore = Number.POSITIVE_INFINITY;

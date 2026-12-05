@@ -194,20 +194,28 @@
     margin: 0;
 }
 
-/* The corner tag while the playtest is on: the test pace's TEST tag, out of the way of the menu and the HUD. */
+/*
+ * The tag while the playtest is on (the test pace's TEST tag in a run). A tab hung from the top edge, centred: the
+ * screens it shows on keep their controls in the corners (Settings' Save bottom right, the run setup's Settings top
+ * right) and leave the top centre's first line empty. At the bottom right it sat on Save and the menu's crown block;
+ * `playtest-self-guided.spec.ts` checks it covers nothing on the menu, its screens and Settings at four sizes.
+ */
 .tag {
     position: fixed;
-    right: max(0.5rem, env(safe-area-inset-right));
-    bottom: max(0.4rem, env(safe-area-inset-bottom));
+    top: 0;
+    left: 50%;
     z-index: 20;
-    padding: 0.1rem 0.45rem;
+    padding: calc(env(safe-area-inset-top, 0px) + 0.05rem) 0.5rem 0.1rem;
     border: 1px solid color-mix(in srgb, var(--margin-gold, #e1ad66) 60%, transparent);
-    border-radius: 3px;
-    background: color-mix(in srgb, var(--margin-ink, #131111) 70%, transparent);
+    border-top: 0;
+    border-radius: 0 0 4px 4px;
+    background: color-mix(in srgb, var(--margin-ink, #131111) 80%, transparent);
     color: var(--margin-gold, #e1ad66);
     font-size: 0.75rem;
     letter-spacing: 0.14em;
-    line-height: 1.45;
+    line-height: 1.35;
     text-transform: uppercase;
+    white-space: nowrap;
+    transform: translateX(-50%);
     pointer-events: none;
 }

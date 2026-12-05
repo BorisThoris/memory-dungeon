@@ -12,7 +12,7 @@ import { FLASHING_NOTICE_COPY, FLASHING_NOTICE_STORAGE_KEY } from '../copy/flash
  * with the switch itself on the note; "Got it" or the switch puts it away for good on this device.
  * It shows to a new player only, and never while Reduce Motion is already on.
  */
-const seen = (): boolean => {
+const flashingNoticeSeen = (): boolean => {
     try {
         return window.localStorage.getItem(FLASHING_NOTICE_STORAGE_KEY) === 'yes';
     } catch {
@@ -20,7 +20,7 @@ const seen = (): boolean => {
     }
 };
 
-const remember = (): void => {
+export const rememberFlashingNotice = (): void => {
     try {
         window.localStorage.setItem(FLASHING_NOTICE_STORAGE_KEY, 'yes');
     } catch {
@@ -28,15 +28,25 @@ const remember = (): void => {
     }
 };
 
+/** The note is still owed: a new player, Reduce Motion off, not put away on this device. */
+export const flashingNoticeDue = (newPlayer: boolean, reduceMotion: boolean): boolean => newPlayer && !reduceMotion && !flashingNoticeSeen();
+
 const FlashingLightsNotice = () => {
-    const { newPlayer, settings, updateSettings } = useAppStore(
-        useShallow((state) => ({ newPlayer: !state.saveData.onboardingDismissed, settings: state.settings, updateSettings: state.updateSettings }))
+    const { newPlayer, settings, updateSettings, playtestWelcomeDue } = useAppStore(
+        useShallow((state) => ({
+            newPlayer: !state.saveData.onboardingDismissed,
+            settings: state.settings,
+            updateSettings: state.updateSettings,
+            playtestWelcomeDue: state.playtestWelcomeDue
+        }))
     );
-    const [dismissed, setDismissed] = useState(seen);
-    // Before the first run, when a warning is any use: a returning player has met the storms already.
-    if (dismissed || !newPlayer || settings.reduceMotion) return null;
+    const [dismissed, setDismissed] = useState(flashingNoticeSeen);
+    // Before the first run, when a warning is any use: a returning player has met the storms already. While the
+    // playtest's welcome is up it carries these words itself (`PlaytestLayer`), so a first boot asks once, not
+    // twice in a row; closing the welcome puts this note away too (read again here when it closes).
+    if (dismissed || playtestWelcomeDue || !flashingNoticeDue(newPlayer, settings.reduceMotion)) return null;
     const close = (): void => {
-        remember();
+        rememberFlashingNotice();
         setDismissed(true);
     };
     return (

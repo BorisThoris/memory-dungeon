@@ -376,3 +376,147 @@ test('the playtest asks for the normal build on the test pace', async ({ page })
     });
     expect(mode).toBeNull();
 });
+
+/**
+ * What the corner tag covers: every painted text run and control under its box, found by hit-testing so a line
+ * clipped out of view by its scroller does not count. Empty is the pass.
+ */
+const coveredByTag = (page: Page): Promise<string[]> =>
+    page.getByTestId('playtest-tag').evaluate((tag) => {
+        const box = tag.getBoundingClientRect();
+        const hits = new Set<string>();
+        const painted = (node: Element, x: number, y: number): boolean => document.elementsFromPoint(x, y).some((hit) => hit === node || node.contains(hit));
+        const check = (rect: DOMRect, owner: Element, label: string): void => {
+            const left = Math.max(rect.left, box.left);
+            const right = Math.min(rect.right, box.right);
+            const top = Math.max(rect.top, box.top);
+            const bottom = Math.min(rect.bottom, box.bottom);
+            if (right - left < 1 || bottom - top < 1) return;
+            if (painted(owner, (left + right) / 2, (top + bottom) / 2)) hits.add(label);
+        };
+        const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+        for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+            const owner = node.parentElement;
+            if (!owner || tag.contains(owner) || !node.textContent?.trim()) continue;
+            const range = document.createRange();
+            range.selectNodeContents(node);
+            for (const rect of Array.from(range.getClientRects())) check(rect, owner, `text "${node.textContent.trim().slice(0, 40)}"`);
+        }
+        for (const control of Array.from(document.querySelectorAll('button, a[href], input, select, textarea, [role="button"]'))) {
+            check(control.getBoundingClientRect(), control, `${control.tagName.toLowerCase()} "${(control.textContent ?? '').trim().slice(0, 40)}"`);
+        }
+        return [...hits];
+    });
+
+/** How much of the report box shows: its box cut to its scroller and to everything above the settings footer. */
+const reportShownHeight = (page: Page): Promise<number> =>
+    page.getByTestId('settings-playtest-report-text').evaluate((box) => {
+        let top = box.getBoundingClientRect().top;
+        let bottom = box.getBoundingClientRect().bottom;
+        for (let node = box.parentElement; node; node = node.parentElement) {
+            const style = getComputedStyle(node);
+            if (/(auto|scroll|hidden)/u.test(style.overflowY)) {
+                const r = node.getBoundingClientRect();
+                top = Math.max(top, r.top);
+                bottom = Math.min(bottom, r.bottom);
+            }
+        }
+        const footer = document.querySelector('[data-testid="settings-shell-footer"]');
+        if (footer) bottom = Math.min(bottom, footer.getBoundingClientRect().top);
+        return Math.max(0, Math.min(bottom, window.innerHeight) - top);
+    });
+
+const FIT_SIZES = [
+    { name: 'desktop', width: 1280, height: 800 },
+    { name: 'phone', width: 390, height: 844 },
+    { name: 'small-phone', width: 360, height: 640 },
+    { name: 'tablet', width: 600, height: 792 }
+] as const;
+
+for (const size of FIT_SIZES) {
+    test(`a first boot of the playtest asks once and its tag covers nothing (${size.name})`, async ({ page, context }) => {
+        test.setTimeout(300_000);
+        await page.setViewportSize({ width: size.width, height: size.height });
+        await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+        const dir = `test-results/playtest-self-guided/fit-${size.name}`;
+        mkdirSync(dir, { recursive: true });
+        const shot = (name: string) => page.screenshot({ path: `${dir}/${name}.png` });
+
+        // A new player with Reduce Motion off: the welcome carries the flashing-light note, so the menu has no second one.
+        await gotoWithSaveAndQuery(page, buildVisualSaveJson(false, false), 'playtest=1');
+        const welcome = page.getByTestId('playtest-welcome');
+        await skipIntroUntil(page, welcome);
+        await expect(welcome.getByTestId('playtest-welcome-flashing')).toContainText('Reduce Motion stops the flashing');
+        await expect(welcome.getByRole('button', { name: 'Turn on Reduce Motion' })).toBeVisible();
+        await expectDialogFits(page, welcome);
+        await expect(welcome.getByRole('button', { name: 'Start playing' }), 'Start playing has the focus, not the switch').toBeFocused();
+        await shot('01-welcome');
+        await welcome.getByRole('button', { name: 'Start playing' }).click();
+        await expect(welcome).toBeHidden();
+        await expect(page.getByTestId('flashing-lights-notice')).toBeHidden();
+        const tag = page.getByTestId('playtest-tag');
+        await expect(tag).toBeVisible();
+        await page.waitForTimeout(500);
+        expect(await coveredByTag(page), 'the tag covers nothing on the menu').toEqual([]);
+        await shot('02-menu');
+        // The screens the menu opens keep something in every corner and along the top: the tag leaves them.
+        for (const open of ['openModeSelect', 'openCollection', 'openProfile', 'openInventoryFromMenu', 'openCodexFromMenu'] as const) {
+            await page.evaluate(async (action) => {
+                const { useAppStore } = await import('/src/renderer/store/useAppStore.ts');
+                useAppStore.getState()[action]();
+            }, open);
+            await expect(tag, `no tag after ${open}`).toBeHidden();
+            await page.evaluate(async () => {
+                const { useAppStore } = await import('/src/renderer/store/useAppStore.ts');
+                useAppStore.getState().goToMenu();
+            });
+            await page.waitForTimeout(300);
+        }
+
+        // Settings > About > Move progress, the report copied: the tag clear of Back and Save, the box readable.
+        await page.getByTestId('main-menu-secondary-actions').getByRole('button', { name: /Settings/ }).click();
+        const categoryMenu = page.getByTestId('settings-category-menu');
+        if (await categoryMenu.isVisible().catch(() => false)) await categoryMenu.selectOption('about');
+        else await page.getByRole('button', { name: 'About', exact: true }).click();
+        await page.waitForTimeout(300);
+        expect(await coveredByTag(page), 'the tag covers nothing in About').toEqual([]);
+        await shot('03-about');
+        const subsections = page.getByTestId('settings-subsection-nav');
+        if (await subsections.isVisible().catch(() => false)) await subsections.getByRole('button', { name: 'Move progress', exact: true }).click();
+        const copy = page.getByTestId('settings-playtest-report-copy');
+        await copy.scrollIntoViewIfNeeded();
+        await copy.click();
+        await expect(page.getByTestId('settings-playtest-report-status')).toBeInViewport();
+        await page.waitForTimeout(500);
+        const lineHeight = await page.getByTestId('settings-playtest-report-text').evaluate((box) => Number.parseFloat(getComputedStyle(box).lineHeight));
+        expect(await reportShownHeight(page), 'at least six lines of the report show').toBeGreaterThanOrEqual(lineHeight * 6);
+        expect(await coveredByTag(page), 'the tag covers nothing on Move progress').toEqual([]);
+        await shot('04-report-copied');
+    });
+}
+
+for (const size of FIT_SIZES) {
+    test(`the Gambit hint keeps clear of the run bar (${size.name})`, async ({ page }) => {
+        test.setTimeout(300_000);
+        await page.setViewportSize({ width: size.width, height: size.height });
+        const dir = `test-results/playtest-self-guided/fit-${size.name}`;
+        mkdirSync(dir, { recursive: true });
+        await gotoWithSaveAndQuery(page, buildVisualSaveJson(true), 'hallRoom=gambit');
+        await expect(page.getByTestId('game-hud')).toBeVisible({ timeout: 150_000 });
+        await expect.poll(async () => (await snapshot(page)).status, { timeout: 30_000 }).toBe('playing');
+        // Headless WebGL is slow: the miss is held long enough to look at.
+        await page.evaluate(async () => {
+            const { useAppStore } = await import('/src/renderer/store/useAppStore.ts');
+            const run = useAppStore.getState().run!;
+            useAppStore.setState({ run: { ...run, resolveDelayMultiplier: 20 } });
+        });
+        await press(page, ['a-1', 'b-1']);
+        const hint = page.getByTestId('gambit-opportunity-hint');
+        await expect(hint).toBeVisible({ timeout: 30_000 });
+        const hintBox = (await hint.boundingBox())!;
+        const hudBox = (await page.getByTestId('game-hud').boundingBox())!;
+        await page.screenshot({ path: `${dir}/05-gambit-hint.png` });
+        expect(hintBox.y, 'the hint starts below the run bar').toBeGreaterThanOrEqual(hudBox.y + hudBox.height - 1);
+        expect(hintBox.y + hintBox.height, 'the hint ends on screen').toBeLessThanOrEqual(size.height);
+    });
+}

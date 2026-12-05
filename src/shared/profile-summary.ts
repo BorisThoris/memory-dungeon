@@ -6,7 +6,6 @@ import { COSMETIC_CATALOG, getEquippedCosmeticId } from './cosmetics';
 import { FEATURE_CLOUD_SAVE } from './feature-flags';
 import { countEligibleHonors } from './honorUnlocks';
 import { getMetaProgressionBoard, getMetaProgressionFeedback } from './meta-progression';
-import { buildRunJournalRowsFromSave } from './run-history';
 import { runNonNegativeInteger } from './run-number-guards';
 import type { SaveData } from './contracts';
 
@@ -71,8 +70,11 @@ export const buildProfileSaveShellSummary = (
         nextHonorMarkSourceCopy: progression.nextHonorMarkSource?.nextMarkCopy ?? null,
         progressionMotivationCopy: progression.motivationCopy,
         cosmeticOwned: board.summary.cosmeticOwned,
-        runHistoryEntries: buildRunJournalRowsFromSave(save).length,
-        runsFinished: runNonNegativeInteger(save.playerStats?.runsFinished),
+        // The runs the journal keeps (`save.runHistory`, capped). It counted the journal screen's rows once, which a
+        // fresh profile has two of, and showed "2 of 0 runs finished".
+        runHistoryEntries: Array.isArray(save.runHistory) ? save.runHistory.length : 0,
+        // A save older than the counter kept runs it never counted: never fewer finished than kept.
+        runsFinished: Math.max(runNonNegativeInteger(save.playerStats?.runsFinished), Array.isArray(save.runHistory) ? save.runHistory.length : 0),
         sharpFloors: runNonNegativeInteger(save.playerStats?.sharpFloors),
         saveLocationCopy: tr.s('One profile, saved on this device.'),
         cloudSyncState: cloudSaveAvailable ? 'available' : 'not_available',
