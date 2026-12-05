@@ -7,7 +7,7 @@ import { useAppStore } from '../store/useAppStore';
 import { playtestModeOn } from '../store/playtestState';
 import { fastDescentRequested } from '../testPace';
 import OverlayModal from './OverlayModal';
-import PlaytestRunEndQuestions, { type PlaytestRunEndAnswers } from './PlaytestRunEndQuestions';
+import PlaytestRunEndQuestions from './PlaytestRunEndQuestions';
 import styles from './PlaytestQuestions.module.css';
 
 interface PlaytestLayerProps {
@@ -85,7 +85,7 @@ const PlaytestLayer = ({ ready }: PlaytestLayerProps): ReactElement | null => {
                 <PlaytestRunEndQuestions
                     key={runEndAsk.endedAtMs}
                     // The store takes a half-rated relic as `{ fun | power: null }`; until its type says so, the cast narrows here.
-                    onDone={answerPlaytestRunEnd as (answers: PlaytestRunEndAnswers) => void}
+                    onDone={answerPlaytestRunEnd}
                     relicIds={runEndAsk.relicIds}
                 />
             ) : null}

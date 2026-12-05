@@ -6,8 +6,8 @@
  * (`scripts/playtest-tally.ts`) reads them like a score sheet.
  *
  * - **R4, predict a relic from its text:** at a stop, before buying, for each relic on the shelf this profile has not
- *   predicted yet (at most `PLAYTEST_PREDICTIONS_PER_STOP`): "Without buying it, what do you think this does in play?
- *   When would you see it work?" Free text, scored later by a person (right / half / wrong).
+ *   predicted yet (at most `PLAYTEST_PREDICTIONS_PER_STOP`): "In your own words: when would this kick in, and what
+ *   would you notice in play?" Free text, scored later by a person (right / half / wrong).
  * - **R6, notice a relic firing:** after a floor clear while relics are held (`shouldAskFloorQuestion`), whether or not
  *   one fired, so a false alarm can be counted too: "Did any of your relics do something on that floor? Which, and
  *   what?" The held relics as choices, plus "None".

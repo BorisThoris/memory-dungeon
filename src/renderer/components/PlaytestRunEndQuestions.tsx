@@ -13,7 +13,8 @@ export type PlaytestRunEndAnswers = { ratings: PlaytestRunEndRating[]; builtArou
 interface PlaytestRunEndQuestionsProps {
     relicIds: readonly RelicId[];
     /** The answers; `builtAround` is absent when the second page is skipped. */
-    onDone: (answers: PlaytestRunEndAnswers) => void;
+    /** null: skipped with nothing given, which the report counts as a skip rather than an empty answer. */
+    onDone: (answers: PlaytestRunEndAnswers | null) => void;
 }
 
 const SCALE = [1, 2, 3, 4, 5] as const;
@@ -94,7 +95,7 @@ const PlaytestRunEndQuestions = ({ relicIds, onDone }: PlaytestRunEndQuestionsPr
         <OverlayModal
             actions={[
                 { label: PLAYTEST_COPY.save, onClick: () => onDone({ ratings: rated(), builtAround: { id: built === '' ? null : built, why } }), variant: 'primary' },
-                { label: PLAYTEST_COPY.skip, onClick: () => onDone({ ratings: rated() }), variant: 'secondary' }
+                { label: PLAYTEST_COPY.skip, onClick: () => onDone(rated().length > 0 ? { ratings: rated() } : null), variant: 'secondary' }
             ]}
             filledPrimary
             testId="playtest-run-end-built"

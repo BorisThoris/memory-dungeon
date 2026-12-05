@@ -38,6 +38,15 @@ describe('the self-guided playtest dialogs (ST-8)', () => {
         expect(onDone).toHaveBeenCalledWith({ ratings: [{ id: 'tallow_candle', fun: null, power: 2 }] });
     });
 
+    it('Skip on both pages with nothing given is a skip (null), which the report counts as skipped', async () => {
+        const user = userEvent.setup();
+        const onDone = vi.fn();
+        render(<PlaytestRunEndQuestions onDone={onDone} relicIds={['tallow_candle']} />);
+        await user.click(screen.getByRole('button', { name: 'Skip' }));
+        await user.click(screen.getByRole('button', { name: 'Skip' }));
+        expect(onDone).toHaveBeenCalledWith(null);
+    });
+
     it('a guess typed before Skip goes with the skip', async () => {
         const user = userEvent.setup();
         const onSave = vi.fn();
