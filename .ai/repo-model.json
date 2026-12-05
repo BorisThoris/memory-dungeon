@@ -5763,8 +5763,8 @@
     {
       "path": "scripts/i18n/sources.json",
       "category": "script",
-      "bytes": 255614,
-      "sha256": "88284746d318883120427976d77cf803504b6223f2ad6a9fbf15d141a0f861e4"
+      "bytes": 255610,
+      "sha256": "a7ff0a3b318a87a868bbae43608ec0b2ad9f7e78debdbdb348b00becc7325ae5"
     },
     {
       "path": "scripts/mechanic-accountability.ts",
@@ -6381,44 +6381,44 @@
     {
       "path": "src/locales/de.json",
       "category": "source",
-      "bytes": 407877,
-      "sha256": "68ea3cf8ee6433ca1a99a53088b6e866839b8965f23461b948c962ca12981532"
+      "bytes": 407868,
+      "sha256": "fbefb8418d6099e169e4915efdf4af1b38489d8632f290855fedb236281a2003"
     },
     {
       "path": "src/locales/en.json",
       "category": "source",
-      "bytes": 376237,
-      "sha256": "33465163e11a39615ad64f85929c15bb8175c097915f80d089723b1426340f0d"
+      "bytes": 376229,
+      "sha256": "04c8b7ca264fc0b7d17d0551420af18e00fba5fed8fa470000fb7a263ffe291b"
     },
     {
       "path": "src/locales/es.json",
       "category": "source",
-      "bytes": 409970,
-      "sha256": "0aa0f7a09a6e3f634c1e49df6e9d7a052e7aa7e964e443f38c1c7c748ecc1f6b"
+      "bytes": 409968,
+      "sha256": "16d6037782585857ddb42d492a1b3fcc439a8f596a2a70440d736edc65d63d8b"
     },
     {
       "path": "src/locales/fr.json",
       "category": "source",
-      "bytes": 418974,
-      "sha256": "5363253555cf8bfe7c27339be8d1bd8fc86a1c6636c3fc9c8764f4a5d6daa82f"
+      "bytes": 418970,
+      "sha256": "e5c31769ad489e92d5bed74dcf5253dd241b84db27a848f0c61bc726fd7013d8"
     },
     {
       "path": "src/locales/pt-BR.json",
       "category": "source",
-      "bytes": 407930,
-      "sha256": "7fc72ce3430d78211d2eb3ce270b0b123d0db24287014667d7ca7c0e584ef530"
+      "bytes": 407926,
+      "sha256": "0cdc51d108062b23f42bde6d285f3bc390405ba6964e5a9187b5505243183295"
     },
     {
       "path": "src/locales/ru.json",
       "category": "source",
-      "bytes": 541181,
-      "sha256": "6f665b68c87fc29f2a080e71e366a218fbfe75bdaa2dc197f04bb04fa8569786"
+      "bytes": 541185,
+      "sha256": "b72fc33c309e719421a3b2a451b3783799134037a8ff0862fe5f24f8e6a1ebb2"
     },
     {
       "path": "src/locales/zh-Hans.json",
       "category": "source",
-      "bytes": 373704,
-      "sha256": "7b922fda7fab89fb425f0a73e572d7e2dfe3f015795292cd214c03b9628697a2"
+      "bytes": 373688,
+      "sha256": "02894aae0c3b0190c71569c7580dd0412a129140ca762fc63b471a4a73aa3074"
     },
     {
       "path": "src/main/app-protocol.test.ts",
@@ -15165,8 +15165,8 @@
     {
       "path": "src/renderer/copy/playtestQuestionsCopy.ts",
       "category": "source",
-      "bytes": 3378,
-      "sha256": "e89903ec0b1912a4cc7d47df06497363dff2338f5f141480556fdd4f0a7a623b"
+      "bytes": 3374,
+      "sha256": "7f6bbfa693a6c3fd2a4fb3f7193af7cd3867ad73333497071cfe94eeed3cb6e6"
     },
     {
       "path": "src/renderer/copy/profileProgress.ts",

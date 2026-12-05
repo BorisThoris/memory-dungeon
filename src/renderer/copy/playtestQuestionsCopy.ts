@@ -10,7 +10,7 @@ export const PLAYTEST_COPY = {
     tagShort: tr.s('Test'),
     tagAria: tr.s('Playtest on: a few questions will appear while you play'),
     welcomeTitle: tr.s('Thanks for playtesting'),
-    welcomeLead: tr.s('Play the way you normally would. Now and then a short question will appear: at the store, after each floor once you carry a relic, and after a run.'),
+    welcomeLead: tr.s('Play the way you normally would. Now and then a short question will appear: at the store, after floors once you carry a relic, and after a run.'),
     welcomeAnswer: tr.s('Answer in your own words. There are no wrong answers, and you can skip any question.'),
     welcomePrivate: tr.s('Nothing leaves this device. Your answers are kept with your runs on this device only.'),
     welcomeReport: tr.s('When you are done, open Settings, About, Move progress, press Copy playtest report, and send the text to whoever invited you.'),
