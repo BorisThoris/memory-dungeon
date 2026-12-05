@@ -47,11 +47,11 @@ describe('the self-guided playtest dialogs (ST-8)', () => {
         expect(onDone).toHaveBeenCalledWith(null);
     });
 
-    it('the guess card says the relics are the store's and shows the shelf's price, and nothing more of the row', () => {
+    it("the guess card says the relics are the store's and shows the shelf's price, and nothing more of the row", () => {
         render(<PlaytestPredictionCards floor={3} onDone={vi.fn()} onSave={vi.fn()} predictions={[]} run={{} as RunState} />);
         expect(screen.getByTestId('playtest-prediction-lead')).toHaveTextContent('The store is selling these relics at this stop.');
         expect(screen.getByTestId('playtest-prediction-price-tallow_candle')).toHaveTextContent('72 gold');
-        expect(screen.getByTestId('playtest-prediction-relic-tallow_candle')).toHaveTextContent(/^Tallow Candle72 goldA test body.$/);
+        expect(screen.getByTestId('playtest-prediction-relic-tallow_candle')).toHaveTextContent(/^Tallow Candle72 goldA test body\.$/);
     });
 
     it('a guess typed before Skip goes with the skip', async () => {

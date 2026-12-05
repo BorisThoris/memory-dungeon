@@ -201,7 +201,7 @@ for (const size of SIZES) {
                 const relicCard = prediction.locator('[data-testid^="playtest-prediction-relic-"]');
                 const relicId = ((await relicCard.getAttribute('data-testid')) ?? '').replace('playtest-prediction-relic-', '');
                 const priceTag = prediction.getByTestId(`playtest-prediction-price-${relicId}`);
-                await expect(priceTag).toHaveText(/^d+ gold$/);
+                await expect(priceTag).toHaveText(/^\d+ gold$/);
                 pricesAsked.set(relicId, (await priceTag.textContent()) ?? '');
                 if (predicted === 0) {
                     await expectDialogFits(page, prediction);
