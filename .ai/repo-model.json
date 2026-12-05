@@ -4305,8 +4305,8 @@
     {
       "path": "e2e/playtest-self-guided.spec.ts",
       "category": "test",
-      "bytes": 33016,
-      "sha256": "e32b98a90b83efaff2318f415d6f6b7a9a281ef79cbe797bf0440f8c240d6e0c"
+      "bytes": 35170,
+      "sha256": "5d26211338b028a65d8fc6818d622ea95d2f2ed0cc1da53f166f73b076ac072d"
     },
     {
       "path": "e2e/playtest.spec.ts",
@@ -4857,8 +4857,8 @@
     {
       "path": "public/og-image.jpg",
       "category": "asset",
-      "bytes": 87006,
-      "sha256": "8a20d6875f79fe81790315cf4fe725b450c22e2afc7d8dadd31113c9ad42dd6a"
+      "bytes": 86865,
+      "sha256": "b66d64efd7313e67a46ceafa578fca8be8f25f2d36410e93f5dbde5d779b0da9"
     },
     {
       "path": "public/privacy.html",
