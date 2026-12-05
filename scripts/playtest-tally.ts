@@ -28,7 +28,8 @@ type TallyRun = {
     triggers: { floor: number; id: string; name: string; times: number }[];
     answers?: {
         floors: { floor: number; named: { id: string; name: string }[]; none: boolean; said: string }[];
-        ratings: { id: string; name: string; fun: number; power: number }[];
+        /** Either half null (reports since 2026-12-05) when the tester gave only the other: skipped, never counted as 0. */
+        ratings: { id: string; name: string; fun: number | null; power: number | null }[];
         builtAround: { id: string | null; name: string | null; why: string } | null;
     } | null;
 };
@@ -49,7 +50,11 @@ export interface TallyReport {
 /** The runs whose floor answers count for R6: the recorded ones, then the one still in play, if any. */
 const answeredRuns = (report: TallyReport): TallyRun[] => [...report.runs, ...(report.unfinishedRun ? [report.unfinishedRun] : [])];
 
-export type TallySheet = Omit<PlaytestSheet, 'r4'> & { r4?: { stop: number; relic: string; said?: string; score?: PredictionScore }[] };
+export type TallySheet = Omit<PlaytestSheet, 'r4' | 'r8'> & {
+    r4?: { stop: number; relic: string; said?: string; score?: PredictionScore }[];
+    /** A half rating taken from a report has the other half null. */
+    r8?: { relic: string; fun: number | null; power: number | null }[];
+};
 
 export interface TallyPlayer {
     player: string;
@@ -68,7 +73,7 @@ export const reportHasAnswers = (report: TallyReport | null): boolean =>
  * latest answered), and R4 from the predictions, unscored. A skipped prediction is no answer and is left out.
  */
 export const sheetFromReport = (player: string, report: TallyReport): TallySheet => {
-    const r8 = new Map<string, { relic: string; fun: number; power: number }>();
+    const r8 = new Map<string, { relic: string; fun: number | null; power: number | null }>();
     let st8: TallySheet['st8'];
     let st8Names = false;
     for (const run of report.runs) {
@@ -269,9 +274,11 @@ export interface RelicShare {
 export interface FunPower {
     relic: string;
     name: string;
+    /** The most ratings either half had; a half rating counts toward its own half only. */
     ratings: number;
-    fun: number;
-    power: number;
+    /** Mean, or null when no tester gave that half. */
+    fun: number | null;
+    power: number | null;
     verdict: 'keep' | 'rework upward' | 'candidate to cut' | 'fine';
 }
 
@@ -358,8 +365,9 @@ export const tallyPlaytest = (players: readonly TallyPlayer[]): PlaytestTally =>
         for (const row of sheetOf(player)?.r8 ?? []) {
             const id = resolve(row.relic);
             const slot = r8ByRelic.get(id) ?? { fun: [], power: [] };
-            slot.fun.push(row.fun);
-            slot.power.push(row.power);
+            // A half rating counts only the half given.
+            if (typeof row.fun === 'number') slot.fun.push(row.fun);
+            if (typeof row.power === 'number') slot.power.push(row.power);
             r8ByRelic.set(id, slot);
         }
     }
@@ -377,12 +385,12 @@ export const tallyPlaytest = (players: readonly TallyPlayer[]): PlaytestTally =>
 
     const r8: FunPower[] = [...r8ByRelic.entries()]
         .map(([relic, { fun, power }]) => {
-            const f = mean(fun) ?? 0;
-            const p = mean(power) ?? 0;
-            const high = (value: number): boolean => value >= 3.5;
-            const low = (value: number): boolean => value < 2.5;
+            const f = mean(fun);
+            const p = mean(power);
+            const high = (value: number | null): boolean => value !== null && value >= 3.5;
+            const low = (value: number | null): boolean => value !== null && value < 2.5;
             const verdict: FunPower['verdict'] = low(f) && low(p) ? 'candidate to cut' : high(f) && low(p) ? 'rework upward' : high(f) && high(p) ? 'keep' : 'fine';
-            return { relic, name: nameOf(relic), ratings: fun.length, fun: f, power: p, verdict };
+            return { relic, name: nameOf(relic), ratings: Math.max(fun.length, power.length), fun: f, power: p, verdict };
         })
         .sort((a, b) => a.name.localeCompare(b.name, 'en'));
 
@@ -465,7 +473,8 @@ export const renderPlaytestTally = (tally: PlaytestTally, { title, dryRun }: { t
     lines.push(`Relics under R6's 80% (a bigger beat or an on-board cue): ${under(tally.r6.byRelic)}.`, '');
     if (tally.r8.length > 0) {
         lines.push('R8, fun against power (1-5, mean; nothing is cut for being strong):', '', '| Relic | Ratings | Fun | Power | Reading |', '| --- | --- | --- | --- | --- |');
-        for (const row of tally.r8) lines.push(`| ${row.name} | ${row.ratings} | ${row.fun.toFixed(1)} | ${row.power.toFixed(1)} | ${row.verdict} |`);
+        const meanText = (value: number | null): string => (value === null ? '-' : value.toFixed(1));
+        for (const row of tally.r8) lines.push(`| ${row.name} | ${row.ratings} | ${meanText(row.fun)} | ${meanText(row.power)} | ${row.verdict} |`);
         lines.push('');
     }
     if (tally.st8.byRelic.length > 0) lines.push(`Built around: ${tally.st8.byRelic.map((row) => `${row.name} (${row.players})`).join(', ')}.`, '');

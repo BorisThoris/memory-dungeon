@@ -341,11 +341,63 @@ describe('the self-guided playtest answers in the report (version 2)', () => {
                     { id: 'made_up_relic', said: 'c', floor: 2, atMs: 3 },
                     'junk'
                 ],
-                playtestRuns: [{ ...run1, answers: { floors: [{ floor: 0 }, { floor: 2, named: ['tallow_candle', 7] }], ratings: [{ id: 'tallow_candle', fun: 0, power: 3 }] } }]
+                playtestRuns: [
+                    {
+                        ...run1,
+                        answersPending: 'yes',
+                        answers: {
+                            floors: [{ floor: 0 }, { floor: 2, named: ['tallow_candle', 7] }],
+                            ratings: [
+                                { id: 'tallow_candle', fun: 0, power: 9 },
+                                { id: 'second_wind', fun: 0, power: 3 }
+                            ],
+                            runEndSkipped: 'no'
+                        }
+                    }
+                ]
             }
         } as never);
         expect(saved.playerStats?.playtestMode).toBeUndefined();
         expect(saved.playerStats?.playtestPredictions).toEqual([{ id: 'tallow_candle', said: 'a', floor: 1, atMs: 1 }]);
-        expect(saved.playerStats?.playtestRuns?.[0]?.answers).toEqual({ floors: [{ floor: 2, named: ['tallow_candle'], none: false }], ratings: [] });
+        // A half out of range reads as not given; a rating with neither half is dropped; damaged marks read as absent.
+        expect(saved.playerStats?.playtestRuns?.[0]?.answers).toEqual({
+            floors: [{ floor: 2, named: ['tallow_candle'], none: false }],
+            ratings: [{ id: 'second_wind', fun: null, power: 3 }]
+        });
+        expect('answersPending' in saved.playerStats!.playtestRuns![0]!).toBe(false);
+    });
+
+    it('tells questions never asked from skipped ones, prints half ratings and the text of a skipped prediction', () => {
+        const run2 = FIXTURE_SAVE.playerStats!.playtestRuns![1]!;
+        const save: Pick<SaveData, 'playerStats'> = {
+            playerStats: {
+                ...ANSWERED.playerStats!,
+                playtestPredictions: [{ id: 'second_wind', said: 'heals `once`', floor: 3, atMs: 2, skipped: true }],
+                playtestRuns: [
+                    { ...run1, answers: { floors: [], ratings: [{ id: 'tallow_candle', fun: 4, power: null }, { id: 'second_wind', fun: null, power: 2 }] } },
+                    { ...run2, answers: { floors: [{ floor: 2, named: [], none: true }], ratings: [], runEndSkipped: true } },
+                    { ...run2, endedAtMs: run2.endedAtMs + 1, answersPending: true },
+                    { ...run2, endedAtMs: run2.endedAtMs + 2 }
+                ]
+            }
+        };
+        const saved = normalizeSaveData({ ...createDefaultSaveData(), playerStats: save.playerStats });
+        expect(saved.playerStats?.playtestRuns).toEqual(save.playerStats!.playtestRuns);
+        const report = buildPlaytestReport(saved, { nowMs: Date.parse('2026-12-03T15:00:00.000Z') });
+        expect(report.data.runs.map((run) => run.runEndQuestions)).toEqual(['answered', 'skipped', 'not_asked', null]);
+        expect(report.data.runs[0]!.answers!.ratings).toEqual([
+            { id: 'tallow_candle', name: 'Tallow Candle', fun: 4, power: null },
+            { id: 'second_wind', name: 'Second Wind', fun: null, power: 2 }
+        ]);
+        expect(report.data.predictions).toEqual([{ id: 'second_wind', name: 'Second Wind', said: "heals 'once'", floor: 3, skipped: true }]);
+        const sections = report.text.split(/\nRun \d+ - /u);
+        expect(sections[1]).toContain('  R8 ratings: Tallow Candle fun 4, Second Wind power 2');
+        expect(sections[2]).toContain('  R8 ratings: skipped');
+        expect(sections[2]).toContain('  Built around: skipped');
+        expect(sections[2]).toContain('    F2: said none');
+        expect(sections[3]).toContain('  R8 ratings: not asked yet');
+        expect(sections[3]).toContain('  Built around: not asked yet');
+        expect(sections[4]).not.toMatch(/R8 ratings|Built around/u);
+        expect(report.text).toContain(`  Second Wind (stop on floor 3): skipped ("heals 'once'")`);
     });
 });

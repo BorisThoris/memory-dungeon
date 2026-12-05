@@ -1,5 +1,7 @@
 import type { RunState, SaveData } from '../../shared/contracts';
+import { shouldAskRunEndQuestions } from '../../shared/playtest-answers';
 import { buildPlaytestRunRecord } from '../../shared/playtest-report';
+import { heldRelicIds } from '../../shared/run-relic-rules';
 import { appendPlaytestRun } from '../../shared/playtest-run-log';
 import { normalizeReplayRecord, recordReplayRunEnd, recordReplayRunStart } from '../../shared/replay-record';
 
@@ -27,17 +29,23 @@ export const withReplayRunEnd = (save: SaveData, nowMs: number = Date.now()): Sa
 
 /**
  * The save with the ended run's playtest record (`playtest-run-log.ts`, ST-8): its relics and their triggers by floor,
- * at `endedAtMs`, the instant its replay-record end was written with.
+ * at `endedAtMs`, the instant its replay-record end was written with. In the self-guided playtest a run that held a
+ * relic is marked as owing its R8 and ST-8 questions until they are answered or skipped, so a reload on the results
+ * screen does not lose them (`playtestPendingRunEndAsk`).
  */
-export const withPlaytestRun = (save: SaveData, run: RunState, endedAtMs: number): SaveData => ({
-    ...save,
-    playerStats: {
-        bestFloorNoPowers: save.playerStats?.bestFloorNoPowers ?? 0,
-        encorePairKeysLastRun: save.playerStats?.encorePairKeysLastRun ?? [],
-        ...save.playerStats,
-        playtestRuns: appendPlaytestRun(save.playerStats?.playtestRuns, buildPlaytestRunRecord(run, endedAtMs))
-    }
-});
+export const withPlaytestRun = (save: SaveData, run: RunState, endedAtMs: number): SaveData => {
+    const record = buildPlaytestRunRecord(run, endedAtMs);
+    const owed = save.playerStats?.playtestMode !== undefined && shouldAskRunEndQuestions(heldRelicIds(run));
+    return {
+        ...save,
+        playerStats: {
+            bestFloorNoPowers: save.playerStats?.bestFloorNoPowers ?? 0,
+            encorePairKeysLastRun: save.playerStats?.encorePairKeysLastRun ?? [],
+            ...save.playerStats,
+            playtestRuns: appendPlaytestRun(save.playerStats?.playtestRuns, owed ? { ...record, answersPending: true } : record)
+        }
+    };
+};
 
 /**
  * The save with the newest run end marked as followed by a run, or null when there was nothing to

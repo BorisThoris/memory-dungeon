@@ -123,7 +123,7 @@ const SAVE_FIELD_POLICIES: readonly SaveFieldPolicy[] = [
         owner: 'PlayerStatsPersisted',
         migrationRequiredWhenChanged: true,
         recoveryPolicy:
-            'A profile without the list reads as no recorded run (older runs are not reconstructed); a damaged run, relic or trigger row is dropped, and the list keeps the last thirty runs. A run\'s self-guided playtest answers are kept when present; a damaged answer row or a rating outside 1 to 5 is dropped and the rest of the run kept.'
+            'A profile without the list reads as no recorded run (older runs are not reconstructed); a damaged run, relic or trigger row is dropped, and the list keeps the last thirty runs. A run\'s self-guided playtest answers are kept when present; a damaged answer row is dropped and the rest of the run kept, a rating half outside 1 to 5 reads as not given, and a rating with neither half is dropped. A run still owing its run-end questions (answersPending) keeps the mark until they are answered or skipped; a damaged mark reads as not owed.'
     },
     {
         field: 'playerStats.playtestMode',

@@ -11,8 +11,10 @@ import {
     withPlaytestModeOff,
     withPlaytestModeOn,
     withPlaytestPredictionSaved,
-    withPlaytestRunEndAnswers
+    withPlaytestRunEndAnswers,
+    withPlaytestRunEndSkipped
 } from './playtestAnswerHooks';
+import { isRelicId } from '../../shared/run-relic-rules';
 import { playtestModeOn, type PlaytestRunEnd } from './playtestState';
 
 /**
@@ -74,10 +76,12 @@ export const createPlaytestStoreSlice = <S extends PlaytestSliceState>({ get, se
             return true;
         },
         endPlaytest: () => {
-            const { saveData } = get();
+            const { saveData, playtestRunEndAsk } = get();
             if (!playtestModeOn(saveData)) return;
-            commit(withPlaytestModeOff(saveData));
+            // Questions showing when the playtest is ended count as skipped; any still owed stay "not asked" in the report.
+            const off = withPlaytestModeOff(playtestRunEndAsk ? withPlaytestRunEndSkipped(saveData, playtestRunEndAsk.endedAtMs) : saveData);
             set({ playtestLastRunEnd: null, playtestRunEndAsk: null } as Partial<S>);
+            commit(off);
         },
         savePlaytestPrediction: (prediction) => {
             commit(withPlaytestPredictionSaved(get().saveData, prediction));
@@ -88,12 +92,32 @@ export const createPlaytestStoreSlice = <S extends PlaytestSliceState>({ get, se
             set({ run: withPlaytestFloorAnswerOnRun(run, answer) } as Partial<S>);
         },
         answerPlaytestRunEnd: (answers) => {
-            const ask = get().playtestRunEndAsk;
-            set({ playtestRunEndAsk: null } as Partial<S>);
-            if (!ask || !answers) return;
-            commit(withPlaytestRunEndAnswers(get().saveData, ask.endedAtMs, answers));
+            const { playtestRunEndAsk: ask, saveData } = get();
+            if (!ask) return;
+            // The questions close and the record stops owing them in one update, so nothing reads the gap and asks again.
+            const next = answers ? withPlaytestRunEndAnswers(saveData, ask.endedAtMs, answers) : withPlaytestRunEndSkipped(saveData, ask.endedAtMs);
+            set({ playtestRunEndAsk: null, saveData: next } as Partial<S>);
+            if (next !== saveData) runPersistenceInBackground(() => persistSaveData(next));
         }
     };
+};
+
+/**
+ * The run-end questions still owed from an earlier page load (`answersPending` on the newest playtest record): a tester
+ * who reloaded or closed the tab on the results screen is asked at the next menu instead of losing them. Only over the
+ * menu with no run in hand and no ask already pending or up, so never mid-run or over the results screen; only the
+ * newest record, and only while the playtest is on. Null when there is nothing to ask.
+ */
+export const playtestPendingRunEndAsk = (
+    state: Pick<PlaytestSliceState, 'saveData' | 'run' | 'playtestLastRunEnd' | 'playtestRunEndAsk'> & { view: string }
+): Partial<PlaytestSliceState> | null => {
+    if (state.view !== 'menu' || state.run !== null || state.playtestLastRunEnd !== null || state.playtestRunEndAsk !== null) return null;
+    if (!playtestModeOn(state.saveData)) return null;
+    const newest = state.saveData.playerStats?.playtestRuns?.at(-1);
+    if (!newest || newest.answersPending !== true) return null;
+    const relicIds = newest.relics.map((relic) => relic.id).filter(isRelicId);
+    if (!shouldAskRunEndQuestions(relicIds)) return null;
+    return { playtestRunEndAsk: { endedAtMs: newest.endedAtMs, relicIds } };
 };
 
 /**
