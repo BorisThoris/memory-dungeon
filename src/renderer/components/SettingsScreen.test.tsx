@@ -1,4 +1,4 @@
-import { act, render, screen } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { DesktopApi } from '../../shared/contracts';
@@ -8,32 +8,20 @@ import SettingsScreen from './SettingsScreen';
 import { useDevOptions } from '../dev/useDevOptions';
 import { serializeSaveExport } from '../saveTransfer';
 
-/* The window's size as the screen reads it, set by a test (the test DOM's own resize does not reach the hook). */
+/*
+ * The window's size as the screen reads it, set by a test and read on the next render (the test DOM's own resize does
+ * not reach the hook). One mock only: a second vi.mock of the same module made which one applied a coin toss.
+ */
 const viewport = vi.hoisted(() => {
-    let size = { width: 1024, height: 768 };
-    const listeners = new Set<() => void>();
+    let size = { width: 1280, height: 800 };
     return {
         get: () => size,
         set: (next: { width: number; height: number }) => {
             size = next;
-            listeners.forEach((listener) => listener());
-        },
-        subscribe: (listener: () => void) => {
-            listeners.add(listener);
-            return () => {
-                listeners.delete(listener);
-            };
         }
     };
 });
-vi.mock('../hooks/useViewportSize', async () => {
-    const { useSyncExternalStore } = await import('react');
-    return { useViewportSize: () => useSyncExternalStore(viewport.subscribe, viewport.get) };
-});
-
-vi.mock('../hooks/useViewportSize', () => ({
-    useViewportSize: () => ({ width: 1280, height: 800 })
-}));
+vi.mock('../hooks/useViewportSize', () => ({ useViewportSize: () => viewport.get() }));
 
 describe('SettingsScreen', () => {
     beforeEach(() => {
@@ -221,14 +209,17 @@ describe('About: credits, licences, the privacy policy and deleting progress', (
 
     it('keeps the open subsection and the report through a resize (a soft keyboard, a rotation)', async () => {
         const user = userEvent.setup();
-        const { container } = render(<SettingsScreen presentation="page" />);
+        const { container, rerender } = render(<SettingsScreen presentation="page" />);
         await user.click(screen.getByRole('button', { name: /about/i }));
         await user.click(screen.getByRole('button', { name: /^move progress$/i }));
         Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: vi.fn().mockResolvedValue(undefined) } });
         await user.click(screen.getByTestId('settings-playtest-report-copy'));
         const layoutBefore = container.querySelector('[data-settings-layout]')?.getAttribute('data-settings-layout');
         const size = viewport.get();
-        const resizeTo = (width: number, height: number): void => act(() => viewport.set({ width, height }));
+        const resizeTo = (width: number, height: number): void => {
+            viewport.set({ width, height });
+            rerender(<SettingsScreen presentation="page" />);
+        };
         try {
             // The shell changes (wide-short to a stacked phone), as it does when a keyboard opens or a device turns.
             resizeTo(390, 844);
