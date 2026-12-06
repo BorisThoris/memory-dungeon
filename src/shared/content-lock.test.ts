@@ -54,6 +54,17 @@ describe('content lock', () => {
         expect(Object.keys(demo)).not.toEqual(expect.arrayContaining(['maxFloor', 'maxRuns']));
     });
 
+    it('advertises only what the full game ships (SR-A6)', () => {
+        const ledger = createContentLock('demo').fullGameLedger;
+        const demoModes = new Set<string>(DEMO_MODE_IDS);
+        for (const mode of RUN_MODE_CATALOG.filter((m) => !demoModes.has(m.id))) {
+            expect(ledger.some((line) => line.includes(mode.title))).toBe(true);
+        }
+        for (const removed of ['Daily', 'Puzzle', 'Meditation', 'Endless Mode', 'Gauntlet']) {
+            expect(ledger.join(' ')).not.toContain(removed);
+        }
+    });
+
     it('leaves the full build untouched', () => {
         const full = createContentLock('full');
         expect(full.availableModeIds).toBeNull();

@@ -46,9 +46,12 @@ export const DEMO_MUTATOR_IDS: readonly MutatorId[] = [
     'silhouette_twist'
 ];
 
+/** What the demo's run-end screen says the full game adds. Only what ships: every full-game mode
+    the demo lacks, by its catalog title, and nothing removed (`docs/REMOVED_MODES.md`);
+    `content-lock.test.ts` holds it to `run-mode-catalog.ts`. */
 export const FULL_GAME_LEDGER: readonly string[] = [
-    'Three more modes: Daily Challenge, Puzzle sets and Meditation',
-    'Endless Mode with the full twelve-floor cycle of mutators',
+    'Pass and Play: two to four players taking turns on one device',
+    'Every mutator past Act I: the full twelve-floor cycle',
     'Steam achievements and the complete collection'
 ];
 
