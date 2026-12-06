@@ -14,7 +14,7 @@ Pick **one** primary workflow. Do not use copyrighted commercial game rips as re
 
 ## B. Licensed or permissioned reference audio
 
-1. Sources you may use: **your recordings**, **royalty-free packs** with a license matching your distribution (Steam/commercial), **CC0**, or **CC-BY** (keep attribution—use [`samples/ATTRIBUTION.template.txt`](samples/ATTRIBUTION.template.txt)).
+1. Sources you may use: **your recordings**, **royalty-free packs** with a license matching your distribution (Steam/commercial), **CC0**, or **CC-BY** (keep attribution: add it to the sounds section of `scripts/third-party-notices.mjs`, which writes the shipped `THIRD_PARTY_NOTICES.md`).
 2. Place short WAVs under [`samples/`](samples/) (or another folder you document).
 3. In jobs JSON, use `reference_audio` with **low** `audio_cover_strength` (about 0.2–0.4) for gentle style steering, not cloning a whole track.
 
