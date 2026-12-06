@@ -3,7 +3,7 @@
   "generator": "scripts/ai-repo-model.mjs",
   "repository": {
     "name": "memory-dungeon",
-    "trackedFileCount": 3771,
+    "trackedFileCount": 3772,
     "codeFileCount": 1589,
     "exportedSymbolCount": 5190,
     "contentItemCount": 16,
@@ -47,6 +47,12 @@
       "category": "other",
       "bytes": 338,
       "sha256": "0e47ab278b7a1059d0917f7e784fdabc50ebe4607f210c6a8c44d5010d50b15c"
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "category": "configuration",
+      "bytes": 4971,
+      "sha256": "4e73c94d6f0a93dc13765e7441e1a81ce3da657a8af10a14f93885fab8550a9e"
     },
     {
       "path": ".github/workflows/project-meta-refresh.yml",
@@ -4857,8 +4863,8 @@
     {
       "path": "public/og-image.jpg",
       "category": "asset",
-      "bytes": 86865,
-      "sha256": "b66d64efd7313e67a46ceafa578fca8be8f25f2d36410e93f5dbde5d779b0da9"
+      "bytes": 86941,
+      "sha256": "486717b8218840fb49f3506355889fc0a8f98754b07c6766a0e9ba67716cefc7"
     },
     {
       "path": "public/privacy.html",
