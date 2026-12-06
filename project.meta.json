@@ -1,7 +1,7 @@
 {
   "$schema": "./scripts/project.meta.schema.json",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-06T16:36:49.275Z",
+  "generatedAt": "2026-12-06T17:19:58.977Z",
   "generatedBy": "scripts/generate-project-meta.mjs",
   "identity": {
     "slug": "memory-dungeon",
@@ -164,6 +164,7 @@
       "steam:demo",
       "steam:upload",
       "steam:demo:upload",
+      "qa:steam-smoke",
       "notices",
       "test:e2e:startup",
       "test:e2e:ui-fit",
@@ -346,46 +347,46 @@
         "profile": "card",
         "file": "card.jpg",
         "path": "project-media/card.jpg",
-        "bytes": 104030,
+        "bytes": 103894,
         "width": 1600,
         "height": 900,
-        "capturedAt": "2026-12-06T16:35:21.288Z"
+        "capturedAt": "2026-12-06T17:18:24.420Z"
       },
       {
         "profile": "desktop",
         "file": "desktop.jpg",
         "path": "project-media/desktop.jpg",
-        "bytes": 101773,
+        "bytes": 101622,
         "width": 1440,
         "height": 900,
-        "capturedAt": "2026-12-06T16:35:41.548Z"
+        "capturedAt": "2026-12-06T17:18:46.136Z"
       },
       {
         "profile": "full",
         "file": "full.jpg",
         "path": "project-media/full.jpg",
-        "bytes": 88419,
+        "bytes": 88514,
         "width": 1440,
         "height": 900,
-        "capturedAt": "2026-12-06T16:36:26.156Z"
+        "capturedAt": "2026-12-06T17:19:35.028Z"
       },
       {
         "profile": "mobile",
         "file": "mobile.jpg",
         "path": "project-media/mobile.jpg",
-        "bytes": 58769,
+        "bytes": 58682,
         "width": 430,
         "height": 932,
-        "capturedAt": "2026-12-06T16:36:05.140Z"
+        "capturedAt": "2026-12-06T17:19:08.036Z"
       },
       {
         "profile": "og",
         "file": "og.jpg",
         "path": "project-media/og.jpg",
-        "bytes": 86990,
+        "bytes": 86952,
         "width": 1200,
         "height": 630,
-        "capturedAt": "2026-12-06T16:36:45.628Z"
+        "capturedAt": "2026-12-06T17:19:55.752Z"
       },
       {
         "profile": "reel-cover-break-the-chain",
@@ -394,7 +395,7 @@
         "bytes": 139355,
         "width": 1080,
         "height": 1920,
-        "capturedAt": "2026-12-06T16:32:42.456Z"
+        "capturedAt": "2026-12-06T17:15:51.388Z"
       },
       {
         "profile": "reel-cover-gameplay",
@@ -403,7 +404,7 @@
         "bytes": 149787,
         "width": 1080,
         "height": 1920,
-        "capturedAt": "2026-12-06T16:32:42.460Z"
+        "capturedAt": "2026-12-06T17:15:51.388Z"
       },
       {
         "profile": "reel-cover-remember-this",
@@ -412,7 +413,7 @@
         "bytes": 322090,
         "width": 1080,
         "height": 1920,
-        "capturedAt": "2026-12-06T16:32:42.460Z"
+        "capturedAt": "2026-12-06T17:15:51.392Z"
       },
       {
         "profile": "reel-end-card",
@@ -421,7 +422,7 @@
         "bytes": 1192916,
         "width": 1080,
         "height": 1920,
-        "capturedAt": "2026-12-06T16:32:42.464Z"
+        "capturedAt": "2026-12-06T17:15:51.396Z"
       }
     ],
     "trailers": [
@@ -548,17 +549,17 @@
     "devDependencyCount": 49
   },
   "metrics": {
-    "sourceFiles": 1894,
+    "sourceFiles": 1896,
     "testFiles": 750,
-    "sourceLines": 280773,
+    "sourceLines": 281325,
     "largestDirectories": [
       {
         "directory": "src",
-        "files": 1647
+        "files": 1648
       },
       {
         "directory": "scripts",
-        "files": 127
+        "files": 128
       },
       {
         "directory": "e2e",
@@ -589,10 +590,10 @@
   "analysisNotes": "Deep game project with renderer build, Electron path, visual/gameplay gates, assets, and stable local/deployed demo flow.",
   "git": {
     "branch": "main",
-    "head": "fc4630e1",
-    "lastCommitDate": "2026-12-06T18:26:11+02:00",
-    "lastCommitSubject": "SR-C2: controller glyphs in prompts when the last input was a pad",
-    "commitCount": 3160,
+    "head": "5a6477b9",
+    "lastCommitDate": "2026-12-06T19:00:38+02:00",
+    "lastCommitSubject": "Refresh the repo model",
+    "commitCount": 3170,
     "remote": "https://github.com/BorisThoris/memory-dungeon"
   },
   "readme": {
