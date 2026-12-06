@@ -3,13 +3,13 @@
   "generator": "scripts/ai-repo-model.mjs",
   "repository": {
     "name": "memory-dungeon",
-    "trackedFileCount": 3783,
-    "codeFileCount": 1596,
-    "exportedSymbolCount": 5225,
+    "trackedFileCount": 3787,
+    "codeFileCount": 1597,
+    "exportedSymbolCount": 5229,
     "contentItemCount": 16,
     "mechanicCount": 95,
     "stateFieldCount": 181,
-    "relationshipCount": 14678
+    "relationshipCount": 14684
   },
   "inventory": [
     {
@@ -927,8 +927,8 @@
     {
       "path": "docs/internal-wiki/DOCS_CATALOG.md",
       "category": "documentation",
-      "bytes": 24194,
-      "sha256": "e4a5bd7a47a54e101ace4e07f9fe48bf425897df577643bc710aadf22fb4a225"
+      "bytes": 24466,
+      "sha256": "246e3302889bc7e1394685e1acce54168fd657e28134e569d2d309d89c7ba182"
     },
     {
       "path": "docs/internal-wiki/E2E_AND_QA.md",
@@ -1407,8 +1407,8 @@
     {
       "path": "docs/product/STEAM_RELEASE_PLAN_2026-11-27.md",
       "category": "documentation",
-      "bytes": 21555,
-      "sha256": "45d0efd2d1ee6a4a7df2cea70835d843f544b919112585b9ca93219aa80805e0"
+      "bytes": 22125,
+      "sha256": "c99331f46c775891a5163d97c9984735ee869cd74221fede3c415533c1d7b7eb"
     },
     {
       "path": "docs/product/STEAM_ROLLBACK.md",
@@ -1479,8 +1479,14 @@
     {
       "path": "docs/qa/steam-package-smoke-checklist.md",
       "category": "documentation",
-      "bytes": 2516,
-      "sha256": "1a2cc1601faf089c500052a6bdb6563d37dc9f170d1ea31c541b004d4d9e866c"
+      "bytes": 2793,
+      "sha256": "33ba3bf81914698d74e4306f6df233a72a6e566bebca86bc46bc5b9894e34729"
+    },
+    {
+      "path": "docs/qa/steam-package-smoke.md",
+      "category": "documentation",
+      "bytes": 5482,
+      "sha256": "fa0904d969104236f542ade1c29cb782d960cb5703f7971bdffb07f25a7eb64c"
     },
     {
       "path": "docs/README.md",
@@ -2656,7 +2662,7 @@
       "path": "docs/system-diagrams/README.md",
       "category": "documentation",
       "bytes": 33563,
-      "sha256": "2c5256e48dfbd93a0a457f075c347c7b56561ade36047464513e78ffbac0d3a0"
+      "sha256": "c6ae6888b945943e31be5b73e9a9a36f361c7fa3fa8fe54af5850c81149f3066"
     },
     {
       "path": "docs/THESIS_THE_ADDICTIVE_LOOP.md",
@@ -4683,8 +4689,8 @@
     {
       "path": "package.json",
       "category": "configuration",
-      "bytes": 36414,
-      "sha256": "31222866f03924aaac1f0ac9f3d468781f3e4b0267f20671dd477c5373d24e2d"
+      "bytes": 36470,
+      "sha256": "38cf8c29f82a92b46cffbf282551af17e8785091fa8044f9f1bfbc195664c4f5"
     },
     {
       "path": "packages/notifications/package.json",
@@ -5879,6 +5885,18 @@
       "category": "script",
       "bytes": 8816,
       "sha256": "6454e75af3a32f8054123b65d5d4bf9ff330309d79daeb1fbfee3138c745decd"
+    },
+    {
+      "path": "scripts/qa-steam-smoke.mjs",
+      "category": "script",
+      "bytes": 23130,
+      "sha256": "1d2c97e8f182b81224adb5653a6bf7a011d2d5ee2b40ae462909f64b599b4166"
+    },
+    {
+      "path": "scripts/qa-steam-smoke.sh",
+      "category": "script",
+      "bytes": 1444,
+      "sha256": "926e534be7ed6eab8f9b268a0620c28f2be02a29349d6a273f5ebc0d3da623ef"
     },
     {
       "path": "scripts/README-card-motifs.md",
@@ -7491,8 +7509,8 @@
     {
       "path": "src/preload/index.ts",
       "category": "source",
-      "bytes": 1491,
-      "sha256": "c3c72c63f68377361c9054cc40d8f119a3e109e98603821eb65835f672ce6b5c"
+      "bytes": 1780,
+      "sha256": "fd56f6bf8d14ab4f0c2e714d82f5835ae59e5941c28f1ae6635a8e7934b3e013"
     },
     {
       "path": "src/renderer/a11y/focusables.test.ts",
@@ -13935,8 +13953,8 @@
     {
       "path": "src/renderer/components/TileBoard.tsx",
       "category": "source",
-      "bytes": 151441,
-      "sha256": "676e9eeae8b2e393eac38fdfde3e062ce632366c748a573b0d3c91a92cd6d34d"
+      "bytes": 151645,
+      "sha256": "b7ac99211a4494d2a4056e4b5bb7f925141263deeeba4d04e364d96b6c42003c"
     },
     {
       "path": "src/renderer/components/tileBoardBreakWave.test.ts",
@@ -16829,6 +16847,12 @@
       "category": "source",
       "bytes": 4159,
       "sha256": "9af33b3f75d1abaeb57046d0e5332da9d5e1fe88c66cea2b54f4f678e657ca20"
+    },
+    {
+      "path": "src/shared/automation-seam.ts",
+      "category": "source",
+      "bytes": 1165,
+      "sha256": "7fe07ac0a3e0b85ad64fd2f307bb1b5f02d9855f6c9f476f1093be211eaa2e84"
     },
     {
       "path": "src/shared/bad-floor-is-quiet.test.ts",
@@ -25511,8 +25535,9 @@
       "path": "src/preload/index.ts",
       "layer": "preload",
       "role": "production",
-      "lineCount": 22,
+      "lineCount": 28,
       "imports": [
+        "file:src/shared/automation-seam.ts",
         "file:src/shared/contracts.ts",
         "file:src/shared/ipc-channels.ts"
       ],
@@ -33018,7 +33043,7 @@
       "path": "src/renderer/components/TileBoard.tsx",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 3380,
+      "lineCount": 3382,
       "imports": [
         "file:src/renderer/audio/gameSfx.ts",
         "file:src/renderer/breakpoints.ts",
@@ -33053,6 +33078,7 @@
         "file:src/renderer/hooks/useCoarsePointer.ts",
         "file:src/renderer/hooks/useViewportSize.ts",
         "file:src/renderer/platformTilt/usePlatformTiltField.ts",
+        "file:src/shared/automation-seam.ts",
         "file:src/shared/board-layers-rules.ts",
         "file:src/shared/chain-targets.ts",
         "file:src/shared/chain-tier-rules.ts",
@@ -41229,6 +41255,21 @@
         "file:src/shared/automatic-camp-rules.test.ts",
         "file:src/shared/relic-evolution-rules.test.ts"
       ]
+    },
+    {
+      "id": "file:src/shared/automation-seam.ts",
+      "path": "src/shared/automation-seam.ts",
+      "layer": "shared",
+      "role": "production",
+      "lineCount": 19,
+      "imports": [],
+      "exports": [
+        "symbol:src/shared/automation-seam.ts#AUTOMATION_ENV",
+        "symbol:src/shared/automation-seam.ts#AUTOMATION_GLOBAL",
+        "symbol:src/shared/automation-seam.ts#automationRequested",
+        "symbol:src/shared/automation-seam.ts#isAutomationSeamOpen"
+      ],
+      "testedBy": []
     },
     {
       "id": "file:src/shared/bad-floor-is-quiet.test.ts",
@@ -64646,32 +64687,32 @@
       "name": "BOARD_CROWN_PLACED_EVENT",
       "kind": "value",
       "file": "src/renderer/components/TileBoard.tsx",
-      "line": 307,
-      "endLine": 307
+      "line": 308,
+      "endLine": 308
     },
     {
       "id": "symbol:src/renderer/components/TileBoard.tsx#default",
       "name": "default",
       "kind": "ExportAssignment",
       "file": "src/renderer/components/TileBoard.tsx",
-      "line": 3379,
-      "endLine": 3379
+      "line": 3381,
+      "endLine": 3381
     },
     {
       "id": "symbol:src/renderer/components/TileBoard.tsx#TileBoardClientRect",
       "name": "TileBoardClientRect",
       "kind": "type",
       "file": "src/renderer/components/TileBoard.tsx",
-      "line": 309,
-      "endLine": 316
+      "line": 310,
+      "endLine": 317
     },
     {
       "id": "symbol:src/renderer/components/TileBoard.tsx#TileBoardHandle",
       "name": "TileBoardHandle",
       "kind": "type",
       "file": "src/renderer/components/TileBoard.tsx",
-      "line": 318,
-      "endLine": 322
+      "line": 319,
+      "endLine": 323
     },
     {
       "id": "symbol:src/renderer/components/tileBoardBreakWave.ts#BREAK_WAVE_MAX_DELAY_SECONDS",
@@ -74120,6 +74161,38 @@
       "file": "src/shared/automatic-camp-rules.ts",
       "line": 12,
       "endLine": 15
+    },
+    {
+      "id": "symbol:src/shared/automation-seam.ts#AUTOMATION_ENV",
+      "name": "AUTOMATION_ENV",
+      "kind": "value",
+      "file": "src/shared/automation-seam.ts",
+      "line": 10,
+      "endLine": 10
+    },
+    {
+      "id": "symbol:src/shared/automation-seam.ts#AUTOMATION_GLOBAL",
+      "name": "AUTOMATION_GLOBAL",
+      "kind": "value",
+      "file": "src/shared/automation-seam.ts",
+      "line": 11,
+      "endLine": 11
+    },
+    {
+      "id": "symbol:src/shared/automation-seam.ts#automationRequested",
+      "name": "automationRequested",
+      "kind": "value",
+      "file": "src/shared/automation-seam.ts",
+      "line": 14,
+      "endLine": 14
+    },
+    {
+      "id": "symbol:src/shared/automation-seam.ts#isAutomationSeamOpen",
+      "name": "isAutomationSeamOpen",
+      "kind": "value",
+      "file": "src/shared/automation-seam.ts",
+      "line": 17,
+      "endLine": 18
     },
     {
       "id": "symbol:src/shared/balance-simulation.ts#assertBalanceSimulationWithinBaseline",
@@ -118891,6 +118964,30 @@
       "kind": "exports"
     },
     {
+      "id": "exports:src/shared/automation-seam.ts->symbol:src/shared/automation-seam.ts#AUTOMATION_ENV",
+      "source": "file:src/shared/automation-seam.ts",
+      "target": "symbol:src/shared/automation-seam.ts#AUTOMATION_ENV",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/automation-seam.ts->symbol:src/shared/automation-seam.ts#AUTOMATION_GLOBAL",
+      "source": "file:src/shared/automation-seam.ts",
+      "target": "symbol:src/shared/automation-seam.ts#AUTOMATION_GLOBAL",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/automation-seam.ts->symbol:src/shared/automation-seam.ts#automationRequested",
+      "source": "file:src/shared/automation-seam.ts",
+      "target": "symbol:src/shared/automation-seam.ts#automationRequested",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/automation-seam.ts->symbol:src/shared/automation-seam.ts#isAutomationSeamOpen",
+      "source": "file:src/shared/automation-seam.ts",
+      "target": "symbol:src/shared/automation-seam.ts#isAutomationSeamOpen",
+      "kind": "exports"
+    },
+    {
       "id": "exports:src/shared/balance-simulation.ts->symbol:src/shared/balance-simulation.ts#assertBalanceSimulationWithinBaseline",
       "source": "file:src/shared/balance-simulation.ts",
       "target": "symbol:src/shared/balance-simulation.ts#assertBalanceSimulationWithinBaseline",
@@ -140868,6 +140965,12 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/preload/index.ts->src/shared/automation-seam.ts",
+      "source": "file:src/preload/index.ts",
+      "target": "file:src/shared/automation-seam.ts",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/preload/index.ts->src/shared/contracts.ts",
       "source": "file:src/preload/index.ts",
       "target": "file:src/shared/contracts.ts",
@@ -150327,6 +150430,12 @@
       "id": "imports:src/renderer/components/TileBoard.tsx->src/renderer/platformTilt/usePlatformTiltField.ts",
       "source": "file:src/renderer/components/TileBoard.tsx",
       "target": "file:src/renderer/platformTilt/usePlatformTiltField.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/TileBoard.tsx->src/shared/automation-seam.ts",
+      "source": "file:src/renderer/components/TileBoard.tsx",
+      "target": "file:src/shared/automation-seam.ts",
       "kind": "imports"
     },
     {
