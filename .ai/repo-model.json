@@ -3,13 +3,13 @@
   "generator": "scripts/ai-repo-model.mjs",
   "repository": {
     "name": "memory-dungeon",
-    "trackedFileCount": 3794,
-    "codeFileCount": 1601,
-    "exportedSymbolCount": 5245,
+    "trackedFileCount": 3795,
+    "codeFileCount": 1602,
+    "exportedSymbolCount": 5246,
     "contentItemCount": 16,
     "mechanicCount": 95,
     "stateFieldCount": 181,
-    "relationshipCount": 14721
+    "relationshipCount": 14740
   },
   "inventory": [
     {
@@ -51,8 +51,8 @@
     {
       "path": ".github/workflows/ci.yml",
       "category": "configuration",
-      "bytes": 5285,
-      "sha256": "5d4852b9c9d2f6f642fefdb30b48e2e7a1e054273cf10d12756c555d970105b2"
+      "bytes": 5507,
+      "sha256": "a1da5d9bf0f29940cdac5f066fbcc0f25cef510287b49da652d617d485abbda8"
     },
     {
       "path": ".github/workflows/project-meta-refresh.yml",
@@ -2662,7 +2662,7 @@
       "path": "docs/system-diagrams/README.md",
       "category": "documentation",
       "bytes": 33563,
-      "sha256": "ccdbb28e2fdacd2f81b6bf3144eeb8b86fb9bf2a6fce4dcb5cb19adff24fee31"
+      "sha256": "c394256c3e6318b55c004fe04b5bafc8e92c9dfd2f725e1b74fc2e4816a5afbd"
     },
     {
       "path": "docs/THESIS_THE_ADDICTIVE_LOOP.md",
@@ -16851,14 +16851,14 @@
     {
       "path": "src/shared/ai-repo-model.test.ts",
       "category": "test",
-      "bytes": 4745,
-      "sha256": "098ed67910462d989d1d7c56bca19f60c40bc67f95aa5ed1e0268eeefb8bb88f"
+      "bytes": 4815,
+      "sha256": "de18151f184397e8841e85cb456eb2c2bbf8383c7957004d09113ac8f3225ef6"
     },
     {
       "path": "src/shared/archetype-pressure-simulation.test.ts",
       "category": "test",
-      "bytes": 6284,
-      "sha256": "77f8ae83f1494e45d7ead6a6ab86b3fb94d6420f41c235a8806fb694fbfa5dfa"
+      "bytes": 6354,
+      "sha256": "6b122fecfc61898fd0342433520c4335fbc5a136d957c618fa4fcea76e0ad311"
     },
     {
       "path": "src/shared/audit-summary-script.test.ts",
@@ -17193,8 +17193,8 @@
     {
       "path": "src/shared/cascade-balance-simulation.test.ts",
       "category": "test",
-      "bytes": 5307,
-      "sha256": "3b4c9dabb9a6f03aa0f097cd4693a102d48ad8e8d362b63cbe9a18df60c8c2bd"
+      "bytes": 5377,
+      "sha256": "d1998f446948c81e4fa7a7fdde729a5e7a80932275dbed1102451df6c85c2975"
     },
     {
       "path": "src/shared/cascade-balance-simulation.ts",
@@ -18165,8 +18165,8 @@
     {
       "path": "src/shared/gate-changed.test.ts",
       "category": "test",
-      "bytes": 35496,
-      "sha256": "b6898ce0d6114c8d9fb11dcd5c6bb1258bd4ff00e0cbefcdf02e42e3154e9887"
+      "bytes": 35566,
+      "sha256": "46522fb2f2d3cbe64032e2a208708da2a7f66f490772c395c3b779046951f748"
     },
     {
       "path": "src/shared/gate-long-run-script.test.ts",
@@ -18297,8 +18297,8 @@
     {
       "path": "src/shared/i18n-rules-isolation.test.ts",
       "category": "test",
-      "bytes": 1807,
-      "sha256": "c42f6c15887c60e059715ca8435dc6eb9a8b510a681d42f95856ca38f0fcb0f4"
+      "bytes": 1877,
+      "sha256": "9d4fed92f9edb9881f82ca458d00f0d63c1101be72f205fb661873531f98f02a"
     },
     {
       "path": "src/shared/i18n.test.ts",
@@ -19539,14 +19539,14 @@
     {
       "path": "src/shared/run-soak-relics.test.ts",
       "category": "test",
-      "bytes": 20976,
-      "sha256": "23806d144929ed34463649975ca08c03fac1d0fd51c5c86bed1f0cca59c16ee3"
+      "bytes": 21106,
+      "sha256": "d2d59e7bc165ad780e05d3fba9db9ceaad125f09290129a3072a6f2e3a5a6826"
     },
     {
       "path": "src/shared/run-soak.test.ts",
       "category": "test",
-      "bytes": 16295,
-      "sha256": "81e2003c0280bbb1cd21b2121d6423fb4d9d7c0720ea22942d3ac72f2be08893"
+      "bytes": 16365,
+      "sha256": "dda4f40de9f9c5222a31007665acc3d4b63e3cb0294a2ecef6c28f32810e8e59"
     },
     {
       "path": "src/shared/run-soak.ts",
@@ -19731,14 +19731,14 @@
     {
       "path": "src/shared/sim-endless-health.test.ts",
       "category": "test",
-      "bytes": 2222,
-      "sha256": "e69267a2187b837e8c7b0c11485c460e825295ece36815451dd04dc7a16bd902"
+      "bytes": 2292,
+      "sha256": "8825adc42db75027c8cfd1490dc5fd1ab63099acb9678e8a8cbf0d90572e02d5"
     },
     {
       "path": "src/shared/sim-endless-output.test.ts",
       "category": "test",
-      "bytes": 10332,
-      "sha256": "45191059784a745a2c9f3a465d3f4aa303bbcee5f82cab50ade3172ff9b45eb0"
+      "bytes": 10432,
+      "sha256": "d2aa1ecce9360e8e011950b0a69b9d4f4669ade0d3c07edaeef115d107b54909"
     },
     {
       "path": "src/shared/skittish-cards-rules.test.ts",
@@ -20297,6 +20297,12 @@
       "category": "source",
       "bytes": 11996,
       "sha256": "80d2017c52af242984ce7dd100edb064b04fa88ff6c161300d0efbb8da5fd914"
+    },
+    {
+      "path": "src/test/censusTimeout.ts",
+      "category": "source",
+      "bytes": 689,
+      "sha256": "0834106d799d39c262bacb80809a95b00285e98d2c82c90adb89951b752479db"
     },
     {
       "path": "src/test/installCanvas2dMock.ts",
@@ -22755,8 +22761,8 @@
     {
       "path": "vitest.config.mts",
       "category": "configuration",
-      "bytes": 3469,
-      "sha256": "319a1ea3179eb8f08a1ae9b5e30500fbedadcbab64c7f6a4c47fb0560b70082e"
+      "bytes": 3650,
+      "sha256": "98a1b936f0d7ad52a98785195c7bb715f9fea2605e9f20431ababdf7d89df9dc"
     },
     {
       "path": "vitest.setup.ts",
@@ -41261,8 +41267,10 @@
       "path": "src/shared/ai-repo-model.test.ts",
       "layer": "shared",
       "role": "test",
-      "lineCount": 87,
-      "imports": [],
+      "lineCount": 88,
+      "imports": [
+        "file:src/test/censusTimeout.ts"
+      ],
       "exports": [],
       "testedBy": []
     },
@@ -41271,11 +41279,12 @@
       "path": "src/shared/archetype-pressure-simulation.test.ts",
       "layer": "shared",
       "role": "test",
-      "lineCount": 124,
+      "lineCount": 125,
       "imports": [
         "file:src/shared/floor-mutator-schedule.ts",
         "file:src/shared/floor-par.ts",
-        "file:src/shared/tile-suit-rules.ts"
+        "file:src/shared/tile-suit-rules.ts",
+        "file:src/test/censusTimeout.ts"
       ],
       "exports": [],
       "testedBy": []
@@ -42476,9 +42485,10 @@
       "path": "src/shared/cascade-balance-simulation.test.ts",
       "layer": "shared",
       "role": "test",
-      "lineCount": 94,
+      "lineCount": 95,
       "imports": [
-        "file:src/shared/cascade-balance-simulation.ts"
+        "file:src/shared/cascade-balance-simulation.ts",
+        "file:src/test/censusTimeout.ts"
       ],
       "exports": [],
       "testedBy": []
@@ -46683,8 +46693,10 @@
       "path": "src/shared/gate-changed.test.ts",
       "layer": "shared",
       "role": "test",
-      "lineCount": 786,
-      "imports": [],
+      "lineCount": 787,
+      "imports": [
+        "file:src/test/censusTimeout.ts"
+      ],
       "exports": [],
       "testedBy": []
     },
@@ -47030,8 +47042,10 @@
       "path": "src/shared/i18n-rules-isolation.test.ts",
       "layer": "shared",
       "role": "test",
-      "lineCount": 39,
-      "imports": [],
+      "lineCount": 40,
+      "imports": [
+        "file:src/test/censusTimeout.ts"
+      ],
       "exports": [],
       "testedBy": []
     },
@@ -51578,14 +51592,15 @@
       "path": "src/shared/run-soak-relics.test.ts",
       "layer": "shared",
       "role": "test",
-      "lineCount": 250,
+      "lineCount": 251,
       "imports": [
         "file:src/shared/contracts.ts",
         "file:src/shared/descent-length-rules.ts",
         "file:src/shared/rarity-rank-rules.ts",
         "file:src/shared/run-soak.ts",
         "file:src/shared/stop-choice-rules.ts",
-        "file:src/shared/trait-sighting.ts"
+        "file:src/shared/trait-sighting.ts",
+        "file:src/test/censusTimeout.ts"
       ],
       "exports": [],
       "testedBy": []
@@ -51595,11 +51610,12 @@
       "path": "src/shared/run-soak.test.ts",
       "layer": "shared",
       "role": "test",
-      "lineCount": 190,
+      "lineCount": 191,
       "imports": [
         "file:src/shared/game.ts",
         "file:src/shared/run-relic-rules.ts",
-        "file:src/shared/run-soak.ts"
+        "file:src/shared/run-soak.ts",
+        "file:src/test/censusTimeout.ts"
       ],
       "exports": [],
       "testedBy": []
@@ -52475,10 +52491,11 @@
       "path": "src/shared/sim-endless-health.test.ts",
       "layer": "shared",
       "role": "test",
-      "lineCount": 44,
+      "lineCount": 45,
       "imports": [
         "file:src/shared/descent-length-rules.ts",
-        "file:src/shared/findables.ts"
+        "file:src/shared/findables.ts",
+        "file:src/test/censusTimeout.ts"
       ],
       "exports": [],
       "testedBy": []
@@ -52488,10 +52505,11 @@
       "path": "src/shared/sim-endless-output.test.ts",
       "layer": "shared",
       "role": "test",
-      "lineCount": 192,
+      "lineCount": 193,
       "imports": [
         "file:src/shared/descent-length-rules.ts",
-        "file:src/shared/findables.ts"
+        "file:src/shared/findables.ts",
+        "file:src/test/censusTimeout.ts"
       ],
       "exports": [],
       "testedBy": []
@@ -54813,6 +54831,28 @@
       "testedBy": [
         "file:src/shared/combo-cash-in-rules.test.ts",
         "file:src/shared/zone-rules.test.ts"
+      ]
+    },
+    {
+      "id": "file:src/test/censusTimeout.ts",
+      "path": "src/test/censusTimeout.ts",
+      "layer": "other",
+      "role": "production",
+      "lineCount": 13,
+      "imports": [],
+      "exports": [
+        "symbol:src/test/censusTimeout.ts#censusTimeout"
+      ],
+      "testedBy": [
+        "file:src/shared/ai-repo-model.test.ts",
+        "file:src/shared/archetype-pressure-simulation.test.ts",
+        "file:src/shared/cascade-balance-simulation.test.ts",
+        "file:src/shared/gate-changed.test.ts",
+        "file:src/shared/i18n-rules-isolation.test.ts",
+        "file:src/shared/run-soak-relics.test.ts",
+        "file:src/shared/run-soak.test.ts",
+        "file:src/shared/sim-endless-health.test.ts",
+        "file:src/shared/sim-endless-output.test.ts"
       ]
     },
     {
@@ -96786,6 +96826,14 @@
       "endLine": 41
     },
     {
+      "id": "symbol:src/test/censusTimeout.ts#censusTimeout",
+      "name": "censusTimeout",
+      "kind": "function",
+      "file": "src/test/censusTimeout.ts",
+      "line": 9,
+      "endLine": 12
+    },
+    {
       "id": "symbol:src/test/installCanvas2dMock.ts#installCanvas2dMock",
       "name": "installCanvas2dMock",
       "kind": "value",
@@ -97032,7 +97080,7 @@
         },
         {
           "path": "src/shared/cascade-balance-simulation.test.ts",
-          "line": 10
+          "line": 11
         },
         {
           "path": "src/shared/release-checklist.test.ts",
@@ -97139,7 +97187,7 @@
         },
         {
           "path": "src/shared/run-soak.test.ts",
-          "line": 125
+          "line": 126
         }
       ],
       "enables": [
@@ -97191,7 +97239,7 @@
         },
         {
           "path": "src/shared/run-soak.test.ts",
-          "line": 93
+          "line": 94
         }
       ],
       "enables": [],
@@ -97237,7 +97285,7 @@
         },
         {
           "path": "src/shared/run-soak.test.ts",
-          "line": 104
+          "line": 105
         }
       ],
       "enables": [
@@ -97284,7 +97332,7 @@
         },
         {
           "path": "src/shared/run-soak.test.ts",
-          "line": 104
+          "line": 105
         }
       ],
       "enables": [
@@ -97331,7 +97379,7 @@
         },
         {
           "path": "src/shared/run-soak.test.ts",
-          "line": 104
+          "line": 105
         }
       ],
       "enables": [
@@ -97374,7 +97422,7 @@
         },
         {
           "path": "src/shared/run-soak.test.ts",
-          "line": 114
+          "line": 115
         }
       ],
       "enables": [],
@@ -97423,7 +97471,7 @@
         },
         {
           "path": "src/shared/run-soak.test.ts",
-          "line": 96
+          "line": 97
         }
       ],
       "enables": [],
@@ -97621,7 +97669,7 @@
         },
         {
           "path": "src/shared/run-soak.test.ts",
-          "line": 63
+          "line": 64
         }
       ],
       "enables": [],
@@ -97749,7 +97797,7 @@
         },
         {
           "path": "src/shared/run-soak.test.ts",
-          "line": 130
+          "line": 131
         }
       ],
       "enables": [
@@ -97800,7 +97848,7 @@
         },
         {
           "path": "src/shared/run-soak.test.ts",
-          "line": 130
+          "line": 131
         }
       ],
       "enables": [
@@ -97962,7 +98010,7 @@
         },
         {
           "path": "src/shared/run-soak.test.ts",
-          "line": 105
+          "line": 106
         }
       ],
       "enables": [
@@ -98010,7 +98058,7 @@
         },
         {
           "path": "src/shared/run-soak.test.ts",
-          "line": 95
+          "line": 96
         }
       ],
       "enables": [],
@@ -98224,7 +98272,7 @@
         },
         {
           "path": "src/shared/run-soak.test.ts",
-          "line": 37
+          "line": 38
         }
       ],
       "enables": [
@@ -98260,7 +98308,7 @@
         },
         {
           "path": "src/shared/run-soak.test.ts",
-          "line": 37
+          "line": 38
         },
         {
           "path": "src/shared/test-hall-rooms.test.ts",
@@ -98302,7 +98350,7 @@
         },
         {
           "path": "src/shared/run-soak.test.ts",
-          "line": 130
+          "line": 131
         }
       ],
       "enables": [
@@ -98496,7 +98544,7 @@
         },
         {
           "path": "src/shared/run-soak.test.ts",
-          "line": 105
+          "line": 106
         }
       ],
       "enables": [],
@@ -98688,7 +98736,7 @@
         },
         {
           "path": "src/shared/run-soak.test.ts",
-          "line": 84
+          "line": 85
         }
       ],
       "enables": [
@@ -98991,7 +99039,7 @@
         },
         {
           "path": "src/shared/run-soak.test.ts",
-          "line": 81
+          "line": 82
         }
       ],
       "enables": [
@@ -99145,7 +99193,7 @@
         },
         {
           "path": "src/shared/run-soak.test.ts",
-          "line": 89
+          "line": 90
         }
       ],
       "enables": [
@@ -99741,7 +99789,7 @@
         },
         {
           "path": "src/shared/run-soak.test.ts",
-          "line": 92
+          "line": 93
         }
       ],
       "enables": [
@@ -99789,7 +99837,7 @@
         },
         {
           "path": "src/shared/run-soak.test.ts",
-          "line": 90
+          "line": 91
         }
       ],
       "enables": [
@@ -100147,7 +100195,7 @@
         },
         {
           "path": "src/shared/run-soak.test.ts",
-          "line": 21
+          "line": 22
         }
       ],
       "enables": [
@@ -100195,7 +100243,7 @@
         },
         {
           "path": "src/shared/run-soak.test.ts",
-          "line": 62
+          "line": 63
         }
       ],
       "enables": [],
@@ -100347,7 +100395,7 @@
         },
         {
           "path": "src/shared/run-soak.test.ts",
-          "line": 72
+          "line": 73
         }
       ],
       "enables": [],
@@ -100397,7 +100445,7 @@
         },
         {
           "path": "src/shared/run-soak.test.ts",
-          "line": 127
+          "line": 128
         }
       ],
       "enables": [
@@ -100920,7 +100968,7 @@
         },
         {
           "path": "src/shared/run-soak.test.ts",
-          "line": 59
+          "line": 60
         }
       ],
       "enables": [],
@@ -101015,7 +101063,7 @@
         },
         {
           "path": "src/shared/run-soak.test.ts",
-          "line": 93
+          "line": 94
         },
         {
           "path": "src/renderer/components/RunShell.test.tsx",
@@ -136091,6 +136139,12 @@
       "kind": "exports"
     },
     {
+      "id": "exports:src/test/censusTimeout.ts->symbol:src/test/censusTimeout.ts#censusTimeout",
+      "source": "file:src/test/censusTimeout.ts",
+      "target": "symbol:src/test/censusTimeout.ts#censusTimeout",
+      "kind": "exports"
+    },
+    {
       "id": "exports:src/test/installCanvas2dMock.ts->symbol:src/test/installCanvas2dMock.ts#installCanvas2dMock",
       "source": "file:src/test/installCanvas2dMock.ts",
       "target": "symbol:src/test/installCanvas2dMock.ts#installCanvas2dMock",
@@ -158446,6 +158500,12 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/shared/ai-repo-model.test.ts->src/test/censusTimeout.ts",
+      "source": "file:src/shared/ai-repo-model.test.ts",
+      "target": "file:src/test/censusTimeout.ts",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/shared/archetype-pressure-simulation.test.ts->src/shared/floor-mutator-schedule.ts",
       "source": "file:src/shared/archetype-pressure-simulation.test.ts",
       "target": "file:src/shared/floor-mutator-schedule.ts",
@@ -158461,6 +158521,12 @@
       "id": "imports:src/shared/archetype-pressure-simulation.test.ts->src/shared/tile-suit-rules.ts",
       "source": "file:src/shared/archetype-pressure-simulation.test.ts",
       "target": "file:src/shared/tile-suit-rules.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/archetype-pressure-simulation.test.ts->src/test/censusTimeout.ts",
+      "source": "file:src/shared/archetype-pressure-simulation.test.ts",
+      "target": "file:src/test/censusTimeout.ts",
       "kind": "imports"
     },
     {
@@ -160141,6 +160207,12 @@
       "id": "imports:src/shared/cascade-balance-simulation.test.ts->src/shared/cascade-balance-simulation.ts",
       "source": "file:src/shared/cascade-balance-simulation.test.ts",
       "target": "file:src/shared/cascade-balance-simulation.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/cascade-balance-simulation.test.ts->src/test/censusTimeout.ts",
+      "source": "file:src/shared/cascade-balance-simulation.test.ts",
+      "target": "file:src/test/censusTimeout.ts",
       "kind": "imports"
     },
     {
@@ -164470,6 +164542,12 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/shared/gate-changed.test.ts->src/test/censusTimeout.ts",
+      "source": "file:src/shared/gate-changed.test.ts",
+      "target": "file:src/test/censusTimeout.ts",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/shared/gate-shard.test.ts->src/shared/system-occupancy-simulation.ts",
       "source": "file:src/shared/gate-shard.test.ts",
       "target": "file:src/shared/system-occupancy-simulation.ts",
@@ -164725,6 +164803,12 @@
       "id": "imports:src/shared/honorUnlocks.ts->src/shared/save-data.ts",
       "source": "file:src/shared/honorUnlocks.ts",
       "target": "file:src/shared/save-data.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/i18n-rules-isolation.test.ts->src/test/censusTimeout.ts",
+      "source": "file:src/shared/i18n-rules-isolation.test.ts",
+      "target": "file:src/test/censusTimeout.ts",
       "kind": "imports"
     },
     {
@@ -169792,6 +169876,12 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/shared/run-soak-relics.test.ts->src/test/censusTimeout.ts",
+      "source": "file:src/shared/run-soak-relics.test.ts",
+      "target": "file:src/test/censusTimeout.ts",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/shared/run-soak.test.ts->src/shared/game.ts",
       "source": "file:src/shared/run-soak.test.ts",
       "target": "file:src/shared/game.ts",
@@ -169807,6 +169897,12 @@
       "id": "imports:src/shared/run-soak.test.ts->src/shared/run-soak.ts",
       "source": "file:src/shared/run-soak.test.ts",
       "target": "file:src/shared/run-soak.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/run-soak.test.ts->src/test/censusTimeout.ts",
+      "source": "file:src/shared/run-soak.test.ts",
+      "target": "file:src/test/censusTimeout.ts",
       "kind": "imports"
     },
     {
@@ -170974,6 +171070,12 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/shared/sim-endless-health.test.ts->src/test/censusTimeout.ts",
+      "source": "file:src/shared/sim-endless-health.test.ts",
+      "target": "file:src/test/censusTimeout.ts",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/shared/sim-endless-output.test.ts->src/shared/descent-length-rules.ts",
       "source": "file:src/shared/sim-endless-output.test.ts",
       "target": "file:src/shared/descent-length-rules.ts",
@@ -170983,6 +171085,12 @@
       "id": "imports:src/shared/sim-endless-output.test.ts->src/shared/findables.ts",
       "source": "file:src/shared/sim-endless-output.test.ts",
       "target": "file:src/shared/findables.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/sim-endless-output.test.ts->src/test/censusTimeout.ts",
+      "source": "file:src/shared/sim-endless-output.test.ts",
+      "target": "file:src/test/censusTimeout.ts",
       "kind": "imports"
     },
     {
@@ -190082,6 +190190,60 @@
       "id": "tested_by:src/shared/zone-rules.ts->file:src/shared/zone-rules.test.ts",
       "source": "file:src/shared/zone-rules.ts",
       "target": "file:src/shared/zone-rules.test.ts",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:src/test/censusTimeout.ts->file:src/shared/ai-repo-model.test.ts",
+      "source": "file:src/test/censusTimeout.ts",
+      "target": "file:src/shared/ai-repo-model.test.ts",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:src/test/censusTimeout.ts->file:src/shared/archetype-pressure-simulation.test.ts",
+      "source": "file:src/test/censusTimeout.ts",
+      "target": "file:src/shared/archetype-pressure-simulation.test.ts",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:src/test/censusTimeout.ts->file:src/shared/cascade-balance-simulation.test.ts",
+      "source": "file:src/test/censusTimeout.ts",
+      "target": "file:src/shared/cascade-balance-simulation.test.ts",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:src/test/censusTimeout.ts->file:src/shared/gate-changed.test.ts",
+      "source": "file:src/test/censusTimeout.ts",
+      "target": "file:src/shared/gate-changed.test.ts",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:src/test/censusTimeout.ts->file:src/shared/i18n-rules-isolation.test.ts",
+      "source": "file:src/test/censusTimeout.ts",
+      "target": "file:src/shared/i18n-rules-isolation.test.ts",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:src/test/censusTimeout.ts->file:src/shared/run-soak-relics.test.ts",
+      "source": "file:src/test/censusTimeout.ts",
+      "target": "file:src/shared/run-soak-relics.test.ts",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:src/test/censusTimeout.ts->file:src/shared/run-soak.test.ts",
+      "source": "file:src/test/censusTimeout.ts",
+      "target": "file:src/shared/run-soak.test.ts",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:src/test/censusTimeout.ts->file:src/shared/sim-endless-health.test.ts",
+      "source": "file:src/test/censusTimeout.ts",
+      "target": "file:src/shared/sim-endless-health.test.ts",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:src/test/censusTimeout.ts->file:src/shared/sim-endless-output.test.ts",
+      "source": "file:src/test/censusTimeout.ts",
+      "target": "file:src/shared/sim-endless-output.test.ts",
       "kind": "tested_by"
     },
     {
