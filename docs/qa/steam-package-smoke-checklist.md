@@ -2,6 +2,9 @@
 
 This document is the **offline, repo-shippable** part of [REG-060](../../tasks/refined-experience-gaps/REG-060-steam-package-installer-and-runtime-smoke.md). Completing it does **not** mark REG-060 as done in the state index: full acceptance still requires a **real Windows x64** run with a **packaged** build and, where applicable, the Steam client ([REG_BLOCKERS_AND_DEFERRALS.md](../agent/REG_BLOCKERS_AND_DEFERRALS.md)).
 
+The automated part (the build starts, a run reaches floor 2, the save, the crash log, a restart) is
+`yarn qa:steam-smoke`; its passes are in [steam-package-smoke.md](steam-package-smoke.md).
+
 ## Prereqs
 
 - Build: `yarn package:dir` (unpacked) or `yarn package:win` (installer), from a dev machine with the full Electron toolchain.

@@ -139,6 +139,7 @@
     "steam:demo": "node scripts/steam-depot.mjs --demo",
     "steam:upload": "node scripts/steam-depot.mjs --upload",
     "steam:demo:upload": "node scripts/steam-depot.mjs --demo --upload",
+    "qa:steam-smoke": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/qa-steam-smoke.ps1 -Hidden",
     "notices": "node scripts/third-party-notices.mjs",
     "test:e2e:startup": "playwright test e2e/startup-budget.spec.ts --workers=1",
     "test:e2e:ui-fit": "playwright test e2e/ui-fit-contract.spec.ts --workers=1",

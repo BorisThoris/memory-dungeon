@@ -117,6 +117,7 @@ import { PRESTAGE_VEIL_EXIT_MS, TileBoardPrestageOverlay } from './TileBoardPres
 import { getTileBoardCanvasContextConfig } from './tileBoardCanvasContext';
 import { waitForBoardWarmup } from './nextFloorWarmupState';
 import { useTileBoardWebglContextRecovery } from './useTileBoardWebglContextRecovery';
+import { isAutomationSeamOpen } from '../../shared/automation-seam';
 
 /** Minimum time the pre-board “gather / release” motif stays visible while GPU warm-up runs in parallel. */
 const BOARD_PRESTAGE_DWELL_MS = 360;
@@ -2371,9 +2372,10 @@ const TileBoard = forwardRef<TileBoardHandle, TileBoardProps>(function TileBoard
     /**
      * DEV-only: absolute 1-based grid picks for Playwright. Keyboard nav skips non-pickable cells, so row/col offsets
      * from “first pickable” do not match memorize coordinates after the first match — see `e2e/tileBoardGameFlow.ts`.
+     * The packaged smoke test opens the same hooks in a release build (`shared/automation-seam.ts`).
      */
     useEffect(() => {
-        if (!import.meta.env.DEV) {
+        if (!import.meta.env.DEV && !isAutomationSeamOpen(window)) {
             return undefined;
         }
         const w = window as Window & {

@@ -1,5 +1,6 @@
 import { contextBridge, ipcRenderer } from 'electron';
 import type { DesktopApi } from '../shared/contracts';
+import { AUTOMATION_GLOBAL, automationRequested } from '../shared/automation-seam';
 import { DESKTOP_IPC_CHANNELS } from '../shared/ipc-channels';
 
 const desktopApi: DesktopApi = {
@@ -17,3 +18,8 @@ const desktopApi: DesktopApi = {
 };
 
 contextBridge.exposeInMainWorld('desktop', desktopApi);
+
+// The packaged smoke test only (SR-D2, `shared/automation-seam.ts`): opens the board's grid hooks.
+if (automationRequested(process.env)) {
+    contextBridge.exposeInMainWorld(AUTOMATION_GLOBAL, true);
+}
