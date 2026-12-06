@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { CRASH_LOG_DIR_NAME } from '../main/crash-log';
 import {
+    MACHINE_FILE_NAME,
     PACKAGED_APP_DIR_NAME,
     SAVE_FILE_NAME,
     SAVE_STORE_NAME,
@@ -48,6 +49,13 @@ describe('steam cloud rules', () => {
         for (const row of STEAM_CLOUD_EXCLUSIONS) {
             expect(row.reason.length).toBeGreaterThan(20);
         }
+    });
+
+    it("keeps this machine's own settings file out of every sync rule (SR-A7)", () => {
+        expect(MACHINE_FILE_NAME).not.toBe(SAVE_FILE_NAME);
+        expect(MACHINE_FILE_NAME.startsWith(SAVE_FILE_NAME.replace(/.json$/, ''))).toBe(false);
+        for (const rule of STEAM_CLOUD_RULES) expect(rule.pattern).not.toBe(MACHINE_FILE_NAME);
+        expect(STEAM_CLOUD_EXCLUSIONS.map((row) => row.path)).toContain(MACHINE_FILE_NAME);
     });
 
     it('renders a line per rule for the config the Partner site needs', () => {
