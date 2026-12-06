@@ -7,6 +7,7 @@ import {
     type GamepadRepeatState
 } from '../../shared/gamepad-input';
 import { applyGamepadAction, GAMEPAD_ACTIVE_ATTRIBUTE, isDispatchingGamepadKey } from '../input/gamepadNavigation';
+import { glyphFamilyForPadId, setLastInputDevice } from '../input/lastInputDevice';
 
 /**
  * Polls the connected controller and runs what it asks for.
@@ -27,12 +28,15 @@ export const useGamepadNavigation = (enabled = true): void => {
         const connectedPads = (): ReturnType<Navigator['getGamepads']> => navigator.getGamepads();
         const anyConnected = (): boolean => Array.from(connectedPads()).some((pad) => pad !== null);
 
-        const setPadActive = (active: boolean): void => {
+        // The focus-ring attribute and the prompts' last-input signal move together (SR-C2).
+        const setPadActive = (active: boolean, padId?: string): void => {
             const root = document.documentElement;
             if (active) {
                 root.setAttribute(GAMEPAD_ACTIVE_ATTRIBUTE, 'true');
+                setLastInputDevice('gamepad', glyphFamilyForPadId(padId));
             } else {
                 root.removeAttribute(GAMEPAD_ACTIVE_ATTRIBUTE);
+                setLastInputDevice('keyboard');
             }
         };
 
@@ -42,7 +46,7 @@ export const useGamepadNavigation = (enabled = true): void => {
                 const stepped = stepGamepadInput(repeat, readGamepadActions(pad), performance.now());
                 repeat = stepped.state;
                 if (stepped.actions.length > 0) {
-                    setPadActive(true);
+                    setPadActive(true, (pad as { id?: string }).id);
                     for (const action of stepped.actions) {
                         applyGamepadAction(action);
                     }

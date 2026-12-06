@@ -24,7 +24,10 @@ export const ROOT_PX = 16;
  * Declarations allowed under the floor, keyed by `file:selector`, with the reason. A declaration
  * is exempt when the text it sizes is not prose a player has to read.
  */
-export const MIN_TYPE_EXEMPTIONS: Record<string, string> = {};
+export const MIN_TYPE_EXEMPTIONS: Record<string, string> = {
+    'src/renderer/components/GamepadGlyph.module.css:.small':
+        'Bumper and stick labels inside a controller glyph (SR-C2): part of the drawn button, which also carries its full name as the aria-label and tooltip, not prose to read.'
+};
 
 export interface TypeDeclaration {
     file: string;

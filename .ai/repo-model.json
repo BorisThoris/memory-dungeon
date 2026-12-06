@@ -3,13 +3,13 @@
   "generator": "scripts/ai-repo-model.mjs",
   "repository": {
     "name": "memory-dungeon",
-    "trackedFileCount": 3787,
-    "codeFileCount": 1597,
-    "exportedSymbolCount": 5229,
+    "trackedFileCount": 3790,
+    "codeFileCount": 1600,
+    "exportedSymbolCount": 5241,
     "contentItemCount": 16,
     "mechanicCount": 95,
     "stateFieldCount": 181,
-    "relationshipCount": 14684
+    "relationshipCount": 14715
   },
   "inventory": [
     {
@@ -927,8 +927,8 @@
     {
       "path": "docs/internal-wiki/DOCS_CATALOG.md",
       "category": "documentation",
-      "bytes": 24466,
-      "sha256": "246e3302889bc7e1394685e1acce54168fd657e28134e569d2d309d89c7ba182"
+      "bytes": 24194,
+      "sha256": "e4a5bd7a47a54e101ace4e07f9fe48bf425897df577643bc710aadf22fb4a225"
     },
     {
       "path": "docs/internal-wiki/E2E_AND_QA.md",
@@ -1407,8 +1407,8 @@
     {
       "path": "docs/product/STEAM_RELEASE_PLAN_2026-11-27.md",
       "category": "documentation",
-      "bytes": 22125,
-      "sha256": "c99331f46c775891a5163d97c9984735ee869cd74221fede3c415533c1d7b7eb"
+      "bytes": 22252,
+      "sha256": "cff3a6c9c82409501fd5aee7ddce8601821df14466c20e8717682e65a0ae59f6"
     },
     {
       "path": "docs/product/STEAM_ROLLBACK.md",
@@ -1479,14 +1479,8 @@
     {
       "path": "docs/qa/steam-package-smoke-checklist.md",
       "category": "documentation",
-      "bytes": 2793,
-      "sha256": "33ba3bf81914698d74e4306f6df233a72a6e566bebca86bc46bc5b9894e34729"
-    },
-    {
-      "path": "docs/qa/steam-package-smoke.md",
-      "category": "documentation",
-      "bytes": 5482,
-      "sha256": "fa0904d969104236f542ade1c29cb782d960cb5703f7971bdffb07f25a7eb64c"
+      "bytes": 2516,
+      "sha256": "1a2cc1601faf089c500052a6bdb6563d37dc9f170d1ea31c541b004d4d9e866c"
     },
     {
       "path": "docs/README.md",
@@ -2662,7 +2656,7 @@
       "path": "docs/system-diagrams/README.md",
       "category": "documentation",
       "bytes": 33563,
-      "sha256": "c6ae6888b945943e31be5b73e9a9a36f361c7fa3fa8fe54af5850c81149f3066"
+      "sha256": "da429eef302a6f967f45e5b6e5f6497096bc0b2ee996674cc102a93d89e0d887"
     },
     {
       "path": "docs/THESIS_THE_ADDICTIVE_LOOP.md",
@@ -4105,10 +4099,16 @@
       "sha256": "a1f3642f7deee5fb07d20fba3c0d97011ee9d62a6054b60fb028b83d9f5355f4"
     },
     {
+      "path": "e2e/controller-glyphs.spec.ts",
+      "category": "test",
+      "bytes": 3502,
+      "sha256": "80199129601bbff9d1991636cbd4dcb7756ca7417f50f6d4f0ceabac3f54e3a6"
+    },
+    {
       "path": "e2e/controller-navigation.spec.ts",
       "category": "test",
-      "bytes": 22258,
-      "sha256": "85543a5698391da12ed079c163f3e32839f4160bde9bdbcaa6a023cc88b5a318"
+      "bytes": 19212,
+      "sha256": "84178d7857e0f868ae8d18eacb153d29fffed647b290f9cefbc18b3ffcaf0e52"
     },
     {
       "path": "e2e/cyp-review-capture.spec.ts",
@@ -4151,6 +4151,12 @@
       "category": "test",
       "bytes": 4628,
       "sha256": "0f2257ce91584d33a77c61e08d0a4ae0ff0c76634939860d3117b8cbd1bfc126"
+    },
+    {
+      "path": "e2e/fakeGamepad.ts",
+      "category": "test",
+      "bytes": 3456,
+      "sha256": "95832006720e4f8acda1529cbedbaa4723141e877ec78ad7859d91e925c221ff"
     },
     {
       "path": "e2e/fixtures/tile-card-face-illustration-contact-sheet.png",
@@ -4689,8 +4695,8 @@
     {
       "path": "package.json",
       "category": "configuration",
-      "bytes": 36470,
-      "sha256": "38cf8c29f82a92b46cffbf282551af17e8785091fa8044f9f1bfbc195664c4f5"
+      "bytes": 36414,
+      "sha256": "31222866f03924aaac1f0ac9f3d468781f3e4b0267f20671dd477c5373d24e2d"
     },
     {
       "path": "packages/notifications/package.json",
@@ -4881,8 +4887,8 @@
     {
       "path": "public/og-image.jpg",
       "category": "asset",
-      "bytes": 86818,
-      "sha256": "549b4c292774c194f6855cb859c9116546785e8851d6d8d6cc10107a247a9876"
+      "bytes": 86954,
+      "sha256": "ac1fe9bd56a182da1bb79d0ac511ae30d9909d9543e32b09c5287430e3b2739c"
     },
     {
       "path": "public/privacy.html",
@@ -5781,8 +5787,8 @@
     {
       "path": "scripts/i18n/sources.json",
       "category": "script",
-      "bytes": 255324,
-      "sha256": "8890c2dffc9c2ea3a076070d900ddf56994447e912e8d310cce44108839635b9"
+      "bytes": 255698,
+      "sha256": "9b75ac9eaaca4fc0289583a4ce0d9afe925b534aa38c76ee1cf8aaa96796edd7"
     },
     {
       "path": "scripts/mechanic-accountability.ts",
@@ -5799,8 +5805,8 @@
     {
       "path": "scripts/min-type-size.ts",
       "category": "script",
-      "bytes": 7469,
-      "sha256": "c17dfb7ba71c881fe3497620e0714a13754f2f30b359ef69767a1b75898e8223"
+      "bytes": 7710,
+      "sha256": "6e37889cb39dcd042be89f7b27f9163a4ee32887d57b3f28f5fd6b3373847b61"
     },
     {
       "path": "scripts/music-key.ts",
@@ -5885,18 +5891,6 @@
       "category": "script",
       "bytes": 8816,
       "sha256": "6454e75af3a32f8054123b65d5d4bf9ff330309d79daeb1fbfee3138c745decd"
-    },
-    {
-      "path": "scripts/qa-steam-smoke.mjs",
-      "category": "script",
-      "bytes": 23130,
-      "sha256": "1d2c97e8f182b81224adb5653a6bf7a011d2d5ee2b40ae462909f64b599b4166"
-    },
-    {
-      "path": "scripts/qa-steam-smoke.sh",
-      "category": "script",
-      "bytes": 1444,
-      "sha256": "926e534be7ed6eab8f9b268a0620c28f2be02a29349d6a273f5ebc0d3da623ef"
     },
     {
       "path": "scripts/README-card-motifs.md",
@@ -6423,44 +6417,44 @@
     {
       "path": "src/locales/de.json",
       "category": "source",
-      "bytes": 407511,
-      "sha256": "43ac784d7a9cb1c46af887b8422f3dc18453f1a482ee4ba6c271a2266288d791"
+      "bytes": 407888,
+      "sha256": "8d850b098f664bb29a0da1b8e39118bad5ec82bc717c671484040f5f96844bfc"
     },
     {
       "path": "src/locales/en.json",
       "category": "source",
-      "bytes": 375929,
-      "sha256": "eb9a818fc9a67c5c5f0019253516256e0cb56ad6a3677dcba3a53871c1d36ec2"
+      "bytes": 376269,
+      "sha256": "7c88fa3c4010194f0fd7c2e37dd9cb41ca6cb2ad65ddf4b1c81bb35e157cca20"
     },
     {
       "path": "src/locales/es.json",
       "category": "source",
-      "bytes": 409624,
-      "sha256": "305a74e011f79ec2ee0062592cd9d47b5ec801a7231fd75593af21a0ae6bde8b"
+      "bytes": 410015,
+      "sha256": "8929e1cfe6ef2a03f208ae471bb1cd9f0d772898108fd0c51af5071089cfd1c9"
     },
     {
       "path": "src/locales/fr.json",
       "category": "source",
-      "bytes": 418648,
-      "sha256": "854c854bd925b410bcde350787706a0850e67f69a80c65ff84ce6255436afca5"
+      "bytes": 419031,
+      "sha256": "2e5fba7d5303ad5bb819cd7c7870b1429042b035939827dbcf8685af649cf30f"
     },
     {
       "path": "src/locales/pt-BR.json",
       "category": "source",
-      "bytes": 407586,
-      "sha256": "336f4f3c1df1e672353e889f7f9c25f293fa3c69a3058efcaea5e87b3d7eccc8"
+      "bytes": 407977,
+      "sha256": "ccc3bdbc85fbc49752171080daeb4dd61e655b8d68f988d564c5b98cc74da0a4"
     },
     {
       "path": "src/locales/ru.json",
       "category": "source",
-      "bytes": 540782,
-      "sha256": "6d99e436cfc343dedebe3e8262aa843e929e16efd111b436e9d2146e1f779f21"
+      "bytes": 541329,
+      "sha256": "c623ecf27e018fec190798c5238dd7bf53cb5388674eb38b944126af78a8e0a8"
     },
     {
       "path": "src/locales/zh-Hans.json",
       "category": "source",
-      "bytes": 373399,
-      "sha256": "b0053cac00f3cf12513095a25757c45c5dcb90829ca1020e901c2fba0734069b"
+      "bytes": 373721,
+      "sha256": "a7ffcebf434fedad482ed269aa397cdd1e8ef5a590c94b29460964dc8fdea171"
     },
     {
       "path": "src/main/app-protocol.test.ts",
@@ -7509,8 +7503,8 @@
     {
       "path": "src/preload/index.ts",
       "category": "source",
-      "bytes": 1780,
-      "sha256": "fd56f6bf8d14ab4f0c2e714d82f5835ae59e5941c28f1ae6635a8e7934b3e013"
+      "bytes": 1491,
+      "sha256": "c3c72c63f68377361c9054cc40d8f119a3e109e98603821eb65835f672ce6b5c"
     },
     {
       "path": "src/renderer/a11y/focusables.test.ts",
@@ -12757,6 +12751,24 @@
       "sha256": "c23d8d3602ce50c0a8c5d6a5087861ac45eb6b992a3366e08600ea7e4ad2564a"
     },
     {
+      "path": "src/renderer/components/GamepadGlyph.module.css",
+      "category": "source",
+      "bytes": 721,
+      "sha256": "20e89ed7c97ea0ae32195bcae48c87595f78fdafc82377b15e3b576fece68275"
+    },
+    {
+      "path": "src/renderer/components/GamepadGlyph.test.tsx",
+      "category": "test",
+      "bytes": 3287,
+      "sha256": "76f76f3dd037699aceb4bd04ee9c6e043e5c1ce1f0d949637c3003130c6eb95f"
+    },
+    {
+      "path": "src/renderer/components/GamepadGlyph.tsx",
+      "category": "source",
+      "bytes": 6112,
+      "sha256": "55c26338a9a4b8adae7427944fac7b1ad1d685981e00e74f8d763aede95c6d9c"
+    },
+    {
       "path": "src/renderer/components/gameplayRenderProfile.ts",
       "category": "source",
       "bytes": 3394,
@@ -12813,8 +12825,8 @@
     {
       "path": "src/renderer/components/GameScreen.module.css",
       "category": "source",
-      "bytes": 59205,
-      "sha256": "3e4c870d5644a09d3c87f45c0d18cbcddf20d66f7e8a618ff53ccaef7a4e47fa"
+      "bytes": 59368,
+      "sha256": "b9571be46d836c975368746c7109fe0d58a202a8cce170e258c4ee54e2262f1f"
     },
     {
       "path": "src/renderer/components/GameScreen.test.tsx",
@@ -12825,8 +12837,8 @@
     {
       "path": "src/renderer/components/GameScreen.tsx",
       "category": "source",
-      "bytes": 168972,
-      "sha256": "b427138cdc4a508a3210ce81c6dbd09f127e17e71b278513b8d84647bcd5e3ec"
+      "bytes": 170058,
+      "sha256": "e8b268f8c4c09b2d816c241b7fcc88c03f0051823ae2c9997f5a539ea150b796"
     },
     {
       "path": "src/renderer/components/gameScreenFeedback.ts",
@@ -13185,8 +13197,8 @@
     {
       "path": "src/renderer/components/OverlayModal.tsx",
       "category": "source",
-      "bytes": 11575,
-      "sha256": "247a9add731a65e081784b3d9588022ec21a5b862701b6db19f9c99073f00571"
+      "bytes": 11669,
+      "sha256": "da616081f8df52bb42827a7f6ec0efa06d0df96eff5ae096de48baeb1ce8ec7b"
     },
     {
       "path": "src/renderer/components/pairProximityBadges.ts",
@@ -13539,8 +13551,8 @@
     {
       "path": "src/renderer/components/RunShell.tsx",
       "category": "source",
-      "bytes": 68293,
-      "sha256": "7f511b632971da52d3e2cda7df5432a42a5d3d18b9b2bce517a965377f94d749"
+      "bytes": 68527,
+      "sha256": "a1a008cfcde6dca0e24c75078a4095d4c51133faf7920e571136b3a71f9f4018"
     },
     {
       "path": "src/renderer/components/RunShellFeaturedGoal.test.tsx",
@@ -13953,8 +13965,8 @@
     {
       "path": "src/renderer/components/TileBoard.tsx",
       "category": "source",
-      "bytes": 151645,
-      "sha256": "b7ac99211a4494d2a4056e4b5bb7f925141263deeeba4d04e364d96b6c42003c"
+      "bytes": 151441,
+      "sha256": "676e9eeae8b2e393eac38fdfde3e062ce632366c748a573b0d3c91a92cd6d34d"
     },
     {
       "path": "src/renderer/components/tileBoardBreakWave.test.ts",
@@ -15681,8 +15693,8 @@
     {
       "path": "src/renderer/hooks/useGamepadNavigation.ts",
       "category": "source",
-      "bytes": 4674,
-      "sha256": "3ab74cd035b8364152e82af8802a025ea533c15f157edb20b152923941be242b"
+      "bytes": 5020,
+      "sha256": "725daa2dc9b0e0359f2df777adf6c428bf63c644d0b07ef7c5b5f9e444d7707c"
     },
     {
       "path": "src/renderer/hooks/useGameplayChromeClearance.ts",
@@ -15841,6 +15853,18 @@
       "sha256": "87e25cd4b038edcc26af99b530d5ea68cba68d0a4e64e28a91fe981ffe805447"
     },
     {
+      "path": "src/renderer/input/lastInputDevice.test.tsx",
+      "category": "test",
+      "bytes": 5595,
+      "sha256": "997ebcb4cf0b76e39a31e10840fdf26dbd09af452ec825d395cd23387ed1a16a"
+    },
+    {
+      "path": "src/renderer/input/lastInputDevice.ts",
+      "category": "source",
+      "bytes": 2948,
+      "sha256": "416cfc390545214dd68ade2c9636ca6fa4e83d47ea8270a69fb66072e79f5caf"
+    },
+    {
       "path": "src/renderer/input/spatialFocus.test.ts",
       "category": "test",
       "bytes": 3158,
@@ -15873,8 +15897,8 @@
     {
       "path": "src/renderer/keyboard/gameplayShortcuts.ts",
       "category": "source",
-      "bytes": 2557,
-      "sha256": "f042b61b0eea39179985428e795c2a3952a1d60c9c067f7a96e66e3c9aedfa7c"
+      "bytes": 2990,
+      "sha256": "11e423d6892d8fc7b7ffcdd828bc530c17c05ced532f8f70532625a536e4e669"
     },
     {
       "path": "src/renderer/keyboard/keyBindingsLive.ts",
@@ -16847,12 +16871,6 @@
       "category": "source",
       "bytes": 4159,
       "sha256": "9af33b3f75d1abaeb57046d0e5332da9d5e1fe88c66cea2b54f4f678e657ca20"
-    },
-    {
-      "path": "src/shared/automation-seam.ts",
-      "category": "source",
-      "bytes": 1165,
-      "sha256": "7fe07ac0a3e0b85ad64fd2f307bb1b5f02d9855f6c9f476f1093be211eaa2e84"
     },
     {
       "path": "src/shared/bad-floor-is-quiet.test.ts",
@@ -25535,9 +25553,8 @@
       "path": "src/preload/index.ts",
       "layer": "preload",
       "role": "production",
-      "lineCount": 28,
+      "lineCount": 22,
       "imports": [
-        "file:src/shared/automation-seam.ts",
         "file:src/shared/contracts.ts",
         "file:src/shared/ipc-channels.ts"
       ],
@@ -29525,6 +29542,41 @@
       ]
     },
     {
+      "id": "file:src/renderer/components/GamepadGlyph.test.tsx",
+      "path": "src/renderer/components/GamepadGlyph.test.tsx",
+      "layer": "renderer",
+      "role": "test",
+      "lineCount": 72,
+      "imports": [
+        "file:src/renderer/components/GamepadGlyph.tsx",
+        "file:src/renderer/input/lastInputDevice.ts",
+        "file:src/renderer/keyboard/gameplayShortcuts.ts"
+      ],
+      "exports": [],
+      "testedBy": []
+    },
+    {
+      "id": "file:src/renderer/components/GamepadGlyph.tsx",
+      "path": "src/renderer/components/GamepadGlyph.tsx",
+      "layer": "renderer",
+      "role": "production",
+      "lineCount": 155,
+      "imports": [
+        "file:src/renderer/input/lastInputDevice.ts",
+        "file:src/shared/i18n.ts"
+      ],
+      "exports": [
+        "symbol:src/renderer/components/GamepadGlyph.tsx#GamepadGlyph",
+        "symbol:src/renderer/components/GamepadGlyph.tsx#GamepadGlyphId",
+        "symbol:src/renderer/components/GamepadGlyph.tsx#gamepadGlyphName",
+        "symbol:src/renderer/components/GamepadGlyph.tsx#GamepadGlyphProps",
+        "symbol:src/renderer/components/GamepadGlyph.tsx#GamepadGlyphs"
+      ],
+      "testedBy": [
+        "file:src/renderer/components/GamepadGlyph.test.tsx"
+      ]
+    },
+    {
       "id": "file:src/renderer/components/gameplayRenderProfile.ts",
       "path": "src/renderer/components/gameplayRenderProfile.ts",
       "layer": "renderer",
@@ -29748,7 +29800,7 @@
       "path": "src/renderer/components/GameScreen.tsx",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 3121,
+      "lineCount": 3141,
       "imports": [
         "file:src/renderer/audio/dailyMusic.ts",
         "file:src/renderer/audio/gameSfx.ts",
@@ -29760,6 +29812,7 @@
         "file:src/renderer/components/ColossusCard.tsx",
         "file:src/renderer/components/DescentMap.tsx",
         "file:src/renderer/components/FloorClearBeat.tsx",
+        "file:src/renderer/components/GamepadGlyph.tsx",
         "file:src/renderer/components/GameplayScene.tsx",
         "file:src/renderer/components/gameplayVisualConfig.ts",
         "file:src/renderer/components/gameScreenStoreSelectors.ts",
@@ -29828,6 +29881,7 @@
         "file:src/renderer/hooks/useViewportSize.ts",
         "file:src/renderer/input/carveSwipe.ts",
         "file:src/renderer/input/gamepadRumble.ts",
+        "file:src/renderer/input/lastInputDevice.ts",
         "file:src/renderer/keyboard/gameplayShortcuts.ts",
         "file:src/renderer/keyboard/keyBindingsLive.ts",
         "file:src/renderer/platformTilt/usePlatformTiltField.ts",
@@ -30804,7 +30858,7 @@
       "path": "src/renderer/components/OverlayModal.tsx",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 296,
+      "lineCount": 297,
       "imports": [
         "file:src/renderer/a11y/overlayModalBodyState.ts",
         "file:src/renderer/a11y/toolbarRoving.ts",
@@ -31768,7 +31822,7 @@
       "path": "src/renderer/components/RunShell.tsx",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 1153,
+      "lineCount": 1156,
       "imports": [
         "file:src/renderer/a11y/focusLossRecovery.ts",
         "file:src/renderer/a11y/toolbarRoving.ts",
@@ -31786,6 +31840,7 @@
         "file:src/renderer/copy/runDialogCopy.ts",
         "file:src/renderer/gameShellLayout.ts",
         "file:src/renderer/hooks/useCountUp.ts",
+        "file:src/renderer/input/lastInputDevice.ts",
         "file:src/renderer/input/touchHaptics.ts",
         "file:src/renderer/keyboard/keyBindingsLive.ts",
         "file:src/renderer/store/memorizeClock.ts",
@@ -33043,7 +33098,7 @@
       "path": "src/renderer/components/TileBoard.tsx",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 3382,
+      "lineCount": 3380,
       "imports": [
         "file:src/renderer/audio/gameSfx.ts",
         "file:src/renderer/breakpoints.ts",
@@ -33078,7 +33133,6 @@
         "file:src/renderer/hooks/useCoarsePointer.ts",
         "file:src/renderer/hooks/useViewportSize.ts",
         "file:src/renderer/platformTilt/usePlatformTiltField.ts",
-        "file:src/shared/automation-seam.ts",
         "file:src/shared/board-layers-rules.ts",
         "file:src/shared/chain-targets.ts",
         "file:src/shared/chain-tier-rules.ts",
@@ -38050,9 +38104,10 @@
       "path": "src/renderer/hooks/useGamepadNavigation.ts",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 126,
+      "lineCount": 130,
       "imports": [
         "file:src/renderer/input/gamepadNavigation.ts",
+        "file:src/renderer/input/lastInputDevice.ts",
         "file:src/shared/gamepad-input.ts"
       ],
       "exports": [
@@ -38060,7 +38115,8 @@
         "symbol:src/renderer/hooks/useGamepadNavigation.ts#useGamepadNavigation"
       ],
       "testedBy": [
-        "file:src/renderer/hooks/useGamepadNavigation.test.tsx"
+        "file:src/renderer/hooks/useGamepadNavigation.test.tsx",
+        "file:src/renderer/input/lastInputDevice.test.tsx"
       ]
     },
     {
@@ -38441,7 +38497,8 @@
       ],
       "testedBy": [
         "file:src/renderer/hooks/useGamepadNavigation.test.tsx",
-        "file:src/renderer/input/gamepadNavigation.test.ts"
+        "file:src/renderer/input/gamepadNavigation.test.ts",
+        "file:src/renderer/input/lastInputDevice.test.tsx"
       ]
     },
     {
@@ -38477,6 +38534,45 @@
       ],
       "testedBy": [
         "file:src/renderer/input/gamepadRumble.test.ts"
+      ]
+    },
+    {
+      "id": "file:src/renderer/input/lastInputDevice.test.tsx",
+      "path": "src/renderer/input/lastInputDevice.test.tsx",
+      "layer": "renderer",
+      "role": "test",
+      "lineCount": 145,
+      "imports": [
+        "file:src/renderer/hooks/useGamepadNavigation.ts",
+        "file:src/renderer/input/gamepadNavigation.ts",
+        "file:src/renderer/input/lastInputDevice.ts",
+        "file:src/shared/gamepad-input.ts"
+      ],
+      "exports": [],
+      "testedBy": []
+    },
+    {
+      "id": "file:src/renderer/input/lastInputDevice.ts",
+      "path": "src/renderer/input/lastInputDevice.ts",
+      "layer": "renderer",
+      "role": "production",
+      "lineCount": 71,
+      "imports": [],
+      "exports": [
+        "symbol:src/renderer/input/lastInputDevice.ts#GamepadGlyphFamily",
+        "symbol:src/renderer/input/lastInputDevice.ts#getLastInputState",
+        "symbol:src/renderer/input/lastInputDevice.ts#glyphFamilyForPadId",
+        "symbol:src/renderer/input/lastInputDevice.ts#LastInputDevice",
+        "symbol:src/renderer/input/lastInputDevice.ts#LastInputState",
+        "symbol:src/renderer/input/lastInputDevice.ts#resetLastInputForTests",
+        "symbol:src/renderer/input/lastInputDevice.ts#setLastInputDevice",
+        "symbol:src/renderer/input/lastInputDevice.ts#subscribeLastInput",
+        "symbol:src/renderer/input/lastInputDevice.ts#useGamepadPrompts",
+        "symbol:src/renderer/input/lastInputDevice.ts#useLastInput"
+      ],
+      "testedBy": [
+        "file:src/renderer/components/GamepadGlyph.test.tsx",
+        "file:src/renderer/input/lastInputDevice.test.tsx"
       ]
     },
     {
@@ -38565,15 +38661,19 @@
       "path": "src/renderer/keyboard/gameplayShortcuts.ts",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 41,
+      "lineCount": 50,
       "imports": [
+        "file:src/renderer/components/GamepadGlyph.tsx",
         "file:src/shared/key-bindings.ts"
       ],
       "exports": [
         "symbol:src/renderer/keyboard/gameplayShortcuts.ts#GAMEPAD_SHORTCUT_ROWS",
-        "symbol:src/renderer/keyboard/gameplayShortcuts.ts#gameplayShortcutRows"
+        "symbol:src/renderer/keyboard/gameplayShortcuts.ts#gameplayShortcutRows",
+        "symbol:src/renderer/keyboard/gameplayShortcuts.ts#ShortcutRow"
       ],
-      "testedBy": []
+      "testedBy": [
+        "file:src/renderer/components/GamepadGlyph.test.tsx"
+      ]
     },
     {
       "id": "file:src/renderer/keyboard/keyBindingsLive.ts",
@@ -41255,21 +41355,6 @@
         "file:src/shared/automatic-camp-rules.test.ts",
         "file:src/shared/relic-evolution-rules.test.ts"
       ]
-    },
-    {
-      "id": "file:src/shared/automation-seam.ts",
-      "path": "src/shared/automation-seam.ts",
-      "layer": "shared",
-      "role": "production",
-      "lineCount": 19,
-      "imports": [],
-      "exports": [
-        "symbol:src/shared/automation-seam.ts#AUTOMATION_ENV",
-        "symbol:src/shared/automation-seam.ts#AUTOMATION_GLOBAL",
-        "symbol:src/shared/automation-seam.ts#automationRequested",
-        "symbol:src/shared/automation-seam.ts#isAutomationSeamOpen"
-      ],
-      "testedBy": []
     },
     {
       "id": "file:src/shared/bad-floor-is-quiet.test.ts",
@@ -45984,6 +46069,7 @@
       ],
       "testedBy": [
         "file:src/renderer/hooks/useGamepadNavigation.test.tsx",
+        "file:src/renderer/input/lastInputDevice.test.tsx",
         "file:src/shared/gamepad-input.test.ts",
         "file:src/shared/release-checklist.test.ts"
       ]
@@ -60931,6 +61017,46 @@
       "endLine": 550
     },
     {
+      "id": "symbol:src/renderer/components/GamepadGlyph.tsx#GamepadGlyph",
+      "name": "GamepadGlyph",
+      "kind": "value",
+      "file": "src/renderer/components/GamepadGlyph.tsx",
+      "line": 128,
+      "endLine": 145
+    },
+    {
+      "id": "symbol:src/renderer/components/GamepadGlyph.tsx#GamepadGlyphId",
+      "name": "GamepadGlyphId",
+      "kind": "type",
+      "file": "src/renderer/components/GamepadGlyph.tsx",
+      "line": 16,
+      "endLine": 16
+    },
+    {
+      "id": "symbol:src/renderer/components/GamepadGlyph.tsx#gamepadGlyphName",
+      "name": "gamepadGlyphName",
+      "kind": "value",
+      "file": "src/renderer/components/GamepadGlyph.tsx",
+      "line": 19,
+      "endLine": 42
+    },
+    {
+      "id": "symbol:src/renderer/components/GamepadGlyph.tsx#GamepadGlyphProps",
+      "name": "GamepadGlyphProps",
+      "kind": "interface",
+      "file": "src/renderer/components/GamepadGlyph.tsx",
+      "line": 120,
+      "endLine": 125
+    },
+    {
+      "id": "symbol:src/renderer/components/GamepadGlyph.tsx#GamepadGlyphs",
+      "name": "GamepadGlyphs",
+      "kind": "value",
+      "file": "src/renderer/components/GamepadGlyph.tsx",
+      "line": 148,
+      "endLine": 154
+    },
+    {
       "id": "symbol:src/renderer/components/gameplayRenderProfile.ts#GAMEPLAY_RENDER_PROFILE",
       "name": "GAMEPLAY_RENDER_PROFILE",
       "kind": "value",
@@ -61127,40 +61253,40 @@
       "name": "default",
       "kind": "ExportAssignment",
       "file": "src/renderer/components/GameScreen.tsx",
-      "line": 3120,
-      "endLine": 3120
+      "line": 3140,
+      "endLine": 3140
     },
     {
       "id": "symbol:src/renderer/components/GameScreen.tsx#FLOOR_CLEAR_BEAT_FRAME_CAP_MS",
       "name": "FLOOR_CLEAR_BEAT_FRAME_CAP_MS",
       "kind": "value",
       "file": "src/renderer/components/GameScreen.tsx",
-      "line": 317,
-      "endLine": 317
+      "line": 319,
+      "endLine": 319
     },
     {
       "id": "symbol:src/renderer/components/GameScreen.tsx#FLOOR_CLEAR_BEAT_MS",
       "name": "FLOOR_CLEAR_BEAT_MS",
       "kind": "value",
       "file": "src/renderer/components/GameScreen.tsx",
-      "line": 315,
-      "endLine": 315
+      "line": 317,
+      "endLine": 317
     },
     {
       "id": "symbol:src/renderer/components/GameScreen.tsx#FLOOR_CLEAR_BEAT_STALL_CAP_MS",
       "name": "FLOOR_CLEAR_BEAT_STALL_CAP_MS",
       "kind": "value",
       "file": "src/renderer/components/GameScreen.tsx",
-      "line": 319,
-      "endLine": 319
+      "line": 321,
+      "endLine": 321
     },
     {
       "id": "symbol:src/renderer/components/GameScreen.tsx#LAST_PAIR_HOLD_MS",
       "name": "LAST_PAIR_HOLD_MS",
       "kind": "value",
       "file": "src/renderer/components/GameScreen.tsx",
-      "line": 309,
-      "endLine": 309
+      "line": 311,
+      "endLine": 311
     },
     {
       "id": "symbol:src/renderer/components/gameScreenFeedback.ts#getStackCashoutLaneCount",
@@ -62175,8 +62301,8 @@
       "name": "default",
       "kind": "ExportAssignment",
       "file": "src/renderer/components/OverlayModal.tsx",
-      "line": 295,
-      "endLine": 295
+      "line": 296,
+      "endLine": 296
     },
     {
       "id": "symbol:src/renderer/components/OverlayModal.tsx#ModalAction",
@@ -63255,32 +63381,32 @@
       "name": "COMBO_LOST_MS",
       "kind": "value",
       "file": "src/renderer/components/RunShell.tsx",
-      "line": 187,
-      "endLine": 187
+      "line": 188,
+      "endLine": 188
     },
     {
       "id": "symbol:src/renderer/components/RunShell.tsx#default",
       "name": "default",
       "kind": "ExportAssignment",
       "file": "src/renderer/components/RunShell.tsx",
-      "line": 1152,
-      "endLine": 1152
+      "line": 1155,
+      "endLine": 1155
     },
     {
       "id": "symbol:src/renderer/components/RunShell.tsx#RunShellProps",
       "name": "RunShellProps",
       "kind": "interface",
       "file": "src/renderer/components/RunShell.tsx",
-      "line": 97,
-      "endLine": 134
+      "line": 98,
+      "endLine": 135
     },
     {
       "id": "symbol:src/renderer/components/RunShell.tsx#RunShellTool",
       "name": "RunShellTool",
       "kind": "interface",
       "file": "src/renderer/components/RunShell.tsx",
-      "line": 84,
-      "endLine": 95
+      "line": 85,
+      "endLine": 96
     },
     {
       "id": "symbol:src/renderer/components/runShellFreshTools.ts#rememberToolCharges",
@@ -64687,32 +64813,32 @@
       "name": "BOARD_CROWN_PLACED_EVENT",
       "kind": "value",
       "file": "src/renderer/components/TileBoard.tsx",
-      "line": 308,
-      "endLine": 308
+      "line": 307,
+      "endLine": 307
     },
     {
       "id": "symbol:src/renderer/components/TileBoard.tsx#default",
       "name": "default",
       "kind": "ExportAssignment",
       "file": "src/renderer/components/TileBoard.tsx",
-      "line": 3381,
-      "endLine": 3381
+      "line": 3379,
+      "endLine": 3379
     },
     {
       "id": "symbol:src/renderer/components/TileBoard.tsx#TileBoardClientRect",
       "name": "TileBoardClientRect",
       "kind": "type",
       "file": "src/renderer/components/TileBoard.tsx",
-      "line": 310,
-      "endLine": 317
+      "line": 309,
+      "endLine": 316
     },
     {
       "id": "symbol:src/renderer/components/TileBoard.tsx#TileBoardHandle",
       "name": "TileBoardHandle",
       "kind": "type",
       "file": "src/renderer/components/TileBoard.tsx",
-      "line": 319,
-      "endLine": 323
+      "line": 318,
+      "endLine": 322
     },
     {
       "id": "symbol:src/renderer/components/tileBoardBreakWave.ts#BREAK_WAVE_MAX_DELAY_SECONDS",
@@ -70527,16 +70653,16 @@
       "name": "useGamepadConnected",
       "kind": "value",
       "file": "src/renderer/hooks/useGamepadNavigation.ts",
-      "line": 107,
-      "endLine": 125
+      "line": 111,
+      "endLine": 129
     },
     {
       "id": "symbol:src/renderer/hooks/useGamepadNavigation.ts#useGamepadNavigation",
       "name": "useGamepadNavigation",
       "kind": "value",
       "file": "src/renderer/hooks/useGamepadNavigation.ts",
-      "line": 18,
-      "endLine": 101
+      "line": 19,
+      "endLine": 105
     },
     {
       "id": "symbol:src/renderer/hooks/useGameplayChromeClearance.ts#useGameplayChromeClearance",
@@ -70803,6 +70929,86 @@
       "endLine": 17
     },
     {
+      "id": "symbol:src/renderer/input/lastInputDevice.ts#GamepadGlyphFamily",
+      "name": "GamepadGlyphFamily",
+      "kind": "type",
+      "file": "src/renderer/input/lastInputDevice.ts",
+      "line": 18,
+      "endLine": 18
+    },
+    {
+      "id": "symbol:src/renderer/input/lastInputDevice.ts#getLastInputState",
+      "name": "getLastInputState",
+      "kind": "value",
+      "file": "src/renderer/input/lastInputDevice.ts",
+      "line": 43,
+      "endLine": 43
+    },
+    {
+      "id": "symbol:src/renderer/input/lastInputDevice.ts#glyphFamilyForPadId",
+      "name": "glyphFamilyForPadId",
+      "kind": "value",
+      "file": "src/renderer/input/lastInputDevice.ts",
+      "line": 36,
+      "endLine": 41
+    },
+    {
+      "id": "symbol:src/renderer/input/lastInputDevice.ts#LastInputDevice",
+      "name": "LastInputDevice",
+      "kind": "type",
+      "file": "src/renderer/input/lastInputDevice.ts",
+      "line": 12,
+      "endLine": 12
+    },
+    {
+      "id": "symbol:src/renderer/input/lastInputDevice.ts#LastInputState",
+      "name": "LastInputState",
+      "kind": "interface",
+      "file": "src/renderer/input/lastInputDevice.ts",
+      "line": 20,
+      "endLine": 23
+    },
+    {
+      "id": "symbol:src/renderer/input/lastInputDevice.ts#resetLastInputForTests",
+      "name": "resetLastInputForTests",
+      "kind": "value",
+      "file": "src/renderer/input/lastInputDevice.ts",
+      "line": 67,
+      "endLine": 70
+    },
+    {
+      "id": "symbol:src/renderer/input/lastInputDevice.ts#setLastInputDevice",
+      "name": "setLastInputDevice",
+      "kind": "value",
+      "file": "src/renderer/input/lastInputDevice.ts",
+      "line": 45,
+      "endLine": 50
+    },
+    {
+      "id": "symbol:src/renderer/input/lastInputDevice.ts#subscribeLastInput",
+      "name": "subscribeLastInput",
+      "kind": "value",
+      "file": "src/renderer/input/lastInputDevice.ts",
+      "line": 52,
+      "endLine": 57
+    },
+    {
+      "id": "symbol:src/renderer/input/lastInputDevice.ts#useGamepadPrompts",
+      "name": "useGamepadPrompts",
+      "kind": "value",
+      "file": "src/renderer/input/lastInputDevice.ts",
+      "line": 64,
+      "endLine": 64
+    },
+    {
+      "id": "symbol:src/renderer/input/lastInputDevice.ts#useLastInput",
+      "name": "useLastInput",
+      "kind": "value",
+      "file": "src/renderer/input/lastInputDevice.ts",
+      "line": 60,
+      "endLine": 61
+    },
+    {
       "id": "symbol:src/renderer/input/spatialFocus.ts#FocusDirection",
       "name": "FocusDirection",
       "kind": "type",
@@ -70919,16 +71125,24 @@
       "name": "GAMEPAD_SHORTCUT_ROWS",
       "kind": "value",
       "file": "src/renderer/keyboard/gameplayShortcuts.ts",
-      "line": 33,
-      "endLine": 40
+      "line": 42,
+      "endLine": 49
     },
     {
       "id": "symbol:src/renderer/keyboard/gameplayShortcuts.ts#gameplayShortcutRows",
       "name": "gameplayShortcutRows",
       "kind": "value",
       "file": "src/renderer/keyboard/gameplayShortcuts.ts",
-      "line": 14,
-      "endLine": 27
+      "line": 23,
+      "endLine": 36
+    },
+    {
+      "id": "symbol:src/renderer/keyboard/gameplayShortcuts.ts#ShortcutRow",
+      "name": "ShortcutRow",
+      "kind": "interface",
+      "file": "src/renderer/keyboard/gameplayShortcuts.ts",
+      "line": 5,
+      "endLine": 10
     },
     {
       "id": "symbol:src/renderer/keyboard/keyBindingsLive.ts#currentKeyBindings",
@@ -74161,38 +74375,6 @@
       "file": "src/shared/automatic-camp-rules.ts",
       "line": 12,
       "endLine": 15
-    },
-    {
-      "id": "symbol:src/shared/automation-seam.ts#AUTOMATION_ENV",
-      "name": "AUTOMATION_ENV",
-      "kind": "value",
-      "file": "src/shared/automation-seam.ts",
-      "line": 10,
-      "endLine": 10
-    },
-    {
-      "id": "symbol:src/shared/automation-seam.ts#AUTOMATION_GLOBAL",
-      "name": "AUTOMATION_GLOBAL",
-      "kind": "value",
-      "file": "src/shared/automation-seam.ts",
-      "line": 11,
-      "endLine": 11
-    },
-    {
-      "id": "symbol:src/shared/automation-seam.ts#automationRequested",
-      "name": "automationRequested",
-      "kind": "value",
-      "file": "src/shared/automation-seam.ts",
-      "line": 14,
-      "endLine": 14
-    },
-    {
-      "id": "symbol:src/shared/automation-seam.ts#isAutomationSeamOpen",
-      "name": "isAutomationSeamOpen",
-      "kind": "value",
-      "file": "src/shared/automation-seam.ts",
-      "line": 17,
-      "endLine": 18
     },
     {
       "id": "symbol:src/shared/balance-simulation.ts#assertBalanceSimulationWithinBaseline",
@@ -96759,7 +96941,7 @@
         },
         {
           "path": "src/renderer/components/RunShell.tsx",
-          "line": 139
+          "line": 140
         }
       ],
       "tests": [
@@ -97302,7 +97484,7 @@
         },
         {
           "path": "src/renderer/components/GameScreen.tsx",
-          "line": 1810
+          "line": 1814
         }
       ],
       "tests": [
@@ -100704,7 +100886,7 @@
         },
         {
           "path": "src/renderer/components/GameScreen.tsx",
-          "line": 1812
+          "line": 1816
         }
       ],
       "tests": [
@@ -101104,7 +101286,7 @@
         },
         {
           "path": "src/renderer/components/RunShell.tsx",
-          "line": 506
+          "line": 507
         }
       ],
       "tests": [
@@ -101143,7 +101325,7 @@
         },
         {
           "path": "src/renderer/components/RunShell.tsx",
-          "line": 506
+          "line": 507
         }
       ],
       "tests": [
@@ -101177,7 +101359,7 @@
         },
         {
           "path": "src/renderer/components/RunShell.tsx",
-          "line": 506
+          "line": 507
         }
       ],
       "tests": [
@@ -101211,7 +101393,7 @@
         },
         {
           "path": "src/renderer/components/RunShell.tsx",
-          "line": 506
+          "line": 507
         }
       ],
       "tests": [
@@ -109040,6 +109222,36 @@
       "kind": "exports"
     },
     {
+      "id": "exports:src/renderer/components/GamepadGlyph.tsx->symbol:src/renderer/components/GamepadGlyph.tsx#GamepadGlyph",
+      "source": "file:src/renderer/components/GamepadGlyph.tsx",
+      "target": "symbol:src/renderer/components/GamepadGlyph.tsx#GamepadGlyph",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/components/GamepadGlyph.tsx->symbol:src/renderer/components/GamepadGlyph.tsx#GamepadGlyphId",
+      "source": "file:src/renderer/components/GamepadGlyph.tsx",
+      "target": "symbol:src/renderer/components/GamepadGlyph.tsx#GamepadGlyphId",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/components/GamepadGlyph.tsx->symbol:src/renderer/components/GamepadGlyph.tsx#gamepadGlyphName",
+      "source": "file:src/renderer/components/GamepadGlyph.tsx",
+      "target": "symbol:src/renderer/components/GamepadGlyph.tsx#gamepadGlyphName",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/components/GamepadGlyph.tsx->symbol:src/renderer/components/GamepadGlyph.tsx#GamepadGlyphProps",
+      "source": "file:src/renderer/components/GamepadGlyph.tsx",
+      "target": "symbol:src/renderer/components/GamepadGlyph.tsx#GamepadGlyphProps",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/components/GamepadGlyph.tsx->symbol:src/renderer/components/GamepadGlyph.tsx#GamepadGlyphs",
+      "source": "file:src/renderer/components/GamepadGlyph.tsx",
+      "target": "symbol:src/renderer/components/GamepadGlyph.tsx#GamepadGlyphs",
+      "kind": "exports"
+    },
+    {
       "id": "exports:src/renderer/components/gameplayRenderProfile.ts->symbol:src/renderer/components/gameplayRenderProfile.ts#GAMEPLAY_RENDER_PROFILE",
       "source": "file:src/renderer/components/gameplayRenderProfile.ts",
       "target": "symbol:src/renderer/components/gameplayRenderProfile.ts#GAMEPLAY_RENDER_PROFILE",
@@ -116444,6 +116656,66 @@
       "kind": "exports"
     },
     {
+      "id": "exports:src/renderer/input/lastInputDevice.ts->symbol:src/renderer/input/lastInputDevice.ts#GamepadGlyphFamily",
+      "source": "file:src/renderer/input/lastInputDevice.ts",
+      "target": "symbol:src/renderer/input/lastInputDevice.ts#GamepadGlyphFamily",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/input/lastInputDevice.ts->symbol:src/renderer/input/lastInputDevice.ts#getLastInputState",
+      "source": "file:src/renderer/input/lastInputDevice.ts",
+      "target": "symbol:src/renderer/input/lastInputDevice.ts#getLastInputState",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/input/lastInputDevice.ts->symbol:src/renderer/input/lastInputDevice.ts#glyphFamilyForPadId",
+      "source": "file:src/renderer/input/lastInputDevice.ts",
+      "target": "symbol:src/renderer/input/lastInputDevice.ts#glyphFamilyForPadId",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/input/lastInputDevice.ts->symbol:src/renderer/input/lastInputDevice.ts#LastInputDevice",
+      "source": "file:src/renderer/input/lastInputDevice.ts",
+      "target": "symbol:src/renderer/input/lastInputDevice.ts#LastInputDevice",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/input/lastInputDevice.ts->symbol:src/renderer/input/lastInputDevice.ts#LastInputState",
+      "source": "file:src/renderer/input/lastInputDevice.ts",
+      "target": "symbol:src/renderer/input/lastInputDevice.ts#LastInputState",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/input/lastInputDevice.ts->symbol:src/renderer/input/lastInputDevice.ts#resetLastInputForTests",
+      "source": "file:src/renderer/input/lastInputDevice.ts",
+      "target": "symbol:src/renderer/input/lastInputDevice.ts#resetLastInputForTests",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/input/lastInputDevice.ts->symbol:src/renderer/input/lastInputDevice.ts#setLastInputDevice",
+      "source": "file:src/renderer/input/lastInputDevice.ts",
+      "target": "symbol:src/renderer/input/lastInputDevice.ts#setLastInputDevice",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/input/lastInputDevice.ts->symbol:src/renderer/input/lastInputDevice.ts#subscribeLastInput",
+      "source": "file:src/renderer/input/lastInputDevice.ts",
+      "target": "symbol:src/renderer/input/lastInputDevice.ts#subscribeLastInput",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/input/lastInputDevice.ts->symbol:src/renderer/input/lastInputDevice.ts#useGamepadPrompts",
+      "source": "file:src/renderer/input/lastInputDevice.ts",
+      "target": "symbol:src/renderer/input/lastInputDevice.ts#useGamepadPrompts",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/input/lastInputDevice.ts->symbol:src/renderer/input/lastInputDevice.ts#useLastInput",
+      "source": "file:src/renderer/input/lastInputDevice.ts",
+      "target": "symbol:src/renderer/input/lastInputDevice.ts#useLastInput",
+      "kind": "exports"
+    },
+    {
       "id": "exports:src/renderer/input/spatialFocus.ts->symbol:src/renderer/input/spatialFocus.ts#FocusDirection",
       "source": "file:src/renderer/input/spatialFocus.ts",
       "target": "symbol:src/renderer/input/spatialFocus.ts#FocusDirection",
@@ -116537,6 +116809,12 @@
       "id": "exports:src/renderer/keyboard/gameplayShortcuts.ts->symbol:src/renderer/keyboard/gameplayShortcuts.ts#gameplayShortcutRows",
       "source": "file:src/renderer/keyboard/gameplayShortcuts.ts",
       "target": "symbol:src/renderer/keyboard/gameplayShortcuts.ts#gameplayShortcutRows",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/keyboard/gameplayShortcuts.ts->symbol:src/renderer/keyboard/gameplayShortcuts.ts#ShortcutRow",
+      "source": "file:src/renderer/keyboard/gameplayShortcuts.ts",
+      "target": "symbol:src/renderer/keyboard/gameplayShortcuts.ts#ShortcutRow",
       "kind": "exports"
     },
     {
@@ -118961,30 +119239,6 @@
       "id": "exports:src/shared/automatic-camp-rules.ts->symbol:src/shared/automatic-camp-rules.ts#CampReward",
       "source": "file:src/shared/automatic-camp-rules.ts",
       "target": "symbol:src/shared/automatic-camp-rules.ts#CampReward",
-      "kind": "exports"
-    },
-    {
-      "id": "exports:src/shared/automation-seam.ts->symbol:src/shared/automation-seam.ts#AUTOMATION_ENV",
-      "source": "file:src/shared/automation-seam.ts",
-      "target": "symbol:src/shared/automation-seam.ts#AUTOMATION_ENV",
-      "kind": "exports"
-    },
-    {
-      "id": "exports:src/shared/automation-seam.ts->symbol:src/shared/automation-seam.ts#AUTOMATION_GLOBAL",
-      "source": "file:src/shared/automation-seam.ts",
-      "target": "symbol:src/shared/automation-seam.ts#AUTOMATION_GLOBAL",
-      "kind": "exports"
-    },
-    {
-      "id": "exports:src/shared/automation-seam.ts->symbol:src/shared/automation-seam.ts#automationRequested",
-      "source": "file:src/shared/automation-seam.ts",
-      "target": "symbol:src/shared/automation-seam.ts#automationRequested",
-      "kind": "exports"
-    },
-    {
-      "id": "exports:src/shared/automation-seam.ts->symbol:src/shared/automation-seam.ts#isAutomationSeamOpen",
-      "source": "file:src/shared/automation-seam.ts",
-      "target": "symbol:src/shared/automation-seam.ts#isAutomationSeamOpen",
       "kind": "exports"
     },
     {
@@ -140965,12 +141219,6 @@
       "kind": "imports"
     },
     {
-      "id": "imports:src/preload/index.ts->src/shared/automation-seam.ts",
-      "source": "file:src/preload/index.ts",
-      "target": "file:src/shared/automation-seam.ts",
-      "kind": "imports"
-    },
-    {
       "id": "imports:src/preload/index.ts->src/shared/contracts.ts",
       "source": "file:src/preload/index.ts",
       "target": "file:src/shared/contracts.ts",
@@ -144997,6 +145245,36 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/renderer/components/GamepadGlyph.test.tsx->src/renderer/components/GamepadGlyph.tsx",
+      "source": "file:src/renderer/components/GamepadGlyph.test.tsx",
+      "target": "file:src/renderer/components/GamepadGlyph.tsx",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/GamepadGlyph.test.tsx->src/renderer/input/lastInputDevice.ts",
+      "source": "file:src/renderer/components/GamepadGlyph.test.tsx",
+      "target": "file:src/renderer/input/lastInputDevice.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/GamepadGlyph.test.tsx->src/renderer/keyboard/gameplayShortcuts.ts",
+      "source": "file:src/renderer/components/GamepadGlyph.test.tsx",
+      "target": "file:src/renderer/keyboard/gameplayShortcuts.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/GamepadGlyph.tsx->src/renderer/input/lastInputDevice.ts",
+      "source": "file:src/renderer/components/GamepadGlyph.tsx",
+      "target": "file:src/renderer/input/lastInputDevice.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/GamepadGlyph.tsx->src/shared/i18n.ts",
+      "source": "file:src/renderer/components/GamepadGlyph.tsx",
+      "target": "file:src/shared/i18n.ts",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/renderer/components/gameplayRenderProfile.ts->src/shared/contracts.ts",
       "source": "file:src/renderer/components/gameplayRenderProfile.ts",
       "target": "file:src/shared/contracts.ts",
@@ -145477,6 +145755,12 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/renderer/components/GameScreen.tsx->src/renderer/components/GamepadGlyph.tsx",
+      "source": "file:src/renderer/components/GameScreen.tsx",
+      "target": "file:src/renderer/components/GamepadGlyph.tsx",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/renderer/components/GameScreen.tsx->src/renderer/components/GameplayScene.tsx",
       "source": "file:src/renderer/components/GameScreen.tsx",
       "target": "file:src/renderer/components/GameplayScene.tsx",
@@ -145882,6 +146166,12 @@
       "id": "imports:src/renderer/components/GameScreen.tsx->src/renderer/input/gamepadRumble.ts",
       "source": "file:src/renderer/components/GameScreen.tsx",
       "target": "file:src/renderer/input/gamepadRumble.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/GameScreen.tsx->src/renderer/input/lastInputDevice.ts",
+      "source": "file:src/renderer/components/GameScreen.tsx",
+      "target": "file:src/renderer/input/lastInputDevice.ts",
       "kind": "imports"
     },
     {
@@ -148483,6 +148773,12 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/renderer/components/RunShell.tsx->src/renderer/input/lastInputDevice.ts",
+      "source": "file:src/renderer/components/RunShell.tsx",
+      "target": "file:src/renderer/input/lastInputDevice.ts",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/renderer/components/RunShell.tsx->src/renderer/input/touchHaptics.ts",
       "source": "file:src/renderer/components/RunShell.tsx",
       "target": "file:src/renderer/input/touchHaptics.ts",
@@ -150430,12 +150726,6 @@
       "id": "imports:src/renderer/components/TileBoard.tsx->src/renderer/platformTilt/usePlatformTiltField.ts",
       "source": "file:src/renderer/components/TileBoard.tsx",
       "target": "file:src/renderer/platformTilt/usePlatformTiltField.ts",
-      "kind": "imports"
-    },
-    {
-      "id": "imports:src/renderer/components/TileBoard.tsx->src/shared/automation-seam.ts",
-      "source": "file:src/renderer/components/TileBoard.tsx",
-      "target": "file:src/shared/automation-seam.ts",
       "kind": "imports"
     },
     {
@@ -154777,6 +155067,12 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/renderer/hooks/useGamepadNavigation.ts->src/renderer/input/lastInputDevice.ts",
+      "source": "file:src/renderer/hooks/useGamepadNavigation.ts",
+      "target": "file:src/renderer/input/lastInputDevice.ts",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/renderer/hooks/useGamepadNavigation.ts->src/shared/gamepad-input.ts",
       "source": "file:src/renderer/hooks/useGamepadNavigation.ts",
       "target": "file:src/shared/gamepad-input.ts",
@@ -155173,6 +155469,30 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/renderer/input/lastInputDevice.test.tsx->src/renderer/hooks/useGamepadNavigation.ts",
+      "source": "file:src/renderer/input/lastInputDevice.test.tsx",
+      "target": "file:src/renderer/hooks/useGamepadNavigation.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/input/lastInputDevice.test.tsx->src/renderer/input/gamepadNavigation.ts",
+      "source": "file:src/renderer/input/lastInputDevice.test.tsx",
+      "target": "file:src/renderer/input/gamepadNavigation.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/input/lastInputDevice.test.tsx->src/renderer/input/lastInputDevice.ts",
+      "source": "file:src/renderer/input/lastInputDevice.test.tsx",
+      "target": "file:src/renderer/input/lastInputDevice.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/input/lastInputDevice.test.tsx->src/shared/gamepad-input.ts",
+      "source": "file:src/renderer/input/lastInputDevice.test.tsx",
+      "target": "file:src/shared/gamepad-input.ts",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/renderer/input/spatialFocus.test.ts->src/renderer/input/spatialFocus.ts",
       "source": "file:src/renderer/input/spatialFocus.test.ts",
       "target": "file:src/renderer/input/spatialFocus.ts",
@@ -155194,6 +155514,12 @@
       "id": "imports:src/renderer/input/touchHaptics.ts->src/renderer/input/vibrationSwitch.ts",
       "source": "file:src/renderer/input/touchHaptics.ts",
       "target": "file:src/renderer/input/vibrationSwitch.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/keyboard/gameplayShortcuts.ts->src/renderer/components/GamepadGlyph.tsx",
+      "source": "file:src/renderer/keyboard/gameplayShortcuts.ts",
+      "target": "file:src/renderer/components/GamepadGlyph.tsx",
       "kind": "imports"
     },
     {
@@ -179168,6 +179494,12 @@
       "kind": "tested_by"
     },
     {
+      "id": "tested_by:src/renderer/components/GamepadGlyph.tsx->file:src/renderer/components/GamepadGlyph.test.tsx",
+      "source": "file:src/renderer/components/GamepadGlyph.tsx",
+      "target": "file:src/renderer/components/GamepadGlyph.test.tsx",
+      "kind": "tested_by"
+    },
+    {
       "id": "tested_by:src/renderer/components/gameplayRenderProfile.ts->file:src/renderer/components/gameplayVisualConfig.test.ts",
       "source": "file:src/renderer/components/gameplayRenderProfile.ts",
       "target": "file:src/renderer/components/gameplayVisualConfig.test.ts",
@@ -180806,6 +181138,12 @@
       "kind": "tested_by"
     },
     {
+      "id": "tested_by:src/renderer/hooks/useGamepadNavigation.ts->file:src/renderer/input/lastInputDevice.test.tsx",
+      "source": "file:src/renderer/hooks/useGamepadNavigation.ts",
+      "target": "file:src/renderer/input/lastInputDevice.test.tsx",
+      "kind": "tested_by"
+    },
+    {
       "id": "tested_by:src/renderer/hooks/useHardwareBack.ts->file:src/renderer/hooks/useHardwareBack.test.ts",
       "source": "file:src/renderer/hooks/useHardwareBack.ts",
       "target": "file:src/renderer/hooks/useHardwareBack.test.ts",
@@ -180860,9 +181198,27 @@
       "kind": "tested_by"
     },
     {
+      "id": "tested_by:src/renderer/input/gamepadNavigation.ts->file:src/renderer/input/lastInputDevice.test.tsx",
+      "source": "file:src/renderer/input/gamepadNavigation.ts",
+      "target": "file:src/renderer/input/lastInputDevice.test.tsx",
+      "kind": "tested_by"
+    },
+    {
       "id": "tested_by:src/renderer/input/gamepadRumble.ts->file:src/renderer/input/gamepadRumble.test.ts",
       "source": "file:src/renderer/input/gamepadRumble.ts",
       "target": "file:src/renderer/input/gamepadRumble.test.ts",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:src/renderer/input/lastInputDevice.ts->file:src/renderer/components/GamepadGlyph.test.tsx",
+      "source": "file:src/renderer/input/lastInputDevice.ts",
+      "target": "file:src/renderer/components/GamepadGlyph.test.tsx",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:src/renderer/input/lastInputDevice.ts->file:src/renderer/input/lastInputDevice.test.tsx",
+      "source": "file:src/renderer/input/lastInputDevice.ts",
+      "target": "file:src/renderer/input/lastInputDevice.test.tsx",
       "kind": "tested_by"
     },
     {
@@ -180887,6 +181243,12 @@
       "id": "tested_by:src/renderer/input/vibrationSwitch.ts->file:src/renderer/input/touchHaptics.test.ts",
       "source": "file:src/renderer/input/vibrationSwitch.ts",
       "target": "file:src/renderer/input/touchHaptics.test.ts",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:src/renderer/keyboard/gameplayShortcuts.ts->file:src/renderer/components/GamepadGlyph.test.tsx",
+      "source": "file:src/renderer/keyboard/gameplayShortcuts.ts",
+      "target": "file:src/renderer/components/GamepadGlyph.test.tsx",
       "kind": "tested_by"
     },
     {
@@ -185687,6 +186049,12 @@
       "id": "tested_by:src/shared/gamepad-input.ts->file:src/renderer/hooks/useGamepadNavigation.test.tsx",
       "source": "file:src/shared/gamepad-input.ts",
       "target": "file:src/renderer/hooks/useGamepadNavigation.test.tsx",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:src/shared/gamepad-input.ts->file:src/renderer/input/lastInputDevice.test.tsx",
+      "source": "file:src/shared/gamepad-input.ts",
+      "target": "file:src/renderer/input/lastInputDevice.test.tsx",
       "kind": "tested_by"
     },
     {

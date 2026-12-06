@@ -129,10 +129,12 @@ import {
     runChainTier,
     type ChainTier
 } from '../../shared/chain-tier-rules';
-import { GAMEPAD_SHORTCUT_ROWS, gameplayShortcutRows } from '../keyboard/gameplayShortcuts';
+import { GAMEPAD_SHORTCUT_ROWS, gameplayShortcutRows, type ShortcutRow } from '../keyboard/gameplayShortcuts';
 import { currentKeyBindings, useKeyBindings } from '../keyboard/keyBindingsLive';
 import { keyMatchesAction } from '../../shared/key-bindings';
 import { useGamepadConnected } from '../hooks/useGamepadNavigation';
+import { useGamepadPrompts } from '../input/lastInputDevice';
+import { GamepadGlyph, GamepadGlyphs } from './GamepadGlyph';
 import { usePlatformTiltField } from '../platformTilt/usePlatformTiltField';
 import { useAppStore } from '../store/useAppStore';
 import {
@@ -569,6 +571,8 @@ const GameScreen = ({ achievements, run, suppressStatusOverlays = false }: GameS
         }
     }), []);
     const gamepadConnected = useGamepadConnected();
+    /** Prompts follow the last input (SR-C2): glyphs after a pad press, keys after a key or a click. */
+    const padPrompts = useGamepadPrompts();
     const keyBindings = useKeyBindings();
     useEffect(() => {
         if (!compactTouchChrome) {
@@ -2775,7 +2779,19 @@ const GameScreen = ({ achievements, run, suppressStatusOverlays = false }: GameS
                         ]}
                         headerPlateTone="pause"
                         onEscape={resume}
-                        subtitle={shellProfile.input === 'touch' ? PAUSE_DIALOG_COPY.subtitleTouch : PAUSE_DIALOG_COPY.subtitle}
+                        subtitle={
+                            padPrompts ? (
+                                <span className={styles.padPrompt} data-testid="pause-pad-prompt">
+                                    <GamepadGlyph id="menu" />
+                                    <GamepadGlyph id="b" />
+                                    <span>{tr.s('Resume')}</span>
+                                </span>
+                            ) : shellProfile.input === 'touch' ? (
+                                PAUSE_DIALOG_COPY.subtitleTouch
+                            ) : (
+                                PAUSE_DIALOG_COPY.subtitle
+                            )
+                        }
                         surface="margin"
                         testId="game-pause-overlay"
                         title={tr.s("Run paused")}
@@ -2878,22 +2894,26 @@ const GameScreen = ({ achievements, run, suppressStatusOverlays = false }: GameS
                         ]}
                         onEscape={closeShortcutsHelp}
                         subtitle={
-                            gamepadConnected
+                            padPrompts
                                 ? SHORTCUTS_COPY.touch
                                 : SHORTCUTS_COPY.withKeyboard
                         }
                         testId="game-shortcuts-help-overlay"
-                        title={gamepadConnected ? tr.s('Controller shortcuts') : tr.s('Keyboard shortcuts')}
+                        title={padPrompts ? tr.s('Controller shortcuts') : tr.s('Keyboard shortcuts')}
                         wide
                     >
                         {/* One list, not two: a player holding a pad is told what the pad does. */}
                         <ul
-                            aria-label={gamepadConnected ? tr.s('Gameplay controller shortcuts') : tr.s('Gameplay keyboard shortcuts')}
+                            aria-label={padPrompts ? tr.s('Gameplay controller shortcuts') : tr.s('Gameplay keyboard shortcuts')}
                             className={styles.shortcutsHelpList}
                         >
-                            {(gamepadConnected ? GAMEPAD_SHORTCUT_ROWS : gameplayShortcutRows(keyBindings)).map((row) => (
+                            {(padPrompts ? GAMEPAD_SHORTCUT_ROWS : gameplayShortcutRows(keyBindings)).map((row: ShortcutRow) => (
                                 <li key={row.id}>
-                                    <span className={styles.shortcutsHelpKeys}>{row.keys}</span>
+                                    {row.glyphs ? (
+                                        <GamepadGlyphs className={styles.shortcutsHelpKeys} ids={row.glyphs} />
+                                    ) : (
+                                        <span className={styles.shortcutsHelpKeys}>{row.keys}</span>
+                                    )}
                                     {' — '}
                                     {row.description}
                                 </li>
