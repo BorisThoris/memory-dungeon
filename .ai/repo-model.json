@@ -3,13 +3,13 @@
   "generator": "scripts/ai-repo-model.mjs",
   "repository": {
     "name": "memory-dungeon",
-    "trackedFileCount": 3776,
-    "codeFileCount": 1590,
-    "exportedSymbolCount": 5190,
+    "trackedFileCount": 3777,
+    "codeFileCount": 1591,
+    "exportedSymbolCount": 5203,
     "contentItemCount": 16,
     "mechanicCount": 95,
     "stateFieldCount": 181,
-    "relationshipCount": 14611
+    "relationshipCount": 14633
   },
   "inventory": [
     {
@@ -1407,8 +1407,8 @@
     {
       "path": "docs/product/STEAM_RELEASE_PLAN_2026-11-27.md",
       "category": "documentation",
-      "bytes": 17920,
-      "sha256": "23c3fba752653bbdba4d122eb1075174ef0ec6c042bae388cc03c69b327ff9c1"
+      "bytes": 18446,
+      "sha256": "217af2eaf4bd44959dcae1b531686bb93804f131f3e62b388269775080cce9b7"
     },
     {
       "path": "docs/product/STEAM_ROLLBACK.md",
@@ -2656,7 +2656,7 @@
       "path": "docs/system-diagrams/README.md",
       "category": "documentation",
       "bytes": 33563,
-      "sha256": "eda453e2545f65ea92034888925ea172b45a6ab43ff412927f42d778ea9cedd5"
+      "sha256": "0764df272d4c34f9a560b6587156f4f0009fd1673f300bf7136fdbd805e95465"
     },
     {
       "path": "docs/THESIS_THE_ADDICTIVE_LOOP.md",
@@ -6583,10 +6583,16 @@
       "sha256": "269fa02e2cf177be64750528709173edb003a737f71ddb401ddf5e418261a30a"
     },
     {
+      "path": "src/main/saveRepository.test.ts",
+      "category": "test",
+      "bytes": 8794,
+      "sha256": "5074fc8a41c281113948b637bd7889f491c5106bb0fd492cff79a0fdb2b44c12"
+    },
+    {
       "path": "src/main/saveRepository.ts",
       "category": "source",
-      "bytes": 1922,
-      "sha256": "a61df6d499558447df94b09de6a4f5b08284fa6490efc7d575423491a51fff04"
+      "bytes": 5459,
+      "sha256": "97a46b4f7dcecc4d25a3925a4d6dbbd62320541c25d8ea0f0b59c854fc42ae31"
     },
     {
       "path": "src/main/startup-display-mode.test.ts",
@@ -15969,14 +15975,14 @@
     {
       "path": "src/renderer/saveTransfer.test.ts",
       "category": "test",
-      "bytes": 1942,
-      "sha256": "b03ae9f6a513f20589dd32f236ee227cef4bb3f8d24094a48324ea73b031d80d"
+      "bytes": 2920,
+      "sha256": "b61ad58efbb4efdb22b922d1a9980f05d76bace9fe3f91bee642acc086ae7fe8"
     },
     {
       "path": "src/renderer/saveTransfer.ts",
       "category": "source",
-      "bytes": 4013,
-      "sha256": "a0d86c53fd775bc80aa44335ec89f18e4f116821b64e0cabe1e27539d11d2bb7"
+      "bytes": 4903,
+      "sha256": "60f9c628f285493094c915c03655dbc22a3a72768fff70b291cf7684286bbc6a"
     },
     {
       "path": "src/renderer/serviceWorker.test.ts",
@@ -19503,8 +19509,8 @@
     {
       "path": "src/shared/save-data.ts",
       "category": "source",
-      "bytes": 31224,
-      "sha256": "9052b05c0a5dd256ed070c3003e5f166a88c3fe07f01ef35131c5a4779560f4b"
+      "bytes": 34757,
+      "sha256": "7be1d9f01032bafc8df4920277be40b68fb54fe16f1d0c7071dbc18e4eda5bf7"
     },
     {
       "path": "src/shared/save-field-policy.test.ts",
@@ -19521,14 +19527,14 @@
     {
       "path": "src/shared/save-location.test.ts",
       "category": "test",
-      "bytes": 2319,
-      "sha256": "063a7fbdc770a73bbf9654ec5740657923204e77a94fa4f4c67b55dccb83c8e1"
+      "bytes": 2783,
+      "sha256": "6d8fa1426569bb78fa039759c39555069d0846a4e6c0f9f5196b94a4ad063a40"
     },
     {
       "path": "src/shared/save-location.ts",
       "category": "source",
-      "bytes": 3073,
-      "sha256": "12ad9ad18097dc6adf33e69f3f9c9d5057a7f27a454106f1b87b4227ea0612a8"
+      "bytes": 3639,
+      "sha256": "ce0e162120ffcce938551b8d9bb4ff7764d2d12f3c712eed797522e0919dffed"
     },
     {
       "path": "src/shared/scarce-gold-rules.ts",
@@ -23075,23 +23081,42 @@
       ]
     },
     {
+      "id": "file:src/main/saveRepository.test.ts",
+      "path": "src/main/saveRepository.test.ts",
+      "layer": "main",
+      "role": "test",
+      "lineCount": 171,
+      "imports": [
+        "file:src/main/saveRepository.ts",
+        "file:src/shared/contracts.ts",
+        "file:src/shared/save-data.ts",
+        "file:src/shared/save-location.ts"
+      ],
+      "exports": [],
+      "testedBy": []
+    },
+    {
       "id": "file:src/main/saveRepository.ts",
       "path": "src/main/saveRepository.ts",
       "layer": "main",
       "role": "production",
-      "lineCount": 56,
+      "lineCount": 129,
       "imports": [
         "file:src/main/window-bounds.ts",
         "file:src/shared/contracts.ts",
+        "file:src/shared/save-data.ts",
         "file:src/shared/save-location.ts"
       ],
       "exports": [
         "symbol:src/main/saveRepository.ts#ElectronStoreSaveRepository",
+        "symbol:src/main/saveRepository.ts#KeyValueStore",
+        "symbol:src/main/saveRepository.ts#migrateMachineLocalState",
         "symbol:src/main/saveRepository.ts#SaveRepository"
       ],
       "testedBy": [
         "file:src/main/persistence-write-error.test.ts",
-        "file:src/main/persistence.test.ts"
+        "file:src/main/persistence.test.ts",
+        "file:src/main/saveRepository.test.ts"
       ]
     },
     {
@@ -38775,7 +38800,7 @@
       "path": "src/renderer/saveTransfer.test.ts",
       "layer": "renderer",
       "role": "test",
-      "lineCount": 33,
+      "lineCount": 51,
       "imports": [
         "file:src/renderer/saveTransfer.ts",
         "file:src/shared/contracts.ts",
@@ -38789,7 +38814,7 @@
       "path": "src/renderer/saveTransfer.ts",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 81,
+      "lineCount": 96,
       "imports": [
         "file:src/shared/contracts.ts",
         "file:src/shared/i18n.ts",
@@ -38801,6 +38826,7 @@
         "symbol:src/renderer/saveTransfer.ts#downloadTextFile",
         "symbol:src/renderer/saveTransfer.ts#ImportedSave",
         "symbol:src/renderer/saveTransfer.ts#parseSaveExport",
+        "symbol:src/renderer/saveTransfer.ts#ParseSaveExportOptions",
         "symbol:src/renderer/saveTransfer.ts#playtestReportFileName",
         "symbol:src/renderer/saveTransfer.ts#SAVE_EXPORT_KIND",
         "symbol:src/renderer/saveTransfer.ts#saveExportFileName",
@@ -43162,6 +43188,7 @@
       "testedBy": [
         "file:src/main/ipc.test.ts",
         "file:src/main/persistence.test.ts",
+        "file:src/main/saveRepository.test.ts",
         "file:src/renderer/App.test.tsx",
         "file:src/renderer/audio/feverDuck.test.ts",
         "file:src/renderer/audio/gameplayMusic.test.ts",
@@ -51630,7 +51657,7 @@
       "path": "src/shared/save-data.ts",
       "layer": "shared",
       "role": "production",
-      "lineCount": 713,
+      "lineCount": 770,
       "imports": [
         "file:src/shared/chain-tier-rules.ts",
         "file:src/shared/contracts.ts",
@@ -51655,25 +51682,34 @@
         "symbol:src/shared/save-data.ts#createAchievementState",
         "symbol:src/shared/save-data.ts#createDefaultSaveData",
         "symbol:src/shared/save-data.ts#DEFAULT_SETTINGS",
+        "symbol:src/shared/save-data.ts#MACHINE_LOCAL_SETTING_KEYS",
+        "symbol:src/shared/save-data.ts#MachineLocalSettingKey",
+        "symbol:src/shared/save-data.ts#MachineLocalSettings",
         "symbol:src/shared/save-data.ts#mergeBestFloorNoPowers",
         "symbol:src/shared/save-data.ts#mergeChainFloorStats",
         "symbol:src/shared/save-data.ts#mergeEncoreFromRun",
         "symbol:src/shared/save-data.ts#mergeRunsFinished",
+        "symbol:src/shared/save-data.ts#normalizeMachineLocalSettings",
         "symbol:src/shared/save-data.ts#normalizeRunSummary",
         "symbol:src/shared/save-data.ts#normalizeSaveData",
         "symbol:src/shared/save-data.ts#normalizeUnknownSaveData",
         "symbol:src/shared/save-data.ts#normalizeUnknownSaveDataOrThrow",
         "symbol:src/shared/save-data.ts#normalizeUnknownSettings",
         "symbol:src/shared/save-data.ts#normalizeUnknownSettingsOrThrow",
+        "symbol:src/shared/save-data.ts#overlayMachineLocalSettings",
         "symbol:src/shared/save-data.ts#RUN_HISTORY_SEED_CAP",
         "symbol:src/shared/save-data.ts#saveDataBoundarySchema",
         "symbol:src/shared/save-data.ts#SETTINGS_NUMERIC_RANGES",
-        "symbol:src/shared/save-data.ts#settingsBoundarySchema"
+        "symbol:src/shared/save-data.ts#settingsBoundarySchema",
+        "symbol:src/shared/save-data.ts#splitMachineLocalSettings",
+        "symbol:src/shared/save-data.ts#SyncedSaveData",
+        "symbol:src/shared/save-data.ts#withoutMachineLocalSettings"
       ],
       "testedBy": [
         "file:src/main/ipc.test.ts",
         "file:src/main/persistence-write-error.test.ts",
         "file:src/main/persistence.test.ts",
+        "file:src/main/saveRepository.test.ts",
         "file:src/renderer/App.test.tsx",
         "file:src/renderer/components/CodexScreen.test.tsx",
         "file:src/renderer/components/CollectionScreen.test.tsx",
@@ -51771,7 +51807,7 @@
       "path": "src/shared/save-location.test.ts",
       "layer": "shared",
       "role": "test",
-      "lineCount": 60,
+      "lineCount": 68,
       "imports": [
         "file:src/main/crash-log.ts",
         "file:src/shared/save-location.ts"
@@ -51784,10 +51820,12 @@
       "path": "src/shared/save-location.ts",
       "layer": "shared",
       "role": "production",
-      "lineCount": 62,
+      "lineCount": 74,
       "imports": [],
       "exports": [
         "symbol:src/shared/save-location.ts#formatSteamCloudRules",
+        "symbol:src/shared/save-location.ts#MACHINE_FILE_NAME",
+        "symbol:src/shared/save-location.ts#MACHINE_STORE_NAME",
         "symbol:src/shared/save-location.ts#PACKAGED_APP_DIR_NAME",
         "symbol:src/shared/save-location.ts#SAVE_FILE_NAME",
         "symbol:src/shared/save-location.ts#SAVE_STORE_NAME",
@@ -51798,6 +51836,7 @@
         "symbol:src/shared/save-location.ts#UNPACKAGED_APP_DIR_NAME"
       ],
       "testedBy": [
+        "file:src/main/saveRepository.test.ts",
         "file:src/shared/release-checklist.test.ts",
         "file:src/shared/save-location.test.ts"
       ]
@@ -54857,16 +54896,32 @@
       "name": "ElectronStoreSaveRepository",
       "kind": "class",
       "file": "src/main/saveRepository.ts",
-      "line": 21,
-      "endLine": 55
+      "line": 74,
+      "endLine": 128
+    },
+    {
+      "id": "symbol:src/main/saveRepository.ts#KeyValueStore",
+      "name": "KeyValueStore",
+      "kind": "interface",
+      "file": "src/main/saveRepository.ts",
+      "line": 40,
+      "endLine": 44
+    },
+    {
+      "id": "symbol:src/main/saveRepository.ts#migrateMachineLocalState",
+      "name": "migrateMachineLocalState",
+      "kind": "value",
+      "file": "src/main/saveRepository.ts",
+      "line": 55,
+      "endLine": 72
     },
     {
       "id": "symbol:src/main/saveRepository.ts#SaveRepository",
       "name": "SaveRepository",
       "kind": "interface",
       "file": "src/main/saveRepository.ts",
-      "line": 11,
-      "endLine": 19
+      "line": 29,
+      "endLine": 37
     },
     {
       "id": "symbol:src/main/startup-display-mode.ts#resolveStartupDisplayMode",
@@ -70977,24 +71032,24 @@
       "name": "downloadPlaytestReport",
       "kind": "value",
       "file": "src/renderer/saveTransfer.ts",
-      "line": 79,
-      "endLine": 80
+      "line": 94,
+      "endLine": 95
     },
     {
       "id": "symbol:src/renderer/saveTransfer.ts#downloadSaveExport",
       "name": "downloadSaveExport",
       "kind": "value",
       "file": "src/renderer/saveTransfer.ts",
-      "line": 67,
-      "endLine": 68
+      "line": 82,
+      "endLine": 83
     },
     {
       "id": "symbol:src/renderer/saveTransfer.ts#downloadTextFile",
       "name": "downloadTextFile",
       "kind": "value",
       "file": "src/renderer/saveTransfer.ts",
-      "line": 54,
-      "endLine": 64
+      "line": 69,
+      "endLine": 79
     },
     {
       "id": "symbol:src/renderer/saveTransfer.ts#ImportedSave",
@@ -71009,16 +71064,24 @@
       "name": "parseSaveExport",
       "kind": "value",
       "file": "src/renderer/saveTransfer.ts",
-      "line": 22,
-      "endLine": 51
+      "line": 33,
+      "endLine": 66
+    },
+    {
+      "id": "symbol:src/renderer/saveTransfer.ts#ParseSaveExportOptions",
+      "name": "ParseSaveExportOptions",
+      "kind": "interface",
+      "file": "src/renderer/saveTransfer.ts",
+      "line": 21,
+      "endLine": 30
     },
     {
       "id": "symbol:src/renderer/saveTransfer.ts#playtestReportFileName",
       "name": "playtestReportFileName",
       "kind": "value",
       "file": "src/renderer/saveTransfer.ts",
-      "line": 74,
-      "endLine": 77
+      "line": 89,
+      "endLine": 92
     },
     {
       "id": "symbol:src/renderer/saveTransfer.ts#SAVE_EXPORT_KIND",
@@ -90989,36 +91052,68 @@
       "endLine": 64
     },
     {
+      "id": "symbol:src/shared/save-data.ts#MACHINE_LOCAL_SETTING_KEYS",
+      "name": "MACHINE_LOCAL_SETTING_KEYS",
+      "kind": "value",
+      "file": "src/shared/save-data.ts",
+      "line": 593,
+      "endLine": 593
+    },
+    {
+      "id": "symbol:src/shared/save-data.ts#MachineLocalSettingKey",
+      "name": "MachineLocalSettingKey",
+      "kind": "type",
+      "file": "src/shared/save-data.ts",
+      "line": 594,
+      "endLine": 594
+    },
+    {
+      "id": "symbol:src/shared/save-data.ts#MachineLocalSettings",
+      "name": "MachineLocalSettings",
+      "kind": "type",
+      "file": "src/shared/save-data.ts",
+      "line": 595,
+      "endLine": 595
+    },
+    {
       "id": "symbol:src/shared/save-data.ts#mergeBestFloorNoPowers",
       "name": "mergeBestFloorNoPowers",
       "kind": "value",
       "file": "src/shared/save-data.ts",
-      "line": 692,
-      "endLine": 703
+      "line": 749,
+      "endLine": 760
     },
     {
       "id": "symbol:src/shared/save-data.ts#mergeChainFloorStats",
       "name": "mergeChainFloorStats",
       "kind": "value",
       "file": "src/shared/save-data.ts",
-      "line": 665,
-      "endLine": 678
+      "line": 722,
+      "endLine": 735
     },
     {
       "id": "symbol:src/shared/save-data.ts#mergeEncoreFromRun",
       "name": "mergeEncoreFromRun",
       "kind": "value",
       "file": "src/shared/save-data.ts",
-      "line": 705,
-      "endLine": 712
+      "line": 762,
+      "endLine": 769
     },
     {
       "id": "symbol:src/shared/save-data.ts#mergeRunsFinished",
       "name": "mergeRunsFinished",
       "kind": "value",
       "file": "src/shared/save-data.ts",
-      "line": 684,
-      "endLine": 690
+      "line": 741,
+      "endLine": 747
+    },
+    {
+      "id": "symbol:src/shared/save-data.ts#normalizeMachineLocalSettings",
+      "name": "normalizeMachineLocalSettings",
+      "kind": "value",
+      "file": "src/shared/save-data.ts",
+      "line": 600,
+      "endLine": 613
     },
     {
       "id": "symbol:src/shared/save-data.ts#normalizeRunSummary",
@@ -91033,8 +91128,8 @@
       "name": "normalizeSaveData",
       "kind": "value",
       "file": "src/shared/save-data.ts",
-      "line": 594,
-      "endLine": 658
+      "line": 651,
+      "endLine": 715
     },
     {
       "id": "symbol:src/shared/save-data.ts#normalizeUnknownSaveData",
@@ -91065,8 +91160,16 @@
       "name": "normalizeUnknownSettingsOrThrow",
       "kind": "value",
       "file": "src/shared/save-data.ts",
-      "line": 586,
-      "endLine": 592
+      "line": 643,
+      "endLine": 649
+    },
+    {
+      "id": "symbol:src/shared/save-data.ts#overlayMachineLocalSettings",
+      "name": "overlayMachineLocalSettings",
+      "kind": "value",
+      "file": "src/shared/save-data.ts",
+      "line": 625,
+      "endLine": 631
     },
     {
       "id": "symbol:src/shared/save-data.ts#RUN_HISTORY_SEED_CAP",
@@ -91099,6 +91202,30 @@
       "file": "src/shared/save-data.ts",
       "line": 402,
       "endLine": 428
+    },
+    {
+      "id": "symbol:src/shared/save-data.ts#splitMachineLocalSettings",
+      "name": "splitMachineLocalSettings",
+      "kind": "value",
+      "file": "src/shared/save-data.ts",
+      "line": 616,
+      "endLine": 619
+    },
+    {
+      "id": "symbol:src/shared/save-data.ts#SyncedSaveData",
+      "name": "SyncedSaveData",
+      "kind": "type",
+      "file": "src/shared/save-data.ts",
+      "line": 597,
+      "endLine": 597
+    },
+    {
+      "id": "symbol:src/shared/save-data.ts#withoutMachineLocalSettings",
+      "name": "withoutMachineLocalSettings",
+      "kind": "value",
+      "file": "src/shared/save-data.ts",
+      "line": 634,
+      "endLine": 641
     },
     {
       "id": "symbol:src/shared/save-field-policy.ts#getSaveFieldPolicies",
@@ -91145,16 +91272,32 @@
       "name": "formatSteamCloudRules",
       "kind": "value",
       "file": "src/shared/save-location.ts",
-      "line": 58,
-      "endLine": 61
+      "line": 70,
+      "endLine": 73
+    },
+    {
+      "id": "symbol:src/shared/save-location.ts#MACHINE_FILE_NAME",
+      "name": "MACHINE_FILE_NAME",
+      "kind": "value",
+      "file": "src/shared/save-location.ts",
+      "line": 24,
+      "endLine": 24
+    },
+    {
+      "id": "symbol:src/shared/save-location.ts#MACHINE_STORE_NAME",
+      "name": "MACHINE_STORE_NAME",
+      "kind": "value",
+      "file": "src/shared/save-location.ts",
+      "line": 23,
+      "endLine": 23
     },
     {
       "id": "symbol:src/shared/save-location.ts#PACKAGED_APP_DIR_NAME",
       "name": "PACKAGED_APP_DIR_NAME",
       "kind": "value",
       "file": "src/shared/save-location.ts",
-      "line": 23,
-      "endLine": 23
+      "line": 31,
+      "endLine": 31
     },
     {
       "id": "symbol:src/shared/save-location.ts#SAVE_FILE_NAME",
@@ -91177,40 +91320,40 @@
       "name": "STEAM_CLOUD_EXCLUSIONS",
       "kind": "value",
       "file": "src/shared/save-location.ts",
-      "line": 51,
-      "endLine": 56
+      "line": 59,
+      "endLine": 68
     },
     {
       "id": "symbol:src/shared/save-location.ts#STEAM_CLOUD_RULES",
       "name": "STEAM_CLOUD_RULES",
       "kind": "value",
       "file": "src/shared/save-location.ts",
-      "line": 44,
-      "endLine": 48
+      "line": 52,
+      "endLine": 56
     },
     {
       "id": "symbol:src/shared/save-location.ts#SteamCloudRoot",
       "name": "SteamCloudRoot",
       "kind": "type",
       "file": "src/shared/save-location.ts",
-      "line": 26,
-      "endLine": 26
+      "line": 34,
+      "endLine": 34
     },
     {
       "id": "symbol:src/shared/save-location.ts#SteamCloudRule",
       "name": "SteamCloudRule",
       "kind": "interface",
       "file": "src/shared/save-location.ts",
-      "line": 28,
-      "endLine": 35
+      "line": 36,
+      "endLine": 43
     },
     {
       "id": "symbol:src/shared/save-location.ts#UNPACKAGED_APP_DIR_NAME",
       "name": "UNPACKAGED_APP_DIR_NAME",
       "kind": "value",
       "file": "src/shared/save-location.ts",
-      "line": 24,
-      "endLine": 24
+      "line": 32,
+      "endLine": 32
     },
     {
       "id": "symbol:src/shared/scarce-gold-rules.ts#COMBO_CLEAR_GOLD_PER_STEP",
@@ -104120,6 +104263,18 @@
       "kind": "exports"
     },
     {
+      "id": "exports:src/main/saveRepository.ts->symbol:src/main/saveRepository.ts#KeyValueStore",
+      "source": "file:src/main/saveRepository.ts",
+      "target": "symbol:src/main/saveRepository.ts#KeyValueStore",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/main/saveRepository.ts->symbol:src/main/saveRepository.ts#migrateMachineLocalState",
+      "source": "file:src/main/saveRepository.ts",
+      "target": "symbol:src/main/saveRepository.ts#migrateMachineLocalState",
+      "kind": "exports"
+    },
+    {
       "id": "exports:src/main/saveRepository.ts->symbol:src/main/saveRepository.ts#SaveRepository",
       "source": "file:src/main/saveRepository.ts",
       "target": "symbol:src/main/saveRepository.ts#SaveRepository",
@@ -116231,6 +116386,12 @@
       "id": "exports:src/renderer/saveTransfer.ts->symbol:src/renderer/saveTransfer.ts#parseSaveExport",
       "source": "file:src/renderer/saveTransfer.ts",
       "target": "symbol:src/renderer/saveTransfer.ts#parseSaveExport",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/saveTransfer.ts->symbol:src/renderer/saveTransfer.ts#ParseSaveExportOptions",
+      "source": "file:src/renderer/saveTransfer.ts",
+      "target": "symbol:src/renderer/saveTransfer.ts#ParseSaveExportOptions",
       "kind": "exports"
     },
     {
@@ -131216,6 +131377,24 @@
       "kind": "exports"
     },
     {
+      "id": "exports:src/shared/save-data.ts->symbol:src/shared/save-data.ts#MACHINE_LOCAL_SETTING_KEYS",
+      "source": "file:src/shared/save-data.ts",
+      "target": "symbol:src/shared/save-data.ts#MACHINE_LOCAL_SETTING_KEYS",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/save-data.ts->symbol:src/shared/save-data.ts#MachineLocalSettingKey",
+      "source": "file:src/shared/save-data.ts",
+      "target": "symbol:src/shared/save-data.ts#MachineLocalSettingKey",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/save-data.ts->symbol:src/shared/save-data.ts#MachineLocalSettings",
+      "source": "file:src/shared/save-data.ts",
+      "target": "symbol:src/shared/save-data.ts#MachineLocalSettings",
+      "kind": "exports"
+    },
+    {
       "id": "exports:src/shared/save-data.ts->symbol:src/shared/save-data.ts#mergeBestFloorNoPowers",
       "source": "file:src/shared/save-data.ts",
       "target": "symbol:src/shared/save-data.ts#mergeBestFloorNoPowers",
@@ -131237,6 +131416,12 @@
       "id": "exports:src/shared/save-data.ts->symbol:src/shared/save-data.ts#mergeRunsFinished",
       "source": "file:src/shared/save-data.ts",
       "target": "symbol:src/shared/save-data.ts#mergeRunsFinished",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/save-data.ts->symbol:src/shared/save-data.ts#normalizeMachineLocalSettings",
+      "source": "file:src/shared/save-data.ts",
+      "target": "symbol:src/shared/save-data.ts#normalizeMachineLocalSettings",
       "kind": "exports"
     },
     {
@@ -131276,6 +131461,12 @@
       "kind": "exports"
     },
     {
+      "id": "exports:src/shared/save-data.ts->symbol:src/shared/save-data.ts#overlayMachineLocalSettings",
+      "source": "file:src/shared/save-data.ts",
+      "target": "symbol:src/shared/save-data.ts#overlayMachineLocalSettings",
+      "kind": "exports"
+    },
+    {
       "id": "exports:src/shared/save-data.ts->symbol:src/shared/save-data.ts#RUN_HISTORY_SEED_CAP",
       "source": "file:src/shared/save-data.ts",
       "target": "symbol:src/shared/save-data.ts#RUN_HISTORY_SEED_CAP",
@@ -131297,6 +131488,24 @@
       "id": "exports:src/shared/save-data.ts->symbol:src/shared/save-data.ts#settingsBoundarySchema",
       "source": "file:src/shared/save-data.ts",
       "target": "symbol:src/shared/save-data.ts#settingsBoundarySchema",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/save-data.ts->symbol:src/shared/save-data.ts#splitMachineLocalSettings",
+      "source": "file:src/shared/save-data.ts",
+      "target": "symbol:src/shared/save-data.ts#splitMachineLocalSettings",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/save-data.ts->symbol:src/shared/save-data.ts#SyncedSaveData",
+      "source": "file:src/shared/save-data.ts",
+      "target": "symbol:src/shared/save-data.ts#SyncedSaveData",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/save-data.ts->symbol:src/shared/save-data.ts#withoutMachineLocalSettings",
+      "source": "file:src/shared/save-data.ts",
+      "target": "symbol:src/shared/save-data.ts#withoutMachineLocalSettings",
       "kind": "exports"
     },
     {
@@ -131333,6 +131542,18 @@
       "id": "exports:src/shared/save-location.ts->symbol:src/shared/save-location.ts#formatSteamCloudRules",
       "source": "file:src/shared/save-location.ts",
       "target": "symbol:src/shared/save-location.ts#formatSteamCloudRules",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/save-location.ts->symbol:src/shared/save-location.ts#MACHINE_FILE_NAME",
+      "source": "file:src/shared/save-location.ts",
+      "target": "symbol:src/shared/save-location.ts#MACHINE_FILE_NAME",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/save-location.ts->symbol:src/shared/save-location.ts#MACHINE_STORE_NAME",
+      "source": "file:src/shared/save-location.ts",
+      "target": "symbol:src/shared/save-location.ts#MACHINE_STORE_NAME",
       "kind": "exports"
     },
     {
@@ -137863,6 +138084,30 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/main/saveRepository.test.ts->src/main/saveRepository.ts",
+      "source": "file:src/main/saveRepository.test.ts",
+      "target": "file:src/main/saveRepository.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/main/saveRepository.test.ts->src/shared/contracts.ts",
+      "source": "file:src/main/saveRepository.test.ts",
+      "target": "file:src/shared/contracts.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/main/saveRepository.test.ts->src/shared/save-data.ts",
+      "source": "file:src/main/saveRepository.test.ts",
+      "target": "file:src/shared/save-data.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/main/saveRepository.test.ts->src/shared/save-location.ts",
+      "source": "file:src/main/saveRepository.test.ts",
+      "target": "file:src/shared/save-location.ts",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/main/saveRepository.ts->src/main/window-bounds.ts",
       "source": "file:src/main/saveRepository.ts",
       "target": "file:src/main/window-bounds.ts",
@@ -137872,6 +138117,12 @@
       "id": "imports:src/main/saveRepository.ts->src/shared/contracts.ts",
       "source": "file:src/main/saveRepository.ts",
       "target": "file:src/shared/contracts.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/main/saveRepository.ts->src/shared/save-data.ts",
+      "source": "file:src/main/saveRepository.ts",
+      "target": "file:src/shared/save-data.ts",
       "kind": "imports"
     },
     {
@@ -177362,6 +177613,12 @@
       "kind": "tested_by"
     },
     {
+      "id": "tested_by:src/main/saveRepository.ts->file:src/main/saveRepository.test.ts",
+      "source": "file:src/main/saveRepository.ts",
+      "target": "file:src/main/saveRepository.test.ts",
+      "kind": "tested_by"
+    },
+    {
       "id": "tested_by:src/main/startup-display-mode.ts->file:src/main/startup-display-mode.test.ts",
       "source": "file:src/main/startup-display-mode.ts",
       "target": "file:src/main/startup-display-mode.test.ts",
@@ -181445,6 +181702,12 @@
       "id": "tested_by:src/shared/contracts.ts->file:src/main/persistence.test.ts",
       "source": "file:src/shared/contracts.ts",
       "target": "file:src/main/persistence.test.ts",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:src/shared/contracts.ts->file:src/main/saveRepository.test.ts",
+      "source": "file:src/shared/contracts.ts",
+      "target": "file:src/main/saveRepository.test.ts",
       "kind": "tested_by"
     },
     {
@@ -187106,6 +187369,12 @@
       "kind": "tested_by"
     },
     {
+      "id": "tested_by:src/shared/save-data.ts->file:src/main/saveRepository.test.ts",
+      "source": "file:src/shared/save-data.ts",
+      "target": "file:src/main/saveRepository.test.ts",
+      "kind": "tested_by"
+    },
+    {
       "id": "tested_by:src/shared/save-data.ts->file:src/renderer/App.test.tsx",
       "source": "file:src/shared/save-data.ts",
       "target": "file:src/renderer/App.test.tsx",
@@ -187481,6 +187750,12 @@
       "id": "tested_by:src/shared/save-field-policy.ts->file:src/shared/save-data.test.ts",
       "source": "file:src/shared/save-field-policy.ts",
       "target": "file:src/shared/save-data.test.ts",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:src/shared/save-location.ts->file:src/main/saveRepository.test.ts",
+      "source": "file:src/shared/save-location.ts",
+      "target": "file:src/main/saveRepository.test.ts",
       "kind": "tested_by"
     },
     {

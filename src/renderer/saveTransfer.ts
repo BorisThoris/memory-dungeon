@@ -1,6 +1,6 @@
 import { SAVE_SCHEMA_VERSION, type SaveData } from '../shared/contracts';
 import { tr } from '../shared/i18n';
-import { normalizeUnknownSaveDataOrThrow } from '../shared/save-data';
+import { DEFAULT_SETTINGS, normalizeUnknownSaveDataOrThrow } from '../shared/save-data';
 
 /**
  * Carrying a profile from one device to another (2026-11-13). There is no cloud sync in this
@@ -18,8 +18,19 @@ export const serializeSaveExport = (saveData: SaveData, now: Date): string =>
 
 export type ImportedSave = { ok: true; save: SaveData } | { ok: false; reason: string };
 
+export interface ParseSaveExportOptions {
+    /**
+     * Keep the file's `settings.debugFlags` (board reveal, debug tools). Only a dev build does
+     * (SR-D4, 2026-12-06): in a release build a hand-edited save must not switch on a board reveal,
+     * so the imported flags are replaced by the defaults. The other dev switches, `?combo2=1` and
+     * `?pace=fast`, are URL parameters that reach only the web build: the packaged game loads
+     * `app://game/` with no query (`src/main/app-protocol.ts`), so a release build never sees them.
+     */
+    readonly keepDebugFlags?: boolean;
+}
+
 /** The save in an exported file, or why it cannot be used. */
-export const parseSaveExport = (text: string): ImportedSave => {
+export const parseSaveExport = (text: string, { keepDebugFlags = import.meta.env.DEV }: ParseSaveExportOptions = {}): ImportedSave => {
     let parsed: unknown;
     try {
         parsed = JSON.parse(text);
@@ -44,7 +55,11 @@ export const parseSaveExport = (text: string): ImportedSave => {
         return { ok: false, reason: tr.s('That save is damaged or from a newer version of the game.') };
     }
     try {
-        return { ok: true, save: normalizeUnknownSaveDataOrThrow((parsed as { save?: unknown }).save) };
+        const imported = normalizeUnknownSaveDataOrThrow((parsed as { save?: unknown }).save);
+        const result = keepDebugFlags
+            ? imported
+            : { ...imported, settings: { ...imported.settings, debugFlags: { ...DEFAULT_SETTINGS.debugFlags } } };
+        return { ok: true, save: result };
     } catch {
         return { ok: false, reason: tr.s('That save is damaged or from a newer version of the game.') };
     }
