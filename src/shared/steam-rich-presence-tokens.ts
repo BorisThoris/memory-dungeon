@@ -16,5 +16,5 @@ export const RICH_PRESENCE_TOKEN_TEXT: Record<RichPresenceToken, string> = {
     '#Status_Endless': 'Endless — floor %floor%',
     '#Status_Menu': 'In the menus',
     '#Status_Puzzle': 'Solving a puzzle',
-    '#Status_Run': '%mode% — floor %floor%'
+    '#Status_Run': 'In the Descent — floor %floor%'
 };

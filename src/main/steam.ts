@@ -11,8 +11,15 @@
  * Non-Steam dev builds and web renderer use the mock adapter via preload (`desktopClient`); no Steam install required.
  */
 import * as steamworks from 'steamworks.js';
-import type { AchievementId, AchievementUnlockResult, RichPresenceState } from '../shared/contracts';
+import type {
+    AchievementId,
+    AchievementUnlockResult,
+    GamepadKeyboardRequest,
+    RichPresenceState,
+    SteamRunStats
+} from '../shared/contracts';
 import { richPresencePairs } from '../shared/rich-presence';
+import { steamRunStatEntries } from '../shared/steam-stats';
 import { STEAM_ACHIEVEMENT_API_NAME } from '../shared/steam-achievement-api-names';
 import { parseSteamAppId } from './steam-app-id';
 
@@ -24,16 +31,40 @@ export interface SteamAdapter {
      * and a failure to set it must not disturb a run.
      */
     setRichPresence(state: RichPresenceState): void;
+    /** Asked once at start-up (SR-C1); false outside Steam. Never throws. */
+    isRunningOnSteamDeck(): boolean;
+    /**
+     * Raises each stat to the given total, never lowering one, then stores (SR-B4). Never throws: a
+     * stat the Partner site does not define yet reads `null` and is skipped.
+     */
+    recordRunStats(stats: SteamRunStats): void;
+    /**
+     * Steam's floating keyboard over a text field, on a Deck or with a pad (SR-C3). Resolves whether
+     * it was shown and never rejects.
+     */
+    showGamepadKeyboard(request: GamepadKeyboardRequest): Promise<boolean>;
 }
 
 const createMockSteamAdapter = (): SteamAdapter => ({
     isConnected: () => false,
+    isRunningOnSteamDeck: () => false,
+    recordRunStats: () => {},
     setRichPresence: () => {},
+    showGamepadKeyboard: () => Promise.resolve(false),
     unlockAchievement: () => ({ ok: false, reason: 'not_connected' })
 });
 
+/**
+ * `utils.FloatingGamepadTextInputMode.SingleLine`. steamworks.js declares that enum as an ambient
+ * `const enum` with no runtime object, so the bundler cannot import it; the value is the SDK's.
+ */
+const FLOATING_KEYBOARD_SINGLE_LINE = 0;
+
 export interface SteamAdapterOptions {
-    /** Off in the demo flavour (Valve's recommendation); unlock calls then report `achievements_disabled`. */
+    /**
+     * Off in the demo flavour (Valve's recommendation); unlock calls then report
+     * `achievements_disabled`, and stats are not sent either: a demo's runs are not the game's.
+     */
     achievementsEnabled?: boolean;
     /**
      * The app id baked into the build (`mainSteamAppId`). When the key is absent the adapter reads
@@ -105,8 +136,58 @@ export const createSteamAdapter = (options: SteamAdapterOptions = {}): SteamAdap
         const appId = 'appId' in options ? options.appId : appIdFromEnvironment();
         const client = appId === undefined ? steamworks.init() : steamworks.init(appId);
 
+        let onSteamDeck = false;
+        try {
+            onSteamDeck = client.utils.isSteamRunningOnSteamDeck() === true;
+        } catch (error) {
+            console.warn('[steam] Steam Deck check failed; treating this as a desktop', error);
+        }
+
         return {
             isConnected: () => true,
+            isRunningOnSteamDeck: () => onSteamDeck,
+            recordRunStats: (stats) => {
+                if (!achievementsEnabled) {
+                    return;
+                }
+                try {
+                    let changed = false;
+                    for (const [apiName, total] of steamRunStatEntries(stats)) {
+                        const current = client.stats.getInt(apiName);
+                        // null: the stat is not defined on the Partner site yet. Skip, do not create noise.
+                        if (current === null || total <= current) {
+                            continue;
+                        }
+                        if (client.stats.setInt(apiName, total)) {
+                            changed = true;
+                        }
+                    }
+                    if (changed && !client.stats.store()) {
+                        console.warn('[steam] stats.store returned false');
+                    }
+                } catch (error) {
+                    console.warn('[steam] stats update failed', error);
+                }
+            },
+            showGamepadKeyboard: async ({ x, y, width, height, padConnected }) => {
+                if (!onSteamDeck && !padConnected) {
+                    return false;
+                }
+                try {
+                    return (
+                        (await client.utils.showFloatingGamepadTextInput(
+                            FLOATING_KEYBOARD_SINGLE_LINE,
+                            x,
+                            y,
+                            width,
+                            height
+                        )) === true
+                    );
+                } catch (error) {
+                    console.warn('[steam] floating gamepad keyboard failed', error);
+                    return false;
+                }
+            },
             setRichPresence: (state) => {
                 try {
                     for (const [key, value] of richPresencePairs(state)) {

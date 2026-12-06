@@ -207,6 +207,7 @@ const App = () => {
      * just "in the menus" — presence says where a player is, never how a run is going.
      */
     useRichPresence({
+        endless: run?.endless === true,
         floor: run?.board?.level ?? null,
         gameMode: run?.gameMode ?? null,
         inRun: visualView === 'playing'

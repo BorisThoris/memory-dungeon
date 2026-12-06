@@ -1513,6 +1513,30 @@ export interface RichPresenceState {
     readonly mode?: string;
 }
 
+/**
+ * The profile totals sent to Steam as stats at the end of a recorded run (SR-B4). Absolute values,
+ * not increments: sending the same totals twice changes nothing, and main never lowers a stat, so a
+ * fresh profile on a second machine cannot shrink what Steam already shows.
+ */
+export interface SteamRunStats {
+    readonly runsFinished: number;
+    readonly deepestFloor: number;
+    readonly wardenClears: number;
+}
+
+/**
+ * Where a text field is, for Steam's floating on-screen keyboard (SR-C3): pixels from the top left
+ * of the window's content, already multiplied by the device pixel ratio.
+ */
+export interface GamepadKeyboardRequest {
+    readonly x: number;
+    readonly y: number;
+    readonly width: number;
+    readonly height: number;
+    /** A controller is plugged in: off a Deck, Steam's keyboard is only wanted then. */
+    readonly padConnected: boolean;
+}
+
 /** Result of a Steam achievement activation attempt (renderer + main). */
 export type AchievementUnlockResult =
     | { ok: true }
@@ -1564,6 +1588,13 @@ export interface DesktopApi {
     unlockAchievement: (id: AchievementId) => Promise<unknown>;
     /** Publishes what the player is doing to their friends list; cosmetic and never awaited for correctness. */
     setRichPresence: (state: RichPresenceState) => Promise<void>;
+    /** Sends the profile's run totals to Steam stats; fire-and-forget, a no-op outside Steam. */
+    recordRunStats: (stats: SteamRunStats) => Promise<void>;
+    /**
+     * Opens Steam's floating keyboard over a text field on a Deck or with a pad plugged in. Resolves
+     * whether it was shown; false in a browser, outside Steam, or with a keyboard and mouse.
+     */
+    showGamepadKeyboard: (request: GamepadKeyboardRequest) => Promise<boolean>;
     isSteamConnected: () => Promise<unknown>;
     quitApp: () => Promise<void>;
 }

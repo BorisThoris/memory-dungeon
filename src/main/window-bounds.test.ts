@@ -5,7 +5,9 @@ import {
     MIN_WINDOW_HEIGHT,
     MIN_WINDOW_WIDTH,
     normalizeWindowState,
+    resolveEffectiveDisplayMode,
     resolveRestoredBounds,
+    resolveStartupWindow,
     type DisplayArea,
     type WindowBounds
 } from './window-bounds';
@@ -133,5 +135,62 @@ describe('mergeWindowState', () => {
             bounds: bounds(30, 40),
             maximized: false
         });
+    });
+});
+
+describe('the Steam Deck starts fullscreen (SR-C1)', () => {
+    const deckScreen = { height: 800, width: 1280, x: 0, y: 0 };
+    const desktopPlacement = { height: 960, width: 1600, x: 200, y: 100 };
+
+    it('opens fullscreen at the display size whatever a synced desktop chose', () => {
+        expect(
+            resolveStartupWindow({
+                displayMode: 'windowed',
+                onSteamDeck: true,
+                primaryDisplay: deckScreen,
+                restoredBounds: desktopPlacement,
+                restoredMaximized: true
+            })
+        ).toEqual({ bounds: deckScreen, fullscreen: true, maximized: false });
+    });
+
+    it('falls back to the default size when the display cannot be read', () => {
+        expect(
+            resolveStartupWindow({
+                displayMode: 'windowed',
+                onSteamDeck: true,
+                primaryDisplay: null,
+                restoredBounds: null,
+                restoredMaximized: false
+            })
+        ).toEqual({ bounds: null, fullscreen: true, maximized: false });
+    });
+
+    it('leaves every other machine as the player left it', () => {
+        expect(
+            resolveStartupWindow({
+                displayMode: 'windowed',
+                onSteamDeck: false,
+                primaryDisplay: deckScreen,
+                restoredBounds: desktopPlacement,
+                restoredMaximized: true
+            })
+        ).toEqual({ bounds: desktopPlacement, fullscreen: false, maximized: true });
+        // A fullscreen window is not also maximized, or leaving fullscreen jumps to a maximized frame.
+        expect(
+            resolveStartupWindow({
+                displayMode: 'fullscreen',
+                onSteamDeck: false,
+                primaryDisplay: null,
+                restoredBounds: null,
+                restoredMaximized: true
+            })
+        ).toEqual({ bounds: null, fullscreen: true, maximized: false });
+    });
+
+    it('overrides the display mode only on the Deck', () => {
+        expect(resolveEffectiveDisplayMode('windowed', true)).toBe('fullscreen');
+        expect(resolveEffectiveDisplayMode('windowed', false)).toBe('windowed');
+        expect(resolveEffectiveDisplayMode('fullscreen', false)).toBe('fullscreen');
     });
 });

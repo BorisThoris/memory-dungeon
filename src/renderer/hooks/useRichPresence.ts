@@ -12,10 +12,13 @@ import { desktopClient } from '../desktop-client';
  * browser build.
  */
 export const useRichPresence = ({
+    endless = false,
     floor,
     gameMode,
     inRun
 }: {
+    /** Past the Warden (`RunState.endless`): Endless gets its own line. */
+    endless?: boolean;
     floor: number | null;
     gameMode: GameMode | null;
     inRun: boolean;
@@ -26,12 +29,12 @@ export const useRichPresence = ({
         // Destructured at the boundary rather than closed over as one object: callers pass a fresh
         // literal every render, so depending on the object would push presence on every frame —
         // the exact thing the equality check below exists to avoid.
-        const next = buildRichPresence({ floor, gameMode, inRun });
+        const next = buildRichPresence({ endless, floor, gameMode, inRun });
         if (richPresenceEquals(lastSent.current, next)) {
             return;
         }
         lastSent.current = next;
         // Cosmetic: never awaited, never surfaced. A failure here must not touch the run.
         void desktopClient.setRichPresence(next)?.catch?.(() => {});
-    }, [floor, gameMode, inRun]);
+    }, [endless, floor, gameMode, inRun]);
 };
