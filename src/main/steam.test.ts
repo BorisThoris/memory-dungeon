@@ -11,7 +11,7 @@ vi.mock('steamworks.js', () => ({
     init: steamworksMocks.init
 }));
 
-import { createSteamAdapter } from './steam';
+import { createSteamAdapter, prepareSteamBeforeReady } from './steam';
 
 describe('createSteamAdapter configuration', () => {
     const originalAppId = process.env.STEAM_APP_ID;
@@ -80,5 +80,70 @@ describe('createSteamAdapter configuration', () => {
             nativeError
         );
         reportWarning.mockRestore();
+    });
+});
+
+describe('createSteamAdapter and the overlay (SR-A2)', () => {
+    it('leaves the overlay switches to the pre-ready step, so they are not appended after ready', () => {
+        steamworksMocks.electronEnableSteamOverlay.mockClear();
+        createSteamAdapter({ appId: 1234567 });
+        expect(steamworksMocks.electronEnableSteamOverlay).not.toHaveBeenCalled();
+    });
+
+    it('initialises with the baked app id when one is given', () => {
+        steamworksMocks.init.mockClear();
+        createSteamAdapter({ appId: 1234567 });
+        expect(steamworksMocks.init).toHaveBeenCalledWith(1234567);
+    });
+});
+
+describe('prepareSteamBeforeReady (SR-A2, SR-A3)', () => {
+    const fakeSteam = (restart: boolean | Error) => {
+        const calls: string[] = [];
+        return {
+            calls,
+            steam: {
+                restartAppIfNecessary: (appId: number) => {
+                    calls.push(`restart:${appId}`);
+                    if (restart instanceof Error) throw restart;
+                    return restart;
+                },
+                electronEnableSteamOverlay: () => {
+                    calls.push('overlay');
+                }
+            }
+        };
+    };
+
+    it('does nothing in a build without a baked app id', () => {
+        const { calls, steam } = fakeSteam(true);
+        expect(prepareSteamBeforeReady({ appId: undefined, isPackaged: true, steam })).toBe('not_steam_build');
+        expect(calls).toEqual([]);
+    });
+
+    it('does nothing in an unpackaged dev run, even with an app id', () => {
+        const { calls, steam } = fakeSteam(true);
+        expect(prepareSteamBeforeReady({ appId: 1234567, isPackaged: false, steam })).toBe('not_steam_build');
+        expect(calls).toEqual([]);
+    });
+
+    it('asks Steam to relaunch first and stops there when it will', () => {
+        const { calls, steam } = fakeSteam(true);
+        expect(prepareSteamBeforeReady({ appId: 1234567, isPackaged: true, steam })).toBe('relaunching_through_steam');
+        expect(calls).toEqual(['restart:1234567']);
+    });
+
+    it('appends the overlay switches after the restart check when the game stays', () => {
+        const { calls, steam } = fakeSteam(false);
+        expect(prepareSteamBeforeReady({ appId: 1234567, isPackaged: true, steam })).toBe('ready');
+        expect(calls).toEqual(['restart:1234567', 'overlay']);
+    });
+
+    it('starts the game anyway when the Steam API cannot answer', () => {
+        const { calls, steam } = fakeSteam(new Error('steam_api64.dll missing'));
+        const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+        expect(prepareSteamBeforeReady({ appId: 1234567, isPackaged: true, steam })).toBe('ready');
+        expect(calls).toEqual(['restart:1234567', 'overlay']);
+        warn.mockRestore();
     });
 });
