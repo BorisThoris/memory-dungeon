@@ -1,4 +1,5 @@
 import { defineConfig } from 'tsup';
+import { electronBuildDefines } from './src/main/build-identity';
 
 export default defineConfig({
     entry: {
@@ -13,5 +14,7 @@ export default defineConfig({
     clean: true,
     splitting: false,
     dts: false,
+    // The build flavour and Steam app id are baked in here, never read from the player's environment (SR-A1).
+    define: electronBuildDefines(process.env),
     external: ['electron', 'steamworks.js']
 });

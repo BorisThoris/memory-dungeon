@@ -1130,9 +1130,27 @@ export const putTheRunDown = (): void => {
     }
 };
 
-if (typeof document !== 'undefined' && typeof window !== 'undefined') {
-    document.addEventListener('visibilitychange', () => {
-        if (document.visibilityState === 'hidden') putTheRunDown();
+/**
+ * What counts as leaving: the tab hidden or closed, and the window losing focus (alt-tab, a click
+ * on another app, the Steam overlay taking the input). Visibility alone missed alt-tab on desktop,
+ * where a window behind another is still "visible", so the run's timers kept going (SR-A4).
+ * steamworks.js 0.4.0 exposes no GameOverlayActivated callback; the overlay is covered by blur
+ * only where it takes the window's focus.
+ */
+export const installRunPutDownTriggers = (
+    win: Pick<Window, 'addEventListener'>,
+    doc: Pick<Document, 'addEventListener' | 'visibilityState'>,
+    putDown: () => void = putTheRunDown
+): void => {
+    doc.addEventListener('visibilitychange', () => {
+        if (doc.visibilityState === 'hidden') putDown();
     });
-    window.addEventListener('pagehide', putTheRunDown);
+    win.addEventListener('pagehide', putDown);
+    // `blur` does not bubble and this listener is not a capturing one, so a control inside the page
+    // losing focus never reaches it: only the window's own blur does.
+    win.addEventListener('blur', putDown);
+};
+
+if (typeof document !== 'undefined' && typeof window !== 'undefined') {
+    installRunPutDownTriggers(window, document);
 }

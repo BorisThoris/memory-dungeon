@@ -442,10 +442,6 @@
         "to": "THIRD_PARTY_NOTICES.md"
       },
       {
-        "from": "steam_appid.txt",
-        "to": "."
-      },
-      {
         "from": "node_modules/steamworks.js/dist/win64",
         "to": ".",
         "filter": [

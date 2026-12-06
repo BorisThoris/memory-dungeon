@@ -10,7 +10,7 @@ import { createPlayablePathFixture, type PlayablePathFixtureId } from '../../sha
 import { createDefaultSaveData } from '../../shared/save-data';
 import { calculateTileTraitMismatchPenalty } from '../../shared/tile-trait-rules';
 import { BOARD_FLOATER_POP_CLEAR } from './matchScorePop';
-import { useAppStore } from './useAppStore';
+import { installRunPutDownTriggers, useAppStore } from './useAppStore';
 import { MEMORIZE_SKIP_MOMENTUM_MAX } from '../../shared/memorize-skip-reward-rules';
 import { runChainMomentumPairs, runChainTier } from '../../shared/chain-tier-rules';
 import { readSuspendedRun, summarizeSuspendedRun, writeSuspendedRun } from './suspendedRun';
@@ -1039,6 +1039,48 @@ describe('a run put down and picked up again', () => {
         expect(readSuspendedRun()?.run.status).toBe('paused');
         useAppStore.getState().endRun();
         expect(readSuspendedRun()).toBeNull();
+    });
+
+    it('pauses and keeps the run when the window loses focus (alt-tab, the Steam overlay), not on a control blurring', () => {
+        useAppStore.getState().startRun();
+        notifyCurrentBoardReady();
+        vi.advanceTimersByTime((useAppStore.getState().run?.timerState.memorizeRemainingMs ?? 0) + 1000);
+        expect(useAppStore.getState().run?.status).toBe('playing');
+
+        const button = document.createElement('button');
+        document.body.appendChild(button);
+        button.focus();
+        button.blur();
+        expect(useAppStore.getState().run?.status).toBe('playing');
+        button.remove();
+
+        window.dispatchEvent(new FocusEvent('blur'));
+        expect(useAppStore.getState().run?.status).toBe('paused');
+        expect(readSuspendedRun()?.run.status).toBe('paused');
+    });
+
+    it('installs blur beside the visibility and pagehide triggers', () => {
+        const win = new EventTarget() as unknown as Window;
+        let visibility: DocumentVisibilityState = 'visible';
+        const docTarget = new EventTarget();
+        const doc = {
+            addEventListener: docTarget.addEventListener.bind(docTarget),
+            get visibilityState() {
+                return visibility;
+            }
+        } as unknown as Document;
+        const putDown = vi.fn();
+        installRunPutDownTriggers(win, doc, putDown);
+
+        win.dispatchEvent(new Event('blur'));
+        expect(putDown).toHaveBeenCalledTimes(1);
+        win.dispatchEvent(new Event('pagehide'));
+        expect(putDown).toHaveBeenCalledTimes(2);
+        docTarget.dispatchEvent(new Event('visibilitychange'));
+        expect(putDown).toHaveBeenCalledTimes(2);
+        visibility = 'hidden';
+        docTarget.dispatchEvent(new Event('visibilitychange'));
+        expect(putDown).toHaveBeenCalledTimes(3);
     });
 
     it('deleting all progress starts a fresh profile, keeps the settings, and forgets the run put down', async () => {

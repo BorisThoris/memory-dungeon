@@ -12,8 +12,8 @@ import {
     RENDERER_SECURITY_WEB_PREFERENCES,
     rendererNavigationIsAllowed
 } from './renderer-security-policy';
-import { resolveBuildFlavour } from '../shared/content-lock-state';
-import { createSteamAdapter } from './steam';
+import { mainBuildFlavour, mainSteamAppId } from './build-identity';
+import { createSteamAdapter, prepareSteamBeforeReady } from './steam';
 import { resolveStartupDisplayMode } from './startup-display-mode';
 import {
     crashLogDirectoryFor,
@@ -192,8 +192,10 @@ const ensureServicesAndIpc = (): void => {
         persistence = new PersistenceService();
     }
     if (!steamAdapter) {
+        // Both baked in at build time (build-identity.ts): a demo started from Steam has no env to read.
         steamAdapter = createSteamAdapter({
-            achievementsEnabled: resolveBuildFlavour(process.env.MEMORY_DUNGEON_BUILD_FLAVOUR) !== 'demo'
+            achievementsEnabled: mainBuildFlavour() !== 'demo',
+            ...(steamBuildAppId !== undefined ? { appId: steamBuildAppId } : {})
         });
     }
     if (!ipcHandlersRegistered && persistence && steamAdapter) {
@@ -232,7 +234,19 @@ const registerAppProtocol = (): void => {
     });
 };
 
-const gotLock = app.requestSingleInstanceLock();
+/*
+ * Steam builds only, before the instance lock and `whenReady`: relaunch through Steam when the exe
+ * was started outside it (SR-A3), and append the overlay's GPU switches while they can still take
+ * effect (SR-A2). A relaunching copy leaves at once so the copy Steam starts can take the lock.
+ */
+const steamBuildAppId = app.isPackaged ? mainSteamAppId() : undefined;
+const steamRelaunching =
+    prepareSteamBeforeReady({ appId: steamBuildAppId, isPackaged: app.isPackaged }) === 'relaunching_through_steam';
+if (steamRelaunching) {
+    app.exit(0);
+}
+
+const gotLock = !steamRelaunching && app.requestSingleInstanceLock();
 const handleFatalStartup = (error: unknown): void => {
     handleFatalStartupFailure(error, {
         reportError: (failure) => {
@@ -245,7 +259,9 @@ const handleFatalStartup = (error: unknown): void => {
     });
 };
 
-if (!gotLock) {
+if (steamRelaunching) {
+    // Leaving: app.exit above ends the process without registering anything.
+} else if (!gotLock) {
     app.quit();
 } else {
     app.on('second-instance', () => {

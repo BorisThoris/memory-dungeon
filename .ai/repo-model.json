@@ -3,13 +3,13 @@
   "generator": "scripts/ai-repo-model.mjs",
   "repository": {
     "name": "memory-dungeon",
-    "trackedFileCount": 3777,
-    "codeFileCount": 1591,
-    "exportedSymbolCount": 5203,
+    "trackedFileCount": 3780,
+    "codeFileCount": 1593,
+    "exportedSymbolCount": 5212,
     "contentItemCount": 16,
     "mechanicCount": 95,
     "stateFieldCount": 181,
-    "relationshipCount": 14633
+    "relationshipCount": 14646
   },
   "inventory": [
     {
@@ -51,8 +51,8 @@
     {
       "path": ".github/workflows/ci.yml",
       "category": "configuration",
-      "bytes": 4971,
-      "sha256": "4e73c94d6f0a93dc13765e7441e1a81ce3da657a8af10a14f93885fab8550a9e"
+      "bytes": 5285,
+      "sha256": "5d4852b9c9d2f6f642fefdb30b48e2e7a1e054273cf10d12756c555d970105b2"
     },
     {
       "path": ".github/workflows/project-meta-refresh.yml",
@@ -1407,8 +1407,8 @@
     {
       "path": "docs/product/STEAM_RELEASE_PLAN_2026-11-27.md",
       "category": "documentation",
-      "bytes": 18446,
-      "sha256": "217af2eaf4bd44959dcae1b531686bb93804f131f3e62b388269775080cce9b7"
+      "bytes": 19498,
+      "sha256": "d4b5eda7b7492d566d050cd41f772af799ab1ab6a41a6b654774ff1c125418f8"
     },
     {
       "path": "docs/product/STEAM_ROLLBACK.md",
@@ -2656,7 +2656,7 @@
       "path": "docs/system-diagrams/README.md",
       "category": "documentation",
       "bytes": 33563,
-      "sha256": "0764df272d4c34f9a560b6587156f4f0009fd1673f300bf7136fdbd805e95465"
+      "sha256": "748a36b35ed2b8a035b802e126b823f527cb886617d45aa06dd03cdb6a6509dc"
     },
     {
       "path": "docs/THESIS_THE_ADDICTIVE_LOOP.md",
@@ -4285,6 +4285,12 @@
       "sha256": "79dc0748101f7e7e4e7e71dc71fceb3a97ec449fc915f66d046149dedb939d0e"
     },
     {
+      "path": "e2e/pause-on-blur.spec.ts",
+      "category": "test",
+      "bytes": 1542,
+      "sha256": "e395a4f6ea96fe593fc28070fc8291299b675752b24da02358e564d0ff92a2c2"
+    },
+    {
       "path": "e2e/playable-path-interludes.spec.ts",
       "category": "test",
       "bytes": 6559,
@@ -4677,8 +4683,8 @@
     {
       "path": "package.json",
       "category": "configuration",
-      "bytes": 36484,
-      "sha256": "1084f5b9695b68de25591b7912ae9d44b481f8ad61eede08d5e7cc875c70b3ce"
+      "bytes": 36414,
+      "sha256": "31222866f03924aaac1f0ac9f3d468781f3e4b0267f20671dd477c5373d24e2d"
     },
     {
       "path": "packages/notifications/package.json",
@@ -4869,8 +4875,8 @@
     {
       "path": "public/og-image.jpg",
       "category": "asset",
-      "bytes": 86941,
-      "sha256": "486717b8218840fb49f3506355889fc0a8f98754b07c6766a0e9ba67716cefc7"
+      "bytes": 86909,
+      "sha256": "f757e5042eae950de8c98f090b6d37bdb5798f51ff46db3753e811779eaf253a"
     },
     {
       "path": "public/privacy.html",
@@ -6309,8 +6315,8 @@
     {
       "path": "scripts/steam-depot.mjs",
       "category": "script",
-      "bytes": 11207,
-      "sha256": "2dbef4551a721c3f0fc1192c13c5fa2ac8ed7af435d7b50eeb4af5d427be605c"
+      "bytes": 11357,
+      "sha256": "f51847bd3ee99c9d83995d2496e424a90705f8cb4eabfc86fc38bf1821935b2e"
     },
     {
       "path": "scripts/steam-partner-config.ts",
@@ -6345,8 +6351,8 @@
     {
       "path": "scripts/test-only-exports.ts",
       "category": "script",
-      "bytes": 18915,
-      "sha256": "0122e65a93a123d5b1a70c5738a98817703c5fd45747f1ff7b46608fe3ba538a"
+      "bytes": 19183,
+      "sha256": "aaba399a90647dc3f8b3c1562966c7089b0f7c61a330f847230f7aaa194ecef9"
     },
     {
       "path": "scripts/test-only-modules.ts",
@@ -6451,6 +6457,18 @@
       "sha256": "0f16a7a72ba210c6ced20dba838b0f24555a24dd7e91fc412cba7ebe88815d4d"
     },
     {
+      "path": "src/main/build-identity.test.ts",
+      "category": "test",
+      "bytes": 3642,
+      "sha256": "3e80de86d82575ea5701264323c096761a26e464f3118d0a2e4f0e8f762a671c"
+    },
+    {
+      "path": "src/main/build-identity.ts",
+      "category": "source",
+      "bytes": 3477,
+      "sha256": "491ea930a9ce99fe739dfd8c32781b7a8711123721f5b1845f8ee73d6a76db4b"
+    },
+    {
       "path": "src/main/crash-log.test.ts",
       "category": "test",
       "bytes": 7862,
@@ -6501,8 +6519,8 @@
     {
       "path": "src/main/index.ts",
       "category": "source",
-      "bytes": 10406,
-      "sha256": "e2e32025503243b487de33b462f46997444c6fa5002d663936f983507aae3700"
+      "bytes": 11267,
+      "sha256": "205c2052d228fd154715609a81a23aa25f8e1659db4af8f1818c0ac7376a2f45"
     },
     {
       "path": "src/main/ipc.test.ts",
@@ -6621,14 +6639,14 @@
     {
       "path": "src/main/steam.test.ts",
       "category": "test",
-      "bytes": 3135,
-      "sha256": "ac91f6927c6bd9361ecdd9e843c3ec78588335ab9742a6d237910a9122e68366"
+      "bytes": 5976,
+      "sha256": "8544eb4c9744dcdb8651504f265f357c2ca150799e6761f1299b65c09ab2c54e"
     },
     {
       "path": "src/main/steam.ts",
       "category": "source",
-      "bytes": 4171,
-      "sha256": "3594d0e771a812c176b8ed9c68c9a364a3b03f3ef9562a4af6a194ff2d6d6e4a"
+      "bytes": 6554,
+      "sha256": "8794d854dfcb7f45a2c3b8fb7c740323f2ab046832f2b58f583119fae06e54d8"
     },
     {
       "path": "src/main/window-bounds.test.ts",
@@ -16437,14 +16455,14 @@
     {
       "path": "src/renderer/store/useAppStore.test.ts",
       "category": "test",
-      "bytes": 49684,
-      "sha256": "16421a2c9511bf3cfc71d489343ebb9aacfa007a52ac1a9810ed6ea3d6678d75"
+      "bytes": 51534,
+      "sha256": "0136fd89848570be182779653668d02883f49755ff03d0fb2f2ed2b7070a583a"
     },
     {
       "path": "src/renderer/store/useAppStore.ts",
       "category": "source",
-      "bytes": 44696,
-      "sha256": "1d3f790331a5c48cd498584d738be39823f39814377d8ff09c2b83db69a8e0d8"
+      "bytes": 45582,
+      "sha256": "2faeb27995d7f5c8b53047c7252f060a10248cba3ae6d59d564fec69c0bbac41"
     },
     {
       "path": "src/renderer/styles/App.module.css",
@@ -22641,8 +22659,8 @@
     {
       "path": "tsup.config.ts",
       "category": "configuration",
-      "bytes": 431,
-      "sha256": "c8bcbe5eb7117a15509bff1b47b5e61385dd5ea9ca979e26b8c6cd958819a298"
+      "bytes": 655,
+      "sha256": "92610aabce9a8d91cc6e3201549e39926e974fbfd8c1fff3fe6c4b2b18df0853"
     },
     {
       "path": "vite.config.mts",
@@ -22717,6 +22735,38 @@
       ],
       "testedBy": [
         "file:src/main/app-protocol.test.ts"
+      ]
+    },
+    {
+      "id": "file:src/main/build-identity.test.ts",
+      "path": "src/main/build-identity.test.ts",
+      "layer": "main",
+      "role": "test",
+      "lineCount": 74,
+      "imports": [
+        "file:src/main/build-identity.ts"
+      ],
+      "exports": [],
+      "testedBy": []
+    },
+    {
+      "id": "file:src/main/build-identity.ts",
+      "path": "src/main/build-identity.ts",
+      "layer": "main",
+      "role": "production",
+      "lineCount": 67,
+      "imports": [
+        "file:src/main/steam-app-id.ts",
+        "file:src/shared/content-lock-state.ts"
+      ],
+      "exports": [
+        "symbol:src/main/build-identity.ts#buildIdentityIsBaked",
+        "symbol:src/main/build-identity.ts#electronBuildDefines",
+        "symbol:src/main/build-identity.ts#mainBuildFlavour",
+        "symbol:src/main/build-identity.ts#mainSteamAppId"
+      ],
+      "testedBy": [
+        "file:src/main/build-identity.test.ts"
       ]
     },
     {
@@ -22854,9 +22904,10 @@
       "path": "src/main/index.ts",
       "layer": "main",
       "role": "production",
-      "lineCount": 275,
+      "lineCount": 291,
       "imports": [
         "file:src/main/app-protocol.ts",
+        "file:src/main/build-identity.ts",
         "file:src/main/crash-reporter.ts",
         "file:src/main/dev-server-url.ts",
         "file:src/main/fatal-startup.ts",
@@ -22867,7 +22918,6 @@
         "file:src/main/startup-display-mode.ts",
         "file:src/main/steam.ts",
         "file:src/main/window-bounds.ts",
-        "file:src/shared/content-lock-state.ts",
         "file:src/shared/contracts.ts"
       ],
       "exports": [],
@@ -23178,7 +23228,7 @@
       "path": "src/main/steam.test.ts",
       "layer": "main",
       "role": "test",
-      "lineCount": 85,
+      "lineCount": 150,
       "imports": [
         "file:src/main/steam.ts"
       ],
@@ -23190,7 +23240,7 @@
       "path": "src/main/steam.ts",
       "layer": "main",
       "role": "production",
-      "lineCount": 90,
+      "lineCount": 147,
       "imports": [
         "file:src/main/steam-app-id.ts",
         "file:src/shared/contracts.ts",
@@ -23199,8 +23249,12 @@
       ],
       "exports": [
         "symbol:src/main/steam.ts#createSteamAdapter",
+        "symbol:src/main/steam.ts#prepareSteamBeforeReady",
         "symbol:src/main/steam.ts#SteamAdapter",
-        "symbol:src/main/steam.ts#SteamAdapterOptions"
+        "symbol:src/main/steam.ts#SteamAdapterOptions",
+        "symbol:src/main/steam.ts#SteamBeforeReadyOptions",
+        "symbol:src/main/steam.ts#SteamBeforeReadyOutcome",
+        "symbol:src/main/steam.ts#SteamBootstrapApi"
       ],
       "testedBy": [
         "file:src/main/ipc.test.ts",
@@ -40258,7 +40312,7 @@
       "path": "src/renderer/store/useAppStore.test.ts",
       "layer": "renderer",
       "role": "test",
-      "lineCount": 1176,
+      "lineCount": 1218,
       "imports": [
         "file:src/renderer/store/matchScorePop.ts",
         "file:src/renderer/store/playtestAnswerHooks.ts",
@@ -40287,7 +40341,7 @@
       "path": "src/renderer/store/useAppStore.ts",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 1139,
+      "lineCount": 1157,
       "imports": [
         "file:src/renderer/audio/gameSfx.ts",
         "file:src/renderer/audio/uiSfx.ts",
@@ -40353,6 +40407,7 @@
         "file:src/shared/zone-rules.ts"
       ],
       "exports": [
+        "symbol:src/renderer/store/useAppStore.ts#installRunPutDownTriggers",
         "symbol:src/renderer/store/useAppStore.ts#putTheRunDown",
         "symbol:src/renderer/store/useAppStore.ts#useAppStore"
       ],
@@ -54564,6 +54619,38 @@
       "endLine": 56
     },
     {
+      "id": "symbol:src/main/build-identity.ts#buildIdentityIsBaked",
+      "name": "buildIdentityIsBaked",
+      "kind": "value",
+      "file": "src/main/build-identity.ts",
+      "line": 25,
+      "endLine": 25
+    },
+    {
+      "id": "symbol:src/main/build-identity.ts#electronBuildDefines",
+      "name": "electronBuildDefines",
+      "kind": "value",
+      "file": "src/main/build-identity.ts",
+      "line": 49,
+      "endLine": 66
+    },
+    {
+      "id": "symbol:src/main/build-identity.ts#mainBuildFlavour",
+      "name": "mainBuildFlavour",
+      "kind": "value",
+      "file": "src/main/build-identity.ts",
+      "line": 27,
+      "endLine": 30
+    },
+    {
+      "id": "symbol:src/main/build-identity.ts#mainSteamAppId",
+      "name": "mainSteamAppId",
+      "kind": "value",
+      "file": "src/main/build-identity.ts",
+      "line": 37,
+      "endLine": 42
+    },
+    {
       "id": "symbol:src/main/crash-log.ts#CRASH_LOG_DIR_NAME",
       "name": "CRASH_LOG_DIR_NAME",
       "kind": "value",
@@ -54944,24 +55031,56 @@
       "name": "createSteamAdapter",
       "kind": "value",
       "file": "src/main/steam.ts",
-      "line": 38,
-      "endLine": 89
+      "line": 102,
+      "endLine": 146
+    },
+    {
+      "id": "symbol:src/main/steam.ts#prepareSteamBeforeReady",
+      "name": "prepareSteamBeforeReady",
+      "kind": "value",
+      "file": "src/main/steam.ts",
+      "line": 70,
+      "endLine": 91
     },
     {
       "id": "symbol:src/main/steam.ts#SteamAdapter",
       "name": "SteamAdapter",
       "kind": "interface",
       "file": "src/main/steam.ts",
-      "line": 17,
-      "endLine": 25
+      "line": 19,
+      "endLine": 27
     },
     {
       "id": "symbol:src/main/steam.ts#SteamAdapterOptions",
       "name": "SteamAdapterOptions",
       "kind": "interface",
       "file": "src/main/steam.ts",
-      "line": 33,
-      "endLine": 36
+      "line": 35,
+      "endLine": 43
+    },
+    {
+      "id": "symbol:src/main/steam.ts#SteamBeforeReadyOptions",
+      "name": "SteamBeforeReadyOptions",
+      "kind": "interface",
+      "file": "src/main/steam.ts",
+      "line": 51,
+      "endLine": 57
+    },
+    {
+      "id": "symbol:src/main/steam.ts#SteamBeforeReadyOutcome",
+      "name": "SteamBeforeReadyOutcome",
+      "kind": "type",
+      "file": "src/main/steam.ts",
+      "line": 59,
+      "endLine": 59
+    },
+    {
+      "id": "symbol:src/main/steam.ts#SteamBootstrapApi",
+      "name": "SteamBootstrapApi",
+      "kind": "interface",
+      "file": "src/main/steam.ts",
+      "line": 46,
+      "endLine": 49
     },
     {
       "id": "symbol:src/main/window-bounds.ts#captureWindowState",
@@ -72602,6 +72721,14 @@
       "file": "src/renderer/store/tilePressController.ts",
       "line": 15,
       "endLine": 15
+    },
+    {
+      "id": "symbol:src/renderer/store/useAppStore.ts#installRunPutDownTriggers",
+      "name": "installRunPutDownTriggers",
+      "kind": "value",
+      "file": "src/renderer/store/useAppStore.ts",
+      "line": 1140,
+      "endLine": 1152
     },
     {
       "id": "symbol:src/renderer/store/useAppStore.ts#putTheRunDown",
@@ -104011,6 +104138,30 @@
       "kind": "exports"
     },
     {
+      "id": "exports:src/main/build-identity.ts->symbol:src/main/build-identity.ts#buildIdentityIsBaked",
+      "source": "file:src/main/build-identity.ts",
+      "target": "symbol:src/main/build-identity.ts#buildIdentityIsBaked",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/main/build-identity.ts->symbol:src/main/build-identity.ts#electronBuildDefines",
+      "source": "file:src/main/build-identity.ts",
+      "target": "symbol:src/main/build-identity.ts#electronBuildDefines",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/main/build-identity.ts->symbol:src/main/build-identity.ts#mainBuildFlavour",
+      "source": "file:src/main/build-identity.ts",
+      "target": "symbol:src/main/build-identity.ts#mainBuildFlavour",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/main/build-identity.ts->symbol:src/main/build-identity.ts#mainSteamAppId",
+      "source": "file:src/main/build-identity.ts",
+      "target": "symbol:src/main/build-identity.ts#mainSteamAppId",
+      "kind": "exports"
+    },
+    {
       "id": "exports:src/main/crash-log.ts->symbol:src/main/crash-log.ts#CRASH_LOG_DIR_NAME",
       "source": "file:src/main/crash-log.ts",
       "target": "symbol:src/main/crash-log.ts#CRASH_LOG_DIR_NAME",
@@ -104299,6 +104450,12 @@
       "kind": "exports"
     },
     {
+      "id": "exports:src/main/steam.ts->symbol:src/main/steam.ts#prepareSteamBeforeReady",
+      "source": "file:src/main/steam.ts",
+      "target": "symbol:src/main/steam.ts#prepareSteamBeforeReady",
+      "kind": "exports"
+    },
+    {
       "id": "exports:src/main/steam.ts->symbol:src/main/steam.ts#SteamAdapter",
       "source": "file:src/main/steam.ts",
       "target": "symbol:src/main/steam.ts#SteamAdapter",
@@ -104308,6 +104465,24 @@
       "id": "exports:src/main/steam.ts->symbol:src/main/steam.ts#SteamAdapterOptions",
       "source": "file:src/main/steam.ts",
       "target": "symbol:src/main/steam.ts#SteamAdapterOptions",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/main/steam.ts->symbol:src/main/steam.ts#SteamBeforeReadyOptions",
+      "source": "file:src/main/steam.ts",
+      "target": "symbol:src/main/steam.ts#SteamBeforeReadyOptions",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/main/steam.ts->symbol:src/main/steam.ts#SteamBeforeReadyOutcome",
+      "source": "file:src/main/steam.ts",
+      "target": "symbol:src/main/steam.ts#SteamBeforeReadyOutcome",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/main/steam.ts->symbol:src/main/steam.ts#SteamBootstrapApi",
+      "source": "file:src/main/steam.ts",
+      "target": "symbol:src/main/steam.ts#SteamBootstrapApi",
       "kind": "exports"
     },
     {
@@ -117538,6 +117713,12 @@
       "id": "exports:src/renderer/store/tilePressController.ts->symbol:src/renderer/store/tilePressController.ts#TilePressAudioCue",
       "source": "file:src/renderer/store/tilePressController.ts",
       "target": "symbol:src/renderer/store/tilePressController.ts#TilePressAudioCue",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/store/useAppStore.ts->symbol:src/renderer/store/useAppStore.ts#installRunPutDownTriggers",
+      "source": "file:src/renderer/store/useAppStore.ts",
+      "target": "symbol:src/renderer/store/useAppStore.ts#installRunPutDownTriggers",
       "kind": "exports"
     },
     {
@@ -137790,6 +137971,24 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/main/build-identity.test.ts->src/main/build-identity.ts",
+      "source": "file:src/main/build-identity.test.ts",
+      "target": "file:src/main/build-identity.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/main/build-identity.ts->src/main/steam-app-id.ts",
+      "source": "file:src/main/build-identity.ts",
+      "target": "file:src/main/steam-app-id.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/main/build-identity.ts->src/shared/content-lock-state.ts",
+      "source": "file:src/main/build-identity.ts",
+      "target": "file:src/shared/content-lock-state.ts",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/main/crash-log.test.ts->src/main/crash-log.ts",
       "source": "file:src/main/crash-log.test.ts",
       "target": "file:src/main/crash-log.ts",
@@ -137829,6 +138028,12 @@
       "id": "imports:src/main/index.ts->src/main/app-protocol.ts",
       "source": "file:src/main/index.ts",
       "target": "file:src/main/app-protocol.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/main/index.ts->src/main/build-identity.ts",
+      "source": "file:src/main/index.ts",
+      "target": "file:src/main/build-identity.ts",
       "kind": "imports"
     },
     {
@@ -137889,12 +138094,6 @@
       "id": "imports:src/main/index.ts->src/main/window-bounds.ts",
       "source": "file:src/main/index.ts",
       "target": "file:src/main/window-bounds.ts",
-      "kind": "imports"
-    },
-    {
-      "id": "imports:src/main/index.ts->src/shared/content-lock-state.ts",
-      "source": "file:src/main/index.ts",
-      "target": "file:src/shared/content-lock-state.ts",
       "kind": "imports"
     },
     {
@@ -177502,6 +177701,12 @@
       "id": "tested_by:src/main/app-protocol.ts->file:src/main/app-protocol.test.ts",
       "source": "file:src/main/app-protocol.ts",
       "target": "file:src/main/app-protocol.test.ts",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:src/main/build-identity.ts->file:src/main/build-identity.test.ts",
+      "source": "file:src/main/build-identity.ts",
+      "target": "file:src/main/build-identity.test.ts",
       "kind": "tested_by"
     },
     {

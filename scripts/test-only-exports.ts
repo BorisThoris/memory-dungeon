@@ -72,7 +72,11 @@ export const TEST_ONLY_EXPORT_EXEMPTIONS: Record<string, string> = {
     getIllustrationPipelineDebugState:
         'Same: the illustration-regression and overlay-regression specs read the pipeline debug ' +
         'state through a dynamic module URL. It exists to be read from outside the app, which is ' +
-        'what makes it look unreachable from inside it.'
+        'what makes it look unreachable from inside it.',
+    electronBuildDefines:
+        'Reached by tsup.config.ts, which bakes the build flavour and Steam app id into the main ' +
+        'process bundle (SR-A1). The build config sits outside src/ and scripts/, so this audit does ' +
+        'not read it as a caller.'
 };
 
 /**

@@ -177,7 +177,8 @@ const main = () => {
         const flavourEnv = demo ? { MEMORY_DUNGEON_BUILD_FLAVOUR: 'demo', VITE_BUILD_FLAVOUR: 'demo' } : {};
         run(process.execPath, [path.join('scripts', 'third-party-notices.mjs')]);
         if (appId) run(process.execPath, [path.join('scripts', 'write-steam-appid.mjs')], { ...flavourEnv, STEAM_APP_ID: appId });
-        run('yarn', ['build'], flavourEnv);
+        // tsup bakes STEAM_APP_ID into the main process (SR-A1/A3): the demo must carry its own id, not the full game's.
+        run('yarn', ['build'], { ...flavourEnv, STEAM_APP_ID: appId });
         run('yarn', ['electron-builder', '--dir', '--win', '--x64'], flavourEnv);
     }
 
