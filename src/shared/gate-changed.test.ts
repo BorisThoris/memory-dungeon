@@ -3,6 +3,7 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, unlinkSync, writeFileSync
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { censusTimeout } from '../test/censusTimeout';
 
 type GateChangedPayload = {
     paths: string[];
@@ -80,7 +81,7 @@ describe('gate:changed selector', () => {
         expect(payload.reasons.some((reason) => reason.file === 'docs/system-diagrams/actions.json')).toBe(true);
         // The file's first spawn of the selector pays its cold start: 36.8s on a loaded machine
         // against the default 30s, which failed `yarn ci` (2026-11-03). Same budget as ai-repo-model.
-    }, 120_000);
+    }, censusTimeout(120_000));
 
     it('selects the long-run soak gate for pacing and balance changes', () => {
         const payload = runGateChanged(

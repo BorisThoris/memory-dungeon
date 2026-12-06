@@ -2,6 +2,7 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { censusTimeout } from '../test/censusTimeout';
 
 type AiRepoModel = {
     schemaVersion: number;
@@ -73,7 +74,7 @@ describe('AI repository model', () => {
         const query = JSON.parse(queryOutput) as { nodes: { id: string }[]; relationships: unknown[] };
         expect(query.nodes.map((node) => node.id)).toContain('state:recallFocus');
         expect(query.relationships.length).toBeGreaterThan(0);
-    }, 120_000);
+    }, censusTimeout(120_000));
 
     it('registers model generation and drift checks in the project gates', () => {
         expect(packageJson.scripts['ai:model']).toBe('node scripts/ai-repo-model.mjs --write');

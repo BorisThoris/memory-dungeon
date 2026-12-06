@@ -3,6 +3,7 @@ import { analyzeEndlessSimulationHealth } from '../../scripts/sim-endless';
 import { getFindableSpawnWeightRows } from './findables';
 // The sixty-floor numbering the content was written for (`descent-length-rules.ts`), as in `sim-endless-output.test.ts`.
 import { CLASSIC_DESCENT_RULES } from './descent-length-rules';
+import { censusTimeout } from '../test/censusTimeout';
 
 /*
  * The two-hundred-floor health report, split from `sim-endless-output.test.ts`: at two minutes it was most
@@ -39,5 +40,5 @@ describe('sim-endless health over two hundred floors', () => {
         expect(health.metrics.traitRewardFloorShare).toBeGreaterThanOrEqual(0.8);
         expect(health.metrics.traitBoardPowerInteractionFloorShare).toBeGreaterThanOrEqual(0.7);
         expect(health.metrics.traitSwapSetupFloorShare).toBeGreaterThanOrEqual(0.1);
-    }, 300_000);
+    }, censusTimeout(300_000));
 });

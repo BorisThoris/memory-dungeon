@@ -5,6 +5,7 @@ import {
     runCascadeBalanceSimulation,
     summarizeCascadeBalance
 } from './cascade-balance-simulation';
+import { censusTimeout } from '../test/censusTimeout';
 
 /*
  * Six seeds, not three. `cleanFeverShareOnBigFloors` is a share of the clumped floors a clean
@@ -62,7 +63,7 @@ describe('the cascade, measured', () => {
         const again = runCascadeBalanceSimulation({ seeds: SEEDS, floors: FLOORS, missRates: MISS_RATES });
         expect(again.bands).toEqual(report.bands);
         /* 60s was not enough beside a full suite on every core of the shared VM (2026-12-02). */
-    }, 180_000);
+    }, censusTimeout(180_000));
 
     it('never leaves a floor stuck at any miss rate, and a clean player clears every one', () => {
         for (const band of report.bands) {

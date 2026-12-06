@@ -1,5 +1,6 @@
 import os from 'node:os';
 import { configDefaults, defineConfig } from 'vitest/config';
+import { censusTimeout } from './src/test/censusTimeout';
 import viteConfig from './vite.config.mts';
 
 /**
@@ -59,8 +60,9 @@ export default defineConfig((env) => {
             projects: [
                 project({ name: 'unit', exclude: [...configDefaults.exclude, ...CENSUS_TEST_FILES] }),
                 /* Five minutes a test, not thirty seconds: the soak's whole runs took over thirty
-                   beside the other census files at load 30, and a hung test still fails. */
-                project({ name: 'census', include: CENSUS_TEST_FILES, sequence: { groupOrder: 1 }, testTimeout: 300_000 })
+                   beside the other census files at load 30, and a hung test still fails. CI stretches every
+                   census limit by `CENSUS_TIMEOUT_SCALE` (`src/test/censusTimeout.ts`). */
+                project({ name: 'census', include: CENSUS_TEST_FILES, sequence: { groupOrder: 1 }, testTimeout: censusTimeout(300_000) })
             ]
         }
     };

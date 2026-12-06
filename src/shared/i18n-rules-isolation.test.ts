@@ -1,4 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
+import { censusTimeout } from '../test/censusTimeout';
 
 /*
  * The language must never reach the rules (docs/LOCALIZATION_PLAN.md): the same seeds played by
@@ -34,5 +35,5 @@ describe('locale isolation', () => {
                 .map((key) => `${String(a.player)}#${String(a.seed)}.${key}: ${JSON.stringify(a[key]).slice(0, 120)} vs ${JSON.stringify(b[key]).slice(0, 120)}`);
         });
         expect(differences).toEqual([]);
-    }, 240_000);
+    }, censusTimeout(240_000));
 });

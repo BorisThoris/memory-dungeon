@@ -10,6 +10,7 @@ import {
 import { FLOOR_ARCHETYPE_CATALOG, pressureRoleForArchetype } from './floor-mutator-schedule';
 import { PAR_OPENING_FLOORS } from './floor-par';
 import { SUIT_DEAL_PROFILE_BY_ARCHETYPE, SCATTERED_SUIT_CEILING } from './tile-suit-rules';
+import { censusTimeout } from '../test/censusTimeout';
 
 /**
  * Gen 260. The cycle sorts eleven archetypes into five pacing roles and nothing had ever checked that
@@ -119,5 +120,5 @@ describe('the archetype pressure simulation', () => {
         expect(judgeArchetypePressure(simulateArchetypePressure())).toEqual([]);
         /* The whole census is about 35s of one core on the shared VM even alone, and twice that beside
            a full parallel run: the 30s default timed out on the machine, not the game. */
-    }, 180_000);
+    }, censusTimeout(180_000));
 });

@@ -6,6 +6,7 @@ import { evolvingSoakPlayer, flagRelicValues, INFORMED_SOAK_PLAYERS, SOAK_PLAYER
 import { relicRarity, STOP_CHOICE_FROM } from './stop-choice-rules';
 import { TRAIT_CHARGES_FROM } from './trait-sighting';
 import { RARITY_RANKS_FROM } from './rarity-rank-rules';
+import { censusTimeout } from '../test/censusTimeout';
 
 /** The most seeds (each played by every soak player) the ST-4 test plays looking for a purchase of every ready pool relic. */
 const POOL_SOAK_SEED_CAP = 8;
@@ -103,7 +104,7 @@ describe('the relic-value instruments (R7, R9, R14)', () => {
             }
         }
         expect(missing.filter((id) => !wanted.includes(id)), 'never bought, even by a buyer that wants nothing else').toEqual([]);
-    }, 300_000);
+    }, censusTimeout(300_000));
 
     it('plays the risk relics (rules 114): each fires when given, Hot Streak wins and loses gold, and none breaks an invariant', () => {
         const average = INFORMED_SOAK_PLAYERS['informed-average'];
@@ -165,7 +166,7 @@ describe('the relic-value instruments (R7, R9, R14)', () => {
         const runsOf = (reports: ReturnType<typeof play>) => JSON.stringify(reports.map((report) => [report.floorsCleared, report.purchases, report.goldAtEnd]));
         expect(runsOf(noRanks)).not.toBe(runsOf(normal));
         expect(runsOf(noChoices)).not.toBe(runsOf(normal));
-    }, 300_000);
+    }, censusTimeout(300_000));
 
     it('buys ranked relics at the rarity they were found at (rules 116), counts them by rarity, and buys no rank', () => {
         const players = { careful: SOAK_PLAYERS.careful, average: SOAK_PLAYERS.average, ...INFORMED_SOAK_PLAYERS };
@@ -180,7 +181,7 @@ describe('the relic-value instruments (R7, R9, R14)', () => {
         // Rules 115 sold ranks one by one, so its runs count no ranked offer.
         const old = soakRun({ seed: 29_011, player: INFORMED_SOAK_PLAYERS['informed-careful'], playerName: 'informed-careful', maxFloors: 12, rulesVersion: RARITY_RANKS_FROM - 1 });
         expect(old.rankedOffersBought).toEqual([0, 0, 0]);
-    }, 300_000);
+    }, censusTimeout(300_000));
 
     it('plays the evolution chaser (ST-6): the raging door before the boss, a blueprint, and an evolution on some seed', () => {
         const chaser = evolvingSoakPlayer(INFORMED_SOAK_PLAYERS['informed-careful']);
@@ -188,7 +189,7 @@ describe('the relic-value instruments (R7, R9, R14)', () => {
         expect(reports.flatMap((report) => report.violations)).toEqual([]);
         expect(reports.some((report) => report.blueprints > 0), 'the chaser never took a blueprint').toBe(true);
         expect(reports.some((report) => report.evolutions > 0), 'the chaser never evolved').toBe(true);
-    }, 300_000);
+    }, censusTimeout(300_000));
 
     it('buys and spends the trait charges (rules 115), counts them, and the no-charges arm sells neither', () => {
         // Informed players at today's rules, where the charges are on the shelf; the planned buy takes one of each with what is left.
@@ -210,7 +211,7 @@ describe('the relic-value instruments (R7, R9, R14)', () => {
         // Older rules shelve neither, so a rules-114 run buys none.
         const old = soakRun({ seed: 23_011, player: INFORMED_SOAK_PLAYERS['informed-careful'], playerName: 'informed-careful', maxFloors: 12, rulesVersion: TRAIT_CHARGES_FROM - 1 });
         expect(old.sweepsBought + old.inscriptionsBought + old.sweepsUsed + old.inscriptionsUsed).toBe(0);
-    }, 300_000);
+    }, censusTimeout(300_000));
 
     it('records every stop: its act, its shelf, what was bought and what was passed over', () => {
         const values = Object.fromEntries(pool.map((id, index) => [id, index + 1]));

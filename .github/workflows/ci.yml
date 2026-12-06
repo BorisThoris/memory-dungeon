@@ -39,6 +39,9 @@ jobs:
       # About a third of the VM's cores: BBeats jobs and agents share them.
       VITEST_MAX_WORKERS: '6'
       GATE_JOBS: '6'
+      # The census tests' limits catch a hung run; at the shared VM's load they ran out with nothing
+      # wrong, so CI gives each three times its local limit (src/test/censusTimeout.ts).
+      CENSUS_TIMEOUT_SCALE: '3'
       CI: 'true'
       # No window or sound can reach the PC from a job (the runner unit unsets these too).
       DISPLAY: ''

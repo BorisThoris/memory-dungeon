@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { createNewRun } from './game';
 import { INFORMED_SOAK_PLAYERS, SOAK_INVARIANTS, SOAK_PLAYERS, soakRun } from './run-soak';
 import { RELIC_IDS } from './run-relic-rules';
+import { censusTimeout } from '../test/censusTimeout';
 
 const SOAK_SEEDS = Number(process.env.RUN_SOAK_SEEDS ?? 12);
 
@@ -159,7 +160,7 @@ describe('the run soak', () => {
         expect(Object.keys(SOAK_INVARIANTS).length).toBeGreaterThanOrEqual(15);
         /* Fifteen whole runs; beside a full parallel run the 30s default timed out. Its siblings
            that play whole runs already take five minutes. */
-    }, 300_000);
+    }, censusTimeout(300_000));
 
     it('resolves a pair completed by an opener instead of stopping on two face-up cards', () => {
         const report = soakRun({ seed: 78_851, player: SOAK_PLAYERS.wild, playerName: 'wild', maxFloors: 40 });

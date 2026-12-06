@@ -11,6 +11,7 @@ import { runSoftlockSeedGate } from '../../scripts/gate-softlock-seeds';
 import { getFindableSpawnWeightRows } from './findables';
 // These tests name the floors the content was written for: the sixty-floor numbering (`descent-length-rules.ts`).
 import { CLASSIC_DESCENT_RULES } from './descent-length-rules';
+import { censusTimeout } from '../test/censusTimeout';
 
 describe('sim-endless CSV output', () => {
     afterEach(() => {
@@ -95,14 +96,14 @@ describe('sim-endless CSV output', () => {
         // (rules 63: the Rush Recall archetype; rules 68: the distraction channel and the looking glass).
         expect(lines.some((line) => /^mechanicTopUp,[^,]+@4200[2-9]/u.test(line))).toBe(true);
         expect(lines.some((line) => line.startsWith('playableFailure,'))).toBe(false);
-    }, 120_000);
+    }, censusTimeout(120_000));
 
     it('cherry-picks a deep floor, builds it, inspects it and plays it to the clear', () => {
         const lines = buildEndlessSimulationCsv({ floors: 1, runSeed: 42_001, rulesVersion: CLASSIC_DESCENT_RULES, deepFloors: [210] }).trim().split('\n');
         const deep = lines.filter((line) => line.startsWith('deepFloor,'));
         expect(deep).toHaveLength(1);
         expect(deep[0]).toMatch(/^deepFloor,floor=210\|pairs=768\|layers=no\|mode=clear\|status=levelComplete\|.*\|replay=ok\|fairness=ok\|ok,1$/u);
-    }, 180_000);
+    }, censusTimeout(180_000));
 
     it('reports actionable failures when endless health metrics regress', () => {
         const health = evaluateEndlessSimulationHealth(
@@ -187,5 +188,5 @@ describe('sim-endless CSV output', () => {
             )
         ).toBe(true);
         expect(stderr.mock.calls.some(([chunk]) => String(chunk).includes('Softlock seed gate failed'))).toBe(true);
-    }, 120_000);
+    }, censusTimeout(120_000));
 });
