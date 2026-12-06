@@ -70,8 +70,9 @@ board, and on a loaded machine individual specs time out during navigation and p
 alone — observed here on `controller-navigation` and `gameplay-readability`, both green in
 isolation. The helpers already retry with 30-second `toPass` budgets, so this is machine load
 rather than a product defect, and the timeouts were deliberately **not** raised to suit one
-environment. CI sets `retries: 2`; a local run sets none, so a developer sees the flake and CI
-hides it, which is worth knowing before trusting a green CI badge.
+environment. The Playwright config retries twice when `CI` is set, which would hide a flake a local
+run shows; the CI workflow (`.github/workflows/ci.yml`) does not run Playwright, so its green says
+nothing about these specs.
 - `yarn gate:systems` — module graph, dungeon topology, simulation health, a 16-seed x
   1000-floor softlock sweep, and the occupancy census (`yarn gate:occupancy`).
 - `yarn gate:occupancy` — plays generated floors and checks that the set of systems which never
