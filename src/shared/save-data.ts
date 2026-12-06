@@ -583,6 +583,63 @@ export const normalizeUnknownSettings = (input: unknown): Settings => {
     return normalizeSettings(parsed.success ? parsed.data : undefined);
 };
 
+/**
+ * Settings that belong to one machine, not to the player (SR-A7, 2026-12-06). Steam Auto-Cloud
+ * syncs the save file between a player's machines; a Deck and a desktop sharing one display mode,
+ * graphics tier and UI scale would overwrite each other's on every launch. The desktop build keeps
+ * these in a second, unsynced file (`MACHINE_STORE_NAME`, `src/main/saveRepository.ts`) and
+ * writes the synced save without them; the web build has no cloud and keeps them in the save.
+ */
+export const MACHINE_LOCAL_SETTING_KEYS = ['displayMode', 'uiScale', 'graphicsQuality'] as const;
+export type MachineLocalSettingKey = (typeof MACHINE_LOCAL_SETTING_KEYS)[number];
+export type MachineLocalSettings = Partial<Pick<Settings, MachineLocalSettingKey>>;
+/** The save as it syncs: everything but the machine-local settings. */
+export type SyncedSaveData = Omit<SaveData, 'settings'> & { settings: Omit<Settings, MachineLocalSettingKey> };
+
+/** The machine-local settings a stored value holds, each only when valid; anything else is dropped. */
+export const normalizeMachineLocalSettings = (input: unknown): MachineLocalSettings => {
+    if (!isUnknownRecord(input)) return {};
+    const out: MachineLocalSettings = {};
+    if (typeof input.displayMode === 'string' && (DISPLAY_MODE_VALUES as readonly string[]).includes(input.displayMode)) {
+        out.displayMode = input.displayMode as Settings['displayMode'];
+    }
+    if (typeof input.uiScale === 'number' && Number.isFinite(input.uiScale)) {
+        out.uiScale = finiteClampedNumber(input.uiScale, DEFAULT_SETTINGS.uiScale, SETTINGS_NUMERIC_RANGES.uiScale);
+    }
+    if (typeof input.graphicsQuality === 'string' && (GRAPHICS_QUALITY_VALUES as readonly string[]).includes(input.graphicsQuality)) {
+        out.graphicsQuality = input.graphicsQuality as Settings['graphicsQuality'];
+    }
+    return out;
+};
+
+/** A save split into what syncs and what stays on this machine. */
+export const splitMachineLocalSettings = (saveData: SaveData): { synced: SyncedSaveData; local: MachineLocalSettings } => {
+    const { displayMode, uiScale, graphicsQuality, ...settings } = saveData.settings;
+    return { synced: { ...saveData, settings }, local: { displayMode, uiScale, graphicsQuality } };
+};
+
+/**
+ * A stored save with this machine's settings laid over its own, before it is normalised. A value
+ * that is not a recognisable save is returned as it is, so the normaliser still refuses it.
+ */
+export const overlayMachineLocalSettings = (rawSave: unknown, local: unknown): unknown => {
+    if (!hasRecognizedOwnField(rawSave, SAVE_DATA_BOUNDARY_KEYS) || !isUnknownRecord(rawSave)) return rawSave;
+    const machine = normalizeMachineLocalSettings(local);
+    if (Object.keys(machine).length === 0) return rawSave;
+    const settings = isUnknownRecord(rawSave.settings) ? rawSave.settings : {};
+    return { ...rawSave, settings: { ...settings, ...machine } };
+};
+
+/** A stored save's settings without the machine-local keys, or null when it holds none of them. */
+export const withoutMachineLocalSettings = (rawSave: unknown): Record<string, unknown> | null => {
+    if (!isUnknownRecord(rawSave) || !isUnknownRecord(rawSave.settings)) return null;
+    const settings = rawSave.settings;
+    if (!MACHINE_LOCAL_SETTING_KEYS.some((key) => Object.prototype.hasOwnProperty.call(settings, key))) return null;
+    const rest: Record<string, unknown> = { ...settings };
+    for (const key of MACHINE_LOCAL_SETTING_KEYS) delete rest[key];
+    return { ...rawSave, settings: rest };
+};
+
 export const normalizeUnknownSettingsOrThrow = (input: unknown): Settings => {
     const parsed = settingsBoundarySchema.safeParse(input);
     if (!parsed.success || !hasRecognizedOwnField(input, SETTINGS_BOUNDARY_KEYS)) {

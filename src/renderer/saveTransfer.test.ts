@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { createDefaultSaveData } from '../shared/save-data';
+import { DEFAULT_SETTINGS, createDefaultSaveData } from '../shared/save-data';
 import { SAVE_SCHEMA_VERSION } from '../shared/contracts';
 import { parseSaveExport, playtestReportFileName, saveExportFileName, serializeSaveExport } from './saveTransfer';
 
@@ -21,6 +21,24 @@ describe('carrying a profile to another device', () => {
         });
         const future = { ...createDefaultSaveData(), schemaVersion: SAVE_SCHEMA_VERSION + 1 };
         expect(parseSaveExport(serializeSaveExport(future, new Date()))).toMatchObject({ ok: false });
+    });
+
+    it('drops an imported board reveal in a release build, keeps it in a dev build (SR-D4)', () => {
+        const base = createDefaultSaveData();
+        const rigged = {
+            ...base,
+            bestScore: 12,
+            settings: { ...base.settings, debugFlags: { showDebugTools: true, allowBoardReveal: true, disableAchievementsOnDebug: false } }
+        };
+        const text = serializeSaveExport(rigged, new Date());
+
+        const release = parseSaveExport(text, { keepDebugFlags: false });
+        expect(release).toMatchObject({ ok: true, save: { bestScore: 12 } });
+        expect(release.ok && release.save.settings.debugFlags).toEqual(DEFAULT_SETTINGS.debugFlags);
+        expect(release.ok && release.save.settings.debugFlags).not.toBe(DEFAULT_SETTINGS.debugFlags);
+
+        const dev = parseSaveExport(text, { keepDebugFlags: true });
+        expect(dev.ok && dev.save.settings.debugFlags).toEqual(rigged.settings.debugFlags);
     });
 });
 

@@ -16,6 +16,14 @@ export const SAVE_STORE_NAME = 'memory-dungeon-save';
 export const SAVE_FILE_NAME = `${SAVE_STORE_NAME}.json`;
 
 /**
+ * This machine's own settings (window placement, display mode, graphics tier, UI scale; SR-A7):
+ * a sibling file that Auto-Cloud must never sync. Named so no `${SAVE_STORE_NAME}*` pattern
+ * could sweep it up.
+ */
+export const MACHINE_STORE_NAME = 'memory-dungeon-machine-local';
+export const MACHINE_FILE_NAME = `${MACHINE_STORE_NAME}.json`;
+
+/**
  * The directory Electron gives us, which is `app.getName()` under each platform's app-data root.
  * A packaged build takes its name from `build.productName`; an unpackaged one falls back to the
  * package name, which is why these differ and why only the packaged value belongs in Steam.
@@ -52,6 +60,10 @@ export const STEAM_CLOUD_EXCLUSIONS: readonly { readonly path: string; readonly 
     {
         path: 'crash-logs/',
         reason: 'Describes one machine. Syncing it would report another machine’s crash as this one’s.'
+    },
+    {
+        path: MACHINE_FILE_NAME,
+        reason: 'Window placement, display mode, graphics tier and UI scale of one machine. Synced, a Deck and a desktop would overwrite each other’s on every launch.'
     }
 ];
 
