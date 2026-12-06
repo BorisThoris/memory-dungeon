@@ -142,7 +142,7 @@ describe('the Steam Deck starts fullscreen (SR-C1)', () => {
     const deckScreen = { height: 800, width: 1280, x: 0, y: 0 };
     const desktopPlacement = { height: 960, width: 1600, x: 200, y: 100 };
 
-    it('opens fullscreen at the display size whatever a synced desktop chose', () => {
+    it('opens fullscreen at the display size whatever the stored mode and placement say', () => {
         expect(
             resolveStartupWindow({
                 displayMode: 'windowed',

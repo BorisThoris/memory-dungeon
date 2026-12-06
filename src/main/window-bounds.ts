@@ -141,8 +141,10 @@ export const mergeWindowState = (stored: WindowState, captured: WindowState): Wi
 /**
  * The display mode the window actually takes. On a Steam Deck it is always fullscreen (SR-C1): in
  * Game Mode gamescope shows the one window full-screen whatever its size, so a 1600x960 window is
- * scaled and letterboxed onto the 1280x800 panel, and a "windowed" setting synced from a desktop
- * PC means nothing there. The stored setting is left as it is, so the desktop keeps its choice.
+ * scaled and letterboxed onto the 1280x800 panel. The Deck's stored "windowed" is only the
+ * default (display mode is machine-local since SR-A7, so nothing arrives from a desktop). The cost:
+ * Settings > Window Mode does nothing on a Deck, Desktop Mode included. The stored value is left as
+ * it is rather than rewritten, so the override has one source.
  */
 export const resolveEffectiveDisplayMode = (stored: DisplayMode, onSteamDeck: boolean): DisplayMode =>
     onSteamDeck ? 'fullscreen' : stored;
@@ -166,8 +168,8 @@ export interface StartupWindow {
 
 /**
  * How the window opens. Off the Deck: the restored placement, fullscreen only when the player chose
- * it. On the Deck: fullscreen at the display's own size, ignoring placement stored by a desktop (a
- * Deck leaving fullscreen in Desktop Mode then has a window that fits its screen, not 1600x960).
+ * it. On the Deck: fullscreen at the display's own size, ignoring any stored placement (a Deck
+ * leaving fullscreen in Desktop Mode then has a window that fits its screen, not 1600x960).
  */
 export const resolveStartupWindow = ({
     restoredBounds,

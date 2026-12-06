@@ -70,7 +70,7 @@ const primaryDisplayBounds = (): ReturnType<typeof screen.getPrimaryDisplay>['bo
 
 const createMainWindow = (displayMode: DisplayMode, onSteamDeck: boolean): BrowserWindow => {
     const restored = resolveStartupBounds();
-    // SR-C1: a Steam Deck starts fullscreen at the display's size, whatever placement a desktop stored.
+    // SR-C1: a Steam Deck starts fullscreen at the display's size, whatever placement was stored.
     const startup = resolveStartupWindow({
         displayMode,
         onSteamDeck,
