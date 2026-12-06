@@ -11,11 +11,20 @@
  * Collection screen cannot describe the same achievement differently.
  *
  * Auto-Cloud has its own printer: `yarn steam:cloud-config`.
+ *
+ * `--write` also rewrites the Rich Presence localization file the owner uploads
+ * (`project-media/steam/rich_presence_english.vdf`, SR-B2); a test fails while it is stale.
  */
+import { writeFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { ACHIEVEMENT_BY_ID } from '../src/shared/achievements';
 import { ACHIEVEMENT_IDS } from '../src/shared/save-data';
 import { RICH_PRESENCE_TOKEN_TEXT } from '../src/shared/steam-rich-presence-tokens';
 import { STEAM_ACHIEVEMENT_API_NAME } from '../src/shared/steam-achievement-api-names';
+import { STEAM_STAT_API_NAME, STEAM_STAT_DISPLAY_NAME } from '../src/shared/steam-stats';
+
+/** Where the upload-ready Rich Presence file lives, relative to the repository root. */
+export const RICH_PRESENCE_VDF_PATH = 'project-media/steam/rich_presence_english.vdf';
 
 export const renderAchievementRows = (): string =>
     [
@@ -39,8 +48,9 @@ export const renderRichPresenceRows = (): string =>
     [
         '# Rich Presence localization',
         '',
-        'Steamworks > Application > Rich Presence Localization, English. The game sets the keys',
-        '`steam_display`, `mode` and `floor`; these tokens are what Steam renders from them:',
+        `Steamworks > Community > Rich Presence: upload \`${RICH_PRESENCE_VDF_PATH}\`, or enter`,
+        'these rows by hand. The game sets the keys `steam_display`, `mode` and `floor`; these',
+        'tokens are what Steam renders from them:',
         '',
         '| Token | English |',
         '|---|---|',
@@ -50,6 +60,45 @@ export const renderRichPresenceRows = (): string =>
         ''
     ].join('\n');
 
+const vdfString = (text: string): string => `"${text.replaceAll('\\', '\\\\').replaceAll('"', '\\"')}"`;
+
+/**
+ * The localization file in the shape Steam's Enhanced Rich Presence doc gives:
+ * `"lang" { "Language" "english" "Tokens" { ... } }`. English only: Steam falls back to it for
+ * every other language, and the machine-drafted catalogs are not reviewed enough to broadcast.
+ */
+export const renderRichPresenceVdf = (): string =>
+    [
+        '"lang"',
+        '{',
+        '\t"Language"\t"english"',
+        '\t"Tokens"',
+        '\t{',
+        ...Object.entries(RICH_PRESENCE_TOKEN_TEXT).map(([token, text]) => `\t\t${vdfString(token)}\t${vdfString(text)}`),
+        '\t}',
+        '}',
+        ''
+    ].join('\n');
+
+export const renderStatRows = (): string =>
+    [
+        '# Stats',
+        '',
+        'Steamworks > Application > Stats & Achievements > Stats. Type INT, Set By Client,',
+        'Increment Only on, default 0. The game raises each to the profile total at the end of a',
+        'recorded run and never lowers one; a stat missing here is skipped quietly.',
+        '',
+        '| API Name | Display Name |',
+        '|---|---|',
+        ...(Object.keys(STEAM_STAT_API_NAME) as (keyof typeof STEAM_STAT_API_NAME)[]).map(
+            (key) => `| ${STEAM_STAT_API_NAME[key]} | ${STEAM_STAT_DISPLAY_NAME[key]} |`
+        ),
+        ''
+    ].join('\n');
+
 if (process.argv[1]?.includes('steam-partner-config')) {
-    process.stdout.write(`${renderAchievementRows()}\n${renderRichPresenceRows()}`);
+    if (process.argv.includes('--write')) {
+        writeFileSync(fileURLToPath(new URL(`../${RICH_PRESENCE_VDF_PATH}`, import.meta.url)), renderRichPresenceVdf());
+    }
+    process.stdout.write(`${renderAchievementRows()}\n${renderRichPresenceRows()}\n${renderStatRows()}`);
 }

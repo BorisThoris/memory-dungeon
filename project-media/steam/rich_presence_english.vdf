@@ -1,0 +1,12 @@
+"lang"
+{
+	"Language"	"english"
+	"Tokens"
+	{
+		"#Status_Daily"	"Daily Challenge — floor %floor%"
+		"#Status_Endless"	"Endless — floor %floor%"
+		"#Status_Menu"	"In the menus"
+		"#Status_Puzzle"	"Solving a puzzle"
+		"#Status_Run"	"In the Descent — floor %floor%"
+	}
+}

@@ -8,6 +8,8 @@
  * an actual screen.
  */
 
+import type { DisplayMode } from '../shared/contracts';
+
 export interface WindowBounds {
     readonly height: number;
     readonly width: number;
@@ -30,8 +32,8 @@ export interface DisplayArea {
 /**
  * The smallest window the layout is verified at. `e2e/ui-fit-contract.spec.ts` holds every screen
  * to fitting at 390x844 and 812x375, so the desktop floor is a comfortable size rather than a
- * layout limit — low enough to sit beside other windows on a 1366x768 laptop, and below the Steam
- * Deck's 1280x800 so the window is resizable there rather than pinned to the full screen.
+ * layout limit — low enough to sit beside other windows on a 1366x768 laptop. (The Steam Deck no
+ * longer opens a window at all: it starts fullscreen, see {@link resolveStartupWindow}.)
  */
 export const MIN_WINDOW_WIDTH = 900;
 export const MIN_WINDOW_HEIGHT = 600;
@@ -135,3 +137,63 @@ export const mergeWindowState = (stored: WindowState, captured: WindowState): Wi
     bounds: captured.bounds ?? stored.bounds,
     maximized: captured.maximized
 });
+
+/**
+ * The display mode the window actually takes. On a Steam Deck it is always fullscreen (SR-C1): in
+ * Game Mode gamescope shows the one window full-screen whatever its size, so a 1600x960 window is
+ * scaled and letterboxed onto the 1280x800 panel. The Deck's stored "windowed" is only the
+ * default (display mode is machine-local since SR-A7, so nothing arrives from a desktop). The cost:
+ * Settings > Window Mode does nothing on a Deck, Desktop Mode included. The stored value is left as
+ * it is rather than rewritten, so the override has one source.
+ */
+export const resolveEffectiveDisplayMode = (stored: DisplayMode, onSteamDeck: boolean): DisplayMode =>
+    onSteamDeck ? 'fullscreen' : stored;
+
+export interface StartupWindowInput {
+    /** The stored placement, already passed through {@link resolveRestoredBounds}. */
+    readonly restoredBounds: WindowBounds | null;
+    readonly restoredMaximized: boolean;
+    readonly displayMode: DisplayMode;
+    readonly onSteamDeck: boolean;
+    /** The primary display's full bounds (not its work area): the size a fullscreen Deck window takes. */
+    readonly primaryDisplay: DisplayArea | null;
+}
+
+export interface StartupWindow {
+    /** `null` means "the default size, centred". */
+    readonly bounds: WindowBounds | null;
+    readonly fullscreen: boolean;
+    readonly maximized: boolean;
+}
+
+/**
+ * How the window opens. Off the Deck: the restored placement, fullscreen only when the player chose
+ * it. On the Deck: fullscreen at the display's own size, ignoring any stored placement (a Deck
+ * leaving fullscreen in Desktop Mode then has a window that fits its screen, not 1600x960).
+ */
+export const resolveStartupWindow = ({
+    restoredBounds,
+    restoredMaximized,
+    displayMode,
+    onSteamDeck,
+    primaryDisplay
+}: StartupWindowInput): StartupWindow => {
+    const fullscreen = resolveEffectiveDisplayMode(displayMode, onSteamDeck) === 'fullscreen';
+    if (onSteamDeck) {
+        const bounds =
+            primaryDisplay &&
+            isFiniteNumber(primaryDisplay.width) &&
+            isFiniteNumber(primaryDisplay.height) &&
+            primaryDisplay.width > 0 &&
+            primaryDisplay.height > 0
+                ? {
+                      height: Math.round(primaryDisplay.height),
+                      width: Math.round(primaryDisplay.width),
+                      x: Math.round(primaryDisplay.x),
+                      y: Math.round(primaryDisplay.y)
+                  }
+                : null;
+        return { bounds, fullscreen, maximized: false };
+    }
+    return { bounds: restoredBounds, fullscreen, maximized: restoredMaximized && !fullscreen };
+};

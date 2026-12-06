@@ -28,7 +28,8 @@ import {
     DEFAULT_WINDOW_WIDTH,
     MIN_WINDOW_HEIGHT,
     MIN_WINDOW_WIDTH,
-    resolveRestoredBounds
+    resolveRestoredBounds,
+    resolveStartupWindow
 } from './window-bounds';
 
 /** Single BrowserWindow; getter supports IPC after macOS close + activate without re-registering handlers. */
@@ -57,19 +58,37 @@ const resolveStartupBounds = (): { bounds: ReturnType<typeof resolveRestoredBoun
     }
 };
 
-const createMainWindow = (displayMode: DisplayMode): BrowserWindow => {
-    const startup = resolveStartupBounds();
+/** The primary display's full bounds, or null when Electron cannot say (it then opens at the default size). */
+const primaryDisplayBounds = (): ReturnType<typeof screen.getPrimaryDisplay>['bounds'] | null => {
+    try {
+        return screen.getPrimaryDisplay().bounds;
+    } catch (error) {
+        console.error('[startup] primary display read failed', error);
+        return null;
+    }
+};
+
+const createMainWindow = (displayMode: DisplayMode, onSteamDeck: boolean): BrowserWindow => {
+    const restored = resolveStartupBounds();
+    // SR-C1: a Steam Deck starts fullscreen at the display's size, whatever placement was stored.
+    const startup = resolveStartupWindow({
+        displayMode,
+        onSteamDeck,
+        primaryDisplay: onSteamDeck ? primaryDisplayBounds() : null,
+        restoredBounds: restored.bounds,
+        restoredMaximized: restored.maximized
+    });
     const window = new BrowserWindow({
         width: startup.bounds?.width ?? DEFAULT_WINDOW_WIDTH,
         height: startup.bounds?.height ?? DEFAULT_WINDOW_HEIGHT,
         ...(startup.bounds ? { x: startup.bounds.x, y: startup.bounds.y } : {}),
         // The floor is a comfort limit, not a layout one: every screen is held to fitting far
         // smaller than this by the fit contract, so the window stays resizable on a 1366x768
-        // laptop and inside the Steam Deck's 1280x800.
+        // laptop. The Deck's 1280x800 is above it too, should a player leave fullscreen there.
         minWidth: MIN_WINDOW_WIDTH,
         minHeight: MIN_WINDOW_HEIGHT,
         show: false,
-        fullscreen: displayMode === 'fullscreen',
+        fullscreen: startup.fullscreen,
         backgroundColor: '#090d18',
         autoHideMenuBar: true,
         title: 'Memory Dungeon',
@@ -80,7 +99,7 @@ const createMainWindow = (displayMode: DisplayMode): BrowserWindow => {
     });
 
     window.once('ready-to-show', () => {
-        if (startup.maximized && displayMode !== 'fullscreen') {
+        if (startup.maximized) {
             window.maximize();
         }
         window.show();
@@ -216,7 +235,7 @@ const createOrShowMainWindow = (): void => {
     }
 
     const displayMode = persistence ? resolveStartupDisplayMode(persistence) : 'windowed';
-    mainWindow = createMainWindow(displayMode);
+    mainWindow = createMainWindow(displayMode, steamAdapter?.isRunningOnSteamDeck() ?? false);
 };
 
 // Before `ready`: Electron only grants a scheme its privileges (a real origin, fetch, streaming) here.

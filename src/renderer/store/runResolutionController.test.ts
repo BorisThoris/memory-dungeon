@@ -42,6 +42,7 @@ interface Harness {
     patches: ResolutionPatch[];
     persistSaveData: ReturnType<typeof vi.fn>;
     persistSaveDataThenUnlockAchievements: ReturnType<typeof vi.fn>;
+    publishRunStats: ReturnType<typeof vi.fn>;
     state: {
         run: RunState | null;
         runStartSaveData: SaveData | null;
@@ -71,11 +72,13 @@ const createHarness = (run: RunState | null = null): Harness => {
     const patches: ResolutionPatch[] = [];
     const persistSaveData = vi.fn(async (nextSave: SaveData) => nextSave);
     const persistSaveDataThenUnlockAchievements = vi.fn(async () => ({ failures: [] }));
+    const publishRunStats = vi.fn();
     const controller = createRunResolutionController({
         getSfxGain: () => 0.5,
         getState: () => state,
         persistSaveData,
         persistSaveDataThenUnlockAchievements,
+        publishRunStats,
         runSurfaceReset,
         setState: (patch) => {
             patches.push(patch);
@@ -88,6 +91,7 @@ const createHarness = (run: RunState | null = null): Harness => {
         patches,
         persistSaveData,
         persistSaveDataThenUnlockAchievements,
+        publishRunStats,
         state
     };
 };
@@ -524,5 +528,24 @@ describe('runResolutionController', () => {
 
         const history = harness.state.saveData.runHistory ?? [];
         expect(history.map((entry) => entry.mode)).toEqual(['Classic Dungeon', 'Practice']);
+    });
+
+    it('sends Steam the profile totals once a recorded run ends, and nothing for a test-pace run (SR-B4)', () => {
+        const baseRun = createNewRun(0);
+        const harness = createHarness(baseRun);
+        harness.controller.applyResolvedRun({
+            ...baseRun,
+            status: 'gameOver',
+            stats: { ...baseRun.stats, highestLevel: 5 }
+        });
+        expect(harness.publishRunStats).toHaveBeenCalledTimes(1);
+        const sent = harness.publishRunStats.mock.calls[0]?.[0] as SaveData;
+        expect(sent.playerStats?.runsFinished).toBe(1);
+        expect(sent).toBe(harness.state.saveData);
+
+        const fastRun = { ...createNewRun(0), descentPace: 'fast' as const };
+        const fast = createHarness(fastRun);
+        fast.controller.applyResolvedRun({ ...fastRun, status: 'gameOver' });
+        expect(fast.publishRunStats).not.toHaveBeenCalled();
     });
 });

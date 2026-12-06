@@ -25,9 +25,20 @@ vi.mock('electron', () => ({
     shell: { showItemInFolder: electronMocks.showItemInFolder }
 }));
 
-import { registerIpcHandlers } from './ipc';
+import { normalizeGamepadKeyboardRequest, registerIpcHandlers } from './ipc';
 import type { PersistenceService } from './persistence';
 import type { SteamAdapter } from './steam';
+
+/** A Steam adapter for a machine without Steam, with any method replaced. */
+const fakeSteam = (overrides: Partial<SteamAdapter> = {}): SteamAdapter => ({
+    isConnected: () => false,
+    isRunningOnSteamDeck: () => false,
+    recordRunStats: () => {},
+    setRichPresence: () => {},
+    showGamepadKeyboard: () => Promise.resolve(false),
+    unlockAchievement: () => ({ ok: false, reason: 'not_connected' }),
+    ...overrides
+});
 
 /** A crash reporter stand-in: records, and knows where earlier sessions left their logs. */
 const createSink = (record: (kind: RendererErrorKind, error: unknown, detail?: string | null) => void) => ({
@@ -110,7 +121,7 @@ describe('registerIpcHandlers', () => {
         registerIpcHandlers(
             () => window as unknown as BrowserWindow,
             persistence,
-            { isConnected: () => false, setRichPresence: () => {}, unlockAchievement: () => ({ ok: false, reason: 'not_connected' }) } satisfies SteamAdapter
+            fakeSteam()
         );
         const handler = electronMocks.handlers.get(IPC_CHANNELS.saveSaveSettings);
 
@@ -134,7 +145,7 @@ describe('registerIpcHandlers', () => {
         registerIpcHandlers(
             () => null,
             persistence,
-            { isConnected: () => true, setRichPresence: () => {}, unlockAchievement } satisfies SteamAdapter
+            fakeSteam({ isConnected: () => true, unlockAchievement })
         );
         const handler = electronMocks.handlers.get(IPC_CHANNELS.steamUnlockAchievement);
 
@@ -148,7 +159,7 @@ describe('registerIpcHandlers', () => {
         registerIpcHandlers(
             () => null,
             {} as PersistenceService,
-            { isConnected: () => false, setRichPresence: () => {}, unlockAchievement: () => ({ ok: false, reason: 'not_connected' }) } satisfies SteamAdapter,
+            fakeSteam(),
             createSink(record)
         );
         const handler = electronMocks.handlers.get(IPC_CHANNELS.diagnosticsReportRendererError);
@@ -166,7 +177,7 @@ describe('registerIpcHandlers', () => {
         registerIpcHandlers(
             () => null,
             {} as PersistenceService,
-            { isConnected: () => false, setRichPresence: () => {}, unlockAchievement: () => ({ ok: false, reason: 'not_connected' }) } satisfies SteamAdapter,
+            fakeSteam(),
             createSink(record)
         );
         const handler = electronMocks.handlers.get(IPC_CHANNELS.diagnosticsReportRendererError);
@@ -187,7 +198,7 @@ describe('registerIpcHandlers', () => {
         registerIpcHandlers(
             () => null,
             {} as PersistenceService,
-            { isConnected: () => false, setRichPresence: () => {}, unlockAchievement: () => ({ ok: false, reason: 'not_connected' }) } satisfies SteamAdapter,
+            fakeSteam(),
             createSink(record)
         );
         const handler = electronMocks.handlers.get(IPC_CHANNELS.diagnosticsReportRendererError);
@@ -201,7 +212,7 @@ describe('registerIpcHandlers', () => {
         registerIpcHandlers(
             () => null,
             {} as PersistenceService,
-            { isConnected: () => false, setRichPresence: () => {}, unlockAchievement: () => ({ ok: false, reason: 'not_connected' }) } satisfies SteamAdapter
+            fakeSteam()
         );
         const expectedChannels = [
             ...Object.values(DESKTOP_IPC_CHANNELS),
@@ -212,5 +223,61 @@ describe('registerIpcHandlers', () => {
         expect([...electronMocks.handlers.keys()].sort()).toEqual([...expectedChannels].sort());
         expect(electronMocks.handle).toHaveBeenCalledTimes(expectedChannels.length);
         expect([...electronMocks.handlers.values()].every((handler) => typeof handler === 'function')).toBe(true);
+    });
+
+    it('keeps a Steam Deck fullscreen when a windowed setting is saved (SR-C1)', () => {
+        const saveData = createDefaultSaveData();
+        const persistence = { saveSettings: vi.fn(() => saveData) } as unknown as PersistenceService;
+        const window = { isDestroyed: () => false, setFullScreen: vi.fn() };
+        expect(saveData.settings.displayMode).toBe('windowed');
+
+        registerIpcHandlers(
+            () => window as unknown as BrowserWindow,
+            persistence,
+            fakeSteam({ isConnected: () => true, isRunningOnSteamDeck: () => true })
+        );
+        electronMocks.handlers.get(IPC_CHANNELS.saveSaveSettings)?.({}, saveData.settings);
+
+        expect(window.setFullScreen).toHaveBeenCalledWith(true);
+    });
+
+    it('hands Steam only clean run totals, and swallows a stats failure', () => {
+        const recordRunStats = vi.fn(() => {
+            throw new Error('steam went away');
+        });
+        const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+        registerIpcHandlers(() => null, {} as PersistenceService, fakeSteam({ recordRunStats }));
+        const handler = electronMocks.handlers.get(IPC_CHANNELS.steamRecordRunStats);
+
+        expect(() => handler?.({}, { runsFinished: 4.7, deepestFloor: -3, wardenClears: 'many' })).not.toThrow();
+        expect(recordRunStats).toHaveBeenCalledWith({ runsFinished: 4, deepestFloor: 0, wardenClears: 0 });
+        warn.mockRestore();
+    });
+
+    it('asks Steam for the keyboard only over a real rect, and never rejects (SR-C3)', async () => {
+        const showGamepadKeyboard = vi.fn(() => Promise.reject(new Error('no overlay')));
+        const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+        registerIpcHandlers(() => null, {} as PersistenceService, fakeSteam({ showGamepadKeyboard }));
+        const handler = electronMocks.handlers.get(IPC_CHANNELS.steamShowGamepadKeyboard);
+
+        await expect(handler?.({}, { x: Number.NaN, y: 0, width: 10, height: 10 })).resolves.toBe(false);
+        expect(showGamepadKeyboard).not.toHaveBeenCalled();
+        await expect(handler?.({}, { x: 10.4, y: 20, width: 300, height: 40, padConnected: true })).resolves.toBe(false);
+        expect(showGamepadKeyboard).toHaveBeenCalledWith({ x: 10, y: 20, width: 300, height: 40, padConnected: true });
+        warn.mockRestore();
+    });
+});
+
+describe('normalizeGamepadKeyboardRequest', () => {
+    it('clamps to the window and reads anything but true as no pad', () => {
+        expect(normalizeGamepadKeyboardRequest({ x: -5, y: 1e9, width: 1, height: 2, padConnected: 'yes' })).toEqual({
+            x: 0,
+            y: 32_767,
+            width: 1,
+            height: 2,
+            padConnected: false
+        });
+        expect(normalizeGamepadKeyboardRequest(null)).toBeNull();
+        expect(normalizeGamepadKeyboardRequest({ x: 1, y: 1, width: 1 })).toBeNull();
     });
 });

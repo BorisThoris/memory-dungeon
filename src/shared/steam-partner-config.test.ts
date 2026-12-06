@@ -1,5 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { renderAchievementRows, renderRichPresenceRows } from '../../scripts/steam-partner-config';
+import { readFileSync } from 'node:fs';
+import {
+    RICH_PRESENCE_VDF_PATH,
+    renderAchievementRows,
+    renderRichPresenceRows,
+    renderRichPresenceVdf,
+    renderStatRows
+} from '../../scripts/steam-partner-config';
+import { STEAM_STAT_API_NAME } from './steam-stats';
 import { ACHIEVEMENT_BY_ID } from './achievements';
 import { ACHIEVEMENT_IDS } from './save-data';
 import { buildRichPresence, richPresencePairs } from './rich-presence';
@@ -34,7 +42,9 @@ describe('the Partner-site rows', () => {
         const rendered = renderRichPresenceRows();
         const broadcast = new Set([
             buildRichPresence({ floor: null, gameMode: null, inRun: false }).display,
-            ...GAME_MODES.map((gameMode) => buildRichPresence({ floor: 3, gameMode, inRun: true }).display)
+            ...GAME_MODES.flatMap((gameMode) =>
+                [false, true].map((endless) => buildRichPresence({ endless, floor: 3, gameMode, inRun: true }).display)
+            )
         ]);
 
         expect(broadcast.size).toBeGreaterThan(1);
@@ -54,6 +64,24 @@ describe('the Partner-site rows', () => {
             for (const placeholder of text.match(/%(\w+)%/gu) ?? []) {
                 expect(keys).toContain(placeholder.replaceAll('%', ''));
             }
+        }
+    });
+
+    it('keeps the upload-ready Rich Presence file in step with the tokens (SR-B2)', () => {
+        // Stale means the owner uploads a sentence the game no longer broadcasts, or misses one it does.
+        // Fix with `yarn steam:partner-config --write`.
+        expect(readFileSync(RICH_PRESENCE_VDF_PATH, 'utf8')).toBe(renderRichPresenceVdf());
+        const vdf = renderRichPresenceVdf();
+        expect(vdf.startsWith(['"lang"', '{', '\t"Language"\t"english"', '\t"Tokens"'].join('\n'))).toBe(true);
+        for (const [token, text] of Object.entries(RICH_PRESENCE_TOKEN_TEXT)) {
+            expect(vdf).toContain(`"${token}"\t"${text}"`);
+        }
+    });
+
+    it('lists every stat the game sends (SR-B4)', () => {
+        const rows = renderStatRows();
+        for (const apiName of Object.values(STEAM_STAT_API_NAME)) {
+            expect(rows).toContain(`| ${apiName} |`);
         }
     });
 });

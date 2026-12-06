@@ -8,10 +8,18 @@ describe('buildRichPresence', () => {
         expect(buildRichPresence({ floor: 12, gameMode: 'endless', inRun: false })).toEqual({ display: '#Status_Menu' });
     });
 
-    it('names the mode a run is in', () => {
+    it('says a Descent run is in the Descent, whatever the mode is called inside the game', () => {
         expect(buildRichPresence({ floor: 3, gameMode: 'endless', inRun: true })).toEqual({
-            display: '#Status_Endless',
+            display: '#Status_Run',
             floor: '3',
+            mode: 'Descent'
+        });
+    });
+
+    it('says Endless only once the run is past the Warden', () => {
+        expect(buildRichPresence({ endless: true, floor: 61, gameMode: 'endless', inRun: true })).toEqual({
+            display: '#Status_Endless',
+            floor: '61',
             mode: 'Endless'
         });
     });
@@ -42,7 +50,7 @@ describe('richPresencePairs', () => {
 
     it('sends the display token first, which is the one Steam actually renders', () => {
         const pairs = richPresencePairs(buildRichPresence({ floor: 4, gameMode: 'endless', inRun: true }));
-        expect(pairs[0]).toEqual(['steam_display', '#Status_Endless']);
+        expect(pairs[0]).toEqual(['steam_display', '#Status_Run']);
         expect(pairs).toContainEqual(['floor', '4']);
     });
 });

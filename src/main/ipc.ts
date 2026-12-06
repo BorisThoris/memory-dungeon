@@ -3,6 +3,7 @@ import type { BrowserWindow, IpcMainInvokeEvent } from 'electron';
 import type {
     CrashReportSummary,
     DisplayMode,
+    GamepadKeyboardRequest,
     RendererErrorKind,
     RichPresenceState,
     SaveData,
@@ -10,11 +11,37 @@ import type {
 } from '../shared/contracts';
 import { normalizeRendererErrorReport, normalizeUnknownAchievementId } from '../shared/desktop-api-boundary';
 import { IPC_CHANNELS, IPC_CHANNELS_LEGACY_DESKTOP } from '../shared/ipc-channels';
+import { normalizeSteamRunStats } from '../shared/steam-stats';
 import type { PersistenceService } from './persistence';
 import type { SteamAdapter } from './steam';
+import { resolveEffectiveDisplayMode } from './window-bounds';
 
-const applyDisplayMode = (window: BrowserWindow, mode: DisplayMode): void => {
-    window.setFullScreen(mode === 'fullscreen');
+/** On a Steam Deck the window stays fullscreen whatever the setting says (SR-C1, `window-bounds.ts`). */
+const applyDisplayMode = (window: BrowserWindow, mode: DisplayMode, onSteamDeck: boolean): void => {
+    window.setFullScreen(resolveEffectiveDisplayMode(mode, onSteamDeck) === 'fullscreen');
+};
+
+const MAX_KEYBOARD_COORDINATE = 32_767;
+
+const keyboardCoordinate = (value: unknown): number | null =>
+    typeof value === 'number' && Number.isFinite(value)
+        ? Math.min(MAX_KEYBOARD_COORDINATE, Math.max(0, Math.round(value)))
+        : null;
+
+/** Untrusted input from the renderer: a rect of finite numbers, or nothing to show a keyboard over. */
+export const normalizeGamepadKeyboardRequest = (value: unknown): GamepadKeyboardRequest | null => {
+    if (typeof value !== 'object' || value === null) {
+        return null;
+    }
+    const record = value as Record<string, unknown>;
+    const x = keyboardCoordinate(record.x);
+    const y = keyboardCoordinate(record.y);
+    const width = keyboardCoordinate(record.width);
+    const height = keyboardCoordinate(record.height);
+    if (x === null || y === null || width === null || height === null) {
+        return null;
+    }
+    return { x, y, width, height, padConnected: record.padConnected === true };
 };
 
 export interface RendererErrorSink {
@@ -80,7 +107,7 @@ export const registerIpcHandlers = (
         const window = getMainWindow();
         if (window && !window.isDestroyed()) {
             try {
-                applyDisplayMode(window, saveData.settings.displayMode);
+                applyDisplayMode(window, saveData.settings.displayMode, steamAdapter.isRunningOnSteamDeck());
             } catch (error) {
                 console.error('[ipc] saved display mode could not be applied', saveData.settings.displayMode, error);
             }
@@ -161,6 +188,32 @@ export const registerIpcHandlers = (
     };
     register(IPC_CHANNELS.steamSetRichPresence, setRichPresence);
     register(IPC_CHANNELS_LEGACY_DESKTOP.setRichPresence, setRichPresence);
+
+    /** Like presence, stats are a side channel: a failure is logged, never handed to the run. */
+    const recordRunStats = (_event: IpcMainInvokeEvent, stats: unknown): void => {
+        try {
+            steamAdapter.recordRunStats(normalizeSteamRunStats(stats));
+        } catch (error) {
+            console.warn('[ipc] steam stats update failed', error);
+        }
+    };
+    register(IPC_CHANNELS.steamRecordRunStats, recordRunStats);
+    register(IPC_CHANNELS_LEGACY_DESKTOP.recordRunStats, recordRunStats);
+
+    const showGamepadKeyboard = async (_event: IpcMainInvokeEvent, request: unknown): Promise<boolean> => {
+        const normalized = normalizeGamepadKeyboardRequest(request);
+        if (!normalized) {
+            return false;
+        }
+        try {
+            return await steamAdapter.showGamepadKeyboard(normalized);
+        } catch (error) {
+            console.warn('[ipc] gamepad keyboard failed', error);
+            return false;
+        }
+    };
+    register(IPC_CHANNELS.steamShowGamepadKeyboard, showGamepadKeyboard);
+    register(IPC_CHANNELS_LEGACY_DESKTOP.showGamepadKeyboard, showGamepadKeyboard);
 
     /*
      * Export, import and backup are all "copy the file yourself" in this build, which only works

@@ -2,6 +2,7 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { GlobalRecordBadge, GlobalRecordResult } from './GlobalRecord';
 import { fetchGlobalRecord, submitGlobalRecord } from '../records/globalRecord';
+import { desktopClient } from '../desktop-client';
 
 vi.mock('../records/globalRecord', () => ({ fetchGlobalRecord: vi.fn(), submitGlobalRecord: vi.fn() }));
 const record = { name: 'Boris', score: 500, at: '2026-10-11T00:00:00Z' };
@@ -82,5 +83,17 @@ describe('one global high score', () => {
         render(<GlobalRecordBadge onChallenge={vi.fn()} />);
         expect(await screen.findByText('Record unavailable')).toBeVisible();
         expect(screen.queryByText('World record')).not.toBeInTheDocument();
+    });
+    it('asks for the Steam floating keyboard over the name field once per focus and click (SR-C3)', async () => {
+        vi.mocked(fetchGlobalRecord).mockResolvedValue({ record });
+        const showGamepadKeyboard = vi.spyOn(desktopClient, 'showGamepadKeyboard').mockResolvedValue(true);
+        render(<GlobalRecordResult score={501} resultKey="keyboard" />);
+        await screen.findByRole('dialog');
+        const field = screen.getByLabelText('Your name');
+        fireEvent.focus(field);
+        fireEvent.click(field);
+        expect(showGamepadKeyboard).toHaveBeenCalledTimes(1);
+        expect(showGamepadKeyboard).toHaveBeenCalledWith({ x: 0, y: 0, width: 0, height: 0, padConnected: false });
+        showGamepadKeyboard.mockRestore();
     });
 });

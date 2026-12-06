@@ -9,39 +9,33 @@
  * what they are doing and never how well. A floor number is a place; a score, a life count, or a
  * run about to end is a performance, and nobody opted into publishing that by pressing Play.
  */
-import type { GameMode, RichPresenceState, RichPresenceToken } from './contracts';
+import type { GameMode, RichPresenceState } from './contracts';
 
 export type { RichPresenceState, RichPresenceToken } from './contracts';
-
-const MODE_LABELS: Record<GameMode, string> = {
-    endless: 'Endless'
-};
 
 export interface RichPresenceInput {
     readonly floor?: number | null;
     readonly gameMode?: GameMode | null;
     readonly inRun: boolean;
+    /**
+     * The run is past the Warden, in Endless (`RunState.endless`). The game mode alone cannot say:
+     * the one shipping mode is called `endless` internally, and every Descent run carries it, so
+     * keying the token off the mode announced "Endless" from floor 1 (fixed with SR-B2).
+     */
+    readonly endless?: boolean;
 }
-
-/*
- * One mode, one token. The map stays a map rather than a constant because the fallback below is
- * what a mode added later gets before it has a Partner-site token of its own, and losing that
- * would mean a new mode silently broadcasting the wrong line.
- */
-const TOKEN_BY_MODE: Partial<Record<GameMode, RichPresenceToken>> = {
-    endless: '#Status_Endless'
-};
 
 /**
  * A menu player is "In the menus" and nothing else — not "just lost on floor 12", which is what a
  * naive implementation broadcasts for the seconds after a run ends.
  */
-export const buildRichPresence = ({ floor, gameMode, inRun }: RichPresenceInput): RichPresenceState => {
+export const buildRichPresence = ({ endless = false, floor, gameMode, inRun }: RichPresenceInput): RichPresenceState => {
     if (!inRun || !gameMode) {
         return { display: '#Status_Menu' };
     }
-    const display = TOKEN_BY_MODE[gameMode] ?? '#Status_Run';
-    const state: RichPresenceState = { display, mode: MODE_LABELS[gameMode] };
+    const state: RichPresenceState = endless
+        ? { display: '#Status_Endless', mode: 'Endless' }
+        : { display: '#Status_Run', mode: 'Descent' };
     const safeFloor = typeof floor === 'number' && Number.isFinite(floor) && floor >= 1 ? Math.floor(floor) : null;
     return safeFloor === null ? state : { ...state, floor: String(safeFloor) };
 };

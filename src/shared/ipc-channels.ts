@@ -15,6 +15,8 @@ export const IPC_CHANNELS = {
     steamIsConnected: 'steam:is-connected',
     steamUnlockAchievement: 'steam:unlock-achievement',
     steamSetRichPresence: 'steam:set-rich-presence',
+    steamRecordRunStats: 'steam:record-run-stats',
+    steamShowGamepadKeyboard: 'steam:show-gamepad-keyboard',
     windowQuitApp: 'window:quit-app'
 } as const;
 
@@ -29,6 +31,8 @@ export const DESKTOP_IPC_CHANNELS: { [K in keyof DesktopApi]: string } = {
     revealSaveFile: IPC_CHANNELS.saveRevealFile,
     unlockAchievement: IPC_CHANNELS.steamUnlockAchievement,
     setRichPresence: IPC_CHANNELS.steamSetRichPresence,
+    recordRunStats: IPC_CHANNELS.steamRecordRunStats,
+    showGamepadKeyboard: IPC_CHANNELS.steamShowGamepadKeyboard,
     isSteamConnected: IPC_CHANNELS.steamIsConnected,
     quitApp: IPC_CHANNELS.windowQuitApp
 };
@@ -45,5 +49,7 @@ export const IPC_CHANNELS_LEGACY_DESKTOP: { [K in keyof DesktopApi]: string } = 
     isSteamConnected: 'desktop:is-steam-connected',
     unlockAchievement: 'desktop:unlock-achievement',
     setRichPresence: 'desktop:set-rich-presence',
+    recordRunStats: 'desktop:record-run-stats',
+    showGamepadKeyboard: 'desktop:show-gamepad-keyboard',
     quitApp: 'desktop:quit-app'
 };

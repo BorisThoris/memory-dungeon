@@ -13,6 +13,8 @@ const desktopApi: DesktopApi = {
     revealSaveFile: () => ipcRenderer.invoke(DESKTOP_IPC_CHANNELS.revealSaveFile),
     unlockAchievement: (achievementId) => ipcRenderer.invoke(DESKTOP_IPC_CHANNELS.unlockAchievement, achievementId),
     setRichPresence: (state) => ipcRenderer.invoke(DESKTOP_IPC_CHANNELS.setRichPresence, state),
+    recordRunStats: (stats) => ipcRenderer.invoke(DESKTOP_IPC_CHANNELS.recordRunStats, stats),
+    showGamepadKeyboard: (request) => ipcRenderer.invoke(DESKTOP_IPC_CHANNELS.showGamepadKeyboard, request),
     isSteamConnected: () => ipcRenderer.invoke(DESKTOP_IPC_CHANNELS.isSteamConnected),
     quitApp: () => ipcRenderer.invoke(DESKTOP_IPC_CHANNELS.quitApp)
 };

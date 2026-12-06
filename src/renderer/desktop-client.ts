@@ -133,6 +133,13 @@ const fallbackClient: DesktopApi = {
     async setRichPresence(): Promise<void> {
         // No Steam in the browser fallback; presence is cosmetic, so this is a silent no-op.
     },
+    async recordRunStats(): Promise<void> {
+        // No Steam in the browser fallback; the profile keeps its own totals.
+    },
+    async showGamepadKeyboard(): Promise<boolean> {
+        // No Steam keyboard in a browser: the platform's own keyboard (a phone's, say) serves instead.
+        return false;
+    },
     async unlockAchievement(): Promise<AchievementUnlockResult> {
         return { ok: false, reason: 'not_connected' };
     },

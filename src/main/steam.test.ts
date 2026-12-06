@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 const steamworksMocks = vi.hoisted(() => ({
     activate: vi.fn(() => true),
     electronEnableSteamOverlay: vi.fn(),
-    init: vi.fn(() => ({ achievement: { activate: steamworksMocks.activate } }))
+    init: vi.fn((): unknown => ({ achievement: { activate: steamworksMocks.activate } }))
 }));
 
 vi.mock('steamworks.js', () => ({
@@ -144,6 +144,125 @@ describe('prepareSteamBeforeReady (SR-A2, SR-A3)', () => {
         const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
         expect(prepareSteamBeforeReady({ appId: 1234567, isPackaged: true, steam })).toBe('ready');
         expect(calls).toEqual(['restart:1234567', 'overlay']);
+        warn.mockRestore();
+    });
+});
+
+/** A connected client with the stats and utils namespaces the run-end and Deck paths use. */
+const fullClient = ({
+    onDeck = false,
+    statValues = {} as Record<string, number | null>,
+    keyboard = (): Promise<boolean> => Promise.resolve(true)
+} = {}) => {
+    const values = { ...statValues };
+    const client = {
+        achievement: { activate: vi.fn(() => true) },
+        stats: {
+            getInt: vi.fn((name: string) => (name in values ? values[name] ?? null : null)),
+            setInt: vi.fn((name: string, value: number) => {
+                values[name] = value;
+                return true;
+            }),
+            store: vi.fn(() => true)
+        },
+        utils: {
+            isSteamRunningOnSteamDeck: vi.fn(() => onDeck),
+            showFloatingGamepadTextInput: vi.fn(keyboard)
+        }
+    };
+    steamworksMocks.init.mockImplementationOnce(() => client);
+    return client;
+};
+
+describe('Steam stats (SR-B4)', () => {
+    it('raises each defined stat to the profile total and stores once', () => {
+        const client = fullClient({ statValues: { STAT_RUNS_FINISHED: 3, STAT_DEEPEST_FLOOR: 12, STAT_WARDEN_CLEARS: 0 } });
+        createSteamAdapter({ appId: 480 }).recordRunStats({ runsFinished: 4, deepestFloor: 9, wardenClears: 1 });
+
+        expect(client.stats.setInt.mock.calls).toEqual([
+            ['STAT_RUNS_FINISHED', 4],
+            ['STAT_WARDEN_CLEARS', 1]
+        ]);
+        // Never lowered: a fresh profile on a second machine cannot shrink a stat Steam shows.
+        expect(client.stats.setInt).not.toHaveBeenCalledWith('STAT_DEEPEST_FLOOR', 9);
+        expect(client.stats.store).toHaveBeenCalledTimes(1);
+    });
+
+    it('skips stats the Partner site has not defined, and stores nothing when nothing changed', () => {
+        const client = fullClient();
+        createSteamAdapter({ appId: 480 }).recordRunStats({ runsFinished: 4, deepestFloor: 9, wardenClears: 1 });
+
+        expect(client.stats.setInt).not.toHaveBeenCalled();
+        expect(client.stats.store).not.toHaveBeenCalled();
+    });
+
+    it('sends nothing from the demo flavour', () => {
+        const client = fullClient({ statValues: { STAT_RUNS_FINISHED: 0 } });
+        createSteamAdapter({ appId: 480, achievementsEnabled: false }).recordRunStats({
+            runsFinished: 4,
+            deepestFloor: 9,
+            wardenClears: 1
+        });
+        expect(client.stats.getInt).not.toHaveBeenCalled();
+    });
+
+    it('never throws when Steam does', () => {
+        const client = fullClient();
+        client.stats.getInt.mockImplementation(() => {
+            throw new Error('stats not ready');
+        });
+        const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+        expect(() =>
+            createSteamAdapter({ appId: 480 }).recordRunStats({ runsFinished: 1, deepestFloor: 1, wardenClears: 0 })
+        ).not.toThrow();
+        warn.mockRestore();
+    });
+
+    it('is a no-op without Steam', () => {
+        process.env.STEAM_APP_ID = 'garbage';
+        const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+        const adapter = createSteamAdapter();
+        expect(() => adapter.recordRunStats({ runsFinished: 1, deepestFloor: 1, wardenClears: 0 })).not.toThrow();
+        expect(adapter.isRunningOnSteamDeck()).toBe(false);
+        delete process.env.STEAM_APP_ID;
+        warn.mockRestore();
+    });
+});
+
+describe('the Steam Deck and its keyboard (SR-C1, SR-C3)', () => {
+    const rect = { x: 100, y: 200, width: 600, height: 48 };
+
+    it('reports a Deck, and treats a failing check as a desktop', () => {
+        fullClient({ onDeck: true });
+        expect(createSteamAdapter({ appId: 480 }).isRunningOnSteamDeck()).toBe(true);
+
+        const failing = fullClient();
+        failing.utils.isSteamRunningOnSteamDeck.mockImplementation(() => {
+            throw new Error('utils not ready');
+        });
+        const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+        expect(createSteamAdapter({ appId: 480 }).isRunningOnSteamDeck()).toBe(false);
+        warn.mockRestore();
+    });
+
+    it('opens the single-line floating keyboard over the field on a Deck', async () => {
+        const client = fullClient({ onDeck: true });
+        await expect(createSteamAdapter({ appId: 480 }).showGamepadKeyboard({ ...rect, padConnected: false })).resolves.toBe(true);
+        expect(client.utils.showFloatingGamepadTextInput).toHaveBeenCalledWith(0, 100, 200, 600, 48);
+    });
+
+    it('opens it off a Deck only with a pad plugged in', async () => {
+        const client = fullClient();
+        const adapter = createSteamAdapter({ appId: 480 });
+        await expect(adapter.showGamepadKeyboard({ ...rect, padConnected: false })).resolves.toBe(false);
+        expect(client.utils.showFloatingGamepadTextInput).not.toHaveBeenCalled();
+        await expect(adapter.showGamepadKeyboard({ ...rect, padConnected: true })).resolves.toBe(true);
+    });
+
+    it('resolves false instead of rejecting when Steam cannot show it', async () => {
+        fullClient({ onDeck: true, keyboard: () => Promise.reject(new Error('overlay disabled')) });
+        const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+        await expect(createSteamAdapter({ appId: 480 }).showGamepadKeyboard({ ...rect, padConnected: true })).resolves.toBe(false);
         warn.mockRestore();
     });
 });
