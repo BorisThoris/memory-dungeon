@@ -1,7 +1,7 @@
 {
   "$schema": "./scripts/project.meta.schema.json",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-06T01:49:19.294Z",
+  "generatedAt": "2026-12-06T02:40:43.260Z",
   "generatedBy": "scripts/generate-project-meta.mjs",
   "identity": {
     "slug": "memory-dungeon",
@@ -346,46 +346,46 @@
         "profile": "card",
         "file": "card.jpg",
         "path": "project-media/card.jpg",
-        "bytes": 103715,
+        "bytes": 103730,
         "width": 1600,
         "height": 900,
-        "capturedAt": "2026-12-06T01:47:48.316Z"
+        "capturedAt": "2026-12-06T02:39:12.360Z"
       },
       {
         "profile": "desktop",
         "file": "desktop.jpg",
         "path": "project-media/desktop.jpg",
-        "bytes": 101717,
+        "bytes": 101716,
         "width": 1440,
         "height": 900,
-        "capturedAt": "2026-12-06T01:48:09.560Z"
+        "capturedAt": "2026-12-06T02:39:33.764Z"
       },
       {
         "profile": "full",
         "file": "full.jpg",
         "path": "project-media/full.jpg",
-        "bytes": 88372,
+        "bytes": 88449,
         "width": 1440,
         "height": 900,
-        "capturedAt": "2026-12-06T01:48:51.888Z"
+        "capturedAt": "2026-12-06T02:40:15.908Z"
       },
       {
         "profile": "mobile",
         "file": "mobile.jpg",
         "path": "project-media/mobile.jpg",
-        "bytes": 58711,
+        "bytes": 58661,
         "width": 430,
         "height": 932,
-        "capturedAt": "2026-12-06T01:48:31.812Z"
+        "capturedAt": "2026-12-06T02:39:54.852Z"
       },
       {
         "profile": "og",
         "file": "og.jpg",
         "path": "project-media/og.jpg",
-        "bytes": 86909,
+        "bytes": 86775,
         "width": 1200,
         "height": 630,
-        "capturedAt": "2026-12-06T01:49:13.248Z"
+        "capturedAt": "2026-12-06T02:40:39.376Z"
       },
       {
         "profile": "reel-cover-break-the-chain",
@@ -394,7 +394,7 @@
         "bytes": 139355,
         "width": 1080,
         "height": 1920,
-        "capturedAt": "2026-12-06T01:44:53.140Z"
+        "capturedAt": "2026-12-06T02:15:59.300Z"
       },
       {
         "profile": "reel-cover-gameplay",
@@ -403,7 +403,7 @@
         "bytes": 149787,
         "width": 1080,
         "height": 1920,
-        "capturedAt": "2026-12-06T01:44:53.144Z"
+        "capturedAt": "2026-12-06T02:15:59.304Z"
       },
       {
         "profile": "reel-cover-remember-this",
@@ -412,7 +412,7 @@
         "bytes": 322090,
         "width": 1080,
         "height": 1920,
-        "capturedAt": "2026-12-06T01:44:53.144Z"
+        "capturedAt": "2026-12-06T02:15:59.308Z"
       },
       {
         "profile": "reel-end-card",
@@ -421,7 +421,7 @@
         "bytes": 1192916,
         "width": 1080,
         "height": 1920,
-        "capturedAt": "2026-12-06T01:44:53.148Z"
+        "capturedAt": "2026-12-06T02:15:59.312Z"
       }
     ],
     "trailers": [
@@ -548,13 +548,13 @@
     "devDependencyCount": 49
   },
   "metrics": {
-    "sourceFiles": 1881,
-    "testFiles": 744,
-    "sourceLines": 278989,
+    "sourceFiles": 1884,
+    "testFiles": 746,
+    "sourceLines": 279389,
     "largestDirectories": [
       {
         "directory": "src",
-        "files": 1637
+        "files": 1639
       },
       {
         "directory": "scripts",
@@ -562,7 +562,7 @@
       },
       {
         "directory": "e2e",
-        "files": 91
+        "files": 92
       },
       {
         "directory": "packages",
@@ -589,10 +589,10 @@
   "analysisNotes": "Deep game project with renderer build, Electron path, visual/gameplay gates, assets, and stable local/deployed demo flow.",
   "git": {
     "branch": "main",
-    "head": "6ecf3544",
-    "lastCommitDate": "2026-12-06T03:37:59+02:00",
-    "lastCommitSubject": "Merge origin/main; refresh the repo model",
-    "commitCount": 3129,
+    "head": "be350c39",
+    "lastCommitDate": "2026-12-06T04:12:10+02:00",
+    "lastCommitSubject": "Refresh the repo model",
+    "commitCount": 3149,
     "remote": "https://github.com/BorisThoris/memory-dungeon"
   },
   "readme": {
