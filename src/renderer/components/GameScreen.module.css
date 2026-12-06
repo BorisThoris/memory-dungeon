@@ -733,6 +733,13 @@
     color: var(--margin-gold);
 }
 
+/* The pause line under a pad (SR-C2): the Menu and B glyphs, then the word. */
+.padPrompt {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+}
+
 .shortcutsHelpTip {
     margin: 0.75rem 0 0;
     font-family: var(--margin-heading-font);

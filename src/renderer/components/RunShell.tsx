@@ -52,6 +52,7 @@ import { TILE_SUIT_CATALOG } from '../../shared/tile-suit-rules';
 import { lookingGlassHudTitle } from '../copy/lookingGlassBeat';
 import { lookingGlassMatchesUntilTurn } from '../../shared/looking-glass-rules';
 import type { TileSuit } from '../../shared/contracts';
+import { useGamepadPrompts } from '../input/lastInputDevice';
 
 /** How open the Dread's eye is at a tier: 0 at the first, 1 at the last. */
 const dreadEyeOpen = (tierId: string): number => Math.max(0, DREAD_TIERS.findIndex((tier) => tier.id === tierId)) / Math.max(1, DREAD_TIERS.length - 1);
@@ -555,6 +556,8 @@ const RunShell = ({
         window.addEventListener('keydown', onKeyDown);
         return () => window.removeEventListener('keydown', onKeyDown);
     }, []);
+    // Under a pad the key hints in the titles go (SR-C2): the pad has no 1-9 or P.
+    const padPrompts = useGamepadPrompts();
     const toolKey = (tool: RunShellTool): string | undefined => {
         const action = TOOL_KEY_ACTIONS[visibleTools.indexOf(tool)];
         return action && keyBindings[action] ? keyCodeLabel(keyBindings[action]) : undefined;
@@ -570,7 +573,7 @@ const RunShell = ({
             disabled={tool.disabled}
             key={tool.id}
             onClick={() => chooseTool(tool)}
-            title={compactDock ? undefined : toolKey(tool) && tool.title ? `${tool.title} (${toolKey(tool)})` : tool.title}
+            title={compactDock ? undefined : !padPrompts && toolKey(tool) && tool.title ? `${tool.title} (${toolKey(tool)})` : tool.title}
             type="button"
         >
             <span className={styles.toolGlyph}>{tool.glyph}</span>
@@ -1125,7 +1128,7 @@ const RunShell = ({
                         className={`${styles.tool} ${styles.toolPause}`}
                         data-testid="game-toolbar-main-menu"
                         onClick={onPause}
-                        title={tr.s("Pause (P / Esc)")}
+                        title={padPrompts ? tr.s("Pause") : tr.s("Pause (P / Esc)")}
                         type="button"
                     >
                         <span className={styles.toolGlyph}>

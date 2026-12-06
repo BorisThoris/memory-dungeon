@@ -25,7 +25,8 @@ export const OVERLAY_MODAL_EXIT_MS = 160;
 
 interface OverlayModalProps {
     title: string;
-    subtitle?: string;
+    /** A line under the title; a node so a prompt can carry controller glyphs (SR-C2). */
+    subtitle?: ReactNode;
     children?: ReactNode;
     actions: ModalAction[];
     /** Optional stable hook for e2e (applied to the dialog surface). */

@@ -1,0 +1,34 @@
+/* Controller glyphs (SR-C2). Sized in em so a glyph follows the text it stands in for, with a floor (24px)
+   that stays legible on a 7-inch screen (SR-C5). */
+.glyph {
+    display: inline-block;
+    width: max(1.6em, 24px);
+    height: max(1.6em, 24px);
+    vertical-align: middle;
+    flex: none;
+    overflow: visible;
+}
+
+.letter {
+    fill: currentColor;
+    font-family: inherit;
+    font-size: 13px;
+    font-style: normal;
+    font-weight: 700;
+}
+
+.small {
+    fill: currentColor;
+    font-family: inherit;
+    font-size: 9.5px;
+    font-style: normal;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+
+.group {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3em;
+    vertical-align: middle;
+}
