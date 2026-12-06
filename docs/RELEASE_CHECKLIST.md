@@ -39,7 +39,7 @@ achievement on the Partner site or shoot a trailer.
 | Rich Presence publishes what the player is doing, and clears when the run ends | done | the repository | `src/shared/rich-presence.ts` |
 | The save file sits at one stable path per platform, ready for Auto-Cloud | done | the repository | `src/shared/save-location.ts` |
 | The Partner-site rows are generated from what the game awards and broadcasts | done | the repository | `scripts/steam-partner-config.ts` |
-| The 20 achievement API names exist on the Partner site | **not done** | a person | Stats & Achievements. `yarn steam:partner-config` prints the rows, titles and descriptions to paste. |
+| Every achievement API name exists on the Partner site | **not done** | a person | Stats & Achievements. `yarn steam:partner-config` prints the rows, titles and descriptions to paste. |
 | The `#Status_*` localization tokens are defined on the Partner site | **not done** | a person | `yarn steam:partner-config` prints them. Until they exist, friends see the raw token instead of a sentence. |
 | The Auto-Cloud rows are entered on the Partner site | **not done** | a person | Run `yarn steam:cloud-config` — it prints the rows to copy in. |
 | Ship with `VITE_FEATURE_CLOUD_SAVE=1` once Auto-Cloud is live | **not done** | a person | The flag is off by default so a half-configured app never claims cloud saves. |
@@ -84,11 +84,10 @@ achievement on the Partner site or shoot a trailer.
 |---|---|---|---|
 | Store page copy, capsule art and trailer | **not done** | a person | Valve reviews the page separately from the build, and it takes them days. |
 | Every player-facing sentence lives in a copy module, not inside a component | done | the repository | `scripts/copy-locality.ts` |
+| A native speaker has reviewed every language the store page lists | **not done** | a person | Seven ship (`SHIPPING_LOCALES` in `src/shared/i18n.ts`): English and six machine drafts with no native review. List only reviewed languages. |
 
 ## Open decisions
 
 | Item | State | Owner | Where |
 |---|---|---|---|
-| Which languages, if any | **undecided** | a decision | Every player-facing sentence is already in a copy module, so this is purely a question of budget. |
 | Whether crash reports should ever leave the machine | **undecided** | a decision | Today they stay on disk. Sending them needs a backend and a consent flow. |
-| Whether to move Electron past 41 | **undecided** | a decision | A release-sized change on its own. Electron 41.10.7 is the newest 41, and eight advisories in it are fixed only from 42: they reach the desktop build, not the web or Play builds (`scripts/audit-summary.mjs`). |
