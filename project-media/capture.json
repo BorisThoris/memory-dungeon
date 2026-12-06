@@ -1,6 +1,6 @@
 {
   "slug": "memory-dungeon",
-  "capturedAt": "2026-12-06T17:19:57.065Z",
+  "capturedAt": "2026-12-06T22:55:19.606Z",
   "source": "deployment",
   "url": "https://memory-dungeon-git.pages.dev/",
   "recipe": {
@@ -41,7 +41,7 @@
       "file": "card.jpg",
       "width": 1600,
       "height": 900,
-      "bytes": 103894,
+      "bytes": 104017,
       "status": "captured",
       "stats": {
         "mean": 22,
@@ -59,7 +59,7 @@
       "file": "desktop.jpg",
       "width": 1440,
       "height": 900,
-      "bytes": 101622,
+      "bytes": 101815,
       "status": "captured",
       "stats": {
         "mean": 23,
@@ -77,10 +77,10 @@
       "file": "mobile.jpg",
       "width": 430,
       "height": 932,
-      "bytes": 58682,
+      "bytes": 58704,
       "status": "captured",
       "stats": {
-        "mean": 26,
+        "mean": 27,
         "std": 19,
         "dark": 0.01,
         "light": 0,
@@ -95,10 +95,10 @@
       "file": "full.jpg",
       "width": 1440,
       "height": 900,
-      "bytes": 88514,
+      "bytes": 88267,
       "status": "captured",
       "stats": {
-        "mean": 22,
+        "mean": 23,
         "std": 12,
         "dark": 0,
         "light": 0,
@@ -113,7 +113,7 @@
       "file": "og.jpg",
       "width": 1200,
       "height": 630,
-      "bytes": 86952,
+      "bytes": 86906,
       "status": "captured",
       "stats": {
         "mean": 23,
