@@ -1,6 +1,10 @@
 # Steam demo cycle: research and repo-grounded plan
 
 **Date:** 2026-09-01
+**Status (2026-12-06):** a dated research snapshot. The statements about this repository (§0, §3, the
+before-state in §4 and the plan in §5) describe `828190e` and are not maintained. `main` compiles, and only
+Classic and Pass and Play ship. Open release work is in `product/STEAM_RELEASE_PLAN_2026-11-27.md`.
+
 **Method:** fan-out web research (5 angles, 18 sources fetched, 89 claims extracted, 25 put through
 3-vote adversarial verification, 15 killed) plus direct verification against this repository at
 `828190e`. Every repo claim below was checked by reading the code, not by trusting prior review notes.
@@ -162,6 +166,9 @@ borrowed research, and its fix needs playtesting.
 ## 3. Where this repository actually stands
 
 ### 3.1 `main` does not compile — blocking
+
+> **Resolved (checked 2026-12-06).** `yarn typecheck` passes and `side-room-rules.ts` is gone. The text
+> below is the 2026-09-01 finding.
 
 `828190e "chore: apply pending gameplay and UX state work"` half-applied a "route everything through
 typed gameplay-core commands" migration: callers were rewritten, the modules they call were not.

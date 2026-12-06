@@ -326,7 +326,7 @@ export const RELEASE_CHECKLIST: readonly ReleaseChecklistItem[] = [
     },
     {
         id: 'achievements-on-partner-site',
-        label: 'The 20 achievement API names exist on the Partner site',
+        label: 'Every achievement API name exists on the Partner site',
         note: 'Stats & Achievements. `yarn steam:partner-config` prints the rows, titles and descriptions to paste.',
         owner: 'person',
         section: 'Steamworks'
@@ -374,23 +374,16 @@ export const RELEASE_CHECKLIST: readonly ReleaseChecklistItem[] = [
         section: 'Store'
     },
     {
-        id: 'localization',
-        label: 'Which languages, if any',
-        note: 'Every player-facing sentence is already in a copy module, so this is purely a question of budget.',
-        owner: 'decision',
-        section: 'Open decisions'
+        id: 'locale-native-review',
+        label: 'A native speaker has reviewed every language the store page lists',
+        note: 'Seven ship (`SHIPPING_LOCALES` in `src/shared/i18n.ts`): English and six machine drafts with no native review. List only reviewed languages.',
+        owner: 'person',
+        section: 'Store'
     },
     {
         id: 'crash-upload',
         label: 'Whether crash reports should ever leave the machine',
         note: 'Today they stay on disk. Sending them needs a backend and a consent flow.',
-        owner: 'decision',
-        section: 'Open decisions'
-    },
-    {
-        id: 'electron-major',
-        label: 'Whether to move Electron past 41',
-        note: 'A release-sized change on its own. Electron 41.10.7 is the newest 41, and eight advisories in it are fixed only from 42: they reach the desktop build, not the web or Play builds (`scripts/audit-summary.mjs`).',
         owner: 'decision',
         section: 'Open decisions'
     }

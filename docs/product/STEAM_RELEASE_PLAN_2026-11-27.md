@@ -83,7 +83,7 @@ are marked **checked**.
 |---|---|
 | SR-D1 | **No CI.** `.github/workflows/` holds only the project-meta jobs. Add a workflow on the self-hosted WSL runners (labels `self-hosted, Linux, X64, wsl`, already serving BBeats) for `typecheck`, `vitest run`, `gate:systems` and `ai:model:check` on pushes to `main`. Keep it light while BBeats jobs run. |
 | SR-D2 | A packaged smoke test in the isolated window station (the `scripts/qa-steam-shell.mjs` pattern from Ringer 3D): the `dir` build starts, a run reaches floor 2, the save is written, the crash log is empty. Record each pass in `docs/qa/steam-package-smoke-checklist.md`. Time the "Dealing the board" loading screen on a cold start: it waits for every asset (`preloadRunAssets.ts`), and on 2026-11-27 four of five playtest runs on the VM's dev server timed out on it at 30 s (`startClassicFromMenu`). The 2026-11-18 audit blamed a dev-server stall for the same kind of hang; the packaged build on a Deck-class machine has not been timed. |
-| SR-D3 | Reconcile the stale docs in one pass: `STEAM_READINESS.md` (17 achievements, "no second language", Electron 41), `RELEASE_CHECKLIST.md` (20 achievements, "languages undecided"), `LEADERBOARDS_DEFERRAL.md` (deferred, though a global record ships), `STEAM_DEMO_CYCLE.md` §3.1 ("main does not compile"; check it). |
+| SR-D3 | **Done 2026-12-06.** Reconcile the stale docs in one pass: `STEAM_READINESS.md` (17 achievements, "no second language", Electron 41), `RELEASE_CHECKLIST.md` (20 achievements, "languages undecided"), `LEADERBOARDS_DEFERRAL.md` (deferred, though a global record ships), `STEAM_DEMO_CYCLE.md` §3.1 ("main does not compile"; check it). |
 | SR-D4 | `Settings.debugFlags` (board reveal) can be set by an imported save: strip it on import in release builds. `?combo2=1` and `?pace=fast` reach only the web build (`app://` never sees them): fine, but say so in a comment. |
 | SR-D5 | A release rollback recipe: Steam branch `beta` for each candidate, `default` only after the smoke test; keep the previous build id to set live again. |
 
@@ -92,7 +92,7 @@ are marked **checked**.
 | ID | What |
 |---|---|
 | SR-E1 | A `THIRD_PARTY_NOTICES` file in the build: fonts (OFL), Kenney (CC0), ACE-Step (MIT, `third_party/ACE-Step-1.5/LICENSE`), Electron/Chromium notices; fill `scripts/audio-pipeline/samples/ATTRIBUTION.template.txt` or delete it. Settings > About already credits some of these (`copy/aboutCopy.ts`). |
-| SR-E2 | `privacy.html` covers the Steam build: what the global record or Steam leaderboards send, local crash logs, Steam Cloud. |
+| SR-E2 | **Done 2026-12-06** (live once the site is deployed). `privacy.html` covers the Steam build: what the global record or Steam leaderboards send, local crash logs, Steam Cloud. |
 | SR-E3 | Native review of each locale listed on the store (O6); the store page lists only reviewed languages, since review checks every listed language. |
 | SR-E4 | No cognitive-benefit claims anywhere (the Lumosity FTC case, noted in `MARKET_SIMILAR_GAMES_RESEARCH.md`). The tagline "Test your mind" is fine; "train your memory" is not. |
 

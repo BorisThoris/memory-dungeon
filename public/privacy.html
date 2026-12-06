@@ -52,7 +52,7 @@
     <body>
         <main>
             <h1>Memory Dungeon privacy policy</h1>
-            <p class="updated">Last updated 16 November 2026. This covers the game on the web, the Android app (which opens the same web game) and the desktop game on Steam.</p>
+            <p class="updated">Last updated 6 December 2026. This covers the game on the web, the Android app (which opens the same web game) and the desktop game on Steam.</p>
 
             <h2>No account, no tracking</h2>
             <p>
@@ -61,38 +61,65 @@
 
             <h2>Your saves stay on your device</h2>
             <p>
-                Your runs, records, collection, settings and progress are stored in your browser's or the app's local storage on your device. They are not
-                sent anywhere. Clearing the app's data, or the site's data in your browser, deletes them.
+                Your runs, records, collection, settings and progress are stored on your device: in your browser's storage on the web and on Android,
+                and in files on your computer in the Steam game. Apart from the cases described below, they are not sent anywhere. Clearing the app's
+                data, or the site's data in your browser, deletes them on the web and Android. A file you export yourself goes only where you put it.
             </p>
 
             <h2>The desktop game on Steam</h2>
             <p>
-                The desktop game keeps the same things in a save file in its own folder on your computer (on Windows, under
-                <code>%APPDATA%\Memory Dungeon</code>), with a few backups of it. If the game crashes, it writes a short crash report to a log folder beside
-                the save so you can send it with a bug report if you choose; it is never sent on its own.
+                The desktop game keeps its save file in its own folder on your computer (on Windows, under <code>%APPDATA%\Memory Dungeon</code>). If
+                it cannot read a save and you choose to start again, it keeps up to five copies of such files beside it.
             </p>
             <p>
-                Steam, run by Valve, starts the game and records the achievements you unlock. If Steam Cloud is turned on for the game, Steam copies the save
-                file to your Steam account so it follows you to another computer; that copy is held by Valve under
+                If the game crashes, it writes a short crash report to a <code>crash-logs</code> folder beside the save: the time, the game version, the
+                platform and the error, with your user name removed from file paths. It keeps the ten newest. Crash reports are never sent on their own;
+                you can attach one to a bug report if you choose.
+            </p>
+            <p>
+                Steam is run by Valve. The game tells Steam which achievements you unlock, and what you are doing (in the menus, or in a run and on
+                which floor), which Steam can show to your friends. The game sends no scores to Steam leaderboards.
+            </p>
+            <p>
+                If Steam Cloud is turned on for the game, Steam copies the save file to your Steam account so your profile follows you to another
+                computer. Crash reports are not copied. That copy is held by Valve under
                 <a href="https://store.steampowered.com/privacy_agreement/">Valve's privacy policy</a>. You can turn Steam Cloud off for the game in its
                 Steam properties.
             </p>
 
             <h2>The global record</h2>
             <p>
-                The main menu shows one global record: the best score anyone has set, with the nickname they chose. When a run beats it, the game offers to
-                put your score on it under a nickname you type. This is optional. If you agree, the nickname and score are sent to the game's record service and
-                shown publicly to every player until someone beats them. Only the current record is kept; a beaten record is replaced and not stored.
+                The web, Android and Steam games show one global record: the best score submitted, with the nickname its player chose. To show it, the
+                game asks the record service for it from the main menu and the results screen, whether or not you ever submit a score. Like any web
+                request, this shows the service your IP address.
             </p>
             <p>
-                To stop a submission being abused, the record service keeps the IP address it came from, with a count, for up to one hour, and then deletes
-                it. The IP address is used for nothing else and is not shared.
+                When a run beats the record, the game offers to put your score on it under a nickname you type. This is optional. If you agree, the game
+                sends the nickname and the score, plus the floor reached, the run's share code (which rebuilds the same boards) and the game's rules
+                version, so that a forged score can be spotted. The record's nickname and score are shown publicly to every player until someone beats
+                them.
+            </p>
+            <p>
+                The service also keeps a log of the last 500 submissions, including ones that did not take the record: the time, nickname, score, the
+                details above and a short code made from your IP address. The same address always gives the same code, so it is not anonymous. Only the
+                developer can read the log. An entry stays until 500 newer submissions have pushed it out.
+            </p>
+            <p>
+                To stop abuse, the service also keeps the IP address a submission came from, with a count, for one hour. It is deleted when the next
+                submission arrives after that hour.
+            </p>
+
+            <h2>If you write to us</h2>
+            <p>
+                "Report a problem" opens a draft in your own mail app with the game's rules version, your platform, language, screen size and browser
+                version filled in. Nothing is sent unless you send it, and what you send is used to answer you and fix the problem.
             </p>
 
             <h2>Who sees your data</h2>
             <p>
-                Nobody else gets it. The data above is not sold or shared with third parties. The game and the record service are hosted on Cloudflare, which
-                processes the requests to serve them. All of it is sent over an encrypted (HTTPS) connection.
+                It is not sold or shared for advertising. The public sees the global record, Valve handles what goes to Steam, and the game and the
+                record service are hosted on Cloudflare, which processes the requests to serve them. Requests to the game's website and record service
+                use an encrypted (HTTPS) connection.
             </p>
 
             <h2>Children</h2>
@@ -100,7 +127,7 @@
 
             <h2>Removing your nickname</h2>
             <p>
-                To have your nickname taken off the global record, or with any question about this policy, write to
+                To have your nickname taken off the global record, to ask about the submission log, or with any question about this policy, write to
                 <a href="mailto:modaxxx009@yahoo.com">modaxxx009@yahoo.com</a>.
             </p>
 

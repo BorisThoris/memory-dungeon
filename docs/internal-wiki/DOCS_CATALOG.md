@@ -38,7 +38,7 @@
 | [GAME_MECHANICS_PLAN.md](../GAME_MECHANICS_PLAN.md) | Planning / roadmap notes |
 | [HOOK_AND_DEPTH_TASKS.md](../HOOK_AND_DEPTH_TASKS.md) | Hook + depth backlog |
 | [IDEAS_AUDITS.md](../IDEAS_AUDITS.md) | Idea audits |
-| [LEADERBOARDS_DEFERRAL.md](../LEADERBOARDS_DEFERRAL.md) | Leaderboards deferral rationale |
+| [LEADERBOARDS_DEFERRAL.md](../LEADERBOARDS_DEFERRAL.md) | The shipped global record, and why ranked leaderboards are deferred |
 | [MARKET_SIMILAR_GAMES_RESEARCH.md](../MARKET_SIMILAR_GAMES_RESEARCH.md) | Market / comps research |
 | [MEMORY_DUNGEON_PROJECT_REPORT.md](../MEMORY_DUNGEON_PROJECT_REPORT.md) | Current project report for the Windows-first Electron desktop game |
 | [MUTATORS.md](../MUTATORS.md) | Mutator reference checklist |

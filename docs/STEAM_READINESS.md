@@ -6,7 +6,8 @@ file in the same change that moves a row.
 
 The neighbouring documents cover other ground: `STEAM_DEMO_CYCLE.md` is the demo-scoping research
 and the demo/full content matrix, `MARKET_SIMILAR_GAMES_RESEARCH.md` the genre comparables. This
-file is only about whether the build clears a launch checklist.
+file is only about whether the build clears a launch checklist. The open release work is listed in
+`product/STEAM_RELEASE_PLAN_2026-11-27.md`.
 
 ## Platform surface
 
@@ -17,11 +18,13 @@ file is only about whether the build clears a launch checklist.
 | Every other resolution | **Verified** at 1440x900, 1024x768, 834x1112, 390x844 and 812x375 by the same contract. | `e2e/ui-fit-contract.spec.ts` |
 | Window size and position | **Done.** Restored across launches, clamped back onto a display that still exists, and never stored below the size floor. | `src/main/window-bounds.ts`, `src/main/index.ts` |
 | Window modes | **Partial.** Windowed and fullscreen, switchable from Settings and remembered. There is no separate borderless mode; on Windows and Linux Electron's fullscreen is already borderless, so the gap is a macOS one. | `src/main/ipc.ts`, `src/main/startup-display-mode.ts` |
-| Steam achievements | **Done.** Seventeen, each mapped to a Partner API Name, and switched off in the demo flavour on Valve's own recommendation. | `src/shared/achievements.ts`, `src/main/steam.ts` |
+| Steam achievements | **Done in code.** Thirty-one (`ACHIEVEMENT_IDS`), each mapped to a Partner API Name, and meant to be off in the demo flavour on Valve's own recommendation (see SR-A1 in the release plan). The Partner-site rows are not entered yet. | `src/shared/achievements.ts`, `src/main/steam.ts` |
 | Steam cloud saves | **Ready to switch on.** Auto-Cloud needs no code in the game, so what was missing was a path that will not drift and a decision about what must not sync. `yarn steam:cloud-config` prints the Partner-site rows from the same constant the save is written with; crash logs are explicitly excluded. `VITE_FEATURE_CLOUD_SAVE=1` at packaging time makes the Settings copy match, and should only be set once the rows are actually saved. | `src/shared/save-location.ts`, `scripts/steam-cloud-config.ts` |
-| Localization | **Not implemented, but scoped.** Copy is centralised in `src/renderer/copy/` and the shared catalogs, which is the expensive half. `yarn audit:copy-locality` counts what is still hardcoded in components — **54**, down from 67 — and a gated baseline stops it growing. No lookup layer and no second language yet. | `scripts/copy-locality.ts` |
+| Localization | **Seven languages ship:** `en`, `zh-Hans`, `ru`, `es`, `pt-BR`, `de`, `fr` (`SHIPPING_LOCALES`, catalogs in `src/locales/`). The six translations are machine drafts with no native-speaker review. A test fails on a missing or stale key, and `yarn audit:copy-locality` holds hardcoded component copy at zero. | `src/shared/i18n.ts`, `src/shared/i18n-catalog.test.ts`, `scripts/copy-locality.ts` |
 | Rich Presence | **Done.** A run publishes its mode and floor; anything else reads as in the menus. Pushed only when it changes, never awaited, and a no-op outside Steam. The `#Status_*` tokens still need defining on the Partner site — until then Steam has nothing to render them with. | `src/shared/rich-presence.ts`, `src/renderer/hooks/useRichPresence.ts` |
 | Crash reporting | **Local.** Uncaught throws, unhandled rejections, renderer deaths and helper-process deaths write a bounded, redacted record beside the save; the ten newest are kept and the next launch reports how many are waiting. Nothing is sent anywhere — there is no backend and transmitting would need consent. | `src/main/crash-log.ts`, `src/main/crash-reporter.ts` |
+| Global record | **Ships, desktop included.** One public best score with a nickname, submitted only by choice; client-reported. Steam leaderboards are not implemented. | `src/renderer/records/globalRecord.ts`, `leaderboard/`, `LEADERBOARDS_DEFERRAL.md` |
+| Privacy policy | **Written** for web, Android and Steam; it reaches players when the site is next deployed. | `public/privacy.html` |
 | Store page metadata | **Out of repository.** Tracked on the Partner site. | — |
 | Colour-blind safety | **Done for the two palettes that carry rules, plus a non-colour channel for traits.** Each trait draws a distinct mark (shape and count) on its rail, listed in the Codex and spoken in the tile's accessible label. The trait palette and the trait interaction-lane colours are each gated against protanopia, deuteranopia and tritanopia. | `src/shared/color-vision.ts`, `tile-trait-palette.test.ts`, `tileBoardReadability.test.ts` |
 
@@ -32,38 +35,19 @@ Counts a player can actually reach, not counts declared somewhere:
 | Axis | Count | Note |
 |---|---|---|
 | Modes | 1 | Classic Run; Pass and Play is a shared game of the same rules on one device |
-| Mutators | 12 | one full endless cycle |
-| Floor archetypes | 11 | |
-| Achievements | 17 | all of them fall out of playing Classic |
+| Mutators | 13 | `MUTATOR_IDS`; the endless cycle is 12 floors |
+| Floor archetypes | 17 | `FLOOR_ARCHETYPE_IDS` |
+| Achievements | 31 | `ACHIEVEMENT_IDS` |
 
 ## Dependency advisories
 
-`yarn gate:security` runs `yarn audit` through `scripts/audit-summary.mjs`. It reported **64**
-advisories; it now reports **30**, and none of the remaining ones reach a shipped build.
+`yarn gate:security` runs `yarn audit` through `scripts/audit-summary.mjs`. It fails if **any** advisory
+reaches a runtime dependency, and separately if the build-only count grows past
+`BUILD_ONLY_ADVISORY_BASELINE` (10) in that script, whose comments record why each remaining one is there.
+Raising the baseline should be a decision written down there.
 
-What was fixed, and why each mattered:
-
-| Change | Why |
-|---|---|
-| electron 41.1.0 -> 41.10.7 | Two advisories patched in 41.2.1. Same major, so no API risk. |
-| `**/fast-uri` -> 3.1.7 | Six advisories via `electron-store > conf > ajv`, which validates the save file. 3.1.4 patches them and stays inside ajv's `^3.0.1`, so no major bump. |
-| `**/@xmldom/xmldom` -> 0.8.15 | Reached the renderer through `pixi.js`. Patch-level move inside 0.8.x. |
-| `axios` resolution 1.16.0 -> 1.20.0 | Nine advisories. The pin was added to fix an older one and had become the thing holding the fix back. |
-| `**/fflate` -> 0.8.3 | Appeared upstream under `@types/three` after the baseline was set, and the ratchet caught it. Types-only, so it never shipped; fixed rather than absorbed into a higher baseline. |
-| wait-on 9.0.4 -> 9.1.0 | Dev-only; its newer range wants the patched axios. |
-
-The 30 that remain all sit under `eslint`, `vite`, `electron-builder`, `depcheck`, `concurrently`,
-`svgo` and `@vitejs/plugin-react` — build-time tools that never ship. Two runtime packages,
-`electron-store` and `pixi.js`, used to appear in that list and no longer do.
-
-The gate now says which is which. It fails if **any** advisory reaches a runtime dependency, and
-separately if the build-only count grows past a recorded baseline of 30. Before, it failed on any
-advisory at all, so it failed permanently, so nobody ran it — which is how 64 accumulated behind a
-red light. Lower the baseline whenever a bump clears some; raising it should be a decision written
-down in `scripts/audit-summary.mjs` rather than a shrug.
-
-Electron itself is **not** on the newest major (44). Moving three majors is a release-sized change
-and is not what a colour-palette or crash-log pass should be dragging along.
+Electron is 42.11.16 (`package.json`). It is a devDependency, so its advisories count as build-only even
+though it ships in the desktop build.
 
 ## What the gates actually prove
 
@@ -102,9 +86,8 @@ hides it, which is worth knowing before trusting a green CI badge.
 - **Cloud saves.** The configuration is derived and the exclusions are decided, but nobody has
   entered the rows on the Partner site or packaged a build with the flag on, so no save has ever
   actually round-tripped between two machines. That is the step that proves it.
-- **Localization.** Needs a decision on languages before the copy layer is worth building; the cost
-  is in extracting the strings, not in the plumbing. Copy is already largely centralised in
-  `src/renderer/copy/` and `src/shared/mechanics-encyclopedia.ts`, which is the hard part done.
+- **Translation review.** The six non-English catalogs need a native speaker before their languages are
+  listed on the store.
 - **Rich Presence tokens.** The game sends `#Status_Menu`, `#Status_Run` and `#Status_Endless`.
   Those are localization keys; until they exist on the
   Partner site under Application > Rich Presence, Steam receives them and displays nothing.
