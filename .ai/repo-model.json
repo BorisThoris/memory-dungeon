@@ -1407,8 +1407,8 @@
     {
       "path": "docs/product/STEAM_RELEASE_PLAN_2026-11-27.md",
       "category": "documentation",
-      "bytes": 22822,
-      "sha256": "473b9c702f285d4f03eb713a576fa783a9c9fa92e088b66820d7c91782d96a49"
+      "bytes": 23317,
+      "sha256": "f4784ca9c0702eac29bdea82ce0fd7543488e7599d356e8e31a3d3c347cc93e2"
     },
     {
       "path": "docs/product/STEAM_ROLLBACK.md",
@@ -17397,14 +17397,14 @@
     {
       "path": "src/shared/content-lock.test.ts",
       "category": "test",
-      "bytes": 3923,
-      "sha256": "3ab24ba9b1c7656e5ae19dbf6d29ac05834309b7d1e673280649483a3b98cdbc"
+      "bytes": 4462,
+      "sha256": "cbe3bcc21c47c9f681580f90318662a340ae2ad32417cec6a2f90fa81468810e"
     },
     {
       "path": "src/shared/content-lock.ts",
       "category": "source",
-      "bytes": 2863,
-      "sha256": "794a6d74a863dafa3aab89bbd6da29eb9bdfb3ba466a92f91f3e4b39f2605580"
+      "bytes": 3111,
+      "sha256": "e5ab8b2ccd45e86810908e9f20450bfe2f6ae482bc9ce7e8d7b989cb784e7530"
     },
     {
       "path": "src/shared/content-security-policy.test.ts",
@@ -43264,7 +43264,7 @@
       "path": "src/shared/content-lock.test.ts",
       "layer": "shared",
       "role": "test",
-      "lineCount": 88,
+      "lineCount": 99,
       "imports": [
         "file:src/shared/content-lock-state.ts",
         "file:src/shared/content-lock.ts",
@@ -43280,7 +43280,7 @@
       "path": "src/shared/content-lock.ts",
       "layer": "shared",
       "role": "production",
-      "lineCount": 77,
+      "lineCount": 80,
       "imports": [
         "file:src/shared/content-lock-state.ts",
         "file:src/shared/contracts.ts"
@@ -77406,8 +77406,8 @@
       "name": "activateContentLockFromEnv",
       "kind": "value",
       "file": "src/shared/content-lock.ts",
-      "line": 72,
-      "endLine": 76
+      "line": 75,
+      "endLine": 79
     },
     {
       "id": "symbol:src/shared/content-lock.ts#BuildFlavour",
@@ -77430,8 +77430,8 @@
       "name": "createContentLock",
       "kind": "value",
       "file": "src/shared/content-lock.ts",
-      "line": 60,
-      "endLine": 69
+      "line": 63,
+      "endLine": 72
     },
     {
       "id": "symbol:src/shared/content-lock.ts#DEMO_MODE_IDS",
@@ -77470,8 +77470,8 @@
       "name": "FULL_GAME_LEDGER",
       "kind": "value",
       "file": "src/shared/content-lock.ts",
-      "line": 49,
-      "endLine": 53
+      "line": 52,
+      "endLine": 56
     },
     {
       "id": "symbol:src/shared/content-lock.ts#getActiveContentLock",
@@ -77486,16 +77486,16 @@
       "name": "getDemoMutatorPool",
       "kind": "value",
       "file": "src/shared/content-lock.ts",
-      "line": 56,
-      "endLine": 56
+      "line": 59,
+      "endLine": 59
     },
     {
       "id": "symbol:src/shared/content-lock.ts#getFullGameLedger",
       "name": "getFullGameLedger",
       "kind": "value",
       "file": "src/shared/content-lock.ts",
-      "line": 58,
-      "endLine": 58
+      "line": 61,
+      "endLine": 61
     },
     {
       "id": "symbol:src/shared/content-lock.ts#isDemoBuild",
