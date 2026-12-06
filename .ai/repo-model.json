@@ -3,8 +3,8 @@
   "generator": "scripts/ai-repo-model.mjs",
   "repository": {
     "name": "memory-dungeon",
-    "trackedFileCount": 3772,
-    "codeFileCount": 1589,
+    "trackedFileCount": 3776,
+    "codeFileCount": 1590,
     "exportedSymbolCount": 5190,
     "contentItemCount": 16,
     "mechanicCount": 95,
@@ -927,8 +927,8 @@
     {
       "path": "docs/internal-wiki/DOCS_CATALOG.md",
       "category": "documentation",
-      "bytes": 23927,
-      "sha256": "6bbe06ae13630e1f1f10df4a6ee4f64397d87ae4a279ccbcc5a3557dd5faae9b"
+      "bytes": 24158,
+      "sha256": "bfab2bafc0c7854db7343daaa7edc443e8501929118c5d6758d55ef817ca7595"
     },
     {
       "path": "docs/internal-wiki/E2E_AND_QA.md",
@@ -1407,8 +1407,14 @@
     {
       "path": "docs/product/STEAM_RELEASE_PLAN_2026-11-27.md",
       "category": "documentation",
-      "bytes": 16867,
-      "sha256": "adb980c131337551fb0bf222d952969e787ca6660714ac5e8fe91d5acc2c5eaa"
+      "bytes": 17920,
+      "sha256": "23c3fba752653bbdba4d122eb1075174ef0ec6c042bae388cc03c69b327ff9c1"
+    },
+    {
+      "path": "docs/product/STEAM_ROLLBACK.md",
+      "category": "documentation",
+      "bytes": 2749,
+      "sha256": "133c7bd701bbbf5bc7d1d22f9091a7f09d9d94b1ddb4b78060ddf0cd15d9720a"
     },
     {
       "path": "docs/product/steam-audit-2026-10-22/all-checkboxes.csv",
@@ -2650,7 +2656,7 @@
       "path": "docs/system-diagrams/README.md",
       "category": "documentation",
       "bytes": 33563,
-      "sha256": "421dd8933aa52d327e2d6f7213d1662fc50a0e811a5fbe34705ccf96aa5cfe32"
+      "sha256": "eda453e2545f65ea92034888925ea172b45a6ab43ff412927f42d778ea9cedd5"
     },
     {
       "path": "docs/THESIS_THE_ADDICTIVE_LOOP.md",
@@ -4671,8 +4677,8 @@
     {
       "path": "package.json",
       "category": "configuration",
-      "bytes": 36013,
-      "sha256": "fa3405c8cf596cc2a32e6a46b6324ff2c00cc15aaf5bc7c080dd418ed27064d4"
+      "bytes": 36484,
+      "sha256": "1084f5b9695b68de25591b7912ae9d44b481f8ad61eede08d5e7cc875c70b3ce"
     },
     {
       "path": "packages/notifications/package.json",
@@ -5163,8 +5169,8 @@
     {
       "path": "scripts/audio-pipeline/README.md",
       "category": "script",
-      "bytes": 22827,
-      "sha256": "3a6dad6386e79567464a40413384b71fae98b2ee04546ac22f30fddf68667603"
+      "bytes": 22925,
+      "sha256": "a10cb053a1a2217edca0942e4f5ab4f91374e14742e022c481de19b6b0eb120a"
     },
     {
       "path": "scripts/audio-pipeline/reference-audio/README.md",
@@ -5175,8 +5181,8 @@
     {
       "path": "scripts/audio-pipeline/RIGHTS.md",
       "category": "script",
-      "bytes": 2053,
-      "sha256": "17d28642a047e733966969033613adaa621648d08ae772712893d1aebcb03c6d"
+      "bytes": 2094,
+      "sha256": "e5b638e17d86919f719662b398231d16b4eb649d2d1dd725d9772a226ac21190"
     },
     {
       "path": "scripts/audio-pipeline/run-ace-batch.mjs",
@@ -5215,16 +5221,10 @@
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
-      "path": "scripts/audio-pipeline/samples/ATTRIBUTION.template.txt",
-      "category": "script",
-      "bytes": 600,
-      "sha256": "449e7d29d77e60e97eda6c9c71f3fbe560d453f7c5741061e53c8ea77c7afc62"
-    },
-    {
       "path": "scripts/audio-pipeline/samples/README.md",
       "category": "script",
-      "bytes": 425,
-      "sha256": "33216066f4bc5c2a0286d432d1f915165a9a1aaeafc116a5d846efcdd0d3dc98"
+      "bytes": 492,
+      "sha256": "6f75edd0c4d8fe9d5041e1e82d99bd3ecdb3f1158ad395b41a7c2303f88b1336"
     },
     {
       "path": "scripts/audio-pipeline/setup-audio-env.ps1",
@@ -6307,6 +6307,12 @@
       "sha256": "e2fa0609efeb471b3db6352f027e9a777e30495cc79aebf8708618f21c566383"
     },
     {
+      "path": "scripts/steam-depot.mjs",
+      "category": "script",
+      "bytes": 11207,
+      "sha256": "2dbef4551a721c3f0fc1192c13c5fa2ac8ed7af435d7b50eeb4af5d427be605c"
+    },
+    {
       "path": "scripts/steam-partner-config.ts",
       "category": "script",
       "bytes": 2554,
@@ -6347,6 +6353,12 @@
       "category": "script",
       "bytes": 8330,
       "sha256": "7095350cb37a0f476e9fd245ce6421788b9f3d58e63b833df55da18777dce5a4"
+    },
+    {
+      "path": "scripts/third-party-notices.mjs",
+      "category": "script",
+      "bytes": 8007,
+      "sha256": "564e19c9772261f0a2187e70f230b6069602c9764286dafb51f90e2eac9ff3d6"
     },
     {
       "path": "scripts/typecheck.mjs",
@@ -19717,6 +19729,12 @@
       "sha256": "b22856455a3f1e8fe2456b85bd2682c77416e344f5e6ddc233397439b10f0dab"
     },
     {
+      "path": "src/shared/steam-depot-script.test.ts",
+      "category": "test",
+      "bytes": 4053,
+      "sha256": "ef3e24ab053424f737327ef7e01589b162b8ceece1e5a18f5ab2fddcef75ab24"
+    },
+    {
       "path": "src/shared/steam-partner-config.test.ts",
       "category": "test",
       "bytes": 2684,
@@ -22589,6 +22607,12 @@
       "category": "other",
       "bytes": 1307,
       "sha256": "fcab4e9f3cb31d4fb84c9d4dc3500ad114c7f45ca3269bd71ea6fb0e0aaf1fc1"
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.md",
+      "category": "other",
+      "bytes": 87686,
+      "sha256": "6be008a95ac6f8510eaae1d4fcd7afe3e84856c29882967215bd11339a858964"
     },
     {
       "path": "tsconfig.e2e.json",
@@ -52529,6 +52553,16 @@
         "file:src/shared/release-checklist.test.ts",
         "file:src/shared/steam-partner-config.test.ts"
       ]
+    },
+    {
+      "id": "file:src/shared/steam-depot-script.test.ts",
+      "path": "src/shared/steam-depot-script.test.ts",
+      "layer": "shared",
+      "role": "test",
+      "lineCount": 75,
+      "imports": [],
+      "exports": [],
+      "testedBy": []
     },
     {
       "id": "file:src/shared/steam-partner-config.test.ts",

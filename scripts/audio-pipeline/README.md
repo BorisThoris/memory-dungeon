@@ -84,7 +84,7 @@ Set `HF_TOKEN` if Hugging Face gates any weights.
 
 Use only **reference or source audio you have the right to use** (your stems, licensed packs, etc.). Generated output may still resemble commercial styles; clear rights and labeling are your responsibility.
 
-See **[RIGHTS.md](RIGHTS.md)** for strategy (text-only vs licensed references vs clearance). **[EVENT_MAP.md](EVENT_MAP.md)** maps Memory Dungeon Web Audio events to procedural vs ACE-Step use. **[PROMPTS.md](PROMPTS.md)** lists rights-safe caption seeds. For CC-BY reference files in `samples/`, use **[samples/ATTRIBUTION.template.txt](samples/ATTRIBUTION.template.txt)**.
+See **[RIGHTS.md](RIGHTS.md)** for strategy (text-only vs licensed references vs clearance). **[EVENT_MAP.md](EVENT_MAP.md)** maps Memory Dungeon Web Audio events to procedural vs ACE-Step use. **[PROMPTS.md](PROMPTS.md)** lists rights-safe caption seeds. No CC-BY reference files are used; if one is ever added to `samples/`, credit it in the sounds section of `scripts/third-party-notices.mjs` (which writes the shipped `THIRD_PARTY_NOTICES.md`) and in Settings > About.
 
 ## Usage
 

@@ -5,4 +5,4 @@ Place short WAV/MP3 references here when using `jobs.example.json` jobs **02** a
 
 Use material you have rights to use. Job **01** needs no samples.
 
-If references are CC-BY, fill out **[ATTRIBUTION.template.txt](ATTRIBUTION.template.txt)** for shipped credits.
+If a reference is CC-BY and its output ships, credit it in the sounds section of `scripts/third-party-notices.mjs` (the shipped `THIRD_PARTY_NOTICES.md`) and in Settings > About.
