@@ -3,7 +3,7 @@
 #
 # Runs on the owner's x64 runner in the WSL VM (Ubuntu-24.04, user gha, Node 22 in /opt/node22 on the
 # service PATH; D:\gha-runners\wsl-runner\README.md). The VM also runs BBeats CI and every agent's builds,
-# so this job is kept light: superseded runs are cancelled, workers are capped below the 16 cores,
+# so this job is kept light: superseded queued runs are dropped, workers are capped below the 16 cores,
 # node_modules stays in the runner's work folder between runs, and meta-bot and docs-only pushes are skipped.
 name: CI
 
@@ -17,9 +17,12 @@ on:
       - 'project.meta.json'
   workflow_dispatch:
 
+# One run at a time. A push while one runs waits; a later push replaces a waiting run (GitHub keeps only the
+# newest pending one), so superseded commits are skipped. The running job is not cancelled: main moves more
+# often than the whole suite takes, and cancelling in progress meant no run ever finished.
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 permissions:
   contents: read

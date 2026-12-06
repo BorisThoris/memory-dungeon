@@ -51,8 +51,8 @@
     {
       "path": ".github/workflows/ci.yml",
       "category": "configuration",
-      "bytes": 4971,
-      "sha256": "4e73c94d6f0a93dc13765e7441e1a81ce3da657a8af10a14f93885fab8550a9e"
+      "bytes": 5285,
+      "sha256": "5d4852b9c9d2f6f642fefdb30b48e2e7a1e054273cf10d12756c555d970105b2"
     },
     {
       "path": ".github/workflows/project-meta-refresh.yml",
