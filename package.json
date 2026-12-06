@@ -135,6 +135,11 @@
     "audit:test-only-modules": "tsx scripts/test-only-modules.ts",
     "steam:cloud-config": "tsx scripts/steam-cloud-config.ts",
     "steam:partner-config": "tsx scripts/steam-partner-config.ts",
+    "steam": "node scripts/steam-depot.mjs",
+    "steam:demo": "node scripts/steam-depot.mjs --demo",
+    "steam:upload": "node scripts/steam-depot.mjs --upload",
+    "steam:demo:upload": "node scripts/steam-depot.mjs --demo --upload",
+    "notices": "node scripts/third-party-notices.mjs",
     "test:e2e:startup": "playwright test e2e/startup-budget.spec.ts --workers=1",
     "test:e2e:ui-fit": "playwright test e2e/ui-fit-contract.spec.ts --workers=1",
     "test:e2e:ui-scale": "playwright test e2e/ui-scale-ceiling.spec.ts --workers=1",
@@ -426,9 +431,16 @@
     "files": [
       "dist/**/*",
       "dist-electron/**/*",
-      "package.json"
+      "package.json",
+      "!dist/trailers/**",
+      "!dist/artwork/**",
+      "!dist/wip-assets/**"
     ],
     "extraFiles": [
+      {
+        "from": "THIRD_PARTY_NOTICES.md",
+        "to": "THIRD_PARTY_NOTICES.md"
+      },
       {
         "from": "steam_appid.txt",
         "to": "."

@@ -1,0 +1,102 @@
+# Typecheck, the whole vitest suite and the systems gate (which runs ai:model:check and the other
+# generated-file checks) on every push to main - SR-D1 of docs/product/STEAM_RELEASE_PLAN_2026-11-27.md.
+#
+# Runs on the owner's x64 runner in the WSL VM (Ubuntu-24.04, user gha, Node 22 in /opt/node22 on the
+# service PATH; D:\gha-runners\wsl-runner\README.md). The VM also runs BBeats CI and every agent's builds,
+# so this job is kept light: superseded runs are cancelled, workers are capped below the 16 cores,
+# node_modules stays in the runner's work folder between runs, and meta-bot and docs-only pushes are skipped.
+name: CI
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - 'docs/**'
+      - '**/*.md'
+      - 'project-media/**'
+      - 'project.meta.json'
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: Typecheck, vitest, gate:systems, ai:model:check
+    # The meta-bot pushes with GITHUB_TOKEN (which triggers nothing), but a person pushing its commit on top
+    # of their own must not start a run for screenshots alone either.
+    if: ${{ github.event_name == 'workflow_dispatch' || !contains(github.event.head_commit.message, '[meta-bot]') }}
+    runs-on: [self-hosted, Linux, X64, wsl]
+    timeout-minutes: 90
+    env:
+      # About a third of the VM's cores: BBeats jobs and agents share them.
+      VITEST_MAX_WORKERS: '6'
+      GATE_JOBS: '6'
+      CI: 'true'
+      # No window or sound can reach the PC from a job (the runner unit unsets these too).
+      DISPLAY: ''
+      WAYLAND_DISPLAY: ''
+      PULSE_SERVER: ''
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # Keep node_modules and .gate-cache from the last run in this work folder; everything else
+          # untracked is removed below, because the repo model inventories untracked files too.
+          clean: false
+          # The meta-bot paths are read from history (next step).
+          fetch-depth: 200
+
+      - name: Remove untracked files from earlier runs (keep node_modules, .gate-cache)
+        run: git clean -ffdx -e node_modules -e .gate-cache
+
+      - name: Node and yarn
+        run: |
+          node --version
+          yarn --version
+
+      - name: Install dependencies (frozen lockfile)
+        run: yarn install --frozen-lockfile --prefer-offline --network-timeout 600000
+
+      # The meta-bot commits screenshots, the link card and public/og-image.jpg straight to main. The repo
+      # model ignores project-media/ and project.meta.json but still hashes public/og-image.jpg, so every
+      # meta-bot commit leaves .ai/repo-model.json stale until someone regenerates it. Here, and only in this
+      # job's checkout (nothing is committed), the model's inventory entries for files the meta-bot has
+      # written are brought up to the files as checked out. Every other byte of the model is still checked.
+      - name: Accept the meta-bot's files in the repo model (local to this job)
+        run: |
+          git log -n 200 --grep='\[meta-bot\]' --name-only --format= | sort -u > "$RUNNER_TEMP/meta-bot-paths.txt"
+          node - "$RUNNER_TEMP/meta-bot-paths.txt" <<'EOF'
+          const fs = require('node:fs');
+          const crypto = require('node:crypto');
+          const paths = new Set(fs.readFileSync(process.argv[2], 'utf8').split('\n').filter(Boolean));
+          const file = '.ai/repo-model.json';
+          const text = fs.readFileSync(file, 'utf8');
+          const model = JSON.parse(text);
+          let changed = 0;
+          for (const entry of model.inventory) {
+              if (!paths.has(entry.path) || !fs.existsSync(entry.path)) continue;
+              const raw = fs.readFileSync(entry.path);
+              // The same hashing as scripts/ai-repo-model.mjs: LF line ends for text, binary as is.
+              const content = raw.includes(0) ? raw : Buffer.from(raw.toString('latin1').replace(/\r\n/g, '\n'), 'latin1');
+              const sha256 = crypto.createHash('sha256').update(content).digest('hex');
+              if (entry.sha256 === sha256 && entry.bytes === content.byteLength) continue;
+              console.log(`meta-bot file re-hashed: ${entry.path}`);
+              entry.bytes = content.byteLength;
+              entry.sha256 = sha256;
+              changed += 1;
+          }
+          if (changed > 0) fs.writeFileSync(file, `${JSON.stringify(model, null, 2)}\n`, 'utf8');
+          console.log(`${changed} meta-bot inventory entr${changed === 1 ? 'y' : 'ies'} updated.`);
+          EOF
+
+      - name: ai:model:check
+        run: yarn -s ai:model:check
+
+      # One gate-run for all three, as yarn ship:check does after regen: it names every failing step and
+      # prints the tail of its log. typecheck, then the gate's steps and the whole vitest suite in parallel.
+      - name: typecheck, gate:systems, vitest run
+        run: node scripts/gate-run.mjs typecheck gate:systems:serial test
