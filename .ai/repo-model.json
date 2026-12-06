@@ -1407,8 +1407,8 @@
     {
       "path": "docs/product/STEAM_RELEASE_PLAN_2026-11-27.md",
       "category": "documentation",
-      "bytes": 19573,
-      "sha256": "faad5df1bc83f4f382c83b4f0fbe3bbbd4c825be9777569c31982935644cbbf7"
+      "bytes": 19980,
+      "sha256": "866f91d5d40c9e1ca6926db01916ac531ee3fd1b17bb4bf29f2dd5ab0a8044ef"
     },
     {
       "path": "docs/product/STEAM_ROLLBACK.md",
@@ -4875,8 +4875,8 @@
     {
       "path": "public/og-image.jpg",
       "category": "asset",
-      "bytes": 86909,
-      "sha256": "f757e5042eae950de8c98f090b6d37bdb5798f51ff46db3753e811779eaf253a"
+      "bytes": 87072,
+      "sha256": "cb44e7c053fd162142d0b5740ff6479aa159ff1a9a2b7be0d86e0c0c4aa78f2f"
     },
     {
       "path": "public/privacy.html",
