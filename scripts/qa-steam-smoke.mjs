@@ -3,7 +3,7 @@
  * The packaged smoke test (SR-D2, `docs/product/STEAM_RELEASE_PLAN_2026-11-27.md`; passes recorded in
  * `docs/qa/steam-package-smoke.md`). It plays the build that ships, not the dev server:
  *
- *   1. starts the electron-builder `dir` build's exe on a throwaway profile (`--user-data-dir`), so the
+ *   1. starts the electron-builder `dir` build's app on a throwaway profile (`--user-data-dir`), so the
  *      owner's real save is never read or written, with a DevTools port it connects to over CDP
  *   2. boots to the main menu (timed), skips the startup intro, Play, Start run, and times the
  *      "Dealing the board" loading screen (`RunLoadingScreen`, which waits on every run asset)
@@ -14,32 +14,30 @@
  *      the page threw nothing, quits through the app's own quit, then starts it again on the same
  *      profile and checks the menu offers the run back (Continue)
  *
- * The board's grid hooks exist only in dev builds; the exe gets them from `MEMORY_DUNGEON_AUTOMATION=1`
+ * The board's grid hooks exist only in dev builds; the app gets them from `MEMORY_DUNGEON_AUTOMATION=1`
  * (`src/shared/automation-seam.ts`). Nothing else about the build changes.
  *
- * It opens a real window, so it refuses to run outside a private window station: run it through
- * `yarn qa:steam-smoke` (`scripts/qa-steam-smoke.ps1`), which starts it with
- * `D:\gha-runners\headless-tools\Start-IsolatedProcess.ps1` from a hidden PowerShell. It also refuses
- * while STEAM_APP_ID is set: a build with a baked app id asks Steam to relaunch it, and Steam would
- * start that copy on the interactive desktop.
+ * It runs in the Linux VM only (the owner, 2026-12-06: tests run on the VM, never on the Windows desktop,
+ * and play no sound): `yarn qa:steam-smoke` (`scripts/qa-steam-smoke.sh`, run inside WSL) builds the
+ * Linux `dir` target and starts this under `gpuq xvfb-run`. The script refuses to run anywhere but Linux,
+ * without an Xvfb server behind DISPLAY, or with WAYLAND_DISPLAY or PULSE_SERVER set, and starts the app
+ * with `--mute-audio`. It also refuses while STEAM_APP_ID is set: a build with a baked app id asks Steam
+ * to relaunch it. The Windows exe is smoke-tested by hand (`steam-package-smoke-checklist.md`).
  *
- *   node scripts/qa-steam-smoke.mjs --out <dir> [--exe <path to Memory Dungeon.exe>] [--swiftshader]
+ *   node scripts/qa-steam-smoke.mjs --out <dir> [--exe <path to the linux-unpacked binary>] [--swiftshader]
  *
- * Through the launcher, name the exe with MEMORY_DUNGEON_SMOKE_EXE (a path with spaces does not survive
- * the hidden PowerShell's argument string). Use releasewin-unpacked: the same files staged on the D:
- * hard drive did not start within 180 s on 2026-12-06.
+ * Chromium GPU flags come from MEMORY_DUNGEON_SMOKE_CHROMIUM_FLAGS (the launcher fills it).
  *
  * Writes `<out>/result.json`, `<out>/smoke.log` and screenshots; exit 0 only on a pass.
  */
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { spawn, spawnSync } from 'node:child_process';
+import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { chromium } from '@playwright/test';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const STATION_PROBE = 'D:\\gha-runners\\headless-tools\\Assert-NoninteractiveStation.ps1';
 const SAVE_FILE = 'memory-dungeon-save.json';
 const CRASH_DIR = 'crash-logs';
 const BOOT_TIMEOUT_MS = 180_000;
@@ -51,15 +49,16 @@ const argValue = (name) => {
     return index >= 0 ? process.argv[index + 1] : undefined;
 };
 const today = new Date().toISOString().slice(0, 10);
-const OUT = path.resolve(argValue('--out') ?? `D:\\agent-work\\memory-dungeon\\${today}-steam-smoke`);
+const OUT = path.resolve(argValue('--out') ?? `/mnt/d/agent-work/memory-dungeon/${today}-steam-smoke`);
 const SWIFTSHADER = process.argv.includes('--swiftshader');
+const LINUX_UNPACKED = path.join(ROOT, 'release', 'linux-unpacked');
 const EXE_CANDIDATES = [
     argValue('--exe'),
     process.env.MEMORY_DUNGEON_SMOKE_EXE,
-    process.env.MEMORY_DUNGEON_STEAM_DIR && path.join(process.env.MEMORY_DUNGEON_STEAM_DIR, 'full', 'content', 'Memory Dungeon.exe'),
-    path.join(ROOT, 'release', 'win-unpacked', 'Memory Dungeon.exe'),
-    'D:\\agent-work\\memory-dungeon\\steam-stage\\full\\content\\Memory Dungeon.exe'
+    path.join(LINUX_UNPACKED, 'memory-dungeon'),
+    path.join(LINUX_UNPACKED, 'Memory Dungeon')
 ].filter(Boolean);
+const CHROMIUM_FLAGS = (process.env.MEMORY_DUNGEON_SMOKE_CHROMIUM_FLAGS ?? '').split(/\s+/u).filter(Boolean);
 
 fs.mkdirSync(OUT, { recursive: true });
 const logFile = path.join(OUT, 'smoke.log');
@@ -70,7 +69,7 @@ const log = (...parts) => {
     fs.appendFileSync(logFile, `${line}\n`);
     console.log(line);
 };
-// Its stdout goes nowhere in the private station: whatever ends the process lands in the log.
+// Whatever ends the process lands in the log, not only on a terminal nobody reads.
 process.on('uncaughtException', (error) => log('uncaughtException', String(error?.stack ?? error)));
 process.on('unhandledRejection', (error) => log('unhandledRejection', String(error?.stack ?? error)));
 process.on('exit', (code) => log('process exit', code));
@@ -100,26 +99,36 @@ const result = {
 const launched = [];
 const writeResult = () => fs.writeFileSync(path.join(OUT, 'result.json'), `${JSON.stringify(result, null, 2)}\n`);
 
-/** The private-window-station check from the desktop-isolation rule; anything but a clear yes stops the run. */
-const verifyIsolation = () => {
-    if (process.platform !== 'win32') {
-        throw new Error('the packaged smoke test runs on Windows only');
+/** The VM-only rule: Linux, an Xvfb server behind DISPLAY, no Wayland and no sound server. */
+const verifyVm = () => {
+    if (process.platform !== 'linux') {
+        throw new Error('BLOCKED: the packaged smoke test runs in the Linux VM only, never on the Windows desktop');
     }
-    const probe = spawnSync('powershell.exe', ['-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass', '-File', STATION_PROBE], {
-        encoding: 'utf8',
-        windowsHide: true
+    for (const name of ['WAYLAND_DISPLAY', 'PULSE_SERVER']) {
+        if (process.env[name]) {
+            throw new Error(`BLOCKED: ${name} is set; unset it so nothing reaches a real screen or speaker`);
+        }
+    }
+    const display = process.env.DISPLAY ?? '';
+    const number = display.replace(/^.*:/u, '').split('.')[0];
+    const xvfb = number !== '' && fs.readdirSync('/proc').filter((entry) => /^\d+$/u.test(entry)).some((pid) => {
+        try {
+            const command = fs.readFileSync(`/proc/${pid}/cmdline`, 'utf8').split('\0');
+            return path.basename(command[0] ?? '') === 'Xvfb' && command.includes(`:${number}`);
+        } catch {
+            return false;
+        }
     });
-    const verified = probe.status === 0 && /NONINTERACTIVE_VERIFIED/u.test(probe.stdout ?? '');
-    result.isolation = verified ? 'NONINTERACTIVE_VERIFIED' : `refused: ${(probe.stderr || probe.stdout || '').trim().slice(0, 300)}`;
-    if (!verified) {
-        throw new Error(`BLOCKED: not in a private window station (${result.isolation}); run yarn qa:steam-smoke`);
+    if (!xvfb) {
+        throw new Error(`BLOCKED: DISPLAY (${display || 'unset'}) is not an Xvfb server; run under xvfb-run (yarn qa:steam-smoke)`);
     }
+    result.isolation = `Xvfb ${display}, --mute-audio, no PULSE_SERVER`;
 };
 
 const findExe = () => {
     const exe = EXE_CANDIDATES.find((candidate) => fs.existsSync(candidate));
     if (!exe) {
-        throw new Error(`no packaged exe; build it with yarn steam (looked in ${EXE_CANDIDATES.join(', ')})`);
+        throw new Error(`no packaged app; build the Linux dir target (looked in ${EXE_CANDIDATES.join(', ')})`);
     }
     result.exe = exe;
     result.exeBuiltAt = fs.statSync(path.join(path.dirname(exe), 'resources', 'app.asar')).mtime.toISOString();
@@ -130,15 +139,17 @@ const findExe = () => {
 const launch = async (exe, profile, label) => {
     const portFile = path.join(profile, 'DevToolsActivePort');
     fs.rmSync(portFile, { force: true });
-    const args = [`--user-data-dir=${profile}`, '--remote-debugging-port=0'];
+    const args = [`--user-data-dir=${profile}`, '--remote-debugging-port=0', '--mute-audio', '--no-sandbox', ...CHROMIUM_FLAGS];
     if (SWIFTSHADER) {
         args.push('--use-angle=swiftshader', '--enable-unsafe-swiftshader');
     }
     const env = { ...process.env, MEMORY_DUNGEON_AUTOMATION: '1' };
     delete env.STEAM_APP_ID;
     delete env.ELECTRON_RUN_AS_NODE;
+    delete env.WAYLAND_DISPLAY;
+    delete env.PULSE_SERVER;
     const t0 = Date.now();
-    const child = spawn(exe, args, { cwd: path.dirname(exe), env, stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true });
+    const child = spawn(exe, args, { cwd: path.dirname(exe), env, stdio: ['ignore', 'pipe', 'pipe'] });
     const childLog = fs.createWriteStream(path.join(OUT, `app-${label}.log`));
     child.stdout.pipe(childLog);
     child.stderr.pipe(childLog);
@@ -209,7 +220,7 @@ const quit = async (session, label) => {
     if (!session.hasExited()) {
         log(`${label}: did not quit in 20 s, killing pid ${session.child.pid}`);
         result.checks[`${label}QuitClean`] = false;
-        spawnSync('taskkill', ['/PID', String(session.child.pid), '/T', '/F'], { windowsHide: true });
+        session.child.kill('SIGKILL');
     } else {
         result.checks[`${label}QuitClean`] = true;
     }
@@ -391,7 +402,7 @@ const listCrashLogs = (profile) => {
 };
 
 /** The owner's real save (the packaged build's default profile), which this test must never touch. */
-const realSavePath = path.join(process.env.APPDATA ?? '', 'Memory Dungeon', SAVE_FILE);
+const realSavePath = path.join(os.homedir(), '.config', 'Memory Dungeon', SAVE_FILE);
 const realSaveStamp = () => (fs.existsSync(realSavePath) ? fs.statSync(realSavePath).mtimeMs : null);
 
 const main = async () => {
@@ -399,7 +410,7 @@ const main = async () => {
     if (process.env.STEAM_APP_ID) {
         throw new Error('STEAM_APP_ID is set: a Steam-relaunching build could open on the interactive desktop; unset it');
     }
-    verifyIsolation();
+    verifyVm();
     log('isolation', result.isolation);
     const exe = findExe();
     log('exe', exe, 'app.asar', result.exeBuiltAt);
@@ -504,7 +515,7 @@ try {
 } finally {
     for (const { child, hasExited } of launched) {
         if (!hasExited()) {
-            spawnSync('taskkill', ['/PID', String(child.pid), '/T', '/F'], { windowsHide: true });
+            child.kill('SIGKILL');
         }
     }
     writeResult();
