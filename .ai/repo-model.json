@@ -927,8 +927,8 @@
     {
       "path": "docs/internal-wiki/DOCS_CATALOG.md",
       "category": "documentation",
-      "bytes": 24158,
-      "sha256": "bfab2bafc0c7854db7343daaa7edc443e8501929118c5d6758d55ef817ca7595"
+      "bytes": 24194,
+      "sha256": "e4a5bd7a47a54e101ace4e07f9fe48bf425897df577643bc710aadf22fb4a225"
     },
     {
       "path": "docs/internal-wiki/E2E_AND_QA.md",
@@ -981,8 +981,8 @@
     {
       "path": "docs/LEADERBOARDS_DEFERRAL.md",
       "category": "documentation",
-      "bytes": 858,
-      "sha256": "4e1aab0a120c5217f692ae5bc8c0e19261195299fab63a46c76decb8313981f1"
+      "bytes": 1570,
+      "sha256": "af1e9b9b07fe07594c57ff58884006877b4932271af577c9acc2dacfa8b7b11f"
     },
     {
       "path": "docs/LOCALIZATION_PLAN.md",
@@ -1407,8 +1407,8 @@
     {
       "path": "docs/product/STEAM_RELEASE_PLAN_2026-11-27.md",
       "category": "documentation",
-      "bytes": 19498,
-      "sha256": "d4b5eda7b7492d566d050cd41f772af799ab1ab6a41a6b654774ff1c125418f8"
+      "bytes": 19573,
+      "sha256": "faad5df1bc83f4f382c83b4f0fbe3bbbd4c825be9777569c31982935644cbbf7"
     },
     {
       "path": "docs/product/STEAM_ROLLBACK.md",
@@ -2487,8 +2487,8 @@
     {
       "path": "docs/RELEASE_CHECKLIST.md",
       "category": "documentation",
-      "bytes": 8827,
-      "sha256": "f2c32330d05087f39919694af8733afb3504d051f2f347e1543cf86cf68e94b1"
+      "bytes": 8631,
+      "sha256": "625030ab4b230c8ac7651f7f47f371c06cf5fa308a99dcf08290abfbfa0adcc1"
     },
     {
       "path": "docs/REMOVED_DECOY.md",
@@ -2565,14 +2565,14 @@
     {
       "path": "docs/STEAM_DEMO_CYCLE.md",
       "category": "documentation",
-      "bytes": 20967,
-      "sha256": "d26c37ae3181e8729b35698f047c1afecadb8b3245a9dd76ad5712c6d142d5fe"
+      "bytes": 21422,
+      "sha256": "183385567704b03d6797d72746c8c851abf6fa6c1e418691cef1e8eea87156f4"
     },
     {
       "path": "docs/STEAM_READINESS.md",
       "category": "documentation",
-      "bytes": 10982,
-      "sha256": "0a9e1b783b5e3604970ef604d416e8a675e99a37788a3e0444e1eb7137583fa1"
+      "bytes": 10160,
+      "sha256": "e782788c861110a97acc71070aa02bdf050d17e3eb1f6bfc763e14e94b1714ed"
     },
     {
       "path": "docs/steam/steam-launch-plan.md",
@@ -4881,8 +4881,8 @@
     {
       "path": "public/privacy.html",
       "category": "other",
-      "bytes": 5022,
-      "sha256": "dfa0988bdbae761c82030634b6df470236d1298aa248acb89bea7a67ce4fc2b7"
+      "bytes": 7153,
+      "sha256": "0f2a7df1674846b330872a5285cf55a983bf14e51ce4fc1addff7cb28e40eb7b"
     },
     {
       "path": "public/site.webmanifest",
@@ -19023,8 +19023,8 @@
     {
       "path": "src/shared/release-checklist.ts",
       "category": "source",
-      "bytes": 17265,
-      "sha256": "04dbc4a2a14c22e92906f53df172121d274356b77192de8396a2565458fc38ba"
+      "bytes": 16965,
+      "sha256": "5af2f07e9ed705eeb7f2227f68b4e7f6864dcbe24bcc57b66eefac5aecfd167a"
     },
     {
       "path": "src/shared/relic-decide-rules.test.ts",
@@ -49673,7 +49673,7 @@
       "path": "src/shared/release-checklist.ts",
       "layer": "shared",
       "role": "production",
-      "lineCount": 445,
+      "lineCount": 438,
       "imports": [],
       "exports": [
         "symbol:src/shared/release-checklist.ts#RELEASE_CHECKLIST",
@@ -87456,15 +87456,15 @@
       "kind": "value",
       "file": "src/shared/release-checklist.ts",
       "line": 32,
-      "endLine": 397
+      "endLine": 390
     },
     {
       "id": "symbol:src/shared/release-checklist.ts#releaseChecklistByOwner",
       "name": "releaseChecklistByOwner",
       "kind": "value",
       "file": "src/shared/release-checklist.ts",
-      "line": 403,
-      "endLine": 404
+      "line": 396,
+      "endLine": 397
     },
     {
       "id": "symbol:src/shared/release-checklist.ts#ReleaseChecklistItem",
@@ -87487,16 +87487,16 @@
       "name": "releaseChecklistSections",
       "kind": "value",
       "file": "src/shared/release-checklist.ts",
-      "line": 399,
-      "endLine": 401
+      "line": 392,
+      "endLine": 394
     },
     {
       "id": "symbol:src/shared/release-checklist.ts#renderReleaseChecklistMarkdown",
       "name": "renderReleaseChecklistMarkdown",
       "kind": "value",
       "file": "src/shared/release-checklist.ts",
-      "line": 418,
-      "endLine": 444
+      "line": 411,
+      "endLine": 437
     },
     {
       "id": "symbol:src/shared/relic-decide-rules.ts#BONE_HEART_SHOWN",
