@@ -8,6 +8,13 @@ import type { MutatorId } from './contracts';
 
 export type BuildFlavour = 'demo' | 'full';
 
+/**
+ * One line of the demo's "the full game adds" list, by id. The lock holds ids, not words: this
+ * module stays a leaf, and the renderer turns each id into a translated line at render time
+ * (`src/renderer/copy/fullGameLedgerCopy.ts`). A full-game mode's line is `mode.<catalog id>`.
+ */
+export type FullGameLedgerId = 'mode.pass_and_play' | 'mutator_cycle' | 'steam_achievements';
+
 export interface ContentLock {
     flavour: BuildFlavour;
     /** Mode ids the player can start. `null` means every catalog mode. */
@@ -15,8 +22,8 @@ export interface ContentLock {
     /** Mutator ids floors may roll. `null` means the full catalog. */
     mutatorPool: readonly MutatorId[] | null;
     steamAchievementsEnabled: boolean;
-    /** Shown on the run-end screen and locked mode cards in the demo. */
-    fullGameLedger: readonly string[];
+    /** Shown on the run-end screen in the demo, as ids the renderer translates. */
+    fullGameLedger: readonly FullGameLedgerId[];
 }
 
 export const FULL_CONTENT_LOCK: ContentLock = {

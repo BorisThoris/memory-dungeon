@@ -262,22 +262,6 @@ export type SubscreenReturnView = Exclude<ViewState, 'boot' | 'settings'>;
  */
 export type GameMode = 'endless';
 
-export type PuzzleDifficulty = 'starter' | 'standard' | 'advanced';
-export type PuzzleGoal = 'clear_all' | 'perfect_clear' | 'flip_par';
-export type PuzzlePackId = 'tutorial' | 'beginner' | 'challenge' | 'experimental';
-
-export interface BuiltinPuzzleDefinition {
-    id: string;
-    title: string;
-    packId: PuzzlePackId;
-    difficulty: PuzzleDifficulty;
-    tags: string[];
-    goal: PuzzleGoal;
-    goalText: string;
-    author: string;
-    version: number;
-    tiles: Tile[];
-}
 
 export const MUTATOR_IDS = [
     'sticky_fingers',
@@ -1505,7 +1489,7 @@ export interface SaveData {
  * Steam Rich Presence, as sent to the friends list. Declared here rather than in `rich-presence.ts`
  * so `DesktopApi` can name it without contracts importing a module that imports contracts back.
  */
-export type RichPresenceToken = '#Status_Menu' | '#Status_Run' | '#Status_Endless' | '#Status_Daily' | '#Status_Puzzle';
+export type RichPresenceToken = '#Status_Menu' | '#Status_Run' | '#Status_Endless';
 
 export interface RichPresenceState {
     readonly display: RichPresenceToken;

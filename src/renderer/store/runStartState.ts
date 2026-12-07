@@ -82,8 +82,8 @@ export const createRunStartPlan = ({
         case 'endless': {
             /*
              * The one mode, and the only place the old preset cards now live. Wild's joker,
-             * Scholar's and Pin Vow's contracts, Practice's unrecorded flag and Meditation's
-             * pacing are all `createNewRun` options, so they arrive here as a setup the player
+             * Scholar's and Pin Vow's contracts, Practice's unrecorded flag and the calm
+             * pacing that replaced Meditation's are all `createNewRun` options, so they arrive here as a setup the player
              * chose rather than as separate menu entries that started the same run. The old
              * timed card's clock is not among them: the game has no timer.
              */

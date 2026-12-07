@@ -22,7 +22,7 @@ export default defineMechanic({
         writes: ['timerState', 'runStatus'],
         enables: ['objective.floor_clear'],
         blocks: [],
-        softlockGuards: ['minimum-memorize-ms', 'timer-lifecycle', 'meditation-mode-override'],
+        softlockGuards: ['minimum-memorize-ms', 'timer-lifecycle'],
         tests: ['src/shared/scoring-rules.test.ts', 'src/renderer/store/runTimerController.test.ts']
     },
     edges: [

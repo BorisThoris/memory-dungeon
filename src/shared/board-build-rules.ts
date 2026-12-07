@@ -68,7 +68,7 @@ export interface BuildBoardOptions {
     runSeed?: number;
     runRulesVersion?: number;
     activeMutators?: MutatorId[];
-    /** Puzzle mode: skip RNG; copy these tiles as-is. */
+    /** Authored or test boards: skip RNG; copy these tiles as-is. */
     fixedTiles?: Tile[] | null;
     /** `exact` keeps the authored tile order and suits; `enhance` deals suits over the given tiles. */
     fixedTilesMode?: 'enhance' | 'exact';

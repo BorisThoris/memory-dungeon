@@ -39,6 +39,7 @@ import { isPassAndPlayRun, resolvePassAndPlayOutcome } from '../../shared/pass-a
 import { discoveryAt } from '../../shared/run-signature-rules';
 import { GATE_OMEN_COPY } from '../copy/verbArrivalCopy';
 import { markRateAsked, ratePromptFor } from '../rateGame';
+import { fullGameLedgerLine } from '../copy/fullGameLedgerCopy';
 
 interface GameOverScreenProps {
     run: RunState;
@@ -504,8 +505,8 @@ const GameOverScreen = ({ run }: GameOverScreenProps) => {
                                 <Panel padding="lg" variant="default" data-testid="game-over-demo-ledger">
                                     <span className={styles.panelKicker}>{tr.s("The full game adds")}</span>
                                     <ul className={styles.demoLedger}>
-                                        {contentLock.fullGameLedger.map((line) => (
-                                            <li key={line}>{line}</li>
+                                        {contentLock.fullGameLedger.map((id) => (
+                                            <li key={id}>{fullGameLedgerLine(id)}</li>
                                         ))}
                                     </ul>
                                     {steamStoreUrl ? (

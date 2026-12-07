@@ -139,7 +139,7 @@ export const RUN_INVENTORY_CATALOG: Record<RunInventoryItemId, RunInventoryDefin
         label: tr.s('Mutator loadout'),
         stackLimit: null,
         mutableAt: 'locked',
-        source: tr.s('Mode selection, daily seed, or authored floor schedule.'),
+        source: tr.s('Mode selection, run setup, or authored floor schedule.'),
         useRule: tr.s('Locked for the active floor; schedule may replace it on next floor.')
     },
     contract_loadout: {

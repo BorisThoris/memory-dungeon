@@ -228,7 +228,7 @@ describe('OverlayModal (REF-061)', () => {
                 actions={[{ label: 'Start', onClick: () => {} }]}
                 onEscape={onEscape}
                 testId="unit-modal"
-                title="Meditation setup"
+                title="Run setup"
             >
                 <label>
                     <input type="checkbox" />

@@ -23,7 +23,7 @@ describe('REG-036 reference settings controls model', () => {
         const difficulty = SETTINGS_REFERENCE_CONTROL_ROWS.find((row) => row.id === 'difficulty');
         const cardTheme = SETTINGS_REFERENCE_CONTROL_ROWS.find((row) => row.id === 'card_theme');
         expect(difficulty?.ruleImpact).toMatch(/GAME_RULES_VERSION/);
-        expect(difficulty?.achievementImplication).toMatch(/daily/i);
+        expect(difficulty?.achievementImplication).toMatch(/fairness and achievement/i);
         expect(cardTheme?.saveMigrationImplication).toMatch(/SaveData/);
         expect(referenceControlsWithPersistedSettings()).toEqual([]);
     });

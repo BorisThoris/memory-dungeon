@@ -97,25 +97,6 @@ export async function openModeDetail(page: Page, modeTitle: string): Promise<Loc
     return modal;
 }
 
-export async function startModeFromLibrary(page: Page, modeTitle: string): Promise<void> {
-    const modal = await openModeDetail(page, modeTitle);
-    await modal.getByRole('button', { name: /^play$/i }).click();
-    await expectGameplayReady(page);
-}
-
-export async function startMeditationWithSelection(page: Page): Promise<void> {
-    const modal = await openModeDetail(page, 'Meditation');
-    await modal.getByRole('button', { name: /set up run/i }).click();
-    const setup = page.getByRole('dialog', { name: /meditation setup/i });
-    await expect(setup).toBeVisible();
-    const firstCheckbox = setup.getByRole('checkbox').first();
-    if ((await firstCheckbox.count()) > 0) {
-        await firstCheckbox.check({ force: true });
-    }
-    await setup.getByRole('button', { name: /start with selection/i }).click();
-    await expectGameplayReady(page);
-}
-
 /** Clears floor one and returns once the run is on floor two: the floor-clear beat advances on its own. */
 export async function completeClassicLevelOne(page: Page): Promise<void> {
     await openLevel1Play(page);

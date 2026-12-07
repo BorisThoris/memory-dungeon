@@ -100,9 +100,6 @@ export const gameOverScreenCopy = {
     largestBreakValue: (pairs: number): string =>
         pairs <= 0 ? tr.s('None yet') : pairs === 1 ? tr.s('1 pair') : tr`${pairs} pairs`,
     runModeHeadings: {
-        daily: (dateKey: string) => tr`Daily ${dateKey}`,
-        meditation: tr.s('Meditation descent'),
-        puzzle: tr.s('Puzzle descent'),
         scholar: tr.s('Scholar contract'),
         pinVow: tr.s('Pin vow descent'),
         wild: tr.s('Wild run'),
@@ -110,9 +107,6 @@ export const gameOverScreenCopy = {
         classic: tr.s('Classic descent')
     },
     modeIdentity: {
-        meditation: tr.s('Focused comfort: calmer memorize pacing for study and mutator practice.'),
-        puzzle: tr.s('Curated challenge: fixed board and local completion tracking.'),
-        daily: tr.s('Shared UTC seed: local-only comparison, no online leaderboard.'),
         scholar: tr.s('Scholar contract: no full-board shuffle, stricter memory proof, and contract rewards.'),
         pinVow: tr.s('Pin vow: route planning mattered because pinned notes were capped across the run.'),
         wild: tr.s('Wild Run: joker-style matching pressure stayed attached through the final summary.'),

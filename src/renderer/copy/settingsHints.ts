@@ -15,7 +15,7 @@ export const SETTINGS_HINTS = {
     cameraViewportModePreference:
         tr.s('Auto fits the board to small screens.'),
     displayMode: tr.s('Play in a window or full screen.'),
-    distractionChannelEnabled: tr.s('Shows the distraction overlay when a daily run includes that mutator.'),
+    distractionChannelEnabled: tr.s('Shows the distraction overlay when a run includes that mutator.'),
     echoFeedbackEnabled: tr.s('Keeps mismatched faces visible a little longer.'),
     graphicsQuality:
         tr.s('Low favors speed; High favors detail.'),

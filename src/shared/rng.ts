@@ -1,4 +1,4 @@
-/** Deterministic PRNG + shuffle for seeded runs (daily, export/import, puzzles). */
+/** Deterministic PRNG + shuffle for seeded runs (share keys, export/import, authored floors). */
 
 import { runNonNegativeInteger } from './run-number-guards';
 

@@ -37,12 +37,12 @@ export const SETTINGS_REFERENCE_CONTROL_ROWS: readonly SettingsReferenceControlR
         impact: 'rules_variant',
         persistedField: null,
         visibleInSettings: true,
-        copy: tr.s('Reference-only. Shipped balance uses the Standard fair curve; enabling variants requires rules identity and achievement/daily copy.'),
+        copy: tr.s('Reference-only. Shipped balance uses the Standard fair curve; enabling variants requires rules identity and achievement copy.'),
         hint: tr.s('Reference only: shipped balance is the Standard profile (one par curve, a run-wide miss bank topped up by one each floor, softened memorize curve).'),
         options: [tr.s('Easy'), tr.s('Normal'), tr.s('Hard'), tr.s('Nightmare')],
         persistedSettingKey: null,
         ruleImpact: tr.s('Would require GAME_RULES_VERSION because scoring, the miss bank, and fairness identity change.'),
-        achievementImplication: tr.s('Daily fairness and achievement eligibility need explicit per-profile copy before enabling.'),
+        achievementImplication: tr.s('Fairness and achievement eligibility need explicit per-profile copy before enabling.'),
         saveMigrationImplication: tr.s('Add a Settings field and normalize/migrate previous SaveData before enabling.'),
         migrationRequiredWhenEnabled: true,
         rulesVersionRequiredWhenEnabled: true
@@ -59,7 +59,7 @@ export const SETTINGS_REFERENCE_CONTROL_ROWS: readonly SettingsReferenceControlR
         options: [tr.s('Classic'), tr.s('Countdown'), tr.s('Relentless')],
         persistedSettingKey: null,
         ruleImpact: tr.s('Would require GAME_RULES_VERSION for run identity and export strings.'),
-        achievementImplication: tr.s('Daily and achievement comparability must state which timer modes count.'),
+        achievementImplication: tr.s('Achievement comparability must state which timer modes count.'),
         saveMigrationImplication: tr.s('Add a Settings field and migration/default before enabling.'),
         migrationRequiredWhenEnabled: true,
         rulesVersionRequiredWhenEnabled: true

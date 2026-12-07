@@ -4,7 +4,8 @@ import {
     resolveBuildFlavour,
     setActiveContentLock,
     type BuildFlavour,
-    type ContentLock
+    type ContentLock,
+    type FullGameLedgerId
 } from './content-lock-state';
 
 /**
@@ -23,7 +24,7 @@ import {
  * `content-lock.test.ts` asserts these lists still match the catalogs they came from.
  */
 
-export type { BuildFlavour, ContentLock } from './content-lock-state';
+export type { BuildFlavour, ContentLock, FullGameLedgerId } from './content-lock-state';
 export {
     filterMutatorsByContentLock,
     getActiveContentLock,
@@ -47,18 +48,15 @@ export const DEMO_MUTATOR_IDS: readonly MutatorId[] = [
 ];
 
 /** What the demo's run-end screen says the full game adds. Only what ships: every full-game mode
-    the demo lacks, by its catalog title, and nothing removed (`docs/REMOVED_MODES.md`);
-    `content-lock.test.ts` holds it to `run-mode-catalog.ts`. */
-export const FULL_GAME_LEDGER: readonly string[] = [
-    'Pass and Play: two to four players taking turns on one device',
-    'Every mutator past Act I: the full twelve-floor cycle',
-    'Steam achievements and the complete collection'
-];
+    the demo lacks (`mode.<catalog id>`, its line naming the catalog title) and nothing removed
+    (`docs/REMOVED_MODES.md`); `content-lock.test.ts` holds it to `run-mode-catalog.ts`. The
+    words live in `src/renderer/copy/fullGameLedgerCopy.ts`, so they are translated. */
+export const FULL_GAME_LEDGER: readonly FullGameLedgerId[] = ['mode.pass_and_play', 'mutator_cycle', 'steam_achievements'];
 
 
 export const getDemoMutatorPool = (): MutatorId[] => [...DEMO_MUTATOR_IDS];
 
-export const getFullGameLedger = (): readonly string[] => FULL_GAME_LEDGER;
+export const getFullGameLedger = (): readonly FullGameLedgerId[] => FULL_GAME_LEDGER;
 
 export const createContentLock = (flavour: BuildFlavour): ContentLock =>
     flavour === 'demo'

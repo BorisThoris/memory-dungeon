@@ -174,7 +174,7 @@ export const buildVisualSaveJson = (onboardingDismissed: boolean, reduceMotion =
     });
 
 /**
- * A save with a full run history: twenty finished runs across eight modes, a best score, and the
+ * A save with a full run history: twenty finished runs across six modes, a best score, and the
  * achievements that open the tier rail.
  *
  * The fit contract used to check Profile against {@link buildVisualSaveJson}, which has never
@@ -183,7 +183,8 @@ export const buildVisualSaveJson = (onboardingDismissed: boolean, reduceMotion =
  * asked to fit when it is full, not when it is blank.
  */
 export const buildPopulatedProfileSaveJson = (reduceMotion = true): string => {
-    const modes = ['Classic', 'Daily Challenge', 'Pin Vow', 'Meditation', 'Puzzle', 'Wild', 'Practice', 'Scholar'];
+    // Only labels a shipped run can carry: the removed modes (`docs/REMOVED_MODES.md`) are not among them.
+    const modes = ['Classic', 'Pass and Play', 'Pin Vow', 'Wild', 'Practice', 'Scholar'];
     const runHistory = Array.from({ length: 20 }, (_, index) => ({
         mode: modes[index % modes.length] ?? 'Classic',
         highestLevel: 3 + (index % 11),

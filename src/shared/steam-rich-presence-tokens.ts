@@ -12,9 +12,7 @@ import type { RichPresenceToken } from './contracts';
  * here rather than in separate lists that can drift.
  */
 export const RICH_PRESENCE_TOKEN_TEXT: Record<RichPresenceToken, string> = {
-    '#Status_Daily': 'Daily Challenge — floor %floor%',
     '#Status_Endless': 'Endless — floor %floor%',
     '#Status_Menu': 'In the menus',
-    '#Status_Puzzle': 'Solving a puzzle',
     '#Status_Run': 'In the Descent — floor %floor%'
 };

@@ -15,6 +15,7 @@ import { FULL_CONTENT_LOCK } from './content-lock-state';
 import { MUTATOR_IDS } from './contracts';
 import { getFloorArchetypeProgressionRows } from './floor-mutator-schedule';
 import { RUN_MODE_CATALOG, getRunModeDefinition, runModesByGroup } from './run-mode-catalog';
+import { FULL_GAME_LEDGER_COPY, fullGameLedgerLine } from '../renderer/copy/fullGameLedgerCopy';
 
 describe('content lock', () => {
     afterEach(() => {
@@ -56,13 +57,25 @@ describe('content lock', () => {
 
     it('advertises only what the full game ships (SR-A6)', () => {
         const ledger = createContentLock('demo').fullGameLedger;
+        const lines = ledger.map(fullGameLedgerLine);
         const demoModes = new Set<string>(DEMO_MODE_IDS);
+        const catalogIds = new Set(RUN_MODE_CATALOG.map((mode) => mode.id));
         for (const mode of RUN_MODE_CATALOG.filter((m) => !demoModes.has(m.id))) {
-            expect(ledger.some((line) => line.includes(mode.title))).toBe(true);
+            // Every full-game mode the demo lacks has its own line, and the line names it.
+            const id = `mode.${mode.id}` as const;
+            expect(ledger).toContain(id);
+            expect(fullGameLedgerLine(id as keyof typeof FULL_GAME_LEDGER_COPY)).toContain(mode.title);
+        }
+        // A mode line never outlives its catalog entry.
+        for (const id of ledger.filter((entry) => entry.startsWith('mode.'))) {
+            expect(catalogIds.has(id.slice('mode.'.length))).toBe(true);
         }
         for (const removed of ['Daily', 'Puzzle', 'Meditation', 'Endless Mode', 'Gauntlet']) {
-            expect(ledger.join(' ')).not.toContain(removed);
+            expect(lines.join(' ')).not.toContain(removed);
         }
+        // Every line has words, and every worded id is on the ledger.
+        expect(lines.every((line) => line.length > 0)).toBe(true);
+        expect(Object.keys(FULL_GAME_LEDGER_COPY).sort()).toEqual([...ledger].sort());
     });
 
     it('leaves the full build untouched', () => {
@@ -84,7 +97,7 @@ describe('content lock', () => {
         activateContentLockFromEnv('demo');
         expect(isDemoBuild()).toBe(true);
         expect(isModeAvailableInBuild('classic')).toBe(true);
-        expect(isModeAvailableInBuild('daily')).toBe(false);
+        expect(isModeAvailableInBuild('pass_and_play')).toBe(false);
         const catalogIds = RUN_MODE_CATALOG.map((mode) => mode.id);
         for (const id of catalogIds) {
             const def = getRunModeDefinition(id)!;

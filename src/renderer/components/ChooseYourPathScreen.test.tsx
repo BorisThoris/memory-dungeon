@@ -2,11 +2,9 @@ import { CLASSIC_SETUP_COPY } from '../copy/screenCopy';
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { getMutatorCatalogRows } from '../../shared/game-catalog';
 import { RUN_MODE_CATALOG } from '../../shared/run-mode-catalog';
 
 import ChooseYourPathScreen from './ChooseYourPathScreen';
-import { buildMeditationPickMutatorRows } from './chooseYourPathScreenModel';
 
 const storeSpies = vi.hoisted(() => ({
     startRun: vi.fn(),
@@ -172,13 +170,5 @@ describe('ChooseYourPathScreen', () => {
             .filter((label) => /player/i.test(label));
 
         expect(seatLabels).toEqual(['2 players', '3 players', '4 players']);
-    });
-
-    it('renders meditation mutator picks through the shared catalog rows in title order', () => {
-        const rows = buildMeditationPickMutatorRows();
-        const titles = rows.map((row) => row.title);
-        expect(titles).toEqual([...titles].sort((a, b) => a.localeCompare(b)));
-        expect(new Set(rows.map((row) => row.id)).size).toBe(rows.length);
-        expect(rows.length).toBeLessThanOrEqual(getMutatorCatalogRows().length);
     });
 });
