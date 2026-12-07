@@ -1407,8 +1407,8 @@
     {
       "path": "docs/product/STEAM_RELEASE_PLAN_2026-11-27.md",
       "category": "documentation",
-      "bytes": 24270,
-      "sha256": "3efc1818cdca218c203865ec7bf30f33db7fd1f7bc2b7cda9eb19e27d0a649f5"
+      "bytes": 24955,
+      "sha256": "67c0770018986b66c1e47168561038d7e1f20c92ed64dfd8b83ce4728ea8d602"
     },
     {
       "path": "docs/product/STEAM_ROLLBACK.md",
@@ -6435,8 +6435,8 @@
     {
       "path": "src/locales/de.json",
       "category": "source",
-      "bytes": 407604,
-      "sha256": "5fd85176a5e066218ed451a1b5f8533f9eed74cf939dbc55339c0543c2cc4267"
+      "bytes": 407600,
+      "sha256": "2cd8fa2cf503b64e225279ab7f482b9c91e7c2d8046bf5f6cd62db4872210a30"
     },
     {
       "path": "src/locales/en.json",
@@ -6447,8 +6447,8 @@
     {
       "path": "src/locales/es.json",
       "category": "source",
-      "bytes": 409747,
-      "sha256": "20df811c48e65fe408701512afd4c1022a9249e1bb391498b42c2429a285bac1"
+      "bytes": 409742,
+      "sha256": "33c6610347aadf61684f44461bbcac32e9d468afb632cf4b2cde49105a9303e1"
     },
     {
       "path": "src/locales/fr.json",
@@ -6459,14 +6459,14 @@
     {
       "path": "src/locales/pt-BR.json",
       "category": "source",
-      "bytes": 407748,
-      "sha256": "a4af95b0a82e5a23127f7d1a1f31a7101a89c9b7c35907069d5dc8d5bd7fe0a4"
+      "bytes": 407746,
+      "sha256": "254a27d1b413878ab2dfafacc3d7f69755e67e135a412c4f59b8d4e15d3da1a9"
     },
     {
       "path": "src/locales/ru.json",
       "category": "source",
-      "bytes": 540928,
-      "sha256": "e8c2dc88086e9502f8421429415fdb97d7308ca6b614cbdf2cc1b5af488648d0"
+      "bytes": 540920,
+      "sha256": "6108e70fad186fbf69fccefd9e6d92ecfab80825e395d06ed37b6eca26a9b907"
     },
     {
       "path": "src/locales/zh-Hans.json",
