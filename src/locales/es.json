@@ -2610,7 +2610,7 @@
   "Survive to par. Clear the outer ring and it seals, and fresh pairs are dealt inside it; the floor ends at par, not when the board is empty.{0}": "Sobrevive hasta el par. Despeja el anillo exterior y se sella, y se reparten parejas nuevas dentro; el piso termina en el par, no cuando el tablero queda vacío.{0}",
   "Survive {0} turns: {1} of {2}. Clear the outer ring and it seals; fresh pairs are dealt inside.": "Sobrevive {0} turnos: {1} de {2}. Despeja el anillo exterior y se sella; se reparten parejas nuevas dentro.",
   "Survive · misses, capacity, bombs": "Sobrevivir · fallos, capacidad, bombas",
-  "Swap": "Intercambio",
+  "Swap": "Cambio",
   "Swap armed": "Intercambio armado",
   "Swap hint: {0}.": "Pista de intercambio: {0}.",
   "Swap two hidden tiles (uses 1 row/swap charge)": "Intercambia dos losetas ocultas (usa 1 carga de fila/intercambio)",
