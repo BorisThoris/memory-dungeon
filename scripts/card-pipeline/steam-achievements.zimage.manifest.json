@@ -1,5 +1,5 @@
 {
-  "$comment": "Z-Image-Turbo batch for the Steam achievement icons (31 on 2026-10-24, DGE-028; 8 more on 2026-12-12 for the kits, the daily, the ban list and the relics). Steam takes a 64x64 JPG per achievement, achieved and unachieved; scripts/card-pipeline/steam-achievement-icons.py cuts both from the picked take. Prompts positive-only, one object per achievement read from its condition.",
+  "$comment": "Z-Image-Turbo batch for the Steam achievement icons (31 on 2026-10-24, DGE-028; 8 more on 2026-12-12 for the kits, the daily, the ban list and the relics). Steam takes a 256x256 icon per achievement, achieved and unachieved (SR-B1 2026-12-07); scripts/card-pipeline/steam-achievement-icons.py cuts both from the picked take. id is the in-game AchievementId (the takes are named for it); steamApiName, where present, is the Steam API name the icons are named for when it differs (src/shared/steam-achievement-api-names.ts, held equal by steam-partner-config.test.ts). Prompts positive-only, one object per achievement read from its condition.",
   "defaults": {
     "width": 768,
     "height": 768,
@@ -21,7 +21,8 @@
     },
     {
       "id": "ACH_SCORE_THOUSAND",
-      "target": "project-media/steam/achievements/ACH_SCORE_THOUSAND.jpg",
+      "steamApiName": "ACH_SCORE_TEN_THOUSAND",
+      "target": "project-media/steam/achievements/ACH_SCORE_TEN_THOUSAND.jpg",
       "seed": 55020,
       "prompt": "Dark fantasy game achievement emblem: a heap of gold coins with a gleam, centred on a round dark stone medallion with a thin gold rim, warm rim light, deep shadows, painterly digital painting, a single clear emblem that fills the square image edge to edge, crisp silhouette readable at small size."
     },
@@ -57,7 +58,8 @@
     },
     {
       "id": "ACH_SCORE_TEN_THOUSAND",
-      "target": "project-media/steam/achievements/ACH_SCORE_TEN_THOUSAND.jpg",
+      "steamApiName": "ACH_SCORE_HUNDRED_THOUSAND",
+      "target": "project-media/steam/achievements/ACH_SCORE_HUNDRED_THOUSAND.jpg",
       "seed": 55080,
       "prompt": "Dark fantasy game achievement emblem: an ornate treasure vault door bound in gold, centred on a round dark stone medallion with a thin gold rim, warm rim light, deep shadows, painterly digital painting, a single clear emblem that fills the square image edge to edge, crisp silhouette readable at small size."
     },

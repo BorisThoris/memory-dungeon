@@ -2,8 +2,15 @@ import type { AchievementId } from './contracts';
 
 /**
  * Steamworks `achievement.activate` expects the **API Name** from the Steamworks Partner site
- * (Stats & Achievements). These are currently identical to `AchievementId`; if the Partner dashboard
- * ends up using different names, edit this map only — `AchievementId` and save data stay put.
+ * (Stats & Achievements). Most are identical to `AchievementId`. Where an id's number no longer
+ * states its rule, the API name does instead, and `AchievementId` and save data stay put: an API
+ * name with a number in it is held to that rule's threshold by `steam-partner-config.test.ts`.
+ *
+ * SR-B1 (2026-12-07, before any row was entered on the Partner site): the score ids are older than
+ * their thresholds. `ACH_SCORE_THOUSAND` asks for 10,000 points and is `ACH_SCORE_TEN_THOUSAND` on
+ * Steam; `ACH_SCORE_TEN_THOUSAND` asks for 100,000 and is `ACH_SCORE_HUNDRED_THOUSAND`. Note the
+ * reuse: the in-game id `ACH_SCORE_TEN_THOUSAND` is not the Steam API name `ACH_SCORE_TEN_THOUSAND`.
+ * Once players unlock these on Steam the API names can never change again.
  *
  * This lives in `shared/` rather than beside the adapter because the adapter imports the native
  * `steamworks.js` binding, which nothing under test can load. The map is the part that has to be
@@ -28,8 +35,8 @@ export const STEAM_ACHIEVEMENT_API_NAME = {
     ACH_RUNS_HUNDRED: 'ACH_RUNS_HUNDRED',
     ACH_NO_POWERS_TEN: 'ACH_NO_POWERS_TEN',
     ACH_PERFECT_CLEAR: 'ACH_PERFECT_CLEAR',
-    ACH_SCORE_TEN_THOUSAND: 'ACH_SCORE_TEN_THOUSAND',
-    ACH_SCORE_THOUSAND: 'ACH_SCORE_THOUSAND',
+    ACH_SCORE_TEN_THOUSAND: 'ACH_SCORE_HUNDRED_THOUSAND',
+    ACH_SCORE_THOUSAND: 'ACH_SCORE_TEN_THOUSAND',
     ACH_STREAK_TEN: 'ACH_STREAK_TEN',
     ACH_TRAIT_SCHOLAR: 'ACH_TRAIT_SCHOLAR',
     ACH_REACH_KEEPER: 'ACH_REACH_KEEPER',

@@ -7,13 +7,17 @@ and `<API name>_UNACHIEVED`, and Steam can generate a grayscale unachieved icon 
 our own unachieved icon (grey and dimmed, so it reads as locked on a dark list) and use JPG,
 which Steam accepts, to keep 62 icons small in the repo.
 
-This reads the first dark-ground take `<takes>/<API name>-cNN.png` (768x768) from a run of
+This reads the first dark-ground take `<takes>/<id>-cNN.png` (768x768) from a run of
 `steam-achievements.zimage.manifest.json` and writes, into project-media/steam/achievements/:
 
   <API name>_ACHIEVED.jpg    the achieved icon, 256x256
   <API name>_UNACHIEVED.jpg  the unachieved icon: the same emblem in grey, dimmed
   achievements.md            the Partner rows, to type in beside them (`--rows` regenerates the
                              table from `yarn steam:partner-config`; it needs Node, run it in the VM)
+
+A take is named for the entry's `id`, the in-game AchievementId; the icons are named for its Steam API
+name, the entry's `steamApiName` where it differs from the id (the score achievements, SR-B1: the
+take `ACH_SCORE_TEN_THOUSAND-c01.png` is the 100,000-point vault, cut to ACH_SCORE_HUNDRED_THOUSAND_*).
 
 The takes of the 2026-10-24 batch are in D:/agent-work/memory-dungeon/2026-10-24-steam-icons (not in
 the repo); the manifest's prompts and seeds regenerate the same family of takes, not bit-exactly.
@@ -76,13 +80,16 @@ def main() -> None:
     parser.add_argument("--rows", action="store_true", help="Regenerate the Partner rows with yarn (needs Node).")
     parser.add_argument("--only", default="", help="Comma-separated API names to cut; the other icons are left untouched.")
     args = parser.parse_args()
-    ids = [entry["id"] for entry in json.loads(MANIFEST.read_text(encoding="utf8"))["entries"]]
+    entries = json.loads(MANIFEST.read_text(encoding="utf8"))["entries"]
+    ids = [entry["id"] for entry in entries]
+    api_names = {entry["id"]: entry.get("steamApiName", entry["id"]) for entry in entries}
+    by_name = {**{i: i for i in ids}, **{name: i for i, name in api_names.items()}}
     only = [i for i in args.only.split(",") if i]
     if only:
-        unknown = [i for i in only if i not in ids]
+        unknown = [i for i in only if i not in by_name]
         if unknown:
             raise SystemExit(f"not in the manifest: {', '.join(unknown)}")
-        ids = only
+        ids = [by_name[i] for i in only]
     OUT.mkdir(parents=True, exist_ok=True)
     picks = {i: pick(args.takes, i) for i in ids}
     missing = [i for i, take in picks.items() if take is None]
@@ -94,8 +101,8 @@ def main() -> None:
             stale.unlink()
     for i in ids:
         icon, locked = cut(picks[i], ground(picks[i]) >= 60)
-        icon.save(OUT / f"{i}_ACHIEVED.jpg", quality=92)
-        locked.save(OUT / f"{i}_UNACHIEVED.jpg", quality=92)
+        icon.save(OUT / f"{api_names[i]}_ACHIEVED.jpg", quality=92)
+        locked.save(OUT / f"{api_names[i]}_UNACHIEVED.jpg", quality=92)
     md = OUT / "achievements.md"
     if args.rows:
         table = subprocess.run(["yarn", "-s", "tsx", "scripts/steam-partner-config.ts"], cwd=REPO, capture_output=True, text=True, encoding="utf8", check=True).stdout

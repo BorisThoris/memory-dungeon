@@ -6,13 +6,13 @@ Steamworks > Application > Stats & Achievements > Achievements. One row each, pl
 |---|---|---|
 | ACH_FIRST_CLEAR | First Lantern | Complete your first level. |
 | ACH_LEVEL_FIVE | Deep Delver | Reach level five in a single run. |
-| ACH_SCORE_THOUSAND | Gold Mind | Score 10,000 total points in one run. |
+| ACH_SCORE_TEN_THOUSAND | Gold Mind | Score 10,000 total points in one run. |
 | ACH_PERFECT_CLEAR | Perfect Memory | Clear a floor with zero mismatches and no powers that run. Pins are allowed. |
 | ACH_LAST_LIFE | Last Turn Standing | Clear a floor with your last miss already spent. |
 | ACH_ENDLESS_TEN | Abyssal Ten | Reach floor 10 in a single Endless run. |
 | ACH_ENDLESS_CYCLE | Full Circuit | Reach floor 12 in one Endless run, the length of a full mutator cycle. |
 | ACH_ENDLESS_TWENTY | Twenty Down | Reach floor 20 in a single Endless run. |
-| ACH_SCORE_TEN_THOUSAND | Vault Mind | Score 100,000 total points in one run. |
+| ACH_SCORE_HUNDRED_THOUSAND | Vault Mind | Score 100,000 total points in one run. |
 | ACH_STREAK_TEN | Unbroken Ten | Reach a ten-match clean streak in one run. |
 | ACH_TRAIT_SCHOLAR | Trait Scholar | Match all four tile traits in a single run. |
 | ACH_NO_POWERS_TEN | Bare Hands | Reach floor 10 in a run where you used no powers. |
