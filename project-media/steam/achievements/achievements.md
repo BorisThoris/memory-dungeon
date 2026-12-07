@@ -39,4 +39,4 @@ Steamworks > Application > Stats & Achievements > Achievements. One row each, pl
 31 achievements. Every one the game can award is listed; an API name
 missing from the dashboard makes that unlock fail at the Steam boundary.
 
-Icons: `<API Name>.jpg` (achieved) and `<API Name>_locked.jpg` (unachieved), 64x64.
+Icons: `<API Name>_ACHIEVED.jpg` and `<API Name>_UNACHIEVED.jpg`, 256x256 (Steam's bulk-upload names; see the script's docstring).
