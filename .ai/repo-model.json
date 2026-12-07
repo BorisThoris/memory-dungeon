@@ -1407,8 +1407,8 @@
     {
       "path": "docs/product/STEAM_RELEASE_PLAN_2026-11-27.md",
       "category": "documentation",
-      "bytes": 23819,
-      "sha256": "e6d9bdc245f64b5d0b334368cc829da9089449eaef8fb05ff6fef49567fd006c"
+      "bytes": 24270,
+      "sha256": "3efc1818cdca218c203865ec7bf30f33db7fd1f7bc2b7cda9eb19e27d0a649f5"
     },
     {
       "path": "docs/product/STEAM_ROLLBACK.md",
@@ -5517,8 +5517,8 @@
     {
       "path": "scripts/card-pipeline/steam-achievement-icons.py",
       "category": "script",
-      "bytes": 3919,
-      "sha256": "87eafbd6f54560e7aa556ec0015858a555855558634146dab1ef53c38161b290"
+      "bytes": 5438,
+      "sha256": "6e009d3499d34000e9e3d7c9edb1c4304e1e394e4fb47abd25135b8b797bad6d"
     },
     {
       "path": "scripts/card-pipeline/steam-achievements.zimage.manifest.json",
@@ -5793,8 +5793,8 @@
     {
       "path": "scripts/i18n/sources.json",
       "category": "script",
-      "bytes": 255432,
-      "sha256": "6984ad9c238b1ce6f0b72af7ecfebb1c88ddcdbaf45853e51c35b9380d6c3cf3"
+      "bytes": 255515,
+      "sha256": "65b75c51e4828c3b8ac5b8574545e4a0db94bd11fa59a6779159215f4c1ea730"
     },
     {
       "path": "scripts/mechanic-accountability.ts",
