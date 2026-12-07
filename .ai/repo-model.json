@@ -5,11 +5,11 @@
     "name": "memory-dungeon",
     "trackedFileCount": 3795,
     "codeFileCount": 1602,
-    "exportedSymbolCount": 5246,
+    "exportedSymbolCount": 5245,
     "contentItemCount": 16,
     "mechanicCount": 95,
     "stateFieldCount": 181,
-    "relationshipCount": 14740
+    "relationshipCount": 14739
   },
   "inventory": [
     {
@@ -1407,8 +1407,8 @@
     {
       "path": "docs/product/STEAM_RELEASE_PLAN_2026-11-27.md",
       "category": "documentation",
-      "bytes": 23317,
-      "sha256": "f4784ca9c0702eac29bdea82ce0fd7543488e7599d356e8e31a3d3c347cc93e2"
+      "bytes": 23819,
+      "sha256": "e6d9bdc245f64b5d0b334368cc829da9089449eaef8fb05ff6fef49567fd006c"
     },
     {
       "path": "docs/product/STEAM_ROLLBACK.md",
@@ -2662,7 +2662,7 @@
       "path": "docs/system-diagrams/README.md",
       "category": "documentation",
       "bytes": 33563,
-      "sha256": "c394256c3e6318b55c004fe04b5bafc8e92c9dfd2f725e1b74fc2e4816a5afbd"
+      "sha256": "5102be6ab292920cb1c2af43e33b421b782c3aecd0f6354b6effa81ea888401c"
     },
     {
       "path": "docs/THESIS_THE_ADDICTIVE_LOOP.md",
@@ -4329,8 +4329,8 @@
     {
       "path": "e2e/playablePathHelpers.ts",
       "category": "test",
-      "bytes": 13033,
-      "sha256": "67e621297e2a2e32c6342b4760e5bafae72b37e099b432b4de7e689827994266"
+      "bytes": 12169,
+      "sha256": "75f33570f0a9e6e1ded7eacef1853067e8da2ed142e2ac637e16d7126704445f"
     },
     {
       "path": "e2e/playtest-report.spec.ts",
@@ -4587,8 +4587,8 @@
     {
       "path": "e2e/visualScreenHelpers.ts",
       "category": "test",
-      "bytes": 37058,
-      "sha256": "6c7aaa317ae72b39075c5a0dd9ecea35495e111e3c062c62f048453bc7e9f5df"
+      "bytes": 37138,
+      "sha256": "52a3e216e5dd14da9c2b9f0de5062da2c2c081313171c76c603deb11530fc824"
     },
     {
       "path": "e2e/visualScreenScenarios.ts",
@@ -4893,8 +4893,8 @@
     {
       "path": "public/og-image.jpg",
       "category": "asset",
-      "bytes": 86952,
-      "sha256": "85f75e8c7713ebbf89b3e04c7389e173709c673a9d2c59fc7e6f0f98ac513434"
+      "bytes": 86906,
+      "sha256": "2e0ef3d9a7cdaa6ae4dbd1ed15554d90ecc84440f3575a7af674ea64bf735e1b"
     },
     {
       "path": "public/privacy.html",
@@ -5793,8 +5793,8 @@
     {
       "path": "scripts/i18n/sources.json",
       "category": "script",
-      "bytes": 255698,
-      "sha256": "9b75ac9eaaca4fc0289583a4ce0d9afe925b534aa38c76ee1cf8aaa96796edd7"
+      "bytes": 255432,
+      "sha256": "6984ad9c238b1ce6f0b72af7ecfebb1c88ddcdbaf45853e51c35b9380d6c3cf3"
     },
     {
       "path": "scripts/mechanic-accountability.ts",
@@ -6435,44 +6435,44 @@
     {
       "path": "src/locales/de.json",
       "category": "source",
-      "bytes": 407888,
-      "sha256": "8d850b098f664bb29a0da1b8e39118bad5ec82bc717c671484040f5f96844bfc"
+      "bytes": 407604,
+      "sha256": "5fd85176a5e066218ed451a1b5f8533f9eed74cf939dbc55339c0543c2cc4267"
     },
     {
       "path": "src/locales/en.json",
       "category": "source",
-      "bytes": 376269,
-      "sha256": "7c88fa3c4010194f0fd7c2e37dd9cb41ca6cb2ad65ddf4b1c81bb35e157cca20"
+      "bytes": 376005,
+      "sha256": "146c55b412484eb5fd2e95df56090ba2252b428db984bcf17d15f7c230b95f41"
     },
     {
       "path": "src/locales/es.json",
       "category": "source",
-      "bytes": 410015,
-      "sha256": "8929e1cfe6ef2a03f208ae471bb1cd9f0d772898108fd0c51af5071089cfd1c9"
+      "bytes": 409747,
+      "sha256": "20df811c48e65fe408701512afd4c1022a9249e1bb391498b42c2429a285bac1"
     },
     {
       "path": "src/locales/fr.json",
       "category": "source",
-      "bytes": 419031,
-      "sha256": "2e5fba7d5303ad5bb819cd7c7870b1429042b035939827dbcf8685af649cf30f"
+      "bytes": 418787,
+      "sha256": "64501e4b474359ddaea4c34f539192bb0082b8aa1aa8d80fe5fb21bb00b2ff16"
     },
     {
       "path": "src/locales/pt-BR.json",
       "category": "source",
-      "bytes": 407977,
-      "sha256": "ccc3bdbc85fbc49752171080daeb4dd61e655b8d68f988d564c5b98cc74da0a4"
+      "bytes": 407748,
+      "sha256": "a4af95b0a82e5a23127f7d1a1f31a7101a89c9b7c35907069d5dc8d5bd7fe0a4"
     },
     {
       "path": "src/locales/ru.json",
       "category": "source",
-      "bytes": 541329,
-      "sha256": "c623ecf27e018fec190798c5238dd7bf53cb5388674eb38b944126af78a8e0a8"
+      "bytes": 540928,
+      "sha256": "e8c2dc88086e9502f8421429415fdb97d7308ca6b614cbdf2cc1b5af488648d0"
     },
     {
       "path": "src/locales/zh-Hans.json",
       "category": "source",
-      "bytes": 373721,
-      "sha256": "a7ffcebf434fedad482ed269aa397cdd1e8ef5a590c94b29460964dc8fdea171"
+      "bytes": 373450,
+      "sha256": "b98f284d152c26cce8c5d8859179a22df348e4688994bcb8a995fd9b3858af49"
     },
     {
       "path": "src/main/app-protocol.test.ts",
@@ -7149,8 +7149,8 @@
     {
       "path": "src/mechanics/memorize/mechanic.ts",
       "category": "source",
-      "bytes": 2518,
-      "sha256": "22d12e80d7d90bedf6a1aa4c3327ec2c1782422195f2a375fdba0c785d28582d"
+      "bytes": 2490,
+      "sha256": "d9672da546fb71f04deb03888d984d4c6e94a66fcc87445b2e2356adaa2669b6"
     },
     {
       "path": "src/mechanics/meteor_charge/hall.ts",
@@ -12393,20 +12393,14 @@
     {
       "path": "src/renderer/components/ChooseYourPathScreen.test.tsx",
       "category": "test",
-      "bytes": 8612,
-      "sha256": "53b62bcede9529a02cf4229600cb68bd0bc180d087a45d40b8edd3e5a3d127f3"
+      "bytes": 8016,
+      "sha256": "c6499ea5f4a84ace196feee5186a91ebb6389f77c6df91b34a3edaa7ddcc47e4"
     },
     {
       "path": "src/renderer/components/ChooseYourPathScreen.tsx",
       "category": "source",
       "bytes": 37592,
       "sha256": "45effe1db83c067f6de2766c1e581708ffef282422002c23beabc6bd48f9fe75"
-    },
-    {
-      "path": "src/renderer/components/chooseYourPathScreenModel.ts",
-      "category": "source",
-      "bytes": 201,
-      "sha256": "40b6e2e76ecb46230c4fc69613a089c15d39c223e9da09e4508861030c6c6163"
     },
     {
       "path": "src/renderer/components/CodexScreen.module.css",
@@ -12765,8 +12759,8 @@
     {
       "path": "src/renderer/components/GameOverScreen.tsx",
       "category": "source",
-      "bytes": 29548,
-      "sha256": "c23d8d3602ce50c0a8c5d6a5087861ac45eb6b992a3366e08600ea7e4ad2564a"
+      "bytes": 29627,
+      "sha256": "5af7810e7bf318581eb66b8d22fb009bd663deab894c47ff2682fd4e8eb7d65f"
     },
     {
       "path": "src/renderer/components/GamepadGlyph.module.css",
@@ -13209,8 +13203,8 @@
     {
       "path": "src/renderer/components/OverlayModal.test.tsx",
       "category": "test",
-      "bytes": 9484,
-      "sha256": "8c74917d88c35224e132a9e066cc8d486c1fdc304a2056a5cdf7f8e741831e5a"
+      "bytes": 9477,
+      "sha256": "0b5b8565eeb2ff2688446ca9fb8713eb1c6dfb0cfa80fc7f34c8062447903c86"
     },
     {
       "path": "src/renderer/components/OverlayModal.tsx",
@@ -15091,6 +15085,12 @@
       "sha256": "256cb3fa40475fcc5f1d751d5c7e054d7f572e284b42d5b4ede72d082b470375"
     },
     {
+      "path": "src/renderer/copy/fullGameLedgerCopy.ts",
+      "category": "source",
+      "bytes": 844,
+      "sha256": "0c50c021e4687e994fa724415f23fbae45ff30c012fdd7bdd90b72af9fc47483"
+    },
+    {
       "path": "src/renderer/copy/gameOverScreen.test.ts",
       "category": "test",
       "bytes": 3108,
@@ -15099,8 +15099,8 @@
     {
       "path": "src/renderer/copy/gameOverScreen.ts",
       "category": "source",
-      "bytes": 12273,
-      "sha256": "3342b4070ec99adc8c5ba92fef4e1f51430b9be72122146b325dbbbe24a7ad54"
+      "bytes": 11852,
+      "sha256": "1156094b5486840ba4fc63b9fe45687f6626ca58a9071ab25322aec4cf9d8ace"
     },
     {
       "path": "src/renderer/copy/gameOverWardenLine.test.ts",
@@ -15327,14 +15327,14 @@
     {
       "path": "src/renderer/copy/screenCopy.ts",
       "category": "source",
-      "bytes": 5357,
-      "sha256": "b61ee0208707d0036e24c25f479e146086accb8d2251482194fc9076704477dc"
+      "bytes": 5293,
+      "sha256": "9a2f14fe05191f2c108011bc98a6300066ea93d55de11e218b20662052faa017"
     },
     {
       "path": "src/renderer/copy/settingsHints.ts",
       "category": "source",
-      "bytes": 3169,
-      "sha256": "b8c2b535140fb35ff94e6d1a5b34e334c1952d7de8e897b5c1a3bf13a2775566"
+      "bytes": 3163,
+      "sha256": "f311f605f0276d1174fe6ded76d35a2c6b3884f48676523b5cb71c6e14146add"
     },
     {
       "path": "src/renderer/copy/skittishCardsBeat.test.ts",
@@ -16401,8 +16401,8 @@
     {
       "path": "src/renderer/store/runStartState.ts",
       "category": "source",
-      "bytes": 7543,
-      "sha256": "a42673705834bb73ee9d9254eb26ec0d9ac9dc5f46bb229a6a9d60a6eade849c"
+      "bytes": 7566,
+      "sha256": "5d1872935abc2e5de194c79678aa5fceba7ee34fbd6e792d4cdb279ae4c59100"
     },
     {
       "path": "src/renderer/store/runSurfaceState.test.ts",
@@ -16947,8 +16947,8 @@
     {
       "path": "src/shared/board-build-rules.ts",
       "category": "source",
-      "bytes": 12040,
-      "sha256": "ba9029d95d785f8cc24202ea61427442a6ae62e481086301435eec89b0716b86"
+      "bytes": 12052,
+      "sha256": "20d5c18b0ea6701aadd546f4967cb7bed91ff8fe8ed87e12526f5399a7bb2555"
     },
     {
       "path": "src/shared/board-fold-rules.test.ts",
@@ -17391,20 +17391,20 @@
     {
       "path": "src/shared/content-lock-state.ts",
       "category": "source",
-      "bytes": 1894,
-      "sha256": "159aaeb02fa1df127b214288c5e4c7e5738baf5bdeb08115511e115389081396"
+      "bytes": 2302,
+      "sha256": "19a16cc88575d40bb5f1c28d4b5b962dd3ff6a67ca04743215072a2160bc18c9"
     },
     {
       "path": "src/shared/content-lock.test.ts",
       "category": "test",
-      "bytes": 4462,
-      "sha256": "cbe3bcc21c47c9f681580f90318662a340ae2ad32417cec6a2f90fa81468810e"
+      "bytes": 5350,
+      "sha256": "e818f6017bdfd1b9cb14fa5087367554647cdb2d3c1d59a0715bd44e7979c05a"
     },
     {
       "path": "src/shared/content-lock.ts",
       "category": "source",
-      "bytes": 3111,
-      "sha256": "e5ab8b2ccd45e86810908e9f20450bfe2f6ae482bc9ce7e8d7b989cb784e7530"
+      "bytes": 3174,
+      "sha256": "4c029d0678d3bbdad7da3f09c7b48928ab04aeb40f11dae95e776f29278c2ccd"
     },
     {
       "path": "src/shared/content-security-policy.test.ts",
@@ -17421,8 +17421,8 @@
     {
       "path": "src/shared/contracts.ts",
       "category": "source",
-      "bytes": 81532,
-      "sha256": "24ef7886f65c8d57207092c05622e54553ce9c853a354d197870cbd3e71a99e6"
+      "bytes": 81010,
+      "sha256": "4c9659f89d00babcd37b54e977baf574c23e861bb785c4228b3d6c28c3f67267"
     },
     {
       "path": "src/shared/control-label-ambiguity.test.ts",
@@ -18111,8 +18111,8 @@
     {
       "path": "src/shared/gameplay-interaction-graph-data.json",
       "category": "source",
-      "bytes": 174326,
-      "sha256": "94e710b3770fe02aacec3a801f0c2f95123e11b73c5c16a6947fce0f296d7203"
+      "bytes": 174282,
+      "sha256": "0b1c8174fd0324a2846600508a95a6ec7e97596980feeb4ec9ba76d9e6a8b442"
     },
     {
       "path": "src/shared/gameplay-interaction-graph.test.ts",
@@ -19311,8 +19311,8 @@
     {
       "path": "src/shared/rng.ts",
       "category": "source",
-      "bytes": 1798,
-      "sha256": "e6db9b1a2f89bb93178b696fd6e5c1ee67bff8b8b8aa94af4670adcb989e02fb"
+      "bytes": 1811,
+      "sha256": "21aa2fe89c6b5d842ceae835e5a7cd33b50917f3f5f9e376f8d69874b3769b94"
     },
     {
       "path": "src/shared/run-array-guards.test.ts",
@@ -19401,8 +19401,8 @@
     {
       "path": "src/shared/run-inventory.ts",
       "category": "source",
-      "bytes": 21008,
-      "sha256": "c2f5e8cdc28cbb3a75b77c83d883a6bee1ac226d92638638a065d69ada7b42d8"
+      "bytes": 21007,
+      "sha256": "df34856eb17f55d75471919ef6441dc3b2fe9f25dc0ccf1c9acde96f896b9c40"
     },
     {
       "path": "src/shared/run-lifecycle-machine.test.ts",
@@ -19707,14 +19707,14 @@
     {
       "path": "src/shared/settings-control-model.test.ts",
       "category": "test",
-      "bytes": 1809,
-      "sha256": "a858eb63b63b70b017a1950d6f469f20731d3ed1405a473987a90007a5a2c7ea"
+      "bytes": 1828,
+      "sha256": "a9c463336f3d5d94908edffbf5104f13d61f526fed1c0453b4505ce711171874"
     },
     {
       "path": "src/shared/settings-control-model.ts",
       "category": "source",
-      "bytes": 7734,
-      "sha256": "1f35101e6f347bf1332df5aae24bc4df93230c0da759a847bf70f7ae78cb074d"
+      "bytes": 7712,
+      "sha256": "dfab5aa37330a66f041f508af275d5788609a785dae997fd0df00fe71f11d79d"
     },
     {
       "path": "src/shared/shifting-spotlight-rules.test.ts",
@@ -19839,8 +19839,8 @@
     {
       "path": "src/shared/steam-rich-presence-tokens.ts",
       "category": "source",
-      "bytes": 1020,
-      "sha256": "5b398f4231ea2222a7c7553732f4df945e201e5286cd11200ffbdfbe5dcd9c59"
+      "bytes": 920,
+      "sha256": "6cdb60faa48727d8526052686aa9cb4af35dde027558801218554ffe8477dbaf"
     },
     {
       "path": "src/shared/steam-stats.test.ts",
@@ -20223,8 +20223,8 @@
     {
       "path": "src/shared/ui-state-copy.ts",
       "category": "source",
-      "bytes": 4802,
-      "sha256": "e8dd8a73828b8cdd321095f82f1816b63a0f25dc05df1754d66581294468f7f4"
+      "bytes": 4789,
+      "sha256": "9777575ed8cd9ff6c4125a96734c0fdadd71fdbf0cdfcb1278fe0673e2f53e47"
     },
     {
       "path": "src/shared/verb-staircase-rules.test.ts",
@@ -28578,12 +28578,10 @@
       "path": "src/renderer/components/ChooseYourPathScreen.test.tsx",
       "layer": "renderer",
       "role": "test",
-      "lineCount": 185,
+      "lineCount": 175,
       "imports": [
         "file:src/renderer/components/ChooseYourPathScreen.tsx",
-        "file:src/renderer/components/chooseYourPathScreenModel.ts",
         "file:src/renderer/copy/screenCopy.ts",
-        "file:src/shared/game-catalog.ts",
         "file:src/shared/run-mode-catalog.ts"
       ],
       "exports": [],
@@ -28618,22 +28616,6 @@
       ],
       "exports": [
         "symbol:src/renderer/components/ChooseYourPathScreen.tsx#default"
-      ],
-      "testedBy": [
-        "file:src/renderer/components/ChooseYourPathScreen.test.tsx"
-      ]
-    },
-    {
-      "id": "file:src/renderer/components/chooseYourPathScreenModel.ts",
-      "path": "src/renderer/components/chooseYourPathScreenModel.ts",
-      "layer": "renderer",
-      "role": "production",
-      "lineCount": 5,
-      "imports": [
-        "file:src/shared/game-catalog.ts"
-      ],
-      "exports": [
-        "symbol:src/renderer/components/chooseYourPathScreenModel.ts#buildMeditationPickMutatorRows"
       ],
       "testedBy": [
         "file:src/renderer/components/ChooseYourPathScreen.test.tsx"
@@ -29524,7 +29506,7 @@
       "path": "src/renderer/components/GameOverScreen.tsx",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 551,
+      "lineCount": 552,
       "imports": [
         "file:src/renderer/audio/gameSfx.ts",
         "file:src/renderer/audio/uiSfx.ts",
@@ -29533,6 +29515,7 @@
         "file:src/renderer/components/MainMenuBackground.tsx",
         "file:src/renderer/components/RunEndCinematic.tsx",
         "file:src/renderer/components/RunEndStamp.tsx",
+        "file:src/renderer/copy/fullGameLedgerCopy.ts",
         "file:src/renderer/copy/gameOverScreen.ts",
         "file:src/renderer/copy/passAndPlay.ts",
         "file:src/renderer/copy/realmCopy.ts",
@@ -36526,6 +36509,24 @@
       ]
     },
     {
+      "id": "file:src/renderer/copy/fullGameLedgerCopy.ts",
+      "path": "src/renderer/copy/fullGameLedgerCopy.ts",
+      "layer": "renderer",
+      "role": "production",
+      "lineCount": 16,
+      "imports": [
+        "file:src/shared/content-lock-state.ts",
+        "file:src/shared/i18n.ts"
+      ],
+      "exports": [
+        "symbol:src/renderer/copy/fullGameLedgerCopy.ts#FULL_GAME_LEDGER_COPY",
+        "symbol:src/renderer/copy/fullGameLedgerCopy.ts#fullGameLedgerLine"
+      ],
+      "testedBy": [
+        "file:src/shared/content-lock.test.ts"
+      ]
+    },
+    {
       "id": "file:src/renderer/copy/gameOverScreen.test.ts",
       "path": "src/renderer/copy/gameOverScreen.test.ts",
       "layer": "renderer",
@@ -36542,7 +36543,7 @@
       "path": "src/renderer/copy/gameOverScreen.ts",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 217,
+      "lineCount": 211,
       "imports": [
         "file:src/shared/contracts.ts",
         "file:src/shared/descent-length-rules.ts",
@@ -37208,7 +37209,7 @@
       "path": "src/renderer/copy/screenCopy.ts",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 104,
+      "lineCount": 103,
       "imports": [
         "file:src/shared/i18n.ts"
       ],
@@ -43240,7 +43241,7 @@
       "path": "src/shared/content-lock-state.ts",
       "layer": "shared",
       "role": "production",
-      "lineCount": 50,
+      "lineCount": 57,
       "imports": [
         "file:src/shared/contracts.ts"
       ],
@@ -43249,6 +43250,7 @@
         "symbol:src/shared/content-lock-state.ts#ContentLock",
         "symbol:src/shared/content-lock-state.ts#filterMutatorsByContentLock",
         "symbol:src/shared/content-lock-state.ts#FULL_CONTENT_LOCK",
+        "symbol:src/shared/content-lock-state.ts#FullGameLedgerId",
         "symbol:src/shared/content-lock-state.ts#getActiveContentLock",
         "symbol:src/shared/content-lock-state.ts#isDemoBuild",
         "symbol:src/shared/content-lock-state.ts#isModeAvailableInBuild",
@@ -43264,8 +43266,9 @@
       "path": "src/shared/content-lock.test.ts",
       "layer": "shared",
       "role": "test",
-      "lineCount": 99,
+      "lineCount": 112,
       "imports": [
+        "file:src/renderer/copy/fullGameLedgerCopy.ts",
         "file:src/shared/content-lock-state.ts",
         "file:src/shared/content-lock.ts",
         "file:src/shared/contracts.ts",
@@ -43280,7 +43283,7 @@
       "path": "src/shared/content-lock.ts",
       "layer": "shared",
       "role": "production",
-      "lineCount": 80,
+      "lineCount": 78,
       "imports": [
         "file:src/shared/content-lock-state.ts",
         "file:src/shared/contracts.ts"
@@ -43295,6 +43298,7 @@
         "symbol:src/shared/content-lock.ts#DEMO_MUTATOR_IDS",
         "symbol:src/shared/content-lock.ts#filterMutatorsByContentLock",
         "symbol:src/shared/content-lock.ts#FULL_GAME_LEDGER",
+        "symbol:src/shared/content-lock.ts#FullGameLedgerId",
         "symbol:src/shared/content-lock.ts#getActiveContentLock",
         "symbol:src/shared/content-lock.ts#getDemoMutatorPool",
         "symbol:src/shared/content-lock.ts#getFullGameLedger",
@@ -43344,7 +43348,7 @@
       "path": "src/shared/contracts.ts",
       "layer": "shared",
       "role": "production",
-      "lineCount": 1601,
+      "lineCount": 1585,
       "imports": [
         "file:src/shared/board-fold-rules.ts",
         "file:src/shared/elemental-loot-rules.ts",
@@ -43360,7 +43364,6 @@
         "symbol:src/shared/contracts.ts#BoardState",
         "symbol:src/shared/contracts.ts#BOSS_FLOOR_SCORE_MULTIPLIER",
         "symbol:src/shared/contracts.ts#BossReward",
-        "symbol:src/shared/contracts.ts#BuiltinPuzzleDefinition",
         "symbol:src/shared/contracts.ts#CameraViewportModePreference",
         "symbol:src/shared/contracts.ts#CarveDirection",
         "symbol:src/shared/contracts.ts#ColossusEvent",
@@ -43418,9 +43421,6 @@
         "symbol:src/shared/contracts.ts#PassAndPlayState",
         "symbol:src/shared/contracts.ts#PlayerStatsPersisted",
         "symbol:src/shared/contracts.ts#PlaytestRunRecordPersisted",
-        "symbol:src/shared/contracts.ts#PuzzleDifficulty",
-        "symbol:src/shared/contracts.ts#PuzzleGoal",
-        "symbol:src/shared/contracts.ts#PuzzlePackId",
         "symbol:src/shared/contracts.ts#Rating",
         "symbol:src/shared/contracts.ts#REALM_IDS",
         "symbol:src/shared/contracts.ts#RealmDoor",
@@ -45741,7 +45741,6 @@
         "symbol:src/shared/game-catalog.ts#MUTATOR_CATALOG"
       ],
       "testedBy": [
-        "file:src/renderer/components/ChooseYourPathScreen.test.tsx",
         "file:src/shared/game-catalog.test.ts"
       ]
     },
@@ -46535,7 +46534,7 @@
       "path": "src/shared/gameplay-interaction-graph-data.json",
       "layer": "shared",
       "role": "production",
-      "lineCount": 4986,
+      "lineCount": 4985,
       "imports": [],
       "exports": [],
       "testedBy": []
@@ -52919,7 +52918,7 @@
       "path": "src/shared/steam-rich-presence-tokens.ts",
       "layer": "shared",
       "role": "production",
-      "lineCount": 21,
+      "lineCount": 19,
       "imports": [
         "file:src/shared/contracts.ts"
       ],
@@ -60498,14 +60497,6 @@
       "endLine": 702
     },
     {
-      "id": "symbol:src/renderer/components/chooseYourPathScreenModel.ts#buildMeditationPickMutatorRows",
-      "name": "buildMeditationPickMutatorRows",
-      "kind": "value",
-      "file": "src/renderer/components/chooseYourPathScreenModel.ts",
-      "line": 3,
-      "endLine": 4
-    },
-    {
       "id": "symbol:src/renderer/components/CodexScreen.tsx#default",
       "name": "default",
       "kind": "ExportAssignment",
@@ -61094,8 +61085,8 @@
       "name": "default",
       "kind": "ExportAssignment",
       "file": "src/renderer/components/GameOverScreen.tsx",
-      "line": 550,
-      "endLine": 550
+      "line": 551,
+      "endLine": 551
     },
     {
       "id": "symbol:src/renderer/components/GamepadGlyph.tsx#GamepadGlyph",
@@ -69002,28 +68993,44 @@
       "endLine": 40
     },
     {
+      "id": "symbol:src/renderer/copy/fullGameLedgerCopy.ts#FULL_GAME_LEDGER_COPY",
+      "name": "FULL_GAME_LEDGER_COPY",
+      "kind": "value",
+      "file": "src/renderer/copy/fullGameLedgerCopy.ts",
+      "line": 9,
+      "endLine": 13
+    },
+    {
+      "id": "symbol:src/renderer/copy/fullGameLedgerCopy.ts#fullGameLedgerLine",
+      "name": "fullGameLedgerLine",
+      "kind": "value",
+      "file": "src/renderer/copy/fullGameLedgerCopy.ts",
+      "line": 15,
+      "endLine": 15
+    },
+    {
       "id": "symbol:src/renderer/copy/gameOverScreen.ts#achievementsNote",
       "name": "achievementsNote",
       "kind": "value",
       "file": "src/renderer/copy/gameOverScreen.ts",
-      "line": 190,
-      "endLine": 216
+      "line": 184,
+      "endLine": 210
     },
     {
       "id": "symbol:src/renderer/copy/gameOverScreen.ts#descentEndLine",
       "name": "descentEndLine",
       "kind": "value",
       "file": "src/renderer/copy/gameOverScreen.ts",
-      "line": 171,
-      "endLine": 176
+      "line": 165,
+      "endLine": 170
     },
     {
       "id": "symbol:src/renderer/copy/gameOverScreen.ts#descentFirstsLine",
       "name": "descentFirstsLine",
       "kind": "value",
       "file": "src/renderer/copy/gameOverScreen.ts",
-      "line": 179,
-      "endLine": 180
+      "line": 173,
+      "endLine": 174
     },
     {
       "id": "symbol:src/renderer/copy/gameOverScreen.ts#gameOverScreenCopy",
@@ -69031,23 +69038,23 @@
       "kind": "value",
       "file": "src/renderer/copy/gameOverScreen.ts",
       "line": 10,
-      "endLine": 147
+      "endLine": 141
     },
     {
       "id": "symbol:src/renderer/copy/gameOverScreen.ts#runEndReasonLine",
       "name": "runEndReasonLine",
       "kind": "value",
       "file": "src/renderer/copy/gameOverScreen.ts",
-      "line": 182,
-      "endLine": 183
+      "line": 176,
+      "endLine": 177
     },
     {
       "id": "symbol:src/renderer/copy/gameOverScreen.ts#wardenEndLine",
       "name": "wardenEndLine",
       "kind": "value",
       "file": "src/renderer/copy/gameOverScreen.ts",
-      "line": 157,
-      "endLine": 168
+      "line": 151,
+      "endLine": 162
     },
     {
       "id": "symbol:src/renderer/copy/gameplayEventAnnouncement.ts#buildGameplayEventAnnouncement",
@@ -69839,39 +69846,39 @@
       "kind": "value",
       "file": "src/renderer/copy/screenCopy.ts",
       "line": 9,
-      "endLine": 27
+      "endLine": 26
     },
     {
       "id": "symbol:src/renderer/copy/screenCopy.ts#CLASSIC_SETUP_COPY",
       "name": "CLASSIC_SETUP_COPY",
       "kind": "value",
       "file": "src/renderer/copy/screenCopy.ts",
-      "line": 77,
-      "endLine": 103
+      "line": 76,
+      "endLine": 102
     },
     {
       "id": "symbol:src/renderer/copy/screenCopy.ts#CODEX_SCREEN_COPY",
       "name": "CODEX_SCREEN_COPY",
       "kind": "value",
       "file": "src/renderer/copy/screenCopy.ts",
-      "line": 29,
-      "endLine": 33
+      "line": 28,
+      "endLine": 32
     },
     {
       "id": "symbol:src/renderer/copy/screenCopy.ts#GAME_OVER_LABELS",
       "name": "GAME_OVER_LABELS",
       "kind": "value",
       "file": "src/renderer/copy/screenCopy.ts",
-      "line": 35,
-      "endLine": 39
+      "line": 34,
+      "endLine": 38
     },
     {
       "id": "symbol:src/renderer/copy/screenCopy.ts#GLOBAL_RECORD_COPY",
       "name": "GLOBAL_RECORD_COPY",
       "kind": "value",
       "file": "src/renderer/copy/screenCopy.ts",
-      "line": 41,
-      "endLine": 68
+      "line": 40,
+      "endLine": 67
     },
     {
       "id": "symbol:src/renderer/copy/settingsHints.ts#SETTINGS_FOOTER_HINT",
@@ -77342,192 +77349,208 @@
       "name": "ContentLock",
       "kind": "interface",
       "file": "src/shared/content-lock-state.ts",
-      "line": 11,
-      "endLine": 20
+      "line": 18,
+      "endLine": 27
     },
     {
       "id": "symbol:src/shared/content-lock-state.ts#filterMutatorsByContentLock",
       "name": "filterMutatorsByContentLock",
       "kind": "value",
       "file": "src/shared/content-lock-state.ts",
-      "line": 48,
-      "endLine": 49
+      "line": 55,
+      "endLine": 56
     },
     {
       "id": "symbol:src/shared/content-lock-state.ts#FULL_CONTENT_LOCK",
       "name": "FULL_CONTENT_LOCK",
       "kind": "value",
       "file": "src/shared/content-lock-state.ts",
-      "line": 22,
-      "endLine": 28
+      "line": 29,
+      "endLine": 35
+    },
+    {
+      "id": "symbol:src/shared/content-lock-state.ts#FullGameLedgerId",
+      "name": "FullGameLedgerId",
+      "kind": "type",
+      "file": "src/shared/content-lock-state.ts",
+      "line": 16,
+      "endLine": 16
     },
     {
       "id": "symbol:src/shared/content-lock-state.ts#getActiveContentLock",
       "name": "getActiveContentLock",
       "kind": "value",
       "file": "src/shared/content-lock-state.ts",
-      "line": 40,
-      "endLine": 40
+      "line": 47,
+      "endLine": 47
     },
     {
       "id": "symbol:src/shared/content-lock-state.ts#isDemoBuild",
       "name": "isDemoBuild",
       "kind": "value",
       "file": "src/shared/content-lock-state.ts",
-      "line": 42,
-      "endLine": 42
+      "line": 49,
+      "endLine": 49
     },
     {
       "id": "symbol:src/shared/content-lock-state.ts#isModeAvailableInBuild",
       "name": "isModeAvailableInBuild",
       "kind": "value",
       "file": "src/shared/content-lock-state.ts",
-      "line": 44,
-      "endLine": 45
+      "line": 51,
+      "endLine": 52
     },
     {
       "id": "symbol:src/shared/content-lock-state.ts#resolveBuildFlavour",
       "name": "resolveBuildFlavour",
       "kind": "value",
       "file": "src/shared/content-lock-state.ts",
-      "line": 30,
-      "endLine": 31
+      "line": 37,
+      "endLine": 38
     },
     {
       "id": "symbol:src/shared/content-lock-state.ts#setActiveContentLock",
       "name": "setActiveContentLock",
       "kind": "value",
       "file": "src/shared/content-lock-state.ts",
-      "line": 36,
-      "endLine": 38
+      "line": 43,
+      "endLine": 45
     },
     {
       "id": "symbol:src/shared/content-lock.ts#activateContentLockFromEnv",
       "name": "activateContentLockFromEnv",
       "kind": "value",
       "file": "src/shared/content-lock.ts",
-      "line": 75,
-      "endLine": 79
+      "line": 73,
+      "endLine": 77
     },
     {
       "id": "symbol:src/shared/content-lock.ts#BuildFlavour",
       "name": "BuildFlavour",
       "kind": "ExportSpecifier",
       "file": "src/shared/content-lock.ts",
-      "line": 26,
-      "endLine": 26
+      "line": 27,
+      "endLine": 27
     },
     {
       "id": "symbol:src/shared/content-lock.ts#ContentLock",
       "name": "ContentLock",
       "kind": "ExportSpecifier",
       "file": "src/shared/content-lock.ts",
-      "line": 26,
-      "endLine": 26
+      "line": 27,
+      "endLine": 27
     },
     {
       "id": "symbol:src/shared/content-lock.ts#createContentLock",
       "name": "createContentLock",
       "kind": "value",
       "file": "src/shared/content-lock.ts",
-      "line": 63,
-      "endLine": 72
+      "line": 61,
+      "endLine": 70
     },
     {
       "id": "symbol:src/shared/content-lock.ts#DEMO_MODE_IDS",
       "name": "DEMO_MODE_IDS",
       "kind": "value",
       "file": "src/shared/content-lock.ts",
-      "line": 36,
-      "endLine": 36
+      "line": 37,
+      "endLine": 37
     },
     {
       "id": "symbol:src/shared/content-lock.ts#DEMO_MUTATOR_CYCLE_FLOORS",
       "name": "DEMO_MUTATOR_CYCLE_FLOORS",
       "kind": "value",
       "file": "src/shared/content-lock.ts",
-      "line": 39,
-      "endLine": 39
+      "line": 40,
+      "endLine": 40
     },
     {
       "id": "symbol:src/shared/content-lock.ts#DEMO_MUTATOR_IDS",
       "name": "DEMO_MUTATOR_IDS",
       "kind": "value",
       "file": "src/shared/content-lock.ts",
-      "line": 42,
-      "endLine": 47
+      "line": 43,
+      "endLine": 48
     },
     {
       "id": "symbol:src/shared/content-lock.ts#filterMutatorsByContentLock",
       "name": "filterMutatorsByContentLock",
       "kind": "ExportSpecifier",
       "file": "src/shared/content-lock.ts",
-      "line": 28,
-      "endLine": 28
+      "line": 29,
+      "endLine": 29
     },
     {
       "id": "symbol:src/shared/content-lock.ts#FULL_GAME_LEDGER",
       "name": "FULL_GAME_LEDGER",
       "kind": "value",
       "file": "src/shared/content-lock.ts",
-      "line": 52,
-      "endLine": 56
+      "line": 54,
+      "endLine": 54
+    },
+    {
+      "id": "symbol:src/shared/content-lock.ts#FullGameLedgerId",
+      "name": "FullGameLedgerId",
+      "kind": "ExportSpecifier",
+      "file": "src/shared/content-lock.ts",
+      "line": 27,
+      "endLine": 27
     },
     {
       "id": "symbol:src/shared/content-lock.ts#getActiveContentLock",
       "name": "getActiveContentLock",
       "kind": "ExportSpecifier",
       "file": "src/shared/content-lock.ts",
-      "line": 29,
-      "endLine": 29
+      "line": 30,
+      "endLine": 30
     },
     {
       "id": "symbol:src/shared/content-lock.ts#getDemoMutatorPool",
       "name": "getDemoMutatorPool",
       "kind": "value",
       "file": "src/shared/content-lock.ts",
-      "line": 59,
-      "endLine": 59
+      "line": 57,
+      "endLine": 57
     },
     {
       "id": "symbol:src/shared/content-lock.ts#getFullGameLedger",
       "name": "getFullGameLedger",
       "kind": "value",
       "file": "src/shared/content-lock.ts",
-      "line": 61,
-      "endLine": 61
+      "line": 59,
+      "endLine": 59
     },
     {
       "id": "symbol:src/shared/content-lock.ts#isDemoBuild",
       "name": "isDemoBuild",
       "kind": "ExportSpecifier",
       "file": "src/shared/content-lock.ts",
-      "line": 30,
-      "endLine": 30
+      "line": 31,
+      "endLine": 31
     },
     {
       "id": "symbol:src/shared/content-lock.ts#isModeAvailableInBuild",
       "name": "isModeAvailableInBuild",
       "kind": "ExportSpecifier",
       "file": "src/shared/content-lock.ts",
-      "line": 31,
-      "endLine": 31
+      "line": 32,
+      "endLine": 32
     },
     {
       "id": "symbol:src/shared/content-lock.ts#resolveBuildFlavour",
       "name": "resolveBuildFlavour",
       "kind": "ExportSpecifier",
       "file": "src/shared/content-lock.ts",
-      "line": 32,
-      "endLine": 32
+      "line": 33,
+      "endLine": 33
     },
     {
       "id": "symbol:src/shared/content-lock.ts#setActiveContentLock",
       "name": "setActiveContentLock",
       "kind": "ExportSpecifier",
       "file": "src/shared/content-lock.ts",
-      "line": 33,
-      "endLine": 33
+      "line": 34,
+      "endLine": 34
     },
     {
       "id": "symbol:src/shared/content-security-policy.ts#buildContentSecurityPolicy",
@@ -77558,48 +77581,48 @@
       "name": "AchievementId",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 335,
-      "endLine": 380
+      "line": 319,
+      "endLine": 364
     },
     {
       "id": "symbol:src/shared/contracts.ts#AchievementState",
       "name": "AchievementState",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 1375,
-      "endLine": 1375
+      "line": 1359,
+      "endLine": 1359
     },
     {
       "id": "symbol:src/shared/contracts.ts#AchievementUnlockResult",
       "name": "AchievementUnlockResult",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 1541,
-      "endLine": 1543
+      "line": 1525,
+      "endLine": 1527
     },
     {
       "id": "symbol:src/shared/contracts.ts#BoardPresentationMode",
       "name": "BoardPresentationMode",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 389,
-      "endLine": 389
+      "line": 373,
+      "endLine": 373
     },
     {
       "id": "symbol:src/shared/contracts.ts#BoardScreenSpaceAA",
       "name": "BoardScreenSpaceAA",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 403,
-      "endLine": 403
+      "line": 387,
+      "endLine": 387
     },
     {
       "id": "symbol:src/shared/contracts.ts#BoardState",
       "name": "BoardState",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 609,
-      "endLine": 663
+      "line": 593,
+      "endLine": 647
     },
     {
       "id": "symbol:src/shared/contracts.ts#BOSS_FLOOR_SCORE_MULTIPLIER",
@@ -77618,20 +77641,12 @@
       "endLine": 114
     },
     {
-      "id": "symbol:src/shared/contracts.ts#BuiltinPuzzleDefinition",
-      "name": "BuiltinPuzzleDefinition",
-      "kind": "interface",
-      "file": "src/shared/contracts.ts",
-      "line": 269,
-      "endLine": 280
-    },
-    {
       "id": "symbol:src/shared/contracts.ts#CameraViewportModePreference",
       "name": "CameraViewportModePreference",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 396,
-      "endLine": 396
+      "line": 380,
+      "endLine": 380
     },
     {
       "id": "symbol:src/shared/contracts.ts#CarveDirection",
@@ -77646,32 +77661,32 @@
       "name": "ColossusEvent",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 704,
-      "endLine": 715
+      "line": 688,
+      "endLine": 699
     },
     {
       "id": "symbol:src/shared/contracts.ts#ColossusState",
       "name": "ColossusState",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 670,
-      "endLine": 692
+      "line": 654,
+      "endLine": 676
     },
     {
       "id": "symbol:src/shared/contracts.ts#ContractFlags",
       "name": "ContractFlags",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 326,
-      "endLine": 331
+      "line": 310,
+      "endLine": 315
     },
     {
       "id": "symbol:src/shared/contracts.ts#CrashReportSummary",
       "name": "CrashReportSummary",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1549,
-      "endLine": 1554
+      "line": 1533,
+      "endLine": 1538
     },
     {
       "id": "symbol:src/shared/contracts.ts#CURSED_LAST_BONUS_SCORE",
@@ -77694,24 +77709,24 @@
       "name": "DebugFlags",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 382,
-      "endLine": 386
+      "line": 366,
+      "endLine": 370
     },
     {
       "id": "symbol:src/shared/contracts.ts#DescentRecordPersisted",
       "name": "DescentRecordPersisted",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1378,
-      "endLine": 1387
+      "line": 1362,
+      "endLine": 1371
     },
     {
       "id": "symbol:src/shared/contracts.ts#DesktopApi",
       "name": "DesktopApi",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1567,
-      "endLine": 1600
+      "line": 1551,
+      "endLine": 1584
     },
     {
       "id": "symbol:src/shared/contracts.ts#DisplayMode",
@@ -77726,16 +77741,16 @@
       "name": "ElementCastImpact",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 595,
-      "endLine": 607
+      "line": 579,
+      "endLine": 591
     },
     {
       "id": "symbol:src/shared/contracts.ts#ElementReactionImpact",
       "name": "ElementReactionImpact",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 582,
-      "endLine": 593
+      "line": 566,
+      "endLine": 577
     },
     {
       "id": "symbol:src/shared/contracts.ts#FEATURED_OBJECTIVE_STREAK_BONUS_MAX",
@@ -77774,24 +77789,24 @@
       "name": "FINDABLE_KIND_SPAWN_WEIGHTS",
       "kind": "value",
       "file": "src/shared/contracts.ts",
-      "line": 316,
-      "endLine": 321
+      "line": 300,
+      "endLine": 305
     },
     {
       "id": "symbol:src/shared/contracts.ts#FINDABLE_MATCH_SCORE",
       "name": "FINDABLE_MATCH_SCORE",
       "kind": "value",
       "file": "src/shared/contracts.ts",
-      "line": 310,
-      "endLine": 314
+      "line": 294,
+      "endLine": 298
     },
     {
       "id": "symbol:src/shared/contracts.ts#FindableKind",
       "name": "FindableKind",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 307,
-      "endLine": 307
+      "line": 291,
+      "endLine": 291
     },
     {
       "id": "symbol:src/shared/contracts.ts#FLIP_PAR_BONUS_SCORE",
@@ -77806,24 +77821,24 @@
       "name": "FLOOR_ARCHETYPE_IDS",
       "kind": "value",
       "file": "src/shared/contracts.ts",
-      "line": 560,
-      "endLine": 578
+      "line": 544,
+      "endLine": 562
     },
     {
       "id": "symbol:src/shared/contracts.ts#FloorArchetypeId",
       "name": "FloorArchetypeId",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 579,
-      "endLine": 579
+      "line": 563,
+      "endLine": 563
     },
     {
       "id": "symbol:src/shared/contracts.ts#FloorTag",
       "name": "FloorTag",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 551,
-      "endLine": 551
+      "line": 535,
+      "endLine": 535
     },
     {
       "id": "symbol:src/shared/contracts.ts#FusionId",
@@ -77854,48 +77869,48 @@
       "name": "GamepadKeyboardRequest",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1531,
-      "endLine": 1538
+      "line": 1515,
+      "endLine": 1522
     },
     {
       "id": "symbol:src/shared/contracts.ts#GameplayCommandJournalEntry",
       "name": "GameplayCommandJournalEntry",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 848,
-      "endLine": 852
+      "line": 832,
+      "endLine": 836
     },
     {
       "id": "symbol:src/shared/contracts.ts#GameplayEventJournalEntry",
       "name": "GameplayEventJournalEntry",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 854,
-      "endLine": 864
+      "line": 838,
+      "endLine": 848
     },
     {
       "id": "symbol:src/shared/contracts.ts#GateOmen",
       "name": "GateOmen",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 907,
-      "endLine": 907
+      "line": 891,
+      "endLine": 891
     },
     {
       "id": "symbol:src/shared/contracts.ts#GraphicsQualityPreset",
       "name": "GraphicsQualityPreset",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 406,
-      "endLine": 406
+      "line": 390,
+      "endLine": 390
     },
     {
       "id": "symbol:src/shared/contracts.ts#HourglassEvent",
       "name": "HourglassEvent",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 696,
-      "endLine": 702
+      "line": 680,
+      "endLine": 686
     },
     {
       "id": "symbol:src/shared/contracts.ts#INITIAL_RECALL_FOCUS",
@@ -77942,8 +77957,8 @@
       "name": "LevelResult",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 735,
-      "endLine": 790
+      "line": 719,
+      "endLine": 774
     },
     {
       "id": "symbol:src/shared/contracts.ts#MATCH_DELAY_MS",
@@ -78038,72 +78053,48 @@
       "name": "MUTATOR_IDS",
       "kind": "value",
       "file": "src/shared/contracts.ts",
-      "line": 282,
-      "endLine": 296
+      "line": 266,
+      "endLine": 280
     },
     {
       "id": "symbol:src/shared/contracts.ts#MutatorId",
       "name": "MutatorId",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 297,
-      "endLine": 297
+      "line": 281,
+      "endLine": 281
     },
     {
       "id": "symbol:src/shared/contracts.ts#PassAndPlaySeat",
       "name": "PassAndPlaySeat",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 877,
-      "endLine": 889
+      "line": 861,
+      "endLine": 873
     },
     {
       "id": "symbol:src/shared/contracts.ts#PassAndPlayState",
       "name": "PassAndPlayState",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 891,
-      "endLine": 904
+      "line": 875,
+      "endLine": 888
     },
     {
       "id": "symbol:src/shared/contracts.ts#PlayerStatsPersisted",
       "name": "PlayerStatsPersisted",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1389,
-      "endLine": 1412
+      "line": 1373,
+      "endLine": 1396
     },
     {
       "id": "symbol:src/shared/contracts.ts#PlaytestRunRecordPersisted",
       "name": "PlaytestRunRecordPersisted",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1418,
-      "endLine": 1436
-    },
-    {
-      "id": "symbol:src/shared/contracts.ts#PuzzleDifficulty",
-      "name": "PuzzleDifficulty",
-      "kind": "type",
-      "file": "src/shared/contracts.ts",
-      "line": 265,
-      "endLine": 265
-    },
-    {
-      "id": "symbol:src/shared/contracts.ts#PuzzleGoal",
-      "name": "PuzzleGoal",
-      "kind": "type",
-      "file": "src/shared/contracts.ts",
-      "line": 266,
-      "endLine": 266
-    },
-    {
-      "id": "symbol:src/shared/contracts.ts#PuzzlePackId",
-      "name": "PuzzlePackId",
-      "kind": "type",
-      "file": "src/shared/contracts.ts",
-      "line": 267,
-      "endLine": 267
+      "line": 1402,
+      "endLine": 1420
     },
     {
       "id": "symbol:src/shared/contracts.ts#Rating",
@@ -78206,32 +78197,32 @@
       "name": "RendererErrorKind",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 1557,
-      "endLine": 1557
+      "line": 1541,
+      "endLine": 1541
     },
     {
       "id": "symbol:src/shared/contracts.ts#RendererErrorReport",
       "name": "RendererErrorReport",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1560,
-      "endLine": 1565
+      "line": 1544,
+      "endLine": 1549
     },
     {
       "id": "symbol:src/shared/contracts.ts#ReplayEndEntryPersisted",
       "name": "ReplayEndEntryPersisted",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1439,
-      "endLine": 1445
+      "line": 1423,
+      "endLine": 1429
     },
     {
       "id": "symbol:src/shared/contracts.ts#ReplayRecordPersisted",
       "name": "ReplayRecordPersisted",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1448,
-      "endLine": 1455
+      "line": 1432,
+      "endLine": 1439
     },
     {
       "id": "symbol:src/shared/contracts.ts#RepriseTurn",
@@ -78254,24 +78245,24 @@
       "name": "ResumableRunStatus",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 332,
-      "endLine": 332
+      "line": 316,
+      "endLine": 316
     },
     {
       "id": "symbol:src/shared/contracts.ts#RichPresenceState",
       "name": "RichPresenceState",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1510,
-      "endLine": 1514
+      "line": 1494,
+      "endLine": 1498
     },
     {
       "id": "symbol:src/shared/contracts.ts#RichPresenceToken",
       "name": "RichPresenceToken",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 1508,
-      "endLine": 1508
+      "line": 1492,
+      "endLine": 1492
     },
     {
       "id": "symbol:src/shared/contracts.ts#RunEndReason",
@@ -78286,40 +78277,40 @@
       "name": "RunHistoryRecord",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1462,
-      "endLine": 1481
+      "line": 1446,
+      "endLine": 1465
     },
     {
       "id": "symbol:src/shared/contracts.ts#RunState",
       "name": "RunState",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 909,
-      "endLine": 1373
+      "line": 893,
+      "endLine": 1357
     },
     {
       "id": "symbol:src/shared/contracts.ts#RunStatus",
       "name": "RunStatus",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 333,
-      "endLine": 333
+      "line": 317,
+      "endLine": 317
     },
     {
       "id": "symbol:src/shared/contracts.ts#RunSummary",
       "name": "RunSummary",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 807,
-      "endLine": 846
+      "line": 791,
+      "endLine": 830
     },
     {
       "id": "symbol:src/shared/contracts.ts#RunTimerState",
       "name": "RunTimerState",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 866,
-      "endLine": 871
+      "line": 850,
+      "endLine": 855
     },
     {
       "id": "symbol:src/shared/contracts.ts#SAVE_SCHEMA_VERSION",
@@ -78334,8 +78325,8 @@
       "name": "SaveData",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1483,
-      "endLine": 1502
+      "line": 1467,
+      "endLine": 1486
     },
     {
       "id": "symbol:src/shared/contracts.ts#SCHOLAR_STYLE_FLOOR_BONUS_SCORE",
@@ -78350,16 +78341,16 @@
       "name": "SessionStats",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 717,
-      "endLine": 733
+      "line": 701,
+      "endLine": 717
     },
     {
       "id": "symbol:src/shared/contracts.ts#Settings",
       "name": "Settings",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 408,
-      "endLine": 467
+      "line": 392,
+      "endLine": 451
     },
     {
       "id": "symbol:src/shared/contracts.ts#SHIFTING_BOUNTY_MATCH_BONUS",
@@ -78390,8 +78381,8 @@
       "name": "SteamRunStats",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1521,
-      "endLine": 1525
+      "line": 1505,
+      "endLine": 1509
     },
     {
       "id": "symbol:src/shared/contracts.ts#SubscreenReturnView",
@@ -78406,8 +78397,8 @@
       "name": "Tile",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 469,
-      "endLine": 549
+      "line": 453,
+      "endLine": 533
     },
     {
       "id": "symbol:src/shared/contracts.ts#TileState",
@@ -78430,8 +78421,8 @@
       "name": "TileTraitKind",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 806,
-      "endLine": 806
+      "line": 790,
+      "endLine": 790
     },
     {
       "id": "symbol:src/shared/contracts.ts#VIEW_STATES",
@@ -78454,24 +78445,24 @@
       "name": "WeakerShuffleMode",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 324,
-      "endLine": 324
+      "line": 308,
+      "endLine": 308
     },
     {
       "id": "symbol:src/shared/contracts.ts#ZoneResult",
       "name": "ZoneResult",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 797,
-      "endLine": 804
+      "line": 781,
+      "endLine": 788
     },
     {
       "id": "symbol:src/shared/contracts.ts#ZoneState",
       "name": "ZoneState",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 792,
-      "endLine": 795
+      "line": 776,
+      "endLine": 779
     },
     {
       "id": "symbol:src/shared/controller-back-contract.ts#CONTROLLER_BACK_CONTRACT",
@@ -93479,7 +93470,7 @@
       "kind": "value",
       "file": "src/shared/steam-rich-presence-tokens.ts",
       "line": 14,
-      "endLine": 20
+      "endLine": 18
     },
     {
       "id": "symbol:src/shared/steam-stats.ts#normalizeSteamRunStats",
@@ -100160,8 +100151,7 @@
       "blocks": [],
       "softlockGuards": [
         "minimum-memorize-ms",
-        "timer-lifecycle",
-        "meditation-mode-override"
+        "timer-lifecycle"
       ]
     },
     {
@@ -108893,12 +108883,6 @@
       "kind": "exports"
     },
     {
-      "id": "exports:src/renderer/components/chooseYourPathScreenModel.ts->symbol:src/renderer/components/chooseYourPathScreenModel.ts#buildMeditationPickMutatorRows",
-      "source": "file:src/renderer/components/chooseYourPathScreenModel.ts",
-      "target": "symbol:src/renderer/components/chooseYourPathScreenModel.ts#buildMeditationPickMutatorRows",
-      "kind": "exports"
-    },
-    {
       "id": "exports:src/renderer/components/CodexScreen.tsx->symbol:src/renderer/components/CodexScreen.tsx#default",
       "source": "file:src/renderer/components/CodexScreen.tsx",
       "target": "symbol:src/renderer/components/CodexScreen.tsx#default",
@@ -115271,6 +115255,18 @@
       "kind": "exports"
     },
     {
+      "id": "exports:src/renderer/copy/fullGameLedgerCopy.ts->symbol:src/renderer/copy/fullGameLedgerCopy.ts#FULL_GAME_LEDGER_COPY",
+      "source": "file:src/renderer/copy/fullGameLedgerCopy.ts",
+      "target": "symbol:src/renderer/copy/fullGameLedgerCopy.ts#FULL_GAME_LEDGER_COPY",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/copy/fullGameLedgerCopy.ts->symbol:src/renderer/copy/fullGameLedgerCopy.ts#fullGameLedgerLine",
+      "source": "file:src/renderer/copy/fullGameLedgerCopy.ts",
+      "target": "symbol:src/renderer/copy/fullGameLedgerCopy.ts#fullGameLedgerLine",
+      "kind": "exports"
+    },
+    {
       "id": "exports:src/renderer/copy/gameOverScreen.ts->symbol:src/renderer/copy/gameOverScreen.ts#achievementsNote",
       "source": "file:src/renderer/copy/gameOverScreen.ts",
       "target": "symbol:src/renderer/copy/gameOverScreen.ts#achievementsNote",
@@ -121541,6 +121537,12 @@
       "kind": "exports"
     },
     {
+      "id": "exports:src/shared/content-lock-state.ts->symbol:src/shared/content-lock-state.ts#FullGameLedgerId",
+      "source": "file:src/shared/content-lock-state.ts",
+      "target": "symbol:src/shared/content-lock-state.ts#FullGameLedgerId",
+      "kind": "exports"
+    },
+    {
       "id": "exports:src/shared/content-lock-state.ts->symbol:src/shared/content-lock-state.ts#getActiveContentLock",
       "source": "file:src/shared/content-lock-state.ts",
       "target": "symbol:src/shared/content-lock-state.ts#getActiveContentLock",
@@ -121622,6 +121624,12 @@
       "id": "exports:src/shared/content-lock.ts->symbol:src/shared/content-lock.ts#FULL_GAME_LEDGER",
       "source": "file:src/shared/content-lock.ts",
       "target": "symbol:src/shared/content-lock.ts#FULL_GAME_LEDGER",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/content-lock.ts->symbol:src/shared/content-lock.ts#FullGameLedgerId",
+      "source": "file:src/shared/content-lock.ts",
+      "target": "symbol:src/shared/content-lock.ts#FullGameLedgerId",
       "kind": "exports"
     },
     {
@@ -121730,12 +121738,6 @@
       "id": "exports:src/shared/contracts.ts->symbol:src/shared/contracts.ts#BossReward",
       "source": "file:src/shared/contracts.ts",
       "target": "symbol:src/shared/contracts.ts#BossReward",
-      "kind": "exports"
-    },
-    {
-      "id": "exports:src/shared/contracts.ts->symbol:src/shared/contracts.ts#BuiltinPuzzleDefinition",
-      "source": "file:src/shared/contracts.ts",
-      "target": "symbol:src/shared/contracts.ts#BuiltinPuzzleDefinition",
       "kind": "exports"
     },
     {
@@ -122078,24 +122080,6 @@
       "id": "exports:src/shared/contracts.ts->symbol:src/shared/contracts.ts#PlaytestRunRecordPersisted",
       "source": "file:src/shared/contracts.ts",
       "target": "symbol:src/shared/contracts.ts#PlaytestRunRecordPersisted",
-      "kind": "exports"
-    },
-    {
-      "id": "exports:src/shared/contracts.ts->symbol:src/shared/contracts.ts#PuzzleDifficulty",
-      "source": "file:src/shared/contracts.ts",
-      "target": "symbol:src/shared/contracts.ts#PuzzleDifficulty",
-      "kind": "exports"
-    },
-    {
-      "id": "exports:src/shared/contracts.ts->symbol:src/shared/contracts.ts#PuzzleGoal",
-      "source": "file:src/shared/contracts.ts",
-      "target": "symbol:src/shared/contracts.ts#PuzzleGoal",
-      "kind": "exports"
-    },
-    {
-      "id": "exports:src/shared/contracts.ts->symbol:src/shared/contracts.ts#PuzzlePackId",
-      "source": "file:src/shared/contracts.ts",
-      "target": "symbol:src/shared/contracts.ts#PuzzlePackId",
       "kind": "exports"
     },
     {
@@ -143854,21 +143838,9 @@
       "kind": "imports"
     },
     {
-      "id": "imports:src/renderer/components/ChooseYourPathScreen.test.tsx->src/renderer/components/chooseYourPathScreenModel.ts",
-      "source": "file:src/renderer/components/ChooseYourPathScreen.test.tsx",
-      "target": "file:src/renderer/components/chooseYourPathScreenModel.ts",
-      "kind": "imports"
-    },
-    {
       "id": "imports:src/renderer/components/ChooseYourPathScreen.test.tsx->src/renderer/copy/screenCopy.ts",
       "source": "file:src/renderer/components/ChooseYourPathScreen.test.tsx",
       "target": "file:src/renderer/copy/screenCopy.ts",
-      "kind": "imports"
-    },
-    {
-      "id": "imports:src/renderer/components/ChooseYourPathScreen.test.tsx->src/shared/game-catalog.ts",
-      "source": "file:src/renderer/components/ChooseYourPathScreen.test.tsx",
-      "target": "file:src/shared/game-catalog.ts",
       "kind": "imports"
     },
     {
@@ -143989,12 +143961,6 @@
       "id": "imports:src/renderer/components/ChooseYourPathScreen.tsx->src/shared/run-share-key.ts",
       "source": "file:src/renderer/components/ChooseYourPathScreen.tsx",
       "target": "file:src/shared/run-share-key.ts",
-      "kind": "imports"
-    },
-    {
-      "id": "imports:src/renderer/components/chooseYourPathScreenModel.ts->src/shared/game-catalog.ts",
-      "source": "file:src/renderer/components/chooseYourPathScreenModel.ts",
-      "target": "file:src/shared/game-catalog.ts",
       "kind": "imports"
     },
     {
@@ -145213,6 +145179,12 @@
       "id": "imports:src/renderer/components/GameOverScreen.tsx->src/renderer/components/RunEndStamp.tsx",
       "source": "file:src/renderer/components/GameOverScreen.tsx",
       "target": "file:src/renderer/components/RunEndStamp.tsx",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/GameOverScreen.tsx->src/renderer/copy/fullGameLedgerCopy.ts",
+      "source": "file:src/renderer/components/GameOverScreen.tsx",
+      "target": "file:src/renderer/copy/fullGameLedgerCopy.ts",
       "kind": "imports"
     },
     {
@@ -154246,6 +154218,18 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/renderer/copy/fullGameLedgerCopy.ts->src/shared/content-lock-state.ts",
+      "source": "file:src/renderer/copy/fullGameLedgerCopy.ts",
+      "target": "file:src/shared/content-lock-state.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/copy/fullGameLedgerCopy.ts->src/shared/i18n.ts",
+      "source": "file:src/renderer/copy/fullGameLedgerCopy.ts",
+      "target": "file:src/shared/i18n.ts",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/renderer/copy/gameOverScreen.test.ts->src/renderer/copy/gameOverScreen.ts",
       "source": "file:src/renderer/copy/gameOverScreen.test.ts",
       "target": "file:src/renderer/copy/gameOverScreen.ts",
@@ -160915,6 +160899,12 @@
       "id": "imports:src/shared/content-lock-state.ts->src/shared/contracts.ts",
       "source": "file:src/shared/content-lock-state.ts",
       "target": "file:src/shared/contracts.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/content-lock.test.ts->src/renderer/copy/fullGameLedgerCopy.ts",
+      "source": "file:src/shared/content-lock.test.ts",
+      "target": "file:src/renderer/copy/fullGameLedgerCopy.ts",
       "kind": "imports"
     },
     {
@@ -179555,12 +179545,6 @@
       "kind": "tested_by"
     },
     {
-      "id": "tested_by:src/renderer/components/chooseYourPathScreenModel.ts->file:src/renderer/components/ChooseYourPathScreen.test.tsx",
-      "source": "file:src/renderer/components/chooseYourPathScreenModel.ts",
-      "target": "file:src/renderer/components/ChooseYourPathScreen.test.tsx",
-      "kind": "tested_by"
-    },
-    {
       "id": "tested_by:src/renderer/components/CodexScreen.tsx->file:src/renderer/components/CodexScreen.test.tsx",
       "source": "file:src/renderer/components/CodexScreen.tsx",
       "target": "file:src/renderer/components/CodexScreen.test.tsx",
@@ -181046,6 +181030,12 @@
       "id": "tested_by:src/renderer/copy/floorCurioBeat.ts->file:src/renderer/copy/floorCurioBeat.test.ts",
       "source": "file:src/renderer/copy/floorCurioBeat.ts",
       "target": "file:src/renderer/copy/floorCurioBeat.test.ts",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:src/renderer/copy/fullGameLedgerCopy.ts->file:src/shared/content-lock.test.ts",
+      "source": "file:src/renderer/copy/fullGameLedgerCopy.ts",
+      "target": "file:src/shared/content-lock.test.ts",
       "kind": "tested_by"
     },
     {
@@ -185396,12 +185386,6 @@
       "id": "tested_by:src/shared/gambit-match-rules.ts->file:src/shared/match-rule-rules.test.ts",
       "source": "file:src/shared/gambit-match-rules.ts",
       "target": "file:src/shared/match-rule-rules.test.ts",
-      "kind": "tested_by"
-    },
-    {
-      "id": "tested_by:src/shared/game-catalog.ts->file:src/renderer/components/ChooseYourPathScreen.test.tsx",
-      "source": "file:src/shared/game-catalog.ts",
-      "target": "file:src/renderer/components/ChooseYourPathScreen.test.tsx",
       "kind": "tested_by"
     },
     {
