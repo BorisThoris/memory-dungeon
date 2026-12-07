@@ -1022,8 +1022,7 @@
             "blocks": [],
             "softlockGuards": [
                 "minimum-memorize-ms",
-                "timer-lifecycle",
-                "meditation-mode-override"
+                "timer-lifecycle"
             ],
             "tests": [
                 "src/shared/scoring-rules.test.ts",

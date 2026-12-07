@@ -42,7 +42,7 @@ export default defineMechanic({
             source: 'progression.run_setup',
             target: 'inventory.mutator_loadout',
             kind: 'grants',
-            label: 'selects setup or scheduled opening pressure'
+            label: 'selects mode daily or scheduled opening pressure'
         },
         {
             source: 'progression.run_flow',
