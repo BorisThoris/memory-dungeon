@@ -175,7 +175,9 @@ before the store review.)
   Dark-fantasy dungeon art; no real-money purchases inside the game. Flashing lights: storms
   and big moments flash; the game warns at first start and offers Reduce Motion (title screen notice). Say so
   in the survey's photosensitivity note.
-- **AI content disclosure.** Steam's survey has two parts: *pre-generated* content (made with AI tools during
+- **AI content disclosure.** Superseded on 2026-12-07 by
+  [`STEAM_CONTENT_SURVEY_2026-12-07.md`](../product/STEAM_CONTENT_SURVEY_2026-12-07.md), which corrects the
+  sound-effect and translation lines below. This draft is kept for history. Steam's survey has two parts: *pre-generated* content (made with AI tools during
   development and shipped) and *live-generated* content (made by AI while the game runs). Draft text, from
   what the repo shows:
 
