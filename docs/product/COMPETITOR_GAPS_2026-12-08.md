@@ -1,0 +1,130 @@
+# Competitor gaps: a feature-level deep dive (2026-12-08)
+
+Follows [`MARKET_REVIEW_2026-11-27.md`](MARKET_REVIEW_2026-11-27.md), which covered who sells a memory roguelike on
+Steam and what players of comparable games complain about. This pass goes one level down: **feature by feature, what
+each competitor ships, and where Memory Dungeon has a gap, a lead, or a decision to make.**
+
+**Method and limits.**
+- Sources, all fetched 2026-12-08: Steam `appdetails` (price, languages, categories, achievements, demo), the store
+  page, the Deck compatibility endpoint, `ISteamNews` (patch notes) and the community review pages.
+- The `appreviews` JSON endpoint redirected again, so review text comes from the community pages and is paraphrased.
+- Trailers were not watched.
+- "Not advertised" means absent from the store copy and patch notes. That is not proof of absence.
+- Our side was checked against `src` at rules 116.
+- Raw notes (every cell and URL): `D:\agent-work\memory-dungeon\2026-12-08-competitors\competitors-2026-12-08.md`.
+- A feature counts for evidence when it is in a game with reviews (Replicat, Pairs & Perils, Memoria Arcana,
+  Neuroflip, Lost Mastery). Games with no reviews are listed but carry no weight.
+
+## 1. The field today
+
+| Game | Price | Reviews | Deck | Lang | Ach. | Since 27 Nov |
+|---|---|---|---|---|---|---|
+| Replicat (3509430) | $9.99 (on sale $7.49) | 222, 99% | Playable | 15 | 33 | Also on iOS/Android since 2026-06-26 |
+| Pairs & Perils (3179860) | $9.99 (on sale $4.49) | 138, 75% | **Verified** | 14 | 49 | No update since 2025-06; dev moved on |
+| Memoria Arcana (4134700) | $4.99 | 28, 100% | Playable | 7 | 0 | |
+| Neuroflip (5372430) | $5.99 | 13, 100% | Unknown | 19 | 0 | **Steam leaderboards** (world + friends, 11-06), selling and controller polish (11-20) |
+| Lost Mastery (3021720) | $7.99 | 13, 84% | Playable | 6 | 0 | Quiet since 2025-01 |
+
+**New since the last review** (no reviews yet, so no weight):
+- FLIP (4871370): 50 timed levels, 10 rule-changing bosses, a "Cosy Mode", a shape colourblind option. Not a roguelike.
+- Phantacall Realm (4290250): every flip costs a resource; extraction-style loot loss.
+- Runemoria (4419160): online cross-platform memory PvP, Q1 2027 (status unverified).
+- Matchstone (2979150): memory deckbuilder with stone classes, TBA.
+- Recollecto (itch.io, free): a jam game whose sequel is in development.
+
+Announced and still unreleased: Matcharya (in-combat store; enemies move, lock and trap cards), Pair Slayer (heroes
+plus permanent upgrades), Perilous Pairs, WHERE MEMORY FAILS.
+
+## 2. The feature matrix
+
+Rows are features that at least one reviewed competitor ships. "MD" is Memory Dungeon. Evidence for MD is a source
+path; for the others it is in the raw notes.
+
+| Feature | Replicat | P&P | Memoria | Neuroflip | Lost M. | MD |
+|---|---|---|---|---|---|---|
+| Relics/passives from a shop | 80+ curios | yes | Zodiac/Arcana | 12 passives, 9 skills | yes | **21 on the shelf** (`relic-pool-rules.ts`) |
+| Shop reroll | yes | yes | ? | yes | ? | yes (`run-store-rules.ts`) |
+| Remove cards / sell | Burn | rest-site remove | ? | sell | ? | sell relics; no deck to thin (bomb/sweep in a floor) |
+| Rule-changing bosses | yes | yes | curses | 3 bosses, 4 elites + tarot set | ? | 3 act bosses + Colossus, 13 mutators |
+| Info tools | stamps, reveals | tags | Arcana | Spread, Crystal Ball, undo-error | | peek, pin, undo, shuffle, Long Look |
+| Several starts (decks/heroes) | 11 decks | heroes (5+) | | 2 decks | 3 champions | **none** (camp preference only) |
+| Difficulty ladder | per deck (~4) | 4 | ? | 5 | 2 | **20 Depths** (`depth-rules.ts`) |
+| Endless | yes | | ? | | Infinite | yes |
+| Leaderboards | | | | **Steam world + friends** | | one global best (Cloudflare worker); Steam boards open (SR-B5) |
+| Daily / seeded | internal only | | | | | **shared `md1` seed keys** (`run-share-key.ts`); no daily |
+| Run history | planned, not seen shipped | | | records | | **last 20 runs** (`run-history-log.ts`) |
+| Collection / ban list | collection, **ban 10 items** | unlock conditions | handbook | collection | | Collection + Codex with unlock conditions; no ban list |
+| Achievements | 33 | 49 | 0 | 0 | 0 | 31 |
+| Languages | 15 | 14 | 7 | 19 | 6 | 7, six machine-drafted (SR-E3) |
+| Deck | Playable | **Verified** | Playable | Unknown | Playable | not run on a Deck (SR-C4) |
+| Mobile | iOS + Android | | | | | web build; Google Play plan only (`docs/GOOGLE_PLAY.md`) |
+| Colourblind | Steam tag | | | | | built in, shapes on traits (`color-vision.ts`) |
+| Text size / reduced motion | not advertised by anyone | | | | | **both** (`contracts.ts` settings) |
+| No timed input | yes | yes | | **no** (every stage on a clock) | short memorise | no run clock; memorise window counts down |
+| Mark seen cards | **asked for** in its top negative review | player tags | | seals (by a boss) | | Pin (3 at a time); no automatic seen mark |
+| Scoring breakdown | added 2026-01 | | added later | | | score terms + floater (`score-terms-rules.ts`) |
+| Share | | | | | | share text + seed; no share image |
+
+## 3. The gaps, classified
+
+Each gap is in one of four classes:
+- **Planned:** the work is already in the backlog. The ID shown is the existing task.
+- **Build now:** safe to build: opt-in, or no rules bump.
+- **Owner's call:** changes a standing design decision, so it is written up as an option.
+- **Lead:** we have it and the field does not, so don't lose it.
+
+### Planned (re-ranked by what the field shows)
+
+| Gap | Why it moved up | Task |
+|---|---|---|
+| Steam leaderboards | Neuroflip's reviewers praise its global ranking; it shipped boards two days after launch. Ours is one Cloudflare best | **SR-B5**, first among the Steam items |
+| A real Deck run, aiming at Verified | Only P&P is Verified; it is the cheapest store badge in the niche | SR-C4 |
+| Language review | Replicat 15 and Neuroflip 19 languages; our 7 are machine drafts until reviewed, and the store may list only reviewed ones | SR-E3 |
+| Relic pool size | 21 shelvable against Replicat's 80+. The P&P "runs feel the same" gripe is the risk. ST-4 held 11 back as diluting; grow by readying them once measured, not by count | ST-4 follow-up |
+| Store and capsule art, trailer lead | Replicat's charm (cat and meme audio) is its top praised theme; our lead is the living dungeon and the cascade | SR-B7, trailer |
+
+### Build now (opt-in or presentation; no rules bump)
+
+| Gap | Evidence | Shape |
+|---|---|---|
+| **Seen marks, as an opt-in assist** | Replicat's top negative review asks to mark revealed cards. P&P has tags. Nobody marks automatically | A Settings assist (off by default) that marks a face-down card once it has been face up. Like the pair-distance hint, it disqualifies the global record and is shown on the results. Runs stay punishing for anyone who leaves it off |
+| **Share image** | Nobody has one. It is cheap word of mouth for a seed game | Results screen renders a card (floor, score, relics, seed key) to a PNG. Electron saves the file; the web build copies or downloads |
+
+### Owner's call (options, not started)
+
+1. **Starting kits.** Five reviewed competitors have several starts; we have none.
+   - Variety-only kits (a starting relic, tool mix or deck) would answer the "runs feel the same" risk.
+   - It is a build layer, so thesis §91 puts it after a daily seed and authored puzzles, and asks what it adds that
+     the Recall does not.
+2. **A daily seed.** None of the field has a daily. Appendix C.7 lets one return as a **seed**, never as a mode.
+   - With Steam leaderboards (SR-B5), a daily seed board is the feature no competitor has.
+   - It needs a date-keyed seed, its own board, and to stay inside the one mode.
+3. **Neuroflip's fairness rule** (a miss on a never-seen card is free).
+   - Its players praise it, and it answers G8's "luck at depth".
+   - It collides with "runs are punishing" and the miss bank, which are tuned against `gate:warden-reach`.
+   - Listed for completeness only. The opt-in seen mark above is the cheaper answer.
+4. **A pool ban list** (Replicat, up to 10). It changes what the shelf draws, so it is a rules bump that the soak must
+   measure. It is worth it only once the pool is big enough that banning matters (30+).
+5. **Mobile.** Replicat is on phones now. `docs/GOOGLE_PLAY.md` is the plan; the decision is when.
+
+### Leads to protect
+
+- **Chain reactions and the combo** (cascade, pop, Fever, music that climbs). No competitor's page describes one.
+- **Shared seeds and run history.** Nobody else lets a player pick or share a seed. Replicat planned a run history
+  that has not been seen to ship.
+- **Accessibility breadth.** Text size, reduced motion, shake slider, built-in colour-vision palettes, a screen-reader
+  mirror and no run clock. Nobody advertises the first two. Neuroflip is on a clock at every stage. **Say so on the
+  store page** (SR-B7).
+- **20 Depths**, against 4-5 rungs elsewhere. The setup sheet already shows how far up the ladder the player has opened (`setup-depth-ladder` in `ChooseYourPathScreen.tsx`), which Replicat added in 1.0.2.
+- **Variety-only meta.** Replicat's "too hard for weak memories, no permanent power" gripe cuts both ways. Our
+  unlocks add no power (G5 in the last review), and the Depths and Calm pacing give the weaker player a way in.
+
+## 4. Warnings from the field
+
+- **Memory load collapsing** (P&P's six cards re-dealt every three matches). Our Restless and Skittish mutators move
+  cards, but the board never re-deals a small set. Keep it that way.
+- **Thin content found in 30 minutes** (P&P, Memoria). The Codex and the Depths are the answer. Keep unlocks paced past
+  the first session.
+- **A game asking for a review on exit** is itself a complaint (P&P). Don't.
+- **Patch-note asks across the field:** clearer scoring, better tutorial cues, lock icons with conditions, card
+  selling, controller polish. We have each of these now. The Deck and the controller still need a real-hardware run.

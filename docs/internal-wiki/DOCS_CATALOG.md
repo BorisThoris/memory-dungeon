@@ -336,6 +336,7 @@
 | [product/playtest/INVITE.md](../product/playtest/INVITE.md) | The self-guided playtest invitation: who to invite, the message with the `?playtest=1` link, and how to tally what comes back (2026-12-04) |
 | [product/STEAM_CONTENT_SURVEY_2026-12-07.md](../product/STEAM_CONTENT_SURVEY_2026-12-07.md) | SR-B6 draft Steam content survey answers: general and mature content, the paste-ready generative-AI disclosure (pre-generated yes, live-generated no), the evidence table of every AI-made asset that ships, and what to settle before sign-off (2026-12-07) |
 | [product/MARKET_REVIEW_2026-11-27.md](../product/MARKET_REVIEW_2026-11-27.md) | Competitors on Steam, player gripes with comparable games ranked, shop and relic lessons, positioning (2026-11-27) |
+| [product/COMPETITOR_GAPS_2026-12-08.md](../product/COMPETITOR_GAPS_2026-12-08.md) | Feature-by-feature matrix against every memory roguelike on Steam, gaps classed planned / build now / owner's call / lead (2026-12-08) |
 | [steam/steam-launch-plan.md](../steam/steam-launch-plan.md) | The Steam launch plan: page, festival, pricing and launch timing (2026-11-28) |
 | [steam/steam-store-page.md](../steam/steam-store-page.md) | Draft Steam store page text for the owner's review: no app id yet (2026-11-28) |
 | [steam/steam-store-i18n/README.md](../steam/steam-store-i18n/README.md) | The store page's translations: source text and one file per Steam language (2026-11-28) |

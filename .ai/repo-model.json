@@ -3,7 +3,7 @@
   "generator": "scripts/ai-repo-model.mjs",
   "repository": {
     "name": "memory-dungeon",
-    "trackedFileCount": 3795,
+    "trackedFileCount": 3797,
     "codeFileCount": 1602,
     "exportedSymbolCount": 5245,
     "contentItemCount": 16,
@@ -927,8 +927,8 @@
     {
       "path": "docs/internal-wiki/DOCS_CATALOG.md",
       "category": "documentation",
-      "bytes": 24466,
-      "sha256": "246e3302889bc7e1394685e1acce54168fd657e28134e569d2d309d89c7ba182"
+      "bytes": 25040,
+      "sha256": "6352a1de13a4763996c3103e30c59bdd8773e8536cbcb778231cb308b5770778"
     },
     {
       "path": "docs/internal-wiki/E2E_AND_QA.md",
@@ -1351,6 +1351,12 @@
       "sha256": "e247ff78c98427ff6530165566735c17488b9aaf4f350d8ea588567f2f6904ba"
     },
     {
+      "path": "docs/product/COMPETITOR_GAPS_2026-12-08.md",
+      "category": "documentation",
+      "bytes": 10002,
+      "sha256": "315bd5ddf4892303e3e5e7679c79bcbf916eebf50f2daaa55f793ca2b2c78918"
+    },
+    {
       "path": "docs/product/COMPLETE_PRODUCT_DEFINITION_OF_DONE.md",
       "category": "documentation",
       "bytes": 6576,
@@ -1393,6 +1399,12 @@
       "sha256": "3dbaa7f9fcd06a8d69bd3799567d665ec08145122236054fafa612ddd4c8a966"
     },
     {
+      "path": "docs/product/STEAM_CONTENT_SURVEY_2026-12-07.md",
+      "category": "documentation",
+      "bytes": 19694,
+      "sha256": "9aeeabeb54e63c6d8e74a54feb7bf95917b9b28d4a48fd86367306ad1564e240"
+    },
+    {
       "path": "docs/product/STEAM_GAME_PLAN_2026-10-22.md",
       "category": "documentation",
       "bytes": 24421,
@@ -1407,8 +1419,8 @@
     {
       "path": "docs/product/STEAM_RELEASE_PLAN_2026-11-27.md",
       "category": "documentation",
-      "bytes": 24955,
-      "sha256": "67c0770018986b66c1e47168561038d7e1f20c92ed64dfd8b83ce4728ea8d602"
+      "bytes": 25387,
+      "sha256": "962054c0468d90ccbae453b418c67000cd819103300c11e4e668278f34a0f366"
     },
     {
       "path": "docs/product/STEAM_ROLLBACK.md",
@@ -2637,8 +2649,8 @@
     {
       "path": "docs/steam/steam-store-page.md",
       "category": "documentation",
-      "bytes": 23430,
-      "sha256": "4df4690263493e91e28e0bb6feb7810306f7167549797830134e839670348312"
+      "bytes": 23642,
+      "sha256": "9fae5b712061f1aefd9796e792983fd59a9384fe36a09142a98a01ea5f74260d"
     },
     {
       "path": "docs/SYMBOL_GUIDELINES.md",
@@ -4893,8 +4905,8 @@
     {
       "path": "public/og-image.jpg",
       "category": "asset",
-      "bytes": 86906,
-      "sha256": "2e0ef3d9a7cdaa6ae4dbd1ed15554d90ecc84440f3575a7af674ea64bf735e1b"
+      "bytes": 86954,
+      "sha256": "35b9b59316e2df17833105b61c90274e7bcbb25bac2c066b695605d54bc55ce3"
     },
     {
       "path": "public/privacy.html",
