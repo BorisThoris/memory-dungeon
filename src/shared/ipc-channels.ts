@@ -17,7 +17,8 @@ export const IPC_CHANNELS = {
     steamSetRichPresence: 'steam:set-rich-presence',
     steamRecordRunStats: 'steam:record-run-stats',
     steamShowGamepadKeyboard: 'steam:show-gamepad-keyboard',
-    windowQuitApp: 'window:quit-app'
+    windowQuitApp: 'window:quit-app',
+    shareSaveRunImage: 'share:save-run-image'
 } as const;
 
 /** Maps each {@link DesktopApi} method to its canonical invoke channel (same as main `ipcMain.handle`). */
@@ -34,7 +35,8 @@ export const DESKTOP_IPC_CHANNELS: { [K in keyof DesktopApi]: string } = {
     recordRunStats: IPC_CHANNELS.steamRecordRunStats,
     showGamepadKeyboard: IPC_CHANNELS.steamShowGamepadKeyboard,
     isSteamConnected: IPC_CHANNELS.steamIsConnected,
-    quitApp: IPC_CHANNELS.windowQuitApp
+    quitApp: IPC_CHANNELS.windowQuitApp,
+    saveRunImage: IPC_CHANNELS.shareSaveRunImage
 };
 
 /** @deprecated Prefer {@link IPC_CHANNELS}; kept for main-process alias registration. */
@@ -51,5 +53,6 @@ export const IPC_CHANNELS_LEGACY_DESKTOP: { [K in keyof DesktopApi]: string } = 
     setRichPresence: 'desktop:set-rich-presence',
     recordRunStats: 'desktop:record-run-stats',
     showGamepadKeyboard: 'desktop:show-gamepad-keyboard',
-    quitApp: 'desktop:quit-app'
+    quitApp: 'desktop:quit-app',
+    saveRunImage: 'desktop:save-run-image'
 };

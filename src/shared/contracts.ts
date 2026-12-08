@@ -1588,4 +1588,13 @@ export interface DesktopApi {
     showGamepadKeyboard: (request: GamepadKeyboardRequest) => Promise<boolean>;
     isSteamConnected: () => Promise<unknown>;
     quitApp: () => Promise<void>;
+    /**
+     * Saves the results screen's run card (a 1200x630 PNG) where the player picks in a save dialog.
+     * The renderer sends the bytes and a suggested name only; the path comes from the dialog.
+     * Never rejects: it says whether the file was written, the dialog was dismissed, or it failed.
+     */
+    saveRunImage: (fileName: string, png: Uint8Array) => Promise<RunImageSaveResult>;
 }
+
+/** What became of a run card the player asked to save (`saveRunImage`). */
+export type RunImageSaveResult = 'saved' | 'cancelled' | 'failed';

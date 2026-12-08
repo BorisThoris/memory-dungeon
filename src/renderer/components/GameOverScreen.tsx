@@ -25,6 +25,7 @@ import { usePlatformTiltField } from '../platformTilt/usePlatformTiltField';
 import { Eyebrow, Panel, StatTile, UiButton } from '../ui';
 import { RunEndStamp, type RunEndStampAction } from './RunEndStamp';
 import { RunEndCinematic } from './RunEndCinematic';
+import { RunShareImageButton } from './RunShareImageButton';
 import { RUN_END_STAMP_COPY } from '../copy/runEndStamp';
 import { useAppStore } from '../store/useAppStore';
 import { CathedralScene } from './CathedralScene';
@@ -483,6 +484,7 @@ const GameOverScreen = ({ run }: GameOverScreenProps) => {
                                 >
                                     {copyResultLabel}
                                 </UiButton>
+                                <RunShareImageButton onPress={() => { resumeUiSfxContext(); playUiCopySfx(uiGain); }} run={run} />
                             </div>
                             {/*
                               * Only the rows that change the next run. "Run it back" restated the
