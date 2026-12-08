@@ -94,11 +94,16 @@ Each gap is in one of four classes:
 
 0. **Do pair-distance hints cost the global record?** The 2026-11-18 decision says they do, but the flag never reached the saved summary, so in practice no run was ever kept off. Hints are on by default: counting them now would take every default run off the record. The seen-mark work fixed the summary and counts only the marks.
 
-1. **Starting kits.** Five reviewed competitors have several starts; we have none.
+1. **Starting kits.** Five reviewed competitors have several starts; we have none. **The thesis rules them out:**
+   Appendix C.8 lists "Starting loadouts" as **NEVER**. Building them means the owner overturning that verdict, not
+   closing a gap.
    - Variety-only kits (a starting relic, tool mix or deck) would answer the "runs feel the same" risk.
    - It is a build layer, so thesis §91 puts it after a daily seed and authored puzzles, and asks what it adds that
      the Recall does not.
 2. **A daily seed.** None of the field has a daily. Appendix C.7 lets one return as a **seed**, never as a mode.
+   §95 sets three conditions. Phase 3 has shipped, and the competitors suggest a shared board would be discussed
+   (Neuroflip's praised ranking). The open condition is a positive improvement delta on replayed seeds (§56.4, N11).
+   That is read from real players' run history, so it waits for the ST-8 playtests.
    - With Steam leaderboards (SR-B5), a daily seed board is the feature no competitor has.
    - It needs a date-keyed seed, its own board, and to stay inside the one mode.
 3. **Neuroflip's fairness rule** (a miss on a never-seen card is free).
@@ -121,7 +126,22 @@ Each gap is in one of four classes:
 - **Variety-only meta.** Replicat's "too hard for weak memories, no permanent power" gripe cuts both ways. Our
   unlocks add no power (G5 in the last review), and the Depths and Calm pacing give the weaker player a way in.
 
-## 4. Warnings from the field
+## 4. What is left, and who it waits for (2026-12-08)
+
+Landed on main the same day: the seen-card marks, the share image, Steam leaderboards (SR-B5), and the held-back
+relic re-measure (none earns a place). Nothing left on this list can be closed by code alone:
+
+| Gap | Waits for |
+|---|---|
+| Six machine-drafted languages; competitors list 14-19 | Native reviewers (SR-E3). The store lists only reviewed languages |
+| Steam Deck rating | A Proton and real-Deck run (SR-C4) |
+| Leaderboards, overlay and save dialog in a real Steam build | The owner's Steam partner setup and a depot upload |
+| Relic pool 21 vs 80+ | New rule-bending relics (ST-4 rules) plus a store ablation for the four gold relics, Cornerstone first |
+| Starting kits | The owner overturning thesis C.8 |
+| Daily seed | Playtest data for N11 (§56.4) |
+| Pair hints and the global record | The owner's ruling (option 0 above) |
+
+## 5. Warnings from the field
 
 - **Memory load collapsing** (P&P's six cards re-dealt every three matches, [review](https://steamcommunity.com/profiles/76561198000689314/recommended/3179860/)). Our Restless and Skittish mutators move
   cards, but the board never re-deals a small set. Keep it that way.
