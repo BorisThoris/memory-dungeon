@@ -656,3 +656,98 @@ that player's R9 median is at most 2.
   - The Cinder Heart, Conduit Coil and Stasis Anchor have an interval reaching 0 on one base for each player.
   - Blood Price passes only for the average player: the careful player's R9 is 3 / 4.
   - The bar is strict. It is a necessary test, not a sufficient one, in both directions.
+
+## The four gold relics on the shelf: store ablation at rules 116, 2026-12-08
+
+The question left by the section above: the Cornerstone, Stasis Seal, Heavy Mallet and Clean Sweep pay only in gold, so a
+store-off gift cannot show whether that gold helps. Readied on the shelf one at a time, does the store's gain hold, and
+does the shelf actually sell them? Measurement only: nothing was readied, and `GAME_RULES_VERSION` is unchanged (116).
+
+- **How.** `yarn soak --ablate-store --ready=<id>` (new, `scripts/soak-store-ablation.ts`). It readies the named
+  held-back relics for that run only, using the `--include-held` mechanism (`withRelicsReady`). Every shard readies them
+  too, and the ready set is restored afterwards. `--ready` (or `--pick-shares`, used for the baseline) adds each
+  shelvable relic's share of first purchases in the `normal` arm, against ST-4's bars. Without either flag the output is
+  unchanged. Tested in `run-soak-relics.test.ts`.
+- **Runs.** 200 paired seeds, cap 60 floors, `informed-average` and `informed-careful` (the report's default players;
+  `--legacy` was not added), seed bases 31337 and 1000003. Each base has a baseline (the shipped nine) and the four
+  candidates readied alone, Cornerstone first. 0 invariant violations, no shard failures.
+- **Sanity.** On every base, the store-off arm (`none`) is the same run, seed by seed, in all five configurations, so
+  readying moves only the shelf. Each readied relic reached the shelf and acted:
+  - offered at 156-304 stops,
+  - affordable at 73-107 of them,
+  - bought 11-17 times,
+  - triggered 35-292 times.
+
+  So a low share means the buyer passed it, not that it was never shelved.
+
+**Store on minus store off, floors cleared** (mean of the per-seed paired difference, seeded bootstrap 95% interval;
+base 31337 / base 1000003):
+
+| Readied | informed-average | informed-careful |
+|---|---|---|
+| baseline (the nine) | +4.76 [3.92, 5.66] / +4.36 [3.40, 5.36] | +9.84 [7.95, 11.77] / +9.05 [7.13, 11.12] |
+| + Cornerstone | +4.99 [4.01, 6.08] / +4.53 [3.55, 5.49] | +9.34 [7.63, 11.06] / +9.86 [7.91, 11.80] |
+| + Stasis Seal | +4.82 [3.95, 5.67] / +4.66 [3.66, 5.67] | +9.45 [7.67, 11.29] / +10.20 [8.17, 12.31] |
+| + Heavy Mallet | +4.89 [4.02, 5.82] / +5.00 [4.03, 6.04] | +9.26 [7.46, 11.10] / +8.78 [6.91, 10.64] |
+| + Clean Sweep | +4.75 [3.88, 5.65] / +4.50 [3.63, 5.39] | +10.95 [9.10, 12.92] / +8.59 [6.60, 10.63] |
+
+**The same store-on run against the baseline's store-on run, floors** (paired by seed: candidate readied minus the nine;
+base 31337 / base 1000003). A direct read of dilution:
+
+| Readied | informed-average | informed-careful |
+|---|---|---|
+| Cornerstone | +0.22 [-0.76, 1.19] / +0.17 [-0.74, 1.09] | -0.51 [-2.25, 1.21] / +0.81 [-0.86, 2.46] |
+| Stasis Seal | +0.05 [-0.82, 0.89] / +0.30 [-0.72, 1.32] | -0.40 [-2.34, 1.59] / +1.15 [-0.55, 2.75] |
+| Heavy Mallet | +0.13 [-0.66, 0.91] / +0.65 [-0.23, 1.54] | -0.58 [-2.42, 1.21] / -0.28 [-2.00, 1.34] |
+| Clean Sweep | -0.01 [-0.97, 0.91] / +0.14 [-0.83, 1.15] | +1.11 [-0.90, 3.13] / -0.46 [-2.34, 1.37] |
+
+**Pick share of the readied relic** (R14: its share of the planned buyer's first purchases in the `normal` arm, ranks not
+counted). With the relic readied, N = 22 shelvable, so the LOW bar is 1/(2N) = 2.27%; HIGH is over 25%. Base 31337 / base
+1000003:
+
+| Readied | informed-average | informed-careful | Bar | Bought / affordable stops |
+|---|---|---|---|---|
+| Cornerstone | 1.17% / 1.42% | 1.50% / 0.97% | LOW on all four | 11-18% |
+| Stasis Seal | 1.38% / 1.33% | 1.39% / 1.06% | LOW on all four | 11-18% |
+| Heavy Mallet | 1.49% / 1.64% | 1.15% / 1.16% | LOW on all four | 15-18% |
+| Clean Sweep | 1.21% / 1.67% | 0.98% / 1.18% | LOW on all four | 12-14% |
+
+Several shipped relics were already LOW before this test (baseline, N = 21, bar 2.38%, 31337):
+
+- Hot Streak, Blood Price, the Minted Halo and the Glass Crown at 0%.
+- The Tide Heart and Second Wind at 0-1%.
+- The Gilded Chain, the Interest Coin and the Stasis Anchor at 2%.
+- The Bone Heart at 2% for the careful player.
+
+These are listed as pre-existing. Only the readied relic's bar is judged here.
+
+**Decision: ready nothing.**
+
+- **The rule.** A candidate passes only if, readied alone:
+  - its store gain does not fall below the baseline's 95% interval for either player on either base, **and**
+  - its pick share is within the bars.
+- **The gain holds for all four.** No candidate's mean falls below the baseline's lower bound. Every paired difference
+  against the nine has an interval spanning 0. The lowest is the Heavy Mallet for the careful player: -0.58 / -0.28.
+  No dilution was detected at this resolution: the paired intervals are about ±0.9 floors (average) and ±1.8
+  (careful). A small per-relic cost is not ruled out. One eleventh of the 114-era dilution (1.1-1.6 floors with all
+  eleven ready) would be about 0.1-0.15 floors, far below what 200 seeds can see. This run does not explain the 114
+  figure.
+- **All four fail the pick-share bar on every player and base.** Each is about 1-1.7% of first purchases against 2.27%.
+  The planned buyer ranks relics by what they act on: lives, knowledge, mistakes, then gold. It takes a gold relic
+  only when nothing above it is affordable. This is how Hot Streak and Blood Price ship at 0%.
+- **This is a statement about the soak's buyer as much as about the relics.** None of the four measurably hurts the store,
+  and none is bought often enough by a buyer that ranks gold below survival. Under this buyer the share bar could not
+  have passed a gold relic. Whether to change the bar or the buyer is the owner's call. Readying them as they stand
+  would add four more LOW relics to a shelf that already has ten (nine for the average player). A relic that only pays gold earns a place when the gold visibly turns into
+  something. Two possible shapes:
+  - a price or rule that makes the buyer prefer it (for example the Cornerstone paying in misses at a stop);
+  - a buyer that values gold by what it later buys.
+- **No combined run.** No candidate passed alone, so no combined `--ready=a,b` run was made. Their hall rooms stay
+  out of the hall. `GAME_RULES_VERSION`, the ready lists and the frozen rules-114 test are unchanged.
+- **Reproduce.**
+
+  ```
+  yarn soak --ablate-store --seeds=200 --jobs=6 --seed-base=<31337|1000003> [--pick-shares | --ready=<id>]
+  ```
+
+  Each run took about 4-5 minutes at 6 jobs, with the VM's load average 28-36.

@@ -2,12 +2,13 @@ import { describe, expect, it } from 'vitest';
 
 import { GAME_RULES_VERSION, type RelicId } from './contracts';
 import { descentLengthFor } from './descent-length-rules';
-import { evolvingSoakPlayer, flagRelicValues, INFORMED_SOAK_PLAYERS, SOAK_PLAYERS, soakActOf, soakPoolPurchases, soakRelicMeasure, soakRun, storeRelicPool, type SoakRelicValue, type SoakStoreArm } from './run-soak';
+import { evolvingSoakPlayer, flagRelicValues, INFORMED_SOAK_PLAYERS, SOAK_PLAYERS, soakActOf, soakPoolPurchases, soakRelicMeasure, soakRun, storeRelicPool, type SoakRelicValue, type SoakRunReport, type SoakStoreArm } from './run-soak';
 import { relicRarity, STOP_CHOICE_FROM } from './stop-choice-rules';
 import { TRAIT_CHARGES_FROM } from './trait-sighting';
 import { RARITY_RANKS_FROM } from './rarity-rank-rules';
 import { censusTimeout } from '../test/censusTimeout';
 import { heldBackRelics, withRelicsReady } from '../../scripts/soak-relic-value';
+import { ablationPickShares, parseReady } from '../../scripts/soak-store-ablation';
 import { RELIC_POOL_READY } from './relic-pool-rules';
 
 /** The most seeds (each played by every soak player) the ST-4 test plays looking for a purchase of every ready pool relic. */
@@ -277,4 +278,52 @@ describe('the relic-value report, held-back relics', () => {
         expect([...RELIC_POOL_READY].sort()).toEqual(before);
         expect(heldBackRelics()).toHaveLength(11);
     }, censusTimeout(300_000));
+});
+
+/**
+ * `yarn soak --ablate-store --ready=<ids>` (`scripts/soak-store-ablation.ts`): a held relic on the shelf for one
+ * ablation, to see whether the store's gain holds with it. Only held relics are accepted, the shelf offers the relic
+ * only while it is readied, and the pick-share bar counts each relic's first purchase once a run.
+ */
+describe('the store ablation, a held relic readied', () => {
+    it('accepts held-back relics only', () => {
+        expect(parseReady(undefined)).toEqual([]);
+        expect(parseReady('')).toEqual([]);
+        expect(parseReady('cornerstone,stasis_seal,cornerstone')).toEqual(['cornerstone', 'stasis_seal']);
+        expect(() => parseReady('mend_thread')).toThrow(/not a held-back pool relic/u);
+        expect(() => parseReady('cornerstne')).toThrow(/not a held-back pool relic/u);
+    });
+
+    it('shelves the relic in the store-on arm only while readied, then restores the ready set', async () => {
+        const before = [...RELIC_POOL_READY].sort();
+        const offered = (): number =>
+            [9_101, 9_102, 9_103, 9_104].reduce((sum, seed) => sum + (soakRun({ seed, player: INFORMED_SOAK_PLAYERS['informed-careful']!, playerName: 'informed-careful', maxFloors: 12, storeArm: 'normal' }).relicLedger.cornerstone?.offered ?? 0), 0);
+        expect(offered()).toBe(0);
+        const during = await withRelicsReady(parseReady('cornerstone'), () => ({ offered: offered(), shelvable: storeRelicPool().includes('cornerstone') }));
+        expect(during.shelvable).toBe(true);
+        expect(during.offered).toBeGreaterThan(0);
+        expect([...RELIC_POOL_READY].sort()).toEqual(before);
+        expect(storeRelicPool()).not.toContain('cornerstone');
+    }, censusTimeout(300_000));
+
+    it('counts a relic once a run, in the normal arm, against 1/(2N) and 25%', () => {
+        const record = (boughtFloor: number | null, gifted = false) => ({ boughtFloor, gifted }) as unknown as NonNullable<SoakRunReport['relicLedger'][RelicId]>;
+        const runs = [
+            { player: 'p', arm: 'normal' as SoakStoreArm, relicLedger: { cornerstone: record(3), mend_thread: record(6) } },
+            { player: 'p', arm: 'normal' as SoakStoreArm, relicLedger: { cornerstone: record(3), lead_apron: record(null), deep_pockets: record(3, true) } },
+            // Another arm and another player are not counted.
+            { player: 'p', arm: 'none' as SoakStoreArm, relicLedger: { lead_apron: record(3) } },
+            { player: 'q', arm: 'normal' as SoakStoreArm, relicLedger: { lead_apron: record(3) } }
+        ];
+        const pool: RelicId[] = ['cornerstone', 'mend_thread', 'lead_apron', 'deep_pockets'];
+        const shares = ablationPickShares(runs, 'p', pool);
+        expect(shares.total).toBe(3);
+        expect(shares.low).toBeCloseTo(1 / 8);
+        expect(shares.shares.map((share) => [share.id, share.picks, share.bar])).toEqual([
+            ['cornerstone', 2, 'HIGH'],
+            ['mend_thread', 1, 'HIGH'],
+            ['lead_apron', 0, 'LOW'],
+            ['deep_pockets', 0, 'LOW']
+        ]);
+    });
 });

@@ -21,6 +21,13 @@
  * paid on the floor a run died on; pairs that left the board unremembered (G8, bypass); and evolutions.
  *
  * `--jobs=N` splits the runs over N child processes (`--shard=k/N`), each writing its share to a JSON file.
+ *
+ * `--ready=a,b` (measurement only) readies the named held-back pool relics (`heldBackRelics`) on the shelf for this run
+ * alone, through `withRelicsReady` (the mechanism of `yarn soak --relic-value --include-held`): every shard readies them
+ * too, and the ready set is put back afterwards. It asks the question a store-off gift cannot: does a held relic that pays
+ * in gold, on the shelf, keep the store's gain? With `--ready` (or `--pick-shares`) the report adds each relic's share
+ * of first purchases in the `normal` arm, against ST-4's bars (under 1/(2N) or over 25%). Without either, the output
+ * is unchanged.
  */
 import { spawn } from 'node:child_process';
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -32,12 +39,14 @@ import { isActBossLevel } from '../src/shared/floor-mutator-schedule';
 import { createMulberry32, hashStringToSeed, pickRngIndex } from '../src/shared/rng';
 import { RELIC_IDS } from '../src/shared/run-relic-rules';
 import { formatSoakEconomy, formatStopChoices } from './soak-economy-report';
+import { heldBackRelics, pickShareLow, withRelicsReady } from './soak-relic-value';
 import {
     INFORMED_SOAK_PLAYERS,
     SOAK_PLAYERS,
     SOAK_STORE_ARMS,
     evolvingSoakPlayer,
     soakRun,
+    storeRelicPool,
     type SoakPlayer,
     type SoakRunReport,
     type SoakStoreArm
@@ -84,8 +93,19 @@ const parseArgs = (argv: readonly string[]) => {
         players,
         shard: shard && shard.length === 2 ? { index: shard[0]!, of: shard[1]! } : null,
         out: value('out'),
-        json: value('json')
+        json: value('json'),
+        ready: parseReady(value('ready')),
+        pickShares: argv.includes('--pick-shares') || value('ready') !== undefined
     };
+};
+
+/** `--ready=a,b`: held-back pool relics only (a shipped relic is ready already; anything else is a typo). */
+export const parseReady = (raw: string | undefined): RelicId[] => {
+    if (raw === undefined || raw === '') return [];
+    const held = heldBackRelics();
+    const ids = raw.split(',').map((id) => id.trim()).filter((id) => id.length > 0) as RelicId[];
+    for (const id of ids) if (!held.includes(id)) throw new Error(`--ready=${id}: not a held-back pool relic; those are ${held.join(', ')}`);
+    return [...new Set(ids)];
 };
 
 type Options = ReturnType<typeof parseArgs>;
@@ -417,8 +437,50 @@ const reportStore = (options: Options, runs: readonly AblationRun[]): string[] =
     return out;
 };
 
+const PICK_SHARE_HIGH = 0.25;
+
+/**
+ * ST-4's pick-share bar (R14) in the `normal` arm: each shelvable relic's share of the planned buyer's first purchases
+ * (a relic counted once a run; ranks bought later are not), per player. LOW under 1/(2N), N the relics the shelf can
+ * offer with `--ready` in force; HIGH over 25%.
+ */
+export const ablationPickShares = (runs: readonly Pick<AblationRun, 'player' | 'arm' | 'relicLedger'>[], player: string, pool: readonly RelicId[]) => {
+    const firsts = runs
+        .filter((run) => run.player === player && run.arm === 'normal')
+        .flatMap((run) => (Object.entries(run.relicLedger) as Array<[RelicId, NonNullable<AblationRun['relicLedger'][RelicId]>]>).filter(([, record]) => record.boughtFloor != null && !record.gifted).map(([id]) => id));
+    const low = pickShareLow(pool.length);
+    return {
+        total: firsts.length,
+        low,
+        shares: pool.map((id) => {
+            const picks = firsts.filter((other) => other === id).length;
+            const share = firsts.length > 0 ? picks / firsts.length : 0;
+            return { id, picks, share, bar: firsts.length === 0 ? '-' : share < low ? 'LOW' : share > PICK_SHARE_HIGH ? 'HIGH' : 'ok' };
+        })
+    };
+};
+
+const reportPickShares = (options: Options, runs: readonly AblationRun[], pool: readonly RelicId[]): string[] => {
+    if (!options.pickShares || !options.arms.includes('normal')) return [];
+    const players = Object.keys(options.players);
+    const byPlayer = players.map((player) => ablationPickShares(runs, player, pool));
+    return [
+        `\n## Pick share (R14), store normal: each relic's share of first purchases (bar: LOW under 1/(2N), N = ${pool.length} shelvable = ${fixed(pickShareLow(pool.length) * 100, 2)}%; HIGH over ${PICK_SHARE_HIGH * 100}%)${options.ready.length > 0 ? `; readied: ${options.ready.join(', ')}` : ''}`,
+        `(${players.map((player, index) => `${player} ${byPlayer[index]!.total} first purchases`).join(', ')})`,
+        table(
+            ['relic', ...players.flatMap((player) => [`${player} share`, 'bar'])],
+            pool.map((id, row) => [id, ...byPlayer.flatMap((shares) => [pct(shares.shares[row]!.picks, shares.total), shares.shares[row]!.bar])])
+        )
+    ];
+};
+
 export const runStoreAblation = async (argv: readonly string[]): Promise<void> => {
     const options = parseArgs(argv);
+    // `--ready`: the named held relics on the shelf for this process alone (each shard readies its own).
+    await withRelicsReady(options.ready, () => playStoreAblation(options, argv));
+};
+
+const playStoreAblation = async (options: Options, argv: readonly string[]): Promise<void> => {
     const tasks = tasksOf(options);
     if (options.shard) {
         const mine = tasks.filter((_task, index) => index % options.shard!.of === options.shard!.index);
@@ -429,10 +491,11 @@ export const runStoreAblation = async (argv: readonly string[]): Promise<void> =
     const runs = options.jobs > 1 ? await runShards(options, argv) : tasks.map((task) => playTask(options, task));
     if (options.json) writeFileSync(options.json, JSON.stringify(runs));
     const lines = [
-        `# Store ablation: ${options.seeds} seeds from ${options.seedBase} x ${Object.keys(options.players).length} players x arms ${options.arms.join('/')}, cap ${options.floors} floors (${((Date.now() - started) / 1000).toFixed(0)} s)`,
+        `# Store ablation: ${options.seeds} seeds from ${options.seedBase} x ${Object.keys(options.players).length} players x arms ${options.arms.join('/')}, cap ${options.floors} floors (${((Date.now() - started) / 1000).toFixed(0)} s)${options.ready.length > 0 ? `, readied: ${options.ready.join(', ')}` : ''}`,
         ...reportDepth(options, runs),
         ...reportStore(options, runs),
-        ...reportCharges(options, runs)
+        ...reportCharges(options, runs),
+        ...reportPickShares(options, runs, options.pickShares ? storeRelicPool() : [])
     ];
     process.stdout.write(`${lines.join('\n')}\n`);
     const violations = runs.reduce((sum, run) => sum + run.violations, 0);
