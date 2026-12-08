@@ -29,7 +29,7 @@ describe('an assisted run', () => {
         expect(assistSettingsOn({ pairProximityHintsEnabled: false, seenCardMarksEnabled: false })).toBe(false);
         expect(assistSettingsOn({ pairProximityHintsEnabled: false })).toBe(false);
         expect(assistSettingsOn({ pairProximityHintsEnabled: false, seenCardMarksEnabled: true })).toBe(true);
-        expect(assistSettingsOn({ pairProximityHintsEnabled: true, seenCardMarksEnabled: false })).toBe(true);
+        expect(assistSettingsOn({ pairProximityHintsEnabled: true, seenCardMarksEnabled: false })).toBe(false);
     });
 
     it('keeps a run with seen-card marks off the global record, through the real game-over summary', () => {

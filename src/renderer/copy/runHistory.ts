@@ -15,7 +15,7 @@ export const RUN_HISTORY_COPY = {
     copyDone: tr.s('Copied'),
     copyFailed: tr.s('Failed'),
     assisted: tr.s('Assisted'),
-    assistedAriaLabel: tr.s('Played with pair-distance hints or seen-card marks on'),
+    assistedAriaLabel: tr.s('Played with seen-card marks on'),
     best: tr.s('Best'),
     bestAriaLabel: tr.s('Your highest scoring recorded run'),
     empty: tr.s('Finished runs are recorded here.'),

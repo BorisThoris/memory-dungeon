@@ -12,9 +12,14 @@ import type { RunState, Settings } from '../../shared/contracts';
  */
 let assistedThisRun = false;
 
-/** Whether the settings have an assist on that keeps a run off the global record. */
+/**
+ * Whether the settings have an assist on that keeps a run off the global record. Only the seen-card
+ * marks count for now (2026-12-08): pair-distance hints are on by default, and until this date their
+ * flag never reached the saved summary, so counting them would quietly take every default run off the
+ * record. Whether hints should cost the record again (the 2026-11-18 wording) is the owner's call.
+ */
 export const assistSettingsOn = (settings: Pick<Settings, 'pairProximityHintsEnabled' | 'seenCardMarksEnabled'>): boolean =>
-    settings.pairProximityHintsEnabled === true || settings.seenCardMarksEnabled === true;
+    settings.seenCardMarksEnabled === true;
 
 /** A run begins when there was none, or the last one was over. */
 const isRunStart = (previous: RunState | null, next: RunState): boolean =>
