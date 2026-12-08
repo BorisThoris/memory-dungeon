@@ -6405,8 +6405,8 @@
     {
       "path": "scripts/third-party-notices.mjs",
       "category": "script",
-      "bytes": 8297,
-      "sha256": "757164b56b207113d902b9e2ee218f638bb38ea43c9998660b70f86dd626cdac"
+      "bytes": 8632,
+      "sha256": "0bd3c0a55bd610c59d9e41e05c47ce36ef60298d542663203f6d7965f204076f"
     },
     {
       "path": "scripts/typecheck.mjs",
@@ -6453,8 +6453,8 @@
     {
       "path": "src/locales/en.json",
       "category": "source",
-      "bytes": 376005,
-      "sha256": "146c55b412484eb5fd2e95df56090ba2252b428db984bcf17d15f7c230b95f41"
+      "bytes": 376497,
+      "sha256": "b7459a1b410a1bf6a2f123ecdcc812bc6bd4870f05ab486f6a3220638fe9e83f"
     },
     {
       "path": "src/locales/es.json",
@@ -22749,8 +22749,8 @@
     {
       "path": "THIRD_PARTY_NOTICES.md",
       "category": "other",
-      "bytes": 87977,
-      "sha256": "34dec8ef17505dce34ff6b3a4f1132525796badcab535ef2d37f2771499e10fc"
+      "bytes": 88007,
+      "sha256": "ec96afd9c818ddfb68b584450d6bfbef14bdb09840215267717adebca4621113"
     },
     {
       "path": "tsconfig.e2e.json",

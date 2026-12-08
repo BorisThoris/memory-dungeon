@@ -129,7 +129,9 @@ export const collectPackages = (root = ROOT) => {
         }
         const dir = path.dirname(fs.realpathSync(manifest));
         if (seen.has(dir)) return;
-        const pkg = JSON.parse(fs.readFileSync(manifest, 'utf8'));
+        const installed = JSON.parse(fs.readFileSync(manifest, 'utf8'));
+        // A yarn alias (\`steamworks.js\` is \`@pipelab/steamworks.js\`): head it by the name the game depends on.
+        const pkg = installed.name === name ? installed : { ...installed, name, publishedAs: installed.name };
         seen.set(dir, pkg);
         for (const dep of Object.keys(pkg.dependencies ?? {})) walk(dep, dir, false);
         for (const dep of Object.keys(pkg.optionalDependencies ?? {})) walk(dep, dir, true);
@@ -164,7 +166,8 @@ export const renderNotices = (packages) => {
         const body = text
             ? `\`\`\`text\n${text.replace(/```/gu, "'''")}\n\`\`\``
             : `The package ships no licence file; its \`package.json\` declares ${licence}${author ? `, by ${author}` : ''}.`;
-        return `### ${pkg.name} ${pkg.version} (${licence})\n\n${body}\n`;
+        const published = pkg.publishedAs ? `, published as \`${pkg.publishedAs}\`` : '';
+        return `### ${pkg.name} ${pkg.version} (${licence}${published})\n\n${body}\n`;
     });
     return `${HEADER}\n${sections.join('\n')}`;
 };
