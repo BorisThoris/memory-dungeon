@@ -1353,8 +1353,8 @@
     {
       "path": "docs/product/COMPETITOR_GAPS_2026-12-08.md",
       "category": "documentation",
-      "bytes": 12833,
-      "sha256": "0090bb72a3f440e17c08a5ee1c407d638714da397a6dacad913bac7a6dc4c445"
+      "bytes": 13170,
+      "sha256": "3782c99ec5ecb4d1f577c3971b19b13cda8054faa0b9da8fba513ae5ebec9252"
     },
     {
       "path": "docs/product/COMPLETE_PRODUCT_DEFINITION_OF_DONE.md",
@@ -4917,8 +4917,8 @@
     {
       "path": "public/og-image.jpg",
       "category": "asset",
-      "bytes": 133760,
-      "sha256": "baae20ca2fa9cd00fd43abf00658cd2718819a783c5cb0ae9db8baba6385ac5f"
+      "bytes": 86975,
+      "sha256": "54ec70cbd39f766ef5175194ddb2e86c6089c00a8023d958eb2fc0e95c30b7ef"
     },
     {
       "path": "public/privacy.html",
