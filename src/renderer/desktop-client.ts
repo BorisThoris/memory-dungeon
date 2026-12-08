@@ -137,6 +137,13 @@ const fallbackClient: DesktopApi = {
     async recordRunStats(): Promise<void> {
         // No Steam in the browser fallback; the profile keeps its own totals.
     },
+    async uploadLeaderboardRun(): Promise<void> {
+        // No Steam in the browser fallback; the Cloudflare record takes its claims on the results screen.
+    },
+    async getLeaderboard(): Promise<null> {
+        // Null tells the records badge to show the browser's one global record instead.
+        return null;
+    },
     async showGamepadKeyboard(): Promise<boolean> {
         // No Steam keyboard in a browser: the platform's own keyboard (a phone's, say) serves instead.
         return false;

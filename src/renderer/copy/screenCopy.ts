@@ -66,6 +66,22 @@ export const GLOBAL_RECORD_COPY = {
     failed: tr.s('Could not save. Please try again.')
 } as const;
 
+/** The Steam build's boards in the records badge's place (SR-B5, `GlobalRecord.tsx`). */
+export const STEAM_LEADERBOARD_COPY = {
+    label: tr.s('Steam leaderboard'),
+    rank: tr.s('Best scores'),
+    world: tr.s('World'),
+    friends: tr.s('Friends'),
+    tabs: tr.s('Which leaderboard'),
+    loading: tr.s('Reading the leaderboard…'),
+    empty: tr.s('No scores here yet'),
+    emptyHint: tr.s('Finish a run to set the first.'),
+    hint: tr.s('Every finished run ranks on Steam by itself.'),
+    unnamed: tr.s('Steam player'),
+    you: tr.s('You'),
+    rankOf: (rank: string): string => tr`Position ${rank}`
+} as const;
+
 /**
  * The Classic setup sheet: how this run should be played, asked once, in front of the run.
  *

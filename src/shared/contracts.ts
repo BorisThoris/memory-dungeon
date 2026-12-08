@@ -1515,6 +1515,41 @@ export interface SteamRunStats {
     readonly wardenClears: number;
 }
 
+/** A Steam leaderboard (SR-B5, `steam-leaderboards.ts`). */
+export type SteamLeaderboardId = 'bestScore' | 'deepestFloor';
+
+/**
+ * One finished run offered to the Steam leaderboards (SR-B5). It carries the flags that decide
+ * whether it may rank, so main can refuse it (`steamLeaderboardRunEligible`); `runKey` names the
+ * run so a repeated send uploads nothing.
+ */
+export interface SteamLeaderboardRun {
+    readonly runKey: string;
+    readonly score: number;
+    readonly floor: number;
+    readonly testPace: boolean;
+    readonly sharedTable: boolean;
+    readonly practiceMode: boolean;
+    readonly assisted: boolean;
+    readonly debugUsed: boolean;
+    readonly achievementsEnabled: boolean;
+}
+
+export interface SteamLeaderboardRow {
+    readonly rank: number;
+    /** Empty when Steam has not resolved the player's name yet. */
+    readonly name: string;
+    readonly score: number;
+    readonly isPlayer: boolean;
+}
+
+/** One board's world top and the player's friends, as the records badge shows them. */
+export interface SteamLeaderboardView {
+    readonly boardId: SteamLeaderboardId;
+    readonly world: readonly SteamLeaderboardRow[];
+    readonly friends: readonly SteamLeaderboardRow[];
+}
+
 /**
  * Where a text field is, for Steam's floating on-screen keyboard (SR-C3): pixels from the top left
  * of the window's content, already multiplied by the device pixel ratio.
@@ -1581,6 +1616,10 @@ export interface DesktopApi {
     setRichPresence: (state: RichPresenceState) => Promise<void>;
     /** Sends the profile's run totals to Steam stats; fire-and-forget, a no-op outside Steam. */
     recordRunStats: (stats: SteamRunStats) => Promise<void>;
+    /** Offers a finished run to the Steam leaderboards (SR-B5); main decides whether it ranks. A no-op outside Steam. */
+    uploadLeaderboardRun: (run: SteamLeaderboardRun) => Promise<void>;
+    /** A Steam board's world and friends rows; null outside Steam, where the browser record shows instead. */
+    getLeaderboard: (boardId: SteamLeaderboardId) => Promise<SteamLeaderboardView | null>;
     /**
      * Opens Steam's floating keyboard over a text field on a Deck or with a pad plugged in. Resolves
      * whether it was shown; false in a browser, outside Steam, or with a keyboard and mouse.

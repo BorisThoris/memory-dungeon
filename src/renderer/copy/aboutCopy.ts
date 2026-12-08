@@ -106,5 +106,5 @@ export const SOFTWARE_LICENCES: readonly CreditLine[] = [
     { what: 'opentype.js', who: tr.s('Frederik De Bleser and contributors'), note: 'MIT' },
     { what: tr.s('Electron'), who: tr.s('OpenJS Foundation and contributors'), note: tr.s('MIT · desktop build') },
     { what: 'electron-store', who: tr.s('Sindre Sorhus'), note: tr.s('MIT · desktop build') },
-    { what: 'steamworks.js', who: 'ceifa', note: tr.s('MIT · desktop build') }
+    { what: 'steamworks.js', who: 'ceifa, pipelab', note: tr.s('MIT · desktop build') }
 ];

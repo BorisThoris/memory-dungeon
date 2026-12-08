@@ -46,7 +46,9 @@ import type { SteamAdapter } from './steam';
 const fakeSteam = (overrides: Partial<SteamAdapter> = {}): SteamAdapter => ({
     isConnected: () => false,
     isRunningOnSteamDeck: () => false,
+    getLeaderboard: () => Promise.resolve(null),
     recordRunStats: () => {},
+    uploadLeaderboardRun: () => Promise.resolve(false),
     setRichPresence: () => {},
     showGamepadKeyboard: () => Promise.resolve(false),
     unlockAchievement: () => ({ ok: false, reason: 'not_connected' }),
@@ -301,6 +303,43 @@ describe('registerIpcHandlers', () => {
 
         expect(() => handler?.({}, { runsFinished: 4.7, deepestFloor: -3, wardenClears: 'many' })).not.toThrow();
         expect(recordRunStats).toHaveBeenCalledWith({ runsFinished: 4, deepestFloor: 0, wardenClears: 0 });
+        warn.mockRestore();
+    });
+
+    it('hands the leaderboards only a normalized run, and never rejects (SR-B5)', async () => {
+        const uploadLeaderboardRun = vi.fn(() => Promise.reject(new Error('steam went away')));
+        const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+        registerIpcHandlers(() => null, {} as PersistenceService, fakeSteam({ uploadLeaderboardRun }));
+        const handler = electronMocks.handlers.get(IPC_CHANNELS.steamUploadLeaderboardRun);
+
+        await expect(handler?.({}, 'not a run')).resolves.toBeUndefined();
+        expect(uploadLeaderboardRun).not.toHaveBeenCalled();
+        await expect(handler?.({}, { runKey: '7:1', score: 1200.9, floor: 9 })).resolves.toBeUndefined();
+        // Missing flags read as disqualifying: main never trusts the renderer to have said "clean".
+        expect(uploadLeaderboardRun).toHaveBeenCalledWith({
+            runKey: '7:1',
+            score: 1200,
+            floor: 9,
+            testPace: true,
+            sharedTable: true,
+            practiceMode: true,
+            assisted: true,
+            debugUsed: true,
+            achievementsEnabled: false
+        });
+        warn.mockRestore();
+    });
+
+    it('serves only known boards, and null when Steam cannot answer (SR-B5)', async () => {
+        const getLeaderboard = vi.fn(() => Promise.reject(new Error('steam went away')));
+        const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+        registerIpcHandlers(() => null, {} as PersistenceService, fakeSteam({ getLeaderboard }));
+        const handler = electronMocks.handlers.get(IPC_CHANNELS.steamGetLeaderboard);
+
+        await expect(handler?.({}, 'LB_SOMETHING_ELSE')).resolves.toBeNull();
+        expect(getLeaderboard).not.toHaveBeenCalled();
+        await expect(handler?.({}, 'bestScore')).resolves.toBeNull();
+        expect(getLeaderboard).toHaveBeenCalledWith('bestScore');
         warn.mockRestore();
     });
 

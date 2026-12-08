@@ -18,6 +18,18 @@
 .challenge { display: flex; align-items: center; justify-content: center; gap: .8rem; width: 100%; min-height: 44px; padding: .4rem; border: 0; background: transparent; color: var(--margin-gold, #e1ad66); font: inherit; font-size: .8rem; letter-spacing: .1em; cursor: pointer; }
 .challenge:hover { color: var(--margin-fever, #facb8d); background: #e1ad660a; }
 .challenge:focus-visible { outline: 2px solid var(--margin-gold, #e1ad66); outline-offset: 3px; }
+/* The Steam build's boards (SR-B5): World and Friends, a short ranked list in the record's place. */
+.tabs { display: flex; justify-content: center; gap: .4rem; margin-top: .45rem; }
+.tab { min-height: 44px; min-width: 6rem; padding: .3rem .9rem; border: 1px solid transparent; border-radius: 3px; background: transparent; color: var(--margin-paper-dim, #bab6b6); font: inherit; font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; cursor: pointer; }
+.tab[aria-pressed="true"] { border-color: var(--margin-rule, #8e7750); color: var(--margin-gold, #e1ad66); }
+.tab:hover { color: var(--margin-fever, #facb8d); }
+.tab:focus-visible { outline: 2px solid var(--margin-gold, #e1ad66); outline-offset: 2px; }
+.board { margin: .5rem 0 0; padding: 0; list-style: none; text-align: left; }
+.board li { display: grid; grid-template-columns: 2.6rem minmax(0, 1fr) auto; align-items: baseline; gap: .6rem; padding: .2rem .35rem; border-bottom: 1px solid #8e775033; }
+.board .boardSelf { background: #e1ad6614; color: var(--margin-gold, #e1ad66); }
+.boardRank { color: var(--margin-paper-dim, #bab6b6); font-size: .8rem; font-variant-numeric: lining-nums tabular-nums; text-align: right; }
+.boardName { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--margin-heading-font, Georgia, serif); font-size: 1.05rem; }
+.boardScore { font-family: var(--margin-heading-font, Georgia, serif); font-size: 1.05rem; font-variant-numeric: lining-nums tabular-nums; }
 @media (max-height: 450px) and (min-width: 500px) {
     .badge { margin-top: .6rem; padding: .45rem .75rem 0; }
     .champion { margin-top: .2rem; min-height: 2.3rem; }
@@ -25,6 +37,8 @@
     .challengeHint { margin-top: .3rem; font-size: .85rem; }
     .rank h2 { font-size: .75rem; }
     .crown { width: 1.6rem; height: 1.2rem; }
+    .tabs { margin-top: .2rem; }
+    .board li { padding-block: .05rem; }
 }
 .form { display: grid; gap: .8rem; max-width: 30rem; margin-inline: auto; }
 .score { font-family: var(--font-display, Georgia, serif); font-size: clamp(2rem, 7vw, 3.5rem); color: var(--margin-paper, #eee4d2); margin: 0; }

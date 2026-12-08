@@ -69,6 +69,12 @@ Node.js, V8 and their dependencies. Their notices ship beside the game's exe:
 `steam_api64.dll` is redistributed from the Steamworks SDK under the Steamworks SDK Access
 Agreement (Valve Corporation), through `steamworks.js`.
 
+## steamworks.js
+
+The game binds Steam through `@pipelab/steamworks.js` (MIT, Quentin Goinaud), a fork of
+`steamworks.js` by ceifa: Copyright (c) 2022 Gabriel Francisco Dos Santos, MIT licence. The fork's
+licence file below names only its own author; the original notice is kept here.
+
 ## Packages
 
 The production dependency tree of the game's code, with each package's own licence text.
@@ -1270,12 +1276,12 @@ ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR
 IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 ```
 
-### steamworks.js 0.4.0 (MIT)
+### steamworks.js 0.12.2 (MIT, published as `@pipelab/steamworks.js`)
 
 ```text
 MIT License
 
-Copyright (c) 2022 Gabriel Francisco Dos Santos
+Copyright (c) 2026-present Quentin GOINAUD
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -1647,7 +1653,7 @@ The above copyright notice and this permission notice shall be included in all c
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 
-### undici-types 7.12.0 (MIT)
+### undici-types 7.18.2 (MIT)
 
 ```text
 MIT License

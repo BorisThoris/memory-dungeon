@@ -5,22 +5,76 @@ import { fetchGlobalRecord, submitGlobalRecord, type GlobalRecord, type GlobalRe
 import { reject } from '../records/playerNames.mjs';
 import OverlayModal from './OverlayModal';
 import styles from './GlobalRecord.module.css';
-import { GLOBAL_RECORD_COPY as COPY } from '../copy/screenCopy';
+import { GLOBAL_RECORD_COPY as COPY, STEAM_LEADERBOARD_COPY as STEAM } from '../copy/screenCopy';
+import type { SteamLeaderboardId, SteamLeaderboardView } from '../../shared/contracts';
 
+const Crown = () => <svg className={styles.crown} viewBox="0 0 40 30" fill="none" aria-hidden="true">
+    <path d="m5 9 7 5 8-10 8 10 7-5-4 15H9L5 9Z M10 28h20" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
+    <path d="m20 13 3 4-3 4-3-4 3-4Z" fill="currentColor" />
+</svg>;
+
+/**
+ * The Steam build's board (SR-B5): `undefined` while main is asked, `null` outside Steam (the
+ * browser's one global record shows instead), else the board's world and friends rows.
+ */
+const useSteamBoard = (boardId: SteamLeaderboardId): SteamLeaderboardView | null | undefined => {
+    const [view, setView] = useState<SteamLeaderboardView | null | undefined>();
+    useEffect(() => {
+        let alive = true;
+        const settle = (next: SteamLeaderboardView | null): void => { if (alive) setView(next); };
+        try {
+            const asked = desktopClient.getLeaderboard?.(boardId);
+            if (asked) void asked.then(settle, () => settle(null));
+            else settle(null);
+        } catch { settle(null); }
+        return () => { alive = false; };
+    }, [boardId]);
+    return view;
+};
+
+const SteamBoardBadge = ({ view, onChallenge }: { view: SteamLeaderboardView; onChallenge: () => void }) => {
+    const [tab, setTab] = useState<'world' | 'friends'>('world');
+    const rows = view[tab];
+    return <section className={styles.badge} aria-label={STEAM.label} data-testid="steam-leaderboard">
+        <div className={styles.rank}><Crown /><h2>{STEAM.rank}</h2></div>
+        <div className={styles.tabs} role="group" aria-label={STEAM.tabs}>
+            {(['world', 'friends'] as const).map(id => <button key={id} type="button" className={styles.tab} aria-pressed={tab === id}
+                onClick={() => { setTab(id); }}>{STEAM[id]}</button>)}
+        </div>
+        {rows.length === 0
+            ? <p className={styles.empty}>{STEAM.empty}</p>
+            : <ol className={styles.board}>
+                {rows.map(row => <li key={`${row.rank}:${row.name}:${row.isPlayer}`} className={row.isPlayer ? styles.boardSelf : undefined}>
+                    <span className={styles.boardRank} aria-label={STEAM.rankOf(row.rank.toLocaleString())}>{row.rank.toLocaleString()}</span>
+                    <span className={styles.boardName} translate="no">{row.isPlayer ? STEAM.you : row.name || STEAM.unnamed}</span>
+                    <span className={styles.boardScore}>{row.score.toLocaleString()}</span>
+                </li>)}
+            </ol>}
+        <p className={styles.challengeHint}>{rows.length === 0 ? STEAM.emptyHint : STEAM.hint}</p>
+        <button className={styles.challenge} type="button" onClick={onChallenge}>{COPY.challenge}<span aria-hidden="true">↗</span></button>
+    </section>;
+};
+
+/** The records badge on the menu: Steam's boards on the Steam build, the one global record anywhere else. */
 export const GlobalRecordBadge = ({ onChallenge }: { onChallenge: () => void }) => {
+    const steam = useSteamBoard('bestScore');
+    if (steam) return <SteamBoardBadge view={steam} onChallenge={onChallenge} />;
+    return <WorldRecordBadge onChallenge={onChallenge} waiting={steam === undefined} />;
+};
+
+/** The browser's single global record (the Cloudflare worker). `waiting`: still finding out whether this is Steam. */
+const WorldRecordBadge = ({ onChallenge, waiting }: { onChallenge: () => void; waiting: boolean }) => {
     const [record, setRecord] = useState<GlobalRecord | null | undefined>();
     const [offline, setOffline] = useState(false);
     useEffect(() => {
+        if (waiting) return;
         let alive = true;
         void fetchGlobalRecord().then(({ record: row }) => { if (alive) setRecord(row); }, () => { if (alive) setOffline(true); });
         return () => { alive = false; };
-    }, []);
+    }, [waiting]);
     return <section className={styles.badge} aria-label={COPY.label}>
         <div className={styles.rank}>
-            <svg className={styles.crown} viewBox="0 0 40 30" fill="none" aria-hidden="true">
-                <path d="m5 9 7 5 8-10 8 10 7-5-4 15H9L5 9Z M10 28h20" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
-                <path d="m20 13 3 4-3 4-3-4 3-4Z" fill="currentColor" />
-            </svg>
+            <Crown />
             <h2>{COPY.rank}</h2>
         </div>
         <div className={styles.champion} aria-live="polite">
@@ -64,6 +118,10 @@ const useGamepadKeyboard = (): ((field: HTMLInputElement) => void) => {
     };
 };
 
+const onSteam = async (): Promise<boolean> => {
+    try { return (await desktopClient.isSteamConnected?.()) === true; } catch { return false; }
+};
+
 export const GlobalRecordResult = ({ score, resultKey, eligible = true, evidence }: { score: number; resultKey: string; eligible?: boolean; evidence?: GlobalRecordEvidence }) => {
     const [open, setOpen] = useState(false);
     const [record, setRecord] = useState<GlobalRecord | null>(null);
@@ -76,7 +134,10 @@ export const GlobalRecordResult = ({ score, resultKey, eligible = true, evidence
         let alive = true;
         setOpen(false);setOutcome(null);setError('');setName('');
         if (eligible && Number.isSafeInteger(score) && score > 0) {
-            void fetchGlobalRecord().then(({ record: row }) => {
+            // On Steam the run has already gone to the Steam boards (SR-B5): no name to claim, no browser record.
+            void onSteam().then(steam => steam ? null : fetchGlobalRecord()).then(response => {
+                if (!response) return;
+                const row = response.record;
                 if (!alive) return;
                 setRecord(row);
                 if (score > (row?.score ?? 0)) setOpen(true);

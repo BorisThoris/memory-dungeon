@@ -260,7 +260,11 @@ const registerAppProtocol = (): void => {
  */
 const steamBuildAppId = app.isPackaged ? mainSteamAppId() : undefined;
 const steamRelaunching =
-    prepareSteamBeforeReady({ appId: steamBuildAppId, isPackaged: app.isPackaged }) === 'relaunching_through_steam';
+    prepareSteamBeforeReady({
+        appId: steamBuildAppId,
+        isPackaged: app.isPackaged,
+        appendSwitch: (name) => app.commandLine.appendSwitch(name)
+    }) === 'relaunching_through_steam';
 if (steamRelaunching) {
     app.exit(0);
 }

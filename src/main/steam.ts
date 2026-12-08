@@ -8,6 +8,10 @@
  *   started outside Steam through Steam, and `electronEnableSteamOverlay` appends its GPU switches. Both must run
  *   before `app.whenReady()`: a switch appended after ready does nothing, so the overlay never drew (SR-A2, SR-A3).
  *
+ * - **Leaderboards** (SR-B5): `steam-leaderboards.ts`. They are why the package is the fork
+ *   `@pipelab/steamworks.js` 0.12.2, installed under the name `steamworks.js` (a yarn alias), so this
+ *   import, the test mocks and the packaging paths stay as they were for 0.4.0.
+ *
  * Non-Steam dev builds and web renderer use the mock adapter via preload (`desktopClient`); no Steam install required.
  */
 import * as steamworks from 'steamworks.js';
@@ -16,12 +20,16 @@ import type {
     AchievementUnlockResult,
     GamepadKeyboardRequest,
     RichPresenceState,
+    SteamLeaderboardId,
+    SteamLeaderboardRun,
+    SteamLeaderboardView,
     SteamRunStats
 } from '../shared/contracts';
 import { richPresencePairs } from '../shared/rich-presence';
 import { steamRunStatEntries } from '../shared/steam-stats';
 import { STEAM_ACHIEVEMENT_API_NAME } from '../shared/steam-achievement-api-names';
 import { parseSteamAppId } from './steam-app-id';
+import { createSteamLeaderboards, type SteamLeaderboardClient } from './steam-leaderboards';
 
 export interface SteamAdapter {
     isConnected(): boolean;
@@ -43,12 +51,21 @@ export interface SteamAdapter {
      * it was shown and never rejects.
      */
     showGamepadKeyboard(request: GamepadKeyboardRequest): Promise<boolean>;
+    /**
+     * Uploads an eligible run to the leaderboards, once per run (SR-B5). Resolves whether anything
+     * was sent; never rejects. Off in the demo flavour.
+     */
+    uploadLeaderboardRun(run: SteamLeaderboardRun): Promise<boolean>;
+    /** A board's world and friends rows; null when Steam is not connected. Never rejects. */
+    getLeaderboard(boardId: SteamLeaderboardId): Promise<SteamLeaderboardView | null>;
 }
 
 const createMockSteamAdapter = (): SteamAdapter => ({
     isConnected: () => false,
     isRunningOnSteamDeck: () => false,
+    getLeaderboard: () => Promise.resolve(null),
     recordRunStats: () => {},
+    uploadLeaderboardRun: () => Promise.resolve(false),
     setRichPresence: () => {},
     showGamepadKeyboard: () => Promise.resolve(false),
     unlockAchievement: () => ({ ok: false, reason: 'not_connected' })
@@ -84,8 +101,17 @@ export interface SteamBeforeReadyOptions {
     appId: number | undefined;
     /** `app.isPackaged`: a dev run with an app id set must not relaunch itself through Steam. */
     isPackaged: boolean;
+    /**
+     * `app.commandLine.appendSwitch`. steamworks.js 0.4.0's overlay step also turned off direct
+     * composition; the fork's does not, so this step appends that switch itself to keep the overlay
+     * drawing exactly as it did.
+     */
+    appendSwitch: (name: string) => void;
     steam?: SteamBootstrapApi;
 }
+
+/** The switch steamworks.js 0.4.0's `electronEnableSteamOverlay` appended and the fork dropped. */
+export const STEAM_OVERLAY_EXTRA_SWITCHES = ['disable-direct-composition'] as const;
 
 export type SteamBeforeReadyOutcome = 'not_steam_build' | 'relaunching_through_steam' | 'ready';
 
@@ -101,6 +127,7 @@ export type SteamBeforeReadyOutcome = 'not_steam_build' | 'relaunching_through_s
 export const prepareSteamBeforeReady = ({
     appId,
     isPackaged,
+    appendSwitch,
     steam = steamworks
 }: SteamBeforeReadyOptions): SteamBeforeReadyOutcome => {
     if (appId === undefined || !isPackaged) {
@@ -115,6 +142,7 @@ export const prepareSteamBeforeReady = ({
     }
     try {
         steam.electronEnableSteamOverlay();
+        for (const name of STEAM_OVERLAY_EXTRA_SWITCHES) appendSwitch(name);
     } catch (error) {
         console.warn('[steam] overlay switches could not be applied', error);
     }
@@ -143,8 +171,14 @@ export const createSteamAdapter = (options: SteamAdapterOptions = {}): SteamAdap
             console.warn('[steam] Steam Deck check failed; treating this as a desktop', error);
         }
 
+        const leaderboards = createSteamLeaderboards(client as unknown as SteamLeaderboardClient, {
+            enabled: achievementsEnabled
+        });
+
         return {
             isConnected: () => true,
+            getLeaderboard: (boardId) => leaderboards.getBoard(boardId),
+            uploadLeaderboardRun: (run) => leaderboards.uploadRun(run),
             isRunningOnSteamDeck: () => onSteamDeck,
             recordRunStats: (stats) => {
                 if (!achievementsEnabled) {

@@ -97,3 +97,48 @@ describe('one global high score', () => {
         showGamepadKeyboard.mockRestore();
     });
 });
+
+describe('the Steam boards in the record badge\'s place (SR-B5)', () => {
+    const view = {
+        boardId: 'bestScore' as const,
+        world: [
+            { rank: 1, name: 'Ada', score: 90_000, isPlayer: false },
+            { rank: 2, name: '', score: 4200, isPlayer: false }
+        ],
+        friends: [{ rank: 14, name: 'Me', score: 1200, isPlayer: true }]
+    };
+
+    it('shows the world board, then the friends board, and never asks the browser record', async () => {
+        const getLeaderboard = vi.spyOn(desktopClient, 'getLeaderboard').mockResolvedValue(view);
+        render(<GlobalRecordBadge onChallenge={vi.fn()} />);
+        const board = await screen.findByTestId('steam-leaderboard');
+        expect(getLeaderboard).toHaveBeenCalledWith('bestScore');
+        expect(board).toHaveTextContent('Ada');
+        // A name Steam has not resolved yet reads as a placeholder, never blank.
+        expect(board).toHaveTextContent('Steam player');
+        fireEvent.click(screen.getByRole('button', { name: 'Friends' }));
+        expect(screen.getByRole('button', { name: 'Friends' })).toHaveAttribute('aria-pressed', 'true');
+        expect(board).toHaveTextContent('You');
+        expect(board).not.toHaveTextContent('Ada');
+        expect(fetchGlobalRecord).not.toHaveBeenCalled();
+        getLeaderboard.mockRestore();
+    });
+
+    it('says so when a board is empty', async () => {
+        const getLeaderboard = vi.spyOn(desktopClient, 'getLeaderboard').mockResolvedValue({ boardId: 'bestScore', world: [], friends: [] });
+        render(<GlobalRecordBadge onChallenge={vi.fn()} />);
+        expect(await screen.findByText('No scores here yet')).toBeVisible();
+        getLeaderboard.mockRestore();
+    });
+
+    it('offers no name claim on Steam: the run already went to the boards', async () => {
+        const isSteamConnected = vi.spyOn(desktopClient, 'isSteamConnected').mockResolvedValue(true);
+        vi.mocked(fetchGlobalRecord).mockResolvedValue({ record });
+        render(<GlobalRecordResult score={9999} resultKey="steam" />);
+        await waitFor(() => expect(isSteamConnected).toHaveBeenCalled());
+        await Promise.resolve();
+        expect(fetchGlobalRecord).not.toHaveBeenCalled();
+        expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+        isSteamConnected.mockRestore();
+    });
+});

@@ -5,8 +5,10 @@ import {
     renderAchievementRows,
     renderRichPresenceRows,
     renderRichPresenceVdf,
+    renderLeaderboardRows,
     renderStatRows
 } from '../../scripts/steam-partner-config';
+import { STEAM_LEADERBOARDS } from './steam-leaderboards';
 import { STEAM_STAT_API_NAME } from './steam-stats';
 import { ACHIEVEMENT_BY_ID } from './achievements';
 import { ACHIEVEMENT_IDS } from './save-data';
@@ -16,6 +18,16 @@ import { STEAM_ACHIEVEMENT_API_NAME } from './steam-achievement-api-names';
 import type { GameMode } from './contracts';
 
 const GAME_MODES: GameMode[] = ['endless'];
+
+describe('the leaderboard rows (SR-B5)', () => {
+    it('lists every board the game uploads to, with its sort and display type', () => {
+        const rendered = renderLeaderboardRows();
+        for (const board of STEAM_LEADERBOARDS) {
+            expect(rendered).toContain(`| ${board.apiName} | ${board.displayName} | Descending | Numeric |`);
+        }
+        expect(new Set(STEAM_LEADERBOARDS.map((board) => board.apiName)).size).toBe(STEAM_LEADERBOARDS.length);
+    });
+});
 
 describe('the Partner-site rows', () => {
     it('lists every achievement the game can award', () => {
