@@ -72,14 +72,14 @@ export const STEAM_LEADERBOARD_COPY = {
     rank: tr.s('Best scores'),
     world: tr.s('World'),
     friends: tr.s('Friends'),
-    tabs: tr.s('Which board'),
-    loading: tr.s('Reading the board…'),
+    tabs: tr.s('Which leaderboard'),
+    loading: tr.s('Reading the leaderboard…'),
     empty: tr.s('No scores here yet'),
     emptyHint: tr.s('Finish a run to set the first.'),
     hint: tr.s('Every finished run ranks on Steam by itself.'),
     unnamed: tr.s('Steam player'),
     you: tr.s('You'),
-    rankOf: (rank: string): string => tr`Rank ${rank}`
+    rankOf: (rank: string): string => tr`Position ${rank}`
 } as const;
 
 /**
