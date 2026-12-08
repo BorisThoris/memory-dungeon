@@ -84,6 +84,11 @@ export interface RelicPoolHook {
     readonly comboLinks?: (before: RunState, ctx: Omit<PoolMatchContext, 'extraLinks' | 'clears'>) => number;
     /** On a missed turn, before a relic forgives it and before the bank charges it. */
     readonly onMiss?: (run: RunState, ctx: PoolMissContext) => RunState;
+    /**
+     * A miss this relic forgives whole (Scout's Cord, rules 117): the run with the free miss counted and the trigger
+     * recorded, or null to let it be charged. Asked before the rules-109 relics forgive it (`relicMissWaiver`).
+     */
+    readonly waiveMiss?: (before: RunState, after: RunState) => RunState | null;
     /** What a miss charges (Lead Apron): given what it charges so far, return the new figure (at least 1). Pure. */
     readonly missCost?: (before: RunState, after: RunState, charged: number) => number;
     /**

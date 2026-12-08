@@ -72,7 +72,10 @@ export const RELIC_RARITY: Readonly<Partial<Record<RelicId, { rarity: RelicRarit
     hot_streak: { rarity: 'uncommon', why: 'A purse that answers Fever and a cost at Fever: a risk piece for players who hold their combo.' },
     blood_price: { rarity: 'rare', why: 'Gold for misses made with a combo standing: a greed piece that softens a broken combo, never a life.' },
     mend_thread: { rarity: 'common', why: 'A life back after a bad run of misses: a plain recovery piece.' },
-    clean_sweep: { rarity: 'common', why: 'Gold for a clean floor: a small purse for careful play.' }
+    clean_sweep: { rarity: 'common', why: 'Gold for a clean floor: a small purse for careful play.' },
+    // Rules 117 (`relic-pool-wayfinding.ts`).
+    compass_needle: { rarity: 'common', why: 'A light keyed to where the player opens a turn: the partner, when the board’s lines put it there.' },
+    scouts_cord: { rarity: 'common', why: 'Free misses while a floor is being scouted: a plain mercy piece with a choice in it.' }
 };
 
 /**
@@ -140,7 +143,9 @@ export const RELIC_WORKS_WITH: Readonly<Partial<Record<RelicId, readonly RelicTa
     hot_streak: ['combo', 'hoard'],
     blood_price: ['combo'],
     mend_thread: ['mercy'],
-    clean_sweep: ['combo', 'hoard']
+    clean_sweep: ['combo', 'hoard'],
+    compass_needle: ['sight'],
+    scouts_cord: ['mercy']
 };
 
 /** The held relic `id` works with first, in the order the run holds them, or null. A held relic works with none: it is not offered. */

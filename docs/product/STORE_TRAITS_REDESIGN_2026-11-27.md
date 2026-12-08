@@ -751,3 +751,94 @@ These are listed as pre-existing. Only the readied relic's bar is judged here.
   ```
 
   Each run took about 4-5 minutes at 6 jobs, with the VM's load average 28-36.
+
+
+## Two new relics at rules 117, 2026-12-08
+
+The competitor gap (`COMPETITOR_GAPS_2026-12-08.md`, sections 3 and 4) asks the pool to grow with new rule-bending
+relics, since readying the held-back ones failed (the two sections above). Two new relics were built behind a new rules
+gate, `GAME_RULES_VERSION` 117, in `src/shared/relic-pool-wayfinding.ts`. Each is a mechanic block
+(`src/mechanics/compass_needle`, `src/mechanics/scouts_cord`). Rules 116 and older never shelve, gift or fire either:
+a replay hash of 8 players x 12 seeds x 24 floors at rules 116 is identical before and after the change.
+
+- **Designs.** A first brainstorm came from the local model (Qwen3.8 27B through the `local-llm` MCP), held to ST-4's
+  rules: act on knowledge, mistakes or the board's rules, not on gold; no random light (Chalk Mark, Whisper Coin and the
+  Spyglass measured useless); visible on the board. Three candidates were shortlisted:
+  - **Compass Needle** (knowledge, common). When the first card of a turn shares a row or a column with its partner, the
+    partner lights until the next flip. It is the one card that decides the turn, shown at the moment it is picked, and
+    only where the board's lines put it. No floor limit, like the Cartographer's Pin. Skipped for a Flurry's taps in the
+    study, where every face shows.
+    Known behaviour, not guarded: a Zone's close replays its turns through `flipTile` (`zone-rules.ts`), so each replayed
+    turn's first card can light its partner too. Those turns are already decided, so the light only shows, and a small
+    part of the measured gain may come from what the informed players see in it.
+  - **Scout's Cord** (mistakes, common). Until the first match after a floor's study, a miss costs nothing, two a floor.
+    It bends when a miss starts to count: the opening of a floor is free to explore. A pair grabbed in a Flurry (made
+    while the study's clock runs) does not close it. It forgives before Second Wind (`poolMissWaiver` in `miss-bank.ts`).
+  - The third (from the brainstorm's Gravedigger's Spade, Plumb Line and Tally Stick) was judged weaker than these two
+    and not built.
+- **Soak.** The informed players see the Needle's light (`memory.see`). While the Cord is open they scout: they turn
+  unknown cards rather than take a pair they already know (`informedFirst` in `run-soak.ts`). Invariant: a Needle light
+  is a card with a partner on its row or column, read on the board as the action began; a Zone's replayed turns are
+  skipped, since earlier replayed turns change the board under them.
+- **Hall.** Two rooms for the Needle (`compass-needle`, `compass-needle-every-turn`). The Cord is held back, so its block
+  names where it is checked (`relic-pool-wayfinding.test.ts`).
+
+**Relic value** (`yarn soak --relic-value --include-held --relics=compass_needle,scouts_cord --choice=off`, 200 paired
+seeds, cap 60 floors; floors gained when gifted at the first stop with the store off; base 31337 / base 777001):
+
+| Relic | informed-average | informed-careful | R9 (median payback, paid) |
+|---|---|---|---|
+| Compass Needle | +1.55 [0.81, 2.27] / +0.95 [0.34, 1.55] | +3.57 [1.89, 5.25] / +5.97 [4.08, 7.91] | 1 floor, 100%: pass |
+| Scout's Cord | +0.50 [-0.22, 1.22] / +0.26 [-0.51, 1.03] | +1.14 [-0.57, 2.90] / +1.91 [0.39, 3.40] | 5 (average) and 8-9 (careful) floors, 74-78%: FAIL |
+
+For scale, on base 31337: Mend Thread +0.93 / +1.34 and the Cartographer's Pin +0.72 / +1.39 (average / careful).
+Limited to two lights a floor, the Needle gained only +0.67 / +0.23 on base 31337: the careful player spent it on
+partners it already knew. So it has no limit.
+
+**Store ablation** (`yarn soak --ablate-store --ready=<id>`, 200 paired seeds, the two informed players; base 31337 /
+base 1000003). Store on minus store off, floors:
+
+| Readied | informed-average | informed-careful |
+|---|---|---|
+| baseline (the nine) | +4.70 [3.77, 5.67] / +5.33 [4.34, 6.39] | +8.14 [6.19, 10.24] / +9.45 [7.51, 11.46] |
+| + Compass Needle | +4.62 [3.64, 5.68] / +5.33 [4.38, 6.30] | +8.52 [6.47, 10.69] / +10.13 [8.10, 12.21] |
+| + Scout's Cord | +4.33 [3.40, 5.27] / +4.67 [3.68, 5.68] | +8.73 [6.76, 10.85] / +8.62 [6.84, 10.38] |
+
+The candidate's store-on run against the baseline's, paired by seed: the Needle -0.08 / -0.01 (average) and +0.38 /
++0.68 (careful); the Cord -0.38 / -0.66 and +0.58 / -0.83. Every interval spans 0. The store-off arm is the same run,
+seed by seed, in every configuration. 0 invariant violations. G8 (pairs left with no half remembered at the turn’s start) moves by a point at most: with the Needle 17% / 18%
+(average) and 16% / 16% (careful), against the baseline’s 17% / 17% and 16% / 16%.
+
+**Pick share** (R14, first purchases in the `normal` arm; N = 22 shelvable, bar 2.27% to 25%):
+
+| Readied | informed-average | informed-careful | Offered / affordable / bought (average, careful) |
+|---|---|---|---|
+| Compass Needle | 7% / 9% | 7% / 8% | 173-374 / 88-126 / 61-97 |
+| Scout's Cord | 4% / 3% | 3% / 3% | 188-326 / 87-127 / 30-40 |
+
+**Decision: the Compass Needle goes on the shelf; the Scout's Cord is built and held back.**
+
+- **Compass Needle: passes.** It gains floors for both players on both bases (pooled +2.56 [1.62, 3.50] and +3.46
+  [2.48, 4.49]), pays back in a median 1 floor, keeps the store's gain within the baseline's interval, and takes 7-9% of
+  first purchases. `WAYFINDING_POOL_READY` = `['compass_needle']`; the shelf grows from 21 to 22 at rules 117.
+- **Scout's Cord: fails.** Its pick share is within the bars, and it does not hurt the store. But its floors for the
+  average player are not separable from 0 on either base, and it fails R9: a player who remembers the study takes a
+  match before the Cord's misses come, so a quarter of holders never use it. It stays built, held back, with these
+  numbers, like the held-back relics above. A shape that might pass: a Cord that stays open for the first N turns
+  rather than until the first match.
+- **On the shelf.** The Needle has its painting for the stop (ST-7): a brass compass from the local Z-Image-Turbo batch
+  (`relics.zimage.manifest.json`, seed 71210, take c03 in `relics.zimage.picks.json`). The rules bump reseeds every
+  floor schedule, so the ledger notes that quote the census got a rules-117 line each.
+- **In the browser.** Both Needle rooms boot into play (`e2e/test-hall.spec.ts`, headless WebGL), and turning the G in
+  `/?hallRoom=compass-needle` lights its partner on screen with no page error. The light reads the board's own
+  `columns`, the same field the renderer lays the cards by, so a row or column in the rules is one on screen.
+- **Survival.** `yarn gate:warden-reach` passes at rules 117 (10% misses: median floor 40, 97 Warden clears; 15%: median 40).
+- **Reproduce.**
+
+  ```
+  yarn soak --relic-value --include-held --relics=compass_needle,scouts_cord --choice=off --seeds=200 --seed-base=<31337|777001> --players=informed-average,informed-careful
+  yarn soak --ablate-store --seeds=200 --seed-base=<31337|1000003> [--pick-shares | --ready=compass_needle | --ready=scouts_cord]
+  ```
+
+  The ablations were run from a frozen copy of the tree with `WAYFINDING_POOL_READY` empty, so the baseline is the nine.
+  Each run took 3-4 minutes at 6 jobs, with the VM's load average 17-22.

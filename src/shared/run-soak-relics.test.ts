@@ -226,7 +226,8 @@ describe('the relic-value instruments (R7, R9, R14)', () => {
             expect(stops.length).toBeGreaterThan(0);
             for (const stop of stops) {
                 expect(['gate', 'living_dungeon', 'deep', 'abyss', 'endless']).toContain(stop.act);
-                for (const id of [...stop.bought, ...stop.passed]) expect(stop.shelf).toContain(id);
+                // The shelf is the one the stop opened with; the planned buyer may reroll it (rules 113) and buy from the new one.
+                for (const id of [...(buyer === 'planned' ? [] : stop.bought), ...stop.passed]) expect(stop.shelf).toContain(id);
                 expect(stop.bought.filter((id) => stop.passed.includes(id))).toEqual([]);
                 // The choosing buyers take one relic a stop at most; the value buyer the dearest-valued it could afford.
                 if (buyer !== 'planned') expect(stop.bought.length).toBeLessThanOrEqual(1);
@@ -257,9 +258,9 @@ describe('the relic-value instruments (R7, R9, R14)', () => {
  * report's store-off runs alone. The shelf and the shipped ready set must come out exactly as they went in.
  */
 describe('the relic-value report, held-back relics', () => {
-    it('names the eleven relics ST-4 holds back, none of them on a shelf', () => {
+    it('names the twelve held-back relics (ST-4’s eleven and the rules-117 Scout’s Cord), none of them on a shelf', () => {
         expect([...heldBackRelics()].sort()).toEqual(
-            ['chalk_mark', 'clean_sweep', 'conduit_lens', 'cornerstone', 'echo_bell', 'echo_drum', 'heavy_mallet', 'keystone', 'spyglass', 'stasis_seal', 'whisper_coin'].sort()
+            ['chalk_mark', 'clean_sweep', 'conduit_lens', 'cornerstone', 'echo_bell', 'echo_drum', 'heavy_mallet', 'keystone', 'scouts_cord', 'spyglass', 'stasis_seal', 'whisper_coin'].sort()
         );
         const shelf = storeRelicPool();
         for (const id of heldBackRelics()) expect(shelf, id).not.toContain(id);
@@ -276,7 +277,7 @@ describe('the relic-value report, held-back relics', () => {
         const during = await withRelicsReady(heldBackRelics(), () => ({ ready: heldBackRelics().length, given: gift() }));
         expect(during).toEqual({ ready: 0, given: 1 });
         expect([...RELIC_POOL_READY].sort()).toEqual(before);
-        expect(heldBackRelics()).toHaveLength(11);
+        expect(heldBackRelics()).toHaveLength(12);
     }, censusTimeout(300_000));
 });
 

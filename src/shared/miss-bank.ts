@@ -9,7 +9,7 @@ import { relicRank, gildedChainGold } from './run-relic-rules';
 import { relicMissWaiver } from './relic-decide-rules';
 import { applyLongLookMiss, recordDeepPocketsPaid } from './relic-rework-rules';
 import { applyFrenzyDialChain, gamblersPurseExtraCost } from './relic-streak-rules';
-import { onPoolChainLink, onPoolMiss, poolMissCost } from './relic-pool-rules';
+import { onPoolChainLink, onPoolMiss, poolMissCost, poolMissWaiver } from './relic-pool-rules';
 import { mendThreadLife } from './relic-pool-risk';
 import { recordRelicTrigger } from './relic-trigger-log';
 
@@ -224,15 +224,18 @@ export const applyMissBudget = (before: RunState, turned: RunState): RunState =>
     // (Lead Apron), and the pool's relics answer the miss before a relic forgives it or the bank charges it.
     const chargedBase = Math.max(1, runNonNegativeInteger(after.stats.tries) - runNonNegativeInteger(before.stats.tries));
     const charged = poolMissCost(before, after, chargedBase);
-    const struck = onPoolMiss(before, after, { chargedBase, charged, forgiven: relicMissWaiver(before, after) !== null });
+    const struck = onPoolMiss(before, after, { chargedBase, charged, forgiven: missWaiver(before, after) !== null });
     return chargeMiss(before, struck, charged);
 };
+
+/** A relic that forgives this miss whole: a pool relic's (`poolMissWaiver`, rules 117's Scout's Cord) first, then the rules-109 relics'. */
+const missWaiver = (before: RunState, after: RunState): RunState | null => poolMissWaiver(before, after) ?? relicMissWaiver(before, after);
 
 /** The rest of `applyMissBudget` on a missed turn: forgiven, charged to the bank, or the run's end. */
 const chargeMiss = (before: RunState, after: RunState, charged: number): RunState => {
     // Rules 109 (`relic-decide-rules.ts`): a relic that forgives this miss takes it before the bank does, so it
     // saves the run even on an empty bank.
-    const forgiven = relicMissWaiver(before, after);
+    const forgiven = missWaiver(before, after);
     if (forgiven) {
         return forgiven;
     }

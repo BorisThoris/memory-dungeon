@@ -47,5 +47,8 @@ export const RELIC_POOL_GLYPHS: Readonly<Record<RelicPoolId, ReactElement>> = {
     hot_streak: token(GOLD, line('M20 10 C26 17 25 22 22 25 C23 21 20 19 19 17 C18 21 14 23 16 28 C10 24 13 15 20 10 Z', BLOOD, 1.6)),
     blood_price: token(GOLD, <path d="M20 11 C24 17 26 21 26 24 C26 28 23 30 20 30 C17 30 14 28 14 24 C14 21 16 17 20 11 Z" fill={BLOOD} stroke={INK} strokeOpacity="0.6" strokeWidth="1" />),
     mend_thread: token(PARCHMENT, <g>{line('M12 28 C16 20 22 26 26 14', BLOOD, 1.8)}<rect fill={INK} height="2" rx="1" transform="rotate(-50 26 14)" width="9" x="22" y="13" /></g>),
-    clean_sweep: token(PARCHMENT, line('M24 11 L17 23 M13 22 L21 26 L17 30 L11 27 Z', GOLD_DARK, 2))
+    clean_sweep: token(PARCHMENT, line('M24 11 L17 23 M13 22 L21 26 L17 30 L11 27 Z', GOLD_DARK, 2)),
+    // Rules 117, the wayfinding family: a needle across a dial, and a knotted cord.
+    compass_needle: token(PARCHMENT, <g><circle cx="20" cy="20" fill="none" r="9" stroke={GOLD_DARK} strokeWidth="1.6" /><path d="M20 12 L22.5 20 L20 28 L17.5 20 Z" fill={BLOOD} stroke={INK} strokeOpacity="0.6" strokeWidth="1" /></g>),
+    scouts_cord: token(PARCHMENT, <g>{line('M11 14 C16 12 18 20 20 20 C22 20 24 28 29 26', GOLD_DARK, 2)}<circle cx="20" cy="20" fill={INK} r="2.2" /></g>)
 };

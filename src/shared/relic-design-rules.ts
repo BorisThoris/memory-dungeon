@@ -109,7 +109,10 @@ export const RELIC_DESIGN_FROM_114: Readonly<Partial<Record<RelicId, RelicDesign
     hot_streak: { actsOn: 'gold', chance: false, downside: 'gamble', gamble: { winPerLoss: 3, offeredOnStreak: true } },
     blood_price: { actsOn: 'gold', chance: false },
     mend_thread: { actsOn: 'lives', chance: false },
-    clean_sweep: { actsOn: 'gold', chance: false }
+    clean_sweep: { actsOn: 'gold', chance: false },
+    // Rules 117, the wayfinding family (`relic-pool-wayfinding.ts`): never shelved or held on older rules.
+    compass_needle: { actsOn: 'knowledge', chance: false },
+    scouts_cord: { actsOn: 'mistakes', chance: false }
 };
 
 /** A relic's design on the run's rules (the current rules when none is given). */

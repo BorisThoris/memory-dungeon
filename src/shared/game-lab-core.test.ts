@@ -54,7 +54,8 @@ describe('game lab', () => {
     it('plays a turn whole or not at all: a frozen card refuses it and leaves no half turn', () => {
         // Seed 42 opens in the frost realm: this first-turn miss leaves the tide cards frozen (a first-turn match does not),
         // among them the second card turned.
-        const session = startLabSession({ seed: 42 });
+        // Pinned to rules 116: the deal is the rules version's, and rules 117 (the wayfinding relics) deals seed 42 another board.
+        const session = startLabSession({ seed: 42, rulesVersion: 116 });
         actOnSessionAll(session, [{ study: true }, { turn: [0, 1] }]);
         expect(session.run.stats.tries).toBe(1);
         const before = JSON.stringify(session.run);

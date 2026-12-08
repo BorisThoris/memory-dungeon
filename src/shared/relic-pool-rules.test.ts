@@ -22,6 +22,7 @@ import {
     RELIC_POOL_HOOKS,
     RELIC_POOL_IDS,
     RELIC_POOL_READY,
+    relicPoolFromFor,
     RELIC_POOL_REWORKS,
     relicPool,
     relicPoolBody,
@@ -29,6 +30,7 @@ import {
     relicPoolOffered,
     relicPoolReworks
 } from './relic-pool-rules';
+import { WAYFINDING_POOL_FROM } from './relic-pool-wayfinding';
 import { relicDesign } from './relic-design-rules';
 import { isRelicId, relicText } from './run-relic-rules';
 import { rollStoreStock } from './run-store-rules';
@@ -91,15 +93,18 @@ describe('the relic pool seam (rules 114)', () => {
          * The eleven held back (built, hall-walked, not offered) were measured useless or negative by the R7 flags, or
          * diluting the store's gain (200-seed store ablations, `docs/product/STORE_TRAITS_REDESIGN_2026-11-27.md`).
          */
-        expect([...RELIC_POOL_READY].sort()).toEqual(['blood_price', 'bone_heart', 'cartographers_pin', 'cinder_heart', 'conduit_coil', 'hot_streak', 'lead_apron', 'mend_thread', 'stasis_anchor']);
+        expect([...RELIC_POOL_READY].filter((id) => relicPoolFromFor(id) === RELIC_POOL_FROM).sort()).toEqual(['blood_price', 'bone_heart', 'cartographers_pin', 'cinder_heart', 'conduit_coil', 'hot_streak', 'lead_apron', 'mend_thread', 'stasis_anchor']);
+        // Rules 117 (`relic-pool-wayfinding.ts`): the Compass Needle, behind its own gate; the Scout's Cord is held back.
+        expect([...RELIC_POOL_READY].filter((id) => relicPoolFromFor(id) > RELIC_POOL_FROM).sort()).toEqual(['compass_needle']);
+        for (const id of ['compass_needle', 'scouts_cord'] as const) expect(relicPoolFromFor(id), id).toBe(WAYFINDING_POOL_FROM);
         const hooked = RELIC_POOL_HOOKS.map((hook) => hook.id);
         expect(new Set(hooked).size, 'one hook per relic').toBe(hooked.length);
         expect(hooked.sort()).toEqual([...RELIC_POOL_IDS, ...RELIC_POOL_REWORKS].sort());
         for (const id of RELIC_POOL_READY) expect(hooked.includes(id), id).toBe(true);
     });
 
-    it('reserves all eighteen roster relics, each a relic id with a family, a rarity, tags and a design', () => {
-        expect(RELIC_POOL_IDS).toHaveLength(18);
+    it('reserves all eighteen roster relics and the two of rules 117, each a relic id with a family, a rarity, tags and a design', () => {
+        expect(RELIC_POOL_IDS).toHaveLength(20);
         expect(Object.keys(RELIC_POOL_FAMILY).sort()).toEqual([...RELIC_POOL_IDS].sort());
         for (const id of RELIC_POOL_IDS) {
             expect(isRelicId(id), id).toBe(true);
@@ -112,6 +117,7 @@ describe('the relic pool seam (rules 114)', () => {
         expect(families.filter((family) => family === 'trait')).toHaveLength(8);
         expect(families.filter((family) => family === 'board')).toHaveLength(6);
         expect(families.filter((family) => family === 'risk')).toHaveLength(4);
+        expect(families.filter((family) => family === 'wayfinding')).toHaveLength(2);
     });
 
     it('prices each by its rarity and says it in one clause (R4)', () => {
@@ -128,7 +134,8 @@ describe('the relic pool seam (rules 114)', () => {
 
     it('shelves exactly the ready pool relics at rules 114 and none at rules 113, and offers one only once ready', () => {
         expect(storeRelicPool(RELIC_POOL_FROM - 1).filter((id) => id in RELIC_POOL_FAMILY)).toEqual([]);
-        expect(storeRelicPool(RELIC_POOL_FROM).filter((id) => id in RELIC_POOL_FAMILY).sort()).toEqual(RELIC_POOL_IDS.filter((id) => RELIC_POOL_READY.has(id)).sort());
+        expect(storeRelicPool(RELIC_POOL_FROM).filter((id) => id in RELIC_POOL_FAMILY).sort()).toEqual(RELIC_POOL_IDS.filter((id) => RELIC_POOL_READY.has(id) && relicPoolFromFor(id) === RELIC_POOL_FROM).sort());
+        expect(storeRelicPool(WAYFINDING_POOL_FROM).filter((id) => id in RELIC_POOL_FAMILY).sort()).toEqual(RELIC_POOL_IDS.filter((id) => RELIC_POOL_READY.has(id)).sort());
         const ready = new Set<RelicId>(['heavy_mallet']);
         expect(relicPoolOffered('heavy_mallet', RELIC_POOL_FROM, new Set<RelicId>())).toBe(false);
         expect(relicPoolOffered('heavy_mallet', RELIC_POOL_FROM, ready)).toBe(true);
