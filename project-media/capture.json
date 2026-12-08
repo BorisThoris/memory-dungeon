@@ -1,6 +1,6 @@
 {
   "slug": "memory-dungeon",
-  "capturedAt": "2026-12-08T17:39:25.588Z",
+  "capturedAt": "2026-12-08T19:03:57.688Z",
   "source": "deployment",
   "url": "https://memory-dungeon-git.pages.dev/",
   "recipe": {
@@ -41,68 +41,59 @@
       "file": "card.jpg",
       "width": 1600,
       "height": 900,
-      "bytes": 103911,
+      "bytes": 176787,
       "status": "captured",
       "stats": {
-        "mean": 22,
-        "std": 11,
-        "dark": 0,
+        "mean": 24,
+        "std": 14,
+        "dark": 0.162,
         "light": 0,
-        "colours": 12
-      },
-      "skipped": [
-        "optional step skipped (leave the studio splash): locator.click: Timeout 10000ms exceeded."
-      ]
+        "colours": 18
+      }
     },
     {
       "profile": "desktop",
       "file": "desktop.jpg",
       "width": 1440,
       "height": 900,
-      "bytes": 101757,
+      "bytes": 167251,
       "status": "captured",
       "stats": {
-        "mean": 23,
-        "std": 12,
-        "dark": 0,
+        "mean": 25,
+        "std": 15,
+        "dark": 0.119,
         "light": 0,
-        "colours": 11
-      },
-      "skipped": [
-        "optional step skipped (leave the studio splash): locator.click: Timeout 10000ms exceeded."
-      ]
+        "colours": 23
+      }
     },
     {
       "profile": "mobile",
       "file": "mobile.jpg",
       "width": 430,
       "height": 932,
-      "bytes": 58670,
+      "bytes": 63153,
       "status": "captured",
       "stats": {
-        "mean": 27,
-        "std": 19,
-        "dark": 0.01,
+        "mean": 26,
+        "std": 18,
+        "dark": 0.022,
         "light": 0,
-        "colours": 24
-      },
-      "skipped": [
-        "optional step skipped (leave the studio splash): locator.click: Timeout 10000ms exceeded."
-      ]
+        "colours": 28
+      }
     },
     {
       "profile": "full",
       "file": "full.jpg",
       "width": 1440,
       "height": 900,
-      "bytes": 88407,
+      "bytes": 140326,
       "status": "captured",
       "stats": {
-        "mean": 23,
-        "std": 12,
-        "dark": 0,
+        "mean": 25,
+        "std": 15,
+        "dark": 0.119,
         "light": 0,
-        "colours": 10
+        "colours": 20
       },
       "skipped": [
         "optional step skipped (leave the studio splash): locator.click: Timeout 10000ms exceeded."
@@ -113,14 +104,14 @@
       "file": "og.jpg",
       "width": 1200,
       "height": 630,
-      "bytes": 86975,
+      "bytes": 133577,
       "status": "captured",
       "stats": {
-        "mean": 23,
-        "std": 12,
-        "dark": 0,
+        "mean": 26,
+        "std": 14,
+        "dark": 0.134,
         "light": 0,
-        "colours": 9
+        "colours": 16
       },
       "skipped": [
         "optional step skipped (leave the studio splash): locator.click: Timeout 10000ms exceeded."
