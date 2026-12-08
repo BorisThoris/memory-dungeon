@@ -3,13 +3,13 @@
   "generator": "scripts/ai-repo-model.mjs",
   "repository": {
     "name": "memory-dungeon",
-    "trackedFileCount": 3797,
-    "codeFileCount": 1602,
-    "exportedSymbolCount": 5245,
+    "trackedFileCount": 3799,
+    "codeFileCount": 1604,
+    "exportedSymbolCount": 5268,
     "contentItemCount": 16,
     "mechanicCount": 95,
     "stateFieldCount": 181,
-    "relationshipCount": 14739
+    "relationshipCount": 14773
   },
   "inventory": [
     {
@@ -1419,8 +1419,8 @@
     {
       "path": "docs/product/STEAM_RELEASE_PLAN_2026-11-27.md",
       "category": "documentation",
-      "bytes": 25387,
-      "sha256": "962054c0468d90ccbae453b418c67000cd819103300c11e4e668278f34a0f366"
+      "bytes": 26046,
+      "sha256": "4235aca95c9394f339f6e216f42d413168aa5034aec903eae444372b35632e35"
     },
     {
       "path": "docs/product/STEAM_ROLLBACK.md",
@@ -2589,8 +2589,8 @@
     {
       "path": "docs/STEAM_READINESS.md",
       "category": "documentation",
-      "bytes": 11830,
-      "sha256": "40d1ed3b8c887b21e7783a84dd3ffe06e8f513f329b8a726d7db4f4fc0454722"
+      "bytes": 13659,
+      "sha256": "bdb947a43dedec8878a4cc3ecc0f7743b6d7ef17d8be2d363c0fa1363484a6c7"
     },
     {
       "path": "docs/steam/steam-launch-plan.md",
@@ -2674,7 +2674,7 @@
       "path": "docs/system-diagrams/README.md",
       "category": "documentation",
       "bytes": 33563,
-      "sha256": "5102be6ab292920cb1c2af43e33b421b782c3aecd0f6354b6effa81ea888401c"
+      "sha256": "ed0244cd267c6ef44a5e9f1fceba6fa2e52d0468fd22f31819fda0dd81e11328"
     },
     {
       "path": "docs/THESIS_THE_ADDICTIVE_LOOP.md",
@@ -4713,8 +4713,8 @@
     {
       "path": "package.json",
       "category": "configuration",
-      "bytes": 36470,
-      "sha256": "38cf8c29f82a92b46cffbf282551af17e8785091fa8044f9f1bfbc195664c4f5"
+      "bytes": 36498,
+      "sha256": "28162f213556835d2da5bf9c138359c69a0054b887c3ba459c70c391092ff996"
     },
     {
       "path": "packages/notifications/package.json",
@@ -4905,8 +4905,8 @@
     {
       "path": "public/og-image.jpg",
       "category": "asset",
-      "bytes": 86954,
-      "sha256": "35b9b59316e2df17833105b61c90274e7bcbb25bac2c066b695605d54bc55ce3"
+      "bytes": 87016,
+      "sha256": "ef850e0ae2e2a2c18349bb6c04f1eda650fec7c69b670f8a8e1f0673e367bec7"
     },
     {
       "path": "public/privacy.html",
@@ -6363,8 +6363,8 @@
     {
       "path": "scripts/steam-partner-config.ts",
       "category": "script",
-      "bytes": 4706,
-      "sha256": "d2998f5ac4eaf282e6a8ac6151b13d5d0faa4ce9c31b55408fa52df70ebda622"
+      "bytes": 5870,
+      "sha256": "124a2e3a9cb884ec19747c7e7962f4b854b1a2e38631305f642295bc2fea5fc3"
     },
     {
       "path": "scripts/store-action-reachability.ts",
@@ -6405,8 +6405,8 @@
     {
       "path": "scripts/third-party-notices.mjs",
       "category": "script",
-      "bytes": 8007,
-      "sha256": "564e19c9772261f0a2187e70f230b6069602c9764286dafb51f90e2eac9ff3d6"
+      "bytes": 8297,
+      "sha256": "757164b56b207113d902b9e2ee218f638bb38ea43c9998660b70f86dd626cdac"
     },
     {
       "path": "scripts/typecheck.mjs",
@@ -6561,20 +6561,20 @@
     {
       "path": "src/main/index.ts",
       "category": "source",
-      "bytes": 12104,
-      "sha256": "a326431f91f3c9d7b53e9b31bf22048daa304817cab583f6b467e867d04074c3"
+      "bytes": 12192,
+      "sha256": "370d4f188c681279908490330ea0cb3f5d3bc9d27718b60f145d5715a809bc9e"
     },
     {
       "path": "src/main/ipc.test.ts",
       "category": "test",
-      "bytes": 11867,
-      "sha256": "9555350ffba8c558f342d5983bc220e649af64faf637b2fb007f3280ad3c3178"
+      "bytes": 13915,
+      "sha256": "1a258ff2866677f3609babcaf93d9e563295e71a28067a928d9813ab03c8474b"
     },
     {
       "path": "src/main/ipc.ts",
       "category": "source",
-      "bytes": 10489,
-      "sha256": "6ab955d1dc22bef5d2f861e2d6378fb7851e9a1b15f973e5dc728fd0264acb1a"
+      "bytes": 11860,
+      "sha256": "557f448bac0eacae125fe285c4e5af6ae67723176a811ab1eac08bb1482bb9c4"
     },
     {
       "path": "src/main/persistence-write-error.test.ts",
@@ -6679,16 +6679,22 @@
       "sha256": "1f06b8fae979feba6a4c042175c2c6e1b1e9fc2853f1d6c2635b26e5f285d88f"
     },
     {
+      "path": "src/main/steam-leaderboards.ts",
+      "category": "source",
+      "bytes": 6979,
+      "sha256": "8d94651455bc6cdbee94c8eebbc78b809751eeb295114300e02bb7cc306b5f08"
+    },
+    {
       "path": "src/main/steam.test.ts",
       "category": "test",
-      "bytes": 11398,
-      "sha256": "2c52b3028e83e6011fceb85665c91b5caa4aa19ce9ff864ab24f2c04279f6b32"
+      "bytes": 20225,
+      "sha256": "acb65fc95f176e853ea7f2f799b9d36ae2d1fd855669b2679741562d09a429dd"
     },
     {
       "path": "src/main/steam.ts",
       "category": "source",
-      "bytes": 9821,
-      "sha256": "0a02cf34fb88ac405bed58ff414eef4f544de54227f2f615ab3923f7283741db"
+      "bytes": 11668,
+      "sha256": "6a04a115bc17a1579312438a90f15bf54dc7c990a820a08a5482505c77d7a9cb"
     },
     {
       "path": "src/main/window-bounds.test.ts",
@@ -7533,8 +7539,8 @@
     {
       "path": "src/preload/index.ts",
       "category": "source",
-      "bytes": 1780,
-      "sha256": "fd56f6bf8d14ab4f0c2e714d82f5835ae59e5941c28f1ae6635a8e7934b3e013"
+      "bytes": 1982,
+      "sha256": "3f16098f3df7608745cb8461b58f0ece3ca6841957dbe54a432c0ae36420258f"
     },
     {
       "path": "src/renderer/a11y/focusables.test.ts",
@@ -12891,20 +12897,20 @@
     {
       "path": "src/renderer/components/GlobalRecord.module.css",
       "category": "source",
-      "bytes": 3796,
-      "sha256": "52ed1cfab9cc0a0cd7b7c53c066fffa20052b2d57bebba938da96a3177af58e3"
+      "bytes": 5362,
+      "sha256": "8adc639c5f12093c002b612b5c5c562ceb7c04e3911a7b66a3a5390793942a2e"
     },
     {
       "path": "src/renderer/components/GlobalRecord.test.tsx",
       "category": "test",
-      "bytes": 6790,
-      "sha256": "947aab19d313ca791718cb2e654cce6fab846066c638e20d775b3fbb217bc351"
+      "bytes": 9136,
+      "sha256": "55718cf4a4eac57ce9a9f4423d8e22c16aefcc356136de018db1317b3e02e3e6"
     },
     {
       "path": "src/renderer/components/GlobalRecord.tsx",
       "category": "source",
-      "bytes": 7111,
-      "sha256": "dc25ad357f9b48b599e67bf7314f3aae9bdcf4f5a52d5d288a941343744fa940"
+      "bytes": 10629,
+      "sha256": "1cea9e8a755f551e8a6b10bb00e866de6cff1710dfb99cd673df1188fdd1c38a"
     },
     {
       "path": "src/renderer/components/goldRain.test.ts",
@@ -14913,8 +14919,8 @@
     {
       "path": "src/renderer/copy/aboutCopy.ts",
       "category": "source",
-      "bytes": 6493,
-      "sha256": "a8edaf71e172e18964a424f365967ef082e0fb92ee5aee138ed6cce3dbc91acb"
+      "bytes": 6502,
+      "sha256": "1e496edbc0290fa3b6c44af62cb9a2ca56a7d1fa76b67ce7f48aa8eef378ea25"
     },
     {
       "path": "src/renderer/copy/anchorBeat.test.ts",
@@ -15339,8 +15345,8 @@
     {
       "path": "src/renderer/copy/screenCopy.ts",
       "category": "source",
-      "bytes": 5293,
-      "sha256": "9a2f14fe05191f2c108011bc98a6300066ea93d55de11e218b20662052faa017"
+      "bytes": 5905,
+      "sha256": "25bb49ea6f2dc469e316c40122aa14e07952cd1a28e9dd325d9f7933083baca4"
     },
     {
       "path": "src/renderer/copy/settingsHints.ts",
@@ -15429,8 +15435,8 @@
     {
       "path": "src/renderer/desktop-client.ts",
       "category": "source",
-      "bytes": 6532,
-      "sha256": "1eab4dd3c55671cabad6d71576253df114d32974c6b3ca18452b6ccf44b3d499"
+      "bytes": 6857,
+      "sha256": "3dd3478307a2b236c42e475e41c5d1553ac96fb8610439ffb278209ae9470e62"
     },
     {
       "path": "src/renderer/desktop.d.ts",
@@ -16383,14 +16389,14 @@
     {
       "path": "src/renderer/store/runResolutionController.test.ts",
       "category": "test",
-      "bytes": 21802,
-      "sha256": "580b3081eee1b519e7031480b2b60751470a5f68e541fa1284fe96385504dcfb"
+      "bytes": 23524,
+      "sha256": "46194bca8aa75ca82a79480670a49564d055d2a2d14b26a92964ab117be7fdb7"
     },
     {
       "path": "src/renderer/store/runResolutionController.ts",
       "category": "source",
-      "bytes": 14710,
-      "sha256": "363ad14862d440fe584ef3ac7603df08bcece186966d69f72272df9ecd3c7c3e"
+      "bytes": 14961,
+      "sha256": "d825b9fc5228b983088ae7ec8aea6d3657dccfca6608a11171776f57ceef6841"
     },
     {
       "path": "src/renderer/store/runStartExecutor.test.ts",
@@ -16485,8 +16491,8 @@
     {
       "path": "src/renderer/store/steamRunStats.ts",
       "category": "source",
-      "bytes": 680,
-      "sha256": "d2a671aeb8d3cfefba702e72c2d167298fb1b3a6fe49daf759546185b2899f42"
+      "bytes": 2392,
+      "sha256": "c7a31d91afc718ba4da59cdc303f4cd9db4c94406aa00d1cb50824a7aca3f13b"
     },
     {
       "path": "src/renderer/store/storeActionReachability.test.ts",
@@ -16539,8 +16545,8 @@
     {
       "path": "src/renderer/store/useAppStore.ts",
       "category": "source",
-      "bytes": 45681,
-      "sha256": "2935beccbc7cb2d64e9813a8503ff0b51846260f3e197de393f59c18916ecefc"
+      "bytes": 45764,
+      "sha256": "61efef865b7f276ac9041b9c44cd357f187bfbdf454763494b737db0db4b8849"
     },
     {
       "path": "src/renderer/styles/App.module.css",
@@ -17433,8 +17439,8 @@
     {
       "path": "src/shared/contracts.ts",
       "category": "source",
-      "bytes": 81010,
-      "sha256": "4c9659f89d00babcd37b54e977baf574c23e861bb785c4228b3d6c28c3f67267"
+      "bytes": 82616,
+      "sha256": "9873cd15eebde35249aaa043e07e97a915f06c423bfa1ca18a7d16c581eec220"
     },
     {
       "path": "src/shared/control-label-ambiguity.test.ts",
@@ -18327,8 +18333,8 @@
     {
       "path": "src/shared/ipc-channels.ts",
       "category": "source",
-      "bytes": 2646,
-      "sha256": "cf94fd60b388c08a7b2ebac41f13c8c8fa641d3eb6939c2580838a65ea191070"
+      "bytes": 2986,
+      "sha256": "591d18c7c2b7d486e7cb12345e4e46f9e044eb0b590f89d70a52b69965b13d2e"
     },
     {
       "path": "src/shared/keeper-rules.test.ts",
@@ -19843,10 +19849,16 @@
       "sha256": "ef3e24ab053424f737327ef7e01589b162b8ceece1e5a18f5ab2fddcef75ab24"
     },
     {
+      "path": "src/shared/steam-leaderboards.ts",
+      "category": "source",
+      "bytes": 4925,
+      "sha256": "64c9b094ce7c9dccedce1cbd9fbc892a90eb7927f90a1462145be42272277c7c"
+    },
+    {
       "path": "src/shared/steam-partner-config.test.ts",
       "category": "test",
-      "bytes": 3835,
-      "sha256": "afa0a5dd8cf98487b8e8912bfe0338685ffce36742f35fa53acd6220ae658094"
+      "bytes": 4403,
+      "sha256": "2042bd327d32d0fa8464f76cf8118b93e25c6c79bd8c50687550394295e1f8c2"
     },
     {
       "path": "src/shared/steam-rich-presence-tokens.ts",
@@ -22737,8 +22749,8 @@
     {
       "path": "THIRD_PARTY_NOTICES.md",
       "category": "other",
-      "bytes": 87686,
-      "sha256": "6be008a95ac6f8510eaae1d4fcd7afe3e84856c29882967215bd11339a858964"
+      "bytes": 87977,
+      "sha256": "34dec8ef17505dce34ff6b3a4f1132525796badcab535ef2d37f2771499e10fc"
     },
     {
       "path": "tsconfig.e2e.json",
@@ -22791,8 +22803,8 @@
     {
       "path": "yarn.lock",
       "category": "other",
-      "bytes": 322502,
-      "sha256": "6bcbf918e834e484a3b1dd1876ccc2bac96536656dd6fab3d046ab4cc19acc03"
+      "bytes": 322543,
+      "sha256": "dddc148a597c3a634a5820917ee5afdf1cfcb7d2c0795c49f028410e51a72981"
     }
   ],
   "files": [
@@ -23006,7 +23018,7 @@
       "path": "src/main/index.ts",
       "layer": "main",
       "role": "production",
-      "lineCount": 310,
+      "lineCount": 314,
       "imports": [
         "file:src/main/app-protocol.ts",
         "file:src/main/build-identity.ts",
@@ -23030,7 +23042,7 @@
       "path": "src/main/ipc.test.ts",
       "layer": "main",
       "role": "test",
-      "lineCount": 284,
+      "lineCount": 323,
       "imports": [
         "file:src/main/ipc.ts",
         "file:src/main/persistence.ts",
@@ -23047,7 +23059,7 @@
       "path": "src/main/ipc.ts",
       "layer": "main",
       "role": "production",
-      "lineCount": 250,
+      "lineCount": 281,
       "imports": [
         "file:src/main/persistence.ts",
         "file:src/main/steam.ts",
@@ -23055,6 +23067,7 @@
         "file:src/shared/contracts.ts",
         "file:src/shared/desktop-api-boundary.ts",
         "file:src/shared/ipc-channels.ts",
+        "file:src/shared/steam-leaderboards.ts",
         "file:src/shared/steam-stats.ts"
       ],
       "exports": [
@@ -23329,11 +23342,31 @@
       ]
     },
     {
+      "id": "file:src/main/steam-leaderboards.ts",
+      "path": "src/main/steam-leaderboards.ts",
+      "layer": "main",
+      "role": "production",
+      "lineCount": 160,
+      "imports": [
+        "file:src/shared/contracts.ts",
+        "file:src/shared/steam-leaderboards.ts"
+      ],
+      "exports": [
+        "symbol:src/main/steam-leaderboards.ts#createSteamLeaderboards",
+        "symbol:src/main/steam-leaderboards.ts#STEAM_LEADERBOARD_CACHE_MS",
+        "symbol:src/main/steam-leaderboards.ts#SteamLeaderboardClient",
+        "symbol:src/main/steam-leaderboards.ts#SteamLeaderboardEntry",
+        "symbol:src/main/steam-leaderboards.ts#SteamLeaderboards",
+        "symbol:src/main/steam-leaderboards.ts#SteamLeaderboardsOptions"
+      ],
+      "testedBy": []
+    },
+    {
       "id": "file:src/main/steam.test.ts",
       "path": "src/main/steam.test.ts",
       "layer": "main",
       "role": "test",
-      "lineCount": 269,
+      "lineCount": 448,
       "imports": [
         "file:src/main/steam.ts"
       ],
@@ -23345,9 +23378,10 @@
       "path": "src/main/steam.ts",
       "layer": "main",
       "role": "production",
-      "lineCount": 228,
+      "lineCount": 262,
       "imports": [
         "file:src/main/steam-app-id.ts",
+        "file:src/main/steam-leaderboards.ts",
         "file:src/shared/contracts.ts",
         "file:src/shared/rich-presence.ts",
         "file:src/shared/steam-achievement-api-names.ts",
@@ -23356,6 +23390,7 @@
       "exports": [
         "symbol:src/main/steam.ts#createSteamAdapter",
         "symbol:src/main/steam.ts#prepareSteamBeforeReady",
+        "symbol:src/main/steam.ts#STEAM_OVERLAY_EXTRA_SWITCHES",
         "symbol:src/main/steam.ts#SteamAdapter",
         "symbol:src/main/steam.ts#SteamAdapterOptions",
         "symbol:src/main/steam.ts#SteamBeforeReadyOptions",
@@ -25595,7 +25630,7 @@
       "path": "src/preload/index.ts",
       "layer": "preload",
       "role": "production",
-      "lineCount": 28,
+      "lineCount": 30,
       "imports": [
         "file:src/shared/automation-seam.ts",
         "file:src/shared/contracts.ts",
@@ -30044,7 +30079,7 @@
       "path": "src/renderer/components/GlobalRecord.test.tsx",
       "layer": "renderer",
       "role": "test",
-      "lineCount": 100,
+      "lineCount": 145,
       "imports": [
         "file:src/renderer/components/GlobalRecord.tsx",
         "file:src/renderer/desktop-client.ts",
@@ -30058,13 +30093,14 @@
       "path": "src/renderer/components/GlobalRecord.tsx",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 120,
+      "lineCount": 181,
       "imports": [
         "file:src/renderer/components/OverlayModal.tsx",
         "file:src/renderer/copy/screenCopy.ts",
         "file:src/renderer/desktop-client.ts",
         "file:src/renderer/hooks/useGamepadNavigation.ts",
-        "file:src/renderer/records/globalRecord.ts"
+        "file:src/renderer/records/globalRecord.ts",
+        "file:src/shared/contracts.ts"
       ],
       "exports": [
         "symbol:src/renderer/components/GlobalRecord.tsx#GlobalRecordBadge",
@@ -37221,7 +37257,7 @@
       "path": "src/renderer/copy/screenCopy.ts",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 103,
+      "lineCount": 119,
       "imports": [
         "file:src/shared/i18n.ts"
       ],
@@ -37230,7 +37266,8 @@
         "symbol:src/renderer/copy/screenCopy.ts#CLASSIC_SETUP_COPY",
         "symbol:src/renderer/copy/screenCopy.ts#CODEX_SCREEN_COPY",
         "symbol:src/renderer/copy/screenCopy.ts#GAME_OVER_LABELS",
-        "symbol:src/renderer/copy/screenCopy.ts#GLOBAL_RECORD_COPY"
+        "symbol:src/renderer/copy/screenCopy.ts#GLOBAL_RECORD_COPY",
+        "symbol:src/renderer/copy/screenCopy.ts#STEAM_LEADERBOARD_COPY"
       ],
       "testedBy": [
         "file:src/renderer/components/ChooseYourPathScreen.test.tsx"
@@ -37470,7 +37507,7 @@
       "path": "src/renderer/desktop-client.ts",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 168,
+      "lineCount": 175,
       "imports": [
         "file:src/shared/contracts.ts",
         "file:src/shared/save-data.ts"
@@ -40040,10 +40077,11 @@
       "path": "src/renderer/store/runResolutionController.test.ts",
       "layer": "renderer",
       "role": "test",
-      "lineCount": 552,
+      "lineCount": 579,
       "imports": [
         "file:src/renderer/store/matchScorePop.ts",
         "file:src/renderer/store/runResolutionController.ts",
+        "file:src/renderer/store/steamRunStats.ts",
         "file:src/shared/contracts.ts",
         "file:src/shared/game-core.ts",
         "file:src/shared/mode-records.ts",
@@ -40058,7 +40096,7 @@
       "path": "src/renderer/store/runResolutionController.ts",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 313,
+      "lineCount": 317,
       "imports": [
         "file:src/renderer/audio/gameSfx.ts",
         "file:src/renderer/store/achievementPersistence.ts",
@@ -40393,16 +40431,21 @@
       "path": "src/renderer/store/steamRunStats.ts",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 17,
+      "lineCount": 51,
       "imports": [
         "file:src/renderer/desktop-client.ts",
         "file:src/shared/contracts.ts",
+        "file:src/shared/pass-and-play-rules.ts",
         "file:src/shared/steam-stats.ts"
       ],
       "exports": [
-        "symbol:src/renderer/store/steamRunStats.ts#publishSteamRunStats"
+        "symbol:src/renderer/store/steamRunStats.ts#publishSteamLeaderboardRun",
+        "symbol:src/renderer/store/steamRunStats.ts#publishSteamRunStats",
+        "symbol:src/renderer/store/steamRunStats.ts#steamLeaderboardRunFrom"
       ],
-      "testedBy": []
+      "testedBy": [
+        "file:src/renderer/store/runResolutionController.test.ts"
+      ]
     },
     {
       "id": "file:src/renderer/store/storeActionReachability.test.ts",
@@ -40560,7 +40603,7 @@
       "path": "src/renderer/store/useAppStore.ts",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 1159,
+      "lineCount": 1160,
       "imports": [
         "file:src/renderer/audio/gameSfx.ts",
         "file:src/renderer/audio/uiSfx.ts",
@@ -43360,7 +43403,7 @@
       "path": "src/shared/contracts.ts",
       "layer": "shared",
       "role": "production",
-      "lineCount": 1585,
+      "lineCount": 1624,
       "imports": [
         "file:src/shared/board-fold-rules.ts",
         "file:src/shared/elemental-loot-rules.ts",
@@ -43468,6 +43511,10 @@
         "symbol:src/shared/contracts.ts#SHIFTING_BOUNTY_MATCH_BONUS",
         "symbol:src/shared/contracts.ts#SHIFTING_WARD_MATCH_PENALTY",
         "symbol:src/shared/contracts.ts#SleepingPair",
+        "symbol:src/shared/contracts.ts#SteamLeaderboardId",
+        "symbol:src/shared/contracts.ts#SteamLeaderboardRow",
+        "symbol:src/shared/contracts.ts#SteamLeaderboardRun",
+        "symbol:src/shared/contracts.ts#SteamLeaderboardView",
         "symbol:src/shared/contracts.ts#SteamRunStats",
         "symbol:src/shared/contracts.ts#SubscreenReturnView",
         "symbol:src/shared/contracts.ts#Tile",
@@ -47109,7 +47156,7 @@
       "path": "src/shared/ipc-channels.ts",
       "layer": "shared",
       "role": "production",
-      "lineCount": 56,
+      "lineCount": 62,
       "imports": [
         "file:src/shared/contracts.ts"
       ],
@@ -52908,17 +52955,42 @@
       "testedBy": []
     },
     {
+      "id": "file:src/shared/steam-leaderboards.ts",
+      "path": "src/shared/steam-leaderboards.ts",
+      "layer": "shared",
+      "role": "production",
+      "lineCount": 98,
+      "imports": [
+        "file:src/shared/contracts.ts"
+      ],
+      "exports": [
+        "symbol:src/shared/steam-leaderboards.ts#isSteamLeaderboardId",
+        "symbol:src/shared/steam-leaderboards.ts#normalizeSteamLeaderboardRun",
+        "symbol:src/shared/steam-leaderboards.ts#STEAM_LEADERBOARD_BY_ID",
+        "symbol:src/shared/steam-leaderboards.ts#STEAM_LEADERBOARD_ROWS",
+        "symbol:src/shared/steam-leaderboards.ts#STEAM_LEADERBOARDS",
+        "symbol:src/shared/steam-leaderboards.ts#SteamLeaderboardDefinition",
+        "symbol:src/shared/steam-leaderboards.ts#steamLeaderboardRow",
+        "symbol:src/shared/steam-leaderboards.ts#steamLeaderboardRunEligible",
+        "symbol:src/shared/steam-leaderboards.ts#steamLeaderboardScores"
+      ],
+      "testedBy": [
+        "file:src/shared/steam-partner-config.test.ts"
+      ]
+    },
+    {
       "id": "file:src/shared/steam-partner-config.test.ts",
       "path": "src/shared/steam-partner-config.test.ts",
       "layer": "shared",
       "role": "test",
-      "lineCount": 88,
+      "lineCount": 100,
       "imports": [
         "file:src/shared/achievements.ts",
         "file:src/shared/contracts.ts",
         "file:src/shared/rich-presence.ts",
         "file:src/shared/save-data.ts",
         "file:src/shared/steam-achievement-api-names.ts",
+        "file:src/shared/steam-leaderboards.ts",
         "file:src/shared/steam-rich-presence-tokens.ts",
         "file:src/shared/steam-stats.ts"
       ],
@@ -55153,24 +55225,24 @@
       "name": "normalizeGamepadKeyboardRequest",
       "kind": "value",
       "file": "src/main/ipc.ts",
-      "line": 32,
-      "endLine": 45
+      "line": 34,
+      "endLine": 47
     },
     {
       "id": "symbol:src/main/ipc.ts#registerIpcHandlers",
       "name": "registerIpcHandlers",
       "kind": "value",
       "file": "src/main/ipc.ts",
-      "line": 64,
-      "endLine": 249
+      "line": 66,
+      "endLine": 280
     },
     {
       "id": "symbol:src/main/ipc.ts#RendererErrorSink",
       "name": "RendererErrorSink",
       "kind": "interface",
       "file": "src/main/ipc.ts",
-      "line": 47,
-      "endLine": 52
+      "line": 49,
+      "endLine": 54
     },
     {
       "id": "symbol:src/main/persistence.ts#PersistenceService",
@@ -55341,60 +55413,116 @@
       "endLine": 10
     },
     {
+      "id": "symbol:src/main/steam-leaderboards.ts#createSteamLeaderboards",
+      "name": "createSteamLeaderboards",
+      "kind": "value",
+      "file": "src/main/steam-leaderboards.ts",
+      "line": 69,
+      "endLine": 159
+    },
+    {
+      "id": "symbol:src/main/steam-leaderboards.ts#STEAM_LEADERBOARD_CACHE_MS",
+      "name": "STEAM_LEADERBOARD_CACHE_MS",
+      "kind": "value",
+      "file": "src/main/steam-leaderboards.ts",
+      "line": 53,
+      "endLine": 53
+    },
+    {
+      "id": "symbol:src/main/steam-leaderboards.ts#SteamLeaderboardClient",
+      "name": "SteamLeaderboardClient",
+      "kind": "interface",
+      "file": "src/main/steam-leaderboards.ts",
+      "line": 30,
+      "endLine": 43
+    },
+    {
+      "id": "symbol:src/main/steam-leaderboards.ts#SteamLeaderboardEntry",
+      "name": "SteamLeaderboardEntry",
+      "kind": "interface",
+      "file": "src/main/steam-leaderboards.ts",
+      "line": 22,
+      "endLine": 27
+    },
+    {
+      "id": "symbol:src/main/steam-leaderboards.ts#SteamLeaderboards",
+      "name": "SteamLeaderboards",
+      "kind": "interface",
+      "file": "src/main/steam-leaderboards.ts",
+      "line": 57,
+      "endLine": 61
+    },
+    {
+      "id": "symbol:src/main/steam-leaderboards.ts#SteamLeaderboardsOptions",
+      "name": "SteamLeaderboardsOptions",
+      "kind": "interface",
+      "file": "src/main/steam-leaderboards.ts",
+      "line": 63,
+      "endLine": 67
+    },
+    {
       "id": "symbol:src/main/steam.ts#createSteamAdapter",
       "name": "createSteamAdapter",
       "kind": "value",
       "file": "src/main/steam.ts",
-      "line": 133,
-      "endLine": 227
+      "line": 161,
+      "endLine": 261
     },
     {
       "id": "symbol:src/main/steam.ts#prepareSteamBeforeReady",
       "name": "prepareSteamBeforeReady",
       "kind": "value",
       "file": "src/main/steam.ts",
-      "line": 101,
-      "endLine": 122
+      "line": 127,
+      "endLine": 150
+    },
+    {
+      "id": "symbol:src/main/steam.ts#STEAM_OVERLAY_EXTRA_SWITCHES",
+      "name": "STEAM_OVERLAY_EXTRA_SWITCHES",
+      "kind": "value",
+      "file": "src/main/steam.ts",
+      "line": 114,
+      "endLine": 114
     },
     {
       "id": "symbol:src/main/steam.ts#SteamAdapter",
       "name": "SteamAdapter",
       "kind": "interface",
       "file": "src/main/steam.ts",
-      "line": 26,
-      "endLine": 46
+      "line": 34,
+      "endLine": 61
     },
     {
       "id": "symbol:src/main/steam.ts#SteamAdapterOptions",
       "name": "SteamAdapterOptions",
       "kind": "interface",
       "file": "src/main/steam.ts",
-      "line": 63,
-      "endLine": 74
+      "line": 80,
+      "endLine": 91
     },
     {
       "id": "symbol:src/main/steam.ts#SteamBeforeReadyOptions",
       "name": "SteamBeforeReadyOptions",
       "kind": "interface",
       "file": "src/main/steam.ts",
-      "line": 82,
-      "endLine": 88
+      "line": 99,
+      "endLine": 111
     },
     {
       "id": "symbol:src/main/steam.ts#SteamBeforeReadyOutcome",
       "name": "SteamBeforeReadyOutcome",
       "kind": "type",
       "file": "src/main/steam.ts",
-      "line": 90,
-      "endLine": 90
+      "line": 116,
+      "endLine": 116
     },
     {
       "id": "symbol:src/main/steam.ts#SteamBootstrapApi",
       "name": "SteamBootstrapApi",
       "kind": "interface",
       "file": "src/main/steam.ts",
-      "line": 77,
-      "endLine": 80
+      "line": 94,
+      "endLine": 97
     },
     {
       "id": "symbol:src/main/window-bounds.ts#captureWindowState",
@@ -61433,16 +61561,16 @@
       "name": "GlobalRecordBadge",
       "kind": "value",
       "file": "src/renderer/components/GlobalRecord.tsx",
-      "line": 10,
-      "endLine": 33
+      "line": 59,
+      "endLine": 63
     },
     {
       "id": "symbol:src/renderer/components/GlobalRecord.tsx#GlobalRecordResult",
       "name": "GlobalRecordResult",
       "kind": "value",
       "file": "src/renderer/components/GlobalRecord.tsx",
-      "line": 67,
-      "endLine": 119
+      "line": 125,
+      "endLine": 180
     },
     {
       "id": "symbol:src/renderer/components/goldRain.ts#buildGoldRain",
@@ -69865,8 +69993,8 @@
       "name": "CLASSIC_SETUP_COPY",
       "kind": "value",
       "file": "src/renderer/copy/screenCopy.ts",
-      "line": 76,
-      "endLine": 102
+      "line": 92,
+      "endLine": 118
     },
     {
       "id": "symbol:src/renderer/copy/screenCopy.ts#CODEX_SCREEN_COPY",
@@ -69891,6 +70019,14 @@
       "file": "src/renderer/copy/screenCopy.ts",
       "line": 40,
       "endLine": 67
+    },
+    {
+      "id": "symbol:src/renderer/copy/screenCopy.ts#STEAM_LEADERBOARD_COPY",
+      "name": "STEAM_LEADERBOARD_COPY",
+      "kind": "value",
+      "file": "src/renderer/copy/screenCopy.ts",
+      "line": 70,
+      "endLine": 83
     },
     {
       "id": "symbol:src/renderer/copy/settingsHints.ts#SETTINGS_FOOTER_HINT",
@@ -70121,16 +70257,16 @@
       "name": "desktopClient",
       "kind": "value",
       "file": "src/renderer/desktop-client.ts",
-      "line": 161,
-      "endLine": 161
+      "line": 168,
+      "endLine": 168
     },
     {
       "id": "symbol:src/renderer/desktop-client.ts#hasDesktopBridge",
       "name": "hasDesktopBridge",
       "kind": "value",
       "file": "src/renderer/desktop-client.ts",
-      "line": 167,
-      "endLine": 167
+      "line": 174,
+      "endLine": 174
     },
     {
       "id": "symbol:src/renderer/desktop-client.ts#UNREADABLE_SAVE_KEY_PREFIX",
@@ -72729,8 +72865,8 @@
       "name": "createRunResolutionController",
       "kind": "value",
       "file": "src/renderer/store/runResolutionController.ts",
-      "line": 95,
-      "endLine": 312
+      "line": 97,
+      "endLine": 316
     },
     {
       "id": "symbol:src/renderer/store/runStartExecutor.ts#executeRunStartRequest",
@@ -73069,12 +73205,28 @@
       "endLine": 7
     },
     {
+      "id": "symbol:src/renderer/store/steamRunStats.ts#publishSteamLeaderboardRun",
+      "name": "publishSteamLeaderboardRun",
+      "kind": "value",
+      "file": "src/renderer/store/steamRunStats.ts",
+      "line": 43,
+      "endLine": 50
+    },
+    {
       "id": "symbol:src/renderer/store/steamRunStats.ts#publishSteamRunStats",
       "name": "publishSteamRunStats",
       "kind": "value",
       "file": "src/renderer/store/steamRunStats.ts",
-      "line": 10,
-      "endLine": 16
+      "line": 11,
+      "endLine": 17
+    },
+    {
+      "id": "symbol:src/renderer/store/steamRunStats.ts#steamLeaderboardRunFrom",
+      "name": "steamLeaderboardRunFrom",
+      "kind": "value",
+      "file": "src/renderer/store/steamRunStats.ts",
+      "line": 25,
+      "endLine": 40
     },
     {
       "id": "symbol:src/renderer/store/suspendedRun.ts#clearSuspendedRun",
@@ -73217,24 +73369,24 @@
       "name": "installRunPutDownTriggers",
       "kind": "value",
       "file": "src/renderer/store/useAppStore.ts",
-      "line": 1142,
-      "endLine": 1154
+      "line": 1143,
+      "endLine": 1155
     },
     {
       "id": "symbol:src/renderer/store/useAppStore.ts#putTheRunDown",
       "name": "putTheRunDown",
       "kind": "value",
       "file": "src/renderer/store/useAppStore.ts",
-      "line": 1120,
-      "endLine": 1133
+      "line": 1121,
+      "endLine": 1134
     },
     {
       "id": "symbol:src/renderer/store/useAppStore.ts#useAppStore",
       "name": "useAppStore",
       "kind": "value",
       "file": "src/renderer/store/useAppStore.ts",
-      "line": 300,
-      "endLine": 1060
+      "line": 301,
+      "endLine": 1061
     },
     {
       "id": "symbol:src/renderer/styles/theme.ts#applyHighContrastToDocument",
@@ -77609,8 +77761,8 @@
       "name": "AchievementUnlockResult",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 1525,
-      "endLine": 1527
+      "line": 1560,
+      "endLine": 1562
     },
     {
       "id": "symbol:src/shared/contracts.ts#BoardPresentationMode",
@@ -77697,8 +77849,8 @@
       "name": "CrashReportSummary",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1533,
-      "endLine": 1538
+      "line": 1568,
+      "endLine": 1573
     },
     {
       "id": "symbol:src/shared/contracts.ts#CURSED_LAST_BONUS_SCORE",
@@ -77737,8 +77889,8 @@
       "name": "DesktopApi",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1551,
-      "endLine": 1584
+      "line": 1586,
+      "endLine": 1623
     },
     {
       "id": "symbol:src/shared/contracts.ts#DisplayMode",
@@ -77881,8 +78033,8 @@
       "name": "GamepadKeyboardRequest",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1515,
-      "endLine": 1522
+      "line": 1550,
+      "endLine": 1557
     },
     {
       "id": "symbol:src/shared/contracts.ts#GameplayCommandJournalEntry",
@@ -78209,16 +78361,16 @@
       "name": "RendererErrorKind",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 1541,
-      "endLine": 1541
+      "line": 1576,
+      "endLine": 1576
     },
     {
       "id": "symbol:src/shared/contracts.ts#RendererErrorReport",
       "name": "RendererErrorReport",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1544,
-      "endLine": 1549
+      "line": 1579,
+      "endLine": 1584
     },
     {
       "id": "symbol:src/shared/contracts.ts#ReplayEndEntryPersisted",
@@ -78387,6 +78539,38 @@
       "file": "src/shared/contracts.ts",
       "line": 101,
       "endLine": 104
+    },
+    {
+      "id": "symbol:src/shared/contracts.ts#SteamLeaderboardId",
+      "name": "SteamLeaderboardId",
+      "kind": "type",
+      "file": "src/shared/contracts.ts",
+      "line": 1512,
+      "endLine": 1512
+    },
+    {
+      "id": "symbol:src/shared/contracts.ts#SteamLeaderboardRow",
+      "name": "SteamLeaderboardRow",
+      "kind": "interface",
+      "file": "src/shared/contracts.ts",
+      "line": 1531,
+      "endLine": 1537
+    },
+    {
+      "id": "symbol:src/shared/contracts.ts#SteamLeaderboardRun",
+      "name": "SteamLeaderboardRun",
+      "kind": "interface",
+      "file": "src/shared/contracts.ts",
+      "line": 1519,
+      "endLine": 1529
+    },
+    {
+      "id": "symbol:src/shared/contracts.ts#SteamLeaderboardView",
+      "name": "SteamLeaderboardView",
+      "kind": "interface",
+      "file": "src/shared/contracts.ts",
+      "line": 1540,
+      "endLine": 1544
     },
     {
       "id": "symbol:src/shared/contracts.ts#SteamRunStats",
@@ -83577,8 +83761,8 @@
       "name": "DESKTOP_IPC_CHANNELS",
       "kind": "value",
       "file": "src/shared/ipc-channels.ts",
-      "line": 24,
-      "endLine": 38
+      "line": 26,
+      "endLine": 42
     },
     {
       "id": "symbol:src/shared/ipc-channels.ts#IPC_CHANNELS",
@@ -83586,15 +83770,15 @@
       "kind": "value",
       "file": "src/shared/ipc-channels.ts",
       "line": 7,
-      "endLine": 21
+      "endLine": 23
     },
     {
       "id": "symbol:src/shared/ipc-channels.ts#IPC_CHANNELS_LEGACY_DESKTOP",
       "name": "IPC_CHANNELS_LEGACY_DESKTOP",
       "kind": "value",
       "file": "src/shared/ipc-channels.ts",
-      "line": 41,
-      "endLine": 55
+      "line": 45,
+      "endLine": 61
     },
     {
       "id": "symbol:src/shared/keeper-rules.ts#applyKeeperTurn",
@@ -93475,6 +93659,78 @@
       "file": "src/shared/steam-achievement-api-names.ts",
       "line": 12,
       "endLine": 44
+    },
+    {
+      "id": "symbol:src/shared/steam-leaderboards.ts#isSteamLeaderboardId",
+      "name": "isSteamLeaderboardId",
+      "kind": "value",
+      "file": "src/shared/steam-leaderboards.ts",
+      "line": 34,
+      "endLine": 35
+    },
+    {
+      "id": "symbol:src/shared/steam-leaderboards.ts#normalizeSteamLeaderboardRun",
+      "name": "normalizeSteamLeaderboardRun",
+      "kind": "value",
+      "file": "src/shared/steam-leaderboards.ts",
+      "line": 46,
+      "endLine": 61
+    },
+    {
+      "id": "symbol:src/shared/steam-leaderboards.ts#STEAM_LEADERBOARD_BY_ID",
+      "name": "STEAM_LEADERBOARD_BY_ID",
+      "kind": "value",
+      "file": "src/shared/steam-leaderboards.ts",
+      "line": 30,
+      "endLine": 32
+    },
+    {
+      "id": "symbol:src/shared/steam-leaderboards.ts#STEAM_LEADERBOARD_ROWS",
+      "name": "STEAM_LEADERBOARD_ROWS",
+      "kind": "value",
+      "file": "src/shared/steam-leaderboards.ts",
+      "line": 43,
+      "endLine": 43
+    },
+    {
+      "id": "symbol:src/shared/steam-leaderboards.ts#STEAM_LEADERBOARDS",
+      "name": "STEAM_LEADERBOARDS",
+      "kind": "value",
+      "file": "src/shared/steam-leaderboards.ts",
+      "line": 25,
+      "endLine": 28
+    },
+    {
+      "id": "symbol:src/shared/steam-leaderboards.ts#SteamLeaderboardDefinition",
+      "name": "SteamLeaderboardDefinition",
+      "kind": "interface",
+      "file": "src/shared/steam-leaderboards.ts",
+      "line": 14,
+      "endLine": 23
+    },
+    {
+      "id": "symbol:src/shared/steam-leaderboards.ts#steamLeaderboardRow",
+      "name": "steamLeaderboardRow",
+      "kind": "value",
+      "file": "src/shared/steam-leaderboards.ts",
+      "line": 92,
+      "endLine": 97
+    },
+    {
+      "id": "symbol:src/shared/steam-leaderboards.ts#steamLeaderboardRunEligible",
+      "name": "steamLeaderboardRunEligible",
+      "kind": "value",
+      "file": "src/shared/steam-leaderboards.ts",
+      "line": 69,
+      "endLine": 76
+    },
+    {
+      "id": "symbol:src/shared/steam-leaderboards.ts#steamLeaderboardScores",
+      "name": "steamLeaderboardScores",
+      "kind": "value",
+      "file": "src/shared/steam-leaderboards.ts",
+      "line": 79,
+      "endLine": 89
     },
     {
       "id": "symbol:src/shared/steam-rich-presence-tokens.ts#RICH_PRESENCE_TOKEN_TEXT",
@@ -105019,6 +105275,42 @@
       "kind": "exports"
     },
     {
+      "id": "exports:src/main/steam-leaderboards.ts->symbol:src/main/steam-leaderboards.ts#createSteamLeaderboards",
+      "source": "file:src/main/steam-leaderboards.ts",
+      "target": "symbol:src/main/steam-leaderboards.ts#createSteamLeaderboards",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/main/steam-leaderboards.ts->symbol:src/main/steam-leaderboards.ts#STEAM_LEADERBOARD_CACHE_MS",
+      "source": "file:src/main/steam-leaderboards.ts",
+      "target": "symbol:src/main/steam-leaderboards.ts#STEAM_LEADERBOARD_CACHE_MS",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/main/steam-leaderboards.ts->symbol:src/main/steam-leaderboards.ts#SteamLeaderboardClient",
+      "source": "file:src/main/steam-leaderboards.ts",
+      "target": "symbol:src/main/steam-leaderboards.ts#SteamLeaderboardClient",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/main/steam-leaderboards.ts->symbol:src/main/steam-leaderboards.ts#SteamLeaderboardEntry",
+      "source": "file:src/main/steam-leaderboards.ts",
+      "target": "symbol:src/main/steam-leaderboards.ts#SteamLeaderboardEntry",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/main/steam-leaderboards.ts->symbol:src/main/steam-leaderboards.ts#SteamLeaderboards",
+      "source": "file:src/main/steam-leaderboards.ts",
+      "target": "symbol:src/main/steam-leaderboards.ts#SteamLeaderboards",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/main/steam-leaderboards.ts->symbol:src/main/steam-leaderboards.ts#SteamLeaderboardsOptions",
+      "source": "file:src/main/steam-leaderboards.ts",
+      "target": "symbol:src/main/steam-leaderboards.ts#SteamLeaderboardsOptions",
+      "kind": "exports"
+    },
+    {
       "id": "exports:src/main/steam.ts->symbol:src/main/steam.ts#createSteamAdapter",
       "source": "file:src/main/steam.ts",
       "target": "symbol:src/main/steam.ts#createSteamAdapter",
@@ -105028,6 +105320,12 @@
       "id": "exports:src/main/steam.ts->symbol:src/main/steam.ts#prepareSteamBeforeReady",
       "source": "file:src/main/steam.ts",
       "target": "symbol:src/main/steam.ts#prepareSteamBeforeReady",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/main/steam.ts->symbol:src/main/steam.ts#STEAM_OVERLAY_EXTRA_SWITCHES",
+      "source": "file:src/main/steam.ts",
+      "target": "symbol:src/main/steam.ts#STEAM_OVERLAY_EXTRA_SWITCHES",
       "kind": "exports"
     },
     {
@@ -115933,6 +116231,12 @@
       "kind": "exports"
     },
     {
+      "id": "exports:src/renderer/copy/screenCopy.ts->symbol:src/renderer/copy/screenCopy.ts#STEAM_LEADERBOARD_COPY",
+      "source": "file:src/renderer/copy/screenCopy.ts",
+      "target": "symbol:src/renderer/copy/screenCopy.ts#STEAM_LEADERBOARD_COPY",
+      "kind": "exports"
+    },
+    {
       "id": "exports:src/renderer/copy/settingsHints.ts->symbol:src/renderer/copy/settingsHints.ts#SETTINGS_FOOTER_HINT",
       "source": "file:src/renderer/copy/settingsHints.ts",
       "target": "symbol:src/renderer/copy/settingsHints.ts#SETTINGS_FOOTER_HINT",
@@ -118315,9 +118619,21 @@
       "kind": "exports"
     },
     {
+      "id": "exports:src/renderer/store/steamRunStats.ts->symbol:src/renderer/store/steamRunStats.ts#publishSteamLeaderboardRun",
+      "source": "file:src/renderer/store/steamRunStats.ts",
+      "target": "symbol:src/renderer/store/steamRunStats.ts#publishSteamLeaderboardRun",
+      "kind": "exports"
+    },
+    {
       "id": "exports:src/renderer/store/steamRunStats.ts->symbol:src/renderer/store/steamRunStats.ts#publishSteamRunStats",
       "source": "file:src/renderer/store/steamRunStats.ts",
       "target": "symbol:src/renderer/store/steamRunStats.ts#publishSteamRunStats",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/store/steamRunStats.ts->symbol:src/renderer/store/steamRunStats.ts#steamLeaderboardRunFrom",
+      "source": "file:src/renderer/store/steamRunStats.ts",
+      "target": "symbol:src/renderer/store/steamRunStats.ts#steamLeaderboardRunFrom",
       "kind": "exports"
     },
     {
@@ -122302,6 +122618,30 @@
       "id": "exports:src/shared/contracts.ts->symbol:src/shared/contracts.ts#SleepingPair",
       "source": "file:src/shared/contracts.ts",
       "target": "symbol:src/shared/contracts.ts#SleepingPair",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/contracts.ts->symbol:src/shared/contracts.ts#SteamLeaderboardId",
+      "source": "file:src/shared/contracts.ts",
+      "target": "symbol:src/shared/contracts.ts#SteamLeaderboardId",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/contracts.ts->symbol:src/shared/contracts.ts#SteamLeaderboardRow",
+      "source": "file:src/shared/contracts.ts",
+      "target": "symbol:src/shared/contracts.ts#SteamLeaderboardRow",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/contracts.ts->symbol:src/shared/contracts.ts#SteamLeaderboardRun",
+      "source": "file:src/shared/contracts.ts",
+      "target": "symbol:src/shared/contracts.ts#SteamLeaderboardRun",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/contracts.ts->symbol:src/shared/contracts.ts#SteamLeaderboardView",
+      "source": "file:src/shared/contracts.ts",
+      "target": "symbol:src/shared/contracts.ts#SteamLeaderboardView",
       "kind": "exports"
     },
     {
@@ -133621,6 +133961,60 @@
       "kind": "exports"
     },
     {
+      "id": "exports:src/shared/steam-leaderboards.ts->symbol:src/shared/steam-leaderboards.ts#isSteamLeaderboardId",
+      "source": "file:src/shared/steam-leaderboards.ts",
+      "target": "symbol:src/shared/steam-leaderboards.ts#isSteamLeaderboardId",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/steam-leaderboards.ts->symbol:src/shared/steam-leaderboards.ts#normalizeSteamLeaderboardRun",
+      "source": "file:src/shared/steam-leaderboards.ts",
+      "target": "symbol:src/shared/steam-leaderboards.ts#normalizeSteamLeaderboardRun",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/steam-leaderboards.ts->symbol:src/shared/steam-leaderboards.ts#STEAM_LEADERBOARD_BY_ID",
+      "source": "file:src/shared/steam-leaderboards.ts",
+      "target": "symbol:src/shared/steam-leaderboards.ts#STEAM_LEADERBOARD_BY_ID",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/steam-leaderboards.ts->symbol:src/shared/steam-leaderboards.ts#STEAM_LEADERBOARD_ROWS",
+      "source": "file:src/shared/steam-leaderboards.ts",
+      "target": "symbol:src/shared/steam-leaderboards.ts#STEAM_LEADERBOARD_ROWS",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/steam-leaderboards.ts->symbol:src/shared/steam-leaderboards.ts#STEAM_LEADERBOARDS",
+      "source": "file:src/shared/steam-leaderboards.ts",
+      "target": "symbol:src/shared/steam-leaderboards.ts#STEAM_LEADERBOARDS",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/steam-leaderboards.ts->symbol:src/shared/steam-leaderboards.ts#SteamLeaderboardDefinition",
+      "source": "file:src/shared/steam-leaderboards.ts",
+      "target": "symbol:src/shared/steam-leaderboards.ts#SteamLeaderboardDefinition",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/steam-leaderboards.ts->symbol:src/shared/steam-leaderboards.ts#steamLeaderboardRow",
+      "source": "file:src/shared/steam-leaderboards.ts",
+      "target": "symbol:src/shared/steam-leaderboards.ts#steamLeaderboardRow",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/steam-leaderboards.ts->symbol:src/shared/steam-leaderboards.ts#steamLeaderboardRunEligible",
+      "source": "file:src/shared/steam-leaderboards.ts",
+      "target": "symbol:src/shared/steam-leaderboards.ts#steamLeaderboardRunEligible",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/steam-leaderboards.ts->symbol:src/shared/steam-leaderboards.ts#steamLeaderboardScores",
+      "source": "file:src/shared/steam-leaderboards.ts",
+      "target": "symbol:src/shared/steam-leaderboards.ts#steamLeaderboardScores",
+      "kind": "exports"
+    },
+    {
       "id": "exports:src/shared/steam-rich-presence-tokens.ts->symbol:src/shared/steam-rich-presence-tokens.ts#RICH_PRESENCE_TOKEN_TEXT",
       "source": "file:src/shared/steam-rich-presence-tokens.ts",
       "target": "symbol:src/shared/steam-rich-presence-tokens.ts#RICH_PRESENCE_TOKEN_TEXT",
@@ -138942,6 +139336,12 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/main/ipc.ts->src/shared/steam-leaderboards.ts",
+      "source": "file:src/main/ipc.ts",
+      "target": "file:src/shared/steam-leaderboards.ts",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/main/ipc.ts->src/shared/steam-stats.ts",
       "source": "file:src/main/ipc.ts",
       "target": "file:src/shared/steam-stats.ts",
@@ -139128,6 +139528,18 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/main/steam-leaderboards.ts->src/shared/contracts.ts",
+      "source": "file:src/main/steam-leaderboards.ts",
+      "target": "file:src/shared/contracts.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/main/steam-leaderboards.ts->src/shared/steam-leaderboards.ts",
+      "source": "file:src/main/steam-leaderboards.ts",
+      "target": "file:src/shared/steam-leaderboards.ts",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/main/steam.test.ts->src/main/steam.ts",
       "source": "file:src/main/steam.test.ts",
       "target": "file:src/main/steam.ts",
@@ -139137,6 +139549,12 @@
       "id": "imports:src/main/steam.ts->src/main/steam-app-id.ts",
       "source": "file:src/main/steam.ts",
       "target": "file:src/main/steam-app-id.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/main/steam.ts->src/main/steam-leaderboards.ts",
+      "source": "file:src/main/steam.ts",
+      "target": "file:src/main/steam-leaderboards.ts",
       "kind": "imports"
     },
     {
@@ -146751,6 +147169,12 @@
       "id": "imports:src/renderer/components/GlobalRecord.tsx->src/renderer/records/globalRecord.ts",
       "source": "file:src/renderer/components/GlobalRecord.tsx",
       "target": "file:src/renderer/records/globalRecord.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/GlobalRecord.tsx->src/shared/contracts.ts",
+      "source": "file:src/renderer/components/GlobalRecord.tsx",
+      "target": "file:src/shared/contracts.ts",
       "kind": "imports"
     },
     {
@@ -156912,6 +157336,12 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/renderer/store/runResolutionController.test.ts->src/renderer/store/steamRunStats.ts",
+      "source": "file:src/renderer/store/runResolutionController.test.ts",
+      "target": "file:src/renderer/store/steamRunStats.ts",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/renderer/store/runResolutionController.test.ts->src/shared/contracts.ts",
       "source": "file:src/renderer/store/runResolutionController.test.ts",
       "target": "file:src/shared/contracts.ts",
@@ -157491,6 +157921,12 @@
       "id": "imports:src/renderer/store/steamRunStats.ts->src/shared/contracts.ts",
       "source": "file:src/renderer/store/steamRunStats.ts",
       "target": "file:src/shared/contracts.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/store/steamRunStats.ts->src/shared/pass-and-play-rules.ts",
+      "source": "file:src/renderer/store/steamRunStats.ts",
+      "target": "file:src/shared/pass-and-play-rules.ts",
       "kind": "imports"
     },
     {
@@ -171564,6 +172000,12 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/shared/steam-leaderboards.ts->src/shared/contracts.ts",
+      "source": "file:src/shared/steam-leaderboards.ts",
+      "target": "file:src/shared/contracts.ts",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/shared/steam-partner-config.test.ts->src/shared/achievements.ts",
       "source": "file:src/shared/steam-partner-config.test.ts",
       "target": "file:src/shared/achievements.ts",
@@ -171591,6 +172033,12 @@
       "id": "imports:src/shared/steam-partner-config.test.ts->src/shared/steam-achievement-api-names.ts",
       "source": "file:src/shared/steam-partner-config.test.ts",
       "target": "file:src/shared/steam-achievement-api-names.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/steam-partner-config.test.ts->src/shared/steam-leaderboards.ts",
+      "source": "file:src/shared/steam-partner-config.test.ts",
+      "target": "file:src/shared/steam-leaderboards.ts",
       "kind": "imports"
     },
     {
@@ -181885,6 +182333,12 @@
       "kind": "tested_by"
     },
     {
+      "id": "tested_by:src/renderer/store/steamRunStats.ts->file:src/renderer/store/runResolutionController.test.ts",
+      "source": "file:src/renderer/store/steamRunStats.ts",
+      "target": "file:src/renderer/store/runResolutionController.test.ts",
+      "kind": "tested_by"
+    },
+    {
       "id": "tested_by:src/renderer/store/suspendedRun.ts->file:src/renderer/store/suspendedRun.test.ts",
       "source": "file:src/renderer/store/suspendedRun.ts",
       "target": "file:src/renderer/store/suspendedRun.test.ts",
@@ -189261,6 +189715,12 @@
     {
       "id": "tested_by:src/shared/steam-achievement-api-names.ts->file:src/shared/steam-partner-config.test.ts",
       "source": "file:src/shared/steam-achievement-api-names.ts",
+      "target": "file:src/shared/steam-partner-config.test.ts",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:src/shared/steam-leaderboards.ts->file:src/shared/steam-partner-config.test.ts",
+      "source": "file:src/shared/steam-leaderboards.ts",
       "target": "file:src/shared/steam-partner-config.test.ts",
       "kind": "tested_by"
     },
