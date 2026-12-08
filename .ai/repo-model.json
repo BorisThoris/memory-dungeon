@@ -1467,8 +1467,8 @@
     {
       "path": "docs/product/STORE_TRAITS_REDESIGN_2026-11-27.md",
       "category": "documentation",
-      "bytes": 60116,
-      "sha256": "6d0512328c3b9e276b56261254ce14c8c0b926d126ef30c91e3f70bb1f055f54"
+      "bytes": 66569,
+      "sha256": "a42f39454e4a34d0099f1e7578cc34a95c154519741e3e073f69b704cde2442e"
     },
     {
       "path": "docs/product/TASK_RECONCILIATION_2026-10-22.md",
@@ -6357,8 +6357,8 @@
     {
       "path": "scripts/soak-store-ablation.ts",
       "category": "script",
-      "bytes": 29211,
-      "sha256": "4cf833dc368f96aafbcafb1235eb2165a7dc8ac2bcf32371a89760165716fd84"
+      "bytes": 33307,
+      "sha256": "1b159332b65dccc092b776e316208d38055dbb600438de47a1f0eaad6356fe8e"
     },
     {
       "path": "scripts/steam-cloud-config.ts",
@@ -19635,8 +19635,8 @@
     {
       "path": "src/shared/run-soak-relics.test.ts",
       "category": "test",
-      "bytes": 22913,
-      "sha256": "5db292f418765f29b08df2bda7e89f1609b6e443fa06b12cd6b2b26994683c24"
+      "bytes": 26089,
+      "sha256": "a4e9fec89e8cc0a71d55cb6f84813cac866aaa07880c23da58fb8069b195e5df"
     },
     {
       "path": "src/shared/run-soak.test.ts",
@@ -51956,7 +51956,7 @@
       "path": "src/shared/run-soak-relics.test.ts",
       "layer": "shared",
       "role": "test",
-      "lineCount": 281,
+      "lineCount": 330,
       "imports": [
         "file:src/shared/contracts.ts",
         "file:src/shared/descent-length-rules.ts",
