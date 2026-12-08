@@ -768,6 +768,9 @@ a replay hash of 8 players x 12 seeds x 24 floors at rules 116 is identical befo
     partner lights until the next flip. It is the one card that decides the turn, shown at the moment it is picked, and
     only where the board's lines put it. No floor limit, like the Cartographer's Pin. Skipped for a Flurry's taps in the
     study, where every face shows.
+    Known behaviour, not guarded: a Zone's close replays its turns through `flipTile` (`zone-rules.ts`), so each replayed
+    turn's first card can light its partner too. Those turns are already decided, so the light only shows, and a small
+    part of the measured gain may come from what the informed players see in it.
   - **Scout's Cord** (mistakes, common). Until the first match after a floor's study, a miss costs nothing, two a floor.
     It bends when a miss starts to count: the opening of a floor is free to explore. A pair grabbed in a Flurry (made
     while the study's clock runs) does not close it. It forgives before Second Wind (`poolMissWaiver` in `miss-bank.ts`).
@@ -826,6 +829,9 @@ seed by seed, in every configuration. 0 invariant violations. G8 (pairs left wit
 - **On the shelf.** The Needle has its painting for the stop (ST-7): a brass compass from the local Z-Image-Turbo batch
   (`relics.zimage.manifest.json`, seed 71210, take c03 in `relics.zimage.picks.json`). The rules bump reseeds every
   floor schedule, so the ledger notes that quote the census got a rules-117 line each.
+- **In the browser.** Both Needle rooms boot into play (`e2e/test-hall.spec.ts`, headless WebGL), and turning the G in
+  `/?hallRoom=compass-needle` lights its partner on screen with no page error. The light reads the board's own
+  `columns`, the same field the renderer lays the cards by, so a row or column in the rules is one on screen.
 - **Survival.** `yarn gate:warden-reach` passes at rules 117 (10% misses: median floor 40, 97 Warden clears; 15%: median 40).
 - **Reproduce.**
 
