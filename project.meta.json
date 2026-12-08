@@ -1,7 +1,7 @@
 {
   "$schema": "./scripts/project.meta.schema.json",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-08T14:55:57.422Z",
+  "generatedAt": "2026-12-08T16:01:29.717Z",
   "generatedBy": "scripts/generate-project-meta.mjs",
   "identity": {
     "slug": "memory-dungeon",
@@ -340,53 +340,53 @@
   },
   "media": {
     "source": "repo-local",
-    "directory": "/root/gha/runners/memory-dungeon/_work/memory-dungeon/memory-dungeon/project-media",
+    "directory": "/home/gha/actions-runner-md/_work/memory-dungeon/memory-dungeon/project-media",
     "primary": "project-media/card.jpg",
     "images": [
       {
         "profile": "card",
         "file": "card.jpg",
         "path": "project-media/card.jpg",
-        "bytes": 103862,
+        "bytes": 177528,
         "width": 1600,
         "height": 900,
-        "capturedAt": "2026-12-08T14:54:17.136Z"
+        "capturedAt": "2026-12-08T15:59:55.241Z"
       },
       {
         "profile": "desktop",
         "file": "desktop.jpg",
         "path": "project-media/desktop.jpg",
-        "bytes": 101649,
+        "bytes": 167781,
         "width": 1440,
         "height": 900,
-        "capturedAt": "2026-12-08T14:54:39.492Z"
+        "capturedAt": "2026-12-08T16:00:21.966Z"
       },
       {
         "profile": "full",
         "file": "full.jpg",
         "path": "project-media/full.jpg",
-        "bytes": 88389,
+        "bytes": 139706,
         "width": 1440,
         "height": 900,
-        "capturedAt": "2026-12-08T14:55:24.720Z"
+        "capturedAt": "2026-12-08T16:01:05.569Z"
       },
       {
         "profile": "mobile",
         "file": "mobile.jpg",
         "path": "project-media/mobile.jpg",
-        "bytes": 58675,
+        "bytes": 63208,
         "width": 430,
         "height": 932,
-        "capturedAt": "2026-12-08T14:55:00.524Z"
+        "capturedAt": "2026-12-08T16:00:39.552Z"
       },
       {
         "profile": "og",
         "file": "og.jpg",
         "path": "project-media/og.jpg",
-        "bytes": 86803,
+        "bytes": 133760,
         "width": 1200,
         "height": 630,
-        "capturedAt": "2026-12-08T14:55:50.692Z"
+        "capturedAt": "2026-12-08T16:01:27.157Z"
       },
       {
         "profile": "reel-cover-break-the-chain",
@@ -395,7 +395,7 @@
         "bytes": 139355,
         "width": 1080,
         "height": 1920,
-        "capturedAt": "2026-12-08T14:50:48.256Z"
+        "capturedAt": "2026-12-06T01:13:35.627Z"
       },
       {
         "profile": "reel-cover-gameplay",
@@ -404,7 +404,7 @@
         "bytes": 149787,
         "width": 1080,
         "height": 1920,
-        "capturedAt": "2026-12-08T14:50:48.256Z"
+        "capturedAt": "2026-12-06T01:13:35.627Z"
       },
       {
         "profile": "reel-cover-remember-this",
@@ -413,7 +413,7 @@
         "bytes": 322090,
         "width": 1080,
         "height": 1920,
-        "capturedAt": "2026-12-08T14:50:48.260Z"
+        "capturedAt": "2026-12-06T01:13:35.627Z"
       },
       {
         "profile": "reel-end-card",
@@ -422,7 +422,7 @@
         "bytes": 1192916,
         "width": 1080,
         "height": 1920,
-        "capturedAt": "2026-12-08T14:50:48.264Z"
+        "capturedAt": "2026-12-06T01:13:35.636Z"
       }
     ],
     "trailers": [
@@ -549,13 +549,13 @@
     "devDependencyCount": 49
   },
   "metrics": {
-    "sourceFiles": 1910,
+    "sourceFiles": 1912,
     "testFiles": 755,
-    "sourceLines": 282855,
+    "sourceLines": 283701,
     "largestDirectories": [
       {
         "directory": "src",
-        "files": 1660
+        "files": 1662
       },
       {
         "directory": "scripts",
@@ -590,10 +590,10 @@
   "analysisNotes": "Deep game project with renderer build, Electron path, visual/gameplay gates, assets, and stable local/deployed demo flow.",
   "git": {
     "branch": "main",
-    "head": "5ed9e93c",
-    "lastCommitDate": "2026-12-08T16:17:49+02:00",
-    "lastCommitSubject": "Refresh the repo model",
-    "commitCount": 3202,
+    "head": "7b1e46eaf",
+    "lastCommitDate": "2026-12-08T17:00:45+02:00",
+    "lastCommitSubject": "Merge remote-tracking branch 'origin/main' into claude/hopeful-kare-f62cf8",
+    "commitCount": 3209,
     "remote": "https://github.com/BorisThoris/memory-dungeon"
   },
   "readme": {
