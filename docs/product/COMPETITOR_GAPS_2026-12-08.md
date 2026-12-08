@@ -77,10 +77,10 @@ Each gap is in one of four classes:
 
 | Gap | Why it moved up | Task |
 |---|---|---|
-| Steam leaderboards | Neuroflip's reviewers praise its global ranking ([review](https://steamcommunity.com/profiles/76561199083519163/recommended/5372430/)); it shipped world and friends boards two days after launch ([news](https://store.steampowered.com/news/app/5372430)). Ours is one Cloudflare best | **SR-B5**, first among the Steam items |
+| Steam leaderboards (**landed 2026-12-08**, SR-B5) | Neuroflip's reviewers praise its global ranking ([review](https://steamcommunity.com/profiles/76561199083519163/recommended/5372430/)); it shipped world and friends boards two days after launch ([news](https://store.steampowered.com/news/app/5372430)). Ours is one Cloudflare best | **SR-B5**, first among the Steam items |
 | A real Deck run, aiming at Verified | Only P&P is Verified; it is the cheapest store badge in the niche | SR-C4 |
 | Language review | Replicat 15 and Neuroflip 19 languages; our 7 are machine drafts until reviewed, and the store may list only reviewed ones | SR-E3 |
-| Relic pool size | 21 shelvable against Replicat's 80+. The P&P "runs feel the same" gripe is the risk. ST-4 held 11 back as diluting; grow by readying them once measured, not by count | ST-4 follow-up |
+| Relic pool size | 21 shelvable against Replicat's 80+. The P&P "runs feel the same" gripe is the risk. ST-4 held 11 back as diluting. **Re-measured 2026-12-08 at rules 116** (`yarn soak --relic-value --include-held`): none earns a place by floors; Cornerstone, Stasis Seal, Heavy Mallet and Clean Sweep pay in gold, so their test is a store ablation, Cornerstone first. Grow the pool with new rule-bending relics, not by readying these | ST-4 follow-up |
 | Store and capsule art, trailer lead | Replicat's charm (cat and meme audio) is its top praised theme; our lead is the living dungeon and the cascade | SR-B7, trailer |
 
 ### Build now (opt-in or presentation; no rules bump)
