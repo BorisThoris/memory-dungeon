@@ -7,6 +7,8 @@ import { relicRarity, STOP_CHOICE_FROM } from './stop-choice-rules';
 import { TRAIT_CHARGES_FROM } from './trait-sighting';
 import { RARITY_RANKS_FROM } from './rarity-rank-rules';
 import { censusTimeout } from '../test/censusTimeout';
+import { heldBackRelics, withRelicsReady } from '../../scripts/soak-relic-value';
+import { RELIC_POOL_READY } from './relic-pool-rules';
 
 /** The most seeds (each played by every soak player) the ST-4 test plays looking for a purchase of every ready pool relic. */
 const POOL_SOAK_SEED_CAP = 8;
@@ -247,4 +249,32 @@ describe('the relic-value instruments (R7, R9, R14)', () => {
         // Twice the median but its interval not clear of the next best: not dominant.
         expect(flagRelicValues([value('deep_pockets', 5, 1), value('long_look', 1, 0.6), value('tallow_candle', 1.2, 0.7)])[0]!.flag).toBeNull();
     });
+});
+
+/**
+ * `yarn soak --relic-value --include-held` (`scripts/soak-relic-value.ts`): the held-back pool relics, readied for the
+ * report's store-off runs alone. The shelf and the shipped ready set must come out exactly as they went in.
+ */
+describe('the relic-value report, held-back relics', () => {
+    it('names the eleven relics ST-4 holds back, none of them on a shelf', () => {
+        expect([...heldBackRelics()].sort()).toEqual(
+            ['chalk_mark', 'clean_sweep', 'conduit_lens', 'cornerstone', 'echo_bell', 'echo_drum', 'heavy_mallet', 'keystone', 'spyglass', 'stasis_seal', 'whisper_coin'].sort()
+        );
+        const shelf = storeRelicPool();
+        for (const id of heldBackRelics()) expect(shelf, id).not.toContain(id);
+    });
+
+    it('readies them only while the measurement plays, then restores the ready set', async () => {
+        const before = [...RELIC_POOL_READY].sort();
+        const gift = (): number => {
+            const report = soakRun({ seed: 9_001, player: INFORMED_SOAK_PLAYERS['informed-average']!, playerName: 'informed-average', maxFloors: 6, storeArm: 'none', giftRelic: 'keystone' });
+            return report.relicLedger.keystone?.gifted ? 1 : 0;
+        };
+        // Held back, it is never given (no shelf would offer it); readied, the first stop gives it.
+        expect(gift()).toBe(0);
+        const during = await withRelicsReady(heldBackRelics(), () => ({ ready: heldBackRelics().length, given: gift() }));
+        expect(during).toEqual({ ready: 0, given: 1 });
+        expect([...RELIC_POOL_READY].sort()).toEqual(before);
+        expect(heldBackRelics()).toHaveLength(11);
+    }, censusTimeout(300_000));
 });

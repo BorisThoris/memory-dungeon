@@ -20,6 +20,11 @@
  * `--relics=a,b` measures only those relics (with the base arm), `--choice=off` skips phase B, and `--seed-base=N`
  * plays another seed set (tune on one, report on the default), for iterating on a rework.
  *
+ * `--include-held` (measurement only) adds the pool relics ST-4 built but holds back (`heldBackRelics`: not in
+ * `RELIC_POOL_READY`, so no shelf offers them and, given, they never act) to phase A and R9, readied for phase A's
+ * runs alone (`withRelicsReady`), to ask whether one now earns a place. No shelf changes: phase B plays the shipped
+ * ready set, so a held relic reads 0 offers there.
+ *
  * **Payback (R9).** From the gifted runs (every one holds the relic from floor 3): floors from the stop to the
  * floor it first paid, by `soakPaybackKind` (a logged trigger; for passives, the slot, study, gold or score rule
  * in `run-soak.ts`), median and the share of holders it ever paid. The rule: median at most 2.
@@ -53,6 +58,26 @@ import {
 } from '../src/shared/run-soak';
 import { bootstrapMean, fixed, mean, median, pct, table } from './soak-store-ablation';
 import { relicDesign } from '../src/shared/relic-design-rules';
+import { RELIC_POOL_IDS, RELIC_POOL_READY } from '../src/shared/relic-pool-rules';
+
+/** The pool relics built but held back (ST-4): not ready, so never shelved, and a gift of one never acts. */
+export const heldBackRelics = (): RelicId[] => RELIC_POOL_IDS.filter((id) => !RELIC_POOL_READY.has(id));
+
+/**
+ * Measurement only (`--include-held`): readies `ids` in this process while `play` runs, then puts the ready set back.
+ * Every gate (the dispatch's live hooks, `relicPoolOffered`, the gift's `poolRelicShelved`) reads the one
+ * `RELIC_POOL_READY` set, so this is the whole switch; the shipped game never calls it.
+ */
+export const withRelicsReady = async <T>(ids: readonly RelicId[], play: () => T | Promise<T>): Promise<T> => {
+    const ready = RELIC_POOL_READY as Set<RelicId>;
+    const added = ids.filter((id) => !ready.has(id));
+    for (const id of added) ready.add(id);
+    try {
+        return await play();
+    } finally {
+        for (const id of added) ready.delete(id);
+    }
+};
 
 const DEFAULT_SEED_BASE = 31_337;
 /** The gambles in the pool (R10): relics whose cost depends on how the run is played (`RELIC_DESIGN.downside`). */
@@ -100,12 +125,16 @@ const parseArgs = (argv: readonly string[]) => {
     const only = value('players')?.split(',');
     if (only) for (const name of Object.keys(players)) if (!only.includes(name)) delete players[name];
     const shard = value('shard')?.split('/').map((part) => Number.parseInt(part, 10));
+    // The held-back relics, when asked for, after the shelvable ones (computed before anything is readied).
+    const held = argv.includes('--include-held') ? heldBackRelics() : [];
+    const candidates = [...storeRelicPool(), ...held];
     return {
         seeds: count('seeds', 200),
         floors: count('floors', 60),
         jobs: count('jobs', 1),
         players,
-        pool: value('relics') ? storeRelicPool().filter((id) => value('relics')!.split(',').includes(id)) : storeRelicPool(),
+        pool: value('relics') ? candidates.filter((id) => value('relics')!.split(',').includes(id)) : candidates,
+        held,
         choice: value('choice') !== 'off',
         seedBase: count('seed-base', DEFAULT_SEED_BASE),
         phase: (value('phase') ?? 'A') as 'A' | 'B',
@@ -364,11 +393,12 @@ export const runRelicValue = async (argv: readonly string[]): Promise<void> => {
     if (options.shard) {
         const values = options.values ? (JSON.parse(readFileSync(options.values, 'utf8')) as Values) : {};
         const mine = tasksOf(options, options.phase).filter((_task, index) => index % options.shard!.of === options.shard!.index);
-        writeFileSync(options.out!, JSON.stringify(mine.map((task) => playTask(options, task, values))));
+        const played = await withRelicsReady(options.phase === 'A' ? options.held : [], () => mine.map((task) => playTask(options, task, values)));
+        writeFileSync(options.out!, JSON.stringify(played));
         return;
     }
     const started = Date.now();
-    const phaseA = await runPhase(options, argv, 'A', {});
+    const phaseA = await withRelicsReady(options.held, () => runPhase(options, argv, 'A', {}));
     const players = Object.keys(options.players);
     const flagged = Object.fromEntries(players.map((player) => [player, flagValues(relicValues(options, phaseA, player))]));
     const pooled = flagValues(relicValues(options, phaseA, null));
@@ -380,7 +410,7 @@ export const runRelicValue = async (argv: readonly string[]): Promise<void> => {
     const picks = Object.fromEntries(BUYERS.map((buyer) => [buyer, pickRows(options, runs, buyer)]));
 
     const lines = [
-        `# Relic value: ${options.seeds} seeds x ${players.length} players, pool of ${options.pool.length} relics, cap ${options.floors} floors (${((Date.now() - started) / 1000).toFixed(0)} s)`,
+        `# Relic value: ${options.seeds} seeds x ${players.length} players, pool of ${options.pool.length} relics${options.held.length > 0 ? ` (with ${options.pool.filter((id) => options.held.includes(id)).length} held back, readied for phase A only)` : ''}, cap ${options.floors} floors (${((Date.now() - started) / 1000).toFixed(0)} s)`,
         '\n## R7: paired gain of a relic given free at the first stop (store otherwise off), judged in floors, or in gold or score for a relic that acts on those'
     ];
     for (const player of players) {

@@ -9,7 +9,7 @@
     "contentItemCount": 16,
     "mechanicCount": 95,
     "stateFieldCount": 181,
-    "relationshipCount": 14837
+    "relationshipCount": 14839
   },
   "inventory": [
     {
@@ -1467,8 +1467,8 @@
     {
       "path": "docs/product/STORE_TRAITS_REDESIGN_2026-11-27.md",
       "category": "documentation",
-      "bytes": 49566,
-      "sha256": "226ea04f1abb5596eb6e448ef158d7542414473267aac36f4dbfeeb77da1d6b4"
+      "bytes": 60116,
+      "sha256": "6d0512328c3b9e276b56261254ce14c8c0b926d126ef30c91e3f70bb1f055f54"
     },
     {
       "path": "docs/product/TASK_RECONCILIATION_2026-10-22.md",
@@ -2674,7 +2674,7 @@
       "path": "docs/system-diagrams/README.md",
       "category": "documentation",
       "bytes": 33563,
-      "sha256": "0e0762397c9f97b4748d8e6e58dab888cd9cac08a1f2677ef41580a8cd27d981"
+      "sha256": "bae5b91ca1d9340777106aeac9ce03726f5d4e120d398859e44ac5f7ef864c7f"
     },
     {
       "path": "docs/THESIS_THE_ADDICTIVE_LOOP.md",
@@ -6345,8 +6345,8 @@
     {
       "path": "scripts/soak-relic-value.ts",
       "category": "script",
-      "bytes": 29642,
-      "sha256": "6a6ec9d82b491a19e446b2a53c999b7e39a23ccfd4ea41d5e04dd749a2c15d7d"
+      "bytes": 31563,
+      "sha256": "a85814564afad9c97a9177d03f96854305ad3c3142d0d94fee4e9467ea322609"
     },
     {
       "path": "scripts/soak-runs.ts",
@@ -19629,8 +19629,8 @@
     {
       "path": "src/shared/run-soak-relics.test.ts",
       "category": "test",
-      "bytes": 21106,
-      "sha256": "d2d59e7bc165ad780e05d3fba9db9ceaad125f09290129a3072a6f2e3a5a6826"
+      "bytes": 22913,
+      "sha256": "5db292f418765f29b08df2bda7e89f1609b6e443fa06b12cd6b2b26994683c24"
     },
     {
       "path": "src/shared/run-soak.test.ts",
@@ -50665,7 +50665,8 @@
         "file:src/shared/relic-pool-held-back.test.ts",
         "file:src/shared/relic-pool-risk.test.ts",
         "file:src/shared/relic-pool-rules.test.ts",
-        "file:src/shared/relic-pool-trait.test.ts"
+        "file:src/shared/relic-pool-trait.test.ts",
+        "file:src/shared/run-soak-relics.test.ts"
       ]
     },
     {
@@ -51908,11 +51909,12 @@
       "path": "src/shared/run-soak-relics.test.ts",
       "layer": "shared",
       "role": "test",
-      "lineCount": 251,
+      "lineCount": 281,
       "imports": [
         "file:src/shared/contracts.ts",
         "file:src/shared/descent-length-rules.ts",
         "file:src/shared/rarity-rank-rules.ts",
+        "file:src/shared/relic-pool-rules.ts",
         "file:src/shared/run-soak.ts",
         "file:src/shared/stop-choice-rules.ts",
         "file:src/shared/trait-sighting.ts",
@@ -170945,6 +170947,12 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/shared/run-soak-relics.test.ts->src/shared/relic-pool-rules.ts",
+      "source": "file:src/shared/run-soak-relics.test.ts",
+      "target": "file:src/shared/relic-pool-rules.ts",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/shared/run-soak-relics.test.ts->src/shared/run-soak.ts",
       "source": "file:src/shared/run-soak-relics.test.ts",
       "target": "file:src/shared/run-soak.ts",
@@ -188961,6 +188969,12 @@
       "id": "tested_by:src/shared/relic-pool-rules.ts->file:src/shared/relic-pool-trait.test.ts",
       "source": "file:src/shared/relic-pool-rules.ts",
       "target": "file:src/shared/relic-pool-trait.test.ts",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:src/shared/relic-pool-rules.ts->file:src/shared/run-soak-relics.test.ts",
+      "source": "file:src/shared/relic-pool-rules.ts",
+      "target": "file:src/shared/run-soak-relics.test.ts",
       "kind": "tested_by"
     },
     {

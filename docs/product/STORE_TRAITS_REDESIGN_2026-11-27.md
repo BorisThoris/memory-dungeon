@@ -535,3 +535,124 @@ rule reads changed, so no replay moves.
 ST-0 is first because nothing else matters until the store changes the run. ST-2 and ST-3 together are the minimum
 that makes the store a decision. ST-4 is the content that makes it worth
 coming back to. Everything ships behind a rules version, so the old shelves stay replayable.
+
+## Held-back relics re-measured at rules 116, 2026-12-08
+
+The question: ST-4 built twenty pool relics and held eleven back (Heavy Mallet, Conduit Lens, Stasis Seal, Echo Bell,
+Echo Drum, Chalk Mark, Whisper Coin, Spyglass, Cornerstone, Keystone, Clean Sweep). Rules have moved to 116 since. Does
+any of them now earn a place? Measurement only: nothing was readied, and `GAME_RULES_VERSION` is unchanged.
+
+- **How.** `yarn soak --relic-value --include-held` (new, `scripts/soak-relic-value.ts`). Before this flag the report
+  printed "pool of 0 relics" for these ids: it gifts only what a shelf can offer, and a held relic given to a run never
+  acts. The flag adds the held relics (`heldBackRelics`) to phase A and R9. It readies them only for phase A's store-off
+  runs (`withRelicsReady`) and restores the ready set afterwards. The shelf and phase B are unchanged, and the default
+  output is unchanged.
+- **Runs.** `--choice=off --seeds=200 --jobs=6 --players=informed-average,informed-careful`, on the default base
+  (31337) and on `--seed-base=777001`. The held eleven ran with `--include-held --relics=<the 11>` and the nine
+  shipped pool relics ran with `--relics=<the 9>`. 0 invariant violations, no shard failures.
+- **Readying changes nothing else.** The base arm is identical with and without the held relics readied:
+  informed-average 12.22 / 12.04 floors, informed-careful 18.61 / 19.89. Every held relic acts once given: R9 "ever
+  paid" is 87-100%.
+- **Reading the tables.**
+  - Gains are paired, gifted at the first stop with the store off.
+  - A gold relic is judged in gold earned (`soakRelicMeasure`). Its floors gain is exactly 0, because with the store off
+    gold buys nothing.
+  - The flags are relative to the relics in the same `--relics=` run (the eleven, or the nine), not to the whole pool.
+  - R9 is the per-player median floors from the gift to first paying.
+
+
+**Held back, informed-average** (default base 31337 / base 777001):
+
+| Relic | judged by | mean gain | 95% CI | flag | R9 median (pass) | floors gain |
+|---|---|---|---|---|---|---|
+| heavy_mallet | gold | 14.82 / 14.10 | [13.77, 15.91] / [13.06, 15.14] | - / - | 2.0 (pass) / 2.0 (pass) | 0.00 / 0.00 |
+| conduit_lens | floors | -0.09 / -0.24 | [-0.80, 0.60] / [-0.89, 0.38] | useless / useless | 1.0 (pass) / 1.0 (pass) | -0.09 / -0.24 |
+| stasis_seal | gold | 24.59 / 23.64 | [22.88, 26.29] / [22.02, 25.32] | - / - | 1.0 (pass) / 1.0 (pass) | 0.00 / 0.00 |
+| echo_bell | floors | 0.33 / 0.20 | [-0.26, 0.93] / [-0.35, 0.77] | useless / useless | 2.0 (pass) / 2.0 (pass) | 0.33 / 0.20 |
+| echo_drum | floors | -0.06 / 0.27 | [-0.49, 0.38] / [-0.17, 0.71] | useless / useless | 5.0 (FAIL) / 4.0 (FAIL) | -0.06 / 0.27 |
+| chalk_mark | floors | 0.34 / 0.42 | [-0.41, 1.08] / [-0.26, 1.11] | useless / useless | 1.0 (pass) / 1.0 (pass) | 0.34 / 0.42 |
+| whisper_coin | floors | 0.24 / 0.50 | [-0.45, 0.94] / [-0.14, 1.14] | useless / useless | 1.0 (pass) / 1.0 (pass) | 0.24 / 0.50 |
+| spyglass | floors | 0.28 / 0.30 | [-0.45, 1.00] / [-0.46, 1.05] | useless / useless | 1.0 (pass) / 1.0 (pass) | 0.28 / 0.30 |
+| cornerstone | gold | 54.85 / 54.44 | [51.63, 58.11] / [51.19, 57.58] | - / - | 1.0 (pass) / 1.0 (pass) | 0.00 / 0.00 |
+| keystone | floors | -0.09 / 0.18 | [-0.78, 0.63] / [-0.53, 0.87] | useless / useless | 1.0 (pass) / 1.0 (pass) | -0.09 / 0.18 |
+| clean_sweep | gold | 14.45 / 14.36 | [13.52, 15.36] / [13.41, 15.30] | - / - | 1.0 (pass) / 1.0 (pass) | 0.00 / 0.00 |
+
+**Held back, informed-careful** (default base 31337 / base 777001):
+
+| Relic | judged by | mean gain | 95% CI | flag | R9 median (pass) | floors gain |
+|---|---|---|---|---|---|---|
+| heavy_mallet | gold | 25.77 / 27.03 | [23.70, 27.96] / [24.43, 29.75] | - / - | 2.0 (pass) / 2.0 (pass) | 0.00 / 0.00 |
+| conduit_lens | floors | -0.33 / -1.24 | [-1.61, 0.99] / [-2.80, 0.32] | useless / useless | 1.0 (pass) / 1.0 (pass) | -0.33 / -1.24 |
+| stasis_seal | gold | 42.21 / 46.12 | [38.79, 45.67] / [41.58, 50.89] | - / - | 1.0 (pass) / 1.0 (pass) | 0.00 / 0.00 |
+| echo_bell | floors | 0.97 / 0.17 | [-0.23, 2.17] / [-1.11, 1.44] | useless / useless | 2.0 (pass) / 2.0 (pass) | 0.97 / 0.17 |
+| echo_drum | floors | 0.32 / -0.20 | [-0.87, 1.47] / [-1.36, 0.97] | useless / useless | 6.0 (FAIL) / 6.0 (FAIL) | 0.32 / -0.20 |
+| chalk_mark | floors | 0.10 / -0.41 | [-1.15, 1.36] / [-1.85, 1.04] | useless / useless | 1.0 (pass) / 1.0 (pass) | 0.10 / -0.41 |
+| whisper_coin | floors | 0.91 / -0.41 | [-0.42, 2.23] / [-1.78, 1.00] | useless / useless | 1.0 (pass) / 1.0 (pass) | 0.91 / -0.41 |
+| spyglass | floors | 0.16 / -0.64 | [-1.27, 1.67] / [-2.16, 0.96] | useless / useless | 1.0 (pass) / 1.0 (pass) | 0.16 / -0.64 |
+| cornerstone | gold | 86.97 / 92.56 | [81.03, 93.06] / [85.09, 100.14] | - / - | 1.0 (pass) / 1.0 (pass) | 0.00 / 0.00 |
+| keystone | floors | 1.07 / -1.12 | [-0.41, 2.54] / [-2.59, 0.35] | useless / useless | 1.0 (pass) / 1.0 (pass) | 1.07 / -1.12 |
+| clean_sweep | gold | 26.43 / 28.98 | [24.82, 28.13] / [26.88, 31.19] | - / - | 1.0 (pass) / 1.0 (pass) | 0.00 / 0.00 |
+
+**Shipped, informed-average** (default base 31337 / base 777001):
+
+| Relic | judged by | mean gain | 95% CI | flag | R9 median (pass) | floors gain |
+|---|---|---|---|---|---|---|
+| lead_apron | floors | 0.72 / 0.55 | [0.42, 1.08] / [0.28, 0.86] | - / - | 5.0 (FAIL) / 5.0 (FAIL) | 0.72 / 0.55 |
+| conduit_coil | floors | 0.38 / 0.92 | [-0.28, 1.04] / [0.28, 1.55] | useless / - | 2.0 (pass) / 2.0 (pass) | 0.38 / 0.92 |
+| stasis_anchor | floors | 0.57 / -0.09 | [-0.08, 1.23] / [-0.70, 0.54] | useless / useless | 2.0 (pass) / 2.0 (pass) | 0.57 / -0.09 |
+| cinder_heart | floors | 0.74 / 0.54 | [0.07, 1.38] / [-0.08, 1.19] | - / useless | 1.0 (pass) / 1.0 (pass) | 0.74 / 0.54 |
+| bone_heart | floors | 1.54 / 1.42 | [0.84, 2.27] / [0.75, 2.10] | - / - | 2.0 (pass) / 2.0 (pass) | 1.54 / 1.42 |
+| cartographers_pin | floors | 1.92 / 1.32 | [1.16, 2.71] / [0.57, 2.07] | - / - | 1.0 (pass) / 1.0 (pass) | 1.92 / 1.32 |
+| hot_streak | gold | 28.24 / 27.26 | [26.24, 30.21] / [25.33, 29.16] | - / - | 1.0 (pass) / 1.0 (pass) | 0.00 / 0.00 |
+| blood_price | gold | 14.74 / 14.29 | [13.76, 15.74] / [13.32, 15.31] | - / - | 2.0 (pass) / 2.0 (pass) | 0.00 / 0.00 |
+| mend_thread | floors | 1.05 / 0.94 | [0.69, 1.46] / [0.60, 1.33] | - / - | 2.0 (pass) / 2.0 (pass) | 1.05 / 0.94 |
+
+**Shipped, informed-careful** (default base 31337 / base 777001):
+
+| Relic | judged by | mean gain | 95% CI | flag | R9 median (pass) | floors gain |
+|---|---|---|---|---|---|---|
+| lead_apron | floors | 1.51 / 0.90 | [0.76, 2.46] / [0.35, 1.59] | - / - | 5.0 (FAIL) / 6.0 (FAIL) | 1.51 / 0.90 |
+| conduit_coil | floors | 2.31 / 1.01 | [0.86, 3.70] / [-0.46, 2.59] | - / useless | 2.0 (pass) / 2.0 (pass) | 2.31 / 1.01 |
+| stasis_anchor | floors | 1.85 / 0.14 | [0.21, 3.55] / [-1.35, 1.72] | - / useless | 2.0 (pass) / 2.0 (pass) | 1.85 / 0.14 |
+| cinder_heart | floors | 2.85 / 0.24 | [1.31, 4.38] / [-1.33, 1.82] | - / useless | 1.0 (pass) / 1.0 (pass) | 2.85 / 0.24 |
+| bone_heart | floors | 2.82 / 1.02 | [1.20, 4.46] / [-0.58, 2.65] | - / useless | 2.0 (pass) / 2.0 (pass) | 2.82 / 1.02 |
+| cartographers_pin | floors | 3.19 / 2.40 | [1.66, 4.80] / [0.66, 4.11] | - / - | 1.0 (pass) / 1.0 (pass) | 3.19 / 2.40 |
+| hot_streak | gold | 54.64 / 59.61 | [50.99, 58.44] / [55.00, 64.21] | - / - | 1.0 (pass) / 1.0 (pass) | 0.00 / 0.00 |
+| blood_price | gold | 19.63 / 20.39 | [17.96, 21.32] / [18.37, 22.43] | - / - | 3.0 (FAIL) / 4.0 (FAIL) | 0.00 / 0.00 |
+| mend_thread | floors | 2.33 / 1.85 | [1.52, 3.23] / [1.16, 2.67] | - / - | 2.0 (pass) / 2.0 (pass) | 2.33 / 1.85 |
+
+**Recommendation.** The bar: for at least one informed player, the gain's 95% interval is above zero on both bases, and
+that player's R9 median is at most 2.
+
+| Relic | Clears the bar? | Why |
+|---|---|---|
+| Cornerstone | yes, in gold | +55 / +54 gold (average), +87 / +93 (careful), R9 1. That is twice Hot Streak's +28 / +27. |
+| Stasis Seal | yes, in gold | +25 / +24 gold (average), +42 / +46 (careful), R9 1. About Hot Streak's level. |
+| Heavy Mallet | yes, in gold | +15 / +14 gold (average), +26 / +27 (careful), R9 2. About Blood Price's level. |
+| Clean Sweep | yes, in gold | +14 / +14 gold (average), +26 / +29 (careful), R9 1. About Blood Price's level. |
+| Echo Bell | no | +0.33 / +0.20 floors (average), +0.97 / +0.17 (careful). Every interval reaches 0. |
+| Whisper Coin | no | +0.24 / +0.50, +0.91 / -0.41. Every interval reaches 0. |
+| Chalk Mark | no | +0.34 / +0.42, +0.10 / -0.41. Every interval reaches 0. |
+| Spyglass | no | +0.28 / +0.30, +0.16 / -0.64. Every interval reaches 0. |
+| Keystone | no | -0.09 / +0.18, +1.07 / -1.12. Every interval reaches 0. |
+| Conduit Lens | no | Negative on both bases for both players (-1.24 careful on 777001). |
+| Echo Drum | no | Every interval reaches 0, and it fails R9 (median 4-6 floors; it pays in 87-90% of runs). |
+
+- **Floors relics.** None of the seven held floors relics clears the bar. Each one is flagged useless for both players
+  on both bases, as at rules 114. Keep them held.
+- **The four gold relics clear the bar only in gold.** A gift of gold always reads above zero in gold: every gold relic,
+  shipped or held, passes that part. A gold pass therefore says the relic pays, and pays quickly. It does not say the
+  gold turns into depth.
+- **Why the gold relics are not ready to ship.** ST-4 held them for diluting the store, and a store-off gift cannot see
+  dilution: at 114, every relic ready cost the informed-average store gain 1.1-1.6 floors.
+- **The next measurement for the gold candidates.** The Cornerstone first, then the Stasis Seal. Run a store ablation
+  (`yarn soak --ablate-store`) with the candidate readied, against the nine. That script has no `--include-held` yet:
+  ready the candidate in a scratch branch, or reuse `withRelicsReady`. A candidate can be readied behind its own
+  rules gate only if the store's floors gain holds, for every player, within the nine's intervals.
+- **The Cornerstone also pays more gold than any shipped relic.** Check that it does not crowd the shelf (pick share
+  under 25%) before readying it.
+- **For scale: four of the nine shipped relics fail this bar too.**
+  - The Lead Apron fails R9 (median 5-6).
+  - The Cinder Heart, Conduit Coil and Stasis Anchor have an interval reaching 0 on one base for each player.
+  - Blood Price passes only for the average player: the careful player's R9 is 3 / 4.
+  - The bar is strict. It is a necessary test, not a sufficient one, in both directions.
