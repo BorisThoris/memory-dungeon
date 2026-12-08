@@ -3,13 +3,13 @@
   "generator": "scripts/ai-repo-model.mjs",
   "repository": {
     "name": "memory-dungeon",
-    "trackedFileCount": 3797,
-    "codeFileCount": 1602,
-    "exportedSymbolCount": 5245,
+    "trackedFileCount": 3804,
+    "codeFileCount": 1608,
+    "exportedSymbolCount": 5263,
     "contentItemCount": 16,
     "mechanicCount": 95,
     "stateFieldCount": 181,
-    "relationshipCount": 14739
+    "relationshipCount": 14790
   },
   "inventory": [
     {
@@ -2674,7 +2674,7 @@
       "path": "docs/system-diagrams/README.md",
       "category": "documentation",
       "bytes": 33563,
-      "sha256": "5102be6ab292920cb1c2af43e33b421b782c3aecd0f6354b6effa81ea888401c"
+      "sha256": "705cce6b36908730fee31f29a33b962df8797a40bde18a77e0e8179ca83caf56"
     },
     {
       "path": "docs/THESIS_THE_ADDICTIVE_LOOP.md",
@@ -4391,6 +4391,12 @@
       "category": "test",
       "bytes": 3808,
       "sha256": "9dfa5642b71af06a410a1277dbbe763f6f0f9919dc4200bddb5314f44b6fc1fd"
+    },
+    {
+      "path": "e2e/run-share-image.spec.ts",
+      "category": "test",
+      "bytes": 4184,
+      "sha256": "1be8d1a585acab1a51633152aded7509ba72ab9e44994bb8cc9091e6922f8199"
     },
     {
       "path": "e2e/scholar-contract.spec.ts",
@@ -6453,8 +6459,8 @@
     {
       "path": "src/locales/en.json",
       "category": "source",
-      "bytes": 376005,
-      "sha256": "146c55b412484eb5fd2e95df56090ba2252b428db984bcf17d15f7c230b95f41"
+      "bytes": 376731,
+      "sha256": "d7b302a0bdca4acd7f95dceac3b83208242e0f3dbf223034c5fed75e0914b13d"
     },
     {
       "path": "src/locales/es.json",
@@ -6567,14 +6573,14 @@
     {
       "path": "src/main/ipc.test.ts",
       "category": "test",
-      "bytes": 11867,
-      "sha256": "9555350ffba8c558f342d5983bc220e649af64faf637b2fb007f3280ad3c3178"
+      "bytes": 15871,
+      "sha256": "6e38061d5980fc9fbb6d1c4bd92ff2d0ad39ed42efe2a4bd9d11914748c73899"
     },
     {
       "path": "src/main/ipc.ts",
       "category": "source",
-      "bytes": 10489,
-      "sha256": "6ab955d1dc22bef5d2f861e2d6378fb7851e9a1b15f973e5dc728fd0264acb1a"
+      "bytes": 14320,
+      "sha256": "d81aec7969876ba3f4e4fdce68ecf11b661b5c0a6c72151738c3daaeb7615d16"
     },
     {
       "path": "src/main/persistence-write-error.test.ts",
@@ -7533,8 +7539,8 @@
     {
       "path": "src/preload/index.ts",
       "category": "source",
-      "bytes": 1780,
-      "sha256": "fd56f6bf8d14ab4f0c2e714d82f5835ae59e5941c28f1ae6635a8e7934b3e013"
+      "bytes": 1887,
+      "sha256": "13d0a20a66d6b30dab23d48e4a5c5a9834efc7641d7745443c7b644aee1ef6f2"
     },
     {
       "path": "src/renderer/a11y/focusables.test.ts",
@@ -12771,8 +12777,8 @@
     {
       "path": "src/renderer/components/GameOverScreen.tsx",
       "category": "source",
-      "bytes": 29627,
-      "sha256": "5af7810e7bf318581eb66b8d22fb009bd663deab894c47ff2682fd4e8eb7d65f"
+      "bytes": 29819,
+      "sha256": "1d2327dfaca73a077b68fc285b8c21504448c290769e3fb0e666116c5e5b7f36"
     },
     {
       "path": "src/renderer/components/GamepadGlyph.module.css",
@@ -13559,6 +13565,12 @@
       "category": "source",
       "bytes": 3825,
       "sha256": "508fcf8a44b72eb6b5daf526d7c6568ab8d9e26ba45547b08cc3d79074f28be8"
+    },
+    {
+      "path": "src/renderer/components/RunShareImageButton.tsx",
+      "category": "source",
+      "bytes": 2861,
+      "sha256": "f743496f817e5fd0eac6eda6737cd1305070ebafd1c39c6c84b0bffbd2943db6"
     },
     {
       "path": "src/renderer/components/RunShell.module.css",
@@ -15331,6 +15343,12 @@
       "sha256": "818c2ad0e96c4d3e8a9634ad2a9eb668f6a5ebabf4f4c4fdadc306ed4d4825ee"
     },
     {
+      "path": "src/renderer/copy/runShareImageCopy.ts",
+      "category": "source",
+      "bytes": 398,
+      "sha256": "00b8500cc3377e97e1924f21bff626914eaf1e743b4eef1b26cdddc23469ac98"
+    },
+    {
       "path": "src/renderer/copy/saveRecoveryNotice.ts",
       "category": "source",
       "bytes": 779,
@@ -15429,8 +15447,8 @@
     {
       "path": "src/renderer/desktop-client.ts",
       "category": "source",
-      "bytes": 6532,
-      "sha256": "1eab4dd3c55671cabad6d71576253df114d32974c6b3ca18452b6ccf44b3d499"
+      "bytes": 7753,
+      "sha256": "7a664baf6161b9fd62837a088d497ec8e1220d465a7ebfa0e9d80b3017311189"
     },
     {
       "path": "src/renderer/desktop.d.ts",
@@ -16085,6 +16103,30 @@
       "category": "source",
       "bytes": 3467,
       "sha256": "6db589e9592f15187e2241f55566246f8fdad1afae4a82c7375f5d9ad6e7b0ff"
+    },
+    {
+      "path": "src/renderer/share/runShareCardCanvas.ts",
+      "category": "source",
+      "bytes": 7767,
+      "sha256": "856bd70fb876441f13776c2e4eddf93d232e0dc1e68a920329f5c2e6e683f1a1"
+    },
+    {
+      "path": "src/renderer/share/runShareCardModel.test.ts",
+      "category": "test",
+      "bytes": 5212,
+      "sha256": "4e77cbf8c97a97e420cdecdfe6b3a3626fbdf69bdbc58063c76e499bfd216d08"
+    },
+    {
+      "path": "src/renderer/share/runShareCardModel.ts",
+      "category": "source",
+      "bytes": 6362,
+      "sha256": "2e6a85b024941b6fd8cc112e7a9e9ba77a8bb95458a0ab4090b54b4cce699cd6"
+    },
+    {
+      "path": "src/renderer/share/saveRunShareImage.ts",
+      "category": "source",
+      "bytes": 2441,
+      "sha256": "296b7bff79e5376ee814c4a2973e4af1dc792fb912a99d736b4f8f0b527d33b7"
     },
     {
       "path": "src/renderer/steamStorePage.ts",
@@ -17433,8 +17475,8 @@
     {
       "path": "src/shared/contracts.ts",
       "category": "source",
-      "bytes": 81010,
-      "sha256": "4c9659f89d00babcd37b54e977baf574c23e861bb785c4228b3d6c28c3f67267"
+      "bytes": 81552,
+      "sha256": "bc6bf086a9ca95f5f10ee3c4452d58ef0de8a566727e6a053b1ead44ed9dfd03"
     },
     {
       "path": "src/shared/control-label-ambiguity.test.ts",
@@ -18327,8 +18369,8 @@
     {
       "path": "src/shared/ipc-channels.ts",
       "category": "source",
-      "bytes": 2646,
-      "sha256": "cf94fd60b388c08a7b2ebac41f13c8c8fa641d3eb6939c2580838a65ea191070"
+      "bytes": 2787,
+      "sha256": "9f5628f2e3b8d663184dbf78a56d8c7f39cf0b81211c9460735e323e859c8dd2"
     },
     {
       "path": "src/shared/keeper-rules.test.ts",
@@ -23030,7 +23072,7 @@
       "path": "src/main/ipc.test.ts",
       "layer": "main",
       "role": "test",
-      "lineCount": 284,
+      "lineCount": 347,
       "imports": [
         "file:src/main/ipc.ts",
         "file:src/main/persistence.ts",
@@ -23047,7 +23089,7 @@
       "path": "src/main/ipc.ts",
       "layer": "main",
       "role": "production",
-      "lineCount": 250,
+      "lineCount": 319,
       "imports": [
         "file:src/main/persistence.ts",
         "file:src/main/steam.ts",
@@ -23059,8 +23101,12 @@
       ],
       "exports": [
         "symbol:src/main/ipc.ts#normalizeGamepadKeyboardRequest",
+        "symbol:src/main/ipc.ts#normalizeRunImageRequest",
         "symbol:src/main/ipc.ts#registerIpcHandlers",
-        "symbol:src/main/ipc.ts#RendererErrorSink"
+        "symbol:src/main/ipc.ts#RendererErrorSink",
+        "symbol:src/main/ipc.ts#RUN_IMAGE_HEIGHT",
+        "symbol:src/main/ipc.ts#RUN_IMAGE_MAX_BYTES",
+        "symbol:src/main/ipc.ts#RUN_IMAGE_WIDTH"
       ],
       "testedBy": [
         "file:src/main/ipc.test.ts"
@@ -25595,7 +25641,7 @@
       "path": "src/preload/index.ts",
       "layer": "preload",
       "role": "production",
-      "lineCount": 28,
+      "lineCount": 29,
       "imports": [
         "file:src/shared/automation-seam.ts",
         "file:src/shared/contracts.ts",
@@ -29518,7 +29564,7 @@
       "path": "src/renderer/components/GameOverScreen.tsx",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 552,
+      "lineCount": 554,
       "imports": [
         "file:src/renderer/audio/gameSfx.ts",
         "file:src/renderer/audio/uiSfx.ts",
@@ -29527,6 +29573,7 @@
         "file:src/renderer/components/MainMenuBackground.tsx",
         "file:src/renderer/components/RunEndCinematic.tsx",
         "file:src/renderer/components/RunEndStamp.tsx",
+        "file:src/renderer/components/RunShareImageButton.tsx",
         "file:src/renderer/copy/fullGameLedgerCopy.ts",
         "file:src/renderer/copy/gameOverScreen.ts",
         "file:src/renderer/copy/passAndPlay.ts",
@@ -31822,6 +31869,23 @@
       "testedBy": [
         "file:src/renderer/components/runLoadingScreen.test.tsx"
       ]
+    },
+    {
+      "id": "file:src/renderer/components/RunShareImageButton.tsx",
+      "path": "src/renderer/components/RunShareImageButton.tsx",
+      "layer": "renderer",
+      "role": "production",
+      "lineCount": 72,
+      "imports": [
+        "file:src/renderer/copy/runShareImageCopy.ts",
+        "file:src/renderer/share/saveRunShareImage.ts",
+        "file:src/renderer/ui/index.ts",
+        "file:src/shared/contracts.ts"
+      ],
+      "exports": [
+        "symbol:src/renderer/components/RunShareImageButton.tsx#RunShareImageButton"
+      ],
+      "testedBy": []
     },
     {
       "id": "file:src/renderer/components/RunShell.test.tsx",
@@ -37200,6 +37264,20 @@
       "testedBy": []
     },
     {
+      "id": "file:src/renderer/copy/runShareImageCopy.ts",
+      "path": "src/renderer/copy/runShareImageCopy.ts",
+      "layer": "renderer",
+      "role": "production",
+      "lineCount": 12,
+      "imports": [
+        "file:src/shared/i18n.ts"
+      ],
+      "exports": [
+        "symbol:src/renderer/copy/runShareImageCopy.ts#runShareImageCopy"
+      ],
+      "testedBy": []
+    },
+    {
       "id": "file:src/renderer/copy/saveRecoveryNotice.ts",
       "path": "src/renderer/copy/saveRecoveryNotice.ts",
       "layer": "renderer",
@@ -37470,7 +37548,7 @@
       "path": "src/renderer/desktop-client.ts",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 168,
+      "lineCount": 195,
       "imports": [
         "file:src/shared/contracts.ts",
         "file:src/shared/save-data.ts"
@@ -39123,6 +39201,88 @@
       "testedBy": [
         "file:src/renderer/serviceWorker.test.ts"
       ]
+    },
+    {
+      "id": "file:src/renderer/share/runShareCardCanvas.ts",
+      "path": "src/renderer/share/runShareCardCanvas.ts",
+      "layer": "renderer",
+      "role": "production",
+      "lineCount": 179,
+      "imports": [
+        "file:src/renderer/share/runShareCardModel.ts"
+      ],
+      "exports": [
+        "symbol:src/renderer/share/runShareCardCanvas.ts#drawRunShareCard",
+        "symbol:src/renderer/share/runShareCardCanvas.ts#renderRunShareCardPng",
+        "symbol:src/renderer/share/runShareCardCanvas.ts#RUN_SHARE_CARD_FONTS"
+      ],
+      "testedBy": []
+    },
+    {
+      "id": "file:src/renderer/share/runShareCardModel.test.ts",
+      "path": "src/renderer/share/runShareCardModel.test.ts",
+      "layer": "renderer",
+      "role": "test",
+      "lineCount": 103,
+      "imports": [
+        "file:src/renderer/share/runShareCardModel.ts",
+        "file:src/shared/contracts.ts",
+        "file:src/shared/game-core.ts",
+        "file:src/shared/run-share-key.ts",
+        "file:src/shared/run-share-text.ts"
+      ],
+      "exports": [],
+      "testedBy": []
+    },
+    {
+      "id": "file:src/renderer/share/runShareCardModel.ts",
+      "path": "src/renderer/share/runShareCardModel.ts",
+      "layer": "renderer",
+      "role": "production",
+      "lineCount": 126,
+      "imports": [
+        "file:src/renderer/copy/chainBeat.ts",
+        "file:src/renderer/copy/runDialogCopy.ts",
+        "file:src/shared/chain-tier-rules.ts",
+        "file:src/shared/contracts.ts",
+        "file:src/shared/depth-rules.ts",
+        "file:src/shared/descent-length-rules.ts",
+        "file:src/shared/i18n.ts",
+        "file:src/shared/realm-rules.ts",
+        "file:src/shared/run-mode-identity.ts",
+        "file:src/shared/run-number-guards.ts",
+        "file:src/shared/run-relic-rules.ts",
+        "file:src/shared/run-share-key.ts"
+      ],
+      "exports": [
+        "symbol:src/renderer/share/runShareCardModel.ts#buildRunShareCard",
+        "symbol:src/renderer/share/runShareCardModel.ts#RUN_SHARE_CARD_HEIGHT",
+        "symbol:src/renderer/share/runShareCardModel.ts#RUN_SHARE_CARD_WIDTH",
+        "symbol:src/renderer/share/runShareCardModel.ts#RunShareCard",
+        "symbol:src/renderer/share/runShareCardModel.ts#runShareCardFileName",
+        "symbol:src/renderer/share/runShareCardModel.ts#runShareCardLabels"
+      ],
+      "testedBy": [
+        "file:src/renderer/share/runShareCardModel.test.ts"
+      ]
+    },
+    {
+      "id": "file:src/renderer/share/saveRunShareImage.ts",
+      "path": "src/renderer/share/saveRunShareImage.ts",
+      "layer": "renderer",
+      "role": "production",
+      "lineCount": 52,
+      "imports": [
+        "file:src/renderer/desktop-client.ts",
+        "file:src/renderer/share/runShareCardCanvas.ts",
+        "file:src/renderer/share/runShareCardModel.ts",
+        "file:src/shared/contracts.ts"
+      ],
+      "exports": [
+        "symbol:src/renderer/share/saveRunShareImage.ts#RunShareImageOutcome",
+        "symbol:src/renderer/share/saveRunShareImage.ts#saveRunShareImage"
+      ],
+      "testedBy": []
     },
     {
       "id": "file:src/renderer/steamStorePage.ts",
@@ -43360,7 +43520,7 @@
       "path": "src/shared/contracts.ts",
       "layer": "shared",
       "role": "production",
-      "lineCount": 1585,
+      "lineCount": 1594,
       "imports": [
         "file:src/shared/board-fold-rules.ts",
         "file:src/shared/elemental-loot-rules.ts",
@@ -43456,6 +43616,7 @@
         "symbol:src/shared/contracts.ts#RichPresenceToken",
         "symbol:src/shared/contracts.ts#RunEndReason",
         "symbol:src/shared/contracts.ts#RunHistoryRecord",
+        "symbol:src/shared/contracts.ts#RunImageSaveResult",
         "symbol:src/shared/contracts.ts#RunState",
         "symbol:src/shared/contracts.ts#RunStatus",
         "symbol:src/shared/contracts.ts#RunSummary",
@@ -43555,6 +43716,7 @@
         "file:src/renderer/hooks/useDistractionChannelTick.integration.test.tsx",
         "file:src/renderer/hooks/useHudPoliteLiveAnnouncement.test.ts",
         "file:src/renderer/saveTransfer.test.ts",
+        "file:src/renderer/share/runShareCardModel.test.ts",
         "file:src/renderer/store/hydrationController.test.ts",
         "file:src/renderer/store/levelCompleteContinuationExecutor.test.ts",
         "file:src/renderer/store/matchScorePop.test.ts",
@@ -45795,6 +45957,7 @@
         "file:src/renderer/components/RunShell.test.tsx",
         "file:src/renderer/components/RunShellFeaturedGoal.test.tsx",
         "file:src/renderer/components/RunShellItemTray.test.tsx",
+        "file:src/renderer/share/runShareCardModel.test.ts",
         "file:src/renderer/store/playtestAnswerHooks.test.ts",
         "file:src/renderer/store/playtestStoreSlice.test.ts",
         "file:src/renderer/store/runAssist.test.ts",
@@ -47109,7 +47272,7 @@
       "path": "src/shared/ipc-channels.ts",
       "layer": "shared",
       "role": "production",
-      "lineCount": 56,
+      "lineCount": 59,
       "imports": [
         "file:src/shared/contracts.ts"
       ],
@@ -51502,6 +51665,7 @@
         "symbol:src/shared/run-share-key.ts#RunShareVariant"
       ],
       "testedBy": [
+        "file:src/renderer/share/runShareCardModel.test.ts",
         "file:src/renderer/testPace.test.ts",
         "file:src/shared/depth-rules.test.ts",
         "file:src/shared/descent-run-summary.test.ts",
@@ -51542,6 +51706,7 @@
         "symbol:src/shared/run-share-text.ts#RunShareText"
       ],
       "testedBy": [
+        "file:src/renderer/share/runShareCardModel.test.ts",
         "file:src/shared/descent-run-summary.test.ts",
         "file:src/shared/release-checklist.test.ts",
         "file:src/shared/run-share-text.test.ts"
@@ -55153,24 +55318,56 @@
       "name": "normalizeGamepadKeyboardRequest",
       "kind": "value",
       "file": "src/main/ipc.ts",
-      "line": 32,
-      "endLine": 45
+      "line": 35,
+      "endLine": 48
+    },
+    {
+      "id": "symbol:src/main/ipc.ts#normalizeRunImageRequest",
+      "name": "normalizeRunImageRequest",
+      "kind": "value",
+      "file": "src/main/ipc.ts",
+      "line": 72,
+      "endLine": 80
     },
     {
       "id": "symbol:src/main/ipc.ts#registerIpcHandlers",
       "name": "registerIpcHandlers",
       "kind": "value",
       "file": "src/main/ipc.ts",
-      "line": 64,
-      "endLine": 249
+      "line": 99,
+      "endLine": 318
     },
     {
       "id": "symbol:src/main/ipc.ts#RendererErrorSink",
       "name": "RendererErrorSink",
       "kind": "interface",
       "file": "src/main/ipc.ts",
-      "line": 47,
+      "line": 82,
+      "endLine": 87
+    },
+    {
+      "id": "symbol:src/main/ipc.ts#RUN_IMAGE_HEIGHT",
+      "name": "RUN_IMAGE_HEIGHT",
+      "kind": "value",
+      "file": "src/main/ipc.ts",
+      "line": 52,
       "endLine": 52
+    },
+    {
+      "id": "symbol:src/main/ipc.ts#RUN_IMAGE_MAX_BYTES",
+      "name": "RUN_IMAGE_MAX_BYTES",
+      "kind": "value",
+      "file": "src/main/ipc.ts",
+      "line": 54,
+      "endLine": 54
+    },
+    {
+      "id": "symbol:src/main/ipc.ts#RUN_IMAGE_WIDTH",
+      "name": "RUN_IMAGE_WIDTH",
+      "kind": "value",
+      "file": "src/main/ipc.ts",
+      "line": 51,
+      "endLine": 51
     },
     {
       "id": "symbol:src/main/persistence.ts#PersistenceService",
@@ -61097,8 +61294,8 @@
       "name": "default",
       "kind": "ExportAssignment",
       "file": "src/renderer/components/GameOverScreen.tsx",
-      "line": 551,
-      "endLine": 551
+      "line": 553,
+      "endLine": 553
     },
     {
       "id": "symbol:src/renderer/components/GamepadGlyph.tsx#GamepadGlyph",
@@ -63459,6 +63656,14 @@
       "file": "src/renderer/components/RunLoadingScreen.tsx",
       "line": 30,
       "endLine": 76
+    },
+    {
+      "id": "symbol:src/renderer/components/RunShareImageButton.tsx#RunShareImageButton",
+      "name": "RunShareImageButton",
+      "kind": "value",
+      "file": "src/renderer/components/RunShareImageButton.tsx",
+      "line": 32,
+      "endLine": 71
     },
     {
       "id": "symbol:src/renderer/components/RunShell.tsx#COMBO_LOST_MS",
@@ -69845,6 +70050,14 @@
       "endLine": 28
     },
     {
+      "id": "symbol:src/renderer/copy/runShareImageCopy.ts#runShareImageCopy",
+      "name": "runShareImageCopy",
+      "kind": "value",
+      "file": "src/renderer/copy/runShareImageCopy.ts",
+      "line": 4,
+      "endLine": 11
+    },
+    {
       "id": "symbol:src/renderer/copy/saveRecoveryNotice.ts#SAVE_RECOVERY_COPY",
       "name": "SAVE_RECOVERY_COPY",
       "kind": "value",
@@ -70121,32 +70334,32 @@
       "name": "desktopClient",
       "kind": "value",
       "file": "src/renderer/desktop-client.ts",
-      "line": 161,
-      "endLine": 161
+      "line": 188,
+      "endLine": 188
     },
     {
       "id": "symbol:src/renderer/desktop-client.ts#hasDesktopBridge",
       "name": "hasDesktopBridge",
       "kind": "value",
       "file": "src/renderer/desktop-client.ts",
-      "line": 167,
-      "endLine": 167
+      "line": 194,
+      "endLine": 194
     },
     {
       "id": "symbol:src/renderer/desktop-client.ts#UNREADABLE_SAVE_KEY_PREFIX",
       "name": "UNREADABLE_SAVE_KEY_PREFIX",
       "kind": "value",
       "file": "src/renderer/desktop-client.ts",
-      "line": 65,
-      "endLine": 65
+      "line": 66,
+      "endLine": 66
     },
     {
       "id": "symbol:src/renderer/desktop-client.ts#UNREADABLE_SAVES_KEPT",
       "name": "UNREADABLE_SAVES_KEPT",
       "kind": "value",
       "file": "src/renderer/desktop-client.ts",
-      "line": 67,
-      "endLine": 67
+      "line": 68,
+      "endLine": 68
     },
     {
       "id": "symbol:src/renderer/dev/BlueprintExplorer.tsx#default",
@@ -71747,6 +71960,94 @@
       "file": "src/renderer/serviceWorker.ts",
       "line": 24,
       "endLine": 24
+    },
+    {
+      "id": "symbol:src/renderer/share/runShareCardCanvas.ts#drawRunShareCard",
+      "name": "drawRunShareCard",
+      "kind": "value",
+      "file": "src/renderer/share/runShareCardCanvas.ts",
+      "line": 74,
+      "endLine": 164
+    },
+    {
+      "id": "symbol:src/renderer/share/runShareCardCanvas.ts#renderRunShareCardPng",
+      "name": "renderRunShareCardPng",
+      "kind": "value",
+      "file": "src/renderer/share/runShareCardCanvas.ts",
+      "line": 167,
+      "endLine": 178
+    },
+    {
+      "id": "symbol:src/renderer/share/runShareCardCanvas.ts#RUN_SHARE_CARD_FONTS",
+      "name": "RUN_SHARE_CARD_FONTS",
+      "kind": "value",
+      "file": "src/renderer/share/runShareCardCanvas.ts",
+      "line": 25,
+      "endLine": 31
+    },
+    {
+      "id": "symbol:src/renderer/share/runShareCardModel.ts#buildRunShareCard",
+      "name": "buildRunShareCard",
+      "kind": "value",
+      "file": "src/renderer/share/runShareCardModel.ts",
+      "line": 86,
+      "endLine": 121
+    },
+    {
+      "id": "symbol:src/renderer/share/runShareCardModel.ts#RUN_SHARE_CARD_HEIGHT",
+      "name": "RUN_SHARE_CARD_HEIGHT",
+      "kind": "value",
+      "file": "src/renderer/share/runShareCardModel.ts",
+      "line": 23,
+      "endLine": 23
+    },
+    {
+      "id": "symbol:src/renderer/share/runShareCardModel.ts#RUN_SHARE_CARD_WIDTH",
+      "name": "RUN_SHARE_CARD_WIDTH",
+      "kind": "value",
+      "file": "src/renderer/share/runShareCardModel.ts",
+      "line": 22,
+      "endLine": 22
+    },
+    {
+      "id": "symbol:src/renderer/share/runShareCardModel.ts#RunShareCard",
+      "name": "RunShareCard",
+      "kind": "interface",
+      "file": "src/renderer/share/runShareCardModel.ts",
+      "line": 25,
+      "endLine": 57
+    },
+    {
+      "id": "symbol:src/renderer/share/runShareCardModel.ts#runShareCardFileName",
+      "name": "runShareCardFileName",
+      "kind": "value",
+      "file": "src/renderer/share/runShareCardModel.ts",
+      "line": 124,
+      "endLine": 125
+    },
+    {
+      "id": "symbol:src/renderer/share/runShareCardModel.ts#runShareCardLabels",
+      "name": "runShareCardLabels",
+      "kind": "value",
+      "file": "src/renderer/share/runShareCardModel.ts",
+      "line": 61,
+      "endLine": 71
+    },
+    {
+      "id": "symbol:src/renderer/share/saveRunShareImage.ts#RunShareImageOutcome",
+      "name": "RunShareImageOutcome",
+      "kind": "interface",
+      "file": "src/renderer/share/saveRunShareImage.ts",
+      "line": 14,
+      "endLine": 18
+    },
+    {
+      "id": "symbol:src/renderer/share/saveRunShareImage.ts#saveRunShareImage",
+      "name": "saveRunShareImage",
+      "kind": "value",
+      "file": "src/renderer/share/saveRunShareImage.ts",
+      "line": 35,
+      "endLine": 51
     },
     {
       "id": "symbol:src/renderer/steamStorePage.ts#getSteamStorePageUrl",
@@ -77738,7 +78039,7 @@
       "kind": "interface",
       "file": "src/shared/contracts.ts",
       "line": 1551,
-      "endLine": 1584
+      "endLine": 1590
     },
     {
       "id": "symbol:src/shared/contracts.ts#DisplayMode",
@@ -78291,6 +78592,14 @@
       "file": "src/shared/contracts.ts",
       "line": 1446,
       "endLine": 1465
+    },
+    {
+      "id": "symbol:src/shared/contracts.ts#RunImageSaveResult",
+      "name": "RunImageSaveResult",
+      "kind": "type",
+      "file": "src/shared/contracts.ts",
+      "line": 1593,
+      "endLine": 1593
     },
     {
       "id": "symbol:src/shared/contracts.ts#RunState",
@@ -83577,8 +83886,8 @@
       "name": "DESKTOP_IPC_CHANNELS",
       "kind": "value",
       "file": "src/shared/ipc-channels.ts",
-      "line": 24,
-      "endLine": 38
+      "line": 25,
+      "endLine": 40
     },
     {
       "id": "symbol:src/shared/ipc-channels.ts#IPC_CHANNELS",
@@ -83586,15 +83895,15 @@
       "kind": "value",
       "file": "src/shared/ipc-channels.ts",
       "line": 7,
-      "endLine": 21
+      "endLine": 22
     },
     {
       "id": "symbol:src/shared/ipc-channels.ts#IPC_CHANNELS_LEGACY_DESKTOP",
       "name": "IPC_CHANNELS_LEGACY_DESKTOP",
       "kind": "value",
       "file": "src/shared/ipc-channels.ts",
-      "line": 41,
-      "endLine": 55
+      "line": 43,
+      "endLine": 58
     },
     {
       "id": "symbol:src/shared/keeper-rules.ts#applyKeeperTurn",
@@ -101051,7 +101360,7 @@
         },
         {
           "path": "src/renderer/components/GameOverScreen.tsx",
-          "line": 36
+          "line": 37
         }
       ],
       "tests": [
@@ -104881,6 +105190,12 @@
       "kind": "exports"
     },
     {
+      "id": "exports:src/main/ipc.ts->symbol:src/main/ipc.ts#normalizeRunImageRequest",
+      "source": "file:src/main/ipc.ts",
+      "target": "symbol:src/main/ipc.ts#normalizeRunImageRequest",
+      "kind": "exports"
+    },
+    {
       "id": "exports:src/main/ipc.ts->symbol:src/main/ipc.ts#registerIpcHandlers",
       "source": "file:src/main/ipc.ts",
       "target": "symbol:src/main/ipc.ts#registerIpcHandlers",
@@ -104890,6 +105205,24 @@
       "id": "exports:src/main/ipc.ts->symbol:src/main/ipc.ts#RendererErrorSink",
       "source": "file:src/main/ipc.ts",
       "target": "symbol:src/main/ipc.ts#RendererErrorSink",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/main/ipc.ts->symbol:src/main/ipc.ts#RUN_IMAGE_HEIGHT",
+      "source": "file:src/main/ipc.ts",
+      "target": "symbol:src/main/ipc.ts#RUN_IMAGE_HEIGHT",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/main/ipc.ts->symbol:src/main/ipc.ts#RUN_IMAGE_MAX_BYTES",
+      "source": "file:src/main/ipc.ts",
+      "target": "symbol:src/main/ipc.ts#RUN_IMAGE_MAX_BYTES",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/main/ipc.ts->symbol:src/main/ipc.ts#RUN_IMAGE_WIDTH",
+      "source": "file:src/main/ipc.ts",
+      "target": "symbol:src/main/ipc.ts#RUN_IMAGE_WIDTH",
       "kind": "exports"
     },
     {
@@ -111109,6 +111442,12 @@
       "kind": "exports"
     },
     {
+      "id": "exports:src/renderer/components/RunShareImageButton.tsx->symbol:src/renderer/components/RunShareImageButton.tsx#RunShareImageButton",
+      "source": "file:src/renderer/components/RunShareImageButton.tsx",
+      "target": "symbol:src/renderer/components/RunShareImageButton.tsx#RunShareImageButton",
+      "kind": "exports"
+    },
+    {
       "id": "exports:src/renderer/components/RunShell.tsx->symbol:src/renderer/components/RunShell.tsx#COMBO_LOST_MS",
       "source": "file:src/renderer/components/RunShell.tsx",
       "target": "symbol:src/renderer/components/RunShell.tsx#COMBO_LOST_MS",
@@ -115897,6 +116236,12 @@
       "kind": "exports"
     },
     {
+      "id": "exports:src/renderer/copy/runShareImageCopy.ts->symbol:src/renderer/copy/runShareImageCopy.ts#runShareImageCopy",
+      "source": "file:src/renderer/copy/runShareImageCopy.ts",
+      "target": "symbol:src/renderer/copy/runShareImageCopy.ts#runShareImageCopy",
+      "kind": "exports"
+    },
+    {
       "id": "exports:src/renderer/copy/saveRecoveryNotice.ts->symbol:src/renderer/copy/saveRecoveryNotice.ts#SAVE_RECOVERY_COPY",
       "source": "file:src/renderer/copy/saveRecoveryNotice.ts",
       "target": "symbol:src/renderer/copy/saveRecoveryNotice.ts#SAVE_RECOVERY_COPY",
@@ -117322,6 +117667,72 @@
       "id": "exports:src/renderer/serviceWorker.ts->symbol:src/renderer/serviceWorker.ts#STALE_CHUNK_RELOAD_KEY",
       "source": "file:src/renderer/serviceWorker.ts",
       "target": "symbol:src/renderer/serviceWorker.ts#STALE_CHUNK_RELOAD_KEY",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/share/runShareCardCanvas.ts->symbol:src/renderer/share/runShareCardCanvas.ts#drawRunShareCard",
+      "source": "file:src/renderer/share/runShareCardCanvas.ts",
+      "target": "symbol:src/renderer/share/runShareCardCanvas.ts#drawRunShareCard",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/share/runShareCardCanvas.ts->symbol:src/renderer/share/runShareCardCanvas.ts#renderRunShareCardPng",
+      "source": "file:src/renderer/share/runShareCardCanvas.ts",
+      "target": "symbol:src/renderer/share/runShareCardCanvas.ts#renderRunShareCardPng",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/share/runShareCardCanvas.ts->symbol:src/renderer/share/runShareCardCanvas.ts#RUN_SHARE_CARD_FONTS",
+      "source": "file:src/renderer/share/runShareCardCanvas.ts",
+      "target": "symbol:src/renderer/share/runShareCardCanvas.ts#RUN_SHARE_CARD_FONTS",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/share/runShareCardModel.ts->symbol:src/renderer/share/runShareCardModel.ts#buildRunShareCard",
+      "source": "file:src/renderer/share/runShareCardModel.ts",
+      "target": "symbol:src/renderer/share/runShareCardModel.ts#buildRunShareCard",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/share/runShareCardModel.ts->symbol:src/renderer/share/runShareCardModel.ts#RUN_SHARE_CARD_HEIGHT",
+      "source": "file:src/renderer/share/runShareCardModel.ts",
+      "target": "symbol:src/renderer/share/runShareCardModel.ts#RUN_SHARE_CARD_HEIGHT",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/share/runShareCardModel.ts->symbol:src/renderer/share/runShareCardModel.ts#RUN_SHARE_CARD_WIDTH",
+      "source": "file:src/renderer/share/runShareCardModel.ts",
+      "target": "symbol:src/renderer/share/runShareCardModel.ts#RUN_SHARE_CARD_WIDTH",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/share/runShareCardModel.ts->symbol:src/renderer/share/runShareCardModel.ts#RunShareCard",
+      "source": "file:src/renderer/share/runShareCardModel.ts",
+      "target": "symbol:src/renderer/share/runShareCardModel.ts#RunShareCard",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/share/runShareCardModel.ts->symbol:src/renderer/share/runShareCardModel.ts#runShareCardFileName",
+      "source": "file:src/renderer/share/runShareCardModel.ts",
+      "target": "symbol:src/renderer/share/runShareCardModel.ts#runShareCardFileName",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/share/runShareCardModel.ts->symbol:src/renderer/share/runShareCardModel.ts#runShareCardLabels",
+      "source": "file:src/renderer/share/runShareCardModel.ts",
+      "target": "symbol:src/renderer/share/runShareCardModel.ts#runShareCardLabels",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/share/saveRunShareImage.ts->symbol:src/renderer/share/saveRunShareImage.ts#RunShareImageOutcome",
+      "source": "file:src/renderer/share/saveRunShareImage.ts",
+      "target": "symbol:src/renderer/share/saveRunShareImage.ts#RunShareImageOutcome",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/share/saveRunShareImage.ts->symbol:src/renderer/share/saveRunShareImage.ts#saveRunShareImage",
+      "source": "file:src/renderer/share/saveRunShareImage.ts",
+      "target": "symbol:src/renderer/share/saveRunShareImage.ts#saveRunShareImage",
       "kind": "exports"
     },
     {
@@ -122230,6 +122641,12 @@
       "id": "exports:src/shared/contracts.ts->symbol:src/shared/contracts.ts#RunHistoryRecord",
       "source": "file:src/shared/contracts.ts",
       "target": "symbol:src/shared/contracts.ts#RunHistoryRecord",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/contracts.ts->symbol:src/shared/contracts.ts#RunImageSaveResult",
+      "source": "file:src/shared/contracts.ts",
+      "target": "symbol:src/shared/contracts.ts#RunImageSaveResult",
       "kind": "exports"
     },
     {
@@ -145194,6 +145611,12 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/renderer/components/GameOverScreen.tsx->src/renderer/components/RunShareImageButton.tsx",
+      "source": "file:src/renderer/components/GameOverScreen.tsx",
+      "target": "file:src/renderer/components/RunShareImageButton.tsx",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/renderer/components/GameOverScreen.tsx->src/renderer/copy/fullGameLedgerCopy.ts",
       "source": "file:src/renderer/components/GameOverScreen.tsx",
       "target": "file:src/renderer/copy/fullGameLedgerCopy.ts",
@@ -148761,6 +149184,30 @@
       "id": "imports:src/renderer/components/RunLoadingScreen.tsx->src/shared/i18n.ts",
       "source": "file:src/renderer/components/RunLoadingScreen.tsx",
       "target": "file:src/shared/i18n.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/RunShareImageButton.tsx->src/renderer/copy/runShareImageCopy.ts",
+      "source": "file:src/renderer/components/RunShareImageButton.tsx",
+      "target": "file:src/renderer/copy/runShareImageCopy.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/RunShareImageButton.tsx->src/renderer/share/saveRunShareImage.ts",
+      "source": "file:src/renderer/components/RunShareImageButton.tsx",
+      "target": "file:src/renderer/share/saveRunShareImage.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/RunShareImageButton.tsx->src/renderer/ui/index.ts",
+      "source": "file:src/renderer/components/RunShareImageButton.tsx",
+      "target": "file:src/renderer/ui/index.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/RunShareImageButton.tsx->src/shared/contracts.ts",
+      "source": "file:src/renderer/components/RunShareImageButton.tsx",
+      "target": "file:src/shared/contracts.ts",
       "kind": "imports"
     },
     {
@@ -154728,6 +155175,12 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/renderer/copy/runShareImageCopy.ts->src/shared/i18n.ts",
+      "source": "file:src/renderer/copy/runShareImageCopy.ts",
+      "target": "file:src/shared/i18n.ts",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/renderer/copy/saveRecoveryNotice.ts->src/shared/i18n.ts",
       "source": "file:src/renderer/copy/saveRecoveryNotice.ts",
       "target": "file:src/shared/i18n.ts",
@@ -155919,6 +156372,138 @@
       "id": "imports:src/renderer/serviceWorker.test.ts->src/renderer/serviceWorker.ts",
       "source": "file:src/renderer/serviceWorker.test.ts",
       "target": "file:src/renderer/serviceWorker.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/share/runShareCardCanvas.ts->src/renderer/share/runShareCardModel.ts",
+      "source": "file:src/renderer/share/runShareCardCanvas.ts",
+      "target": "file:src/renderer/share/runShareCardModel.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/share/runShareCardModel.test.ts->src/renderer/share/runShareCardModel.ts",
+      "source": "file:src/renderer/share/runShareCardModel.test.ts",
+      "target": "file:src/renderer/share/runShareCardModel.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/share/runShareCardModel.test.ts->src/shared/contracts.ts",
+      "source": "file:src/renderer/share/runShareCardModel.test.ts",
+      "target": "file:src/shared/contracts.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/share/runShareCardModel.test.ts->src/shared/game-core.ts",
+      "source": "file:src/renderer/share/runShareCardModel.test.ts",
+      "target": "file:src/shared/game-core.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/share/runShareCardModel.test.ts->src/shared/run-share-key.ts",
+      "source": "file:src/renderer/share/runShareCardModel.test.ts",
+      "target": "file:src/shared/run-share-key.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/share/runShareCardModel.test.ts->src/shared/run-share-text.ts",
+      "source": "file:src/renderer/share/runShareCardModel.test.ts",
+      "target": "file:src/shared/run-share-text.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/share/runShareCardModel.ts->src/renderer/copy/chainBeat.ts",
+      "source": "file:src/renderer/share/runShareCardModel.ts",
+      "target": "file:src/renderer/copy/chainBeat.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/share/runShareCardModel.ts->src/renderer/copy/runDialogCopy.ts",
+      "source": "file:src/renderer/share/runShareCardModel.ts",
+      "target": "file:src/renderer/copy/runDialogCopy.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/share/runShareCardModel.ts->src/shared/chain-tier-rules.ts",
+      "source": "file:src/renderer/share/runShareCardModel.ts",
+      "target": "file:src/shared/chain-tier-rules.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/share/runShareCardModel.ts->src/shared/contracts.ts",
+      "source": "file:src/renderer/share/runShareCardModel.ts",
+      "target": "file:src/shared/contracts.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/share/runShareCardModel.ts->src/shared/depth-rules.ts",
+      "source": "file:src/renderer/share/runShareCardModel.ts",
+      "target": "file:src/shared/depth-rules.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/share/runShareCardModel.ts->src/shared/descent-length-rules.ts",
+      "source": "file:src/renderer/share/runShareCardModel.ts",
+      "target": "file:src/shared/descent-length-rules.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/share/runShareCardModel.ts->src/shared/i18n.ts",
+      "source": "file:src/renderer/share/runShareCardModel.ts",
+      "target": "file:src/shared/i18n.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/share/runShareCardModel.ts->src/shared/realm-rules.ts",
+      "source": "file:src/renderer/share/runShareCardModel.ts",
+      "target": "file:src/shared/realm-rules.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/share/runShareCardModel.ts->src/shared/run-mode-identity.ts",
+      "source": "file:src/renderer/share/runShareCardModel.ts",
+      "target": "file:src/shared/run-mode-identity.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/share/runShareCardModel.ts->src/shared/run-number-guards.ts",
+      "source": "file:src/renderer/share/runShareCardModel.ts",
+      "target": "file:src/shared/run-number-guards.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/share/runShareCardModel.ts->src/shared/run-relic-rules.ts",
+      "source": "file:src/renderer/share/runShareCardModel.ts",
+      "target": "file:src/shared/run-relic-rules.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/share/runShareCardModel.ts->src/shared/run-share-key.ts",
+      "source": "file:src/renderer/share/runShareCardModel.ts",
+      "target": "file:src/shared/run-share-key.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/share/saveRunShareImage.ts->src/renderer/desktop-client.ts",
+      "source": "file:src/renderer/share/saveRunShareImage.ts",
+      "target": "file:src/renderer/desktop-client.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/share/saveRunShareImage.ts->src/renderer/share/runShareCardCanvas.ts",
+      "source": "file:src/renderer/share/saveRunShareImage.ts",
+      "target": "file:src/renderer/share/runShareCardCanvas.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/share/saveRunShareImage.ts->src/renderer/share/runShareCardModel.ts",
+      "source": "file:src/renderer/share/saveRunShareImage.ts",
+      "target": "file:src/renderer/share/runShareCardModel.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/share/saveRunShareImage.ts->src/shared/contracts.ts",
+      "source": "file:src/renderer/share/saveRunShareImage.ts",
+      "target": "file:src/shared/contracts.ts",
       "kind": "imports"
     },
     {
@@ -181585,6 +182170,12 @@
       "kind": "tested_by"
     },
     {
+      "id": "tested_by:src/renderer/share/runShareCardModel.ts->file:src/renderer/share/runShareCardModel.test.ts",
+      "source": "file:src/renderer/share/runShareCardModel.ts",
+      "target": "file:src/renderer/share/runShareCardModel.test.ts",
+      "kind": "tested_by"
+    },
+    {
       "id": "tested_by:src/renderer/store/achievementPersistence.ts->file:src/renderer/store/achievementPersistence.test.ts",
       "source": "file:src/renderer/store/achievementPersistence.ts",
       "target": "file:src/renderer/store/achievementPersistence.test.ts",
@@ -183394,6 +183985,12 @@
       "id": "tested_by:src/shared/contracts.ts->file:src/renderer/saveTransfer.test.ts",
       "source": "file:src/shared/contracts.ts",
       "target": "file:src/renderer/saveTransfer.test.ts",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:src/shared/contracts.ts->file:src/renderer/share/runShareCardModel.test.ts",
+      "source": "file:src/shared/contracts.ts",
+      "target": "file:src/renderer/share/runShareCardModel.test.ts",
       "kind": "tested_by"
     },
     {
@@ -185476,6 +186073,12 @@
       "id": "tested_by:src/shared/game-core.ts->file:src/renderer/components/RunShellItemTray.test.tsx",
       "source": "file:src/shared/game-core.ts",
       "target": "file:src/renderer/components/RunShellItemTray.test.tsx",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:src/shared/game-core.ts->file:src/renderer/share/runShareCardModel.test.ts",
+      "source": "file:src/shared/game-core.ts",
+      "target": "file:src/renderer/share/runShareCardModel.test.ts",
       "kind": "tested_by"
     },
     {
@@ -188365,6 +188968,12 @@
       "kind": "tested_by"
     },
     {
+      "id": "tested_by:src/shared/run-share-key.ts->file:src/renderer/share/runShareCardModel.test.ts",
+      "source": "file:src/shared/run-share-key.ts",
+      "target": "file:src/renderer/share/runShareCardModel.test.ts",
+      "kind": "tested_by"
+    },
+    {
       "id": "tested_by:src/shared/run-share-key.ts->file:src/renderer/testPace.test.ts",
       "source": "file:src/shared/run-share-key.ts",
       "target": "file:src/renderer/testPace.test.ts",
@@ -188398,6 +189007,12 @@
       "id": "tested_by:src/shared/run-share-key.ts->file:src/shared/run-share-key.test.ts",
       "source": "file:src/shared/run-share-key.ts",
       "target": "file:src/shared/run-share-key.test.ts",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:src/shared/run-share-text.ts->file:src/renderer/share/runShareCardModel.test.ts",
+      "source": "file:src/shared/run-share-text.ts",
+      "target": "file:src/renderer/share/runShareCardModel.test.ts",
       "kind": "tested_by"
     },
     {

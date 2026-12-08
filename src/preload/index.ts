@@ -16,7 +16,8 @@ const desktopApi: DesktopApi = {
     recordRunStats: (stats) => ipcRenderer.invoke(DESKTOP_IPC_CHANNELS.recordRunStats, stats),
     showGamepadKeyboard: (request) => ipcRenderer.invoke(DESKTOP_IPC_CHANNELS.showGamepadKeyboard, request),
     isSteamConnected: () => ipcRenderer.invoke(DESKTOP_IPC_CHANNELS.isSteamConnected),
-    quitApp: () => ipcRenderer.invoke(DESKTOP_IPC_CHANNELS.quitApp)
+    quitApp: () => ipcRenderer.invoke(DESKTOP_IPC_CHANNELS.quitApp),
+    saveRunImage: (fileName, png) => ipcRenderer.invoke(DESKTOP_IPC_CHANNELS.saveRunImage, fileName, png)
 };
 
 contextBridge.exposeInMainWorld('desktop', desktopApi);

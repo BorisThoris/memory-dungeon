@@ -2,6 +2,7 @@ import type {
     AchievementUnlockResult,
     CrashReportSummary,
     DesktopApi,
+    RunImageSaveResult,
     SaveData,
     Settings
 } from '../shared/contracts';
@@ -148,6 +149,32 @@ const fallbackClient: DesktopApi = {
     },
     async quitApp(): Promise<void> {
         /* Electron uses preload IPC; web/Vitest uses this no-op unless window.desktop is mocked. */
+    },
+    /**
+     * No save dialog in a browser: the card downloads under its suggested name, which is where a
+     * browser's own "Save as" puts it. The copy to the clipboard is the caller's (`saveRunShareImage`).
+     */
+    async saveRunImage(fileName: string, png: Uint8Array): Promise<RunImageSaveResult> {
+        if (typeof document === 'undefined' || typeof URL.createObjectURL !== 'function') {
+            return 'failed';
+        }
+        try {
+            const url = URL.createObjectURL(new Blob([png as BlobPart], { type: 'image/png' }));
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = fileName;
+            link.rel = 'noopener';
+            link.style.display = 'none';
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+            // The download has its own reference once started; keep the URL a moment for slow hosts.
+            window.setTimeout(() => URL.revokeObjectURL(url), 60_000);
+            return 'saved';
+        } catch (error) {
+            console.warn('[desktop-client] run image download failed', error);
+            return 'failed';
+        }
     }
 };
 
