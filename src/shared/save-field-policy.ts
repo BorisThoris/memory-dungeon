@@ -16,7 +16,7 @@ export interface SaveFieldPolicy {
     recoveryPolicy: string;
 }
 
-export const SAVE_FIELD_POLICY_VERSION = 'save-224-v13';
+export const SAVE_FIELD_POLICY_VERSION = 'save-224-v14';
 
 const SAVE_FIELD_POLICIES: readonly SaveFieldPolicy[] = [
     {
@@ -161,6 +161,13 @@ const SAVE_FIELD_POLICIES: readonly SaveFieldPolicy[] = [
         owner: 'Settings',
         migrationRequiredWhenChanged: true,
         recoveryPolicy: "A missing or invalid daily music toggle falls back to the day's music on."
+    },
+    {
+        field: 'settings.seenCardMarksEnabled',
+        scope: 'persisted_save',
+        owner: 'Settings',
+        migrationRequiredWhenChanged: true,
+        recoveryPolicy: 'A missing or invalid seen-card mark toggle falls back to off, the unassisted default.'
     }
 ];
 

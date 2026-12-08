@@ -403,6 +403,8 @@ interface TileBoardProps {
     onboardingTargetTileIds?: readonly string[];
     /** Distance-to-pair badge on flipped tiles (Manhattan grid steps). */
     pairProximityHintsEnabled?: boolean;
+    /** Mark seen cards (`seenCards.ts`): face-down cards that wear the seen mark; empty while the assist is off. */
+    seenMarkTileIds?: readonly string[];
     onTileSelect: (tileId: string) => void;
     /** `shifting_spotlight` — show ward/bounty corner markers on face-down tiles. */
     shiftingSpotlightActive?: boolean;
@@ -444,6 +446,7 @@ interface MouseDragSnapshot {
 
 const MOUSE_PAN_DRAG_THRESHOLD_PX = 8;
 const EMPTY_TILE_IDS: ReadonlySet<string> = new Set();
+const EMPTY_SEEN_MARK_TILE_IDS: readonly string[] = [];
 const BOARD_MARKER_READABILITY_CONTRACT =
     tr.s('hidden selected matched disabled findable trait chain-ready chain-surge chain-reward-hot chain-setup trait-combo trait-combo-surge trait-payoff-stack trait-route-target selected-followup');
 const BOARD_MARKER_SHAPE_CONTRACT = tr.s('linked-route combo-surge payoff-bar payoff-stack swap-target-crossbar followup-target');
@@ -660,6 +663,7 @@ const TileBoard = forwardRef<TileBoardHandle, TileBoardProps>(function TileBoard
         showTutorialPairMarkers = false,
         onboardingTargetTileIds,
         pairProximityHintsEnabled = true,
+        seenMarkTileIds = EMPTY_SEEN_MARK_TILE_IDS,
         onTileSelect,
         shiftingSpotlightActive = false,
         peekPowerVisualActive = false,
@@ -3336,6 +3340,7 @@ const TileBoard = forwardRef<TileBoardHandle, TileBoardProps>(function TileBoard
                                         onTileHover={handleTileHover}
                                         onViewportMetricsChange={handleStageViewportChange}
                                         pairProximityHintsEnabled={pairProximityHintsEnabled}
+                                        seenMarkTileIds={seenMarkTileIds}
                                         peekRevealedTileIds={peekRevealedTileIds}
                                         pinnedTileIds={pinnedTileIds}
                                         previewActive={previewActive}

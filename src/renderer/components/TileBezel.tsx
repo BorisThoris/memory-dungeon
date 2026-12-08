@@ -38,6 +38,7 @@ import { getBreakWaveDelaySec } from './tileBoardBreakWave';
 import { TileBoardEffectOverlays } from './TileBoardEffectOverlays';
 import { TileBoardHoverChrome } from './TileBoardHoverChrome';
 import { TileBoardReadabilityMarkers } from './TileBoardReadabilityMarkers';
+import { SeenCardMark } from './SeenCardMark';
 import {
     cardBendSegmentsFor,
     applyCardWearTextureAnisotropy,
@@ -160,6 +161,8 @@ interface TileBezelProps {
     powerBackAccent?: 'peek' | 'pin' | 'swap' | 'swapOrigin' | 'clump' | 'clumpNext' | null;
     traitRouteReadabilityIntensity?: TileTraitRouteReadabilityIntensity;
     selectedTraitFollowupBack?: boolean;
+    /** Mark seen cards (`seenCards.ts`): this face-down card was face up this floor. */
+    seenMarkBack?: boolean;
     nonPickableBack?: boolean;
     traitComboSurgeBack?: boolean;
 }
@@ -241,6 +244,7 @@ const TileBezelInner = ({
     powerBackAccent = null,
     traitRouteReadabilityIntensity = 'none',
     selectedTraitFollowupBack = false,
+    seenMarkBack = false,
     nonPickableBack = false,
     focusDimmed = false,
     stickyFingerSlotMark = false,
@@ -885,6 +889,7 @@ const TileBezelInner = ({
                         traitRewardHotBack={traitRewardHotBack}
                         traitRouteTargetBack={traitRouteTargetBack}
                     />
+                    {seenMarkBack && !faceUp ? <SeenCardMark faceZ={faceZ} tileId={tile.id} /> : null}
                     <TileBoardHoverChrome
                         arcaneGlowGeometry={arcaneGlowGeometry}
                         face="front"

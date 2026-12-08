@@ -14,18 +14,31 @@ const electronMocks = vi.hoisted(() => ({
     }),
     handlers: new Map<string, (...args: unknown[]) => unknown>(),
     quit: vi.fn(),
-    showItemInFolder: vi.fn()
+    showItemInFolder: vi.fn(),
+    showSaveDialog: vi.fn(async (..._args: unknown[]): Promise<{ canceled: boolean; filePath?: string }> => ({ canceled: true })),
+    writeFile: vi.fn(async (_path: string, _bytes: Uint8Array): Promise<void> => undefined)
 }));
 
 vi.mock('electron', () => ({
-    app: { quit: electronMocks.quit },
+    app: { quit: electronMocks.quit, getPath: () => '/home/player/Pictures' },
+    dialog: { showSaveDialog: electronMocks.showSaveDialog },
     ipcMain: {
         handle: electronMocks.handle
     },
     shell: { showItemInFolder: electronMocks.showItemInFolder }
 }));
+vi.mock('node:fs/promises', () => ({ default: { writeFile: electronMocks.writeFile }, writeFile: electronMocks.writeFile }));
 
-import { normalizeGamepadKeyboardRequest, registerIpcHandlers } from './ipc';
+import { normalizeGamepadKeyboardRequest, normalizeRunImageRequest, registerIpcHandlers } from './ipc';
+
+/** The first bytes of a PNG: signature, then an IHDR of the given size, then padding. */
+const pngOfSize = (width: number, height: number): Uint8Array => {
+    const bytes = new Uint8Array(64);
+    bytes.set([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0, 0, 0, 13, 0x49, 0x48, 0x44, 0x52]);
+    new DataView(bytes.buffer).setUint32(16, width);
+    new DataView(bytes.buffer).setUint32(20, height);
+    return bytes;
+};
 import type { PersistenceService } from './persistence';
 import type { SteamAdapter } from './steam';
 
@@ -55,6 +68,43 @@ describe('registerIpcHandlers', () => {
         electronMocks.handle.mockClear();
         electronMocks.quit.mockClear();
         electronMocks.showItemInFolder.mockClear();
+        electronMocks.showSaveDialog.mockClear();
+        electronMocks.writeFile.mockClear();
+    });
+
+    it('saves a run card where the player picks in the dialog, and writes nothing on cancel', async () => {
+        const window = { isDestroyed: () => false };
+        registerIpcHandlers(() => window as unknown as BrowserWindow, {} as PersistenceService, fakeSteam());
+        const handler = electronMocks.handlers.get(IPC_CHANNELS.shareSaveRunImage);
+        expect(handler, 'the save-image channel is registered').toBeDefined();
+        const png = pngOfSize(1200, 630);
+
+        electronMocks.showSaveDialog.mockResolvedValueOnce({ canceled: true });
+        await expect(handler?.({}, 'memory-dungeon-floor-9-42.png', png)).resolves.toBe('cancelled');
+        expect(electronMocks.writeFile).not.toHaveBeenCalled();
+
+        electronMocks.showSaveDialog.mockResolvedValueOnce({ canceled: false, filePath: '/home/player/Desktop/run.png' });
+        await expect(handler?.({}, 'memory-dungeon-floor-9-42.png', png)).resolves.toBe('saved');
+        expect(electronMocks.showSaveDialog).toHaveBeenLastCalledWith(
+            window,
+            expect.objectContaining({ defaultPath: expect.stringMatching(/Pictures[\\/]memory-dungeon-floor-9-42\.png$/u) })
+        );
+        expect(electronMocks.writeFile).toHaveBeenCalledWith('/home/player/Desktop/run.png', png);
+    });
+
+    it('refuses anything that is not a run card without opening a dialog, and never rejects', async () => {
+        const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+        registerIpcHandlers(() => null, {} as PersistenceService, fakeSteam());
+        const handler = electronMocks.handlers.get(IPC_CHANNELS.shareSaveRunImage);
+
+        await expect(handler?.({}, 'x.png', pngOfSize(1920, 1080))).resolves.toBe('failed');
+        await expect(handler?.({}, 'x.png', 'not bytes')).resolves.toBe('failed');
+        expect(electronMocks.showSaveDialog).not.toHaveBeenCalled();
+
+        electronMocks.showSaveDialog.mockResolvedValueOnce({ canceled: false, filePath: '/read-only/run.png' });
+        electronMocks.writeFile.mockRejectedValueOnce(new Error('EACCES'));
+        await expect(handler?.({}, 'x.png', pngOfSize(1200, 630))).resolves.toBe('failed');
+        warn.mockRestore();
     });
 
     it('reveals the save file where it actually is, rather than opening it', () => {
@@ -304,6 +354,19 @@ describe('registerIpcHandlers', () => {
         await expect(handler?.({}, { x: 10.4, y: 20, width: 300, height: 40, padConnected: true })).resolves.toBe(false);
         expect(showGamepadKeyboard).toHaveBeenCalledWith({ x: 10, y: 20, width: 300, height: 40, padConnected: true });
         warn.mockRestore();
+    });
+});
+
+describe('normalizeRunImageRequest', () => {
+    it('takes only a 1200x630 PNG under the cap, and a plain suggested name', () => {
+        expect(normalizeRunImageRequest('../../etc/passwd', pngOfSize(1200, 630))?.fileName).toBe('etc-passwd.png');
+        expect(normalizeRunImageRequest(42, pngOfSize(1200, 630))?.fileName).toBe('memory-dungeon-run.png');
+        expect(normalizeRunImageRequest('card.png', pngOfSize(1200, 630).buffer)?.png.byteLength).toBe(64);
+        expect(normalizeRunImageRequest('card.png', pngOfSize(630, 1200))).toBeNull();
+        const notPng = pngOfSize(1200, 630);
+        notPng[1] = 0;
+        expect(normalizeRunImageRequest('card.png', notPng)).toBeNull();
+        expect(normalizeRunImageRequest('card.png', new Uint8Array(9 * 1024 * 1024))).toBeNull();
     });
 });
 

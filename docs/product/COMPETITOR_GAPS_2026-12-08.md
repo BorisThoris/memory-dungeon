@@ -87,10 +87,12 @@ Each gap is in one of four classes:
 
 | Gap | Evidence | Shape |
 |---|---|---|
-| **Seen marks, as an opt-in assist** | Replicat's top negative review asks to mark revealed cards ([review](https://steamcommunity.com/profiles/76561198003881281/recommended/3509430/)). P&P has player tags and we have Pin; none marks automatically (from store copy, unverified in play) | A Settings assist (off by default) that marks a face-down card once it has been face up. Like the pair-distance hint, it disqualifies the global record and is shown on the results. Runs stay punishing for anyone who leaves it off |
-| **Share image** | Not checked for the competitors. It is cheap word of mouth for a game whose seeds can be shared | Results screen renders a card (floor, score, relics, seed key) to a PNG. Electron saves the file; the web build copies or downloads |
+| **Seen marks, as an opt-in assist** | Replicat's top negative review asks to mark revealed cards ([review](https://steamcommunity.com/profiles/76561198003881281/recommended/3509430/)). P&P has player tags and we have Pin; none marks automatically (from store copy, unverified in play) | **Built 2026-12-08** (`seenCards.ts`, `SeenCardMark.tsx`): a Settings assist, off by default, that ticks the back of a card turned, peeked, lit or shown by a relic this floor (the study does not count, or every card would be ticked). The run is labelled Assisted and kept off the global record. Runs stay punishing for anyone who leaves it off |
+| **Share image** | Not checked for the competitors. It is cheap word of mouth for a game whose seeds can be shared | **Built 2026-12-08** (`src/renderer/share/`): "Save image" on the results screen draws a 1200x630 run card (floor of 40, score, Depth, relics, realm, best combo, seed key). Electron saves it through a dialog; the browser downloads it and copies it where it can |
 
 ### Owner's call (options, not started)
+
+0. **Do pair-distance hints cost the global record?** The 2026-11-18 decision says they do, but the flag never reached the saved summary, so in practice no run was ever kept off. Hints are on by default: counting them now would take every default run off the record. The seen-mark work fixed the summary and counts only the marks.
 
 1. **Starting kits.** Five reviewed competitors have several starts; we have none.
    - Variety-only kits (a starting relic, tool mix or deck) would answer the "runs feel the same" risk.

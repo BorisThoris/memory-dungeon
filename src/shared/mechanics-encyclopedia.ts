@@ -47,7 +47,7 @@ import { GAME_RULES_VERSION } from './contracts';
 import { descentLengthFor, lastLevelForDescentFloor, levelForDescentFloor } from './descent-length-rules';
 
 /** Monotonic reference doc version (increment when the encyclopedia meaningfully changes). */
-export const ENCYCLOPEDIA_VERSION = 150 as const;
+export const ENCYCLOPEDIA_VERSION = 151 as const;
 
 /** A floor the rules were written for, as the run numbers it today (`descent-length-rules.ts`: forty floors from rules 93). */
 const floorOf = (descentFloor: number): number => levelForDescentFloor(descentFloor, GAME_RULES_VERSION);
@@ -694,6 +694,13 @@ export const ENCYCLOPEDIA_SETTINGS_AND_ASSISTS_TOPICS: readonly EncyclopediaTopi
         description:
             tr.s('Optional setting: shows **distance-class** hints between paired tiles (Manhattan steps on the grid). **Informational only**—does not change score, streak math, or perfect / achievement rules. ') +
             tr.s('The number is read off the live board on every flip and every break: a tile a chunk took is a gap, never a partner, and a card whose partner broke away shows no number at all.')
+    },
+    {
+        id: 'assist_seen_card_marks',
+        title: tr.s('Mark seen cards'),
+        description:
+            tr.s('Optional setting, off by default: every face-down card that has been face up at least once this floor (turned, peeked, lit or shown by a relic) wears a small **tick** on its back. The study shows every card, so it does not count. ') +
+            tr.s('The mark says only that you saw the card, never its face or element, and it moves with the card through shuffles and swaps. A run with it on at any point counts as **assisted** and stays off the global record.')
     },
     {
         id: 'assist_focus_dim',

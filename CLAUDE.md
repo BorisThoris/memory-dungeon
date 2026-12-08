@@ -183,3 +183,10 @@ and say which one was used.
 - Art: Z-Image-Turbo or SDXL; TTS: Kokoro; 3D: Hunyuan3D. Art rules: positive-only prompts,
   relightable layers, and no backdrops on the ink-and-paper screens (Collection, Codex, Profile,
   Inventory, Settings).
+- **Weights live in one place; never download a second copy.** Ollama's only store is
+  `E:\ollama\models` (`qwen3.8:27b-mtp-q4_K_M`, its 32K alias `qwen3.8:27b-capped`, `qwen3-coder:30b`);
+  Hugging Face weights are in `D:\hf-cache`. The global CLAUDE.md's "Where the model weights live" lists
+  the rest and says when a re-pull is right (only if `E:\ollama\models\blobs` is itself empty).
+- `yarn i18n:fill` from the VM: Ollama listens only on Windows' 127.0.0.1, so run a relay that replays
+  requests through Windows' `node.exe` and point `I18N_LLM_BASE_URL` at it (2026-12-08 used
+  `http://127.0.0.1:11535/v1`).

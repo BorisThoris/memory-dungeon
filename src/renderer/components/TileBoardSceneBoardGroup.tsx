@@ -144,6 +144,7 @@ export const TileBoardSceneBoardGroup = ({
                 presentationSilhouette,
                 presentationWideRecall,
                 resolvingSelection,
+                seenMarkBack,
                 selectedTraitFollowupBack,
                 shuffleBoardOrderIndex,
                 spotlightBountyHighlight,
@@ -170,6 +171,7 @@ export const TileBoardSceneBoardGroup = ({
                     flipLocked={flipLocked}
                     focusDimmed={focusDimmed}
                     selectedTraitFollowupBack={selectedTraitFollowupBack}
+                    seenMarkBack={seenMarkBack}
                     nonPickableBack={nonPickableBack}
                     stickyFingerSlotMark={stickyFingerSlotMark}
                     traitComboBack={traitComboBack}

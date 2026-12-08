@@ -19,7 +19,8 @@ export const IPC_CHANNELS = {
     steamUploadLeaderboardRun: 'steam:upload-leaderboard-run',
     steamGetLeaderboard: 'steam:get-leaderboard',
     steamShowGamepadKeyboard: 'steam:show-gamepad-keyboard',
-    windowQuitApp: 'window:quit-app'
+    windowQuitApp: 'window:quit-app',
+    shareSaveRunImage: 'share:save-run-image'
 } as const;
 
 /** Maps each {@link DesktopApi} method to its canonical invoke channel (same as main `ipcMain.handle`). */
@@ -38,7 +39,8 @@ export const DESKTOP_IPC_CHANNELS: { [K in keyof DesktopApi]: string } = {
     getLeaderboard: IPC_CHANNELS.steamGetLeaderboard,
     showGamepadKeyboard: IPC_CHANNELS.steamShowGamepadKeyboard,
     isSteamConnected: IPC_CHANNELS.steamIsConnected,
-    quitApp: IPC_CHANNELS.windowQuitApp
+    quitApp: IPC_CHANNELS.windowQuitApp,
+    saveRunImage: IPC_CHANNELS.shareSaveRunImage
 };
 
 /** @deprecated Prefer {@link IPC_CHANNELS}; kept for main-process alias registration. */
@@ -57,5 +59,6 @@ export const IPC_CHANNELS_LEGACY_DESKTOP: { [K in keyof DesktopApi]: string } = 
     uploadLeaderboardRun: 'desktop:upload-leaderboard-run',
     getLeaderboard: 'desktop:get-leaderboard',
     showGamepadKeyboard: 'desktop:show-gamepad-keyboard',
-    quitApp: 'desktop:quit-app'
+    quitApp: 'desktop:quit-app',
+    saveRunImage: 'desktop:save-run-image'
 };

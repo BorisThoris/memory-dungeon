@@ -356,6 +356,23 @@ describe('save normalization', () => {
         assertNoUndefinedDeep(normalized, 'dng073.');
     });
 
+    it('reads the seen-card marks toggle as off unless a save says true, and keeps an assisted summary assisted', () => {
+        expect(createDefaultSaveData().settings.seenCardMarksEnabled).toBe(false);
+        const read = (value: unknown): boolean | undefined =>
+            normalizeSaveData({ settings: { ...DEFAULT_SETTINGS, seenCardMarksEnabled: value } } as unknown as Partial<SaveData>).settings
+                .seenCardMarksEnabled;
+        expect(read(true)).toBe(true);
+        expect(read(false)).toBe(false);
+        expect(read('yes')).toBe(false);
+        expect(read(undefined)).toBe(false);
+        const row = { totalScore: 10, bestScore: 10, levelsCleared: 1, highestLevel: 2, achievementsEnabled: true, unlockedAchievements: [], bestStreak: 1, perfectClears: 0 };
+        const summaryOf = (assisted: unknown) =>
+            normalizeSaveData({ lastRunSummary: { ...row, assisted } } as unknown as Partial<SaveData>).lastRunSummary;
+        expect(summaryOf(true)?.totalScore).toBe(10);
+        expect(summaryOf(true)?.assisted).toBe(true);
+        expect(summaryOf('yes')?.assisted).toBeUndefined();
+    });
+
     it('GLD-P0-006 clamps malformed progression, achievement, unlock, and puzzle values', () => {
         const corrupted = {
             bestScore: Number.POSITIVE_INFINITY,
@@ -518,7 +535,7 @@ describe('save normalization', () => {
     it('documents which persisted fields require save migrations', () => {
         const policies = getSaveFieldPolicies();
 
-        expect(SAVE_FIELD_POLICY_VERSION).toBe('save-224-v13');
+        expect(SAVE_FIELD_POLICY_VERSION).toBe('save-224-v14');
         expect(policies.map((policy) => policy.field)).toEqual([
             'runHistory',
             'runHistory.shareKey',
@@ -538,7 +555,8 @@ describe('save normalization', () => {
             'playerStats.playtestPredictions',
             'settings.cameraViewportModePreference',
             'settings.pairProximityHintsEnabled',
-            'settings.dailyMusicEnabled'
+            'settings.dailyMusicEnabled',
+            'settings.seenCardMarksEnabled'
         ]);
         expect(policies.every((policy) => policy.scope === 'persisted_save')).toBe(true);
         expect(shouldSaveFieldRequireMigration('runHistory')).toBe(true);

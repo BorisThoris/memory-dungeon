@@ -467,6 +467,12 @@ const SettingsScreen = ({ presentation = 'page' }: SettingsScreenProps) => {
                                                         onChange={(next) => patchSettings('pairProximityHintsEnabled', next)}
                                                     />
                                                     <ToggleRow
+                                                        checked={draft.seenCardMarksEnabled === true}
+                                                        hint={SETTINGS_HINTS.seenCardMarksEnabled}
+                                                        label={tr.s('Mark seen cards')}
+                                                        onChange={(next) => patchSettings('seenCardMarksEnabled', next)}
+                                                    />
+                                                    <ToggleRow
                                                         checked={draft.distractionChannelEnabled}
                                                         hint={SETTINGS_HINTS.distractionChannelEnabled}
                                                         label={tr.s("Distraction Channel")}

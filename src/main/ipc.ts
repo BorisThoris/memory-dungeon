@@ -1,4 +1,6 @@
-import { app, ipcMain, shell } from 'electron';
+import { writeFile } from 'node:fs/promises';
+import { join } from 'node:path';
+import { app, dialog, ipcMain, shell } from 'electron';
 import type { BrowserWindow, IpcMainInvokeEvent } from 'electron';
 import type {
     CrashReportSummary,
@@ -6,6 +8,7 @@ import type {
     GamepadKeyboardRequest,
     RendererErrorKind,
     RichPresenceState,
+    RunImageSaveResult,
     SaveData,
     SteamLeaderboardView,
     Settings
@@ -44,6 +47,38 @@ export const normalizeGamepadKeyboardRequest = (value: unknown): GamepadKeyboard
         return null;
     }
     return { x, y, width, height, padConnected: record.padConnected === true };
+};
+
+/** The run card's size (`runShareCardModel.ts`): anything else the renderer sends is not a run card. */
+export const RUN_IMAGE_WIDTH = 1200;
+export const RUN_IMAGE_HEIGHT = 630;
+/** A 1200x630 card of flat ink and text is a few hundred kilobytes; this leaves room and no more. */
+export const RUN_IMAGE_MAX_BYTES = 8 * 1024 * 1024;
+const PNG_SIGNATURE = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a];
+const DEFAULT_RUN_IMAGE_NAME = 'memory-dungeon-run.png';
+
+const readUint32 = (bytes: Uint8Array, offset: number): number =>
+    ((bytes[offset] ?? 0) * 0x1000000) + (((bytes[offset + 1] ?? 0) << 16) | ((bytes[offset + 2] ?? 0) << 8) | (bytes[offset + 3] ?? 0));
+
+/** A suggested name only (the dialog decides the path): plain characters, ending in .png. */
+const normalizeRunImageName = (value: unknown): string => {
+    if (typeof value !== 'string') return DEFAULT_RUN_IMAGE_NAME;
+    const base = value.replace(/\.png$/iu, '').replace(/[^A-Za-z0-9._-]+/gu, '-').replace(/^[.-]+/u, '').slice(0, 80);
+    return base.length > 0 ? `${base}.png` : DEFAULT_RUN_IMAGE_NAME;
+};
+
+/**
+ * Untrusted input from the renderer: a PNG of exactly the run card's size, under the cap, and a
+ * name to suggest. Anything else is refused, so the save channel cannot write arbitrary bytes.
+ */
+export const normalizeRunImageRequest = (fileName: unknown, png: unknown): { fileName: string; png: Uint8Array } | null => {
+    const bytes = png instanceof Uint8Array ? png : png instanceof ArrayBuffer ? new Uint8Array(png) : null;
+    if (!bytes || bytes.byteLength < 33 || bytes.byteLength > RUN_IMAGE_MAX_BYTES) return null;
+    if (PNG_SIGNATURE.some((byte, index) => bytes[index] !== byte)) return null;
+    // The first chunk is IHDR (bytes 12-15), its width and height at 16 and 20.
+    if (String.fromCharCode(bytes[12] ?? 0, bytes[13] ?? 0, bytes[14] ?? 0, bytes[15] ?? 0) !== 'IHDR') return null;
+    if (readUint32(bytes, 16) !== RUN_IMAGE_WIDTH || readUint32(bytes, 20) !== RUN_IMAGE_HEIGHT) return null;
+    return { fileName: normalizeRunImageName(fileName), png: bytes };
 };
 
 export interface RendererErrorSink {
@@ -277,4 +312,38 @@ export const registerIpcHandlers = (
     };
     register(IPC_CHANNELS.windowQuitApp, quitApp);
     register(IPC_CHANNELS_LEGACY_DESKTOP.quitApp, quitApp);
+
+    /*
+     * The results screen's "Save image": the renderer hands over the card, the player picks where
+     * it goes. Like the other side channels it never rejects - a card that did not save is a line
+     * on a button, not a broken results screen.
+     */
+    const saveRunImage = async (_event: IpcMainInvokeEvent, fileName: unknown, png: unknown): Promise<RunImageSaveResult> => {
+        const request = normalizeRunImageRequest(fileName, png);
+        if (!request) {
+            console.warn('[ipc] save-run-image refused a payload that is not a run card');
+            return 'failed';
+        }
+        try {
+            let defaultPath = request.fileName;
+            try {
+                defaultPath = join(app.getPath('pictures'), request.fileName);
+            } catch {
+                // No pictures folder on this system: the dialog opens wherever it last was.
+            }
+            const options = { defaultPath, filters: [{ name: 'PNG image', extensions: ['png'] }] };
+            const window = getMainWindow();
+            const result = window && !window.isDestroyed() ? await dialog.showSaveDialog(window, options) : await dialog.showSaveDialog(options);
+            if (result.canceled || !result.filePath) {
+                return 'cancelled';
+            }
+            await writeFile(result.filePath, request.png);
+            return 'saved';
+        } catch (error) {
+            console.warn('[ipc] save-run-image failed', error);
+            return 'failed';
+        }
+    };
+    register(IPC_CHANNELS.shareSaveRunImage, saveRunImage);
+    register(IPC_CHANNELS_LEGACY_DESKTOP.saveRunImage, saveRunImage);
 };
