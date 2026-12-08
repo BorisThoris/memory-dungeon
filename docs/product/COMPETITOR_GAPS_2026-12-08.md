@@ -47,7 +47,7 @@ path; for the others it is in the raw notes.
 | Remove cards / sell | Burn | rest-site remove | ? | sell | ? | sell relics; no deck to thin (bomb/sweep in a floor) |
 | Rule-changing bosses | yes | yes | curses | 3 bosses, 4 elites + tarot set | ? | 3 act bosses + Colossus, 13 mutators |
 | Info tools | stamps, reveals | tags | Arcana | Spread, Crystal Ball, undo-error | | peek, pin, undo, shuffle, Long Look |
-| Several starts (decks/heroes) | 11 decks | heroes (5+) | | 2 decks | 3 champions | **none** (camp preference only) |
+| Several starts (decks/heroes) | 11 decks | heroes (more added in v1.1 and v1.2) | | 2 decks | 3 champions | **none** (camp preference only) |
 | Difficulty ladder | per deck (~4) | 4 | ? | 5 | 2 | **20 Depths** (`depth-rules.ts`) |
 | Endless | yes | | ? | | Infinite | yes |
 | Leaderboards | | | | **Steam world + friends** | | one global best (Cloudflare worker); Steam boards open (SR-B5) |
@@ -61,9 +61,9 @@ path; for the others it is in the raw notes.
 | Colourblind | Steam tag | | | | | built in, shapes on traits (`color-vision.ts`) |
 | Text size / reduced motion | not advertised by anyone | | | | | **both** (`contracts.ts` settings) |
 | No timed input | yes | yes | | **no** (every stage on a clock) | short memorise | no run clock; memorise window counts down |
-| Mark seen cards | **asked for** in its top negative review | player tags | | seals (by a boss) | | Pin (3 at a time); no automatic seen mark |
+| Mark seen cards | **asked for** in its top negative review | player tags | | seals (by a boss) | | Pin: player-placed marks, 3 at a time (`src/mechanics/pin/mechanic.ts`); no automatic seen mark |
 | Scoring breakdown | added 2026-01 | | added later | | | score terms + floater (`score-terms-rules.ts`) |
-| Share | | | | | | share text + seed; no share image |
+| Share image | not checked | not checked | not checked | not checked | not checked | share text + seed; no share image |
 
 ## 3. The gaps, classified
 
@@ -77,7 +77,7 @@ Each gap is in one of four classes:
 
 | Gap | Why it moved up | Task |
 |---|---|---|
-| Steam leaderboards | Neuroflip's reviewers praise its global ranking; it shipped boards two days after launch. Ours is one Cloudflare best | **SR-B5**, first among the Steam items |
+| Steam leaderboards | Neuroflip's reviewers praise its global ranking ([review](https://steamcommunity.com/profiles/76561199083519163/recommended/5372430/)); it shipped world and friends boards two days after launch ([news](https://store.steampowered.com/news/app/5372430)). Ours is one Cloudflare best | **SR-B5**, first among the Steam items |
 | A real Deck run, aiming at Verified | Only P&P is Verified; it is the cheapest store badge in the niche | SR-C4 |
 | Language review | Replicat 15 and Neuroflip 19 languages; our 7 are machine drafts until reviewed, and the store may list only reviewed ones | SR-E3 |
 | Relic pool size | 21 shelvable against Replicat's 80+. The P&P "runs feel the same" gripe is the risk. ST-4 held 11 back as diluting; grow by readying them once measured, not by count | ST-4 follow-up |
@@ -87,8 +87,8 @@ Each gap is in one of four classes:
 
 | Gap | Evidence | Shape |
 |---|---|---|
-| **Seen marks, as an opt-in assist** | Replicat's top negative review asks to mark revealed cards. P&P has tags. Nobody marks automatically | A Settings assist (off by default) that marks a face-down card once it has been face up. Like the pair-distance hint, it disqualifies the global record and is shown on the results. Runs stay punishing for anyone who leaves it off |
-| **Share image** | Nobody has one. It is cheap word of mouth for a seed game | Results screen renders a card (floor, score, relics, seed key) to a PNG. Electron saves the file; the web build copies or downloads |
+| **Seen marks, as an opt-in assist** | Replicat's top negative review asks to mark revealed cards ([review](https://steamcommunity.com/profiles/76561198003881281/recommended/3509430/)). P&P has player tags and we have Pin; none marks automatically (from store copy, unverified in play) | A Settings assist (off by default) that marks a face-down card once it has been face up. Like the pair-distance hint, it disqualifies the global record and is shown on the results. Runs stay punishing for anyone who leaves it off |
+| **Share image** | Not checked for the competitors. It is cheap word of mouth for a game whose seeds can be shared | Results screen renders a card (floor, score, relics, seed key) to a PNG. Electron saves the file; the web build copies or downloads |
 
 ### Owner's call (options, not started)
 
@@ -110,7 +110,7 @@ Each gap is in one of four classes:
 ### Leads to protect
 
 - **Chain reactions and the combo** (cascade, pop, Fever, music that climbs). No competitor's page describes one.
-- **Shared seeds and run history.** Nobody else lets a player pick or share a seed. Replicat planned a run history
+- **Shared seeds and run history.** No competitor advertises a seed a player can pick or share. Replicat planned a run history
   that has not been seen to ship.
 - **Accessibility breadth.** Text size, reduced motion, shake slider, built-in colour-vision palettes, a screen-reader
   mirror and no run clock. Nobody advertises the first two. Neuroflip is on a clock at every stage. **Say so on the
@@ -121,7 +121,7 @@ Each gap is in one of four classes:
 
 ## 4. Warnings from the field
 
-- **Memory load collapsing** (P&P's six cards re-dealt every three matches). Our Restless and Skittish mutators move
+- **Memory load collapsing** (P&P's six cards re-dealt every three matches, [review](https://steamcommunity.com/profiles/76561198000689314/recommended/3179860/)). Our Restless and Skittish mutators move
   cards, but the board never re-deals a small set. Keep it that way.
 - **Thin content found in 30 minutes** (P&P, Memoria). The Codex and the Depths are the answer. Keep unlocks paced past
   the first session.
