@@ -57,6 +57,8 @@ export interface TileBoardRow {
     presentationSilhouette: boolean;
     presentationWideRecall: boolean;
     resolvingSelection: ResolvingSelectionState;
+    /** Mark seen cards (`seenCards.ts`): a face-down card that was face up this floor, with the assist on. */
+    seenMarkBack: boolean;
     selectedTraitFollowupBack: boolean;
     shuffleBoardOrderIndex: number;
     spotlightBountyHighlight: boolean;
@@ -107,6 +109,8 @@ export interface BuildTileBoardRowsInput {
     previewActive: boolean;
     reduceMotion: boolean;
     runStatus: RunStatus;
+    /** The cards seen this floor while the seen-card assist is on; absent or empty draws no mark. */
+    seenMarkTileIds?: ReadonlySet<string>;
     shiftingSpotlightActive: boolean;
     showTutorialPairMarkers: boolean;
     onboardingTargetTileIds?: readonly string[];
@@ -146,6 +150,7 @@ export const buildTileBoardRows = ({
     previewActive,
     reduceMotion,
     runStatus,
+    seenMarkTileIds,
     shiftingSpotlightActive,
     showTutorialPairMarkers,
     onboardingTargetTileIds,
@@ -270,6 +275,7 @@ export const buildTileBoardRows = ({
             presentationSilhouette,
             presentationWideRecall,
             resolvingSelection: getResolvingSelectionState(board, runStatus, tile.id),
+            seenMarkBack: !faceUp && tile.state === 'hidden' && Boolean(seenMarkTileIds?.has(tile.id)),
             selectedTraitFollowupBack,
             shuffleBoardOrderIndex: index,
             spotlightBountyHighlight,

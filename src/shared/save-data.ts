@@ -57,6 +57,7 @@ export const DEFAULT_SETTINGS: Settings = {
     distractionChannelEnabled: false,
     shuffleScoreTaxEnabled: false,
     pairProximityHintsEnabled: true,
+    seenCardMarksEnabled: false,
     highContrast: false,
     vibration: true,
     largerText: false,
@@ -359,6 +360,9 @@ export const normalizeRunSummary = (input: unknown): RunSummary | null => {
         ...(Number.isFinite(payoffPressureExtra) ? { payoffPressureExtra } : {}),
         ...(typeof source.practiceMode === 'boolean' ? { practiceMode: source.practiceMode } : {}),
         ...(typeof source.wildMenuRun === 'boolean' ? { wildMenuRun: source.wildMenuRun } : {}),
+        // An assisted run (`runAssist.ts`) is kept off the global record by this flag, which the results screen reads
+        // from the summary after the game-over round trip through here: it was dropped, so no run was ever kept off.
+        ...(source.assisted === true ? { assisted: true } : {}),
         /*
          * How the run ended. It was never carried through here, so the real game-over path - which
          * round-trips the summary through this function - lost it every time, and the results screen
@@ -413,6 +417,7 @@ export const settingsBoundarySchema = z.object({
     musicVolume: z.unknown().optional(),
     dailyMusicEnabled: z.unknown().optional(),
     pairProximityHintsEnabled: z.unknown().optional(),
+    seenCardMarksEnabled: z.unknown().optional(),
     reduceMotion: z.unknown().optional(),
     resolveDelayMultiplier: z.unknown().optional(),
     sfxVolume: z.unknown().optional(),
@@ -552,6 +557,7 @@ const normalizeSettings = (input?: SettingsBoundary | Partial<Settings>): Settin
             typeof source.pairProximityHintsEnabled === 'boolean'
                 ? source.pairProximityHintsEnabled
                 : DEFAULT_SETTINGS.pairProximityHintsEnabled,
+        seenCardMarksEnabled: typeof source.seenCardMarksEnabled === 'boolean' ? source.seenCardMarksEnabled : false,
         highContrast: typeof source.highContrast === 'boolean' ? source.highContrast : false,
         vibration: typeof source.vibration === 'boolean' ? source.vibration : true,
         largerText: typeof source.largerText === 'boolean' ? source.largerText : false,

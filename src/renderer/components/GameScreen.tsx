@@ -137,6 +137,7 @@ import { useGamepadPrompts } from '../input/lastInputDevice';
 import { GamepadGlyph, GamepadGlyphs } from './GamepadGlyph';
 import { usePlatformTiltField } from '../platformTilt/usePlatformTiltField';
 import { useAppStore } from '../store/useAppStore';
+import { useSeenCardsStore } from '../store/seenCards';
 import {
     getLatestBoardTurnResolvedEvent,
     type BoardTurnResolvedEvent
@@ -296,6 +297,8 @@ const matchTraitInteractionTexts = (value: unknown): string[] => runFilteredStri
 
 /** PLAY-009: pair-index rings on face-down DOM tiles only for very early floors + until FTUE flag clears after tutorial floors. */
 const TUTORIAL_PAIR_MARKER_MAX_LEVEL = 2;
+/** No seen marks: one shared empty list, so the board's memo sees no change while the assist is off. */
+const EMPTY_SEEN_MARK_TILE_IDS: readonly string[] = [];
 
 
 
@@ -632,8 +635,12 @@ const GameScreen = ({ achievements, run, suppressStatusOverlays = false }: GameS
         distractionChannelEnabled: settingsDistractionChannelEnabled,
         graphicsQuality: settingsGraphicsQuality,
         pairProximityHintsEnabled: settingsPairProximityHintsEnabled,
+        seenCardMarksEnabled: settingsSeenCardMarksEnabled,
         tileFocusAssist: settingsTileFocusAssist
     } = useGameScreenBoardVisualSettings();
+    // Mark seen cards (`seenCards.ts`): the ids drawn with a seen mark, none while the assist is off.
+    const seenCardIds = useSeenCardsStore((state) => state.ids);
+    const seenMarkTileIds = settingsSeenCardMarksEnabled ? seenCardIds : EMPTY_SEEN_MARK_TILE_IDS;
     const viewportWantsMobileCamera = compactTouchChrome;
     const cameraViewportMode = deriveCameraViewportMode(settingsCameraViewportModePreference, viewportWantsMobileCamera);
     const onboardingStep = getPlayableOnboardingStep(run, saveData);
@@ -2621,6 +2628,7 @@ const GameScreen = ({ achievements, run, suppressStatusOverlays = false }: GameS
                                 onTileSelect={handleTileSelect}
                                 onMemorizeBoardReady={gameScreenActions.notifyMemorizeBoardReady}
                                 pairProximityHintsEnabled={settingsPairProximityHintsEnabled}
+                                seenMarkTileIds={seenMarkTileIds}
                                 previewActive={run.status === 'memorize'}
                                 boardBloomEnabled={settingsBoardBloomEnabled}
                                 boardScreenSpaceAA={settingsBoardScreenSpaceAA}

@@ -119,7 +119,8 @@ import { createAppStoreInitialState } from './appStoreInitialState';
 import { createRunStartStatePatch } from './runStartState';
 import { clearSuspendedRun, isSuspendableRun, markSuspendedRunContinued, readSuspendedRun, summarizeSuspendedRun, writeSuspendedRun } from './suspendedRun';
 
-import { trackRunAssist } from './runAssist';
+import { assistSettingsOn, trackRunAssist } from './runAssist';
+import { trackSeenCards } from './seenCards';
 
 /** Set by Save and leave for the one store update that takes the run off the board. */
 let keepSuspendedRunOnLeave = false;
@@ -1108,9 +1109,14 @@ useAppStore.subscribe((state, previous) => {
     if (patch) useAppStore.setState(patch);
 });
 
-// Pair-distance hints on at any point mark the run as assisted when it ends (`runAssist.ts`).
+// Pair-distance hints or seen-card marks on at any point mark the run as assisted when it ends (`runAssist.ts`).
 useAppStore.subscribe((state, previous) => {
-    trackRunAssist(previous.run, state.run, state.settings.pairProximityHintsEnabled === true);
+    trackRunAssist(previous.run, state.run, assistSettingsOn(state.settings));
+});
+
+// The cards seen this floor, for the seen-card marks (`seenCards.ts`); tracked with the setting off too.
+useAppStore.subscribe((state, previous) => {
+    if (state.run !== previous.run) trackSeenCards(previous.run, state.run);
 });
 
 /**

@@ -65,6 +65,19 @@ const rows = (input: Partial<Parameters<typeof buildTileBoardRows>[0]> = {}) => 
 };
 
 describe('tileBoardRows', () => {
+    it('puts the seen mark on a face-down seen card only, by id wherever it lies', () => {
+        const b = board([tile('b1', 'b'), tile('a1', 'a', 'flipped'), tile('a2', 'a'), tile('b2', 'b')]);
+        const seenMarkTileIds = new Set(['b1', 'a1', 'a2']);
+        const marked = (input: Parameters<typeof rows>[0]) =>
+            rows({ board: b, ...input }).filter((row) => row.seenMarkBack).map((row) => row.tile.id);
+        // a1 is face up now; b2 was never seen.
+        expect(marked({ seenMarkTileIds })).toEqual(['b1', 'a2']);
+        // A peeked card shows its face, so it wears no back mark while it does.
+        expect(marked({ seenMarkTileIds, peekRevealedTileIds: new Set(['a2']) })).toEqual(['b1']);
+        expect(marked({})).toEqual([]);
+        expect(marked({ seenMarkTileIds, previewActive: true })).toEqual([]);
+    });
+
     it('builds tutorial pair ordinals while skipping the wild singleton', () => {
         const b = board([tile('w', WILD_PAIR_KEY), tile('b', 'beta'), tile('a', 'alpha')]);
 

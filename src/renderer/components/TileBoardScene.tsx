@@ -157,6 +157,8 @@ interface TileBoardSceneProps {
     focusedTileId?: string | null;
     /** Manhattan distance-to-pair badge on flipped tiles (assist). */
     pairProximityHintsEnabled?: boolean;
+    /** Mark seen cards (`seenCards.ts`): the face-down cards that wear the seen mark. */
+    seenMarkTileIds?: readonly string[];
     /** Active tutorial only: show pair-index badges on the prompted pair's hidden backs. */
     showTutorialPairMarkers?: boolean;
     onboardingTargetTileIds?: readonly string[];
@@ -191,6 +193,7 @@ const NEXT_FLOOR_WARMUP_HURRIED_BUDGET_MS = 12;
 const BOARD_WARMUP_FRAME_BUDGET_MS = 12;
 const CARD_WIDTH = CARD_PLANE_WIDTH;
 const CARD_HEIGHT = CARD_PLANE_HEIGHT;
+const EMPTY_SEEN_MARK_TILE_IDS: readonly string[] = [];
 const TileBoardScene = forwardRef<TileBoardSceneHandle, TileBoardSceneProps>(({
     board,
     cardHeat = 0,
@@ -227,6 +230,7 @@ const TileBoardScene = forwardRef<TileBoardSceneHandle, TileBoardSceneProps>(({
     graphicsQuality = 'medium',
     focusedTileId = null,
     pairProximityHintsEnabled = true,
+    seenMarkTileIds = EMPTY_SEEN_MARK_TILE_IDS,
     wideRecallInPlay = false,
     silhouetteDuringPlay = false,
     nBackAnchorPairKey = null,
@@ -495,6 +499,7 @@ const TileBoardScene = forwardRef<TileBoardSceneHandle, TileBoardSceneProps>(({
             clumpReadNextTileIds,
             clumpReadTileIds,
             pairProximityHintsEnabled,
+            seenMarkTileIds: new Set(seenMarkTileIds),
             peekEligibleTileIds,
             peekPowerVisualActive,
             peekRevealedTileIds,
@@ -535,6 +540,7 @@ const TileBoardScene = forwardRef<TileBoardSceneHandle, TileBoardSceneProps>(({
         clumpReadNextTileIds,
         clumpReadTileIds,
         pairProximityHintsEnabled,
+        seenMarkTileIds,
         peekEligibleTileIds,
         peekPowerVisualActive,
         peekRevealedTileIds,

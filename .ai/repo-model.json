@@ -3,13 +3,13 @@
   "generator": "scripts/ai-repo-model.mjs",
   "repository": {
     "name": "memory-dungeon",
-    "trackedFileCount": 3797,
-    "codeFileCount": 1602,
-    "exportedSymbolCount": 5245,
+    "trackedFileCount": 3803,
+    "codeFileCount": 1607,
+    "exportedSymbolCount": 5262,
     "contentItemCount": 16,
     "mechanicCount": 95,
     "stateFieldCount": 181,
-    "relationshipCount": 14739
+    "relationshipCount": 14786
   },
   "inventory": [
     {
@@ -844,7 +844,7 @@
       "path": "docs/gameplay/GAMEPLAY_MECHANICS_CATALOG.auto-appendix.md",
       "category": "documentation",
       "bytes": 147777,
-      "sha256": "8eb42cb449d122e97cf627503b7c2d2e617aa32c5616ec4ae135c1b8701cd436"
+      "sha256": "136b88e7e9beef95d7da8b0753c259268c7ff30fb36a38c006d8b3db67e0e038"
     },
     {
       "path": "docs/gameplay/GAMEPLAY_MECHANICS_CATALOG.md",
@@ -2674,7 +2674,7 @@
       "path": "docs/system-diagrams/README.md",
       "category": "documentation",
       "bytes": 33563,
-      "sha256": "5102be6ab292920cb1c2af43e33b421b782c3aecd0f6354b6effa81ea888401c"
+      "sha256": "5a47fd93e8700ae716134f2118f40cbe037645c317d5c128cf8ba2ed3466d418"
     },
     {
       "path": "docs/THESIS_THE_ADDICTIVE_LOOP.md",
@@ -4397,6 +4397,12 @@
       "category": "test",
       "bytes": 1091,
       "sha256": "1bf9b6475bb1d03d94d9d162172cede1deb36be67460a531abbcdef465254c7d"
+    },
+    {
+      "path": "e2e/seen-card-marks.spec.ts",
+      "category": "test",
+      "bytes": 7399,
+      "sha256": "27aec9b62c6b6a4f331d727b0cc7f4576d6dad11a075f8cd7e72ebd28157594a"
     },
     {
       "path": "e2e/settings-in-run-confirms.spec.ts",
@@ -6453,8 +6459,8 @@
     {
       "path": "src/locales/en.json",
       "category": "source",
-      "bytes": 376005,
-      "sha256": "146c55b412484eb5fd2e95df56090ba2252b428db984bcf17d15f7c230b95f41"
+      "bytes": 377413,
+      "sha256": "9c59422c4dcecab2381fa9dd1d0499448307048604d91ec0a8270309f91601cb"
     },
     {
       "path": "src/locales/es.json",
@@ -12861,8 +12867,8 @@
     {
       "path": "src/renderer/components/GameScreen.tsx",
       "category": "source",
-      "bytes": 170058,
-      "sha256": "e8b268f8c4c09b2d816c241b7fcc88c03f0051823ae2c9997f5a539ea150b796"
+      "bytes": 170668,
+      "sha256": "4429b2a9e2910d53871aec3429f36e9bad3e08230a00733333b962abac5173a7"
     },
     {
       "path": "src/renderer/components/gameScreenFeedback.ts",
@@ -12885,8 +12891,8 @@
     {
       "path": "src/renderer/components/gameScreenStoreSelectors.ts",
       "category": "source",
-      "bytes": 1234,
-      "sha256": "2b298a92238ed8109a05b15f90c6137d5d24aee9a840082177db5437009f6247"
+      "bytes": 1314,
+      "sha256": "7b8e33aef8d6caab8c861b331db1af65ff43805bc4aaa38ea94613cb95ac0bac"
     },
     {
       "path": "src/renderer/components/GlobalRecord.module.css",
@@ -13765,6 +13771,24 @@
       "sha256": "8c2bdf58a01241e35ee371b26c9c7b781350ef6877c1180c60d9f886cb962a26"
     },
     {
+      "path": "src/renderer/components/SeenCardMark.tsx",
+      "category": "source",
+      "bytes": 3081,
+      "sha256": "f3d9e2b84175d120dc7a97633ee1b4f7adc2ecf348bd5c7f5a75da3ab018c169"
+    },
+    {
+      "path": "src/renderer/components/seenCardMarkLayout.test.ts",
+      "category": "test",
+      "bytes": 2251,
+      "sha256": "482436dc096a2764e1f356e56b0ef91c066260e1df7ad6ca53b6f38eece4ffc8"
+    },
+    {
+      "path": "src/renderer/components/seenCardMarkLayout.ts",
+      "category": "source",
+      "bytes": 3704,
+      "sha256": "b6d6a89cc7d02a4bf7f0507f115a9c6ea3f0def77b0c0520e6ee8462d97f9694"
+    },
+    {
       "path": "src/renderer/components/SettingsControls.tsx",
       "category": "source",
       "bytes": 5557,
@@ -13791,8 +13815,8 @@
     {
       "path": "src/renderer/components/SettingsScreen.tsx",
       "category": "source",
-      "bytes": 74544,
-      "sha256": "471a9e61b95810823d720d1f760eea1b6ce5597b5b4de112d167633823789ea2"
+      "bytes": 75072,
+      "sha256": "f3a6cff90a1b511d29e29d4feadcf72499731c3282d3a3ba290c3413aedb101b"
     },
     {
       "path": "src/renderer/components/shaderFirstUse.test.ts",
@@ -13971,8 +13995,8 @@
     {
       "path": "src/renderer/components/TileBezel.tsx",
       "category": "source",
-      "bytes": 38771,
-      "sha256": "a5d9be214b68e55c4d2f0aa470cf5f68866b12de5cfa94aa67ddcfc250a99640"
+      "bytes": 39064,
+      "sha256": "93638f79ef9dd1127aed83209c4cff1b7e1c9ee5bb0392cb63c40c725b9dab7c"
     },
     {
       "path": "src/renderer/components/TileBoard.module.css",
@@ -13989,8 +14013,8 @@
     {
       "path": "src/renderer/components/TileBoard.tsx",
       "category": "source",
-      "bytes": 151645,
-      "sha256": "b7ac99211a4494d2a4056e4b5bb7f925141263deeeba4d04e364d96b6c42003c"
+      "bytes": 151985,
+      "sha256": "1bcf8b1b995931de721ad3d82712659988e2073e57f8eeabe03e2237b9ada41a"
     },
     {
       "path": "src/renderer/components/tileBoardBreakWave.test.ts",
@@ -14475,14 +14499,14 @@
     {
       "path": "src/renderer/components/tileBoardRows.test.ts",
       "category": "test",
-      "bytes": 14845,
-      "sha256": "3b784a4d504818b29f866f6ecfac8ddafb596106bbafb2155b52768634e91711"
+      "bytes": 15690,
+      "sha256": "7d1108afeb8e6c895adf1c968df207d84c01f8d69e53514b60a47e532b74d2ed"
     },
     {
       "path": "src/renderer/components/tileBoardRows.ts",
       "category": "source",
-      "bytes": 12610,
-      "sha256": "98b05cd557707a006a557ae2561ba118e2d42d2c3c43ce15acda1caeab852cee"
+      "bytes": 13018,
+      "sha256": "91dd0e60f8bcab16579ebe7b525722bb6aba880eeac79d4f873cb4b66109a061"
     },
     {
       "path": "src/renderer/components/tileBoardRuneField.test.ts",
@@ -14499,14 +14523,14 @@
     {
       "path": "src/renderer/components/TileBoardScene.tsx",
       "category": "source",
-      "bytes": 37224,
-      "sha256": "ef77c9d70edbe48dd1966d9532affb5e10ac1268d8aefd3797886983bce96720"
+      "bytes": 37539,
+      "sha256": "427b30ed7b13f7a0bb8f0f8e950304fee53e760e2724240a688622422a018bc6"
     },
     {
       "path": "src/renderer/components/TileBoardSceneBoardGroup.tsx",
       "category": "source",
-      "bytes": 10145,
-      "sha256": "e57f3accbe92364b732653e5182274ac3a5775b9b4792ec124853778c6004711"
+      "bytes": 10223,
+      "sha256": "eede6d0cea929c5d80d51c88fe19990e3cf85cb1e9f8838e0eadf3c788c43ff3"
     },
     {
       "path": "src/renderer/components/tileBoardSceneFrame.test.ts",
@@ -15111,8 +15135,8 @@
     {
       "path": "src/renderer/copy/gameOverScreen.ts",
       "category": "source",
-      "bytes": 11852,
-      "sha256": "1156094b5486840ba4fc63b9fe45687f6626ca58a9071ab25322aec4cf9d8ace"
+      "bytes": 11871,
+      "sha256": "224c9b872f3592360132290e322e59f8646a53c5a8b890cfaba749c88fac75ee"
     },
     {
       "path": "src/renderer/copy/gameOverWardenLine.test.ts",
@@ -15327,8 +15351,8 @@
     {
       "path": "src/renderer/copy/runHistory.ts",
       "category": "source",
-      "bytes": 3958,
-      "sha256": "818c2ad0e96c4d3e8a9634ad2a9eb668f6a5ebabf4f4c4fdadc306ed4d4825ee"
+      "bytes": 3977,
+      "sha256": "eb813e7ba25ba2bbaf939a2025f7fb2b49d67377cb5a27f168362e26ce816f26"
     },
     {
       "path": "src/renderer/copy/saveRecoveryNotice.ts",
@@ -15345,8 +15369,8 @@
     {
       "path": "src/renderer/copy/settingsHints.ts",
       "category": "source",
-      "bytes": 3163,
-      "sha256": "f311f605f0276d1174fe6ded76d35a2c6b3884f48676523b5cb71c6e14146add"
+      "bytes": 3389,
+      "sha256": "72759c748ed574f506c6907231748a72de947c48a7020930e0ba61d8b0fc5b2d"
     },
     {
       "path": "src/renderer/copy/skittishCardsBeat.test.ts",
@@ -16359,14 +16383,14 @@
     {
       "path": "src/renderer/store/runAssist.test.ts",
       "category": "test",
-      "bytes": 1557,
-      "sha256": "0a01b4d237736d08fd9c96d20d95e902be2c3a6b50fa2ccbc8f0320bbc805180"
+      "bytes": 3056,
+      "sha256": "7a01d51f8815cecff60acc318504e3b03544a4c2996548c420d62119fa4c3d39"
     },
     {
       "path": "src/renderer/store/runAssist.ts",
       "category": "source",
-      "bytes": 1297,
-      "sha256": "d3347d29600ec00df27098bcc5936a6c8033428ef0b31ef313dcfb6649640c8b"
+      "bytes": 1740,
+      "sha256": "aab0022a953f6620e7eae9f2084f30e6b66e8081ac3cec855e46f93ca7a18e1b"
     },
     {
       "path": "src/renderer/store/runLifecycleController.test.ts",
@@ -16483,6 +16507,18 @@
       "sha256": "c10408063312fab8e39829c3e1ad04457625cf51ca239f6e8d550053c977317d"
     },
     {
+      "path": "src/renderer/store/seenCards.test.ts",
+      "category": "test",
+      "bytes": 5311,
+      "sha256": "2359068e34dda55f2c5a099214d7b559eed11b41775f5a4e6da1c660db911b0f"
+    },
+    {
+      "path": "src/renderer/store/seenCards.ts",
+      "category": "source",
+      "bytes": 5249,
+      "sha256": "41e7d6d8e284aabd1ce6f406fd89c832ffb6aa84f583ce0a3eb03a8213eadd95"
+    },
+    {
       "path": "src/renderer/store/steamRunStats.ts",
       "category": "source",
       "bytes": 680,
@@ -16539,8 +16575,8 @@
     {
       "path": "src/renderer/store/useAppStore.ts",
       "category": "source",
-      "bytes": 45681,
-      "sha256": "2935beccbc7cb2d64e9813a8503ff0b51846260f3e197de393f59c18916ecefc"
+      "bytes": 45980,
+      "sha256": "35d4f1999c751e65d12652c38843c15059d38b2e81a9a8cc5e6341ea19bc5f95"
     },
     {
       "path": "src/renderer/styles/App.module.css",
@@ -16834,7 +16870,7 @@
       "path": "src/shared/__snapshots__/mechanics-catalog-appendix-builder.test.ts.snap",
       "category": "source",
       "bytes": 148201,
-      "sha256": "b2d81755f15c44feda6fe0300f29afe0a3fea02f1d7a79f3e8b202549984cc65"
+      "sha256": "1fcce19dd785fb2e88eded6903eee66915c1a11c498317de4835506f25bde99d"
     },
     {
       "path": "src/shared/accessibility-targets-audit.test.ts",
@@ -17433,8 +17469,8 @@
     {
       "path": "src/shared/contracts.ts",
       "category": "source",
-      "bytes": 81010,
-      "sha256": "4c9659f89d00babcd37b54e977baf574c23e861bb785c4228b3d6c28c3f67267"
+      "bytes": 81411,
+      "sha256": "63af0ba5f684ee721a50f2cfce6f57ec4c0a3132aeb2bd1136d5ab0dd0c92d3e"
     },
     {
       "path": "src/shared/control-label-ambiguity.test.ts",
@@ -18543,8 +18579,8 @@
     {
       "path": "src/shared/mechanics-encyclopedia.ts",
       "category": "source",
-      "bytes": 55077,
-      "sha256": "38a2eea4f35b9e9143b7aad8c31c7215883823d885ed1e0392052479cf33cffb"
+      "bytes": 55674,
+      "sha256": "57d6aeb3d68975c0315d27c9a77b5ca4ac0054c51c51bfd1f52043582783ba7e"
     },
     {
       "path": "src/shared/memorize-phase-rules.test.ts",
@@ -19605,14 +19641,14 @@
     {
       "path": "src/shared/save-data.test.ts",
       "category": "test",
-      "bytes": 33223,
-      "sha256": "02772a696cdcbdf0da0dc8731aef43fccbf42e7e914917d4954455f0fc47b622"
+      "bytes": 34401,
+      "sha256": "244eb9cbc84314fac697db2202186f4d05f9b44427b0b0a969afc847034822eb"
     },
     {
       "path": "src/shared/save-data.ts",
       "category": "source",
-      "bytes": 34757,
-      "sha256": "7be1d9f01032bafc8df4920277be40b68fb54fe16f1d0c7071dbc18e4eda5bf7"
+      "bytes": 35260,
+      "sha256": "5e71a8ef99f562a03e5ec70b7fa109755f6628feb9f723b9dd021406360c756c"
     },
     {
       "path": "src/shared/save-field-policy.test.ts",
@@ -19623,8 +19659,8 @@
     {
       "path": "src/shared/save-field-policy.ts",
       "category": "source",
-      "bytes": 7859,
-      "sha256": "42b4455e4f5d2754d9b3011d4c72bbc1859ae9d748274ed02a7fd0faa218a5cc"
+      "bytes": 8136,
+      "sha256": "19b9ad001a00057b784581478ed35c6ab88b8d1932efcdc7f498de2cb0f81cbd"
     },
     {
       "path": "src/shared/save-location.test.ts",
@@ -29826,7 +29862,7 @@
       "path": "src/renderer/components/GameScreen.tsx",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 3141,
+      "lineCount": 3149,
       "imports": [
         "file:src/renderer/audio/dailyMusic.ts",
         "file:src/renderer/audio/gameSfx.ts",
@@ -29915,6 +29951,7 @@
         "file:src/renderer/store/gameplayFeedbackAdapter.ts",
         "file:src/renderer/store/matchScorePop.ts",
         "file:src/renderer/store/playtestState.ts",
+        "file:src/renderer/store/seenCards.ts",
         "file:src/renderer/store/useAppStore.ts",
         "file:src/shared/board-power-actions.ts",
         "file:src/shared/board-powers.ts",
@@ -30030,7 +30067,7 @@
       "path": "src/renderer/components/gameScreenStoreSelectors.ts",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 22,
+      "lineCount": 23,
       "imports": [
         "file:src/renderer/store/useAppStore.ts"
       ],
@@ -32456,6 +32493,57 @@
       ]
     },
     {
+      "id": "file:src/renderer/components/SeenCardMark.tsx",
+      "path": "src/renderer/components/SeenCardMark.tsx",
+      "layer": "renderer",
+      "role": "production",
+      "lineCount": 70,
+      "imports": [
+        "file:src/renderer/components/seenCardMarkLayout.ts",
+        "file:src/renderer/components/tileBoardPick.ts",
+        "file:src/renderer/components/tileBoardStageLayers.ts"
+      ],
+      "exports": [
+        "symbol:src/renderer/components/SeenCardMark.tsx#SeenCardMark"
+      ],
+      "testedBy": []
+    },
+    {
+      "id": "file:src/renderer/components/seenCardMarkLayout.test.ts",
+      "path": "src/renderer/components/seenCardMarkLayout.test.ts",
+      "layer": "renderer",
+      "role": "test",
+      "lineCount": 41,
+      "imports": [
+        "file:src/renderer/components/seenCardMarkLayout.ts",
+        "file:src/renderer/components/tileShatter.ts",
+        "file:src/renderer/components/traitMarkLayout.ts"
+      ],
+      "exports": [],
+      "testedBy": []
+    },
+    {
+      "id": "file:src/renderer/components/seenCardMarkLayout.ts",
+      "path": "src/renderer/components/seenCardMarkLayout.ts",
+      "layer": "renderer",
+      "role": "production",
+      "lineCount": 74,
+      "imports": [],
+      "exports": [
+        "symbol:src/renderer/components/seenCardMarkLayout.ts#SEEN_CARD_MARK_CENTER",
+        "symbol:src/renderer/components/seenCardMarkLayout.ts#SEEN_CARD_MARK_COLOR",
+        "symbol:src/renderer/components/seenCardMarkLayout.ts#SEEN_CARD_MARK_PLATE_RADIUS",
+        "symbol:src/renderer/components/seenCardMarkLayout.ts#SEEN_CARD_MARK_STROKE",
+        "symbol:src/renderer/components/seenCardMarkLayout.ts#seenCardMarkSpan",
+        "symbol:src/renderer/components/seenCardMarkLayout.ts#SeenCardMarkStroke",
+        "symbol:src/renderer/components/seenCardMarkLayout.ts#seenCardMarkStrokeCorners",
+        "symbol:src/renderer/components/seenCardMarkLayout.ts#seenCardMarkStrokes"
+      ],
+      "testedBy": [
+        "file:src/renderer/components/seenCardMarkLayout.test.ts"
+      ]
+    },
+    {
       "id": "file:src/renderer/components/SettingsControls.tsx",
       "path": "src/renderer/components/SettingsControls.tsx",
       "layer": "renderer",
@@ -32513,7 +32601,7 @@
       "path": "src/renderer/components/SettingsScreen.tsx",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 1128,
+      "lineCount": 1134,
       "imports": [
         "file:src/renderer/audio/uiSfx.ts",
         "file:src/renderer/breakpoints.ts",
@@ -33058,7 +33146,7 @@
       "path": "src/renderer/components/TileBezel.tsx",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 940,
+      "lineCount": 945,
       "imports": [
         "file:src/renderer/components/cardArcaneGlowMaterial.ts",
         "file:src/renderer/components/cardDissolveMaterial.ts",
@@ -33070,6 +33158,7 @@
         "file:src/renderer/components/meteorImpactMotion.ts",
         "file:src/renderer/components/realmTileMarkKey.ts",
         "file:src/renderer/components/RealmTileMarks.tsx",
+        "file:src/renderer/components/SeenCardMark.tsx",
         "file:src/renderer/components/tileBoardBreakWave.ts",
         "file:src/renderer/components/tileBoardCardBend.ts",
         "file:src/renderer/components/TileBoardCardSurface.tsx",
@@ -33124,7 +33213,7 @@
       "path": "src/renderer/components/TileBoard.tsx",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 3382,
+      "lineCount": 3387,
       "imports": [
         "file:src/renderer/audio/gameSfx.ts",
         "file:src/renderer/breakpoints.ts",
@@ -34648,7 +34737,7 @@
       "path": "src/renderer/components/tileBoardRows.test.ts",
       "layer": "renderer",
       "role": "test",
-      "lineCount": 356,
+      "lineCount": 369,
       "imports": [
         "file:src/renderer/components/tileBoardRows.ts",
         "file:src/shared/contracts.ts",
@@ -34662,7 +34751,7 @@
       "path": "src/renderer/components/tileBoardRows.ts",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 327,
+      "lineCount": 333,
       "imports": [
         "file:src/renderer/components/tileBoardFaceUp.ts",
         "file:src/renderer/components/tileBoardFlipLock.ts",
@@ -34735,7 +34824,7 @@
       "path": "src/renderer/components/TileBoardScene.tsx",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 776,
+      "lineCount": 782,
       "imports": [
         "file:src/renderer/cardFace/cardIllustrationImages.ts",
         "file:src/renderer/cardFace/cardIllustrationRegistry.ts",
@@ -34801,7 +34890,7 @@
       "path": "src/renderer/components/TileBoardSceneBoardGroup.tsx",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 225,
+      "lineCount": 227,
       "imports": [
         "file:src/renderer/components/ColossusStone.tsx",
         "file:src/renderer/components/FoldWall.tsx",
@@ -35591,6 +35680,7 @@
         "file:src/renderer/components/boardParticleRim.test.ts",
         "file:src/renderer/components/cardShards.test.ts",
         "file:src/renderer/components/colossusStoneLayout.test.ts",
+        "file:src/renderer/components/seenCardMarkLayout.test.ts",
         "file:src/renderer/components/tileBoardTransform.test.ts",
         "file:src/renderer/components/tileShatter.test.ts",
         "file:src/renderer/components/tileTextures.test.ts",
@@ -35740,6 +35830,7 @@
         "symbol:src/renderer/components/traitMarkLayout.ts#TraitMarkGlyphLayout"
       ],
       "testedBy": [
+        "file:src/renderer/components/seenCardMarkLayout.test.ts",
         "file:src/renderer/components/traitMarkLayout.test.ts"
       ]
     },
@@ -37241,7 +37332,7 @@
       "path": "src/renderer/copy/settingsHints.ts",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 45,
+      "lineCount": 46,
       "imports": [
         "file:src/shared/i18n.ts"
       ],
@@ -39972,12 +40063,14 @@
       "path": "src/renderer/store/runAssist.test.ts",
       "layer": "renderer",
       "role": "test",
-      "lineCount": 30,
+      "lineCount": 52,
       "imports": [
         "file:src/renderer/store/runAssist.ts",
         "file:src/shared/contracts.ts",
         "file:src/shared/game-core.ts",
-        "file:src/shared/run-history-log.ts"
+        "file:src/shared/run-history-log.ts",
+        "file:src/shared/run-summary-rules.ts",
+        "file:src/shared/save-data.ts"
       ],
       "exports": [],
       "testedBy": []
@@ -39987,11 +40080,12 @@
       "path": "src/renderer/store/runAssist.ts",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 26,
+      "lineCount": 31,
       "imports": [
         "file:src/shared/contracts.ts"
       ],
       "exports": [
+        "symbol:src/renderer/store/runAssist.ts#assistSettingsOn",
         "symbol:src/renderer/store/runAssist.ts#trackRunAssist",
         "symbol:src/renderer/store/runAssist.ts#withRunAssist"
       ],
@@ -40389,6 +40483,47 @@
       "testedBy": []
     },
     {
+      "id": "file:src/renderer/store/seenCards.test.ts",
+      "path": "src/renderer/store/seenCards.test.ts",
+      "layer": "renderer",
+      "role": "test",
+      "lineCount": 104,
+      "imports": [
+        "file:src/renderer/store/seenCards.ts",
+        "file:src/shared/board-power-actions.ts",
+        "file:src/shared/contracts.ts",
+        "file:src/shared/game-core.ts",
+        "file:src/shared/game.ts"
+      ],
+      "exports": [],
+      "testedBy": []
+    },
+    {
+      "id": "file:src/renderer/store/seenCards.ts",
+      "path": "src/renderer/store/seenCards.ts",
+      "layer": "renderer",
+      "role": "production",
+      "lineCount": 102,
+      "imports": [
+        "file:src/shared/contracts.ts",
+        "file:src/shared/relic-pool-board.ts",
+        "file:src/shared/relic-trigger-log.ts",
+        "file:src/shared/trait-sighting.ts"
+      ],
+      "exports": [
+        "symbol:src/renderer/store/seenCards.ts#cardsShownFaceUp",
+        "symbol:src/renderer/store/seenCards.ts#EMPTY_SEEN_CARDS",
+        "symbol:src/renderer/store/seenCards.ts#nextSeenCards",
+        "symbol:src/renderer/store/seenCards.ts#SEEN_CARDS_COUNT_STUDY",
+        "symbol:src/renderer/store/seenCards.ts#SeenCards",
+        "symbol:src/renderer/store/seenCards.ts#trackSeenCards",
+        "symbol:src/renderer/store/seenCards.ts#useSeenCardsStore"
+      ],
+      "testedBy": [
+        "file:src/renderer/store/seenCards.test.ts"
+      ]
+    },
+    {
       "id": "file:src/renderer/store/steamRunStats.ts",
       "path": "src/renderer/store/steamRunStats.ts",
       "layer": "renderer",
@@ -40560,7 +40695,7 @@
       "path": "src/renderer/store/useAppStore.ts",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 1159,
+      "lineCount": 1165,
       "imports": [
         "file:src/renderer/audio/gameSfx.ts",
         "file:src/renderer/audio/uiSfx.ts",
@@ -40592,6 +40727,7 @@
         "file:src/renderer/store/runSurfaceState.ts",
         "file:src/renderer/store/runTimerController.ts",
         "file:src/renderer/store/savePreferenceExecutor.ts",
+        "file:src/renderer/store/seenCards.ts",
         "file:src/renderer/store/steamRunStats.ts",
         "file:src/renderer/store/suspendedRun.ts",
         "file:src/renderer/store/tilePressAudioCues.ts",
@@ -41901,6 +42037,7 @@
         "symbol:src/shared/board-power-actions.ts#takePairOffBoard"
       ],
       "testedBy": [
+        "file:src/renderer/store/seenCards.test.ts",
         "file:src/shared/board-power-actions.test.ts",
         "file:src/shared/bomb-power.test.ts",
         "file:src/shared/gameplay-core.test.ts",
@@ -43360,7 +43497,7 @@
       "path": "src/shared/contracts.ts",
       "layer": "shared",
       "role": "production",
-      "lineCount": 1585,
+      "lineCount": 1592,
       "imports": [
         "file:src/shared/board-fold-rules.ts",
         "file:src/shared/elemental-loot-rules.ts",
@@ -43570,6 +43707,7 @@
         "file:src/renderer/store/runTimerController.test.ts",
         "file:src/renderer/store/runTimerResumeConditions.test.ts",
         "file:src/renderer/store/savePreferenceExecutor.test.ts",
+        "file:src/renderer/store/seenCards.test.ts",
         "file:src/renderer/store/tilePressController.test.ts",
         "file:src/renderer/store/useAppStore.test.ts",
         "file:src/shared/achievement-reachability.test.ts",
@@ -45804,6 +45942,7 @@
         "file:src/renderer/store/runSurfaceState.test.ts",
         "file:src/renderer/store/runTimerController.test.ts",
         "file:src/renderer/store/runTimerResumeConditions.test.ts",
+        "file:src/renderer/store/seenCards.test.ts",
         "file:src/renderer/store/suspendedRun.test.ts",
         "file:src/renderer/store/tilePressController.test.ts",
         "file:src/renderer/store/useAppStore.test.ts",
@@ -46022,6 +46161,7 @@
         "file:src/renderer/components/ItemDropPopup.test.tsx",
         "file:src/renderer/components/runShellToolCatalog.test.ts",
         "file:src/renderer/store/rowShuffleReachability.test.ts",
+        "file:src/renderer/store/seenCards.test.ts",
         "file:src/renderer/testPace.test.ts",
         "file:src/shared/bad-floor-is-quiet.test.ts",
         "file:src/shared/board-layers-rules.test.ts",
@@ -47827,7 +47967,7 @@
       "path": "src/shared/mechanics-encyclopedia.ts",
       "layer": "shared",
       "role": "production",
-      "lineCount": 821,
+      "lineCount": 828,
       "imports": [
         "file:src/mechanics/assemble.ts",
         "file:src/mechanics/define.ts",
@@ -51896,6 +52036,7 @@
         "symbol:src/shared/run-summary-rules.ts#createValidatedGameOverRunSummary"
       ],
       "testedBy": [
+        "file:src/renderer/store/runAssist.test.ts",
         "file:src/shared/run-summary-rules.test.ts"
       ]
     },
@@ -51943,7 +52084,7 @@
       "path": "src/shared/save-data.test.ts",
       "layer": "shared",
       "role": "test",
-      "lineCount": 774,
+      "lineCount": 792,
       "imports": [
         "file:src/shared/contracts.ts",
         "file:src/shared/save-data.ts",
@@ -51958,7 +52099,7 @@
       "path": "src/shared/save-data.ts",
       "layer": "shared",
       "role": "production",
-      "lineCount": 770,
+      "lineCount": 776,
       "imports": [
         "file:src/shared/chain-tier-rules.ts",
         "file:src/shared/contracts.ts",
@@ -52030,6 +52171,7 @@
         "file:src/renderer/store/persistBridge.test.ts",
         "file:src/renderer/store/playtestAnswerHooks.test.ts",
         "file:src/renderer/store/playtestStoreSlice.test.ts",
+        "file:src/renderer/store/runAssist.test.ts",
         "file:src/renderer/store/runLifecycleController.test.ts",
         "file:src/renderer/store/runResolutionController.test.ts",
         "file:src/renderer/store/runStartExecutor.test.ts",
@@ -52090,7 +52232,7 @@
       "path": "src/shared/save-field-policy.ts",
       "layer": "shared",
       "role": "production",
-      "lineCount": 174,
+      "lineCount": 181,
       "imports": [],
       "exports": [
         "symbol:src/shared/save-field-policy.ts#getSaveFieldPolicies",
@@ -61337,40 +61479,40 @@
       "name": "default",
       "kind": "ExportAssignment",
       "file": "src/renderer/components/GameScreen.tsx",
-      "line": 3140,
-      "endLine": 3140
+      "line": 3148,
+      "endLine": 3148
     },
     {
       "id": "symbol:src/renderer/components/GameScreen.tsx#FLOOR_CLEAR_BEAT_FRAME_CAP_MS",
       "name": "FLOOR_CLEAR_BEAT_FRAME_CAP_MS",
       "kind": "value",
       "file": "src/renderer/components/GameScreen.tsx",
-      "line": 319,
-      "endLine": 319
+      "line": 322,
+      "endLine": 322
     },
     {
       "id": "symbol:src/renderer/components/GameScreen.tsx#FLOOR_CLEAR_BEAT_MS",
       "name": "FLOOR_CLEAR_BEAT_MS",
       "kind": "value",
       "file": "src/renderer/components/GameScreen.tsx",
-      "line": 317,
-      "endLine": 317
+      "line": 320,
+      "endLine": 320
     },
     {
       "id": "symbol:src/renderer/components/GameScreen.tsx#FLOOR_CLEAR_BEAT_STALL_CAP_MS",
       "name": "FLOOR_CLEAR_BEAT_STALL_CAP_MS",
       "kind": "value",
       "file": "src/renderer/components/GameScreen.tsx",
-      "line": 321,
-      "endLine": 321
+      "line": 324,
+      "endLine": 324
     },
     {
       "id": "symbol:src/renderer/components/GameScreen.tsx#LAST_PAIR_HOLD_MS",
       "name": "LAST_PAIR_HOLD_MS",
       "kind": "value",
       "file": "src/renderer/components/GameScreen.tsx",
-      "line": 311,
-      "endLine": 311
+      "line": 314,
+      "endLine": 314
     },
     {
       "id": "symbol:src/renderer/components/gameScreenFeedback.ts#getStackCashoutLaneCount",
@@ -61426,7 +61568,7 @@
       "kind": "value",
       "file": "src/renderer/components/gameScreenStoreSelectors.ts",
       "line": 5,
-      "endLine": 21
+      "endLine": 22
     },
     {
       "id": "symbol:src/renderer/components/GlobalRecord.tsx#GlobalRecordBadge",
@@ -64421,6 +64563,78 @@
       "endLine": 335
     },
     {
+      "id": "symbol:src/renderer/components/SeenCardMark.tsx#SeenCardMark",
+      "name": "SeenCardMark",
+      "kind": "value",
+      "file": "src/renderer/components/SeenCardMark.tsx",
+      "line": 22,
+      "endLine": 69
+    },
+    {
+      "id": "symbol:src/renderer/components/seenCardMarkLayout.ts#SEEN_CARD_MARK_CENTER",
+      "name": "SEEN_CARD_MARK_CENTER",
+      "kind": "value",
+      "file": "src/renderer/components/seenCardMarkLayout.ts",
+      "line": 22,
+      "endLine": 22
+    },
+    {
+      "id": "symbol:src/renderer/components/seenCardMarkLayout.ts#SEEN_CARD_MARK_COLOR",
+      "name": "SEEN_CARD_MARK_COLOR",
+      "kind": "value",
+      "file": "src/renderer/components/seenCardMarkLayout.ts",
+      "line": 23,
+      "endLine": 23
+    },
+    {
+      "id": "symbol:src/renderer/components/seenCardMarkLayout.ts#SEEN_CARD_MARK_PLATE_RADIUS",
+      "name": "SEEN_CARD_MARK_PLATE_RADIUS",
+      "kind": "value",
+      "file": "src/renderer/components/seenCardMarkLayout.ts",
+      "line": 20,
+      "endLine": 20
+    },
+    {
+      "id": "symbol:src/renderer/components/seenCardMarkLayout.ts#SEEN_CARD_MARK_STROKE",
+      "name": "SEEN_CARD_MARK_STROKE",
+      "kind": "value",
+      "file": "src/renderer/components/seenCardMarkLayout.ts",
+      "line": 18,
+      "endLine": 18
+    },
+    {
+      "id": "symbol:src/renderer/components/seenCardMarkLayout.ts#seenCardMarkSpan",
+      "name": "seenCardMarkSpan",
+      "kind": "value",
+      "file": "src/renderer/components/seenCardMarkLayout.ts",
+      "line": 68,
+      "endLine": 73
+    },
+    {
+      "id": "symbol:src/renderer/components/seenCardMarkLayout.ts#SeenCardMarkStroke",
+      "name": "SeenCardMarkStroke",
+      "kind": "interface",
+      "file": "src/renderer/components/seenCardMarkLayout.ts",
+      "line": 25,
+      "endLine": 33
+    },
+    {
+      "id": "symbol:src/renderer/components/seenCardMarkLayout.ts#seenCardMarkStrokeCorners",
+      "name": "seenCardMarkStrokeCorners",
+      "kind": "value",
+      "file": "src/renderer/components/seenCardMarkLayout.ts",
+      "line": 56,
+      "endLine": 65
+    },
+    {
+      "id": "symbol:src/renderer/components/seenCardMarkLayout.ts#seenCardMarkStrokes",
+      "name": "seenCardMarkStrokes",
+      "kind": "value",
+      "file": "src/renderer/components/seenCardMarkLayout.ts",
+      "line": 53,
+      "endLine": 53
+    },
+    {
       "id": "symbol:src/renderer/components/SettingsControls.tsx#PlaceholderControl",
       "name": "PlaceholderControl",
       "kind": "value",
@@ -64505,8 +64719,8 @@
       "name": "default",
       "kind": "ExportAssignment",
       "file": "src/renderer/components/SettingsScreen.tsx",
-      "line": 1127,
-      "endLine": 1127
+      "line": 1133,
+      "endLine": 1133
     },
     {
       "id": "symbol:src/renderer/components/shaderFirstUse.ts#finishShaderProgramsOffFrame",
@@ -64881,16 +65095,16 @@
       "name": "TileBezel",
       "kind": "value",
       "file": "src/renderer/components/TileBezel.tsx",
-      "line": 939,
-      "endLine": 939
+      "line": 944,
+      "endLine": 944
     },
     {
       "id": "symbol:src/renderer/components/TileBezel.tsx#TileHoverTiltState",
       "name": "TileHoverTiltState",
       "kind": "interface",
       "file": "src/renderer/components/TileBezel.tsx",
-      "line": 167,
-      "endLine": 171
+      "line": 170,
+      "endLine": 174
     },
     {
       "id": "symbol:src/renderer/components/TileBoard.tsx#BOARD_CROWN_PLACED_EVENT",
@@ -64905,8 +65119,8 @@
       "name": "default",
       "kind": "ExportAssignment",
       "file": "src/renderer/components/TileBoard.tsx",
-      "line": 3381,
-      "endLine": 3381
+      "line": 3386,
+      "endLine": 3386
     },
     {
       "id": "symbol:src/renderer/components/TileBoard.tsx#TileBoardClientRect",
@@ -66777,24 +66991,24 @@
       "name": "buildTileBoardRows",
       "kind": "value",
       "file": "src/renderer/components/tileBoardRows.ts",
-      "line": 125,
-      "endLine": 297
+      "line": 129,
+      "endLine": 303
     },
     {
       "id": "symbol:src/renderer/components/tileBoardRows.ts#BuildTileBoardRowsInput",
       "name": "BuildTileBoardRowsInput",
       "kind": "interface",
       "file": "src/renderer/components/tileBoardRows.ts",
-      "line": 84,
-      "endLine": 123
+      "line": 86,
+      "endLine": 127
     },
     {
       "id": "symbol:src/renderer/components/tileBoardRows.ts#getTileBoardOverlayPrewarmDemandPairKeys",
       "name": "getTileBoardOverlayPrewarmDemandPairKeys",
       "kind": "value",
       "file": "src/renderer/components/tileBoardRows.ts",
-      "line": 299,
-      "endLine": 326
+      "line": 305,
+      "endLine": 332
     },
     {
       "id": "symbol:src/renderer/components/tileBoardRows.ts#getTutorialPairOrdinalByKey",
@@ -66818,7 +67032,7 @@
       "kind": "interface",
       "file": "src/renderer/components/tileBoardRows.ts",
       "line": 47,
-      "endLine": 82
+      "endLine": 84
     },
     {
       "id": "symbol:src/renderer/components/tileBoardRuneField.ts#applyTileBoardRuneFieldUniformState",
@@ -66865,16 +67079,16 @@
       "name": "default",
       "kind": "ExportAssignment",
       "file": "src/renderer/components/TileBoardScene.tsx",
-      "line": 775,
-      "endLine": 775
+      "line": 781,
+      "endLine": 781
     },
     {
       "id": "symbol:src/renderer/components/TileBoardScene.tsx#TileBoardSceneHandle",
       "name": "TileBoardSceneHandle",
       "kind": "ExportSpecifier",
       "file": "src/renderer/components/TileBoardScene.tsx",
-      "line": 184,
-      "endLine": 184
+      "line": 186,
+      "endLine": 186
     },
     {
       "id": "symbol:src/renderer/components/TileBoardScene.tsx#TileHoverTiltState",
@@ -66890,7 +67104,7 @@
       "kind": "value",
       "file": "src/renderer/components/TileBoardSceneBoardGroup.tsx",
       "line": 65,
-      "endLine": 224
+      "endLine": 226
     },
     {
       "id": "symbol:src/renderer/components/tileBoardSceneFrame.ts#runTileBoardSceneFrame",
@@ -69897,8 +70111,8 @@
       "name": "SETTINGS_FOOTER_HINT",
       "kind": "value",
       "file": "src/renderer/copy/settingsHints.ts",
-      "line": 44,
-      "endLine": 44
+      "line": 45,
+      "endLine": 45
     },
     {
       "id": "symbol:src/renderer/copy/settingsHints.ts#SETTINGS_HINTS",
@@ -69906,7 +70120,7 @@
       "kind": "value",
       "file": "src/renderer/copy/settingsHints.ts",
       "line": 9,
-      "endLine": 41
+      "endLine": 42
     },
     {
       "id": "symbol:src/renderer/copy/skittishCardsBeat.ts#SKITTISH_FLINCH_ANNOUNCEMENT",
@@ -72701,20 +72915,28 @@
       "endLine": 71
     },
     {
+      "id": "symbol:src/renderer/store/runAssist.ts#assistSettingsOn",
+      "name": "assistSettingsOn",
+      "kind": "value",
+      "file": "src/renderer/store/runAssist.ts",
+      "line": 16,
+      "endLine": 17
+    },
+    {
       "id": "symbol:src/renderer/store/runAssist.ts#trackRunAssist",
       "name": "trackRunAssist",
       "kind": "value",
       "file": "src/renderer/store/runAssist.ts",
-      "line": 18,
-      "endLine": 22
+      "line": 23,
+      "endLine": 27
     },
     {
       "id": "symbol:src/renderer/store/runAssist.ts#withRunAssist",
       "name": "withRunAssist",
       "kind": "value",
       "file": "src/renderer/store/runAssist.ts",
-      "line": 25,
-      "endLine": 25
+      "line": 30,
+      "endLine": 30
     },
     {
       "id": "symbol:src/renderer/store/runLifecycleController.ts#createRunLifecycleController",
@@ -73069,6 +73291,62 @@
       "endLine": 7
     },
     {
+      "id": "symbol:src/renderer/store/seenCards.ts#cardsShownFaceUp",
+      "name": "cardsShownFaceUp",
+      "kind": "value",
+      "file": "src/renderer/store/seenCards.ts",
+      "line": 50,
+      "endLine": 73
+    },
+    {
+      "id": "symbol:src/renderer/store/seenCards.ts#EMPTY_SEEN_CARDS",
+      "name": "EMPTY_SEEN_CARDS",
+      "kind": "value",
+      "file": "src/renderer/store/seenCards.ts",
+      "line": 34,
+      "endLine": 34
+    },
+    {
+      "id": "symbol:src/renderer/store/seenCards.ts#nextSeenCards",
+      "name": "nextSeenCards",
+      "kind": "value",
+      "file": "src/renderer/store/seenCards.ts",
+      "line": 76,
+      "endLine": 92
+    },
+    {
+      "id": "symbol:src/renderer/store/seenCards.ts#SEEN_CARDS_COUNT_STUDY",
+      "name": "SEEN_CARDS_COUNT_STUDY",
+      "kind": "value",
+      "file": "src/renderer/store/seenCards.ts",
+      "line": 26,
+      "endLine": 26
+    },
+    {
+      "id": "symbol:src/renderer/store/seenCards.ts#SeenCards",
+      "name": "SeenCards",
+      "kind": "interface",
+      "file": "src/renderer/store/seenCards.ts",
+      "line": 28,
+      "endLine": 32
+    },
+    {
+      "id": "symbol:src/renderer/store/seenCards.ts#trackSeenCards",
+      "name": "trackSeenCards",
+      "kind": "value",
+      "file": "src/renderer/store/seenCards.ts",
+      "line": 97,
+      "endLine": 101
+    },
+    {
+      "id": "symbol:src/renderer/store/seenCards.ts#useSeenCardsStore",
+      "name": "useSeenCardsStore",
+      "kind": "value",
+      "file": "src/renderer/store/seenCards.ts",
+      "line": 95,
+      "endLine": 95
+    },
+    {
       "id": "symbol:src/renderer/store/steamRunStats.ts#publishSteamRunStats",
       "name": "publishSteamRunStats",
       "kind": "value",
@@ -73217,24 +73495,24 @@
       "name": "installRunPutDownTriggers",
       "kind": "value",
       "file": "src/renderer/store/useAppStore.ts",
-      "line": 1142,
-      "endLine": 1154
+      "line": 1148,
+      "endLine": 1160
     },
     {
       "id": "symbol:src/renderer/store/useAppStore.ts#putTheRunDown",
       "name": "putTheRunDown",
       "kind": "value",
       "file": "src/renderer/store/useAppStore.ts",
-      "line": 1120,
-      "endLine": 1133
+      "line": 1126,
+      "endLine": 1139
     },
     {
       "id": "symbol:src/renderer/store/useAppStore.ts#useAppStore",
       "name": "useAppStore",
       "kind": "value",
       "file": "src/renderer/store/useAppStore.ts",
-      "line": 300,
-      "endLine": 1060
+      "line": 301,
+      "endLine": 1061
     },
     {
       "id": "symbol:src/renderer/styles/theme.ts#applyHighContrastToDocument",
@@ -77601,16 +77879,16 @@
       "name": "AchievementState",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 1359,
-      "endLine": 1359
+      "line": 1366,
+      "endLine": 1366
     },
     {
       "id": "symbol:src/shared/contracts.ts#AchievementUnlockResult",
       "name": "AchievementUnlockResult",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 1525,
-      "endLine": 1527
+      "line": 1532,
+      "endLine": 1534
     },
     {
       "id": "symbol:src/shared/contracts.ts#BoardPresentationMode",
@@ -77633,8 +77911,8 @@
       "name": "BoardState",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 593,
-      "endLine": 647
+      "line": 600,
+      "endLine": 654
     },
     {
       "id": "symbol:src/shared/contracts.ts#BOSS_FLOOR_SCORE_MULTIPLIER",
@@ -77673,16 +77951,16 @@
       "name": "ColossusEvent",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 688,
-      "endLine": 699
+      "line": 695,
+      "endLine": 706
     },
     {
       "id": "symbol:src/shared/contracts.ts#ColossusState",
       "name": "ColossusState",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 654,
-      "endLine": 676
+      "line": 661,
+      "endLine": 683
     },
     {
       "id": "symbol:src/shared/contracts.ts#ContractFlags",
@@ -77697,8 +77975,8 @@
       "name": "CrashReportSummary",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1533,
-      "endLine": 1538
+      "line": 1540,
+      "endLine": 1545
     },
     {
       "id": "symbol:src/shared/contracts.ts#CURSED_LAST_BONUS_SCORE",
@@ -77729,16 +78007,16 @@
       "name": "DescentRecordPersisted",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1362,
-      "endLine": 1371
+      "line": 1369,
+      "endLine": 1378
     },
     {
       "id": "symbol:src/shared/contracts.ts#DesktopApi",
       "name": "DesktopApi",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1551,
-      "endLine": 1584
+      "line": 1558,
+      "endLine": 1591
     },
     {
       "id": "symbol:src/shared/contracts.ts#DisplayMode",
@@ -77753,16 +78031,16 @@
       "name": "ElementCastImpact",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 579,
-      "endLine": 591
+      "line": 586,
+      "endLine": 598
     },
     {
       "id": "symbol:src/shared/contracts.ts#ElementReactionImpact",
       "name": "ElementReactionImpact",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 566,
-      "endLine": 577
+      "line": 573,
+      "endLine": 584
     },
     {
       "id": "symbol:src/shared/contracts.ts#FEATURED_OBJECTIVE_STREAK_BONUS_MAX",
@@ -77833,24 +78111,24 @@
       "name": "FLOOR_ARCHETYPE_IDS",
       "kind": "value",
       "file": "src/shared/contracts.ts",
-      "line": 544,
-      "endLine": 562
+      "line": 551,
+      "endLine": 569
     },
     {
       "id": "symbol:src/shared/contracts.ts#FloorArchetypeId",
       "name": "FloorArchetypeId",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 563,
-      "endLine": 563
+      "line": 570,
+      "endLine": 570
     },
     {
       "id": "symbol:src/shared/contracts.ts#FloorTag",
       "name": "FloorTag",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 535,
-      "endLine": 535
+      "line": 542,
+      "endLine": 542
     },
     {
       "id": "symbol:src/shared/contracts.ts#FusionId",
@@ -77881,32 +78159,32 @@
       "name": "GamepadKeyboardRequest",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1515,
-      "endLine": 1522
+      "line": 1522,
+      "endLine": 1529
     },
     {
       "id": "symbol:src/shared/contracts.ts#GameplayCommandJournalEntry",
       "name": "GameplayCommandJournalEntry",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 832,
-      "endLine": 836
+      "line": 839,
+      "endLine": 843
     },
     {
       "id": "symbol:src/shared/contracts.ts#GameplayEventJournalEntry",
       "name": "GameplayEventJournalEntry",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 838,
-      "endLine": 848
+      "line": 845,
+      "endLine": 855
     },
     {
       "id": "symbol:src/shared/contracts.ts#GateOmen",
       "name": "GateOmen",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 891,
-      "endLine": 891
+      "line": 898,
+      "endLine": 898
     },
     {
       "id": "symbol:src/shared/contracts.ts#GraphicsQualityPreset",
@@ -77921,8 +78199,8 @@
       "name": "HourglassEvent",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 680,
-      "endLine": 686
+      "line": 687,
+      "endLine": 693
     },
     {
       "id": "symbol:src/shared/contracts.ts#INITIAL_RECALL_FOCUS",
@@ -77969,8 +78247,8 @@
       "name": "LevelResult",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 719,
-      "endLine": 774
+      "line": 726,
+      "endLine": 781
     },
     {
       "id": "symbol:src/shared/contracts.ts#MATCH_DELAY_MS",
@@ -78081,32 +78359,32 @@
       "name": "PassAndPlaySeat",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 861,
-      "endLine": 873
+      "line": 868,
+      "endLine": 880
     },
     {
       "id": "symbol:src/shared/contracts.ts#PassAndPlayState",
       "name": "PassAndPlayState",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 875,
-      "endLine": 888
+      "line": 882,
+      "endLine": 895
     },
     {
       "id": "symbol:src/shared/contracts.ts#PlayerStatsPersisted",
       "name": "PlayerStatsPersisted",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1373,
-      "endLine": 1396
+      "line": 1380,
+      "endLine": 1403
     },
     {
       "id": "symbol:src/shared/contracts.ts#PlaytestRunRecordPersisted",
       "name": "PlaytestRunRecordPersisted",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1402,
-      "endLine": 1420
+      "line": 1409,
+      "endLine": 1427
     },
     {
       "id": "symbol:src/shared/contracts.ts#Rating",
@@ -78209,32 +78487,32 @@
       "name": "RendererErrorKind",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 1541,
-      "endLine": 1541
+      "line": 1548,
+      "endLine": 1548
     },
     {
       "id": "symbol:src/shared/contracts.ts#RendererErrorReport",
       "name": "RendererErrorReport",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1544,
-      "endLine": 1549
+      "line": 1551,
+      "endLine": 1556
     },
     {
       "id": "symbol:src/shared/contracts.ts#ReplayEndEntryPersisted",
       "name": "ReplayEndEntryPersisted",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1423,
-      "endLine": 1429
+      "line": 1430,
+      "endLine": 1436
     },
     {
       "id": "symbol:src/shared/contracts.ts#ReplayRecordPersisted",
       "name": "ReplayRecordPersisted",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1432,
-      "endLine": 1439
+      "line": 1439,
+      "endLine": 1446
     },
     {
       "id": "symbol:src/shared/contracts.ts#RepriseTurn",
@@ -78265,16 +78543,16 @@
       "name": "RichPresenceState",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1494,
-      "endLine": 1498
+      "line": 1501,
+      "endLine": 1505
     },
     {
       "id": "symbol:src/shared/contracts.ts#RichPresenceToken",
       "name": "RichPresenceToken",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 1492,
-      "endLine": 1492
+      "line": 1499,
+      "endLine": 1499
     },
     {
       "id": "symbol:src/shared/contracts.ts#RunEndReason",
@@ -78289,16 +78567,16 @@
       "name": "RunHistoryRecord",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1446,
-      "endLine": 1465
+      "line": 1453,
+      "endLine": 1472
     },
     {
       "id": "symbol:src/shared/contracts.ts#RunState",
       "name": "RunState",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 893,
-      "endLine": 1357
+      "line": 900,
+      "endLine": 1364
     },
     {
       "id": "symbol:src/shared/contracts.ts#RunStatus",
@@ -78313,16 +78591,16 @@
       "name": "RunSummary",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 791,
-      "endLine": 830
+      "line": 798,
+      "endLine": 837
     },
     {
       "id": "symbol:src/shared/contracts.ts#RunTimerState",
       "name": "RunTimerState",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 850,
-      "endLine": 855
+      "line": 857,
+      "endLine": 862
     },
     {
       "id": "symbol:src/shared/contracts.ts#SAVE_SCHEMA_VERSION",
@@ -78337,8 +78615,8 @@
       "name": "SaveData",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1467,
-      "endLine": 1486
+      "line": 1474,
+      "endLine": 1493
     },
     {
       "id": "symbol:src/shared/contracts.ts#SCHOLAR_STYLE_FLOOR_BONUS_SCORE",
@@ -78353,8 +78631,8 @@
       "name": "SessionStats",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 701,
-      "endLine": 717
+      "line": 708,
+      "endLine": 724
     },
     {
       "id": "symbol:src/shared/contracts.ts#Settings",
@@ -78362,7 +78640,7 @@
       "kind": "interface",
       "file": "src/shared/contracts.ts",
       "line": 392,
-      "endLine": 451
+      "endLine": 458
     },
     {
       "id": "symbol:src/shared/contracts.ts#SHIFTING_BOUNTY_MATCH_BONUS",
@@ -78393,8 +78671,8 @@
       "name": "SteamRunStats",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1505,
-      "endLine": 1509
+      "line": 1512,
+      "endLine": 1516
     },
     {
       "id": "symbol:src/shared/contracts.ts#SubscreenReturnView",
@@ -78409,8 +78687,8 @@
       "name": "Tile",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 453,
-      "endLine": 533
+      "line": 460,
+      "endLine": 540
     },
     {
       "id": "symbol:src/shared/contracts.ts#TileState",
@@ -78433,8 +78711,8 @@
       "name": "TileTraitKind",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 790,
-      "endLine": 790
+      "line": 797,
+      "endLine": 797
     },
     {
       "id": "symbol:src/shared/contracts.ts#VIEW_STATES",
@@ -78465,16 +78743,16 @@
       "name": "ZoneResult",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 781,
-      "endLine": 788
+      "line": 788,
+      "endLine": 795
     },
     {
       "id": "symbol:src/shared/contracts.ts#ZoneState",
       "name": "ZoneState",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 776,
-      "endLine": 779
+      "line": 783,
+      "endLine": 786
     },
     {
       "id": "symbol:src/shared/controller-back-contract.ts#CONTROLLER_BACK_CONTRACT",
@@ -84673,24 +84951,24 @@
       "name": "ENCYCLOPEDIA_CONTRACT_TOPICS",
       "kind": "value",
       "file": "src/shared/mechanics-encyclopedia.ts",
-      "line": 786,
-      "endLine": 804
+      "line": 793,
+      "endLine": 811
     },
     {
       "id": "symbol:src/shared/mechanics-encyclopedia.ts#ENCYCLOPEDIA_FEATURED_RUN_TOPICS",
       "name": "ENCYCLOPEDIA_FEATURED_RUN_TOPICS",
       "kind": "value",
       "file": "src/shared/mechanics-encyclopedia.ts",
-      "line": 807,
-      "endLine": 820
+      "line": 814,
+      "endLine": 827
     },
     {
       "id": "symbol:src/shared/mechanics-encyclopedia.ts#ENCYCLOPEDIA_PICKUP_AND_BOARD_TOPICS",
       "name": "ENCYCLOPEDIA_PICKUP_AND_BOARD_TOPICS",
       "kind": "value",
       "file": "src/shared/mechanics-encyclopedia.ts",
-      "line": 737,
-      "endLine": 783
+      "line": 744,
+      "endLine": 790
     },
     {
       "id": "symbol:src/shared/mechanics-encyclopedia.ts#ENCYCLOPEDIA_POWER_TOPICS",
@@ -84714,7 +84992,7 @@
       "kind": "value",
       "file": "src/shared/mechanics-encyclopedia.ts",
       "line": 690,
-      "endLine": 734
+      "endLine": 741
     },
     {
       "id": "symbol:src/shared/mechanics-encyclopedia.ts#ENCYCLOPEDIA_VERSION",
@@ -91673,24 +91951,24 @@
       "name": "ACHIEVEMENT_IDS",
       "kind": "value",
       "file": "src/shared/save-data.ts",
-      "line": 105,
-      "endLine": 137
+      "line": 106,
+      "endLine": 138
     },
     {
       "id": "symbol:src/shared/save-data.ts#createAchievementState",
       "name": "createAchievementState",
       "kind": "value",
       "file": "src/shared/save-data.ts",
-      "line": 139,
-      "endLine": 146
+      "line": 140,
+      "endLine": 147
     },
     {
       "id": "symbol:src/shared/save-data.ts#createDefaultSaveData",
       "name": "createDefaultSaveData",
       "kind": "value",
       "file": "src/shared/save-data.ts",
-      "line": 382,
-      "endLine": 394
+      "line": 386,
+      "endLine": 398
     },
     {
       "id": "symbol:src/shared/save-data.ts#DEFAULT_SETTINGS",
@@ -91698,191 +91976,191 @@
       "kind": "value",
       "file": "src/shared/save-data.ts",
       "line": 34,
-      "endLine": 64
+      "endLine": 65
     },
     {
       "id": "symbol:src/shared/save-data.ts#MACHINE_LOCAL_SETTING_KEYS",
       "name": "MACHINE_LOCAL_SETTING_KEYS",
       "kind": "value",
       "file": "src/shared/save-data.ts",
-      "line": 593,
-      "endLine": 593
+      "line": 599,
+      "endLine": 599
     },
     {
       "id": "symbol:src/shared/save-data.ts#MachineLocalSettingKey",
       "name": "MachineLocalSettingKey",
       "kind": "type",
       "file": "src/shared/save-data.ts",
-      "line": 594,
-      "endLine": 594
+      "line": 600,
+      "endLine": 600
     },
     {
       "id": "symbol:src/shared/save-data.ts#MachineLocalSettings",
       "name": "MachineLocalSettings",
       "kind": "type",
       "file": "src/shared/save-data.ts",
-      "line": 595,
-      "endLine": 595
+      "line": 601,
+      "endLine": 601
     },
     {
       "id": "symbol:src/shared/save-data.ts#mergeBestFloorNoPowers",
       "name": "mergeBestFloorNoPowers",
       "kind": "value",
       "file": "src/shared/save-data.ts",
-      "line": 749,
-      "endLine": 760
+      "line": 755,
+      "endLine": 766
     },
     {
       "id": "symbol:src/shared/save-data.ts#mergeChainFloorStats",
       "name": "mergeChainFloorStats",
       "kind": "value",
       "file": "src/shared/save-data.ts",
-      "line": 722,
-      "endLine": 735
+      "line": 728,
+      "endLine": 741
     },
     {
       "id": "symbol:src/shared/save-data.ts#mergeEncoreFromRun",
       "name": "mergeEncoreFromRun",
       "kind": "value",
       "file": "src/shared/save-data.ts",
-      "line": 762,
-      "endLine": 769
+      "line": 768,
+      "endLine": 775
     },
     {
       "id": "symbol:src/shared/save-data.ts#mergeRunsFinished",
       "name": "mergeRunsFinished",
       "kind": "value",
       "file": "src/shared/save-data.ts",
-      "line": 741,
-      "endLine": 747
+      "line": 747,
+      "endLine": 753
     },
     {
       "id": "symbol:src/shared/save-data.ts#normalizeMachineLocalSettings",
       "name": "normalizeMachineLocalSettings",
       "kind": "value",
       "file": "src/shared/save-data.ts",
-      "line": 600,
-      "endLine": 613
+      "line": 606,
+      "endLine": 619
     },
     {
       "id": "symbol:src/shared/save-data.ts#normalizeRunSummary",
       "name": "normalizeRunSummary",
       "kind": "value",
       "file": "src/shared/save-data.ts",
-      "line": 279,
-      "endLine": 380
+      "line": 280,
+      "endLine": 384
     },
     {
       "id": "symbol:src/shared/save-data.ts#normalizeSaveData",
       "name": "normalizeSaveData",
       "kind": "value",
       "file": "src/shared/save-data.ts",
-      "line": 651,
-      "endLine": 715
+      "line": 657,
+      "endLine": 721
     },
     {
       "id": "symbol:src/shared/save-data.ts#normalizeUnknownSaveData",
       "name": "normalizeUnknownSaveData",
       "kind": "value",
       "file": "src/shared/save-data.ts",
-      "line": 562,
-      "endLine": 565
+      "line": 568,
+      "endLine": 571
     },
     {
       "id": "symbol:src/shared/save-data.ts#normalizeUnknownSaveDataOrThrow",
       "name": "normalizeUnknownSaveDataOrThrow",
       "kind": "value",
       "file": "src/shared/save-data.ts",
-      "line": 567,
-      "endLine": 579
+      "line": 573,
+      "endLine": 585
     },
     {
       "id": "symbol:src/shared/save-data.ts#normalizeUnknownSettings",
       "name": "normalizeUnknownSettings",
       "kind": "value",
       "file": "src/shared/save-data.ts",
-      "line": 581,
-      "endLine": 584
+      "line": 587,
+      "endLine": 590
     },
     {
       "id": "symbol:src/shared/save-data.ts#normalizeUnknownSettingsOrThrow",
       "name": "normalizeUnknownSettingsOrThrow",
       "kind": "value",
       "file": "src/shared/save-data.ts",
-      "line": 643,
-      "endLine": 649
+      "line": 649,
+      "endLine": 655
     },
     {
       "id": "symbol:src/shared/save-data.ts#overlayMachineLocalSettings",
       "name": "overlayMachineLocalSettings",
       "kind": "value",
       "file": "src/shared/save-data.ts",
-      "line": 625,
-      "endLine": 631
+      "line": 631,
+      "endLine": 637
     },
     {
       "id": "symbol:src/shared/save-data.ts#RUN_HISTORY_SEED_CAP",
       "name": "RUN_HISTORY_SEED_CAP",
       "kind": "value",
       "file": "src/shared/save-data.ts",
-      "line": 162,
-      "endLine": 162
+      "line": 163,
+      "endLine": 163
     },
     {
       "id": "symbol:src/shared/save-data.ts#saveDataBoundarySchema",
       "name": "saveDataBoundarySchema",
       "kind": "value",
       "file": "src/shared/save-data.ts",
-      "line": 432,
-      "endLine": 447
+      "line": 437,
+      "endLine": 452
     },
     {
       "id": "symbol:src/shared/save-data.ts#SETTINGS_NUMERIC_RANGES",
       "name": "SETTINGS_NUMERIC_RANGES",
       "kind": "value",
       "file": "src/shared/save-data.ts",
-      "line": 96,
-      "endLine": 103
+      "line": 97,
+      "endLine": 104
     },
     {
       "id": "symbol:src/shared/save-data.ts#settingsBoundarySchema",
       "name": "settingsBoundarySchema",
       "kind": "value",
       "file": "src/shared/save-data.ts",
-      "line": 402,
-      "endLine": 428
+      "line": 406,
+      "endLine": 433
     },
     {
       "id": "symbol:src/shared/save-data.ts#splitMachineLocalSettings",
       "name": "splitMachineLocalSettings",
       "kind": "value",
       "file": "src/shared/save-data.ts",
-      "line": 616,
-      "endLine": 619
+      "line": 622,
+      "endLine": 625
     },
     {
       "id": "symbol:src/shared/save-data.ts#SyncedSaveData",
       "name": "SyncedSaveData",
       "kind": "type",
       "file": "src/shared/save-data.ts",
-      "line": 597,
-      "endLine": 597
+      "line": 603,
+      "endLine": 603
     },
     {
       "id": "symbol:src/shared/save-data.ts#withoutMachineLocalSettings",
       "name": "withoutMachineLocalSettings",
       "kind": "value",
       "file": "src/shared/save-data.ts",
-      "line": 634,
-      "endLine": 641
+      "line": 640,
+      "endLine": 647
     },
     {
       "id": "symbol:src/shared/save-field-policy.ts#getSaveFieldPolicies",
       "name": "getSaveFieldPolicies",
       "kind": "value",
       "file": "src/shared/save-field-policy.ts",
-      "line": 167,
-      "endLine": 168
+      "line": 174,
+      "endLine": 175
     },
     {
       "id": "symbol:src/shared/save-field-policy.ts#SAVE_FIELD_POLICY_VERSION",
@@ -91913,8 +92191,8 @@
       "name": "shouldSaveFieldRequireMigration",
       "kind": "value",
       "file": "src/shared/save-field-policy.ts",
-      "line": 170,
-      "endLine": 173
+      "line": 177,
+      "endLine": 180
     },
     {
       "id": "symbol:src/shared/save-location.ts#formatSteamCloudRules",
@@ -97608,7 +97886,7 @@
         },
         {
           "path": "src/renderer/components/GameScreen.tsx",
-          "line": 1814
+          "line": 1821
         }
       ],
       "tests": [
@@ -101009,7 +101287,7 @@
         },
         {
           "path": "src/renderer/components/GameScreen.tsx",
-          "line": 1816
+          "line": 1823
         }
       ],
       "tests": [
@@ -111829,6 +112107,60 @@
       "kind": "exports"
     },
     {
+      "id": "exports:src/renderer/components/SeenCardMark.tsx->symbol:src/renderer/components/SeenCardMark.tsx#SeenCardMark",
+      "source": "file:src/renderer/components/SeenCardMark.tsx",
+      "target": "symbol:src/renderer/components/SeenCardMark.tsx#SeenCardMark",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/components/seenCardMarkLayout.ts->symbol:src/renderer/components/seenCardMarkLayout.ts#SEEN_CARD_MARK_CENTER",
+      "source": "file:src/renderer/components/seenCardMarkLayout.ts",
+      "target": "symbol:src/renderer/components/seenCardMarkLayout.ts#SEEN_CARD_MARK_CENTER",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/components/seenCardMarkLayout.ts->symbol:src/renderer/components/seenCardMarkLayout.ts#SEEN_CARD_MARK_COLOR",
+      "source": "file:src/renderer/components/seenCardMarkLayout.ts",
+      "target": "symbol:src/renderer/components/seenCardMarkLayout.ts#SEEN_CARD_MARK_COLOR",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/components/seenCardMarkLayout.ts->symbol:src/renderer/components/seenCardMarkLayout.ts#SEEN_CARD_MARK_PLATE_RADIUS",
+      "source": "file:src/renderer/components/seenCardMarkLayout.ts",
+      "target": "symbol:src/renderer/components/seenCardMarkLayout.ts#SEEN_CARD_MARK_PLATE_RADIUS",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/components/seenCardMarkLayout.ts->symbol:src/renderer/components/seenCardMarkLayout.ts#SEEN_CARD_MARK_STROKE",
+      "source": "file:src/renderer/components/seenCardMarkLayout.ts",
+      "target": "symbol:src/renderer/components/seenCardMarkLayout.ts#SEEN_CARD_MARK_STROKE",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/components/seenCardMarkLayout.ts->symbol:src/renderer/components/seenCardMarkLayout.ts#seenCardMarkSpan",
+      "source": "file:src/renderer/components/seenCardMarkLayout.ts",
+      "target": "symbol:src/renderer/components/seenCardMarkLayout.ts#seenCardMarkSpan",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/components/seenCardMarkLayout.ts->symbol:src/renderer/components/seenCardMarkLayout.ts#SeenCardMarkStroke",
+      "source": "file:src/renderer/components/seenCardMarkLayout.ts",
+      "target": "symbol:src/renderer/components/seenCardMarkLayout.ts#SeenCardMarkStroke",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/components/seenCardMarkLayout.ts->symbol:src/renderer/components/seenCardMarkLayout.ts#seenCardMarkStrokeCorners",
+      "source": "file:src/renderer/components/seenCardMarkLayout.ts",
+      "target": "symbol:src/renderer/components/seenCardMarkLayout.ts#seenCardMarkStrokeCorners",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/components/seenCardMarkLayout.ts->symbol:src/renderer/components/seenCardMarkLayout.ts#seenCardMarkStrokes",
+      "source": "file:src/renderer/components/seenCardMarkLayout.ts",
+      "target": "symbol:src/renderer/components/seenCardMarkLayout.ts#seenCardMarkStrokes",
+      "kind": "exports"
+    },
+    {
       "id": "exports:src/renderer/components/SettingsControls.tsx->symbol:src/renderer/components/SettingsControls.tsx#PlaceholderControl",
       "source": "file:src/renderer/components/SettingsControls.tsx",
       "target": "symbol:src/renderer/components/SettingsControls.tsx#PlaceholderControl",
@@ -118039,6 +118371,12 @@
       "kind": "exports"
     },
     {
+      "id": "exports:src/renderer/store/runAssist.ts->symbol:src/renderer/store/runAssist.ts#assistSettingsOn",
+      "source": "file:src/renderer/store/runAssist.ts",
+      "target": "symbol:src/renderer/store/runAssist.ts#assistSettingsOn",
+      "kind": "exports"
+    },
+    {
       "id": "exports:src/renderer/store/runAssist.ts->symbol:src/renderer/store/runAssist.ts#trackRunAssist",
       "source": "file:src/renderer/store/runAssist.ts",
       "target": "symbol:src/renderer/store/runAssist.ts#trackRunAssist",
@@ -118312,6 +118650,48 @@
       "id": "exports:src/renderer/store/savePreferenceSurfaceState.ts->symbol:src/renderer/store/savePreferenceSurfaceState.ts#SavePreferencePatch",
       "source": "file:src/renderer/store/savePreferenceSurfaceState.ts",
       "target": "symbol:src/renderer/store/savePreferenceSurfaceState.ts#SavePreferencePatch",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/store/seenCards.ts->symbol:src/renderer/store/seenCards.ts#cardsShownFaceUp",
+      "source": "file:src/renderer/store/seenCards.ts",
+      "target": "symbol:src/renderer/store/seenCards.ts#cardsShownFaceUp",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/store/seenCards.ts->symbol:src/renderer/store/seenCards.ts#EMPTY_SEEN_CARDS",
+      "source": "file:src/renderer/store/seenCards.ts",
+      "target": "symbol:src/renderer/store/seenCards.ts#EMPTY_SEEN_CARDS",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/store/seenCards.ts->symbol:src/renderer/store/seenCards.ts#nextSeenCards",
+      "source": "file:src/renderer/store/seenCards.ts",
+      "target": "symbol:src/renderer/store/seenCards.ts#nextSeenCards",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/store/seenCards.ts->symbol:src/renderer/store/seenCards.ts#SEEN_CARDS_COUNT_STUDY",
+      "source": "file:src/renderer/store/seenCards.ts",
+      "target": "symbol:src/renderer/store/seenCards.ts#SEEN_CARDS_COUNT_STUDY",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/store/seenCards.ts->symbol:src/renderer/store/seenCards.ts#SeenCards",
+      "source": "file:src/renderer/store/seenCards.ts",
+      "target": "symbol:src/renderer/store/seenCards.ts#SeenCards",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/store/seenCards.ts->symbol:src/renderer/store/seenCards.ts#trackSeenCards",
+      "source": "file:src/renderer/store/seenCards.ts",
+      "target": "symbol:src/renderer/store/seenCards.ts#trackSeenCards",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/store/seenCards.ts->symbol:src/renderer/store/seenCards.ts#useSeenCardsStore",
+      "source": "file:src/renderer/store/seenCards.ts",
+      "target": "symbol:src/renderer/store/seenCards.ts#useSeenCardsStore",
       "kind": "exports"
     },
     {
@@ -146358,6 +146738,12 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/renderer/components/GameScreen.tsx->src/renderer/store/seenCards.ts",
+      "source": "file:src/renderer/components/GameScreen.tsx",
+      "target": "file:src/renderer/store/seenCards.ts",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/renderer/components/GameScreen.tsx->src/renderer/store/useAppStore.ts",
       "source": "file:src/renderer/components/GameScreen.tsx",
       "target": "file:src/renderer/store/useAppStore.ts",
@@ -149490,6 +149876,42 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/renderer/components/SeenCardMark.tsx->src/renderer/components/seenCardMarkLayout.ts",
+      "source": "file:src/renderer/components/SeenCardMark.tsx",
+      "target": "file:src/renderer/components/seenCardMarkLayout.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/SeenCardMark.tsx->src/renderer/components/tileBoardPick.ts",
+      "source": "file:src/renderer/components/SeenCardMark.tsx",
+      "target": "file:src/renderer/components/tileBoardPick.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/SeenCardMark.tsx->src/renderer/components/tileBoardStageLayers.ts",
+      "source": "file:src/renderer/components/SeenCardMark.tsx",
+      "target": "file:src/renderer/components/tileBoardStageLayers.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/seenCardMarkLayout.test.ts->src/renderer/components/seenCardMarkLayout.ts",
+      "source": "file:src/renderer/components/seenCardMarkLayout.test.ts",
+      "target": "file:src/renderer/components/seenCardMarkLayout.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/seenCardMarkLayout.test.ts->src/renderer/components/tileShatter.ts",
+      "source": "file:src/renderer/components/seenCardMarkLayout.test.ts",
+      "target": "file:src/renderer/components/tileShatter.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/seenCardMarkLayout.test.ts->src/renderer/components/traitMarkLayout.ts",
+      "source": "file:src/renderer/components/seenCardMarkLayout.test.ts",
+      "target": "file:src/renderer/components/traitMarkLayout.ts",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/renderer/components/SettingsControls.tsx->src/shared/i18n.ts",
       "source": "file:src/renderer/components/SettingsControls.tsx",
       "target": "file:src/shared/i18n.ts",
@@ -150483,6 +150905,12 @@
       "id": "imports:src/renderer/components/TileBezel.tsx->src/renderer/components/RealmTileMarks.tsx",
       "source": "file:src/renderer/components/TileBezel.tsx",
       "target": "file:src/renderer/components/RealmTileMarks.tsx",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/TileBezel.tsx->src/renderer/components/SeenCardMark.tsx",
+      "source": "file:src/renderer/components/TileBezel.tsx",
+      "target": "file:src/renderer/components/SeenCardMark.tsx",
       "kind": "imports"
     },
     {
@@ -156834,6 +157262,18 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/renderer/store/runAssist.test.ts->src/shared/run-summary-rules.ts",
+      "source": "file:src/renderer/store/runAssist.test.ts",
+      "target": "file:src/shared/run-summary-rules.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/store/runAssist.test.ts->src/shared/save-data.ts",
+      "source": "file:src/renderer/store/runAssist.test.ts",
+      "target": "file:src/shared/save-data.ts",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/renderer/store/runAssist.ts->src/shared/contracts.ts",
       "source": "file:src/renderer/store/runAssist.ts",
       "target": "file:src/shared/contracts.ts",
@@ -157482,6 +157922,60 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/renderer/store/seenCards.test.ts->src/renderer/store/seenCards.ts",
+      "source": "file:src/renderer/store/seenCards.test.ts",
+      "target": "file:src/renderer/store/seenCards.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/store/seenCards.test.ts->src/shared/board-power-actions.ts",
+      "source": "file:src/renderer/store/seenCards.test.ts",
+      "target": "file:src/shared/board-power-actions.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/store/seenCards.test.ts->src/shared/contracts.ts",
+      "source": "file:src/renderer/store/seenCards.test.ts",
+      "target": "file:src/shared/contracts.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/store/seenCards.test.ts->src/shared/game-core.ts",
+      "source": "file:src/renderer/store/seenCards.test.ts",
+      "target": "file:src/shared/game-core.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/store/seenCards.test.ts->src/shared/game.ts",
+      "source": "file:src/renderer/store/seenCards.test.ts",
+      "target": "file:src/shared/game.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/store/seenCards.ts->src/shared/contracts.ts",
+      "source": "file:src/renderer/store/seenCards.ts",
+      "target": "file:src/shared/contracts.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/store/seenCards.ts->src/shared/relic-pool-board.ts",
+      "source": "file:src/renderer/store/seenCards.ts",
+      "target": "file:src/shared/relic-pool-board.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/store/seenCards.ts->src/shared/relic-trigger-log.ts",
+      "source": "file:src/renderer/store/seenCards.ts",
+      "target": "file:src/shared/relic-trigger-log.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/store/seenCards.ts->src/shared/trait-sighting.ts",
+      "source": "file:src/renderer/store/seenCards.ts",
+      "target": "file:src/shared/trait-sighting.ts",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/renderer/store/steamRunStats.ts->src/renderer/desktop-client.ts",
       "source": "file:src/renderer/store/steamRunStats.ts",
       "target": "file:src/renderer/desktop-client.ts",
@@ -157893,6 +158387,12 @@
       "id": "imports:src/renderer/store/useAppStore.ts->src/renderer/store/savePreferenceExecutor.ts",
       "source": "file:src/renderer/store/useAppStore.ts",
       "target": "file:src/renderer/store/savePreferenceExecutor.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/store/useAppStore.ts->src/renderer/store/seenCards.ts",
+      "source": "file:src/renderer/store/useAppStore.ts",
+      "target": "file:src/renderer/store/seenCards.ts",
       "kind": "imports"
     },
     {
@@ -180331,6 +180831,12 @@
       "kind": "tested_by"
     },
     {
+      "id": "tested_by:src/renderer/components/seenCardMarkLayout.ts->file:src/renderer/components/seenCardMarkLayout.test.ts",
+      "source": "file:src/renderer/components/seenCardMarkLayout.ts",
+      "target": "file:src/renderer/components/seenCardMarkLayout.test.ts",
+      "kind": "tested_by"
+    },
+    {
       "id": "tested_by:src/renderer/components/SettingsScreen.tsx->file:src/renderer/components/SettingsScreen.test.tsx",
       "source": "file:src/renderer/components/SettingsScreen.tsx",
       "target": "file:src/renderer/components/SettingsScreen.test.tsx",
@@ -180847,6 +181353,12 @@
       "kind": "tested_by"
     },
     {
+      "id": "tested_by:src/renderer/components/tileShatter.ts->file:src/renderer/components/seenCardMarkLayout.test.ts",
+      "source": "file:src/renderer/components/tileShatter.ts",
+      "target": "file:src/renderer/components/seenCardMarkLayout.test.ts",
+      "kind": "tested_by"
+    },
+    {
       "id": "tested_by:src/renderer/components/tileShatter.ts->file:src/renderer/components/tileBoardTransform.test.ts",
       "source": "file:src/renderer/components/tileShatter.ts",
       "target": "file:src/renderer/components/tileBoardTransform.test.ts",
@@ -180892,6 +181404,12 @@
       "id": "tested_by:src/renderer/components/tileTextures.ts->file:src/renderer/components/tileTextures.test.ts",
       "source": "file:src/renderer/components/tileTextures.ts",
       "target": "file:src/renderer/components/tileTextures.test.ts",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:src/renderer/components/traitMarkLayout.ts->file:src/renderer/components/seenCardMarkLayout.test.ts",
+      "source": "file:src/renderer/components/traitMarkLayout.ts",
+      "target": "file:src/renderer/components/seenCardMarkLayout.test.ts",
       "kind": "tested_by"
     },
     {
@@ -181885,6 +182403,12 @@
       "kind": "tested_by"
     },
     {
+      "id": "tested_by:src/renderer/store/seenCards.ts->file:src/renderer/store/seenCards.test.ts",
+      "source": "file:src/renderer/store/seenCards.ts",
+      "target": "file:src/renderer/store/seenCards.test.ts",
+      "kind": "tested_by"
+    },
+    {
       "id": "tested_by:src/renderer/store/suspendedRun.ts->file:src/renderer/store/suspendedRun.test.ts",
       "source": "file:src/renderer/store/suspendedRun.ts",
       "target": "file:src/renderer/store/suspendedRun.test.ts",
@@ -182410,6 +182934,12 @@
       "id": "tested_by:src/shared/board-layout-rules.ts->file:src/shared/board-layout-rules.test.ts",
       "source": "file:src/shared/board-layout-rules.ts",
       "target": "file:src/shared/board-layout-rules.test.ts",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:src/shared/board-power-actions.ts->file:src/renderer/store/seenCards.test.ts",
+      "source": "file:src/shared/board-power-actions.ts",
+      "target": "file:src/renderer/store/seenCards.test.ts",
       "kind": "tested_by"
     },
     {
@@ -183484,6 +184014,12 @@
       "id": "tested_by:src/shared/contracts.ts->file:src/renderer/store/savePreferenceExecutor.test.ts",
       "source": "file:src/shared/contracts.ts",
       "target": "file:src/renderer/store/savePreferenceExecutor.test.ts",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:src/shared/contracts.ts->file:src/renderer/store/seenCards.test.ts",
+      "source": "file:src/shared/contracts.ts",
+      "target": "file:src/renderer/store/seenCards.test.ts",
       "kind": "tested_by"
     },
     {
@@ -185533,6 +186069,12 @@
       "kind": "tested_by"
     },
     {
+      "id": "tested_by:src/shared/game-core.ts->file:src/renderer/store/seenCards.test.ts",
+      "source": "file:src/shared/game-core.ts",
+      "target": "file:src/renderer/store/seenCards.test.ts",
+      "kind": "tested_by"
+    },
+    {
       "id": "tested_by:src/shared/game-core.ts->file:src/renderer/store/suspendedRun.test.ts",
       "source": "file:src/shared/game-core.ts",
       "target": "file:src/renderer/store/suspendedRun.test.ts",
@@ -185818,6 +186360,12 @@
       "id": "tested_by:src/shared/game.ts->file:src/renderer/store/rowShuffleReachability.test.ts",
       "source": "file:src/shared/game.ts",
       "target": "file:src/renderer/store/rowShuffleReachability.test.ts",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:src/shared/game.ts->file:src/renderer/store/seenCards.test.ts",
+      "source": "file:src/shared/game.ts",
+      "target": "file:src/renderer/store/seenCards.test.ts",
       "kind": "tested_by"
     },
     {
@@ -188587,6 +189135,12 @@
       "kind": "tested_by"
     },
     {
+      "id": "tested_by:src/shared/run-summary-rules.ts->file:src/renderer/store/runAssist.test.ts",
+      "source": "file:src/shared/run-summary-rules.ts",
+      "target": "file:src/renderer/store/runAssist.test.ts",
+      "kind": "tested_by"
+    },
+    {
       "id": "tested_by:src/shared/run-summary-rules.ts->file:src/shared/run-summary-rules.test.ts",
       "source": "file:src/shared/run-summary-rules.ts",
       "target": "file:src/shared/run-summary-rules.test.ts",
@@ -188746,6 +189300,12 @@
       "id": "tested_by:src/shared/save-data.ts->file:src/renderer/store/playtestStoreSlice.test.ts",
       "source": "file:src/shared/save-data.ts",
       "target": "file:src/renderer/store/playtestStoreSlice.test.ts",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:src/shared/save-data.ts->file:src/renderer/store/runAssist.test.ts",
+      "source": "file:src/shared/save-data.ts",
+      "target": "file:src/renderer/store/runAssist.test.ts",
       "kind": "tested_by"
     },
     {

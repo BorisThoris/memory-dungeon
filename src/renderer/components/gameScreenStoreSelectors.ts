@@ -13,6 +13,7 @@ export const useGameScreenBoardVisualSettings = () =>
             distractionChannelEnabled: state.settings.distractionChannelEnabled,
             graphicsQuality: state.settings.graphicsQuality,
             pairProximityHintsEnabled: state.settings.pairProximityHintsEnabled,
+            seenCardMarksEnabled: state.settings.seenCardMarksEnabled === true,
             tileFocusAssist: state.settings.tileFocusAssist,
             debugAllowBoardReveal: state.settings.debugFlags.allowBoardReveal,
             debugDisableAchievementsOnDebug: state.settings.debugFlags.disableAchievementsOnDebug,

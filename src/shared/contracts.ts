@@ -435,6 +435,13 @@ export interface Settings {
      */
     pairProximityHintsEnabled: boolean;
     /**
+     * Mark seen cards (2026-12-08): a face-down card that has been face up at least once this floor (turned, peeked,
+     * lit or shown by a relic; not the study) wears a small "seen" mark on its back. Off by default; like pair-distance
+     * hints it keeps the run off the global record.
+     * Optional so older saves and fixtures read as off.
+     */
+    seenCardMarksEnabled?: boolean;
+    /**
      * Stronger text and rules across the interface (2026-11-13): muted and subtle text at full
      * strength, heavier hairlines and scrims. The card art on the WebGL board is unchanged.
      */
