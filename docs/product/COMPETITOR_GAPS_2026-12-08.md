@@ -80,7 +80,7 @@ Each gap is in one of four classes:
 | Steam leaderboards (**landed 2026-12-08**, SR-B5) | Neuroflip's reviewers praise its global ranking ([review](https://steamcommunity.com/profiles/76561199083519163/recommended/5372430/)); it shipped world and friends boards two days after launch ([news](https://store.steampowered.com/news/app/5372430)). Ours is one Cloudflare best | **SR-B5**, first among the Steam items |
 | A real Deck run, aiming at Verified | Only P&P is Verified; it is the cheapest store badge in the niche | SR-C4 |
 | Language review | Replicat 15 and Neuroflip 19 languages; our 7 are machine drafts until reviewed, and the store may list only reviewed ones | SR-E3 |
-| Relic pool size | 21 shelvable against Replicat's 80+. The P&P "runs feel the same" gripe is the risk. ST-4 held 11 back as diluting. **Re-measured 2026-12-08 at rules 116** (`yarn soak --relic-value --include-held`): none earns a place by floors; Cornerstone, Stasis Seal, Heavy Mallet and Clean Sweep pay in gold, so their test is a store ablation, Cornerstone first. Grow the pool with new rule-bending relics, not by readying these | ST-4 follow-up |
+| Relic pool size | 21 shelvable against Replicat's 80+. The P&P "runs feel the same" gripe is the risk. ST-4 held 11 back as diluting. **Re-measured 2026-12-08 at rules 116** (`yarn soak --relic-value --include-held`): none earns a place by floors; Cornerstone, Stasis Seal, Heavy Mallet and Clean Sweep pay in gold, so their test was a store ablation (`yarn soak --ablate-store --ready=<id>`, 2026-12-08, 200 paired seeds on two bases): each keeps the store's gain, but the soak's buyer takes each in only 1-1.7% of first purchases, under the 1/(2N) bar, so none was readied (details in `STORE_TRAITS_REDESIGN_2026-11-27.md`). Grow the pool with new rule-bending relics, not by readying these | ST-4 follow-up |
 | Store and capsule art, trailer lead | Replicat's charm (cat and meme audio) is its top praised theme; our lead is the living dungeon and the cascade | SR-B7, trailer |
 
 ### Build now (opt-in or presentation; no rules bump)
@@ -136,7 +136,7 @@ relic re-measure (none earns a place). Nothing left on this list can be closed b
 | Six machine-drafted languages; competitors list 14-19 | Native reviewers (SR-E3). The store lists only reviewed languages |
 | Steam Deck rating | A Proton and real-Deck run (SR-C4) |
 | Leaderboards, overlay and save dialog in a real Steam build | The owner's Steam partner setup and a depot upload |
-| Relic pool 21 vs 80+ | New rule-bending relics (ST-4 rules) plus a store ablation for the four gold relics, Cornerstone first |
+| Relic pool 21 vs 80+ | New rule-bending relics (ST-4 rules). The four gold relics passed the store ablation but fail the pick-share bar; readying them needs the owner to change that bar or the soak's buyer |
 | Starting kits | The owner overturning thesis C.8 |
 | Daily seed | Playtest data for N11 (§56.4) |
 | Pair hints and the global record | The owner's ruling (option 0 above) |
