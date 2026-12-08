@@ -32,7 +32,7 @@ export const SETTINGS_HINTS = {
     resolveDelayMultiplier: tr.s('Match, miss and study timing. Applies to new runs.'),
     sfxVolume: tr.s('Tile flips, rewards, and hit feedback.'),
     shuffleScorePenalty: tr.s('Each full shuffle costs some score. Applies to new runs.'),
-    seenCardMarksEnabled: tr.s('Ticks the back of every card you have turned, peeked or lit this floor (the study does not count). It says only that you saw it. The run is labelled Assisted and stays off the global record.'),
+    seenCardMarksEnabled: tr.s('Ticks the back of every card you have turned, peeked or lit this floor (the study does not count). It says only that you saw it. The run counts as assisted and stays off the global record.'),
     tileFocusAssist: tr.s('After your first pick, dims the hidden cards that are not beside it.'),
     tileFocusAssistRepeat: tr.s('Dims cards away from your first pick.'),
     /* Kept as the reference row's own words: `settings-control-model.ts` documents this placeholder. */

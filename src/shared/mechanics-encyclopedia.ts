@@ -700,7 +700,7 @@ export const ENCYCLOPEDIA_SETTINGS_AND_ASSISTS_TOPICS: readonly EncyclopediaTopi
         title: tr.s('Mark seen cards'),
         description:
             tr.s('Optional setting, off by default: every face-down card that has been face up at least once this floor (turned, peeked, lit or shown by a relic) wears a small **tick** on its back. The study shows every card, so it does not count. ') +
-            tr.s('The mark says only that you saw the card, never its face or element, and it moves with the card through shuffles and swaps. A run with it on at any point is labelled **Assisted** and stays off the global record.')
+            tr.s('The mark says only that you saw the card, never its face or element, and it moves with the card through shuffles and swaps. A run with it on at any point counts as **assisted** and stays off the global record.')
     },
     {
         id: 'assist_focus_dim',
