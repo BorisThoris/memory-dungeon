@@ -3511,6 +3511,68 @@
                 "src/shared/test-hall-rooms.test.ts",
                 "src/shared/run-soak.test.ts"
             ]
+        },
+        {
+            "id": "inventory.compass_needle",
+            "label": "Compass Needle",
+            "kind": "inventory",
+            "role": "a_turns_first_card_lights_its_partner_when_the_two_share_a_row_or_a_column",
+            "evidence": [
+                "src/shared/relic-pool-wayfinding.ts",
+                "src/shared/relic-pool-rules.ts",
+                "src/shared/flip-tile-transition.ts"
+            ],
+            "reads": [
+                "relics",
+                "runRulesVersion",
+                "flippedTileIds"
+            ],
+            "writes": [
+                "lanternLitTileIds",
+                "relicTriggers"
+            ],
+            "enables": [],
+            "blocks": [],
+            "softlockGuards": [
+                "hidden-cards-only",
+                "a-turns-first-card-only"
+            ],
+            "tests": [
+                "src/shared/relic-pool-wayfinding.test.ts",
+                "src/shared/test-hall-rooms.test.ts"
+            ]
+        },
+        {
+            "id": "inventory.scouts_cord",
+            "label": "Scout's Cord",
+            "kind": "inventory",
+            "role": "built_and_held_back_misses_before_the_first_match_after_the_study_cost_nothing_up_to_two_a_floor",
+            "evidence": [
+                "src/shared/relic-pool-wayfinding.ts",
+                "src/shared/relic-pool-rules.ts",
+                "src/shared/miss-bank.ts"
+            ],
+            "reads": [
+                "relics",
+                "runRulesVersion",
+                "relicPoolFloorState",
+                "relicUsesThisFloor",
+                "timerState"
+            ],
+            "writes": [
+                "relicPoolFloorState",
+                "relicUsesThisFloor",
+                "relicTriggers"
+            ],
+            "enables": [],
+            "blocks": [],
+            "softlockGuards": [
+                "once-a-floor-limits"
+            ],
+            "tests": [
+                "src/shared/relic-pool-wayfinding.test.ts",
+                "src/shared/test-hall-rooms.test.ts"
+            ]
         }
     ],
     "edges": [
@@ -4959,6 +5021,42 @@
             "target": "feedback.gameplay_hud",
             "kind": "displays",
             "label": "each relic firing on the board, sized to what it did: the lit and shown cards, the life given back, the miss forgiven"
+        },
+        {
+            "source": "progression.store_stop",
+            "target": "inventory.compass_needle",
+            "kind": "grants",
+            "label": "the Compass Needle is bought at the stop from rules 117"
+        },
+        {
+            "source": "core.board_turn_resolution",
+            "target": "inventory.compass_needle",
+            "kind": "triggers",
+            "label": "a turn's first card is turned"
+        },
+        {
+            "source": "inventory.compass_needle",
+            "target": "feedback.gameplay_hud",
+            "kind": "displays",
+            "label": "the partner lit on the first card's row or column, and the relic's trigger chip"
+        },
+        {
+            "source": "progression.store_stop",
+            "target": "inventory.scouts_cord",
+            "kind": "grants",
+            "label": "the Scout's Cord would be bought at the stop from rules 117, once ready (held back)"
+        },
+        {
+            "source": "inventory.scouts_cord",
+            "target": "economy.miss_bank",
+            "kind": "modifies",
+            "label": "a miss before the floor's first match is forgiven, twice a floor"
+        },
+        {
+            "source": "inventory.scouts_cord",
+            "target": "feedback.gameplay_hud",
+            "kind": "displays",
+            "label": "the forgiven miss's trigger chip on the two cards"
         }
     ],
     "coverage": {

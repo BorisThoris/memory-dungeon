@@ -4,6 +4,7 @@ import type { RelicPoolHook, PoolMatchContext, PoolMissContext } from './relic-p
 import { BOARD_POOL_HOOKS, BOARD_POOL_READY, CINDER_HEART_LIT_FROM_114, CORNERSTONE_GOLD, KEYSTONE_LINKS, WHISPER_COIN_EVERY_LINKS } from './relic-pool-board';
 import { RISK_POOL_HOOKS, RISK_POOL_READY } from './relic-pool-risk';
 import { CONDUIT_COIL_CARDS, CONDUIT_LENS_LINKS, HEAVY_MALLET_GOLD, STASIS_SEAL_GOLD, TRAIT_POOL_HOOKS, TRAIT_POOL_READY } from './relic-pool-trait';
+import { SCOUTS_CORD_FREE_MISSES, WAYFINDING_POOL_FROM, WAYFINDING_POOL_HOOKS, WAYFINDING_POOL_READY } from './relic-pool-wayfinding';
 import { runNonNegativeInteger } from './run-number-guards';
 
 export { lightPoolCards, payPoolGold, poolFloorScratch, poolRunScratch, withPoolFloorScratch, withPoolRunScratch } from './relic-pool-hooks';
@@ -32,10 +33,19 @@ export const RELIC_POOL_FROM = 114;
 export const relicPool = (run: Partial<Pick<RunState, 'runRulesVersion'>>): boolean => runNonNegativeInteger(run.runRulesVersion) >= RELIC_POOL_FROM;
 
 /** Every relic that ships from rules 114: each family's ready list, together. Empty when the seam landed. */
-export const RELIC_POOL_READY: ReadonlySet<RelicId> = new Set<RelicId>([...TRAIT_POOL_READY, ...BOARD_POOL_READY, ...RISK_POOL_READY]);
+export const RELIC_POOL_READY: ReadonlySet<RelicId> = new Set<RelicId>([...TRAIT_POOL_READY, ...BOARD_POOL_READY, ...RISK_POOL_READY, ...WAYFINDING_POOL_READY]);
 
 /** Every relic's hooks, family by family. */
-export const RELIC_POOL_HOOKS: readonly RelicPoolHook[] = [...TRAIT_POOL_HOOKS, ...BOARD_POOL_HOOKS, ...RISK_POOL_HOOKS];
+export const RELIC_POOL_HOOKS: readonly RelicPoolHook[] = [...TRAIT_POOL_HOOKS, ...BOARD_POOL_HOOKS, ...RISK_POOL_HOOKS, ...WAYFINDING_POOL_HOOKS];
+
+/**
+ * A pool relic added after rules 114, and the rules version it is shelved and acts from (its own gate, beside readiness):
+ * the wayfinding family's from rules 117 (`relic-pool-wayfinding.ts`). Every other pool relic: `RELIC_POOL_FROM`.
+ */
+export const RELIC_POOL_FROM_BY_ID: Readonly<Partial<Record<RelicId, number>>> = { compass_needle: WAYFINDING_POOL_FROM, scouts_cord: WAYFINDING_POOL_FROM };
+
+/** The rules version a pool relic is shelved and acts from. */
+export const relicPoolFromFor = (id: RelicId): number => RELIC_POOL_FROM_BY_ID[id] ?? RELIC_POOL_FROM;
 
 /** The relics the rules-114 roster adds, and their family (the owner who builds it). */
 export const RELIC_POOL_FAMILY = {
@@ -56,8 +66,10 @@ export const RELIC_POOL_FAMILY = {
     hot_streak: 'risk',
     blood_price: 'risk',
     mend_thread: 'risk',
-    clean_sweep: 'risk'
-} as const satisfies Partial<Record<RelicId, 'trait' | 'board' | 'risk'>>;
+    clean_sweep: 'risk',
+    compass_needle: 'wayfinding',
+    scouts_cord: 'wayfinding'
+} as const satisfies Partial<Record<RelicId, 'trait' | 'board' | 'risk' | 'wayfinding'>>;
 
 export type RelicPoolId = keyof typeof RELIC_POOL_FAMILY;
 
@@ -98,7 +110,10 @@ export const POOL_RELICS: readonly PoolRelicDefinition[] = [
     { id: 'hot_streak', title: tr.s('Hot Streak'), body: tr.s('At Fever every match pays 1 gold, and a miss at Fever costs 3 gold.'), price: POOL_PRICE_BY_RARITY.uncommon },
     { id: 'blood_price', title: tr.s('Blood Price'), body: tr.s('Once a floor, a miss that breaks your combo pays 3 gold.'), price: POOL_PRICE_BY_RARITY.rare },
     { id: 'mend_thread', title: tr.s('Mend Thread'), body: tr.s('Once a floor, your first match after a miss puts a spent miss back in the bank.'), price: POOL_PRICE_BY_RARITY.common },
-    { id: 'clean_sweep', title: tr.s('Clean Sweep'), body: tr.s('A floor cleared without a miss pays 3 gold.'), price: POOL_PRICE_BY_RARITY.common }
+    { id: 'clean_sweep', title: tr.s('Clean Sweep'), body: tr.s('A floor cleared without a miss pays 3 gold.'), price: POOL_PRICE_BY_RARITY.common },
+    // Rules 117, the wayfinding family (`relic-pool-wayfinding.ts`): kept last, so older shelves draw as they did.
+    { id: 'compass_needle', title: tr.s('Compass Needle'), body: tr.s('A turn’s first card lights its partner until your next flip when the two share a row or a column.'), price: POOL_PRICE_BY_RARITY.common },
+    { id: 'scouts_cord', title: tr.s('Scout’s Cord'), body: tr`Until your first match after each floor’s study, up to ${SCOUTS_CORD_FREE_MISSES} misses cost nothing.`, price: POOL_PRICE_BY_RARITY.common }
 ];
 
 export const RELIC_POOL_IDS: readonly RelicPoolId[] = POOL_RELICS.map((relic) => relic.id);
@@ -111,7 +126,7 @@ export const RELIC_BODIES_FROM_114: Readonly<Partial<Record<RelicId, string>>> =
 
 /** Whether a stop on these rules may shelve a pool relic: from rules 114, once ready. Every other relic: yes. */
 export const relicPoolOffered = (id: RelicId, rulesVersion: number | undefined, ready: ReadonlySet<RelicId> = RELIC_POOL_READY): boolean =>
-    !(id in RELIC_POOL_FAMILY) || (runNonNegativeInteger(rulesVersion) >= RELIC_POOL_FROM && ready.has(id));
+    !(id in RELIC_POOL_FAMILY) || (runNonNegativeInteger(rulesVersion) >= relicPoolFromFor(id) && ready.has(id));
 
 /** Whether a reworked relic acts on its rules-114 rule on this run (its old branch then stands aside). */
 export const relicPoolReworks = (run: Partial<Pick<RunState, 'runRulesVersion'>>, id: RelicId, ready: ReadonlySet<RelicId> = RELIC_POOL_READY): boolean =>
@@ -136,7 +151,8 @@ export const createRelicPoolDispatch = (hooks: readonly RelicPoolHook[], ready: 
     const live = (run: Partial<Pick<RunState, 'runRulesVersion' | 'relics'>>): readonly RelicPoolHook[] => {
         if (ready.size === 0 || !relicPool(run)) return [];
         const held = run.relics ?? [];
-        return hooks.filter((hook) => ready.has(hook.id) && held.includes(hook.id));
+        const rules = runNonNegativeInteger(run.runRulesVersion);
+        return hooks.filter((hook) => ready.has(hook.id) && held.includes(hook.id) && rules >= relicPoolFromFor(hook.id));
     };
     const fold = <C>(before: RunState, run: RunState, pick: (hook: RelicPoolHook) => ((run: RunState, ctx: C) => RunState) | undefined, ctx: C): RunState => {
         let next = run;
@@ -148,6 +164,8 @@ export const createRelicPoolDispatch = (hooks: readonly RelicPoolHook[], ready: 
     };
     return {
         live,
+        /** Whether the run holds this pool relic and its hooks act (its rules, ready): the soak's players read it to play to a relic. */
+        poolRelicLive: (run: Partial<Pick<RunState, 'runRulesVersion' | 'relics'>>, id: RelicId): boolean => live(run).some((hook) => hook.id === id),
         /** After a match resolved (`board-turn-transition.ts`, after `applyRelicMatch`). */
         onPoolMatch: (before: RunState, run: RunState, ctx: Omit<PoolMatchContext, 'before'>): RunState => fold(before, run, (hook) => hook.onMatch, { ...ctx, before }),
         /** Extra combo links a match adds (`board-turn-transition.ts`, beside the Anchor Chain's). 0 when no relic adds any. */
@@ -155,6 +173,14 @@ export const createRelicPoolDispatch = (hooks: readonly RelicPoolHook[], ready: 
             live(before).reduce((sum, hook) => sum + runNonNegativeInteger(hook.comboLinks?.(before, { before, tiles }) ?? 0), 0),
         /** On a missed turn, before a relic forgives it and the bank charges it (`miss-bank.ts`). */
         onPoolMiss: (before: RunState, run: RunState, ctx: Omit<PoolMissContext, 'before'>): RunState => fold(before, run, (hook) => hook.onMiss, { ...ctx, before }),
+        /** A miss a held pool relic forgives whole (`waiveMiss`, Scout's Cord), asked before the rules-109 relics: the run, or null. */
+        poolMissWaiver: (before: RunState, after: RunState): RunState | null => {
+            for (const hook of live(before)) {
+                const waived = hook.waiveMiss?.(before, after);
+                if (waived) return waived;
+            }
+            return null;
+        },
         /** What a miss charges after the pool (`miss-bank.ts`): `charged` unchanged when no relic changes it, never under 1. */
         poolMissCost: (before: RunState, after: RunState, charged: number): number =>
             live(before).reduce((cost, hook) => (hook.missCost ? Math.max(1, Math.floor(hook.missCost(before, after, cost))) : cost), charged),
@@ -194,6 +220,8 @@ export const onPoolMatch = dispatch.onPoolMatch;
 export const poolComboLinks = dispatch.poolComboLinks;
 export const onPoolMiss = dispatch.onPoolMiss;
 export const poolMissCost = dispatch.poolMissCost;
+export const poolMissWaiver = dispatch.poolMissWaiver;
+export const poolRelicLive = dispatch.poolRelicLive;
 export const poolComboShield = dispatch.poolComboShield;
 export const onPoolFlip = dispatch.onPoolFlip;
 export const onPoolChainLink = dispatch.onPoolChainLink;

@@ -153,6 +153,13 @@
       "target": "src/renderer/assets/ui/relics/relic-mend-thread.webp",
       "seed": 71200,
       "prompt": "Dark fantasy game relic: a silver needle trailing a glowing golden thread that stitches a small tear, centred alone on a plain deep slate-blue ground with soft even studio light from the front, gentle cyan rim glow and warm gold highlights, painterly dark fantasy digital painting in gold and teal, one clear object filling the middle of the square image, crisp silhouette readable at small size."
+    },
+    {
+      "id": "relic-compass-needle",
+      "relic": "compass_needle",
+      "target": "src/renderer/assets/ui/relics/relic-compass-needle.webp",
+      "seed": 71210,
+      "prompt": "Dark fantasy game relic: a small round brass compass with an open lid, its glowing golden needle pointing straight along a faint cross of lines etched on the dial, centred alone on a plain deep slate-blue ground with soft even studio light from the front, gentle cyan rim glow and warm gold highlights, painterly dark fantasy digital painting in gold and teal, one clear object filling the middle of the square image, crisp silhouette readable at small size."
     }
   ]
 }
