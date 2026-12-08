@@ -6,6 +6,7 @@ import { getModeRecords } from '../../shared/mode-records';
 import { enableDebugPeek } from '../../shared/run-timer-rules';
 import type { MatchScorePop, MismatchScorePop } from './matchScorePop';
 import { createRunResolutionController } from './runResolutionController';
+import { steamLeaderboardRunFrom } from './steamRunStats';
 
 const gameSfxMocks = vi.hoisted(() => ({
     playDeepGameSfx: vi.fn(),
@@ -43,6 +44,7 @@ interface Harness {
     persistSaveData: ReturnType<typeof vi.fn>;
     persistSaveDataThenUnlockAchievements: ReturnType<typeof vi.fn>;
     publishRunStats: ReturnType<typeof vi.fn>;
+    publishLeaderboardRun: ReturnType<typeof vi.fn>;
     state: {
         run: RunState | null;
         runStartSaveData: SaveData | null;
@@ -73,12 +75,14 @@ const createHarness = (run: RunState | null = null): Harness => {
     const persistSaveData = vi.fn(async (nextSave: SaveData) => nextSave);
     const persistSaveDataThenUnlockAchievements = vi.fn(async () => ({ failures: [] }));
     const publishRunStats = vi.fn();
+    const publishLeaderboardRun = vi.fn();
     const controller = createRunResolutionController({
         getSfxGain: () => 0.5,
         getState: () => state,
         persistSaveData,
         persistSaveDataThenUnlockAchievements,
         publishRunStats,
+        publishLeaderboardRun,
         runSurfaceReset,
         setState: (patch) => {
             patches.push(patch);
@@ -92,6 +96,7 @@ const createHarness = (run: RunState | null = null): Harness => {
         persistSaveData,
         persistSaveDataThenUnlockAchievements,
         publishRunStats,
+        publishLeaderboardRun,
         state
     };
 };
@@ -547,5 +552,27 @@ describe('runResolutionController', () => {
         const fast = createHarness(fastRun);
         fast.controller.applyResolvedRun({ ...fastRun, status: 'gameOver' });
         expect(fast.publishRunStats).not.toHaveBeenCalled();
+    });
+
+    it('offers a recorded run to the Steam leaderboards once, and a test-pace run never (SR-B5)', () => {
+        const baseRun = createNewRun(0);
+        const harness = createHarness(baseRun);
+        const ended: RunState = { ...baseRun, status: 'gameOver', stats: { ...baseRun.stats, highestLevel: 5, totalScore: 900 } };
+        harness.controller.applyResolvedRun(ended);
+        expect(harness.publishLeaderboardRun).toHaveBeenCalledTimes(1);
+        const sentRun = harness.publishLeaderboardRun.mock.calls[0]?.[0] as RunState;
+        const entry = steamLeaderboardRunFrom(sentRun);
+        expect(entry).toMatchObject({ testPace: false, sharedTable: false, debugUsed: false, practiceMode: false });
+        expect(entry?.score).toBe(sentRun.lastRunSummary?.totalScore);
+        expect(entry?.floor).toBe(sentRun.lastRunSummary?.highestLevel);
+        // The same ended run resolving again (the controller does not guard it) keys the same, so main uploads once.
+        harness.controller.applyResolvedRun({ ...harness.state.run!, status: 'gameOver' });
+        const again = harness.publishLeaderboardRun.mock.calls.at(-1)?.[0] as RunState;
+        expect(steamLeaderboardRunFrom(again)?.runKey).toBe(entry?.runKey);
+
+        const fastRun = { ...createNewRun(0), descentPace: 'fast' as const };
+        const fast = createHarness(fastRun);
+        fast.controller.applyResolvedRun({ ...fastRun, status: 'gameOver' });
+        expect(fast.publishLeaderboardRun).not.toHaveBeenCalled();
     });
 });

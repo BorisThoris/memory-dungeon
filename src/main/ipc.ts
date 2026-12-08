@@ -7,11 +7,13 @@ import type {
     RendererErrorKind,
     RichPresenceState,
     SaveData,
+    SteamLeaderboardView,
     Settings
 } from '../shared/contracts';
 import { normalizeRendererErrorReport, normalizeUnknownAchievementId } from '../shared/desktop-api-boundary';
 import { IPC_CHANNELS, IPC_CHANNELS_LEGACY_DESKTOP } from '../shared/ipc-channels';
 import { normalizeSteamRunStats } from '../shared/steam-stats';
+import { isSteamLeaderboardId, normalizeSteamLeaderboardRun } from '../shared/steam-leaderboards';
 import type { PersistenceService } from './persistence';
 import type { SteamAdapter } from './steam';
 import { resolveEffectiveDisplayMode } from './window-bounds';
@@ -199,6 +201,35 @@ export const registerIpcHandlers = (
     };
     register(IPC_CHANNELS.steamRecordRunStats, recordRunStats);
     register(IPC_CHANNELS_LEGACY_DESKTOP.recordRunStats, recordRunStats);
+
+    /** Leaderboards (SR-B5): the adapter decides whether the run ranks; nothing here rejects to the renderer. */
+    const uploadLeaderboardRun = async (_event: IpcMainInvokeEvent, run: unknown): Promise<void> => {
+        const normalized = normalizeSteamLeaderboardRun(run);
+        if (!normalized) {
+            return;
+        }
+        try {
+            await steamAdapter.uploadLeaderboardRun(normalized);
+        } catch (error) {
+            console.warn('[ipc] leaderboard upload failed', error);
+        }
+    };
+    register(IPC_CHANNELS.steamUploadLeaderboardRun, uploadLeaderboardRun);
+    register(IPC_CHANNELS_LEGACY_DESKTOP.uploadLeaderboardRun, uploadLeaderboardRun);
+
+    const getLeaderboard = async (_event: IpcMainInvokeEvent, boardId: unknown): Promise<SteamLeaderboardView | null> => {
+        if (!isSteamLeaderboardId(boardId)) {
+            return null;
+        }
+        try {
+            return await steamAdapter.getLeaderboard(boardId);
+        } catch (error) {
+            console.warn('[ipc] leaderboard download failed', error);
+            return null;
+        }
+    };
+    register(IPC_CHANNELS.steamGetLeaderboard, getLeaderboard);
+    register(IPC_CHANNELS_LEGACY_DESKTOP.getLeaderboard, getLeaderboard);
 
     const showGamepadKeyboard = async (_event: IpcMainInvokeEvent, request: unknown): Promise<boolean> => {
         const normalized = normalizeGamepadKeyboardRequest(request);

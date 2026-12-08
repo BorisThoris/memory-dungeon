@@ -16,6 +16,8 @@ export const IPC_CHANNELS = {
     steamUnlockAchievement: 'steam:unlock-achievement',
     steamSetRichPresence: 'steam:set-rich-presence',
     steamRecordRunStats: 'steam:record-run-stats',
+    steamUploadLeaderboardRun: 'steam:upload-leaderboard-run',
+    steamGetLeaderboard: 'steam:get-leaderboard',
     steamShowGamepadKeyboard: 'steam:show-gamepad-keyboard',
     windowQuitApp: 'window:quit-app'
 } as const;
@@ -32,6 +34,8 @@ export const DESKTOP_IPC_CHANNELS: { [K in keyof DesktopApi]: string } = {
     unlockAchievement: IPC_CHANNELS.steamUnlockAchievement,
     setRichPresence: IPC_CHANNELS.steamSetRichPresence,
     recordRunStats: IPC_CHANNELS.steamRecordRunStats,
+    uploadLeaderboardRun: IPC_CHANNELS.steamUploadLeaderboardRun,
+    getLeaderboard: IPC_CHANNELS.steamGetLeaderboard,
     showGamepadKeyboard: IPC_CHANNELS.steamShowGamepadKeyboard,
     isSteamConnected: IPC_CHANNELS.steamIsConnected,
     quitApp: IPC_CHANNELS.windowQuitApp
@@ -50,6 +54,8 @@ export const IPC_CHANNELS_LEGACY_DESKTOP: { [K in keyof DesktopApi]: string } = 
     unlockAchievement: 'desktop:unlock-achievement',
     setRichPresence: 'desktop:set-rich-presence',
     recordRunStats: 'desktop:record-run-stats',
+    uploadLeaderboardRun: 'desktop:upload-leaderboard-run',
+    getLeaderboard: 'desktop:get-leaderboard',
     showGamepadKeyboard: 'desktop:show-gamepad-keyboard',
     quitApp: 'desktop:quit-app'
 };

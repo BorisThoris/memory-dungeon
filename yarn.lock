@@ -5921,10 +5921,10 @@ std-env@^4.0.0-rc.1:
   resolved "https://registry.yarnpkg.com/std-env/-/std-env-4.0.0.tgz#ba3dc31c3a46bc5ba21138aa20a6a4ceb5bb9b7e"
   integrity sha512-zUMPtQ/HBY3/50VbpkupYHbRroTRZJPRLvreamgErJVys0ceuzMkD44J/QjqhHjOzK42GQ3QZIeFG1OYfOtKqQ==
 
-steamworks.js@0.4.0:
-  version "0.4.0"
-  resolved "https://registry.yarnpkg.com/steamworks.js/-/steamworks.js-0.4.0.tgz#b906998d3b9359519d3304b4f064aac39f229b47"
-  integrity sha512-O5TTRs7ucCRql4IA/kYUIQYeghTsXqf3rAm81sC22RDId264LQYqQjuaMEUSqL60I5LdULiGu0W2/A+ZDcKBKA==
+"steamworks.js@npm:@pipelab/steamworks.js@0.12.2":
+  version "0.12.2"
+  resolved "https://registry.yarnpkg.com/@pipelab/steamworks.js/-/steamworks.js-0.12.2.tgz#15e24cd5e2fa1805b6f7aa28460acda69f61548b"
+  integrity sha512-WQegFI8EUvKpzQOOZd+SosSKrUYOxBubhAsqwYUgD5TyehTrjpNkKWk2stgmDnVw8InDbZZwE2suL/m+sqAvTw==
   dependencies:
     "@types/node" "*"
 

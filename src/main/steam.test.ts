@@ -102,6 +102,9 @@ describe('prepareSteamBeforeReady (SR-A2, SR-A3)', () => {
         const calls: string[] = [];
         return {
             calls,
+            appendSwitch: (name: string) => {
+                calls.push(`switch:${name}`);
+            },
             steam: {
                 restartAppIfNecessary: (appId: number) => {
                     calls.push(`restart:${appId}`);
@@ -116,34 +119,41 @@ describe('prepareSteamBeforeReady (SR-A2, SR-A3)', () => {
     };
 
     it('does nothing in a build without a baked app id', () => {
-        const { calls, steam } = fakeSteam(true);
-        expect(prepareSteamBeforeReady({ appId: undefined, isPackaged: true, steam })).toBe('not_steam_build');
+        const { calls, steam, appendSwitch } = fakeSteam(true);
+        expect(prepareSteamBeforeReady({ appId: undefined, isPackaged: true, steam, appendSwitch })).toBe('not_steam_build');
         expect(calls).toEqual([]);
     });
 
     it('does nothing in an unpackaged dev run, even with an app id', () => {
-        const { calls, steam } = fakeSteam(true);
-        expect(prepareSteamBeforeReady({ appId: 1234567, isPackaged: false, steam })).toBe('not_steam_build');
+        const { calls, steam, appendSwitch } = fakeSteam(true);
+        expect(prepareSteamBeforeReady({ appId: 1234567, isPackaged: false, steam, appendSwitch })).toBe('not_steam_build');
         expect(calls).toEqual([]);
     });
 
     it('asks Steam to relaunch first and stops there when it will', () => {
-        const { calls, steam } = fakeSteam(true);
-        expect(prepareSteamBeforeReady({ appId: 1234567, isPackaged: true, steam })).toBe('relaunching_through_steam');
+        const { calls, steam, appendSwitch } = fakeSteam(true);
+        expect(prepareSteamBeforeReady({ appId: 1234567, isPackaged: true, steam, appendSwitch })).toBe('relaunching_through_steam');
         expect(calls).toEqual(['restart:1234567']);
     });
 
     it('appends the overlay switches after the restart check when the game stays', () => {
-        const { calls, steam } = fakeSteam(false);
-        expect(prepareSteamBeforeReady({ appId: 1234567, isPackaged: true, steam })).toBe('ready');
-        expect(calls).toEqual(['restart:1234567', 'overlay']);
+        const { calls, steam, appendSwitch } = fakeSteam(false);
+        expect(prepareSteamBeforeReady({ appId: 1234567, isPackaged: true, steam, appendSwitch })).toBe('ready');
+        expect(calls).toEqual(['restart:1234567', 'overlay', 'switch:disable-direct-composition']);
+    });
+
+    it('keeps the switch steamworks.js 0.4.0 appended and the fork dropped (overlay unchanged)', () => {
+        const { calls, steam, appendSwitch } = fakeSteam(false);
+        prepareSteamBeforeReady({ appId: 1234567, isPackaged: true, steam, appendSwitch });
+        expect(calls).toContain('switch:disable-direct-composition');
+        expect(calls.indexOf('overlay')).toBeLessThan(calls.indexOf('switch:disable-direct-composition'));
     });
 
     it('starts the game anyway when the Steam API cannot answer', () => {
-        const { calls, steam } = fakeSteam(new Error('steam_api64.dll missing'));
+        const { calls, steam, appendSwitch } = fakeSteam(new Error('steam_api64.dll missing'));
         const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
-        expect(prepareSteamBeforeReady({ appId: 1234567, isPackaged: true, steam })).toBe('ready');
-        expect(calls).toEqual(['restart:1234567', 'overlay']);
+        expect(prepareSteamBeforeReady({ appId: 1234567, isPackaged: true, steam, appendSwitch })).toBe('ready');
+        expect(calls).toEqual(['restart:1234567', 'overlay', 'switch:disable-direct-composition']);
         warn.mockRestore();
     });
 });
@@ -263,6 +273,175 @@ describe('the Steam Deck and its keyboard (SR-C1, SR-C3)', () => {
         fullClient({ onDeck: true, keyboard: () => Promise.reject(new Error('overlay disabled')) });
         const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
         await expect(createSteamAdapter({ appId: 480 }).showGamepadKeyboard({ ...rect, padConnected: true })).resolves.toBe(false);
+        warn.mockRestore();
+    });
+});
+
+/** A connected client with the leaderboard namespaces of `@pipelab/steamworks.js` (SR-B5). */
+const leaderboardClient = ({
+    boards = ['LB_BEST_SCORE', 'LB_DEEPEST_FLOOR'],
+    world = [] as { globalRank: number; score: number; steamId: bigint; details: number[] }[],
+    friends = [] as { globalRank: number; score: number; steamId: bigint; details: number[] }[]
+} = {}) => {
+    const client = {
+        achievement: { activate: vi.fn(() => true) },
+        utils: { isSteamRunningOnSteamDeck: vi.fn(() => false) },
+        leaderboards: {
+            findLeaderboard: vi.fn((name: string) => Promise.resolve(boards.includes(name) ? name : null)),
+            uploadScore: vi.fn((name: string, score: number) =>
+                Promise.resolve({ globalRank: 1, score, steamId: 7n, details: [] as number[] })
+            ),
+            downloadScores: vi.fn((_name: string, request: number) => Promise.resolve(request === 2 ? friends : world))
+        },
+        localplayer: { getSteamId: () => ({ steamId64: 7n }), getName: () => 'Me' },
+        friends: { getFriendName: vi.fn((id: bigint) => (id === 9n ? '' : `Friend ${id}`)) }
+    };
+    steamworksMocks.init.mockImplementationOnce(() => client);
+    return client;
+};
+
+const cleanRun = {
+    runKey: '1234:13:4200:310',
+    score: 4200,
+    floor: 13,
+    testPace: false,
+    sharedTable: false,
+    practiceMode: false,
+    assisted: false,
+    debugUsed: false,
+    achievementsEnabled: true
+};
+
+describe('Steam leaderboards (SR-B5)', () => {
+    it('finds each board and uploads the run to it with KeepBest, the other figure as details', async () => {
+        const client = leaderboardClient();
+        await expect(createSteamAdapter({ appId: 480 }).uploadLeaderboardRun(cleanRun)).resolves.toBe(true);
+
+        expect(client.leaderboards.findLeaderboard.mock.calls).toEqual([['LB_BEST_SCORE'], ['LB_DEEPEST_FLOOR']]);
+        expect(client.leaderboards.uploadScore.mock.calls).toEqual([
+            ['LB_BEST_SCORE', 4200, 0, [13]],
+            ['LB_DEEPEST_FLOOR', 13, 0, [4200]]
+        ]);
+    });
+
+    it('uploads a run once, however often it is sent', async () => {
+        const client = leaderboardClient();
+        const adapter = createSteamAdapter({ appId: 480 });
+        await adapter.uploadLeaderboardRun(cleanRun);
+        await expect(adapter.uploadLeaderboardRun(cleanRun)).resolves.toBe(false);
+        await expect(adapter.uploadLeaderboardRun({ ...cleanRun })).resolves.toBe(false);
+
+        expect(client.leaderboards.uploadScore).toHaveBeenCalledTimes(2);
+        // Found once and kept: the fork holds the handle by name after the first find.
+        expect(client.leaderboards.findLeaderboard).toHaveBeenCalledTimes(2);
+        await adapter.uploadLeaderboardRun({ ...cleanRun, runKey: '1234:13:4200:355' });
+        expect(client.leaderboards.uploadScore).toHaveBeenCalledTimes(4);
+    });
+
+    it('never uploads from the demo flavour', async () => {
+        const client = leaderboardClient();
+        await expect(
+            createSteamAdapter({ appId: 480, achievementsEnabled: false }).uploadLeaderboardRun(cleanRun)
+        ).resolves.toBe(false);
+        expect(client.leaderboards.findLeaderboard).not.toHaveBeenCalled();
+        expect(client.leaderboards.uploadScore).not.toHaveBeenCalled();
+    });
+
+    it.each([
+        ['test pace', { testPace: true }],
+        ['a shared table', { sharedTable: true }],
+        ['practice', { practiceMode: true }],
+        ['a record-disqualifying assist', { assisted: true }],
+        ['the debug tools', { debugUsed: true }],
+        ['achievements off', { achievementsEnabled: false }],
+        ['a zero score', { score: 0 }]
+    ])('never uploads a run with %s', async (_label, flags) => {
+        const client = leaderboardClient();
+        await expect(createSteamAdapter({ appId: 480 }).uploadLeaderboardRun({ ...cleanRun, ...flags })).resolves.toBe(false);
+        expect(client.leaderboards.uploadScore).not.toHaveBeenCalled();
+    });
+
+    it('skips a board the Partner site lacks, quietly, and still fills the other', async () => {
+        const client = leaderboardClient({ boards: ['LB_DEEPEST_FLOOR'] });
+        await expect(createSteamAdapter({ appId: 480 }).uploadLeaderboardRun(cleanRun)).resolves.toBe(true);
+        expect(client.leaderboards.uploadScore.mock.calls).toEqual([['LB_DEEPEST_FLOOR', 13, 0, [4200]]]);
+    });
+
+    it('never rejects when Steam does', async () => {
+        const client = leaderboardClient();
+        client.leaderboards.uploadScore.mockImplementation(() => Promise.reject(new Error('rate limited')));
+        const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+        await expect(createSteamAdapter({ appId: 480 }).uploadLeaderboardRun(cleanRun)).resolves.toBe(false);
+        warn.mockRestore();
+    });
+
+    it('maps the world top and the friends board to named rows, marking the player', async () => {
+        const client = leaderboardClient({
+            world: [
+                { globalRank: 1, score: 90_000, steamId: 5n, details: [40] },
+                { globalRank: 2, score: 4200, steamId: 7n, details: [13] }
+            ],
+            friends: [
+                { globalRank: 2, score: 4200, steamId: 7n, details: [13] },
+                { globalRank: 31, score: 800, steamId: 9n, details: [4] }
+            ]
+        });
+        const view = await createSteamAdapter({ appId: 480 }).getLeaderboard('bestScore');
+
+        expect(client.leaderboards.downloadScores.mock.calls).toEqual([
+            ['LB_BEST_SCORE', 0, 1, 5],
+            ['LB_BEST_SCORE', 2, 0, 0]
+        ]);
+        expect(view).toEqual({
+            boardId: 'bestScore',
+            world: [
+                { rank: 1, name: 'Friend 5', score: 90_000, isPlayer: false },
+                { rank: 2, name: 'Me', score: 4200, isPlayer: true }
+            ],
+            friends: [
+                { rank: 2, name: 'Me', score: 4200, isPlayer: true },
+                // A name Steam has not resolved stays empty; the badge shows its own fallback.
+                { rank: 31, name: '', score: 800, isPlayer: false }
+            ]
+        });
+    });
+
+    it('keeps the player on the friends board when they rank below the cut', async () => {
+        const friends = Array.from({ length: 12 }, (_, index) => ({
+            globalRank: index + 1,
+            score: 1000 - index,
+            steamId: index === 11 ? 7n : BigInt(100 + index),
+            details: []
+        }));
+        leaderboardClient({ friends });
+        const view = await createSteamAdapter({ appId: 480 }).getLeaderboard('bestScore');
+        expect(view?.friends).toHaveLength(5);
+        expect(view?.friends.at(-1)).toEqual({ rank: 12, name: 'Me', score: 989, isPlayer: true });
+    });
+
+    it('caches a board for a minute and drops it after an upload', async () => {
+        const client = leaderboardClient();
+        const adapter = createSteamAdapter({ appId: 480 });
+        await adapter.getLeaderboard('bestScore');
+        await adapter.getLeaderboard('bestScore');
+        expect(client.leaderboards.downloadScores).toHaveBeenCalledTimes(2);
+        await adapter.uploadLeaderboardRun(cleanRun);
+        await adapter.getLeaderboard('bestScore');
+        expect(client.leaderboards.downloadScores).toHaveBeenCalledTimes(4);
+    });
+
+    it('shows empty boards when the board is missing, and null without Steam', async () => {
+        leaderboardClient({ boards: [] });
+        await expect(createSteamAdapter({ appId: 480 }).getLeaderboard('deepestFloor')).resolves.toEqual({
+            boardId: 'deepestFloor',
+            world: [],
+            friends: []
+        });
+        process.env.STEAM_APP_ID = 'garbage';
+        const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+        await expect(createSteamAdapter().getLeaderboard('bestScore')).resolves.toBeNull();
+        await expect(createSteamAdapter().uploadLeaderboardRun(cleanRun)).resolves.toBe(false);
+        delete process.env.STEAM_APP_ID;
         warn.mockRestore();
     });
 });

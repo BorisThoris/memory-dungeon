@@ -99,6 +99,12 @@ Node.js, V8 and their dependencies. Their notices ship beside the game's exe:
 \`steam_api64.dll\` is redistributed from the Steamworks SDK under the Steamworks SDK Access
 Agreement (Valve Corporation), through \`steamworks.js\`.
 
+## steamworks.js
+
+The game binds Steam through \`@pipelab/steamworks.js\` (MIT, Quentin Goinaud), a fork of
+\`steamworks.js\` by ceifa: Copyright (c) 2022 Gabriel Francisco Dos Santos, MIT licence. The fork's
+licence file below names only its own author; the original notice is kept here.
+
 ## Packages
 
 The production dependency tree of the game's code, with each package's own licence text.

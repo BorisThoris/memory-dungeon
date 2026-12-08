@@ -49,7 +49,7 @@ import { desktopClient } from '../desktop-client';
 import { createDefaultSaveData, normalizeUnknownSaveDataOrThrow } from '../../shared/save-data';
 import { createRunResolutionController } from './runResolutionController';
 import { createRunTimerController } from './runTimerController';
-import { publishSteamRunStats } from './steamRunStats';
+import { publishSteamLeaderboardRun, publishSteamRunStats } from './steamRunStats';
 import {
     ACHIEVEMENT_SYNC_FAILURE_NOTICE,
     persistSaveDataThenUnlockAchievements,
@@ -185,6 +185,7 @@ const runResolutionController = createRunResolutionController({
     persistSaveData: persistSaveDataSafely,
     persistSaveDataThenUnlockAchievements: persistSaveDataThenUnlockAchievementsSafely,
     publishRunStats: publishSteamRunStats,
+    publishLeaderboardRun: publishSteamLeaderboardRun,
     runSurfaceReset: RUN_SURFACE_RESET,
     setState: (patch) => useAppStore.setState(patch)
 });

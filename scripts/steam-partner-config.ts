@@ -1,5 +1,6 @@
 /**
- * Prints the Steamworks Partner-site rows to enter by hand: achievements and Rich Presence tokens.
+ * Prints the Steamworks Partner-site rows to enter by hand: achievements, Rich Presence tokens, stats
+ * and leaderboards.
  *
  * Both are typed into a web form, which is exactly the kind of thing that drifts from the code it
  * describes — and both fail quietly when they do. A missing achievement API name makes an unlock
@@ -22,6 +23,7 @@ import { ACHIEVEMENT_IDS } from '../src/shared/save-data';
 import { RICH_PRESENCE_TOKEN_TEXT } from '../src/shared/steam-rich-presence-tokens';
 import { STEAM_ACHIEVEMENT_API_NAME } from '../src/shared/steam-achievement-api-names';
 import { STEAM_STAT_API_NAME, STEAM_STAT_DISPLAY_NAME } from '../src/shared/steam-stats';
+import { STEAM_LEADERBOARDS } from '../src/shared/steam-leaderboards';
 
 /** Where the upload-ready Rich Presence file lives, relative to the repository root. */
 export const RICH_PRESENCE_VDF_PATH = 'project-media/steam/rich_presence_english.vdf';
@@ -96,9 +98,31 @@ export const renderStatRows = (): string =>
         ''
     ].join('\n');
 
+const SORT_TEXT = { descending: 'Descending', ascending: 'Ascending' } as const;
+const DISPLAY_TEXT = { numeric: 'Numeric', time_seconds: 'Time (seconds)', time_milliseconds: 'Time (milliseconds)' } as const;
+
+export const renderLeaderboardRows = (): string =>
+    [
+        '# Leaderboards',
+        '',
+        'Steamworks > Application > Stats & Achievements > Leaderboards (SR-B5). One row each. Writes:',
+        'leave it at the default (clients may write); "Trusted" would refuse every upload the game makes.',
+        'The game uploads a finished, recorded run with KeepBest, so Steam keeps each player\'s best.',
+        'A board missing here is skipped quietly. Publish the changes for them to go live.',
+        '',
+        '| Name | Community Name | Sort Method | Display Type |',
+        '|---|---|---|---|',
+        ...STEAM_LEADERBOARDS.map(
+            (board) => `| ${board.apiName} | ${board.displayName} | ${SORT_TEXT[board.sort]} | ${DISPLAY_TEXT[board.display]} |`
+        ),
+        ''
+    ].join('\n');
+
 if (process.argv[1]?.includes('steam-partner-config')) {
     if (process.argv.includes('--write')) {
         writeFileSync(fileURLToPath(new URL(`../${RICH_PRESENCE_VDF_PATH}`, import.meta.url)), renderRichPresenceVdf());
     }
-    process.stdout.write(`${renderAchievementRows()}\n${renderRichPresenceRows()}\n${renderStatRows()}`);
+    process.stdout.write(
+        `${renderAchievementRows()}\n${renderRichPresenceRows()}\n${renderStatRows()}\n${renderLeaderboardRows()}`
+    );
 }

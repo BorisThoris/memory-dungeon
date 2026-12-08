@@ -82,6 +82,8 @@ interface RunResolutionControllerOptions {
     ) => Promise<{ failures: { id: AchievementId; result: AchievementUnlockResult }[] }>;
     /** Steam stats from the profile after a recorded run ends (SR-B4, `steamRunStats.ts`); fire and forget. */
     publishRunStats?: (saveData: SaveData) => void;
+    /** The run offered to the Steam leaderboards once it ends recorded (SR-B5, `steamRunStats.ts`); fire and forget. */
+    publishLeaderboardRun?: (run: RunState) => void;
     runSurfaceReset: RunResolutionPatch;
     setState: (patch: RunResolutionPatch) => void;
 }
@@ -98,6 +100,7 @@ export const createRunResolutionController = ({
     persistSaveData,
     persistSaveDataThenUnlockAchievements,
     publishRunStats,
+    publishLeaderboardRun,
     runSurfaceReset,
     setState
 }: RunResolutionControllerOptions): RunResolutionController => {
@@ -211,6 +214,7 @@ export const createRunResolutionController = ({
                 nextSave = mergeHonorUnlockTags(nextSave);
                 // Only a recorded run: test pace and a shared table send Steam nothing.
                 publishRunStats?.(nextSave);
+                publishLeaderboardRun?.(nextRun);
             }
 
             const summary = nextRun.lastRunSummary;
