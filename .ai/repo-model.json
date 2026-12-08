@@ -225,8 +225,8 @@
     {
       "path": "CLAUDE.md",
       "category": "other",
-      "bytes": 15299,
-      "sha256": "0fb8f8e824cdb57f0e13826e39a8b2e82aacc689599b3d34ca1827dc080330ac"
+      "bytes": 15917,
+      "sha256": "38fda0648b2139d4f60521d2225f9b713936d8dd19ef02ae4d609f3fb597f3ce"
     },
     {
       "path": "CONTRIBUTING.md",
@@ -1353,8 +1353,8 @@
     {
       "path": "docs/product/COMPETITOR_GAPS_2026-12-08.md",
       "category": "documentation",
-      "bytes": 10592,
-      "sha256": "12a2b1ba81bbaae5ece5674422671d93388f10f7eaa5cba23f54057602d3eb6e"
+      "bytes": 11167,
+      "sha256": "3594ba0626b1eeabc037295e46f770af7ebc4545d1c4fd388fdf84730df12e97"
     },
     {
       "path": "docs/product/COMPLETE_PRODUCT_DEFINITION_OF_DONE.md",
@@ -5817,8 +5817,8 @@
     {
       "path": "scripts/i18n/sources.json",
       "category": "script",
-      "bytes": 255515,
-      "sha256": "65b75c51e4828c3b8ac5b8574545e4a0db94bd11fa59a6779159215f4c1ea730"
+      "bytes": 256859,
+      "sha256": "7860d57c2a60718f27b66c15e3e7147b42b03392dbbcbbccb845b2d9bbefdd22"
     },
     {
       "path": "scripts/mechanic-accountability.ts",
@@ -6459,44 +6459,44 @@
     {
       "path": "src/locales/de.json",
       "category": "source",
-      "bytes": 407600,
-      "sha256": "2cd8fa2cf503b64e225279ab7f482b9c91e7c2d8046bf5f6cd62db4872210a30"
+      "bytes": 409947,
+      "sha256": "aa7967a60a42c3a2cfd6e7f564124c9550c40285869603d98b2d88d09dfe9cff"
     },
     {
       "path": "src/locales/en.json",
       "category": "source",
-      "bytes": 378021,
-      "sha256": "c55e908533471c5f83f09bbeef536c41f6da165073b488473695ab4fa87f99ec"
+      "bytes": 378013,
+      "sha256": "76141531f8666aa9b3b3554d0eee9550c0a6b9ca1e0f03129c0472dfa0f22173"
     },
     {
       "path": "src/locales/es.json",
       "category": "source",
-      "bytes": 409742,
-      "sha256": "33c6610347aadf61684f44461bbcac32e9d468afb632cf4b2cde49105a9303e1"
+      "bytes": 411906,
+      "sha256": "38f817b03ab34daa99e172cde5513e8d21d3f86e9ca7cd7a731fb5321291870d"
     },
     {
       "path": "src/locales/fr.json",
       "category": "source",
-      "bytes": 418787,
-      "sha256": "64501e4b474359ddaea4c34f539192bb0082b8aa1aa8d80fe5fb21bb00b2ff16"
+      "bytes": 421043,
+      "sha256": "a46377ffd50bdbd83b56aef92d277cf8539f04e7c7f99c161999c8188232a96f"
     },
     {
       "path": "src/locales/pt-BR.json",
       "category": "source",
-      "bytes": 407746,
-      "sha256": "254a27d1b413878ab2dfafacc3d7f69755e67e135a412c4f59b8d4e15d3da1a9"
+      "bytes": 409911,
+      "sha256": "a5e456d4f562ebcddbddb4366230916782e8e375df9597f914601c9a7a32fae9"
     },
     {
       "path": "src/locales/ru.json",
       "category": "source",
-      "bytes": 540920,
-      "sha256": "6108e70fad186fbf69fccefd9e6d92ecfab80825e395d06ed37b6eca26a9b907"
+      "bytes": 544056,
+      "sha256": "4f4a4ab85943d7a11605803e7aa5d5f7e57b79c107ba438db5bfe18e4f0011de"
     },
     {
       "path": "src/locales/zh-Hans.json",
       "category": "source",
-      "bytes": 373450,
-      "sha256": "b98f284d152c26cce8c5d8859179a22df348e4688994bcb8a995fd9b3858af49"
+      "bytes": 375496,
+      "sha256": "2b954164480173b24c8622a99320d1c149b3f9473df8b542ad640ac5c3fb6801"
     },
     {
       "path": "src/main/app-protocol.test.ts",
@@ -15387,8 +15387,8 @@
     {
       "path": "src/renderer/copy/settingsHints.ts",
       "category": "source",
-      "bytes": 3389,
-      "sha256": "72759c748ed574f506c6907231748a72de947c48a7020930e0ba61d8b0fc5b2d"
+      "bytes": 3387,
+      "sha256": "77f1c305455eb21d584118e131b9df93b5feb9aa8a202dc899b79bb9a8508516"
     },
     {
       "path": "src/renderer/copy/skittishCardsBeat.test.ts",
@@ -18621,8 +18621,8 @@
     {
       "path": "src/shared/mechanics-encyclopedia.ts",
       "category": "source",
-      "bytes": 55674,
-      "sha256": "57d6aeb3d68975c0315d27c9a77b5ca4ac0054c51c51bfd1f52043582783ba7e"
+      "bytes": 55672,
+      "sha256": "5cfebcb583a7e8e6685df22a5a6b4cb0f7b9b7a30f44277293bfd566e16e9fcd"
     },
     {
       "path": "src/shared/memorize-phase-rules.test.ts",
