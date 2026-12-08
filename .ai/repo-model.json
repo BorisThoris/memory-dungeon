@@ -4395,8 +4395,8 @@
     {
       "path": "e2e/run-share-image.spec.ts",
       "category": "test",
-      "bytes": 4184,
-      "sha256": "1be8d1a585acab1a51633152aded7509ba72ab9e44994bb8cc9091e6922f8199"
+      "bytes": 7291,
+      "sha256": "84528baf2479327be73d2b004d059a4b7e189cc8d50a649409e23250d6b1f138"
     },
     {
       "path": "e2e/scholar-contract.spec.ts",
@@ -16113,14 +16113,14 @@
     {
       "path": "src/renderer/share/runShareCardModel.test.ts",
       "category": "test",
-      "bytes": 5212,
-      "sha256": "4e77cbf8c97a97e420cdecdfe6b3a3626fbdf69bdbc58063c76e499bfd216d08"
+      "bytes": 5849,
+      "sha256": "edc06369f5bdec7842ab14d122c6f33ae047952a92ed269b67e854b3460d197f"
     },
     {
       "path": "src/renderer/share/runShareCardModel.ts",
       "category": "source",
-      "bytes": 6362,
-      "sha256": "2e6a85b024941b6fd8cc112e7a9e9ba77a8bb95458a0ab4090b54b4cce699cd6"
+      "bytes": 6504,
+      "sha256": "1f343a9cbc1b241383d9f92c4a609a17f12e41312f5f594a6b461e71140a1104"
     },
     {
       "path": "src/renderer/share/saveRunShareImage.ts",
@@ -39223,7 +39223,7 @@
       "path": "src/renderer/share/runShareCardModel.test.ts",
       "layer": "renderer",
       "role": "test",
-      "lineCount": 103,
+      "lineCount": 110,
       "imports": [
         "file:src/renderer/share/runShareCardModel.ts",
         "file:src/shared/contracts.ts",
@@ -39239,7 +39239,7 @@
       "path": "src/renderer/share/runShareCardModel.ts",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 126,
+      "lineCount": 127,
       "imports": [
         "file:src/renderer/copy/chainBeat.ts",
         "file:src/renderer/copy/runDialogCopy.ts",
@@ -71991,7 +71991,7 @@
       "kind": "value",
       "file": "src/renderer/share/runShareCardModel.ts",
       "line": 86,
-      "endLine": 121
+      "endLine": 122
     },
     {
       "id": "symbol:src/renderer/share/runShareCardModel.ts#RUN_SHARE_CARD_HEIGHT",
@@ -72022,8 +72022,8 @@
       "name": "runShareCardFileName",
       "kind": "value",
       "file": "src/renderer/share/runShareCardModel.ts",
-      "line": 124,
-      "endLine": 125
+      "line": 125,
+      "endLine": 126
     },
     {
       "id": "symbol:src/renderer/share/runShareCardModel.ts#runShareCardLabels",

@@ -89,8 +89,9 @@ export const buildRunShareCard = (run: RunState): RunShareCard => {
     const descentLength = descentLengthFor(rulesVersion);
     const floor = Math.max(1, runNonNegativeInteger(summary?.highestLevel ?? run.stats.highestLevel), runNonNegativeInteger(run.board?.level));
     const endReason = summary?.runEndReason ?? run.runEndReason;
-    // Endless goes on past the Warden's floor, and only a run that felled the Warden gets there.
-    const wardenFell = endReason === 'warden_cleared' || floor > descentLength;
+    // A run is in Endless only once it chose to go on past a cleared Warden (`descendIntoEndless`,
+    // `warden-rules.ts`), the flag the screen's Warden line reads too; the floor check keeps an older save honest.
+    const wardenFell = endReason === 'warden_cleared' || run.endless === true || floor > descentLength;
     const realmId = runRealmId(run);
     const tier = peakTier(run);
     const bestChain = runNonNegativeInteger(summary?.bestChain ?? Math.max(runNonNegativeInteger(run.bestChainThisRun), runNonNegativeInteger(run.bestChainThisFloor)));

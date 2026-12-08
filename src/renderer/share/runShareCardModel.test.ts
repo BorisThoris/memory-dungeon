@@ -38,6 +38,13 @@ describe('the run card for "Save image"', () => {
         const beyond = buildRunShareCard(ended((r) => ({ ...r, stats: { ...r.stats, highestLevel: 47 }, runEndReason: 'miss_budget' })));
         expect(beyond.wardenFell).toBe(true);
         expect(beyond.floorLine).toContain('past the Warden');
+        // Ended in Endless on the first floor past him: `endless` is set only once the Warden was cleared.
+        const inEndless = buildRunShareCard(ended((r) => ({ ...r, endless: true, stats: { ...r.stats, highestLevel: 41 }, runEndReason: 'miss_budget' })));
+        expect(inEndless.wardenFell).toBe(true);
+        // Two floors short of him is not a fall, whatever the reason the run ended.
+        const short = buildRunShareCard(ended((r) => ({ ...r, stats: { ...r.stats, highestLevel: 38 }, runEndReason: 'miss_budget' })));
+        expect(short.wardenFell).toBe(false);
+        expect(short.floorLine).toBe('Floor 38 of 40');
     });
 
     it('reads sixty floors for a run under rules before the shorter Descent', () => {
