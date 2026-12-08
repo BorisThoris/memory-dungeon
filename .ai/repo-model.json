@@ -5805,8 +5805,8 @@
     {
       "path": "scripts/i18n/sources.json",
       "category": "script",
-      "bytes": 255515,
-      "sha256": "65b75c51e4828c3b8ac5b8574545e4a0db94bd11fa59a6779159215f4c1ea730"
+      "bytes": 255981,
+      "sha256": "da0aac67e90daf344ca8e45654434d03bf5acfc5fe24716fa58f6b60422c11cc"
     },
     {
       "path": "scripts/mechanic-accountability.ts",
@@ -6447,44 +6447,44 @@
     {
       "path": "src/locales/de.json",
       "category": "source",
-      "bytes": 407600,
-      "sha256": "2cd8fa2cf503b64e225279ab7f482b9c91e7c2d8046bf5f6cd62db4872210a30"
+      "bytes": 408146,
+      "sha256": "27c6e87fd7932fd8d9c1ff34ed7fb4370f4bd4712b7a26095c875de417b1e990"
     },
     {
       "path": "src/locales/en.json",
       "category": "source",
-      "bytes": 376497,
-      "sha256": "b7459a1b410a1bf6a2f123ecdcc812bc6bd4870f05ab486f6a3220638fe9e83f"
+      "bytes": 376529,
+      "sha256": "989edbf46a4bdbaf57b02f4b448477a1b362e79ce920acd70b67f0912e081d85"
     },
     {
       "path": "src/locales/es.json",
       "category": "source",
-      "bytes": 409742,
-      "sha256": "33c6610347aadf61684f44461bbcac32e9d468afb632cf4b2cde49105a9303e1"
+      "bytes": 410333,
+      "sha256": "18918d3a4f99651d79598cdad97575574f3b52dca09d3e763a55bc5800e079e7"
     },
     {
       "path": "src/locales/fr.json",
       "category": "source",
-      "bytes": 418787,
-      "sha256": "64501e4b474359ddaea4c34f539192bb0082b8aa1aa8d80fe5fb21bb00b2ff16"
+      "bytes": 419348,
+      "sha256": "ffaa0a111e731539f8c77eaaf77453fb17eef0f13d3befa0aa6b8718d03a0831"
     },
     {
       "path": "src/locales/pt-BR.json",
       "category": "source",
-      "bytes": 407746,
-      "sha256": "254a27d1b413878ab2dfafacc3d7f69755e67e135a412c4f59b8d4e15d3da1a9"
+      "bytes": 408318,
+      "sha256": "5e2f8e3c522788a497969896f0f3629021fa2104654d19ed5fd97654a5be8ea8"
     },
     {
       "path": "src/locales/ru.json",
       "category": "source",
-      "bytes": 540920,
-      "sha256": "6108e70fad186fbf69fccefd9e6d92ecfab80825e395d06ed37b6eca26a9b907"
+      "bytes": 541667,
+      "sha256": "4bb822dd88f3548388233b549a4f5d64f99890f631eff34cca5f51fdee19e3b1"
     },
     {
       "path": "src/locales/zh-Hans.json",
       "category": "source",
-      "bytes": 373450,
-      "sha256": "b98f284d152c26cce8c5d8859179a22df348e4688994bcb8a995fd9b3858af49"
+      "bytes": 373981,
+      "sha256": "a9b63ba4d166f66a0d689919de813b1598739a11df06b898836f6cf5dba64222"
     },
     {
       "path": "src/main/app-protocol.test.ts",
@@ -15345,8 +15345,8 @@
     {
       "path": "src/renderer/copy/screenCopy.ts",
       "category": "source",
-      "bytes": 5905,
-      "sha256": "25bb49ea6f2dc469e316c40122aa14e07952cd1a28e9dd325d9f7933083baca4"
+      "bytes": 5921,
+      "sha256": "4b37154781019ab02c7a07698915778d33aa4309749658b6191451c32f1f47a4"
     },
     {
       "path": "src/renderer/copy/settingsHints.ts",
