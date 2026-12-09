@@ -929,6 +929,7 @@ The shelf grows from 22 to 24 at rules 118.**
   the shelf's (1.06 with both readied), inside the shelf's interval; on base 1000003 it is 0.47 over. It pays back in a
   median 2 floors (R9: 2) and takes 6-7% of first purchases. If the owner wants R7 per player, unready it
   (`WAYFINDING_POOL_READY`) and move its hall room's walks to `checkedElsewhere`.
+  **The owner ruled on 2026-12-09: keep it.** R7 stays judged pooled, as at rules 113.
 - **Plumb Line: fails R9.** It gains the most floors of the three, but its first free miss falls a median 3 (average)
   or 4 (careful) floors after the stop (R9: 2). It stays built, held back, like the Scout's
   Cord. Its numbers are in its block's ledger note.
