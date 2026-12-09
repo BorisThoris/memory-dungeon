@@ -5,6 +5,8 @@ import type { BoardState, FindableKind, RunState, Tile } from './contracts';
 import { getSafeBoardColumns } from './board-grid-dimensions';
 import { getChainTier, type ChainTier } from './chain-tier-rules';
 import { runComboHeatPerks } from './combo-heat-perks';
+import { FUSE_CORD_REACTION_PAIRS, fuseCordFirstMatch, fuseCordTier, POWDER_KEG_PAIRS } from './relic-pool-kindling';
+import { poolRelicLive } from './relic-pool-rules';
 import { runNonNegativeInteger } from './run-number-guards';
 import { calculateMatchScore } from './scoring-rules';
 import { isSingletonUtilityPairKey } from './tile-identity';
@@ -268,6 +270,8 @@ export interface ChunkBreakResult {
     waves: number;
     /** The pairs each wave took, in order; the drop is not a wave and is not here. */
     wavePairKeys: string[][];
+    /** Rules 119: the pairs a kindling relic added to this break (the Fuse Cord's rung, the Powder Keg's cap), when any. */
+    relicPop?: { id: 'fuse_cord' | 'powder_keg'; pairs: number };
 }
 
 /**
@@ -532,15 +536,13 @@ const resolveReactionBurst = ({
     };
 };
 
-export const resolveChunkBreak = ({
-    board,
-    run,
-    matchedTileIds,
-    chain,
-    spec
-}: {
+/** What a break reads off the run: the curio, the heat, Carve, and (rules 119) the kindling relics it holds. */
+type ChunkBreakRun = Pick<RunState, 'floorCurioId'> &
+    Partial<Pick<RunState, 'stats' | 'carveDirection' | 'relics' | 'runRulesVersion' | 'matchResolutionsThisFloor' | 'zoneReplaying' | 'holding'>>;
+
+interface ChunkBreakInput {
     board: BoardState;
-    run: Pick<RunState, 'floorCurioId'> & Partial<Pick<RunState, 'stats' | 'carveDirection'>>;
+    run: ChunkBreakRun;
     matchedTileIds: readonly string[];
     chain: number;
     /**
@@ -549,8 +551,27 @@ export const resolveChunkBreak = ({
      * and nothing pops or drops. Left out, the contact rule and the tier decide, as they always did.
      */
     spec?: { suits: readonly NonNullable<Tile['suit']>[]; pairsPerSuit: number } | null;
-}): ChunkBreakResult => {
-    const tier = getChainTier(chain, board.pairCount);
+}
+
+/**
+ * The break, with the kindling relics of rules 119 (`relic-pool-kindling.ts`) when the run holds one live: the Fuse
+ * Cord pops the floor's first match one rung higher, and the Powder Keg lets a Fever pop take more pairs. The break
+ * without them is played too, so `relicPop` says exactly how many pairs the relic added (its trigger), and every caller
+ * (the turn, the Hold's release, the clump read) sees the same break.
+ */
+export const resolveChunkBreak = (input: ChunkBreakInput): ChunkBreakResult => {
+    const realTier = getChainTier(input.chain, input.board.pairCount);
+    const fuse = realTier !== 'fever' && poolRelicLive(input.run, 'fuse_cord') && fuseCordFirstMatch(input.run);
+    const keg = realTier === 'fever' && input.run.zoneReplaying !== true && poolRelicLive(input.run, 'powder_keg');
+    if (!fuse && !keg) return resolveChunkBreakAt(input, realTier, 0);
+    // On a realm floor the pop is the reaction's, sized per element, not by the rung: there the Cord adds a pair to it.
+    const kindled = resolveChunkBreakAt(input, fuse ? fuseCordTier(realTier) : realTier, (keg ? POWDER_KEG_PAIRS : 0) + (fuse && input.spec ? FUSE_CORD_REACTION_PAIRS : 0));
+    const plain = resolveChunkBreakAt(input, realTier, 0);
+    const pairs = kindled.brokenPairKeys.length - plain.brokenPairKeys.length;
+    return pairs > 0 ? { ...kindled, relicPop: { id: fuse ? 'fuse_cord' : 'powder_keg', pairs } } : kindled;
+};
+
+const resolveChunkBreakAt = ({ board, run, matchedTileIds, spec }: ChunkBreakInput, tier: ChainTier, relicPairs: number): ChunkBreakResult => {
     // The heat the run carries into the turn lifts the cap and, from Inferno, the reach (`combo-heat-perks.ts`).
     const perks = runComboHeatPerks(run);
     const nothing: ChunkBreakResult = {
@@ -566,7 +587,7 @@ export const resolveChunkBreak = ({
     };
     if (spec === null) return nothing;
     const carve = liveCarve(run);
-    if (spec) return resolveReactionBurst({ board, tier, matchedTileIds, spec, bonusPairs: perks.breakPairBonus, carve }) ?? nothing;
+    if (spec) return resolveReactionBurst({ board, tier, matchedTileIds, spec, bonusPairs: perks.breakPairBonus + relicPairs, carve }) ?? nothing;
     const wavesAllowed = rippleWaves(tier);
     const diagonal = run.floorCurioId === 'sticky_toffee' || breakWalksDiagonals(tier);
     const byPairKey = new Map<string, Tile[]>();
@@ -584,7 +605,7 @@ export const resolveChunkBreak = ({
     // and the reaction runs on until a wave takes nothing.
     let seeds: string[] = [...matchedTileIds];
     const reach = breakClumpReach(tier) + perks.breakReachBonus;
-    const pairCap = breakPairCap(tier, board.floorArchetypeId) + perks.breakPairBonus;
+    const pairCap = breakPairCap(tier, board.floorArchetypeId) + perks.breakPairBonus + relicPairs;
     const bridgeClumps = breakBridgeClumps(tier);
     let bridgesLeft = bridgeClumps > 0 ? 1 : 0;
     const columns = getSafeBoardColumns(board);

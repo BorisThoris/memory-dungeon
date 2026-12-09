@@ -116,7 +116,13 @@ export const RELIC_DESIGN_FROM_114: Readonly<Partial<Record<RelicId, RelicDesign
     // Rules 118, the wayfinding family's second batch.
     plumb_line: { actsOn: 'mistakes', chance: false },
     masons_square: { actsOn: 'knowledge', chance: false },
-    lodestone: { actsOn: 'knowledge', chance: false }
+    lodestone: { actsOn: 'knowledge', chance: false },
+    // Rules 119, the kindling family (`relic-pool-kindling.ts`). A pop takes pairs without a turn, so the two pop relics
+    // act on lives within a floor, as the combo-link relics (Conduit Lens, Keystone) do. The Powder Keg is the pool's
+    // third gamble (its loss is a miss at Fever); its `winPerLoss` is the R10 floor, measured in the rules-119 section.
+    bellows: { actsOn: 'knowledge', chance: false },
+    fuse_cord: { actsOn: 'lives', chance: false },
+    powder_keg: { actsOn: 'lives', chance: false, downside: 'gamble', gamble: { winPerLoss: 3, offeredOnStreak: true } }
 };
 
 /** A relic's design on the run's rules (the current rules when none is given). */

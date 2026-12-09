@@ -67,6 +67,9 @@ const effectLabel = (effect: RelicTrigger['effect']): string => {
             return tr.s('Combo links');
         case 'combo':
             return tr.s('Combo kept');
+        // Rules 119 (`relic-pool-kindling.ts`): pairs a relic's pop took.
+        case 'pop':
+            return tr.s('Pairs popped');
     }
 };
 
@@ -100,6 +103,8 @@ export const relicTriggerBeat = (effect: RelicTrigger['effect'], amount: number)
             return 'small';
         case 'combo':
             return 'big';
+        case 'pop':
+            return n >= 2 ? 'medium' : 'small';
     }
 };
 

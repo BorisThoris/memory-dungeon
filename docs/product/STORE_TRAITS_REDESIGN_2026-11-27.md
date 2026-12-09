@@ -947,3 +947,94 @@ The shelf grows from 22 to 24 at rules 118.**
   The ablations ran from two frozen copies of the tree: one with `WAYFINDING_POOL_READY` empty (the shelf without the
   Needle, and `--ready=compass_needle`), one with it `['compass_needle']` (the rest). Each run took 3-4 minutes at 6
   jobs, with the VM's load average 20-30.
+
+## Rules 119: the kindling relics, a family that bends the combo and the pop, 2026-12-09
+
+The rules-117 and -118 relics are all lights and free misses. Rules 119 (`GAME_RULES_VERSION` 119) adds a new family,
+`kindling` (`src/shared/relic-pool-kindling.ts`), whose relics change what the combo and the chain's pop do, so a run
+holding one plays differently rather than seeing more. Every change is gated on the rules version and on the relic
+being ready and held (`poolRelicLive`), so rules 118 and older replay unchanged: a replay hash of 8 players x 12 seeds x
+24 floors at rules 116, 117 and 118 (store on; no gift, and each of the Needle, Mason's Square, the Lodestone and the
+three new relics gifted) is identical before and after the change. That full set ran on the tree with the relics built
+but none ready; on the final tree (the Bellows ready, the Fuse Cord's reaction pair in) no gift, the Needle, the Bellows
+and the Fuse Cord were hashed again, and match. The three new relic-ledger keys of the soak report
+are stripped before hashing (they are new report fields, not new play); the rules-118 gift of the Bellows, readied,
+hashes the same as no gift.
+
+- **Three new relics,** each a mechanic block (`src/mechanics/bellows`, `fuse_cord`, `powder_keg`), all common, none
+  paying gold, none on a timer:
+  - **Bellows** (knowledge). From Warm, the combo's heat perks (`combo-heat-perks.ts`: the afterglow lights beside a
+    match, the wider break at Blazing and Inferno) count one stage hotter. Cold stays cold, Legendary caps. It rewards
+    keeping a combo alive from the third link, where the base perks start only at Hot.
+  - **Fuse Cord** (lives). The floor's first match pops one rung higher on the ladder (none as Clean, Clean as Sharp,
+    Sharp as Fever); on a realm floor, where the pop is the reaction's, a reaction it sets off takes one pair more. It
+    asks which known pair to open the floor on.
+  - **Powder Keg** (lives, a gamble offered on a streak). At Fever a pop may take two more pairs, and a miss at Fever
+    costs one more.
+  - Rejected before building (the local model's brainstorm was mostly duplicates): Cold Iron (cold misses free, hot
+    misses dearer; the probe showed cold misses are rare, so it would only cost), Zone relics (the soak plays a Zone at
+    random, so they cannot be measured fairly), a suit-keyed free miss (Second Wind, the Lead Apron), a combo keeper
+    (the Echo Drum measured useless), a three-card turn (the Gambit token).
+- **Soak.** The informed players open a floor on the known pair with the most face-down same-element cards beside it
+  while the Fuse Cord is unspent (`fuseCordOpening`); the Bellows and the Keg need no choice. Invariants: a Bellows light
+  follows a match at Warm or hotter and lights face-down cards; a Fuse Cord pop answers the floor's first match, once; a
+  Powder Keg acts only at Fever, by its own numbers; and the miss-cost invariant counts the Keg's dearer miss. The rules-118
+  Mason's Square invariant now accepts a turned pair that ends `removed` (popped in the same action): the rules-119
+  reseed met one such match on base 31337, a false positive, not a rule change.
+- **Hall.** `bellows` (a match at Warm lights a card, a miss puts the combo out, a cold match lights nothing). The Fuse
+  Cord and the Powder Keg are held back, so their blocks name where they are checked (`relic-pool-kindling.test.ts`).
+
+**Relic value** (`yarn soak --relic-value --include-held --relics=bellows,fuse_cord,powder_keg --choice=off`, 200 paired
+seeds, cap 60; floors gained when gifted at the first stop with the store off; base 31337 / base 777001; store off:
+average 12.52 / 11.76 floors, careful 19.09 / 18.63; 0 invariant violations):
+
+| Relic | informed-average | informed-careful | Pooled | R9 (median payback, average / careful) |
+|---|---|---|---|---|
+| Bellows | +0.70 [0.04, 1.37] / +0.89 [0.20, 1.56] | +2.10 [0.42, 3.85] / +1.13 [-0.40, 2.72] | +1.41 [0.48, 2.32] / +1.01 [0.17, 1.89] | 1 / 1, paid 100%: pass |
+| Fuse Cord | -0.54 [-1.29, 0.24] / +0.19 [-0.52, 0.91] | -0.38 [-1.94, 1.19] / +0.07 [-1.54, 1.62] | -0.46 / +0.13 | 5 / 7 and 5 / 9, paid 8-10%: FAIL |
+| Powder Keg | -0.42 [-0.84, -0.03] / -0.23 [-0.56, 0.10] | +0.07 [-1.14, 1.38] / -0.53 [-1.66, 0.62] | -0.18 / -0.38 | 4 / 4 and 5 / 5.5, paid 3-8%: FAIL |
+
+The report flags the Bellows `dominant` (over twice the median relic's gain with its interval above the next-best
+mean); with the two others near zero that says little, and it is not one of ST-4's bars.
+
+**Store ablation** (`yarn soak --ablate-store [--pick-shares | --ready=bellows]`, 200 paired seeds, the two informed
+players; base 31337 / base 1000003). Store on minus store off, floors; the store-off arm is the same run in both
+configurations (12.52 / 12.27 average, 19.09 / 18.75 careful).
+
+| Shelf | informed-average | informed-careful |
+|---|---|---|
+| rules 118 shelf at rules 119 (N = 24) | +5.72 [4.75, 6.70] / +4.92 [3.94, 5.92] | +10.53 [8.69, 12.51] / +9.78 [7.87, 11.88] |
+| + Bellows (N = 25) | +5.54 [4.57, 6.58] / +4.76 [3.83, 5.73] | +9.59 [7.68, 11.51] / +9.19 [7.33, 11.20] |
+
+**Pick share** (R14, bar 1/(2N) = 2.00% at N = 25 to 25%): the Bellows takes 6% / 7% of first purchases (average) and
+5% / 6% (careful). The rules-118 relics on the plain shelf: the Needle 7% / 7%, Mason's Square 7% / 6%, the Lodestone
+7% / 7% (average).
+
+**Decision: the Bellows goes on the shelf; the Fuse Cord and the Powder Keg are built and held back. The shelf grows
+from 24 to 25 at rules 119.**
+
+- **Bellows: passes, with the Lodestone's caveats.** R7 holds pooled on both bases (both intervals above zero) and for
+  the average player on both; the careful player gains on 31337 but his interval reaches zero on 777001. It pays back in
+  a median 1 floor. Readied, the store's gain stays inside the shelf's interval for both players on both bases, but it
+  is lower in all four cells (0.16-0.94 floors). It takes 5-7% of first purchases. If the owner wants R7 per player or a
+  store gain that does not dip, unready it (`KINDLING_POOL_READY`) and move its hall room's walks to `checkedElsewhere`.
+- **Fuse Cord: fails R7 and R9.** A first match whose pop the higher rung widens is rare, since a pop needs both halves
+  of a pair inside the element's region; only 8-10% of holders ever saw it act. Adding a pair to a realm reaction did not
+  change that.
+- **Powder Keg: fails R7 and R9, and loses as a gamble.** Its design ratio is three wins per loss (`winPerLoss: 3`);
+  measured over 60 gifted runs per informed player (base 31337), the dearer Fever miss cost 114 and 102 lives while the
+  wider pop took 1 and 6 pairs. A Fever pop seldom has a third same-element pair left in the region to take.
+- **On the shelf.** The Bellows has a painting for the stop (ST-7) from the local Z-Image-Turbo
+  (`relics.zimage.manifest.json`, seed 71250, take c03 in `relics.zimage.picks.json`; the first prompt, seed 71240, drew
+  a cannon). The rules bump reseeds every floor schedule, so the ledger notes that quote the census got a rules-119 line
+  where their tests asked for one.
+- **Survival.** `yarn gate:warden-reach` passes at rules 119 (10% misses: median floor 40, 96 Warden clears, 0 fell;
+  15%: median 40, 76 cleared, 2 fell).
+- **Reproduce.**
+
+  ```
+  yarn soak --relic-value --include-held --relics=bellows,fuse_cord,powder_keg --choice=off --seeds=200 --jobs=6 --seed-base=<31337|777001> --players=informed-average,informed-careful
+  yarn soak --ablate-store --seeds=200 --jobs=6 --seed-base=<31337|1000003> [--pick-shares | --ready=bellows]
+  ```
+
+  The plain-shelf ablation ran with `KINDLING_POOL_READY` empty, the `--ready=bellows` one readies it itself.

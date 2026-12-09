@@ -24,6 +24,8 @@ export interface PoolMatchContext {
     readonly clears: boolean;
     /** Links the pool added to this match's combo (`comboLinks`), so the relic that added them can count and show it. */
     readonly extraLinks: number;
+    /** Rules 119: the pairs a kindling relic added to this match's pop (`chunk-break-rules.ts` `relicPop`), when any. */
+    readonly relicPop?: { readonly id: RelicId; readonly pairs: number };
 }
 
 /** A miss, as the miss bank saw it (`miss-bank.ts` `applyMissBudget`). */

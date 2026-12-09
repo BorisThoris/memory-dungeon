@@ -30,6 +30,7 @@ import {
     relicPoolOffered,
     relicPoolReworks
 } from './relic-pool-rules';
+import { KINDLING_POOL_FROM } from './relic-pool-kindling';
 import { WAYFINDING_118_FROM, WAYFINDING_POOL_FROM } from './relic-pool-wayfinding';
 import { relicDesign } from './relic-design-rules';
 import { isRelicId, relicText } from './run-relic-rules';
@@ -100,14 +101,17 @@ describe('the relic pool seam (rules 114)', () => {
         // Rules 118: Mason's Square and the Lodestone, behind their own gate; the Plumb Line is held back.
         expect([...RELIC_POOL_READY].filter((id) => relicPoolFromFor(id) === WAYFINDING_118_FROM).sort()).toEqual(['lodestone', 'masons_square']);
         for (const id of ['plumb_line', 'masons_square', 'lodestone'] as const) expect(relicPoolFromFor(id), id).toBe(WAYFINDING_118_FROM);
+        // Rules 119 (`relic-pool-kindling.ts`): the Bellows, behind its own gate; the Fuse Cord and the Powder Keg are held back.
+        expect([...RELIC_POOL_READY].filter((id) => relicPoolFromFor(id) === KINDLING_POOL_FROM).sort()).toEqual(['bellows']);
+        for (const id of ['bellows', 'fuse_cord', 'powder_keg'] as const) expect(relicPoolFromFor(id), id).toBe(KINDLING_POOL_FROM);
         const hooked = RELIC_POOL_HOOKS.map((hook) => hook.id);
         expect(new Set(hooked).size, 'one hook per relic').toBe(hooked.length);
         expect(hooked.sort()).toEqual([...RELIC_POOL_IDS, ...RELIC_POOL_REWORKS].sort());
         for (const id of RELIC_POOL_READY) expect(hooked.includes(id), id).toBe(true);
     });
 
-    it('reserves all eighteen roster relics, the two of rules 117 and the three of rules 118, each a relic id with a family, a rarity, tags and a design', () => {
-        expect(RELIC_POOL_IDS).toHaveLength(23);
+    it('reserves all eighteen roster relics, the two of rules 117, the three of rules 118 and the three of rules 119, each a relic id with a family, a rarity, tags and a design', () => {
+        expect(RELIC_POOL_IDS).toHaveLength(26);
         expect(Object.keys(RELIC_POOL_FAMILY).sort()).toEqual([...RELIC_POOL_IDS].sort());
         for (const id of RELIC_POOL_IDS) {
             expect(isRelicId(id), id).toBe(true);
@@ -121,6 +125,7 @@ describe('the relic pool seam (rules 114)', () => {
         expect(families.filter((family) => family === 'board')).toHaveLength(6);
         expect(families.filter((family) => family === 'risk')).toHaveLength(4);
         expect(families.filter((family) => family === 'wayfinding')).toHaveLength(5);
+        expect(families.filter((family) => family === 'kindling')).toHaveLength(3);
     });
 
     it('prices each by its rarity and says it in one clause (R4)', () => {
@@ -139,7 +144,8 @@ describe('the relic pool seam (rules 114)', () => {
         expect(storeRelicPool(RELIC_POOL_FROM - 1).filter((id) => id in RELIC_POOL_FAMILY)).toEqual([]);
         expect(storeRelicPool(RELIC_POOL_FROM).filter((id) => id in RELIC_POOL_FAMILY).sort()).toEqual(RELIC_POOL_IDS.filter((id) => RELIC_POOL_READY.has(id) && relicPoolFromFor(id) === RELIC_POOL_FROM).sort());
         expect(storeRelicPool(WAYFINDING_POOL_FROM).filter((id) => id in RELIC_POOL_FAMILY).sort()).toEqual(RELIC_POOL_IDS.filter((id) => RELIC_POOL_READY.has(id) && relicPoolFromFor(id) <= WAYFINDING_POOL_FROM).sort());
-        expect(storeRelicPool(WAYFINDING_118_FROM).filter((id) => id in RELIC_POOL_FAMILY).sort()).toEqual(RELIC_POOL_IDS.filter((id) => RELIC_POOL_READY.has(id)).sort());
+        expect(storeRelicPool(WAYFINDING_118_FROM).filter((id) => id in RELIC_POOL_FAMILY).sort()).toEqual(RELIC_POOL_IDS.filter((id) => RELIC_POOL_READY.has(id) && relicPoolFromFor(id) <= WAYFINDING_118_FROM).sort());
+        expect(storeRelicPool(KINDLING_POOL_FROM).filter((id) => id in RELIC_POOL_FAMILY).sort()).toEqual(RELIC_POOL_IDS.filter((id) => RELIC_POOL_READY.has(id)).sort());
         const ready = new Set<RelicId>(['heavy_mallet']);
         expect(relicPoolOffered('heavy_mallet', RELIC_POOL_FROM, new Set<RelicId>())).toBe(false);
         expect(relicPoolOffered('heavy_mallet', RELIC_POOL_FROM, ready)).toBe(true);
