@@ -1,7 +1,7 @@
 {
   "$schema": "./scripts/project.meta.schema.json",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-09T16:49:06.426Z",
+  "generatedAt": "2026-12-09T19:54:39.165Z",
   "generatedBy": "scripts/generate-project-meta.mjs",
   "identity": {
     "slug": "memory-dungeon",
@@ -340,53 +340,53 @@
   },
   "media": {
     "source": "repo-local",
-    "directory": "/root/gha/runners/memory-dungeon/_work/memory-dungeon/memory-dungeon/project-media",
+    "directory": "/home/gha/actions-runner-md/_work/memory-dungeon/memory-dungeon/project-media",
     "primary": "project-media/card.jpg",
     "images": [
       {
         "profile": "card",
         "file": "card.jpg",
         "path": "project-media/card.jpg",
-        "bytes": 104080,
+        "bytes": 177603,
         "width": 1600,
         "height": 900,
-        "capturedAt": "2026-12-09T16:47:35.068Z"
+        "capturedAt": "2026-12-09T19:53:15.064Z"
       },
       {
         "profile": "desktop",
         "file": "desktop.jpg",
         "path": "project-media/desktop.jpg",
-        "bytes": 101689,
+        "bytes": 166676,
         "width": 1440,
         "height": 900,
-        "capturedAt": "2026-12-09T16:47:57.400Z"
+        "capturedAt": "2026-12-09T19:53:34.838Z"
       },
       {
         "profile": "full",
         "file": "full.jpg",
         "path": "project-media/full.jpg",
-        "bytes": 88424,
+        "bytes": 139923,
         "width": 1440,
         "height": 900,
-        "capturedAt": "2026-12-09T16:48:38.340Z"
+        "capturedAt": "2026-12-09T19:54:15.837Z"
       },
       {
         "profile": "mobile",
         "file": "mobile.jpg",
         "path": "project-media/mobile.jpg",
-        "bytes": 58725,
+        "bytes": 63132,
         "width": 430,
         "height": 932,
-        "capturedAt": "2026-12-09T16:48:16.928Z"
+        "capturedAt": "2026-12-09T19:53:52.725Z"
       },
       {
         "profile": "og",
         "file": "og.jpg",
         "path": "project-media/og.jpg",
-        "bytes": 86947,
+        "bytes": 133669,
         "width": 1200,
         "height": 630,
-        "capturedAt": "2026-12-09T16:49:00.672Z"
+        "capturedAt": "2026-12-09T19:54:37.601Z"
       },
       {
         "profile": "reel-cover-break-the-chain",
@@ -395,7 +395,7 @@
         "bytes": 139355,
         "width": 1080,
         "height": 1920,
-        "capturedAt": "2026-12-09T16:44:40.480Z"
+        "capturedAt": "2026-12-06T01:13:35.627Z"
       },
       {
         "profile": "reel-cover-gameplay",
@@ -404,7 +404,7 @@
         "bytes": 149787,
         "width": 1080,
         "height": 1920,
-        "capturedAt": "2026-12-09T16:44:40.480Z"
+        "capturedAt": "2026-12-06T01:13:35.627Z"
       },
       {
         "profile": "reel-cover-remember-this",
@@ -413,7 +413,7 @@
         "bytes": 322090,
         "width": 1080,
         "height": 1920,
-        "capturedAt": "2026-12-09T16:44:40.484Z"
+        "capturedAt": "2026-12-06T01:13:35.627Z"
       },
       {
         "profile": "reel-end-card",
@@ -422,7 +422,7 @@
         "bytes": 1192916,
         "width": 1080,
         "height": 1920,
-        "capturedAt": "2026-12-09T16:44:40.488Z"
+        "capturedAt": "2026-12-06T01:13:35.636Z"
       }
     ],
     "trailers": [
@@ -549,13 +549,13 @@
     "devDependencyCount": 49
   },
   "metrics": {
-    "sourceFiles": 1934,
-    "testFiles": 757,
-    "sourceLines": 285443,
+    "sourceFiles": 1944,
+    "testFiles": 758,
+    "sourceLines": 286183,
     "largestDirectories": [
       {
         "directory": "src",
-        "files": 1684
+        "files": 1694
       },
       {
         "directory": "scripts",
@@ -590,10 +590,10 @@
   "analysisNotes": "Deep game project with renderer build, Electron path, visual/gameplay gates, assets, and stable local/deployed demo flow.",
   "git": {
     "branch": "main",
-    "head": "718ea8b7",
-    "lastCommitDate": "2026-12-09T18:32:11+02:00",
+    "head": "9c1c3df4b",
+    "lastCommitDate": "2026-12-09T21:36:17+02:00",
     "lastCommitSubject": "Refresh the repo model",
-    "commitCount": 3233,
+    "commitCount": 3237,
     "remote": "https://github.com/BorisThoris/memory-dungeon"
   },
   "readme": {
