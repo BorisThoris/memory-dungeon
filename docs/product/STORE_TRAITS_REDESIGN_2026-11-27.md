@@ -768,9 +768,10 @@ a replay hash of 8 players x 12 seeds x 24 floors at rules 116 is identical befo
     partner lights until the next flip. It is the one card that decides the turn, shown at the moment it is picked, and
     only where the board's lines put it. No floor limit, like the Cartographer's Pin. Skipped for a Flurry's taps in the
     study, where every face shows.
-    Known behaviour, not guarded: a Zone's close replays its turns through `flipTile` (`zone-rules.ts`), so each replayed
+    Known behaviour at rules 117: a Zone's close replays its turns through `flipTile` (`zone-rules.ts`), so each replayed
     turn's first card can light its partner too. Those turns are already decided, so the light only shows, and a small
-    part of the measured gain may come from what the informed players see in it.
+    part of the measured gain may come from what the informed players see in it. Fixed at rules 118 (the section
+    "Rules 118" below): the Needle stands aside on a Zone's replayed turns, and it still passes when re-measured.
   - **Scout's Cord** (mistakes, common). Until the first match after a floor's study, a miss costs nothing, two a floor.
     It bends when a miss starts to count: the opening of a floor is free to explore. A pair grabbed in a Flurry (made
     while the study's clock runs) does not close it. It forgives before Second Wind (`poolMissWaiver` in `miss-bank.ts`).
@@ -779,7 +780,7 @@ a replay hash of 8 players x 12 seeds x 24 floors at rules 116 is identical befo
 - **Soak.** The informed players see the Needle's light (`memory.see`). While the Cord is open they scout: they turn
   unknown cards rather than take a pair they already know (`informedFirst` in `run-soak.ts`). Invariant: a Needle light
   is a card with a partner on its row or column, read on the board as the action began; a Zone's replayed turns are
-  skipped, since earlier replayed turns change the board under them.
+  skipped, since earlier replayed turns change the board under them (from rules 118 a light there is a violation).
 - **Hall.** Two rooms for the Needle (`compass-needle`, `compass-needle-every-turn`). The Cord is held back, so its block
   names where it is checked (`relic-pool-wayfinding.test.ts`).
 
@@ -842,3 +843,107 @@ seed by seed, in every configuration. 0 invariant violations. G8 (pairs left wit
 
   The ablations were run from a frozen copy of the tree with `WAYFINDING_POOL_READY` empty, so the baseline is the nine.
   Each run took 3-4 minutes at 6 jobs, with the VM's load average 17-22.
+
+## Rules 118: the Needle's Zone fix and three more rule-bending relics, 2026-12-09
+
+The relic pool still stood at 22 against Replicat's 80 or more (`COMPETITOR_GAPS_2026-12-08.md`). Rules 118
+(`GAME_RULES_VERSION` 118) does two things in `src/shared/relic-pool-wayfinding.ts`, each gated on the rules version, so
+rules 117 and older replay unchanged: a replay hash of 8 players x 12 seeds x 24 floors at rules 117 (store on, and with
+the Needle gifted) and at rules 116 is identical before and after the change.
+
+- **The Zone fix.** A Zone's close replays its turns through `flipTile` (`zone-rules.ts`), and at rules 117 each
+  replayed turn's first card could light its partner (the caveat in the section above). `playTurn` now marks the run
+  `zoneReplaying` while it replays, and from rules 118 (`COMPASS_NEEDLE_ZONE_GUARD_FROM`) the Needle stands aside on those
+  turns. The new hall room `compass-needle-zone` ignites a Zone and plays three pairs in it with no Needle light; the
+  Needle's soak invariant counts a light on a Zone's replayed turn at 118 as a violation. Mason's Square and the
+  Lodestone stand aside there too.
+- **Three new relics,** each a mechanic block (`src/mechanics/plumb_line`, `masons_square`, `lodestone`), all common,
+  none paying gold, none on a timer:
+  - **Plumb Line** (mistakes). A miss whose two cards share a row or a column costs nothing, two a floor
+    (`PLUMB_LINE_FREE_MISSES`). It asks where to guess: when the first card's partner is unknown, guess along its lines.
+    Read with the Needle, a dark line says the partner is elsewhere.
+  - **Mason's Square** (knowledge). A match lights the two face-down cards at the other two corners of the rectangle its
+    cards make, until the next flip. Where it shows is fixed by where the pair lay, so a player can read it before
+    matching. A pair on one row or column lights nothing. Unlike the Cartographer's Pin it needs no edge, and unlike the
+    Tallow Candle and the lantern it reaches across the board rather than to the neighbours.
+  - **Lodestone** (knowledge, answering a mistake). Once a floor, a miss arms it, and the first card of the next turn
+    lights its partner wherever it lies. Long Look lights the partners of the two cards just missed; the Lodestone lets
+    the player choose which card to ask about.
+  - Rejected before building: a combo keeper (the Echo Drum measured useless), random lights (Chalk Mark, Whisper Coin
+    and the Spyglass measured useless), and gold relics (they fail R14, the section on the four gold relics).
+- **Soak.** The informed players use them as a player would (`run-soak.ts`, each change gated on the relic being live, so
+  the base arm stays seed-identical): while the Lodestone is armed they open a turn on a card whose partner they do not
+  know; with the Plumb Line open they guess the second card along the first card's row or column. The gains below
+  depend on those choices. Invariants: a Plumb Line free miss is two cards on one row or column; a Mason's Square light
+  follows a match and lights two face-down cards at most. The Lodestone's floor limit and gate are held by unit tests
+  and its hall room.
+- **Hall.** `masons-square` and `lodestone` (one pair per suit on a 4x2 board, since a match pops same-suit cards), and
+  `compass-needle-zone`. The Plumb Line is held back, so its block names where it is checked
+  (`relic-pool-wayfinding.test.ts`).
+
+**Relic value** (`yarn soak --relic-value --include-held --relics=compass_needle,plumb_line,masons_square,lodestone
+--choice=off`, 200 paired seeds, cap 60; floors gained when gifted at the first stop with the store off; base 31337 /
+base 777001; store off: average 11.71 / 11.45 floors, careful 19.15 / 19.35):
+
+| Relic | informed-average | informed-careful | Pooled | R9 (median payback, average / careful) |
+|---|---|---|---|---|
+| Compass Needle (re-measure) | +1.88 [1.20, 2.57] / +2.07 [1.40, 2.78] | +4.60 [3.10, 6.18] / +3.50 [1.80, 5.25] | +3.24 / +2.78 | 1 / 1, paid 100%: pass |
+| Plumb Line | +2.33 [1.66, 3.04] / +2.08 [1.49, 2.69] | +5.57 [3.94, 7.23] / +4.16 [2.74, 5.67] | +3.95 / +3.12 | 3 / 4, paid 99-100%: FAIL |
+| Mason's Square | +2.15 [1.43, 2.92] / +2.32 [1.51, 3.16] | +4.13 [2.44, 5.86] / +3.15 [1.44, 4.92] | +3.14 / +2.73 | 1 / 1, paid 100%: pass |
+| Lodestone | +1.32 [0.61, 2.06] / +1.53 [0.81, 2.23] | +1.08 [-0.38, 2.58] / +0.74 [-0.91, 2.35] (useless) | +1.20 [0.42, 2.02] / +1.14 [0.21, 2.01] | 2 / 2, paid 100%: pass |
+
+**Store ablation** (`yarn soak --ablate-store [--pick-shares | --ready=<id>]`, 200 paired seeds, the two informed
+players; base 31337 / base 1000003). Store on minus store off, floors. The store-off arm is the same run, seed by seed, in
+every configuration (11.71 / 11.73 average, 19.15 / 18.70 careful), so a row's difference from another is the paired
+difference of their store-on runs. 0 invariant violations in every run.
+
+| Shelf | informed-average | informed-careful |
+|---|---|---|
+| without the Needle (N = 21) | +4.29 [3.42, 5.22] / +4.61 [3.68, 5.57] | +10.50 [8.58, 12.43] / +10.52 [8.62, 12.44] |
+| rules 118 shelf, the Needle on it (N = 22) | +6.01 [4.94, 7.10] / +5.15 [4.17, 6.20] | +11.60 [9.48, 13.64] / +10.52 [8.64, 12.43] |
+| + Mason's Square (N = 23) | +5.59 [4.55, 6.67] / +6.29 [5.14, 7.46] | +11.80 [9.80, 13.81] / +11.29 [9.32, 13.31] |
+| + Lodestone (N = 23) | +5.54 [4.47, 6.66] / +5.83 [4.67, 7.04] | +10.79 [8.87, 12.70] / +10.99 [9.06, 12.94] |
+| + both (N = 24) | +5.92 [4.85, 7.06] / +5.29 [4.18, 6.47] | +10.54 [8.60, 12.53] / +11.10 [9.14, 13.14] |
+
+**Pick share** (R14, first purchases in the `normal` arm; bar 1/(2N) to 25%: 2.27% at N = 22, 2.17% at 23, 2.08% at 24):
+
+| Readied | Compass Needle | Mason's Square | Lodestone |
+|---|---|---|---|
+| the Needle alone | 7% / 8% (average), 7% / 7% (careful) | - | - |
+| + Mason's Square | 8% / 8%, 7% / 7% | 7% / 7%, 6% / 6% | - |
+| + Lodestone | 8% / 9%, 8% / 7% | - | 7% / 7%, 6% / 7% |
+| + both | 7% / 7%, 7% / 6% | 8% / 6%, 7% / 6% | 6% / 7%, 6% / 6% |
+
+**Decision: Mason's Square and the Lodestone go on the shelf, the Needle stays, the Plumb Line is built and held back.
+The shelf grows from 22 to 24 at rules 118.**
+
+- **Compass Needle: still passes at 118** with the Zone fix: it gains floors for both players on both bases, pays back in
+  a median 1 floor, and readied against the shelf without it the store's gain rose (+6.01 / +5.15 against +4.29 / +4.61
+  for the average player) at 7-9% of first purchases.
+- **Mason's Square: passes.** It gains floors for both players on both bases, pays back in a median 1 floor, keeps the
+  store's gain within the shelf's interval on both bases, and takes 6-8% of first purchases.
+- **Lodestone: passes pooled, with a caveat the owner can reverse.** R7 is judged pooled (the rules-113 note: "R7 holds
+  pooled, not for each player"), and pooled it gains +1.20 / +1.14 floors with both intervals above zero; the average
+  player gains on both bases. The careful player's intervals reach zero on both bases (flagged useless): it misses
+  rarely and knows most partners already. Readied, the careful player's store gain on base 31337 is 0.81 floors under
+  the shelf's (1.06 with both readied), inside the shelf's interval; on base 1000003 it is 0.47 over. It pays back in a
+  median 2 floors (R9: 2) and takes 6-7% of first purchases. If the owner wants R7 per player, unready it
+  (`WAYFINDING_POOL_READY`) and move its hall room's walks to `checkedElsewhere`.
+- **Plumb Line: fails R9.** It gains the most floors of the three, but its first free miss falls a median 3 (average)
+  or 4 (careful) floors after the stop (R9: 2). It stays built, held back, like the Scout's
+  Cord. Its numbers are in its block's ledger note.
+- **On the shelf.** Both have paintings for the stop (ST-7) from the local Z-Image-Turbo (`relics.zimage.manifest.json`,
+  seeds 71220 and 71230, take c01 of each in `relics.zimage.picks.json`). The rules bump reseeds every floor schedule,
+  so the ledger notes that quote the census got a rules-118 line each.
+- **Survival.** `yarn gate:warden-reach` passes at rules 118 (10% misses: median floor 40, 98 Warden clears, 0 fell; 15%:
+  median 40, 74 cleared, 3 fell).
+- **Reproduce.**
+
+  ```
+  yarn soak --relic-value --include-held --relics=compass_needle,plumb_line,masons_square,lodestone --choice=off --seeds=200 --seed-base=<31337|777001> --players=informed-average,informed-careful
+  yarn soak --ablate-store --seeds=200 --jobs=6 --seed-base=<31337|1000003> [--pick-shares | --ready=masons_square | --ready=lodestone | --ready=masons_square,lodestone]
+  ```
+
+  The ablations ran from two frozen copies of the tree: one with `WAYFINDING_POOL_READY` empty (the shelf without the
+  Needle, and `--ready=compass_needle`), one with it `['compass_needle']` (the rest). Each run took 3-4 minutes at 6
+  jobs, with the VM's load average 20-30.

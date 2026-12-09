@@ -75,7 +75,11 @@ export const RELIC_RARITY: Readonly<Partial<Record<RelicId, { rarity: RelicRarit
     clean_sweep: { rarity: 'common', why: 'Gold for a clean floor: a small purse for careful play.' },
     // Rules 117 (`relic-pool-wayfinding.ts`).
     compass_needle: { rarity: 'common', why: 'A light keyed to where the player opens a turn: the partner, when the board’s lines put it there.' },
-    scouts_cord: { rarity: 'common', why: 'Free misses while a floor is being scouted: a plain mercy piece with a choice in it.' }
+    scouts_cord: { rarity: 'common', why: 'Free misses while a floor is being scouted: a plain mercy piece with a choice in it.' },
+    // Rules 118 (`relic-pool-wayfinding.ts`).
+    plumb_line: { rarity: 'common', why: 'Free misses for a guess made along the first card’s row or column: a mercy piece that asks where to guess.' },
+    masons_square: { rarity: 'common', why: 'Two cards shown on every match, where the board’s geometry puts them: a sight piece for the whole floor.' },
+    lodestone: { rarity: 'common', why: 'A miss turned into a partner shown for a card the player picks: a sight piece that answers a mistake.' }
 };
 
 /**
@@ -145,7 +149,10 @@ export const RELIC_WORKS_WITH: Readonly<Partial<Record<RelicId, readonly RelicTa
     mend_thread: ['mercy'],
     clean_sweep: ['combo', 'hoard'],
     compass_needle: ['sight'],
-    scouts_cord: ['mercy']
+    scouts_cord: ['mercy'],
+    plumb_line: ['mercy'],
+    masons_square: ['sight'],
+    lodestone: ['sight', 'mercy']
 };
 
 /** The held relic `id` works with first, in the order the run holds them, or null. A held relic works with none: it is not offered. */

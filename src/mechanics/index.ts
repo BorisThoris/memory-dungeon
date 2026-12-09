@@ -46,9 +46,11 @@ import keeper from './keeper/mechanic';
 import lanternLight from './lantern_light/mechanic';
 import layers from './layers/mechanic';
 import learnedRule from './learned_rule/mechanic';
+import lodestone from './lodestone/mechanic';
 import lookingGlass from './looking_glass/mechanic';
 import magpieThief from './magpie_thief/mechanic';
 import masks from './masks/mechanic';
+import masonsSquare from './masons_square/mechanic';
 import matchRule from './match_rule/mechanic';
 import memorize from './memorize/mechanic';
 import meteorCharge from './meteor_charge/mechanic';
@@ -59,6 +61,7 @@ import nBackAnchor from './n_back_anchor/mechanic';
 import peek from './peek/mechanic';
 import peekCharge from './peek_charge/mechanic';
 import pin from './pin/mechanic';
+import plumbLine from './plumb_line/mechanic';
 import rarityRanks from './rarity_ranks/mechanic';
 import realmSway from './realm_sway/mechanic';
 import realmTravel from './realm_travel/mechanic';
@@ -100,4 +103,4 @@ import wildMatchToken from './wild_match_token/mechanic';
 import wildRun from './wild_run/mechanic';
 
 /** Every mechanic block, in folder order. */
-export const MECHANIC_BLOCKS: readonly MechanicBlock[] = [boardTurnResolution, bomb, bossReward, buildEvaluation, cartographer, carve, chainChunkFever, cleanup, colossus, comboHeatPerks, compassNeedle, conduit, contractLoadout, crucibleCharge, curio, decidingRelics, depths, dread, dreadComposition, echo, elementAlchemy, elementGroups, elementResonance, endlessRent, featuredStreak, flashPair, flashPairCharge, floorClear, flurry, fold, gambit, gambitToken, gameplayCommands, gameplayHud, gameplayReplay, gold, heavy, hold, hourglassPair, ignitionZone, inscribe, keeper, lanternLight, layers, learnedRule, lookingGlass, magpieThief, masks, matchRule, memorize, meteorCharge, meteorShard, missBank, mutatorLoadout, nBackAnchor, peek, peekCharge, pin, rarityRanks, realmSway, realmTravel, realmWeather, regionShuffle, regionShuffleCharge, relicEvolutions, relics, reprise, restlessFloor, runFlow, runSetup, runSummary, scoreAndRewards, scoreGlint, scoutsCord, sessionTracking, shuffle, shuffleCharge, skittishCards, sleepers, softlockFairness, spiral, stasis, stillBellCharge, storeStop, stormGlassCharge, sweep, tileSwap, turncoatPair, undoCharge, undoResolve, voidSpew, wanderers, warden, wildJokerTile, wildMatch, wildMatchToken, wildRun];
+export const MECHANIC_BLOCKS: readonly MechanicBlock[] = [boardTurnResolution, bomb, bossReward, buildEvaluation, cartographer, carve, chainChunkFever, cleanup, colossus, comboHeatPerks, compassNeedle, conduit, contractLoadout, crucibleCharge, curio, decidingRelics, depths, dread, dreadComposition, echo, elementAlchemy, elementGroups, elementResonance, endlessRent, featuredStreak, flashPair, flashPairCharge, floorClear, flurry, fold, gambit, gambitToken, gameplayCommands, gameplayHud, gameplayReplay, gold, heavy, hold, hourglassPair, ignitionZone, inscribe, keeper, lanternLight, layers, learnedRule, lodestone, lookingGlass, magpieThief, masks, masonsSquare, matchRule, memorize, meteorCharge, meteorShard, missBank, mutatorLoadout, nBackAnchor, peek, peekCharge, pin, plumbLine, rarityRanks, realmSway, realmTravel, realmWeather, regionShuffle, regionShuffleCharge, relicEvolutions, relics, reprise, restlessFloor, runFlow, runSetup, runSummary, scoreAndRewards, scoreGlint, scoutsCord, sessionTracking, shuffle, shuffleCharge, skittishCards, sleepers, softlockFairness, spiral, stasis, stillBellCharge, storeStop, stormGlassCharge, sweep, tileSwap, turncoatPair, undoCharge, undoResolve, voidSpew, wanderers, warden, wildJokerTile, wildMatch, wildMatchToken, wildRun];

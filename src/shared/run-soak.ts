@@ -20,7 +20,7 @@ import { longLookMissesFrom110, RELIC_REWORK_FROM, relicShelvedAt } from './reli
 import { dialMaxLives, MOSS_HEART_LIVES, SECOND_WIND_FREE_MISSES, tideHeartFreeMisses } from './relic-decide-rules';
 import { clearedOnStreak, GAMBLERS_PURSE_LIVES, gamblersPurseExtraCost, relicStreak, streakRelicOffered, TIDE_HEART_PAIRS_SHOWN } from './relic-streak-rules';
 import { poolFloorLimits, poolRelicLive, RELIC_POOL_FAMILY, RELIC_POOL_READY } from './relic-pool-rules';
-import { scoutsCordOpen } from './relic-pool-wayfinding';
+import { lodestoneArmed, plumbLineOpen, scoutsCordOpen, shareRowOrColumn } from './relic-pool-wayfinding';
 import { boardPoolLit, chalkMarkedTileIds } from './relic-pool-board';
 import { BLOOD_PRICE_GOLD, CLEAN_SWEEP_GOLD, HOT_STREAK_MATCH_GOLD, HOT_STREAK_MISS_GOLD, MEND_THREAD_LIVES } from './relic-pool-risk';
 import { runChainTier } from './chain-tier-rules';
@@ -2009,7 +2009,8 @@ export const soakRun = ({
     const informedFirst = (board: BoardState, pool: readonly Tile[], wanted: readonly Tile[]): Tile => {
         const wantedIds = new Set(wanted.map((tile) => tile.id));
         // Rules 117: holding the Scout's Cord, it scouts while the Cord forgives (no pair gone yet), leaving known pairs for later.
-        const scouting = poolRelicLive(run, 'scouts_cord') && scoutsCordOpen(run) && pool.some((tile) => !memory!.holds(board, tile.id));
+        // Rules 118: with the Lodestone armed by a miss, it opens on a card it does not know, so the light shows a partner it needs.
+        const scouting = ((poolRelicLive(run, 'scouts_cord') && scoutsCordOpen(run)) || (poolRelicLive(run, 'lodestone') && lodestoneArmed(run))) && pool.some((tile) => !memory!.holds(board, tile.id));
         const pairs = scouting ? [] : memory!.knownPairs(board, pool);
         if (pairs.length > 0) {
             const preferred = pairs.filter(([a, b]) => wantedIds.has(a.id) || wantedIds.has(b.id));
@@ -2034,7 +2035,10 @@ export const soakRun = ({
             return known;
         }
         const unknown = rest.filter((tile) => !memory!.holds(board, tile.id));
-        const guess = unknown.length > 0 ? pick(unknown) : rest.length > 0 ? pick(rest) : undefined;
+        // Rules 118: holding the Plumb Line with a free miss left, it guesses along the first card's row or column.
+        const firstCell = board.tiles.findIndex((tile) => tile.id === first.id);
+        const lined = poolRelicLive(run, 'plumb_line') && plumbLineOpen(run) ? unknown.filter((tile) => shareRowOrColumn(board, firstCell, board.tiles.findIndex((cell) => cell.id === tile.id))) : [];
+        const guess = lined.length > 0 ? pick(lined) : unknown.length > 0 ? pick(unknown) : rest.length > 0 ? pick(rest) : undefined;
         report.guessTurns += 1;
         if (guess && guess.pairKey === first.pairKey) report.guessMatches += 1;
         return guess;

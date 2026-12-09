@@ -3,13 +3,13 @@
   "generator": "scripts/ai-repo-model.mjs",
   "repository": {
     "name": "memory-dungeon",
-    "trackedFileCount": 3819,
-    "codeFileCount": 1621,
-    "exportedSymbolCount": 5318,
+    "trackedFileCount": 3828,
+    "codeFileCount": 1628,
+    "exportedSymbolCount": 5333,
     "contentItemCount": 16,
-    "mechanicCount": 97,
-    "stateFieldCount": 182,
-    "relationshipCount": 14949
+    "mechanicCount": 100,
+    "stateFieldCount": 184,
+    "relationshipCount": 15038
   },
   "inventory": [
     {
@@ -843,8 +843,8 @@
     {
       "path": "docs/gameplay/GAMEPLAY_MECHANICS_CATALOG.auto-appendix.md",
       "category": "documentation",
-      "bytes": 150851,
-      "sha256": "2df49b85103d68bbb13dc59fa9e9652d534db53acda5197a647b5ef4d5e5c199"
+      "bytes": 155864,
+      "sha256": "3cbd0ad11401002a33c03893a750f5acfa5539b831199a0ba894f32afaba69c0"
     },
     {
       "path": "docs/gameplay/GAMEPLAY_MECHANICS_CATALOG.md",
@@ -1353,8 +1353,8 @@
     {
       "path": "docs/product/COMPETITOR_GAPS_2026-12-08.md",
       "category": "documentation",
-      "bytes": 13838,
-      "sha256": "2d762aaeac7bebf2d8d8125e4cb14de3873a5ee28dde3bd3946f12b8d236b83d"
+      "bytes": 14522,
+      "sha256": "7936082d64144b4604fc280750da03567ec8b71e8b145b0f70bc0c30d15ab936"
     },
     {
       "path": "docs/product/COMPLETE_PRODUCT_DEFINITION_OF_DONE.md",
@@ -1467,8 +1467,8 @@
     {
       "path": "docs/product/STORE_TRAITS_REDESIGN_2026-11-27.md",
       "category": "documentation",
-      "bytes": 73864,
-      "sha256": "12f64c8d39579a3a95f927f63a444bffebf1a0607674b68600aa83a2b9eca277"
+      "bytes": 82920,
+      "sha256": "fc4767276b7ce939abe8a8a3fd68d88ca2a7ad9332182a24ce39e136d047dbab"
     },
     {
       "path": "docs/product/TASK_RECONCILIATION_2026-10-22.md",
@@ -2668,13 +2668,13 @@
       "path": "docs/system-diagrams/AUDIT.md",
       "category": "documentation",
       "bytes": 10620,
-      "sha256": "389e44cb51bab75577d4ac2c66213af44387819fc0dd1c51e9e9c1360b949b10"
+      "sha256": "7b2c1b56f623e28e1b6cf77873735b41e1620bff629d7330f077921f9a9913ac"
     },
     {
       "path": "docs/system-diagrams/README.md",
       "category": "documentation",
-      "bytes": 33563,
-      "sha256": "69ac95bcb6677846a991106f6ce5d74894ea35d6046f85826ff493a7cfe012c1"
+      "bytes": 33564,
+      "sha256": "9bc400281730e766df183505c988bef7a0d7fad0780f8de9b462810a8adc3579"
     },
     {
       "path": "docs/THESIS_THE_ADDICTIVE_LOOP.md",
@@ -5517,14 +5517,14 @@
     {
       "path": "scripts/card-pipeline/relics.zimage.manifest.json",
       "category": "script",
-      "bytes": 13309,
-      "sha256": "a62d719cc9550442ff789ffd96165b583bb33695f01239a4eb34dd888071d0ea"
+      "bytes": 14549,
+      "sha256": "3d097adf19d350ca41e6ebade50f368b5c9848a28bb742f292db2c57287b9579"
     },
     {
       "path": "scripts/card-pipeline/relics.zimage.picks.json",
       "category": "script",
-      "bytes": 951,
-      "sha256": "90cb627671c17759ba4e52918901cf0b27bf85e0836d12fc779324c5f4442e00"
+      "bytes": 1011,
+      "sha256": "affbd309a786bf95f9c552062a9083479e1612764a50d2f821ac6e49f472262a"
     },
     {
       "path": "scripts/card-pipeline/requirements-local-card-backs.txt",
@@ -5817,8 +5817,8 @@
     {
       "path": "scripts/i18n/sources.json",
       "category": "script",
-      "bytes": 257621,
-      "sha256": "457e024efd7b056072654b17e2d88755d9ee644cfe809ae81631c29bcd165351"
+      "bytes": 258080,
+      "sha256": "518630e4934d6851d83f0c160bc71d73d9617c635709e1f6e9e0603249ee22b0"
     },
     {
       "path": "scripts/mechanic-accountability.ts",
@@ -6459,44 +6459,44 @@
     {
       "path": "src/locales/de.json",
       "category": "source",
-      "bytes": 411003,
-      "sha256": "b6149951bf8862ad910f387620affa2356cb1316aae9189b3c3c4c7367da09f6"
+      "bytes": 411788,
+      "sha256": "c2ac384aebf8a0ff0cfff4b946c78833690b247af8fc2b5e84614bef7fb888f0"
     },
     {
       "path": "src/locales/en.json",
       "category": "source",
-      "bytes": 378993,
-      "sha256": "f9395e9e851629cd08830523bfa461395f9b64d9d81617d7bd41e8873ccb9e05"
+      "bytes": 379707,
+      "sha256": "b92459bc6b2c1dc948b17fd80046ce6d62f4d336e115c1e439f2ae4e7430900f"
     },
     {
       "path": "src/locales/es.json",
       "category": "source",
-      "bytes": 412985,
-      "sha256": "bbd866556fa6b139b9df17e3118933badf70b197466490a8607cc057e76faf64"
+      "bytes": 413770,
+      "sha256": "eb02957b98d9a5d0e7615467c5555510b1ac400f70d6d23ec5a6dc62e1c15082"
     },
     {
       "path": "src/locales/fr.json",
       "category": "source",
-      "bytes": 422132,
-      "sha256": "57b3f4b50816f074a416d4e617087d9f0698af3db7d58062f827f7816845302d"
+      "bytes": 422926,
+      "sha256": "21641d9035f6f91ea76e36f5cf59a72360f8a921ee80a92b7f60d212d03735a3"
     },
     {
       "path": "src/locales/pt-BR.json",
       "category": "source",
-      "bytes": 410989,
-      "sha256": "eeb9c3f865e90a8644cda817c746cd82f10b1b756dcf0fa99dd7618ff875d9da"
+      "bytes": 411775,
+      "sha256": "0e59e9c2bf35d9e9f299be36bc6bf8e61bda689a3f2cf8a0c218fdf69f6fea1d"
     },
     {
       "path": "src/locales/ru.json",
       "category": "source",
-      "bytes": 545500,
-      "sha256": "328373a1fb2327e2e4632e6974db7b9698a9d88492db5c1ebc83998a6dfb31bf"
+      "bytes": 546593,
+      "sha256": "850c2be726274ba4c83d49d6d24bb1389efd11ea93e5563936080ad39f53e9e3"
     },
     {
       "path": "src/locales/zh-Hans.json",
       "category": "source",
-      "bytes": 376520,
-      "sha256": "1121b6749d8ebf827c3380e33920b0321d08e26aeb4777c40d9626edce88a03b"
+      "bytes": 377233,
+      "sha256": "3cb2c6384284bd9918e74683560c1fee82c07db49618a7496d7dd5a37f3889ea"
     },
     {
       "path": "src/main/app-protocol.test.ts",
@@ -6729,8 +6729,8 @@
     {
       "path": "src/mechanics/board_turn_resolution/mechanic.ts",
       "category": "source",
-      "bytes": 7926,
-      "sha256": "c28ea236c01266de11d2c222670099631604c88afa88c7c8e80e1ead14a4e953"
+      "bytes": 8005,
+      "sha256": "cb907ac210325757e496b3977ec024d1c03042b1691bd121cddf566aadb59f31"
     },
     {
       "path": "src/mechanics/bomb/hall.ts",
@@ -6789,8 +6789,8 @@
     {
       "path": "src/mechanics/chain_chunk_fever/mechanic.ts",
       "category": "source",
-      "bytes": 15667,
-      "sha256": "3adeb0dfdefb1a3005fa72fa8c0f7e6c58f58edaad9dd2145a89799a7f3bbbc7"
+      "bytes": 15746,
+      "sha256": "12447f2a1e25261d320105e37edf215934f7f6004857854b47e6a6b80c76d4d2"
     },
     {
       "path": "src/mechanics/cleanup/hall.ts",
@@ -6801,8 +6801,8 @@
     {
       "path": "src/mechanics/cleanup/mechanic.ts",
       "category": "source",
-      "bytes": 6652,
-      "sha256": "531ba80e2ee407358963e089bdb905cfb5a860d19daec7ba57fce4e7808e4792"
+      "bytes": 6731,
+      "sha256": "0180650364f238ec411dae5f16246d2cddbad076ca870ffd9db376b00db0e80e"
     },
     {
       "path": "src/mechanics/colossus/hall.ts",
@@ -6825,26 +6825,26 @@
     {
       "path": "src/mechanics/compass_needle/hall.ts",
       "category": "source",
-      "bytes": 4178,
-      "sha256": "cfb665cc92301019fc44138de2b6889ea9b08cf3d38db63ccad4add0b72a59d2"
+      "bytes": 6595,
+      "sha256": "73a85acfd660d9cba846095db3adb7702c982871d7a9e4acaf2df062de069350"
     },
     {
       "path": "src/mechanics/compass_needle/mechanic.ts",
       "category": "source",
-      "bytes": 3382,
-      "sha256": "33c608a7c5d22dd5d48e58517e795e32f8eeebbb1a0c32911aa5581376ea5887"
+      "bytes": 4181,
+      "sha256": "831cfadabbd08e704d4903ba91d1eb03b2002893abb3f38773058f41ff634f52"
     },
     {
       "path": "src/mechanics/compass_needle/soak.ts",
       "category": "source",
-      "bytes": 1514,
-      "sha256": "832aef58cc94befe6351a5356efa0e9ce5ce44f0d99cd3bcf5383b4385a22386"
+      "bytes": 1838,
+      "sha256": "3352139f6f610a27b37a1e06233d4d0628c4e51f8b681e63b477179c74338ff3"
     },
     {
       "path": "src/mechanics/conduit/mechanic.ts",
       "category": "source",
-      "bytes": 6384,
-      "sha256": "dfc1f7aeb26879f54573bd76327bb86ac123f4ae0d3a5daed8012fa639885028"
+      "bytes": 6463,
+      "sha256": "1e899d57e0047e1865e036f89ffa5add923181f7d3c7eb2bef3de594cef78379"
     },
     {
       "path": "src/mechanics/contract_loadout/mechanic.ts",
@@ -6891,8 +6891,8 @@
     {
       "path": "src/mechanics/dread_composition/mechanic.ts",
       "category": "source",
-      "bytes": 3006,
-      "sha256": "ec9d6b7bbf7df423cbeb44538d79b144dfffc33cd6a5a5b3aef0ad75db58eaaa"
+      "bytes": 3085,
+      "sha256": "01ed938eb03184c6372e890563d140f467568eee0380227724ff9072ebc2eb35"
     },
     {
       "path": "src/mechanics/dread/hall.ts",
@@ -6903,14 +6903,14 @@
     {
       "path": "src/mechanics/dread/mechanic.ts",
       "category": "source",
-      "bytes": 2780,
-      "sha256": "5b96cd7971031a5bf5f9ff6e65776c6a641020ed7fef164cacad6cfcd91df317"
+      "bytes": 2859,
+      "sha256": "4229472927f4b52493a28526aa9dedfd59b7ad7e84ac07a87ef016f4fa26fe6a"
     },
     {
       "path": "src/mechanics/echo/mechanic.ts",
       "category": "source",
-      "bytes": 6608,
-      "sha256": "9d2912aebb39233e69aed04b0e344ee25145961471a3462b193d8e6045e5d1d2"
+      "bytes": 6687,
+      "sha256": "f0c8c5d901bad0dd7ed0719a8136eed778461e040e5aa34f885a0bfb92643898"
     },
     {
       "path": "src/mechanics/element_alchemy/mechanic.ts",
@@ -7053,14 +7053,14 @@
     {
       "path": "src/mechanics/hall-index.ts",
       "category": "source",
-      "bytes": 5626,
-      "sha256": "2a37c85ac4c3d200d843758d149b6cada553ab6d5f284594c02d3282e6826df2"
+      "bytes": 5902,
+      "sha256": "249f870d9c6eba57bf7a378572c66ba3384f43c397bca3d0f1bba0d8ed2a4e75"
     },
     {
       "path": "src/mechanics/heavy/mechanic.ts",
       "category": "source",
-      "bytes": 6093,
-      "sha256": "fa7c366308bec7f531af9a4ac851520ca1cfbb6aa8f485592b53c99bd5385677"
+      "bytes": 6172,
+      "sha256": "78a8c3ef416355ddb733a7bec617de6fc840c655295710f3d6019036855a1afa"
     },
     {
       "path": "src/mechanics/hold/hall.ts",
@@ -7071,8 +7071,8 @@
     {
       "path": "src/mechanics/hold/mechanic.ts",
       "category": "source",
-      "bytes": 4758,
-      "sha256": "c867ac8f3baaaa8dd7eb677159b045d23dee98d4469b3443ebc5530904201f53"
+      "bytes": 4837,
+      "sha256": "ebb9f688f37589a4761c7a71fbdd61e51420719c47b78e26afa707f8b3dfb7ab"
     },
     {
       "path": "src/mechanics/hourglass_pair/hall.ts",
@@ -7089,14 +7089,14 @@
     {
       "path": "src/mechanics/ignition_zone/mechanic.ts",
       "category": "source",
-      "bytes": 5288,
-      "sha256": "0c9d51b21ab348765eed6c28385e8fa2fc9e0ecd33c30ad9e66b54f1bdf92943"
+      "bytes": 5317,
+      "sha256": "e698b5ad889498b8d0cd366f7637b3d0ef8ceb84eff3e785f87db3dd6bbfa419"
     },
     {
       "path": "src/mechanics/index.ts",
       "category": "source",
-      "bytes": 6233,
-      "sha256": "b4fe500947947697c83dfb3535b0514fd25431e5878b43705e33b75c0a948ea2"
+      "bytes": 6415,
+      "sha256": "b6f2ea0b5ef480c23c5194de2590250cffeb3eac55efd0ca0734c6cc7a6340f2"
     },
     {
       "path": "src/mechanics/inscribe/mechanic.ts",
@@ -7147,10 +7147,22 @@
       "sha256": "378d8796e3aa7a17a0f7dacfeb3a60d08864fe49d90c1ea68f409231885fc4f7"
     },
     {
+      "path": "src/mechanics/lodestone/hall.ts",
+      "category": "source",
+      "bytes": 3288,
+      "sha256": "86b70e10902ae308f7734013f204a4644af00caa70801b40e52f161254a7da04"
+    },
+    {
+      "path": "src/mechanics/lodestone/mechanic.ts",
+      "category": "source",
+      "bytes": 3719,
+      "sha256": "08f6e17952888ff53637b108d95f9e887279ebf1dfd6bbaae650bbdfdb9f8715"
+    },
+    {
       "path": "src/mechanics/looking_glass/mechanic.ts",
       "category": "source",
-      "bytes": 5240,
-      "sha256": "919f19a9533a7e9775f8a5d940ca35d93fbdcc05981a966bc98fe2fcb2be5c5a"
+      "bytes": 5319,
+      "sha256": "bc047c1fa1b976255330b6fc2da53a9f38784abab65314b2099d6619f6d16f68"
     },
     {
       "path": "src/mechanics/magpie_thief/hall.ts",
@@ -7173,8 +7185,26 @@
     {
       "path": "src/mechanics/masks/mechanic.ts",
       "category": "source",
-      "bytes": 4334,
-      "sha256": "ecc427c2142084471fa904db233a3a372aaba6795124360df37a519748cbc91f"
+      "bytes": 4413,
+      "sha256": "4209ca3775ed6424708e5b9ec4525ddcdadcf183f1b5851d5947393587f9901c"
+    },
+    {
+      "path": "src/mechanics/masons_square/hall.ts",
+      "category": "source",
+      "bytes": 2898,
+      "sha256": "810a8e6abb609e99c96aabeaae7e220f9fa4c11c34d50094e77b845af2b322e0"
+    },
+    {
+      "path": "src/mechanics/masons_square/mechanic.ts",
+      "category": "source",
+      "bytes": 3498,
+      "sha256": "89d2f94dbaddd811c11d1b4d9cdbe8a6f2b1d38b2e9f39aa05b9b7b6fe15de60"
+    },
+    {
+      "path": "src/mechanics/masons_square/soak.ts",
+      "category": "source",
+      "bytes": 2095,
+      "sha256": "2fc2ede8f506ce351aab79e7837d97815b75dea141fa436672274a6dd1797b9d"
     },
     {
       "path": "src/mechanics/match_rule/hall.ts",
@@ -7251,8 +7281,20 @@
     {
       "path": "src/mechanics/pin/mechanic.ts",
       "category": "source",
-      "bytes": 7174,
-      "sha256": "273f4b85c22b2b793db7ef706f4c4dd80334d68d7f0b64436c3413c25ea89324"
+      "bytes": 7253,
+      "sha256": "5e0cb84dca02ac1040c49e762783d43ef95f6bdbe229245b3c729ed37cc82cc2"
+    },
+    {
+      "path": "src/mechanics/plumb_line/mechanic.ts",
+      "category": "source",
+      "bytes": 3537,
+      "sha256": "eb1aec6988f367df8d1d6281a4aaf762e544a13db2b85db613cf412c2919f6a9"
+    },
+    {
+      "path": "src/mechanics/plumb_line/soak.ts",
+      "category": "source",
+      "bytes": 1372,
+      "sha256": "12dcb1103db304214d7c9b312d64136b6b21db9a2ff6533a69db79872cb4069a"
     },
     {
       "path": "src/mechanics/rarity_ranks/mechanic.ts",
@@ -7335,8 +7377,8 @@
     {
       "path": "src/mechanics/restless_floor/mechanic.ts",
       "category": "source",
-      "bytes": 7155,
-      "sha256": "2875aa1c43f4b996e048593f2b214fad09bc5b1b3497dacde9c8117f224009cd"
+      "bytes": 7234,
+      "sha256": "e6c6b8346e8261f671de4e5aee91b10008e6a5616a05686688b7822e03b6fb0b"
     },
     {
       "path": "src/mechanics/run_flow/mechanic.ts",
@@ -7407,8 +7449,8 @@
     {
       "path": "src/mechanics/skittish_cards/mechanic.ts",
       "category": "source",
-      "bytes": 7628,
-      "sha256": "35415fbedc5d99ca23d9d88b3f9b116092eae22b0abeda58ee96f7e22e72a062"
+      "bytes": 7707,
+      "sha256": "cbc2327472de199cf95b159948715e596c21942711aa15b6d9b8be0a5c80a7f3"
     },
     {
       "path": "src/mechanics/sleepers/hall.ts",
@@ -7425,8 +7467,8 @@
     {
       "path": "src/mechanics/soak-index.ts",
       "category": "source",
-      "bytes": 447,
-      "sha256": "0dde18f6bdc828e4e983740841f0a25bfbbc291bc618233d730aaadb905e1735"
+      "bytes": 654,
+      "sha256": "a1d750cbf3f341b0cfdb93a6cc44242a6a99d0b41149f7d07d39779089b0e854"
     },
     {
       "path": "src/mechanics/softlock_fairness/mechanic.ts",
@@ -7449,8 +7491,8 @@
     {
       "path": "src/mechanics/stasis/mechanic.ts",
       "category": "source",
-      "bytes": 6016,
-      "sha256": "4e2199bc815722e512eee6f09f025338dcf1e7dec9e7365a05d2d3d5df9cbee7"
+      "bytes": 6095,
+      "sha256": "3b83439cdd857337b19accb88e7a8508c5f66193bf4fa77fcead1630b0dd3a27"
     },
     {
       "path": "src/mechanics/still_bell_charge/hall.ts",
@@ -7515,8 +7557,8 @@
     {
       "path": "src/mechanics/undo_resolve/mechanic.ts",
       "category": "source",
-      "bytes": 5699,
-      "sha256": "15db46ea1f2a7a6393c274899c895d626bf9fb4ffa13b30277561c0b6a94d0bd"
+      "bytes": 5778,
+      "sha256": "a246ac3a7dc20687a0b80faf1e6afc73f3806f6b8fe4f84772839b322aa8ebb7"
     },
     {
       "path": "src/mechanics/void_spew/mechanic.ts",
@@ -7533,8 +7575,8 @@
     {
       "path": "src/mechanics/wanderers/mechanic.ts",
       "category": "source",
-      "bytes": 5036,
-      "sha256": "898e0d4ca8832ab8bd1b8bb1d6dac9aeea7b3a7da2b10e85ad389054f95d4ac2"
+      "bytes": 5115,
+      "sha256": "e60b9b977c9bcac6ebdc81e2f4a6f21321740d0b426a8a9e198d89f1e046fd62"
     },
     {
       "path": "src/mechanics/warden/hall.ts",
@@ -7647,8 +7689,8 @@
     {
       "path": "src/renderer/assets/ASSET_SOURCES.md",
       "category": "source",
-      "bytes": 22497,
-      "sha256": "b269974ed525bbb27cb23613dcf20d65ecc4d6215624d3dceb677e20f5f5b28d"
+      "bytes": 22564,
+      "sha256": "618f542f098f77fa2935597dd0e9786925742b802a095a1e9c18ec8ddf8158c6"
     },
     {
       "path": "src/renderer/assets/assetDropInReadiness.test.ts",
@@ -10849,10 +10891,22 @@
       "sha256": "2726d9274577551fa6b8975b503605fa94a19e2db30071a3f62210e11fd1dccd"
     },
     {
+      "path": "src/renderer/assets/ui/relics/relic-lodestone.webp",
+      "category": "source",
+      "bytes": 3672,
+      "sha256": "94f93e076a1ea713a03f83c2069a6c910a99e6709374bd4ac8cbadd73d77a181"
+    },
+    {
       "path": "src/renderer/assets/ui/relics/relic-long-look.webp",
       "category": "source",
       "bytes": 2566,
       "sha256": "2662448eb051bd06eef51ff95b469e3d1833c8aa91505798d32e61cd285ffa5d"
+    },
+    {
+      "path": "src/renderer/assets/ui/relics/relic-masons-square.webp",
+      "category": "source",
+      "bytes": 2938,
+      "sha256": "0d5f58fcd3531f7c5a9df0a0e1216bbcb2eb480edaddfc2fc54f107254f91eb4"
     },
     {
       "path": "src/renderer/assets/ui/relics/relic-mend-thread.webp",
@@ -13521,8 +13575,8 @@
     {
       "path": "src/renderer/components/relicPoolGlyphs.tsx",
       "category": "source",
-      "bytes": 4165,
-      "sha256": "3e4182ca04de74d1a3b77a504ebc019b9bd2a378a2495c89d492471fd988b001"
+      "bytes": 4724,
+      "sha256": "f79e303eb0bf74a47cd5e0ebe207fa27631080201d1ec857638a26c85370a2cd"
     },
     {
       "path": "src/renderer/components/RelicTriggerChips.module.css",
@@ -16947,8 +17001,8 @@
     {
       "path": "src/shared/__snapshots__/mechanics-catalog-appendix-builder.test.ts.snap",
       "category": "source",
-      "bytes": 151285,
-      "sha256": "c1dcf78e0bb2524afeb36dec2e656cf4831502428e6e8e92d92778842d0098ed"
+      "bytes": 156318,
+      "sha256": "641887bc3df411be5fbf1065e79c47daeb317ff57809a349992d19ba146f1b97"
     },
     {
       "path": "src/shared/accessibility-targets-audit.test.ts",
@@ -17547,8 +17601,8 @@
     {
       "path": "src/shared/contracts.ts",
       "category": "source",
-      "bytes": 83824,
-      "sha256": "c4f9200075808de409c6f96724c4ce67c28100e3d1f174fd22055587bee6b5a7"
+      "bytes": 84433,
+      "sha256": "bf1c3f00c38a37aa5f8eb9733b4ebe7a5fb40bb15992e09114d6e7ab23402f86"
     },
     {
       "path": "src/shared/control-label-ambiguity.test.ts",
@@ -18237,8 +18291,8 @@
     {
       "path": "src/shared/gameplay-interaction-graph-data.json",
       "category": "source",
-      "bytes": 177763,
-      "sha256": "7709e3550317888ef90b955cf06bbd619d3a70eba0e204eaccdefb5b480e63a9"
+      "bytes": 183336,
+      "sha256": "32935dd6312e6eb04c0e06f9413c9f877a7338c0a50d6685ce48cd97fb305cff"
     },
     {
       "path": "src/shared/gameplay-interaction-graph.test.ts",
@@ -18658,7 +18712,7 @@
       "path": "src/shared/mechanics-encyclopedia.ts",
       "category": "source",
       "bytes": 55672,
-      "sha256": "16fc1591a3cbba12fbbfb564e2b2180f5264f9e75c0c605cc6a1e9dbe06b0d3c"
+      "sha256": "ef1b1d5df7d5f103dd6b48bea39be4694baef9e13f43b7ba7d42ef84fd0cb897"
     },
     {
       "path": "src/shared/memorize-phase-rules.test.ts",
@@ -19245,8 +19299,8 @@
     {
       "path": "src/shared/relic-design-rules.ts",
       "category": "source",
-      "bytes": 7236,
-      "sha256": "8de3a37c9fa1bd5af8e6a2bbcb5bed9b01188b11c299acb1f9d3b83d8fc1c578"
+      "bytes": 7461,
+      "sha256": "7751576f89e89f388a00dffff6970bd28aa21983849b98ccef38bbdc89b45a32"
     },
     {
       "path": "src/shared/relic-evolution-rules.test.ts",
@@ -19305,14 +19359,14 @@
     {
       "path": "src/shared/relic-pool-rules.test.ts",
       "category": "test",
-      "bytes": 14918,
-      "sha256": "68aba91b10cf133fd843bc34d3e0f36e7258884ae4511496af3f969819e4e178"
+      "bytes": 15585,
+      "sha256": "85bdaf5bb4c132730bdd4a3362e14daa88b1be3fb4fbebe854c60fa280a4be5a"
     },
     {
       "path": "src/shared/relic-pool-rules.ts",
       "category": "source",
-      "bytes": 17241,
-      "sha256": "6483165d44d335a96fcb6a9f0d83d5e88e17a634e787213a641d499c00995c1b"
+      "bytes": 18233,
+      "sha256": "f8f5dc1030f78bb44c8b83b43f8d596d4d49f957e8ef50b7ace6b7947a2e61e3"
     },
     {
       "path": "src/shared/relic-pool-trait.test.ts",
@@ -19329,14 +19383,14 @@
     {
       "path": "src/shared/relic-pool-wayfinding.test.ts",
       "category": "test",
-      "bytes": 7365,
-      "sha256": "75a6ad4e01c8f6e7b96deb652f876546f76fb6236e2caa82066facb9bff6883b"
+      "bytes": 13590,
+      "sha256": "2a6bc85674b708f2759246a6946f23e534d017c6bbccb285c572ae903d8d8e40"
     },
     {
       "path": "src/shared/relic-pool-wayfinding.ts",
       "category": "source",
-      "bytes": 6783,
-      "sha256": "fc43dc968db40f8c02349e5124d66624789c8a5185d9db05a5bdda3e384ed1b3"
+      "bytes": 13745,
+      "sha256": "2330269c4c232a6f4a1884724a0b25647b3f8079b81165334a4e6dc5de124a66"
     },
     {
       "path": "src/shared/relic-rework-rules.test.ts",
@@ -19677,8 +19731,8 @@
     {
       "path": "src/shared/run-soak-relics.test.ts",
       "category": "test",
-      "bytes": 26310,
-      "sha256": "9ebf2a0b39530f91685bc574e03932b8c4b31983ebc7186731a7a31be12a97db"
+      "bytes": 26352,
+      "sha256": "d5a23047939a2a04cd6a06b73e59ad4367f079d20af29b12539d25111194b99c"
     },
     {
       "path": "src/shared/run-soak.test.ts",
@@ -19689,8 +19743,8 @@
     {
       "path": "src/shared/run-soak.ts",
       "category": "source",
-      "bytes": 175719,
-      "sha256": "f33392895173d9651778dbffefd4aa0af4213132fe6a70cc2a9163458a5d8d75"
+      "bytes": 176397,
+      "sha256": "3722de81cc96109c5212741771a23722e5444106075680e3a2b390acd5e91d21"
     },
     {
       "path": "src/shared/run-store-rules.test.ts",
@@ -20019,8 +20073,8 @@
     {
       "path": "src/shared/stop-choice-rules.ts",
       "category": "source",
-      "bytes": 18214,
-      "sha256": "f6a4f3a9710d3ff9c703834979defebd16eedc5ea20e85030fdc6ec7966466b6"
+      "bytes": 18811,
+      "sha256": "36b13e4a4ba71f758574672dbc49e2571f06ec63c72dee83cab7f4e7be4788e9"
     },
     {
       "path": "src/shared/store-stock.test.ts",
@@ -20386,7 +20440,7 @@
       "path": "src/shared/version-gate.test.ts",
       "category": "test",
       "bytes": 7364,
-      "sha256": "a9eddf7e2d3646836cac5fa61e9bb4a4058138d231af50b68639d2ddd7c40578"
+      "sha256": "93acfbb87038aa951bcbb91de985e9edc3c36a3c3f1d49779e84a908b82bb0b0"
     },
     {
       "path": "src/shared/version-gate.ts",
@@ -20439,8 +20493,8 @@
     {
       "path": "src/shared/zone-rules.ts",
       "category": "source",
-      "bytes": 11996,
-      "sha256": "80d2017c52af242984ce7dd100edb064b04fa88ff6c161300d0efbb8da5fd914"
+      "bytes": 12311,
+      "sha256": "6cdc832be19dd2fe6ec29d8f778e4a2be6e699c26ba61639a3121e44bca1b1ff"
     },
     {
       "path": "src/test/censusTimeout.ts",
@@ -23829,7 +23883,7 @@
       "path": "src/mechanics/compass_needle/hall.ts",
       "layer": "other",
       "role": "production",
-      "lineCount": 50,
+      "lineCount": 71,
       "imports": [
         "file:src/shared/contracts.ts",
         "file:src/shared/relic-pool-wayfinding.ts",
@@ -23846,7 +23900,7 @@
       "path": "src/mechanics/compass_needle/mechanic.ts",
       "layer": "other",
       "role": "production",
-      "lineCount": 45,
+      "lineCount": 46,
       "imports": [
         "file:src/mechanics/define.ts"
       ],
@@ -23860,7 +23914,7 @@
       "path": "src/mechanics/compass_needle/soak.ts",
       "layer": "other",
       "role": "production",
-      "lineCount": 23,
+      "lineCount": 25,
       "imports": [
         "file:src/shared/relic-pool-wayfinding.ts",
         "file:src/shared/run-soak.ts"
@@ -24405,7 +24459,7 @@
       "path": "src/mechanics/hall-index.ts",
       "layer": "other",
       "role": "production",
-      "lineCount": 87,
+      "lineCount": 91,
       "imports": [
         "file:src/mechanics/bomb/hall.ts",
         "file:src/mechanics/boss_reward/hall.ts",
@@ -24428,8 +24482,10 @@
         "file:src/mechanics/lantern_light/hall.ts",
         "file:src/mechanics/layers/hall.ts",
         "file:src/mechanics/learned_rule/hall.ts",
+        "file:src/mechanics/lodestone/hall.ts",
         "file:src/mechanics/magpie_thief/hall.ts",
         "file:src/mechanics/masks/hall.ts",
+        "file:src/mechanics/masons_square/hall.ts",
         "file:src/mechanics/match_rule/hall.ts",
         "file:src/mechanics/meteor_charge/hall.ts",
         "file:src/mechanics/realm_weather/hall.ts",
@@ -24533,7 +24589,7 @@
       "path": "src/mechanics/ignition_zone/mechanic.ts",
       "layer": "other",
       "role": "production",
-      "lineCount": 99,
+      "lineCount": 100,
       "imports": [
         "file:src/mechanics/define.ts",
         "file:src/shared/i18n.ts"
@@ -24548,7 +24604,7 @@
       "path": "src/mechanics/index.ts",
       "layer": "other",
       "role": "production",
-      "lineCount": 104,
+      "lineCount": 107,
       "imports": [
         "file:src/mechanics/board_turn_resolution/mechanic.ts",
         "file:src/mechanics/bomb/mechanic.ts",
@@ -24596,9 +24652,11 @@
         "file:src/mechanics/lantern_light/mechanic.ts",
         "file:src/mechanics/layers/mechanic.ts",
         "file:src/mechanics/learned_rule/mechanic.ts",
+        "file:src/mechanics/lodestone/mechanic.ts",
         "file:src/mechanics/looking_glass/mechanic.ts",
         "file:src/mechanics/magpie_thief/mechanic.ts",
         "file:src/mechanics/masks/mechanic.ts",
+        "file:src/mechanics/masons_square/mechanic.ts",
         "file:src/mechanics/match_rule/mechanic.ts",
         "file:src/mechanics/memorize/mechanic.ts",
         "file:src/mechanics/meteor_charge/mechanic.ts",
@@ -24609,6 +24667,7 @@
         "file:src/mechanics/peek_charge/mechanic.ts",
         "file:src/mechanics/peek/mechanic.ts",
         "file:src/mechanics/pin/mechanic.ts",
+        "file:src/mechanics/plumb_line/mechanic.ts",
         "file:src/mechanics/rarity_ranks/mechanic.ts",
         "file:src/mechanics/realm_sway/mechanic.ts",
         "file:src/mechanics/realm_travel/mechanic.ts",
@@ -24774,6 +24833,37 @@
       "testedBy": []
     },
     {
+      "id": "file:src/mechanics/lodestone/hall.ts",
+      "path": "src/mechanics/lodestone/hall.ts",
+      "layer": "other",
+      "role": "production",
+      "lineCount": 35,
+      "imports": [
+        "file:src/shared/contracts.ts",
+        "file:src/shared/relic-pool-wayfinding.ts",
+        "file:src/shared/test-hall-kit.ts",
+        "file:src/shared/test-hall-rooms.ts"
+      ],
+      "exports": [
+        "symbol:src/mechanics/lodestone/hall.ts#rooms"
+      ],
+      "testedBy": []
+    },
+    {
+      "id": "file:src/mechanics/lodestone/mechanic.ts",
+      "path": "src/mechanics/lodestone/mechanic.ts",
+      "layer": "other",
+      "role": "production",
+      "lineCount": 44,
+      "imports": [
+        "file:src/mechanics/define.ts"
+      ],
+      "exports": [
+        "symbol:src/mechanics/lodestone/mechanic.ts#default"
+      ],
+      "testedBy": []
+    },
+    {
       "id": "file:src/mechanics/looking_glass/mechanic.ts",
       "path": "src/mechanics/looking_glass/mechanic.ts",
       "layer": "other",
@@ -24844,6 +24934,51 @@
       ],
       "exports": [
         "symbol:src/mechanics/masks/mechanic.ts#default"
+      ],
+      "testedBy": []
+    },
+    {
+      "id": "file:src/mechanics/masons_square/hall.ts",
+      "path": "src/mechanics/masons_square/hall.ts",
+      "layer": "other",
+      "role": "production",
+      "lineCount": 36,
+      "imports": [
+        "file:src/shared/contracts.ts",
+        "file:src/shared/relic-pool-wayfinding.ts",
+        "file:src/shared/test-hall-kit.ts",
+        "file:src/shared/test-hall-rooms.ts"
+      ],
+      "exports": [
+        "symbol:src/mechanics/masons_square/hall.ts#rooms"
+      ],
+      "testedBy": []
+    },
+    {
+      "id": "file:src/mechanics/masons_square/mechanic.ts",
+      "path": "src/mechanics/masons_square/mechanic.ts",
+      "layer": "other",
+      "role": "production",
+      "lineCount": 45,
+      "imports": [
+        "file:src/mechanics/define.ts"
+      ],
+      "exports": [
+        "symbol:src/mechanics/masons_square/mechanic.ts#default"
+      ],
+      "testedBy": []
+    },
+    {
+      "id": "file:src/mechanics/masons_square/soak.ts",
+      "path": "src/mechanics/masons_square/soak.ts",
+      "layer": "other",
+      "role": "production",
+      "lineCount": 28,
+      "imports": [
+        "file:src/shared/run-soak.ts"
+      ],
+      "exports": [
+        "symbol:src/mechanics/masons_square/soak.ts#invariants"
       ],
       "testedBy": []
     },
@@ -25034,6 +25169,35 @@
       ],
       "exports": [
         "symbol:src/mechanics/pin/mechanic.ts#default"
+      ],
+      "testedBy": []
+    },
+    {
+      "id": "file:src/mechanics/plumb_line/mechanic.ts",
+      "path": "src/mechanics/plumb_line/mechanic.ts",
+      "layer": "other",
+      "role": "production",
+      "lineCount": 45,
+      "imports": [
+        "file:src/mechanics/define.ts"
+      ],
+      "exports": [
+        "symbol:src/mechanics/plumb_line/mechanic.ts#default"
+      ],
+      "testedBy": []
+    },
+    {
+      "id": "file:src/mechanics/plumb_line/soak.ts",
+      "path": "src/mechanics/plumb_line/soak.ts",
+      "layer": "other",
+      "role": "production",
+      "lineCount": 23,
+      "imports": [
+        "file:src/shared/relic-pool-wayfinding.ts",
+        "file:src/shared/run-soak.ts"
+      ],
+      "exports": [
+        "symbol:src/mechanics/plumb_line/soak.ts#invariants"
       ],
       "testedBy": []
     },
@@ -25451,9 +25615,11 @@
       "path": "src/mechanics/soak-index.ts",
       "layer": "other",
       "role": "production",
-      "lineCount": 10,
+      "lineCount": 14,
       "imports": [
         "file:src/mechanics/compass_needle/soak.ts",
+        "file:src/mechanics/masons_square/soak.ts",
+        "file:src/mechanics/plumb_line/soak.ts",
         "file:src/shared/run-soak.ts"
       ],
       "exports": [
@@ -31857,7 +32023,7 @@
       "path": "src/renderer/components/relicPoolGlyphs.tsx",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 55,
+      "lineCount": 59,
       "imports": [
         "file:src/shared/relic-pool-rules.ts"
       ],
@@ -43806,7 +43972,7 @@
       "path": "src/shared/contracts.ts",
       "layer": "shared",
       "role": "production",
-      "lineCount": 1642,
+      "lineCount": 1650,
       "imports": [
         "file:src/shared/board-fold-rules.ts",
         "file:src/shared/elemental-loot-rules.ts",
@@ -47004,7 +47170,7 @@
       "path": "src/shared/gameplay-interaction-graph-data.json",
       "layer": "shared",
       "role": "production",
-      "lineCount": 5083,
+      "lineCount": 5241,
       "imports": [],
       "exports": [],
       "testedBy": []
@@ -50471,7 +50637,7 @@
       "path": "src/shared/relic-design-rules.ts",
       "layer": "shared",
       "role": "production",
-      "lineCount": 121,
+      "lineCount": 125,
       "imports": [
         "file:src/shared/contracts.ts",
         "file:src/shared/relic-pool-rules.ts",
@@ -50748,7 +50914,7 @@
       "path": "src/shared/relic-pool-rules.test.ts",
       "layer": "shared",
       "role": "test",
-      "lineCount": 258,
+      "lineCount": 262,
       "imports": [
         "file:src/shared/contracts.ts",
         "file:src/shared/game.ts",
@@ -50769,7 +50935,7 @@
       "path": "src/shared/relic-pool-rules.ts",
       "layer": "shared",
       "role": "production",
-      "lineCount": 232,
+      "lineCount": 245,
       "imports": [
         "file:src/shared/contracts.ts",
         "file:src/shared/i18n.ts",
@@ -50886,14 +51052,15 @@
       "path": "src/shared/relic-pool-wayfinding.test.ts",
       "layer": "shared",
       "role": "test",
-      "lineCount": 131,
+      "lineCount": 244,
       "imports": [
         "file:src/shared/contracts.ts",
         "file:src/shared/game.ts",
         "file:src/shared/miss-bank.ts",
         "file:src/shared/relic-pool-hooks.ts",
         "file:src/shared/relic-pool-rules.ts",
-        "file:src/shared/relic-pool-wayfinding.ts"
+        "file:src/shared/relic-pool-wayfinding.ts",
+        "file:src/shared/zone-rules.ts"
       ],
       "exports": [],
       "testedBy": []
@@ -50903,18 +51070,27 @@
       "path": "src/shared/relic-pool-wayfinding.ts",
       "layer": "shared",
       "role": "production",
-      "lineCount": 96,
+      "lineCount": 203,
       "imports": [
         "file:src/shared/contracts.ts",
         "file:src/shared/relic-pool-hooks.ts",
         "file:src/shared/relic-trigger-log.ts",
+        "file:src/shared/run-number-guards.ts",
         "file:src/shared/tile-identity.ts"
       ],
       "exports": [
+        "symbol:src/shared/relic-pool-wayfinding.ts#COMPASS_NEEDLE_ZONE_GUARD_FROM",
         "symbol:src/shared/relic-pool-wayfinding.ts#compassPartners",
+        "symbol:src/shared/relic-pool-wayfinding.ts#LODESTONE_PER_FLOOR",
+        "symbol:src/shared/relic-pool-wayfinding.ts#lodestoneArmed",
+        "symbol:src/shared/relic-pool-wayfinding.ts#PLUMB_LINE_FREE_MISSES",
+        "symbol:src/shared/relic-pool-wayfinding.ts#plumbLineLined",
+        "symbol:src/shared/relic-pool-wayfinding.ts#plumbLineOpen",
         "symbol:src/shared/relic-pool-wayfinding.ts#SCOUTS_CORD_FREE_MISSES",
         "symbol:src/shared/relic-pool-wayfinding.ts#scoutsCordOpen",
         "symbol:src/shared/relic-pool-wayfinding.ts#shareRowOrColumn",
+        "symbol:src/shared/relic-pool-wayfinding.ts#squareCorners",
+        "symbol:src/shared/relic-pool-wayfinding.ts#WAYFINDING_118_FROM",
         "symbol:src/shared/relic-pool-wayfinding.ts#WAYFINDING_POOL_FROM",
         "symbol:src/shared/relic-pool-wayfinding.ts#WAYFINDING_POOL_HOOKS",
         "symbol:src/shared/relic-pool-wayfinding.ts#WAYFINDING_POOL_READY"
@@ -52150,7 +52326,7 @@
       "path": "src/shared/run-soak.ts",
       "layer": "shared",
       "role": "production",
-      "lineCount": 2620,
+      "lineCount": 2624,
       "imports": [
         "file:src/mechanics/soak-index.ts",
         "file:src/shared/board-fold-rules.ts",
@@ -53586,7 +53762,7 @@
       "path": "src/shared/stop-choice-rules.ts",
       "layer": "shared",
       "role": "production",
-      "lineCount": 268,
+      "lineCount": 275,
       "imports": [
         "file:src/shared/contracts.ts",
         "file:src/shared/descent-length-rules.ts",
@@ -55350,7 +55526,7 @@
       "path": "src/shared/zone-rules.ts",
       "layer": "shared",
       "role": "production",
-      "lineCount": 235,
+      "lineCount": 239,
       "imports": [
         "file:src/shared/combo-cash-in-rules.ts",
         "file:src/shared/combo-heat-rules.ts",
@@ -55383,6 +55559,7 @@
       ],
       "testedBy": [
         "file:src/shared/combo-cash-in-rules.test.ts",
+        "file:src/shared/relic-pool-wayfinding.test.ts",
         "file:src/shared/zone-rules.test.ts"
       ]
     },
@@ -56304,7 +56481,7 @@
       "kind": "value",
       "file": "src/mechanics/compass_needle/hall.ts",
       "line": 21,
-      "endLine": 49
+      "endLine": 70
     },
     {
       "id": "symbol:src/mechanics/compass_needle/mechanic.ts#default",
@@ -56312,7 +56489,7 @@
       "kind": "ExportAssignment",
       "file": "src/mechanics/compass_needle/mechanic.ts",
       "line": 10,
-      "endLine": 44
+      "endLine": 45
     },
     {
       "id": "symbol:src/mechanics/compass_needle/soak.ts#invariants",
@@ -56320,7 +56497,7 @@
       "kind": "value",
       "file": "src/mechanics/compass_needle/soak.ts",
       "line": 5,
-      "endLine": 22
+      "endLine": 24
     },
     {
       "id": "symbol:src/mechanics/conduit/mechanic.ts#default",
@@ -56719,16 +56896,16 @@
       "name": "BLOCK_HALL_ROOMS",
       "kind": "value",
       "file": "src/mechanics/hall-index.ts",
-      "line": 44,
-      "endLine": 83
+      "line": 46,
+      "endLine": 87
     },
     {
       "id": "symbol:src/mechanics/hall-index.ts#BlockHallRoomId",
       "name": "BlockHallRoomId",
       "kind": "type",
       "file": "src/mechanics/hall-index.ts",
-      "line": 86,
-      "endLine": 86
+      "line": 90,
+      "endLine": 90
     },
     {
       "id": "symbol:src/mechanics/heavy/mechanic.ts#default",
@@ -56776,15 +56953,15 @@
       "kind": "ExportAssignment",
       "file": "src/mechanics/ignition_zone/mechanic.ts",
       "line": 11,
-      "endLine": 98
+      "endLine": 99
     },
     {
       "id": "symbol:src/mechanics/index.ts#MECHANIC_BLOCKS",
       "name": "MECHANIC_BLOCKS",
       "kind": "value",
       "file": "src/mechanics/index.ts",
-      "line": 103,
-      "endLine": 103
+      "line": 106,
+      "endLine": 106
     },
     {
       "id": "symbol:src/mechanics/inscribe/mechanic.ts#default",
@@ -56851,6 +57028,22 @@
       "endLine": 57
     },
     {
+      "id": "symbol:src/mechanics/lodestone/hall.ts#rooms",
+      "name": "rooms",
+      "kind": "value",
+      "file": "src/mechanics/lodestone/hall.ts",
+      "line": 18,
+      "endLine": 34
+    },
+    {
+      "id": "symbol:src/mechanics/lodestone/mechanic.ts#default",
+      "name": "default",
+      "kind": "ExportAssignment",
+      "file": "src/mechanics/lodestone/mechanic.ts",
+      "line": 10,
+      "endLine": 43
+    },
+    {
       "id": "symbol:src/mechanics/looking_glass/mechanic.ts#default",
       "name": "default",
       "kind": "ExportAssignment",
@@ -56889,6 +57082,30 @@
       "file": "src/mechanics/masks/mechanic.ts",
       "line": 10,
       "endLine": 56
+    },
+    {
+      "id": "symbol:src/mechanics/masons_square/hall.ts#rooms",
+      "name": "rooms",
+      "kind": "value",
+      "file": "src/mechanics/masons_square/hall.ts",
+      "line": 21,
+      "endLine": 35
+    },
+    {
+      "id": "symbol:src/mechanics/masons_square/mechanic.ts#default",
+      "name": "default",
+      "kind": "ExportAssignment",
+      "file": "src/mechanics/masons_square/mechanic.ts",
+      "line": 10,
+      "endLine": 44
+    },
+    {
+      "id": "symbol:src/mechanics/masons_square/soak.ts#invariants",
+      "name": "invariants",
+      "kind": "value",
+      "file": "src/mechanics/masons_square/soak.ts",
+      "line": 4,
+      "endLine": 27
     },
     {
       "id": "symbol:src/mechanics/match_rule/hall.ts#rooms",
@@ -56985,6 +57202,22 @@
       "file": "src/mechanics/pin/mechanic.ts",
       "line": 11,
       "endLine": 72
+    },
+    {
+      "id": "symbol:src/mechanics/plumb_line/mechanic.ts#default",
+      "name": "default",
+      "kind": "ExportAssignment",
+      "file": "src/mechanics/plumb_line/mechanic.ts",
+      "line": 10,
+      "endLine": 44
+    },
+    {
+      "id": "symbol:src/mechanics/plumb_line/soak.ts#invariants",
+      "name": "invariants",
+      "kind": "value",
+      "file": "src/mechanics/plumb_line/soak.ts",
+      "line": 5,
+      "endLine": 22
     },
     {
       "id": "symbol:src/mechanics/rarity_ranks/mechanic.ts#default",
@@ -57215,8 +57448,8 @@
       "name": "BLOCK_SOAK_INVARIANTS",
       "kind": "value",
       "file": "src/mechanics/soak-index.ts",
-      "line": 7,
-      "endLine": 9
+      "line": 9,
+      "endLine": 13
     },
     {
       "id": "symbol:src/mechanics/softlock_fairness/mechanic.ts#default",
@@ -63968,7 +64201,7 @@
       "kind": "value",
       "file": "src/renderer/components/relicPoolGlyphs.tsx",
       "line": 32,
-      "endLine": 54
+      "endLine": 58
     },
     {
       "id": "symbol:src/renderer/components/RelicTriggerChips.tsx#RelicTriggerChips",
@@ -78519,48 +78752,48 @@
       "name": "AchievementId",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 321,
-      "endLine": 366
+      "line": 323,
+      "endLine": 368
     },
     {
       "id": "symbol:src/shared/contracts.ts#AchievementState",
       "name": "AchievementState",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 1368,
-      "endLine": 1368
+      "line": 1376,
+      "endLine": 1376
     },
     {
       "id": "symbol:src/shared/contracts.ts#AchievementUnlockResult",
       "name": "AchievementUnlockResult",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 1569,
-      "endLine": 1571
+      "line": 1577,
+      "endLine": 1579
     },
     {
       "id": "symbol:src/shared/contracts.ts#BoardPresentationMode",
       "name": "BoardPresentationMode",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 375,
-      "endLine": 375
+      "line": 377,
+      "endLine": 377
     },
     {
       "id": "symbol:src/shared/contracts.ts#BoardScreenSpaceAA",
       "name": "BoardScreenSpaceAA",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 389,
-      "endLine": 389
+      "line": 391,
+      "endLine": 391
     },
     {
       "id": "symbol:src/shared/contracts.ts#BoardState",
       "name": "BoardState",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 602,
-      "endLine": 656
+      "line": 604,
+      "endLine": 658
     },
     {
       "id": "symbol:src/shared/contracts.ts#BOSS_FLOOR_SCORE_MULTIPLIER",
@@ -78583,8 +78816,8 @@
       "name": "CameraViewportModePreference",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 382,
-      "endLine": 382
+      "line": 384,
+      "endLine": 384
     },
     {
       "id": "symbol:src/shared/contracts.ts#CarveDirection",
@@ -78599,32 +78832,32 @@
       "name": "ColossusEvent",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 697,
-      "endLine": 708
+      "line": 699,
+      "endLine": 710
     },
     {
       "id": "symbol:src/shared/contracts.ts#ColossusState",
       "name": "ColossusState",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 663,
-      "endLine": 685
+      "line": 665,
+      "endLine": 687
     },
     {
       "id": "symbol:src/shared/contracts.ts#ContractFlags",
       "name": "ContractFlags",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 312,
-      "endLine": 317
+      "line": 314,
+      "endLine": 319
     },
     {
       "id": "symbol:src/shared/contracts.ts#CrashReportSummary",
       "name": "CrashReportSummary",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1577,
-      "endLine": 1582
+      "line": 1585,
+      "endLine": 1590
     },
     {
       "id": "symbol:src/shared/contracts.ts#CURSED_LAST_BONUS_SCORE",
@@ -78647,24 +78880,24 @@
       "name": "DebugFlags",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 368,
-      "endLine": 372
+      "line": 370,
+      "endLine": 374
     },
     {
       "id": "symbol:src/shared/contracts.ts#DescentRecordPersisted",
       "name": "DescentRecordPersisted",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1371,
-      "endLine": 1380
+      "line": 1379,
+      "endLine": 1388
     },
     {
       "id": "symbol:src/shared/contracts.ts#DesktopApi",
       "name": "DesktopApi",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1595,
-      "endLine": 1638
+      "line": 1603,
+      "endLine": 1646
     },
     {
       "id": "symbol:src/shared/contracts.ts#DisplayMode",
@@ -78679,16 +78912,16 @@
       "name": "ElementCastImpact",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 588,
-      "endLine": 600
+      "line": 590,
+      "endLine": 602
     },
     {
       "id": "symbol:src/shared/contracts.ts#ElementReactionImpact",
       "name": "ElementReactionImpact",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 575,
-      "endLine": 586
+      "line": 577,
+      "endLine": 588
     },
     {
       "id": "symbol:src/shared/contracts.ts#FEATURED_OBJECTIVE_STREAK_BONUS_MAX",
@@ -78719,32 +78952,32 @@
       "name": "FeaturedObjectiveId",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 225,
-      "endLine": 225
+      "line": 227,
+      "endLine": 227
     },
     {
       "id": "symbol:src/shared/contracts.ts#FINDABLE_KIND_SPAWN_WEIGHTS",
       "name": "FINDABLE_KIND_SPAWN_WEIGHTS",
       "kind": "value",
       "file": "src/shared/contracts.ts",
-      "line": 302,
-      "endLine": 307
+      "line": 304,
+      "endLine": 309
     },
     {
       "id": "symbol:src/shared/contracts.ts#FINDABLE_MATCH_SCORE",
       "name": "FINDABLE_MATCH_SCORE",
       "kind": "value",
       "file": "src/shared/contracts.ts",
-      "line": 296,
-      "endLine": 300
+      "line": 298,
+      "endLine": 302
     },
     {
       "id": "symbol:src/shared/contracts.ts#FindableKind",
       "name": "FindableKind",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 293,
-      "endLine": 293
+      "line": 295,
+      "endLine": 295
     },
     {
       "id": "symbol:src/shared/contracts.ts#FLIP_PAR_BONUS_SCORE",
@@ -78759,32 +78992,32 @@
       "name": "FLOOR_ARCHETYPE_IDS",
       "kind": "value",
       "file": "src/shared/contracts.ts",
-      "line": 553,
-      "endLine": 571
+      "line": 555,
+      "endLine": 573
     },
     {
       "id": "symbol:src/shared/contracts.ts#FloorArchetypeId",
       "name": "FloorArchetypeId",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 572,
-      "endLine": 572
+      "line": 574,
+      "endLine": 574
     },
     {
       "id": "symbol:src/shared/contracts.ts#FloorTag",
       "name": "FloorTag",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 544,
-      "endLine": 544
+      "line": 546,
+      "endLine": 546
     },
     {
       "id": "symbol:src/shared/contracts.ts#FusionId",
       "name": "FusionId",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 224,
-      "endLine": 224
+      "line": 226,
+      "endLine": 226
     },
     {
       "id": "symbol:src/shared/contracts.ts#GAME_RULES_VERSION",
@@ -78799,56 +79032,56 @@
       "name": "GameMode",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 265,
-      "endLine": 265
+      "line": 267,
+      "endLine": 267
     },
     {
       "id": "symbol:src/shared/contracts.ts#GamepadKeyboardRequest",
       "name": "GamepadKeyboardRequest",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1559,
-      "endLine": 1566
+      "line": 1567,
+      "endLine": 1574
     },
     {
       "id": "symbol:src/shared/contracts.ts#GameplayCommandJournalEntry",
       "name": "GameplayCommandJournalEntry",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 841,
-      "endLine": 845
+      "line": 843,
+      "endLine": 847
     },
     {
       "id": "symbol:src/shared/contracts.ts#GameplayEventJournalEntry",
       "name": "GameplayEventJournalEntry",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 847,
-      "endLine": 857
+      "line": 849,
+      "endLine": 859
     },
     {
       "id": "symbol:src/shared/contracts.ts#GateOmen",
       "name": "GateOmen",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 900,
-      "endLine": 900
+      "line": 902,
+      "endLine": 902
     },
     {
       "id": "symbol:src/shared/contracts.ts#GraphicsQualityPreset",
       "name": "GraphicsQualityPreset",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 392,
-      "endLine": 392
+      "line": 394,
+      "endLine": 394
     },
     {
       "id": "symbol:src/shared/contracts.ts#HourglassEvent",
       "name": "HourglassEvent",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 689,
-      "endLine": 695
+      "line": 691,
+      "endLine": 697
     },
     {
       "id": "symbol:src/shared/contracts.ts#INITIAL_RECALL_FOCUS",
@@ -78895,8 +79128,8 @@
       "name": "LevelResult",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 728,
-      "endLine": 783
+      "line": 730,
+      "endLine": 785
     },
     {
       "id": "symbol:src/shared/contracts.ts#MATCH_DELAY_MS",
@@ -78991,48 +79224,48 @@
       "name": "MUTATOR_IDS",
       "kind": "value",
       "file": "src/shared/contracts.ts",
-      "line": 268,
-      "endLine": 282
+      "line": 270,
+      "endLine": 284
     },
     {
       "id": "symbol:src/shared/contracts.ts#MutatorId",
       "name": "MutatorId",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 283,
-      "endLine": 283
+      "line": 285,
+      "endLine": 285
     },
     {
       "id": "symbol:src/shared/contracts.ts#PassAndPlaySeat",
       "name": "PassAndPlaySeat",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 870,
-      "endLine": 882
+      "line": 872,
+      "endLine": 884
     },
     {
       "id": "symbol:src/shared/contracts.ts#PassAndPlayState",
       "name": "PassAndPlayState",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 884,
-      "endLine": 897
+      "line": 886,
+      "endLine": 899
     },
     {
       "id": "symbol:src/shared/contracts.ts#PlayerStatsPersisted",
       "name": "PlayerStatsPersisted",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1382,
-      "endLine": 1405
+      "line": 1390,
+      "endLine": 1413
     },
     {
       "id": "symbol:src/shared/contracts.ts#PlaytestRunRecordPersisted",
       "name": "PlaytestRunRecordPersisted",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1411,
-      "endLine": 1429
+      "line": 1419,
+      "endLine": 1437
     },
     {
       "id": "symbol:src/shared/contracts.ts#Rating",
@@ -79112,55 +79345,55 @@
       "kind": "type",
       "file": "src/shared/contracts.ts",
       "line": 182,
-      "endLine": 197
+      "endLine": 199
     },
     {
       "id": "symbol:src/shared/contracts.ts#RelicTrigger",
       "name": "RelicTrigger",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 203,
-      "endLine": 212
+      "line": 205,
+      "endLine": 214
     },
     {
       "id": "symbol:src/shared/contracts.ts#RelicTriggerTotal",
       "name": "RelicTriggerTotal",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 217,
-      "endLine": 222
+      "line": 219,
+      "endLine": 224
     },
     {
       "id": "symbol:src/shared/contracts.ts#RendererErrorKind",
       "name": "RendererErrorKind",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 1585,
-      "endLine": 1585
+      "line": 1593,
+      "endLine": 1593
     },
     {
       "id": "symbol:src/shared/contracts.ts#RendererErrorReport",
       "name": "RendererErrorReport",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1588,
-      "endLine": 1593
+      "line": 1596,
+      "endLine": 1601
     },
     {
       "id": "symbol:src/shared/contracts.ts#ReplayEndEntryPersisted",
       "name": "ReplayEndEntryPersisted",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1432,
-      "endLine": 1438
+      "line": 1440,
+      "endLine": 1446
     },
     {
       "id": "symbol:src/shared/contracts.ts#ReplayRecordPersisted",
       "name": "ReplayRecordPersisted",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1441,
-      "endLine": 1448
+      "line": 1449,
+      "endLine": 1456
     },
     {
       "id": "symbol:src/shared/contracts.ts#RepriseTurn",
@@ -79183,24 +79416,24 @@
       "name": "ResumableRunStatus",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 318,
-      "endLine": 318
+      "line": 320,
+      "endLine": 320
     },
     {
       "id": "symbol:src/shared/contracts.ts#RichPresenceState",
       "name": "RichPresenceState",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1503,
-      "endLine": 1507
+      "line": 1511,
+      "endLine": 1515
     },
     {
       "id": "symbol:src/shared/contracts.ts#RichPresenceToken",
       "name": "RichPresenceToken",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 1501,
-      "endLine": 1501
+      "line": 1509,
+      "endLine": 1509
     },
     {
       "id": "symbol:src/shared/contracts.ts#RunEndReason",
@@ -79215,48 +79448,48 @@
       "name": "RunHistoryRecord",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1455,
-      "endLine": 1474
+      "line": 1463,
+      "endLine": 1482
     },
     {
       "id": "symbol:src/shared/contracts.ts#RunImageSaveResult",
       "name": "RunImageSaveResult",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 1641,
-      "endLine": 1641
+      "line": 1649,
+      "endLine": 1649
     },
     {
       "id": "symbol:src/shared/contracts.ts#RunState",
       "name": "RunState",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 902,
-      "endLine": 1366
+      "line": 904,
+      "endLine": 1374
     },
     {
       "id": "symbol:src/shared/contracts.ts#RunStatus",
       "name": "RunStatus",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 319,
-      "endLine": 319
+      "line": 321,
+      "endLine": 321
     },
     {
       "id": "symbol:src/shared/contracts.ts#RunSummary",
       "name": "RunSummary",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 800,
-      "endLine": 839
+      "line": 802,
+      "endLine": 841
     },
     {
       "id": "symbol:src/shared/contracts.ts#RunTimerState",
       "name": "RunTimerState",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 859,
-      "endLine": 864
+      "line": 861,
+      "endLine": 866
     },
     {
       "id": "symbol:src/shared/contracts.ts#SAVE_SCHEMA_VERSION",
@@ -79271,8 +79504,8 @@
       "name": "SaveData",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1476,
-      "endLine": 1495
+      "line": 1484,
+      "endLine": 1503
     },
     {
       "id": "symbol:src/shared/contracts.ts#SCHOLAR_STYLE_FLOOR_BONUS_SCORE",
@@ -79287,16 +79520,16 @@
       "name": "SessionStats",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 710,
-      "endLine": 726
+      "line": 712,
+      "endLine": 728
     },
     {
       "id": "symbol:src/shared/contracts.ts#Settings",
       "name": "Settings",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 394,
-      "endLine": 460
+      "line": 396,
+      "endLine": 462
     },
     {
       "id": "symbol:src/shared/contracts.ts#SHIFTING_BOUNTY_MATCH_BONUS",
@@ -79327,56 +79560,56 @@
       "name": "SteamLeaderboardId",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 1521,
-      "endLine": 1521
+      "line": 1529,
+      "endLine": 1529
     },
     {
       "id": "symbol:src/shared/contracts.ts#SteamLeaderboardRow",
       "name": "SteamLeaderboardRow",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1540,
-      "endLine": 1546
+      "line": 1548,
+      "endLine": 1554
     },
     {
       "id": "symbol:src/shared/contracts.ts#SteamLeaderboardRun",
       "name": "SteamLeaderboardRun",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1528,
-      "endLine": 1538
+      "line": 1536,
+      "endLine": 1546
     },
     {
       "id": "symbol:src/shared/contracts.ts#SteamLeaderboardView",
       "name": "SteamLeaderboardView",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1549,
-      "endLine": 1553
+      "line": 1557,
+      "endLine": 1561
     },
     {
       "id": "symbol:src/shared/contracts.ts#SteamRunStats",
       "name": "SteamRunStats",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1514,
-      "endLine": 1518
+      "line": 1522,
+      "endLine": 1526
     },
     {
       "id": "symbol:src/shared/contracts.ts#SubscreenReturnView",
       "name": "SubscreenReturnView",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 250,
-      "endLine": 250
+      "line": 252,
+      "endLine": 252
     },
     {
       "id": "symbol:src/shared/contracts.ts#Tile",
       "name": "Tile",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 462,
-      "endLine": 542
+      "line": 464,
+      "endLine": 544
     },
     {
       "id": "symbol:src/shared/contracts.ts#TileState",
@@ -79399,48 +79632,48 @@
       "name": "TileTraitKind",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 799,
-      "endLine": 799
+      "line": 801,
+      "endLine": 801
     },
     {
       "id": "symbol:src/shared/contracts.ts#VIEW_STATES",
       "name": "VIEW_STATES",
       "kind": "value",
       "file": "src/shared/contracts.ts",
-      "line": 234,
-      "endLine": 245
+      "line": 236,
+      "endLine": 247
     },
     {
       "id": "symbol:src/shared/contracts.ts#ViewState",
       "name": "ViewState",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 247,
-      "endLine": 247
+      "line": 249,
+      "endLine": 249
     },
     {
       "id": "symbol:src/shared/contracts.ts#WeakerShuffleMode",
       "name": "WeakerShuffleMode",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 310,
-      "endLine": 310
+      "line": 312,
+      "endLine": 312
     },
     {
       "id": "symbol:src/shared/contracts.ts#ZoneResult",
       "name": "ZoneResult",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 790,
-      "endLine": 797
+      "line": 792,
+      "endLine": 799
     },
     {
       "id": "symbol:src/shared/contracts.ts#ZoneState",
       "name": "ZoneState",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 785,
-      "endLine": 788
+      "line": 787,
+      "endLine": 790
     },
     {
       "id": "symbol:src/shared/controller-back-contract.ts#CONTROLLER_BACK_CONTRACT",
@@ -89152,7 +89385,7 @@
       "kind": "value",
       "file": "src/shared/relic-design-rules.ts",
       "line": 93,
-      "endLine": 116
+      "endLine": 120
     },
     {
       "id": "symbol:src/shared/relic-design-rules.ts#RelicActsOn",
@@ -89167,8 +89400,8 @@
       "name": "relicDesign",
       "kind": "value",
       "file": "src/shared/relic-design-rules.ts",
-      "line": 119,
-      "endLine": 120
+      "line": 123,
+      "endLine": 124
     },
     {
       "id": "symbol:src/shared/relic-design-rules.ts#RelicDesign",
@@ -89743,8 +89976,8 @@
       "name": "createRelicPoolDispatch",
       "kind": "value",
       "file": "src/shared/relic-pool-rules.ts",
-      "line": 149,
-      "endLine": 215
+      "line": 162,
+      "endLine": 228
     },
     {
       "id": "symbol:src/shared/relic-pool-rules.ts#lightPoolCards",
@@ -89759,56 +89992,56 @@
       "name": "onPoolChainLink",
       "kind": "value",
       "file": "src/shared/relic-pool-rules.ts",
-      "line": 227,
-      "endLine": 227
+      "line": 240,
+      "endLine": 240
     },
     {
       "id": "symbol:src/shared/relic-pool-rules.ts#onPoolFlip",
       "name": "onPoolFlip",
       "kind": "value",
       "file": "src/shared/relic-pool-rules.ts",
-      "line": 226,
-      "endLine": 226
+      "line": 239,
+      "endLine": 239
     },
     {
       "id": "symbol:src/shared/relic-pool-rules.ts#onPoolFloorClear",
       "name": "onPoolFloorClear",
       "kind": "value",
       "file": "src/shared/relic-pool-rules.ts",
-      "line": 230,
-      "endLine": 230
+      "line": 243,
+      "endLine": 243
     },
     {
       "id": "symbol:src/shared/relic-pool-rules.ts#onPoolFloorStart",
       "name": "onPoolFloorStart",
       "kind": "value",
       "file": "src/shared/relic-pool-rules.ts",
-      "line": 229,
-      "endLine": 229
+      "line": 242,
+      "endLine": 242
     },
     {
       "id": "symbol:src/shared/relic-pool-rules.ts#onPoolMatch",
       "name": "onPoolMatch",
       "kind": "value",
       "file": "src/shared/relic-pool-rules.ts",
-      "line": 219,
-      "endLine": 219
+      "line": 232,
+      "endLine": 232
     },
     {
       "id": "symbol:src/shared/relic-pool-rules.ts#onPoolMiss",
       "name": "onPoolMiss",
       "kind": "value",
       "file": "src/shared/relic-pool-rules.ts",
-      "line": 221,
-      "endLine": 221
+      "line": 234,
+      "endLine": 234
     },
     {
       "id": "symbol:src/shared/relic-pool-rules.ts#onPoolStasisLock",
       "name": "onPoolStasisLock",
       "kind": "value",
       "file": "src/shared/relic-pool-rules.ts",
-      "line": 228,
-      "endLine": 228
+      "line": 241,
+      "endLine": 241
     },
     {
       "id": "symbol:src/shared/relic-pool-rules.ts#payPoolGold",
@@ -89823,40 +90056,40 @@
       "name": "POOL_PRICE_BY_RARITY",
       "kind": "value",
       "file": "src/shared/relic-pool-rules.ts",
-      "line": 84,
-      "endLine": 84
+      "line": 93,
+      "endLine": 93
     },
     {
       "id": "symbol:src/shared/relic-pool-rules.ts#POOL_RELICS",
       "name": "POOL_RELICS",
       "kind": "value",
       "file": "src/shared/relic-pool-rules.ts",
-      "line": 95,
-      "endLine": 117
+      "line": 104,
+      "endLine": 130
     },
     {
       "id": "symbol:src/shared/relic-pool-rules.ts#poolComboLinks",
       "name": "poolComboLinks",
       "kind": "value",
       "file": "src/shared/relic-pool-rules.ts",
-      "line": 220,
-      "endLine": 220
+      "line": 233,
+      "endLine": 233
     },
     {
       "id": "symbol:src/shared/relic-pool-rules.ts#poolComboShield",
       "name": "poolComboShield",
       "kind": "value",
       "file": "src/shared/relic-pool-rules.ts",
-      "line": 225,
-      "endLine": 225
+      "line": 238,
+      "endLine": 238
     },
     {
       "id": "symbol:src/shared/relic-pool-rules.ts#poolFloorLimits",
       "name": "poolFloorLimits",
       "kind": "value",
       "file": "src/shared/relic-pool-rules.ts",
-      "line": 231,
-      "endLine": 231
+      "line": 244,
+      "endLine": 244
     },
     {
       "id": "symbol:src/shared/relic-pool-rules.ts#poolFloorScratch",
@@ -89871,32 +90104,32 @@
       "name": "poolMissCost",
       "kind": "value",
       "file": "src/shared/relic-pool-rules.ts",
-      "line": 222,
-      "endLine": 222
+      "line": 235,
+      "endLine": 235
     },
     {
       "id": "symbol:src/shared/relic-pool-rules.ts#poolMissWaiver",
       "name": "poolMissWaiver",
       "kind": "value",
       "file": "src/shared/relic-pool-rules.ts",
-      "line": 223,
-      "endLine": 223
+      "line": 236,
+      "endLine": 236
     },
     {
       "id": "symbol:src/shared/relic-pool-rules.ts#PoolRelicDefinition",
       "name": "PoolRelicDefinition",
       "kind": "interface",
       "file": "src/shared/relic-pool-rules.ts",
-      "line": 87,
-      "endLine": 92
+      "line": 96,
+      "endLine": 101
     },
     {
       "id": "symbol:src/shared/relic-pool-rules.ts#poolRelicLive",
       "name": "poolRelicLive",
       "kind": "value",
       "file": "src/shared/relic-pool-rules.ts",
-      "line": 224,
-      "endLine": 224
+      "line": 237,
+      "endLine": 237
     },
     {
       "id": "symbol:src/shared/relic-pool-rules.ts#poolRunScratch",
@@ -89911,16 +90144,16 @@
       "name": "RELIC_BODIES_FROM_114",
       "kind": "value",
       "file": "src/shared/relic-pool-rules.ts",
-      "line": 122,
-      "endLine": 125
+      "line": 135,
+      "endLine": 138
     },
     {
       "id": "symbol:src/shared/relic-pool-rules.ts#RELIC_POOL_FAMILY",
       "name": "RELIC_POOL_FAMILY",
       "kind": "value",
       "file": "src/shared/relic-pool-rules.ts",
-      "line": 51,
-      "endLine": 72
+      "line": 57,
+      "endLine": 81
     },
     {
       "id": "symbol:src/shared/relic-pool-rules.ts#RELIC_POOL_FROM",
@@ -89936,7 +90169,7 @@
       "kind": "value",
       "file": "src/shared/relic-pool-rules.ts",
       "line": 45,
-      "endLine": 45
+      "endLine": 51
     },
     {
       "id": "symbol:src/shared/relic-pool-rules.ts#RELIC_POOL_HOOKS",
@@ -89951,8 +90184,8 @@
       "name": "RELIC_POOL_IDS",
       "kind": "value",
       "file": "src/shared/relic-pool-rules.ts",
-      "line": 119,
-      "endLine": 119
+      "line": 132,
+      "endLine": 132
     },
     {
       "id": "symbol:src/shared/relic-pool-rules.ts#RELIC_POOL_READY",
@@ -89967,8 +90200,8 @@
       "name": "RELIC_POOL_REWORKS",
       "kind": "value",
       "file": "src/shared/relic-pool-rules.ts",
-      "line": 77,
-      "endLine": 77
+      "line": 86,
+      "endLine": 86
     },
     {
       "id": "symbol:src/shared/relic-pool-rules.ts#relicPool",
@@ -89983,24 +90216,24 @@
       "name": "relicPoolBody",
       "kind": "value",
       "file": "src/shared/relic-pool-rules.ts",
-      "line": 136,
-      "endLine": 137
+      "line": 149,
+      "endLine": 150
     },
     {
       "id": "symbol:src/shared/relic-pool-rules.ts#relicPoolCodexText",
       "name": "relicPoolCodexText",
       "kind": "value",
       "file": "src/shared/relic-pool-rules.ts",
-      "line": 143,
-      "endLine": 144
+      "line": 156,
+      "endLine": 157
     },
     {
       "id": "symbol:src/shared/relic-pool-rules.ts#relicPoolFromFor",
       "name": "relicPoolFromFor",
       "kind": "value",
       "file": "src/shared/relic-pool-rules.ts",
-      "line": 48,
-      "endLine": 48
+      "line": 54,
+      "endLine": 54
     },
     {
       "id": "symbol:src/shared/relic-pool-rules.ts#RelicPoolHook",
@@ -90015,24 +90248,24 @@
       "name": "RelicPoolId",
       "kind": "type",
       "file": "src/shared/relic-pool-rules.ts",
-      "line": 74,
-      "endLine": 74
+      "line": 83,
+      "endLine": 83
     },
     {
       "id": "symbol:src/shared/relic-pool-rules.ts#relicPoolOffered",
       "name": "relicPoolOffered",
       "kind": "value",
       "file": "src/shared/relic-pool-rules.ts",
-      "line": 128,
-      "endLine": 129
+      "line": 141,
+      "endLine": 142
     },
     {
       "id": "symbol:src/shared/relic-pool-rules.ts#relicPoolReworks",
       "name": "relicPoolReworks",
       "kind": "value",
       "file": "src/shared/relic-pool-rules.ts",
-      "line": 132,
-      "endLine": 133
+      "line": 145,
+      "endLine": 146
     },
     {
       "id": "symbol:src/shared/relic-pool-rules.ts#RelicPoolScratch",
@@ -90139,60 +90372,124 @@
       "endLine": 88
     },
     {
+      "id": "symbol:src/shared/relic-pool-wayfinding.ts#COMPASS_NEEDLE_ZONE_GUARD_FROM",
+      "name": "COMPASS_NEEDLE_ZONE_GUARD_FROM",
+      "kind": "value",
+      "file": "src/shared/relic-pool-wayfinding.ts",
+      "line": 56,
+      "endLine": 56
+    },
+    {
       "id": "symbol:src/shared/relic-pool-wayfinding.ts#compassPartners",
       "name": "compassPartners",
       "kind": "value",
       "file": "src/shared/relic-pool-wayfinding.ts",
-      "line": 47,
-      "endLine": 51
+      "line": 80,
+      "endLine": 84
+    },
+    {
+      "id": "symbol:src/shared/relic-pool-wayfinding.ts#LODESTONE_PER_FLOOR",
+      "name": "LODESTONE_PER_FLOOR",
+      "kind": "value",
+      "file": "src/shared/relic-pool-wayfinding.ts",
+      "line": 65,
+      "endLine": 65
+    },
+    {
+      "id": "symbol:src/shared/relic-pool-wayfinding.ts#lodestoneArmed",
+      "name": "lodestoneArmed",
+      "kind": "value",
+      "file": "src/shared/relic-pool-wayfinding.ts",
+      "line": 171,
+      "endLine": 171
+    },
+    {
+      "id": "symbol:src/shared/relic-pool-wayfinding.ts#PLUMB_LINE_FREE_MISSES",
+      "name": "PLUMB_LINE_FREE_MISSES",
+      "kind": "value",
+      "file": "src/shared/relic-pool-wayfinding.ts",
+      "line": 62,
+      "endLine": 62
+    },
+    {
+      "id": "symbol:src/shared/relic-pool-wayfinding.ts#plumbLineLined",
+      "name": "plumbLineLined",
+      "kind": "value",
+      "file": "src/shared/relic-pool-wayfinding.ts",
+      "line": 128,
+      "endLine": 131
+    },
+    {
+      "id": "symbol:src/shared/relic-pool-wayfinding.ts#plumbLineOpen",
+      "name": "plumbLineOpen",
+      "kind": "value",
+      "file": "src/shared/relic-pool-wayfinding.ts",
+      "line": 134,
+      "endLine": 134
     },
     {
       "id": "symbol:src/shared/relic-pool-wayfinding.ts#SCOUTS_CORD_FREE_MISSES",
       "name": "SCOUTS_CORD_FREE_MISSES",
       "kind": "value",
       "file": "src/shared/relic-pool-wayfinding.ts",
-      "line": 35,
-      "endLine": 35
+      "line": 68,
+      "endLine": 68
     },
     {
       "id": "symbol:src/shared/relic-pool-wayfinding.ts#scoutsCordOpen",
       "name": "scoutsCordOpen",
       "kind": "value",
       "file": "src/shared/relic-pool-wayfinding.ts",
-      "line": 72,
-      "endLine": 73
+      "line": 107,
+      "endLine": 108
     },
     {
       "id": "symbol:src/shared/relic-pool-wayfinding.ts#shareRowOrColumn",
       "name": "shareRowOrColumn",
       "kind": "value",
       "file": "src/shared/relic-pool-wayfinding.ts",
-      "line": 41,
-      "endLine": 44
+      "line": 74,
+      "endLine": 77
+    },
+    {
+      "id": "symbol:src/shared/relic-pool-wayfinding.ts#squareCorners",
+      "name": "squareCorners",
+      "kind": "value",
+      "file": "src/shared/relic-pool-wayfinding.ts",
+      "line": 149,
+      "endLine": 153
+    },
+    {
+      "id": "symbol:src/shared/relic-pool-wayfinding.ts#WAYFINDING_118_FROM",
+      "name": "WAYFINDING_118_FROM",
+      "kind": "value",
+      "file": "src/shared/relic-pool-wayfinding.ts",
+      "line": 59,
+      "endLine": 59
     },
     {
       "id": "symbol:src/shared/relic-pool-wayfinding.ts#WAYFINDING_POOL_FROM",
       "name": "WAYFINDING_POOL_FROM",
       "kind": "value",
       "file": "src/shared/relic-pool-wayfinding.ts",
-      "line": 32,
-      "endLine": 32
+      "line": 49,
+      "endLine": 49
     },
     {
       "id": "symbol:src/shared/relic-pool-wayfinding.ts#WAYFINDING_POOL_HOOKS",
       "name": "WAYFINDING_POOL_HOOKS",
       "kind": "value",
       "file": "src/shared/relic-pool-wayfinding.ts",
-      "line": 95,
-      "endLine": 95
+      "line": 202,
+      "endLine": 202
     },
     {
       "id": "symbol:src/shared/relic-pool-wayfinding.ts#WAYFINDING_POOL_READY",
       "name": "WAYFINDING_POOL_READY",
       "kind": "value",
       "file": "src/shared/relic-pool-wayfinding.ts",
-      "line": 92,
-      "endLine": 92
+      "line": 199,
+      "endLine": 199
     },
     {
       "id": "symbol:src/shared/relic-rework-rules.ts#applyLongLookMiss",
@@ -92312,7 +92609,7 @@
       "kind": "value",
       "file": "src/shared/run-soak.ts",
       "line": 1604,
-      "endLine": 2619
+      "endLine": 2623
     },
     {
       "id": "symbol:src/shared/run-soak.ts#SoakRunReport",
@@ -94695,32 +94992,32 @@
       "name": "canSetAsideRelic",
       "kind": "value",
       "file": "src/shared/stop-choice-rules.ts",
-      "line": 267,
-      "endLine": 267
+      "line": 274,
+      "endLine": 274
     },
     {
       "id": "symbol:src/shared/stop-choice-rules.ts#drawStopShelf",
       "name": "drawStopShelf",
       "kind": "value",
       "file": "src/shared/stop-choice-rules.ts",
-      "line": 191,
-      "endLine": 191
+      "line": 198,
+      "endLine": 198
     },
     {
       "id": "symbol:src/shared/stop-choice-rules.ts#drawStopShelfRanked",
       "name": "drawStopShelfRanked",
       "kind": "value",
       "file": "src/shared/stop-choice-rules.ts",
-      "line": 212,
-      "endLine": 249
+      "line": 219,
+      "endLine": 256
     },
     {
       "id": "symbol:src/shared/stop-choice-rules.ts#RARITY_WEIGHTS_BY_ACT",
       "name": "RARITY_WEIGHTS_BY_ACT",
       "kind": "value",
       "file": "src/shared/stop-choice-rules.ts",
-      "line": 91,
-      "endLine": 97
+      "line": 95,
+      "endLine": 101
     },
     {
       "id": "symbol:src/shared/stop-choice-rules.ts#RELIC_RARITIES",
@@ -94736,31 +95033,31 @@
       "kind": "value",
       "file": "src/shared/stop-choice-rules.ts",
       "line": 42,
-      "endLine": 79
+      "endLine": 83
     },
     {
       "id": "symbol:src/shared/stop-choice-rules.ts#RELIC_RARITY_FROM_114",
       "name": "RELIC_RARITY_FROM_114",
       "kind": "value",
       "file": "src/shared/stop-choice-rules.ts",
-      "line": 85,
-      "endLine": 85
+      "line": 89,
+      "endLine": 89
     },
     {
       "id": "symbol:src/shared/stop-choice-rules.ts#RELIC_WORKS_WITH",
       "name": "RELIC_WORKS_WITH",
       "kind": "value",
       "file": "src/shared/stop-choice-rules.ts",
-      "line": 112,
-      "endLine": 149
+      "line": 116,
+      "endLine": 156
     },
     {
       "id": "symbol:src/shared/stop-choice-rules.ts#relicRarity",
       "name": "relicRarity",
       "kind": "value",
       "file": "src/shared/stop-choice-rules.ts",
-      "line": 87,
-      "endLine": 88
+      "line": 91,
+      "endLine": 92
     },
     {
       "id": "symbol:src/shared/stop-choice-rules.ts#RelicRarity",
@@ -94775,16 +95072,16 @@
       "name": "relicSellValue",
       "kind": "value",
       "file": "src/shared/stop-choice-rules.ts",
-      "line": 264,
-      "endLine": 264
+      "line": 271,
+      "endLine": 271
     },
     {
       "id": "symbol:src/shared/stop-choice-rules.ts#RelicTag",
       "name": "RelicTag",
       "kind": "type",
       "file": "src/shared/stop-choice-rules.ts",
-      "line": 110,
-      "endLine": 110
+      "line": 114,
+      "endLine": 114
     },
     {
       "id": "symbol:src/shared/stop-choice-rules.ts#STOP_CHOICE_FROM",
@@ -94799,32 +95096,32 @@
       "name": "STOP_REROLL_BASE",
       "kind": "value",
       "file": "src/shared/stop-choice-rules.ts",
-      "line": 256,
-      "endLine": 256
+      "line": 263,
+      "endLine": 263
     },
     {
       "id": "symbol:src/shared/stop-choice-rules.ts#STOP_REROLL_STEP",
       "name": "STOP_REROLL_STEP",
       "kind": "value",
       "file": "src/shared/stop-choice-rules.ts",
-      "line": 257,
-      "endLine": 257
+      "line": 264,
+      "endLine": 264
     },
     {
       "id": "symbol:src/shared/stop-choice-rules.ts#STOP_SHELF_RELICS",
       "name": "STOP_SHELF_RELICS",
       "kind": "value",
       "file": "src/shared/stop-choice-rules.ts",
-      "line": 159,
-      "endLine": 159
+      "line": 166,
+      "endLine": 166
     },
     {
       "id": "symbol:src/shared/stop-choice-rules.ts#stopActForLevel",
       "name": "stopActForLevel",
       "kind": "value",
       "file": "src/shared/stop-choice-rules.ts",
-      "line": 162,
-      "endLine": 165
+      "line": 169,
+      "endLine": 172
     },
     {
       "id": "symbol:src/shared/stop-choice-rules.ts#stopChoice",
@@ -94839,32 +95136,32 @@
       "name": "stopRerollPrice",
       "kind": "value",
       "file": "src/shared/stop-choice-rules.ts",
-      "line": 260,
-      "endLine": 261
+      "line": 267,
+      "endLine": 268
     },
     {
       "id": "symbol:src/shared/stop-choice-rules.ts#StopShelfDraw",
       "name": "StopShelfDraw",
       "kind": "interface",
       "file": "src/shared/stop-choice-rules.ts",
-      "line": 193,
-      "endLine": 209
+      "line": 200,
+      "endLine": 216
     },
     {
       "id": "symbol:src/shared/stop-choice-rules.ts#stopShelfRng",
       "name": "stopShelfRng",
       "kind": "value",
       "file": "src/shared/stop-choice-rules.ts",
-      "line": 252,
-      "endLine": 253
+      "line": 259,
+      "endLine": 260
     },
     {
       "id": "symbol:src/shared/stop-choice-rules.ts#worksWithHeld",
       "name": "worksWithHeld",
       "kind": "value",
       "file": "src/shared/stop-choice-rules.ts",
-      "line": 152,
-      "endLine": 156
+      "line": 159,
+      "endLine": 163
     },
     {
       "id": "symbol:src/shared/storm-glass-rules.ts#applyStormGlass",
@@ -97863,8 +98160,8 @@
       "name": "resolveZone",
       "kind": "value",
       "file": "src/shared/zone-rules.ts",
-      "line": 176,
-      "endLine": 234
+      "line": 180,
+      "endLine": 238
     },
     {
       "id": "symbol:src/shared/zone-rules.ts#ZONE_BONUS_PER_PAIR_SQUARED",
@@ -100239,11 +100536,11 @@
       "evidence": [
         {
           "path": "src/shared/relic-pool-wayfinding.ts",
-          "line": 14
+          "line": 15
         },
         {
           "path": "src/shared/relic-pool-rules.ts",
-          "line": 45
+          "line": 46
         },
         {
           "path": "src/shared/flip-tile-transition.ts",
@@ -100253,7 +100550,7 @@
       "tests": [
         {
           "path": "src/shared/relic-pool-wayfinding.test.ts",
-          "line": 7
+          "line": 8
         },
         {
           "path": "src/shared/test-hall-rooms.test.ts",
@@ -100551,6 +100848,83 @@
       ]
     },
     {
+      "id": "mechanic:inventory.lodestone",
+      "mechanicId": "inventory.lodestone",
+      "label": "Lodestone",
+      "kind": "inventory",
+      "role": "once_a_floor_a_miss_arms_it_and_the_next_turns_first_card_lights_its_partner_wherever_it_lies",
+      "evidence": [
+        {
+          "path": "src/shared/relic-pool-wayfinding.ts",
+          "line": 41
+        },
+        {
+          "path": "src/shared/relic-pool-rules.ts",
+          "line": 50
+        },
+        {
+          "path": "src/shared/flip-tile-transition.ts",
+          "line": 1
+        },
+        {
+          "path": "src/shared/miss-bank.ts",
+          "line": 1
+        }
+      ],
+      "tests": [
+        {
+          "path": "src/shared/relic-pool-wayfinding.test.ts",
+          "line": 10
+        },
+        {
+          "path": "src/shared/test-hall-rooms.test.ts",
+          "line": 1
+        }
+      ],
+      "enables": [],
+      "blocks": [],
+      "softlockGuards": [
+        "hidden-cards-only",
+        "once-a-floor-limits"
+      ]
+    },
+    {
+      "id": "mechanic:inventory.masons_square",
+      "mechanicId": "inventory.masons_square",
+      "label": "Mason's Square",
+      "kind": "inventory",
+      "role": "a_match_lights_the_face_down_cards_at_the_other_two_corners_of_the_rectangle_its_cards_make",
+      "evidence": [
+        {
+          "path": "src/shared/relic-pool-wayfinding.ts",
+          "line": 36
+        },
+        {
+          "path": "src/shared/relic-pool-rules.ts",
+          "line": 49
+        },
+        {
+          "path": "src/shared/board-turn-transition.ts",
+          "line": 1
+        }
+      ],
+      "tests": [
+        {
+          "path": "src/shared/relic-pool-wayfinding.test.ts",
+          "line": 17
+        },
+        {
+          "path": "src/shared/test-hall-rooms.test.ts",
+          "line": 1
+        }
+      ],
+      "enables": [],
+      "blocks": [],
+      "softlockGuards": [
+        "hidden-cards-only"
+      ]
+    },
+    {
       "id": "mechanic:inventory.meteor_charge",
       "mechanicId": "inventory.meteor_charge",
       "label": "Meteor Charge Inventory",
@@ -100689,6 +101063,42 @@
       "softlockGuards": [
         "non-negative-counter",
         "availability-check"
+      ]
+    },
+    {
+      "id": "mechanic:inventory.plumb_line",
+      "mechanicId": "inventory.plumb_line",
+      "label": "Plumb Line",
+      "kind": "inventory",
+      "role": "built_and_held_back_a_miss_whose_two_cards_share_a_row_or_a_column_costs_nothing_up_to_two_a_floor",
+      "evidence": [
+        {
+          "path": "src/shared/relic-pool-wayfinding.ts",
+          "line": 18
+        },
+        {
+          "path": "src/shared/relic-pool-rules.ts",
+          "line": 7
+        },
+        {
+          "path": "src/shared/miss-bank.ts",
+          "line": 245
+        }
+      ],
+      "tests": [
+        {
+          "path": "src/shared/relic-pool-wayfinding.test.ts",
+          "line": 12
+        },
+        {
+          "path": "src/shared/test-hall-rooms.test.ts",
+          "line": 1
+        }
+      ],
+      "enables": [],
+      "blocks": [],
+      "softlockGuards": [
+        "once-a-floor-limits"
       ]
     },
     {
@@ -100899,7 +101309,7 @@
       "tests": [
         {
           "path": "src/shared/relic-pool-wayfinding.test.ts",
-          "line": 7
+          "line": 14
         },
         {
           "path": "src/shared/test-hall-rooms.test.ts",
@@ -103237,6 +103647,8 @@
         "mechanic:hazard.skittish_cards",
         "mechanic:inventory.compass_needle",
         "mechanic:inventory.deciding_relics",
+        "mechanic:inventory.lodestone",
+        "mechanic:inventory.plumb_line",
         "mechanic:power.gambit",
         "mechanic:power.undo_resolve"
       ],
@@ -103532,7 +103944,9 @@
         "mechanic:board.combo_heat_perks",
         "mechanic:board.lantern_light",
         "mechanic:inventory.compass_needle",
-        "mechanic:inventory.deciding_relics"
+        "mechanic:inventory.deciding_relics",
+        "mechanic:inventory.lodestone",
+        "mechanic:inventory.masons_square"
       ]
     },
     {
@@ -104146,9 +104560,11 @@
       "id": "state:relicPoolFloorState",
       "name": "relicPoolFloorState",
       "readBy": [
+        "mechanic:inventory.lodestone",
         "mechanic:inventory.scouts_cord"
       ],
       "writtenBy": [
+        "mechanic:inventory.lodestone",
         "mechanic:inventory.scouts_cord"
       ]
     },
@@ -104161,6 +104577,9 @@
         "mechanic:economy.miss_bank",
         "mechanic:inventory.compass_needle",
         "mechanic:inventory.deciding_relics",
+        "mechanic:inventory.lodestone",
+        "mechanic:inventory.masons_square",
+        "mechanic:inventory.plumb_line",
         "mechanic:inventory.rarity_ranks",
         "mechanic:inventory.relics",
         "mechanic:inventory.scouts_cord",
@@ -104179,6 +104598,9 @@
       "writtenBy": [
         "mechanic:inventory.compass_needle",
         "mechanic:inventory.deciding_relics",
+        "mechanic:inventory.lodestone",
+        "mechanic:inventory.masons_square",
+        "mechanic:inventory.plumb_line",
         "mechanic:inventory.scouts_cord"
       ]
     },
@@ -104187,10 +104609,14 @@
       "name": "relicUsesThisFloor",
       "readBy": [
         "mechanic:inventory.deciding_relics",
+        "mechanic:inventory.lodestone",
+        "mechanic:inventory.plumb_line",
         "mechanic:inventory.scouts_cord"
       ],
       "writtenBy": [
         "mechanic:inventory.deciding_relics",
+        "mechanic:inventory.lodestone",
+        "mechanic:inventory.plumb_line",
         "mechanic:inventory.scouts_cord"
       ]
     },
@@ -104254,6 +104680,9 @@
       "name": "runRulesVersion",
       "readBy": [
         "mechanic:inventory.compass_needle",
+        "mechanic:inventory.lodestone",
+        "mechanic:inventory.masons_square",
+        "mechanic:inventory.plumb_line",
         "mechanic:inventory.rarity_ranks",
         "mechanic:inventory.scouts_cord"
       ],
@@ -104581,6 +105010,14 @@
       "writtenBy": []
     },
     {
+      "id": "state:tiles",
+      "name": "tiles",
+      "readBy": [
+        "mechanic:inventory.masons_square"
+      ],
+      "writtenBy": []
+    },
+    {
       "id": "state:tileStates",
       "name": "tileStates",
       "readBy": [
@@ -104889,6 +105326,18 @@
       "name": "zonePairsThisRun",
       "readBy": [
         "mechanic:feedback.gameplay_hud"
+      ],
+      "writtenBy": [
+        "mechanic:power.ignition_zone"
+      ]
+    },
+    {
+      "id": "state:zoneReplaying",
+      "name": "zoneReplaying",
+      "readBy": [
+        "mechanic:inventory.compass_needle",
+        "mechanic:inventory.lodestone",
+        "mechanic:inventory.masons_square"
       ],
       "writtenBy": [
         "mechanic:power.ignition_zone"
@@ -105492,6 +105941,20 @@
       "label": "shows whether the floor rescue remains"
     },
     {
+      "id": "displays:mechanic:inventory.lodestone->mechanic:feedback.gameplay_hud:the partner of the next turn's first card lit, and the relic's trigger chip",
+      "source": "mechanic:inventory.lodestone",
+      "target": "mechanic:feedback.gameplay_hud",
+      "kind": "displays",
+      "label": "the partner of the next turn's first card lit, and the relic's trigger chip"
+    },
+    {
+      "id": "displays:mechanic:inventory.masons_square->mechanic:feedback.gameplay_hud:the two corner cards lit, and the relic's trigger chip",
+      "source": "mechanic:inventory.masons_square",
+      "target": "mechanic:feedback.gameplay_hud",
+      "kind": "displays",
+      "label": "the two corner cards lit, and the relic's trigger chip"
+    },
+    {
       "id": "displays:mechanic:inventory.meteor_charge->mechanic:feedback.gameplay_hud:the meteor tool's count, the strike, its shockwaves, shake and sound",
       "source": "mechanic:inventory.meteor_charge",
       "target": "mechanic:feedback.gameplay_hud",
@@ -105511,6 +105974,13 @@
       "target": "mechanic:feedback.gameplay_hud",
       "kind": "displays",
       "label": "shows current charge balance"
+    },
+    {
+      "id": "displays:mechanic:inventory.plumb_line->mechanic:feedback.gameplay_hud:the forgiven miss's trigger chip on the two cards",
+      "source": "mechanic:inventory.plumb_line",
+      "target": "mechanic:feedback.gameplay_hud",
+      "kind": "displays",
+      "label": "the forgiven miss's trigger chip on the two cards"
     },
     {
       "id": "displays:mechanic:inventory.rarity_ranks->mechanic:feedback.gameplay_hud:the shelf's rarity chip and the strength it offers; the inventory names the rarity held",
@@ -106979,6 +107449,18 @@
       "kind": "exports"
     },
     {
+      "id": "exports:src/mechanics/lodestone/hall.ts->symbol:src/mechanics/lodestone/hall.ts#rooms",
+      "source": "file:src/mechanics/lodestone/hall.ts",
+      "target": "symbol:src/mechanics/lodestone/hall.ts#rooms",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/mechanics/lodestone/mechanic.ts->symbol:src/mechanics/lodestone/mechanic.ts#default",
+      "source": "file:src/mechanics/lodestone/mechanic.ts",
+      "target": "symbol:src/mechanics/lodestone/mechanic.ts#default",
+      "kind": "exports"
+    },
+    {
       "id": "exports:src/mechanics/looking_glass/mechanic.ts->symbol:src/mechanics/looking_glass/mechanic.ts#default",
       "source": "file:src/mechanics/looking_glass/mechanic.ts",
       "target": "symbol:src/mechanics/looking_glass/mechanic.ts#default",
@@ -107006,6 +107488,24 @@
       "id": "exports:src/mechanics/masks/mechanic.ts->symbol:src/mechanics/masks/mechanic.ts#default",
       "source": "file:src/mechanics/masks/mechanic.ts",
       "target": "symbol:src/mechanics/masks/mechanic.ts#default",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/mechanics/masons_square/hall.ts->symbol:src/mechanics/masons_square/hall.ts#rooms",
+      "source": "file:src/mechanics/masons_square/hall.ts",
+      "target": "symbol:src/mechanics/masons_square/hall.ts#rooms",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/mechanics/masons_square/mechanic.ts->symbol:src/mechanics/masons_square/mechanic.ts#default",
+      "source": "file:src/mechanics/masons_square/mechanic.ts",
+      "target": "symbol:src/mechanics/masons_square/mechanic.ts#default",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/mechanics/masons_square/soak.ts->symbol:src/mechanics/masons_square/soak.ts#invariants",
+      "source": "file:src/mechanics/masons_square/soak.ts",
+      "target": "symbol:src/mechanics/masons_square/soak.ts#invariants",
       "kind": "exports"
     },
     {
@@ -107078,6 +107578,18 @@
       "id": "exports:src/mechanics/pin/mechanic.ts->symbol:src/mechanics/pin/mechanic.ts#default",
       "source": "file:src/mechanics/pin/mechanic.ts",
       "target": "symbol:src/mechanics/pin/mechanic.ts#default",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/mechanics/plumb_line/mechanic.ts->symbol:src/mechanics/plumb_line/mechanic.ts#default",
+      "source": "file:src/mechanics/plumb_line/mechanic.ts",
+      "target": "symbol:src/mechanics/plumb_line/mechanic.ts#default",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/mechanics/plumb_line/soak.ts->symbol:src/mechanics/plumb_line/soak.ts#invariants",
+      "source": "file:src/mechanics/plumb_line/soak.ts",
+      "target": "symbol:src/mechanics/plumb_line/soak.ts#invariants",
       "kind": "exports"
     },
     {
@@ -131945,9 +132457,45 @@
       "kind": "exports"
     },
     {
+      "id": "exports:src/shared/relic-pool-wayfinding.ts->symbol:src/shared/relic-pool-wayfinding.ts#COMPASS_NEEDLE_ZONE_GUARD_FROM",
+      "source": "file:src/shared/relic-pool-wayfinding.ts",
+      "target": "symbol:src/shared/relic-pool-wayfinding.ts#COMPASS_NEEDLE_ZONE_GUARD_FROM",
+      "kind": "exports"
+    },
+    {
       "id": "exports:src/shared/relic-pool-wayfinding.ts->symbol:src/shared/relic-pool-wayfinding.ts#compassPartners",
       "source": "file:src/shared/relic-pool-wayfinding.ts",
       "target": "symbol:src/shared/relic-pool-wayfinding.ts#compassPartners",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/relic-pool-wayfinding.ts->symbol:src/shared/relic-pool-wayfinding.ts#LODESTONE_PER_FLOOR",
+      "source": "file:src/shared/relic-pool-wayfinding.ts",
+      "target": "symbol:src/shared/relic-pool-wayfinding.ts#LODESTONE_PER_FLOOR",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/relic-pool-wayfinding.ts->symbol:src/shared/relic-pool-wayfinding.ts#lodestoneArmed",
+      "source": "file:src/shared/relic-pool-wayfinding.ts",
+      "target": "symbol:src/shared/relic-pool-wayfinding.ts#lodestoneArmed",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/relic-pool-wayfinding.ts->symbol:src/shared/relic-pool-wayfinding.ts#PLUMB_LINE_FREE_MISSES",
+      "source": "file:src/shared/relic-pool-wayfinding.ts",
+      "target": "symbol:src/shared/relic-pool-wayfinding.ts#PLUMB_LINE_FREE_MISSES",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/relic-pool-wayfinding.ts->symbol:src/shared/relic-pool-wayfinding.ts#plumbLineLined",
+      "source": "file:src/shared/relic-pool-wayfinding.ts",
+      "target": "symbol:src/shared/relic-pool-wayfinding.ts#plumbLineLined",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/relic-pool-wayfinding.ts->symbol:src/shared/relic-pool-wayfinding.ts#plumbLineOpen",
+      "source": "file:src/shared/relic-pool-wayfinding.ts",
+      "target": "symbol:src/shared/relic-pool-wayfinding.ts#plumbLineOpen",
       "kind": "exports"
     },
     {
@@ -131966,6 +132514,18 @@
       "id": "exports:src/shared/relic-pool-wayfinding.ts->symbol:src/shared/relic-pool-wayfinding.ts#shareRowOrColumn",
       "source": "file:src/shared/relic-pool-wayfinding.ts",
       "target": "symbol:src/shared/relic-pool-wayfinding.ts#shareRowOrColumn",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/relic-pool-wayfinding.ts->symbol:src/shared/relic-pool-wayfinding.ts#squareCorners",
+      "source": "file:src/shared/relic-pool-wayfinding.ts",
+      "target": "symbol:src/shared/relic-pool-wayfinding.ts#squareCorners",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/relic-pool-wayfinding.ts->symbol:src/shared/relic-pool-wayfinding.ts#WAYFINDING_118_FROM",
+      "source": "file:src/shared/relic-pool-wayfinding.ts",
+      "target": "symbol:src/shared/relic-pool-wayfinding.ts#WAYFINDING_118_FROM",
       "kind": "exports"
     },
     {
@@ -137973,6 +138533,27 @@
       "label": "the Compass Needle is bought at the stop from rules 117"
     },
     {
+      "id": "grants:mechanic:progression.store_stop->mechanic:inventory.lodestone:the Lodestone is bought at the stop from rules 118",
+      "source": "mechanic:progression.store_stop",
+      "target": "mechanic:inventory.lodestone",
+      "kind": "grants",
+      "label": "the Lodestone is bought at the stop from rules 118"
+    },
+    {
+      "id": "grants:mechanic:progression.store_stop->mechanic:inventory.masons_square:Mason's Square is bought at the stop from rules 118",
+      "source": "mechanic:progression.store_stop",
+      "target": "mechanic:inventory.masons_square",
+      "kind": "grants",
+      "label": "Mason's Square is bought at the stop from rules 118"
+    },
+    {
+      "id": "grants:mechanic:progression.store_stop->mechanic:inventory.plumb_line:the Plumb Line would be bought at the stop from rules 118, once ready (held back)",
+      "source": "mechanic:progression.store_stop",
+      "target": "mechanic:inventory.plumb_line",
+      "kind": "grants",
+      "label": "the Plumb Line would be bought at the stop from rules 118, once ready (held back)"
+    },
+    {
       "id": "grants:mechanic:progression.store_stop->mechanic:inventory.rarity_ranks:a ranked relic is offered at the rarity it was drawn at",
       "source": "mechanic:progression.store_stop",
       "target": "mechanic:inventory.rarity_ranks",
@@ -139398,6 +139979,48 @@
       "kind": "implemented_by"
     },
     {
+      "id": "implemented_by:mechanic:inventory.lodestone->file:src/shared/flip-tile-transition.ts",
+      "source": "mechanic:inventory.lodestone",
+      "target": "file:src/shared/flip-tile-transition.ts",
+      "kind": "implemented_by"
+    },
+    {
+      "id": "implemented_by:mechanic:inventory.lodestone->file:src/shared/miss-bank.ts",
+      "source": "mechanic:inventory.lodestone",
+      "target": "file:src/shared/miss-bank.ts",
+      "kind": "implemented_by"
+    },
+    {
+      "id": "implemented_by:mechanic:inventory.lodestone->file:src/shared/relic-pool-rules.ts",
+      "source": "mechanic:inventory.lodestone",
+      "target": "file:src/shared/relic-pool-rules.ts",
+      "kind": "implemented_by"
+    },
+    {
+      "id": "implemented_by:mechanic:inventory.lodestone->file:src/shared/relic-pool-wayfinding.ts",
+      "source": "mechanic:inventory.lodestone",
+      "target": "file:src/shared/relic-pool-wayfinding.ts",
+      "kind": "implemented_by"
+    },
+    {
+      "id": "implemented_by:mechanic:inventory.masons_square->file:src/shared/board-turn-transition.ts",
+      "source": "mechanic:inventory.masons_square",
+      "target": "file:src/shared/board-turn-transition.ts",
+      "kind": "implemented_by"
+    },
+    {
+      "id": "implemented_by:mechanic:inventory.masons_square->file:src/shared/relic-pool-rules.ts",
+      "source": "mechanic:inventory.masons_square",
+      "target": "file:src/shared/relic-pool-rules.ts",
+      "kind": "implemented_by"
+    },
+    {
+      "id": "implemented_by:mechanic:inventory.masons_square->file:src/shared/relic-pool-wayfinding.ts",
+      "source": "mechanic:inventory.masons_square",
+      "target": "file:src/shared/relic-pool-wayfinding.ts",
+      "kind": "implemented_by"
+    },
+    {
       "id": "implemented_by:mechanic:inventory.meteor_charge->file:src/renderer/components/itemEffects.ts",
       "source": "mechanic:inventory.meteor_charge",
       "target": "file:src/renderer/components/itemEffects.ts",
@@ -139467,6 +140090,24 @@
       "id": "implemented_by:mechanic:inventory.peek_charge->file:src/shared/run-inventory.ts",
       "source": "mechanic:inventory.peek_charge",
       "target": "file:src/shared/run-inventory.ts",
+      "kind": "implemented_by"
+    },
+    {
+      "id": "implemented_by:mechanic:inventory.plumb_line->file:src/shared/miss-bank.ts",
+      "source": "mechanic:inventory.plumb_line",
+      "target": "file:src/shared/miss-bank.ts",
+      "kind": "implemented_by"
+    },
+    {
+      "id": "implemented_by:mechanic:inventory.plumb_line->file:src/shared/relic-pool-rules.ts",
+      "source": "mechanic:inventory.plumb_line",
+      "target": "file:src/shared/relic-pool-rules.ts",
+      "kind": "implemented_by"
+    },
+    {
+      "id": "implemented_by:mechanic:inventory.plumb_line->file:src/shared/relic-pool-wayfinding.ts",
+      "source": "mechanic:inventory.plumb_line",
+      "target": "file:src/shared/relic-pool-wayfinding.ts",
       "kind": "implemented_by"
     },
     {
@@ -141624,6 +142265,12 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/mechanics/hall-index.ts->src/mechanics/lodestone/hall.ts",
+      "source": "file:src/mechanics/hall-index.ts",
+      "target": "file:src/mechanics/lodestone/hall.ts",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/mechanics/hall-index.ts->src/mechanics/magpie_thief/hall.ts",
       "source": "file:src/mechanics/hall-index.ts",
       "target": "file:src/mechanics/magpie_thief/hall.ts",
@@ -141633,6 +142280,12 @@
       "id": "imports:src/mechanics/hall-index.ts->src/mechanics/masks/hall.ts",
       "source": "file:src/mechanics/hall-index.ts",
       "target": "file:src/mechanics/masks/hall.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/mechanics/hall-index.ts->src/mechanics/masons_square/hall.ts",
+      "source": "file:src/mechanics/hall-index.ts",
+      "target": "file:src/mechanics/masons_square/hall.ts",
       "kind": "imports"
     },
     {
@@ -142080,6 +142733,12 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/mechanics/index.ts->src/mechanics/lodestone/mechanic.ts",
+      "source": "file:src/mechanics/index.ts",
+      "target": "file:src/mechanics/lodestone/mechanic.ts",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/mechanics/index.ts->src/mechanics/looking_glass/mechanic.ts",
       "source": "file:src/mechanics/index.ts",
       "target": "file:src/mechanics/looking_glass/mechanic.ts",
@@ -142095,6 +142754,12 @@
       "id": "imports:src/mechanics/index.ts->src/mechanics/masks/mechanic.ts",
       "source": "file:src/mechanics/index.ts",
       "target": "file:src/mechanics/masks/mechanic.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/mechanics/index.ts->src/mechanics/masons_square/mechanic.ts",
+      "source": "file:src/mechanics/index.ts",
+      "target": "file:src/mechanics/masons_square/mechanic.ts",
       "kind": "imports"
     },
     {
@@ -142155,6 +142820,12 @@
       "id": "imports:src/mechanics/index.ts->src/mechanics/pin/mechanic.ts",
       "source": "file:src/mechanics/index.ts",
       "target": "file:src/mechanics/pin/mechanic.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/mechanics/index.ts->src/mechanics/plumb_line/mechanic.ts",
+      "source": "file:src/mechanics/index.ts",
+      "target": "file:src/mechanics/plumb_line/mechanic.ts",
       "kind": "imports"
     },
     {
@@ -142470,6 +143141,36 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/mechanics/lodestone/hall.ts->src/shared/contracts.ts",
+      "source": "file:src/mechanics/lodestone/hall.ts",
+      "target": "file:src/shared/contracts.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/mechanics/lodestone/hall.ts->src/shared/relic-pool-wayfinding.ts",
+      "source": "file:src/mechanics/lodestone/hall.ts",
+      "target": "file:src/shared/relic-pool-wayfinding.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/mechanics/lodestone/hall.ts->src/shared/test-hall-kit.ts",
+      "source": "file:src/mechanics/lodestone/hall.ts",
+      "target": "file:src/shared/test-hall-kit.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/mechanics/lodestone/hall.ts->src/shared/test-hall-rooms.ts",
+      "source": "file:src/mechanics/lodestone/hall.ts",
+      "target": "file:src/shared/test-hall-rooms.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/mechanics/lodestone/mechanic.ts->src/mechanics/define.ts",
+      "source": "file:src/mechanics/lodestone/mechanic.ts",
+      "target": "file:src/mechanics/define.ts",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/mechanics/looking_glass/mechanic.ts->src/mechanics/define.ts",
       "source": "file:src/mechanics/looking_glass/mechanic.ts",
       "target": "file:src/mechanics/define.ts",
@@ -142521,6 +143222,42 @@
       "id": "imports:src/mechanics/masks/mechanic.ts->src/mechanics/define.ts",
       "source": "file:src/mechanics/masks/mechanic.ts",
       "target": "file:src/mechanics/define.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/mechanics/masons_square/hall.ts->src/shared/contracts.ts",
+      "source": "file:src/mechanics/masons_square/hall.ts",
+      "target": "file:src/shared/contracts.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/mechanics/masons_square/hall.ts->src/shared/relic-pool-wayfinding.ts",
+      "source": "file:src/mechanics/masons_square/hall.ts",
+      "target": "file:src/shared/relic-pool-wayfinding.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/mechanics/masons_square/hall.ts->src/shared/test-hall-kit.ts",
+      "source": "file:src/mechanics/masons_square/hall.ts",
+      "target": "file:src/shared/test-hall-kit.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/mechanics/masons_square/hall.ts->src/shared/test-hall-rooms.ts",
+      "source": "file:src/mechanics/masons_square/hall.ts",
+      "target": "file:src/shared/test-hall-rooms.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/mechanics/masons_square/mechanic.ts->src/mechanics/define.ts",
+      "source": "file:src/mechanics/masons_square/mechanic.ts",
+      "target": "file:src/mechanics/define.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/mechanics/masons_square/soak.ts->src/shared/run-soak.ts",
+      "source": "file:src/mechanics/masons_square/soak.ts",
+      "target": "file:src/shared/run-soak.ts",
       "kind": "imports"
     },
     {
@@ -142659,6 +143396,24 @@
       "id": "imports:src/mechanics/pin/mechanic.ts->src/shared/i18n.ts",
       "source": "file:src/mechanics/pin/mechanic.ts",
       "target": "file:src/shared/i18n.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/mechanics/plumb_line/mechanic.ts->src/mechanics/define.ts",
+      "source": "file:src/mechanics/plumb_line/mechanic.ts",
+      "target": "file:src/mechanics/define.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/mechanics/plumb_line/soak.ts->src/shared/relic-pool-wayfinding.ts",
+      "source": "file:src/mechanics/plumb_line/soak.ts",
+      "target": "file:src/shared/relic-pool-wayfinding.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/mechanics/plumb_line/soak.ts->src/shared/run-soak.ts",
+      "source": "file:src/mechanics/plumb_line/soak.ts",
+      "target": "file:src/shared/run-soak.ts",
       "kind": "imports"
     },
     {
@@ -142935,6 +143690,18 @@
       "id": "imports:src/mechanics/soak-index.ts->src/mechanics/compass_needle/soak.ts",
       "source": "file:src/mechanics/soak-index.ts",
       "target": "file:src/mechanics/compass_needle/soak.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/mechanics/soak-index.ts->src/mechanics/masons_square/soak.ts",
+      "source": "file:src/mechanics/soak-index.ts",
+      "target": "file:src/mechanics/masons_square/soak.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/mechanics/soak-index.ts->src/mechanics/plumb_line/soak.ts",
+      "source": "file:src/mechanics/soak-index.ts",
+      "target": "file:src/mechanics/plumb_line/soak.ts",
       "kind": "imports"
     },
     {
@@ -170904,6 +171671,12 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/shared/relic-pool-wayfinding.test.ts->src/shared/zone-rules.ts",
+      "source": "file:src/shared/relic-pool-wayfinding.test.ts",
+      "target": "file:src/shared/zone-rules.ts",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/shared/relic-pool-wayfinding.ts->src/shared/contracts.ts",
       "source": "file:src/shared/relic-pool-wayfinding.ts",
       "target": "file:src/shared/contracts.ts",
@@ -170919,6 +171692,12 @@
       "id": "imports:src/shared/relic-pool-wayfinding.ts->src/shared/relic-trigger-log.ts",
       "source": "file:src/shared/relic-pool-wayfinding.ts",
       "target": "file:src/shared/relic-trigger-log.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/relic-pool-wayfinding.ts->src/shared/run-number-guards.ts",
+      "source": "file:src/shared/relic-pool-wayfinding.ts",
+      "target": "file:src/shared/run-number-guards.ts",
       "kind": "imports"
     },
     {
@@ -176600,6 +177379,13 @@
       "label": "projects timing mutators into the study window"
     },
     {
+      "id": "modifies:mechanic:inventory.plumb_line->mechanic:economy.miss_bank:a miss on two cards of one row or column is forgiven, twice a floor",
+      "source": "mechanic:inventory.plumb_line",
+      "target": "mechanic:economy.miss_bank",
+      "kind": "modifies",
+      "label": "a miss on two cards of one row or column is forgiven, twice a floor"
+    },
+    {
       "id": "modifies:mechanic:inventory.rarity_ranks->mechanic:inventory.relics:the offer's rarity is the rank the relic is held at",
       "source": "mechanic:inventory.rarity_ranks",
       "target": "mechanic:inventory.relics",
@@ -176675,6 +177461,13 @@
       "target": "mechanic:core.board_turn_resolution",
       "kind": "modifies",
       "label": "resolves every face-up pair, then the leftovers, as turns at once"
+    },
+    {
+      "id": "modifies:mechanic:power.ignition_zone->mechanic:inventory.compass_needle:from rules 118 a Zone's replayed turns light nothing",
+      "source": "mechanic:power.ignition_zone",
+      "target": "mechanic:inventory.compass_needle",
+      "kind": "modifies",
+      "label": "from rules 118 a Zone's replayed turns light nothing"
     },
     {
       "id": "modifies:mechanic:power.inscribe->mechanic:trait.conduit:writes a trait onto a pair the player has seen both cards of",
@@ -178092,6 +178885,12 @@
       "kind": "reads"
     },
     {
+      "id": "reads:mechanic:inventory.compass_needle->state:zoneReplaying",
+      "source": "mechanic:inventory.compass_needle",
+      "target": "state:zoneReplaying",
+      "kind": "reads"
+    },
+    {
       "id": "reads:mechanic:inventory.contract_loadout->state:activeContract",
       "source": "mechanic:inventory.contract_loadout",
       "target": "state:activeContract",
@@ -178218,6 +179017,66 @@
       "kind": "reads"
     },
     {
+      "id": "reads:mechanic:inventory.lodestone->state:flippedTileIds",
+      "source": "mechanic:inventory.lodestone",
+      "target": "state:flippedTileIds",
+      "kind": "reads"
+    },
+    {
+      "id": "reads:mechanic:inventory.lodestone->state:relicPoolFloorState",
+      "source": "mechanic:inventory.lodestone",
+      "target": "state:relicPoolFloorState",
+      "kind": "reads"
+    },
+    {
+      "id": "reads:mechanic:inventory.lodestone->state:relics",
+      "source": "mechanic:inventory.lodestone",
+      "target": "state:relics",
+      "kind": "reads"
+    },
+    {
+      "id": "reads:mechanic:inventory.lodestone->state:relicUsesThisFloor",
+      "source": "mechanic:inventory.lodestone",
+      "target": "state:relicUsesThisFloor",
+      "kind": "reads"
+    },
+    {
+      "id": "reads:mechanic:inventory.lodestone->state:runRulesVersion",
+      "source": "mechanic:inventory.lodestone",
+      "target": "state:runRulesVersion",
+      "kind": "reads"
+    },
+    {
+      "id": "reads:mechanic:inventory.lodestone->state:zoneReplaying",
+      "source": "mechanic:inventory.lodestone",
+      "target": "state:zoneReplaying",
+      "kind": "reads"
+    },
+    {
+      "id": "reads:mechanic:inventory.masons_square->state:relics",
+      "source": "mechanic:inventory.masons_square",
+      "target": "state:relics",
+      "kind": "reads"
+    },
+    {
+      "id": "reads:mechanic:inventory.masons_square->state:runRulesVersion",
+      "source": "mechanic:inventory.masons_square",
+      "target": "state:runRulesVersion",
+      "kind": "reads"
+    },
+    {
+      "id": "reads:mechanic:inventory.masons_square->state:tiles",
+      "source": "mechanic:inventory.masons_square",
+      "target": "state:tiles",
+      "kind": "reads"
+    },
+    {
+      "id": "reads:mechanic:inventory.masons_square->state:zoneReplaying",
+      "source": "mechanic:inventory.masons_square",
+      "target": "state:zoneReplaying",
+      "kind": "reads"
+    },
+    {
       "id": "reads:mechanic:inventory.meteor_charge->state:meteorCharges",
       "source": "mechanic:inventory.meteor_charge",
       "target": "state:meteorCharges",
@@ -178257,6 +179116,30 @@
       "id": "reads:mechanic:inventory.peek_charge->state:peekCharges",
       "source": "mechanic:inventory.peek_charge",
       "target": "state:peekCharges",
+      "kind": "reads"
+    },
+    {
+      "id": "reads:mechanic:inventory.plumb_line->state:flippedTileIds",
+      "source": "mechanic:inventory.plumb_line",
+      "target": "state:flippedTileIds",
+      "kind": "reads"
+    },
+    {
+      "id": "reads:mechanic:inventory.plumb_line->state:relics",
+      "source": "mechanic:inventory.plumb_line",
+      "target": "state:relics",
+      "kind": "reads"
+    },
+    {
+      "id": "reads:mechanic:inventory.plumb_line->state:relicUsesThisFloor",
+      "source": "mechanic:inventory.plumb_line",
+      "target": "state:relicUsesThisFloor",
+      "kind": "reads"
+    },
+    {
+      "id": "reads:mechanic:inventory.plumb_line->state:runRulesVersion",
+      "source": "mechanic:inventory.plumb_line",
+      "target": "state:runRulesVersion",
       "kind": "reads"
     },
     {
@@ -180161,6 +181044,30 @@
       "kind": "tested_by"
     },
     {
+      "id": "tested_by:mechanic:inventory.lodestone->file:src/shared/relic-pool-wayfinding.test.ts",
+      "source": "mechanic:inventory.lodestone",
+      "target": "file:src/shared/relic-pool-wayfinding.test.ts",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:mechanic:inventory.lodestone->file:src/shared/test-hall-rooms.test.ts",
+      "source": "mechanic:inventory.lodestone",
+      "target": "file:src/shared/test-hall-rooms.test.ts",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:mechanic:inventory.masons_square->file:src/shared/relic-pool-wayfinding.test.ts",
+      "source": "mechanic:inventory.masons_square",
+      "target": "file:src/shared/relic-pool-wayfinding.test.ts",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:mechanic:inventory.masons_square->file:src/shared/test-hall-rooms.test.ts",
+      "source": "mechanic:inventory.masons_square",
+      "target": "file:src/shared/test-hall-rooms.test.ts",
+      "kind": "tested_by"
+    },
+    {
       "id": "tested_by:mechanic:inventory.meteor_charge->file:src/renderer/components/itemEffects.test.ts",
       "source": "mechanic:inventory.meteor_charge",
       "target": "file:src/renderer/components/itemEffects.test.ts",
@@ -180206,6 +181113,18 @@
       "id": "tested_by:mechanic:inventory.peek_charge->file:src/shared/run-inventory.test.ts",
       "source": "mechanic:inventory.peek_charge",
       "target": "file:src/shared/run-inventory.test.ts",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:mechanic:inventory.plumb_line->file:src/shared/relic-pool-wayfinding.test.ts",
+      "source": "mechanic:inventory.plumb_line",
+      "target": "file:src/shared/relic-pool-wayfinding.test.ts",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:mechanic:inventory.plumb_line->file:src/shared/test-hall-rooms.test.ts",
+      "source": "mechanic:inventory.plumb_line",
+      "target": "file:src/shared/test-hall-rooms.test.ts",
       "kind": "tested_by"
     },
     {
@@ -192632,6 +193551,12 @@
       "kind": "tested_by"
     },
     {
+      "id": "tested_by:src/shared/zone-rules.ts->file:src/shared/relic-pool-wayfinding.test.ts",
+      "source": "file:src/shared/zone-rules.ts",
+      "target": "file:src/shared/relic-pool-wayfinding.test.ts",
+      "kind": "tested_by"
+    },
+    {
       "id": "tested_by:src/shared/zone-rules.ts->file:src/shared/zone-rules.test.ts",
       "source": "file:src/shared/zone-rules.ts",
       "target": "file:src/shared/zone-rules.test.ts",
@@ -192822,6 +193747,13 @@
       "label": "a turn's first card is turned"
     },
     {
+      "id": "triggers:mechanic:core.board_turn_resolution->mechanic:inventory.masons_square:a pair is matched on two rows and two columns",
+      "source": "mechanic:core.board_turn_resolution",
+      "target": "mechanic:inventory.masons_square",
+      "kind": "triggers",
+      "label": "a pair is matched on two rows and two columns"
+    },
+    {
       "id": "triggers:mechanic:core.gameplay_commands->mechanic:core.board_turn_resolution:submits one strict delayed turn command",
       "source": "mechanic:core.gameplay_commands",
       "target": "mechanic:core.board_turn_resolution",
@@ -192841,6 +193773,13 @@
       "target": "mechanic:power.gambit",
       "kind": "triggers",
       "label": "validates and journals a third-flip commitment"
+    },
+    {
+      "id": "triggers:mechanic:economy.miss_bank->mechanic:inventory.lodestone:the floor's first miss arms it",
+      "source": "mechanic:economy.miss_bank",
+      "target": "mechanic:inventory.lodestone",
+      "kind": "triggers",
+      "label": "the floor's first miss arms it"
     },
     {
       "id": "triggers:mechanic:findable.score_glint->mechanic:core.board_turn_resolution:contributes typed score request under the outer turn",
@@ -193846,6 +194785,42 @@
       "kind": "writes"
     },
     {
+      "id": "writes:mechanic:inventory.lodestone->state:lanternLitTileIds",
+      "source": "mechanic:inventory.lodestone",
+      "target": "state:lanternLitTileIds",
+      "kind": "writes"
+    },
+    {
+      "id": "writes:mechanic:inventory.lodestone->state:relicPoolFloorState",
+      "source": "mechanic:inventory.lodestone",
+      "target": "state:relicPoolFloorState",
+      "kind": "writes"
+    },
+    {
+      "id": "writes:mechanic:inventory.lodestone->state:relicTriggers",
+      "source": "mechanic:inventory.lodestone",
+      "target": "state:relicTriggers",
+      "kind": "writes"
+    },
+    {
+      "id": "writes:mechanic:inventory.lodestone->state:relicUsesThisFloor",
+      "source": "mechanic:inventory.lodestone",
+      "target": "state:relicUsesThisFloor",
+      "kind": "writes"
+    },
+    {
+      "id": "writes:mechanic:inventory.masons_square->state:lanternLitTileIds",
+      "source": "mechanic:inventory.masons_square",
+      "target": "state:lanternLitTileIds",
+      "kind": "writes"
+    },
+    {
+      "id": "writes:mechanic:inventory.masons_square->state:relicTriggers",
+      "source": "mechanic:inventory.masons_square",
+      "target": "state:relicTriggers",
+      "kind": "writes"
+    },
+    {
       "id": "writes:mechanic:inventory.meteor_charge->state:meteorCharges",
       "source": "mechanic:inventory.meteor_charge",
       "target": "state:meteorCharges",
@@ -193861,6 +194836,18 @@
       "id": "writes:mechanic:inventory.peek_charge->state:peekCharges",
       "source": "mechanic:inventory.peek_charge",
       "target": "state:peekCharges",
+      "kind": "writes"
+    },
+    {
+      "id": "writes:mechanic:inventory.plumb_line->state:relicTriggers",
+      "source": "mechanic:inventory.plumb_line",
+      "target": "state:relicTriggers",
+      "kind": "writes"
+    },
+    {
+      "id": "writes:mechanic:inventory.plumb_line->state:relicUsesThisFloor",
+      "source": "mechanic:inventory.plumb_line",
+      "target": "state:relicUsesThisFloor",
       "kind": "writes"
     },
     {
@@ -194245,6 +195232,12 @@
       "id": "writes:mechanic:power.ignition_zone->state:zonePairsThisRun",
       "source": "mechanic:power.ignition_zone",
       "target": "state:zonePairsThisRun",
+      "kind": "writes"
+    },
+    {
+      "id": "writes:mechanic:power.ignition_zone->state:zoneReplaying",
+      "source": "mechanic:power.ignition_zone",
+      "target": "state:zoneReplaying",
       "kind": "writes"
     },
     {

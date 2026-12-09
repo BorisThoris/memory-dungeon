@@ -50,5 +50,9 @@ export const RELIC_POOL_GLYPHS: Readonly<Record<RelicPoolId, ReactElement>> = {
     clean_sweep: token(PARCHMENT, line('M24 11 L17 23 M13 22 L21 26 L17 30 L11 27 Z', GOLD_DARK, 2)),
     // Rules 117, the wayfinding family: a needle across a dial, and a knotted cord.
     compass_needle: token(PARCHMENT, <g><circle cx="20" cy="20" fill="none" r="9" stroke={GOLD_DARK} strokeWidth="1.6" /><path d="M20 12 L22.5 20 L20 28 L17.5 20 Z" fill={BLOOD} stroke={INK} strokeOpacity="0.6" strokeWidth="1" /></g>),
-    scouts_cord: token(PARCHMENT, <g>{line('M11 14 C16 12 18 20 20 20 C22 20 24 28 29 26', GOLD_DARK, 2)}<circle cx="20" cy="20" fill={INK} r="2.2" /></g>)
+    scouts_cord: token(PARCHMENT, <g>{line('M11 14 C16 12 18 20 20 20 C22 20 24 28 29 26', GOLD_DARK, 2)}<circle cx="20" cy="20" fill={INK} r="2.2" /></g>),
+    // Rules 118: a plumb bob on its line, a mason's square, and a lodestone's pull.
+    plumb_line: token(PARCHMENT, <g>{line('M20 9 L20 22', GOLD_DARK, 1.6)}<path d="M16 22 L24 22 L20 31 Z" fill={BLOOD} stroke={INK} strokeOpacity="0.6" strokeWidth="1" /></g>),
+    masons_square: token(PARCHMENT, line('M12 12 L12 28 L28 28 M15 12 L15 25 L28 25', GOLD_DARK, 1.8)),
+    lodestone: token(PARCHMENT, <g><path d="M13 14 C13 30 27 30 27 14" fill="none" stroke={BLOOD} strokeWidth="3" /><path d="M11 12 L15 12 M25 12 L29 12" stroke={INK} strokeWidth="2" /></g>)
 };

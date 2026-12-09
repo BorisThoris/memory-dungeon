@@ -30,7 +30,7 @@ import {
     relicPoolOffered,
     relicPoolReworks
 } from './relic-pool-rules';
-import { WAYFINDING_POOL_FROM } from './relic-pool-wayfinding';
+import { WAYFINDING_118_FROM, WAYFINDING_POOL_FROM } from './relic-pool-wayfinding';
 import { relicDesign } from './relic-design-rules';
 import { isRelicId, relicText } from './run-relic-rules';
 import { rollStoreStock } from './run-store-rules';
@@ -95,16 +95,19 @@ describe('the relic pool seam (rules 114)', () => {
          */
         expect([...RELIC_POOL_READY].filter((id) => relicPoolFromFor(id) === RELIC_POOL_FROM).sort()).toEqual(['blood_price', 'bone_heart', 'cartographers_pin', 'cinder_heart', 'conduit_coil', 'hot_streak', 'lead_apron', 'mend_thread', 'stasis_anchor']);
         // Rules 117 (`relic-pool-wayfinding.ts`): the Compass Needle, behind its own gate; the Scout's Cord is held back.
-        expect([...RELIC_POOL_READY].filter((id) => relicPoolFromFor(id) > RELIC_POOL_FROM).sort()).toEqual(['compass_needle']);
+        expect([...RELIC_POOL_READY].filter((id) => relicPoolFromFor(id) === WAYFINDING_POOL_FROM).sort()).toEqual(['compass_needle']);
         for (const id of ['compass_needle', 'scouts_cord'] as const) expect(relicPoolFromFor(id), id).toBe(WAYFINDING_POOL_FROM);
+        // Rules 118: Mason's Square and the Lodestone, behind their own gate; the Plumb Line is held back.
+        expect([...RELIC_POOL_READY].filter((id) => relicPoolFromFor(id) === WAYFINDING_118_FROM).sort()).toEqual(['lodestone', 'masons_square']);
+        for (const id of ['plumb_line', 'masons_square', 'lodestone'] as const) expect(relicPoolFromFor(id), id).toBe(WAYFINDING_118_FROM);
         const hooked = RELIC_POOL_HOOKS.map((hook) => hook.id);
         expect(new Set(hooked).size, 'one hook per relic').toBe(hooked.length);
         expect(hooked.sort()).toEqual([...RELIC_POOL_IDS, ...RELIC_POOL_REWORKS].sort());
         for (const id of RELIC_POOL_READY) expect(hooked.includes(id), id).toBe(true);
     });
 
-    it('reserves all eighteen roster relics and the two of rules 117, each a relic id with a family, a rarity, tags and a design', () => {
-        expect(RELIC_POOL_IDS).toHaveLength(20);
+    it('reserves all eighteen roster relics, the two of rules 117 and the three of rules 118, each a relic id with a family, a rarity, tags and a design', () => {
+        expect(RELIC_POOL_IDS).toHaveLength(23);
         expect(Object.keys(RELIC_POOL_FAMILY).sort()).toEqual([...RELIC_POOL_IDS].sort());
         for (const id of RELIC_POOL_IDS) {
             expect(isRelicId(id), id).toBe(true);
@@ -117,7 +120,7 @@ describe('the relic pool seam (rules 114)', () => {
         expect(families.filter((family) => family === 'trait')).toHaveLength(8);
         expect(families.filter((family) => family === 'board')).toHaveLength(6);
         expect(families.filter((family) => family === 'risk')).toHaveLength(4);
-        expect(families.filter((family) => family === 'wayfinding')).toHaveLength(2);
+        expect(families.filter((family) => family === 'wayfinding')).toHaveLength(5);
     });
 
     it('prices each by its rarity and says it in one clause (R4)', () => {
@@ -135,7 +138,8 @@ describe('the relic pool seam (rules 114)', () => {
     it('shelves exactly the ready pool relics at rules 114 and none at rules 113, and offers one only once ready', () => {
         expect(storeRelicPool(RELIC_POOL_FROM - 1).filter((id) => id in RELIC_POOL_FAMILY)).toEqual([]);
         expect(storeRelicPool(RELIC_POOL_FROM).filter((id) => id in RELIC_POOL_FAMILY).sort()).toEqual(RELIC_POOL_IDS.filter((id) => RELIC_POOL_READY.has(id) && relicPoolFromFor(id) === RELIC_POOL_FROM).sort());
-        expect(storeRelicPool(WAYFINDING_POOL_FROM).filter((id) => id in RELIC_POOL_FAMILY).sort()).toEqual(RELIC_POOL_IDS.filter((id) => RELIC_POOL_READY.has(id)).sort());
+        expect(storeRelicPool(WAYFINDING_POOL_FROM).filter((id) => id in RELIC_POOL_FAMILY).sort()).toEqual(RELIC_POOL_IDS.filter((id) => RELIC_POOL_READY.has(id) && relicPoolFromFor(id) <= WAYFINDING_POOL_FROM).sort());
+        expect(storeRelicPool(WAYFINDING_118_FROM).filter((id) => id in RELIC_POOL_FAMILY).sort()).toEqual(RELIC_POOL_IDS.filter((id) => RELIC_POOL_READY.has(id)).sort());
         const ready = new Set<RelicId>(['heavy_mallet']);
         expect(relicPoolOffered('heavy_mallet', RELIC_POOL_FROM, new Set<RelicId>())).toBe(false);
         expect(relicPoolOffered('heavy_mallet', RELIC_POOL_FROM, ready)).toBe(true);
