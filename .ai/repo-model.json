@@ -1353,8 +1353,8 @@
     {
       "path": "docs/product/COMPETITOR_GAPS_2026-12-08.md",
       "category": "documentation",
-      "bytes": 16238,
-      "sha256": "7e5e3f504b733ee4bcd17d58266330823420ad6518109432c5919d3f30f3da3f"
+      "bytes": 17269,
+      "sha256": "193c0794abb79c230e2102ca0417c3406ef93883b3da3d5d365f20b10539bcc8"
     },
     {
       "path": "docs/product/COMPLETE_PRODUCT_DEFINITION_OF_DONE.md",
@@ -1467,8 +1467,8 @@
     {
       "path": "docs/product/STORE_TRAITS_REDESIGN_2026-11-27.md",
       "category": "documentation",
-      "bytes": 101218,
-      "sha256": "a0c7090df6ad11bf97d684baec13d75f19f4f3fee5fa2c180ecd2a91fc83dad5"
+      "bytes": 112295,
+      "sha256": "2fdc40bd88e2d0dc4181b1f46baa3a23cafe3db437445efa7279feefee1f306b"
     },
     {
       "path": "docs/product/TASK_RECONCILIATION_2026-10-22.md",
@@ -6345,8 +6345,8 @@
     {
       "path": "scripts/soak-relic-value.ts",
       "category": "script",
-      "bytes": 31563,
-      "sha256": "a85814564afad9c97a9177d03f96854305ad3c3142d0d94fee4e9467ea322609"
+      "bytes": 32284,
+      "sha256": "2ae5bfd714638925132cad522d02ab8f639b2c94e1025a5cd1e2baf53e575b84"
     },
     {
       "path": "scripts/soak-runs.ts",
@@ -6357,8 +6357,8 @@
     {
       "path": "scripts/soak-store-ablation.ts",
       "category": "script",
-      "bytes": 33307,
-      "sha256": "1b159332b65dccc092b776e316208d38055dbb600438de47a1f0eaad6356fe8e"
+      "bytes": 34932,
+      "sha256": "aca5137498bb57ab6310e8f99fd63732fd55cb6bb15536de8bb61064cbeb785c"
     },
     {
       "path": "scripts/steam-cloud-config.ts",
@@ -19863,8 +19863,8 @@
     {
       "path": "src/shared/run-soak-relics.test.ts",
       "category": "test",
-      "bytes": 26939,
-      "sha256": "bb9d72f948af67ce7d78a8c138e5167b9fd0065d0054b96a9a6084be2890461c"
+      "bytes": 29201,
+      "sha256": "002ad0d96ac3a1e73bd30d4e94240039146651c56969a312d7ce312d7ad30ef0"
     },
     {
       "path": "src/shared/run-soak.test.ts",
@@ -52786,7 +52786,7 @@
       "path": "src/shared/run-soak-relics.test.ts",
       "layer": "shared",
       "role": "test",
-      "lineCount": 337,
+      "lineCount": 370,
       "imports": [
         "file:src/shared/contracts.ts",
         "file:src/shared/descent-length-rules.ts",

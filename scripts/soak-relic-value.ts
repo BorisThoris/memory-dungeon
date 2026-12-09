@@ -79,6 +79,22 @@ export const withRelicsReady = async <T>(ids: readonly RelicId[], play: () => T 
     }
 };
 
+/**
+ * Measurement only (`yarn soak --ablate-store --unready=<ids>`): the counterpart of `withRelicsReady`. Takes the named
+ * shipped pool relics off the ready set while `play` runs, so the shelf stands as it did before they were readied (a
+ * smaller pool on the current rules), then puts them back. The shipped game never calls it.
+ */
+export const withRelicsUnready = async <T>(ids: readonly RelicId[], play: () => T | Promise<T>): Promise<T> => {
+    const ready = RELIC_POOL_READY as Set<RelicId>;
+    const removed = ids.filter((id) => ready.has(id));
+    for (const id of removed) ready.delete(id);
+    try {
+        return await play();
+    } finally {
+        for (const id of removed) ready.add(id);
+    }
+};
+
 const DEFAULT_SEED_BASE = 31_337;
 /** The gambles in the pool (R10): relics whose cost depends on how the run is played (`RELIC_DESIGN.downside`). */
 const GAMBLES: readonly RelicId[] = storeRelicPool().filter((id) => relicDesign(id)?.downside === 'gamble');

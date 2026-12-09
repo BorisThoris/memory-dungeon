@@ -1131,7 +1131,9 @@ shelf grows from 25 to 27 at rules 120** (`WORKSHOP_POOL_READY`).
   `checkedElsewhere`.
 - **Both together:** each cell stays inside the shelf's interval, but the average player's on 31337 only just (+4.62
   against a lower bound of 4.60, a mean 1.05 floors lower). On 1000003 the drop is 0.42. A 27-relic shelf dilutes each
-  stop's offer; the soak's buyer takes the Spade often, and its gain gifted is smaller than the Loupe's.
+  stop's offer; the soak's buyer takes the Spade often, and its gain gifted is smaller than the Loupe's. (Corrected
+  2026-12-09, "Shelf dilution at 27 relics" below: at 400 paired seeds on two bases the 27-relic shelf's gain is not
+  below the 21-relic shelf's; the 1.05-floor gap was the 25-relic shelf drawing high on those 200 seeds.)
 - **Almanac: fails R7.** It pays back at once (every run meets a rule floor on floor 4 or 5), but pooled its gain is
   +0.52 [-0.31, 1.38] / +0.27 [-0.57, 1.14], and the average player's is -0.36 / +0.21. A run meets a rule floor only
   every few floors, and three lights there do not change the run.
@@ -1151,3 +1153,156 @@ shelf grows from 25 to 27 at rules 120** (`WORKSHOP_POOL_READY`).
   The plain-shelf ablation and the `--ready` ones ran with `WORKSHOP_POOL_READY` empty (the `--ready` runs ready the
   named relics themselves). On the final tree (both ready, the blocks' soak invariants in) the relic-value runs on both bases
   and the plain ablation on both bases were run again: the same numbers to the last digit, 0 invariant violations.
+
+## Shelf dilution at 27 relics, 2026-12-09
+
+Rules 117 to 120 grew the shelf from 21 relics to 27, one family at a time, and each relic was judged alone against the
+shelf before it on 200 paired seeds. At rules 120 the store's gain for the average player on base 31337 came in at +4.62
+floors, against +5.67 for the rules-119 shelf (25 relics), so the question was whether the pool's growth itself thins the
+store. It does not, measured here; no rules changed.
+
+**Method.** Every shelf was played on the current rules (120), so only the pool differs. `yarn soak --ablate-store
+--unready=<ids>` (new, measurement only: `withRelicsUnready` in `scripts/soak-relic-value.ts`, the counterpart of
+`--ready`, tested in `run-soak-relics.test.ts`) takes shipped pool relics off the ready set in every shard. 400 paired
+seeds on bases 31337 and 1000003, the two informed players, store on and off. The shelves:
+
+- 21 (rules 116): `--unready=compass_needle,masons_square,lodestone,bellows,jewelers_loupe,gravediggers_spade`
+- 24 (rules 118): `--unready=bellows,jewelers_loupe,gravediggers_spade`
+- 25 (rules 119): `--unready=jewelers_loupe,gravediggers_spade`
+- 26 without the Spade: `--unready=gravediggers_spade`
+- 27 (rules 120): no flag
+
+Checks on the instrument:
+
+- The store-off arm is identical seed by seed across every shelf. A shelf difference is therefore the store-on runs
+  alone, `normal(x) - normal(21)` paired by seed.
+- The first 200 seeds reproduce the rules-120 rows to the last digit. That covers +4.62 [3.67, 5.64] for 27, +5.67
+  [4.60, 6.79] / +5.04 [4.05, 6.06] for the rules-119 shelf, and +4.84 [3.78, 5.88] for "+ Loupe".
+- There were 0 invariant violations in 16,000 runs.
+
+**Decision rule, fixed before the numbers were read.** The dilution counts as real for a player only if the
+27-against-21 paired interval, pooled over both bases (800 pairs), excludes zero, and its mean has the same sign on each
+base. The per-cell intervals are reported too. Four cells, each read at 95%, give about one chance in five that some
+cell excludes zero by luck.
+
+**Store gain** (store on minus off, floors, 95% bootstrap interval; base 31337 / base 1000003 / pooled):
+
+| Shelf | informed-average | informed-careful |
+|---|---|---|
+| 21 (rules 116) | +4.77 [4.11, 5.43] / +4.33 [3.69, 5.00] / +4.55 [4.08, 5.03] | +10.28 [8.98, 11.59] / +8.77 [7.35, 10.14] / +9.52 [8.56, 10.48] |
+| 24 (rules 118) | +5.67 [4.94, 6.39] / +5.28 [4.60, 6.01] / +5.48 [4.98, 5.99] | +10.72 [9.38, 12.05] / +8.91 [7.51, 10.36] / +9.81 [8.86, 10.77] |
+| 25 (rules 119) | +5.41 [4.71, 6.14] / +4.75 [4.03, 5.45] / +5.08 [4.58, 5.59] | +10.11 [8.76, 11.51] / +8.83 [7.48, 10.21] / +9.47 [8.53, 10.44] |
+| 26, no Spade | +5.21 [4.50, 5.92] / +5.06 [4.33, 5.81] / +5.13 [4.63, 5.66] | +10.32 [8.97, 11.71] / +9.11 [7.75, 10.48] / +9.71 [8.70, 10.67] |
+| 27 (rules 120) | +5.03 [4.35, 5.74] / +4.51 [3.83, 5.25] / +4.77 [4.26, 5.27] | +10.67 [9.28, 12.07] / +8.06 [6.68, 9.45] / +9.37 [8.38, 10.35] |
+
+**Paired difference against the 21-relic shelf** (store-on floors, same seed; base 31337 / base 1000003 / pooled):
+
+| Shelf | informed-average | informed-careful |
+|---|---|---|
+| 24 | +0.90 [0.10, 1.68] / +0.95 [0.17, 1.74] / **+0.92 [0.39, 1.49]** | +0.44 [-0.91, 1.74] / +0.15 [-1.26, 1.54] / +0.29 [-0.68, 1.25] |
+| 25 | +0.64 [-0.20, 1.48] / +0.42 [-0.37, 1.24] / +0.53 [-0.03, 1.10] | -0.17 [-1.54, 1.21] / +0.06 [-1.35, 1.49] / -0.05 [-1.02, 0.93] |
+| 26, no Spade | +0.44 [-0.33, 1.17] / +0.73 [-0.10, 1.56] / +0.58 [0.04, 1.13] | +0.04 [-1.40, 1.49] / +0.34 [-0.96, 1.67] / +0.19 [-0.78, 1.18] |
+| 27 | +0.26 [-0.54, 1.06] / +0.18 [-0.62, 0.99] / **+0.22 [-0.36, 0.79]** | +0.39 [-0.94, 1.72] / -0.70 [-2.22, 0.75] / **-0.16 [-1.17, 0.84]** |
+
+**Verdict: the 27-relic shelf does not dilute the store against the 21-relic shelf.** All four cells include zero, and so
+do both pooled intervals. The rules-120 alarm came from comparing two 200-seed samples:
+
+- The rules-119 shelf (25 relics) drew high on base 31337's first 200 seeds: +5.67 there, +5.16 on the next 200.
+- The 21-relic shelf itself gives +5.00 and +3.67 for the average player on the two halves of base 1000003.
+
+A one-floor gap between two shelves on 200 seeds is within that noise.
+
+**Post hoc, not a trigger.** These contrasts were not planned, so they are reported and not acted on:
+
+- The rules-118 shelf (24 relics: the Needle, Mason's Square, the Lodestone) raised the average player's store gain by
+  +0.92 [0.39, 1.49] pooled, with the same sign on both bases.
+- The three relics after it gave that back. 27 against 24 is -0.70 [-1.31, -0.12] for the average player and -0.45
+  [-1.47, 0.60] for the careful one.
+- No one relic carries the loss:
+  - 25 against 24 (the Bellows): -0.40 [-0.96, 0.14] average, -0.34 [-1.25, 0.63] careful.
+  - 27 against 26 (the Spade): -0.36 [-0.90, 0.16] average, -0.35 [-1.31, 0.60] careful.
+  - 27 against 25 (the workshop pair): -0.31 [-0.89, 0.26] average, -0.10 [-1.07, 0.86] careful.
+- Every one of these intervals includes zero.
+
+**Why the gain holds: the six were swapped in one for one, and it is not a gold effect.** Figures are for the store-on
+arm, both bases pooled, per run of the average player, from 21 to 24, 25 and 27. The careful player moves the same way.
+
+- **Fewer of the old relics on offer, not fewer relics.**
+  - All six additions are common, so the common bucket grew from 10 to 16. Cinder Heart is common since its rules-114
+    rework; uncommon is 8 and rare 3.
+  - Offers of the ten old commons fell from 10.07 a run to 8.52, 7.77 and 6.91. The six new ones made up the difference
+    (0, 2.56, 3.09, 3.92), so the common bucket's total stayed at 10.1-10.8 offers a run.
+  - Per 100 runs, offered / affordable / first-bought, 21 then 27:
+    - Long Look: 128/60/37, then 97/38/17
+    - Cartographer's Pin: 107/52/39, then 64/31/27
+    - Cinder Heart: 113/47/23, then 69/30/11
+    - Deep Pockets: 101/51/61, then 88/35/46
+    - Mend Thread: 68/44/57, then 48/29/39
+  - The uncommon bucket's draws do not change. Its relics are offered as often (Hot Streak 20 per 100 runs, then 21;
+    Moss, Tide and Bone Hearts, Second Wind and Stasis Anchor flat).
+  - The one exception is the Tallow Candle (155, then 121). It is ranked (rules 116), and away from its rarity it shares
+    one place with the other ranked relics in the common bucket, which the new commons now crowd.
+- **The buyer buys as many relics, and swaps old for new.**
+  - Relics a run: 4.96, 5.02, 4.99, 4.97. Purchases a run: 12.78, 13.34, 13.13, 12.94.
+  - First purchases by what the relic acts on, 21 against 27: lives 2.12 / 2.04, knowledge 1.91 / 2.18, mistakes 0.24 /
+    0.17, gold 0.19 / 0.13.
+  - The planned buyer ranks lives first. The Spade acts on lives and is common and cheap, so it became the most frequent
+    first relic at 27 (first-bought in 42 of 100 runs for the average player, 58 for the careful one). It takes the place
+    of Deep Pockets, Mend Thread and the Frenzy Dial, while its gain when gifted is the smallest of the six (+1.09 / +1.10
+    pooled, rules 120).
+  - That is the "buys worse relics" mechanism, at most. It is a property of the soak's fixed buyer order as much as of the
+    shelf, and its effect is not separable from zero (27 against 26 above).
+- **Not gold.**
+  - Gold earned a run: 1082, 1145, 1117, 1082.
+  - Gold on arrival at stops 0-4 (median): 84/178/203/238/240 at 21 and 84/178/205/235/245 at 27.
+  - Gold at the end: 130 against 124. Rerolls 0.20 against 0.19, sells 1.24 against 1.29.
+- **The pick-share bar barely moves with the pool.**
+  - The same ten relics are under 1/(2N) at 21, 24 and 27: the Gilded Chain, the Interest Coin, the Tide and Bone Hearts,
+    Second Wind, the Stasis Anchor, Hot Streak, Blood Price, the Minted Halo and the Glass Crown. The Lead Apron sits on
+    the line.
+  - None is over 25%.
+  - The LOW list is the gold, score and rare relics. The buyer's order (lives, knowledge, mistakes, gold, score) leaves
+    them unbought whatever the pool's size.
+
+**Hot Streak's exemption.** `POOL_SOAK_SELDOM_BOUGHT` in `run-soak-relics.test.ts` stays, and its comment now gives the
+measured cause:
+
+- Hot Streak is offered only on a streak, and it acts on gold, which the planned buyer ranks below lives, knowledge and
+  mistakes.
+- At 21 relics the average player already took it in 1 run of 100 (offered 20, affordable 11). At 27: offered 21,
+  affordable 12, still 1 in 100.
+- The pool's growth did not cause this, so removing relics would not lift it. Only a buyer that values gold, or a
+  different Hot Streak, would.
+
+**Survival.** No rules changed, so `gate:warden-reach` stands as it passed at rules 120.
+
+**Growth plan for the pool.**
+
+1. **No cap is needed for dilution's sake at 27.** The measured cost of six more relics is +0.22 / -0.16 floors against
+   21, both indistinguishable from zero. Where the gain moves, it moves with which relics were added, not how many.
+2. **Judge each addition against the shelf before it, on 400 paired seeds on two bases, pooled.** Use `--unready` on the
+   current tree rather than a frozen copy, and read the pooled interval. 200-seed single-base comparisons swing about a
+   floor between shelves that do not differ.
+3. **Stop filling the common bucket.** All six additions landed there, so every new common thins the ten old ones; Long
+   Look's offers fell by a quarter and the Pin's by two fifths. A relic that asks the run to build around it belongs in
+   uncommon (8) or rare (3), whose draws (25-30% and 5-20% of places by act) are shared by fewer relics. A family that
+   adds three commons at once should measure them together, as here, as well as alone.
+4. **Watch the planned buyer, not only the shelf.** Its fixed order buys a cheap lives relic ahead of a stronger
+   knowledge one (the Spade), and never buys gold. A new lives relic needs its gifted gain to be at least that of Deep
+   Pockets and Mend Thread, or it will lower the store's measured gain by being bought first.
+5. **Past about 30 shelvable relics, before growing further** (a judgement, not a measurement), one of these needs
+   measuring first:
+   - a fourth shelf place at stops from the second act on;
+   - a draw weighted toward relics not yet shown this run.
+
+   Both are built and measured behind a flag the way `--unready` is, and either would need a new rules version, a hall
+   room and replay hashes. Neither was built now, because no dilution was found to fix.
+
+**Reproduce** (each about 7 minutes with `--jobs=7` on the VM):
+
+```
+yarn soak --ablate-store --seeds=400 --jobs=7 --seed-base=<31337|1000003> --players=informed-average,informed-careful [--unready=<ids>] --json=<out>.json
+```
+
+The per-relic offer and purchase counts above come from the `--json` output (`relicLedger`, `stops`, `stopChoice`) of
+the `normal` arm, folded by shelf.

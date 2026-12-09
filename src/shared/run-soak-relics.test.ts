@@ -7,8 +7,8 @@ import { relicRarity, STOP_CHOICE_FROM } from './stop-choice-rules';
 import { TRAIT_CHARGES_FROM } from './trait-sighting';
 import { RARITY_RANKS_FROM } from './rarity-rank-rules';
 import { censusTimeout } from '../test/censusTimeout';
-import { heldBackRelics, withRelicsReady } from '../../scripts/soak-relic-value';
-import { ablationPickShares, parseReady } from '../../scripts/soak-store-ablation';
+import { heldBackRelics, withRelicsReady, withRelicsUnready } from '../../scripts/soak-relic-value';
+import { ablationPickShares, parseReady, parseUnready } from '../../scripts/soak-store-ablation';
 import { RELIC_POOL_READY } from './relic-pool-rules';
 
 /** The most seeds (each played by every soak player) the ST-4 test plays looking for a purchase of every ready pool relic. */
@@ -17,6 +17,9 @@ const POOL_SOAK_SEED_CAP = 8;
  * Not rare, yet seldom bought by the soak players, so it may need the buyer that wants only it. Hot Streak (uncommon): with
  * the shelf at 27 (rules 120) the ablation's informed buyers took it in 1 of 200 runs each, 0% of first purchases, and
  * no soak player bought it in 12 seeds here (measured 2026-12-09); it was already under the 1/(2N) pick-share bar at 25.
+ * The cause is the buyer, not the pool's size (the shelf dilution study, 2026-12-09, 400 seeds on two bases): it is shelved
+ * only on a streak and acts on gold, which the planned buyer ranks below lives, knowledge and mistakes, so the average player
+ * took it in 1 run of 100 with the shelf at 21 as at 27 (offered 20 and 21 times, affordable 11 and 12, per 100 runs).
  */
 const POOL_SOAK_SELDOM_BOUGHT: readonly RelicId[] = ['hot_streak'];
 /** The most seeds a buyer that wants only a still-unbought rare relic plays to buy it (it took one for Blood Price). */
@@ -333,4 +336,34 @@ describe('the store ablation, a held relic readied', () => {
             ['deep_pockets', 0, 'LOW']
         ]);
     });
+});
+
+/**
+ * `yarn soak --ablate-store --unready=<ids>` (`scripts/soak-store-ablation.ts`): shipped pool relics off the shelf for one
+ * ablation, so a smaller pool can be measured on the current rules (the shelf dilution study at rules 120). Only shipped
+ * pool relics are accepted, and the ready set is put back afterwards.
+ */
+describe('the store ablation, shipped relics unreadied', () => {
+    const SINCE_116: RelicId[] = ['compass_needle', 'masons_square', 'lodestone', 'bellows', 'jewelers_loupe', 'gravediggers_spade'];
+
+    it('accepts shipped pool relics only', () => {
+        expect(parseUnready(undefined)).toEqual([]);
+        expect(parseUnready('')).toEqual([]);
+        expect(parseUnready('bellows,lodestone,bellows')).toEqual(['bellows', 'lodestone']);
+        // Held back (no shelf offers it), a reworked Heart (readiness switches its rule, not its place), a camp relic, a typo.
+        expect(() => parseUnready('cornerstone')).toThrow(/not a shipped pool relic/u);
+        expect(() => parseUnready('cinder_heart')).toThrow(/not a shipped pool relic/u);
+        expect(() => parseUnready('deep_pockets')).toThrow(/not a shipped pool relic/u);
+        expect(() => parseUnready('belows')).toThrow(/not a shipped pool relic/u);
+    });
+
+    it('takes them off the shelf only while the measurement plays, then restores the ready set', async () => {
+        const before = [...RELIC_POOL_READY].sort();
+        const shelf = storeRelicPool();
+        const during = await withRelicsUnready(parseUnready(SINCE_116.join(',')), () => storeRelicPool());
+        expect(during).toHaveLength(shelf.length - SINCE_116.length);
+        for (const id of SINCE_116) expect(during, id).not.toContain(id);
+        expect([...RELIC_POOL_READY].sort()).toEqual(before);
+        expect(storeRelicPool()).toEqual(shelf);
+    }, censusTimeout(300_000));
 });

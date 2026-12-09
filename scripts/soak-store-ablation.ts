@@ -28,6 +28,10 @@
  * in gold, on the shelf, keep the store's gain? With `--ready` (or `--pick-shares`) the report adds each relic's share
  * of first purchases in the `normal` arm, against ST-4's bars (under 1/(2N) or over 25%). Without either, the output
  * is unchanged.
+ *
+ * `--unready=a,b` (measurement only) is the counterpart: it takes the named shipped pool relics off the shelf for this run
+ * (`withRelicsUnready`), so a smaller pool can be measured on the current rules (the shelf dilution study, rules 120:
+ * the 21-relic shelf of rules 116 is `--unready=compass_needle,masons_square,lodestone,bellows,jewelers_loupe,gravediggers_spade`).
  */
 import { spawn } from 'node:child_process';
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -38,8 +42,9 @@ import { GAME_RULES_VERSION, type RelicId } from '../src/shared/contracts';
 import { isActBossLevel } from '../src/shared/floor-mutator-schedule';
 import { createMulberry32, hashStringToSeed, pickRngIndex } from '../src/shared/rng';
 import { RELIC_IDS } from '../src/shared/run-relic-rules';
+import { RELIC_POOL_FAMILY, RELIC_POOL_READY } from '../src/shared/relic-pool-rules';
 import { formatSoakEconomy, formatStopChoices } from './soak-economy-report';
-import { heldBackRelics, pickShareLow, withRelicsReady } from './soak-relic-value';
+import { heldBackRelics, pickShareLow, withRelicsReady, withRelicsUnready } from './soak-relic-value';
 import {
     INFORMED_SOAK_PLAYERS,
     SOAK_PLAYERS,
@@ -95,7 +100,8 @@ const parseArgs = (argv: readonly string[]) => {
         out: value('out'),
         json: value('json'),
         ready: parseReady(value('ready')),
-        pickShares: argv.includes('--pick-shares') || value('ready') !== undefined
+        unready: parseUnready(value('unready')),
+        pickShares: argv.includes('--pick-shares') || value('ready') !== undefined || value('unready') !== undefined
     };
 };
 
@@ -105,6 +111,18 @@ export const parseReady = (raw: string | undefined): RelicId[] => {
     const held = heldBackRelics();
     const ids = raw.split(',').map((id) => id.trim()).filter((id) => id.length > 0) as RelicId[];
     for (const id of ids) if (!held.includes(id)) throw new Error(`--ready=${id}: not a held-back pool relic; those are ${held.join(', ')}`);
+    return [...new Set(ids)];
+};
+
+/**
+ * `--unready=a,b`: shipped pool relics only (a relic the rules-114 roster added and a family readied; not a reworked Heart,
+ * whose readiness switches its rule rather than its place on the shelf, and not a held-back relic, which no shelf offers).
+ */
+export const parseUnready = (raw: string | undefined): RelicId[] => {
+    if (raw === undefined || raw === '') return [];
+    const shipped = [...RELIC_POOL_READY].filter((id) => id in RELIC_POOL_FAMILY);
+    const ids = raw.split(',').map((id) => id.trim()).filter((id) => id.length > 0) as RelicId[];
+    for (const id of ids) if (!shipped.includes(id)) throw new Error(`--unready=${id}: not a shipped pool relic; those are ${shipped.join(', ')}`);
     return [...new Set(ids)];
 };
 
@@ -465,7 +483,7 @@ const reportPickShares = (options: Options, runs: readonly AblationRun[], pool: 
     const players = Object.keys(options.players);
     const byPlayer = players.map((player) => ablationPickShares(runs, player, pool));
     return [
-        `\n## Pick share (R14), store normal: each relic's share of first purchases (bar: LOW under 1/(2N), N = ${pool.length} shelvable = ${fixed(pickShareLow(pool.length) * 100, 2)}%; HIGH over ${PICK_SHARE_HIGH * 100}%)${options.ready.length > 0 ? `; readied: ${options.ready.join(', ')}` : ''}`,
+        `\n## Pick share (R14), store normal: each relic's share of first purchases (bar: LOW under 1/(2N), N = ${pool.length} shelvable = ${fixed(pickShareLow(pool.length) * 100, 2)}%; HIGH over ${PICK_SHARE_HIGH * 100}%)${options.ready.length > 0 ? `; readied: ${options.ready.join(', ')}` : ''}${options.unready.length > 0 ? `; unreadied: ${options.unready.join(', ')}` : ''}`,
         `(${players.map((player, index) => `${player} ${byPlayer[index]!.total} first purchases`).join(', ')})`,
         table(
             ['relic', ...players.flatMap((player) => [`${player} share`, 'bar'])],
@@ -477,7 +495,8 @@ const reportPickShares = (options: Options, runs: readonly AblationRun[], pool: 
 export const runStoreAblation = async (argv: readonly string[]): Promise<void> => {
     const options = parseArgs(argv);
     // `--ready`: the named held relics on the shelf for this process alone (each shard readies its own).
-    await withRelicsReady(options.ready, () => playStoreAblation(options, argv));
+    // `--unready`: the named shipped relics off the shelf, the same way (a smaller pool on the current rules).
+    await withRelicsUnready(options.unready, () => withRelicsReady(options.ready, () => playStoreAblation(options, argv)));
 };
 
 const playStoreAblation = async (options: Options, argv: readonly string[]): Promise<void> => {
@@ -491,7 +510,7 @@ const playStoreAblation = async (options: Options, argv: readonly string[]): Pro
     const runs = options.jobs > 1 ? await runShards(options, argv) : tasks.map((task) => playTask(options, task));
     if (options.json) writeFileSync(options.json, JSON.stringify(runs));
     const lines = [
-        `# Store ablation: ${options.seeds} seeds from ${options.seedBase} x ${Object.keys(options.players).length} players x arms ${options.arms.join('/')}, cap ${options.floors} floors (${((Date.now() - started) / 1000).toFixed(0)} s)${options.ready.length > 0 ? `, readied: ${options.ready.join(', ')}` : ''}`,
+        `# Store ablation: ${options.seeds} seeds from ${options.seedBase} x ${Object.keys(options.players).length} players x arms ${options.arms.join('/')}, cap ${options.floors} floors (${((Date.now() - started) / 1000).toFixed(0)} s)${options.ready.length > 0 ? `, readied: ${options.ready.join(', ')}` : ''}${options.unready.length > 0 ? `, unreadied: ${options.unready.join(', ')}` : ''}`,
         ...reportDepth(options, runs),
         ...reportStore(options, runs),
         ...reportCharges(options, runs),
