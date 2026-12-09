@@ -4,6 +4,7 @@ import type {
     RunState
 } from './contracts';
 import { releaseRealmHoldsIfStuck } from './realm-weather-rules';
+import { onPoolPeek } from './relic-pool-rules';
 import {
     createMulberry32,
     deriveShuffleRngSeed,
@@ -286,7 +287,7 @@ export const applyPeek = (run: RunState, tileId: string): RunState => {
         return run;
     }
     // Rules 115 (`trait-charge-rules.ts`): a peeked card is one the player has seen, for an Inscription.
-    return recordSighting({
+    const peeked = recordSighting({
         ...run,
         peekCharges: decrementRunCounter(run.peekCharges),
         powersUsedThisRun: true,
@@ -294,6 +295,8 @@ export const applyPeek = (run: RunState, tileId: string): RunState => {
         forgottenTileIdsThisFloor: rememberForgottenTiles(run.forgottenTileIdsThisFloor, [tileId]),
         peekRevealedTileIds: [...peekRevealedTileIds, tileId]
     }, [tileId]);
+    // Rules 120 (`relic-pool-workshop.ts`): a held pool relic answers the peek (the Jeweler's Loupe); none, the same run.
+    return onPoolPeek(run, peeked, tileId);
 };
 
 /**

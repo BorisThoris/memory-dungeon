@@ -22,6 +22,7 @@ import { clearedOnStreak, GAMBLERS_PURSE_LIVES, gamblersPurseExtraCost, relicStr
 import { poolFloorLimits, poolRelicLive, RELIC_POOL_FAMILY, RELIC_POOL_READY } from './relic-pool-rules';
 import { lodestoneArmed, plumbLineOpen, scoutsCordOpen, shareRowOrColumn } from './relic-pool-wayfinding';
 import { fuseCordFirstMatch, POWDER_KEG_MISS_COST } from './relic-pool-kindling';
+import { almanacOpen, gravediggersSpadeOpen, spadeRowSuit } from './relic-pool-workshop';
 import { boardPoolLit, chalkMarkedTileIds } from './relic-pool-board';
 import { BLOOD_PRICE_GOLD, CLEAN_SWEEP_GOLD, HOT_STREAK_MATCH_GOLD, HOT_STREAK_MISS_GOLD, MEND_THREAD_LIVES } from './relic-pool-risk';
 import { runChainTier } from './chain-tier-rules';
@@ -1540,7 +1541,8 @@ export const SOAK_INVARIANTS: Readonly<Record<string, Check>> = {
             if (run.elementStreak?.suit === spent!.suit) return `reaction kept the ${spent!.suit} streak`;
         }
         // The pop is the reaction's: on a realm floor a turn that takes more than its own pair reacted.
-        const pairsGone = (run.board?.matchedPairs ?? 0) - (before.board?.matchedPairs ?? 0);
+        // Rules 120: a pair the Gravedigger's Spade dug in the same action is the Spade's, not the reaction's.
+        const pairsGone = (run.board?.matchedPairs ?? 0) - (before.board?.matchedPairs ?? 0) - spadeDugPairs(before, run);
         if (run.realmId && pairsGone > 1 && reacted <= 0) return `${pairsGone} pairs left the floor with no reaction`;
         if ((run.stats.mismatches ?? 0) > (before.stats.mismatches ?? 0) && run.elementStreak != null) {
             return `streak ${JSON.stringify(run.elementStreak)} survived a miss`;
@@ -1615,6 +1617,12 @@ export const fuseCordOpening = <P extends readonly [Tile, Tile]>(board: BoardSta
     };
     return pairs.reduce((best, pair) => (touching(pair) > touching(best) ? pair : best), pairs[0]!);
 };
+
+/** Rules 120 (`relic-pool-workshop.ts`): pairs the Gravedigger's Spade dug between `before` and `run` (0 without it). */
+function spadeDugPairs(before: RunState, run: RunState): number {
+    const last = lastRelicTriggerSeq(before);
+    return (run.relicTriggers ?? []).filter((entry) => entry.id === 'gravediggers_spade' && entry.effect === 'pop' && entry.seq > last).reduce((sum, entry) => sum + entry.amount, 0);
+}
 
 // A player can only turn what the realm lets them: frozen and vined cards are passed over.
 const hiddenReal = (run: RunState): Tile[] =>
@@ -2029,11 +2037,21 @@ export const soakRun = ({
         const wantedIds = new Set(wanted.map((tile) => tile.id));
         // Rules 117: holding the Scout's Cord, it scouts while the Cord forgives (no pair gone yet), leaving known pairs for later.
         // Rules 118: with the Lodestone armed by a miss, it opens on a card it does not know, so the light shows a partner it needs.
-        const scouting = ((poolRelicLive(run, 'scouts_cord') && scoutsCordOpen(run)) || (poolRelicLive(run, 'lodestone') && lodestoneArmed(run))) && pool.some((tile) => !memory!.holds(board, tile.id));
+        // Rules 120: on a match-rule floor with the Almanac's lights left, it opens on a card it does not know, so the light
+        // shows a partner it needs. Not on Sequences, where a card opened out of its order cannot be claimed (measured: there
+        // it cost misses, 61 to 91 in 60 runs of the average player).
+        const almanacScouting = poolRelicLive(run, 'almanac') && almanacOpen(run) && board.matchRule !== 'sequences';
+        const scouting = ((poolRelicLive(run, 'scouts_cord') && scoutsCordOpen(run)) || (poolRelicLive(run, 'lodestone') && lodestoneArmed(run)) || almanacScouting) && pool.some((tile) => !memory!.holds(board, tile.id));
         const pairs = scouting ? [] : memory!.knownPairs(board, pool);
         if (pairs.length > 0) {
             // Rules 119: holding the Fuse Cord, it opens the floor on the known pair sitting in the biggest clump of its element.
             if (pairs.length > 1 && poolRelicLive(run, 'fuse_cord') && fuseCordFirstMatch(run)) return fuseCordOpening(board, pairs)[0];
+            // Rules 120: holding the Gravedigger's Spade with a dig left, it takes next a known pair of the element it just matched.
+            if (pairs.length > 1 && poolRelicLive(run, 'gravediggers_spade') && gravediggersSpadeOpen(run)) {
+                const suit = spadeRowSuit(run);
+                const sameElement = suit == null ? [] : pairs.filter(([a]) => a.suit === suit);
+                if (sameElement.length > 0) return pick(sameElement)[0];
+            }
             const preferred = pairs.filter(([a, b]) => wantedIds.has(a.id) || wantedIds.has(b.id));
             return pick(preferred.length > 0 ? preferred : pairs)[0];
         }

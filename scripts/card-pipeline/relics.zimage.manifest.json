@@ -181,6 +181,20 @@
       "target": "src/renderer/assets/ui/relics/relic-bellows.webp",
       "seed": 71250,
       "prompt": "Dark fantasy game relic: a blacksmith's hand bellows seen from above, two flat teardrop-shaped wooden boards joined by folded pleated brown leather, two short handles at the wide end and a short brass nozzle at the narrow tip puffing a small swirl of golden embers, centred alone on a plain deep slate-blue ground with soft even studio light from the front, gentle cyan rim glow and warm gold highlights, painterly dark fantasy digital painting in gold and teal, one clear object filling the middle of the square image, crisp silhouette readable at small size."
+    },
+    {
+      "id": "relic-jewelers-loupe",
+      "relic": "jewelers_loupe",
+      "target": "src/renderer/assets/ui/relics/relic-jewelers-loupe.webp",
+      "seed": 71260,
+      "prompt": "Dark fantasy game relic: a jeweler's loupe, a small round brass-rimmed magnifying lens on a short folding handle, a tiny glowing golden gem seen enlarged through the glass, centred alone on a plain deep slate-blue ground with soft even studio light from the front, gentle cyan rim glow and warm gold highlights, painterly dark fantasy digital painting in gold and teal, one clear object filling the middle of the square image, crisp silhouette readable at small size."
+    },
+    {
+      "id": "relic-gravediggers-spade",
+      "relic": "gravediggers_spade",
+      "target": "src/renderer/assets/ui/relics/relic-gravediggers-spade.webp",
+      "seed": 71270,
+      "prompt": "Dark fantasy game relic: an old gravedigger's spade standing upright, a worn dark wooden shaft with a T-shaped handle and a rounded iron blade flecked with a little earth and glowing golden runes, centred alone on a plain deep slate-blue ground with soft even studio light from the front, gentle cyan rim glow and warm gold highlights, painterly dark fantasy digital painting in gold and teal, one clear object filling the middle of the square image, crisp silhouette readable at small size."
     }
   ]
 }

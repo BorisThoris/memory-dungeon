@@ -1039,3 +1039,115 @@ from 24 to 25 at rules 119.**
   ```
 
   The plain-shelf ablation ran with `KINDLING_POOL_READY` empty, the `--ready=bellows` one readies it itself.
+
+## Rules 120: the workshop relics, three that act often, 2026-12-09
+
+The relics of rules 117 to 119 answer events a run meets a few times a floor at best (a lined miss, the floor's first
+match, Warm). Rules 120 (`GAME_RULES_VERSION` 120) adds a family, `workshop` (`src/shared/relic-pool-workshop.ts`), built
+for triggers a run meets every floor, chosen by a probe before any design (store off, base 31337, floors 4-8): the
+informed players peek 0.5-2.6 times a floor and match a peeked card about once; they make two matches in a row of one
+element 2.3-2.4 times a floor; every run meets a match-rule floor (the Gate) by floor 4 or 5. Bombs (0.03-0.23 a floor),
+shuffles (none) and early misses (0.1-0.7) were too rare to build on; the Fold (from floor 11) and Layers (never by floor
+16) fail R9 by construction. Every change is gated on the rules version and on the relic being ready and held
+(`poolRelicLive`), so rules 119 and older replay unchanged: a replay hash of 8 players x 12 seeds x 24 floors at rules
+116 to 119 (store on; no gift, and each of the Needle, Mason's Square, the Lodestone and the Bellows gifted), with the
+three new relic-ledger keys stripped, is identical line for line before and after the change (21 lines, on the tree
+with the relics built and none ready). On the final tree (the Loupe and the Spade ready) no gift, the Needle
+and the Bellows hash again as before, and each of the three new relics gifted at rules 116-119 hashes exactly as an
+inert gift does (at 116-118 the same as the Bellows gifted there; at 119 the three agree with one another).
+
+- **Three new relics,** each a mechanic block (`src/mechanics/jewelers_loupe`, `gravediggers_spade`, `almanac`), all
+  common, none paying gold, none on a timer:
+  - **Jeweler's Loupe** (knowledge). The first two peeks of each floor also light the peeked card's partner until the
+    next flip. A peek now has a relic seam (`onPeek` in `relic-pool-hooks.ts`; `applyPeek` calls `onPoolPeek`). It
+    turns a peek from one card into a pair found, so it asks where to spend the peeks.
+  - **Gravedigger's Spade** (lives). Two matches in a row of one element take the nearest pair of that element whose two
+    cards lay face down as the turn began off the board, twice a floor: no turn, no score, no power counted (it uses the
+    bomb's `takePairOffBoard`, keeping `powersUsedThisRun`), and the match's own light comes off the pair it takes. It
+    never takes the floor's last pair, never through the Fold's wall (rooms read from the turn's starting board, since a
+    restless floor can move cards inside the turn), never a card the turn itself dealt (Colossus), never while a Hold is
+    up or a Zone replays. A miss, or its own dig, starts the row again. It asks which element to chain. The turn seam hands it
+    the dig (`PoolMatchContext.takePair`): a relic module importing `board-power-actions.ts` closes an import cycle back
+    to `relic-pool-rules.ts` that broke the app's boot in the browser (unit tests did not see it; the hall-room boot did).
+  - **Almanac** (knowledge). On a floor with a match rule, a turn's first card lights the cards it pairs with under that
+    rule (Opposites, Element pairs, Triples, Sequences) until the next flip, three times a floor.
+  - Rejected before building: a peek refund (the players end floors with 1.4-3.0 peeks unspent, so it would pay back at
+    once and gain nothing), more combo-link or free-miss relics (measured useless, or too rare early for R9), relics on
+    bombs or shuffles (dead triggers). The local model's brainstorm came back truncated once and declined once.
+- **Soak.** The informed players prefer, among known pairs, one of the Spade's row element while it has digs left
+  (`spadeRowSuit`), and while the Almanac has lights left on a rule floor other than Sequences they open on a card they
+  do not know. The Almanac's first version scouted on Sequences too, where a card opened out of order cannot be claimed:
+  measured over 60 runs of the average player, its Sequences misses rose from 61 to 91; that was its one retune, made on
+  base 31337 only, with 777001 left as the confirmation. Invariants (in each block's `soak.ts`): a Loupe light answers a
+  peek and shows the peeked card's own partners; a Spade dig follows a match of the same element and takes one
+  face-down pair of it, gone after the action; an Almanac light answers a turn's first card on a rule floor and shows its
+  own partners. The reaction invariant (a primed streak's reaction) subtracts the Spade's dug pairs. Two false positives
+  found by the census soak were fixed in the invariant, not the rule: on Element pairs a match re-keys the leftover halves
+  into a pair, and on Layers a dug card's cell can take the card beneath it.
+- **Hall.** `jewelers-loupe` (two peeks show a partner, the third does not) and `gravediggers-spade` (a row of two Ember
+  matches digs the nearest Ember pair; the next Ember match starts a new row). The Almanac is held back, so its block
+  names where it is checked (`relic-pool-workshop.test.ts`).
+
+**Relic value** (`yarn soak --relic-value --include-held --relics=jewelers_loupe,gravediggers_spade,almanac --choice=off`,
+200 paired seeds, cap 60; floors gained when gifted at the first stop with the store off; base 31337 / base 777001; store
+off: average 12.45 / 11.93 floors, careful 18.31 / 19.18; 0 invariant violations):
+
+| Relic | informed-average | informed-careful | Pooled | R9 (median payback, average / careful) |
+|---|---|---|---|---|
+| Jeweler's Loupe | +0.60 [-0.07, 1.29] / +1.45 [0.85, 2.03] | +4.16 [2.38, 6.00] / +4.15 [2.19, 6.13] | +2.38 [1.43, 3.38] / +2.80 [1.76, 3.83] | 2 / 2 on both, paid 100%: pass |
+| Gravedigger's Spade | +0.54 [-0.17, 1.24] / +0.63 [-0.01, 1.27] | +1.64 [0.07, 3.35] / +1.57 [-0.26, 3.35] | +1.09 [0.21, 1.98] / +1.10 [0.14, 2.02] | 1 / 1 on both, paid 100%: pass |
+| Almanac | -0.36 [-1.11, 0.34] / +0.21 [-0.48, 0.89] | +1.41 [-0.14, 2.89] / +0.34 [-1.24, 1.89] | +0.52 [-0.31, 1.38] / +0.27 [-0.57, 1.14] | 1 / 1 and 2 / 2, paid 100%: pass |
+
+The report flags the Loupe `dominant` (its pooled gain is over twice the median relic's, interval above the next-best
+mean); that is not one of ST-4's bars, and readied it is not a dominant pick (below).
+
+**Store ablation** (`yarn soak --ablate-store --pick-shares [--ready=<ids>]`, 200 paired seeds, the two informed
+players; base 31337 / base 1000003). Store on minus store off, floors; the store-off arm is the same run in every
+configuration (12.45 / 12.19 average, 18.31 / 20.03 careful). The plain shelf ran from a frozen copy of the tree with
+`WORKSHOP_POOL_READY` empty.
+
+| Shelf | informed-average | informed-careful |
+|---|---|---|
+| rules 119 shelf at rules 120 (N = 25) | +5.67 [4.60, 6.79] / +5.04 [4.05, 6.06] | +10.86 [8.88, 12.93] / +8.27 [6.42, 10.11] |
+| + Jeweler's Loupe (N = 26) | +4.84 [3.78, 5.88] / +5.61 [4.58, 6.67] | +10.60 [8.77, 12.51] / +8.67 [6.78, 10.61] |
+| + Gravedigger's Spade (N = 26) | +5.16 [4.10, 6.23] / +4.88 [3.85, 5.95] | +9.64 [7.81, 11.55] / +7.42 [5.58, 9.38] |
+| + both (N = 27) | +4.62 [3.67, 5.64] / +4.62 [3.62, 5.63] | +10.63 [8.72, 12.65] / +8.38 [6.43, 10.31] |
+
+**Pick share** (R14, bar 1/(2N) = 1.85% at N = 27 to 25%), both readied: the Loupe takes 3% / 4% of first purchases
+(average) and 4% / 3% (careful); the Spade 8% / 10% (average) and 10% / 11% (careful). Readied alone (N = 26, bar 1.92%):
+the Loupe 5% / 7% and 4% / 6%, the Spade 10% / 11% and 10% / 11%.
+
+**Decision: the Jeweler's Loupe and the Gravedigger's Spade go on the shelf; the Almanac is built and held back. The
+shelf grows from 25 to 27 at rules 120** (`WORKSHOP_POOL_READY`).
+
+- **Jeweler's Loupe: passes.** R7 holds pooled on both bases and for the careful player on both; the average player's
+  interval reaches zero on 31337 only (+0.60 [-0.07, 1.29]) and is above it on 777001. It pays back in a median 2 floors.
+  Readied, the store's gain stays inside the shelf's interval for both players on both bases, and it takes 3-7% of first
+  purchases.
+- **Gravedigger's Spade: passes pooled, with the Lodestone's and the Bellows' caveat.** R7 holds pooled on both bases
+  (both intervals above zero); per player only the careful player on 31337 clears zero. It pays back in a median 1 floor.
+  Readied, the store's gain stays inside the shelf's interval in all four cells, and it takes 8-11% of first purchases.
+  If the owner wants R7 per player, unready it (`WORKSHOP_POOL_READY`) and move its hall room's walks to
+  `checkedElsewhere`.
+- **Both together:** each cell stays inside the shelf's interval, but the average player's on 31337 only just (+4.62
+  against a lower bound of 4.60, a mean 1.05 floors lower). On 1000003 the drop is 0.42. A 27-relic shelf dilutes each
+  stop's offer; the soak's buyer takes the Spade often, and its gain gifted is smaller than the Loupe's.
+- **Almanac: fails R7.** It pays back at once (every run meets a rule floor on floor 4 or 5), but pooled its gain is
+  +0.52 [-0.31, 1.38] / +0.27 [-0.57, 1.14], and the average player's is -0.36 / +0.21. A run meets a rule floor only
+  every few floors, and three lights there do not change the run.
+- **On the shelf.** Both have paintings for the stop (ST-7) from the local Z-Image-Turbo (`relics.zimage.manifest.json`,
+  seeds 71260 and 71270, takes c02 and c03 in `relics.zimage.picks.json`). The soak test that wants every ready relic
+  bought by a soak player within 8 seeds now names Hot Streak (uncommon, under the pick-share bar since rules 116) among
+  the relics that may need the buyer that wants only it: with 27 on the shelf no soak player bought it in 12 seeds.
+- **Survival.** `yarn gate:warden-reach` passes at rules 120 (10% misses: median floor 40, 94 Warden clears, 0 fell;
+  15%: median 40, 63 cleared, 5 fell).
+- **Reproduce.**
+
+  ```
+  yarn soak --relic-value --include-held --relics=jewelers_loupe,gravediggers_spade,almanac --choice=off --seeds=200 --jobs=6 --seed-base=<31337|777001> --players=informed-average,informed-careful
+  yarn soak --ablate-store --seeds=200 --jobs=6 --seed-base=<31337|1000003> --pick-shares [--ready=jewelers_loupe,gravediggers_spade]
+  ```
+
+  The plain-shelf ablation and the `--ready` ones ran with `WORKSHOP_POOL_READY` empty (the `--ready` runs ready the
+  named relics themselves). On the final tree (both ready, the blocks' soak invariants in) the relic-value runs on both bases
+  and the plain ablation on both bases were run again: the same numbers to the last digit, 0 invariant violations.

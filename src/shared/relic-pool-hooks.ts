@@ -26,6 +26,12 @@ export interface PoolMatchContext {
     readonly extraLinks: number;
     /** Rules 119: the pairs a kindling relic added to this match's pop (`chunk-break-rules.ts` `relicPop`), when any. */
     readonly relicPop?: { readonly id: RelicId; readonly pairs: number };
+    /**
+     * Rules 120: takes a pair off the board the way a bomb does (`board-power-actions.ts` `takePairOffBoard`), handed in by
+     * the seam, since a relic module importing it would close an import cycle through `chunk-break-rules.ts` back to
+     * `relic-pool-rules.ts` (in the browser: `POOL_RELICS` read before its initialisation). The Gravedigger's Spade digs with it.
+     */
+    readonly takePair?: (run: RunState, pairKey: string) => RunState;
 }
 
 /** A miss, as the miss bank saw it (`miss-bank.ts` `applyMissBudget`). */
@@ -49,6 +55,12 @@ export interface PoolComboBreakContext {
 
 /** A flip (`flip-tile-transition.ts`): the card turned, and the run before it. */
 export interface PoolFlipContext {
+    readonly before: RunState;
+    readonly tileId: string;
+}
+
+/** A peek (`board-power-actions.ts` `applyPeek`, rules 120): the card peeked at, and the run before it. */
+export interface PoolPeekContext {
     readonly before: RunState;
     readonly tileId: string;
 }
@@ -100,6 +112,8 @@ export interface RelicPoolHook {
     readonly onComboBreak?: (run: RunState, ctx: PoolComboBreakContext) => RunState | null;
     /** After a card is turned face up. */
     readonly onFlip?: (run: RunState, ctx: PoolFlipContext) => RunState;
+    /** After a peek showed a card (Jeweler's Loupe, rules 120). */
+    readonly onPeek?: (run: RunState, ctx: PoolPeekContext) => RunState;
     /** After a resolved turn grew the chain (Whisper Coin's fifth link), before the bank pays the rung. */
     readonly onChainLink?: (run: RunState, ctx: PoolChainContext) => RunState;
     /** After a match set a Stasis lock (Stasis Anchor). */

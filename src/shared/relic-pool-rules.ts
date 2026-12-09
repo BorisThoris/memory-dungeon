@@ -6,6 +6,7 @@ import { RISK_POOL_HOOKS, RISK_POOL_READY } from './relic-pool-risk';
 import { CONDUIT_COIL_CARDS, CONDUIT_LENS_LINKS, HEAVY_MALLET_GOLD, STASIS_SEAL_GOLD, TRAIT_POOL_HOOKS, TRAIT_POOL_READY } from './relic-pool-trait';
 import { PLUMB_LINE_FREE_MISSES, SCOUTS_CORD_FREE_MISSES, WAYFINDING_118_FROM, WAYFINDING_POOL_FROM, WAYFINDING_POOL_HOOKS, WAYFINDING_POOL_READY } from './relic-pool-wayfinding';
 import { KINDLING_POOL_FROM, KINDLING_POOL_HOOKS, KINDLING_POOL_READY, POWDER_KEG_PAIRS } from './relic-pool-kindling';
+import { ALMANAC_PER_FLOOR, GRAVEDIGGERS_SPADE_PER_FLOOR, JEWELERS_LOUPE_PER_FLOOR, WORKSHOP_POOL_FROM, WORKSHOP_POOL_HOOKS, WORKSHOP_POOL_READY } from './relic-pool-workshop';
 import { runNonNegativeInteger } from './run-number-guards';
 
 export { lightPoolCards, payPoolGold, poolFloorScratch, poolRunScratch, withPoolFloorScratch, withPoolRunScratch } from './relic-pool-hooks';
@@ -34,10 +35,10 @@ export const RELIC_POOL_FROM = 114;
 export const relicPool = (run: Partial<Pick<RunState, 'runRulesVersion'>>): boolean => runNonNegativeInteger(run.runRulesVersion) >= RELIC_POOL_FROM;
 
 /** Every relic that ships from rules 114: each family's ready list, together. Empty when the seam landed. */
-export const RELIC_POOL_READY: ReadonlySet<RelicId> = new Set<RelicId>([...TRAIT_POOL_READY, ...BOARD_POOL_READY, ...RISK_POOL_READY, ...WAYFINDING_POOL_READY, ...KINDLING_POOL_READY]);
+export const RELIC_POOL_READY: ReadonlySet<RelicId> = new Set<RelicId>([...TRAIT_POOL_READY, ...BOARD_POOL_READY, ...RISK_POOL_READY, ...WAYFINDING_POOL_READY, ...KINDLING_POOL_READY, ...WORKSHOP_POOL_READY]);
 
 /** Every relic's hooks, family by family. */
-export const RELIC_POOL_HOOKS: readonly RelicPoolHook[] = [...TRAIT_POOL_HOOKS, ...BOARD_POOL_HOOKS, ...RISK_POOL_HOOKS, ...WAYFINDING_POOL_HOOKS, ...KINDLING_POOL_HOOKS];
+export const RELIC_POOL_HOOKS: readonly RelicPoolHook[] = [...TRAIT_POOL_HOOKS, ...BOARD_POOL_HOOKS, ...RISK_POOL_HOOKS, ...WAYFINDING_POOL_HOOKS, ...KINDLING_POOL_HOOKS, ...WORKSHOP_POOL_HOOKS];
 
 /**
  * A pool relic added after rules 114, and the rules version it is shelved and acts from (its own gate, beside readiness):
@@ -51,7 +52,10 @@ export const RELIC_POOL_FROM_BY_ID: Readonly<Partial<Record<RelicId, number>>> =
     lodestone: WAYFINDING_118_FROM,
     bellows: KINDLING_POOL_FROM,
     fuse_cord: KINDLING_POOL_FROM,
-    powder_keg: KINDLING_POOL_FROM
+    powder_keg: KINDLING_POOL_FROM,
+    jewelers_loupe: WORKSHOP_POOL_FROM,
+    gravediggers_spade: WORKSHOP_POOL_FROM,
+    almanac: WORKSHOP_POOL_FROM
 };
 
 /** The rules version a pool relic is shelved and acts from. */
@@ -84,8 +88,11 @@ export const RELIC_POOL_FAMILY = {
     lodestone: 'wayfinding',
     bellows: 'kindling',
     fuse_cord: 'kindling',
-    powder_keg: 'kindling'
-} as const satisfies Partial<Record<RelicId, 'trait' | 'board' | 'risk' | 'wayfinding' | 'kindling'>>;
+    powder_keg: 'kindling',
+    jewelers_loupe: 'workshop',
+    gravediggers_spade: 'workshop',
+    almanac: 'workshop'
+} as const satisfies Partial<Record<RelicId, 'trait' | 'board' | 'risk' | 'wayfinding' | 'kindling' | 'workshop'>>;
 
 export type RelicPoolId = keyof typeof RELIC_POOL_FAMILY;
 
@@ -137,7 +144,11 @@ export const POOL_RELICS: readonly PoolRelicDefinition[] = [
     // Rules 119, the kindling family (`relic-pool-kindling.ts`): kept last, so older shelves draw as they did.
     { id: 'bellows', title: tr.s('Bellows'), body: tr.s('From Warm, your combo’s heat perks count one stage hotter: more cards lit beside a match, a wider pop.'), price: POOL_PRICE_BY_RARITY.common },
     { id: 'fuse_cord', title: tr.s('Fuse Cord'), body: tr.s('Your first match each floor pops one rung higher, and a reaction it sets off takes one pair more.'), price: POOL_PRICE_BY_RARITY.common },
-    { id: 'powder_keg', title: tr.s('Powder Keg'), body: tr`At Fever a pop takes up to ${POWDER_KEG_PAIRS} more pairs, and a miss at Fever costs one more.`, price: POOL_PRICE_BY_RARITY.common }
+    { id: 'powder_keg', title: tr.s('Powder Keg'), body: tr`At Fever a pop takes up to ${POWDER_KEG_PAIRS} more pairs, and a miss at Fever costs one more.`, price: POOL_PRICE_BY_RARITY.common },
+    // Rules 120, the workshop family (`relic-pool-workshop.ts`): kept last, so older shelves draw as they did.
+    { id: 'jewelers_loupe', title: tr.s('Jeweler’s Loupe'), body: tr`Your first ${JEWELERS_LOUPE_PER_FLOOR} peeks each floor also show the peeked card’s partner until your next flip.`, price: POOL_PRICE_BY_RARITY.common },
+    { id: 'gravediggers_spade', title: tr.s('Gravedigger’s Spade'), body: tr`Two matches in a row of one element take the nearest face-down pair of that element off the board, up to ${GRAVEDIGGERS_SPADE_PER_FLOOR} times a floor.`, price: POOL_PRICE_BY_RARITY.common },
+    { id: 'almanac', title: tr.s('Almanac'), body: tr`On a floor with a match rule, a turn’s first card lights the cards it pairs with until your next flip, ${ALMANAC_PER_FLOOR} times a floor.`, price: POOL_PRICE_BY_RARITY.common }
 ];
 
 export const RELIC_POOL_IDS: readonly RelicPoolId[] = POOL_RELICS.map((relic) => relic.id);
@@ -220,6 +231,8 @@ export const createRelicPoolDispatch = (hooks: readonly RelicPoolHook[], ready: 
         },
         /** After a card was turned (`flip-tile-transition.ts`). */
         onPoolFlip: (before: RunState, run: RunState, tileId: string): RunState => fold(before, run, (hook) => hook.onFlip, { before, tileId }),
+        /** After a peek showed a card (`board-power-actions.ts` `applyPeek`, rules 120). */
+        onPoolPeek: (before: RunState, run: RunState, tileId: string): RunState => fold(before, run, (hook) => hook.onPeek, { before, tileId }),
         /** After a resolved turn grew the chain, before the bank pays its rung (`miss-bank.ts`). */
         onPoolChainLink: (before: RunState, run: RunState): RunState => {
             const linksBefore = runNonNegativeInteger(before.stats?.currentStreak);
@@ -248,6 +261,7 @@ export const poolMissWaiver = dispatch.poolMissWaiver;
 export const poolRelicLive = dispatch.poolRelicLive;
 export const poolComboShield = dispatch.poolComboShield;
 export const onPoolFlip = dispatch.onPoolFlip;
+export const onPoolPeek = dispatch.onPoolPeek;
 export const onPoolChainLink = dispatch.onPoolChainLink;
 export const onPoolStasisLock = dispatch.onPoolStasisLock;
 export const onPoolFloorStart = dispatch.onPoolFloorStart;

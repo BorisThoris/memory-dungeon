@@ -3762,6 +3762,108 @@
             "tests": [
                 "src/shared/relic-pool-kindling.test.ts"
             ]
+        },
+        {
+            "id": "inventory.almanac",
+            "label": "Almanac",
+            "kind": "inventory",
+            "role": "on_a_match_rule_floor_a_turns_first_card_lights_the_cards_it_pairs_with_three_times_a_floor",
+            "evidence": [
+                "src/shared/relic-pool-workshop.ts",
+                "src/shared/relic-pool-rules.ts",
+                "src/shared/flip-tile-transition.ts"
+            ],
+            "reads": [
+                "relics",
+                "runRulesVersion",
+                "tiles",
+                "matchRule",
+                "relicUsesThisFloor",
+                "zoneReplaying"
+            ],
+            "writes": [
+                "lanternLitTileIds",
+                "relicTriggers",
+                "relicUsesThisFloor"
+            ],
+            "enables": [],
+            "blocks": [],
+            "softlockGuards": [
+                "hidden-cards-only"
+            ],
+            "tests": [
+                "src/shared/relic-pool-workshop.test.ts"
+            ]
+        },
+        {
+            "id": "inventory.gravediggers_spade",
+            "label": "Gravedigger's Spade",
+            "kind": "inventory",
+            "role": "two_matches_in_a_row_of_one_element_take_the_nearest_face_down_pair_of_that_element_off_the_board",
+            "evidence": [
+                "src/shared/relic-pool-workshop.ts",
+                "src/shared/relic-pool-rules.ts",
+                "src/shared/board-turn-transition.ts",
+                "src/shared/board-power-actions.ts"
+            ],
+            "reads": [
+                "relics",
+                "runRulesVersion",
+                "tiles",
+                "relicPoolFloorState",
+                "relicUsesThisFloor",
+                "zoneReplaying",
+                "holding",
+                "boardFold"
+            ],
+            "writes": [
+                "tileStates",
+                "relicPoolFloorState",
+                "relicTriggers",
+                "relicUsesThisFloor"
+            ],
+            "enables": [],
+            "blocks": [],
+            "softlockGuards": [
+                "never-the-floors-last-pair",
+                "pairs-leave-together",
+                "nothing-through-the-fold-wall"
+            ],
+            "tests": [
+                "src/shared/relic-pool-workshop.test.ts",
+                "src/shared/test-hall-rooms.test.ts"
+            ]
+        },
+        {
+            "id": "inventory.jewelers_loupe",
+            "label": "Jeweler's Loupe",
+            "kind": "inventory",
+            "role": "the_first_two_peeks_of_each_floor_also_show_the_peeked_cards_partner_until_the_next_flip",
+            "evidence": [
+                "src/shared/relic-pool-workshop.ts",
+                "src/shared/relic-pool-rules.ts",
+                "src/shared/board-power-actions.ts"
+            ],
+            "reads": [
+                "relics",
+                "runRulesVersion",
+                "tiles",
+                "relicUsesThisFloor"
+            ],
+            "writes": [
+                "lanternLitTileIds",
+                "relicTriggers",
+                "relicUsesThisFloor"
+            ],
+            "enables": [],
+            "blocks": [],
+            "softlockGuards": [
+                "hidden-cards-only"
+            ],
+            "tests": [
+                "src/shared/relic-pool-workshop.test.ts",
+                "src/shared/test-hall-rooms.test.ts"
+            ]
         }
     ],
     "edges": [
@@ -5366,6 +5468,60 @@
             "target": "feedback.gameplay_hud",
             "kind": "displays",
             "label": "the relic's trigger chip: the pairs its pop took, or the miss it cost"
+        },
+        {
+            "source": "progression.store_stop",
+            "target": "inventory.almanac",
+            "kind": "grants",
+            "label": "the Almanac is bought at the stop from rules 120, once ready"
+        },
+        {
+            "source": "board.match_rule",
+            "target": "inventory.almanac",
+            "kind": "triggers",
+            "label": "a turn's first card on a match-rule floor"
+        },
+        {
+            "source": "inventory.almanac",
+            "target": "feedback.gameplay_hud",
+            "kind": "displays",
+            "label": "the cards the first card pairs with lit, and the relic's trigger chip"
+        },
+        {
+            "source": "progression.store_stop",
+            "target": "inventory.gravediggers_spade",
+            "kind": "grants",
+            "label": "the Gravedigger's Spade is bought at the stop from rules 120"
+        },
+        {
+            "source": "core.board_turn_resolution",
+            "target": "inventory.gravediggers_spade",
+            "kind": "triggers",
+            "label": "a second match in a row of one element"
+        },
+        {
+            "source": "inventory.gravediggers_spade",
+            "target": "feedback.gameplay_hud",
+            "kind": "displays",
+            "label": "the dug pair leaves the board, and the relic's trigger chip"
+        },
+        {
+            "source": "progression.store_stop",
+            "target": "inventory.jewelers_loupe",
+            "kind": "grants",
+            "label": "the Jeweler's Loupe is bought at the stop from rules 120"
+        },
+        {
+            "source": "power.peek",
+            "target": "inventory.jewelers_loupe",
+            "kind": "triggers",
+            "label": "a peek at a card"
+        },
+        {
+            "source": "inventory.jewelers_loupe",
+            "target": "feedback.gameplay_hud",
+            "kind": "displays",
+            "label": "the peeked card's partner lit, and the relic's trigger chip"
         }
     ],
     "coverage": {

@@ -41,6 +41,7 @@ import { applyMissBudget } from './miss-bank';
 import { applyRelicMatch } from './relic-match-rules';
 import { relicRework, tallowCandleMatchesFrom110 } from './relic-rework-rules';
 import { relicStreak, tallowCandleMatchesFrom112 } from './relic-streak-rules';
+import { takePairOffBoard } from './board-power-actions';
 import { onPoolMatch, onPoolStasisLock, poolComboLinks } from './relic-pool-rules';
 import { resolveTurnMatchFollowup } from './turn-match-followup-rules';
 import { resolveTurnMatchBoardCleanup, selectStickyFingersBlockIndex } from './turn-match-board-cleanup-rules';
@@ -443,7 +444,7 @@ export const createResolveBoardTurnTransition = ({
         });
         // Rules 114 (`relic-pool-rules.ts`): the pool's relics answer the match, a clearing one too (`clears`), and a Stasis lock it set.
         const clears = isBoardComplete(cleanedNextRun.board ?? spun.board);
-        const pooledRun = onPoolMatch(run, cleanedNextRun, { tiles: [firstTile, secondTile], clears, extraLinks: poolLinks, ...(chunkBreak.relicPop ? { relicPop: chunkBreak.relicPop } : {}) });
+        const pooledRun = onPoolMatch(run, cleanedNextRun, { tiles: [firstTile, secondTile], clears, extraLinks: poolLinks, takePair: takePairOffBoard, ...(chunkBreak.relicPop ? { relicPop: chunkBreak.relicPop } : {}) });
         const lockedRun = traitReward.stickyBlockIndex != null ? onPoolStasisLock(run, pooledRun, traitReward.stickyBlockIndex) : pooledRun;
         const completionBoard = lockedRun.board ?? spun.board;
         return isBoardComplete(completionBoard) ? finalizeLevel(lockedRun, completionBoard, execution) : lockedRun;
