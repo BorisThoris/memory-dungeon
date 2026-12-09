@@ -58,5 +58,9 @@ export const RELIC_POOL_GLYPHS: Readonly<Record<RelicPoolId, ReactElement>> = {
     // Rules 119, the kindling family: a bellows' nozzle with a puff, a lit fuse, and a keg with its spark.
     bellows: token(PARCHMENT, <g><path d="M12 14 L24 18 L24 22 L12 26 Z" fill={GOLD_DARK} stroke={INK} strokeOpacity="0.6" strokeWidth="1" />{line('M24 20 L29 20', INK, 1.6)}<circle cx="31" cy="20" fill={BLOOD} r="1.6" /></g>),
     fuse_cord: token(PARCHMENT, <g>{line('M10 28 C14 20 20 30 24 20 C26 15 27 13 28 12', GOLD_DARK, 1.8)}<circle cx="29" cy="11" fill={BLOOD} r="2.2" /></g>),
-    powder_keg: token(PARCHMENT, <g><rect fill={GOLD_DARK} height="14" rx="3" stroke={INK} strokeOpacity="0.6" strokeWidth="1" width="12" x="14" y="16" />{line('M14 21 L26 21 M14 25 L26 25', INK, 1)}{line('M20 16 L23 11', INK, 1.4)}<circle cx="24" cy="10" fill={BLOOD} r="1.8" /></g>)
+    powder_keg: token(PARCHMENT, <g><rect fill={GOLD_DARK} height="14" rx="3" stroke={INK} strokeOpacity="0.6" strokeWidth="1" width="12" x="14" y="16" />{line('M14 21 L26 21 M14 25 L26 25', INK, 1)}{line('M20 16 L23 11', INK, 1.4)}<circle cx="24" cy="10" fill={BLOOD} r="1.8" /></g>),
+    // Rules 120, the workshop family: a jeweler's loupe over a glint, a spade's blade, and an almanac's open pages.
+    jewelers_loupe: token(PARCHMENT, <g><circle cx="18" cy="18" fill="none" r="6" stroke={GOLD_DARK} strokeWidth="2.4" />{line('M22 22 L28 28', INK, 2.4)}<circle cx="18" cy="18" fill={BLOOD} r="1.6" /></g>),
+    gravediggers_spade: token(PARCHMENT, <g>{line('M20 10 L20 22', INK, 2)}{line('M17 10 L23 10', INK, 2)}<path d="M15 22 L25 22 L24 28 C22 31 18 31 16 28 Z" fill={GOLD_DARK} stroke={INK} strokeOpacity="0.6" strokeWidth="1" /></g>),
+    almanac: token(PARCHMENT, <g><path d="M11 14 C15 12 18 13 20 15 C22 13 25 12 29 14 L29 27 C25 25 22 26 20 28 C18 26 15 25 11 27 Z" fill={GOLD} stroke={INK} strokeOpacity="0.6" strokeWidth="1" />{line('M20 15 L20 28', INK, 1.2)}{line('M13 18 L18 18 M22 18 L27 18 M13 21 L18 21 M22 21 L27 21', GOLD_DARK, 1)}</g>)
 };

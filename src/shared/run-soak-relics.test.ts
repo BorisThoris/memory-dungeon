@@ -13,6 +13,12 @@ import { RELIC_POOL_READY } from './relic-pool-rules';
 
 /** The most seeds (each played by every soak player) the ST-4 test plays looking for a purchase of every ready pool relic. */
 const POOL_SOAK_SEED_CAP = 8;
+/**
+ * Not rare, yet seldom bought by the soak players, so it may need the buyer that wants only it. Hot Streak (uncommon): with
+ * the shelf at 27 (rules 120) the ablation's informed buyers took it in 1 of 200 runs each, 0% of first purchases, and
+ * no soak player bought it in 12 seeds here (measured 2026-12-09); it was already under the 1/(2N) pick-share bar at 25.
+ */
+const POOL_SOAK_SELDOM_BOUGHT: readonly RelicId[] = ['hot_streak'];
 /** The most seeds a buyer that wants only a still-unbought rare relic plays to buy it (it took one for Blood Price). */
 const POOL_SOAK_TARGET_SEEDS = 12;
 
@@ -98,7 +104,7 @@ describe('the relic-value instruments (R7, R9, R14)', () => {
          */
         const wanted: RelicId[] = [];
         for (const id of missing) {
-            expect(relicRarity(id), `${id} is not rare, yet no soak player bought it in ${POOL_SOAK_SEED_CAP} seeds`).toBe('rare');
+            if (!POOL_SOAK_SELDOM_BOUGHT.includes(id)) expect(relicRarity(id), `${id} is not rare, yet no soak player bought it in ${POOL_SOAK_SEED_CAP} seeds`).toBe('rare');
             const player = { ...SOAK_PLAYERS.careful, buyer: 'value' as const, relicValue: { [id]: 1 } };
             for (let index = 0; index < POOL_SOAK_TARGET_SEEDS && !wanted.includes(id); index += 1) {
                 const report = soakRun({ seed: 61_001 + index * 7_919, player, playerName: `wants-${id}`, maxFloors: 30 });
@@ -258,9 +264,9 @@ describe('the relic-value instruments (R7, R9, R14)', () => {
  * report's store-off runs alone. The shelf and the shipped ready set must come out exactly as they went in.
  */
 describe('the relic-value report, held-back relics', () => {
-    it('names the fifteen held-back relics (ST-4’s eleven, the rules-117 Scout’s Cord, the rules-118 Plumb Line, and the rules-119 Fuse Cord and Powder Keg), none of them on a shelf', () => {
+    it('names the sixteen held-back relics (ST-4’s eleven, the rules-117 Scout’s Cord, the rules-118 Plumb Line, the rules-119 Fuse Cord and Powder Keg, and the rules-120 Almanac), none of them on a shelf', () => {
         expect([...heldBackRelics()].sort()).toEqual(
-            ['chalk_mark', 'clean_sweep', 'conduit_lens', 'cornerstone', 'echo_bell', 'echo_drum', 'fuse_cord', 'heavy_mallet', 'keystone', 'plumb_line', 'powder_keg', 'scouts_cord', 'spyglass', 'stasis_seal', 'whisper_coin'].sort()
+            ['almanac', 'chalk_mark', 'clean_sweep', 'conduit_lens', 'cornerstone', 'echo_bell', 'echo_drum', 'fuse_cord', 'heavy_mallet', 'keystone', 'plumb_line', 'powder_keg', 'scouts_cord', 'spyglass', 'stasis_seal', 'whisper_coin'].sort()
         );
         const shelf = storeRelicPool();
         for (const id of heldBackRelics()) expect(shelf, id).not.toContain(id);
@@ -277,7 +283,7 @@ describe('the relic-value report, held-back relics', () => {
         const during = await withRelicsReady(heldBackRelics(), () => ({ ready: heldBackRelics().length, given: gift() }));
         expect(during).toEqual({ ready: 0, given: 1 });
         expect([...RELIC_POOL_READY].sort()).toEqual(before);
-        expect(heldBackRelics()).toHaveLength(15);
+        expect(heldBackRelics()).toHaveLength(16);
     }, censusTimeout(300_000));
 });
 

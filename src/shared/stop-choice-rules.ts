@@ -83,7 +83,11 @@ export const RELIC_RARITY: Readonly<Partial<Record<RelicId, { rarity: RelicRarit
     // Rules 119 (`relic-pool-kindling.ts`).
     bellows: { rarity: 'common', why: 'The combo’s perks a stage early: a combo piece that shows cards beside every warm match.' },
     fuse_cord: { rarity: 'common', why: 'A bigger pop on each floor’s opening match: a combo piece that asks which pair to open on.' },
-    powder_keg: { rarity: 'common', why: 'Bigger Fever pops for a dearer Fever miss: a gamble for a player who keeps the fire lit.' }
+    powder_keg: { rarity: 'common', why: 'Bigger Fever pops for a dearer Fever miss: a gamble for a player who keeps the fire lit.' },
+    // Rules 120 (`relic-pool-workshop.ts`).
+    jewelers_loupe: { rarity: 'common', why: 'A peek that finds a whole pair: a sight piece that asks which card to spend a peek on.' },
+    gravediggers_spade: { rarity: 'common', why: 'A pair taken free for two matches of one element in a row: a combo piece that asks which pair to take next.' },
+    almanac: { rarity: 'common', why: 'Partners shown on the floors whose match rule bends the pairs: a sight piece for the rule floors.' }
 };
 
 /**
@@ -159,7 +163,10 @@ export const RELIC_WORKS_WITH: Readonly<Partial<Record<RelicId, readonly RelicTa
     lodestone: ['sight', 'mercy'],
     bellows: ['combo', 'sight'],
     fuse_cord: ['combo'],
-    powder_keg: ['combo']
+    powder_keg: ['combo'],
+    jewelers_loupe: ['sight'],
+    gravediggers_spade: ['combo', 'element'],
+    almanac: ['sight']
 };
 
 /** The held relic `id` works with first, in the order the run holds them, or null. A held relic works with none: it is not offered. */

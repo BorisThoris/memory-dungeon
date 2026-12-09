@@ -122,7 +122,12 @@ export const RELIC_DESIGN_FROM_114: Readonly<Partial<Record<RelicId, RelicDesign
     // third gamble (its loss is a miss at Fever); its `winPerLoss` is the R10 floor, measured in the rules-119 section.
     bellows: { actsOn: 'knowledge', chance: false },
     fuse_cord: { actsOn: 'lives', chance: false },
-    powder_keg: { actsOn: 'lives', chance: false, downside: 'gamble', gamble: { winPerLoss: 3, offeredOnStreak: true } }
+    powder_keg: { actsOn: 'lives', chance: false, downside: 'gamble', gamble: { winPerLoss: 3, offeredOnStreak: true } },
+    // Rules 120, the workshop family (`relic-pool-workshop.ts`). The Spade takes a pair without a turn, as a pop does,
+    // so it acts on lives within a floor, as the Fuse Cord does.
+    jewelers_loupe: { actsOn: 'knowledge', chance: false },
+    gravediggers_spade: { actsOn: 'lives', chance: false },
+    almanac: { actsOn: 'knowledge', chance: false }
 };
 
 /** A relic's design on the run's rules (the current rules when none is given). */
