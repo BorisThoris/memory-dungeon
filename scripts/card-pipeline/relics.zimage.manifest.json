@@ -160,6 +160,20 @@
       "target": "src/renderer/assets/ui/relics/relic-compass-needle.webp",
       "seed": 71210,
       "prompt": "Dark fantasy game relic: a small round brass compass with an open lid, its glowing golden needle pointing straight along a faint cross of lines etched on the dial, centred alone on a plain deep slate-blue ground with soft even studio light from the front, gentle cyan rim glow and warm gold highlights, painterly dark fantasy digital painting in gold and teal, one clear object filling the middle of the square image, crisp silhouette readable at small size."
+    },
+    {
+      "id": "relic-masons-square",
+      "relic": "masons_square",
+      "target": "src/renderer/assets/ui/relics/relic-masons-square.webp",
+      "seed": 71220,
+      "prompt": "Dark fantasy game relic: an old brass mason's set square, an L-shaped right-angle ruler with fine glowing golden marks along both arms, centred alone on a plain deep slate-blue ground with soft even studio light from the front, gentle cyan rim glow and warm gold highlights, painterly dark fantasy digital painting in gold and teal, one clear object filling the middle of the square image, crisp silhouette readable at small size."
+    },
+    {
+      "id": "relic-lodestone",
+      "relic": "lodestone",
+      "target": "src/renderer/assets/ui/relics/relic-lodestone.webp",
+      "seed": 71230,
+      "prompt": "Dark fantasy game relic: a rough dark lodestone, a magnetic iron stone with small golden iron filings drawn to it in curving lines of pull, centred alone on a plain deep slate-blue ground with soft even studio light from the front, gentle cyan rim glow and warm gold highlights, painterly dark fantasy digital painting in gold and teal, one clear object filling the middle of the square image, crisp silhouette readable at small size."
     }
   ]
 }

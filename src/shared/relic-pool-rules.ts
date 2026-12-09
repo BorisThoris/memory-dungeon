@@ -4,7 +4,7 @@ import type { RelicPoolHook, PoolMatchContext, PoolMissContext } from './relic-p
 import { BOARD_POOL_HOOKS, BOARD_POOL_READY, CINDER_HEART_LIT_FROM_114, CORNERSTONE_GOLD, KEYSTONE_LINKS, WHISPER_COIN_EVERY_LINKS } from './relic-pool-board';
 import { RISK_POOL_HOOKS, RISK_POOL_READY } from './relic-pool-risk';
 import { CONDUIT_COIL_CARDS, CONDUIT_LENS_LINKS, HEAVY_MALLET_GOLD, STASIS_SEAL_GOLD, TRAIT_POOL_HOOKS, TRAIT_POOL_READY } from './relic-pool-trait';
-import { SCOUTS_CORD_FREE_MISSES, WAYFINDING_POOL_FROM, WAYFINDING_POOL_HOOKS, WAYFINDING_POOL_READY } from './relic-pool-wayfinding';
+import { PLUMB_LINE_FREE_MISSES, SCOUTS_CORD_FREE_MISSES, WAYFINDING_118_FROM, WAYFINDING_POOL_FROM, WAYFINDING_POOL_HOOKS, WAYFINDING_POOL_READY } from './relic-pool-wayfinding';
 import { runNonNegativeInteger } from './run-number-guards';
 
 export { lightPoolCards, payPoolGold, poolFloorScratch, poolRunScratch, withPoolFloorScratch, withPoolRunScratch } from './relic-pool-hooks';
@@ -42,7 +42,13 @@ export const RELIC_POOL_HOOKS: readonly RelicPoolHook[] = [...TRAIT_POOL_HOOKS, 
  * A pool relic added after rules 114, and the rules version it is shelved and acts from (its own gate, beside readiness):
  * the wayfinding family's from rules 117 (`relic-pool-wayfinding.ts`). Every other pool relic: `RELIC_POOL_FROM`.
  */
-export const RELIC_POOL_FROM_BY_ID: Readonly<Partial<Record<RelicId, number>>> = { compass_needle: WAYFINDING_POOL_FROM, scouts_cord: WAYFINDING_POOL_FROM };
+export const RELIC_POOL_FROM_BY_ID: Readonly<Partial<Record<RelicId, number>>> = {
+    compass_needle: WAYFINDING_POOL_FROM,
+    scouts_cord: WAYFINDING_POOL_FROM,
+    plumb_line: WAYFINDING_118_FROM,
+    masons_square: WAYFINDING_118_FROM,
+    lodestone: WAYFINDING_118_FROM
+};
 
 /** The rules version a pool relic is shelved and acts from. */
 export const relicPoolFromFor = (id: RelicId): number => RELIC_POOL_FROM_BY_ID[id] ?? RELIC_POOL_FROM;
@@ -68,7 +74,10 @@ export const RELIC_POOL_FAMILY = {
     mend_thread: 'risk',
     clean_sweep: 'risk',
     compass_needle: 'wayfinding',
-    scouts_cord: 'wayfinding'
+    scouts_cord: 'wayfinding',
+    plumb_line: 'wayfinding',
+    masons_square: 'wayfinding',
+    lodestone: 'wayfinding'
 } as const satisfies Partial<Record<RelicId, 'trait' | 'board' | 'risk' | 'wayfinding'>>;
 
 export type RelicPoolId = keyof typeof RELIC_POOL_FAMILY;
@@ -113,7 +122,11 @@ export const POOL_RELICS: readonly PoolRelicDefinition[] = [
     { id: 'clean_sweep', title: tr.s('Clean Sweep'), body: tr.s('A floor cleared without a miss pays 3 gold.'), price: POOL_PRICE_BY_RARITY.common },
     // Rules 117, the wayfinding family (`relic-pool-wayfinding.ts`): kept last, so older shelves draw as they did.
     { id: 'compass_needle', title: tr.s('Compass Needle'), body: tr.s('A turn’s first card lights its partner until your next flip when the two share a row or a column.'), price: POOL_PRICE_BY_RARITY.common },
-    { id: 'scouts_cord', title: tr.s('Scout’s Cord'), body: tr`Until your first match after each floor’s study, up to ${SCOUTS_CORD_FREE_MISSES} misses cost nothing.`, price: POOL_PRICE_BY_RARITY.common }
+    { id: 'scouts_cord', title: tr.s('Scout’s Cord'), body: tr`Until your first match after each floor’s study, up to ${SCOUTS_CORD_FREE_MISSES} misses cost nothing.`, price: POOL_PRICE_BY_RARITY.common },
+    // Rules 118, the wayfinding family's second batch: kept last, so older shelves draw as they did.
+    { id: 'plumb_line', title: tr.s('Plumb Line'), body: tr`Up to ${PLUMB_LINE_FREE_MISSES} misses a floor cost nothing when the two cards share a row or a column.`, price: POOL_PRICE_BY_RARITY.common },
+    { id: 'masons_square', title: tr.s('Mason’s Square'), body: tr.s('A match lights the two face-down cards at the other corners of the rectangle its cards make, until your next flip.'), price: POOL_PRICE_BY_RARITY.common },
+    { id: 'lodestone', title: tr.s('Lodestone'), body: tr.s('Once a floor, after a miss, the first card of your next turn lights its partner wherever it lies.'), price: POOL_PRICE_BY_RARITY.common }
 ];
 
 export const RELIC_POOL_IDS: readonly RelicPoolId[] = POOL_RELICS.map((relic) => relic.id);

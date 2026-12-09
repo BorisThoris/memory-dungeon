@@ -151,8 +151,12 @@ const faceDown = (run: RunState, ids: readonly string[]): RunState => ({
  * cards were turned inside the Zone, so weather that took hold of them while earlier turns replayed
  * (a vine, the frost) does not stop them being played: they were already in the player's hand.
  */
-const playTurn = (run: RunState, ...ids: string[]): RunState =>
-    resolveBoardTurn(ids.reduce((state, id) => flipTile(state, id), releaseHolds(run, ids)));
+const playTurn = (run: RunState, ...ids: string[]): RunState => {
+    // The replayed turn is marked while it plays (`zoneReplaying`), and the mark goes with it: a relic that answers a
+    // turn's first card reads it (the Compass Needle, rules 118). Nothing reads it on older rules.
+    const { zoneReplaying: _mark, ...played } = resolveBoardTurn(ids.reduce((state, id) => flipTile(state, id), releaseHolds({ ...run, zoneReplaying: true }, ids)));
+    return played;
+};
 
 const releaseHolds = (run: RunState, ids: readonly string[]): RunState =>
     run.board && run.board.tiles.some((tile) => ids.includes(tile.id) && isTileFlipBlocked(tile))

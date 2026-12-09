@@ -2,8 +2,12 @@
 
 import type { SoakCheck } from '../shared/run-soak';
 import { invariants as compassNeedleInvariants } from './compass_needle/soak';
+import { invariants as masonsSquareInvariants } from './masons_square/soak';
+import { invariants as plumbLineInvariants } from './plumb_line/soak';
 
 /** The blocks' whole-run soak invariants, merged into `SOAK_INVARIANTS`. */
 export const BLOCK_SOAK_INVARIANTS: Readonly<Record<string, SoakCheck>> = {
-    ...compassNeedleInvariants
+    ...compassNeedleInvariants,
+    ...masonsSquareInvariants,
+    ...plumbLineInvariants
 };

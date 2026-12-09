@@ -112,7 +112,11 @@ export const RELIC_DESIGN_FROM_114: Readonly<Partial<Record<RelicId, RelicDesign
     clean_sweep: { actsOn: 'gold', chance: false },
     // Rules 117, the wayfinding family (`relic-pool-wayfinding.ts`): never shelved or held on older rules.
     compass_needle: { actsOn: 'knowledge', chance: false },
-    scouts_cord: { actsOn: 'mistakes', chance: false }
+    scouts_cord: { actsOn: 'mistakes', chance: false },
+    // Rules 118, the wayfinding family's second batch.
+    plumb_line: { actsOn: 'mistakes', chance: false },
+    masons_square: { actsOn: 'knowledge', chance: false },
+    lodestone: { actsOn: 'knowledge', chance: false }
 };
 
 /** A relic's design on the run's rules (the current rules when none is given). */

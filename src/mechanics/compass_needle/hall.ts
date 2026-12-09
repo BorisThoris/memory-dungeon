@@ -1,7 +1,7 @@
 import type { RunState } from '../../shared/contracts';
 import type { TestHallRoom } from '../../shared/test-hall-rooms';
 import { newTriggers, room } from '../../shared/test-hall-kit';
-import { WAYFINDING_POOL_FROM } from '../../shared/relic-pool-wayfinding';
+import { COMPASS_NEEDLE_ZONE_GUARD_FROM, WAYFINDING_POOL_FROM } from '../../shared/relic-pool-wayfinding';
 
 /**
  * A 4x4 floor whose pairs `g` and `h` lie in one column each (cells 6 and 10, 7 and 11), and `a`, `b` and `c` on no
@@ -17,7 +17,7 @@ const needleLit = (run: RunState, before: RunState, ids: readonly string[]): str
     return fired.length === 1 && fired[0]!.effect === 'reveal' && JSON.stringify(lit) === JSON.stringify([...ids].sort()) ? null : `lit ${lit.join(',')}, triggers ${JSON.stringify(fired)}`;
 };
 
-/** Compass Needle's rooms in the test hall (rules 117, `relic-pool-wayfinding.ts`). */
+/** Compass Needle's rooms in the test hall (rules 117, `relic-pool-wayfinding.ts`; the Zone's guard from rules 118). */
 export const rooms: readonly TestHallRoom[] = [
     {
         id: 'compass-needle',
@@ -44,6 +44,27 @@ export const rooms: readonly TestHallRoom[] = [
             { step: { do: 'flip', tileId: 'g-1' }, says: 'the G lights its partner', expect: (r, b) => needleLit(r, b, ['g-2']) },
             { step: { do: 'turn', a: 'g-1', b: 'g-2' }, says: 'a match', expect: (r) => (r.status === 'playing' ? null : `status ${r.status}`) },
             { step: { do: 'flip', tileId: 'h-1' }, says: 'the H lights its partner too: the Needle is not spent', expect: (r, b) => needleLit(r, b, ['h-2']) }
+        ]
+    },
+    {
+        id: 'compass-needle-zone',
+        title: 'Compass Needle: no light on a Zone’s replayed turns',
+        mechanic: 'From rules 118 the Compass Needle stands aside while a Zone’s close replays the turns it held: those turns were decided in the Zone, so a light on them would show nothing the player could still use. Rules 117 lit there too.',
+        graphMechanicIds: ['inventory.compass_needle', 'power.ignition_zone'],
+        tryThis: 'You hold the Compass Needle and arrive at a combo of sixteen. Ignite the Zone, turn both G cards, both H cards, then an A and a B. As the Zone closes it plays the G and H pairs, each on one column: nothing lights.',
+        build: () => room(COMPASS_FLOOR, { misses: 4, streak: 16, run: { relics: ['compass_needle'], runRulesVersion: COMPASS_NEEDLE_ZONE_GUARD_FROM } }),
+        script: [
+            { step: { do: 'ignite' }, says: 'the Zone opens for three pairs', expect: (r) => (r.zone?.pairs === 3 ? null : `zone ${JSON.stringify(r.zone)}`) },
+            { step: { do: 'zoneFlip', tileId: 'g-1' }, says: 'a card turned in the Zone: nothing resolves, and the Needle shows nothing', expect: (r, b) => needleLit(r, b, []) },
+            { step: { do: 'zoneFlip', tileId: 'g-2' }, says: 'its partner', expect: (r) => (r.board?.flippedTileIds.length === 2 ? null : `up ${r.board?.flippedTileIds.length}`) },
+            { step: { do: 'zoneFlip', tileId: 'h-1' }, says: 'a third card', expect: (r) => (r.board?.flippedTileIds.length === 3 ? null : `up ${r.board?.flippedTileIds.length}`) },
+            { step: { do: 'zoneFlip', tileId: 'h-2' }, says: 'a fourth', expect: (r) => (r.board?.flippedTileIds.length === 4 ? null : `up ${r.board?.flippedTileIds.length}`) },
+            { step: { do: 'zoneFlip', tileId: 'a-1' }, says: 'a fifth', expect: (r) => (r.board?.flippedTileIds.length === 5 ? null : `up ${r.board?.flippedTileIds.length}`) },
+            {
+                step: { do: 'zoneFlip', tileId: 'b-1' },
+                says: 'the last card closes the Zone: it plays the G and H pairs, each on one column, and the Needle lights neither',
+                expect: (r, b) => (r.zone === null && (r.board?.matchedPairs ?? 0) >= 2 && r.zoneReplaying === undefined ? needleLit(r, b, []) : `zone ${JSON.stringify(r.zone)}, matched ${r.board?.matchedPairs}`)
+            }
         ]
     }
 ];

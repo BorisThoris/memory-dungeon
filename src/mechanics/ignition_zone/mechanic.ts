@@ -29,7 +29,8 @@ export default defineMechanic({
             'lastZone',
             'currentStreak',
             'tileStates',
-            'score'
+            'score',
+            'zoneReplaying'
         ],
         enables: ['objective.floor_clear'],
         blocks: [],

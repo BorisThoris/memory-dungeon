@@ -2170,7 +2170,8 @@
                 "lastZone",
                 "currentStreak",
                 "tileStates",
-                "score"
+                "score",
+                "zoneReplaying"
             ],
             "enables": [
                 "objective.floor_clear"
@@ -3525,7 +3526,8 @@
             "reads": [
                 "relics",
                 "runRulesVersion",
-                "flippedTileIds"
+                "flippedTileIds",
+                "zoneReplaying"
             ],
             "writes": [
                 "lanternLitTileIds",
@@ -3561,6 +3563,102 @@
             ],
             "writes": [
                 "relicPoolFloorState",
+                "relicUsesThisFloor",
+                "relicTriggers"
+            ],
+            "enables": [],
+            "blocks": [],
+            "softlockGuards": [
+                "once-a-floor-limits"
+            ],
+            "tests": [
+                "src/shared/relic-pool-wayfinding.test.ts",
+                "src/shared/test-hall-rooms.test.ts"
+            ]
+        },
+        {
+            "id": "inventory.lodestone",
+            "label": "Lodestone",
+            "kind": "inventory",
+            "role": "once_a_floor_a_miss_arms_it_and_the_next_turns_first_card_lights_its_partner_wherever_it_lies",
+            "evidence": [
+                "src/shared/relic-pool-wayfinding.ts",
+                "src/shared/relic-pool-rules.ts",
+                "src/shared/flip-tile-transition.ts",
+                "src/shared/miss-bank.ts"
+            ],
+            "reads": [
+                "relics",
+                "runRulesVersion",
+                "flippedTileIds",
+                "relicPoolFloorState",
+                "relicUsesThisFloor",
+                "zoneReplaying"
+            ],
+            "writes": [
+                "relicPoolFloorState",
+                "relicUsesThisFloor",
+                "lanternLitTileIds",
+                "relicTriggers"
+            ],
+            "enables": [],
+            "blocks": [],
+            "softlockGuards": [
+                "hidden-cards-only",
+                "once-a-floor-limits"
+            ],
+            "tests": [
+                "src/shared/relic-pool-wayfinding.test.ts",
+                "src/shared/test-hall-rooms.test.ts"
+            ]
+        },
+        {
+            "id": "inventory.masons_square",
+            "label": "Mason's Square",
+            "kind": "inventory",
+            "role": "a_match_lights_the_face_down_cards_at_the_other_two_corners_of_the_rectangle_its_cards_make",
+            "evidence": [
+                "src/shared/relic-pool-wayfinding.ts",
+                "src/shared/relic-pool-rules.ts",
+                "src/shared/board-turn-transition.ts"
+            ],
+            "reads": [
+                "relics",
+                "runRulesVersion",
+                "tiles",
+                "zoneReplaying"
+            ],
+            "writes": [
+                "lanternLitTileIds",
+                "relicTriggers"
+            ],
+            "enables": [],
+            "blocks": [],
+            "softlockGuards": [
+                "hidden-cards-only"
+            ],
+            "tests": [
+                "src/shared/relic-pool-wayfinding.test.ts",
+                "src/shared/test-hall-rooms.test.ts"
+            ]
+        },
+        {
+            "id": "inventory.plumb_line",
+            "label": "Plumb Line",
+            "kind": "inventory",
+            "role": "built_and_held_back_a_miss_whose_two_cards_share_a_row_or_a_column_costs_nothing_up_to_two_a_floor",
+            "evidence": [
+                "src/shared/relic-pool-wayfinding.ts",
+                "src/shared/relic-pool-rules.ts",
+                "src/shared/miss-bank.ts"
+            ],
+            "reads": [
+                "relics",
+                "runRulesVersion",
+                "flippedTileIds",
+                "relicUsesThisFloor"
+            ],
+            "writes": [
                 "relicUsesThisFloor",
                 "relicTriggers"
             ],
@@ -5057,6 +5155,66 @@
             "target": "feedback.gameplay_hud",
             "kind": "displays",
             "label": "the forgiven miss's trigger chip on the two cards"
+        },
+        {
+            "source": "progression.store_stop",
+            "target": "inventory.lodestone",
+            "kind": "grants",
+            "label": "the Lodestone is bought at the stop from rules 118"
+        },
+        {
+            "source": "economy.miss_bank",
+            "target": "inventory.lodestone",
+            "kind": "triggers",
+            "label": "the floor's first miss arms it"
+        },
+        {
+            "source": "inventory.lodestone",
+            "target": "feedback.gameplay_hud",
+            "kind": "displays",
+            "label": "the partner of the next turn's first card lit, and the relic's trigger chip"
+        },
+        {
+            "source": "progression.store_stop",
+            "target": "inventory.masons_square",
+            "kind": "grants",
+            "label": "Mason's Square is bought at the stop from rules 118"
+        },
+        {
+            "source": "core.board_turn_resolution",
+            "target": "inventory.masons_square",
+            "kind": "triggers",
+            "label": "a pair is matched on two rows and two columns"
+        },
+        {
+            "source": "inventory.masons_square",
+            "target": "feedback.gameplay_hud",
+            "kind": "displays",
+            "label": "the two corner cards lit, and the relic's trigger chip"
+        },
+        {
+            "source": "progression.store_stop",
+            "target": "inventory.plumb_line",
+            "kind": "grants",
+            "label": "the Plumb Line would be bought at the stop from rules 118, once ready (held back)"
+        },
+        {
+            "source": "inventory.plumb_line",
+            "target": "economy.miss_bank",
+            "kind": "modifies",
+            "label": "a miss on two cards of one row or column is forgiven, twice a floor"
+        },
+        {
+            "source": "inventory.plumb_line",
+            "target": "feedback.gameplay_hud",
+            "kind": "displays",
+            "label": "the forgiven miss's trigger chip on the two cards"
+        },
+        {
+            "source": "power.ignition_zone",
+            "target": "inventory.compass_needle",
+            "kind": "modifies",
+            "label": "from rules 118 a Zone's replayed turns light nothing"
         }
     ],
     "coverage": {
