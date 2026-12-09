@@ -1,6 +1,6 @@
 {
   "slug": "memory-dungeon",
-  "capturedAt": "2026-12-09T19:54:37.925Z",
+  "capturedAt": "2026-12-09T21:40:53.208Z",
   "source": "deployment",
   "url": "https://memory-dungeon-git.pages.dev/",
   "recipe": {
@@ -41,14 +41,14 @@
       "file": "card.jpg",
       "width": 1600,
       "height": 900,
-      "bytes": 177603,
+      "bytes": 176444,
       "status": "captured",
       "stats": {
         "mean": 24,
         "std": 14,
-        "dark": 0.162,
+        "dark": 0.159,
         "light": 0,
-        "colours": 18
+        "colours": 19
       },
       "skipped": [
         "optional step skipped (leave the studio splash): locator.click: Timeout 10000ms exceeded."
@@ -59,12 +59,12 @@
       "file": "desktop.jpg",
       "width": 1440,
       "height": 900,
-      "bytes": 166676,
+      "bytes": 167800,
       "status": "captured",
       "stats": {
         "mean": 25,
         "std": 15,
-        "dark": 0.119,
+        "dark": 0.123,
         "light": 0,
         "colours": 22
       },
@@ -77,7 +77,7 @@
       "file": "mobile.jpg",
       "width": 430,
       "height": 932,
-      "bytes": 63132,
+      "bytes": 63160,
       "status": "captured",
       "stats": {
         "mean": 26,
@@ -95,14 +95,14 @@
       "file": "full.jpg",
       "width": 1440,
       "height": 900,
-      "bytes": 139923,
+      "bytes": 139583,
       "status": "captured",
       "stats": {
         "mean": 25,
         "std": 15,
-        "dark": 0.116,
+        "dark": 0.121,
         "light": 0,
-        "colours": 23
+        "colours": 22
       },
       "skipped": [
         "optional step skipped (leave the studio splash): locator.click: Timeout 10000ms exceeded."
@@ -113,7 +113,7 @@
       "file": "og.jpg",
       "width": 1200,
       "height": 630,
-      "bytes": 133669,
+      "bytes": 133637,
       "status": "captured",
       "stats": {
         "mean": 26,
