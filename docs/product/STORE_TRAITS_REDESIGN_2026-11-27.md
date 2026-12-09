@@ -1222,7 +1222,7 @@ A one-floor gap between two shelves on 200 seeds is within that noise.
   - 25 against 24 (the Bellows): -0.40 [-0.96, 0.14] average, -0.34 [-1.25, 0.63] careful.
   - 27 against 26 (the Spade): -0.36 [-0.90, 0.16] average, -0.35 [-1.31, 0.60] careful.
   - 27 against 25 (the workshop pair): -0.31 [-0.89, 0.26] average, -0.10 [-1.07, 0.86] careful.
-- Every one of these intervals includes zero.
+- Each of these three single-step intervals includes zero.
 
 **Why the gain holds: the six were swapped in one for one, and it is not a gold effect.** Figures are for the store-on
 arm, both bases pooled, per run of the average player, from 21 to 24, 25 and 27. The careful player moves the same way.
@@ -1231,25 +1231,27 @@ arm, both bases pooled, per run of the average player, from 21 to 24, 25 and 27.
   - All six additions are common, so the common bucket grew from 10 to 16. Cinder Heart is common since its rules-114
     rework; uncommon is 8 and rare 3.
   - Offers of the ten old commons fell from 10.07 a run to 8.52, 7.77 and 6.91. The six new ones made up the difference
-    (0, 2.56, 3.09, 3.92), so the common bucket's total stayed at 10.1-10.8 offers a run.
-  - Per 100 runs, offered / affordable / first-bought, 21 then 27:
+    (0, 2.56, 3.09, 3.92), so the common bucket's total stayed at 10.1-11.1 offers a run.
+  - Per 100 runs: stops it was offered at / affordable at / runs that bought it, 21 then 27:
     - Long Look: 128/60/37, then 97/38/17
     - Cartographer's Pin: 107/52/39, then 64/31/27
     - Cinder Heart: 113/47/23, then 69/30/11
     - Deep Pockets: 101/51/61, then 88/35/46
     - Mend Thread: 68/44/57, then 48/29/39
-  - The uncommon bucket's draws do not change. Its relics are offered as often (Hot Streak 20 per 100 runs, then 21;
-    Moss, Tide and Bone Hearts, Second Wind and Stasis Anchor flat).
-  - The one exception is the Tallow Candle (155, then 121). It is ranked (rules 116), and away from its rarity it shares
+  - The uncommon bucket's draws barely change. Per 100 runs: Hot Streak 20 then 21 offers, the Gambler's Purse 22
+    then 21, Moss Heart 49 then 48, Second Wind 57 then 55, Stasis Anchor 57 and 57, Bone Heart 57 then 53, Tide Heart 60 then 52.
+  - The one large drop among them is the Tallow Candle (155, then 121). It is ranked (rules 116), and away from its rarity it shares
     one place with the other ranked relics in the common bucket, which the new commons now crowd.
 - **The buyer buys as many relics, and swaps old for new.**
   - Relics a run: 4.96, 5.02, 4.99, 4.97. Purchases a run: 12.78, 13.34, 13.13, 12.94.
   - First purchases by what the relic acts on, 21 against 27: lives 2.12 / 2.04, knowledge 1.91 / 2.18, mistakes 0.24 /
     0.17, gold 0.19 / 0.13.
-  - The planned buyer ranks lives first. The Spade acts on lives and is common and cheap, so it became the most frequent
-    first relic at 27 (first-bought in 42 of 100 runs for the average player, 58 for the careful one). It takes the place
-    of Deep Pockets, Mend Thread and the Frenzy Dial, while its gain when gifted is the smallest of the six (+1.09 / +1.10
-    pooled, rules 120).
+  - The planned buyer ranks lives first. The Spade acts on lives at the common price, so at 27 it is the relic the
+    average player most often buys first (93 of 800 runs, against Mend Thread 91 and Deep Pockets 76; at 21 those two
+    led with 130 and 129). Runs that bought it at all: 42 of 100 for the average player, 58 for the careful one. It
+    takes the place of Deep Pockets, Mend Thread and the Frenzy Dial. Its gain when gifted is among the smallest of the
+    six: +1.09 / +1.10 pooled, beside the Bellows' +1.41 / +1.01 and the Lodestone's +1.20 / +1.14. The Needle, Mason's
+    Square and the Loupe gain +2.4 to +3.2.
   - That is the "buys worse relics" mechanism, at most. It is a property of the soak's fixed buyer order as much as of the
     shelf, and its effect is not separable from zero (27 against 26 above).
 - **Not gold.**
@@ -1261,8 +1263,10 @@ arm, both bases pooled, per run of the average player, from 21 to 24, 25 and 27.
     Second Wind, the Stasis Anchor, Hot Streak, Blood Price, the Minted Halo and the Glass Crown. The Lead Apron sits on
     the line.
   - None is over 25%.
-  - The LOW list is the gold, score and rare relics. The buyer's order (lives, knowledge, mistakes, gold, score) leaves
-    them unbought whatever the pool's size.
+  - Six of the ten are gold, score or rare relics, which the buyer's order (lives, knowledge, mistakes, gold, score)
+    leaves unbought whatever the pool's size. The other four are uncommons: the Tide and Bone Hearts, Second Wind and
+    the Stasis Anchor. They act on knowledge or mistakes, are affordable at 33-43% of their offers, and lose to the
+    commons ahead of them in the buyer's order or price (a pick share near 1-2%).
 
 **Hot Streak's exemption.** `POOL_SOAK_SELDOM_BOUGHT` in `run-soak-relics.test.ts` stays, and its comment now gives the
 measured cause:
@@ -1287,15 +1291,15 @@ measured cause:
    Look's offers fell by a quarter and the Pin's by two fifths. A relic that asks the run to build around it belongs in
    uncommon (8) or rare (3), whose draws (25-30% and 5-20% of places by act) are shared by fewer relics. A family that
    adds three commons at once should measure them together, as here, as well as alone.
-4. **Watch the planned buyer, not only the shelf.** Its fixed order buys a cheap lives relic ahead of a stronger
-   knowledge one (the Spade), and never buys gold. A new lives relic needs its gifted gain to be at least that of Deep
-   Pockets and Mend Thread, or it will lower the store's measured gain by being bought first.
+4. **Watch the planned buyer, not only the shelf.** Its fixed order buys a common lives relic ahead of a stronger
+   knowledge one (the Spade), and almost never buys gold. A new lives relic needs its gifted gain to be at least that of Deep
+   Pockets and Mend Thread, or it may lower the store's measured gain by being bought first.
 5. **Past about 30 shelvable relics, before growing further** (a judgement, not a measurement), one of these needs
    measuring first:
    - a fourth shelf place at stops from the second act on;
    - a draw weighted toward relics not yet shown this run.
 
-   Both are built and measured behind a flag the way `--unready` is, and either would need a new rules version, a hall
+   Either would be built and measured behind a flag the way `--unready` is, and either would need a new rules version, a hall
    room and replay hashes. Neither was built now, because no dilution was found to fix.
 
 **Reproduce** (each about 7 minutes with `--jobs=7` on the VM):
@@ -1304,5 +1308,8 @@ measured cause:
 yarn soak --ablate-store --seeds=400 --jobs=7 --seed-base=<31337|1000003> --players=informed-average,informed-careful [--unready=<ids>] --json=<out>.json
 ```
 
-The per-relic offer and purchase counts above come from the `--json` output (`relicLedger`, `stops`, `stopChoice`) of
-the `normal` arm, folded by shelf.
+The command prints each shelf's store gain (normal minus none). The paired difference between two shelves is folded from
+two `--json` files: per seed and player, `floorsCleared` of the `normal` arm on shelf x minus that on the 21-relic shelf
+(the `none` arms are identical), then `bootstrapMean` (`scripts/soak-store-ablation.ts`) over the 400 seeds of a base,
+or over the 800 of both bases pooled. The per-relic offer and purchase counts come from the same files (`relicLedger`,
+`stops`, `stopChoice`) of the `normal` arm.
