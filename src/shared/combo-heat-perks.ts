@@ -1,5 +1,7 @@
 import type { RunState } from './contracts';
 import { COMBO_HEAT_STAGE_FROM, comboHeatStage, type ComboHeatStage } from './combo-heat-rules';
+import { bellowsPerkCombo } from './relic-pool-kindling';
+import { poolRelicLive } from './relic-pool-rules';
 import { runNonNegativeInteger } from './run-number-guards';
 
 /**
@@ -60,9 +62,15 @@ export const comboHeatPerks = (combo: number): ComboHeatPerks => {
 export const comboHeatPerksActive = (perks: ComboHeatPerks): boolean =>
     perks.afterglow > 0 || perks.breakPairBonus > 0 || perks.breakReachBonus > 0;
 
-/** The perks the run carries into its next turn. Saves from before the perks read as cold. */
-export const runComboHeatPerks = (run: Partial<Pick<RunState, 'stats'>>): ComboHeatPerks =>
-    comboHeatPerks(runNonNegativeInteger(run.stats?.currentStreak));
+/**
+ * The perks the run carries into its next turn. Saves from before the perks read as cold. From rules 119 the Bellows
+ * (`relic-pool-kindling.ts`), held and live, makes them read one stage hotter from Warm; the stage the rail names and the
+ * Zone's Inferno read the combo itself.
+ */
+export const runComboHeatPerks = (run: Partial<Pick<RunState, 'stats' | 'relics' | 'runRulesVersion'>>): ComboHeatPerks => {
+    const combo = runNonNegativeInteger(run.stats?.currentStreak);
+    return comboHeatPerks(poolRelicLive(run, 'bellows') ? bellowsPerkCombo(combo) : combo);
+};
 
 /** The combo at which the next perk (or a bigger one) switches on, for the HUD; null at the top. */
 export const nextComboHeatPerkAt = (combo: number): number | null => {

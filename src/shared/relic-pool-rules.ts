@@ -5,6 +5,7 @@ import { BOARD_POOL_HOOKS, BOARD_POOL_READY, CINDER_HEART_LIT_FROM_114, CORNERST
 import { RISK_POOL_HOOKS, RISK_POOL_READY } from './relic-pool-risk';
 import { CONDUIT_COIL_CARDS, CONDUIT_LENS_LINKS, HEAVY_MALLET_GOLD, STASIS_SEAL_GOLD, TRAIT_POOL_HOOKS, TRAIT_POOL_READY } from './relic-pool-trait';
 import { PLUMB_LINE_FREE_MISSES, SCOUTS_CORD_FREE_MISSES, WAYFINDING_118_FROM, WAYFINDING_POOL_FROM, WAYFINDING_POOL_HOOKS, WAYFINDING_POOL_READY } from './relic-pool-wayfinding';
+import { KINDLING_POOL_FROM, KINDLING_POOL_HOOKS, KINDLING_POOL_READY, POWDER_KEG_PAIRS } from './relic-pool-kindling';
 import { runNonNegativeInteger } from './run-number-guards';
 
 export { lightPoolCards, payPoolGold, poolFloorScratch, poolRunScratch, withPoolFloorScratch, withPoolRunScratch } from './relic-pool-hooks';
@@ -33,10 +34,10 @@ export const RELIC_POOL_FROM = 114;
 export const relicPool = (run: Partial<Pick<RunState, 'runRulesVersion'>>): boolean => runNonNegativeInteger(run.runRulesVersion) >= RELIC_POOL_FROM;
 
 /** Every relic that ships from rules 114: each family's ready list, together. Empty when the seam landed. */
-export const RELIC_POOL_READY: ReadonlySet<RelicId> = new Set<RelicId>([...TRAIT_POOL_READY, ...BOARD_POOL_READY, ...RISK_POOL_READY, ...WAYFINDING_POOL_READY]);
+export const RELIC_POOL_READY: ReadonlySet<RelicId> = new Set<RelicId>([...TRAIT_POOL_READY, ...BOARD_POOL_READY, ...RISK_POOL_READY, ...WAYFINDING_POOL_READY, ...KINDLING_POOL_READY]);
 
 /** Every relic's hooks, family by family. */
-export const RELIC_POOL_HOOKS: readonly RelicPoolHook[] = [...TRAIT_POOL_HOOKS, ...BOARD_POOL_HOOKS, ...RISK_POOL_HOOKS, ...WAYFINDING_POOL_HOOKS];
+export const RELIC_POOL_HOOKS: readonly RelicPoolHook[] = [...TRAIT_POOL_HOOKS, ...BOARD_POOL_HOOKS, ...RISK_POOL_HOOKS, ...WAYFINDING_POOL_HOOKS, ...KINDLING_POOL_HOOKS];
 
 /**
  * A pool relic added after rules 114, and the rules version it is shelved and acts from (its own gate, beside readiness):
@@ -47,7 +48,10 @@ export const RELIC_POOL_FROM_BY_ID: Readonly<Partial<Record<RelicId, number>>> =
     scouts_cord: WAYFINDING_POOL_FROM,
     plumb_line: WAYFINDING_118_FROM,
     masons_square: WAYFINDING_118_FROM,
-    lodestone: WAYFINDING_118_FROM
+    lodestone: WAYFINDING_118_FROM,
+    bellows: KINDLING_POOL_FROM,
+    fuse_cord: KINDLING_POOL_FROM,
+    powder_keg: KINDLING_POOL_FROM
 };
 
 /** The rules version a pool relic is shelved and acts from. */
@@ -77,8 +81,11 @@ export const RELIC_POOL_FAMILY = {
     scouts_cord: 'wayfinding',
     plumb_line: 'wayfinding',
     masons_square: 'wayfinding',
-    lodestone: 'wayfinding'
-} as const satisfies Partial<Record<RelicId, 'trait' | 'board' | 'risk' | 'wayfinding'>>;
+    lodestone: 'wayfinding',
+    bellows: 'kindling',
+    fuse_cord: 'kindling',
+    powder_keg: 'kindling'
+} as const satisfies Partial<Record<RelicId, 'trait' | 'board' | 'risk' | 'wayfinding' | 'kindling'>>;
 
 export type RelicPoolId = keyof typeof RELIC_POOL_FAMILY;
 
@@ -126,7 +133,11 @@ export const POOL_RELICS: readonly PoolRelicDefinition[] = [
     // Rules 118, the wayfinding family's second batch: kept last, so older shelves draw as they did.
     { id: 'plumb_line', title: tr.s('Plumb Line'), body: tr`Up to ${PLUMB_LINE_FREE_MISSES} misses a floor cost nothing when the two cards share a row or a column.`, price: POOL_PRICE_BY_RARITY.common },
     { id: 'masons_square', title: tr.s('Mason’s Square'), body: tr.s('A match lights the two face-down cards at the other corners of the rectangle its cards make, until your next flip.'), price: POOL_PRICE_BY_RARITY.common },
-    { id: 'lodestone', title: tr.s('Lodestone'), body: tr.s('Once a floor, after a miss, the first card of your next turn lights its partner wherever it lies.'), price: POOL_PRICE_BY_RARITY.common }
+    { id: 'lodestone', title: tr.s('Lodestone'), body: tr.s('Once a floor, after a miss, the first card of your next turn lights its partner wherever it lies.'), price: POOL_PRICE_BY_RARITY.common },
+    // Rules 119, the kindling family (`relic-pool-kindling.ts`): kept last, so older shelves draw as they did.
+    { id: 'bellows', title: tr.s('Bellows'), body: tr.s('From Warm, your combo’s heat perks count one stage hotter: more cards lit beside a match, a wider pop.'), price: POOL_PRICE_BY_RARITY.common },
+    { id: 'fuse_cord', title: tr.s('Fuse Cord'), body: tr.s('Your first match each floor pops one rung higher, and a reaction it sets off takes one pair more.'), price: POOL_PRICE_BY_RARITY.common },
+    { id: 'powder_keg', title: tr.s('Powder Keg'), body: tr`At Fever a pop takes up to ${POWDER_KEG_PAIRS} more pairs, and a miss at Fever costs one more.`, price: POOL_PRICE_BY_RARITY.common }
 ];
 
 export const RELIC_POOL_IDS: readonly RelicPoolId[] = POOL_RELICS.map((relic) => relic.id);

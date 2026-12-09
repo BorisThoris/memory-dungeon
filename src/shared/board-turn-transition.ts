@@ -443,7 +443,7 @@ export const createResolveBoardTurnTransition = ({
         });
         // Rules 114 (`relic-pool-rules.ts`): the pool's relics answer the match, a clearing one too (`clears`), and a Stasis lock it set.
         const clears = isBoardComplete(cleanedNextRun.board ?? spun.board);
-        const pooledRun = onPoolMatch(run, cleanedNextRun, { tiles: [firstTile, secondTile], clears, extraLinks: poolLinks });
+        const pooledRun = onPoolMatch(run, cleanedNextRun, { tiles: [firstTile, secondTile], clears, extraLinks: poolLinks, ...(chunkBreak.relicPop ? { relicPop: chunkBreak.relicPop } : {}) });
         const lockedRun = traitReward.stickyBlockIndex != null ? onPoolStasisLock(run, pooledRun, traitReward.stickyBlockIndex) : pooledRun;
         const completionBoard = lockedRun.board ?? spun.board;
         return isBoardComplete(completionBoard) ? finalizeLevel(lockedRun, completionBoard, execution) : lockedRun;

@@ -54,5 +54,9 @@ export const RELIC_POOL_GLYPHS: Readonly<Record<RelicPoolId, ReactElement>> = {
     // Rules 118: a plumb bob on its line, a mason's square, and a lodestone's pull.
     plumb_line: token(PARCHMENT, <g>{line('M20 9 L20 22', GOLD_DARK, 1.6)}<path d="M16 22 L24 22 L20 31 Z" fill={BLOOD} stroke={INK} strokeOpacity="0.6" strokeWidth="1" /></g>),
     masons_square: token(PARCHMENT, line('M12 12 L12 28 L28 28 M15 12 L15 25 L28 25', GOLD_DARK, 1.8)),
-    lodestone: token(PARCHMENT, <g><path d="M13 14 C13 30 27 30 27 14" fill="none" stroke={BLOOD} strokeWidth="3" /><path d="M11 12 L15 12 M25 12 L29 12" stroke={INK} strokeWidth="2" /></g>)
+    lodestone: token(PARCHMENT, <g><path d="M13 14 C13 30 27 30 27 14" fill="none" stroke={BLOOD} strokeWidth="3" /><path d="M11 12 L15 12 M25 12 L29 12" stroke={INK} strokeWidth="2" /></g>),
+    // Rules 119, the kindling family: a bellows' nozzle with a puff, a lit fuse, and a keg with its spark.
+    bellows: token(PARCHMENT, <g><path d="M12 14 L24 18 L24 22 L12 26 Z" fill={GOLD_DARK} stroke={INK} strokeOpacity="0.6" strokeWidth="1" />{line('M24 20 L29 20', INK, 1.6)}<circle cx="31" cy="20" fill={BLOOD} r="1.6" /></g>),
+    fuse_cord: token(PARCHMENT, <g>{line('M10 28 C14 20 20 30 24 20 C26 15 27 13 28 12', GOLD_DARK, 1.8)}<circle cx="29" cy="11" fill={BLOOD} r="2.2" /></g>),
+    powder_keg: token(PARCHMENT, <g><rect fill={GOLD_DARK} height="14" rx="3" stroke={INK} strokeOpacity="0.6" strokeWidth="1" width="12" x="14" y="16" />{line('M14 21 L26 21 M14 25 L26 25', INK, 1)}{line('M20 16 L23 11', INK, 1.4)}<circle cx="24" cy="10" fill={BLOOD} r="1.8" /></g>)
 };

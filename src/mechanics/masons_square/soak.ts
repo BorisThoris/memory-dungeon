@@ -12,7 +12,9 @@ export const invariants: Record<string, SoakCheck> = {
         // The turned cards ending matched is the match; `matchedPairs` alone can fall in the same action (a floor's hazard
         // that takes a matched pair back), so it only stands in when the cards left the board.
         const turned = before.board.flippedTileIds.map((id) => run.board?.tiles.find((tile) => tile.id === id));
-        const matched = turned.length > 0 && turned.every((tile) => tile === undefined || tile.state === 'matched');
+        // A matched pair a pop or a hazard takes off in the same action ends `removed`, not `matched` (seen at rules 119,
+        // floor 29, where the match's own count fell from 17 to 11 in that action).
+        const matched = turned.length > 0 && turned.every((tile) => tile === undefined || tile.state === 'matched' || tile.state === 'removed');
         if (!matched && (run.board?.matchedPairs ?? 0) <= before.board.matchedPairs && (run.board?.level ?? 0) === before.board.level) return 'Mason’s Square lit cards on an action that matched no pair';
         for (const entry of fired) {
             if ((entry.tileIds ?? []).length > 2) return `Mason’s Square lit ${entry.tileIds?.length} cards`;

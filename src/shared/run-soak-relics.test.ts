@@ -258,9 +258,9 @@ describe('the relic-value instruments (R7, R9, R14)', () => {
  * report's store-off runs alone. The shelf and the shipped ready set must come out exactly as they went in.
  */
 describe('the relic-value report, held-back relics', () => {
-    it('names the thirteen held-back relics (ST-4’s eleven, the rules-117 Scout’s Cord and the rules-118 Plumb Line), none of them on a shelf', () => {
+    it('names the fifteen held-back relics (ST-4’s eleven, the rules-117 Scout’s Cord, the rules-118 Plumb Line, and the rules-119 Fuse Cord and Powder Keg), none of them on a shelf', () => {
         expect([...heldBackRelics()].sort()).toEqual(
-            ['chalk_mark', 'clean_sweep', 'conduit_lens', 'cornerstone', 'echo_bell', 'echo_drum', 'heavy_mallet', 'keystone', 'plumb_line', 'scouts_cord', 'spyglass', 'stasis_seal', 'whisper_coin'].sort()
+            ['chalk_mark', 'clean_sweep', 'conduit_lens', 'cornerstone', 'echo_bell', 'echo_drum', 'fuse_cord', 'heavy_mallet', 'keystone', 'plumb_line', 'powder_keg', 'scouts_cord', 'spyglass', 'stasis_seal', 'whisper_coin'].sort()
         );
         const shelf = storeRelicPool();
         for (const id of heldBackRelics()) expect(shelf, id).not.toContain(id);
@@ -277,7 +277,7 @@ describe('the relic-value report, held-back relics', () => {
         const during = await withRelicsReady(heldBackRelics(), () => ({ ready: heldBackRelics().length, given: gift() }));
         expect(during).toEqual({ ready: 0, given: 1 });
         expect([...RELIC_POOL_READY].sort()).toEqual(before);
-        expect(heldBackRelics()).toHaveLength(13);
+        expect(heldBackRelics()).toHaveLength(15);
     }, censusTimeout(300_000));
 });
 

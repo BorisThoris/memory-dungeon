@@ -21,6 +21,7 @@ import { dialMaxLives, MOSS_HEART_LIVES, SECOND_WIND_FREE_MISSES, tideHeartFreeM
 import { clearedOnStreak, GAMBLERS_PURSE_LIVES, gamblersPurseExtraCost, relicStreak, streakRelicOffered, TIDE_HEART_PAIRS_SHOWN } from './relic-streak-rules';
 import { poolFloorLimits, poolRelicLive, RELIC_POOL_FAMILY, RELIC_POOL_READY } from './relic-pool-rules';
 import { lodestoneArmed, plumbLineOpen, scoutsCordOpen, shareRowOrColumn } from './relic-pool-wayfinding';
+import { fuseCordFirstMatch, POWDER_KEG_MISS_COST } from './relic-pool-kindling';
 import { boardPoolLit, chalkMarkedTileIds } from './relic-pool-board';
 import { BLOOD_PRICE_GOLD, CLEAN_SWEEP_GOLD, HOT_STREAK_MATCH_GOLD, HOT_STREAK_MISS_GOLD, MEND_THREAD_LIVES } from './relic-pool-risk';
 import { runChainTier } from './chain-tier-rules';
@@ -1283,7 +1284,9 @@ export const SOAK_INVARIANTS: Readonly<Record<string, Check>> = {
         // The Gambler's Purse (rules 112): a life more for a miss made at Sharp or better.
         // Rules 114 (`relic-pool-trait.ts`): the Lead Apron spares a Heavy miss's extra life once a floor, and says so.
         const apron = (run.relicTriggers ?? []).filter((entry) => entry.id === 'lead_apron' && entry.seq > lastRelicTriggerSeq(before)).length;
-        const owed = Math.min(had, Math.max(1, run.stats.tries - before.stats.tries - apron) + warden + gamblersPurseExtraCost(before));
+        // Rules 119 (`relic-pool-kindling.ts`): the Powder Keg charges one more for a miss at Fever, and says so.
+        const keg = (run.relicTriggers ?? []).filter((entry) => entry.id === 'powder_keg' && entry.effect === 'loss' && entry.seq > lastRelicTriggerSeq(before)).length * POWDER_KEG_MISS_COST;
+        const owed = Math.min(had, Math.max(1, run.stats.tries - before.stats.tries - apron) + warden + gamblersPurseExtraCost(before) + keg);
         const paid = had - (missesLeft(run) ?? 0);
         return paid === owed ? null : `paid ${paid} of ${owed} (tries ${before.stats.tries} -> ${run.stats.tries})`;
     },
@@ -1596,6 +1599,22 @@ const checkAll = (before: RunState | null, after: RunState, action: string): str
         const problem = check(before, after, action);
         return problem ? [`${name}: ${problem}`] : [];
     });
+
+/**
+ * Rules 119 (`relic-pool-kindling.ts`): of the pairs a player knows, the one whose cards touch the most face-down cards of
+ * their own element (corners count, as the pop walks them), the first of them on a tie. The Fuse Cord's opening match.
+ */
+export const fuseCordOpening = <P extends readonly [Tile, Tile]>(board: BoardState, pairs: readonly P[]): P => {
+    const cols = Math.max(1, Math.floor(board.columns));
+    const touching = ([a, b]: P): number => {
+        const cells = [a, b].map((tile) => board.tiles.findIndex((cell) => cell.id === tile.id));
+        return board.tiles.filter((tile, index) =>
+            tile.state === 'hidden' && tile.pairKey !== a.pairKey && tile.suit != null && tile.suit === a.suit &&
+            cells.some((cell) => cell >= 0 && Math.abs((cell % cols) - (index % cols)) <= 1 && Math.abs(Math.floor(cell / cols) - Math.floor(index / cols)) <= 1)
+        ).length;
+    };
+    return pairs.reduce((best, pair) => (touching(pair) > touching(best) ? pair : best), pairs[0]!);
+};
 
 // A player can only turn what the realm lets them: frozen and vined cards are passed over.
 const hiddenReal = (run: RunState): Tile[] =>
@@ -2013,6 +2032,8 @@ export const soakRun = ({
         const scouting = ((poolRelicLive(run, 'scouts_cord') && scoutsCordOpen(run)) || (poolRelicLive(run, 'lodestone') && lodestoneArmed(run))) && pool.some((tile) => !memory!.holds(board, tile.id));
         const pairs = scouting ? [] : memory!.knownPairs(board, pool);
         if (pairs.length > 0) {
+            // Rules 119: holding the Fuse Cord, it opens the floor on the known pair sitting in the biggest clump of its element.
+            if (pairs.length > 1 && poolRelicLive(run, 'fuse_cord') && fuseCordFirstMatch(run)) return fuseCordOpening(board, pairs)[0];
             const preferred = pairs.filter(([a, b]) => wantedIds.has(a.id) || wantedIds.has(b.id));
             return pick(preferred.length > 0 ? preferred : pairs)[0];
         }

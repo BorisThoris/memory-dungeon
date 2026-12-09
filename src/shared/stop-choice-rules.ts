@@ -79,7 +79,11 @@ export const RELIC_RARITY: Readonly<Partial<Record<RelicId, { rarity: RelicRarit
     // Rules 118 (`relic-pool-wayfinding.ts`).
     plumb_line: { rarity: 'common', why: 'Free misses for a guess made along the first card’s row or column: a mercy piece that asks where to guess.' },
     masons_square: { rarity: 'common', why: 'Two cards shown on every match, where the board’s geometry puts them: a sight piece for the whole floor.' },
-    lodestone: { rarity: 'common', why: 'A miss turned into a partner shown for a card the player picks: a sight piece that answers a mistake.' }
+    lodestone: { rarity: 'common', why: 'A miss turned into a partner shown for a card the player picks: a sight piece that answers a mistake.' },
+    // Rules 119 (`relic-pool-kindling.ts`).
+    bellows: { rarity: 'common', why: 'The combo’s perks a stage early: a combo piece that shows cards beside every warm match.' },
+    fuse_cord: { rarity: 'common', why: 'A bigger pop on each floor’s opening match: a combo piece that asks which pair to open on.' },
+    powder_keg: { rarity: 'common', why: 'Bigger Fever pops for a dearer Fever miss: a gamble for a player who keeps the fire lit.' }
 };
 
 /**
@@ -152,7 +156,10 @@ export const RELIC_WORKS_WITH: Readonly<Partial<Record<RelicId, readonly RelicTa
     scouts_cord: ['mercy'],
     plumb_line: ['mercy'],
     masons_square: ['sight'],
-    lodestone: ['sight', 'mercy']
+    lodestone: ['sight', 'mercy'],
+    bellows: ['combo', 'sight'],
+    fuse_cord: ['combo'],
+    powder_keg: ['combo']
 };
 
 /** The held relic `id` works with first, in the order the run holds them, or null. A held relic works with none: it is not offered. */
