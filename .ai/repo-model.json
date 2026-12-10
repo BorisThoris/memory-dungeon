@@ -12717,8 +12717,8 @@
     {
       "path": "src/renderer/components/CollectionScreen.tsx",
       "category": "source",
-      "bytes": 11924,
-      "sha256": "dc179d554cb9129d2341004d2186d6453e94efbbc6a24573e1ccfc789c7cab2a"
+      "bytes": 12111,
+      "sha256": "dfe34b22ab6b0d1ac371aff5f3ce4edccf052d77298f9124208b9dc9dc2dcf0a"
     },
     {
       "path": "src/renderer/components/ColossusCard.module.css",
@@ -29658,7 +29658,7 @@
       "path": "src/renderer/components/CollectionScreen.tsx",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 229,
+      "lineCount": 231,
       "imports": [
         "file:src/renderer/audio/uiSfx.ts",
         "file:src/renderer/copy/collectionStorageNote.ts",
@@ -62533,8 +62533,8 @@
       "name": "default",
       "kind": "ExportAssignment",
       "file": "src/renderer/components/CollectionScreen.tsx",
-      "line": 228,
-      "endLine": 228
+      "line": 230,
+      "endLine": 230
     },
     {
       "id": "symbol:src/renderer/components/ColossusCard.tsx#ColossusCard",
