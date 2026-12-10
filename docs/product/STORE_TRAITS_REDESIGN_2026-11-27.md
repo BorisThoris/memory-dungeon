@@ -1313,3 +1313,80 @@ two `--json` files: per seed and player, `floorsCleared` of the `normal` arm on 
 (the `none` arms are identical), then `bootstrapMean` (`scripts/soak-store-ablation.ts`) over the 400 seeds of a base,
 or over the 800 of both bases pooled. The per-relic offer and purchase counts come from the same files (`relicLedger`,
 `stops`, `stopChoice`) of the `normal` arm.
+
+## Rules 121: the loom relics, uncommons that bend a pair or show one, 2026-12-09
+
+The shelf-dilution study ends by asking new relics to stay out of the common bucket. Rules 121 (`GAME_RULES_VERSION`
+121) adds a family, `loom` (`src/shared/relic-pool-loom.ts`), of three uncommons, each with an effect the board shows:
+
+- **Kinship Knot** (lives). Once a floor, on a floor with no match rule, two cards of one element match although their
+  pictures differ. Their two old partners become a pair (the Element pairs re-key, `rekeyElementPair`) and light until
+  the next flip. It asks which card to guess with: one of the first card's element.
+- **Pendulum** (knowledge). Every third card turned on a floor lights its partner until the next flip, four times a
+  floor. It asks which card to turn on the beat: one whose partner is not known.
+- **Surveyor's Chain** (knowledge). A match whose two cards share a row or a column lights the face-down cards between
+  them until the next flip (a turn of two cards; a Triples three has no one line). It asks which known pair to take
+  first: the one with the most unknown cards between.
+
+Rejected before building: more free-miss relics (Plumb Line and Scout's Cord failed R9: misses are rare early), cards
+that move, random or periodic lights, pop and gold relics. Each relic is gated on the rules version and on being ready
+and held (`poolRelicLive`). The Knot's re-key is a new seam (`kinPairs` in `relic-pool-hooks.ts`, read by
+`tilesMatchOnBoard` in the turn and the flip).
+
+**Decision rule, fixed before the 400-seed numbers were read.** A relic ships only if it passes every bar of the brief:
+
+- **R7:** pooled over both players and both bases (1,600 pairs), the gifted gain's 95% interval is above zero. Per-player
+  results are reported, as for the Lodestone, the Bellows and the Spade.
+- **R9:** for both players, the median payback is at most 2 floors.
+- **Lives:** a lives relic's pooled gifted gain must be at least Deep Pockets' and Mend Thread's from the same runs.
+- **Store gain:** readied, the store's gain stays inside the 27-relic shelf's interval (average +4.77 [4.26, 5.27],
+  careful +9.37 [8.38, 10.35], pooled over both bases). Because rules 121 reseeds every floor, the 27-relic shelf is also
+  measured at 121 and the paired difference is reported.
+- **Pick share:** per player, pooled over both bases, between 1/(2N) and 25%. Either player under 1/(2N) fails it, the
+  reading the four gold relics were held to at rules 116.
+
+One retune per relic was allowed, on base 31337 only, from a 100-seed probe. Base 1000003 was left for confirmation.
+
+**The probe and the one retune** (100 seeds, base 31337 only):
+- **Pendulum:** passed R7 and R9 as built.
+- **Surveyor's Chain:** gained nothing (-1.03 pooled). Its 19 invariant violations were a real bug: it fired on a Triples three, whose three cards have no one line. The rule now answers only a turn of two cards. That is a fix, not a retune.
+- **Kinship Knot:** gained floors (+2.23) but paid back in a median 5 floors. Its one retune was a soak player that spends the tie early, opening on an unknown card that has a kin to tie to. It lowered the gain to +0.63 and still paid back in 4-5 floors, so it was reverted.
+- **The Knot's invariant:** its one violation was a false positive. A pop took the two re-keyed partners, then a Spiral ring sealed and dealt fresh cards into their cells. The invariant now accepts a tied pair left with two cards or with none, never with one.
+
+**Relic value** (`yarn soak --relic-value --include-held --relics=kinship_knot,pendulum,surveyors_chain,deep_pockets,mend_thread --choice=off`, 400 paired seeds, cap 60, floors gained when gifted at the first stop with the store off; base 31337 / base 1000003 / pooled; store off: average 12.36 / 11.77 floors, careful 19.61 / 19.07; 0 invariant violations in 9,600 runs):
+
+| Relic | informed-average | informed-careful | Both players | R9 median payback (paid) |
+|---|---|---|---|---|
+| Kinship Knot | +1.58 [1.07, 2.09] / +2.42 [1.90, 2.92] / +2.00 [1.64, 2.35] | +3.57 [2.36, 4.78] / +3.54 [2.34, 4.79] / +3.55 [2.72, 4.41] | +2.57 / +2.98 / **+2.77 [2.32, 3.25]** | 5 / 5 floors (82-90%): **fail** |
+| Pendulum | +2.48 [1.88, 3.10] / +3.37 [2.72, 4.01] / +2.92 [2.48, 3.38] | +7.35 [5.80, 8.87] / +7.91 [6.43, 9.34] / +7.63 [6.56, 8.71] | +4.92 / +5.64 / **+5.28 [4.68, 5.87]** | 1 / 1 floor (100%): pass |
+| Surveyor's Chain | +0.00 [-0.49, 0.46] / +0.14 [-0.37, 0.66] / +0.07 [-0.28, 0.41] | -0.08 [-1.17, 1.01] / +0.97 [-0.11, 2.10] / +0.45 [-0.36, 1.24] | -0.04 / +0.56 / **+0.26 [-0.16, 0.69]** | 2 / 2 floors (97-100%): pass |
+| Deep Pockets (reference) | +0.83 / +0.87 / +0.85 [0.68, 1.03] | +1.59 / +2.12 / +1.85 [1.49, 2.25] | **+1.35 [1.15, 1.57]** | 2 / 2 |
+| Mend Thread (reference) | +0.91 / +0.97 / +0.94 [0.75, 1.13] | +1.76 / +2.26 / +2.01 [1.64, 2.41] | **+1.47 [1.26, 1.70]** | 2 / 2 |
+
+The report flags the Pendulum `dominant`. That is not one of ST-4's bars, as with the Bellows and the Loupe.
+
+**Store ablation** (`yarn soak --ablate-store --pick-shares [--ready=pendulum]`, 400 paired seeds, the two informed players; store on minus store off, floors; base 31337 / base 1000003 / pooled). The store-off arm is identical seed by seed in both shelves. The Knot and the Chain were not ablated, because each had already failed R9 or R7.
+
+| Shelf at rules 121 | informed-average | informed-careful |
+|---|---|---|
+| 27 relics (the rules-120 shelf) | +3.95 [3.30, 4.60] / +5.31 [4.57, 6.04] / +4.63 [4.13, 5.13] | +10.71 [9.19, 12.26] / +9.34 [7.96, 10.81] / +10.03 [8.96, 11.09] |
+| + Pendulum (N = 28) | +4.49 [3.78, 5.20] / +5.68 [4.96, 6.42] / +5.09 [4.57, 5.62] | +10.04 [8.59, 11.48] / +10.27 [8.73, 11.89] / +10.15 [9.07, 11.21] |
+| Paired difference, + Pendulum minus 27 (store-on floors) | +0.54 [0.09, 1.00] / +0.38 [-0.08, 0.87] / +0.46 [0.12, 0.81] | -0.67 [-1.59, 0.24] / +0.93 [0.04, 1.82] / +0.13 [-0.49, 0.78] |
+
+**Pick share** (R14, N = 28, bar 1/(2N) = 1.79%): the Pendulum takes 1.14% / 0.93% (21 of 1,839 and 17 of 1,829 first purchases) for the average player, pooled 1.04%. For the careful player it takes 0.94% / 0.83% (22 of 2,346 and 19 of 2,302), pooled 0.88%. Both players are under the bar on both bases.
+
+**Decision: no loom relic goes on the shelf; all three are built and held back. The shelf stays at 27 at rules 121** (`LOOM_POOL_READY` is empty).
+
+- **Kinship Knot: fails R9.** It is the strongest lives relic measured, about twice Deep Pockets and Mend Thread gifted, so the lives bar holds. But the tie answers a guess: a player who remembers well seldom turns two unknown cards of one element. The median payback is 5 floors for both players, and 10-18% of the gifted runs never used it.
+- **Pendulum: fails the pick-share bar only.** It gains the most floors of any relic measured since ST-4, pays back at once, and readied it keeps the store's gain. The pooled means sit inside the 27-relic shelf's interval at rules 120 for both players, and the paired difference against the 27-relic shelf at 121 is +0.46 [0.12, 0.81] (average) and +0.13 [-0.49, 0.78] (careful). But the soak's planned buyer ranks a knowledge relic behind lives, and an uncommon costs 9: it buys the Pendulum in about 1% of first purchases. The same thing holds back the four gold relics. Two of the brief's rules conflict here: new relics must be uncommon or rare, yet an uncommon knowledge relic cannot reach 1/(2N) with this buyer. That is the owner's call. The choices are to lower the bar for uncommons and rares (whose draw is 25% or 5% of places), to have the buyer weigh measured value, or to shelve the Pendulum as a common. Readying it needs only `LOOM_POOL_READY = ['pendulum']` and a hall room. The room's draft walks the floor's first two cards (no light), the third (its partner lights) and the sixth.
+- **Surveyor's Chain: fails R7.** Pooled +0.26 [-0.16, 0.69]. It fires and pays back in 2 floors. The likely reason it gains nothing (not measured) is that the cards between a match in line are mostly ones the player has already seen.
+- **Survival.** The reseed at rules 121 keeps `yarn ship:check` green, including the survival gate (`sim-survival --rates 0.1,0.15 --check`). Twelve ledger notes that quote the census gained a rules-121 line, and Stasis Anchor (uncommon, under the pick-share bar) joined Hot Streak among the relics a soak test may buy with the buyer that wants only it.
+- **Replay.** A replay hash of 8 players × 12 seeds × 24 floors at rules 116 to 120 was taken before the change and again on the final tree. Store on; no gift, and each of the six relics shipped since 117 gifted; the three new relic-ledger keys stripped. Both hashes have 35 lines and they are identical, so rules 120 and older replay unchanged.
+- **Reproduce.**
+
+  ```
+  yarn soak --relic-value --include-held --relics=kinship_knot,pendulum,surveyors_chain,deep_pockets,mend_thread --choice=off --seeds=400 --jobs=4 --seed-base=<31337|1000003> --players=informed-average,informed-careful --json=<out>.json
+  yarn soak --ablate-store --seeds=400 --jobs=4 --seed-base=<31337|1000003> --players=informed-average,informed-careful --pick-shares [--ready=pendulum] --json=<out>.json
+  ```
+
+  The pooled intervals and the paired difference are folded from the `--json` files the way the shelf-dilution section describes (`bootstrapMean`). All runs were on the final tree.

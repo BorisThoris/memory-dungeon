@@ -23,6 +23,7 @@ import { poolFloorLimits, poolRelicLive, RELIC_POOL_FAMILY, RELIC_POOL_READY } f
 import { lodestoneArmed, plumbLineOpen, scoutsCordOpen, shareRowOrColumn } from './relic-pool-wayfinding';
 import { fuseCordFirstMatch, POWDER_KEG_MISS_COST } from './relic-pool-kindling';
 import { almanacOpen, gravediggersSpadeOpen, spadeRowSuit } from './relic-pool-workshop';
+import { kinshipKnotOpen, kinshipKnotPairs, pendulumOnBeat, surveyorsChainLights } from './relic-pool-loom';
 import { boardPoolLit, chalkMarkedTileIds } from './relic-pool-board';
 import { BLOOD_PRICE_GOLD, CLEAN_SWEEP_GOLD, HOT_STREAK_MATCH_GOLD, HOT_STREAK_MISS_GOLD, MEND_THREAD_LIVES } from './relic-pool-risk';
 import { runChainTier } from './chain-tier-rules';
@@ -2041,7 +2042,10 @@ export const soakRun = ({
         // shows a partner it needs. Not on Sequences, where a card opened out of its order cannot be claimed (measured: there
         // it cost misses, 61 to 91 in 60 runs of the average player).
         const almanacScouting = poolRelicLive(run, 'almanac') && almanacOpen(run) && board.matchRule !== 'sequences';
-        const scouting = ((poolRelicLive(run, 'scouts_cord') && scoutsCordOpen(run)) || (poolRelicLive(run, 'lodestone') && lodestoneArmed(run)) || almanacScouting) && pool.some((tile) => !memory!.holds(board, tile.id));
+        // Rules 121: holding the Pendulum, it opens on a card it does not know when the card falls on the beat, so the light
+        // shows a partner it needs.
+        const pendulumScouting = poolRelicLive(run, 'pendulum') && pendulumOnBeat(run);
+        const scouting = ((poolRelicLive(run, 'scouts_cord') && scoutsCordOpen(run)) || (poolRelicLive(run, 'lodestone') && lodestoneArmed(run)) || almanacScouting || pendulumScouting) && pool.some((tile) => !memory!.holds(board, tile.id));
         const pairs = scouting ? [] : memory!.knownPairs(board, pool);
         if (pairs.length > 0) {
             // Rules 119: holding the Fuse Cord, it opens the floor on the known pair sitting in the biggest clump of its element.
@@ -2051,6 +2055,13 @@ export const soakRun = ({
                 const suit = spadeRowSuit(run);
                 const sameElement = suit == null ? [] : pairs.filter(([a]) => a.suit === suit);
                 if (sameElement.length > 0) return pick(sameElement)[0];
+            }
+            // Rules 121: holding the Surveyor's Chain, it takes the known pair in line with the most cards it does not know between.
+            if (pairs.length > 1 && poolRelicLive(run, 'surveyors_chain')) {
+                const cell = (tile: Tile): number => board.tiles.findIndex((other) => other.id === tile.id);
+                const unseen = (pair: readonly [Tile, Tile]): number => surveyorsChainLights(board, cell(pair[0]), cell(pair[1])).filter((id) => !memory!.holds(board, id)).length;
+                const best = pairs.reduce((top, pair) => (unseen(pair) > unseen(top) ? pair : top), pairs[0]!);
+                if (unseen(best) > 0) return best[0];
             }
             const preferred = pairs.filter(([a, b]) => wantedIds.has(a.id) || wantedIds.has(b.id));
             return pick(preferred.length > 0 ? preferred : pairs)[0];
@@ -2072,6 +2083,15 @@ export const soakRun = ({
             }
             report.rememberedTurns += 1;
             return known;
+        }
+        // Rules 121: holding the Kinship Knot with its tie left on a plain floor, it guesses a card of the first card's element
+        // whose partner is face down, which the Knot pairs with it.
+        if (poolRelicLive(run, 'kinship_knot') && kinshipKnotOpen(run)) {
+            const kin = rest.filter((tile) => kinshipKnotPairs(board, first, tile));
+            if (kin.length > 0) {
+                report.guessTurns += 1;
+                return pick(kin);
+            }
         }
         const unknown = rest.filter((tile) => !memory!.holds(board, tile.id));
         // Rules 118: holding the Plumb Line with a free miss left, it guesses along the first card's row or column.

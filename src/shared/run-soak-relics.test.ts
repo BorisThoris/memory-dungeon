@@ -20,8 +20,10 @@ const POOL_SOAK_SEED_CAP = 8;
  * The cause is the buyer, not the pool's size (the shelf dilution study, 2026-12-09, 400 seeds on two bases): it is shelved
  * only on a streak and acts on gold, which the planned buyer ranks below lives, knowledge and mistakes, so the average player
  * took it in 1 run of 100 with the shelf at 21 as at 27 (offered 20 and 21 times, affordable 11 and 12, per 100 runs).
+ * Stasis Anchor (uncommon): at rules 121, whose reseed moves every floor, no soak player bought it in 8 seeds here; the
+ * rules-121 ablation's informed buyers took it in 1-2% of first purchases (under the 1.85% bar of a 27-relic shelf).
  */
-const POOL_SOAK_SELDOM_BOUGHT: readonly RelicId[] = ['hot_streak'];
+const POOL_SOAK_SELDOM_BOUGHT: readonly RelicId[] = ['hot_streak', 'stasis_anchor'];
 /** The most seeds a buyer that wants only a still-unbought rare relic plays to buy it (it took one for Blood Price). */
 const POOL_SOAK_TARGET_SEEDS = 12;
 
@@ -267,9 +269,9 @@ describe('the relic-value instruments (R7, R9, R14)', () => {
  * report's store-off runs alone. The shelf and the shipped ready set must come out exactly as they went in.
  */
 describe('the relic-value report, held-back relics', () => {
-    it('names the sixteen held-back relics (ST-4’s eleven, the rules-117 Scout’s Cord, the rules-118 Plumb Line, the rules-119 Fuse Cord and Powder Keg, and the rules-120 Almanac), none of them on a shelf', () => {
+    it('names the nineteen held-back relics (ST-4’s eleven, the rules-117 Scout’s Cord, the rules-118 Plumb Line, the rules-119 Fuse Cord and Powder Keg, the rules-120 Almanac, and the rules-121 Kinship Knot, Pendulum and Surveyor’s Chain), none of them on a shelf', () => {
         expect([...heldBackRelics()].sort()).toEqual(
-            ['almanac', 'chalk_mark', 'clean_sweep', 'conduit_lens', 'cornerstone', 'echo_bell', 'echo_drum', 'fuse_cord', 'heavy_mallet', 'keystone', 'plumb_line', 'powder_keg', 'scouts_cord', 'spyglass', 'stasis_seal', 'whisper_coin'].sort()
+            ['almanac', 'chalk_mark', 'clean_sweep', 'conduit_lens', 'cornerstone', 'echo_bell', 'echo_drum', 'fuse_cord', 'heavy_mallet', 'keystone', 'kinship_knot', 'pendulum', 'plumb_line', 'powder_keg', 'scouts_cord', 'spyglass', 'stasis_seal', 'surveyors_chain', 'whisper_coin'].sort()
         );
         const shelf = storeRelicPool();
         for (const id of heldBackRelics()) expect(shelf, id).not.toContain(id);
@@ -286,7 +288,7 @@ describe('the relic-value report, held-back relics', () => {
         const during = await withRelicsReady(heldBackRelics(), () => ({ ready: heldBackRelics().length, given: gift() }));
         expect(during).toEqual({ ready: 0, given: 1 });
         expect([...RELIC_POOL_READY].sort()).toEqual(before);
-        expect(heldBackRelics()).toHaveLength(16);
+        expect(heldBackRelics()).toHaveLength(19);
     }, censusTimeout(300_000));
 });
 
