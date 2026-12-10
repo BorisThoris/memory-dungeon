@@ -50,7 +50,7 @@
 }
 
 .callout[data-callout-tone='miss'] {
-    --stamp: var(--margin-miss, #e0655a);
+    --stamp: var(--margin-miss, #ee7466);
 }
 
 .callout[data-callout-tone='gold'] {

@@ -24,7 +24,7 @@
 }
 
 .cinematic[data-tone='miss'] {
-    --stamp: var(--margin-miss, #e0655a);
+    --stamp: var(--margin-miss, #ee7466);
 }
 
 .cinematic[data-tone='paper'] {

@@ -6,6 +6,7 @@ import { getTileSuit, TILE_SUITS } from '../../shared/tile-suit-rules';
 import { noopMeshRaycast } from './tileBoardPick';
 import { CARD_PLANE_HEIGHT, CARD_PLANE_WIDTH } from './tileShatter';
 import { installCardBackInk } from './cardBackInk';
+import { ELEMENT_CARD_BACK_BASE, ELEMENT_CARD_BACK_RUNE_INK } from './elementCardBackPalette';
 
 /** Clean card bodies and a persistent rune. Fire, water, ice and growth move
  * through the shared particle pool, never as painted-on effects. */
@@ -20,15 +21,10 @@ const clipCard = (ctx: CanvasRenderingContext2D): void => {
     else ctx.rect(INSET, INSET, W - INSET * 2, H - INSET * 2);
     ctx.clip();
 };
-const BASE: Record<TileSuit, string> = { ember: '#291b18', tide: '#152734', bone: '#34444c', moss: '#1d2b20' };
+const BASE = ELEMENT_CARD_BACK_BASE;
 
-/** The rune, carved low on the material: dark cut with a lit edge, so it reads on any element. */
-const RUNE_INK: Readonly<Record<TileSuit, { cut: string; edge: string }>> = {
-    ember: { cut: 'rgba(30, 6, 0, 0.9)', edge: 'rgba(255, 210, 120, 1)' },
-    tide: { cut: 'rgba(2, 20, 40, 0.85)', edge: 'rgba(200, 245, 255, 1)' },
-    bone: { cut: 'rgba(30, 70, 110, 0.85)', edge: 'rgba(255, 255, 255, 1)' },
-    moss: { cut: 'rgba(10, 30, 6, 0.85)', edge: 'rgba(220, 250, 150, 1)' }
-};
+/** The rune, carved low on the material (`elementCardBackPalette.ts`). */
+const RUNE_INK = ELEMENT_CARD_BACK_RUNE_INK;
 
 const paintElement = (canvas: HTMLCanvasElement, suit: TileSuit): void => {
     const ctx = canvas.getContext('2d');

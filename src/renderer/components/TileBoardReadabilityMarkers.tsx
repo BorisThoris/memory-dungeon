@@ -4,7 +4,6 @@ import { noopMeshRaycast } from './tileBoardPick';
 import { CARD_PLANE_HEIGHT, CARD_PLANE_WIDTH } from './tileShatter';
 import { DUNGEON_BOARD_STAGE_LAYER_POLICY } from './tileBoardStageLayers';
 import {
-    ANCHOR_MARK_COLOR,
     getTileBoardReadabilityState,
     getTraitPreviewReadabilityBeatCount,
     getTraitPreviewReadabilityTone,
@@ -16,6 +15,8 @@ import { getTileTraitInteractionPreviewLines, tileTraitColor } from '../../share
 import { tileTraitMark } from '../../shared/tile-trait-marks';
 import { TRAIT_MARK_CENTER_Y, TRAIT_MARK_PLATE, traitMarkGlyphLayout } from './traitMarkLayout';
 import type { TraitInteractionLaneId } from '../copy/traitInteractionLaneMap';
+import { BOARD_MARKS } from './boardMarkPalette';
+import { getSharedAnchorSquareGeometry, getSharedWardTriangleGeometry } from './tileBoardRimGeometry';
 
 const CARD_WIDTH = CARD_PLANE_WIDTH;
 const CARD_HEIGHT = CARD_PLANE_HEIGHT;
@@ -35,6 +36,9 @@ const BOARD_READABILITY_GLYPH_PLATE_GEOMETRY = new PlaneGeometry(0.19, 0.14, 1, 
 const BOARD_READABILITY_SELECTED_RAIL_GEOMETRY = new PlaneGeometry(0.018, CARD_FACE_HEIGHT * 0.74, 1, 1);
 const BOARD_READABILITY_DISABLED_SLASH_GEOMETRY = new PlaneGeometry(0.46, 0.024, 1, 1);
 const BOARD_READABILITY_STATE_RAIL_GEOMETRY = new PlaneGeometry(0.26, 0.026, 1, 1);
+/** The ward's triangle and the anchor's square: the upper-left corner's marks differ in shape, not only colour. */
+const wardTriangleGeometry = getSharedWardTriangleGeometry();
+const anchorSquareGeometry = getSharedAnchorSquareGeometry();
 const BOARD_READABILITY_TRAIT_COMBO_GEOMETRY = new PlaneGeometry(0.36, 0.045, 1, 1);
 const BOARD_READABILITY_REWARD_HOT_GEOMETRY = new PlaneGeometry(0.19, 0.055, 1, 1);
 const BOARD_READABILITY_FOLLOWUP_GEOMETRY = new PlaneGeometry(0.24, 0.038, 1, 1);
@@ -438,17 +442,17 @@ export const TileBoardReadabilityMarkers = ({
                     ) : null}
                     {spotlightWardOnBack ? (
                         <mesh
-                            geometry={findableCornerRingGeometry}
+                            geometry={wardTriangleGeometry}
                             position={[-CARD_WIDTH * 0.36, CARD_HEIGHT * 0.4, 0.00052]}
                             raycast={noopMeshRaycast}
                             renderOrder={9}
                         >
                             <meshBasicMaterial
                                 forceSinglePass
-                                color="#ff7a6a"
+                                color={BOARD_MARKS.spotlightWard.color}
                                 depthTest
                                 depthWrite={false}
-                                opacity={0.88}
+                                opacity={BOARD_MARKS.spotlightWard.opacity}
                                 side={DoubleSide}
                                 toneMapped={false}
                                 transparent
@@ -464,10 +468,10 @@ export const TileBoardReadabilityMarkers = ({
                         >
                             <meshBasicMaterial
                                 forceSinglePass
-                                color="#5ee0c8"
+                                color={BOARD_MARKS.spotlightBounty.color}
                                 depthTest
                                 depthWrite={false}
-                                opacity={0.88}
+                                opacity={BOARD_MARKS.spotlightBounty.opacity}
                                 side={DoubleSide}
                                 toneMapped={false}
                                 transparent
@@ -483,10 +487,10 @@ export const TileBoardReadabilityMarkers = ({
                         >
                             <meshBasicMaterial
                                 forceSinglePass
-                                color="#59b4d9"
+                                color={BOARD_MARKS.peek.color}
                                 depthTest
                                 depthWrite={false}
-                                opacity={0.9}
+                                opacity={BOARD_MARKS.peek.opacity}
                                 side={DoubleSide}
                                 toneMapped={false}
                                 transparent
@@ -502,10 +506,10 @@ export const TileBoardReadabilityMarkers = ({
                         >
                             <meshBasicMaterial
                                 forceSinglePass
-                                color="#7de8b8"
+                                color={BOARD_MARKS.clump.color}
                                 depthTest
                                 depthWrite={false}
-                                opacity={0.9}
+                                opacity={BOARD_MARKS.clump.opacity}
                                 side={DoubleSide}
                                 toneMapped={false}
                                 transparent
@@ -521,10 +525,10 @@ export const TileBoardReadabilityMarkers = ({
                         >
                             <meshBasicMaterial
                                 forceSinglePass
-                                color="#7de8b8"
+                                color={BOARD_MARKS.clumpNext.color}
                                 depthTest
                                 depthWrite={false}
-                                opacity={0.34}
+                                opacity={BOARD_MARKS.clumpNext.opacity}
                                 side={DoubleSide}
                                 toneMapped={false}
                                 transparent
@@ -540,10 +544,10 @@ export const TileBoardReadabilityMarkers = ({
                         >
                             <meshBasicMaterial
                                 forceSinglePass
-                                color="#e8c878"
+                                color={BOARD_MARKS.pinTarget.color}
                                 depthTest
                                 depthWrite={false}
-                                opacity={0.88}
+                                opacity={BOARD_MARKS.pinTarget.opacity}
                                 side={DoubleSide}
                                 toneMapped={false}
                                 transparent
@@ -559,10 +563,10 @@ export const TileBoardReadabilityMarkers = ({
                         >
                             <meshBasicMaterial
                                 forceSinglePass
-                                color="#5dd6ff"
+                                color={BOARD_MARKS.swapTarget.color}
                                 depthTest
                                 depthWrite={false}
-                                opacity={0.9}
+                                opacity={BOARD_MARKS.swapTarget.opacity}
                                 side={DoubleSide}
                                 toneMapped={false}
                                 transparent
@@ -578,10 +582,10 @@ export const TileBoardReadabilityMarkers = ({
                         >
                             <meshBasicMaterial
                                 forceSinglePass
-                                color="#f2f9ff"
+                                color={BOARD_MARKS.swapOrigin.color}
                                 depthTest
                                 depthWrite={false}
-                                opacity={0.96}
+                                opacity={BOARD_MARKS.swapOrigin.opacity}
                                 side={DoubleSide}
                                 toneMapped={false}
                                 transparent
@@ -1290,17 +1294,17 @@ export const TileBoardReadabilityMarkers = ({
                     ) : null}
                     {anchorMarkBack && tile.state === 'hidden' ? (
                         <mesh
-                            geometry={findableCornerRingGeometry}
+                            geometry={anchorSquareGeometry}
                             position={[-CARD_WIDTH * 0.34, CARD_HEIGHT * 0.39, 0.00056]}
                             raycast={noopMeshRaycast}
                             renderOrder={10}
                         >
                             <meshBasicMaterial
                                 forceSinglePass
-                                color={ANCHOR_MARK_COLOR}
+                                color={BOARD_MARKS.anchor.color}
                                 depthTest
                                 depthWrite={false}
-                                opacity={0.9}
+                                opacity={BOARD_MARKS.anchor.opacity}
                                 side={DoubleSide}
                                 toneMapped={false}
                                 transparent
@@ -1316,10 +1320,10 @@ export const TileBoardReadabilityMarkers = ({
                         >
                             <meshBasicMaterial
                                 forceSinglePass
-                                color="#c65a28"
+                                color={BOARD_MARKS.stickyLock.color}
                                 depthTest
                                 depthWrite={false}
-                                opacity={0.88}
+                                opacity={BOARD_MARKS.stickyLock.opacity}
                                 side={DoubleSide}
                                 toneMapped={false}
                                 transparent

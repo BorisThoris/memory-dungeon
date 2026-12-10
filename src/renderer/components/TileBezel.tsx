@@ -39,6 +39,7 @@ import { TileBoardEffectOverlays } from './TileBoardEffectOverlays';
 import { TileBoardHoverChrome } from './TileBoardHoverChrome';
 import { TileBoardReadabilityMarkers } from './TileBoardReadabilityMarkers';
 import { SeenCardMark } from './SeenCardMark';
+import { PinnedCardMark } from './PinnedCardMark';
 import {
     cardBendSegmentsFor,
     applyCardWearTextureAnisotropy,
@@ -890,6 +891,7 @@ const TileBezelInner = ({
                         traitRouteTargetBack={traitRouteTargetBack}
                     />
                     {seenMarkBack && !faceUp ? <SeenCardMark faceZ={faceZ} tileId={tile.id} /> : null}
+                    {isPinned && !faceUp && tile.state === 'hidden' ? <PinnedCardMark faceZ={faceZ} tileId={tile.id} /> : null}
                     <TileBoardHoverChrome
                         arcaneGlowGeometry={arcaneGlowGeometry}
                         face="front"
