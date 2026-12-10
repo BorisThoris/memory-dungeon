@@ -381,6 +381,14 @@ describe('the store ablation, shipped relics unreadied', () => {
  * measures the relics or the buyer. The default (category) buyer is untouched.
  */
 describe('the store ablation, the value buyer', () => {
+    /** The shelf `ABLATION_BUYER_VALUES` was measured on (rules 121, 27 relics, 2026-12-10). */
+    const TABLE_SHELF_121: RelicId[] = [
+        'deep_pockets', 'gilded_chain', 'long_look', 'tallow_candle', 'cinder_heart', 'tide_heart', 'moss_heart', 'bone_heart', 'minted_halo',
+        'frenzy_dial', 'glass_crown', 'interest_coin', 'second_wind', 'gamblers_purse', 'lead_apron', 'conduit_coil', 'stasis_anchor',
+        'cartographers_pin', 'hot_streak', 'blood_price', 'mend_thread', 'compass_needle', 'masons_square', 'lodestone', 'bellows',
+        'jewelers_loupe', 'gravediggers_spade'
+    ];
+
     it('gives the informed players their value table only when asked, and rejects an unknown buyer', () => {
         const players = { ...INFORMED_SOAK_PLAYERS };
         expect(applyAblationBuyer(players, undefined)).toBe('category');
@@ -390,8 +398,9 @@ describe('the store ablation, the value buyer', () => {
         expect(applyAblationBuyer(players, 'value')).toBe('value');
         for (const name of Object.keys(INFORMED_SOAK_PLAYERS) as Array<keyof typeof INFORMED_SOAK_PLAYERS>) {
             expect(players[name]!.plannedValues).toBe(ABLATION_BUYER_VALUES[name]);
-            // Every relic the shelf can offer, and the five candidates, has a value.
-            for (const id of [...storeRelicPool(), 'pendulum', 'cornerstone', 'stasis_seal', 'heavy_mallet', 'clean_sweep'] as RelicId[]) expect(ABLATION_BUYER_VALUES[name][id], `${name} ${id}`).toBeTypeOf('number');
+            // The table is dated (rules 121): every relic of the 27-relic shelf it was measured on, and the five candidates, has a
+            // value. A relic readied later reads 0 to the buyer; the table is not tied to the live shelf.
+            for (const id of [...TABLE_SHELF_121, 'pendulum', 'cornerstone', 'stasis_seal', 'heavy_mallet', 'clean_sweep'] as RelicId[]) expect(ABLATION_BUYER_VALUES[name][id], `${name} ${id}`).toBeTypeOf('number');
         }
         expect(() => applyAblationBuyer({ ...INFORMED_SOAK_PLAYERS }, 'random')).toThrow(/the buyers are category, value/u);
         expect(() => applyAblationBuyer({ careful: SOAK_PLAYERS.careful }, 'value')).toThrow(/no value table for careful/u);

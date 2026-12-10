@@ -1429,12 +1429,12 @@ re-measured there.
   - A score relic is worth 0.
 - **The table at a glance.**
   - Pendulum leads both tables: 2.64 for the average player, 7.57 for the careful one.
-  - The floors relics follow at 0.34-2.20 (average) and 0.64-4.72 (careful).
+  - The floors relics follow at 0.34-2.20 (average; the Stasis Anchor alone at 0.00) and 0.64-4.72 (careful).
   - The gold relics sit at 0.07-0.31 (average) and 0.10-0.55 (careful).
   - The two tables disagree in the middle. The careful player's table ranks the Tide and Bone Hearts 4th and 6th; the
     average player's ranks them near the bottom, and the other way round for Second Wind and the Lead Apron.
 - **A cross-check of the gold rate that was not used.** A store-on gift (`--gift-arm=normal`, new) of every gold relic
-  reads -0.35 to -2.10 floors. That is no evidence of worth: the same gift costs Deep Pockets +0.14 / -0.69 and Mend
+  reads -0.29 to -2.10 floors. That is no evidence of worth: the same gift costs Deep Pockets +0.14 / -0.69 and Mend
   Thread -0.10 / -1.93, because a gift fills a slot the buyer would have filled, and each interval is about ±1.2-2 floors.
   The Pendulum shows how a store-off table overstates what a relic adds once the store runs: +2.64 / +7.57 store-off
   against +0.80 / +0.99 store-on.
@@ -1458,7 +1458,7 @@ re-measured there.
   over both bases (800 pairs). Three category runs were reused from the rules-121 section, which played them on the same
   tree: the 27-relic shelf on base 1000003, and + Pendulum on both bases. Thirteen were played new, each at `--jobs=6`:
   - Five category runs. One of them re-plays the 27-relic shelf on base 31337 and matches the earlier file seed for seed.
-    They started at load 19.8-49.7, and while the first of them ran, the store-on gift ran beside it.
+    They started at load 19.8-49.7, and the store-on gift ran beside all five.
   - Eight value runs, each started below load 24 (21.7-24.0).
 - **Instrument checks.** There were 0 invariant violations in 25,600 ablation runs. The store-off arm is identical seed by
   seed across both buyers and all four shelves. `--buyer=value` gives the same runs at `--jobs=1` and `--jobs=2`.
@@ -1526,8 +1526,9 @@ Bold is LOW. No relic is HIGH under either buyer.
 - **LOW under value only.** The value buyer makes LOW relics of its own:
   - for the average player, the Cinder Heart, the Gambler's Purse, the Conduit Coil and the Lodestone;
   - for the careful player, Deep Pockets and Mend Thread, which the category order puts first.
-- **Relics in all and runs.** The value buyer holds more relics per run (5.39 against 4.98 for the average player, 7.27
-  against 6.47 for the careful one) and sells more (1.67 and 3.38 a run, against 1.27 and 2.60).
+- **Relics bought, rerolls and sells.** The value buyer buys more relics per run (5.39 against 4.98 for the average
+  player, 7.27 against 6.47 for the careful one), rerolls a little more for the average player (0.28 against 0.18; 0.17
+  and 0.18 for the careful one) and sells more (1.67 and 3.38 a run, against 1.27 and 2.60).
 
 **(b)-(d) The candidates' pick shares** (pooled; average / careful; bar 1.79% with the Pendulum alone, 1.61% with the gold
 four, 1.56% with all five):
@@ -1552,9 +1553,11 @@ against 22), so each one is offered less.
   pooled interval is above zero except "+ gold four" for the average player, at +0.56 [-0.01, 1.14].
 - **Rule 1: no relic is LOW "because of the buyer" for both players at once.** The reason is that the two players' value
   tables disagree about the middle of the shelf. For one player, four category-LOW relics leave LOW.
-- **Rule 4: LOW membership moves with the buyer's order.**
-  - For the average player, LOW changes by 6 relics: 2 leave and 4 enter a set of 11. That is more than half.
-  - For the careful player it changes by 4 (2 leave, 2 enter), which is under half.
+- **Rule 4 is not met, for either player.**
+  - Of the 11 category-LOW relics, 2 leave LOW for each player; 7 of the 11 stay LOW under both buyers.
+  - The value buyer's LOW set differs from the category buyer's by 6 of its 13 members for the average player (2 leave,
+    4 enter; 46%) and by 4 of its 11 for the careful player (2 leave, 2 enter).
+  - What moves is the middle of the list: relics either order ranks low.
 - **The Pendulum passes under the value buyer** (rule 3).
   - Its share is 6.24% / 6.93% alone and 6.41% / 6.82% with all five.
   - Its shelf's store gain under the value buyer is +6.88 / +12.37 against +6.39 [5.73, 7.01] / +11.22 [10.15, 12.35] for the 27
@@ -1572,7 +1575,7 @@ against 22), so each one is offered less.
 **Conclusion: the bar measures the buyer's order and the relic together.**
 
 - **What a relic's share is.** It is where the buyer ranks the relic, times how often the shelf offers it affordably. It
-  is not a measure of the relic's worth. Change the ranking and about a third to a half of the LOW list changes: the
+  is not a measure of the relic's worth. Change the ranking and the middle of the LOW list changes (4 to 6 relics): the
   category buyer's LOW relics include knowledge and mistakes relics its order buries, and the value buyer's include
   common lives relics its table ranks low.
 - **The Pendulum fails only because of the buyer.** It is held back by the category order and nothing else. A buyer that
@@ -1587,7 +1590,7 @@ against 22), so each one is offered less.
   worth. Whether to keep the bar, judge it under the value buyer, or exempt a relic that passes R7, R9 and the store gain
   (the Pendulum) is the owner's call. Nothing was readied here.
 
-**Reproduce** (each about 12-25 minutes at `--jobs=6` on the VM under load 22-50):
+**Reproduce** (each ablation about 12-25 minutes at `--jobs=6` on the VM under load 22-50; each `--relic-value` run over an hour):
 
 ```
 yarn soak --relic-value --include-held --relics=<the 27>,pendulum,cornerstone,stasis_seal,heavy_mallet,clean_sweep --choice=off --seeds=200 --jobs=6 --seed-base=777001 --players=informed-average,informed-careful --json=<out>.json
@@ -1596,7 +1599,8 @@ yarn soak --ablate-store --seeds=400 --jobs=6 --seed-base=<31337|1000003> --play
 ```
 
 The pooled intervals, the paired differences and the pooled pick shares are folded from the `--json` files the way the
-shelf-dilution section describes (`bootstrapMean`, `pickShareLow`).
+shelf-dilution section describes (`bootstrapMean`, `pickShareLow`). The fold and the table's script are kept with the
+runs in `D:\agent-work\memory-dungeon\2026-12-10-buyer\` (`fold.ts`, `table.ts`).
 
 **Invariant violations met on the way.** These are not in the ablations, which had none, and none of them comes from the
 value buyer.

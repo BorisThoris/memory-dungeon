@@ -1467,8 +1467,8 @@
     {
       "path": "docs/product/STORE_TRAITS_REDESIGN_2026-11-27.md",
       "category": "documentation",
-      "bytes": 141102,
-      "sha256": "92ea44935e98865205ef934424ac3e74b9c7027d579d3f123012a0f475818693"
+      "bytes": 141575,
+      "sha256": "9ce6441cb7b8f6f39031429eef3656a61a2d3d2af5688a351aa3202618b84264"
     },
     {
       "path": "docs/product/TASK_RECONCILIATION_2026-10-22.md",
@@ -19911,8 +19911,8 @@
     {
       "path": "src/shared/run-soak-relics.test.ts",
       "category": "test",
-      "bytes": 33861,
-      "sha256": "736efcf0eb090bde489cbb94fb690c50885f512a5aad073719cea9401baceb79"
+      "bytes": 34616,
+      "sha256": "f69f3362aef6c073bc000bbccf1471fdbd9237eec9720f00b5b1418e4db67d10"
     },
     {
       "path": "src/shared/run-soak.test.ts",
@@ -52988,7 +52988,7 @@
       "path": "src/shared/run-soak-relics.test.ts",
       "layer": "shared",
       "role": "test",
-      "lineCount": 432,
+      "lineCount": 441,
       "imports": [
         "file:src/shared/contracts.ts",
         "file:src/shared/descent-length-rules.ts",
