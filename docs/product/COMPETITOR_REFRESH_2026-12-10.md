@@ -46,7 +46,7 @@ older reviews it never read, and a correction to "none of the field has a daily"
 | Declaring Steam's accessibility categories (no timed input, colour alternatives, adjustable difficulty) | Owner (Steamworks) | We qualify for each; tick them when the store page is set up |
 | Cognitive accessibility: P&P's "ableist" review, weak-memory players struggling in Replicat | Store copy | Say on the store page that Calm and the seen-mark assist exist. A real VoiceOver/NVDA run needs a person |
 | Difficulty that removes study time (P&P) | Guideline | Depth 1's short study (x0.75) is milder; don't stack further study cuts up the Depths |
-| Bosses that hard-counter a build (Replicat) | Code (measure) | Measured by the soak: loss share per act boss by relic set (2026-12-10 agent) |
+| Bosses that hard-counter a build (Replicat) | Measured: no counter | No relic's holders die more on any act boss on both seed bases ([Boss counters](#boss-counters-2026-12-10)). The Warden is a wall for every build (56-60% die there) |
 | Unwinnable boards and colour clarity (FLIP's patches) | Code (check) | The soak's "a way left to finish" invariant covers the first; check the second under every colour-vision palette (2026-12-10 agent) |
 | Run length once a build is solved (Replicat) | People | Ask in the ST-8 playtests whether late floors still pose new decisions |
 | A daily challenge | Owner | **Correction:** Fliptrail (unreleased) has one, so "none of the field has a daily" no longer holds and our seed lead is contested |
@@ -55,3 +55,68 @@ older reviews it never read, and a correction to "none of the field has a daily"
 | Launch visibility (Phantacall: 0 reviews after launch) | People | Replicat used fests, a bundle and crossovers |
 
 Unverified: Replicat's Android price, whether Replicat's XP gives power or only paces unlocks, and Fliptrail's release date.
+
+## Boss counters (2026-12-10)
+
+Replicat's review says a boss can hard-counter a build by chance. Does any of our act bosses end runs disproportionately for
+players holding a particular relic? It was measured with `yarn soak --boss-counters` (`scripts/soak-boss-counters.ts`).
+
+**Method**
+- Players: `average`, `informed-average` and `informed-careful`, with the store on (each with its own buyer).
+- Seeds: 400 a player on each of two seed bases, 31337 and 1000003 (step 7919, no seed shared). The cap is 40 floors and the
+  rules are 120.
+- Boss floors: levels 16 (the Keeper of Halls), 26 (the Cartographer) and 40 (the Warden).
+- Relics: read as held when the boss floor opened, after the stop before it.
+- Contrast: for every relic held by 30 or more arrivals, and not held by 30 or more, the death rate on the boss floor with and
+  without it. The difference is stratified by player (Mantel-Haenszel), because the players differ in both skill and what they
+  buy. It has a 95% interval (Agresti-Caffo variances).
+- Control: the same contrast on the three ordinary floors before the boss. A relic whose holders die more everywhere is a weak
+  build, not a boss counter.
+- Flags: `boss` means the interval lies above zero on both bases. `counter` means the excess over the control does too.
+- Censoring: no arrival was censored, because the Spiral stall lies past floor 40. No invariant was violated.
+
+**Per boss, both bases (31337 / 1000003)**
+
+| Boss | Reached (of 1200) | Died there | Death rate | Death rate, 3 floors before | Relics over the arm minimum |
+|---|---|---|---|---|---|
+| 16 Keeper of Halls | 756 / 713 | 62 / 49 | 8% / 7% | 4% / 4% | 22 |
+| 26 Cartographer | 297 / 279 | 25 / 17 | 8% / 6% | 8% / 8% | 15 |
+| 40 Warden | 138 / 123 | 77 / 74 | 56% / 60% | 5% / 5% | 5 |
+
+By player, the bosses that stand out are these:
+- The Keeper kills 16-18% of informed-average arrivals, against 5% on the floors before it. For the others it matches the
+  floors before.
+- The Cartographer kills 29-37% of informed-average arrivals, against 17-18% before it.
+- The Warden kills 57-58% of informed-careful arrivals, against 4% before it. Almost every Warden arrival is informed-careful.
+  Only 5-7 informed-average and 3-6 average runs reach it.
+
+**Flagged counters: none.** No relic's boss interval lies above zero on both bases, so none is `boss` and none is `counter`.
+- Four contrasts are significant on one base only:
+  - Moss Heart at the Keeper, -6.7 points on 31337 but +2.4 on 1000003;
+  - the Compass Needle at the Keeper, -4.8 and -4.4 (holders die *less*);
+  - the Cartographer's Pin at the Keeper, -4.8 on 1000003;
+  - the Gambler's Purse at the Cartographer, -6.0 on 1000003.
+
+  All four run toward survival, not death. They are what about 80 contrasts on two bases produce by chance.
+- The 40-seed pilot's one flag (the Jeweler's Loupe at the Keeper, n = 16) did not replicate: +2.4 and -1.4 points at
+  n = 115 and 122.
+
+**What it cannot see.** At a 30-run arm the half-width of the interval is about 5 points at the Keeper for a common relic, about
+8 at the Cartographer and about 17 at the Warden. A Warden counter under roughly 15 points would pass unseen.
+- Only five relics clear the minimum there: Deep Pockets, the Frenzy Dial, the Gravedigger's Spade, the Mend Thread and Moss
+  Heart.
+- The one to watch is **Deep Pockets at the Warden**: +8.1 [-8.7, 24.8] and +16.4 [-1.8, 34.5] points. Its holders died at 59%
+  and 68%, against 52% and 49% for the rest, and it is no worse on the floors before (+0.6, -0.6).
+- That is positive on both bases but significant on neither, so no rule was changed. Settling it needs informed-careful runs
+  reaching floor 40 in the thousands, or a paired gift run (`soakRun`'s `giftRelic`, the same seeds with and without it)
+  compared on the Warden floor.
+- Moss Heart runs the other way at the Warden: -7.7 and -16.6 points.
+
+**Reading.** The Replicat-style risk, a boss that ends a run because of what the player happened to buy, does not show in our
+bosses at this sample. The real boss risk is different: **the Warden is a wall for every build.**
+- Over half of the runs that reach it die there, about twelve times the rate of the floors before it, whatever relics they hold.
+- The owner's bar for reaching the Warden is `gate:warden-reach` (CLAUDE.md, "Runs are punishing, and an average run reaches
+  the Warden"). Whether the Warden should also be beaten that rarely is a design question, not a counter.
+- Second: the Keeper and the Cartographer weigh most on the informed-average player.
+
+Re-run: `yarn soak --boss-counters --seeds=400 --jobs=6 [--json=out.json]`. It takes about 24 minutes on 6 cores.

@@ -3,13 +3,13 @@
   "generator": "scripts/ai-repo-model.mjs",
   "repository": {
     "name": "memory-dungeon",
-    "trackedFileCount": 3850,
-    "codeFileCount": 1647,
+    "trackedFileCount": 3853,
+    "codeFileCount": 1648,
     "exportedSymbolCount": 5375,
     "contentItemCount": 16,
     "mechanicCount": 106,
     "stateFieldCount": 185,
-    "relationshipCount": 15272
+    "relationshipCount": 15274
   },
   "inventory": [
     {
@@ -927,8 +927,8 @@
     {
       "path": "docs/internal-wiki/DOCS_CATALOG.md",
       "category": "documentation",
-      "bytes": 25040,
-      "sha256": "6352a1de13a4763996c3103e30c59bdd8773e8536cbcb778231cb308b5770778"
+      "bytes": 25293,
+      "sha256": "ae7dc67d02625429934633e51a0626bd7f1a310faf08cc78881a9b5eb520646a"
     },
     {
       "path": "docs/internal-wiki/E2E_AND_QA.md",
@@ -1355,6 +1355,12 @@
       "category": "documentation",
       "bytes": 17269,
       "sha256": "193c0794abb79c230e2102ca0417c3406ef93883b3da3d5d365f20b10539bcc8"
+    },
+    {
+      "path": "docs/product/COMPETITOR_REFRESH_2026-12-10.md",
+      "category": "documentation",
+      "bytes": 10293,
+      "sha256": "f9294da24266cd8779d23ac994bd2fa1182c981dc352f2649e53e26b92b02bd3"
     },
     {
       "path": "docs/product/COMPLETE_PRODUCT_DEFINITION_OF_DONE.md",
@@ -2674,7 +2680,7 @@
       "path": "docs/system-diagrams/README.md",
       "category": "documentation",
       "bytes": 33564,
-      "sha256": "f43bc8e1367dab4b398d1a7b188589705dd77421c95bbd6cdb7777b314493420"
+      "sha256": "14d0132b31ac771972464238023dcecd5d8b94312fcb77bc5b54513b878a7d61"
     },
     {
       "path": "docs/THESIS_THE_ADDICTIVE_LOOP.md",
@@ -4917,8 +4923,8 @@
     {
       "path": "public/og-image.jpg",
       "category": "asset",
-      "bytes": 133669,
-      "sha256": "c99a5167d0704c553c1f89e5de5dfac0ae7be573195b6b39385e7c377dda5a91"
+      "bytes": 133637,
+      "sha256": "3a4ac85654cbf197c9417783170c1f0ae387e086eca05788a225e680e898ecf1"
     },
     {
       "path": "public/privacy.html",
@@ -6337,6 +6343,12 @@
       "sha256": "fa1caa5cbd1a01d4cfc8ccdb8c84b567b42fce3c665d5861f1fa0cb70204c774"
     },
     {
+      "path": "scripts/soak-boss-counters.ts",
+      "category": "script",
+      "bytes": 19803,
+      "sha256": "ce9cabc28087893205d1c836513cb5e78018761d67fe1a19a2a38f7c5561a952"
+    },
+    {
       "path": "scripts/soak-economy-report.ts",
       "category": "script",
       "bytes": 8497,
@@ -6351,8 +6363,8 @@
     {
       "path": "scripts/soak-runs.ts",
       "category": "script",
-      "bytes": 8564,
-      "sha256": "8a47ddee99bbbd3d176966184a07aca92b3e2852e35b413dc5c31135369d2bc8"
+      "bytes": 8903,
+      "sha256": "ad619858bed8ba9a21b08ba54cf616e2ce6bb8cac0988d93c7af7e360e470884"
     },
     {
       "path": "scripts/soak-store-ablation.ts",
@@ -19859,6 +19871,12 @@
       "category": "source",
       "bytes": 6820,
       "sha256": "44cbf113b7249a45db85ebef86eff0d66226a587abc278071a092ebbeeae0f46"
+    },
+    {
+      "path": "src/shared/run-soak-boss-counters.test.ts",
+      "category": "test",
+      "bytes": 7580,
+      "sha256": "2600d1bc037bab1eeeeb20baf4f9b395ab69940b70b671031c56d9b25a49e592"
     },
     {
       "path": "src/shared/run-soak-relics.test.ts",
@@ -44696,6 +44714,7 @@
         "file:src/shared/run-relic-rules.test.ts",
         "file:src/shared/run-settings-rules.test.ts",
         "file:src/shared/run-signature-rules.test.ts",
+        "file:src/shared/run-soak-boss-counters.test.ts",
         "file:src/shared/run-soak-relics.test.ts",
         "file:src/shared/run-store-rules.test.ts",
         "file:src/shared/run-summary-rules.test.ts",
@@ -52780,6 +52799,18 @@
         "file:src/shared/run-signature-rules.test.ts",
         "file:src/shared/wanderer-rules.test.ts"
       ]
+    },
+    {
+      "id": "file:src/shared/run-soak-boss-counters.test.ts",
+      "path": "src/shared/run-soak-boss-counters.test.ts",
+      "layer": "shared",
+      "role": "test",
+      "lineCount": 161,
+      "imports": [
+        "file:src/shared/contracts.ts"
+      ],
+      "exports": [],
+      "testedBy": []
     },
     {
       "id": "file:src/shared/run-soak-relics.test.ts",
@@ -174864,6 +174895,12 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/shared/run-soak-boss-counters.test.ts->src/shared/contracts.ts",
+      "source": "file:src/shared/run-soak-boss-counters.test.ts",
+      "target": "file:src/shared/contracts.ts",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/shared/run-soak-relics.test.ts->src/shared/contracts.ts",
       "source": "file:src/shared/run-soak-relics.test.ts",
       "target": "file:src/shared/contracts.ts",
@@ -189869,6 +189906,12 @@
       "id": "tested_by:src/shared/contracts.ts->file:src/shared/run-signature-rules.test.ts",
       "source": "file:src/shared/contracts.ts",
       "target": "file:src/shared/run-signature-rules.test.ts",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:src/shared/contracts.ts->file:src/shared/run-soak-boss-counters.test.ts",
+      "source": "file:src/shared/contracts.ts",
+      "target": "file:src/shared/run-soak-boss-counters.test.ts",
       "kind": "tested_by"
     },
     {
