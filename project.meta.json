@@ -1,7 +1,7 @@
 {
   "$schema": "./scripts/project.meta.schema.json",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-10T16:49:39.390Z",
+  "generatedAt": "2026-12-10T18:01:36.020Z",
   "generatedBy": "scripts/generate-project-meta.mjs",
   "identity": {
     "slug": "memory-dungeon",
@@ -347,46 +347,46 @@
         "profile": "card",
         "file": "card.jpg",
         "path": "project-media/card.jpg",
-        "bytes": 103742,
+        "bytes": 104033,
         "width": 1600,
         "height": 900,
-        "capturedAt": "2026-12-10T16:48:16.788Z"
+        "capturedAt": "2026-12-10T18:00:01.168Z"
       },
       {
         "profile": "desktop",
         "file": "desktop.jpg",
         "path": "project-media/desktop.jpg",
-        "bytes": 101749,
+        "bytes": 101748,
         "width": 1440,
         "height": 900,
-        "capturedAt": "2026-12-10T16:48:36.848Z"
+        "capturedAt": "2026-12-10T18:00:22.316Z"
       },
       {
         "profile": "full",
         "file": "full.jpg",
         "path": "project-media/full.jpg",
-        "bytes": 88381,
+        "bytes": 88429,
         "width": 1440,
         "height": 900,
-        "capturedAt": "2026-12-10T16:49:17.136Z"
+        "capturedAt": "2026-12-10T18:01:07.384Z"
       },
       {
         "profile": "mobile",
         "file": "mobile.jpg",
         "path": "project-media/mobile.jpg",
-        "bytes": 58725,
+        "bytes": 58710,
         "width": 430,
         "height": 932,
-        "capturedAt": "2026-12-10T16:48:55.944Z"
+        "capturedAt": "2026-12-10T18:00:44.504Z"
       },
       {
         "profile": "og",
         "file": "og.jpg",
         "path": "project-media/og.jpg",
-        "bytes": 87004,
+        "bytes": 86770,
         "width": 1200,
         "height": 630,
-        "capturedAt": "2026-12-10T16:49:36.060Z"
+        "capturedAt": "2026-12-10T18:01:30.628Z"
       },
       {
         "profile": "reel-cover-break-the-chain",
@@ -395,7 +395,7 @@
         "bytes": 139355,
         "width": 1080,
         "height": 1920,
-        "capturedAt": "2026-12-10T16:45:01.236Z"
+        "capturedAt": "2026-12-10T17:56:39.780Z"
       },
       {
         "profile": "reel-cover-gameplay",
@@ -404,7 +404,7 @@
         "bytes": 149787,
         "width": 1080,
         "height": 1920,
-        "capturedAt": "2026-12-10T16:45:01.236Z"
+        "capturedAt": "2026-12-10T17:56:39.780Z"
       },
       {
         "profile": "reel-cover-remember-this",
@@ -413,7 +413,7 @@
         "bytes": 322090,
         "width": 1080,
         "height": 1920,
-        "capturedAt": "2026-12-10T16:45:01.236Z"
+        "capturedAt": "2026-12-10T17:56:39.784Z"
       },
       {
         "profile": "reel-end-card",
@@ -422,7 +422,7 @@
         "bytes": 1192916,
         "width": 1080,
         "height": 1920,
-        "capturedAt": "2026-12-10T16:45:01.240Z"
+        "capturedAt": "2026-12-10T17:56:39.788Z"
       }
     ],
     "trailers": [
@@ -590,10 +590,10 @@
   "analysisNotes": "Deep game project with renderer build, Electron path, visual/gameplay gates, assets, and stable local/deployed demo flow.",
   "git": {
     "branch": "main",
-    "head": "568bbe42",
-    "lastCommitDate": "2026-12-10T18:35:49+02:00",
-    "lastCommitSubject": "Rules 122: a Sleeper wakes free of the realm's holds",
-    "commitCount": 3260,
+    "head": "1823ed4c",
+    "lastCommitDate": "2026-12-10T19:53:47+02:00",
+    "lastCommitSubject": "Merge remote-tracking branch 'origin/main' into steam-batch3",
+    "commitCount": 3264,
     "remote": "https://github.com/BorisThoris/memory-dungeon"
   },
   "readme": {
