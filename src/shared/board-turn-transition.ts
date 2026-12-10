@@ -583,7 +583,7 @@ export const createResolveBoardTurnTransition = ({
 
         // Element pairs (`match-rule-rules.ts`): two plain cards of one element, of different pairs, are made one
         // pair first - their old partners take the key left over - and then match as any pair does.
-        // Rules 121 (`relic-pool-loom.ts`): the Kinship Knot pairs by element on a floor with no match rule, once armed.
+        // Rules 123 (built as 121) (`relic-pool-loom.ts`): the Kinship Knot pairs by element on a floor with no match rule, once armed.
         const kin = run.board.matchRule == null && poolKinPairs(run);
         if (!tilesArePairMatch(firstTile, secondTile) && tilesMatchOnBoard(run.board, firstTile, secondTile, tilesArePairMatch, kin)) {
             const board = rekeyElementPair(run.board, firstTile.id, secondTile.id);

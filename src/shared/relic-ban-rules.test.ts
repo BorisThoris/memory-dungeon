@@ -34,8 +34,8 @@ describe('relic-ban-rules', () => {
 
     it('keeps the share key’s order append-only and holds every relic a shelf can offer', () => {
         // Pinned: a relic's place is its bit in a share key. Append new relics; never move one.
-        expect(RELIC_BAN_ORDER.slice(0, 43).join(',')).toBe(
-            'deep_pockets,gilded_chain,long_look,tallow_candle,cinder_heart,tide_heart,moss_heart,bone_heart,minted_halo,frenzy_dial,glass_crown,interest_coin,second_wind,gamblers_purse,heavy_mallet,lead_apron,conduit_lens,conduit_coil,stasis_anchor,stasis_seal,echo_bell,echo_drum,chalk_mark,whisper_coin,spyglass,cartographers_pin,cornerstone,keystone,hot_streak,blood_price,mend_thread,clean_sweep,compass_needle,scouts_cord,plumb_line,masons_square,lodestone,bellows,fuse_cord,powder_keg,jewelers_loupe,gravediggers_spade,almanac'
+        expect(RELIC_BAN_ORDER.slice(0, 46).join(',')).toBe(
+            'deep_pockets,gilded_chain,long_look,tallow_candle,cinder_heart,tide_heart,moss_heart,bone_heart,minted_halo,frenzy_dial,glass_crown,interest_coin,second_wind,gamblers_purse,heavy_mallet,lead_apron,conduit_lens,conduit_coil,stasis_anchor,stasis_seal,echo_bell,echo_drum,chalk_mark,whisper_coin,spyglass,cartographers_pin,cornerstone,keystone,hot_streak,blood_price,mend_thread,clean_sweep,compass_needle,scouts_cord,plumb_line,masons_square,lodestone,bellows,fuse_cord,powder_keg,jewelers_loupe,gravediggers_spade,almanac,kinship_knot,pendulum,surveyors_chain'
         );
         for (let rules = RELIC_BANS_FROM; rules <= GAME_RULES_VERSION; rules += 1) {
             for (const id of bannableRelics(rules)) expect(RELIC_BAN_ORDER).toContain(id);

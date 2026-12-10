@@ -112,7 +112,7 @@ export interface RelicPoolHook {
     readonly onComboBreak?: (run: RunState, ctx: PoolComboBreakContext) => RunState | null;
     /**
      * Whether two plain cards of one element pair on this run's turn although their pictures differ (Kinship Knot,
-     * rules 121): asked by the turn seam (`tilesMatchOnBoard`), which then re-keys the board as Element pairs does. Pure.
+     * rules 123, built as 121): asked by the turn seam (`tilesMatchOnBoard`), which then re-keys the board as Element pairs does. Pure.
      */
     readonly kinPairs?: (run: RunState) => boolean;
     /** After a card is turned face up. */

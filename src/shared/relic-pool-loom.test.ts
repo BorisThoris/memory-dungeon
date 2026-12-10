@@ -7,7 +7,7 @@ import { cellsBetween, KINSHIP_KNOT_PER_FLOOR, LOOM_POOL_FROM, PENDULUM_EVERY, P
 import { room } from './test-hall-kit';
 
 /**
- * The loom relics (rules 121, `relic-pool-loom.ts`) through the real seams: the turn and the flip. This file readies all
+ * The loom relics (rules 123, built as 121; `relic-pool-loom.ts`) through the real seams: the turn and the flip. This file readies all
  * three, whatever the shipped ready list says, so the rules stay tested while a relic is held back.
  */
 vi.mock('./relic-pool-loom', async (importOriginal) => {
@@ -33,8 +33,8 @@ const CHAIN_FLOOR = ['a:e c:t d:m e:b f:t a:e', 'b:m g:b h:e i:t j:b k:e', 'b:m 
 const at = (rows: readonly string[], relics: RelicId[], { rules = LOOM_POOL_FROM, misses = 4, board = {} as Partial<NonNullable<RunState['board']>> } = {}): RunState =>
     room(rows, { misses, board, run: { relics, runRulesVersion: rules } });
 
-describe('the loom relics (rules 121)', () => {
-    it('are ready in this file, and act and shelve only from rules 121', () => {
+describe('the loom relics (rules 123, built as 121)', () => {
+    it('are ready in this file, and act and shelve only from rules 123', () => {
         for (const id of IDS) {
             expect(RELIC_POOL_READY.has(id), id).toBe(true);
             expect(relicPoolOffered(id, LOOM_POOL_FROM), id).toBe(true);
@@ -69,7 +69,7 @@ describe('the loom relics (rules 121)', () => {
             expect(triggersOf(missed, 'kinship_knot')).toHaveLength(KINSHIP_KNOT_PER_FLOOR);
         });
 
-        it('does not tie cards of two elements, on a floor with a match rule, on rules 120, or for a run that does not hold it', () => {
+        it('does not tie cards of two elements, on a floor with a match rule, on rules 122, or for a run that does not hold it', () => {
             expect(turn(at(KNOT_FLOOR, ['kinship_knot']), 'a-1', 'x-1').stats.mismatches).toBe(1);
             for (const run of [at(KNOT_FLOOR, ['kinship_knot'], { board: { matchRule: 'opposites' } }), at(KNOT_FLOOR, ['kinship_knot'], { rules: LOOM_POOL_FROM - 1 }), at(KNOT_FLOOR, [])]) {
                 const next = turn(run, 'a-1', 'b-1');
@@ -101,7 +101,7 @@ describe('the loom relics (rules 121)', () => {
             expect(triggersOf(run, 'pendulum')).toHaveLength(PENDULUM_PER_FLOOR);
         });
 
-        it('does nothing on rules 120, or for a run that does not hold it', () => {
+        it('does nothing on rules 122, or for a run that does not hold it', () => {
             for (const start of [at(MIXED_FLOOR, ['pendulum'], { rules: LOOM_POOL_FROM - 1 }), at(MIXED_FLOOR, [])]) {
                 const run = flipTile(resolveBoardTurn(flipTile(flipTile(start, 'a-1'), 'b-1')), 'c-1');
                 expect(run.lanternLitTileIds ?? []).toEqual([]);
@@ -126,7 +126,7 @@ describe('the loom relics (rules 121)', () => {
             expect(column.lanternLitTileIds ?? []).toEqual([]);
         });
 
-        it('lights nothing for a match out of line, on rules 120, or for a run that does not hold it', () => {
+        it('lights nothing for a match out of line, on rules 122, or for a run that does not hold it', () => {
             expect(turn(at(CHAIN_FLOOR, ['surveyors_chain']), 'h-1', 'h-2').lanternLitTileIds ?? []).toEqual([]);
             for (const run of [at(CHAIN_FLOOR, ['surveyors_chain'], { rules: LOOM_POOL_FROM - 1 }), at(CHAIN_FLOOR, [])]) {
                 const next = turn(run, 'a-1', 'a-2');

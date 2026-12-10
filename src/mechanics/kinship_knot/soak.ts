@@ -1,7 +1,7 @@
 import { allBoardCards } from '../../shared/board-inspection';
 import type { SoakCheck } from '../../shared/run-soak';
 
-/** The Kinship Knot's whole-run soak invariants (rules 121, `relic-pool-loom.ts`). */
+/** The Kinship Knot's whole-run soak invariants (rules 123, built as 121; `relic-pool-loom.ts`). */
 export const invariants: Record<string, SoakCheck> = {
     // It answers a turn's two cards of one element of different pairs on a floor with no match rule, and leaves every pair
     // it touched two cards: the two turned share a key, and the two old partners share the other.

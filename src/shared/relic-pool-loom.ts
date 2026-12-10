@@ -6,7 +6,7 @@ import { relicUsesThisFloor } from './relic-trigger-log';
 import { isSingletonUtilityPairKey, WILD_PAIR_KEY } from './tile-identity';
 
 /**
- * **The relic pool, loom family** (rules 121; `docs/product/STORE_TRAITS_REDESIGN_2026-11-27.md`, "Rules 121"). The
+ * **The relic pool, loom family** (rules 123, built as 121; `docs/product/STORE_TRAITS_REDESIGN_2026-11-27.md`, "Rules 123 (built as 121)" and "Pick share and the buyer"). The
  * competitor gap (`docs/product/COMPETITOR_GAPS_2026-12-08.md`, sections 2-4) asks for a pool that makes runs feel
  * different. The shelf's growth rules (the redesign doc's "Shelf dilution at 27 relics") ask for uncommon or rare relics,
  * not more commons, each judged on 400 paired seeds on two bases. These three tie cards together, each on a different
@@ -28,7 +28,7 @@ import { isSingletonUtilityPairKey, WILD_PAIR_KEY } from './tile-identity';
  * `relic-pool-rules.ts` (`poolKinPairs`) whether two cards of one element pair on this turn, and the turn seam arms the
  * Knot (`poolKinPairArmed`) before the match resolves; its `onMatch` then lights the tied partners and counts the use.
  */
-export const LOOM_POOL_FROM = 121;
+export const LOOM_POOL_FROM = 123;
 
 /** Matches a floor the Kinship Knot makes of two cards of one element. */
 export const KINSHIP_KNOT_PER_FLOOR = 1;
@@ -172,10 +172,13 @@ const surveyorsChain: RelicPoolHook = {
 };
 
 /**
- * The relics of this family that ship from rules 121 (`LOOM_POOL_FROM`). Empty: all three were built, measured and held
- * back (the Knot fails R9, the Pendulum the pick-share bar, the Chain R7; the redesign doc's rules-121 section).
+ * The relics of this family that ship from rules 123 (`LOOM_POOL_FROM`; built and first measured as 121). The Pendulum
+ * ships: it passes R7 (+5.28 floors gifted, pooled), R9 (pays back in 1 floor) and the store's gain, and its pick-share
+ * LOW under the category buyer is the buyer's order, not its worth (the 2026-12-10 buyer diagnostic; it is judged under
+ * `--buyer=value`, `PICK_SHARE_JUDGED_BY_VALUE` in `scripts/soak-relic-value.ts`). The Knot stays held back (R9, and the
+ * Spade-with-Knot dig on a Layers floor still to chase), and the Chain (R7). The redesign doc's "Rules 123" section.
  */
-export const LOOM_POOL_READY: readonly RelicId[] = [];
+export const LOOM_POOL_READY: readonly RelicId[] = ['pendulum'];
 
 /** One entry per relic of this family, keyed by its id. */
 export const LOOM_POOL_HOOKS: readonly RelicPoolHook[] = [kinshipKnot, pendulum, surveyorsChain];

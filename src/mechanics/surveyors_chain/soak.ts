@@ -1,7 +1,7 @@
 import type { SoakCheck } from '../../shared/run-soak';
 import { cellsBetween } from '../../shared/relic-pool-loom';
 
-/** The Surveyor's Chain's whole-run soak invariants (rules 121, `relic-pool-loom.ts`). */
+/** The Surveyor's Chain's whole-run soak invariants (rules 123, built as 121; `relic-pool-loom.ts`). */
 export const invariants: Record<string, SoakCheck> = {
     // It answers a resolved match whose two cards lay in one row or column, and lights only face-down cards between them.
     'a Surveyor’s Chain light lies between a match’s two cards in line': (before, run, action) => {

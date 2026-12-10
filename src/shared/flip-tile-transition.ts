@@ -114,7 +114,7 @@ export const createFlipTileTransition = (_deps: FlipTileTransitionDeps) =>
             !isTripleKey(board, tile.pairKey) &&
             firstFlippedTile !== null &&
             // Element pairs (`match-rule-rules.ts`): two plain cards of one element are a pair on that floor.
-            // Rules 121 (`relic-pool-loom.ts`): the Kinship Knot pairs by element on a floor with no match rule.
+            // Rules 123 (built as 121) (`relic-pool-loom.ts`): the Kinship Knot pairs by element on a floor with no match rule.
             tilesMatchOnBoard(board, firstFlippedTile, tile, tilesArePairMatch, board.matchRule == null && poolKinPairs(runAfterFlashClear));
 
         let resolveRemainingMs = runAfterFlashClear.timerState.resolveRemainingMs;

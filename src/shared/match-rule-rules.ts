@@ -223,7 +223,7 @@ export const isElementPairable = (board: Pick<BoardState, 'cursedPairKey' | 'war
 
 /**
  * Whether two face-up cards are a pair on this board: the plain rule, or two plain cards of one element on Element pairs.
- * `kin` (rules 121, the Kinship Knot, `relic-pool-loom.ts`): this turn pairs by element as an Element pairs floor does.
+ * `kin` (rules 123, built as 121; the Kinship Knot, `relic-pool-loom.ts`): this turn pairs by element as an Element pairs floor does.
  */
 export const tilesMatchOnBoard = (board: BoardState, a: Tile, b: Tile, plainMatch: (a: Tile, b: Tile) => boolean, kin = false): boolean =>
     plainMatch(a, b) ||

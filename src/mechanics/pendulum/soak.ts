@@ -1,7 +1,7 @@
 import type { SoakCheck } from '../../shared/run-soak';
 import { PENDULUM_EVERY, pendulumCount } from '../../shared/relic-pool-loom';
 
-/** The Pendulum's whole-run soak invariants (rules 121, `relic-pool-loom.ts`). */
+/** The Pendulum's whole-run soak invariants (rules 123, built as 121; `relic-pool-loom.ts`). */
 export const invariants: Record<string, SoakCheck> = {
     // It answers a card turned on its beat and nothing else, and lights that card's own partner, face down as the flip began.
     'a Pendulum light answers a card turned on its beat and shows that card’s partner': (before, run, action) => {

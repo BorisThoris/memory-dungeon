@@ -109,7 +109,7 @@ describe('the relic pool seam (rules 114)', () => {
         // Rules 120 (`relic-pool-workshop.ts`): the Jeweler's Loupe and the Gravedigger's Spade, behind their own gate; the Almanac is held back.
         expect([...RELIC_POOL_READY].filter((id) => relicPoolFromFor(id) === WORKSHOP_POOL_FROM).sort()).toEqual(['gravediggers_spade', 'jewelers_loupe']);
         for (const id of ['jewelers_loupe', 'gravediggers_spade', 'almanac'] as const) expect(relicPoolFromFor(id), id).toBe(WORKSHOP_POOL_FROM);
-        // Rules 121 (`relic-pool-loom.ts`): what the loom family ships, behind its own gate.
+        // Rules 123 (built as 121) (`relic-pool-loom.ts`): what the loom family ships, behind its own gate.
         expect([...RELIC_POOL_READY].filter((id) => relicPoolFromFor(id) === LOOM_POOL_FROM).sort()).toEqual([...LOOM_POOL_READY].sort());
         for (const id of ['kinship_knot', 'pendulum', 'surveyors_chain'] as const) expect(relicPoolFromFor(id), id).toBe(LOOM_POOL_FROM);
         const hooked = RELIC_POOL_HOOKS.map((hook) => hook.id);
@@ -118,7 +118,7 @@ describe('the relic pool seam (rules 114)', () => {
         for (const id of RELIC_POOL_READY) expect(hooked.includes(id), id).toBe(true);
     });
 
-    it('reserves all eighteen roster relics, the two of rules 117, the three of rules 118, the three of rules 119, the three of rules 120 and the three of rules 121, each a relic id with a family, a rarity, tags and a design', () => {
+    it('reserves all eighteen roster relics, the two of rules 117, the three of rules 118, the three of rules 119, the three of rules 120 and the three of rules 123 (built as 121), each a relic id with a family, a rarity, tags and a design', () => {
         expect(RELIC_POOL_IDS).toHaveLength(32);
         expect(Object.keys(RELIC_POOL_FAMILY).sort()).toEqual([...RELIC_POOL_IDS].sort());
         for (const id of RELIC_POOL_IDS) {
