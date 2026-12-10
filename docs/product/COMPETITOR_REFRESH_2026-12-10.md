@@ -46,7 +46,7 @@ older reviews it never read, and a correction to "none of the field has a daily"
 | Declaring Steam's accessibility categories (no timed input, colour alternatives, adjustable difficulty) | Owner (Steamworks) | We qualify for each; tick them when the store page is set up |
 | Cognitive accessibility: P&P's "ableist" review, weak-memory players struggling in Replicat | Store copy | Say on the store page that Calm and the seen-mark assist exist. A real VoiceOver/NVDA run needs a person |
 | Difficulty that removes study time (P&P) | Guideline | Depth 1's short study (x0.75) is milder; don't stack further study cuts up the Depths |
-| Bosses that hard-counter a build (Replicat) | Measured: no counter | No relic's holders die more on any act boss on both seed bases ([Boss counters](#boss-counters-2026-12-10)). The Warden is a wall for every build (56-60% die there) |
+| Bosses that hard-counter a build (Replicat) | Measured: none found | The Keeper and the Cartographer are clear for every common relic. At the Warden only 5 relics could be tested, and a counter under about 25 points would go unseen. Watch Deep Pockets there. In the soak players' hands the Warden kills 56-60% of arrivals whatever they hold ([Boss counters](#boss-counters-2026-12-10)) |
 | Unwinnable boards and colour clarity (FLIP's patches) | Code (check) | The soak's "a way left to finish" invariant covers the first; check the second under every colour-vision palette (2026-12-10 agent) |
 | Run length once a build is solved (Replicat) | People | Ask in the ST-8 playtests whether late floors still pose new decisions |
 | A daily challenge | Owner | **Correction:** Fliptrail (unreleased) has one, so "none of the field has a daily" no longer holds and our seed lead is contested |
@@ -73,7 +73,8 @@ players holding a particular relic? It was measured with `yarn soak --boss-count
 - Control: the same contrast on the three ordinary floors before the boss. A relic whose holders die more everywhere is a weak
   build, not a boss counter.
 - Flags: `boss` means the interval lies above zero on both bases. `counter` means the excess over the control does too.
-- Censoring: no arrival was censored, because the Spiral stall lies past floor 40. No invariant was violated.
+- Censoring: in 2,400 runs none stopped before floor 40 on the action budget or a stall, so no arrival was censored. Every run
+  opened its floors in order, and no invariant was violated.
 
 **Per boss, both bases (31337 / 1000003)**
 
@@ -101,20 +102,35 @@ By player, the bosses that stand out are these:
 - The 40-seed pilot's one flag (the Jeweler's Loupe at the Keeper, n = 16) did not replicate: +2.4 and -1.4 points at
   n = 115 and 122.
 
-**What it cannot see.** At a 30-run arm the half-width of the interval is about 5 points at the Keeper for a common relic, about
-8 at the Cartographer and about 17 at the Warden. A Warden counter under roughly 15 points would pass unseen.
+**What it cannot see.** The interval's half-width is the difference found only half the time; to find it four times in five takes
+about 1.4 times that on one base, and more when both bases must agree.
+- Keeper: about 5 points for the common relics (100-280 holders), so a counter of about 7 points would show. For the 30-40-holder
+  relics (Interest Coin, the Gilded Chain, the Lead Apron, the Stasis Anchor) it is about 10, so about 14.
+- Cartographer: 6-10 points, so about 8-14.
+- Warden: about 17 points, so a counter under about **25 points** would pass unseen.
 - Only five relics clear the minimum there: Deep Pockets, the Frenzy Dial, the Gravedigger's Spade, the Mend Thread and Moss
   Heart.
 - The one to watch is **Deep Pockets at the Warden**: +8.1 [-8.7, 24.8] and +16.4 [-1.8, 34.5] points. Its holders died at 59%
   and 68%, against 52% and 49% for the rest, and it is no worse on the floors before (+0.6, -0.6).
-- That is positive on both bases but significant on neither, so no rule was changed. Settling it needs informed-careful runs
+- That is positive on both bases but significant on neither, so no rule was changed. Pooled over both bases (strata of player
+  and base) it is +11.9 [-0.4, 24.2], still reaching zero. Settling it needs informed-careful runs
   reaching floor 40 in the thousands, or a paired gift run (`soakRun`'s `giftRelic`, the same seeds with and without it)
   compared on the Warden floor.
-- Moss Heart runs the other way at the Warden: -7.7 and -16.6 points.
+- Moss Heart runs the other way at the Warden: -7.7 and -16.6 points, pooled -11.9 [-23.5, -0.3]. Neither moves on the floors
+  before.
+- One possible reading, not yet tested, is substitution. The planned buyer ranks lives relics first, and at the Warden 46% of
+  Deep Pockets holders also hold Moss Heart, against 53% of the rest. That overlap is too small to explain the whole gap alone.
+  Deep Pockets raises the cap, and Warden arrivals come in with full banks, so it buys little there. The paired gift run would
+  settle it.
 
 **Reading.** The Replicat-style risk, a boss that ends a run because of what the player happened to buy, does not show in our
-bosses at this sample. The real boss risk is different: **the Warden is a wall for every build.**
+bosses at this sample. The real boss risk is different: **in the soak players' hands the Warden is a wall for every build.**
 - Over half of the runs that reach it die there, about twelve times the rate of the floors before it, whatever relics they hold.
+- Six informed-careful Warden deaths were replayed. Each came in with a full bank (7-8, at the cap) and paid 8-10 misses. The
+  board was dealt again up to three times, and no run felled the Warden, because these players never hold a release of twelve
+  (`wardensFelled` 0).
+- So the wall is partly the soak players' own play: a player who holds for the felling release meets a different Warden.
+  `gate:warden-reach` measures reaching the Warden, not beating it.
 - The owner's bar for reaching the Warden is `gate:warden-reach` (CLAUDE.md, "Runs are punishing, and an average run reaches
   the Warden"). Whether the Warden should also be beaten that rarely is a design question, not a counter.
 - Second: the Keeper and the Cartographer weigh most on the informed-average player.

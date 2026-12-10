@@ -1359,8 +1359,8 @@
     {
       "path": "docs/product/COMPETITOR_REFRESH_2026-12-10.md",
       "category": "documentation",
-      "bytes": 10293,
-      "sha256": "f9294da24266cd8779d23ac994bd2fa1182c981dc352f2649e53e26b92b02bd3"
+      "bytes": 11902,
+      "sha256": "16de73060c0ee612404c2683a197def329491d01dc2f3738a12c4a25afa22b49"
     },
     {
       "path": "docs/product/COMPLETE_PRODUCT_DEFINITION_OF_DONE.md",
@@ -6345,8 +6345,8 @@
     {
       "path": "scripts/soak-boss-counters.ts",
       "category": "script",
-      "bytes": 19803,
-      "sha256": "ce9cabc28087893205d1c836513cb5e78018761d67fe1a19a2a38f7c5561a952"
+      "bytes": 19815,
+      "sha256": "39718ce1c459ab262232cf8b512465638ae576b6a0ebb70a04da764a8fdae370"
     },
     {
       "path": "scripts/soak-economy-report.ts",

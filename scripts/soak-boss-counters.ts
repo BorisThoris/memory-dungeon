@@ -206,7 +206,7 @@ export const flagCounter = (byBase: ReadonlyArray<RelicContrast | undefined>): C
 export const bossLevels = (floors: number, rulesVersion: number = GAME_RULES_VERSION): number[] =>
     Array.from({ length: floors }, (_unused, index) => index + 1).filter((level) => isActBossLevel(level, rulesVersion));
 
-const bossName = (level: number): string => pickFloorScheduleEntry(1, GAME_RULES_VERSION, level, 'endless').floorArchetypeId.replace(/_hall$/u, '');
+const bossName = (level: number): string => (pickFloorScheduleEntry(1, GAME_RULES_VERSION, level, 'endless').floorArchetypeId ?? 'boss').replace(/_hall$/u, '');
 
 const parseArgs = (argv: readonly string[]) => {
     const value = (name: string): string | undefined => argv.find((arg) => arg.startsWith(`--${name}=`))?.slice(name.length + 3);
