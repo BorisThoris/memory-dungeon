@@ -26,8 +26,8 @@
  * alone, through `withRelicsReady` (the mechanism of `yarn soak --relic-value --include-held`): every shard readies them
  * too, and the ready set is put back afterwards. It asks the question a store-off gift cannot: does a held relic that pays
  * in gold, on the shelf, keep the store's gain? With `--ready` (or `--pick-shares`) the report adds each relic's share
- * of first purchases in the `normal` arm, against ST-4's bars (under 1/(2N) or over 25%). Without either, the output
- * is unchanged.
+ * of first purchases in the `normal` arm, against ST-4's bars (under 1/(2N) or over 25%; a relic judged under the value
+ * buyer, `PICK_SHARE_JUDGED_BY_VALUE`, reads `LOW, exempt` under 1/(2N)). Without either, the output is unchanged.
  *
  * `--unready=a,b` (measurement only) is the counterpart: it takes the named shipped pool relics off the shelf for this run
  * (`withRelicsUnready`), so a smaller pool can be measured on the current rules (the shelf dilution study, rules 120:
@@ -54,7 +54,7 @@ import { createMulberry32, hashStringToSeed, pickRngIndex } from '../src/shared/
 import { RELIC_IDS } from '../src/shared/run-relic-rules';
 import { RELIC_POOL_FAMILY, RELIC_POOL_READY } from '../src/shared/relic-pool-rules';
 import { formatSoakEconomy, formatStopChoices } from './soak-economy-report';
-import { heldBackRelics, pickShareLow, withRelicsReady, withRelicsUnready } from './soak-relic-value';
+import { heldBackRelics, PICK_SHARE_HIGH, pickShareBar, pickShareLow, withRelicsReady, withRelicsUnready } from './soak-relic-value';
 import { legalRelicBans } from '../src/shared/relic-ban-rules';
 import {
     soakRelicBans,
@@ -532,7 +532,6 @@ const reportStore = (options: Options, runs: readonly AblationRun[]): string[] =
     return out;
 };
 
-const PICK_SHARE_HIGH = 0.25;
 
 /**
  * ST-4's pick-share bar (R14) in the `normal` arm: each shelvable relic's share of the planned buyer's first purchases
@@ -550,7 +549,7 @@ export const ablationPickShares = (runs: readonly Pick<AblationRun, 'player' | '
         shares: pool.map((id) => {
             const picks = firsts.filter((other) => other === id).length;
             const share = firsts.length > 0 ? picks / firsts.length : 0;
-            return { id, picks, share, bar: firsts.length === 0 ? '-' : share < low ? 'LOW' : share > PICK_SHARE_HIGH ? 'HIGH' : 'ok' };
+            return { id, picks, share, bar: pickShareBar(id, share, firsts.length, low) };
         })
     };
 };

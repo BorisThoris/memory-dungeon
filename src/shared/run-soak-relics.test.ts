@@ -11,7 +11,7 @@ import { relicRarity, STOP_CHOICE_FROM } from './stop-choice-rules';
 import { TRAIT_CHARGES_FROM } from './trait-sighting';
 import { RARITY_RANKS_FROM } from './rarity-rank-rules';
 import { censusTimeout } from '../test/censusTimeout';
-import { heldBackRelics, runRelicValue, withRelicsReady, withRelicsUnready } from '../../scripts/soak-relic-value';
+import { heldBackRelics, PICK_SHARE_JUDGED_BY_VALUE, pickShareBar, pickShareLow, runRelicValue, withRelicsReady, withRelicsUnready } from '../../scripts/soak-relic-value';
 import { ABLATION_BUYER_VALUES, ablationPickShares, applyAblationBuyer, parseReady, parseUnready } from '../../scripts/soak-store-ablation';
 import { relicDesign } from './relic-design-rules';
 import { RELIC_POOL_READY } from './relic-pool-rules';
@@ -114,7 +114,8 @@ describe('the relic-value instruments (R7, R9, R14)', () => {
          */
         const wanted: RelicId[] = [];
         for (const id of missing) {
-            if (!POOL_SOAK_SELDOM_BOUGHT.includes(id)) expect(relicRarity(id), `${id} is not rare, yet no soak player bought it in ${POOL_SOAK_SEED_CAP} seeds`).toBe('rare');
+            // A relic judged under the value buyer (`PICK_SHARE_JUDGED_BY_VALUE`) is seldom taken by the category order by design.
+            if (!POOL_SOAK_SELDOM_BOUGHT.includes(id) && PICK_SHARE_JUDGED_BY_VALUE[id] == null) expect(relicRarity(id), `${id} is not rare, yet no soak player bought it in ${POOL_SOAK_SEED_CAP} seeds`).toBe('rare');
             const player = { ...SOAK_PLAYERS.careful, buyer: 'value' as const, relicValue: { [id]: 1 } };
             for (let index = 0; index < POOL_SOAK_TARGET_SEEDS && !wanted.includes(id); index += 1) {
                 const report = soakRun({ seed: 61_001 + index * 7_919, player, playerName: `wants-${id}`, maxFloors: 30 });
@@ -274,9 +275,9 @@ describe('the relic-value instruments (R7, R9, R14)', () => {
  * report's store-off runs alone. The shelf and the shipped ready set must come out exactly as they went in.
  */
 describe('the relic-value report, held-back relics', () => {
-    it('names the nineteen held-back relics (ST-4’s eleven, the rules-117 Scout’s Cord, the rules-118 Plumb Line, the rules-119 Fuse Cord and Powder Keg, the rules-120 Almanac, and the rules-121 Kinship Knot, Pendulum and Surveyor’s Chain), none of them on a shelf', () => {
+    it('names the eighteen held-back relics (ST-4’s eleven, the rules-117 Scout’s Cord, the rules-118 Plumb Line, the rules-119 Fuse Cord and Powder Keg, the rules-120 Almanac, and the rules-123 Kinship Knot and Surveyor’s Chain), none of them on a shelf', () => {
         expect([...heldBackRelics()].sort()).toEqual(
-            ['almanac', 'chalk_mark', 'clean_sweep', 'conduit_lens', 'cornerstone', 'echo_bell', 'echo_drum', 'fuse_cord', 'heavy_mallet', 'keystone', 'kinship_knot', 'pendulum', 'plumb_line', 'powder_keg', 'scouts_cord', 'spyglass', 'stasis_seal', 'surveyors_chain', 'whisper_coin'].sort()
+            ['almanac', 'chalk_mark', 'clean_sweep', 'conduit_lens', 'cornerstone', 'echo_bell', 'echo_drum', 'fuse_cord', 'heavy_mallet', 'keystone', 'kinship_knot', 'plumb_line', 'powder_keg', 'scouts_cord', 'spyglass', 'stasis_seal', 'surveyors_chain', 'whisper_coin'].sort()
         );
         const shelf = storeRelicPool();
         for (const id of heldBackRelics()) expect(shelf, id).not.toContain(id);
@@ -293,7 +294,7 @@ describe('the relic-value report, held-back relics', () => {
         const during = await withRelicsReady(heldBackRelics(), () => ({ ready: heldBackRelics().length, given: gift() }));
         expect(during).toEqual({ ready: 0, given: 1 });
         expect([...RELIC_POOL_READY].sort()).toEqual(before);
-        expect(heldBackRelics()).toHaveLength(19);
+        expect(heldBackRelics()).toHaveLength(18);
     }, censusTimeout(300_000));
 });
 
@@ -322,6 +323,24 @@ describe('the store ablation, a held relic readied', () => {
         expect([...RELIC_POOL_READY].sort()).toEqual(before);
         expect(storeRelicPool()).not.toContain('cornerstone');
     }, censusTimeout(300_000));
+
+    it('exempts only the Pendulum from the LOW bar, a shipped relic the value buyer takes, and never from HIGH', () => {
+        // ST-4's exemption (`PICK_SHARE_JUDGED_BY_VALUE`): judged under `--buyer=value` because it passes R7, R9 and the
+        // store's gain (the 2026-12-10 buyer diagnostic, re-measured at rules 123). A new entry needs the owner's word.
+        expect(Object.keys(PICK_SHARE_JUDGED_BY_VALUE)).toEqual(['pendulum']);
+        for (const [id, why] of Object.entries(PICK_SHARE_JUDGED_BY_VALUE) as Array<[RelicId, string]>) {
+            expect(RELIC_POOL_READY.has(id), id).toBe(true);
+            expect(storeRelicPool(), id).toContain(id);
+            expect(why, id).toMatch(/2026-12-10 buyer diagnostic/u);
+            for (const table of Object.values(ABLATION_BUYER_VALUES)) expect(table[id], id).toBeTypeOf('number');
+        }
+        const low = pickShareLow(28);
+        expect(pickShareBar('pendulum', 0.009, 100, low)).toBe('LOW, exempt');
+        expect(pickShareBar('cornerstone', 0.009, 100, low)).toBe('LOW');
+        expect(pickShareBar('pendulum', 0.3, 100, low)).toBe('HIGH');
+        expect(pickShareBar('pendulum', 0.05, 100, low)).toBe('ok');
+        expect(pickShareBar('pendulum', 0, 0, low)).toBe('-');
+    });
 
     it('counts a relic once a run, in the normal arm, against 1/(2N) and 25%', () => {
         const record = (boughtFloor: number | null, gifted = false) => ({ boughtFloor, gifted }) as unknown as NonNullable<SoakRunReport['relicLedger'][RelicId]>;

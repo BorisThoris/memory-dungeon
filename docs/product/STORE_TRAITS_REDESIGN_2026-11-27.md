@@ -1451,7 +1451,12 @@ yarn soak --ablate-store --arms=none,normal,banned --seeds=400 --jobs=6 --seed-b
 The pooled rows fold both `--json` files per seed and player: `floorsCleared` of `banned` minus `normal`, then the
 bootstrap over 800 pairs.
 
-## Rules 121: the loom relics, uncommons that bend a pair or show one, 2026-12-09
+## Rules 123 (built as 121): the loom relics, uncommons that bend a pair or show one, 2026-12-09
+
+**Renumbered.** This family was built and measured as rules 121 on its own branch (`d08de5fd`). Main went from 120 to
+122 (the Sleeper-wake fix) without it, so the family's gate is rules 123 (`LOOM_POOL_FROM`), and 121 was never a shipped
+number. The figures in this section are the rules-121 measurements, kept as measured. The Pendulum ships at 123 (see
+"Rules 123: the Pendulum on the shelf" below); the Knot and the Chain stay held back.
 
 The shelf-dilution study ends by asking new relics to stay out of the common bucket. Rules 121 (`GAME_RULES_VERSION`
 121) adds a family, `loom` (`src/shared/relic-pool-loom.ts`), of three uncommons, each with an effect the board shows:

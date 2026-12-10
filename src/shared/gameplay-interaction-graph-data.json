@@ -5673,12 +5673,6 @@
             "label": "the Collection’s Relics section marks each banned relic and counts the list against its cap"
         },
         {
-            "source": "progression.store_stop",
-            "target": "inventory.kinship_knot",
-            "kind": "grants",
-            "label": "the Kinship Knot is bought at the stop from rules 121, once ready"
-        },
-        {
             "source": "core.board_turn_resolution",
             "target": "inventory.kinship_knot",
             "kind": "triggers",
@@ -5697,12 +5691,6 @@
             "label": "the two old partners lit as a pair, and the relic's trigger chip"
         },
         {
-            "source": "progression.store_stop",
-            "target": "inventory.pendulum",
-            "kind": "grants",
-            "label": "the Pendulum is bought at the stop from rules 121, once ready"
-        },
-        {
             "source": "core.gameplay_commands",
             "target": "inventory.pendulum",
             "kind": "triggers",
@@ -5715,12 +5703,6 @@
             "label": "the turned card's partner lit, and the relic's trigger chip"
         },
         {
-            "source": "progression.store_stop",
-            "target": "inventory.surveyors_chain",
-            "kind": "grants",
-            "label": "the Surveyor's Chain is bought at the stop from rules 121, once ready"
-        },
-        {
             "source": "core.board_turn_resolution",
             "target": "inventory.surveyors_chain",
             "kind": "triggers",
@@ -5731,6 +5713,24 @@
             "target": "feedback.gameplay_hud",
             "kind": "displays",
             "label": "the face-down cards between the match lit, and the relic's trigger chip"
+        },
+        {
+            "source": "progression.store_stop",
+            "target": "inventory.kinship_knot",
+            "kind": "grants",
+            "label": "the Kinship Knot is bought at the stop from rules 123, once ready"
+        },
+        {
+            "source": "progression.store_stop",
+            "target": "inventory.pendulum",
+            "kind": "grants",
+            "label": "the Pendulum is bought at the stop from rules 123"
+        },
+        {
+            "source": "progression.store_stop",
+            "target": "inventory.surveyors_chain",
+            "kind": "grants",
+            "label": "the Surveyor's Chain is bought at the stop from rules 123, once ready"
         }
     ],
     "coverage": {

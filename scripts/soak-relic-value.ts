@@ -379,7 +379,35 @@ export const pickShares = (pool: readonly RelicId[], runs: readonly Pick<ValueRu
  * construction; the bar grows tighter as the pool shrinks and looser as it grows.
  */
 export const pickShareLow = (shelvable: number): number => (shelvable > 0 ? 1 / (2 * shelvable) : 0);
-const PICK_SHARE_HIGH = 0.25;
+export const PICK_SHARE_HIGH = 0.25;
+
+/**
+ * ST-4's pick-share exemption: a shipped relic whose LOW under the soak's category buyer is judged under the value buyer
+ * (`yarn soak --ablate-store --buyer=value`, `ABLATION_BUYER_VALUES`) instead, because it passes the bars that measure
+ * worth: R7 (gifted gain), R9 (payback) and the store's gain with it on the shelf. Each entry names its evidence. The
+ * share is still printed; only its bar reads `LOW, exempt` rather than `LOW`. Its HIGH is never exempt.
+ *
+ * Why the bar can fail a good relic (the 2026-12-10 buyer diagnostic, `docs/product/STORE_TRAITS_REDESIGN_2026-11-27.md`,
+ * "Pick share and the buyer"): a share is where the buyer ranks a relic times how often the shelf offers it affordably.
+ * The category buyer ranks by what a relic acts on (lives, then knowledge, ...), so a knowledge relic worth more than
+ * any lives relic still comes last among the lives relics it competes with.
+ *
+ * A relic joins only with the owner's word and all three of: R7 and R9 pass, the store's gain with it stays inside (or
+ * above) the shelf's interval without it under both buyers, and its share under the value buyer is within the bars for
+ * both informed players. `run-soak-relics.test.ts` pins the list.
+ */
+export const PICK_SHARE_JUDGED_BY_VALUE: Readonly<Partial<Record<RelicId, string>>> = {
+    pendulum:
+        'R7 +5.28 [4.68, 5.87] floors gifted (pooled, rules 121), R9 payback 1 floor; the 2026-12-10 buyer diagnostic: 1.04% / 0.88% of first purchases under the category buyer (bar 1.79%), 6.24% / 6.93% under the value buyer, the store gain holding or rising with it; re-measured at rules 123 (the redesign doc, "Rules 123").'
+};
+
+/** A relic's ST-4 bar for its share of `total` first purchases: `-` with none, LOW, `LOW, exempt` (above), HIGH or ok. */
+export const pickShareBar = (id: RelicId, share: number, total: number, low: number): string => {
+    if (total === 0) return '-';
+    if (share > PICK_SHARE_HIGH) return 'HIGH';
+    if (share >= low) return 'ok';
+    return PICK_SHARE_JUDGED_BY_VALUE[id] ? 'LOW, exempt' : 'LOW';
+};
 
 const pickShareLines = (options: Options, runs: readonly ValueRun[], players: readonly string[]): string[] => {
     const shelvable = storeRelicPool().length;
@@ -397,7 +425,7 @@ const pickShareLines = (options: Options, runs: readonly ValueRun[], players: re
                     id,
                     ...byPlayer.flatMap((shares) => {
                         const share = shares.shares[row]!.share;
-                        return [pct(shares.shares[row]!.picks, shares.total), shares.total === 0 ? '-' : share < shareLow ? 'LOW' : share > PICK_SHARE_HIGH ? 'HIGH' : 'ok'];
+                        return [pct(shares.shares[row]!.picks, shares.total), pickShareBar(id, share, shares.total, shareLow)];
                     })
                 ])
             )
