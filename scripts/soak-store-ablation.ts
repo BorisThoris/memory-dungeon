@@ -26,8 +26,8 @@
  * alone, through `withRelicsReady` (the mechanism of `yarn soak --relic-value --include-held`): every shard readies them
  * too, and the ready set is put back afterwards. It asks the question a store-off gift cannot: does a held relic that pays
  * in gold, on the shelf, keep the store's gain? With `--ready` (or `--pick-shares`) the report adds each relic's share
- * of first purchases in the `normal` arm, against ST-4's bars (under 1/(2N) or over 25%). Without either, the output
- * is unchanged.
+ * of first purchases in the `normal` arm, against ST-4's bars (under 1/(2N) or over 25%; a relic judged under the value
+ * buyer, `PICK_SHARE_JUDGED_BY_VALUE`, reads `LOW, exempt` under 1/(2N)). Without either, the output is unchanged.
  *
  * `--unready=a,b` (measurement only) is the counterpart: it takes the named shipped pool relics off the shelf for this run
  * (`withRelicsUnready`), so a smaller pool can be measured on the current rules (the shelf dilution study, rules 120:
@@ -37,6 +37,11 @@
  * a ban list, and adds its paired difference against `normal`. `--bans=N` (default 10) draws a random legal list per seed
  * (`soakRelicBans`, clamped to the cap: nine at rules 120); `--ban-list=a,b` bans the named relics on every seed instead
  * (held to the rules the same way), for a chosen list such as the weakest relics.
+ *
+ * `--buyer=value` (measurement only, 2026-12-10) plays the informed players' planned buyer with its relics ranked by measured
+ * value (`ABLATION_BUYER_VALUES`, set as the player's `plannedValues`) instead of by what they act on: the question whether
+ * ST-4's pick-share bar measures the relics or the buyer's category order. Only the ranking changes; it is not the one-relic
+ * `value` buyer of `yarn soak --relic-value`'s phase B. `--buyer=category` (the default) is the shipped plan.
  */
 import { spawn } from 'node:child_process';
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -49,7 +54,7 @@ import { createMulberry32, hashStringToSeed, pickRngIndex } from '../src/shared/
 import { RELIC_IDS } from '../src/shared/run-relic-rules';
 import { RELIC_POOL_FAMILY, RELIC_POOL_READY } from '../src/shared/relic-pool-rules';
 import { formatSoakEconomy, formatStopChoices } from './soak-economy-report';
-import { heldBackRelics, pickShareLow, withRelicsReady, withRelicsUnready } from './soak-relic-value';
+import { heldBackRelics, PICK_SHARE_HIGH, pickShareBar, pickShareLow, withRelicsReady, withRelicsUnready } from './soak-relic-value';
 import { legalRelicBans } from '../src/shared/relic-ban-rules';
 import {
     soakRelicBans,
@@ -78,6 +83,55 @@ const FIRST_BOSS_LEVEL = Array.from({ length: 200 }, (_unused, index) => index +
 const SEED_STEP = 7_919;
 const SPLIT_ARMS: readonly SoakStoreArm[] = ['no-held-ranks', 'no-choices', 'no-ranks-no-choices'];
 
+/**
+ * `--buyer=value` (measurement only): floors each relic is worth, per informed player, for the planned buyer's ranking.
+ *
+ * Source (2026-12-10, rules 121, the 27-relic shelf; `docs/product/STORE_TRAITS_REDESIGN_2026-11-27.md`, "Pick share and the
+ * buyer"): `yarn soak --relic-value --include-held --choice=off --seeds=200 --seed-base=777001` (a base apart from the
+ * ablation's 31337 and 1000003), per player, every shelvable relic and the five candidates (Pendulum, Cornerstone, Stasis Seal,
+ * Heavy Mallet, Clean Sweep). A floors relic is worth its mean paired floors gained when gifted at the first stop with the
+ * store off (the careful player's intervals are about +-1.5 floors, so the middle of its order is partly noise). A gold relic
+ * is worth the gold it earned when gifted, times the store's average floors per gold spent (the category buyer on the
+ * 27-relic shelf, both ablation bases: 4.63 floors for 944 gold, average; 10.02 for 1,978, careful). A score relic gains 0.
+ */
+export const ABLATION_BUYER_VALUES: Readonly<Record<keyof typeof INFORMED_SOAK_PLAYERS, Readonly<Partial<Record<RelicId, number>>>>> = {
+    'informed-average': {
+        pendulum: 2.64, compass_needle: 2.20, frenzy_dial: 1.50, moss_heart: 1.49, second_wind: 1.43,
+        masons_square: 1.28, mend_thread: 1.22, tallow_candle: 1.19, long_look: 1.18, deep_pockets: 1.08,
+        gravediggers_spade: 1.00, gamblers_purse: 0.87, jewelers_loupe: 0.83, lead_apron: 0.80, bellows: 0.62,
+        cartographers_pin: 0.60, lodestone: 0.43, tide_heart: 0.41, conduit_coil: 0.36, cinder_heart: 0.35,
+        bone_heart: 0.34, interest_coin: 0.31, cornerstone: 0.27, hot_streak: 0.14, gilded_chain: 0.12,
+        stasis_seal: 0.12, blood_price: 0.07, heavy_mallet: 0.07, clean_sweep: 0.07, minted_halo: 0.00,
+        glass_crown: 0.00, stasis_anchor: 0.00
+    },
+    'informed-careful': {
+        pendulum: 7.57, jewelers_loupe: 4.72, masons_square: 4.47, tide_heart: 3.89, compass_needle: 3.53,
+        bone_heart: 3.21, long_look: 3.14, frenzy_dial: 2.93, cinder_heart: 2.82, gamblers_purse: 2.76,
+        moss_heart: 2.40, cartographers_pin: 2.34, conduit_coil: 2.19, gravediggers_spade: 2.15,
+        tallow_candle: 1.98, second_wind: 1.90, lodestone: 1.83, bellows: 1.66, stasis_anchor: 1.64,
+        deep_pockets: 1.50, mend_thread: 1.45, lead_apron: 0.64, interest_coin: 0.55, cornerstone: 0.45,
+        hot_streak: 0.29, gilded_chain: 0.23, stasis_seal: 0.22, clean_sweep: 0.14, heavy_mallet: 0.13,
+        blood_price: 0.10, minted_halo: 0.00, glass_crown: 0.00
+    }
+};
+
+/**
+ * `--buyer=category|value`: the category buyer leaves the players as they are (the shipped plan); the value buyer gives each
+ * informed player its `ABLATION_BUYER_VALUES` table as `plannedValues`. Returns the buyer's name; throws on an unknown one.
+ */
+export const applyAblationBuyer = (players: Record<string, SoakPlayer>, raw: string | undefined): 'category' | 'value' => {
+    const buyer = raw ?? 'category';
+    if (buyer !== 'category' && buyer !== 'value') throw new Error(`--buyer=${buyer}: the buyers are category, value`);
+    if (buyer === 'value') {
+        for (const [name, player] of Object.entries(players)) {
+            const values = ABLATION_BUYER_VALUES[name as keyof typeof ABLATION_BUYER_VALUES];
+            if (!values) throw new Error(`--buyer=value: no value table for ${name}`);
+            players[name] = { ...player, plannedValues: values };
+        }
+    }
+    return buyer;
+};
+
 const parseArgs = (argv: readonly string[]) => {
     const value = (name: string): string | undefined => argv.find((arg) => arg.startsWith(`--${name}=`))?.slice(name.length + 3);
     const count = (name: string, fallback: number): number => {
@@ -94,8 +148,10 @@ const parseArgs = (argv: readonly string[]) => {
     // `--evolve=soft` plays the soft chaser: ingredients first, then the plan, its gold not saved for them.
     if (argv.some((arg) => arg === '--evolve' || arg === '--evolve=soft')) for (const [name, player] of Object.entries(players)) players[name] = evolvingSoakPlayer(player, argv.includes('--evolve=soft') ? 'soft' : true);
     if (only) for (const name of Object.keys(players)) if (!only.includes(name)) delete players[name];
+    const buyer = applyAblationBuyer(players, value('buyer'));
     const shard = value('shard')?.split('/').map((part) => Number.parseInt(part, 10));
     return {
+        buyer,
         // `--seed-base=N` plays another set of seeds, for a second look at a randomised result.
         seedBase: count('seed-base', SEED_BASE),
         seeds: count('seeds', 200),
@@ -476,14 +532,13 @@ const reportStore = (options: Options, runs: readonly AblationRun[]): string[] =
     return out;
 };
 
-const PICK_SHARE_HIGH = 0.25;
 
 /**
  * ST-4's pick-share bar (R14) in the `normal` arm: each shelvable relic's share of the planned buyer's first purchases
  * (a relic counted once a run; ranks bought later are not), per player. LOW under 1/(2N), N the relics the shelf can
  * offer with `--ready` in force; HIGH over 25%.
  */
-export const ablationPickShares = (runs: readonly Pick<AblationRun, 'player' | 'arm' | 'relicLedger'>[], player: string, pool: readonly RelicId[]) => {
+export const ablationPickShares = (runs: readonly Pick<AblationRun, 'player' | 'arm' | 'relicLedger'>[], player: string, pool: readonly RelicId[], categoryBuyer = true) => {
     const firsts = runs
         .filter((run) => run.player === player && run.arm === 'normal')
         .flatMap((run) => (Object.entries(run.relicLedger) as Array<[RelicId, NonNullable<AblationRun['relicLedger'][RelicId]>]>).filter(([, record]) => record.boughtFloor != null && !record.gifted).map(([id]) => id));
@@ -494,7 +549,7 @@ export const ablationPickShares = (runs: readonly Pick<AblationRun, 'player' | '
         shares: pool.map((id) => {
             const picks = firsts.filter((other) => other === id).length;
             const share = firsts.length > 0 ? picks / firsts.length : 0;
-            return { id, picks, share, bar: firsts.length === 0 ? '-' : share < low ? 'LOW' : share > PICK_SHARE_HIGH ? 'HIGH' : 'ok' };
+            return { id, picks, share, bar: pickShareBar(id, share, firsts.length, low, categoryBuyer) };
         })
     };
 };
@@ -502,7 +557,7 @@ export const ablationPickShares = (runs: readonly Pick<AblationRun, 'player' | '
 const reportPickShares = (options: Options, runs: readonly AblationRun[], pool: readonly RelicId[]): string[] => {
     if (!options.pickShares || !options.arms.includes('normal')) return [];
     const players = Object.keys(options.players);
-    const byPlayer = players.map((player) => ablationPickShares(runs, player, pool));
+    const byPlayer = players.map((player) => ablationPickShares(runs, player, pool, options.buyer === 'category'));
     return [
         `\n## Pick share (R14), store normal: each relic's share of first purchases (bar: LOW under 1/(2N), N = ${pool.length} shelvable = ${fixed(pickShareLow(pool.length) * 100, 2)}%; HIGH over ${PICK_SHARE_HIGH * 100}%)${options.ready.length > 0 ? `; readied: ${options.ready.join(', ')}` : ''}${options.unready.length > 0 ? `; unreadied: ${options.unready.join(', ')}` : ''}`,
         `(${players.map((player, index) => `${player} ${byPlayer[index]!.total} first purchases`).join(', ')})`,
@@ -531,7 +586,7 @@ const playStoreAblation = async (options: Options, argv: readonly string[]): Pro
     const runs = options.jobs > 1 ? await runShards(options, argv) : tasks.map((task) => playTask(options, task));
     if (options.json) writeFileSync(options.json, JSON.stringify(runs));
     const lines = [
-        `# Store ablation: ${options.seeds} seeds from ${options.seedBase} x ${Object.keys(options.players).length} players x arms ${options.arms.join('/')}, cap ${options.floors} floors (${((Date.now() - started) / 1000).toFixed(0)} s)${options.ready.length > 0 ? `, readied: ${options.ready.join(', ')}` : ''}${options.unready.length > 0 ? `, unreadied: ${options.unready.join(', ')}` : ''}`,
+        `# Store ablation: ${options.seeds} seeds from ${options.seedBase} x ${Object.keys(options.players).length} players x arms ${options.arms.join('/')}, cap ${options.floors} floors (${((Date.now() - started) / 1000).toFixed(0)} s)${options.buyer === 'value' ? ', buyer: value (relics ranked by ABLATION_BUYER_VALUES)' : ''}${options.ready.length > 0 ? `, readied: ${options.ready.join(', ')}` : ''}${options.unready.length > 0 ? `, unreadied: ${options.unready.join(', ')}` : ''}`,
         ...reportDepth(options, runs),
         ...reportStore(options, runs),
         ...reportCharges(options, runs),

@@ -1,4 +1,8 @@
-import { describe, expect, it } from 'vitest';
+import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+
+import { describe, expect, it, vi } from 'vitest';
 
 import { GAME_RULES_VERSION, type RelicId } from './contracts';
 import { descentLengthFor } from './descent-length-rules';
@@ -7,8 +11,9 @@ import { relicRarity, STOP_CHOICE_FROM } from './stop-choice-rules';
 import { TRAIT_CHARGES_FROM } from './trait-sighting';
 import { RARITY_RANKS_FROM } from './rarity-rank-rules';
 import { censusTimeout } from '../test/censusTimeout';
-import { heldBackRelics, withRelicsReady, withRelicsUnready } from '../../scripts/soak-relic-value';
-import { ablationPickShares, parseReady, parseUnready } from '../../scripts/soak-store-ablation';
+import { heldBackRelics, PICK_SHARE_JUDGED_BY_VALUE, pickShareBar, pickShareLow, runRelicValue, withRelicsReady, withRelicsUnready } from '../../scripts/soak-relic-value';
+import { ABLATION_BUYER_VALUES, ablationPickShares, applyAblationBuyer, parseReady, parseUnready } from '../../scripts/soak-store-ablation';
+import { relicDesign } from './relic-design-rules';
 import { RELIC_POOL_READY } from './relic-pool-rules';
 
 /** The most seeds (each played by every soak player) the ST-4 test plays looking for a purchase of every ready pool relic. */
@@ -20,8 +25,10 @@ const POOL_SOAK_SEED_CAP = 8;
  * The cause is the buyer, not the pool's size (the shelf dilution study, 2026-12-09, 400 seeds on two bases): it is shelved
  * only on a streak and acts on gold, which the planned buyer ranks below lives, knowledge and mistakes, so the average player
  * took it in 1 run of 100 with the shelf at 21 as at 27 (offered 20 and 21 times, affordable 11 and 12, per 100 runs).
+ * Stasis Anchor (uncommon): at rules 121, whose reseed moves every floor, no soak player bought it in 8 seeds here; the
+ * rules-121 ablation's informed buyers took it in 1-2% of first purchases (under the 1.85% bar of a 27-relic shelf).
  */
-const POOL_SOAK_SELDOM_BOUGHT: readonly RelicId[] = ['hot_streak'];
+const POOL_SOAK_SELDOM_BOUGHT: readonly RelicId[] = ['hot_streak', 'stasis_anchor'];
 /** The most seeds a buyer that wants only a still-unbought rare relic plays to buy it (it took one for Blood Price). */
 const POOL_SOAK_TARGET_SEEDS = 12;
 
@@ -107,7 +114,8 @@ describe('the relic-value instruments (R7, R9, R14)', () => {
          */
         const wanted: RelicId[] = [];
         for (const id of missing) {
-            if (!POOL_SOAK_SELDOM_BOUGHT.includes(id)) expect(relicRarity(id), `${id} is not rare, yet no soak player bought it in ${POOL_SOAK_SEED_CAP} seeds`).toBe('rare');
+            // A relic judged under the value buyer (`PICK_SHARE_JUDGED_BY_VALUE`) is seldom taken by the category order by design.
+            if (!POOL_SOAK_SELDOM_BOUGHT.includes(id) && PICK_SHARE_JUDGED_BY_VALUE[id] == null) expect(relicRarity(id), `${id} is not rare, yet no soak player bought it in ${POOL_SOAK_SEED_CAP} seeds`).toBe('rare');
             const player = { ...SOAK_PLAYERS.careful, buyer: 'value' as const, relicValue: { [id]: 1 } };
             for (let index = 0; index < POOL_SOAK_TARGET_SEEDS && !wanted.includes(id); index += 1) {
                 const report = soakRun({ seed: 61_001 + index * 7_919, player, playerName: `wants-${id}`, maxFloors: 30 });
@@ -182,11 +190,18 @@ describe('the relic-value instruments (R7, R9, R14)', () => {
 
     it('buys ranked relics at the rarity they were found at (rules 116), counts them by rarity, and buys no rank', () => {
         const players = { careful: SOAK_PLAYERS.careful, average: SOAK_PLAYERS.average, ...INFORMED_SOAK_PLAYERS };
-        const reports = Object.entries(players).flatMap(([name, player]) =>
-            Array.from({ length: 4 }, (_unused, index) => soakRun({ seed: 29_011 + index * 7_919, player, playerName: name, maxFloors: 24 }))
-        );
+        /*
+         * Seeds are played, every player each, from four up to twelve, until an uncommon or rare ranked relic is bought: it
+         * is rarer than a common one, and each rules bump reseeds the draw. Measured 2026-12-10 on these seeds: four gave
+         * one at rules 122 and none at 123 (the Pendulum's reseed); twelve give 8 at either (122: 25/7/1, 123: 25/6/2).
+         */
+        const reports: ReturnType<typeof soakRun>[] = [];
+        const boughtAt = (rank: number): number => reports.reduce((sum, report) => sum + report.rankedOffersBought[rank]!, 0);
+        for (let index = 0; index < 12 && (index < 4 || boughtAt(1) + boughtAt(2) === 0); index += 1) {
+            for (const [name, player] of Object.entries(players)) reports.push(soakRun({ seed: 29_011 + index * 7_919, player, playerName: name, maxFloors: 24 }));
+        }
         expect(reports.flatMap((report) => report.violations)).toEqual([]);
-        const bought = [0, 1, 2].map((rank) => reports.reduce((sum, report) => sum + report.rankedOffersBought[rank]!, 0));
+        const bought = [0, 1, 2].map(boughtAt);
         expect(bought[0], 'no common ranked relic bought').toBeGreaterThan(0);
         expect(bought[1]! + bought[2]!, 'no uncommon or rare ranked relic bought').toBeGreaterThan(0);
         expect(reports.reduce((sum, report) => sum + (report.stopChoice?.heldRankBuys ?? 0), 0)).toBe(0);
@@ -267,9 +282,9 @@ describe('the relic-value instruments (R7, R9, R14)', () => {
  * report's store-off runs alone. The shelf and the shipped ready set must come out exactly as they went in.
  */
 describe('the relic-value report, held-back relics', () => {
-    it('names the sixteen held-back relics (ST-4’s eleven, the rules-117 Scout’s Cord, the rules-118 Plumb Line, the rules-119 Fuse Cord and Powder Keg, and the rules-120 Almanac), none of them on a shelf', () => {
+    it('names the eighteen held-back relics (ST-4’s eleven, the rules-117 Scout’s Cord, the rules-118 Plumb Line, the rules-119 Fuse Cord and Powder Keg, the rules-120 Almanac, and the rules-123 Kinship Knot and Surveyor’s Chain), none of them on a shelf', () => {
         expect([...heldBackRelics()].sort()).toEqual(
-            ['almanac', 'chalk_mark', 'clean_sweep', 'conduit_lens', 'cornerstone', 'echo_bell', 'echo_drum', 'fuse_cord', 'heavy_mallet', 'keystone', 'plumb_line', 'powder_keg', 'scouts_cord', 'spyglass', 'stasis_seal', 'whisper_coin'].sort()
+            ['almanac', 'chalk_mark', 'clean_sweep', 'conduit_lens', 'cornerstone', 'echo_bell', 'echo_drum', 'fuse_cord', 'heavy_mallet', 'keystone', 'kinship_knot', 'plumb_line', 'powder_keg', 'scouts_cord', 'spyglass', 'stasis_seal', 'surveyors_chain', 'whisper_coin'].sort()
         );
         const shelf = storeRelicPool();
         for (const id of heldBackRelics()) expect(shelf, id).not.toContain(id);
@@ -286,7 +301,7 @@ describe('the relic-value report, held-back relics', () => {
         const during = await withRelicsReady(heldBackRelics(), () => ({ ready: heldBackRelics().length, given: gift() }));
         expect(during).toEqual({ ready: 0, given: 1 });
         expect([...RELIC_POOL_READY].sort()).toEqual(before);
-        expect(heldBackRelics()).toHaveLength(16);
+        expect(heldBackRelics()).toHaveLength(18);
     }, censusTimeout(300_000));
 });
 
@@ -315,6 +330,26 @@ describe('the store ablation, a held relic readied', () => {
         expect([...RELIC_POOL_READY].sort()).toEqual(before);
         expect(storeRelicPool()).not.toContain('cornerstone');
     }, censusTimeout(300_000));
+
+    it('exempts only the Pendulum from the LOW bar, a shipped relic the value buyer takes, and never from HIGH', () => {
+        // ST-4's exemption (`PICK_SHARE_JUDGED_BY_VALUE`): judged under `--buyer=value` because it passes R7, R9 and the
+        // store's gain (the 2026-12-10 buyer diagnostic, re-measured at rules 123). A new entry needs the owner's word.
+        expect(Object.keys(PICK_SHARE_JUDGED_BY_VALUE)).toEqual(['pendulum']);
+        for (const [id, why] of Object.entries(PICK_SHARE_JUDGED_BY_VALUE) as Array<[RelicId, string]>) {
+            expect(RELIC_POOL_READY.has(id), id).toBe(true);
+            expect(storeRelicPool(), id).toContain(id);
+            expect(why, id).toMatch(/2026-12-10 buyer diagnostic/u);
+            for (const table of Object.values(ABLATION_BUYER_VALUES)) expect(table[id], id).toBeTypeOf('number');
+        }
+        const low = pickShareLow(28);
+        expect(pickShareBar('pendulum', 0.009, 100, low, true)).toBe('LOW, exempt');
+        // Under the value buyer it is judged by, a LOW is a LOW.
+        expect(pickShareBar('pendulum', 0.009, 100, low, false)).toBe('LOW');
+        expect(pickShareBar('cornerstone', 0.009, 100, low, true)).toBe('LOW');
+        expect(pickShareBar('pendulum', 0.3, 100, low, true)).toBe('HIGH');
+        expect(pickShareBar('pendulum', 0.05, 100, low, true)).toBe('ok');
+        expect(pickShareBar('pendulum', 0, 0, low, true)).toBe('-');
+    });
 
     it('counts a relic once a run, in the normal arm, against 1/(2N) and 25%', () => {
         const record = (boughtFloor: number | null, gifted = false) => ({ boughtFloor, gifted }) as unknown as NonNullable<SoakRunReport['relicLedger'][RelicId]>;
@@ -365,5 +400,69 @@ describe('the store ablation, shipped relics unreadied', () => {
         for (const id of SINCE_116) expect(during, id).not.toContain(id);
         expect([...RELIC_POOL_READY].sort()).toEqual(before);
         expect(storeRelicPool()).toEqual(shelf);
+    }, censusTimeout(300_000));
+});
+
+/**
+ * `yarn soak --ablate-store --buyer=value` (`scripts/soak-store-ablation.ts`, measurement only, 2026-12-10): the planned buyer
+ * ranks relics by a measured value table (`plannedValues`) instead of by what they act on, to ask whether ST-4's pick-share bar
+ * measures the relics or the buyer. The default (category) buyer is untouched.
+ */
+describe('the store ablation, the value buyer', () => {
+    /** The shelf `ABLATION_BUYER_VALUES` was measured on (rules 121, 27 relics, 2026-12-10). */
+    const TABLE_SHELF_121: RelicId[] = [
+        'deep_pockets', 'gilded_chain', 'long_look', 'tallow_candle', 'cinder_heart', 'tide_heart', 'moss_heart', 'bone_heart', 'minted_halo',
+        'frenzy_dial', 'glass_crown', 'interest_coin', 'second_wind', 'gamblers_purse', 'lead_apron', 'conduit_coil', 'stasis_anchor',
+        'cartographers_pin', 'hot_streak', 'blood_price', 'mend_thread', 'compass_needle', 'masons_square', 'lodestone', 'bellows',
+        'jewelers_loupe', 'gravediggers_spade'
+    ];
+
+    it('gives the informed players their value table only when asked, and rejects an unknown buyer', () => {
+        const players = { ...INFORMED_SOAK_PLAYERS };
+        expect(applyAblationBuyer(players, undefined)).toBe('category');
+        expect(applyAblationBuyer(players, 'category')).toBe('category');
+        expect(players).toEqual(INFORMED_SOAK_PLAYERS);
+        for (const player of Object.values(players)) expect(player.plannedValues).toBeUndefined();
+        expect(applyAblationBuyer(players, 'value')).toBe('value');
+        for (const name of Object.keys(INFORMED_SOAK_PLAYERS) as Array<keyof typeof INFORMED_SOAK_PLAYERS>) {
+            expect(players[name]!.plannedValues).toBe(ABLATION_BUYER_VALUES[name]);
+            // The table is dated (rules 121): every relic of the 27-relic shelf it was measured on, and the five candidates, has a
+            // value. A relic readied later reads 0 to the buyer; the table is not tied to the live shelf.
+            for (const id of [...TABLE_SHELF_121, 'pendulum', 'cornerstone', 'stasis_seal', 'heavy_mallet', 'clean_sweep'] as RelicId[]) expect(ABLATION_BUYER_VALUES[name][id], `${name} ${id}`).toBeTypeOf('number');
+        }
+        expect(() => applyAblationBuyer({ ...INFORMED_SOAK_PLAYERS }, 'random')).toThrow(/the buyers are category, value/u);
+        expect(() => applyAblationBuyer({ careful: SOAK_PLAYERS.careful }, 'value')).toThrow(/no value table for careful/u);
+    });
+
+    it('buys by the table: a table that puts gold first buys gold relics the category order leaves', () => {
+        const table = Object.fromEntries(storeRelicPool().map((id) => [id, relicDesign(id)?.actsOn === 'gold' ? 10 : 1]));
+        const careful = INFORMED_SOAK_PLAYERS['informed-careful']!;
+        const goldFirsts = (player: typeof careful): number =>
+            [9_201, 9_202, 9_203, 9_204]
+                .map((seed) => soakRun({ seed, player, playerName: 'informed-careful', maxFloors: 12, storeArm: 'normal' }))
+                .reduce((sum, report) => {
+                    expect(report.violations).toEqual([]);
+                    return sum + Object.entries(report.relicLedger).filter(([id, record]) => record?.boughtFloor != null && !record.gifted && relicDesign(id as RelicId)?.actsOn === 'gold').length;
+                }, 0);
+        expect(goldFirsts({ ...careful, plannedValues: table })).toBeGreaterThan(goldFirsts(careful));
+    }, censusTimeout(300_000));
+
+    it('gifts with the store on when asked (`--gift-arm=normal`), readying only the gifted held relic, then restores the ready set', async () => {
+        const before = [...RELIC_POOL_READY].sort();
+        const dir = mkdtempSync(join(tmpdir(), 'gift-arm-'));
+        const out = vi.spyOn(process.stdout, 'write').mockImplementation(() => true);
+        try {
+            const json = join(dir, 'value.json');
+            await runRelicValue(['--relics=cornerstone', '--include-held', '--gift-arm=normal', '--choice=off', '--seeds=2', '--floors=8', '--players=informed-careful', `--json=${json}`]);
+            const runs = (JSON.parse(readFileSync(json, 'utf8')) as { runs: Array<{ arm: string; giftFloor: number | null; violations: number }> }).runs;
+            expect(runs.map((run) => run.arm).sort()).toEqual(['base', 'base', 'cornerstone', 'cornerstone']);
+            // The gift was given, so the held relic was ready for its own run.
+            for (const run of runs.filter((each) => each.arm === 'cornerstone')) expect(run.giftFloor).not.toBeNull();
+            expect(runs.reduce((sum, run) => sum + run.violations, 0)).toBe(0);
+        } finally {
+            out.mockRestore();
+            rmSync(dir, { recursive: true, force: true });
+        }
+        expect([...RELIC_POOL_READY].sort()).toEqual(before);
     }, censusTimeout(300_000));
 });

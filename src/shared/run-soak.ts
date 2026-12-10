@@ -23,6 +23,7 @@ import { poolFloorLimits, poolRelicLive, RELIC_POOL_FAMILY, RELIC_POOL_READY } f
 import { lodestoneArmed, plumbLineOpen, scoutsCordOpen, shareRowOrColumn } from './relic-pool-wayfinding';
 import { fuseCordFirstMatch, POWDER_KEG_MISS_COST } from './relic-pool-kindling';
 import { almanacOpen, gravediggersSpadeOpen, spadeRowSuit } from './relic-pool-workshop';
+import { kinshipKnotOpen, kinshipKnotPairs, pendulumOnBeat, surveyorsChainLights } from './relic-pool-loom';
 import { boardPoolLit, chalkMarkedTileIds } from './relic-pool-board';
 import { BLOOD_PRICE_GOLD, CLEAN_SWEEP_GOLD, HOT_STREAK_MATCH_GOLD, HOT_STREAK_MISS_GOLD, MEND_THREAD_LIVES } from './relic-pool-risk';
 import { runChainTier } from './chain-tier-rules';
@@ -132,6 +133,13 @@ export interface SoakPlayer {
     readonly bans?: number;
     /** The value buyer's table: floors a relic is worth, by id. */
     readonly relicValue?: Readonly<Partial<Record<RelicId, number>>>;
+    /**
+     * Measurement only (`yarn soak --ablate-store --buyer=value`, 2026-12-10): the planned buyer ranks relics by this table
+     * (floors a relic is worth, by id; highest first) instead of by what they act on. Everything else of the plan stays: the
+     * miss first, the blueprint's ingredients, rerolls, sells and set-asides, with "a relic it wants" read as one worth at
+     * least `PLANNED_VALUE_WANTED` floors. Unset (every shipped caller), the plan is the category order, unchanged.
+     */
+    readonly plannedValues?: Readonly<Partial<Record<RelicId, number>>>;
     /**
      * ST-6: a planned buyer that goes for an evolution on purpose (`relic-evolution-rules.ts`). It takes the raging door
      * before every act boss (the blueprint), buys the ingredients of the next blueprint it can earn (the first, Lantern of
@@ -273,6 +281,14 @@ const actsOnRank = (id: RelicId, rulesVersion?: number): number => {
     return actsOn === undefined ? 3.5 : ACTS_ON_ORDER.indexOf(actsOn);
 };
 
+/** A relic's measured floors in the planned buyer's value table (`plannedValues`) at which it counts as wanted: `flagRelicValues`' useless line. */
+const PLANNED_VALUE_WANTED = 0.5;
+type PlannedValues = SoakPlayer['plannedValues'];
+/** The planned buyer's rank of a relic, lower first: by what it acts on, or by its measured value when the player carries a table. */
+const plannedRank = (id: RelicId, run: RunState, values: PlannedValues): number => (values ? -(values[id] ?? 0) : actsOnRank(id, run.runRulesVersion));
+/** Whether the planned buyer wants a relic enough to reroll for it, set it aside or sell for it: lives, knowledge or mistakes, or by the table. */
+const plannedWants = (id: RelicId, run: RunState, values: PlannedValues): boolean => (values ? (values[id] ?? 0) >= PLANNED_VALUE_WANTED : actsOnRank(id, run.runRulesVersion) <= 2);
+
 /** Whether a row would help a run that is short of lives: a miss, a peek, a bomb, or a relic for lives, mistakes or knowledge. */
 const rowHelpsSurvive = (row: StoreOfferRow, rulesVersion?: number): boolean =>
     row.id === 'miss' || row.id === 'peek' || row.id === 'bomb' || (isRelicId(row.id) && actsOnRank(row.id, rulesVersion) <= 2);
@@ -303,9 +319,10 @@ const evolverTakesOffer = (run: RunState, id: RelicId): boolean => !isRankedOffe
  * The planned buyer's next purchase at a stop, or null to stop shopping. No dice: the same shelf and purse buy
  * the same thing. A miss first when the bank is two or more below its cap; then relics, the ingredients of a
  * blueprint held first (toward an evolution), then by what they act on, then the cheaper; then a miss when
- * below cap, a peek while it holds fewer than three, and one bomb.
+ * below cap, a peek while it holds fewer than three, and one bomb. `values` (measurement only, `plannedValues`) ranks the
+ * relics by measured value instead of by what they act on.
  */
-export const planStorePurchase = (run: RunState, arm: SoakStoreArm, evolve: boolean | 'soft' = false): StoreOfferRow | null => {
+export const planStorePurchase = (run: RunState, arm: SoakStoreArm, evolve: boolean | 'soft' = false, values?: PlannedValues): StoreOfferRow | null => {
     const rows = storeOffer(run).filter((row) => row.blocked === null && armSells(arm, row, run));
     const find = (id: StoreItemId) => rows.find((row) => row.id === id) ?? null;
     const left = missesLeft(run);
@@ -316,7 +333,7 @@ export const planStorePurchase = (run: RunState, arm: SoakStoreArm, evolve: bool
     if (evolve === true && wanted.size > 0) return rows.find((row) => isRelicId(row.id) && wanted.has(row.id) && evolverTakesOffer(run, row.id)) ?? null;
     const relics = rows
         .filter((row): row is StoreOfferRow & { id: RelicId } => isRelicId(row.id))
-        .sort((a, b) => Number(wanted.has(b.id)) - Number(wanted.has(a.id)) || actsOnRank(a.id, run.runRulesVersion) - actsOnRank(b.id, run.runRulesVersion) || a.price - b.price || RELIC_IDS.indexOf(a.id) - RELIC_IDS.indexOf(b.id));
+        .sort((a, b) => Number(wanted.has(b.id)) - Number(wanted.has(a.id)) || plannedRank(a.id, run, values) - plannedRank(b.id, run, values) || a.price - b.price || RELIC_IDS.indexOf(a.id) - RELIC_IDS.indexOf(b.id));
     if (relics[0]) return relics[0];
     if (find('miss')) return find('miss');
     if (run.peekCharges < 3 && find('peek')) return find('peek');
@@ -2078,7 +2095,10 @@ export const soakRun = ({
         // shows a partner it needs. Not on Sequences, where a card opened out of its order cannot be claimed (measured: there
         // it cost misses, 61 to 91 in 60 runs of the average player).
         const almanacScouting = poolRelicLive(run, 'almanac') && almanacOpen(run) && board.matchRule !== 'sequences';
-        const scouting = ((poolRelicLive(run, 'scouts_cord') && scoutsCordOpen(run)) || (poolRelicLive(run, 'lodestone') && lodestoneArmed(run)) || almanacScouting) && pool.some((tile) => !memory!.holds(board, tile.id));
+        // Rules 123 (built as 121): holding the Pendulum, it opens on a card it does not know when the card falls on the beat, so the light
+        // shows a partner it needs.
+        const pendulumScouting = poolRelicLive(run, 'pendulum') && pendulumOnBeat(run);
+        const scouting = ((poolRelicLive(run, 'scouts_cord') && scoutsCordOpen(run)) || (poolRelicLive(run, 'lodestone') && lodestoneArmed(run)) || almanacScouting || pendulumScouting) && pool.some((tile) => !memory!.holds(board, tile.id));
         const pairs = scouting ? [] : memory!.knownPairs(board, pool);
         if (pairs.length > 0) {
             // Rules 119: holding the Fuse Cord, it opens the floor on the known pair sitting in the biggest clump of its element.
@@ -2088,6 +2108,13 @@ export const soakRun = ({
                 const suit = spadeRowSuit(run);
                 const sameElement = suit == null ? [] : pairs.filter(([a]) => a.suit === suit);
                 if (sameElement.length > 0) return pick(sameElement)[0];
+            }
+            // Rules 123 (built as 121): holding the Surveyor's Chain, it takes the known pair in line with the most cards it does not know between.
+            if (pairs.length > 1 && poolRelicLive(run, 'surveyors_chain')) {
+                const cell = (tile: Tile): number => board.tiles.findIndex((other) => other.id === tile.id);
+                const unseen = (pair: readonly [Tile, Tile]): number => surveyorsChainLights(board, cell(pair[0]), cell(pair[1])).filter((id) => !memory!.holds(board, id)).length;
+                const best = pairs.reduce((top, pair) => (unseen(pair) > unseen(top) ? pair : top), pairs[0]!);
+                if (unseen(best) > 0) return best[0];
             }
             const preferred = pairs.filter(([a, b]) => wantedIds.has(a.id) || wantedIds.has(b.id));
             return pick(preferred.length > 0 ? preferred : pairs)[0];
@@ -2109,6 +2136,15 @@ export const soakRun = ({
             }
             report.rememberedTurns += 1;
             return known;
+        }
+        // Rules 123 (built as 121): holding the Kinship Knot with its tie left on a plain floor, it guesses a card of the first card's element
+        // whose partner is face down, which the Knot pairs with it.
+        if (poolRelicLive(run, 'kinship_knot') && kinshipKnotOpen(run)) {
+            const kin = rest.filter((tile) => kinshipKnotPairs(board, first, tile));
+            if (kin.length > 0) {
+                report.guessTurns += 1;
+                return pick(kin);
+            }
         }
         const unknown = rest.filter((tile) => !memory!.holds(board, tile.id));
         // Rules 118: holding the Plumb Line with a free miss left, it guesses along the first card's row or column.
@@ -2238,23 +2274,23 @@ export const soakRun = ({
                     // wants and cannot yet pay for, so the reroll keeps it.
                     for (let tries = 0; tries < 2; tries += 1) {
                         const shelf = storeOffer(run).filter((row): row is StoreOfferRow & { id: RelicId } => isRelicId(row.id) && !hasRelic(run, row.id));
-                        const wanted = shelf.filter((row) => actsOnRank(row.id, run.runRulesVersion) <= 2);
+                        const wanted = shelf.filter((row) => plannedWants(row.id, run, player.plannedValues));
                         const buyable = wanted.some((row) => row.price <= runGold(run));
                         const fits = heldRelicIds(run).length === 0 || shelf.some((row) => row.worksWith);
                         const cheapest = Math.min(...shelf.map((row) => row.price));
                         if ((buyable && fits) || relicSlotsFull(run) || shelf.length === 0 || runGold(run) < rerollPrice(run) + cheapest) break;
-                        const later = wanted.filter((row) => row.price > runGold(run) && canSetAsideRelic(row.id)).sort((a, b) => actsOnRank(a.id, run.runRulesVersion) - actsOnRank(b.id, run.runRulesVersion) || a.price - b.price)[0];
+                        const later = wanted.filter((row) => row.price > runGold(run) && canSetAsideRelic(row.id)).sort((a, b) => plannedRank(a.id, run, player.plannedValues) - plannedRank(b.id, run, player.plannedValues) || a.price - b.price)[0];
                         if (later && run.stopSetAside !== later.id) setAside(later.id);
                         if (!reroll()) break;
                     }
                     // A full build and a shelf relic for something it needs more: sell the held relic that acts on the least.
                     if (relicSlotsFull(run)) {
-                        const held = heldRelicIds(run).sort((a, b) => actsOnRank(b, run.runRulesVersion) - actsOnRank(a, run.runRulesVersion) || relicSellValue(run, a) - relicSellValue(run, b));
+                        const held = heldRelicIds(run).sort((a, b) => plannedRank(b, run, player.plannedValues) - plannedRank(a, run, player.plannedValues) || relicSellValue(run, a) - relicSellValue(run, b));
                         const worst = held[0];
                         const best = storeOffer(run)
                             .filter((row): row is StoreOfferRow & { id: RelicId } => isRelicId(row.id) && row.blocked === 'slots')
-                            .sort((a, b) => actsOnRank(a.id, run.runRulesVersion) - actsOnRank(b.id, run.runRulesVersion) || a.price - b.price)[0];
-                        if (worst && best && actsOnRank(best.id, run.runRulesVersion) <= 2 && actsOnRank(best.id, run.runRulesVersion) < actsOnRank(worst, run.runRulesVersion) && runGold(run) + relicSellValue(run, worst) >= best.price) sell(worst);
+                            .sort((a, b) => plannedRank(a.id, run, player.plannedValues) - plannedRank(b.id, run, player.plannedValues) || a.price - b.price)[0];
+                        if (worst && best && plannedWants(best.id, run, player.plannedValues) && plannedRank(best.id, run, player.plannedValues) < plannedRank(worst, run, player.plannedValues) && runGold(run) + relicSellValue(run, worst) >= best.price) sell(worst);
                     }
                 } else if (choosing) {
                     // The shopper: a reroll a third of the time it can pay, and a sale of a random relic a quarter of the time the build is full.
@@ -2308,7 +2344,7 @@ export const soakRun = ({
                         }
                     }
                     for (let tries = 0; tries < 12; tries += 1) {
-                        const row = planStorePurchase(run, storeArm, player.evolve ?? false);
+                        const row = planStorePurchase(run, storeArm, player.evolve ?? false, player.plannedValues);
                         const bought = row ? buyStoreItem(run, row.id) : null;
                         if (!row || !bought) break;
                         purchases += 1;
@@ -2355,8 +2391,8 @@ export const soakRun = ({
                     } else if (player.buyer === 'planned') {
                         // The planned buyer sets aside the relic it wanted and could not pay for or fit.
                         const want = left
-                            .filter((row) => (row.blocked === 'gold' || row.blocked === 'slots') && actsOnRank(row.id, run.runRulesVersion) <= 2)
-                            .sort((a, b) => actsOnRank(a.id, run.runRulesVersion) - actsOnRank(b.id, run.runRulesVersion) || a.price - b.price)[0];
+                            .filter((row) => (row.blocked === 'gold' || row.blocked === 'slots') && plannedWants(row.id, run, player.plannedValues))
+                            .sort((a, b) => plannedRank(a.id, run, player.plannedValues) - plannedRank(b.id, run, player.plannedValues) || a.price - b.price)[0];
                         if (want) setAside(want.id);
                     } else if (left.length > 0 && stopRoll() < 0.5) setAside(left[pickRngIndex(stopRoll, left.length)]!.id);
                     if (stopTally.rerolls + stopTally.sells + stopTally.setAsides > choicesBefore) stopTally.stopsWithChoice += 1;

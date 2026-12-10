@@ -5,7 +5,7 @@ import { computeFlipResolveDelayMs, tilesArePairMatch } from './scoring-rules';
 import { runFilteredStringArrayOrNull } from './run-array-guards';
 import { isTileFlipBlocked, shedSnow } from './realm-weather-rules';
 import { isTripleKey, pendingTripleKey, tilesMatchOnBoard } from './match-rule-rules';
-import { onPoolFlip } from './relic-pool-rules';
+import { onPoolFlip, poolKinPairs } from './relic-pool-rules';
 import { recordSighting } from './trait-sighting';
 
 interface FlipTileTransitionDeps {
@@ -114,7 +114,8 @@ export const createFlipTileTransition = (_deps: FlipTileTransitionDeps) =>
             !isTripleKey(board, tile.pairKey) &&
             firstFlippedTile !== null &&
             // Element pairs (`match-rule-rules.ts`): two plain cards of one element are a pair on that floor.
-            tilesMatchOnBoard(board, firstFlippedTile, tile, tilesArePairMatch);
+            // Rules 123 (built as 121) (`relic-pool-loom.ts`): the Kinship Knot pairs by element on a floor with no match rule.
+            tilesMatchOnBoard(board, firstFlippedTile, tile, tilesArePairMatch, board.matchRule == null && poolKinPairs(runAfterFlashClear));
 
         let resolveRemainingMs = runAfterFlashClear.timerState.resolveRemainingMs;
         if (opensThree) {

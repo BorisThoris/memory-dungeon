@@ -87,7 +87,11 @@ export const RELIC_RARITY: Readonly<Partial<Record<RelicId, { rarity: RelicRarit
     // Rules 120 (`relic-pool-workshop.ts`).
     jewelers_loupe: { rarity: 'common', why: 'A peek that finds a whole pair: a sight piece that asks which card to spend a peek on.' },
     gravediggers_spade: { rarity: 'common', why: 'A pair taken free for two matches of one element in a row: a combo piece that asks which pair to take next.' },
-    almanac: { rarity: 'common', why: 'Partners shown on the floors whose match rule bends the pairs: a sight piece for the rule floors.' }
+    almanac: { rarity: 'common', why: 'Partners shown on the floors whose match rule bends the pairs: a sight piece for the rule floors.' },
+    // Rules 123 (built as 121) (`relic-pool-loom.ts`): uncommon, since the common bucket is crowded (the redesign doc's "Shelf dilution at 27 relics").
+    kinship_knot: { rarity: 'uncommon', why: 'A pair made of two cards of one element once a floor: it bends what a pair is, and asks which card to guess with.' },
+    pendulum: { rarity: 'uncommon', why: 'A partner shown on every third card turned: a sight piece that asks which card to turn on the beat.' },
+    surveyors_chain: { rarity: 'uncommon', why: 'The cards between a match in line shown: a sight piece that asks which known pair to take.' }
 };
 
 /**
@@ -166,7 +170,10 @@ export const RELIC_WORKS_WITH: Readonly<Partial<Record<RelicId, readonly RelicTa
     powder_keg: ['combo'],
     jewelers_loupe: ['sight'],
     gravediggers_spade: ['combo', 'element'],
-    almanac: ['sight']
+    almanac: ['sight'],
+    kinship_knot: ['element', 'mercy'],
+    pendulum: ['sight'],
+    surveyors_chain: ['sight']
 };
 
 /** The held relic `id` works with first, in the order the run holds them, or null. A held relic works with none: it is not offered. */

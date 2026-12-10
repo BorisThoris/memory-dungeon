@@ -49,7 +49,8 @@ export const RELIC_BAN_ORDER: readonly RelicId[] = [
     'hot_streak', 'blood_price', 'mend_thread', 'clean_sweep',
     'compass_needle', 'scouts_cord', 'plumb_line', 'masons_square', 'lodestone',
     'bellows', 'fuse_cord', 'powder_keg',
-    'jewelers_loupe', 'gravediggers_spade', 'almanac'
+    'jewelers_loupe', 'gravediggers_spade', 'almanac',
+    'kinship_knot', 'pendulum', 'surveyors_chain'
 ];
 
 const banOrder = (id: RelicId): number => {

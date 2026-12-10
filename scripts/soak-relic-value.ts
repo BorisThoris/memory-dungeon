@@ -34,6 +34,11 @@
  * gain of phase A for that player). Per relic and act: pick rate when on the shelf, and when affordable, and the
  * relics it was most often taken over.
  *
+ * `--gift-arm=normal` (measurement only) plays phase A with the store on (the planned buyer shops at every stop, the
+ * gift in hand from the first), so a gold relic's gain reads in the floors its gold buys at the store (the value table of
+ * `yarn soak --ablate-store --buyer=value`, 2026-12-10). The shelf is then the shipped one: a held-back relic is readied
+ * only in the runs it is gifted in, and only while that run plays. Without it phase A is store-off, as always.
+ *
  * `--jobs=N` splits each phase over N child processes (`--shard=k/N`). Not a gate: a report, reached by `yarn soak`.
  */
 import { spawn } from 'node:child_process';
@@ -152,6 +157,7 @@ const parseArgs = (argv: readonly string[]) => {
         pool: value('relics') ? candidates.filter((id) => value('relics')!.split(',').includes(id)) : candidates,
         held,
         choice: value('choice') !== 'off',
+        giftArm: (value('gift-arm') === 'normal' ? 'normal' : 'none') as SoakStoreArm,
         seedBase: count('seed-base', DEFAULT_SEED_BASE),
         phase: (value('phase') ?? 'A') as 'A' | 'B',
         values: value('values'),
@@ -171,17 +177,25 @@ const playTask = (options: Options, task: Task, values: Values): ValueRun => {
     const base = options.players[task.player]!;
     const gift = task.phase === 'A' && task.arm !== 'base' ? (task.arm as RelicId) : undefined;
     const player: SoakPlayer = task.phase === 'A' ? base : { ...base, buyer: task.arm as Buyer, relicValue: values[task.player] ?? {} };
-    const storeArm: SoakStoreArm = task.phase === 'A' ? 'none' : 'normal';
-    const report = soakRun({
-        seed: options.seedBase + task.seedIndex * SEED_STEP,
-        player,
-        // The same name in every arm: it seeds the dice, so the arms are paired seed by seed.
-        playerName: task.player,
-        maxFloors: options.floors,
-        maxActions: options.floors * 400,
-        storeArm,
-        giftRelic: gift
-    });
+    const storeArm: SoakStoreArm = task.phase === 'A' ? options.giftArm : 'normal';
+    // Store on (`--gift-arm=normal`): only the gifted held relic is readied, and only for its own run, so every arm shops the shipped shelf.
+    const readyHere = storeArm !== 'none' && gift && options.held.includes(gift) && !RELIC_POOL_READY.has(gift) ? gift : null;
+    if (readyHere) (RELIC_POOL_READY as Set<RelicId>).add(readyHere);
+    let report: ReturnType<typeof soakRun>;
+    try {
+        report = soakRun({
+            seed: options.seedBase + task.seedIndex * SEED_STEP,
+            player,
+            // The same name in every arm: it seeds the dice, so the arms are paired seed by seed.
+            playerName: task.player,
+            maxFloors: options.floors,
+            maxActions: options.floors * 400,
+            storeArm,
+            giftRelic: gift
+        });
+    } finally {
+        if (readyHere) (RELIC_POOL_READY as Set<RelicId>).delete(readyHere);
+    }
     const record = gift ? report.relicLedger[gift] : undefined;
     return {
         ...task,
@@ -365,7 +379,40 @@ export const pickShares = (pool: readonly RelicId[], runs: readonly Pick<ValueRu
  * construction; the bar grows tighter as the pool shrinks and looser as it grows.
  */
 export const pickShareLow = (shelvable: number): number => (shelvable > 0 ? 1 / (2 * shelvable) : 0);
-const PICK_SHARE_HIGH = 0.25;
+export const PICK_SHARE_HIGH = 0.25;
+
+/**
+ * ST-4's pick-share exemption: a shipped relic whose LOW under the soak's category buyer is judged under the value buyer
+ * (`yarn soak --ablate-store --buyer=value`, `ABLATION_BUYER_VALUES`) instead, because it passes the bars that measure
+ * worth: R7 (gifted gain), R9 (payback) and the store's gain with it on the shelf. Each entry names its evidence. The
+ * share is still printed; under the category buyer its bar reads `LOW, exempt` rather than `LOW`. Under the value buyer
+ * its LOW stays LOW, and its HIGH is never exempt.
+ *
+ * Why the bar can fail a good relic (the 2026-12-10 buyer diagnostic, `docs/product/STORE_TRAITS_REDESIGN_2026-11-27.md`,
+ * "Pick share and the buyer"): a share is where the buyer ranks a relic times how often the shelf offers it affordably.
+ * The category buyer ranks by what a relic acts on (lives, then knowledge, ...), so a knowledge relic worth more than
+ * any lives relic still comes last among the lives relics it competes with.
+ *
+ * A relic joins only with the owner's word and all three of: R7 and R9 pass, the store's gain with it stays inside (or
+ * above) the shelf's interval without it under both buyers, and its share under the value buyer is within the bars for
+ * both informed players. `run-soak-relics.test.ts` pins the list.
+ */
+export const PICK_SHARE_JUDGED_BY_VALUE: Readonly<Partial<Record<RelicId, string>>> = {
+    pendulum:
+        'R7 +5.28 [4.68, 5.87] floors gifted (pooled, rules 121), R9 payback 1 floor; the 2026-12-10 buyer diagnostic: 1.04% / 0.88% of first purchases under the category buyer (bar 1.79%), 6.24% / 6.93% under the value buyer, the store gain holding or rising with it; re-measured at rules 123 (the redesign doc, "Rules 123").'
+};
+
+/**
+ * A relic's ST-4 bar for its share of `total` first purchases: `-` with none, LOW, HIGH or ok. Under the category buyer
+ * (`categoryBuyer`: the shipped planned buyer) a relic in `PICK_SHARE_JUDGED_BY_VALUE` reads `LOW, exempt` instead of LOW;
+ * under any other buyer, the value buyer it is judged by included, its LOW stays LOW.
+ */
+export const pickShareBar = (id: RelicId, share: number, total: number, low: number, categoryBuyer: boolean): string => {
+    if (total === 0) return '-';
+    if (share > PICK_SHARE_HIGH) return 'HIGH';
+    if (share >= low) return 'ok';
+    return categoryBuyer && PICK_SHARE_JUDGED_BY_VALUE[id] ? 'LOW, exempt' : 'LOW';
+};
 
 const pickShareLines = (options: Options, runs: readonly ValueRun[], players: readonly string[]): string[] => {
     const shelvable = storeRelicPool().length;
@@ -383,7 +430,7 @@ const pickShareLines = (options: Options, runs: readonly ValueRun[], players: re
                     id,
                     ...byPlayer.flatMap((shares) => {
                         const share = shares.shares[row]!.share;
-                        return [pct(shares.shares[row]!.picks, shares.total), shares.total === 0 ? '-' : share < shareLow ? 'LOW' : share > PICK_SHARE_HIGH ? 'HIGH' : 'ok'];
+                        return [pct(shares.shares[row]!.picks, shares.total), pickShareBar(id, share, shares.total, shareLow, buyer === 'planned')];
                     })
                 ])
             )
@@ -409,12 +456,12 @@ export const runRelicValue = async (argv: readonly string[]): Promise<void> => {
     if (options.shard) {
         const values = options.values ? (JSON.parse(readFileSync(options.values, 'utf8')) as Values) : {};
         const mine = tasksOf(options, options.phase).filter((_task, index) => index % options.shard!.of === options.shard!.index);
-        const played = await withRelicsReady(options.phase === 'A' ? options.held : [], () => mine.map((task) => playTask(options, task, values)));
+        const played = await withRelicsReady(options.phase === 'A' && options.giftArm === 'none' ? options.held : [], () => mine.map((task) => playTask(options, task, values)));
         writeFileSync(options.out!, JSON.stringify(played));
         return;
     }
     const started = Date.now();
-    const phaseA = await withRelicsReady(options.held, () => runPhase(options, argv, 'A', {}));
+    const phaseA = await withRelicsReady(options.giftArm === 'none' ? options.held : [], () => runPhase(options, argv, 'A', {}));
     const players = Object.keys(options.players);
     const flagged = Object.fromEntries(players.map((player) => [player, flagValues(relicValues(options, phaseA, player))]));
     const pooled = flagValues(relicValues(options, phaseA, null));

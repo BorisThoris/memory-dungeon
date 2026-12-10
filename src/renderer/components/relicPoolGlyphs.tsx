@@ -62,5 +62,9 @@ export const RELIC_POOL_GLYPHS: Readonly<Record<RelicPoolId, ReactElement>> = {
     // Rules 120, the workshop family: a jeweler's loupe over a glint, a spade's blade, and an almanac's open pages.
     jewelers_loupe: token(PARCHMENT, <g><circle cx="18" cy="18" fill="none" r="6" stroke={GOLD_DARK} strokeWidth="2.4" />{line('M22 22 L28 28', INK, 2.4)}<circle cx="18" cy="18" fill={BLOOD} r="1.6" /></g>),
     gravediggers_spade: token(PARCHMENT, <g>{line('M20 10 L20 22', INK, 2)}{line('M17 10 L23 10', INK, 2)}<path d="M15 22 L25 22 L24 28 C22 31 18 31 16 28 Z" fill={GOLD_DARK} stroke={INK} strokeOpacity="0.6" strokeWidth="1" /></g>),
-    almanac: token(PARCHMENT, <g><path d="M11 14 C15 12 18 13 20 15 C22 13 25 12 29 14 L29 27 C25 25 22 26 20 28 C18 26 15 25 11 27 Z" fill={GOLD} stroke={INK} strokeOpacity="0.6" strokeWidth="1" />{line('M20 15 L20 28', INK, 1.2)}{line('M13 18 L18 18 M22 18 L27 18 M13 21 L18 21 M22 21 L27 21', GOLD_DARK, 1)}</g>)
+    almanac: token(PARCHMENT, <g><path d="M11 14 C15 12 18 13 20 15 C22 13 25 12 29 14 L29 27 C25 25 22 26 20 28 C18 26 15 25 11 27 Z" fill={GOLD} stroke={INK} strokeOpacity="0.6" strokeWidth="1" />{line('M20 15 L20 28', INK, 1.2)}{line('M13 18 L18 18 M22 18 L27 18 M13 21 L18 21 M22 21 L27 21', GOLD_DARK, 1)}</g>),
+    // Rules 123 (built as 121), the loom family: two cords tied in a knot, a pendulum on its thread, and a surveyor's chain between two pins.
+    kinship_knot: token(PARCHMENT, <g>{line('M10 14 C16 14 18 26 24 26 C28 26 30 22 30 20', GOLD_DARK, 2)}{line('M10 26 C16 26 18 14 24 14 C28 14 30 18 30 20', BLOOD, 2)}</g>),
+    pendulum: token(PARCHMENT, <g>{line('M14 10 L26 10', INK, 1.6)}{line('M20 10 L24 25', GOLD_DARK, 1.4)}<circle cx="24.5" cy="27" fill={BLOOD} r="3" stroke={INK} strokeOpacity="0.6" strokeWidth="1" /></g>),
+    surveyors_chain: token(PARCHMENT, <g>{line('M12 20 L28 20', GOLD_DARK, 1.2)}{[15, 20, 25].map((x) => <circle cx={x} cy="20" fill="none" key={x} r="2" stroke={GOLD_DARK} strokeWidth="1.2" />)}<circle cx="10" cy="20" fill={BLOOD} r="2" /><circle cx="30" cy="20" fill={BLOOD} r="2" /></g>)
 };
