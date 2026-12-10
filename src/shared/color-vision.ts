@@ -82,7 +82,7 @@ export const simulateColorVision = (rgb: Rgb, vision: ColorVision): Rgb => {
     };
 };
 
-interface Lab {
+export interface Lab {
     readonly a: number;
     readonly b: number;
     readonly l: number;
@@ -144,4 +144,125 @@ export const findConfusablePairs = (
         }
     }
     return found.sort((a, b) => a.distance - b.distance);
+};
+
+/*
+ * The second measure (2026-12-10, colour clarity): Machado, Oliveira and Fernandes 2009 at full
+ * severity, and CIEDE2000. Viénot and CIE76 above stay as they are because two gates were tuned
+ * on them; the colour-clarity gate (`colour-clarity.test.ts`) asks both models and takes the
+ * worse answer, and measures with the distance whose thresholds are published.
+ */
+
+/**
+ * Machado et al. 2009, Table 1, severity 1.0, applied in linear sRGB. Copied from the authors'
+ * page (inf.ufrgs.br/~oliveira/pubs_files/CVD_Simulation); each row sums to 1, so greys stay grey.
+ */
+export const MACHADO_2009_MATRICES: Record<Exclude<ColorVision, 'normal'>, readonly number[]> = {
+    protanopia: [0.152286, 1.052583, -0.204868, 0.114503, 0.786281, 0.099216, -0.003882, -0.048116, 1.051998],
+    deuteranopia: [0.367322, 0.860646, -0.227968, 0.280085, 0.672501, 0.047413, -0.01182, 0.04294, 0.968881],
+    tritanopia: [1.255528, -0.076749, -0.178779, -0.078411, 0.930809, 0.147602, 0.004733, 0.691367, 0.3039]
+};
+
+export const simulateColorVisionMachado = (rgb: Rgb, vision: ColorVision): Rgb => {
+    if (vision === 'normal') {
+        return rgb;
+    }
+    const m = MACHADO_2009_MATRICES[vision];
+    const r = toLinear(rgb.r);
+    const g = toLinear(rgb.g);
+    const b = toLinear(rgb.b);
+    return {
+        b: toSrgb(clamp01(m[6]! * r + m[7]! * g + m[8]! * b)),
+        g: toSrgb(clamp01(m[3]! * r + m[4]! * g + m[5]! * b)),
+        r: toSrgb(clamp01(m[0]! * r + m[1]! * g + m[2]! * b))
+    };
+};
+
+/**
+ * CIEDE2000 (Sharma, Wu and Dalal 2005, kL = kC = kH = 1). About 1 is the just-noticeable step,
+ * and about 2 to 3 is where an untrained eye notices a difference side by side.
+ */
+export const ciede2000Lab = (x: Lab, y: Lab): number => {
+    const rad = Math.PI / 180;
+    const c1 = Math.hypot(x.a, x.b);
+    const c2 = Math.hypot(y.a, y.b);
+    const cBar = (c1 + c2) / 2;
+    const g = 0.5 * (1 - Math.sqrt(cBar ** 7 / (cBar ** 7 + 25 ** 7)));
+    const a1 = (1 + g) * x.a;
+    const a2 = (1 + g) * y.a;
+    const c1p = Math.hypot(a1, x.b);
+    const c2p = Math.hypot(a2, y.b);
+    const hueOf = (bb: number, aa: number): number => {
+        if (bb === 0 && aa === 0) {
+            return 0;
+        }
+        const h = Math.atan2(bb, aa) / rad;
+        return h < 0 ? h + 360 : h;
+    };
+    const h1p = hueOf(x.b, a1);
+    const h2p = hueOf(y.b, a2);
+    const dLp = y.l - x.l;
+    const dCp = c2p - c1p;
+    let dhp = 0;
+    if (c1p * c2p !== 0) {
+        dhp = h2p - h1p;
+        if (dhp > 180) dhp -= 360;
+        else if (dhp < -180) dhp += 360;
+    }
+    const dHp = 2 * Math.sqrt(c1p * c2p) * Math.sin((dhp / 2) * rad);
+    const lBarP = (x.l + y.l) / 2;
+    const cBarP = (c1p + c2p) / 2;
+    let hBarP = h1p + h2p;
+    if (c1p * c2p !== 0) {
+        if (Math.abs(h1p - h2p) <= 180) hBarP = (h1p + h2p) / 2;
+        else if (h1p + h2p < 360) hBarP = (h1p + h2p + 360) / 2;
+        else hBarP = (h1p + h2p - 360) / 2;
+    }
+    const t =
+        1 -
+        0.17 * Math.cos((hBarP - 30) * rad) +
+        0.24 * Math.cos(2 * hBarP * rad) +
+        0.32 * Math.cos((3 * hBarP + 6) * rad) -
+        0.2 * Math.cos((4 * hBarP - 63) * rad);
+    const dTheta = 30 * Math.exp(-(((hBarP - 275) / 25) ** 2));
+    const rc = 2 * Math.sqrt(cBarP ** 7 / (cBarP ** 7 + 25 ** 7));
+    const sl = 1 + (0.015 * (lBarP - 50) ** 2) / Math.sqrt(20 + (lBarP - 50) ** 2);
+    const sc = 1 + 0.045 * cBarP;
+    const sh = 1 + 0.015 * cBarP * t;
+    const rt = -Math.sin(2 * dTheta * rad) * rc;
+    return Math.sqrt(
+        (dLp / sl) ** 2 + (dCp / sc) ** 2 + (dHp / sh) ** 2 + rt * (dCp / sc) * (dHp / sh)
+    );
+};
+
+export const ciede2000 = (left: Rgb, right: Rgb): number => ciede2000Lab(rgbToLab(left), rgbToLab(right));
+
+/** The smaller CIEDE2000 distance the two dichromacy models give for one kind of vision. */
+export const ciede2000UnderVision = (left: string, right: string, vision: ColorVision): number => {
+    const l = hexToRgb(left);
+    const r = hexToRgb(right);
+    return Math.min(
+        ciede2000(simulateColorVision(l, vision), simulateColorVision(r, vision)),
+        ciede2000(simulateColorVisionMachado(l, vision), simulateColorVisionMachado(r, vision))
+    );
+};
+
+/** `top` at `alpha` over an opaque `bottom`, in encoded sRGB as a browser and WebGL blend do. */
+export const compositeOver = (top: string, alpha: number, bottom: string): string => {
+    const t = hexToRgb(top);
+    const b = hexToRgb(bottom);
+    const mix = (u: number, v: number): number => u * alpha + v * (1 - alpha);
+    return rgbToHex({ b: mix(t.b, b.b), g: mix(t.g, b.g), r: mix(t.r, b.r) });
+};
+
+/** WCAG 2 relative luminance and contrast ratio (1 to 21). */
+export const relativeLuminance = (hex: string): number => {
+    const { b, g, r } = hexToRgb(hex);
+    return 0.2126 * toLinear(r) + 0.7152 * toLinear(g) + 0.0722 * toLinear(b);
+};
+
+export const wcagContrast = (left: string, right: string): number => {
+    const a = relativeLuminance(left);
+    const b = relativeLuminance(right);
+    return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
 };

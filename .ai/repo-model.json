@@ -3,13 +3,13 @@
   "generator": "scripts/ai-repo-model.mjs",
   "repository": {
     "name": "memory-dungeon",
-    "trackedFileCount": 3850,
-    "codeFileCount": 1647,
-    "exportedSymbolCount": 5375,
+    "trackedFileCount": 3856,
+    "codeFileCount": 1651,
+    "exportedSymbolCount": 5397,
     "contentItemCount": 16,
     "mechanicCount": 106,
     "stateFieldCount": 185,
-    "relationshipCount": 15272
+    "relationshipCount": 15333
   },
   "inventory": [
     {
@@ -927,8 +927,8 @@
     {
       "path": "docs/internal-wiki/DOCS_CATALOG.md",
       "category": "documentation",
-      "bytes": 25040,
-      "sha256": "6352a1de13a4763996c3103e30c59bdd8773e8536cbcb778231cb308b5770778"
+      "bytes": 25293,
+      "sha256": "ae7dc67d02625429934633e51a0626bd7f1a310faf08cc78881a9b5eb520646a"
     },
     {
       "path": "docs/internal-wiki/E2E_AND_QA.md",
@@ -1355,6 +1355,12 @@
       "category": "documentation",
       "bytes": 17269,
       "sha256": "193c0794abb79c230e2102ca0417c3406ef93883b3da3d5d365f20b10539bcc8"
+    },
+    {
+      "path": "docs/product/COMPETITOR_REFRESH_2026-12-10.md",
+      "category": "documentation",
+      "bytes": 11576,
+      "sha256": "17b77f8e8580a90136b26ffd9710cf585a7804da3abce111b76f11d5489bc641"
     },
     {
       "path": "docs/product/COMPLETE_PRODUCT_DEFINITION_OF_DONE.md",
@@ -2674,7 +2680,7 @@
       "path": "docs/system-diagrams/README.md",
       "category": "documentation",
       "bytes": 33564,
-      "sha256": "f43bc8e1367dab4b398d1a7b188589705dd77421c95bbd6cdb7777b314493420"
+      "sha256": "623ae42448f470081aef4ae5c363bc159ce903a1ba303830427e9a1ccfa5bb38"
     },
     {
       "path": "docs/THESIS_THE_ADDICTIVE_LOOP.md",
@@ -4117,6 +4123,12 @@
       "sha256": "a1f3642f7deee5fb07d20fba3c0d97011ee9d62a6054b60fb028b83d9f5355f4"
     },
     {
+      "path": "e2e/colour-clarity.spec.ts",
+      "category": "test",
+      "bytes": 6677,
+      "sha256": "e0db3a5a81e71458101b8a5bd93bed5d6e83ed2b786067dfc2ac78e8a584c3e5"
+    },
+    {
       "path": "e2e/controller-glyphs.spec.ts",
       "category": "test",
       "bytes": 3502,
@@ -4917,8 +4929,8 @@
     {
       "path": "public/og-image.jpg",
       "category": "asset",
-      "bytes": 133669,
-      "sha256": "c99a5167d0704c553c1f89e5de5dfac0ae7be573195b6b39385e7c377dda5a91"
+      "bytes": 133637,
+      "sha256": "3a4ac85654cbf197c9417783170c1f0ae387e086eca05788a225e680e898ecf1"
     },
     {
       "path": "public/privacy.html",
@@ -6399,8 +6411,8 @@
     {
       "path": "scripts/test-only-exports-baseline.json",
       "category": "script",
-      "bytes": 8932,
-      "sha256": "a917bb6c1d1db1cd7cbceeb1ebb50f4fe3fad550d90d71c565d86a9e98c00d50"
+      "bytes": 8885,
+      "sha256": "a2c6f556504a76935792bf0af5dae934596ac75debd7495b80364b83ed07f511"
     },
     {
       "path": "scripts/test-only-exports.ts",
@@ -12337,6 +12349,12 @@
       "sha256": "077ba767db28c37a55038144fdc8924fc28ecd440de844da6764aea014f866d2"
     },
     {
+      "path": "src/renderer/components/boardMarkPalette.ts",
+      "category": "source",
+      "bytes": 3646,
+      "sha256": "772d3f2f9e84fb8c6681986087fc68e7cf9b5494826665f97ccbcf7fd2648f40"
+    },
+    {
       "path": "src/renderer/components/boardMatchImpact.test.ts",
       "category": "test",
       "bytes": 1663,
@@ -12703,6 +12721,12 @@
       "sha256": "c63e400e5478adf85653100de866ac940260232a8bb2256fba51065960efe2d7"
     },
     {
+      "path": "src/renderer/components/colourClarity.test.ts",
+      "category": "test",
+      "bytes": 14016,
+      "sha256": "223fab0cd7af23ecd30c59817342350b4e2f958f715e9e9b0696469c8d537a09"
+    },
+    {
       "path": "src/renderer/components/DescentMap.module.css",
       "category": "source",
       "bytes": 1785,
@@ -12753,8 +12777,14 @@
     {
       "path": "src/renderer/components/ElementCardBack.tsx",
       "category": "source",
-      "bytes": 8897,
-      "sha256": "f88d6bbbd81ee9b1b6c7a32e659a05f805d252ac6deb788b1b4ec97a2f7850e1"
+      "bytes": 8553,
+      "sha256": "ab7b77463d2bdad635b2de6d70e40ab816648c81313e559c7dcd33e30d843c0b"
+    },
+    {
+      "path": "src/renderer/components/elementCardBackPalette.ts",
+      "category": "source",
+      "bytes": 1128,
+      "sha256": "7fa1681521c4ee14e1d01f5f478fe40d0ba340601ebffc7f5013d263dc9b25fc"
     },
     {
       "path": "src/renderer/components/ElementCardMaterial.tsx",
@@ -13445,6 +13475,12 @@
       "category": "source",
       "bytes": 2666,
       "sha256": "c9af70ecce0c98765f42794e3345ce038d28f248b4ba2491bc116b12112074ed"
+    },
+    {
+      "path": "src/renderer/components/PinnedCardMark.tsx",
+      "category": "source",
+      "bytes": 3442,
+      "sha256": "2ad36a083b74e37e1c785f0432090e1a8b4acd6fd19b40380d1a773da6db641a"
     },
     {
       "path": "src/renderer/components/PlasmaRail.tsx",
@@ -14205,8 +14241,8 @@
     {
       "path": "src/renderer/components/TileBezel.tsx",
       "category": "source",
-      "bytes": 39064,
-      "sha256": "93638f79ef9dd1127aed83209c4cff1b7e1c9ee5bb0392cb63c40c725b9dab7c"
+      "bytes": 39243,
+      "sha256": "1640d5d232257424351007b4341daf8f8a867cefa8ed27e24f414a25a42a1b4b"
     },
     {
       "path": "src/renderer/components/TileBoard.module.css",
@@ -14289,8 +14325,8 @@
     {
       "path": "src/renderer/components/tileBoardCardTint.ts",
       "category": "source",
-      "bytes": 3257,
-      "sha256": "ad0bec9c4d6c4d5a6ec89a25c07abbfc19fc1cf0d68a2a376ddd7134dfda890a"
+      "bytes": 3326,
+      "sha256": "9812b1fdbf664dbba6bb665e641a38c4d367848c5ebd50c11aa8884312117232"
     },
     {
       "path": "src/renderer/components/tileBoardCardWindow.test.ts",
@@ -14355,8 +14391,8 @@
     {
       "path": "src/renderer/components/TileBoardEffectOverlays.tsx",
       "category": "source",
-      "bytes": 8844,
-      "sha256": "f5a13823240e0e89e6de120ef6777941fa94e93ef13f54d3a1c91e998cf1ee6c"
+      "bytes": 9001,
+      "sha256": "618c9df89fe14b581f91bccfbfad207cf5388a4b030f5b90751214ddb009a70e"
     },
     {
       "path": "src/renderer/components/tileBoardFaceUp.test.ts",
@@ -14529,8 +14565,8 @@
     {
       "path": "src/renderer/components/tileBoardInitialCardTint.ts",
       "category": "source",
-      "bytes": 644,
-      "sha256": "181ef4f4af8563909d0527c8cf3cd6b1472c2024b14d23c13d7d4d667d06a5ed"
+      "bytes": 706,
+      "sha256": "94fbfef705750fb670b2d09cb5bf89fda268e68001f5be9ae9f0bd36639cef6f"
     },
     {
       "path": "src/renderer/components/tileBoardInteractionMotionState.test.ts",
@@ -14643,8 +14679,8 @@
     {
       "path": "src/renderer/components/TileBoardReadabilityMarkers.tsx",
       "category": "source",
-      "bytes": 75933,
-      "sha256": "b73919da2bc6be24e5e45e13d5cbf361bfd86edc3c68b13a876f23855d344cec"
+      "bytes": 76737,
+      "sha256": "a535257f849d38deffebe59affc896ac57ef69b1abe5da489044781a5552e7e8"
     },
     {
       "path": "src/renderer/components/tileBoardRegistry.test.ts",
@@ -14679,8 +14715,8 @@
     {
       "path": "src/renderer/components/tileBoardRimGeometry.ts",
       "category": "source",
-      "bytes": 7475,
-      "sha256": "2638f166baae7cf313936496d973c10dbe595b74534df7440484491e7462bb9f"
+      "bytes": 8641,
+      "sha256": "41cac5f9d0710b536c493cca40e423c01e1d924c09033cb60e286f6b956aae1e"
     },
     {
       "path": "src/renderer/components/tileBoardRimVisualState.test.ts",
@@ -17607,8 +17643,8 @@
     {
       "path": "src/shared/color-vision.ts",
       "category": "source",
-      "bytes": 5760,
-      "sha256": "b130bce12b7cee8fcd18d8a070b1ce35b8f6eea5f074cb00f84ca443970614ce"
+      "bytes": 10825,
+      "sha256": "f7b79fbe06361c5dd1f7222de96f7b7bbeecad66b955761cec15ec1ac8fd1feb"
     },
     {
       "path": "src/shared/colossus-rules.test.ts",
@@ -28527,6 +28563,31 @@
       ]
     },
     {
+      "id": "file:src/renderer/components/boardMarkPalette.ts",
+      "path": "src/renderer/components/boardMarkPalette.ts",
+      "layer": "renderer",
+      "role": "production",
+      "lineCount": 61,
+      "imports": [
+        "file:src/renderer/components/findableMarkerColor.ts",
+        "file:src/renderer/components/tileBoardReadability.ts",
+        "file:src/renderer/styles/theme.ts"
+      ],
+      "exports": [
+        "symbol:src/renderer/components/boardMarkPalette.ts#BOARD_MARK_PLATE",
+        "symbol:src/renderer/components/boardMarkPalette.ts#BOARD_MARKS",
+        "symbol:src/renderer/components/boardMarkPalette.ts#BoardMark",
+        "symbol:src/renderer/components/boardMarkPalette.ts#BoardMarkId",
+        "symbol:src/renderer/components/boardMarkPalette.ts#BoardMarkShape",
+        "symbol:src/renderer/components/boardMarkPalette.ts#BoardMarkSlot",
+        "symbol:src/renderer/components/boardMarkPalette.ts#PINNED_BACK_TINT",
+        "symbol:src/renderer/components/boardMarkPalette.ts#RESOLVE_RIM_COLORS"
+      ],
+      "testedBy": [
+        "file:src/renderer/components/colourClarity.test.ts"
+      ]
+    },
+    {
       "id": "file:src/renderer/components/boardMatchImpact.test.ts",
       "path": "src/renderer/components/boardMatchImpact.test.ts",
       "layer": "renderer",
@@ -28844,7 +28905,8 @@
         "symbol:src/renderer/components/cardBackInk.ts#installCardBackInk"
       ],
       "testedBy": [
-        "file:src/renderer/components/cardBackInk.test.ts"
+        "file:src/renderer/components/cardBackInk.test.ts",
+        "file:src/renderer/components/colourClarity.test.ts"
       ]
     },
     {
@@ -29590,6 +29652,29 @@
       ]
     },
     {
+      "id": "file:src/renderer/components/colourClarity.test.ts",
+      "path": "src/renderer/components/colourClarity.test.ts",
+      "layer": "renderer",
+      "role": "test",
+      "lineCount": 294,
+      "imports": [
+        "file:src/renderer/components/boardMarkPalette.ts",
+        "file:src/renderer/components/cardBackInk.ts",
+        "file:src/renderer/components/elementCardBackPalette.ts",
+        "file:src/renderer/components/findableMarkerColor.ts",
+        "file:src/renderer/components/seenCardMarkLayout.ts",
+        "file:src/renderer/components/tileBoardReadability.ts",
+        "file:src/renderer/components/tileBoardRimGeometry.ts",
+        "file:src/renderer/styles/theme.ts",
+        "file:src/shared/color-vision.ts",
+        "file:src/shared/contracts.ts",
+        "file:src/shared/tile-suit-rules.ts",
+        "file:src/shared/tile-trait-rules.ts"
+      ],
+      "exports": [],
+      "testedBy": []
+    },
+    {
       "id": "file:src/renderer/components/DescentMap.tsx",
       "path": "src/renderer/components/DescentMap.tsx",
       "layer": "renderer",
@@ -29711,9 +29796,10 @@
       "path": "src/renderer/components/ElementCardBack.tsx",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 212,
+      "lineCount": 208,
       "imports": [
         "file:src/renderer/components/cardBackInk.ts",
+        "file:src/renderer/components/elementCardBackPalette.ts",
         "file:src/renderer/components/tileBoardPick.ts",
         "file:src/renderer/components/tileShatter.ts",
         "file:src/shared/contracts.ts",
@@ -29727,6 +29813,23 @@
       ],
       "testedBy": [
         "file:src/renderer/components/ElementCardBack.test.ts"
+      ]
+    },
+    {
+      "id": "file:src/renderer/components/elementCardBackPalette.ts",
+      "path": "src/renderer/components/elementCardBackPalette.ts",
+      "layer": "renderer",
+      "role": "production",
+      "lineCount": 23,
+      "imports": [
+        "file:src/shared/contracts.ts"
+      ],
+      "exports": [
+        "symbol:src/renderer/components/elementCardBackPalette.ts#ELEMENT_CARD_BACK_BASE",
+        "symbol:src/renderer/components/elementCardBackPalette.ts#ELEMENT_CARD_BACK_RUNE_INK"
+      ],
+      "testedBy": [
+        "file:src/renderer/components/colourClarity.test.ts"
       ]
     },
     {
@@ -30065,7 +30168,9 @@
         "symbol:src/renderer/components/findableMarkerColor.ts#FINDABLE_MARKER_COLOR",
         "symbol:src/renderer/components/findableMarkerColor.ts#findableWearsRing"
       ],
-      "testedBy": []
+      "testedBy": [
+        "file:src/renderer/components/colourClarity.test.ts"
+      ]
     },
     {
       "id": "file:src/renderer/components/FlashingLightsNotice.test.tsx",
@@ -31698,6 +31803,23 @@
       "testedBy": []
     },
     {
+      "id": "file:src/renderer/components/PinnedCardMark.tsx",
+      "path": "src/renderer/components/PinnedCardMark.tsx",
+      "layer": "renderer",
+      "role": "production",
+      "lineCount": 77,
+      "imports": [
+        "file:src/renderer/components/boardMarkPalette.ts",
+        "file:src/renderer/components/seenCardMarkLayout.ts",
+        "file:src/renderer/components/tileBoardPick.ts",
+        "file:src/renderer/components/tileBoardStageLayers.ts"
+      ],
+      "exports": [
+        "symbol:src/renderer/components/PinnedCardMark.tsx#PinnedCardMark"
+      ],
+      "testedBy": []
+    },
+    {
       "id": "file:src/renderer/components/PlasmaRail.tsx",
       "path": "src/renderer/components/PlasmaRail.tsx",
       "layer": "renderer",
@@ -33282,6 +33404,7 @@
         "symbol:src/renderer/components/seenCardMarkLayout.ts#seenCardMarkStrokes"
       ],
       "testedBy": [
+        "file:src/renderer/components/colourClarity.test.ts",
         "file:src/renderer/components/seenCardMarkLayout.test.ts"
       ]
     },
@@ -33888,7 +34011,7 @@
       "path": "src/renderer/components/TileBezel.tsx",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 945,
+      "lineCount": 947,
       "imports": [
         "file:src/renderer/components/cardArcaneGlowMaterial.ts",
         "file:src/renderer/components/cardDissolveMaterial.ts",
@@ -33898,6 +34021,7 @@
         "file:src/renderer/components/gameplayRenderProfile.ts",
         "file:src/renderer/components/matchedCardRimFireMaterial.ts",
         "file:src/renderer/components/meteorImpactMotion.ts",
+        "file:src/renderer/components/PinnedCardMark.tsx",
         "file:src/renderer/components/realmTileMarkKey.ts",
         "file:src/renderer/components/RealmTileMarks.tsx",
         "file:src/renderer/components/SeenCardMark.tsx",
@@ -34214,8 +34338,9 @@
       "path": "src/renderer/components/tileBoardCardTint.ts",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 91,
+      "lineCount": 92,
       "imports": [
+        "file:src/renderer/components/boardMarkPalette.ts",
         "file:src/renderer/components/findableMarkerColor.ts",
         "file:src/renderer/components/gameplayVisualConfig.ts",
         "file:src/renderer/components/tileResolvingSelection.ts",
@@ -34437,8 +34562,9 @@
       "path": "src/renderer/components/TileBoardEffectOverlays.tsx",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 251,
+      "lineCount": 252,
       "imports": [
+        "file:src/renderer/components/boardMarkPalette.ts",
         "file:src/renderer/components/PairProximityHintPlane.tsx",
         "file:src/renderer/components/tileBoardPick.ts",
         "file:src/renderer/components/tileBoardRimGeometry.ts",
@@ -34928,8 +35054,9 @@
       "path": "src/renderer/components/tileBoardInitialCardTint.ts",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 29,
+      "lineCount": 30,
       "imports": [
+        "file:src/renderer/components/boardMarkPalette.ts",
         "file:src/renderer/components/tileResolvingSelection.ts",
         "file:src/shared/contracts.ts"
       ],
@@ -35270,6 +35397,7 @@
         "symbol:src/renderer/components/tileBoardReadability.ts#TRAIT_LANE_COLORS"
       ],
       "testedBy": [
+        "file:src/renderer/components/colourClarity.test.ts",
         "file:src/renderer/components/tileBoardReadability.test.ts"
       ]
     },
@@ -35278,10 +35406,12 @@
       "path": "src/renderer/components/TileBoardReadabilityMarkers.tsx",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 1446,
+      "lineCount": 1450,
       "imports": [
+        "file:src/renderer/components/boardMarkPalette.ts",
         "file:src/renderer/components/tileBoardPick.ts",
         "file:src/renderer/components/tileBoardReadability.ts",
+        "file:src/renderer/components/tileBoardRimGeometry.ts",
         "file:src/renderer/components/tileBoardStageLayers.ts",
         "file:src/renderer/components/tileShatter.ts",
         "file:src/renderer/components/traitMarkLayout.ts",
@@ -35374,7 +35504,7 @@
       "path": "src/renderer/components/tileBoardRimGeometry.ts",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 197,
+      "lineCount": 222,
       "imports": [
         "file:src/renderer/components/gameplayVisualConfig.ts",
         "file:src/renderer/components/tileShatter.ts",
@@ -35386,15 +35516,18 @@
         "symbol:src/renderer/components/tileBoardRimGeometry.ts#getFocusRoundedRectRingGeometry",
         "symbol:src/renderer/components/tileBoardRimGeometry.ts#getMatchedRoundedRectRingGeometry",
         "symbol:src/renderer/components/tileBoardRimGeometry.ts#getResolvingRoundedRectRingGeometry",
+        "symbol:src/renderer/components/tileBoardRimGeometry.ts#getSharedAnchorSquareGeometry",
         "symbol:src/renderer/components/tileBoardRimGeometry.ts#getSharedCurseRingGeometry",
         "symbol:src/renderer/components/tileBoardRimGeometry.ts#getSharedFindableCornerHaloGeometry",
         "symbol:src/renderer/components/tileBoardRimGeometry.ts#getSharedFindableCornerRingGeometry",
         "symbol:src/renderer/components/tileBoardRimGeometry.ts#getSharedFindableScoreGlyphGeometry",
         "symbol:src/renderer/components/tileBoardRimGeometry.ts#getSharedFindableShardGlyphGeometry",
         "symbol:src/renderer/components/tileBoardRimGeometry.ts#getSharedFocusRingGeometry",
-        "symbol:src/renderer/components/tileBoardRimGeometry.ts#getSharedResolvingCrispRingGeometry"
+        "symbol:src/renderer/components/tileBoardRimGeometry.ts#getSharedResolvingCrispRingGeometry",
+        "symbol:src/renderer/components/tileBoardRimGeometry.ts#getSharedWardTriangleGeometry"
       ],
       "testedBy": [
+        "file:src/renderer/components/colourClarity.test.ts",
         "file:src/renderer/components/tileBoardRimGeometry.test.ts"
       ]
     },
@@ -41676,6 +41809,7 @@
         "symbol:src/renderer/styles/theme.ts#RendererThemeVars"
       ],
       "testedBy": [
+        "file:src/renderer/components/colourClarity.test.ts",
         "file:src/renderer/components/tileBoardGlowVisualState.test.ts",
         "file:src/renderer/components/tileBoardMaterialVisualState.test.ts",
         "file:src/renderer/components/tileBoardRimVisualState.test.ts",
@@ -43951,21 +44085,31 @@
       "path": "src/shared/color-vision.ts",
       "layer": "shared",
       "role": "production",
-      "lineCount": 148,
+      "lineCount": 269,
       "imports": [],
       "exports": [
+        "symbol:src/shared/color-vision.ts#ciede2000",
+        "symbol:src/shared/color-vision.ts#ciede2000Lab",
+        "symbol:src/shared/color-vision.ts#ciede2000UnderVision",
         "symbol:src/shared/color-vision.ts#COLOR_VISION_KINDS",
         "symbol:src/shared/color-vision.ts#colorDistance",
         "symbol:src/shared/color-vision.ts#ColorVision",
+        "symbol:src/shared/color-vision.ts#compositeOver",
         "symbol:src/shared/color-vision.ts#ConfusablePair",
         "symbol:src/shared/color-vision.ts#findConfusablePairs",
         "symbol:src/shared/color-vision.ts#hexToRgb",
+        "symbol:src/shared/color-vision.ts#Lab",
+        "symbol:src/shared/color-vision.ts#MACHADO_2009_MATRICES",
+        "symbol:src/shared/color-vision.ts#relativeLuminance",
         "symbol:src/shared/color-vision.ts#Rgb",
         "symbol:src/shared/color-vision.ts#rgbToHex",
         "symbol:src/shared/color-vision.ts#rgbToLab",
-        "symbol:src/shared/color-vision.ts#simulateColorVision"
+        "symbol:src/shared/color-vision.ts#simulateColorVision",
+        "symbol:src/shared/color-vision.ts#simulateColorVisionMachado",
+        "symbol:src/shared/color-vision.ts#wcagContrast"
       ],
       "testedBy": [
+        "file:src/renderer/components/colourClarity.test.ts",
         "file:src/renderer/components/tileBoardReadability.test.ts",
         "file:src/shared/color-vision.test.ts",
         "file:src/shared/tile-trait-palette.test.ts"
@@ -44496,6 +44640,7 @@
         "file:src/renderer/components/codexScreenModel.test.ts",
         "file:src/renderer/components/CollectionScreen.test.tsx",
         "file:src/renderer/components/colossusStoneLayout.test.ts",
+        "file:src/renderer/components/colourClarity.test.ts",
         "file:src/renderer/components/descentMapModel.test.ts",
         "file:src/renderer/components/elementScene.test.ts",
         "file:src/renderer/components/FloorClearBeat.test.tsx",
@@ -55000,6 +55145,7 @@
       ],
       "testedBy": [
         "file:src/renderer/components/cardDepartureParticles.test.ts",
+        "file:src/renderer/components/colourClarity.test.ts",
         "file:src/renderer/components/RunShell.test.tsx",
         "file:src/renderer/components/RunShellFeaturedGoal.test.tsx",
         "file:src/shared/archetype-pressure-simulation.test.ts",
@@ -55233,6 +55379,7 @@
         "symbol:src/shared/tile-trait-rules.ts#traitInteractionPreviewKeyLines"
       ],
       "testedBy": [
+        "file:src/renderer/components/colourClarity.test.ts",
         "file:src/renderer/components/tileBoardReadability.test.ts",
         "file:src/renderer/store/matchScorePop.test.ts",
         "file:src/renderer/store/useAppStore.test.ts",
@@ -60928,6 +61075,70 @@
       "endLine": 21
     },
     {
+      "id": "symbol:src/renderer/components/boardMarkPalette.ts#BOARD_MARK_PLATE",
+      "name": "BOARD_MARK_PLATE",
+      "kind": "value",
+      "file": "src/renderer/components/boardMarkPalette.ts",
+      "line": 50,
+      "endLine": 50
+    },
+    {
+      "id": "symbol:src/renderer/components/boardMarkPalette.ts#BOARD_MARKS",
+      "name": "BOARD_MARKS",
+      "kind": "value",
+      "file": "src/renderer/components/boardMarkPalette.ts",
+      "line": 25,
+      "endLine": 45
+    },
+    {
+      "id": "symbol:src/renderer/components/boardMarkPalette.ts#BoardMark",
+      "name": "BoardMark",
+      "kind": "interface",
+      "file": "src/renderer/components/boardMarkPalette.ts",
+      "line": 18,
+      "endLine": 23
+    },
+    {
+      "id": "symbol:src/renderer/components/boardMarkPalette.ts#BoardMarkId",
+      "name": "BoardMarkId",
+      "kind": "type",
+      "file": "src/renderer/components/boardMarkPalette.ts",
+      "line": 47,
+      "endLine": 47
+    },
+    {
+      "id": "symbol:src/renderer/components/boardMarkPalette.ts#BoardMarkShape",
+      "name": "BoardMarkShape",
+      "kind": "type",
+      "file": "src/renderer/components/boardMarkPalette.ts",
+      "line": 15,
+      "endLine": 15
+    },
+    {
+      "id": "symbol:src/renderer/components/boardMarkPalette.ts#BoardMarkSlot",
+      "name": "BoardMarkSlot",
+      "kind": "type",
+      "file": "src/renderer/components/boardMarkPalette.ts",
+      "line": 16,
+      "endLine": 16
+    },
+    {
+      "id": "symbol:src/renderer/components/boardMarkPalette.ts#PINNED_BACK_TINT",
+      "name": "PINNED_BACK_TINT",
+      "kind": "value",
+      "file": "src/renderer/components/boardMarkPalette.ts",
+      "line": 60,
+      "endLine": 60
+    },
+    {
+      "id": "symbol:src/renderer/components/boardMarkPalette.ts#RESOLVE_RIM_COLORS",
+      "name": "RESOLVE_RIM_COLORS",
+      "kind": "value",
+      "file": "src/renderer/components/boardMarkPalette.ts",
+      "line": 53,
+      "endLine": 57
+    },
+    {
       "id": "symbol:src/renderer/components/boardMatchImpact.ts#beginMatchImpact",
       "name": "beginMatchImpact",
       "kind": "value",
@@ -62244,32 +62455,48 @@
       "name": "ElementCardBack",
       "kind": "value",
       "file": "src/renderer/components/ElementCardBack.tsx",
-      "line": 175,
-      "endLine": 211
+      "line": 171,
+      "endLine": 207
     },
     {
       "id": "symbol:src/renderer/components/ElementCardBack.tsx#elementTexture",
       "name": "elementTexture",
       "kind": "value",
       "file": "src/renderer/components/ElementCardBack.tsx",
-      "line": 94,
-      "endLine": 110
+      "line": 90,
+      "endLine": 106
     },
     {
       "id": "symbol:src/renderer/components/ElementCardBack.tsx#prewarmCardBackShaders",
       "name": "prewarmCardBackShaders",
       "kind": "value",
       "file": "src/renderer/components/ElementCardBack.tsx",
-      "line": 130,
-      "endLine": 147
+      "line": 126,
+      "endLine": 143
     },
     {
       "id": "symbol:src/renderer/components/ElementCardBack.tsx#prewarmElementCardTextures",
       "name": "prewarmElementCardTextures",
       "kind": "value",
       "file": "src/renderer/components/ElementCardBack.tsx",
-      "line": 114,
-      "endLine": 119
+      "line": 110,
+      "endLine": 115
+    },
+    {
+      "id": "symbol:src/renderer/components/elementCardBackPalette.ts#ELEMENT_CARD_BACK_BASE",
+      "name": "ELEMENT_CARD_BACK_BASE",
+      "kind": "value",
+      "file": "src/renderer/components/elementCardBackPalette.ts",
+      "line": 9,
+      "endLine": 14
+    },
+    {
+      "id": "symbol:src/renderer/components/elementCardBackPalette.ts#ELEMENT_CARD_BACK_RUNE_INK",
+      "name": "ELEMENT_CARD_BACK_RUNE_INK",
+      "kind": "value",
+      "file": "src/renderer/components/elementCardBackPalette.ts",
+      "line": 17,
+      "endLine": 22
     },
     {
       "id": "symbol:src/renderer/components/ElementCardMaterial.tsx#ElementCardMaterial",
@@ -63958,6 +64185,14 @@
       "file": "src/renderer/components/PairProximityHintPlane.tsx",
       "line": 19,
       "endLine": 62
+    },
+    {
+      "id": "symbol:src/renderer/components/PinnedCardMark.tsx#PinnedCardMark",
+      "name": "PinnedCardMark",
+      "kind": "value",
+      "file": "src/renderer/components/PinnedCardMark.tsx",
+      "line": 31,
+      "endLine": 76
     },
     {
       "id": "symbol:src/renderer/components/PlasmaRail.tsx#PlasmaRail",
@@ -66476,16 +66711,16 @@
       "name": "TileBezel",
       "kind": "value",
       "file": "src/renderer/components/TileBezel.tsx",
-      "line": 944,
-      "endLine": 944
+      "line": 946,
+      "endLine": 946
     },
     {
       "id": "symbol:src/renderer/components/TileBezel.tsx#TileHoverTiltState",
       "name": "TileHoverTiltState",
       "kind": "interface",
       "file": "src/renderer/components/TileBezel.tsx",
-      "line": 170,
-      "endLine": 174
+      "line": 171,
+      "endLine": 175
     },
     {
       "id": "symbol:src/renderer/components/TileBoard.tsx#BOARD_CROWN_PLACED_EVENT",
@@ -66980,16 +67215,16 @@
       "name": "applyTileBoardCardTint",
       "kind": "value",
       "file": "src/renderer/components/tileBoardCardTint.ts",
-      "line": 33,
-      "endLine": 90
+      "line": 34,
+      "endLine": 91
     },
     {
       "id": "symbol:src/renderer/components/tileBoardCardTint.ts#TileBoardCardTintInput",
       "name": "TileBoardCardTintInput",
       "kind": "interface",
       "file": "src/renderer/components/tileBoardCardTint.ts",
-      "line": 19,
-      "endLine": 31
+      "line": 20,
+      "endLine": 32
     },
     {
       "id": "symbol:src/renderer/components/tileBoardCardWindow.ts#CardWindow",
@@ -67324,8 +67559,8 @@
       "name": "TileBoardEffectOverlays",
       "kind": "value",
       "file": "src/renderer/components/TileBoardEffectOverlays.tsx",
-      "line": 55,
-      "endLine": 250
+      "line": 56,
+      "endLine": 251
     },
     {
       "id": "symbol:src/renderer/components/tileBoardFaceUp.ts#isTileBoardFaceUp",
@@ -67740,8 +67975,8 @@
       "name": "initialTileBoardCardTint",
       "kind": "value",
       "file": "src/renderer/components/tileBoardInitialCardTint.ts",
-      "line": 4,
-      "endLine": 28
+      "line": 5,
+      "endLine": 29
     },
     {
       "id": "symbol:src/renderer/components/tileBoardInteractionMotionState.ts#computeTileBoardInteractionMotionState",
@@ -68100,8 +68335,8 @@
       "name": "TileBoardReadabilityMarkers",
       "kind": "value",
       "file": "src/renderer/components/TileBoardReadabilityMarkers.tsx",
-      "line": 226,
-      "endLine": 1445
+      "line": 230,
+      "endLine": 1449
     },
     {
       "id": "symbol:src/renderer/components/tileBoardRegistry.ts#createTileBoardItemRegistry",
@@ -68172,40 +68407,48 @@
       "name": "getArcaneGlowRoundedRectRingGeometry",
       "kind": "value",
       "file": "src/renderer/components/tileBoardRimGeometry.ts",
-      "line": 169,
-      "endLine": 174
+      "line": 194,
+      "endLine": 199
     },
     {
       "id": "symbol:src/renderer/components/tileBoardRimGeometry.ts#getCardAuraGeometry",
       "name": "getCardAuraGeometry",
       "kind": "value",
       "file": "src/renderer/components/tileBoardRimGeometry.ts",
-      "line": 163,
-      "endLine": 167
+      "line": 188,
+      "endLine": 192
     },
     {
       "id": "symbol:src/renderer/components/tileBoardRimGeometry.ts#getFocusRoundedRectRingGeometry",
       "name": "getFocusRoundedRectRingGeometry",
       "kind": "value",
       "file": "src/renderer/components/tileBoardRimGeometry.ts",
-      "line": 142,
-      "endLine": 147
+      "line": 167,
+      "endLine": 172
     },
     {
       "id": "symbol:src/renderer/components/tileBoardRimGeometry.ts#getMatchedRoundedRectRingGeometry",
       "name": "getMatchedRoundedRectRingGeometry",
       "kind": "value",
       "file": "src/renderer/components/tileBoardRimGeometry.ts",
-      "line": 149,
-      "endLine": 160
+      "line": 174,
+      "endLine": 185
     },
     {
       "id": "symbol:src/renderer/components/tileBoardRimGeometry.ts#getResolvingRoundedRectRingGeometry",
       "name": "getResolvingRoundedRectRingGeometry",
       "kind": "value",
       "file": "src/renderer/components/tileBoardRimGeometry.ts",
-      "line": 135,
-      "endLine": 140
+      "line": 160,
+      "endLine": 165
+    },
+    {
+      "id": "symbol:src/renderer/components/tileBoardRimGeometry.ts#getSharedAnchorSquareGeometry",
+      "name": "getSharedAnchorSquareGeometry",
+      "kind": "value",
+      "file": "src/renderer/components/tileBoardRimGeometry.ts",
+      "line": 53,
+      "endLine": 58
     },
     {
       "id": "symbol:src/renderer/components/tileBoardRimGeometry.ts#getSharedCurseRingGeometry",
@@ -68236,32 +68479,40 @@
       "name": "getSharedFindableScoreGlyphGeometry",
       "kind": "value",
       "file": "src/renderer/components/tileBoardRimGeometry.ts",
-      "line": 42,
-      "endLine": 47
+      "line": 67,
+      "endLine": 72
     },
     {
       "id": "symbol:src/renderer/components/tileBoardRimGeometry.ts#getSharedFindableShardGlyphGeometry",
       "name": "getSharedFindableShardGlyphGeometry",
       "kind": "value",
       "file": "src/renderer/components/tileBoardRimGeometry.ts",
-      "line": 35,
-      "endLine": 40
+      "line": 60,
+      "endLine": 65
     },
     {
       "id": "symbol:src/renderer/components/tileBoardRimGeometry.ts#getSharedFocusRingGeometry",
       "name": "getSharedFocusRingGeometry",
       "kind": "value",
       "file": "src/renderer/components/tileBoardRimGeometry.ts",
-      "line": 189,
-      "endLine": 196
+      "line": 214,
+      "endLine": 221
     },
     {
       "id": "symbol:src/renderer/components/tileBoardRimGeometry.ts#getSharedResolvingCrispRingGeometry",
       "name": "getSharedResolvingCrispRingGeometry",
       "kind": "value",
       "file": "src/renderer/components/tileBoardRimGeometry.ts",
-      "line": 180,
-      "endLine": 187
+      "line": 205,
+      "endLine": 212
+    },
+    {
+      "id": "symbol:src/renderer/components/tileBoardRimGeometry.ts#getSharedWardTriangleGeometry",
+      "name": "getSharedWardTriangleGeometry",
+      "kind": "value",
+      "file": "src/renderer/components/tileBoardRimGeometry.ts",
+      "line": 45,
+      "endLine": 51
     },
     {
       "id": "symbol:src/renderer/components/tileBoardRimVisualState.ts#applyFocusRimOpacity",
@@ -78448,6 +78699,30 @@
       "endLine": 115
     },
     {
+      "id": "symbol:src/shared/color-vision.ts#ciede2000",
+      "name": "ciede2000",
+      "kind": "value",
+      "file": "src/shared/color-vision.ts",
+      "line": 238,
+      "endLine": 238
+    },
+    {
+      "id": "symbol:src/shared/color-vision.ts#ciede2000Lab",
+      "name": "ciede2000Lab",
+      "kind": "value",
+      "file": "src/shared/color-vision.ts",
+      "line": 185,
+      "endLine": 236
+    },
+    {
+      "id": "symbol:src/shared/color-vision.ts#ciede2000UnderVision",
+      "name": "ciede2000UnderVision",
+      "kind": "value",
+      "file": "src/shared/color-vision.ts",
+      "line": 241,
+      "endLine": 248
+    },
+    {
       "id": "symbol:src/shared/color-vision.ts#COLOR_VISION_KINDS",
       "name": "COLOR_VISION_KINDS",
       "kind": "value",
@@ -78472,6 +78747,14 @@
       "endLine": 14
     },
     {
+      "id": "symbol:src/shared/color-vision.ts#compositeOver",
+      "name": "compositeOver",
+      "kind": "value",
+      "file": "src/shared/color-vision.ts",
+      "line": 251,
+      "endLine": 256
+    },
+    {
       "id": "symbol:src/shared/color-vision.ts#ConfusablePair",
       "name": "ConfusablePair",
       "kind": "interface",
@@ -78494,6 +78777,30 @@
       "file": "src/shared/color-vision.ts",
       "line": 26,
       "endLine": 43
+    },
+    {
+      "id": "symbol:src/shared/color-vision.ts#Lab",
+      "name": "Lab",
+      "kind": "interface",
+      "file": "src/shared/color-vision.ts",
+      "line": 85,
+      "endLine": 89
+    },
+    {
+      "id": "symbol:src/shared/color-vision.ts#MACHADO_2009_MATRICES",
+      "name": "MACHADO_2009_MATRICES",
+      "kind": "value",
+      "file": "src/shared/color-vision.ts",
+      "line": 160,
+      "endLine": 164
+    },
+    {
+      "id": "symbol:src/shared/color-vision.ts#relativeLuminance",
+      "name": "relativeLuminance",
+      "kind": "value",
+      "file": "src/shared/color-vision.ts",
+      "line": 259,
+      "endLine": 262
     },
     {
       "id": "symbol:src/shared/color-vision.ts#Rgb",
@@ -78526,6 +78833,22 @@
       "file": "src/shared/color-vision.ts",
       "line": 70,
       "endLine": 83
+    },
+    {
+      "id": "symbol:src/shared/color-vision.ts#simulateColorVisionMachado",
+      "name": "simulateColorVisionMachado",
+      "kind": "value",
+      "file": "src/shared/color-vision.ts",
+      "line": 166,
+      "endLine": 179
+    },
+    {
+      "id": "symbol:src/shared/color-vision.ts#wcagContrast",
+      "name": "wcagContrast",
+      "kind": "value",
+      "file": "src/shared/color-vision.ts",
+      "line": 264,
+      "endLine": 268
     },
     {
       "id": "symbol:src/shared/colossus-rules.ts#applyColossusTurnToRun",
@@ -111152,6 +111475,54 @@
       "kind": "exports"
     },
     {
+      "id": "exports:src/renderer/components/boardMarkPalette.ts->symbol:src/renderer/components/boardMarkPalette.ts#BOARD_MARK_PLATE",
+      "source": "file:src/renderer/components/boardMarkPalette.ts",
+      "target": "symbol:src/renderer/components/boardMarkPalette.ts#BOARD_MARK_PLATE",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/components/boardMarkPalette.ts->symbol:src/renderer/components/boardMarkPalette.ts#BOARD_MARKS",
+      "source": "file:src/renderer/components/boardMarkPalette.ts",
+      "target": "symbol:src/renderer/components/boardMarkPalette.ts#BOARD_MARKS",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/components/boardMarkPalette.ts->symbol:src/renderer/components/boardMarkPalette.ts#BoardMark",
+      "source": "file:src/renderer/components/boardMarkPalette.ts",
+      "target": "symbol:src/renderer/components/boardMarkPalette.ts#BoardMark",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/components/boardMarkPalette.ts->symbol:src/renderer/components/boardMarkPalette.ts#BoardMarkId",
+      "source": "file:src/renderer/components/boardMarkPalette.ts",
+      "target": "symbol:src/renderer/components/boardMarkPalette.ts#BoardMarkId",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/components/boardMarkPalette.ts->symbol:src/renderer/components/boardMarkPalette.ts#BoardMarkShape",
+      "source": "file:src/renderer/components/boardMarkPalette.ts",
+      "target": "symbol:src/renderer/components/boardMarkPalette.ts#BoardMarkShape",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/components/boardMarkPalette.ts->symbol:src/renderer/components/boardMarkPalette.ts#BoardMarkSlot",
+      "source": "file:src/renderer/components/boardMarkPalette.ts",
+      "target": "symbol:src/renderer/components/boardMarkPalette.ts#BoardMarkSlot",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/components/boardMarkPalette.ts->symbol:src/renderer/components/boardMarkPalette.ts#PINNED_BACK_TINT",
+      "source": "file:src/renderer/components/boardMarkPalette.ts",
+      "target": "symbol:src/renderer/components/boardMarkPalette.ts#PINNED_BACK_TINT",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/components/boardMarkPalette.ts->symbol:src/renderer/components/boardMarkPalette.ts#RESOLVE_RIM_COLORS",
+      "source": "file:src/renderer/components/boardMarkPalette.ts",
+      "target": "symbol:src/renderer/components/boardMarkPalette.ts#RESOLVE_RIM_COLORS",
+      "kind": "exports"
+    },
+    {
       "id": "exports:src/renderer/components/boardMatchImpact.ts->symbol:src/renderer/components/boardMatchImpact.ts#beginMatchImpact",
       "source": "file:src/renderer/components/boardMatchImpact.ts",
       "target": "symbol:src/renderer/components/boardMatchImpact.ts#beginMatchImpact",
@@ -112157,6 +112528,18 @@
       "id": "exports:src/renderer/components/ElementCardBack.tsx->symbol:src/renderer/components/ElementCardBack.tsx#prewarmElementCardTextures",
       "source": "file:src/renderer/components/ElementCardBack.tsx",
       "target": "symbol:src/renderer/components/ElementCardBack.tsx#prewarmElementCardTextures",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/components/elementCardBackPalette.ts->symbol:src/renderer/components/elementCardBackPalette.ts#ELEMENT_CARD_BACK_BASE",
+      "source": "file:src/renderer/components/elementCardBackPalette.ts",
+      "target": "symbol:src/renderer/components/elementCardBackPalette.ts#ELEMENT_CARD_BACK_BASE",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/components/elementCardBackPalette.ts->symbol:src/renderer/components/elementCardBackPalette.ts#ELEMENT_CARD_BACK_RUNE_INK",
+      "source": "file:src/renderer/components/elementCardBackPalette.ts",
+      "target": "symbol:src/renderer/components/elementCardBackPalette.ts#ELEMENT_CARD_BACK_RUNE_INK",
       "kind": "exports"
     },
     {
@@ -113423,6 +113806,12 @@
       "id": "exports:src/renderer/components/PairProximityHintPlane.tsx->symbol:src/renderer/components/PairProximityHintPlane.tsx#PairProximityHintPlane",
       "source": "file:src/renderer/components/PairProximityHintPlane.tsx",
       "target": "symbol:src/renderer/components/PairProximityHintPlane.tsx#PairProximityHintPlane",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/components/PinnedCardMark.tsx->symbol:src/renderer/components/PinnedCardMark.tsx#PinnedCardMark",
+      "source": "file:src/renderer/components/PinnedCardMark.tsx",
+      "target": "symbol:src/renderer/components/PinnedCardMark.tsx#PinnedCardMark",
       "kind": "exports"
     },
     {
@@ -116612,6 +117001,12 @@
       "kind": "exports"
     },
     {
+      "id": "exports:src/renderer/components/tileBoardRimGeometry.ts->symbol:src/renderer/components/tileBoardRimGeometry.ts#getSharedAnchorSquareGeometry",
+      "source": "file:src/renderer/components/tileBoardRimGeometry.ts",
+      "target": "symbol:src/renderer/components/tileBoardRimGeometry.ts#getSharedAnchorSquareGeometry",
+      "kind": "exports"
+    },
+    {
       "id": "exports:src/renderer/components/tileBoardRimGeometry.ts->symbol:src/renderer/components/tileBoardRimGeometry.ts#getSharedCurseRingGeometry",
       "source": "file:src/renderer/components/tileBoardRimGeometry.ts",
       "target": "symbol:src/renderer/components/tileBoardRimGeometry.ts#getSharedCurseRingGeometry",
@@ -116651,6 +117046,12 @@
       "id": "exports:src/renderer/components/tileBoardRimGeometry.ts->symbol:src/renderer/components/tileBoardRimGeometry.ts#getSharedResolvingCrispRingGeometry",
       "source": "file:src/renderer/components/tileBoardRimGeometry.ts",
       "target": "symbol:src/renderer/components/tileBoardRimGeometry.ts#getSharedResolvingCrispRingGeometry",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/components/tileBoardRimGeometry.ts->symbol:src/renderer/components/tileBoardRimGeometry.ts#getSharedWardTriangleGeometry",
+      "source": "file:src/renderer/components/tileBoardRimGeometry.ts",
+      "target": "symbol:src/renderer/components/tileBoardRimGeometry.ts#getSharedWardTriangleGeometry",
       "kind": "exports"
     },
     {
@@ -124292,6 +124693,24 @@
       "kind": "exports"
     },
     {
+      "id": "exports:src/shared/color-vision.ts->symbol:src/shared/color-vision.ts#ciede2000",
+      "source": "file:src/shared/color-vision.ts",
+      "target": "symbol:src/shared/color-vision.ts#ciede2000",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/color-vision.ts->symbol:src/shared/color-vision.ts#ciede2000Lab",
+      "source": "file:src/shared/color-vision.ts",
+      "target": "symbol:src/shared/color-vision.ts#ciede2000Lab",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/color-vision.ts->symbol:src/shared/color-vision.ts#ciede2000UnderVision",
+      "source": "file:src/shared/color-vision.ts",
+      "target": "symbol:src/shared/color-vision.ts#ciede2000UnderVision",
+      "kind": "exports"
+    },
+    {
       "id": "exports:src/shared/color-vision.ts->symbol:src/shared/color-vision.ts#COLOR_VISION_KINDS",
       "source": "file:src/shared/color-vision.ts",
       "target": "symbol:src/shared/color-vision.ts#COLOR_VISION_KINDS",
@@ -124310,6 +124729,12 @@
       "kind": "exports"
     },
     {
+      "id": "exports:src/shared/color-vision.ts->symbol:src/shared/color-vision.ts#compositeOver",
+      "source": "file:src/shared/color-vision.ts",
+      "target": "symbol:src/shared/color-vision.ts#compositeOver",
+      "kind": "exports"
+    },
+    {
       "id": "exports:src/shared/color-vision.ts->symbol:src/shared/color-vision.ts#ConfusablePair",
       "source": "file:src/shared/color-vision.ts",
       "target": "symbol:src/shared/color-vision.ts#ConfusablePair",
@@ -124325,6 +124750,24 @@
       "id": "exports:src/shared/color-vision.ts->symbol:src/shared/color-vision.ts#hexToRgb",
       "source": "file:src/shared/color-vision.ts",
       "target": "symbol:src/shared/color-vision.ts#hexToRgb",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/color-vision.ts->symbol:src/shared/color-vision.ts#Lab",
+      "source": "file:src/shared/color-vision.ts",
+      "target": "symbol:src/shared/color-vision.ts#Lab",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/color-vision.ts->symbol:src/shared/color-vision.ts#MACHADO_2009_MATRICES",
+      "source": "file:src/shared/color-vision.ts",
+      "target": "symbol:src/shared/color-vision.ts#MACHADO_2009_MATRICES",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/color-vision.ts->symbol:src/shared/color-vision.ts#relativeLuminance",
+      "source": "file:src/shared/color-vision.ts",
+      "target": "symbol:src/shared/color-vision.ts#relativeLuminance",
       "kind": "exports"
     },
     {
@@ -124349,6 +124792,18 @@
       "id": "exports:src/shared/color-vision.ts->symbol:src/shared/color-vision.ts#simulateColorVision",
       "source": "file:src/shared/color-vision.ts",
       "target": "symbol:src/shared/color-vision.ts#simulateColorVision",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/color-vision.ts->symbol:src/shared/color-vision.ts#simulateColorVisionMachado",
+      "source": "file:src/shared/color-vision.ts",
+      "target": "symbol:src/shared/color-vision.ts#simulateColorVisionMachado",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/color-vision.ts->symbol:src/shared/color-vision.ts#wcagContrast",
+      "source": "file:src/shared/color-vision.ts",
+      "target": "symbol:src/shared/color-vision.ts#wcagContrast",
       "kind": "exports"
     },
     {
@@ -147540,6 +147995,24 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/renderer/components/boardMarkPalette.ts->src/renderer/components/findableMarkerColor.ts",
+      "source": "file:src/renderer/components/boardMarkPalette.ts",
+      "target": "file:src/renderer/components/findableMarkerColor.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/boardMarkPalette.ts->src/renderer/components/tileBoardReadability.ts",
+      "source": "file:src/renderer/components/boardMarkPalette.ts",
+      "target": "file:src/renderer/components/tileBoardReadability.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/boardMarkPalette.ts->src/renderer/styles/theme.ts",
+      "source": "file:src/renderer/components/boardMarkPalette.ts",
+      "target": "file:src/renderer/styles/theme.ts",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/renderer/components/boardMatchImpact.test.ts->src/renderer/components/boardMatchImpact.ts",
       "source": "file:src/renderer/components/boardMatchImpact.test.ts",
       "target": "file:src/renderer/components/boardMatchImpact.ts",
@@ -148722,6 +149195,78 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/renderer/components/colourClarity.test.ts->src/renderer/components/boardMarkPalette.ts",
+      "source": "file:src/renderer/components/colourClarity.test.ts",
+      "target": "file:src/renderer/components/boardMarkPalette.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/colourClarity.test.ts->src/renderer/components/cardBackInk.ts",
+      "source": "file:src/renderer/components/colourClarity.test.ts",
+      "target": "file:src/renderer/components/cardBackInk.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/colourClarity.test.ts->src/renderer/components/elementCardBackPalette.ts",
+      "source": "file:src/renderer/components/colourClarity.test.ts",
+      "target": "file:src/renderer/components/elementCardBackPalette.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/colourClarity.test.ts->src/renderer/components/findableMarkerColor.ts",
+      "source": "file:src/renderer/components/colourClarity.test.ts",
+      "target": "file:src/renderer/components/findableMarkerColor.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/colourClarity.test.ts->src/renderer/components/seenCardMarkLayout.ts",
+      "source": "file:src/renderer/components/colourClarity.test.ts",
+      "target": "file:src/renderer/components/seenCardMarkLayout.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/colourClarity.test.ts->src/renderer/components/tileBoardReadability.ts",
+      "source": "file:src/renderer/components/colourClarity.test.ts",
+      "target": "file:src/renderer/components/tileBoardReadability.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/colourClarity.test.ts->src/renderer/components/tileBoardRimGeometry.ts",
+      "source": "file:src/renderer/components/colourClarity.test.ts",
+      "target": "file:src/renderer/components/tileBoardRimGeometry.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/colourClarity.test.ts->src/renderer/styles/theme.ts",
+      "source": "file:src/renderer/components/colourClarity.test.ts",
+      "target": "file:src/renderer/styles/theme.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/colourClarity.test.ts->src/shared/color-vision.ts",
+      "source": "file:src/renderer/components/colourClarity.test.ts",
+      "target": "file:src/shared/color-vision.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/colourClarity.test.ts->src/shared/contracts.ts",
+      "source": "file:src/renderer/components/colourClarity.test.ts",
+      "target": "file:src/shared/contracts.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/colourClarity.test.ts->src/shared/tile-suit-rules.ts",
+      "source": "file:src/renderer/components/colourClarity.test.ts",
+      "target": "file:src/shared/tile-suit-rules.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/colourClarity.test.ts->src/shared/tile-trait-rules.ts",
+      "source": "file:src/renderer/components/colourClarity.test.ts",
+      "target": "file:src/shared/tile-trait-rules.ts",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/renderer/components/DescentMap.tsx->src/renderer/components/descentMapModel.ts",
       "source": "file:src/renderer/components/DescentMap.tsx",
       "target": "file:src/renderer/components/descentMapModel.ts",
@@ -148866,6 +149411,12 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/renderer/components/ElementCardBack.tsx->src/renderer/components/elementCardBackPalette.ts",
+      "source": "file:src/renderer/components/ElementCardBack.tsx",
+      "target": "file:src/renderer/components/elementCardBackPalette.ts",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/renderer/components/ElementCardBack.tsx->src/renderer/components/tileBoardPick.ts",
       "source": "file:src/renderer/components/ElementCardBack.tsx",
       "target": "file:src/renderer/components/tileBoardPick.ts",
@@ -148887,6 +149438,12 @@
       "id": "imports:src/renderer/components/ElementCardBack.tsx->src/shared/tile-suit-rules.ts",
       "source": "file:src/renderer/components/ElementCardBack.tsx",
       "target": "file:src/shared/tile-suit-rules.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/elementCardBackPalette.ts->src/shared/contracts.ts",
+      "source": "file:src/renderer/components/elementCardBackPalette.ts",
+      "target": "file:src/shared/contracts.ts",
       "kind": "imports"
     },
     {
@@ -152106,6 +152663,30 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/renderer/components/PinnedCardMark.tsx->src/renderer/components/boardMarkPalette.ts",
+      "source": "file:src/renderer/components/PinnedCardMark.tsx",
+      "target": "file:src/renderer/components/boardMarkPalette.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/PinnedCardMark.tsx->src/renderer/components/seenCardMarkLayout.ts",
+      "source": "file:src/renderer/components/PinnedCardMark.tsx",
+      "target": "file:src/renderer/components/seenCardMarkLayout.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/PinnedCardMark.tsx->src/renderer/components/tileBoardPick.ts",
+      "source": "file:src/renderer/components/PinnedCardMark.tsx",
+      "target": "file:src/renderer/components/tileBoardPick.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/PinnedCardMark.tsx->src/renderer/components/tileBoardStageLayers.ts",
+      "source": "file:src/renderer/components/PinnedCardMark.tsx",
+      "target": "file:src/renderer/components/tileBoardStageLayers.ts",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/renderer/components/PlasmaRail.tsx->src/renderer/components/plasmaRailLook.ts",
       "source": "file:src/renderer/components/PlasmaRail.tsx",
       "target": "file:src/renderer/components/plasmaRailLook.ts",
@@ -154974,6 +155555,12 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/renderer/components/TileBezel.tsx->src/renderer/components/PinnedCardMark.tsx",
+      "source": "file:src/renderer/components/TileBezel.tsx",
+      "target": "file:src/renderer/components/PinnedCardMark.tsx",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/renderer/components/TileBezel.tsx->src/renderer/components/realmTileMarkKey.ts",
       "source": "file:src/renderer/components/TileBezel.tsx",
       "target": "file:src/renderer/components/realmTileMarkKey.ts",
@@ -155550,6 +156137,12 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/renderer/components/tileBoardCardTint.ts->src/renderer/components/boardMarkPalette.ts",
+      "source": "file:src/renderer/components/tileBoardCardTint.ts",
+      "target": "file:src/renderer/components/boardMarkPalette.ts",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/renderer/components/tileBoardCardTint.ts->src/renderer/components/findableMarkerColor.ts",
       "source": "file:src/renderer/components/tileBoardCardTint.ts",
       "target": "file:src/renderer/components/findableMarkerColor.ts",
@@ -155799,6 +156392,12 @@
       "id": "imports:src/renderer/components/tileBoardDomTelemetry.ts->src/shared/trait-opportunities.ts",
       "source": "file:src/renderer/components/tileBoardDomTelemetry.ts",
       "target": "file:src/shared/trait-opportunities.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/TileBoardEffectOverlays.tsx->src/renderer/components/boardMarkPalette.ts",
+      "source": "file:src/renderer/components/TileBoardEffectOverlays.tsx",
+      "target": "file:src/renderer/components/boardMarkPalette.ts",
       "kind": "imports"
     },
     {
@@ -156288,6 +156887,12 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/renderer/components/tileBoardInitialCardTint.ts->src/renderer/components/boardMarkPalette.ts",
+      "source": "file:src/renderer/components/tileBoardInitialCardTint.ts",
+      "target": "file:src/renderer/components/boardMarkPalette.ts",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/renderer/components/tileBoardInitialCardTint.ts->src/renderer/components/tileResolvingSelection.ts",
       "source": "file:src/renderer/components/tileBoardInitialCardTint.ts",
       "target": "file:src/renderer/components/tileResolvingSelection.ts",
@@ -156696,6 +157301,12 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/renderer/components/TileBoardReadabilityMarkers.tsx->src/renderer/components/boardMarkPalette.ts",
+      "source": "file:src/renderer/components/TileBoardReadabilityMarkers.tsx",
+      "target": "file:src/renderer/components/boardMarkPalette.ts",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/renderer/components/TileBoardReadabilityMarkers.tsx->src/renderer/components/tileBoardPick.ts",
       "source": "file:src/renderer/components/TileBoardReadabilityMarkers.tsx",
       "target": "file:src/renderer/components/tileBoardPick.ts",
@@ -156705,6 +157316,12 @@
       "id": "imports:src/renderer/components/TileBoardReadabilityMarkers.tsx->src/renderer/components/tileBoardReadability.ts",
       "source": "file:src/renderer/components/TileBoardReadabilityMarkers.tsx",
       "target": "file:src/renderer/components/tileBoardReadability.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/TileBoardReadabilityMarkers.tsx->src/renderer/components/tileBoardRimGeometry.ts",
+      "source": "file:src/renderer/components/TileBoardReadabilityMarkers.tsx",
+      "target": "file:src/renderer/components/tileBoardRimGeometry.ts",
       "kind": "imports"
     },
     {
@@ -184892,6 +185509,12 @@
       "kind": "tested_by"
     },
     {
+      "id": "tested_by:src/renderer/components/boardMarkPalette.ts->file:src/renderer/components/colourClarity.test.ts",
+      "source": "file:src/renderer/components/boardMarkPalette.ts",
+      "target": "file:src/renderer/components/colourClarity.test.ts",
+      "kind": "tested_by"
+    },
+    {
       "id": "tested_by:src/renderer/components/boardMatchImpact.ts->file:src/renderer/components/boardGroupArcs.test.ts",
       "source": "file:src/renderer/components/boardMatchImpact.ts",
       "target": "file:src/renderer/components/boardGroupArcs.test.ts",
@@ -184985,6 +185608,12 @@
       "id": "tested_by:src/renderer/components/cardBackInk.ts->file:src/renderer/components/cardBackInk.test.ts",
       "source": "file:src/renderer/components/cardBackInk.ts",
       "target": "file:src/renderer/components/cardBackInk.test.ts",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:src/renderer/components/cardBackInk.ts->file:src/renderer/components/colourClarity.test.ts",
+      "source": "file:src/renderer/components/cardBackInk.ts",
+      "target": "file:src/renderer/components/colourClarity.test.ts",
       "kind": "tested_by"
     },
     {
@@ -185150,6 +185779,12 @@
       "kind": "tested_by"
     },
     {
+      "id": "tested_by:src/renderer/components/elementCardBackPalette.ts->file:src/renderer/components/colourClarity.test.ts",
+      "source": "file:src/renderer/components/elementCardBackPalette.ts",
+      "target": "file:src/renderer/components/colourClarity.test.ts",
+      "kind": "tested_by"
+    },
+    {
       "id": "tested_by:src/renderer/components/ElementCastGuide.tsx->file:src/renderer/components/ElementCastGuide.test.tsx",
       "source": "file:src/renderer/components/ElementCastGuide.tsx",
       "target": "file:src/renderer/components/ElementCastGuide.test.tsx",
@@ -185213,6 +185848,12 @@
       "id": "tested_by:src/renderer/components/EvolutionGlyph.tsx->file:src/renderer/components/EvolutionGlyph.test.tsx",
       "source": "file:src/renderer/components/EvolutionGlyph.tsx",
       "target": "file:src/renderer/components/EvolutionGlyph.test.tsx",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:src/renderer/components/findableMarkerColor.ts->file:src/renderer/components/colourClarity.test.ts",
+      "source": "file:src/renderer/components/findableMarkerColor.ts",
+      "target": "file:src/renderer/components/colourClarity.test.ts",
       "kind": "tested_by"
     },
     {
@@ -185876,6 +186517,12 @@
       "kind": "tested_by"
     },
     {
+      "id": "tested_by:src/renderer/components/seenCardMarkLayout.ts->file:src/renderer/components/colourClarity.test.ts",
+      "source": "file:src/renderer/components/seenCardMarkLayout.ts",
+      "target": "file:src/renderer/components/colourClarity.test.ts",
+      "kind": "tested_by"
+    },
+    {
       "id": "tested_by:src/renderer/components/seenCardMarkLayout.ts->file:src/renderer/components/seenCardMarkLayout.test.ts",
       "source": "file:src/renderer/components/seenCardMarkLayout.ts",
       "target": "file:src/renderer/components/seenCardMarkLayout.test.ts",
@@ -186170,6 +186817,12 @@
       "kind": "tested_by"
     },
     {
+      "id": "tested_by:src/renderer/components/tileBoardReadability.ts->file:src/renderer/components/colourClarity.test.ts",
+      "source": "file:src/renderer/components/tileBoardReadability.ts",
+      "target": "file:src/renderer/components/colourClarity.test.ts",
+      "kind": "tested_by"
+    },
+    {
       "id": "tested_by:src/renderer/components/tileBoardReadability.ts->file:src/renderer/components/tileBoardReadability.test.ts",
       "source": "file:src/renderer/components/tileBoardReadability.ts",
       "target": "file:src/renderer/components/tileBoardReadability.test.ts",
@@ -186191,6 +186844,12 @@
       "id": "tested_by:src/renderer/components/tileBoardResponsiveLayout.ts->file:src/renderer/components/tileBoardTransform.test.ts",
       "source": "file:src/renderer/components/tileBoardResponsiveLayout.ts",
       "target": "file:src/renderer/components/tileBoardTransform.test.ts",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:src/renderer/components/tileBoardRimGeometry.ts->file:src/renderer/components/colourClarity.test.ts",
+      "source": "file:src/renderer/components/tileBoardRimGeometry.ts",
+      "target": "file:src/renderer/components/colourClarity.test.ts",
       "kind": "tested_by"
     },
     {
@@ -187532,6 +188191,12 @@
       "kind": "tested_by"
     },
     {
+      "id": "tested_by:src/renderer/styles/theme.ts->file:src/renderer/components/colourClarity.test.ts",
+      "source": "file:src/renderer/styles/theme.ts",
+      "target": "file:src/renderer/components/colourClarity.test.ts",
+      "kind": "tested_by"
+    },
+    {
       "id": "tested_by:src/renderer/styles/theme.ts->file:src/renderer/components/tileBoardGlowVisualState.test.ts",
       "source": "file:src/renderer/styles/theme.ts",
       "target": "file:src/renderer/components/tileBoardGlowVisualState.test.ts",
@@ -188402,6 +189067,12 @@
       "kind": "tested_by"
     },
     {
+      "id": "tested_by:src/shared/color-vision.ts->file:src/renderer/components/colourClarity.test.ts",
+      "source": "file:src/shared/color-vision.ts",
+      "target": "file:src/renderer/components/colourClarity.test.ts",
+      "kind": "tested_by"
+    },
+    {
       "id": "tested_by:src/shared/color-vision.ts->file:src/renderer/components/tileBoardReadability.test.ts",
       "source": "file:src/shared/color-vision.ts",
       "target": "file:src/renderer/components/tileBoardReadability.test.ts",
@@ -188669,6 +189340,12 @@
       "id": "tested_by:src/shared/contracts.ts->file:src/renderer/components/colossusStoneLayout.test.ts",
       "source": "file:src/shared/contracts.ts",
       "target": "file:src/renderer/components/colossusStoneLayout.test.ts",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:src/shared/contracts.ts->file:src/renderer/components/colourClarity.test.ts",
+      "source": "file:src/shared/contracts.ts",
+      "target": "file:src/renderer/components/colourClarity.test.ts",
       "kind": "tested_by"
     },
     {
@@ -195602,6 +196279,12 @@
       "kind": "tested_by"
     },
     {
+      "id": "tested_by:src/shared/tile-suit-rules.ts->file:src/renderer/components/colourClarity.test.ts",
+      "source": "file:src/shared/tile-suit-rules.ts",
+      "target": "file:src/renderer/components/colourClarity.test.ts",
+      "kind": "tested_by"
+    },
+    {
       "id": "tested_by:src/shared/tile-suit-rules.ts->file:src/renderer/components/RunShell.test.tsx",
       "source": "file:src/shared/tile-suit-rules.ts",
       "target": "file:src/renderer/components/RunShell.test.tsx",
@@ -195701,6 +196384,12 @@
       "id": "tested_by:src/shared/tile-trait-marks.ts->file:src/shared/tile-trait-marks.test.ts",
       "source": "file:src/shared/tile-trait-marks.ts",
       "target": "file:src/shared/tile-trait-marks.test.ts",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:src/shared/tile-trait-rules.ts->file:src/renderer/components/colourClarity.test.ts",
+      "source": "file:src/shared/tile-trait-rules.ts",
+      "target": "file:src/renderer/components/colourClarity.test.ts",
       "kind": "tested_by"
     },
     {

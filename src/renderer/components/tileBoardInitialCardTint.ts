@@ -1,5 +1,6 @@
 import type { Tile } from '../../shared/contracts';
 import type { ResolvingSelectionState } from './tileResolvingSelection';
+import { PINNED_BACK_TINT } from './boardMarkPalette';
 
 export const initialTileBoardCardTint = ({
     faceUp,
@@ -13,7 +14,7 @@ export const initialTileBoardCardTint = ({
     tile: Tile;
 }): string => {
     if (isPinned && tile.state === 'hidden') {
-        return '#d4b870';
+        return PINNED_BACK_TINT;
     }
 
     if (resolvingSelection === 'mismatch' && faceUp) {

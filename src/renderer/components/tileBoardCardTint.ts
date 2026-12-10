@@ -4,6 +4,7 @@ import { RENDERER_THEME } from '../styles/theme';
 import { GAMEPLAY_BOARD_VISUALS } from './gameplayVisualConfig';
 import type { ResolvingSelectionState } from './tileResolvingSelection';
 import { FINDABLE_BACK_TINT } from './findableMarkerColor';
+import { PINNED_BACK_TINT } from './boardMarkPalette';
 
 /** FX-006 / HOVER_DOM_WEBGL_TOKENS: border emphasis -> warm tint lerp. */
 const HOVER_RIM_TINT = new Color('#fff0d4');
@@ -11,7 +12,7 @@ const HOVER_RIM_TINT_LERP = 0.2;
 /** Matched face tint on `low` only; medium+ relies on the edge shader and neutral card albedo. */
 const MATCH_FACE_GLOW = new Color('#b8f0d0');
 /** CARD-018: warm pin read blended on top of resolving face tints. */
-const PIN_STACK_TINT = new Color('#d4b870');
+const PIN_STACK_TINT = new Color(PINNED_BACK_TINT);
 const PRESENTATION_N_BACK_TINT = new Color(RENDERER_THEME.colors.cyanBright);
 const PRESENTATION_WIDE_RECALL_TINT = new Color('#c5c0d8');
 const fallbackScratchColor = new Color();
@@ -52,7 +53,7 @@ export const applyTileBoardCardTint = (
 
     target.set('#ffffff');
     if (hiddenPinned) {
-        target.set('#d4b870');
+        target.set(PINNED_BACK_TINT);
     } else if (nonPickableBack) {
         target.set('#9a94a3');
     } else if (!faceUp && tile.state === 'hidden' && tile.findableKind != null) {

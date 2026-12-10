@@ -32,6 +32,31 @@ export const getSharedFindableCornerRingGeometry = (): RingGeometry => {
     return findableCornerRingSingleton;
 };
 
+let wardTriangleSingleton: RingGeometry | null = null;
+let anchorSquareSingleton: RingGeometry | null = null;
+
+/**
+ * Colour clarity (2026-12-10): the spotlight's ward, the anchor's mark, a clump read and a pickup's
+ * ring share the back's upper-left corner, and as plain rings only their colour told them apart
+ * (ward red vs clump mint, anchor teal vs clump mint dE00 3 for a tritanope). The ward is now a
+ * triangle pointing down (the ember rune points up), and the anchor a square; the round ring stays with the clump read
+ * and the pickups. Sized so each outline covers about the round ring's area.
+ */
+export const getSharedWardTriangleGeometry = (): RingGeometry => {
+    if (!wardTriangleSingleton) {
+        // Point down: an upright outline would echo the ember rune's triangle on the same back.
+        wardTriangleSingleton = new RingGeometry(0.026, 0.046, 3, 1, -Math.PI / 2);
+    }
+    return wardTriangleSingleton;
+};
+
+export const getSharedAnchorSquareGeometry = (): RingGeometry => {
+    if (!anchorSquareSingleton) {
+        anchorSquareSingleton = new RingGeometry(0.022, 0.038, 4, 1, Math.PI / 4);
+    }
+    return anchorSquareSingleton;
+};
+
 export const getSharedFindableShardGlyphGeometry = (): RingGeometry => {
     if (!findableShardGlyphSingleton) {
         findableShardGlyphSingleton = new RingGeometry(0.006, 0.016, 4);

@@ -53,7 +53,6 @@
         "src/shared/chain-rung-value-rules.ts chainRungPairs",
         "src/shared/chain-tier-rules.ts chainCanBreakChunk",
         "src/shared/challenge-progression.ts getChallengeModeMotivationSummary",
-        "src/shared/color-vision.ts rgbToHex",
         "src/shared/combo-heat-perks.ts nextComboHeatPerkAt",
         "src/shared/content-security-policy.ts policyAllowsDevServer",
         "src/shared/cosmetics.ts getEquippedCardTheme",

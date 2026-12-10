@@ -1,5 +1,5 @@
 import type { RefCallback, RefObject } from 'react';
-import { getCardAuraGeometry } from './tileBoardRimGeometry';
+import { getCardAuraGeometry, getSharedWardTriangleGeometry } from './tileBoardRimGeometry';
 import {
     DoubleSide,
     type BufferGeometry,
@@ -14,6 +14,7 @@ import type { GraphicsQualityPreset, Tile } from '../../shared/contracts';
 import { RENDERER_THEME } from '../styles/theme';
 import { PairProximityHintPlane } from './PairProximityHintPlane';
 import { noopMeshRaycast } from './tileBoardPick';
+import { BOARD_MARKS } from './boardMarkPalette';
 import { CARD_PLANE_HEIGHT, CARD_PLANE_WIDTH } from './tileShatter';
 
 const CARD_WIDTH = CARD_PLANE_WIDTH;
@@ -100,13 +101,13 @@ export const TileBoardEffectOverlays = ({
         ) : null}
         {spotlightWardHighlight ? (
             <mesh
-                geometry={findableCornerRingGeometry}
+                geometry={getSharedWardTriangleGeometry()}
                 position={[-CARD_WIDTH * 0.36, CARD_HEIGHT * 0.4, faceZ + 0.018]}
                 raycast={noopMeshRaycast}
                 renderOrder={9}
             >
                 <meshBasicMaterial
-                    color="#ff7a6a"
+                    color={BOARD_MARKS.spotlightWard.color}
                     depthTest
                     depthWrite={false}
                     opacity={0.9}
@@ -125,7 +126,7 @@ export const TileBoardEffectOverlays = ({
                 renderOrder={9}
             >
                 <meshBasicMaterial
-                    color="#5ee0c8"
+                    color={BOARD_MARKS.spotlightBounty.color}
                     depthTest
                     depthWrite={false}
                     opacity={0.9}
@@ -144,7 +145,7 @@ export const TileBoardEffectOverlays = ({
                 renderOrder={9}
             >
                 <meshBasicMaterial
-                    color="#c65a28"
+                    color={BOARD_MARKS.stickyLock.color}
                     depthTest
                     depthWrite={false}
                     opacity={0.87}
