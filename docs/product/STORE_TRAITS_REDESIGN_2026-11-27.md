@@ -1450,3 +1450,301 @@ yarn soak --ablate-store --arms=none,normal,banned --seeds=400 --jobs=6 --seed-b
 
 The pooled rows fold both `--json` files per seed and player: `floorsCleared` of `banned` minus `normal`, then the
 bootstrap over 800 pairs.
+
+## Rules 121: the loom relics, uncommons that bend a pair or show one, 2026-12-09
+
+The shelf-dilution study ends by asking new relics to stay out of the common bucket. Rules 121 (`GAME_RULES_VERSION`
+121) adds a family, `loom` (`src/shared/relic-pool-loom.ts`), of three uncommons, each with an effect the board shows:
+
+- **Kinship Knot** (lives). Once a floor, on a floor with no match rule, two cards of one element match although their
+  pictures differ. Their two old partners become a pair (the Element pairs re-key, `rekeyElementPair`) and light until
+  the next flip. It asks which card to guess with: one of the first card's element.
+- **Pendulum** (knowledge). Every third card turned on a floor lights its partner until the next flip, four times a
+  floor. It asks which card to turn on the beat: one whose partner is not known.
+- **Surveyor's Chain** (knowledge). A match whose two cards share a row or a column lights the face-down cards between
+  them until the next flip (a turn of two cards; a Triples three has no one line). It asks which known pair to take
+  first: the one with the most unknown cards between.
+
+Rejected before building: more free-miss relics (Plumb Line and Scout's Cord failed R9: misses are rare early), cards
+that move, random or periodic lights, pop and gold relics. Each relic is gated on the rules version and on being ready
+and held (`poolRelicLive`). The Knot's re-key is a new seam (`kinPairs` in `relic-pool-hooks.ts`, read by
+`tilesMatchOnBoard` in the turn and the flip).
+
+**Decision rule, fixed before the 400-seed numbers were read.** A relic ships only if it passes every bar of the brief:
+
+- **R7:** pooled over both players and both bases (1,600 pairs), the gifted gain's 95% interval is above zero. Per-player
+  results are reported, as for the Lodestone, the Bellows and the Spade.
+- **R9:** for both players, the median payback is at most 2 floors.
+- **Lives:** a lives relic's pooled gifted gain must be at least Deep Pockets' and Mend Thread's from the same runs.
+- **Store gain:** readied, the store's gain stays inside the 27-relic shelf's interval (average +4.77 [4.26, 5.27],
+  careful +9.37 [8.38, 10.35], pooled over both bases). Because rules 121 reseeds every floor, the 27-relic shelf is also
+  measured at 121 and the paired difference is reported.
+- **Pick share:** per player, pooled over both bases, between 1/(2N) and 25%. Either player under 1/(2N) fails it, the
+  reading the four gold relics were held to at rules 116.
+
+One retune per relic was allowed, on base 31337 only, from a 100-seed probe. Base 1000003 was left for confirmation.
+
+**The probe and the one retune** (100 seeds, base 31337 only):
+- **Pendulum:** passed R7 and R9 as built.
+- **Surveyor's Chain:** gained nothing (-1.03 pooled). Its 19 invariant violations were a real bug: it fired on a Triples three, whose three cards have no one line. The rule now answers only a turn of two cards. That is a fix, not a retune.
+- **Kinship Knot:** gained floors (+2.23) but paid back in a median 5 floors. Its one retune was a soak player that spends the tie early, opening on an unknown card that has a kin to tie to. It lowered the gain to +0.63 and still paid back in 4-5 floors, so it was reverted.
+- **The Knot's invariant:** its one violation was a false positive. A pop took the two re-keyed partners, then a Spiral ring sealed and dealt fresh cards into their cells. The invariant now accepts a tied pair left with two cards or with none, never with one.
+
+**Relic value** (`yarn soak --relic-value --include-held --relics=kinship_knot,pendulum,surveyors_chain,deep_pockets,mend_thread --choice=off`, 400 paired seeds, cap 60, floors gained when gifted at the first stop with the store off; base 31337 / base 1000003 / pooled; store off: average 12.36 / 11.77 floors, careful 19.61 / 19.07; 0 invariant violations in 9,600 runs):
+
+| Relic | informed-average | informed-careful | Both players | R9 median payback (paid) |
+|---|---|---|---|---|
+| Kinship Knot | +1.58 [1.07, 2.09] / +2.42 [1.90, 2.92] / +2.00 [1.64, 2.35] | +3.57 [2.36, 4.78] / +3.54 [2.34, 4.79] / +3.55 [2.72, 4.41] | +2.57 / +2.98 / **+2.77 [2.32, 3.25]** | 5 / 5 floors (82-90%): **fail** |
+| Pendulum | +2.48 [1.88, 3.10] / +3.37 [2.72, 4.01] / +2.92 [2.48, 3.38] | +7.35 [5.80, 8.87] / +7.91 [6.43, 9.34] / +7.63 [6.56, 8.71] | +4.92 / +5.64 / **+5.28 [4.68, 5.87]** | 1 / 1 floor (100%): pass |
+| Surveyor's Chain | +0.00 [-0.49, 0.46] / +0.14 [-0.37, 0.66] / +0.07 [-0.28, 0.41] | -0.08 [-1.17, 1.01] / +0.97 [-0.11, 2.10] / +0.45 [-0.36, 1.24] | -0.04 / +0.56 / **+0.26 [-0.16, 0.69]** | 2 / 2 floors (97-100%): pass |
+| Deep Pockets (reference) | +0.83 / +0.87 / +0.85 [0.68, 1.03] | +1.59 / +2.12 / +1.85 [1.49, 2.25] | **+1.35 [1.15, 1.57]** | 2 / 2 |
+| Mend Thread (reference) | +0.91 / +0.97 / +0.94 [0.75, 1.13] | +1.76 / +2.26 / +2.01 [1.64, 2.41] | **+1.47 [1.26, 1.70]** | 2 / 2 |
+
+The report flags the Pendulum `dominant`. That is not one of ST-4's bars, as with the Bellows and the Loupe.
+
+**Store ablation** (`yarn soak --ablate-store --pick-shares [--ready=pendulum]`, 400 paired seeds, the two informed players; store on minus store off, floors; base 31337 / base 1000003 / pooled). The store-off arm is identical seed by seed in both shelves. The Knot and the Chain were not ablated, because each had already failed R9 or R7.
+
+| Shelf at rules 121 | informed-average | informed-careful |
+|---|---|---|
+| 27 relics (the rules-120 shelf) | +3.95 [3.30, 4.60] / +5.31 [4.57, 6.04] / +4.63 [4.13, 5.13] | +10.71 [9.19, 12.26] / +9.34 [7.96, 10.81] / +10.03 [8.96, 11.09] |
+| + Pendulum (N = 28) | +4.49 [3.78, 5.20] / +5.68 [4.96, 6.42] / +5.09 [4.57, 5.62] | +10.04 [8.59, 11.48] / +10.27 [8.73, 11.89] / +10.15 [9.07, 11.21] |
+| Paired difference, + Pendulum minus 27 (store-on floors) | +0.54 [0.09, 1.00] / +0.38 [-0.08, 0.87] / +0.46 [0.12, 0.81] | -0.67 [-1.59, 0.24] / +0.93 [0.04, 1.82] / +0.13 [-0.49, 0.78] |
+
+**Pick share** (R14, N = 28, bar 1/(2N) = 1.79%): the Pendulum takes 1.14% / 0.93% (21 of 1,839 and 17 of 1,829 first purchases) for the average player, pooled 1.04%. For the careful player it takes 0.94% / 0.83% (22 of 2,346 and 19 of 2,302), pooled 0.88%. Both players are under the bar on both bases.
+
+**Decision: no loom relic goes on the shelf; all three are built and held back. The shelf stays at 27 at rules 121** (`LOOM_POOL_READY` is empty).
+
+- **Kinship Knot: fails R9.** It is the strongest lives relic measured, about twice Deep Pockets and Mend Thread gifted, so the lives bar holds. But the tie answers a guess: a player who remembers well seldom turns two unknown cards of one element. The median payback is 5 floors for both players, and 10-18% of the gifted runs never used it.
+- **Pendulum: fails the pick-share bar only.** It gains the most floors of any relic measured since ST-4, pays back at once, and readied it keeps the store's gain. The pooled means sit inside the 27-relic shelf's interval at rules 120 for both players, and the paired difference against the 27-relic shelf at 121 is +0.46 [0.12, 0.81] (average) and +0.13 [-0.49, 0.78] (careful). But the soak's planned buyer ranks a knowledge relic behind lives, and an uncommon costs 9: it buys the Pendulum in about 1% of first purchases. The same thing holds back the four gold relics. Two of the brief's rules conflict here: new relics must be uncommon or rare, yet an uncommon knowledge relic cannot reach 1/(2N) with this buyer. That is the owner's call. The choices are to lower the bar for uncommons and rares (whose draw is 25% or 5% of places), to have the buyer weigh measured value, or to shelve the Pendulum as a common. Readying it needs only `LOOM_POOL_READY = ['pendulum']` and a hall room. The room's draft walks the floor's first two cards (no light), the third (its partner lights) and the sixth.
+- **Surveyor's Chain: fails R7.** Pooled +0.26 [-0.16, 0.69]. It fires and pays back in 2 floors. The likely reason it gains nothing (not measured) is that the cards between a match in line are mostly ones the player has already seen.
+- **Survival.** The reseed at rules 121 keeps `yarn ship:check` green, including the survival gate (`sim-survival --rates 0.1,0.15 --check`). Twelve ledger notes that quote the census gained a rules-121 line, and Stasis Anchor (uncommon, under the pick-share bar) joined Hot Streak among the relics a soak test may buy with the buyer that wants only it.
+- **Replay.** A replay hash of 8 players × 12 seeds × 24 floors at rules 116 to 120 was taken before the change and again on the final tree. Store on; no gift, and each of the six relics shipped since 117 gifted; the three new relic-ledger keys stripped. Both hashes have 35 lines and they are identical, so rules 120 and older replay unchanged.
+- **Reproduce.**
+
+  ```
+  yarn soak --relic-value --include-held --relics=kinship_knot,pendulum,surveyors_chain,deep_pockets,mend_thread --choice=off --seeds=400 --jobs=4 --seed-base=<31337|1000003> --players=informed-average,informed-careful --json=<out>.json
+  yarn soak --ablate-store --seeds=400 --jobs=4 --seed-base=<31337|1000003> --players=informed-average,informed-careful --pick-shares [--ready=pendulum] --json=<out>.json
+  ```
+
+  The pooled intervals and the paired difference are folded from the `--json` files the way the shelf-dilution section describes (`bootstrapMean`). All runs were on the final tree.
+
+## Pick share and the buyer (2026-12-10)
+
+The question: ST-4's pick-share bar asks each shelvable relic to take between 1/(2N) and 25% of first purchases in the
+store ablation. Does it fail good relics because of the soak's buyer rather than because of the relics? The planned buyer
+ranks relics by what they act on: lives, then knowledge, mistakes, gold and score. Two kinds of relic fail the bar under it:
+
+- The four gold candidates (Cornerstone, Stasis Seal, Heavy Mallet, Clean Sweep) take 1-1.7% of first purchases.
+- The Pendulum is an uncommon knowledge relic (rules 121, held back). It gains +5.28 floors when gifted and pays back in
+  1 floor, but takes about 1% of first purchases against a 1.79% bar.
+
+This is measurement only. No relic was readied and no rule changed. Every run is on **rules 121** (the loom branch,
+`d08de5fd`), with the 27-relic shelf. Main has since moved to rules 122 (a Sleeper-wake fix). These figures were not
+re-measured there.
+
+**How.**
+
+- **The value buyer.** `yarn soak --ablate-store --buyer=value` is new and measurement only (`scripts/soak-store-ablation.ts`,
+  `plannedValues` in `run-soak.ts`). It is the same planned buyer with one change: it ranks relics by a measured value
+  table (`ABLATION_BUYER_VALUES`) instead of by what they act on. Everything else is kept:
+  - the miss first when the bank is two below its cap;
+  - the blueprint's ingredients;
+  - rerolls, sells and set-asides, where "a relic it wants" means a value of at least 0.5 floors (the `useless` line of
+    `flagRelicValues`);
+  - consumables.
+
+  It is not the one-relic `value` buyer of `--relic-value`'s phase B. The default (`--buyer=category`) is byte-identical:
+  stdout and `--json` of a small ablation match the tree before the change, and the 400-seed category run on base 31337
+  reproduces the rules-121 runs seed for seed.
+- **The value table.** `yarn soak --relic-value --include-held --choice=off --seeds=200 --seed-base=777001`, per player.
+  Base 777001 lies outside the ablation's two bases, so the table is not fitted to the seeds it is tested on.
+  - A floors relic is worth its paired floors gained when gifted at the first stop with the store off. The careful
+    player's intervals are about ±1.5 floors, so the middle of its order is partly noise.
+  - A gold relic is worth the gold it earned when gifted, times the store's average floors per gold spent. That rate is
+    the category buyer's store gain over the gold it spent, on the 27-relic shelf with both test bases pooled: 4.63 floors
+    for 944 gold (0.49 per 100 gold) for the average player, and 10.02 for 1,978 (0.51) for the careful one.
+  - A score relic is worth 0.
+- **The table at a glance.**
+  - Pendulum leads both tables: 2.64 for the average player, 7.57 for the careful one.
+  - The floors relics follow at 0.34-2.20 (average; the Stasis Anchor alone at 0.00) and 0.64-4.72 (careful).
+  - The gold relics sit at 0.07-0.31 (average) and 0.10-0.55 (careful).
+  - The two tables disagree in the middle. The careful player's table ranks the Tide and Bone Hearts 4th and 6th; the
+    average player's ranks them near the bottom, and the other way round for Second Wind and the Lead Apron.
+- **A cross-check of the gold rate that was not used.** A store-on gift (`--gift-arm=normal`, new) of every gold relic
+  reads -0.29 to -2.10 floors. That is no evidence of worth: the same gift costs Deep Pockets +0.14 / -0.69 and Mend
+  Thread -0.10 / -1.93, because a gift fills a slot the buyer would have filled, and each interval is about ±1.2-2 floors.
+  The Pendulum shows how a store-off table overstates what a relic adds once the store runs: +2.64 / +7.57 store-off
+  against +0.80 / +0.99 store-on.
+- **Break-even for gold.** For a gold relic to rank at the median floors relic, the store would have to turn its gold into
+  floors at 3 to 5 times its average rate. That is 3.0x (Interest Coin) and 3.5x (Cornerstone) for the average player,
+  and 4.3x and 5.3x for the careful one.
+- **The decision rule**, fixed before the value-buyer numbers were read
+  (`/mnt/d/agent-work/memory-dungeon/2026-12-10-buyer/decision-rule.txt`):
+  1. A relic is LOW because of the buyer if it is LOW under the category buyer and within the bars under the value buyer,
+     for both players.
+  2. The value buyer counts as a fair comparison only if it is not a worse shopper. Its paired store-on floors minus the
+     category buyer's must have an upper bound above 0 for both players.
+  3. A candidate would pass under the value buyer if its share is within the bars for both players and its shelf's store
+     gain stays inside the 27-relic shelf's interval under the same buyer.
+  4. The bar measures the buyer if at least half of the category-LOW relics leave LOW under the value buyer, or the LOW
+     set changes by more than half.
+
+  The rule for gold was amended after the store-on gift and the category folds were read, and before any value-buyer
+  number. That amendment says in advance that the gold relics' LOW under the value buyer follows from the table.
+- **Runs.** 400 paired seeds on bases 31337 and 1000003, informed-average and informed-careful, store on and off, pooled
+  over both bases (800 pairs). Three category runs were reused from the rules-121 section, which played them on the same
+  tree: the 27-relic shelf on base 1000003, and + Pendulum on both bases. Thirteen were played new, each at `--jobs=6`:
+  - Five category runs. One of them re-plays the 27-relic shelf on base 31337 and matches the earlier file seed for seed.
+    They started at load 19.8-49.7, and the store-on gift ran beside all five.
+  - Eight value runs, each started below load 24 (21.7-24.0).
+- **Instrument checks.** There were 0 invariant violations in 25,600 ablation runs. The store-off arm is identical seed by
+  seed across both buyers and all four shelves. `--buyer=value` gives the same runs at `--jobs=1` and `--jobs=2`.
+
+**Store gain** (store on minus off, floors, 95% bootstrap interval; base 31337 / base 1000003 / pooled):
+
+| Buyer | Shelf | informed-average | informed-careful |
+|---|---|---|---|
+| category | 27 | +3.95 [3.30, 4.60] / +5.31 [4.57, 6.04] / **+4.63 [4.13, 5.13]** | +10.71 [9.19, 12.26] / +9.34 [7.96, 10.81] / **+10.03 [8.96, 11.09]** |
+| category | + Pendulum | +4.49 [3.78, 5.20] / +5.68 [4.96, 6.42] / **+5.09 [4.57, 5.62]** | +10.04 [8.59, 11.48] / +10.27 [8.73, 11.89] / **+10.15 [9.07, 11.21]** |
+| category | + gold four | +4.47 [3.79, 5.17] / +5.69 [4.95, 6.44] / **+5.08 [4.58, 5.59]** | +9.77 [8.30, 11.20] / +10.59 [9.03, 12.20] / **+10.18 [9.08, 11.28]** |
+| category | + all five | +4.76 [4.08, 5.50] / +5.63 [4.89, 6.40] / **+5.20 [4.68, 5.72]** | +9.79 [8.30, 11.27] / +9.81 [8.34, 11.33] / **+9.80 [8.72, 10.89]** |
+| value | 27 | +5.77 [4.88, 6.71] / +7.00 [6.16, 7.90] / **+6.39 [5.73, 7.01]** | +11.39 [9.89, 13.00] / +11.04 [9.50, 12.55] / **+11.22 [10.15, 12.35]** |
+| value | + Pendulum | +6.12 [5.21, 7.08] / +7.64 [6.81, 8.55] / **+6.88 [6.21, 7.55]** | +12.69 [11.00, 14.35] / +12.04 [10.52, 13.59] / **+12.37 [11.22, 13.50]** |
+| value | + gold four | +5.30 [4.52, 6.06] / +5.98 [5.17, 6.79] / **+5.64 [5.08, 6.25]** | +12.27 [10.55, 13.99] / +11.23 [9.63, 12.80] / **+11.75 [10.59, 12.92]** |
+| value | + all five | +6.35 [5.50, 7.21] / +6.22 [5.36, 7.07] / **+6.29 [5.69, 6.94]** | +12.31 [10.75, 13.90] / +11.82 [10.33, 13.35] / **+12.07 [10.92, 13.18]** |
+
+**Value buyer minus category buyer** (store-on floors, the same shelf and seed; base 31337 / base 1000003 / pooled):
+
+| Shelf | informed-average | informed-careful |
+|---|---|---|
+| 27 | +1.82 [0.94, 2.69] / +1.70 [0.83, 2.62] / **+1.76 [1.15, 2.38]** | +0.68 [-0.78, 2.16] / +1.70 [0.41, 2.95] / **+1.19 [0.27, 2.17]** |
+| + Pendulum | +1.63 [0.70, 2.55] / +1.96 [1.07, 2.85] / **+1.79 [1.13, 2.43]** | +2.65 [1.17, 4.15] / +1.77 [0.44, 3.12] / **+2.21 [1.24, 3.22]** |
+| + gold four | +0.82 [0.04, 1.59] / +0.29 [-0.56, 1.12] / **+0.56 [-0.01, 1.14]** | +2.50 [1.01, 4.02] / +0.65 [-0.75, 2.00] / **+1.57 [0.53, 2.60]** |
+| + all five | +1.58 [0.73, 2.40] / +0.60 [-0.30, 1.48] / **+1.09 [0.48, 1.73]** | +2.52 [0.97, 4.02] / +2.01 [0.64, 3.39] / **+2.27 [1.24, 3.31]** |
+
+**Each shelf against the 27-relic shelf, the same buyer** (store-on floors, paired by seed; pooled over both bases):
+
+| Buyer | Shelf | informed-average | informed-careful |
+|---|---|---|---|
+| category | + Pendulum | +0.46 [0.12, 0.81] | +0.13 [-0.49, 0.78] |
+| category | + gold four | +0.45 [-0.09, 1.00] | +0.15 [-0.86, 1.17] |
+| category | + all five | +0.57 [0.01, 1.11] | -0.23 [-1.23, 0.79] |
+| value | + Pendulum | +0.50 [-0.04, 1.03] | +1.15 [0.32, 2.00] |
+| value | + gold four | **-0.75 [-1.42, -0.07]** (31337 -0.47 [-1.43, 0.49], 1000003 -1.03 [-1.99, -0.11]) | +0.53 [-0.50, 1.56] |
+| value | + all five | -0.10 [-0.78, 0.59] | +0.85 [-0.30, 1.95] |
+
+**(a) Pick share on the current shelf** (N = 27, bar 1.85%; pooled over both bases; first purchases: category 3,640 /
+4,657, value 3,922 / 5,189; average / careful):
+
+| Relic | category | value | Relic | category | value |
+|---|---|---|---|---|---|
+| Deep Pockets | 9.42% / 9.92% | 6.27% / **1.56%** | Second Wind | **0.58% / 0.49%** | 6.78% / **1.68%** |
+| Gilded Chain | **1.59% / 1.29%** | **1.30% / 0.98%** | Gambler's Purse | 2.83% / 2.92% | **1.40%** / 1.98% |
+| Long Look | 4.07% / 3.56% | 6.99% / 8.67% | Lead Apron | **1.79% / 1.61%** | 4.11% / **1.06%** |
+| Tallow Candle | 3.10% / 3.01% | 8.98% / 4.10% | Conduit Coil | 5.77% / 6.33% | **0.99%** / 4.59% |
+| Cinder Heart | 2.25% / 2.06% | **0.56%** / 5.86% | Stasis Anchor | **1.43% / 1.16%** | **0.20% / 0.94%** |
+| Tide Heart | **0.88% / 0.77%** | **0.59%** / 7.36% | Cartographer's Pin | 6.43% / 5.97% | 2.98% / 5.16% |
+| Moss Heart | 5.96% / 7.43% | 6.65% / 4.20% | Hot Streak | **0.19% / 0.15%** | **0.18% / 0.12%** |
+| Bone Heart | **1.32% / 1.31%** | **0.38%** / 6.92% | Blood Price | **0.05% / 0.02%** | **0.05% / 0.00%** |
+| Minted Halo | **0.25% / 0.26%** | **0.18% / 0.13%** | Mend Thread | 8.52% / 9.64% | 8.67% / **1.43%** |
+| Frenzy Dial | 8.19% / 8.93% | 9.23% / 7.07% | Compass Needle | 5.16% / 5.15% | 8.72% / 8.46% |
+| Glass Crown | **0.05% / 0.04%** | **0.08% / 0.04%** | Mason's Square | 5.14% / 4.83% | 7.93% / 8.42% |
+| Interest Coin | **1.43% / 0.88%** | **1.27% / 1.31%** | Lodestone | 5.08% / 4.47% | **1.22%** / 2.47% |
+| Bellows | 4.89% / 4.10% | 3.72% / 2.56% | Jeweler's Loupe | 4.48% / 3.82% | 4.74% / 8.86% |
+| Gravedigger's Spade | 9.15% / 9.86% | 5.81% / 4.05% | | | |
+
+Bold is LOW. No relic is HIGH under either buyer.
+
+- **LOW under both buyers, for both players (7).** The four shipped gold relics, the two score relics and the Stasis
+  Anchor. These are the bottom of both orders: the Anchor's table value is 0.00 for the average player.
+- **LOW under category only.** Four relics are LOW under the category buyer and within the bars for one player under the
+  value buyer: the Tide Heart and the Bone Heart (careful), and Second Wind and the Lead Apron (average). They are the
+  relics on which the two tables disagree.
+- **LOW under value only.** The value buyer makes LOW relics of its own:
+  - for the average player, the Cinder Heart, the Gambler's Purse, the Conduit Coil and the Lodestone;
+  - for the careful player, Deep Pockets and Mend Thread, which the category order puts first.
+- **Relics bought, rerolls and sells.** The value buyer buys more relics per run (5.39 against 4.98 for the average
+  player, 7.27 against 6.47 for the careful one), rerolls a little more for the average player (0.28 against 0.18; 0.17
+  and 0.18 for the careful one) and sells more (1.67 and 3.38 a run, against 1.27 and 2.60).
+
+**(b)-(d) The candidates' pick shares** (pooled; average / careful; bar 1.79% with the Pendulum alone, 1.61% with the gold
+four, 1.56% with all five):
+
+| Shelf | Relic | category | value | Per 100 runs: offered / affordable / runs bought (category → value) |
+|---|---|---|---|---|
+| + Pendulum | Pendulum | **1.04% / 0.88%** | 6.24% / 6.93% | average 46/15/5 → 45/17/31; careful 82/17/5 → 77/18/46 |
+| + gold four | Cornerstone | **0.77% / 0.68%** | **1.00% / 0.76%** | average 45/25/4 → 47/25/5; careful 72/24/4 → 74/27/5 |
+| + gold four | Stasis Seal | **0.47% / 0.53%** | **0.50% / 0.46%** | average 39/20/2 → 42/19/2; careful 69/21/3 → 67/20/3 |
+| + gold four | Heavy Mallet | **0.63% / 0.72%** | **0.71% / 0.48%** | average 40/21/3 → 44/23/3; careful 67/21/4 → 66/22/3 |
+| + gold four | Clean Sweep | **0.69% / 0.47%** | **0.60% / 0.61%** | average 44/22/3 → 42/21/3; careful 73/23/3 → 69/22/4 |
+| + all five | Pendulum | 1.70% / **1.46%** | 6.41% / 6.82% | average 50/16/8 → 45/17/32; careful 87/18/9 → 80/18/45 |
+| + all five | Cornerstone, Seal, Mallet, Sweep | **0.43-0.91%** | **0.41-1.07%** | each bought in 2-5 runs of 100 under either buyer |
+
+The gold candidates' shares here (0.4-1.1%) are below the rules-116 figures (1-1.7%). The pool is larger now (31 relics
+against 22), so each one is offered less.
+
+**Reading the decision rule.**
+
+- **Rule 2: the value buyer is fair.** It is a better shopper than the category buyer on every shelf. On the current
+  shelf it adds +1.76 [1.15, 2.38] floors for the average player and +1.19 [0.27, 2.17] for the careful one, pooled. Every
+  pooled interval is above zero except "+ gold four" for the average player, at +0.56 [-0.01, 1.14].
+- **Rule 1: no relic is LOW "because of the buyer" for both players at once.** The reason is that the two players' value
+  tables disagree about the middle of the shelf. For one player, four category-LOW relics leave LOW.
+- **Rule 4 is not met, for either player.**
+  - Of the 11 category-LOW relics, 2 leave LOW for each player; 7 of the 11 stay LOW under both buyers.
+  - The value buyer's LOW set differs from the category buyer's by 6 of its 13 members for the average player (2 leave,
+    4 enter; 46%) and by 4 of its 11 for the careful player (2 leave, 2 enter).
+  - What moves is the middle of the list: relics either order ranks low.
+- **The Pendulum passes under the value buyer** (rule 3).
+  - Its share is 6.24% / 6.93% alone and 6.41% / 6.82% with all five.
+  - Its shelf's store gain under the value buyer is +6.88 / +12.37 against +6.39 [5.73, 7.01] / +11.22 [10.15, 12.35] for the 27
+    relics. That is inside for the average player and above the top of the interval for the careful one.
+  - Its paired difference against the 27 under the same buyer is +0.50 [-0.04, 1.03] (average) and +1.15 [0.32, 2.00]
+    (careful).
+  - Its share rises by construction, since the table ranks it first. Its gain is the part that is not circular: under
+    either buyer, a shelf with the Pendulum is at least as deep as one without it.
+- **The gold four stay LOW under both buyers** (rule 3 fails). This was stated before the runs: their measured value is
+  a third to a fifth of the median floors relic's. Under the value buyer the gold four also cost the average player
+  -0.75 [-1.42, -0.07] floors against the 27 (-0.47 and -1.03 on the two bases), and their shelf's gain (+5.64) falls
+  below the 27's interval. That is post hoc, but it is the first measured sign of gold relics diluting a shelf. Under the
+  category buyer the same contrast is +0.45 [-0.09, 1.00]. The careful player's is +0.53 [-0.50, 1.56].
+
+**Conclusion: the bar measures the buyer's order and the relic together.**
+
+- **What a relic's share is.** It is where the buyer ranks the relic, times how often the shelf offers it affordably. It
+  is not a measure of the relic's worth. Change the ranking and the middle of the LOW list changes (4 to 6 relics): the
+  category buyer's LOW relics include knowledge and mistakes relics its order buries, and the value buyer's include
+  common lives relics its table ranks low.
+- **The Pendulum fails only because of the buyer.** It is held back by the category order and nothing else. A buyer that
+  ranks it by its measured gain buys it in a third to a half of runs, and the store gains as much or more with it on the
+  shelf.
+- **The gold four fail on worth.** Valued by what their gold buys at the store's average rate, they are worth 0.07-0.55
+  floors. A buyer that knew this would still pass them, and one did. A gold relic needs a store that turns its gold
+  into floors at 3 to 5 times the average rate before any buyer should prefer it. Under the value buyer the four also
+  measurably thin the shelf for the average player.
+- **What the bar is.** As a ship gate, the pick-share bar is a property of the soak's buyer as much as of the shelf. It is
+  read best as "the buyer we model would ever take this", next to R7 (gifted gain) and the store gain, which measure
+  worth. Whether to keep the bar, judge it under the value buyer, or exempt a relic that passes R7, R9 and the store gain
+  (the Pendulum) is the owner's call. Nothing was readied here.
+
+**Reproduce** (each ablation about 12-25 minutes at `--jobs=6` on the VM under load 22-50; each `--relic-value` run over an hour):
+
+```
+yarn soak --relic-value --include-held --relics=<the 27>,pendulum,cornerstone,stasis_seal,heavy_mallet,clean_sweep --choice=off --seeds=200 --jobs=6 --seed-base=777001 --players=informed-average,informed-careful --json=<out>.json
+yarn soak --relic-value --include-held --relics=<gold relics>,deep_pockets,mend_thread,pendulum,cartographers_pin --gift-arm=normal --choice=off --seeds=200 --jobs=4 --seed-base=777001 --players=informed-average,informed-careful --json=<out>.json
+yarn soak --ablate-store --seeds=400 --jobs=6 --seed-base=<31337|1000003> --players=informed-average,informed-careful --pick-shares --buyer=<category|value> [--ready=pendulum | --ready=cornerstone,stasis_seal,heavy_mallet,clean_sweep | --ready=pendulum,cornerstone,stasis_seal,heavy_mallet,clean_sweep] --json=<out>.json
+```
+
+The pooled intervals, the paired differences and the pooled pick shares are folded from the `--json` files the way the
+shelf-dilution section describes (`bootstrapMean`, `pickShareLow`). The fold and the table's script are kept with the
+runs in `D:\agent-work\memory-dungeon\2026-12-10-buyer\` (`fold.ts`, `table.ts`).
+
+**Invariant violations met on the way.** These are not in the ablations, which had none, and none of them comes from the
+value buyer.
+
+- A store-on gift run (informed-careful, Deep Pockets gifted, seed 1790633, floor 28) broke "arena holds cover complete
+  cohorts of at least two pairs: vined exposed a single pair". It was on the shipped shelf and is passed on for a fix.
+- A first version of `--gift-arm=normal` readied every held-back relic and so put all 19 on the shelf. Two violations
+  appeared there only: a Gravedigger's Spade dig that took two cards that were not one pair, and a miss charged 3 tries
+  that paid 2. They involve unshipped relics on a contaminated shelf. The flag now readies only the gifted relic, for its
+  own run.

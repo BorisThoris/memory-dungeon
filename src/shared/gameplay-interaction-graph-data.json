@@ -3897,6 +3897,104 @@
                 "src/shared/test-hall-rooms.test.ts",
                 "src/shared/run-soak.test.ts"
             ]
+        },
+        {
+            "id": "inventory.kinship_knot",
+            "label": "Kinship Knot",
+            "kind": "inventory",
+            "role": "once_a_floor_on_a_plain_floor_two_cards_of_one_element_match_and_their_old_partners_become_a_pair",
+            "evidence": [
+                "src/shared/relic-pool-loom.ts",
+                "src/shared/relic-pool-rules.ts",
+                "src/shared/board-turn-transition.ts",
+                "src/shared/match-rule-rules.ts"
+            ],
+            "reads": [
+                "relics",
+                "runRulesVersion",
+                "tiles",
+                "matchRule",
+                "relicUsesThisFloor",
+                "zoneReplaying"
+            ],
+            "writes": [
+                "tiles",
+                "lanternLitTileIds",
+                "relicTriggers",
+                "relicUsesThisFloor",
+                "relicPoolFloorState"
+            ],
+            "enables": [],
+            "blocks": [],
+            "softlockGuards": [
+                "hidden-cards-only"
+            ],
+            "tests": [
+                "src/shared/relic-pool-loom.test.ts"
+            ]
+        },
+        {
+            "id": "inventory.pendulum",
+            "label": "Pendulum",
+            "kind": "inventory",
+            "role": "every_third_card_turned_on_a_floor_lights_its_partner_until_the_next_flip",
+            "evidence": [
+                "src/shared/relic-pool-loom.ts",
+                "src/shared/relic-pool-rules.ts",
+                "src/shared/flip-tile-transition.ts"
+            ],
+            "reads": [
+                "relics",
+                "runRulesVersion",
+                "tiles",
+                "relicUsesThisFloor",
+                "relicPoolFloorState",
+                "zoneReplaying"
+            ],
+            "writes": [
+                "lanternLitTileIds",
+                "relicTriggers",
+                "relicUsesThisFloor",
+                "relicPoolFloorState"
+            ],
+            "enables": [],
+            "blocks": [],
+            "softlockGuards": [
+                "hidden-cards-only"
+            ],
+            "tests": [
+                "src/shared/relic-pool-loom.test.ts"
+            ]
+        },
+        {
+            "id": "inventory.surveyors_chain",
+            "label": "Surveyor's Chain",
+            "kind": "inventory",
+            "role": "a_match_in_one_row_or_column_lights_the_face_down_cards_between_its_two_cards",
+            "evidence": [
+                "src/shared/relic-pool-loom.ts",
+                "src/shared/relic-pool-rules.ts",
+                "src/shared/board-turn-transition.ts"
+            ],
+            "reads": [
+                "relics",
+                "runRulesVersion",
+                "tiles",
+                "columns",
+                "zoneReplaying"
+            ],
+            "writes": [
+                "lanternLitTileIds",
+                "relicTriggers"
+            ],
+            "enables": [],
+            "blocks": [],
+            "softlockGuards": [
+                "hidden-cards-only"
+            ],
+            "tests": [
+                "src/shared/relic-pool-loom.test.ts"
+            ]
         }
     ],
     "edges": [
@@ -5573,6 +5671,66 @@
             "target": "feedback.gameplay_hud",
             "kind": "displays",
             "label": "the Collection’s Relics section marks each banned relic and counts the list against its cap"
+        },
+        {
+            "source": "progression.store_stop",
+            "target": "inventory.kinship_knot",
+            "kind": "grants",
+            "label": "the Kinship Knot is bought at the stop from rules 121, once ready"
+        },
+        {
+            "source": "core.board_turn_resolution",
+            "target": "inventory.kinship_knot",
+            "kind": "triggers",
+            "label": "a turn of two cards of one element on a floor with no match rule"
+        },
+        {
+            "source": "inventory.kinship_knot",
+            "target": "board.match_rule",
+            "kind": "modifies",
+            "label": "pairs two cards of one element as an Element pairs floor does, once a floor"
+        },
+        {
+            "source": "inventory.kinship_knot",
+            "target": "feedback.gameplay_hud",
+            "kind": "displays",
+            "label": "the two old partners lit as a pair, and the relic's trigger chip"
+        },
+        {
+            "source": "progression.store_stop",
+            "target": "inventory.pendulum",
+            "kind": "grants",
+            "label": "the Pendulum is bought at the stop from rules 121, once ready"
+        },
+        {
+            "source": "core.gameplay_commands",
+            "target": "inventory.pendulum",
+            "kind": "triggers",
+            "label": "every third card turned on a floor"
+        },
+        {
+            "source": "inventory.pendulum",
+            "target": "feedback.gameplay_hud",
+            "kind": "displays",
+            "label": "the turned card's partner lit, and the relic's trigger chip"
+        },
+        {
+            "source": "progression.store_stop",
+            "target": "inventory.surveyors_chain",
+            "kind": "grants",
+            "label": "the Surveyor's Chain is bought at the stop from rules 121, once ready"
+        },
+        {
+            "source": "core.board_turn_resolution",
+            "target": "inventory.surveyors_chain",
+            "kind": "triggers",
+            "label": "a match whose two cards share a row or a column"
+        },
+        {
+            "source": "inventory.surveyors_chain",
+            "target": "feedback.gameplay_hud",
+            "kind": "displays",
+            "label": "the face-down cards between the match lit, and the relic's trigger chip"
         }
     ],
     "coverage": {
