@@ -1753,3 +1753,76 @@ value buyer.
   appeared there only: a Gravedigger's Spade dig that took two cards that were not one pair, and a miss charged 3 tries
   that paid 2. They involve unshipped relics on a contaminated shelf. The flag now readies only the gifted relic, for its
   own run.
+
+## Rules 123: the Pendulum on the shelf, 2026-12-10
+
+Prepared on a branch for the owner's yes; not merged. Rules 123 (`GAME_RULES_VERSION` 123) is the loom family renumbered
+from its branch's 121 (main took 122), with the Pendulum ready (`LOOM_POOL_READY = ['pendulum']`). The shelf grows to 28.
+The Kinship Knot (R9; and the Spade-with-Knot dig on a Layers floor still to chase) and the Surveyor's Chain (R7) stay held
+back.
+
+**Why the pick-share bar does not hold it back.** It passes R7 (+5.28 [4.68, 5.87] floors gifted, pooled, rules 121), R9
+(payback 1 floor) and the store's gain. Its LOW under the category buyer is the buyer's order, not its worth ("Pick share
+and the buyer" above). So ST-4's bar now has a named exemption, `PICK_SHARE_JUDGED_BY_VALUE` in
+`scripts/soak-relic-value.ts`: a shipped relic listed there is judged under `--buyer=value`. Both reports (the store
+ablation's and `--relic-value`'s) still print its share and mark it `LOW, exempt` rather than `LOW`; HIGH is never exempt.
+The entry names its evidence. `run-soak-relics.test.ts` pins the list to `['pendulum']`, ready, on the shelf, and valued in
+both buyer tables. ST-4's "buys every ready pool relic" test lets an exempt relic, like a rare one, be bought by a buyer
+that wants only it. A new entry needs the owner's word and all of: R7 and R9 pass, the store's gain with it stays inside or
+above the shelf's interval under both buyers, and its share under the value buyer is within the bars for both players.
+
+**Re-measured at rules 123.** The decision rule was written before any number was read
+(`D:\agent-work\memory-dungeon\2026-12-10-pendulum\decision-rule.txt`): the Pendulum shelf's pooled store gain is compared
+with the 27-relic shelf's pooled interval, same buyer, per player; below it stops the ship, above it passes but is flagged.
+400 paired seeds on bases 31337 and 1000003, informed-average and informed-careful, store on and off. The 27-relic shelf is
+`--unready=pendulum` on the same tree. Eight runs on a frozen copy of the rules commit (`1c074f7c`), `--jobs=6`, two at a
+time; 12,800 runs, 0 invariant violations; the store-off arm identical seed by seed across buyers and shelves.
+
+**Store gain** (store on minus off, floors, 95% bootstrap interval; base 31337 / base 1000003 / pooled):
+
+| Buyer | Shelf | informed-average | informed-careful |
+|---|---|---|---|
+| category | 27 | +4.12 [3.42, 4.82] / +5.53 [4.81, 6.28] / **+4.82 [4.32, 5.33]** | +9.95 [8.60, 11.27] / +10.59 [9.13, 12.06] / **+10.27 [9.28, 11.28]** |
+| category | + Pendulum | +4.47 [3.77, 5.16] / +5.36 [4.65, 6.09] / **+4.92 [4.41, 5.41]** (inside) | +10.66 [9.15, 12.14] / +9.80 [8.35, 11.20] / **+10.23 [9.21, 11.24]** (inside) |
+| value | 27 | +5.44 [4.63, 6.26] / +5.84 [5.03, 6.70] / **+5.64 [5.10, 6.21]** | +10.97 [9.48, 12.48] / +11.47 [9.89, 13.09] / **+11.22 [10.12, 12.25]** |
+| value | + Pendulum | +6.21 [5.34, 7.11] / +7.08 [6.20, 8.03] / **+6.65 [6.00, 7.29]** (**above** the 27's interval) | +12.14 [10.44, 13.86] / +12.03 [10.42, 13.71] / **+12.09 [10.94, 13.20]** (inside) |
+
+**+ Pendulum minus 27** (store-on floors, the same buyer and seed; base 31337 / base 1000003 / pooled):
+
+| Buyer | informed-average | informed-careful |
+|---|---|---|
+| category | +0.35 [-0.12, 0.83] / -0.17 [-0.58, 0.26] / **+0.09 [-0.22, 0.41]** | +0.71 [-0.24, 1.65] / -0.80 [-1.71, 0.14] / **-0.04 [-0.69, 0.64]** |
+| value | +0.77 [0.05, 1.56] / +1.24 [0.53, 1.97] / **+1.00 [0.49, 1.51]** | +1.17 [0.03, 2.34] / +0.56 [-0.59, 1.69] / **+0.86 [0.04, 1.71]** |
+
+**The Pendulum's pick share** (N = 28, bar 1/(2N) = 1.79%; base 31337 / base 1000003 / pooled; per 100 runs offered /
+affordable / runs bought):
+
+| Buyer | informed-average | informed-careful |
+|---|---|---|
+| category | 1.12% / 0.93% / **1.03%** LOW, exempt; 46 / 18 / 5 | 1.16% / 0.75% / **0.96%** LOW, exempt; 75 / 17 / 6 |
+| value | 6.60% / 6.28% / **6.44%** ok; 44 / 19 / 31 | 7.21% / 6.74% / **6.98%** ok; 75 / 17 / 46 |
+
+**Reading.** No cell falls below the 27-relic shelf's interval, so the rule does not stop the ship. Under the category buyer
+the Pendulum changes nothing (+0.09 and -0.04 paired): that buyer seldom takes it. Under the value buyer the shelf with it is
+deeper for both players (+1.00 [0.49, 1.51] and +0.86 [0.04, 1.71] paired), and for the average player its pooled gain is
+above the 27's interval: flagged, as the rule says, and read as a gain. These agree with the rules-121 figures in "Pick
+share and the buyer".
+
+**Replay.** Rules 122 and older replay unchanged. A hash of the opening shelf and its ranks (150 seeds x 6 floors x streak
+on and off), the shelf pool, whole soak runs (9 players x 4 seeds x 45 floors) and two gifts of loom relics (inert below
+123), at rules 119, 120, 121 and 122, with the loom ledger keys stripped, is identical line for line on main (`1823ed4c`)
+and on the rules-123 tree with the Pendulum ready (13 lines each). At 123 every line differs, and the pool holds the
+Pendulum. The ban list's share-key order (`RELIC_BAN_ORDER`) gains the three loom ids at its end; no earlier bit moves.
+
+**Also shipped with it.** A hall room, `pendulum` (`src/mechanics/pendulum/hall.ts`): the third card lights its partner, the
+sixth on a miss, the ninth on a turn's first card, the twelfth (the fourth swing), and the fifteenth shows nothing; walked at
+its seed and the reseeds. Store art (`relic-pendulum.webp`, Z-Image-Turbo seed 71280, take c01). The Codex lists it with the
+pool relics (`relicPoolCodexText`; `ENCYCLOPEDIA_VERSION` 157).
+
+**Reproduce.**
+
+```
+yarn soak --ablate-store --seeds=400 --jobs=6 --seed-base=<31337|1000003> --players=informed-average,informed-careful --pick-shares --buyer=<category|value> [--unready=pendulum] --json=<out>.json
+```
+
+The fold (`fold.ts`), the hash script (`hash.ts`) and their outputs are kept in `D:\agent-work\memory-dungeon\2026-12-10-pendulum\`.
