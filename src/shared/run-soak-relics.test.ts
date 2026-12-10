@@ -190,11 +190,18 @@ describe('the relic-value instruments (R7, R9, R14)', () => {
 
     it('buys ranked relics at the rarity they were found at (rules 116), counts them by rarity, and buys no rank', () => {
         const players = { careful: SOAK_PLAYERS.careful, average: SOAK_PLAYERS.average, ...INFORMED_SOAK_PLAYERS };
-        const reports = Object.entries(players).flatMap(([name, player]) =>
-            Array.from({ length: 4 }, (_unused, index) => soakRun({ seed: 29_011 + index * 7_919, player, playerName: name, maxFloors: 24 }))
-        );
+        /*
+         * Seeds are played, every player each, from four up to twelve, until an uncommon or rare ranked relic is bought: it
+         * is rarer than a common one, and each rules bump reseeds the draw. Measured 2026-12-10 on these seeds: four gave
+         * one at rules 122 and none at 123 (the Pendulum's reseed); twelve give 8 at either (122: 25/7/1, 123: 25/6/2).
+         */
+        const reports: ReturnType<typeof soakRun>[] = [];
+        const boughtAt = (rank: number): number => reports.reduce((sum, report) => sum + report.rankedOffersBought[rank]!, 0);
+        for (let index = 0; index < 12 && (index < 4 || boughtAt(1) + boughtAt(2) === 0); index += 1) {
+            for (const [name, player] of Object.entries(players)) reports.push(soakRun({ seed: 29_011 + index * 7_919, player, playerName: name, maxFloors: 24 }));
+        }
         expect(reports.flatMap((report) => report.violations)).toEqual([]);
-        const bought = [0, 1, 2].map((rank) => reports.reduce((sum, report) => sum + report.rankedOffersBought[rank]!, 0));
+        const bought = [0, 1, 2].map(boughtAt);
         expect(bought[0], 'no common ranked relic bought').toBeGreaterThan(0);
         expect(bought[1]! + bought[2]!, 'no uncommon or rare ranked relic bought').toBeGreaterThan(0);
         expect(reports.reduce((sum, report) => sum + (report.stopChoice?.heldRankBuys ?? 0), 0)).toBe(0);

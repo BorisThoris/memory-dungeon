@@ -843,8 +843,8 @@
     {
       "path": "docs/gameplay/GAMEPLAY_MECHANICS_CATALOG.auto-appendix.md",
       "category": "documentation",
-      "bytes": 167262,
-      "sha256": "ce1d4172ca7c93e55ec78cf099d5c1a8d96982949d3e185d8029676cf49ade34"
+      "bytes": 168326,
+      "sha256": "d503d563e8039fbd1aee5a60115a8737fd20cb2292b10ac03f67980e6561cb4b"
     },
     {
       "path": "docs/gameplay/GAMEPLAY_MECHANICS_CATALOG.md",
@@ -6783,8 +6783,8 @@
     {
       "path": "src/mechanics/board_turn_resolution/mechanic.ts",
       "category": "source",
-      "bytes": 8351,
-      "sha256": "1663d193094fe9d79775a19c47bad61f2ea7ed4cc077a787d37f658c027a79fc"
+      "bytes": 8427,
+      "sha256": "dd13cdc78e79bc0cea44b2c427f3dd897f0c4793998150efdf34480365e1b6ec"
     },
     {
       "path": "src/mechanics/bomb/hall.ts",
@@ -6843,8 +6843,8 @@
     {
       "path": "src/mechanics/chain_chunk_fever/mechanic.ts",
       "category": "source",
-      "bytes": 15952,
-      "sha256": "38950b37d974d5181b41b44f4f65f26e7cd07516d68eebc140278d36a8736bd0"
+      "bytes": 16028,
+      "sha256": "95a24075a64c7b83d1ff1d272e5c822848610cdf8e621f3b9de642484b2c2b28"
     },
     {
       "path": "src/mechanics/cleanup/hall.ts",
@@ -6855,8 +6855,8 @@
     {
       "path": "src/mechanics/cleanup/mechanic.ts",
       "category": "source",
-      "bytes": 6997,
-      "sha256": "e102a3c1c20ca8b135b5cad9235aebdafcbf133af9defe70e026ee7671a5a714"
+      "bytes": 7073,
+      "sha256": "be0d20a65525deb9d052dd36132335bb8b3f3005c3c5281ae9937866a32180ed"
     },
     {
       "path": "src/mechanics/colossus/hall.ts",
@@ -6963,8 +6963,8 @@
     {
       "path": "src/mechanics/echo/mechanic.ts",
       "category": "source",
-      "bytes": 6907,
-      "sha256": "55087e5c4b52d298a9ba4d6d8881681adce484c4a2ecfb4e5701c94ba310c1f2"
+      "bytes": 6983,
+      "sha256": "6ab5eb9ee649505061b9cd870abdcfc63ef44940cac6f910cd8176b49674db41"
     },
     {
       "path": "src/mechanics/element_alchemy/mechanic.ts",
@@ -7143,8 +7143,8 @@
     {
       "path": "src/mechanics/heavy/mechanic.ts",
       "category": "source",
-      "bytes": 6448,
-      "sha256": "072a87f17a6aa0fedb5d8f545ee09c8043c32c675975e85e72e45a4622dfa86f"
+      "bytes": 6524,
+      "sha256": "5fc49d2ff1cf1c974dd7f2ce8fcdcd87c30fc7a8f7050fcf9a7e2260a6eead7a"
     },
     {
       "path": "src/mechanics/hold/hall.ts",
@@ -7233,8 +7233,8 @@
     {
       "path": "src/mechanics/lantern_light/mechanic.ts",
       "category": "source",
-      "bytes": 7355,
-      "sha256": "eb7533960fedae7cbf5c7540840f04779f722f8d8848ba71c2dde1787b42f667"
+      "bytes": 7431,
+      "sha256": "eca4873fe90ecfecf3835ef9e10dda803f1729f47418ddff5f0f46b52b8975ed"
     },
     {
       "path": "src/mechanics/layers/hall.ts",
@@ -7275,8 +7275,8 @@
     {
       "path": "src/mechanics/looking_glass/mechanic.ts",
       "category": "source",
-      "bytes": 5319,
-      "sha256": "bc047c1fa1b976255330b6fc2da53a9f38784abab65314b2099d6619f6d16f68"
+      "bytes": 5395,
+      "sha256": "cd06a07e77d2c3224dd14020fb4931b04e4680ff1f1e51d8b9d32f6d66fb09ac"
     },
     {
       "path": "src/mechanics/magpie_thief/hall.ts",
@@ -7413,8 +7413,8 @@
     {
       "path": "src/mechanics/pin/mechanic.ts",
       "category": "source",
-      "bytes": 7473,
-      "sha256": "add3e1f5050de5386f4f8dfea70147b61aedbb895755eea59bc3b50631d14c64"
+      "bytes": 7549,
+      "sha256": "e47bb7a8dea4b005dfabc11ddca94f866a4f8583600730b7ed1723dfc3b08abc"
     },
     {
       "path": "src/mechanics/plumb_line/mechanic.ts",
@@ -7539,8 +7539,8 @@
     {
       "path": "src/mechanics/restless_floor/mechanic.ts",
       "category": "source",
-      "bytes": 7580,
-      "sha256": "d12aa3b58627b4857d44c3a7b9d5ec4b1dd160bc076db575cc59beba5bc1f7c4"
+      "bytes": 7656,
+      "sha256": "4c4a02302f1b62ebeb099bf7021a14977ddc4a4c2f6def55b2263c9400cd6178"
     },
     {
       "path": "src/mechanics/run_flow/mechanic.ts",
@@ -7605,14 +7605,14 @@
     {
       "path": "src/mechanics/shuffle/mechanic.ts",
       "category": "source",
-      "bytes": 5637,
-      "sha256": "a85eb0962d0e0a21acaba1ee767563e1f251f1a3908018e0bd828728d3a2dcd5"
+      "bytes": 5713,
+      "sha256": "18987330e66ce0181b834d31f7b95cb42693135777a19c06ca8b6482900f9855"
     },
     {
       "path": "src/mechanics/skittish_cards/mechanic.ts",
       "category": "source",
-      "bytes": 8053,
-      "sha256": "813d3229ba9c1e996a1289c8c0ac9e7d09d6c57e86101ea0c798526e6b6830ac"
+      "bytes": 8129,
+      "sha256": "9dc63b529ebdabdfd730d080171db22a24138386b39d9e46c87a0ad4cdf39120"
     },
     {
       "path": "src/mechanics/sleepers/hall.ts",
@@ -7623,8 +7623,8 @@
     {
       "path": "src/mechanics/sleepers/mechanic.ts",
       "category": "source",
-      "bytes": 4592,
-      "sha256": "671a767dde4988069e1980b9dae95a0a8327ddd04b02e1e1c1c0fc883c9d5ca0"
+      "bytes": 4668,
+      "sha256": "4ec71afa81266f1109996875bf86c55a3465788a00a5b3da34633b55c0949824"
     },
     {
       "path": "src/mechanics/soak-index.ts",
@@ -7653,8 +7653,8 @@
     {
       "path": "src/mechanics/stasis/mechanic.ts",
       "category": "source",
-      "bytes": 6441,
-      "sha256": "a7ab8f601dc31e5b6abaaf109e8c228fa9c435f0c4ad4547e0320057ad4f602c"
+      "bytes": 6517,
+      "sha256": "56e581a277f17b45a2a6b1e3deda97aaed7bfc21d9007a651c03117ad8f0b692"
     },
     {
       "path": "src/mechanics/still_bell_charge/hall.ts",
@@ -7749,8 +7749,8 @@
     {
       "path": "src/mechanics/wanderers/mechanic.ts",
       "category": "source",
-      "bytes": 5461,
-      "sha256": "4a17079cfc5c61c460dbdb4886f001f3e61c3c7199cf6234c18f7bdc598825c6"
+      "bytes": 5537,
+      "sha256": "e97dcb058cf3d0d0b7718dc51895f95a8854322012f48771495af99c4c1c8274"
     },
     {
       "path": "src/mechanics/warden/hall.ts",
@@ -17223,8 +17223,8 @@
     {
       "path": "src/shared/__snapshots__/mechanics-catalog-appendix-builder.test.ts.snap",
       "category": "source",
-      "bytes": 167748,
-      "sha256": "93b0ccd730c6e8c97dcfc348e11f896df36a3209073eb81677f6eaa9c4ca50ca"
+      "bytes": 168812,
+      "sha256": "5a3f227389185298fb3ffe6debbc972d291e9f9339fdcc592ebec0fd067a7c51"
     },
     {
       "path": "src/shared/accessibility-targets-audit.test.ts",
@@ -20007,8 +20007,8 @@
     {
       "path": "src/shared/run-soak-relics.test.ts",
       "category": "test",
-      "bytes": 36085,
-      "sha256": "300b5e8387c1e565460d854c8001f505826964155629e2f31afe55a53b662c8e"
+      "bytes": 36635,
+      "sha256": "26f12f93969e93734d72bd2bd401346b61c691c4b655e03882d094d281288709"
     },
     {
       "path": "src/shared/run-soak.test.ts",
@@ -53348,7 +53348,7 @@
       "path": "src/shared/run-soak-relics.test.ts",
       "layer": "shared",
       "role": "test",
-      "lineCount": 460,
+      "lineCount": 467,
       "imports": [
         "file:src/shared/contracts.ts",
         "file:src/shared/descent-length-rules.ts",
