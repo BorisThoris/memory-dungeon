@@ -1,4 +1,5 @@
-import type { RunState } from './contracts';
+import type { RelicId, RunState } from './contracts';
+import { decodeRelicBans, encodeRelicBans } from './relic-ban-rules';
 
 /**
  * The recipe that reproduces a run on another machine.
@@ -15,6 +16,12 @@ import type { RunState } from './contracts';
  * been refused that way: `showcase` went with the dungeon layer, `meditation` with the mode
  * collapse, and `gauntlet` with the clock, which the thesis rules out. A key naming one of them
  * parses as nothing rather than as a Classic run on the same seed, because it never was one.
+ *
+ * A run with a ban list (`relic-ban-rules.ts`) carries it as a segment **before the seed**, `md1:classic:120:b1f0:12345`:
+ * a bit per relic in `RELIC_BAN_ORDER`, in hex. Before the seed on purpose: a build older than the ban list reads keys
+ * with a pattern that ends at the seed and ignores whatever follows, so a trailing segment would be dropped and the seed
+ * played with every relic on the shelf - a different run under the same key. Placed here, that build finds no seed where
+ * it expects one and refuses the key. A run without bans writes no segment, so its key is exactly what it always was.
  */
 
 export const RUN_SHARE_KEY_PREFIX = 'md1';
@@ -28,6 +35,8 @@ export interface RunShareKey {
     readonly variant: RunShareVariant;
     readonly rulesVersion: number;
     readonly seed: number;
+    /** The ban list (`relic-ban-rules.ts`): only when the run banned something, so older keys read as they always did. */
+    readonly relicBans?: readonly RelicId[];
 }
 
 /**
@@ -76,13 +85,14 @@ export const describeRunShareKey = (run: RunState): { key: RunShareKey } | { ref
             seed,
             variant,
             ...(rulesVersion >= 64 && run.campPreference ? { campPreference: run.campPreference } : {}),
-            ...(run.depth ? { depth: run.depth } : {})
+            ...(run.depth ? { depth: run.depth } : {}),
+            ...(run.relicBans && run.relicBans.length > 0 ? { relicBans: [...run.relicBans] } : {})
         }
     };
 };
 
 export const encodeRunShareKey = (key: RunShareKey): string =>
-    `${RUN_SHARE_KEY_PREFIX}:${key.variant}:${key.rulesVersion}:${key.seed}${key.rulesVersion >= 64 && key.campPreference ? `:${key.campPreference}` : ''}${key.depth ? `:d${key.depth}` : ''}`;
+    `${RUN_SHARE_KEY_PREFIX}:${key.variant}:${key.rulesVersion}:${key.relicBans && key.relicBans.length > 0 ? `b${encodeRelicBans(key.relicBans)}:` : ''}${key.seed}${key.rulesVersion >= 64 && key.campPreference ? `:${key.campPreference}` : ''}${key.depth ? `:d${key.depth}` : ''}`;
 
 const VARIANTS: ReadonlySet<string> = new Set<RunShareVariant>(['classic', 'pin_vow', 'practice', 'scholar', 'wild']);
 
@@ -93,11 +103,12 @@ const VARIANTS: ReadonlySet<string> = new Set<RunShareVariant>(['classic', 'pin_
  */
 export const parseRunShareKey = (input: string): RunShareKey | null => {
     // The camp segment is one of its words, so a Depth segment (`:d5`) is never read as a camp.
-    const match = /md1:([a-z_]+):(\d+):(\d+)(?::(survive|study|score|evolve))?(?::d(\d+))?/iu.exec(input.trim());
+    // The ban segment (`:b<hex>`) sits before the seed, where an older build's pattern refuses it (see the header).
+    const match = /md1:([a-z_]+):(\d+):(?:b([0-9a-f]+):)?(\d+)(?::(survive|study|score|evolve))?(?::d(\d+))?/iu.exec(input.trim());
     if (!match) {
         return null;
     }
-    const [, rawVariant = '', rawRules = '', rawSeed = ''] = match;
+    const [, rawVariant = '', rawRules = '', rawBans, rawSeed = '', rawCamp, rawDepth] = match;
     const variant = rawVariant.toLowerCase();
     if (!VARIANTS.has(variant)) {
         return null;
@@ -107,9 +118,13 @@ export const parseRunShareKey = (input: string): RunShareKey | null => {
     if (!Number.isSafeInteger(rulesVersion) || !Number.isSafeInteger(seed)) {
         return null;
     }
-    if (match[4] && !['survive', 'study', 'score', 'evolve'].includes(match[4].toLowerCase())) return null;
-    const depth = match[5] ? Number.parseInt(match[5], 10) : 0;
+    if (rawCamp && !['survive', 'study', 'score', 'evolve'].includes(rawCamp.toLowerCase())) return null;
+    const depth = rawDepth ? Number.parseInt(rawDepth, 10) : 0;
+    // A ban segment naming a relic this build does not have is refused: the run it names cannot be played here.
+    const relicBans = rawBans ? decodeRelicBans(rawBans.toLowerCase()) : [];
+    if (relicBans === null) return null;
     return { rulesVersion, seed, variant: variant as RunShareVariant,
-        ...(rulesVersion >= 64 && match[4] ? { campPreference: match[4].toLowerCase() as RunState['campPreference'] } : {}),
-        ...(Number.isSafeInteger(depth) && depth > 0 ? { depth } : {}) };
+        ...(rulesVersion >= 64 && rawCamp ? { campPreference: rawCamp.toLowerCase() as RunState['campPreference'] } : {}),
+        ...(Number.isSafeInteger(depth) && depth > 0 ? { depth } : {}),
+        ...(relicBans.length > 0 ? { relicBans } : {}) };
 };

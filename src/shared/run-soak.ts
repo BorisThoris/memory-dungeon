@@ -52,7 +52,8 @@ import { applyMissBudget, comboMissesEarned, missBankCap,missBankGrantLastFloor,
 import { runComboHeatPerks } from './combo-heat-perks';
 import { hasMutator } from './mutators';
 import { gildedChainGold, hasRelic, isCampUpgrade, usesCampUpgrades, heldRelicIds, isRelicId, relicRank, relicSlotsFull, RELIC_IDS, RELIC_SLOTS, RELIC_SLOTS_FROM } from './run-relic-rules';
-import { createMulberry32, hashStringToSeed, pickRngIndex } from './rng';
+import { createMulberry32, hashStringToSeed, pickRngIndex, shuffleWithRng } from './rng';
+import { bannableRelics, legalRelicBans } from './relic-ban-rules';
 import { buyStoreItem, isStocked, isStoreStopFloor, poolRelicShelved, rerollPrice, rerollStopShelf, rollStoreStock, runGold, sellRelic, setAsideRelic, stopShelfRelics, storeOffer, storePurchaseCount, type StoreItemId, type StoreOfferRow } from './run-store-rules';
 import { canSetAsideRelic, relicSellValue, stopChoice } from './stop-choice-rules';
 import { isRankedOffer, offerRank, RANKED_RELIC_IDS, rarityRanks } from './rarity-rank-rules';
@@ -124,6 +125,11 @@ export interface SoakPlayer {
      * value on the shelf is 0 or less.
      */
     readonly buyer?: 'planned' | 'random-relic' | 'value';
+    /**
+     * The ban list (`relic-ban-rules.ts`): the player starts every run banning up to this many relics, a random legal
+     * list drawn from the seed on its own die (`soakRelicBans`), so the player's own dice are untouched. None when unset.
+     */
+    readonly bans?: number;
     /** The value buyer's table: floors a relic is worth, by id. */
     readonly relicValue?: Readonly<Partial<Record<RelicId, number>>>;
     /**
@@ -160,7 +166,7 @@ export interface SoakMemoryModel {
     readonly slip: number;
 }
 
-export const SOAK_PLAYERS: Readonly<Record<'careful' | 'average' | 'sloppy' | 'wild' | 'planned' | 'banker', SoakPlayer>> = {
+export const SOAK_PLAYERS: Readonly<Record<'careful' | 'average' | 'sloppy' | 'wild' | 'planned' | 'banker' | 'banning', SoakPlayer>> = {
     careful: { missRate: 0.05, bombRate: 0.5, peekRate: 0.1, shuffleRate: 0.02, zoneRate: 0.5, elementRate: 0.9 },
     average: { missRate: 0.18, bombRate: 0.35, peekRate: 0.15, shuffleRate: 0.05, zoneRate: 0.5, elementRate: 0.6 },
     sloppy: { missRate: 0.4, bombRate: 0.25, peekRate: 0.2, shuffleRate: 0.08, zoneRate: 0.5, elementRate: 0.2 },
@@ -173,7 +179,23 @@ export const SOAK_PLAYERS: Readonly<Record<'careful' | 'average' | 'sloppy' | 'w
      */
     planned: { missRate: 0.1, bombRate: 0.4, peekRate: 0.1, shuffleRate: 0.02, zoneRate: 0.5, elementRate: 0.8, holdRelease: 5, carveRate: 0.15 },
     // The cash-in prototype's player: average, banking past a pot of 500 (the measured best, `tasks/back-to-the-base/01-cash-in.md`).
-    banker: { missRate: 0.15, bombRate: 0.35, peekRate: 0.15, shuffleRate: 0.05, zoneRate: 0.5, elementRate: 0.6, cashInPot: 500 }
+    banker: { missRate: 0.15, bombRate: 0.35, peekRate: 0.15, shuffleRate: 0.05, zoneRate: 0.5, elementRate: 0.6, cashInPot: 500 },
+    // The ban list (`relic-ban-rules.ts`): an average player who bans as many relics as the rules let it, at random, every run.
+    banning: { missRate: 0.18, bombRate: 0.35, peekRate: 0.15, shuffleRate: 0.05, zoneRate: 0.5, elementRate: 0.6, bans: 10 }
+};
+
+/**
+ * A random legal ban list of up to `count` relics for a soak run (`relic-ban-rules.ts`): the bannable relics shuffled on a
+ * die of the seed's own, then held to the rules, so a list the rules trim (a rarity kept, the cap) is trimmed as a player's is.
+ */
+export const soakRelicBans = (seed: number, count: number, rulesVersion: number = GAME_RULES_VERSION): RelicId[] => {
+    const shuffled = shuffleWithRng(createMulberry32(hashStringToSeed(`soak-bans:${seed}`)), [...bannableRelics(rulesVersion)]);
+    const kept: RelicId[] = [];
+    for (const id of shuffled) {
+        if (kept.length >= count) break;
+        if (legalRelicBans([...kept, id], rulesVersion).length > kept.length) kept.push(id);
+    }
+    return legalRelicBans(kept, rulesVersion);
 };
 
 /*
@@ -209,13 +231,17 @@ export const INFORMED_SOAK_PLAYERS: Readonly<Record<'informed-average' | 'inform
  * this stop's shelf ranks up as before); `no-choices` is the normal store but the soak never rerolls, sells or sets
  * aside; `no-ranks-no-choices` is both, so the two parts' overlap can be read.
  */
-export type SoakStoreArm = 'normal' | 'none' | 'consumables' | 'relics' | 'no-held-ranks' | 'no-choices' | 'no-ranks-no-choices' | 'no-charges';
-/** `no-charges` (rules 115): the normal shelves without the Sweep and the Inscription, for the charges' paired difference. */
-export const SOAK_STORE_ARMS: readonly SoakStoreArm[] = ['none', 'consumables', 'relics', 'normal', 'no-held-ranks', 'no-choices', 'no-ranks-no-choices', 'no-charges'];
+export type SoakStoreArm = 'normal' | 'none' | 'consumables' | 'relics' | 'no-held-ranks' | 'no-choices' | 'no-ranks-no-choices' | 'no-charges' | 'banned';
+/**
+ * `no-charges` (rules 115): the normal shelves without the Sweep and the Inscription, for the charges' paired difference.
+ * `banned` (`relic-ban-rules.ts`): the normal store, the run started with a ban list (`soakRun`'s `relicBans`, which the
+ * store ablation hands in); for the ban list's paired difference against `normal`.
+ */
+export const SOAK_STORE_ARMS: readonly SoakStoreArm[] = ['none', 'consumables', 'relics', 'normal', 'no-held-ranks', 'no-choices', 'no-ranks-no-choices', 'no-charges', 'banned'];
 
 /** The arm's shelves: the split arms sell what `normal` sells. */
 const shelfArm = (arm: SoakStoreArm): 'normal' | 'none' | 'consumables' | 'relics' =>
-    arm === 'no-held-ranks' || arm === 'no-choices' || arm === 'no-ranks-no-choices' || arm === 'no-charges' ? 'normal' : arm;
+    arm === 'no-held-ranks' || arm === 'no-choices' || arm === 'no-ranks-no-choices' || arm === 'no-charges' || arm === 'banned' ? 'normal' : arm;
 const armHidesHeldRanks = (arm: SoakStoreArm): boolean => arm === 'no-held-ranks' || arm === 'no-ranks-no-choices';
 /** Whether the soak's players use the rules-113 stop's reroll, sale and set-aside in this arm. */
 export const soakArmChooses = (arm: SoakStoreArm): boolean => arm !== 'no-choices' && arm !== 'no-ranks-no-choices';
@@ -611,6 +637,8 @@ export interface SoakViolation {
 export interface SoakRunReport {
     seed: number;
     player: string;
+    /** The ban list the run kept (`relic-ban-rules.ts`): empty when it banned nothing. */
+    relicBans: RelicId[];
     floorsCleared: number;
     turns: number;
     ended: string;
@@ -1639,7 +1667,8 @@ export const soakRun = ({
     storeArm = 'normal',
     giftRelic,
     observe,
-    rulesVersion
+    rulesVersion,
+    relicBans
 }: {
     seed: number;
     player: SoakPlayer;
@@ -1663,6 +1692,11 @@ export const soakRun = ({
     observe?: (before: RunState, next: RunState, action: string) => void;
     /** Plays an older rules version (a replay check after a bump); the current rules when unset. */
     rulesVersion?: number;
+    /**
+     * The ban list the run starts with (`relic-ban-rules.ts`), held to the rules by `createNewRun`. Unset: the player's
+     * own (`SoakPlayer.bans`), or none. The player's dice are seeded by `playerName` alone, so a run with a list is paired with its twin.
+     */
+    relicBans?: readonly RelicId[];
 }): SoakRunReport => {
     const rng = createMulberry32(hashStringToSeed(`soak:${seed}:${playerName}`));
     /*
@@ -1686,9 +1720,12 @@ export const soakRun = ({
     const violations: SoakViolation[] = [];
     // Profiles of every age (`run-signature-rules.ts`, rules 92): 0 to 11 finished runs, so the Gate deals every omen and both draws.
     const runsFinished = seed % 12;
+    // The ban list (`relic-ban-rules.ts`): handed in, or the player's own random one; omitted when there is none, so the run is the one it was.
+    const bans = relicBans ?? (player.bans ? soakRelicBans(seed, player.bans, rulesVersion ?? GAME_RULES_VERSION) : []);
+    const banned = bans.length > 0 ? { relicBans: bans } : {};
     const created: RunState = player.wild
-        ? createWildRun(0, { echoFeedbackEnabled: false, gameMode: 'endless', runSeed: seed, campPreference, depth, runsFinished, ...(rulesVersion != null ? { runRulesVersionOverride: rulesVersion } : {}) })
-        : createNewRun(0, { echoFeedbackEnabled: false, gameMode: 'endless', runSeed: seed, campPreference, depth, runsFinished, ...(rulesVersion != null ? { runRulesVersionOverride: rulesVersion } : {}) });
+        ? createWildRun(0, { echoFeedbackEnabled: false, gameMode: 'endless', runSeed: seed, campPreference, depth, runsFinished, ...banned, ...(rulesVersion != null ? { runRulesVersionOverride: rulesVersion } : {}) })
+        : createNewRun(0, { echoFeedbackEnabled: false, gameMode: 'endless', runSeed: seed, campPreference, depth, runsFinished, ...banned, ...(rulesVersion != null ? { runRulesVersionOverride: rulesVersion } : {}) });
     let run: RunState = player.cashInPot != null ? { ...created, comboCashIn: true } : created;
     let step = 0;
     let turns = 0;
@@ -2657,6 +2694,7 @@ export const soakRun = ({
                   }
                 : null,
         memory: memoryReport,
+        relicBans: [...(run.relicBans ?? [])],
         violations
     };
 };

@@ -3,6 +3,8 @@ import { describe, expect, it } from 'vitest';
 import { createNewRun } from './game';
 import { INFORMED_SOAK_PLAYERS, SOAK_INVARIANTS, SOAK_PLAYERS, soakRun } from './run-soak';
 import { RELIC_IDS } from './run-relic-rules';
+import { relicBanCap } from './relic-ban-rules';
+import { GAME_RULES_VERSION } from './contracts';
 import { censusTimeout } from '../test/censusTimeout';
 
 const SOAK_SEEDS = Number(process.env.RUN_SOAK_SEEDS ?? 12);
@@ -23,6 +25,16 @@ describe('the run soak', () => {
             expect(reports.reduce((sum, report) => sum + report.floorsCleared, 0)).toBeGreaterThan(SOAK_SEEDS);
         });
     }
+
+    it('plays the banning player with a full legal list on every run, through stops, and never meets a banned relic', () => {
+        const reports = Array.from({ length: 8 }, (_unused, index) => soakRun({ seed: 7_001 + index * 104_729, player: SOAK_PLAYERS.banning, playerName: 'banning' }));
+        // Not vacuous: every run kept a full list and reached stops, where the invariant read every shelf.
+        for (const report of reports) expect(report.relicBans).toHaveLength(relicBanCap(GAME_RULES_VERSION));
+        expect(reports.reduce((sum, report) => sum + report.stops.length, 0)).toBeGreaterThan(8);
+        expect(reports.flatMap((report) => report.violations)).toEqual([]);
+        // And the list stayed out of every purchase.
+        for (const report of reports) for (const id of report.relicBans) expect(report.relicLedger[id]?.bought ?? 0).toBe(0);
+    });
 
     it('plays the informed players clean, from what they remember, and keeps the store ledger (ST-0, ST-1, R14)', () => {
         for (const [name, player] of Object.entries(INFORMED_SOAK_PLAYERS)) {

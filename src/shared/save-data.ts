@@ -3,7 +3,7 @@ import { ENDLESS_UNLOCK_TAG, normalizeDescentRecord } from './descent-record';
 import { normalizeReplayRecord } from './replay-record';
 import { normalizePlaytestRuns } from './playtest-run-log';
 import { normalizePlaytestMode, normalizePlaytestPredictions } from './playtest-answers';
-import { isRelicId } from './run-relic-rules';
+import { isRelicId, RELIC_IDS } from './run-relic-rules';
 import {
     MUTATOR_IDS,
     RESOLVE_DELAY_MULTIPLIER_MIN,
@@ -14,6 +14,7 @@ import {
     type GameMode,
     type MutatorId,
     type PlayerStatsPersisted,
+    type RelicId,
     type RunEndReason,
     type RunSummary,
     type SaveData,
@@ -443,6 +444,7 @@ export const saveDataBoundarySchema = objectBoundarySchema.extend({
     onboardingDismissed: z.unknown().optional(),
     playerStats: unknownRecordBoundarySchema,
     powersFtueSeen: z.unknown().optional(),
+    relicBans: z.unknown().optional(),
     schemaVersion: z.unknown().optional(),
     settings: z.preprocess(
         (value) => value && typeof value === 'object' && !Array.isArray(value) ? value : undefined,
@@ -469,6 +471,7 @@ type SaveDataNormalizationInput = {
     playerStats?: unknown;
     unlocks?: unknown;
     powersFtueSeen?: unknown;
+    relicBans?: unknown;
 };
 
 const normalizeSettings = (input?: SettingsBoundary | Partial<Settings>): Settings => {
@@ -716,9 +719,15 @@ export const normalizeSaveData = (input?: SaveDataNormalizationInput | null): Sa
                 : {})
         },
         unlocks: normalizeUnlocks(input.unlocks),
-        powersFtueSeen: typeof input.powersFtueSeen === 'boolean' ? input.powersFtueSeen : defaults.powersFtueSeen ?? false
+        powersFtueSeen: typeof input.powersFtueSeen === 'boolean' ? input.powersFtueSeen : defaults.powersFtueSeen ?? false,
+        // The ban list (`relic-ban-rules.ts`): kept only when it names a relic; an unknown id or a repeat is dropped.
+        // The rules' own limits (the cap, the rarities) are applied as each run starts, so a list stays the player's.
+        ...(normalizeRelicBans(input.relicBans).length > 0 ? { relicBans: normalizeRelicBans(input.relicBans) } : {})
     };
 };
+
+const normalizeRelicBans = (input: unknown): RelicId[] =>
+    [...new Set(runArray<unknown>(input).slice(0, PERSISTED_COLLECTION_LIMITS.inspectedEntries).filter(isRelicId))].slice(0, RELIC_IDS.length);
 
 /**
  * A cleared floor's chain record, folded into the profile: one Sharp floor when the chain reached

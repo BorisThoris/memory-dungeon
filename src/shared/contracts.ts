@@ -1132,6 +1132,12 @@ export interface RunState {
     storeStock?: Array<'miss' | 'peek' | 'shuffle' | 'bomb' | 'sweep' | 'inscribe' | RelicId | ElementalStoreId>;
     /** Relics bought in the store this run (`run-relic-rules.ts`), kept to the end of it. */
     relics?: RelicId[];
+    /**
+     * The ban list (`relic-ban-rules.ts`): relics no stop of this run puts on its shelf, set at the start from the
+     * profile's list (or a share key's) and held to the rules there. Absent when nothing is banned, which every run
+     * built before it is: the shelf then draws exactly as it did.
+     */
+    relicBans?: RelicId[];
     /** The biggest single break's score this floor: what band N5 reads the largest break's share from. */
     largestChunkScoreThisFloor: number;
     /** Pairs the magpie has taken back on this floor. */
@@ -1504,6 +1510,11 @@ export interface SaveData {
     playerStats?: PlayerStatsPersisted;
     unlocks?: string[];
     powersFtueSeen?: boolean;
+    /**
+     * The ban list the player keeps in the Collection (`relic-ban-rules.ts`): relics a solo run's stops never shelve.
+     * Each run holds it to its rules as it starts (`RunState.relicBans`). Absent when nothing is banned.
+     */
+    relicBans?: RelicId[];
 }
 
 /**

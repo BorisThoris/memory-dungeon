@@ -32,6 +32,11 @@
  * `--unready=a,b` (measurement only) is the counterpart: it takes the named shipped pool relics off the shelf for this run
  * (`withRelicsUnready`), so a smaller pool can be measured on the current rules (the shelf dilution study, rules 120:
  * the 21-relic shelf of rules 116 is `--unready=compass_needle,masons_square,lodestone,bellows,jewelers_loupe,gravediggers_spade`).
+ *
+ * The ban list (`relic-ban-rules.ts`): `--arms=none,normal,banned` plays a third arm, the normal store on a run started with
+ * a ban list, and adds its paired difference against `normal`. `--bans=N` (default 10) draws a random legal list per seed
+ * (`soakRelicBans`, clamped to the cap: nine at rules 120); `--ban-list=a,b` bans the named relics on every seed instead
+ * (held to the rules the same way), for a chosen list such as the weakest relics.
  */
 import { spawn } from 'node:child_process';
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -45,7 +50,9 @@ import { RELIC_IDS } from '../src/shared/run-relic-rules';
 import { RELIC_POOL_FAMILY, RELIC_POOL_READY } from '../src/shared/relic-pool-rules';
 import { formatSoakEconomy, formatStopChoices } from './soak-economy-report';
 import { heldBackRelics, pickShareLow, withRelicsReady, withRelicsUnready } from './soak-relic-value';
+import { legalRelicBans } from '../src/shared/relic-ban-rules';
 import {
+    soakRelicBans,
     INFORMED_SOAK_PLAYERS,
     SOAK_PLAYERS,
     SOAK_STORE_ARMS,
@@ -63,7 +70,7 @@ type AblationRun = Pick<
     | 'floorsCleared' | 'ended' | 'purchases' | 'relicsBought' | 'evolutions' | 'firstEvolutionFloor' | 'fusions' | 'stops' | 'fourthRelicStop'
     | 'relicLedger' | 'evolutionsOffered' | 'floorStarts' | 'deathFloor' | 'memory' | 'goldEarned' | 'goldBySource' | 'goldAtEnd' | 'stopChoice'
     | 'sweepsBought' | 'sweepsUsed' | 'inscriptionsBought' | 'inscriptionsUsed' | 'blueprints' | 'rankedOffersShown' | 'rankedOffersAffordable' | 'rankedOffersBought'
-> & { player: string; arm: SoakStoreArm; seedIndex: number; violations: number };
+> & { player: string; arm: SoakStoreArm; seedIndex: number; violations: number; relicBans?: number };
 
 const SEED_BASE = 31_337;
 /** The first act boss's floor on the current rules: the first floor a blueprint can drop (ST-6's evolution report). */
@@ -101,6 +108,8 @@ const parseArgs = (argv: readonly string[]) => {
         json: value('json'),
         ready: parseReady(value('ready')),
         unready: parseUnready(value('unready')),
+        bans: count('bans', 10),
+        banList: value('ban-list') ? legalRelicBans(value('ban-list')!.split(',').map((id) => id.trim()) as RelicId[], GAME_RULES_VERSION) : null,
         pickShares: argv.includes('--pick-shares') || value('ready') !== undefined || value('unready') !== undefined
     };
 };
@@ -132,8 +141,11 @@ const tasksOf = (options: Options) =>
     Object.keys(options.players).flatMap((player) => options.arms.flatMap((arm) => Array.from({ length: options.seeds }, (_unused, seedIndex) => ({ player, arm, seedIndex }))));
 
 const playTask = (options: Options, task: { player: string; arm: SoakStoreArm; seedIndex: number }): AblationRun => {
+    const seed = options.seedBase + task.seedIndex * SEED_STEP;
     const report = soakRun({
-        seed: options.seedBase + task.seedIndex * SEED_STEP,
+        seed,
+        // The ban list's arm (`relic-ban-rules.ts`): a chosen list, or a random legal one on the seed's own die.
+        ...(task.arm === 'banned' ? { relicBans: options.banList ?? soakRelicBans(seed, options.bans) } : {}),
         player: options.players[task.player]!,
         // The same name in every arm: it seeds the dice, so the arms are paired seed by seed.
         playerName: task.player,
@@ -169,6 +181,7 @@ const playTask = (options: Options, task: { player: string; arm: SoakStoreArm; s
         rankedOffersAffordable: report.rankedOffersAffordable,
         rankedOffersBought: report.rankedOffersBought,
         ...(report.stopChoice ? { stopChoice: report.stopChoice } : {}),
+        relicBans: report.relicBans.length,
         violations: report.violations.length
     };
 };
@@ -276,6 +289,14 @@ const reportDepth = (options: Options, runs: readonly AblationRun[]): string[] =
             out.push(table(['arms', 'mean diff', '95% bootstrap', '95% normal', 'median diff', 'better/same/worse'], paired));
         }
         out.push(...reportSplit(options, player, byArm));
+        // The ban list (`relic-ban-rules.ts`): what a run with a list keeps of the store's gain, paired by seed.
+        const banned = byArm.get('banned');
+        const normal = byArm.get('normal');
+        if (banned && normal) {
+            const listed = banned.map((run) => run.relicBans ?? 0);
+            out.push(`\nThe ban list (${player}): banned minus normal, floors cleared, paired by seed; ${options.banList ? `list ${options.banList.join(', ')}` : `random legal lists of up to ${options.bans}`} (mean ${fixed(mean(listed), 1)} relics banned).`);
+            out.push(table(['arms', 'mean diff', '95% bootstrap', '95% normal', 'better/same/worse'], [pairedCells('banned - normal', banned.map((run, index) => run.floorsCleared - normal[index]!.floorsCleared))]));
+        }
     }
     return out;
 };

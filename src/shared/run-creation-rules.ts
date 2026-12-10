@@ -6,6 +6,7 @@ import {
     INITIAL_SHUFFLE_CHARGES,
     type BoardState,
     type MutatorId,
+    type RelicId,
     type RealmDoor,
     type RunState,
     type WeakerShuffleMode
@@ -23,6 +24,7 @@ import { createPassAndPlayState } from './pass-and-play-rules';
 import { enterRealmFloor, openingRealmDoor } from './realm-rules';
 import { gateOmensFor, OMEN_DISCOVERY_FROM } from './run-signature-rules';
 import { traitCharges } from './trait-sighting';
+import { legalRelicBans } from './relic-ban-rules';
 
 export interface CreateRunOptions {
     campPreference?: RunState['campPreference'];
@@ -61,6 +63,11 @@ export interface CreateRunOptions {
      * Gate may draw (`run-signature-rules.ts`). Omitted, as for a shared seed or a table: the first ones.
      */
     runsFinished?: number;
+    /**
+     * The ban list (`relic-ban-rules.ts`): relics the run's stops never shelve. Held to the run's rules here, the one
+     * place every start passes through (the sheet, a retry, a share key, the soak, the hall); kept only when it bans something.
+     */
+    relicBans?: readonly RelicId[];
 }
 
 const randomRunSeed = (): number => Math.floor(Math.random() * 0x7fffffff);
@@ -136,6 +143,8 @@ export const createNewRun = (bestScore: number, options: CreateRunOptions = {}):
         ...(rulesVersion >= 64 && options.campPreference ? { campPreference: options.campPreference } : {}),
         // A shared table plays the game as it is: no Depth.
         ...(options.depth && options.passAndPlaySeats == null ? { depth: Math.min(MAX_DEPTH, Math.max(0, Math.floor(options.depth))) } : {}),
+        // A shared table plays the game as it is: no ban list either. An empty list is no field, so the run is the one it was.
+        ...(options.passAndPlaySeats == null && legalRelicBans(options.relicBans, rulesVersion).length > 0 ? { relicBans: legalRelicBans(options.relicBans, rulesVersion) } : {}),
         gameMode,
         shuffleNonce: 0,
         activeMutators,

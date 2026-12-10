@@ -1793,6 +1793,7 @@
                 "stopSetAside",
                 "stopReturned",
                 "stopOfferRanks",
+                "relicBans",
                 "levelComplete",
                 "nextFloor"
             ],
@@ -3864,6 +3865,38 @@
                 "src/shared/relic-pool-workshop.test.ts",
                 "src/shared/test-hall-rooms.test.ts"
             ]
+        },
+        {
+            "id": "inventory.relic_bans",
+            "label": "Relic bans",
+            "kind": "inventory",
+            "role": "relics_the_player_banned_are_never_drawn_for_a_stops_shelf",
+            "evidence": [
+                "src/shared/relic-ban-rules.ts",
+                "src/shared/run-store-rules.ts",
+                "src/shared/run-creation-rules.ts",
+                "src/shared/run-share-key.ts",
+                "src/renderer/components/CollectionScreen.tsx"
+            ],
+            "reads": [
+                "runRulesVersion"
+            ],
+            "writes": [
+                "relicBans"
+            ],
+            "enables": [
+                "progression.store_stop"
+            ],
+            "blocks": [],
+            "softlockGuards": [
+                "bans-keep-every-rarity-able-to-fill-the-shelf",
+                "bans-held-to-the-rules-at-run-start"
+            ],
+            "tests": [
+                "src/shared/relic-ban-rules.test.ts",
+                "src/shared/test-hall-rooms.test.ts",
+                "src/shared/run-soak.test.ts"
+            ]
         }
     ],
     "edges": [
@@ -5522,6 +5555,24 @@
             "target": "feedback.gameplay_hud",
             "kind": "displays",
             "label": "the peeked card's partner lit, and the relic's trigger chip"
+        },
+        {
+            "source": "progression.run_setup",
+            "target": "inventory.relic_bans",
+            "kind": "grants",
+            "label": "the profile’s ban list, held to the run’s rules, is stored on the run at its start"
+        },
+        {
+            "source": "inventory.relic_bans",
+            "target": "progression.store_stop",
+            "kind": "modifies",
+            "label": "a banned relic is left out of every shelf draw: the opening shelf, a reroll and the works-with swap"
+        },
+        {
+            "source": "inventory.relic_bans",
+            "target": "feedback.gameplay_hud",
+            "kind": "displays",
+            "label": "the Collection’s Relics section marks each banned relic and counts the list against its cap"
         }
     ],
     "coverage": {

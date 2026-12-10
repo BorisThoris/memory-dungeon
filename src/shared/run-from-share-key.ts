@@ -28,7 +28,9 @@ export const createRunFromShareKey = (
         runRulesVersionOverride: key.rulesVersion,
         runSeed: key.seed,
         campPreference: key.campPreference,
-        ...(key.depth ? { depth: key.depth } : {})
+        ...(key.depth ? { depth: key.depth } : {}),
+        // The key's ban list and only the key's: a shared seed never takes the receiver's own list (`relic-ban-rules.ts`).
+        relicBans: key.relicBans ? [...key.relicBans] : []
     };
 
     switch (key.variant) {

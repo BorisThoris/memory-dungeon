@@ -556,7 +556,8 @@ describe('save normalization', () => {
             'settings.cameraViewportModePreference',
             'settings.pairProximityHintsEnabled',
             'settings.dailyMusicEnabled',
-            'settings.seenCardMarksEnabled'
+            'settings.seenCardMarksEnabled',
+            'relicBans'
         ]);
         expect(policies.every((policy) => policy.scope === 'persisted_save')).toBe(true);
         expect(shouldSaveFieldRequireMigration('runHistory')).toBe(true);

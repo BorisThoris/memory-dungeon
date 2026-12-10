@@ -8,6 +8,10 @@ import { getCosmeticCollectionRows } from '../../shared/cosmetics';
 import { HONOR_UNLOCK_CATALOG, HONOR_UNLOCK_ORDER, hasHonorUnlock } from '../../shared/honorUnlocks';
 import { getMetaHonorMarks, getPermanentUpgradeRows } from '../../shared/meta-progression';
 import { ACHIEVEMENT_IDS } from '../../shared/save-data';
+import { GAME_RULES_VERSION, type RelicId } from '../../shared/contracts';
+import { bannableRelics, legalRelicBans, relicBanCap, relicBanRefusal } from '../../shared/relic-ban-rules';
+import { relicText } from '../../shared/run-relic-rules';
+import { relicRarity } from '../../shared/stop-choice-rules';
 import { playUiBackSfx, playUiClickSfx, resumeUiSfxContext, uiSfxGainFromSettings } from '../audio/uiSfx';
 import { FittedGrid, MetaShell, SectionRail } from '../ui';
 import { collectionStorageNote } from '../copy/collectionStorageNote';
@@ -19,9 +23,13 @@ import styles from './CollectionScreen.module.css';
  * Collection. One section rail over one fitted grid: achievements, feats, honors, cosmetics,
  * upgrades. Each card states what it is, whether it is earned, and what earns it. The reward
  * signal, gallery, payoff burst, lane-map and impact strips restated the same rows and are gone.
+ *
+ * Relics (`relic-ban-rules.ts`): every relic the shelf can offer, each a button that bans it from the stops' shelves or
+ * lifts its ban. Replicat's ban list; the rules cap it (a third of the pool, ten at most) and keep each rarity able to fill a
+ * shelf, and a refused press changes nothing and says why on the card.
  */
 
-type CollectionSectionId = 'achievements' | 'feats' | 'honors' | 'cosmetics' | 'upgrades';
+type CollectionSectionId = 'achievements' | 'feats' | 'honors' | 'cosmetics' | 'upgrades' | 'relics';
 
 interface CollectionEntry {
     id: string;
@@ -30,6 +38,8 @@ interface CollectionEntry {
     /** Right-aligned state chip: Earned, Locked, 3 picks, Equipped. */
     status: string;
     earned: boolean;
+    /** The Relics section: the relic the card bans, and whether a press would be refused. */
+    relic?: { id: RelicId; banned: boolean; refused: boolean };
 }
 
 interface CollectionSection {
@@ -39,12 +49,16 @@ interface CollectionSection {
     entries: readonly CollectionEntry[];
     /** "12 of 30" for the rail badge and the subtitle. */
     earnedCount: number;
+    /** A rail badge and a subtitle of the section's own, in place of "12 of 30". */
+    badge?: string;
+    summary?: string;
 }
 
 const CollectionScreen = () => {
-    const { closeSubscreen, saveData, settings, steamConnected } = useAppStore(
+    const { closeSubscreen, saveData, settings, steamConnected, toggleRelicBan } = useAppStore(
         useShallow((state) => ({
             closeSubscreen: state.closeSubscreen,
+            toggleRelicBan: state.toggleRelicBan,
             saveData: state.saveData,
             settings: state.settings,
             steamConnected: state.steamConnected
@@ -97,12 +111,31 @@ const CollectionScreen = () => {
             earned: row.status === 'owned'
         }));
 
+        // The ban list (`relic-ban-rules.ts`), held to the current rules: what the next run will keep.
+        const bans = legalRelicBans(saveData.relicBans, GAME_RULES_VERSION);
+        const cap = relicBanCap(GAME_RULES_VERSION);
+        const rarityLabel = { common: tr.s('Common'), uncommon: tr.s('Uncommon'), rare: tr.s('Rare') } as const;
+        const relics: CollectionEntry[] = bannableRelics(GAME_RULES_VERSION).map((id) => {
+            const banned = bans.includes(id);
+            const refusal = banned ? null : relicBanRefusal(bans, id, GAME_RULES_VERSION);
+            const text = relicText(id, { runRulesVersion: GAME_RULES_VERSION });
+            return {
+                id,
+                title: text.title,
+                detail: text.body,
+                status: banned ? tr.s('Banned') : refusal === 'cap' ? tr`Ban list full (${cap})` : refusal === 'rarity' ? tr.s('Keeps its rarity') : rarityLabel[relicRarity(id, GAME_RULES_VERSION)],
+                earned: banned,
+                relic: { id, banned, refused: refusal !== null }
+            };
+        });
+
         return [
             { id: 'achievements', label: tr.s('Achievements'), kicker: tr.s('Achievement'), entries: achievements, earnedCount: achievements.filter((row) => row.earned).length },
             { id: 'feats', label: tr.s('Feats'), kicker: tr.s('Feat'), entries: feats, earnedCount: feats.filter((row) => row.earned).length },
             { id: 'honors', label: tr.s('Honors'), kicker: tr.s('Honor'), entries: honors, earnedCount: honors.filter((row) => row.earned).length },
             { id: 'cosmetics', label: tr.s('Cosmetics'), kicker: tr.s('Cosmetic'), entries: cosmetics, earnedCount: cosmetics.filter((row) => row.earned).length },
-            { id: 'upgrades', label: tr.s('Upgrades'), kicker: tr.s('Permanent upgrade'), entries: upgrades, earnedCount: upgrades.filter((row) => row.earned).length }
+            { id: 'upgrades', label: tr.s('Upgrades'), kicker: tr.s('Permanent upgrade'), entries: upgrades, earnedCount: upgrades.filter((row) => row.earned).length },
+            { id: 'relics', label: tr.s('Relics'), kicker: tr.s('Store relic'), entries: relics, earnedCount: bans.length, badge: tr`${bans.length}/${cap} banned`, summary: tr`${bans.length} of ${cap} relics banned from the shelf. Press a relic to ban it or lift its ban; the next run you start keeps the list.` }
         ];
     }, [saveData]);
 
@@ -118,7 +151,7 @@ const CollectionScreen = () => {
                 playUiBackSfx(uiGain);
                 closeSubscreen();
             }}
-            subtitle={tr`${activeSection.earnedCount} of ${activeSection.entries.length} ${activeSection.label.toLowerCase()} · ${plural(honorMarks, { one: '{0} honor mark', other: '{0} honor marks' })} · ${collectionStorageNote({ isAchievements: activeSection.id === 'achievements', steamConnected, desktop: hasDesktopBridge() })}`}
+            subtitle={activeSection.summary ?? tr`${activeSection.earnedCount} of ${activeSection.entries.length} ${activeSection.label.toLowerCase()} · ${plural(honorMarks, { one: '{0} honor mark', other: '{0} honor marks' })} · ${collectionStorageNote({ isAchievements: activeSection.id === 'achievements', steamConnected, desktop: hasDesktopBridge() })}`}
             testId="collection-screen"
             title={tr.s("Collection")}
             toolbar={
@@ -133,7 +166,7 @@ const CollectionScreen = () => {
                         setActiveSectionId(id as CollectionSectionId);
                     }}
                     options={sections.map((section) => ({
-                        badge: `${section.earnedCount}/${section.entries.length}`,
+                        badge: section.badge ?? `${section.earnedCount}/${section.entries.length}`,
                         id: section.id,
                         label: section.label
                     }))}
@@ -147,16 +180,43 @@ const CollectionScreen = () => {
                 itemNoun={activeSection.label.toLowerCase()}
                 keyForItem={(entry) => `${activeSection.id}:${entry.id}`}
                 minColumnWidth={250}
-                renderItem={(entry) => (
-                    <article className={styles.card} data-earned={entry.earned ? 'true' : 'false'} data-section={activeSection.id}>
-                        <span className={styles.cardHead}>
-                            <span className={styles.cardKicker}>{activeSection.kicker}</span>
-                            <span className={styles.cardStatus}>{entry.status}</span>
-                        </span>
-                        <strong className={styles.cardTitle}>{entry.title}</strong>
-                        <p className={styles.cardBody}>{renderEmphasis(entry.detail)}</p>
-                    </article>
-                )}
+                renderItem={(entry) => {
+                    const body = (
+                        <>
+                            <span className={styles.cardHead}>
+                                <span className={styles.cardKicker}>{activeSection.kicker}</span>
+                                <span className={styles.cardStatus}>{entry.status}</span>
+                            </span>
+                            <strong className={styles.cardTitle}>{entry.title}</strong>
+                            <p className={styles.cardBody}>{renderEmphasis(entry.detail)}</p>
+                        </>
+                    );
+                    const relic = entry.relic;
+                    // A relic card is the ban toggle itself; a refused press is disabled rather than silent.
+                    return relic ? (
+                        <button
+                            aria-label={relic.banned ? tr`Lift the ban on ${entry.title}` : tr`Ban ${entry.title} from the shelf`}
+                            aria-pressed={relic.banned}
+                            className={`${styles.card} ${styles.relicCard}`}
+                            data-banned={relic.banned ? 'true' : 'false'}
+                            data-section={activeSection.id}
+                            data-testid={`collection-relic-${relic.id}`}
+                            disabled={relic.refused}
+                            onClick={() => {
+                                resumeUiSfxContext();
+                                playUiClickSfx(uiGain);
+                                toggleRelicBan(relic.id);
+                            }}
+                            type="button"
+                        >
+                            {body}
+                        </button>
+                    ) : (
+                        <article className={styles.card} data-earned={entry.earned ? 'true' : 'false'} data-section={activeSection.id}>
+                            {body}
+                        </article>
+                    );
+                }}
                 resetKey={activeSectionId}
                 rowHeight={146}
                 testId="collection-entries"
