@@ -5,11 +5,11 @@
     "name": "memory-dungeon",
     "trackedFileCount": 3864,
     "codeFileCount": 1657,
-    "exportedSymbolCount": 5417,
+    "exportedSymbolCount": 5418,
     "contentItemCount": 16,
     "mechanicCount": 107,
     "stateFieldCount": 186,
-    "relationshipCount": 15418
+    "relationshipCount": 15421
   },
   "inventory": [
     {
@@ -843,8 +843,8 @@
     {
       "path": "docs/gameplay/GAMEPLAY_MECHANICS_CATALOG.auto-appendix.md",
       "category": "documentation",
-      "bytes": 163132,
-      "sha256": "03dd68111ec2beac2824ccb1bb88416f48a96e9250a40ead24b309146500cd0f"
+      "bytes": 164534,
+      "sha256": "a0c2f22cfdb502444af2a5d298f5473f90f36ab7abe267c2ee5e9cce6c56e30b"
     },
     {
       "path": "docs/gameplay/GAMEPLAY_MECHANICS_CATALOG.md",
@@ -1473,8 +1473,8 @@
     {
       "path": "docs/product/STORE_TRAITS_REDESIGN_2026-11-27.md",
       "category": "documentation",
-      "bytes": 121407,
-      "sha256": "ad91e01a7d6d9609fe29d82f032592f8e25effd038d13e0d6a6225c9567a4eb3"
+      "bytes": 124843,
+      "sha256": "b6918b534fefb5c8e961af06b0b9eacfc307d66eb50e5aefd3201397b74f9069"
     },
     {
       "path": "docs/product/TASK_RECONCILIATION_2026-10-22.md",
@@ -2674,13 +2674,13 @@
       "path": "docs/system-diagrams/AUDIT.md",
       "category": "documentation",
       "bytes": 10620,
-      "sha256": "e725d9cf8becd98876aecc8dace0a34b670c67336d0868e87c72a5ddab7b257b"
+      "sha256": "37542a78fb5c0a746aafe940a168767efe0b7e0d265f47c3f7bb4e24419f261d"
     },
     {
       "path": "docs/system-diagrams/README.md",
       "category": "documentation",
       "bytes": 33564,
-      "sha256": "788b3573cc24b6b3fcb74b3aed8f9bff30813440ea3734b44a061652b4f29bdd"
+      "sha256": "36d8f65ad0b50059fe268c1d619539f32fb042a9681252bafa44df25c5e90781"
     },
     {
       "path": "docs/THESIS_THE_ADDICTIVE_LOOP.md",
@@ -4935,8 +4935,8 @@
     {
       "path": "public/og-image.jpg",
       "category": "asset",
-      "bytes": 133637,
-      "sha256": "3a4ac85654cbf197c9417783170c1f0ae387e086eca05788a225e680e898ecf1"
+      "bytes": 86896,
+      "sha256": "42625cf24972ace406a0a9ae7c46d25c2803ae99f6e0cef8308595d8f872397c"
     },
     {
       "path": "public/privacy.html",
@@ -6783,8 +6783,8 @@
     {
       "path": "src/mechanics/board_turn_resolution/mechanic.ts",
       "category": "source",
-      "bytes": 8145,
-      "sha256": "5ab1c454f66fd96bfc46268ec2af1ef005e2ce966d21d65ce99f26cf48bb1816"
+      "bytes": 8225,
+      "sha256": "6456bf130ae9d8821d41a4ef9b8054aa0814227924cf0ff1b998bb234ff779df"
     },
     {
       "path": "src/mechanics/bomb/hall.ts",
@@ -6843,8 +6843,8 @@
     {
       "path": "src/mechanics/chain_chunk_fever/mechanic.ts",
       "category": "source",
-      "bytes": 15746,
-      "sha256": "12447f2a1e25261d320105e37edf215934f7f6004857854b47e6a6b80c76d4d2"
+      "bytes": 15826,
+      "sha256": "2e355381c5f47429c6ac55375f2d9e77e58cbd066b08baaae67efb2223f28053"
     },
     {
       "path": "src/mechanics/cleanup/hall.ts",
@@ -6873,8 +6873,8 @@
     {
       "path": "src/mechanics/combo_heat_perks/mechanic.ts",
       "category": "source",
-      "bytes": 8780,
-      "sha256": "d5354bfe1184527d6ad99f747f504636f08d7957fcd796a76c55763330fd73de"
+      "bytes": 8860,
+      "sha256": "4cd080fb3d2fe3257a787f693106eab30147a8c3e32ace16e19934e39ff6e9f7"
     },
     {
       "path": "src/mechanics/compass_needle/hall.ts",
@@ -6897,8 +6897,8 @@
     {
       "path": "src/mechanics/conduit/mechanic.ts",
       "category": "source",
-      "bytes": 6603,
-      "sha256": "07b051eb38d2f37f4821c30ef949e6d3c004061d899f02e45b58f06bb8cbd192"
+      "bytes": 6683,
+      "sha256": "be715f51375e26e4bd3f1150fda9f4b17920406ce5bb6382ae09309432270f29"
     },
     {
       "path": "src/mechanics/contract_loadout/mechanic.ts",
@@ -6963,8 +6963,8 @@
     {
       "path": "src/mechanics/echo/mechanic.ts",
       "category": "source",
-      "bytes": 6827,
-      "sha256": "0d528989add0fec908f32b3a46cf84dee81e3dd69228d5f6d2959df44f7e90ef"
+      "bytes": 6907,
+      "sha256": "55087e5c4b52d298a9ba4d6d8881681adce484c4a2ecfb4e5701c94ba310c1f2"
     },
     {
       "path": "src/mechanics/element_alchemy/mechanic.ts",
@@ -7137,14 +7137,14 @@
     {
       "path": "src/mechanics/hall-index.ts",
       "category": "source",
-      "bytes": 6472,
-      "sha256": "4f03f89422e586648c47df4797ccfed99cd18f62c3979b45800c132b78cd26fd"
+      "bytes": 6497,
+      "sha256": "41ad52bd4df0cfc8221ccae66856a9e6efb3a8d7d26ac7b6b0f1fe455c5d15f5"
     },
     {
       "path": "src/mechanics/heavy/mechanic.ts",
       "category": "source",
-      "bytes": 6242,
-      "sha256": "815793cfccd37455eca09b88faffd5969fbc098a3f314aa7d7102c0a174118d4"
+      "bytes": 6322,
+      "sha256": "30cdf5aa2bee2f2125dca8d1d28e044757e40b9126496f1ac6e6ba9b91591112"
     },
     {
       "path": "src/mechanics/hold/hall.ts",
@@ -7155,8 +7155,8 @@
     {
       "path": "src/mechanics/hold/mechanic.ts",
       "category": "source",
-      "bytes": 4977,
-      "sha256": "92cca6f08d3d578aea7d261c6d8df1411888e3a511c20f2f3a1287b74836f16a"
+      "bytes": 5057,
+      "sha256": "b5f27861e9abdd65a73e83afafe846e73869c12320df3883a45f39a95727e624"
     },
     {
       "path": "src/mechanics/hourglass_pair/hall.ts",
@@ -7221,8 +7221,8 @@
     {
       "path": "src/mechanics/lantern_light/mechanic.ts",
       "category": "source",
-      "bytes": 7275,
-      "sha256": "0effcf1f130b12ee04f5bf8f2b95d4c2d857541d569dcb5de24d186d5a06dd9e"
+      "bytes": 7355,
+      "sha256": "eb7533960fedae7cbf5c7540840f04779f722f8d8848ba71c2dde1787b42f667"
     },
     {
       "path": "src/mechanics/layers/hall.ts",
@@ -7287,8 +7287,8 @@
     {
       "path": "src/mechanics/masks/mechanic.ts",
       "category": "source",
-      "bytes": 4553,
-      "sha256": "8088f0159db88400a4e1f72d0ce10a7da1482868968fbf005a18194be66a4359"
+      "bytes": 4633,
+      "sha256": "4d3060177c21f09e83da1b5fe692a10674af18cb21172b33a9bb68425b9372bd"
     },
     {
       "path": "src/mechanics/masons_square/hall.ts",
@@ -7365,8 +7365,8 @@
     {
       "path": "src/mechanics/n_back_anchor/mechanic.ts",
       "category": "source",
-      "bytes": 7148,
-      "sha256": "255ea35732fe3ebcb1cfe1623e9967efd7778cd937c5a3d3cbb524e02f60baac"
+      "bytes": 7228,
+      "sha256": "42bb0ce94e13bc5f50ee0c398828e1ac461cff57dd805c80ef48f1c9f7f888c0"
     },
     {
       "path": "src/mechanics/peek_charge/mechanic.ts",
@@ -7383,8 +7383,8 @@
     {
       "path": "src/mechanics/pin/mechanic.ts",
       "category": "source",
-      "bytes": 7393,
-      "sha256": "e8d45bf04c5f2281ea6af4e428aa54f28e12a9f7297fc216920eb9ae95e4026e"
+      "bytes": 7473,
+      "sha256": "add3e1f5050de5386f4f8dfea70147b61aedbb895755eea59bc3b50631d14c64"
     },
     {
       "path": "src/mechanics/plumb_line/mechanic.ts",
@@ -7509,8 +7509,8 @@
     {
       "path": "src/mechanics/restless_floor/mechanic.ts",
       "category": "source",
-      "bytes": 7374,
-      "sha256": "74f2da0aeaa5f71f83fbb2364e797d38718d187d290fc711766c53f27e4ab855"
+      "bytes": 7454,
+      "sha256": "5c04ca8e923a961e05699b8e86b837fb345a92d34cb30c1435f3f4ea1251318f"
     },
     {
       "path": "src/mechanics/run_flow/mechanic.ts",
@@ -7581,20 +7581,20 @@
     {
       "path": "src/mechanics/skittish_cards/mechanic.ts",
       "category": "source",
-      "bytes": 7847,
-      "sha256": "bb77c01bbd8169608d5e4f76b970d8b130122e715400b3cb4619155ddf76ed33"
+      "bytes": 7927,
+      "sha256": "196e698853f5689de4d77a4a05408ccd3334b69a2865c3c0faf0e34fe4865b50"
     },
     {
       "path": "src/mechanics/sleepers/hall.ts",
       "category": "source",
-      "bytes": 2229,
-      "sha256": "9cbbe8e1ef84ea5939d8ae78dcf03e1a876f10d276568c435d53367bf93d3c9a"
+      "bytes": 5980,
+      "sha256": "f518e7b6be73822031737eb70c3e33f850ab1771a4279c2a4d576ce167fd0dcd"
     },
     {
       "path": "src/mechanics/sleepers/mechanic.ts",
       "category": "source",
-      "bytes": 4184,
-      "sha256": "547c43938e517eee9629be513c83579e6533d5d4b59a7e46252f6d438238fbb0"
+      "bytes": 4466,
+      "sha256": "23107da64617a7daa850a1788a925e6adaa0cf4360f6ff94fb58b3198eb4b731"
     },
     {
       "path": "src/mechanics/soak-index.ts",
@@ -7623,8 +7623,8 @@
     {
       "path": "src/mechanics/stasis/mechanic.ts",
       "category": "source",
-      "bytes": 6235,
-      "sha256": "5f0ec13a5fbbf691a6d0893d8cd7e6261f30f3fc3027bb0b8a5b88f056138d3e"
+      "bytes": 6315,
+      "sha256": "8a05a4a2020176c06ac71547763094bdc3cd7659fc2920e8512a9da12c6162a3"
     },
     {
       "path": "src/mechanics/still_bell_charge/hall.ts",
@@ -7707,8 +7707,8 @@
     {
       "path": "src/mechanics/wanderers/mechanic.ts",
       "category": "source",
-      "bytes": 5255,
-      "sha256": "b88f797d2f6b9d60528d1226d3e2d0e9c56c2c10d6e8f0807dab59942c7524c5"
+      "bytes": 5335,
+      "sha256": "d10b37ab22f0ed6d8d5717ee55e732984536a39027460bc8ee5e6288b1f186fe"
     },
     {
       "path": "src/mechanics/warden/hall.ts",
@@ -17175,8 +17175,8 @@
     {
       "path": "src/shared/__snapshots__/mechanics-catalog-appendix-builder.test.ts.snap",
       "category": "source",
-      "bytes": 163610,
-      "sha256": "0de3adacadc483ac42192ea69d5f25755d8c381a34ad406629f4f3613fa8674d"
+      "bytes": 165014,
+      "sha256": "d9b1ae9b9cc8987b1a25870a9e29f80a784dee1a2a360afefe92d5320c8e71fe"
     },
     {
       "path": "src/shared/accessibility-targets-audit.test.ts",
@@ -17775,8 +17775,8 @@
     {
       "path": "src/shared/contracts.ts",
       "category": "source",
-      "bytes": 85618,
-      "sha256": "b29363399184b321317a3d805558e8c0b0bfdef2dafebe24e8ad083d6a922bc7"
+      "bytes": 85740,
+      "sha256": "adc418e20cb5232788c80fce1c26535fd09bf724eac508859bf152fa84610e1d"
     },
     {
       "path": "src/shared/control-label-ambiguity.test.ts",
@@ -19953,8 +19953,8 @@
     {
       "path": "src/shared/run-soak.test.ts",
       "category": "test",
-      "bytes": 17339,
-      "sha256": "6d45c62a8a7c6b4e0b0b83a6ee6507d2e316655141b4c1d8204612c8f7de7f53"
+      "bytes": 17464,
+      "sha256": "a39f337d3bfcf6f4e4b06c38b7258cf57cf0106517f73e0226076001bdc0250c"
     },
     {
       "path": "src/shared/run-soak.ts",
@@ -20163,14 +20163,14 @@
     {
       "path": "src/shared/sleeper-rules.test.ts",
       "category": "test",
-      "bytes": 6750,
-      "sha256": "2da801cdc928dd85a29b5858aa69d1c820283f4ea1d36fdbae44957fd7af86ea"
+      "bytes": 8091,
+      "sha256": "36a603241cfcbc24be83792030f8e21ffc91eebfe4fa403b253f85189d7c7f92"
     },
     {
       "path": "src/shared/sleeper-rules.ts",
       "category": "source",
-      "bytes": 10332,
-      "sha256": "00cbe488946245d9ac027069cd3f119a67107a9ef82dd16c4294052653adab5f"
+      "bytes": 11474,
+      "sha256": "92a893fc8ab4bd34c7c61050d688b87050cf6d4e9802eca457f3cd057ce0e3bb"
     },
     {
       "path": "src/shared/snowball-relic-rules.test.ts",
@@ -20656,7 +20656,7 @@
       "path": "src/shared/version-gate.test.ts",
       "category": "test",
       "bytes": 7364,
-      "sha256": "537c8f7e60e74f478aea0e2bbe7b5b8c5d4955a8a050353d39894206346f8021"
+      "sha256": "8c94a6b42e1054ab842bf2f23d6f9d9aea95097dd24c6829965e75df4eda99f7"
     },
     {
       "path": "src/shared/version-gate.ts",
@@ -26086,8 +26086,10 @@
       "path": "src/mechanics/sleepers/hall.ts",
       "layer": "other",
       "role": "production",
-      "lineCount": 34,
+      "lineCount": 84,
       "imports": [
+        "file:src/shared/contracts.ts",
+        "file:src/shared/sleeper-rules.ts",
         "file:src/shared/test-hall-kit.ts",
         "file:src/shared/test-hall-rooms.ts"
       ],
@@ -26101,7 +26103,7 @@
       "path": "src/mechanics/sleepers/mechanic.ts",
       "layer": "other",
       "role": "production",
-      "lineCount": 63,
+      "lineCount": 64,
       "imports": [
         "file:src/mechanics/define.ts"
       ],
@@ -53133,7 +53135,7 @@
       "path": "src/shared/run-soak.test.ts",
       "layer": "shared",
       "role": "test",
-      "lineCount": 203,
+      "lineCount": 204,
       "imports": [
         "file:src/shared/contracts.ts",
         "file:src/shared/game.ts",
@@ -54092,7 +54094,7 @@
       "path": "src/shared/sleeper-rules.test.ts",
       "layer": "shared",
       "role": "test",
-      "lineCount": 100,
+      "lineCount": 119,
       "imports": [
         "file:src/shared/board-generation.ts",
         "file:src/shared/contracts.ts",
@@ -54110,7 +54112,7 @@
       "path": "src/shared/sleeper-rules.ts",
       "layer": "shared",
       "role": "production",
-      "lineCount": 159,
+      "lineCount": 174,
       "imports": [
         "file:src/shared/contracts.ts",
         "file:src/shared/depth-rules.ts",
@@ -54131,6 +54133,7 @@
         "symbol:src/shared/sleeper-rules.ts#SLEEPER_RULES_FROM",
         "symbol:src/shared/sleeper-rules.ts#SLEEPER_THIRD_FLOOR",
         "symbol:src/shared/sleeper-rules.ts#SLEEPER_WAKE_TURNS",
+        "symbol:src/shared/sleeper-rules.ts#SLEEPER_WAKES_CLEAN_FROM",
         "symbol:src/shared/sleeper-rules.ts#sleeperCountFor",
         "symbol:src/shared/sleeper-rules.ts#sleepersForFloor",
         "symbol:src/shared/sleeper-rules.ts#wakeAllSleepers",
@@ -58413,8 +58416,8 @@
       "name": "rooms",
       "kind": "value",
       "file": "src/mechanics/sleepers/hall.ts",
-      "line": 5,
-      "endLine": 33
+      "line": 26,
+      "endLine": 83
     },
     {
       "id": "symbol:src/mechanics/sleepers/mechanic.ts#default",
@@ -58422,7 +58425,7 @@
       "kind": "ExportAssignment",
       "file": "src/mechanics/sleepers/mechanic.ts",
       "line": 10,
-      "endLine": 62
+      "endLine": 63
     },
     {
       "id": "symbol:src/mechanics/soak-index.ts#BLOCK_SOAK_INVARIANTS",
@@ -95525,16 +95528,16 @@
       "name": "applySleeperTurn",
       "kind": "value",
       "file": "src/shared/sleeper-rules.ts",
-      "line": 125,
-      "endLine": 158
+      "line": 140,
+      "endLine": 173
     },
     {
       "id": "symbol:src/shared/sleeper-rules.ts#dealSleepers",
       "name": "dealSleepers",
       "kind": "value",
       "file": "src/shared/sleeper-rules.ts",
-      "line": 49,
-      "endLine": 75
+      "line": 64,
+      "endLine": 90
     },
     {
       "id": "symbol:src/shared/sleeper-rules.ts#SLEEPER_CHAIN_HOLDS",
@@ -95585,36 +95588,44 @@
       "endLine": 28
     },
     {
+      "id": "symbol:src/shared/sleeper-rules.ts#SLEEPER_WAKES_CLEAN_FROM",
+      "name": "SLEEPER_WAKES_CLEAN_FROM",
+      "kind": "value",
+      "file": "src/shared/sleeper-rules.ts",
+      "line": 39,
+      "endLine": 39
+    },
+    {
       "id": "symbol:src/shared/sleeper-rules.ts#sleeperCountFor",
       "name": "sleeperCountFor",
       "kind": "value",
       "file": "src/shared/sleeper-rules.ts",
-      "line": 39,
-      "endLine": 46
+      "line": 54,
+      "endLine": 61
     },
     {
       "id": "symbol:src/shared/sleeper-rules.ts#sleepersForFloor",
       "name": "sleepersForFloor",
       "kind": "value",
       "file": "src/shared/sleeper-rules.ts",
-      "line": 33,
-      "endLine": 33
+      "line": 48,
+      "endLine": 48
     },
     {
       "id": "symbol:src/shared/sleeper-rules.ts#wakeAllSleepers",
       "name": "wakeAllSleepers",
       "kind": "value",
       "file": "src/shared/sleeper-rules.ts",
-      "line": 108,
-      "endLine": 119
+      "line": 123,
+      "endLine": 134
     },
     {
       "id": "symbol:src/shared/sleeper-rules.ts#wakeSleeper",
       "name": "wakeSleeper",
       "kind": "value",
       "file": "src/shared/sleeper-rules.ts",
-      "line": 88,
-      "endLine": 105
+      "line": 103,
+      "endLine": 120
     },
     {
       "id": "symbol:src/shared/snowball-relic-rules.ts#applyFusion",
@@ -100122,7 +100133,7 @@
         },
         {
           "path": "src/shared/run-soak.test.ts",
-          "line": 138
+          "line": 139
         }
       ],
       "enables": [
@@ -100174,7 +100185,7 @@
         },
         {
           "path": "src/shared/run-soak.test.ts",
-          "line": 106
+          "line": 107
         }
       ],
       "enables": [],
@@ -100220,7 +100231,7 @@
         },
         {
           "path": "src/shared/run-soak.test.ts",
-          "line": 117
+          "line": 118
         }
       ],
       "enables": [
@@ -100267,7 +100278,7 @@
         },
         {
           "path": "src/shared/run-soak.test.ts",
-          "line": 117
+          "line": 118
         }
       ],
       "enables": [
@@ -100314,7 +100325,7 @@
         },
         {
           "path": "src/shared/run-soak.test.ts",
-          "line": 117
+          "line": 118
         }
       ],
       "enables": [
@@ -100357,7 +100368,7 @@
         },
         {
           "path": "src/shared/run-soak.test.ts",
-          "line": 127
+          "line": 128
         }
       ],
       "enables": [],
@@ -100406,7 +100417,7 @@
         },
         {
           "path": "src/shared/run-soak.test.ts",
-          "line": 109
+          "line": 110
         }
       ],
       "enables": [],
@@ -100536,7 +100547,7 @@
         },
         {
           "path": "src/shared/sleeper-rules.ts",
-          "line": 69
+          "line": 84
         },
         {
           "path": "src/renderer/components/GameScreen.tsx",
@@ -100604,7 +100615,7 @@
         },
         {
           "path": "src/shared/run-soak.test.ts",
-          "line": 76
+          "line": 77
         }
       ],
       "enables": [],
@@ -100732,7 +100743,7 @@
         },
         {
           "path": "src/shared/run-soak.test.ts",
-          "line": 143
+          "line": 144
         }
       ],
       "enables": [
@@ -100783,7 +100794,7 @@
         },
         {
           "path": "src/shared/run-soak.test.ts",
-          "line": 143
+          "line": 144
         }
       ],
       "enables": [
@@ -100945,7 +100956,7 @@
         },
         {
           "path": "src/shared/run-soak.test.ts",
-          "line": 118
+          "line": 119
         }
       ],
       "enables": [
@@ -100993,7 +101004,7 @@
         },
         {
           "path": "src/shared/run-soak.test.ts",
-          "line": 108
+          "line": 109
         }
       ],
       "enables": [],
@@ -101207,7 +101218,7 @@
         },
         {
           "path": "src/shared/run-soak.test.ts",
-          "line": 50
+          "line": 51
         }
       ],
       "enables": [
@@ -101243,7 +101254,7 @@
         },
         {
           "path": "src/shared/run-soak.test.ts",
-          "line": 50
+          "line": 51
         },
         {
           "path": "src/shared/test-hall-rooms.test.ts",
@@ -101285,7 +101296,7 @@
         },
         {
           "path": "src/shared/run-soak.test.ts",
-          "line": 143
+          "line": 144
         }
       ],
       "enables": [
@@ -101479,7 +101490,7 @@
         },
         {
           "path": "src/shared/run-soak.test.ts",
-          "line": 118
+          "line": 119
         }
       ],
       "enables": [],
@@ -101671,7 +101682,7 @@
         },
         {
           "path": "src/shared/run-soak.test.ts",
-          "line": 97
+          "line": 98
         }
       ],
       "enables": [
@@ -101974,7 +101985,7 @@
         },
         {
           "path": "src/shared/run-soak.test.ts",
-          "line": 94
+          "line": 95
         }
       ],
       "enables": [
@@ -102238,7 +102249,7 @@
         },
         {
           "path": "src/shared/run-soak.test.ts",
-          "line": 102
+          "line": 103
         }
       ],
       "enables": [
@@ -103184,7 +103195,7 @@
         },
         {
           "path": "src/shared/run-soak.test.ts",
-          "line": 105
+          "line": 106
         }
       ],
       "enables": [
@@ -103232,7 +103243,7 @@
         },
         {
           "path": "src/shared/run-soak.test.ts",
-          "line": 103
+          "line": 104
         }
       ],
       "enables": [
@@ -103637,7 +103648,7 @@
         },
         {
           "path": "src/shared/run-soak.test.ts",
-          "line": 75
+          "line": 76
         }
       ],
       "enables": [],
@@ -103789,7 +103800,7 @@
         },
         {
           "path": "src/shared/run-soak.test.ts",
-          "line": 85
+          "line": 86
         }
       ],
       "enables": [],
@@ -103839,7 +103850,7 @@
         },
         {
           "path": "src/shared/run-soak.test.ts",
-          "line": 140
+          "line": 141
         }
       ],
       "enables": [
@@ -104362,7 +104373,7 @@
         },
         {
           "path": "src/shared/run-soak.test.ts",
-          "line": 72
+          "line": 73
         }
       ],
       "enables": [],
@@ -104457,7 +104468,7 @@
         },
         {
           "path": "src/shared/run-soak.test.ts",
-          "line": 106
+          "line": 107
         },
         {
           "path": "src/renderer/components/RunShell.test.tsx",
@@ -137634,6 +137645,12 @@
       "kind": "exports"
     },
     {
+      "id": "exports:src/shared/sleeper-rules.ts->symbol:src/shared/sleeper-rules.ts#SLEEPER_WAKES_CLEAN_FROM",
+      "source": "file:src/shared/sleeper-rules.ts",
+      "target": "symbol:src/shared/sleeper-rules.ts#SLEEPER_WAKES_CLEAN_FROM",
+      "kind": "exports"
+    },
+    {
       "id": "exports:src/shared/sleeper-rules.ts->symbol:src/shared/sleeper-rules.ts#sleeperCountFor",
       "source": "file:src/shared/sleeper-rules.ts",
       "target": "symbol:src/shared/sleeper-rules.ts#sleeperCountFor",
@@ -146576,6 +146593,18 @@
       "id": "imports:src/mechanics/skittish_cards/mechanic.ts->src/shared/i18n.ts",
       "source": "file:src/mechanics/skittish_cards/mechanic.ts",
       "target": "file:src/shared/i18n.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/mechanics/sleepers/hall.ts->src/shared/contracts.ts",
+      "source": "file:src/mechanics/sleepers/hall.ts",
+      "target": "file:src/shared/contracts.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/mechanics/sleepers/hall.ts->src/shared/sleeper-rules.ts",
+      "source": "file:src/mechanics/sleepers/hall.ts",
+      "target": "file:src/shared/sleeper-rules.ts",
       "kind": "imports"
     },
     {

@@ -38,7 +38,8 @@ describe('the run soak', () => {
 
     it('plays the informed players clean, from what they remember, and keeps the store ledger (ST-0, ST-1, R14)', () => {
         for (const [name, player] of Object.entries(INFORMED_SOAK_PLAYERS)) {
-            const reports = Array.from({ length: 4 }, (_unused, index) => soakRun({ seed: 7_001 + index * 104_729, player, playerName: name, maxFloors: 10 }));
+            // Six seeds (four until rules 122): at 122 the careful player's first four ten-floor runs went on memory alone.
+            const reports = Array.from({ length: 6 }, (_unused, index) => soakRun({ seed: 7_001 + index * 104_729, player, playerName: name, maxFloors: 10 }));
             const violations = reports.flatMap((report) => report.violations);
             expect(violations, JSON.stringify(violations.slice(0, 3), null, 2)).toEqual([]);
             // It turns remembered partners and guesses the rest, and it shops by its plan.

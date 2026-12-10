@@ -4,7 +4,7 @@ import { buildBoard } from './board-generation';
 import { createNewRun, finishMemorizePhase } from './game';
 import { finalizeLevel } from './floor-clear-transition';
 import { playerVisibleBoard } from './player-visible-board';
-import { applySleeperTurn, dealSleepers, SLEEPER_FROM_FLOOR, SLEEPER_RULES_FROM, SLEEPER_WAKE_TURNS, sleepersForFloor, wakeSleeper } from './sleeper-rules';
+import { applySleeperTurn, dealSleepers, SLEEPER_FROM_FLOOR, SLEEPER_RULES_FROM, SLEEPER_WAKE_TURNS, SLEEPER_WAKES_CLEAN_FROM, sleepersForFloor, wakeSleeper } from './sleeper-rules';
 // These tests name the floors the content was written for: the sixty-floor numbering (`descent-length-rules.ts`).
 import { CLASSIC_DESCENT_RULES } from './descent-length-rules';
 
@@ -79,6 +79,25 @@ describe('Sleepers (DGE-020)', () => {
         expect(next.status).toBe('playing');
         expect(next.board!.tiles.filter((tile) => tile.pairKey === sleeperKey).every((tile) => tile.state === 'hidden')).toBe(true);
         expect(wakeSleeper(cleared, sleeperKey, 'x').matchedPairs).toBe(cleared.matchedPairs - 1);
+    });
+
+    it('from rules 122 a Sleeper taken with vines or ice on it wakes free of them (soak, 2026-12-10)', () => {
+        const run = abyssRun();
+        const sleeperKey = run.board!.tiles.find((tile) => tile.sleeper)!.pairKey;
+        // A pop took the Sleeper's cards with the realm's marks still on them; the rest of the board is cleared.
+        const board = {
+            ...run.board!,
+            tiles: run.board!.tiles.map((tile) =>
+                tile.pairKey === sleeperKey ? { ...tile, state: 'removed' as const, vined: true, bloom: true, frost: 2, fuse: 3, snowed: true } : { ...tile, state: 'matched' as const }
+            )
+        };
+        const woken = (rulesVersion: number) => wakeSleeper(board, sleeperKey, 'x', new Set(), rulesVersion).tiles.filter((tile) => tile.pairKey === sleeperKey);
+        for (const card of woken(SLEEPER_WAKES_CLEAN_FROM)) {
+            expect(card.state).toBe('hidden');
+            expect([card.vined, card.bloom, card.frost, card.fuse, card.snowed]).toEqual([undefined, undefined, undefined, undefined, undefined]);
+        }
+        // Older rules replay as they were: the marks come back with the card.
+        expect(woken(SLEEPER_WAKES_CLEAN_FROM - 1).every((card) => card.state === 'hidden' && card.vined === true && card.frost === 2)).toBe(true);
     });
 
     it('a board cleared with a Sleeper that has nowhere to wake ends the floor (soak, 2026-11-27)', () => {

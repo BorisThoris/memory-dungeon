@@ -29,6 +29,21 @@ export const SLEEPER_WAKE_TURNS = 4;
 /** The chain a Sleeper's match must reach to keep it down. */
 export const SLEEPER_CHAIN_HOLDS = 3;
 export const SLEEPER_MIN_PAIRS = 8;
+/**
+ * Rules 122: a Sleeper wakes as a fresh card, free of the realm's holds and marks (frost, snow, vines, bloom, a fuse).
+ * A Sleeper the magpie took back while it slept (`magpie-rules.ts`) lies face down and keeps its place on the sleeping
+ * list, so ice or vines may take it there, and a pop or a dig may then take it with them still on. Before 122 it woke
+ * still frozen or vined, after the turn's hold policy had run, and one pair could be held alone (the soak's "arena
+ * holds cover complete cohorts of at least two pairs"). Rules 121 and older wake as they did.
+ */
+export const SLEEPER_WAKES_CLEAN_FROM = 122;
+
+/** A card coming back face down from a cleared cell: from rules 122 it carries none of the realm's holds or marks. */
+const wokenCard = (tile: Tile, rulesVersion: number): Tile => {
+    if (rulesVersion < SLEEPER_WAKES_CLEAN_FROM) return { ...tile, state: 'hidden' };
+    const { frost: _frost, snowed: _snowed, vined: _vined, bloom: _bloom, fuse: _fuse, ...rest } = tile;
+    return { ...rest, state: 'hidden' };
+};
 
 export const sleepersForFloor = (level: number): number => (level >= SLEEPER_THIRD_FLOOR ? 3 : level >= SLEEPER_FROM_FLOOR ? 2 : 0);
 
@@ -85,7 +100,7 @@ const awake = (pair: SleepingPair, turns: number): boolean => turns >= pair.wake
  * A sleeping pair returns: its two cards, face down, into two other cleared cells (the cards there take
  * the Sleeper's old cells). With fewer than two other cleared cells it returns where it was.
  */
-export const wakeSleeper = (board: BoardState, pairKey: string, seed: string, keepIds: ReadonlySet<string> = new Set()): BoardState => {
+export const wakeSleeper = (board: BoardState, pairKey: string, seed: string, keepIds: ReadonlySet<string> = new Set(), rulesVersion = 0): BoardState => {
     const rng = createMulberry32(hashStringToSeed(seed));
     const tiles = [...board.tiles];
     const own = tiles.flatMap((tile, index) => (tile.pairKey === pairKey ? [index] : []));
@@ -97,7 +112,7 @@ export const wakeSleeper = (board: BoardState, pairKey: string, seed: string, ke
     );
     for (const from of own) {
         const to = free.length >= own.length ? free.splice(pickRngIndex(rng, free.length), 1)[0]! : from;
-        const sleeper = { ...tiles[from]!, state: 'hidden' as const };
+        const sleeper = wokenCard(tiles[from]!, rulesVersion);
         if (to !== from) tiles[from] = tiles[to]!;
         tiles[to] = sleeper;
     }
@@ -110,7 +125,7 @@ export const wakeAllSleepers = (run: RunState, board: BoardState): { run: RunSta
     let next = board;
     let woken = 0;
     sleeping.forEach((pair, index) => {
-        const waking = wakeSleeper(next, pair.pairKey, `sleeper-wake:${run.runSeed}:${run.runRulesVersion}:${board.level}:${pair.pairKey}:${index}:clear`, new Set(run.heldSeedIds ?? []));
+        const waking = wakeSleeper(next, pair.pairKey, `sleeper-wake:${run.runSeed}:${run.runRulesVersion}:${board.level}:${pair.pairKey}:${index}:clear`, new Set(run.heldSeedIds ?? []), runNonNegativeInteger(run.runRulesVersion));
         if (waking !== next) woken += 1;
         next = waking;
     });
@@ -142,7 +157,7 @@ export const applySleeperTurn = (before: RunState, after: RunState): RunState =>
     const wokenKeys = new Set<string>();
     sleeping = sleeping.filter((pair, index) => {
         if (!awake(pair, turns)) return true;
-        const next = wakeSleeper(board, pair.pairKey, `sleeper-wake:${after.runSeed}:${after.runRulesVersion}:${board.level}:${pair.pairKey}:${turns}:${index}`, keep);
+        const next = wakeSleeper(board, pair.pairKey, `sleeper-wake:${after.runSeed}:${after.runRulesVersion}:${board.level}:${pair.pairKey}:${turns}:${index}`, keep, runNonNegativeInteger(after.runRulesVersion));
         // A Sleeper a Spiral sealed (`spiral-rules.ts`) does not come back: it is kept down.
         if (next === board) keptDown += 1;
         else {

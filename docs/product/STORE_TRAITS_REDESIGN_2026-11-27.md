@@ -1154,6 +1154,40 @@ shelf grows from 25 to 27 at rules 120** (`WORKSHOP_POOL_READY`).
   named relics themselves). On the final tree (both ready, the blocks' soak invariants in) the relic-value runs on both bases
   and the plain ablation on both bases were run again: the same numbers to the last digit, 0 invariant violations.
 
+### Soak violations chased, 2026-12-10 (rules 120 and the loom branch's 121)
+
+Three invariant violations turned up in the rules-121 measurement runs (the loom relics' branch, d08de5fd, where the
+shelf was still main's 27). One was a shipped bug, fixed at rules 122; two need a relic that is held back, and are
+listed here as preconditions for readying it.
+
+- **A Sleeper woke still vined: fixed at rules 122** (`SLEEPER_WAKES_CLEAN_FROM`, `sleeper-rules.ts`; 121 is the loom
+  branch's number). The soak's "arena holds cover complete cohorts of at least two pairs: vined exposed a single pair"
+  (informed-careful, Deep Pockets gifted, seed 1790633, floor 28). It reaches players on main: the same board replayed
+  at rules 120 ends with one vined pair alone. The chain: a Sleeper matched on a short chain sleeps; the magpie
+  (`magpie-rules.ts`) takes it back on a miss, face down, and it stays on the sleeping list; vines take it into a cohort
+  of three pairs; a pop takes it and the other two pairs, the vines still on the removed cards; the turn's hold policy
+  sees nothing held; then `applySleeperTurn`, after the realm, wakes the pair face down with `vined` still set. From
+  rules 122 a woken card comes back free of frost, snow, vines, bloom and fuse. Hall room `sleeper-wakes-unheld`
+  (the Spade digs the vined Sleeper on the turn it wakes); red before the fix at every walk, green after. Not changed,
+  for the owner: a Sleeper the magpie took back keeps its place on the sleeping list. If a pop or a dig then takes it,
+  it comes back at its wake turn; if it is still face down then, it counts as kept down
+  (`sleepersKeptDownThisFloor`) though nothing kept it down.
+- **Spade and Kinship Knot (held back, rules 121 branch).** "the Gravedigger's Spade took 25-3-A,25-6-B, not one pair"
+  (all held-back relics readied, informed-average, seed 2226178, floor 25). The Knot pairs two cards of one element
+  and re-keys their old partners into a pair, as an Element-pairs floor does; the Spade then digs that new pair, which
+  is right. The dug cells then take what lay beneath them (a Layers floor), so the invariant can no longer see the
+  re-keyed cards, and it falls back to their old, different keys. With every held-back relic but the Knot readied the
+  run is clean, and on main Element pairs never meets Layers (`dealMatchRule` deals Opposites on a two-deck floor).
+  **Before the Knot is readied:** the Spade's invariant must judge one pair by the keys the dig saw (for example, the
+  two cards being the leftover halves of the turned pair), not by the keys the cards had when the turn began.
+- **Lead Apron and Powder Keg (the Keg is held back).** "a miss costs the tries it charged, as far as the bank covers
+  them: paid 2 of 3" (Heavy Mallet gifted, all held-back readied, informed-average, seed 2218259, floor 15, d08de5fd;
+  main's tree with its held-back relics readied plays that seed clean for both informed players). A Heavy miss at Fever
+  is charged 2; the Apron's `missCost` takes it to 1 and the Keg's adds 1 back, so the bank pays 2. The Apron's
+  `onMiss` records its spared life only when `charged < chargedBase`, which the Keg's extra life hides (2 is not under 2),
+  so the trigger the invariant counts is missing. The Heavy Mallet plays no part. **Before the Keg is readied:** the
+  Apron must compare the final charge against what it would have been without the Apron (or record its own step).
+
 ## Shelf dilution at 27 relics, 2026-12-09
 
 Rules 117 to 120 grew the shelf from 21 relics to 27, one family at a time, and each relic was judged alone against the
