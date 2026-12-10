@@ -7,9 +7,12 @@ import { invariants as compassNeedleInvariants } from './compass_needle/soak';
 import { invariants as fuseCordInvariants } from './fuse_cord/soak';
 import { invariants as gravediggersSpadeInvariants } from './gravediggers_spade/soak';
 import { invariants as jewelersLoupeInvariants } from './jewelers_loupe/soak';
+import { invariants as kinshipKnotInvariants } from './kinship_knot/soak';
 import { invariants as masonsSquareInvariants } from './masons_square/soak';
+import { invariants as pendulumInvariants } from './pendulum/soak';
 import { invariants as plumbLineInvariants } from './plumb_line/soak';
 import { invariants as powderKegInvariants } from './powder_keg/soak';
+import { invariants as surveyorsChainInvariants } from './surveyors_chain/soak';
 
 /** The blocks' whole-run soak invariants, merged into `SOAK_INVARIANTS`. */
 export const BLOCK_SOAK_INVARIANTS: Readonly<Record<string, SoakCheck>> = {
@@ -19,7 +22,10 @@ export const BLOCK_SOAK_INVARIANTS: Readonly<Record<string, SoakCheck>> = {
     ...fuseCordInvariants,
     ...gravediggersSpadeInvariants,
     ...jewelersLoupeInvariants,
+    ...kinshipKnotInvariants,
     ...masonsSquareInvariants,
+    ...pendulumInvariants,
     ...plumbLineInvariants,
-    ...powderKegInvariants
+    ...powderKegInvariants,
+    ...surveyorsChainInvariants
 };
