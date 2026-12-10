@@ -23,7 +23,7 @@ import { isSingletonUtilityPairKey, WILD_PAIR_KEY } from './tile-identity';
  *   It asks which known pair to take: one with cards between it.
  *
  * Each is gated twice: on `LOOM_POOL_FROM` (read by `relic-pool-rules.ts` through `RELIC_POOL_FROM_BY_ID`) and on
- * readiness (`LOOM_POOL_READY`). Rules 120 and older never shelve, gift or fire any of them. The Knot bends the match
+ * readiness (`LOOM_POOL_READY`). Rules 122 and older never shelve, gift or fire any of them. The Knot bends the match
  * itself, which the relic seam did not reach: `board-turn-transition.ts` and `flip-tile-transition.ts` ask
  * `relic-pool-rules.ts` (`poolKinPairs`) whether two cards of one element pair on this turn, and the turn seam arms the
  * Knot (`poolKinPairArmed`) before the match resolves; its `onMatch` then lights the tied partners and counts the use.

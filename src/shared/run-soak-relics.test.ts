@@ -342,11 +342,13 @@ describe('the store ablation, a held relic readied', () => {
             for (const table of Object.values(ABLATION_BUYER_VALUES)) expect(table[id], id).toBeTypeOf('number');
         }
         const low = pickShareLow(28);
-        expect(pickShareBar('pendulum', 0.009, 100, low)).toBe('LOW, exempt');
-        expect(pickShareBar('cornerstone', 0.009, 100, low)).toBe('LOW');
-        expect(pickShareBar('pendulum', 0.3, 100, low)).toBe('HIGH');
-        expect(pickShareBar('pendulum', 0.05, 100, low)).toBe('ok');
-        expect(pickShareBar('pendulum', 0, 0, low)).toBe('-');
+        expect(pickShareBar('pendulum', 0.009, 100, low, true)).toBe('LOW, exempt');
+        // Under the value buyer it is judged by, a LOW is a LOW.
+        expect(pickShareBar('pendulum', 0.009, 100, low, false)).toBe('LOW');
+        expect(pickShareBar('cornerstone', 0.009, 100, low, true)).toBe('LOW');
+        expect(pickShareBar('pendulum', 0.3, 100, low, true)).toBe('HIGH');
+        expect(pickShareBar('pendulum', 0.05, 100, low, true)).toBe('ok');
+        expect(pickShareBar('pendulum', 0, 0, low, true)).toBe('-');
     });
 
     it('counts a relic once a run, in the normal arm, against 1/(2N) and 25%', () => {

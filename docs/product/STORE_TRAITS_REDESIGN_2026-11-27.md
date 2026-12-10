@@ -1517,7 +1517,7 @@ The report flags the Pendulum `dominant`. That is not one of ST-4's bars, as wit
 
 **Pick share** (R14, N = 28, bar 1/(2N) = 1.79%): the Pendulum takes 1.14% / 0.93% (21 of 1,839 and 17 of 1,829 first purchases) for the average player, pooled 1.04%. For the careful player it takes 0.94% / 0.83% (22 of 2,346 and 19 of 2,302), pooled 0.88%. Both players are under the bar on both bases.
 
-**Decision: no loom relic goes on the shelf; all three are built and held back. The shelf stays at 27 at rules 121** (`LOOM_POOL_READY` is empty).
+**Decision: no loom relic goes on the shelf; all three are built and held back. The shelf stays at 27 at rules 121** (`LOOM_POOL_READY` is empty). (Superseded at rules 123 for the Pendulum: see "Rules 123: the Pendulum on the shelf".)
 
 - **Kinship Knot: fails R9.** It is the strongest lives relic measured, about twice Deep Pockets and Mend Thread gifted, so the lives bar holds. But the tie answers a guess: a player who remembers well seldom turns two unknown cards of one element. The median payback is 5 floors for both players, and 10-18% of the gifted runs never used it.
 - **Pendulum: fails the pick-share bar only.** It gains the most floors of any relic measured since ST-4, pays back at once, and readied it keeps the store's gain. The pooled means sit inside the 27-relic shelf's interval at rules 120 for both players, and the paired difference against the 27-relic shelf at 121 is +0.46 [0.12, 0.81] (average) and +0.13 [-0.49, 0.78] (careful). But the soak's planned buyer ranks a knowledge relic behind lives, and an uncommon costs 9: it buys the Pendulum in about 1% of first purchases. The same thing holds back the four gold relics. Two of the brief's rules conflict here: new relics must be uncommon or rare, yet an uncommon knowledge relic cannot reach 1/(2N) with this buyer. That is the owner's call. The choices are to lower the bar for uncommons and rares (whose draw is 25% or 5% of places), to have the buyer weigh measured value, or to shelve the Pendulum as a common. Readying it needs only `LOOM_POOL_READY = ['pendulum']` and a hall room. The room's draft walks the floor's first two cards (no light), the third (its partner lights) and the sixth.
@@ -1730,7 +1730,7 @@ against 22), so each one is offered less.
 - **What the bar is.** As a ship gate, the pick-share bar is a property of the soak's buyer as much as of the shelf. It is
   read best as "the buyer we model would ever take this", next to R7 (gifted gain) and the store gain, which measure
   worth. Whether to keep the bar, judge it under the value buyer, or exempt a relic that passes R7, R9 and the store gain
-  (the Pendulum) is the owner's call. Nothing was readied here.
+  (the Pendulum) is the owner's call. Nothing was readied here. (Later: the Pendulum is readied on a branch with that exemption; see "Rules 123: the Pendulum on the shelf".)
 
 **Reproduce** (each ablation about 12-25 minutes at `--jobs=6` on the VM under load 22-50; each `--relic-value` run over an hour):
 
@@ -1765,7 +1765,7 @@ back.
 (payback 1 floor) and the store's gain. Its LOW under the category buyer is the buyer's order, not its worth ("Pick share
 and the buyer" above). So ST-4's bar now has a named exemption, `PICK_SHARE_JUDGED_BY_VALUE` in
 `scripts/soak-relic-value.ts`: a shipped relic listed there is judged under `--buyer=value`. Both reports (the store
-ablation's and `--relic-value`'s) still print its share and mark it `LOW, exempt` rather than `LOW`; HIGH is never exempt.
+ablation's and `--relic-value`'s) still print its share and, under the category buyer, mark it `LOW, exempt` rather than `LOW` (under the value buyer a LOW stays LOW); HIGH is never exempt.
 The entry names its evidence. `run-soak-relics.test.ts` pins the list to `['pendulum']`, ready, on the shelf, and valued in
 both buyer tables. ST-4's "buys every ready pool relic" test lets an exempt relic, like a rare one, be bought by a buyer
 that wants only it. A new entry needs the owner's word and all of: R7 and R9 pass, the store's gain with it stays inside or
@@ -1818,6 +1818,12 @@ Pendulum. The ban list's share-key order (`RELIC_BAN_ORDER`) gains the three loo
 sixth on a miss, the ninth on a turn's first card, the twelfth (the fourth swing), and the fifteenth shows nothing; walked at
 its seed and the reseeds. Store art (`relic-pendulum.webp`, Z-Image-Turbo seed 71280, take c01). The Codex lists it with the
 pool relics (`relicPoolCodexText`; `ENCYCLOPEDIA_VERSION` 157).
+
+**The reseed and the tests.** Fourteen ledger notes gained a rules-123 census line. The rules-116 ranked-relic soak test
+(four fixed seeds, every player) bought no uncommon or rare ranked relic at 123, against one at 122; it now plays four to
+twelve seeds until one is bought. Over twelve seeds both rules buy 8 (122: 25 / 7 / 1 common / uncommon / rare; 123: 25 /
+6 / 2), but uncommon ranked offers shown fell from 73 to 64 (30 to 21 over four seeds). That may be the Pendulum taking
+uncommon shelf places from the ranked relics, not only the reseed; it was not measured further.
 
 **Reproduce.**
 

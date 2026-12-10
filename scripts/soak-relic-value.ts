@@ -385,7 +385,8 @@ export const PICK_SHARE_HIGH = 0.25;
  * ST-4's pick-share exemption: a shipped relic whose LOW under the soak's category buyer is judged under the value buyer
  * (`yarn soak --ablate-store --buyer=value`, `ABLATION_BUYER_VALUES`) instead, because it passes the bars that measure
  * worth: R7 (gifted gain), R9 (payback) and the store's gain with it on the shelf. Each entry names its evidence. The
- * share is still printed; only its bar reads `LOW, exempt` rather than `LOW`. Its HIGH is never exempt.
+ * share is still printed; under the category buyer its bar reads `LOW, exempt` rather than `LOW`. Under the value buyer
+ * its LOW stays LOW, and its HIGH is never exempt.
  *
  * Why the bar can fail a good relic (the 2026-12-10 buyer diagnostic, `docs/product/STORE_TRAITS_REDESIGN_2026-11-27.md`,
  * "Pick share and the buyer"): a share is where the buyer ranks a relic times how often the shelf offers it affordably.
@@ -401,12 +402,16 @@ export const PICK_SHARE_JUDGED_BY_VALUE: Readonly<Partial<Record<RelicId, string
         'R7 +5.28 [4.68, 5.87] floors gifted (pooled, rules 121), R9 payback 1 floor; the 2026-12-10 buyer diagnostic: 1.04% / 0.88% of first purchases under the category buyer (bar 1.79%), 6.24% / 6.93% under the value buyer, the store gain holding or rising with it; re-measured at rules 123 (the redesign doc, "Rules 123").'
 };
 
-/** A relic's ST-4 bar for its share of `total` first purchases: `-` with none, LOW, `LOW, exempt` (above), HIGH or ok. */
-export const pickShareBar = (id: RelicId, share: number, total: number, low: number): string => {
+/**
+ * A relic's ST-4 bar for its share of `total` first purchases: `-` with none, LOW, HIGH or ok. Under the category buyer
+ * (`categoryBuyer`: the shipped planned buyer) a relic in `PICK_SHARE_JUDGED_BY_VALUE` reads `LOW, exempt` instead of LOW;
+ * under any other buyer, the value buyer it is judged by included, its LOW stays LOW.
+ */
+export const pickShareBar = (id: RelicId, share: number, total: number, low: number, categoryBuyer: boolean): string => {
     if (total === 0) return '-';
     if (share > PICK_SHARE_HIGH) return 'HIGH';
     if (share >= low) return 'ok';
-    return PICK_SHARE_JUDGED_BY_VALUE[id] ? 'LOW, exempt' : 'LOW';
+    return categoryBuyer && PICK_SHARE_JUDGED_BY_VALUE[id] ? 'LOW, exempt' : 'LOW';
 };
 
 const pickShareLines = (options: Options, runs: readonly ValueRun[], players: readonly string[]): string[] => {
@@ -425,7 +430,7 @@ const pickShareLines = (options: Options, runs: readonly ValueRun[], players: re
                     id,
                     ...byPlayer.flatMap((shares) => {
                         const share = shares.shares[row]!.share;
-                        return [pct(shares.shares[row]!.picks, shares.total), pickShareBar(id, share, shares.total, shareLow)];
+                        return [pct(shares.shares[row]!.picks, shares.total), pickShareBar(id, share, shares.total, shareLow, buyer === 'planned')];
                     })
                 ])
             )

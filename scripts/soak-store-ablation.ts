@@ -538,7 +538,7 @@ const reportStore = (options: Options, runs: readonly AblationRun[]): string[] =
  * (a relic counted once a run; ranks bought later are not), per player. LOW under 1/(2N), N the relics the shelf can
  * offer with `--ready` in force; HIGH over 25%.
  */
-export const ablationPickShares = (runs: readonly Pick<AblationRun, 'player' | 'arm' | 'relicLedger'>[], player: string, pool: readonly RelicId[]) => {
+export const ablationPickShares = (runs: readonly Pick<AblationRun, 'player' | 'arm' | 'relicLedger'>[], player: string, pool: readonly RelicId[], categoryBuyer = true) => {
     const firsts = runs
         .filter((run) => run.player === player && run.arm === 'normal')
         .flatMap((run) => (Object.entries(run.relicLedger) as Array<[RelicId, NonNullable<AblationRun['relicLedger'][RelicId]>]>).filter(([, record]) => record.boughtFloor != null && !record.gifted).map(([id]) => id));
@@ -549,7 +549,7 @@ export const ablationPickShares = (runs: readonly Pick<AblationRun, 'player' | '
         shares: pool.map((id) => {
             const picks = firsts.filter((other) => other === id).length;
             const share = firsts.length > 0 ? picks / firsts.length : 0;
-            return { id, picks, share, bar: pickShareBar(id, share, firsts.length, low) };
+            return { id, picks, share, bar: pickShareBar(id, share, firsts.length, low, categoryBuyer) };
         })
     };
 };
@@ -557,7 +557,7 @@ export const ablationPickShares = (runs: readonly Pick<AblationRun, 'player' | '
 const reportPickShares = (options: Options, runs: readonly AblationRun[], pool: readonly RelicId[]): string[] => {
     if (!options.pickShares || !options.arms.includes('normal')) return [];
     const players = Object.keys(options.players);
-    const byPlayer = players.map((player) => ablationPickShares(runs, player, pool));
+    const byPlayer = players.map((player) => ablationPickShares(runs, player, pool, options.buyer === 'category'));
     return [
         `\n## Pick share (R14), store normal: each relic's share of first purchases (bar: LOW under 1/(2N), N = ${pool.length} shelvable = ${fixed(pickShareLow(pool.length) * 100, 2)}%; HIGH over ${PICK_SHARE_HIGH * 100}%)${options.ready.length > 0 ? `; readied: ${options.ready.join(', ')}` : ''}${options.unready.length > 0 ? `; unreadied: ${options.unready.join(', ')}` : ''}`,
         `(${players.map((player, index) => `${player} ${byPlayer[index]!.total} first purchases`).join(', ')})`,
