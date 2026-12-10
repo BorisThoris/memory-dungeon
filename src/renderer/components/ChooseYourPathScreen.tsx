@@ -1,5 +1,7 @@
 import { COMPONENT_PROSE } from '../copy/componentProse';
-import { tr } from '../../shared/i18n';
+import { plural, tr } from '../../shared/i18n';
+import { GAME_RULES_VERSION } from '../../shared/contracts';
+import { legalRelicBans } from '../../shared/relic-ban-rules';
 import { normalizeDescentRecord } from '../../shared/descent-record';
 import { DEPTH_RUNGS, MAX_DEPTH } from '../../shared/depth-rules';
 import { hasFeatOption } from '../../shared/feat-unlocks';
@@ -164,6 +166,8 @@ const ChooseYourPathScreen = (): ReactElement => {
     }, [browseModes, group, query]);
     const gateRows = useMemo(() => getChallengeModeGateRows(saveData), [saveData]);
     const bestDepthOpened = normalizeDescentRecord(saveData.playerStats?.descent).bestDepth;
+    // The ban list (`relic-ban-rules.ts`) the run will keep: the profile's, held to the current rules.
+    const relicBansHeld = legalRelicBans(saveData.relicBans, GAME_RULES_VERSION).length;
     const hasLibrary = browseModes.length > 1;
 
     const runModeAction = useCallback(
@@ -692,6 +696,12 @@ const ChooseYourPathScreen = (): ReactElement => {
                                 <span>{CLASSIC_SETUP_COPY.unrecordedLabel}</span>
                             </label>
                         </fieldset>
+                        {/* The ban list (`relic-ban-rules.ts`): kept in the Collection; the run starts with it, so the sheet says so. */}
+                        {relicBansHeld > 0 ? (
+                            <p className={styles.setupHint} data-testid="setup-relic-bans">
+                                {plural(relicBansHeld, { one: '{0} relic is banned from the shelf (Collection, Relics).', other: '{0} relics are banned from the shelf (Collection, Relics).' })}
+                            </p>
+                        ) : null}
                     </div>
                 </OverlayModal>
             ) : null}

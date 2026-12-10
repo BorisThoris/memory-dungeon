@@ -168,7 +168,7 @@ export type StoreRun = Pick<
     RunState,
     'gold' | 'storePurchases' | 'missBank' | 'board' | 'peekCharges' | 'shuffleCharges' | 'bombCharges' | 'relics' | 'storeStock'
     | 'runRulesVersion' | 'elementalEssence' | 'elementalFocus' | 'elementStreak' | 'elementalPrimeFloor'
-> & Partial<Pick<RunState, 'sweepCharges' | 'inscribeCharges' | 'depth' | 'storeMercyFloor' | 'stopRerolls' | 'stopSetAside' | 'stopReturned' | 'relicPaid' | 'runSeed' | 'lastLevelResult' | 'awakened' | 'stopOfferRanks'>>;
+> & Partial<Pick<RunState, 'sweepCharges' | 'inscribeCharges' | 'depth' | 'storeMercyFloor' | 'stopRerolls' | 'stopSetAside' | 'stopReturned' | 'relicPaid' | 'runSeed' | 'lastLevelResult' | 'awakened' | 'stopOfferRanks' | 'relicBans'>>;
 
 /**
  * **A stop never strands a run** (rules 109, R11 of `docs/product/PLAYER_RESEARCH_2026-11-27.md`). Hidden
@@ -197,12 +197,12 @@ export const missMercyOffered = (run: StoreRun, price: number): boolean => {
  * Older rules retain their seeded stock; current camp rewards use the fixed upgrade stock. From rules 112 a stop whose
  * floor was cleared without a miss (`onStreak`) may also draw the Gambler's Purse (`relic-streak-rules.ts`).
  */
-export const rollStoreStock = (runSeed: number, floor: number, owned: readonly RelicId[], rulesVersion = 54, onStreak = false, setAside?: RelicId, setAsideRank?: number): StoreItemId[] => {
+export const rollStoreStock = (runSeed: number, floor: number, owned: readonly RelicId[], rulesVersion = 54, onStreak = false, setAside?: RelicId, setAsideRank?: number, bans: readonly RelicId[] = []): StoreItemId[] => {
     if (stopChoice({ runRulesVersion: rulesVersion })) {
         // Rules 113 (`stop-choice-rules.ts`): three relics by rarity, never one held, one that works with the build, and
         // the relic set aside at the last stop in one of the three places.
         // Rules 115 (`trait-charge-rules.ts`): a Sweep and an Inscription always on the shelf, beside the bomb.
-        return ['miss', 'peek', 'bomb', ...(traitCharges({ runRulesVersion: rulesVersion }) ? (['sweep', 'inscribe'] as const) : []), ...openingShelf(runSeed, floor, owned, rulesVersion, onStreak, setAside, setAsideRank).shelf];
+        return ['miss', 'peek', 'bomb', ...(traitCharges({ runRulesVersion: rulesVersion }) ? (['sweep', 'inscribe'] as const) : []), ...openingShelf(runSeed, floor, owned, rulesVersion, onStreak, setAside, setAsideRank, bans).shelf];
     }
     if (onStopChoice(rulesVersion)) {
         // Rules 100: misses, peeks and a bomb always; and three relics of the twelve, from the seed - the four that rank up,
@@ -236,10 +236,10 @@ export const rollStoreStock = (runSeed: number, floor: number, owned: readonly R
 const rankedFor = (rulesVersion: number | undefined): readonly RelicId[] => (rarityRanks({ runRulesVersion: rulesVersion }) ? RANKED_RELIC_IDS : []);
 
 /** A rules-113 stop's opening shelf, and from rules 116 the rank each ranked relic on it is offered at. */
-const openingShelf = (runSeed: number, floor: number, owned: readonly RelicId[], rulesVersion: number, onStreak: boolean, setAside?: RelicId, setAsideRank?: number) =>
+const openingShelf = (runSeed: number, floor: number, owned: readonly RelicId[], rulesVersion: number, onStreak: boolean, setAside?: RelicId, setAsideRank?: number, bans: readonly RelicId[] = []) =>
     drawStopShelfRanked({
         rng: stopShelfRng(runSeed, floor, 0),
-        candidates: stopShelfCandidates(floor, owned, rulesVersion, onStreak),
+        candidates: stopShelfCandidates(floor, owned, rulesVersion, onStreak, bans),
         held: owned.filter(isRelicId),
         act: stopActForLevel(floor, rulesVersion),
         kept: setAside ? [setAside] : [],
@@ -252,11 +252,15 @@ const openingShelf = (runSeed: number, floor: number, owned: readonly RelicId[],
  * Rules 116 (`rarity-rank-rules.ts`): the ranks the opening shelf of `rollStoreStock` offers its ranked relics at, drawn by the
  * same die, so the two always agree. Empty before rules 116.
  */
-export const rollStopOfferRanks = (runSeed: number, floor: number, owned: readonly RelicId[], rulesVersion: number, onStreak = false, setAside?: RelicId, setAsideRank?: number): Partial<Record<RelicId, number>> =>
-    rarityRanks({ runRulesVersion: rulesVersion }) ? openingShelf(runSeed, floor, owned, rulesVersion, onStreak, setAside, setAsideRank).ranks : {};
+export const rollStopOfferRanks = (runSeed: number, floor: number, owned: readonly RelicId[], rulesVersion: number, onStreak = false, setAside?: RelicId, setAsideRank?: number, bans: readonly RelicId[] = []): Partial<Record<RelicId, number>> =>
+    rarityRanks({ runRulesVersion: rulesVersion }) ? openingShelf(runSeed, floor, owned, rulesVersion, onStreak, setAside, setAsideRank, bans).ranks : {};
 
-/** Every relic a rules-113 stop may draw for its shelf: the rules-112 pool, held relics left out (their ranks sit beside them). */
-const stopShelfCandidates = (floor: number, owned: readonly RelicId[], rulesVersion: number, onStreak: boolean): RelicId[] =>
+/**
+ * Every relic a rules-113 stop may draw for its shelf: the rules-112 pool, held relics left out (their ranks sit beside them).
+ * The run's ban list (`relic-ban-rules.ts`) is left out here and only here, so the opening shelf, its ranks, a reroll and the
+ * works-with swap all draw without it. An empty list filters nothing: the draw is the one it was before bans existed.
+ */
+const stopShelfCandidates = (floor: number, owned: readonly RelicId[], rulesVersion: number, onStreak: boolean, bans: readonly RelicId[] = []): RelicId[] =>
     [
         ...campItemsFor(rulesVersion).filter((item) => item.kind === 'relic').map((item) => item.id).filter(isRelicId),
         ...SNOWBALL_RELICS.map((relic) => relic.id),
@@ -264,7 +268,16 @@ const stopShelfCandidates = (floor: number, owned: readonly RelicId[], rulesVers
         ...STREAK_RELICS.filter((relic) => streakRelicOffered(relic.id, rulesVersion, onStreak)).map((relic) => relic.id),
         // Rules 114 (`relic-pool-rules.ts`): the pool's relics, each once ready; none before rules 114.
         ...POOL_RELIC_DEFINITIONS.filter((relic) => poolRelicShelved(relic.id, rulesVersion, onStreak)).map((relic) => relic.id)
-    ].filter((id) => !owned.includes(id) && relicShelvedAt(id, floor, rulesVersion));
+    ].filter((id) => !owned.includes(id) && !bans.includes(id) && relicShelvedAt(id, floor, rulesVersion));
+
+/**
+ * Every relic a rules-113 stop could put on a shelf on these rules, at some floor, unbanned and held by no one: with
+ * `onStreak`, the gambles a streak's stop adds too (`relic-ban-rules.ts` counts what a ban list may take from this).
+ */
+export const stopShelfPool = (rulesVersion: number, onStreak: boolean): RelicId[] => {
+    const late = descentLengthFor(rulesVersion) + 1;
+    return [...new Set([...stopShelfCandidates(STORE_STOP_EVERY_FLOORS, [], rulesVersion, onStreak), ...stopShelfCandidates(late, [], rulesVersion, onStreak)])];
+};
 
 /** The relics on the stop's shelf (`storeStock`), in shelf order. */
 export const stopShelfRelics = (run: Pick<RunState, 'storeStock'>): RelicId[] => (run.storeStock ?? []).filter(isRelicId);
@@ -481,7 +494,7 @@ export const rerollStopShelf = <R extends StoreRun>(run: R): R | null => {
     const kept = run.stopSetAside && shown.includes(run.stopSetAside) ? [run.stopSetAside] : [];
     const { shelf, ranks } = drawStopShelfRanked({
         rng: stopShelfRng(run.runSeed ?? 0, floor, rerolls),
-        candidates: stopShelfCandidates(floor, owned, run.runRulesVersion ?? 0, clearedOnStreak(run)),
+        candidates: stopShelfCandidates(floor, owned, run.runRulesVersion ?? 0, clearedOnStreak(run), run.relicBans),
         held: owned.filter(isRelicId),
         act: stopActForLevel(floor, run.runRulesVersion),
         kept,

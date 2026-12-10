@@ -76,3 +76,35 @@
     line-height: 1.4;
     color: var(--margin-paper-soft);
 }
+
+/* The Relics section (`relic-ban-rules.ts`): each card is the ban toggle. A banned relic is struck through in ember red. */
+.relicCard {
+    width: 100%;
+    text-align: left;
+    cursor: pointer;
+    font: inherit;
+}
+
+.relicCard:hover:not(:disabled),
+.relicCard:focus-visible {
+    border-color: var(--margin-paper-dim);
+}
+
+.relicCard:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.relicCard[data-banned='true'] {
+    border-top-color: var(--margin-fever);
+    background: color-mix(in srgb, var(--margin-fever) 8%, color-mix(in srgb, var(--margin-ink) 70%, transparent));
+}
+
+.relicCard[data-banned='true'] .cardStatus {
+    color: var(--margin-fever);
+}
+
+.relicCard[data-banned='true'] .cardTitle {
+    text-decoration: line-through;
+    color: var(--margin-paper-dim);
+}

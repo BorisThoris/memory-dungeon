@@ -53,7 +53,7 @@ path; for the others it is in the raw notes.
 | Leaderboards | | | | **Steam world + friends** | | one global best (Cloudflare worker); Steam boards open (SR-B5) |
 | Daily / seeded | internal only | | | | | **shared `md1` seed keys** (`run-share-key.ts`); no daily |
 | Run history | planned, not seen shipped | | | records | | **last 20 runs** (`run-history-log.ts`) |
-| Collection / ban list | collection, **ban 10 items** | unlock conditions | handbook | collection | | Collection + Codex with unlock conditions; no ban list |
+| Collection / ban list | collection, **ban 10 items** | unlock conditions | handbook | collection | | Collection + Codex with unlock conditions; **ban list built 2026-12-10**: up to a third of the shelf's pool, ten at most (9 of 27) (`relic-ban-rules.ts`) |
 | Achievements | 33 | 49 | 0 | 0 | 0 | 31 |
 | Languages | 15 | 14 | 7 | 19 | 6 | 7, six machine-drafted (SR-E3) |
 | Deck | Playable | **Verified** | Playable | Unknown | Playable | not run on a Deck (SR-C4) |
@@ -88,6 +88,7 @@ Each gap is in one of four classes:
 | Gap | Evidence | Shape |
 |---|---|---|
 | **Seen marks, as an opt-in assist** | Replicat's top negative review asks to mark revealed cards ([review](https://steamcommunity.com/profiles/76561198003881281/recommended/3509430/)). P&P has player tags and we have Pin; none marks automatically (from store copy, unverified in play) | **Built 2026-12-08** (`seenCards.ts`, `SeenCardMark.tsx`): a Settings assist, off by default, that ticks the back of a card turned, peeked, lit or shown by a relic this floor (the study does not count, or every card would be ticked). The run is labelled Assisted and kept off the global record. Runs stay punishing for anyone who leaves it off |
+| **A pool ban list** (Replicat, up to 10) | Replicat lets the player ban up to ten items from its pool; the pool reached 27 shelvable relics and keeps growing, so banning now matters | **Built 2026-12-10** (`relic-ban-rules.ts`, mechanic block `inventory.relic_bans`): the Collection's Relics section bans store relics. The cap is a third of the relics the shelf can offer, ten at most: nine of 27 at rules 120. Each rarity keeps three relics it can draw and one of its own, so a rare stays unbannable. The rules hold the list at every run's start, and the share key carries it before the seed, where an older build refuses the key. A banned run stays on the record. No rules bump: an empty list draws bit for bit as before. Measured in `STORE_TRAITS_REDESIGN_2026-11-27.md`, "The ban list, 2026-12-10" |
 | **Share image** | Not checked for the competitors. It is cheap word of mouth for a game whose seeds can be shared | **Built 2026-12-08** (`src/renderer/share/`): "Save image" on the results screen draws a 1200x630 run card (floor of 40, score, Depth, relics, realm, best combo, seed key). Electron saves it through a dialog; the browser downloads it and copies it where it can |
 
 ### Owner's call (options, not started)
@@ -110,8 +111,8 @@ Each gap is in one of four classes:
    - Its players praise it, and it answers G8's "luck at depth".
    - It collides with "runs are punishing" and the miss bank, which are tuned against `gate:warden-reach`.
    - Listed for completeness only. The opt-in seen mark above is the cheaper answer.
-4. **A pool ban list** (Replicat, up to 10). It changes what the shelf draws, so it is a rules bump that the soak must
-   measure. It is worth it only once the pool is big enough that banning matters (30+).
+4. ~~**A pool ban list** (Replicat, up to 10).~~ **Built 2026-12-10**, see "Build now" above. It needed no rules bump: a
+   run without a list draws exactly as before, and only a run that bans something draws differently.
 5. **Mobile.** Replicat is on phones now. `docs/GOOGLE_PLAY.md` is the plan; the decision is when.
 
 ### Leads to protect
@@ -129,7 +130,7 @@ Each gap is in one of four classes:
 ## 4. What is left, and who it waits for (2026-12-08)
 
 Landed on main the same day: the seen-card marks, the share image, Steam leaderboards (SR-B5), and the held-back
-relic re-measure (none earns a place). Nothing left on this list can be closed by code alone:
+relic re-measure (none earns a place). The pool ban list followed on 2026-12-10. Nothing left on this list can be closed by code alone:
 
 | Gap | Waits for |
 |---|---|

@@ -10,6 +10,7 @@ import { invariants as jewelersLoupeInvariants } from './jewelers_loupe/soak';
 import { invariants as masonsSquareInvariants } from './masons_square/soak';
 import { invariants as plumbLineInvariants } from './plumb_line/soak';
 import { invariants as powderKegInvariants } from './powder_keg/soak';
+import { invariants as relicBansInvariants } from './relic_bans/soak';
 
 /** The blocks' whole-run soak invariants, merged into `SOAK_INVARIANTS`. */
 export const BLOCK_SOAK_INVARIANTS: Readonly<Record<string, SoakCheck>> = {
@@ -21,5 +22,6 @@ export const BLOCK_SOAK_INVARIANTS: Readonly<Record<string, SoakCheck>> = {
     ...jewelersLoupeInvariants,
     ...masonsSquareInvariants,
     ...plumbLineInvariants,
-    ...powderKegInvariants
+    ...powderKegInvariants,
+    ...relicBansInvariants
 };

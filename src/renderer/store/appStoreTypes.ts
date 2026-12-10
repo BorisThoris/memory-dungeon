@@ -71,6 +71,11 @@ export interface AppState extends PlaytestStoreSlice {
      * joker, a vow, an unrecorded run, a calmer pace — as choices about this run.
      */
     startRun: (setup?: ClassicRunSetup) => void;
+    /**
+     * The Collection's ban list (`relic-ban-rules.ts`): ban a relic, or lift its ban. Refused (nothing changes) past the cap or
+     * when a rarity would be left too thin to fill the shelf. Saved to the profile; the next run started takes it.
+     */
+    toggleRelicBan: (id: RelicId) => void;
     /** Same-device multiplayer; defaults to two seats. */
     startPassAndPlayRun: (seats?: number) => void;
     /**

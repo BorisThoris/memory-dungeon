@@ -27,6 +27,7 @@ export default defineMechanic({
             'stopSetAside',
             'stopReturned',
             'stopOfferRanks',
+            'relicBans',
             'levelComplete',
             'nextFloor'
         ],

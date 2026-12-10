@@ -1313,3 +1313,106 @@ two `--json` files: per seed and player, `floorsCleared` of the `normal` arm on 
 (the `none` arms are identical), then `bootstrapMean` (`scripts/soak-store-ablation.ts`) over the 400 seeds of a base,
 or over the 800 of both bases pooled. The per-relic offer and purchase counts come from the same files (`relicLedger`,
 `stops`, `stopChoice`) of the `normal` arm.
+
+## The ban list, 2026-12-10
+
+Competitor gap 4 (`COMPETITOR_GAPS_2026-12-08.md`): Replicat lets a player ban up to ten items from its pool. The shelf
+holds 27 relics at rules 120 and keeps growing, so the ban list is built now (`src/shared/relic-ban-rules.ts`, mechanic
+block `inventory.relic_bans`).
+
+**What the player sees.** The Collection has a sixth section, Relics. It lists every relic a stop's shelf can offer, and
+each card is the toggle: press to ban, press again to lift the ban. The rail badge reads "3/9 banned". A press the rules
+would refuse is disabled, and its card says why: "Ban list full (9)" or "Keeps its rarity". The setup sheet says how many
+relics are banned, so a run never starts with a list the player forgot. The Codex has an entry, "Banned relics".
+
+**Why the Collection and not the setup sheet.** The sheet is a short modal of run choices (camp, Depth, vows, pace). A
+27-card list would swamp it. The Collection already lays out a fitted grid of cards with a state chip, which is the shape
+a ban list needs. Replicat keeps its ban list in its collection too. The list is a standing profile preference
+(`SaveData.relicBans`) that every solo run and retry takes, so it is set once rather than once per run.
+
+**The rules** (held in `legalRelicBans`, which `createNewRun` applies; the Collection only mirrors them):
+- **Bannable:** only a relic the run's shelf can offer at some floor, the streak-only gambles included (`stopShelfPool`).
+  A held-back relic cannot be banned. There is no per-relic "seen" record in the profile, so every shelvable relic is
+  bannable from the first run.
+- **Cap:** a third of that pool, never more than ten (`RELIC_BAN_LIMIT`). That is nine of 27 at rules 120. The cap reaches
+  ten once the pool reaches 30.
+- **Rarities:** off a streak, each rarity keeps at least three relics the shelf can draw at it, and one of its own. A
+  ranked relic counts in every bucket (`rarity-rank-rules.ts`). Three draws of one rarity can therefore still fill the
+  shelf without falling back to another rarity. At rules 120 this keeps one of the three rares (Minted Halo, Blood Price,
+  Glass Crown) unbannable.
+- **Where it acts:** a banned relic is left out of the shelf's candidates in one place (`stopShelfCandidates`). The
+  opening shelf, its ranks, every reroll and the works-with swap all draw from that same list. The store is the only
+  way a run gains a shelvable relic at rules 120 (the Miser's Purse is a Curio's, not the shelf's), so "never on the
+  shelf" means "never held".
+- **Before rules 113** (the rarity shelf) there is no list. A share key or a hand-built state naming one bans nothing.
+
+**No rules bump, and the hashes are unchanged.** An empty list is stored as no field at all, on the run, in the save and in
+the share key, and it filters nothing, so every existing run draws as before. This was checked by hashing, before and
+after the change:
+- the opening shelf, the offer ranks and two rerolls for 150 seeds x 6 floors x streak on/off, each on rules 54, 58,
+  100, 109, 112-120;
+- whole soak runs (average, wild, informed-average) on rules 113, 116, 118 and 120;
+- the field set of a new run.
+
+All hashes were identical. Only a run that bans something draws differently, and no run before this change had a list.
+`GAME_RULES_VERSION` stays 120 and no baseline was reseeded.
+
+**The share key** carries the list as a segment before the seed: `md1:classic:120:b<hex>:<seed>`, one bit per relic in
+`RELIC_BAN_ORDER`. That order is append-only and its prefix is pinned in a test. The segment sits there on purpose. Every
+build before this one reads keys with an unanchored pattern that ends at the seed. It would ignore a trailing segment and
+play the seed with every relic on the shelf: a different run under the same key. With the segment before the seed, that
+pattern finds no key and refuses it, which the test checks with the old pattern copied literally. A run without bans writes
+exactly the key it always did. A shared run takes its bans from the key only, never from the receiver's profile. Carrying
+the list in the key was preferred to marking the run unshareable: the seed stays reproducible, and the key stays short (at
+most 11 hex digits).
+
+**The record: a banned run stays on it.** A ban is variety, not power, and Replicat keeps banned runs on its record. It is
+also open to every player alike, the way the camp preference is. The measurement below shows a small gain for the careful
+player from a random list. It is about one floor, an eighth of what the store itself adds, and nothing for the average
+player. That is the owner's to revisit if the global board ever shows banned runs pulling away.
+
+**Measured** (`yarn soak --ablate-store --arms=none,normal,banned`, 400 paired seeds on each of bases 31337 and 1000003,
+the two informed players). The `banned` arm is the normal store on a run started with a ban list. `--bans=10` draws a
+random legal list per seed from its own die (`soakRelicBans`); clamped to the cap, that is nine relics on every run. The
+second list, `--ban-list=`, is the nine weakest by the earlier pick shares (Hot Streak, Blood Price, Minted Halo, Tide
+Heart, Second Wind, Gilded Chain, Interest Coin, Stasis Anchor, Bone Heart): the list a player would pick to concentrate
+the shelf. A ten-relic list is not legal on a 27-relic pool, so nine, the legal maximum, was measured.
+
+Instrument checks:
+- The `none` and `normal` arms reproduce the shelf-dilution rows to the last digit: +5.03 / +4.51 floors (average) and
+  +10.67 / +8.06 (careful); pooled +4.77 [4.27, 5.28] and +9.37 [8.42, 10.35].
+- There were 0 invariant violations in 9,600 runs, including the new "a banned relic is never on a stop's shelf".
+
+Banned minus normal, floors cleared, paired by seed (95% bootstrap; base 31337 / base 1000003 / pooled over 800 pairs):
+
+| List | informed-average | informed-careful |
+|---|---|---|
+| Random, 9 relics | +0.49 [-0.33, 1.33] / +0.31 [-0.52, 1.15] / **+0.40 [-0.18, 0.99]** | +0.54 [-0.89, 1.95] / +1.73 [0.28, 3.16] / **+1.13 [0.10, 2.12]** |
+| Weakest nine | -0.29 [-1.06, 0.49] / -0.10 [-0.84, 0.61] / **-0.19 [-0.72, 0.34]** | +0.69 [-0.89, 2.24] / +0.70 [-0.87, 2.22] / **+0.70 [-0.34, 1.79]** |
+
+Relics bought per run barely move (average 4.97 to 4.93, careful 6.32 to 6.20). Gold left at the end rises by 3-9.
+
+**Verdict: bans do not break the store.** No list lowers the store's gain for either player; every interval for the
+average player spans zero. The decision rule of the dilution study is that the pooled interval excludes zero and both
+bases agree in sign. By that rule, a random nine-relic list is a real gain for the careful player: +1.13 floors, about 12%
+of the store's +9.37. The weakest-nine list, the one built to concentrate the shelf, gains less and is not separable from
+zero. The likely reason: a random list mostly removes commons (16 of the 27), so the relics left at each rarity are
+offered more often. This was not tested further. Revisit the cap only if the global record shows banned runs pulling ahead.
+
+**Checked by:**
+- `relic-ban-rules.test.ts`: the cap and the rarities; the share key and the old pattern refusing it; an empty list
+  drawing as none; 300 seeds x 3 floors with rerolls never shelving a banned relic, while the same stops without the list
+  shelve them hundreds of times.
+- The soak's banning player (`SOAK_PLAYERS.banning`, a full random legal list every run) and its invariant.
+- Three hall rooms (`relic-bans`, `-deep`, `-endless`): a stop and four rerolls at the Gate, in the deep and in Endless,
+  each walked at its own seed and at the two reseeds.
+- `e2e/relic-bans.spec.ts`: bans two relics in the Collection, reads them on the setup sheet, and finds them on the run.
+
+**Reproduce:**
+
+```
+yarn soak --ablate-store --arms=none,normal,banned --seeds=400 --jobs=6 --seed-base=<31337|1000003> --players=informed-average,informed-careful [--bans=10 | --ban-list=<ids>] --json=<out>.json
+```
+
+The pooled rows fold both `--json` files per seed and player: `floorsCleared` of `banned` minus `normal`, then the
+bootstrap over 800 pairs.

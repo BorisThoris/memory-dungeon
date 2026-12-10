@@ -1,4 +1,4 @@
-import type { RunState, SaveData, Settings } from '../../shared/contracts';
+import type { RelicId, RunState, SaveData, Settings } from '../../shared/contracts';
 import { createNewRun, createWildRun } from '../../shared/game-core';
 import { createRunFromShareKey } from '../../shared/run-from-share-key';
 import {
@@ -51,7 +51,11 @@ export const createRunStartTelemetryPayload = (
  * What a solo run takes from the profile: the runs it has finished, which decide the omens its Gate can draw
  * (`run-signature-rules.ts`, rules 92). A shared seed and a table play the first omens, the same for everyone.
  */
-const metaRelicOptionsForSave = (saveData: SaveData): { runsFinished: number } => ({ runsFinished: Math.max(0, Math.floor(saveData.playerStats?.runsFinished ?? 0)) });
+const metaRelicOptionsForSave = (saveData: SaveData): { runsFinished: number; relicBans?: RelicId[] } => ({
+    runsFinished: Math.max(0, Math.floor(saveData.playerStats?.runsFinished ?? 0)),
+    // The Collection's ban list (`relic-ban-rules.ts`): every solo start and retry takes it, and `createNewRun` holds it to the run's rules.
+    ...(saveData.relicBans && saveData.relicBans.length > 0 ? { relicBans: [...saveData.relicBans] } : {})
+});
 
 export type RunStartRequest =
     | { kind: 'endless'; setup?: ClassicRunSetup }

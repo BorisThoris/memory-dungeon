@@ -6,6 +6,7 @@ import CollectionScreen from './CollectionScreen';
 
 const collectionStoreMocks = vi.hoisted(() => ({
     closeSubscreen: vi.fn(),
+    toggleRelicBan: vi.fn(),
     saveData: null as SaveData | null
 }));
 
@@ -25,6 +26,7 @@ vi.mock('../store/useAppStore', () => ({
         saveData.achievements.ACH_FIRST_CLEAR = true;
         return selector({
             closeSubscreen: collectionStoreMocks.closeSubscreen,
+            toggleRelicBan: collectionStoreMocks.toggleRelicBan,
             saveData,
             settings: saveData.settings
         });
@@ -41,7 +43,7 @@ describe('CollectionScreen', () => {
         render(<CollectionScreen />);
 
         const rail = screen.getByRole('tablist', { name: /collection sections/i });
-        expect(within(rail).getAllByRole('tab')).toHaveLength(5);
+        expect(within(rail).getAllByRole('tab')).toHaveLength(6);
         expect(screen.getByTestId('collection-tab-achievements')).toHaveAttribute('aria-selected', 'true');
         expect(screen.getByTestId('collection-tab-achievements')).toHaveTextContent(/\d+\/\d+/);
 
@@ -82,5 +84,25 @@ describe('CollectionScreen', () => {
         }
     });
 
-
+    it('lists the shelf’s relics as ban toggles, counts the list against its cap and disables a press the rules refuse', () => {
+        // Nine banned: the cap at rules 120 (a third of 27). Every other relic's press is refused.
+        collectionStoreMocks.saveData = {
+            ...createDefaultSaveData(),
+            relicBans: ['cinder_heart', 'frenzy_dial', 'interest_coin', 'lead_apron', 'conduit_coil', 'cartographers_pin', 'mend_thread', 'compass_needle', 'masons_square']
+        };
+        render(<CollectionScreen />);
+        act(() => {
+            screen.getByTestId('collection-tab-relics').click();
+        });
+        expect(screen.getByTestId('collection-tab-relics')).toHaveTextContent(/9\/9 banned/u);
+        const banned = screen.getByTestId('collection-relic-cinder_heart');
+        expect(banned).toHaveAttribute('aria-pressed', 'true');
+        expect(banned).not.toBeDisabled();
+        act(() => banned.click());
+        expect(collectionStoreMocks.toggleRelicBan).toHaveBeenCalledWith('cinder_heart');
+        const full = screen.getByTestId('collection-relic-deep_pockets');
+        expect(full).toHaveAttribute('aria-pressed', 'false');
+        expect(full).toBeDisabled();
+        expect(full).toHaveTextContent('Ban list full');
+    });
 });

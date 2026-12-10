@@ -168,6 +168,13 @@ const SAVE_FIELD_POLICIES: readonly SaveFieldPolicy[] = [
         owner: 'Settings',
         migrationRequiredWhenChanged: true,
         recoveryPolicy: 'A missing or invalid seen-card mark toggle falls back to off, the unassisted default.'
+    },
+    {
+        field: 'relicBans',
+        scope: 'persisted_save',
+        owner: 'SaveData',
+        migrationRequiredWhenChanged: true,
+        recoveryPolicy: 'An id this build does not know and a repeat are dropped; a missing or empty list reads as nothing banned. The rules hold the rest of the list to the cap and the rarities as each run starts.'
     }
 ];
 
