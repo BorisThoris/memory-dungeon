@@ -59,7 +59,7 @@ older reviews it never read, and a correction to "none of the field has a daily"
 **What ships.** There is no colour-blind palette switch. The game is meant to work without one: every element has a rune,
 and the trait colours were already gated. The two palettes are the default and **High Contrast**. High Contrast changes
 only the interface's secondary text and rules; the WebGL board is the same in both. So every board colour was checked
-once, and the HUD text was checked under both palettes.
+once. The interface text was checked under both palettes.
 
 **Where colour carries meaning.** The full inventory, with what else carries each meaning:
 
@@ -70,12 +70,16 @@ once, and the HUD text was checked under both palettes.
 - **Card status marks** (frost, fuse, vine, lock): drawn shape-first.
 - **Seen mark:** a tick.
 - **Match/miss rim:** red/green. A match then leaves the board, a miss turns back, and the board shakes.
-- **The HUD:** every state also appears as a number or a word.
-- **Colour only** (the failures, before this change):
+- **The HUD:** every state also appears as a number or a word. One exception: the par turning red near its ceiling, whose
+  fact the lives chip states in words.
+- **Colour only** (each held to the colour-only bar below):
   - the small rings in the upper-left corner of a card back: spotlight ward, n-back anchor, clump read and its next
-    card, meteor-shard and Curio pickups. All were the same ring in the same place;
+    card. All were the same ring in the same place;
   - a pinned face-down card, shown only by a whole-card tint;
-  - the three pickup kinds as dots on distant cards.
+  - the clump read's next card, the same ring at a lower opacity;
+  - the meteor-shard and Curio rings on a turned card's face, and the pickup dot on far cards.
+- **Pickups and traits are on the face only:** `player-visible-board.ts` strips them from face-down cards, so a pickup never
+  marks a card back.
 
 **How it is measured** (`src/renderer/components/colourClarity.test.ts`, maths in `src/shared/color-vision.ts`):
 
@@ -90,53 +94,73 @@ once, and the HUD text was checked under both palettes.
 - **Colour is the only cue** (same shape, same corner): ΔE00 ≥ 12.
   - 1 is the just-noticeable step for large patches side by side. These rings are a few pixels across and are compared from
     one card to another, and small marks need several times the difference large patches do (Stone, Szafir and Setlur 2014).
-  - 12 sits under the already-gated trait palette (worst 21.0) and above every colour-only pair that failed (3.2 to 9.7).
+  - 12 sits under the already-gated trait palette (worst 21.0) and above the colour-only pair that failed (anchor vs
+    clump: 3.2 tritan, 9.7 normal, 11.1 protan).
 - **A shape already carries it:** ΔE00 ≥ 3, and the test checks that the shapes really differ (unique runes, lane patterns
   and route glyphs).
-- **Contrast** (WCAG 2.2): text 4.5:1; marks a player must see 3:1. HUD panels are measured over the darkest room and over
-  50% grey. The edition number on a card face is measured over white too.
+- **Contrast** (WCAG 2.2): text 4.5:1; marks a player must see 3:1.
+  - The run's margin HUD sets its ink straight on the painting, with no panel. That ink is read from
+    `GameScreen.module.css` and measured over `#303030`, the 90th-percentile grey sampled from the frames behind the running
+    head, the tool row and the ladder.
+  - The theme's panels (menus, sheets, dialogs) are measured over the darkest room and over 50% grey.
+  - The edition number on a card face is measured over white as well.
 
 **Failures found, and the fixes:**
 
 | What | Measured before | Fix | After |
 |---|---|---|---|
-| Upper-left rings: anchor vs clump, ward vs shard | ΔE00 3.2 (tritan), 9.4 (deutan), 9.7 (normal) | The ward is now a triangle pointing down (so it does not echo the ember rune's upward triangle) and the anchor a square (`getSharedWardTriangleGeometry`, `getSharedAnchorSquareGeometry`). Clump and the pickups keep the round ring | Remaining round rings: worst 12.6 (clump vs shard, protan) |
+| Upper-left rings: n-back anchor vs clump read | ΔE00 3.2 (tritan), 9.7 (normal), 11.1 (protan). Ward vs clump passed at 15.8 (deutan) | The anchor is now a square and the ward a triangle pointing down, unlike the ember rune's upward one (`getSharedAnchorSquareGeometry`, `getSharedWardTriangleGeometry`). The clump read keeps the round ring | One round ring left there: the read and its next card, ΔE00 ≥ 15 apart |
 | Pinned face-down card: tint only | ΔE00 2.9 on the ember back | A pin mark (head and point, light on a dark disc) in the back's upper-right corner (`PinnedCardMark.tsx`); the tint stays | Shape; 4.5:1 or better on its plate |
 | Clump read's next card (34% opacity) | 2.1:1 to 2.4:1 against the backs | 55% opacity | ≥ 3.2:1; still ΔE00 ≥ 15 from the read itself |
 | Sticky-fingers ring `#c65a28` | 2.1:1 on the bone back | `#ec8048` (the padlock is unchanged) | ≥ 3.2:1 |
+| The margin HUD's miss red `#e0655a` (the par near its ceiling, the closing study count, callout stamps) | 3.75:1 over the brightest room behind the HUD | `--margin-miss` `#ee7466` | 4.5:1 |
 
 **Passed with no change:**
 
-- **Pickup dots** on distant cards: worst ΔE00 16.2 (glint vs Curio, deutan).
+- **Pickups:** the shard and Curio rings on a face are ΔE00 19.3 apart at worst. The face-up pickup dot on far cards is
+  worst at 16.2 (glint vs Curio, deutan).
 - **Trait colours:** 21.0.
 - **Lane colours:** 10.9 (tritan); a pattern backs them.
 - **Match vs miss rim:** 19.1 (deutan). Match vs Gambit: 6.2 (tritan).
 - **Rune light:** 4.6 (ember vs moss, deutan).
-- **HUD text** at 4.5:1 and the miss red at 4.5:1 or better in both palettes. Subtle text is 3:1 by default and 4.5:1 under
-  High Contrast.
+- **Margin HUD ink** (paper, paper-2, paper-3, gold, fever): 4.5:1 or better over the room.
+- **Theme panel text:** text, muted and status colours at 4.5:1 or better in both palettes. Subtle text is 3:1 by default and
+  4.5:1 under High Contrast. High Contrast's `--margin-paper-*` overrides are not measured.
 - **Recorded, not gated:** the ember and moss bodies are ΔE00 2.5 apart for a deuteranope (one dark olive). Their runes tell
   them apart.
 
 The source of every board colour named here is `boardMarkPalette.ts` and `elementCardBackPalette.ts`, so a change to one is
 measured. Presentation only: no rule changed, and `GAME_RULES_VERSION` is unchanged.
 
+**Found, not fixed (recorded):**
+
+- **The bounty on a turned pickup card:** on a card's face, the spotlight's bounty ring and the pickup disc sit together in the
+  lower-right corner, both `#5ee0c8`. The disc is wider than the ring and covers it. A back never shows a pickup, so this
+  happens only face up.
+- **Far cards on very large decks** (the distant-card atlas, `paintDistantCard`): these show only the element back, the
+  pickup dot once the card is face up (gated above) and the status marks. Ward, bounty, anchor, pin and seen marks are not
+  drawn there at all.
+- **Pin and seen marks against the aim rings:** the pin mark's disc touches the upper-right corner where a peek or sticky
+  ring sits, as the seen mark's disc already touches the upper-left one. The ring's inner edge can go under the disc while
+  the player aims.
+
 **In the browser** (`e2e/colour-clarity.spec.ts`; a capture, not a gate):
 
 - **Setup:** headless Chromium on the RTX 3090 (the spec logs the renderer: `D3D12 (NVIDIA GeForce RTX 3090)`, not
-  SwiftShader). It boots the hall's spotlight, anchor and element-kin rooms and a clumped board, in default and High
-  Contrast, at 1280x800, with the spotlight room also at 390x844. Before the captures the board is given pinned and seen
-  cards.
+  SwiftShader). It boots the hall's spotlight, anchor and element-kin rooms, in default and High Contrast, at 1280x800. The
+  spotlight room is also shot at 390x844 at DPR 3. Before the captures the spotlight board is given two pinned cards and
+  two seen cards.
 - **Captures:** each scene is captured under Chromium's own vision emulation (none, protanopia, deuteranopia, tritanopia,
   achromatopsia). The spec checks that the emulation reaches the WebGL canvas.
 - **What the frames show:**
   - The elements stay apart by rune in full greyscale.
   - Under deuteranopia and protanopia the ember and moss bodies merge, as measured.
-  - The ward's triangle, the anchor's square, the pin and the seen tick all read without colour.
-- **Not captured:**
-  - The miss rim: the resolve finished before the frame.
-  - The pickups' rings and the clump read: dressing the state did not show them. The unit gate covers their colours.
-- **Leftover:** on a 390-wide phone the corner marks are about 3 px across. That holds for the old rings too, and it is a
-  size problem more than a colour one; enlarging them is a separate change.
+  - The ward's triangle, the anchor's square, the pin and the seen tick all read without colour, on the phone too. There
+    the ward is about 8 CSS px (25 device px), small but legible.
+- **Not captured, so held by the unit gate alone:**
+  - the match and miss rims, which resolve between frames;
+  - the clump read;
+  - the pickups' face rings, since a face-down card shows no pickup.
 
 Frames: `D:\agent-work\memory-dungeon\2026-12-10-colour\` (outside the repo).
 

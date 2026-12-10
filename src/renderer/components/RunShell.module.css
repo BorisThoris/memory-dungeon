@@ -21,7 +21,7 @@
     --paper-3: var(--margin-paper-3, #bab6b6);
     --gold: var(--margin-gold, #e1ad66);
     --fever: var(--margin-fever, #facb8d);
-    --miss: var(--margin-miss, #e0655a);
+    --miss: var(--margin-miss, #ee7466);
     --rule: color-mix(in srgb, var(--gold) 45%, transparent);
     --hairline: color-mix(in srgb, var(--paper) 18%, transparent);
     --heading-font: var(--margin-heading-font, 'Cormorant Garamond', 'Palatino Linotype', Georgia, serif);

@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
     ciede2000Lab,
@@ -241,11 +243,30 @@ describe('where a shape carries the meaning and colour backs it', () => {
 
 describe('text on card faces and the HUD', () => {
     /**
-     * The HUD's panels sit over a painted room: its darkest and a mid grey as bright as the lit
-     * parts of the rooms get behind the HUD. The margin HUD's own text over the painting is looked
-     * at in the browser (`e2e/colour-clarity.spec.ts`), not modelled here.
+     * Panels (menus, sheets, dialogs) sit over a painted room: its darkest, and a mid grey well
+     * above anything the rooms put behind the chrome (see `HUD_ROOM_GROUND`).
      */
     const ROOM_GROUNDS = ['#05050a', '#808080'];
+    /**
+     * The run's margin HUD has no panel: its ink is set straight on the painting. Sampled from the
+     * colour-clarity frames (frost, dungeon and anchor rooms, 1280x800) behind the running head,
+     * the tool row and the ladder: the 90th-percentile grey there is 0.19, so #303030.
+     */
+    const HUD_ROOM_GROUND = '#303030';
+    const MARGIN_CSS = readFileSync(join(__dirname, 'GameScreen.module.css'), 'utf8');
+    const marginInk = (name: string): string => {
+        const match = new RegExp(`--margin-${name}:\\s*(#[0-9a-f]{6});`, 'iu').exec(MARGIN_CSS);
+        if (!match) throw new Error(`--margin-${name} not found in GameScreen.module.css`);
+        return match[1]!;
+    };
+
+    it('reads the margin HUD’s ink straight on the brightest room behind it', () => {
+        const low = ['paper', 'paper-2', 'paper-3', 'gold', 'fever', 'miss']
+            .map((name) => ({ name, contrast: wcagContrast(marginInk(name), HUD_ROOM_GROUND) }))
+            .filter((row) => row.contrast < TEXT_MIN_CONTRAST)
+            .map((row) => `${row.name}: ${row.contrast.toFixed(2)}`);
+        expect(low).toEqual([]);
+    });
 
     it('reads the edition number on a very large deck’s face over any art, white included', () => {
         for (const ground of [...ROOM_GROUNDS, '#ffffff']) {
@@ -263,7 +284,7 @@ describe('text on card faces and the HUD', () => {
             text: vars['--theme-text']!,
             muted: vars['--theme-text-muted']!,
             danger: RENDERER_THEME.colors.danger,
-            miss: '#e0655a',
+            miss: marginInk('miss'),
             success: RENDERER_THEME.colors.success,
             gold: RENDERER_THEME.colors.goldBright
         };

@@ -22,7 +22,8 @@
     --margin-paper-3: #bab6b6;
     --margin-gold: #e1ad66;
     --margin-fever: #facb8d;
-    --margin-miss: #e0655a;
+    /* Colour clarity (2026-12-10): lifted from #e0655a, 3.75:1 over the brightest room behind the HUD, to 4.5:1. */
+    --margin-miss: #ee7466;
     --margin-rule: color-mix(in srgb, var(--margin-gold) 45%, transparent);
     --margin-hairline: color-mix(in srgb, var(--margin-paper) 18%, transparent);
     --margin-heading-font: 'Cormorant Garamond', 'Palatino Linotype', 'Book Antiqua', Georgia, serif;

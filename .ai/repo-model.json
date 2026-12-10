@@ -1359,8 +1359,8 @@
     {
       "path": "docs/product/COMPETITOR_REFRESH_2026-12-10.md",
       "category": "documentation",
-      "bytes": 11576,
-      "sha256": "17b77f8e8580a90136b26ffd9710cf585a7804da3abce111b76f11d5489bc641"
+      "bytes": 13480,
+      "sha256": "5a15ea250ee20d370ae3c2f067dcd69aa919c8a6373204e3fa04dae2dbcfc0ee"
     },
     {
       "path": "docs/product/COMPLETE_PRODUCT_DEFINITION_OF_DONE.md",
@@ -4125,8 +4125,8 @@
     {
       "path": "e2e/colour-clarity.spec.ts",
       "category": "test",
-      "bytes": 6677,
-      "sha256": "e0db3a5a81e71458101b8a5bd93bed5d6e83ed2b786067dfc2ac78e8a584c3e5"
+      "bytes": 5454,
+      "sha256": "8bc2f74cb9d0b7d7cf641ba52de010cc94b8b165533241a60c572959ee26acc5"
     },
     {
       "path": "e2e/controller-glyphs.spec.ts",
@@ -12351,8 +12351,8 @@
     {
       "path": "src/renderer/components/boardMarkPalette.ts",
       "category": "source",
-      "bytes": 3646,
-      "sha256": "772d3f2f9e84fb8c6681986087fc68e7cf9b5494826665f97ccbcf7fd2648f40"
+      "bytes": 3940,
+      "sha256": "c8e73f742809ec41130f5500d81d9a5204301a26c5b5a6f930ec5ec76ddf9f95"
     },
     {
       "path": "src/renderer/components/boardMatchImpact.test.ts",
@@ -12723,8 +12723,8 @@
     {
       "path": "src/renderer/components/colourClarity.test.ts",
       "category": "test",
-      "bytes": 14016,
-      "sha256": "223fab0cd7af23ecd30c59817342350b4e2f958f715e9e9b0696469c8d537a09"
+      "bytes": 15138,
+      "sha256": "4d72f806661edd3ee4c75500a38255ebe4f02a87c79be8fec1b5d6ef7b9f73dc"
     },
     {
       "path": "src/renderer/components/DescentMap.module.css",
@@ -13089,8 +13089,8 @@
     {
       "path": "src/renderer/components/GameScreen.module.css",
       "category": "source",
-      "bytes": 59368,
-      "sha256": "b9571be46d836c975368746c7109fe0d58a202a8cce170e258c4ee54e2262f1f"
+      "bytes": 59485,
+      "sha256": "9b5778e6fddfa09cf7b667c928b9e756763bbe35976cb970d20daa22c49ec250"
     },
     {
       "path": "src/renderer/components/GameScreen.test.tsx",
@@ -13756,7 +13756,7 @@
       "path": "src/renderer/components/RunEndCinematic.module.css",
       "category": "source",
       "bytes": 13050,
-      "sha256": "70ee58c7322d3f8784533ece8a203995ee908db2e93bdceb375976f772260bd9"
+      "sha256": "ba20aa8b085da68f49633081a30969a399cca0c080f3f26b8a2fb780933b918e"
     },
     {
       "path": "src/renderer/components/RunEndCinematic.test.tsx",
@@ -13816,7 +13816,7 @@
       "path": "src/renderer/components/RunShell.module.css",
       "category": "source",
       "bytes": 69137,
-      "sha256": "3e4f249cf20c3c1f52ccc1b401a2700e2199e24bf0b68d73109727ab9cf1615f"
+      "sha256": "a2e2fa4d13d489427260710ac92c728fbb6b1c76d17ab0f0103a5f84392132f2"
     },
     {
       "path": "src/renderer/components/RunShell.test.tsx",
@@ -13990,7 +13990,7 @@
       "path": "src/renderer/components/ScreenCalloutQueue.module.css",
       "category": "source",
       "bytes": 9559,
-      "sha256": "c008f573c2708d61de4029d2370dc408fee336e587ffc605ccbd3e9ebe81aff0"
+      "sha256": "3a5d805ec52eb3b28bdc299b046397705747f13429e85efb01e67899457426d4"
     },
     {
       "path": "src/renderer/components/ScreenCalloutQueue.test.tsx",
@@ -14715,8 +14715,8 @@
     {
       "path": "src/renderer/components/tileBoardRimGeometry.ts",
       "category": "source",
-      "bytes": 8641,
-      "sha256": "41cac5f9d0710b536c493cca40e423c01e1d924c09033cb60e286f6b956aae1e"
+      "bytes": 8613,
+      "sha256": "d553c09e5bc6b9e88a70226348d1baf8059966795cb3191e9976cd74c303d805"
     },
     {
       "path": "src/renderer/components/tileBoardRimVisualState.test.ts",
@@ -28567,7 +28567,7 @@
       "path": "src/renderer/components/boardMarkPalette.ts",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 61,
+      "lineCount": 63,
       "imports": [
         "file:src/renderer/components/findableMarkerColor.ts",
         "file:src/renderer/components/tileBoardReadability.ts",
@@ -29656,7 +29656,7 @@
       "path": "src/renderer/components/colourClarity.test.ts",
       "layer": "renderer",
       "role": "test",
-      "lineCount": 294,
+      "lineCount": 315,
       "imports": [
         "file:src/renderer/components/boardMarkPalette.ts",
         "file:src/renderer/components/cardBackInk.ts",
@@ -61079,32 +61079,32 @@
       "name": "BOARD_MARK_PLATE",
       "kind": "value",
       "file": "src/renderer/components/boardMarkPalette.ts",
-      "line": 50,
-      "endLine": 50
+      "line": 52,
+      "endLine": 52
     },
     {
       "id": "symbol:src/renderer/components/boardMarkPalette.ts#BOARD_MARKS",
       "name": "BOARD_MARKS",
       "kind": "value",
       "file": "src/renderer/components/boardMarkPalette.ts",
-      "line": 25,
-      "endLine": 45
+      "line": 26,
+      "endLine": 47
     },
     {
       "id": "symbol:src/renderer/components/boardMarkPalette.ts#BoardMark",
       "name": "BoardMark",
       "kind": "interface",
       "file": "src/renderer/components/boardMarkPalette.ts",
-      "line": 18,
-      "endLine": 23
+      "line": 19,
+      "endLine": 24
     },
     {
       "id": "symbol:src/renderer/components/boardMarkPalette.ts#BoardMarkId",
       "name": "BoardMarkId",
       "kind": "type",
       "file": "src/renderer/components/boardMarkPalette.ts",
-      "line": 47,
-      "endLine": 47
+      "line": 49,
+      "endLine": 49
     },
     {
       "id": "symbol:src/renderer/components/boardMarkPalette.ts#BoardMarkShape",
@@ -61119,24 +61119,24 @@
       "name": "BoardMarkSlot",
       "kind": "type",
       "file": "src/renderer/components/boardMarkPalette.ts",
-      "line": 16,
-      "endLine": 16
+      "line": 17,
+      "endLine": 17
     },
     {
       "id": "symbol:src/renderer/components/boardMarkPalette.ts#PINNED_BACK_TINT",
       "name": "PINNED_BACK_TINT",
       "kind": "value",
       "file": "src/renderer/components/boardMarkPalette.ts",
-      "line": 60,
-      "endLine": 60
+      "line": 62,
+      "endLine": 62
     },
     {
       "id": "symbol:src/renderer/components/boardMarkPalette.ts#RESOLVE_RIM_COLORS",
       "name": "RESOLVE_RIM_COLORS",
       "kind": "value",
       "file": "src/renderer/components/boardMarkPalette.ts",
-      "line": 53,
-      "endLine": 57
+      "line": 55,
+      "endLine": 59
     },
     {
       "id": "symbol:src/renderer/components/boardMatchImpact.ts#beginMatchImpact",

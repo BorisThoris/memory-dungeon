@@ -1,16 +1,14 @@
 import { mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { expect, test, type Page } from '@playwright/test';
-import { readTileClientRectAtGrid, waitForBoardPlayPhase } from './tileBoardGameFlow';
-import { openPlayablePathFixture } from './playablePathHelpers';
 import { buildVisualSaveJson, gotoWithSaveAndQuery } from './visualScreenHelpers';
 
 /*
  * Colour clarity (2026-12-10): the board's marks under each colour vision, to look at. The unit
  * gate (`src/renderer/components/colourClarity.test.ts`) measures the palette; this boots hall
- * rooms carrying the marks that share a corner (the spotlight's ward and bounty, the anchor, the
- * pickups' rings, a clump read, the pin and seen marks, all four element backs, a miss's rim) and
- * captures each under Chromium's own vision-deficiency emulation, in default and High Contrast.
+ * rooms carrying the card-back marks (the spotlight's ward and bounty, the anchor, the pin and
+ * seen marks, all four element backs) and captures each under Chromium's own vision-deficiency
+ * emulation, in default and High Contrast, on a desktop and on a phone at DPR 3.
  * Not a gate: the frames are the point. COLOUR_CLARITY_OUT sets where they go.
  */
 const OUT = process.env.COLOUR_CLARITY_OUT ?? 'test-results/colour-clarity';
@@ -29,21 +27,11 @@ const press = (page: Page, ids: string[]) =>
         for (const id of tileIds) useAppStore.getState().pressTile(id);
     }, ids);
 
-/** Dress the room's face-down cards with the marks that otherwise need a whole run to meet at once. */
-const dressBoard = (page: Page) =>
+/** Pin two of the room's face-down cards (the Pin tool's state), so the pin mark is on the board. */
+const pinCards = (page: Page) =>
     page.evaluate(async () => {
         const { useAppStore } = await import('/src/renderer/store/useAppStore.ts');
-        useAppStore.setState((state) => {
-            const run = state.run;
-            if (!run?.board) return state;
-            const tiles = run.board.tiles.map((tile) => {
-                if (tile.id === 'c-1') return { ...tile, findableKind: 'meteor_shard' as const };
-                if (tile.id === 'd-1') return { ...tile, findableKind: 'curio' as const };
-                if (tile.id === 'f-1') return { ...tile, findableKind: 'score_glint' as const };
-                return tile;
-            });
-            return { ...state, run: { ...run, pinnedTileIds: ['e-1', 'f-2'], board: { ...run.board, tiles } } };
-        });
+        useAppStore.setState((state) => (state.run ? { ...state, run: { ...state.run, pinnedTileIds: ['e-1', 'f-2'] } } : state));
     });
 
 const shoot = async (page: Page, name: string): Promise<void> => {
@@ -78,22 +66,20 @@ test.describe('colour clarity captures', () => {
     for (const highContrast of [false, true]) {
         const palette = highContrast ? 'high-contrast' : 'default';
         for (const viewport of [
-            { id: 'desktop', width: 1280, height: 800 },
-            { id: 'phone', width: 390, height: 844 }
+            { id: 'desktop', width: 1280, height: 800, deviceScaleFactor: 1 },
+            { id: 'phone', width: 390, height: 844, deviceScaleFactor: 3 }
         ]) {
-            test(`spotlight room, dressed, ${palette}, ${viewport.id}`, async ({ page }) => {
-                await page.setViewportSize({ width: viewport.width, height: viewport.height });
-                await gotoWithSaveAndQuery(page, saveJson(highContrast), 'hallRoom=spotlight');
-                await expect(page.getByTestId('game-hud')).toBeVisible({ timeout: 150_000 });
-                await dressBoard(page);
-                // A seen card: turn one and miss with it, so it carries the tick once face down.
-                await press(page, ['a-1', 'c-2']);
-                await page.waitForTimeout(4_000);
-                await shoot(page, `spotlight-${palette}-${viewport.id}`);
-                // A miss's rim: two face-up cards that do not match, caught while they resolve.
-                await press(page, ['b-1', 'd-2']);
-                await page.waitForTimeout(120);
-                await shoot(page, `spotlight-miss-${palette}-${viewport.id}`);
+            test.describe(`at ${viewport.id}`, () => {
+                test.use({ viewport: { width: viewport.width, height: viewport.height }, deviceScaleFactor: viewport.deviceScaleFactor });
+                test(`spotlight room with pins and seen cards, ${palette}, ${viewport.id}`, async ({ page }) => {
+                    await gotoWithSaveAndQuery(page, saveJson(highContrast), 'hallRoom=spotlight');
+                    await expect(page.getByTestId('game-hud')).toBeVisible({ timeout: 150_000 });
+                    await pinCards(page);
+                    // A seen card: turn one and miss with it, so it carries the tick once face down.
+                    await press(page, ['a-1', 'c-2']);
+                    await page.waitForTimeout(4_000);
+                    await shoot(page, `spotlight-${palette}-${viewport.id}`);
+                });
             });
         }
 
@@ -114,14 +100,4 @@ test.describe('colour clarity captures', () => {
             await shoot(page, `elements-${palette}`);
         });
     }
-
-    test('a clump read under the pointer', async ({ page }) => {
-        await page.setViewportSize({ width: 1280, height: 800 });
-        await openPlayablePathFixture(page, 'cascadeClump');
-        await waitForBoardPlayPhase(page);
-        const rect = await readTileClientRectAtGrid(page, 1, 1);
-        await page.mouse.move(rect.left + rect.width / 2, rect.top + rect.height / 2);
-        await page.waitForTimeout(900);
-        await shoot(page, 'clump-read');
-    });
 });

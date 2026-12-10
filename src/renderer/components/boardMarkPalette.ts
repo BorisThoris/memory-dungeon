@@ -13,7 +13,8 @@ import { RENDERER_THEME } from '../styles/theme';
  * player compares one card's mark with another's.
  */
 export type BoardMarkShape = 'ring' | 'triangle' | 'square' | 'disc' | 'pin';
-export type BoardMarkSlot = 'upper-left' | 'upper-right' | 'lower-right' | 'top-centre' | 'bottom-centre' | 'lower-left';
+/** Where on the card, as the player sees it: the back's corners, or `face-…` on a face-up card. */
+export type BoardMarkSlot = 'upper-left' | 'upper-right' | 'lower-right' | 'top-centre' | 'bottom-centre' | 'face-upper-right';
 
 export interface BoardMark {
     readonly color: string;
@@ -27,13 +28,14 @@ export const BOARD_MARKS = {
     spotlightWard: { color: '#ff7a6a', opacity: 0.88, shape: 'triangle', slot: 'upper-left' },
     /** Shifting spotlight: the bounty pays. */
     spotlightBounty: { color: '#5ee0c8', opacity: 0.88, shape: 'ring', slot: 'lower-right' },
-    /** N-back anchor's marked card. A square (2026-12-10). */
+    /** N-back anchor's marked card. A square (2026-12-10): as a ring it was dE00 3.2 from the clump read's for a tritanope. */
     anchor: { color: ANCHOR_MARK_COLOR, opacity: 0.9, shape: 'square', slot: 'upper-left' },
     clump: { color: '#7de8b8', opacity: 0.9, shape: 'ring', slot: 'upper-left' },
     /** The next card of a clump read: fainter than the read itself, but still 3:1 on every back (was 0.34, 2.1:1 on bone). */
     clumpNext: { color: '#7de8b8', opacity: 0.55, shape: 'ring', slot: 'upper-left' },
-    shardPickup: { color: FINDABLE_MARKER_COLOR.meteor_shard, opacity: 0.95, shape: 'ring', slot: 'upper-left' },
-    curioPickup: { color: FINDABLE_MARKER_COLOR.curio, opacity: 0.95, shape: 'ring', slot: 'upper-left' },
+    /** A pickup is on the face only (`player-visible-board.ts`): its ring shows once the card is turned. */
+    shardPickup: { color: FINDABLE_MARKER_COLOR.meteor_shard, opacity: 0.95, shape: 'ring', slot: 'face-upper-right' },
+    curioPickup: { color: FINDABLE_MARKER_COLOR.curio, opacity: 0.95, shape: 'ring', slot: 'face-upper-right' },
     peek: { color: '#59b4d9', opacity: 0.9, shape: 'ring', slot: 'upper-right' },
     /** Sticky fingers' locked slot, beside the padlock `cardStatusPaint` draws. Lighter than the old #c65a28, 2.1:1 on bone. */
     stickyLock: { color: '#ec8048', opacity: 0.88, shape: 'ring', slot: 'upper-right' },

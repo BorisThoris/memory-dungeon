@@ -36,11 +36,11 @@ let wardTriangleSingleton: RingGeometry | null = null;
 let anchorSquareSingleton: RingGeometry | null = null;
 
 /**
- * Colour clarity (2026-12-10): the spotlight's ward, the anchor's mark, a clump read and a pickup's
- * ring share the back's upper-left corner, and as plain rings only their colour told them apart
- * (ward red vs clump mint, anchor teal vs clump mint dE00 3 for a tritanope). The ward is now a
- * triangle pointing down (the ember rune points up), and the anchor a square; the round ring stays with the clump read
- * and the pickups. Sized so each outline covers about the round ring's area.
+ * Colour clarity (2026-12-10): the spotlight's ward, the anchor's mark and a clump read share the
+ * back's upper-left corner, and as plain rings only their colour told them apart: the anchor's teal
+ * and the clump read's mint were dE00 3.2 apart for a tritanope. The anchor is now a square and the
+ * ward a triangle pointing down (the ember rune points up); the round ring stays with the clump
+ * read. Sized so each outline covers about the round ring's area.
  */
 export const getSharedWardTriangleGeometry = (): RingGeometry => {
     if (!wardTriangleSingleton) {
