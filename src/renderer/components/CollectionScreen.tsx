@@ -1,5 +1,5 @@
 import { plural, tr } from '../../shared/i18n';
-import { renderEmphasis } from '../copy/emphasis';
+import { plainText, renderEmphasis } from '../copy/emphasis';
 import { useMemo, useState } from 'react';
 import { useShallow } from 'zustand/react/shallow';
 import { ACHIEVEMENT_BY_ID } from '../../shared/achievements';
@@ -207,6 +207,8 @@ const CollectionScreen = () => {
                                 playUiClickSfx(uiGain);
                                 toggleRelicBan(relic.id);
                             }}
+                            // The card clamps its description at three lines; the whole text stays one hover away.
+                            title={plainText(entry.detail)}
                             type="button"
                         >
                             {body}
