@@ -39,6 +39,8 @@ Memory Dungeon é um jogo da memória que vira um roguelite. Estude as cartas, v
 [list]
 [*]Mouse, teclado ou controle em todas as telas, com teclas reconfiguráveis.
 [*]Pass and Play: de duas a quatro pessoas se revezam em um único dispositivo.
-[*]Reduce Motion e marcas seguras para daltônicos nas características das cartas.
+[*]Sem relógio nos seus turnos: leve o tempo que quiser. O ritmo Calm dá mais tempo para olhar o tabuleiro e turnos mais lentos.
+[*]Marcas opcionais de vistas marcam cada carta que você virou ou que lhe foi mostrada neste andar.
+[*]Reduce Motion, escala da interface e marcas seguras para daltônicos reforçadas por formas.
 [*]31 conquistas. Não precisa de conta; funciona offline.
 [/list]

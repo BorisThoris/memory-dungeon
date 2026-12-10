@@ -92,7 +92,9 @@ Memory Dungeon is a memory game that turns into a roguelite. Study the cards, wa
 [list]
 [*]Mouse, keyboard or controller on every screen, with rebindable keys.
 [*]Pass and Play: two to four people take turns on one device.
-[*]Reduce Motion, and colour-blind safe marks on card traits.
+[*]No clock on your turns: take as long as you like. Calm pacing gives a longer look at the board and slower turns.
+[*]Optional seen marks tick each card you have turned or been shown this floor.
+[*]Reduce Motion, interface scaling, and colour-blind safe marks backed by shapes.
 [*]31 achievements. No account needed; it plays offline.
 [/list]
 ```
@@ -113,7 +115,9 @@ Where each line comes from (all in `src/shared/` unless noted):
 | Wanderers, Sleepers, masks, Layers, the Spiral; "It learned you" | Codex topics of those names |
 | Controller on every screen, rebinding | `e2e/controller-navigation.spec.ts`, `src/renderer/components/KeyBindingsEditor.tsx` |
 | Pass and Play, 2-4 players | `run-mode-catalog.ts`, `pass-and-play-rules.ts` (`PASS_AND_PLAY_FLOORS = 3`) |
-| Reduce Motion, trait marks | title screen notice; `STEAM_READINESS.md` colour-blind row |
+| No clock on turns; Calm pacing, a longer look and slower turns | `scoring-rules.ts` (a calm run: study window x1.55, `resolveDelayMultiplier` above 1); no turn timer in the rules |
+| Optional seen marks | `SeenCardMark.tsx`, `seenCards.ts` (a Settings assist, off by default; the run is labelled Assisted) |
+| Reduce Motion, interface scaling, shape-backed colour-blind marks | title screen notice; `uiScale` in `save-data.ts`; `colourClarity.test.ts` (COMPETITOR_REFRESH_2026-12-10.md §4) |
 | 31 achievements | `steam-achievement-api-names.ts` (31 API names; `achievements.ts` also contains `ACH_FLOORS`, which has no Steam API name) |
 | Offline, no account | `docs/product/COMPLETE_PRODUCT_DEFINITION_OF_DONE.md`; the global record on the menu is optional |
 
