@@ -93,7 +93,7 @@ Each gap is in one of four classes:
 
 ### Owner's call (options, not started)
 
-0. **Do pair-distance hints cost the global record?** The 2026-11-18 decision says they do, but the flag never reached the saved summary, so in practice no run was ever kept off. Hints are on by default: counting them now would take every default run off the record. The seen-mark work fixed the summary and counts only the marks.
+0. **Do pair-distance hints cost the global record?** The 2026-11-18 decision says they do, but the flag never reached the saved summary, so in practice no run was ever kept off. Hints are on by default: counting them now would take every default run off the record. The seen-mark work fixed the summary and counts only the marks. **Ruled 2026-12-11: hints count for the record.** Only the seen-mark assist takes a run off it; the 2026-11-18 wording is withdrawn.
 
 1. **Starting kits.** Five reviewed competitors have several starts; we have none. **The thesis rules them out:**
    Appendix C.8 lists "Starting loadouts" as **NEVER**. Building them means the owner overturning that verdict, not
@@ -140,7 +140,7 @@ relic re-measure (none earns a place). The pool ban list followed on 2026-12-10.
 | Relic pool 27 vs 80+ | New rule-bending relics (ST-4 rules); the Compass Needle (rules 117), Mason's Square and the Lodestone (rules 118), the Bellows (rules 119, the first of the kindling family), and the Jeweler's Loupe and the Gravedigger's Spade (rules 120, the workshop family) passed. The four gold relics passed the store ablation but fail the pick-share bar; readying them needs the owner to change that bar or the soak's buyer. Pool size is not the limit yet: 27 relics keep the 21-relic shelf's store gain (2026-12-09); keep new relics out of the crowded common bucket and judge each at 400 paired seeds on two bases. The loom family's three uncommons (rules 123, built as 121): the Pendulum is readied on a branch with a pick-share exemption (it passes everything but pick share, which the 2026-12-10 buyer diagnostic traced to the buyer); the Knot and the Chain stay held back. An uncommon knowledge relic cannot reach 1/(2N) with the soak's planned buyer, so growing past 27 under the "uncommon or rare" rule needs the owner to change that bar or the buyer |
 | Starting kits | The owner overturning thesis C.8 |
 | Daily seed | Playtest data for N11 (§56.4) |
-| Pair hints and the global record | The owner's ruling (option 0 above) |
+| Pair hints and the global record | **Closed 2026-12-11:** hints count for the record (option 0 above) |
 
 ## 5. Warnings from the field
 

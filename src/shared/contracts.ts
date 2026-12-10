@@ -446,8 +446,8 @@ export interface Settings {
     pairProximityHintsEnabled: boolean;
     /**
      * Mark seen cards (2026-12-08): a face-down card that has been face up at least once this floor (turned, peeked,
-     * lit or shown by a relic; not the study) wears a small "seen" mark on its back. Off by default; like pair-distance
-     * hints it keeps the run off the global record.
+     * lit or shown by a relic; not the study) wears a small "seen" mark on its back. Off by default; it keeps the run
+     * off the global record (pair-distance hints do not: owner, 2026-12-11).
      * Optional so older saves and fixtures read as off.
      */
     seenCardMarksEnabled?: boolean;
@@ -834,7 +834,7 @@ export interface RunSummary {
     payoffPickupTotal?: number;
     payoffPressureExtra?: number;
     practiceMode?: boolean;
-    /** Pair-distance hints were on at some point in the run (owner, 2026-11-18): kept off the global record. */
+    /** An assist (seen-card marks) was on at some point in the run: kept off the global record. Pair-distance hints do not set it (owner, 2026-12-11). */
     assisted?: boolean;
     wildMenuRun?: boolean;
     activeContract?: ContractFlags | null;
