@@ -361,7 +361,9 @@ const GameOverScreen = ({ run }: GameOverScreenProps) => {
                         />
                         {daily ? (
                             <p className={styles.copy} data-daily-counted={dailyCounted ? 'true' : 'false'} data-testid="game-over-daily-seed">
-                                <strong>{DAILY_SEED_COPY.resultHeading(daily.dateKey)}</strong> {dailyLine}
+                                <strong>{DAILY_SEED_COPY.resultHeading(daily.dateKey)}</strong>
+                                <br />
+                                {dailyLine}
                             </p>
                         ) : null}
                         {/* How it ended, before how far it got: the one fact this screen has that the run bar did not. */}
