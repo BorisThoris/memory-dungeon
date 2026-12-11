@@ -1215,3 +1215,55 @@ describe('useAppStore replay record (R13)', () => {
         expect(useAppStore.getState().saveData.playerStats?.replayRecord).toBeUndefined();
     });
 });
+
+describe('today\'s descent in the store (daily seed)', () => {
+    beforeEach(() => {
+        window.localStorage.clear();
+        vi.useFakeTimers();
+        vi.setSystemTime(Date.parse('2026-12-11T22:30:00Z'));
+        resetStore();
+    });
+
+    afterEach(() => {
+        vi.runOnlyPendingTimers();
+        vi.useRealTimers();
+    });
+
+    /** Ends the live run through the store's own resolution path: a paused resolve with no board is game over. */
+    const endTheRun = (): void => {
+        const run = useAppStore.getState().run!;
+        useAppStore.setState({
+            view: 'playing',
+            run: { ...run, status: 'paused', board: null, timerState: { ...run.timerState, resolveRemainingMs: 250, pausedFromStatus: 'resolving' } }
+        });
+        useAppStore.getState().resume();
+        expect(useAppStore.getState().view).toBe('gameOver');
+    };
+
+    const today = () => useAppStore.getState().saveData.playerStats?.dailySeed?.days.find((day) => day.dateKey === '20261211');
+
+    it('spends the day as the first attempt starts, so leaving it does not give the day back', () => {
+        useAppStore.getState().startDailySeedRun();
+        expect(useAppStore.getState().run?.dailySeed).toEqual({ dateKey: '20261211', counted: true });
+        expect(today()).toMatchObject({ ended: false });
+
+        useAppStore.getState().goToMenu();
+        useAppStore.getState().startDailySeedRun();
+        // The same board, counted nothing.
+        expect(useAppStore.getState().run?.dailySeed).toEqual({ dateKey: '20261211', counted: false });
+        endTheRun();
+        expect(today()).toMatchObject({ ended: false, score: 0 });
+        expect(useAppStore.getState().saveData.playerStats?.dailySeed?.daysPlayed).toBe(1);
+    });
+
+    it('writes the counted attempt\'s ending to the day, even when it ends after midnight', () => {
+        useAppStore.getState().startDailySeedRun();
+        vi.setSystemTime(Date.parse('2026-12-12T00:10:00Z'));
+        endTheRun();
+        expect(today()).toMatchObject({ ended: true });
+        expect(useAppStore.getState().run?.dailySeed).toEqual({ dateKey: '20261211', counted: true });
+        // The next day is a new attempt.
+        useAppStore.getState().startDailySeedRun();
+        expect(useAppStore.getState().run?.dailySeed).toEqual({ dateKey: '20261212', counted: true });
+    });
+});

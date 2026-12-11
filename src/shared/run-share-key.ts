@@ -43,7 +43,9 @@ export interface RunShareKey {
  * Why a run cannot be handed over, in the words the player is shown.
  *
  * Nothing refuses today — the daily and the puzzle board were the only two runs a seed could not
- * reproduce, and both went with the mode collapse. The type stays because `describeRunShareKey`
+ * reproduce, and both went with the mode collapse. The daily came back on 2026-12-11 as a seed
+ * (`daily-seed.ts`), so its key is a plain Classic key and needs no refusal: pasted, it replays the
+ * day's board without counting as the day's attempt. The type stays because `describeRunShareKey`
  * returns a union the callers already branch on, and the next unshareable run should refuse here
  * rather than hand out a key that replays as something else.
  */

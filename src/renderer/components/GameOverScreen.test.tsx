@@ -30,12 +30,15 @@ const gameOverStoreMocks = vi.hoisted(() => ({
     bestScoreAtRunStart: null as number | null,
     /** Runs finished before and after this one (`run-signature-rules.ts` discoveries); null leaves the default save. */
     runsFinished: null as { before: number; after: number } | null,
-    startSharedRun: vi.fn()
+    startSharedRun: vi.fn(),
+    /** Where the day's counted attempt landed on Steam (`daily-seed.ts`); null outside Steam. */
+    dailyBoardResult: null as { dateKey: string; rank: number; entries: number } | null
 }));
 
 vi.mock('../store/useAppStore', () => ({
     useAppStore: (selector: (s: never) => unknown) =>
         selector({
+            dailyBoardResult: gameOverStoreMocks.dailyBoardResult,
             goToMenu: vi.fn(),
             restartRun: vi.fn(),
             startSharedRun: gameOverStoreMocks.startSharedRun,
@@ -72,6 +75,41 @@ const gameOverRunFixture = (totalScore = 0, runEndReason: RunEndReason | null = 
     run = { ...run, runEndReason, stats: { ...run.stats, totalScore }, status: 'gameOver' };
     return createRunSummary(run, []);
 };
+
+describe('today\'s descent on the results screen (daily seed)', () => {
+    beforeEach(() => {
+        gameOverStoreMocks.dailyBoardResult = null;
+    });
+
+    const dailyRun = (counted: boolean): RunState => ({ ...gameOverRunFixture(4200), dailySeed: { dateKey: '20261211', counted } });
+
+    it('names the day, and keeps the counted attempt in the profile outside Steam', () => {
+        renderScreen(dailyRun(true));
+        const line = screen.getByTestId('game-over-daily-seed');
+        expect(line).toHaveTextContent(/Today's descent · December 11, 2026/u);
+        expect(line).toHaveTextContent("This was the day's counted descent. Kept in this profile.");
+        expect(line).toHaveAttribute('data-daily-counted', 'true');
+    });
+
+    it('shows the place once Steam answers for that day, and only for that day', () => {
+        gameOverStoreMocks.dailyBoardResult = { dateKey: '20261211', rank: 12, entries: 340 };
+        renderScreen(dailyRun(true));
+        expect(screen.getByTestId('game-over-daily-seed')).toHaveTextContent("Ranked 12 of 340 on the day's Steam leaderboard.");
+    });
+
+    it('says a later run on the board did not count, and gives it no place', () => {
+        gameOverStoreMocks.dailyBoardResult = { dateKey: '20261211', rank: 12, entries: 340 };
+        renderScreen(dailyRun(false));
+        const line = screen.getByTestId('game-over-daily-seed');
+        expect(line).toHaveTextContent("Not counted for the day: today's descent was already played.");
+        expect(line).not.toHaveTextContent(/Ranked/u);
+    });
+
+    it('says nothing of a day on an ordinary run', () => {
+        renderScreen(gameOverRunFixture());
+        expect(screen.queryByTestId('game-over-daily-seed')).not.toBeInTheDocument();
+    });
+});
 
 describe('the record set', () => {
     it('shows the largest single break in pairs, the record a player screenshots', () => {

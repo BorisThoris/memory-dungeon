@@ -1,6 +1,7 @@
 import { FEAT_IDS, FEAT_OPTION_IDS, featOptionTag, featTag } from './feat-unlocks';
 import { ENDLESS_UNLOCK_TAG, normalizeDescentRecord } from './descent-record';
 import { normalizeReplayRecord } from './replay-record';
+import { normalizeDailyRecord } from './daily-seed';
 import { normalizePlaytestRuns } from './playtest-run-log';
 import { normalizePlaytestMode, normalizePlaytestPredictions } from './playtest-answers';
 import { isRelicId, RELIC_IDS } from './run-relic-rules';
@@ -709,6 +710,8 @@ export const normalizeSaveData = (input?: SaveDataNormalizationInput | null): Sa
             ...(psIn.descent !== undefined ? { descent: normalizeDescentRecord(psIn.descent) } : {}),
             // Voluntary replay (R13): kept only when the save carries one, a damaged entry dropped.
             ...(psIn.replayRecord !== undefined ? { replayRecord: normalizeReplayRecord(psIn.replayRecord) } : {}),
+            // Today's descent (`daily-seed.ts`): kept only when the save carries one, a damaged day dropped.
+            ...(psIn.dailySeed !== undefined ? { dailySeed: normalizeDailyRecord(psIn.dailySeed) } : {}),
             // The playtest's per-run record (ST-8): kept only when the save carries one, a damaged run dropped.
             ...(psIn.playtestRuns !== undefined ? { playtestRuns: normalizePlaytestRuns(psIn.playtestRuns) } : {}),
             // The self-guided playtest (ST-8): on only while the tester is in it; a damaged flag reads as off.

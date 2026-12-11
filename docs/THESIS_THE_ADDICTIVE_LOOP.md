@@ -5641,6 +5641,14 @@ cheapest mode and the one most aligned with §90.5.
 **Nothing else.** Not a timed mode, not a zen mode, not a puzzle pack as a separate mode. If
 authored boards happen, they are floors in the one mode.
 
+**Ruling, 2026-12-11 (the owner).** The daily seed is built now, without waiting for the §56.4
+delta (N11). Phase 3 has shipped, and a competitor (Fliptrail) now advertises a daily, so the
+"discussed" condition is met from outside; the improvement condition is waived, not met. It came
+back exactly as this section asks: a **seed** inside the one mode, Classic at the default setup,
+never a mode with its own rules, packs or records. One attempt counts per UTC day; the days in a
+row are an observation with no penalty (§25.1.3); its Steam board is opt-in by nature, never the
+primary progression signal (§25.1.10). Design and limits: `docs/product/DAILY_SEED_2026-12-11.md`.
+
 ## §96. The failure case, and what we would do
 
 If the game ships and does not find an audience, the honest possibilities in order of likelihood:
@@ -6740,7 +6748,7 @@ unlearnable.
 | Mode | Verdict | Reasoning |
 |---|---|---|
 | `endless` | **KEPT** — this is the game |
-| `daily` | **LATER** | A daily seed is a genuinely good, cheap feature *once the loop is finished*, and it is the natural home for §56's Rematch comparison. Precondition: Phase 3 complete. |
+| `daily` | **LATER** -> **built as a seed, 2026-12-11** | A daily seed is a genuinely good, cheap feature *once the loop is finished*, and it is the natural home for §56's Rematch comparison. Precondition: Phase 3 complete. The owner ruled on 2026-12-11 to build it before the §56.4 data: "Today's descent", a date-keyed seed in the one mode (§95, `daily-seed.ts`), not the removed mode. |
 | `puzzle` | **NOT AS BUILT** | Hand-authored boards with a target are a good idea; a separate mode with its own packs, difficulties and completion records is not. **LATER**, as authored floors inside the one mode. |
 | `gauntlet` | **NEVER** | A timed variant; §43.4. |
 | `meditation` | **NEVER** | A mode with the cascade turned off is a mode with the game turned off. If a player wants calm, the answer is that the default game is already calm — no timer, no fail. |

@@ -18,6 +18,7 @@ export const IPC_CHANNELS = {
     steamRecordRunStats: 'steam:record-run-stats',
     steamUploadLeaderboardRun: 'steam:upload-leaderboard-run',
     steamGetLeaderboard: 'steam:get-leaderboard',
+    steamUploadDailyRun: 'steam:upload-daily-run',
     steamShowGamepadKeyboard: 'steam:show-gamepad-keyboard',
     windowQuitApp: 'window:quit-app',
     shareSaveRunImage: 'share:save-run-image'
@@ -37,6 +38,7 @@ export const DESKTOP_IPC_CHANNELS: { [K in keyof DesktopApi]: string } = {
     recordRunStats: IPC_CHANNELS.steamRecordRunStats,
     uploadLeaderboardRun: IPC_CHANNELS.steamUploadLeaderboardRun,
     getLeaderboard: IPC_CHANNELS.steamGetLeaderboard,
+    uploadDailyRun: IPC_CHANNELS.steamUploadDailyRun,
     showGamepadKeyboard: IPC_CHANNELS.steamShowGamepadKeyboard,
     isSteamConnected: IPC_CHANNELS.steamIsConnected,
     quitApp: IPC_CHANNELS.windowQuitApp,
@@ -58,6 +60,7 @@ export const IPC_CHANNELS_LEGACY_DESKTOP: { [K in keyof DesktopApi]: string } = 
     recordRunStats: 'desktop:record-run-stats',
     uploadLeaderboardRun: 'desktop:upload-leaderboard-run',
     getLeaderboard: 'desktop:get-leaderboard',
+    uploadDailyRun: 'desktop:upload-daily-run',
     showGamepadKeyboard: 'desktop:show-gamepad-keyboard',
     quitApp: 'desktop:quit-app',
     saveRunImage: 'desktop:save-run-image'

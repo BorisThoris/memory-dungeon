@@ -16,6 +16,7 @@ const desktopApi: DesktopApi = {
     recordRunStats: (stats) => ipcRenderer.invoke(DESKTOP_IPC_CHANNELS.recordRunStats, stats),
     uploadLeaderboardRun: (run) => ipcRenderer.invoke(DESKTOP_IPC_CHANNELS.uploadLeaderboardRun, run),
     getLeaderboard: (boardId) => ipcRenderer.invoke(DESKTOP_IPC_CHANNELS.getLeaderboard, boardId),
+    uploadDailyRun: (run) => ipcRenderer.invoke(DESKTOP_IPC_CHANNELS.uploadDailyRun, run),
     showGamepadKeyboard: (request) => ipcRenderer.invoke(DESKTOP_IPC_CHANNELS.showGamepadKeyboard, request),
     isSteamConnected: () => ipcRenderer.invoke(DESKTOP_IPC_CHANNELS.isSteamConnected),
     quitApp: () => ipcRenderer.invoke(DESKTOP_IPC_CHANNELS.quitApp),

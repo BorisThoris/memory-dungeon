@@ -1,4 +1,5 @@
-import type { RunState, SaveData, SteamLeaderboardRun } from '../../shared/contracts';
+import type { RunState, SaveData, SteamDailyResult, SteamDailyRun, SteamLeaderboardRun } from '../../shared/contracts';
+import { isCountedDailyRun } from '../../shared/daily-seed';
 import { isPassAndPlayRun } from '../../shared/pass-and-play-rules';
 import { steamRunStatsFromSave } from '../../shared/steam-stats';
 import { desktopClient } from '../desktop-client';
@@ -37,6 +38,33 @@ export const steamLeaderboardRunFrom = (run: RunState): SteamLeaderboardRun | nu
         debugUsed: run.debugUsed,
         achievementsEnabled: summary.achievementsEnabled
     };
+};
+
+/** The day's counted attempt as its own board takes it (`daily-seed.ts`); null for any other run. */
+export const steamDailyRunFrom = (run: RunState): SteamDailyRun | null => {
+    if (!run.dailySeed || !isCountedDailyRun(run)) return null;
+    const entry = steamLeaderboardRunFrom(run);
+    if (!entry) return null;
+    return { ...entry, dateKey: run.dailySeed.dateKey, rulesVersion: run.lastRunSummary?.runRulesVersion ?? run.runRulesVersion };
+};
+
+/**
+ * Sends the day's counted attempt to the day's Steam board and hands its place to `onResult` when Steam
+ * answers. Never awaited by the results screen: outside Steam the answer is null and nothing is shown.
+ */
+export const publishSteamDailyRun = (run: RunState, onResult: (dateKey: string, result: SteamDailyResult) => void): void => {
+    try {
+        const entry = steamDailyRunFrom(run);
+        if (!entry) return;
+        void desktopClient
+            .uploadDailyRun?.(entry)
+            ?.then((result) => {
+                if (result && result.rank > 0) onResult(entry.dateKey, result);
+            })
+            ?.catch?.(() => {});
+    } catch {
+        /* The day's board is a side channel like the others. */
+    }
 };
 
 /** Sends a recorded run to the Steam leaderboards; fire and forget, a no-op outside Steam. */

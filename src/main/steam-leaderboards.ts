@@ -9,12 +9,21 @@
  * - Downloads are cached for a minute, since the menu mounts the badge often and Steam rate-limits.
  * - Nothing here throws to a caller: leaderboards are a side channel and never disturb a run.
  */
-import type { SteamLeaderboardId, SteamLeaderboardRow, SteamLeaderboardRun, SteamLeaderboardView } from '../shared/contracts';
+import type {
+    SteamDailyResult,
+    SteamDailyRun,
+    SteamLeaderboardId,
+    SteamLeaderboardRow,
+    SteamLeaderboardRun,
+    SteamLeaderboardView
+} from '../shared/contracts';
+import { dailyLeaderboardName } from '../shared/daily-seed';
 import {
     STEAM_LEADERBOARD_BY_ID,
     STEAM_LEADERBOARD_ROWS,
     steamLeaderboardRow,
     steamLeaderboardRunEligible,
+    steamDailyDayOpen,
     steamLeaderboardScores
 } from '../shared/steam-leaderboards';
 
@@ -30,6 +39,9 @@ export interface SteamLeaderboardEntry {
 export interface SteamLeaderboardClient {
     leaderboards: {
         findLeaderboard(name: string): Promise<string | null>;
+        /** Today's descent creates its day's board on the first upload (`daily-seed.ts`). */
+        findOrCreateLeaderboard(name: string, sortMethod: number, displayType: number): Promise<string | null>;
+        getLeaderboardEntryCount(name: string): number | null;
         uploadScore(name: string, score: number, uploadMethod: number, details?: number[] | null): Promise<SteamLeaderboardEntry | null>;
         downloadScores(name: string, dataRequest: number, rangeStart: number, rangeEnd: number): Promise<SteamLeaderboardEntry[]>;
     };
@@ -49,6 +61,9 @@ export interface SteamLeaderboardClient {
 const UPLOAD_KEEP_BEST = 0;
 const DATA_REQUEST_GLOBAL = 0;
 const DATA_REQUEST_FRIENDS = 2;
+/* The fork's own `leaderboards.SortMethod` and `DisplayType` (client.d.ts), which number Descending 1 and Numeric 0. */
+const SORT_DESCENDING = 1;
+const DISPLAY_NUMERIC = 0;
 
 export const STEAM_LEADERBOARD_CACHE_MS = 60_000;
 /** Run keys remembered for the once-per-run rule; far more than one session can finish. */
@@ -58,19 +73,35 @@ export interface SteamLeaderboards {
     /** Uploads an eligible run to every board, once per `runKey`. Resolves whether anything was sent. */
     uploadRun(run: SteamLeaderboardRun): Promise<boolean>;
     getBoard(boardId: SteamLeaderboardId): Promise<SteamLeaderboardView>;
+    /**
+     * Uploads the day's counted attempt to the day's own board, once per day per session (the renderer
+     * spends the attempt in the save; this keeps a repeated send from asking Steam twice). Resolves the
+     * player's place, or null when it may not rank or Steam could not be reached.
+     */
+    uploadDailyRun(run: SteamDailyRun): Promise<SteamDailyResult | null>;
 }
 
 export interface SteamLeaderboardsOptions {
     /** False in the demo flavour: a demo's runs are not the game's and never rank. */
     enabled: boolean;
     now?: () => number;
+    /** Steam's own clock, for the day check; the machine's clock when Steam cannot say. */
+    serverNow?: () => number | null;
 }
 
 export const createSteamLeaderboards = (
     client: SteamLeaderboardClient,
-    { enabled, now = Date.now }: SteamLeaderboardsOptions
+    { enabled, now = Date.now, serverNow = () => null }: SteamLeaderboardsOptions
 ): SteamLeaderboards => {
     const found = new Set<string>();
+    const dailyResults = new Map<string, SteamDailyResult | null>();
+    const dayClock = (): number => {
+        try {
+            return serverNow() ?? now();
+        } catch {
+            return now();
+        }
+    };
     const uploadedRuns: string[] = [];
     const cache = new Map<SteamLeaderboardId, { at: number; view: SteamLeaderboardView }>();
 
@@ -132,6 +163,42 @@ export const createSteamLeaderboards = (
                 }
             }
             return sent;
+        },
+        uploadDailyRun: async (run) => {
+            if (!enabled || !steamLeaderboardRunEligible(run) || !steamDailyDayOpen(run.dateKey, dayClock())) {
+                return null;
+            }
+            const name = dailyLeaderboardName(run.dateKey, run.rulesVersion);
+            if (dailyResults.has(name)) return dailyResults.get(name) ?? null;
+            dailyResults.set(name, null);
+            try {
+                if (!found.has(name)) {
+                    const handle = await client.leaderboards.findOrCreateLeaderboard(name, SORT_DESCENDING, DISPLAY_NUMERIC);
+                    if (handle === null) return null;
+                    found.add(name);
+                }
+                // KeepBest, though the renderer sends only the day's first attempt: a repeat never lowers it.
+                const entry = await client.leaderboards.uploadScore(name, run.score, UPLOAD_KEEP_BEST, [run.floor]);
+                if (entry === null) {
+                    console.warn('[steam] daily upload returned nothing', name);
+                    return null;
+                }
+                let entries = 0;
+                try {
+                    entries = client.leaderboards.getLeaderboardEntryCount(name) ?? 0;
+                } catch {
+                    entries = 0;
+                }
+                const result: SteamDailyResult = {
+                    rank: Math.max(0, Math.floor(entry.globalRank)),
+                    entries: Math.max(Math.floor(entries), Math.floor(entry.globalRank), 0)
+                };
+                dailyResults.set(name, result);
+                return result;
+            } catch (error) {
+                console.warn('[steam] daily upload failed', name, error);
+                return null;
+            }
         },
         getBoard: async (boardId) => {
             const cached = cache.get(boardId);

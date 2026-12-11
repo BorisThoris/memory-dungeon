@@ -121,8 +121,10 @@ Where each line comes from (all in `src/shared/` unless noted):
 | 31 achievements | `steam-achievement-api-names.ts` (31 API names; `achievements.ts` also contains `ACH_FLOORS`, which has no Steam API name) |
 | Offline, no account | `docs/product/COMPLETE_PRODUCT_DEFINITION_OF_DONE.md`; the global record on the menu is optional |
 
-Deliberately left out: Steam Cloud (rows not entered, never round-tripped), Steam leaderboards (not built,
-SR-B5), Steam Deck Verified (no hardware check, SR-C4), a demo (no demo app yet), the daily composed music
+Deliberately left out: Steam Cloud (rows not entered, never round-tripped), Steam leaderboards (built, SR-B5,
+but no board has been seen working in a real Steam build), today's descent and its daily board (built 2026-12-11,
+`docs/product/DAILY_SEED_2026-12-11.md`; its per-day boards are created by the client on the first upload, which only a
+real Steam build can show works, so no claim until one has), Steam Deck Verified (no hardware check, SR-C4), a demo (no demo app yet), the daily composed music
 (true, see below, but hard to say in one line without sounding like generative AI), languages other than
 English (machine drafts, no native review), and any mode count beyond the two that ship. The removed modes
 (Daily, Puzzle, Gauntlet, Meditation; `docs/REMOVED_MODES.md`) must not appear anywhere on the page.

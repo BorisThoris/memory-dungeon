@@ -6,6 +6,7 @@ type AppStoreInitialState = Pick<
     AppState,
     | 'achievementBridgeNotice'
     | 'boardPinMode'
+    | 'dailyBoardResult'
     | 'regionShuffleArmed'
     | 'hydrated'
     | 'hydrating'
@@ -44,6 +45,7 @@ export const createAppStoreInitialState = (): AppStoreInitialState => {
         run: null,
         runStartSaveData: null,
         suspendedRun: null,
+        dailyBoardResult: null,
         newlyUnlockedAchievements: [],
         achievementBridgeNotice: null,
         persistenceWriteNotice: null,

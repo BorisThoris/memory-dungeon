@@ -85,6 +85,16 @@ export interface AppState extends PlaytestStoreSlice {
     revealSaveFile: () => void;
     /** Starts the run a pasted share key describes; ignores anything that is not a key. */
     startSharedRun: (pastedText: string) => void;
+    /**
+     * Today's descent (`daily-seed.ts`): the UTC day's seed in the one mode. The day's first start is its
+     * counted attempt and is spent in the save as it begins; a later start plays the same board and counts nothing.
+     */
+    startDailySeedRun: () => void;
+    /**
+     * Where the day's counted attempt landed on its Steam board, once Steam answers (`daily-seed.ts`); null
+     * outside Steam, before the answer, or when the run did not post. Keyed by the day so a stale answer shows nowhere.
+     */
+    dailyBoardResult: { readonly dateKey: string; readonly rank: number; readonly entries: number } | null;
     dismissPowersFtue: () => Promise<void>;
     goToMenu: () => void;
     openModeSelect: () => void;

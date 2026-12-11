@@ -661,6 +661,51 @@
     font-variant-numeric: lining-nums tabular-nums;
 }
 
+/* ---- entry II: today's descent, the day's seed (`daily-seed.ts`) --------------------- */
+.dailySeed {
+    display: grid;
+    grid-template-columns: 2.2rem auto minmax(0.75rem, 1fr) auto;
+    grid-template-areas:
+        'numeral title note play'
+        '. description description description';
+    align-items: center;
+    gap: 0.15rem 0.7rem;
+    min-height: var(--margin-touch);
+    padding: clamp(0.35rem, 1vh, 0.6rem) 0.25rem;
+    border-bottom: 1px solid var(--margin-rule);
+}
+
+.dailySeed .numeral {
+    grid-area: numeral;
+}
+
+.dailySeed .entryNote {
+    justify-self: end;
+}
+
+.dailySeed .word {
+    grid-area: play;
+}
+
+.dailySeed .entryDescription {
+    max-width: 34rem;
+}
+
+@media (max-width: 560px) {
+    .dailySeed {
+        grid-template-columns: 2.2rem minmax(0, 1fr) auto;
+        grid-template-areas:
+            'numeral title play'
+            '. note note'
+            '. description description';
+    }
+
+    .dailySeed .entryNote {
+        justify-self: start;
+        white-space: normal;
+    }
+}
+
 /* ---- the last entry: a shared run --------------------------------------------------- */
 .sharedRun {
     display: grid;

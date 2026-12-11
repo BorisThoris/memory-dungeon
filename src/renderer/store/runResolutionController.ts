@@ -44,6 +44,7 @@ import { isPassAndPlayRun } from '../../shared/pass-and-play-rules';
 import { getChainTier } from '../../shared/chain-tier-rules';
 import { runNonNegativeInteger } from '../../shared/run-number-guards';
 import { withRunAssist } from './runAssist';
+import { isCountedDailyRun, recordDailyAttemptEnd } from '../../shared/daily-seed';
 import { withPlaytestRun, withReplayRunEnd } from './replayRecordHooks';
 import { heldRelicIds } from '../../shared/run-relic-rules';
 import type { PlaytestRunEnd } from './playtestState';
@@ -84,6 +85,8 @@ interface RunResolutionControllerOptions {
     publishRunStats?: (saveData: SaveData) => void;
     /** The run offered to the Steam leaderboards once it ends recorded (SR-B5, `steamRunStats.ts`); fire and forget. */
     publishLeaderboardRun?: (run: RunState) => void;
+    /** The day's counted attempt offered to its own Steam board (`daily-seed.ts`); fire and forget. */
+    publishDailyRun?: (run: RunState) => void;
     runSurfaceReset: RunResolutionPatch;
     setState: (patch: RunResolutionPatch) => void;
 }
@@ -101,6 +104,7 @@ export const createRunResolutionController = ({
     persistSaveDataThenUnlockAchievements,
     publishRunStats,
     publishLeaderboardRun,
+    publishDailyRun,
     runSurfaceReset,
     setState
 }: RunResolutionControllerOptions): RunResolutionController => {
@@ -211,10 +215,20 @@ export const createRunResolutionController = ({
                     // Appended before normalization so the cap and the schema are applied in one place.
                     runHistory: appendRunHistory(nextSave, buildRunHistoryRecord(nextRun, new Date().toISOString()))
                 });
+                // Today's descent (`daily-seed.ts`): the day's counted attempt writes how it went, and posts.
+                const daily = nextRun.dailySeed;
+                if (daily && isCountedDailyRun(nextRun)) {
+                    nextSave = recordDailyAttemptEnd(nextSave, daily.dateKey, {
+                        score: nextRun.lastRunSummary?.totalScore ?? nextRun.stats.totalScore,
+                        floor: nextRun.lastRunSummary?.highestLevel ?? nextRun.stats.highestLevel,
+                        assisted: nextRun.lastRunSummary?.assisted === true || nextRun.assisted === true
+                    });
+                }
                 nextSave = mergeHonorUnlockTags(nextSave);
                 // Only a recorded run: test pace and a shared table send Steam nothing.
                 publishRunStats?.(nextSave);
                 publishLeaderboardRun?.(nextRun);
+                if (daily && isCountedDailyRun(nextRun)) publishDailyRun?.(nextRun);
             }
 
             const summary = nextRun.lastRunSummary;

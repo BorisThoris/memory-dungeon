@@ -41,6 +41,8 @@ import { discoveryAt } from '../../shared/run-signature-rules';
 import { GATE_OMEN_COPY } from '../copy/verbArrivalCopy';
 import { markRateAsked, ratePromptFor } from '../rateGame';
 import { fullGameLedgerLine } from '../copy/fullGameLedgerCopy';
+import { DAILY_SEED_COPY } from '../copy/dailySeedCopy';
+import { isCountedDailyRun } from '../../shared/daily-seed';
 
 interface GameOverScreenProps {
     run: RunState;
@@ -82,8 +84,9 @@ const runModeHeading = (summary: NonNullable<RunState['lastRunSummary']>): strin
 const GameOverScreen = ({ run }: GameOverScreenProps) => {
     const shellRef = useRef<HTMLElement | null>(null);
     const { height, width } = useViewportSize();
-    const { goToMenu, restartRun, runStartSaveData, saveData, settings, startSharedRun } = useAppStore(
+    const { dailyBoardResult, goToMenu, restartRun, runStartSaveData, saveData, settings, startSharedRun } = useAppStore(
         useShallow((state) => ({
+            dailyBoardResult: state.dailyBoardResult,
             goToMenu: state.goToMenu,
             restartRun: state.restartRun,
             startSharedRun: state.startSharedRun,
@@ -234,6 +237,19 @@ const GameOverScreen = ({ run }: GameOverScreenProps) => {
     // meter's own scale rather than a second one invented here: the board is gone, so the streak
     // goes against the standard Fever rung. A run that never chained ends on guttering candles.
     const endingHeat = chainMeter(summary.bestStreak).fill;
+    // Today's descent (`daily-seed.ts`): the day, and where the counted attempt landed once Steam answers.
+    const daily = run.dailySeed ?? null;
+    const dailyCounted = daily !== null && isCountedDailyRun(run);
+    const dailyRank = dailyCounted && dailyBoardResult?.dateKey === daily.dateKey ? dailyBoardResult : null;
+    const dailyLine = daily === null
+        ? null
+        : !dailyCounted
+          ? DAILY_SEED_COPY.resultReplay()
+          : summary.assisted
+            ? DAILY_SEED_COPY.resultAssisted()
+            : dailyRank
+              ? `${DAILY_SEED_COPY.resultCounted()} ${DAILY_SEED_COPY.resultRank(dailyRank.rank, dailyRank.entries)}`
+              : `${DAILY_SEED_COPY.resultCounted()} ${DAILY_SEED_COPY.resultLocal()}`;
 
     return (
         <section className={styles.shell} ref={shellRef}>
@@ -343,6 +359,11 @@ const GameOverScreen = ({ run }: GameOverScreenProps) => {
                             runSeed={run.runSeed}
                             summary={summary}
                         />
+                        {daily ? (
+                            <p className={styles.copy} data-daily-counted={dailyCounted ? 'true' : 'false'} data-testid="game-over-daily-seed">
+                                <strong>{DAILY_SEED_COPY.resultHeading(daily.dateKey)}</strong> {dailyLine}
+                            </p>
+                        ) : null}
                         {/* How it ended, before how far it got: the one fact this screen has that the run bar did not. */}
                         {endReasonLine ? (
                             <p className={styles.copy} data-testid="game-over-end-reason">

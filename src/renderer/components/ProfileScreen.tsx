@@ -1,4 +1,6 @@
 import { tr } from '../../shared/i18n';
+import { dailyDateKeyUtc, summarizeDailyRecord } from '../../shared/daily-seed';
+import { DAILY_SEED_COPY } from '../copy/dailySeedCopy';
 import { useState } from 'react';
 import { useShallow } from 'zustand/react/shallow';
 import { countEligibleHonors, totalHonorUnlocks } from '../../shared/honorUnlocks';
@@ -78,6 +80,8 @@ const ProfileScreen = () => {
     const modeRecords = getModeRecords(runHistory);
     // Voluntary replay (R13): how many finished runs were followed by another, beside the runs themselves.
     const replayRecord = summarizeReplayRecord(saveData.playerStats?.replayRecord);
+    // Today's descent (`daily-seed.ts`): the days played, the best and the days in a row, as an observation only.
+    const dailyRecord = summarizeDailyRecord(saveData, dailyDateKeyUtc(Date.now()));
     // One copy state per screen would make every row read "Copied" at once, so each row owns which
     // one of them was pressed.
     const [copiedRunKey, setCopiedRunKey] = useState<string | null>(null);
@@ -132,6 +136,11 @@ const ProfileScreen = () => {
                     {ledgerView === 'runs' && replayRecord.runsEnded > 0 ? (
                         <span className={styles.ledgerNote} data-testid="profile-replay-record">
                             {RUN_HISTORY_COPY.replayed(replayRecord.replays, replayRecord.runsEnded)}
+                        </span>
+                    ) : null}
+                    {ledgerView === 'runs' && dailyRecord.daysPlayed > 0 ? (
+                        <span className={styles.ledgerNote} data-testid="profile-daily-seed-record">
+                            {DAILY_SEED_COPY.profileLine(dailyRecord)}
                         </span>
                     ) : null}
                     <div aria-label={PROFILE_LEDGER_COPY.tabAriaLabel} className={styles.ledgerTabs} role="tablist">

@@ -48,10 +48,12 @@ import {
     executeMetaOverlayOpen
 } from './metaOverlayExecutor';
 import { desktopClient } from '../desktop-client';
-import { createDefaultSaveData, normalizeUnknownSaveDataOrThrow } from '../../shared/save-data';
+import { createDefaultSaveData, normalizeSaveData, normalizeUnknownSaveDataOrThrow } from '../../shared/save-data';
 import { createRunResolutionController } from './runResolutionController';
 import { createRunTimerController } from './runTimerController';
-import { publishSteamLeaderboardRun, publishSteamRunStats } from './steamRunStats';
+import { publishSteamDailyRun, publishSteamLeaderboardRun, publishSteamRunStats } from './steamRunStats';
+import { dailyAttemptUsed, dailyDateKeyUtc, recordDailyAttemptStart, recordDailyRank } from '../../shared/daily-seed';
+import { comboCashInRequested, fastDescentRequested } from '../testPace';
 import {
     ACHIEVEMENT_SYNC_FAILURE_NOTICE,
     persistSaveDataThenUnlockAchievements,
@@ -189,6 +191,13 @@ const runResolutionController = createRunResolutionController({
     persistSaveDataThenUnlockAchievements: persistSaveDataThenUnlockAchievementsSafely,
     publishRunStats: publishSteamRunStats,
     publishLeaderboardRun: publishSteamLeaderboardRun,
+    // The day's place comes back after the results screen is up: shown there, and kept beside the day.
+    publishDailyRun: (run) =>
+        publishSteamDailyRun(run, (dateKey, result) => {
+            const ranked = normalizeSaveData(recordDailyRank(useAppStore.getState().saveData, dateKey, result.rank));
+            useAppStore.setState({ dailyBoardResult: { dateKey, rank: result.rank, entries: result.entries }, saveData: ranked });
+            runPersistenceInBackground(() => persistSaveDataSafely(ranked));
+        }),
     runSurfaceReset: RUN_SURFACE_RESET,
     setState: (patch) => useAppStore.setState(patch)
 });
@@ -416,6 +425,19 @@ export const useAppStore = create<AppState>((set, get) => ({
         });
     },
 
+
+    startDailySeedRun: () => {
+        // The UTC day as the run starts: the run keeps it, however long it lasts (`daily-seed.ts`).
+        const dateKey = dailyDateKeyUtc(Date.now());
+        const counted = !dailyAttemptUsed(get().saveData, dateKey) && !fastDescentRequested() && !comboCashInRequested();
+        executeStoreRunStartRequest({ counted, dateKey, kind: 'dailySeed' }, set, get);
+        const started = get().run;
+        if (started?.dailySeed?.counted !== true || started.dailySeed.dateKey !== dateKey) return;
+        // Spent as it starts, so leaving it or closing the game does not hand the day back.
+        const spent = normalizeSaveData(recordDailyAttemptStart(get().saveData, dateKey, started.runRulesVersion));
+        set({ saveData: spent, dailyBoardResult: null });
+        runPersistenceInBackground(() => persistSaveDataSafely(spent));
+    },
 
     startSharedRun: (pastedText) => {
         const key = parseRunShareKey(pastedText);
