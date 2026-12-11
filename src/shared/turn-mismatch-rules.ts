@@ -17,6 +17,7 @@ import { rotateRunShiftingSpotlight } from './shifting-spotlight-rules';
 import { hideTileAfterTurn } from './tile-state-rules';
 import { calculateTileTraitMismatchPenalty } from './tile-trait-rules';
 import { poolComboShield } from './relic-pool-rules';
+import { sleepersAfterTheft } from './sleeper-rules';
 
 /**
  * What a miss costs (thesis §34, §42.2, §67). No life, because there are no lives: a miss is a
@@ -114,6 +115,8 @@ const resolveMissTurn = ({
         : null;
     const boardAfterMagpie =
         magpie?.theft != null ? applyMagpieTheft(spunMiss.board, magpie.theft) : spunMiss.board;
+    // Rules 124 (`sleeper-rules.ts`): a Sleeper the bird took back while it slept sleeps no more; it is a pair to find again.
+    const sleepingAfterTheft = magpie?.theft != null ? sleepersAfterTheft(run.sleepingPairs, magpie.theft.pairKey, runNonNegativeInteger(run.runRulesVersion)) : null;
     // A miss is a turn on the restless floor's clock as much as a match is; it drifts after the bird.
     const turnsAfterMiss = runNonNegativeInteger(run.turnsThisFloor) + 1;
     const drift = hasMutator(run, 'restless_floor')
@@ -159,6 +162,7 @@ const resolveMissTurn = ({
         shiftingSpotlightNonce: spunMiss.shiftingSpotlightNonce,
         magpieTheftsThisFloor:
             runNonNegativeInteger(run.magpieTheftsThisFloor) + (magpie?.kind === 'theft' ? 1 : 0),
+        ...(sleepingAfterTheft ? { sleepingPairs: sleepingAfterTheft } : {}),
         voidSpewsThisFloor: runNonNegativeInteger(run.voidSpewsThisFloor) + (spew ? 1 : 0),
         restlessDriftsThisFloor:
             runNonNegativeInteger(run.restlessDriftsThisFloor) + (drift?.kind === 'drift' ? 1 : 0),

@@ -4,7 +4,8 @@ import { buildBoard } from './board-generation';
 import { createNewRun, finishMemorizePhase } from './game';
 import { finalizeLevel } from './floor-clear-transition';
 import { playerVisibleBoard } from './player-visible-board';
-import { applySleeperTurn, dealSleepers, SLEEPER_FROM_FLOOR, SLEEPER_RULES_FROM, SLEEPER_WAKE_TURNS, SLEEPER_WAKES_CLEAN_FROM, sleepersForFloor, wakeSleeper } from './sleeper-rules';
+import { applySleeperTurn, dealSleepers, SLEEPER_FROM_FLOOR, SLEEPER_RULES_FROM, SLEEPER_STOLEN_LEAVES_LIST_FROM, SLEEPER_WAKE_TURNS, SLEEPER_WAKES_CLEAN_FROM, sleepersAfterTheft, sleepersForFloor, wakeSleeper } from './sleeper-rules';
+import { TEST_HALL_RESEEDS, testHallRoom, walkTestHallRoom } from './test-hall-rooms';
 // These tests name the floors the content was written for: the sixty-floor numbering (`descent-length-rules.ts`).
 import { CLASSIC_DESCENT_RULES } from './descent-length-rules';
 
@@ -114,5 +115,28 @@ describe('Sleepers (DGE-020)', () => {
         const next = finalizeLevel({ ...run, board: cleared, sleepingPairs: [{ pairKey: sleeperKey, wakeTurn: 99 }] }, cleared);
         expect(next.status).toBe('levelComplete');
         expect(next.sleepingPairs ?? []).toEqual([]);
+    });
+
+    it('a Sleeper the magpie takes back leaves the sleeping list from rules 124 (the owner\u2019s ruling, 2026-12-11)', () => {
+        const asleep = [{ pairKey: 's', wakeTurn: 7 }, { pairKey: 't', wakeTurn: 9 }];
+        expect(sleepersAfterTheft(asleep, 's', SLEEPER_STOLEN_LEAVES_LIST_FROM)).toEqual([{ pairKey: 't', wakeTurn: 9 }]);
+        // Nothing to change: an older rules version, or a pair that was not asleep.
+        expect(sleepersAfterTheft(asleep, 's', SLEEPER_STOLEN_LEAVES_LIST_FROM - 1)).toBeNull();
+        expect(sleepersAfterTheft(asleep, 'u', SLEEPER_STOLEN_LEAVES_LIST_FROM)).toBeNull();
+        expect(sleepersAfterTheft(undefined, 's', SLEEPER_STOLEN_LEAVES_LIST_FROM)).toBeNull();
+    });
+
+    it('the stolen-Sleeper rooms pass at rules 124 and fail at 123 on every walk', () => {
+        for (const id of ['magpie-stolen-sleeper', 'magpie-stolen-sleeper-popped'] as const) {
+            const hallRoom = testHallRoom(id);
+            const at = (rulesVersion: number) => ({ ...hallRoom, build: () => ({ ...hallRoom.build(), runRulesVersion: rulesVersion }) });
+            for (const runSeed of [null, ...TEST_HALL_RESEEDS]) {
+                expect(walkTestHallRoom(at(SLEEPER_STOLEN_LEAVES_LIST_FROM), runSeed).failures, `${id} at ${String(runSeed)}`).toEqual([]);
+                // At 123 the stolen pair stays asleep: it is counted kept down while face down, or wakes after the pop.
+                const old = walkTestHallRoom(at(SLEEPER_STOLEN_LEAVES_LIST_FROM - 1), runSeed).failures;
+                expect(old.some((failure) => failure.startsWith('step 4') && failure.includes('still asleep')), `${id} at ${String(runSeed)}: ${old.join(' | ')}`).toBe(true);
+                expect(old.some((failure) => failure.includes(id === 'magpie-stolen-sleeper' ? 'kept down 1' : 'woken 1')), `${id} at ${String(runSeed)}: ${old.join(' | ')}`).toBe(true);
+            }
+        }
     });
 });

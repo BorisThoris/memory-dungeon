@@ -1653,7 +1653,8 @@
                 "src/shared/magpie-rules.ts",
                 "src/shared/turn-mismatch-rules.ts",
                 "src/shared/floor-mutator-schedule.ts",
-                "src/shared/board-turn-event-facts.ts"
+                "src/shared/board-turn-event-facts.ts",
+                "src/shared/sleeper-rules.ts"
             ],
             "reads": [
                 "activeMutators",
@@ -1664,7 +1665,8 @@
             ],
             "writes": [
                 "tileStates",
-                "magpieTheftsThisFloor"
+                "magpieTheftsThisFloor",
+                "sleepingPairs"
             ],
             "enables": [],
             "blocks": [],
@@ -5731,6 +5733,12 @@
             "target": "inventory.surveyors_chain",
             "kind": "grants",
             "label": "the Surveyor's Chain is bought at the stop from rules 123, once ready"
+        },
+        {
+            "source": "hazard.magpie_thief",
+            "target": "board.sleepers",
+            "kind": "modifies",
+            "label": "from rules 124 a Sleeper the bird takes back while it sleeps leaves the sleeping list"
         }
     ],
     "coverage": {
