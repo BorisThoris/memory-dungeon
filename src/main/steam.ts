@@ -20,6 +20,8 @@ import type {
     AchievementUnlockResult,
     GamepadKeyboardRequest,
     RichPresenceState,
+    SteamDailyResult,
+    SteamDailyRun,
     SteamLeaderboardId,
     SteamLeaderboardRun,
     SteamLeaderboardView,
@@ -58,6 +60,8 @@ export interface SteamAdapter {
     uploadLeaderboardRun(run: SteamLeaderboardRun): Promise<boolean>;
     /** A board's world and friends rows; null when Steam is not connected. Never rejects. */
     getLeaderboard(boardId: SteamLeaderboardId): Promise<SteamLeaderboardView | null>;
+    /** Today's descent on its day's board (`daily-seed.ts`): the player's place, or null. Never rejects; off in the demo. */
+    uploadDailyRun(run: SteamDailyRun): Promise<SteamDailyResult | null>;
 }
 
 const createMockSteamAdapter = (): SteamAdapter => ({
@@ -66,6 +70,7 @@ const createMockSteamAdapter = (): SteamAdapter => ({
     getLeaderboard: () => Promise.resolve(null),
     recordRunStats: () => {},
     uploadLeaderboardRun: () => Promise.resolve(false),
+    uploadDailyRun: () => Promise.resolve(null),
     setRichPresence: () => {},
     showGamepadKeyboard: () => Promise.resolve(false),
     unlockAchievement: () => ({ ok: false, reason: 'not_connected' })
@@ -172,13 +177,19 @@ export const createSteamAdapter = (options: SteamAdapterOptions = {}): SteamAdap
         }
 
         const leaderboards = createSteamLeaderboards(client as unknown as SteamLeaderboardClient, {
-            enabled: achievementsEnabled
+            enabled: achievementsEnabled,
+            // Steam's clock decides which day may post, so a machine set to another date cannot open a board.
+            serverNow: () => {
+                const seconds = (client as { utils?: { getServerRealTime?: () => number } }).utils?.getServerRealTime?.();
+                return typeof seconds === 'number' && Number.isFinite(seconds) && seconds > 0 ? seconds * 1000 : null;
+            }
         });
 
         return {
             isConnected: () => true,
             getLeaderboard: (boardId) => leaderboards.getBoard(boardId),
             uploadLeaderboardRun: (run) => leaderboards.uploadRun(run),
+            uploadDailyRun: (run) => leaderboards.uploadDailyRun(run),
             isRunningOnSteamDeck: () => onSteamDeck,
             recordRunStats: (stats) => {
                 if (!achievementsEnabled) {

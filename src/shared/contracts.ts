@@ -1152,6 +1152,11 @@ export interface RunState {
     wardenRedealsThisFloor?: number;
     /** The test pace (`descent-pace-rules.ts`): the run jumps down the Descent's ladder and counts toward no record. */
     descentPace?: 'fast' | null;
+    /**
+     * Today's descent (`daily-seed.ts`): the UTC day whose seed this run plays, and whether it is that
+     * day's counted attempt. Absent on every other run, a shared key of the same seed included.
+     */
+    dailySeed?: { readonly dateKey: string; readonly counted: boolean } | null;
     /** The combo pays (`combo-pay-rules.ts`, rules 106): the gold the run's rungs have paid, for the census and the results. */
     comboRungGold?: number;
     /** Cash in (`combo-cash-in-rules.ts`, prototype behind `?combo2=1`): the run holds its combo's pay in a pot. */
@@ -1399,6 +1404,27 @@ export interface DescentRecordPersisted {
     bestDepth: number;
 }
 
+/** One day's counted attempt at today's descent (`daily-seed.ts`). */
+export interface DailyDayPersisted {
+    /** The UTC day, `YYYYMMDD`. */
+    dateKey: string;
+    rulesVersion: number;
+    score: number;
+    floor: number;
+    /** False while the attempt is under way, or when it was left and never finished. */
+    ended: boolean;
+    /** Seen-card marks were on: played and kept, never posted (`runAssist.ts`). */
+    assisted?: boolean;
+    /** The place Steam gave the day's upload, when there was one. */
+    rank?: number;
+}
+
+/** Today's descent on a profile: the days kept (the last sixty) and how many were ever played. */
+export interface DailyRecordPersisted {
+    daysPlayed: number;
+    days: DailyDayPersisted[];
+}
+
 export interface PlayerStatsPersisted {
     bestFloorNoPowers: number;
     /** Spaced encore: pairKeys seen on previous completed run (no PII). */
@@ -1416,6 +1442,8 @@ export interface PlayerStatsPersisted {
     descent?: DescentRecordPersisted;
     /** Voluntary replay (R13, `replay-record.ts`); absent on an older profile and read as empty. */
     replayRecord?: ReplayRecordPersisted;
+    /** Today's descent (`daily-seed.ts`): the days played and how each went; absent until the first. */
+    dailySeed?: DailyRecordPersisted;
     /** The playtest's per-run record (`playtest-run-log.ts`, ST-8): the last thirty recorded runs; absent on an older profile. */
     playtestRuns?: PlaytestRunRecordPersisted[];
     /** The self-guided playtest (`playtest-answers.ts`, ST-8): on while the tester is in it; absent otherwise. */
@@ -1562,6 +1590,19 @@ export interface SteamLeaderboardRun {
     readonly achievementsEnabled: boolean;
 }
 
+/** The day's counted attempt offered to its own Steam board (`daily-seed.ts`); main checks the day and the flags. */
+export interface SteamDailyRun extends SteamLeaderboardRun {
+    /** The UTC day, `YYYYMMDD`. */
+    readonly dateKey: string;
+    readonly rulesVersion: number;
+}
+
+/** Where the day's upload landed: the player's place and how many are on the board. */
+export interface SteamDailyResult {
+    readonly rank: number;
+    readonly entries: number;
+}
+
 export interface SteamLeaderboardRow {
     readonly rank: number;
     /** Empty when Steam has not resolved the player's name yet. */
@@ -1647,6 +1688,11 @@ export interface DesktopApi {
     uploadLeaderboardRun: (run: SteamLeaderboardRun) => Promise<void>;
     /** A Steam board's world and friends rows; null outside Steam, where the browser record shows instead. */
     getLeaderboard: (boardId: SteamLeaderboardId) => Promise<SteamLeaderboardView | null>;
+    /**
+     * Offers the day's counted attempt to the day's own Steam board (`daily-seed.ts`). Resolves its place,
+     * or null outside Steam, when the run may not rank, or when the board could not be reached.
+     */
+    uploadDailyRun: (run: SteamDailyRun) => Promise<SteamDailyResult | null>;
     /**
      * Opens Steam's floating keyboard over a text field on a Deck or with a pad plugged in. Resolves
      * whether it was shown; false in a browser, outside Steam, or with a keyboard and mouse.

@@ -445,3 +445,90 @@ describe('Steam leaderboards (SR-B5)', () => {
         warn.mockRestore();
     });
 });
+
+/** A connected client whose day boards are found or created by name (today's descent, `daily-seed.ts`). */
+const dailyClient = ({ serverSeconds = Date.UTC(2026, 11, 11, 15) / 1000, rank = 12, count = 340 as number | null } = {}) => {
+    const client = {
+        achievement: { activate: vi.fn(() => true) },
+        utils: { isSteamRunningOnSteamDeck: vi.fn(() => false), getServerRealTime: vi.fn(() => serverSeconds) },
+        leaderboards: {
+            findLeaderboard: vi.fn(() => Promise.resolve(null)),
+            findOrCreateLeaderboard: vi.fn((name: string) => Promise.resolve(name)),
+            getLeaderboardEntryCount: vi.fn(() => count),
+            uploadScore: vi.fn((_name: string, score: number) => Promise.resolve({ globalRank: rank, score, steamId: 7n, details: [] as number[] })),
+            downloadScores: vi.fn(() => Promise.resolve([]))
+        },
+        localplayer: { getSteamId: () => ({ steamId64: 7n }), getName: () => 'Me' },
+        friends: { getFriendName: vi.fn(() => '') }
+    };
+    steamworksMocks.init.mockImplementationOnce(() => client);
+    return client;
+};
+
+const dailyRun = { ...cleanRun, dateKey: '20261211', rulesVersion: 123 };
+
+describe('today\'s descent on Steam (daily seed)', () => {
+    it('finds or creates the day\'s board by name, posts the score with the floor, and answers the place', async () => {
+        const client = dailyClient();
+        await expect(createSteamAdapter({ appId: 480 }).uploadDailyRun(dailyRun)).resolves.toEqual({ rank: 12, entries: 340 });
+        // Descending and Numeric in the fork's own numbering (client.d.ts).
+        expect(client.leaderboards.findOrCreateLeaderboard.mock.calls).toEqual([['DAILY_20261211_R123', 1, 0]]);
+        expect(client.leaderboards.uploadScore.mock.calls).toEqual([['DAILY_20261211_R123', 4200, 0, [13]]]);
+        // The fixed boards are not touched: an ordinary run never posts to a day's board, nor the day's run here to theirs.
+        expect(client.leaderboards.findLeaderboard).not.toHaveBeenCalled();
+    });
+
+    it('asks Steam once per day and session, and answers the same place to a repeat', async () => {
+        const client = dailyClient();
+        const adapter = createSteamAdapter({ appId: 480 });
+        const first = await adapter.uploadDailyRun(dailyRun);
+        await expect(adapter.uploadDailyRun({ ...dailyRun, runKey: 'another', score: 9999 })).resolves.toEqual(first);
+        expect(client.leaderboards.uploadScore).toHaveBeenCalledTimes(1);
+    });
+
+    it('posts a run finished just after midnight to its own day, and refuses a day Steam\'s clock has not reached', async () => {
+        const client = dailyClient({ serverSeconds: Date.UTC(2026, 11, 12, 0, 5) / 1000 });
+        const adapter = createSteamAdapter({ appId: 480 });
+        await expect(adapter.uploadDailyRun(dailyRun)).resolves.toEqual({ rank: 12, entries: 340 });
+        await expect(adapter.uploadDailyRun({ ...dailyRun, dateKey: '20261213' })).resolves.toBeNull();
+        await expect(adapter.uploadDailyRun({ ...dailyRun, dateKey: '20261209' })).resolves.toBeNull();
+        expect(client.leaderboards.uploadScore).toHaveBeenCalledTimes(1);
+    });
+
+    it.each([
+        ['an assisted run', { assisted: true }],
+        ['practice', { practiceMode: true }],
+        ['test pace', { testPace: true }],
+        ['the debug tools', { debugUsed: true }],
+        ['achievements off', { achievementsEnabled: false }]
+    ])('never posts %s', async (_label, flags) => {
+        const client = dailyClient();
+        await expect(createSteamAdapter({ appId: 480 }).uploadDailyRun({ ...dailyRun, ...flags })).resolves.toBeNull();
+        expect(client.leaderboards.findOrCreateLeaderboard).not.toHaveBeenCalled();
+    });
+
+    it('answers null in the demo flavour, when the board cannot be made, and when the upload fails', async () => {
+        const demo = dailyClient();
+        await expect(createSteamAdapter({ appId: 480, achievementsEnabled: false }).uploadDailyRun(dailyRun)).resolves.toBeNull();
+        expect(demo.leaderboards.findOrCreateLeaderboard).not.toHaveBeenCalled();
+
+        const noBoard = dailyClient();
+        noBoard.leaderboards.findOrCreateLeaderboard.mockImplementation(() => Promise.resolve(null as unknown as string));
+        await expect(createSteamAdapter({ appId: 480 }).uploadDailyRun(dailyRun)).resolves.toBeNull();
+
+        const failing = dailyClient();
+        failing.leaderboards.uploadScore.mockImplementation(() => Promise.reject(new Error('rate limited')));
+        const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+        await expect(createSteamAdapter({ appId: 480 }).uploadDailyRun(dailyRun)).resolves.toBeNull();
+        warn.mockRestore();
+    });
+
+    it('answers null without Steam, where the day stays in the profile\'s own record', async () => {
+        steamworksMocks.init.mockImplementationOnce(() => {
+            throw new Error('Steam is not running');
+        });
+        const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+        await expect(createSteamAdapter({ appId: 480 }).uploadDailyRun(dailyRun)).resolves.toBeNull();
+        warn.mockRestore();
+    });
+});

@@ -7,6 +7,7 @@ import { RUN_MODE_CATALOG } from '../../shared/run-mode-catalog';
 import ChooseYourPathScreen from './ChooseYourPathScreen';
 
 const storeSpies = vi.hoisted(() => ({
+    startDailySeedRun: vi.fn(),
     startRun: vi.fn(),
     startSharedRun: vi.fn(),
     startPassAndPlayRun: vi.fn()
@@ -30,6 +31,7 @@ vi.mock('../store/useAppStore', async () => {
         openSettings: vi.fn(),
         saveData,
         settings: saveData.settings,
+        startDailySeedRun: storeSpies.startDailySeedRun,
         startPassAndPlayRun: storeSpies.startPassAndPlayRun,
         startPinVowRun: vi.fn(),
         startPracticeRun: vi.fn(),
@@ -61,6 +63,19 @@ describe('ChooseYourPathScreen', () => {
         expect(storeSpies.startRun).toHaveBeenCalledTimes(1);
     });
 
+
+    it('offers today\'s descent as a seed beside the run, dated by the UTC day, and starts it in one press', async () => {
+        const user = userEvent.setup();
+        render(<ChooseYourPathScreen />);
+        const daily = screen.getByTestId('choose-path-daily-seed');
+        expect(within(daily).getByRole('heading', { name: /today's descent/i })).toBeInTheDocument();
+        expect(within(daily).getByTestId('choose-path-daily-seed-note').textContent).toMatch(/UTC/u);
+        // It is not a mode: the library still lists only what it listed.
+        expect(screen.queryByTestId('library-mode-daily')).not.toBeInTheDocument();
+        await user.click(within(daily).getByRole('button', { name: /^descend$/i }));
+        expect(storeSpies.startDailySeedRun).toHaveBeenCalledTimes(1);
+        expect(storeSpies.startRun).not.toHaveBeenCalled();
+    });
 
     it('shows every alternate mode directly without filters for a one-item library', () => {
         render(<ChooseYourPathScreen />);

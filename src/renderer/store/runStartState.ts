@@ -1,4 +1,4 @@
-import type { RelicId, RunState, SaveData, Settings } from '../../shared/contracts';
+import { GAME_RULES_VERSION, type RelicId, type RunState, type SaveData, type Settings } from '../../shared/contracts';
 import { createNewRun, createWildRun } from '../../shared/game-core';
 import { createRunFromShareKey } from '../../shared/run-from-share-key';
 import {
@@ -10,6 +10,7 @@ import {
     type ClassicRunSetup
 } from '../../shared/classic-run-setup';
 import type { RunShareKey } from '../../shared/run-share-key';
+import { dailyShareKey } from '../../shared/daily-seed';
 import { applyRunSettings } from '../../shared/run-settings-rules';
 import { withFastDescent } from '../../shared/descent-pace-rules';
 import { comboCashInRequested, fastDescentRequested } from '../testPace';
@@ -60,7 +61,9 @@ const metaRelicOptionsForSave = (saveData: SaveData): { runsFinished: number; re
 export type RunStartRequest =
     | { kind: 'endless'; setup?: ClassicRunSetup }
     | { kind: 'passAndPlay'; seats: number }
-    | { key: RunShareKey; kind: 'shared' };
+    | { key: RunShareKey; kind: 'shared' }
+    /** Today's descent (`daily-seed.ts`): the day's seed, and whether this start is the day's counted attempt. */
+    | { dateKey: string; counted: boolean; kind: 'dailySeed' };
 
 interface RunStartPlan {
     patch: RunStartStatePatch;
@@ -116,13 +119,42 @@ export const createRunStartPlan = ({
             run = createRunFromShareKey(request.key, bestScore);
             break;
         }
+        case 'dailySeed': {
+            /*
+             * The day's share key, built the way a pasted key is: the profile's runs, bans and first-run
+             * floor stay out, so everyone on one rules version is dealt the same game.
+             */
+            run = {
+                ...createRunFromShareKey(dailyShareKey(request.dateKey, GAME_RULES_VERSION), bestScore),
+                dailySeed: { dateKey: request.dateKey, counted: request.counted }
+            };
+            telemetryExtra = { dailySeed: true, dailyCounted: request.counted };
+            break;
+        }
     }
 
     // The test pace (`testPace.ts`): a solo run jumps down the Descent; a shared table never does.
     const fastRun = request.kind !== 'passAndPlay' && fastDescentRequested() ? withFastDescent(run) : run;
     // Cash in (`combo-cash-in-rules.ts`): a solo run started from `?combo2=1` holds its combo's pay in a pot.
     const pacedRun = request.kind !== 'passAndPlay' && comboCashInRequested() ? { ...fastRun, comboCashIn: true } : fastRun;
-    const patchedRun = applyRunSettings(pacedRun, settings);
+    const settledRun = applyRunSettings(pacedRun, settings);
+    /*
+     * The daily keeps the two shuffle settings that change the board or the score at their defaults, so
+     * every daily plays the same rules. Pacing (resolve delay, Echo) stays the player's, as on the global record.
+     * A test-pace or cash-in daily plays the board and counts nothing (`daily-seed.ts`).
+     */
+    const patchedRun: RunState =
+        request.kind === 'dailySeed'
+            ? {
+                  ...settledRun,
+                  weakerShuffleMode: 'full',
+                  shuffleScoreTaxActive: false,
+                  dailySeed: {
+                      dateKey: request.dateKey,
+                      counted: request.counted && settledRun.descentPace !== 'fast' && settledRun.comboCashIn !== true
+                  }
+              }
+            : settledRun;
     return {
         patch: createRunStartStatePatch(patchedRun, saveData),
         run: patchedRun,

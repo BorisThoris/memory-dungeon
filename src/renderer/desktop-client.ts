@@ -144,6 +144,10 @@ const fallbackClient: DesktopApi = {
         // Null tells the records badge to show the browser's one global record instead.
         return null;
     },
+    async uploadDailyRun(): Promise<null> {
+        // No Steam in the browser fallback: today's descent stays in the profile's own daily record.
+        return null;
+    },
     async showGamepadKeyboard(): Promise<boolean> {
         // No Steam keyboard in a browser: the platform's own keyboard (a phone's, say) serves instead.
         return false;

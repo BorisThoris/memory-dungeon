@@ -35,6 +35,8 @@ import { PortalScene } from './PortalScene';
 import styles from './ChooseYourPathScreen.module.css';
 import { CHOOSE_YOUR_PATH_COPY, CLASSIC_SETUP_COPY } from '../copy/screenCopy';
 import { DEFAULT_CLASSIC_RUN_SETUP, type ClassicRunSetup } from '../../shared/classic-run-setup';
+import { dailyDateKeyUtc, dailyDayOf } from '../../shared/daily-seed';
+import { DAILY_SEED_COPY } from '../copy/dailySeedCopy';
 
 /**
  * Mode select as the first chapter page of the book the run is set in ("The Margin"): the
@@ -74,6 +76,7 @@ const ChooseYourPathScreen = (): ReactElement => {
     const {
         closeSubscreen,
         openSettings,
+        startDailySeedRun,
         startPassAndPlayRun,
         startRun,
         startSharedRun,
@@ -83,6 +86,7 @@ const ChooseYourPathScreen = (): ReactElement => {
         useShallow((state) => ({
             closeSubscreen: state.closeSubscreen,
             openSettings: state.openSettings,
+            startDailySeedRun: state.startDailySeedRun,
             startPassAndPlayRun: state.startPassAndPlayRun,
             startRun: state.startRun,
             startSharedRun: state.startSharedRun,
@@ -330,8 +334,38 @@ const ChooseYourPathScreen = (): ReactElement => {
         );
     };
 
+    /*
+     * Entry II: today's descent (`daily-seed.ts`), a seed in the one mode rather than a mode of its own. The
+     * day is read as the screen renders; the store reads it again on the press, so the press decides the day.
+     */
+    const todayKey = dailyDateKeyUtc(Date.now());
+    const todayPlayed = dailyDayOf(saveData, todayKey);
+    const renderDailySeed = (index: number): ReactElement => (
+        <section aria-label={DAILY_SEED_COPY.title()} className={styles.dailySeed} data-testid="choose-path-daily-seed">
+            <span className={styles.numeral} translate="no">{numeral(index)}</span>
+            <h2 className={styles.entryTitle}>{DAILY_SEED_COPY.title()}</h2>
+            <span className={styles.entryNote} data-testid="choose-path-daily-seed-note">
+                {todayPlayed ? DAILY_SEED_COPY.playedNote(todayPlayed.floor, todayPlayed.score, todayPlayed.ended) : DAILY_SEED_COPY.dateNote(todayKey)}
+            </span>
+            <button
+                className={`${styles.word} ${todayPlayed ? '' : styles.wordGold} ${styles.wordSmall}`.trim()}
+                data-testid="choose-path-daily-seed-start"
+                onClick={() => {
+                    playOpen();
+                    startDailySeedRun();
+                }}
+                type="button"
+            >
+                {todayPlayed ? DAILY_SEED_COPY.again() : DAILY_SEED_COPY.start()}
+            </button>
+            <span className={styles.entryDescription}>{DAILY_SEED_COPY.blurb()}</span>
+        </section>
+    );
+    const dailyEntryIndex = launchMode ? 1 : 0;
+    const libraryStart = dailyEntryIndex + 1;
+
     const detailGate = detailMode ? gateRows.find((row) => row.modeId === detailMode.id) : null;
-    const sharedEntryIndex = (launchMode ? 1 : 0) + browseModes.length;
+    const sharedEntryIndex = libraryStart + browseModes.length;
 
     return (
         <section aria-label={tr.s("Choose your path")} className={styles.screen} role="region" data-testid="choose-path-screen">
@@ -407,6 +441,8 @@ const ChooseYourPathScreen = (): ReactElement => {
 
                         {launchMode ? renderLaunch(launchMode) : null}
 
+                        {renderDailySeed(dailyEntryIndex)}
+
                         {browseOpen ? (
                             <section
                                 aria-label={tr.s("Browse modes")}
@@ -477,7 +513,7 @@ const ChooseYourPathScreen = (): ReactElement => {
                                     <div aria-label={tr.s("Modes")} className={styles.entries} data-testid="choose-path-mode-grid" role="list">
                                         {visibleModes.map((def, index) => (
                                             <div key={def.id} role="listitem">
-                                                {renderEntry(def, (launchMode ? 1 : 0) + index)}
+                                                {renderEntry(def, libraryStart + index)}
                                             </div>
                                         ))}
                                     </div>

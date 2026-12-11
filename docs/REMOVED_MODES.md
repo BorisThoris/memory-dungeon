@@ -19,7 +19,9 @@ player plays can quietly diverge. Collapsing to one mode deletes those divergenc
 simulation measures is now what everyone plays.
 
 See `docs/THESIS_THE_ADDICTIVE_LOOP.md` Part V for what the one mode is, and Appendix C.7 for the terms on
-which a daily could return - as a **seed**, not as a mode.
+which a daily could return - as a **seed**, not as a mode. It did, on 2026-12-11: "Today's descent"
+(`daily-seed.ts`, `docs/product/DAILY_SEED_2026-12-11.md`) is the UTC day's seed in the one mode. None of what is
+listed below came back with it: no mutator table, no daily achievements or honours, no streak grace.
 
 ## The modes, as the Codex described them
 

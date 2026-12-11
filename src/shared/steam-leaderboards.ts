@@ -1,4 +1,5 @@
-import type { SteamLeaderboardId, SteamLeaderboardRow, SteamLeaderboardRun } from './contracts';
+import type { SteamDailyRun, SteamLeaderboardId, SteamLeaderboardRow, SteamLeaderboardRun } from './contracts';
+import { dailyDateKeyUtc, dailyDaysBetween, isDailyDateKey } from './daily-seed';
 
 /**
  * Steam leaderboards (SR-B5): world and friends boards for the Steam build. The browser build keeps
@@ -8,8 +9,10 @@ import type { SteamLeaderboardId, SteamLeaderboardRow, SteamLeaderboardRun } fro
  * API name, sort and display type; `yarn steam:partner-config` prints the rows. Until a row exists
  * `findLeaderboard` answers null and the game skips that board quietly, as it does a missing stat.
  *
- * A later board (a daily seed, say) is one more entry here plus what it ranks in
- * {@link steamLeaderboardScores}; the adapter, the IPC and the printer all read this table.
+ * A later fixed board is one more entry here plus what it ranks in {@link steamLeaderboardScores}; the
+ * adapter, the IPC and the printer all read this table. Today's descent is not in it: its boards are one
+ * per day and rules version (`dailyLeaderboardName`), found or created by the client on the first upload,
+ * so ordinary runs never post to them and the Partner site needs no row per day.
  */
 export interface SteamLeaderboardDefinition {
     readonly id: SteamLeaderboardId;
@@ -58,6 +61,30 @@ export const normalizeSteamLeaderboardRun = (value: unknown): SteamLeaderboardRu
         debugUsed: record.debugUsed !== false,
         achievementsEnabled: record.achievementsEnabled === true
     };
+};
+
+/**
+ * Untrusted input from the renderer for today's descent (`daily-seed.ts`): the run's flags as above, plus a
+ * real calendar day and a rules version. Anything else reads as nothing to upload.
+ */
+export const normalizeSteamDailyRun = (value: unknown): SteamDailyRun | null => {
+    const run = normalizeSteamLeaderboardRun(value);
+    if (!run) return null;
+    const record = value as Record<string, unknown>;
+    if (!isDailyDateKey(record.dateKey)) return null;
+    const rulesVersion = record.rulesVersion;
+    if (typeof rulesVersion !== 'number' || !Number.isSafeInteger(rulesVersion) || rulesVersion <= 0) return null;
+    return { ...run, dateKey: record.dateKey, rulesVersion };
+};
+
+/**
+ * Whether main's clock allows a day's upload: today or yesterday (UTC), so a run finished just after
+ * midnight still posts and a wrong clock cannot open a board for a day that has not come.
+ */
+export const steamDailyDayOpen = (dateKey: string, nowMs: number): boolean => {
+    const today = dailyDateKeyUtc(nowMs);
+    const gap = dailyDaysBetween(dateKey, today);
+    return gap === 0 || gap === 1;
 };
 
 /**

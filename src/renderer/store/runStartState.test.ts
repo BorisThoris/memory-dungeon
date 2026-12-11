@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest';
+import { GAME_RULES_VERSION } from '../../shared/contracts';
+import { dailySeedForDateKey } from '../../shared/daily-seed';
 import { createNewRun, createWildRun } from '../../shared/game-core';
 import { createDefaultSaveData } from '../../shared/save-data';
 import { applyRunSettings } from '../../shared/run-settings-rules';
@@ -26,6 +28,34 @@ describe('runStartState', () => {
             tileSwapArmed: false,
             tileSwapFirstTileId: null,
             view: 'playing'
+        });
+    });
+
+    it('deals today\'s descent the same for every profile: the day\'s seed, today\'s rules, nothing of the save', () => {
+        const fresh = createDefaultSaveData();
+        const veteran = {
+            ...fresh,
+            bestScore: 50_000,
+            onboardingDismissed: false,
+            relicBans: ['deep_pockets' as const],
+            playerStats: { ...fresh.playerStats!, runsFinished: 400 }
+        };
+        const request = { counted: true, dateKey: '20261211', kind: 'dailySeed' as const };
+        const odd = { ...fresh.settings, weakerShuffleMode: 'rows_only' as const, shuffleScoreTaxEnabled: true, resolveDelayMultiplier: 1.5 };
+        const a = createRunStartPlan({ request, saveData: fresh, settings: fresh.settings })!.run;
+        const b = createRunStartPlan({ request, saveData: veteran, settings: odd })!.run;
+
+        expect(a.runSeed).toBe(dailySeedForDateKey('20261211'));
+        expect(a.runRulesVersion).toBe(GAME_RULES_VERSION);
+        expect(a.dailySeed).toEqual({ dateKey: '20261211', counted: true });
+        expect(b.board?.tiles.map((tile) => tile.pairKey)).toEqual(a.board?.tiles.map((tile) => tile.pairKey));
+        expect(b.activeMutators).toEqual(a.activeMutators);
+        expect(b.relicBans ?? []).toEqual([]);
+        // The shuffle settings that change the rules are pinned; the player's pacing stays theirs.
+        expect(b).toMatchObject({ weakerShuffleMode: 'full', shuffleScoreTaxActive: false, resolveDelayMultiplier: 1.5 });
+        expect(createRunStartPlan({ request: { ...request, counted: false }, saveData: fresh, settings: fresh.settings })!.run.dailySeed).toEqual({
+            dateKey: '20261211',
+            counted: false
         });
     });
 

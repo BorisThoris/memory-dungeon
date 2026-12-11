@@ -48,6 +48,7 @@ const fakeSteam = (overrides: Partial<SteamAdapter> = {}): SteamAdapter => ({
     isRunningOnSteamDeck: () => false,
     getLeaderboard: () => Promise.resolve(null),
     recordRunStats: () => {},
+    uploadDailyRun: () => Promise.resolve(null),
     uploadLeaderboardRun: () => Promise.resolve(false),
     setRichPresence: () => {},
     showGamepadKeyboard: () => Promise.resolve(false),
@@ -340,6 +341,23 @@ describe('registerIpcHandlers', () => {
         expect(getLeaderboard).not.toHaveBeenCalled();
         await expect(handler?.({}, 'bestScore')).resolves.toBeNull();
         expect(getLeaderboard).toHaveBeenCalledWith('bestScore');
+        warn.mockRestore();
+    });
+
+    it('hands the day\'s board only a real day and rules version, and never rejects (daily seed)', async () => {
+        const uploadDailyRun = vi.fn(() => Promise.reject(new Error('steam went away')));
+        const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+        registerIpcHandlers(() => null, {} as PersistenceService, fakeSteam({ uploadDailyRun }));
+        const handler = electronMocks.handlers.get(IPC_CHANNELS.steamUploadDailyRun);
+        const run = { runKey: '7:1', score: 900, floor: 4, dateKey: '20261211', rulesVersion: 123 };
+
+        await expect(handler?.({}, { ...run, dateKey: '20261341' })).resolves.toBeNull();
+        await expect(handler?.({}, { ...run, dateKey: '2026-12-11' })).resolves.toBeNull();
+        await expect(handler?.({}, { ...run, rulesVersion: 0 })).resolves.toBeNull();
+        expect(uploadDailyRun).not.toHaveBeenCalled();
+        await expect(handler?.({}, run)).resolves.toBeNull();
+        expect(uploadDailyRun).toHaveBeenCalledWith(expect.objectContaining({ dateKey: '20261211', rulesVersion: 123, testPace: true }));
+        expect(electronMocks.handlers.has('desktop:upload-daily-run')).toBe(true);
         warn.mockRestore();
     });
 
