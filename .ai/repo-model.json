@@ -1353,8 +1353,8 @@
     {
       "path": "docs/product/COMPETITOR_GAPS_2026-12-08.md",
       "category": "documentation",
-      "bytes": 20030,
-      "sha256": "51db792cff8467d17de4267eec78eeed28ea2341cade960ff33c744c94b0ef56"
+      "bytes": 20194,
+      "sha256": "8b8b06ebca58f78680257d142640b1de118e507fe2d64914281ded3aa84e95ef"
     },
     {
       "path": "docs/product/COMPETITOR_REFRESH_2026-12-10.md",
@@ -4935,8 +4935,8 @@
     {
       "path": "public/og-image.jpg",
       "category": "asset",
-      "bytes": 86770,
-      "sha256": "afbb15a9c404a6ed251f04413fc10afeb4840401ce5025e28023ddd7f95ded45"
+      "bytes": 88112,
+      "sha256": "e6defaf65de85feb22c0c356c5dea84deb10ef0008ea7ec63333a71188634fd0"
     },
     {
       "path": "public/privacy.html",
@@ -16743,8 +16743,8 @@
     {
       "path": "src/renderer/store/runAssist.ts",
       "category": "source",
-      "bytes": 2021,
-      "sha256": "3cc4258bf7c0a5845e40130d09074677e93541b375a79e0902da227eb82ad2e9"
+      "bytes": 1916,
+      "sha256": "4e00eb01d3ac338f439861b925edf7f11a18f24fa1b8ada0520c797f9696fd25"
     },
     {
       "path": "src/renderer/store/runLifecycleController.test.ts",
@@ -17823,8 +17823,8 @@
     {
       "path": "src/shared/contracts.ts",
       "category": "source",
-      "bytes": 86187,
-      "sha256": "c191ed79ffe07a60d616ca70de79c660d9b2e351059486eee29b347f0cc6645a"
+      "bytes": 86252,
+      "sha256": "f34f3b63b088f3cc28220feff1e265757431a2584ce050890f964cec8dc78556"
     },
     {
       "path": "src/shared/control-label-ambiguity.test.ts",
@@ -41333,7 +41333,7 @@
       "path": "src/renderer/store/runAssist.ts",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 36,
+      "lineCount": 35,
       "imports": [
         "file:src/shared/contracts.ts"
       ],
@@ -75171,24 +75171,24 @@
       "name": "assistSettingsOn",
       "kind": "value",
       "file": "src/renderer/store/runAssist.ts",
-      "line": 21,
-      "endLine": 22
+      "line": 20,
+      "endLine": 21
     },
     {
       "id": "symbol:src/renderer/store/runAssist.ts#trackRunAssist",
       "name": "trackRunAssist",
       "kind": "value",
       "file": "src/renderer/store/runAssist.ts",
-      "line": 28,
-      "endLine": 32
+      "line": 27,
+      "endLine": 31
     },
     {
       "id": "symbol:src/renderer/store/runAssist.ts#withRunAssist",
       "name": "withRunAssist",
       "kind": "value",
       "file": "src/renderer/store/runAssist.ts",
-      "line": 35,
-      "endLine": 35
+      "line": 34,
+      "endLine": 34
     },
     {
       "id": "symbol:src/renderer/store/runLifecycleController.ts#createRunLifecycleController",
