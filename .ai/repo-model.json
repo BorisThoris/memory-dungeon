@@ -4947,8 +4947,8 @@
     {
       "path": "public/og-image.jpg",
       "category": "asset",
-      "bytes": 88112,
-      "sha256": "e6defaf65de85feb22c0c356c5dea84deb10ef0008ea7ec63333a71188634fd0"
+      "bytes": 87090,
+      "sha256": "7e7dff4d1df0c78200bfa57184a8b2bfc3d1e7d83ebd6346ed73a2347518014b"
     },
     {
       "path": "public/privacy.html",
