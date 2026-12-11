@@ -1172,6 +1172,14 @@ listed here as preconditions for readying it.
   for the owner: a Sleeper the magpie took back keeps its place on the sleeping list. If a pop or a dig then takes it,
   it comes back at its wake turn; if it is still face down then, it counts as kept down
   (`sleepersKeptDownThisFloor`) though nothing kept it down.
+  **Resolved at rules 124** (the owner's ruling, 2026-12-11): when the magpie steals a sleeping Sleeper back face
+  down, the card leaves the sleeping list (`SLEEPER_STOLEN_LEAVES_LIST_FROM`, `sleeper-rules.ts`, applied at the theft
+  in `turn-mismatch-rules.ts`). It no longer comes back at its wake turn after a pop or a dig took it, and its wake
+  turn no longer counts it kept down. Rules 123 and older replay as before (opening shelves and whole soak runs at 120,
+  122 and 123 hash the same before and after). Hall rooms `magpie-stolen-sleeper` (the bird steals it, the wake turn
+  passes with nothing woken or kept down) and `magpie-stolen-sleeper-popped` (a chain's pop then takes it; it stays
+  gone), both played with a real magpie and red at 123 on every walk; soak invariant "a Sleeper the magpie takes back
+  sleeps no more (rules 124)". `sleeper-wakes-unheld` stays at 122 and no longer claims the magpie, which it does not play.
 - **Spade and Kinship Knot (held back, rules 121 branch).** "the Gravedigger's Spade took 25-3-A,25-6-B, not one pair"
   (all held-back relics readied, informed-average, seed 2226178, floor 25). The Knot pairs two cards of one element
   and re-keys their old partners into a pair, as an Element-pairs floor does; the Spade then digs that new pair, which

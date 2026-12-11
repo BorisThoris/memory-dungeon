@@ -18,10 +18,11 @@ export default defineMechanic({
             'src/shared/magpie-rules.ts',
             'src/shared/turn-mismatch-rules.ts',
             'src/shared/floor-mutator-schedule.ts',
-            'src/shared/board-turn-event-facts.ts'
+            'src/shared/board-turn-event-facts.ts',
+            'src/shared/sleeper-rules.ts'
         ],
         reads: ['activeMutators', 'mismatches', 'tileStates', 'pairKeys', 'runSeed'],
-        writes: ['tileStates', 'magpieTheftsThisFloor'],
+        writes: ['tileStates', 'magpieTheftsThisFloor', 'sleepingPairs'],
         enables: [],
         blocks: [],
         softlockGuards: [
@@ -49,6 +50,12 @@ export default defineMechanic({
             target: 'feedback.gameplay_hud',
             kind: 'displays',
             label: 'the turn announcement says the bird took a pair back'
+        },
+        {
+            source: 'hazard.magpie_thief',
+            target: 'board.sleepers',
+            kind: 'modifies',
+            label: 'from rules 124 a Sleeper the bird takes back while it sleeps leaves the sleeping list'
         }
     ],
     ledger: {

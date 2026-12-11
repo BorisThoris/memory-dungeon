@@ -6,6 +6,7 @@ import { RELIC_IDS } from './run-relic-rules';
 import { relicBanCap } from './relic-ban-rules';
 import { GAME_RULES_VERSION } from './contracts';
 import { censusTimeout } from '../test/censusTimeout';
+import { playTestHallStep, testHallRoom } from './test-hall-rooms';
 
 const SOAK_SEEDS = Number(process.env.RUN_SOAK_SEEDS ?? 12);
 
@@ -199,5 +200,21 @@ describe('the run soak', () => {
         expect(check(null, base, 'study')).toBeNull();
         expect(check(null, { ...base, gold: -1 }, 'buy:peek')).not.toBeNull();
         expect(check(null, { ...base, bombCharges: 1.5 }, 'bomb')).not.toBeNull();
+    });
+
+    it('catches a Sleeper the magpie took back that still sleeps (rules 124)', () => {
+        const check = SOAK_INVARIANTS['a Sleeper the magpie takes back sleeps no more (rules 124)']!;
+        // The hall room's opening, played: two misses, the Sleeper S matched with no chain, the third miss brings the bird.
+        const hallRoom = testHallRoom('magpie-stolen-sleeper');
+        let run = hallRoom.build();
+        let before = run;
+        for (const line of hallRoom.script.slice(0, 4)) {
+            before = run;
+            run = playTestHallStep(run, line.step)!;
+        }
+        expect(run.magpieTheftsThisFloor).toBe(1);
+        expect(check(before, run, 'turn')).toBeNull();
+        // The rules-123 outcome: the stolen pair kept its place on the sleeping list.
+        expect(check(before, { ...run, sleepingPairs: before.sleepingPairs }, 'turn')).not.toBeNull();
     });
 });

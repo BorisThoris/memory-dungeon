@@ -37,6 +37,22 @@ export const SLEEPER_MIN_PAIRS = 8;
  * holds cover complete cohorts of at least two pairs"). Rules 121 and older wake as they did.
  */
 export const SLEEPER_WAKES_CLEAN_FROM = 122;
+/**
+ * Rules 124 (the owner's ruling, 2026-12-11): a Sleeper the magpie takes back while it sleeps (`magpie-rules.ts`) leaves
+ * the sleeping list. It lies face down where the bird put them, a pair to find again like any other it takes. Before 124 it
+ * kept its place on the list: if a pop or a dig then took it, it came back at its wake turn, and if it was still face down
+ * then it counted as kept down (`sleepersKeptDownThisFloor`) though nothing kept it down. Rules 123 and older keep it there.
+ */
+export const SLEEPER_STOLEN_LEAVES_LIST_FROM = 124;
+
+/**
+ * The sleeping list after the magpie took `pairKey` back: from rules 124 without it. Returns null when nothing changes
+ * (an older rules version, or a pair not asleep), so a caller writes no key it did not touch.
+ */
+export const sleepersAfterTheft = (sleepingPairs: readonly SleepingPair[] | undefined, pairKey: string, rulesVersion: number): SleepingPair[] | null => {
+    if (rulesVersion < SLEEPER_STOLEN_LEAVES_LIST_FROM || !(sleepingPairs ?? []).some((pair) => pair.pairKey === pairKey)) return null;
+    return (sleepingPairs ?? []).filter((pair) => pair.pairKey !== pairKey);
+};
 
 /** A card coming back face down from a cleared cell: from rules 122 it carries none of the realm's holds or marks. */
 const wokenCard = (tile: Tile, rulesVersion: number): Tile => {

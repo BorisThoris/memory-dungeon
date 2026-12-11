@@ -6,7 +6,7 @@ import { descentLengthFor } from './descent-length-rules';
 import { dreadComposes, dreadPurchase, NO_DREAD_PURCHASE } from './dread-composition-rules';
 import { MASK_MIN_PAIRS, maskCountFor } from './mask-rules';
 import { gateOmenCount, runGateOmens } from './run-signature-rules';
-import { sleeperCountFor } from './sleeper-rules';
+import { SLEEPER_STOLEN_LEAVES_LIST_FROM, sleeperCountFor } from './sleeper-rules';
 import { spiralHolds } from './spiral-rules';
 import { canReprise, reprise, repriseTurnsFor } from './reprise-rules';
 import { isCartographerFloor } from './cartographer-rules';
@@ -1531,6 +1531,15 @@ export const SOAK_INVARIANTS: Readonly<Record<string, Check>> = {
         const woken = new Set((before.sleepingPairs ?? []).map((pair) => pair.pairKey).filter((key) => !sealedPairs.has(key) && !(run.sleepingPairs ?? []).some((pair) => pair.pairKey === key)));
         const up = run.board.tiles.find((tile) => woken.has(tile.pairKey) && tile.state !== 'hidden' && tile.state !== 'flipped' && tile.state !== 'matched');
         return up ? `woken ${up.id} came back ${up.state}` : null;
+    },
+    'a Sleeper the magpie takes back sleeps no more (rules 124)': (before, run) => {
+        if (!before?.board || !run.board || run.board.level !== before.board.level || runNonNegativeInteger(run.runRulesVersion) < SLEEPER_STOLEN_LEAVES_LIST_FROM) return null;
+        if (runNonNegativeInteger(run.magpieTheftsThisFloor) <= runNonNegativeInteger(before.magpieTheftsThisFloor)) return null;
+        // The pair the bird took: asleep before the miss, its cards off the board then and face down now.
+        const offBefore = (key: string) => before.board!.tiles.filter((tile) => tile.pairKey === key).every((tile) => tile.state === 'matched' || tile.state === 'removed');
+        const downNow = (key: string) => run.board!.tiles.filter((tile) => tile.pairKey === key).every((tile) => tile.state === 'hidden');
+        const stolen = (before.sleepingPairs ?? []).find((pair) => offBefore(pair.pairKey) && downNow(pair.pairKey));
+        return stolen && (run.sleepingPairs ?? []).some((pair) => pair.pairKey === stolen.pairKey) ? `stolen Sleeper ${stolen.pairKey} still asleep` : null;
     },
     'a mask is never on both cards of a pair, and no face-up card wears one': (_before, run) => {
         const tiles = run.board?.tiles ?? [];
