@@ -1,6 +1,6 @@
 {
   "slug": "memory-dungeon",
-  "capturedAt": "2026-12-10T22:42:49.308Z",
+  "capturedAt": "2026-12-11T00:58:10.485Z",
   "source": "deployment",
   "url": "https://memory-dungeon-git.pages.dev/",
   "recipe": {
@@ -41,14 +41,14 @@
       "file": "card.jpg",
       "width": 1600,
       "height": 900,
-      "bytes": 111074,
+      "bytes": 103901,
       "status": "captured",
       "stats": {
         "mean": 22,
         "std": 11,
-        "dark": 0.001,
+        "dark": 0,
         "light": 0,
-        "colours": 10
+        "colours": 12
       },
       "skipped": [
         "optional step skipped (leave the studio splash): locator.click: Timeout 10000ms exceeded."
@@ -59,10 +59,10 @@
       "file": "desktop.jpg",
       "width": 1440,
       "height": 900,
-      "bytes": 104166,
+      "bytes": 101694,
       "status": "captured",
       "stats": {
-        "mean": 22,
+        "mean": 23,
         "std": 12,
         "dark": 0,
         "light": 0,
@@ -77,11 +77,11 @@
       "file": "mobile.jpg",
       "width": 430,
       "height": 932,
-      "bytes": 58444,
+      "bytes": 58724,
       "status": "captured",
       "stats": {
-        "mean": 26,
-        "std": 18,
+        "mean": 27,
+        "std": 19,
         "dark": 0.01,
         "light": 0,
         "colours": 26
@@ -95,12 +95,12 @@
       "file": "full.jpg",
       "width": 1440,
       "height": 900,
-      "bytes": 92375,
+      "bytes": 88424,
       "status": "captured",
       "stats": {
         "mean": 23,
         "std": 12,
-        "dark": 0.004,
+        "dark": 0,
         "light": 0,
         "colours": 11
       },
@@ -113,14 +113,14 @@
       "file": "og.jpg",
       "width": 1200,
       "height": 630,
-      "bytes": 88112,
+      "bytes": 87090,
       "status": "captured",
       "stats": {
         "mean": 23,
-        "std": 11,
+        "std": 12,
         "dark": 0,
         "light": 0,
-        "colours": 11
+        "colours": 9
       },
       "skipped": [
         "optional step skipped (leave the studio splash): locator.click: Timeout 10000ms exceeded."
