@@ -1,7 +1,7 @@
 {
   "$schema": "./scripts/project.meta.schema.json",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-12T03:06:41.550Z",
+  "generatedAt": "2026-12-12T18:22:33.805Z",
   "generatedBy": "scripts/generate-project-meta.mjs",
   "identity": {
     "slug": "memory-dungeon",
@@ -114,6 +114,7 @@
       "test:watch",
       "test:e2e",
       "test:e2e:demo-readiness",
+      "test:e2e:demo-flavour",
       "test:e2e:blueprint",
       "test:e2e:hall",
       "test:e2e:playtest",
@@ -347,46 +348,46 @@
         "profile": "card",
         "file": "card.jpg",
         "path": "project-media/card.jpg",
-        "bytes": 103779,
+        "bytes": 103857,
         "width": 1600,
         "height": 900,
-        "capturedAt": "2026-12-12T03:05:15.536Z"
+        "capturedAt": "2026-12-12T18:21:00.056Z"
       },
       {
         "profile": "desktop",
         "file": "desktop.jpg",
         "path": "project-media/desktop.jpg",
-        "bytes": 101673,
+        "bytes": 101629,
         "width": 1440,
         "height": 900,
-        "capturedAt": "2026-12-12T03:05:37.508Z"
+        "capturedAt": "2026-12-12T18:21:21.672Z"
       },
       {
         "profile": "full",
         "file": "full.jpg",
         "path": "project-media/full.jpg",
-        "bytes": 88418,
+        "bytes": 88361,
         "width": 1440,
         "height": 900,
-        "capturedAt": "2026-12-12T03:06:18.712Z"
+        "capturedAt": "2026-12-12T18:22:05.784Z"
       },
       {
         "profile": "mobile",
         "file": "mobile.jpg",
         "path": "project-media/mobile.jpg",
-        "bytes": 58666,
+        "bytes": 58702,
         "width": 430,
         "height": 932,
-        "capturedAt": "2026-12-12T03:05:57.164Z"
+        "capturedAt": "2026-12-12T18:21:42.160Z"
       },
       {
         "profile": "og",
         "file": "og.jpg",
         "path": "project-media/og.jpg",
-        "bytes": 86923,
+        "bytes": 87010,
         "width": 1200,
         "height": 630,
-        "capturedAt": "2026-12-12T03:06:38.008Z"
+        "capturedAt": "2026-12-12T18:22:27.440Z"
       },
       {
         "profile": "reel-cover-break-the-chain",
@@ -395,7 +396,7 @@
         "bytes": 139355,
         "width": 1080,
         "height": 1920,
-        "capturedAt": "2026-12-12T03:01:57.560Z"
+        "capturedAt": "2026-12-12T18:17:00.716Z"
       },
       {
         "profile": "reel-cover-gameplay",
@@ -404,7 +405,7 @@
         "bytes": 149787,
         "width": 1080,
         "height": 1920,
-        "capturedAt": "2026-12-12T03:01:57.560Z"
+        "capturedAt": "2026-12-12T18:17:00.716Z"
       },
       {
         "profile": "reel-cover-remember-this",
@@ -413,7 +414,7 @@
         "bytes": 322090,
         "width": 1080,
         "height": 1920,
-        "capturedAt": "2026-12-12T03:01:57.564Z"
+        "capturedAt": "2026-12-12T18:17:00.716Z"
       },
       {
         "profile": "reel-end-card",
@@ -422,7 +423,7 @@
         "bytes": 1192916,
         "width": 1080,
         "height": 1920,
-        "capturedAt": "2026-12-12T03:01:57.568Z"
+        "capturedAt": "2026-12-12T18:17:00.724Z"
       }
     ],
     "trailers": [
@@ -549,13 +550,13 @@
     "devDependencyCount": 49
   },
   "metrics": {
-    "sourceFiles": 1977,
-    "testFiles": 768,
-    "sourceLines": 291487,
+    "sourceFiles": 1981,
+    "testFiles": 771,
+    "sourceLines": 292473,
     "largestDirectories": [
       {
         "directory": "src",
-        "files": 1721
+        "files": 1722
       },
       {
         "directory": "scripts",
@@ -563,7 +564,7 @@
       },
       {
         "directory": "e2e",
-        "files": 100
+        "files": 102
       },
       {
         "directory": "packages",
@@ -571,7 +572,7 @@
       },
       {
         "directory": ".",
-        "files": 7
+        "files": 8
       }
     ],
     "hasReadme": true,
@@ -590,10 +591,10 @@
   "analysisNotes": "Deep game project with renderer build, Electron path, visual/gameplay gates, assets, and stable local/deployed demo flow.",
   "git": {
     "branch": "main",
-    "head": "635f25d4",
-    "lastCommitDate": "2026-12-12T05:00:23+02:00",
-    "lastCommitSubject": "Regenerate after merging the starting kits",
-    "commitCount": 3295,
+    "head": "96887812",
+    "lastCommitDate": "2026-12-12T20:15:20+02:00",
+    "lastCommitSubject": "Regenerate after the demo lock and variety achievements",
+    "commitCount": 3300,
     "remote": "https://github.com/BorisThoris/memory-dungeon"
   },
   "readme": {
