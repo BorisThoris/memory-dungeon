@@ -1,4 +1,4 @@
-import type { MutatorId } from './contracts';
+import type { MutatorId, RelicId } from './contracts';
 import {
     FULL_CONTENT_LOCK,
     resolveBuildFlavour,
@@ -17,6 +17,10 @@ import {
  *   is labelled "in the full game" by the Choose Your Path screen.
  * - Mutators: Act I of the endless cycle. Findables are untouched: they carry the depth.
  * - Steam achievements are off in the demo (Valve's recommendation); saves never carry over.
+ * - Starting kits: one (the Seer's Satchel) beside No kit; the rest stay on the sheet, labelled for the full game.
+ * - Relics: nine of the shelf's pool are held back, applied as the run's ban list, and the Collection's ban list is
+ *   closed. Today's descent is closed: its seed and its Steam board belong to the full game.
+ *   (`docs/STEAM_DEMO_CYCLE.md` §7, 2026-12-12, has the reasons.)
  *
  * The pools are written out rather than derived so this module imports no rules module. The
  * renderer entry activates the lock before the app graph loads, and `src/shared` has import
@@ -30,8 +34,11 @@ export {
     getActiveContentLock,
     isDemoBuild,
     isModeAvailableInBuild,
+    isStartingKitInBuild,
+    relicBansForBuild,
     resolveBuildFlavour,
-    setActiveContentLock
+    setActiveContentLock,
+    startingKitForBuild
 } from './content-lock-state';
 
 export const DEMO_MODE_IDS = ['classic'] as const;
@@ -51,7 +58,35 @@ export const DEMO_MUTATOR_IDS: readonly MutatorId[] = [
     the demo lacks (`mode.<catalog id>`, its line naming the catalog title) and nothing removed
     (`docs/REMOVED_MODES.md`); `content-lock.test.ts` holds it to `run-mode-catalog.ts`. The
     words live in `src/renderer/copy/fullGameLedgerCopy.ts`, so they are translated. */
-export const FULL_GAME_LEDGER: readonly FullGameLedgerId[] = ['mode.pass_and_play', 'mutator_cycle', 'steam_achievements'];
+export const FULL_GAME_LEDGER: readonly FullGameLedgerId[] = [
+    'mode.pass_and_play',
+    'mutator_cycle',
+    'starting_kits',
+    'relic_pool',
+    'relic_bans',
+    'daily_seed',
+    'steam_achievements'
+];
+
+/** The kits the demo's setup sheet opens (`starting-kit-rules.ts`): the plainest swap, two peeks for the bomb. */
+export const DEMO_STARTING_KIT_IDS: readonly string[] = ['seer'];
+
+/**
+ * The relics the demo's stops never shelve: the newest and most rule-bending of the pool, so the demo keeps the four named
+ * store relics, every heart and every rarity. Applied as the run's ban list, so it must stay a legal one (at most a third
+ * of the pool, each rarity still able to fill a shelf): `content-lock.test.ts` holds it to `legalRelicBans`.
+ */
+export const DEMO_HELD_BACK_RELIC_IDS: readonly RelicId[] = [
+    'pendulum',
+    'jewelers_loupe',
+    'gravediggers_spade',
+    'bellows',
+    'lodestone',
+    'masons_square',
+    'compass_needle',
+    'cartographers_pin',
+    'blood_price'
+];
 
 
 export const getDemoMutatorPool = (): MutatorId[] => [...DEMO_MUTATOR_IDS];
@@ -65,6 +100,10 @@ export const createContentLock = (flavour: BuildFlavour): ContentLock =>
               availableModeIds: new Set<string>(DEMO_MODE_IDS),
               mutatorPool: getDemoMutatorPool(),
               steamAchievementsEnabled: false,
+              startingKitIds: DEMO_STARTING_KIT_IDS,
+              heldBackRelicIds: DEMO_HELD_BACK_RELIC_IDS,
+              relicBanListOpen: false,
+              dailySeedOpen: false,
               fullGameLedger: FULL_GAME_LEDGER
           }
         : FULL_CONTENT_LOCK;

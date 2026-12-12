@@ -11,6 +11,7 @@ import {
 } from '../../shared/classic-run-setup';
 import type { RunShareKey } from '../../shared/run-share-key';
 import { dailyShareKey } from '../../shared/daily-seed';
+import { getActiveContentLock } from '../../shared/content-lock-state';
 import { applyRunSettings } from '../../shared/run-settings-rules';
 import { withFastDescent } from '../../shared/descent-pace-rules';
 import { comboCashInRequested, fastDescentRequested } from '../testPace';
@@ -80,6 +81,10 @@ export const createRunStartPlan = ({
     saveData: SaveData;
     settings: Settings;
 }): RunStartPlan | null => {
+    // The demo has no Today's descent (`content-lock.ts`): its seed and its Steam board are the full game's.
+    if (request.kind === 'dailySeed' && !getActiveContentLock().dailySeedOpen) {
+        return null;
+    }
     const bestScore = saveData.bestScore;
     const meta = metaRelicOptionsForSave(saveData);
     let run: RunState;

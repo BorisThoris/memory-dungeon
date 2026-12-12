@@ -46,7 +46,14 @@ describe('the build flavour is baked in at build time (SR-A1)', () => {
         expect(electronBuildDefines({ MEMORY_DUNGEON_BUILD_FLAVOUR: 'demo' }).__MEMORY_DUNGEON_BUILD_FLAVOUR__).toBe('"demo"');
     });
 
-    it('refuses a malformed STEAM_APP_ID at build time', () => {
+    it('keeps the demo on its own app id (O4)', () => {
+        expect(() => electronBuildDefines({ VITE_BUILD_FLAVOUR: 'demo', STEAM_APP_ID: '1111111', STEAM_DEMO_APP_ID: '2222222' })).toThrow(/demo's app id/);
+        expect(() => electronBuildDefines({ STEAM_APP_ID: '2222222', STEAM_DEMO_APP_ID: '2222222' })).toThrow(/demo's app id/);
+        expect(electronBuildDefines({ VITE_BUILD_FLAVOUR: 'demo', STEAM_APP_ID: '2222222', STEAM_DEMO_APP_ID: '2222222' }).__MEMORY_DUNGEON_STEAM_APP_ID__).toBe('"2222222"');
+        expect(electronBuildDefines({ STEAM_APP_ID: '1111111', STEAM_DEMO_APP_ID: '2222222' }).__MEMORY_DUNGEON_STEAM_APP_ID__).toBe('"1111111"');
+    });
+
+        it('refuses a malformed STEAM_APP_ID at build time', () => {
         expect(() => electronBuildDefines({ STEAM_APP_ID: '480garbage' })).toThrow(/STEAM_APP_ID/);
     });
 

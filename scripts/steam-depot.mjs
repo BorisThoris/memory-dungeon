@@ -157,6 +157,10 @@ const main = () => {
     const appId = ((demo ? process.env.STEAM_DEMO_APP_ID : process.env.STEAM_APP_ID) ?? '').trim();
     const depotId = ((demo ? process.env.STEAM_DEMO_DEPOT_ID : process.env.STEAM_DEPOT_ID) ?? '').trim();
     const setLive = (process.env.STEAM_SET_LIVE ?? '').trim();
+    // The demo is its own app (O4): one id for both would post the demo's runs to the full game's boards.
+    const fullId = (process.env.STEAM_APP_ID ?? '').trim();
+    const demoId = (process.env.STEAM_DEMO_APP_ID ?? '').trim();
+    if (fullId !== '' && fullId === demoId) fail(`STEAM_APP_ID and STEAM_DEMO_APP_ID are both ${fullId}: the demo must be its own Steam app`);
     if (setLive.toLowerCase() === 'default') fail('STEAM_SET_LIVE=default is refused: set a beta branch live, smoke-test it, then promote it in Steamworks');
 
     if (argv.has('--upload')) {

@@ -7,6 +7,7 @@ import OverlayModal from './OverlayModal';
 import styles from './GlobalRecord.module.css';
 import { GLOBAL_RECORD_COPY as COPY, STEAM_LEADERBOARD_COPY as STEAM } from '../copy/screenCopy';
 import type { SteamLeaderboardId, SteamLeaderboardView } from '../../shared/contracts';
+import { isDemoBuild } from '../../shared/content-lock-state';
 
 const Crown = () => <svg className={styles.crown} viewBox="0 0 40 30" fill="none" aria-hidden="true">
     <path d="m5 9 7 5 8-10 8 10 7-5-4 15H9L5 9Z M10 28h20" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
@@ -58,6 +59,8 @@ const SteamBoardBadge = ({ view, onChallenge }: { view: SteamLeaderboardView; on
 /** The records badge on the menu: Steam's boards on the Steam build, the one global record anywhere else. */
 export const GlobalRecordBadge = ({ onChallenge }: { onChallenge: () => void }) => {
     const steam = useSteamBoard('bestScore');
+    // The demo keeps no records (`content-lock.ts`): its runs are not the game's, on Steam or on the web's one record.
+    if (isDemoBuild()) return null;
     if (steam) return <SteamBoardBadge view={steam} onChallenge={onChallenge} />;
     return <WorldRecordBadge onChallenge={onChallenge} waiting={steam === undefined} />;
 };
@@ -122,7 +125,9 @@ const onSteam = async (): Promise<boolean> => {
     try { return (await desktopClient.isSteamConnected?.()) === true; } catch { return false; }
 };
 
-export const GlobalRecordResult = ({ score, resultKey, eligible = true, evidence }: { score: number; resultKey: string; eligible?: boolean; evidence?: GlobalRecordEvidence }) => {
+export const GlobalRecordResult = ({ score, resultKey, eligible: eligibleRun = true, evidence }: { score: number; resultKey: string; eligible?: boolean; evidence?: GlobalRecordEvidence }) => {
+    // A demo run never claims the web's one record (`content-lock.ts`): it played the demo's thinner content.
+    const eligible = eligibleRun && !isDemoBuild();
     const [open, setOpen] = useState(false);
     const [record, setRecord] = useState<GlobalRecord | null>(null);
     const [name, setName] = useState('');

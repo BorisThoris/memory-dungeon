@@ -72,7 +72,8 @@ const REMEMBERED_RUNS = 200;
 export interface SteamLeaderboards {
     /** Uploads an eligible run to every board, once per `runKey`. Resolves whether anything was sent. */
     uploadRun(run: SteamLeaderboardRun): Promise<boolean>;
-    getBoard(boardId: SteamLeaderboardId): Promise<SteamLeaderboardView>;
+    /** A board's rows; null when this build keeps no boards (the demo). */
+    getBoard(boardId: SteamLeaderboardId): Promise<SteamLeaderboardView | null>;
     /**
      * Uploads the day's counted attempt to the day's own board, once per day per session (the renderer
      * spends the attempt in the save; this keeps a repeated send from asking Steam twice). Resolves the
@@ -201,6 +202,8 @@ export const createSteamLeaderboards = (
             }
         },
         getBoard: async (boardId) => {
+            // The demo reads no boards either: its own app has none, and the full game's are not its to show.
+            if (!enabled) return null;
             const cached = cache.get(boardId);
             if (cached && now() - cached.at < STEAM_LEADERBOARD_CACHE_MS) {
                 return cached.view;

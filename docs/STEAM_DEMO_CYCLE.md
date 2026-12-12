@@ -4,6 +4,8 @@
 **Status (2026-12-06):** a dated research snapshot. The statements about this repository (§0, §3, the
 before-state in §4 and the plan in §5) describe `828190e` and are not maintained. `main` compiles, and only
 Classic and Pass and Play ship. Open release work is in `product/STEAM_RELEASE_PLAN_2026-11-27.md`.
+**Current demo lock:** §7 (2026-12-12), the per-feature decisions for the kits, the relic pool, the ban
+list, Today's descent, records and the demo app id.
 
 **Method:** fan-out web research (5 angles, 18 sources fetched, 89 claims extracted, 25 put through
 3-vote adversarial verification, 15 killed) plus direct verification against this repository at
@@ -331,3 +333,47 @@ rather than for an assumed wishlist multiplier.
   caps without answering the count.
 - Where should the wishlist CTA sit, and does an in-build prompt lift conversion at all? Genuinely
   unmeasured in public data.
+
+---
+
+## 7. The demo lock after the December features (2026-12-12)
+
+**Status:** current. This section supersedes the §4 rows it names; §4 is kept as written.
+
+Features landed on 2026-12-10/11 after the lock was written: the starting kits, the relic ban list, Today's
+descent (the daily seed and its Steam board), the Pendulum and the larger relic pool (28 the shelf can offer at
+rules 124), colour clarity, achievements and leaderboards. Each was audited against the demo build and decided by
+§0's rule: a deliberately thin loadout, an uncapped run arc. The lock is still one leaf module
+(`src/shared/content-lock.ts`, `content-lock-state.ts`); `content-lock.test.ts` holds every list below to the
+catalog it came from.
+
+| Feature | Demo | Why |
+|---|---|---|
+| Run length | **Uncapped**, unchanged | §1.1. Nothing in the lock limits floors or runs. |
+| Mutators | Act I only, unchanged | Checked again: five seeds over floors 1-60 under the demo lock roll only the four Act I mutators, and a Wild run (offered on the demo's sheet) over 40 floors does too. |
+| Starting kits | **One kit open** (the Seer's Satchel) beside No kit; the other four stay on the setup sheet, unpickable, labelled "In the full game" | Kits are breadth: each is another way to open a run. One shows the system's shape; the Seer's is the plainest swap (two peeks for the bomb) and needs no relic. |
+| Relic pool | **Nine of the 28 held back**: Pendulum, Jeweler's Loupe, Gravedigger's Spade, Bellows, Lodestone, Mason's Square, Compass Needle, Cartographer's Pin, Blood Price | §1.1's breadth cap on the system that carries the depth. The held-back nine are the newest and most rule-bending; the demo keeps the store stop's four named relics, every heart and every rarity. |
+| How the pool is trimmed | **As the run's ban list.** `createNewRun` replaces whatever list a start asks for with the held-back nine | The shelf already leaves a run's bans out in one place (`stopShelfCandidates`), so there is no second filter and no relic file changed. The list is legal by construction (a third of the pool, each rarity still able to fill a shelf; tested against `legalRelicBans`), and a demo run's share key carries it, so the full game replaying that key draws the same shelf (its mutators are the full cycle's, as before). |
+| Ban list | **Closed.** The Collection's Relics section is read-only: it shows what the demo shelves and names the held-back relics "In the full game" | The demo's list is the held-back relics; tuning the shelf is a returning player's tool. A save carried from the full game keeps its list, unused. |
+| Today's descent | **Closed**, shown on Choose Your Path as what the full game adds | The demo rolls fewer mutators and a thinner shelf, so the day's seed would be a different run from the one the full game ranks; with leaderboards off it would only count locally. The board is the point of the daily, and the board is the full game's. |
+| Steam achievements and stats | Off, unchanged (`achievementsEnabled: false` in the main process) | §1.4. The Collection still lists achievements, earned locally. |
+| Steam leaderboards | **Off entirely**: no upload (unchanged), and now no read either (`getBoard` answers null), so the menu shows no board | The demo is its own app with no boards, and the full game's are not its to show or fill. |
+| The web's one record | **Never claimed or shown** in the demo: the menu badge is hidden and the results screen offers no claim | A demo run outside Steam would otherwise have posted to the browser build's record with the demo's thinner content. |
+| Demo app id | Its own (O4). A build refuses a demo whose `STEAM_APP_ID` differs from `STEAM_DEMO_APP_ID`, or a full build carrying the demo's id (`build-identity.ts`); `yarn steam` refuses one id for both | The flavour switch is what turns posting off; the separate id keeps anything that slips from reaching the full app. |
+| Share keys | A full game's key plays in the demo with the demo's content: a locked kit is dropped and the shelf is the demo's | As the mutator pool already did. A demo's key in the full game keeps the kit and the shelf but rolls the full mutator cycle, so it is not the same run; the lock filters mutators, the key does not carry them. |
+| Colour clarity, accessibility | **Kept** | Accessibility is never a breadth cap. |
+| Pass and Play | Locked, unchanged | Breadth cap on modes. |
+
+**§4 rows superseded:** "Modes: all 5" is Classic and Pass and Play since the removed modes went
+(`docs/REMOVED_MODES.md`); "Relics: reduced pool" is the held-back nine above, done.
+
+**The ledger (SR-A6)** on the demo's results screen now lists, in order: Pass and Play, every mutator past Act I,
+every starting kit, the whole relic shelf, the ban list, Today's descent, and Steam achievements with leaderboards
+and the complete collection. `content-lock.test.ts` ties each line to a lock field that is really locked, so a line
+cannot outlive its lock.
+
+**Checked by:** `content-lock.test.ts` (the lists, the ledger, run creation and share keys in both flavours),
+`useAppStore.test.ts` (the daily refused with no day spent, the ban toggle closed, a retry keeping the demo's
+kit and shelf), `steam.test.ts` (no board read), `build-identity.test.ts` (the app ids), and
+`yarn test:e2e:demo-flavour` (`playwright.demo.config.ts`: a dev server with `VITE_BUILD_FLAVOUR=demo`), which walks
+the menu, the Collection, Choose Your Path, the setup sheet, a run and the results ledger and screenshots each.

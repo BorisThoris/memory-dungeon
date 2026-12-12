@@ -11,7 +11,7 @@ import {
     type RunState,
     type WeakerShuffleMode
 } from './contracts';
-import { filterMutatorsByContentLock } from './content-lock-state';
+import { filterMutatorsByContentLock, relicBansForBuild, startingKitForBuild } from './content-lock-state';
 import { CHAOS_MUTATORS, pickFloorScheduleEntry, runFollowsFloorSchedule, scheduledFloorMutators } from './floor-mutator-schedule';
 import { pickFloorCurio, seatFloorCurio } from './floor-curio-rules';
 import { countFindablePairs } from './board-tile-generation-rules';
@@ -82,6 +82,9 @@ export const createNewRun = (bestScore: number, options: CreateRunOptions = {}):
     const runSeed = options.runSeed ?? randomRunSeed();
     const gameMode = options.gameMode ?? 'endless';
     const rulesVersion = options.runRulesVersionOverride ?? GAME_RULES_VERSION;
+    // The build's content lock (`content-lock.ts`): the demo's held-back relics are its ban list and its kits are fewer. The full game passes both through.
+    const relicBans = relicBansForBuild(options.relicBans);
+    const startingKitAsked = startingKitForBuild(options.startingKit);
     let activeMutators = options.activeMutators ?? [];
     let initialFloorTag: BoardState['floorTag'] = 'normal';
     let initialFloorArchetypeId: BoardState['floorArchetypeId'] = null;
@@ -150,7 +153,7 @@ export const createNewRun = (bestScore: number, options: CreateRunOptions = {}):
         // A shared table plays the game as it is: no Depth.
         ...(options.depth && options.passAndPlaySeats == null ? { depth: Math.min(MAX_DEPTH, Math.max(0, Math.floor(options.depth))) } : {}),
         // A shared table plays the game as it is: no ban list either. An empty list is no field, so the run is the one it was.
-        ...(options.passAndPlaySeats == null && legalRelicBans(options.relicBans, rulesVersion).length > 0 ? { relicBans: legalRelicBans(options.relicBans, rulesVersion) } : {}),
+        ...(options.passAndPlaySeats == null && legalRelicBans(relicBans, rulesVersion).length > 0 ? { relicBans: legalRelicBans(relicBans, rulesVersion) } : {}),
         gameMode,
         shuffleNonce: 0,
         activeMutators,
@@ -255,7 +258,7 @@ export const createNewRun = (bestScore: number, options: CreateRunOptions = {}):
     };
 
     // The starting kit swaps the plain start's tools, misses, gold or relic; none (or one the start cannot pay for) leaves it untouched.
-    const kitId = options.passAndPlaySeats == null ? legalStartingKit(options.startingKit, rulesVersion) : null;
+    const kitId = options.passAndPlaySeats == null ? legalStartingKit(startingKitAsked, rulesVersion) : null;
     const kitted: RunState = (kitId ? applyStartingKit(run, kitId) : null) ?? run;
 
     const memorizeMs = getMemorizeDurationForRun(kitted, 1);

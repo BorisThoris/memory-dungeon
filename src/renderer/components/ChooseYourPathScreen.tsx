@@ -39,6 +39,8 @@ import { dailyDateKeyUtc, dailyDayOf } from '../../shared/daily-seed';
 import { DAILY_SEED_COPY } from '../copy/dailySeedCopy';
 import { STARTING_KITS } from '../../shared/starting-kit-rules';
 import StoreRelicArt from './StoreRelicArt';
+import { getActiveContentLock, isStartingKitInBuild } from '../../shared/content-lock-state';
+import { DEMO_LOCK_COPY } from '../copy/fullGameLedgerCopy';
 
 /**
  * Mode select as the first chapter page of the book the run is set in ("The Margin"): the
@@ -174,6 +176,9 @@ const ChooseYourPathScreen = (): ReactElement => {
     const bestDepthOpened = normalizeDescentRecord(saveData.playerStats?.descent).bestDepth;
     // The ban list (`relic-ban-rules.ts`) the run will keep: the profile's, held to the current rules.
     const relicBansHeld = legalRelicBans(saveData.relicBans, GAME_RULES_VERSION).length;
+    // The build's content lock (`content-lock.ts`): the demo opens fewer kits, holds back relics and closes Today's descent.
+    const contentLock = getActiveContentLock();
+    const relicsHeldBack = contentLock.relicBanListOpen ? 0 : legalRelicBans(contentLock.heldBackRelicIds, GAME_RULES_VERSION).length;
     const hasLibrary = browseModes.length > 1;
 
     const runModeAction = useCallback(
@@ -342,7 +347,7 @@ const ChooseYourPathScreen = (): ReactElement => {
      */
     const todayKey = dailyDateKeyUtc(Date.now());
     const todayPlayed = dailyDayOf(saveData, todayKey);
-    const renderDailySeed = (index: number): ReactElement => (
+    const renderDailySeed = (index: number): ReactElement => contentLock.dailySeedOpen ? (
         <section aria-label={DAILY_SEED_COPY.title()} className={styles.dailySeed} data-testid="choose-path-daily-seed">
             <span className={styles.numeral} translate="no">{numeral(index)}</span>
             <h2 className={styles.entryTitle}>{DAILY_SEED_COPY.title()}</h2>
@@ -361,6 +366,14 @@ const ChooseYourPathScreen = (): ReactElement => {
                 {todayPlayed ? DAILY_SEED_COPY.again() : DAILY_SEED_COPY.start()}
             </button>
             <span className={styles.entryDescription}>{DAILY_SEED_COPY.blurb()}</span>
+        </section>
+    ) : (
+        // The demo (`content-lock.ts`): the entry stays on the page as what the full game adds, with nothing to start.
+        <section aria-label={DAILY_SEED_COPY.title()} className={`${styles.dailySeed} ${styles.entryLocked}`} data-locked="true" data-testid="choose-path-daily-seed">
+            <span className={styles.numeral} translate="no">{numeral(index)}</span>
+            <h2 className={styles.entryTitle}>{DAILY_SEED_COPY.title()}</h2>
+            <span className={styles.entryNote} data-testid="choose-path-daily-seed-note">{DEMO_LOCK_COPY.inFullGame()}</span>
+            <span className={styles.entryDescription}>{DEMO_LOCK_COPY.dailyTeaser()}</span>
         </section>
     );
     const dailyEntryIndex = launchMode ? 1 : 0;
@@ -655,18 +668,24 @@ const ChooseYourPathScreen = (): ReactElement => {
                         <fieldset className={styles.setupGroup} data-testid="setup-kits">
                             <legend className={styles.setupLegend}>{CLASSIC_SETUP_COPY.kitLabel}</legend>
                             <p className={styles.setupHint}>{CLASSIC_SETUP_COPY.kitHint}</p>
+                            {contentLock.startingKitIds !== null ? <p className={styles.setupHint} data-testid="setup-kits-demo">{DEMO_LOCK_COPY.kitHint()}</p> : null}
                             <div className={styles.kitOptions} role="radiogroup" aria-label={CLASSIC_SETUP_COPY.kitLabel}>
-                                {[null, ...STARTING_KITS].map((kit) => (
-                                    <label className={styles.kitOption} data-selected={(setup.kit ?? null) === (kit?.id ?? null) ? 'true' : 'false'} data-testid={`setup-kit-${kit?.id ?? 'none'}`} key={kit?.id ?? 'none'}>
-                                        <input checked={(setup.kit ?? null) === (kit?.id ?? null)} name="starting-kit" type="radio"
+                                {[null, ...STARTING_KITS].map((kit) => {
+                                    // A kit the build does not open (the demo) stays on the sheet, unpickable and labelled.
+                                    const kitLocked = kit !== null && !isStartingKitInBuild(kit.id, contentLock);
+                                    return (
+                                    <label className={styles.kitOption} data-locked={kitLocked ? 'true' : undefined} data-selected={(setup.kit ?? null) === (kit?.id ?? null) ? 'true' : 'false'} data-testid={`setup-kit-${kit?.id ?? 'none'}`} key={kit?.id ?? 'none'}>
+                                        <input checked={(setup.kit ?? null) === (kit?.id ?? null)} disabled={kitLocked} name="starting-kit" type="radio"
                                             onChange={() => setSetup(kit ? { ...setup, kit: kit.id } : (({ kit: _kit, ...rest }) => rest)(setup))} />
                                         {kit ? <StoreRelicArt id={kit.art} rarity="common" size="rail" /> : <span aria-hidden="true" className={styles.kitNoArt} />}
                                         <span className={styles.kitText}>
                                             <strong>{kit ? kit.title : CLASSIC_SETUP_COPY.kitNone}</strong>
                                             <span>{kit ? kit.body : CLASSIC_SETUP_COPY.kitNoneBody}</span>
+                                            {kitLocked ? <em className={styles.kitLockedNote}>{DEMO_LOCK_COPY.inFullGame()}</em> : null}
                                         </span>
                                     </label>
-                                ))}
+                                    );
+                                })}
                             </div>
                         </fieldset>
                         {/* The Depths (`depth-rules.ts`, DGE-025): shown once the Warden has fallen. */}
@@ -753,7 +772,10 @@ const ChooseYourPathScreen = (): ReactElement => {
                             </label>
                         </fieldset>
                         {/* The ban list (`relic-ban-rules.ts`): kept in the Collection; the run starts with it, so the sheet says so. */}
-                        {relicBansHeld > 0 ? (
+                        {relicsHeldBack > 0 ? (
+                            <p className={styles.setupHint} data-testid="setup-relics-held-back">{DEMO_LOCK_COPY.heldBackRelics(relicsHeldBack)}</p>
+                        ) : null}
+                        {contentLock.relicBanListOpen && relicBansHeld > 0 ? (
                             <p className={styles.setupHint} data-testid="setup-relic-bans">
                                 {plural(relicBansHeld, { one: '{0} relic is banned from the shelf (Collection, Relics).', other: '{0} relics are banned from the shelf (Collection, Relics).' })}
                             </p>

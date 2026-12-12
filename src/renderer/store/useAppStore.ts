@@ -1,6 +1,7 @@
 import { applyMissBudget } from '../../shared/miss-bank';
 import { toggleRelicBan as toggleRelicBanRule } from '../../shared/relic-ban-rules';
 import { GAME_RULES_VERSION } from '../../shared/contracts';
+import { getActiveContentLock } from '../../shared/content-lock-state';
 import { applyEvolution } from '../../shared/relic-evolution-rules';
 import { applyFusion } from '../../shared/snowball-relic-rules';
 import { canReprise, reprise as repriseRule } from '../../shared/reprise-rules';
@@ -403,6 +404,8 @@ export const useAppStore = create<AppState>((set, get) => ({
     toggleRelicBan: (id) => {
         // Held to the current rules here as well as at each run's start (`relic-ban-rules.ts`): the Collection shows what a run keeps.
         const saveData = get().saveData;
+        // The demo's list is the relics it holds back (`content-lock.ts`); the player's opens in the full game.
+        if (!getActiveContentLock().relicBanListOpen) return;
         const next = toggleRelicBanRule(saveData.relicBans, id, GAME_RULES_VERSION);
         if (next === null) return;
         const { relicBans: _old, ...rest } = saveData;
@@ -427,6 +430,8 @@ export const useAppStore = create<AppState>((set, get) => ({
 
 
     startDailySeedRun: () => {
+        // Closed in the demo (`content-lock.ts`); the start plan refuses it too, so nothing is spent here.
+        if (!getActiveContentLock().dailySeedOpen) return;
         // The UTC day as the run starts: the run keeps it, however long it lasts (`daily-seed.ts`).
         const dateKey = dailyDateKeyUtc(Date.now());
         const counted = !dailyAttemptUsed(get().saveData, dateKey) && !fastDescentRequested() && !comboCashInRequested();

@@ -59,6 +59,20 @@ export const electronBuildDefines = (env: NodeJS.ProcessEnv): Record<string, str
     if (rawAppId !== '' && parseSteamAppId(rawAppId) === undefined) {
         throw new Error(`STEAM_APP_ID must be a positive decimal uint32 value (got "${rawAppId}").`);
     }
+    /*
+     * The demo is its own Steam app (O4): its achievements, stats and boards must never reach the full game's. Where the
+     * packager names the demo's id (`STEAM_DEMO_APP_ID`, as `yarn steam --demo` does), a demo must bake exactly that id
+     * and the full game must not bake it.
+     */
+    const demoAppId = env.STEAM_DEMO_APP_ID?.trim() ?? '';
+    if (demoAppId !== '' && rawAppId !== '') {
+        if (flavour === 'demo' && rawAppId !== demoAppId) {
+            throw new Error(`a demo build must carry the demo's app id: STEAM_APP_ID=${rawAppId} but STEAM_DEMO_APP_ID=${demoAppId}.`);
+        }
+        if (flavour === 'full' && rawAppId === demoAppId) {
+            throw new Error(`the full build would carry the demo's app id (${demoAppId}); set STEAM_APP_ID to the full game's.`);
+        }
+    }
     return {
         __MEMORY_DUNGEON_BUILD_FLAVOUR__: JSON.stringify(flavour),
         __MEMORY_DUNGEON_STEAM_APP_ID__: JSON.stringify(rawAppId)

@@ -856,6 +856,18 @@
     color: var(--margin-gold);
 }
 
+/* A kit the demo does not open (`content-lock.ts`): on the sheet, dimmed, labelled for the full game. */
+.kitOption[data-locked='true'] {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.kitLockedNote {
+    color: var(--margin-gold);
+    font-style: italic;
+    font-size: 0.78rem;
+}
+
 .kitNoArt {
     width: 2.25rem;
     height: 2.25rem;

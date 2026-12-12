@@ -11,6 +11,8 @@ import { ACHIEVEMENT_IDS } from '../../shared/save-data';
 import { GAME_RULES_VERSION, type RelicId } from '../../shared/contracts';
 import { bannableRelics, legalRelicBans, relicBanCap, relicBanRefusal } from '../../shared/relic-ban-rules';
 import { relicText } from '../../shared/run-relic-rules';
+import { getActiveContentLock } from '../../shared/content-lock-state';
+import { DEMO_LOCK_COPY } from '../copy/fullGameLedgerCopy';
 import { relicRarity } from '../../shared/stop-choice-rules';
 import { playUiBackSfx, playUiClickSfx, resumeUiSfxContext, uiSfxGainFromSettings } from '../audio/uiSfx';
 import { FittedGrid, MetaShell, SectionRail } from '../ui';
@@ -40,6 +42,8 @@ interface CollectionEntry {
     earned: boolean;
     /** The Relics section: the relic the card bans, and whether a press would be refused. */
     relic?: { id: RelicId; banned: boolean; refused: boolean };
+    /** The demo's Relics section (`content-lock.ts`): no toggle, and whether the demo holds the relic back. */
+    demoRelic?: { id: RelicId; heldBack: boolean };
 }
 
 interface CollectionSection {
@@ -115,7 +119,23 @@ const CollectionScreen = () => {
         const bans = legalRelicBans(saveData.relicBans, GAME_RULES_VERSION);
         const cap = relicBanCap(GAME_RULES_VERSION);
         const rarityLabel = { common: tr.s('Common'), uncommon: tr.s('Uncommon'), rare: tr.s('Rare') } as const;
-        const relics: CollectionEntry[] = bannableRelics(GAME_RULES_VERSION).map((id) => {
+        // The demo (`content-lock.ts`): the list is closed and its held-back relics are named for the full game.
+        const contentLock = getActiveContentLock();
+        const heldBack = contentLock.relicBanListOpen ? [] : legalRelicBans(contentLock.heldBackRelicIds, GAME_RULES_VERSION);
+        const pool = bannableRelics(GAME_RULES_VERSION);
+        const demoRelics: CollectionEntry[] = pool.map((id) => {
+            const text = relicText(id, { runRulesVersion: GAME_RULES_VERSION });
+            const held = heldBack.includes(id);
+            return {
+                id,
+                title: text.title,
+                detail: text.body,
+                status: held ? DEMO_LOCK_COPY.inFullGame() : rarityLabel[relicRarity(id, GAME_RULES_VERSION)],
+                earned: !held,
+                demoRelic: { id, heldBack: held }
+            };
+        });
+        const relics: CollectionEntry[] = pool.map((id) => {
             const banned = bans.includes(id);
             const refusal = banned ? null : relicBanRefusal(bans, id, GAME_RULES_VERSION);
             const text = relicText(id, { runRulesVersion: GAME_RULES_VERSION });
@@ -135,7 +155,9 @@ const CollectionScreen = () => {
             { id: 'honors', label: tr.s('Honors'), kicker: tr.s('Honor'), entries: honors, earnedCount: honors.filter((row) => row.earned).length },
             { id: 'cosmetics', label: tr.s('Cosmetics'), kicker: tr.s('Cosmetic'), entries: cosmetics, earnedCount: cosmetics.filter((row) => row.earned).length },
             { id: 'upgrades', label: tr.s('Upgrades'), kicker: tr.s('Permanent upgrade'), entries: upgrades, earnedCount: upgrades.filter((row) => row.earned).length },
-            { id: 'relics', label: tr.s('Relics'), kicker: tr.s('Store relic'), entries: relics, earnedCount: bans.length, badge: tr`${bans.length}/${cap} banned`, summary: tr`${bans.length} of ${cap} relics banned from the shelf. Press a relic to ban it or lift its ban; the next run you start keeps the list.` }
+            contentLock.relicBanListOpen
+                ? { id: 'relics', label: tr.s('Relics'), kicker: tr.s('Store relic'), entries: relics, earnedCount: bans.length, badge: tr`${bans.length}/${cap} banned`, summary: tr`${bans.length} of ${cap} relics banned from the shelf. Press a relic to ban it or lift its ban; the next run you start keeps the list.` }
+                : { id: 'relics', label: tr.s('Relics'), kicker: tr.s('Store relic'), entries: demoRelics, earnedCount: pool.length - heldBack.length, badge: DEMO_LOCK_COPY.relicsBadge(pool.length - heldBack.length, pool.length), summary: DEMO_LOCK_COPY.relicsSummary(heldBack.length) }
         ];
     }, [saveData]);
 
@@ -214,7 +236,8 @@ const CollectionScreen = () => {
                             {body}
                         </button>
                     ) : (
-                        <article className={styles.card} data-earned={entry.earned ? 'true' : 'false'} data-section={activeSection.id}>
+                        <article className={styles.card} data-earned={entry.earned ? 'true' : 'false'} data-held-back={entry.demoRelic ? (entry.demoRelic.heldBack ? 'true' : 'false') : undefined}
+                            data-section={activeSection.id} data-testid={entry.demoRelic ? `collection-relic-${entry.demoRelic.id}` : undefined}>
                             {body}
                         </article>
                     );

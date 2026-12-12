@@ -3,13 +3,13 @@
   "generator": "scripts/ai-repo-model.mjs",
   "repository": {
     "name": "memory-dungeon",
-    "trackedFileCount": 3887,
+    "trackedFileCount": 3889,
     "codeFileCount": 1674,
-    "exportedSymbolCount": 5491,
+    "exportedSymbolCount": 5500,
     "contentItemCount": 16,
     "mechanicCount": 111,
     "stateFieldCount": 188,
-    "relationshipCount": 15694
+    "relationshipCount": 15724
   },
   "inventory": [
     {
@@ -1437,8 +1437,8 @@
     {
       "path": "docs/product/STEAM_RELEASE_PLAN_2026-11-27.md",
       "category": "documentation",
-      "bytes": 26046,
-      "sha256": "4235aca95c9394f339f6e216f42d413168aa5034aec903eae444372b35632e35"
+      "bytes": 26843,
+      "sha256": "df77652e745466d4b0136246e71c1cf47947b56aea8561c8c3bf1590b84d76f7"
     },
     {
       "path": "docs/product/STEAM_ROLLBACK.md",
@@ -2601,8 +2601,8 @@
     {
       "path": "docs/STEAM_DEMO_CYCLE.md",
       "category": "documentation",
-      "bytes": 21422,
-      "sha256": "183385567704b03d6797d72746c8c851abf6fa6c1e418691cef1e8eea87156f4"
+      "bytes": 27085,
+      "sha256": "cc23434a0a2834dd5beb998c90bfaae56237d3f4af199210d73ef14a7eb43f7b"
     },
     {
       "path": "docs/STEAM_READINESS.md",
@@ -2692,7 +2692,7 @@
       "path": "docs/system-diagrams/README.md",
       "category": "documentation",
       "bytes": 33564,
-      "sha256": "95064db02ed40f625f1d8f31302f158931617d790ff424b5ae9f9d51716d6e8e"
+      "sha256": "93590c634e05c3bd0a3218eb708c86afaafd0aa04a5c3d846901dba31e282c5a"
     },
     {
       "path": "docs/THESIS_THE_ADDICTIVE_LOOP.md",
@@ -4177,6 +4177,12 @@
       "sha256": "a092cb6bc00d647a9db14d63dd9824d90fbae6ed5b35d3b87dff7c7646d51013"
     },
     {
+      "path": "e2e/demo-flavour.spec.ts",
+      "category": "test",
+      "bytes": 9330,
+      "sha256": "0dfe92d5e17cef93e4ebfeff7e69bef702cccacd5847fcd575ab229e3a2cbe7f"
+    },
+    {
       "path": "e2e/demo-readiness.spec.ts",
       "category": "test",
       "bytes": 6781,
@@ -4767,8 +4773,8 @@
     {
       "path": "package.json",
       "category": "configuration",
-      "bytes": 36498,
-      "sha256": "28162f213556835d2da5bf9c138359c69a0054b887c3ba459c70c391092ff996"
+      "bytes": 36581,
+      "sha256": "f424787ae5f98fc99c76cb020a9085363dc963bd53357bf297fe7a57328730e3"
     },
     {
       "path": "packages/notifications/package.json",
@@ -4875,8 +4881,14 @@
     {
       "path": "playwright.config.ts",
       "category": "configuration",
-      "bytes": 6969,
-      "sha256": "7463c96535cf8b2b256b0cc2a9f36c8d31d73ceec9838aad022208070675cd9a"
+      "bytes": 6993,
+      "sha256": "23e53ca7582b3a4fbec8919beba9c224f1a735567d5118a601a6f51d4a0e4bb7"
+    },
+    {
+      "path": "playwright.demo.config.ts",
+      "category": "configuration",
+      "bytes": 1062,
+      "sha256": "c27515567398344a9823e91becb9d88ef46b66af1a1e80704359ada5dac3cdbb"
     },
     {
       "path": "playwright.desktop.config.ts",
@@ -4959,8 +4971,8 @@
     {
       "path": "public/og-image.jpg",
       "category": "asset",
-      "bytes": 86936,
-      "sha256": "8491f60b50bd49962fbc7029dae3a764f92978c2801a5e6cdeb8a1e9b589f5ff"
+      "bytes": 86923,
+      "sha256": "20ba9fc4425a77aa71b8e7372c686d6c0b8dacc483c8197c1bdf8159d31cb0c3"
     },
     {
       "path": "public/privacy.html",
@@ -5859,8 +5871,8 @@
     {
       "path": "scripts/i18n/sources.json",
       "category": "script",
-      "bytes": 263129,
-      "sha256": "a1a3e539eed6998f5de1565a973f0cdf71907a28e117de89b726b0cb294cfaa1"
+      "bytes": 263933,
+      "sha256": "00cb72efbfbc4914ab62afabe5017b71c0496c283110f82fc8d918744f8dacf8"
     },
     {
       "path": "scripts/mechanic-accountability.ts",
@@ -6423,8 +6435,8 @@
     {
       "path": "scripts/steam-depot.mjs",
       "category": "script",
-      "bytes": 11357,
-      "sha256": "f51847bd3ee99c9d83995d2496e424a90705f8cb4eabfc86fc38bf1821935b2e"
+      "bytes": 11732,
+      "sha256": "3d8150cd725827e215bc62087a9d24ad09f40b19e6a7100cf3d31b81b50925e1"
     },
     {
       "path": "scripts/steam-partner-config.ts",
@@ -6513,44 +6525,44 @@
     {
       "path": "src/locales/de.json",
       "category": "source",
-      "bytes": 419606,
-      "sha256": "ba48d824fdc9e29d761db16aa463e4375f59cb363b9d45839f2233047bc322a0"
+      "bytes": 421028,
+      "sha256": "b1d0f69eeeadcafa923023fe70f9d5010cc1d64a2e37b5dd137931d7d2d8b361"
     },
     {
       "path": "src/locales/en.json",
       "category": "source",
-      "bytes": 386883,
-      "sha256": "6a51185f8e98e7a625afb09cd7d45cdeb1db38c258eef32ee1df3bdb6cf04566"
+      "bytes": 388185,
+      "sha256": "b9eae64d971d82248c1410db9c7d863912880df3730fc01746281e0003650bb7"
     },
     {
       "path": "src/locales/es.json",
       "category": "source",
-      "bytes": 421812,
-      "sha256": "d54d6b21c749b0e2e27e1d5d2baa30f177d3372c5edf67d77b14989fdf3ae5a7"
+      "bytes": 423253,
+      "sha256": "6bea562879002c1a5bbbe8fc90283c5ca6f5fe2fb971e31ee40ac4560022bed0"
     },
     {
       "path": "src/locales/fr.json",
       "category": "source",
-      "bytes": 431256,
-      "sha256": "25344154ba9f21359ea212cdafa992e66904ea5bcdafb60b92f655afe81dcaab"
+      "bytes": 432676,
+      "sha256": "7c5a3ca53e6a5cb41e2bb90539ee888f150637e3e66dd91e7b111f0610fc3abd"
     },
     {
       "path": "src/locales/pt-BR.json",
       "category": "source",
-      "bytes": 419835,
-      "sha256": "d42e0ae9a7dc1155d62b135f3eaad0ca67097aa8c12778e0fb425ff48e5aaa26"
+      "bytes": 421246,
+      "sha256": "038bc423edce254148984ded08dd9b553bd9e5ac206e2b0f8fc9c76fbe22af8d"
     },
     {
       "path": "src/locales/ru.json",
       "category": "source",
-      "bytes": 557801,
-      "sha256": "c43f561447281d99d638be34af383851083b41543c921977481ed59a29b27ac8"
+      "bytes": 559714,
+      "sha256": "649c8caa96c47095d9cd43b177a33c465e0614a5ac86e62ef05137d3659f0135"
     },
     {
       "path": "src/locales/zh-Hans.json",
       "category": "source",
-      "bytes": 384464,
-      "sha256": "78a9fca9821882a87aea7942aa9f21915af3828cb8fe4f4ada66b91d3eb04992"
+      "bytes": 385819,
+      "sha256": "0682017b72388bed3f17df33e9529e49ab378e8f4a61635b2be3202ab8766b85"
     },
     {
       "path": "src/main/app-protocol.test.ts",
@@ -6567,14 +6579,14 @@
     {
       "path": "src/main/build-identity.test.ts",
       "category": "test",
-      "bytes": 3642,
-      "sha256": "3e80de86d82575ea5701264323c096761a26e464f3118d0a2e4f0e8f762a671c"
+      "bytes": 4317,
+      "sha256": "6cfb642d260006b1b60ed1bf0635de4c80e527ddf2d93a39fb8d44c69e69e4c6"
     },
     {
       "path": "src/main/build-identity.ts",
       "category": "source",
-      "bytes": 3477,
-      "sha256": "491ea930a9ce99fe739dfd8c32781b7a8711123721f5b1845f8ee73d6a76db4b"
+      "bytes": 4296,
+      "sha256": "242485b6fbcc6700ac12be41375ddba24acd5a5a24764a288a24f151cc57a245"
     },
     {
       "path": "src/main/crash-log.test.ts",
@@ -6747,14 +6759,14 @@
     {
       "path": "src/main/steam-leaderboards.ts",
       "category": "source",
-      "bytes": 10094,
-      "sha256": "c561ffb5119898b1073ebdfb0434487930457c5f6dea3e346c454ee9610f158a"
+      "bytes": 10327,
+      "sha256": "58346e7cec7f4ff127707727bd43a9e9329abef011911333bed8f4082da16146"
     },
     {
       "path": "src/main/steam.test.ts",
       "category": "test",
-      "bytes": 25423,
-      "sha256": "10a14d122ba6a9a855b4f59584e72a4861c208a2529497c807b1e812cef623b8"
+      "bytes": 25844,
+      "sha256": "02962de979cd28b92076adb28969d326e6c0d54d5571ed5141ed7da8b58ebf1b"
     },
     {
       "path": "src/main/steam.ts",
@@ -12753,8 +12765,8 @@
     {
       "path": "src/renderer/components/ChooseYourPathScreen.module.css",
       "category": "source",
-      "bytes": 25919,
-      "sha256": "a50af5da753ffb6c2d380ca3a89b47e347fa85cad50cbf6fc3b215a8cbbee2fe"
+      "bytes": 26204,
+      "sha256": "da06f0604c956fc7baa4130d86f86677943a460fb526e7a0e41f816ed22a2ec7"
     },
     {
       "path": "src/renderer/components/ChooseYourPathScreen.test.tsx",
@@ -12765,8 +12777,8 @@
     {
       "path": "src/renderer/components/ChooseYourPathScreen.tsx",
       "category": "source",
-      "bytes": 42205,
-      "sha256": "d6d0f3e3dd0efab5e8b4ffa948e4d2864bd2a4d46f7edbeb2e12ec74d084f00c"
+      "bytes": 44349,
+      "sha256": "e91c6d409a545500a81bf98abd184d34cf7258f2e38fe2c0260ed2f4adb82223"
     },
     {
       "path": "src/renderer/components/CodexScreen.module.css",
@@ -12813,8 +12825,8 @@
     {
       "path": "src/renderer/components/CollectionScreen.tsx",
       "category": "source",
-      "bytes": 12111,
-      "sha256": "dfe34b22ab6b0d1ac371aff5f3ce4edccf052d77298f9124208b9dc9dc2dcf0a"
+      "bytes": 13792,
+      "sha256": "02eb699ec9ab69281587237d0f0458b6030d886076b82d7b96aad4bdf5adcbdf"
     },
     {
       "path": "src/renderer/components/ColossusCard.module.css",
@@ -13269,8 +13281,8 @@
     {
       "path": "src/renderer/components/GlobalRecord.tsx",
       "category": "source",
-      "bytes": 10629,
-      "sha256": "1cea9e8a755f551e8a6b10bb00e866de6cff1710dfb99cd673df1188fdd1c38a"
+      "bytes": 11024,
+      "sha256": "c714e652de7d1564c528f87ed344c9b9d45f66c39b4dc68b0207b9a0f433a2f8"
     },
     {
       "path": "src/renderer/components/goldRain.test.ts",
@@ -15501,8 +15513,8 @@
     {
       "path": "src/renderer/copy/fullGameLedgerCopy.ts",
       "category": "source",
-      "bytes": 844,
-      "sha256": "0c50c021e4687e994fa724415f23fbae45ff30c012fdd7bdd90b72af9fc47483"
+      "bytes": 2333,
+      "sha256": "c3df0f4b5941e7323e644a8e0f96c0e4f32f903bfcccefac5bf9105a4da824f6"
     },
     {
       "path": "src/renderer/copy/gameOverScreen.test.ts",
@@ -16845,8 +16857,8 @@
     {
       "path": "src/renderer/store/runStartState.ts",
       "category": "source",
-      "bytes": 9504,
-      "sha256": "57966da728977d5dabb46baa84ab2e8cba1d8831b7313ddc36b2dc57fb452518"
+      "bytes": 9794,
+      "sha256": "f0eebae0f6b5ceb7d34a4457938f773be13fa1a130e2d4b3c15a3751a7020449"
     },
     {
       "path": "src/renderer/store/runSurfaceState.test.ts",
@@ -16977,14 +16989,14 @@
     {
       "path": "src/renderer/store/useAppStore.test.ts",
       "category": "test",
-      "bytes": 53886,
-      "sha256": "118b3318fbaa3797653993ed2277b10aa853cce2414ef88c8826ab826b003b98"
+      "bytes": 55973,
+      "sha256": "28ddb2f93a20e4c6cec7023a7ad9b354986f3e568e21034f755a6283591227ef"
     },
     {
       "path": "src/renderer/store/useAppStore.ts",
       "category": "source",
-      "bytes": 48439,
-      "sha256": "c1542e8c56fd42aed306620c88d2a1ea7183150a274ead737d01d8ea9d09da9f"
+      "bytes": 48853,
+      "sha256": "8ba7aefa8a736866e4b5bdcb0b1a2e84199c8d9be7c87c9f98d936d2c8300a1f"
     },
     {
       "path": "src/renderer/styles/App.module.css",
@@ -17847,20 +17859,20 @@
     {
       "path": "src/shared/content-lock-state.ts",
       "category": "source",
-      "bytes": 2302,
-      "sha256": "19a16cc88575d40bb5f1c28d4b5b962dd3ff6a67ca04743215072a2160bc18c9"
+      "bytes": 4181,
+      "sha256": "37f4430da091da0fc1f32a8ba66bf83c425381b1eb87802e110d834e08660e99"
     },
     {
       "path": "src/shared/content-lock.test.ts",
       "category": "test",
-      "bytes": 5350,
-      "sha256": "e818f6017bdfd1b9cb14fa5087367554647cdb2d3c1d59a0715bd44e7979c05a"
+      "bytes": 11240,
+      "sha256": "ea27a04f8c9f90802b2f9e980e9dd35d58f1f81e70602fb270d994015254c7a3"
     },
     {
       "path": "src/shared/content-lock.ts",
       "category": "source",
-      "bytes": 3174,
-      "sha256": "4c029d0678d3bbdad7da3f09c7b48928ab04aeb40f11dae95e776f29278c2ccd"
+      "bytes": 4722,
+      "sha256": "5313e0698e02c7fce60355f2d178fc4f15a0fea57a6748b3a7d04e0e5c45ba92"
     },
     {
       "path": "src/shared/content-security-policy.test.ts",
@@ -19863,8 +19875,8 @@
     {
       "path": "src/shared/run-creation-rules.ts",
       "category": "source",
-      "bytes": 13229,
-      "sha256": "aff8bb07dd9c550551b85e906431b4b294148c9d1dad5837fcb70bed59ff96da"
+      "bytes": 13538,
+      "sha256": "4d4bfc437e6be65dee66578137e34637bebd4dfe74f67165859b80bd223d8c43"
     },
     {
       "path": "src/shared/run-death-cause.test.ts",
@@ -23384,7 +23396,7 @@
       "path": "src/main/build-identity.test.ts",
       "layer": "main",
       "role": "test",
-      "lineCount": 74,
+      "lineCount": 81,
       "imports": [
         "file:src/main/build-identity.ts"
       ],
@@ -23396,7 +23408,7 @@
       "path": "src/main/build-identity.ts",
       "layer": "main",
       "role": "production",
-      "lineCount": 67,
+      "lineCount": 81,
       "imports": [
         "file:src/main/steam-app-id.ts",
         "file:src/shared/content-lock-state.ts"
@@ -23878,7 +23890,7 @@
       "path": "src/main/steam-leaderboards.ts",
       "layer": "main",
       "role": "production",
-      "lineCount": 227,
+      "lineCount": 230,
       "imports": [
         "file:src/shared/contracts.ts",
         "file:src/shared/daily-seed.ts",
@@ -23899,7 +23911,7 @@
       "path": "src/main/steam.test.ts",
       "layer": "main",
       "role": "test",
-      "lineCount": 535,
+      "lineCount": 542,
       "imports": [
         "file:src/main/steam.ts"
       ],
@@ -29834,7 +29846,7 @@
       "path": "src/renderer/components/ChooseYourPathScreen.tsx",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 769,
+      "lineCount": 791,
       "imports": [
         "file:src/renderer/assets/ui/index.ts",
         "file:src/renderer/assets/ui/modeArt.ts",
@@ -29844,12 +29856,14 @@
         "file:src/renderer/components/StoreRelicArt.tsx",
         "file:src/renderer/copy/componentProse.ts",
         "file:src/renderer/copy/dailySeedCopy.ts",
+        "file:src/renderer/copy/fullGameLedgerCopy.ts",
         "file:src/renderer/copy/passAndPlay.ts",
         "file:src/renderer/copy/screenCopy.ts",
         "file:src/renderer/hooks/useEscapeLeaves.ts",
         "file:src/renderer/store/useAppStore.ts",
         "file:src/shared/challenge-progression.ts",
         "file:src/shared/classic-run-setup.ts",
+        "file:src/shared/content-lock-state.ts",
         "file:src/shared/contracts.ts",
         "file:src/shared/daily-seed.ts",
         "file:src/shared/depth-rules.ts",
@@ -29970,15 +29984,17 @@
       "path": "src/renderer/components/CollectionScreen.tsx",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 231,
+      "lineCount": 254,
       "imports": [
         "file:src/renderer/audio/uiSfx.ts",
         "file:src/renderer/copy/collectionStorageNote.ts",
         "file:src/renderer/copy/emphasis.tsx",
+        "file:src/renderer/copy/fullGameLedgerCopy.ts",
         "file:src/renderer/desktop-client.ts",
         "file:src/renderer/store/useAppStore.ts",
         "file:src/renderer/ui/index.ts",
         "file:src/shared/achievements.ts",
+        "file:src/shared/content-lock-state.ts",
         "file:src/shared/contracts.ts",
         "file:src/shared/cosmetics.ts",
         "file:src/shared/feat-unlocks.ts",
@@ -31346,13 +31362,14 @@
       "path": "src/renderer/components/GlobalRecord.tsx",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 181,
+      "lineCount": 186,
       "imports": [
         "file:src/renderer/components/OverlayModal.tsx",
         "file:src/renderer/copy/screenCopy.ts",
         "file:src/renderer/desktop-client.ts",
         "file:src/renderer/hooks/useGamepadNavigation.ts",
         "file:src/renderer/records/globalRecord.ts",
+        "file:src/shared/content-lock-state.ts",
         "file:src/shared/contracts.ts"
       ],
       "exports": [
@@ -37931,12 +37948,13 @@
       "path": "src/renderer/copy/fullGameLedgerCopy.ts",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 16,
+      "lineCount": 36,
       "imports": [
         "file:src/shared/content-lock-state.ts",
         "file:src/shared/i18n.ts"
       ],
       "exports": [
+        "symbol:src/renderer/copy/fullGameLedgerCopy.ts#DEMO_LOCK_COPY",
         "symbol:src/renderer/copy/fullGameLedgerCopy.ts#FULL_GAME_LEDGER_COPY",
         "symbol:src/renderer/copy/fullGameLedgerCopy.ts#fullGameLedgerLine"
       ],
@@ -41657,11 +41675,12 @@
       "path": "src/renderer/store/runStartState.ts",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 224,
+      "lineCount": 229,
       "imports": [
         "file:src/renderer/store/runSurfaceState.ts",
         "file:src/renderer/testPace.ts",
         "file:src/shared/classic-run-setup.ts",
+        "file:src/shared/content-lock-state.ts",
         "file:src/shared/contracts.ts",
         "file:src/shared/daily-seed.ts",
         "file:src/shared/descent-pace-rules.ts",
@@ -42091,7 +42110,7 @@
       "path": "src/renderer/store/useAppStore.test.ts",
       "layer": "renderer",
       "role": "test",
-      "lineCount": 1270,
+      "lineCount": 1313,
       "imports": [
         "file:src/renderer/store/matchScorePop.ts",
         "file:src/renderer/store/playtestAnswerHooks.ts",
@@ -42101,11 +42120,14 @@
         "file:src/shared/board-generation.ts",
         "file:src/shared/chain-tier-rules.ts",
         "file:src/shared/classic-run-setup.ts",
+        "file:src/shared/content-lock-state.ts",
+        "file:src/shared/content-lock.ts",
         "file:src/shared/contracts.ts",
         "file:src/shared/game-core.ts",
         "file:src/shared/memorize-skip-reward-rules.ts",
         "file:src/shared/playable-path-fixtures.ts",
         "file:src/shared/realm-weather-rules.ts",
+        "file:src/shared/relic-ban-rules.ts",
         "file:src/shared/replay-record.ts",
         "file:src/shared/save-data.ts",
         "file:src/shared/scoring-rules.ts",
@@ -42120,7 +42142,7 @@
       "path": "src/renderer/store/useAppStore.ts",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 1200,
+      "lineCount": 1205,
       "imports": [
         "file:src/renderer/audio/gameSfx.ts",
         "file:src/renderer/audio/uiSfx.ts",
@@ -42163,6 +42185,7 @@
         "file:src/shared/carve-rules.ts",
         "file:src/shared/chain-tier-rules.ts",
         "file:src/shared/combo-cash-in-rules.ts",
+        "file:src/shared/content-lock-state.ts",
         "file:src/shared/contracts.ts",
         "file:src/shared/crucible-rules.ts",
         "file:src/shared/daily-seed.ts",
@@ -44840,7 +44863,7 @@
       "path": "src/shared/content-lock-state.ts",
       "layer": "shared",
       "role": "production",
-      "lineCount": 57,
+      "lineCount": 93,
       "imports": [
         "file:src/shared/contracts.ts"
       ],
@@ -44853,10 +44876,14 @@
         "symbol:src/shared/content-lock-state.ts#getActiveContentLock",
         "symbol:src/shared/content-lock-state.ts#isDemoBuild",
         "symbol:src/shared/content-lock-state.ts#isModeAvailableInBuild",
+        "symbol:src/shared/content-lock-state.ts#isStartingKitInBuild",
+        "symbol:src/shared/content-lock-state.ts#relicBansForBuild",
         "symbol:src/shared/content-lock-state.ts#resolveBuildFlavour",
-        "symbol:src/shared/content-lock-state.ts#setActiveContentLock"
+        "symbol:src/shared/content-lock-state.ts#setActiveContentLock",
+        "symbol:src/shared/content-lock-state.ts#startingKitForBuild"
       ],
       "testedBy": [
+        "file:src/renderer/store/useAppStore.test.ts",
         "file:src/shared/content-lock.test.ts"
       ]
     },
@@ -44865,14 +44892,18 @@
       "path": "src/shared/content-lock.test.ts",
       "layer": "shared",
       "role": "test",
-      "lineCount": 112,
+      "lineCount": 201,
       "imports": [
         "file:src/renderer/copy/fullGameLedgerCopy.ts",
         "file:src/shared/content-lock-state.ts",
         "file:src/shared/content-lock.ts",
         "file:src/shared/contracts.ts",
         "file:src/shared/floor-mutator-schedule.ts",
-        "file:src/shared/run-mode-catalog.ts"
+        "file:src/shared/relic-ban-rules.ts",
+        "file:src/shared/run-creation-rules.ts",
+        "file:src/shared/run-from-share-key.ts",
+        "file:src/shared/run-mode-catalog.ts",
+        "file:src/shared/starting-kit-rules.ts"
       ],
       "exports": [],
       "testedBy": []
@@ -44882,7 +44913,7 @@
       "path": "src/shared/content-lock.ts",
       "layer": "shared",
       "role": "production",
-      "lineCount": 78,
+      "lineCount": 117,
       "imports": [
         "file:src/shared/content-lock-state.ts",
         "file:src/shared/contracts.ts"
@@ -44892,9 +44923,11 @@
         "symbol:src/shared/content-lock.ts#BuildFlavour",
         "symbol:src/shared/content-lock.ts#ContentLock",
         "symbol:src/shared/content-lock.ts#createContentLock",
+        "symbol:src/shared/content-lock.ts#DEMO_HELD_BACK_RELIC_IDS",
         "symbol:src/shared/content-lock.ts#DEMO_MODE_IDS",
         "symbol:src/shared/content-lock.ts#DEMO_MUTATOR_CYCLE_FLOORS",
         "symbol:src/shared/content-lock.ts#DEMO_MUTATOR_IDS",
+        "symbol:src/shared/content-lock.ts#DEMO_STARTING_KIT_IDS",
         "symbol:src/shared/content-lock.ts#filterMutatorsByContentLock",
         "symbol:src/shared/content-lock.ts#FULL_GAME_LEDGER",
         "symbol:src/shared/content-lock.ts#FullGameLedgerId",
@@ -44903,10 +44936,14 @@
         "symbol:src/shared/content-lock.ts#getFullGameLedger",
         "symbol:src/shared/content-lock.ts#isDemoBuild",
         "symbol:src/shared/content-lock.ts#isModeAvailableInBuild",
+        "symbol:src/shared/content-lock.ts#isStartingKitInBuild",
+        "symbol:src/shared/content-lock.ts#relicBansForBuild",
         "symbol:src/shared/content-lock.ts#resolveBuildFlavour",
-        "symbol:src/shared/content-lock.ts#setActiveContentLock"
+        "symbol:src/shared/content-lock.ts#setActiveContentLock",
+        "symbol:src/shared/content-lock.ts#startingKitForBuild"
       ],
       "testedBy": [
+        "file:src/renderer/store/useAppStore.test.ts",
         "file:src/shared/content-lock.test.ts"
       ]
     },
@@ -51659,6 +51696,8 @@
         "symbol:src/shared/relic-ban-rules.ts#toggleRelicBan"
       ],
       "testedBy": [
+        "file:src/renderer/store/useAppStore.test.ts",
+        "file:src/shared/content-lock.test.ts",
         "file:src/shared/relic-ban-rules.test.ts",
         "file:src/shared/run-soak.test.ts"
       ]
@@ -52807,7 +52846,7 @@
       "path": "src/shared/run-creation-rules.ts",
       "layer": "shared",
       "role": "production",
-      "lineCount": 283,
+      "lineCount": 286,
       "imports": [
         "file:src/shared/board-build-rules.ts",
         "file:src/shared/board-tile-generation-rules.ts",
@@ -52839,6 +52878,7 @@
         "file:src/renderer/store/playingTilePressResultApplier.test.ts",
         "file:src/shared/achievement-reachability.test.ts",
         "file:src/shared/classic-run-setup.test.ts",
+        "file:src/shared/content-lock.test.ts",
         "file:src/shared/descent-length-rules.test.ts",
         "file:src/shared/elemental-encounter-goals.test.ts",
         "file:src/shared/floor-curio-greeting-rules.test.ts",
@@ -52941,6 +52981,7 @@
         "symbol:src/shared/run-from-share-key.ts#createRunFromShareKey"
       ],
       "testedBy": [
+        "file:src/shared/content-lock.test.ts",
         "file:src/shared/daily-seed.test.ts",
         "file:src/shared/depth-rules.test.ts",
         "file:src/shared/elemental-encounter-goals.test.ts",
@@ -54944,6 +54985,7 @@
         "symbol:src/shared/starting-kit-rules.ts#StartingKitShape"
       ],
       "testedBy": [
+        "file:src/shared/content-lock.test.ts",
         "file:src/shared/starting-kit-rules.test.ts"
       ]
     },
@@ -57044,7 +57086,7 @@
       "kind": "value",
       "file": "src/main/build-identity.ts",
       "line": 49,
-      "endLine": 66
+      "endLine": 80
     },
     {
       "id": "symbol:src/main/build-identity.ts#mainBuildFlavour",
@@ -57483,8 +57525,8 @@
       "name": "createSteamLeaderboards",
       "kind": "value",
       "file": "src/main/steam-leaderboards.ts",
-      "line": 92,
-      "endLine": 226
+      "line": 93,
+      "endLine": 229
     },
     {
       "id": "symbol:src/main/steam-leaderboards.ts#STEAM_LEADERBOARD_CACHE_MS",
@@ -57516,15 +57558,15 @@
       "kind": "interface",
       "file": "src/main/steam-leaderboards.ts",
       "line": 72,
-      "endLine": 82
+      "endLine": 83
     },
     {
       "id": "symbol:src/main/steam-leaderboards.ts#SteamLeaderboardsOptions",
       "name": "SteamLeaderboardsOptions",
       "kind": "interface",
       "file": "src/main/steam-leaderboards.ts",
-      "line": 84,
-      "endLine": 90
+      "line": 85,
+      "endLine": 91
     },
     {
       "id": "symbol:src/main/steam.ts#createSteamAdapter",
@@ -63075,8 +63117,8 @@
       "name": "default",
       "kind": "ExportAssignment",
       "file": "src/renderer/components/ChooseYourPathScreen.tsx",
-      "line": 768,
-      "endLine": 768
+      "line": 790,
+      "endLine": 790
     },
     {
       "id": "symbol:src/renderer/components/CodexScreen.tsx#default",
@@ -63163,8 +63205,8 @@
       "name": "default",
       "kind": "ExportAssignment",
       "file": "src/renderer/components/CollectionScreen.tsx",
-      "line": 230,
-      "endLine": 230
+      "line": 253,
+      "endLine": 253
     },
     {
       "id": "symbol:src/renderer/components/ColossusCard.tsx#ColossusCard",
@@ -64019,16 +64061,16 @@
       "name": "GlobalRecordBadge",
       "kind": "value",
       "file": "src/renderer/components/GlobalRecord.tsx",
-      "line": 59,
-      "endLine": 63
+      "line": 60,
+      "endLine": 66
     },
     {
       "id": "symbol:src/renderer/components/GlobalRecord.tsx#GlobalRecordResult",
       "name": "GlobalRecordResult",
       "kind": "value",
       "file": "src/renderer/components/GlobalRecord.tsx",
-      "line": 125,
-      "endLine": 180
+      "line": 128,
+      "endLine": 185
     },
     {
       "id": "symbol:src/renderer/components/goldRain.ts#buildGoldRain",
@@ -71711,20 +71753,28 @@
       "endLine": 40
     },
     {
+      "id": "symbol:src/renderer/copy/fullGameLedgerCopy.ts#DEMO_LOCK_COPY",
+      "name": "DEMO_LOCK_COPY",
+      "kind": "value",
+      "file": "src/renderer/copy/fullGameLedgerCopy.ts",
+      "line": 22,
+      "endLine": 35
+    },
+    {
       "id": "symbol:src/renderer/copy/fullGameLedgerCopy.ts#FULL_GAME_LEDGER_COPY",
       "name": "FULL_GAME_LEDGER_COPY",
       "kind": "value",
       "file": "src/renderer/copy/fullGameLedgerCopy.ts",
       "line": 9,
-      "endLine": 13
+      "endLine": 17
     },
     {
       "id": "symbol:src/renderer/copy/fullGameLedgerCopy.ts#fullGameLedgerLine",
       "name": "fullGameLedgerLine",
       "kind": "value",
       "file": "src/renderer/copy/fullGameLedgerCopy.ts",
-      "line": 15,
-      "endLine": 15
+      "line": 19,
+      "endLine": 19
     },
     {
       "id": "symbol:src/renderer/copy/gameOverScreen.ts#achievementsNote",
@@ -75579,56 +75629,56 @@
       "name": "createRestartRun",
       "kind": "value",
       "file": "src/renderer/store/runStartState.ts",
-      "line": 166,
-      "endLine": 170
+      "line": 171,
+      "endLine": 175
     },
     {
       "id": "symbol:src/renderer/store/runStartState.ts#createRunStartPlan",
       "name": "createRunStartPlan",
       "kind": "value",
       "file": "src/renderer/store/runStartState.ts",
-      "line": 74,
-      "endLine": 163
+      "line": 75,
+      "endLine": 168
     },
     {
       "id": "symbol:src/renderer/store/runStartState.ts#createRunStartStatePatch",
       "name": "createRunStartStatePatch",
       "kind": "value",
       "file": "src/renderer/store/runStartState.ts",
-      "line": 28,
-      "endLine": 34
+      "line": 29,
+      "endLine": 35
     },
     {
       "id": "symbol:src/renderer/store/runStartState.ts#createRunStartTelemetryPayload",
       "name": "createRunStartTelemetryPayload",
       "kind": "value",
       "file": "src/renderer/store/runStartState.ts",
-      "line": 36,
-      "endLine": 45
+      "line": 37,
+      "endLine": 46
     },
     {
       "id": "symbol:src/renderer/store/runStartState.ts#RunStartRequest",
       "name": "RunStartRequest",
       "kind": "type",
       "file": "src/renderer/store/runStartState.ts",
-      "line": 61,
-      "endLine": 66
+      "line": 62,
+      "endLine": 67
     },
     {
       "id": "symbol:src/renderer/store/runStartState.ts#RunStartStatePatch",
       "name": "RunStartStatePatch",
       "kind": "interface",
       "file": "src/renderer/store/runStartState.ts",
-      "line": 21,
-      "endLine": 26
+      "line": 22,
+      "endLine": 27
     },
     {
       "id": "symbol:src/renderer/store/runStartState.ts#RunStartTelemetryExtra",
       "name": "RunStartTelemetryExtra",
       "kind": "type",
       "file": "src/renderer/store/runStartState.ts",
-      "line": 19,
-      "endLine": 19
+      "line": 20,
+      "endLine": 20
     },
     {
       "id": "symbol:src/renderer/store/runSurfaceState.ts#canPauseRunSurface",
@@ -76123,24 +76173,24 @@
       "name": "installRunPutDownTriggers",
       "kind": "value",
       "file": "src/renderer/store/useAppStore.ts",
-      "line": 1183,
-      "endLine": 1195
+      "line": 1188,
+      "endLine": 1200
     },
     {
       "id": "symbol:src/renderer/store/useAppStore.ts#putTheRunDown",
       "name": "putTheRunDown",
       "kind": "value",
       "file": "src/renderer/store/useAppStore.ts",
-      "line": 1161,
-      "endLine": 1174
+      "line": 1166,
+      "endLine": 1179
     },
     {
       "id": "symbol:src/renderer/store/useAppStore.ts#useAppStore",
       "name": "useAppStore",
       "kind": "value",
       "file": "src/renderer/store/useAppStore.ts",
-      "line": 313,
-      "endLine": 1096
+      "line": 314,
+      "endLine": 1101
     },
     {
       "id": "symbol:src/renderer/styles/theme.ts#applyHighContrastToDocument",
@@ -80339,24 +80389,24 @@
       "name": "ContentLock",
       "kind": "interface",
       "file": "src/shared/content-lock-state.ts",
-      "line": 18,
-      "endLine": 27
+      "line": 25,
+      "endLine": 45
     },
     {
       "id": "symbol:src/shared/content-lock-state.ts#filterMutatorsByContentLock",
       "name": "filterMutatorsByContentLock",
       "kind": "value",
       "file": "src/shared/content-lock-state.ts",
-      "line": 55,
-      "endLine": 56
+      "line": 77,
+      "endLine": 78
     },
     {
       "id": "symbol:src/shared/content-lock-state.ts#FULL_CONTENT_LOCK",
       "name": "FULL_CONTENT_LOCK",
       "kind": "value",
       "file": "src/shared/content-lock-state.ts",
-      "line": 29,
-      "endLine": 35
+      "line": 47,
+      "endLine": 57
     },
     {
       "id": "symbol:src/shared/content-lock-state.ts#FullGameLedgerId",
@@ -80364,183 +80414,247 @@
       "kind": "type",
       "file": "src/shared/content-lock-state.ts",
       "line": 16,
-      "endLine": 16
+      "endLine": 23
     },
     {
       "id": "symbol:src/shared/content-lock-state.ts#getActiveContentLock",
       "name": "getActiveContentLock",
       "kind": "value",
       "file": "src/shared/content-lock-state.ts",
-      "line": 47,
-      "endLine": 47
+      "line": 69,
+      "endLine": 69
     },
     {
       "id": "symbol:src/shared/content-lock-state.ts#isDemoBuild",
       "name": "isDemoBuild",
       "kind": "value",
       "file": "src/shared/content-lock-state.ts",
-      "line": 49,
-      "endLine": 49
+      "line": 71,
+      "endLine": 71
     },
     {
       "id": "symbol:src/shared/content-lock-state.ts#isModeAvailableInBuild",
       "name": "isModeAvailableInBuild",
       "kind": "value",
       "file": "src/shared/content-lock-state.ts",
-      "line": 51,
-      "endLine": 52
+      "line": 73,
+      "endLine": 74
+    },
+    {
+      "id": "symbol:src/shared/content-lock-state.ts#isStartingKitInBuild",
+      "name": "isStartingKitInBuild",
+      "kind": "value",
+      "file": "src/shared/content-lock-state.ts",
+      "line": 80,
+      "endLine": 81
+    },
+    {
+      "id": "symbol:src/shared/content-lock-state.ts#relicBansForBuild",
+      "name": "relicBansForBuild",
+      "kind": "value",
+      "file": "src/shared/content-lock-state.ts",
+      "line": 91,
+      "endLine": 92
     },
     {
       "id": "symbol:src/shared/content-lock-state.ts#resolveBuildFlavour",
       "name": "resolveBuildFlavour",
       "kind": "value",
       "file": "src/shared/content-lock-state.ts",
-      "line": 37,
-      "endLine": 38
+      "line": 59,
+      "endLine": 60
     },
     {
       "id": "symbol:src/shared/content-lock-state.ts#setActiveContentLock",
       "name": "setActiveContentLock",
       "kind": "value",
       "file": "src/shared/content-lock-state.ts",
-      "line": 43,
-      "endLine": 45
+      "line": 65,
+      "endLine": 67
+    },
+    {
+      "id": "symbol:src/shared/content-lock-state.ts#startingKitForBuild",
+      "name": "startingKitForBuild",
+      "kind": "value",
+      "file": "src/shared/content-lock-state.ts",
+      "line": 84,
+      "endLine": 85
     },
     {
       "id": "symbol:src/shared/content-lock.ts#activateContentLockFromEnv",
       "name": "activateContentLockFromEnv",
       "kind": "value",
       "file": "src/shared/content-lock.ts",
-      "line": 73,
-      "endLine": 77
+      "line": 112,
+      "endLine": 116
     },
     {
       "id": "symbol:src/shared/content-lock.ts#BuildFlavour",
       "name": "BuildFlavour",
       "kind": "ExportSpecifier",
       "file": "src/shared/content-lock.ts",
-      "line": 27,
-      "endLine": 27
+      "line": 31,
+      "endLine": 31
     },
     {
       "id": "symbol:src/shared/content-lock.ts#ContentLock",
       "name": "ContentLock",
       "kind": "ExportSpecifier",
       "file": "src/shared/content-lock.ts",
-      "line": 27,
-      "endLine": 27
+      "line": 31,
+      "endLine": 31
     },
     {
       "id": "symbol:src/shared/content-lock.ts#createContentLock",
       "name": "createContentLock",
       "kind": "value",
       "file": "src/shared/content-lock.ts",
-      "line": 61,
-      "endLine": 70
+      "line": 96,
+      "endLine": 109
+    },
+    {
+      "id": "symbol:src/shared/content-lock.ts#DEMO_HELD_BACK_RELIC_IDS",
+      "name": "DEMO_HELD_BACK_RELIC_IDS",
+      "kind": "value",
+      "file": "src/shared/content-lock.ts",
+      "line": 79,
+      "endLine": 89
     },
     {
       "id": "symbol:src/shared/content-lock.ts#DEMO_MODE_IDS",
       "name": "DEMO_MODE_IDS",
       "kind": "value",
       "file": "src/shared/content-lock.ts",
-      "line": 37,
-      "endLine": 37
+      "line": 44,
+      "endLine": 44
     },
     {
       "id": "symbol:src/shared/content-lock.ts#DEMO_MUTATOR_CYCLE_FLOORS",
       "name": "DEMO_MUTATOR_CYCLE_FLOORS",
       "kind": "value",
       "file": "src/shared/content-lock.ts",
-      "line": 40,
-      "endLine": 40
+      "line": 47,
+      "endLine": 47
     },
     {
       "id": "symbol:src/shared/content-lock.ts#DEMO_MUTATOR_IDS",
       "name": "DEMO_MUTATOR_IDS",
       "kind": "value",
       "file": "src/shared/content-lock.ts",
-      "line": 43,
-      "endLine": 48
+      "line": 50,
+      "endLine": 55
+    },
+    {
+      "id": "symbol:src/shared/content-lock.ts#DEMO_STARTING_KIT_IDS",
+      "name": "DEMO_STARTING_KIT_IDS",
+      "kind": "value",
+      "file": "src/shared/content-lock.ts",
+      "line": 72,
+      "endLine": 72
     },
     {
       "id": "symbol:src/shared/content-lock.ts#filterMutatorsByContentLock",
       "name": "filterMutatorsByContentLock",
       "kind": "ExportSpecifier",
       "file": "src/shared/content-lock.ts",
-      "line": 29,
-      "endLine": 29
+      "line": 33,
+      "endLine": 33
     },
     {
       "id": "symbol:src/shared/content-lock.ts#FULL_GAME_LEDGER",
       "name": "FULL_GAME_LEDGER",
       "kind": "value",
       "file": "src/shared/content-lock.ts",
-      "line": 54,
-      "endLine": 54
+      "line": 61,
+      "endLine": 69
     },
     {
       "id": "symbol:src/shared/content-lock.ts#FullGameLedgerId",
       "name": "FullGameLedgerId",
       "kind": "ExportSpecifier",
       "file": "src/shared/content-lock.ts",
-      "line": 27,
-      "endLine": 27
+      "line": 31,
+      "endLine": 31
     },
     {
       "id": "symbol:src/shared/content-lock.ts#getActiveContentLock",
       "name": "getActiveContentLock",
       "kind": "ExportSpecifier",
       "file": "src/shared/content-lock.ts",
-      "line": 30,
-      "endLine": 30
+      "line": 34,
+      "endLine": 34
     },
     {
       "id": "symbol:src/shared/content-lock.ts#getDemoMutatorPool",
       "name": "getDemoMutatorPool",
       "kind": "value",
       "file": "src/shared/content-lock.ts",
-      "line": 57,
-      "endLine": 57
+      "line": 92,
+      "endLine": 92
     },
     {
       "id": "symbol:src/shared/content-lock.ts#getFullGameLedger",
       "name": "getFullGameLedger",
       "kind": "value",
       "file": "src/shared/content-lock.ts",
-      "line": 59,
-      "endLine": 59
+      "line": 94,
+      "endLine": 94
     },
     {
       "id": "symbol:src/shared/content-lock.ts#isDemoBuild",
       "name": "isDemoBuild",
       "kind": "ExportSpecifier",
       "file": "src/shared/content-lock.ts",
-      "line": 31,
-      "endLine": 31
+      "line": 35,
+      "endLine": 35
     },
     {
       "id": "symbol:src/shared/content-lock.ts#isModeAvailableInBuild",
       "name": "isModeAvailableInBuild",
       "kind": "ExportSpecifier",
       "file": "src/shared/content-lock.ts",
-      "line": 32,
-      "endLine": 32
+      "line": 36,
+      "endLine": 36
+    },
+    {
+      "id": "symbol:src/shared/content-lock.ts#isStartingKitInBuild",
+      "name": "isStartingKitInBuild",
+      "kind": "ExportSpecifier",
+      "file": "src/shared/content-lock.ts",
+      "line": 37,
+      "endLine": 37
+    },
+    {
+      "id": "symbol:src/shared/content-lock.ts#relicBansForBuild",
+      "name": "relicBansForBuild",
+      "kind": "ExportSpecifier",
+      "file": "src/shared/content-lock.ts",
+      "line": 38,
+      "endLine": 38
     },
     {
       "id": "symbol:src/shared/content-lock.ts#resolveBuildFlavour",
       "name": "resolveBuildFlavour",
       "kind": "ExportSpecifier",
       "file": "src/shared/content-lock.ts",
-      "line": 33,
-      "endLine": 33
+      "line": 39,
+      "endLine": 39
     },
     {
       "id": "symbol:src/shared/content-lock.ts#setActiveContentLock",
       "name": "setActiveContentLock",
       "kind": "ExportSpecifier",
       "file": "src/shared/content-lock.ts",
-      "line": 34,
-      "endLine": 34
+      "line": 40,
+      "endLine": 40
+    },
+    {
+      "id": "symbol:src/shared/content-lock.ts#startingKitForBuild",
+      "name": "startingKitForBuild",
+      "kind": "ExportSpecifier",
+      "file": "src/shared/content-lock.ts",
+      "line": 41,
+      "endLine": 41
     },
     {
       "id": "symbol:src/shared/content-security-policy.ts#buildContentSecurityPolicy",
@@ -93628,7 +93742,7 @@
       "kind": "value",
       "file": "src/shared/run-creation-rules.ts",
       "line": 81,
-      "endLine": 274
+      "endLine": 277
     },
     {
       "id": "symbol:src/shared/run-creation-rules.ts#CreateRunOptions",
@@ -93643,8 +93757,8 @@
       "name": "createWildRun",
       "kind": "value",
       "file": "src/shared/run-creation-rules.ts",
-      "line": 276,
-      "endLine": 282
+      "line": 279,
+      "endLine": 285
     },
     {
       "id": "symbol:src/shared/run-death-cause.ts#runDeathCause",
@@ -101481,7 +101595,7 @@
         },
         {
           "path": "src/renderer/store/useAppStore.ts",
-          "line": 21
+          "line": 22
         },
         {
           "path": "src/renderer/components/GameScreen.tsx",
@@ -103576,7 +103690,7 @@
         },
         {
           "path": "src/shared/run-creation-rules.ts",
-          "line": 178
+          "line": 181
         },
         {
           "path": "src/shared/next-floor-run-state-rules.ts",
@@ -104376,7 +104490,7 @@
         },
         {
           "path": "src/shared/run-creation-rules.ts",
-          "line": 28
+          "line": 14
         },
         {
           "path": "src/shared/run-share-key.ts",
@@ -104555,7 +104669,7 @@
         },
         {
           "path": "src/shared/run-creation-rules.ts",
-          "line": 177
+          "line": 180
         },
         {
           "path": "src/shared/next-floor-run-state-rules.ts",
@@ -105110,7 +105224,7 @@
         },
         {
           "path": "src/renderer/store/useAppStore.ts",
-          "line": 20
+          "line": 21
         },
         {
           "path": "src/renderer/components/runShellToolCatalog.ts",
@@ -105359,7 +105473,7 @@
         },
         {
           "path": "src/renderer/store/useAppStore.ts",
-          "line": 6
+          "line": 7
         },
         {
           "path": "src/renderer/components/GameScreen.tsx",
@@ -105545,7 +105659,7 @@
         },
         {
           "path": "src/renderer/store/useAppStore.ts",
-          "line": 20
+          "line": 21
         }
       ],
       "tests": [
@@ -105694,7 +105808,7 @@
         },
         {
           "path": "src/renderer/components/ChooseYourPathScreen.tsx",
-          "line": 672
+          "line": 691
         },
         {
           "path": "src/renderer/components/GameScreen.tsx",
@@ -120689,6 +120803,12 @@
       "kind": "exports"
     },
     {
+      "id": "exports:src/renderer/copy/fullGameLedgerCopy.ts->symbol:src/renderer/copy/fullGameLedgerCopy.ts#DEMO_LOCK_COPY",
+      "source": "file:src/renderer/copy/fullGameLedgerCopy.ts",
+      "target": "symbol:src/renderer/copy/fullGameLedgerCopy.ts#DEMO_LOCK_COPY",
+      "kind": "exports"
+    },
+    {
       "id": "exports:src/renderer/copy/fullGameLedgerCopy.ts->symbol:src/renderer/copy/fullGameLedgerCopy.ts#FULL_GAME_LEDGER_COPY",
       "source": "file:src/renderer/copy/fullGameLedgerCopy.ts",
       "target": "symbol:src/renderer/copy/fullGameLedgerCopy.ts#FULL_GAME_LEDGER_COPY",
@@ -127199,6 +127319,18 @@
       "kind": "exports"
     },
     {
+      "id": "exports:src/shared/content-lock-state.ts->symbol:src/shared/content-lock-state.ts#isStartingKitInBuild",
+      "source": "file:src/shared/content-lock-state.ts",
+      "target": "symbol:src/shared/content-lock-state.ts#isStartingKitInBuild",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/content-lock-state.ts->symbol:src/shared/content-lock-state.ts#relicBansForBuild",
+      "source": "file:src/shared/content-lock-state.ts",
+      "target": "symbol:src/shared/content-lock-state.ts#relicBansForBuild",
+      "kind": "exports"
+    },
+    {
       "id": "exports:src/shared/content-lock-state.ts->symbol:src/shared/content-lock-state.ts#resolveBuildFlavour",
       "source": "file:src/shared/content-lock-state.ts",
       "target": "symbol:src/shared/content-lock-state.ts#resolveBuildFlavour",
@@ -127208,6 +127340,12 @@
       "id": "exports:src/shared/content-lock-state.ts->symbol:src/shared/content-lock-state.ts#setActiveContentLock",
       "source": "file:src/shared/content-lock-state.ts",
       "target": "symbol:src/shared/content-lock-state.ts#setActiveContentLock",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/content-lock-state.ts->symbol:src/shared/content-lock-state.ts#startingKitForBuild",
+      "source": "file:src/shared/content-lock-state.ts",
+      "target": "symbol:src/shared/content-lock-state.ts#startingKitForBuild",
       "kind": "exports"
     },
     {
@@ -127235,6 +127373,12 @@
       "kind": "exports"
     },
     {
+      "id": "exports:src/shared/content-lock.ts->symbol:src/shared/content-lock.ts#DEMO_HELD_BACK_RELIC_IDS",
+      "source": "file:src/shared/content-lock.ts",
+      "target": "symbol:src/shared/content-lock.ts#DEMO_HELD_BACK_RELIC_IDS",
+      "kind": "exports"
+    },
+    {
       "id": "exports:src/shared/content-lock.ts->symbol:src/shared/content-lock.ts#DEMO_MODE_IDS",
       "source": "file:src/shared/content-lock.ts",
       "target": "symbol:src/shared/content-lock.ts#DEMO_MODE_IDS",
@@ -127250,6 +127394,12 @@
       "id": "exports:src/shared/content-lock.ts->symbol:src/shared/content-lock.ts#DEMO_MUTATOR_IDS",
       "source": "file:src/shared/content-lock.ts",
       "target": "symbol:src/shared/content-lock.ts#DEMO_MUTATOR_IDS",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/content-lock.ts->symbol:src/shared/content-lock.ts#DEMO_STARTING_KIT_IDS",
+      "source": "file:src/shared/content-lock.ts",
+      "target": "symbol:src/shared/content-lock.ts#DEMO_STARTING_KIT_IDS",
       "kind": "exports"
     },
     {
@@ -127301,6 +127451,18 @@
       "kind": "exports"
     },
     {
+      "id": "exports:src/shared/content-lock.ts->symbol:src/shared/content-lock.ts#isStartingKitInBuild",
+      "source": "file:src/shared/content-lock.ts",
+      "target": "symbol:src/shared/content-lock.ts#isStartingKitInBuild",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/content-lock.ts->symbol:src/shared/content-lock.ts#relicBansForBuild",
+      "source": "file:src/shared/content-lock.ts",
+      "target": "symbol:src/shared/content-lock.ts#relicBansForBuild",
+      "kind": "exports"
+    },
+    {
       "id": "exports:src/shared/content-lock.ts->symbol:src/shared/content-lock.ts#resolveBuildFlavour",
       "source": "file:src/shared/content-lock.ts",
       "target": "symbol:src/shared/content-lock.ts#resolveBuildFlavour",
@@ -127310,6 +127472,12 @@
       "id": "exports:src/shared/content-lock.ts->symbol:src/shared/content-lock.ts#setActiveContentLock",
       "source": "file:src/shared/content-lock.ts",
       "target": "symbol:src/shared/content-lock.ts#setActiveContentLock",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/content-lock.ts->symbol:src/shared/content-lock.ts#startingKitForBuild",
+      "source": "file:src/shared/content-lock.ts",
+      "target": "symbol:src/shared/content-lock.ts#startingKitForBuild",
       "kind": "exports"
     },
     {
@@ -151646,6 +151814,12 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/renderer/components/ChooseYourPathScreen.tsx->src/renderer/copy/fullGameLedgerCopy.ts",
+      "source": "file:src/renderer/components/ChooseYourPathScreen.tsx",
+      "target": "file:src/renderer/copy/fullGameLedgerCopy.ts",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/renderer/components/ChooseYourPathScreen.tsx->src/renderer/copy/passAndPlay.ts",
       "source": "file:src/renderer/components/ChooseYourPathScreen.tsx",
       "target": "file:src/renderer/copy/passAndPlay.ts",
@@ -151679,6 +151853,12 @@
       "id": "imports:src/renderer/components/ChooseYourPathScreen.tsx->src/shared/classic-run-setup.ts",
       "source": "file:src/renderer/components/ChooseYourPathScreen.tsx",
       "target": "file:src/shared/classic-run-setup.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/ChooseYourPathScreen.tsx->src/shared/content-lock-state.ts",
+      "source": "file:src/renderer/components/ChooseYourPathScreen.tsx",
+      "target": "file:src/shared/content-lock-state.ts",
       "kind": "imports"
     },
     {
@@ -151910,6 +152090,12 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/renderer/components/CollectionScreen.tsx->src/renderer/copy/fullGameLedgerCopy.ts",
+      "source": "file:src/renderer/components/CollectionScreen.tsx",
+      "target": "file:src/renderer/copy/fullGameLedgerCopy.ts",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/renderer/components/CollectionScreen.tsx->src/renderer/desktop-client.ts",
       "source": "file:src/renderer/components/CollectionScreen.tsx",
       "target": "file:src/renderer/desktop-client.ts",
@@ -151931,6 +152117,12 @@
       "id": "imports:src/renderer/components/CollectionScreen.tsx->src/shared/achievements.ts",
       "source": "file:src/renderer/components/CollectionScreen.tsx",
       "target": "file:src/shared/achievements.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/CollectionScreen.tsx->src/shared/content-lock-state.ts",
+      "source": "file:src/renderer/components/CollectionScreen.tsx",
+      "target": "file:src/shared/content-lock-state.ts",
       "kind": "imports"
     },
     {
@@ -154661,6 +154853,12 @@
       "id": "imports:src/renderer/components/GlobalRecord.tsx->src/renderer/records/globalRecord.ts",
       "source": "file:src/renderer/components/GlobalRecord.tsx",
       "target": "file:src/renderer/records/globalRecord.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/GlobalRecord.tsx->src/shared/content-lock-state.ts",
+      "source": "file:src/renderer/components/GlobalRecord.tsx",
+      "target": "file:src/shared/content-lock-state.ts",
       "kind": "imports"
     },
     {
@@ -165410,6 +165608,12 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/renderer/store/runStartState.ts->src/shared/content-lock-state.ts",
+      "source": "file:src/renderer/store/runStartState.ts",
+      "target": "file:src/shared/content-lock-state.ts",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/renderer/store/runStartState.ts->src/shared/contracts.ts",
       "source": "file:src/renderer/store/runStartState.ts",
       "target": "file:src/shared/contracts.ts",
@@ -165968,6 +166172,18 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/renderer/store/useAppStore.test.ts->src/shared/content-lock-state.ts",
+      "source": "file:src/renderer/store/useAppStore.test.ts",
+      "target": "file:src/shared/content-lock-state.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/store/useAppStore.test.ts->src/shared/content-lock.ts",
+      "source": "file:src/renderer/store/useAppStore.test.ts",
+      "target": "file:src/shared/content-lock.ts",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/renderer/store/useAppStore.test.ts->src/shared/contracts.ts",
       "source": "file:src/renderer/store/useAppStore.test.ts",
       "target": "file:src/shared/contracts.ts",
@@ -165995,6 +166211,12 @@
       "id": "imports:src/renderer/store/useAppStore.test.ts->src/shared/realm-weather-rules.ts",
       "source": "file:src/renderer/store/useAppStore.test.ts",
       "target": "file:src/shared/realm-weather-rules.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/store/useAppStore.test.ts->src/shared/relic-ban-rules.ts",
+      "source": "file:src/renderer/store/useAppStore.test.ts",
+      "target": "file:src/shared/relic-ban-rules.ts",
       "kind": "imports"
     },
     {
@@ -166271,6 +166493,12 @@
       "id": "imports:src/renderer/store/useAppStore.ts->src/shared/combo-cash-in-rules.ts",
       "source": "file:src/renderer/store/useAppStore.ts",
       "target": "file:src/shared/combo-cash-in-rules.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/store/useAppStore.ts->src/shared/content-lock-state.ts",
+      "source": "file:src/renderer/store/useAppStore.ts",
+      "target": "file:src/shared/content-lock-state.ts",
       "kind": "imports"
     },
     {
@@ -169328,9 +169556,33 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/shared/content-lock.test.ts->src/shared/relic-ban-rules.ts",
+      "source": "file:src/shared/content-lock.test.ts",
+      "target": "file:src/shared/relic-ban-rules.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/content-lock.test.ts->src/shared/run-creation-rules.ts",
+      "source": "file:src/shared/content-lock.test.ts",
+      "target": "file:src/shared/run-creation-rules.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/content-lock.test.ts->src/shared/run-from-share-key.ts",
+      "source": "file:src/shared/content-lock.test.ts",
+      "target": "file:src/shared/run-from-share-key.ts",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/shared/content-lock.test.ts->src/shared/run-mode-catalog.ts",
       "source": "file:src/shared/content-lock.test.ts",
       "target": "file:src/shared/run-mode-catalog.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/content-lock.test.ts->src/shared/starting-kit-rules.ts",
+      "source": "file:src/shared/content-lock.test.ts",
+      "target": "file:src/shared/starting-kit-rules.ts",
       "kind": "imports"
     },
     {
@@ -192806,9 +193058,21 @@
       "kind": "tested_by"
     },
     {
+      "id": "tested_by:src/shared/content-lock-state.ts->file:src/renderer/store/useAppStore.test.ts",
+      "source": "file:src/shared/content-lock-state.ts",
+      "target": "file:src/renderer/store/useAppStore.test.ts",
+      "kind": "tested_by"
+    },
+    {
       "id": "tested_by:src/shared/content-lock-state.ts->file:src/shared/content-lock.test.ts",
       "source": "file:src/shared/content-lock-state.ts",
       "target": "file:src/shared/content-lock.test.ts",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:src/shared/content-lock.ts->file:src/renderer/store/useAppStore.test.ts",
+      "source": "file:src/shared/content-lock.ts",
+      "target": "file:src/renderer/store/useAppStore.test.ts",
       "kind": "tested_by"
     },
     {
@@ -197732,6 +197996,18 @@
       "kind": "tested_by"
     },
     {
+      "id": "tested_by:src/shared/relic-ban-rules.ts->file:src/renderer/store/useAppStore.test.ts",
+      "source": "file:src/shared/relic-ban-rules.ts",
+      "target": "file:src/renderer/store/useAppStore.test.ts",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:src/shared/relic-ban-rules.ts->file:src/shared/content-lock.test.ts",
+      "source": "file:src/shared/relic-ban-rules.ts",
+      "target": "file:src/shared/content-lock.test.ts",
+      "kind": "tested_by"
+    },
+    {
       "id": "tested_by:src/shared/relic-ban-rules.ts->file:src/shared/relic-ban-rules.test.ts",
       "source": "file:src/shared/relic-ban-rules.ts",
       "target": "file:src/shared/relic-ban-rules.test.ts",
@@ -198164,6 +198440,12 @@
       "kind": "tested_by"
     },
     {
+      "id": "tested_by:src/shared/run-creation-rules.ts->file:src/shared/content-lock.test.ts",
+      "source": "file:src/shared/run-creation-rules.ts",
+      "target": "file:src/shared/content-lock.test.ts",
+      "kind": "tested_by"
+    },
+    {
       "id": "tested_by:src/shared/run-creation-rules.ts->file:src/shared/descent-length-rules.test.ts",
       "source": "file:src/shared/run-creation-rules.ts",
       "target": "file:src/shared/descent-length-rules.test.ts",
@@ -198299,6 +198581,12 @@
       "id": "tested_by:src/shared/run-death-cause.ts->file:src/shared/run-death-cause.test.ts",
       "source": "file:src/shared/run-death-cause.ts",
       "target": "file:src/shared/run-death-cause.test.ts",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:src/shared/run-from-share-key.ts->file:src/shared/content-lock.test.ts",
+      "source": "file:src/shared/run-from-share-key.ts",
+      "target": "file:src/shared/content-lock.test.ts",
       "kind": "tested_by"
     },
     {
@@ -199511,6 +199799,12 @@
       "id": "tested_by:src/shared/spiral-rules.ts->file:src/shared/spiral-rules.test.ts",
       "source": "file:src/shared/spiral-rules.ts",
       "target": "file:src/shared/spiral-rules.test.ts",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:src/shared/starting-kit-rules.ts->file:src/shared/content-lock.test.ts",
+      "source": "file:src/shared/starting-kit-rules.ts",
+      "target": "file:src/shared/content-lock.test.ts",
       "kind": "tested_by"
     },
     {

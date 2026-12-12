@@ -347,6 +347,13 @@ describe('Steam leaderboards (SR-B5)', () => {
         expect(client.leaderboards.uploadScore).not.toHaveBeenCalled();
     });
 
+    it('reads no board in the demo flavour, so the menu shows none', async () => {
+        const client = leaderboardClient();
+        await expect(createSteamAdapter({ appId: 480, achievementsEnabled: false }).getLeaderboard('bestScore')).resolves.toBeNull();
+        expect(client.leaderboards.findLeaderboard).not.toHaveBeenCalled();
+        expect(client.leaderboards.downloadScores).not.toHaveBeenCalled();
+    });
+
     it.each([
         ['test pace', { testPace: true }],
         ['a shared table', { sharedTable: true }],

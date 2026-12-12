@@ -17,6 +17,10 @@ import { readSuspendedRun, summarizeSuspendedRun, writeSuspendedRun } from './su
 import { summarizeReplayRecord } from '../../shared/replay-record';
 import { withPlaytestModeOn } from './playtestAnswerHooks';
 import { withPlaytestRun } from './replayRecordHooks';
+import { activateContentLockFromEnv, DEMO_HELD_BACK_RELIC_IDS } from '../../shared/content-lock';
+import { FULL_CONTENT_LOCK, setActiveContentLock } from '../../shared/content-lock-state';
+import { legalRelicBans } from '../../shared/relic-ban-rules';
+import { GAME_RULES_VERSION } from '../../shared/contracts';
 
 const gameSfxMocks = vi.hoisted(() => ({
     playDeepGameSfx: vi.fn(),
@@ -1265,5 +1269,44 @@ describe('today\'s descent in the store (daily seed)', () => {
         // The next day is a new attempt.
         useAppStore.getState().startDailySeedRun();
         expect(useAppStore.getState().run?.dailySeed).toEqual({ dateKey: '20261212', counted: true });
+    });
+});
+
+describe('the demo flavour in the store (content-lock.ts)', () => {
+    beforeEach(() => {
+        window.localStorage.clear();
+        vi.useFakeTimers();
+        vi.setSystemTime(Date.parse('2026-12-11T22:30:00Z'));
+        resetStore();
+        activateContentLockFromEnv('demo');
+    });
+
+    afterEach(() => {
+        setActiveContentLock(FULL_CONTENT_LOCK);
+        vi.runOnlyPendingTimers();
+        vi.useRealTimers();
+    });
+
+    it('starts no Today\'s descent and spends no day', () => {
+        const before = useAppStore.getState().saveData;
+        useAppStore.getState().startDailySeedRun();
+        expect(useAppStore.getState().run).toBeNull();
+        expect(useAppStore.getState().saveData).toBe(before);
+    });
+
+    it('keeps the ban list closed and starts runs on the held-back relics with only the open kit', () => {
+        useAppStore.getState().toggleRelicBan('cinder_heart');
+        expect(useAppStore.getState().saveData.relicBans).toBeUndefined();
+        useAppStore.getState().startRun({ ...DEFAULT_CLASSIC_RUN_SETUP, kit: 'sapper' });
+        const run = useAppStore.getState().run!;
+        expect(run.startingKit).toBeUndefined();
+        expect(run.relicBans).toEqual(legalRelicBans(DEMO_HELD_BACK_RELIC_IDS, GAME_RULES_VERSION));
+        useAppStore.getState().goToMenu();
+        useAppStore.getState().startRun({ ...DEFAULT_CLASSIC_RUN_SETUP, kit: 'seer' });
+        expect(useAppStore.getState().run?.startingKit).toBe('seer');
+        // Play again keeps the demo's kit and list.
+        useAppStore.getState().restartRun();
+        expect(useAppStore.getState().run?.startingKit).toBe('seer');
+        expect(useAppStore.getState().run?.relicBans).toEqual(legalRelicBans(DEMO_HELD_BACK_RELIC_IDS, GAME_RULES_VERSION));
     });
 });
