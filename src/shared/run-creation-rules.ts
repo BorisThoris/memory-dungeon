@@ -25,6 +25,7 @@ import { enterRealmFloor, openingRealmDoor } from './realm-rules';
 import { gateOmensFor, OMEN_DISCOVERY_FROM } from './run-signature-rules';
 import { traitCharges } from './trait-sighting';
 import { legalRelicBans } from './relic-ban-rules';
+import { applyStartingKit, legalStartingKit, type StartingKitId } from './starting-kit-rules';
 
 export interface CreateRunOptions {
     campPreference?: RunState['campPreference'];
@@ -68,6 +69,11 @@ export interface CreateRunOptions {
      * place every start passes through (the sheet, a retry, a share key, the soak, the hall); kept only when it bans something.
      */
     relicBans?: readonly RelicId[];
+    /**
+     * The starting kit (`starting-kit-rules.ts`): a swap of the run's starting shape. Held to the run's rules here, as the ban
+     * list is; a start that cannot pay for it (or a shared table) starts plain. Omitted or null: the plain start.
+     */
+    startingKit?: StartingKitId | null;
 }
 
 const randomRunSeed = (): number => Math.floor(Math.random() * 0x7fffffff);
@@ -248,7 +254,11 @@ export const createNewRun = (bestScore: number, options: CreateRunOptions = {}):
         ...realmEntry.fields
     };
 
-    const memorizeMs = getMemorizeDurationForRun(run, 1);
+    // The starting kit swaps the plain start's tools, misses, gold or relic; none (or one the start cannot pay for) leaves it untouched.
+    const kitId = options.passAndPlaySeats == null ? legalStartingKit(options.startingKit, rulesVersion) : null;
+    const kitted: RunState = (kitId ? applyStartingKit(run, kitId) : null) ?? run;
+
+    const memorizeMs = getMemorizeDurationForRun(kitted, 1);
 
     /*
      * Floor one has a resident too — seated, not welcomed. If the opening floor had nobody, the
@@ -258,7 +268,7 @@ export const createNewRun = (bestScore: number, options: CreateRunOptions = {}):
      * the change. Say hello and they will tell you themselves.
      */
     return seatFloorCurio(
-        { ...run, timerState: createTimerState({ memorizeRemainingMs: memorizeMs }) },
+        { ...kitted, timerState: createTimerState({ memorizeRemainingMs: memorizeMs }) },
         pickFloorCurio(run.runSeed, 1, run.runRulesVersion)
     );
 };

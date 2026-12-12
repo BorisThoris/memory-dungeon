@@ -18,6 +18,7 @@ import { runDeathCause, runDeathCauseText } from '../../shared/run-death-cause';
 import { describeRematchComparison } from '../../shared/run-history-log';
 import { buildRunShareText } from '../../shared/run-share-text';
 import { describeRunShareKey, encodeRunShareKey } from '../../shared/run-share-key';
+import { runStartingKit, startingKit } from '../../shared/starting-kit-rules';
 import { useCopyToClipboard } from '../hooks/useCopyToClipboard';
 import { useEscapeLeaves } from '../hooks/useEscapeLeaves';
 import { useViewportSize } from '../hooks/useViewportSize';
@@ -162,6 +163,8 @@ const GameOverScreen = ({ run }: GameOverScreenProps) => {
      */
     const rematch = isPassAndPlayRun(run.passAndPlay) ? null : describeRunShareKey(run);
     const rematchKey = rematch && 'key' in rematch ? encodeRunShareKey(rematch.key) : null;
+    // The starting kit is a run input (`starting-kit-rules.ts`): the result says which one the run was played with.
+    const startingKitTitle = startingKit(runStartingKit(run))?.title ?? null;
     const startRematch = (): void => {
         if (rematchKey === null) {
             return;
@@ -398,6 +401,9 @@ const GameOverScreen = ({ run }: GameOverScreenProps) => {
                         </div>
 
                         {rematchComparison ? <p className={styles.personalBest} data-testid="rematch-comparison">{rematchComparison}</p> : null}
+                        {startingKitTitle ? (
+                            <p className={styles.copy} data-testid="game-over-starting-kit">{gameOverScreenCopy.startingKitRun(startingKitTitle)}</p>
+                        ) : null}
                         {summary.assisted ? (
                             <p className={styles.copy} data-testid="game-over-assisted">{gameOverScreenCopy.assistedRun}</p>
                         ) : null}

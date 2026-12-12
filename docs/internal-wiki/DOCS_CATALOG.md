@@ -338,6 +338,7 @@
 | [product/MARKET_REVIEW_2026-11-27.md](../product/MARKET_REVIEW_2026-11-27.md) | Competitors on Steam, player gripes with comparable games ranked, shop and relic lessons, positioning (2026-11-27) |
 | [product/COMPETITOR_GAPS_2026-12-08.md](../product/COMPETITOR_GAPS_2026-12-08.md) | Feature-by-feature matrix against every memory roguelike on Steam, gaps classed planned / build now / owner's call / lead (2026-12-08) |
 | [product/COMPETITOR_REFRESH_2026-12-10.md](../product/COMPETITOR_REFRESH_2026-12-10.md) | Second pass two days later: changes to known competitors, five uncovered ones (Bardcard, Fliptrail, ...), new risks and the daily-seed correction (2026-12-10) |
+| [product/STARTING_KITS_2026-12-11.md](../product/STARTING_KITS_2026-12-11.md) | Starting kits: the owner overturning thesis C.8 for variety-only kits, six swaps of the start, each measured against No kit on 400 paired seeds on two bases, what shipped and what was dropped (2026-12-11) |
 | [steam/steam-launch-plan.md](../steam/steam-launch-plan.md) | The Steam launch plan: page, festival, pricing and launch timing (2026-11-28) |
 | [steam/steam-store-page.md](../steam/steam-store-page.md) | Draft Steam store page text for the owner's review: no app id yet (2026-11-28) |
 | [steam/steam-store-i18n/README.md](../steam/steam-store-i18n/README.md) | The store page's translations: source text and one file per Steam language (2026-11-28) |

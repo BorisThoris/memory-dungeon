@@ -95,12 +95,10 @@ Each gap is in one of four classes:
 
 0. **Do pair-distance hints cost the global record?** The 2026-11-18 decision says they do, but the flag never reached the saved summary, so in practice no run was ever kept off. Hints are on by default: counting them now would take every default run off the record. The seen-mark work fixed the summary and counts only the marks.
 
-1. **Starting kits.** Five reviewed competitors have several starts; we have none. **The thesis rules them out:**
-   Appendix C.8 lists "Starting loadouts" as **NEVER**. Building them means the owner overturning that verdict, not
-   closing a gap.
-   - Variety-only kits (a starting relic, tool mix or deck) would answer the "runs feel the same" risk.
-   - It is a build layer, so thesis §91 puts it after a daily seed and authored puzzles, and asks what it adds that
-     the Recall does not.
+1. ~~**Starting kits.**~~ **Built 2026-12-11**: the owner overturned thesis C.8 ("starting loadouts NEVER") for variety-only
+   kits. The setup sheet offers kits that swap the start rather than add to it, each measured against No kit on paired seeds
+   and shipped only within half a floor; see [`STARTING_KITS_2026-12-11.md`](STARTING_KITS_2026-12-11.md). A kit run stays
+   on the record, and the share key carries the kit.
 2. **A daily seed.** None of the field has a daily. Appendix C.7 lets one return as a **seed**, never as a mode.
    §95 sets three conditions. Phase 3 has shipped, and the competitors suggest a shared board would be discussed
    (Neuroflip's praised ranking). The open condition is a positive improvement delta on replayed seeds (§56.4, N11).
@@ -138,7 +136,7 @@ relic re-measure (none earns a place). The pool ban list followed on 2026-12-10.
 | Steam Deck rating | A Proton and real-Deck run (SR-C4) |
 | Leaderboards, overlay and save dialog in a real Steam build | The owner's Steam partner setup and a depot upload |
 | Relic pool 27 vs 80+ | New rule-bending relics (ST-4 rules); the Compass Needle (rules 117), Mason's Square and the Lodestone (rules 118), the Bellows (rules 119, the first of the kindling family), and the Jeweler's Loupe and the Gravedigger's Spade (rules 120, the workshop family) passed. The four gold relics passed the store ablation but fail the pick-share bar; readying them needs the owner to change that bar or the soak's buyer. Pool size is not the limit yet: 27 relics keep the 21-relic shelf's store gain (2026-12-09); keep new relics out of the crowded common bucket and judge each at 400 paired seeds on two bases. The loom family's three uncommons (rules 123, built as 121): the Pendulum is readied on a branch with a pick-share exemption (it passes everything but pick share, which the 2026-12-10 buyer diagnostic traced to the buyer); the Knot and the Chain stay held back. An uncommon knowledge relic cannot reach 1/(2N) with the soak's planned buyer, so growing past 27 under the "uncommon or rare" rule needs the owner to change that bar or the buyer |
-| Starting kits | The owner overturning thesis C.8 |
+| ~~Starting kits~~ | **Built 2026-12-11** after the owner overturned C.8 for variety-only kits (`STARTING_KITS_2026-12-11.md`) |
 | Daily seed | Playtest data for N11 (§56.4) |
 | Pair hints and the global record | The owner's ruling (option 0 above) |
 

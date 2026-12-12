@@ -788,6 +788,45 @@
     color: var(--margin-paper-dim);
 }
 
+/* Starting kits (`starting-kit-rules.ts`): a row each, the kit's relic or tool art beside what it trades. */
+.kitOptions {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+    gap: 0 1rem;
+}
+
+.kitOption {
+    display: grid;
+    grid-template-columns: auto auto 1fr;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: var(--margin-touch);
+    padding: 0.25rem 0.1rem;
+    border-bottom: 1px solid var(--margin-hairline-soft);
+    color: var(--margin-paper-soft);
+    cursor: pointer;
+}
+
+.kitOption[data-selected='true'] strong {
+    color: var(--margin-gold);
+}
+
+.kitNoArt {
+    width: 2.25rem;
+    height: 2.25rem;
+}
+
+.kitText {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+    font-size: 0.86rem;
+}
+
+.kitText span {
+    color: var(--margin-paper-dim);
+}
+
 /* 44px rows: this sheet is the first thing a Deck or a phone touches. */
 .setupRow {
     display: grid;

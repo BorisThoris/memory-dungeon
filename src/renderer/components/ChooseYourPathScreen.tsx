@@ -35,6 +35,8 @@ import { PortalScene } from './PortalScene';
 import styles from './ChooseYourPathScreen.module.css';
 import { CHOOSE_YOUR_PATH_COPY, CLASSIC_SETUP_COPY } from '../copy/screenCopy';
 import { DEFAULT_CLASSIC_RUN_SETUP, type ClassicRunSetup } from '../../shared/classic-run-setup';
+import { STARTING_KITS } from '../../shared/starting-kit-rules';
+import StoreRelicArt from './StoreRelicArt';
 
 /**
  * Mode select as the first chapter page of the book the run is set in ("The Margin"): the
@@ -612,6 +614,24 @@ const ChooseYourPathScreen = (): ReactElement => {
                                 {/* A feat's option (`feat-unlocks.ts`): shown once the Alchemist feat has opened it. */}
                                 {hasFeatOption(saveData, 'camp_evolve') ? <option value="evolve">{CLASSIC_SETUP_COPY.campEvolve}</option> : null}
                             </select>
+                        </fieldset>
+                        {/* Starting kits (`starting-kit-rules.ts`): each swaps the start, none adds to it; all open. */}
+                        <fieldset className={styles.setupGroup} data-testid="setup-kits">
+                            <legend className={styles.setupLegend}>{CLASSIC_SETUP_COPY.kitLabel}</legend>
+                            <p className={styles.setupHint}>{CLASSIC_SETUP_COPY.kitHint}</p>
+                            <div className={styles.kitOptions} role="radiogroup" aria-label={CLASSIC_SETUP_COPY.kitLabel}>
+                                {[null, ...STARTING_KITS].map((kit) => (
+                                    <label className={styles.kitOption} data-selected={(setup.kit ?? null) === (kit?.id ?? null) ? 'true' : 'false'} data-testid={`setup-kit-${kit?.id ?? 'none'}`} key={kit?.id ?? 'none'}>
+                                        <input checked={(setup.kit ?? null) === (kit?.id ?? null)} name="starting-kit" type="radio"
+                                            onChange={() => setSetup(kit ? { ...setup, kit: kit.id } : (({ kit: _kit, ...rest }) => rest)(setup))} />
+                                        {kit ? <StoreRelicArt id={kit.art} rarity="common" size="rail" /> : <span aria-hidden="true" className={styles.kitNoArt} />}
+                                        <span className={styles.kitText}>
+                                            <strong>{kit ? kit.title : CLASSIC_SETUP_COPY.kitNone}</strong>
+                                            <span>{kit ? kit.body : CLASSIC_SETUP_COPY.kitNoneBody}</span>
+                                        </span>
+                                    </label>
+                                ))}
+                            </div>
                         </fieldset>
                         {/* The Depths (`depth-rules.ts`, DGE-025): shown once the Warden has fallen. */}
                         {bestDepthOpened > 0 ? (

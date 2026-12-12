@@ -13,6 +13,7 @@ import { invariants as pendulumInvariants } from './pendulum/soak';
 import { invariants as plumbLineInvariants } from './plumb_line/soak';
 import { invariants as powderKegInvariants } from './powder_keg/soak';
 import { invariants as relicBansInvariants } from './relic_bans/soak';
+import { invariants as startingKitsInvariants } from './starting_kits/soak';
 import { invariants as surveyorsChainInvariants } from './surveyors_chain/soak';
 
 /** The blocks' whole-run soak invariants, merged into `SOAK_INVARIANTS`. */
@@ -29,5 +30,6 @@ export const BLOCK_SOAK_INVARIANTS: Readonly<Record<string, SoakCheck>> = {
     ...plumbLineInvariants,
     ...powderKegInvariants,
     ...relicBansInvariants,
+    ...startingKitsInvariants,
     ...surveyorsChainInvariants
 };

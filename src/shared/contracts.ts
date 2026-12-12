@@ -9,6 +9,7 @@
 import type { BoardFold } from './board-fold-rules';
 import type { KeyBindings } from './key-bindings';
 import type { ElementalPouch, ElementalStoreId } from './elemental-loot-rules';
+import type { StartingKitId } from './starting-kit-rules';
 import type { PlaytestFloorAnswer, PlaytestModePersisted, PlaytestPredictionPersisted, PlaytestRunAnswers } from './playtest-answers';
 
 /** 10 (2026-10-20, DGE-031): `playerStats.descent` and the `descent:endless` unlock, the deep-game pack's one migration. */
@@ -1140,6 +1141,11 @@ export interface RunState {
      * built before it is: the shelf then draws exactly as it did.
      */
     relicBans?: RelicId[];
+    /**
+     * The starting kit (`starting-kit-rules.ts`): the swap the run's start was made with, chosen on the setup sheet or carried
+     * by a share key. Absent for a plain start, which every run built before kits is: the start is then exactly what it was.
+     */
+    startingKit?: StartingKitId;
     /** The biggest single break's score this floor: what band N5 reads the largest break's share from. */
     largestChunkScoreThisFloor: number;
     /** Pairs the magpie has taken back on this floor. */

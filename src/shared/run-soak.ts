@@ -48,6 +48,7 @@ import { COLOSSUS_BREAK_PAIRS, COLOSSUS_CHIPS_PER_HIT, COLOSSUS_MAX_SPLIT_PAIRS 
 import { GAME_RULES_VERSION, type BoardState, type RelicId, type RunState, type Tile, type TileSuit, type TileTraitKind } from './contracts';
 import { inspectBoardFairness, allBoardCards } from './board-inspection';
 import { advanceToNextLevel, createNewRun, createWildRun, flipTile, resolveBoardTurn } from './game';
+import { STARTING_KITS, type StartingKitId } from './starting-kit-rules';
 import { studyWithFlurry } from './flurry-rules';
 import { applyMissBudget, comboMissesEarned, missBankCap,missBankGrantLastFloor, missesLeft } from './miss-bank';
 import { runComboHeatPerks } from './combo-heat-perks';
@@ -131,6 +132,11 @@ export interface SoakPlayer {
      * list drawn from the seed on its own die (`soakRelicBans`), so the player's own dice are untouched. None when unset.
      */
     readonly bans?: number;
+    /**
+     * The starting kit (`starting-kit-rules.ts`): `'random'` starts every run with one of the shipped kits, drawn from the seed
+     * on its own die (`soakStartingKit`), so the player's own dice are untouched; a kit id starts every run with that kit.
+     */
+    readonly kit?: 'random' | StartingKitId;
     /** The value buyer's table: floors a relic is worth, by id. */
     readonly relicValue?: Readonly<Partial<Record<RelicId, number>>>;
     /**
@@ -174,7 +180,7 @@ export interface SoakMemoryModel {
     readonly slip: number;
 }
 
-export const SOAK_PLAYERS: Readonly<Record<'careful' | 'average' | 'sloppy' | 'wild' | 'planned' | 'banker' | 'banning', SoakPlayer>> = {
+export const SOAK_PLAYERS: Readonly<Record<'careful' | 'average' | 'sloppy' | 'wild' | 'planned' | 'banker' | 'banning' | 'kitted', SoakPlayer>> = {
     careful: { missRate: 0.05, bombRate: 0.5, peekRate: 0.1, shuffleRate: 0.02, zoneRate: 0.5, elementRate: 0.9 },
     average: { missRate: 0.18, bombRate: 0.35, peekRate: 0.15, shuffleRate: 0.05, zoneRate: 0.5, elementRate: 0.6 },
     sloppy: { missRate: 0.4, bombRate: 0.25, peekRate: 0.2, shuffleRate: 0.08, zoneRate: 0.5, elementRate: 0.2 },
@@ -189,8 +195,14 @@ export const SOAK_PLAYERS: Readonly<Record<'careful' | 'average' | 'sloppy' | 'w
     // The cash-in prototype's player: average, banking past a pot of 500 (the measured best, `tasks/back-to-the-base/01-cash-in.md`).
     banker: { missRate: 0.15, bombRate: 0.35, peekRate: 0.15, shuffleRate: 0.05, zoneRate: 0.5, elementRate: 0.6, cashInPot: 500 },
     // The ban list (`relic-ban-rules.ts`): an average player who bans as many relics as the rules let it, at random, every run.
-    banning: { missRate: 0.18, bombRate: 0.35, peekRate: 0.15, shuffleRate: 0.05, zoneRate: 0.5, elementRate: 0.6, bans: 10 }
+    banning: { missRate: 0.18, bombRate: 0.35, peekRate: 0.15, shuffleRate: 0.05, zoneRate: 0.5, elementRate: 0.6, bans: 10 },
+    // Starting kits (`starting-kit-rules.ts`): an average player who starts every run with a random shipped kit.
+    kitted: { missRate: 0.18, bombRate: 0.35, peekRate: 0.15, shuffleRate: 0.05, zoneRate: 0.5, elementRate: 0.6, kit: 'random' }
 };
+
+/** A random shipped kit for a soak run (`starting-kit-rules.ts`), on a die of the seed's own so the player's dice are untouched. */
+export const soakStartingKit = (seed: number): StartingKitId =>
+    STARTING_KITS[pickRngIndex(createMulberry32(hashStringToSeed(`soak-kit:${seed}`)), STARTING_KITS.length)]!.id;
 
 /**
  * A random legal ban list of up to `count` relics for a soak run (`relic-ban-rules.ts`): the bannable relics shuffled on a
@@ -656,6 +668,8 @@ export interface SoakRunReport {
     player: string;
     /** The ban list the run kept (`relic-ban-rules.ts`): empty when it banned nothing. */
     relicBans: RelicId[];
+    /** The starting kit the run started with (`starting-kit-rules.ts`): absent for a plain start. */
+    startingKit?: StartingKitId;
     floorsCleared: number;
     turns: number;
     ended: string;
@@ -1685,7 +1699,8 @@ export const soakRun = ({
     giftRelic,
     observe,
     rulesVersion,
-    relicBans
+    relicBans,
+    startingKit
 }: {
     seed: number;
     player: SoakPlayer;
@@ -1714,6 +1729,11 @@ export const soakRun = ({
      * own (`SoakPlayer.bans`), or none. The player's dice are seeded by `playerName` alone, so a run with a list is paired with its twin.
      */
     relicBans?: readonly RelicId[];
+    /**
+     * The starting kit (`starting-kit-rules.ts`), held to the rules by `createNewRun`. Unset: the player's own (`SoakPlayer.kit`),
+     * or none (null). The player's dice are seeded by `playerName` alone, so a kit run is paired with its plain twin.
+     */
+    startingKit?: StartingKitId | null;
 }): SoakRunReport => {
     const rng = createMulberry32(hashStringToSeed(`soak:${seed}:${playerName}`));
     /*
@@ -1740,9 +1760,12 @@ export const soakRun = ({
     // The ban list (`relic-ban-rules.ts`): handed in, or the player's own random one; omitted when there is none, so the run is the one it was.
     const bans = relicBans ?? (player.bans ? soakRelicBans(seed, player.bans, rulesVersion ?? GAME_RULES_VERSION) : []);
     const banned = bans.length > 0 ? { relicBans: bans } : {};
+    // The starting kit: handed in, or the player's own; omitted when there is none, so the run is the one it was.
+    const kitId = startingKit !== undefined ? startingKit : player.kit === 'random' ? soakStartingKit(seed) : player.kit ?? null;
+    const kitted = kitId ? { startingKit: kitId } : {};
     const created: RunState = player.wild
-        ? createWildRun(0, { echoFeedbackEnabled: false, gameMode: 'endless', runSeed: seed, campPreference, depth, runsFinished, ...banned, ...(rulesVersion != null ? { runRulesVersionOverride: rulesVersion } : {}) })
-        : createNewRun(0, { echoFeedbackEnabled: false, gameMode: 'endless', runSeed: seed, campPreference, depth, runsFinished, ...banned, ...(rulesVersion != null ? { runRulesVersionOverride: rulesVersion } : {}) });
+        ? createWildRun(0, { echoFeedbackEnabled: false, gameMode: 'endless', runSeed: seed, campPreference, depth, runsFinished, ...banned, ...kitted, ...(rulesVersion != null ? { runRulesVersionOverride: rulesVersion } : {}) })
+        : createNewRun(0, { echoFeedbackEnabled: false, gameMode: 'endless', runSeed: seed, campPreference, depth, runsFinished, ...banned, ...kitted, ...(rulesVersion != null ? { runRulesVersionOverride: rulesVersion } : {}) });
     let run: RunState = player.cashInPot != null ? { ...created, comboCashIn: true } : created;
     let step = 0;
     let turns = 0;
@@ -2731,6 +2754,7 @@ export const soakRun = ({
                 : null,
         memory: memoryReport,
         relicBans: [...(run.relicBans ?? [])],
+        ...(run.startingKit ? { startingKit: run.startingKit } : {}),
         violations
     };
 };

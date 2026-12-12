@@ -14,7 +14,7 @@ export default defineMechanic({
         kind: 'progression',
         role: 'authoritative_pre_run_loadout_selection',
         evidence: ['src/shared/run-creation-rules.ts', 'src/renderer/store/runStartState.ts'],
-        reads: [],
+        reads: ['startingKit'],
         writes: ['activeContract', 'activeMutators'],
         enables: ['inventory.contract_loadout', 'inventory.mutator_loadout', 'progression.run_flow'],
         blocks: [],
