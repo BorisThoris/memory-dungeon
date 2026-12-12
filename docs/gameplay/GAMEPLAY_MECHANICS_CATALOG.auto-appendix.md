@@ -1,20 +1,20 @@
 # Gameplay mechanics — machine snapshot
 
-**Generated:** 2026-12-10T23:55:38.747Z
+**Generated:** 2026-12-12T02:43:06.172Z
 
 > Regenerate with `yarn docs:mechanics-appendix`. Do not edit by hand.
 
 | Constant / count | Value |
 | --- | --- |
 | `GAME_RULES_VERSION` | 124 |
-| `ENCYCLOPEDIA_VERSION` | 157 |
+| `ENCYCLOPEDIA_VERSION` | 158 |
 | Mutator entries (`MUTATOR_CATALOG`) | 13 |
 | Achievement entries (`ACHIEVEMENT_CATALOG`) | 31 |
 | `GameMode` codex ids | endless |
 
 ## System refinement ledger
 
-Every system in the game, with the last generation that passed over it. 93 changed, 22 confirmed already in their refined state, 1 removed outright.
+Every system in the game, with the last generation that passed over it. 94 changed, 22 confirmed already in their refined state, 1 removed outright.
 
 | System | Verdict | Gen | What was found |
 | --- | --- | --- | --- |
@@ -133,4 +133,5 @@ Every system in the game, with the last generation that passed over it. 93 chang
 | `inventory.powder_keg` | changed | 300 | Rules 119 (2026-12-09): the Powder Keg, a new pool relic of the kindling family and a gamble, built and held back. At Fever a pop may take two more pairs, and a miss at Fever costs one more. Gifted with the store off (`yarn soak --relic-value`, 200 seeds, bases 31337 and 777001) it gained nothing: -0.42 / -0.23 floors for the informed-average player and +0.07 / -0.53 for the informed-careful one, flagged useless on both bases, with most runs unchanged. Fever is reached late and rarely in the opening floors, so only 3-8% of holders saw it pay, a median 4-5.5 floors after the stop (R9: 2). As a gamble it loses: over 60 gifted runs per informed player (base 31337) the dearer Fever miss cost 114 and 102 lives while the wider pop took 1 and 6 pairs, since a Fever pop seldom has a third same-element pair left inside the region to take. It stays off the shelf. |
 | `inventory.relic_bans` | changed | 302 | Rules 120 (2026-12-10): the ban list, for the competitor gap (Replicat bans up to 10 items). The player bans store relics in the Collection, up to a third of the relics the shelf can offer (ten at most; nine of 27 at rules 120), each rarity keeping three relics it can draw and one of its own; `createNewRun` holds the list to the run’s rules and stores it on the run, the shelf leaves it out of every draw, and the share key carries it. No rules bump: an empty list is no field and the draw is bit for bit what it was, checked by hashing every shelf, reroll and soak run on rules 54 to 120 before and after. |
 | `inventory.scouts_cord` | changed | 296 | Rules 117 (2026-12-08): the Scout’s Cord, built and held back. Until the first match after a floor’s study, up to two misses cost nothing (a pair grabbed in a Flurry does not close it), asked before the rules-109 relics forgive a miss. Gifted with the store off (`yarn soak --relic-value`, 200 seeds, bases 31337 and 777001, the informed players scouting while it is open) it gained +0.50 / +0.26 floors for the informed-average player and +1.14 / +1.91 for the informed-careful one, and paid back in a median 5 to 9 floors (R9 asks for 2): a player who remembers the study matches before the Cord’s misses come. It stays off the shelf. |
+| `inventory.starting_kits` | changed | 303 | Owner ruling 2026-12-11, overturning thesis C.8 for variety-only kits: the setup sheet offers kits that swap the start (two peeks for the bomb, two bombs for the peek, gold for both, the Gilded Chain for the bomb, a fourth miss for both). Six were measured against No kit on 400 paired seeds on two bases for both informed players (`yarn soak --starting-kits`) and a kit ships only within the bar: the Lamplighter’s Pack (the Tallow Candle for the peek, the bomb and a miss, then two) failed twice and was dropped. No rules bump: no kit is no field, and the plain start, soak runs and share keys on rules 64 to 123 hash the same before and after. |
 | `inventory.surveyors_chain` | changed | 302 | Rules 123 (built and measured as 121; relic-pool-loom.ts): held back. Gifted it gains +0.26 [-0.16, 0.69] floors pooled, so R7 fails, though it pays back in 2 floors (STORE_TRAITS_REDESIGN_2026-11-27.md, Rules 123 (built as 121)). |
