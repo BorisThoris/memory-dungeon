@@ -30,7 +30,9 @@ export const createRunFromShareKey = (
         campPreference: key.campPreference,
         ...(key.depth ? { depth: key.depth } : {}),
         // The key's ban list and only the key's: a shared seed never takes the receiver's own list (`relic-ban-rules.ts`).
-        relicBans: key.relicBans ? [...key.relicBans] : []
+        relicBans: key.relicBans ? [...key.relicBans] : [],
+        // The key's kit and only the key's (`starting-kit-rules.ts`): a shared seed never takes the receiver's sheet.
+        startingKit: key.startingKit ?? null
     };
 
     switch (key.variant) {

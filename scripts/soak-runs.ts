@@ -12,6 +12,7 @@ import { INFORMED_SOAK_PLAYERS, SOAK_PLAYERS, soakPoolPurchases, soakRun } from 
 import { runRelicValue } from './soak-relic-value';
 import { runBossCounters } from './soak-boss-counters';
 import { runStoreAblation } from './soak-store-ablation';
+import { runStartingKits } from './soak-starting-kits';
 import { formatSoakEconomy, formatStopChoices } from './soak-economy-report';
 
 const argv = process.argv.slice(2);
@@ -24,6 +25,9 @@ if (relicValue && !ablate) void runRelicValue(argv);
 // `yarn soak --boss-counters`: per act boss, the death rate with and without each relic held on arrival (`scripts/soak-boss-counters.ts`).
 const bossCounters = argv.includes('--boss-counters');
 if (bossCounters && !ablate && !relicValue) void runBossCounters(argv);
+// `yarn soak --starting-kits`: each starting kit against No kit on paired seeds (`scripts/soak-starting-kits.ts`).
+const startingKits = argv.includes('--starting-kits');
+if (startingKits && !ablate && !relicValue && !bossCounters) void runStartingKits(argv);
 const numberArg = (name: string, fallback: number): number => {
     const raw = argv.find((arg) => arg.startsWith(`--${name}=`))?.split('=')[1];
     const value = raw === undefined ? Number.NaN : Number.parseInt(raw, 10);
@@ -36,7 +40,7 @@ const rotateDepths = argv.includes('--depths');
 
 let violations = 0;
 // The informed players (ST-0) join the soak: they remember, so peeks and lit cards reach their play.
-for (const [name, player] of ablate || relicValue || bossCounters ? [] : Object.entries({ ...SOAK_PLAYERS, ...INFORMED_SOAK_PLAYERS })) {
+for (const [name, player] of ablate || relicValue || bossCounters || startingKits ? [] : Object.entries({ ...SOAK_PLAYERS, ...INFORMED_SOAK_PLAYERS })) {
     const reports = Array.from({ length: seeds }, (_unused, index) =>
         soakRun({ seed: 31_337 + index * 7_919, player, playerName: name, maxFloors: floors, depth: rotateDepths ? index % (MAX_DEPTH + 1) : 0 })
     );

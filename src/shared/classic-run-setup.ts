@@ -2,6 +2,7 @@ import { tr } from './i18n';
 import type { ContractFlags, MutatorId, RunState } from './contracts';
 import type { CreateRunOptions } from './run-creation-rules';
 import { CHAOS_MUTATORS } from './floor-mutator-schedule';
+import { startingKit, type StartingKitId } from './starting-kit-rules';
 
 /**
  * How a Classic run is set up before it starts.
@@ -38,6 +39,8 @@ export interface ClassicRunSetup {
     readonly unrecorded: boolean;
     /** Mutators to study on purpose, as the meditation setup sheet offered. */
     readonly focusMutators: readonly MutatorId[];
+    /** The starting kit (`starting-kit-rules.ts`): a swap of the run's starting shape. Unset: No kit. */
+    readonly kit?: StartingKitId;
 }
 
 export const DEFAULT_CLASSIC_RUN_SETUP: ClassicRunSetup = {
@@ -77,6 +80,7 @@ export const buildClassicRunOptions = (setup: ClassicRunSetup): CreateRunOptions
     return {
         ...(setup.campPreference ? { campPreference: setup.campPreference } : {}),
         ...(setup.depth ? { depth: setup.depth } : {}),
+        ...(setup.kit ? { startingKit: setup.kit } : {}),
         ...(contract ? { activeContract: contract } : {}),
         ...(activeMutators.length > 0 ? { activeMutators } : {}),
         // `wildMenuRun` is the flag the HUD identity and the restart precedence read for a wild run;
@@ -98,7 +102,7 @@ export const buildClassicRunOptions = (setup: ClassicRunSetup): CreateRunOptions
  * recoverable from a run (the floor schedule writes the same field) and come back empty.
  */
 export const classicRunSetupFromRun = (
-    run: Pick<RunState, 'gameMode' | 'activeContract' | 'wildMenuRun' | 'practiceMode' | 'resolveDelayMultiplier' | 'campPreference' | 'depth'>
+    run: Pick<RunState, 'gameMode' | 'activeContract' | 'wildMenuRun' | 'practiceMode' | 'resolveDelayMultiplier' | 'campPreference' | 'depth'> & Partial<Pick<RunState, 'startingKit'>>
 ): ClassicRunSetup | null => {
     if (run.gameMode !== 'endless') {
         return null;
@@ -111,6 +115,7 @@ export const classicRunSetupFromRun = (
         chaos: run.wildMenuRun === true,
         ...(run.campPreference ? { campPreference: run.campPreference } : {}),
         ...(run.depth ? { depth: run.depth } : {}),
+        ...(run.startingKit ? { kit: run.startingKit } : {}),
         focusMutators: [],
         pacing: Number.isFinite(run.resolveDelayMultiplier) && run.resolveDelayMultiplier > 1 ? 'calm' : 'standard',
         unrecorded: run.practiceMode === true,
@@ -126,7 +131,8 @@ export const isDefaultClassicRunSetup = (setup: ClassicRunSetup): boolean =>
     !setup.chaos &&
     !setup.unrecorded &&
     !setup.campPreference &&
-    !setup.depth;
+    !setup.depth &&
+    !setup.kit;
 
 /** A short line naming what the player asked for, for the HUD and the results screen. */
 export const describeClassicRunSetup = (setup: ClassicRunSetup): string[] => {
@@ -148,6 +154,10 @@ export const describeClassicRunSetup = (setup: ClassicRunSetup): string[] => {
     }
     if (setup.depth) {
         parts.push(tr`Depth ${setup.depth}`);
+    }
+    const kit = startingKit(setup.kit);
+    if (kit) {
+        parts.push(kit.title);
     }
     return parts;
 };

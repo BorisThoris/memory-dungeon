@@ -104,8 +104,8 @@ describe('rules-115 runs replay exactly after the rules-116 bump', () => {
          * ST-6). The ad-hoc check of the bump played 96 runs (12 seeds, 24 floors) the same way: bcedb300...637a before and after.
          */
         const total = createHash('sha256');
-        // The players of 082aaee8: a player added since (the ban list's `banning`, 2026-12-10) plays a run no old replay holds.
-        for (const [name, player] of Object.entries({ ...SOAK_PLAYERS, ...INFORMED_SOAK_PLAYERS }).filter(([name]) => name !== 'banning')) {
+        // The players of 082aaee8: a player added since (the ban list's `banning`, 2026-12-10; the starting kits' `kitted`, 2026-12-11) plays a run no old replay holds.
+        for (const [name, player] of Object.entries({ ...SOAK_PLAYERS, ...INFORMED_SOAK_PLAYERS }).filter(([name]) => name !== 'banning' && name !== 'kitted')) {
             const hash = createHash('sha256');
             for (let index = 0; index < 2; index += 1) {
                 const report = soakRun({

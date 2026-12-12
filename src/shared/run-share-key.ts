@@ -1,5 +1,6 @@
 import type { RelicId, RunState } from './contracts';
 import { decodeRelicBans, encodeRelicBans } from './relic-ban-rules';
+import { decodeStartingKit, encodeStartingKit, STARTING_KITS_FROM, type StartingKitId } from './starting-kit-rules';
 
 /**
  * The recipe that reproduces a run on another machine.
@@ -22,6 +23,11 @@ import { decodeRelicBans, encodeRelicBans } from './relic-ban-rules';
  * with a pattern that ends at the seed and ignores whatever follows, so a trailing segment would be dropped and the seed
  * played with every relic on the shelf - a different run under the same key. Placed here, that build finds no seed where
  * it expects one and refuses the key. A run without bans writes no segment, so its key is exactly what it always was.
+ *
+ * A run with a starting kit (`starting-kit-rules.ts`) carries it the same way, as `k<code>` after the ban segment and before
+ * the seed (`md1:classic:123:k2:12345`, the code the kit's index in the append-only `STARTING_KIT_ORDER`), for the same
+ * reason: a build without kits refuses the key rather than play the seed from the plain start. A kit on rules older than
+ * `STARTING_KITS_FROM`, or a code this build does not ship, is refused too.
  */
 
 export const RUN_SHARE_KEY_PREFIX = 'md1';
@@ -37,6 +43,8 @@ export interface RunShareKey {
     readonly seed: number;
     /** The ban list (`relic-ban-rules.ts`): only when the run banned something, so older keys read as they always did. */
     readonly relicBans?: readonly RelicId[];
+    /** The starting kit (`starting-kit-rules.ts`): only when the run started with one, so older keys read as they always did. */
+    readonly startingKit?: StartingKitId;
 }
 
 /**
@@ -88,13 +96,14 @@ export const describeRunShareKey = (run: RunState): { key: RunShareKey } | { ref
             variant,
             ...(rulesVersion >= 64 && run.campPreference ? { campPreference: run.campPreference } : {}),
             ...(run.depth ? { depth: run.depth } : {}),
-            ...(run.relicBans && run.relicBans.length > 0 ? { relicBans: [...run.relicBans] } : {})
+            ...(run.relicBans && run.relicBans.length > 0 ? { relicBans: [...run.relicBans] } : {}),
+            ...(run.startingKit ? { startingKit: run.startingKit } : {})
         }
     };
 };
 
 export const encodeRunShareKey = (key: RunShareKey): string =>
-    `${RUN_SHARE_KEY_PREFIX}:${key.variant}:${key.rulesVersion}:${key.relicBans && key.relicBans.length > 0 ? `b${encodeRelicBans(key.relicBans)}:` : ''}${key.seed}${key.rulesVersion >= 64 && key.campPreference ? `:${key.campPreference}` : ''}${key.depth ? `:d${key.depth}` : ''}`;
+    `${RUN_SHARE_KEY_PREFIX}:${key.variant}:${key.rulesVersion}:${key.relicBans && key.relicBans.length > 0 ? `b${encodeRelicBans(key.relicBans)}:` : ''}${key.startingKit ? `k${encodeStartingKit(key.startingKit)}:` : ''}${key.seed}${key.rulesVersion >= 64 && key.campPreference ? `:${key.campPreference}` : ''}${key.depth ? `:d${key.depth}` : ''}`;
 
 const VARIANTS: ReadonlySet<string> = new Set<RunShareVariant>(['classic', 'pin_vow', 'practice', 'scholar', 'wild']);
 
@@ -106,11 +115,11 @@ const VARIANTS: ReadonlySet<string> = new Set<RunShareVariant>(['classic', 'pin_
 export const parseRunShareKey = (input: string): RunShareKey | null => {
     // The camp segment is one of its words, so a Depth segment (`:d5`) is never read as a camp.
     // The ban segment (`:b<hex>`) sits before the seed, where an older build's pattern refuses it (see the header).
-    const match = /md1:([a-z_]+):(\d+):(?:b([0-9a-f]+):)?(\d+)(?::(survive|study|score|evolve))?(?::d(\d+))?/iu.exec(input.trim());
+    const match = /md1:([a-z_]+):(\d+):(?:b([0-9a-f]+):)?(?:k(\d+):)?(\d+)(?::(survive|study|score|evolve))?(?::d(\d+))?/iu.exec(input.trim());
     if (!match) {
         return null;
     }
-    const [, rawVariant = '', rawRules = '', rawBans, rawSeed = '', rawCamp, rawDepth] = match;
+    const [, rawVariant = '', rawRules = '', rawBans, rawKit, rawSeed = '', rawCamp, rawDepth] = match;
     const variant = rawVariant.toLowerCase();
     if (!VARIANTS.has(variant)) {
         return null;
@@ -125,8 +134,12 @@ export const parseRunShareKey = (input: string): RunShareKey | null => {
     // A ban segment naming a relic this build does not have is refused: the run it names cannot be played here.
     const relicBans = rawBans ? decodeRelicBans(rawBans.toLowerCase()) : [];
     if (relicBans === null) return null;
+    // A kit this build does not ship, or one on rules before kits, names a run that cannot be played here.
+    const startingKit = rawKit ? decodeStartingKit(rawKit) : null;
+    if (rawKit && (startingKit === null || rulesVersion < STARTING_KITS_FROM)) return null;
     return { rulesVersion, seed, variant: variant as RunShareVariant,
         ...(rulesVersion >= 64 && rawCamp ? { campPreference: rawCamp.toLowerCase() as RunState['campPreference'] } : {}),
         ...(Number.isSafeInteger(depth) && depth > 0 ? { depth } : {}),
-        ...(relicBans.length > 0 ? { relicBans } : {}) };
+        ...(relicBans.length > 0 ? { relicBans } : {}),
+        ...(startingKit ? { startingKit } : {}) };
 };

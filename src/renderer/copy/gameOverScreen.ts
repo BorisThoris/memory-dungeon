@@ -42,6 +42,8 @@ export const gameOverScreenCopy = {
     rateOnSteam: tr.s('Enjoying the Dungeon? Review it on Steam'),
     /** Why a strong assisted run did not offer the global record. */
     assistedRun: tr.s('Assisted run: an assist was on, so it stays off the global record.'),
+    /** The starting kit the run was played with (`starting-kit-rules.ts`): a run input, named with the result. */
+    startingKitRun: (title: string): string => tr`Started with the ${title}.`,
     actionKicker: tr.s('Next move'),
     actionHeading: tr.s('Continue the archive'),
     playAgainLabel: tr.s('Play Again'),

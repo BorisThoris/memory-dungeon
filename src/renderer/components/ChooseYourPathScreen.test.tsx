@@ -161,7 +161,8 @@ describe('ChooseYourPathScreen', () => {
 
         const sheet = screen.getByTestId('classic-setup-sheet');
         // The clock left with the timer: the sheet asks about vows, pacing and chaos, never minutes.
-        expect(within(sheet).queryByRole('radio')).toBeNull();
+        // The only radios are the starting kits' (2026-12-11); none picks a time.
+        expect(within(sheet).queryAllByRole('radio').every((radio) => radio.getAttribute('name') === 'starting-kit')).toBe(true);
         expect(within(sheet).queryByText(/minutes|clock/i)).toBeNull();
         await user.click(within(sheet).getByRole('checkbox', { name: new RegExp(CLASSIC_SETUP_COPY.calmLabel, 'iu') }));
         await user.click(within(sheet).getByRole('button', { name: /^start run$/i }));

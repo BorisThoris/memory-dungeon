@@ -1342,7 +1342,9 @@
                 "src/shared/run-creation-rules.ts",
                 "src/renderer/store/runStartState.ts"
             ],
-            "reads": [],
+            "reads": [
+                "startingKit"
+            ],
             "writes": [
                 "activeContract",
                 "activeMutators"
@@ -3997,6 +3999,38 @@
             "tests": [
                 "src/shared/relic-pool-loom.test.ts"
             ]
+        },
+        {
+            "id": "inventory.starting_kits",
+            "label": "Starting kits",
+            "kind": "inventory",
+            "role": "a_kit_chosen_before_the_run_swaps_its_starting_tools_misses_gold_or_relic",
+            "evidence": [
+                "src/shared/starting-kit-rules.ts",
+                "src/shared/run-creation-rules.ts",
+                "src/shared/run-share-key.ts",
+                "src/renderer/components/ChooseYourPathScreen.tsx",
+                "src/renderer/components/GameOverScreen.tsx"
+            ],
+            "reads": [
+                "runRulesVersion"
+            ],
+            "writes": [
+                "startingKit"
+            ],
+            "enables": [
+                "progression.store_stop"
+            ],
+            "blocks": [],
+            "softlockGuards": [
+                "a-kit-the-start-cannot-pay-for-is-refused",
+                "a-kit-never-leaves-fewer-than-one-opening-miss"
+            ],
+            "tests": [
+                "src/shared/starting-kit-rules.test.ts",
+                "src/shared/test-hall-rooms.test.ts",
+                "src/shared/run-soak.test.ts"
+            ]
         }
     ],
     "edges": [
@@ -5739,6 +5773,24 @@
             "target": "board.sleepers",
             "kind": "modifies",
             "label": "from rules 124 a Sleeper the bird takes back while it sleeps leaves the sleeping list"
+        },
+        {
+            "source": "progression.run_setup",
+            "target": "inventory.starting_kits",
+            "kind": "grants",
+            "label": "the kit picked on the setup sheet (or carried by a share key) is held to the run’s rules and stored on the run"
+        },
+        {
+            "source": "inventory.starting_kits",
+            "target": "progression.store_stop",
+            "kind": "modifies",
+            "label": "the Coin Purse’s gold is spent at the first stop, and a kit relic is held, so the shelf never offers it"
+        },
+        {
+            "source": "inventory.starting_kits",
+            "target": "feedback.gameplay_hud",
+            "kind": "displays",
+            "label": "the setup sheet lists each kit’s trade, and the results screen names the kit the run started with"
         }
     ],
     "coverage": {

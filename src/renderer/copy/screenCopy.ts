@@ -97,6 +97,10 @@ export const CLASSIC_SETUP_COPY = {
     campStudy: tr.s('Study · study time, peeks'),
     campScore: tr.s('Score · combo gold'),
     campEvolve: tr.s('Evolve · the relics your blueprints ask for'),
+    kitLabel: tr.s('Starting kit'),
+    kitHint: tr.s('Swap what the run starts with. A kit trades, it never adds: every one gives something up.'),
+    kitNone: tr.s('No kit'),
+    kitNoneBody: tr.s('One peek, one bomb, three lives.'),
     depthLabel: tr.s('Depth'),
     depthHint: tr.s('Every rung up to the Depth you pick is in play. Fell the Warden to open the next.'),
     /** The ladder, opened already lit (DGE-004's banked progress): the Warden you felled opened the first rung. */

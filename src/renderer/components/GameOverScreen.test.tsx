@@ -191,6 +191,18 @@ describe('how the run ended', () => {
         expect(screen.queryByTestId('game-over-death-help')).toBeNull();
     });
 
+    it('names the starting kit a run was played with, and says nothing of one for a plain run', () => {
+        const kitted = finishMemorizePhase(createNewRun(100, { runSeed: 0xabc, startingKit: 'purse' }));
+        const { unmount } = render(<GameOverScreen run={createRunSummary({ ...kitted, runEndReason: 'quit', status: 'gameOver' }, [])} />);
+        fireEvent.click(screen.getByTestId('run-end-cinematic-record'));
+        expect(screen.getByTestId('game-over-starting-kit').textContent).toMatch(/Coin Purse/u);
+        unmount();
+        const plain = finishMemorizePhase(createNewRun(100, { runSeed: 0xabc }));
+        render(<GameOverScreen run={createRunSummary({ ...plain, runEndReason: 'quit', status: 'gameOver' }, [])} />);
+        fireEvent.click(screen.getByTestId('run-end-cinematic-record'));
+        expect(screen.queryByTestId('game-over-starting-kit')).toBeNull();
+    });
+
     it('says nothing about it for a summary from before the reason was recorded', () => {
         renderScreen(withReason(undefined));
         expect(screen.queryByTestId('game-over-end-reason')).toBeNull();

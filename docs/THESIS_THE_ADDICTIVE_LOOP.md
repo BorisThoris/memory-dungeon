@@ -5579,6 +5579,9 @@ In order, with the precondition for each:
 | 4 | **Authored puzzles inside the one mode** | Phase 3 complete |
 | 5 | **A build layer** | Phases 3 and 4 complete, plus a written answer to "what does this add that the Recall does not?" (Appendix C.8) |
 
+Starting kits (2026-12-11) are not this build layer: the owner overturned C.8 for kits that swap the run's start without adding
+to it, each measured to reach as deep as no kit, as variety against "runs feel the same" (`docs/product/STARTING_KITS_2026-12-11.md`).
+
 Note that (1) is not really an addition — it is finishing the generator we have. The first genuine
 *addition* is at position 2, and it is authored geometry rather than a new rule.
 
@@ -6760,7 +6763,7 @@ unlearnable.
 | Shop gold | **NEVER** |
 | The shop | **NEVER** |
 | Relics (all) | **NOT AS BUILT** — three of them (Tuning Fork, Magpie's Ledger, Suit Lens) touch the cascade well. **LATER**, as a project with its own justification, not as survivors of this one. Precondition: Phase 3 and Phase 4 complete, and a written answer to "what does this add that §44.2 does not?" |
-| Starting loadouts | **NEVER** |
+| Starting loadouts | **NEVER** for power. **Overturned 2026-12-11 by the owner for variety-only kits**: a kit may swap the start (a tool for a tool, tools for gold, a relic or a life) but never add to it, and ships only if paired seeds show it reaches as deep as no kit (`docs/product/STARTING_KITS_2026-12-11.md`) |
 | Peek / shuffle / undo / stray-remove charges | **ABSORBED** into the Recall |
 | Master keys | **NEVER** |
 
@@ -8826,7 +8829,7 @@ who has seen enough. (The skip already exists; it should stay.)
 | Route node types | 3 | 0 |
 | Route specials | 16 | 0 |
 | Relics | a pool | 0 |
-| Starting loadouts | 4 | 0 |
+| Starting loadouts | 4 | 0 (variety-only kits from 2026-12-11, C.8) |
 | Currencies | 1 (gold) | 0 |
 | Player powers | 5+ charges | 1 (the Recall) |
 | Screens between boards | 3–4 | 0 |
