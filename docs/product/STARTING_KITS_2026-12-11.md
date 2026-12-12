@@ -50,7 +50,7 @@ scale only.
 | ~~Lamplighter's Pack~~ (`lamplighter`, 3) | the Tallow Candle | the peek, the bomb and 1 miss, then 2 | **dropped** (section 3) |
 
 Why the Gilded Satchel can trade a relic for one bomb: the Chain pays only gold, and only on a long chain, so it is worth
-far less to a run than its shelf price. The measure below agrees (it is the one kit that measures slightly short).
+far less to a run than its shelf price. The measure below agrees: it lands near zero for both players.
 
 How the kits behave:
 
@@ -73,28 +73,33 @@ How the kits behave:
 - the informed-average and informed-careful players;
 - a 60-floor cap.
 
-It reports floors cleared, kit minus No kit, paired, with a bootstrap 95% interval. **The bar:** the pooled interval holds
-0, or the pooled mean is within ±0.5 floors. A kit that fails gets one retune and is measured again; if it fails again, it
+It reports floors cleared, kit minus No kit, paired, with a bootstrap 95% interval, per base and pooled over both.
+**The bar:** the pooled interval (800 paired seeds) holds 0, or the pooled mean is within ±0.5 floors. The bar is read on the
+pooled interval because the two bases are two samples of the same question: with five kits, two players and two bases there
+are 20 per-base intervals, and about one of them should miss zero by chance alone. A kit that fails gets one retune and is measured again; if it fails again, it
 is dropped.
 
-Round 1 (all six kits, 4408 s). No kit reached 16.86 floors (average player) and 28.96 floors (careful player). Pooled
-results:
+Round 1 (all six kits, 4408 s). No kit reached 16.86 floors (average player) and 28.96 floors (careful player). Kit minus No kit, paired, [95%]:
 
-| Kit | Average: kit minus No kit [95%] | Careful: kit minus No kit [95%] | Verdict |
-|---|---|---|---|
-| Seer's Satchel | +0.04 [-0.49, 0.58] | +0.18 [-0.73, 1.06] | ships |
-| Sapper's Pouch | +0.33 [-0.19, 0.84] | +0.21 [-0.72, 1.17] | ships |
-| Coin Purse | +0.08 [-0.48, 0.63] | +0.41 [-0.50, 1.32] | ships |
-| Lamplighter's Pack (Candle for peek, bomb, 1 miss) | **+0.81 [0.23, 1.40]** | -0.13 [-1.16, 0.93] | fails: retune |
-| Gilded Satchel | -0.02 [-0.59, 0.56] | -0.40 [-1.39, 0.57] | ships |
-| Reserve Pouch | +0.09 [-0.49, 0.67] | -0.19 [-1.12, 0.74] | ships |
+| Kit | Average, base 31337 | Average, base 1000003 | **Average, pooled** | Careful, base 31337 | Careful, base 1000003 | **Careful, pooled** | Verdict |
+|---|---|---|---|---|---|---|---|
+| Seer's Satchel | +0.19 [-0.58, 0.95] | -0.12 [-0.86, 0.60] | **+0.04 [-0.49, 0.58]** | -0.43 [-1.70, 0.87] | +0.80 [-0.45, 2.03] | **+0.18 [-0.73, 1.06]** | ships |
+| Sapper's Pouch | +0.66 [-0.02, 1.36] | -0.01 [-0.73, 0.73] | **+0.33 [-0.19, 0.84]** | -0.10 [-1.45, 1.27] | +0.52 [-0.75, 1.80] | **+0.21 [-0.72, 1.17]** | ships |
+| Coin Purse | -0.21 [-1.00, 0.56] | +0.37 [-0.42, 1.18] | **+0.08 [-0.48, 0.63]** | -0.61 [-1.78, 0.62] | *+1.43 [0.11, 2.77]* | **+0.41 [-0.50, 1.32]** | ships (see below) |
+| Lamplighter's Pack (Candle for peek, bomb, 1 miss) | *+1.22 [0.41, 2.04]* | +0.39 [-0.45, 1.22] | ***+0.81 [0.23, 1.40]*** | -0.19 [-1.60, 1.30] | -0.07 [-1.62, 1.44] | **-0.13 [-1.16, 0.93]** | fails: retune |
+| Gilded Satchel | +0.57 [-0.27, 1.41] | -0.61 [-1.45, 0.24] | **-0.02 [-0.59, 0.56]** | -0.89 [-2.32, 0.58] | +0.08 [-1.32, 1.46] | **-0.40 [-1.39, 0.57]** | ships |
+| Reserve Pouch | +0.29 [-0.53, 1.16] | -0.12 [-0.92, 0.70] | **+0.09 [-0.49, 0.67]** | -0.65 [-1.91, 0.63] | +0.27 [-1.06, 1.55] | **-0.19 [-1.12, 0.74]** | ships |
+
+Italic intervals miss zero. **One shipped kit misses zero on one base:** the Coin Purse for the careful player on base
+1000003 (+1.43 [0.11, 2.77]). On the other base the same kit and player measure -0.61, and the pooled interval holds zero,
+so it ships under the pooled bar. It is the kit to re-measure first if the store prices or the planned buyer change.
 
 Round 2 measured only the retuned Lamplighter's Pack: the Candle for the peek, the bomb and **two** opening misses
 (882 s).
 
-| Kit | Average [95%] | Careful [95%] | Verdict |
-|---|---|---|---|
-| Lamplighter's Pack (Candle for peek, bomb, 2 misses) | **+0.60 [0.01, 1.23]** | -0.13 [-1.15, 0.90] | fails: **dropped** |
+| Kit | Average, base 31337 | Average, base 1000003 | **Average, pooled** | **Careful, pooled** | Verdict |
+|---|---|---|---|---|---|
+| Lamplighter's Pack (Candle for peek, bomb, 2 misses) | +0.75 [-0.10, 1.60] | +0.45 [-0.42, 1.28] | ***+0.60 [0.01, 1.23]*** | **-0.13 [-1.15, 0.90]** | fails: **dropped** |
 
 **The Tallow Candle is worth more to an average player than a whole opening bank.** It lights neighbours after a floor's
 first matches, so it helps most the player who forgets. A kit built around it would need a cost the start does not have.
@@ -113,8 +118,9 @@ The raw tables are in `D:\agent-work\memory-dungeon\2026-12-11-kits\kits-round1.
 
 - **All kits are open from the first run.** A kit adds no power, so locking one would only hide variety. The pacing past the
   first session comes from the Depths, the Codex and the feats. Replicat's starter decks unlock, but they are power.
-- **A kit run stays on the global record**, as the owner ruled for variety. The measure found no gain that would justify
-  keeping kit runs off it.
+- **A kit run stays on the global record**, as the owner ruled for variety. No shipped kit's pooled interval excludes zero
+  (section 3; the one per-base miss is the Coin Purse's, named there), so there is no measured gain to keep kit runs off
+  it.
 - **The results screen names the kit** ("Started with the Coin Purse.", test id `game-over-starting-kit`).
 - **A retry keeps the kit** (`classicRunSetupFromRun`).
 

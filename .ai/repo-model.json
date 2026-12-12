@@ -1401,8 +1401,8 @@
     {
       "path": "docs/product/STARTING_KITS_2026-12-11.md",
       "category": "documentation",
-      "bytes": 9316,
-      "sha256": "e6aec18c136b03836b007cc156b16c3e07f5b4572ec0a493ff87ada2ab01fc9a"
+      "bytes": 10851,
+      "sha256": "fdc840712682b3810163f12c2ee6f5fb74342d517475a1456c8ab484db54c0d8"
     },
     {
       "path": "docs/product/STEAM_AUDIT_VERIFICATION_2026-10-22.md",
@@ -13119,8 +13119,8 @@
     {
       "path": "src/renderer/components/GameOverScreen.test.tsx",
       "category": "test",
-      "bytes": 21396,
-      "sha256": "6b16151a43f7565a6ca0a9549f7cc40f2662bfe24cda36f9111cfe9b8a4824a6"
+      "bytes": 22292,
+      "sha256": "5ee3abc5ea3e4b15e2e0843403f817a912f65d3bfebc4b72da9bcea295057f17"
     },
     {
       "path": "src/renderer/components/GameOverScreen.tsx",
@@ -30751,7 +30751,7 @@
       "path": "src/renderer/components/GameOverScreen.test.tsx",
       "layer": "renderer",
       "role": "test",
-      "lineCount": 430,
+      "lineCount": 442,
       "imports": [
         "file:src/renderer/components/GameOverScreen.tsx",
         "file:src/shared/contracts.ts",
