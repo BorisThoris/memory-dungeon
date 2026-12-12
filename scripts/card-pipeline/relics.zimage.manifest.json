@@ -202,13 +202,6 @@
       "target": "src/renderer/assets/ui/relics/relic-pendulum.webp",
       "seed": 71280,
       "prompt": "Dark fantasy game relic: a brass pendulum hanging from a small ornate bracket on a thin golden chain, a round polished weight with a glowing teal gem at its centre, swung a little to one side with a faint golden arc of light behind it, centred alone on a plain deep slate-blue ground with soft even studio light from the front, gentle cyan rim glow and warm gold highlights, painterly dark fantasy digital painting in gold and teal, one clear object filling the middle of the square image, crisp silhouette readable at small size."
-    },
-    {
-      "id": "relic-surveyors-chain",
-      "relic": "surveyors_chain",
-      "target": "src/renderer/assets/ui/relics/relic-surveyors-chain.webp",
-      "seed": 71290,
-      "prompt": "Dark fantasy game relic: a surveyor's measuring chain of linked brass rings stretched taut in a straight line between two small iron survey pins, each tenth link marked with a glowing teal tag, centred alone on a plain deep slate-blue ground with soft even studio light from the front, gentle cyan rim glow and warm gold highlights, painterly dark fantasy digital painting in gold and teal, one clear object filling the middle of the square image, crisp silhouette readable at small size."
     }
   ]
 }

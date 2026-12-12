@@ -29,18 +29,18 @@ export default defineMechanic({
     ],
     ledger: {
         verdict: 'changed',
-        generation: 302,
+        generation: 304,
         present: ['kinshipKnot', 'kinshipKnotOpen', 'kinshipKnotLife', 'kinshipKnotHeld', 'kinshipKnotRowSuit', 'LOOM_RETIED_FROM', 'KINSHIP_KNOT_PER_FLOOR'],
         gone: ['kinshipKnotPairs', 'armKinshipKnot', 'poolKinPairs'],
-        note: 'Rules 123 (built and measured as 121; relic-pool-loom.ts): held back. Gifted it gains +2.77 [2.32, 3.25] floors pooled, above Deep Pockets (+1.35) and Mend Thread (+1.47), but it pays back in a median 5 floors for both players: R9 fails (STORE_TRAITS_REDESIGN_2026-11-27.md, Rules 123 (built as 121)).'
+        note: 'Rules 125 (relic-pool-loom.ts): redesigned and still held back. Two matches in a row of one element put a spent miss back, or on a full bank forgive the floor\u2019s next miss, once a floor. Gifted it gains +1.06 [0.64, 1.49] floors (400 seeds on two bases, both players), under Deep Pockets (+1.29) and Mend Thread (+1.40), and the careful player waits a median 4 floors for the first miss it saves: R9 fails after two retunes (STORE_TRAITS_REDESIGN_2026-11-27.md, Rules 125). The rules-123 Knot (a kin pair re-keyed on a plain floor) gained +2.77 but paid back in 5.'
     },
     census: {
         exemption: {
-            generation: 302,
-            reason: 'Held back after measuring (rules 123, built as 121): no shelf offers it, so no run, census or soak player can hold it. The unit tests ready it and walk its rule, its floor limit and the rules-123 gate; the relic-value soak gifts it with --include-held.'
+            generation: 304,
+            reason: 'Held back after measuring (rules 125): no shelf offers it, so no run, census or soak player can hold it. The unit tests ready it and walk the tie, the row broken, the full bank\u2019s held miss and the rules-125 gate through the real miss bank; the relic-value soak gifts it with --include-held.'
         }
     },
-    hall: { checkedElsewhere: 'Held back: no run can hold it, so a hall room would walk a relic that never acts. relic-pool-loom.test.ts readies it and walks its rules through the real turn and flip seams.' },
+    hall: { checkedElsewhere: 'Held back: no run can hold it, so a hall room would walk a relic that never acts. relic-pool-loom.test.ts readies it and walks its rules through the real turn seam and miss bank.' },
     codex: { see: [{ list: 'core', topic: 'store' }] },
     soak: { invariants: ['a Kinship Knot life answers a second match in a row of one element, one life inside the cap, or forgives one later miss'] }
 });

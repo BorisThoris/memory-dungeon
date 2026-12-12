@@ -3,13 +3,13 @@
   "generator": "scripts/ai-repo-model.mjs",
   "repository": {
     "name": "memory-dungeon",
-    "trackedFileCount": 3889,
-    "codeFileCount": 1675,
-    "exportedSymbolCount": 5495,
+    "trackedFileCount": 3887,
+    "codeFileCount": 1674,
+    "exportedSymbolCount": 5494,
     "contentItemCount": 16,
     "mechanicCount": 111,
     "stateFieldCount": 188,
-    "relationshipCount": 15711
+    "relationshipCount": 15704
   },
   "inventory": [
     {
@@ -843,8 +843,8 @@
     {
       "path": "docs/gameplay/GAMEPLAY_MECHANICS_CATALOG.auto-appendix.md",
       "category": "documentation",
-      "bytes": 170679,
-      "sha256": "5500c4fb50e9205b2229219f3dd452a3796570b3ae70148b25126f40cb0c12f3"
+      "bytes": 172925,
+      "sha256": "57fbae7ffa2b1c663ecdecd6da12fba28b6bf29a99d17e82d249db729ec850a6"
     },
     {
       "path": "docs/gameplay/GAMEPLAY_MECHANICS_CATALOG.md",
@@ -1353,8 +1353,8 @@
     {
       "path": "docs/product/COMPETITOR_GAPS_2026-12-08.md",
       "category": "documentation",
-      "bytes": 21289,
-      "sha256": "661234576443739e72a00cf88ef05956d815f3b6a8a02d283f6d9e2be87ca925"
+      "bytes": 22410,
+      "sha256": "fca5c8ae696b7baa564460e0b94fddc43c8ff8e74f956fdd922c52a63ce63322"
     },
     {
       "path": "docs/product/COMPETITOR_REFRESH_2026-12-10.md",
@@ -1485,8 +1485,8 @@
     {
       "path": "docs/product/STORE_TRAITS_REDESIGN_2026-11-27.md",
       "category": "documentation",
-      "bytes": 161244,
-      "sha256": "c7779819e51e38f45128ae1b81b62fc49e13ec822b1ff1243d063e82cc9fcb44"
+      "bytes": 174107,
+      "sha256": "81b097a9ed97f1b96e889bbc2a77848b377e00f4c744a80bac32a62eb6b2093c"
     },
     {
       "path": "docs/product/TASK_RECONCILIATION_2026-10-22.md",
@@ -2692,7 +2692,7 @@
       "path": "docs/system-diagrams/README.md",
       "category": "documentation",
       "bytes": 33564,
-      "sha256": "21ee2ba47452ce2274d8e2bc0129de6bd29dfecc2cc384c7d40aa1ceb7b270da"
+      "sha256": "1608d3a1a7632701c32b36d241153ea54351f3670c3a15131c0f46458eb9babc"
     },
     {
       "path": "docs/THESIS_THE_ADDICTIVE_LOOP.md",
@@ -5559,14 +5559,14 @@
     {
       "path": "scripts/card-pipeline/relics.zimage.manifest.json",
       "category": "script",
-      "bytes": 18046,
-      "sha256": "fe41f192a7c8cfa37029ce5a913b411f0c875ab65645b387c7bcf77ef7741161"
+      "bytes": 17358,
+      "sha256": "bbc90a95d4c2a6f30f736ceb51747550d373ad83dc93b6fcb15865f5bd4e27bb"
     },
     {
       "path": "scripts/card-pipeline/relics.zimage.picks.json",
       "category": "script",
-      "bytes": 1168,
-      "sha256": "db343567e71836b08830988f646aeeb6f6280347ab29b52958702e8f21906c36"
+      "bytes": 1134,
+      "sha256": "8b833a22be7c48c167eea473dd07d55df6ea02eac348b595eebc53d2500a572d"
     },
     {
       "path": "scripts/card-pipeline/requirements-local-card-backs.txt",
@@ -6411,8 +6411,8 @@
     {
       "path": "scripts/soak-store-ablation.ts",
       "category": "script",
-      "bytes": 41023,
-      "sha256": "35326a19cfe5b6194526a2d0da4725cfb7a1ebd354739b2d5e5adb722c42b443"
+      "bytes": 41182,
+      "sha256": "7e8e6833ebe869e264ff536ce316433cae66110a62d097178ea193eafcb637c5"
     },
     {
       "path": "scripts/steam-cloud-config.ts",
@@ -6813,8 +6813,8 @@
     {
       "path": "src/mechanics/board_turn_resolution/mechanic.ts",
       "category": "source",
-      "bytes": 8508,
-      "sha256": "06679ef1b5fc8937cbea686876ca5cf8e28b6433eb148882ac56115a5ed8c275"
+      "bytes": 8611,
+      "sha256": "d64cb8e3b3e87108da9da95cece60073ab08f03a048d874daea8b2974f48a094"
     },
     {
       "path": "src/mechanics/bomb/hall.ts",
@@ -6861,8 +6861,8 @@
     {
       "path": "src/mechanics/carve/mechanic.ts",
       "category": "source",
-      "bytes": 4776,
-      "sha256": "dc9125b9e3766e03c643206cacb5b193b0078f1256bf3dc959303286cbcfd056"
+      "bytes": 4879,
+      "sha256": "fbed794a5c8fd148a1f9bbad0e2799891d689e1bfc3dc2a6e52a1c16200b8214"
     },
     {
       "path": "src/mechanics/chain_chunk_fever/hall.ts",
@@ -6873,8 +6873,8 @@
     {
       "path": "src/mechanics/chain_chunk_fever/mechanic.ts",
       "category": "source",
-      "bytes": 16109,
-      "sha256": "9e3e99df86408e5d5837bc32c85b5bf8ff2419f5fb26c8205ec2344063666590"
+      "bytes": 16212,
+      "sha256": "d4b428e9107baa3c2b482a9e53d829d133439c5539fdd1588fcb6fc30328284f"
     },
     {
       "path": "src/mechanics/cleanup/hall.ts",
@@ -6885,8 +6885,8 @@
     {
       "path": "src/mechanics/cleanup/mechanic.ts",
       "category": "source",
-      "bytes": 7154,
-      "sha256": "0b0bef7a8918c99269b8c61d4f6bd72dd4573f0d0e721772ca7322a0a2be60b9"
+      "bytes": 7257,
+      "sha256": "a55e898ac942fe4e2110b3a100f30969e4fc7874fb824bef7cfb5fc74bf8855d"
     },
     {
       "path": "src/mechanics/colossus/hall.ts",
@@ -6927,8 +6927,8 @@
     {
       "path": "src/mechanics/conduit/mechanic.ts",
       "category": "source",
-      "bytes": 6890,
-      "sha256": "40541342b3d1927524fbe43a70ef54a52910885015586b1a47e4a71a220c739a"
+      "bytes": 6993,
+      "sha256": "d0e4669b8eb9e802c10b0122aa1a7041f82938c2c3ec752c9b88a078875300c7"
     },
     {
       "path": "src/mechanics/contract_loadout/mechanic.ts",
@@ -6993,8 +6993,8 @@
     {
       "path": "src/mechanics/echo/mechanic.ts",
       "category": "source",
-      "bytes": 7064,
-      "sha256": "9b42053b637921f720366a30f1d4e8885f91dc919a90291223e4cf404b0f9f7f"
+      "bytes": 7167,
+      "sha256": "87a155e3a964bc58f1e5e846938f5299f752f695ed412f221028089b4d31199f"
     },
     {
       "path": "src/mechanics/element_alchemy/mechanic.ts",
@@ -7167,8 +7167,8 @@
     {
       "path": "src/mechanics/hall-index.ts",
       "category": "source",
-      "bytes": 7046,
-      "sha256": "0380498e5d2b3ab16e8569cfd439fc71396a2fbda43368f98de675892099a6f8"
+      "bytes": 6901,
+      "sha256": "f5e0c715d725c1e4c7eaef1735a3156e168d4d11031d42583ddbc53a4f6ea694"
     },
     {
       "path": "src/mechanics/heavy/mechanic.ts",
@@ -7185,8 +7185,8 @@
     {
       "path": "src/mechanics/hold/mechanic.ts",
       "category": "source",
-      "bytes": 5138,
-      "sha256": "46ced88e37d567c9d269c4ae3f02a358357360855e18166ab9ad8bf73a10ef35"
+      "bytes": 5241,
+      "sha256": "8aaaf5fa4d41a9686108fc8fff4a65d8914e6489333d8049076977a0d768e396"
     },
     {
       "path": "src/mechanics/hourglass_pair/hall.ts",
@@ -7245,8 +7245,8 @@
     {
       "path": "src/mechanics/kinship_knot/mechanic.ts",
       "category": "source",
-      "bytes": 3404,
-      "sha256": "cccd14ef969e0bb9ee9298accb85c61b58479bc1939387b503b60f6e88d069af"
+      "bytes": 3718,
+      "sha256": "c42e71d79a5d0cc98b0d6dd3d0847ec776ac7b4e183e265cc92169e93e0e73d7"
     },
     {
       "path": "src/mechanics/kinship_knot/soak.ts",
@@ -7305,8 +7305,8 @@
     {
       "path": "src/mechanics/looking_glass/mechanic.ts",
       "category": "source",
-      "bytes": 5476,
-      "sha256": "545f7690b682594a8360df7be2347eea888739eccbb0a637f7ac1c38aee09e8f"
+      "bytes": 5579,
+      "sha256": "d1834f681d3e17a4b2beb6c68c6ddc50257b5478872eea0c57574f46a14b968c"
     },
     {
       "path": "src/mechanics/magpie_thief/hall.ts",
@@ -7329,8 +7329,8 @@
     {
       "path": "src/mechanics/masks/mechanic.ts",
       "category": "source",
-      "bytes": 4714,
-      "sha256": "c77fb227ed5a7725f6fac40babb233f350994fce68798a582111507bfde9ad76"
+      "bytes": 4817,
+      "sha256": "3e1e1e8dc05357d31880004c674ac5717638d6fac9128aa11c2b5e04f2fe1ef2"
     },
     {
       "path": "src/mechanics/masons_square/hall.ts",
@@ -7407,8 +7407,8 @@
     {
       "path": "src/mechanics/n_back_anchor/mechanic.ts",
       "category": "source",
-      "bytes": 7435,
-      "sha256": "c2003c01dff34d6599ca9ac2f2592bad2e244732771fecb90f69f1c28e674e17"
+      "bytes": 7538,
+      "sha256": "df3307c5982157dea537d74978271c5eb1e36d889d9cf4fd9c6f9108e0588296"
     },
     {
       "path": "src/mechanics/peek_charge/mechanic.ts",
@@ -7419,8 +7419,8 @@
     {
       "path": "src/mechanics/peek/mechanic.ts",
       "category": "source",
-      "bytes": 6372,
-      "sha256": "a77f38f2980c3a7db813648eb7d4c34dd24e60540c0477dde1148b850353fda0"
+      "bytes": 6475,
+      "sha256": "862f819e667dc78a40b93bf49fc97f0df1d6d78d551bb4f9c3237bcafc82ca38"
     },
     {
       "path": "src/mechanics/pendulum/hall.ts",
@@ -7443,8 +7443,8 @@
     {
       "path": "src/mechanics/pin/mechanic.ts",
       "category": "source",
-      "bytes": 7630,
-      "sha256": "df7487b3669160df523ff095d68c3f6b3d5dff3694f006a56e301bce0abb6b9b"
+      "bytes": 7733,
+      "sha256": "4d3117862f9450c4b29251f356b153e55900092c3afc95a2d2a8c5ba3a9f04d9"
     },
     {
       "path": "src/mechanics/plumb_line/mechanic.ts",
@@ -7569,8 +7569,8 @@
     {
       "path": "src/mechanics/restless_floor/mechanic.ts",
       "category": "source",
-      "bytes": 7737,
-      "sha256": "a9a4cafeda6cadb1b679154368c28e7513e5de5e4bcc4db2121ce95b98da340d"
+      "bytes": 7840,
+      "sha256": "c4e307a55bfe61856944edcfecce464bbd9c49c90b6b5ce64f6df9370636fb56"
     },
     {
       "path": "src/mechanics/run_flow/mechanic.ts",
@@ -7641,8 +7641,8 @@
     {
       "path": "src/mechanics/skittish_cards/mechanic.ts",
       "category": "source",
-      "bytes": 8210,
-      "sha256": "86b0a3863ca193930b41c47f12403a4fd452588140921d3dda11dd28f30b3b95"
+      "bytes": 8313,
+      "sha256": "8edfebfecbb4533a570c4603d98ba0dfdd42ece7d18002b5d309a2c08d2dc050"
     },
     {
       "path": "src/mechanics/sleepers/hall.ts",
@@ -7735,16 +7735,10 @@
       "sha256": "dcecbd5f7ca95d6cf032a610e6cc5abbaa3284098823a4527a2e4dee5dd1aae7"
     },
     {
-      "path": "src/mechanics/surveyors_chain/hall.ts",
-      "category": "source",
-      "bytes": 2827,
-      "sha256": "76245766ad9e2e6d3643fdfbb6c037d5cf3a90162d7aae79d2a021cb3f40f54d"
-    },
-    {
       "path": "src/mechanics/surveyors_chain/mechanic.ts",
       "category": "source",
-      "bytes": 3043,
-      "sha256": "3b378f86cccd872a4567e586227e3d1bbe3e3c5a598d3ec3826ddde890dc1a45"
+      "bytes": 3637,
+      "sha256": "b93d1cd2442614c020e33e9dfa65e6e0ccf7e79d8973fe5d1695eea5a6935493"
     },
     {
       "path": "src/mechanics/surveyors_chain/soak.ts",
@@ -7803,8 +7797,8 @@
     {
       "path": "src/mechanics/wanderers/mechanic.ts",
       "category": "source",
-      "bytes": 5618,
-      "sha256": "f760a16ae91ba7c29f9f4255cd7253ee4405708858fd62132e55210f663b4660"
+      "bytes": 5721,
+      "sha256": "35ce351d01aa99af10c6f2c8fb88f29fec325e7c6cd85ef53739febf37acd153"
     },
     {
       "path": "src/mechanics/warden/hall.ts",
@@ -7917,8 +7911,8 @@
     {
       "path": "src/renderer/assets/ASSET_SOURCES.md",
       "category": "source",
-      "bytes": 22800,
-      "sha256": "e49f7e72ad7d9846fc364c06bc245894051b9b46d6b08a40af5a31c9baba90f0"
+      "bytes": 22743,
+      "sha256": "4cc932510ad21d687e28a8028dd1567ff5cc72fbfb01b8b9fe9c6ce33439dd25"
     },
     {
       "path": "src/renderer/assets/assetDropInReadiness.test.ts",
@@ -11189,12 +11183,6 @@
       "category": "source",
       "bytes": 3558,
       "sha256": "e43f33293d8b38053833d69b8f6f787888f0fe18004bb7ed5d13f7939f9712db"
-    },
-    {
-      "path": "src/renderer/assets/ui/relics/relic-surveyors-chain.webp",
-      "category": "source",
-      "bytes": 2322,
-      "sha256": "bc907b1a75ec9dc9aae65c1552be3658dbbdf7ddba656eaa40ef5c2d908488b9"
     },
     {
       "path": "src/renderer/assets/ui/relics/relic-tallow-candle.webp",
@@ -17289,8 +17277,8 @@
     {
       "path": "src/shared/__snapshots__/mechanics-catalog-appendix-builder.test.ts.snap",
       "category": "source",
-      "bytes": 171171,
-      "sha256": "95e075efebea3792af6ce74bfa7f027427ed6bcd1425cb674f89f04371e18202"
+      "bytes": 173417,
+      "sha256": "78f18e441eaae01fdb62b547b139afb14da95f1c0b7ca5f50a9d0e71afe55a79"
     },
     {
       "path": "src/shared/accessibility-targets-audit.test.ts",
@@ -17889,8 +17877,8 @@
     {
       "path": "src/shared/contracts.ts",
       "category": "source",
-      "bytes": 88754,
-      "sha256": "0f83d77fc729332c83415bf48f766772b20f407b6fc3731623c7a92f22659a4e"
+      "bytes": 88787,
+      "sha256": "b367f802b842f1c0eb3447da0cbf10f91a432e48939ea658aa36b6dff2c59861"
     },
     {
       "path": "src/shared/control-label-ambiguity.test.ts",
@@ -18591,8 +18579,8 @@
     {
       "path": "src/shared/gameplay-interaction-graph-data.json",
       "category": "source",
-      "bytes": 204132,
-      "sha256": "aced0a31b6741f3bd3d416231e310d495875135d42fb3ab57d5d1de6676c6d68"
+      "bytes": 204090,
+      "sha256": "df7ad741b195a1de87b4d54e9282b98a29b495845a1dde51745f824b6a19ef07"
     },
     {
       "path": "src/shared/gameplay-interaction-graph.test.ts",
@@ -19581,8 +19569,8 @@
     {
       "path": "src/shared/relic-ban-rules.test.ts",
       "category": "test",
-      "bytes": 9490,
-      "sha256": "fd7a4b2e475dbb08cf77d88392a2fa7a3c4179dc4a218bf08bac2bbea94558a6"
+      "bytes": 9502,
+      "sha256": "e436a65a8d1a82a52d2d347e984ac1434a27f2187fd107c1e598bb192e8e1be2"
     },
     {
       "path": "src/shared/relic-ban-rules.ts",
@@ -19677,8 +19665,8 @@
     {
       "path": "src/shared/relic-pool-loom.ts",
       "category": "source",
-      "bytes": 14290,
-      "sha256": "17d6abfb1a84a41c0a157a366ecdd0cee8ba060efd9c0c094c50efd81425ac81"
+      "bytes": 14389,
+      "sha256": "6966ccae052e69dc12cace15afe825a31728ee5ca03e74aa7d24325ee1c2e2b8"
     },
     {
       "path": "src/shared/relic-pool-risk.test.ts",
@@ -19695,8 +19683,8 @@
     {
       "path": "src/shared/relic-pool-rules.test.ts",
       "category": "test",
-      "bytes": 18593,
-      "sha256": "5a068fd6e8a56818b3ed49d5fd201e758bd75c56aa7dddc7f37db13b4cb312ef"
+      "bytes": 18523,
+      "sha256": "04cc9b803d3aa0555348095cfbf74be46e67f1749fb259b29a9663bc296ab53c"
     },
     {
       "path": "src/shared/relic-pool-rules.ts",
@@ -20085,8 +20073,8 @@
     {
       "path": "src/shared/run-soak-relics.test.ts",
       "category": "test",
-      "bytes": 36798,
-      "sha256": "f8990dc85be71e12442b80963e1154df9e52910a07668d7d0b5f5b130fe9f49f"
+      "bytes": 36858,
+      "sha256": "5c66e12e5097b0d73f62c7aa004b686cafde4f762a91b113e61ece70a6a9d13f"
     },
     {
       "path": "src/shared/run-soak.test.ts",
@@ -24974,7 +24962,7 @@
       "path": "src/mechanics/hall-index.ts",
       "layer": "other",
       "role": "production",
-      "lineCount": 105,
+      "lineCount": 103,
       "imports": [
         "file:src/mechanics/bellows/hall.ts",
         "file:src/mechanics/bomb/hall.ts",
@@ -25019,7 +25007,6 @@
         "file:src/mechanics/starting_kits/hall.ts",
         "file:src/mechanics/still_bell_charge/hall.ts",
         "file:src/mechanics/storm_glass_charge/hall.ts",
-        "file:src/mechanics/surveyors_chain/hall.ts",
         "file:src/mechanics/turncoat_pair/hall.ts",
         "file:src/mechanics/wanderers/hall.ts",
         "file:src/mechanics/warden/hall.ts",
@@ -26556,23 +26543,6 @@
       ],
       "exports": [
         "symbol:src/mechanics/storm_glass_charge/mechanic.ts#default"
-      ],
-      "testedBy": []
-    },
-    {
-      "id": "file:src/mechanics/surveyors_chain/hall.ts",
-      "path": "src/mechanics/surveyors_chain/hall.ts",
-      "layer": "other",
-      "role": "production",
-      "lineCount": 34,
-      "imports": [
-        "file:src/shared/contracts.ts",
-        "file:src/shared/relic-pool-loom.ts",
-        "file:src/shared/test-hall-kit.ts",
-        "file:src/shared/test-hall-rooms.ts"
-      ],
-      "exports": [
-        "symbol:src/mechanics/surveyors_chain/hall.ts#rooms"
       ],
       "testedBy": []
     },
@@ -48252,7 +48222,7 @@
       "path": "src/shared/gameplay-interaction-graph-data.json",
       "layer": "shared",
       "role": "production",
-      "lineCount": 5826,
+      "lineCount": 5825,
       "imports": [],
       "exports": [],
       "testedBy": []
@@ -52075,7 +52045,7 @@
       "path": "src/shared/relic-pool-loom.ts",
       "layer": "shared",
       "role": "production",
-      "lineCount": 207,
+      "lineCount": 208,
       "imports": [
         "file:src/shared/contracts.ts",
         "file:src/shared/relic-pool-hooks.ts",
@@ -58400,16 +58370,16 @@
       "name": "BLOCK_HALL_ROOMS",
       "kind": "value",
       "file": "src/mechanics/hall-index.ts",
-      "line": 53,
-      "endLine": 101
+      "line": 52,
+      "endLine": 99
     },
     {
       "id": "symbol:src/mechanics/hall-index.ts#BlockHallRoomId",
       "name": "BlockHallRoomId",
       "kind": "type",
       "file": "src/mechanics/hall-index.ts",
-      "line": 104,
-      "endLine": 104
+      "line": 102,
+      "endLine": 102
     },
     {
       "id": "symbol:src/mechanics/heavy/mechanic.ts#default",
@@ -59154,14 +59124,6 @@
       "file": "src/mechanics/storm_glass_charge/mechanic.ts",
       "line": 10,
       "endLine": 67
-    },
-    {
-      "id": "symbol:src/mechanics/surveyors_chain/hall.ts#rooms",
-      "name": "rooms",
-      "kind": "value",
-      "file": "src/mechanics/surveyors_chain/hall.ts",
-      "line": 19,
-      "endLine": 33
     },
     {
       "id": "symbol:src/mechanics/surveyors_chain/mechanic.ts#default",
@@ -92192,16 +92154,16 @@
       "name": "LOOM_POOL_HOOKS",
       "kind": "value",
       "file": "src/shared/relic-pool-loom.ts",
-      "line": 206,
-      "endLine": 206
+      "line": 207,
+      "endLine": 207
     },
     {
       "id": "symbol:src/shared/relic-pool-loom.ts#LOOM_POOL_READY",
       "name": "LOOM_POOL_READY",
       "kind": "value",
       "file": "src/shared/relic-pool-loom.ts",
-      "line": 203,
-      "endLine": 203
+      "line": 204,
+      "endLine": 204
     },
     {
       "id": "symbol:src/shared/relic-pool-loom.ts#LOOM_RETIED_FROM",
@@ -104603,10 +104565,6 @@
         {
           "path": "src/shared/relic-pool-loom.test.ts",
           "line": 7
-        },
-        {
-          "path": "src/shared/test-hall-rooms.test.ts",
-          "line": 1
         }
       ],
       "enables": [],
@@ -111316,12 +111274,6 @@
       "id": "exports:src/mechanics/storm_glass_charge/mechanic.ts->symbol:src/mechanics/storm_glass_charge/mechanic.ts#default",
       "source": "file:src/mechanics/storm_glass_charge/mechanic.ts",
       "target": "symbol:src/mechanics/storm_glass_charge/mechanic.ts#default",
-      "kind": "exports"
-    },
-    {
-      "id": "exports:src/mechanics/surveyors_chain/hall.ts->symbol:src/mechanics/surveyors_chain/hall.ts#rooms",
-      "source": "file:src/mechanics/surveyors_chain/hall.ts",
-      "target": "symbol:src/mechanics/surveyors_chain/hall.ts#rooms",
       "kind": "exports"
     },
     {
@@ -142959,11 +142911,11 @@
       "label": "the Scout's Cord would be bought at the stop from rules 117, once ready (held back)"
     },
     {
-      "id": "grants:mechanic:progression.store_stop->mechanic:inventory.surveyors_chain:the Surveyor's Chain is bought at the stop from rules 125",
+      "id": "grants:mechanic:progression.store_stop->mechanic:inventory.surveyors_chain:the Surveyor's Chain is bought at the stop from rules 125, once ready",
       "source": "mechanic:progression.store_stop",
       "target": "mechanic:inventory.surveyors_chain",
       "kind": "grants",
-      "label": "the Surveyor's Chain is bought at the stop from rules 125"
+      "label": "the Surveyor's Chain is bought at the stop from rules 125, once ready"
     },
     {
       "id": "grants:mechanic:progression.store_stop->mechanic:power.bomb:bombs are bought",
@@ -147160,12 +147112,6 @@
       "kind": "imports"
     },
     {
-      "id": "imports:src/mechanics/hall-index.ts->src/mechanics/surveyors_chain/hall.ts",
-      "source": "file:src/mechanics/hall-index.ts",
-      "target": "file:src/mechanics/surveyors_chain/hall.ts",
-      "kind": "imports"
-    },
-    {
       "id": "imports:src/mechanics/hall-index.ts->src/mechanics/turncoat_pair/hall.ts",
       "source": "file:src/mechanics/hall-index.ts",
       "target": "file:src/mechanics/turncoat_pair/hall.ts",
@@ -149023,30 +148969,6 @@
       "id": "imports:src/mechanics/storm_glass_charge/mechanic.ts->src/mechanics/define.ts",
       "source": "file:src/mechanics/storm_glass_charge/mechanic.ts",
       "target": "file:src/mechanics/define.ts",
-      "kind": "imports"
-    },
-    {
-      "id": "imports:src/mechanics/surveyors_chain/hall.ts->src/shared/contracts.ts",
-      "source": "file:src/mechanics/surveyors_chain/hall.ts",
-      "target": "file:src/shared/contracts.ts",
-      "kind": "imports"
-    },
-    {
-      "id": "imports:src/mechanics/surveyors_chain/hall.ts->src/shared/relic-pool-loom.ts",
-      "source": "file:src/mechanics/surveyors_chain/hall.ts",
-      "target": "file:src/shared/relic-pool-loom.ts",
-      "kind": "imports"
-    },
-    {
-      "id": "imports:src/mechanics/surveyors_chain/hall.ts->src/shared/test-hall-kit.ts",
-      "source": "file:src/mechanics/surveyors_chain/hall.ts",
-      "target": "file:src/shared/test-hall-kit.ts",
-      "kind": "imports"
-    },
-    {
-      "id": "imports:src/mechanics/surveyors_chain/hall.ts->src/shared/test-hall-rooms.ts",
-      "source": "file:src/mechanics/surveyors_chain/hall.ts",
-      "target": "file:src/shared/test-hall-rooms.ts",
       "kind": "imports"
     },
     {
@@ -187966,12 +187888,6 @@
       "id": "tested_by:mechanic:inventory.surveyors_chain->file:src/shared/relic-pool-loom.test.ts",
       "source": "mechanic:inventory.surveyors_chain",
       "target": "file:src/shared/relic-pool-loom.test.ts",
-      "kind": "tested_by"
-    },
-    {
-      "id": "tested_by:mechanic:inventory.surveyors_chain->file:src/shared/test-hall-rooms.test.ts",
-      "source": "mechanic:inventory.surveyors_chain",
-      "target": "file:src/shared/test-hall-rooms.test.ts",
       "kind": "tested_by"
     },
     {

@@ -112,9 +112,9 @@ describe('the relic pool seam (rules 114)', () => {
         // Rules 123 (built as 121) (`relic-pool-loom.ts`): what the loom family ships, behind its own gate.
         expect([...RELIC_POOL_READY].filter((id) => relicPoolFromFor(id) === LOOM_POOL_FROM).sort()).toEqual(['pendulum']);
         expect(relicPoolFromFor('pendulum')).toBe(LOOM_POOL_FROM);
-        // Rules 125: the Knot and the Chain redesigned, behind their own gate; the Chain ships, the Knot is held back.
-        expect([...RELIC_POOL_READY].filter((id) => relicPoolFromFor(id) === LOOM_RETIED_FROM).sort()).toEqual(['surveyors_chain']);
-        expect([...LOOM_POOL_READY].sort()).toEqual(['pendulum', 'surveyors_chain']);
+        // Rules 125: the Knot and the Chain redesigned, behind their own gate; both are held back.
+        expect([...RELIC_POOL_READY].filter((id) => relicPoolFromFor(id) === LOOM_RETIED_FROM)).toEqual([]);
+        expect([...LOOM_POOL_READY]).toEqual(['pendulum']);
         for (const id of ['kinship_knot', 'surveyors_chain'] as const) expect(relicPoolFromFor(id), id).toBe(LOOM_RETIED_FROM);
         const hooked = RELIC_POOL_HOOKS.map((hook) => hook.id);
         expect(new Set(hooked).size, 'one hook per relic').toBe(hooked.length);

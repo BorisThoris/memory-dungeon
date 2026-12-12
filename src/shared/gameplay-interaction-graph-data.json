@@ -3999,8 +3999,7 @@
                 "hidden-cards-only"
             ],
             "tests": [
-                "src/shared/relic-pool-loom.test.ts",
-                "src/shared/test-hall-rooms.test.ts"
+                "src/shared/relic-pool-loom.test.ts"
             ]
         },
         {
@@ -5778,12 +5777,6 @@
             "label": "the bank's count and the relic's trigger chip"
         },
         {
-            "source": "progression.store_stop",
-            "target": "inventory.surveyors_chain",
-            "kind": "grants",
-            "label": "the Surveyor's Chain is bought at the stop from rules 125"
-        },
-        {
             "source": "core.board_turn_resolution",
             "target": "inventory.surveyors_chain",
             "kind": "triggers",
@@ -5800,6 +5793,12 @@
             "target": "feedback.gameplay_hud",
             "kind": "displays",
             "label": "the nearest unturned card in the match's lines lit, and the relic's trigger chip"
+        },
+        {
+            "source": "progression.store_stop",
+            "target": "inventory.surveyors_chain",
+            "kind": "grants",
+            "label": "the Surveyor's Chain is bought at the stop from rules 125, once ready"
         }
     ],
     "coverage": {

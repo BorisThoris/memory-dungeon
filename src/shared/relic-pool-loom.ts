@@ -196,11 +196,12 @@ const surveyorsChain: RelicPoolHook = {
  * The relics of this family that ship. The Pendulum from rules 123 (`LOOM_POOL_FROM`; built and first measured as 121): it
  * passes R7 (+5.28 floors gifted, pooled), R9 (pays back in 1 floor) and the store's gain, and its pick-share LOW under the
  * category buyer is the buyer's order, not its worth (the 2026-12-10 buyer diagnostic; it is judged under `--buyer=value`,
- * `PICK_SHARE_JUDGED_BY_VALUE` in `scripts/soak-relic-value.ts`). The redesigned Surveyor's Chain from rules 125
- * (`LOOM_RETIED_FROM`). The redesigned Knot stays held back (R9 for the careful player; the rules-121 Knot's Spade-with-Knot
- * dig on a Layers floor went with its re-key). The redesign doc's "Rules 123" and "Rules 125" sections.
+ * `PICK_SHARE_JUDGED_BY_VALUE` in `scripts/soak-relic-value.ts`). The two redesigned at rules 125 (`LOOM_RETIED_FROM`) stay held
+ * back: the Surveyor's Chain passes R7, R9 and the store's gain, but neither buyer takes it often enough for the careful
+ * player (pick share), and the Knot fails R9 for the careful player. The rules-121 Knot's Spade-with-Knot dig on a Layers
+ * floor went with its re-key. The redesign doc's "Rules 123" and "Rules 125" sections.
  */
-export const LOOM_POOL_READY: readonly RelicId[] = ['pendulum', 'surveyors_chain'];
+export const LOOM_POOL_READY: readonly RelicId[] = ['pendulum'];
 
 /** One entry per relic of this family, keyed by its id. */
 export const LOOM_POOL_HOOKS: readonly RelicPoolHook[] = [kinshipKnot, pendulum, surveyorsChain];
