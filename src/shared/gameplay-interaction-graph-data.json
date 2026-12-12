@@ -3906,24 +3906,23 @@
             "id": "inventory.kinship_knot",
             "label": "Kinship Knot",
             "kind": "inventory",
-            "role": "once_a_floor_on_a_plain_floor_two_cards_of_one_element_match_and_their_old_partners_become_a_pair",
+            "role": "once_a_floor_two_matches_in_a_row_of_one_element_put_a_spent_miss_back_or_on_a_full_bank_forgive_the_next_miss",
             "evidence": [
                 "src/shared/relic-pool-loom.ts",
                 "src/shared/relic-pool-rules.ts",
-                "src/shared/board-turn-transition.ts",
-                "src/shared/match-rule-rules.ts"
+                "src/shared/miss-bank.ts"
             ],
             "reads": [
                 "relics",
                 "runRulesVersion",
                 "tiles",
-                "matchRule",
                 "relicUsesThisFloor",
-                "zoneReplaying"
+                "relicPoolFloorState",
+                "zoneReplaying",
+                "missBank"
             ],
             "writes": [
-                "tiles",
-                "lanternLitTileIds",
+                "missBank",
                 "relicTriggers",
                 "relicUsesThisFloor",
                 "relicPoolFloorState"
@@ -3931,7 +3930,7 @@
             "enables": [],
             "blocks": [],
             "softlockGuards": [
-                "hidden-cards-only"
+                "never-past-the-bank-cap"
             ],
             "tests": [
                 "src/shared/relic-pool-loom.test.ts"
@@ -3974,22 +3973,25 @@
             "id": "inventory.surveyors_chain",
             "label": "Surveyor's Chain",
             "kind": "inventory",
-            "role": "a_match_in_one_row_or_column_lights_the_face_down_cards_between_its_two_cards",
+            "role": "a_match_lights_the_nearest_face_down_card_in_its_rows_and_columns_not_turned_since_the_study",
             "evidence": [
                 "src/shared/relic-pool-loom.ts",
                 "src/shared/relic-pool-rules.ts",
-                "src/shared/board-turn-transition.ts"
+                "src/shared/board-turn-transition.ts",
+                "src/shared/flip-tile-transition.ts"
             ],
             "reads": [
                 "relics",
                 "runRulesVersion",
                 "tiles",
                 "columns",
-                "zoneReplaying"
+                "zoneReplaying",
+                "relicPoolFloorState"
             ],
             "writes": [
                 "lanternLitTileIds",
-                "relicTriggers"
+                "relicTriggers",
+                "relicPoolFloorState"
             ],
             "enables": [],
             "blocks": [],
@@ -5709,24 +5711,6 @@
             "label": "the Collection’s Relics section marks each banned relic and counts the list against its cap"
         },
         {
-            "source": "core.board_turn_resolution",
-            "target": "inventory.kinship_knot",
-            "kind": "triggers",
-            "label": "a turn of two cards of one element on a floor with no match rule"
-        },
-        {
-            "source": "inventory.kinship_knot",
-            "target": "board.match_rule",
-            "kind": "modifies",
-            "label": "pairs two cards of one element as an Element pairs floor does, once a floor"
-        },
-        {
-            "source": "inventory.kinship_knot",
-            "target": "feedback.gameplay_hud",
-            "kind": "displays",
-            "label": "the two old partners lit as a pair, and the relic's trigger chip"
-        },
-        {
             "source": "core.gameplay_commands",
             "target": "inventory.pendulum",
             "kind": "triggers",
@@ -5739,34 +5723,10 @@
             "label": "the turned card's partner lit, and the relic's trigger chip"
         },
         {
-            "source": "core.board_turn_resolution",
-            "target": "inventory.surveyors_chain",
-            "kind": "triggers",
-            "label": "a match whose two cards share a row or a column"
-        },
-        {
-            "source": "inventory.surveyors_chain",
-            "target": "feedback.gameplay_hud",
-            "kind": "displays",
-            "label": "the face-down cards between the match lit, and the relic's trigger chip"
-        },
-        {
-            "source": "progression.store_stop",
-            "target": "inventory.kinship_knot",
-            "kind": "grants",
-            "label": "the Kinship Knot is bought at the stop from rules 123, once ready"
-        },
-        {
             "source": "progression.store_stop",
             "target": "inventory.pendulum",
             "kind": "grants",
             "label": "the Pendulum is bought at the stop from rules 123"
-        },
-        {
-            "source": "progression.store_stop",
-            "target": "inventory.surveyors_chain",
-            "kind": "grants",
-            "label": "the Surveyor's Chain is bought at the stop from rules 123, once ready"
         },
         {
             "source": "hazard.magpie_thief",
@@ -5791,6 +5751,54 @@
             "target": "feedback.gameplay_hud",
             "kind": "displays",
             "label": "the setup sheet lists each kit’s trade, and the results screen names the kit the run started with"
+        },
+        {
+            "source": "progression.store_stop",
+            "target": "inventory.kinship_knot",
+            "kind": "grants",
+            "label": "the Kinship Knot is bought at the stop from rules 125, once ready"
+        },
+        {
+            "source": "core.board_turn_resolution",
+            "target": "inventory.kinship_knot",
+            "kind": "triggers",
+            "label": "a second match in a row of one element"
+        },
+        {
+            "source": "inventory.kinship_knot",
+            "target": "economy.miss_bank",
+            "kind": "modifies",
+            "label": "a spent miss back in the bank once a floor, or on a full bank the floor's next miss forgiven"
+        },
+        {
+            "source": "inventory.kinship_knot",
+            "target": "feedback.gameplay_hud",
+            "kind": "displays",
+            "label": "the bank's count and the relic's trigger chip"
+        },
+        {
+            "source": "core.board_turn_resolution",
+            "target": "inventory.surveyors_chain",
+            "kind": "triggers",
+            "label": "every match"
+        },
+        {
+            "source": "core.gameplay_commands",
+            "target": "inventory.surveyors_chain",
+            "kind": "triggers",
+            "label": "every card turned after the study, counted as turned"
+        },
+        {
+            "source": "inventory.surveyors_chain",
+            "target": "feedback.gameplay_hud",
+            "kind": "displays",
+            "label": "the nearest unturned card in the match's lines lit, and the relic's trigger chip"
+        },
+        {
+            "source": "progression.store_stop",
+            "target": "inventory.surveyors_chain",
+            "kind": "grants",
+            "label": "the Surveyor's Chain is bought at the stop from rules 125, once ready"
         }
     ],
     "coverage": {

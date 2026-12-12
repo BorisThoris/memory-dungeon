@@ -1,39 +1,31 @@
-import { allBoardCards } from '../../shared/board-inspection';
 import type { SoakCheck } from '../../shared/run-soak';
+import { missBankCap, missesLeft } from '../../shared/miss-bank';
+import { KINSHIP_KNOT_PER_FLOOR } from '../../shared/relic-pool-loom';
+import { relicUsesThisFloor } from '../../shared/relic-trigger-log';
 
-/** The Kinship Knot's whole-run soak invariants (rules 123, built as 121; `relic-pool-loom.ts`). */
+/** The Kinship Knot's whole-run soak invariants (rules 125; `relic-pool-loom.ts`). */
 export const invariants: Record<string, SoakCheck> = {
-    // It answers a turn's two cards of one element of different pairs on a floor with no match rule, and leaves every pair
-    // it touched two cards: the two turned share a key, and the two old partners share the other.
-    'a Kinship Knot match is two cards of one element and leaves the pairs it ties two cards each': (before, run, action) => {
+    // It answers a resolved match of the element the match before it was, gives one life, never past the bank's cap, and
+    // no more than its allowance a floor.
+    'a Kinship Knot life answers a second match in a row of one element, one life inside the cap, or forgives one later miss': (before, run, action) => {
         const last = before?.relicTriggers?.at(-1)?.seq ?? 0;
         const fired = (run.relicTriggers ?? []).filter((entry) => entry.seq > last && entry.id === 'kinship_knot');
         if (fired.length === 0 || !before?.board || !run.board) return null;
         if (fired.length > 1) return `the Kinship Knot fired ${fired.length} times in one action`;
         if (action !== 'resolve') return `the Kinship Knot fired on a ${action}`;
-        if (before.board.matchRule != null) return `the Kinship Knot fired on a ${before.board.matchRule} floor`;
-        const turned = before.board.flippedTileIds.map((id) => before.board!.tiles.find((tile) => tile.id === id));
-        const [a, b] = turned;
-        if (turned.length !== 2 || !a || !b) return `the Kinship Knot fired on a turn of ${turned.length} cards`;
-        if (a.suit !== b.suit) return `the Kinship Knot tied a ${a.suit} card to a ${b.suit} card`;
-        if (a.pairKey === b.pairKey) return 'the Kinship Knot fired on a plain pair';
-        // A card the same action took off the board for good (a Spiral ring sealed and dealt afresh) is no longer counted.
-        const cards = allBoardCards(run.board);
-        const keyOf = (id: string): string | undefined => cards.find((tile) => tile.id === id)?.pairKey;
-        const apart = (x: string, y: string): boolean => keyOf(x) != null && keyOf(y) != null && keyOf(x) !== keyOf(y);
-        if (apart(a.id, b.id)) return `the Kinship Knot left ${a.id} and ${b.id} apart`;
-        const partners = before.board.tiles.filter((tile) => (tile.pairKey === a.pairKey && tile.id !== a.id) || (tile.pairKey === b.pairKey && tile.id !== b.id));
-        if (partners.length !== 2) return `the Kinship Knot tied cards with ${partners.length} old partners`;
-        if (apart(partners[0]!.id, partners[1]!.id)) return `the Kinship Knot left ${partners[0]!.id} and ${partners[1]!.id} apart`;
-        // The tie keeps both keys (a's for the matched two, b's for the old partners). Each is a pair of two cards, or
-        // none when the same action took both (a pop, then a Spiral ring sealed and dealt afresh): never one card alone.
-        for (const key of [a.pairKey, b.pairKey]) {
-            const held = cards.filter((tile) => tile.pairKey === key).length;
-            if (held !== 2 && held !== 0) return `the Kinship Knot left pair ${key} with ${held} cards`;
+        const missed = (run.stats.mismatches ?? 0) > (before.stats.mismatches ?? 0);
+        // On a full bank the knot held, and forgives the floor's next miss: that miss costs nothing.
+        if (fired[0]!.effect === 'free_miss') {
+            if (fired[0]!.amount !== 1 || !missed) return `the Kinship Knot forgave ${fired[0]!.amount} on a turn that missed: ${missed}`;
+            if ((missesLeft(run) ?? 0) < (missesLeft(before) ?? 0)) return `the Kinship Knot forgave a miss that cost ${(missesLeft(before) ?? 0) - (missesLeft(run) ?? 0)}`;
+            return null;
         }
-        for (const id of fired[0]!.tileIds ?? []) {
-            if (fired[0]!.amount > 0 && !partners.some((tile) => tile.id === id)) return `the Kinship Knot lit ${id}, which is not an old partner`;
-        }
+        if (fired[0]!.effect !== 'life' || fired[0]!.amount !== 1) return `the Kinship Knot gave ${fired[0]!.amount} ${fired[0]!.effect}`;
+        // A match, not a miss (the matched count alone can fall on a match: a Sleeper wakes or the magpie takes a pair back).
+        if (before.board.flippedTileIds.length < 2 || missed) return 'the Kinship Knot fired on a turn that matched nothing';
+        const left = missesLeft(run);
+        if (left != null && left > missBankCap(run)) return `the Kinship Knot left ${left} misses against a cap of ${missBankCap(run)}`;
+        if (run.board.level === before.board.level && relicUsesThisFloor(run, 'kinship_knot') > KINSHIP_KNOT_PER_FLOOR) return `the Kinship Knot gave ${relicUsesThisFloor(run, 'kinship_knot')} lives on one floor`;
         return null;
     }
 };

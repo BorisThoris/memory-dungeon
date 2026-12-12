@@ -32,7 +32,7 @@ import {
 } from './relic-pool-rules';
 import { KINDLING_POOL_FROM } from './relic-pool-kindling';
 import { WORKSHOP_POOL_FROM } from './relic-pool-workshop';
-import { LOOM_POOL_FROM, LOOM_POOL_READY } from './relic-pool-loom';
+import { LOOM_POOL_FROM, LOOM_POOL_READY, LOOM_RETIED_FROM } from './relic-pool-loom';
 import { WAYFINDING_118_FROM, WAYFINDING_POOL_FROM } from './relic-pool-wayfinding';
 import { relicDesign } from './relic-design-rules';
 import { isRelicId, relicText } from './run-relic-rules';
@@ -110,8 +110,12 @@ describe('the relic pool seam (rules 114)', () => {
         expect([...RELIC_POOL_READY].filter((id) => relicPoolFromFor(id) === WORKSHOP_POOL_FROM).sort()).toEqual(['gravediggers_spade', 'jewelers_loupe']);
         for (const id of ['jewelers_loupe', 'gravediggers_spade', 'almanac'] as const) expect(relicPoolFromFor(id), id).toBe(WORKSHOP_POOL_FROM);
         // Rules 123 (built as 121) (`relic-pool-loom.ts`): what the loom family ships, behind its own gate.
-        expect([...RELIC_POOL_READY].filter((id) => relicPoolFromFor(id) === LOOM_POOL_FROM).sort()).toEqual([...LOOM_POOL_READY].sort());
-        for (const id of ['kinship_knot', 'pendulum', 'surveyors_chain'] as const) expect(relicPoolFromFor(id), id).toBe(LOOM_POOL_FROM);
+        expect([...RELIC_POOL_READY].filter((id) => relicPoolFromFor(id) === LOOM_POOL_FROM).sort()).toEqual(['pendulum']);
+        expect(relicPoolFromFor('pendulum')).toBe(LOOM_POOL_FROM);
+        // Rules 125: the Knot and the Chain redesigned, behind their own gate; both are held back.
+        expect([...RELIC_POOL_READY].filter((id) => relicPoolFromFor(id) === LOOM_RETIED_FROM)).toEqual([]);
+        expect([...LOOM_POOL_READY]).toEqual(['pendulum']);
+        for (const id of ['kinship_knot', 'surveyors_chain'] as const) expect(relicPoolFromFor(id), id).toBe(LOOM_RETIED_FROM);
         const hooked = RELIC_POOL_HOOKS.map((hook) => hook.id);
         expect(new Set(hooked).size, 'one hook per relic').toBe(hooked.length);
         expect(hooked.sort()).toEqual([...RELIC_POOL_IDS, ...RELIC_POOL_REWORKS].sort());
@@ -157,7 +161,8 @@ describe('the relic pool seam (rules 114)', () => {
         expect(storeRelicPool(WAYFINDING_118_FROM).filter((id) => id in RELIC_POOL_FAMILY).sort()).toEqual(RELIC_POOL_IDS.filter((id) => RELIC_POOL_READY.has(id) && relicPoolFromFor(id) <= WAYFINDING_118_FROM).sort());
         expect(storeRelicPool(KINDLING_POOL_FROM).filter((id) => id in RELIC_POOL_FAMILY).sort()).toEqual(RELIC_POOL_IDS.filter((id) => RELIC_POOL_READY.has(id) && relicPoolFromFor(id) <= KINDLING_POOL_FROM).sort());
         expect(storeRelicPool(WORKSHOP_POOL_FROM).filter((id) => id in RELIC_POOL_FAMILY).sort()).toEqual(RELIC_POOL_IDS.filter((id) => RELIC_POOL_READY.has(id) && relicPoolFromFor(id) <= WORKSHOP_POOL_FROM).sort());
-        expect(storeRelicPool(LOOM_POOL_FROM).filter((id) => id in RELIC_POOL_FAMILY).sort()).toEqual(RELIC_POOL_IDS.filter((id) => RELIC_POOL_READY.has(id)).sort());
+        expect(storeRelicPool(LOOM_POOL_FROM).filter((id) => id in RELIC_POOL_FAMILY).sort()).toEqual(RELIC_POOL_IDS.filter((id) => RELIC_POOL_READY.has(id) && relicPoolFromFor(id) <= LOOM_POOL_FROM).sort());
+        expect(storeRelicPool(LOOM_RETIED_FROM).filter((id) => id in RELIC_POOL_FAMILY).sort()).toEqual(RELIC_POOL_IDS.filter((id) => RELIC_POOL_READY.has(id)).sort());
         const ready = new Set<RelicId>(['heavy_mallet']);
         expect(relicPoolOffered('heavy_mallet', RELIC_POOL_FROM, new Set<RelicId>())).toBe(false);
         expect(relicPoolOffered('heavy_mallet', RELIC_POOL_FROM, ready)).toBe(true);

@@ -282,7 +282,7 @@ describe('the relic-value instruments (R7, R9, R14)', () => {
  * report's store-off runs alone. The shelf and the shipped ready set must come out exactly as they went in.
  */
 describe('the relic-value report, held-back relics', () => {
-    it('names the eighteen held-back relics (ST-4’s eleven, the rules-117 Scout’s Cord, the rules-118 Plumb Line, the rules-119 Fuse Cord and Powder Keg, the rules-120 Almanac, and the rules-123 Kinship Knot and Surveyor’s Chain), none of them on a shelf', () => {
+    it('names the eighteen held-back relics (ST-4’s eleven, the rules-117 Scout’s Cord, the rules-118 Plumb Line, the rules-119 Fuse Cord and Powder Keg, the rules-120 Almanac, and the Kinship Knot and Surveyor’s Chain, redesigned at rules 125 and still held), none of them on a shelf', () => {
         expect([...heldBackRelics()].sort()).toEqual(
             ['almanac', 'chalk_mark', 'clean_sweep', 'conduit_lens', 'cornerstone', 'echo_bell', 'echo_drum', 'fuse_cord', 'heavy_mallet', 'keystone', 'kinship_knot', 'plumb_line', 'powder_keg', 'scouts_cord', 'spyglass', 'stasis_seal', 'surveyors_chain', 'whisper_coin'].sort()
         );
@@ -428,7 +428,7 @@ describe('the store ablation, the value buyer', () => {
             expect(players[name]!.plannedValues).toBe(ABLATION_BUYER_VALUES[name]);
             // The table is dated (rules 121): every relic of the 27-relic shelf it was measured on, and the five candidates, has a
             // value. A relic readied later reads 0 to the buyer; the table is not tied to the live shelf.
-            for (const id of [...TABLE_SHELF_121, 'pendulum', 'cornerstone', 'stasis_seal', 'heavy_mallet', 'clean_sweep'] as RelicId[]) expect(ABLATION_BUYER_VALUES[name][id], `${name} ${id}`).toBeTypeOf('number');
+            for (const id of [...TABLE_SHELF_121, 'pendulum', 'surveyors_chain', 'cornerstone', 'stasis_seal', 'heavy_mallet', 'clean_sweep'] as RelicId[]) expect(ABLATION_BUYER_VALUES[name][id], `${name} ${id}`).toBeTypeOf('number');
         }
         expect(() => applyAblationBuyer({ ...INFORMED_SOAK_PLAYERS }, 'random')).toThrow(/the buyers are category, value/u);
         expect(() => applyAblationBuyer({ careful: SOAK_PLAYERS.careful }, 'value')).toThrow(/no value table for careful/u);

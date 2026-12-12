@@ -1840,3 +1840,148 @@ yarn soak --ablate-store --seeds=400 --jobs=6 --seed-base=<31337|1000003> --play
 ```
 
 The fold (`fold.ts`), the hash script (`hash.ts`) and their outputs are kept in `D:\agent-work\memory-dungeon\2026-12-10-pendulum\`.
+
+## Rules 125: the Knot and the Chain redesigned, 2026-12-12
+
+Prepared on a branch; not merged. Rules 125 (`GAME_RULES_VERSION` 125) redesigns the loom family's two held-back
+uncommons behind their own gate (`LOOM_RETIED_FROM` in `relic-pool-loom.ts`; the Pendulum keeps `LOOM_POOL_FROM`, 123).
+Both are measured at 400 paired seeds on two bases and both stay held back, so the shelf stays at 28 and rules 125 changes
+nothing a player meets until one is readied: the Surveyor's Chain passes R7, R9 and the store's gain but not the pick-share
+bar for the careful player under either buyer; the Kinship Knot, retuned twice, fails R9 for the careful player. The decision rule, and an addendum on what counts as payback written after the 100-seed probes and before any
+400-seed number, are in `D:\agent-work\memory-dungeon\2026-12-12-loom\decision-rule.txt`.
+
+**The two redesigns.**
+
+- **Surveyor's Chain** (R7 failed at 121: +0.26 [-0.16, 0.69] pooled). Old rule: a match whose cards share a row or column
+  lights the face-down cards between them. New rule: every match lights the nearest face-down card in its two cards' rows
+  and columns that no one has turned since the study, until the next flip. Retuned once, from two cards to one.
+- **Kinship Knot** (R9 failed at 121: a median 5 floors). Old rule: once a floor, on a floor with no match rule, two cards
+  of one element match and their old partners become a pair. New rule: once a floor, two matches in a row of one element
+  tie a knot: a spent miss goes back in the bank, or, with the bank full, the floor's next miss costs nothing. The old rule's
+  seam (`poolKinPairs` in the turn and flip transitions) is gone, and with it the Spade-with-Knot dig on a Layers floor that
+  the rules-123 notes left to chase.
+
+**The Chain's hypothesis, tested.** The task's guess was that the old Chain showed cards the player already knew. Measured
+with a probe on the soak's informed players (100 seeds, base 31337, gifted at the first stop): of the cards the old Chain
+lit, 48-51% were already in the player's memory; the Pendulum's were 66-69% known and it is the strongest relic on the
+shelf, Mason's Square's 36-37%. Known cards were not what held the old Chain back; volume was: it lit 233 and 465 cards
+(average, careful) in 100 runs each. The new rule at two cards a match lit 2,518 and 4,073, 34% and 40% known, nine to
+eleven times as many. A control with the "not turned since the study"
+filter switched off (one card a match, measurement only) gained +2.56 [1.22, 4.04] floors pooled against +2.27 [1.06, 3.54]
+with it (100 seeds): the filter does not carry the gain; firing on every match does. The filter stays, since it keeps the
+light off a card the player has just turned, but the honest reading is that the old Chain failed on volume, not on showing
+known cards.
+
+**Probes (100 paired seeds, base 31337, informed-average / informed-careful / pooled, floors gained gifted at the first
+stop, store off; R9 median floors, average / careful).** Deep Pockets and Mend Thread, the shelf's two miss relics, as the
+reference: +1.27 [0.71, 1.99] and +1.31 [0.74, 2.02] pooled, R9 2 / 2.
+
+| Probe | Relic and rule | average | careful | pooled | R9 |
+|---|---|---|---|---|---|
+| 1 | Chain, two cards a match | +3.29 [1.98, 4.67] | +10.75 [7.68, 13.91] | +7.02 [5.30, 8.83] | 1 / 1 |
+| 3 | Chain, one card a match (retune 1) | +1.16 [0.04, 2.32] | +3.37 [1.18, 5.58] | +2.27 [1.06, 3.54] | 1 / 1 |
+| 6 | Chain, one card, filter off (control) | +1.01 [-0.10, 2.10] | +4.12 [1.68, 6.75] | +2.56 [1.22, 4.04] | 1 / 1 |
+| 2 | Knot, a miss back below the cap only | +0.19 [-0.51, 0.92] | +1.51 [0.08, 3.07] | +0.85 [0.07, 1.72] | 2 / 3 |
+| 4 | Knot, + a free miss held on a full bank (retune 1) | +0.32 [-0.62, 1.27] | +3.06 [0.81, 5.37] | +1.69 [0.45, 2.94] | 2 / 4 |
+| 5 | Knot, + the full-bank tie renews the shelf's oldest miss (retune 2) | +0.32 [-0.62, 1.27] | +3.06 [0.81, 5.37] | +1.69 [0.45, 2.94] | 1 / 1 |
+
+Probe 1's Chain at two cards was dominant (above every shelf relic), so it was cut to one. Probes 1 and 3 carried Knot
+runs with invariant violations (an invariant too strict about a match that loses a pair to the Sleeper or the magpie, and a
+free miss on a Zone's replayed turn); both were fixed before probe 4 and their Knot rows are not used.
+
+**Why the Knot stays held back.** The careful player keeps a full bank, so a tie seldom has a miss to put back; retune 1
+held a free miss for the floor's next miss instead, and its first saved miss came a median 4 floors after the gift (R9 needs
+2). Retune 2 also renewed the oldest grant on a full bank and logged that as the Knot's payment: it moved R9 to 1 / 1, but
+every run's floors, gold and score came out digit for digit the same as retune 1 (the count of misses does not change when
+a renewed grant replaces one), so the pass was a logging change, not a payback. It was reverted, and by the decision
+rule's addendum payback is the first miss the Knot actually puts back or saves. With both retunes spent, the Knot stays
+held back. Its redesigned rule stays behind the rules-125 gate so the
+relic-value soak can gift it with `--include-held`.
+
+**400 paired seeds, two bases.** Run on a frozen copy of the rules-125 commit with the Chain readied (`128c919c`; the
+value-buyer runs on the Chain's shelf on `eb3901c3`, which adds only its `ABLATION_BUYER_VALUES` entry and test pins),
+`--jobs=6`, two at a time. 0 invariant violations in 21,600 runs (with the value-table run below). The store-off arms are identical seed by seed across buyers and shelves.
+
+**R7 and R9** (gifted at the first stop, store off; floors gained, 95% bootstrap interval, bases 31337 and 1000003 pooled;
+R9 median floors from the gift to the first payment, the share of holders it ever paid in brackets):
+
+| Relic | informed-average | informed-careful | both players | R9 average / careful |
+|---|---|---|---|---|
+| Surveyor's Chain | +0.92 [0.53, 1.29] | +2.86 [2.00, 3.71] | **+1.89 [1.42, 2.35]** pass | 1 (100%) / 1 (100%) pass |
+| Kinship Knot | +0.52 [0.17, 0.85] | +1.60 [0.84, 2.39] | **+1.06 [0.64, 1.49]** pass | 2 (98%) / **4** (100%) FAIL |
+| Deep Pockets (reference) | +0.83 [0.67, 1.00] | +1.76 [1.42, 2.12] | +1.29 [1.10, 1.49] | 2 / 2 |
+| Mend Thread (reference) | +0.88 [0.72, 1.05] | +1.92 [1.56, 2.30] | +1.40 [1.19, 1.60] | 2 / 2 |
+
+Per base, pooled over both players: the Chain +2.10 [1.45, 2.80] (31337) and +1.68 [1.02, 2.33] (1000003); the Knot +1.14
+[0.52, 1.78] and +0.97 [0.39, 1.58]. Every per-player interval sits above 0 for both relics. The Knot's careful-player
+median is 4 floors on both bases, so it stays held back as the probes said.
+
+**Store gain** (store on minus off, floors; base 31337 / base 1000003 / pooled). The 28-relic shelf is `--unready=surveyors_chain`
+on the same tree; the stop rule compares the shelf with the Chain against the 28's pooled interval, same buyer, per player:
+
+| Buyer | Shelf | informed-average | informed-careful |
+|---|---|---|---|
+| category | 28 | +4.14 [3.41, 4.89] / +4.93 [4.22, 5.67] / **+4.54 [4.02, 5.05]** | +10.54 [9.10, 12.02] / +9.93 [8.52, 11.37] / **+10.23 [9.22, 11.23]** |
+| category | + Chain | +4.53 [3.79, 5.29] / +4.97 [4.24, 5.71] / **+4.75 [4.20, 5.28]** (inside) | +10.43 [9.02, 11.90] / +9.55 [8.15, 11.00] / **+9.99 [8.94, 11.00]** (inside) |
+| value | 28 | +6.03 [5.20, 6.91] / +6.57 [5.65, 7.52] / **+6.29 [5.68, 6.94]** | +12.03 [10.43, 13.67] / +11.91 [10.30, 13.53] / **+11.97 [10.81, 13.15]** |
+| value | + Chain | +5.99 [5.17, 6.82] / +7.07 [6.11, 7.99] / **+6.53 [5.89, 7.19]** (inside) | +12.24 [10.58, 13.94] / +11.20 [9.65, 12.85] / **+11.72 [10.55, 12.89]** (inside) |
+
+**+ Chain minus 28** (store-on floors, the same buyer and seed; base 31337 / base 1000003 / pooled):
+
+| Buyer | informed-average | informed-careful |
+|---|---|---|
+| category | +0.39 [0.01, 0.76] / +0.04 [-0.36, 0.45] / **+0.21 [-0.07, 0.47]** | -0.11 [-0.92, 0.70] / -0.37 [-1.30, 0.58] / **-0.24 [-0.85, 0.39]** |
+| value | -0.04 [-0.83, 0.75] / +0.50 [-0.24, 1.22] / **+0.23 [-0.29, 0.78]** | +0.21 [-1.06, 1.50] / -0.71 [-1.81, 0.42] / **-0.25 [-1.13, 0.59]** |
+
+**The Chain's pick share** (N = 29, bar 1/(2N) = 1.72%; base 31337 / base 1000003 / pooled; per 100 runs offered /
+affordable / runs bought):
+
+| Buyer | informed-average | informed-careful |
+|---|---|---|
+| category | 0.82% / 1.00% / **0.91%** LOW; 44 / 16 / 4 | 0.56% / 0.69% / **0.63%** LOW; 70 / 14 / 4 |
+| value | 5.44% / 5.27% / **5.35%** ok; 43 / 16 / 27 | 0.87% / 0.73% / **0.80%** LOW; 82 / 15 / 5 |
+
+**Why the Chain stays held back.** It passes R7, R9 and the store's gain under both buyers (every cell inside the
+28-relic shelf's interval; paired, it neither adds nor costs floors). Like the Pendulum it is LOW under the category buyer
+for both players, so its only road to the shelf was the Pendulum's exemption (`PICK_SHARE_JUDGED_BY_VALUE`). The rule for
+that was written before the value-buyer numbers (the decision rule's second addendum): the share under the value buyer
+within the bars for both players. The average player's 5.35% passes; the careful player's 0.80% does not. So it stays held
+back. A likely cause, not tested: the value buyer's careful-player entry for the Chain is +1.51 [-0.26, 3.41] floors (the
+table's way: `--relic-value`, 200 seeds, base 777001), which ranks it about twentieth of the careful player's 29, while the
+400-seed two-base figure is +2.86 [2.00, 3.71], which would rank it near the Frenzy Dial. Raising the entry to the larger
+figure and re-running would be measuring the buyer until it passes, so it was not done; the owner may judge whether the
+value table's 200-seed entries are precise enough to decide a shelf place. The Chain has one retune left.
+
+**Buyer table.** `ABLATION_BUYER_VALUES` (`scripts/soak-store-ablation.ts`, measurement only) gains the Chain's entry,
+1.76 (average) and 1.51 (careful), so a later readying can be judged under the value buyer without re-measuring it.
+
+**Replay.** Rules 124 and older replay unchanged. The hash of the opening shelf and its ranks (150 seeds x 6 floors x
+streak on and off), the shelf pool, whole soak runs (10 players x 4 seeds x 45 floors) and gifts of the three loom relics,
+at rules 120, 123 and 124, with nothing stripped, is identical line for line before (`44fcf47e`) and after (the final
+tree): 45 lines. At 125 the opening shelves and the pool hash as at 124 (the shelf is unchanged), and whole runs
+differ through the rules-125 reseed. The re-key seam the rules-123 Knot needed (`poolKinPairs` in the turn and flip transitions) is gone; at
+123 and 124 it was never live, so removing it moves no hash. `RELIC_BAN_ORDER` already held both loom ids; the ban cap
+stays 9 (28 relics at 125, as at 123 and 124). No starting kit names a loom relic.
+
+**What else changed.** The two blocks (`src/mechanics/kinship_knot`, `src/mechanics/surveyors_chain`) carry the new nodes,
+edges (the Knot now modifies the miss bank, not the match rule), ledger notes and soak invariants: a Knot life answers a
+second match in a row of one element inside the cap or forgives one later miss; a Chain light lies in a matched card's row
+or column on a card not turned since the study. Both stay `checkedElsewhere` in the hall (no run can hold them):
+`relic-pool-loom.test.ts` walks them through the real turn seam, flip seam and miss bank. A hall room for the Chain
+(`surveyors-chain`) was written, walked at its seed and the reseeds and booted in the browser while it was readied; it
+was removed with the readying, and can be restored from the branch history. Store art for the Chain was rendered
+(Z-Image-Turbo seed 71290, four takes, take c03 picked) and kept out of the repo for the same reason; the takes are in
+`D:\agent-work\memory-dungeon\2026-12-12-loom\art\out\`. Codex copy for both bodies is new (`ENCYCLOPEDIA_VERSION` 159),
+drafted into the six catalogs by `yarn i18n:fill`. Fifteen ledger notes gained a rules-125 census line: the census
+players never shop, so the figures move with the rules-125 reseed alone, the same with the Chain on the shelf or off it.
+
+**Reproduce.**
+
+```
+yarn soak --relic-value --include-held --relics=surveyors_chain,kinship_knot,deep_pockets,mend_thread --choice=off --seeds=400 --jobs=6 --seed-base=<31337|1000003> --players=informed-average,informed-careful --json=<out>.json
+yarn soak --ablate-store --seeds=400 --jobs=6 --seed-base=<31337|1000003> --players=informed-average,informed-careful --pick-shares --buyer=<category|value> [--unready=surveyors_chain] --json=<out>.json
+```
+
+The second command's shelf with the Chain needs it readied (`LOOM_POOL_READY`); `--ready=surveyors_chain` does the same
+for one ablation. The decision rule, the probes, the folds (`fold.ts`, `fold-rv.ts`), the hash script (`hash.ts`) and
+their outputs are kept in `D:\agent-work\memory-dungeon\2026-12-12-loom\`.
