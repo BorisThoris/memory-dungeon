@@ -93,10 +93,11 @@ const SPLIT_ARMS: readonly SoakStoreArm[] = ['no-held-ranks', 'no-choices', 'no-
  * store off (the careful player's intervals are about +-1.5 floors, so the middle of its order is partly noise). A gold relic
  * is worth the gold it earned when gifted, times the store's average floors per gold spent (the category buyer on the
  * 27-relic shelf, both ablation bases: 4.63 floors for 944 gold, average; 10.02 for 1,978, careful). A score relic gains 0.
+ * The Surveyor’s Chain (rules 125) was measured the same way on its own (200 seeds, base 777001, 2026-12-12).
  */
 export const ABLATION_BUYER_VALUES: Readonly<Record<keyof typeof INFORMED_SOAK_PLAYERS, Readonly<Partial<Record<RelicId, number>>>>> = {
     'informed-average': {
-        pendulum: 2.64, compass_needle: 2.20, frenzy_dial: 1.50, moss_heart: 1.49, second_wind: 1.43,
+        pendulum: 2.64, compass_needle: 2.20, surveyors_chain: 1.76, frenzy_dial: 1.50, moss_heart: 1.49, second_wind: 1.43,
         masons_square: 1.28, mend_thread: 1.22, tallow_candle: 1.19, long_look: 1.18, deep_pockets: 1.08,
         gravediggers_spade: 1.00, gamblers_purse: 0.87, jewelers_loupe: 0.83, lead_apron: 0.80, bellows: 0.62,
         cartographers_pin: 0.60, lodestone: 0.43, tide_heart: 0.41, conduit_coil: 0.36, cinder_heart: 0.35,
@@ -109,7 +110,7 @@ export const ABLATION_BUYER_VALUES: Readonly<Record<keyof typeof INFORMED_SOAK_P
         bone_heart: 3.21, long_look: 3.14, frenzy_dial: 2.93, cinder_heart: 2.82, gamblers_purse: 2.76,
         moss_heart: 2.40, cartographers_pin: 2.34, conduit_coil: 2.19, gravediggers_spade: 2.15,
         tallow_candle: 1.98, second_wind: 1.90, lodestone: 1.83, bellows: 1.66, stasis_anchor: 1.64,
-        deep_pockets: 1.50, mend_thread: 1.45, lead_apron: 0.64, interest_coin: 0.55, cornerstone: 0.45,
+        surveyors_chain: 1.51, deep_pockets: 1.50, mend_thread: 1.45, lead_apron: 0.64, interest_coin: 0.55, cornerstone: 0.45,
         hot_streak: 0.29, gilded_chain: 0.23, stasis_seal: 0.22, clean_sweep: 0.14, heavy_mallet: 0.13,
         blood_price: 0.10, minted_halo: 0.00, glass_crown: 0.00
     }

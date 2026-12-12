@@ -26,6 +26,9 @@ describe('relic-ban-rules', () => {
     it('bans a third of the shelf’s pool, never more than ten: nine of 27 at rules 120, none before rules 113', () => {
         expect(bannableRelics(120)).toHaveLength(27);
         expect(relicBanCap(120)).toBe(9);
+        // Rules 125: the Surveyor’s Chain makes the shelf twenty-nine; the cap stays at nine, a third of it.
+        expect(bannableRelics(125)).toHaveLength(29);
+        expect(relicBanCap(125)).toBe(9);
         expect(relicBanCap(GAME_RULES_VERSION)).toBeLessThanOrEqual(RELIC_BAN_LIMIT);
         expect(bannableRelics(RELIC_BANS_FROM - 1)).toEqual([]);
         expect(legalRelicBans(NINE_COMMONS, RELIC_BANS_FROM - 1)).toEqual([]);
