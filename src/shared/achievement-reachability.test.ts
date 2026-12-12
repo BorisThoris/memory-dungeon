@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { type AchievementId } from './contracts';
 import {
+    mergeStartingKitCleared,
+    RELIC_CHORUS_RELICS,
     CHAIN_REACTION_WAVES,
     CHUNK_SIX_PAIRS,
     DEPTH_ACHIEVEMENTS,
@@ -13,8 +15,12 @@ import { descendIntoEndless } from './warden-rules';
 import { createPlayablePathFixture } from './playable-path-fixtures';
 import { ENDLESS_CYCLE_FLOOR_COUNT } from './floor-mutator-schedule';
 import { createNewRun } from './run-creation-rules';
-import { ACHIEVEMENT_IDS, createDefaultSaveData, mergeRunsFinished } from './save-data';
+import { ACHIEVEMENT_IDS, createDefaultSaveData, mergeRunsFinished, normalizeSaveData } from './save-data';
 import { makeBoard, makeTile } from './test/game-fixtures';
+import { STARTING_KITS, STARTING_KIT_ORDER } from './starting-kit-rules';
+import { PENDULUM_PER_FLOOR } from './relic-pool-loom';
+import { RELIC_SLOTS } from './run-relic-rules';
+import { withFastDescent } from './descent-pace-rules';
 // These tests name the floors the content was written for: the sixty-floor numbering (`descent-length-rules.ts`).
 import { CLASSIC_DESCENT_RULES } from './descent-length-rules';
 
@@ -51,7 +57,7 @@ describe('achievement thresholds against real content', () => {
         // reachable — and that removing what earns one means removing the id, which is why the
         // four mode-tied marks went with their modes (docs/REMOVED_MODES.md).
         const known: AchievementId[] = [...ACHIEVEMENT_IDS];
-        expect(known).toHaveLength(31);
+        expect(known).toHaveLength(39);
         expect(CLASSIC_DESCENT_RULES).toBeGreaterThan(0);
     });
 
@@ -155,5 +161,85 @@ describe('the chain loop achievements against real boards', () => {
         expect(evaluateAchievementUnlocks({ ...run, bestRippleThisRun: broken.waves }, createDefaultSaveData())).toContain(
             'ACH_CHAIN_REACTION'
         );
+    });
+});
+
+/*
+ * The variety pass (2026-12-12): what each new bar reads, and what never earns it. That each is earned in play is shown
+ * in whole soak runs (`achievement-variety-soak.test.ts`, a census file).
+ */
+describe('the variety pass achievements', () => {
+    const save = createDefaultSaveData();
+    const base = () => ({ ...createNewRun(0, { gameMode: 'endless', runSeed: 7 }), achievementsEnabled: true });
+    const atFloor = (run: ReturnType<typeof createNewRun>, floor: number, cleared = 1) => ({
+        ...run,
+        stats: { ...run.stats, highestLevel: floor, levelsCleared: cleared }
+    });
+
+    it('asks a kit for the Keeper, and the day\'s first attempt only for the daily two', () => {
+        const kitted = { ...base(), startingKit: 'seer' as const };
+        expect(evaluateAchievementUnlocks(atFloor(kitted, 15), save)).not.toContain('ACH_KIT_KEEPER');
+        expect(evaluateAchievementUnlocks(atFloor(kitted, 16), save)).toContain('ACH_KIT_KEEPER');
+        expect(evaluateAchievementUnlocks(atFloor(base(), 16), save)).not.toContain('ACH_KIT_KEEPER');
+        const daily = (counted: boolean) => ({ ...base(), dailySeed: { dateKey: '20261212', counted } });
+        expect(evaluateAchievementUnlocks(atFloor(daily(true), 2), save)).toContain('ACH_DAILY_CLEAR');
+        expect(evaluateAchievementUnlocks(atFloor(daily(true), 1, 0), save)).not.toContain('ACH_DAILY_CLEAR');
+        expect(evaluateAchievementUnlocks(atFloor(daily(false), 40), save)).not.toContain('ACH_DAILY_CLEAR');
+        expect(evaluateAchievementUnlocks(atFloor(daily(true), 39), save)).not.toContain('ACH_DAILY_WARDEN');
+        expect(evaluateAchievementUnlocks(atFloor(daily(true), 40), save)).toContain('ACH_DAILY_WARDEN');
+        expect(evaluateAchievementUnlocks(atFloor(daily(false), 40), save)).not.toContain('ACH_DAILY_WARDEN');
+    });
+
+    it('asks every shipped kit, not the dropped one, and counts a kit only on a run that counts', () => {
+        expect(STARTING_KIT_ORDER).toContain('lamplighter');
+        let profile = createDefaultSaveData();
+        for (const [index, kit] of STARTING_KITS.entries()) {
+            const run = atFloor({ ...base(), startingKit: kit.id }, 2);
+            const unlocked = evaluateAchievementUnlocks(run, profile);
+            expect(unlocked.includes('ACH_KIT_EVERY'), kit.id).toBe(index === STARTING_KITS.length - 1);
+            profile = mergeStartingKitCleared(profile, run);
+        }
+        expect(profile.playerStats?.startingKitsCleared).toHaveLength(STARTING_KITS.length);
+        // A run that cleared nothing, a plain run, and a run that counts no achievements add nothing.
+        const fresh = createDefaultSaveData();
+        expect(mergeStartingKitCleared(fresh, atFloor({ ...base(), startingKit: 'seer' }, 1, 0))).toBe(fresh);
+        expect(mergeStartingKitCleared(fresh, atFloor(base(), 3))).toBe(fresh);
+        expect(mergeStartingKitCleared(fresh, atFloor({ ...base(), startingKit: 'seer', achievementsEnabled: false }, 3))).toBe(fresh);
+        // The save keeps the list through normalization, and drops a kit it does not ship.
+        const read = normalizeSaveData({ ...profile, playerStats: { ...profile.playerStats!, startingKitsCleared: ['lamplighter', 'seer', 'seer'] as never } });
+        expect(read.playerStats?.startingKitsCleared).toEqual(['seer']);
+    });
+
+    it('asks the ban list for the Warden, four relics held, three acting on a floor and the Pendulum\'s fourth light', () => {
+        const felled = { ...atFloor(base(), 40), wardenOutcome: 'cleared' as const };
+        expect(evaluateAchievementUnlocks(felled, save)).not.toContain('ACH_BANNED_WARDEN');
+        expect(evaluateAchievementUnlocks({ ...felled, relicBans: ['spyglass'] }, save)).toContain('ACH_BANNED_WARDEN');
+        const held = ['gilded_chain', 'long_look', 'tallow_candle', 'deep_pockets'] as const;
+        expect(held).toHaveLength(RELIC_SLOTS);
+        expect(evaluateAchievementUnlocks({ ...base(), relics: [...held.slice(0, 3)] }, save)).not.toContain('ACH_FULL_HANDS');
+        expect(evaluateAchievementUnlocks({ ...base(), relics: [...held] }, save)).toContain('ACH_FULL_HANDS');
+        const total = (floor: number, id: (typeof held)[number] | 'pendulum', times: number) => ({ floor, id, times, amount: times });
+        const spread = [total(1, 'gilded_chain', 1), total(2, 'long_look', 1), total(3, 'tallow_candle', 1)];
+        expect(evaluateAchievementUnlocks({ ...base(), relicTriggerTotals: spread }, save)).not.toContain('ACH_RELIC_CHORUS');
+        const together = Array.from({ length: RELIC_CHORUS_RELICS }, (_unused, index) => total(4, held[index]!, 1));
+        expect(evaluateAchievementUnlocks({ ...base(), relicTriggerTotals: together }, save)).toContain('ACH_RELIC_CHORUS');
+        const swings = (times: number) => ({ ...base(), relicTriggerTotals: [total(5, 'pendulum', times)] });
+        expect(evaluateAchievementUnlocks(swings(PENDULUM_PER_FLOOR - 1), save)).not.toContain('ACH_PENDULUM_FULL');
+        expect(evaluateAchievementUnlocks(swings(PENDULUM_PER_FLOOR), save)).toContain('ACH_PENDULUM_FULL');
+    });
+
+    it('earns none of them on the test pace, a practice run or a debug run', () => {
+        const everything = {
+            ...atFloor({ ...base(), startingKit: 'seer' as const, dailySeed: { dateKey: '20261212', counted: true } }, 40),
+            wardenOutcome: 'cleared' as const,
+            relicBans: ['spyglass' as const],
+            relics: ['gilded_chain' as const, 'long_look' as const, 'tallow_candle' as const, 'deep_pockets' as const]
+        };
+        expect(evaluateAchievementUnlocks(everything, save)).toEqual(
+            expect.arrayContaining(['ACH_KIT_KEEPER', 'ACH_DAILY_CLEAR', 'ACH_DAILY_WARDEN', 'ACH_BANNED_WARDEN', 'ACH_FULL_HANDS'])
+        );
+        expect(evaluateAchievementUnlocks(withFastDescent(everything), save)).toEqual([]);
+        expect(evaluateAchievementUnlocks({ ...everything, achievementsEnabled: false }, save)).toEqual([]);
+        expect(createNewRun(0, { practiceMode: true }).achievementsEnabled).toBe(false);
     });
 });

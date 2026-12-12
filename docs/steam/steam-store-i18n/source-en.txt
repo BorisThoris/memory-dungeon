@@ -42,5 +42,5 @@ Memory Dungeon is a memory game that turns into a roguelite. Study the cards, wa
 [*]No clock on your turns: take as long as you like. Calm pacing gives a longer look at the board and slower turns.
 [*]Optional seen marks tick each card you have turned or been shown this floor.
 [*]Reduce Motion, interface scaling, and colour-blind safe marks backed by shapes.
-[*]31 achievements. No account needed; it plays offline.
+[*]39 achievements. No account needed; it plays offline.
 [/list]

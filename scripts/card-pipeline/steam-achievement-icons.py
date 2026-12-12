@@ -20,6 +20,9 @@ the repo); the manifest's prompts and seeds regenerate the same family of takes,
 The upload is by hand (Steamworks > Stats & Achievements > bulk upload, the files' names assign them).
 Run, in the VM:
   python3 scripts/card-pipeline/steam-achievement-icons.py --takes /mnt/d/agent-work/memory-dungeon/2026-10-24-steam-icons
+New achievements only (their takes in another batch; every other icon is left as it is):
+  python3 scripts/card-pipeline/steam-achievement-icons.py --takes <batch> --only ACH_KIT_KEEPER,ACH_KIT_EVERY --rows
+The eight of 2026-12-12 were cut that way from /mnt/d/agent-work/memory-dungeon/2026-12-12-achievements/takes.
 """
 from __future__ import annotations
 
@@ -71,8 +74,15 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--takes", type=Path, required=True, help="The batch's output folder.")
     parser.add_argument("--rows", action="store_true", help="Regenerate the Partner rows with yarn (needs Node).")
+    parser.add_argument("--only", default="", help="Comma-separated API names to cut; the other icons are left untouched.")
     args = parser.parse_args()
     ids = [entry["id"] for entry in json.loads(MANIFEST.read_text(encoding="utf8"))["entries"]]
+    only = [i for i in args.only.split(",") if i]
+    if only:
+        unknown = [i for i in only if i not in ids]
+        if unknown:
+            raise SystemExit(f"not in the manifest: {', '.join(unknown)}")
+        ids = only
     OUT.mkdir(parents=True, exist_ok=True)
     picks = {i: pick(args.takes, i) for i in ids}
     missing = [i for i, take in picks.items() if take is None]
@@ -93,7 +103,7 @@ def main() -> None:
     else:
         table = md.read_text(encoding="utf8").split("\nIcons:")[0].rstrip()
     md.write_text(table + "\n\n" + ICONS_LINE + "\n", encoding="utf8")
-    print(f"{len(ids)} achievements, {2 * len(ids)} icons in {OUT}")
+    print(f"{len(ids)} achievements cut, {2 * len(ids)} icons written in {OUT}")
 
 
 if __name__ == "__main__":

@@ -42,5 +42,5 @@ Memory Dungeon ist ein Memory-Spiel, das zum Roguelite wird. Präg dir die Karte
 [*]Keine Uhr bei deinen Zügen: Lass dir so viel Zeit, wie du willst. Das Calm-Tempo gibt dir mehr Zeit, das Brett anzusehen, und langsamere Züge.
 [*]Optionale Gesehen-Markierungen haken jede Karte ab, die du auf dieser Etage umgedreht oder gezeigt bekommen hast.
 [*]Reduce Motion, skalierbare Oberfläche und farbenblindfreundliche Markierungen, die auch durch Formen unterscheidbar sind.
-[*]31 Errungenschaften. Kein Konto nötig; spielbar offline.
+[*]39 Errungenschaften. Kein Konto nötig; spielbar offline.
 [/list]

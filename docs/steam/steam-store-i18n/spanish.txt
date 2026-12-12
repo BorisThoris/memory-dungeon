@@ -42,5 +42,5 @@ Memory Dungeon es un juego de memoria que se convierte en un roguelite. Estudia 
 [*]Sin reloj en tus turnos: tómate el tiempo que quieras. El ritmo Calm te da más tiempo para mirar el tablero y turnos más lentos.
 [*]Las marcas opcionales de vistas señalan cada carta que hayas girado o que se te haya mostrado en este piso.
 [*]Reduce Motion, escalado de la interfaz y marcas aptas para daltónicos respaldadas por formas.
-[*]31 logros. No hace falta cuenta; funciona sin conexión.
+[*]39 logros. No hace falta cuenta; funciona sin conexión.
 [/list]

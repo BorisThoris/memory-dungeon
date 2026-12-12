@@ -26,17 +26,25 @@ Steamworks > Application > Stats & Achievements > Achievements. One row each, pl
 | ACH_RUNS_TWENTY_FIVE | Twenty-Five Descents | Finish twenty-five runs. |
 | ACH_RUNS_FIFTY | Fifty Descents | Finish fifty runs. |
 | ACH_RUNS_HUNDRED | A Hundred Descents | Finish a hundred runs. |
-| ACH_REACH_KEEPER | The Keeper's Door | Reach floor 24, where the Keeper of Halls waits. |
-| ACH_REACH_CARTOGRAPHER | The Cartographer's Table | Reach floor 40, where the Cartographer waits. |
-| ACH_REACH_WARDEN | Before the Warden | Reach floor 60, where the Warden waits. |
-| ACH_WARDEN_FELLED | Warden Felled | Clear floor 60 and fell the Warden. |
+| ACH_REACH_KEEPER | The Keeper's Door | Reach floor 16, where the Keeper of Halls waits. |
+| ACH_REACH_CARTOGRAPHER | The Cartographer's Table | Reach floor 26, where the Cartographer waits. |
+| ACH_REACH_WARDEN | Before the Warden | Reach floor 40, where the Warden waits. |
+| ACH_WARDEN_FELLED | Warden Felled | Clear floor 40 and fell the Warden. |
 | ACH_ENDLESS_ENTERED | Past the Warden | Fell the Warden and descend into Endless. |
 | ACH_DEPTH_FIVE | Depth 5 | Fell the Warden at Depth 5 or deeper. |
 | ACH_DEPTH_TEN | Depth 10 | Fell the Warden at Depth 10 or deeper. |
 | ACH_DEPTH_FIFTEEN | Depth 15 | Fell the Warden at Depth 15 or deeper. |
 | ACH_DEPTH_TWENTY | Depth 20 | Fell the Warden at Depth 20, the deepest. |
+| ACH_KIT_KEEPER | Packed for the Halls | Reach the Keeper of Halls on a run you started with a starting kit. |
+| ACH_KIT_EVERY | Every Satchel | Clear a floor with each starting kit. |
+| ACH_DAILY_CLEAR | Today's Mark | Clear a floor on your first attempt at Today's descent. |
+| ACH_DAILY_WARDEN | The Day's Warden | Reach the Warden on your first attempt at Today's descent. |
+| ACH_BANNED_WARDEN | Barred Path | Fell the Warden on a run with relics on your ban list. |
+| ACH_FULL_HANDS | Full Hands | Hold four relics at once. |
+| ACH_RELIC_CHORUS | Three Voices | Have three different relics trigger on one floor. |
+| ACH_PENDULUM_FULL | Fourth Swing | Have the Pendulum light a partner four times on one floor. |
 
-31 achievements. Every one the game can award is listed; an API name
+39 achievements. Every one the game can award is listed; an API name
 missing from the dashboard makes that unlock fail at the Steam boundary.
 
 Icons: `<API Name>_ACHIEVED.jpg` and `<API Name>_UNACHIEVED.jpg`, 256x256 (Steam's bulk-upload names; see the script's docstring).

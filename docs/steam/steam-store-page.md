@@ -95,7 +95,7 @@ Memory Dungeon is a memory game that turns into a roguelite. Study the cards, wa
 [*]No clock on your turns: take as long as you like. Calm pacing gives a longer look at the board and slower turns.
 [*]Optional seen marks tick each card you have turned or been shown this floor.
 [*]Reduce Motion, interface scaling, and colour-blind safe marks backed by shapes.
-[*]31 achievements. No account needed; it plays offline.
+[*]39 achievements. No account needed; it plays offline.
 [/list]
 ```
 
@@ -118,7 +118,7 @@ Where each line comes from (all in `src/shared/` unless noted):
 | No clock on turns; Calm pacing, a longer look and slower turns | `scoring-rules.ts` (a calm run: study window x1.55, `resolveDelayMultiplier` above 1); no turn timer in the rules |
 | Optional seen marks | `SeenCardMark.tsx`, `seenCards.ts` (a Settings assist, off by default; the run is labelled Assisted) |
 | Reduce Motion, interface scaling, shape-backed colour-blind marks | title screen notice; `uiScale` in `save-data.ts`; `colourClarity.test.ts` (COMPETITOR_REFRESH_2026-12-10.md §4) |
-| 31 achievements | `steam-achievement-api-names.ts` (31 API names; `achievements.ts` also contains `ACH_FLOORS`, which has no Steam API name) |
+| 39 achievements | `steam-achievement-api-names.ts` (39 API names, one per `ACHIEVEMENT_IDS` entry; eight added 2026-12-12, `docs/product/ACHIEVEMENTS_VARIETY_2026-12-12.md`) |
 | Offline, no account | `docs/product/COMPLETE_PRODUCT_DEFINITION_OF_DONE.md`; the global record on the menu is optional |
 
 Deliberately left out: Steam Cloud (rows not entered, never round-tripped), Steam leaderboards (built, SR-B5,
@@ -297,9 +297,9 @@ release plan's Workstream F lists what it should show.
   rework). The Codex says three relics are drawn "out of thirteen"; `RelicId` has fourteen ids including one
   curio. The copy names effects, not a count. Re-read before submitting.
 - **Mutator count:** `MUTATOR_CATALOG` has 13 entries, `STEAM_READINESS.md` says 12. The copy gives no number.
-- **Achievement count:** 31 Steam API names (`steam-achievement-api-names.ts`) against 32 distinct `ACH_` ids
-  in `achievements.ts`, and 17 / 20 in older docs (SR-B1). "31" is the number Steamworks will show only once
-  31 rows are entered.
+- **Achievement count:** 39 Steam API names (`steam-achievement-api-names.ts`), one per `ACHIEVEMENT_IDS` entry
+  (2026-12-12: 31 plus eight for the kits, the daily, the ban list and the relics). "39" is the number Steamworks
+  will show only once all 39 rows are entered.
 - **Where the background paintings came from:** `scripts/scene-pipeline/README.md` calls them paintings; the
   repo has OpenAI (`scripts/card-pipeline/image_gen.mjs`) and Z-Image (`yarn ui-art:local`) pipelines for
   backgrounds, but no record of which tool made each shipped plate. Also the card back and face plates.

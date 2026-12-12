@@ -16,7 +16,7 @@ export interface SaveFieldPolicy {
     recoveryPolicy: string;
 }
 
-export const SAVE_FIELD_POLICY_VERSION = 'save-224-v15';
+export const SAVE_FIELD_POLICY_VERSION = 'save-224-v16';
 
 const SAVE_FIELD_POLICIES: readonly SaveFieldPolicy[] = [
     {
@@ -124,6 +124,14 @@ const SAVE_FIELD_POLICIES: readonly SaveFieldPolicy[] = [
         migrationRequiredWhenChanged: true,
         recoveryPolicy:
             'A profile without the record reads as no day played. A day whose date is not a real UTC calendar day, or whose rules version is missing, is dropped; one entry per day, the last sixty days kept, and the days-played total never reads below the days kept. A day spent on its first start stays spent, so a damaged entry can give an attempt back but never takes one away twice.'
+    },
+    {
+        field: 'playerStats.startingKitsCleared',
+        scope: 'persisted_save',
+        owner: 'PlayerStatsPersisted',
+        migrationRequiredWhenChanged: true,
+        recoveryPolicy:
+            'A profile without the list reads as no kit cleared a floor yet (runs before it are not reconstructed). A kit this build does not ship, or a repeat, is dropped; the list only ever grows, so a damaged entry can cost a kit already counted but never adds one.'
     },
     {
         field: 'playerStats.playtestRuns',

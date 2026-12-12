@@ -131,6 +131,15 @@ export const applyStartingKit = <R extends KitRun>(run: R, id: StartingKitId): (
     };
 };
 
+/**
+ * The kits a profile has cleared a floor with (`PlayerStatsPersisted.startingKitsCleared`, read by `ACH_KIT_EVERY`), read back
+ * whole: a kit this build does not ship (the dropped Lamplighter's Pack, an unknown id) or a repeat is dropped, in share-key order.
+ */
+export const normalizeStartingKitsCleared = (input: unknown): StartingKitId[] => {
+    const kept = new Set(Array.isArray(input) ? input.filter(isStartingKitId) : []);
+    return STARTING_KIT_ORDER.filter((id) => kept.has(id));
+};
+
 /** The kit a run started with, for the results screen and the share key; null for a plain start. */
 export const runStartingKit = (run: Partial<Pick<RunState, 'startingKit'>>): StartingKitId | null =>
     isStartingKitId(run.startingKit) ? run.startingKit : null;

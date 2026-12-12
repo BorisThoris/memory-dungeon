@@ -51,7 +51,7 @@ older reviews it never read, and a correction to "none of the field has a daily"
 | Run length once a build is solved (Replicat) | People | Ask in the ST-8 playtests whether late floors still pose new decisions |
 | A daily challenge | Owner: **built 2026-12-11** | **Correction:** Fliptrail (unreleased) has one, so "none of the field has a daily" no longer holds and our seed lead is contested. The owner ruled to build the daily seed now; "Today's descent" shipped the next day with a Steam board per day ([`DAILY_SEED_2026-12-11.md`](DAILY_SEED_2026-12-11.md)) |
 | Starting decks, mobile, persistent progression | Owner | Starting kits built 2026-12-11 (variety-only, `STARTING_KITS_2026-12-11.md`; Fliptrail's blueprint deck and Phantacall's loadout are the nearest). Mobile and persistent progression unchanged; Bardcard adds evidence that premium memory roguelites sell on iOS |
-| Content depth and achievements (Memoria's complaint) | Lead | We have 31 achievements, 27 relics and 20 Depths |
+| Content depth and achievements (Memoria's complaint) | Lead | We have 39 achievements (eight added 2026-12-12 for the kits, the daily, the ban list and the relics: [`ACHIEVEMENTS_VARIETY_2026-12-12.md`](ACHIEVEMENTS_VARIETY_2026-12-12.md)), 27 relics and 20 Depths |
 | Launch visibility (Phantacall: 0 reviews after launch) | People | Replicat used fests, a bundle and crossovers |
 
 ## 4. Colour clarity (2026-12-10)

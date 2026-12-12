@@ -327,7 +327,7 @@ export const RELEASE_CHECKLIST: readonly ReleaseChecklistItem[] = [
     {
         id: 'achievements-on-partner-site',
         label: 'Every achievement API name exists on the Partner site',
-        note: 'Stats & Achievements. `yarn steam:partner-config` prints the rows, titles and descriptions to paste.',
+        note: 'Stats & Achievements. `yarn steam:partner-config` prints the rows, titles and descriptions to paste: 39 since 2026-12-12 (the eight new ones are listed in `STEAM_RELEASE_PLAN_2026-11-27.md` SR-B1b).',
         owner: 'person',
         section: 'Steamworks'
     },

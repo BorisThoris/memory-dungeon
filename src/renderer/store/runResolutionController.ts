@@ -2,7 +2,7 @@ import { runDepth } from '../../shared/depth-rules';
 import { descentActForLevel } from '../../shared/floor-mutator-schedule';
 import { recordFeats } from '../../shared/feat-unlocks';
 import { recordDescent } from '../../shared/descent-record';
-import { evaluateAchievementUnlocks } from '../../shared/achievements';
+import { evaluateAchievementUnlocks, mergeStartingKitCleared } from '../../shared/achievements';
 import type {
     AchievementId,
     AchievementUnlockResult,
@@ -158,6 +158,9 @@ export const createRunResolutionController = ({
                 onboardingDismissed: true
             });
         }
+
+        // The starting kit a floor was cleared with (`ACH_KIT_EVERY`): a run that counts achievements only, kept across runs.
+        nextSave = mergeStartingKitCleared(nextSave, nextRun);
 
         // The cleared floor's chain record, once per clear and never from a shared table: a Sharp
         // or Fever floor is the profile's, and the chain quest counts them.

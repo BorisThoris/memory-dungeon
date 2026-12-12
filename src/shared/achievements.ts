@@ -8,6 +8,10 @@ import { ACHIEVEMENT_IDS } from './save-data';
 import { missesLeft } from './miss-bank';
 import { normalizeSessionStats, TILE_TRAIT_COUNT_KINDS } from './session-stats-rules';
 import { descentFloorFor } from './descent-length-rules';
+import { normalizeStartingKitsCleared, runStartingKit, STARTING_KITS, type StartingKitId } from './starting-kit-rules';
+import { isCountedDailyRun } from './daily-seed';
+import { heldRelicIds, RELIC_SLOTS } from './run-relic-rules';
+import { PENDULUM_PER_FLOOR } from './relic-pool-loom';
 
 /** Run-score milestones, in points. Named for the Codex copy and the tests; the ids they unlock are older than the numbers. */
 export const SCORE_MILESTONE_FIRST = 10_000;
@@ -56,6 +60,50 @@ export const DEPTH_ACHIEVEMENTS: ReadonlyArray<readonly [AchievementId, number]>
     ['ACH_DEPTH_FIFTEEN', 15],
     ['ACH_DEPTH_TWENTY', MAX_DEPTH]
 ];
+
+/*
+ * The variety pass (2026-12-12, `docs/product/ACHIEVEMENTS_VARIETY_2026-12-12.md`). Each is a statement about play with a
+ * feature that had none: a kit, Today's descent, the ban list, a full set of relics, relics acting together, the Pendulum.
+ * None asks for a day in a row or a number of days: missing a day costs nothing (thesis §25.1.3).
+ */
+/** Different relics that have to act on one floor for `ACH_RELIC_CHORUS`. */
+export const RELIC_CHORUS_RELICS = 3;
+
+/** The kits a profile has cleared a floor with, this run's included once it has cleared one. */
+export const startingKitsClearedWith = (run: Pick<RunState, 'startingKit' | 'stats'>, saveData: Pick<SaveData, 'playerStats'>): StartingKitId[] => {
+    const kit = runStartingKit(run);
+    const saved = normalizeStartingKitsCleared(saveData.playerStats?.startingKitsCleared);
+    return kit && normalizeSessionStats(run.stats).levelsCleared >= 1 ? normalizeStartingKitsCleared([...saved, kit]) : saved;
+};
+
+/**
+ * The profile with this run's kit counted toward `ACH_KIT_EVERY`: only a run that counts achievements (not practice, a
+ * shared table, the test pace or a debug run) and only once it has cleared a floor. Unchanged otherwise.
+ */
+export const mergeStartingKitCleared = (saveData: SaveData, run: RunState): SaveData => {
+    if (!run.achievementsEnabled) return saveData;
+    const before = normalizeStartingKitsCleared(saveData.playerStats?.startingKitsCleared);
+    const after = startingKitsClearedWith(run, saveData);
+    if (after.length === before.length) return saveData;
+    const playerStats = saveData.playerStats ?? { bestFloorNoPowers: 0, encorePairKeysLastRun: [] };
+    return { ...saveData, playerStats: { ...playerStats, startingKitsCleared: after } };
+};
+
+/** The most different relics that acted on any one floor of the run, from the run's own trigger count. */
+export const mostRelicsActingOnOneFloor = (run: Pick<RunState, 'relicTriggerTotals'>): number => {
+    const byFloor = new Map<number, Set<string>>();
+    for (const total of run.relicTriggerTotals ?? []) {
+        if (runNonNegativeInteger(total.times) <= 0) continue;
+        const ids = byFloor.get(total.floor) ?? new Set<string>();
+        ids.add(total.id);
+        byFloor.set(total.floor, ids);
+    }
+    return Math.max(0, ...[...byFloor.values()].map((ids) => ids.size));
+};
+
+/** The most times the Pendulum lit a partner on any one floor of the run. */
+export const mostPendulumLightsOnOneFloor = (run: Pick<RunState, 'relicTriggerTotals'>): number =>
+    Math.max(0, ...(run.relicTriggerTotals ?? []).filter((total) => total.id === 'pendulum').map((total) => runNonNegativeInteger(total.times)));
 
 /** Re-export encyclopedia copy (single source of truth). */
 export const ACHIEVEMENT_BY_ID: Record<AchievementId, AchievementDefinition> = ACHIEVEMENT_CATALOG;
@@ -192,6 +240,22 @@ export const evaluateAchievementUnlocks = (run: RunState, saveData: SaveData): A
     for (const [id, depth] of DEPTH_ACHIEVEMENTS) {
         award(id, wardenFelled && runDepth(run) >= depth);
     }
+
+    // The variety pass (2026-12-12): each reads state the run or the profile already carries.
+    const contentFloor = descentFloorFor(stats.highestLevel, run.runRulesVersion);
+    const [keeper, , warden] = REACH_FLOORS.map(([, floor]) => floor) as [number, number, number];
+    award('ACH_KIT_KEEPER', runStartingKit(run) !== null && contentFloor >= keeper);
+    const kitsCleared = new Set(startingKitsClearedWith(run, saveData));
+    award('ACH_KIT_EVERY', STARTING_KITS.every((kit) => kitsCleared.has(kit.id)));
+    // Today's descent: the day's first attempt only (`isCountedDailyRun`), so a replay of the board earns nothing.
+    const countedDaily = isCountedDailyRun(run);
+    award('ACH_DAILY_CLEAR', countedDaily && stats.levelsCleared >= 1);
+    award('ACH_DAILY_WARDEN', countedDaily && contentFloor >= warden);
+    // The ban list the run kept (`relic-ban-rules.ts`): a list the rules emptied is no list.
+    award('ACH_BANNED_WARDEN', wardenFelled && (run.relicBans?.length ?? 0) > 0);
+    award('ACH_FULL_HANDS', heldRelicIds(run).length >= RELIC_SLOTS);
+    award('ACH_RELIC_CHORUS', mostRelicsActingOnOneFloor(run) >= RELIC_CHORUS_RELICS);
+    award('ACH_PENDULUM_FULL', mostPendulumLightsOnOneFloor(run) >= PENDULUM_PER_FLOOR);
 
     return unlocked;
 };

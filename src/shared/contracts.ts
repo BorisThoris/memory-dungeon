@@ -372,7 +372,19 @@ export type AchievementId =
     | 'ACH_DEPTH_FIVE'
     | 'ACH_DEPTH_TEN'
     | 'ACH_DEPTH_FIFTEEN'
-    | 'ACH_DEPTH_TWENTY';
+    | 'ACH_DEPTH_TWENTY'
+    /*
+     * The variety pass (2026-12-12, `docs/product/ACHIEVEMENTS_VARIETY_2026-12-12.md`): a statement about play for each
+     * feature that landed without one - the starting kits, Today's descent, the ban list, a full set of relics, the Pendulum.
+     */
+    | 'ACH_KIT_KEEPER'
+    | 'ACH_KIT_EVERY'
+    | 'ACH_DAILY_CLEAR'
+    | 'ACH_DAILY_WARDEN'
+    | 'ACH_BANNED_WARDEN'
+    | 'ACH_FULL_HANDS'
+    | 'ACH_RELIC_CHORUS'
+    | 'ACH_PENDULUM_FULL';
 
 export interface DebugFlags {
     showDebugTools: boolean;
@@ -1450,6 +1462,8 @@ export interface PlayerStatsPersisted {
     replayRecord?: ReplayRecordPersisted;
     /** Today's descent (`daily-seed.ts`): the days played and how each went; absent until the first. */
     dailySeed?: DailyRecordPersisted;
+    /** The starting kits a floor has been cleared with (`starting-kit-rules.ts`, `ACH_KIT_EVERY`); absent until the first. */
+    startingKitsCleared?: StartingKitId[];
     /** The playtest's per-run record (`playtest-run-log.ts`, ST-8): the last thirty recorded runs; absent on an older profile. */
     playtestRuns?: PlaytestRunRecordPersisted[];
     /** The self-guided playtest (`playtest-answers.ts`, ST-8): on while the tester is in it; absent otherwise. */

@@ -39,7 +39,7 @@ achievement on the Partner site or shoot a trailer.
 | Rich Presence publishes what the player is doing, and clears when the run ends | done | the repository | `src/shared/rich-presence.ts` |
 | The save file sits at one stable path per platform, ready for Auto-Cloud | done | the repository | `src/shared/save-location.ts` |
 | The Partner-site rows are generated from what the game awards and broadcasts | done | the repository | `scripts/steam-partner-config.ts` |
-| Every achievement API name exists on the Partner site | **not done** | a person | Stats & Achievements. `yarn steam:partner-config` prints the rows, titles and descriptions to paste. |
+| Every achievement API name exists on the Partner site | **not done** | a person | Stats & Achievements. `yarn steam:partner-config` prints the rows, titles and descriptions to paste: 39 since 2026-12-12 (the eight new ones are listed in `STEAM_RELEASE_PLAN_2026-11-27.md` SR-B1b). |
 | The `#Status_*` localization tokens are defined on the Partner site | **not done** | a person | `yarn steam:partner-config` prints them. Until they exist, friends see the raw token instead of a sentence. |
 | The Auto-Cloud rows are entered on the Partner site | **not done** | a person | Run `yarn steam:cloud-config` — it prints the rows to copy in. |
 | Ship with `VITE_FEATURE_CLOUD_SAVE=1` once Auto-Cloud is live | **not done** | a person | The flag is off by default so a half-configured app never claims cloud saves. |
