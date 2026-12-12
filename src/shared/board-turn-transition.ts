@@ -42,8 +42,7 @@ import { applyRelicMatch } from './relic-match-rules';
 import { relicRework, tallowCandleMatchesFrom110 } from './relic-rework-rules';
 import { relicStreak, tallowCandleMatchesFrom112 } from './relic-streak-rules';
 import { takePairOffBoard } from './board-power-actions';
-import { onPoolMatch, onPoolStasisLock, poolComboLinks, poolKinPairs } from './relic-pool-rules';
-import { armKinshipKnot } from './relic-pool-loom';
+import { onPoolMatch, onPoolStasisLock, poolComboLinks } from './relic-pool-rules';
 import { resolveTurnMatchFollowup } from './turn-match-followup-rules';
 import { resolveTurnMatchBoardCleanup, selectStickyFingersBlockIndex } from './turn-match-board-cleanup-rules';
 import { resolveTurnMatchProgress } from './turn-match-progress-rules';
@@ -583,13 +582,9 @@ export const createResolveBoardTurnTransition = ({
 
         // Element pairs (`match-rule-rules.ts`): two plain cards of one element, of different pairs, are made one
         // pair first - their old partners take the key left over - and then match as any pair does.
-        // Rules 123 (built as 121) (`relic-pool-loom.ts`): the Kinship Knot pairs by element on a floor with no match rule, once armed.
-        const kin = run.board.matchRule == null && poolKinPairs(run);
-        if (!tilesArePairMatch(firstTile, secondTile) && tilesMatchOnBoard(run.board, firstTile, secondTile, tilesArePairMatch, kin)) {
+        if (!tilesArePairMatch(firstTile, secondTile) && tilesMatchOnBoard(run.board, firstTile, secondTile, tilesArePairMatch)) {
             const board = rekeyElementPair(run.board, firstTile.id, secondTile.id);
-            const rekeyed = kin
-                ? { ...armKinshipKnot(run, run.board, firstTile.id, secondTile.id), board }
-                : { ...run, board, elementPairsRekeyedThisFloor: runNonNegativeInteger(run.elementPairsRekeyedThisFloor) + 1 };
+            const rekeyed = { ...run, board, elementPairsRekeyedThisFloor: runNonNegativeInteger(run.elementPairsRekeyedThisFloor) + 1 };
             return resolveMatchedPair({
                 run: rekeyed,
                 board,

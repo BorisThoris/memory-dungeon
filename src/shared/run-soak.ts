@@ -23,7 +23,7 @@ import { poolFloorLimits, poolRelicLive, RELIC_POOL_FAMILY, RELIC_POOL_READY } f
 import { lodestoneArmed, plumbLineOpen, scoutsCordOpen, shareRowOrColumn } from './relic-pool-wayfinding';
 import { fuseCordFirstMatch, POWDER_KEG_MISS_COST } from './relic-pool-kindling';
 import { almanacOpen, gravediggersSpadeOpen, spadeRowSuit } from './relic-pool-workshop';
-import { kinshipKnotOpen, kinshipKnotPairs, pendulumOnBeat, surveyorsChainLights } from './relic-pool-loom';
+import { kinshipKnotOpen, kinshipKnotRowSuit, pendulumOnBeat, surveyorsChainLights, surveyorsChainTurned } from './relic-pool-loom';
 import { boardPoolLit, chalkMarkedTileIds } from './relic-pool-board';
 import { BLOOD_PRICE_GOLD, CLEAN_SWEEP_GOLD, HOT_STREAK_MATCH_GOLD, HOT_STREAK_MISS_GOLD, MEND_THREAD_LIVES } from './relic-pool-risk';
 import { runChainTier } from './chain-tier-rules';
@@ -2141,10 +2141,16 @@ export const soakRun = ({
                 const sameElement = suit == null ? [] : pairs.filter(([a]) => a.suit === suit);
                 if (sameElement.length > 0) return pick(sameElement)[0];
             }
-            // Rules 123 (built as 121): holding the Surveyor's Chain, it takes the known pair in line with the most cards it does not know between.
+            // Rules 125: holding the Kinship Knot with its tie left this floor, it takes next a known pair of the element it just matched.
+            if (pairs.length > 1 && poolRelicLive(run, 'kinship_knot') && kinshipKnotOpen(run)) {
+                const suit = kinshipKnotRowSuit(run);
+                const sameElement = suit == null ? [] : pairs.filter(([a]) => a.suit === suit);
+                if (sameElement.length > 0) return pick(sameElement)[0];
+            }
+            // Rules 125: holding the Surveyor's Chain, it takes the known pair whose lights would show the most cards it does not know.
             if (pairs.length > 1 && poolRelicLive(run, 'surveyors_chain')) {
                 const cell = (tile: Tile): number => board.tiles.findIndex((other) => other.id === tile.id);
-                const unseen = (pair: readonly [Tile, Tile]): number => surveyorsChainLights(board, cell(pair[0]), cell(pair[1])).filter((id) => !memory!.holds(board, id)).length;
+                const unseen = (pair: readonly [Tile, Tile]): number => surveyorsChainLights(board, [cell(pair[0]), cell(pair[1])], surveyorsChainTurned(run)).filter((id) => !memory!.holds(board, id)).length;
                 const best = pairs.reduce((top, pair) => (unseen(pair) > unseen(top) ? pair : top), pairs[0]!);
                 if (unseen(best) > 0) return best[0];
             }
@@ -2168,15 +2174,6 @@ export const soakRun = ({
             }
             report.rememberedTurns += 1;
             return known;
-        }
-        // Rules 123 (built as 121): holding the Kinship Knot with its tie left on a plain floor, it guesses a card of the first card's element
-        // whose partner is face down, which the Knot pairs with it.
-        if (poolRelicLive(run, 'kinship_knot') && kinshipKnotOpen(run)) {
-            const kin = rest.filter((tile) => kinshipKnotPairs(board, first, tile));
-            if (kin.length > 0) {
-                report.guessTurns += 1;
-                return pick(kin);
-            }
         }
         const unknown = rest.filter((tile) => !memory!.holds(board, tile.id));
         // Rules 118: holding the Plumb Line with a free miss left, it guesses along the first card's row or column.

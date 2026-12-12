@@ -7,7 +7,7 @@ import { CONDUIT_COIL_CARDS, CONDUIT_LENS_LINKS, HEAVY_MALLET_GOLD, STASIS_SEAL_
 import { PLUMB_LINE_FREE_MISSES, SCOUTS_CORD_FREE_MISSES, WAYFINDING_118_FROM, WAYFINDING_POOL_FROM, WAYFINDING_POOL_HOOKS, WAYFINDING_POOL_READY } from './relic-pool-wayfinding';
 import { KINDLING_POOL_FROM, KINDLING_POOL_HOOKS, KINDLING_POOL_READY, POWDER_KEG_PAIRS } from './relic-pool-kindling';
 import { ALMANAC_PER_FLOOR, GRAVEDIGGERS_SPADE_PER_FLOOR, JEWELERS_LOUPE_PER_FLOOR, WORKSHOP_POOL_FROM, WORKSHOP_POOL_HOOKS, WORKSHOP_POOL_READY } from './relic-pool-workshop';
-import { LOOM_POOL_FROM, LOOM_POOL_HOOKS, LOOM_POOL_READY, PENDULUM_PER_FLOOR } from './relic-pool-loom';
+import { LOOM_POOL_FROM, LOOM_POOL_HOOKS, LOOM_POOL_READY, LOOM_RETIED_FROM, PENDULUM_PER_FLOOR } from './relic-pool-loom';
 import { runNonNegativeInteger } from './run-number-guards';
 
 export { lightPoolCards, payPoolGold, poolFloorScratch, poolRunScratch, withPoolFloorScratch, withPoolRunScratch } from './relic-pool-hooks';
@@ -57,9 +57,9 @@ export const RELIC_POOL_FROM_BY_ID: Readonly<Partial<Record<RelicId, number>>> =
     jewelers_loupe: WORKSHOP_POOL_FROM,
     gravediggers_spade: WORKSHOP_POOL_FROM,
     almanac: WORKSHOP_POOL_FROM,
-    kinship_knot: LOOM_POOL_FROM,
+    kinship_knot: LOOM_RETIED_FROM,
     pendulum: LOOM_POOL_FROM,
-    surveyors_chain: LOOM_POOL_FROM
+    surveyors_chain: LOOM_RETIED_FROM
 };
 
 /** The rules version a pool relic is shelved and acts from. */
@@ -157,9 +157,9 @@ export const POOL_RELICS: readonly PoolRelicDefinition[] = [
     { id: 'gravediggers_spade', title: tr.s('Gravedigger’s Spade'), body: tr`Two matches in a row of one element take the nearest face-down pair of that element off the board, up to ${GRAVEDIGGERS_SPADE_PER_FLOOR} times a floor.`, price: POOL_PRICE_BY_RARITY.common },
     { id: 'almanac', title: tr.s('Almanac'), body: tr`On a floor with a match rule, a turn’s first card lights the cards it pairs with until your next flip, ${ALMANAC_PER_FLOOR} times a floor.`, price: POOL_PRICE_BY_RARITY.common },
     // Rules 123 (built as 121), the loom family (`relic-pool-loom.ts`): uncommon (the dilution study's growth rule), kept last, so older shelves draw as they did.
-    { id: 'kinship_knot', title: tr.s('Kinship Knot'), body: tr.s('Once a floor, on a floor with no match rule, two cards of one element match; their old partners become a pair and light until your next flip.'), price: POOL_PRICE_BY_RARITY.uncommon },
+    { id: 'kinship_knot', title: tr.s('Kinship Knot'), body: tr.s('Once a floor, two matches in a row of one element tie a knot: a spent miss goes back in the bank, or, with the bank full, your next miss this floor costs nothing.'), price: POOL_PRICE_BY_RARITY.uncommon },
     { id: 'pendulum', title: tr.s('Pendulum'), body: tr`Every third card you turn on a floor lights its partner until your next flip, up to ${PENDULUM_PER_FLOOR} times a floor.`, price: POOL_PRICE_BY_RARITY.uncommon },
-    { id: 'surveyors_chain', title: tr.s('Surveyor’s Chain'), body: tr.s('A match whose two cards share a row or a column lights the face-down cards between them until your next flip.'), price: POOL_PRICE_BY_RARITY.uncommon }
+    { id: 'surveyors_chain', title: tr.s('Surveyor’s Chain'), body: tr.s('A match lights the nearest face-down card in its rows and columns that you have not turned since the study, until your next flip.'), price: POOL_PRICE_BY_RARITY.uncommon }
 ];
 
 export const RELIC_POOL_IDS: readonly RelicPoolId[] = POOL_RELICS.map((relic) => relic.id);
@@ -240,11 +240,6 @@ export const createRelicPoolDispatch = (hooks: readonly RelicPoolHook[], ready: 
             }
             return null;
         },
-        /**
-         * Whether two plain cards of one element pair on this turn although their pictures differ (Kinship Knot, rules
-         * 121): read by the turn seam (`board-turn-transition.ts`, `flip-tile-transition.ts`). False with none held.
-         */
-        poolKinPairs: (run: RunState): boolean => live(run).some((hook) => hook.kinPairs?.(run) === true),
         /** After a card was turned (`flip-tile-transition.ts`). */
         onPoolFlip: (before: RunState, run: RunState, tileId: string): RunState => fold(before, run, (hook) => hook.onFlip, { before, tileId }),
         /** After a peek showed a card (`board-power-actions.ts` `applyPeek`, rules 120). */
@@ -276,7 +271,6 @@ export const poolMissCost = dispatch.poolMissCost;
 export const poolMissWaiver = dispatch.poolMissWaiver;
 export const poolRelicLive = dispatch.poolRelicLive;
 export const poolComboShield = dispatch.poolComboShield;
-export const poolKinPairs = dispatch.poolKinPairs;
 export const onPoolFlip = dispatch.onPoolFlip;
 export const onPoolPeek = dispatch.onPoolPeek;
 export const onPoolChainLink = dispatch.onPoolChainLink;

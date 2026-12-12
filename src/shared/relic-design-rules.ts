@@ -128,8 +128,8 @@ export const RELIC_DESIGN_FROM_114: Readonly<Partial<Record<RelicId, RelicDesign
     jewelers_loupe: { actsOn: 'knowledge', chance: false },
     gravediggers_spade: { actsOn: 'lives', chance: false },
     almanac: { actsOn: 'knowledge', chance: false },
-    // Rules 123 (built as 121), the loom family (`relic-pool-loom.ts`). The Knot makes a pair of a turn that would have missed, so it
-    // acts on lives within a floor, as the Spade does; the Pendulum and the Chain show cards.
+    // Rules 123 (built as 121), the loom family (`relic-pool-loom.ts`). The Knot (rules 125) puts a spent miss back, or holds a
+    // free miss on a full bank, so it acts on lives within a floor; the Pendulum and the Chain show cards.
     kinship_knot: { actsOn: 'lives', chance: false },
     pendulum: { actsOn: 'knowledge', chance: false },
     surveyors_chain: { actsOn: 'knowledge', chance: false }
