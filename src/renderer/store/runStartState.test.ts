@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { GAME_RULES_VERSION } from '../../shared/contracts';
 import { dailySeedForDateKey } from '../../shared/daily-seed';
+import { evaluateAchievementUnlocks } from '../../shared/achievements';
 import { createNewRun, createWildRun } from '../../shared/game-core';
 import { createDefaultSaveData } from '../../shared/save-data';
 import { applyRunSettings } from '../../shared/run-settings-rules';
@@ -57,6 +58,16 @@ describe('runStartState', () => {
             dateKey: '20261211',
             counted: false
         });
+    });
+
+    it('starts the day\'s counted attempt with achievements on, so a cleared floor earns Today\'s Mark and a replay does not', () => {
+        const fresh = createDefaultSaveData();
+        const start = (counted: boolean) =>
+            createRunStartPlan({ request: { counted, dateKey: '20261212', kind: 'dailySeed' }, saveData: fresh, settings: fresh.settings })!.run;
+        const cleared = (run: ReturnType<typeof start>) => ({ ...run, stats: { ...run.stats, levelsCleared: 1, highestLevel: 2 } });
+        expect(start(true).achievementsEnabled).toBe(true);
+        expect(evaluateAchievementUnlocks(cleared(start(true)), fresh)).toContain('ACH_DAILY_CLEAR');
+        expect(evaluateAchievementUnlocks(cleared(start(false)), fresh)).not.toContain('ACH_DAILY_CLEAR');
     });
 
     it('builds common run-start telemetry payloads with mode-specific extras', () => {

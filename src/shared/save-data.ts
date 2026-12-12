@@ -2,6 +2,7 @@ import { FEAT_IDS, FEAT_OPTION_IDS, featOptionTag, featTag } from './feat-unlock
 import { ENDLESS_UNLOCK_TAG, normalizeDescentRecord } from './descent-record';
 import { normalizeReplayRecord } from './replay-record';
 import { normalizeDailyRecord } from './daily-seed';
+import { normalizeStartingKitsCleared } from './starting-kit-rules';
 import { normalizePlaytestRuns } from './playtest-run-log';
 import { normalizePlaytestMode, normalizePlaytestPredictions } from './playtest-answers';
 import { isRelicId, RELIC_IDS } from './run-relic-rules';
@@ -136,7 +137,15 @@ export const ACHIEVEMENT_IDS = [
     'ACH_DEPTH_FIVE',
     'ACH_DEPTH_TEN',
     'ACH_DEPTH_FIFTEEN',
-    'ACH_DEPTH_TWENTY'
+    'ACH_DEPTH_TWENTY',
+    'ACH_KIT_KEEPER',
+    'ACH_KIT_EVERY',
+    'ACH_DAILY_CLEAR',
+    'ACH_DAILY_WARDEN',
+    'ACH_BANNED_WARDEN',
+    'ACH_FULL_HANDS',
+    'ACH_RELIC_CHORUS',
+    'ACH_PENDULUM_FULL'
 ] as const satisfies readonly AchievementId[];
 
 export const createAchievementState = (): AchievementState =>
@@ -712,6 +721,10 @@ export const normalizeSaveData = (input?: SaveDataNormalizationInput | null): Sa
             ...(psIn.replayRecord !== undefined ? { replayRecord: normalizeReplayRecord(psIn.replayRecord) } : {}),
             // Today's descent (`daily-seed.ts`): kept only when the save carries one, a damaged day dropped.
             ...(psIn.dailySeed !== undefined ? { dailySeed: normalizeDailyRecord(psIn.dailySeed) } : {}),
+            // The kits a floor was cleared with (`ACH_KIT_EVERY`): kept only when it names a shipped kit.
+            ...(normalizeStartingKitsCleared(psIn.startingKitsCleared).length > 0
+                ? { startingKitsCleared: normalizeStartingKitsCleared(psIn.startingKitsCleared) }
+                : {}),
             // The playtest's per-run record (ST-8): kept only when the save carries one, a damaged run dropped.
             ...(psIn.playtestRuns !== undefined ? { playtestRuns: normalizePlaytestRuns(psIn.playtestRuns) } : {}),
             // The self-guided playtest (ST-8): on only while the tester is in it; a damaged flag reads as off.

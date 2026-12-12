@@ -1,5 +1,5 @@
 {
-  "$comment": "Z-Image-Turbo batch for the 31 Steam achievement icons (2026-10-24, DGE-028). Steam takes a 64x64 JPG per achievement, achieved and unachieved; scripts/card-pipeline/steam-achievement-icons.py cuts both from the picked take. Prompts positive-only, one object per achievement read from its condition.",
+  "$comment": "Z-Image-Turbo batch for the Steam achievement icons (31 on 2026-10-24, DGE-028; 8 more on 2026-12-12 for the kits, the daily, the ban list and the relics). Steam takes a 64x64 JPG per achievement, achieved and unachieved; scripts/card-pipeline/steam-achievement-icons.py cuts both from the picked take. Prompts positive-only, one object per achievement read from its condition.",
   "defaults": {
     "width": 768,
     "height": 768,
@@ -192,6 +192,54 @@
       "target": "project-media/steam/achievements/ACH_DEPTH_TWENTY.jpg",
       "seed": 55300,
       "prompt": "Dark fantasy game achievement emblem: the lowest rung of a ladder burning white at the bottom of the abyss, centred on a round dark stone medallion with a thin gold rim, warm rim light, deep shadows, painterly digital painting, a single clear emblem that fills the square image edge to edge, crisp silhouette readable at small size."
+    },
+    {
+      "id": "ACH_KIT_KEEPER",
+      "target": "project-media/steam/achievements/ACH_KIT_KEEPER.jpg",
+      "seed": 55310,
+      "prompt": "Dark fantasy game achievement emblem: a worn leather satchel with a brass buckle resting before a tall arched stone doorway, centred on a round dark stone medallion with a thin gold rim, warm rim light, deep shadows, painterly digital painting, a single clear emblem that fills the square image edge to edge, crisp silhouette readable at small size."
+    },
+    {
+      "id": "ACH_KIT_EVERY",
+      "target": "project-media/steam/achievements/ACH_KIT_EVERY.jpg",
+      "seed": 55320,
+      "prompt": "Dark fantasy game achievement emblem: exactly five small leather travel pouches in a row, tied together with one cord, centred on a round dark stone medallion with a thin gold rim, warm rim light, deep shadows, painterly digital painting, a single clear emblem that fills the square image edge to edge, crisp silhouette readable at small size."
+    },
+    {
+      "id": "ACH_DAILY_CLEAR",
+      "target": "project-media/steam/achievements/ACH_DAILY_CLEAR.jpg",
+      "seed": 55330,
+      "prompt": "Dark fantasy game achievement emblem: a rising sun over a single stone stair, pale dawn gold light, centred on a round dark stone medallion with a thin gold rim, warm rim light, deep shadows, painterly digital painting, a single clear emblem that fills the square image edge to edge, crisp silhouette readable at small size."
+    },
+    {
+      "id": "ACH_DAILY_WARDEN",
+      "target": "project-media/steam/achievements/ACH_DAILY_WARDEN.jpg",
+      "seed": 55340,
+      "prompt": "Dark fantasy game achievement emblem: a great iron crowned helm lit by a small rising sun behind it, pale dawn gold light, centred on a round dark stone medallion with a thin gold rim, warm rim light, deep shadows, painterly digital painting, a single clear emblem that fills the square image edge to edge, crisp silhouette readable at small size."
+    },
+    {
+      "id": "ACH_BANNED_WARDEN",
+      "target": "project-media/steam/achievements/ACH_BANNED_WARDEN.jpg",
+      "seed": 55350,
+      "prompt": "Dark fantasy game achievement emblem: a small glowing relic locked behind crossed black iron bars with a heavy padlock, centred on a round dark stone medallion with a thin gold rim, warm rim light, deep shadows, painterly digital painting, a single clear emblem that fills the square image edge to edge, crisp silhouette readable at small size."
+    },
+    {
+      "id": "ACH_FULL_HANDS",
+      "target": "project-media/steam/achievements/ACH_FULL_HANDS.jpg",
+      "seed": 55360,
+      "prompt": "Dark fantasy game achievement emblem: two open hands holding four small glowing relics, a ring, a coin, a lens and a bell, centred on a round dark stone medallion with a thin gold rim, warm rim light, deep shadows, painterly digital painting, a single clear emblem that fills the square image edge to edge, crisp silhouette readable at small size."
+    },
+    {
+      "id": "ACH_RELIC_CHORUS",
+      "target": "project-media/steam/achievements/ACH_RELIC_CHORUS.jpg",
+      "seed": 55370,
+      "prompt": "Dark fantasy game achievement emblem: three small relics, a bell, a lens and a coin, glowing together joined by threads of light, centred on a round dark stone medallion with a thin gold rim, warm rim light, deep shadows, painterly digital painting, a single clear emblem that fills the square image edge to edge, crisp silhouette readable at small size."
+    },
+    {
+      "id": "ACH_PENDULUM_FULL",
+      "target": "project-media/steam/achievements/ACH_PENDULUM_FULL.jpg",
+      "seed": 55380,
+      "prompt": "Dark fantasy game achievement emblem: a brass pendulum mid swing with four faint glowing arcs traced behind it, centred on a round dark stone medallion with a thin gold rim, warm rim light, deep shadows, painterly digital painting, a single clear emblem that fills the square image edge to edge, crisp silhouette readable at small size."
     }
   ]
 }

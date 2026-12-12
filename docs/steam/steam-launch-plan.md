@@ -61,7 +61,7 @@ What the table says:
 **Recommended: $9.99, with a 20% launch discount ($7.99) for the first week.**
 $9.99 sits exactly with the two titles players will compare it to (Replicat, Pairs & Perils) and above the
 $4.99-$7.99 hobby releases. What Memory Dungeon brings to that comparison: forty floors in four acts, three
-named bosses, Endless and twenty Depths after the Warden, five realms, Pass and Play, 31 achievements, full
+named bosses, Endless and twenty Depths after the Warden, five realms, Pass and Play, 39 achievements, full
 controller support. (Nobody here has played the competitors to compare their length; pricing under the two
 $9.99 titles would still signal "smaller".)
 The 20% launch discount puts it under $8 on the day the wishlist emails go out. (The October and 27 November

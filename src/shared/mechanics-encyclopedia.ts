@@ -47,7 +47,7 @@ import { GAME_RULES_VERSION } from './contracts';
 import { descentLengthFor, lastLevelForDescentFloor, levelForDescentFloor } from './descent-length-rules';
 
 /** Monotonic reference doc version (increment when the encyclopedia meaningfully changes). */
-export const ENCYCLOPEDIA_VERSION = 158 as const;
+export const ENCYCLOPEDIA_VERSION = 159 as const;
 
 /** A floor the rules were written for, as the run numbers it today (`descent-length-rules.ts`: forty floors from rules 93). */
 const floorOf = (descentFloor: number): number => levelForDescentFloor(descentFloor, GAME_RULES_VERSION);
@@ -351,6 +351,46 @@ export const ACHIEVEMENT_CATALOG: Record<AchievementId, AchievementCodexEntry> =
         id: 'ACH_DEPTH_TWENTY',
         title: tr.s("Depth 20"),
         description: tr.s("Fell the Warden at Depth 20, the deepest.")
+    },
+    ACH_KIT_KEEPER: {
+        id: 'ACH_KIT_KEEPER',
+        title: tr.s("Packed for the Halls"),
+        description: tr.s("Reach the Keeper of Halls on a run you started with a starting kit.")
+    },
+    ACH_KIT_EVERY: {
+        id: 'ACH_KIT_EVERY',
+        title: tr.s("Every Satchel"),
+        description: tr.s("Clear a floor with each starting kit.")
+    },
+    ACH_DAILY_CLEAR: {
+        id: 'ACH_DAILY_CLEAR',
+        title: tr.s("Today's Mark"),
+        description: tr.s("Clear a floor on your first attempt at Today's descent.")
+    },
+    ACH_DAILY_WARDEN: {
+        id: 'ACH_DAILY_WARDEN',
+        title: tr.s("The Day's Warden"),
+        description: tr.s("Reach the Warden on your first attempt at Today's descent.")
+    },
+    ACH_BANNED_WARDEN: {
+        id: 'ACH_BANNED_WARDEN',
+        title: tr.s("Barred Path"),
+        description: tr.s("Fell the Warden on a run with relics on your ban list.")
+    },
+    ACH_FULL_HANDS: {
+        id: 'ACH_FULL_HANDS',
+        title: tr.s("Full Hands"),
+        description: tr.s("Hold four relics at once.")
+    },
+    ACH_RELIC_CHORUS: {
+        id: 'ACH_RELIC_CHORUS',
+        title: tr.s("Three Voices"),
+        description: tr.s("Have three different relics trigger on one floor.")
+    },
+    ACH_PENDULUM_FULL: {
+        id: 'ACH_PENDULUM_FULL',
+        title: tr.s("Fourth Swing"),
+        description: tr.s("Have the Pendulum light a partner four times on one floor.")
     }
 };
 

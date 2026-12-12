@@ -3,13 +3,13 @@
   "generator": "scripts/ai-repo-model.mjs",
   "repository": {
     "name": "memory-dungeon",
-    "trackedFileCount": 3887,
-    "codeFileCount": 1674,
-    "exportedSymbolCount": 5491,
+    "trackedFileCount": 3890,
+    "codeFileCount": 1675,
+    "exportedSymbolCount": 5497,
     "contentItemCount": 16,
     "mechanicCount": 111,
     "stateFieldCount": 188,
-    "relationshipCount": 15694
+    "relationshipCount": 15729
   },
   "inventory": [
     {
@@ -844,7 +844,7 @@
       "path": "docs/gameplay/GAMEPLAY_MECHANICS_CATALOG.auto-appendix.md",
       "category": "documentation",
       "bytes": 170679,
-      "sha256": "5db8dfe151a2f6c4b70b6aa00b2cdf6ef72d13d00839941e210a9a8e3dbfcd22"
+      "sha256": "3f1f4da38f1fb12744898b2bedbcbb85d4a4af57bc93cf975200e24a9b567c6d"
     },
     {
       "path": "docs/gameplay/GAMEPLAY_MECHANICS_CATALOG.md",
@@ -927,8 +927,8 @@
     {
       "path": "docs/internal-wiki/DOCS_CATALOG.md",
       "category": "documentation",
-      "bytes": 25826,
-      "sha256": "5f6a6c6b8bcbb1037344a6716ed5b3348077efdc9207c8428f802e280dec3948"
+      "bytes": 26201,
+      "sha256": "7a07e1357a606e33b52286a05f0c7e51b0898c41ffb38448bc8e3ac558ccf330"
     },
     {
       "path": "docs/internal-wiki/E2E_AND_QA.md",
@@ -1351,16 +1351,22 @@
       "sha256": "e247ff78c98427ff6530165566735c17488b9aaf4f350d8ea588567f2f6904ba"
     },
     {
+      "path": "docs/product/ACHIEVEMENTS_VARIETY_2026-12-12.md",
+      "category": "documentation",
+      "bytes": 5456,
+      "sha256": "d9070b2d97d8de2267d562a78d9143a075a82db70f35ec3b4e07b0bc254b1f33"
+    },
+    {
       "path": "docs/product/COMPETITOR_GAPS_2026-12-08.md",
       "category": "documentation",
-      "bytes": 21289,
-      "sha256": "661234576443739e72a00cf88ef05956d815f3b6a8a02d283f6d9e2be87ca925"
+      "bytes": 21311,
+      "sha256": "ab184879ec9cba5d1469c030b1e3c6ecb678ff17ea97422f2e467912c5c8040e"
     },
     {
       "path": "docs/product/COMPETITOR_REFRESH_2026-12-10.md",
       "category": "documentation",
-      "bytes": 20634,
-      "sha256": "78fdfa18ab1bfa8532a1974881b54a9794307b466c5582437d25f7b8f6354285"
+      "bytes": 20788,
+      "sha256": "f0f7f08530777700f9b82ea1765ac6162c2c3de6359baab4c8d8281752235a8f"
     },
     {
       "path": "docs/product/COMPLETE_PRODUCT_DEFINITION_OF_DONE.md",
@@ -1419,8 +1425,8 @@
     {
       "path": "docs/product/STEAM_CONTENT_SURVEY_2026-12-07.md",
       "category": "documentation",
-      "bytes": 19694,
-      "sha256": "9aeeabeb54e63c6d8e74a54feb7bf95917b9b28d4a48fd86367306ad1564e240"
+      "bytes": 19729,
+      "sha256": "b33e78643c69bbd579200cfdddfc815cd330f656ff8fad1195ac19cbb0c45453"
     },
     {
       "path": "docs/product/STEAM_GAME_PLAN_2026-10-22.md",
@@ -1437,8 +1443,8 @@
     {
       "path": "docs/product/STEAM_RELEASE_PLAN_2026-11-27.md",
       "category": "documentation",
-      "bytes": 26046,
-      "sha256": "4235aca95c9394f339f6e216f42d413168aa5034aec903eae444372b35632e35"
+      "bytes": 26955,
+      "sha256": "51791b564640fa14ac3ec6ef83b615f094090b0e49f2e321f151f2f26103a16b"
     },
     {
       "path": "docs/product/STEAM_ROLLBACK.md",
@@ -2523,8 +2529,8 @@
     {
       "path": "docs/RELEASE_CHECKLIST.md",
       "category": "documentation",
-      "bytes": 8631,
-      "sha256": "625030ab4b230c8ac7651f7f47f371c06cf5fa308a99dcf08290abfbfa0adcc1"
+      "bytes": 8729,
+      "sha256": "8e1074ca9eda04461beaca1b0ac1219332633c4f9e682018e25e8ac2b12b55b1"
     },
     {
       "path": "docs/REMOVED_DECOY.md",
@@ -2607,38 +2613,38 @@
     {
       "path": "docs/STEAM_READINESS.md",
       "category": "documentation",
-      "bytes": 13659,
-      "sha256": "bdb947a43dedec8878a4cc3ecc0f7743b6d7ef17d8be2d363c0fa1363484a6c7"
+      "bytes": 13737,
+      "sha256": "d3dacc1ddfeac2cb217ce163666723d0fa6fb7102a3c54e212a0cb26ba73aab0"
     },
     {
       "path": "docs/steam/steam-launch-plan.md",
       "category": "documentation",
       "bytes": 13227,
-      "sha256": "bef89f2072e6f45a5d6b6cd72555fbb352262996b1367b2b5b0f17d6c922617c"
+      "sha256": "e4f8b45c0ddd7482942a6b0574784555fcedcd92842c6ae6d17be69edf83ece9"
     },
     {
       "path": "docs/steam/steam-store-i18n/brazilian.txt",
       "category": "documentation",
       "bytes": 3410,
-      "sha256": "22eb1544762df34c33eafe5f277627d11f779ff62381650a603b3dbcc5c14c14"
+      "sha256": "8d75266420013f08838685ae78cf6b16ce691fa1ede554f6f77ced59762aa968"
     },
     {
       "path": "docs/steam/steam-store-i18n/german.txt",
       "category": "documentation",
       "bytes": 3595,
-      "sha256": "4cf78b4241ef67095a3a94c5a85b5af8db4a416adc2ad41ddbac0251a9a96461"
+      "sha256": "2baa6818617505c6441c0a18735041249cd57938a754173b6c0de9b374ccb47b"
     },
     {
       "path": "docs/steam/steam-store-i18n/japanese.txt",
       "category": "documentation",
       "bytes": 4271,
-      "sha256": "47a4bc2f40d684242474787ed9fabcd5327ecd9c18df2336cc564431bf81c0d5"
+      "sha256": "bc8bed98aca37b2f6628206119017dcc0f0820b54cb68e9d81f1a065675636b0"
     },
     {
       "path": "docs/steam/steam-store-i18n/koreana.txt",
       "category": "documentation",
       "bytes": 4091,
-      "sha256": "d46ccd43ac42cc44cf93ac1ad04c5186cf424a486a58340066b495a95534b61b"
+      "sha256": "5d23e90c9702dbbac927dbaf6b8ab0e1e1d73d800a278d21c90785f38ed08111"
     },
     {
       "path": "docs/steam/steam-store-i18n/README.md",
@@ -2650,25 +2656,25 @@
       "path": "docs/steam/steam-store-i18n/schinese.txt",
       "category": "documentation",
       "bytes": 3299,
-      "sha256": "5a0aad644a86f91714f126cfdce60745e28b192632f0c015c7c8b87c4edb9b13"
+      "sha256": "7a577841105697dabc6aa4d7019e175bc8ce6e5897781ad7cd7da598fd7e59ea"
     },
     {
       "path": "docs/steam/steam-store-i18n/source-en.txt",
       "category": "documentation",
       "bytes": 3060,
-      "sha256": "7117efbc019c6cf66afef8167164cfdcd9788154aee5db0414eebfe3706e789b"
+      "sha256": "0323acfb87cac3572d5f778de642e24681a7c117f2a131ddb568977085885ff9"
     },
     {
       "path": "docs/steam/steam-store-i18n/spanish.txt",
       "category": "documentation",
       "bytes": 3455,
-      "sha256": "331131a7d96cfb3d864d9cbba1140d82e0b650d503a2ee5769f4e11213a43e73"
+      "sha256": "ca8b705f9e1758d480d5479cdbc910b735b2fab8a0d2f3e56fc101eeed171e17"
     },
     {
       "path": "docs/steam/steam-store-page.md",
       "category": "documentation",
-      "bytes": 24552,
-      "sha256": "44e96f28a427e68f04194d34afba89ff8460b72cb3809f51f852935900b81737"
+      "bytes": 24616,
+      "sha256": "3afaee867d3a1eecc4f90fd0284106634596f42c8bca2eab735693c0991c4dce"
     },
     {
       "path": "docs/SYMBOL_GUIDELINES.md",
@@ -2692,7 +2698,7 @@
       "path": "docs/system-diagrams/README.md",
       "category": "documentation",
       "bytes": 33564,
-      "sha256": "95064db02ed40f625f1d8f31302f158931617d790ff424b5ae9f9d51716d6e8e"
+      "sha256": "7c8f075ec0c88dba6632febe8e51fa91f2eba941d7ec847c15be95135c8cf263"
     },
     {
       "path": "docs/THESIS_THE_ADDICTIVE_LOOP.md",
@@ -4063,6 +4069,12 @@
       "sha256": "8439d1e88efe1eae66fcd230002005ccbc05734a88b6f362bcaa08b0eebf73eb"
     },
     {
+      "path": "e2e/achievements-collection.spec.ts",
+      "category": "test",
+      "bytes": 3364,
+      "sha256": "d0f006bf794a5f2378b55d6d0d919c6c2d25a645fbbd0065b62929a615a974d5"
+    },
+    {
       "path": "e2e/ambiguousControls.ts",
       "category": "test",
       "bytes": 4022,
@@ -4959,8 +4971,8 @@
     {
       "path": "public/og-image.jpg",
       "category": "asset",
-      "bytes": 86936,
-      "sha256": "8491f60b50bd49962fbc7029dae3a764f92978c2801a5e6cdeb8a1e9b589f5ff"
+      "bytes": 86923,
+      "sha256": "20ba9fc4425a77aa71b8e7372c686d6c0b8dacc483c8197c1bdf8159d31cb0c3"
     },
     {
       "path": "public/privacy.html",
@@ -5583,14 +5595,14 @@
     {
       "path": "scripts/card-pipeline/steam-achievement-icons.py",
       "category": "script",
-      "bytes": 5438,
-      "sha256": "6e009d3499d34000e9e3d7c9edb1c4304e1e394e4fb47abd25135b8b797bad6d"
+      "bytes": 6121,
+      "sha256": "438a09346d839b324a9a8934812afcf0423cbd7fb6064092f12f3cc20bf707f1"
     },
     {
       "path": "scripts/card-pipeline/steam-achievements.zimage.manifest.json",
       "category": "script",
-      "bytes": 14732,
-      "sha256": "3cc498e6513ba58940124358ba0eb8aa8b26234814427414d4f72e684c3cd426"
+      "bytes": 18806,
+      "sha256": "97a2e174ee8da165041e16065e2e49eabb7aced09c22b43435113b564470de19"
     },
     {
       "path": "scripts/card-pipeline/trim-png-bounding-box.mjs",
@@ -5859,8 +5871,8 @@
     {
       "path": "scripts/i18n/sources.json",
       "category": "script",
-      "bytes": 263129,
-      "sha256": "a1a3e539eed6998f5de1565a973f0cdf71907a28e117de89b726b0cb294cfaa1"
+      "bytes": 263990,
+      "sha256": "6246b295c3e789dc7b82e8525885e6140c6524689a29846cfe4436d7fe7fc6a6"
     },
     {
       "path": "scripts/mechanic-accountability.ts",
@@ -6513,44 +6525,44 @@
     {
       "path": "src/locales/de.json",
       "category": "source",
-      "bytes": 419606,
-      "sha256": "ba48d824fdc9e29d761db16aa463e4375f59cb363b9d45839f2233047bc322a0"
+      "bytes": 420908,
+      "sha256": "d5b8b0e87206093bd35b63da5608f33cff72356bd8df623bc80b3b09088eba06"
     },
     {
       "path": "src/locales/en.json",
       "category": "source",
-      "bytes": 386883,
-      "sha256": "6a51185f8e98e7a625afb09cd7d45cdeb1db38c258eef32ee1df3bdb6cf04566"
+      "bytes": 388061,
+      "sha256": "14fdb9066679cecbb1f48acc236099738e9d8bc84de85fcfe9f590640cfea088"
     },
     {
       "path": "src/locales/es.json",
       "category": "source",
-      "bytes": 421812,
-      "sha256": "d54d6b21c749b0e2e27e1d5d2baa30f177d3372c5edf67d77b14989fdf3ae5a7"
+      "bytes": 423079,
+      "sha256": "0fa0d53b2c24a27e3494bc69f929578928d767a31cc4add70df5df5cbf548b9e"
     },
     {
       "path": "src/locales/fr.json",
       "category": "source",
-      "bytes": 431256,
-      "sha256": "25344154ba9f21359ea212cdafa992e66904ea5bcdafb60b92f655afe81dcaab"
+      "bytes": 432548,
+      "sha256": "dbe7662658baef1969f0553c9f1589ae053941067d77e5b81474ab649e3455c7"
     },
     {
       "path": "src/locales/pt-BR.json",
       "category": "source",
-      "bytes": 419835,
-      "sha256": "d42e0ae9a7dc1155d62b135f3eaad0ca67097aa8c12778e0fb425ff48e5aaa26"
+      "bytes": 421111,
+      "sha256": "03aea7028c300dc72364473e4875717865eec8cd5270ad9b06fe9a305fc324b6"
     },
     {
       "path": "src/locales/ru.json",
       "category": "source",
-      "bytes": 557801,
-      "sha256": "c43f561447281d99d638be34af383851083b41543c921977481ed59a29b27ac8"
+      "bytes": 559463,
+      "sha256": "197c945b09a9ac943025df4d9582c112b01c212cbe16ce2d1ca6f228faf67cf2"
     },
     {
       "path": "src/locales/zh-Hans.json",
       "category": "source",
-      "bytes": 384464,
-      "sha256": "78a9fca9821882a87aea7942aa9f21915af3828cb8fe4f4ada66b91d3eb04992"
+      "bytes": 385658,
+      "sha256": "afbe899190c538d2de6a494a59d2f511817cfd770f897aac845361b4fee181e5"
     },
     {
       "path": "src/main/app-protocol.test.ts",
@@ -16815,14 +16827,14 @@
     {
       "path": "src/renderer/store/runResolutionController.test.ts",
       "category": "test",
-      "bytes": 23524,
-      "sha256": "46194bca8aa75ca82a79480670a49564d055d2a2d14b26a92964ab117be7fdb7"
+      "bytes": 24426,
+      "sha256": "dc9a684e917640ce5b63ffd2d31575d7ef10c50bc72d7bf9404434451b907add"
     },
     {
       "path": "src/renderer/store/runResolutionController.ts",
       "category": "source",
-      "bytes": 15942,
-      "sha256": "111bfe00894aea19c6de08c44071723fad70891b1b59e242e6f48004a2ec52ed"
+      "bytes": 16158,
+      "sha256": "321cff99c3e2301563cb2db573b7845946911613ed0f7abcebd699d1c88e5f26"
     },
     {
       "path": "src/renderer/store/runStartExecutor.test.ts",
@@ -16839,8 +16851,8 @@
     {
       "path": "src/renderer/store/runStartState.test.ts",
       "category": "test",
-      "bytes": 7370,
-      "sha256": "5ef06df8e42d9473708c16061dc6752527e75ddc43394bf4ad18ab67d675c5d0"
+      "bytes": 8225,
+      "sha256": "5b6b92b9d8b52afb27c04f216f93cf9a8c0a2a7b1e9194eef69bbd769be81e18"
     },
     {
       "path": "src/renderer/store/runStartState.ts",
@@ -17158,7 +17170,7 @@
       "path": "src/renderer/ui/MetaShell.module.css",
       "category": "source",
       "bytes": 5006,
-      "sha256": "30231cf4dd6cedb12094d303372e57491f668ba4ce8786cc87e341a97b6046b8"
+      "sha256": "dcc63934502039bdb69b9b04e833ab24510a070646c0c68d20bbf70fa4df7b36"
     },
     {
       "path": "src/renderer/ui/MetaShell.tsx",
@@ -17278,7 +17290,7 @@
       "path": "src/shared/__snapshots__/mechanics-catalog-appendix-builder.test.ts.snap",
       "category": "source",
       "bytes": 171171,
-      "sha256": "34af4d0bc89f665895fa37c9de34d94a2811d71771355a1699ed4d2744454438"
+      "sha256": "872612524c357715b1bd3862db42da567c4c342082c3544dd581ecc83304a620"
     },
     {
       "path": "src/shared/accessibility-targets-audit.test.ts",
@@ -17289,8 +17301,14 @@
     {
       "path": "src/shared/achievement-reachability.test.ts",
       "category": "test",
-      "bytes": 9573,
-      "sha256": "36c4dfe64f15c0295922b2e2f269ad71899c701aa0324496b4c56e023a81ce1c"
+      "bytes": 15966,
+      "sha256": "440289aeb77a3820cd6018a214cbb0607d3ec061fd45231408a7414dfff3a816"
+    },
+    {
+      "path": "src/shared/achievement-variety-soak.test.ts",
+      "category": "test",
+      "bytes": 7458,
+      "sha256": "cf03719c30650df80b79437383c8ab98af8ef5ececa11866386faca994637903"
     },
     {
       "path": "src/shared/achievements.test.ts",
@@ -17301,8 +17319,8 @@
     {
       "path": "src/shared/achievements.ts",
       "category": "source",
-      "bytes": 8865,
-      "sha256": "233efc2917f3f467d7a69b2eb0c3ad170b4cdafef771dc35e72918ed78da9dc0"
+      "bytes": 13072,
+      "sha256": "3c54b4de726d782e180718cde2120f273d053b44d80eae6adfd7259241520467"
     },
     {
       "path": "src/shared/ai-repo-model.test.ts",
@@ -17877,8 +17895,8 @@
     {
       "path": "src/shared/contracts.ts",
       "category": "source",
-      "bytes": 88555,
-      "sha256": "72790d90fd6ac2d4e9754b135fd46b32350b3582a113d54a86b5459888445334"
+      "bytes": 89182,
+      "sha256": "9992a9530a76f4a92e5ba24dd6b0845eeab3c10468c3491962e22d37444315a4"
     },
     {
       "path": "src/shared/control-label-ambiguity.test.ts",
@@ -18999,8 +19017,8 @@
     {
       "path": "src/shared/mechanics-encyclopedia.ts",
       "category": "source",
-      "bytes": 55672,
-      "sha256": "5327378515f2614a593c2c049f13127827aa359dcf71d864783c42a3a3d5ec4d"
+      "bytes": 57113,
+      "sha256": "23d022147b2bd588bcf20fca9c51ab957d098e751e15a50374be96c16d47bc81"
     },
     {
       "path": "src/shared/memorize-phase-rules.test.ts",
@@ -19563,8 +19581,8 @@
     {
       "path": "src/shared/release-checklist.ts",
       "category": "source",
-      "bytes": 16965,
-      "sha256": "5af2f07e9ed705eeb7f2227f68b4e7f6864dcbe24bcc57b66eefac5aecfd167a"
+      "bytes": 17063,
+      "sha256": "baf49c960fe77f818de228b3e548ec9aedbd7ac5bb4ac27343c28443e5f42b45"
     },
     {
       "path": "src/shared/relic-ban-rules.test.ts",
@@ -20127,14 +20145,14 @@
     {
       "path": "src/shared/save-data.test.ts",
       "category": "test",
-      "bytes": 34463,
-      "sha256": "29f7538bafa6ec52e281543c204b7453016b5b9ab9491f19abd4182a792d0355"
+      "bytes": 34510,
+      "sha256": "8dcc82f51ba37f69ecfbb22e317927a27b4c317a0a5c48d919d501df8036086d"
     },
     {
       "path": "src/shared/save-data.ts",
       "category": "source",
-      "bytes": 36182,
-      "sha256": "4382f9f98ac550999e0ada6b29391e8352c81d4ce360dd76b471a1a2f3198850"
+      "bytes": 36747,
+      "sha256": "6d87cf4deb2289d17590c9e0b55b8455851a84898ab832dd2bd8588aff6b9862"
     },
     {
       "path": "src/shared/save-field-policy.test.ts",
@@ -20145,8 +20163,8 @@
     {
       "path": "src/shared/save-field-policy.ts",
       "category": "source",
-      "bytes": 9077,
-      "sha256": "4d9e181b4f08de05fe9ae63aefd5952603d735bb4a3b9b11b291f7178ee08ce9"
+      "bytes": 9550,
+      "sha256": "3f86f10292d66841fe8e4d50cda1e94d0373a35d268314040f1744076445ac68"
     },
     {
       "path": "src/shared/save-location.test.ts",
@@ -20361,14 +20379,14 @@
     {
       "path": "src/shared/starting-kit-rules.ts",
       "category": "source",
-      "bytes": 7636,
-      "sha256": "3574dedf257f23ca9f817255feaa9c34530fefcf8ced0758a6c50d44d0d7248d"
+      "bytes": 8137,
+      "sha256": "fc96c5ee22b3909ca95d9da69ea8e8349325518b600176f4feab0868a5c5218d"
     },
     {
       "path": "src/shared/steam-achievement-api-names.ts",
       "category": "source",
-      "bytes": 2049,
-      "sha256": "b22856455a3f1e8fe2456b85bd2682c77416e344f5e6ddc233397439b10f0dab"
+      "bytes": 2373,
+      "sha256": "7a6fc424f70c0ba826393cddf7a1f7fd44d7cc46bf8c0b9b0b6098f16bc5b71f"
     },
     {
       "path": "src/shared/steam-depot-script.test.ts",
@@ -23313,8 +23331,8 @@
     {
       "path": "vitest.config.mts",
       "category": "configuration",
-      "bytes": 3650,
-      "sha256": "98a1b936f0d7ad52a98785195c7bb715f9fea2605e9f20431ababdf7d89df9dc"
+      "bytes": 3701,
+      "sha256": "2100b3d26dd113c265feaaa5a537d6ff7d132a5948abb86af20b1888bdcc9ac2"
     },
     {
       "path": "vitest.setup.ts",
@@ -41546,7 +41564,7 @@
       "path": "src/renderer/store/runResolutionController.test.ts",
       "layer": "renderer",
       "role": "test",
-      "lineCount": 579,
+      "lineCount": 591,
       "imports": [
         "file:src/renderer/store/matchScorePop.ts",
         "file:src/renderer/store/runResolutionController.ts",
@@ -41565,7 +41583,7 @@
       "path": "src/renderer/store/runResolutionController.ts",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 331,
+      "lineCount": 334,
       "imports": [
         "file:src/renderer/audio/gameSfx.ts",
         "file:src/renderer/store/achievementPersistence.ts",
@@ -41639,9 +41657,10 @@
       "path": "src/renderer/store/runStartState.test.ts",
       "layer": "renderer",
       "role": "test",
-      "lineCount": 165,
+      "lineCount": 176,
       "imports": [
         "file:src/renderer/store/runStartState.ts",
+        "file:src/shared/achievements.ts",
         "file:src/shared/classic-run-setup.ts",
         "file:src/shared/contracts.ts",
         "file:src/shared/daily-seed.ts",
@@ -42765,18 +42784,40 @@
       "path": "src/shared/achievement-reachability.test.ts",
       "layer": "shared",
       "role": "test",
-      "lineCount": 160,
+      "lineCount": 246,
       "imports": [
         "file:src/shared/achievements.ts",
         "file:src/shared/chunk-break-rules.ts",
         "file:src/shared/contracts.ts",
         "file:src/shared/descent-length-rules.ts",
+        "file:src/shared/descent-pace-rules.ts",
         "file:src/shared/floor-mutator-schedule.ts",
         "file:src/shared/playable-path-fixtures.ts",
+        "file:src/shared/relic-pool-loom.ts",
         "file:src/shared/run-creation-rules.ts",
+        "file:src/shared/run-relic-rules.ts",
         "file:src/shared/save-data.ts",
+        "file:src/shared/starting-kit-rules.ts",
         "file:src/shared/test/game-fixtures.ts",
         "file:src/shared/warden-rules.ts"
+      ],
+      "exports": [],
+      "testedBy": []
+    },
+    {
+      "id": "file:src/shared/achievement-variety-soak.test.ts",
+      "path": "src/shared/achievement-variety-soak.test.ts",
+      "layer": "shared",
+      "role": "test",
+      "lineCount": 140,
+      "imports": [
+        "file:src/shared/achievements.ts",
+        "file:src/shared/contracts.ts",
+        "file:src/shared/daily-seed.ts",
+        "file:src/shared/run-soak.ts",
+        "file:src/shared/save-data.ts",
+        "file:src/shared/starting-kit-rules.ts",
+        "file:src/test/censusTimeout.ts"
       ],
       "exports": [],
       "testedBy": []
@@ -42802,18 +42843,22 @@
       "path": "src/shared/achievements.ts",
       "layer": "shared",
       "role": "production",
-      "lineCount": 198,
+      "lineCount": 262,
       "imports": [
         "file:src/shared/contracts.ts",
+        "file:src/shared/daily-seed.ts",
         "file:src/shared/depth-rules.ts",
         "file:src/shared/descent-length-rules.ts",
         "file:src/shared/floor-mutator-schedule.ts",
         "file:src/shared/mechanics-encyclopedia.ts",
         "file:src/shared/miss-bank.ts",
+        "file:src/shared/relic-pool-loom.ts",
         "file:src/shared/run-number-guards.ts",
         "file:src/shared/run-record-guards.ts",
+        "file:src/shared/run-relic-rules.ts",
         "file:src/shared/save-data.ts",
-        "file:src/shared/session-stats-rules.ts"
+        "file:src/shared/session-stats-rules.ts",
+        "file:src/shared/starting-kit-rules.ts"
       ],
       "exports": [
         "symbol:src/shared/achievements.ts#ACHIEVEMENT_BY_ID",
@@ -42827,13 +42872,20 @@
         "symbol:src/shared/achievements.ts#evaluateAchievementUnlocks",
         "symbol:src/shared/achievements.ts#getAchievementProgressRows",
         "symbol:src/shared/achievements.ts#getAchievementProgressSummary",
+        "symbol:src/shared/achievements.ts#mergeStartingKitCleared",
+        "symbol:src/shared/achievements.ts#mostPendulumLightsOnOneFloor",
+        "symbol:src/shared/achievements.ts#mostRelicsActingOnOneFloor",
         "symbol:src/shared/achievements.ts#REACH_FLOORS",
+        "symbol:src/shared/achievements.ts#RELIC_CHORUS_RELICS",
         "symbol:src/shared/achievements.ts#RUNS_FINISHED_THRESHOLDS",
         "symbol:src/shared/achievements.ts#SCORE_MILESTONE_FIRST",
-        "symbol:src/shared/achievements.ts#SCORE_MILESTONE_SECOND"
+        "symbol:src/shared/achievements.ts#SCORE_MILESTONE_SECOND",
+        "symbol:src/shared/achievements.ts#startingKitsClearedWith"
       ],
       "testedBy": [
+        "file:src/renderer/store/runStartState.test.ts",
         "file:src/shared/achievement-reachability.test.ts",
+        "file:src/shared/achievement-variety-soak.test.ts",
         "file:src/shared/achievements.test.ts",
         "file:src/shared/mechanics-catalog-appendix-builder.test.ts",
         "file:src/shared/release-checklist.test.ts",
@@ -44947,7 +44999,7 @@
       "path": "src/shared/contracts.ts",
       "layer": "shared",
       "role": "production",
-      "lineCount": 1719,
+      "lineCount": 1733,
       "imports": [
         "file:src/shared/board-fold-rules.ts",
         "file:src/shared/elemental-loot-rules.ts",
@@ -45174,6 +45226,7 @@
         "file:src/renderer/store/tilePressController.test.ts",
         "file:src/renderer/store/useAppStore.test.ts",
         "file:src/shared/achievement-reachability.test.ts",
+        "file:src/shared/achievement-variety-soak.test.ts",
         "file:src/shared/achievements.test.ts",
         "file:src/shared/authored-floors.test.ts",
         "file:src/shared/automatic-camp-rules.test.ts",
@@ -45705,6 +45758,7 @@
       ],
       "testedBy": [
         "file:src/renderer/store/runStartState.test.ts",
+        "file:src/shared/achievement-variety-soak.test.ts",
         "file:src/shared/daily-seed.test.ts"
       ]
     },
@@ -45935,6 +45989,7 @@
       ],
       "testedBy": [
         "file:src/renderer/testPace.test.ts",
+        "file:src/shared/achievement-reachability.test.ts",
         "file:src/shared/descent-length-rules.test.ts",
         "file:src/shared/descent-pace-rules.test.ts",
         "file:src/shared/descent-record.test.ts"
@@ -49502,7 +49557,7 @@
       "path": "src/shared/mechanics-encyclopedia.ts",
       "layer": "shared",
       "role": "production",
-      "lineCount": 828,
+      "lineCount": 868,
       "imports": [
         "file:src/mechanics/assemble.ts",
         "file:src/mechanics/define.ts",
@@ -52067,6 +52122,7 @@
         "symbol:src/shared/relic-pool-loom.ts#surveyorsChainLights"
       ],
       "testedBy": [
+        "file:src/shared/achievement-reachability.test.ts",
         "file:src/shared/relic-pool-loom.test.ts",
         "file:src/shared/relic-pool-rules.test.ts"
       ]
@@ -53392,6 +53448,7 @@
         "file:src/renderer/components/ItemDropPopup.test.tsx",
         "file:src/renderer/components/storeWareGlyphs.test.tsx",
         "file:src/renderer/gameplay/relicTriggerFeedbackModel.test.ts",
+        "file:src/shared/achievement-reachability.test.ts",
         "file:src/shared/automatic-camp-rules.test.ts",
         "file:src/shared/camp-upgrades.test.ts",
         "file:src/shared/misers-purse.test.ts",
@@ -53749,6 +53806,7 @@
       ],
       "testedBy": [
         "file:src/renderer/components/StoreVault.test.tsx",
+        "file:src/shared/achievement-variety-soak.test.ts",
         "file:src/shared/rarity-rank-rules.test.ts",
         "file:src/shared/relic-ban-rules.test.ts",
         "file:src/shared/relic-pool-rules.test.ts",
@@ -53951,7 +54009,7 @@
       "path": "src/shared/save-data.test.ts",
       "layer": "shared",
       "role": "test",
-      "lineCount": 794,
+      "lineCount": 795,
       "imports": [
         "file:src/shared/contracts.ts",
         "file:src/shared/save-data.ts",
@@ -53966,7 +54024,7 @@
       "path": "src/shared/save-data.ts",
       "layer": "shared",
       "role": "production",
-      "lineCount": 788,
+      "lineCount": 801,
       "imports": [
         "file:src/shared/chain-tier-rules.ts",
         "file:src/shared/contracts.ts",
@@ -53985,6 +54043,7 @@
         "file:src/shared/run-number-guards.ts",
         "file:src/shared/run-record-guards.ts",
         "file:src/shared/run-relic-rules.ts",
+        "file:src/shared/starting-kit-rules.ts",
         "file:src/shared/version-gate.ts"
       ],
       "exports": [
@@ -54052,6 +54111,7 @@
         "file:src/renderer/testPace.test.ts",
         "file:src/renderer/uiScaleLimits.test.ts",
         "file:src/shared/achievement-reachability.test.ts",
+        "file:src/shared/achievement-variety-soak.test.ts",
         "file:src/shared/achievements.test.ts",
         "file:src/shared/challenge-progression.test.ts",
         "file:src/shared/cosmetic-reachability.test.ts",
@@ -54101,7 +54161,7 @@
       "path": "src/shared/save-field-policy.ts",
       "layer": "shared",
       "role": "production",
-      "lineCount": 196,
+      "lineCount": 204,
       "imports": [],
       "exports": [
         "symbol:src/shared/save-field-policy.ts#getSaveFieldPolicies",
@@ -54920,7 +54980,7 @@
       "path": "src/shared/starting-kit-rules.ts",
       "layer": "shared",
       "role": "production",
-      "lineCount": 137,
+      "lineCount": 146,
       "imports": [
         "file:src/shared/contracts.ts",
         "file:src/shared/i18n.ts",
@@ -54933,6 +54993,7 @@
         "symbol:src/shared/starting-kit-rules.ts#encodeStartingKit",
         "symbol:src/shared/starting-kit-rules.ts#isStartingKitId",
         "symbol:src/shared/starting-kit-rules.ts#legalStartingKit",
+        "symbol:src/shared/starting-kit-rules.ts#normalizeStartingKitsCleared",
         "symbol:src/shared/starting-kit-rules.ts#runStartingKit",
         "symbol:src/shared/starting-kit-rules.ts#STARTING_KIT_ORDER",
         "symbol:src/shared/starting-kit-rules.ts#STARTING_KITS",
@@ -54944,6 +55005,8 @@
         "symbol:src/shared/starting-kit-rules.ts#StartingKitShape"
       ],
       "testedBy": [
+        "file:src/shared/achievement-reachability.test.ts",
+        "file:src/shared/achievement-variety-soak.test.ts",
         "file:src/shared/starting-kit-rules.test.ts"
       ]
     },
@@ -54952,7 +55015,7 @@
       "path": "src/shared/steam-achievement-api-names.ts",
       "layer": "shared",
       "role": "production",
-      "lineCount": 45,
+      "lineCount": 53,
       "imports": [
         "file:src/shared/contracts.ts"
       ],
@@ -56961,6 +57024,7 @@
         "symbol:src/test/censusTimeout.ts#censusTimeout"
       ],
       "testedBy": [
+        "file:src/shared/achievement-variety-soak.test.ts",
         "file:src/shared/ai-repo-model.test.ts",
         "file:src/shared/archetype-pressure-simulation.test.ts",
         "file:src/shared/cascade-balance-simulation.test.ts",
@@ -75548,7 +75612,7 @@
       "kind": "value",
       "file": "src/renderer/store/runResolutionController.ts",
       "line": 100,
-      "endLine": 330
+      "endLine": 333
     },
     {
       "id": "symbol:src/renderer/store/runStartExecutor.ts#executeRunStartRequest",
@@ -77187,120 +77251,160 @@
       "name": "ACHIEVEMENT_BY_ID",
       "kind": "value",
       "file": "src/shared/achievements.ts",
-      "line": 61,
-      "endLine": 61
+      "line": 109,
+      "endLine": 109
     },
     {
       "id": "symbol:src/shared/achievements.ts#AchievementDefinition",
       "name": "AchievementDefinition",
       "kind": "type",
       "file": "src/shared/achievements.ts",
-      "line": 16,
-      "endLine": 16
+      "line": 20,
+      "endLine": 20
     },
     {
       "id": "symbol:src/shared/achievements.ts#AchievementProgressRow",
       "name": "AchievementProgressRow",
       "kind": "interface",
       "file": "src/shared/achievements.ts",
-      "line": 65,
-      "endLine": 68
+      "line": 113,
+      "endLine": 116
     },
     {
       "id": "symbol:src/shared/achievements.ts#AchievementProgressSummary",
       "name": "AchievementProgressSummary",
       "kind": "interface",
       "file": "src/shared/achievements.ts",
-      "line": 70,
-      "endLine": 73
+      "line": 118,
+      "endLine": 121
     },
     {
       "id": "symbol:src/shared/achievements.ts#ACHIEVEMENTS",
       "name": "ACHIEVEMENTS",
       "kind": "value",
       "file": "src/shared/achievements.ts",
-      "line": 63,
-      "endLine": 63
+      "line": 111,
+      "endLine": 111
     },
     {
       "id": "symbol:src/shared/achievements.ts#CHAIN_REACTION_WAVES",
       "name": "CHAIN_REACTION_WAVES",
       "kind": "value",
       "file": "src/shared/achievements.ts",
-      "line": 22,
-      "endLine": 22
+      "line": 26,
+      "endLine": 26
     },
     {
       "id": "symbol:src/shared/achievements.ts#CHUNK_SIX_PAIRS",
       "name": "CHUNK_SIX_PAIRS",
       "kind": "value",
       "file": "src/shared/achievements.ts",
-      "line": 19,
-      "endLine": 19
+      "line": 23,
+      "endLine": 23
     },
     {
       "id": "symbol:src/shared/achievements.ts#DEPTH_ACHIEVEMENTS",
       "name": "DEPTH_ACHIEVEMENTS",
       "kind": "value",
       "file": "src/shared/achievements.ts",
-      "line": 53,
-      "endLine": 58
+      "line": 57,
+      "endLine": 62
     },
     {
       "id": "symbol:src/shared/achievements.ts#evaluateAchievementUnlocks",
       "name": "evaluateAchievementUnlocks",
       "kind": "value",
       "file": "src/shared/achievements.ts",
-      "line": 88,
-      "endLine": 197
+      "line": 136,
+      "endLine": 261
     },
     {
       "id": "symbol:src/shared/achievements.ts#getAchievementProgressRows",
       "name": "getAchievementProgressRows",
       "kind": "value",
       "file": "src/shared/achievements.ts",
-      "line": 75,
-      "endLine": 78
+      "line": 123,
+      "endLine": 126
     },
     {
       "id": "symbol:src/shared/achievements.ts#getAchievementProgressSummary",
       "name": "getAchievementProgressSummary",
       "kind": "value",
       "file": "src/shared/achievements.ts",
-      "line": 80,
-      "endLine": 86
+      "line": 128,
+      "endLine": 134
+    },
+    {
+      "id": "symbol:src/shared/achievements.ts#mergeStartingKitCleared",
+      "name": "mergeStartingKitCleared",
+      "kind": "value",
+      "file": "src/shared/achievements.ts",
+      "line": 83,
+      "endLine": 90
+    },
+    {
+      "id": "symbol:src/shared/achievements.ts#mostPendulumLightsOnOneFloor",
+      "name": "mostPendulumLightsOnOneFloor",
+      "kind": "value",
+      "file": "src/shared/achievements.ts",
+      "line": 105,
+      "endLine": 106
+    },
+    {
+      "id": "symbol:src/shared/achievements.ts#mostRelicsActingOnOneFloor",
+      "name": "mostRelicsActingOnOneFloor",
+      "kind": "value",
+      "file": "src/shared/achievements.ts",
+      "line": 93,
+      "endLine": 102
     },
     {
       "id": "symbol:src/shared/achievements.ts#REACH_FLOORS",
       "name": "REACH_FLOORS",
       "kind": "value",
       "file": "src/shared/achievements.ts",
-      "line": 46,
-      "endLine": 50
+      "line": 50,
+      "endLine": 54
+    },
+    {
+      "id": "symbol:src/shared/achievements.ts#RELIC_CHORUS_RELICS",
+      "name": "RELIC_CHORUS_RELICS",
+      "kind": "value",
+      "file": "src/shared/achievements.ts",
+      "line": 70,
+      "endLine": 70
     },
     {
       "id": "symbol:src/shared/achievements.ts#RUNS_FINISHED_THRESHOLDS",
       "name": "RUNS_FINISHED_THRESHOLDS",
       "kind": "value",
       "file": "src/shared/achievements.ts",
-      "line": 36,
-      "endLine": 42
+      "line": 40,
+      "endLine": 46
     },
     {
       "id": "symbol:src/shared/achievements.ts#SCORE_MILESTONE_FIRST",
       "name": "SCORE_MILESTONE_FIRST",
       "kind": "value",
       "file": "src/shared/achievements.ts",
-      "line": 13,
-      "endLine": 13
+      "line": 17,
+      "endLine": 17
     },
     {
       "id": "symbol:src/shared/achievements.ts#SCORE_MILESTONE_SECOND",
       "name": "SCORE_MILESTONE_SECOND",
       "kind": "value",
       "file": "src/shared/achievements.ts",
-      "line": 14,
-      "endLine": 14
+      "line": 18,
+      "endLine": 18
+    },
+    {
+      "id": "symbol:src/shared/achievements.ts#startingKitsClearedWith",
+      "name": "startingKitsClearedWith",
+      "kind": "value",
+      "file": "src/shared/achievements.ts",
+      "line": 73,
+      "endLine": 77
     },
     {
       "id": "symbol:src/shared/authored-floors.ts#AUTHORED_FLOOR_LAST_LEVEL",
@@ -80572,47 +80676,47 @@
       "kind": "type",
       "file": "src/shared/contracts.ts",
       "line": 330,
-      "endLine": 375
+      "endLine": 387
     },
     {
       "id": "symbol:src/shared/contracts.ts#AchievementState",
       "name": "AchievementState",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 1399,
-      "endLine": 1399
+      "line": 1411,
+      "endLine": 1411
     },
     {
       "id": "symbol:src/shared/contracts.ts#AchievementUnlockResult",
       "name": "AchievementUnlockResult",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 1641,
-      "endLine": 1643
+      "line": 1655,
+      "endLine": 1657
     },
     {
       "id": "symbol:src/shared/contracts.ts#BoardPresentationMode",
       "name": "BoardPresentationMode",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 384,
-      "endLine": 384
+      "line": 396,
+      "endLine": 396
     },
     {
       "id": "symbol:src/shared/contracts.ts#BoardScreenSpaceAA",
       "name": "BoardScreenSpaceAA",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 398,
-      "endLine": 398
+      "line": 410,
+      "endLine": 410
     },
     {
       "id": "symbol:src/shared/contracts.ts#BoardState",
       "name": "BoardState",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 611,
-      "endLine": 665
+      "line": 623,
+      "endLine": 677
     },
     {
       "id": "symbol:src/shared/contracts.ts#BOSS_FLOOR_SCORE_MULTIPLIER",
@@ -80635,8 +80739,8 @@
       "name": "CameraViewportModePreference",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 391,
-      "endLine": 391
+      "line": 403,
+      "endLine": 403
     },
     {
       "id": "symbol:src/shared/contracts.ts#CarveDirection",
@@ -80651,16 +80755,16 @@
       "name": "ColossusEvent",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 706,
-      "endLine": 717
+      "line": 718,
+      "endLine": 729
     },
     {
       "id": "symbol:src/shared/contracts.ts#ColossusState",
       "name": "ColossusState",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 672,
-      "endLine": 694
+      "line": 684,
+      "endLine": 706
     },
     {
       "id": "symbol:src/shared/contracts.ts#ContractFlags",
@@ -80675,8 +80779,8 @@
       "name": "CrashReportSummary",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1649,
-      "endLine": 1654
+      "line": 1663,
+      "endLine": 1668
     },
     {
       "id": "symbol:src/shared/contracts.ts#CURSED_LAST_BONUS_SCORE",
@@ -80691,16 +80795,16 @@
       "name": "DailyDayPersisted",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1414,
-      "endLine": 1426
+      "line": 1426,
+      "endLine": 1438
     },
     {
       "id": "symbol:src/shared/contracts.ts#DailyRecordPersisted",
       "name": "DailyRecordPersisted",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1429,
-      "endLine": 1432
+      "line": 1441,
+      "endLine": 1444
     },
     {
       "id": "symbol:src/shared/contracts.ts#DEBUG_REVEAL_MS",
@@ -80715,24 +80819,24 @@
       "name": "DebugFlags",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 377,
-      "endLine": 381
+      "line": 389,
+      "endLine": 393
     },
     {
       "id": "symbol:src/shared/contracts.ts#DescentRecordPersisted",
       "name": "DescentRecordPersisted",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1402,
-      "endLine": 1411
+      "line": 1414,
+      "endLine": 1423
     },
     {
       "id": "symbol:src/shared/contracts.ts#DesktopApi",
       "name": "DesktopApi",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1667,
-      "endLine": 1715
+      "line": 1681,
+      "endLine": 1729
     },
     {
       "id": "symbol:src/shared/contracts.ts#DisplayMode",
@@ -80747,16 +80851,16 @@
       "name": "ElementCastImpact",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 597,
-      "endLine": 609
+      "line": 609,
+      "endLine": 621
     },
     {
       "id": "symbol:src/shared/contracts.ts#ElementReactionImpact",
       "name": "ElementReactionImpact",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 584,
-      "endLine": 595
+      "line": 596,
+      "endLine": 607
     },
     {
       "id": "symbol:src/shared/contracts.ts#FEATURED_OBJECTIVE_STREAK_BONUS_MAX",
@@ -80827,24 +80931,24 @@
       "name": "FLOOR_ARCHETYPE_IDS",
       "kind": "value",
       "file": "src/shared/contracts.ts",
-      "line": 562,
-      "endLine": 580
+      "line": 574,
+      "endLine": 592
     },
     {
       "id": "symbol:src/shared/contracts.ts#FloorArchetypeId",
       "name": "FloorArchetypeId",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 581,
-      "endLine": 581
+      "line": 593,
+      "endLine": 593
     },
     {
       "id": "symbol:src/shared/contracts.ts#FloorTag",
       "name": "FloorTag",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 553,
-      "endLine": 553
+      "line": 565,
+      "endLine": 565
     },
     {
       "id": "symbol:src/shared/contracts.ts#FusionId",
@@ -80875,48 +80979,48 @@
       "name": "GamepadKeyboardRequest",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1631,
-      "endLine": 1638
+      "line": 1645,
+      "endLine": 1652
     },
     {
       "id": "symbol:src/shared/contracts.ts#GameplayCommandJournalEntry",
       "name": "GameplayCommandJournalEntry",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 850,
-      "endLine": 854
+      "line": 862,
+      "endLine": 866
     },
     {
       "id": "symbol:src/shared/contracts.ts#GameplayEventJournalEntry",
       "name": "GameplayEventJournalEntry",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 856,
-      "endLine": 866
+      "line": 868,
+      "endLine": 878
     },
     {
       "id": "symbol:src/shared/contracts.ts#GateOmen",
       "name": "GateOmen",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 909,
-      "endLine": 909
+      "line": 921,
+      "endLine": 921
     },
     {
       "id": "symbol:src/shared/contracts.ts#GraphicsQualityPreset",
       "name": "GraphicsQualityPreset",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 401,
-      "endLine": 401
+      "line": 413,
+      "endLine": 413
     },
     {
       "id": "symbol:src/shared/contracts.ts#HourglassEvent",
       "name": "HourglassEvent",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 698,
-      "endLine": 704
+      "line": 710,
+      "endLine": 716
     },
     {
       "id": "symbol:src/shared/contracts.ts#INITIAL_RECALL_FOCUS",
@@ -80963,8 +81067,8 @@
       "name": "LevelResult",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 737,
-      "endLine": 792
+      "line": 749,
+      "endLine": 804
     },
     {
       "id": "symbol:src/shared/contracts.ts#MATCH_DELAY_MS",
@@ -81075,32 +81179,32 @@
       "name": "PassAndPlaySeat",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 879,
-      "endLine": 891
+      "line": 891,
+      "endLine": 903
     },
     {
       "id": "symbol:src/shared/contracts.ts#PassAndPlayState",
       "name": "PassAndPlayState",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 893,
-      "endLine": 906
+      "line": 905,
+      "endLine": 918
     },
     {
       "id": "symbol:src/shared/contracts.ts#PlayerStatsPersisted",
       "name": "PlayerStatsPersisted",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1434,
-      "endLine": 1459
+      "line": 1446,
+      "endLine": 1473
     },
     {
       "id": "symbol:src/shared/contracts.ts#PlaytestRunRecordPersisted",
       "name": "PlaytestRunRecordPersisted",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1465,
-      "endLine": 1483
+      "line": 1479,
+      "endLine": 1497
     },
     {
       "id": "symbol:src/shared/contracts.ts#Rating",
@@ -81203,32 +81307,32 @@
       "name": "RendererErrorKind",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 1657,
-      "endLine": 1657
+      "line": 1671,
+      "endLine": 1671
     },
     {
       "id": "symbol:src/shared/contracts.ts#RendererErrorReport",
       "name": "RendererErrorReport",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1660,
-      "endLine": 1665
+      "line": 1674,
+      "endLine": 1679
     },
     {
       "id": "symbol:src/shared/contracts.ts#ReplayEndEntryPersisted",
       "name": "ReplayEndEntryPersisted",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1486,
-      "endLine": 1492
+      "line": 1500,
+      "endLine": 1506
     },
     {
       "id": "symbol:src/shared/contracts.ts#ReplayRecordPersisted",
       "name": "ReplayRecordPersisted",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1495,
-      "endLine": 1502
+      "line": 1509,
+      "endLine": 1516
     },
     {
       "id": "symbol:src/shared/contracts.ts#RepriseTurn",
@@ -81259,16 +81363,16 @@
       "name": "RichPresenceState",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1562,
-      "endLine": 1566
+      "line": 1576,
+      "endLine": 1580
     },
     {
       "id": "symbol:src/shared/contracts.ts#RichPresenceToken",
       "name": "RichPresenceToken",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 1560,
-      "endLine": 1560
+      "line": 1574,
+      "endLine": 1574
     },
     {
       "id": "symbol:src/shared/contracts.ts#RunEndReason",
@@ -81283,24 +81387,24 @@
       "name": "RunHistoryRecord",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1509,
-      "endLine": 1528
+      "line": 1523,
+      "endLine": 1542
     },
     {
       "id": "symbol:src/shared/contracts.ts#RunImageSaveResult",
       "name": "RunImageSaveResult",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 1718,
-      "endLine": 1718
+      "line": 1732,
+      "endLine": 1732
     },
     {
       "id": "symbol:src/shared/contracts.ts#RunState",
       "name": "RunState",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 911,
-      "endLine": 1397
+      "line": 923,
+      "endLine": 1409
     },
     {
       "id": "symbol:src/shared/contracts.ts#RunStatus",
@@ -81315,16 +81419,16 @@
       "name": "RunSummary",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 809,
-      "endLine": 848
+      "line": 821,
+      "endLine": 860
     },
     {
       "id": "symbol:src/shared/contracts.ts#RunTimerState",
       "name": "RunTimerState",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 868,
-      "endLine": 873
+      "line": 880,
+      "endLine": 885
     },
     {
       "id": "symbol:src/shared/contracts.ts#SAVE_SCHEMA_VERSION",
@@ -81339,8 +81443,8 @@
       "name": "SaveData",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1530,
-      "endLine": 1554
+      "line": 1544,
+      "endLine": 1568
     },
     {
       "id": "symbol:src/shared/contracts.ts#SCHOLAR_STYLE_FLOOR_BONUS_SCORE",
@@ -81355,16 +81459,16 @@
       "name": "SessionStats",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 719,
-      "endLine": 735
+      "line": 731,
+      "endLine": 747
     },
     {
       "id": "symbol:src/shared/contracts.ts#Settings",
       "name": "Settings",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 403,
-      "endLine": 469
+      "line": 415,
+      "endLine": 481
     },
     {
       "id": "symbol:src/shared/contracts.ts#SHIFTING_BOUNTY_MATCH_BONUS",
@@ -81395,56 +81499,56 @@
       "name": "SteamDailyResult",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1607,
-      "endLine": 1610
+      "line": 1621,
+      "endLine": 1624
     },
     {
       "id": "symbol:src/shared/contracts.ts#SteamDailyRun",
       "name": "SteamDailyRun",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1600,
-      "endLine": 1604
+      "line": 1614,
+      "endLine": 1618
     },
     {
       "id": "symbol:src/shared/contracts.ts#SteamLeaderboardId",
       "name": "SteamLeaderboardId",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 1580,
-      "endLine": 1580
+      "line": 1594,
+      "endLine": 1594
     },
     {
       "id": "symbol:src/shared/contracts.ts#SteamLeaderboardRow",
       "name": "SteamLeaderboardRow",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1612,
-      "endLine": 1618
+      "line": 1626,
+      "endLine": 1632
     },
     {
       "id": "symbol:src/shared/contracts.ts#SteamLeaderboardRun",
       "name": "SteamLeaderboardRun",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1587,
-      "endLine": 1597
+      "line": 1601,
+      "endLine": 1611
     },
     {
       "id": "symbol:src/shared/contracts.ts#SteamLeaderboardView",
       "name": "SteamLeaderboardView",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1621,
-      "endLine": 1625
+      "line": 1635,
+      "endLine": 1639
     },
     {
       "id": "symbol:src/shared/contracts.ts#SteamRunStats",
       "name": "SteamRunStats",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1573,
-      "endLine": 1577
+      "line": 1587,
+      "endLine": 1591
     },
     {
       "id": "symbol:src/shared/contracts.ts#SubscreenReturnView",
@@ -81459,8 +81563,8 @@
       "name": "Tile",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 471,
-      "endLine": 551
+      "line": 483,
+      "endLine": 563
     },
     {
       "id": "symbol:src/shared/contracts.ts#TileState",
@@ -81483,8 +81587,8 @@
       "name": "TileTraitKind",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 808,
-      "endLine": 808
+      "line": 820,
+      "endLine": 820
     },
     {
       "id": "symbol:src/shared/contracts.ts#VIEW_STATES",
@@ -81515,16 +81619,16 @@
       "name": "ZoneResult",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 799,
-      "endLine": 806
+      "line": 811,
+      "endLine": 818
     },
     {
       "id": "symbol:src/shared/contracts.ts#ZoneState",
       "name": "ZoneState",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 794,
-      "endLine": 797
+      "line": 806,
+      "endLine": 809
     },
     {
       "id": "symbol:src/shared/controller-back-contract.ts#CONTROLLER_BACK_CONTRACT",
@@ -87852,7 +87956,7 @@
       "kind": "value",
       "file": "src/shared/mechanics-encyclopedia.ts",
       "line": 184,
-      "endLine": 355
+      "endLine": 395
     },
     {
       "id": "symbol:src/shared/mechanics-encyclopedia.ts#AchievementCodexEntry",
@@ -87867,8 +87971,8 @@
       "name": "CODEX_CORE_TOPICS",
       "kind": "value",
       "file": "src/shared/mechanics-encyclopedia.ts",
-      "line": 419,
-      "endLine": 471
+      "line": 459,
+      "endLine": 511
     },
     {
       "id": "symbol:src/shared/mechanics-encyclopedia.ts#CodexCoreTopic",
@@ -87883,48 +87987,48 @@
       "name": "ENCYCLOPEDIA_CONTRACT_TOPICS",
       "kind": "value",
       "file": "src/shared/mechanics-encyclopedia.ts",
-      "line": 793,
-      "endLine": 811
+      "line": 833,
+      "endLine": 851
     },
     {
       "id": "symbol:src/shared/mechanics-encyclopedia.ts#ENCYCLOPEDIA_FEATURED_RUN_TOPICS",
       "name": "ENCYCLOPEDIA_FEATURED_RUN_TOPICS",
       "kind": "value",
       "file": "src/shared/mechanics-encyclopedia.ts",
-      "line": 814,
-      "endLine": 827
+      "line": 854,
+      "endLine": 867
     },
     {
       "id": "symbol:src/shared/mechanics-encyclopedia.ts#ENCYCLOPEDIA_PICKUP_AND_BOARD_TOPICS",
       "name": "ENCYCLOPEDIA_PICKUP_AND_BOARD_TOPICS",
       "kind": "value",
       "file": "src/shared/mechanics-encyclopedia.ts",
-      "line": 744,
-      "endLine": 790
+      "line": 784,
+      "endLine": 830
     },
     {
       "id": "symbol:src/shared/mechanics-encyclopedia.ts#ENCYCLOPEDIA_POWER_TOPICS",
       "name": "ENCYCLOPEDIA_POWER_TOPICS",
       "kind": "value",
       "file": "src/shared/mechanics-encyclopedia.ts",
-      "line": 474,
-      "endLine": 485
+      "line": 514,
+      "endLine": 525
     },
     {
       "id": "symbol:src/shared/mechanics-encyclopedia.ts#ENCYCLOPEDIA_SCORING_AND_SURVIVAL_TOPICS",
       "name": "ENCYCLOPEDIA_SCORING_AND_SURVIVAL_TOPICS",
       "kind": "value",
       "file": "src/shared/mechanics-encyclopedia.ts",
-      "line": 490,
-      "endLine": 685
+      "line": 530,
+      "endLine": 725
     },
     {
       "id": "symbol:src/shared/mechanics-encyclopedia.ts#ENCYCLOPEDIA_SETTINGS_AND_ASSISTS_TOPICS",
       "name": "ENCYCLOPEDIA_SETTINGS_AND_ASSISTS_TOPICS",
       "kind": "value",
       "file": "src/shared/mechanics-encyclopedia.ts",
-      "line": 690,
-      "endLine": 741
+      "line": 730,
+      "endLine": 781
     },
     {
       "id": "symbol:src/shared/mechanics-encyclopedia.ts#ENCYCLOPEDIA_VERSION",
@@ -87947,8 +88051,8 @@
       "name": "GAME_MODE_CODEX",
       "kind": "value",
       "file": "src/shared/mechanics-encyclopedia.ts",
-      "line": 409,
-      "endLine": 416
+      "line": 449,
+      "endLine": 456
     },
     {
       "id": "symbol:src/shared/mechanics-encyclopedia.ts#GameModeCodexEntry",
@@ -87995,8 +88099,8 @@
       "name": "MUTATOR_CATALOG",
       "kind": "value",
       "file": "src/shared/mechanics-encyclopedia.ts",
-      "line": 360,
-      "endLine": 407
+      "line": 400,
+      "endLine": 447
     },
     {
       "id": "symbol:src/shared/mechanics-encyclopedia.ts#MutatorDefinition",
@@ -95523,216 +95627,216 @@
       "name": "ACHIEVEMENT_IDS",
       "kind": "value",
       "file": "src/shared/save-data.ts",
-      "line": 108,
-      "endLine": 140
+      "line": 109,
+      "endLine": 149
     },
     {
       "id": "symbol:src/shared/save-data.ts#createAchievementState",
       "name": "createAchievementState",
       "kind": "value",
       "file": "src/shared/save-data.ts",
-      "line": 142,
-      "endLine": 149
+      "line": 151,
+      "endLine": 158
     },
     {
       "id": "symbol:src/shared/save-data.ts#createDefaultSaveData",
       "name": "createDefaultSaveData",
       "kind": "value",
       "file": "src/shared/save-data.ts",
-      "line": 388,
-      "endLine": 400
+      "line": 397,
+      "endLine": 409
     },
     {
       "id": "symbol:src/shared/save-data.ts#DEFAULT_SETTINGS",
       "name": "DEFAULT_SETTINGS",
       "kind": "value",
       "file": "src/shared/save-data.ts",
-      "line": 36,
-      "endLine": 67
+      "line": 37,
+      "endLine": 68
     },
     {
       "id": "symbol:src/shared/save-data.ts#MACHINE_LOCAL_SETTING_KEYS",
       "name": "MACHINE_LOCAL_SETTING_KEYS",
       "kind": "value",
       "file": "src/shared/save-data.ts",
-      "line": 603,
-      "endLine": 603
+      "line": 612,
+      "endLine": 612
     },
     {
       "id": "symbol:src/shared/save-data.ts#MachineLocalSettingKey",
       "name": "MachineLocalSettingKey",
       "kind": "type",
       "file": "src/shared/save-data.ts",
-      "line": 604,
-      "endLine": 604
+      "line": 613,
+      "endLine": 613
     },
     {
       "id": "symbol:src/shared/save-data.ts#MachineLocalSettings",
       "name": "MachineLocalSettings",
       "kind": "type",
       "file": "src/shared/save-data.ts",
-      "line": 605,
-      "endLine": 605
+      "line": 614,
+      "endLine": 614
     },
     {
       "id": "symbol:src/shared/save-data.ts#mergeBestFloorNoPowers",
       "name": "mergeBestFloorNoPowers",
       "kind": "value",
       "file": "src/shared/save-data.ts",
-      "line": 767,
-      "endLine": 778
+      "line": 780,
+      "endLine": 791
     },
     {
       "id": "symbol:src/shared/save-data.ts#mergeChainFloorStats",
       "name": "mergeChainFloorStats",
       "kind": "value",
       "file": "src/shared/save-data.ts",
-      "line": 740,
-      "endLine": 753
+      "line": 753,
+      "endLine": 766
     },
     {
       "id": "symbol:src/shared/save-data.ts#mergeEncoreFromRun",
       "name": "mergeEncoreFromRun",
       "kind": "value",
       "file": "src/shared/save-data.ts",
-      "line": 780,
-      "endLine": 787
+      "line": 793,
+      "endLine": 800
     },
     {
       "id": "symbol:src/shared/save-data.ts#mergeRunsFinished",
       "name": "mergeRunsFinished",
       "kind": "value",
       "file": "src/shared/save-data.ts",
-      "line": 759,
-      "endLine": 765
+      "line": 772,
+      "endLine": 778
     },
     {
       "id": "symbol:src/shared/save-data.ts#normalizeMachineLocalSettings",
       "name": "normalizeMachineLocalSettings",
       "kind": "value",
       "file": "src/shared/save-data.ts",
-      "line": 610,
-      "endLine": 623
+      "line": 619,
+      "endLine": 632
     },
     {
       "id": "symbol:src/shared/save-data.ts#normalizeRunSummary",
       "name": "normalizeRunSummary",
       "kind": "value",
       "file": "src/shared/save-data.ts",
-      "line": 282,
-      "endLine": 386
+      "line": 291,
+      "endLine": 395
     },
     {
       "id": "symbol:src/shared/save-data.ts#normalizeSaveData",
       "name": "normalizeSaveData",
       "kind": "value",
       "file": "src/shared/save-data.ts",
-      "line": 661,
-      "endLine": 730
+      "line": 670,
+      "endLine": 743
     },
     {
       "id": "symbol:src/shared/save-data.ts#normalizeUnknownSaveData",
       "name": "normalizeUnknownSaveData",
       "kind": "value",
       "file": "src/shared/save-data.ts",
-      "line": 572,
-      "endLine": 575
+      "line": 581,
+      "endLine": 584
     },
     {
       "id": "symbol:src/shared/save-data.ts#normalizeUnknownSaveDataOrThrow",
       "name": "normalizeUnknownSaveDataOrThrow",
       "kind": "value",
       "file": "src/shared/save-data.ts",
-      "line": 577,
-      "endLine": 589
+      "line": 586,
+      "endLine": 598
     },
     {
       "id": "symbol:src/shared/save-data.ts#normalizeUnknownSettings",
       "name": "normalizeUnknownSettings",
       "kind": "value",
       "file": "src/shared/save-data.ts",
-      "line": 591,
-      "endLine": 594
+      "line": 600,
+      "endLine": 603
     },
     {
       "id": "symbol:src/shared/save-data.ts#normalizeUnknownSettingsOrThrow",
       "name": "normalizeUnknownSettingsOrThrow",
       "kind": "value",
       "file": "src/shared/save-data.ts",
-      "line": 653,
-      "endLine": 659
+      "line": 662,
+      "endLine": 668
     },
     {
       "id": "symbol:src/shared/save-data.ts#overlayMachineLocalSettings",
       "name": "overlayMachineLocalSettings",
       "kind": "value",
       "file": "src/shared/save-data.ts",
-      "line": 635,
-      "endLine": 641
+      "line": 644,
+      "endLine": 650
     },
     {
       "id": "symbol:src/shared/save-data.ts#RUN_HISTORY_SEED_CAP",
       "name": "RUN_HISTORY_SEED_CAP",
       "kind": "value",
       "file": "src/shared/save-data.ts",
-      "line": 165,
-      "endLine": 165
+      "line": 174,
+      "endLine": 174
     },
     {
       "id": "symbol:src/shared/save-data.ts#saveDataBoundarySchema",
       "name": "saveDataBoundarySchema",
       "kind": "value",
       "file": "src/shared/save-data.ts",
-      "line": 439,
-      "endLine": 455
+      "line": 448,
+      "endLine": 464
     },
     {
       "id": "symbol:src/shared/save-data.ts#SETTINGS_NUMERIC_RANGES",
       "name": "SETTINGS_NUMERIC_RANGES",
       "kind": "value",
       "file": "src/shared/save-data.ts",
-      "line": 99,
-      "endLine": 106
+      "line": 100,
+      "endLine": 107
     },
     {
       "id": "symbol:src/shared/save-data.ts#settingsBoundarySchema",
       "name": "settingsBoundarySchema",
       "kind": "value",
       "file": "src/shared/save-data.ts",
-      "line": 408,
-      "endLine": 435
+      "line": 417,
+      "endLine": 444
     },
     {
       "id": "symbol:src/shared/save-data.ts#splitMachineLocalSettings",
       "name": "splitMachineLocalSettings",
       "kind": "value",
       "file": "src/shared/save-data.ts",
-      "line": 626,
-      "endLine": 629
+      "line": 635,
+      "endLine": 638
     },
     {
       "id": "symbol:src/shared/save-data.ts#SyncedSaveData",
       "name": "SyncedSaveData",
       "kind": "type",
       "file": "src/shared/save-data.ts",
-      "line": 607,
-      "endLine": 607
+      "line": 616,
+      "endLine": 616
     },
     {
       "id": "symbol:src/shared/save-data.ts#withoutMachineLocalSettings",
       "name": "withoutMachineLocalSettings",
       "kind": "value",
       "file": "src/shared/save-data.ts",
-      "line": 644,
-      "endLine": 651
+      "line": 653,
+      "endLine": 660
     },
     {
       "id": "symbol:src/shared/save-field-policy.ts#getSaveFieldPolicies",
       "name": "getSaveFieldPolicies",
       "kind": "value",
       "file": "src/shared/save-field-policy.ts",
-      "line": 189,
-      "endLine": 190
+      "line": 197,
+      "endLine": 198
     },
     {
       "id": "symbol:src/shared/save-field-policy.ts#SAVE_FIELD_POLICY_VERSION",
@@ -95763,8 +95867,8 @@
       "name": "shouldSaveFieldRequireMigration",
       "kind": "value",
       "file": "src/shared/save-field-policy.ts",
-      "line": 192,
-      "endLine": 195
+      "line": 200,
+      "endLine": 203
     },
     {
       "id": "symbol:src/shared/save-location.ts#formatSteamCloudRules",
@@ -97383,12 +97487,20 @@
       "endLine": 85
     },
     {
+      "id": "symbol:src/shared/starting-kit-rules.ts#normalizeStartingKitsCleared",
+      "name": "normalizeStartingKitsCleared",
+      "kind": "value",
+      "file": "src/shared/starting-kit-rules.ts",
+      "line": 138,
+      "endLine": 141
+    },
+    {
       "id": "symbol:src/shared/starting-kit-rules.ts#runStartingKit",
       "name": "runStartingKit",
       "kind": "value",
       "file": "src/shared/starting-kit-rules.ts",
-      "line": 135,
-      "endLine": 136
+      "line": 144,
+      "endLine": 145
     },
     {
       "id": "symbol:src/shared/starting-kit-rules.ts#STARTING_KIT_ORDER",
@@ -97460,7 +97572,7 @@
       "kind": "value",
       "file": "src/shared/steam-achievement-api-names.ts",
       "line": 12,
-      "endLine": 44
+      "endLine": 52
     },
     {
       "id": "symbol:src/shared/steam-leaderboards.ts#isSteamLeaderboardId",
@@ -104781,7 +104893,7 @@
         },
         {
           "path": "src/shared/save-data.ts",
-          "line": 34
+          "line": 35
         },
         {
           "path": "src/main/persistence.ts",
@@ -105870,7 +105982,7 @@
         },
         {
           "path": "src/renderer/store/runStartState.test.ts",
-          "line": 7
+          "line": 8
         }
       ],
       "enables": [
@@ -124859,9 +124971,33 @@
       "kind": "exports"
     },
     {
+      "id": "exports:src/shared/achievements.ts->symbol:src/shared/achievements.ts#mergeStartingKitCleared",
+      "source": "file:src/shared/achievements.ts",
+      "target": "symbol:src/shared/achievements.ts#mergeStartingKitCleared",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/achievements.ts->symbol:src/shared/achievements.ts#mostPendulumLightsOnOneFloor",
+      "source": "file:src/shared/achievements.ts",
+      "target": "symbol:src/shared/achievements.ts#mostPendulumLightsOnOneFloor",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/achievements.ts->symbol:src/shared/achievements.ts#mostRelicsActingOnOneFloor",
+      "source": "file:src/shared/achievements.ts",
+      "target": "symbol:src/shared/achievements.ts#mostRelicsActingOnOneFloor",
+      "kind": "exports"
+    },
+    {
       "id": "exports:src/shared/achievements.ts->symbol:src/shared/achievements.ts#REACH_FLOORS",
       "source": "file:src/shared/achievements.ts",
       "target": "symbol:src/shared/achievements.ts#REACH_FLOORS",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/achievements.ts->symbol:src/shared/achievements.ts#RELIC_CHORUS_RELICS",
+      "source": "file:src/shared/achievements.ts",
+      "target": "symbol:src/shared/achievements.ts#RELIC_CHORUS_RELICS",
       "kind": "exports"
     },
     {
@@ -124880,6 +125016,12 @@
       "id": "exports:src/shared/achievements.ts->symbol:src/shared/achievements.ts#SCORE_MILESTONE_SECOND",
       "source": "file:src/shared/achievements.ts",
       "target": "symbol:src/shared/achievements.ts#SCORE_MILESTONE_SECOND",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/achievements.ts->symbol:src/shared/achievements.ts#startingKitsClearedWith",
+      "source": "file:src/shared/achievements.ts",
+      "target": "symbol:src/shared/achievements.ts#startingKitsClearedWith",
       "kind": "exports"
     },
     {
@@ -139940,6 +140082,12 @@
       "id": "exports:src/shared/starting-kit-rules.ts->symbol:src/shared/starting-kit-rules.ts#legalStartingKit",
       "source": "file:src/shared/starting-kit-rules.ts",
       "target": "symbol:src/shared/starting-kit-rules.ts#legalStartingKit",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/starting-kit-rules.ts->symbol:src/shared/starting-kit-rules.ts#normalizeStartingKitsCleared",
+      "source": "file:src/shared/starting-kit-rules.ts",
+      "target": "symbol:src/shared/starting-kit-rules.ts#normalizeStartingKitsCleared",
       "kind": "exports"
     },
     {
@@ -165356,6 +165504,12 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/renderer/store/runStartState.test.ts->src/shared/achievements.ts",
+      "source": "file:src/renderer/store/runStartState.test.ts",
+      "target": "file:src/shared/achievements.ts",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/renderer/store/runStartState.test.ts->src/shared/classic-run-setup.ts",
       "source": "file:src/renderer/store/runStartState.test.ts",
       "target": "file:src/shared/classic-run-setup.ts",
@@ -166706,6 +166860,12 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/shared/achievement-reachability.test.ts->src/shared/descent-pace-rules.ts",
+      "source": "file:src/shared/achievement-reachability.test.ts",
+      "target": "file:src/shared/descent-pace-rules.ts",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/shared/achievement-reachability.test.ts->src/shared/floor-mutator-schedule.ts",
       "source": "file:src/shared/achievement-reachability.test.ts",
       "target": "file:src/shared/floor-mutator-schedule.ts",
@@ -166718,15 +166878,33 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/shared/achievement-reachability.test.ts->src/shared/relic-pool-loom.ts",
+      "source": "file:src/shared/achievement-reachability.test.ts",
+      "target": "file:src/shared/relic-pool-loom.ts",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/shared/achievement-reachability.test.ts->src/shared/run-creation-rules.ts",
       "source": "file:src/shared/achievement-reachability.test.ts",
       "target": "file:src/shared/run-creation-rules.ts",
       "kind": "imports"
     },
     {
+      "id": "imports:src/shared/achievement-reachability.test.ts->src/shared/run-relic-rules.ts",
+      "source": "file:src/shared/achievement-reachability.test.ts",
+      "target": "file:src/shared/run-relic-rules.ts",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/shared/achievement-reachability.test.ts->src/shared/save-data.ts",
       "source": "file:src/shared/achievement-reachability.test.ts",
       "target": "file:src/shared/save-data.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/achievement-reachability.test.ts->src/shared/starting-kit-rules.ts",
+      "source": "file:src/shared/achievement-reachability.test.ts",
+      "target": "file:src/shared/starting-kit-rules.ts",
       "kind": "imports"
     },
     {
@@ -166739,6 +166917,48 @@
       "id": "imports:src/shared/achievement-reachability.test.ts->src/shared/warden-rules.ts",
       "source": "file:src/shared/achievement-reachability.test.ts",
       "target": "file:src/shared/warden-rules.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/achievement-variety-soak.test.ts->src/shared/achievements.ts",
+      "source": "file:src/shared/achievement-variety-soak.test.ts",
+      "target": "file:src/shared/achievements.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/achievement-variety-soak.test.ts->src/shared/contracts.ts",
+      "source": "file:src/shared/achievement-variety-soak.test.ts",
+      "target": "file:src/shared/contracts.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/achievement-variety-soak.test.ts->src/shared/daily-seed.ts",
+      "source": "file:src/shared/achievement-variety-soak.test.ts",
+      "target": "file:src/shared/daily-seed.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/achievement-variety-soak.test.ts->src/shared/run-soak.ts",
+      "source": "file:src/shared/achievement-variety-soak.test.ts",
+      "target": "file:src/shared/run-soak.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/achievement-variety-soak.test.ts->src/shared/save-data.ts",
+      "source": "file:src/shared/achievement-variety-soak.test.ts",
+      "target": "file:src/shared/save-data.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/achievement-variety-soak.test.ts->src/shared/starting-kit-rules.ts",
+      "source": "file:src/shared/achievement-variety-soak.test.ts",
+      "target": "file:src/shared/starting-kit-rules.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/achievement-variety-soak.test.ts->src/test/censusTimeout.ts",
+      "source": "file:src/shared/achievement-variety-soak.test.ts",
+      "target": "file:src/test/censusTimeout.ts",
       "kind": "imports"
     },
     {
@@ -166778,6 +166998,12 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/shared/achievements.ts->src/shared/daily-seed.ts",
+      "source": "file:src/shared/achievements.ts",
+      "target": "file:src/shared/daily-seed.ts",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/shared/achievements.ts->src/shared/depth-rules.ts",
       "source": "file:src/shared/achievements.ts",
       "target": "file:src/shared/depth-rules.ts",
@@ -166808,6 +167034,12 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/shared/achievements.ts->src/shared/relic-pool-loom.ts",
+      "source": "file:src/shared/achievements.ts",
+      "target": "file:src/shared/relic-pool-loom.ts",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/shared/achievements.ts->src/shared/run-number-guards.ts",
       "source": "file:src/shared/achievements.ts",
       "target": "file:src/shared/run-number-guards.ts",
@@ -166820,6 +167052,12 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/shared/achievements.ts->src/shared/run-relic-rules.ts",
+      "source": "file:src/shared/achievements.ts",
+      "target": "file:src/shared/run-relic-rules.ts",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/shared/achievements.ts->src/shared/save-data.ts",
       "source": "file:src/shared/achievements.ts",
       "target": "file:src/shared/save-data.ts",
@@ -166829,6 +167067,12 @@
       "id": "imports:src/shared/achievements.ts->src/shared/session-stats-rules.ts",
       "source": "file:src/shared/achievements.ts",
       "target": "file:src/shared/session-stats-rules.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/achievements.ts->src/shared/starting-kit-rules.ts",
+      "source": "file:src/shared/achievements.ts",
+      "target": "file:src/shared/starting-kit-rules.ts",
       "kind": "imports"
     },
     {
@@ -179666,6 +179910,12 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/shared/save-data.ts->src/shared/starting-kit-rules.ts",
+      "source": "file:src/shared/save-data.ts",
+      "target": "file:src/shared/starting-kit-rules.ts",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/shared/save-data.ts->src/shared/version-gate.ts",
       "source": "file:src/shared/save-data.ts",
       "target": "file:src/shared/version-gate.ts",
@@ -191900,9 +192150,21 @@
       "kind": "tested_by"
     },
     {
+      "id": "tested_by:src/shared/achievements.ts->file:src/renderer/store/runStartState.test.ts",
+      "source": "file:src/shared/achievements.ts",
+      "target": "file:src/renderer/store/runStartState.test.ts",
+      "kind": "tested_by"
+    },
+    {
       "id": "tested_by:src/shared/achievements.ts->file:src/shared/achievement-reachability.test.ts",
       "source": "file:src/shared/achievements.ts",
       "target": "file:src/shared/achievement-reachability.test.ts",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:src/shared/achievements.ts->file:src/shared/achievement-variety-soak.test.ts",
+      "source": "file:src/shared/achievements.ts",
+      "target": "file:src/shared/achievement-variety-soak.test.ts",
       "kind": "tested_by"
     },
     {
@@ -193412,6 +193674,12 @@
       "kind": "tested_by"
     },
     {
+      "id": "tested_by:src/shared/contracts.ts->file:src/shared/achievement-variety-soak.test.ts",
+      "source": "file:src/shared/contracts.ts",
+      "target": "file:src/shared/achievement-variety-soak.test.ts",
+      "kind": "tested_by"
+    },
+    {
       "id": "tested_by:src/shared/contracts.ts->file:src/shared/achievements.test.ts",
       "source": "file:src/shared/contracts.ts",
       "target": "file:src/shared/achievements.test.ts",
@@ -194510,6 +194778,12 @@
       "kind": "tested_by"
     },
     {
+      "id": "tested_by:src/shared/daily-seed.ts->file:src/shared/achievement-variety-soak.test.ts",
+      "source": "file:src/shared/daily-seed.ts",
+      "target": "file:src/shared/achievement-variety-soak.test.ts",
+      "kind": "tested_by"
+    },
+    {
       "id": "tested_by:src/shared/daily-seed.ts->file:src/shared/daily-seed.test.ts",
       "source": "file:src/shared/daily-seed.ts",
       "target": "file:src/shared/daily-seed.test.ts",
@@ -194705,6 +194979,12 @@
       "id": "tested_by:src/shared/descent-pace-rules.ts->file:src/renderer/testPace.test.ts",
       "source": "file:src/shared/descent-pace-rules.ts",
       "target": "file:src/renderer/testPace.test.ts",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:src/shared/descent-pace-rules.ts->file:src/shared/achievement-reachability.test.ts",
+      "source": "file:src/shared/descent-pace-rules.ts",
+      "target": "file:src/shared/achievement-reachability.test.ts",
       "kind": "tested_by"
     },
     {
@@ -197870,6 +198150,12 @@
       "kind": "tested_by"
     },
     {
+      "id": "tested_by:src/shared/relic-pool-loom.ts->file:src/shared/achievement-reachability.test.ts",
+      "source": "file:src/shared/relic-pool-loom.ts",
+      "target": "file:src/shared/achievement-reachability.test.ts",
+      "kind": "tested_by"
+    },
+    {
       "id": "tested_by:src/shared/relic-pool-loom.ts->file:src/shared/relic-pool-loom.test.ts",
       "source": "file:src/shared/relic-pool-loom.ts",
       "target": "file:src/shared/relic-pool-loom.test.ts",
@@ -198464,6 +198750,12 @@
       "kind": "tested_by"
     },
     {
+      "id": "tested_by:src/shared/run-relic-rules.ts->file:src/shared/achievement-reachability.test.ts",
+      "source": "file:src/shared/run-relic-rules.ts",
+      "target": "file:src/shared/achievement-reachability.test.ts",
+      "kind": "tested_by"
+    },
+    {
       "id": "tested_by:src/shared/run-relic-rules.ts->file:src/shared/automatic-camp-rules.test.ts",
       "source": "file:src/shared/run-relic-rules.ts",
       "target": "file:src/shared/automatic-camp-rules.test.ts",
@@ -198659,6 +198951,12 @@
       "id": "tested_by:src/shared/run-soak.ts->file:src/renderer/components/StoreVault.test.tsx",
       "source": "file:src/shared/run-soak.ts",
       "target": "file:src/renderer/components/StoreVault.test.tsx",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:src/shared/run-soak.ts->file:src/shared/achievement-variety-soak.test.ts",
+      "source": "file:src/shared/run-soak.ts",
+      "target": "file:src/shared/achievement-variety-soak.test.ts",
       "kind": "tested_by"
     },
     {
@@ -199073,6 +199371,12 @@
       "id": "tested_by:src/shared/save-data.ts->file:src/shared/achievement-reachability.test.ts",
       "source": "file:src/shared/save-data.ts",
       "target": "file:src/shared/achievement-reachability.test.ts",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:src/shared/save-data.ts->file:src/shared/achievement-variety-soak.test.ts",
+      "source": "file:src/shared/save-data.ts",
+      "target": "file:src/shared/achievement-variety-soak.test.ts",
       "kind": "tested_by"
     },
     {
@@ -199511,6 +199815,18 @@
       "id": "tested_by:src/shared/spiral-rules.ts->file:src/shared/spiral-rules.test.ts",
       "source": "file:src/shared/spiral-rules.ts",
       "target": "file:src/shared/spiral-rules.test.ts",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:src/shared/starting-kit-rules.ts->file:src/shared/achievement-reachability.test.ts",
+      "source": "file:src/shared/starting-kit-rules.ts",
+      "target": "file:src/shared/achievement-reachability.test.ts",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:src/shared/starting-kit-rules.ts->file:src/shared/achievement-variety-soak.test.ts",
+      "source": "file:src/shared/starting-kit-rules.ts",
+      "target": "file:src/shared/achievement-variety-soak.test.ts",
       "kind": "tested_by"
     },
     {
@@ -200513,6 +200829,12 @@
       "id": "tested_by:src/shared/zone-rules.ts->file:src/shared/zone-rules.test.ts",
       "source": "file:src/shared/zone-rules.ts",
       "target": "file:src/shared/zone-rules.test.ts",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:src/test/censusTimeout.ts->file:src/shared/achievement-variety-soak.test.ts",
+      "source": "file:src/test/censusTimeout.ts",
+      "target": "file:src/shared/achievement-variety-soak.test.ts",
       "kind": "tested_by"
     },
     {

@@ -54,7 +54,7 @@ path; for the others it is in the raw notes.
 | Daily / seeded | internal only | | | | | **shared `md1` seed keys** (`run-share-key.ts`); no daily |
 | Run history | planned, not seen shipped | | | records | | **last 20 runs** (`run-history-log.ts`) |
 | Collection / ban list | collection, **ban 10 items** | unlock conditions | handbook | collection | | Collection + Codex with unlock conditions; **ban list built 2026-12-10**: up to a third of the shelf's pool, ten at most (9 of 27) (`relic-ban-rules.ts`) |
-| Achievements | 33 | 49 | 0 | 0 | 0 | 31 |
+| Achievements | 33 | 49 | 0 | 0 | 0 | 39 (31 until 2026-12-12) |
 | Languages | 15 | 14 | 7 | 19 | 6 | 7, six machine-drafted (SR-E3) |
 | Deck | Playable | **Verified** | Playable | Unknown | Playable | not run on a Deck (SR-C4) |
 | Mobile | iOS + Android | | | | | web build; Google Play plan only (`docs/GOOGLE_PLAY.md`) |

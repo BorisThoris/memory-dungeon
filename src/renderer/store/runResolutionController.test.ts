@@ -148,6 +148,18 @@ describe('runResolutionController', () => {
         expect(gameSfxMocks.playFloorClearSfx).toHaveBeenCalledWith(0.5);
     });
 
+    it('keeps the starting kit a floor was cleared with across runs, and only from a run that counts achievements', () => {
+        const kitted = createNewRun(0, { echoFeedbackEnabled: false, gameMode: 'endless', startingKit: 'seer' });
+        expect(kitted.startingKit).toBe('seer');
+        const cleared = (run: RunState): RunState => ({ ...run, status: 'levelComplete', stats: { ...run.stats, levelsCleared: 1 } });
+        const harness = createHarness(kitted);
+        harness.controller.applyResolvedRun(cleared(kitted));
+        expect(harness.state.saveData.playerStats?.startingKitsCleared).toEqual(['seer']);
+        const practice = createHarness({ ...kitted, achievementsEnabled: false });
+        practice.controller.applyResolvedRun(cleared({ ...kitted, achievementsEnabled: false }));
+        expect(practice.state.saveData.playerStats?.startingKitsCleared).toBeUndefined();
+    });
+
     /*
      * The mode's own card promises this before anyone starts: "A shared game does not set your
      * personal best or write a run to your history." It was enforced by one branch and asserted by
