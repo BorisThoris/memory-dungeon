@@ -51,7 +51,7 @@ path; for the others it is in the raw notes.
 | Difficulty ladder | per deck (~4) | 4 | ? | 5 | 2 | **20 Depths** (`depth-rules.ts`) |
 | Endless | yes | | ? | | Infinite | yes |
 | Leaderboards | | | | **Steam world + friends** | | one global best (Cloudflare worker); Steam boards open (SR-B5) |
-| Daily / seeded | internal only | | | | | **shared `md1` seed keys** (`run-share-key.ts`); no daily |
+| Daily / seeded | internal only | | | | | **shared `md1` seed keys** (`run-share-key.ts`); **today's descent** since 2026-12-11, its board (top five, your place, friends) shown in game since 2026-12-13 |
 | Run history | planned, not seen shipped | | | records | | **last 20 runs** (`run-history-log.ts`) |
 | Collection / ban list | collection, **ban 10 items** | unlock conditions | handbook | collection | | Collection + Codex with unlock conditions; **ban list built 2026-12-10**: up to a third of the shelf's pool, ten at most (9 of 28) (`relic-ban-rules.ts`) |
 | Achievements | 33 | 49 | 0 | 0 | 0 | 39 (31 until 2026-12-12) |
