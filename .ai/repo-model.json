@@ -3,13 +3,13 @@
   "generator": "scripts/ai-repo-model.mjs",
   "repository": {
     "name": "memory-dungeon",
-    "trackedFileCount": 3901,
-    "codeFileCount": 1683,
-    "exportedSymbolCount": 5531,
+    "trackedFileCount": 3905,
+    "codeFileCount": 1687,
+    "exportedSymbolCount": 5540,
     "contentItemCount": 16,
     "mechanicCount": 111,
     "stateFieldCount": 188,
-    "relationshipCount": 15827
+    "relationshipCount": 15854
   },
   "inventory": [
     {
@@ -2661,8 +2661,8 @@
     {
       "path": "docs/steam/steam-store-i18n/source-en.txt",
       "category": "documentation",
-      "bytes": 3060,
-      "sha256": "0323acfb87cac3572d5f778de642e24681a7c117f2a131ddb568977085885ff9"
+      "bytes": 3724,
+      "sha256": "991be4ac2fa60d056891c0873e0feb00ff688ae7f21ab5c37f45ad30f5a9a7fe"
     },
     {
       "path": "docs/steam/steam-store-i18n/spanish.txt",
@@ -2673,8 +2673,8 @@
     {
       "path": "docs/steam/steam-store-page.md",
       "category": "documentation",
-      "bytes": 24616,
-      "sha256": "3afaee867d3a1eecc4f90fd0284106634596f42c8bca2eab735693c0991c4dce"
+      "bytes": 26517,
+      "sha256": "378a690a662bf762e8b2987791dcd9932d845131732f1d8220b98d6b4a7ffdbc"
     },
     {
       "path": "docs/SYMBOL_GUIDELINES.md",
@@ -2698,7 +2698,7 @@
       "path": "docs/system-diagrams/README.md",
       "category": "documentation",
       "bytes": 33564,
-      "sha256": "689eadfcc8c2b39f7fd8877ff462f48a36678a932a4f1b689d062f55c0433245"
+      "sha256": "f7fcd80f5c1770291ab8e8af38463976ec1074fc834865ecc1ff97730df29c23"
     },
     {
       "path": "docs/THESIS_THE_ADDICTIVE_LOOP.md",
@@ -4401,14 +4401,14 @@
     {
       "path": "e2e/playtest-self-guided.spec.ts",
       "category": "test",
-      "bytes": 35170,
-      "sha256": "5d26211338b028a65d8fc6818d622ea95d2f2ed0cc1da53f166f73b076ac072d"
+      "bytes": 35348,
+      "sha256": "08fc287183388ee7f4d1a339512d027fcaa6c00431924cc2ab50cc7b132b4281"
     },
     {
       "path": "e2e/playtest.spec.ts",
       "category": "test",
-      "bytes": 18225,
-      "sha256": "280b991f43e6bdb9f54720839ac6415559c569be02c5b9aafd624ebde510be38"
+      "bytes": 20893,
+      "sha256": "9dc45a0e9cd71cca40f090696ddd74adc230130cbfae58495f163813bc72e23c"
     },
     {
       "path": "e2e/pngDiff.ts",
@@ -4623,8 +4623,8 @@
     {
       "path": "e2e/viewport-fit-stress.spec.ts",
       "category": "test",
-      "bytes": 3225,
-      "sha256": "5963e885745e08d41cfe7911e87ccb6e91683be91d544bc61d76ecd8748f3a8b"
+      "bytes": 3356,
+      "sha256": "2ac821aa8dcf438049c288ca6b27098f3bfbc20572dd6316c5b037f61f19e4e6"
     },
     {
       "path": "e2e/visual-endproduct-parity.spec.ts",
@@ -4983,8 +4983,8 @@
     {
       "path": "public/og-image.jpg",
       "category": "asset",
-      "bytes": 86926,
-      "sha256": "7615aca2bde1878142670f74fe198e16eb45d2b33bc5f663aa06a0ce2a412d67"
+      "bytes": 86985,
+      "sha256": "8dd8147fc03d49589627516de69904b8bf69803bc5952d7ea7272ebf172d0595"
     },
     {
       "path": "public/privacy.html",
@@ -5883,8 +5883,8 @@
     {
       "path": "scripts/i18n/sources.json",
       "category": "script",
-      "bytes": 266413,
-      "sha256": "31bd0d63ff1b8f6ddc58ae65b627883fb71056ef4dfc4d839746804e885db860"
+      "bytes": 266914,
+      "sha256": "da3c27e8846b2dc02d836a82404c87139f90f58f17cb845e52e71e18342f2e5d"
     },
     {
       "path": "scripts/mechanic-accountability.ts",
@@ -6171,8 +6171,8 @@
     {
       "path": "scripts/save-field-policy.ts",
       "category": "script",
-      "bytes": 3343,
-      "sha256": "177712c6dc73b7d5ad3a75a9b5d59367e4502ed75fb4bbd35c527aa18f546894"
+      "bytes": 3446,
+      "sha256": "e4b06c670236719b9e3541b7bb355da474e877b34e930627292909c6769dedca"
     },
     {
       "path": "scripts/scene-pipeline/bake_ambient.py",
@@ -6537,44 +6537,44 @@
     {
       "path": "src/locales/de.json",
       "category": "source",
-      "bytes": 424422,
-      "sha256": "557bd37552d002e7e8367f55ef1676548cd2fdcf2d9dadd0d381cbdda11818c3"
+      "bytes": 425401,
+      "sha256": "ae439240a93b4e6034b5307b0579fb9169c7571fc98387f8b05572b2cd5f9723"
     },
     {
       "path": "src/locales/en.json",
       "category": "source",
-      "bytes": 391299,
-      "sha256": "ad482cef3dc62242e009f03876d846905083004e55ae8834b10cfb60496791d9"
+      "bytes": 392165,
+      "sha256": "545115bc6ae804c650878ed46f19966cf6e2d8ce0f9c036c13da670ce0f66e93"
     },
     {
       "path": "src/locales/es.json",
       "category": "source",
-      "bytes": 426727,
-      "sha256": "76776f0049c2a4f4341549df8094283fe6cb5e3d2e6a3c28a5ecdeeb2d90397e"
+      "bytes": 427682,
+      "sha256": "bea0d004ef58a3f6208abf96c8104b57cb3c62d9061467f471e6f47410883297"
     },
     {
       "path": "src/locales/fr.json",
       "category": "source",
-      "bytes": 436127,
-      "sha256": "b2101793577a1b158fc6573df8bad5e6bfb7230f12d94993cf0b5722d41eac1b"
+      "bytes": 437118,
+      "sha256": "ea4a4b478793c4d1f95c0e01e56422bc13fda44c04f907e81e65a48831a62b45"
     },
     {
       "path": "src/locales/pt-BR.json",
       "category": "source",
-      "bytes": 424748,
-      "sha256": "b0d45213124a8f7cbde6df7bbe3079d34922b3ac1308d7aa293b2cf808c75cf7"
+      "bytes": 425717,
+      "sha256": "63f143bbaaf39e1fd7c55e7a684e988ee0b1a67f5eda2cc544570ab16ed2a361"
     },
     {
       "path": "src/locales/ru.json",
       "category": "source",
-      "bytes": 564568,
-      "sha256": "b161a73be266391f6c0ec9f88e05754fd600ad0337687f08007914c152f12f0f"
+      "bytes": 565911,
+      "sha256": "d5570c13f384306e7092123786a47e90318589aa3e635bd0d5520b8fe7f17112"
     },
     {
       "path": "src/locales/zh-Hans.json",
       "category": "source",
-      "bytes": 388854,
-      "sha256": "8ba0472410ae276f8bd5f3877dbd131ba8d8958b4de0f39a452068e4ef0eaf61"
+      "bytes": 389734,
+      "sha256": "e79a50e438e4b84c420128e6cc5f9f85926589de7fa2636a7fa2e0978cef1bd5"
     },
     {
       "path": "src/main/app-protocol.test.ts",
@@ -12789,8 +12789,8 @@
     {
       "path": "src/renderer/components/ChooseYourPathScreen.tsx",
       "category": "source",
-      "bytes": 44664,
-      "sha256": "e519d0b5fc3a1adc1250924ef39fdc7e405fd0b75ebe4754a146df65ae6ba888"
+      "bytes": 44792,
+      "sha256": "1c8ef31f6b6026e5dd0b6bb926892eda428987fcc5d3d3780965163b577ce0d1"
     },
     {
       "path": "src/renderer/components/CodexScreen.module.css",
@@ -13089,8 +13089,8 @@
     {
       "path": "src/renderer/components/FlashingLightsNotice.tsx",
       "category": "source",
-      "bytes": 3175,
-      "sha256": "d57c4104dbd3ac62c22fdace7d17edeb41208bb6e59bf93fb4da9e941e39171f"
+      "bytes": 3359,
+      "sha256": "4d764a404637f4f356c20a4678196fef57ae240982f368bb0a8df2f8f28f9d58"
     },
     {
       "path": "src/renderer/components/flipFlameTrail.test.ts",
@@ -13461,8 +13461,8 @@
     {
       "path": "src/renderer/components/MainMenu.module.css",
       "category": "source",
-      "bytes": 19767,
-      "sha256": "6ba1ec650f9291de55e92d2fe1d6dd4721e556b42c5434ca1e9385cd8eed7708"
+      "bytes": 20188,
+      "sha256": "e38c0180a8119ac89170807df53abe967b5250bdd29fbfbf15d99e9836fc3e22"
     },
     {
       "path": "src/renderer/components/MainMenu.test.tsx",
@@ -13473,8 +13473,8 @@
     {
       "path": "src/renderer/components/MainMenu.tsx",
       "category": "source",
-      "bytes": 17000,
-      "sha256": "8b943162296bf47af56237e8a001885a7a8e7ebea9e4c98d700a194e7cffce82"
+      "bytes": 17407,
+      "sha256": "4ef3c81f594f65e8ff34bcf7285596ada9172af43b9d97ffbb46df6c41d6296a"
     },
     {
       "path": "src/renderer/components/MainMenuBackground.module.css",
@@ -13553,6 +13553,24 @@
       "category": "source",
       "bytes": 2263,
       "sha256": "e058d968dc9081820ee5b651cc1cf790e81bdbe4907d31f0a673a9e6fbddec4e"
+    },
+    {
+      "path": "src/renderer/components/memoryHelpNote.test.ts",
+      "category": "test",
+      "bytes": 4713,
+      "sha256": "46f41b673cd2968d7b4d810c676485673fd6ce34b67a19c9d68366f8d2909df9"
+    },
+    {
+      "path": "src/renderer/components/memoryHelpNote.ts",
+      "category": "source",
+      "bytes": 2374,
+      "sha256": "6c9f98e9bab68635ce0fd3c7a05321b3dc3d17ac061231b464c0ecbf84ad515c"
+    },
+    {
+      "path": "src/renderer/components/MemoryHelpNote.tsx",
+      "category": "source",
+      "bytes": 2530,
+      "sha256": "fa4c86e4904a96d6f139144e252e114c6daa33fc08b79aac5aac42c447383b48"
     },
     {
       "path": "src/renderer/components/MetaScreen.module.css",
@@ -15679,6 +15697,12 @@
       "sha256": "1108314cb5e4b29400bcc9a1a09f24f3b5de65e68836b5ec1ab136def02d4502"
     },
     {
+      "path": "src/renderer/copy/memoryHelpNoteCopy.ts",
+      "category": "source",
+      "bytes": 804,
+      "sha256": "c9297c2ac51c4276e6ced993c40309667fa7582cdd1196beb1f30ee5848801ff"
+    },
+    {
       "path": "src/renderer/copy/mismatchFloater.test.ts",
       "category": "test",
       "bytes": 2875,
@@ -15801,8 +15825,8 @@
     {
       "path": "src/renderer/copy/screenCopy.ts",
       "category": "source",
-      "bytes": 6157,
-      "sha256": "411345152956c64b7e2deb2c1e4dd7f8590c4266f47244582b3ad35335222472"
+      "bytes": 6426,
+      "sha256": "865e9c121c864f959d73343b83ed9b41f9a3114ffa06918c2660b7905de4a705"
     },
     {
       "path": "src/renderer/copy/settingsHints.ts",
@@ -16623,8 +16647,8 @@
     {
       "path": "src/renderer/store/appStoreTypes.ts",
       "category": "source",
-      "bytes": 9440,
-      "sha256": "44227e8d99d573fb54454c8a2a655bf242dbb89879733b4d285e6a237f3829cb"
+      "bytes": 9598,
+      "sha256": "d9d20a1e8dea64ea14c97f7bcf00f3aae7a3784cc91a75a7f59f5f1967f13de5"
     },
     {
       "path": "src/renderer/store/backgroundPersistence.test.ts",
@@ -16959,8 +16983,8 @@
     {
       "path": "src/renderer/store/savePreferenceExecutor.ts",
       "category": "source",
-      "bytes": 2512,
-      "sha256": "d705ccb3e21dcf9a97151e460e71da103cc7e7e61a4fe5b3ac3c0c1e2fe8135f"
+      "bytes": 2805,
+      "sha256": "e64785857f1c2a744d114142937f3f10a9d6e2c7a5c93e04a9f43f6aa62ee6ad"
     },
     {
       "path": "src/renderer/store/savePreferenceSurfaceState.test.ts",
@@ -16971,8 +16995,8 @@
     {
       "path": "src/renderer/store/savePreferenceSurfaceState.ts",
       "category": "source",
-      "bytes": 495,
-      "sha256": "aecc8caa43a9f36498e601a369a09023f81867425296139dd98a57c0aa676439"
+      "bytes": 885,
+      "sha256": "2f56ea4810d852d757502246ad4e55d1fcfb0cb0ec797d2b98bfc38a36ab12c0"
     },
     {
       "path": "src/renderer/store/saveReadRecovery.test.ts",
@@ -17049,8 +17073,8 @@
     {
       "path": "src/renderer/store/useAppStore.ts",
       "category": "source",
-      "bytes": 48853,
-      "sha256": "8ba7aefa8a736866e4b5bdcb0b1a2e84199c8d9be7c87c9f98d936d2c8300a1f"
+      "bytes": 49131,
+      "sha256": "3c7ebc38545ca1a2090f2a43afcf4bf271b3e8591fe33bb6bd195a4950f7c6b0"
     },
     {
       "path": "src/renderer/styles/App.module.css",
@@ -17949,8 +17973,8 @@
     {
       "path": "src/shared/contracts.ts",
       "category": "source",
-      "bytes": 90900,
-      "sha256": "c6a2cacd7b5deea662afa5471f182308abb606cf54888cefef58a2a5fcd8f870"
+      "bytes": 91049,
+      "sha256": "7219c53d7b300740ec05badcb6ebc10698b881e1b7fcce00a64cb83920680630"
     },
     {
       "path": "src/shared/control-label-ambiguity.test.ts",
@@ -20217,8 +20241,8 @@
     {
       "path": "src/shared/save-data.ts",
       "category": "source",
-      "bytes": 36747,
-      "sha256": "6d87cf4deb2289d17590c9e0b55b8455851a84898ab832dd2bd8588aff6b9862"
+      "bytes": 37030,
+      "sha256": "009c0243fc93b6e46c831e3eb04045cf50bdedf8b76e079ea7c3788e2ba177e1"
     },
     {
       "path": "src/shared/save-field-policy.test.ts",
@@ -29920,7 +29944,7 @@
       "path": "src/renderer/components/ChooseYourPathScreen.tsx",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 794,
+      "lineCount": 795,
       "imports": [
         "file:src/renderer/assets/ui/index.ts",
         "file:src/renderer/assets/ui/modeArt.ts",
@@ -30738,7 +30762,7 @@
       "path": "src/renderer/components/FlashingLightsNotice.tsx",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 74,
+      "lineCount": 76,
       "imports": [
         "file:src/renderer/copy/flashingLightsCopy.ts",
         "file:src/renderer/store/useAppStore.ts"
@@ -31934,7 +31958,7 @@
       "path": "src/renderer/components/MainMenu.tsx",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 319,
+      "lineCount": 324,
       "imports": [
         "file:src/renderer/assets/ui/index.ts",
         "file:src/renderer/audio/uiSfx.ts",
@@ -31942,6 +31966,7 @@
         "file:src/renderer/components/FlashingLightsNotice.tsx",
         "file:src/renderer/components/GlobalRecord.tsx",
         "file:src/renderer/components/MainMenuBackground.tsx",
+        "file:src/renderer/components/MemoryHelpNote.tsx",
         "file:src/renderer/components/tutorialHallContext.ts",
         "file:src/renderer/copy/componentProse.ts",
         "file:src/renderer/copy/saveRecoveryNotice.ts",
@@ -32148,6 +32173,60 @@
       "testedBy": [
         "file:src/renderer/components/memorizeUrgency.test.ts"
       ]
+    },
+    {
+      "id": "file:src/renderer/components/memoryHelpNote.test.ts",
+      "path": "src/renderer/components/memoryHelpNote.test.ts",
+      "layer": "renderer",
+      "role": "test",
+      "lineCount": 86,
+      "imports": [
+        "file:src/renderer/components/memoryHelpNote.ts",
+        "file:src/renderer/copy/memoryHelpNoteCopy.ts",
+        "file:src/renderer/store/savePreferenceSurfaceState.ts",
+        "file:src/shared/contracts.ts",
+        "file:src/shared/save-data.ts"
+      ],
+      "exports": [],
+      "testedBy": []
+    },
+    {
+      "id": "file:src/renderer/components/memoryHelpNote.ts",
+      "path": "src/renderer/components/memoryHelpNote.ts",
+      "layer": "renderer",
+      "role": "production",
+      "lineCount": 44,
+      "imports": [
+        "file:src/shared/contracts.ts",
+        "file:src/shared/floor-mutator-schedule.ts"
+      ],
+      "exports": [
+        "symbol:src/renderer/components/memoryHelpNote.ts#lastRunEndedEarly",
+        "symbol:src/renderer/components/memoryHelpNote.ts#MEMORY_HELP_EARLY_FLOOR",
+        "symbol:src/renderer/components/memoryHelpNote.ts#memoryHelpNoteDue",
+        "symbol:src/renderer/components/memoryHelpNote.ts#MemoryHelpNoteInput",
+        "symbol:src/renderer/components/memoryHelpNote.ts#playtestWelcomeAskedThisBoot"
+      ],
+      "testedBy": [
+        "file:src/renderer/components/memoryHelpNote.test.ts"
+      ]
+    },
+    {
+      "id": "file:src/renderer/components/MemoryHelpNote.tsx",
+      "path": "src/renderer/components/MemoryHelpNote.tsx",
+      "layer": "renderer",
+      "role": "production",
+      "lineCount": 52,
+      "imports": [
+        "file:src/renderer/components/FlashingLightsNotice.tsx",
+        "file:src/renderer/components/memoryHelpNote.ts",
+        "file:src/renderer/copy/memoryHelpNoteCopy.ts",
+        "file:src/renderer/store/useAppStore.ts"
+      ],
+      "exports": [
+        "symbol:src/renderer/components/MemoryHelpNote.tsx#default"
+      ],
+      "testedBy": []
     },
     {
       "id": "file:src/renderer/components/metaStackedShellLayout.test.ts",
@@ -38433,6 +38512,22 @@
       ]
     },
     {
+      "id": "file:src/renderer/copy/memoryHelpNoteCopy.ts",
+      "path": "src/renderer/copy/memoryHelpNoteCopy.ts",
+      "layer": "renderer",
+      "role": "production",
+      "lineCount": 16,
+      "imports": [
+        "file:src/shared/i18n.ts"
+      ],
+      "exports": [
+        "symbol:src/renderer/copy/memoryHelpNoteCopy.ts#MEMORY_HELP_NOTE_COPY"
+      ],
+      "testedBy": [
+        "file:src/renderer/components/memoryHelpNote.test.ts"
+      ]
+    },
+    {
       "id": "file:src/renderer/copy/mismatchFloater.test.ts",
       "path": "src/renderer/copy/mismatchFloater.test.ts",
       "layer": "renderer",
@@ -38803,7 +38898,7 @@
       "path": "src/renderer/copy/screenCopy.ts",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 123,
+      "lineCount": 125,
       "imports": [
         "file:src/shared/i18n.ts"
       ],
@@ -40926,7 +41021,7 @@
       "path": "src/renderer/store/appStoreTypes.ts",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 180,
+      "lineCount": 182,
       "imports": [
         "file:src/renderer/store/matchScorePop.ts",
         "file:src/renderer/store/playtestStoreSlice.ts",
@@ -42035,7 +42130,7 @@
       "path": "src/renderer/store/savePreferenceExecutor.ts",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 77,
+      "lineCount": 84,
       "imports": [
         "file:src/renderer/store/backgroundPersistence.ts",
         "file:src/renderer/store/savePreferenceSurfaceState.ts",
@@ -42044,6 +42139,7 @@
         "file:src/shared/save-data.ts"
       ],
       "exports": [
+        "symbol:src/renderer/store/savePreferenceExecutor.ts#executeMemoryHelpNoteDismiss",
         "symbol:src/renderer/store/savePreferenceExecutor.ts#executeMetaProgressionRewardClaim",
         "symbol:src/renderer/store/savePreferenceExecutor.ts#executePowersFtueDismiss",
         "symbol:src/renderer/store/savePreferenceExecutor.ts#executeSettingsUpdate",
@@ -42072,16 +42168,18 @@
       "path": "src/renderer/store/savePreferenceSurfaceState.ts",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 20,
+      "lineCount": 33,
       "imports": [
         "file:src/shared/contracts.ts",
         "file:src/shared/save-data.ts"
       ],
       "exports": [
+        "symbol:src/renderer/store/savePreferenceSurfaceState.ts#createMemoryHelpNoteSeenPatch",
         "symbol:src/renderer/store/savePreferenceSurfaceState.ts#createPowersFtueDismissPatch",
         "symbol:src/renderer/store/savePreferenceSurfaceState.ts#SavePreferencePatch"
       ],
       "testedBy": [
+        "file:src/renderer/components/memoryHelpNote.test.ts",
         "file:src/renderer/store/savePreferenceSurfaceState.test.ts"
       ]
     },
@@ -42323,7 +42421,7 @@
       "path": "src/renderer/store/useAppStore.ts",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 1205,
+      "lineCount": 1215,
       "imports": [
         "file:src/renderer/audio/gameSfx.ts",
         "file:src/renderer/audio/uiSfx.ts",
@@ -45197,7 +45295,7 @@
       "path": "src/shared/contracts.ts",
       "layer": "shared",
       "role": "production",
-      "lineCount": 1762,
+      "lineCount": 1764,
       "imports": [
         "file:src/shared/board-fold-rules.ts",
         "file:src/shared/elemental-loot-rules.ts",
@@ -45360,6 +45458,7 @@
         "file:src/renderer/components/ItemDropPopup.test.tsx",
         "file:src/renderer/components/itemEffects.test.ts",
         "file:src/renderer/components/MainMenuBackground.test.tsx",
+        "file:src/renderer/components/memoryHelpNote.test.ts",
         "file:src/renderer/components/meteorImpactMotion.test.ts",
         "file:src/renderer/components/PlaytestQuestions.test.tsx",
         "file:src/renderer/components/ProfileScreen.test.tsx",
@@ -54278,7 +54377,7 @@
       "path": "src/shared/save-data.ts",
       "layer": "shared",
       "role": "production",
-      "lineCount": 801,
+      "lineCount": 805,
       "imports": [
         "file:src/shared/chain-tier-rules.ts",
         "file:src/shared/contracts.ts",
@@ -54341,6 +54440,7 @@
         "file:src/renderer/components/GameScreen.test.tsx",
         "file:src/renderer/components/MainMenu.test.tsx",
         "file:src/renderer/components/MainMenuSaveFailureNotice.test.tsx",
+        "file:src/renderer/components/memoryHelpNote.test.ts",
         "file:src/renderer/components/PlayableOnboardingHarness.test.tsx",
         "file:src/renderer/components/ProfileScreen.test.tsx",
         "file:src/renderer/components/SettingsScreen.test.tsx",
@@ -63395,8 +63495,8 @@
       "name": "default",
       "kind": "ExportAssignment",
       "file": "src/renderer/components/ChooseYourPathScreen.tsx",
-      "line": 793,
-      "endLine": 793
+      "line": 794,
+      "endLine": 794
     },
     {
       "id": "symbol:src/renderer/components/CodexScreen.tsx#default",
@@ -63891,8 +63991,8 @@
       "name": "default",
       "kind": "ExportAssignment",
       "file": "src/renderer/components/FlashingLightsNotice.tsx",
-      "line": 73,
-      "endLine": 73
+      "line": 75,
+      "endLine": 75
     },
     {
       "id": "symbol:src/renderer/components/FlashingLightsNotice.tsx#flashingNoticeDue",
@@ -64963,8 +65063,8 @@
       "name": "default",
       "kind": "ExportAssignment",
       "file": "src/renderer/components/MainMenu.tsx",
-      "line": 318,
-      "endLine": 318
+      "line": 323,
+      "endLine": 323
     },
     {
       "id": "symbol:src/renderer/components/MainMenuBackground.tsx#default",
@@ -65125,6 +65225,54 @@
       "file": "src/renderer/components/memorizeUrgency.ts",
       "line": 15,
       "endLine": 20
+    },
+    {
+      "id": "symbol:src/renderer/components/memoryHelpNote.ts#lastRunEndedEarly",
+      "name": "lastRunEndedEarly",
+      "kind": "value",
+      "file": "src/renderer/components/memoryHelpNote.ts",
+      "line": 32,
+      "endLine": 36
+    },
+    {
+      "id": "symbol:src/renderer/components/memoryHelpNote.ts#MEMORY_HELP_EARLY_FLOOR",
+      "name": "MEMORY_HELP_EARLY_FLOOR",
+      "kind": "value",
+      "file": "src/renderer/components/memoryHelpNote.ts",
+      "line": 16,
+      "endLine": 16
+    },
+    {
+      "id": "symbol:src/renderer/components/memoryHelpNote.ts#memoryHelpNoteDue",
+      "name": "memoryHelpNoteDue",
+      "kind": "value",
+      "file": "src/renderer/components/memoryHelpNote.ts",
+      "line": 38,
+      "endLine": 43
+    },
+    {
+      "id": "symbol:src/renderer/components/memoryHelpNote.ts#MemoryHelpNoteInput",
+      "name": "MemoryHelpNoteInput",
+      "kind": "interface",
+      "file": "src/renderer/components/memoryHelpNote.ts",
+      "line": 18,
+      "endLine": 23
+    },
+    {
+      "id": "symbol:src/renderer/components/memoryHelpNote.ts#playtestWelcomeAskedThisBoot",
+      "name": "playtestWelcomeAskedThisBoot",
+      "kind": "value",
+      "file": "src/renderer/components/memoryHelpNote.ts",
+      "line": 29,
+      "endLine": 29
+    },
+    {
+      "id": "symbol:src/renderer/components/MemoryHelpNote.tsx#default",
+      "name": "default",
+      "kind": "ExportAssignment",
+      "file": "src/renderer/components/MemoryHelpNote.tsx",
+      "line": 51,
+      "endLine": 51
     },
     {
       "id": "symbol:src/renderer/components/metaStackedShellLayout.ts#getMetaSubscreenLayout",
@@ -72383,6 +72531,14 @@
       "endLine": 54
     },
     {
+      "id": "symbol:src/renderer/copy/memoryHelpNoteCopy.ts#MEMORY_HELP_NOTE_COPY",
+      "name": "MEMORY_HELP_NOTE_COPY",
+      "kind": "value",
+      "file": "src/renderer/copy/memoryHelpNoteCopy.ts",
+      "line": 8,
+      "endLine": 15
+    },
+    {
       "id": "symbol:src/renderer/copy/mismatchFloater.ts#mismatchFloaterLiveRegionText",
       "name": "mismatchFloaterLiveRegionText",
       "kind": "function",
@@ -72956,7 +73112,7 @@
       "kind": "value",
       "file": "src/renderer/copy/screenCopy.ts",
       "line": 92,
-      "endLine": 122
+      "endLine": 124
     },
     {
       "id": "symbol:src/renderer/copy/screenCopy.ts#CODEX_SCREEN_COPY",
@@ -75052,7 +75208,7 @@
       "kind": "interface",
       "file": "src/renderer/store/appStoreTypes.ts",
       "line": 18,
-      "endLine": 179
+      "endLine": 181
     },
     {
       "id": "symbol:src/renderer/store/backgroundPersistence.ts#runPersistenceInBackground",
@@ -76247,44 +76403,60 @@
       "endLine": 8
     },
     {
+      "id": "symbol:src/renderer/store/savePreferenceExecutor.ts#executeMemoryHelpNoteDismiss",
+      "name": "executeMemoryHelpNoteDismiss",
+      "kind": "value",
+      "file": "src/renderer/store/savePreferenceExecutor.ts",
+      "line": 62,
+      "endLine": 66
+    },
+    {
       "id": "symbol:src/renderer/store/savePreferenceExecutor.ts#executeMetaProgressionRewardClaim",
       "name": "executeMetaProgressionRewardClaim",
       "kind": "value",
       "file": "src/renderer/store/savePreferenceExecutor.ts",
-      "line": 61,
-      "endLine": 76
+      "line": 68,
+      "endLine": 83
     },
     {
       "id": "symbol:src/renderer/store/savePreferenceExecutor.ts#executePowersFtueDismiss",
       "name": "executePowersFtueDismiss",
       "kind": "value",
       "file": "src/renderer/store/savePreferenceExecutor.ts",
-      "line": 55,
-      "endLine": 59
+      "line": 56,
+      "endLine": 60
     },
     {
       "id": "symbol:src/renderer/store/savePreferenceExecutor.ts#executeSettingsUpdate",
       "name": "executeSettingsUpdate",
       "kind": "value",
       "file": "src/renderer/store/savePreferenceExecutor.ts",
-      "line": 25,
-      "endLine": 53
+      "line": 26,
+      "endLine": 54
     },
     {
       "id": "symbol:src/renderer/store/savePreferenceExecutor.ts#SavePreferenceExecutorDeps",
       "name": "SavePreferenceExecutorDeps",
       "kind": "interface",
       "file": "src/renderer/store/savePreferenceExecutor.ts",
-      "line": 18,
-      "endLine": 23
+      "line": 19,
+      "endLine": 24
     },
     {
       "id": "symbol:src/renderer/store/savePreferenceExecutor.ts#SavePreferenceExecutorState",
       "name": "SavePreferenceExecutorState",
       "kind": "interface",
       "file": "src/renderer/store/savePreferenceExecutor.ts",
-      "line": 13,
-      "endLine": 16
+      "line": 14,
+      "endLine": 17
+    },
+    {
+      "id": "symbol:src/renderer/store/savePreferenceSurfaceState.ts#createMemoryHelpNoteSeenPatch",
+      "name": "createMemoryHelpNoteSeenPatch",
+      "kind": "value",
+      "file": "src/renderer/store/savePreferenceSurfaceState.ts",
+      "line": 22,
+      "endLine": 32
     },
     {
       "id": "symbol:src/renderer/store/savePreferenceSurfaceState.ts#createPowersFtueDismissPatch",
@@ -76539,24 +76711,24 @@
       "name": "installRunPutDownTriggers",
       "kind": "value",
       "file": "src/renderer/store/useAppStore.ts",
-      "line": 1188,
-      "endLine": 1200
+      "line": 1198,
+      "endLine": 1210
     },
     {
       "id": "symbol:src/renderer/store/useAppStore.ts#putTheRunDown",
       "name": "putTheRunDown",
       "kind": "value",
       "file": "src/renderer/store/useAppStore.ts",
-      "line": 1166,
-      "endLine": 1179
+      "line": 1176,
+      "endLine": 1189
     },
     {
       "id": "symbol:src/renderer/store/useAppStore.ts#useAppStore",
       "name": "useAppStore",
       "kind": "value",
       "file": "src/renderer/store/useAppStore.ts",
-      "line": 314,
-      "endLine": 1101
+      "line": 315,
+      "endLine": 1111
     },
     {
       "id": "symbol:src/renderer/styles/theme.ts#applyHighContrastToDocument",
@@ -81107,8 +81279,8 @@
       "name": "AchievementUnlockResult",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 1679,
-      "endLine": 1681
+      "line": 1681,
+      "endLine": 1683
     },
     {
       "id": "symbol:src/shared/contracts.ts#BoardPresentationMode",
@@ -81195,8 +81367,8 @@
       "name": "CrashReportSummary",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1687,
-      "endLine": 1692
+      "line": 1689,
+      "endLine": 1694
     },
     {
       "id": "symbol:src/shared/contracts.ts#CURSED_LAST_BONUS_SCORE",
@@ -81251,8 +81423,8 @@
       "name": "DesktopApi",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1705,
-      "endLine": 1758
+      "line": 1707,
+      "endLine": 1760
     },
     {
       "id": "symbol:src/shared/contracts.ts#DisplayMode",
@@ -81395,8 +81567,8 @@
       "name": "GamepadKeyboardRequest",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1669,
-      "endLine": 1676
+      "line": 1671,
+      "endLine": 1678
     },
     {
       "id": "symbol:src/shared/contracts.ts#GameplayCommandJournalEntry",
@@ -81723,16 +81895,16 @@
       "name": "RendererErrorKind",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 1695,
-      "endLine": 1695
+      "line": 1697,
+      "endLine": 1697
     },
     {
       "id": "symbol:src/shared/contracts.ts#RendererErrorReport",
       "name": "RendererErrorReport",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1698,
-      "endLine": 1703
+      "line": 1700,
+      "endLine": 1705
     },
     {
       "id": "symbol:src/shared/contracts.ts#ReplayEndEntryPersisted",
@@ -81779,16 +81951,16 @@
       "name": "RichPresenceState",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1582,
-      "endLine": 1586
+      "line": 1584,
+      "endLine": 1588
     },
     {
       "id": "symbol:src/shared/contracts.ts#RichPresenceToken",
       "name": "RichPresenceToken",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 1580,
-      "endLine": 1580
+      "line": 1582,
+      "endLine": 1582
     },
     {
       "id": "symbol:src/shared/contracts.ts#RunEndReason",
@@ -81811,8 +81983,8 @@
       "name": "RunImageSaveResult",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 1761,
-      "endLine": 1761
+      "line": 1763,
+      "endLine": 1763
     },
     {
       "id": "symbol:src/shared/contracts.ts#RunState",
@@ -81860,7 +82032,7 @@
       "kind": "interface",
       "file": "src/shared/contracts.ts",
       "line": 1550,
-      "endLine": 1574
+      "endLine": 1576
     },
     {
       "id": "symbol:src/shared/contracts.ts#SCHOLAR_STYLE_FLOOR_BONUS_SCORE",
@@ -81915,64 +82087,64 @@
       "name": "SteamDailyBoardView",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1651,
-      "endLine": 1663
+      "line": 1653,
+      "endLine": 1665
     },
     {
       "id": "symbol:src/shared/contracts.ts#SteamDailyResult",
       "name": "SteamDailyResult",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1627,
-      "endLine": 1630
+      "line": 1629,
+      "endLine": 1632
     },
     {
       "id": "symbol:src/shared/contracts.ts#SteamDailyRun",
       "name": "SteamDailyRun",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1620,
-      "endLine": 1624
+      "line": 1622,
+      "endLine": 1626
     },
     {
       "id": "symbol:src/shared/contracts.ts#SteamLeaderboardId",
       "name": "SteamLeaderboardId",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 1600,
-      "endLine": 1600
+      "line": 1602,
+      "endLine": 1602
     },
     {
       "id": "symbol:src/shared/contracts.ts#SteamLeaderboardRow",
       "name": "SteamLeaderboardRow",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1632,
-      "endLine": 1638
+      "line": 1634,
+      "endLine": 1640
     },
     {
       "id": "symbol:src/shared/contracts.ts#SteamLeaderboardRun",
       "name": "SteamLeaderboardRun",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1607,
-      "endLine": 1617
+      "line": 1609,
+      "endLine": 1619
     },
     {
       "id": "symbol:src/shared/contracts.ts#SteamLeaderboardView",
       "name": "SteamLeaderboardView",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1641,
-      "endLine": 1645
+      "line": 1643,
+      "endLine": 1647
     },
     {
       "id": "symbol:src/shared/contracts.ts#SteamRunStats",
       "name": "SteamRunStats",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1593,
-      "endLine": 1597
+      "line": 1595,
+      "endLine": 1599
     },
     {
       "id": "symbol:src/shared/contracts.ts#SubscreenReturnView",
@@ -96179,64 +96351,64 @@
       "name": "MACHINE_LOCAL_SETTING_KEYS",
       "kind": "value",
       "file": "src/shared/save-data.ts",
-      "line": 612,
-      "endLine": 612
+      "line": 614,
+      "endLine": 614
     },
     {
       "id": "symbol:src/shared/save-data.ts#MachineLocalSettingKey",
       "name": "MachineLocalSettingKey",
       "kind": "type",
       "file": "src/shared/save-data.ts",
-      "line": 613,
-      "endLine": 613
+      "line": 615,
+      "endLine": 615
     },
     {
       "id": "symbol:src/shared/save-data.ts#MachineLocalSettings",
       "name": "MachineLocalSettings",
       "kind": "type",
       "file": "src/shared/save-data.ts",
-      "line": 614,
-      "endLine": 614
+      "line": 616,
+      "endLine": 616
     },
     {
       "id": "symbol:src/shared/save-data.ts#mergeBestFloorNoPowers",
       "name": "mergeBestFloorNoPowers",
       "kind": "value",
       "file": "src/shared/save-data.ts",
-      "line": 780,
-      "endLine": 791
+      "line": 784,
+      "endLine": 795
     },
     {
       "id": "symbol:src/shared/save-data.ts#mergeChainFloorStats",
       "name": "mergeChainFloorStats",
       "kind": "value",
       "file": "src/shared/save-data.ts",
-      "line": 753,
-      "endLine": 766
+      "line": 757,
+      "endLine": 770
     },
     {
       "id": "symbol:src/shared/save-data.ts#mergeEncoreFromRun",
       "name": "mergeEncoreFromRun",
       "kind": "value",
       "file": "src/shared/save-data.ts",
-      "line": 793,
-      "endLine": 800
+      "line": 797,
+      "endLine": 804
     },
     {
       "id": "symbol:src/shared/save-data.ts#mergeRunsFinished",
       "name": "mergeRunsFinished",
       "kind": "value",
       "file": "src/shared/save-data.ts",
-      "line": 772,
-      "endLine": 778
+      "line": 776,
+      "endLine": 782
     },
     {
       "id": "symbol:src/shared/save-data.ts#normalizeMachineLocalSettings",
       "name": "normalizeMachineLocalSettings",
       "kind": "value",
       "file": "src/shared/save-data.ts",
-      "line": 619,
-      "endLine": 632
+      "line": 621,
+      "endLine": 634
     },
     {
       "id": "symbol:src/shared/save-data.ts#normalizeRunSummary",
@@ -96251,48 +96423,48 @@
       "name": "normalizeSaveData",
       "kind": "value",
       "file": "src/shared/save-data.ts",
-      "line": 670,
-      "endLine": 743
+      "line": 672,
+      "endLine": 747
     },
     {
       "id": "symbol:src/shared/save-data.ts#normalizeUnknownSaveData",
       "name": "normalizeUnknownSaveData",
       "kind": "value",
       "file": "src/shared/save-data.ts",
-      "line": 581,
-      "endLine": 584
+      "line": 583,
+      "endLine": 586
     },
     {
       "id": "symbol:src/shared/save-data.ts#normalizeUnknownSaveDataOrThrow",
       "name": "normalizeUnknownSaveDataOrThrow",
       "kind": "value",
       "file": "src/shared/save-data.ts",
-      "line": 586,
-      "endLine": 598
+      "line": 588,
+      "endLine": 600
     },
     {
       "id": "symbol:src/shared/save-data.ts#normalizeUnknownSettings",
       "name": "normalizeUnknownSettings",
       "kind": "value",
       "file": "src/shared/save-data.ts",
-      "line": 600,
-      "endLine": 603
+      "line": 602,
+      "endLine": 605
     },
     {
       "id": "symbol:src/shared/save-data.ts#normalizeUnknownSettingsOrThrow",
       "name": "normalizeUnknownSettingsOrThrow",
       "kind": "value",
       "file": "src/shared/save-data.ts",
-      "line": 662,
-      "endLine": 668
+      "line": 664,
+      "endLine": 670
     },
     {
       "id": "symbol:src/shared/save-data.ts#overlayMachineLocalSettings",
       "name": "overlayMachineLocalSettings",
       "kind": "value",
       "file": "src/shared/save-data.ts",
-      "line": 644,
-      "endLine": 650
+      "line": 646,
+      "endLine": 652
     },
     {
       "id": "symbol:src/shared/save-data.ts#RUN_HISTORY_SEED_CAP",
@@ -96308,7 +96480,7 @@
       "kind": "value",
       "file": "src/shared/save-data.ts",
       "line": 448,
-      "endLine": 464
+      "endLine": 465
     },
     {
       "id": "symbol:src/shared/save-data.ts#SETTINGS_NUMERIC_RANGES",
@@ -96331,24 +96503,24 @@
       "name": "splitMachineLocalSettings",
       "kind": "value",
       "file": "src/shared/save-data.ts",
-      "line": 635,
-      "endLine": 638
+      "line": 637,
+      "endLine": 640
     },
     {
       "id": "symbol:src/shared/save-data.ts#SyncedSaveData",
       "name": "SyncedSaveData",
       "kind": "type",
       "file": "src/shared/save-data.ts",
-      "line": 616,
-      "endLine": 616
+      "line": 618,
+      "endLine": 618
     },
     {
       "id": "symbol:src/shared/save-data.ts#withoutMachineLocalSettings",
       "name": "withoutMachineLocalSettings",
       "kind": "value",
       "file": "src/shared/save-data.ts",
-      "line": 653,
-      "endLine": 660
+      "line": 655,
+      "endLine": 662
     },
     {
       "id": "symbol:src/shared/save-field-policy.ts#getSaveFieldPolicies",
@@ -116152,6 +116324,42 @@
       "kind": "exports"
     },
     {
+      "id": "exports:src/renderer/components/memoryHelpNote.ts->symbol:src/renderer/components/memoryHelpNote.ts#lastRunEndedEarly",
+      "source": "file:src/renderer/components/memoryHelpNote.ts",
+      "target": "symbol:src/renderer/components/memoryHelpNote.ts#lastRunEndedEarly",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/components/memoryHelpNote.ts->symbol:src/renderer/components/memoryHelpNote.ts#MEMORY_HELP_EARLY_FLOOR",
+      "source": "file:src/renderer/components/memoryHelpNote.ts",
+      "target": "symbol:src/renderer/components/memoryHelpNote.ts#MEMORY_HELP_EARLY_FLOOR",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/components/memoryHelpNote.ts->symbol:src/renderer/components/memoryHelpNote.ts#memoryHelpNoteDue",
+      "source": "file:src/renderer/components/memoryHelpNote.ts",
+      "target": "symbol:src/renderer/components/memoryHelpNote.ts#memoryHelpNoteDue",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/components/memoryHelpNote.ts->symbol:src/renderer/components/memoryHelpNote.ts#MemoryHelpNoteInput",
+      "source": "file:src/renderer/components/memoryHelpNote.ts",
+      "target": "symbol:src/renderer/components/memoryHelpNote.ts#MemoryHelpNoteInput",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/components/memoryHelpNote.ts->symbol:src/renderer/components/memoryHelpNote.ts#playtestWelcomeAskedThisBoot",
+      "source": "file:src/renderer/components/memoryHelpNote.ts",
+      "target": "symbol:src/renderer/components/memoryHelpNote.ts#playtestWelcomeAskedThisBoot",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/components/MemoryHelpNote.tsx->symbol:src/renderer/components/MemoryHelpNote.tsx#default",
+      "source": "file:src/renderer/components/MemoryHelpNote.tsx",
+      "target": "symbol:src/renderer/components/MemoryHelpNote.tsx#default",
+      "kind": "exports"
+    },
+    {
       "id": "exports:src/renderer/components/metaStackedShellLayout.ts->symbol:src/renderer/components/metaStackedShellLayout.ts#getMetaSubscreenLayout",
       "source": "file:src/renderer/components/metaStackedShellLayout.ts",
       "target": "symbol:src/renderer/components/metaStackedShellLayout.ts#getMetaSubscreenLayout",
@@ -121594,6 +121802,12 @@
       "kind": "exports"
     },
     {
+      "id": "exports:src/renderer/copy/memoryHelpNoteCopy.ts->symbol:src/renderer/copy/memoryHelpNoteCopy.ts#MEMORY_HELP_NOTE_COPY",
+      "source": "file:src/renderer/copy/memoryHelpNoteCopy.ts",
+      "target": "symbol:src/renderer/copy/memoryHelpNoteCopy.ts#MEMORY_HELP_NOTE_COPY",
+      "kind": "exports"
+    },
+    {
       "id": "exports:src/renderer/copy/mismatchFloater.ts->symbol:src/renderer/copy/mismatchFloater.ts#mismatchFloaterLiveRegionText",
       "source": "file:src/renderer/copy/mismatchFloater.ts",
       "target": "symbol:src/renderer/copy/mismatchFloater.ts#mismatchFloaterLiveRegionText",
@@ -124492,6 +124706,12 @@
       "kind": "exports"
     },
     {
+      "id": "exports:src/renderer/store/savePreferenceExecutor.ts->symbol:src/renderer/store/savePreferenceExecutor.ts#executeMemoryHelpNoteDismiss",
+      "source": "file:src/renderer/store/savePreferenceExecutor.ts",
+      "target": "symbol:src/renderer/store/savePreferenceExecutor.ts#executeMemoryHelpNoteDismiss",
+      "kind": "exports"
+    },
+    {
       "id": "exports:src/renderer/store/savePreferenceExecutor.ts->symbol:src/renderer/store/savePreferenceExecutor.ts#executeMetaProgressionRewardClaim",
       "source": "file:src/renderer/store/savePreferenceExecutor.ts",
       "target": "symbol:src/renderer/store/savePreferenceExecutor.ts#executeMetaProgressionRewardClaim",
@@ -124519,6 +124739,12 @@
       "id": "exports:src/renderer/store/savePreferenceExecutor.ts->symbol:src/renderer/store/savePreferenceExecutor.ts#SavePreferenceExecutorState",
       "source": "file:src/renderer/store/savePreferenceExecutor.ts",
       "target": "symbol:src/renderer/store/savePreferenceExecutor.ts#SavePreferenceExecutorState",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/store/savePreferenceSurfaceState.ts->symbol:src/renderer/store/savePreferenceSurfaceState.ts#createMemoryHelpNoteSeenPatch",
+      "source": "file:src/renderer/store/savePreferenceSurfaceState.ts",
+      "target": "symbol:src/renderer/store/savePreferenceSurfaceState.ts#createMemoryHelpNoteSeenPatch",
       "kind": "exports"
     },
     {
@@ -156211,6 +156437,12 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/renderer/components/MainMenu.tsx->src/renderer/components/MemoryHelpNote.tsx",
+      "source": "file:src/renderer/components/MainMenu.tsx",
+      "target": "file:src/renderer/components/MemoryHelpNote.tsx",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/renderer/components/MainMenu.tsx->src/renderer/components/tutorialHallContext.ts",
       "source": "file:src/renderer/components/MainMenu.tsx",
       "target": "file:src/renderer/components/tutorialHallContext.ts",
@@ -156400,6 +156632,72 @@
       "id": "imports:src/renderer/components/memorizeUrgency.test.ts->src/renderer/components/memorizeUrgency.ts",
       "source": "file:src/renderer/components/memorizeUrgency.test.ts",
       "target": "file:src/renderer/components/memorizeUrgency.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/memoryHelpNote.test.ts->src/renderer/components/memoryHelpNote.ts",
+      "source": "file:src/renderer/components/memoryHelpNote.test.ts",
+      "target": "file:src/renderer/components/memoryHelpNote.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/memoryHelpNote.test.ts->src/renderer/copy/memoryHelpNoteCopy.ts",
+      "source": "file:src/renderer/components/memoryHelpNote.test.ts",
+      "target": "file:src/renderer/copy/memoryHelpNoteCopy.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/memoryHelpNote.test.ts->src/renderer/store/savePreferenceSurfaceState.ts",
+      "source": "file:src/renderer/components/memoryHelpNote.test.ts",
+      "target": "file:src/renderer/store/savePreferenceSurfaceState.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/memoryHelpNote.test.ts->src/shared/contracts.ts",
+      "source": "file:src/renderer/components/memoryHelpNote.test.ts",
+      "target": "file:src/shared/contracts.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/memoryHelpNote.test.ts->src/shared/save-data.ts",
+      "source": "file:src/renderer/components/memoryHelpNote.test.ts",
+      "target": "file:src/shared/save-data.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/memoryHelpNote.ts->src/shared/contracts.ts",
+      "source": "file:src/renderer/components/memoryHelpNote.ts",
+      "target": "file:src/shared/contracts.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/memoryHelpNote.ts->src/shared/floor-mutator-schedule.ts",
+      "source": "file:src/renderer/components/memoryHelpNote.ts",
+      "target": "file:src/shared/floor-mutator-schedule.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/MemoryHelpNote.tsx->src/renderer/components/FlashingLightsNotice.tsx",
+      "source": "file:src/renderer/components/MemoryHelpNote.tsx",
+      "target": "file:src/renderer/components/FlashingLightsNotice.tsx",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/MemoryHelpNote.tsx->src/renderer/components/memoryHelpNote.ts",
+      "source": "file:src/renderer/components/MemoryHelpNote.tsx",
+      "target": "file:src/renderer/components/memoryHelpNote.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/MemoryHelpNote.tsx->src/renderer/copy/memoryHelpNoteCopy.ts",
+      "source": "file:src/renderer/components/MemoryHelpNote.tsx",
+      "target": "file:src/renderer/copy/memoryHelpNoteCopy.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/MemoryHelpNote.tsx->src/renderer/store/useAppStore.ts",
+      "source": "file:src/renderer/components/MemoryHelpNote.tsx",
+      "target": "file:src/renderer/store/useAppStore.ts",
       "kind": "imports"
     },
     {
@@ -163564,6 +163862,12 @@
       "id": "imports:src/renderer/copy/matchScoreFloater.ts->src/shared/score-terms-rules.ts",
       "source": "file:src/renderer/copy/matchScoreFloater.ts",
       "target": "file:src/shared/score-terms-rules.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/copy/memoryHelpNoteCopy.ts->src/shared/i18n.ts",
+      "source": "file:src/renderer/copy/memoryHelpNoteCopy.ts",
+      "target": "file:src/shared/i18n.ts",
       "kind": "imports"
     },
     {
@@ -191005,6 +191309,12 @@
       "kind": "tested_by"
     },
     {
+      "id": "tested_by:src/renderer/components/memoryHelpNote.ts->file:src/renderer/components/memoryHelpNote.test.ts",
+      "source": "file:src/renderer/components/memoryHelpNote.ts",
+      "target": "file:src/renderer/components/memoryHelpNote.test.ts",
+      "kind": "tested_by"
+    },
+    {
       "id": "tested_by:src/renderer/components/metaStackedShellLayout.ts->file:src/renderer/components/metaStackedShellLayout.test.ts",
       "source": "file:src/renderer/components/metaStackedShellLayout.ts",
       "target": "file:src/renderer/components/metaStackedShellLayout.test.ts",
@@ -192205,6 +192515,12 @@
       "kind": "tested_by"
     },
     {
+      "id": "tested_by:src/renderer/copy/memoryHelpNoteCopy.ts->file:src/renderer/components/memoryHelpNote.test.ts",
+      "source": "file:src/renderer/copy/memoryHelpNoteCopy.ts",
+      "target": "file:src/renderer/components/memoryHelpNote.test.ts",
+      "kind": "tested_by"
+    },
+    {
       "id": "tested_by:src/renderer/copy/mismatchFloater.ts->file:src/renderer/copy/mismatchFloater.test.ts",
       "source": "file:src/renderer/copy/mismatchFloater.ts",
       "target": "file:src/renderer/copy/mismatchFloater.test.ts",
@@ -192988,6 +193304,12 @@
       "id": "tested_by:src/renderer/store/savePreferenceExecutor.ts->file:src/renderer/store/savePreferenceExecutor.test.ts",
       "source": "file:src/renderer/store/savePreferenceExecutor.ts",
       "target": "file:src/renderer/store/savePreferenceExecutor.test.ts",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:src/renderer/store/savePreferenceSurfaceState.ts->file:src/renderer/components/memoryHelpNote.test.ts",
+      "source": "file:src/renderer/store/savePreferenceSurfaceState.ts",
+      "target": "file:src/renderer/components/memoryHelpNote.test.ts",
       "kind": "tested_by"
     },
     {
@@ -194320,6 +194642,12 @@
       "id": "tested_by:src/shared/contracts.ts->file:src/renderer/components/MainMenuBackground.test.tsx",
       "source": "file:src/shared/contracts.ts",
       "target": "file:src/renderer/components/MainMenuBackground.test.tsx",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:src/shared/contracts.ts->file:src/renderer/components/memoryHelpNote.test.ts",
+      "source": "file:src/shared/contracts.ts",
+      "target": "file:src/renderer/components/memoryHelpNote.test.ts",
       "kind": "tested_by"
     },
     {
@@ -200332,6 +200660,12 @@
       "id": "tested_by:src/shared/save-data.ts->file:src/renderer/components/MainMenuSaveFailureNotice.test.tsx",
       "source": "file:src/shared/save-data.ts",
       "target": "file:src/renderer/components/MainMenuSaveFailureNotice.test.tsx",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:src/shared/save-data.ts->file:src/renderer/components/memoryHelpNote.test.ts",
+      "source": "file:src/shared/save-data.ts",
+      "target": "file:src/renderer/components/memoryHelpNote.test.ts",
       "kind": "tested_by"
     },
     {
