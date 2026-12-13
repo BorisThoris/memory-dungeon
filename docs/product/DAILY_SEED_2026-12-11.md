@@ -33,7 +33,8 @@ Code: `src/shared/daily-seed.ts` (the rules), `runStartState.ts` (the start), `r
   - The results screen reads the board again when the upload's rank comes back, so the player's own row is there.
   - An empty day says "No one has posted today's descent yet"; an empty Friends tab says so too.
   - **Without Steam** (browser, Play, itch, no client): one quiet line, "Today's leaderboard is on Steam." Never an
-    error, nothing waits on the network. **The demo** shows the locked entry with no board and reads none: the
+    error, nothing waits on the network. On a phone or a short landscape window entry II leaves the line out (they are never the
+    Steam build, and it pushed entries III and IV past the fold in `ui-fit-contract`); the results screen keeps it. **The demo** shows the locked entry with no board and reads none: the
     renderer does not ask (`readDailyBoard`) and main refuses (`enabled` is false in the demo flavour).
 
 ## Decisions

@@ -695,6 +695,17 @@
     grid-column: 2 / -1;
 }
 
+/*
+ * Phones and short landscape windows are never the Steam build: the quiet "on Steam" line (and its moment of
+ * reading) would only push entries III and IV past the fold there. The results screen still says it.
+ */
+@media (max-width: 560px), (max-height: 500px) {
+    .dailySeed .dailyBoard[data-state='off-steam'],
+    .dailySeed .dailyBoard[data-state='loading'] {
+        display: none;
+    }
+}
+
 @media (max-width: 560px) {
     .dailySeed {
         grid-template-columns: 2.2rem minmax(0, 1fr) auto;
