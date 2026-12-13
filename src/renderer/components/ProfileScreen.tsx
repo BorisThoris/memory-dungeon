@@ -22,14 +22,18 @@ import {
 import type { RunHistoryRecord } from '../../shared/contracts';
 import { normalizeRunHistory } from '../../shared/run-history-log';
 import { getModeRecords, type ModeRecord } from '../../shared/mode-records';
+import { getRunTrends, type RunTrendSeries } from '../../shared/run-trends';
 import {
     formatRunHistoryDate,
+    formatRunTrendValue,
     MODE_RECORDS_COPY,
     PROFILE_LEDGER_COPY,
     PROFILE_LEDGER_VIEWS,
     RUN_HISTORY_COPY,
+    RUN_TRENDS_COPY,
     type ProfileLedgerView
 } from '../copy/runHistory';
+import RunTrendSparkline from './RunTrendSparkline';
 import { useCopyToClipboard } from '../hooks/useCopyToClipboard';
 import { useViewportSize } from '../hooks/useViewportSize';
 import { FittedGrid, MetaShell, UiButton } from '../ui';
@@ -42,8 +46,9 @@ import styles from './ProfileScreen.module.css';
  * lane map, impact grid and save-trust ledger restated the archive and the settings page, and are
  * gone.
  *
- * The ledger below the tier rail is one paged region with three tabs — what the player is
- * part-way through, their recent runs, and their record in each mode. Three stacked lists could
+ * The ledger below the tier rail is one paged region with four tabs — what the player is
+ * part-way through, their recent runs, their record in each mode, and those runs over time
+ * (`run-trends.ts`: floor, score, match rate and best chain, oldest to newest). Three stacked lists could
  * not fit: with a full run history, thirteen rows sat past the bottom edge with nothing able to
  * scroll them into view. It is also the first screen to show the daily archive and the quest
  * campaign at all — both were tracked in the save with nothing rendering them, so a player's
@@ -78,6 +83,9 @@ const ProfileScreen = () => {
      */
     const bestRecordedScore = runHistory.reduce((best, entry) => Math.max(best, entry.totalScore), 0);
     const modeRecords = getModeRecords(runHistory);
+    // Your runs over time (`run-trends.ts`): the same history, oldest first, practice left out.
+    const runTrends = getRunTrends(runHistory);
+    const trendSeries = runTrends.runs > 0 ? runTrends.series : [];
     // Voluntary replay (R13): how many finished runs were followed by another, beside the runs themselves.
     const replayRecord = summarizeReplayRecord(saveData.playerStats?.replayRecord);
     // Today's descent (`daily-seed.ts`): the days played, the best and the days in a row, as an observation only.
@@ -91,6 +99,8 @@ const ProfileScreen = () => {
     // two lines need about 72px.
     const { height: viewportHeight } = useViewportSize();
     const progressRowHeight = viewportHeight > 0 && viewportHeight <= 480 ? 72 : 104;
+    // A trend card is a name, a 36px chart and two lines; sideways on a phone the chart thins to 22px.
+    const trendRowHeight = viewportHeight > 0 && viewportHeight <= 480 ? 92 : 124;
 
     return (
         <MetaShell
@@ -136,6 +146,14 @@ const ProfileScreen = () => {
                     {ledgerView === 'runs' && replayRecord.runsEnded > 0 ? (
                         <span className={styles.ledgerNote} data-testid="profile-replay-record">
                             {RUN_HISTORY_COPY.replayed(replayRecord.replays, replayRecord.runsEnded)}
+                        </span>
+                    ) : null}
+                    {ledgerView === 'trends' && runTrends.runs > 0 ? (
+                        <span className={styles.ledgerNote} data-testid="profile-run-trends-count">
+                            {RUN_TRENDS_COPY.runs(runTrends.runs)}
+                            {runTrends.practiceExcluded > 0
+                                ? ` · ${RUN_TRENDS_COPY.practiceExcluded(runTrends.practiceExcluded)}`
+                                : ''}
                         </span>
                     ) : null}
                     {ledgerView === 'runs' && dailyRecord.daysPlayed > 0 ? (
@@ -184,6 +202,66 @@ const ProfileScreen = () => {
                         resetKey="progress"
                         rowHeight={progressRowHeight}
                         testId="profile-progress-grid"
+                    />
+                ) : ledgerView === 'trends' ? (
+                    <FittedGrid
+                        ariaLabel={RUN_TRENDS_COPY.label}
+                        emptyState={RUN_TRENDS_COPY.empty}
+                        items={trendSeries}
+                        itemNoun="trends"
+                        keyForItem={(series) => series.metric}
+                        minColumnWidth={240}
+                        renderItem={(series: RunTrendSeries) => {
+                            const format = (value: number): string => formatRunTrendValue(series.metric, value);
+                            const title = RUN_TRENDS_COPY.title[series.metric];
+                            return (
+                                <article
+                                    className={styles.trendCard}
+                                    data-metric={series.metric}
+                                    data-testid={`profile-run-trend-${series.metric}`}
+                                >
+                                    <div className={styles.ledgerCardTop}>
+                                        <strong className={styles.historyMode}>{title}</strong>
+                                        <span className={styles.trendHint}>{RUN_TRENDS_COPY.hint[series.metric]}</span>
+                                    </div>
+                                    {series.known === 0 ? (
+                                        <span className={styles.historyDate}>{RUN_TRENDS_COPY.notRecorded}</span>
+                                    ) : (
+                                        <>
+                                            <RunTrendSparkline
+                                                ariaLabel={RUN_TRENDS_COPY.chartAriaLabel(
+                                                    title,
+                                                    series.points
+                                                        .map((value) => (value === null ? RUN_TRENDS_COPY.notRecordedValue : format(value)))
+                                                        .join(', ')
+                                                )}
+                                                points={series.points}
+                                                testId={`profile-run-trend-chart-${series.metric}`}
+                                            />
+                                            <span className={styles.historyResult}>
+                                                {RUN_TRENDS_COPY.stats(
+                                                    format(series.latest ?? 0),
+                                                    format(series.average ?? 0),
+                                                    format(series.best ?? 0)
+                                                )}
+                                            </span>
+                                            <span className={styles.historyDate} data-testid={`profile-run-trend-compare-${series.metric}`}>
+                                                {series.comparison
+                                                    ? RUN_TRENDS_COPY.comparison(
+                                                          series.comparison.size,
+                                                          format(series.comparison.recentAverage),
+                                                          format(series.comparison.earlierAverage)
+                                                      )
+                                                    : RUN_TRENDS_COPY.noComparison}
+                                            </span>
+                                        </>
+                                    )}
+                                </article>
+                            );
+                        }}
+                        resetKey="trends"
+                        rowHeight={trendRowHeight}
+                        testId="profile-run-trends"
                     />
                 ) : ledgerView === 'records' ? (
                     <FittedGrid

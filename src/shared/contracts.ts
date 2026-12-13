@@ -1539,6 +1539,12 @@ export interface RunHistoryRecord {
     readonly strongestReaction?: number;
     /** Played with pair-distance hints on; absent on unaided and older rows. */
     readonly assisted?: boolean;
+    /**
+     * Turns that matched and turns that missed (`SessionStats.matchesFound`, `mismatches`), for the
+     * Profile's match rate over time (`run-trends.ts`). Absent on rows from before 2026-12-13.
+     */
+    readonly matchesFound?: number;
+    readonly mismatches?: number;
 }
 
 export interface SaveData {

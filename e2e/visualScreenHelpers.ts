@@ -190,7 +190,11 @@ export const buildPopulatedProfileSaveJson = (reduceMotion = true): string => {
         highestLevel: 3 + (index % 11),
         totalScore: 1200 + index * 137,
         endedAtIso: new Date(Date.UTC(2026, 7, 1 + index, 12, 30)).toISOString(),
-        shareKey: `md1:classic:3:${420000 + index}`
+        shareKey: `md1:classic:3:${420000 + index}`,
+        // The trend tab's match rate and best chain (`run-trends.ts`): uneven, so its lines are not flat.
+        matchesFound: 24 + ((index * 7) % 13),
+        mismatches: 8 + ((index * 5) % 9),
+        bestChain: 2 + ((index * 3) % 8)
     }));
     return JSON.stringify({
         schemaVersion: SAVE_SCHEMA_VERSION,

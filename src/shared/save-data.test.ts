@@ -535,10 +535,12 @@ describe('save normalization', () => {
     it('documents which persisted fields require save migrations', () => {
         const policies = getSaveFieldPolicies();
 
-        expect(SAVE_FIELD_POLICY_VERSION).toBe('save-224-v16');
+        expect(SAVE_FIELD_POLICY_VERSION).toBe('save-224-v17');
         expect(policies.map((policy) => policy.field)).toEqual([
             'runHistory',
             'runHistory.shareKey',
+            'runHistory.matchesFound',
+            'runHistory.mismatches',
             'lastRunSummary.runSeed',
             'lastRunSummary.runRulesVersion',
             'lastRunSummary.runEndReason',
