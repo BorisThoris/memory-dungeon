@@ -3,13 +3,13 @@
   "generator": "scripts/ai-repo-model.mjs",
   "repository": {
     "name": "memory-dungeon",
-    "trackedFileCount": 3896,
-    "codeFileCount": 1679,
-    "exportedSymbolCount": 5522,
+    "trackedFileCount": 3901,
+    "codeFileCount": 1683,
+    "exportedSymbolCount": 5531,
     "contentItemCount": 16,
     "mechanicCount": 111,
     "stateFieldCount": 188,
-    "relationshipCount": 15797
+    "relationshipCount": 15827
   },
   "inventory": [
     {
@@ -1359,8 +1359,8 @@
     {
       "path": "docs/product/COMPETITOR_GAPS_2026-12-08.md",
       "category": "documentation",
-      "bytes": 23230,
-      "sha256": "732b3a82c40c6cda63896b5aca774001b8fb10a9a33e503402c25bc1adace15f"
+      "bytes": 23900,
+      "sha256": "220751b85a4fb2b0abe97ccf9b95c645c39c387789dfa25cae4d73d153ffc639"
     },
     {
       "path": "docs/product/COMPETITOR_REFRESH_2026-12-10.md",
@@ -1377,8 +1377,8 @@
     {
       "path": "docs/product/DAILY_SEED_2026-12-11.md",
       "category": "documentation",
-      "bytes": 9342,
-      "sha256": "892b9801a075c2a22a417553177ec10e05766a0e4734b30878022ce5be33ab37"
+      "bytes": 12114,
+      "sha256": "89acc69b67f8cfc4abf099f32e4dabea26c1be8de20005f2a8f18f0426ff4256"
     },
     {
       "path": "docs/product/MARKET_REVIEW_2026-11-27.md",
@@ -2698,7 +2698,7 @@
       "path": "docs/system-diagrams/README.md",
       "category": "documentation",
       "bytes": 33564,
-      "sha256": "e748702c097bbe9c36e09aee0f732635101fe4b5f5a9a0c08c59832bd76ef0f9"
+      "sha256": "689eadfcc8c2b39f7fd8877ff462f48a36678a932a4f1b689d062f55c0433245"
     },
     {
       "path": "docs/THESIS_THE_ADDICTIVE_LOOP.md",
@@ -4173,8 +4173,8 @@
     {
       "path": "e2e/daily-seed.spec.ts",
       "category": "test",
-      "bytes": 6475,
-      "sha256": "73d205a17cdcad87bda1ebe1af62cd74841f3e652636183b8e521cc2eecdbe2f"
+      "bytes": 9946,
+      "sha256": "c90062c5b9ea33613fc7deebcabf2cf7824b4a601ebc2575f0d065914f17efa0"
     },
     {
       "path": "e2e/deck-controller-reach.spec.ts",
@@ -4191,8 +4191,8 @@
     {
       "path": "e2e/demo-flavour.spec.ts",
       "category": "test",
-      "bytes": 9330,
-      "sha256": "0dfe92d5e17cef93e4ebfeff7e69bef702cccacd5847fcd575ab229e3a2cbe7f"
+      "bytes": 9517,
+      "sha256": "ef3adbf8f1a112ffeb070033870e2490a74cf830c1a9b5e813761f297345bfa8"
     },
     {
       "path": "e2e/demo-readiness.spec.ts",
@@ -5883,8 +5883,8 @@
     {
       "path": "scripts/i18n/sources.json",
       "category": "script",
-      "bytes": 266039,
-      "sha256": "63fb2236c2fa07826f06fa78059bf54ccd70f5f579052d85febd329808d7a3fe"
+      "bytes": 266413,
+      "sha256": "31bd0d63ff1b8f6ddc58ae65b627883fb71056ef4dfc4d839746804e885db860"
     },
     {
       "path": "scripts/mechanic-accountability.ts",
@@ -6537,44 +6537,44 @@
     {
       "path": "src/locales/de.json",
       "category": "source",
-      "bytes": 423874,
-      "sha256": "fbbf22f837032e1a50f57202b09061194eb7b21d40513b0c1ede9ed7a4cd956b"
+      "bytes": 424422,
+      "sha256": "557bd37552d002e7e8367f55ef1676548cd2fdcf2d9dadd0d381cbdda11818c3"
     },
     {
       "path": "src/locales/en.json",
       "category": "source",
-      "bytes": 390789,
-      "sha256": "04564ede47f33e468e757a104ee1ae6bee29ae4cc5921f0464c2aa886a100749"
+      "bytes": 391299,
+      "sha256": "ad482cef3dc62242e009f03876d846905083004e55ae8834b10cfb60496791d9"
     },
     {
       "path": "src/locales/es.json",
       "category": "source",
-      "bytes": 426194,
-      "sha256": "a0582c3d00679fd77a869b3506d018d4936f80f26e27987b39b60b75ab772c90"
+      "bytes": 426727,
+      "sha256": "76776f0049c2a4f4341549df8094283fe6cb5e3d2e6a3c28a5ecdeeb2d90397e"
     },
     {
       "path": "src/locales/fr.json",
       "category": "source",
-      "bytes": 435586,
-      "sha256": "45eb63c42cc1cab382460ea3edd1afa1ea26b7f9608f5c04923cdf1d6ffdfe99"
+      "bytes": 436127,
+      "sha256": "b2101793577a1b158fc6573df8bad5e6bfb7230f12d94993cf0b5722d41eac1b"
     },
     {
       "path": "src/locales/pt-BR.json",
       "category": "source",
-      "bytes": 424208,
-      "sha256": "a790ef93d4363f11290da86a7d40c94b4cad4a0c28b958111dab99907f00a208"
+      "bytes": 424748,
+      "sha256": "b0d45213124a8f7cbde6df7bbe3079d34922b3ac1308d7aa293b2cf808c75cf7"
     },
     {
       "path": "src/locales/ru.json",
       "category": "source",
-      "bytes": 563837,
-      "sha256": "35a6ac504fac11fdf17e662c5add68749c74ce82e139d8b243e4f62a1e750026"
+      "bytes": 564568,
+      "sha256": "b161a73be266391f6c0ec9f88e05754fd600ad0337687f08007914c152f12f0f"
     },
     {
       "path": "src/locales/zh-Hans.json",
       "category": "source",
-      "bytes": 388335,
-      "sha256": "acffae9abb129d9984fa02540b1534c2ee9f332c95950b575c299600d25b87f4"
+      "bytes": 388854,
+      "sha256": "8ba0472410ae276f8bd5f3877dbd131ba8d8958b4de0f39a452068e4ef0eaf61"
     },
     {
       "path": "src/main/app-protocol.test.ts",
@@ -6657,14 +6657,14 @@
     {
       "path": "src/main/ipc.test.ts",
       "category": "test",
-      "bytes": 19184,
-      "sha256": "3d5b7a8e52fa54992f988b7668c239165d2aefa04350c8706bac473e36214bea"
+      "bytes": 20363,
+      "sha256": "1c09baaa778bb23b07fd902688147050ef3e1fd1e6a8215bc18aa1b1945b1aeb"
     },
     {
       "path": "src/main/ipc.ts",
       "category": "source",
-      "bytes": 16442,
-      "sha256": "6100b1d67588c3f8fd8c84e1bcac41872201a401904deb10a9a28f3ca084cd2a"
+      "bytes": 17364,
+      "sha256": "9f458c11abf2c11a93bc9be5268a47b6a50b040ae056943f80ea94a6d4632cd5"
     },
     {
       "path": "src/main/persistence-write-error.test.ts",
@@ -6771,20 +6771,20 @@
     {
       "path": "src/main/steam-leaderboards.ts",
       "category": "source",
-      "bytes": 10327,
-      "sha256": "58346e7cec7f4ff127707727bd43a9e9329abef011911333bed8f4082da16146"
+      "bytes": 14049,
+      "sha256": "f998b995e4ced74f45a338da29a6a2e566fc2f41868e1517cb3c753814b08be3"
     },
     {
       "path": "src/main/steam.test.ts",
       "category": "test",
-      "bytes": 25844,
-      "sha256": "02962de979cd28b92076adb28969d326e6c0d54d5571ed5141ed7da8b58ebf1b"
+      "bytes": 33383,
+      "sha256": "6df042db7a6d82ec284db174d56b1e116fa8b3b9b4d42f6060d035099239e8e6"
     },
     {
       "path": "src/main/steam.ts",
       "category": "source",
-      "bytes": 12428,
-      "sha256": "0ffbf4e067977510f850002c1fa7c7fa566a072c39e34d5a1f7131b82b0bed80"
+      "bytes": 12834,
+      "sha256": "be847cba4af8596d9f2a26939608b93cedcf4926862fabd5bfbb1f89ab401eea"
     },
     {
       "path": "src/main/window-bounds.test.ts",
@@ -7863,8 +7863,8 @@
     {
       "path": "src/preload/index.ts",
       "category": "source",
-      "bytes": 2180,
-      "sha256": "164721ae65761fe9b3831ffbd67cf55654dfb6f9811be6e9084eddae917dbfd9"
+      "bytes": 2317,
+      "sha256": "8f887cb0b29e550353b074d6648cbfa130ead8abbc3cc1ed1b1e587daa3ac641"
     },
     {
       "path": "src/renderer/a11y/focusables.test.ts",
@@ -12777,8 +12777,8 @@
     {
       "path": "src/renderer/components/ChooseYourPathScreen.module.css",
       "category": "source",
-      "bytes": 26204,
-      "sha256": "da06f0604c956fc7baa4130d86f86677943a460fb526e7a0e41f816ed22a2ec7"
+      "bytes": 26660,
+      "sha256": "4b4f9f8e29ffa4b031ab68fe15e4f429931e65151917c2d67c91e2cd3ed3a586"
     },
     {
       "path": "src/renderer/components/ChooseYourPathScreen.test.tsx",
@@ -12789,8 +12789,8 @@
     {
       "path": "src/renderer/components/ChooseYourPathScreen.tsx",
       "category": "source",
-      "bytes": 44349,
-      "sha256": "e91c6d409a545500a81bf98abd184d34cf7258f2e38fe2c0260ed2f4adb82223"
+      "bytes": 44664,
+      "sha256": "e519d0b5fc3a1adc1250924ef39fdc7e405fd0b75ebe4754a146df65ae6ba888"
     },
     {
       "path": "src/renderer/components/CodexScreen.module.css",
@@ -12875,6 +12875,24 @@
       "category": "test",
       "bytes": 15138,
       "sha256": "4d72f806661edd3ee4c75500a38255ebe4f02a87c79be8fec1b5d6ef7b9f73dc"
+    },
+    {
+      "path": "src/renderer/components/DailyBoard.module.css",
+      "category": "source",
+      "bytes": 2824,
+      "sha256": "efdf7ed391d206d97a424679607ad09a86780fb324ec2d6d82e35d9db1b3dc6a"
+    },
+    {
+      "path": "src/renderer/components/DailyBoard.test.tsx",
+      "category": "test",
+      "bytes": 3471,
+      "sha256": "f63197c6a88cba73471ca9083997111a9c20ec2a32a2e2bff35f7432e7c7958f"
+    },
+    {
+      "path": "src/renderer/components/DailyBoard.tsx",
+      "category": "source",
+      "bytes": 4568,
+      "sha256": "f4c2e2b7bbd410d050492c9b3e3050952d06d270c2c4206b18f14cbfe34a02b3"
     },
     {
       "path": "src/renderer/components/DescentMap.module.css",
@@ -13161,8 +13179,8 @@
     {
       "path": "src/renderer/components/GameOverScreen.tsx",
       "category": "source",
-      "bytes": 31687,
-      "sha256": "c63de77f6e28c6cbd370971be9b61690debe71e722b80ba4315bf89d56aa7423"
+      "bytes": 32324,
+      "sha256": "c4ae35dbf7ec0cb8bece9b568001495053e448561c935996564512b74c32df47"
     },
     {
       "path": "src/renderer/components/GamepadGlyph.module.css",
@@ -15477,8 +15495,8 @@
     {
       "path": "src/renderer/copy/dailySeedCopy.ts",
       "category": "source",
-      "bytes": 2944,
-      "sha256": "d1599564313d52cc39608d8e0483d87c687173dfd8deac0482eb1f60d7665568"
+      "bytes": 3755,
+      "sha256": "ae38c5864ed9f6dd0bea6ae7576bc1b9230bdb76c778f168439da6e2eb7ae60f"
     },
     {
       "path": "src/renderer/copy/diagnosticsSettings.ts",
@@ -15873,8 +15891,8 @@
     {
       "path": "src/renderer/desktop-client.ts",
       "category": "source",
-      "bytes": 8252,
-      "sha256": "6e87bd03bb9ee7424de284393c4becf097079320baf56a4378d37b951936bd96"
+      "bytes": 8439,
+      "sha256": "520287a027f5eabaa58191e81a72f02f4982d19e7c794a466345fabcd505f5bf"
     },
     {
       "path": "src/renderer/desktop.d.ts",
@@ -16475,6 +16493,18 @@
       "category": "source",
       "bytes": 4138,
       "sha256": "3ada355ee67e24a33349bb3b7fad878f086601625eecb8ea841f645e2c930f1f"
+    },
+    {
+      "path": "src/renderer/records/dailyBoard.test.ts",
+      "category": "test",
+      "bytes": 4306,
+      "sha256": "5c67b6c4767e86604a05d82879853da4d1d37f5191168207028a3dd9d12612df"
+    },
+    {
+      "path": "src/renderer/records/dailyBoard.ts",
+      "category": "source",
+      "bytes": 3224,
+      "sha256": "3c4d2cb9f822cb49dc4f05399d863c1b318c71e0781d421fbc93d41bf002819f"
     },
     {
       "path": "src/renderer/records/globalRecord.test.ts",
@@ -17919,8 +17949,8 @@
     {
       "path": "src/shared/contracts.ts",
       "category": "source",
-      "bytes": 89697,
-      "sha256": "3d316f4fcead970ebeca68490a95fd5bc00d3c5316ba6e0942d410a80bc88bc7"
+      "bytes": 90900,
+      "sha256": "c6a2cacd7b5deea662afa5471f182308abb606cf54888cefef58a2a5fcd8f870"
     },
     {
       "path": "src/shared/control-label-ambiguity.test.ts",
@@ -18825,8 +18855,8 @@
     {
       "path": "src/shared/ipc-channels.ts",
       "category": "source",
-      "bytes": 3280,
-      "sha256": "165ab1216c79de1aaf845dab5598eb89ab5415a6043c63f220f0b6ee56c7e282"
+      "bytes": 3463,
+      "sha256": "717d49037d14a9f4ea980e6e2bae2bf4afd2942e946f3c8b96fe8dce593825b3"
     },
     {
       "path": "src/shared/keeper-rules.test.ts",
@@ -20433,8 +20463,8 @@
     {
       "path": "src/shared/steam-leaderboards.ts",
       "category": "source",
-      "bytes": 6355,
-      "sha256": "e8b18628943b6eeb58aaf971df6abc930f75ce989e6c71459407e05f46851a86"
+      "bytes": 6896,
+      "sha256": "dfe6e13c05308a9210bb0c933d98827253ab21d40362d63a3704756c82030b78"
     },
     {
       "path": "src/shared/steam-partner-config.test.ts",
@@ -23624,7 +23654,7 @@
       "path": "src/main/ipc.test.ts",
       "layer": "main",
       "role": "test",
-      "lineCount": 404,
+      "lineCount": 422,
       "imports": [
         "file:src/main/ipc.ts",
         "file:src/main/persistence.ts",
@@ -23641,7 +23671,7 @@
       "path": "src/main/ipc.ts",
       "layer": "main",
       "role": "production",
-      "lineCount": 367,
+      "lineCount": 393,
       "imports": [
         "file:src/main/persistence.ts",
         "file:src/main/steam.ts",
@@ -23932,7 +23962,7 @@
       "path": "src/main/steam-leaderboards.ts",
       "layer": "main",
       "role": "production",
-      "lineCount": 230,
+      "lineCount": 287,
       "imports": [
         "file:src/shared/contracts.ts",
         "file:src/shared/daily-seed.ts",
@@ -23953,7 +23983,7 @@
       "path": "src/main/steam.test.ts",
       "layer": "main",
       "role": "test",
-      "lineCount": 542,
+      "lineCount": 681,
       "imports": [
         "file:src/main/steam.ts"
       ],
@@ -23965,7 +23995,7 @@
       "path": "src/main/steam.ts",
       "layer": "main",
       "role": "production",
-      "lineCount": 273,
+      "lineCount": 278,
       "imports": [
         "file:src/main/steam-app-id.ts",
         "file:src/main/steam-leaderboards.ts",
@@ -26855,7 +26885,7 @@
       "path": "src/preload/index.ts",
       "layer": "preload",
       "role": "production",
-      "lineCount": 32,
+      "lineCount": 33,
       "imports": [
         "file:src/shared/automation-seam.ts",
         "file:src/shared/contracts.ts",
@@ -29890,11 +29920,12 @@
       "path": "src/renderer/components/ChooseYourPathScreen.tsx",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 791,
+      "lineCount": 794,
       "imports": [
         "file:src/renderer/assets/ui/index.ts",
         "file:src/renderer/assets/ui/modeArt.ts",
         "file:src/renderer/audio/uiSfx.ts",
+        "file:src/renderer/components/DailyBoard.tsx",
         "file:src/renderer/components/OverlayModal.tsx",
         "file:src/renderer/components/PortalScene.tsx",
         "file:src/renderer/components/StoreRelicArt.tsx",
@@ -30152,6 +30183,42 @@
       ],
       "exports": [],
       "testedBy": []
+    },
+    {
+      "id": "file:src/renderer/components/DailyBoard.test.tsx",
+      "path": "src/renderer/components/DailyBoard.test.tsx",
+      "layer": "renderer",
+      "role": "test",
+      "lineCount": 58,
+      "imports": [
+        "file:src/renderer/components/DailyBoard.tsx",
+        "file:src/renderer/desktop-client.ts",
+        "file:src/shared/contracts.ts"
+      ],
+      "exports": [],
+      "testedBy": []
+    },
+    {
+      "id": "file:src/renderer/components/DailyBoard.tsx",
+      "path": "src/renderer/components/DailyBoard.tsx",
+      "layer": "renderer",
+      "role": "production",
+      "lineCount": 99,
+      "imports": [
+        "file:src/renderer/copy/dailySeedCopy.ts",
+        "file:src/renderer/copy/screenCopy.ts",
+        "file:src/renderer/desktop-client.ts",
+        "file:src/renderer/records/dailyBoard.ts",
+        "file:src/shared/content-lock-state.ts",
+        "file:src/shared/contracts.ts"
+      ],
+      "exports": [
+        "symbol:src/renderer/components/DailyBoard.tsx#DailyBoard",
+        "symbol:src/renderer/components/DailyBoard.tsx#default"
+      ],
+      "testedBy": [
+        "file:src/renderer/components/DailyBoard.test.tsx"
+      ]
     },
     {
       "id": "file:src/renderer/components/DescentMap.tsx",
@@ -30861,11 +30928,12 @@
       "path": "src/renderer/components/GameOverScreen.tsx",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 583,
+      "lineCount": 593,
       "imports": [
         "file:src/renderer/audio/gameSfx.ts",
         "file:src/renderer/audio/uiSfx.ts",
         "file:src/renderer/components/CathedralScene.tsx",
+        "file:src/renderer/components/DailyBoard.tsx",
         "file:src/renderer/components/GlobalRecord.tsx",
         "file:src/renderer/components/MainMenuBackground.tsx",
         "file:src/renderer/components/RunEndCinematic.tsx",
@@ -37863,7 +37931,7 @@
       "path": "src/renderer/copy/dailySeedCopy.ts",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 49,
+      "lineCount": 58,
       "imports": [
         "file:src/shared/daily-seed.ts",
         "file:src/shared/i18n.ts"
@@ -38985,7 +39053,7 @@
       "path": "src/renderer/desktop-client.ts",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 206,
+      "lineCount": 210,
       "imports": [
         "file:src/shared/contracts.ts",
         "file:src/shared/save-data.ts"
@@ -38998,6 +39066,7 @@
       ],
       "testedBy": [
         "file:src/renderer/App.test.tsx",
+        "file:src/renderer/components/DailyBoard.test.tsx",
         "file:src/renderer/components/GlobalRecord.test.tsx",
         "file:src/renderer/hooks/useRichPresence.test.ts",
         "file:src/renderer/store/achievementPersistence.test.ts",
@@ -40523,6 +40592,41 @@
       ],
       "testedBy": [
         "file:src/renderer/rateGame.test.ts"
+      ]
+    },
+    {
+      "id": "file:src/renderer/records/dailyBoard.test.ts",
+      "path": "src/renderer/records/dailyBoard.test.ts",
+      "layer": "renderer",
+      "role": "test",
+      "lineCount": 73,
+      "imports": [
+        "file:src/renderer/records/dailyBoard.ts",
+        "file:src/shared/contracts.ts"
+      ],
+      "exports": [],
+      "testedBy": []
+    },
+    {
+      "id": "file:src/renderer/records/dailyBoard.ts",
+      "path": "src/renderer/records/dailyBoard.ts",
+      "layer": "renderer",
+      "role": "production",
+      "lineCount": 75,
+      "imports": [
+        "file:src/renderer/copy/dailySeedCopy.ts",
+        "file:src/renderer/copy/screenCopy.ts",
+        "file:src/shared/contracts.ts"
+      ],
+      "exports": [
+        "symbol:src/renderer/records/dailyBoard.ts#dailyBoardDisplay",
+        "symbol:src/renderer/records/dailyBoard.ts#DailyBoardDisplay",
+        "symbol:src/renderer/records/dailyBoard.ts#DailyBoardLine",
+        "symbol:src/renderer/records/dailyBoard.ts#DailyBoardTab",
+        "symbol:src/renderer/records/dailyBoard.ts#readDailyBoard"
+      ],
+      "testedBy": [
+        "file:src/renderer/records/dailyBoard.test.ts"
       ]
     },
     {
@@ -45093,7 +45197,7 @@
       "path": "src/shared/contracts.ts",
       "layer": "shared",
       "role": "production",
-      "lineCount": 1739,
+      "lineCount": 1762,
       "imports": [
         "file:src/shared/board-fold-rules.ts",
         "file:src/shared/elemental-loot-rules.ts",
@@ -45205,6 +45309,7 @@
         "symbol:src/shared/contracts.ts#SHIFTING_BOUNTY_MATCH_BONUS",
         "symbol:src/shared/contracts.ts#SHIFTING_WARD_MATCH_PENALTY",
         "symbol:src/shared/contracts.ts#SleepingPair",
+        "symbol:src/shared/contracts.ts#SteamDailyBoardView",
         "symbol:src/shared/contracts.ts#SteamDailyResult",
         "symbol:src/shared/contracts.ts#SteamDailyRun",
         "symbol:src/shared/contracts.ts#SteamLeaderboardId",
@@ -45245,6 +45350,7 @@
         "file:src/renderer/components/CollectionScreen.test.tsx",
         "file:src/renderer/components/colossusStoneLayout.test.ts",
         "file:src/renderer/components/colourClarity.test.ts",
+        "file:src/renderer/components/DailyBoard.test.tsx",
         "file:src/renderer/components/descentMapModel.test.ts",
         "file:src/renderer/components/elementScene.test.ts",
         "file:src/renderer/components/FloorClearBeat.test.tsx",
@@ -45298,6 +45404,7 @@
         "file:src/renderer/gameplay/relicTriggerFeedbackModel.test.ts",
         "file:src/renderer/hooks/useDistractionChannelTick.integration.test.tsx",
         "file:src/renderer/hooks/useHudPoliteLiveAnnouncement.test.ts",
+        "file:src/renderer/records/dailyBoard.test.ts",
         "file:src/renderer/saveTransfer.test.ts",
         "file:src/renderer/share/runShareCardModel.test.ts",
         "file:src/renderer/store/hydrationController.test.ts",
@@ -48934,7 +49041,7 @@
       "path": "src/shared/ipc-channels.ts",
       "layer": "shared",
       "role": "production",
-      "lineCount": 68,
+      "lineCount": 71,
       "imports": [
         "file:src/shared/contracts.ts"
       ],
@@ -55190,13 +55297,14 @@
       "path": "src/shared/steam-leaderboards.ts",
       "layer": "shared",
       "role": "production",
-      "lineCount": 125,
+      "lineCount": 135,
       "imports": [
         "file:src/shared/contracts.ts",
         "file:src/shared/daily-seed.ts"
       ],
       "exports": [
         "symbol:src/shared/steam-leaderboards.ts#isSteamLeaderboardId",
+        "symbol:src/shared/steam-leaderboards.ts#normalizeSteamDailyBoardRequest",
         "symbol:src/shared/steam-leaderboards.ts#normalizeSteamDailyRun",
         "symbol:src/shared/steam-leaderboards.ts#normalizeSteamLeaderboardRun",
         "symbol:src/shared/steam-leaderboards.ts#STEAM_LEADERBOARD_BY_ID",
@@ -57471,56 +57579,56 @@
       "name": "normalizeGamepadKeyboardRequest",
       "kind": "value",
       "file": "src/main/ipc.ts",
-      "line": 38,
-      "endLine": 51
+      "line": 44,
+      "endLine": 57
     },
     {
       "id": "symbol:src/main/ipc.ts#normalizeRunImageRequest",
       "name": "normalizeRunImageRequest",
       "kind": "value",
       "file": "src/main/ipc.ts",
-      "line": 75,
-      "endLine": 83
+      "line": 81,
+      "endLine": 89
     },
     {
       "id": "symbol:src/main/ipc.ts#registerIpcHandlers",
       "name": "registerIpcHandlers",
       "kind": "value",
       "file": "src/main/ipc.ts",
-      "line": 102,
-      "endLine": 366
+      "line": 108,
+      "endLine": 392
     },
     {
       "id": "symbol:src/main/ipc.ts#RendererErrorSink",
       "name": "RendererErrorSink",
       "kind": "interface",
       "file": "src/main/ipc.ts",
-      "line": 85,
-      "endLine": 90
+      "line": 91,
+      "endLine": 96
     },
     {
       "id": "symbol:src/main/ipc.ts#RUN_IMAGE_HEIGHT",
       "name": "RUN_IMAGE_HEIGHT",
       "kind": "value",
       "file": "src/main/ipc.ts",
-      "line": 55,
-      "endLine": 55
+      "line": 61,
+      "endLine": 61
     },
     {
       "id": "symbol:src/main/ipc.ts#RUN_IMAGE_MAX_BYTES",
       "name": "RUN_IMAGE_MAX_BYTES",
       "kind": "value",
       "file": "src/main/ipc.ts",
-      "line": 57,
-      "endLine": 57
+      "line": 63,
+      "endLine": 63
     },
     {
       "id": "symbol:src/main/ipc.ts#RUN_IMAGE_WIDTH",
       "name": "RUN_IMAGE_WIDTH",
       "kind": "value",
       "file": "src/main/ipc.ts",
-      "line": 54,
-      "endLine": 54
+      "line": 60,
+      "endLine": 60
     },
     {
       "id": "symbol:src/main/persistence.ts#PersistenceService",
@@ -57695,112 +57803,112 @@
       "name": "createSteamLeaderboards",
       "kind": "value",
       "file": "src/main/steam-leaderboards.ts",
-      "line": 93,
-      "endLine": 229
+      "line": 101,
+      "endLine": 286
     },
     {
       "id": "symbol:src/main/steam-leaderboards.ts#STEAM_LEADERBOARD_CACHE_MS",
       "name": "STEAM_LEADERBOARD_CACHE_MS",
       "kind": "value",
       "file": "src/main/steam-leaderboards.ts",
-      "line": 68,
-      "endLine": 68
+      "line": 70,
+      "endLine": 70
     },
     {
       "id": "symbol:src/main/steam-leaderboards.ts#SteamLeaderboardClient",
       "name": "SteamLeaderboardClient",
       "kind": "interface",
       "file": "src/main/steam-leaderboards.ts",
-      "line": 39,
-      "endLine": 55
+      "line": 40,
+      "endLine": 56
     },
     {
       "id": "symbol:src/main/steam-leaderboards.ts#SteamLeaderboardEntry",
       "name": "SteamLeaderboardEntry",
       "kind": "interface",
       "file": "src/main/steam-leaderboards.ts",
-      "line": 31,
-      "endLine": 36
+      "line": 32,
+      "endLine": 37
     },
     {
       "id": "symbol:src/main/steam-leaderboards.ts#SteamLeaderboards",
       "name": "SteamLeaderboards",
       "kind": "interface",
       "file": "src/main/steam-leaderboards.ts",
-      "line": 72,
-      "endLine": 83
+      "line": 74,
+      "endLine": 91
     },
     {
       "id": "symbol:src/main/steam-leaderboards.ts#SteamLeaderboardsOptions",
       "name": "SteamLeaderboardsOptions",
       "kind": "interface",
       "file": "src/main/steam-leaderboards.ts",
-      "line": 85,
-      "endLine": 91
+      "line": 93,
+      "endLine": 99
     },
     {
       "id": "symbol:src/main/steam.ts#createSteamAdapter",
       "name": "createSteamAdapter",
       "kind": "value",
       "file": "src/main/steam.ts",
-      "line": 166,
-      "endLine": 272
+      "line": 170,
+      "endLine": 277
     },
     {
       "id": "symbol:src/main/steam.ts#prepareSteamBeforeReady",
       "name": "prepareSteamBeforeReady",
       "kind": "value",
       "file": "src/main/steam.ts",
-      "line": 132,
-      "endLine": 155
+      "line": 136,
+      "endLine": 159
     },
     {
       "id": "symbol:src/main/steam.ts#STEAM_OVERLAY_EXTRA_SWITCHES",
       "name": "STEAM_OVERLAY_EXTRA_SWITCHES",
       "kind": "value",
       "file": "src/main/steam.ts",
-      "line": 119,
-      "endLine": 119
+      "line": 123,
+      "endLine": 123
     },
     {
       "id": "symbol:src/main/steam.ts#SteamAdapter",
       "name": "SteamAdapter",
       "kind": "interface",
       "file": "src/main/steam.ts",
-      "line": 36,
-      "endLine": 65
+      "line": 37,
+      "endLine": 68
     },
     {
       "id": "symbol:src/main/steam.ts#SteamAdapterOptions",
       "name": "SteamAdapterOptions",
       "kind": "interface",
       "file": "src/main/steam.ts",
-      "line": 85,
-      "endLine": 96
+      "line": 89,
+      "endLine": 100
     },
     {
       "id": "symbol:src/main/steam.ts#SteamBeforeReadyOptions",
       "name": "SteamBeforeReadyOptions",
       "kind": "interface",
       "file": "src/main/steam.ts",
-      "line": 104,
-      "endLine": 116
+      "line": 108,
+      "endLine": 120
     },
     {
       "id": "symbol:src/main/steam.ts#SteamBeforeReadyOutcome",
       "name": "SteamBeforeReadyOutcome",
       "kind": "type",
       "file": "src/main/steam.ts",
-      "line": 121,
-      "endLine": 121
+      "line": 125,
+      "endLine": 125
     },
     {
       "id": "symbol:src/main/steam.ts#SteamBootstrapApi",
       "name": "SteamBootstrapApi",
       "kind": "interface",
       "file": "src/main/steam.ts",
-      "line": 99,
-      "endLine": 102
+      "line": 103,
+      "endLine": 106
     },
     {
       "id": "symbol:src/main/window-bounds.ts#captureWindowState",
@@ -63287,8 +63395,8 @@
       "name": "default",
       "kind": "ExportAssignment",
       "file": "src/renderer/components/ChooseYourPathScreen.tsx",
-      "line": 790,
-      "endLine": 790
+      "line": 793,
+      "endLine": 793
     },
     {
       "id": "symbol:src/renderer/components/CodexScreen.tsx#default",
@@ -63433,6 +63541,22 @@
       "file": "src/renderer/components/colossusStoneLayout.ts",
       "line": 22,
       "endLine": 28
+    },
+    {
+      "id": "symbol:src/renderer/components/DailyBoard.tsx#DailyBoard",
+      "name": "DailyBoard",
+      "kind": "value",
+      "file": "src/renderer/components/DailyBoard.tsx",
+      "line": 30,
+      "endLine": 96
+    },
+    {
+      "id": "symbol:src/renderer/components/DailyBoard.tsx#default",
+      "name": "default",
+      "kind": "ExportAssignment",
+      "file": "src/renderer/components/DailyBoard.tsx",
+      "line": 98,
+      "endLine": 98
     },
     {
       "id": "symbol:src/renderer/components/DescentMap.tsx#DescentMap",
@@ -63895,8 +64019,8 @@
       "name": "default",
       "kind": "ExportAssignment",
       "file": "src/renderer/components/GameOverScreen.tsx",
-      "line": 582,
-      "endLine": 582
+      "line": 592,
+      "endLine": 592
     },
     {
       "id": "symbol:src/renderer/components/GamepadGlyph.tsx#GamepadGlyph",
@@ -71808,7 +71932,7 @@
       "kind": "value",
       "file": "src/renderer/copy/dailySeedCopy.ts",
       "line": 23,
-      "endLine": 48
+      "endLine": 57
     },
     {
       "id": "symbol:src/renderer/copy/dailySeedCopy.ts#dailyDateLabel",
@@ -73095,16 +73219,16 @@
       "name": "desktopClient",
       "kind": "value",
       "file": "src/renderer/desktop-client.ts",
-      "line": 199,
-      "endLine": 199
+      "line": 203,
+      "endLine": 203
     },
     {
       "id": "symbol:src/renderer/desktop-client.ts#hasDesktopBridge",
       "name": "hasDesktopBridge",
       "kind": "value",
       "file": "src/renderer/desktop-client.ts",
-      "line": 205,
-      "endLine": 205
+      "line": 209,
+      "endLine": 209
     },
     {
       "id": "symbol:src/renderer/desktop-client.ts#UNREADABLE_SAVE_KEY_PREFIX",
@@ -74569,6 +74693,46 @@
       "file": "src/renderer/rateGame.ts",
       "line": 90,
       "endLine": 91
+    },
+    {
+      "id": "symbol:src/renderer/records/dailyBoard.ts#dailyBoardDisplay",
+      "name": "dailyBoardDisplay",
+      "kind": "value",
+      "file": "src/renderer/records/dailyBoard.ts",
+      "line": 66,
+      "endLine": 74
+    },
+    {
+      "id": "symbol:src/renderer/records/dailyBoard.ts#DailyBoardDisplay",
+      "name": "DailyBoardDisplay",
+      "kind": "interface",
+      "file": "src/renderer/records/dailyBoard.ts",
+      "line": 45,
+      "endLine": 53
+    },
+    {
+      "id": "symbol:src/renderer/records/dailyBoard.ts#DailyBoardLine",
+      "name": "DailyBoardLine",
+      "kind": "interface",
+      "file": "src/renderer/records/dailyBoard.ts",
+      "line": 35,
+      "endLine": 43
+    },
+    {
+      "id": "symbol:src/renderer/records/dailyBoard.ts#DailyBoardTab",
+      "name": "DailyBoardTab",
+      "kind": "type",
+      "file": "src/renderer/records/dailyBoard.ts",
+      "line": 12,
+      "endLine": 12
+    },
+    {
+      "id": "symbol:src/renderer/records/dailyBoard.ts#readDailyBoard",
+      "name": "readDailyBoard",
+      "kind": "value",
+      "file": "src/renderer/records/dailyBoard.ts",
+      "line": 18,
+      "endLine": 33
     },
     {
       "id": "symbol:src/renderer/records/globalRecord.ts#fetchGlobalRecord",
@@ -80943,8 +81107,8 @@
       "name": "AchievementUnlockResult",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 1661,
-      "endLine": 1663
+      "line": 1679,
+      "endLine": 1681
     },
     {
       "id": "symbol:src/shared/contracts.ts#BoardPresentationMode",
@@ -81031,8 +81195,8 @@
       "name": "CrashReportSummary",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1669,
-      "endLine": 1674
+      "line": 1687,
+      "endLine": 1692
     },
     {
       "id": "symbol:src/shared/contracts.ts#CURSED_LAST_BONUS_SCORE",
@@ -81087,8 +81251,8 @@
       "name": "DesktopApi",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1687,
-      "endLine": 1735
+      "line": 1705,
+      "endLine": 1758
     },
     {
       "id": "symbol:src/shared/contracts.ts#DisplayMode",
@@ -81231,8 +81395,8 @@
       "name": "GamepadKeyboardRequest",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1651,
-      "endLine": 1658
+      "line": 1669,
+      "endLine": 1676
     },
     {
       "id": "symbol:src/shared/contracts.ts#GameplayCommandJournalEntry",
@@ -81559,16 +81723,16 @@
       "name": "RendererErrorKind",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 1677,
-      "endLine": 1677
+      "line": 1695,
+      "endLine": 1695
     },
     {
       "id": "symbol:src/shared/contracts.ts#RendererErrorReport",
       "name": "RendererErrorReport",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1680,
-      "endLine": 1685
+      "line": 1698,
+      "endLine": 1703
     },
     {
       "id": "symbol:src/shared/contracts.ts#ReplayEndEntryPersisted",
@@ -81647,8 +81811,8 @@
       "name": "RunImageSaveResult",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 1738,
-      "endLine": 1738
+      "line": 1761,
+      "endLine": 1761
     },
     {
       "id": "symbol:src/shared/contracts.ts#RunState",
@@ -81745,6 +81909,14 @@
       "file": "src/shared/contracts.ts",
       "line": 102,
       "endLine": 105
+    },
+    {
+      "id": "symbol:src/shared/contracts.ts#SteamDailyBoardView",
+      "name": "SteamDailyBoardView",
+      "kind": "interface",
+      "file": "src/shared/contracts.ts",
+      "line": 1651,
+      "endLine": 1663
     },
     {
       "id": "symbol:src/shared/contracts.ts#SteamDailyResult",
@@ -87143,8 +87315,8 @@
       "name": "DESKTOP_IPC_CHANNELS",
       "kind": "value",
       "file": "src/shared/ipc-channels.ts",
-      "line": 28,
-      "endLine": 46
+      "line": 29,
+      "endLine": 48
     },
     {
       "id": "symbol:src/shared/ipc-channels.ts#IPC_CHANNELS",
@@ -87152,15 +87324,15 @@
       "kind": "value",
       "file": "src/shared/ipc-channels.ts",
       "line": 7,
-      "endLine": 25
+      "endLine": 26
     },
     {
       "id": "symbol:src/shared/ipc-channels.ts#IPC_CHANNELS_LEGACY_DESKTOP",
       "name": "IPC_CHANNELS_LEGACY_DESKTOP",
       "kind": "value",
       "file": "src/shared/ipc-channels.ts",
-      "line": 49,
-      "endLine": 67
+      "line": 51,
+      "endLine": 70
     },
     {
       "id": "symbol:src/shared/keeper-rules.ts#applyKeeperTurn",
@@ -97931,6 +98103,14 @@
       "endLine": 38
     },
     {
+      "id": "symbol:src/shared/steam-leaderboards.ts#normalizeSteamDailyBoardRequest",
+      "name": "normalizeSteamDailyBoardRequest",
+      "kind": "value",
+      "file": "src/shared/steam-leaderboards.ts",
+      "line": 84,
+      "endLine": 88
+    },
+    {
       "id": "symbol:src/shared/steam-leaderboards.ts#normalizeSteamDailyRun",
       "name": "normalizeSteamDailyRun",
       "kind": "value",
@@ -97975,8 +98155,8 @@
       "name": "steamDailyDayOpen",
       "kind": "value",
       "file": "src/shared/steam-leaderboards.ts",
-      "line": 84,
-      "endLine": 88
+      "line": 94,
+      "endLine": 98
     },
     {
       "id": "symbol:src/shared/steam-leaderboards.ts#SteamLeaderboardDefinition",
@@ -97991,24 +98171,24 @@
       "name": "steamLeaderboardRow",
       "kind": "value",
       "file": "src/shared/steam-leaderboards.ts",
-      "line": 119,
-      "endLine": 124
+      "line": 129,
+      "endLine": 134
     },
     {
       "id": "symbol:src/shared/steam-leaderboards.ts#steamLeaderboardRunEligible",
       "name": "steamLeaderboardRunEligible",
       "kind": "value",
       "file": "src/shared/steam-leaderboards.ts",
-      "line": 96,
-      "endLine": 103
+      "line": 106,
+      "endLine": 113
     },
     {
       "id": "symbol:src/shared/steam-leaderboards.ts#steamLeaderboardScores",
       "name": "steamLeaderboardScores",
       "kind": "value",
       "file": "src/shared/steam-leaderboards.ts",
-      "line": 106,
-      "endLine": 116
+      "line": 116,
+      "endLine": 126
     },
     {
       "id": "symbol:src/shared/steam-rich-presence-tokens.ts#RICH_PRESENCE_TOKEN_TEXT",
@@ -104840,7 +105020,7 @@
         },
         {
           "path": "src/renderer/components/ChooseYourPathScreen.tsx",
-          "line": 40
+          "line": 41
         },
         {
           "path": "src/renderer/components/GameOverScreen.tsx",
@@ -106154,7 +106334,7 @@
         },
         {
           "path": "src/renderer/components/ChooseYourPathScreen.tsx",
-          "line": 691
+          "line": 694
         },
         {
           "path": "src/renderer/components/GameScreen.tsx",
@@ -114784,6 +114964,18 @@
       "kind": "exports"
     },
     {
+      "id": "exports:src/renderer/components/DailyBoard.tsx->symbol:src/renderer/components/DailyBoard.tsx#DailyBoard",
+      "source": "file:src/renderer/components/DailyBoard.tsx",
+      "target": "symbol:src/renderer/components/DailyBoard.tsx#DailyBoard",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/components/DailyBoard.tsx->symbol:src/renderer/components/DailyBoard.tsx#default",
+      "source": "file:src/renderer/components/DailyBoard.tsx",
+      "target": "symbol:src/renderer/components/DailyBoard.tsx#default",
+      "kind": "exports"
+    },
+    {
       "id": "exports:src/renderer/components/DescentMap.tsx->symbol:src/renderer/components/DescentMap.tsx#DescentMap",
       "source": "file:src/renderer/components/DescentMap.tsx",
       "target": "symbol:src/renderer/components/DescentMap.tsx#DescentMap",
@@ -123136,6 +123328,36 @@
       "kind": "exports"
     },
     {
+      "id": "exports:src/renderer/records/dailyBoard.ts->symbol:src/renderer/records/dailyBoard.ts#dailyBoardDisplay",
+      "source": "file:src/renderer/records/dailyBoard.ts",
+      "target": "symbol:src/renderer/records/dailyBoard.ts#dailyBoardDisplay",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/records/dailyBoard.ts->symbol:src/renderer/records/dailyBoard.ts#DailyBoardDisplay",
+      "source": "file:src/renderer/records/dailyBoard.ts",
+      "target": "symbol:src/renderer/records/dailyBoard.ts#DailyBoardDisplay",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/records/dailyBoard.ts->symbol:src/renderer/records/dailyBoard.ts#DailyBoardLine",
+      "source": "file:src/renderer/records/dailyBoard.ts",
+      "target": "symbol:src/renderer/records/dailyBoard.ts#DailyBoardLine",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/records/dailyBoard.ts->symbol:src/renderer/records/dailyBoard.ts#DailyBoardTab",
+      "source": "file:src/renderer/records/dailyBoard.ts",
+      "target": "symbol:src/renderer/records/dailyBoard.ts#DailyBoardTab",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/records/dailyBoard.ts->symbol:src/renderer/records/dailyBoard.ts#readDailyBoard",
+      "source": "file:src/renderer/records/dailyBoard.ts",
+      "target": "symbol:src/renderer/records/dailyBoard.ts#readDailyBoard",
+      "kind": "exports"
+    },
+    {
       "id": "exports:src/renderer/records/globalRecord.ts->symbol:src/renderer/records/globalRecord.ts#fetchGlobalRecord",
       "source": "file:src/renderer/records/globalRecord.ts",
       "target": "symbol:src/renderer/records/globalRecord.ts#fetchGlobalRecord",
@@ -128515,6 +128737,12 @@
       "id": "exports:src/shared/contracts.ts->symbol:src/shared/contracts.ts#SleepingPair",
       "source": "file:src/shared/contracts.ts",
       "target": "symbol:src/shared/contracts.ts#SleepingPair",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/contracts.ts->symbol:src/shared/contracts.ts#SteamDailyBoardView",
+      "source": "file:src/shared/contracts.ts",
+      "target": "symbol:src/shared/contracts.ts#SteamDailyBoardView",
       "kind": "exports"
     },
     {
@@ -140656,6 +140884,12 @@
       "kind": "exports"
     },
     {
+      "id": "exports:src/shared/steam-leaderboards.ts->symbol:src/shared/steam-leaderboards.ts#normalizeSteamDailyBoardRequest",
+      "source": "file:src/shared/steam-leaderboards.ts",
+      "target": "symbol:src/shared/steam-leaderboards.ts#normalizeSteamDailyBoardRequest",
+      "kind": "exports"
+    },
+    {
       "id": "exports:src/shared/steam-leaderboards.ts->symbol:src/shared/steam-leaderboards.ts#normalizeSteamDailyRun",
       "source": "file:src/shared/steam-leaderboards.ts",
       "target": "symbol:src/shared/steam-leaderboards.ts#normalizeSteamDailyRun",
@@ -152275,6 +152509,12 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/renderer/components/ChooseYourPathScreen.tsx->src/renderer/components/DailyBoard.tsx",
+      "source": "file:src/renderer/components/ChooseYourPathScreen.tsx",
+      "target": "file:src/renderer/components/DailyBoard.tsx",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/renderer/components/ChooseYourPathScreen.tsx->src/renderer/components/OverlayModal.tsx",
       "source": "file:src/renderer/components/ChooseYourPathScreen.tsx",
       "target": "file:src/renderer/components/OverlayModal.tsx",
@@ -152848,6 +153088,60 @@
       "id": "imports:src/renderer/components/colourClarity.test.ts->src/shared/tile-trait-rules.ts",
       "source": "file:src/renderer/components/colourClarity.test.ts",
       "target": "file:src/shared/tile-trait-rules.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/DailyBoard.test.tsx->src/renderer/components/DailyBoard.tsx",
+      "source": "file:src/renderer/components/DailyBoard.test.tsx",
+      "target": "file:src/renderer/components/DailyBoard.tsx",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/DailyBoard.test.tsx->src/renderer/desktop-client.ts",
+      "source": "file:src/renderer/components/DailyBoard.test.tsx",
+      "target": "file:src/renderer/desktop-client.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/DailyBoard.test.tsx->src/shared/contracts.ts",
+      "source": "file:src/renderer/components/DailyBoard.test.tsx",
+      "target": "file:src/shared/contracts.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/DailyBoard.tsx->src/renderer/copy/dailySeedCopy.ts",
+      "source": "file:src/renderer/components/DailyBoard.tsx",
+      "target": "file:src/renderer/copy/dailySeedCopy.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/DailyBoard.tsx->src/renderer/copy/screenCopy.ts",
+      "source": "file:src/renderer/components/DailyBoard.tsx",
+      "target": "file:src/renderer/copy/screenCopy.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/DailyBoard.tsx->src/renderer/desktop-client.ts",
+      "source": "file:src/renderer/components/DailyBoard.tsx",
+      "target": "file:src/renderer/desktop-client.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/DailyBoard.tsx->src/renderer/records/dailyBoard.ts",
+      "source": "file:src/renderer/components/DailyBoard.tsx",
+      "target": "file:src/renderer/records/dailyBoard.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/DailyBoard.tsx->src/shared/content-lock-state.ts",
+      "source": "file:src/renderer/components/DailyBoard.tsx",
+      "target": "file:src/shared/content-lock-state.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/DailyBoard.tsx->src/shared/contracts.ts",
+      "source": "file:src/renderer/components/DailyBoard.tsx",
+      "target": "file:src/shared/contracts.ts",
       "kind": "imports"
     },
     {
@@ -153730,6 +154024,12 @@
       "id": "imports:src/renderer/components/GameOverScreen.tsx->src/renderer/components/CathedralScene.tsx",
       "source": "file:src/renderer/components/GameOverScreen.tsx",
       "target": "file:src/renderer/components/CathedralScene.tsx",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/GameOverScreen.tsx->src/renderer/components/DailyBoard.tsx",
+      "source": "file:src/renderer/components/GameOverScreen.tsx",
+      "target": "file:src/renderer/components/DailyBoard.tsx",
       "kind": "imports"
     },
     {
@@ -164650,6 +164950,36 @@
       "id": "imports:src/renderer/rateGame.ts->src/renderer/steamStorePage.ts",
       "source": "file:src/renderer/rateGame.ts",
       "target": "file:src/renderer/steamStorePage.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/records/dailyBoard.test.ts->src/renderer/records/dailyBoard.ts",
+      "source": "file:src/renderer/records/dailyBoard.test.ts",
+      "target": "file:src/renderer/records/dailyBoard.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/records/dailyBoard.test.ts->src/shared/contracts.ts",
+      "source": "file:src/renderer/records/dailyBoard.test.ts",
+      "target": "file:src/shared/contracts.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/records/dailyBoard.ts->src/renderer/copy/dailySeedCopy.ts",
+      "source": "file:src/renderer/records/dailyBoard.ts",
+      "target": "file:src/renderer/copy/dailySeedCopy.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/records/dailyBoard.ts->src/renderer/copy/screenCopy.ts",
+      "source": "file:src/renderer/records/dailyBoard.ts",
+      "target": "file:src/renderer/copy/screenCopy.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/records/dailyBoard.ts->src/shared/contracts.ts",
+      "source": "file:src/renderer/records/dailyBoard.ts",
+      "target": "file:src/shared/contracts.ts",
       "kind": "imports"
     },
     {
@@ -190291,6 +190621,12 @@
       "kind": "tested_by"
     },
     {
+      "id": "tested_by:src/renderer/components/DailyBoard.tsx->file:src/renderer/components/DailyBoard.test.tsx",
+      "source": "file:src/renderer/components/DailyBoard.tsx",
+      "target": "file:src/renderer/components/DailyBoard.test.tsx",
+      "kind": "tested_by"
+    },
+    {
       "id": "tested_by:src/renderer/components/descentMapModel.ts->file:src/renderer/components/descentMapModel.test.ts",
       "source": "file:src/renderer/components/descentMapModel.ts",
       "target": "file:src/renderer/components/descentMapModel.test.ts",
@@ -191959,6 +192295,12 @@
       "kind": "tested_by"
     },
     {
+      "id": "tested_by:src/renderer/desktop-client.ts->file:src/renderer/components/DailyBoard.test.tsx",
+      "source": "file:src/renderer/desktop-client.ts",
+      "target": "file:src/renderer/components/DailyBoard.test.tsx",
+      "kind": "tested_by"
+    },
+    {
       "id": "tested_by:src/renderer/desktop-client.ts->file:src/renderer/components/GlobalRecord.test.tsx",
       "source": "file:src/renderer/desktop-client.ts",
       "target": "file:src/renderer/components/GlobalRecord.test.tsx",
@@ -192310,6 +192652,12 @@
       "id": "tested_by:src/renderer/rateGame.ts->file:src/renderer/rateGame.test.ts",
       "source": "file:src/renderer/rateGame.ts",
       "target": "file:src/renderer/rateGame.test.ts",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:src/renderer/records/dailyBoard.ts->file:src/renderer/records/dailyBoard.test.ts",
+      "source": "file:src/renderer/records/dailyBoard.ts",
+      "target": "file:src/renderer/records/dailyBoard.test.ts",
       "kind": "tested_by"
     },
     {
@@ -193915,6 +194263,12 @@
       "kind": "tested_by"
     },
     {
+      "id": "tested_by:src/shared/contracts.ts->file:src/renderer/components/DailyBoard.test.tsx",
+      "source": "file:src/shared/contracts.ts",
+      "target": "file:src/renderer/components/DailyBoard.test.tsx",
+      "kind": "tested_by"
+    },
+    {
       "id": "tested_by:src/shared/contracts.ts->file:src/renderer/components/descentMapModel.test.ts",
       "source": "file:src/shared/contracts.ts",
       "target": "file:src/renderer/components/descentMapModel.test.ts",
@@ -194230,6 +194584,12 @@
       "id": "tested_by:src/shared/contracts.ts->file:src/renderer/hooks/useHudPoliteLiveAnnouncement.test.ts",
       "source": "file:src/shared/contracts.ts",
       "target": "file:src/renderer/hooks/useHudPoliteLiveAnnouncement.test.ts",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:src/shared/contracts.ts->file:src/renderer/records/dailyBoard.test.ts",
+      "source": "file:src/shared/contracts.ts",
+      "target": "file:src/renderer/records/dailyBoard.test.ts",
       "kind": "tested_by"
     },
     {
