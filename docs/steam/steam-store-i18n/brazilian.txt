@@ -44,3 +44,6 @@ Memory Dungeon é um jogo da memória que vira um roguelite. Estude as cartas, v
 [*]Reduce Motion, escala da interface e marcas seguras para daltônicos reforçadas por formas.
 [*]39 conquistas. Não precisa de conta; funciona offline.
 [/list]
+
+[h2]Se memória não for seu forte[/h2]
+Você vai esquecer cartas; todo mundo esquece. Nenhum turno tem relógio, e há ajuda se você quiser. As Dicas de distância do par, ativadas desde o início, mostram a quantos passos está o par mais próximo de uma carta virada. Ative Marcar cartas vistas (Configurações › Jogabilidade › Auxílio) e toda carta que você já virou neste andar recebe uma marca; essa partida é rotulada como Assistida e fica fora do recorde global. O ritmo Calmo, escolhido ao preparar a partida, dá mais tempo para olhar o tabuleiro, Fixar marca uma carta para você voltar a ela, e o Salão de Tutorial é um treino que nunca afeta sua partida. As partidas continuam difíceis: os erros saem de uma pequena reserva, e uma reserva vazia encerra a partida.

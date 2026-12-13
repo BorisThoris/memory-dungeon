@@ -2625,38 +2625,38 @@
     {
       "path": "docs/steam/steam-store-i18n/brazilian.txt",
       "category": "documentation",
-      "bytes": 3410,
-      "sha256": "8d75266420013f08838685ae78cf6b16ce691fa1ede554f6f77ced59762aa968"
+      "bytes": 4201,
+      "sha256": "258519928f2c31cfea46457ad8ced12992fb1db8c592abcadbcd5b3a05f0d2ae"
     },
     {
       "path": "docs/steam/steam-store-i18n/german.txt",
       "category": "documentation",
-      "bytes": 3595,
-      "sha256": "2baa6818617505c6441c0a18735041249cd57938a754173b6c0de9b374ccb47b"
+      "bytes": 4459,
+      "sha256": "08e2bb3d6fb2d0e0c3e49a8ef494d3254f3ce2526dcacd68c874d1fe4f20d7cb"
     },
     {
       "path": "docs/steam/steam-store-i18n/japanese.txt",
       "category": "documentation",
-      "bytes": 4271,
-      "sha256": "bc8bed98aca37b2f6628206119017dcc0f0820b54cb68e9d81f1a065675636b0"
+      "bytes": 5200,
+      "sha256": "85c19204df98294d9d18e60c914dd60ec0660ea5d9ad1a3f946d1e6eeb84a0a7"
     },
     {
       "path": "docs/steam/steam-store-i18n/koreana.txt",
       "category": "documentation",
-      "bytes": 4091,
-      "sha256": "5d23e90c9702dbbac927dbaf6b8ab0e1e1d73d800a278d21c90785f38ed08111"
+      "bytes": 4969,
+      "sha256": "74faadc6dd6f92ab1a9054cfedca2444d8acc6e98f60a99eadd414ee9de74005"
     },
     {
       "path": "docs/steam/steam-store-i18n/README.md",
       "category": "documentation",
-      "bytes": 866,
-      "sha256": "6bbef2e775cc0a7108c25134b0f6f50d87d2996e2a5fa90a1c7e7cebb03d3025"
+      "bytes": 1490,
+      "sha256": "d9fc884cc7b45feab5416f5658a5b67e8ffbc6a9ddebe2d6f540262398917c38"
     },
     {
       "path": "docs/steam/steam-store-i18n/schinese.txt",
       "category": "documentation",
-      "bytes": 3299,
-      "sha256": "7a577841105697dabc6aa4d7019e175bc8ce6e5897781ad7cd7da598fd7e59ea"
+      "bytes": 3972,
+      "sha256": "4b6625a3fd9e5c6154fec35cbe57e15b4006e73b17b4a610c3d8dfa6fe0797da"
     },
     {
       "path": "docs/steam/steam-store-i18n/source-en.txt",
@@ -2667,14 +2667,14 @@
     {
       "path": "docs/steam/steam-store-i18n/spanish.txt",
       "category": "documentation",
-      "bytes": 3455,
-      "sha256": "ca8b705f9e1758d480d5479cdbc910b735b2fab8a0d2f3e56fc101eeed171e17"
+      "bytes": 4227,
+      "sha256": "22fd6bbca914c468cbf31da98e6ba1563117f550051e9cbef4db220a8f28c1c5"
     },
     {
       "path": "docs/steam/steam-store-page.md",
       "category": "documentation",
-      "bytes": 26517,
-      "sha256": "378a690a662bf762e8b2987791dcd9932d845131732f1d8220b98d6b4a7ffdbc"
+      "bytes": 27886,
+      "sha256": "36daca5f8dc8227a954a26a74ada9234a75c9227dcc6d00946e0bfffe19d3843"
     },
     {
       "path": "docs/SYMBOL_GUIDELINES.md",
@@ -4983,8 +4983,8 @@
     {
       "path": "public/og-image.jpg",
       "category": "asset",
-      "bytes": 86985,
-      "sha256": "8dd8147fc03d49589627516de69904b8bf69803bc5952d7ea7272ebf172d0595"
+      "bytes": 86900,
+      "sha256": "39f992a0a0c072728649e272be99aa5dbfbb66e626f4fb1430ab27977d0f1366"
     },
     {
       "path": "public/privacy.html",

@@ -52,6 +52,16 @@ forty floors to the Warden), then what the competitors' pages do not say: chain 
 controller on every screen. Replicat and Pairs & Perils list full controller support; Memoria Arcana and Lost
 Mastery list none.)
 
+**Proposed, not adopted (2026-12-14, gap 8 of the 2026-12-13 competitor refresh: a capsule line for a weaker
+memory).** The short description has 15 characters to spare, too few to add a line, so a weak-memory line has to
+displace something. Candidate, 296 characters (counted by script):
+
+> The memory roguelite where matches set off chain reactions: match one element twice, then another, and the reaction bursts the nearest pairs of both. Descend forty floors to the Warden. No turn clock, and helps if memory is not your strong suit. Plays offline, with mouse, keyboard or controller.
+
+It drops "Buy relics at the camp" and "then on into Endless", and keeps the offline and controller lines the
+competitor comparison above argues for. It names helps and promises nothing about memory (SR-E4). Owner's call;
+if adopted, `source-en.txt` and all six translations need the new short description (each under 300 characters).
+
 ## About this game (Steam's description editor; `[h2]` and `[list]` are its BBCode)
 
 ```
@@ -296,8 +306,12 @@ AAC), 1920x1080, gameplay in the first seconds (Steam cuts its microtrailers fro
 release plan's Workstream F lists what it should show.
 
 ## Unverified
-- **The weaker-memory section (2026-12-13)** is in `source-en.txt` but not yet in the six translations: they
-  need it drafted and read before they go into Steamworks. It was read by hand against SR-E4 (it names
+- **The weaker-memory section (2026-12-13)** is in all seven files; the six translations were drafted 2026-12-14 by
+  the local model (Qwen3.8 27B) and corrected by a Claude review pass, and need a native read before they go into
+  Steamworks. In de, es, pt-BR and zh they use the in-game catalog's names (`src/locales`: Ruhig/Calma/Calmo/平静,
+  Gesehene Karten markieren, Fixieren, Übungshalle...); the older lines of those pages still keep some in-app names
+  in English (Calm, Anheften) and German says Etage where the glossary says Ebene. ja and ko have no catalog, so the
+  names stay in English there. It was read by hand against SR-E4 (it names
   helps and says the runs stay hard; it promises nothing about memory). The game's own menu note says the
   same things (`memoryHelpNoteCopy.ts`).
 - **Steam Direct waiting period after paying the app fee:** `STEAM_RELEASE_PLAN_2026-11-27.md` says 21 days,

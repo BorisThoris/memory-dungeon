@@ -44,3 +44,6 @@ Memory Dungeon ist ein Memory-Spiel, das zum Roguelite wird. Präg dir die Karte
 [*]Reduce Motion, skalierbare Oberfläche und farbenblindfreundliche Markierungen, die auch durch Formen unterscheidbar sind.
 [*]39 Errungenschaften. Kein Konto nötig; spielbar offline.
 [/list]
+
+[h2]Falls Gedächtnis nicht deine Stärke ist[/h2]
+Du wirst Karten vergessen; das geht allen so. Kein Zug hat eine Uhr, und Hilfe ist da, wenn du sie willst. Die Paarabstands-Hinweise sind von Anfang an aktiv und zeigen, wie viele Schritte die nächste Partnerkarte einer aufgedeckten Karte entfernt liegt. Schalte Gesehene Karten markieren ein (Einstellungen › Spiel › Hilfe), und jede Karte, die du auf dieser Ebene aufgedeckt hast, bekommt einen Haken; dieser Run wird als Mit Hilfe gekennzeichnet und bleibt aus dem globalen Rekord heraus. Das Tempo Ruhig beim Einrichten des Runs lässt dir mehr Zeit, das Brett anzusehen, Fixieren markiert eine Karte, zu der du zurückkommen willst, und die Übungshalle ist Übung, die deinen Run nie berührt. Die Runs bleiben hart: Fehlgriffe zehren von einem kleinen Vorrat, und ist der Vorrat leer, endet der Run.
