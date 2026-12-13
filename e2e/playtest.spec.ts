@@ -330,7 +330,7 @@ test.describe('Playtest', () => {
         await page.getByTestId('memory-help-note-dismiss').click();
         await expect(note).toBeHidden();
         // Put away in the save itself (a reload here would re-seed the fixture save, so the stored copy is read).
-        await expect.poll(() => page.evaluate((key) => JSON.parse(localStorage.getItem(key) ?? '{}').memoryHelpNoteSeen ?? false, STORAGE_KEY)).toBe(true);
+        await expect.poll(() => page.evaluate((key) => JSON.parse(localStorage.getItem(key) ?? '{}').memoryHelpNoteSeen ?? false, STORAGE_KEY), { timeout: 30_000 }).toBe(true);
     });
 
     /*

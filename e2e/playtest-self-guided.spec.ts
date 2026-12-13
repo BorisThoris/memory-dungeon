@@ -476,6 +476,8 @@ for (const size of FIT_SIZES) {
         await welcome.getByRole('button', { name: 'Start playing' }).click();
         await expect(welcome).toBeHidden();
         await expect(page.getByTestId('flashing-lights-notice')).toBeHidden();
+        // Nor does the note on the helps for a weaker memory follow it this boot (`memoryHelpNote.ts`).
+        await expect(page.getByTestId('memory-help-note')).toBeHidden();
         const tag = page.getByTestId('playtest-tag');
         await expect(tag).toBeVisible();
         await page.waitForTimeout(500);

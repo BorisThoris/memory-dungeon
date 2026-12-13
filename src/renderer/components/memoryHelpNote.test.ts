@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import type { RunSummary, SaveData } from '../../shared/contracts';
 import { createDefaultSaveData, normalizeSaveData } from '../../shared/save-data';
 import { createMemoryHelpNoteSeenPatch } from '../store/savePreferenceSurfaceState';
-import { MEMORY_HELP_EARLY_FLOOR, lastRunEndedEarly, memoryHelpNoteDue } from './memoryHelpNote';
+import { MEMORY_HELP_EARLY_FLOOR, lastRunEndedEarly, memoryHelpNoteDue, playtestWelcomeAskedThisBoot } from './memoryHelpNote';
 import { MEMORY_HELP_NOTE_COPY } from '../copy/memoryHelpNoteCopy';
 
 const summary = (patch: Partial<RunSummary>): RunSummary => ({
@@ -30,6 +30,14 @@ describe('memoryHelpNoteDue: when the menu names the helps for a weaker memory',
         const save = createDefaultSaveData();
         expect(memoryHelpNoteDue({ save, settings: marksOff, otherNoteShowing: true })).toBe(false);
         expect(memoryHelpNoteDue({ save, settings: marksOff, otherNoteShowing: false })).toBe(true);
+    });
+
+    it('does not follow the playtest welcome in the same boot: a first boot asks once', () => {
+        expect(playtestWelcomeAskedThisBoot(false, false)).toBe(false);
+        const asked = playtestWelcomeAskedThisBoot(false, true);
+        expect(asked).toBe(true);
+        // The welcome closed: the note still waits, for the rest of this boot.
+        expect(playtestWelcomeAskedThisBoot(asked, false)).toBe(true);
     });
 
     it('is owed to a returning player whose last run ran out of misses in the first act', () => {
