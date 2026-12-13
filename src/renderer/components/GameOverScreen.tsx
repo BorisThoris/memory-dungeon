@@ -44,6 +44,7 @@ import { markRateAsked, ratePromptFor } from '../rateGame';
 import { fullGameLedgerLine } from '../copy/fullGameLedgerCopy';
 import { DAILY_SEED_COPY } from '../copy/dailySeedCopy';
 import { isCountedDailyRun } from '../../shared/daily-seed';
+import { DailyBoard } from './DailyBoard';
 
 interface GameOverScreenProps {
     run: RunState;
@@ -368,6 +369,15 @@ const GameOverScreen = ({ run }: GameOverScreenProps) => {
                                 <br />
                                 {dailyLine}
                             </p>
+                        ) : null}
+                        {/* The counted day's board, read again once Steam has taken the upload (its rank arriving). */}
+                        {daily && dailyCounted ? (
+                            <DailyBoard
+                                dateKey={daily.dateKey}
+                                refreshKey={dailyRank ? `${dailyRank.rank}:${dailyRank.entries}` : ''}
+                                rulesVersion={summary?.runRulesVersion ?? run.runRulesVersion}
+                                testId="game-over-daily-board"
+                            />
                         ) : null}
                         {/* How it ended, before how far it got: the one fact this screen has that the run bar did not. */}
                         {endReasonLine ? (

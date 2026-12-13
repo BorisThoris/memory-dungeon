@@ -20,6 +20,7 @@ import type {
     AchievementUnlockResult,
     GamepadKeyboardRequest,
     RichPresenceState,
+    SteamDailyBoardView,
     SteamDailyResult,
     SteamDailyRun,
     SteamLeaderboardId,
@@ -62,6 +63,8 @@ export interface SteamAdapter {
     getLeaderboard(boardId: SteamLeaderboardId): Promise<SteamLeaderboardView | null>;
     /** Today's descent on its day's board (`daily-seed.ts`): the player's place, or null. Never rejects; off in the demo. */
     uploadDailyRun(run: SteamDailyRun): Promise<SteamDailyResult | null>;
+    /** Today's descent's board for a day (`daily-seed.ts`): null outside Steam and in the demo. Never rejects. */
+    getDailyLeaderboard(dateKey: string, rulesVersion: number): Promise<SteamDailyBoardView | null>;
 }
 
 const createMockSteamAdapter = (): SteamAdapter => ({
@@ -71,6 +74,7 @@ const createMockSteamAdapter = (): SteamAdapter => ({
     recordRunStats: () => {},
     uploadLeaderboardRun: () => Promise.resolve(false),
     uploadDailyRun: () => Promise.resolve(null),
+    getDailyLeaderboard: () => Promise.resolve(null),
     setRichPresence: () => {},
     showGamepadKeyboard: () => Promise.resolve(false),
     unlockAchievement: () => ({ ok: false, reason: 'not_connected' })
@@ -190,6 +194,7 @@ export const createSteamAdapter = (options: SteamAdapterOptions = {}): SteamAdap
             getLeaderboard: (boardId) => leaderboards.getBoard(boardId),
             uploadLeaderboardRun: (run) => leaderboards.uploadRun(run),
             uploadDailyRun: (run) => leaderboards.uploadDailyRun(run),
+            getDailyLeaderboard: (dateKey, rulesVersion) => leaderboards.getDailyBoard(dateKey, rulesVersion),
             isRunningOnSteamDeck: () => onSteamDeck,
             recordRunStats: (stats) => {
                 if (!achievementsEnabled) {

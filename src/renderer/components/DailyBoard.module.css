@@ -1,0 +1,130 @@
+/* Today's descent's board (`DailyBoard.tsx`): a short ranked list on the paper of entry II and the results. */
+.board {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 30rem;
+    margin: 0.3rem 0 0;
+    color: var(--margin-paper, #f8f4f4);
+}
+
+.quiet {
+    color: var(--margin-paper-dim, #bab6b6);
+    font-family: var(--margin-heading-font, Georgia, serif);
+    font-size: 0.9rem;
+    font-style: italic;
+    line-height: 1.25;
+}
+
+.head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.2rem 0.6rem;
+}
+
+.title {
+    margin: 0;
+    color: var(--margin-gold, #e1ad66);
+    font-family: var(--margin-body-font, Georgia, serif);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.17em;
+    text-transform: uppercase;
+}
+
+.tabs {
+    display: flex;
+    gap: 0.3rem;
+}
+
+.tab {
+    min-height: 44px;
+    min-width: 5.5rem;
+    padding: 0.25rem 0.75rem;
+    border: 1px solid transparent;
+    border-radius: 3px;
+    background: transparent;
+    color: var(--margin-paper-dim, #bab6b6);
+    font: inherit;
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+.tab[aria-pressed='true'] {
+    border-color: var(--margin-rule, #8e7750);
+    color: var(--margin-gold, #e1ad66);
+}
+
+.tab:hover {
+    color: var(--margin-fever, #facb8d);
+}
+
+.tab:focus-visible {
+    outline: 2px solid var(--margin-gold, #e1ad66);
+    outline-offset: 2px;
+}
+
+.place {
+    margin: 0.15rem 0 0;
+    color: var(--margin-gold, #e1ad66);
+    font-family: var(--margin-heading-font, Georgia, serif);
+    font-size: 1rem;
+}
+
+.empty {
+    margin: 0.25rem 0 0;
+    color: var(--margin-paper-soft, #d7d3d3);
+    font-family: var(--margin-heading-font, Georgia, serif);
+    font-size: 0.95rem;
+    font-style: italic;
+}
+
+.rows {
+    margin: 0.2rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.rows li {
+    display: grid;
+    grid-template-columns: 2.8rem minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: 0.6rem;
+    padding: 0.12rem 0.35rem;
+    border-bottom: 1px solid #8e775033;
+}
+
+.rows .self {
+    background: #e1ad6614;
+    color: var(--margin-gold, #e1ad66);
+}
+
+/* The player's own row under the top five: a gap says the ranks between are not shown. */
+.rows .below {
+    margin-top: 0.45rem;
+    border-top: 1px dashed #8e775066;
+}
+
+.rank {
+    color: var(--margin-paper-dim, #bab6b6);
+    font-size: 0.8rem;
+    font-variant-numeric: lining-nums tabular-nums;
+    text-align: right;
+}
+
+.name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-family: var(--margin-heading-font, Georgia, serif);
+    font-size: 1rem;
+}
+
+.score {
+    font-family: var(--margin-heading-font, Georgia, serif);
+    font-size: 1rem;
+    font-variant-numeric: lining-nums tabular-nums;
+}

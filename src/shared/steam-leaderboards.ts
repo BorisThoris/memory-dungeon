@@ -78,6 +78,16 @@ export const normalizeSteamDailyRun = (value: unknown): SteamDailyRun | null => 
 };
 
 /**
+ * Untrusted input from the renderer asking for a day's board: a real calendar day and a rules version, or
+ * nothing, so the renderer cannot have main look up any board name it likes.
+ */
+export const normalizeSteamDailyBoardRequest = (dateKey: unknown, rulesVersion: unknown): { dateKey: string; rulesVersion: number } | null => {
+    if (!isDailyDateKey(dateKey)) return null;
+    if (typeof rulesVersion !== 'number' || !Number.isSafeInteger(rulesVersion) || rulesVersion <= 0) return null;
+    return { dateKey, rulesVersion };
+};
+
+/**
  * Whether main's clock allows a day's upload: today or yesterday (UTC), so a run finished just after
  * midnight still posts and a wrong clock cannot open a board for a day that has not come.
  */

@@ -691,6 +691,10 @@
     max-width: 34rem;
 }
 
+.dailySeed .dailyBoard {
+    grid-column: 2 / -1;
+}
+
 @media (max-width: 560px) {
     .dailySeed {
         grid-template-columns: 2.2rem minmax(0, 1fr) auto;

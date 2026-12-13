@@ -10,6 +10,7 @@
  * - Nothing here throws to a caller: leaderboards are a side channel and never disturb a run.
  */
 import type {
+    SteamDailyBoardView,
     SteamDailyResult,
     SteamDailyRun,
     SteamLeaderboardId,
@@ -60,6 +61,7 @@ export interface SteamLeaderboardClient {
  */
 const UPLOAD_KEEP_BEST = 0;
 const DATA_REQUEST_GLOBAL = 0;
+const DATA_REQUEST_AROUND_USER = 1;
 const DATA_REQUEST_FRIENDS = 2;
 /* The fork's own `leaderboards.SortMethod` and `DisplayType` (client.d.ts), which number Descending 1 and Numeric 0. */
 const SORT_DESCENDING = 1;
@@ -80,6 +82,12 @@ export interface SteamLeaderboards {
      * player's place, or null when it may not rank or Steam could not be reached.
      */
     uploadDailyRun(run: SteamDailyRun): Promise<SteamDailyResult | null>;
+    /**
+     * A day's board as the game shows it: the top rows, the player's friends and the player's own row. Reads
+     * only (a board nobody has posted to is empty, never created); null in the demo or for a day Steam's
+     * clock has not reached or has left behind (today and yesterday are open, as for the upload).
+     */
+    getDailyBoard(dateKey: string, rulesVersion: number): Promise<SteamDailyBoardView | null>;
 }
 
 export interface SteamLeaderboardsOptions {
@@ -105,6 +113,9 @@ export const createSteamLeaderboards = (
     };
     const uploadedRuns: string[] = [];
     const cache = new Map<SteamLeaderboardId, { at: number; view: SteamLeaderboardView }>();
+    const dailyCache = new Map<string, { at: number; view: SteamDailyBoardView }>();
+    /** Bumped by each day's upload, so a download begun before it cannot cache the board without the player. */
+    const dailyUploads = new Map<string, number>();
 
     const find = async (apiName: string): Promise<boolean> => {
         if (found.has(apiName)) return true;
@@ -195,10 +206,56 @@ export const createSteamLeaderboards = (
                     entries: Math.max(Math.floor(entries), Math.floor(entry.globalRank), 0)
                 };
                 dailyResults.set(name, result);
+                dailyCache.delete(name);
+                dailyUploads.set(name, (dailyUploads.get(name) ?? 0) + 1);
                 return result;
             } catch (error) {
                 console.warn('[steam] daily upload failed', name, error);
                 return null;
+            }
+        },
+        getDailyBoard: async (dateKey, rulesVersion) => {
+            // The demo never reads a board: its own app has none, and the full game's day is not its to show.
+            if (!enabled || !steamDailyDayOpen(dateKey, dayClock())) return null;
+            const name = dailyLeaderboardName(dateKey, rulesVersion);
+            const cached = dailyCache.get(name);
+            if (cached && now() - cached.at < STEAM_LEADERBOARD_CACHE_MS) return cached.view;
+            const empty: SteamDailyBoardView = { dateKey, rulesVersion, world: [], friends: [], player: null, entries: 0 };
+            const uploadsBefore = dailyUploads.get(name) ?? 0;
+            try {
+                // Found, never created: a day nobody has posted yet reads as empty. Not remembered as found
+                // until it exists, so the first upload later that day still finds it.
+                if (!(await find(name))) return empty;
+                const [world, friends, around] = await Promise.all([
+                    client.leaderboards.downloadScores(name, DATA_REQUEST_GLOBAL, 1, STEAM_LEADERBOARD_ROWS),
+                    client.leaderboards.downloadScores(name, DATA_REQUEST_FRIENDS, 0, 0),
+                    // The player's own entry wherever it ranks: around the user, no rows either side.
+                    client.leaderboards.downloadScores(name, DATA_REQUEST_AROUND_USER, 0, 0)
+                ]);
+                const self = playerId();
+                const own = around.find((entry) => entry.steamId === self) ?? world.find((entry) => entry.steamId === self) ?? null;
+                let entries = 0;
+                try {
+                    entries = client.leaderboards.getLeaderboardEntryCount(name) ?? 0;
+                } catch {
+                    entries = 0;
+                }
+                const view: SteamDailyBoardView = {
+                    dateKey,
+                    rulesVersion,
+                    // The world list is the true top; the player's own place is shown apart when it is lower.
+                    world: world.slice(0, STEAM_LEADERBOARD_ROWS).map((entry) =>
+                        steamLeaderboardRow(entry.globalRank, nameOf(entry.steamId, self), entry.score, entry.steamId === self)
+                    ),
+                    friends: rows(friends, self),
+                    player: own ? steamLeaderboardRow(own.globalRank, nameOf(own.steamId, self), own.score, true) : null,
+                    entries: Math.max(Math.floor(entries), own ? Math.floor(own.globalRank) : 0, world.length, 0)
+                };
+                if ((dailyUploads.get(name) ?? 0) === uploadsBefore) dailyCache.set(name, { at: now(), view });
+                return view;
+            } catch (error) {
+                console.warn('[steam] daily board download failed', name, error);
+                return empty;
             }
         },
         getBoard: async (boardId) => {
