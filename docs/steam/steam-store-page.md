@@ -97,6 +97,9 @@ Memory Dungeon is a memory game that turns into a roguelite. Study the cards, wa
 [*]Reduce Motion, interface scaling, and colour-blind safe marks backed by shapes.
 [*]39 achievements. No account needed; it plays offline.
 [/list]
+
+[h2]If your memory isn't your strong suit[/h2]
+You will forget cards; everyone does. There is no clock on a turn, and help is there if you want it. Pair distance hints, on from the start, show how many steps away the nearest partner of a turned card lies. Turn on seen marks (Settings, Gameplay, Assist) and every card you have turned this floor is ticked; that run is labelled Assisted and stays off the global record. Calm pacing in the run setup gives a longer look at the board, Pin marks a card to come back to, and the Tutorial Hall is practice that never touches your run. The runs stay hard: misses come from a small bank, and an empty bank ends the run.
 ```
 
 Where each line comes from (all in `src/shared/` unless noted):
@@ -120,6 +123,11 @@ Where each line comes from (all in `src/shared/` unless noted):
 | Reduce Motion, interface scaling, shape-backed colour-blind marks | title screen notice; `uiScale` in `save-data.ts`; `colourClarity.test.ts` (COMPETITOR_REFRESH_2026-12-10.md §4) |
 | 39 achievements | `steam-achievement-api-names.ts` (39 API names, one per `ACHIEVEMENT_IDS` entry; eight added 2026-12-12, `docs/product/ACHIEVEMENTS_VARIETY_2026-12-12.md`) |
 | Offline, no account | `docs/product/COMPLETE_PRODUCT_DEFINITION_OF_DONE.md`; the global record on the menu is optional |
+| For a weaker memory (2026-12-13, after a Replicat review from a player who found that game was not for them): pair distance hints on by default, the steps to the nearest partner | `save-data.ts` `pairProximityHintsEnabled: true`; `pairProximityUi.ts` |
+| Seen marks in Settings, Gameplay, Assist; the run labelled Assisted and off the global record | `SettingsScreen.tsx` (Assist Layers); `runAssist.ts`; `SETTINGS_HINTS.seenCardMarksEnabled` |
+| Calm pacing in the run setup, a longer look | `CLASSIC_SETUP_COPY.calmLabel`; `scoring-rules.ts` (study x1.55 on a calm run) |
+| Pin marks a card; the Tutorial Hall is practice that never touches the run | Codex `Pin tiles` (`src/mechanics/pin/mechanic.ts`); `TUTORIAL_HALL_COPY.practiceNote` |
+| The runs stay hard: a small miss bank, an empty bank ends the run | Codex miss bank; `miss-bank.ts`; `RunEndReason` `miss_budget` |
 
 Deliberately left out: Steam Cloud (rows not entered, never round-tripped), Steam leaderboards (built, SR-B5,
 but no board has been seen working in a real Steam build), today's descent and its daily board (built 2026-12-11,
@@ -288,6 +296,10 @@ AAC), 1920x1080, gameplay in the first seconds (Steam cuts its microtrailers fro
 release plan's Workstream F lists what it should show.
 
 ## Unverified
+- **The weaker-memory section (2026-12-13)** is in `source-en.txt` but not yet in the six translations: they
+  need it drafted and read before they go into Steamworks. It was read by hand against SR-E4 (it names
+  helps and says the runs stay hard; it promises nothing about memory). The game's own menu note says the
+  same things (`memoryHelpNoteCopy.ts`).
 - **Steam Direct waiting period after paying the app fee:** `STEAM_RELEASE_PLAN_2026-11-27.md` says 21 days,
   VoiceDrift's `steam-launch-plan.md` says 30. Check the live appfee page before planning dates on it.
 - **Boss floor numbers:** the Codex prints "Floor 40" for the Cartographer while the forty-floor Descent puts

@@ -21,6 +21,7 @@ export const SAVE_FIELD_POLICY_EXEMPTIONS: Record<string, string> = {
     achievements: 'A set of booleans keyed by achievement id; an unknown id is dropped and a new one defaults to false.',
     bestScore: 'A number with a floor of zero; there is no shape here to migrate.',
     firstRunHelpDismissed: 'A boolean panel flag with a safe default.',
+    memoryHelpNoteSeen: 'A boolean note flag, absent until set; anything but true reads as not seen.',
     onboardingDismissed: 'A boolean flag with a safe default.',
     powersFtueSeen: 'A boolean flag with a safe default.',
     schemaVersion: 'The version the policy is written against; it cannot need a policy of its own.',

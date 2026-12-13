@@ -450,6 +450,7 @@ export const saveDataBoundarySchema = objectBoundarySchema.extend({
     bestScore: z.unknown().optional(),
     firstRunHelpDismissed: z.unknown().optional(),
     lastRunSummary: z.unknown().optional(),
+    memoryHelpNoteSeen: z.unknown().optional(),
     runHistory: z.unknown().optional(),
     onboardingDismissed: z.unknown().optional(),
     playerStats: unknownRecordBoundarySchema,
@@ -482,6 +483,7 @@ type SaveDataNormalizationInput = {
     unlocks?: unknown;
     powersFtueSeen?: unknown;
     relicBans?: unknown;
+    memoryHelpNoteSeen?: unknown;
 };
 
 const normalizeSettings = (input?: SettingsBoundary | Partial<Settings>): Settings => {
@@ -736,6 +738,8 @@ export const normalizeSaveData = (input?: SaveDataNormalizationInput | null): Sa
         },
         unlocks: normalizeUnlocks(input.unlocks),
         powersFtueSeen: typeof input.powersFtueSeen === 'boolean' ? input.powersFtueSeen : defaults.powersFtueSeen ?? false,
+        // The menu's note on the helps for a weaker memory (`memoryHelpNote.ts`): written only once it is put away.
+        ...(input.memoryHelpNoteSeen === true ? { memoryHelpNoteSeen: true } : {}),
         // The ban list (`relic-ban-rules.ts`): kept only when it names a relic; an unknown id or a repeat is dropped.
         // The rules' own limits (the cap, the rarities) are applied as each run starts, so a list stays the player's.
         ...(normalizeRelicBans(input.relicBans).length > 0 ? { relicBans: normalizeRelicBans(input.relicBans) } : {})

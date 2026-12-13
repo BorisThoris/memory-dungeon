@@ -96,6 +96,8 @@ export interface AppState extends PlaytestStoreSlice {
      */
     dailyBoardResult: { readonly dateKey: string; readonly rank: number; readonly entries: number } | null;
     dismissPowersFtue: () => Promise<void>;
+    /** Puts the menu's note on the helps for a weaker memory away for this profile (`memoryHelpNote.ts`). */
+    dismissMemoryHelpNote: () => Promise<void>;
     goToMenu: () => void;
     openModeSelect: () => void;
     openCollection: () => void;
