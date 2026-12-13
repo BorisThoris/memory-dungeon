@@ -148,6 +148,10 @@ const fallbackClient: DesktopApi = {
         // No Steam in the browser fallback: today's descent stays in the profile's own daily record.
         return null;
     },
+    async getDailyLeaderboard(): Promise<null> {
+        // No Steam in the browser fallback: today's descent shows a quiet line saying the board is on Steam.
+        return null;
+    },
     async showGamepadKeyboard(): Promise<boolean> {
         // No Steam keyboard in a browser: the platform's own keyboard (a phone's, say) serves instead.
         return false;

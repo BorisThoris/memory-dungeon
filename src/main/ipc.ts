@@ -10,6 +10,7 @@ import type {
     RichPresenceState,
     RunImageSaveResult,
     SaveData,
+    SteamDailyBoardView,
     SteamDailyResult,
     SteamLeaderboardView,
     Settings
@@ -17,7 +18,12 @@ import type {
 import { normalizeRendererErrorReport, normalizeUnknownAchievementId } from '../shared/desktop-api-boundary';
 import { IPC_CHANNELS, IPC_CHANNELS_LEGACY_DESKTOP } from '../shared/ipc-channels';
 import { normalizeSteamRunStats } from '../shared/steam-stats';
-import { isSteamLeaderboardId, normalizeSteamDailyRun, normalizeSteamLeaderboardRun } from '../shared/steam-leaderboards';
+import {
+    isSteamLeaderboardId,
+    normalizeSteamDailyBoardRequest,
+    normalizeSteamDailyRun,
+    normalizeSteamLeaderboardRun
+} from '../shared/steam-leaderboards';
 import type { PersistenceService } from './persistence';
 import type { SteamAdapter } from './steam';
 import { resolveEffectiveDisplayMode } from './window-bounds';
@@ -282,6 +288,26 @@ export const registerIpcHandlers = (
     };
     register(IPC_CHANNELS.steamUploadDailyRun, uploadDailyRun);
     register(IPC_CHANNELS_LEGACY_DESKTOP.uploadDailyRun, uploadDailyRun);
+
+    /** Today's descent's board, read for the game's own view of it: a malformed day reads nothing, nothing rejects. */
+    const getDailyLeaderboard = async (
+        _event: IpcMainInvokeEvent,
+        dateKey: unknown,
+        rulesVersion: unknown
+    ): Promise<SteamDailyBoardView | null> => {
+        const request = normalizeSteamDailyBoardRequest(dateKey, rulesVersion);
+        if (!request) {
+            return null;
+        }
+        try {
+            return await steamAdapter.getDailyLeaderboard(request.dateKey, request.rulesVersion);
+        } catch (error) {
+            console.warn('[ipc] daily board download failed', error);
+            return null;
+        }
+    };
+    register(IPC_CHANNELS.steamGetDailyLeaderboard, getDailyLeaderboard);
+    register(IPC_CHANNELS_LEGACY_DESKTOP.getDailyLeaderboard, getDailyLeaderboard);
 
     const showGamepadKeyboard = async (_event: IpcMainInvokeEvent, request: unknown): Promise<boolean> => {
         const normalized = normalizeGamepadKeyboardRequest(request);

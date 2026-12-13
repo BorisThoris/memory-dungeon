@@ -539,3 +539,142 @@ describe('today\'s descent on Steam (daily seed)', () => {
         warn.mockRestore();
     });
 });
+
+type Entry = { globalRank: number; score: number; steamId: bigint; details: number[] };
+
+/** A connected client with a day's board to read (today's descent in the game, `DailyBoard.tsx`). */
+const dailyBoardClient = ({
+    exists = true,
+    world = [] as Entry[],
+    friends = [] as Entry[],
+    around = [] as Entry[],
+    count = 340 as number | null
+} = {}) => {
+    const client = {
+        achievement: { activate: vi.fn(() => true) },
+        utils: { isSteamRunningOnSteamDeck: vi.fn(() => false), getServerRealTime: vi.fn(() => Date.UTC(2026, 11, 11, 15) / 1000) },
+        leaderboards: {
+            findLeaderboard: vi.fn((name: string) => Promise.resolve(exists ? name : null)),
+            findOrCreateLeaderboard: vi.fn((name: string) => Promise.resolve(name)),
+            getLeaderboardEntryCount: vi.fn(() => count),
+            uploadScore: vi.fn((_name: string, score: number) => Promise.resolve({ globalRank: 40, score, steamId: 7n, details: [] as number[] })),
+            downloadScores: vi.fn((_name: string, request: number) => Promise.resolve(request === 0 ? world : request === 2 ? friends : around))
+        },
+        localplayer: { getSteamId: () => ({ steamId64: 7n }), getName: () => 'Me' },
+        friends: { getFriendName: vi.fn((id: bigint) => `Friend ${id}`) }
+    };
+    steamworksMocks.init.mockImplementationOnce(() => client);
+    return client;
+};
+
+const topFive: Entry[] = [1, 2, 3, 4, 5].map((rank) => ({ globalRank: rank, score: 10_000 - rank * 100, steamId: BigInt(100 + rank), details: [rank + 10] }));
+
+describe('today\'s descent\'s board in the game (daily board)', () => {
+    it('reads the day\'s top five, the friends and the player\'s own place, without creating the board', async () => {
+        const client = dailyBoardClient({
+            world: topFive,
+            friends: [
+                { globalRank: 3, score: 9700, steamId: 103n, details: [13] },
+                { globalRank: 40, score: 4200, steamId: 7n, details: [6] }
+            ],
+            around: [{ globalRank: 40, score: 4200, steamId: 7n, details: [6] }]
+        });
+        const view = await createSteamAdapter({ appId: 480 }).getDailyLeaderboard('20261211', 123);
+
+        expect(client.leaderboards.findLeaderboard.mock.calls).toEqual([['DAILY_20261211_R123']]);
+        expect(client.leaderboards.findOrCreateLeaderboard).not.toHaveBeenCalled();
+        // Global top five, every friend, and the player's own entry (around the user, no rows either side).
+        expect(client.leaderboards.downloadScores.mock.calls).toEqual([
+            ['DAILY_20261211_R123', 0, 1, 5],
+            ['DAILY_20261211_R123', 2, 0, 0],
+            ['DAILY_20261211_R123', 1, 0, 0]
+        ]);
+        expect(view).toEqual({
+            dateKey: '20261211',
+            rulesVersion: 123,
+            // The true top five: the player's row does not push the fifth out of the world list.
+            world: topFive.map((entry) => ({ rank: entry.globalRank, name: `Friend ${entry.steamId}`, score: entry.score, isPlayer: false })),
+            friends: [
+                { rank: 3, name: 'Friend 103', score: 9700, isPlayer: false },
+                { rank: 40, name: 'Me', score: 4200, isPlayer: true }
+            ],
+            player: { rank: 40, name: 'Me', score: 4200, isPlayer: true },
+            entries: 340
+        });
+    });
+
+    it('reads a day nobody has posted as empty, and the player as absent before they post', async () => {
+        dailyBoardClient({ exists: false });
+        await expect(createSteamAdapter({ appId: 480 }).getDailyLeaderboard('20261211', 123)).resolves.toEqual({
+            dateKey: '20261211',
+            rulesVersion: 123,
+            world: [],
+            friends: [],
+            player: null,
+            entries: 0
+        });
+        const client = dailyBoardClient({ world: topFive.slice(0, 2), count: null });
+        const view = await createSteamAdapter({ appId: 480 }).getDailyLeaderboard('20261211', 123);
+        expect(view?.player).toBeNull();
+        expect(view?.entries).toBe(2);
+        expect(client.leaderboards.downloadScores).toHaveBeenCalledTimes(3);
+    });
+
+    it('reads nothing in the demo flavour, nor for a day Steam\'s clock has not reached or has left behind', async () => {
+        const demo = dailyBoardClient();
+        await expect(createSteamAdapter({ appId: 480, achievementsEnabled: false }).getDailyLeaderboard('20261211', 123)).resolves.toBeNull();
+        expect(demo.leaderboards.findLeaderboard).not.toHaveBeenCalled();
+        expect(demo.leaderboards.downloadScores).not.toHaveBeenCalled();
+
+        const client = dailyBoardClient();
+        const adapter = createSteamAdapter({ appId: 480 });
+        await expect(adapter.getDailyLeaderboard('20261213', 123)).resolves.toBeNull();
+        await expect(adapter.getDailyLeaderboard('20261209', 123)).resolves.toBeNull();
+        // Yesterday stays open, for a results screen just past midnight.
+        await expect(adapter.getDailyLeaderboard('20261210', 123)).resolves.not.toBeNull();
+        expect(client.leaderboards.findLeaderboard.mock.calls).toEqual([['DAILY_20261210_R123']]);
+    });
+
+    it('caches the day\'s board for a minute and reads it again after the day\'s upload', async () => {
+        const client = dailyBoardClient({ world: topFive });
+        const adapter = createSteamAdapter({ appId: 480 });
+        await adapter.getDailyLeaderboard('20261211', 123);
+        await adapter.getDailyLeaderboard('20261211', 123);
+        expect(client.leaderboards.downloadScores).toHaveBeenCalledTimes(3);
+        await adapter.uploadDailyRun(dailyRun);
+        // Found while reading, so the upload does not need to create it.
+        expect(client.leaderboards.findOrCreateLeaderboard).not.toHaveBeenCalled();
+        await adapter.getDailyLeaderboard('20261211', 123);
+        expect(client.leaderboards.downloadScores).toHaveBeenCalledTimes(6);
+    });
+
+    it('does not cache a read that began before the day\'s upload landed', async () => {
+        const client = dailyBoardClient({ world: topFive });
+        const adapter = createSteamAdapter({ appId: 480 });
+        let release: (() => void) | undefined;
+        client.leaderboards.downloadScores.mockImplementationOnce(
+            () => new Promise<Entry[]>((resolve) => { release = () => resolve(topFive); })
+        );
+        const reading = adapter.getDailyLeaderboard('20261211', 123);
+        await vi.waitFor(() => expect(release).toBeDefined());
+        await adapter.uploadDailyRun(dailyRun);
+        release?.();
+        await reading;
+        await adapter.getDailyLeaderboard('20261211', 123);
+        expect(client.leaderboards.downloadScores).toHaveBeenCalledTimes(6);
+    });
+
+    it('answers an empty board when the download fails, and null without Steam', async () => {
+        const client = dailyBoardClient();
+        client.leaderboards.downloadScores.mockImplementation(() => Promise.reject(new Error('rate limited')));
+        const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+        await expect(createSteamAdapter({ appId: 480 }).getDailyLeaderboard('20261211', 123)).resolves.toEqual(
+            expect.objectContaining({ world: [], friends: [], player: null })
+        );
+        steamworksMocks.init.mockImplementationOnce(() => {
+            throw new Error('Steam is not running');
+        });
+        await expect(createSteamAdapter({ appId: 480 }).getDailyLeaderboard('20261211', 123)).resolves.toBeNull();
+        warn.mockRestore();
+    });
+});

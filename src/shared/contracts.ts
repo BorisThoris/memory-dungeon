@@ -1645,6 +1645,24 @@ export interface SteamLeaderboardView {
 }
 
 /**
+ * Today's descent's own board (`DAILY_<YYYYMMDD>_R<rules>`, `daily-seed.ts`) as the game shows it: the day's
+ * world top, the player's friends on it, and the player's own row wherever they rank.
+ */
+export interface SteamDailyBoardView {
+    /** The UTC day, `YYYYMMDD`. */
+    readonly dateKey: string;
+    readonly rulesVersion: number;
+    /** The day's top rows, in rank order; never more than `STEAM_LEADERBOARD_ROWS`. */
+    readonly world: readonly SteamLeaderboardRow[];
+    /** The player's friends on the day's board, the player kept in when below the cut. */
+    readonly friends: readonly SteamLeaderboardRow[];
+    /** The player's own row; null until they have posted the day. */
+    readonly player: SteamLeaderboardRow | null;
+    /** How many have posted the day, as Steam counts them; 0 when it cannot say. */
+    readonly entries: number;
+}
+
+/**
  * Where a text field is, for Steam's floating on-screen keyboard (SR-C3): pixels from the top left
  * of the window's content, already multiplied by the device pixel ratio.
  */
@@ -1719,6 +1737,11 @@ export interface DesktopApi {
      * or null outside Steam, when the run may not rank, or when the board could not be reached.
      */
     uploadDailyRun: (run: SteamDailyRun) => Promise<SteamDailyResult | null>;
+    /**
+     * Today's descent's board for a day and rules version: the top rows, friends and the player's place. Null
+     * outside Steam and in the demo, where the game shows a quiet line instead; never rejects in main.
+     */
+    getDailyLeaderboard: (dateKey: string, rulesVersion: number) => Promise<SteamDailyBoardView | null>;
     /**
      * Opens Steam's floating keyboard over a text field on a Deck or with a pad plugged in. Resolves
      * whether it was shown; false in a browser, outside Steam, or with a keyboard and mouse.

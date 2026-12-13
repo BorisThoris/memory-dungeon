@@ -34,10 +34,19 @@ export const DAILY_SEED_COPY = {
     resultHeading: (dateKey: string): string => tr`Today's descent · ${dailyDateLabel(dateKey)}`,
     resultCounted: (): string => tr.s("This was the day's counted descent."),
     resultRank: (rank: number, entries: number): string =>
-        entries > 0 ? tr`Ranked ${rank} of ${entries} on the day's Steam leaderboard.` : tr`Ranked ${rank} on the day's Steam leaderboard.`,
+        entries > 0 ? tr`Ranked ${score(rank)} of ${score(entries)} on the day's Steam leaderboard.` : tr`Ranked ${score(rank)} on the day's Steam leaderboard.`,
     resultLocal: (): string => tr.s('Kept in this profile.'),
     resultAssisted: (): string => tr.s('With seen marks on: kept in this profile, not posted to a leaderboard.'),
     resultReplay: (): string => tr.s("Not counted for the day: today's descent was already played."),
+    /** Today's board in the game (`DailyBoard.tsx`): the day's top five, friends, and the player's place. */
+    boardLabel: (): string => tr.s("Today's leaderboard"),
+    boardLoading: (): string => tr.s("Reading today's leaderboard…"),
+    /** Outside Steam (the browser, a phone, a machine without the client): said once, quietly, never as an error. */
+    boardOffSteam: (): string => tr.s("Today's leaderboard is on Steam."),
+    boardEmpty: (): string => tr.s("No one has posted today's descent yet."),
+    boardFriendsEmpty: (): string => tr.s("None of your friends has posted today's descent yet."),
+    boardPlace: (rank: number, entries: number): string =>
+        entries > 0 ? tr`Your place today: ${score(rank)} of ${score(entries)}` : tr`Your place today: ${score(rank)}`,
     /** The profile's one line about the days played. */
     profileLine: (summary: DailySummary): string => {
         const days = plural(summary.daysPlayed, { one: '{0} day played', other: '{0} days played' });

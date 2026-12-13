@@ -37,6 +37,7 @@ import { CHOOSE_YOUR_PATH_COPY, CLASSIC_SETUP_COPY } from '../copy/screenCopy';
 import { DEFAULT_CLASSIC_RUN_SETUP, type ClassicRunSetup } from '../../shared/classic-run-setup';
 import { dailyDateKeyUtc, dailyDayOf } from '../../shared/daily-seed';
 import { DAILY_SEED_COPY } from '../copy/dailySeedCopy';
+import { DailyBoard } from './DailyBoard';
 import { STARTING_KITS } from '../../shared/starting-kit-rules';
 import StoreRelicArt from './StoreRelicArt';
 import { getActiveContentLock, isStartingKitInBuild } from '../../shared/content-lock-state';
@@ -366,6 +367,8 @@ const ChooseYourPathScreen = (): ReactElement => {
                 {todayPlayed ? DAILY_SEED_COPY.again() : DAILY_SEED_COPY.start()}
             </button>
             <span className={styles.entryDescription}>{DAILY_SEED_COPY.blurb()}</span>
+            {/* The day's board at today's rules: top five, friends and the player's place on Steam; a quiet line elsewhere. */}
+            <DailyBoard className={styles.dailyBoard} dateKey={todayKey} rulesVersion={GAME_RULES_VERSION} testId="choose-path-daily-board" />
         </section>
     ) : (
         // The demo (`content-lock.ts`): the entry stays on the page as what the full game adds, with nothing to start.

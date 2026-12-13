@@ -99,6 +99,8 @@ test('the demo shows its locked entries and teasers, and its runs keep to the de
     await expect(daily).toHaveAttribute('data-locked', 'true');
     await expect(daily.getByTestId('choose-path-daily-seed-note')).toHaveText('In the full game');
     await expect(daily.getByTestId('choose-path-daily-seed-start')).toHaveCount(0);
+    // No board on the demo's entry, and no leaderboard read behind it (`DailyBoard.tsx`, `readDailyBoard`).
+    await expect(page.getByTestId('choose-path-daily-board')).toHaveCount(0);
     // Pass and Play: on the page, locked and labelled (behind Browse modes when the library is folded).
     const browse = page.getByRole('button', { name: /browse modes/i });
     if (await browse.isVisible().catch(() => false)) await browse.click();

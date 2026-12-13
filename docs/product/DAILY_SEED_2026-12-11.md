@@ -9,8 +9,8 @@ waiting on N11. Two days later Fliptrail was found advertising daily challenges
 ([`COMPETITOR_REFRESH_2026-12-10.md`](COMPETITOR_REFRESH_2026-12-10.md)), so "none of the field has a daily" no longer held.
 
 Code: `src/shared/daily-seed.ts` (the rules), `runStartState.ts` (the start), `runResolutionController.ts` (the end),
-`src/main/steam-leaderboards.ts` (the board), `ChooseYourPathScreen.tsx`, `GameOverScreen.tsx`, `ProfileScreen.tsx`
-and `copy/dailySeedCopy.ts` (what the player sees).
+`src/main/steam-leaderboards.ts` (the board), `ChooseYourPathScreen.tsx`, `GameOverScreen.tsx`, `ProfileScreen.tsx`,
+`DailyBoard.tsx` with `records/dailyBoard.ts` (the day's board in the game) and `copy/dailySeedCopy.ts` (what the player sees).
 
 ## What the player sees
 
@@ -25,6 +25,17 @@ and `copy/dailySeedCopy.ts` (what the player sees).
   - seen marks were on, so it was kept and not posted;
   - it was a later run on the board, so it did not count.
 - **The Profile's run ledger** gets one line: days played, the best day, and the days in a row when two or more.
+- **The day's board** (added 2026-12-13, after Mega Memory put its daily's rank and top 5 in game): under entry II,
+  and on the results screen of the day's counted attempt, the day's Steam board at that run's rules version.
+  - **World**: the day's top five, then the player's own row apart beneath them when they rank lower, and a line
+    "Your place today: 41 of 1,204" once they have posted. **Friends**: the player's friends on the day's board,
+    the player kept in when below the cut. The same tabs and row styling as the records badge (`GlobalRecord.tsx`).
+  - The results screen reads the board again when the upload's rank comes back, so the player's own row is there.
+  - An empty day says "No one has posted today's descent yet"; an empty Friends tab says so too.
+  - **Without Steam** (browser, Play, itch, no client): one quiet line, "Today's leaderboard is on Steam." Never an
+    error, nothing waits on the network. On a phone or a short landscape window entry II leaves the line out (they are never the
+    Steam build, and it pushed entries III and IV past the fold in `ui-fit-contract`); the results screen keeps it. **The demo** shows the locked entry with no board and reads none: the
+    renderer does not ask (`readDailyBoard`) and main refuses (`enabled` is false in the demo flavour).
 
 ## Decisions
 
@@ -90,7 +101,13 @@ The daily follows the global record's rule (`runAssist.ts`) rather than adding a
 - The upload's own entry gives the **global rank**. The entry count comes from `getLeaderboardEntryCount`. Both
   reach the results screen when Steam answers, never before; the rank is also kept beside the day in the save.
 - **Without Steam** (browser build, itch, a machine without the client): `uploadDailyRun` answers null, nothing is
-  shown but the local line, and nothing waits on the network.
+  shown but the local line and, in the board's place, the quiet "on Steam" line; nothing waits on the network.
+- **Reading the day's board** (`getDailyLeaderboard`, IPC `steam:get-daily-leaderboard`): main takes only a real
+  `YYYYMMDD` and a positive rules version from the renderer, and only today or yesterday on Steam's clock. It
+  **finds** the board and never creates it, so looking at the menu makes no boards; a day nobody has posted reads as
+  empty. Three downloads: the global top five, the friends (Steam returns them all), and the player's own entry
+  (global around the user, no rows either side). Cached for a minute per board, dropped when the day's upload lands;
+  a read begun before the upload does not refill the cache.
 
 ### The record: an observation, not a streak that breaks
 
@@ -113,14 +130,15 @@ grace did not come back (`docs/REMOVED_MODES.md`).
 | One counted attempt, spent at the start, the ending written across midnight | `useAppStore.test.ts` ("today's descent in the store") |
 | The board name, find-or-create with the fork's enums, upload with the floor, the rank, refusals (assisted, practice, test pace, debug, demo, a day Steam's clock has not reached) | `src/main/steam.test.ts` with the mocked `steamworks.js` client; `src/main/ipc.test.ts` for the IPC's input checks |
 | The menu entry, a run from the menu to the results screen, the replay offered uncounted | `e2e/daily-seed.spec.ts`, with screenshots |
-| **Needs a real Steam build** | That the client may create `DAILY_*` boards for this app ID, that Steam allows a board per day without a limit that bites, that `globalRank` comes back on the first upload, the entry count's freshness, and the community page's display name (a client-created board has none until set) |
+| The day's board: found not created, the three downloads, the player's own row below the top five, empty and missing days, the demo and an unopened day read nothing, the cache dropped by the upload | `src/main/steam.test.ts` ("today's descent's board in the game"); `ipc.test.ts` for the input checks |
+| The board's lines, its place line, the quiet line without Steam, a refresh after the upload, a rejecting bridge | `records/dailyBoard.test.ts`, `DailyBoard.test.tsx` with a faked bridge |
+| The quiet line in the browser; with the bridge faked as Steam, the results screen and the entry show the top five, the place and the Friends tab; the demo's entry has no board | `e2e/daily-seed.spec.ts` (screenshots `01`, `04`, `04b`, `05`); `e2e/demo-flavour.spec.ts` |
+| **Needs a real Steam build** | That the client may create `DAILY_*` boards for this app ID, that Steam allows a board per day without a limit that bites, that `globalRank` comes back on the first upload, the entry count's freshness, the community page's display name (a client-created board has none until set), that `downloadScores` reads a client-created board, and that the around-user request with an empty range returns just the player's entry |
 
 ## Left out on purpose
 
 - **The Steam store page** makes no claim about the daily until a real Steam build has shown the board working
   (`docs/steam/steam-store-page.md`, "Deliberately left out").
-- **A daily board view on the menu.** The records badge reads the fixed boards; a day's world and friends rows would
-  need `downloadScores` per day. Not built until the upload is proven on Steam.
 - **A Codex topic.** The Codex does not describe seeds or share keys, so it has nothing to amend; `ENCYCLOPEDIA_VERSION`
   is unchanged.
 - **Notifications or reminders** of any kind (§25.1.9).
