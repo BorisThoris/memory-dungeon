@@ -66,5 +66,9 @@ export const RELIC_POOL_GLYPHS: Readonly<Record<RelicPoolId, ReactElement>> = {
     // Rules 123 (built as 121), the loom family: two cords tied in a knot, a pendulum on its thread, and a surveyor's chain between two pins.
     kinship_knot: token(PARCHMENT, <g>{line('M10 14 C16 14 18 26 24 26 C28 26 30 22 30 20', GOLD_DARK, 2)}{line('M10 26 C16 26 18 14 24 14 C28 14 30 18 30 20', BLOOD, 2)}</g>),
     pendulum: token(PARCHMENT, <g>{line('M14 10 L26 10', INK, 1.6)}{line('M20 10 L24 25', GOLD_DARK, 1.4)}<circle cx="24.5" cy="27" fill={BLOOD} r="3" stroke={INK} strokeOpacity="0.6" strokeWidth="1" /></g>),
-    surveyors_chain: token(PARCHMENT, <g>{line('M12 20 L28 20', GOLD_DARK, 1.2)}{[15, 20, 25].map((x) => <circle cx={x} cy="20" fill="none" key={x} r="2" stroke={GOLD_DARK} strokeWidth="1.2" />)}<circle cx="10" cy="20" fill={BLOOD} r="2" /><circle cx="30" cy="20" fill={BLOOD} r="2" /></g>)
+    surveyors_chain: token(PARCHMENT, <g>{line('M12 20 L28 20', GOLD_DARK, 1.2)}{[15, 20, 25].map((x) => <circle cx={x} cy="20" fill="none" key={x} r="2" stroke={GOLD_DARK} strokeWidth="1.2" />)}<circle cx="10" cy="20" fill={BLOOD} r="2" /><circle cx="30" cy="20" fill={BLOOD} r="2" /></g>),
+    // Rules 126, the harvest family: a scythe's long blade, a sickle's crescent, and a gleaner's basket with a sheaf.
+    scythe: token(PARCHMENT, <g>{line('M14 30 L24 10', INK, 1.8)}<path d="M24 10 C18 9 12 12 10 17 C15 14 20 13 24 13 Z" fill={GOLD_DARK} stroke={INK} strokeOpacity="0.6" strokeWidth="1" /></g>),
+    sickle: token(PARCHMENT, <g><path d="M14 12 C26 10 30 24 20 26 C26 21 23 14 14 12 Z" fill={GOLD_DARK} stroke={INK} strokeOpacity="0.6" strokeWidth="1" />{line('M20 26 L16 31', BLOOD, 2.4)}</g>),
+    gleaners_basket: token(PARCHMENT, <g>{line('M17 20 L15 10 M20 20 L20 9 M23 20 L25 10', GOLD_DARK, 1.4)}<path d="M12 20 L28 20 L25 30 L15 30 Z" fill={GOLD} stroke={INK} strokeOpacity="0.6" strokeWidth="1" />{line('M13 24 L27 24', BLOOD, 1)}</g>)
 };

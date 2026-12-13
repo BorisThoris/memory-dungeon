@@ -24,6 +24,7 @@ import { lodestoneArmed, plumbLineOpen, scoutsCordOpen, shareRowOrColumn } from 
 import { fuseCordFirstMatch, POWDER_KEG_MISS_COST } from './relic-pool-kindling';
 import { almanacOpen, gravediggersSpadeOpen, spadeRowSuit } from './relic-pool-workshop';
 import { kinshipKnotOpen, kinshipKnotRowSuit, pendulumOnBeat, surveyorsChainLights, surveyorsChainTurned } from './relic-pool-loom';
+import { cellsInLine, HARVEST_RELIC_IDS, harvestOpen, harvestTurned } from './relic-pool-harvest';
 import { boardPoolLit, chalkMarkedTileIds } from './relic-pool-board';
 import { BLOOD_PRICE_GOLD, CLEAN_SWEEP_GOLD, HOT_STREAK_MATCH_GOLD, HOT_STREAK_MISS_GOLD, MEND_THREAD_LIVES } from './relic-pool-risk';
 import { runChainTier } from './chain-tier-rules';
@@ -1686,10 +1687,11 @@ export const fuseCordOpening = <P extends readonly [Tile, Tile]>(board: BoardSta
     return pairs.reduce((best, pair) => (touching(pair) > touching(best) ? pair : best), pairs[0]!);
 };
 
-/** Rules 120 (`relic-pool-workshop.ts`): pairs the Gravedigger's Spade dug between `before` and `run` (0 without it). */
+/** Rules 120 (`relic-pool-workshop.ts`): pairs the Gravedigger's Spade dug between `before` and `run` (0 without it); rules 126 (`relic-pool-harvest.ts`): with the harvest relics' reaps. */
+const DIGGING_RELICS: ReadonlySet<string> = new Set(['gravediggers_spade', ...HARVEST_RELIC_IDS]);
 function spadeDugPairs(before: RunState, run: RunState): number {
     const last = lastRelicTriggerSeq(before);
-    return (run.relicTriggers ?? []).filter((entry) => entry.id === 'gravediggers_spade' && entry.effect === 'pop' && entry.seq > last).reduce((sum, entry) => sum + entry.amount, 0);
+    return (run.relicTriggers ?? []).filter((entry) => DIGGING_RELICS.has(entry.id) && entry.effect === 'pop' && entry.seq > last).reduce((sum, entry) => sum + entry.amount, 0);
 }
 
 // A player can only turn what the realm lets them: frozen and vined cards are passed over.
@@ -2153,6 +2155,18 @@ export const soakRun = ({
                 const unseen = (pair: readonly [Tile, Tile]): number => surveyorsChainLights(board, [cell(pair[0]), cell(pair[1])], surveyorsChainTurned(run)).filter((id) => !memory!.holds(board, id)).length;
                 const best = pairs.reduce((top, pair) => (unseen(pair) > unseen(top) ? pair : top), pairs[0]!);
                 if (unseen(best) > 0) return best[0];
+            }
+            // Rules 126: holding the Sickle with a reap left, it takes next a known pair whose two cards lie in one row or column.
+            if (pairs.length > 1 && poolRelicLive(run, 'sickle') && harvestOpen(run, 'sickle')) {
+                const cell = (tile: Tile): number => board.tiles.findIndex((other) => other.id === tile.id);
+                const inLine = pairs.filter(([a, b]) => cellsInLine(board.columns, cell(a), cell(b)));
+                if (inLine.length > 0) return pick(inLine)[0];
+            }
+            // Rules 126: holding the Gleaner's Basket with a reap left, it takes next a known pair neither of whose cards it has turned since the study.
+            if (pairs.length > 1 && poolRelicLive(run, 'gleaners_basket') && harvestOpen(run, 'gleaners_basket')) {
+                const turned = new Set(harvestTurned(run, 'gleaners_basket'));
+                const fresh = pairs.filter(([a, b]) => !turned.has(a.id) && !turned.has(b.id));
+                if (fresh.length > 0) return pick(fresh)[0];
             }
             const preferred = pairs.filter(([a, b]) => wantedIds.has(a.id) || wantedIds.has(b.id));
             return pick(preferred.length > 0 ? preferred : pairs)[0];
