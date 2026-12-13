@@ -140,14 +140,14 @@ test.describe("Today's descent", () => {
         // The day's board, read again once the upload's rank came back: the top five, then the player apart.
         const board = page.getByTestId('game-over-daily-board');
         await expect(board).toHaveAttribute('data-state', 'board', { timeout: 30_000 });
-        await expect(board.getByTestId('game-over-daily-board-place')).toHaveText('Your place today: 41 of 1,204');
-        await expect(board.getByTestId('game-over-daily-board-rows').locator('li')).toHaveText([
+        await expect(board.getByTestId('daily-board-place')).toHaveText('Your place today: 41 of 1,204');
+        await expect(board.getByTestId('daily-board-rows').locator('li')).toHaveText([
             /^1Ada12,400$/, /^2Grace9,050$/, /^3Alan8,000$/, /^4Linus7,200$/, /^5Ken6,100$/, /^41You3,300$/
         ]);
         await board.scrollIntoViewIfNeeded();
         await page.screenshot({ path: `${DIR}/04-results.png` });
-        await board.getByTestId('game-over-daily-board-tab-friends').click();
-        await expect(board.getByTestId('game-over-daily-board-rows').locator('li')).toHaveText([/^2Grace9,050$/, /^41You3,300$/]);
+        await board.getByTestId('daily-board-tab-friends').click();
+        await expect(board.getByTestId('daily-board-rows').locator('li')).toHaveText([/^2Grace9,050$/, /^41You3,300$/]);
         await page.screenshot({ path: `${DIR}/04b-results-friends.png` });
         const ended = await daily(page);
         expect(ended.days).toEqual([expect.objectContaining({ dateKey: today, ended: true })]);
@@ -161,7 +161,7 @@ test.describe("Today's descent", () => {
         const again = page.getByTestId('choose-path-daily-seed');
         await expect(again.getByTestId('choose-path-daily-seed-note')).toContainText('Counted');
         await expect(again.getByTestId('choose-path-daily-board')).toHaveAttribute('data-state', 'board');
-        await expect(again.getByTestId('choose-path-daily-board-place')).toHaveText('Your place today: 41 of 1,204');
+        await expect(again.getByTestId('daily-board-place')).toHaveText('Your place today: 41 of 1,204');
         await again.scrollIntoViewIfNeeded();
         await page.screenshot({ path: `${DIR}/05-choose-path-played.png` });
         await again.getByRole('button', { name: 'Play it again', exact: true }).click();

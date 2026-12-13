@@ -62,7 +62,7 @@ export const DailyBoard = ({
                         <button
                             aria-pressed={tab === id}
                             className={styles.tab}
-                            data-testid={`${testId}-tab-${id}`}
+                            data-testid={id === 'world' ? 'daily-board-tab-world' : 'daily-board-tab-friends'}
                             key={id}
                             onClick={() => {
                                 setTab(id);
@@ -74,11 +74,11 @@ export const DailyBoard = ({
                     ))}
                 </div>
             </div>
-            {shown.place ? <p className={styles.place} data-testid={`${testId}-place`}>{shown.place}</p> : null}
+            {shown.place ? <p className={styles.place} data-testid="daily-board-place">{shown.place}</p> : null}
             {shown.empty ? (
                 <p className={styles.empty}>{shown.empty}</p>
             ) : (
-                <ol className={styles.rows} data-testid={`${testId}-rows`}>
+                <ol className={styles.rows} data-testid="daily-board-rows">
                     {[...shown.lines, ...(shown.own ? [shown.own] : [])].map((line, index) => (
                         <li
                             className={`${line.isPlayer ? styles.self : ''} ${shown.own && index === shown.lines.length ? styles.below : ''}`.trim() || undefined}
