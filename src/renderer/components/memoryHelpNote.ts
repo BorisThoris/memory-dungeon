@@ -22,6 +22,12 @@ export interface MemoryHelpNoteInput {
     readonly otherNoteShowing: boolean;
 }
 
+/**
+ * A first boot asks once (`playtest-self-guided.spec.ts`): once the playtest's welcome has been up this boot, this note
+ * does not follow it in the same session; it waits for the next launch. `askedBefore` is what this boot already knew.
+ */
+export const playtestWelcomeAskedThisBoot = (askedBefore: boolean, welcomeDue: boolean): boolean => askedBefore || welcomeDue;
+
 /** The last run ran out of misses within the first act; a practice run does not count. */
 export const lastRunEndedEarly = (summary: SaveData['lastRunSummary'] | undefined): boolean =>
     summary != null &&
