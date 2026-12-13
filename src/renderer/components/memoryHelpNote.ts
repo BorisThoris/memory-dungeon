@@ -23,8 +23,8 @@ export interface MemoryHelpNoteInput {
 }
 
 /** The last run ran out of misses within the first act; a practice run does not count. */
-export const lastRunEndedEarly = (summary: SaveData['lastRunSummary']): boolean =>
-    summary !== null &&
+export const lastRunEndedEarly = (summary: SaveData['lastRunSummary'] | undefined): boolean =>
+    summary != null &&
     summary.practiceMode !== true &&
     summary.runEndReason === 'miss_budget' &&
     summary.highestLevel <= MEMORY_HELP_EARLY_FLOOR;
