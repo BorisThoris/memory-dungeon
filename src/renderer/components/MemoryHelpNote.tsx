@@ -23,7 +23,7 @@ const MemoryHelpNote = ({ onOpenSettings }: { onOpenSettings: () => void }) => {
     const otherNoteShowing = playtestWelcomeDue || flashingNoticeDue(!saveData.onboardingDismissed, settings.reduceMotion);
     if (!memoryHelpNoteDue({ save: saveData, settings, otherNoteShowing })) return null;
     return (
-        <div className={styles.note} data-testid="memory-help-note" role="note">
+        <div className={`${styles.note} ${styles.noteAfterContents}`} data-testid="memory-help-note" role="note">
             <span className={styles.noteTitle}>{MEMORY_HELP_NOTE_COPY.title}</span>
             <span>{MEMORY_HELP_NOTE_COPY.body}</span>
             <button

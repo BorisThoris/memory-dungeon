@@ -62,7 +62,8 @@ test.describe('iphone-se portrait with How To Play (onboarding)', () => {
 
     test('main menu Play control fully in viewport', async ({ page }) => {
         await openMainMenuFromSave(page, false);
-        await expect(page.getByText(/How To Play/i).first()).toBeVisible();
+        // The How To Play panel gave way to the Tutorial Hall entry (2026-10-06); a first run's help is that button.
+        await expect(page.getByRole('button', { name: 'Tutorial Hall' })).toBeVisible();
         await expectAppScrollportHasNoVerticalOverflow(page);
         const play = mainMenuPlayButton(page);
         await expect(play).toBeVisible({ timeout: 20_000 });

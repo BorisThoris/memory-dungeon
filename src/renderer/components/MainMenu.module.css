@@ -413,6 +413,15 @@
     color: var(--margin-paper-dim);
 }
 
+/*
+ * The note on the helps for a weaker memory (`MemoryHelpNote.tsx`) is long for a phone: above the title it pushed
+ * Play under the fold at 375x667. On a narrow or short screen it reads after the contents instead, before the colophon.
+ */
+@media (max-width: 600px), (max-height: 450px) {
+    .noteAfterContents { order: 1; margin-top: clamp(0.5rem, 1.5vh, 1rem); }
+    .noteAfterContents ~ .colophon { order: 2; }
+}
+
 /* ------------------------------------------------------------------ the colophon */
 .colophon {
     display: flex;
