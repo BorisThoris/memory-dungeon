@@ -4173,8 +4173,8 @@
     {
       "path": "e2e/daily-seed.spec.ts",
       "category": "test",
-      "bytes": 9998,
-      "sha256": "31bb241917dfdc27c0f3fcaed871a51d7a897ff3de8b226ebf841ac7c9555756"
+      "bytes": 9946,
+      "sha256": "c90062c5b9ea33613fc7deebcabf2cf7824b4a601ebc2575f0d065914f17efa0"
     },
     {
       "path": "e2e/deck-controller-reach.spec.ts",
@@ -12880,7 +12880,7 @@
       "path": "src/renderer/components/DailyBoard.module.css",
       "category": "source",
       "bytes": 2824,
-      "sha256": "9a3b89e70e94a673e5a0690d55f45efada9d49dc4372db2b5da367245410e4cb"
+      "sha256": "efdf7ed391d206d97a424679607ad09a86780fb324ec2d6d82e35d9db1b3dc6a"
     },
     {
       "path": "src/renderer/components/DailyBoard.test.tsx",
@@ -12891,8 +12891,8 @@
     {
       "path": "src/renderer/components/DailyBoard.tsx",
       "category": "source",
-      "bytes": 4521,
-      "sha256": "f2cfd679b1513d45e5b46246912936941b3c3ac16efd4275b14b8b031d81428a"
+      "bytes": 4568,
+      "sha256": "f4c2e2b7bbd410d050492c9b3e3050952d06d270c2c4206b18f14cbfe34a02b3"
     },
     {
       "path": "src/renderer/components/DescentMap.module.css",
