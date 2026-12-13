@@ -17,3 +17,16 @@ export const createPowersFtueDismissPatch = (saveData: SaveData): SavePreference
         settings: nextSave.settings
     };
 };
+
+/** The menu's note on the helps for a weaker memory, put away for this profile (`memoryHelpNote.ts`). */
+export const createMemoryHelpNoteSeenPatch = (saveData: SaveData): SavePreferencePatch => {
+    const nextSave = normalizeSaveData({
+        ...saveData,
+        memoryHelpNoteSeen: true
+    });
+
+    return {
+        saveData: nextSave,
+        settings: nextSave.settings
+    };
+};

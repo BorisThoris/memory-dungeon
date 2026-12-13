@@ -23,6 +23,7 @@ import styles from './MainMenu.module.css';
 import { GlobalRecordBadge } from './GlobalRecord';
 import { SUSPENDED_RUN_COPY } from '../copy/suspendedRunCopy';
 import FlashingLightsNotice from './FlashingLightsNotice';
+import MemoryHelpNote from './MemoryHelpNote';
 
 interface MainMenuProps {
     saveData: SaveData;
@@ -106,6 +107,9 @@ const MainMenu = ({
     const uiGain = uiSfxGainFromSettings(saveData.settings.masterVolume, saveData.settings.sfxVolume);
     // The nave leans in with the player: while Play has the pointer or the focus its candles burn up.
     const [playWarm, setPlayWarm] = useState(false);
+    // Bumped when a first-boot note closes, so the menu re-renders and the next one (`MemoryHelpNote`) can show.
+    const [, setFirstBootNotesClosed] = useState(0);
+    const onFirstBootNoteClosed = (): void => setFirstBootNotesClosed((count) => count + 1);
     const playMenuOpen = (): void => {
         resumeUiSfxContext();
         playMenuOpenSfx(uiGain);
@@ -161,7 +165,8 @@ const MainMenu = ({
                     </div>
                 ) : null}
 
-                <FlashingLightsNotice />
+                <FlashingLightsNotice onClosed={onFirstBootNoteClosed} />
+                <MemoryHelpNote onOpenSettings={onOpenSettings} />
 
                 {achievementBridgeNotice ? (
                     <div className={styles.note} role="status">

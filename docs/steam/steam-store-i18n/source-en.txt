@@ -44,3 +44,6 @@ Memory Dungeon is a memory game that turns into a roguelite. Study the cards, wa
 [*]Reduce Motion, interface scaling, and colour-blind safe marks backed by shapes.
 [*]39 achievements. No account needed; it plays offline.
 [/list]
+
+[h2]If your memory isn't your strong suit[/h2]
+You will forget cards; everyone does. There is no clock on a turn, and help is there if you want it. Pair distance hints, on from the start, show how many steps away the nearest partner of a turned card lies. Turn on seen marks (Settings, Gameplay, Assist) and every card you have turned this floor is ticked; that run is labelled Assisted and stays off the global record. Calm pacing in the run setup gives a longer look at the board, Pin marks a card to come back to, and the Tutorial Hall is practice that never touches your run. The runs stay hard: misses come from a small bank, and an empty bank ends the run.

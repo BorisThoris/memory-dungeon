@@ -6,6 +6,7 @@ import type { SaveData, Settings } from '../../shared/contracts';
 import { normalizeSaveData, normalizeUnknownSettings } from '../../shared/save-data';
 import { runPersistenceInBackground } from './backgroundPersistence';
 import {
+    createMemoryHelpNoteSeenPatch,
     createPowersFtueDismissPatch,
     type SavePreferencePatch
 } from './savePreferenceSurfaceState';
@@ -54,6 +55,12 @@ export const executeSettingsUpdate = async (
 
 export const executePowersFtueDismiss = async (deps: SavePreferenceExecutorDeps): Promise<void> => {
     const patch = createPowersFtueDismissPatch(deps.getState().saveData);
+    deps.setState(patch);
+    await deps.persistSaveData(patch.saveData);
+};
+
+export const executeMemoryHelpNoteDismiss = async (deps: SavePreferenceExecutorDeps): Promise<void> => {
+    const patch = createMemoryHelpNoteSeenPatch(deps.getState().saveData);
     deps.setState(patch);
     await deps.persistSaveData(patch.saveData);
 };

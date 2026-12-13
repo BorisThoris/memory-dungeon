@@ -31,7 +31,8 @@ export const rememberFlashingNotice = (): void => {
 /** The note is still owed: a new player, Reduce Motion off, not put away on this device. */
 export const flashingNoticeDue = (newPlayer: boolean, reduceMotion: boolean): boolean => newPlayer && !reduceMotion && !flashingNoticeSeen();
 
-const FlashingLightsNotice = () => {
+/** `onClosed` lets the menu re-render past the note, so the next first-boot note (`MemoryHelpNote`) can take its turn. */
+const FlashingLightsNotice = ({ onClosed }: { onClosed?: () => void }) => {
     const { newPlayer, settings, updateSettings, playtestWelcomeDue } = useAppStore(
         useShallow((state) => ({
             newPlayer: !state.saveData.onboardingDismissed,
@@ -48,6 +49,7 @@ const FlashingLightsNotice = () => {
     const close = (): void => {
         rememberFlashingNotice();
         setDismissed(true);
+        onClosed?.();
     };
     return (
         <div className={styles.note} data-testid="flashing-lights-notice" role="note">

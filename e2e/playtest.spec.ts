@@ -2,6 +2,9 @@ import { expect, test, type Page } from '@playwright/test';
 import { mkdirSync } from 'node:fs';
 import { boardDrawCallBudget } from '../src/shared/graphicsQuality';
 import { startClassicFromMenu } from './playablePathHelpers';
+import { dismissStartupIntro } from './startupIntroHelpers';
+import { buildVisualSaveJson, gotoWithSave, mainMenuPlayButton } from './visualScreenHelpers';
+import { STORAGE_KEY } from './tileBoardGameFlow';
 
 // This suite exercises the run, while global-record.spec covers the record popup separately.
 test.beforeEach(async ({ page }) => {
@@ -289,6 +292,45 @@ test.describe('Playtest', () => {
         const replay = await readReplay();
         console.log(`[playtest] sloppy replay record: ${JSON.stringify(replay)}`);
         expect(result.errors).toEqual([]);
+    });
+
+    /*
+     * The on-ramp for a weaker memory (2026-12-13, `memoryHelpNote.ts`): a new player meets the flashing-light
+     * note first, then the note naming the helps and where they are; the setup sheet names Calm and the Assist
+     * settings; put away, the note stays away. Screenshots in `test-results/playtest/memory-help/`.
+     */
+    test('a new player is shown the helps for a weaker memory once, after the flashing-light note', async ({ page }) => {
+        test.setTimeout(300_000);
+        const dir = 'test-results/playtest/memory-help';
+        mkdirSync(dir, { recursive: true });
+        await gotoWithSave(page, buildVisualSaveJson(false, false));
+        await dismissStartupIntro(page);
+        await expect(mainMenuPlayButton(page)).toBeVisible({ timeout: 60_000 });
+        const flashing = page.getByTestId('flashing-lights-notice');
+        const note = page.getByTestId('memory-help-note');
+        await expect(flashing).toBeVisible();
+        await expect(note).toBeHidden();
+        await flashing.getByRole('button', { name: 'Got it' }).click();
+        await expect(note).toBeVisible();
+        await expect(note).toContainText('Settings › Gameplay › Assist');
+        await page.screenshot({ path: `${dir}/01-menu-note.png` });
+
+        await mainMenuPlayButton(page).click({ force: true });
+        await page.getByRole('button', { name: 'Set up your run' }).click();
+        await expect(page.getByTestId('setup-pacing-hint')).toBeVisible();
+        await page.getByTestId('setup-pacing-hint').scrollIntoViewIfNeeded();
+        await page.screenshot({ path: `${dir}/02-setup-sheet-pacing.png` });
+
+        // Back on the menu at a phone's size, the note is still owed until it is put away.
+        await page.setViewportSize({ width: 390, height: 844 });
+        await page.goto('/', { waitUntil: 'domcontentloaded', timeout: 90_000 });
+        await dismissStartupIntro(page);
+        await expect(note).toBeVisible({ timeout: 60_000 });
+        await page.screenshot({ path: `${dir}/03-menu-note-phone.png` });
+        await page.getByTestId('memory-help-note-dismiss').click();
+        await expect(note).toBeHidden();
+        // Put away in the save itself (a reload here would re-seed the fixture save, so the stored copy is read).
+        await expect.poll(() => page.evaluate((key) => JSON.parse(localStorage.getItem(key) ?? '{}').memoryHelpNoteSeen ?? false, STORAGE_KEY)).toBe(true);
     });
 
     /*

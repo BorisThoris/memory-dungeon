@@ -1560,6 +1560,8 @@ export interface SaveData {
     playerStats?: PlayerStatsPersisted;
     unlocks?: string[];
     powersFtueSeen?: boolean;
+    /** The menu's note on the helps for a weaker memory was put away (`memoryHelpNote.ts`). Absent until then. */
+    memoryHelpNoteSeen?: boolean;
     /**
      * The ban list the player keeps in the Collection (`relic-ban-rules.ts`): relics a solo run's stops never shelve.
      * Each run holds it to its rules as it starts (`RunState.relicBans`). Absent when nothing is banned.

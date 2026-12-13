@@ -734,6 +734,7 @@ const ChooseYourPathScreen = (): ReactElement => {
 
                         <fieldset className={styles.setupGroup}>
                             <legend className={styles.setupLegend}>{CLASSIC_SETUP_COPY.pacingLabel}</legend>
+                            <p className={styles.setupHint} data-testid="setup-pacing-hint">{CLASSIC_SETUP_COPY.pacingHint}</p>
                             <label className={styles.setupRow}>
                                 <input
                                     checked={setup.pacing === 'calm'}

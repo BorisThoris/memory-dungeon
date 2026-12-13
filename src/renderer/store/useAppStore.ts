@@ -89,6 +89,7 @@ import {
     executeResumeRun
 } from './pauseResumeExecutor';
 import {
+    executeMemoryHelpNoteDismiss,
     executeMetaProgressionRewardClaim,
     executePowersFtueDismiss,
     executeSettingsUpdate
@@ -458,6 +459,15 @@ export const useAppStore = create<AppState>((set, get) => ({
 
     dismissPowersFtue: async () => {
         await executePowersFtueDismiss({
+            getState: get,
+            persistSaveData: persistSaveDataSafely,
+            persistSaveSettings,
+            setState: set
+        });
+    },
+
+    dismissMemoryHelpNote: async () => {
+        await executeMemoryHelpNoteDismiss({
             getState: get,
             persistSaveData: persistSaveDataSafely,
             persistSaveSettings,
