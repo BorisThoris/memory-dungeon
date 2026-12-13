@@ -100,7 +100,9 @@ const ProfileScreen = () => {
     const { height: viewportHeight } = useViewportSize();
     const progressRowHeight = viewportHeight > 0 && viewportHeight <= 480 ? 72 : 104;
     // A trend card is a name, a 36px chart and two lines; sideways on a phone the chart thins to 22px.
-    const trendRowHeight = viewportHeight > 0 && viewportHeight <= 480 ? 92 : 124;
+    // Sideways on a phone the ledger has one ~92px row: two wide cards keep each line on one line there.
+    const trendRowHeight = viewportHeight > 0 && viewportHeight <= 480 ? 92 : 132;
+    const trendColumnWidth = viewportHeight > 0 && viewportHeight <= 480 ? 330 : 250;
 
     return (
         <MetaShell
@@ -210,7 +212,7 @@ const ProfileScreen = () => {
                         items={trendSeries}
                         itemNoun="trends"
                         keyForItem={(series) => series.metric}
-                        minColumnWidth={240}
+                        minColumnWidth={trendColumnWidth}
                         renderItem={(series: RunTrendSeries) => {
                             const format = (value: number): string => formatRunTrendValue(series.metric, value);
                             const title = RUN_TRENDS_COPY.title[series.metric];
@@ -220,8 +222,8 @@ const ProfileScreen = () => {
                                     data-metric={series.metric}
                                     data-testid={`profile-run-trend-${series.metric}`}
                                 >
-                                    <div className={styles.ledgerCardTop}>
-                                        <strong className={styles.historyMode}>{title}</strong>
+                                    <div className={styles.trendTop}>
+                                        <strong className={styles.trendTitle}>{title}</strong>
                                         <span className={styles.trendHint}>{RUN_TRENDS_COPY.hint[series.metric]}</span>
                                     </div>
                                     {series.known === 0 ? (

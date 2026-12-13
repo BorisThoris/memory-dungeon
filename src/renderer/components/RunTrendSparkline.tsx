@@ -17,7 +17,7 @@ export interface RunTrendSparklineProps {
 }
 
 /** Each point's x and y in the chart's box, or null for a gap; a flat series draws at mid-height. */
-export const sparklineCoordinates = (points: readonly (number | null)[]): ({ x: number; y: number } | null)[] => {
+const sparklineCoordinates = (points: readonly (number | null)[]): ({ x: number; y: number } | null)[] => {
     const known = points.filter((value): value is number => value !== null);
     const low = known.length > 0 ? Math.min(...known) : 0;
     const high = known.length > 0 ? Math.max(...known) : 0;
@@ -70,12 +70,10 @@ const RunTrendSparkline = ({ ariaLabel, points, testId }: RunTrendSparklineProps
             )}
             {coordinates.map((point, index) =>
                 point === null ? null : (
-                    <circle
+                    <path
                         className={index === lastIndex ? styles.trendLatest : styles.trendDot}
-                        cx={point.x}
-                        cy={point.y}
+                        d={`M${point.x.toFixed(1)} ${point.y.toFixed(1)}h0`}
                         key={index}
-                        r={index === lastIndex ? 2.6 : 1.4}
                     />
                 )
             )}

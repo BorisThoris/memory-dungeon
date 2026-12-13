@@ -22,10 +22,10 @@ export const RUN_TRENDS_METRICS = ['floor', 'score', 'matchRate', 'bestChain'] a
 export type RunTrendMetric = (typeof RUN_TRENDS_METRICS)[number];
 
 /** The most runs on each side of the recent-against-earlier comparison. */
-export const RUN_TRENDS_WINDOW = 10;
+const RUN_TRENDS_WINDOW = 10;
 
 /** Fewer known values than this on a side and the comparison is not drawn. */
-export const RUN_TRENDS_MIN_WINDOW = 2;
+const RUN_TRENDS_MIN_WINDOW = 2;
 
 export interface RunTrendComparison {
     /** How many runs each side averages: the recent side is the newest `size`, the earlier side the `size` before. */
