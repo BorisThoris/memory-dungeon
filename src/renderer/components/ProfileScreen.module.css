@@ -138,6 +138,7 @@
 
 .ledgerTabs {
     display: flex;
+    flex-wrap: wrap;
     gap: 0 1.2rem;
 }
 
@@ -274,6 +275,94 @@
     font-variant-numeric: lining-nums tabular-nums;
 }
 
+/*
+ * Your runs over time: a ruled card like the run rows, with an ink sparkline on the paper. The line
+ * is the paper's own soft ink and the newest run's dot is gold, the ledger's one accent.
+ */
+.trendCard {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    height: 100%;
+    min-width: 0;
+    padding: 0.4rem 0.6rem;
+    border: 1px solid var(--margin-hairline-soft);
+    border-top: 2px solid var(--margin-hairline);
+    border-radius: 3px;
+    background: color-mix(in srgb, var(--margin-ink) 55%, transparent);
+    font-size: 0.8rem;
+}
+
+.trendCard .historyResult,
+.trendCard .historyDate {
+    line-height: 1.25;
+}
+
+.trendHint {
+    min-width: 0;
+    color: var(--margin-paper-dim);
+    font-size: 0.75rem;
+    font-style: italic;
+    line-height: 1.2;
+}
+
+.trendTop {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.trendTitle {
+    font-family: var(--margin-heading-font);
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--margin-paper);
+}
+
+/* The chart takes what the card has to spare: 36px at the least, up to 80 where the grid grows a row. */
+.trendChart {
+    display: block;
+    flex: 1 1 36px;
+    width: 100%;
+    height: auto;
+    min-height: 18px;
+    max-height: 80px;
+    overflow: visible;
+}
+
+.trendBaseline {
+    stroke: var(--margin-hairline-soft);
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
+}
+
+.trendLine {
+    fill: none;
+    stroke: var(--margin-paper-soft);
+    stroke-width: 1.5;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
+}
+
+/* Dots are round caps on zero-length strokes, so a chart stretched to its card keeps them round. */
+.trendDot {
+    fill: none;
+    stroke: var(--margin-paper-dim);
+    stroke-width: 3;
+    stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
+}
+
+.trendLatest {
+    fill: none;
+    stroke: var(--margin-gold);
+    stroke-width: 6;
+    stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
+}
+
 .footer {
     display: flex;
     flex-wrap: wrap;
@@ -405,6 +494,26 @@
     .progressMeta {
         font-size: 0.75rem;
         line-height: 1.25;
+    }
+
+    /* A trend card sideways keeps its name, a thinner chart and the numbers; the hint steps aside. */
+    .trendHint {
+        display: none;
+    }
+
+    .trendCard {
+        gap: 0.05rem;
+        padding: 0.3rem 0.6rem;
+        font-size: 0.75rem;
+    }
+
+    .trendChart {
+        flex-basis: 20px;
+        max-height: 24px;
+    }
+
+    .trendTitle {
+        font-size: 0.9rem;
     }
 
     /*

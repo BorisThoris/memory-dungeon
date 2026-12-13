@@ -307,4 +307,67 @@ describe('ProfileScreen', () => {
         expect(claim === null || /^Claim .+/.test(claim.textContent ?? '')).toBe(true);
         expect(screen.getByTestId('profile-screen')).toBeInTheDocument();
     });
+    it('shows the runs over time: floor, score, match rate and best chain, practice left out', () => {
+        const saveData = createDefaultSaveData();
+        // Newest first: floors 9, 8, ... 2, then a practice run that must not count.
+        saveData.runHistory = [
+            ...Array.from({ length: 8 }, (_, index) => ({
+                endedAtIso: new Date(Date.UTC(2026, 10, 20 - index)).toISOString(),
+                highestLevel: 9 - index,
+                mode: 'Classic Dungeon',
+                shareKey: `md1:classic:125:${500 + index}`,
+                totalScore: 1000 + 100 * (8 - index),
+                matchesFound: 30,
+                mismatches: 10,
+                bestChain: 3
+            })),
+            {
+                endedAtIso: '2026-11-01T12:00:00.000Z',
+                highestLevel: 40,
+                mode: 'Practice',
+                shareKey: 'md1:practice:125:77',
+                totalScore: 99000
+            }
+        ];
+        profileStoreMocks.saveData = saveData;
+
+        render(<ProfileScreen />);
+        fireEvent.click(screen.getByTestId('profile-ledger-trends'));
+
+        const trends = screen.getByTestId('profile-run-trends');
+        expect(screen.queryByTestId('profile-progress-grid')).not.toBeInTheDocument();
+        expect(screen.getByTestId('profile-run-trends-count')).toHaveTextContent('8 recorded runs · 1 practice run left out');
+        const floor = within(trends).getByTestId('profile-run-trend-floor');
+        expect(floor).toHaveTextContent('Latest 9 · average 5.5 · best 9');
+        // Eight runs: the last four (9..6, 7.5) beside the four before (5..2, 3.5).
+        expect(floor).toHaveTextContent('Last 4 runs: 7.5 · the 4 before: 3.5');
+        expect(within(trends).getByTestId('profile-run-trend-chart-floor')).toHaveAttribute(
+            'aria-label',
+            'Floor reached, oldest run to newest: 2, 3, 4, 5, 6, 7, 8, 9'
+        );
+        expect(within(trends).getByTestId('profile-run-trend-matchRate')).toHaveTextContent('Latest 75%');
+        expect(within(trends).getByTestId('profile-run-trend-score')).not.toHaveTextContent('99,000');
+        expect(within(trends).getByTestId('profile-run-trend-bestChain')).toHaveTextContent('best 3');
+    });
+
+    it('says where trends will appear on a profile with no finished run', () => {
+        render(<ProfileScreen />);
+        fireEvent.click(screen.getByTestId('profile-ledger-trends'));
+        expect(screen.getByTestId('profile-run-trends')).toHaveTextContent(/Finish a run to see it here/i);
+        expect(screen.queryByTestId('profile-run-trends-count')).not.toBeInTheDocument();
+    });
+
+    it('marks a metric older runs never recorded instead of drawing it at zero', () => {
+        const saveData = createDefaultSaveData();
+        saveData.runHistory = [
+            { endedAtIso: '2026-09-04T12:00:00.000Z', highestLevel: 6, mode: 'Classic Dungeon', shareKey: null, totalScore: 900 }
+        ];
+        profileStoreMocks.saveData = saveData;
+        render(<ProfileScreen />);
+        fireEvent.click(screen.getByTestId('profile-ledger-trends'));
+        const rate = screen.getByTestId('profile-run-trend-matchRate');
+        expect(rate).toHaveTextContent(/Recorded from this version on/i);
+        expect(screen.queryByTestId('profile-run-trend-chart-matchRate')).not.toBeInTheDocument();
+        expect(screen.getByTestId('profile-run-trend-floor')).toHaveTextContent(/Four runs or more/i);
+    });
 });

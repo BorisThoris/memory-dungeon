@@ -330,6 +330,27 @@ test.describe('UI fit contract', () => {
         });
     }
 
+    /*
+     * Profile's runs over time (`run-trends.ts`): the fourth ledger tab, on a full history whose
+     * rows carry the match counts and chains, so every card draws its line. The tab is chosen after
+     * each resize; a screenshot per window goes to test-results/profile-trends/ to be looked at.
+     */
+    test('profile runs over time fit every window', async ({ page }) => {
+        test.setTimeout(300_000);
+        const save = buildPopulatedProfileSaveJson(true);
+        await atEverySize(page, 'profile trends', async () => {
+            await gotoWithSave(page, save);
+            await waitForMainMenuPlay(page);
+            await page.getByRole('button', { name: /^profile$/i }).click();
+            await page.getByTestId('profile-ledger-trends').click();
+            await expect(page.getByTestId('profile-run-trends')).toBeVisible();
+            await expect(page.getByTestId('profile-run-trend-chart-floor')).toBeVisible();
+            await page.waitForTimeout(500);
+            const size = page.viewportSize();
+            await page.screenshot({ path: `test-results/profile-trends/profile-trends-${size?.width}x${size?.height}.png` });
+        });
+    });
+
     test('optional play options fit every window', async ({ page }) => {
         test.setTimeout(300_000);
         const save = buildVisualSaveJson(true);

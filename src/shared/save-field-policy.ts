@@ -16,7 +16,7 @@ export interface SaveFieldPolicy {
     recoveryPolicy: string;
 }
 
-export const SAVE_FIELD_POLICY_VERSION = 'save-224-v16';
+export const SAVE_FIELD_POLICY_VERSION = 'save-224-v17';
 
 const SAVE_FIELD_POLICIES: readonly SaveFieldPolicy[] = [
     {
@@ -34,6 +34,22 @@ const SAVE_FIELD_POLICIES: readonly SaveFieldPolicy[] = [
         migrationRequiredWhenChanged: true,
         recoveryPolicy:
             'Keys carry their own md1 prefix, so a later key shape is refused rather than misread; a refused key reads as no key.'
+    },
+    {
+        field: 'runHistory.matchesFound',
+        scope: 'persisted_save',
+        owner: 'SaveData',
+        migrationRequiredWhenChanged: false,
+        recoveryPolicy:
+            'Turns that matched in the run, for the Profile match rate over time. Absent on rows from before 2026-12-13 and on an unreadable value; that row then has no match rate, never a zero.'
+    },
+    {
+        field: 'runHistory.mismatches',
+        scope: 'persisted_save',
+        owner: 'SaveData',
+        migrationRequiredWhenChanged: false,
+        recoveryPolicy:
+            'Turns that missed in the run, read with runHistory.matchesFound. Absent on older rows and on an unreadable value; that row then has no match rate.'
     },
     {
         field: 'lastRunSummary.runSeed',

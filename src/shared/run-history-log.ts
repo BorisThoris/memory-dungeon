@@ -48,7 +48,9 @@ export const normalizeRunHistoryRecord = (input: unknown): RunHistoryRecord | nu
         ...(typeof input.strongestReaction === 'number' && Number.isSafeInteger(input.strongestReaction) ? { strongestReaction: runNonNegativeInteger(input.strongestReaction) } : {}),
         ...(bestChain > 0 ? { bestChain } : {}),
         ...(biggestChunk > 0 ? { biggestChunk } : {}),
-        ...(input.assisted === true ? { assisted: true } : {})
+        ...(input.assisted === true ? { assisted: true } : {}),
+        ...(typeof input.matchesFound === 'number' && Number.isSafeInteger(input.matchesFound) ? { matchesFound: runNonNegativeInteger(input.matchesFound) } : {}),
+        ...(typeof input.mismatches === 'number' && Number.isSafeInteger(input.mismatches) ? { mismatches: runNonNegativeInteger(input.mismatches) } : {})
     };
 };
 
@@ -87,7 +89,9 @@ export const buildRunHistoryRecord = (run: RunState, endedAtIso: string): RunHis
         strongestReaction: runNonNegativeInteger(run.strongestReactionThisRun),
         ...(bestChain > 0 ? { bestChain } : {}),
         ...(biggestChunk > 0 ? { biggestChunk } : {}),
-        ...(run.assisted ? { assisted: true } : {})
+        ...(run.assisted ? { assisted: true } : {}),
+        matchesFound: runNonNegativeInteger(run.stats.matchesFound),
+        mismatches: runNonNegativeInteger(run.stats.mismatches)
     };
 };
 
