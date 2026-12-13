@@ -34,7 +34,7 @@ export const DAILY_SEED_COPY = {
     resultHeading: (dateKey: string): string => tr`Today's descent · ${dailyDateLabel(dateKey)}`,
     resultCounted: (): string => tr.s("This was the day's counted descent."),
     resultRank: (rank: number, entries: number): string =>
-        entries > 0 ? tr`Ranked ${rank} of ${entries} on the day's Steam leaderboard.` : tr`Ranked ${rank} on the day's Steam leaderboard.`,
+        entries > 0 ? tr`Ranked ${score(rank)} of ${score(entries)} on the day's Steam leaderboard.` : tr`Ranked ${score(rank)} on the day's Steam leaderboard.`,
     resultLocal: (): string => tr.s('Kept in this profile.'),
     resultAssisted: (): string => tr.s('With seen marks on: kept in this profile, not posted to a leaderboard.'),
     resultReplay: (): string => tr.s("Not counted for the day: today's descent was already played."),
