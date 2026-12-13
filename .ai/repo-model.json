@@ -5,11 +5,11 @@
     "name": "memory-dungeon",
     "trackedFileCount": 3896,
     "codeFileCount": 1679,
-    "exportedSymbolCount": 5517,
+    "exportedSymbolCount": 5518,
     "contentItemCount": 16,
     "mechanicCount": 111,
     "stateFieldCount": 188,
-    "relationshipCount": 15795
+    "relationshipCount": 15796
   },
   "inventory": [
     {
@@ -4401,14 +4401,14 @@
     {
       "path": "e2e/playtest-self-guided.spec.ts",
       "category": "test",
-      "bytes": 35170,
-      "sha256": "5d26211338b028a65d8fc6818d622ea95d2f2ed0cc1da53f166f73b076ac072d"
+      "bytes": 35348,
+      "sha256": "08fc287183388ee7f4d1a339512d027fcaa6c00431924cc2ab50cc7b132b4281"
     },
     {
       "path": "e2e/playtest.spec.ts",
       "category": "test",
-      "bytes": 20872,
-      "sha256": "b139d1d4cd11fba2a87b878c2ebeba0daeb73ca59840c1cdf5e441a3a1850c23"
+      "bytes": 20893,
+      "sha256": "9dc45a0e9cd71cca40f090696ddd74adc230130cbfae58495f163813bc72e23c"
     },
     {
       "path": "e2e/pngDiff.ts",
@@ -13539,20 +13539,20 @@
     {
       "path": "src/renderer/components/memoryHelpNote.test.ts",
       "category": "test",
-      "bytes": 4256,
-      "sha256": "fc6fd31de8a7f631d56dc59d5fd94f93382db3f8c1b6a3256709c47feb1a8607"
+      "bytes": 4713,
+      "sha256": "46f41b673cd2968d7b4d810c676485673fd6ce34b67a19c9d68366f8d2909df9"
     },
     {
       "path": "src/renderer/components/memoryHelpNote.ts",
       "category": "source",
-      "bytes": 1998,
-      "sha256": "1806debe8b21acd59ec2cffe2d589237acc7936bb28f1a9dc92fce1184cbba31"
+      "bytes": 2374,
+      "sha256": "6c9f98e9bab68635ce0fd3c7a05321b3dc3d17ac061231b464c0ecbf84ad515c"
     },
     {
       "path": "src/renderer/components/MemoryHelpNote.tsx",
       "category": "source",
-      "bytes": 2220,
-      "sha256": "b32df4c6e92817585a8225b2507e356390a2fc03845c7f92a4252ed211ff1de5"
+      "bytes": 2530,
+      "sha256": "fa4c86e4904a96d6f139144e252e114c6daa33fc08b79aac5aac42c447383b48"
     },
     {
       "path": "src/renderer/components/MetaScreen.module.css",
@@ -32087,7 +32087,7 @@
       "path": "src/renderer/components/memoryHelpNote.test.ts",
       "layer": "renderer",
       "role": "test",
-      "lineCount": 78,
+      "lineCount": 86,
       "imports": [
         "file:src/renderer/components/memoryHelpNote.ts",
         "file:src/renderer/copy/memoryHelpNoteCopy.ts",
@@ -32103,7 +32103,7 @@
       "path": "src/renderer/components/memoryHelpNote.ts",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 38,
+      "lineCount": 44,
       "imports": [
         "file:src/shared/contracts.ts",
         "file:src/shared/floor-mutator-schedule.ts"
@@ -32112,7 +32112,8 @@
         "symbol:src/renderer/components/memoryHelpNote.ts#lastRunEndedEarly",
         "symbol:src/renderer/components/memoryHelpNote.ts#MEMORY_HELP_EARLY_FLOOR",
         "symbol:src/renderer/components/memoryHelpNote.ts#memoryHelpNoteDue",
-        "symbol:src/renderer/components/memoryHelpNote.ts#MemoryHelpNoteInput"
+        "symbol:src/renderer/components/memoryHelpNote.ts#MemoryHelpNoteInput",
+        "symbol:src/renderer/components/memoryHelpNote.ts#playtestWelcomeAskedThisBoot"
       ],
       "testedBy": [
         "file:src/renderer/components/memoryHelpNote.test.ts"
@@ -32123,7 +32124,7 @@
       "path": "src/renderer/components/MemoryHelpNote.tsx",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 47,
+      "lineCount": 52,
       "imports": [
         "file:src/renderer/components/FlashingLightsNotice.tsx",
         "file:src/renderer/components/memoryHelpNote.ts",
@@ -65007,8 +65008,8 @@
       "name": "lastRunEndedEarly",
       "kind": "value",
       "file": "src/renderer/components/memoryHelpNote.ts",
-      "line": 26,
-      "endLine": 30
+      "line": 32,
+      "endLine": 36
     },
     {
       "id": "symbol:src/renderer/components/memoryHelpNote.ts#MEMORY_HELP_EARLY_FLOOR",
@@ -65023,8 +65024,8 @@
       "name": "memoryHelpNoteDue",
       "kind": "value",
       "file": "src/renderer/components/memoryHelpNote.ts",
-      "line": 32,
-      "endLine": 37
+      "line": 38,
+      "endLine": 43
     },
     {
       "id": "symbol:src/renderer/components/memoryHelpNote.ts#MemoryHelpNoteInput",
@@ -65035,12 +65036,20 @@
       "endLine": 23
     },
     {
+      "id": "symbol:src/renderer/components/memoryHelpNote.ts#playtestWelcomeAskedThisBoot",
+      "name": "playtestWelcomeAskedThisBoot",
+      "kind": "value",
+      "file": "src/renderer/components/memoryHelpNote.ts",
+      "line": 29,
+      "endLine": 29
+    },
+    {
       "id": "symbol:src/renderer/components/MemoryHelpNote.tsx#default",
       "name": "default",
       "kind": "ExportAssignment",
       "file": "src/renderer/components/MemoryHelpNote.tsx",
-      "line": 46,
-      "endLine": 46
+      "line": 51,
+      "endLine": 51
     },
     {
       "id": "symbol:src/renderer/components/metaStackedShellLayout.ts#getMetaSubscreenLayout",
@@ -115941,6 +115950,12 @@
       "id": "exports:src/renderer/components/memoryHelpNote.ts->symbol:src/renderer/components/memoryHelpNote.ts#MemoryHelpNoteInput",
       "source": "file:src/renderer/components/memoryHelpNote.ts",
       "target": "symbol:src/renderer/components/memoryHelpNote.ts#MemoryHelpNoteInput",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/components/memoryHelpNote.ts->symbol:src/renderer/components/memoryHelpNote.ts#playtestWelcomeAskedThisBoot",
+      "source": "file:src/renderer/components/memoryHelpNote.ts",
+      "target": "symbol:src/renderer/components/memoryHelpNote.ts#playtestWelcomeAskedThisBoot",
       "kind": "exports"
     },
     {
