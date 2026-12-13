@@ -47,11 +47,11 @@ path; for the others it is in the raw notes.
 | Remove cards / sell | Burn | rest-site remove | ? | sell | ? | sell relics; no deck to thin (bomb/sweep in a floor) |
 | Rule-changing bosses | yes | yes | curses | 3 bosses, 4 elites + tarot set | ? | 3 act bosses + Colossus, 13 mutators |
 | Info tools | stamps, reveals | tags | Arcana | Spread, Crystal Ball, undo-error | | peek, pin, undo, shuffle, Long Look |
-| Several starts (decks/heroes) | 11 decks | heroes (more added in v1.1 and v1.2) | | 2 decks | 3 champions | **none** (camp preference only) |
+| Several starts (decks/heroes) | 11 decks | heroes (more added in v1.1 and v1.2) | | 2 decks | 3 champions | five starting kits since 2026-12-11 (`starting-kit-rules.ts`), variety not power |
 | Difficulty ladder | per deck (~4) | 4 | ? | 5 | 2 | **20 Depths** (`depth-rules.ts`) |
 | Endless | yes | | ? | | Infinite | yes |
-| Leaderboards | | | | **Steam world + friends** | | one global best (Cloudflare worker); Steam boards open (SR-B5) |
-| Daily / seeded | internal only | | | | | **shared `md1` seed keys** (`run-share-key.ts`); **today's descent** since 2026-12-11, its board (top five, your place, friends) shown in game since 2026-12-13 |
+| Leaderboards | | | | **Steam world + friends** | | one global best (Cloudflare worker); Steam world + friends boards built (SR-B5, landed 2026-12-08), waiting on a real Steam build |
+| Daily / seeded | internal only | | | | Mega Memory: a daily with an in-game board since 2026-12-10; Fliptrail advertises one | **shared `md1` seed keys** (`run-share-key.ts`); **today's descent** since 2026-12-11, its board (top five, your place, friends) shown in game since 2026-12-13 |
 | Run history | planned, not seen shipped | | | records | | **last 20 runs** (`run-history-log.ts`) |
 | Collection / ban list | collection, **ban 10 items** | unlock conditions | handbook | collection | | Collection + Codex with unlock conditions; **ban list built 2026-12-10**: up to a third of the shelf's pool, ten at most (9 of 28) (`relic-ban-rules.ts`) |
 | Achievements | 33 | 49 | 0 | 0 | 0 | 39 (31 until 2026-12-12) |
@@ -59,11 +59,13 @@ path; for the others it is in the raw notes.
 | Deck | Playable | **Verified** | Playable | Unknown | Playable | not run on a Deck (SR-C4) |
 | Mobile | iOS + Android | | | | | web build; Google Play plan only (`docs/GOOGLE_PLAY.md`) |
 | Colourblind | Steam tag | | | | | built in, shapes on traits (`color-vision.ts`) |
-| Text size / reduced motion | not advertised by anyone | | | | | **both** (`contracts.ts` settings) |
+| Text size / reduced motion | Replicat, P&P and Mega Memory declare Steam's Camera Comfort (sweep 2026-12-13) | | | | | **both** (`contracts.ts` settings) |
 | No timed input | yes | yes | | **no** (every stage on a clock) | short memorise | no run clock; memorise window counts down |
-| Mark seen cards | **asked for** in its top negative review | player tags | | seals (by a boss) | | Pin: player-placed marks, 3 at a time (`src/mechanics/pin/mechanic.ts`); no automatic seen mark |
+| Mark seen cards | **asked for** in its top negative review | player tags | | seals (by a boss) | | Pin: player-placed marks, 3 at a time (`src/mechanics/pin/mechanic.ts`); automatic seen marks as an opt-in assist since 2026-12-08 |
 | Scoring breakdown | added 2026-01 | | added later | | | score terms + floater (`score-terms-rules.ts`) |
-| Share image | not checked | not checked | not checked | not checked | not checked | share text + seed; no share image |
+| Share image | not checked | not checked | not checked | not checked | not checked | share text + seed; share image (1200x630 run card) since 2026-12-08 |
+
+**Sweep 2026-12-13** (`/mnt/d/agent-work/memory-dungeon/2026-12-13-competitors/REFRESH.md`): new since 12-08 are Cats and Hats (Steam 4777960, a cozy roguelike memory deckbuilder, demo out since 2026-10-04, 94% of 19), Pair Slayer's demo (2026-10-16), Memory Palace's demo, Mega Memory (4277730, classic pairs with a daily board) and Memo Dungeon on itch (sequence recall; its name is close to ours). Replicat's Google Play port has 100+ downloads.
 
 ## 3. The gaps, classified
 
@@ -106,7 +108,7 @@ Each gap is in one of four classes:
    §95 sets three conditions. Phase 3 has shipped, and the competitors suggest a shared board would be discussed
    (Neuroflip's praised ranking). The open condition is a positive improvement delta on replayed seeds (§56.4, N11).
    That is read from real players' run history, so it waits for the ST-8 playtests.
-   - With Steam leaderboards (SR-B5), a daily seed board is the feature no competitor has.
+   - With Steam leaderboards (SR-B5), a daily seed board was the feature no competitor had; Mega Memory shipped one on 2026-12-10, so it is now parity, not a lead.
    - It needs a date-keyed seed, its own board, and to stay inside the one mode.
 3. **Neuroflip's fairness rule** (a miss on a never-seen card is free).
    - Its players praise it, and it answers G8's "luck at depth".
@@ -119,10 +121,10 @@ Each gap is in one of four classes:
 ### Leads to protect
 
 - **Chain reactions and the combo** (cascade, pop, Fever, music that climbs). No competitor's page describes one.
-- **Shared seeds and run history.** No competitor advertises a seed a player can pick or share. Replicat planned a run history
+- **Shared seeds and run history.** No competitor advertises a seed a player can pick or share (still true 2026-12-13; a shared daily board is no longer ours alone, see Mega Memory). Replicat planned a run history
   that has not been seen to ship.
-- **Accessibility breadth.** Text size, reduced motion, shake slider, built-in colour-vision palettes, a screen-reader
-  mirror and no run clock. Nobody advertises the first two. Neuroflip is on a clock at every stage. **Say so on the
+- **Accessibility breadth.** Text size, reduced motion, shake slider, colour-blind-safe symbols and trait marks (a statement in Settings, not a palette switch), a screen-reader
+  mirror and no run clock. Replicat, P&P and Mega Memory now declare Steam's Camera Comfort, so reduced motion is no longer ours alone. Neuroflip is on a clock at every stage. **Say so on the
   store page** (SR-B7).
 - **20 Depths**, against 4-5 rungs elsewhere. The setup sheet already shows how far up the ladder the player has opened (`setup-depth-ladder` in `ChooseYourPathScreen.tsx`), which Replicat added in 1.0.2.
 - **Variety-only meta.** Replicat's "too hard for weak memories, no permanent power" gripe cuts both ways. Our
@@ -138,7 +140,7 @@ relic re-measure (none earns a place). The pool ban list followed on 2026-12-10.
 | Six machine-drafted languages; competitors list 14-19 | Native reviewers (SR-E3). The store lists only reviewed languages |
 | Steam Deck rating | A Proton and real-Deck run (SR-C4) |
 | Leaderboards, overlay and save dialog in a real Steam build | The owner's Steam partner setup and a depot upload |
-| Relic pool 27 vs 80+ | New rule-bending relics (ST-4 rules); the Compass Needle (rules 117), Mason's Square and the Lodestone (rules 118), the Bellows (rules 119, the first of the kindling family), and the Jeweler's Loupe and the Gravedigger's Spade (rules 120, the workshop family) passed. The four gold relics passed the store ablation but fail the pick-share bar; readying them needs the owner to change that bar or the soak's buyer. Pool size is not the limit yet: 27 relics keep the 21-relic shelf's store gain (2026-12-09); keep new relics out of the crowded common bucket and judge each at 400 paired seeds on two bases. The loom family's three uncommons (rules 123, built as 121): the Pendulum is readied with a pick-share exemption (it passes everything but pick share, which the 2026-12-10 buyer diagnostic traced to the buyer). At rules 125 the redesigned Surveyor's Chain passes R7, R9 and the store gain but not pick share for the careful player under either buyer, and the redesigned Kinship Knot fails R9; both stay held back, so the shelf stays at 28. An uncommon knowledge relic cannot reach 1/(2N) with the soak's planned buyer, so growing past 27 under the "uncommon or rare" rule needs the owner to change that bar or the buyer |
+| Relic pool 28 vs 80+ | New rule-bending relics (ST-4 rules); the Compass Needle (rules 117), Mason's Square and the Lodestone (rules 118), the Bellows (rules 119, the first of the kindling family), and the Jeweler's Loupe and the Gravedigger's Spade (rules 120, the workshop family) passed. The four gold relics passed the store ablation but fail the pick-share bar; readying them needs the owner to change that bar or the soak's buyer. Pool size is not the limit yet: 27 relics keep the 21-relic shelf's store gain (2026-12-09); keep new relics out of the crowded common bucket and judge each at 400 paired seeds on two bases. The loom family's three uncommons (rules 123, built as 121): the Pendulum is readied with a pick-share exemption (it passes everything but pick share, which the 2026-12-10 buyer diagnostic traced to the buyer). At rules 125 the redesigned Surveyor's Chain passes R7, R9 and the store gain but not pick share for the careful player under either buyer, and the redesigned Kinship Knot fails R9; both stay held back, so the shelf stays at 28. An uncommon knowledge relic cannot reach 1/(2N) with the soak's planned buyer, so growing past 27 under the "uncommon or rare" rule needs the owner to change that bar or the buyer |
 | ~~Starting kits~~ | **Built 2026-12-11** after the owner overturned C.8 for variety-only kits (`STARTING_KITS_2026-12-11.md`) |
 | ~~Daily seed~~ | **Built 2026-12-11** (owner's ruling); its board shown in game since 2026-12-13. The Steam board itself (uploads and downloads on a client-created board) waits for a real Steam build, like the other leaderboards |
 | Pair hints and the global record | **Closed 2026-12-11:** hints count for the record (option 0 above) |
