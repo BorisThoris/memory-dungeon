@@ -37,7 +37,7 @@ export default defineMechanic({
             reason: 'The Scythe acts only once bought at the stop, and the census players never shop. The unit tests walk its beat, the reap of the nearest pair not turned since the study, the floor limit and the rules-126 gate through the real turn seam, and the relic-value soak gifts it and counts its triggers.'
         }
     },
-    hall: { checkedElsewhere: 'TODO(measure)' },
+    hall: { checkedElsewhere: 'Held back: no run can hold it, so a hall room would walk a relic that never acts. relic-pool-harvest.test.ts readies it and walks its beat and its reap through the real turn and flip seams.' },
     codex: { see: [{ list: 'core', topic: 'store' }] },
     soak: { invariants: ['a Scythe reap answers a match on its beat and takes one face-down pair not turned since the study'] }
 });
