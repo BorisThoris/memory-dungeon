@@ -301,7 +301,7 @@ describe('the relic-value report, held-back relics', () => {
         const during = await withRelicsReady(heldBackRelics(), () => ({ ready: heldBackRelics().length, given: gift() }));
         expect(during).toEqual({ ready: 0, given: 1 });
         expect([...RELIC_POOL_READY].sort()).toEqual(before);
-        expect(heldBackRelics()).toHaveLength(18);
+        expect(heldBackRelics()).toHaveLength(20);
     }, censusTimeout(300_000));
 });
 

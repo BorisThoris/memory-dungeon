@@ -2028,12 +2028,13 @@ a floor (probe 2: +2.31, +2.42, +2.39). No further retune.
 0 invariant violations in the 9,600 relic-value runs, and 2 in the 6,400 store-ablation runs, both a false alarm of an older invariant (below).
 
 **R7 and R9** (gifted at the first stop, store off; floors gained, 95% bootstrap interval, bases 31337 and 1000003 pooled,
-1,600 pairs; R9 median floors from the gift to the first pair reaped, the share of holders it ever paid in brackets):
+1,600 pairs; R9 median floors from the gift to the first pair reaped, the share of holders it ever paid in brackets, the
+same on each base but for the Sickle's 99% for the average player on base 1000003):
 
 | Relic | informed-average | informed-careful | both players | R9 average / careful | Lives bar |
 |---|---|---|---|---|---|
 | Scythe | +1.51 [1.16, 1.86] | +2.82 [1.99, 3.64] | **+2.17 [1.71, 2.66]** pass | 1 (100%) / 1 (100%) pass | pass |
-| Sickle | +0.78 [0.43, 1.12] | +1.54 [0.69, 2.38] | **+1.16 [0.73, 1.62]** pass | 1 (100%) / 1 (100%) pass | **FAIL** |
+| Sickle | +0.78 [0.43, 1.12] | +1.54 [0.69, 2.38] | **+1.16 [0.73, 1.62]** pass | 1 (99%) / 1 (100%) pass | **FAIL** |
 | Gleaner's Basket | +1.31 [0.94, 1.68] | +1.78 [1.00, 2.56] | **+1.54 [1.11, 1.98]** pass | 1 (100%) / 1 (100%) pass | **FAIL** |
 | Deep Pockets (reference) | +0.94 [0.77, 1.11] | +2.02 [1.63, 2.41] | +1.48 [1.27, 1.71] | 2 / 2 | |
 | Mend Thread (reference) | +1.08 [0.90, 1.27] | +2.20 [1.81, 2.62] | +1.64 [1.42, 1.88] | 2 / 2 | |
@@ -2046,7 +2047,7 @@ stops firing once a floor's cards have been turned, which is most of a floor for
 
 **Store gain** (category buyer; store on minus off, floors; base 31337 / base 1000003 / pooled). The 28-relic shelf is the
 shipped one on the same tree; the stop rule compares the shelf with the Scythe (`--ready=scythe`) against the 28's pooled
-interval, per player:
+interval, per player (the verdicts read by hand from the pooled cells):
 
 | Shelf | informed-average | informed-careful |
 |---|---|---|
@@ -2073,11 +2074,12 @@ the alarm is about the magpie and the void, not the Scythe). Both tripped "a Sle
 void spew reused the cells of a sleeping pair, so that pair had no cards left; the check's "its cards face down now" was an
 `every` over no cards, which is true, and it took the vanished pair for the one the magpie stole. The check now needs the
 pair to have cards (`run-soak.ts`, with a case in `run-soak.test.ts`); replayed, both runs play on with no violation (to
-floors 57 and 60). The two stopped runs count a floor or four short in the tables above, under 0.01 floors on any mean.
+floors 57 and 60). The two stopped runs count a floor or four short in the tables above, at most 0.01 floors on any mean.
 Whether a Sleeper whose cells the void reused should stay on the sleeping list at all is a rules question left open.
 
 **Replay.** Rules 125 and older replay unchanged. The rules-123 hash script (opening shelf and ranks, the shelf pool,
-whole soak runs, loom gifts) at rules 120, 123, 124 and 125 is identical line for line before (`cce18a6a`) and after,
+whole soak runs, loom gifts) at rules 120, 123, 124 and 125 is identical line for line before (`cce18a6a`) and after (both with the family held, `9e223101`, and on
+the final tree with the Scythe readied),
 once the three new keys of the run's relic ledger (`scythe`, `sickle`, `gleaners_basket`, always 0 before 126) are
 stripped. `RELIC_BAN_ORDER` gains the three ids at its end; the shelf holds 29 relics at 126 and the ban cap stays 9. No starting kit names a harvest relic.
 
