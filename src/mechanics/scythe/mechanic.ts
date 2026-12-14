@@ -29,15 +29,15 @@ export default defineMechanic({
         verdict: 'changed',
         generation: 305,
         present: ['scythe', 'scytheCount', 'scytheOnBeat', 'reapTarget', 'HARVEST_POOL_FROM', 'SCYTHE_EVERY', 'SCYTHE_PER_FLOOR'],
-        note: 'Rules 126 (relic-pool-harvest.ts): Every second match the player makes on a floor takes the nearest pair neither of whose cards has been turned since the study off the board (no turn, no score, never the floor’s last pair), three times a floor. TODO(measure).'
+        note: 'Rules 126 (relic-pool-harvest.ts): Every second match the player makes on a floor takes the nearest pair neither of whose cards has been turned since the study off the board (no turn, no score, never the floor’s last pair), three times a floor. Readied at 126 after 400 paired seeds on two bases: gifted at the first stop it gains +2.17 [1.71, 2.66] floors pooled (Deep Pockets +1.48, Mend Thread +1.64 in the same runs), pays back in a median 1 floor for both informed players, keeps the store gain of the 28-relic shelf for both players and takes 4.7% and 5.9% of first purchases under the category buyer (STORE_TRAITS_REDESIGN, Rules 126).'
     },
     census: {
         exemption: {
             generation: 305,
-            reason: 'The Scythe acts only once bought at the stop, and the census players never shop. The unit tests walk its beat, the reap of the nearest pair not turned since the study, the floor limit and the rules-126 gate through the real turn seam, and the relic-value soak gifts it and counts its triggers.'
+            reason: 'The Scythe acts only once bought at the stop, and the census players never shop. Its hall room walks the beat that reaps and the two that do not, at its seed and the reseeds; the unit tests walk its beat, the reap of the nearest pair not turned since the study, the floor limit and the rules-126 gate through the real turn seam, and the relic-value soak gifts it and counts its triggers.'
         }
     },
-    hall: { checkedElsewhere: 'Held back: no run can hold it, so a hall room would walk a relic that never acts. relic-pool-harvest.test.ts readies it and walks its beat and its reap through the real turn and flip seams.' },
+    hall: { rooms: ['scythe'] },
     codex: { see: [{ list: 'core', topic: 'store' }] },
     soak: { invariants: ['a Scythe reap answers a match on its beat and takes one face-down pair not turned since the study'] }
 });

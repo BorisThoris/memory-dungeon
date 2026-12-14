@@ -1552,7 +1552,11 @@ export const SOAK_INVARIANTS: Readonly<Record<string, Check>> = {
         if (runNonNegativeInteger(run.magpieTheftsThisFloor) <= runNonNegativeInteger(before.magpieTheftsThisFloor)) return null;
         // The pair the bird took: asleep before the miss, its cards off the board then and face down now.
         const offBefore = (key: string) => before.board!.tiles.filter((tile) => tile.pairKey === key).every((tile) => tile.state === 'matched' || tile.state === 'removed');
-        const downNow = (key: string) => run.board!.tiles.filter((tile) => tile.pairKey === key).every((tile) => tile.state === 'hidden');
+        // A pair whose cells the void reused has no cards left at all: it was not taken back (`every` of nothing is true).
+        const downNow = (key: string) => {
+            const cards = run.board!.tiles.filter((tile) => tile.pairKey === key);
+            return cards.length > 0 && cards.every((tile) => tile.state === 'hidden');
+        };
         const stolen = (before.sleepingPairs ?? []).find((pair) => offBefore(pair.pairKey) && downNow(pair.pairKey));
         return stolen && (run.sleepingPairs ?? []).some((pair) => pair.pairKey === stolen.pairKey) ? `stolen Sleeper ${stolen.pairKey} still asleep` : null;
     },

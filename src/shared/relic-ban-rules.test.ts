@@ -29,6 +29,8 @@ describe('relic-ban-rules', () => {
         // Rules 125: the redesigned Knot and Chain stay held back, so the shelf stays at twenty-eight and the cap at nine.
         expect(bannableRelics(125)).toHaveLength(28);
         expect(relicBanCap(125)).toBe(9);
+        expect(bannableRelics(126)).toHaveLength(29);
+        expect(relicBanCap(126)).toBe(9);
         expect(relicBanCap(GAME_RULES_VERSION)).toBeLessThanOrEqual(RELIC_BAN_LIMIT);
         expect(bannableRelics(RELIC_BANS_FROM - 1)).toEqual([]);
         expect(legalRelicBans(NINE_COMMONS, RELIC_BANS_FROM - 1)).toEqual([]);

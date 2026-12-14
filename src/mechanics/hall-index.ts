@@ -38,6 +38,7 @@ import { rooms as relicsRooms } from './relics/hall';
 import { rooms as repriseRooms } from './reprise/hall';
 import { rooms as restlessFloorRooms } from './restless_floor/hall';
 import { rooms as scoreGlintRooms } from './score_glint/hall';
+import { rooms as scytheRooms } from './scythe/hall';
 import { rooms as sessionTrackingRooms } from './session_tracking/hall';
 import { rooms as sleepersRooms } from './sleepers/hall';
 import { rooms as spiralRooms } from './spiral/hall';
@@ -87,6 +88,7 @@ export const BLOCK_HALL_ROOMS: Readonly<Record<string, readonly TestHallRoom[]>>
     'power.reprise': repriseRooms,
     'hazard.restless_floor': restlessFloorRooms,
     'findable.score_glint': scoreGlintRooms,
+    'inventory.scythe': scytheRooms,
     'stats.session_tracking': sessionTrackingRooms,
     'board.sleepers': sleepersRooms,
     'board.spiral': spiralRooms,
@@ -99,4 +101,4 @@ export const BLOCK_HALL_ROOMS: Readonly<Record<string, readonly TestHallRoom[]>>
 };
 
 /** The ids of those rooms, joined to `TestHallRoomId`. */
-export type BlockHallRoomId = 'bellows' | 'bomb' | 'boss-doors' | 'boss-raging-blueprint' | 'carve-right' | 'carve-no-target' | 'clean-pop' | 'fever-bridge' | 'cash-in' | 'sticky-fingers' | 'colossus' | 'colossus-split' | 'compass-needle' | 'compass-needle-every-turn' | 'compass-needle-zone' | 'crucible' | 'dread-stirs' | 'element-fire' | 'element-water' | 'featured-amplified-reaction' | 'featured-calm-reaction' | 'element-resonance' | 'element-steam' | 'element-flood' | 'endless-rent-unpaid' | 'featured-streak-miss' | 'flurry-study' | 'fold-blocked' | 'journal' | 'gravediggers-spade' | 'verb-staircase-hold' | 'hold-miss-halves' | 'hourglass-runs-out' | 'jewelers-loupe' | 'lantern' | 'layers-rise' | 'learned-rule' | 'lodestone' | 'magpie' | 'mask-drops' | 'masons-square' | 'match-rule-opposites' | 'match-rule-element-pairs' | 'match-rule-triples' | 'match-rule-sequences' | 'meteor-strike' | 'pendulum' | 'realm-frostbite' | 'realm-frost-cohort' | 'realm-blizzard' | 'realm-current' | 'realm-lightning' | 'realm-whiteout' | 'realm-thunderclap' | 'realm-undertow' | 'realm-static' | 'relic-bans' | 'relic-bans-deep' | 'relic-bans-endless' | 'relic-awakens' | 'reprise-pays' | 'restless-floor' | 'score-glint' | 'session-stats' | 'sleeper-wakes' | 'sleeper-wakes-unheld' | 'magpie-stolen-sleeper' | 'magpie-stolen-sleeper-popped' | 'spiral-ring' | 'starting-kit-seer' | 'starting-kit-sapper' | 'starting-kit-purse' | 'starting-kit-gilded' | 'starting-kit-spare' | 'still-bell-quiet' | 'storm-glass-dark' | 'turncoat' | 'gate-omen' | 'wanderers-step' | 'warden-redeal' | 'warden-deals-again';
+export type BlockHallRoomId = 'bellows' | 'bomb' | 'boss-doors' | 'boss-raging-blueprint' | 'carve-right' | 'carve-no-target' | 'clean-pop' | 'fever-bridge' | 'cash-in' | 'sticky-fingers' | 'colossus' | 'colossus-split' | 'compass-needle' | 'compass-needle-every-turn' | 'compass-needle-zone' | 'crucible' | 'dread-stirs' | 'element-fire' | 'element-water' | 'featured-amplified-reaction' | 'featured-calm-reaction' | 'element-resonance' | 'element-steam' | 'element-flood' | 'endless-rent-unpaid' | 'featured-streak-miss' | 'flurry-study' | 'fold-blocked' | 'journal' | 'gravediggers-spade' | 'verb-staircase-hold' | 'hold-miss-halves' | 'hourglass-runs-out' | 'jewelers-loupe' | 'lantern' | 'layers-rise' | 'learned-rule' | 'lodestone' | 'magpie' | 'mask-drops' | 'masons-square' | 'match-rule-opposites' | 'match-rule-element-pairs' | 'match-rule-triples' | 'match-rule-sequences' | 'meteor-strike' | 'pendulum' | 'realm-frostbite' | 'realm-frost-cohort' | 'realm-blizzard' | 'realm-current' | 'realm-lightning' | 'realm-whiteout' | 'realm-thunderclap' | 'realm-undertow' | 'realm-static' | 'relic-bans' | 'relic-bans-deep' | 'relic-bans-endless' | 'relic-awakens' | 'reprise-pays' | 'restless-floor' | 'score-glint' | 'scythe' | 'session-stats' | 'sleeper-wakes' | 'sleeper-wakes-unheld' | 'magpie-stolen-sleeper' | 'magpie-stolen-sleeper-popped' | 'spiral-ring' | 'starting-kit-seer' | 'starting-kit-sapper' | 'starting-kit-purse' | 'starting-kit-gilded' | 'starting-kit-spare' | 'still-bell-quiet' | 'storm-glass-dark' | 'turncoat' | 'gate-omen' | 'wanderers-step' | 'warden-redeal' | 'warden-deals-again';

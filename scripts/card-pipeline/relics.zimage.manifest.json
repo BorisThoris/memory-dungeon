@@ -202,6 +202,13 @@
       "target": "src/renderer/assets/ui/relics/relic-pendulum.webp",
       "seed": 71280,
       "prompt": "Dark fantasy game relic: a brass pendulum hanging from a small ornate bracket on a thin golden chain, a round polished weight with a glowing teal gem at its centre, swung a little to one side with a faint golden arc of light behind it, centred alone on a plain deep slate-blue ground with soft even studio light from the front, gentle cyan rim glow and warm gold highlights, painterly dark fantasy digital painting in gold and teal, one clear object filling the middle of the square image, crisp silhouette readable at small size."
+    },
+    {
+      "id": "relic-scythe",
+      "relic": "scythe",
+      "target": "src/renderer/assets/ui/relics/relic-scythe.webp",
+      "seed": 71300,
+      "prompt": "Dark fantasy game relic: a small reaper's scythe with a dark carved wooden haft bound in brass rings and a long curved steel blade etched with faint golden runes, a single teal glint along its edge, laid diagonally, centred alone on a plain deep slate-blue ground with soft even studio light from the front, gentle cyan rim glow and warm gold highlights, painterly dark fantasy digital painting in gold and teal, one clear object filling the middle of the square image, crisp silhouette readable at small size."
     }
   ]
 }

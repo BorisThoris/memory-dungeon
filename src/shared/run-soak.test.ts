@@ -216,5 +216,11 @@ describe('the run soak', () => {
         expect(check(before, run, 'turn')).toBeNull();
         // The rules-123 outcome: the stolen pair kept its place on the sleeping list.
         expect(check(before, { ...run, sleepingPairs: before.sleepingPairs }, 'turn')).not.toBeNull();
+        // A sleeping pair whose cells the void reused on the same miss has no cards left: the bird did not take it back
+        // (found at rules 126, floor 57 of a careful 400-seed store run).
+        const slept = before.sleepingPairs![0]!.pairKey;
+        const reused = { ...run.board!, tiles: run.board!.tiles.filter((tile) => tile.pairKey !== slept) };
+        const otherTheft = { ...run, board: reused, sleepingPairs: before.sleepingPairs };
+        expect(check(before, otherTheft, 'turn')).toBeNull();
     });
 });

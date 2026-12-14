@@ -195,7 +195,7 @@ const gleanersBasket: RelicPoolHook = {
  * The relics of this family that ship from rules 126 (`HARVEST_POOL_FROM`). Filled in from the redesign doc's "Rules 126"
  * measurement: a relic is readied only once it passes R7, R9, the lives bar, the store's gain and the pick-share bar.
  */
-export const HARVEST_POOL_READY: readonly RelicId[] = [];
+export const HARVEST_POOL_READY: readonly RelicId[] = ['scythe'];
 
 /** One entry per relic of this family, keyed by its id. */
 export const HARVEST_POOL_HOOKS: readonly RelicPoolHook[] = [scythe, sickle, gleanersBasket];

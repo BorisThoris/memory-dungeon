@@ -282,9 +282,9 @@ describe('the relic-value instruments (R7, R9, R14)', () => {
  * report's store-off runs alone. The shelf and the shipped ready set must come out exactly as they went in.
  */
 describe('the relic-value report, held-back relics', () => {
-    it('names the eighteen held-back relics (ST-4’s eleven, the rules-117 Scout’s Cord, the rules-118 Plumb Line, the rules-119 Fuse Cord and Powder Keg, the rules-120 Almanac, and the Kinship Knot and Surveyor’s Chain, redesigned at rules 125 and still held), none of them on a shelf', () => {
+    it('names the twenty held-back relics (ST-4’s eleven, the rules-117 Scout’s Cord, the rules-118 Plumb Line, the rules-119 Fuse Cord and Powder Keg, the rules-120 Almanac, the Kinship Knot and Surveyor’s Chain, redesigned at rules 125 and still held, and the rules-126 Sickle and Gleaner’s Basket), none of them on a shelf', () => {
         expect([...heldBackRelics()].sort()).toEqual(
-            ['almanac', 'chalk_mark', 'clean_sweep', 'conduit_lens', 'cornerstone', 'echo_bell', 'echo_drum', 'fuse_cord', 'heavy_mallet', 'keystone', 'kinship_knot', 'plumb_line', 'powder_keg', 'scouts_cord', 'spyglass', 'stasis_seal', 'surveyors_chain', 'whisper_coin'].sort()
+            ['almanac', 'chalk_mark', 'clean_sweep', 'conduit_lens', 'cornerstone', 'echo_bell', 'echo_drum', 'fuse_cord', 'gleaners_basket', 'heavy_mallet', 'keystone', 'kinship_knot', 'plumb_line', 'powder_keg', 'scouts_cord', 'sickle', 'spyglass', 'stasis_seal', 'surveyors_chain', 'whisper_coin'].sort()
         );
         const shelf = storeRelicPool();
         for (const id of heldBackRelics()) expect(shelf, id).not.toContain(id);
