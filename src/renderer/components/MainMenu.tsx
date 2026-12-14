@@ -109,7 +109,23 @@ const MainMenu = ({
     const [playWarm, setPlayWarm] = useState(false);
     // Bumped when a first-boot note closes, so the menu re-renders and the next one (`MemoryHelpNote`) can show.
     const [, setFirstBootNotesClosed] = useState(0);
-    const onFirstBootNoteClosed = (): void => setFirstBootNotesClosed((count) => count + 1);
+    // The way in (Play, or Continue when a run is put down): a pad's first press lands here, and a first-boot note
+    // put away hands its focus back here rather than dropping it on the page (2026-12-14).
+    const primaryEntryRef = useRef<HTMLButtonElement | null>(null);
+    const onFirstBootNoteClosed = (): void => {
+        setFirstBootNotesClosed((count) => count + 1);
+        // After the note has gone and a sheet's focus trap has handed back what it held: two frames.
+        requestAnimationFrame(() =>
+            requestAnimationFrame(() => {
+                const active = document.activeElement;
+                if (active === null || active === document.body || !active.isConnected) {
+                    primaryEntryRef.current?.focus({ preventScroll: true });
+                }
+            })
+        );
+    };
+    // A first-boot note shown as a sheet over the menu (`MenuFirstBootNote`) holds the menu behind it inert.
+    const [noteSheetOpen, setNoteSheetOpen] = useState(false);
     const playMenuOpen = (): void => {
         resumeUiSfxContext();
         playMenuOpenSfx(uiGain);
@@ -165,8 +181,8 @@ const MainMenu = ({
                     </div>
                 ) : null}
 
-                <FlashingLightsNotice onClosed={onFirstBootNoteClosed} />
-                <MemoryHelpNote onOpenSettings={onOpenSettings} />
+                <FlashingLightsNotice onClosed={onFirstBootNoteClosed} onSheetChange={setNoteSheetOpen} />
+                <MemoryHelpNote onClosed={onFirstBootNoteClosed} onOpenSettings={onOpenSettings} onSheetChange={setNoteSheetOpen} />
 
                 {achievementBridgeNotice ? (
                     <div className={styles.note} role="status">
@@ -177,7 +193,7 @@ const MainMenu = ({
                     </div>
                 ) : null}
 
-                <div className={styles.spread}>
+                <div aria-hidden={noteSheetOpen || undefined} className={styles.spread} inert={noteSheetOpen || undefined}>
                     <header className={styles.titleBlock}>
                         {/* The crest hangs in its own light: the halo breathes behind it, the crest rides a slow swell. */}
                         <span aria-hidden="true" className={styles.crestMount}>
@@ -211,7 +227,9 @@ const MainMenu = ({
                                     <button
                                         aria-label={tr.s("Continue")}
                                         className={`${styles.entry} ${styles.entryPlay}`}
+                                        data-pad-initial-focus=""
                                         data-testid="main-menu-continue"
+                                        ref={primaryEntryRef}
                                         type="button"
                                         onBlur={() => setPlayWarm(false)}
                                         onFocus={() => setPlayWarm(true)}
@@ -245,6 +263,8 @@ const MainMenu = ({
                                 <button
                                     aria-label={tr.s("Play")}
                                     className={`${styles.entry} ${styles.entryPlay}`}
+                                    data-pad-initial-focus=""
+                                    ref={primaryEntryRef}
                                     type="button"
                                     onBlur={() => setPlayWarm(false)}
                                     onFocus={() => setPlayWarm(true)}
@@ -304,7 +324,7 @@ const MainMenu = ({
                     </section>
                 </div>
 
-                <footer className={styles.colophon} data-testid="main-menu-colophon">
+                <footer aria-hidden={noteSheetOpen || undefined} className={styles.colophon} data-testid="main-menu-colophon">
                     <span>{tr.s("Level")} {profileLevel}</span>
                     <span aria-hidden="true">·</span>
                     <span>{tr.s("Best")} {bestScore}</span>

@@ -8,7 +8,7 @@
  * rather than one screen at a time.
  */
 
-import { getFocusableElements } from '../a11y/focusables';
+import { focusFirstTabbableOrContainer, getFocusableElements } from '../a11y/focusables';
 import { pickSpatialNeighbour, type FocusDirection, type SpatialCandidate } from './spatialFocus';
 import type { GamepadActionId } from '../../shared/gamepad-input';
 
@@ -84,6 +84,22 @@ const moveFocusSpatially =(direction: FocusDirection, root: Document): boolean =
     const elements = listNavigableElements(root);
     if (elements.length === 0) {
         return false;
+    }
+    // A screen can name where a pad's first press lands (the menu's Play): taken while the focus is on nothing a pad
+    // can stand on (the page, or the app's own container after boot). From that container the press used to go
+    // spatially, past the menu's first-boot note above Play to Tutorial Hall (2026-12-14).
+    const lost = !active || active === root.body || !elements.includes(active);
+    // A dialog up over the screen takes that first press itself, on the control it opens on (a first-boot note's
+    // "Got it" when the page let its focus fall while the startup intro closed).
+    const modal = Array.from(root.querySelectorAll<HTMLElement>('[aria-modal="true"]')).filter((element) => element.getClientRects().length > 0).pop();
+    if (modal && lost && !(active && modal.contains(active))) {
+        focusFirstTabbableOrContainer(modal);
+        return true;
+    }
+    const initial = elements.find((element) => element.hasAttribute('data-pad-initial-focus'));
+    if (initial && lost) {
+        initial.focus();
+        return true;
     }
     if (!active || active === root.body) {
         elements[0]?.focus();

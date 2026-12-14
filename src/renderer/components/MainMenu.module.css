@@ -414,13 +414,60 @@
 }
 
 /*
- * The note on the helps for a weaker memory (`MemoryHelpNote.tsx`) is long for a phone: above the title it pushed
- * Play under the fold at 375x667. On a narrow or short screen it reads after the contents instead, before the colophon.
+ * A first-boot note with no room in the page (`MenuFirstBootNote.tsx`, a narrow or short window): a sheet over the
+ * menu. In the page, the memory-help note put the menu past the bottom edge on every phone, landscape included,
+ * and wherever it was put the page scrolled (2026-12-14). Over the menu it is all on screen, and the menu waits.
  */
-@media (max-width: 600px), (max-height: 450px) {
-    .noteAfterContents { order: 1; margin-top: clamp(0.5rem, 1.5vh, 1rem); }
-    .noteAfterContents ~ .colophon { order: 2; }
+.noteSheetScrim {
+    position: fixed;
+    inset: 0;
+    z-index: 5;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    box-sizing: border-box;
+    padding:
+        calc(0.75rem + env(safe-area-inset-top, 0px))
+        calc(0.75rem + env(safe-area-inset-right, 0px))
+        calc(0.75rem + env(safe-area-inset-bottom, 0px))
+        calc(0.75rem + env(safe-area-inset-left, 0px));
+    background: color-mix(in srgb, var(--margin-ink) 72%, transparent);
 }
+
+@media (min-width: 601px) {
+    .noteSheetScrim { align-items: center; }
+}
+
+/* In the page (a larger window): the words in one column, the buttons beside them, so the note costs the menu
+   a few lines rather than a block. */
+.note.noteFirstBoot {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: 0.15rem 0.5rem;
+    max-width: 60rem;
+}
+
+.noteFirstBoot > :nth-child(1) { grid-column: 1; grid-row: 1; }
+.noteFirstBoot > :nth-child(2) { grid-column: 1; grid-row: 2; }
+.noteFirstBoot > .noteAction { grid-row: 1 / span 2; margin: 0; }
+
+.note.noteSheet {
+    box-sizing: border-box;
+    max-width: 34rem;
+    max-height: 100%;
+    margin: 0;
+    padding: 0.9rem 1rem 0.6rem;
+    overflow-y: auto;
+    border: 1px solid var(--margin-rule);
+    border-radius: 6px;
+    background: color-mix(in srgb, var(--margin-ink) 96%, var(--margin-gold));
+    box-shadow: 0 18px 48px #000a;
+    font-size: 0.9rem;
+    line-height: 1.45;
+}
+
+.note.noteSheet:focus { outline: none; }
 
 /* ------------------------------------------------------------------ the colophon */
 .colophon {
@@ -460,6 +507,13 @@
     .entryPlay { min-height: 3.8rem; }
     .playRow { padding: 0.25rem 0.65rem; border: 1px solid var(--margin-rule); border-radius: 8px; background: radial-gradient(ellipse at left, #e1ad661d, #131111a8); box-shadow: inset 0 1px 0 #ffe0a827, 0 8px 28px #0005; }
     .colophon { margin-top: 0.65rem; letter-spacing: 0.12em; }
+}
+/* A small phone (360x640): the colophon sat 35px under the bottom edge and the menu scrolled (2026-12-14). The crest
+   is ornament; the stacks close up a little. */
+@media (max-width: 600px) and (max-height: 700px) {
+    .crestMount { display: none; }
+    .spread { gap: 0.5rem; }
+    .colophon { margin-top: 0.4rem; }
 }
 @media (max-height: 450px) and (min-width: 500px) {
     .spread { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); align-items: center; gap: 1rem; }

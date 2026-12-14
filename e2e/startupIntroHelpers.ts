@@ -6,6 +6,7 @@ export async function dismissStartupIntro(page: Page): Promise<void> {
     const playButton = page
         .getByRole('group', { name: /primary actions/i })
         .getByRole('button', { name: /^play$/i });
+    const firstBootSheet = page.locator('[role="dialog"][data-testid="memory-help-note"], [role="dialog"][data-testid="flashing-lights-notice"]');
     /*
      * Skip the intro whenever it is up, not only if it already was when this was called: on a cold or
      * loaded dev server the app shell mounts seconds after `domcontentloaded`, and an intro that appeared
@@ -28,7 +29,10 @@ export async function dismissStartupIntro(page: Page): Promise<void> {
         .poll(
             async () => ({
                 introVisible: await skipIntroIfUp(),
-                playVisible: await playButton.isVisible().catch(() => false)
+                // On a phone a new player's first-boot note is a sheet over the menu (`MenuFirstBootNote.tsx`): the
+                // menu behind it is inert and hidden from the accessibility tree, so Play is not found by role until
+                // the note is put away. The menu is there all the same.
+                playVisible: (await playButton.isVisible().catch(() => false)) || (await firstBootSheet.isVisible().catch(() => false))
             }),
             // 60 s, like the run HUD's wait: under load the boot's run assets reach their caps near 29 s
             // (`run-asset-capped:*` in the boot state), and a 30 s wait lost that race (2026-12-05, VM load 15-20).
