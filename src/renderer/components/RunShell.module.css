@@ -1952,6 +1952,15 @@
 .shell[data-layout^='phone'] .scoreLabel { display: none; }
 .shell[data-layout^='phone'] .chain { grid-area: 2 / 1 / auto / -1; border: 0; padding: 0; }
 .shell[data-layout^='phone'] .chain[data-chain-active='false'] { display: none; }
+/*
+ * A tablet's ladder on its side needs room for its three names. Auto-placed, the chain took the
+ * head's first column, as wide as the floor line, and the combo read left the ladder 30px to 70px:
+ * Clean, Sharp and Fever were printed over one another ("SHARCLEAVER" at 1024x768 and 834x1112,
+ * 2026-12-15). The chain takes the whole second row short of the menu button, as a phone's does, and
+ * the ladder stops at 16rem so it stays a meter beside the combo rather than a rule across the board.
+ */
+.shell[data-layout='tablet'] .chain { grid-area: 2 / 1 / auto / 4; }
+.shell[data-layout='tablet'] .ladder { justify-self: start; width: min(16rem, 100%); }
 .shell[data-layout^='phone'] .lifeLabel { display: none; }
 .shell[data-layout^='phone'] .head { padding-left: max(0.75rem, env(safe-area-inset-left, 0px)); padding-right: max(0.75rem, env(safe-area-inset-right, 0px)); }
 
