@@ -33,6 +33,7 @@ import {
 import { KINDLING_POOL_FROM } from './relic-pool-kindling';
 import { WORKSHOP_POOL_FROM } from './relic-pool-workshop';
 import { HARVEST_POOL_FROM, HARVEST_POOL_READY } from './relic-pool-harvest';
+import { FORGE_POOL_FROM, FORGE_POOL_READY } from './relic-pool-forge';
 import { LOOM_POOL_FROM, LOOM_POOL_READY, LOOM_RETIED_FROM } from './relic-pool-loom';
 import { WAYFINDING_118_FROM, WAYFINDING_POOL_FROM } from './relic-pool-wayfinding';
 import { relicDesign } from './relic-design-rules';
@@ -121,14 +122,18 @@ describe('the relic pool seam (rules 114)', () => {
         expect([...RELIC_POOL_READY].filter((id) => relicPoolFromFor(id) === HARVEST_POOL_FROM)).toEqual(['scythe']);
         expect([...HARVEST_POOL_READY]).toEqual(['scythe']);
         for (const id of ['scythe', 'sickle', 'gleaners_basket'] as const) expect(relicPoolFromFor(id), id).toBe(HARVEST_POOL_FROM);
+        // Rules 127 (`relic-pool-forge.ts`): the forge relics, behind their own gate.
+        expect([...RELIC_POOL_READY].filter((id) => relicPoolFromFor(id) === FORGE_POOL_FROM)).toEqual([...FORGE_POOL_READY]);
+        expect([...FORGE_POOL_READY]).toEqual([]);
+        for (const id of ['flint', 'anvil', 'quench_tongs'] as const) expect(relicPoolFromFor(id), id).toBe(FORGE_POOL_FROM);
         const hooked = RELIC_POOL_HOOKS.map((hook) => hook.id);
         expect(new Set(hooked).size, 'one hook per relic').toBe(hooked.length);
         expect(hooked.sort()).toEqual([...RELIC_POOL_IDS, ...RELIC_POOL_REWORKS].sort());
         for (const id of RELIC_POOL_READY) expect(hooked.includes(id), id).toBe(true);
     });
 
-    it('reserves all eighteen roster relics, the two of rules 117, the three of rules 118, the three of rules 119, the three of rules 120 and the three of rules 123 (built as 121) and the three of rules 126, each a relic id with a family, a rarity, tags and a design', () => {
-        expect(RELIC_POOL_IDS).toHaveLength(35);
+    it('reserves all eighteen roster relics, the two of rules 117, the three of rules 118, the three of rules 119, the three of rules 120 and the three of rules 123 (built as 121), the three of rules 126 and the three of rules 127, each a relic id with a family, a rarity, tags and a design', () => {
+        expect(RELIC_POOL_IDS).toHaveLength(38);
         expect(Object.keys(RELIC_POOL_FAMILY).sort()).toEqual([...RELIC_POOL_IDS].sort());
         for (const id of RELIC_POOL_IDS) {
             expect(isRelicId(id), id).toBe(true);
@@ -146,6 +151,7 @@ describe('the relic pool seam (rules 114)', () => {
         expect(families.filter((family) => family === 'workshop')).toHaveLength(3);
         expect(families.filter((family) => family === 'loom')).toHaveLength(3);
         expect(families.filter((family) => family === 'harvest')).toHaveLength(3);
+        expect(families.filter((family) => family === 'forge')).toHaveLength(3);
     });
 
     it('prices each by its rarity and says it in one clause (R4)', () => {
@@ -169,7 +175,8 @@ describe('the relic pool seam (rules 114)', () => {
         expect(storeRelicPool(WORKSHOP_POOL_FROM).filter((id) => id in RELIC_POOL_FAMILY).sort()).toEqual(RELIC_POOL_IDS.filter((id) => RELIC_POOL_READY.has(id) && relicPoolFromFor(id) <= WORKSHOP_POOL_FROM).sort());
         expect(storeRelicPool(LOOM_POOL_FROM).filter((id) => id in RELIC_POOL_FAMILY).sort()).toEqual(RELIC_POOL_IDS.filter((id) => RELIC_POOL_READY.has(id) && relicPoolFromFor(id) <= LOOM_POOL_FROM).sort());
         expect(storeRelicPool(LOOM_RETIED_FROM).filter((id) => id in RELIC_POOL_FAMILY).sort()).toEqual(RELIC_POOL_IDS.filter((id) => RELIC_POOL_READY.has(id) && relicPoolFromFor(id) <= LOOM_RETIED_FROM).sort());
-        expect(storeRelicPool(HARVEST_POOL_FROM).filter((id) => id in RELIC_POOL_FAMILY).sort()).toEqual(RELIC_POOL_IDS.filter((id) => RELIC_POOL_READY.has(id)).sort());
+        expect(storeRelicPool(HARVEST_POOL_FROM).filter((id) => id in RELIC_POOL_FAMILY).sort()).toEqual(RELIC_POOL_IDS.filter((id) => RELIC_POOL_READY.has(id) && relicPoolFromFor(id) <= HARVEST_POOL_FROM).sort());
+        expect(storeRelicPool(FORGE_POOL_FROM).filter((id) => id in RELIC_POOL_FAMILY).sort()).toEqual(RELIC_POOL_IDS.filter((id) => RELIC_POOL_READY.has(id)).sort());
         const ready = new Set<RelicId>(['heavy_mallet']);
         expect(relicPoolOffered('heavy_mallet', RELIC_POOL_FROM, new Set<RelicId>())).toBe(false);
         expect(relicPoolOffered('heavy_mallet', RELIC_POOL_FROM, ready)).toBe(true);

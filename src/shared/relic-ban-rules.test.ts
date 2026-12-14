@@ -31,6 +31,9 @@ describe('relic-ban-rules', () => {
         expect(relicBanCap(125)).toBe(9);
         expect(bannableRelics(126)).toHaveLength(29);
         expect(relicBanCap(126)).toBe(9);
+        // Rules 127: the forge relics are built and held back, so the shelf stays at twenty-nine and the cap at nine.
+        expect(bannableRelics(127)).toHaveLength(29);
+        expect(relicBanCap(127)).toBe(9);
         expect(relicBanCap(GAME_RULES_VERSION)).toBeLessThanOrEqual(RELIC_BAN_LIMIT);
         expect(bannableRelics(RELIC_BANS_FROM - 1)).toEqual([]);
         expect(legalRelicBans(NINE_COMMONS, RELIC_BANS_FROM - 1)).toEqual([]);
@@ -115,7 +118,8 @@ describe('relic-ban-rules', () => {
     it('writes the list in a share key before the seed, which an older build’s pattern refuses, and reads it back', () => {
         expect(decodeRelicBans(encodeRelicBans(NINE_COMMONS))?.sort()).toEqual([...NINE_COMMONS].sort());
         expect(encodeRelicBans([])).toBe('0');
-        expect(decodeRelicBans('fffffffffffff')).toBeNull();
+        // A bit past the last relic in the order names nothing this build has (52 relics at rules 127 fill thirteen nibbles exactly).
+        expect(decodeRelicBans('f'.repeat(Math.ceil(RELIC_BAN_ORDER.length / 4) + 1))).toBeNull();
         const run = createNewRun(0, { runSeed: 4242, relicBans: NINE_COMMONS });
         const described = describeRunShareKey(run);
         if ('refusal' in described) throw new Error(described.refusal);

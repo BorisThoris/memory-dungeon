@@ -26,6 +26,8 @@ export interface PoolMatchContext {
     readonly extraLinks: number;
     /** Rules 119: the pairs a kindling relic added to this match's pop (`chunk-break-rules.ts` `relicPop`), when any. */
     readonly relicPop?: { readonly id: RelicId; readonly pairs: number };
+    /** Rules 127: the pairs this match's pop (`chunk-break-rules.ts`) took besides the matched pair (0 when it took none). The Flint reads it. */
+    readonly popPairs?: number;
     /**
      * Rules 120: takes a pair off the board the way a bomb does (`board-power-actions.ts` `takePairOffBoard`), handed in by
      * the seam, since a relic module importing it would close an import cycle through `chunk-break-rules.ts` back to

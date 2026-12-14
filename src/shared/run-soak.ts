@@ -25,6 +25,7 @@ import { fuseCordFirstMatch, POWDER_KEG_MISS_COST } from './relic-pool-kindling'
 import { almanacOpen, gravediggersSpadeOpen, spadeRowSuit } from './relic-pool-workshop';
 import { kinshipKnotOpen, kinshipKnotRowSuit, pendulumOnBeat, surveyorsChainLights, surveyorsChainTurned } from './relic-pool-loom';
 import { cellsInLine, HARVEST_RELIC_IDS, harvestOpen, harvestTurned } from './relic-pool-harvest';
+import { FORGE_RELIC_IDS } from './relic-pool-forge';
 import { boardPoolLit, chalkMarkedTileIds } from './relic-pool-board';
 import { BLOOD_PRICE_GOLD, CLEAN_SWEEP_GOLD, HOT_STREAK_MATCH_GOLD, HOT_STREAK_MISS_GOLD, MEND_THREAD_LIVES } from './relic-pool-risk';
 import { runChainTier } from './chain-tier-rules';
@@ -1691,8 +1692,8 @@ export const fuseCordOpening = <P extends readonly [Tile, Tile]>(board: BoardSta
     return pairs.reduce((best, pair) => (touching(pair) > touching(best) ? pair : best), pairs[0]!);
 };
 
-/** Rules 120 (`relic-pool-workshop.ts`): pairs the Gravedigger's Spade dug between `before` and `run` (0 without it); rules 126 (`relic-pool-harvest.ts`): with the harvest relics' reaps. */
-const DIGGING_RELICS: ReadonlySet<string> = new Set(['gravediggers_spade', ...HARVEST_RELIC_IDS]);
+/** Rules 120 (`relic-pool-workshop.ts`): pairs the Gravedigger's Spade dug between `before` and `run` (0 without it); rules 126 (`relic-pool-harvest.ts`): with the harvest relics' reaps; rules 127 (`relic-pool-forge.ts`): with the forge relics' strikes. */
+const DIGGING_RELICS: ReadonlySet<string> = new Set(['gravediggers_spade', ...HARVEST_RELIC_IDS, ...FORGE_RELIC_IDS]);
 function spadeDugPairs(before: RunState, run: RunState): number {
     const last = lastRelicTriggerSeq(before);
     return (run.relicTriggers ?? []).filter((entry) => DIGGING_RELICS.has(entry.id) && entry.effect === 'pop' && entry.seq > last).reduce((sum, entry) => sum + entry.amount, 0);
