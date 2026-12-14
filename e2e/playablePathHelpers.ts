@@ -204,10 +204,39 @@ export async function openPlayablePathFixture(page: Page, id: PlayablePathFixtur
     }
     if (id === 'floorClearWithRouteChoices') {
         // Arrived when the beat is up (held, in the fit contract) or the run has already moved on.
-        await expect(page.getByTestId('floor-clear-beat').or(page.getByTestId('game-hud')).first()).toBeVisible({ timeout: 30_000 });
+        await waitPastRunLoadingScreen(page, `fixture ${id}`, page.getByTestId('floor-clear-beat').or(page.getByTestId('game-hud')).first());
         return;
     }
-    await expect(page.getByTestId('game-hud')).toBeVisible({ timeout: 30_000 });
+    await waitPastRunLoadingScreen(page, `fixture ${id}`, page.getByTestId('game-hud'));
+}
+
+/** How long the run's loading screen may take to give way to the board: the gameplay chunk, then the first floor's textures. */
+const RUN_LOADING_SCREEN_CAP_MS = 120_000;
+
+/*
+ * A fixture puts a run straight into the store, so the board is the first thing in the page that
+ * needs the gameplay chunk (`GameScreen`, lazy in `App.tsx`): the run's loading screen covers it
+ * while that chunk and the first floor's card textures load. Measured on the VM (2026-12-15, load
+ * averages from 22 climbing past 40): the chunk took 16s to 38s (`run-load-start` to `run-chunk`)
+ * and the loading screen stayed up 25s to 69s, rising with the load and the same for a fixture that
+ * mounts mid-floor (`activeRunWithPickupCashout`) as for the floor clear. One 30s wait on the
+ * board was spent on the loading screen, and the floor-clear fit sweep timed out at its first
+ * window with the beat arriving after the wait gave up. The loading screen is waited out on its
+ * own, generous cap; the board then gets the same 30s it always had. A failure names the last
+ * boot milestone (`withBootDiagnostics`), so a load stall and a board that never comes read
+ * differently.
+ */
+async function waitPastRunLoadingScreen(page: Page, step: string, arrived: Locator): Promise<void> {
+    const loading = page.getByTestId('run-loading-screen');
+    await withBootDiagnostics(page, `${step}: waiting for the run loading screen or the board`, async () => {
+        await expect(loading.or(arrived).first()).toBeVisible({ timeout: 30_000 });
+    });
+    await withBootDiagnostics(page, `${step}: waiting out the run loading screen`, async () => {
+        await expect(loading).toHaveCount(0, { timeout: RUN_LOADING_SCREEN_CAP_MS });
+    });
+    await withBootDiagnostics(page, `${step}: waiting for the board`, async () => {
+        await expect(arrived).toBeVisible({ timeout: 30_000 });
+    });
 }
 
 /** `query` opens the menu at `/?{query}`, for a switch the address carries (`?pace=fast`, the test pace). */

@@ -4389,8 +4389,8 @@
     {
       "path": "e2e/playablePathHelpers.ts",
       "category": "test",
-      "bytes": 12169,
-      "sha256": "75f33570f0a9e6e1ded7eacef1853067e8da2ed142e2ac637e16d7126704445f"
+      "bytes": 14013,
+      "sha256": "7663031bfa3e276a5278d8a3466e7f6ba3948d8ef90843273f384696260ef7bf"
     },
     {
       "path": "e2e/playtest-report.spec.ts",
