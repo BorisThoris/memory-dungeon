@@ -4671,8 +4671,8 @@
     {
       "path": "e2e/visualScreenHelpers.ts",
       "category": "test",
-      "bytes": 37377,
-      "sha256": "3f89acdd79d9d0678511b8d43d86a0986d974a92a5e46ccb2b623571624764b7"
+      "bytes": 37605,
+      "sha256": "e72a1f490b6ce24ba14af4917021eb94f1cde30d4667e6a4ff6830dc805855bd"
     },
     {
       "path": "e2e/visualScreenScenarios.ts",
@@ -4983,8 +4983,8 @@
     {
       "path": "public/og-image.jpg",
       "category": "asset",
-      "bytes": 86900,
-      "sha256": "39f992a0a0c072728649e272be99aa5dbfbb66e626f4fb1430ab27977d0f1366"
+      "bytes": 133706,
+      "sha256": "8ba314f395c714d78b16fff926aa56e51ba5e93abf0c9c2ff68b6578a580581e"
     },
     {
       "path": "public/privacy.html",

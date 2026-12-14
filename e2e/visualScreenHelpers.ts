@@ -384,8 +384,12 @@ export function mainMenuPlayButton(page: Page) {
     return page.getByRole('group', { name: /primary actions/i }).getByRole('button', { name: /^play$/i });
 }
 
-/** Waits for the main menu's Play; a timeout reports how far the boot got (`describeBootState`). */
-export async function waitForMainMenuPlay(page: Page, timeout = 30_000): Promise<void> {
+/**
+ * Waits for the main menu's Play; a timeout reports how far the boot got (`describeBootState`). 60 s, like
+ * `dismissStartupIntro`: the menu waits on the run's assets, whose caps land near 30 s on a loaded machine
+ * (2026-12-14, load 37: shell at 14.5 s, assets done at 31.9 s, the old 30 s wait lost by two seconds).
+ */
+export async function waitForMainMenuPlay(page: Page, timeout = 60_000): Promise<void> {
     await withBootDiagnostics(page, 'waiting for the main menu Play button', () =>
         mainMenuPlayButton(page).waitFor({ state: 'visible', timeout })
     );
