@@ -39,6 +39,7 @@ import gambitToken from './gambit_token/mechanic';
 import gameplayCommands from './gameplay_commands/mechanic';
 import gameplayHud from './gameplay_hud/mechanic';
 import gameplayReplay from './gameplay_replay/mechanic';
+import gleanersBasket from './gleaners_basket/mechanic';
 import gold from './gold/mechanic';
 import gravediggersSpade from './gravediggers_spade/mechanic';
 import heavy from './heavy/mechanic';
@@ -87,9 +88,11 @@ import runSummary from './run_summary/mechanic';
 import scoreAndRewards from './score_and_rewards/mechanic';
 import scoreGlint from './score_glint/mechanic';
 import scoutsCord from './scouts_cord/mechanic';
+import scythe from './scythe/mechanic';
 import sessionTracking from './session_tracking/mechanic';
 import shuffle from './shuffle/mechanic';
 import shuffleCharge from './shuffle_charge/mechanic';
+import sickle from './sickle/mechanic';
 import skittishCards from './skittish_cards/mechanic';
 import sleepers from './sleepers/mechanic';
 import softlockFairness from './softlock_fairness/mechanic';
@@ -114,4 +117,4 @@ import wildMatchToken from './wild_match_token/mechanic';
 import wildRun from './wild_run/mechanic';
 
 /** Every mechanic block, in folder order. */
-export const MECHANIC_BLOCKS: readonly MechanicBlock[] = [almanac, bellows, boardTurnResolution, bomb, bossReward, buildEvaluation, cartographer, carve, chainChunkFever, cleanup, colossus, comboHeatPerks, compassNeedle, conduit, contractLoadout, crucibleCharge, curio, decidingRelics, depths, dread, dreadComposition, echo, elementAlchemy, elementGroups, elementResonance, endlessRent, featuredStreak, flashPair, flashPairCharge, floorClear, flurry, fold, fuseCord, gambit, gambitToken, gameplayCommands, gameplayHud, gameplayReplay, gold, gravediggersSpade, heavy, hold, hourglassPair, ignitionZone, inscribe, jewelersLoupe, keeper, kinshipKnot, lanternLight, layers, learnedRule, lodestone, lookingGlass, magpieThief, masks, masonsSquare, matchRule, memorize, meteorCharge, meteorShard, missBank, mutatorLoadout, nBackAnchor, peek, peekCharge, pendulum, pin, plumbLine, powderKeg, rarityRanks, realmSway, realmTravel, realmWeather, regionShuffle, regionShuffleCharge, relicBans, relicEvolutions, relics, reprise, restlessFloor, runFlow, runSetup, runSummary, scoreAndRewards, scoreGlint, scoutsCord, sessionTracking, shuffle, shuffleCharge, skittishCards, sleepers, softlockFairness, spiral, startingKits, stasis, stillBellCharge, storeStop, stormGlassCharge, surveyorsChain, sweep, tileSwap, turncoatPair, undoCharge, undoResolve, voidSpew, wanderers, warden, wildJokerTile, wildMatch, wildMatchToken, wildRun];
+export const MECHANIC_BLOCKS: readonly MechanicBlock[] = [almanac, bellows, boardTurnResolution, bomb, bossReward, buildEvaluation, cartographer, carve, chainChunkFever, cleanup, colossus, comboHeatPerks, compassNeedle, conduit, contractLoadout, crucibleCharge, curio, decidingRelics, depths, dread, dreadComposition, echo, elementAlchemy, elementGroups, elementResonance, endlessRent, featuredStreak, flashPair, flashPairCharge, floorClear, flurry, fold, fuseCord, gambit, gambitToken, gameplayCommands, gameplayHud, gameplayReplay, gleanersBasket, gold, gravediggersSpade, heavy, hold, hourglassPair, ignitionZone, inscribe, jewelersLoupe, keeper, kinshipKnot, lanternLight, layers, learnedRule, lodestone, lookingGlass, magpieThief, masks, masonsSquare, matchRule, memorize, meteorCharge, meteorShard, missBank, mutatorLoadout, nBackAnchor, peek, peekCharge, pendulum, pin, plumbLine, powderKeg, rarityRanks, realmSway, realmTravel, realmWeather, regionShuffle, regionShuffleCharge, relicBans, relicEvolutions, relics, reprise, restlessFloor, runFlow, runSetup, runSummary, scoreAndRewards, scoreGlint, scoutsCord, scythe, sessionTracking, shuffle, shuffleCharge, sickle, skittishCards, sleepers, softlockFairness, spiral, startingKits, stasis, stillBellCharge, storeStop, stormGlassCharge, surveyorsChain, sweep, tileSwap, turncoatPair, undoCharge, undoResolve, voidSpew, wanderers, warden, wildJokerTile, wildMatch, wildMatchToken, wildRun];

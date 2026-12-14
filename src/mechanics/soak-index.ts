@@ -5,6 +5,7 @@ import { invariants as almanacInvariants } from './almanac/soak';
 import { invariants as bellowsInvariants } from './bellows/soak';
 import { invariants as compassNeedleInvariants } from './compass_needle/soak';
 import { invariants as fuseCordInvariants } from './fuse_cord/soak';
+import { invariants as gleanersBasketInvariants } from './gleaners_basket/soak';
 import { invariants as gravediggersSpadeInvariants } from './gravediggers_spade/soak';
 import { invariants as jewelersLoupeInvariants } from './jewelers_loupe/soak';
 import { invariants as kinshipKnotInvariants } from './kinship_knot/soak';
@@ -13,6 +14,8 @@ import { invariants as pendulumInvariants } from './pendulum/soak';
 import { invariants as plumbLineInvariants } from './plumb_line/soak';
 import { invariants as powderKegInvariants } from './powder_keg/soak';
 import { invariants as relicBansInvariants } from './relic_bans/soak';
+import { invariants as scytheInvariants } from './scythe/soak';
+import { invariants as sickleInvariants } from './sickle/soak';
 import { invariants as startingKitsInvariants } from './starting_kits/soak';
 import { invariants as surveyorsChainInvariants } from './surveyors_chain/soak';
 
@@ -22,6 +25,7 @@ export const BLOCK_SOAK_INVARIANTS: Readonly<Record<string, SoakCheck>> = {
     ...bellowsInvariants,
     ...compassNeedleInvariants,
     ...fuseCordInvariants,
+    ...gleanersBasketInvariants,
     ...gravediggersSpadeInvariants,
     ...jewelersLoupeInvariants,
     ...kinshipKnotInvariants,
@@ -30,6 +34,8 @@ export const BLOCK_SOAK_INVARIANTS: Readonly<Record<string, SoakCheck>> = {
     ...plumbLineInvariants,
     ...powderKegInvariants,
     ...relicBansInvariants,
+    ...scytheInvariants,
+    ...sickleInvariants,
     ...startingKitsInvariants,
     ...surveyorsChainInvariants
 };

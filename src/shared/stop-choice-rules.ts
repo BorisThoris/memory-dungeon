@@ -91,7 +91,11 @@ export const RELIC_RARITY: Readonly<Partial<Record<RelicId, { rarity: RelicRarit
     // Rules 123 (built as 121) (`relic-pool-loom.ts`): uncommon, since the common bucket is crowded (the redesign doc's "Shelf dilution at 27 relics").
     kinship_knot: { rarity: 'uncommon', why: 'A spent miss back for two matches in a row of one element, once a floor: a recovery piece that asks which known pair to take next.' },
     pendulum: { rarity: 'uncommon', why: 'A partner shown on every third card turned: a sight piece that asks which card to turn on the beat.' },
-    surveyors_chain: { rarity: 'uncommon', why: 'A card not turned since the study shown on every match: a sight piece that asks which known pair to take.' }
+    surveyors_chain: { rarity: 'uncommon', why: 'A card not turned since the study shown on every match: a sight piece that asks which known pair to take.' },
+    // Rules 126 (`relic-pool-harvest.ts`): uncommon, the dilution study's growth rule.
+    scythe: { rarity: 'uncommon', why: 'A pair not turned since the study reaped on every second match: a lives piece that asks when to take the known pairs.' },
+    sickle: { rarity: 'uncommon', why: 'A pair not turned since the study reaped for a match in line: a lives piece that asks which known pair to take.' },
+    gleaners_basket: { rarity: 'uncommon', why: 'A pair not turned since the study reaped for a pair kept from the study: a lives piece for a good study.' }
 };
 
 /**
@@ -173,7 +177,10 @@ export const RELIC_WORKS_WITH: Readonly<Partial<Record<RelicId, readonly RelicTa
     almanac: ['sight'],
     kinship_knot: ['element', 'mercy'],
     pendulum: ['sight'],
-    surveyors_chain: ['sight']
+    surveyors_chain: ['sight'],
+    scythe: ['combo'],
+    sickle: ['combo'],
+    gleaners_basket: ['sight']
 };
 
 /** The held relic `id` works with first, in the order the run holds them, or null. A held relic works with none: it is not offered. */

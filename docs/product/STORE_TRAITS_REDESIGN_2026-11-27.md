@@ -1985,3 +1985,118 @@ yarn soak --ablate-store --seeds=400 --jobs=6 --seed-base=<31337|1000003> --play
 The second command's shelf with the Chain needs it readied (`LOOM_POOL_READY`); `--ready=surveyors_chain` does the same
 for one ablation. The decision rule, the probes, the folds (`fold.ts`, `fold-rv.ts`), the hash script (`hash.ts`) and
 their outputs are kept in `D:\agent-work\memory-dungeon\2026-12-12-loom\`.
+
+## Rules 126: the harvest relics, uncommons that reap a pair, 2026-12-14
+
+Prepared on a branch; not merged. Rules 126 (`GAME_RULES_VERSION` 126) adds a family of three uncommon relics, harvest
+(`relic-pool-harvest.ts`, gate `HARVEST_POOL_FROM`), measured at 400 paired seeds on two bases. The Scythe passes every ST-4 bar and is on the shelf, which grows to 29; the Sickle and the Gleaner's Basket fail the lives bar after their one retune and are held back. The decision
+rule was written before any rules-126 number was read and is kept with the probes in
+`D:\agent-work\memory-dungeon\2026-12-14-relics\decision-rule.txt`.
+
+**Why this shape.** The brief: triggers a run meets early and on every floor, no permanent power, no softer miss rule, no
+change to the miss bank, and none of the three ways earlier relics failed (lighting cards the player already knew, paying
+late, paying only in gold). Two more constraints came from the earlier sections. An uncommon knowledge relic cannot reach
+the 1/(2N) pick share under the soak's planned buyer, which ranks lives first (the Pendulum and the Surveyor's Chain); an
+uncommon lives relic can (Moss Heart takes 6-7%). And taking a pair off the board with no turn counts as lives (the Spade's
+and the pops' convention in `relic-design-rules.ts`). So all three harvest relics take pairs. Each takes "the nearest pair
+you have not turned since the study": both cards face down, neither turned since the floor's study, never the floor's last
+pair, respecting a Fold room's layers. The pair leaves with no turn, no score, no streak and no power used, like a Spade
+dig. The filter keeps the reap off pairs the player was about to match from memory; the Surveyor's Chain control at rules
+125 showed such a filter does not carry the gain, but here it decides what the relic is for: the pair you have not found.
+
+- **Scythe**: every second match you make on a floor reaps one, three times a floor.
+- **Sickle**: a match whose two cards share a row or a column reaps one, three times a floor.
+- **Gleaner's Basket**: a match of two cards you had not turned since the study reaps one, three times a floor.
+
+Rejected before building: a relic that reaps on a miss (a softer miss); one that reaps a known pair (no gain, the player
+had it); a reap that scores (gold and score relics fail pick share); a reap a floor with no cap (dominant at deep boards,
+as the Chain at two cards was).
+
+The soak's informed players were taught the two relics a player can steer before the probe: with the Sickle a known pair
+in line is matched first, with the Basket a known pair whose cards are both fresh. The Scythe needs no steering. The soak's
+reaction invariant ("a reaction spends a primed streak") counted pairs that leave with no reaction only for the Spade; it
+now counts the harvest reaps too (`DIGGING_RELICS` in `run-soak.ts`). Before that fix the first smoke run showed 24
+violations, after it none.
+
+**Probes (100 paired seeds, base 31337, both informed players pooled, gifted at the first stop, store off).** Probe 1:
+Scythe (every third match, three a floor) +1.25 [0.09, 2.43], Sickle (two a floor) +1.48 [0.21, 2.71], Gleaner's Basket
+(two a floor) +1.50 [0.29, 2.72], against Deep Pockets +1.42 and Mend Thread +1.52; R9 1 / 1 for all. All three sat at or
+under the lives bar, so each spent its one retune on volume: the Scythe every second match, the Sickle and the Basket three
+a floor (probe 2: +2.31, +2.42, +2.39). No further retune.
+
+**400 paired seeds, two bases.** Run on a frozen copy of the rules-126 commit (`9e223101`), `--jobs=6` for the relic value and `--jobs=5` for the store ablations (rerun after a reboot), two at a time, niced.
+0 invariant violations in the 9,600 relic-value runs, and 2 in the 6,400 store-ablation runs, both a false alarm of an older invariant (below).
+
+**R7 and R9** (gifted at the first stop, store off; floors gained, 95% bootstrap interval, bases 31337 and 1000003 pooled,
+1,600 pairs; R9 median floors from the gift to the first pair reaped, the share of holders it ever paid in brackets, the
+same on each base but for the Sickle's 99% for the average player on base 1000003):
+
+| Relic | informed-average | informed-careful | both players | R9 average / careful | Lives bar |
+|---|---|---|---|---|---|
+| Scythe | +1.51 [1.16, 1.86] | +2.82 [1.99, 3.64] | **+2.17 [1.71, 2.66]** pass | 1 (100%) / 1 (100%) pass | pass |
+| Sickle | +0.78 [0.43, 1.12] | +1.54 [0.69, 2.38] | **+1.16 [0.73, 1.62]** pass | 1 (99%) / 1 (100%) pass | **FAIL** |
+| Gleaner's Basket | +1.31 [0.94, 1.68] | +1.78 [1.00, 2.56] | **+1.54 [1.11, 1.98]** pass | 1 (100%) / 1 (100%) pass | **FAIL** |
+| Deep Pockets (reference) | +0.94 [0.77, 1.11] | +2.02 [1.63, 2.41] | +1.48 [1.27, 1.71] | 2 / 2 | |
+| Mend Thread (reference) | +1.08 [0.90, 1.27] | +2.20 [1.81, 2.62] | +1.64 [1.42, 1.88] | 2 / 2 | |
+
+The lives bar asks a lives relic's pooled gain to reach both references' point estimates. The Sickle (+1.16) and the
+Basket (+1.54) fall under Mend Thread (+1.64), so both are held back after their one retune; their store ablations were
+not run. By base, pooled over both players: Scythe 2.80 (31337) and 1.53 (1000003), Basket 2.06 and 1.02, Sickle 1.79 and
+0.53. The Sickle fires only on matches in line, which the average player makes too seldom; the Basket's freshness test
+stops firing once a floor's cards have been turned, which is most of a floor for the careful player.
+
+**Store gain** (category buyer; store on minus off, floors; base 31337 / base 1000003 / pooled). The 28-relic shelf is the
+shipped one on the same tree; the stop rule compares the shelf with the Scythe (`--ready=scythe`) against the 28's pooled
+interval, per player (the verdicts read by hand from the pooled cells):
+
+| Shelf | informed-average | informed-careful |
+|---|---|---|
+| 28 | +4.91 [4.19, 5.60] / +4.89 [4.20, 5.63] / **+4.90 [4.39, 5.40]** | +10.76 [9.39, 12.18] / +8.82 [7.49, 10.20] / **+9.79 [8.80, 10.75]** |
+| + Scythe | +5.16 [4.44, 5.86] / +4.73 [4.04, 5.47] / **+4.95 [4.44, 5.46]** (inside) | +10.47 [9.11, 11.90] / +8.63 [7.25, 10.06] / **+9.55 [8.55, 10.57]** (inside) |
+
+**+ Scythe minus 28** (store-on floors, same seed): +0.25 [-0.24, 0.76] / -0.16 [-0.70, 0.38] / **+0.04 [-0.32, 0.42]**
+(average) and -0.28 [-1.31, 0.73] / -0.19 [-1.19, 0.77] / **-0.24 [-0.95, 0.48]** (careful): the shelf neither gains nor
+loses floors with it.
+
+**The Scythe's pick share** (category buyer, N = 29, bar 1/(2N) = 1.72%, HIGH over 25%; base 31337 / base 1000003 /
+pooled): informed-average 4.93% / 4.46% / **4.70%** ok, informed-careful 6.06% / 5.82% / **5.94%** ok. Per 100 runs it is
+offered in 39 and 75 runs, affordable when offered in 17 and 16, and bought in 21 and 34. Unlike the uncommon knowledge
+relics (the Pendulum, the Chain) it needs no exemption: the planned buyer ranks lives first.
+
+**The Scythe is readied** (`HARVEST_POOL_READY = ['scythe']`): it passes R7 for both players on its own (every per-player
+interval above 0), R9, the lives bar (+2.17 against +1.48 and +1.64), the store gain and the pick share. The rule's "two or
+more pass" clause did not arise. The value buyer's table (`ABLATION_BUYER_VALUES`) gains no Scythe entry: those are
+200-seed figures on base 777001, a run not made here; a later value-buyer ablation needs one first.
+
+**Two invariant alarms, both false.** The store ablations stopped one careful run each, on floor 57 (the 28-relic shelf on
+base 31337, seed 388, and the Scythe's shelf on base 1000003, seed 286; the first held no harvest relic, and in the second
+the alarm is about the magpie and the void, not the Scythe). Both tripped "a Sleeper the magpie takes back sleeps no more (rules 124)". On those misses the
+void spew reused the cells of a sleeping pair, so that pair had no cards left; the check's "its cards face down now" was an
+`every` over no cards, which is true, and it took the vanished pair for the one the magpie stole. The check now needs the
+pair to have cards (`run-soak.ts`, with a case in `run-soak.test.ts`); replayed, both runs play on with no violation (to
+floors 57 and 60). The two stopped runs count a floor or four short in the tables above, at most 0.01 floors on any mean.
+Whether a Sleeper whose cells the void reused should stay on the sleeping list at all is a rules question left open.
+
+**Replay.** Rules 125 and older replay unchanged. The rules-123 hash script (opening shelf and ranks, the shelf pool,
+whole soak runs, loom gifts) at rules 120, 123, 124 and 125 is identical line for line before (`cce18a6a`) and after (both with the family held, `9e223101`, and on
+the final tree with the Scythe readied),
+once the three new keys of the run's relic ledger (`scythe`, `sickle`, `gleaners_basket`, always 0 before 126) are
+stripped. `RELIC_BAN_ORDER` gains the three ids at its end; the shelf holds 29 relics at 126 and the ban cap stays 9. No starting kit names a harvest relic.
+
+**What else changed.** Three blocks (`src/mechanics/scythe`, `sickle`, `gleaners_basket`) carry the nodes, edges, ledger
+notes, census exemptions and soak invariants: a reap answers a match on its trigger and takes one face-down pair not
+turned since the study. The Scythe has a hall room (`scythe`: the first match reaps nothing, the second reaps the E pair, the nearest one not turned, the third nothing), walked at its seed and the reseeds; the Sickle and the Basket stay `checkedElsewhere`, since no run can hold them. `relic-pool-harvest.test.ts` readies all three and walks the beat, the line, the
+freshness test, the floor limit and the target rule through the real turn and flip seams. Codex copy for the three bodies
+is new (`ENCYCLOPEDIA_VERSION` 160, for the Scythe on the shelf), drafted into the six catalogs by `yarn i18n:fill`; the relic names were corrected by hand in five catalogs
+(the draft gave one word for both blades in French and Portuguese). Store art for the Scythe: Z-Image-Turbo seed 71300, four takes, take c03 (the one that reads as a scythe rather than a pick), cut by `relic-art-export.py`; the Sickle's and the Basket's takes are kept out of the repo in the agent-work folder's `art/out/`. Sixteen ledger notes gained a rules-126 census
+line: the census players never shop, so the figures move with the rules-126 reseed alone.
+
+**Reproduce.**
+
+```
+yarn soak --relic-value --include-held --relics=scythe,sickle,gleaners_basket,deep_pockets,mend_thread --choice=off --seeds=400 --jobs=5 --seed-base=<31337|1000003> --players=informed-average,informed-careful --json=<out>.json
+yarn soak --ablate-store --pick-shares --seeds=400 --jobs=5 --seed-base=<31337|1000003> --players=informed-average,informed-careful [--ready=scythe] --json=<out>.json
+```
+
+The folds (`fold.ts`, `fold-rv.ts`), the hash script (`hash.ts`), the art takes and every output are kept in
+`D:\agent-work\memory-dungeon\2026-12-14-relics\`.

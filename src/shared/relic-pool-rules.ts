@@ -8,6 +8,7 @@ import { PLUMB_LINE_FREE_MISSES, SCOUTS_CORD_FREE_MISSES, WAYFINDING_118_FROM, W
 import { KINDLING_POOL_FROM, KINDLING_POOL_HOOKS, KINDLING_POOL_READY, POWDER_KEG_PAIRS } from './relic-pool-kindling';
 import { ALMANAC_PER_FLOOR, GRAVEDIGGERS_SPADE_PER_FLOOR, JEWELERS_LOUPE_PER_FLOOR, WORKSHOP_POOL_FROM, WORKSHOP_POOL_HOOKS, WORKSHOP_POOL_READY } from './relic-pool-workshop';
 import { LOOM_POOL_FROM, LOOM_POOL_HOOKS, LOOM_POOL_READY, LOOM_RETIED_FROM, PENDULUM_PER_FLOOR } from './relic-pool-loom';
+import { GLEANERS_BASKET_PER_FLOOR, HARVEST_POOL_FROM, HARVEST_POOL_HOOKS, HARVEST_POOL_READY, SCYTHE_PER_FLOOR, SICKLE_PER_FLOOR } from './relic-pool-harvest';
 import { runNonNegativeInteger } from './run-number-guards';
 
 export { lightPoolCards, payPoolGold, poolFloorScratch, poolRunScratch, withPoolFloorScratch, withPoolRunScratch } from './relic-pool-hooks';
@@ -36,10 +37,10 @@ export const RELIC_POOL_FROM = 114;
 export const relicPool = (run: Partial<Pick<RunState, 'runRulesVersion'>>): boolean => runNonNegativeInteger(run.runRulesVersion) >= RELIC_POOL_FROM;
 
 /** Every relic that ships from rules 114: each family's ready list, together. Empty when the seam landed. */
-export const RELIC_POOL_READY: ReadonlySet<RelicId> = new Set<RelicId>([...TRAIT_POOL_READY, ...BOARD_POOL_READY, ...RISK_POOL_READY, ...WAYFINDING_POOL_READY, ...KINDLING_POOL_READY, ...WORKSHOP_POOL_READY, ...LOOM_POOL_READY]);
+export const RELIC_POOL_READY: ReadonlySet<RelicId> = new Set<RelicId>([...TRAIT_POOL_READY, ...BOARD_POOL_READY, ...RISK_POOL_READY, ...WAYFINDING_POOL_READY, ...KINDLING_POOL_READY, ...WORKSHOP_POOL_READY, ...LOOM_POOL_READY, ...HARVEST_POOL_READY]);
 
 /** Every relic's hooks, family by family. */
-export const RELIC_POOL_HOOKS: readonly RelicPoolHook[] = [...TRAIT_POOL_HOOKS, ...BOARD_POOL_HOOKS, ...RISK_POOL_HOOKS, ...WAYFINDING_POOL_HOOKS, ...KINDLING_POOL_HOOKS, ...WORKSHOP_POOL_HOOKS, ...LOOM_POOL_HOOKS];
+export const RELIC_POOL_HOOKS: readonly RelicPoolHook[] = [...TRAIT_POOL_HOOKS, ...BOARD_POOL_HOOKS, ...RISK_POOL_HOOKS, ...WAYFINDING_POOL_HOOKS, ...KINDLING_POOL_HOOKS, ...WORKSHOP_POOL_HOOKS, ...LOOM_POOL_HOOKS, ...HARVEST_POOL_HOOKS];
 
 /**
  * A pool relic added after rules 114, and the rules version it is shelved and acts from (its own gate, beside readiness):
@@ -59,7 +60,10 @@ export const RELIC_POOL_FROM_BY_ID: Readonly<Partial<Record<RelicId, number>>> =
     almanac: WORKSHOP_POOL_FROM,
     kinship_knot: LOOM_RETIED_FROM,
     pendulum: LOOM_POOL_FROM,
-    surveyors_chain: LOOM_RETIED_FROM
+    surveyors_chain: LOOM_RETIED_FROM,
+    scythe: HARVEST_POOL_FROM,
+    sickle: HARVEST_POOL_FROM,
+    gleaners_basket: HARVEST_POOL_FROM
 };
 
 /** The rules version a pool relic is shelved and acts from. */
@@ -98,8 +102,11 @@ export const RELIC_POOL_FAMILY = {
     almanac: 'workshop',
     kinship_knot: 'loom',
     pendulum: 'loom',
-    surveyors_chain: 'loom'
-} as const satisfies Partial<Record<RelicId, 'trait' | 'board' | 'risk' | 'wayfinding' | 'kindling' | 'workshop' | 'loom'>>;
+    surveyors_chain: 'loom',
+    scythe: 'harvest',
+    sickle: 'harvest',
+    gleaners_basket: 'harvest'
+} as const satisfies Partial<Record<RelicId, 'trait' | 'board' | 'risk' | 'wayfinding' | 'kindling' | 'workshop' | 'loom' | 'harvest'>>;
 
 export type RelicPoolId = keyof typeof RELIC_POOL_FAMILY;
 
@@ -159,7 +166,11 @@ export const POOL_RELICS: readonly PoolRelicDefinition[] = [
     // Rules 123 (built as 121), the loom family (`relic-pool-loom.ts`): uncommon (the dilution study's growth rule), kept last, so older shelves draw as they did.
     { id: 'kinship_knot', title: tr.s('Kinship Knot'), body: tr.s('Once a floor, two matches in a row of one element tie a knot: a spent miss goes back in the bank, or, with the bank full, your next miss this floor costs nothing.'), price: POOL_PRICE_BY_RARITY.uncommon },
     { id: 'pendulum', title: tr.s('Pendulum'), body: tr`Every third card you turn on a floor lights its partner until your next flip, up to ${PENDULUM_PER_FLOOR} times a floor.`, price: POOL_PRICE_BY_RARITY.uncommon },
-    { id: 'surveyors_chain', title: tr.s('Surveyor’s Chain'), body: tr.s('A match lights the nearest face-down card in its rows and columns that you have not turned since the study, until your next flip.'), price: POOL_PRICE_BY_RARITY.uncommon }
+    { id: 'surveyors_chain', title: tr.s('Surveyor’s Chain'), body: tr.s('A match lights the nearest face-down card in its rows and columns that you have not turned since the study, until your next flip.'), price: POOL_PRICE_BY_RARITY.uncommon },
+    // Rules 126, the harvest family (`relic-pool-harvest.ts`): uncommon, kept last, so older shelves draw as they did.
+    { id: 'scythe', title: tr.s('Scythe'), body: tr`Every second match you make on a floor reaps the nearest pair you have not turned since the study: it leaves the board with no turn, up to ${SCYTHE_PER_FLOOR} times a floor.`, price: POOL_PRICE_BY_RARITY.uncommon },
+    { id: 'sickle', title: tr.s('Sickle'), body: tr`A match whose two cards share a row or a column reaps the nearest pair you have not turned since the study: it leaves the board with no turn, up to ${SICKLE_PER_FLOOR} times a floor.`, price: POOL_PRICE_BY_RARITY.uncommon },
+    { id: 'gleaners_basket', title: tr.s('Gleaner’s Basket'), body: tr`A match of two cards you had not turned since the study reaps the nearest other pair you have not turned: it leaves the board with no turn, up to ${GLEANERS_BASKET_PER_FLOOR} times a floor.`, price: POOL_PRICE_BY_RARITY.uncommon }
 ];
 
 export const RELIC_POOL_IDS: readonly RelicPoolId[] = POOL_RELICS.map((relic) => relic.id);

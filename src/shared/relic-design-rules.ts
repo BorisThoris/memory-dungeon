@@ -132,7 +132,12 @@ export const RELIC_DESIGN_FROM_114: Readonly<Partial<Record<RelicId, RelicDesign
     // free miss on a full bank, so it acts on lives within a floor; the Pendulum and the Chain show cards.
     kinship_knot: { actsOn: 'lives', chance: false },
     pendulum: { actsOn: 'knowledge', chance: false },
-    surveyors_chain: { actsOn: 'knowledge', chance: false }
+    surveyors_chain: { actsOn: 'knowledge', chance: false },
+    // Rules 126, the harvest family (`relic-pool-harvest.ts`). A reap takes a pair without a turn, as the Spade's dig and a
+    // pop do, so each acts on lives within a floor.
+    scythe: { actsOn: 'lives', chance: false },
+    sickle: { actsOn: 'lives', chance: false },
+    gleaners_basket: { actsOn: 'lives', chance: false }
 };
 
 /** A relic's design on the run's rules (the current rules when none is given). */
