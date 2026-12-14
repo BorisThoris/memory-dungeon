@@ -3,13 +3,13 @@
   "generator": "scripts/ai-repo-model.mjs",
   "repository": {
     "name": "memory-dungeon",
-    "trackedFileCount": 3905,
-    "codeFileCount": 1687,
-    "exportedSymbolCount": 5540,
+    "trackedFileCount": 3907,
+    "codeFileCount": 1689,
+    "exportedSymbolCount": 5543,
     "contentItemCount": 16,
     "mechanicCount": 111,
     "stateFieldCount": 188,
-    "relationshipCount": 15854
+    "relationshipCount": 15863
   },
   "inventory": [
     {
@@ -2698,7 +2698,7 @@
       "path": "docs/system-diagrams/README.md",
       "category": "documentation",
       "bytes": 33564,
-      "sha256": "f7fcd80f5c1770291ab8e8af38463976ec1074fc834865ecc1ff97730df29c23"
+      "sha256": "a83734c50e4683b108308e9877e51782a818bedf7bc16f41090b4fd6ed80cc70"
     },
     {
       "path": "docs/THESIS_THE_ADDICTIVE_LOOP.md",
@@ -4161,8 +4161,8 @@
     {
       "path": "e2e/controller-navigation.spec.ts",
       "category": "test",
-      "bytes": 19212,
-      "sha256": "84178d7857e0f868ae8d18eacb153d29fffed647b290f9cefbc18b3ffcaf0e52"
+      "bytes": 21109,
+      "sha256": "e5a68631bd35b6ffa7154434fcb4106b78f8c7bf30856ee134b0a4bebc21be34"
     },
     {
       "path": "e2e/cyp-review-capture.spec.ts",
@@ -4503,8 +4503,8 @@
     {
       "path": "e2e/startupIntroHelpers.ts",
       "category": "test",
-      "bytes": 2410,
-      "sha256": "7854ff55e8d306b793ee0a91b37c6a75ae9bd2f81fb5325bc73b6286633cf329"
+      "bytes": 2924,
+      "sha256": "a9f07106ff321fcef396a8aacff5a163ede5c0364cfd36f48e2162b7c883aa1e"
     },
     {
       "path": "e2e/store-look.spec.ts",
@@ -4581,8 +4581,8 @@
     {
       "path": "e2e/ui-fit-contract.spec.ts",
       "category": "test",
-      "bytes": 33844,
-      "sha256": "de8a057cc7a3f1280453b7272ad67f7f7128e35627b568e697a255841cc1e63b"
+      "bytes": 36812,
+      "sha256": "4e1325069da0500e5da09292c5339f51a2187e2976456174b7388122d93bc74e"
     },
     {
       "path": "e2e/ui-reachability-gate.spec.ts",
@@ -4983,8 +4983,8 @@
     {
       "path": "public/og-image.jpg",
       "category": "asset",
-      "bytes": 86985,
-      "sha256": "8dd8147fc03d49589627516de69904b8bf69803bc5952d7ea7272ebf172d0595"
+      "bytes": 86900,
+      "sha256": "39f992a0a0c072728649e272be99aa5dbfbb66e626f4fb1430ab27977d0f1366"
     },
     {
       "path": "public/privacy.html",
@@ -13083,14 +13083,14 @@
     {
       "path": "src/renderer/components/FlashingLightsNotice.test.tsx",
       "category": "test",
-      "bytes": 2986,
-      "sha256": "364bd10835f565a32a63a450e3bf82239aab1eef035f387b139bb4863d3ac1e0"
+      "bytes": 4945,
+      "sha256": "f5cc5bd65d48bddff3760781b86d83947084944bf188b12878c9f2d19341112e"
     },
     {
       "path": "src/renderer/components/FlashingLightsNotice.tsx",
       "category": "source",
-      "bytes": 3359,
-      "sha256": "4d764a404637f4f356c20a4678196fef57ae240982f368bb0a8df2f8f28f9d58"
+      "bytes": 3608,
+      "sha256": "84478fd4f6ef919661382340709490b2207fd5a0ff5381988b3ce875117e8004"
     },
     {
       "path": "src/renderer/components/flipFlameTrail.test.ts",
@@ -13461,8 +13461,8 @@
     {
       "path": "src/renderer/components/MainMenu.module.css",
       "category": "source",
-      "bytes": 20188,
-      "sha256": "e38c0180a8119ac89170807df53abe967b5250bdd29fbfbf15d99e9836fc3e22"
+      "bytes": 21944,
+      "sha256": "504e22cee65b25563e8b58165ace6b8df36cee18bdd19d4dba99a4c88e13c717"
     },
     {
       "path": "src/renderer/components/MainMenu.test.tsx",
@@ -13473,8 +13473,8 @@
     {
       "path": "src/renderer/components/MainMenu.tsx",
       "category": "source",
-      "bytes": 17407,
-      "sha256": "4ef3c81f594f65e8ff34bcf7285596ada9172af43b9d97ffbb46df6c41d6296a"
+      "bytes": 18783,
+      "sha256": "19bf6ef5d8ba36a1ba07b32c26a884d072cb8df620fb38925e848cdf8ceec886"
     },
     {
       "path": "src/renderer/components/MainMenuBackground.module.css",
@@ -13569,8 +13569,14 @@
     {
       "path": "src/renderer/components/MemoryHelpNote.tsx",
       "category": "source",
-      "bytes": 2530,
-      "sha256": "fa4c86e4904a96d6f139144e252e114c6daa33fc08b79aac5aac42c447383b48"
+      "bytes": 3101,
+      "sha256": "3ace5943a745bafab3e564a7db94741c52db3288fea42076d7def809d0205075"
+    },
+    {
+      "path": "src/renderer/components/MenuFirstBootNote.tsx",
+      "category": "source",
+      "bytes": 5977,
+      "sha256": "994935e10743501b21b00909d2fe16fab1e01a5b60f631cfb451a94609f923a0"
     },
     {
       "path": "src/renderer/components/MetaScreen.module.css",
@@ -16255,6 +16261,12 @@
       "sha256": "852812446a09493d244712870c1147e5bdfcd3ba6c25e332999397169c09e5ea"
     },
     {
+      "path": "src/renderer/hooks/useMediaQuery.ts",
+      "category": "source",
+      "bytes": 940,
+      "sha256": "0028740761d480f797902522cad3c1e861c3ca674fe2d8cb73da4dc780273d1b"
+    },
+    {
       "path": "src/renderer/hooks/useModalFocusTrap.test.tsx",
       "category": "test",
       "bytes": 9690,
@@ -16347,14 +16359,14 @@
     {
       "path": "src/renderer/input/gamepadNavigation.test.ts",
       "category": "test",
-      "bytes": 7153,
-      "sha256": "537491758c5333bca1ea34f75aa0fb9a3357b4d967ddcc758b07caac690dc119"
+      "bytes": 8911,
+      "sha256": "88d4fc9f41181dc86702c0ec61e1747f527908c042288d9eada4ba458bc4396e"
     },
     {
       "path": "src/renderer/input/gamepadNavigation.ts",
       "category": "source",
-      "bytes": 7176,
-      "sha256": "868d3dee52d71637af167453a837d2fd50feff1946d16b8d5c2d65534bfc6948"
+      "bytes": 8269,
+      "sha256": "bf3ffe479adf36dcb3c919ab9c3bd5f0195c20c12a1b90458e01760962bc217b"
     },
     {
       "path": "src/renderer/input/gamepadRumble.test.ts",
@@ -30747,7 +30759,7 @@
       "path": "src/renderer/components/FlashingLightsNotice.test.tsx",
       "layer": "renderer",
       "role": "test",
-      "lineCount": 56,
+      "lineCount": 91,
       "imports": [
         "file:src/renderer/components/FlashingLightsNotice.tsx",
         "file:src/renderer/copy/flashingLightsCopy.ts",
@@ -30762,8 +30774,9 @@
       "path": "src/renderer/components/FlashingLightsNotice.tsx",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 76,
+      "lineCount": 79,
       "imports": [
+        "file:src/renderer/components/MenuFirstBootNote.tsx",
         "file:src/renderer/copy/flashingLightsCopy.ts",
         "file:src/renderer/store/useAppStore.ts"
       ],
@@ -31958,7 +31971,7 @@
       "path": "src/renderer/components/MainMenu.tsx",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 324,
+      "lineCount": 344,
       "imports": [
         "file:src/renderer/assets/ui/index.ts",
         "file:src/renderer/audio/uiSfx.ts",
@@ -32216,15 +32229,34 @@
       "path": "src/renderer/components/MemoryHelpNote.tsx",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 52,
+      "lineCount": 63,
       "imports": [
         "file:src/renderer/components/FlashingLightsNotice.tsx",
         "file:src/renderer/components/memoryHelpNote.ts",
+        "file:src/renderer/components/MenuFirstBootNote.tsx",
         "file:src/renderer/copy/memoryHelpNoteCopy.ts",
         "file:src/renderer/store/useAppStore.ts"
       ],
       "exports": [
         "symbol:src/renderer/components/MemoryHelpNote.tsx#default"
+      ],
+      "testedBy": []
+    },
+    {
+      "id": "file:src/renderer/components/MenuFirstBootNote.tsx",
+      "path": "src/renderer/components/MenuFirstBootNote.tsx",
+      "layer": "renderer",
+      "role": "production",
+      "lineCount": 120,
+      "imports": [
+        "file:src/renderer/a11y/focusables.ts",
+        "file:src/renderer/hooks/useLatestRef.ts",
+        "file:src/renderer/hooks/useMediaQuery.ts",
+        "file:src/renderer/hooks/useModalFocusTrap.ts"
+      ],
+      "exports": [
+        "symbol:src/renderer/components/MenuFirstBootNote.tsx#default",
+        "symbol:src/renderer/components/MenuFirstBootNote.tsx#MENU_NOTE_SHEET_QUERY"
       ],
       "testedBy": []
     },
@@ -39961,6 +39993,18 @@
       "testedBy": []
     },
     {
+      "id": "file:src/renderer/hooks/useMediaQuery.ts",
+      "path": "src/renderer/hooks/useMediaQuery.ts",
+      "layer": "renderer",
+      "role": "production",
+      "lineCount": 29,
+      "imports": [],
+      "exports": [
+        "symbol:src/renderer/hooks/useMediaQuery.ts#useMediaQuery"
+      ],
+      "testedBy": []
+    },
+    {
       "id": "file:src/renderer/hooks/useModalFocusTrap.test.tsx",
       "path": "src/renderer/hooks/useModalFocusTrap.test.tsx",
       "layer": "renderer",
@@ -40195,7 +40239,7 @@
       "path": "src/renderer/input/gamepadNavigation.test.ts",
       "layer": "renderer",
       "role": "test",
-      "lineCount": 183,
+      "lineCount": 223,
       "imports": [
         "file:src/renderer/input/gamepadNavigation.ts"
       ],
@@ -40207,7 +40251,7 @@
       "path": "src/renderer/input/gamepadNavigation.ts",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 165,
+      "lineCount": 181,
       "imports": [
         "file:src/renderer/a11y/focusables.ts",
         "file:src/renderer/input/spatialFocus.ts",
@@ -63991,24 +64035,24 @@
       "name": "default",
       "kind": "ExportAssignment",
       "file": "src/renderer/components/FlashingLightsNotice.tsx",
-      "line": 75,
-      "endLine": 75
+      "line": 78,
+      "endLine": 78
     },
     {
       "id": "symbol:src/renderer/components/FlashingLightsNotice.tsx#flashingNoticeDue",
       "name": "flashingNoticeDue",
       "kind": "value",
       "file": "src/renderer/components/FlashingLightsNotice.tsx",
-      "line": 32,
-      "endLine": 32
+      "line": 33,
+      "endLine": 33
     },
     {
       "id": "symbol:src/renderer/components/FlashingLightsNotice.tsx#rememberFlashingNotice",
       "name": "rememberFlashingNotice",
       "kind": "value",
       "file": "src/renderer/components/FlashingLightsNotice.tsx",
-      "line": 23,
-      "endLine": 29
+      "line": 24,
+      "endLine": 30
     },
     {
       "id": "symbol:src/renderer/components/flipFlameTrail.ts#FLIP_FLAME_BASE",
@@ -65063,8 +65107,8 @@
       "name": "default",
       "kind": "ExportAssignment",
       "file": "src/renderer/components/MainMenu.tsx",
-      "line": 323,
-      "endLine": 323
+      "line": 343,
+      "endLine": 343
     },
     {
       "id": "symbol:src/renderer/components/MainMenuBackground.tsx#default",
@@ -65271,8 +65315,24 @@
       "name": "default",
       "kind": "ExportAssignment",
       "file": "src/renderer/components/MemoryHelpNote.tsx",
-      "line": 51,
-      "endLine": 51
+      "line": 62,
+      "endLine": 62
+    },
+    {
+      "id": "symbol:src/renderer/components/MenuFirstBootNote.tsx#default",
+      "name": "default",
+      "kind": "ExportAssignment",
+      "file": "src/renderer/components/MenuFirstBootNote.tsx",
+      "line": 119,
+      "endLine": 119
+    },
+    {
+      "id": "symbol:src/renderer/components/MenuFirstBootNote.tsx#MENU_NOTE_SHEET_QUERY",
+      "name": "MENU_NOTE_SHEET_QUERY",
+      "kind": "value",
+      "file": "src/renderer/components/MenuFirstBootNote.tsx",
+      "line": 18,
+      "endLine": 18
     },
     {
       "id": "symbol:src/renderer/components/metaStackedShellLayout.ts#getMetaSubscreenLayout",
@@ -74091,6 +74151,14 @@
       "endLine": 9
     },
     {
+      "id": "symbol:src/renderer/hooks/useMediaQuery.ts#useMediaQuery",
+      "name": "useMediaQuery",
+      "kind": "value",
+      "file": "src/renderer/hooks/useMediaQuery.ts",
+      "line": 15,
+      "endLine": 28
+    },
+    {
       "id": "symbol:src/renderer/hooks/useModalFocusTrap.ts#useModalFocusTrap",
       "name": "useModalFocusTrap",
       "kind": "value",
@@ -74207,8 +74275,8 @@
       "name": "applyGamepadAction",
       "kind": "value",
       "file": "src/renderer/input/gamepadNavigation.ts",
-      "line": 119,
-      "endLine": 164
+      "line": 135,
+      "endLine": 180
     },
     {
       "id": "symbol:src/renderer/input/gamepadNavigation.ts#GAMEPAD_ACTIVE_ATTRIBUTE",
@@ -116360,6 +116428,18 @@
       "kind": "exports"
     },
     {
+      "id": "exports:src/renderer/components/MenuFirstBootNote.tsx->symbol:src/renderer/components/MenuFirstBootNote.tsx#default",
+      "source": "file:src/renderer/components/MenuFirstBootNote.tsx",
+      "target": "symbol:src/renderer/components/MenuFirstBootNote.tsx#default",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/components/MenuFirstBootNote.tsx->symbol:src/renderer/components/MenuFirstBootNote.tsx#MENU_NOTE_SHEET_QUERY",
+      "source": "file:src/renderer/components/MenuFirstBootNote.tsx",
+      "target": "symbol:src/renderer/components/MenuFirstBootNote.tsx#MENU_NOTE_SHEET_QUERY",
+      "kind": "exports"
+    },
+    {
       "id": "exports:src/renderer/components/metaStackedShellLayout.ts->symbol:src/renderer/components/metaStackedShellLayout.ts#getMetaSubscreenLayout",
       "source": "file:src/renderer/components/metaStackedShellLayout.ts",
       "target": "symbol:src/renderer/components/metaStackedShellLayout.ts#getMetaSubscreenLayout",
@@ -122969,6 +123049,12 @@
       "id": "exports:src/renderer/hooks/useLatestRef.ts->symbol:src/renderer/hooks/useLatestRef.ts#useLatestRef",
       "source": "file:src/renderer/hooks/useLatestRef.ts",
       "target": "symbol:src/renderer/hooks/useLatestRef.ts#useLatestRef",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/hooks/useMediaQuery.ts->symbol:src/renderer/hooks/useMediaQuery.ts#useMediaQuery",
+      "source": "file:src/renderer/hooks/useMediaQuery.ts",
+      "target": "symbol:src/renderer/hooks/useMediaQuery.ts#useMediaQuery",
       "kind": "exports"
     },
     {
@@ -154013,6 +154099,12 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/renderer/components/FlashingLightsNotice.tsx->src/renderer/components/MenuFirstBootNote.tsx",
+      "source": "file:src/renderer/components/FlashingLightsNotice.tsx",
+      "target": "file:src/renderer/components/MenuFirstBootNote.tsx",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/renderer/components/FlashingLightsNotice.tsx->src/renderer/copy/flashingLightsCopy.ts",
       "source": "file:src/renderer/components/FlashingLightsNotice.tsx",
       "target": "file:src/renderer/copy/flashingLightsCopy.ts",
@@ -156689,6 +156781,12 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/renderer/components/MemoryHelpNote.tsx->src/renderer/components/MenuFirstBootNote.tsx",
+      "source": "file:src/renderer/components/MemoryHelpNote.tsx",
+      "target": "file:src/renderer/components/MenuFirstBootNote.tsx",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/renderer/components/MemoryHelpNote.tsx->src/renderer/copy/memoryHelpNoteCopy.ts",
       "source": "file:src/renderer/components/MemoryHelpNote.tsx",
       "target": "file:src/renderer/copy/memoryHelpNoteCopy.ts",
@@ -156698,6 +156796,30 @@
       "id": "imports:src/renderer/components/MemoryHelpNote.tsx->src/renderer/store/useAppStore.ts",
       "source": "file:src/renderer/components/MemoryHelpNote.tsx",
       "target": "file:src/renderer/store/useAppStore.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/MenuFirstBootNote.tsx->src/renderer/a11y/focusables.ts",
+      "source": "file:src/renderer/components/MenuFirstBootNote.tsx",
+      "target": "file:src/renderer/a11y/focusables.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/MenuFirstBootNote.tsx->src/renderer/hooks/useLatestRef.ts",
+      "source": "file:src/renderer/components/MenuFirstBootNote.tsx",
+      "target": "file:src/renderer/hooks/useLatestRef.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/MenuFirstBootNote.tsx->src/renderer/hooks/useMediaQuery.ts",
+      "source": "file:src/renderer/components/MenuFirstBootNote.tsx",
+      "target": "file:src/renderer/hooks/useMediaQuery.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/MenuFirstBootNote.tsx->src/renderer/hooks/useModalFocusTrap.ts",
+      "source": "file:src/renderer/components/MenuFirstBootNote.tsx",
+      "target": "file:src/renderer/hooks/useModalFocusTrap.ts",
       "kind": "imports"
     },
     {

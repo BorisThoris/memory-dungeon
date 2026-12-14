@@ -3,6 +3,7 @@ import { useShallow } from 'zustand/react/shallow';
 import { useAppStore } from '../store/useAppStore';
 import styles from './MainMenu.module.css';
 import { FLASHING_NOTICE_COPY, FLASHING_NOTICE_STORAGE_KEY } from '../copy/flashingLightsCopy';
+import MenuFirstBootNote from './MenuFirstBootNote';
 
 /**
  * A word about flashing light before the first run (2026-11-13).
@@ -31,8 +32,11 @@ export const rememberFlashingNotice = (): void => {
 /** The note is still owed: a new player, Reduce Motion off, not put away on this device. */
 export const flashingNoticeDue = (newPlayer: boolean, reduceMotion: boolean): boolean => newPlayer && !reduceMotion && !flashingNoticeSeen();
 
-/** `onClosed` lets the menu re-render past the note, so the next first-boot note (`MemoryHelpNote`) can take its turn. */
-const FlashingLightsNotice = ({ onClosed }: { onClosed?: () => void }) => {
+/**
+ * `onClosed` lets the menu re-render past the note, so the next first-boot note (`MemoryHelpNote`) can take its turn,
+ * and give Play the focus the note's button had. On a narrow or short window the note is a sheet (`MenuFirstBootNote`).
+ */
+const FlashingLightsNotice = ({ onClosed, onSheetChange }: { onClosed?: () => void; onSheetChange?: (open: boolean) => void }) => {
     const { newPlayer, settings, updateSettings, playtestWelcomeDue } = useAppStore(
         useShallow((state) => ({
             newPlayer: !state.saveData.onboardingDismissed,
@@ -52,8 +56,7 @@ const FlashingLightsNotice = ({ onClosed }: { onClosed?: () => void }) => {
         onClosed?.();
     };
     return (
-        <div className={styles.note} data-testid="flashing-lights-notice" role="note">
-            <span className={styles.noteTitle}>{FLASHING_NOTICE_COPY.title}</span>
+        <MenuFirstBootNote onDismiss={close} onSheetChange={onSheetChange} testId="flashing-lights-notice" title={FLASHING_NOTICE_COPY.title}>
             <span>{FLASHING_NOTICE_COPY.body}</span>
             <button
                 className={styles.noteAction}
@@ -65,10 +68,10 @@ const FlashingLightsNotice = ({ onClosed }: { onClosed?: () => void }) => {
             >
                 {FLASHING_NOTICE_COPY.reduce}
             </button>
-            <button className={styles.noteAction} type="button" onClick={close}>
+            <button className={styles.noteAction} data-modal-initial-focus="" type="button" onClick={close}>
                 {FLASHING_NOTICE_COPY.dismiss}
             </button>
-        </div>
+        </MenuFirstBootNote>
     );
 };
 

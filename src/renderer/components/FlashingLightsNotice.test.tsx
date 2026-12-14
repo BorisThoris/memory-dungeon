@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { createDefaultSaveData } from '../../shared/save-data';
@@ -51,5 +51,40 @@ describe('the word about flashing light', () => {
         rerender(<FlashingLightsNotice />);
         expect(screen.queryByTestId('flashing-lights-notice')).toBeNull();
         useAppStore.setState({ playtestWelcomeDue: false });
+    });
+
+    it('on a phone-sized window is a sheet that holds the focus, and Escape puts it away', async () => {
+        newPlayer(false);
+        const matchMedia = vi.spyOn(window, 'matchMedia').mockImplementation(
+            (query: string) =>
+                ({ matches: true, media: query, onchange: null, addEventListener: vi.fn(), removeEventListener: vi.fn(), addListener: vi.fn(), removeListener: vi.fn(), dispatchEvent: vi.fn() }) as MediaQueryList
+        );
+        try {
+            const onClosed = vi.fn();
+            const onSheetChange = vi.fn();
+            const user = userEvent.setup();
+            render(<FlashingLightsNotice onClosed={onClosed} onSheetChange={onSheetChange} />);
+            const sheet = screen.getByRole('dialog', { name: 'Flashing light' });
+            expect(sheet).toHaveAttribute('aria-modal', 'true');
+            expect(onSheetChange).toHaveBeenLastCalledWith(true);
+            await waitFor(() => expect(screen.getByRole('button', { name: 'Got it' })).toHaveFocus());
+            // Escape for another dialog over the sheet (the startup intro, skipped with Escape) leaves the note up.
+            const intro = document.createElement('div');
+            intro.setAttribute('aria-modal', 'true');
+            const skip = document.createElement('button');
+            intro.append(skip);
+            document.body.append(intro);
+            skip.focus();
+            await user.keyboard('{Escape}');
+            expect(screen.getByTestId('flashing-lights-notice')).toBeInTheDocument();
+            intro.remove();
+            screen.getByRole('button', { name: 'Got it' }).focus();
+            await user.keyboard('{Escape}');
+            expect(screen.queryByTestId('flashing-lights-notice')).toBeNull();
+            expect(onClosed).toHaveBeenCalledTimes(1);
+            expect(onSheetChange).toHaveBeenLastCalledWith(false);
+        } finally {
+            matchMedia.mockRestore();
+        }
     });
 });

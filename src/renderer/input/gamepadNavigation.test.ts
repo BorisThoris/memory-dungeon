@@ -107,6 +107,46 @@ describe('applyGamepadAction', () => {
         expect(document.activeElement).toBe(first);
     });
 
+    it('lands the first press where the screen names it, past a note above it (the menu\'s Play)', () => {
+        button('Open Settings', 0, 0);
+        button('Got it', 120, 0);
+        const play = button('Play', 0, 200);
+        play.setAttribute('data-pad-initial-focus', '');
+        document.body.focus();
+        expect(applyGamepadAction('down')).toBe(true);
+        expect(document.activeElement).toBe(play);
+    });
+
+    it('lands there too from a container that holds the focus but is no stop of its own', () => {
+        const shell = document.createElement('div');
+        shell.tabIndex = -1;
+        place(shell, 0, 0, 400, 400);
+        document.body.append(shell);
+        button('Got it', 120, 0);
+        button('Tutorial Hall', 0, 260);
+        const play = button('Play', 0, 200);
+        play.setAttribute('data-pad-initial-focus', '');
+        shell.focus();
+        expect(applyGamepadAction('down')).toBe(true);
+        expect(document.activeElement).toBe(play);
+    });
+
+    it('lands the first press inside a dialog that is up, on the control it opens on', () => {
+        const play = button('Play', 0, 200);
+        play.setAttribute('data-pad-initial-focus', '');
+        const sheet = document.createElement('div');
+        sheet.setAttribute('aria-modal', 'true');
+        sheet.getClientRects = () => [{}] as unknown as DOMRectList;
+        document.body.append(sheet);
+        const settings = button('Open Settings', 0, 400);
+        const gotIt = button('Got it', 120, 400);
+        gotIt.setAttribute('data-modal-initial-focus', '');
+        sheet.append(settings, gotIt);
+        document.body.focus();
+        expect(applyGamepadAction('down')).toBe(true);
+        expect(document.activeElement).toBe(gotIt);
+    });
+
     it('activates the focused control on confirm', () => {
         const target = button('play', 0, 0);
         const clicked = vi.fn();

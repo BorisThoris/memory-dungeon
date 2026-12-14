@@ -3,6 +3,7 @@ import { installFakePad, pressPad } from './fakeGamepad';
 import { VIEW_STATES, type ViewState } from '../src/shared/contracts';
 import { CONTROLLER_BACK_CONTRACT } from '../src/shared/controller-back-contract';
 import { openPlayablePathFixture } from './playablePathHelpers';
+import { dismissStartupIntro } from './startupIntroHelpers';
 import { readFrameHiddenTileCount } from './tileBoardGameFlow';
 import {
     buildVisualSaveJson,
@@ -118,6 +119,38 @@ test.describe('controller navigation', () => {
         // A real key press hands the styling back, so the ring does not linger for a keyboard player.
         await page.keyboard.press('Tab');
         await expect(page.locator('html')).not.toHaveAttribute('data-gamepad-active', 'true');
+    });
+
+    /*
+     * The menu's first-boot notes (`MenuFirstBootNote.tsx`, 2026-12-14) sit above Play in the page. On a desktop
+     * window a pad's first press still lands on Play; on a phone the note is a sheet that holds the focus, and B puts
+     * it away and hands the focus to Play. The menu walk above uses a save that is owed no note.
+     */
+    test('a pad lands on Play past an inline first-boot note', async ({ page }) => {
+        test.setTimeout(180_000);
+        await installFakePad(page);
+        await gotoWithSave(page, buildVisualSaveJson(false, true));
+        await dismissStartupIntro(page);
+        await expect(page.getByTestId('memory-help-note')).toBeVisible({ timeout: 60_000 });
+        await pressPad(page, DPAD_DOWN);
+        await expect(mainMenuPlayButton(page)).toBeFocused();
+    });
+
+    test('a pad puts a first-boot note sheet away with B and lands on Play', async ({ page }) => {
+        test.setTimeout(180_000);
+        await page.setViewportSize({ width: 375, height: 812 });
+        await installFakePad(page);
+        await gotoWithSave(page, buildVisualSaveJson(false, true));
+        await dismissStartupIntro(page);
+        const note = page.getByRole('dialog', { name: 'If memory is not your strong suit' });
+        await expect(note).toBeVisible({ timeout: 60_000 });
+        await expect(page.getByTestId('memory-help-note-dismiss')).toBeFocused();
+        // The menu behind the sheet is out of the pad's reach until the note is put away.
+        await pressPad(page, DPAD_DOWN);
+        expect(await page.evaluate(() => document.querySelector('[data-testid="memory-help-note"]')?.contains(document.activeElement) ?? false)).toBe(true);
+        await pressPad(page, BUTTON_B);
+        await expect(note).toBeHidden();
+        await expect(mainMenuPlayButton(page)).toBeFocused();
     });
 
     test('a pad can play the board and then walk back out of it', async ({ page }) => {

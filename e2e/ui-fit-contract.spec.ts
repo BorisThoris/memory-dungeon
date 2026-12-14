@@ -315,6 +315,52 @@ test.describe('UI fit contract', () => {
         });
     });
 
+    /*
+     * The menu's first-boot notes (`MenuFirstBootNote.tsx`): owed to a new player, so the sweep above, on a save that
+     * is owed none, never saw them. In the page the memory-help note scrolled the menu on every phone and left 7px at
+     * 1280x720 (2026-12-14). Its own sizes: a 1280x720 desktop window (690 inside its title bar) and the small phones
+     * besides the contract's. The note has to be on screen in full, with "Got it" in reach, and the menu still fit.
+     */
+    const NOTE_VIEWPORTS = [
+        { id: 'desktop', width: 1440, height: 900 },
+        { id: '1280x720', width: 1280, height: 720 },
+        { id: '1280x720-window', width: 1280, height: 690 },
+        { id: 'laptop', width: 1024, height: 768 },
+        { id: 'phone-375', width: 375, height: 812 },
+        { id: 'phone-360', width: 360, height: 640 },
+        { id: 'landscape', width: 812, height: 375 }
+    ] as const;
+    const FIRST_BOOT_NOTES = [
+        // Reduce Motion on: the flashing-light note is not owed, so the memory-help note shows straight away.
+        { label: 'memory-help note', testId: 'memory-help-note', save: buildVisualSaveJson(false, true), dismiss: 'Got it' },
+        { label: 'flashing-light note', testId: 'flashing-lights-notice', save: buildVisualSaveJson(false, false), dismiss: 'Got it' }
+    ] as const;
+    for (const note of FIRST_BOOT_NOTES) {
+        test(`main menu with the ${note.label} fits every window`, async ({ page }) => {
+            // Seven cold boots: a loaded VM takes up to a minute a boot.
+            test.setTimeout(600_000);
+            const failures: string[] = [];
+            for (const viewport of NOTE_VIEWPORTS) {
+                await page.setViewportSize({ width: viewport.width, height: viewport.height });
+                await gotoWithSave(page, note.save);
+                await dismissStartupIntro(page);
+                const shown = page.getByTestId(note.testId);
+                await expect(shown, `${note.label} @ ${viewport.id}: shown`).toBeVisible({ timeout: 60_000 });
+                await page.waitForTimeout(700);
+                failures.push(...(await fitFailures(page, `main menu with the ${note.label}`, viewport.id)));
+                const box = await shown.boundingBox();
+                const button = await shown.getByRole('button', { name: note.dismiss }).boundingBox();
+                if (!box || box.y < 0 || box.y + box.height > viewport.height + 1 || box.x < 0 || box.x + box.width > viewport.width + 1) {
+                    failures.push(`${note.label} @ ${viewport.id}: not all on screen (${JSON.stringify(box)})`);
+                }
+                if (!button || button.y + button.height > viewport.height + 1) {
+                    failures.push(`${note.label} @ ${viewport.id}: "${note.dismiss}" out of reach`);
+                }
+            }
+            expect(failures, `main menu with the ${note.label}: does not fit every window`).toEqual([]);
+        });
+    }
+
     for (const [label, button] of MENU_SCREENS) {
         test(`${label} fits every window`, async ({ page }) => {
             test.setTimeout(300_000);
