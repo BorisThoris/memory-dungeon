@@ -4161,8 +4161,8 @@
     {
       "path": "e2e/controller-navigation.spec.ts",
       "category": "test",
-      "bytes": 21109,
-      "sha256": "e5a68631bd35b6ffa7154434fcb4106b78f8c7bf30856ee134b0a4bebc21be34"
+      "bytes": 21839,
+      "sha256": "c3c40eddc4f7b15831bb51fee8e8af471b50b094b88666729f43ef655d47a31a"
     },
     {
       "path": "e2e/cyp-review-capture.spec.ts",

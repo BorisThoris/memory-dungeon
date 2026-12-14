@@ -132,8 +132,16 @@ test.describe('controller navigation', () => {
         await gotoWithSave(page, buildVisualSaveJson(false, true));
         await dismissStartupIntro(page);
         await expect(page.getByTestId('memory-help-note')).toBeVisible({ timeout: 60_000 });
+        // Where the first press landed, not where the ring is after it: on a loaded VM a frame can take longer than
+        // the pad's repeat delay, so one tap is read as a hold and the ring steps on past Play (2026-12-14, load 45).
+        await page.evaluate(() => {
+            const landed: string[] = ((window as unknown as { __padLanded: string[] }).__padLanded = []);
+            document.addEventListener('focusin', (event) => {
+                if (event.target instanceof HTMLElement && event.target.tagName === 'BUTTON') landed.push(event.target.getAttribute('aria-label') ?? event.target.textContent ?? '');
+            });
+        });
         await pressPad(page, DPAD_DOWN);
-        await expect(mainMenuPlayButton(page)).toBeFocused();
+        await expect.poll(() => page.evaluate(() => (window as unknown as { __padLanded: string[] }).__padLanded[0] ?? 'none')).toBe('Play');
     });
 
     test('a pad puts a first-boot note sheet away with B and lands on Play', async ({ page }) => {
