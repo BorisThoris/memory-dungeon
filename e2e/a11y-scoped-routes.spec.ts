@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
-import { dismissStartupIntro } from './startupIntroHelpers';
+import { dismissStartupIntro, putAwayFirstBootSheets } from './startupIntroHelpers';
 import { buildVisualSaveJson, gotoWithSaveAndQuery } from './visualScreenHelpers';
 test.use({ headless: true, launchOptions: { args: ['--mute-audio'] } });
 
@@ -64,6 +64,8 @@ test.describe('a11y — scoped axe (REF-094)', () => {
         const context=await browser.newContext({hasTouch:true,isMobile:true,viewport:{width:390,height:844}});
         const page=await context.newPage();
         await page.goto('/');await dismissStartupIntro(page);
+        // A fresh profile on a phone opens under the first-boot notes' sheet (flashing light, then memory help), the menu inert behind it.
+        await putAwayFirstBootSheets(page);
         await page.getByRole('button',{name:'Play',exact:true}).click();
         const options=page.getByRole('region',{name:/choose your path/i});
         await expect(options).toBeVisible();
