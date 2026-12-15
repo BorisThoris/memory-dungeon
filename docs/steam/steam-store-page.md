@@ -193,6 +193,70 @@ before the store review.)
   paid Steam one is an owner decision (`steam-launch-plan.md`).
 - Price: the owner's call; recommended $9.99 with a 20% launch discount (see `steam-launch-plan.md`).
 
+## Steam accessibility features (checked 2026-12-15)
+
+Steamworks → Edit Store Page → Basic Info → **Accessibility Feature Wizard**. Valve's list and wording are from
+[Steamworks: Accessibility Features](https://partner.steamgames.com/doc/accessibility_features), read 2026-12-15; the
+store's own filter names (ids 64-82) were read from the store search page's accessibility filter the same day. Two
+names differ: the store's **"Playable without Timed Input"** (id 74, the label Replicat, Pairs & Perils and Momoawase
+show) is the Steamworks page's **"Playable without Quick Time Events"**, and the Steamworks page's **Captions** has no
+filter in the store list. Nothing here has been entered in Steamworks.
+
+How each row was judged: **Yes** = the game meets Valve's one-line definition, with the file that shows it; a gap
+against Valve's longer "how to support it" guidance is noted but does not turn a Yes into a Partial. **Partial** = some
+of the definition is met and the rest is named. **No** = not met, or the game has nothing the feature is about. The
+four the competitors declare (gap 1 of `docs/product/COMPETITOR_REFRESH_2026-12-15.md`) are marked ★.
+
+### Tick these
+
+| Steam feature | Tick | Evidence (source path) | Gap against Valve's guidance |
+|---|---|---|---|
+| ★ Adjustable Difficulty | **Yes** | Calm pacing on the setup sheet (`src/shared/classic-run-setup.ts`, `pacing: 'calm'` sets `resolveDelayMultiplier` 1.35 and the study window ×1.55 in `src/shared/scoring-rules.ts`); the 20 Depths up (`src/shared/depth-rules.ts`, `MAX_DEPTH`); assists in Settings (Mark seen cards, pair-distance hints, focus assist: `seenCardMarksEnabled`, `pairProximityHintsEnabled`, `tileFocusAssist` in `src/shared/contracts.ts`, toggles in `src/renderer/components/SettingsScreen.tsx`) | None |
+| ★ Camera Comfort | **Yes** | Reduce Motion stops the screen shake and the board's idle drift (camera bob); the shake has its own 0-100% slider; no motion blur. This is held by a test, not asserted: `scripts/accessibility-targets.ts` (`steam.camera_comfort`, read against `src/renderer/components/boardTrauma.ts` and `src/renderer/components/tileBoardInteractionMotionState.ts`), checked by `src/shared/accessibility-targets-audit.test.ts`; slider `screenShakeIntensity` (`src/shared/save-data.ts`, `SETTINGS_NUMERIC_RANGES`) | None |
+| ★ Playable without Timed Input (Steamworks: "Playable without Quick Time Events") | **Yes** | No action needs a precisely timed press. The only gameplay clocks are the study window and the resolve after a turn (`src/renderer/store/runTimerController.ts`: `memorizeRemainingMs`, `resolveRemainingMs`); neither asks for a press. No run clock: par counts turns (`scripts/accessibility-targets.ts`, `xag.adjust_game_speed`). The "Timer mode" row in Settings is a placeholder with no rule behind it (`src/shared/settings-control-model.ts`). The 12-10 doc left this to the owner because of the study window; under Valve's definition the study window is a timed *view*, not a timed press, so it does not block this tick (it does block "Own Pace", below) | None |
+| Custom Volume Controls | **Yes** | Master, Music and Sound effects sliders, 0-100% each (`src/shared/save-data.ts`, `SETTINGS_NUMERIC_RANGES`; `src/renderer/components/SettingsScreen.tsx`). Music and effects mute independently: music gain is master×music (`src/renderer/audio/gameplayMusic.ts`, `musicGainFromSettings`; the realm's ambient bed rides it, `src/renderer/audio/realmAmbientBed.ts`), effects master×sfx (`src/renderer/audio/uiSfx.ts`, `uiSfxGainFromSettings`) | None |
+| Contrast Controls | **Yes** | High Contrast toggle (`highContrast` in `src/shared/contracts.ts`; `HIGH_CONTRAST_CSS_VARS` in `src/renderer/styles/theme.ts`; on and off at any time from Settings) | One level only (Valve suggests several); the card art on the WebGL board is unchanged |
+| Adjustable Text Size | **Yes** | UI Scale zooms all menu and HUD text, 80-120% (`uiScale`, `src/renderer/uiScaleLimits.ts`, ceilings measured by `e2e/ui-scale-ceiling.spec.ts`; applies on a 1280x800 Deck panel, only phone-size windows stay at 1); Larger Text raises the reading prose a further 1.2× (`largerText`, `LARGER_TEXT_SCALE` in `src/renderer/styles/theme.ts`) | Valve asks for text scalable to 38 px tall at 1080p; the type floor is 12 px and the scale stops at 1.2× (the XAG 200% target is recorded as open in `scripts/accessibility-targets.ts`). Tickable on the definition; do not advertise large text |
+| Save Anytime | **Yes** | The run in progress is written automatically at every pause, floor clear, new floor and when the app is hidden or closed, and by hand with **Save and leave** in the Retreat dialog; Continue on the menu restores it (`src/renderer/store/suspendedRun.ts`; `leaveRunForLater` in `src/renderer/store/useAppStore.ts`). Pause is open at any point of a floor | One slot: the autosave and the manual save are the same record (Valve suggests separate slots). A board too big for `localStorage` (deep Endless) is not saved (`writeSuspendedRun` logs and plays on). The snapshot is not in the Steam Cloud save (`suspendedRun.ts` header) |
+| Mouse Only Option | **Yes** | Every card is picked by pointer (`src/renderer/components/tileBoardPick.ts`), every dock tool and its target by click (`e2e/tools-usable.spec.ts`), pause is an on-screen button (`src/renderer/components/RunShell.tsx`), menus and the store are buttons, a large board pans by drag (`src/renderer/hooks/useDragScroll.ts`) | None found; no whole-run test by mouse only (the playtest steps the board through the store) |
+| Touch Only Option | **Yes** | The same pointer paths; the game ships to Android and is tested at phone size by touch (`e2e/mobile-layout.spec.ts`, `e2e/visual-screens.mobile.spec.ts`, `e2e/mobileTouchHelpers.ts`); taps and pinch zoom on the board (`src/renderer/components/tileBoardViewport.ts`) | Only matters on a Deck or a touch PC; nobody checked the Deck's touch screen |
+
+### Partial: do not tick yet
+
+Ranked by cost to close, cheapest first.
+
+| # | Steam feature | What is there | What is missing | Cost to close |
+|---|---|---|---|---|
+| 1 | Keyboard Only Option | The board plays by arrow keys and Enter (`handleBoardApplicationKeyDown` in `src/renderer/components/TileBoard.tsx`); pause, help and the nine dock tools are rebindable keys (`src/shared/key-bindings.ts`); menus are focusable buttons | No test plays a run from the menu with the keyboard alone (`e2e/playtest.spec.ts` presses no key), so the setup sheet, tool targeting and the store by keyboard are unproven. Whether arrow-key focus brings an off-screen card into view on a large board is unchecked | **Small, test only if it passes.** A keyboard-only playtest spec (menu → setup → a floor with a tool → store → results); fix what it finds |
+| 2 | ★ Color Alternatives | Every element has its own rune, trait lanes their own pattern, route tiers their own glyph, match/miss rims are backed by the card leaving or turning back; every colour pair is measured under three simulated colour deficiencies (`src/renderer/components/colourClarity.test.ts`) | Valve: "doesn't rely on colors ... or players can adjust colors", and "avoid using color as the only way". The test file's own block "where colour is the only cue" still has cues told apart by colour alone: a pickup seen from a distance is one dot whose colour says glint, shard or Curio (`src/renderer/components/tileTextures.ts`, `FINDABLE_MARKER_COLOR`), and a clump read's next card is the read's ring at lower opacity (`clump` / `clumpNext` in `src/renderer/components/boardMarkPalette.ts`). There is no colour option | **Small, renderer only.** Give the three pickup dots three shapes and `clumpNext` its own shape, add them to the shape test in `colourClarity.test.ts`; no rules change. Then Yes |
+| 3 | Playable at Your Own Pace | No turn has a clock; the resolve delay and study window stretch with the pacing slider (`resolveDelayMultiplier`, to 2.5×) and Calm; the study can be ended early (`src/shared/memorize-skip-reward-rules.ts`) | Valve: "take as long as they need for each action". Two waits are still timed: the study window (a viewing clock, longer under Calm but never unlimited) and the window to play Gambit or Undo on a miss, `MISS_DECISION_HOLD_MS` 2.4 s × the pacing slider (`src/shared/scoring-rules.ts`) | **Small to medium.** (a) While a Gambit or Undo is in hand, hold a miss until the player taps (tapping a missed card already goes on, `pressTile`); (b) an untimed study ("study until I'm ready") under Calm. (b) changes how a floor plays: an owner's design call, and runs that use it may belong off the record like the seen marks |
+| 4 | Narrated Game Menus | Valve accepts "expose your UI tree to screen readers" instead of built-in narration. Menus, Settings and the store are DOM buttons with names and roles (axe-checked: `e2e/a11y-scoped-routes.spec.ts`); the WebGL board has a screen-reader mirror (`src/renderer/components/tileBoardDomAccessibility.ts`); focus is managed across overlays (`src/renderer/a11y/`) | Nobody has driven the packaged Electron build with NVDA or Narrator. Valve also asks that every context change (screen switch, leaving a loading screen) is announced and that narration can be on from the first launch; neither is checked | **Medium.** One NVDA pass over the Windows build from first launch to a floor clear, then fix what it finds; announce screen changes through a live region |
+| 5 | Playable without Vision | The board mirror names each card and its state (`tileBoardDomAccessibility.ts`) | Valve: "fully without ever being able to see the screen", the entire game. The study window, the store, the floor-clear beat and the mutators' board changes have not been walked without sight | **Large.** Needs 4 first, then a blind playthrough of a whole run. Not a launch item |
+
+### No
+
+| Steam feature | Why |
+|---|---|
+| Stereo Sound | Only the daily music is panned (`src/renderer/audio/dailyMusicRender.ts`); no sound effect is placed left or right by where it happens on the board |
+| Surround Sound | None |
+| Captions | No caption for any sound; the game's sounds all have an on-board event, but Valve asks for captions of non-speech audio |
+| Subtitle Options | The game has no spoken content (no voice files under `src/renderer/assets/audio`); Valve gives this one no "does not apply" clause, so leave it unticked |
+| Chat Text-to-speech, Chat Speech-to-text | No chat |
+
+### Not on Valve's list, but worth saying in the About text
+
+- **Key rebinding** for pause, help and the nine dock tools (`src/shared/key-bindings.ts`); Valve's list has no rebinding row.
+- **Controller** on every screen (`src/renderer/input/gamepadNavigation.ts`, `e2e/controller-navigation.spec.ts`): the separate "controller support" field in Basic info, not this wizard.
+- **Flashing-lights notice** at first start (`src/renderer/components/FlashingLightsNotice.tsx`): goes in the mature-content survey's photosensitivity note (above).
+- **Vibration** off switch (`vibration` in `src/shared/contracts.ts`) and the **pacing slider** (`resolveDelayMultiplier`).
+
+### Cheapest to close, in order
+
+1. **Keyboard Only:** a keyboard-only e2e run (menu → setup → a floor → store → results). Test only, if it passes.
+2. **Color Alternatives:** shapes for the three pickup dots and the clump read's next mark. Renderer only.
+3. **Playable at Your Own Pace, half (a):** hold a miss while Gambit or Undo is in hand until the player taps. Half (b), an untimed study, is the owner's design call.
+4. **Narrated Game Menus:** an NVDA pass on the Windows build.
+
 ## Content questionnaires (the owner answers these)
 
 - **Mature content survey:** no violence against people, no blood, no nudity, no sexual content, no gambling.
