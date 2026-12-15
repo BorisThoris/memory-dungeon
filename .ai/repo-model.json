@@ -5,11 +5,11 @@
     "name": "memory-dungeon",
     "trackedFileCount": 3928,
     "codeFileCount": 1707,
-    "exportedSymbolCount": 5600,
+    "exportedSymbolCount": 5601,
     "contentItemCount": 16,
     "mechanicCount": 117,
     "stateFieldCount": 188,
-    "relationshipCount": 16138
+    "relationshipCount": 16147
   },
   "inventory": [
     {
@@ -2704,7 +2704,7 @@
       "path": "docs/system-diagrams/README.md",
       "category": "documentation",
       "bytes": 33564,
-      "sha256": "35c5e34bccb5e80fa9bdb6a2b3f9680a69c0ef72eb95f77ddb82122180a0e0fa"
+      "sha256": "7f18bc2eb78fda6fb3e6b1b6432346f5c631a8aad22abc36d579f685e9a8ab07"
     },
     {
       "path": "docs/THESIS_THE_ADDICTIVE_LOOP.md",
@@ -4481,6 +4481,12 @@
       "category": "test",
       "bytes": 3958,
       "sha256": "6507c4b6e2f8fd4e559fcfbcee2151f924c28c79f67ff53814ef8c9f3d872eb4"
+    },
+    {
+      "path": "e2e/setup-sheet-depths-fit.spec.ts",
+      "category": "test",
+      "bytes": 11464,
+      "sha256": "b263f2c0a5612af86326dfe85bc09abcd623d1534b9b20f5d528a29ce88d1ed6"
     },
     {
       "path": "e2e/shared-run-key.spec.ts",
@@ -6549,8 +6555,8 @@
     {
       "path": "src/locales/en.json",
       "category": "source",
-      "bytes": 394495,
-      "sha256": "f327b458f14042af63ff4922d96477d3fd029889723be39889f80c07edefeb33"
+      "bytes": 394583,
+      "sha256": "40d7bce7b4bbb13f58937738ac7121f529a8bcb0925eb9c0d1dc1de523a8fadd"
     },
     {
       "path": "src/locales/es.json",
@@ -12879,20 +12885,20 @@
     {
       "path": "src/renderer/components/ChooseYourPathScreen.module.css",
       "category": "source",
-      "bytes": 33012,
-      "sha256": "5f1c8c02cfd8a9412b97d7acc1fffef434813d6513fe2d376dc20e1df378f828"
+      "bytes": 36757,
+      "sha256": "4ddfa77502583b5e4d1086ac9bad557cacfa652aae6bf3d8468bb00365686a79"
     },
     {
       "path": "src/renderer/components/ChooseYourPathScreen.test.tsx",
       "category": "test",
-      "bytes": 9115,
-      "sha256": "114d08b5c9ab76efe7d1500c9ee21ff739c36b795493042a1cb670b0edcdb280"
+      "bytes": 14340,
+      "sha256": "b42ae7f38f6993c5c09330a19f7f6b87700ef8e681c972e0d333a4f0765080c8"
     },
     {
       "path": "src/renderer/components/ChooseYourPathScreen.tsx",
       "category": "source",
-      "bytes": 46467,
-      "sha256": "c57ea09a0521d7ac5d0fd18585e04e92fea870d0090881dd64a643d66211e0a2"
+      "bytes": 51455,
+      "sha256": "045731cb7221c1fe778e5b376e594393fa36f2b6992a6903fb2dbc445085a48f"
     },
     {
       "path": "src/renderer/components/CodexScreen.module.css",
@@ -15933,8 +15939,8 @@
     {
       "path": "src/renderer/copy/screenCopy.ts",
       "category": "source",
-      "bytes": 6426,
-      "sha256": "865e9c121c864f959d73343b83ed9b41f9a3114ffa06918c2660b7905de4a705"
+      "bytes": 6771,
+      "sha256": "eb851a4c867cb1e53e963909784b1149638714c7a358a084805572f6b7c8dd04"
     },
     {
       "path": "src/renderer/copy/settingsHints.ts",
@@ -16461,14 +16467,14 @@
     {
       "path": "src/renderer/input/gamepadNavigation.test.ts",
       "category": "test",
-      "bytes": 8911,
-      "sha256": "88d4fc9f41181dc86702c0ec61e1747f527908c042288d9eada4ba458bc4396e"
+      "bytes": 11068,
+      "sha256": "9bf90d400bb16916cf22c2db889df048181a9e583e83923c39bcbb77f27f5e2f"
     },
     {
       "path": "src/renderer/input/gamepadNavigation.ts",
       "category": "source",
-      "bytes": 8269,
-      "sha256": "bf3ffe479adf36dcb3c919ab9c3bd5f0195c20c12a1b90458e01760962bc217b"
+      "bytes": 9417,
+      "sha256": "c0a747e46bb54cbf6bf4c76bbd89e4c389b93232f011c80723284e20e87ece47"
     },
     {
       "path": "src/renderer/input/gamepadRumble.test.ts",
@@ -30302,11 +30308,15 @@
       "path": "src/renderer/components/ChooseYourPathScreen.test.tsx",
       "layer": "renderer",
       "role": "test",
-      "lineCount": 191,
+      "lineCount": 274,
       "imports": [
         "file:src/renderer/components/ChooseYourPathScreen.tsx",
         "file:src/renderer/copy/screenCopy.ts",
-        "file:src/shared/run-mode-catalog.ts"
+        "file:src/renderer/store/useAppStore.ts",
+        "file:src/shared/contracts.ts",
+        "file:src/shared/depth-rules.ts",
+        "file:src/shared/run-mode-catalog.ts",
+        "file:src/shared/starting-kit-rules.ts"
       ],
       "exports": [],
       "testedBy": []
@@ -30316,7 +30326,7 @@
       "path": "src/renderer/components/ChooseYourPathScreen.tsx",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 815,
+      "lineCount": 882,
       "imports": [
         "file:src/renderer/assets/ui/index.ts",
         "file:src/renderer/assets/ui/modeArt.ts",
@@ -39291,7 +39301,7 @@
       "path": "src/renderer/copy/screenCopy.ts",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 125,
+      "lineCount": 133,
       "imports": [
         "file:src/shared/i18n.ts"
       ],
@@ -40600,7 +40610,7 @@
       "path": "src/renderer/input/gamepadNavigation.test.ts",
       "layer": "renderer",
       "role": "test",
-      "lineCount": 223,
+      "lineCount": 271,
       "imports": [
         "file:src/renderer/input/gamepadNavigation.ts"
       ],
@@ -40612,7 +40622,7 @@
       "path": "src/renderer/input/gamepadNavigation.ts",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 181,
+      "lineCount": 202,
       "imports": [
         "file:src/renderer/a11y/focusables.ts",
         "file:src/renderer/input/spatialFocus.ts",
@@ -40622,7 +40632,8 @@
         "symbol:src/renderer/input/gamepadNavigation.ts#applyGamepadAction",
         "symbol:src/renderer/input/gamepadNavigation.ts#GAMEPAD_ACTIVE_ATTRIBUTE",
         "symbol:src/renderer/input/gamepadNavigation.ts#isDispatchingGamepadKey",
-        "symbol:src/renderer/input/gamepadNavigation.ts#listNavigableElements"
+        "symbol:src/renderer/input/gamepadNavigation.ts#listNavigableElements",
+        "symbol:src/renderer/input/gamepadNavigation.ts#navigableRect"
       ],
       "testedBy": [
         "file:src/renderer/hooks/useGamepadNavigation.test.tsx",
@@ -42904,6 +42915,7 @@
       ],
       "testedBy": [
         "file:src/renderer/App.test.tsx",
+        "file:src/renderer/components/ChooseYourPathScreen.test.tsx",
         "file:src/renderer/components/FlashingLightsNotice.test.tsx",
         "file:src/renderer/components/GameScreen.test.tsx",
         "file:src/renderer/components/SettingsScreen.test.tsx",
@@ -45850,6 +45862,7 @@
         "file:src/renderer/components/boardParticleCues.test.ts",
         "file:src/renderer/components/boardTrauma.test.ts",
         "file:src/renderer/components/cardDepartureResources.test.ts",
+        "file:src/renderer/components/ChooseYourPathScreen.test.tsx",
         "file:src/renderer/components/codexScreenModel.test.ts",
         "file:src/renderer/components/CollectionScreen.test.tsx",
         "file:src/renderer/components/colossusStoneLayout.test.ts",
@@ -46578,6 +46591,7 @@
         "symbol:src/shared/depth-rules.ts#runDepth"
       ],
       "testedBy": [
+        "file:src/renderer/components/ChooseYourPathScreen.test.tsx",
         "file:src/shared/depth-rules.test.ts",
         "file:src/shared/difficulty-profile.test.ts",
         "file:src/shared/starting-kit-rules.test.ts"
@@ -55891,6 +55905,7 @@
         "symbol:src/shared/starting-kit-rules.ts#StartingKitShape"
       ],
       "testedBy": [
+        "file:src/renderer/components/ChooseYourPathScreen.test.tsx",
         "file:src/shared/achievement-reachability.test.ts",
         "file:src/shared/achievement-variety-soak.test.ts",
         "file:src/shared/content-lock.test.ts",
@@ -64213,8 +64228,8 @@
       "name": "default",
       "kind": "ExportAssignment",
       "file": "src/renderer/components/ChooseYourPathScreen.tsx",
-      "line": 814,
-      "endLine": 814
+      "line": 881,
+      "endLine": 881
     },
     {
       "id": "symbol:src/renderer/components/CodexScreen.tsx#default",
@@ -73846,7 +73861,7 @@
       "kind": "value",
       "file": "src/renderer/copy/screenCopy.ts",
       "line": 92,
-      "endLine": 124
+      "endLine": 132
     },
     {
       "id": "symbol:src/renderer/copy/screenCopy.ts#CODEX_SCREEN_COPY",
@@ -74949,8 +74964,8 @@
       "name": "applyGamepadAction",
       "kind": "value",
       "file": "src/renderer/input/gamepadNavigation.ts",
-      "line": 135,
-      "endLine": 180
+      "line": 156,
+      "endLine": 201
     },
     {
       "id": "symbol:src/renderer/input/gamepadNavigation.ts#GAMEPAD_ACTIVE_ATTRIBUTE",
@@ -74965,16 +74980,24 @@
       "name": "isDispatchingGamepadKey",
       "kind": "value",
       "file": "src/renderer/input/gamepadNavigation.ts",
-      "line": 60,
-      "endLine": 60
+      "line": 75,
+      "endLine": 75
     },
     {
       "id": "symbol:src/renderer/input/gamepadNavigation.ts#listNavigableElements",
       "name": "listNavigableElements",
       "kind": "value",
       "file": "src/renderer/input/gamepadNavigation.ts",
-      "line": 36,
-      "endLine": 50
+      "line": 51,
+      "endLine": 65
+    },
+    {
+      "id": "symbol:src/renderer/input/gamepadNavigation.ts#navigableRect",
+      "name": "navigableRect",
+      "kind": "value",
+      "file": "src/renderer/input/gamepadNavigation.ts",
+      "line": 38,
+      "endLine": 45
     },
     {
       "id": "symbol:src/renderer/input/gamepadRumble.ts#RUMBLE_BY_TIER",
@@ -107760,7 +107783,7 @@
         },
         {
           "path": "src/renderer/components/ChooseYourPathScreen.tsx",
-          "line": 184
+          "line": 188
         },
         {
           "path": "src/renderer/components/GameScreen.tsx",
@@ -124605,6 +124628,12 @@
       "id": "exports:src/renderer/input/gamepadNavigation.ts->symbol:src/renderer/input/gamepadNavigation.ts#listNavigableElements",
       "source": "file:src/renderer/input/gamepadNavigation.ts",
       "target": "symbol:src/renderer/input/gamepadNavigation.ts#listNavigableElements",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/input/gamepadNavigation.ts->symbol:src/renderer/input/gamepadNavigation.ts#navigableRect",
+      "source": "file:src/renderer/input/gamepadNavigation.ts",
+      "target": "symbol:src/renderer/input/gamepadNavigation.ts#navigableRect",
       "kind": "exports"
     },
     {
@@ -154905,9 +154934,33 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/renderer/components/ChooseYourPathScreen.test.tsx->src/renderer/store/useAppStore.ts",
+      "source": "file:src/renderer/components/ChooseYourPathScreen.test.tsx",
+      "target": "file:src/renderer/store/useAppStore.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/ChooseYourPathScreen.test.tsx->src/shared/contracts.ts",
+      "source": "file:src/renderer/components/ChooseYourPathScreen.test.tsx",
+      "target": "file:src/shared/contracts.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/ChooseYourPathScreen.test.tsx->src/shared/depth-rules.ts",
+      "source": "file:src/renderer/components/ChooseYourPathScreen.test.tsx",
+      "target": "file:src/shared/depth-rules.ts",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/renderer/components/ChooseYourPathScreen.test.tsx->src/shared/run-mode-catalog.ts",
       "source": "file:src/renderer/components/ChooseYourPathScreen.test.tsx",
       "target": "file:src/shared/run-mode-catalog.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/ChooseYourPathScreen.test.tsx->src/shared/starting-kit-rules.ts",
+      "source": "file:src/renderer/components/ChooseYourPathScreen.test.tsx",
+      "target": "file:src/shared/starting-kit-rules.ts",
       "kind": "imports"
     },
     {
@@ -196137,6 +196190,12 @@
       "kind": "tested_by"
     },
     {
+      "id": "tested_by:src/renderer/store/useAppStore.ts->file:src/renderer/components/ChooseYourPathScreen.test.tsx",
+      "source": "file:src/renderer/store/useAppStore.ts",
+      "target": "file:src/renderer/components/ChooseYourPathScreen.test.tsx",
+      "kind": "tested_by"
+    },
+    {
       "id": "tested_by:src/renderer/store/useAppStore.ts->file:src/renderer/components/FlashingLightsNotice.test.tsx",
       "source": "file:src/renderer/store/useAppStore.ts",
       "target": "file:src/renderer/components/FlashingLightsNotice.test.tsx",
@@ -197334,6 +197393,12 @@
       "id": "tested_by:src/shared/contracts.ts->file:src/renderer/components/cardDepartureResources.test.ts",
       "source": "file:src/shared/contracts.ts",
       "target": "file:src/renderer/components/cardDepartureResources.test.ts",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:src/shared/contracts.ts->file:src/renderer/components/ChooseYourPathScreen.test.tsx",
+      "source": "file:src/shared/contracts.ts",
+      "target": "file:src/renderer/components/ChooseYourPathScreen.test.tsx",
       "kind": "tested_by"
     },
     {
@@ -198972,6 +199037,12 @@
       "id": "tested_by:src/shared/deep-census.ts->file:src/shared/system-refinement-ledger.test.ts",
       "source": "file:src/shared/deep-census.ts",
       "target": "file:src/shared/system-refinement-ledger.test.ts",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:src/shared/depth-rules.ts->file:src/renderer/components/ChooseYourPathScreen.test.tsx",
+      "source": "file:src/shared/depth-rules.ts",
+      "target": "file:src/renderer/components/ChooseYourPathScreen.test.tsx",
       "kind": "tested_by"
     },
     {
@@ -204108,6 +204179,12 @@
       "id": "tested_by:src/shared/spiral-rules.ts->file:src/shared/spiral-rules.test.ts",
       "source": "file:src/shared/spiral-rules.ts",
       "target": "file:src/shared/spiral-rules.test.ts",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:src/shared/starting-kit-rules.ts->file:src/renderer/components/ChooseYourPathScreen.test.tsx",
+      "source": "file:src/shared/starting-kit-rules.ts",
+      "target": "file:src/renderer/components/ChooseYourPathScreen.test.tsx",
       "kind": "tested_by"
     },
     {

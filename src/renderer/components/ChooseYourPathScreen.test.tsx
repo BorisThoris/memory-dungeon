@@ -5,6 +5,10 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { RUN_MODE_CATALOG } from '../../shared/run-mode-catalog';
 
 import ChooseYourPathScreen from './ChooseYourPathScreen';
+import { useAppStore } from '../store/useAppStore';
+import { DEPTH_RUNGS } from '../../shared/depth-rules';
+import { STARTING_KITS } from '../../shared/starting-kit-rules';
+import type { SaveData } from '../../shared/contracts';
 
 const storeSpies = vi.hoisted(() => ({
     startDailySeedRun: vi.fn(),
@@ -167,6 +171,85 @@ describe('ChooseYourPathScreen', () => {
         await user.click(within(sheet).getByRole('checkbox', { name: new RegExp(CLASSIC_SETUP_COPY.calmLabel, 'iu') }));
         await user.click(within(sheet).getByRole('button', { name: /^start run$/i }));
         expect(storeSpies.startRun).toHaveBeenCalledWith(expect.objectContaining({ pacing: 'calm' }));
+    });
+
+    it('folds the setup groups to one line each on a phone once the Depths are open, one open at a time', async () => {
+        /*
+         * A phone (the sheet's compact query matches) and a profile that has felled the Warden: the sheet
+         * scrolled there until the two tallest groups folded (2026-12-15). Each fold names its group and
+         * what is chosen, says whether it is open, and opening one shuts the other.
+         */
+        const saveData = (useAppStore as unknown as (selector: (s: { saveData: SaveData }) => SaveData) => SaveData)((s) => s.saveData);
+        const heldStats = saveData.playerStats;
+        const heldMatchMedia = window.matchMedia;
+        saveData.playerStats = { ...(heldStats ?? {}), descent: { wardenClears: 1, deepestFloor: 60, bestDepth: 2 } } as SaveData['playerStats'];
+        window.matchMedia = ((query: string) => ({
+            matches: query.includes('max-width: 560px'),
+            media: query,
+            onchange: null,
+            addEventListener: () => undefined,
+            removeEventListener: () => undefined,
+            addListener: () => undefined,
+            removeListener: () => undefined,
+            dispatchEvent: () => false
+        })) as unknown as typeof window.matchMedia;
+        try {
+            const user = userEvent.setup();
+            render(<ChooseYourPathScreen />);
+            await user.click(screen.getByRole('button', { name: new RegExp(`^${CLASSIC_SETUP_COPY.title}$`, 'iu') }));
+            const sheet = screen.getByTestId('classic-setup-sheet');
+            const kits = within(sheet).getByTestId('setup-fold-kits');
+            const depth = within(sheet).getByTestId('setup-fold-depth');
+            // Shut, each says what is chosen and keeps its controls out of the way.
+            expect(kits).toHaveAttribute('aria-expanded', 'false');
+            expect(depth).toHaveAttribute('aria-expanded', 'false');
+            expect(kits).toHaveTextContent(CLASSIC_SETUP_COPY.kitLabel);
+            expect(kits).toHaveTextContent(CLASSIC_SETUP_COPY.kitNone);
+            expect(depth).toHaveTextContent(CLASSIC_SETUP_COPY.depthNone);
+            expect(document.getElementById(kits.getAttribute('aria-controls') ?? '')).not.toBeVisible();
+            expect(within(sheet).queryByRole('radio')).toBeNull();
+            expect(within(sheet).getByTestId('setup-depth')).not.toBeVisible();
+
+            // Open the kits, pick one: the line names it.
+            await user.click(kits);
+            expect(kits).toHaveAttribute('aria-expanded', 'true');
+            const kit = STARTING_KITS[0]!;
+            await user.click(within(sheet).getByTestId(`setup-kit-${kit.id}`));
+            expect(kits).toHaveTextContent(kit.title);
+
+            // Open the Depth: the kits shut, a rung picked is named on the line.
+            await user.click(depth);
+            expect(depth).toHaveAttribute('aria-expanded', 'true');
+            expect(kits).toHaveAttribute('aria-expanded', 'false');
+            expect(within(sheet).queryByRole('radio')).toBeNull();
+            const rung = DEPTH_RUNGS[1]!;
+            await user.selectOptions(within(sheet).getByTestId('setup-depth'), String(rung.depth));
+            expect(depth).toHaveTextContent(CLASSIC_SETUP_COPY.depthOption(rung.depth, rung.name));
+
+            // The vows and the pacing fold too, upright; each line says what is taken.
+            const vows = within(sheet).getByTestId('setup-fold-vows');
+            const pacing = within(sheet).getByTestId('setup-fold-pacing');
+            expect(vows).toHaveTextContent(CLASSIC_SETUP_COPY.vowsNone);
+            expect(pacing).toHaveTextContent(CLASSIC_SETUP_COPY.standardShort);
+            await user.click(vows);
+            expect(depth).toHaveAttribute('aria-expanded', 'false');
+            await user.click(within(sheet).getByRole('checkbox', { name: CLASSIC_SETUP_COPY.scholarLabel }));
+            expect(vows).toHaveTextContent(CLASSIC_SETUP_COPY.scholarShort);
+            await user.click(pacing);
+            expect(vows).toHaveAttribute('aria-expanded', 'false');
+            await user.click(within(sheet).getByRole('checkbox', { name: CLASSIC_SETUP_COPY.calmLabel }));
+            await user.click(within(sheet).getByRole('checkbox', { name: CLASSIC_SETUP_COPY.chaosLabel }));
+            expect(pacing).toHaveTextContent(`${CLASSIC_SETUP_COPY.calmShort} · ${CLASSIC_SETUP_COPY.chaosShort}`);
+            await user.click(pacing);
+            expect(pacing).toHaveAttribute('aria-expanded', 'false');
+
+            // Start is never behind a fold, and the run gets what was chosen.
+            await user.click(within(sheet).getByRole('button', { name: /^start run$/i }));
+            expect(storeSpies.startRun).toHaveBeenCalledWith(expect.objectContaining({ kit: kit.id, depth: rung.depth, vows: ['scholar'], pacing: 'calm', chaos: true }));
+        } finally {
+            saveData.playerStats = heldStats;
+            window.matchMedia = heldMatchMedia;
+        }
     });
 
     it('offers the seat counts in the order a person counts them', async () => {

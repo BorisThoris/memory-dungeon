@@ -113,12 +113,20 @@ export const CLASSIC_SETUP_COPY = {
     vowsHint: tr.s('Extra restrictions.'),
     scholarLabel: tr.s('Scholar: no shuffle, no destroy'),
     pinVowLabel: tr.s('Pin vow: ten pins for the whole run'),
+    /** The folded sheet's line (a phone with the Depths open): what is chosen, a word or two each. */
+    vowsNone: tr.s('None taken'),
+    scholarShort: tr.s('Scholar'),
+    pinVowShort: tr.s('Pin vow'),
     pacingLabel: tr.s('Pacing'),
     /** Named for a player whose memory is not their strong suit (2026-12-13); the helps beyond it are in Settings › Gameplay › Assist. */
     pacingHint: tr.s('Calm gives a longer look at the board and slower turns. More help: Settings › Gameplay › Assist.'),
     calmLabel: tr.s('Calm: slower resolves'),
     chaosLabel: tr.s('Wild: a joker tile and a chaotic floor set'),
     unrecordedLabel: tr.s('Do not record this run'),
+    standardShort: tr.s('Standard'),
+    calmShort: tr.s('Calm'),
+    chaosShort: tr.s('Wild'),
+    unrecordedShort: tr.s('Not recorded'),
     startLabel: tr.s('Start run'),
     cancelLabel: tr.s('Cancel')
 } as const;
