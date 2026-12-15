@@ -166,7 +166,7 @@ const quenchTongs: RelicPoolHook = {
  * The relics of this family that ship from rules 127 (`FORGE_POOL_FROM`). Filled in from the redesign doc's "Rules 127"
  * measurement: a relic is readied only once it passes R7, R9, the lives bar, the store's gain and the pick-share bar.
  */
-export const FORGE_POOL_READY: readonly RelicId[] = [];
+export const FORGE_POOL_READY: readonly RelicId[] = ['flint'];
 
 /** One entry per relic of this family, keyed by its id. */
 export const FORGE_POOL_HOOKS: readonly RelicPoolHook[] = [flint, anvil, quenchTongs];

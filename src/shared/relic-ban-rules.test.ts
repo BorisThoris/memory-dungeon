@@ -31,9 +31,9 @@ describe('relic-ban-rules', () => {
         expect(relicBanCap(125)).toBe(9);
         expect(bannableRelics(126)).toHaveLength(29);
         expect(relicBanCap(126)).toBe(9);
-        // Rules 127: the forge relics are built and held back, so the shelf stays at twenty-nine and the cap at nine.
-        expect(bannableRelics(127)).toHaveLength(29);
-        expect(relicBanCap(127)).toBe(9);
+        // Rules 127: the Flint joins the shelf, thirty relics, so the cap (a third of the shelf) rises to ten.
+        expect(bannableRelics(127)).toHaveLength(30);
+        expect(relicBanCap(127)).toBe(10);
         expect(relicBanCap(GAME_RULES_VERSION)).toBeLessThanOrEqual(RELIC_BAN_LIMIT);
         expect(bannableRelics(RELIC_BANS_FROM - 1)).toEqual([]);
         expect(legalRelicBans(NINE_COMMONS, RELIC_BANS_FROM - 1)).toEqual([]);
@@ -80,7 +80,9 @@ describe('relic-ban-rules', () => {
         expect('relicBans' in createNewRun(0, { runSeed: 5 })).toBe(false);
         expect('relicBans' in createNewRun(0, { runSeed: 5, relicBans: [] })).toBe(false);
         expect('relicBans' in createNewRun(0, { runSeed: 5, relicBans: ['almanac'] })).toBe(false);
-        expect(createNewRun(0, { runSeed: 5, relicBans: [...NINE_COMMONS, 'conduit_coil'] }).relicBans).toEqual(legalRelicBans(NINE_COMMONS, GAME_RULES_VERSION));
+        // Held at rules 126, whose cap is nine (rules 127's thirty relics lift it to ten).
+        expect(createNewRun(0, { runSeed: 5, relicBans: [...NINE_COMMONS, 'conduit_coil'], runRulesVersionOverride: 126 }).relicBans).toEqual(legalRelicBans(NINE_COMMONS, 126));
+        expect(createNewRun(0, { runSeed: 5, relicBans: [...NINE_COMMONS, 'conduit_coil', 'stasis_anchor'] }).relicBans).toEqual(legalRelicBans([...NINE_COMMONS, 'conduit_coil'], GAME_RULES_VERSION));
         expect('relicBans' in createNewRun(0, { runSeed: 5, relicBans: NINE_COMMONS, passAndPlaySeats: 2 })).toBe(false);
         expect('relicBans' in createNewRun(0, { runSeed: 5, relicBans: NINE_COMMONS, runRulesVersionOverride: RELIC_BANS_FROM - 1 })).toBe(false);
     });

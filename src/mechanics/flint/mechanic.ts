@@ -37,7 +37,7 @@ export default defineMechanic({
             reason: 'The Flint acts only once bought at the stop, and the census players never shop. The unit tests walk its beat, the strike on the widest pair not turned since the study, the floor limit and the rules-127 gate through the real turn seam, and the relic-value soak gifts it and counts its triggers.'
         }
     },
-    hall: { checkedElsewhere: 'Held back: no run can hold it, so a hall room would walk a relic that never acts. relic-pool-forge.test.ts readies it and walks its beat and its strike through the real turn and flip seams.' },
+    hall: { rooms: ['flint'] },
     codex: { see: [{ list: 'core', topic: 'store' }] },
     soak: { invariants: ['a Flint strike answers a match whose pop took no pair and takes one face-down pair not turned since the study'] }
 });

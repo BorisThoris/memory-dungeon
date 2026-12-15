@@ -122,9 +122,9 @@ describe('the relic pool seam (rules 114)', () => {
         expect([...RELIC_POOL_READY].filter((id) => relicPoolFromFor(id) === HARVEST_POOL_FROM)).toEqual(['scythe']);
         expect([...HARVEST_POOL_READY]).toEqual(['scythe']);
         for (const id of ['scythe', 'sickle', 'gleaners_basket'] as const) expect(relicPoolFromFor(id), id).toBe(HARVEST_POOL_FROM);
-        // Rules 127 (`relic-pool-forge.ts`): the forge relics, behind their own gate.
+        // Rules 127 (`relic-pool-forge.ts`): the Flint, behind its own gate; the Anvil and the Quench Tongs are held back.
         expect([...RELIC_POOL_READY].filter((id) => relicPoolFromFor(id) === FORGE_POOL_FROM)).toEqual([...FORGE_POOL_READY]);
-        expect([...FORGE_POOL_READY]).toEqual([]);
+        expect([...FORGE_POOL_READY]).toEqual(['flint']);
         for (const id of ['flint', 'anvil', 'quench_tongs'] as const) expect(relicPoolFromFor(id), id).toBe(FORGE_POOL_FROM);
         const hooked = RELIC_POOL_HOOKS.map((hook) => hook.id);
         expect(new Set(hooked).size, 'one hook per relic').toBe(hooked.length);

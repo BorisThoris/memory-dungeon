@@ -282,9 +282,9 @@ describe('the relic-value instruments (R7, R9, R14)', () => {
  * report's store-off runs alone. The shelf and the shipped ready set must come out exactly as they went in.
  */
 describe('the relic-value report, held-back relics', () => {
-    it('names the twenty-three held-back relics (ST-4’s eleven, the rules-117 Scout’s Cord, the rules-118 Plumb Line, the rules-119 Fuse Cord and Powder Keg, the rules-120 Almanac, the Kinship Knot and Surveyor’s Chain, redesigned at rules 125 and still held, the rules-126 Sickle and Gleaner’s Basket, and the rules-127 Flint, Anvil and Quench Tongs), none of them on a shelf', () => {
+    it('names the twenty-two held-back relics (ST-4’s eleven, the rules-117 Scout’s Cord, the rules-118 Plumb Line, the rules-119 Fuse Cord and Powder Keg, the rules-120 Almanac, the Kinship Knot and Surveyor’s Chain, redesigned at rules 125 and still held, the rules-126 Sickle and Gleaner’s Basket, and the rules-127 Anvil and Quench Tongs), none of them on a shelf', () => {
         expect([...heldBackRelics()].sort()).toEqual(
-            ['almanac', 'anvil', 'chalk_mark', 'clean_sweep', 'conduit_lens', 'cornerstone', 'echo_bell', 'echo_drum', 'flint', 'fuse_cord', 'gleaners_basket', 'heavy_mallet', 'keystone', 'kinship_knot', 'plumb_line', 'powder_keg', 'quench_tongs', 'scouts_cord', 'sickle', 'spyglass', 'stasis_seal', 'surveyors_chain', 'whisper_coin'].sort()
+            ['almanac', 'anvil', 'chalk_mark', 'clean_sweep', 'conduit_lens', 'cornerstone', 'echo_bell', 'echo_drum', 'fuse_cord', 'gleaners_basket', 'heavy_mallet', 'keystone', 'kinship_knot', 'plumb_line', 'powder_keg', 'quench_tongs', 'scouts_cord', 'sickle', 'spyglass', 'stasis_seal', 'surveyors_chain', 'whisper_coin'].sort()
         );
         const shelf = storeRelicPool();
         for (const id of heldBackRelics()) expect(shelf, id).not.toContain(id);
@@ -301,7 +301,7 @@ describe('the relic-value report, held-back relics', () => {
         const during = await withRelicsReady(heldBackRelics(), () => ({ ready: heldBackRelics().length, given: gift() }));
         expect(during).toEqual({ ready: 0, given: 1 });
         expect([...RELIC_POOL_READY].sort()).toEqual(before);
-        expect(heldBackRelics()).toHaveLength(23);
+        expect(heldBackRelics()).toHaveLength(22);
     }, censusTimeout(300_000));
 });
 
