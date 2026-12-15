@@ -2100,3 +2100,131 @@ yarn soak --ablate-store --pick-shares --seeds=400 --jobs=5 --seed-base=<31337|1
 
 The folds (`fold.ts`, `fold-rv.ts`), the hash script (`hash.ts`), the art takes and every output are kept in
 `D:\agent-work\memory-dungeon\2026-12-14-relics\`.
+
+## Rules 127: the forge relics, uncommons that strike on the chain, 2026-12-15
+
+Prepared on a branch; not merged. Rules 127 (`GAME_RULES_VERSION` 127) adds a family of three uncommon relics, forge
+(`relic-pool-forge.ts`, gate `FORGE_POOL_FROM`), measured at 400 paired seeds on two bases. The Flint passes every ST-4 bar and
+is on the shelf, which grows to 30; the Anvil and the Quench Tongs fail the lives bar (the Tongs after their one retune) and are
+held back. The decision rule, including the shelf-size decision below, was written before any rules-127 number was read and is
+kept with the probes in `D:\agent-work\memory-dungeon\2026-12-15-relics\decision-rule.txt`.
+
+**Why this shape.** The bars pick most of it. An uncommon must act on lives to reach the 1/(2N) pick share under the planned
+buyer (rules 123-126), and taking a pair off the board with no turn counts as lives. Every relic that failed so far failed on how
+often it fired (the Sickle, the Basket, the old Chain), so the triggers were measured before anything was built: over floors
+4-18 of 40 seeds per informed player, a floor holds 7.0-7.3 matches, 2.06 matches on a third chain link, 1.26-1.42 rung climbs
+and about 1.1 matches whose pop took a pair (so about six that took none). The family's identity is the other two choices:
+
+- **The beat is the chain and its pop**, the ladder the HUD shows (`chain-tier-rules.ts`, `chunk-break-rules.ts`), where the
+  harvest relics count matches or read the cards. The turn seam now hands the pool the pop's size (`PoolMatchContext.popPairs`,
+  `board-turn-transition.ts`); nothing before rules 127 reads it.
+- **The pair is the widest one**: of the pairs whose two cards no one has turned since the study, the one whose cards lie farthest
+  apart (row-and-column steps), ties to the nearest to the match, then to the first on the board. `reapTarget` gained a `prefer`
+  argument for it (`'widest'`); the harvest relics keep `'nearest'` and replay unchanged. As with a reap: never a Triples three,
+  never the floor's last pair, only cards that lay face down as the turn began, and on a Fold floor only the match's own room.
+
+The three:
+
+- **Flint**: a match whose pop takes no other pair strikes one, three times a floor. The fire catches where the pop did not, so it
+  pays on the cold matches of a floor's opening and of a broken chain.
+- **Anvil**: every second link of an unbroken chain strikes one (a chain carried over the stairs counts; a miss starts the count
+  again), three times a floor. It asks the player to hold the chain.
+- **Quench Tongs**: a match that lifts the chain onto a higher rung strikes two pairs at Clean and three at Sharp or Fever, three
+  pairs a floor. It asks the player to climb.
+
+The first brainstorm came from the local model (Qwen3.8 27B through the `local-llm` MCP), held to these rules; the Flint's
+"a match the pop leaves alone" trigger is its. Rejected before building: anything triggered by a miss or a broken chain (a softer
+miss), Fever-only triggers (Fever comes on 17-44% of floors, too late for R9; the Fuse Cord and the Powder Keg failed there),
+store-stop triggers (the R7 gift plays with the store off, so a relic that acts at the stop cannot be measured by it), and late
+mutator or boss-floor triggers (R9). No soak steering was added: the informed players already take known pairs first, which
+holds the chain. The forge strikes join the harvest reaps in `DIGGING_RELICS` (`run-soak.ts`), and each block carries a soak
+invariant (a strike answers a resolved match on its own beat, at most the beat's count, each a face-down pair not turned since
+the study, both cards gone after it). 0 violations in the 12-seed smoke, the 9,600 relic-value runs and the 6,400 ablation runs.
+
+**Probe (100 paired seeds, base 31337, both informed players pooled, gifted at the first stop, store off).** Anvil +2.19 [1.06,
+3.35], Flint +1.82 [0.54, 3.17], Quench Tongs (one pair per rung) +0.76 [-0.28, 1.77]; Mend Thread +1.60, Deep Pockets +1.13. The
+Anvil and the Flint kept their numbers; the Tongs spent their one retune on volume (one pair more than the rung's place).
+
+**400 paired seeds, two bases.** Run on a frozen copy of the WIP commit (`44bdf32b`), `--jobs=4`, two at a time, niced, on a
+machine at load 25-40.
+
+**R7 and R9** (gifted at the first stop, store off; floors gained, 95% bootstrap interval, bases 31337 and 1000003 pooled, 1,600
+pairs; R9 median floors from the gift to the first pair struck, the share of holders it ever paid in brackets):
+
+| Relic | informed-average | informed-careful | both players | R9 average / careful | Lives bar |
+|---|---|---|---|---|---|
+| Flint | +1.78 [1.40, 2.14] | +2.87 [2.07, 3.70] | **+2.33 [1.87, 2.78]** pass | 1 (100%) / 1 (100%) pass | pass |
+| Anvil | +1.28 [0.92, 1.64] | +1.86 [1.07, 2.64] | **+1.57 [1.13, 2.01]** pass | 1 (100%) / 1 (100%) pass | **FAIL** |
+| Quench Tongs | +1.16 [0.81, 1.50] | +1.93 [1.10, 2.79] | **+1.54 [1.08, 2.02]** pass | 2 (96-97%) / 2 (99%) pass | **FAIL** |
+| Deep Pockets (reference) | +0.81 [0.66, 0.97] | +2.00 [1.62, 2.42] | +1.41 [1.19, 1.63] | 2 / 2 | |
+| Mend Thread (reference) | +0.95 [0.77, 1.12] | +2.23 [1.82, 2.68] | +1.59 [1.36, 1.83] | 2 / 2 | |
+
+The Anvil misses Mend Thread's point estimate by 0.02 floors and the Tongs by 0.05; the rule is the rule, so both are held back
+and their store ablations were not run. By base, pooled over both players: Flint 2.22 (31337) and 2.44 (1000003), Anvil 1.46 and
+1.68, Tongs 1.64 and 1.45. The Anvil's beat needs two matches without a miss between them, which the average player makes less
+often than the probe's base suggested; the Tongs fire on 77% of floors but mostly once, at Clean.
+
+**Store gain** (category buyer; store on minus off, floors; base 31337 / base 1000003 / pooled). The 29-relic shelf is the shipped
+one on the same tree; the stop rule compares the shelf with the Flint (`--ready=flint`) against the 29's pooled interval, per player:
+
+| Shelf | informed-average | informed-careful |
+|---|---|---|
+| 29 | +5.26 [4.53, 6.03] / +4.66 [3.93, 5.37] / **+4.96 [4.45, 5.49]** | +9.63 [8.19, 11.07] / +9.54 [8.08, 11.07] / **+9.58 [8.56, 10.61]** |
+| + Flint | +4.72 [4.02, 5.44] / +4.55 [3.81, 5.29] / **+4.63 [4.12, 5.17]** (inside) | +10.24 [8.78, 11.75] / +9.72 [8.22, 11.23] / **+9.98 [8.95, 11.02]** (inside) |
+
+**+ Flint minus 29** (store-on floors, same seed; post hoc, not a trigger): -0.54 [-1.01, -0.06] / -0.12 [-0.68, 0.43] / **-0.33
+[-0.69, 0.04]** (average) and +0.61 [-0.52, 1.75] / +0.18 [-0.85, 1.19] / **+0.40 [-0.36, 1.23]** (careful). The pooled intervals
+include zero; the one base cell that excludes it is the kind of single-cell result the dilution study warned about (one chance in
+five across four cells). It is the planned buyer's "buys a lives relic first" mechanism at most: the Flint takes first purchases
+from Moss Heart and the Scythe, whose gifted gains are close to its own.
+
+**The Flint's pick share** (category buyer, N = 30, bar 1/(2N) = 1.67%, HIGH over 25%; base 31337 / base 1000003 / pooled):
+informed-average 3.99% / 4.40% / **4.20%** ok, informed-careful 4.95% / 4.90% / **4.93%** ok. Per 100 runs it is offered in 39 and
+75 runs, affordable when offered in 15 and 16, and bought in 19 and 28. No exemption needed.
+
+**The uncommons beside it** (per 100 runs offered / affordable / bought, 29 shelf then + Flint, both bases): Moss Heart 41/19/24
+then 38/16/20 (average) and 81/21/35 then 74/17/30 (careful); the Pendulum 44/16/5 then 37/14/3 and 71/16/5 then 66/14/3; the
+Scythe 39/15/22 then 38/15/19 and 76/16/33 then 78/16/30. The uncommon bucket now holds nine shelvable relics; each new one takes
+offers from the rest one for one, as the six commons did at rules 117-120.
+
+**The Flint is readied** (`FORGE_POOL_READY = ['flint']`): it passes R7 for both players on its own, R9, the lives bar (+2.33
+against +1.41 and +1.59), the store gain and the pick share.
+
+**Shelf size, decided before the numbers.** The dilution note asked for a fourth shelf place or an unseen-first draw to be
+measured before the shelf goes much past ~30. Decision: build neither in this change (each is a rules change of the stop itself,
+with its own hall room and replay, and the 27-against-21 study found no dilution to fix), ready at most two forge relics (a shelf
+of at most 31), measure both together if two passed, and hold the weakest if three passed. One passed, so the shelf is 30. **Before
+the next family, one of the two mechanisms is owed** (an owner call: which one, and whether it waits for a dilution signal). The
+ban cap follows the shelf: a third of 30 is ten, so the cap rises from nine to ten at rules 127 (`relicBanCap`; the Collection
+screen's test now bans ten). `DEMO_HELD_BACK_RELIC_IDS` stays at nine; a tenth slot is now legal (the Scythe or the Flint, an
+owner call).
+
+**Replay.** Rules 126 and older replay unchanged. The rules-123 hash script (opening shelf and ranks, the shelf pool, whole soak
+runs of nine players, gifts of the loom and harvest relics) at rules 120, 123, 124, 125 and 126 is identical line for line on the
+clean tree (`df28c713`) and the frozen rules-127 tree, once the three new keys of the run's relic ledger (`flint`, `anvil`,
+`quench_tongs`, always 0 before 127) are stripped. `RELIC_BAN_ORDER` gains the three ids at its end: 52 relics fill thirteen hex
+nibbles exactly, so the share-key test's "a bit past the last relic" case now writes one nibble more. No starting kit names a forge
+relic.
+
+**What else changed.** Three blocks (`src/mechanics/flint`, `anvil`, `quench_tongs`) carry the nodes, edges, ledger notes,
+census exemptions and soak invariants. The Flint has a hall room (`flint`: two matches the pop leaves alone strike the F and then
+the L pair, the two widest), walked at its seed and the reseeds; the Anvil and the Tongs stay `checkedElsewhere`, since no run can
+hold them (their room drafts are kept in the agent-work folder's `halls/`). `relic-pool-forge.test.ts` readies all three and walks
+the widest-pair rule, the beats, the carried chain, the miss reset, the floor limits and the gate through the real turn and flip
+seams. Codex copy for the three bodies is new (`ENCYCLOPEDIA_VERSION` 161, for the Flint on the shelf), drafted into the six
+catalogs by `yarn i18n:fill` through a relay to Windows' Ollama; checked by hand: the German "Studierzimmer" became "Studium" and
+"ohne Umdrehung" "ohne Zug" (as the Scythe's), the French Tongs "Pince de trempe" (the draft read "sealing pliers"), the Portuguese
+"Pederneira" and "Tenaz de Têmpera", and the Russian rung "ступень" (the draft said "link"). Store art for the Flint: Z-Image-Turbo
+seed 71400, four takes, take c01, cut by `relic-art-export.py`; the Anvil's and the Tongs' takes (seeds 71410 and 71420) are kept
+out of the repo in the agent-work folder's `art/out/`. Fifteen ledger notes gained a rules-127 census line: the census players
+never shop, so the figures move with the rules-127 reseed alone.
+
+**Reproduce.**
+
+```
+yarn soak --relic-value --include-held --relics=flint,anvil,quench_tongs,deep_pockets,mend_thread --choice=off --seeds=400 --jobs=4 --seed-base=<31337|1000003> --players=informed-average,informed-careful --json=<out>.json
+yarn soak --ablate-store --pick-shares --seeds=400 --jobs=4 --seed-base=<31337|1000003> --players=informed-average,informed-careful [--ready=flint] --json=<out>.json
+```
+
+The folds (`fold.ts`, `fold-rv.ts`), the trigger-incidence probe (`zz-incidence.ts`), the hash script (`hash.ts`), the art takes
+and every output are kept in `D:\agent-work\memory-dungeon\2026-12-15-relics\`.

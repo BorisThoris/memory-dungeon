@@ -71,8 +71,11 @@ export const harvestPerFloor = (id: HarvestRelicId): number => (id === 'scythe' 
  * it would be the floor's last pair. On a Fold floor only a pair in the match's own room, unless the match was in the door.
  * Given the board the turn began on (`lay`), only a pair both of whose cards lay face down on it (a card the turn itself
  * dealt, a Colossus's pieces or a card risen from beneath, was never there to find). Pure.
+ *
+ * `prefer` 'widest' (rules 127, the forge relics, `relic-pool-forge.ts`) takes instead the pair whose two cards lie farthest
+ * apart (row-and-column steps between them), ties to the one nearest the match, then to the one first on the board.
  */
-export const reapTarget = (board: BoardState, cells: readonly number[], turned: readonly string[], lay?: Pick<BoardState, 'tiles'>): string | null => {
+export const reapTarget = (board: BoardState, cells: readonly number[], turned: readonly string[], lay?: Pick<BoardState, 'tiles'>, prefer: 'nearest' | 'widest' = 'nearest'): string | null => {
     if (pairsLeft(board) <= 1) return null;
     const cols = Math.max(1, Math.floor(board.columns));
     const seen = new Set(turned);
@@ -82,7 +85,8 @@ export const reapTarget = (board: BoardState, cells: readonly number[], turned: 
         byKey.set(tile.pairKey, [...(byKey.get(tile.pairKey) ?? []), index]);
     });
     const rooms = board.fold && !foldDoorOpenFor(board, cells) ? new Set(cells.map((cell) => foldRoomOf(board, cell))) : null;
-    let best: { key: string; distance: number; first: number } | null = null;
+    let best: { key: string; distance: number; first: number; span: number } | null = null;
+    const steps = (a: number, b: number): number => Math.abs(Math.floor(a / cols) - Math.floor(b / cols)) + Math.abs((a % cols) - (b % cols));
     for (const [key, indexes] of byKey) {
         if (indexes.length !== 2 || indexes.some((index) => board.tiles[index]!.state !== 'hidden' || seen.has(board.tiles[index]!.id))) continue;
         const laid = lay ? indexes.map((index) => lay.tiles.findIndex((tile) => tile.id === board.tiles[index]!.id)) : indexes;
@@ -93,7 +97,9 @@ export const reapTarget = (board: BoardState, cells: readonly number[], turned: 
             0
         );
         const first = Math.min(...indexes);
-        if (!best || distance < best.distance || (distance === best.distance && first < best.first)) best = { key, distance, first };
+        const span = prefer === 'widest' ? steps(indexes[0]!, indexes[1]!) : 0;
+        const closer = !best || distance < best.distance || (distance === best.distance && first < best.first);
+        if (!best || span > best.span || (span === best.span && closer)) best = { key, distance, first, span };
     }
     return best?.key ?? null;
 };

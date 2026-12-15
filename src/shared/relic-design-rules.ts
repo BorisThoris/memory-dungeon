@@ -137,7 +137,12 @@ export const RELIC_DESIGN_FROM_114: Readonly<Partial<Record<RelicId, RelicDesign
     // pop do, so each acts on lives within a floor.
     scythe: { actsOn: 'lives', chance: false },
     sickle: { actsOn: 'lives', chance: false },
-    gleaners_basket: { actsOn: 'lives', chance: false }
+    gleaners_basket: { actsOn: 'lives', chance: false },
+    // Rules 127, the forge family (`relic-pool-forge.ts`). A strike takes a pair without a turn, as a reap does, so each
+    // acts on lives within a floor.
+    flint: { actsOn: 'lives', chance: false },
+    anvil: { actsOn: 'lives', chance: false },
+    quench_tongs: { actsOn: 'lives', chance: false }
 };
 
 /** A relic's design on the run's rules (the current rules when none is given). */

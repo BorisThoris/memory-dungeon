@@ -85,16 +85,16 @@ describe('CollectionScreen', () => {
     });
 
     it('lists the shelf’s relics as ban toggles, counts the list against its cap and disables a press the rules refuse', () => {
-        // Nine banned: the cap at rules 120 (a third of 27). Every other relic's press is refused.
+        // Ten banned: the cap at rules 127 (a third of 30). Every other relic's press is refused.
         collectionStoreMocks.saveData = {
             ...createDefaultSaveData(),
-            relicBans: ['cinder_heart', 'frenzy_dial', 'interest_coin', 'lead_apron', 'conduit_coil', 'cartographers_pin', 'mend_thread', 'compass_needle', 'masons_square']
+            relicBans: ['cinder_heart', 'frenzy_dial', 'interest_coin', 'lead_apron', 'conduit_coil', 'cartographers_pin', 'mend_thread', 'compass_needle', 'masons_square', 'scythe']
         };
         render(<CollectionScreen />);
         act(() => {
             screen.getByTestId('collection-tab-relics').click();
         });
-        expect(screen.getByTestId('collection-tab-relics')).toHaveTextContent(/9\/9 banned/u);
+        expect(screen.getByTestId('collection-tab-relics')).toHaveTextContent(/10\/10 banned/u);
         const banned = screen.getByTestId('collection-relic-cinder_heart');
         expect(banned).toHaveAttribute('aria-pressed', 'true');
         expect(banned).not.toBeDisabled();

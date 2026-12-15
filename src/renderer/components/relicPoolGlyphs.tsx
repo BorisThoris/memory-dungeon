@@ -70,5 +70,9 @@ export const RELIC_POOL_GLYPHS: Readonly<Record<RelicPoolId, ReactElement>> = {
     // Rules 126, the harvest family: a scythe's long blade, a sickle's crescent, and a gleaner's basket with a sheaf.
     scythe: token(PARCHMENT, <g>{line('M14 30 L24 10', INK, 1.8)}<path d="M24 10 C18 9 12 12 10 17 C15 14 20 13 24 13 Z" fill={GOLD_DARK} stroke={INK} strokeOpacity="0.6" strokeWidth="1" /></g>),
     sickle: token(PARCHMENT, <g><path d="M14 12 C26 10 30 24 20 26 C26 21 23 14 14 12 Z" fill={GOLD_DARK} stroke={INK} strokeOpacity="0.6" strokeWidth="1" />{line('M20 26 L16 31', BLOOD, 2.4)}</g>),
-    gleaners_basket: token(PARCHMENT, <g>{line('M17 20 L15 10 M20 20 L20 9 M23 20 L25 10', GOLD_DARK, 1.4)}<path d="M12 20 L28 20 L25 30 L15 30 Z" fill={GOLD} stroke={INK} strokeOpacity="0.6" strokeWidth="1" />{line('M13 24 L27 24', BLOOD, 1)}</g>)
+    gleaners_basket: token(PARCHMENT, <g>{line('M17 20 L15 10 M20 20 L20 9 M23 20 L25 10', GOLD_DARK, 1.4)}<path d="M12 20 L28 20 L25 30 L15 30 Z" fill={GOLD} stroke={INK} strokeOpacity="0.6" strokeWidth="1" />{line('M13 24 L27 24', BLOOD, 1)}</g>),
+    // Rules 127, the forge family: a flint striking a spark, an anvil, and a pair of tongs.
+    flint: token(PARCHMENT, <g><path d="M12 26 L18 14 L26 18 L22 28 Z" fill={INK} fillOpacity="0.75" stroke={INK} strokeOpacity="0.6" strokeWidth="1" />{line('M26 14 L30 10 M27 18 L31 17 M24 11 L25 7', GOLD, 1.4)}</g>),
+    anvil: token(PARCHMENT, <g><path d="M9 15 L29 15 L29 18 L24 20 L24 24 L27 28 L13 28 L16 24 L16 20 L11 19 Z" fill={GOLD_DARK} stroke={INK} strokeOpacity="0.6" strokeWidth="1" />{line('M20 12 L20 9', BLOOD, 1.6)}</g>),
+    quench_tongs: token(PARCHMENT, <g>{line('M11 30 L21 16 L27 10', INK, 1.8)}{line('M15 30 L22 18 L29 13', INK, 1.8)}<circle cx="28" cy="11" fill={BLOOD} r="2.4" /></g>)
 };

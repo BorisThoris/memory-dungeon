@@ -209,6 +209,13 @@
       "target": "src/renderer/assets/ui/relics/relic-scythe.webp",
       "seed": 71300,
       "prompt": "Dark fantasy game relic: a small reaper's scythe with a dark carved wooden haft bound in brass rings and a long curved steel blade etched with faint golden runes, a single teal glint along its edge, laid diagonally, centred alone on a plain deep slate-blue ground with soft even studio light from the front, gentle cyan rim glow and warm gold highlights, painterly dark fantasy digital painting in gold and teal, one clear object filling the middle of the square image, crisp silhouette readable at small size."
+    },
+    {
+      "id": "relic-flint",
+      "relic": "flint",
+      "target": "src/renderer/assets/ui/relics/relic-flint.webp",
+      "seed": 71400,
+      "prompt": "Dark fantasy game relic: a jagged dark grey flint stone held against a small curved brass fire striker, a bright burst of golden sparks leaping between them with a few teal embers, centred alone on a plain deep slate-blue ground with soft even studio light from the front, gentle cyan rim glow and warm gold highlights, painterly dark fantasy digital painting in gold and teal, one clear object filling the middle of the square image, crisp silhouette readable at small size."
     }
   ]
 }

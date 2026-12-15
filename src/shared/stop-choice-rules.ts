@@ -95,7 +95,11 @@ export const RELIC_RARITY: Readonly<Partial<Record<RelicId, { rarity: RelicRarit
     // Rules 126 (`relic-pool-harvest.ts`): uncommon, the dilution study's growth rule.
     scythe: { rarity: 'uncommon', why: 'A pair not turned since the study reaped on every second match: a lives piece that asks when to take the known pairs.' },
     sickle: { rarity: 'uncommon', why: 'A pair not turned since the study reaped for a match in line: a lives piece that asks which known pair to take.' },
-    gleaners_basket: { rarity: 'uncommon', why: 'A pair not turned since the study reaped for a pair kept from the study: a lives piece for a good study.' }
+    gleaners_basket: { rarity: 'uncommon', why: 'A pair not turned since the study reaped for a pair kept from the study: a lives piece for a good study.' },
+    // Rules 127 (`relic-pool-forge.ts`): uncommon, the dilution study's growth rule.
+    flint: { rarity: 'uncommon', why: 'The widest pair not turned since the study struck for a match the pop left alone: a lives piece for the cold matches.' },
+    anvil: { rarity: 'uncommon', why: 'The widest pair not turned since the study struck on every second link of a chain: a lives piece that asks you to hold the chain.' },
+    quench_tongs: { rarity: 'uncommon', why: 'The widest pairs not turned since the study struck when the chain climbs a rung: a lives piece that asks you to climb the ladder.' }
 };
 
 /**
@@ -180,7 +184,10 @@ export const RELIC_WORKS_WITH: Readonly<Partial<Record<RelicId, readonly RelicTa
     surveyors_chain: ['sight'],
     scythe: ['combo'],
     sickle: ['combo'],
-    gleaners_basket: ['sight']
+    gleaners_basket: ['sight'],
+    flint: ['combo'],
+    anvil: ['combo'],
+    quench_tongs: ['combo']
 };
 
 /** The held relic `id` works with first, in the order the run holds them, or null. A held relic works with none: it is not offered. */

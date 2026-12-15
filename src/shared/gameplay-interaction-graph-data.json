@@ -4147,6 +4147,127 @@
             "tests": [
                 "src/shared/relic-pool-harvest.test.ts"
             ]
+        },
+        {
+            "id": "inventory.anvil",
+            "label": "Anvil",
+            "kind": "inventory",
+            "role": "every_second_link_of_an_unbroken_chain_strikes_the_widest_pair_not_turned_since_the_study_off_the_board",
+            "evidence": [
+                "src/shared/relic-pool-forge.ts",
+                "src/shared/relic-pool-rules.ts",
+                "src/shared/board-turn-transition.ts",
+                "src/shared/board-power-actions.ts",
+                "src/shared/chain-tier-rules.ts"
+            ],
+            "reads": [
+                "relics",
+                "runRulesVersion",
+                "tiles",
+                "currentStreak",
+                "relicPoolFloorState",
+                "relicUsesThisFloor",
+                "zoneReplaying",
+                "holding",
+                "boardFold"
+            ],
+            "writes": [
+                "tileStates",
+                "relicPoolFloorState",
+                "relicTriggers",
+                "relicUsesThisFloor"
+            ],
+            "enables": [],
+            "blocks": [],
+            "softlockGuards": [
+                "never-the-floors-last-pair",
+                "pairs-leave-together",
+                "nothing-through-the-fold-wall"
+            ],
+            "tests": [
+                "src/shared/relic-pool-forge.test.ts"
+            ]
+        },
+        {
+            "id": "inventory.flint",
+            "label": "Flint",
+            "kind": "inventory",
+            "role": "a_match_whose_pop_takes_no_pair_strikes_the_widest_pair_not_turned_since_the_study_off_the_board",
+            "evidence": [
+                "src/shared/relic-pool-forge.ts",
+                "src/shared/relic-pool-rules.ts",
+                "src/shared/board-turn-transition.ts",
+                "src/shared/board-power-actions.ts",
+                "src/shared/chunk-break-rules.ts"
+            ],
+            "reads": [
+                "relics",
+                "runRulesVersion",
+                "tiles",
+                "chunkPairsThisChain",
+                "relicPoolFloorState",
+                "relicUsesThisFloor",
+                "zoneReplaying",
+                "holding",
+                "boardFold"
+            ],
+            "writes": [
+                "tileStates",
+                "relicPoolFloorState",
+                "relicTriggers",
+                "relicUsesThisFloor"
+            ],
+            "enables": [],
+            "blocks": [],
+            "softlockGuards": [
+                "never-the-floors-last-pair",
+                "pairs-leave-together",
+                "nothing-through-the-fold-wall"
+            ],
+            "tests": [
+                "src/shared/relic-pool-forge.test.ts"
+            ]
+        },
+        {
+            "id": "inventory.quench_tongs",
+            "label": "Quench Tongs",
+            "kind": "inventory",
+            "role": "a_match_that_lifts_the_chain_a_rung_strikes_the_widest_pairs_not_turned_since_the_study_off_the_board",
+            "evidence": [
+                "src/shared/relic-pool-forge.ts",
+                "src/shared/relic-pool-rules.ts",
+                "src/shared/board-turn-transition.ts",
+                "src/shared/board-power-actions.ts",
+                "src/shared/chain-tier-rules.ts"
+            ],
+            "reads": [
+                "relics",
+                "runRulesVersion",
+                "tiles",
+                "currentStreak",
+                "chunkPairsThisChain",
+                "relicPoolFloorState",
+                "relicUsesThisFloor",
+                "zoneReplaying",
+                "holding",
+                "boardFold"
+            ],
+            "writes": [
+                "tileStates",
+                "relicPoolFloorState",
+                "relicTriggers",
+                "relicUsesThisFloor"
+            ],
+            "enables": [],
+            "blocks": [],
+            "softlockGuards": [
+                "never-the-floors-last-pair",
+                "pairs-leave-together",
+                "nothing-through-the-fold-wall"
+            ],
+            "tests": [
+                "src/shared/relic-pool-forge.test.ts"
+            ]
         }
     ],
     "edges": [
@@ -5967,6 +6088,60 @@
             "target": "inventory.scythe",
             "kind": "triggers",
             "label": "every second match the player makes on a floor"
+        },
+        {
+            "source": "progression.store_stop",
+            "target": "inventory.anvil",
+            "kind": "grants",
+            "label": "the Anvil is bought at the stop from rules 127"
+        },
+        {
+            "source": "core.board_turn_resolution",
+            "target": "inventory.anvil",
+            "kind": "triggers",
+            "label": "a match on every second link of an unbroken chain"
+        },
+        {
+            "source": "inventory.anvil",
+            "target": "feedback.gameplay_hud",
+            "kind": "displays",
+            "label": "the struck pair leaves the board, and the relic’s trigger chip"
+        },
+        {
+            "source": "progression.store_stop",
+            "target": "inventory.flint",
+            "kind": "grants",
+            "label": "the Flint is bought at the stop from rules 127"
+        },
+        {
+            "source": "core.board_turn_resolution",
+            "target": "inventory.flint",
+            "kind": "triggers",
+            "label": "a match whose pop takes no other pair"
+        },
+        {
+            "source": "inventory.flint",
+            "target": "feedback.gameplay_hud",
+            "kind": "displays",
+            "label": "the struck pair leaves the board, and the relic’s trigger chip"
+        },
+        {
+            "source": "core.board_turn_resolution",
+            "target": "inventory.quench_tongs",
+            "kind": "triggers",
+            "label": "a match that lifts the chain onto a higher rung"
+        },
+        {
+            "source": "inventory.quench_tongs",
+            "target": "feedback.gameplay_hud",
+            "kind": "displays",
+            "label": "the struck pair leaves the board, and the relic’s trigger chip"
+        },
+        {
+            "source": "progression.store_stop",
+            "target": "inventory.quench_tongs",
+            "kind": "grants",
+            "label": "the Quench Tongs are bought at the stop from rules 127"
         }
     ],
     "coverage": {
