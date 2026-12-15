@@ -50,3 +50,26 @@ export async function dismissStartupIntro(page: Page): Promise<void> {
         expect(page.locator('[data-e2e-menu-pointer="interactive"]')).toBeAttached({ timeout: 25_000 })
     );
 }
+
+/**
+ * Puts away the menu's first-boot notes while they lie over it as a sheet (`MenuFirstBootNote.tsx`: below 601px wide
+ * or 451px tall). A new player's menu on a phone opens under the flashing-light note and then the memory-help note; the
+ * menu behind a sheet is inert, so Play is not there to see or press until "Got it" is. On a larger window the notes read
+ * in the page beside the menu and are left alone. The notes' own fit is checked in `ui-fit-contract.spec.ts`.
+ */
+export async function putAwayFirstBootSheets(page: Page): Promise<void> {
+    const sheet = page.locator('[role="dialog"][data-testid="memory-help-note"], [role="dialog"][data-testid="flashing-lights-notice"]');
+    const playButton = page.getByRole('group', { name: /primary actions/i }).getByRole('button', { name: /^play$/i });
+    // At most the two notes, one after the other; a third look only confirms the menu is clear.
+    for (let i = 0; i < 3; i += 1) {
+        // The next note (or the menu) takes a moment to come up after "Got it": wait for one of them, not a fixed time.
+        await expect
+            .poll(async () => (await sheet.first().isVisible().catch(() => false)) || (await playButton.isVisible().catch(() => false)), {
+                timeout: 15_000
+            })
+            .toBe(true);
+        if (!(await sheet.first().isVisible().catch(() => false))) return;
+        await sheet.first().getByRole('button', { name: 'Got it' }).click();
+        await expect(sheet.first()).toBeHidden({ timeout: 5_000 }).catch(() => {});
+    }
+}

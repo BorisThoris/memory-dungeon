@@ -4167,8 +4167,8 @@
     {
       "path": "e2e/cyp-review-capture.spec.ts",
       "category": "test",
-      "bytes": 2354,
-      "sha256": "c1bc14282b3806211a4144b50eeb30821d99bc40b48cb2046db9c8568a9c5346"
+      "bytes": 2920,
+      "sha256": "4a0b89fff4588871ef50d3cb86fbe9934a30470529979b14f10f55c745b4d537"
     },
     {
       "path": "e2e/daily-seed.spec.ts",
@@ -4503,8 +4503,8 @@
     {
       "path": "e2e/startupIntroHelpers.ts",
       "category": "test",
-      "bytes": 2924,
-      "sha256": "a9f07106ff321fcef396a8aacff5a163ede5c0364cfd36f48e2162b7c883aa1e"
+      "bytes": 4468,
+      "sha256": "0c00174494e3ee9373a10946e2794d5c982e0ca49335fa43981e55c4d7184471"
     },
     {
       "path": "e2e/store-look.spec.ts",
@@ -4581,14 +4581,14 @@
     {
       "path": "e2e/ui-fit-contract.spec.ts",
       "category": "test",
-      "bytes": 36812,
-      "sha256": "4e1325069da0500e5da09292c5339f51a2187e2976456174b7388122d93bc74e"
+      "bytes": 37097,
+      "sha256": "78e27974848d5b910cece8aea04b95413b998c471e95231e9c8fc169e4c0e137"
     },
     {
       "path": "e2e/ui-reachability-gate.spec.ts",
       "category": "test",
-      "bytes": 16548,
-      "sha256": "f66b028b19d154fba317f9ff77d3c6b834fa437a5ab8235bc8ac1e909776c56f"
+      "bytes": 17878,
+      "sha256": "f5533fed74afa87ffd6eff814b4b631cc9bf0804b0e919c9b7e303e854dbccf1"
     },
     {
       "path": "e2e/ui-redesign-capture.spec.ts",
@@ -4671,8 +4671,8 @@
     {
       "path": "e2e/visualScreenHelpers.ts",
       "category": "test",
-      "bytes": 37605,
-      "sha256": "e72a1f490b6ce24ba14af4917021eb94f1cde30d4667e6a4ff6830dc805855bd"
+      "bytes": 37812,
+      "sha256": "576ca4e6423b2f963f0837e62200d8c68ef477875e4215301f1e01ecb8e5abba"
     },
     {
       "path": "e2e/visualScreenScenarios.ts",

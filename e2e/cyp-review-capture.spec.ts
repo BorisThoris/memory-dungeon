@@ -12,8 +12,16 @@ async function expectChoosePathReviewLayout(
     await expect(title).toBeVisible();
     await expect(launcher).toBeVisible();
     await expect(launcher.getByRole('button', { name: /start run/i })).toBeVisible();
-    await expect(page.getByRole('button', { name: /hide modes/i })).toBeVisible();
-    await expect(page.getByTestId('choose-path-more-modes')).toBeVisible();
+    await expect(launcher.getByRole('button', { name: /set up your run/i })).toBeVisible();
+    /*
+     * The library opens with the page. Its Hide/Browse toggle is printed only for a library of more than one
+     * line (`hasLibrary` in ChooseYourPathScreen.tsx); with Pass and Play the one alternative mode that ships,
+     * the library shows without it, so the check is that the library itself is there with an entry to open. Which
+     * modes it holds is the catalog's business, not a name written here.
+     */
+    const library = page.getByTestId('choose-path-more-modes');
+    await expect(library).toBeVisible();
+    await expect(library.getByRole('button', { name: /\. open details\.$/i }).first()).toBeVisible();
 
     const [inlineBackBox, titleBox] = await Promise.all([inlineBack.boundingBox(), title.boundingBox()]);
     expect(inlineBackBox).not.toBeNull();
