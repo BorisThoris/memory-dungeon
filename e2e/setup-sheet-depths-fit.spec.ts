@@ -1,3 +1,4 @@
+import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { MAX_DEPTH } from '../src/shared/depth-rules';
 import { describeFit } from './uiFit';
@@ -136,6 +137,11 @@ test.describe('run setup sheet with the Depths open', () => {
                 }
                 const label = state === 'shut' ? viewport.id : `${viewport.id} (${state} open)`;
                 const rows = await failuresHere(page, label);
+                // The fold lines are buttons in the groups' legends: axe has its say on each state, serious and critical only.
+                const { violations } = await new AxeBuilder({ page }).include('[data-testid="classic-setup-sheet"]').analyze();
+                for (const violation of violations.filter((held) => held.impact === 'serious' || held.impact === 'critical')) {
+                    rows.push(`${label}: axe ${violation.id} - ${violation.nodes.map((node) => node.target.join(' ')).join(' | ')}`);
+                }
                 for (const row of rows) console.log(`FIT ${row}`);
                 failures.push(...rows);
                 await page.screenshot({ path: `${SHOTS}/${viewport.id}${state === 'shut' ? '' : `-${state}-open`}.png` });

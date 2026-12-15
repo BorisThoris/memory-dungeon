@@ -4479,8 +4479,8 @@
     {
       "path": "e2e/setup-sheet-depths-fit.spec.ts",
       "category": "test",
-      "bytes": 10881,
-      "sha256": "08738db0579eb91d9c386fdc551a3c05f3a6af54f08bb6e99ea241bd66bc773f"
+      "bytes": 11464,
+      "sha256": "b263f2c0a5612af86326dfe85bc09abcd623d1534b9b20f5d528a29ce88d1ed6"
     },
     {
       "path": "e2e/shared-run-key.spec.ts",
