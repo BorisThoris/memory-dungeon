@@ -30,12 +30,27 @@ const ARROW_KEYS: Readonly<Record<FocusDirection, string>> = {
 };
 
 /**
+ * Where a control stands for the pad. A visually hidden checkbox or radio (the 1px pattern the run
+ * setup sheet draws its own boxes over) stands where its label is: the row a player sees and presses.
+ * Judged by its own pixel the pad dropped it as a screen-reader-only stop, and no vow, pacing or kit
+ * on that sheet could be reached with a pad at any size (2026-12-15).
+ */
+export const navigableRect = (element: HTMLElement): DOMRect => {
+    const rect = element.getBoundingClientRect();
+    if (rect.width > 1 || rect.height > 1 || !(element instanceof HTMLInputElement)) {
+        return rect;
+    }
+    const label = element.labels?.[0] ?? element.closest('label');
+    return label ? label.getBoundingClientRect() : rect;
+};
+
+/**
  * Only elements a player can actually see and reach. `getFocusableElements` already drops
  * `inert`, `aria-hidden` and disabled subtrees; this adds the ones that are laid out to nothing.
  */
 export const listNavigableElements = (root: Document = document): HTMLElement[] =>
     getFocusableElements(root.body).filter((element) => {
-        const rect = element.getBoundingClientRect();
+        const rect = navigableRect(element);
         if (rect.width <= 0 || rect.height <= 0) {
             return false;
         }
@@ -105,10 +120,16 @@ const moveFocusSpatially =(direction: FocusDirection, root: Document): boolean =
         elements[0]?.focus();
         return true;
     }
-    const candidates: SpatialCandidate<HTMLElement>[] = elements
+    /*
+     * Inside a dialog the pad stays in it, as Tab does (`useModalFocusTrap`): the page behind is not inert, and
+     * down from the run setup sheet's Vows line on a phone landed on the launcher's Start run behind the sheet,
+     * which lay nearer than the vows the line had just opened (2026-12-15).
+     */
+    const scope = modal && modal.contains(active) ? elements.filter((element) => modal.contains(element)) : elements;
+    const candidates: SpatialCandidate<HTMLElement>[] = scope
         .filter((element) => element !== active)
-        .map((element) => ({ rect: element.getBoundingClientRect(), value: element }));
-    const next = pickSpatialNeighbour(active.getBoundingClientRect(), candidates, direction);
+        .map((element) => ({ rect: navigableRect(element), value: element }));
+    const next = pickSpatialNeighbour(navigableRect(active), candidates, direction);
     if (!next) {
         return false;
     }

@@ -55,6 +55,54 @@ describe('listNavigableElements', () => {
     });
 });
 
+describe('a visually hidden checkbox', () => {
+    it('stands where its label is, so the pad walks the run setup sheet\'s rows', () => {
+        // The setup sheet's rows: a 1px input inside a label the player sees as the row.
+        const row = (text: string, top: number): HTMLInputElement => {
+            const label = document.createElement('label');
+            place(label, 20, top, 300, 44);
+            const input = document.createElement('input');
+            input.type = 'checkbox';
+            place(input, 20, top, 1, 1);
+            label.append(input, text);
+            document.body.append(label);
+            return input;
+        };
+        const fold = button('Vows', 20, 100);
+        place(fold, 20, 100, 300, 44);
+        const scholar = row('Scholar', 150);
+        const pin = row('Pin vow', 200);
+        const start = button('Start run', 20, 300);
+        place(start, 20, 300, 300, 44);
+        expect(listNavigableElements(document)).toEqual([fold, scholar, pin, start]);
+        fold.focus();
+        applyGamepadAction('down', document);
+        expect(document.activeElement).toBe(scholar);
+        applyGamepadAction('down', document);
+        expect(document.activeElement).toBe(pin);
+        applyGamepadAction('down', document);
+        expect(document.activeElement).toBe(start);
+    });
+});
+
+describe('a dialog', () => {
+    it('keeps the pad inside it, however near a control behind it lies', () => {
+        // The launcher's Start run sat just under the setup sheet's fold line on a phone, nearer than the sheet's own rows.
+        const behind = button('Start run behind', 20, 150);
+        const dialog = document.createElement('div');
+        dialog.setAttribute('aria-modal', 'true');
+        dialog.getClientRects = () => [{}] as unknown as DOMRectList;
+        document.body.append(dialog);
+        const fold = button('Vows', 20, 100);
+        const row = button('Scholar', 20, 260);
+        dialog.append(fold, row);
+        fold.focus();
+        applyGamepadAction('down', document);
+        expect(document.activeElement).toBe(row);
+        expect(document.activeElement).not.toBe(behind);
+    });
+});
+
 describe('applyGamepadAction', () => {
     it('walks a roving toolbar with its own arrow keys, whose other tools are tabIndex -1', () => {
         // The in-run dock: one tab stop, the rest reachable only by the toolbar's arrows.

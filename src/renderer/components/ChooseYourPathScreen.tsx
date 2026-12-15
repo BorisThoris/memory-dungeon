@@ -5,7 +5,7 @@ import { legalRelicBans } from '../../shared/relic-ban-rules';
 import { normalizeDescentRecord } from '../../shared/descent-record';
 import { DEPTH_RUNGS, MAX_DEPTH } from '../../shared/depth-rules';
 import { hasFeatOption } from '../../shared/feat-unlocks';
-import { useCallback, useMemo, useState, type CSSProperties, type ReactElement } from 'react';
+import { useCallback, useId, useMemo, useState, type CSSProperties, type ReactElement, type ReactNode } from 'react';
 import { useShallow } from 'zustand/react/shallow';
 import { getChallengeModeGateRows } from '../../shared/challenge-progression';
 import {
@@ -59,6 +59,10 @@ const numeral = (index: number): string => NUMERALS[index] ?? String(index + 1);
 
 /** Where the setup sheet's kits are a row of their art: a phone, or a window as short as a phone held sideways (the CSS's own breakpoints). */
 const KIT_TILES_QUERY = '(max-width: 560px), (max-height: 480px)';
+/** A phone held sideways: the setup sheet's three columns (the CSS's own breakpoint). */
+const SETUP_LANDSCAPE_QUERY = '(max-height: 480px) and (orientation: landscape)';
+
+type SetupFold = 'kits' | 'depth' | 'vows' | 'pacing';
 
 const BackChevron = (): ReactElement => (
     <svg aria-hidden="true" className={styles.chevron} fill="none" viewBox="0 0 24 24">
@@ -184,7 +188,54 @@ const ChooseYourPathScreen = (): ReactElement => {
      * six rows of art and words are taller than the sheet, and wherever the Depths add their group, which
      * left no room for the list even on the Deck. The chosen kit is then named under the row.
      */
-    const kitTiles = useMediaQuery(KIT_TILES_QUERY) || bestDepthOpened > 0;
+    const compactSetup = useMediaQuery(KIT_TILES_QUERY);
+    const kitTiles = compactSetup || bestDepthOpened > 0;
+    /*
+     * With the Depths open, a phone or a short window had no room for every group: the sheet scrolled
+     * upright and sideways (2026-12-15). There the groups fold to one line each, the group's name and
+     * what is chosen in it, a button that opens it. One is open at a time, and while one is open the
+     * other folds step aside (opening it again puts them back), so the sheet never grows past the
+     * window and Start stays in it. Upright every group but the camp picker folds; sideways the
+     * vows and pacing keep their own columns and only the kits and the Depth fold, stacked in the
+     * middle one. The Deck and wider keep every group open, as before.
+     */
+    const landscapeSetup = useMediaQuery(SETUP_LANDSCAPE_QUERY);
+    const foldGroups: readonly SetupFold[] =
+        compactSetup && bestDepthOpened > 0 ? (landscapeSetup ? ['kits', 'depth'] : ['kits', 'depth', 'vows', 'pacing']) : [];
+    const [setupFold, setSetupFold] = useState<SetupFold | null>(null);
+    const openFold = setupFold !== null && foldGroups.includes(setupFold) ? setupFold : null;
+    const setupFoldId = useId();
+    const foldState = (group: SetupFold): 'open' | 'shut' | undefined =>
+        foldGroups.includes(group) ? (openFold === group ? 'open' : 'shut') : undefined;
+    const setupLegend = (group: SetupFold, label: string, chosen: string): ReactNode =>
+        foldGroups.includes(group) ? (
+            <legend className={styles.setupLegend}>
+                <button aria-controls={`${setupFoldId}-${group}`} aria-expanded={openFold === group} className={styles.setupFold}
+                    data-testid={`setup-fold-${group}`} onClick={() => setSetupFold((open) => (open === group ? null : group))} type="button">
+                    <span className={styles.setupFoldLabel}>{label}</span>
+                    <span className={styles.setupFoldChosen}>{chosen}</span>
+                    <svg aria-hidden="true" className={styles.setupFoldChevron} fill="none" viewBox="0 0 24 24">
+                        <path d="M6 9l6 6 6-6" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" />
+                    </svg>
+                </button>
+            </legend>
+        ) : (
+            <legend className={styles.setupLegend}>{label}</legend>
+        );
+    const foldPanel = (group: SetupFold, children: ReactNode): ReactNode => (
+        <div className={styles.setupFoldPanel} hidden={foldState(group) === 'shut'} id={`${setupFoldId}-${group}`}>
+            {children}
+        </div>
+    );
+    const vowsChosen = [
+        setup.vows.includes('scholar') ? CLASSIC_SETUP_COPY.scholarShort : null,
+        setup.vows.includes('pin_vow') ? CLASSIC_SETUP_COPY.pinVowShort : null
+    ].filter((word): word is string => word !== null);
+    const pacingChosen = [
+        setup.pacing === 'calm' ? CLASSIC_SETUP_COPY.calmShort : CLASSIC_SETUP_COPY.standardShort,
+        setup.chaos ? CLASSIC_SETUP_COPY.chaosShort : null,
+        setup.unrecorded ? CLASSIC_SETUP_COPY.unrecordedShort : null
+    ].filter((word): word is string => word !== null);
     // The ban list (`relic-ban-rules.ts`) the run will keep: the profile's, held to the current rules.
     const relicBansHeld = legalRelicBans(saveData.relicBans, GAME_RULES_VERSION).length;
     // The build's content lock (`content-lock.ts`): the demo opens fewer kits, holds back relics and closes Today's descent.
@@ -295,6 +346,7 @@ const ChooseYourPathScreen = (): ReactElement => {
                                 className={styles.word}
                                 onClick={() => {
                                     playOpen();
+                                    setSetupFold(null);
                                     setSetupOpen(true);
                                 }}
                                 type="button"
@@ -663,7 +715,7 @@ const ChooseYourPathScreen = (): ReactElement => {
                     title={CLASSIC_SETUP_COPY.title}
                     wide
                 >
-                    <div className={styles.setupGroups}>
+                    <div className={styles.setupGroups} data-fold-open={openFold ?? undefined} data-folds={foldGroups.length > 0 ? (landscapeSetup ? 'sideways' : 'upright') : undefined}>
                         <fieldset className={styles.setupGroup} data-group="camp">
                             <legend className={styles.setupLegend}>{CLASSIC_SETUP_COPY.campLabel}</legend>
                             <p className={styles.setupHint} data-hint="camp">{CLASSIC_SETUP_COPY.campHint}</p>
@@ -677,9 +729,12 @@ const ChooseYourPathScreen = (): ReactElement => {
                                 {hasFeatOption(saveData, 'camp_evolve') ? <option value="evolve">{CLASSIC_SETUP_COPY.campEvolve}</option> : null}
                             </select>
                         </fieldset>
+                        {/* The kits and the Depth: one column of the sheet sideways while they fold, otherwise not a box at all. */}
+                        <div className={styles.setupStack}>
                         {/* Starting kits (`starting-kit-rules.ts`): each swaps the start, none adds to it; all open. */}
-                        <fieldset className={styles.setupGroup} data-group="kits" data-kits={kitTiles ? 'tiles' : 'list'} data-testid="setup-kits">
-                            <legend className={styles.setupLegend}>{CLASSIC_SETUP_COPY.kitLabel}</legend>
+                        <fieldset className={styles.setupGroup} data-fold={foldState('kits')} data-group="kits" data-kits={kitTiles ? 'tiles' : 'list'} data-testid="setup-kits">
+                            {setupLegend('kits', CLASSIC_SETUP_COPY.kitLabel, STARTING_KITS.find((kit) => kit.id === setup.kit)?.title ?? CLASSIC_SETUP_COPY.kitNone)}
+                            <div className={styles.setupFoldPanel} hidden={foldState('kits') === 'shut'} id={`${setupFoldId}-kits`}>
                             <p className={styles.setupHint} data-hint="kit">{CLASSIC_SETUP_COPY.kitHint}</p>
                             {contentLock.startingKitIds !== null ? <p className={styles.setupHint} data-testid="setup-kits-demo">{DEMO_LOCK_COPY.kitHint()}</p> : null}
                             <div className={styles.kitOptions} role="radiogroup" aria-label={CLASSIC_SETUP_COPY.kitLabel}>
@@ -710,11 +765,16 @@ const ChooseYourPathScreen = (): ReactElement => {
                                     </p>
                                 );
                             })() : null}
+                            </div>
                         </fieldset>
                         {/* The Depths (`depth-rules.ts`, DGE-025): shown once the Warden has fallen. */}
                         {bestDepthOpened > 0 ? (
-                            <fieldset className={styles.setupGroup} data-group="depth">
-                                <legend className={styles.setupLegend}>{CLASSIC_SETUP_COPY.depthLabel}</legend>
+                            <fieldset className={styles.setupGroup} data-fold={foldState('depth')} data-group="depth">
+                                {setupLegend('depth', CLASSIC_SETUP_COPY.depthLabel, (() => {
+                                    const rung = DEPTH_RUNGS.find((held) => held.depth === setup.depth);
+                                    return rung ? CLASSIC_SETUP_COPY.depthOption(rung.depth, rung.name) : CLASSIC_SETUP_COPY.depthNone;
+                                })())}
+                                <div className={styles.setupFoldPanel} hidden={foldState('depth') === 'shut'} id={`${setupFoldId}-depth`}>
                                 <p className={styles.setupHint}>{CLASSIC_SETUP_COPY.depthHint}</p>
                                 <p aria-label={CLASSIC_SETUP_COPY.depthLadder(bestDepthOpened, MAX_DEPTH)} aria-valuemax={MAX_DEPTH} aria-valuemin={0} aria-valuenow={bestDepthOpened}
                                     className={styles.depthLadder} data-testid="setup-depth-ladder" role="progressbar" style={{ '--depth-open': bestDepthOpened / MAX_DEPTH } as CSSProperties}>
@@ -727,10 +787,23 @@ const ChooseYourPathScreen = (): ReactElement => {
                                         <option key={rung.id} value={rung.depth}>{CLASSIC_SETUP_COPY.depthOption(rung.depth, rung.name)}</option>
                                     ))}
                                 </select>
+                                </div>
                             </fieldset>
                         ) : null}
-                        <fieldset className={styles.setupGroup} data-group="vows">
-                            <legend className={styles.setupLegend}>{CLASSIC_SETUP_COPY.vowsLabel}</legend>
+                        {/* The ban list (`relic-ban-rules.ts`): kept in the Collection; the run starts with it, so the sheet says so. Under both
+                            columns, or sideways under the kits and the Depth (it is in their wrapper for that). */}
+                        {relicsHeldBack > 0 ? (
+                            <p className={`${styles.setupHint} ${styles.setupShelf}`} data-testid="setup-relics-held-back">{DEMO_LOCK_COPY.heldBackRelics(relicsHeldBack)}</p>
+                        ) : null}
+                        {contentLock.relicBanListOpen && relicBansHeld > 0 ? (
+                            <p className={`${styles.setupHint} ${styles.setupShelf}`} data-testid="setup-relic-bans">
+                                {plural(relicBansHeld, { one: '{0} relic is banned from the shelf (Collection, Relics).', other: '{0} relics are banned from the shelf (Collection, Relics).' })}
+                            </p>
+                        ) : null}
+                        </div>
+                        <fieldset className={styles.setupGroup} data-fold={foldState('vows')} data-group="vows">
+                            {setupLegend('vows', CLASSIC_SETUP_COPY.vowsLabel, vowsChosen.length > 0 ? vowsChosen.join(' · ') : CLASSIC_SETUP_COPY.vowsNone)}
+                            {foldPanel('vows', <>
                             <p className={styles.setupHint} data-hint="vows">{CLASSIC_SETUP_COPY.vowsHint}</p>
                             {([
                                 ['scholar', CLASSIC_SETUP_COPY.scholarLabel],
@@ -753,10 +826,12 @@ const ChooseYourPathScreen = (): ReactElement => {
                                     <span>{label}</span>
                                 </label>
                             ))}
+                            </>)}
                         </fieldset>
 
-                        <fieldset className={styles.setupGroup} data-group="pacing">
-                            <legend className={styles.setupLegend}>{CLASSIC_SETUP_COPY.pacingLabel}</legend>
+                        <fieldset className={styles.setupGroup} data-fold={foldState('pacing')} data-group="pacing">
+                            {setupLegend('pacing', CLASSIC_SETUP_COPY.pacingLabel, pacingChosen.join(' · '))}
+                            {foldPanel('pacing', <>
                             <p className={styles.setupHint} data-testid="setup-pacing-hint">{CLASSIC_SETUP_COPY.pacingHint}</p>
                             <label className={styles.setupRow}>
                                 <input
@@ -794,16 +869,8 @@ const ChooseYourPathScreen = (): ReactElement => {
                                 <span className={styles.setupMark} aria-hidden="true" />
                                 <span>{CLASSIC_SETUP_COPY.unrecordedLabel}</span>
                             </label>
+                            </>)}
                         </fieldset>
-                        {/* The ban list (`relic-ban-rules.ts`): kept in the Collection; the run starts with it, so the sheet says so. */}
-                        {relicsHeldBack > 0 ? (
-                            <p className={styles.setupHint} data-testid="setup-relics-held-back">{DEMO_LOCK_COPY.heldBackRelics(relicsHeldBack)}</p>
-                        ) : null}
-                        {contentLock.relicBanListOpen && relicBansHeld > 0 ? (
-                            <p className={styles.setupHint} data-testid="setup-relic-bans">
-                                {plural(relicBansHeld, { one: '{0} relic is banned from the shelf (Collection, Relics).', other: '{0} relics are banned from the shelf (Collection, Relics).' })}
-                            </p>
-                        ) : null}
                     </div>
                 </OverlayModal>
             ) : null}

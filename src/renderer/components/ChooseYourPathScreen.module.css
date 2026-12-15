@@ -840,11 +840,16 @@
     min-height: 0;
 }
 
-.setupGroups > .setupGroup[data-group='camp'] { grid-area: camp; }
-.setupGroups > .setupGroup[data-group='kits'] { grid-area: kits; }
-.setupGroups > .setupGroup[data-group='depth'] { grid-area: depth; }
-.setupGroups > .setupGroup[data-group='vows'] { grid-area: vows; }
-.setupGroups > .setupGroup[data-group='pacing'] { grid-area: pacing; }
+.setupGroups .setupGroup[data-group='camp'] { grid-area: camp; }
+.setupGroups .setupGroup[data-group='kits'] { grid-area: kits; }
+.setupGroups .setupGroup[data-group='depth'] { grid-area: depth; }
+.setupGroups .setupGroup[data-group='vows'] { grid-area: vows; }
+.setupGroups .setupGroup[data-group='pacing'] { grid-area: pacing; }
+
+/* The kits and the Depth's wrapper: no box of its own, so each is a cell of the grid, except sideways while they fold (below). */
+.setupStack {
+    display: contents;
+}
 
 /* With the kits as a row of art (the Depths are open) they are short: the Depths start under them, beside pacing, rather than at the foot of the column. */
 @media (min-width: 561px) and (min-height: 481px) {
@@ -856,9 +861,14 @@
     }
 }
 
-/* The lines about the shelf (held back, banned) run under both columns. */
-.setupGroups > p {
+/*
+ * The lines about the shelf (held back, banned) run under both columns, in the row after the groups'
+ * own: placed by the grid's flow, a line took the first free row, which once the folds stepped aside
+ * was the one under the camp picker.
+ */
+.setupGroups .setupShelf {
     grid-column: 1 / -1;
+    grid-row: -1 / span 1;
 }
 
 /* A phone: one column, in the page's order. */
@@ -887,6 +897,56 @@
     }
 }
 
+/*
+ * Folded (a phone or a short window with the Depths open, `foldGroups` in the component): while one
+ * group is open the other folds step aside, so the open one has the sheet's height to itself.
+ */
+.setupGroups[data-fold-open] .setupGroup[data-fold='shut'] {
+    display: none;
+}
+
+/*
+ * Sideways and folded: camp over vows, then the kits and the Depth stacked in the middle column (two
+ * fold lines, or the one that is open), then pacing. Two groups that grow sharing one column of a
+ * grid row each pushed the vows down past the body; one column of their own keeps the rows apart.
+ */
+@media (max-height: 480px) and (orientation: landscape) {
+    .setupGroups[data-folds='sideways'] {
+        grid-template-columns: minmax(0, 0.8fr) minmax(0, 0.95fr) minmax(0, 1.25fr);
+        grid-template-areas:
+            'camp stack pacing'
+            'vows stack pacing';
+        grid-template-rows: auto 1fr;
+    }
+
+    .setupGroups[data-folds='sideways'] .setupStack {
+        grid-area: stack;
+        display: flex;
+        flex-direction: column;
+        gap: 0.4rem;
+        min-width: 0;
+    }
+
+    /* A narrow column: the group's name and the chevron on the first line, what is chosen under them, so a Depth's name is not broken a word a line beside its label. */
+    .setupGroups[data-folds='sideways'] .setupFold {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 0.1rem 0.4rem;
+        padding: 0.25rem 0.1rem;
+    }
+
+    .setupGroups[data-folds='sideways'] .setupFoldChosen {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        text-align: left;
+    }
+
+    /* The shelf line sits under the two fold lines, and steps aside with them while one is open: the Depth's hint and ladder need the column. */
+    .setupGroups[data-folds='sideways'][data-fold-open] .setupShelf {
+        display: none;
+    }
+}
+
 .setupGroup {
     display: flex;
     flex-direction: column;
@@ -905,6 +965,78 @@
     letter-spacing: 0.28em;
     text-transform: uppercase;
     color: var(--margin-gold);
+}
+
+/*
+ * A folded group (a phone or a short window with the Depths open, `foldSetup`): its legend is a
+ * 44px button that says the group and what is chosen in it, and opens the group under it. Open,
+ * its panel lays out as the group always did (`display: contents`); shut, it is not there at all.
+ */
+.setupFoldPanel {
+    display: contents;
+}
+
+.setupFoldPanel[hidden] {
+    display: none;
+}
+
+.setupLegend:has(> .setupFold) {
+    padding: 0;
+}
+
+.setupFold {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    width: 100%;
+    min-height: var(--margin-touch);
+    margin: 0;
+    padding: 0 0.1rem;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    text-transform: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.setupFold:focus-visible {
+    outline: 2px solid var(--margin-gold);
+    outline-offset: 2px;
+}
+
+.setupFoldLabel {
+    flex: none;
+}
+
+/* What is chosen, in the sheet's own words and case: a kit's name, a Depth and its rung. */
+.setupFoldChosen {
+    flex: 1 1 auto;
+    min-width: 0;
+    font-size: 0.86rem;
+    letter-spacing: 0;
+    text-transform: none;
+    text-align: right;
+    color: var(--margin-paper-soft);
+}
+
+.setupFoldChevron {
+    flex: none;
+    width: 1rem;
+    height: 1rem;
+    transition: transform 140ms ease;
+}
+
+.setupFold[aria-expanded='true'] .setupFoldChevron {
+    transform: rotate(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .setupFoldChevron {
+        transition: none;
+    }
 }
 
 .setupHint {
