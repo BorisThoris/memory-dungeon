@@ -4581,8 +4581,8 @@
     {
       "path": "e2e/ui-fit-contract.spec.ts",
       "category": "test",
-      "bytes": 37097,
-      "sha256": "78e27974848d5b910cece8aea04b95413b998c471e95231e9c8fc169e4c0e137"
+      "bytes": 37335,
+      "sha256": "70fd3a018d762ac8e74ea1303707379de5b550c61173850e9526d284f90399bb"
     },
     {
       "path": "e2e/ui-reachability-gate.spec.ts",
