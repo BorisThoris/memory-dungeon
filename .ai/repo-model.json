@@ -3,13 +3,13 @@
   "generator": "scripts/ai-repo-model.mjs",
   "repository": {
     "name": "memory-dungeon",
-    "trackedFileCount": 3917,
-    "codeFileCount": 1698,
-    "exportedSymbolCount": 5570,
+    "trackedFileCount": 3928,
+    "codeFileCount": 1707,
+    "exportedSymbolCount": 5600,
     "contentItemCount": 16,
-    "mechanicCount": 114,
+    "mechanicCount": 117,
     "stateFieldCount": 188,
-    "relationshipCount": 15992
+    "relationshipCount": 16137
   },
   "inventory": [
     {
@@ -843,8 +843,8 @@
     {
       "path": "docs/gameplay/GAMEPLAY_MECHANICS_CATALOG.auto-appendix.md",
       "category": "documentation",
-      "bytes": 177057,
-      "sha256": "64bf9a8444f80cc5084c6b8a9ff6a33289b7b236ddfdf0ce6874f4977f8849d3"
+      "bytes": 181247,
+      "sha256": "a0b597882b35cf19673291219427c525f37705aba6bb0607ee75c22562c2ddb2"
     },
     {
       "path": "docs/gameplay/GAMEPLAY_MECHANICS_CATALOG.md",
@@ -1359,8 +1359,8 @@
     {
       "path": "docs/product/COMPETITOR_GAPS_2026-12-08.md",
       "category": "documentation",
-      "bytes": 26004,
-      "sha256": "b92799bca0e6b96039790e35ee4c32fb516be420166cc169e5b82224340ad132"
+      "bytes": 27374,
+      "sha256": "0f0872f51465fa5518b53499f6628be7c5ddbc5d0dda5f8698796988946ab45b"
     },
     {
       "path": "docs/product/COMPETITOR_REFRESH_2026-12-10.md",
@@ -1491,8 +1491,8 @@
     {
       "path": "docs/product/STORE_TRAITS_REDESIGN_2026-11-27.md",
       "category": "documentation",
-      "bytes": 184959,
-      "sha256": "d77fb359f07aa8b6d7d28bb7c760568e981855c9be0feed77a0296c009ffbbcf"
+      "bytes": 196559,
+      "sha256": "916b15fcb3401693127737193ee6f4224a3f61641282ec83a4a68f04ec49738d"
     },
     {
       "path": "docs/product/TASK_RECONCILIATION_2026-10-22.md",
@@ -2692,13 +2692,13 @@
       "path": "docs/system-diagrams/AUDIT.md",
       "category": "documentation",
       "bytes": 10620,
-      "sha256": "d507d043cd1ffcdcb2a6d7c8c4959ac5f0ae3f40b2d5eb4ca31909e133bb2940"
+      "sha256": "e97c5d4dcd8a19a3cb47ee6aecdce58eef26bb41e766da578a2fdc0b8c9867dc"
     },
     {
       "path": "docs/system-diagrams/README.md",
       "category": "documentation",
       "bytes": 33564,
-      "sha256": "13d646ebb108e40ad61a4234202c8a9e9da60e3de9bba6e06e97f2b15d5b51b9"
+      "sha256": "bd5dbb82e5140dda270aea495c717b80169fdebd6e27cddb9881c522008a4f9a"
     },
     {
       "path": "docs/THESIS_THE_ADDICTIVE_LOOP.md",
@@ -5583,14 +5583,14 @@
     {
       "path": "scripts/card-pipeline/relics.zimage.manifest.json",
       "category": "script",
-      "bytes": 18041,
-      "sha256": "7a2670540f0e365ba4546cbe743572450e6541c290452f2ac0ca5e0b87de61d4"
+      "bytes": 18686,
+      "sha256": "00cbbaa3a0551d301de3fe472b61b3aa4e10e6540c67c4e3317f455f018080a2"
     },
     {
       "path": "scripts/card-pipeline/relics.zimage.picks.json",
       "category": "script",
-      "bytes": 1159,
-      "sha256": "0ed34eef930860a0a9a6995265a5d41477d2dc8cafeaa0651be8afd080e371b9"
+      "bytes": 1183,
+      "sha256": "fe9420745065330067cfdebe5a8de301081901b022a3b00237c438525152ab2c"
     },
     {
       "path": "scripts/card-pipeline/requirements-local-card-backs.txt",
@@ -5883,8 +5883,8 @@
     {
       "path": "scripts/i18n/sources.json",
       "category": "script",
-      "bytes": 267563,
-      "sha256": "98625cb92f7f8dcea6f31571e83389aab6eea764b36229915f1f8492684c415c"
+      "bytes": 268283,
+      "sha256": "5b4d6c7821dfcbc65400616f25d1f013f03b01933322e2d3fa30c1fb5eaa7c1e"
     },
     {
       "path": "scripts/mechanic-accountability.ts",
@@ -6537,44 +6537,44 @@
     {
       "path": "src/locales/de.json",
       "category": "source",
-      "bytes": 426601,
-      "sha256": "3cfa387992634c21e53ed0c8b4df4cf891096fd7aacd98a11fa7b058c3fdd3e8"
+      "bytes": 427941,
+      "sha256": "d3184bee10f7317d044f3c93eaf5180da941ef815826b6ef4fd9355064a39edf"
     },
     {
       "path": "src/locales/en.json",
       "category": "source",
-      "bytes": 393259,
-      "sha256": "49a7687d51ae1af62e6f5afe8bfc2ddb95be2e66009cc7ffcc120fcd2c62e0dc"
+      "bytes": 394495,
+      "sha256": "f327b458f14042af63ff4922d96477d3fd029889723be39889f80c07edefeb33"
     },
     {
       "path": "src/locales/es.json",
       "category": "source",
-      "bytes": 428813,
-      "sha256": "55edf0c8add0deda00baea0e3a891c01f66125706d01548cfa1edaf7e99188d0"
+      "bytes": 430045,
+      "sha256": "29d19af44f5543faedc574b3a1e95346324dfeaebec676fe7cfa93f9f847a534"
     },
     {
       "path": "src/locales/fr.json",
       "category": "source",
-      "bytes": 438321,
-      "sha256": "0872553028b487cbf878b3fd3066d2c2c49552251c30874af969126edaef6b2c"
+      "bytes": 439626,
+      "sha256": "54f46319455f5278be1c05fa1d78322f4779d85611c197f55f13d8faa7781454"
     },
     {
       "path": "src/locales/pt-BR.json",
       "category": "source",
-      "bytes": 426875,
-      "sha256": "de8e4341b33796f63fa60720b72ac729923ddd96987204b38819b378d5e05206"
+      "bytes": 428138,
+      "sha256": "671cc0e7bbc80889b62cd1c699f20318203eb4bcfda5e33d659f5c52049e3bfd"
     },
     {
       "path": "src/locales/ru.json",
       "category": "source",
-      "bytes": 567507,
-      "sha256": "37101f88b9145707357521d93d9c2892e5ec0e2bc1568183adea6f3311c002b7"
+      "bytes": 569348,
+      "sha256": "4c23c46426819043d733fcc9bd4e3392c7a070a841288955d03c3b10406e810c"
     },
     {
       "path": "src/locales/zh-Hans.json",
       "category": "source",
-      "bytes": 390857,
-      "sha256": "f56b7c40094eae778f4735765ca137ecdd6e3d9406ef713ca22b583eb6c4b02b"
+      "bytes": 392099,
+      "sha256": "ee1cdf7b34e71f4d558d999beb274c4d3aa5b9f8196324cf870c882950e8bae2"
     },
     {
       "path": "src/main/app-protocol.test.ts",
@@ -6811,6 +6811,18 @@
       "sha256": "1842e56af55e3b67937e13bb273e60158dc964d450b4dd2ddf21634f343de2a5"
     },
     {
+      "path": "src/mechanics/anvil/mechanic.ts",
+      "category": "source",
+      "bytes": 3726,
+      "sha256": "602b4f1853a9507079401b38344adfb0208fc1cab8cfa982b0739678c8e3722a"
+    },
+    {
+      "path": "src/mechanics/anvil/soak.ts",
+      "category": "source",
+      "bytes": 432,
+      "sha256": "d4844f6c119b8ab3bd1c3b8031aeec4bd1458ed4c33d13e2b4c5d2a8ea37d5d9"
+    },
+    {
       "path": "src/mechanics/assemble.ts",
       "category": "source",
       "bytes": 5383,
@@ -6837,8 +6849,8 @@
     {
       "path": "src/mechanics/board_turn_resolution/mechanic.ts",
       "category": "source",
-      "bytes": 8741,
-      "sha256": "71350a1c25ddc4d5a4b26b909263b06e4130893a04a786b9f4499d0b97348643"
+      "bytes": 8869,
+      "sha256": "d14f8cc135674a13faf344ae97a06b8fce747c462221b0891281c927655fddf4"
     },
     {
       "path": "src/mechanics/bomb/hall.ts",
@@ -6909,8 +6921,8 @@
     {
       "path": "src/mechanics/cleanup/mechanic.ts",
       "category": "source",
-      "bytes": 7387,
-      "sha256": "5fafea1a37e6d991274c969cd2596cad1a152fdedc17e2182cda523495ce1d35"
+      "bytes": 7515,
+      "sha256": "2f9db6f27fd71eb51549e5d226bacb4c4024174dabb225d764c56899d8270bf6"
     },
     {
       "path": "src/mechanics/colossus/hall.ts",
@@ -6927,8 +6939,8 @@
     {
       "path": "src/mechanics/combo_heat_perks/mechanic.ts",
       "category": "source",
-      "bytes": 9197,
-      "sha256": "1c75f8bde90466a124a06f1b921b9133a990f4ae17e4416888cbb1a7ebe3b4d5"
+      "bytes": 9325,
+      "sha256": "1de194f797e13765a569162ff663277a42a1cef760c4675a215ace218047d124"
     },
     {
       "path": "src/mechanics/compass_needle/hall.ts",
@@ -6951,8 +6963,8 @@
     {
       "path": "src/mechanics/conduit/mechanic.ts",
       "category": "source",
-      "bytes": 7123,
-      "sha256": "920decbcaff45e194faf3c609eae25ffb40791a9eda01f584454ea76d8d0b8f5"
+      "bytes": 7251,
+      "sha256": "29610104d9931dec0c8a35676f6f012bdcdaa974e6573cecaef443bfcfcea444"
     },
     {
       "path": "src/mechanics/contract_loadout/mechanic.ts",
@@ -7017,8 +7029,8 @@
     {
       "path": "src/mechanics/echo/mechanic.ts",
       "category": "source",
-      "bytes": 7297,
-      "sha256": "19a9ec5358c6215789c698aac2fbd85576584fe4c2867e4fffe59832c1012a8f"
+      "bytes": 7425,
+      "sha256": "659d6746dfa7c1f3e393908ab6c7bc34eee55611a96a9701bf4ee21109792aa7"
     },
     {
       "path": "src/mechanics/element_alchemy/mechanic.ts",
@@ -7071,8 +7083,8 @@
     {
       "path": "src/mechanics/featured_streak/mechanic.ts",
       "category": "source",
-      "bytes": 6216,
-      "sha256": "09df58561d9d62c1add7b808f1fb615595c5f1e3eb0b04c74e76ec1fdb037552"
+      "bytes": 6344,
+      "sha256": "17779e88c57ae8a5b1233653d603b52046a6354adba7ea10f542b9de3a6b902f"
     },
     {
       "path": "src/mechanics/flash_pair_charge/mechanic.ts",
@@ -7085,6 +7097,24 @@
       "category": "source",
       "bytes": 3697,
       "sha256": "009f3c35ff0bf42712e640bdf3cd81758c6c9f961a8ca8f2ff8d33f6bd4d9234"
+    },
+    {
+      "path": "src/mechanics/flint/hall.ts",
+      "category": "source",
+      "bytes": 3037,
+      "sha256": "bf31918e7ac776b014f5ca2b5967e817d2e71d97259d5eb43ae80ede4b6e8fa4"
+    },
+    {
+      "path": "src/mechanics/flint/mechanic.ts",
+      "category": "source",
+      "bytes": 3571,
+      "sha256": "b783fee365f0745fd066201002df81d2097b2c6e5e595c8d227ed3d1b029bbff"
+    },
+    {
+      "path": "src/mechanics/flint/soak.ts",
+      "category": "source",
+      "bytes": 4013,
+      "sha256": "adce3f9d03e6a6fd894aee3f97ad88085755a9d378807b7475776910dd00515a"
     },
     {
       "path": "src/mechanics/floor_clear/mechanic.ts",
@@ -7203,8 +7233,8 @@
     {
       "path": "src/mechanics/hall-index.ts",
       "category": "source",
-      "bytes": 7003,
-      "sha256": "f84259e6385f5b47c4eea84f1f37fb0033690108c39c5ec1e4ec7eebd3fa24e5"
+      "bytes": 7100,
+      "sha256": "8ab3d2d105380c95e234831cb7065ad4f19a4930db7efc849b5b4ff6e61faf8b"
     },
     {
       "path": "src/mechanics/heavy/mechanic.ts",
@@ -7245,8 +7275,8 @@
     {
       "path": "src/mechanics/index.ts",
       "category": "source",
-      "bytes": 7267,
-      "sha256": "2e186b9517c6eb80b10e8818ccb3fe4d334d26465d86528fd55a413c1dd31ead"
+      "bytes": 7421,
+      "sha256": "b29789a06bd93f0d6b863f139dff5e7549b7bac343ba7bd4db38ac626edc3687"
     },
     {
       "path": "src/mechanics/inscribe/mechanic.ts",
@@ -7299,8 +7329,8 @@
     {
       "path": "src/mechanics/lantern_light/mechanic.ts",
       "category": "source",
-      "bytes": 7561,
-      "sha256": "4338684237e0e5698f95095e9efde0e24e5371e58ed6ce437f34ad7279c4e168"
+      "bytes": 7689,
+      "sha256": "af5dcd0f3bced8e87e2633da31c92dbe7889b1157af8aaa54366ea1098dcb083"
     },
     {
       "path": "src/mechanics/layers/hall.ts",
@@ -7341,8 +7371,8 @@
     {
       "path": "src/mechanics/looking_glass/mechanic.ts",
       "category": "source",
-      "bytes": 5709,
-      "sha256": "e92e57cf8a2403a866f9365a321e1ec6cc48b081f704c6dc1cee70686a6c0785"
+      "bytes": 5837,
+      "sha256": "bd42c2550c3165ad3b80c5d4a3bf786711190fe71931d8e0938daac09c6cdd53"
     },
     {
       "path": "src/mechanics/magpie_thief/hall.ts",
@@ -7365,8 +7395,8 @@
     {
       "path": "src/mechanics/masks/mechanic.ts",
       "category": "source",
-      "bytes": 4947,
-      "sha256": "9e79f8cbf61f2d5efd5c030a8c4989712f9ba0a38720da23e96ae4cb121ce390"
+      "bytes": 5075,
+      "sha256": "09fcec2217df9dda562f5ca01c5851d1b6b2a49ed8a17eefe7a8edff7de4f06e"
     },
     {
       "path": "src/mechanics/masons_square/hall.ts",
@@ -7443,8 +7473,8 @@
     {
       "path": "src/mechanics/n_back_anchor/mechanic.ts",
       "category": "source",
-      "bytes": 7668,
-      "sha256": "2d09ffb0a8cdd0420325f3b76995c7de9db7035d11a79e3b9255baef4bedc88d"
+      "bytes": 7796,
+      "sha256": "06f62c0b6c3f3177287373b4df8b3659c7f07fcc4596f2f057842bbcf66d5e08"
     },
     {
       "path": "src/mechanics/peek_charge/mechanic.ts",
@@ -7479,8 +7509,8 @@
     {
       "path": "src/mechanics/pin/mechanic.ts",
       "category": "source",
-      "bytes": 7863,
-      "sha256": "b81eeccb05eefe7bcaf67ed4e60cf4ae05502a51f56b9ac8d34cba4c1e63a505"
+      "bytes": 7991,
+      "sha256": "d9d2b0e70479767e4750022776490f76553db775f91e67aede14c2de2c76845c"
     },
     {
       "path": "src/mechanics/plumb_line/mechanic.ts",
@@ -7505,6 +7535,18 @@
       "category": "source",
       "bytes": 1893,
       "sha256": "9e75c55662c1af1f5b6c6e0df795046d0a24cd04d3504b415301b5c086763d9e"
+    },
+    {
+      "path": "src/mechanics/quench_tongs/mechanic.ts",
+      "category": "source",
+      "bytes": 4020,
+      "sha256": "6bc290cf79e21543847e8cbb731d58604b402123dcec439ec70ba2cdc6eff7c6"
+    },
+    {
+      "path": "src/mechanics/quench_tongs/soak.ts",
+      "category": "source",
+      "bytes": 505,
+      "sha256": "1b2607fc27cfbacacffdd55e3910d6c2043c0345649a705b3d84b57b44e2cd4d"
     },
     {
       "path": "src/mechanics/rarity_ranks/mechanic.ts",
@@ -7605,8 +7647,8 @@
     {
       "path": "src/mechanics/restless_floor/mechanic.ts",
       "category": "source",
-      "bytes": 7840,
-      "sha256": "c4e307a55bfe61856944edcfecce464bbd9c49c90b6b5ce64f6df9370636fb56"
+      "bytes": 7968,
+      "sha256": "671bdaae2df93219567600b17cc126c644f18efdbe902c8b2374d04f8261b8f2"
     },
     {
       "path": "src/mechanics/run_flow/mechanic.ts",
@@ -7707,8 +7749,8 @@
     {
       "path": "src/mechanics/skittish_cards/mechanic.ts",
       "category": "source",
-      "bytes": 8443,
-      "sha256": "677be1fadb07ff4ecdf68d08b99cab77ac64ee5c5b24481ddbe29c1071e31baf"
+      "bytes": 8571,
+      "sha256": "627c320cca5c990420abe0558a695adea0ce75e13d8876946d2a8e5f4d45f48c"
     },
     {
       "path": "src/mechanics/sleepers/hall.ts",
@@ -7725,8 +7767,8 @@
     {
       "path": "src/mechanics/soak-index.ts",
       "category": "source",
-      "bytes": 2080,
-      "sha256": "885c504268c3a44b55ec5bd35334e89cb16bc147275980dab2e03d5635857462"
+      "bytes": 2357,
+      "sha256": "684dbfc36945a34419ab41db3524db1b3bacbc5d8d69d6b126052ef98db8cf1e"
     },
     {
       "path": "src/mechanics/softlock_fairness/mechanic.ts",
@@ -7767,8 +7809,8 @@
     {
       "path": "src/mechanics/stasis/mechanic.ts",
       "category": "source",
-      "bytes": 6728,
-      "sha256": "72de1cc623eb190cd064b16b7df1ca8413cf325a2c5c8cb03012f13896b739f0"
+      "bytes": 6856,
+      "sha256": "272ac586fe049962991e2f54a2160fc17957eefe73e398b3155d3069d5d2022c"
     },
     {
       "path": "src/mechanics/still_bell_charge/hall.ts",
@@ -7863,8 +7905,8 @@
     {
       "path": "src/mechanics/wanderers/mechanic.ts",
       "category": "source",
-      "bytes": 5851,
-      "sha256": "5ffb29d6c8df344974156f209b7bc3b638c8812575210b0d286dc87cb58d5439"
+      "bytes": 5979,
+      "sha256": "5220b681a65b6caf3d076865b6d903320aa943699b620761323f9162ff1a2994"
     },
     {
       "path": "src/mechanics/warden/hall.ts",
@@ -7977,8 +8019,8 @@
     {
       "path": "src/renderer/assets/ASSET_SOURCES.md",
       "category": "source",
-      "bytes": 22788,
-      "sha256": "1e94217922a716a854a9d563b121542bbca4a915b232292e0994d1617b6bc827"
+      "bytes": 22832,
+      "sha256": "f015e0be40eaee59136a88ca791d4dcc92412e20761a6e1632a0e5e675950d94"
     },
     {
       "path": "src/renderer/assets/assetDropInReadiness.test.ts",
@@ -11143,6 +11185,12 @@
       "sha256": "f490ee1f9837ef0d8d7a6aa4be63a299752e69ddf8283c544b0c1ecf84fdbf6c"
     },
     {
+      "path": "src/renderer/assets/ui/relics/relic-flint.webp",
+      "category": "source",
+      "bytes": 3482,
+      "sha256": "131fda2d6d219c8cf14ea379537675dc192bbbec7a483a2716c2efc9fdd6dc5f"
+    },
+    {
       "path": "src/renderer/assets/ui/relics/relic-frenzy-dial.webp",
       "category": "source",
       "bytes": 3626,
@@ -12879,8 +12927,8 @@
     {
       "path": "src/renderer/components/CollectionScreen.test.tsx",
       "category": "test",
-      "bytes": 4628,
-      "sha256": "aa816e4a56a75afc7359645e1e83c9ad78acf7fc4f090f911e63db3c3fbb9701"
+      "bytes": 4639,
+      "sha256": "b1f9cfc09e2150de86446e862d45f60e723cebbb2faefa4553e03483c3a7d4bf"
     },
     {
       "path": "src/renderer/components/CollectionScreen.tsx",
@@ -13959,8 +14007,8 @@
     {
       "path": "src/renderer/components/relicPoolGlyphs.tsx",
       "category": "source",
-      "bytes": 7965,
-      "sha256": "ebccb08234cb77a64f8f9d5b5d8a9e8a9cdaef0032d3d49a0365f23a68e21e60"
+      "bytes": 8671,
+      "sha256": "a3c2422bc049db54a988e72c47dc0659ba5055db6eb7481b8820629865880fc6"
     },
     {
       "path": "src/renderer/components/RelicTriggerChips.module.css",
@@ -17427,8 +17475,8 @@
     {
       "path": "src/shared/__snapshots__/mechanics-catalog-appendix-builder.test.ts.snap",
       "category": "source",
-      "bytes": 177555,
-      "sha256": "7c5671164a89a1270fb9eb7d4b4795b22f8507ca47947cb8b0a367be0e49df5d"
+      "bytes": 181751,
+      "sha256": "4485411d68b8a63a7c34f03fb0b733a7a90456a8f888f9831f5d7bb97101612c"
     },
     {
       "path": "src/shared/accessibility-targets-audit.test.ts",
@@ -17721,8 +17769,8 @@
     {
       "path": "src/shared/board-turn-transition.ts",
       "category": "source",
-      "bytes": 33246,
-      "sha256": "82bb3673c95b7d58f802bd838949a306c9964b4b8b75f0c52c0b4e56c7ee0186"
+      "bytes": 33290,
+      "sha256": "a93a4c8c350b46a6944aecdb3a28738adeaa69e53dbcfe0fae633bb0464e1173"
     },
     {
       "path": "src/shared/bomb-power.test.ts",
@@ -18033,8 +18081,8 @@
     {
       "path": "src/shared/contracts.ts",
       "category": "source",
-      "bytes": 91188,
-      "sha256": "edd23c1550057f69cf9a6e9f1157ba5b8a1a1a8b537044932c0f092b2fa69366"
+      "bytes": 91616,
+      "sha256": "756f156b65917ad92a371ddcc22932bcbf8612b46fe9451f36c9c47e04239ca2"
     },
     {
       "path": "src/shared/control-label-ambiguity.test.ts",
@@ -18735,8 +18783,8 @@
     {
       "path": "src/shared/gameplay-interaction-graph-data.json",
       "category": "source",
-      "bytes": 209992,
-      "sha256": "ca64f21ecd421fe758536c820a24ae1ceb1500af8b4edfec8472bd3fe213161e"
+      "bytes": 216145,
+      "sha256": "43230f4f2b0558df08a14c3954e5bb70dd2779f41530aa5647cd4d687d83a978"
     },
     {
       "path": "src/shared/gameplay-interaction-graph.test.ts",
@@ -19156,7 +19204,7 @@
       "path": "src/shared/mechanics-encyclopedia.ts",
       "category": "source",
       "bytes": 57113,
-      "sha256": "e79d208a2835b25b3702056be5ef618cca8b2cf82b7053f7446e68742f90c66c"
+      "sha256": "c1f44c074fdeac6765a5f923502562fc762774af692d4bb3f849a04652afb46d"
     },
     {
       "path": "src/shared/memorize-phase-rules.test.ts",
@@ -19725,14 +19773,14 @@
     {
       "path": "src/shared/relic-ban-rules.test.ts",
       "category": "test",
-      "bytes": 9598,
-      "sha256": "0e15917b67d2aaa9a9febe68410a7a8e89176edf6c87612b55d9821fcb2f6ae8"
+      "bytes": 10288,
+      "sha256": "05cfecfffa0bb18e23ff5499306a3e35a5045814bea2e489d3ef20351c984317"
     },
     {
       "path": "src/shared/relic-ban-rules.ts",
       "category": "source",
-      "bytes": 9185,
-      "sha256": "1f07f0c86edc02252953488492e35d389e4c0cef12a36a7c979dffc275c02a1b"
+      "bytes": 9223,
+      "sha256": "9bf825992dad3be3bbb52419741fb5975564a2d6c697f72ba6a6ee98852ce91f"
     },
     {
       "path": "src/shared/relic-decide-rules.test.ts",
@@ -19755,8 +19803,8 @@
     {
       "path": "src/shared/relic-design-rules.ts",
       "category": "source",
-      "bytes": 9145,
-      "sha256": "49796b27f234ed6bb3b1fc71da2e3efcecd5e18907c82924163df56ccf5d8b00"
+      "bytes": 9452,
+      "sha256": "c84a09bbc4abdb215ce327f94d9864119bb675ffc2df466ae7e695b69d09d5ee"
     },
     {
       "path": "src/shared/relic-evolution-rules.test.ts",
@@ -19789,6 +19837,18 @@
       "sha256": "8736e64e57fd27c7f997473305e425e1bf7514b3be553c94910ad09023791ad0"
     },
     {
+      "path": "src/shared/relic-pool-forge.test.ts",
+      "category": "test",
+      "bytes": 8973,
+      "sha256": "a3ee631b05f8d7ae0ed029f0440131317f1c2b29e11d9ed4954cfc60f86a5f48"
+    },
+    {
+      "path": "src/shared/relic-pool-forge.ts",
+      "category": "source",
+      "bytes": 10252,
+      "sha256": "2beedf45b4eb8b7c03dbee03f1556f1b657bc53a556d13c909979c205693b2b5"
+    },
+    {
       "path": "src/shared/relic-pool-harvest.test.ts",
       "category": "test",
       "bytes": 8774,
@@ -19797,8 +19857,8 @@
     {
       "path": "src/shared/relic-pool-harvest.ts",
       "category": "source",
-      "bytes": 12785,
-      "sha256": "d714749f2f217ff78d433dbb1afdf449e6e64b4b56d71fc49cfce95a87d3f2a1"
+      "bytes": 13400,
+      "sha256": "f02f85e73bf53241e40f6c05a414eb3a1465666e4f72cfe05ef4da6a2bed4bd9"
     },
     {
       "path": "src/shared/relic-pool-held-back.test.ts",
@@ -19809,8 +19869,8 @@
     {
       "path": "src/shared/relic-pool-hooks.ts",
       "category": "source",
-      "bytes": 9880,
-      "sha256": "42647adb7233f9875c7513cb028123dafdfc13501984f0379d0c92728d4a2bad"
+      "bytes": 10059,
+      "sha256": "78394b63ee2aeef361e70ddd856b043b75523034581ffd2b59a08442a29aaafd"
     },
     {
       "path": "src/shared/relic-pool-kindling.test.ts",
@@ -19851,14 +19911,14 @@
     {
       "path": "src/shared/relic-pool-rules.test.ts",
       "category": "test",
-      "bytes": 19369,
-      "sha256": "1683883229d1438450ff81872be818baff1d3680a5fe634c65d9b4923dff33bf"
+      "bytes": 20194,
+      "sha256": "8c1d7be0eb90daf02f2dcd5241ef46fbb18c68f162055321afa501ee18c8ed2c"
     },
     {
       "path": "src/shared/relic-pool-rules.ts",
       "category": "source",
-      "bytes": 23515,
-      "sha256": "04c1856e6af6953e679418c63f9235da762d0ac21e74564d506ccffde5fee1d9"
+      "bytes": 24900,
+      "sha256": "09e29255427d0941b447a107ac5cefc82882679f2b836549b1ab35f1d90742a7"
     },
     {
       "path": "src/shared/relic-pool-trait.test.ts",
@@ -20241,8 +20301,8 @@
     {
       "path": "src/shared/run-soak-relics.test.ts",
       "category": "test",
-      "bytes": 36930,
-      "sha256": "d1a9068264356dbdaf518dfc4fdb953048f7fbdd5a732961ec8207a807a4c65b"
+      "bytes": 36997,
+      "sha256": "747759af389227ef394b8eae5a17885386fa260a2f393a00cf8664c8dc1f3ab5"
     },
     {
       "path": "src/shared/run-soak.test.ts",
@@ -20253,8 +20313,8 @@
     {
       "path": "src/shared/run-soak.ts",
       "category": "source",
-      "bytes": 189874,
-      "sha256": "b3379b518db86c0fcc7dbd2847b3e1ef9f270c8075020c4a20de4214b729b522"
+      "bytes": 190015,
+      "sha256": "13359964baa14ef879d0286c75ba2c231550aafb68a186f4346eb704733c52eb"
     },
     {
       "path": "src/shared/run-store-rules.test.ts",
@@ -20607,8 +20667,8 @@
     {
       "path": "src/shared/stop-choice-rules.ts",
       "category": "source",
-      "bytes": 21313,
-      "sha256": "e0628ab575dc786f91d85707c58f28d4e810743d19bf25751f278cd3fb0b254b"
+      "bytes": 21986,
+      "sha256": "dd5a6052da3c4d12cc83a387c5a02bd26c75ba3fa72b9c7adae819177d1da110"
     },
     {
       "path": "src/shared/store-stock.test.ts",
@@ -20974,7 +21034,7 @@
       "path": "src/shared/version-gate.test.ts",
       "category": "test",
       "bytes": 7364,
-      "sha256": "70415ab86ab7bd465ee31a5f312f834207b0d7c9b40356e03058d5a525e932c8"
+      "sha256": "81f029f269bd99091c6a505a9c7dbcc8921cc4923236fcb275145ff08b56531b"
     },
     {
       "path": "src/shared/version-gate.ts",
@@ -23513,6 +23573,12 @@
       "category": "other",
       "bytes": 322543,
       "sha256": "dddc148a597c3a634a5820917ee5afdf1cfcb7d2c0795c49f028410e51a72981"
+    },
+    {
+      "path": "zz-census.ts",
+      "category": "other",
+      "bytes": 1648,
+      "sha256": "4807cb4f1a0ddf7a77642dea2aa5117e764eb7bdfc5bf5fccc91409bdbfe4564"
     }
   ],
   "files": [
@@ -24184,6 +24250,35 @@
       ],
       "exports": [
         "symbol:src/mechanics/almanac/soak.ts#invariants"
+      ],
+      "testedBy": []
+    },
+    {
+      "id": "file:src/mechanics/anvil/mechanic.ts",
+      "path": "src/mechanics/anvil/mechanic.ts",
+      "layer": "other",
+      "role": "production",
+      "lineCount": 44,
+      "imports": [
+        "file:src/mechanics/define.ts"
+      ],
+      "exports": [
+        "symbol:src/mechanics/anvil/mechanic.ts#default"
+      ],
+      "testedBy": []
+    },
+    {
+      "id": "file:src/mechanics/anvil/soak.ts",
+      "path": "src/mechanics/anvil/soak.ts",
+      "layer": "other",
+      "role": "production",
+      "lineCount": 8,
+      "imports": [
+        "file:src/mechanics/flint/soak.ts",
+        "file:src/shared/run-soak.ts"
+      ],
+      "exports": [
+        "symbol:src/mechanics/anvil/soak.ts#invariants"
       ],
       "testedBy": []
     },
@@ -24889,6 +24984,60 @@
       "testedBy": []
     },
     {
+      "id": "file:src/mechanics/flint/hall.ts",
+      "path": "src/mechanics/flint/hall.ts",
+      "layer": "other",
+      "role": "production",
+      "lineCount": 39,
+      "imports": [
+        "file:src/shared/contracts.ts",
+        "file:src/shared/relic-pool-forge.ts",
+        "file:src/shared/test-hall-kit.ts",
+        "file:src/shared/test-hall-rooms.ts"
+      ],
+      "exports": [
+        "symbol:src/mechanics/flint/hall.ts#FORGE_FLOOR",
+        "symbol:src/mechanics/flint/hall.ts#forgeStruck",
+        "symbol:src/mechanics/flint/hall.ts#rooms"
+      ],
+      "testedBy": []
+    },
+    {
+      "id": "file:src/mechanics/flint/mechanic.ts",
+      "path": "src/mechanics/flint/mechanic.ts",
+      "layer": "other",
+      "role": "production",
+      "lineCount": 44,
+      "imports": [
+        "file:src/mechanics/define.ts"
+      ],
+      "exports": [
+        "symbol:src/mechanics/flint/mechanic.ts#default"
+      ],
+      "testedBy": []
+    },
+    {
+      "id": "file:src/mechanics/flint/soak.ts",
+      "path": "src/mechanics/flint/soak.ts",
+      "layer": "other",
+      "role": "production",
+      "lineCount": 55,
+      "imports": [
+        "file:src/shared/chain-tier-rules.ts",
+        "file:src/shared/contracts.ts",
+        "file:src/shared/relic-pool-forge.ts",
+        "file:src/shared/run-soak.ts"
+      ],
+      "exports": [
+        "symbol:src/mechanics/flint/soak.ts#anvilBeat",
+        "symbol:src/mechanics/flint/soak.ts#flintBeat",
+        "symbol:src/mechanics/flint/soak.ts#forgeStrikeCheck",
+        "symbol:src/mechanics/flint/soak.ts#invariants",
+        "symbol:src/mechanics/flint/soak.ts#quenchTongsBeat"
+      ],
+      "testedBy": []
+    },
+    {
       "id": "file:src/mechanics/floor_clear/mechanic.ts",
       "path": "src/mechanics/floor_clear/mechanic.ts",
       "layer": "other",
@@ -25171,7 +25320,7 @@
       "path": "src/mechanics/hall-index.ts",
       "layer": "other",
       "role": "production",
-      "lineCount": 105,
+      "lineCount": 107,
       "imports": [
         "file:src/mechanics/bellows/hall.ts",
         "file:src/mechanics/bomb/hall.ts",
@@ -25187,6 +25336,7 @@
         "file:src/mechanics/element_resonance/hall.ts",
         "file:src/mechanics/endless_rent/hall.ts",
         "file:src/mechanics/featured_streak/hall.ts",
+        "file:src/mechanics/flint/hall.ts",
         "file:src/mechanics/flurry/hall.ts",
         "file:src/mechanics/fold/hall.ts",
         "file:src/mechanics/gameplay_commands/hall.ts",
@@ -25323,9 +25473,10 @@
       "path": "src/mechanics/index.ts",
       "layer": "other",
       "role": "production",
-      "lineCount": 121,
+      "lineCount": 124,
       "imports": [
         "file:src/mechanics/almanac/mechanic.ts",
+        "file:src/mechanics/anvil/mechanic.ts",
         "file:src/mechanics/bellows/mechanic.ts",
         "file:src/mechanics/board_turn_resolution/mechanic.ts",
         "file:src/mechanics/bomb/mechanic.ts",
@@ -25355,6 +25506,7 @@
         "file:src/mechanics/featured_streak/mechanic.ts",
         "file:src/mechanics/flash_pair_charge/mechanic.ts",
         "file:src/mechanics/flash_pair/mechanic.ts",
+        "file:src/mechanics/flint/mechanic.ts",
         "file:src/mechanics/floor_clear/mechanic.ts",
         "file:src/mechanics/flurry/mechanic.ts",
         "file:src/mechanics/fold/mechanic.ts",
@@ -25396,6 +25548,7 @@
         "file:src/mechanics/pin/mechanic.ts",
         "file:src/mechanics/plumb_line/mechanic.ts",
         "file:src/mechanics/powder_keg/mechanic.ts",
+        "file:src/mechanics/quench_tongs/mechanic.ts",
         "file:src/mechanics/rarity_ranks/mechanic.ts",
         "file:src/mechanics/realm_sway/mechanic.ts",
         "file:src/mechanics/realm_travel/mechanic.ts",
@@ -26087,6 +26240,35 @@
       "testedBy": []
     },
     {
+      "id": "file:src/mechanics/quench_tongs/mechanic.ts",
+      "path": "src/mechanics/quench_tongs/mechanic.ts",
+      "layer": "other",
+      "role": "production",
+      "lineCount": 44,
+      "imports": [
+        "file:src/mechanics/define.ts"
+      ],
+      "exports": [
+        "symbol:src/mechanics/quench_tongs/mechanic.ts#default"
+      ],
+      "testedBy": []
+    },
+    {
+      "id": "file:src/mechanics/quench_tongs/soak.ts",
+      "path": "src/mechanics/quench_tongs/soak.ts",
+      "layer": "other",
+      "role": "production",
+      "lineCount": 8,
+      "imports": [
+        "file:src/mechanics/flint/soak.ts",
+        "file:src/shared/run-soak.ts"
+      ],
+      "exports": [
+        "symbol:src/mechanics/quench_tongs/soak.ts#invariants"
+      ],
+      "testedBy": []
+    },
+    {
       "id": "file:src/mechanics/rarity_ranks/mechanic.ts",
       "path": "src/mechanics/rarity_ranks/mechanic.ts",
       "layer": "other",
@@ -26632,11 +26814,13 @@
       "path": "src/mechanics/soak-index.ts",
       "layer": "other",
       "role": "production",
-      "lineCount": 42,
+      "lineCount": 48,
       "imports": [
         "file:src/mechanics/almanac/soak.ts",
+        "file:src/mechanics/anvil/soak.ts",
         "file:src/mechanics/bellows/soak.ts",
         "file:src/mechanics/compass_needle/soak.ts",
+        "file:src/mechanics/flint/soak.ts",
         "file:src/mechanics/fuse_cord/soak.ts",
         "file:src/mechanics/gleaners_basket/soak.ts",
         "file:src/mechanics/gravediggers_spade/soak.ts",
@@ -26646,6 +26830,7 @@
         "file:src/mechanics/pendulum/soak.ts",
         "file:src/mechanics/plumb_line/soak.ts",
         "file:src/mechanics/powder_keg/soak.ts",
+        "file:src/mechanics/quench_tongs/soak.ts",
         "file:src/mechanics/relic_bans/soak.ts",
         "file:src/mechanics/scythe/soak.ts",
         "file:src/mechanics/sickle/soak.ts",
@@ -33356,7 +33541,7 @@
       "path": "src/renderer/components/relicPoolGlyphs.tsx",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 75,
+      "lineCount": 79,
       "imports": [
         "file:src/shared/relic-pool-rules.ts"
       ],
@@ -44850,6 +45035,7 @@
         "file:src/shared/game.test.ts",
         "file:src/shared/memorize-skip-reward-rules.test.ts",
         "file:src/shared/next-floor-run-state-rules.test.ts",
+        "file:src/shared/relic-pool-forge.test.ts",
         "file:src/shared/relic-pool-risk.test.ts"
       ]
     },
@@ -45514,7 +45700,7 @@
       "path": "src/shared/contracts.ts",
       "layer": "shared",
       "role": "production",
-      "lineCount": 1766,
+      "lineCount": 1768,
       "imports": [
         "file:src/shared/board-fold-rules.ts",
         "file:src/shared/elemental-loot-rules.ts",
@@ -45856,6 +46042,7 @@
         "file:src/shared/relic-design-rules.test.ts",
         "file:src/shared/relic-evolution-rules.test.ts",
         "file:src/shared/relic-pool-board.test.ts",
+        "file:src/shared/relic-pool-forge.test.ts",
         "file:src/shared/relic-pool-harvest.test.ts",
         "file:src/shared/relic-pool-held-back.test.ts",
         "file:src/shared/relic-pool-kindling.test.ts",
@@ -48319,6 +48506,7 @@
         "file:src/shared/release-checklist.test.ts",
         "file:src/shared/relic-evolution-rules.test.ts",
         "file:src/shared/relic-pool-board.test.ts",
+        "file:src/shared/relic-pool-forge.test.ts",
         "file:src/shared/relic-pool-harvest.test.ts",
         "file:src/shared/relic-pool-held-back.test.ts",
         "file:src/shared/relic-pool-kindling.test.ts",
@@ -48798,7 +48986,7 @@
       "path": "src/shared/gameplay-interaction-graph-data.json",
       "layer": "shared",
       "role": "production",
-      "lineCount": 5993,
+      "lineCount": 6168,
       "imports": [],
       "exports": [],
       "testedBy": []
@@ -52193,7 +52381,7 @@
       "path": "src/shared/relic-ban-rules.test.ts",
       "layer": "shared",
       "role": "test",
-      "lineCount": 144,
+      "lineCount": 150,
       "imports": [
         "file:src/shared/contracts.ts",
         "file:src/shared/relic-ban-rules.ts",
@@ -52212,7 +52400,7 @@
       "path": "src/shared/relic-ban-rules.ts",
       "layer": "shared",
       "role": "production",
-      "lineCount": 155,
+      "lineCount": 156,
       "imports": [
         "file:src/shared/contracts.ts",
         "file:src/shared/rarity-rank-rules.ts",
@@ -52325,7 +52513,7 @@
       "path": "src/shared/relic-design-rules.ts",
       "layer": "shared",
       "role": "production",
-      "lineCount": 146,
+      "lineCount": 151,
       "imports": [
         "file:src/shared/contracts.ts",
         "file:src/shared/relic-pool-rules.ts",
@@ -52494,6 +52682,63 @@
       ]
     },
     {
+      "id": "file:src/shared/relic-pool-forge.test.ts",
+      "path": "src/shared/relic-pool-forge.test.ts",
+      "layer": "shared",
+      "role": "test",
+      "lineCount": 153,
+      "imports": [
+        "file:src/shared/chain-tier-rules.ts",
+        "file:src/shared/contracts.ts",
+        "file:src/shared/game.ts",
+        "file:src/shared/relic-pool-forge.ts",
+        "file:src/shared/relic-pool-harvest.ts",
+        "file:src/shared/relic-pool-hooks.ts",
+        "file:src/shared/relic-pool-rules.ts",
+        "file:src/shared/test-hall-kit.ts"
+      ],
+      "exports": [],
+      "testedBy": []
+    },
+    {
+      "id": "file:src/shared/relic-pool-forge.ts",
+      "path": "src/shared/relic-pool-forge.ts",
+      "layer": "shared",
+      "role": "production",
+      "lineCount": 174,
+      "imports": [
+        "file:src/shared/chain-tier-rules.ts",
+        "file:src/shared/contracts.ts",
+        "file:src/shared/relic-pool-harvest.ts",
+        "file:src/shared/relic-pool-hooks.ts",
+        "file:src/shared/relic-trigger-log.ts",
+        "file:src/shared/run-number-guards.ts"
+      ],
+      "exports": [
+        "symbol:src/shared/relic-pool-forge.ts#ANVIL_EVERY",
+        "symbol:src/shared/relic-pool-forge.ts#ANVIL_PER_FLOOR",
+        "symbol:src/shared/relic-pool-forge.ts#anvilOnBeat",
+        "symbol:src/shared/relic-pool-forge.ts#chainRungIndex",
+        "symbol:src/shared/relic-pool-forge.ts#FLINT_PER_FLOOR",
+        "symbol:src/shared/relic-pool-forge.ts#flintStrikes",
+        "symbol:src/shared/relic-pool-forge.ts#FORGE_POOL_FROM",
+        "symbol:src/shared/relic-pool-forge.ts#FORGE_POOL_HOOKS",
+        "symbol:src/shared/relic-pool-forge.ts#FORGE_POOL_READY",
+        "symbol:src/shared/relic-pool-forge.ts#FORGE_RELIC_IDS",
+        "symbol:src/shared/relic-pool-forge.ts#forgeOpen",
+        "symbol:src/shared/relic-pool-forge.ts#forgePerFloor",
+        "symbol:src/shared/relic-pool-forge.ts#ForgeRelicId",
+        "symbol:src/shared/relic-pool-forge.ts#forgeTurned",
+        "symbol:src/shared/relic-pool-forge.ts#QUENCH_TONGS_EXTRA",
+        "symbol:src/shared/relic-pool-forge.ts#QUENCH_TONGS_PER_FLOOR",
+        "symbol:src/shared/relic-pool-forge.ts#quenchTongsPairs"
+      ],
+      "testedBy": [
+        "file:src/shared/relic-pool-forge.test.ts",
+        "file:src/shared/relic-pool-rules.test.ts"
+      ]
+    },
+    {
       "id": "file:src/shared/relic-pool-harvest.test.ts",
       "path": "src/shared/relic-pool-harvest.test.ts",
       "layer": "shared",
@@ -52515,7 +52760,7 @@
       "path": "src/shared/relic-pool-harvest.ts",
       "layer": "shared",
       "role": "production",
-      "lineCount": 202,
+      "lineCount": 208,
       "imports": [
         "file:src/shared/board-fold-rules.ts",
         "file:src/shared/contracts.ts",
@@ -52543,6 +52788,7 @@
         "symbol:src/shared/relic-pool-harvest.ts#SICKLE_PER_FLOOR"
       ],
       "testedBy": [
+        "file:src/shared/relic-pool-forge.test.ts",
         "file:src/shared/relic-pool-harvest.test.ts",
         "file:src/shared/relic-pool-rules.test.ts"
       ]
@@ -52569,7 +52815,7 @@
       "path": "src/shared/relic-pool-hooks.ts",
       "layer": "shared",
       "role": "production",
-      "lineCount": 173,
+      "lineCount": 175,
       "imports": [
         "file:src/shared/contracts.ts",
         "file:src/shared/relic-trigger-log.ts",
@@ -52597,6 +52843,7 @@
       ],
       "testedBy": [
         "file:src/shared/relic-pool-board.test.ts",
+        "file:src/shared/relic-pool-forge.test.ts",
         "file:src/shared/relic-pool-harvest.test.ts",
         "file:src/shared/relic-pool-held-back.test.ts",
         "file:src/shared/relic-pool-kindling.test.ts",
@@ -52769,11 +53016,12 @@
       "path": "src/shared/relic-pool-rules.test.ts",
       "layer": "shared",
       "role": "test",
-      "lineCount": 292,
+      "lineCount": 299,
       "imports": [
         "file:src/shared/contracts.ts",
         "file:src/shared/game.ts",
         "file:src/shared/relic-design-rules.ts",
+        "file:src/shared/relic-pool-forge.ts",
         "file:src/shared/relic-pool-harvest.ts",
         "file:src/shared/relic-pool-hooks.ts",
         "file:src/shared/relic-pool-kindling.ts",
@@ -52794,11 +53042,12 @@
       "path": "src/shared/relic-pool-rules.ts",
       "layer": "shared",
       "role": "production",
-      "lineCount": 292,
+      "lineCount": 303,
       "imports": [
         "file:src/shared/contracts.ts",
         "file:src/shared/i18n.ts",
         "file:src/shared/relic-pool-board.ts",
+        "file:src/shared/relic-pool-forge.ts",
         "file:src/shared/relic-pool-harvest.ts",
         "file:src/shared/relic-pool-hooks.ts",
         "file:src/shared/relic-pool-kindling.ts",
@@ -52855,6 +53104,7 @@
       "testedBy": [
         "file:src/shared/relic-design-rules.test.ts",
         "file:src/shared/relic-pool-board.test.ts",
+        "file:src/shared/relic-pool-forge.test.ts",
         "file:src/shared/relic-pool-harvest.test.ts",
         "file:src/shared/relic-pool-held-back.test.ts",
         "file:src/shared/relic-pool-kindling.test.ts",
@@ -54279,7 +54529,7 @@
       "path": "src/shared/run-soak.ts",
       "layer": "shared",
       "role": "production",
-      "lineCount": 2785,
+      "lineCount": 2786,
       "imports": [
         "file:src/mechanics/soak-index.ts",
         "file:src/shared/board-fold-rules.ts",
@@ -54322,6 +54572,7 @@
         "file:src/shared/relic-design-rules.ts",
         "file:src/shared/relic-evolution-rules.ts",
         "file:src/shared/relic-pool-board.ts",
+        "file:src/shared/relic-pool-forge.ts",
         "file:src/shared/relic-pool-harvest.ts",
         "file:src/shared/relic-pool-kindling.ts",
         "file:src/shared/relic-pool-loom.ts",
@@ -55839,7 +56090,7 @@
       "path": "src/shared/stop-choice-rules.ts",
       "layer": "shared",
       "role": "production",
-      "lineCount": 303,
+      "lineCount": 310,
       "imports": [
         "file:src/shared/contracts.ts",
         "file:src/shared/descent-length-rules.ts",
@@ -56202,6 +56453,7 @@
         "symbol:src/shared/test-hall-kit.ts#withTrait"
       ],
       "testedBy": [
+        "file:src/shared/relic-pool-forge.test.ts",
         "file:src/shared/relic-pool-harvest.test.ts",
         "file:src/shared/relic-pool-kindling.test.ts",
         "file:src/shared/relic-pool-loom.test.ts",
@@ -58436,6 +58688,22 @@
       "endLine": 24
     },
     {
+      "id": "symbol:src/mechanics/anvil/mechanic.ts#default",
+      "name": "default",
+      "kind": "ExportAssignment",
+      "file": "src/mechanics/anvil/mechanic.ts",
+      "line": 9,
+      "endLine": 43
+    },
+    {
+      "id": "symbol:src/mechanics/anvil/soak.ts#invariants",
+      "name": "invariants",
+      "kind": "value",
+      "file": "src/mechanics/anvil/soak.ts",
+      "line": 5,
+      "endLine": 7
+    },
+    {
       "id": "symbol:src/mechanics/assemble.ts#assembleList",
       "name": "assembleList",
       "kind": "value",
@@ -58924,6 +59192,78 @@
       "endLine": 98
     },
     {
+      "id": "symbol:src/mechanics/flint/hall.ts#FORGE_FLOOR",
+      "name": "FORGE_FLOOR",
+      "kind": "value",
+      "file": "src/mechanics/flint/hall.ts",
+      "line": 10,
+      "endLine": 10
+    },
+    {
+      "id": "symbol:src/mechanics/flint/hall.ts#forgeStruck",
+      "name": "forgeStruck",
+      "kind": "value",
+      "file": "src/mechanics/flint/hall.ts",
+      "line": 15,
+      "endLine": 22
+    },
+    {
+      "id": "symbol:src/mechanics/flint/hall.ts#rooms",
+      "name": "rooms",
+      "kind": "value",
+      "file": "src/mechanics/flint/hall.ts",
+      "line": 25,
+      "endLine": 38
+    },
+    {
+      "id": "symbol:src/mechanics/flint/mechanic.ts#default",
+      "name": "default",
+      "kind": "ExportAssignment",
+      "file": "src/mechanics/flint/mechanic.ts",
+      "line": 9,
+      "endLine": 43
+    },
+    {
+      "id": "symbol:src/mechanics/flint/soak.ts#anvilBeat",
+      "name": "anvilBeat",
+      "kind": "value",
+      "file": "src/mechanics/flint/soak.ts",
+      "line": 40,
+      "endLine": 40
+    },
+    {
+      "id": "symbol:src/mechanics/flint/soak.ts#flintBeat",
+      "name": "flintBeat",
+      "kind": "value",
+      "file": "src/mechanics/flint/soak.ts",
+      "line": 36,
+      "endLine": 37
+    },
+    {
+      "id": "symbol:src/mechanics/flint/soak.ts#forgeStrikeCheck",
+      "name": "forgeStrikeCheck",
+      "kind": "value",
+      "file": "src/mechanics/flint/soak.ts",
+      "line": 12,
+      "endLine": 33
+    },
+    {
+      "id": "symbol:src/mechanics/flint/soak.ts#invariants",
+      "name": "invariants",
+      "kind": "value",
+      "file": "src/mechanics/flint/soak.ts",
+      "line": 52,
+      "endLine": 54
+    },
+    {
+      "id": "symbol:src/mechanics/flint/soak.ts#quenchTongsBeat",
+      "name": "quenchTongsBeat",
+      "kind": "value",
+      "file": "src/mechanics/flint/soak.ts",
+      "line": 43,
+      "endLine": 49
+    },
+    {
       "id": "symbol:src/mechanics/floor_clear/mechanic.ts#default",
       "name": "default",
       "kind": "ExportAssignment",
@@ -59080,16 +59420,16 @@
       "name": "BLOCK_HALL_ROOMS",
       "kind": "value",
       "file": "src/mechanics/hall-index.ts",
-      "line": 53,
-      "endLine": 101
+      "line": 54,
+      "endLine": 103
     },
     {
       "id": "symbol:src/mechanics/hall-index.ts#BlockHallRoomId",
       "name": "BlockHallRoomId",
       "kind": "type",
       "file": "src/mechanics/hall-index.ts",
-      "line": 104,
-      "endLine": 104
+      "line": 106,
+      "endLine": 106
     },
     {
       "id": "symbol:src/mechanics/heavy/mechanic.ts#default",
@@ -59144,8 +59484,8 @@
       "name": "MECHANIC_BLOCKS",
       "kind": "value",
       "file": "src/mechanics/index.ts",
-      "line": 120,
-      "endLine": 120
+      "line": 123,
+      "endLine": 123
     },
     {
       "id": "symbol:src/mechanics/inscribe/mechanic.ts#default",
@@ -59484,6 +59824,22 @@
       "endLine": 25
     },
     {
+      "id": "symbol:src/mechanics/quench_tongs/mechanic.ts#default",
+      "name": "default",
+      "kind": "ExportAssignment",
+      "file": "src/mechanics/quench_tongs/mechanic.ts",
+      "line": 9,
+      "endLine": 43
+    },
+    {
+      "id": "symbol:src/mechanics/quench_tongs/soak.ts#invariants",
+      "name": "invariants",
+      "kind": "value",
+      "file": "src/mechanics/quench_tongs/soak.ts",
+      "line": 5,
+      "endLine": 7
+    },
+    {
       "id": "symbol:src/mechanics/rarity_ranks/mechanic.ts#default",
       "name": "default",
       "kind": "ExportAssignment",
@@ -59800,8 +60156,8 @@
       "name": "BLOCK_SOAK_INVARIANTS",
       "kind": "value",
       "file": "src/mechanics/soak-index.ts",
-      "line": 23,
-      "endLine": 41
+      "line": 26,
+      "endLine": 47
     },
     {
       "id": "symbol:src/mechanics/softlock_fairness/mechanic.ts#default",
@@ -66761,7 +67117,7 @@
       "kind": "value",
       "file": "src/renderer/components/relicPoolGlyphs.tsx",
       "line": 32,
-      "endLine": 74
+      "endLine": 78
     },
     {
       "id": "symbol:src/renderer/components/RelicTriggerChips.tsx#RelicTriggerChips",
@@ -81648,48 +82004,48 @@
       "name": "AchievementId",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 332,
-      "endLine": 389
+      "line": 334,
+      "endLine": 391
     },
     {
       "id": "symbol:src/shared/contracts.ts#AchievementState",
       "name": "AchievementState",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 1413,
-      "endLine": 1413
+      "line": 1415,
+      "endLine": 1415
     },
     {
       "id": "symbol:src/shared/contracts.ts#AchievementUnlockResult",
       "name": "AchievementUnlockResult",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 1683,
-      "endLine": 1685
+      "line": 1685,
+      "endLine": 1687
     },
     {
       "id": "symbol:src/shared/contracts.ts#BoardPresentationMode",
       "name": "BoardPresentationMode",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 398,
-      "endLine": 398
+      "line": 400,
+      "endLine": 400
     },
     {
       "id": "symbol:src/shared/contracts.ts#BoardScreenSpaceAA",
       "name": "BoardScreenSpaceAA",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 412,
-      "endLine": 412
+      "line": 414,
+      "endLine": 414
     },
     {
       "id": "symbol:src/shared/contracts.ts#BoardState",
       "name": "BoardState",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 625,
-      "endLine": 679
+      "line": 627,
+      "endLine": 681
     },
     {
       "id": "symbol:src/shared/contracts.ts#BOSS_FLOOR_SCORE_MULTIPLIER",
@@ -81712,8 +82068,8 @@
       "name": "CameraViewportModePreference",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 405,
-      "endLine": 405
+      "line": 407,
+      "endLine": 407
     },
     {
       "id": "symbol:src/shared/contracts.ts#CarveDirection",
@@ -81728,32 +82084,32 @@
       "name": "ColossusEvent",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 720,
-      "endLine": 731
+      "line": 722,
+      "endLine": 733
     },
     {
       "id": "symbol:src/shared/contracts.ts#ColossusState",
       "name": "ColossusState",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 686,
-      "endLine": 708
+      "line": 688,
+      "endLine": 710
     },
     {
       "id": "symbol:src/shared/contracts.ts#ContractFlags",
       "name": "ContractFlags",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 323,
-      "endLine": 328
+      "line": 325,
+      "endLine": 330
     },
     {
       "id": "symbol:src/shared/contracts.ts#CrashReportSummary",
       "name": "CrashReportSummary",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1691,
-      "endLine": 1696
+      "line": 1693,
+      "endLine": 1698
     },
     {
       "id": "symbol:src/shared/contracts.ts#CURSED_LAST_BONUS_SCORE",
@@ -81768,16 +82124,16 @@
       "name": "DailyDayPersisted",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1428,
-      "endLine": 1440
+      "line": 1430,
+      "endLine": 1442
     },
     {
       "id": "symbol:src/shared/contracts.ts#DailyRecordPersisted",
       "name": "DailyRecordPersisted",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1443,
-      "endLine": 1446
+      "line": 1445,
+      "endLine": 1448
     },
     {
       "id": "symbol:src/shared/contracts.ts#DEBUG_REVEAL_MS",
@@ -81792,24 +82148,24 @@
       "name": "DebugFlags",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 391,
-      "endLine": 395
+      "line": 393,
+      "endLine": 397
     },
     {
       "id": "symbol:src/shared/contracts.ts#DescentRecordPersisted",
       "name": "DescentRecordPersisted",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1416,
-      "endLine": 1425
+      "line": 1418,
+      "endLine": 1427
     },
     {
       "id": "symbol:src/shared/contracts.ts#DesktopApi",
       "name": "DesktopApi",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1709,
-      "endLine": 1762
+      "line": 1711,
+      "endLine": 1764
     },
     {
       "id": "symbol:src/shared/contracts.ts#DisplayMode",
@@ -81824,16 +82180,16 @@
       "name": "ElementCastImpact",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 611,
-      "endLine": 623
+      "line": 613,
+      "endLine": 625
     },
     {
       "id": "symbol:src/shared/contracts.ts#ElementReactionImpact",
       "name": "ElementReactionImpact",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 598,
-      "endLine": 609
+      "line": 600,
+      "endLine": 611
     },
     {
       "id": "symbol:src/shared/contracts.ts#FEATURED_OBJECTIVE_STREAK_BONUS_MAX",
@@ -81864,32 +82220,32 @@
       "name": "FeaturedObjectiveId",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 236,
-      "endLine": 236
+      "line": 238,
+      "endLine": 238
     },
     {
       "id": "symbol:src/shared/contracts.ts#FINDABLE_KIND_SPAWN_WEIGHTS",
       "name": "FINDABLE_KIND_SPAWN_WEIGHTS",
       "kind": "value",
       "file": "src/shared/contracts.ts",
-      "line": 313,
-      "endLine": 318
+      "line": 315,
+      "endLine": 320
     },
     {
       "id": "symbol:src/shared/contracts.ts#FINDABLE_MATCH_SCORE",
       "name": "FINDABLE_MATCH_SCORE",
       "kind": "value",
       "file": "src/shared/contracts.ts",
-      "line": 307,
-      "endLine": 311
+      "line": 309,
+      "endLine": 313
     },
     {
       "id": "symbol:src/shared/contracts.ts#FindableKind",
       "name": "FindableKind",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 304,
-      "endLine": 304
+      "line": 306,
+      "endLine": 306
     },
     {
       "id": "symbol:src/shared/contracts.ts#FLIP_PAR_BONUS_SCORE",
@@ -81904,32 +82260,32 @@
       "name": "FLOOR_ARCHETYPE_IDS",
       "kind": "value",
       "file": "src/shared/contracts.ts",
-      "line": 576,
-      "endLine": 594
+      "line": 578,
+      "endLine": 596
     },
     {
       "id": "symbol:src/shared/contracts.ts#FloorArchetypeId",
       "name": "FloorArchetypeId",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 595,
-      "endLine": 595
+      "line": 597,
+      "endLine": 597
     },
     {
       "id": "symbol:src/shared/contracts.ts#FloorTag",
       "name": "FloorTag",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 567,
-      "endLine": 567
+      "line": 569,
+      "endLine": 569
     },
     {
       "id": "symbol:src/shared/contracts.ts#FusionId",
       "name": "FusionId",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 235,
-      "endLine": 235
+      "line": 237,
+      "endLine": 237
     },
     {
       "id": "symbol:src/shared/contracts.ts#GAME_RULES_VERSION",
@@ -81944,56 +82300,56 @@
       "name": "GameMode",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 276,
-      "endLine": 276
+      "line": 278,
+      "endLine": 278
     },
     {
       "id": "symbol:src/shared/contracts.ts#GamepadKeyboardRequest",
       "name": "GamepadKeyboardRequest",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1673,
-      "endLine": 1680
+      "line": 1675,
+      "endLine": 1682
     },
     {
       "id": "symbol:src/shared/contracts.ts#GameplayCommandJournalEntry",
       "name": "GameplayCommandJournalEntry",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 864,
-      "endLine": 868
+      "line": 866,
+      "endLine": 870
     },
     {
       "id": "symbol:src/shared/contracts.ts#GameplayEventJournalEntry",
       "name": "GameplayEventJournalEntry",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 870,
-      "endLine": 880
+      "line": 872,
+      "endLine": 882
     },
     {
       "id": "symbol:src/shared/contracts.ts#GateOmen",
       "name": "GateOmen",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 923,
-      "endLine": 923
+      "line": 925,
+      "endLine": 925
     },
     {
       "id": "symbol:src/shared/contracts.ts#GraphicsQualityPreset",
       "name": "GraphicsQualityPreset",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 415,
-      "endLine": 415
+      "line": 417,
+      "endLine": 417
     },
     {
       "id": "symbol:src/shared/contracts.ts#HourglassEvent",
       "name": "HourglassEvent",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 712,
-      "endLine": 718
+      "line": 714,
+      "endLine": 720
     },
     {
       "id": "symbol:src/shared/contracts.ts#INITIAL_RECALL_FOCUS",
@@ -82040,8 +82396,8 @@
       "name": "LevelResult",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 751,
-      "endLine": 806
+      "line": 753,
+      "endLine": 808
     },
     {
       "id": "symbol:src/shared/contracts.ts#MATCH_DELAY_MS",
@@ -82136,48 +82492,48 @@
       "name": "MUTATOR_IDS",
       "kind": "value",
       "file": "src/shared/contracts.ts",
-      "line": 279,
-      "endLine": 293
+      "line": 281,
+      "endLine": 295
     },
     {
       "id": "symbol:src/shared/contracts.ts#MutatorId",
       "name": "MutatorId",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 294,
-      "endLine": 294
+      "line": 296,
+      "endLine": 296
     },
     {
       "id": "symbol:src/shared/contracts.ts#PassAndPlaySeat",
       "name": "PassAndPlaySeat",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 893,
-      "endLine": 905
+      "line": 895,
+      "endLine": 907
     },
     {
       "id": "symbol:src/shared/contracts.ts#PassAndPlayState",
       "name": "PassAndPlayState",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 907,
-      "endLine": 920
+      "line": 909,
+      "endLine": 922
     },
     {
       "id": "symbol:src/shared/contracts.ts#PlayerStatsPersisted",
       "name": "PlayerStatsPersisted",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1448,
-      "endLine": 1475
+      "line": 1450,
+      "endLine": 1477
     },
     {
       "id": "symbol:src/shared/contracts.ts#PlaytestRunRecordPersisted",
       "name": "PlaytestRunRecordPersisted",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1481,
-      "endLine": 1499
+      "line": 1483,
+      "endLine": 1501
     },
     {
       "id": "symbol:src/shared/contracts.ts#Rating",
@@ -82257,55 +82613,55 @@
       "kind": "type",
       "file": "src/shared/contracts.ts",
       "line": 183,
-      "endLine": 208
+      "endLine": 210
     },
     {
       "id": "symbol:src/shared/contracts.ts#RelicTrigger",
       "name": "RelicTrigger",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 214,
-      "endLine": 223
+      "line": 216,
+      "endLine": 225
     },
     {
       "id": "symbol:src/shared/contracts.ts#RelicTriggerTotal",
       "name": "RelicTriggerTotal",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 228,
-      "endLine": 233
+      "line": 230,
+      "endLine": 235
     },
     {
       "id": "symbol:src/shared/contracts.ts#RendererErrorKind",
       "name": "RendererErrorKind",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 1699,
-      "endLine": 1699
+      "line": 1701,
+      "endLine": 1701
     },
     {
       "id": "symbol:src/shared/contracts.ts#RendererErrorReport",
       "name": "RendererErrorReport",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1702,
-      "endLine": 1707
+      "line": 1704,
+      "endLine": 1709
     },
     {
       "id": "symbol:src/shared/contracts.ts#ReplayEndEntryPersisted",
       "name": "ReplayEndEntryPersisted",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1502,
-      "endLine": 1508
+      "line": 1504,
+      "endLine": 1510
     },
     {
       "id": "symbol:src/shared/contracts.ts#ReplayRecordPersisted",
       "name": "ReplayRecordPersisted",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1511,
-      "endLine": 1518
+      "line": 1513,
+      "endLine": 1520
     },
     {
       "id": "symbol:src/shared/contracts.ts#RepriseTurn",
@@ -82328,24 +82684,24 @@
       "name": "ResumableRunStatus",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 329,
-      "endLine": 329
+      "line": 331,
+      "endLine": 331
     },
     {
       "id": "symbol:src/shared/contracts.ts#RichPresenceState",
       "name": "RichPresenceState",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1586,
-      "endLine": 1590
+      "line": 1588,
+      "endLine": 1592
     },
     {
       "id": "symbol:src/shared/contracts.ts#RichPresenceToken",
       "name": "RichPresenceToken",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 1584,
-      "endLine": 1584
+      "line": 1586,
+      "endLine": 1586
     },
     {
       "id": "symbol:src/shared/contracts.ts#RunEndReason",
@@ -82360,48 +82716,48 @@
       "name": "RunHistoryRecord",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1525,
-      "endLine": 1550
+      "line": 1527,
+      "endLine": 1552
     },
     {
       "id": "symbol:src/shared/contracts.ts#RunImageSaveResult",
       "name": "RunImageSaveResult",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 1765,
-      "endLine": 1765
+      "line": 1767,
+      "endLine": 1767
     },
     {
       "id": "symbol:src/shared/contracts.ts#RunState",
       "name": "RunState",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 925,
-      "endLine": 1411
+      "line": 927,
+      "endLine": 1413
     },
     {
       "id": "symbol:src/shared/contracts.ts#RunStatus",
       "name": "RunStatus",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 330,
-      "endLine": 330
+      "line": 332,
+      "endLine": 332
     },
     {
       "id": "symbol:src/shared/contracts.ts#RunSummary",
       "name": "RunSummary",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 823,
-      "endLine": 862
+      "line": 825,
+      "endLine": 864
     },
     {
       "id": "symbol:src/shared/contracts.ts#RunTimerState",
       "name": "RunTimerState",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 882,
-      "endLine": 887
+      "line": 884,
+      "endLine": 889
     },
     {
       "id": "symbol:src/shared/contracts.ts#SAVE_SCHEMA_VERSION",
@@ -82416,8 +82772,8 @@
       "name": "SaveData",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1552,
-      "endLine": 1578
+      "line": 1554,
+      "endLine": 1580
     },
     {
       "id": "symbol:src/shared/contracts.ts#SCHOLAR_STYLE_FLOOR_BONUS_SCORE",
@@ -82432,16 +82788,16 @@
       "name": "SessionStats",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 733,
-      "endLine": 749
+      "line": 735,
+      "endLine": 751
     },
     {
       "id": "symbol:src/shared/contracts.ts#Settings",
       "name": "Settings",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 417,
-      "endLine": 483
+      "line": 419,
+      "endLine": 485
     },
     {
       "id": "symbol:src/shared/contracts.ts#SHIFTING_BOUNTY_MATCH_BONUS",
@@ -82472,80 +82828,80 @@
       "name": "SteamDailyBoardView",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1655,
-      "endLine": 1667
+      "line": 1657,
+      "endLine": 1669
     },
     {
       "id": "symbol:src/shared/contracts.ts#SteamDailyResult",
       "name": "SteamDailyResult",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1631,
-      "endLine": 1634
+      "line": 1633,
+      "endLine": 1636
     },
     {
       "id": "symbol:src/shared/contracts.ts#SteamDailyRun",
       "name": "SteamDailyRun",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1624,
-      "endLine": 1628
+      "line": 1626,
+      "endLine": 1630
     },
     {
       "id": "symbol:src/shared/contracts.ts#SteamLeaderboardId",
       "name": "SteamLeaderboardId",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 1604,
-      "endLine": 1604
+      "line": 1606,
+      "endLine": 1606
     },
     {
       "id": "symbol:src/shared/contracts.ts#SteamLeaderboardRow",
       "name": "SteamLeaderboardRow",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1636,
-      "endLine": 1642
+      "line": 1638,
+      "endLine": 1644
     },
     {
       "id": "symbol:src/shared/contracts.ts#SteamLeaderboardRun",
       "name": "SteamLeaderboardRun",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1611,
-      "endLine": 1621
+      "line": 1613,
+      "endLine": 1623
     },
     {
       "id": "symbol:src/shared/contracts.ts#SteamLeaderboardView",
       "name": "SteamLeaderboardView",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1645,
-      "endLine": 1649
+      "line": 1647,
+      "endLine": 1651
     },
     {
       "id": "symbol:src/shared/contracts.ts#SteamRunStats",
       "name": "SteamRunStats",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1597,
-      "endLine": 1601
+      "line": 1599,
+      "endLine": 1603
     },
     {
       "id": "symbol:src/shared/contracts.ts#SubscreenReturnView",
       "name": "SubscreenReturnView",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 261,
-      "endLine": 261
+      "line": 263,
+      "endLine": 263
     },
     {
       "id": "symbol:src/shared/contracts.ts#Tile",
       "name": "Tile",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 485,
-      "endLine": 565
+      "line": 487,
+      "endLine": 567
     },
     {
       "id": "symbol:src/shared/contracts.ts#TileState",
@@ -82568,48 +82924,48 @@
       "name": "TileTraitKind",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 822,
-      "endLine": 822
+      "line": 824,
+      "endLine": 824
     },
     {
       "id": "symbol:src/shared/contracts.ts#VIEW_STATES",
       "name": "VIEW_STATES",
       "kind": "value",
       "file": "src/shared/contracts.ts",
-      "line": 245,
-      "endLine": 256
+      "line": 247,
+      "endLine": 258
     },
     {
       "id": "symbol:src/shared/contracts.ts#ViewState",
       "name": "ViewState",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 258,
-      "endLine": 258
+      "line": 260,
+      "endLine": 260
     },
     {
       "id": "symbol:src/shared/contracts.ts#WeakerShuffleMode",
       "name": "WeakerShuffleMode",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 321,
-      "endLine": 321
+      "line": 323,
+      "endLine": 323
     },
     {
       "id": "symbol:src/shared/contracts.ts#ZoneResult",
       "name": "ZoneResult",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 813,
-      "endLine": 820
+      "line": 815,
+      "endLine": 822
     },
     {
       "id": "symbol:src/shared/contracts.ts#ZoneState",
       "name": "ZoneState",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 808,
-      "endLine": 811
+      "line": 810,
+      "endLine": 813
     },
     {
       "id": "symbol:src/shared/controller-back-contract.ts#CONTROLLER_BACK_CONTRACT",
@@ -92320,32 +92676,32 @@
       "name": "bannableRelics",
       "kind": "value",
       "file": "src/shared/relic-ban-rules.ts",
-      "line": 64,
-      "endLine": 65
+      "line": 65,
+      "endLine": 66
     },
     {
       "id": "symbol:src/shared/relic-ban-rules.ts#decodeRelicBans",
       "name": "decodeRelicBans",
       "kind": "value",
       "file": "src/shared/relic-ban-rules.ts",
-      "line": 141,
-      "endLine": 154
+      "line": 142,
+      "endLine": 155
     },
     {
       "id": "symbol:src/shared/relic-ban-rules.ts#encodeRelicBans",
       "name": "encodeRelicBans",
       "kind": "value",
       "file": "src/shared/relic-ban-rules.ts",
-      "line": 130,
-      "endLine": 138
+      "line": 131,
+      "endLine": 139
     },
     {
       "id": "symbol:src/shared/relic-ban-rules.ts#legalRelicBans",
       "name": "legalRelicBans",
       "kind": "value",
       "file": "src/shared/relic-ban-rules.ts",
-      "line": 108,
-      "endLine": 112
+      "line": 109,
+      "endLine": 113
     },
     {
       "id": "symbol:src/shared/relic-ban-rules.ts#RELIC_BAN_LIMIT",
@@ -92361,7 +92717,7 @@
       "kind": "value",
       "file": "src/shared/relic-ban-rules.ts",
       "line": 43,
-      "endLine": 55
+      "endLine": 56
     },
     {
       "id": "symbol:src/shared/relic-ban-rules.ts#RELIC_BAN_POOL_SHARE",
@@ -92384,32 +92740,32 @@
       "name": "relicBanBuckets",
       "kind": "value",
       "file": "src/shared/relic-ban-rules.ts",
-      "line": 72,
-      "endLine": 81
+      "line": 73,
+      "endLine": 82
     },
     {
       "id": "symbol:src/shared/relic-ban-rules.ts#relicBanCap",
       "name": "relicBanCap",
       "kind": "value",
       "file": "src/shared/relic-ban-rules.ts",
-      "line": 68,
-      "endLine": 69
+      "line": 69,
+      "endLine": 70
     },
     {
       "id": "symbol:src/shared/relic-ban-rules.ts#relicBanRefusal",
       "name": "relicBanRefusal",
       "kind": "value",
       "file": "src/shared/relic-ban-rules.ts",
-      "line": 90,
-      "endLine": 101
+      "line": 91,
+      "endLine": 102
     },
     {
       "id": "symbol:src/shared/relic-ban-rules.ts#RelicBanRefusal",
       "name": "RelicBanRefusal",
       "kind": "type",
       "file": "src/shared/relic-ban-rules.ts",
-      "line": 84,
-      "endLine": 84
+      "line": 85,
+      "endLine": 85
     },
     {
       "id": "symbol:src/shared/relic-ban-rules.ts#relicBansOpen",
@@ -92424,16 +92780,16 @@
       "name": "runRelicBans",
       "kind": "value",
       "file": "src/shared/relic-ban-rules.ts",
-      "line": 115,
-      "endLine": 116
+      "line": 116,
+      "endLine": 117
     },
     {
       "id": "symbol:src/shared/relic-ban-rules.ts#toggleRelicBan",
       "name": "toggleRelicBan",
       "kind": "value",
       "file": "src/shared/relic-ban-rules.ts",
-      "line": 123,
-      "endLine": 127
+      "line": 124,
+      "endLine": 128
     },
     {
       "id": "symbol:src/shared/relic-decide-rules.ts#BONE_HEART_SHOWN",
@@ -92601,7 +92957,7 @@
       "kind": "value",
       "file": "src/shared/relic-design-rules.ts",
       "line": 93,
-      "endLine": 141
+      "endLine": 146
     },
     {
       "id": "symbol:src/shared/relic-design-rules.ts#RelicActsOn",
@@ -92616,8 +92972,8 @@
       "name": "relicDesign",
       "kind": "value",
       "file": "src/shared/relic-design-rules.ts",
-      "line": 144,
-      "endLine": 145
+      "line": 149,
+      "endLine": 150
     },
     {
       "id": "symbol:src/shared/relic-design-rules.ts#RelicDesign",
@@ -92940,12 +93296,148 @@
       "endLine": 50
     },
     {
+      "id": "symbol:src/shared/relic-pool-forge.ts#ANVIL_EVERY",
+      "name": "ANVIL_EVERY",
+      "kind": "value",
+      "file": "src/shared/relic-pool-forge.ts",
+      "line": 42,
+      "endLine": 42
+    },
+    {
+      "id": "symbol:src/shared/relic-pool-forge.ts#ANVIL_PER_FLOOR",
+      "name": "ANVIL_PER_FLOOR",
+      "kind": "value",
+      "file": "src/shared/relic-pool-forge.ts",
+      "line": 45,
+      "endLine": 45
+    },
+    {
+      "id": "symbol:src/shared/relic-pool-forge.ts#anvilOnBeat",
+      "name": "anvilOnBeat",
+      "kind": "value",
+      "file": "src/shared/relic-pool-forge.ts",
+      "line": 125,
+      "endLine": 128
+    },
+    {
+      "id": "symbol:src/shared/relic-pool-forge.ts#chainRungIndex",
+      "name": "chainRungIndex",
+      "kind": "value",
+      "file": "src/shared/relic-pool-forge.ts",
+      "line": 142,
+      "endLine": 142
+    },
+    {
+      "id": "symbol:src/shared/relic-pool-forge.ts#FLINT_PER_FLOOR",
+      "name": "FLINT_PER_FLOOR",
+      "kind": "value",
+      "file": "src/shared/relic-pool-forge.ts",
+      "line": 39,
+      "endLine": 39
+    },
+    {
+      "id": "symbol:src/shared/relic-pool-forge.ts#flintStrikes",
+      "name": "flintStrikes",
+      "kind": "value",
+      "file": "src/shared/relic-pool-forge.ts",
+      "line": 113,
+      "endLine": 113
+    },
+    {
+      "id": "symbol:src/shared/relic-pool-forge.ts#FORGE_POOL_FROM",
+      "name": "FORGE_POOL_FROM",
+      "kind": "value",
+      "file": "src/shared/relic-pool-forge.ts",
+      "line": 36,
+      "endLine": 36
+    },
+    {
+      "id": "symbol:src/shared/relic-pool-forge.ts#FORGE_POOL_HOOKS",
+      "name": "FORGE_POOL_HOOKS",
+      "kind": "value",
+      "file": "src/shared/relic-pool-forge.ts",
+      "line": 173,
+      "endLine": 173
+    },
+    {
+      "id": "symbol:src/shared/relic-pool-forge.ts#FORGE_POOL_READY",
+      "name": "FORGE_POOL_READY",
+      "kind": "value",
+      "file": "src/shared/relic-pool-forge.ts",
+      "line": 170,
+      "endLine": 170
+    },
+    {
+      "id": "symbol:src/shared/relic-pool-forge.ts#FORGE_RELIC_IDS",
+      "name": "FORGE_RELIC_IDS",
+      "kind": "value",
+      "file": "src/shared/relic-pool-forge.ts",
+      "line": 54,
+      "endLine": 54
+    },
+    {
+      "id": "symbol:src/shared/relic-pool-forge.ts#forgeOpen",
+      "name": "forgeOpen",
+      "kind": "value",
+      "file": "src/shared/relic-pool-forge.ts",
+      "line": 61,
+      "endLine": 61
+    },
+    {
+      "id": "symbol:src/shared/relic-pool-forge.ts#forgePerFloor",
+      "name": "forgePerFloor",
+      "kind": "value",
+      "file": "src/shared/relic-pool-forge.ts",
+      "line": 58,
+      "endLine": 58
+    },
+    {
+      "id": "symbol:src/shared/relic-pool-forge.ts#ForgeRelicId",
+      "name": "ForgeRelicId",
+      "kind": "type",
+      "file": "src/shared/relic-pool-forge.ts",
+      "line": 55,
+      "endLine": 55
+    },
+    {
+      "id": "symbol:src/shared/relic-pool-forge.ts#forgeTurned",
+      "name": "forgeTurned",
+      "kind": "value",
+      "file": "src/shared/relic-pool-forge.ts",
+      "line": 64,
+      "endLine": 64
+    },
+    {
+      "id": "symbol:src/shared/relic-pool-forge.ts#QUENCH_TONGS_EXTRA",
+      "name": "QUENCH_TONGS_EXTRA",
+      "kind": "value",
+      "file": "src/shared/relic-pool-forge.ts",
+      "line": 48,
+      "endLine": 48
+    },
+    {
+      "id": "symbol:src/shared/relic-pool-forge.ts#QUENCH_TONGS_PER_FLOOR",
+      "name": "QUENCH_TONGS_PER_FLOOR",
+      "kind": "value",
+      "file": "src/shared/relic-pool-forge.ts",
+      "line": 51,
+      "endLine": 51
+    },
+    {
+      "id": "symbol:src/shared/relic-pool-forge.ts#quenchTongsPairs",
+      "name": "quenchTongsPairs",
+      "kind": "value",
+      "file": "src/shared/relic-pool-forge.ts",
+      "line": 145,
+      "endLine": 149
+    },
+    {
       "id": "symbol:src/shared/relic-pool-harvest.ts#cellsInLine",
       "name": "cellsInLine",
       "kind": "value",
       "file": "src/shared/relic-pool-harvest.ts",
-      "line": 102,
-      "endLine": 105
+      "line": 108,
+      "endLine": 111
     },
     {
       "id": "symbol:src/shared/relic-pool-harvest.ts#GLEANERS_BASKET_PER_FLOOR",
@@ -92960,8 +93452,8 @@
       "name": "gleanersBasketArmed",
       "kind": "value",
       "file": "src/shared/relic-pool-harvest.ts",
-      "line": 176,
-      "endLine": 176
+      "line": 182,
+      "endLine": 182
     },
     {
       "id": "symbol:src/shared/relic-pool-harvest.ts#HARVEST_POOL_FROM",
@@ -92976,16 +93468,16 @@
       "name": "HARVEST_POOL_HOOKS",
       "kind": "value",
       "file": "src/shared/relic-pool-harvest.ts",
-      "line": 201,
-      "endLine": 201
+      "line": 207,
+      "endLine": 207
     },
     {
       "id": "symbol:src/shared/relic-pool-harvest.ts#HARVEST_POOL_READY",
       "name": "HARVEST_POOL_READY",
       "kind": "value",
       "file": "src/shared/relic-pool-harvest.ts",
-      "line": 198,
-      "endLine": 198
+      "line": 204,
+      "endLine": 204
     },
     {
       "id": "symbol:src/shared/relic-pool-harvest.ts#HARVEST_RELIC_IDS",
@@ -93032,8 +93524,8 @@
       "name": "reapTarget",
       "kind": "value",
       "file": "src/shared/relic-pool-harvest.ts",
-      "line": 75,
-      "endLine": 99
+      "line": 78,
+      "endLine": 105
     },
     {
       "id": "symbol:src/shared/relic-pool-harvest.ts#SCYTHE_EVERY",
@@ -93056,16 +93548,16 @@
       "name": "scytheCount",
       "kind": "value",
       "file": "src/shared/relic-pool-harvest.ts",
-      "line": 142,
-      "endLine": 142
+      "line": 148,
+      "endLine": 148
     },
     {
       "id": "symbol:src/shared/relic-pool-harvest.ts#scytheOnBeat",
       "name": "scytheOnBeat",
       "kind": "value",
       "file": "src/shared/relic-pool-harvest.ts",
-      "line": 145,
-      "endLine": 146
+      "line": 151,
+      "endLine": 152
     },
     {
       "id": "symbol:src/shared/relic-pool-harvest.ts#SICKLE_PER_FLOOR",
@@ -93080,64 +93572,64 @@
       "name": "countRelicUse",
       "kind": "ExportSpecifier",
       "file": "src/shared/relic-pool-hooks.ts",
-      "line": 172,
-      "endLine": 172
+      "line": 174,
+      "endLine": 174
     },
     {
       "id": "symbol:src/shared/relic-pool-hooks.ts#lightPoolCards",
       "name": "lightPoolCards",
       "kind": "value",
       "file": "src/shared/relic-pool-hooks.ts",
-      "line": 164,
-      "endLine": 169
+      "line": 166,
+      "endLine": 171
     },
     {
       "id": "symbol:src/shared/relic-pool-hooks.ts#payPoolGold",
       "name": "payPoolGold",
       "kind": "value",
       "file": "src/shared/relic-pool-hooks.ts",
-      "line": 155,
-      "endLine": 158
+      "line": 157,
+      "endLine": 160
     },
     {
       "id": "symbol:src/shared/relic-pool-hooks.ts#PoolChainContext",
       "name": "PoolChainContext",
       "kind": "interface",
       "file": "src/shared/relic-pool-hooks.ts",
-      "line": 69,
-      "endLine": 73
+      "line": 71,
+      "endLine": 75
     },
     {
       "id": "symbol:src/shared/relic-pool-hooks.ts#PoolComboBreakContext",
       "name": "PoolComboBreakContext",
       "kind": "interface",
       "file": "src/shared/relic-pool-hooks.ts",
-      "line": 50,
-      "endLine": 54
+      "line": 52,
+      "endLine": 56
     },
     {
       "id": "symbol:src/shared/relic-pool-hooks.ts#PoolFlipContext",
       "name": "PoolFlipContext",
       "kind": "interface",
       "file": "src/shared/relic-pool-hooks.ts",
-      "line": 57,
-      "endLine": 60
+      "line": 59,
+      "endLine": 62
     },
     {
       "id": "symbol:src/shared/relic-pool-hooks.ts#PoolFloorContext",
       "name": "PoolFloorContext",
       "kind": "interface",
       "file": "src/shared/relic-pool-hooks.ts",
-      "line": 82,
-      "endLine": 84
+      "line": 84,
+      "endLine": 86
     },
     {
       "id": "symbol:src/shared/relic-pool-hooks.ts#poolFloorScratch",
       "name": "poolFloorScratch",
       "kind": "value",
       "file": "src/shared/relic-pool-hooks.ts",
-      "line": 137,
-      "endLine": 137
+      "line": 139,
+      "endLine": 139
     },
     {
       "id": "symbol:src/shared/relic-pool-hooks.ts#PoolMatchContext",
@@ -93145,79 +93637,79 @@
       "kind": "interface",
       "file": "src/shared/relic-pool-hooks.ts",
       "line": 18,
-      "endLine": 35
+      "endLine": 37
     },
     {
       "id": "symbol:src/shared/relic-pool-hooks.ts#PoolMissContext",
       "name": "PoolMissContext",
       "kind": "interface",
       "file": "src/shared/relic-pool-hooks.ts",
-      "line": 38,
-      "endLine": 47
+      "line": 40,
+      "endLine": 49
     },
     {
       "id": "symbol:src/shared/relic-pool-hooks.ts#PoolPeekContext",
       "name": "PoolPeekContext",
       "kind": "interface",
       "file": "src/shared/relic-pool-hooks.ts",
-      "line": 63,
-      "endLine": 66
+      "line": 65,
+      "endLine": 68
     },
     {
       "id": "symbol:src/shared/relic-pool-hooks.ts#poolRunScratch",
       "name": "poolRunScratch",
       "kind": "value",
       "file": "src/shared/relic-pool-hooks.ts",
-      "line": 140,
-      "endLine": 140
+      "line": 142,
+      "endLine": 142
     },
     {
       "id": "symbol:src/shared/relic-pool-hooks.ts#PoolStasisContext",
       "name": "PoolStasisContext",
       "kind": "interface",
       "file": "src/shared/relic-pool-hooks.ts",
-      "line": 76,
-      "endLine": 79
+      "line": 78,
+      "endLine": 81
     },
     {
       "id": "symbol:src/shared/relic-pool-hooks.ts#recordRelicTrigger",
       "name": "recordRelicTrigger",
       "kind": "ExportSpecifier",
       "file": "src/shared/relic-pool-hooks.ts",
-      "line": 172,
-      "endLine": 172
+      "line": 174,
+      "endLine": 174
     },
     {
       "id": "symbol:src/shared/relic-pool-hooks.ts#RelicPoolHook",
       "name": "RelicPoolHook",
       "kind": "interface",
       "file": "src/shared/relic-pool-hooks.ts",
-      "line": 91,
-      "endLine": 125
+      "line": 93,
+      "endLine": 127
     },
     {
       "id": "symbol:src/shared/relic-pool-hooks.ts#RelicPoolScratch",
       "name": "RelicPoolScratch",
       "kind": "interface",
       "file": "src/shared/relic-pool-hooks.ts",
-      "line": 128,
-      "endLine": 132
+      "line": 130,
+      "endLine": 134
     },
     {
       "id": "symbol:src/shared/relic-pool-hooks.ts#withPoolFloorScratch",
       "name": "withPoolFloorScratch",
       "kind": "value",
       "file": "src/shared/relic-pool-hooks.ts",
-      "line": 143,
-      "endLine": 146
+      "line": 145,
+      "endLine": 148
     },
     {
       "id": "symbol:src/shared/relic-pool-hooks.ts#withPoolRunScratch",
       "name": "withPoolRunScratch",
       "kind": "value",
       "file": "src/shared/relic-pool-hooks.ts",
-      "line": 149,
-      "endLine": 152
+      "line": 151,
+      "endLine": 154
     },
     {
       "id": "symbol:src/shared/relic-pool-kindling.ts#bellowsHeatStage",
@@ -93568,328 +94060,328 @@
       "name": "createRelicPoolDispatch",
       "kind": "value",
       "file": "src/shared/relic-pool-rules.ts",
-      "line": 206,
-      "endLine": 274
+      "line": 217,
+      "endLine": 285
     },
     {
       "id": "symbol:src/shared/relic-pool-rules.ts#lightPoolCards",
       "name": "lightPoolCards",
       "kind": "ExportSpecifier",
       "file": "src/shared/relic-pool-rules.ts",
-      "line": 14,
-      "endLine": 14
+      "line": 15,
+      "endLine": 15
     },
     {
       "id": "symbol:src/shared/relic-pool-rules.ts#onPoolChainLink",
       "name": "onPoolChainLink",
       "kind": "value",
       "file": "src/shared/relic-pool-rules.ts",
-      "line": 287,
-      "endLine": 287
+      "line": 298,
+      "endLine": 298
     },
     {
       "id": "symbol:src/shared/relic-pool-rules.ts#onPoolFlip",
       "name": "onPoolFlip",
       "kind": "value",
       "file": "src/shared/relic-pool-rules.ts",
-      "line": 285,
-      "endLine": 285
+      "line": 296,
+      "endLine": 296
     },
     {
       "id": "symbol:src/shared/relic-pool-rules.ts#onPoolFloorClear",
       "name": "onPoolFloorClear",
       "kind": "value",
       "file": "src/shared/relic-pool-rules.ts",
-      "line": 290,
-      "endLine": 290
+      "line": 301,
+      "endLine": 301
     },
     {
       "id": "symbol:src/shared/relic-pool-rules.ts#onPoolFloorStart",
       "name": "onPoolFloorStart",
       "kind": "value",
       "file": "src/shared/relic-pool-rules.ts",
-      "line": 289,
-      "endLine": 289
+      "line": 300,
+      "endLine": 300
     },
     {
       "id": "symbol:src/shared/relic-pool-rules.ts#onPoolMatch",
       "name": "onPoolMatch",
       "kind": "value",
       "file": "src/shared/relic-pool-rules.ts",
-      "line": 278,
-      "endLine": 278
+      "line": 289,
+      "endLine": 289
     },
     {
       "id": "symbol:src/shared/relic-pool-rules.ts#onPoolMiss",
       "name": "onPoolMiss",
       "kind": "value",
       "file": "src/shared/relic-pool-rules.ts",
-      "line": 280,
-      "endLine": 280
+      "line": 291,
+      "endLine": 291
     },
     {
       "id": "symbol:src/shared/relic-pool-rules.ts#onPoolPeek",
       "name": "onPoolPeek",
       "kind": "value",
       "file": "src/shared/relic-pool-rules.ts",
-      "line": 286,
-      "endLine": 286
+      "line": 297,
+      "endLine": 297
     },
     {
       "id": "symbol:src/shared/relic-pool-rules.ts#onPoolStasisLock",
       "name": "onPoolStasisLock",
       "kind": "value",
       "file": "src/shared/relic-pool-rules.ts",
-      "line": 288,
-      "endLine": 288
+      "line": 299,
+      "endLine": 299
     },
     {
       "id": "symbol:src/shared/relic-pool-rules.ts#payPoolGold",
       "name": "payPoolGold",
       "kind": "ExportSpecifier",
       "file": "src/shared/relic-pool-rules.ts",
-      "line": 14,
-      "endLine": 14
+      "line": 15,
+      "endLine": 15
     },
     {
       "id": "symbol:src/shared/relic-pool-rules.ts#POOL_PRICE_BY_RARITY",
       "name": "POOL_PRICE_BY_RARITY",
       "kind": "value",
       "file": "src/shared/relic-pool-rules.ts",
-      "line": 121,
-      "endLine": 121
+      "line": 128,
+      "endLine": 128
     },
     {
       "id": "symbol:src/shared/relic-pool-rules.ts#POOL_RELICS",
       "name": "POOL_RELICS",
       "kind": "value",
       "file": "src/shared/relic-pool-rules.ts",
-      "line": 132,
-      "endLine": 174
+      "line": 139,
+      "endLine": 185
     },
     {
       "id": "symbol:src/shared/relic-pool-rules.ts#poolComboLinks",
       "name": "poolComboLinks",
       "kind": "value",
       "file": "src/shared/relic-pool-rules.ts",
-      "line": 279,
-      "endLine": 279
+      "line": 290,
+      "endLine": 290
     },
     {
       "id": "symbol:src/shared/relic-pool-rules.ts#poolComboShield",
       "name": "poolComboShield",
       "kind": "value",
       "file": "src/shared/relic-pool-rules.ts",
-      "line": 284,
-      "endLine": 284
+      "line": 295,
+      "endLine": 295
     },
     {
       "id": "symbol:src/shared/relic-pool-rules.ts#poolFloorLimits",
       "name": "poolFloorLimits",
       "kind": "value",
       "file": "src/shared/relic-pool-rules.ts",
-      "line": 291,
-      "endLine": 291
+      "line": 302,
+      "endLine": 302
     },
     {
       "id": "symbol:src/shared/relic-pool-rules.ts#poolFloorScratch",
       "name": "poolFloorScratch",
       "kind": "ExportSpecifier",
       "file": "src/shared/relic-pool-rules.ts",
-      "line": 14,
-      "endLine": 14
+      "line": 15,
+      "endLine": 15
     },
     {
       "id": "symbol:src/shared/relic-pool-rules.ts#poolMissCost",
       "name": "poolMissCost",
       "kind": "value",
       "file": "src/shared/relic-pool-rules.ts",
-      "line": 281,
-      "endLine": 281
+      "line": 292,
+      "endLine": 292
     },
     {
       "id": "symbol:src/shared/relic-pool-rules.ts#poolMissWaiver",
       "name": "poolMissWaiver",
       "kind": "value",
       "file": "src/shared/relic-pool-rules.ts",
-      "line": 282,
-      "endLine": 282
+      "line": 293,
+      "endLine": 293
     },
     {
       "id": "symbol:src/shared/relic-pool-rules.ts#PoolRelicDefinition",
       "name": "PoolRelicDefinition",
       "kind": "interface",
       "file": "src/shared/relic-pool-rules.ts",
-      "line": 124,
-      "endLine": 129
+      "line": 131,
+      "endLine": 136
     },
     {
       "id": "symbol:src/shared/relic-pool-rules.ts#poolRelicLive",
       "name": "poolRelicLive",
       "kind": "value",
       "file": "src/shared/relic-pool-rules.ts",
-      "line": 283,
-      "endLine": 283
+      "line": 294,
+      "endLine": 294
     },
     {
       "id": "symbol:src/shared/relic-pool-rules.ts#poolRunScratch",
       "name": "poolRunScratch",
       "kind": "ExportSpecifier",
       "file": "src/shared/relic-pool-rules.ts",
-      "line": 14,
-      "endLine": 14
+      "line": 15,
+      "endLine": 15
     },
     {
       "id": "symbol:src/shared/relic-pool-rules.ts#RELIC_BODIES_FROM_114",
       "name": "RELIC_BODIES_FROM_114",
       "kind": "value",
       "file": "src/shared/relic-pool-rules.ts",
-      "line": 179,
-      "endLine": 182
+      "line": 190,
+      "endLine": 193
     },
     {
       "id": "symbol:src/shared/relic-pool-rules.ts#RELIC_POOL_FAMILY",
       "name": "RELIC_POOL_FAMILY",
       "kind": "value",
       "file": "src/shared/relic-pool-rules.ts",
-      "line": 73,
-      "endLine": 109
+      "line": 77,
+      "endLine": 116
     },
     {
       "id": "symbol:src/shared/relic-pool-rules.ts#RELIC_POOL_FROM",
       "name": "RELIC_POOL_FROM",
       "kind": "value",
       "file": "src/shared/relic-pool-rules.ts",
-      "line": 35,
-      "endLine": 35
+      "line": 36,
+      "endLine": 36
     },
     {
       "id": "symbol:src/shared/relic-pool-rules.ts#RELIC_POOL_FROM_BY_ID",
       "name": "RELIC_POOL_FROM_BY_ID",
       "kind": "value",
       "file": "src/shared/relic-pool-rules.ts",
-      "line": 49,
-      "endLine": 67
+      "line": 50,
+      "endLine": 71
     },
     {
       "id": "symbol:src/shared/relic-pool-rules.ts#RELIC_POOL_HOOKS",
       "name": "RELIC_POOL_HOOKS",
       "kind": "value",
       "file": "src/shared/relic-pool-rules.ts",
-      "line": 43,
-      "endLine": 43
+      "line": 44,
+      "endLine": 44
     },
     {
       "id": "symbol:src/shared/relic-pool-rules.ts#RELIC_POOL_IDS",
       "name": "RELIC_POOL_IDS",
       "kind": "value",
       "file": "src/shared/relic-pool-rules.ts",
-      "line": 176,
-      "endLine": 176
+      "line": 187,
+      "endLine": 187
     },
     {
       "id": "symbol:src/shared/relic-pool-rules.ts#RELIC_POOL_READY",
       "name": "RELIC_POOL_READY",
       "kind": "value",
       "file": "src/shared/relic-pool-rules.ts",
-      "line": 40,
-      "endLine": 40
+      "line": 41,
+      "endLine": 41
     },
     {
       "id": "symbol:src/shared/relic-pool-rules.ts#RELIC_POOL_REWORKS",
       "name": "RELIC_POOL_REWORKS",
       "kind": "value",
       "file": "src/shared/relic-pool-rules.ts",
-      "line": 114,
-      "endLine": 114
+      "line": 121,
+      "endLine": 121
     },
     {
       "id": "symbol:src/shared/relic-pool-rules.ts#relicPool",
       "name": "relicPool",
       "kind": "value",
       "file": "src/shared/relic-pool-rules.ts",
-      "line": 37,
-      "endLine": 37
+      "line": 38,
+      "endLine": 38
     },
     {
       "id": "symbol:src/shared/relic-pool-rules.ts#relicPoolBody",
       "name": "relicPoolBody",
       "kind": "value",
       "file": "src/shared/relic-pool-rules.ts",
-      "line": 193,
-      "endLine": 194
+      "line": 204,
+      "endLine": 205
     },
     {
       "id": "symbol:src/shared/relic-pool-rules.ts#relicPoolCodexText",
       "name": "relicPoolCodexText",
       "kind": "value",
       "file": "src/shared/relic-pool-rules.ts",
-      "line": 200,
-      "endLine": 201
+      "line": 211,
+      "endLine": 212
     },
     {
       "id": "symbol:src/shared/relic-pool-rules.ts#relicPoolFromFor",
       "name": "relicPoolFromFor",
       "kind": "value",
       "file": "src/shared/relic-pool-rules.ts",
-      "line": 70,
-      "endLine": 70
+      "line": 74,
+      "endLine": 74
     },
     {
       "id": "symbol:src/shared/relic-pool-rules.ts#RelicPoolHook",
       "name": "RelicPoolHook",
       "kind": "ExportSpecifier",
       "file": "src/shared/relic-pool-rules.ts",
-      "line": 15,
-      "endLine": 15
+      "line": 16,
+      "endLine": 16
     },
     {
       "id": "symbol:src/shared/relic-pool-rules.ts#RelicPoolId",
       "name": "RelicPoolId",
       "kind": "type",
       "file": "src/shared/relic-pool-rules.ts",
-      "line": 111,
-      "endLine": 111
+      "line": 118,
+      "endLine": 118
     },
     {
       "id": "symbol:src/shared/relic-pool-rules.ts#relicPoolOffered",
       "name": "relicPoolOffered",
       "kind": "value",
       "file": "src/shared/relic-pool-rules.ts",
-      "line": 185,
-      "endLine": 186
+      "line": 196,
+      "endLine": 197
     },
     {
       "id": "symbol:src/shared/relic-pool-rules.ts#relicPoolReworks",
       "name": "relicPoolReworks",
       "kind": "value",
       "file": "src/shared/relic-pool-rules.ts",
-      "line": 189,
-      "endLine": 190
+      "line": 200,
+      "endLine": 201
     },
     {
       "id": "symbol:src/shared/relic-pool-rules.ts#RelicPoolScratch",
       "name": "RelicPoolScratch",
       "kind": "ExportSpecifier",
       "file": "src/shared/relic-pool-rules.ts",
-      "line": 15,
-      "endLine": 15
+      "line": 16,
+      "endLine": 16
     },
     {
       "id": "symbol:src/shared/relic-pool-rules.ts#withPoolFloorScratch",
       "name": "withPoolFloorScratch",
       "kind": "ExportSpecifier",
       "file": "src/shared/relic-pool-rules.ts",
-      "line": 14,
-      "endLine": 14
+      "line": 15,
+      "endLine": 15
     },
     {
       "id": "symbol:src/shared/relic-pool-rules.ts#withPoolRunScratch",
       "name": "withPoolRunScratch",
       "kind": "ExportSpecifier",
       "file": "src/shared/relic-pool-rules.ts",
-      "line": 14,
-      "endLine": 14
+      "line": 15,
+      "endLine": 15
     },
     {
       "id": "symbol:src/shared/relic-pool-trait.ts#CONDUIT_COIL_CARDS",
@@ -96096,320 +96588,320 @@
       "name": "chooseStopRelic",
       "kind": "value",
       "file": "src/shared/run-soak.ts",
-      "line": 384,
-      "endLine": 391
+      "line": 385,
+      "endLine": 392
     },
     {
       "id": "symbol:src/shared/run-soak.ts#DOMINANT_MEDIAN_FLOOR",
       "name": "DOMINANT_MEDIAN_FLOOR",
       "kind": "value",
       "file": "src/shared/run-soak.ts",
-      "line": 475,
-      "endLine": 475
+      "line": 476,
+      "endLine": 476
     },
     {
       "id": "symbol:src/shared/run-soak.ts#evolvingSoakPlayer",
       "name": "evolvingSoakPlayer",
       "kind": "value",
       "file": "src/shared/run-soak.ts",
-      "line": 162,
-      "endLine": 162
+      "line": 163,
+      "endLine": 163
     },
     {
       "id": "symbol:src/shared/run-soak.ts#flagRelicValues",
       "name": "flagRelicValues",
       "kind": "value",
       "file": "src/shared/run-soak.ts",
-      "line": 477,
-      "endLine": 487
+      "line": 478,
+      "endLine": 488
     },
     {
       "id": "symbol:src/shared/run-soak.ts#fuseCordOpening",
       "name": "fuseCordOpening",
       "kind": "value",
       "file": "src/shared/run-soak.ts",
-      "line": 1682,
-      "endLine": 1692
+      "line": 1683,
+      "endLine": 1693
     },
     {
       "id": "symbol:src/shared/run-soak.ts#INFORMED_SOAK_PLAYERS",
       "name": "INFORMED_SOAK_PLAYERS",
       "kind": "value",
       "file": "src/shared/run-soak.ts",
-      "line": 237,
-      "endLine": 246
+      "line": 238,
+      "endLine": 247
     },
     {
       "id": "symbol:src/shared/run-soak.ts#isHeldRankRow",
       "name": "isHeldRankRow",
       "kind": "value",
       "file": "src/shared/run-soak.ts",
-      "line": 271,
-      "endLine": 272
+      "line": 272,
+      "endLine": 273
     },
     {
       "id": "symbol:src/shared/run-soak.ts#planStorePurchase",
       "name": "planStorePurchase",
       "kind": "value",
       "file": "src/shared/run-soak.ts",
-      "line": 338,
-      "endLine": 358
+      "line": 339,
+      "endLine": 359
     },
     {
       "id": "symbol:src/shared/run-soak.ts#SOAK_GOLD_SOURCES",
       "name": "SOAK_GOLD_SOURCES",
       "kind": "value",
       "file": "src/shared/run-soak.ts",
-      "line": 581,
-      "endLine": 581
+      "line": 582,
+      "endLine": 582
     },
     {
       "id": "symbol:src/shared/run-soak.ts#SOAK_INVARIANTS",
       "name": "SOAK_INVARIANTS",
       "kind": "value",
       "file": "src/shared/run-soak.ts",
-      "line": 897,
-      "endLine": 1670
+      "line": 898,
+      "endLine": 1671
     },
     {
       "id": "symbol:src/shared/run-soak.ts#SOAK_PAYBACK_KIND",
       "name": "SOAK_PAYBACK_KIND",
       "kind": "value",
       "file": "src/shared/run-soak.ts",
-      "line": 425,
-      "endLine": 432
+      "line": 426,
+      "endLine": 433
     },
     {
       "id": "symbol:src/shared/run-soak.ts#SOAK_PAYBACK_KIND_FROM_110",
       "name": "SOAK_PAYBACK_KIND_FROM_110",
       "kind": "value",
       "file": "src/shared/run-soak.ts",
-      "line": 437,
-      "endLine": 437
+      "line": 438,
+      "endLine": 438
     },
     {
       "id": "symbol:src/shared/run-soak.ts#SOAK_PLAYERS",
       "name": "SOAK_PLAYERS",
       "kind": "value",
       "file": "src/shared/run-soak.ts",
-      "line": 184,
-      "endLine": 202
+      "line": 185,
+      "endLine": 203
     },
     {
       "id": "symbol:src/shared/run-soak.ts#SOAK_STORE_ARMS",
       "name": "SOAK_STORE_ARMS",
       "kind": "value",
       "file": "src/shared/run-soak.ts",
-      "line": 261,
-      "endLine": 261
+      "line": 262,
+      "endLine": 262
     },
     {
       "id": "symbol:src/shared/run-soak.ts#soakActOf",
       "name": "soakActOf",
       "kind": "value",
       "file": "src/shared/run-soak.ts",
-      "line": 490,
-      "endLine": 491
+      "line": 491,
+      "endLine": 492
     },
     {
       "id": "symbol:src/shared/run-soak.ts#soakArmChooses",
       "name": "soakArmChooses",
       "kind": "value",
       "file": "src/shared/run-soak.ts",
-      "line": 268,
-      "endLine": 268
+      "line": 269,
+      "endLine": 269
     },
     {
       "id": "symbol:src/shared/run-soak.ts#SoakCheck",
       "name": "SoakCheck",
       "kind": "type",
       "file": "src/shared/run-soak.ts",
-      "line": 846,
-      "endLine": 846
+      "line": 847,
+      "endLine": 847
     },
     {
       "id": "symbol:src/shared/run-soak.ts#SoakGoldSource",
       "name": "SoakGoldSource",
       "kind": "type",
       "file": "src/shared/run-soak.ts",
-      "line": 580,
-      "endLine": 580
+      "line": 581,
+      "endLine": 581
     },
     {
       "id": "symbol:src/shared/run-soak.ts#soakInscription",
       "name": "soakInscription",
       "kind": "value",
       "file": "src/shared/run-soak.ts",
-      "line": 373,
-      "endLine": 378
+      "line": 374,
+      "endLine": 379
     },
     {
       "id": "symbol:src/shared/run-soak.ts#SoakMemoryModel",
       "name": "SoakMemoryModel",
       "kind": "interface",
       "file": "src/shared/run-soak.ts",
-      "line": 169,
-      "endLine": 182
+      "line": 170,
+      "endLine": 183
     },
     {
       "id": "symbol:src/shared/run-soak.ts#SoakMemoryReport",
       "name": "SoakMemoryReport",
       "kind": "interface",
       "file": "src/shared/run-soak.ts",
-      "line": 638,
-      "endLine": 656
+      "line": 639,
+      "endLine": 657
     },
     {
       "id": "symbol:src/shared/run-soak.ts#soakPaybackKind",
       "name": "soakPaybackKind",
       "kind": "value",
       "file": "src/shared/run-soak.ts",
-      "line": 438,
-      "endLine": 439
+      "line": 439,
+      "endLine": 440
     },
     {
       "id": "symbol:src/shared/run-soak.ts#SoakPaybackKind",
       "name": "SoakPaybackKind",
       "kind": "type",
       "file": "src/shared/run-soak.ts",
-      "line": 424,
-      "endLine": 424
+      "line": 425,
+      "endLine": 425
     },
     {
       "id": "symbol:src/shared/run-soak.ts#SoakPlayer",
       "name": "SoakPlayer",
       "kind": "interface",
       "file": "src/shared/run-soak.ts",
-      "line": 89,
-      "endLine": 159
+      "line": 90,
+      "endLine": 160
     },
     {
       "id": "symbol:src/shared/run-soak.ts#soakPoolPurchases",
       "name": "soakPoolPurchases",
       "kind": "value",
       "file": "src/shared/run-soak.ts",
-      "line": 398,
-      "endLine": 401
+      "line": 399,
+      "endLine": 402
     },
     {
       "id": "symbol:src/shared/run-soak.ts#soakRelicBans",
       "name": "soakRelicBans",
       "kind": "value",
       "file": "src/shared/run-soak.ts",
-      "line": 212,
-      "endLine": 220
+      "line": 213,
+      "endLine": 221
     },
     {
       "id": "symbol:src/shared/run-soak.ts#soakRelicMeasure",
       "name": "soakRelicMeasure",
       "kind": "value",
       "file": "src/shared/run-soak.ts",
-      "line": 447,
-      "endLine": 450
+      "line": 448,
+      "endLine": 451
     },
     {
       "id": "symbol:src/shared/run-soak.ts#SoakRelicMeasure",
       "name": "SoakRelicMeasure",
       "kind": "type",
       "file": "src/shared/run-soak.ts",
-      "line": 446,
-      "endLine": 446
+      "line": 447,
+      "endLine": 447
     },
     {
       "id": "symbol:src/shared/run-soak.ts#SoakRelicRecord",
       "name": "SoakRelicRecord",
       "kind": "interface",
       "file": "src/shared/run-soak.ts",
-      "line": 612,
-      "endLine": 635
+      "line": 613,
+      "endLine": 636
     },
     {
       "id": "symbol:src/shared/run-soak.ts#SoakRelicValue",
       "name": "SoakRelicValue",
       "kind": "interface",
       "file": "src/shared/run-soak.ts",
-      "line": 453,
-      "endLine": 463
+      "line": 454,
+      "endLine": 464
     },
     {
       "id": "symbol:src/shared/run-soak.ts#soakRun",
       "name": "soakRun",
       "kind": "value",
       "file": "src/shared/run-soak.ts",
-      "line": 1705,
-      "endLine": 2784
+      "line": 1706,
+      "endLine": 2785
     },
     {
       "id": "symbol:src/shared/run-soak.ts#SoakRunReport",
       "name": "SoakRunReport",
       "kind": "interface",
       "file": "src/shared/run-soak.ts",
-      "line": 667,
-      "endLine": 843
+      "line": 668,
+      "endLine": 844
     },
     {
       "id": "symbol:src/shared/run-soak.ts#soakStartingKit",
       "name": "soakStartingKit",
       "kind": "value",
       "file": "src/shared/run-soak.ts",
-      "line": 205,
-      "endLine": 206
+      "line": 206,
+      "endLine": 207
     },
     {
       "id": "symbol:src/shared/run-soak.ts#SoakStopChoiceTally",
       "name": "SoakStopChoiceTally",
       "kind": "interface",
       "file": "src/shared/run-soak.ts",
-      "line": 863,
-      "endLine": 888
+      "line": 864,
+      "endLine": 889
     },
     {
       "id": "symbol:src/shared/run-soak.ts#SoakStopRecord",
       "name": "SoakStopRecord",
       "kind": "interface",
       "file": "src/shared/run-soak.ts",
-      "line": 584,
-      "endLine": 609
+      "line": 585,
+      "endLine": 610
     },
     {
       "id": "symbol:src/shared/run-soak.ts#SoakStoreArm",
       "name": "SoakStoreArm",
       "kind": "type",
       "file": "src/shared/run-soak.ts",
-      "line": 255,
-      "endLine": 255
+      "line": 256,
+      "endLine": 256
     },
     {
       "id": "symbol:src/shared/run-soak.ts#soakSweepTrait",
       "name": "soakSweepTrait",
       "kind": "value",
       "file": "src/shared/run-soak.ts",
-      "line": 365,
-      "endLine": 370
+      "line": 366,
+      "endLine": 371
     },
     {
       "id": "symbol:src/shared/run-soak.ts#SoakViolation",
       "name": "SoakViolation",
       "kind": "interface",
       "file": "src/shared/run-soak.ts",
-      "line": 658,
-      "endLine": 665
+      "line": 659,
+      "endLine": 666
     },
     {
       "id": "symbol:src/shared/run-soak.ts#storeRelicPool",
       "name": "storeRelicPool",
       "kind": "value",
       "file": "src/shared/run-soak.ts",
-      "line": 404,
-      "endLine": 409
+      "line": 405,
+      "endLine": 410
     },
     {
       "id": "symbol:src/shared/run-soak.ts#USELESS_GAIN",
       "name": "USELESS_GAIN",
       "kind": "value",
       "file": "src/shared/run-soak.ts",
-      "line": 476,
-      "endLine": 476
+      "line": 477,
+      "endLine": 477
     },
     {
       "id": "symbol:src/shared/run-store-rules.ts#buyStoreItem",
@@ -98976,32 +99468,32 @@
       "name": "canSetAsideRelic",
       "kind": "value",
       "file": "src/shared/stop-choice-rules.ts",
-      "line": 302,
-      "endLine": 302
+      "line": 309,
+      "endLine": 309
     },
     {
       "id": "symbol:src/shared/stop-choice-rules.ts#drawStopShelf",
       "name": "drawStopShelf",
       "kind": "value",
       "file": "src/shared/stop-choice-rules.ts",
-      "line": 226,
-      "endLine": 226
+      "line": 233,
+      "endLine": 233
     },
     {
       "id": "symbol:src/shared/stop-choice-rules.ts#drawStopShelfRanked",
       "name": "drawStopShelfRanked",
       "kind": "value",
       "file": "src/shared/stop-choice-rules.ts",
-      "line": 247,
-      "endLine": 284
+      "line": 254,
+      "endLine": 291
     },
     {
       "id": "symbol:src/shared/stop-choice-rules.ts#RARITY_WEIGHTS_BY_ACT",
       "name": "RARITY_WEIGHTS_BY_ACT",
       "kind": "value",
       "file": "src/shared/stop-choice-rules.ts",
-      "line": 111,
-      "endLine": 117
+      "line": 115,
+      "endLine": 121
     },
     {
       "id": "symbol:src/shared/stop-choice-rules.ts#RELIC_RARITIES",
@@ -99017,31 +99509,31 @@
       "kind": "value",
       "file": "src/shared/stop-choice-rules.ts",
       "line": 42,
-      "endLine": 99
+      "endLine": 103
     },
     {
       "id": "symbol:src/shared/stop-choice-rules.ts#RELIC_RARITY_FROM_114",
       "name": "RELIC_RARITY_FROM_114",
       "kind": "value",
       "file": "src/shared/stop-choice-rules.ts",
-      "line": 105,
-      "endLine": 105
+      "line": 109,
+      "endLine": 109
     },
     {
       "id": "symbol:src/shared/stop-choice-rules.ts#RELIC_WORKS_WITH",
       "name": "RELIC_WORKS_WITH",
       "kind": "value",
       "file": "src/shared/stop-choice-rules.ts",
-      "line": 132,
-      "endLine": 184
+      "line": 136,
+      "endLine": 191
     },
     {
       "id": "symbol:src/shared/stop-choice-rules.ts#relicRarity",
       "name": "relicRarity",
       "kind": "value",
       "file": "src/shared/stop-choice-rules.ts",
-      "line": 107,
-      "endLine": 108
+      "line": 111,
+      "endLine": 112
     },
     {
       "id": "symbol:src/shared/stop-choice-rules.ts#RelicRarity",
@@ -99056,16 +99548,16 @@
       "name": "relicSellValue",
       "kind": "value",
       "file": "src/shared/stop-choice-rules.ts",
-      "line": 299,
-      "endLine": 299
+      "line": 306,
+      "endLine": 306
     },
     {
       "id": "symbol:src/shared/stop-choice-rules.ts#RelicTag",
       "name": "RelicTag",
       "kind": "type",
       "file": "src/shared/stop-choice-rules.ts",
-      "line": 130,
-      "endLine": 130
+      "line": 134,
+      "endLine": 134
     },
     {
       "id": "symbol:src/shared/stop-choice-rules.ts#STOP_CHOICE_FROM",
@@ -99080,32 +99572,32 @@
       "name": "STOP_REROLL_BASE",
       "kind": "value",
       "file": "src/shared/stop-choice-rules.ts",
-      "line": 291,
-      "endLine": 291
+      "line": 298,
+      "endLine": 298
     },
     {
       "id": "symbol:src/shared/stop-choice-rules.ts#STOP_REROLL_STEP",
       "name": "STOP_REROLL_STEP",
       "kind": "value",
       "file": "src/shared/stop-choice-rules.ts",
-      "line": 292,
-      "endLine": 292
+      "line": 299,
+      "endLine": 299
     },
     {
       "id": "symbol:src/shared/stop-choice-rules.ts#STOP_SHELF_RELICS",
       "name": "STOP_SHELF_RELICS",
       "kind": "value",
       "file": "src/shared/stop-choice-rules.ts",
-      "line": 194,
-      "endLine": 194
+      "line": 201,
+      "endLine": 201
     },
     {
       "id": "symbol:src/shared/stop-choice-rules.ts#stopActForLevel",
       "name": "stopActForLevel",
       "kind": "value",
       "file": "src/shared/stop-choice-rules.ts",
-      "line": 197,
-      "endLine": 200
+      "line": 204,
+      "endLine": 207
     },
     {
       "id": "symbol:src/shared/stop-choice-rules.ts#stopChoice",
@@ -99120,32 +99612,32 @@
       "name": "stopRerollPrice",
       "kind": "value",
       "file": "src/shared/stop-choice-rules.ts",
-      "line": 295,
-      "endLine": 296
+      "line": 302,
+      "endLine": 303
     },
     {
       "id": "symbol:src/shared/stop-choice-rules.ts#StopShelfDraw",
       "name": "StopShelfDraw",
       "kind": "interface",
       "file": "src/shared/stop-choice-rules.ts",
-      "line": 228,
-      "endLine": 244
+      "line": 235,
+      "endLine": 251
     },
     {
       "id": "symbol:src/shared/stop-choice-rules.ts#stopShelfRng",
       "name": "stopShelfRng",
       "kind": "value",
       "file": "src/shared/stop-choice-rules.ts",
-      "line": 287,
-      "endLine": 288
+      "line": 294,
+      "endLine": 295
     },
     {
       "id": "symbol:src/shared/stop-choice-rules.ts#worksWithHeld",
       "name": "worksWithHeld",
       "kind": "value",
       "file": "src/shared/stop-choice-rules.ts",
-      "line": 187,
-      "endLine": 191
+      "line": 194,
+      "endLine": 198
     },
     {
       "id": "symbol:src/shared/storm-glass-rules.ts#applyStormGlass",
@@ -104548,6 +105040,48 @@
       ]
     },
     {
+      "id": "mechanic:inventory.anvil",
+      "mechanicId": "inventory.anvil",
+      "label": "Anvil",
+      "kind": "inventory",
+      "role": "every_second_link_of_an_unbroken_chain_strikes_the_widest_pair_not_turned_since_the_study_off_the_board",
+      "evidence": [
+        {
+          "path": "src/shared/relic-pool-forge.ts",
+          "line": 25
+        },
+        {
+          "path": "src/shared/relic-pool-rules.ts",
+          "line": 12
+        },
+        {
+          "path": "src/shared/board-turn-transition.ts",
+          "line": 1
+        },
+        {
+          "path": "src/shared/board-power-actions.ts",
+          "line": 1
+        },
+        {
+          "path": "src/shared/chain-tier-rules.ts",
+          "line": 1
+        }
+      ],
+      "tests": [
+        {
+          "path": "src/shared/relic-pool-forge.test.ts",
+          "line": 7
+        }
+      ],
+      "enables": [],
+      "blocks": [],
+      "softlockGuards": [
+        "never-the-floors-last-pair",
+        "pairs-leave-together",
+        "nothing-through-the-fold-wall"
+      ]
+    },
+    {
       "id": "mechanic:inventory.bellows",
       "mechanicId": "inventory.bellows",
       "label": "Bellows",
@@ -104564,7 +105098,7 @@
         },
         {
           "path": "src/shared/relic-pool-rules.ts",
-          "line": 55
+          "line": 56
         },
         {
           "path": "src/shared/board-turn-transition.ts",
@@ -104601,7 +105135,7 @@
         },
         {
           "path": "src/shared/relic-pool-rules.ts",
-          "line": 50
+          "line": 51
         },
         {
           "path": "src/shared/flip-tile-transition.ts",
@@ -104747,7 +105281,7 @@
         },
         {
           "path": "src/shared/relic-pool-rules.ts",
-          "line": 19
+          "line": 20
         },
         {
           "path": "src/shared/relic-pool-hooks.ts",
@@ -104858,6 +105392,48 @@
       "softlockGuards": [
         "nonnegative-charge",
         "practice-or-wild-use-gate"
+      ]
+    },
+    {
+      "id": "mechanic:inventory.flint",
+      "mechanicId": "inventory.flint",
+      "label": "Flint",
+      "kind": "inventory",
+      "role": "a_match_whose_pop_takes_no_pair_strikes_the_widest_pair_not_turned_since_the_study_off_the_board",
+      "evidence": [
+        {
+          "path": "src/shared/relic-pool-forge.ts",
+          "line": 23
+        },
+        {
+          "path": "src/shared/relic-pool-rules.ts",
+          "line": 12
+        },
+        {
+          "path": "src/shared/board-turn-transition.ts",
+          "line": 1
+        },
+        {
+          "path": "src/shared/board-power-actions.ts",
+          "line": 1
+        },
+        {
+          "path": "src/shared/chunk-break-rules.ts",
+          "line": 1
+        }
+      ],
+      "tests": [
+        {
+          "path": "src/shared/relic-pool-forge.test.ts",
+          "line": 7
+        }
+      ],
+      "enables": [],
+      "blocks": [],
+      "softlockGuards": [
+        "never-the-floors-last-pair",
+        "pairs-leave-together",
+        "nothing-through-the-fold-wall"
       ]
     },
     {
@@ -105073,7 +105649,7 @@
         },
         {
           "path": "src/shared/relic-pool-rules.ts",
-          "line": 61
+          "line": 62
         },
         {
           "path": "src/shared/miss-bank.ts",
@@ -105105,7 +105681,7 @@
         },
         {
           "path": "src/shared/relic-pool-rules.ts",
-          "line": 54
+          "line": 55
         },
         {
           "path": "src/shared/flip-tile-transition.ts",
@@ -105146,7 +105722,7 @@
         },
         {
           "path": "src/shared/relic-pool-rules.ts",
-          "line": 53
+          "line": 54
         },
         {
           "path": "src/shared/board-turn-transition.ts",
@@ -105412,6 +105988,48 @@
       "blocks": [],
       "softlockGuards": [
         "pairs-leave-together"
+      ]
+    },
+    {
+      "id": "mechanic:inventory.quench_tongs",
+      "mechanicId": "inventory.quench_tongs",
+      "label": "Quench Tongs",
+      "kind": "inventory",
+      "role": "a_match_that_lifts_the_chain_a_rung_strikes_the_widest_pairs_not_turned_since_the_study_off_the_board",
+      "evidence": [
+        {
+          "path": "src/shared/relic-pool-forge.ts",
+          "line": 27
+        },
+        {
+          "path": "src/shared/relic-pool-rules.ts",
+          "line": 12
+        },
+        {
+          "path": "src/shared/board-turn-transition.ts",
+          "line": 1
+        },
+        {
+          "path": "src/shared/board-power-actions.ts",
+          "line": 1
+        },
+        {
+          "path": "src/shared/chain-tier-rules.ts",
+          "line": 1
+        }
+      ],
+      "tests": [
+        {
+          "path": "src/shared/relic-pool-forge.test.ts",
+          "line": 7
+        }
+      ],
+      "enables": [],
+      "blocks": [],
+      "softlockGuards": [
+        "never-the-floors-last-pair",
+        "pairs-leave-together",
+        "nothing-through-the-fold-wall"
       ]
     },
     {
@@ -105966,7 +106584,7 @@
         },
         {
           "path": "src/shared/relic-pool-rules.ts",
-          "line": 63
+          "line": 64
         },
         {
           "path": "src/shared/board-turn-transition.ts",
@@ -107790,8 +108408,11 @@
       "name": "boardFold",
       "readBy": [
         "mechanic:board.fold",
+        "mechanic:inventory.anvil",
+        "mechanic:inventory.flint",
         "mechanic:inventory.gleaners_basket",
         "mechanic:inventory.gravediggers_spade",
+        "mechanic:inventory.quench_tongs",
         "mechanic:inventory.scythe",
         "mechanic:inventory.sickle"
       ],
@@ -107870,7 +108491,9 @@
       "id": "state:chunkPairsThisChain",
       "name": "chunkPairsThisChain",
       "readBy": [
-        "mechanic:board.chain_chunk_fever"
+        "mechanic:board.chain_chunk_fever",
+        "mechanic:inventory.flint",
+        "mechanic:inventory.quench_tongs"
       ],
       "writtenBy": [
         "mechanic:board.chain_chunk_fever"
@@ -107946,8 +108569,10 @@
         "mechanic:economy.gold",
         "mechanic:economy.miss_bank",
         "mechanic:hazard.void_spew",
+        "mechanic:inventory.anvil",
         "mechanic:inventory.bellows",
         "mechanic:inventory.powder_keg",
+        "mechanic:inventory.quench_tongs",
         "mechanic:power.ignition_zone"
       ],
       "writtenBy": [
@@ -108393,9 +109018,12 @@
       "id": "state:holding",
       "name": "holding",
       "readBy": [
+        "mechanic:inventory.anvil",
+        "mechanic:inventory.flint",
         "mechanic:inventory.fuse_cord",
         "mechanic:inventory.gleaners_basket",
         "mechanic:inventory.gravediggers_spade",
+        "mechanic:inventory.quench_tongs",
         "mechanic:inventory.scythe",
         "mechanic:inventory.sickle",
         "mechanic:power.hold"
@@ -109132,22 +109760,28 @@
       "id": "state:relicPoolFloorState",
       "name": "relicPoolFloorState",
       "readBy": [
+        "mechanic:inventory.anvil",
+        "mechanic:inventory.flint",
         "mechanic:inventory.gleaners_basket",
         "mechanic:inventory.gravediggers_spade",
         "mechanic:inventory.kinship_knot",
         "mechanic:inventory.lodestone",
         "mechanic:inventory.pendulum",
+        "mechanic:inventory.quench_tongs",
         "mechanic:inventory.scouts_cord",
         "mechanic:inventory.scythe",
         "mechanic:inventory.sickle",
         "mechanic:inventory.surveyors_chain"
       ],
       "writtenBy": [
+        "mechanic:inventory.anvil",
+        "mechanic:inventory.flint",
         "mechanic:inventory.gleaners_basket",
         "mechanic:inventory.gravediggers_spade",
         "mechanic:inventory.kinship_knot",
         "mechanic:inventory.lodestone",
         "mechanic:inventory.pendulum",
+        "mechanic:inventory.quench_tongs",
         "mechanic:inventory.scouts_cord",
         "mechanic:inventory.scythe",
         "mechanic:inventory.sickle",
@@ -109162,9 +109796,11 @@
         "mechanic:economy.gold",
         "mechanic:economy.miss_bank",
         "mechanic:inventory.almanac",
+        "mechanic:inventory.anvil",
         "mechanic:inventory.bellows",
         "mechanic:inventory.compass_needle",
         "mechanic:inventory.deciding_relics",
+        "mechanic:inventory.flint",
         "mechanic:inventory.fuse_cord",
         "mechanic:inventory.gleaners_basket",
         "mechanic:inventory.gravediggers_spade",
@@ -109175,6 +109811,7 @@
         "mechanic:inventory.pendulum",
         "mechanic:inventory.plumb_line",
         "mechanic:inventory.powder_keg",
+        "mechanic:inventory.quench_tongs",
         "mechanic:inventory.rarity_ranks",
         "mechanic:inventory.relics",
         "mechanic:inventory.scouts_cord",
@@ -109195,9 +109832,11 @@
       ],
       "writtenBy": [
         "mechanic:inventory.almanac",
+        "mechanic:inventory.anvil",
         "mechanic:inventory.bellows",
         "mechanic:inventory.compass_needle",
         "mechanic:inventory.deciding_relics",
+        "mechanic:inventory.flint",
         "mechanic:inventory.fuse_cord",
         "mechanic:inventory.gleaners_basket",
         "mechanic:inventory.gravediggers_spade",
@@ -109208,6 +109847,7 @@
         "mechanic:inventory.pendulum",
         "mechanic:inventory.plumb_line",
         "mechanic:inventory.powder_keg",
+        "mechanic:inventory.quench_tongs",
         "mechanic:inventory.scouts_cord",
         "mechanic:inventory.scythe",
         "mechanic:inventory.sickle",
@@ -109219,7 +109859,9 @@
       "name": "relicUsesThisFloor",
       "readBy": [
         "mechanic:inventory.almanac",
+        "mechanic:inventory.anvil",
         "mechanic:inventory.deciding_relics",
+        "mechanic:inventory.flint",
         "mechanic:inventory.gleaners_basket",
         "mechanic:inventory.gravediggers_spade",
         "mechanic:inventory.jewelers_loupe",
@@ -109227,13 +109869,16 @@
         "mechanic:inventory.lodestone",
         "mechanic:inventory.pendulum",
         "mechanic:inventory.plumb_line",
+        "mechanic:inventory.quench_tongs",
         "mechanic:inventory.scouts_cord",
         "mechanic:inventory.scythe",
         "mechanic:inventory.sickle"
       ],
       "writtenBy": [
         "mechanic:inventory.almanac",
+        "mechanic:inventory.anvil",
         "mechanic:inventory.deciding_relics",
+        "mechanic:inventory.flint",
         "mechanic:inventory.gleaners_basket",
         "mechanic:inventory.gravediggers_spade",
         "mechanic:inventory.jewelers_loupe",
@@ -109241,6 +109886,7 @@
         "mechanic:inventory.lodestone",
         "mechanic:inventory.pendulum",
         "mechanic:inventory.plumb_line",
+        "mechanic:inventory.quench_tongs",
         "mechanic:inventory.scouts_cord",
         "mechanic:inventory.scythe",
         "mechanic:inventory.sickle"
@@ -109306,8 +109952,10 @@
       "name": "runRulesVersion",
       "readBy": [
         "mechanic:inventory.almanac",
+        "mechanic:inventory.anvil",
         "mechanic:inventory.bellows",
         "mechanic:inventory.compass_needle",
+        "mechanic:inventory.flint",
         "mechanic:inventory.fuse_cord",
         "mechanic:inventory.gleaners_basket",
         "mechanic:inventory.gravediggers_spade",
@@ -109318,6 +109966,7 @@
         "mechanic:inventory.pendulum",
         "mechanic:inventory.plumb_line",
         "mechanic:inventory.powder_keg",
+        "mechanic:inventory.quench_tongs",
         "mechanic:inventory.rarity_ranks",
         "mechanic:inventory.relic_bans",
         "mechanic:inventory.scouts_cord",
@@ -109665,12 +110314,15 @@
       "name": "tiles",
       "readBy": [
         "mechanic:inventory.almanac",
+        "mechanic:inventory.anvil",
+        "mechanic:inventory.flint",
         "mechanic:inventory.gleaners_basket",
         "mechanic:inventory.gravediggers_spade",
         "mechanic:inventory.jewelers_loupe",
         "mechanic:inventory.kinship_knot",
         "mechanic:inventory.masons_square",
         "mechanic:inventory.pendulum",
+        "mechanic:inventory.quench_tongs",
         "mechanic:inventory.scythe",
         "mechanic:inventory.sickle",
         "mechanic:inventory.surveyors_chain"
@@ -109766,10 +110418,13 @@
         "mechanic:hazard.skittish_cards",
         "mechanic:hazard.void_spew",
         "mechanic:hazard.warden",
+        "mechanic:inventory.anvil",
         "mechanic:inventory.crucible_charge",
+        "mechanic:inventory.flint",
         "mechanic:inventory.gleaners_basket",
         "mechanic:inventory.gravediggers_spade",
         "mechanic:inventory.meteor_charge",
+        "mechanic:inventory.quench_tongs",
         "mechanic:inventory.scythe",
         "mechanic:inventory.sickle",
         "mechanic:inventory.still_bell_charge",
@@ -110000,8 +110655,10 @@
       "name": "zoneReplaying",
       "readBy": [
         "mechanic:inventory.almanac",
+        "mechanic:inventory.anvil",
         "mechanic:inventory.bellows",
         "mechanic:inventory.compass_needle",
+        "mechanic:inventory.flint",
         "mechanic:inventory.fuse_cord",
         "mechanic:inventory.gleaners_basket",
         "mechanic:inventory.gravediggers_spade",
@@ -110010,6 +110667,7 @@
         "mechanic:inventory.masons_square",
         "mechanic:inventory.pendulum",
         "mechanic:inventory.powder_keg",
+        "mechanic:inventory.quench_tongs",
         "mechanic:inventory.scythe",
         "mechanic:inventory.sickle",
         "mechanic:inventory.surveyors_chain"
@@ -110588,6 +111246,13 @@
       "label": "the cards the first card pairs with lit, and the relic's trigger chip"
     },
     {
+      "id": "displays:mechanic:inventory.anvil->mechanic:feedback.gameplay_hud:the struck pair leaves the board, and the relic’s trigger chip",
+      "source": "mechanic:inventory.anvil",
+      "target": "mechanic:feedback.gameplay_hud",
+      "kind": "displays",
+      "label": "the struck pair leaves the board, and the relic’s trigger chip"
+    },
+    {
       "id": "displays:mechanic:inventory.bellows->mechanic:feedback.gameplay_hud:the cards the afterglow lit, and the relic's trigger chip",
       "source": "mechanic:inventory.bellows",
       "target": "mechanic:feedback.gameplay_hud",
@@ -110621,6 +111286,13 @@
       "target": "mechanic:feedback.gameplay_hud",
       "kind": "displays",
       "label": "each relic firing on the board, sized to what it did: the lit and shown cards, the life given back, the miss forgiven"
+    },
+    {
+      "id": "displays:mechanic:inventory.flint->mechanic:feedback.gameplay_hud:the struck pair leaves the board, and the relic’s trigger chip",
+      "source": "mechanic:inventory.flint",
+      "target": "mechanic:feedback.gameplay_hud",
+      "kind": "displays",
+      "label": "the struck pair leaves the board, and the relic’s trigger chip"
     },
     {
       "id": "displays:mechanic:inventory.fuse_cord->mechanic:feedback.gameplay_hud:the relic's trigger chip with the pairs its rung took",
@@ -110719,6 +111391,13 @@
       "target": "mechanic:feedback.gameplay_hud",
       "kind": "displays",
       "label": "the relic's trigger chip: the pairs its pop took, or the miss it cost"
+    },
+    {
+      "id": "displays:mechanic:inventory.quench_tongs->mechanic:feedback.gameplay_hud:the struck pair leaves the board, and the relic’s trigger chip",
+      "source": "mechanic:inventory.quench_tongs",
+      "target": "mechanic:feedback.gameplay_hud",
+      "kind": "displays",
+      "label": "the struck pair leaves the board, and the relic’s trigger chip"
     },
     {
       "id": "displays:mechanic:inventory.rarity_ranks->mechanic:feedback.gameplay_hud:the shelf's rarity chip and the strength it offers; the inventory names the rarity held",
@@ -111712,6 +112391,18 @@
       "kind": "exports"
     },
     {
+      "id": "exports:src/mechanics/anvil/mechanic.ts->symbol:src/mechanics/anvil/mechanic.ts#default",
+      "source": "file:src/mechanics/anvil/mechanic.ts",
+      "target": "symbol:src/mechanics/anvil/mechanic.ts#default",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/mechanics/anvil/soak.ts->symbol:src/mechanics/anvil/soak.ts#invariants",
+      "source": "file:src/mechanics/anvil/soak.ts",
+      "target": "symbol:src/mechanics/anvil/soak.ts#invariants",
+      "kind": "exports"
+    },
+    {
       "id": "exports:src/mechanics/assemble.ts->symbol:src/mechanics/assemble.ts#assembleList",
       "source": "file:src/mechanics/assemble.ts",
       "target": "symbol:src/mechanics/assemble.ts#assembleList",
@@ -112075,6 +112766,60 @@
       "id": "exports:src/mechanics/flash_pair/mechanic.ts->symbol:src/mechanics/flash_pair/mechanic.ts#default",
       "source": "file:src/mechanics/flash_pair/mechanic.ts",
       "target": "symbol:src/mechanics/flash_pair/mechanic.ts#default",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/mechanics/flint/hall.ts->symbol:src/mechanics/flint/hall.ts#FORGE_FLOOR",
+      "source": "file:src/mechanics/flint/hall.ts",
+      "target": "symbol:src/mechanics/flint/hall.ts#FORGE_FLOOR",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/mechanics/flint/hall.ts->symbol:src/mechanics/flint/hall.ts#forgeStruck",
+      "source": "file:src/mechanics/flint/hall.ts",
+      "target": "symbol:src/mechanics/flint/hall.ts#forgeStruck",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/mechanics/flint/hall.ts->symbol:src/mechanics/flint/hall.ts#rooms",
+      "source": "file:src/mechanics/flint/hall.ts",
+      "target": "symbol:src/mechanics/flint/hall.ts#rooms",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/mechanics/flint/mechanic.ts->symbol:src/mechanics/flint/mechanic.ts#default",
+      "source": "file:src/mechanics/flint/mechanic.ts",
+      "target": "symbol:src/mechanics/flint/mechanic.ts#default",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/mechanics/flint/soak.ts->symbol:src/mechanics/flint/soak.ts#anvilBeat",
+      "source": "file:src/mechanics/flint/soak.ts",
+      "target": "symbol:src/mechanics/flint/soak.ts#anvilBeat",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/mechanics/flint/soak.ts->symbol:src/mechanics/flint/soak.ts#flintBeat",
+      "source": "file:src/mechanics/flint/soak.ts",
+      "target": "symbol:src/mechanics/flint/soak.ts#flintBeat",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/mechanics/flint/soak.ts->symbol:src/mechanics/flint/soak.ts#forgeStrikeCheck",
+      "source": "file:src/mechanics/flint/soak.ts",
+      "target": "symbol:src/mechanics/flint/soak.ts#forgeStrikeCheck",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/mechanics/flint/soak.ts->symbol:src/mechanics/flint/soak.ts#invariants",
+      "source": "file:src/mechanics/flint/soak.ts",
+      "target": "symbol:src/mechanics/flint/soak.ts#invariants",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/mechanics/flint/soak.ts->symbol:src/mechanics/flint/soak.ts#quenchTongsBeat",
+      "source": "file:src/mechanics/flint/soak.ts",
+      "target": "symbol:src/mechanics/flint/soak.ts#quenchTongsBeat",
       "kind": "exports"
     },
     {
@@ -112495,6 +113240,18 @@
       "id": "exports:src/mechanics/powder_keg/soak.ts->symbol:src/mechanics/powder_keg/soak.ts#invariants",
       "source": "file:src/mechanics/powder_keg/soak.ts",
       "target": "symbol:src/mechanics/powder_keg/soak.ts#invariants",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/mechanics/quench_tongs/mechanic.ts->symbol:src/mechanics/quench_tongs/mechanic.ts#default",
+      "source": "file:src/mechanics/quench_tongs/mechanic.ts",
+      "target": "symbol:src/mechanics/quench_tongs/mechanic.ts#default",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/mechanics/quench_tongs/soak.ts->symbol:src/mechanics/quench_tongs/soak.ts#invariants",
+      "source": "file:src/mechanics/quench_tongs/soak.ts",
+      "target": "symbol:src/mechanics/quench_tongs/soak.ts#invariants",
       "kind": "exports"
     },
     {
@@ -137590,6 +138347,108 @@
       "kind": "exports"
     },
     {
+      "id": "exports:src/shared/relic-pool-forge.ts->symbol:src/shared/relic-pool-forge.ts#ANVIL_EVERY",
+      "source": "file:src/shared/relic-pool-forge.ts",
+      "target": "symbol:src/shared/relic-pool-forge.ts#ANVIL_EVERY",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/relic-pool-forge.ts->symbol:src/shared/relic-pool-forge.ts#ANVIL_PER_FLOOR",
+      "source": "file:src/shared/relic-pool-forge.ts",
+      "target": "symbol:src/shared/relic-pool-forge.ts#ANVIL_PER_FLOOR",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/relic-pool-forge.ts->symbol:src/shared/relic-pool-forge.ts#anvilOnBeat",
+      "source": "file:src/shared/relic-pool-forge.ts",
+      "target": "symbol:src/shared/relic-pool-forge.ts#anvilOnBeat",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/relic-pool-forge.ts->symbol:src/shared/relic-pool-forge.ts#chainRungIndex",
+      "source": "file:src/shared/relic-pool-forge.ts",
+      "target": "symbol:src/shared/relic-pool-forge.ts#chainRungIndex",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/relic-pool-forge.ts->symbol:src/shared/relic-pool-forge.ts#FLINT_PER_FLOOR",
+      "source": "file:src/shared/relic-pool-forge.ts",
+      "target": "symbol:src/shared/relic-pool-forge.ts#FLINT_PER_FLOOR",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/relic-pool-forge.ts->symbol:src/shared/relic-pool-forge.ts#flintStrikes",
+      "source": "file:src/shared/relic-pool-forge.ts",
+      "target": "symbol:src/shared/relic-pool-forge.ts#flintStrikes",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/relic-pool-forge.ts->symbol:src/shared/relic-pool-forge.ts#FORGE_POOL_FROM",
+      "source": "file:src/shared/relic-pool-forge.ts",
+      "target": "symbol:src/shared/relic-pool-forge.ts#FORGE_POOL_FROM",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/relic-pool-forge.ts->symbol:src/shared/relic-pool-forge.ts#FORGE_POOL_HOOKS",
+      "source": "file:src/shared/relic-pool-forge.ts",
+      "target": "symbol:src/shared/relic-pool-forge.ts#FORGE_POOL_HOOKS",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/relic-pool-forge.ts->symbol:src/shared/relic-pool-forge.ts#FORGE_POOL_READY",
+      "source": "file:src/shared/relic-pool-forge.ts",
+      "target": "symbol:src/shared/relic-pool-forge.ts#FORGE_POOL_READY",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/relic-pool-forge.ts->symbol:src/shared/relic-pool-forge.ts#FORGE_RELIC_IDS",
+      "source": "file:src/shared/relic-pool-forge.ts",
+      "target": "symbol:src/shared/relic-pool-forge.ts#FORGE_RELIC_IDS",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/relic-pool-forge.ts->symbol:src/shared/relic-pool-forge.ts#forgeOpen",
+      "source": "file:src/shared/relic-pool-forge.ts",
+      "target": "symbol:src/shared/relic-pool-forge.ts#forgeOpen",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/relic-pool-forge.ts->symbol:src/shared/relic-pool-forge.ts#forgePerFloor",
+      "source": "file:src/shared/relic-pool-forge.ts",
+      "target": "symbol:src/shared/relic-pool-forge.ts#forgePerFloor",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/relic-pool-forge.ts->symbol:src/shared/relic-pool-forge.ts#ForgeRelicId",
+      "source": "file:src/shared/relic-pool-forge.ts",
+      "target": "symbol:src/shared/relic-pool-forge.ts#ForgeRelicId",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/relic-pool-forge.ts->symbol:src/shared/relic-pool-forge.ts#forgeTurned",
+      "source": "file:src/shared/relic-pool-forge.ts",
+      "target": "symbol:src/shared/relic-pool-forge.ts#forgeTurned",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/relic-pool-forge.ts->symbol:src/shared/relic-pool-forge.ts#QUENCH_TONGS_EXTRA",
+      "source": "file:src/shared/relic-pool-forge.ts",
+      "target": "symbol:src/shared/relic-pool-forge.ts#QUENCH_TONGS_EXTRA",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/relic-pool-forge.ts->symbol:src/shared/relic-pool-forge.ts#QUENCH_TONGS_PER_FLOOR",
+      "source": "file:src/shared/relic-pool-forge.ts",
+      "target": "symbol:src/shared/relic-pool-forge.ts#QUENCH_TONGS_PER_FLOOR",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/relic-pool-forge.ts->symbol:src/shared/relic-pool-forge.ts#quenchTongsPairs",
+      "source": "file:src/shared/relic-pool-forge.ts",
+      "target": "symbol:src/shared/relic-pool-forge.ts#quenchTongsPairs",
+      "kind": "exports"
+    },
+    {
       "id": "exports:src/shared/relic-pool-harvest.ts->symbol:src/shared/relic-pool-harvest.ts#cellsInLine",
       "source": "file:src/shared/relic-pool-harvest.ts",
       "target": "symbol:src/shared/relic-pool-harvest.ts#cellsInLine",
@@ -144742,6 +145601,13 @@
       "label": "the Almanac is bought at the stop from rules 120, once ready"
     },
     {
+      "id": "grants:mechanic:progression.store_stop->mechanic:inventory.anvil:the Anvil is bought at the stop from rules 127",
+      "source": "mechanic:progression.store_stop",
+      "target": "mechanic:inventory.anvil",
+      "kind": "grants",
+      "label": "the Anvil is bought at the stop from rules 127"
+    },
+    {
       "id": "grants:mechanic:progression.store_stop->mechanic:inventory.bellows:the Bellows is bought at the stop from rules 119, once ready",
       "source": "mechanic:progression.store_stop",
       "target": "mechanic:inventory.bellows",
@@ -144754,6 +145620,13 @@
       "target": "mechanic:inventory.compass_needle",
       "kind": "grants",
       "label": "the Compass Needle is bought at the stop from rules 117"
+    },
+    {
+      "id": "grants:mechanic:progression.store_stop->mechanic:inventory.flint:the Flint is bought at the stop from rules 127",
+      "source": "mechanic:progression.store_stop",
+      "target": "mechanic:inventory.flint",
+      "kind": "grants",
+      "label": "the Flint is bought at the stop from rules 127"
     },
     {
       "id": "grants:mechanic:progression.store_stop->mechanic:inventory.fuse_cord:the Fuse Cord is bought at the stop from rules 119, once ready",
@@ -144824,6 +145697,13 @@
       "target": "mechanic:inventory.powder_keg",
       "kind": "grants",
       "label": "the Powder Keg is bought at the stop from rules 119, once ready, on a streak"
+    },
+    {
+      "id": "grants:mechanic:progression.store_stop->mechanic:inventory.quench_tongs:the Quench Tongs are bought at the stop from rules 127",
+      "source": "mechanic:progression.store_stop",
+      "target": "mechanic:inventory.quench_tongs",
+      "kind": "grants",
+      "label": "the Quench Tongs are bought at the stop from rules 127"
     },
     {
       "id": "grants:mechanic:progression.store_stop->mechanic:inventory.rarity_ranks:a ranked relic is offered at the rarity it was drawn at",
@@ -146110,6 +146990,36 @@
       "kind": "implemented_by"
     },
     {
+      "id": "implemented_by:mechanic:inventory.anvil->file:src/shared/board-power-actions.ts",
+      "source": "mechanic:inventory.anvil",
+      "target": "file:src/shared/board-power-actions.ts",
+      "kind": "implemented_by"
+    },
+    {
+      "id": "implemented_by:mechanic:inventory.anvil->file:src/shared/board-turn-transition.ts",
+      "source": "mechanic:inventory.anvil",
+      "target": "file:src/shared/board-turn-transition.ts",
+      "kind": "implemented_by"
+    },
+    {
+      "id": "implemented_by:mechanic:inventory.anvil->file:src/shared/chain-tier-rules.ts",
+      "source": "mechanic:inventory.anvil",
+      "target": "file:src/shared/chain-tier-rules.ts",
+      "kind": "implemented_by"
+    },
+    {
+      "id": "implemented_by:mechanic:inventory.anvil->file:src/shared/relic-pool-forge.ts",
+      "source": "mechanic:inventory.anvil",
+      "target": "file:src/shared/relic-pool-forge.ts",
+      "kind": "implemented_by"
+    },
+    {
+      "id": "implemented_by:mechanic:inventory.anvil->file:src/shared/relic-pool-rules.ts",
+      "source": "mechanic:inventory.anvil",
+      "target": "file:src/shared/relic-pool-rules.ts",
+      "kind": "implemented_by"
+    },
+    {
       "id": "implemented_by:mechanic:inventory.bellows->file:src/shared/board-turn-transition.ts",
       "source": "mechanic:inventory.bellows",
       "target": "file:src/shared/board-turn-transition.ts",
@@ -146293,6 +147203,36 @@
       "id": "implemented_by:mechanic:inventory.flash_pair_charge->file:src/shared/run-inventory.ts",
       "source": "mechanic:inventory.flash_pair_charge",
       "target": "file:src/shared/run-inventory.ts",
+      "kind": "implemented_by"
+    },
+    {
+      "id": "implemented_by:mechanic:inventory.flint->file:src/shared/board-power-actions.ts",
+      "source": "mechanic:inventory.flint",
+      "target": "file:src/shared/board-power-actions.ts",
+      "kind": "implemented_by"
+    },
+    {
+      "id": "implemented_by:mechanic:inventory.flint->file:src/shared/board-turn-transition.ts",
+      "source": "mechanic:inventory.flint",
+      "target": "file:src/shared/board-turn-transition.ts",
+      "kind": "implemented_by"
+    },
+    {
+      "id": "implemented_by:mechanic:inventory.flint->file:src/shared/chunk-break-rules.ts",
+      "source": "mechanic:inventory.flint",
+      "target": "file:src/shared/chunk-break-rules.ts",
+      "kind": "implemented_by"
+    },
+    {
+      "id": "implemented_by:mechanic:inventory.flint->file:src/shared/relic-pool-forge.ts",
+      "source": "mechanic:inventory.flint",
+      "target": "file:src/shared/relic-pool-forge.ts",
+      "kind": "implemented_by"
+    },
+    {
+      "id": "implemented_by:mechanic:inventory.flint->file:src/shared/relic-pool-rules.ts",
+      "source": "mechanic:inventory.flint",
+      "target": "file:src/shared/relic-pool-rules.ts",
       "kind": "implemented_by"
     },
     {
@@ -146598,6 +147538,36 @@
     {
       "id": "implemented_by:mechanic:inventory.powder_keg->file:src/shared/relic-pool-rules.ts",
       "source": "mechanic:inventory.powder_keg",
+      "target": "file:src/shared/relic-pool-rules.ts",
+      "kind": "implemented_by"
+    },
+    {
+      "id": "implemented_by:mechanic:inventory.quench_tongs->file:src/shared/board-power-actions.ts",
+      "source": "mechanic:inventory.quench_tongs",
+      "target": "file:src/shared/board-power-actions.ts",
+      "kind": "implemented_by"
+    },
+    {
+      "id": "implemented_by:mechanic:inventory.quench_tongs->file:src/shared/board-turn-transition.ts",
+      "source": "mechanic:inventory.quench_tongs",
+      "target": "file:src/shared/board-turn-transition.ts",
+      "kind": "implemented_by"
+    },
+    {
+      "id": "implemented_by:mechanic:inventory.quench_tongs->file:src/shared/chain-tier-rules.ts",
+      "source": "mechanic:inventory.quench_tongs",
+      "target": "file:src/shared/chain-tier-rules.ts",
+      "kind": "implemented_by"
+    },
+    {
+      "id": "implemented_by:mechanic:inventory.quench_tongs->file:src/shared/relic-pool-forge.ts",
+      "source": "mechanic:inventory.quench_tongs",
+      "target": "file:src/shared/relic-pool-forge.ts",
+      "kind": "implemented_by"
+    },
+    {
+      "id": "implemented_by:mechanic:inventory.quench_tongs->file:src/shared/relic-pool-rules.ts",
+      "source": "mechanic:inventory.quench_tongs",
       "target": "file:src/shared/relic-pool-rules.ts",
       "kind": "implemented_by"
     },
@@ -148204,6 +149174,24 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/mechanics/anvil/mechanic.ts->src/mechanics/define.ts",
+      "source": "file:src/mechanics/anvil/mechanic.ts",
+      "target": "file:src/mechanics/define.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/mechanics/anvil/soak.ts->src/mechanics/flint/soak.ts",
+      "source": "file:src/mechanics/anvil/soak.ts",
+      "target": "file:src/mechanics/flint/soak.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/mechanics/anvil/soak.ts->src/shared/run-soak.ts",
+      "source": "file:src/mechanics/anvil/soak.ts",
+      "target": "file:src/shared/run-soak.ts",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/mechanics/assemble.ts->src/mechanics/define.ts",
       "source": "file:src/mechanics/assemble.ts",
       "target": "file:src/mechanics/define.ts",
@@ -148708,6 +149696,60 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/mechanics/flint/hall.ts->src/shared/contracts.ts",
+      "source": "file:src/mechanics/flint/hall.ts",
+      "target": "file:src/shared/contracts.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/mechanics/flint/hall.ts->src/shared/relic-pool-forge.ts",
+      "source": "file:src/mechanics/flint/hall.ts",
+      "target": "file:src/shared/relic-pool-forge.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/mechanics/flint/hall.ts->src/shared/test-hall-kit.ts",
+      "source": "file:src/mechanics/flint/hall.ts",
+      "target": "file:src/shared/test-hall-kit.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/mechanics/flint/hall.ts->src/shared/test-hall-rooms.ts",
+      "source": "file:src/mechanics/flint/hall.ts",
+      "target": "file:src/shared/test-hall-rooms.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/mechanics/flint/mechanic.ts->src/mechanics/define.ts",
+      "source": "file:src/mechanics/flint/mechanic.ts",
+      "target": "file:src/mechanics/define.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/mechanics/flint/soak.ts->src/shared/chain-tier-rules.ts",
+      "source": "file:src/mechanics/flint/soak.ts",
+      "target": "file:src/shared/chain-tier-rules.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/mechanics/flint/soak.ts->src/shared/contracts.ts",
+      "source": "file:src/mechanics/flint/soak.ts",
+      "target": "file:src/shared/contracts.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/mechanics/flint/soak.ts->src/shared/relic-pool-forge.ts",
+      "source": "file:src/mechanics/flint/soak.ts",
+      "target": "file:src/shared/relic-pool-forge.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/mechanics/flint/soak.ts->src/shared/run-soak.ts",
+      "source": "file:src/mechanics/flint/soak.ts",
+      "target": "file:src/shared/run-soak.ts",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/mechanics/floor_clear/mechanic.ts->src/mechanics/define.ts",
       "source": "file:src/mechanics/floor_clear/mechanic.ts",
       "target": "file:src/mechanics/define.ts",
@@ -148975,6 +150017,12 @@
       "id": "imports:src/mechanics/hall-index.ts->src/mechanics/featured_streak/hall.ts",
       "source": "file:src/mechanics/hall-index.ts",
       "target": "file:src/mechanics/featured_streak/hall.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/mechanics/hall-index.ts->src/mechanics/flint/hall.ts",
+      "source": "file:src/mechanics/hall-index.ts",
+      "target": "file:src/mechanics/flint/hall.ts",
       "kind": "imports"
     },
     {
@@ -149260,6 +150308,12 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/mechanics/index.ts->src/mechanics/anvil/mechanic.ts",
+      "source": "file:src/mechanics/index.ts",
+      "target": "file:src/mechanics/anvil/mechanic.ts",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/mechanics/index.ts->src/mechanics/bellows/mechanic.ts",
       "source": "file:src/mechanics/index.ts",
       "target": "file:src/mechanics/bellows/mechanic.ts",
@@ -149431,6 +150485,12 @@
       "id": "imports:src/mechanics/index.ts->src/mechanics/flash_pair/mechanic.ts",
       "source": "file:src/mechanics/index.ts",
       "target": "file:src/mechanics/flash_pair/mechanic.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/mechanics/index.ts->src/mechanics/flint/mechanic.ts",
+      "source": "file:src/mechanics/index.ts",
+      "target": "file:src/mechanics/flint/mechanic.ts",
       "kind": "imports"
     },
     {
@@ -149677,6 +150737,12 @@
       "id": "imports:src/mechanics/index.ts->src/mechanics/powder_keg/mechanic.ts",
       "source": "file:src/mechanics/index.ts",
       "target": "file:src/mechanics/powder_keg/mechanic.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/mechanics/index.ts->src/mechanics/quench_tongs/mechanic.ts",
+      "source": "file:src/mechanics/index.ts",
+      "target": "file:src/mechanics/quench_tongs/mechanic.ts",
       "kind": "imports"
     },
     {
@@ -150430,6 +151496,24 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/mechanics/quench_tongs/mechanic.ts->src/mechanics/define.ts",
+      "source": "file:src/mechanics/quench_tongs/mechanic.ts",
+      "target": "file:src/mechanics/define.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/mechanics/quench_tongs/soak.ts->src/mechanics/flint/soak.ts",
+      "source": "file:src/mechanics/quench_tongs/soak.ts",
+      "target": "file:src/mechanics/flint/soak.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/mechanics/quench_tongs/soak.ts->src/shared/run-soak.ts",
+      "source": "file:src/mechanics/quench_tongs/soak.ts",
+      "target": "file:src/shared/run-soak.ts",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/mechanics/rarity_ranks/mechanic.ts->src/mechanics/define.ts",
       "source": "file:src/mechanics/rarity_ranks/mechanic.ts",
       "target": "file:src/mechanics/define.ts",
@@ -150856,6 +151940,12 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/mechanics/soak-index.ts->src/mechanics/anvil/soak.ts",
+      "source": "file:src/mechanics/soak-index.ts",
+      "target": "file:src/mechanics/anvil/soak.ts",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/mechanics/soak-index.ts->src/mechanics/bellows/soak.ts",
       "source": "file:src/mechanics/soak-index.ts",
       "target": "file:src/mechanics/bellows/soak.ts",
@@ -150865,6 +151955,12 @@
       "id": "imports:src/mechanics/soak-index.ts->src/mechanics/compass_needle/soak.ts",
       "source": "file:src/mechanics/soak-index.ts",
       "target": "file:src/mechanics/compass_needle/soak.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/mechanics/soak-index.ts->src/mechanics/flint/soak.ts",
+      "source": "file:src/mechanics/soak-index.ts",
+      "target": "file:src/mechanics/flint/soak.ts",
       "kind": "imports"
     },
     {
@@ -150919,6 +152015,12 @@
       "id": "imports:src/mechanics/soak-index.ts->src/mechanics/powder_keg/soak.ts",
       "source": "file:src/mechanics/soak-index.ts",
       "target": "file:src/mechanics/powder_keg/soak.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/mechanics/soak-index.ts->src/mechanics/quench_tongs/soak.ts",
+      "source": "file:src/mechanics/soak-index.ts",
+      "target": "file:src/mechanics/quench_tongs/soak.ts",
       "kind": "imports"
     },
     {
@@ -179590,6 +180692,90 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/shared/relic-pool-forge.test.ts->src/shared/chain-tier-rules.ts",
+      "source": "file:src/shared/relic-pool-forge.test.ts",
+      "target": "file:src/shared/chain-tier-rules.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/relic-pool-forge.test.ts->src/shared/contracts.ts",
+      "source": "file:src/shared/relic-pool-forge.test.ts",
+      "target": "file:src/shared/contracts.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/relic-pool-forge.test.ts->src/shared/game.ts",
+      "source": "file:src/shared/relic-pool-forge.test.ts",
+      "target": "file:src/shared/game.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/relic-pool-forge.test.ts->src/shared/relic-pool-forge.ts",
+      "source": "file:src/shared/relic-pool-forge.test.ts",
+      "target": "file:src/shared/relic-pool-forge.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/relic-pool-forge.test.ts->src/shared/relic-pool-harvest.ts",
+      "source": "file:src/shared/relic-pool-forge.test.ts",
+      "target": "file:src/shared/relic-pool-harvest.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/relic-pool-forge.test.ts->src/shared/relic-pool-hooks.ts",
+      "source": "file:src/shared/relic-pool-forge.test.ts",
+      "target": "file:src/shared/relic-pool-hooks.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/relic-pool-forge.test.ts->src/shared/relic-pool-rules.ts",
+      "source": "file:src/shared/relic-pool-forge.test.ts",
+      "target": "file:src/shared/relic-pool-rules.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/relic-pool-forge.test.ts->src/shared/test-hall-kit.ts",
+      "source": "file:src/shared/relic-pool-forge.test.ts",
+      "target": "file:src/shared/test-hall-kit.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/relic-pool-forge.ts->src/shared/chain-tier-rules.ts",
+      "source": "file:src/shared/relic-pool-forge.ts",
+      "target": "file:src/shared/chain-tier-rules.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/relic-pool-forge.ts->src/shared/contracts.ts",
+      "source": "file:src/shared/relic-pool-forge.ts",
+      "target": "file:src/shared/contracts.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/relic-pool-forge.ts->src/shared/relic-pool-harvest.ts",
+      "source": "file:src/shared/relic-pool-forge.ts",
+      "target": "file:src/shared/relic-pool-harvest.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/relic-pool-forge.ts->src/shared/relic-pool-hooks.ts",
+      "source": "file:src/shared/relic-pool-forge.ts",
+      "target": "file:src/shared/relic-pool-hooks.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/relic-pool-forge.ts->src/shared/relic-trigger-log.ts",
+      "source": "file:src/shared/relic-pool-forge.ts",
+      "target": "file:src/shared/relic-trigger-log.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/relic-pool-forge.ts->src/shared/run-number-guards.ts",
+      "source": "file:src/shared/relic-pool-forge.ts",
+      "target": "file:src/shared/run-number-guards.ts",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/shared/relic-pool-harvest.test.ts->src/shared/contracts.ts",
       "source": "file:src/shared/relic-pool-harvest.test.ts",
       "target": "file:src/shared/contracts.ts",
@@ -179950,6 +181136,12 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/shared/relic-pool-rules.test.ts->src/shared/relic-pool-forge.ts",
+      "source": "file:src/shared/relic-pool-rules.test.ts",
+      "target": "file:src/shared/relic-pool-forge.ts",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/shared/relic-pool-rules.test.ts->src/shared/relic-pool-harvest.ts",
       "source": "file:src/shared/relic-pool-rules.test.ts",
       "target": "file:src/shared/relic-pool-harvest.ts",
@@ -180031,6 +181223,12 @@
       "id": "imports:src/shared/relic-pool-rules.ts->src/shared/relic-pool-board.ts",
       "source": "file:src/shared/relic-pool-rules.ts",
       "target": "file:src/shared/relic-pool-board.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/relic-pool-rules.ts->src/shared/relic-pool-forge.ts",
+      "source": "file:src/shared/relic-pool-rules.ts",
+      "target": "file:src/shared/relic-pool-forge.ts",
       "kind": "imports"
     },
     {
@@ -181783,6 +182981,12 @@
       "id": "imports:src/shared/run-soak.ts->src/shared/relic-pool-board.ts",
       "source": "file:src/shared/run-soak.ts",
       "target": "file:src/shared/relic-pool-board.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/run-soak.ts->src/shared/relic-pool-forge.ts",
+      "source": "file:src/shared/run-soak.ts",
+      "target": "file:src/shared/relic-pool-forge.ts",
       "kind": "imports"
     },
     {
@@ -187790,6 +188994,60 @@
       "kind": "reads"
     },
     {
+      "id": "reads:mechanic:inventory.anvil->state:boardFold",
+      "source": "mechanic:inventory.anvil",
+      "target": "state:boardFold",
+      "kind": "reads"
+    },
+    {
+      "id": "reads:mechanic:inventory.anvil->state:currentStreak",
+      "source": "mechanic:inventory.anvil",
+      "target": "state:currentStreak",
+      "kind": "reads"
+    },
+    {
+      "id": "reads:mechanic:inventory.anvil->state:holding",
+      "source": "mechanic:inventory.anvil",
+      "target": "state:holding",
+      "kind": "reads"
+    },
+    {
+      "id": "reads:mechanic:inventory.anvil->state:relicPoolFloorState",
+      "source": "mechanic:inventory.anvil",
+      "target": "state:relicPoolFloorState",
+      "kind": "reads"
+    },
+    {
+      "id": "reads:mechanic:inventory.anvil->state:relics",
+      "source": "mechanic:inventory.anvil",
+      "target": "state:relics",
+      "kind": "reads"
+    },
+    {
+      "id": "reads:mechanic:inventory.anvil->state:relicUsesThisFloor",
+      "source": "mechanic:inventory.anvil",
+      "target": "state:relicUsesThisFloor",
+      "kind": "reads"
+    },
+    {
+      "id": "reads:mechanic:inventory.anvil->state:runRulesVersion",
+      "source": "mechanic:inventory.anvil",
+      "target": "state:runRulesVersion",
+      "kind": "reads"
+    },
+    {
+      "id": "reads:mechanic:inventory.anvil->state:tiles",
+      "source": "mechanic:inventory.anvil",
+      "target": "state:tiles",
+      "kind": "reads"
+    },
+    {
+      "id": "reads:mechanic:inventory.anvil->state:zoneReplaying",
+      "source": "mechanic:inventory.anvil",
+      "target": "state:zoneReplaying",
+      "kind": "reads"
+    },
+    {
       "id": "reads:mechanic:inventory.bellows->state:currentStreak",
       "source": "mechanic:inventory.bellows",
       "target": "state:currentStreak",
@@ -187949,6 +189207,60 @@
       "id": "reads:mechanic:inventory.flash_pair_charge->state:flashPairCharges",
       "source": "mechanic:inventory.flash_pair_charge",
       "target": "state:flashPairCharges",
+      "kind": "reads"
+    },
+    {
+      "id": "reads:mechanic:inventory.flint->state:boardFold",
+      "source": "mechanic:inventory.flint",
+      "target": "state:boardFold",
+      "kind": "reads"
+    },
+    {
+      "id": "reads:mechanic:inventory.flint->state:chunkPairsThisChain",
+      "source": "mechanic:inventory.flint",
+      "target": "state:chunkPairsThisChain",
+      "kind": "reads"
+    },
+    {
+      "id": "reads:mechanic:inventory.flint->state:holding",
+      "source": "mechanic:inventory.flint",
+      "target": "state:holding",
+      "kind": "reads"
+    },
+    {
+      "id": "reads:mechanic:inventory.flint->state:relicPoolFloorState",
+      "source": "mechanic:inventory.flint",
+      "target": "state:relicPoolFloorState",
+      "kind": "reads"
+    },
+    {
+      "id": "reads:mechanic:inventory.flint->state:relics",
+      "source": "mechanic:inventory.flint",
+      "target": "state:relics",
+      "kind": "reads"
+    },
+    {
+      "id": "reads:mechanic:inventory.flint->state:relicUsesThisFloor",
+      "source": "mechanic:inventory.flint",
+      "target": "state:relicUsesThisFloor",
+      "kind": "reads"
+    },
+    {
+      "id": "reads:mechanic:inventory.flint->state:runRulesVersion",
+      "source": "mechanic:inventory.flint",
+      "target": "state:runRulesVersion",
+      "kind": "reads"
+    },
+    {
+      "id": "reads:mechanic:inventory.flint->state:tiles",
+      "source": "mechanic:inventory.flint",
+      "target": "state:tiles",
+      "kind": "reads"
+    },
+    {
+      "id": "reads:mechanic:inventory.flint->state:zoneReplaying",
+      "source": "mechanic:inventory.flint",
+      "target": "state:zoneReplaying",
       "kind": "reads"
     },
     {
@@ -188338,6 +189650,66 @@
     {
       "id": "reads:mechanic:inventory.powder_keg->state:zoneReplaying",
       "source": "mechanic:inventory.powder_keg",
+      "target": "state:zoneReplaying",
+      "kind": "reads"
+    },
+    {
+      "id": "reads:mechanic:inventory.quench_tongs->state:boardFold",
+      "source": "mechanic:inventory.quench_tongs",
+      "target": "state:boardFold",
+      "kind": "reads"
+    },
+    {
+      "id": "reads:mechanic:inventory.quench_tongs->state:chunkPairsThisChain",
+      "source": "mechanic:inventory.quench_tongs",
+      "target": "state:chunkPairsThisChain",
+      "kind": "reads"
+    },
+    {
+      "id": "reads:mechanic:inventory.quench_tongs->state:currentStreak",
+      "source": "mechanic:inventory.quench_tongs",
+      "target": "state:currentStreak",
+      "kind": "reads"
+    },
+    {
+      "id": "reads:mechanic:inventory.quench_tongs->state:holding",
+      "source": "mechanic:inventory.quench_tongs",
+      "target": "state:holding",
+      "kind": "reads"
+    },
+    {
+      "id": "reads:mechanic:inventory.quench_tongs->state:relicPoolFloorState",
+      "source": "mechanic:inventory.quench_tongs",
+      "target": "state:relicPoolFloorState",
+      "kind": "reads"
+    },
+    {
+      "id": "reads:mechanic:inventory.quench_tongs->state:relics",
+      "source": "mechanic:inventory.quench_tongs",
+      "target": "state:relics",
+      "kind": "reads"
+    },
+    {
+      "id": "reads:mechanic:inventory.quench_tongs->state:relicUsesThisFloor",
+      "source": "mechanic:inventory.quench_tongs",
+      "target": "state:relicUsesThisFloor",
+      "kind": "reads"
+    },
+    {
+      "id": "reads:mechanic:inventory.quench_tongs->state:runRulesVersion",
+      "source": "mechanic:inventory.quench_tongs",
+      "target": "state:runRulesVersion",
+      "kind": "reads"
+    },
+    {
+      "id": "reads:mechanic:inventory.quench_tongs->state:tiles",
+      "source": "mechanic:inventory.quench_tongs",
+      "target": "state:tiles",
+      "kind": "reads"
+    },
+    {
+      "id": "reads:mechanic:inventory.quench_tongs->state:zoneReplaying",
+      "source": "mechanic:inventory.quench_tongs",
       "target": "state:zoneReplaying",
       "kind": "reads"
     },
@@ -190285,6 +191657,12 @@
       "kind": "tested_by"
     },
     {
+      "id": "tested_by:mechanic:inventory.anvil->file:src/shared/relic-pool-forge.test.ts",
+      "source": "mechanic:inventory.anvil",
+      "target": "file:src/shared/relic-pool-forge.test.ts",
+      "kind": "tested_by"
+    },
+    {
       "id": "tested_by:mechanic:inventory.bellows->file:src/shared/relic-pool-kindling.test.ts",
       "source": "mechanic:inventory.bellows",
       "target": "file:src/shared/relic-pool-kindling.test.ts",
@@ -190396,6 +191774,12 @@
       "id": "tested_by:mechanic:inventory.flash_pair_charge->file:src/shared/run-inventory.test.ts",
       "source": "mechanic:inventory.flash_pair_charge",
       "target": "file:src/shared/run-inventory.test.ts",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:mechanic:inventory.flint->file:src/shared/relic-pool-forge.test.ts",
+      "source": "mechanic:inventory.flint",
+      "target": "file:src/shared/relic-pool-forge.test.ts",
       "kind": "tested_by"
     },
     {
@@ -190552,6 +191936,12 @@
       "id": "tested_by:mechanic:inventory.powder_keg->file:src/shared/relic-pool-kindling.test.ts",
       "source": "mechanic:inventory.powder_keg",
       "target": "file:src/shared/relic-pool-kindling.test.ts",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:mechanic:inventory.quench_tongs->file:src/shared/relic-pool-forge.test.ts",
+      "source": "mechanic:inventory.quench_tongs",
+      "target": "file:src/shared/relic-pool-forge.test.ts",
       "kind": "tested_by"
     },
     {
@@ -195568,6 +196958,12 @@
       "kind": "tested_by"
     },
     {
+      "id": "tested_by:src/shared/chain-tier-rules.ts->file:src/shared/relic-pool-forge.test.ts",
+      "source": "file:src/shared/chain-tier-rules.ts",
+      "target": "file:src/shared/relic-pool-forge.test.ts",
+      "kind": "tested_by"
+    },
+    {
       "id": "tested_by:src/shared/chain-tier-rules.ts->file:src/shared/relic-pool-risk.test.ts",
       "source": "file:src/shared/chain-tier-rules.ts",
       "target": "file:src/shared/relic-pool-risk.test.ts",
@@ -197089,6 +198485,12 @@
       "id": "tested_by:src/shared/contracts.ts->file:src/shared/relic-pool-board.test.ts",
       "source": "file:src/shared/contracts.ts",
       "target": "file:src/shared/relic-pool-board.test.ts",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:src/shared/contracts.ts->file:src/shared/relic-pool-forge.test.ts",
+      "source": "file:src/shared/contracts.ts",
+      "target": "file:src/shared/relic-pool-forge.test.ts",
       "kind": "tested_by"
     },
     {
@@ -199168,6 +200570,12 @@
       "kind": "tested_by"
     },
     {
+      "id": "tested_by:src/shared/game.ts->file:src/shared/relic-pool-forge.test.ts",
+      "source": "file:src/shared/game.ts",
+      "target": "file:src/shared/relic-pool-forge.test.ts",
+      "kind": "tested_by"
+    },
+    {
       "id": "tested_by:src/shared/game.ts->file:src/shared/relic-pool-harvest.test.ts",
       "source": "file:src/shared/game.ts",
       "target": "file:src/shared/relic-pool-harvest.test.ts",
@@ -200884,6 +202292,24 @@
       "kind": "tested_by"
     },
     {
+      "id": "tested_by:src/shared/relic-pool-forge.ts->file:src/shared/relic-pool-forge.test.ts",
+      "source": "file:src/shared/relic-pool-forge.ts",
+      "target": "file:src/shared/relic-pool-forge.test.ts",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:src/shared/relic-pool-forge.ts->file:src/shared/relic-pool-rules.test.ts",
+      "source": "file:src/shared/relic-pool-forge.ts",
+      "target": "file:src/shared/relic-pool-rules.test.ts",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:src/shared/relic-pool-harvest.ts->file:src/shared/relic-pool-forge.test.ts",
+      "source": "file:src/shared/relic-pool-harvest.ts",
+      "target": "file:src/shared/relic-pool-forge.test.ts",
+      "kind": "tested_by"
+    },
+    {
       "id": "tested_by:src/shared/relic-pool-harvest.ts->file:src/shared/relic-pool-harvest.test.ts",
       "source": "file:src/shared/relic-pool-harvest.ts",
       "target": "file:src/shared/relic-pool-harvest.test.ts",
@@ -200899,6 +202325,12 @@
       "id": "tested_by:src/shared/relic-pool-hooks.ts->file:src/shared/relic-pool-board.test.ts",
       "source": "file:src/shared/relic-pool-hooks.ts",
       "target": "file:src/shared/relic-pool-board.test.ts",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:src/shared/relic-pool-hooks.ts->file:src/shared/relic-pool-forge.test.ts",
+      "source": "file:src/shared/relic-pool-hooks.ts",
+      "target": "file:src/shared/relic-pool-forge.test.ts",
       "kind": "tested_by"
     },
     {
@@ -200989,6 +202421,12 @@
       "id": "tested_by:src/shared/relic-pool-rules.ts->file:src/shared/relic-pool-board.test.ts",
       "source": "file:src/shared/relic-pool-rules.ts",
       "target": "file:src/shared/relic-pool-board.test.ts",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:src/shared/relic-pool-rules.ts->file:src/shared/relic-pool-forge.test.ts",
+      "source": "file:src/shared/relic-pool-rules.ts",
+      "target": "file:src/shared/relic-pool-forge.test.ts",
       "kind": "tested_by"
     },
     {
@@ -202810,6 +204248,12 @@
       "kind": "tested_by"
     },
     {
+      "id": "tested_by:src/shared/test-hall-kit.ts->file:src/shared/relic-pool-forge.test.ts",
+      "source": "file:src/shared/test-hall-kit.ts",
+      "target": "file:src/shared/relic-pool-forge.test.ts",
+      "kind": "tested_by"
+    },
+    {
       "id": "tested_by:src/shared/test-hall-kit.ts->file:src/shared/relic-pool-harvest.test.ts",
       "source": "file:src/shared/test-hall-kit.ts",
       "target": "file:src/shared/relic-pool-harvest.test.ts",
@@ -203882,11 +205326,25 @@
       "label": "a miss after an Inferno combo opens the void"
     },
     {
+      "id": "triggers:mechanic:core.board_turn_resolution->mechanic:inventory.anvil:a match on every second link of an unbroken chain",
+      "source": "mechanic:core.board_turn_resolution",
+      "target": "mechanic:inventory.anvil",
+      "kind": "triggers",
+      "label": "a match on every second link of an unbroken chain"
+    },
+    {
       "id": "triggers:mechanic:core.board_turn_resolution->mechanic:inventory.compass_needle:a turn's first card is turned",
       "source": "mechanic:core.board_turn_resolution",
       "target": "mechanic:inventory.compass_needle",
       "kind": "triggers",
       "label": "a turn's first card is turned"
+    },
+    {
+      "id": "triggers:mechanic:core.board_turn_resolution->mechanic:inventory.flint:a match whose pop takes no other pair",
+      "source": "mechanic:core.board_turn_resolution",
+      "target": "mechanic:inventory.flint",
+      "kind": "triggers",
+      "label": "a match whose pop takes no other pair"
     },
     {
       "id": "triggers:mechanic:core.board_turn_resolution->mechanic:inventory.gleaners_basket:a match of two cards neither turned since the study",
@@ -203915,6 +205373,13 @@
       "target": "mechanic:inventory.masons_square",
       "kind": "triggers",
       "label": "a pair is matched on two rows and two columns"
+    },
+    {
+      "id": "triggers:mechanic:core.board_turn_resolution->mechanic:inventory.quench_tongs:a match that lifts the chain onto a higher rung",
+      "source": "mechanic:core.board_turn_resolution",
+      "target": "mechanic:inventory.quench_tongs",
+      "kind": "triggers",
+      "label": "a match that lifts the chain onto a higher rung"
     },
     {
       "id": "triggers:mechanic:core.board_turn_resolution->mechanic:inventory.scythe:every second match the player makes on a floor",
@@ -204924,6 +206389,30 @@
       "kind": "writes"
     },
     {
+      "id": "writes:mechanic:inventory.anvil->state:relicPoolFloorState",
+      "source": "mechanic:inventory.anvil",
+      "target": "state:relicPoolFloorState",
+      "kind": "writes"
+    },
+    {
+      "id": "writes:mechanic:inventory.anvil->state:relicTriggers",
+      "source": "mechanic:inventory.anvil",
+      "target": "state:relicTriggers",
+      "kind": "writes"
+    },
+    {
+      "id": "writes:mechanic:inventory.anvil->state:relicUsesThisFloor",
+      "source": "mechanic:inventory.anvil",
+      "target": "state:relicUsesThisFloor",
+      "kind": "writes"
+    },
+    {
+      "id": "writes:mechanic:inventory.anvil->state:tileStates",
+      "source": "mechanic:inventory.anvil",
+      "target": "state:tileStates",
+      "kind": "writes"
+    },
+    {
       "id": "writes:mechanic:inventory.bellows->state:lanternLitTileIds",
       "source": "mechanic:inventory.bellows",
       "target": "state:lanternLitTileIds",
@@ -205011,6 +206500,30 @@
       "id": "writes:mechanic:inventory.flash_pair_charge->state:flashPairCharges",
       "source": "mechanic:inventory.flash_pair_charge",
       "target": "state:flashPairCharges",
+      "kind": "writes"
+    },
+    {
+      "id": "writes:mechanic:inventory.flint->state:relicPoolFloorState",
+      "source": "mechanic:inventory.flint",
+      "target": "state:relicPoolFloorState",
+      "kind": "writes"
+    },
+    {
+      "id": "writes:mechanic:inventory.flint->state:relicTriggers",
+      "source": "mechanic:inventory.flint",
+      "target": "state:relicTriggers",
+      "kind": "writes"
+    },
+    {
+      "id": "writes:mechanic:inventory.flint->state:relicUsesThisFloor",
+      "source": "mechanic:inventory.flint",
+      "target": "state:relicUsesThisFloor",
+      "kind": "writes"
+    },
+    {
+      "id": "writes:mechanic:inventory.flint->state:tileStates",
+      "source": "mechanic:inventory.flint",
+      "target": "state:tileStates",
       "kind": "writes"
     },
     {
@@ -205215,6 +206728,30 @@
       "id": "writes:mechanic:inventory.powder_keg->state:relicTriggers",
       "source": "mechanic:inventory.powder_keg",
       "target": "state:relicTriggers",
+      "kind": "writes"
+    },
+    {
+      "id": "writes:mechanic:inventory.quench_tongs->state:relicPoolFloorState",
+      "source": "mechanic:inventory.quench_tongs",
+      "target": "state:relicPoolFloorState",
+      "kind": "writes"
+    },
+    {
+      "id": "writes:mechanic:inventory.quench_tongs->state:relicTriggers",
+      "source": "mechanic:inventory.quench_tongs",
+      "target": "state:relicTriggers",
+      "kind": "writes"
+    },
+    {
+      "id": "writes:mechanic:inventory.quench_tongs->state:relicUsesThisFloor",
+      "source": "mechanic:inventory.quench_tongs",
+      "target": "state:relicUsesThisFloor",
+      "kind": "writes"
+    },
+    {
+      "id": "writes:mechanic:inventory.quench_tongs->state:tileStates",
+      "source": "mechanic:inventory.quench_tongs",
+      "target": "state:tileStates",
       "kind": "writes"
     },
     {
