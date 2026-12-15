@@ -89,6 +89,7 @@ import {
 } from './run-history-log';
 import { SAVE_RECOVERY_COPY } from '../renderer/copy/saveRecoveryNotice';
 import { APP_ERROR_COPY } from '../renderer/copy/appErrorBoundary';
+import { censusTimeout } from '../test/censusTimeout';
 import { normalizeRendererErrorReport } from './desktop-api-boundary';
 import {
     describeThrownValue,
@@ -703,7 +704,7 @@ describe('release checklist', () => {
      * rather than the game's is noise.
      */
     for (const [id, verify] of Object.entries(VERIFIERS)) {
-        it(`proves the "${id}" row is still true`, verify, 180_000);
+        it(`proves the "${id}" row is still true`, verify, censusTimeout(180_000));
     }
 
     it('renders every row into the generated document', () => {

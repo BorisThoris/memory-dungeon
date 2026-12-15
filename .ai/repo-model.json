@@ -9,7 +9,7 @@
     "contentItemCount": 16,
     "mechanicCount": 117,
     "stateFieldCount": 188,
-    "relationshipCount": 16147
+    "relationshipCount": 16149
   },
   "inventory": [
     {
@@ -2704,7 +2704,7 @@
       "path": "docs/system-diagrams/README.md",
       "category": "documentation",
       "bytes": 33564,
-      "sha256": "7f18bc2eb78fda6fb3e6b1b6432346f5c631a8aad22abc36d579f685e9a8ab07"
+      "sha256": "84e4087fc9789bc9233a6f30c4ab678999eade90ad164f0bebcc8297a2735e72"
     },
     {
       "path": "docs/THESIS_THE_ADDICTIVE_LOOP.md",
@@ -19773,8 +19773,8 @@
     {
       "path": "src/shared/release-checklist.test.ts",
       "category": "test",
-      "bytes": 41381,
-      "sha256": "f924c80687c32d24ba21d689aeb80d78edded3ea8a09a8e53140bb023f4322cb"
+      "bytes": 41451,
+      "sha256": "7696fe38986ba44ed634f38c6209bdfb70cc6798f97303b7efbd8487997460a2"
     },
     {
       "path": "src/shared/release-checklist.ts",
@@ -52331,7 +52331,7 @@
       "path": "src/shared/release-checklist.test.ts",
       "layer": "shared",
       "role": "test",
-      "lineCount": 718,
+      "lineCount": 719,
       "imports": [
         "file:src/main/crash-log.ts",
         "file:src/main/save-recovery.ts",
@@ -52367,7 +52367,8 @@
         "file:src/shared/social-play-scope.ts",
         "file:src/shared/steam-achievement-api-names.ts",
         "file:src/shared/test/game-fixtures.ts",
-        "file:src/shared/tile-trait-marks.ts"
+        "file:src/shared/tile-trait-marks.ts",
+        "file:src/test/censusTimeout.ts"
       ],
       "exports": [],
       "testedBy": []
@@ -57935,6 +57936,7 @@
         "file:src/shared/cascade-balance-simulation.test.ts",
         "file:src/shared/gate-changed.test.ts",
         "file:src/shared/i18n-rules-isolation.test.ts",
+        "file:src/shared/release-checklist.test.ts",
         "file:src/shared/run-soak-relics.test.ts",
         "file:src/shared/run-soak.test.ts",
         "file:src/shared/sim-endless-health.test.ts",
@@ -180284,6 +180286,12 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/shared/release-checklist.test.ts->src/test/censusTimeout.ts",
+      "source": "file:src/shared/release-checklist.test.ts",
+      "target": "file:src/test/censusTimeout.ts",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/shared/relic-ban-rules.test.ts->src/shared/contracts.ts",
       "source": "file:src/shared/relic-ban-rules.test.ts",
       "target": "file:src/shared/contracts.ts",
@@ -205253,6 +205261,12 @@
       "id": "tested_by:src/test/censusTimeout.ts->file:src/shared/i18n-rules-isolation.test.ts",
       "source": "file:src/test/censusTimeout.ts",
       "target": "file:src/shared/i18n-rules-isolation.test.ts",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:src/test/censusTimeout.ts->file:src/shared/release-checklist.test.ts",
+      "source": "file:src/test/censusTimeout.ts",
+      "target": "file:src/shared/release-checklist.test.ts",
       "kind": "tested_by"
     },
     {
