@@ -9,7 +9,7 @@
     "contentItemCount": 16,
     "mechanicCount": 114,
     "stateFieldCount": 188,
-    "relationshipCount": 15992
+    "relationshipCount": 15993
   },
   "inventory": [
     {
@@ -2698,7 +2698,7 @@
       "path": "docs/system-diagrams/README.md",
       "category": "documentation",
       "bytes": 33564,
-      "sha256": "13d646ebb108e40ad61a4234202c8a9e9da60e3de9bba6e06e97f2b15d5b51b9"
+      "sha256": "e1f97b52ff6fe7ca5e9cd560cc5e5a9e374053e6f28e74334005422042929cf3"
     },
     {
       "path": "docs/THESIS_THE_ADDICTIVE_LOOP.md",
@@ -12825,8 +12825,8 @@
     {
       "path": "src/renderer/components/ChooseYourPathScreen.module.css",
       "category": "source",
-      "bytes": 26660,
-      "sha256": "4b4f9f8e29ffa4b031ab68fe15e4f429931e65151917c2d67c91e2cd3ed3a586"
+      "bytes": 33012,
+      "sha256": "5f1c8c02cfd8a9412b97d7acc1fffef434813d6513fe2d376dc20e1df378f828"
     },
     {
       "path": "src/renderer/components/ChooseYourPathScreen.test.tsx",
@@ -12837,8 +12837,8 @@
     {
       "path": "src/renderer/components/ChooseYourPathScreen.tsx",
       "category": "source",
-      "bytes": 44792,
-      "sha256": "1c8ef31f6b6026e5dd0b6bb926892eda428987fcc5d3d3780965163b577ce0d1"
+      "bytes": 46467,
+      "sha256": "c57ea09a0521d7ac5d0fd18585e04e92fea870d0090881dd64a643d66211e0a2"
     },
     {
       "path": "src/renderer/components/CodexScreen.module.css",
@@ -30131,7 +30131,7 @@
       "path": "src/renderer/components/ChooseYourPathScreen.tsx",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 795,
+      "lineCount": 815,
       "imports": [
         "file:src/renderer/assets/ui/index.ts",
         "file:src/renderer/assets/ui/modeArt.ts",
@@ -30146,6 +30146,7 @@
         "file:src/renderer/copy/passAndPlay.ts",
         "file:src/renderer/copy/screenCopy.ts",
         "file:src/renderer/hooks/useEscapeLeaves.ts",
+        "file:src/renderer/hooks/useMediaQuery.ts",
         "file:src/renderer/store/useAppStore.ts",
         "file:src/shared/challenge-progression.ts",
         "file:src/shared/classic-run-setup.ts",
@@ -63856,8 +63857,8 @@
       "name": "default",
       "kind": "ExportAssignment",
       "file": "src/renderer/components/ChooseYourPathScreen.tsx",
-      "line": 794,
-      "endLine": 794
+      "line": 814,
+      "endLine": 814
     },
     {
       "id": "symbol:src/renderer/components/CodexScreen.tsx#default",
@@ -107141,7 +107142,7 @@
         },
         {
           "path": "src/renderer/components/ChooseYourPathScreen.tsx",
-          "line": 694
+          "line": 184
         },
         {
           "path": "src/renderer/components/GameScreen.tsx",
@@ -153883,6 +153884,12 @@
       "id": "imports:src/renderer/components/ChooseYourPathScreen.tsx->src/renderer/hooks/useEscapeLeaves.ts",
       "source": "file:src/renderer/components/ChooseYourPathScreen.tsx",
       "target": "file:src/renderer/hooks/useEscapeLeaves.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/ChooseYourPathScreen.tsx->src/renderer/hooks/useMediaQuery.ts",
+      "source": "file:src/renderer/components/ChooseYourPathScreen.tsx",
+      "target": "file:src/renderer/hooks/useMediaQuery.ts",
       "kind": "imports"
     },
     {

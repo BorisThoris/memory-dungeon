@@ -40,6 +40,7 @@ import { DAILY_SEED_COPY } from '../copy/dailySeedCopy';
 import { DailyBoard } from './DailyBoard';
 import { STARTING_KITS } from '../../shared/starting-kit-rules';
 import StoreRelicArt from './StoreRelicArt';
+import { useMediaQuery } from '../hooks/useMediaQuery';
 import { getActiveContentLock, isStartingKitInBuild } from '../../shared/content-lock-state';
 import { DEMO_LOCK_COPY } from '../copy/fullGameLedgerCopy';
 
@@ -55,6 +56,9 @@ import { DEMO_LOCK_COPY } from '../copy/fullGameLedgerCopy';
 const NUMERALS = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'XIII'] as const;
 
 const numeral = (index: number): string => NUMERALS[index] ?? String(index + 1);
+
+/** Where the setup sheet's kits are a row of their art: a phone, or a window as short as a phone held sideways (the CSS's own breakpoints). */
+const KIT_TILES_QUERY = '(max-width: 560px), (max-height: 480px)';
 
 const BackChevron = (): ReactElement => (
     <svg aria-hidden="true" className={styles.chevron} fill="none" viewBox="0 0 24 24">
@@ -175,6 +179,12 @@ const ChooseYourPathScreen = (): ReactElement => {
     }, [browseModes, group, query]);
     const gateRows = useMemo(() => getChallengeModeGateRows(saveData), [saveData]);
     const bestDepthOpened = normalizeDescentRecord(saveData.playerStats?.descent).bestDepth;
+    /*
+     * The setup sheet's kits as a row of their art rather than a list: on a phone or a short window, where
+     * six rows of art and words are taller than the sheet, and wherever the Depths add their group, which
+     * left no room for the list even on the Deck. The chosen kit is then named under the row.
+     */
+    const kitTiles = useMediaQuery(KIT_TILES_QUERY) || bestDepthOpened > 0;
     // The ban list (`relic-ban-rules.ts`) the run will keep: the profile's, held to the current rules.
     const relicBansHeld = legalRelicBans(saveData.relicBans, GAME_RULES_VERSION).length;
     // The build's content lock (`content-lock.ts`): the demo opens fewer kits, holds back relics and closes Today's descent.
@@ -654,9 +664,9 @@ const ChooseYourPathScreen = (): ReactElement => {
                     wide
                 >
                     <div className={styles.setupGroups}>
-                        <fieldset className={styles.setupGroup}>
+                        <fieldset className={styles.setupGroup} data-group="camp">
                             <legend className={styles.setupLegend}>{CLASSIC_SETUP_COPY.campLabel}</legend>
-                            <p className={styles.setupHint}>{CLASSIC_SETUP_COPY.campHint}</p>
+                            <p className={styles.setupHint} data-hint="camp">{CLASSIC_SETUP_COPY.campHint}</p>
                             <select aria-label={CLASSIC_SETUP_COPY.campLabel} value={setup.campPreference ?? 'default'}
                                 onChange={event => setSetup({ ...setup, campPreference: event.target.value === 'default' ? undefined : event.target.value as 'survive' | 'study' | 'score' | 'evolve' })}>
                                 <option value="default">{CLASSIC_SETUP_COPY.campDefault}</option>
@@ -668,16 +678,16 @@ const ChooseYourPathScreen = (): ReactElement => {
                             </select>
                         </fieldset>
                         {/* Starting kits (`starting-kit-rules.ts`): each swaps the start, none adds to it; all open. */}
-                        <fieldset className={styles.setupGroup} data-testid="setup-kits">
+                        <fieldset className={styles.setupGroup} data-group="kits" data-kits={kitTiles ? 'tiles' : 'list'} data-testid="setup-kits">
                             <legend className={styles.setupLegend}>{CLASSIC_SETUP_COPY.kitLabel}</legend>
-                            <p className={styles.setupHint}>{CLASSIC_SETUP_COPY.kitHint}</p>
+                            <p className={styles.setupHint} data-hint="kit">{CLASSIC_SETUP_COPY.kitHint}</p>
                             {contentLock.startingKitIds !== null ? <p className={styles.setupHint} data-testid="setup-kits-demo">{DEMO_LOCK_COPY.kitHint()}</p> : null}
                             <div className={styles.kitOptions} role="radiogroup" aria-label={CLASSIC_SETUP_COPY.kitLabel}>
                                 {[null, ...STARTING_KITS].map((kit) => {
                                     // A kit the build does not open (the demo) stays on the sheet, unpickable and labelled.
                                     const kitLocked = kit !== null && !isStartingKitInBuild(kit.id, contentLock);
                                     return (
-                                    <label className={styles.kitOption} data-locked={kitLocked ? 'true' : undefined} data-selected={(setup.kit ?? null) === (kit?.id ?? null) ? 'true' : 'false'} data-testid={`setup-kit-${kit?.id ?? 'none'}`} key={kit?.id ?? 'none'}>
+                                    <label className={styles.kitOption} data-locked={kitLocked ? 'true' : undefined} data-selected={(setup.kit ?? null) === (kit?.id ?? null) ? 'true' : 'false'} data-testid={`setup-kit-${kit?.id ?? 'none'}`} key={kit?.id ?? 'none'} title={kit ? kit.title : CLASSIC_SETUP_COPY.kitNone}>
                                         <input checked={(setup.kit ?? null) === (kit?.id ?? null)} disabled={kitLocked} name="starting-kit" type="radio"
                                             onChange={() => setSetup(kit ? { ...setup, kit: kit.id } : (({ kit: _kit, ...rest }) => rest)(setup))} />
                                         {kit ? <StoreRelicArt id={kit.art} rarity="common" size="rail" /> : <span aria-hidden="true" className={styles.kitNoArt} />}
@@ -690,10 +700,20 @@ const ChooseYourPathScreen = (): ReactElement => {
                                     );
                                 })}
                             </div>
+                            {/* The chosen kit in words, where the kits are a row of art (`kitTiles`); the list says every kit's own. */}
+                            {kitTiles ? (() => {
+                                const chosen = STARTING_KITS.find((kit) => kit.id === setup.kit) ?? null;
+                                return (
+                                    <p className={styles.kitChosen} data-testid="setup-kit-chosen">
+                                        <strong>{chosen ? chosen.title : CLASSIC_SETUP_COPY.kitNone}</strong>
+                                        <span>{chosen ? chosen.body : CLASSIC_SETUP_COPY.kitNoneBody}</span>
+                                    </p>
+                                );
+                            })() : null}
                         </fieldset>
                         {/* The Depths (`depth-rules.ts`, DGE-025): shown once the Warden has fallen. */}
                         {bestDepthOpened > 0 ? (
-                            <fieldset className={styles.setupGroup}>
+                            <fieldset className={styles.setupGroup} data-group="depth">
                                 <legend className={styles.setupLegend}>{CLASSIC_SETUP_COPY.depthLabel}</legend>
                                 <p className={styles.setupHint}>{CLASSIC_SETUP_COPY.depthHint}</p>
                                 <p aria-label={CLASSIC_SETUP_COPY.depthLadder(bestDepthOpened, MAX_DEPTH)} aria-valuemax={MAX_DEPTH} aria-valuemin={0} aria-valuenow={bestDepthOpened}
@@ -709,9 +729,9 @@ const ChooseYourPathScreen = (): ReactElement => {
                                 </select>
                             </fieldset>
                         ) : null}
-                        <fieldset className={styles.setupGroup}>
+                        <fieldset className={styles.setupGroup} data-group="vows">
                             <legend className={styles.setupLegend}>{CLASSIC_SETUP_COPY.vowsLabel}</legend>
-                            <p className={styles.setupHint}>{CLASSIC_SETUP_COPY.vowsHint}</p>
+                            <p className={styles.setupHint} data-hint="vows">{CLASSIC_SETUP_COPY.vowsHint}</p>
                             {([
                                 ['scholar', CLASSIC_SETUP_COPY.scholarLabel],
                                 ['pin_vow', CLASSIC_SETUP_COPY.pinVowLabel]
@@ -735,7 +755,7 @@ const ChooseYourPathScreen = (): ReactElement => {
                             ))}
                         </fieldset>
 
-                        <fieldset className={styles.setupGroup}>
+                        <fieldset className={styles.setupGroup} data-group="pacing">
                             <legend className={styles.setupLegend}>{CLASSIC_SETUP_COPY.pacingLabel}</legend>
                             <p className={styles.setupHint} data-testid="setup-pacing-hint">{CLASSIC_SETUP_COPY.pacingHint}</p>
                             <label className={styles.setupRow}>
