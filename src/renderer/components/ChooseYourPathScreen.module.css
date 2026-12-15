@@ -662,14 +662,21 @@
 }
 
 /* ---- entry II: today's descent, the day's seed (`daily-seed.ts`) --------------------- */
+/*
+ * The date (or the counted result) sits under the title, beside the button, rather than between them on
+ * one line: four things in a row ran out of width on a desktop and a tablet (the 3vh title is widest there)
+ * and the nowrap date was painted over the title. Under the title it wraps in its own column instead, and
+ * the button spans both lines, so the entry is no taller than the button was.
+ */
 .dailySeed {
     display: grid;
-    grid-template-columns: 2.2rem auto minmax(0.75rem, 1fr) auto;
+    grid-template-columns: 2.2rem minmax(0, 1fr) auto;
     grid-template-areas:
-        'numeral title note play'
-        '. description description description';
+        'numeral title play'
+        '. note play'
+        '. description description';
     align-items: center;
-    gap: 0.15rem 0.7rem;
+    gap: 0 0.7rem;
     min-height: var(--margin-touch);
     padding: clamp(0.35rem, 1vh, 0.6rem) 0.25rem;
     border-bottom: 1px solid var(--margin-rule);
@@ -677,10 +684,21 @@
 
 .dailySeed .numeral {
     grid-area: numeral;
+    align-self: end;
+}
+
+.dailySeed .entryTitle {
+    align-self: end;
+    margin: 0;
+    min-width: 0;
+    line-height: 1.15;
+    white-space: normal;
 }
 
 .dailySeed .entryNote {
-    justify-self: end;
+    align-self: start;
+    min-width: 0;
+    white-space: normal;
 }
 
 .dailySeed .word {
@@ -689,6 +707,7 @@
 
 .dailySeed .entryDescription {
     max-width: 34rem;
+    margin-top: 0.2rem;
 }
 
 .dailySeed .dailyBoard {
@@ -707,17 +726,17 @@
 }
 
 @media (max-width: 560px) {
+    /* The button at its own width: at 9.5rem it took the title's line and the title broke in two. */
+    .dailySeed .wordGold {
+        min-width: 0;
+    }
+
     .dailySeed {
         grid-template-columns: 2.2rem minmax(0, 1fr) auto;
         grid-template-areas:
             'numeral title play'
             '. note note'
             '. description description';
-    }
-
-    .dailySeed .entryNote {
-        justify-self: start;
-        white-space: normal;
     }
 }
 
@@ -801,23 +820,70 @@
 }
 
 /* The setup sheet: the retired preset cards, asked once as choices about this run. Two ruled
-   columns of rows, each row a hairline box that fills gold when the vow is taken. */
+   columns of rows, each row a hairline box that fills gold when the vow is taken.
+
+   The starting kits (2026-12-11) are the tallest group by far. Laid out in the page's order (camp
+   and kits side by side, vows and pacing under them) the column beside the kits stood empty under
+   the camp picker and the body scrolled at every desktop size. The kits now hold the right-hand
+   column and camp, vows and pacing stack on the left; the two columns come out about level. Once
+   the Warden has fallen the Depths join, the kits become a row of art (`kitTiles`) and the Depths
+   sit under them, beside pacing (below). */
 .setupGroups {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
-    gap: 0.5rem 2rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+        'camp kits'
+        'vows kits'
+        'pacing kits';
+    align-items: start;
+    gap: 0.85rem 2rem;
     min-height: 0;
 }
 
+.setupGroups > .setupGroup[data-group='camp'] { grid-area: camp; }
+.setupGroups > .setupGroup[data-group='kits'] { grid-area: kits; }
+.setupGroups > .setupGroup[data-group='depth'] { grid-area: depth; }
+.setupGroups > .setupGroup[data-group='vows'] { grid-area: vows; }
+.setupGroups > .setupGroup[data-group='pacing'] { grid-area: pacing; }
+
+/* With the kits as a row of art (the Depths are open) they are short: the Depths start under them, beside pacing, rather than at the foot of the column. */
+@media (min-width: 561px) and (min-height: 481px) {
+    .setupGroups:has([data-kits='tiles']) {
+        grid-template-areas:
+            'camp kits'
+            'vows kits'
+            'pacing depth';
+    }
+}
+
+/* The lines about the shelf (held back, banned) run under both columns. */
+.setupGroups > p {
+    grid-column: 1 / -1;
+}
+
+/* A phone: one column, in the page's order. */
+@media (max-width: 560px) {
+    .setupGroups {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas: 'camp' 'kits' 'depth' 'vows' 'pacing';
+        gap: 0.5rem;
+    }
+}
+
 /*
- * A phone held sideways: two 16rem columns stacked Pacing under the camp picker and ran Wild and
- * "Do not record this run" 81px past a 210px body, which scrolled. Three narrower columns - camp,
- * vows, pacing - leave each group its own height, and the tallest (pacing) is about 170px.
+ * A phone held sideways: three narrow columns - camp over vows, the kits, pacing - so each group
+ * keeps its own height in a body of about 210px. (Two 16rem columns once stacked Pacing under the
+ * camp picker and ran Wild and "Do not record this run" 81px past the body, which scrolled.)
  */
 @media (max-height: 480px) and (orientation: landscape) {
     .setupGroups {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 0.5rem 1.25rem;
+        /* Pacing the widest: its hint and the Wild row are the longest lines, and its column is the tallest. */
+        grid-template-columns: minmax(0, 0.8fr) minmax(0, 0.8fr) minmax(0, 1.4fr);
+        grid-template-areas:
+            'camp kits pacing'
+            'vows kits pacing'
+            'depth kits pacing';
+        gap: 0.4rem 1.25rem;
     }
 }
 
@@ -861,10 +927,16 @@
     align-items: center;
     gap: 0.6rem;
     min-height: var(--margin-touch);
-    padding: 0.25rem 0.1rem;
+    padding: 0.2rem 0.1rem;
     border-bottom: 1px solid var(--margin-hairline-soft);
     color: var(--margin-paper-soft);
     cursor: pointer;
+}
+
+/* The art at a row's height rather than the store rail's: six rows of the rail's 3.4rem frames were most of the sheet. */
+.kitOption > span[data-size] {
+    width: 2.6rem;
+    height: 2.6rem;
 }
 
 .kitOption[data-selected='true'] strong {
@@ -884,8 +956,8 @@
 }
 
 .kitNoArt {
-    width: 2.25rem;
-    height: 2.25rem;
+    width: 2.6rem;
+    height: 2.6rem;
 }
 
 .kitText {
@@ -896,6 +968,123 @@
 }
 
 .kitText span {
+    color: var(--margin-paper-dim);
+}
+
+/*
+ * A phone or a short window gives up the hints that restate their group: the camp's reward rule
+ * (the picker's options say what each policy buys), "Extra restrictions." over the vows (each vow
+ * says its restriction) and the kits' trade rule (the chosen kit's words, under the row of kits
+ * there, say what it gives up). The pacing hint stays everywhere: it is the way to the assists.
+ */
+@media (max-width: 560px), (max-height: 480px) {
+    .setupHint[data-hint='camp'],
+    .setupHint[data-hint='vows'],
+    .setupHint[data-hint='kit'] {
+        display: none;
+    }
+}
+
+@media (max-height: 480px) {
+    .setupHint {
+        margin-top: 0.25rem;
+    }
+
+    .setupLegend {
+        padding-bottom: 0.2rem;
+    }
+}
+
+/*
+ * The kits as a row of their art (`kitTiles` in the component: a phone, a short window, or a sheet
+ * that also holds the Depths): the six kit rows, about 70px each, are taller than the sheet's body
+ * there, so each kit is a 44px target of its art and the one picked is named under the row. Each
+ * kit's title and words stay in its radio's label for a screen reader (and its title on hover),
+ * only out of sight; a kit the demo does not open is dimmed as before.
+ */
+.setupGroup[data-kits='tiles'] .kitOptions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    padding-top: 0.35rem;
+}
+
+.setupGroup[data-kits='tiles'] .kitOption {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: var(--margin-touch);
+    min-width: var(--margin-touch);
+    height: var(--margin-touch);
+    min-height: var(--margin-touch);
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: 4px;
+}
+
+.setupGroup[data-kits='tiles'] .kitOption[data-selected='true'] {
+    border-color: var(--margin-gold);
+    background: color-mix(in srgb, var(--margin-gold) 12%, transparent);
+}
+
+.setupGroup[data-kits='tiles'] .kitOption:has(input:focus-visible) {
+    outline: 2px solid var(--margin-gold);
+    outline-offset: 2px;
+}
+
+.setupGroup[data-kits='tiles'] .kitOption input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.setupGroup[data-kits='tiles'] .kitOption > span[data-size] {
+    width: 2.4rem;
+    height: 2.4rem;
+}
+
+.setupGroup[data-kits='tiles'] .kitOption .kitNoArt {
+    width: 2.4rem;
+    height: 2.4rem;
+    border: 1px dashed color-mix(in srgb, var(--margin-paper) 35%, transparent);
+    border-radius: 0.35rem;
+}
+
+.setupGroup[data-kits='tiles'] .kitOption .kitText {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* One flowing line or two: the name, then what it trades. Two lines held open, so picking a longer kit does not move the groups under it. */
+.setupGroup[data-kits='tiles'] .kitChosen {
+    display: block;
+    min-height: calc(2 * 1.3em);
+    margin: 0.35rem 0 0;
+    font-size: 0.86rem;
+    line-height: 1.3;
+}
+
+.setupGroup[data-kits='tiles'] .kitChosen strong {
+    margin-right: 0.4em;
+    color: var(--margin-gold);
+}
+
+/* A box of its own: a long trade goes under the name whole rather than wrapping back beneath it. */
+.setupGroup[data-kits='tiles'] .kitChosen span {
+    display: inline-block;
     color: var(--margin-paper-dim);
 }
 
@@ -1047,7 +1236,8 @@
     .launchTitle { font-size: 1.6rem; }
     .launchActions { gap: 0.4rem; }
     .word { padding-inline: 0.65rem; }
-    .sharedRun { grid-template-columns: 1.5rem auto minmax(0, 1fr); grid-template-areas: 'numeral title title' 'field field play' 'error error error'; }
+    /* The shared run on one line: its field and Play under the title cost a 44px row the page does not have. */
+    .sharedRun { grid-template-columns: 1.5rem auto minmax(6rem, 1fr) auto; grid-template-areas: 'numeral title field play' 'error error error error'; }
 }
 
 /*
