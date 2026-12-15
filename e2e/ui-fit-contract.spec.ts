@@ -398,7 +398,9 @@ test.describe('UI fit contract', () => {
     });
 
     test('optional play options fit every window', async ({ page }) => {
-        test.setTimeout(300_000);
+        // Six cold boots, like the mode detail and setup sheets beside it (420 s): on the VM at load 40-50 a boot took
+        // 50-65 s (2026-12-15) and 300 s ran out at the sixth window's menu, before a single fit reading had failed.
+        test.setTimeout(420_000);
         const save = buildVisualSaveJson(true);
         await atEverySize(page, 'play options', async () => {
             await gotoWithSave(page, save);
