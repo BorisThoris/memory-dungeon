@@ -1371,8 +1371,8 @@
     {
       "path": "docs/product/COMPETITOR_REFRESH_2026-12-15.md",
       "category": "documentation",
-      "bytes": 22439,
-      "sha256": "dc7f8697cc2f9be1143748be6d004b12ab05054ac3d81d0713c575b3fd453fce"
+      "bytes": 22470,
+      "sha256": "1c694311b6b6a1e060532f9b3894b767aeaff99e546304e379dbeccba6474070"
     },
     {
       "path": "docs/product/COMPLETE_PRODUCT_DEFINITION_OF_DONE.md",
@@ -2679,8 +2679,8 @@
     {
       "path": "docs/steam/steam-store-page.md",
       "category": "documentation",
-      "bytes": 39544,
-      "sha256": "a01dd1b6b8e5c6c8f54baf330fe22c987cfd12a0f1a6b14aa34ec1a65f10d6e6"
+      "bytes": 40691,
+      "sha256": "39be0432f6d52dff9f2d9ce33b277891ad507cb87cfcf99928628aa4cc37c1c6"
     },
     {
       "path": "docs/SYMBOL_GUIDELINES.md",
