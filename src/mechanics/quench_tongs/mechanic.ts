@@ -29,7 +29,7 @@ export default defineMechanic({
         verdict: 'changed',
         generation: 306,
         present: ['quench_tongs', 'quenchTongsPairs', 'chainRungIndex', 'reapTarget', 'FORGE_POOL_FROM', 'QUENCH_TONGS_EXTRA', 'QUENCH_TONGS_PER_FLOOR'],
-        note: 'Rules 127 (relic-pool-forge.ts): A match that lifts the chain onto a higher rung strikes two pairs at Clean and three at Sharp or Fever, each the pair lying farthest apart of those neither of whose cards has been turned since the study: they leave the board (no turn, no score, never the floor’s last pair), three pairs a floor. Built behind its own gate and held back until measured (STORE_TRAITS_REDESIGN_2026-11-27.md, Rules 127).'
+        note: 'Rules 127 (relic-pool-forge.ts): A match that lifts the chain onto a higher rung strikes two pairs at Clean and three at Sharp or Fever, each the pair lying farthest apart of those neither of whose cards has been turned since the study: they leave the board (no turn, no score, never the floor’s last pair), three pairs a floor. Held back after its one retune (one pair per rung was +0.76 on the 100-seed probe): gifted at the first stop with the store off (400 paired seeds on bases 31337 and 1000003) it gains +1.54 [1.08, 2.02] floors pooled (average +1.16, careful +1.93) and pays back in a median 2 floors, but a lives relic must gain at least Deep Pockets\' +1.41 and Mend Thread\'s +1.59 from the same runs, so it stays off the shelf (STORE_TRAITS_REDESIGN_2026-11-27.md, Rules 127).'
     },
     census: {
         exemption: {

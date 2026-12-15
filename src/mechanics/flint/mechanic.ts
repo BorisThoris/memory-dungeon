@@ -29,12 +29,12 @@ export default defineMechanic({
         verdict: 'changed',
         generation: 306,
         present: ['flint', 'flintStrikes', 'reapTarget', 'FORGE_POOL_FROM', 'FLINT_PER_FLOOR'],
-        note: 'Rules 127 (relic-pool-forge.ts): A match whose pop takes no other pair strikes the pair lying farthest apart of those neither of whose cards has been turned since the study: it leaves the board (no turn, no score, never the floor’s last pair), three times a floor. Built behind its own gate and held back until measured (STORE_TRAITS_REDESIGN_2026-11-27.md, Rules 127).'
+        note: 'Rules 127 (relic-pool-forge.ts): A match whose pop takes no other pair strikes the pair lying farthest apart of those neither of whose cards has been turned since the study: it leaves the board (no turn, no score, never the floor’s last pair), three times a floor. Readied at 127 after 400 paired seeds on two bases: gifted at the first stop it gains +2.33 [1.87, 2.78] floors pooled (Deep Pockets +1.41, Mend Thread +1.59 in the same runs), pays back in a median 1 floor for both informed players, keeps the store gain of the 29-relic shelf for both players and takes 4.2% and 4.9% of first purchases under the category buyer (STORE_TRAITS_REDESIGN, Rules 127).'
     },
     census: {
         exemption: {
             generation: 306,
-            reason: 'The Flint acts only once bought at the stop, and the census players never shop. The unit tests walk its beat, the strike on the widest pair not turned since the study, the floor limit and the rules-127 gate through the real turn seam, and the relic-value soak gifts it and counts its triggers.'
+            reason: 'The Flint acts only once bought at the stop, and the census players never shop. Its hall room walks two matches the pop leaves alone, each striking the widest pair not turned since the study, at its seed and the reseeds; the unit tests walk its beat, the strike on the widest pair not turned since the study, the floor limit and the rules-127 gate through the real turn seam, and the relic-value soak gifts it and counts its triggers.'
         }
     },
     hall: { rooms: ['flint'] },

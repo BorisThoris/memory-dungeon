@@ -163,8 +163,9 @@ const quenchTongs: RelicPoolHook = {
 };
 
 /**
- * The relics of this family that ship from rules 127 (`FORGE_POOL_FROM`). Filled in from the redesign doc's "Rules 127"
- * measurement: a relic is readied only once it passes R7, R9, the lives bar, the store's gain and the pick-share bar.
+ * The relics of this family that ship from rules 127 (`FORGE_POOL_FROM`), from the redesign doc's "Rules 127" measurement: a
+ * relic is readied only once it passes R7, R9, the lives bar, the store's gain and the pick-share bar. The Flint passed all
+ * five; the Anvil (+1.57 floors) and the Quench Tongs (+1.54) fell under Mend Thread's +1.59 and are held back.
  */
 export const FORGE_POOL_READY: readonly RelicId[] = ['flint'];
 

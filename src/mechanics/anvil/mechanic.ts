@@ -29,7 +29,7 @@ export default defineMechanic({
         verdict: 'changed',
         generation: 306,
         present: ['anvil', 'anvilOnBeat', 'reapTarget', 'FORGE_POOL_FROM', 'ANVIL_EVERY', 'ANVIL_PER_FLOOR'],
-        note: 'Rules 127 (relic-pool-forge.ts): Every second link of an unbroken chain (a chain carried over the stairs counts) strikes the pair lying farthest apart of those neither of whose cards has been turned since the study: it leaves the board (no turn, no score, never the floor’s last pair), three times a floor. Built behind its own gate and held back until measured (STORE_TRAITS_REDESIGN_2026-11-27.md, Rules 127).'
+        note: 'Rules 127 (relic-pool-forge.ts): Every second link of an unbroken chain (a chain carried over the stairs counts) strikes the pair lying farthest apart of those neither of whose cards has been turned since the study: it leaves the board (no turn, no score, never the floor’s last pair), three times a floor. Held back: gifted at the first stop with the store off (400 paired seeds on bases 31337 and 1000003) it gains +1.57 [1.13, 2.01] floors pooled (average +1.28, careful +1.86) and pays back in 1 floor, but a lives relic must gain at least Deep Pockets\' +1.41 and Mend Thread\'s +1.59 from the same runs, so it stays off the shelf (STORE_TRAITS_REDESIGN_2026-11-27.md, Rules 127).'
     },
     census: {
         exemption: {
