@@ -3,7 +3,7 @@
   "generator": "scripts/ai-repo-model.mjs",
   "repository": {
     "name": "memory-dungeon",
-    "trackedFileCount": 3928,
+    "trackedFileCount": 3927,
     "codeFileCount": 1707,
     "exportedSymbolCount": 5600,
     "contentItemCount": 16,
@@ -23573,12 +23573,6 @@
       "category": "other",
       "bytes": 322543,
       "sha256": "dddc148a597c3a634a5820917ee5afdf1cfcb7d2c0795c49f028410e51a72981"
-    },
-    {
-      "path": "zz-census.ts",
-      "category": "other",
-      "bytes": 1648,
-      "sha256": "4807cb4f1a0ddf7a77642dea2aa5117e764eb7bdfc5bf5fccc91409bdbfe4564"
     }
   ],
   "files": [
