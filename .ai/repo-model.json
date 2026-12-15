@@ -3,7 +3,7 @@
   "generator": "scripts/ai-repo-model.mjs",
   "repository": {
     "name": "memory-dungeon",
-    "trackedFileCount": 3927,
+    "trackedFileCount": 3928,
     "codeFileCount": 1707,
     "exportedSymbolCount": 5600,
     "contentItemCount": 16,
@@ -927,8 +927,8 @@
     {
       "path": "docs/internal-wiki/DOCS_CATALOG.md",
       "category": "documentation",
-      "bytes": 26201,
-      "sha256": "7a07e1357a606e33b52286a05f0c7e51b0898c41ffb38448bc8e3ac558ccf330"
+      "bytes": 26532,
+      "sha256": "923d1001b9e0a5a3e668c0a24957f0a1af8774ae67128adc81509ce9b14c0546"
     },
     {
       "path": "docs/internal-wiki/E2E_AND_QA.md",
@@ -1359,14 +1359,20 @@
     {
       "path": "docs/product/COMPETITOR_GAPS_2026-12-08.md",
       "category": "documentation",
-      "bytes": 27374,
-      "sha256": "0f0872f51465fa5518b53499f6628be7c5ddbc5d0dda5f8698796988946ab45b"
+      "bytes": 27515,
+      "sha256": "00548b6922fcca3bb751c8e757a98244f3c331e3e3da04184981c8a1bde9a41d"
     },
     {
       "path": "docs/product/COMPETITOR_REFRESH_2026-12-10.md",
       "category": "documentation",
       "bytes": 20788,
       "sha256": "f0f7f08530777700f9b82ea1765ac6162c2c3de6359baab4c8d8281752235a8f"
+    },
+    {
+      "path": "docs/product/COMPETITOR_REFRESH_2026-12-15.md",
+      "category": "documentation",
+      "bytes": 21050,
+      "sha256": "55afc7177617baec069884fc8c3ead688210f84d45d47601fc7c10d839b64923"
     },
     {
       "path": "docs/product/COMPLETE_PRODUCT_DEFINITION_OF_DONE.md",
