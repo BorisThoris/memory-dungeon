@@ -3,7 +3,7 @@
   "generator": "scripts/ai-repo-model.mjs",
   "repository": {
     "name": "memory-dungeon",
-    "trackedFileCount": 3928,
+    "trackedFileCount": 3929,
     "codeFileCount": 1707,
     "exportedSymbolCount": 5601,
     "contentItemCount": 16,
@@ -5895,8 +5895,8 @@
     {
       "path": "scripts/i18n/sources.json",
       "category": "script",
-      "bytes": 268283,
-      "sha256": "5b4d6c7821dfcbc65400616f25d1f013f03b01933322e2d3fa30c1fb5eaa7c1e"
+      "bytes": 268378,
+      "sha256": "6ae399f3bbab3070f0a4cc2769102da34fb010f976cc4c8983e701da06014f8e"
     },
     {
       "path": "scripts/mechanic-accountability.ts",
@@ -6549,8 +6549,8 @@
     {
       "path": "src/locales/de.json",
       "category": "source",
-      "bytes": 427941,
-      "sha256": "d3184bee10f7317d044f3c93eaf5180da941ef815826b6ef4fd9355064a39edf"
+      "bytes": 428042,
+      "sha256": "d9b750ce6f311489f4cf0a650e4a10e3e5f9d0fe84a431b25f9d3b34f3d583d3"
     },
     {
       "path": "src/locales/en.json",
@@ -6561,32 +6561,32 @@
     {
       "path": "src/locales/es.json",
       "category": "source",
-      "bytes": 430045,
-      "sha256": "29d19af44f5543faedc574b3a1e95346324dfeaebec676fe7cfa93f9f847a534"
+      "bytes": 430138,
+      "sha256": "621efd4e5b23c150238fbf1ae45e50e883d734b639d1e36d48064933a7e56a49"
     },
     {
       "path": "src/locales/fr.json",
       "category": "source",
-      "bytes": 439626,
-      "sha256": "54f46319455f5278be1c05fa1d78322f4779d85611c197f55f13d8faa7781454"
+      "bytes": 439716,
+      "sha256": "14f0970bc310ad223963191f807b520060d3f7493f9c84affbf04a195289bfca"
     },
     {
       "path": "src/locales/pt-BR.json",
       "category": "source",
-      "bytes": 428138,
-      "sha256": "671cc0e7bbc80889b62cd1c699f20318203eb4bcfda5e33d659f5c52049e3bfd"
+      "bytes": 428237,
+      "sha256": "f7af0e8899773d6df98c34f628b3db28d788f443c84a48a7ff2f64137466c33a"
     },
     {
       "path": "src/locales/ru.json",
       "category": "source",
-      "bytes": 569348,
-      "sha256": "4c23c46426819043d733fcc9bd4e3392c7a070a841288955d03c3b10406e810c"
+      "bytes": 569464,
+      "sha256": "281c8bc4736c1704ecde4450fc5cf013796f34987ab83ffc83ad532cd7bad7a2"
     },
     {
       "path": "src/locales/zh-Hans.json",
       "category": "source",
-      "bytes": 392099,
-      "sha256": "ee1cdf7b34e71f4d558d999beb274c4d3aa5b9f8196324cf870c882950e8bae2"
+      "bytes": 392182,
+      "sha256": "fb0eeb228924eb9f0f5bccecaa6c04b4b16052504cd18ab1e7653e1111aa897e"
     },
     {
       "path": "src/main/app-protocol.test.ts",
