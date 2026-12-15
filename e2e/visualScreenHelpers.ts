@@ -10,7 +10,7 @@ import {
     waitForBoardPlayPhase
 } from './tileBoardGameFlow';
 import { readMemorizeSnapshot, type MemorizePairPositions } from './memorizeSnapshot';
-import { dismissStartupIntro } from './startupIntroHelpers';
+import { dismissStartupIntro, putAwayFirstBootSheets } from './startupIntroHelpers';
 import { withBootDiagnostics } from './bootMilestones';
 
 const MATCH_SETTLE_MS = 950;
@@ -558,6 +558,8 @@ export async function openMainMenuFromSave(page: Page, onboardingDismissed: bool
     if (query) await gotoWithSaveAndQuery(page, buildVisualSaveJson(onboardingDismissed), query);
     else await gotoWithSave(page, buildVisualSaveJson(onboardingDismissed));
     await dismissStartupIntro(page);
+    // A new player's save on a phone-sized window opens under the first-boot notes as a sheet: put them away first.
+    if (!onboardingDismissed) await putAwayFirstBootSheets(page);
     await expect(mainMenuPlayButton(page)).toBeVisible();
 }
 

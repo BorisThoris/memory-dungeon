@@ -398,7 +398,9 @@ test.describe('UI fit contract', () => {
     });
 
     test('optional play options fit every window', async ({ page }) => {
-        test.setTimeout(300_000);
+        // Six cold boots, like the mode detail and setup sheets beside it (420 s): on the VM at load 40-50 a boot took
+        // 50-65 s (2026-12-15) and 300 s ran out at the sixth window's menu, before a single fit reading had failed.
+        test.setTimeout(420_000);
         const save = buildVisualSaveJson(true);
         await atEverySize(page, 'play options', async () => {
             await gotoWithSave(page, save);
@@ -661,10 +663,13 @@ test.describe('UI fit contract', () => {
         'gameOver'
     ] as const) {
         test(`${fixture} fits every window`, async ({ page }) => {
-            // These two reach their screen by playing a run, once per viewport. On a slow machine
-            // that is two runs in one test, and a 420s cap was timing out mid-sweep — which reads
-            // as a failure with no report of what did not fit.
-            test.setTimeout(720_000);
+            // These two reach their screen by playing a run, once per viewport: six boots and six
+            // run loading screens in one test. A fixed cap timed out mid-sweep, which reads as a
+            // failure with no report of what did not fit: 420s first, then 720s, which ran out at
+            // the fifth window of six on the VM at load 50 (2026-12-15, about 2.5 min an arrival,
+            // the loading screen alone up to its own 120s cap in `openPlayablePathFixture`). The
+            // budget is per window.
+            test.setTimeout(VIEWPORTS.length * 180_000);
             await atEverySize(page, fixture, async () => {
                 // The floor clear is a moment: hold its beat (a dev-only seam in `GameScreen`) so
                 // every window measures the beat rather than whatever the run has moved on to.

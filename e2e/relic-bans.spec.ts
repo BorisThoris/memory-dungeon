@@ -1,4 +1,6 @@
 import { expect, test } from '@playwright/test';
+import { GAME_RULES_VERSION } from '../src/shared/contracts';
+import { relicBanCap } from '../src/shared/relic-ban-rules';
 import { expectGameplayReady } from './playablePathHelpers';
 import { buildVisualSaveJson, gotoWithSave, mainMenuPlayButton } from './visualScreenHelpers';
 
@@ -6,6 +8,9 @@ import { buildVisualSaveJson, gotoWithSave, mainMenuPlayButton } from './visualS
  * The ban list (`relic-ban-rules.ts`): banned in the Collection's Relics section, counted on the setup sheet, kept by the
  * run the sheet starts. Screenshots of each step in `test-results/relic-bans/`.
  */
+/* The cap is the rules' (a third of the pool, never more than ten), as the Collection reads it: 9 before the Flint, 10 at rules 127. */
+const BAN_CAP = relicBanCap(GAME_RULES_VERSION);
+
 test.describe('relic ban list', () => {
     test('bans relics in the Collection and the run started next keeps the list', async ({ page }) => {
         test.setTimeout(240_000);
@@ -28,7 +33,7 @@ test.describe('relic ban list', () => {
         const collection = page.getByRole('region', { name: /collection/i });
         await expect(collection).toBeVisible();
         await page.getByTestId('collection-tab-relics').click();
-        await expect(page.getByTestId('collection-tab-relics')).toHaveText(/0\/9 banned/u);
+        await expect(page.getByTestId('collection-tab-relics')).toHaveText(new RegExp(`0/${BAN_CAP} banned`, 'u'));
         await page.screenshot({ path: 'test-results/relic-bans/01-relics-none-banned.png' });
 
         for (const id of ['cinder_heart', 'frenzy_dial']) {
@@ -36,7 +41,7 @@ test.describe('relic ban list', () => {
             await card.click();
             await expect(card).toHaveAttribute('aria-pressed', 'true');
         }
-        await expect(page.getByTestId('collection-tab-relics')).toHaveText(/2\/9 banned/u);
+        await expect(page.getByTestId('collection-tab-relics')).toHaveText(new RegExp(`2/${BAN_CAP} banned`, 'u'));
         await page.screenshot({ path: 'test-results/relic-bans/02-relics-two-banned.png' });
         await collection.getByRole('button', { name: /^back$/i }).click();
 

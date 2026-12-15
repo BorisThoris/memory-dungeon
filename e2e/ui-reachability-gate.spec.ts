@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { buildPopulatedProfileSaveJson, buildVisualSaveJson, gotoWithSave, mainMenuPlayButton } from './visualScreenHelpers';
+import { buildPopulatedProfileSaveJson, buildVisualSaveJson, gotoWithSave, mainMenuPlayButton, waitForMainMenuPlay } from './visualScreenHelpers';
 import { openPlayablePathFixture } from './playablePathHelpers';
 import { openLevel1Play, waitLevel1PlayReady } from './visualScreenHelpers';
 import { readFrameHiddenTileCount, waitForBoardPlayPhase } from './tileBoardGameFlow';
@@ -40,7 +40,11 @@ test.describe('every control a screen shows can be clicked', () => {
 
     for (const viewport of VIEWPORTS) {
         test(`the menu and its screens at ${viewport.id}`, async ({ page }) => {
-            test.setTimeout(240_000);
+            /*
+             * Five cold boots, one per screen. A loaded VM takes up to about a minute a boot (2026-12-15, load 50-60:
+             * the menu at 36 s, its run assets at 53 s), so 240 s ran out on the fourth or fifth; the budget is per boot.
+             */
+            test.setTimeout(MENU_SCREENS.length * 90_000);
             await page.setViewportSize({ width: viewport.width, height: viewport.height });
 
             // Profile is checked against a save with a full run history: it is the version of that
@@ -48,7 +52,8 @@ test.describe('every control a screen shows can be clicked', () => {
             for (const [label, button] of MENU_SCREENS) {
                 const save = label === 'profile' ? buildPopulatedProfileSaveJson(true) : buildVisualSaveJson(true);
                 await gotoWithSave(page, save);
-                await mainMenuPlayButton(page).waitFor({ state: 'visible', timeout: 30_000 });
+                // 60 s with the boot's milestones named on a timeout; a bare 30 s wait lost the race on a loaded machine.
+                await waitForMainMenuPlay(page);
                 expect(await findUnreachableControls(page), `main menu @ ${viewport.id}`).toEqual([]);
 
                 await page.getByRole('button', { name: button }).click();
@@ -62,7 +67,7 @@ test.describe('every control a screen shows can be clicked', () => {
             test.setTimeout(180_000);
             await page.setViewportSize({ width: viewport.width, height: viewport.height });
             await gotoWithSave(page, buildVisualSaveJson(true));
-            await mainMenuPlayButton(page).waitFor({ state: 'visible', timeout: 30_000 });
+            await waitForMainMenuPlay(page);
             await mainMenuPlayButton(page).click();
             await page.waitForTimeout(900);
 
@@ -273,8 +278,23 @@ test.describe('every control a screen shows can be clicked', () => {
     for (const viewport of VIEWPORTS) {
         for (const fixture of RUN_FIXTURES) {
             test(`${fixture} at ${viewport.id}`, async ({ page }) => {
-                test.setTimeout(180_000);
+                /*
+                 * A boot, then the run's loading screen (up to its own 120 s cap in `openPlayablePathFixture`; 42 s
+                 * measured at load 50 on 2026-12-15), then the screen: 180 s left a slow loading screen no room.
+                 */
+                test.setTimeout(300_000);
                 await page.setViewportSize({ width: viewport.width, height: viewport.height });
+                /*
+                 * The floor clear is a moment: it plays its beat and the run goes on. Hold the beat with the dev seam
+                 * `GameScreen` keeps for this (as the fit contract does), so the reading is of the beat and not a race
+                 * with it: on a loaded machine the beat ended during the run's loading-screen wait and the title was
+                 * never seen (2026-12-15).
+                 */
+                if (fixture === 'floorClearWithRouteChoices') {
+                    await page.addInitScript(() => {
+                        (window as Window & { __e2eHoldFloorClearBeat?: boolean }).__e2eHoldFloorClearBeat = true;
+                    });
+                }
                 // The dev-only fixture hook can miss a beat right after a navigation.
                 const open = async (): Promise<void> => {
                     try {
@@ -296,7 +316,7 @@ test.describe('every control a screen shows can be clicked', () => {
                     const title = page.getByTestId('floor-clear-title');
                     for (let attempt = 0, measured = false; !measured; attempt += 1) {
                         if (attempt > 0) await open();
-                        await title.waitFor({ state: 'visible', timeout: 15_000 });
+                        await title.waitFor({ state: 'visible', timeout: 30_000 });
                         unreachable = await findUnreachableControls(page);
                         measured = await title.isVisible();
                         expect(measured || attempt < 3, 'the floor clear outlasted a reading').toBe(true);
