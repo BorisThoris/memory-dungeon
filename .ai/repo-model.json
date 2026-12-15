@@ -4065,8 +4065,8 @@
     {
       "path": "e2e/a11y-scoped-routes.spec.ts",
       "category": "test",
-      "bytes": 8041,
-      "sha256": "8439d1e88efe1eae66fcd230002005ccbc05734a88b6f362bcaa08b0eebf73eb"
+      "bytes": 8249,
+      "sha256": "dcfaa1b11f23b1cbad332f8804768bfacbec87c6271a396819b277938b9d3671"
     },
     {
       "path": "e2e/achievements-collection.spec.ts",
@@ -4431,8 +4431,8 @@
     {
       "path": "e2e/relic-bans.spec.ts",
       "category": "test",
-      "bytes": 3277,
-      "sha256": "33f0aa878da37a656a4103b4652b209c067fd0ef3b4efcc68c5dca549842a63e"
+      "bytes": 3635,
+      "sha256": "b52596b9c75b0097b7e36b45deb01ccb890f2ecf21c9b39e668e1b3bf8132c7f"
     },
     {
       "path": "e2e/renderer-boot-smoke.spec.ts",
