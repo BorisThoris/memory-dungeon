@@ -16,7 +16,7 @@ import { tileTraitMark } from '../../shared/tile-trait-marks';
 import { TRAIT_MARK_CENTER_Y, TRAIT_MARK_PLATE, traitMarkGlyphLayout } from './traitMarkLayout';
 import type { TraitInteractionLaneId } from '../copy/traitInteractionLaneMap';
 import { BOARD_MARKS } from './boardMarkPalette';
-import { getSharedAnchorSquareGeometry, getSharedWardTriangleGeometry } from './tileBoardRimGeometry';
+import { getSharedAnchorSquareGeometry, getSharedClumpNextDashedRingGeometry, getSharedWardTriangleGeometry } from './tileBoardRimGeometry';
 
 const CARD_WIDTH = CARD_PLANE_WIDTH;
 const CARD_HEIGHT = CARD_PLANE_HEIGHT;
@@ -39,6 +39,7 @@ const BOARD_READABILITY_STATE_RAIL_GEOMETRY = new PlaneGeometry(0.26, 0.026, 1, 
 /** The ward's triangle and the anchor's square: the upper-left corner's marks differ in shape, not only colour. */
 const wardTriangleGeometry = getSharedWardTriangleGeometry();
 const anchorSquareGeometry = getSharedAnchorSquareGeometry();
+const clumpNextDashedRingGeometry = getSharedClumpNextDashedRingGeometry();
 const BOARD_READABILITY_TRAIT_COMBO_GEOMETRY = new PlaneGeometry(0.36, 0.045, 1, 1);
 const BOARD_READABILITY_REWARD_HOT_GEOMETRY = new PlaneGeometry(0.19, 0.055, 1, 1);
 const BOARD_READABILITY_FOLLOWUP_GEOMETRY = new PlaneGeometry(0.24, 0.038, 1, 1);
@@ -518,7 +519,7 @@ export const TileBoardReadabilityMarkers = ({
                     ) : null}
                     {powerBackAccent === 'clumpNext' ? (
                         <mesh
-                            geometry={findableCornerRingGeometry}
+                            geometry={clumpNextDashedRingGeometry}
                             position={[-CARD_WIDTH * 0.36, CARD_HEIGHT * 0.4, 0.00054]}
                             raycast={noopMeshRaycast}
                             renderOrder={10}

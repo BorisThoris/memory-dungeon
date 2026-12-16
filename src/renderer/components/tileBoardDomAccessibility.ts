@@ -346,7 +346,27 @@ export const moveFocusInGrid = (
         nr += dr;
         nc += dc;
     }
-    return fromId;
+    /*
+     * Nothing on the straight line: the nearest playable card on that side of the board, fewest
+     * rows (or columns) away first, then the least sideways. Without this, a card with no playable
+     * neighbour in its row or column could not be reached by the arrows at all on a thinned board
+     * (found by `e2e/keyboard-only-run.spec.ts`, 2026-12-16). Past the board's last card on that
+     * side the focus stays, so a controller's focus driver can still walk out to the HUD.
+     */
+    let best: { id: string; along: number; across: number } | null = null;
+    for (let index = 0; index < board.tiles.length; index += 1) {
+        const t = board.tiles[index]!;
+        if (t.state === 'removed' || !pickable.has(t.id)) continue;
+        const tr = Math.floor(index / cols);
+        const tc = index % cols;
+        const along = dr !== 0 ? (tr - r) * dr : (tc - c) * dc;
+        if (along <= 0) continue;
+        const across = dr !== 0 ? Math.abs(tc - c) : Math.abs(tr - r);
+        if (!best || along < best.along || (along === best.along && across < best.across)) {
+            best = { id: t.id, along, across };
+        }
+    }
+    return best?.id ?? fromId;
 };
 
 export const getFocusedTileLiveLabel = ({

@@ -133,6 +133,25 @@ describe('TileBoard touch and click controls', () => {
         expect(onTileSelect).not.toHaveBeenCalled();
     });
 
+    it('lets Enter aim an armed Peek at any card on the guided floor, as a click does', async () => {
+        const onTileSelect = vi.fn();
+        renderBoard({
+            board,
+            debugPeekActive: false,
+            guidedTargetTileIds: ['b1'],
+            interactive: true,
+            onTileSelect,
+            peekPowerVisualActive: true,
+            previewActive: false,
+            reduceMotion: false
+        });
+        const app = screen.getByTestId('tile-board-application');
+        fireEvent.focus(app);
+        await waitFor(() => expect(app).toHaveAttribute('data-focused-tile-id', 'a1'));
+        fireEvent.keyDown(app, { key: 'Enter' });
+        expect(onTileSelect).toHaveBeenCalledWith('a1');
+    });
+
     it('mounts the canvas application when WebGL is available', () => {
         renderBoard({
             board,

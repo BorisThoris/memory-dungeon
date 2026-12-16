@@ -63,6 +63,7 @@ import {
     getResolvingRoundedRectRingGeometry,
     getSharedCurseRingGeometry,
     getSharedFindableCornerRingGeometry,
+    getSharedFindableShardDiamondGeometry,
     getSharedFocusRingGeometry,
     getSharedResolvingCrispRingGeometry
 } from './tileBoardRimGeometry';
@@ -293,6 +294,7 @@ const TileBezelInner = ({
     );
     const curseRingGeometry = useMemo(() => getSharedCurseRingGeometry(), []);
     const findableCornerRingGeometry = useMemo(() => getSharedFindableCornerRingGeometry(), []);
+    const findableShardDiamondGeometry = useMemo(() => getSharedFindableShardDiamondGeometry(), []);
     const matchedEdgeGeometry = useMemo(() => getMatchedRoundedRectRingGeometry(), []);
     const arcaneGlowGeometry = useMemo(() => getArcaneGlowRoundedRectRingGeometry(), []);
     const resolvingInnerGeometry = useMemo(
@@ -797,7 +799,7 @@ const TileBezelInner = ({
             <group ref={groupRef}>
                 <group scale={[transform.bezelScale, transform.bezelScale, transform.bezelScale]}>
                     {findableWearsRing(tile.findableKind) && tile.state !== 'matched' && tile.state !== 'removed' && <>
-                        {[1,-1].map(side => <mesh key={side} geometry={findableCornerRingGeometry}
+                        {[1,-1].map(side => <mesh key={side} geometry={tile.findableKind === 'meteor_shard' ? findableShardDiamondGeometry : findableCornerRingGeometry}
                             position={[CARD_WIDTH*.34,CARD_HEIGHT*.39,side*(faceZ+.02)]} raycast={noopMeshRaycast} renderOrder={10}>
                             <meshBasicMaterial forceSinglePass color={FINDABLE_MARKER_COLOR[tile.findableKind ?? 'meteor_shard']} side={DoubleSide} transparent opacity={.95} depthWrite={false} toneMapped={false} />
                         </mesh>)}

@@ -57,6 +57,49 @@ export const getSharedAnchorSquareGeometry = (): RingGeometry => {
     return anchorSquareSingleton;
 };
 
+let findableShardDiamondSingleton: RingGeometry | null = null;
+let clumpNextDashedRingSingleton: ShapeGeometry | null = null;
+
+/**
+ * The meteor shard's corner mark on a near card (colour alternatives, 2026-12-16): a diamond outline
+ * where the Curio keeps the round ring, so the two are not told apart by colour alone. Four
+ * segments from angle 0 put the corners up, down and to the sides.
+ */
+export const getSharedFindableShardDiamondGeometry = (): RingGeometry => {
+    if (!findableShardDiamondSingleton) {
+        findableShardDiamondSingleton = new RingGeometry(0.024, 0.04, 4, 1, 0);
+    }
+    return findableShardDiamondSingleton;
+};
+
+/** Dashes in the clump read's next-card ring. */
+export const CLUMP_NEXT_DASHES = 6;
+
+/**
+ * The next card of a clump read (colour alternatives, 2026-12-16): the read's own ring broken into
+ * dashes. It was the same ring as the read, told apart only by being fainter; a broken ring says
+ * "this one next" in its shape. Same radii as the round ring, so it sits in the same corner.
+ */
+export const getSharedClumpNextDashedRingGeometry = (): ShapeGeometry => {
+    if (!clumpNextDashedRingSingleton) {
+        const inner = 0.02;
+        const outer = 0.032;
+        const step = (Math.PI * 2) / CLUMP_NEXT_DASHES;
+        const dash = step * 0.55;
+        const shapes: Shape[] = [];
+        for (let i = 0; i < CLUMP_NEXT_DASHES; i += 1) {
+            const start = Math.PI / 2 + i * step - dash / 2;
+            const shape = new Shape();
+            shape.absarc(0, 0, outer, start, start + dash, false);
+            shape.absarc(0, 0, inner, start + dash, start, true);
+            shape.closePath();
+            shapes.push(shape);
+        }
+        clumpNextDashedRingSingleton = new ShapeGeometry(shapes, 4);
+    }
+    return clumpNextDashedRingSingleton;
+};
+
 export const getSharedFindableShardGlyphGeometry = (): RingGeometry => {
     if (!findableShardGlyphSingleton) {
         findableShardGlyphSingleton = new RingGeometry(0.006, 0.016, 4);

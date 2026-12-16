@@ -361,9 +361,35 @@ describe('tile board DOM accessibility helpers', () => {
         };
 
         expect(getPickableTileIds(blockedBoard, true, false)).toEqual(['a1', 'b1', 'b2']);
-        expect(moveFocusInGrid(blockedBoard, 'a1', 'right', true, false)).toBe('a1');
+        // Nothing to the right in its row: the nearest card on the right of the board, a row down.
+        expect(moveFocusInGrid(blockedBoard, 'a1', 'right', true, false)).toBe('b2');
+        expect(moveFocusInGrid(blockedBoard, 'b2', 'right', true, false)).toBe('b2');
+        expect(moveFocusInGrid(blockedBoard, 'a1', 'up', true, false)).toBe('a1');
         expect(moveFocusInGrid(blockedBoard, 'a1', 'down', true, false)).toBe('b1');
         expect(moveFocusInGrid(blockedBoard, 'b1', 'right', true, false)).toBe('b2');
+    });
+
+    it('reaches a card with no playable neighbour in its row or column', () => {
+        const wide: BoardState = {
+            ...board,
+            columns: 4,
+            rows: 2,
+            tiles: [
+                { id: 'p', pairKey: 'A', symbol: 'A', label: 'A', state: 'hidden' },
+                { id: 'x1', pairKey: 'B', symbol: 'B', label: 'B', state: 'removed' },
+                { id: 'x2', pairKey: 'B', symbol: 'B', label: 'B', state: 'removed' },
+                { id: 'x3', pairKey: 'C', symbol: 'C', label: 'C', state: 'removed' },
+                { id: 'x4', pairKey: 'C', symbol: 'C', label: 'C', state: 'removed' },
+                { id: 'x5', pairKey: 'D', symbol: 'D', label: 'D', state: 'removed' },
+                { id: 'q', pairKey: 'A', symbol: 'A', label: 'A', state: 'hidden' },
+                { id: 'x6', pairKey: 'D', symbol: 'D', label: 'D', state: 'removed' }
+            ]
+        };
+        expect(moveFocusInGrid(wide, 'p', 'down', true, false)).toBe('q');
+        expect(moveFocusInGrid(wide, 'p', 'right', true, false)).toBe('q');
+        expect(moveFocusInGrid(wide, 'q', 'up', true, false)).toBe('p');
+        expect(moveFocusInGrid(wide, 'q', 'left', true, false)).toBe('p');
+        expect(moveFocusInGrid(wide, 'q', 'right', true, false)).toBe('q');
     });
 
     it('exposes leaf text helpers used by keyboard and DOM board renderers', () => {
