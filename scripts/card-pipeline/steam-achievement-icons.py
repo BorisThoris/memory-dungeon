@@ -83,6 +83,8 @@ def main() -> None:
     entries = json.loads(MANIFEST.read_text(encoding="utf8"))["entries"]
     ids = [entry["id"] for entry in entries]
     api_names = {entry["id"]: entry.get("steamApiName", entry["id"]) for entry in entries}
+    # --only names API names (the files it writes); an id is accepted where no API name shadows it. The
+    # reused score name ACH_SCORE_TEN_THOUSAND means the 10,000-point coins (in-game ACH_SCORE_THOUSAND).
     by_name = {**{i: i for i in ids}, **{name: i for i, name in api_names.items()}}
     only = [i for i in args.only.split(",") if i]
     if only:
