@@ -3,13 +3,13 @@
   "generator": "scripts/ai-repo-model.mjs",
   "repository": {
     "name": "memory-dungeon",
-    "trackedFileCount": 4102,
-    "codeFileCount": 1731,
-    "exportedSymbolCount": 5679,
+    "trackedFileCount": 4124,
+    "codeFileCount": 1732,
+    "exportedSymbolCount": 5691,
     "contentItemCount": 16,
     "mechanicCount": 117,
     "stateFieldCount": 188,
-    "relationshipCount": 16370
+    "relationshipCount": 16399
   },
   "inventory": [
     {
@@ -921,8 +921,8 @@
     {
       "path": "docs/internal-wiki/AUTHORED_ASSETS_PLAN_2026-12-16.md",
       "category": "documentation",
-      "bytes": 24760,
-      "sha256": "07b066e22ca797e8490a0d3fc9f3565b05dfb7c1449b1bee8d85d2846d903bf8"
+      "bytes": 24863,
+      "sha256": "a7d95bea7385e581f568201a3175cd8967611eb0eaba2295ff168d4b4e82dce8"
     },
     {
       "path": "docs/internal-wiki/COVERAGE.md",
@@ -1377,8 +1377,8 @@
     {
       "path": "docs/product/COMPETITOR_REFRESH_2026-12-15.md",
       "category": "documentation",
-      "bytes": 22648,
-      "sha256": "3e5798acbf25b7141e0f9850553f916cbb85c8022880902a56155984986fc27a"
+      "bytes": 23188,
+      "sha256": "22ee27bae147d4849d90e27f0caf761ef8c8989d72a6db8342767425653a10ac"
     },
     {
       "path": "docs/product/COMPLETE_PRODUCT_DEFINITION_OF_DONE.md",
@@ -2722,7 +2722,7 @@
       "path": "docs/system-diagrams/README.md",
       "category": "documentation",
       "bytes": 33564,
-      "sha256": "70737bf696bef51d1f6397bb0ecf53504f7bf444e9c4ebb7b6347566a4c4ecd5"
+      "sha256": "3dc54dcfa449706478769ea94e0b6355d7c747dd52a829212a942dbe9e39cc69"
     },
     {
       "path": "docs/THESIS_THE_ADDICTIVE_LOOP.md",
@@ -4147,6 +4147,12 @@
       "sha256": "088b4fd7b1e2ccdcca204c9f89f088252ea18d24ba559deec25c31cca171d33b"
     },
     {
+      "path": "e2e/card-backs.spec.ts",
+      "category": "test",
+      "bytes": 5606,
+      "sha256": "a9ce5ecdd7de293b5eae4c7e1564a42d5bac29a52a502b9cb23fc805f3b1e7e0"
+    },
+    {
       "path": "e2e/card-departure-groups.spec.ts",
       "category": "test",
       "bytes": 8861,
@@ -5527,6 +5533,18 @@
       "sha256": "fb690d2a49d8ad8f4f76ad4dd5680004dcd8336711b2cc5e5cbd300b708986f3"
     },
     {
+      "path": "scripts/card-pipeline/card-backs.zimage.manifest.json",
+      "category": "script",
+      "bytes": 6228,
+      "sha256": "7fe02daf1b6fb1f4094f12e2dc40a0e7ef39ab725f2ad4229451700a6e8ab6dd"
+    },
+    {
+      "path": "scripts/card-pipeline/card-backs.zimage.picks.json",
+      "category": "script",
+      "bytes": 1376,
+      "sha256": "4139c6a51dd41c669c7b420f9d5a6e57b18570f34ef781d1be9d3897bc20c175"
+    },
+    {
       "path": "scripts/card-pipeline/cardTextureConstants.mjs",
       "category": "script",
       "bytes": 1141,
@@ -5535,8 +5553,8 @@
     {
       "path": "scripts/card-pipeline/cut_card_back_glow.py",
       "category": "script",
-      "bytes": 4803,
-      "sha256": "7f19ffefa0009ab99c1145bff865b0614d0a8e42c75a9995b194f9714810eef6"
+      "bytes": 5286,
+      "sha256": "57793e2ff7202bc3f40d320157f62e51533c7904a6f067a7c67ecbd449cb1915"
     },
     {
       "path": "scripts/card-pipeline/element-back-export.py",
@@ -6621,8 +6639,8 @@
     {
       "path": "scripts/test-only-exports-baseline.json",
       "category": "script",
-      "bytes": 8885,
-      "sha256": "a2c6f556504a76935792bf0af5dae934596ac75debd7495b80364b83ed07f511"
+      "bytes": 8829,
+      "sha256": "063c28c69097bd0605c6eed09d6164bbbda9b1356c2f8bc9f6dcabb238015f91"
     },
     {
       "path": "scripts/test-only-exports.ts",
@@ -6849,8 +6867,8 @@
     {
       "path": "src/locales/en.json",
       "category": "source",
-      "bytes": 394837,
-      "sha256": "5228e4a2879e2392aa504d0ee137bb10abd4305e0e1e2be8a0310265de6bc496"
+      "bytes": 396271,
+      "sha256": "9fae36dc023d9255ab163539e98c0548773719f6bfb1c2e530366bf214172d89"
     },
     {
       "path": "src/locales/es.json",
@@ -8331,14 +8349,14 @@
     {
       "path": "src/renderer/App.tsx",
       "category": "source",
-      "bytes": 31175,
-      "sha256": "2519eebaf5a0642fb8f5b32edfedbcf77107f775704a03123dd8b86e2fb21a4d"
+      "bytes": 31641,
+      "sha256": "c9eae08bad18452ed916359258fcc16fd69b1a0065b5281ba736527fd154029d"
     },
     {
       "path": "src/renderer/assets/ASSET_SOURCES.md",
       "category": "source",
-      "bytes": 30942,
-      "sha256": "4b854be07a8816e21edd0d258d145ac444845a6819097a6cea956971a1498564"
+      "bytes": 32339,
+      "sha256": "c993b3ab35ec8fecc1b3f27b1cdd4d746f9149b8b280243b13304af89680374e"
     },
     {
       "path": "src/renderer/assets/assetDropInReadiness.test.ts",
@@ -10207,6 +10225,42 @@
       "sha256": "633f0f5041665c69491549f21a4b18f69b6e3e95c31a9ab11dfc3e6076c3ebd3"
     },
     {
+      "path": "src/renderer/assets/textures/cards/card-back-abyss-serpent-glow.webp",
+      "category": "source",
+      "bytes": 110764,
+      "sha256": "0c3ad2daa44686e7a8009ed2a8faf1180848d2bccb0b106c8e3ab62785ad4900"
+    },
+    {
+      "path": "src/renderer/assets/textures/cards/card-back-abyss-serpent-spin.webp",
+      "category": "source",
+      "bytes": 106142,
+      "sha256": "019fbe01e2be4ac5bb9e7ece1a98f26e997e63c94b7e9bb7dd4b982a92bbe1fc"
+    },
+    {
+      "path": "src/renderer/assets/textures/cards/card-back-abyss-serpent.webp",
+      "category": "source",
+      "bytes": 205520,
+      "sha256": "68dda1c2743bb8808aa515ee4b8b6d4277649fc682ea686cc20c85fc2f7127a9"
+    },
+    {
+      "path": "src/renderer/assets/textures/cards/card-back-cartographer-astrolabe-glow.webp",
+      "category": "source",
+      "bytes": 89880,
+      "sha256": "8c036dbc7a2b7135311481e1197f6fba6609d3295dd1351d160440f58919240f"
+    },
+    {
+      "path": "src/renderer/assets/textures/cards/card-back-cartographer-astrolabe-spin.webp",
+      "category": "source",
+      "bytes": 155920,
+      "sha256": "cf4e6c1d8336503b09e34d1ff78ced4153f51c310127d74ca184911628fece0a"
+    },
+    {
+      "path": "src/renderer/assets/textures/cards/card-back-cartographer-astrolabe.webp",
+      "category": "source",
+      "bytes": 196000,
+      "sha256": "31a877d5107c06f8c6e6a2a093c3a250f29e0324681969daee3e5b66d8e967b6"
+    },
+    {
       "path": "src/renderer/assets/textures/cards/card-back-element-bone.webp",
       "category": "source",
       "bytes": 948,
@@ -10231,10 +10285,64 @@
       "sha256": "2f1476c8b300c3eb968dc21eb2fdbb2574860d521ad1b3caa7031c43705c1fb7"
     },
     {
+      "path": "src/renderer/assets/textures/cards/card-back-ember-crown-glow.webp",
+      "category": "source",
+      "bytes": 68098,
+      "sha256": "ef050dcea23fe5206b28604540510fd7f7cb73220d36b8d58a2f8ea4acd77173"
+    },
+    {
+      "path": "src/renderer/assets/textures/cards/card-back-ember-crown-spin.webp",
+      "category": "source",
+      "bytes": 106266,
+      "sha256": "8d1b681eeb54c11f297e5c3d4a82a4d9e813ed0c1f151c748d2a278dc1459bea"
+    },
+    {
+      "path": "src/renderer/assets/textures/cards/card-back-ember-crown.webp",
+      "category": "source",
+      "bytes": 201528,
+      "sha256": "1a2f319b6197de9bd921a28d4355f79f77129557cbf05db3ea2b27e82ae12173"
+    },
+    {
       "path": "src/renderer/assets/textures/cards/card-back-glow-runes.webp",
       "category": "source",
       "bytes": 155404,
       "sha256": "6fa634b8b3326f84a095149e7390f54a46f4981103e49110f0082e47cbe9cf3a"
+    },
+    {
+      "path": "src/renderer/assets/textures/cards/card-back-keepers-keys-glow.webp",
+      "category": "source",
+      "bytes": 79068,
+      "sha256": "fea98e8322cc5b61a29195e0dc1fdd9e080101d7916b4a8f1c94116b09e67d9d"
+    },
+    {
+      "path": "src/renderer/assets/textures/cards/card-back-keepers-keys-spin.webp",
+      "category": "source",
+      "bytes": 110662,
+      "sha256": "0e5842688703330b3cbf46c5bc9f1e610f02a8fe2f9f5dd2e82e532ecfa08d86"
+    },
+    {
+      "path": "src/renderer/assets/textures/cards/card-back-keepers-keys.webp",
+      "category": "source",
+      "bytes": 246822,
+      "sha256": "53dd496dfee5057204cda051ab8cf031bd553c855b1088b36bf9a40dc513d929"
+    },
+    {
+      "path": "src/renderer/assets/textures/cards/card-back-lantern-moth-glow.webp",
+      "category": "source",
+      "bytes": 75232,
+      "sha256": "58c367f15bfc0b10972e45aa86f2d4776da8288407ee413a4977b23968a470db"
+    },
+    {
+      "path": "src/renderer/assets/textures/cards/card-back-lantern-moth-spin.webp",
+      "category": "source",
+      "bytes": 95312,
+      "sha256": "7bc9c2d51960d6fd2fc81602c9a5d8f5b77897b58991cd4d8fc836bea9311b08"
+    },
+    {
+      "path": "src/renderer/assets/textures/cards/card-back-lantern-moth.webp",
+      "category": "source",
+      "bytes": 137004,
+      "sha256": "27035618e0f8148065657e4cf0d0c8655310a881086f74b78f2cd3136dcb22dd"
     },
     {
       "path": "src/renderer/assets/textures/cards/card-back-painted.webp",
@@ -10247,6 +10355,24 @@
       "category": "source",
       "bytes": 271694,
       "sha256": "acb5d6d1d98350795fe2bc8b9d9b221522ac816a76d2f79f0b32e62739604ae0"
+    },
+    {
+      "path": "src/renderer/assets/textures/cards/card-back-warden-seal-glow.webp",
+      "category": "source",
+      "bytes": 63740,
+      "sha256": "71f0af244c937d77e1adbe8efa42222cdab5a528d0a15c3bc5022972da5cbc91"
+    },
+    {
+      "path": "src/renderer/assets/textures/cards/card-back-warden-seal-spin.webp",
+      "category": "source",
+      "bytes": 74484,
+      "sha256": "07299f5c464b5371f45b9390b387077e1e14da2641386fa64ef746ef17fafbdc"
+    },
+    {
+      "path": "src/renderer/assets/textures/cards/card-back-warden-seal.webp",
+      "category": "source",
+      "bytes": 168120,
+      "sha256": "20a7edeaa4ef407da15ac845cde5ad8fe852ee9b7b9d79fa8d49ca07dc4d8c39"
     },
     {
       "path": "src/renderer/assets/textures/cards/card-face-glow.webp",
@@ -13503,8 +13629,8 @@
     {
       "path": "src/renderer/components/AnimatedCardGlow.tsx",
       "category": "source",
-      "bytes": 6082,
-      "sha256": "8aca78e465070b61f0561c9a22532432acbc3623a33dd0731aba9a418fbf19c0"
+      "bytes": 6646,
+      "sha256": "d47245801649cc2b07d6da02f4ed74a26af3b65e38a89ab2407f6cdb3a5790e8"
     },
     {
       "path": "src/renderer/components/AppErrorBoundary.module.css",
@@ -13655,6 +13781,12 @@
       "category": "source",
       "bytes": 3989,
       "sha256": "d5e5fbf5bfb579b4f2d45e66b92cfbe035c1e1b03599fb43a91acecd46a91780"
+    },
+    {
+      "path": "src/renderer/components/cardBackArt.ts",
+      "category": "source",
+      "bytes": 4723,
+      "sha256": "4f93c382a3d8c8d0205ff06e9fd5c756da8f100f507c190a1043b3b4286896d0"
     },
     {
       "path": "src/renderer/components/cardBackInk.test.ts",
@@ -13875,8 +14007,8 @@
     {
       "path": "src/renderer/components/CollectionScreen.module.css",
       "category": "source",
-      "bytes": 4767,
-      "sha256": "f3e52a1cc8bd2f7ffe648f416cdc38e7f570a83779a23a13396d462d0ea06002"
+      "bytes": 5175,
+      "sha256": "30f1eac16750e2a79e7c3937cad9c2a31823a46700ac091a939d510554a185f6"
     },
     {
       "path": "src/renderer/components/CollectionScreen.test.tsx",
@@ -13887,8 +14019,8 @@
     {
       "path": "src/renderer/components/CollectionScreen.tsx",
       "category": "source",
-      "bytes": 15253,
-      "sha256": "1b50d32bada56304957a40c34ca79f27b77978bab775eb850fc8f2cdba3f5335"
+      "bytes": 17464,
+      "sha256": "3a81b44630b17bb462bbc5e36387857cd0c14260dbc8cbcf3f32f0fa508c38c3"
     },
     {
       "path": "src/renderer/components/ColossusCard.module.css",
@@ -15057,8 +15189,8 @@
     {
       "path": "src/renderer/components/RunLoadingScreen.module.css",
       "category": "source",
-      "bytes": 5821,
-      "sha256": "17a85642bfffd47ee8634690e5b6d39a671b989c51f3a8d11d10751ef1eaf923"
+      "bytes": 5945,
+      "sha256": "472ed712dc24f5b71dae20ab7fccd9343b6d5782c5d87fe856b9eccea2a4f882"
     },
     {
       "path": "src/renderer/components/runLoadingScreen.test.tsx",
@@ -15069,8 +15201,8 @@
     {
       "path": "src/renderer/components/RunLoadingScreen.tsx",
       "category": "source",
-      "bytes": 3825,
-      "sha256": "508fcf8a44b72eb6b5daf526d7c6568ab8d9e26ba45547b08cc3d79074f28be8"
+      "bytes": 4240,
+      "sha256": "27109a8c34f9f9023b6633489130aeace01c0b3fccd47d82f2fe948ab8663f18"
     },
     {
       "path": "src/renderer/components/RunShareImageButton.tsx",
@@ -15513,8 +15645,8 @@
     {
       "path": "src/renderer/components/TileBezel.tsx",
       "category": "source",
-      "bytes": 39457,
-      "sha256": "3661189a5f185341f94710d5daf136acf49db159d69adc7f0404f97c608055de"
+      "bytes": 40091,
+      "sha256": "2511d56d57b38c548cbd81db3517c8a9513d61f76c475a02afe3f76bbd77b8ba"
     },
     {
       "path": "src/renderer/components/TileBoard.module.css",
@@ -15585,8 +15717,8 @@
     {
       "path": "src/renderer/components/TileBoardCardSurface.tsx",
       "category": "source",
-      "bytes": 8654,
-      "sha256": "caf0d0444a8376f74a914a22c83f9e08049c67f6d70a1a85dfb32fb13631a652"
+      "bytes": 8828,
+      "sha256": "f66c80f3d3a121b881260be0b6c9e8e7bed8b1f6e65a5e070e2f8794ce74e832"
     },
     {
       "path": "src/renderer/components/tileBoardCardTint.test.ts",
@@ -16329,8 +16461,8 @@
     {
       "path": "src/renderer/components/tileTextures.ts",
       "category": "source",
-      "bytes": 67953,
-      "sha256": "ec62cc6fd617f346919560e3bcfade870c42ccef80dcaff463b3a688d430e8c7"
+      "bytes": 70558,
+      "sha256": "8e481926925d83c302b8b0eb50c113e0da76ad7abd4f5fb6eb19b81e75ce2299"
     },
     {
       "path": "src/renderer/components/tileTextureWarmup.ts",
@@ -17751,8 +17883,8 @@
     {
       "path": "src/renderer/store/appStoreTypes.ts",
       "category": "source",
-      "bytes": 9598,
-      "sha256": "d9d20a1e8dea64ea14c97f7bcf00f3aae7a3784cc91a75a7f59f5f1967f13de5"
+      "bytes": 9863,
+      "sha256": "362b726998e9fa6578ede4fad142c9d686479ee94232e0545ee4cc1aa248fe05"
     },
     {
       "path": "src/renderer/store/backgroundPersistence.test.ts",
@@ -18195,8 +18327,8 @@
     {
       "path": "src/renderer/store/useAppStore.ts",
       "category": "source",
-      "bytes": 50453,
-      "sha256": "5f0fcefaded41bc04aac2a439043e16a6168ea667c41655d476660a20c634e75"
+      "bytes": 50774,
+      "sha256": "51da5da340eec31bcf27704c1365a2886bad7f402b1e73453b6e405c4945d4a7"
     },
     {
       "path": "src/renderer/styles/App.module.css",
@@ -19125,8 +19257,8 @@
     {
       "path": "src/shared/contracts.ts",
       "category": "source",
-      "bytes": 92542,
-      "sha256": "b06068fbaa8a1f28452711ac0dce9d6c016411f70c4625d3c288bcf3588103cf"
+      "bytes": 93045,
+      "sha256": "804a060d431932a8a65420896b8187952c19b1bb5f99e6942f632e3e505e88d5"
     },
     {
       "path": "src/shared/control-label-ambiguity.test.ts",
@@ -19149,8 +19281,8 @@
     {
       "path": "src/shared/cosmetic-ids.ts",
       "category": "source",
-      "bytes": 1002,
-      "sha256": "d6b09c7a798febf49f8c118f4ce33c1175da739397ce87b4ee6b7a6aa4b14a6b"
+      "bytes": 2538,
+      "sha256": "77432d8101b3f82a18b22d16fe6a55ee8d654ae3acd48619d1fbeb89c33b37e8"
     },
     {
       "path": "src/shared/cosmetic-reachability.test.ts",
@@ -19161,14 +19293,14 @@
     {
       "path": "src/shared/cosmetics.test.ts",
       "category": "test",
-      "bytes": 3253,
-      "sha256": "8707af9ffa7536fcd5c23a565338e7b5747aa6f4f0778151bcb4bacb9948860d"
+      "bytes": 7657,
+      "sha256": "b9e8902684bde2ae4f4425ae9ee914ee2ec1f6f5a6eb3c4207351b6ef9e09de1"
     },
     {
       "path": "src/shared/cosmetics.ts",
       "category": "source",
-      "bytes": 16658,
-      "sha256": "b3a7d6ccb42a6e156a54524b2200bdec75d20fbac5a4c7af3f66882a647192c4"
+      "bytes": 20385,
+      "sha256": "40afe4bb86cd8dba7ca4dd2d2733505676ce1c8c96b0a19cfe1180d8373bf128"
     },
     {
       "path": "src/shared/crash-report-summary.test.ts",
@@ -21417,8 +21549,8 @@
     {
       "path": "src/shared/save-data.ts",
       "category": "source",
-      "bytes": 37030,
-      "sha256": "009c0243fc93b6e46c831e3eb04045cf50bdedf8b76e079ea7c3788e2ba177e1"
+      "bytes": 38073,
+      "sha256": "6d70b52e5eb7865823bc55f917c43f1078074f7ea9ecd8b1b117bd0c3c778788"
     },
     {
       "path": "src/shared/save-field-policy.test.ts",
@@ -28532,7 +28664,7 @@
       "path": "src/renderer/App.tsx",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 609,
+      "lineCount": 617,
       "imports": [
         "file:src/renderer/assets/preloadRunAssets.ts",
         "file:src/renderer/audio/feverDuck.ts",
@@ -28554,6 +28686,7 @@
         "file:src/renderer/components/StartupIntro.tsx",
         "file:src/renderer/components/startupIntroConfig.ts",
         "file:src/renderer/components/startupIntroContract.ts",
+        "file:src/renderer/components/tileTextures.ts",
         "file:src/renderer/components/tutorialHallContext.ts",
         "file:src/renderer/components/UiInteractionParticles.tsx",
         "file:src/renderer/desktop-client.ts",
@@ -30545,14 +30678,15 @@
       "path": "src/renderer/components/AnimatedCardGlow.tsx",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 147,
+      "lineCount": 158,
       "imports": [
         "file:src/renderer/components/cardGlowFrame.ts",
         "file:src/renderer/components/tileBoardCardHeat.ts",
         "file:src/renderer/components/tileBoardPick.ts"
       ],
       "exports": [
-        "symbol:src/renderer/components/AnimatedCardGlow.tsx#AnimatedCardGlow"
+        "symbol:src/renderer/components/AnimatedCardGlow.tsx#AnimatedCardGlow",
+        "symbol:src/renderer/components/AnimatedCardGlow.tsx#CardBackSpinPlacement"
       ],
       "testedBy": []
     },
@@ -30970,6 +31104,23 @@
       "imports": [],
       "exports": [
         "symbol:src/renderer/components/cardArcaneGlowShaderGlsl.ts#CARD_ARCANE_GLOW_FRAGMENT_SHADER"
+      ],
+      "testedBy": []
+    },
+    {
+      "id": "file:src/renderer/components/cardBackArt.ts",
+      "path": "src/renderer/components/cardBackArt.ts",
+      "layer": "renderer",
+      "role": "production",
+      "lineCount": 65,
+      "imports": [
+        "file:src/shared/cosmetic-ids.ts"
+      ],
+      "exports": [
+        "symbol:src/renderer/components/cardBackArt.ts#CARD_BACK_ART",
+        "symbol:src/renderer/components/cardBackArt.ts#CardBackArt",
+        "symbol:src/renderer/components/cardBackArt.ts#cardBackPlateUrl",
+        "symbol:src/renderer/components/cardBackArt.ts#CardBackSpinDisc"
       ],
       "testedBy": []
     },
@@ -31671,11 +31822,12 @@
       "path": "src/renderer/components/CollectionScreen.tsx",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 278,
+      "lineCount": 313,
       "imports": [
         "file:src/renderer/assets/ui/achievements/achievementArt.ts",
         "file:src/renderer/assets/ui/relics/relicArt.ts",
         "file:src/renderer/audio/uiSfx.ts",
+        "file:src/renderer/components/cardBackArt.ts",
         "file:src/renderer/copy/collectionStorageNote.ts",
         "file:src/renderer/copy/emphasis.tsx",
         "file:src/renderer/copy/fullGameLedgerCopy.ts",
@@ -35030,12 +35182,15 @@
       "path": "src/renderer/components/RunLoadingScreen.tsx",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 79,
+      "lineCount": 84,
       "imports": [
         "file:src/renderer/assets/preloadRunAssets.ts",
+        "file:src/renderer/components/cardBackArt.ts",
         "file:src/renderer/components/GameplayScene.tsx",
         "file:src/renderer/components/inventoryScreenModel.ts",
+        "file:src/renderer/store/useAppStore.ts",
         "file:src/shared/contracts.ts",
+        "file:src/shared/cosmetics.ts",
         "file:src/shared/i18n.ts"
       ],
       "exports": [
@@ -36368,8 +36523,9 @@
       "path": "src/renderer/components/TileBezel.tsx",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 949,
+      "lineCount": 960,
       "imports": [
+        "file:src/renderer/components/AnimatedCardGlow.tsx",
         "file:src/renderer/components/cardArcaneGlowMaterial.ts",
         "file:src/renderer/components/cardDissolveMaterial.ts",
         "file:src/renderer/components/ElementCardBack.tsx",
@@ -36664,7 +36820,7 @@
       "path": "src/renderer/components/TileBoardCardSurface.tsx",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 210,
+      "lineCount": 213,
       "imports": [
         "file:src/renderer/components/AnimatedCardGlow.tsx",
         "file:src/renderer/components/gameplayRenderProfile.ts",
@@ -38944,7 +39100,7 @@
       "path": "src/renderer/components/tileTextures.ts",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 1822,
+      "lineCount": 1880,
       "imports": [
         "file:src/renderer/cardFace/cardFaceOverlayPalette.ts",
         "file:src/renderer/cardFace/cardIllustrationDraw.ts",
@@ -38958,13 +39114,16 @@
         "file:src/renderer/cardFace/programmaticCardFace.ts",
         "file:src/renderer/cardFace/resolveCardIllustrationUrl.ts",
         "file:src/renderer/cardFace/staticCardTextureSize.ts",
+        "file:src/renderer/components/cardBackArt.ts",
         "file:src/renderer/components/cardStatusPaint.ts",
         "file:src/renderer/components/ElementCardBack.tsx",
         "file:src/renderer/components/findableMarkerColor.ts",
         "file:src/renderer/components/gameplayVisualConfig.ts",
         "file:src/renderer/components/realmTileMarkKey.ts",
         "file:src/renderer/styles/theme.ts",
-        "file:src/shared/contracts.ts"
+        "file:src/shared/contracts.ts",
+        "file:src/shared/cosmetic-ids.ts",
+        "file:src/shared/cosmetics.ts"
       ],
       "exports": [
         "symbol:src/renderer/components/tileTextures.ts#applyAnisotropyToCachedTileTextures",
@@ -38977,6 +39136,7 @@
         "symbol:src/renderer/components/tileTextures.ts#getCachedTileTextureKeysForDebug",
         "symbol:src/renderer/components/tileTextures.ts#getCardBackGlowTexture",
         "symbol:src/renderer/components/tileTextures.ts#getCardBackRasterNormalMapTexture",
+        "symbol:src/renderer/components/tileTextures.ts#getCardBackSpinDisc",
         "symbol:src/renderer/components/tileTextures.ts#getCardBackSpinTexture",
         "symbol:src/renderer/components/tileTextures.ts#getCardFaceGlowTexture",
         "symbol:src/renderer/components/tileTextures.ts#getCardFaceRasterNormalMapTexture",
@@ -38995,6 +39155,7 @@
         "symbol:src/renderer/components/tileTextures.ts#invalidateVersionedTileFaceTextureCaches",
         "symbol:src/renderer/components/tileTextures.ts#OverlayPrewarmDebugState",
         "symbol:src/renderer/components/tileTextures.ts#paintDistantCard",
+        "symbol:src/renderer/components/tileTextures.ts#preloadEquippedCardBackImages",
         "symbol:src/renderer/components/tileTextures.ts#preloadTileTextureImages",
         "symbol:src/renderer/components/tileTextures.ts#reserveTileTextureCards",
         "symbol:src/renderer/components/tileTextures.ts#resetDemandDrivenOverlayPrewarmForTest",
@@ -39002,6 +39163,7 @@
         "symbol:src/renderer/components/tileTextures.ts#runDemandDrivenTileFaceOverlayPrewarmSession",
         "symbol:src/renderer/components/tileTextures.ts#setCurrentTileFaceHeight",
         "symbol:src/renderer/components/tileTextures.ts#setTileTextureSamplingQuality",
+        "symbol:src/renderer/components/tileTextures.ts#showEquippedCardBack",
         "symbol:src/renderer/components/tileTextures.ts#subscribeTextureImageUpdates",
         "symbol:src/renderer/components/tileTextures.ts#TILE_TEXTURE_IMAGE_IDS",
         "symbol:src/renderer/components/tileTextures.ts#TileFace",
@@ -42797,7 +42959,7 @@
       "path": "src/renderer/store/appStoreTypes.ts",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 182,
+      "lineCount": 185,
       "imports": [
         "file:src/renderer/store/matchScorePop.ts",
         "file:src/renderer/store/playtestStoreSlice.ts",
@@ -42805,6 +42967,7 @@
         "file:src/shared/boss-reward-rules.ts",
         "file:src/shared/classic-run-setup.ts",
         "file:src/shared/contracts.ts",
+        "file:src/shared/cosmetic-ids.ts",
         "file:src/shared/meta-progression.ts",
         "file:src/shared/run-store-rules.ts"
       ],
@@ -44253,7 +44416,7 @@
       "path": "src/renderer/store/useAppStore.ts",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 1238,
+      "lineCount": 1246,
       "imports": [
         "file:src/renderer/audio/gameSfx.ts",
         "file:src/renderer/audio/uiSfx.ts",
@@ -44299,6 +44462,7 @@
         "file:src/shared/combo-cash-in-rules.ts",
         "file:src/shared/content-lock-state.ts",
         "file:src/shared/contracts.ts",
+        "file:src/shared/cosmetics.ts",
         "file:src/shared/crucible-rules.ts",
         "file:src/shared/daily-seed.ts",
         "file:src/shared/flurry-rules.ts",
@@ -47218,9 +47382,10 @@
       "path": "src/shared/contracts.ts",
       "layer": "shared",
       "role": "production",
-      "lineCount": 1784,
+      "lineCount": 1793,
       "imports": [
         "file:src/shared/board-fold-rules.ts",
+        "file:src/shared/cosmetic-ids.ts",
         "file:src/shared/elemental-loot-rules.ts",
         "file:src/shared/key-bindings.ts",
         "file:src/shared/playtest-answers.ts",
@@ -47240,6 +47405,7 @@
         "symbol:src/shared/contracts.ts#ColossusEvent",
         "symbol:src/shared/contracts.ts#ColossusState",
         "symbol:src/shared/contracts.ts#ContractFlags",
+        "symbol:src/shared/contracts.ts#CosmeticSlot",
         "symbol:src/shared/contracts.ts#CrashReportSummary",
         "symbol:src/shared/contracts.ts#CURSED_LAST_BONUS_SCORE",
         "symbol:src/shared/contracts.ts#DailyDayPersisted",
@@ -47484,6 +47650,7 @@
         "file:src/shared/combo-cash-in-rules.test.ts",
         "file:src/shared/combo-pay-rules.test.ts",
         "file:src/shared/content-lock.test.ts",
+        "file:src/shared/cosmetics.test.ts",
         "file:src/shared/crucible-rules.test.ts",
         "file:src/shared/curio-rules.test.ts",
         "file:src/shared/daily-music-composer.test.ts",
@@ -47675,13 +47842,19 @@
       "path": "src/shared/cosmetic-ids.ts",
       "layer": "shared",
       "role": "production",
-      "lineCount": 42,
+      "lineCount": 77,
       "imports": [],
       "exports": [
+        "symbol:src/shared/cosmetic-ids.ts#CARD_BACK_IDS",
+        "symbol:src/shared/cosmetic-ids.ts#CardBackId",
         "symbol:src/shared/cosmetic-ids.ts#COSMETIC_IDS",
-        "symbol:src/shared/cosmetic-ids.ts#CosmeticId"
+        "symbol:src/shared/cosmetic-ids.ts#COSMETIC_SLOTS",
+        "symbol:src/shared/cosmetic-ids.ts#CosmeticId",
+        "symbol:src/shared/cosmetic-ids.ts#cosmeticSlotOfId"
       ],
-      "testedBy": []
+      "testedBy": [
+        "file:src/shared/cosmetics.test.ts"
+      ]
     },
     {
       "id": "file:src/shared/cosmetic-reachability.test.ts",
@@ -47702,8 +47875,10 @@
       "path": "src/shared/cosmetics.test.ts",
       "layer": "shared",
       "role": "test",
-      "lineCount": 70,
+      "lineCount": 137,
       "imports": [
+        "file:src/shared/contracts.ts",
+        "file:src/shared/cosmetic-ids.ts",
         "file:src/shared/cosmetics.ts",
         "file:src/shared/save-data.ts"
       ],
@@ -47715,7 +47890,7 @@
       "path": "src/shared/cosmetics.ts",
       "layer": "shared",
       "role": "production",
-      "lineCount": 465,
+      "lineCount": 527,
       "imports": [
         "file:src/shared/contracts.ts",
         "file:src/shared/cosmetic-ids.ts",
@@ -47723,9 +47898,7 @@
         "file:src/shared/meta-progression.ts"
       ],
       "exports": [
-        "symbol:src/shared/cosmetics.ts#CARD_THEME_CATALOG",
-        "symbol:src/shared/cosmetics.ts#CardThemeId",
-        "symbol:src/shared/cosmetics.ts#CardThemeRow",
+        "symbol:src/shared/cosmetics.ts#CardBackId",
         "symbol:src/shared/cosmetics.ts#COSMETIC_CATALOG",
         "symbol:src/shared/cosmetics.ts#COSMETIC_IDS",
         "symbol:src/shared/cosmetics.ts#COSMETIC_UNLOCK_PREFIX",
@@ -47737,14 +47910,15 @@
         "symbol:src/shared/cosmetics.ts#CosmeticStatus",
         "symbol:src/shared/cosmetics.ts#cosmeticUnlockTag",
         "symbol:src/shared/cosmetics.ts#deriveCosmeticStates",
-        "symbol:src/shared/cosmetics.ts#getCardThemeRows",
+        "symbol:src/shared/cosmetics.ts#equipCosmetic",
         "symbol:src/shared/cosmetics.ts#getCosmeticCatalogRows",
         "symbol:src/shared/cosmetics.ts#getCosmeticCollectionRows",
         "symbol:src/shared/cosmetics.ts#getCosmeticProgressTrackRows",
         "symbol:src/shared/cosmetics.ts#getCosmeticTrackRows",
-        "symbol:src/shared/cosmetics.ts#getEquippedCardTheme",
+        "symbol:src/shared/cosmetics.ts#getEquippedCardBackId",
         "symbol:src/shared/cosmetics.ts#getEquippedCosmeticId",
-        "symbol:src/shared/cosmetics.ts#getOwnedCosmeticIds"
+        "symbol:src/shared/cosmetics.ts#getOwnedCosmeticIds",
+        "symbol:src/shared/cosmetics.ts#isCardBackId"
       ],
       "testedBy": [
         "file:src/shared/cosmetic-reachability.test.ts",
@@ -56439,7 +56613,7 @@
       "path": "src/shared/save-data.ts",
       "layer": "shared",
       "role": "production",
-      "lineCount": 805,
+      "lineCount": 827,
       "imports": [
         "file:src/shared/chain-tier-rules.ts",
         "file:src/shared/contracts.ts",
@@ -62141,16 +62315,16 @@
       "name": "APP_MAIN_LANDMARK_ID",
       "kind": "value",
       "file": "src/renderer/App.tsx",
-      "line": 52,
-      "endLine": 52
+      "line": 53,
+      "endLine": 53
     },
     {
       "id": "symbol:src/renderer/App.tsx#default",
       "name": "default",
       "kind": "ExportAssignment",
       "file": "src/renderer/App.tsx",
-      "line": 608,
-      "endLine": 608
+      "line": 616,
+      "endLine": 616
     },
     {
       "id": "symbol:src/renderer/assets/assetDropInReadiness.ts#ASSET_DROP_IN_CATEGORIES",
@@ -64741,8 +64915,16 @@
       "name": "AnimatedCardGlow",
       "kind": "value",
       "file": "src/renderer/components/AnimatedCardGlow.tsx",
-      "line": 48,
-      "endLine": 145
+      "line": 57,
+      "endLine": 156
+    },
+    {
+      "id": "symbol:src/renderer/components/AnimatedCardGlow.tsx#CardBackSpinPlacement",
+      "name": "CardBackSpinPlacement",
+      "kind": "interface",
+      "file": "src/renderer/components/AnimatedCardGlow.tsx",
+      "line": 51,
+      "endLine": 55
     },
     {
       "id": "symbol:src/renderer/components/AppErrorBoundary.tsx#AppErrorBoundary",
@@ -65335,6 +65517,38 @@
       "file": "src/renderer/components/cardArcaneGlowShaderGlsl.ts",
       "line": 6,
       "endLine": 112
+    },
+    {
+      "id": "symbol:src/renderer/components/cardBackArt.ts#CARD_BACK_ART",
+      "name": "CARD_BACK_ART",
+      "kind": "value",
+      "file": "src/renderer/components/cardBackArt.ts",
+      "line": 54,
+      "endLine": 62
+    },
+    {
+      "id": "symbol:src/renderer/components/cardBackArt.ts#CardBackArt",
+      "name": "CardBackArt",
+      "kind": "interface",
+      "file": "src/renderer/components/cardBackArt.ts",
+      "line": 33,
+      "endLine": 44
+    },
+    {
+      "id": "symbol:src/renderer/components/cardBackArt.ts#cardBackPlateUrl",
+      "name": "cardBackPlateUrl",
+      "kind": "value",
+      "file": "src/renderer/components/cardBackArt.ts",
+      "line": 64,
+      "endLine": 64
+    },
+    {
+      "id": "symbol:src/renderer/components/cardBackArt.ts#CardBackSpinDisc",
+      "name": "CardBackSpinDisc",
+      "kind": "interface",
+      "file": "src/renderer/components/cardBackArt.ts",
+      "line": 46,
+      "endLine": 50
     },
     {
       "id": "symbol:src/renderer/components/cardBackInk.ts#CARD_BACK_INK",
@@ -66085,8 +66299,8 @@
       "name": "default",
       "kind": "ExportAssignment",
       "file": "src/renderer/components/CollectionScreen.tsx",
-      "line": 277,
-      "endLine": 277
+      "line": 312,
+      "endLine": 312
     },
     {
       "id": "symbol:src/renderer/components/ColossusCard.tsx#ColossusCard",
@@ -69117,16 +69331,16 @@
       "name": "default",
       "kind": "ExportAssignment",
       "file": "src/renderer/components/RunLoadingScreen.tsx",
-      "line": 78,
-      "endLine": 78
+      "line": 83,
+      "endLine": 83
     },
     {
       "id": "symbol:src/renderer/components/RunLoadingScreen.tsx#RunLoadingScreen",
       "name": "RunLoadingScreen",
       "kind": "value",
       "file": "src/renderer/components/RunLoadingScreen.tsx",
-      "line": 30,
-      "endLine": 76
+      "line": 33,
+      "endLine": 81
     },
     {
       "id": "symbol:src/renderer/components/RunShareImageButton.tsx#RunShareImageButton",
@@ -70645,16 +70859,16 @@
       "name": "TileBezel",
       "kind": "value",
       "file": "src/renderer/components/TileBezel.tsx",
-      "line": 948,
-      "endLine": 948
+      "line": 959,
+      "endLine": 959
     },
     {
       "id": "symbol:src/renderer/components/TileBezel.tsx#TileHoverTiltState",
       "name": "TileHoverTiltState",
       "kind": "interface",
       "file": "src/renderer/components/TileBezel.tsx",
-      "line": 172,
-      "endLine": 176
+      "line": 174,
+      "endLine": 178
     },
     {
       "id": "symbol:src/renderer/components/TileBoard.tsx#BOARD_CROWN_PLACED_EVENT",
@@ -71141,8 +71355,8 @@
       "name": "TileBoardCardSurface",
       "kind": "value",
       "file": "src/renderer/components/TileBoardCardSurface.tsx",
-      "line": 51,
-      "endLine": 208
+      "line": 52,
+      "endLine": 211
     },
     {
       "id": "symbol:src/renderer/components/tileBoardCardTint.ts#applyTileBoardCardTint",
@@ -73661,320 +73875,344 @@
       "name": "applyAnisotropyToCachedTileTextures",
       "kind": "value",
       "file": "src/renderer/components/tileTextures.ts",
-      "line": 652,
-      "endLine": 666
+      "line": 710,
+      "endLine": 724
     },
     {
       "id": "symbol:src/renderer/components/tileTextures.ts#clearTileTextureCachesForDebug",
       "name": "clearTileTextureCachesForDebug",
       "kind": "value",
       "file": "src/renderer/components/tileTextures.ts",
-      "line": 1797,
-      "endLine": 1805
+      "line": 1855,
+      "endLine": 1863
     },
     {
       "id": "symbol:src/renderer/components/tileTextures.ts#CubeFace",
       "name": "CubeFace",
       "kind": "type",
       "file": "src/renderer/components/tileTextures.ts",
-      "line": 108,
-      "endLine": 108
+      "line": 107,
+      "endLine": 107
     },
     {
       "id": "symbol:src/renderer/components/tileTextures.ts#CubeLayer",
       "name": "CubeLayer",
       "kind": "type",
       "file": "src/renderer/components/tileTextures.ts",
-      "line": 109,
-      "endLine": 109
+      "line": 108,
+      "endLine": 108
     },
     {
       "id": "symbol:src/renderer/components/tileTextures.ts#FaceVariant",
       "name": "FaceVariant",
       "kind": "type",
       "file": "src/renderer/components/tileTextures.ts",
-      "line": 61,
-      "endLine": 61
+      "line": 60,
+      "endLine": 60
     },
     {
       "id": "symbol:src/renderer/components/tileTextures.ts#forceIllustrationOverlayCacheVersionForTest",
       "name": "forceIllustrationOverlayCacheVersionForTest",
       "kind": "value",
       "file": "src/renderer/components/tileTextures.ts",
-      "line": 1809,
-      "endLine": 1811
+      "line": 1867,
+      "endLine": 1869
     },
     {
       "id": "symbol:src/renderer/components/tileTextures.ts#formatTileFaceOverlayRegressionLogLine",
       "name": "formatTileFaceOverlayRegressionLogLine",
       "kind": "value",
       "file": "src/renderer/components/tileTextures.ts",
-      "line": 1415,
-      "endLine": 1419
+      "line": 1473,
+      "endLine": 1477
     },
     {
       "id": "symbol:src/renderer/components/tileTextures.ts#getCachedTileTextureKeysForDebug",
       "name": "getCachedTileTextureKeysForDebug",
       "kind": "value",
       "file": "src/renderer/components/tileTextures.ts",
-      "line": 1807,
-      "endLine": 1807
+      "line": 1865,
+      "endLine": 1865
     },
     {
       "id": "symbol:src/renderer/components/tileTextures.ts#getCardBackGlowTexture",
       "name": "getCardBackGlowTexture",
       "kind": "value",
       "file": "src/renderer/components/tileTextures.ts",
-      "line": 733,
-      "endLine": 733
+      "line": 791,
+      "endLine": 791
     },
     {
       "id": "symbol:src/renderer/components/tileTextures.ts#getCardBackRasterNormalMapTexture",
       "name": "getCardBackRasterNormalMapTexture",
       "kind": "value",
       "file": "src/renderer/components/tileTextures.ts",
-      "line": 693,
-      "endLine": 705
+      "line": 751,
+      "endLine": 763
+    },
+    {
+      "id": "symbol:src/renderer/components/tileTextures.ts#getCardBackSpinDisc",
+      "name": "getCardBackSpinDisc",
+      "kind": "value",
+      "file": "src/renderer/components/tileTextures.ts",
+      "line": 505,
+      "endLine": 505
     },
     {
       "id": "symbol:src/renderer/components/tileTextures.ts#getCardBackSpinTexture",
       "name": "getCardBackSpinTexture",
       "kind": "value",
       "file": "src/renderer/components/tileTextures.ts",
-      "line": 736,
-      "endLine": 736
+      "line": 794,
+      "endLine": 794
     },
     {
       "id": "symbol:src/renderer/components/tileTextures.ts#getCardFaceGlowTexture",
       "name": "getCardFaceGlowTexture",
       "kind": "value",
       "file": "src/renderer/components/tileTextures.ts",
-      "line": 739,
-      "endLine": 739
+      "line": 797,
+      "endLine": 797
     },
     {
       "id": "symbol:src/renderer/components/tileTextures.ts#getCardFaceRasterNormalMapTexture",
       "name": "getCardFaceRasterNormalMapTexture",
       "kind": "value",
       "file": "src/renderer/components/tileTextures.ts",
-      "line": 678,
-      "endLine": 690
+      "line": 736,
+      "endLine": 748
     },
     {
       "id": "symbol:src/renderer/components/tileTextures.ts#getCardFaceStaticTexture",
       "name": "getCardFaceStaticTexture",
       "kind": "value",
       "file": "src/renderer/components/tileTextures.ts",
-      "line": 1743,
-      "endLine": 1760
+      "line": 1801,
+      "endLine": 1818
     },
     {
       "id": "symbol:src/renderer/components/tileTextures.ts#getCardPanelDisplacementTexture",
       "name": "getCardPanelDisplacementTexture",
       "kind": "value",
       "file": "src/renderer/components/tileTextures.ts",
-      "line": 825,
-      "endLine": 842
+      "line": 883,
+      "endLine": 900
     },
     {
       "id": "symbol:src/renderer/components/tileTextures.ts#getCardPanelNormalTexture",
       "name": "getCardPanelNormalTexture",
       "kind": "value",
       "file": "src/renderer/components/tileTextures.ts",
-      "line": 772,
-      "endLine": 789
+      "line": 830,
+      "endLine": 847
     },
     {
       "id": "symbol:src/renderer/components/tileTextures.ts#getElementBackPlateImage",
       "name": "getElementBackPlateImage",
       "kind": "value",
       "file": "src/renderer/components/tileTextures.ts",
-      "line": 1767,
-      "endLine": 1767
+      "line": 1825,
+      "endLine": 1825
     },
     {
       "id": "symbol:src/renderer/components/tileTextures.ts#getIllustrationPipelineDebugState",
       "name": "getIllustrationPipelineDebugState",
       "kind": "value",
       "file": "src/renderer/components/tileTextures.ts",
-      "line": 1813,
-      "endLine": 1821
+      "line": 1871,
+      "endLine": 1879
     },
     {
       "id": "symbol:src/renderer/components/tileTextures.ts#getOverlayPrewarmDebugState",
       "name": "getOverlayPrewarmDebugState",
       "kind": "value",
       "file": "src/renderer/components/tileTextures.ts",
-      "line": 1792,
-      "endLine": 1795
+      "line": 1850,
+      "endLine": 1853
     },
     {
       "id": "symbol:src/renderer/components/tileTextures.ts#getOverlayTextureCacheDebugState",
       "name": "getOverlayTextureCacheDebugState",
       "kind": "value",
       "file": "src/renderer/components/tileTextures.ts",
-      "line": 1777,
-      "endLine": 1790
+      "line": 1835,
+      "endLine": 1848
     },
     {
       "id": "symbol:src/renderer/components/tileTextures.ts#getTileFaceOverlayRegressionStamp",
       "name": "getTileFaceOverlayRegressionStamp",
       "kind": "value",
       "file": "src/renderer/components/tileTextures.ts",
-      "line": 1397,
-      "endLine": 1413
+      "line": 1455,
+      "endLine": 1471
     },
     {
       "id": "symbol:src/renderer/components/tileTextures.ts#getTileFaceOverlayTexture",
       "name": "getTileFaceOverlayTexture",
       "kind": "value",
       "file": "src/renderer/components/tileTextures.ts",
-      "line": 1564,
-      "endLine": 1581
+      "line": 1622,
+      "endLine": 1639
     },
     {
       "id": "symbol:src/renderer/components/tileTextures.ts#getTileFaceOverlayTextureCacheKey",
       "name": "getTileFaceOverlayTextureCacheKey",
       "kind": "value",
       "file": "src/renderer/components/tileTextures.ts",
-      "line": 1378,
-      "endLine": 1386
+      "line": 1436,
+      "endLine": 1444
     },
     {
       "id": "symbol:src/renderer/components/tileTextures.ts#getTileFaceRoughnessTexture",
       "name": "getTileFaceRoughnessTexture",
       "kind": "value",
       "file": "src/renderer/components/tileTextures.ts",
-      "line": 1549,
-      "endLine": 1562
+      "line": 1607,
+      "endLine": 1620
     },
     {
       "id": "symbol:src/renderer/components/tileTextures.ts#getTileFaceTexture",
       "name": "getTileFaceTexture",
       "kind": "value",
       "file": "src/renderer/components/tileTextures.ts",
-      "line": 1535,
-      "endLine": 1547
+      "line": 1593,
+      "endLine": 1605
     },
     {
       "id": "symbol:src/renderer/components/tileTextures.ts#invalidateVersionedTileFaceTextureCaches",
       "name": "invalidateVersionedTileFaceTextureCaches",
       "kind": "value",
       "file": "src/renderer/components/tileTextures.ts",
-      "line": 286,
-      "endLine": 294
+      "line": 285,
+      "endLine": 293
     },
     {
       "id": "symbol:src/renderer/components/tileTextures.ts#OverlayPrewarmDebugState",
       "name": "OverlayPrewarmDebugState",
       "kind": "type",
       "file": "src/renderer/components/tileTextures.ts",
-      "line": 94,
-      "endLine": 103
+      "line": 93,
+      "endLine": 102
     },
     {
       "id": "symbol:src/renderer/components/tileTextures.ts#paintDistantCard",
       "name": "paintDistantCard",
       "kind": "value",
       "file": "src/renderer/components/tileTextures.ts",
-      "line": 1602,
-      "endLine": 1631
+      "line": 1660,
+      "endLine": 1689
+    },
+    {
+      "id": "symbol:src/renderer/components/tileTextures.ts#preloadEquippedCardBackImages",
+      "name": "preloadEquippedCardBackImages",
+      "kind": "value",
+      "file": "src/renderer/components/tileTextures.ts",
+      "line": 511,
+      "endLine": 512
     },
     {
       "id": "symbol:src/renderer/components/tileTextures.ts#preloadTileTextureImages",
       "name": "preloadTileTextureImages",
       "kind": "value",
       "file": "src/renderer/components/tileTextures.ts",
-      "line": 457,
-      "endLine": 463
+      "line": 515,
+      "endLine": 521
     },
     {
       "id": "symbol:src/renderer/components/tileTextures.ts#reserveTileTextureCards",
       "name": "reserveTileTextureCards",
       "kind": "value",
       "file": "src/renderer/components/tileTextures.ts",
-      "line": 1589,
-      "endLine": 1591
+      "line": 1647,
+      "endLine": 1649
     },
     {
       "id": "symbol:src/renderer/components/tileTextures.ts#resetDemandDrivenOverlayPrewarmForTest",
       "name": "resetDemandDrivenOverlayPrewarmForTest",
       "kind": "value",
       "file": "src/renderer/components/tileTextures.ts",
-      "line": 1737,
-      "endLine": 1741
+      "line": 1795,
+      "endLine": 1799
     },
     {
       "id": "symbol:src/renderer/components/tileTextures.ts#retainTileTextureWorkingSet",
       "name": "retainTileTextureWorkingSet",
       "kind": "value",
       "file": "src/renderer/components/tileTextures.ts",
-      "line": 1594,
-      "endLine": 1599
+      "line": 1652,
+      "endLine": 1657
     },
     {
       "id": "symbol:src/renderer/components/tileTextures.ts#runDemandDrivenTileFaceOverlayPrewarmSession",
       "name": "runDemandDrivenTileFaceOverlayPrewarmSession",
       "kind": "value",
       "file": "src/renderer/components/tileTextures.ts",
-      "line": 1696,
-      "endLine": 1734
+      "line": 1754,
+      "endLine": 1792
     },
     {
       "id": "symbol:src/renderer/components/tileTextures.ts#setCurrentTileFaceHeight",
       "name": "setCurrentTileFaceHeight",
       "kind": "value",
       "file": "src/renderer/components/tileTextures.ts",
-      "line": 1393,
-      "endLine": 1395
+      "line": 1451,
+      "endLine": 1453
     },
     {
       "id": "symbol:src/renderer/components/tileTextures.ts#setTileTextureSamplingQuality",
       "name": "setTileTextureSamplingQuality",
       "kind": "value",
       "file": "src/renderer/components/tileTextures.ts",
-      "line": 135,
-      "endLine": 154
+      "line": 134,
+      "endLine": 153
+    },
+    {
+      "id": "symbol:src/renderer/components/tileTextures.ts#showEquippedCardBack",
+      "name": "showEquippedCardBack",
+      "kind": "value",
+      "file": "src/renderer/components/tileTextures.ts",
+      "line": 508,
+      "endLine": 508
     },
     {
       "id": "symbol:src/renderer/components/tileTextures.ts#subscribeTextureImageUpdates",
       "name": "subscribeTextureImageUpdates",
       "kind": "value",
       "file": "src/renderer/components/tileTextures.ts",
-      "line": 1769,
-      "endLine": 1775
+      "line": 1827,
+      "endLine": 1833
     },
     {
       "id": "symbol:src/renderer/components/tileTextures.ts#TILE_TEXTURE_IMAGE_IDS",
       "name": "TILE_TEXTURE_IMAGE_IDS",
       "kind": "value",
       "file": "src/renderer/components/tileTextures.ts",
-      "line": 330,
-      "endLine": 345
+      "line": 342,
+      "endLine": 357
     },
     {
       "id": "symbol:src/renderer/components/tileTextures.ts#TileFace",
       "name": "TileFace",
       "kind": "type",
       "file": "src/renderer/components/tileTextures.ts",
-      "line": 62,
-      "endLine": 62
+      "line": 61,
+      "endLine": 61
     },
     {
       "id": "symbol:src/renderer/components/tileTextures.ts#TileFaceOverlayRegressionStamp",
       "name": "TileFaceOverlayRegressionStamp",
       "kind": "type",
       "file": "src/renderer/components/tileTextures.ts",
-      "line": 84,
-      "endLine": 92
+      "line": 83,
+      "endLine": 91
     },
     {
       "id": "symbol:src/renderer/components/tileTextures.ts#TileLayer",
       "name": "TileLayer",
       "kind": "type",
       "file": "src/renderer/components/tileTextures.ts",
-      "line": 63,
-      "endLine": 63
+      "line": 62,
+      "endLine": 62
     },
     {
       "id": "symbol:src/renderer/components/tileTextureWarmup.ts#createBoardTextureWarmupQueue",
@@ -77869,8 +78107,8 @@
       "name": "AppState",
       "kind": "interface",
       "file": "src/renderer/store/appStoreTypes.ts",
-      "line": 18,
-      "endLine": 181
+      "line": 19,
+      "endLine": 184
     },
     {
       "id": "symbol:src/renderer/store/backgroundPersistence.ts#runPersistenceInBackground",
@@ -79445,24 +79683,24 @@
       "name": "installRunPutDownTriggers",
       "kind": "value",
       "file": "src/renderer/store/useAppStore.ts",
-      "line": 1221,
-      "endLine": 1233
+      "line": 1229,
+      "endLine": 1241
     },
     {
       "id": "symbol:src/renderer/store/useAppStore.ts#putTheRunDown",
       "name": "putTheRunDown",
       "kind": "value",
       "file": "src/renderer/store/useAppStore.ts",
-      "line": 1199,
-      "endLine": 1212
+      "line": 1207,
+      "endLine": 1220
     },
     {
       "id": "symbol:src/renderer/store/useAppStore.ts#useAppStore",
       "name": "useAppStore",
       "kind": "value",
       "file": "src/renderer/store/useAppStore.ts",
-      "line": 319,
-      "endLine": 1115
+      "line": 320,
+      "endLine": 1123
     },
     {
       "id": "symbol:src/renderer/styles/theme.ts#applyHighContrastToDocument",
@@ -84157,976 +84395,984 @@
       "name": "AchievementId",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 334,
-      "endLine": 391
+      "line": 335,
+      "endLine": 392
     },
     {
       "id": "symbol:src/shared/contracts.ts#AchievementState",
       "name": "AchievementState",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 1415,
-      "endLine": 1415
+      "line": 1416,
+      "endLine": 1416
     },
     {
       "id": "symbol:src/shared/contracts.ts#AchievementUnlockResult",
       "name": "AchievementUnlockResult",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 1685,
-      "endLine": 1687
+      "line": 1694,
+      "endLine": 1696
     },
     {
       "id": "symbol:src/shared/contracts.ts#BoardPresentationMode",
       "name": "BoardPresentationMode",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 400,
-      "endLine": 400
+      "line": 401,
+      "endLine": 401
     },
     {
       "id": "symbol:src/shared/contracts.ts#BoardScreenSpaceAA",
       "name": "BoardScreenSpaceAA",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 414,
-      "endLine": 414
+      "line": 415,
+      "endLine": 415
     },
     {
       "id": "symbol:src/shared/contracts.ts#BoardState",
       "name": "BoardState",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 627,
-      "endLine": 681
+      "line": 628,
+      "endLine": 682
     },
     {
       "id": "symbol:src/shared/contracts.ts#BOSS_FLOOR_SCORE_MULTIPLIER",
       "name": "BOSS_FLOOR_SCORE_MULTIPLIER",
       "kind": "value",
       "file": "src/shared/contracts.ts",
-      "line": 66,
-      "endLine": 66
+      "line": 67,
+      "endLine": 67
     },
     {
       "id": "symbol:src/shared/contracts.ts#BossReward",
       "name": "BossReward",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 115,
-      "endLine": 115
+      "line": 116,
+      "endLine": 116
     },
     {
       "id": "symbol:src/shared/contracts.ts#CameraViewportModePreference",
       "name": "CameraViewportModePreference",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 407,
-      "endLine": 407
+      "line": 408,
+      "endLine": 408
     },
     {
       "id": "symbol:src/shared/contracts.ts#CarveDirection",
       "name": "CarveDirection",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 112,
-      "endLine": 112
+      "line": 113,
+      "endLine": 113
     },
     {
       "id": "symbol:src/shared/contracts.ts#ColossusEvent",
       "name": "ColossusEvent",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 722,
-      "endLine": 733
+      "line": 723,
+      "endLine": 734
     },
     {
       "id": "symbol:src/shared/contracts.ts#ColossusState",
       "name": "ColossusState",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 688,
-      "endLine": 710
+      "line": 689,
+      "endLine": 711
     },
     {
       "id": "symbol:src/shared/contracts.ts#ContractFlags",
       "name": "ContractFlags",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 325,
-      "endLine": 330
+      "line": 326,
+      "endLine": 331
+    },
+    {
+      "id": "symbol:src/shared/contracts.ts#CosmeticSlot",
+      "name": "CosmeticSlot",
+      "kind": "type",
+      "file": "src/shared/contracts.ts",
+      "line": 1589,
+      "endLine": 1589
     },
     {
       "id": "symbol:src/shared/contracts.ts#CrashReportSummary",
       "name": "CrashReportSummary",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1693,
-      "endLine": 1698
+      "line": 1702,
+      "endLine": 1707
     },
     {
       "id": "symbol:src/shared/contracts.ts#CURSED_LAST_BONUS_SCORE",
       "name": "CURSED_LAST_BONUS_SCORE",
       "kind": "value",
       "file": "src/shared/contracts.ts",
-      "line": 59,
-      "endLine": 59
+      "line": 60,
+      "endLine": 60
     },
     {
       "id": "symbol:src/shared/contracts.ts#DailyDayPersisted",
       "name": "DailyDayPersisted",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1430,
-      "endLine": 1442
+      "line": 1431,
+      "endLine": 1443
     },
     {
       "id": "symbol:src/shared/contracts.ts#DailyRecordPersisted",
       "name": "DailyRecordPersisted",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1445,
-      "endLine": 1448
+      "line": 1446,
+      "endLine": 1449
     },
     {
       "id": "symbol:src/shared/contracts.ts#DEBUG_REVEAL_MS",
       "name": "DEBUG_REVEAL_MS",
       "kind": "value",
       "file": "src/shared/contracts.ts",
-      "line": 32,
-      "endLine": 32
+      "line": 33,
+      "endLine": 33
     },
     {
       "id": "symbol:src/shared/contracts.ts#DebugFlags",
       "name": "DebugFlags",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 393,
-      "endLine": 397
+      "line": 394,
+      "endLine": 398
     },
     {
       "id": "symbol:src/shared/contracts.ts#DescentRecordPersisted",
       "name": "DescentRecordPersisted",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1418,
-      "endLine": 1427
+      "line": 1419,
+      "endLine": 1428
     },
     {
       "id": "symbol:src/shared/contracts.ts#DesktopApi",
       "name": "DesktopApi",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1721,
-      "endLine": 1780
+      "line": 1730,
+      "endLine": 1789
     },
     {
       "id": "symbol:src/shared/contracts.ts#DisplayMode",
       "name": "DisplayMode",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 68,
-      "endLine": 68
+      "line": 69,
+      "endLine": 69
     },
     {
       "id": "symbol:src/shared/contracts.ts#ElementCastImpact",
       "name": "ElementCastImpact",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 613,
-      "endLine": 625
+      "line": 614,
+      "endLine": 626
     },
     {
       "id": "symbol:src/shared/contracts.ts#ElementReactionImpact",
       "name": "ElementReactionImpact",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 600,
-      "endLine": 611
+      "line": 601,
+      "endLine": 612
     },
     {
       "id": "symbol:src/shared/contracts.ts#FEATURED_OBJECTIVE_STREAK_BONUS_MAX",
       "name": "FEATURED_OBJECTIVE_STREAK_BONUS_MAX",
       "kind": "value",
       "file": "src/shared/contracts.ts",
-      "line": 28,
-      "endLine": 28
+      "line": 29,
+      "endLine": 29
     },
     {
       "id": "symbol:src/shared/contracts.ts#FEATURED_OBJECTIVE_STREAK_BONUS_PER_STEP",
       "name": "FEATURED_OBJECTIVE_STREAK_BONUS_PER_STEP",
       "kind": "value",
       "file": "src/shared/contracts.ts",
-      "line": 27,
-      "endLine": 27
+      "line": 28,
+      "endLine": 28
     },
     {
       "id": "symbol:src/shared/contracts.ts#FEATURED_OBJECTIVE_STREAK_MISS_DECAY",
       "name": "FEATURED_OBJECTIVE_STREAK_MISS_DECAY",
       "kind": "value",
       "file": "src/shared/contracts.ts",
-      "line": 29,
-      "endLine": 29
+      "line": 30,
+      "endLine": 30
     },
     {
       "id": "symbol:src/shared/contracts.ts#FeaturedObjectiveId",
       "name": "FeaturedObjectiveId",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 238,
-      "endLine": 238
+      "line": 239,
+      "endLine": 239
     },
     {
       "id": "symbol:src/shared/contracts.ts#FINDABLE_KIND_SPAWN_WEIGHTS",
       "name": "FINDABLE_KIND_SPAWN_WEIGHTS",
       "kind": "value",
       "file": "src/shared/contracts.ts",
-      "line": 315,
-      "endLine": 320
+      "line": 316,
+      "endLine": 321
     },
     {
       "id": "symbol:src/shared/contracts.ts#FINDABLE_MATCH_SCORE",
       "name": "FINDABLE_MATCH_SCORE",
       "kind": "value",
       "file": "src/shared/contracts.ts",
-      "line": 309,
-      "endLine": 313
+      "line": 310,
+      "endLine": 314
     },
     {
       "id": "symbol:src/shared/contracts.ts#FindableKind",
       "name": "FindableKind",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 306,
-      "endLine": 306
+      "line": 307,
+      "endLine": 307
     },
     {
       "id": "symbol:src/shared/contracts.ts#FLIP_PAR_BONUS_SCORE",
       "name": "FLIP_PAR_BONUS_SCORE",
       "kind": "value",
       "file": "src/shared/contracts.ts",
-      "line": 61,
-      "endLine": 61
+      "line": 62,
+      "endLine": 62
     },
     {
       "id": "symbol:src/shared/contracts.ts#FLOOR_ARCHETYPE_IDS",
       "name": "FLOOR_ARCHETYPE_IDS",
       "kind": "value",
       "file": "src/shared/contracts.ts",
-      "line": 578,
-      "endLine": 596
+      "line": 579,
+      "endLine": 597
     },
     {
       "id": "symbol:src/shared/contracts.ts#FloorArchetypeId",
       "name": "FloorArchetypeId",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 597,
-      "endLine": 597
+      "line": 598,
+      "endLine": 598
     },
     {
       "id": "symbol:src/shared/contracts.ts#FloorTag",
       "name": "FloorTag",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 569,
-      "endLine": 569
+      "line": 570,
+      "endLine": 570
     },
     {
       "id": "symbol:src/shared/contracts.ts#FusionId",
       "name": "FusionId",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 237,
-      "endLine": 237
+      "line": 238,
+      "endLine": 238
     },
     {
       "id": "symbol:src/shared/contracts.ts#GAME_RULES_VERSION",
       "name": "GAME_RULES_VERSION",
       "kind": "value",
       "file": "src/shared/contracts.ts",
-      "line": 24,
-      "endLine": 24
+      "line": 25,
+      "endLine": 25
     },
     {
       "id": "symbol:src/shared/contracts.ts#GameMode",
       "name": "GameMode",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 278,
-      "endLine": 278
+      "line": 279,
+      "endLine": 279
     },
     {
       "id": "symbol:src/shared/contracts.ts#GamepadKeyboardRequest",
       "name": "GamepadKeyboardRequest",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1675,
-      "endLine": 1682
+      "line": 1684,
+      "endLine": 1691
     },
     {
       "id": "symbol:src/shared/contracts.ts#GameplayCommandJournalEntry",
       "name": "GameplayCommandJournalEntry",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 866,
-      "endLine": 870
+      "line": 867,
+      "endLine": 871
     },
     {
       "id": "symbol:src/shared/contracts.ts#GameplayEventJournalEntry",
       "name": "GameplayEventJournalEntry",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 872,
-      "endLine": 882
+      "line": 873,
+      "endLine": 883
     },
     {
       "id": "symbol:src/shared/contracts.ts#GateOmen",
       "name": "GateOmen",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 925,
-      "endLine": 925
+      "line": 926,
+      "endLine": 926
     },
     {
       "id": "symbol:src/shared/contracts.ts#GraphicsQualityPreset",
       "name": "GraphicsQualityPreset",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 417,
-      "endLine": 417
+      "line": 418,
+      "endLine": 418
     },
     {
       "id": "symbol:src/shared/contracts.ts#HourglassEvent",
       "name": "HourglassEvent",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 714,
-      "endLine": 720
+      "line": 715,
+      "endLine": 721
     },
     {
       "id": "symbol:src/shared/contracts.ts#INITIAL_RECALL_FOCUS",
       "name": "INITIAL_RECALL_FOCUS",
       "kind": "value",
       "file": "src/shared/contracts.ts",
-      "line": 51,
-      "endLine": 51
+      "line": 52,
+      "endLine": 52
     },
     {
       "id": "symbol:src/shared/contracts.ts#INITIAL_REGION_SHUFFLE_CHARGES",
       "name": "INITIAL_REGION_SHUFFLE_CHARGES",
       "kind": "value",
       "file": "src/shared/contracts.ts",
-      "line": 48,
-      "endLine": 48
+      "line": 49,
+      "endLine": 49
     },
     {
       "id": "symbol:src/shared/contracts.ts#INITIAL_SHUFFLE_CHARGES",
       "name": "INITIAL_SHUFFLE_CHARGES",
       "kind": "value",
       "file": "src/shared/contracts.ts",
-      "line": 47,
-      "endLine": 47
+      "line": 48,
+      "endLine": 48
     },
     {
       "id": "symbol:src/shared/contracts.ts#LearnedRule",
       "name": "LearnedRule",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 97,
-      "endLine": 100
+      "line": 98,
+      "endLine": 101
     },
     {
       "id": "symbol:src/shared/contracts.ts#LearnedRuleId",
       "name": "LearnedRuleId",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 96,
-      "endLine": 96
+      "line": 97,
+      "endLine": 97
     },
     {
       "id": "symbol:src/shared/contracts.ts#LevelResult",
       "name": "LevelResult",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 753,
-      "endLine": 808
+      "line": 754,
+      "endLine": 809
     },
     {
       "id": "symbol:src/shared/contracts.ts#MATCH_DELAY_MS",
       "name": "MATCH_DELAY_MS",
       "kind": "value",
       "file": "src/shared/contracts.ts",
-      "line": 26,
-      "endLine": 26
+      "line": 27,
+      "endLine": 27
     },
     {
       "id": "symbol:src/shared/contracts.ts#MAX_PINNED_TILES",
       "name": "MAX_PINNED_TILES",
       "kind": "value",
       "file": "src/shared/contracts.ts",
-      "line": 49,
-      "endLine": 49
+      "line": 50,
+      "endLine": 50
     },
     {
       "id": "symbol:src/shared/contracts.ts#MEMORIZE_BASE_MS",
       "name": "MEMORIZE_BASE_MS",
       "kind": "value",
       "file": "src/shared/contracts.ts",
-      "line": 33,
-      "endLine": 33
+      "line": 34,
+      "endLine": 34
     },
     {
       "id": "symbol:src/shared/contracts.ts#MEMORIZE_DECAY_EVERY_N_LEVELS",
       "name": "MEMORIZE_DECAY_EVERY_N_LEVELS",
       "kind": "value",
       "file": "src/shared/contracts.ts",
-      "line": 46,
-      "endLine": 46
+      "line": 47,
+      "endLine": 47
     },
     {
       "id": "symbol:src/shared/contracts.ts#MEMORIZE_MAX_MS",
       "name": "MEMORIZE_MAX_MS",
       "kind": "value",
       "file": "src/shared/contracts.ts",
-      "line": 44,
-      "endLine": 44
+      "line": 45,
+      "endLine": 45
     },
     {
       "id": "symbol:src/shared/contracts.ts#MEMORIZE_MIN_MS",
       "name": "MEMORIZE_MIN_MS",
       "kind": "value",
       "file": "src/shared/contracts.ts",
-      "line": 35,
-      "endLine": 35
+      "line": 36,
+      "endLine": 36
     },
     {
       "id": "symbol:src/shared/contracts.ts#MEMORIZE_PER_TILE_BASE_MS",
       "name": "MEMORIZE_PER_TILE_BASE_MS",
       "kind": "value",
       "file": "src/shared/contracts.ts",
-      "line": 41,
-      "endLine": 41
+      "line": 42,
+      "endLine": 42
     },
     {
       "id": "symbol:src/shared/contracts.ts#MEMORIZE_PER_TILE_MIN_MS",
       "name": "MEMORIZE_PER_TILE_MIN_MS",
       "kind": "value",
       "file": "src/shared/contracts.ts",
-      "line": 43,
-      "endLine": 43
+      "line": 44,
+      "endLine": 44
     },
     {
       "id": "symbol:src/shared/contracts.ts#MEMORIZE_PER_TILE_STEP_MS",
       "name": "MEMORIZE_PER_TILE_STEP_MS",
       "kind": "value",
       "file": "src/shared/contracts.ts",
-      "line": 42,
-      "endLine": 42
+      "line": 43,
+      "endLine": 43
     },
     {
       "id": "symbol:src/shared/contracts.ts#MEMORIZE_STEP_MS",
       "name": "MEMORIZE_STEP_MS",
       "kind": "value",
       "file": "src/shared/contracts.ts",
-      "line": 34,
-      "endLine": 34
+      "line": 35,
+      "endLine": 35
     },
     {
       "id": "symbol:src/shared/contracts.ts#MissBankGrant",
       "name": "MissBankGrant",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 19,
-      "endLine": 22
+      "line": 20,
+      "endLine": 23
     },
     {
       "id": "symbol:src/shared/contracts.ts#MUTATOR_IDS",
       "name": "MUTATOR_IDS",
       "kind": "value",
       "file": "src/shared/contracts.ts",
-      "line": 281,
-      "endLine": 295
+      "line": 282,
+      "endLine": 296
     },
     {
       "id": "symbol:src/shared/contracts.ts#MutatorId",
       "name": "MutatorId",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 296,
-      "endLine": 296
+      "line": 297,
+      "endLine": 297
     },
     {
       "id": "symbol:src/shared/contracts.ts#PassAndPlaySeat",
       "name": "PassAndPlaySeat",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 895,
-      "endLine": 907
+      "line": 896,
+      "endLine": 908
     },
     {
       "id": "symbol:src/shared/contracts.ts#PassAndPlayState",
       "name": "PassAndPlayState",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 909,
-      "endLine": 922
+      "line": 910,
+      "endLine": 923
     },
     {
       "id": "symbol:src/shared/contracts.ts#PlayerStatsPersisted",
       "name": "PlayerStatsPersisted",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1450,
-      "endLine": 1477
+      "line": 1451,
+      "endLine": 1478
     },
     {
       "id": "symbol:src/shared/contracts.ts#PlaytestRunRecordPersisted",
       "name": "PlaytestRunRecordPersisted",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1483,
-      "endLine": 1501
+      "line": 1484,
+      "endLine": 1502
     },
     {
       "id": "symbol:src/shared/contracts.ts#Rating",
       "name": "Rating",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 75,
-      "endLine": 75
+      "line": 76,
+      "endLine": 76
     },
     {
       "id": "symbol:src/shared/contracts.ts#REALM_IDS",
       "name": "REALM_IDS",
       "kind": "value",
       "file": "src/shared/contracts.ts",
-      "line": 91,
-      "endLine": 91
+      "line": 92,
+      "endLine": 92
     },
     {
       "id": "symbol:src/shared/contracts.ts#RealmDoor",
       "name": "RealmDoor",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 117,
-      "endLine": 122
+      "line": 118,
+      "endLine": 123
     },
     {
       "id": "symbol:src/shared/contracts.ts#RealmEvent",
       "name": "RealmEvent",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 124,
-      "endLine": 181
+      "line": 125,
+      "endLine": 182
     },
     {
       "id": "symbol:src/shared/contracts.ts#RealmId",
       "name": "RealmId",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 92,
-      "endLine": 92
+      "line": 93,
+      "endLine": 93
     },
     {
       "id": "symbol:src/shared/contracts.ts#RealmSeverity",
       "name": "RealmSeverity",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 94,
-      "endLine": 94
+      "line": 95,
+      "endLine": 95
     },
     {
       "id": "symbol:src/shared/contracts.ts#RECALL_CLUE_MATCH_SCORE",
       "name": "RECALL_CLUE_MATCH_SCORE",
       "kind": "value",
       "file": "src/shared/contracts.ts",
-      "line": 53,
-      "endLine": 53
+      "line": 54,
+      "endLine": 54
     },
     {
       "id": "symbol:src/shared/contracts.ts#RECALL_FOCUS_MATCH_SCORE",
       "name": "RECALL_FOCUS_MATCH_SCORE",
       "kind": "value",
       "file": "src/shared/contracts.ts",
-      "line": 52,
-      "endLine": 52
+      "line": 53,
+      "endLine": 53
     },
     {
       "id": "symbol:src/shared/contracts.ts#RECALL_FOCUS_MAX",
       "name": "RECALL_FOCUS_MAX",
       "kind": "value",
       "file": "src/shared/contracts.ts",
-      "line": 50,
-      "endLine": 50
+      "line": 51,
+      "endLine": 51
     },
     {
       "id": "symbol:src/shared/contracts.ts#RelicId",
       "name": "RelicId",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 183,
-      "endLine": 210
+      "line": 184,
+      "endLine": 211
     },
     {
       "id": "symbol:src/shared/contracts.ts#RelicTrigger",
       "name": "RelicTrigger",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 216,
-      "endLine": 225
+      "line": 217,
+      "endLine": 226
     },
     {
       "id": "symbol:src/shared/contracts.ts#RelicTriggerTotal",
       "name": "RelicTriggerTotal",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 230,
-      "endLine": 235
+      "line": 231,
+      "endLine": 236
     },
     {
       "id": "symbol:src/shared/contracts.ts#RendererErrorKind",
       "name": "RendererErrorKind",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 1701,
-      "endLine": 1701
+      "line": 1710,
+      "endLine": 1710
     },
     {
       "id": "symbol:src/shared/contracts.ts#RendererErrorReport",
       "name": "RendererErrorReport",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1704,
-      "endLine": 1709
+      "line": 1713,
+      "endLine": 1718
     },
     {
       "id": "symbol:src/shared/contracts.ts#ReplayEndEntryPersisted",
       "name": "ReplayEndEntryPersisted",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1504,
-      "endLine": 1510
+      "line": 1505,
+      "endLine": 1511
     },
     {
       "id": "symbol:src/shared/contracts.ts#ReplayRecordPersisted",
       "name": "ReplayRecordPersisted",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1513,
-      "endLine": 1520
+      "line": 1514,
+      "endLine": 1521
     },
     {
       "id": "symbol:src/shared/contracts.ts#RepriseTurn",
       "name": "RepriseTurn",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 107,
-      "endLine": 110
+      "line": 108,
+      "endLine": 111
     },
     {
       "id": "symbol:src/shared/contracts.ts#RESOLVE_DELAY_MULTIPLIER_MIN",
       "name": "RESOLVE_DELAY_MULTIPLIER_MIN",
       "kind": "value",
       "file": "src/shared/contracts.ts",
-      "line": 31,
-      "endLine": 31
+      "line": 32,
+      "endLine": 32
     },
     {
       "id": "symbol:src/shared/contracts.ts#ResumableRunStatus",
       "name": "ResumableRunStatus",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 331,
-      "endLine": 331
+      "line": 332,
+      "endLine": 332
     },
     {
       "id": "symbol:src/shared/contracts.ts#RichPresenceState",
       "name": "RichPresenceState",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1588,
-      "endLine": 1592
+      "line": 1597,
+      "endLine": 1601
     },
     {
       "id": "symbol:src/shared/contracts.ts#RichPresenceToken",
       "name": "RichPresenceToken",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 1586,
-      "endLine": 1586
+      "line": 1595,
+      "endLine": 1595
     },
     {
       "id": "symbol:src/shared/contracts.ts#RunEndReason",
       "name": "RunEndReason",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 85,
-      "endLine": 85
+      "line": 86,
+      "endLine": 86
     },
     {
       "id": "symbol:src/shared/contracts.ts#RunHistoryRecord",
       "name": "RunHistoryRecord",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1527,
-      "endLine": 1552
+      "line": 1528,
+      "endLine": 1553
     },
     {
       "id": "symbol:src/shared/contracts.ts#RunImageSaveResult",
       "name": "RunImageSaveResult",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 1783,
-      "endLine": 1783
+      "line": 1792,
+      "endLine": 1792
     },
     {
       "id": "symbol:src/shared/contracts.ts#RunState",
       "name": "RunState",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 927,
-      "endLine": 1413
+      "line": 928,
+      "endLine": 1414
     },
     {
       "id": "symbol:src/shared/contracts.ts#RunStatus",
       "name": "RunStatus",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 332,
-      "endLine": 332
+      "line": 333,
+      "endLine": 333
     },
     {
       "id": "symbol:src/shared/contracts.ts#RunSummary",
       "name": "RunSummary",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 825,
-      "endLine": 864
+      "line": 826,
+      "endLine": 865
     },
     {
       "id": "symbol:src/shared/contracts.ts#RunTimerState",
       "name": "RunTimerState",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 884,
-      "endLine": 889
+      "line": 885,
+      "endLine": 890
     },
     {
       "id": "symbol:src/shared/contracts.ts#SAVE_SCHEMA_VERSION",
       "name": "SAVE_SCHEMA_VERSION",
       "kind": "value",
       "file": "src/shared/contracts.ts",
-      "line": 16,
-      "endLine": 16
+      "line": 17,
+      "endLine": 17
     },
     {
       "id": "symbol:src/shared/contracts.ts#SaveData",
       "name": "SaveData",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1554,
-      "endLine": 1580
+      "line": 1555,
+      "endLine": 1586
     },
     {
       "id": "symbol:src/shared/contracts.ts#SaveFileCheckResult",
       "name": "SaveFileCheckResult",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 1717,
-      "endLine": 1719
+      "line": 1726,
+      "endLine": 1728
     },
     {
       "id": "symbol:src/shared/contracts.ts#SCHOLAR_STYLE_FLOOR_BONUS_SCORE",
       "name": "SCHOLAR_STYLE_FLOOR_BONUS_SCORE",
       "kind": "value",
       "file": "src/shared/contracts.ts",
-      "line": 57,
-      "endLine": 57
+      "line": 58,
+      "endLine": 58
     },
     {
       "id": "symbol:src/shared/contracts.ts#SessionStats",
       "name": "SessionStats",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 735,
-      "endLine": 751
+      "line": 736,
+      "endLine": 752
     },
     {
       "id": "symbol:src/shared/contracts.ts#Settings",
       "name": "Settings",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 419,
-      "endLine": 485
+      "line": 420,
+      "endLine": 486
     },
     {
       "id": "symbol:src/shared/contracts.ts#SHIFTING_BOUNTY_MATCH_BONUS",
       "name": "SHIFTING_BOUNTY_MATCH_BONUS",
       "kind": "value",
       "file": "src/shared/contracts.ts",
-      "line": 63,
-      "endLine": 63
+      "line": 64,
+      "endLine": 64
     },
     {
       "id": "symbol:src/shared/contracts.ts#SHIFTING_WARD_MATCH_PENALTY",
       "name": "SHIFTING_WARD_MATCH_PENALTY",
       "kind": "value",
       "file": "src/shared/contracts.ts",
-      "line": 65,
-      "endLine": 65
+      "line": 66,
+      "endLine": 66
     },
     {
       "id": "symbol:src/shared/contracts.ts#SleepingPair",
       "name": "SleepingPair",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 102,
-      "endLine": 105
+      "line": 103,
+      "endLine": 106
     },
     {
       "id": "symbol:src/shared/contracts.ts#SteamDailyBoardView",
       "name": "SteamDailyBoardView",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1657,
-      "endLine": 1669
+      "line": 1666,
+      "endLine": 1678
     },
     {
       "id": "symbol:src/shared/contracts.ts#SteamDailyResult",
       "name": "SteamDailyResult",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1633,
-      "endLine": 1636
+      "line": 1642,
+      "endLine": 1645
     },
     {
       "id": "symbol:src/shared/contracts.ts#SteamDailyRun",
       "name": "SteamDailyRun",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1626,
-      "endLine": 1630
+      "line": 1635,
+      "endLine": 1639
     },
     {
       "id": "symbol:src/shared/contracts.ts#SteamLeaderboardId",
       "name": "SteamLeaderboardId",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 1606,
-      "endLine": 1606
+      "line": 1615,
+      "endLine": 1615
     },
     {
       "id": "symbol:src/shared/contracts.ts#SteamLeaderboardRow",
       "name": "SteamLeaderboardRow",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1638,
-      "endLine": 1644
+      "line": 1647,
+      "endLine": 1653
     },
     {
       "id": "symbol:src/shared/contracts.ts#SteamLeaderboardRun",
       "name": "SteamLeaderboardRun",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1613,
-      "endLine": 1623
+      "line": 1622,
+      "endLine": 1632
     },
     {
       "id": "symbol:src/shared/contracts.ts#SteamLeaderboardView",
       "name": "SteamLeaderboardView",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1647,
-      "endLine": 1651
+      "line": 1656,
+      "endLine": 1660
     },
     {
       "id": "symbol:src/shared/contracts.ts#SteamRunStats",
       "name": "SteamRunStats",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1599,
-      "endLine": 1603
+      "line": 1608,
+      "endLine": 1612
     },
     {
       "id": "symbol:src/shared/contracts.ts#SubscreenReturnView",
       "name": "SubscreenReturnView",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 263,
-      "endLine": 263
+      "line": 264,
+      "endLine": 264
     },
     {
       "id": "symbol:src/shared/contracts.ts#Tile",
       "name": "Tile",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 487,
-      "endLine": 567
+      "line": 488,
+      "endLine": 568
     },
     {
       "id": "symbol:src/shared/contracts.ts#TileState",
       "name": "TileState",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 69,
-      "endLine": 69
+      "line": 70,
+      "endLine": 70
     },
     {
       "id": "symbol:src/shared/contracts.ts#TileSuit",
       "name": "TileSuit",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 74,
-      "endLine": 74
+      "line": 75,
+      "endLine": 75
     },
     {
       "id": "symbol:src/shared/contracts.ts#TileTraitKind",
       "name": "TileTraitKind",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 824,
-      "endLine": 824
+      "line": 825,
+      "endLine": 825
     },
     {
       "id": "symbol:src/shared/contracts.ts#VIEW_STATES",
       "name": "VIEW_STATES",
       "kind": "value",
       "file": "src/shared/contracts.ts",
-      "line": 247,
-      "endLine": 258
+      "line": 248,
+      "endLine": 259
     },
     {
       "id": "symbol:src/shared/contracts.ts#ViewState",
       "name": "ViewState",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 260,
-      "endLine": 260
+      "line": 261,
+      "endLine": 261
     },
     {
       "id": "symbol:src/shared/contracts.ts#WeakerShuffleMode",
       "name": "WeakerShuffleMode",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 323,
-      "endLine": 323
+      "line": 324,
+      "endLine": 324
     },
     {
       "id": "symbol:src/shared/contracts.ts#ZoneResult",
       "name": "ZoneResult",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 815,
-      "endLine": 822
+      "line": 816,
+      "endLine": 823
     },
     {
       "id": "symbol:src/shared/contracts.ts#ZoneState",
       "name": "ZoneState",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 810,
-      "endLine": 813
+      "line": 811,
+      "endLine": 814
     },
     {
       "id": "symbol:src/shared/controller-back-contract.ts#CONTROLLER_BACK_CONTRACT",
@@ -85161,52 +85407,68 @@
       "endLine": 66
     },
     {
+      "id": "symbol:src/shared/cosmetic-ids.ts#CARD_BACK_IDS",
+      "name": "CARD_BACK_IDS",
+      "kind": "value",
+      "file": "src/shared/cosmetic-ids.ts",
+      "line": 50,
+      "endLine": 58
+    },
+    {
+      "id": "symbol:src/shared/cosmetic-ids.ts#CardBackId",
+      "name": "CardBackId",
+      "kind": "type",
+      "file": "src/shared/cosmetic-ids.ts",
+      "line": 60,
+      "endLine": 60
+    },
+    {
       "id": "symbol:src/shared/cosmetic-ids.ts#COSMETIC_IDS",
       "name": "COSMETIC_IDS",
       "kind": "value",
       "file": "src/shared/cosmetic-ids.ts",
       "line": 1,
-      "endLine": 38
+      "endLine": 45
+    },
+    {
+      "id": "symbol:src/shared/cosmetic-ids.ts#COSMETIC_SLOTS",
+      "name": "COSMETIC_SLOTS",
+      "kind": "value",
+      "file": "src/shared/cosmetic-ids.ts",
+      "line": 64,
+      "endLine": 64
     },
     {
       "id": "symbol:src/shared/cosmetic-ids.ts#CosmeticId",
       "name": "CosmeticId",
       "kind": "type",
       "file": "src/shared/cosmetic-ids.ts",
-      "line": 40,
-      "endLine": 40
+      "line": 47,
+      "endLine": 47
     },
     {
-      "id": "symbol:src/shared/cosmetics.ts#CARD_THEME_CATALOG",
-      "name": "CARD_THEME_CATALOG",
+      "id": "symbol:src/shared/cosmetic-ids.ts#cosmeticSlotOfId",
+      "name": "cosmeticSlotOfId",
       "kind": "value",
-      "file": "src/shared/cosmetics.ts",
-      "line": 368,
-      "endLine": 375
+      "file": "src/shared/cosmetic-ids.ts",
+      "line": 70,
+      "endLine": 76
     },
     {
-      "id": "symbol:src/shared/cosmetics.ts#CardThemeId",
-      "name": "CardThemeId",
-      "kind": "type",
+      "id": "symbol:src/shared/cosmetics.ts#CardBackId",
+      "name": "CardBackId",
+      "kind": "ExportSpecifier",
       "file": "src/shared/cosmetics.ts",
-      "line": 8,
-      "endLine": 8
-    },
-    {
-      "id": "symbol:src/shared/cosmetics.ts#CardThemeRow",
-      "name": "CardThemeRow",
-      "kind": "interface",
-      "file": "src/shared/cosmetics.ts",
-      "line": 28,
-      "endLine": 39
+      "line": 5,
+      "endLine": 5
     },
     {
       "id": "symbol:src/shared/cosmetics.ts#COSMETIC_CATALOG",
       "name": "COSMETIC_CATALOG",
       "kind": "value",
       "file": "src/shared/cosmetics.ts",
-      "line": 43,
-      "endLine": 366
+      "line": 34,
+      "endLine": 422
     },
     {
       "id": "symbol:src/shared/cosmetics.ts#COSMETIC_IDS",
@@ -85221,16 +85483,16 @@
       "name": "COSMETIC_UNLOCK_PREFIX",
       "kind": "value",
       "file": "src/shared/cosmetics.ts",
-      "line": 41,
-      "endLine": 41
+      "line": 32,
+      "endLine": 32
     },
     {
       "id": "symbol:src/shared/cosmetics.ts#CosmeticDefinition",
       "name": "CosmeticDefinition",
       "kind": "interface",
       "file": "src/shared/cosmetics.ts",
-      "line": 10,
-      "endLine": 21
+      "line": 9,
+      "endLine": 25
     },
     {
       "id": "symbol:src/shared/cosmetics.ts#CosmeticId",
@@ -85245,112 +85507,120 @@
       "name": "cosmeticIsOwned",
       "kind": "value",
       "file": "src/shared/cosmetics.ts",
-      "line": 397,
-      "endLine": 403
+      "line": 431,
+      "endLine": 440
     },
     {
       "id": "symbol:src/shared/cosmetics.ts#CosmeticSlot",
       "name": "CosmeticSlot",
-      "kind": "type",
+      "kind": "ExportSpecifier",
       "file": "src/shared/cosmetics.ts",
-      "line": 7,
-      "endLine": 7
+      "line": 6,
+      "endLine": 6
     },
     {
       "id": "symbol:src/shared/cosmetics.ts#CosmeticStateRow",
       "name": "CosmeticStateRow",
       "kind": "interface",
       "file": "src/shared/cosmetics.ts",
-      "line": 23,
-      "endLine": 26
+      "line": 27,
+      "endLine": 30
     },
     {
       "id": "symbol:src/shared/cosmetics.ts#CosmeticStatus",
       "name": "CosmeticStatus",
       "kind": "type",
       "file": "src/shared/cosmetics.ts",
-      "line": 9,
-      "endLine": 9
+      "line": 8,
+      "endLine": 8
     },
     {
       "id": "symbol:src/shared/cosmetics.ts#cosmeticUnlockTag",
       "name": "cosmeticUnlockTag",
       "kind": "value",
       "file": "src/shared/cosmetics.ts",
-      "line": 395,
-      "endLine": 395
+      "line": 429,
+      "endLine": 429
     },
     {
       "id": "symbol:src/shared/cosmetics.ts#deriveCosmeticStates",
       "name": "deriveCosmeticStates",
       "kind": "value",
       "file": "src/shared/cosmetics.ts",
-      "line": 416,
-      "endLine": 437
+      "line": 459,
+      "endLine": 486
     },
     {
-      "id": "symbol:src/shared/cosmetics.ts#getCardThemeRows",
-      "name": "getCardThemeRows",
+      "id": "symbol:src/shared/cosmetics.ts#equipCosmetic",
+      "name": "equipCosmetic",
       "kind": "value",
       "file": "src/shared/cosmetics.ts",
-      "line": 454,
-      "endLine": 457
+      "line": 517,
+      "endLine": 523
     },
     {
       "id": "symbol:src/shared/cosmetics.ts#getCosmeticCatalogRows",
       "name": "getCosmeticCatalogRows",
       "kind": "value",
       "file": "src/shared/cosmetics.ts",
-      "line": 390,
-      "endLine": 391
+      "line": 424,
+      "endLine": 425
     },
     {
       "id": "symbol:src/shared/cosmetics.ts#getCosmeticCollectionRows",
       "name": "getCosmeticCollectionRows",
       "kind": "value",
       "file": "src/shared/cosmetics.ts",
-      "line": 444,
-      "endLine": 444
+      "line": 493,
+      "endLine": 493
     },
     {
       "id": "symbol:src/shared/cosmetics.ts#getCosmeticProgressTrackRows",
       "name": "getCosmeticProgressTrackRows",
       "kind": "ExportSpecifier",
       "file": "src/shared/cosmetics.ts",
-      "line": 464,
-      "endLine": 464
+      "line": 526,
+      "endLine": 526
     },
     {
       "id": "symbol:src/shared/cosmetics.ts#getCosmeticTrackRows",
       "name": "getCosmeticTrackRows",
       "kind": "ExportSpecifier",
       "file": "src/shared/cosmetics.ts",
-      "line": 464,
-      "endLine": 464
+      "line": 526,
+      "endLine": 526
     },
     {
-      "id": "symbol:src/shared/cosmetics.ts#getEquippedCardTheme",
-      "name": "getEquippedCardTheme",
+      "id": "symbol:src/shared/cosmetics.ts#getEquippedCardBackId",
+      "name": "getEquippedCardBackId",
       "kind": "value",
       "file": "src/shared/cosmetics.ts",
-      "line": 459,
-      "endLine": 460
+      "line": 508,
+      "endLine": 511
     },
     {
       "id": "symbol:src/shared/cosmetics.ts#getEquippedCosmeticId",
       "name": "getEquippedCosmeticId",
       "kind": "value",
       "file": "src/shared/cosmetics.ts",
-      "line": 451,
-      "endLine": 452
+      "line": 500,
+      "endLine": 501
     },
     {
       "id": "symbol:src/shared/cosmetics.ts#getOwnedCosmeticIds",
       "name": "getOwnedCosmeticIds",
       "kind": "value",
       "file": "src/shared/cosmetics.ts",
-      "line": 446,
-      "endLine": 449
+      "line": 495,
+      "endLine": 498
+    },
+    {
+      "id": "symbol:src/shared/cosmetics.ts#isCardBackId",
+      "name": "isCardBackId",
+      "kind": "value",
+      "file": "src/shared/cosmetics.ts",
+      "line": 505,
+      "endLine": 505
     },
     {
       "id": "symbol:src/shared/crash-report-summary.ts#describeCrashReports",
@@ -99493,208 +99763,208 @@
       "name": "ACHIEVEMENT_IDS",
       "kind": "value",
       "file": "src/shared/save-data.ts",
-      "line": 109,
-      "endLine": 149
+      "line": 110,
+      "endLine": 150
     },
     {
       "id": "symbol:src/shared/save-data.ts#createAchievementState",
       "name": "createAchievementState",
       "kind": "value",
       "file": "src/shared/save-data.ts",
-      "line": 151,
-      "endLine": 158
+      "line": 152,
+      "endLine": 159
     },
     {
       "id": "symbol:src/shared/save-data.ts#createDefaultSaveData",
       "name": "createDefaultSaveData",
       "kind": "value",
       "file": "src/shared/save-data.ts",
-      "line": 397,
-      "endLine": 409
+      "line": 398,
+      "endLine": 410
     },
     {
       "id": "symbol:src/shared/save-data.ts#DEFAULT_SETTINGS",
       "name": "DEFAULT_SETTINGS",
       "kind": "value",
       "file": "src/shared/save-data.ts",
-      "line": 37,
-      "endLine": 68
+      "line": 38,
+      "endLine": 69
     },
     {
       "id": "symbol:src/shared/save-data.ts#MACHINE_LOCAL_SETTING_KEYS",
       "name": "MACHINE_LOCAL_SETTING_KEYS",
       "kind": "value",
       "file": "src/shared/save-data.ts",
-      "line": 614,
-      "endLine": 614
+      "line": 617,
+      "endLine": 617
     },
     {
       "id": "symbol:src/shared/save-data.ts#MachineLocalSettingKey",
       "name": "MachineLocalSettingKey",
       "kind": "type",
       "file": "src/shared/save-data.ts",
-      "line": 615,
-      "endLine": 615
+      "line": 618,
+      "endLine": 618
     },
     {
       "id": "symbol:src/shared/save-data.ts#MachineLocalSettings",
       "name": "MachineLocalSettings",
       "kind": "type",
       "file": "src/shared/save-data.ts",
-      "line": 616,
-      "endLine": 616
+      "line": 619,
+      "endLine": 619
     },
     {
       "id": "symbol:src/shared/save-data.ts#mergeBestFloorNoPowers",
       "name": "mergeBestFloorNoPowers",
       "kind": "value",
       "file": "src/shared/save-data.ts",
-      "line": 784,
-      "endLine": 795
+      "line": 806,
+      "endLine": 817
     },
     {
       "id": "symbol:src/shared/save-data.ts#mergeChainFloorStats",
       "name": "mergeChainFloorStats",
       "kind": "value",
       "file": "src/shared/save-data.ts",
-      "line": 757,
-      "endLine": 770
+      "line": 779,
+      "endLine": 792
     },
     {
       "id": "symbol:src/shared/save-data.ts#mergeEncoreFromRun",
       "name": "mergeEncoreFromRun",
       "kind": "value",
       "file": "src/shared/save-data.ts",
-      "line": 797,
-      "endLine": 804
+      "line": 819,
+      "endLine": 826
     },
     {
       "id": "symbol:src/shared/save-data.ts#mergeRunsFinished",
       "name": "mergeRunsFinished",
       "kind": "value",
       "file": "src/shared/save-data.ts",
-      "line": 776,
-      "endLine": 782
+      "line": 798,
+      "endLine": 804
     },
     {
       "id": "symbol:src/shared/save-data.ts#normalizeMachineLocalSettings",
       "name": "normalizeMachineLocalSettings",
       "kind": "value",
       "file": "src/shared/save-data.ts",
-      "line": 621,
-      "endLine": 634
+      "line": 624,
+      "endLine": 637
     },
     {
       "id": "symbol:src/shared/save-data.ts#normalizeRunSummary",
       "name": "normalizeRunSummary",
       "kind": "value",
       "file": "src/shared/save-data.ts",
-      "line": 291,
-      "endLine": 395
+      "line": 292,
+      "endLine": 396
     },
     {
       "id": "symbol:src/shared/save-data.ts#normalizeSaveData",
       "name": "normalizeSaveData",
       "kind": "value",
       "file": "src/shared/save-data.ts",
-      "line": 672,
-      "endLine": 747
+      "line": 675,
+      "endLine": 755
     },
     {
       "id": "symbol:src/shared/save-data.ts#normalizeUnknownSaveData",
       "name": "normalizeUnknownSaveData",
       "kind": "value",
       "file": "src/shared/save-data.ts",
-      "line": 583,
-      "endLine": 586
+      "line": 586,
+      "endLine": 589
     },
     {
       "id": "symbol:src/shared/save-data.ts#normalizeUnknownSaveDataOrThrow",
       "name": "normalizeUnknownSaveDataOrThrow",
       "kind": "value",
       "file": "src/shared/save-data.ts",
-      "line": 588,
-      "endLine": 600
+      "line": 591,
+      "endLine": 603
     },
     {
       "id": "symbol:src/shared/save-data.ts#normalizeUnknownSettings",
       "name": "normalizeUnknownSettings",
       "kind": "value",
       "file": "src/shared/save-data.ts",
-      "line": 602,
-      "endLine": 605
+      "line": 605,
+      "endLine": 608
     },
     {
       "id": "symbol:src/shared/save-data.ts#normalizeUnknownSettingsOrThrow",
       "name": "normalizeUnknownSettingsOrThrow",
       "kind": "value",
       "file": "src/shared/save-data.ts",
-      "line": 664,
-      "endLine": 670
+      "line": 667,
+      "endLine": 673
     },
     {
       "id": "symbol:src/shared/save-data.ts#overlayMachineLocalSettings",
       "name": "overlayMachineLocalSettings",
       "kind": "value",
       "file": "src/shared/save-data.ts",
-      "line": 646,
-      "endLine": 652
+      "line": 649,
+      "endLine": 655
     },
     {
       "id": "symbol:src/shared/save-data.ts#RUN_HISTORY_SEED_CAP",
       "name": "RUN_HISTORY_SEED_CAP",
       "kind": "value",
       "file": "src/shared/save-data.ts",
-      "line": 174,
-      "endLine": 174
+      "line": 175,
+      "endLine": 175
     },
     {
       "id": "symbol:src/shared/save-data.ts#saveDataBoundarySchema",
       "name": "saveDataBoundarySchema",
       "kind": "value",
       "file": "src/shared/save-data.ts",
-      "line": 448,
-      "endLine": 465
+      "line": 449,
+      "endLine": 467
     },
     {
       "id": "symbol:src/shared/save-data.ts#SETTINGS_NUMERIC_RANGES",
       "name": "SETTINGS_NUMERIC_RANGES",
       "kind": "value",
       "file": "src/shared/save-data.ts",
-      "line": 100,
-      "endLine": 107
+      "line": 101,
+      "endLine": 108
     },
     {
       "id": "symbol:src/shared/save-data.ts#settingsBoundarySchema",
       "name": "settingsBoundarySchema",
       "kind": "value",
       "file": "src/shared/save-data.ts",
-      "line": 417,
-      "endLine": 444
+      "line": 418,
+      "endLine": 445
     },
     {
       "id": "symbol:src/shared/save-data.ts#splitMachineLocalSettings",
       "name": "splitMachineLocalSettings",
       "kind": "value",
       "file": "src/shared/save-data.ts",
-      "line": 637,
-      "endLine": 640
+      "line": 640,
+      "endLine": 643
     },
     {
       "id": "symbol:src/shared/save-data.ts#SyncedSaveData",
       "name": "SyncedSaveData",
       "kind": "type",
       "file": "src/shared/save-data.ts",
-      "line": 618,
-      "endLine": 618
+      "line": 621,
+      "endLine": 621
     },
     {
       "id": "symbol:src/shared/save-data.ts#withoutMachineLocalSettings",
       "name": "withoutMachineLocalSettings",
       "kind": "value",
       "file": "src/shared/save-data.ts",
-      "line": 655,
-      "endLine": 662
+      "line": 658,
+      "endLine": 665
     },
     {
       "id": "symbol:src/shared/save-field-policy.ts#getSaveFieldPolicies",
@@ -105499,7 +105769,7 @@
         },
         {
           "path": "src/renderer/store/useAppStore.ts",
-          "line": 22
+          "line": 23
         },
         {
           "path": "src/renderer/components/GameScreen.tsx",
@@ -109039,7 +109309,7 @@
         },
         {
           "path": "src/shared/save-data.ts",
-          "line": 35
+          "line": 36
         },
         {
           "path": "src/main/persistence.ts",
@@ -109368,7 +109638,7 @@
         },
         {
           "path": "src/renderer/store/useAppStore.ts",
-          "line": 21
+          "line": 22
         },
         {
           "path": "src/renderer/components/runShellToolCatalog.ts",
@@ -109617,7 +109887,7 @@
         },
         {
           "path": "src/renderer/store/useAppStore.ts",
-          "line": 7
+          "line": 8
         },
         {
           "path": "src/renderer/components/GameScreen.tsx",
@@ -109803,7 +110073,7 @@
         },
         {
           "path": "src/renderer/store/useAppStore.ts",
-          "line": 21
+          "line": 22
         }
       ],
       "tests": [
@@ -117956,6 +118226,12 @@
       "kind": "exports"
     },
     {
+      "id": "exports:src/renderer/components/AnimatedCardGlow.tsx->symbol:src/renderer/components/AnimatedCardGlow.tsx#CardBackSpinPlacement",
+      "source": "file:src/renderer/components/AnimatedCardGlow.tsx",
+      "target": "symbol:src/renderer/components/AnimatedCardGlow.tsx#CardBackSpinPlacement",
+      "kind": "exports"
+    },
+    {
       "id": "exports:src/renderer/components/AppErrorBoundary.tsx->symbol:src/renderer/components/AppErrorBoundary.tsx#AppErrorBoundary",
       "source": "file:src/renderer/components/AppErrorBoundary.tsx",
       "target": "symbol:src/renderer/components/AppErrorBoundary.tsx#AppErrorBoundary",
@@ -118397,6 +118673,30 @@
       "id": "exports:src/renderer/components/cardArcaneGlowShaderGlsl.ts->symbol:src/renderer/components/cardArcaneGlowShaderGlsl.ts#CARD_ARCANE_GLOW_FRAGMENT_SHADER",
       "source": "file:src/renderer/components/cardArcaneGlowShaderGlsl.ts",
       "target": "symbol:src/renderer/components/cardArcaneGlowShaderGlsl.ts#CARD_ARCANE_GLOW_FRAGMENT_SHADER",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/components/cardBackArt.ts->symbol:src/renderer/components/cardBackArt.ts#CARD_BACK_ART",
+      "source": "file:src/renderer/components/cardBackArt.ts",
+      "target": "symbol:src/renderer/components/cardBackArt.ts#CARD_BACK_ART",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/components/cardBackArt.ts->symbol:src/renderer/components/cardBackArt.ts#CardBackArt",
+      "source": "file:src/renderer/components/cardBackArt.ts",
+      "target": "symbol:src/renderer/components/cardBackArt.ts#CardBackArt",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/components/cardBackArt.ts->symbol:src/renderer/components/cardBackArt.ts#cardBackPlateUrl",
+      "source": "file:src/renderer/components/cardBackArt.ts",
+      "target": "symbol:src/renderer/components/cardBackArt.ts#cardBackPlateUrl",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/components/cardBackArt.ts->symbol:src/renderer/components/cardBackArt.ts#CardBackSpinDisc",
+      "source": "file:src/renderer/components/cardBackArt.ts",
+      "target": "symbol:src/renderer/components/cardBackArt.ts#CardBackSpinDisc",
       "kind": "exports"
     },
     {
@@ -124700,6 +125000,12 @@
       "kind": "exports"
     },
     {
+      "id": "exports:src/renderer/components/tileTextures.ts->symbol:src/renderer/components/tileTextures.ts#getCardBackSpinDisc",
+      "source": "file:src/renderer/components/tileTextures.ts",
+      "target": "symbol:src/renderer/components/tileTextures.ts#getCardBackSpinDisc",
+      "kind": "exports"
+    },
+    {
       "id": "exports:src/renderer/components/tileTextures.ts->symbol:src/renderer/components/tileTextures.ts#getCardBackSpinTexture",
       "source": "file:src/renderer/components/tileTextures.ts",
       "target": "symbol:src/renderer/components/tileTextures.ts#getCardBackSpinTexture",
@@ -124808,6 +125114,12 @@
       "kind": "exports"
     },
     {
+      "id": "exports:src/renderer/components/tileTextures.ts->symbol:src/renderer/components/tileTextures.ts#preloadEquippedCardBackImages",
+      "source": "file:src/renderer/components/tileTextures.ts",
+      "target": "symbol:src/renderer/components/tileTextures.ts#preloadEquippedCardBackImages",
+      "kind": "exports"
+    },
+    {
       "id": "exports:src/renderer/components/tileTextures.ts->symbol:src/renderer/components/tileTextures.ts#preloadTileTextureImages",
       "source": "file:src/renderer/components/tileTextures.ts",
       "target": "symbol:src/renderer/components/tileTextures.ts#preloadTileTextureImages",
@@ -124847,6 +125159,12 @@
       "id": "exports:src/renderer/components/tileTextures.ts->symbol:src/renderer/components/tileTextures.ts#setTileTextureSamplingQuality",
       "source": "file:src/renderer/components/tileTextures.ts",
       "target": "symbol:src/renderer/components/tileTextures.ts#setTileTextureSamplingQuality",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/components/tileTextures.ts->symbol:src/renderer/components/tileTextures.ts#showEquippedCardBack",
+      "source": "file:src/renderer/components/tileTextures.ts",
+      "target": "symbol:src/renderer/components/tileTextures.ts#showEquippedCardBack",
       "kind": "exports"
     },
     {
@@ -132590,6 +132908,12 @@
       "kind": "exports"
     },
     {
+      "id": "exports:src/shared/contracts.ts->symbol:src/shared/contracts.ts#CosmeticSlot",
+      "source": "file:src/shared/contracts.ts",
+      "target": "symbol:src/shared/contracts.ts#CosmeticSlot",
+      "kind": "exports"
+    },
+    {
       "id": "exports:src/shared/contracts.ts->symbol:src/shared/contracts.ts#CrashReportSummary",
       "source": "file:src/shared/contracts.ts",
       "target": "symbol:src/shared/contracts.ts#CrashReportSummary",
@@ -133268,9 +133592,27 @@
       "kind": "exports"
     },
     {
+      "id": "exports:src/shared/cosmetic-ids.ts->symbol:src/shared/cosmetic-ids.ts#CARD_BACK_IDS",
+      "source": "file:src/shared/cosmetic-ids.ts",
+      "target": "symbol:src/shared/cosmetic-ids.ts#CARD_BACK_IDS",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/cosmetic-ids.ts->symbol:src/shared/cosmetic-ids.ts#CardBackId",
+      "source": "file:src/shared/cosmetic-ids.ts",
+      "target": "symbol:src/shared/cosmetic-ids.ts#CardBackId",
+      "kind": "exports"
+    },
+    {
       "id": "exports:src/shared/cosmetic-ids.ts->symbol:src/shared/cosmetic-ids.ts#COSMETIC_IDS",
       "source": "file:src/shared/cosmetic-ids.ts",
       "target": "symbol:src/shared/cosmetic-ids.ts#COSMETIC_IDS",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/cosmetic-ids.ts->symbol:src/shared/cosmetic-ids.ts#COSMETIC_SLOTS",
+      "source": "file:src/shared/cosmetic-ids.ts",
+      "target": "symbol:src/shared/cosmetic-ids.ts#COSMETIC_SLOTS",
       "kind": "exports"
     },
     {
@@ -133280,21 +133622,15 @@
       "kind": "exports"
     },
     {
-      "id": "exports:src/shared/cosmetics.ts->symbol:src/shared/cosmetics.ts#CARD_THEME_CATALOG",
-      "source": "file:src/shared/cosmetics.ts",
-      "target": "symbol:src/shared/cosmetics.ts#CARD_THEME_CATALOG",
+      "id": "exports:src/shared/cosmetic-ids.ts->symbol:src/shared/cosmetic-ids.ts#cosmeticSlotOfId",
+      "source": "file:src/shared/cosmetic-ids.ts",
+      "target": "symbol:src/shared/cosmetic-ids.ts#cosmeticSlotOfId",
       "kind": "exports"
     },
     {
-      "id": "exports:src/shared/cosmetics.ts->symbol:src/shared/cosmetics.ts#CardThemeId",
+      "id": "exports:src/shared/cosmetics.ts->symbol:src/shared/cosmetics.ts#CardBackId",
       "source": "file:src/shared/cosmetics.ts",
-      "target": "symbol:src/shared/cosmetics.ts#CardThemeId",
-      "kind": "exports"
-    },
-    {
-      "id": "exports:src/shared/cosmetics.ts->symbol:src/shared/cosmetics.ts#CardThemeRow",
-      "source": "file:src/shared/cosmetics.ts",
-      "target": "symbol:src/shared/cosmetics.ts#CardThemeRow",
+      "target": "symbol:src/shared/cosmetics.ts#CardBackId",
       "kind": "exports"
     },
     {
@@ -133364,9 +133700,9 @@
       "kind": "exports"
     },
     {
-      "id": "exports:src/shared/cosmetics.ts->symbol:src/shared/cosmetics.ts#getCardThemeRows",
+      "id": "exports:src/shared/cosmetics.ts->symbol:src/shared/cosmetics.ts#equipCosmetic",
       "source": "file:src/shared/cosmetics.ts",
-      "target": "symbol:src/shared/cosmetics.ts#getCardThemeRows",
+      "target": "symbol:src/shared/cosmetics.ts#equipCosmetic",
       "kind": "exports"
     },
     {
@@ -133394,9 +133730,9 @@
       "kind": "exports"
     },
     {
-      "id": "exports:src/shared/cosmetics.ts->symbol:src/shared/cosmetics.ts#getEquippedCardTheme",
+      "id": "exports:src/shared/cosmetics.ts->symbol:src/shared/cosmetics.ts#getEquippedCardBackId",
       "source": "file:src/shared/cosmetics.ts",
-      "target": "symbol:src/shared/cosmetics.ts#getEquippedCardTheme",
+      "target": "symbol:src/shared/cosmetics.ts#getEquippedCardBackId",
       "kind": "exports"
     },
     {
@@ -133409,6 +133745,12 @@
       "id": "exports:src/shared/cosmetics.ts->symbol:src/shared/cosmetics.ts#getOwnedCosmeticIds",
       "source": "file:src/shared/cosmetics.ts",
       "target": "symbol:src/shared/cosmetics.ts#getOwnedCosmeticIds",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/cosmetics.ts->symbol:src/shared/cosmetics.ts#isCardBackId",
+      "source": "file:src/shared/cosmetics.ts",
+      "target": "symbol:src/shared/cosmetics.ts#isCardBackId",
       "kind": "exports"
     },
     {
@@ -155345,6 +155687,12 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/renderer/App.tsx->src/renderer/components/tileTextures.ts",
+      "source": "file:src/renderer/App.tsx",
+      "target": "file:src/renderer/components/tileTextures.ts",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/renderer/App.tsx->src/renderer/components/tutorialHallContext.ts",
       "source": "file:src/renderer/App.tsx",
       "target": "file:src/renderer/components/tutorialHallContext.ts",
@@ -157127,6 +157475,12 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/renderer/components/cardBackArt.ts->src/shared/cosmetic-ids.ts",
+      "source": "file:src/renderer/components/cardBackArt.ts",
+      "target": "file:src/shared/cosmetic-ids.ts",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/renderer/components/cardBackInk.test.ts->src/renderer/components/cardBackInk.ts",
       "source": "file:src/renderer/components/cardBackInk.test.ts",
       "target": "file:src/renderer/components/cardBackInk.ts",
@@ -158066,6 +158420,12 @@
       "id": "imports:src/renderer/components/CollectionScreen.tsx->src/renderer/audio/uiSfx.ts",
       "source": "file:src/renderer/components/CollectionScreen.tsx",
       "target": "file:src/renderer/audio/uiSfx.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/CollectionScreen.tsx->src/renderer/components/cardBackArt.ts",
+      "source": "file:src/renderer/components/CollectionScreen.tsx",
+      "target": "file:src/renderer/components/cardBackArt.ts",
       "kind": "imports"
     },
     {
@@ -163271,6 +163631,12 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/renderer/components/RunLoadingScreen.tsx->src/renderer/components/cardBackArt.ts",
+      "source": "file:src/renderer/components/RunLoadingScreen.tsx",
+      "target": "file:src/renderer/components/cardBackArt.ts",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/renderer/components/RunLoadingScreen.tsx->src/renderer/components/GameplayScene.tsx",
       "source": "file:src/renderer/components/RunLoadingScreen.tsx",
       "target": "file:src/renderer/components/GameplayScene.tsx",
@@ -163283,9 +163649,21 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/renderer/components/RunLoadingScreen.tsx->src/renderer/store/useAppStore.ts",
+      "source": "file:src/renderer/components/RunLoadingScreen.tsx",
+      "target": "file:src/renderer/store/useAppStore.ts",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/renderer/components/RunLoadingScreen.tsx->src/shared/contracts.ts",
       "source": "file:src/renderer/components/RunLoadingScreen.tsx",
       "target": "file:src/shared/contracts.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/RunLoadingScreen.tsx->src/shared/cosmetics.ts",
+      "source": "file:src/renderer/components/RunLoadingScreen.tsx",
+      "target": "file:src/shared/cosmetics.ts",
       "kind": "imports"
     },
     {
@@ -165044,6 +165422,12 @@
       "id": "imports:src/renderer/components/stormBolts.ts->src/shared/rng.ts",
       "source": "file:src/renderer/components/stormBolts.ts",
       "target": "file:src/shared/rng.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/TileBezel.tsx->src/renderer/components/AnimatedCardGlow.tsx",
+      "source": "file:src/renderer/components/TileBezel.tsx",
+      "target": "file:src/renderer/components/AnimatedCardGlow.tsx",
       "kind": "imports"
     },
     {
@@ -168191,6 +168575,12 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/renderer/components/tileTextures.ts->src/renderer/components/cardBackArt.ts",
+      "source": "file:src/renderer/components/tileTextures.ts",
+      "target": "file:src/renderer/components/cardBackArt.ts",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/renderer/components/tileTextures.ts->src/renderer/components/cardStatusPaint.ts",
       "source": "file:src/renderer/components/tileTextures.ts",
       "target": "file:src/renderer/components/cardStatusPaint.ts",
@@ -168230,6 +168620,18 @@
       "id": "imports:src/renderer/components/tileTextures.ts->src/shared/contracts.ts",
       "source": "file:src/renderer/components/tileTextures.ts",
       "target": "file:src/shared/contracts.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/tileTextures.ts->src/shared/cosmetic-ids.ts",
+      "source": "file:src/renderer/components/tileTextures.ts",
+      "target": "file:src/shared/cosmetic-ids.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/tileTextures.ts->src/shared/cosmetics.ts",
+      "source": "file:src/renderer/components/tileTextures.ts",
+      "target": "file:src/shared/cosmetics.ts",
       "kind": "imports"
     },
     {
@@ -170975,6 +171377,12 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/renderer/store/appStoreTypes.ts->src/shared/cosmetic-ids.ts",
+      "source": "file:src/renderer/store/appStoreTypes.ts",
+      "target": "file:src/shared/cosmetic-ids.ts",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/renderer/store/appStoreTypes.ts->src/shared/meta-progression.ts",
       "source": "file:src/renderer/store/appStoreTypes.ts",
       "target": "file:src/shared/meta-progression.ts",
@@ -173102,6 +173510,12 @@
       "id": "imports:src/renderer/store/useAppStore.ts->src/shared/contracts.ts",
       "source": "file:src/renderer/store/useAppStore.ts",
       "target": "file:src/shared/contracts.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/store/useAppStore.ts->src/shared/cosmetics.ts",
+      "source": "file:src/renderer/store/useAppStore.ts",
+      "target": "file:src/shared/cosmetics.ts",
       "kind": "imports"
     },
     {
@@ -176393,6 +176807,12 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/shared/contracts.ts->src/shared/cosmetic-ids.ts",
+      "source": "file:src/shared/contracts.ts",
+      "target": "file:src/shared/cosmetic-ids.ts",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/shared/contracts.ts->src/shared/elemental-loot-rules.ts",
       "source": "file:src/shared/contracts.ts",
       "target": "file:src/shared/elemental-loot-rules.ts",
@@ -176438,6 +176858,18 @@
       "id": "imports:src/shared/cosmetic-reachability.test.ts->src/shared/save-data.ts",
       "source": "file:src/shared/cosmetic-reachability.test.ts",
       "target": "file:src/shared/save-data.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/cosmetics.test.ts->src/shared/contracts.ts",
+      "source": "file:src/shared/cosmetics.test.ts",
+      "target": "file:src/shared/contracts.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/cosmetics.test.ts->src/shared/cosmetic-ids.ts",
+      "source": "file:src/shared/cosmetics.test.ts",
+      "target": "file:src/shared/cosmetic-ids.ts",
       "kind": "imports"
     },
     {
@@ -201491,6 +201923,12 @@
       "kind": "tested_by"
     },
     {
+      "id": "tested_by:src/shared/contracts.ts->file:src/shared/cosmetics.test.ts",
+      "source": "file:src/shared/contracts.ts",
+      "target": "file:src/shared/cosmetics.test.ts",
+      "kind": "tested_by"
+    },
+    {
       "id": "tested_by:src/shared/contracts.ts->file:src/shared/crucible-rules.test.ts",
       "source": "file:src/shared/contracts.ts",
       "target": "file:src/shared/crucible-rules.test.ts",
@@ -202364,6 +202802,12 @@
       "id": "tested_by:src/shared/controller-back-contract.ts->file:src/shared/release-checklist.test.ts",
       "source": "file:src/shared/controller-back-contract.ts",
       "target": "file:src/shared/release-checklist.test.ts",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:src/shared/cosmetic-ids.ts->file:src/shared/cosmetics.test.ts",
+      "source": "file:src/shared/cosmetic-ids.ts",
+      "target": "file:src/shared/cosmetics.test.ts",
       "kind": "tested_by"
     },
     {
