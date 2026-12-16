@@ -378,8 +378,11 @@ Effort is in rough person-weeks for an agent team, including keeping the gate gr
    - Set `renderer.debug.checkShaderErrors = false` in production builds.
    - Share one material per effect kind (`customProgramCacheKey`) instead of new programs per card.
    - Gate: a turn on a fresh board shows no `getProgramInfoLog` in the profile.
-2. **Card art (days):** cache the painted card faces in a persistent atlas and update instance
-   attributes, instead of repainting 64-card pages with `drawImage` and `texSubImage2D` per change.
+2. **Card art (days):**
+   - Cache the painted card faces in a persistent atlas and update instance attributes, instead of
+     repainting 64-card pages with `drawImage` and `texSubImage2D` per change.
+   - Find the canvas textures that are marked `needsUpdate` every frame on small boards (28% of an
+     idle 16-pair frame) and upload them only when they change.
 3. **Rules hotspots (days):**
    - Land the scratch patch (`spikes/perf-study/scratch-rules-on.patch`) behind a board-digest test
      over a seed and floor matrix, so the bit-for-bit guarantee is tested on every commit.
