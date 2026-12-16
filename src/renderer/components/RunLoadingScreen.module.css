@@ -75,26 +75,25 @@
     text-shadow: 0 0 30px color-mix(in srgb, var(--theme-gold-bright) 22%, transparent);
 }
 
-/* Five card backs dealing into a fan — the board being laid out, before it can be drawn for real. */
+/* Five card backs dealing into a fan — the board being laid out, before it can be drawn for real. Each is the
+   board's own painted back (`card-back-painted.webp`, already in the startup tile preload), not a gradient. */
 .deck {
     display: flex;
     align-items: flex-end;
     justify-content: center;
     gap: 0.4rem;
-    height: 56px;
+    height: 66px;
     margin: 0.2rem 0;
 }
 
 .card {
-    width: 26px;
-    height: 38px;
+    width: 32px;
+    height: 47px;
     border: 1px solid color-mix(in srgb, var(--theme-gold-bright) 38%, transparent);
     border-radius: 3px;
-    background: linear-gradient(
-        160deg,
-        color-mix(in srgb, var(--theme-gold-bright) 12%, transparent),
-        color-mix(in srgb, var(--theme-void) 70%, transparent)
-    );
+    background: url('../assets/textures/cards/card-back-painted.webp') center / cover no-repeat,
+        color-mix(in srgb, var(--theme-void) 70%, transparent);
+    box-shadow: 0 2px 6px color-mix(in srgb, var(--theme-void) 60%, transparent);
     opacity: 0;
     animation: runLoadingDeal 1.6s cubic-bezier(0.2, 0.86, 0.22, 1) calc(var(--deal-i, 0) * 120ms) infinite;
 }
