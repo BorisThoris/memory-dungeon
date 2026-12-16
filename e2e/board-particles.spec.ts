@@ -1,9 +1,10 @@
 import { expect as baseExpect, test, type Page } from '@playwright/test';
 import { writeFileSync } from 'node:fs';
 import { buildVisualSaveJson, gotoWithSaveAndQuery } from './visualScreenHelpers';
+import { e2eLaunchOptions } from './launchOptions';
 
 const expect = baseExpect.configure({ timeout: 45_000 });
-test.use({ headless: true, launchOptions: { args: ['--mute-audio'] } });
+test.use({ headless: true, launchOptions: e2eLaunchOptions(['--mute-audio']) });
 const canvas = (page: Page) => page.getByTestId('tile-board-stage').locator('canvas');
 const count = async (page: Page, key: string): Promise<number> =>
     Number(await canvas(page).getAttribute(`data-particle-${key}`));

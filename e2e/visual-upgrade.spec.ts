@@ -1,8 +1,9 @@
 import { expect, test } from '@playwright/test';
 import { buildVisualSaveJson, gotoWithSaveAndQuery, expectNoHorizontalOverflow } from './visualScreenHelpers';
+import { e2eLaunchOptions } from './launchOptions';
 
 // Windows runs must use the noninteractive isolation launcher, even with headless Chromium.
-test.use({ headless: true, launchOptions: { args: ['--mute-audio'] } });
+test.use({ headless: true, launchOptions: e2eLaunchOptions(['--mute-audio']) });
 
 test('arcane materials and mobile controls render without shader errors at every quality', async ({ page }, testInfo) => {
     test.setTimeout(240_000);

@@ -1,55 +1,5 @@
-import { existsSync } from 'node:fs';
-import { join } from 'node:path';
 import type { PlaywrightTestConfig } from '@playwright/test';
-
-/**
- * The Chromium to launch when the pinned build is not installed.
- *
- * `PLAYWRIGHT_CHROMIUM_PATH` says it outright. Failing that, a runner that sets the standard
- * `PLAYWRIGHT_BROWSERS_PATH` usually has a browser under it, and taking that is what lets a gate
- * run from `yarn fullcheck` rather than only from a shell that happened to export a second
- * variable — a gate that cannot start is worse than no gate, because it reports as a failure
- * with nothing to say about the product.
- */
-const resolveSystemChromium = (): string | null => {
-    const explicit = process.env.PLAYWRIGHT_CHROMIUM_PATH;
-    if (explicit) {
-        return explicit;
-    }
-    const root = process.env.PLAYWRIGHT_BROWSERS_PATH;
-    if (!root || root === '0') {
-        return null;
-    }
-    const candidate = join(root, 'chromium');
-    return existsSync(candidate) ? candidate : null;
-};
-
-const systemChromiumPath = resolveSystemChromium();
-
-/**
- * WebGL on the GPU. Headless Chromium otherwise renders WebGL in SwiftShader on the CPU: on the
- * owner's RTX 3090, inside the isolated test window station, a 1080p shader frame took 216 ms in
- * SwiftShader and 0.75 ms on D3D11. 2D canvas stays on the CPU so canvas hashes do not change.
- * On Windows that is D3D11. In WSL (a Linux host with `/dev/dxg`, the owner's VM sharing the same 3090) it is D3D12
- * through ANGLE on EGL with Mesa's d3d12 driver and no display: measured 2026-12-01, Playwright's defaults there gave
- * SwiftShader and 200 full-HD clears in 4114 ms, these flags gave "D3D12 (NVIDIA GeForce RTX 3090)" in 782 ms. The same
- * 30 test-hall rooms, same commit, machine busy: SwiftShader at one worker 1095 s (one timeout), the GPU at one worker
- * 813 s (all passed), the GPU at four workers 536 s with 9 rooms timing out in `newPage`, so the hall stays at one worker.
- * Other hosts (CI) keep Playwright's defaults; PLAYWRIGHT_GPU=0 turns it off everywhere.
- */
-const gpuEnabled = !systemChromiumPath && process.env.PLAYWRIGHT_GPU !== '0';
-const isWsl = process.platform === 'linux' && existsSync('/dev/dxg');
-if (gpuEnabled && isWsl) {
-    // Mesa picks the d3d12 Gallium driver from the environment the browser inherits; plain GL without it is SwiftShader.
-    process.env.GALLIUM_DRIVER ??= 'd3d12';
-}
-const gpuWebglArgs = !gpuEnabled
-    ? []
-    : process.platform === 'win32'
-      ? ['--use-angle=d3d11', '--enable-gpu', '--ignore-gpu-blocklist', '--disable-accelerated-2d-canvas']
-      : isWsl
-        ? ['--use-gl=angle', '--use-angle=gl-egl', '--ozone-platform=headless', '--enable-gpu', '--ignore-gpu-blocklist', '--disable-accelerated-2d-canvas']
-        : [];
+import { e2eLaunchOptions } from './e2e/launchOptions';
 
 /** PLAYWRIGHT_PORT lets parallel agent sessions each run the suite on their own dev server. */
 const parsedPort = Number.parseInt(process.env.PLAYWRIGHT_PORT ?? '', 10);
@@ -106,10 +56,8 @@ const config: PlaywrightTestConfig = {
     use: {
         headless: true,
         baseURL,
-        /** Point at a system Chromium when the pinned browser build is not installed (remote runners). */
-        ...(systemChromiumPath ? { launchOptions: { executablePath: systemChromiumPath } } : {}),
-        ...(gpuWebglArgs.length ? { launchOptions: { args: gpuWebglArgs } } : {}),
-        // (gpuWebglArgs is empty whenever systemChromiumPath is set, so the two launchOptions never overwrite each other.)
+        /** GPU WebGL, or a system Chromium on the Android runners: see e2e/launchOptions.ts. Specs extend it with e2eLaunchOptions(). */
+        launchOptions: e2eLaunchOptions(),
         serviceWorkers: 'block',
         /** Keeps CI artifacts smaller than `trace: 'on'` while preserving traces for flaky retries. */
         trace: 'retain-on-failure',

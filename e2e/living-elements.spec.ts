@@ -1,8 +1,9 @@
 import { test, expect } from '@playwright/test';
 import { buildVisualSaveJson, gotoWithSaveAndQuery } from './visualScreenHelpers';
+import { e2eLaunchOptions } from './launchOptions';
 
 // Run on Windows through Start-IsolatedProcess.ps1, never on the interactive desktop.
-test.use({ headless: true, viewport: { width: 1280, height: 800 }, launchOptions: { args: ['--mute-audio'] } });
+test.use({ headless: true, viewport: { width: 1280, height: 800 }, launchOptions: e2eLaunchOptions(['--mute-audio']) });
 
 for (const suit of ['ember', 'tide', 'bone', 'moss'] as const) {
     test(`a single ${suit} pair casts and leaves visible ground without a pop`, async ({ page }, testInfo) => {
