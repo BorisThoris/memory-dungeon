@@ -102,7 +102,9 @@ main-menu Play button.
 | 2 | 2.4 s | 2.0 s | 14.0 s | 35 |
 | 3 | 0.66 s | 0.24 s | 32.4 s | 26 |
 
-The shell paints within 0.2 to 2 s. The menu then waits on the run-asset preload: 25.8 MB decoded,
+Three cold runs on a VM restarted minutes before, at load 26 to 37, ranged from 14 to 72 s. One run
+made 109 requests against the others' 269. Treat the menu time as unreliable here; it needs a quiet
+machine. What the runs agree on: the shell paints within 0.2 to 2 s, and then the menu waits on the run-asset preload: 25.8 MB decoded,
 plus the day's music rendered at boot (`dailyMusicRender.ts`). That wait is where the seconds go. It is
 an asset and pipeline question, and the language of the rules has no part in it.
 
@@ -228,8 +230,10 @@ Medians are over up to 12 turns. Build is the floor transition, `advanceToNextLe
   - It is not committed: rules changes go through their own review.
   - Every dealt board stayed bit for bit identical. The SHA-256 of the board was equal at floors 16,
     103, 163, 222 and 252 on seeds 4242 and 7 (`board-digests.txt`).
-  - Floor 222 on seed 4242 dropped from 3.9 s to 0.29 s.
-  - Other pairs were too noisy at load 55 to rank, but none got slower beyond the noise.
+  - One clear win: floor 222 on seed 4242 dropped from 3.9 s to 0.29 s.
+  - The other pairs were too noisy at load 55 to rank. Floor 252 still took 2 to 5 s, and floor 282 was
+    not tried. The patch removes the two quadratic scans the profile named. Whether other quadratic
+    work remains at 2,000+ pairs is not yet measured.
   - **The quadratic part is an algorithm, not a language cost. It is fixable in TypeScript without a
     rules bump.**
 
@@ -334,9 +338,9 @@ wasm. The leanest form of that architecture is available in TypeScript, and even
      DOM screens with text scaling (`uiScale`). Keyboard focus lives in `src/renderer/keyboard`, and
      gamepad navigation in `useGamepadNavigation.ts` over the DOM.
    - Any stack keeps a DOM layer for these: (a), (b), the spike and (e) all do.
-   - A canvas-only engine, as in (c) and (d), has to rebuild them. Bevy has no screen-reader story.
-     Godot 4 recently added screen-reader support through AccessKit; check its maturity before relying
-     on it.
+   - A canvas-only engine, as in (c) and (d), has to rebuild them.
+   - Not checked for this study: the current screen-reader support of Bevy and Godot 4 (both have
+     AccessKit work under way). Verify it before choosing either.
 3. **Tooling in TypeScript.**
    - 681 test files and 4,662 `it`/`test` calls; the soak (`run-soak.ts`), the test hall
      (`test-hall-rooms.ts`), the game lab MCP, the gate (`scripts/gate-run.mjs`), the mechanic
@@ -360,7 +364,7 @@ Effort is in rough person-weeks for an agent team, including keeping the gate gr
 | | (a) Keep TS, fix the hotspots | (b) Rules core in Rust -> wasm, UI stays DOM | (c) Rust + wgpu/Bevy, full rewrite, wasm web build | (d) Godot 4 or another engine with web export | (e) TS imperative instanced board renderer (plus a rules Web Worker) |
 |---|---|---|---|---|---|
 | Expected gain against the measured bottleneck | **Removes it.** Prewarm or parallel-compile every effect material: about 30% of turn time and the multi-second stalls. Turn off `checkShaderErrors` in production. Atlas-cached card art: 11 to 16%. O(n) onboarding: 14% at 1k pairs. O(n) deal: build 3.9 to 0.3 s. | About 0 at 16 to 65 pairs (rules are 3 to 6%). At 1k pairs the 23 to 26% rules share is mostly the quadratic code (a) fixes; wasm itself measured no faster than V8. | Fixes the stall only if pipelines are also precompiled, the same work as (a), and in a new engine. The spike's board speed is reachable in TS. | As (c), plus the engine's own web runtime | The spike's ~1 ms board at 1024 pairs (150x at 1k pairs). At 16 pairs it removes the per-object three.js cost (22%) and per-card materials. |
-| Cost (person-weeks) | **1 to 3** | 12 to 20, plus a permanent differential harness | 40 to 80 (78k renderer lines, every AGENTS.md room rule rebuilt) | 40 to 80, plus a GDScript or C# rules port (C# has no Godot 4 web export) | 3 to 6 |
+| Cost (person-weeks) | **1 to 3** | 12 to 20, plus a permanent differential harness | 40 to 80 (78k renderer lines, every AGENTS.md room rule rebuilt) | 40 to 80, plus a GDScript or C# rules port (whether Godot 4's C# exports to the web is unverified here) | 3 to 6 |
 | Risk to determinism | None (the scratch patch kept boards bit for bit) | High: about 10 float sites, sort and Map order. A rules bump unless the differential test is perfect | High (as b) | Highest: GDScript floats and RNG | None (renderer only) |
 | Accessibility | Kept | Kept | Rebuilt or lost | Partly rebuilt | Kept (the DOM mirror stays) |
 | Tooling (soak, hall, lab, gate, vitest) | Kept | Bindings for everything; TS oracle or port | Rebuilt | Rebuilt | Kept |
@@ -423,8 +427,8 @@ determinism and the gate:
 2. **Rules bump for float safety.** If wasm rules ever happen, Phase 0 changes about ten decision
    sites, which reseeds every baseline once. Yes or no, and when?
 3. **Landing the deal optimisation.** Land the O(n) deal and trait assignment (bit-for-bit identical,
-   no bump) with a board-digest test? It makes floors past 200 deal in under a second instead of 1 to
-   38 seconds.
+   no bump) with a board-digest test? Measured once, it took floor 222 from 3.9 s to 0.3 s. Its effect
+   at 2,000 to 4,000 pairs still has to be measured on a quiet machine.
 4. **Deep floors.** Floors past about 160 (256+ pairs) are where every cost here explodes. Is 4096 pairs
    still the cap you want (`LATE_PAIRS_MAX`), or would 1024 do?
 5. **COOP/COEP.** Allow cross-origin isolation headers on the Cloudflare deploy (needed only for wasm
@@ -472,7 +476,7 @@ fraction of the 16.7 ms budget. three.js costs about 2.5 ms more per frame than 
 - Idle: 33.7 ms p50, 354 ms p95 (12 fps).
 - Cascade: 337 ms p50, with a 4.7 s stall; 2 turns in 5 s.
 - The 65-pair run never finished. Partway through, the tablet's foreground switched back to the Slack
-  sign-in. That was not this study's doing; the device is shared with CI. Chrome went to the
-  background and its rAF stopped. The run was abandoned and the device restored.
+  sign-in. Nothing in this study's script opens Slack; the cause is unknown, and the device is shared
+  with CI. With Chrome in the background its rAF stopped. The run was abandoned and the device restored.
 - The phone shows the same shape as the desktop: the board idles slowly and turns stall for seconds,
   while the 1024-pair spike runs at 60 fps on the same device.
