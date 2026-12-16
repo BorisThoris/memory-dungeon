@@ -125,7 +125,14 @@ const measureGame = async (browser, runIndex) => {
             await page.locator('[data-testid="tile-board-stage"] canvas').first().waitFor({ state: 'visible', timeout: 180_000 });
             await page.waitForTimeout(4000); // the deal and the entrance settle
             row.quality = await page.evaluate(() => window.__memoryDungeonPerf.store.getState().settings.graphicsQuality);
+            const profileIdle = runIndex === 1 && process.env.PROFILE_IDLE === '1' && PROFILE_LEVELS.includes(level);
+            if (profileIdle) { await cdp.send('Profiler.enable'); await cdp.send('Profiler.setSamplingInterval', { interval: 200 }); await cdp.send('Profiler.start'); }
             row.idle = { ...(await sampleFrames(page, PHASE_MS)), load: load() };
+            if (profileIdle) {
+                const { profile: p } = await cdp.send('Profiler.stop');
+                row.idleProfile = bucketProfile(p);
+                writeFileSync(`${OUT.replace(/\.json$/, '')}-game-L${level}-idle.cpuprofile`, JSON.stringify(p));
+            }
             await startDriver(page, 'miss');
             row.flips = { ...(await sampleFrames(page, PHASE_MS)), load: load(), driver: await stopDriver(page) };
             await page.waitForTimeout(1500);
@@ -144,7 +151,7 @@ const measureGame = async (browser, runIndex) => {
         } catch (error) {
             row.error = String(error).slice(0, 300);
         }
-        log(JSON.stringify({ ...row, cascadeProfile: row.cascadeProfile ? '(recorded)' : undefined }));
+        log(JSON.stringify({ ...row, cascadeProfile: row.cascadeProfile ? '(recorded)' : undefined, idleProfile: row.idleProfile ? '(recorded)' : undefined }));
         rows.push(row);
     }
     if (errors.length) rows.push({ target: 'game', run: runIndex, pageErrors: errors.slice(0, 5) });
