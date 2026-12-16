@@ -1,8 +1,9 @@
 import { expect, test, type Page } from '@playwright/test';
 import { mkdirSync } from 'node:fs';
 import { buildVisualSaveJson, gotoWithSaveAndQuery } from './visualScreenHelpers';
+import { e2eLaunchOptions } from './launchOptions';
 
-test.use({ headless: true, launchOptions: { args: ['--mute-audio'] } });
+test.use({ headless: true, launchOptions: e2eLaunchOptions(['--mute-audio']) });
 
 /**
  * ST-7, the stop's look (`docs/product/STORE_TRAITS_REDESIGN_2026-11-27.md` section 6): the rules-116 stop at the three

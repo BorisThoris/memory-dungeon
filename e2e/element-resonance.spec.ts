@@ -1,6 +1,7 @@
 import { writeFileSync } from 'node:fs';
 import { expect as baseExpect, test, type Page } from '@playwright/test';
 import { buildVisualSaveJson, gotoWithSaveAndQuery } from './visualScreenHelpers';
+import { e2eLaunchOptions } from './launchOptions';
 
 /**
  * Resonance in a real browser (`element-resonance-rules.ts`, 2026-10-02): every card gives off its
@@ -8,7 +9,7 @@ import { buildVisualSaveJson, gotoWithSaveAndQuery } from './visualScreenHelpers
  * primed streak meeting another element stamps its reaction. Screenshots in `output/playwright/`.
  */
 const expect = baseExpect.configure({ timeout: 45_000 });
-test.use({ headless: true, launchOptions: { args: ['--mute-audio'] }, viewport: { width: 1280, height: 800 } });
+test.use({ headless: true, launchOptions: e2eLaunchOptions(['--mute-audio']), viewport: { width: 1280, height: 800 } });
 
 const canvas = (page: Page) => page.getByTestId('tile-board-stage').locator('canvas');
 const count = async (page: Page, key: string): Promise<number> => Number(await canvas(page).getAttribute(`data-particle-${key}`));

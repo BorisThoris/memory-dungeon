@@ -2,7 +2,8 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 import { dismissStartupIntro, putAwayFirstBootSheets } from './startupIntroHelpers';
 import { buildVisualSaveJson, gotoWithSaveAndQuery } from './visualScreenHelpers';
-test.use({ headless: true, launchOptions: { args: ['--mute-audio'] } });
+import { e2eLaunchOptions } from './launchOptions';
+test.use({ headless: true, launchOptions: e2eLaunchOptions(['--mute-audio']) });
 
 const seriousOnly = (violations: { impact?: string | null }[]): typeof violations =>
     violations.filter((v) => v.impact === 'serious' || v.impact === 'critical');
