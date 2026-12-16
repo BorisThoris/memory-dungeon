@@ -76,19 +76,20 @@ const startDriver = (page, mode) => page.evaluate((mode) => {
     const perf = window.__memoryDungeonPerf;
     const w = window;
     w.__perfDriver && clearInterval(w.__perfDriver.timer);
-    const stats = { turns: 0, maxTier: 'none', tiers: {} };
+    const stats = { turns: 0, accepted: 0, maxTier: 'none', tiers: {} };
     const rank = { none: 0, clean: 1, sharp: 2, fever: 3 };
     const timer = setInterval(() => {
         const { run, pressTile } = perf.store.getState();
-        if (!run?.board || run.status !== 'playing') return;
+        if (!run?.board) return;
         const tier = perf.chainTier();
         stats.tiers[tier] = (stats.tiers[tier] ?? 0) + 1;
         if ((rank[tier] ?? 0) > (rank[stats.maxTier] ?? 0)) stats.maxTier = tier;
-        if (run.board.flippedTileIds.length > 0) return;
+        if (run.status !== 'playing' || run.board.flippedTileIds.length > 0) return;
         const hidden = run.board.tiles.filter((t) => t.state === 'hidden');
         if (hidden.length < 4) return;
-        const a = hidden[(stats.turns * 7919) % hidden.length];
-        const b = mode === 'match'
+        stats.accepted = run.stats?.matchesFound ?? stats.accepted;
+        const a = mode === 'ordered' ? hidden[0] : hidden[(stats.turns * 7919) % hidden.length];
+        const b = mode !== 'miss'
             ? hidden.find((t) => t.pairKey === a.pairKey && t.id !== a.id)
             : hidden.find((t, i) => i > (stats.turns * 104729) % hidden.length && t.pairKey !== a.pairKey) ?? hidden.find((t) => t.pairKey !== a.pairKey);
         if (!b) return;
@@ -113,13 +114,22 @@ const measureGame = async (browser, runIndex) => {
     await seedStorage(page);
     await page.goto(GAME_URL, { waitUntil: 'domcontentloaded', timeout: 180_000 });
     await page.waitForFunction(() => !!window.__memoryDungeonPerf, null, { timeout: 180_000 });
+    // Let the boot finish (the menu's Play enabled) so the first board is not measured during the boot's preload.
+    const intro = page.getByRole('dialog', { name: /startup relic intro/i });
+    for (let i = 0; i < 1200; i += 1) {
+        if (await intro.isVisible().catch(() => false)) await intro.press('Escape').catch(() => {});
+        if (await playButton(page).isEnabled({ timeout: 50 }).catch(() => false)) break;
+        await page.waitForTimeout(100);
+    }
     const cdp = await context.newCDPSession(page);
     await cdp.send('Performance.enable');
     const rows = [];
     for (const level of LEVELS) {
         const row = { target: 'game', run: runIndex, level };
         try {
-            const built = await page.evaluate((l) => window.__memoryDungeonPerf.loadLevel(l), level);
+            const built = level === 0
+                ? await page.evaluate(() => window.__memoryDungeonPerf.loadCascadeClump())
+                : await page.evaluate((l) => window.__memoryDungeonPerf.loadLevel(l), level);
             Object.assign(row, built);
             await page.getByTestId('game-hud').waitFor({ state: 'visible', timeout: 180_000 });
             await page.locator('[data-testid="tile-board-stage"] canvas').first().waitFor({ state: 'visible', timeout: 180_000 });
@@ -131,19 +141,27 @@ const measureGame = async (browser, runIndex) => {
             if (profileIdle) {
                 const { profile: p } = await cdp.send('Profiler.stop');
                 row.idleProfile = bucketProfile(p);
-                writeFileSync(`${OUT.replace(/\.json$/, '')}-game-L${level}-idle.cpuprofile`, JSON.stringify(p));
+                writeFileSync(`${OUT.replace(/\.json$/, '')}-game-L${level}-${rows.filter((r) => r.level === level).length + 1}-idle.cpuprofile`, JSON.stringify(p));
             }
-            await startDriver(page, 'miss');
-            row.flips = { ...(await sampleFrames(page, PHASE_MS)), load: load(), driver: await stopDriver(page) };
+            const tag = `L${level}-${rows.filter((r) => r.level === level).length + 1}`;
+            const profileFlips = runIndex === 1 && process.env.PROFILE_FLIPS === '1' && PROFILE_LEVELS.includes(level) && level !== 0;
+            if (profileFlips) { await cdp.send('Profiler.enable'); await cdp.send('Profiler.setSamplingInterval', { interval: 200 }); await cdp.send('Profiler.start'); }
+            if (level !== 0) await startDriver(page, 'miss');
+            row.flips = level === 0 ? null : { ...(await sampleFrames(page, PHASE_MS)), load: load(), driver: await stopDriver(page) };
+            if (profileFlips) {
+                const { profile: p } = await cdp.send('Profiler.stop');
+                row.flipsProfile = bucketProfile(p);
+                writeFileSync(`${OUT.replace(/\.json$/, '')}-game-${tag}-flips.cpuprofile`, JSON.stringify(p));
+            }
             await page.waitForTimeout(1500);
             const profile = runIndex === 1 && PROFILE_LEVELS.includes(level);
             if (profile) { await cdp.send('Profiler.enable'); await cdp.send('Profiler.setSamplingInterval', { interval: 200 }); await cdp.send('Profiler.start'); }
-            await startDriver(page, 'match');
+            await startDriver(page, level === 0 ? 'ordered' : 'match');
             row.cascade = { ...(await sampleFrames(page, PHASE_MS)), load: load(), driver: await stopDriver(page) };
             if (profile) {
                 const { profile: p } = await cdp.send('Profiler.stop');
                 row.cascadeProfile = bucketProfile(p);
-                writeFileSync(`${OUT.replace(/\.json$/, '')}-game-L${level}.cpuprofile`, JSON.stringify(p));
+                writeFileSync(`${OUT.replace(/\.json$/, '')}-game-${tag}.cpuprofile`, JSON.stringify(p));
             }
             row.memory = await heap(cdp);
             row.remaining = await page.evaluate(() => window.__memoryDungeonPerf.store.getState().run?.board?.tiles.filter((t) => t.state === 'hidden').length);

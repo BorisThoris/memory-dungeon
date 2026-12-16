@@ -4,6 +4,7 @@ import { finishMemorizePhase } from '../../shared/memorize-phase-rules';
 import { normalizeSaveData } from '../../shared/save-data';
 import type { RunState } from '../../shared/contracts';
 import { runChainTier } from '../../shared/chain-tier-rules';
+import { createPlayablePathFixture } from '../../shared/playable-path-fixtures';
 import { useAppStore } from '../store/useAppStore';
 
 /**
@@ -27,6 +28,13 @@ export const installPerfSeam = (): void => {
         chainTier: (): string => {
             const run = useAppStore.getState().run;
             return run ? runChainTier(run) : 'none';
+        },
+        /** The cascade-clump fixture: Clean, Sharp, then Fever on the third match (`cascade-clump-fixture.test.ts`). */
+        loadCascadeClump: (): { pairs: number } => {
+            const fixture = createPlayablePathFixture('cascadeClump');
+            const saveData = normalizeSaveData({ ...useAppStore.getState().saveData, onboardingDismissed: true });
+            useAppStore.setState({ view: 'playing', run: { ...fixture.run!, missBank: undefined }, saveData, matchScorePop: null, mismatchScorePop: null });
+            return { pairs: fixture.run!.board!.pairCount };
         },
         loadLevel: (level: number, runSeed = 4242): { pairs: number; tiles: number; buildMs: number } => {
             const started = performance.now();
