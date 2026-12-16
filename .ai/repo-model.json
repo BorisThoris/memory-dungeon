@@ -3,13 +3,13 @@
   "generator": "scripts/ai-repo-model.mjs",
   "repository": {
     "name": "memory-dungeon",
-    "trackedFileCount": 3929,
-    "codeFileCount": 1707,
-    "exportedSymbolCount": 5601,
+    "trackedFileCount": 3958,
+    "codeFileCount": 1708,
+    "exportedSymbolCount": 5603,
     "contentItemCount": 16,
     "mechanicCount": 117,
     "stateFieldCount": 188,
-    "relationshipCount": 16149
+    "relationshipCount": 16158
   },
   "inventory": [
     {
@@ -927,8 +927,8 @@
     {
       "path": "docs/internal-wiki/DOCS_CATALOG.md",
       "category": "documentation",
-      "bytes": 26532,
-      "sha256": "923d1001b9e0a5a3e668c0a24957f0a1af8774ae67128adc81509ce9b14c0546"
+      "bytes": 26909,
+      "sha256": "eb47cde33948a9299638169d78d9986830865ff6665add92234445fa6744f2d4"
     },
     {
       "path": "docs/internal-wiki/E2E_AND_QA.md",
@@ -1391,6 +1391,12 @@
       "category": "documentation",
       "bytes": 12490,
       "sha256": "1acd5a70de19550779350bc7911ad0a57a504c88c2664daa1df66e666db38115"
+    },
+    {
+      "path": "docs/product/PERFORMANCE_STACK_STUDY_2026-12-16.md",
+      "category": "documentation",
+      "bytes": 31318,
+      "sha256": "044f00de55d6d424ff5437ff0bfee77b7b42662040d3d351b8bf8e8a8e912f55"
     },
     {
       "path": "docs/product/PLAYER_RESEARCH_2026-11-27.md",
@@ -2704,7 +2710,7 @@
       "path": "docs/system-diagrams/README.md",
       "category": "documentation",
       "bytes": 33564,
-      "sha256": "84e4087fc9789bc9233a6f30c4ab678999eade90ad164f0bebcc8297a2735e72"
+      "sha256": "30522113a259100465cbdf0355dc660068286a518fbb703432d8c8cd77b5babc"
     },
     {
       "path": "docs/THESIS_THE_ADDICTIVE_LOOP.md",
@@ -6535,6 +6541,168 @@
       "sha256": "8403d18a273984073c352c9721594d49669c7154f1f540f1f4ee04daa7dea804"
     },
     {
+      "path": "spikes/perf-study/board-digest.ts",
+      "category": "other",
+      "bytes": 735,
+      "sha256": "0070d9a9fcbb5328305a475ff59e1b9b13b29946739f80fb97c2b02b9dedae6d"
+    },
+    {
+      "path": "spikes/perf-study/callersOf.mjs",
+      "category": "other",
+      "bytes": 1904,
+      "sha256": "b3a4107e891473fed72e350dd68265b4d49bf1f106e5b5bf82769860c47da141"
+    },
+    {
+      "path": "spikes/perf-study/cpuprof-top.mjs",
+      "category": "other",
+      "bytes": 1439,
+      "sha256": "07a2a73ac5858d4d1f24f6d50443189c4f637095cda3095e96562555011cc318"
+    },
+    {
+      "path": "spikes/perf-study/gpuBrowser.mjs",
+      "category": "other",
+      "bytes": 2314,
+      "sha256": "50678354004299d77258d534524f5259fa6c02fd3d04d755d0fcbd2530f44688"
+    },
+    {
+      "path": "spikes/perf-study/measure.mjs",
+      "category": "other",
+      "bytes": 12351,
+      "sha256": "0e51d2d538285f6f02956e70db907823a94ee0814af8302e79ad69c25f57ccdf"
+    },
+    {
+      "path": "spikes/perf-study/profileBuckets.mjs",
+      "category": "other",
+      "bytes": 3628,
+      "sha256": "f3729f4eaa322fd176905db0fa844e7e729b65a9630484a883ae4962ceed9fc6"
+    },
+    {
+      "path": "spikes/perf-study/results-summary-2026-12-16.md",
+      "category": "other",
+      "bytes": 4249,
+      "sha256": "6dd3e641eca73e2a289a36b26f34c2a4273ca1c06a7e65a6f3561a8fdaad2b94"
+    },
+    {
+      "path": "spikes/perf-study/rules-bench.ts",
+      "category": "other",
+      "bytes": 1913,
+      "sha256": "baac252e367f0d04ddbde393479bc67ae8affc34f59100bbdabe551ffbc848c2"
+    },
+    {
+      "path": "spikes/perf-study/runAtLevel.ts",
+      "category": "other",
+      "bytes": 755,
+      "sha256": "9cca660f1a883bea5a7950a7017b6e3f79c4a9c9b6d1150539c0ff0c8ff6ae89"
+    },
+    {
+      "path": "spikes/perf-study/scratch-rules-on.patch",
+      "category": "other",
+      "bytes": 2855,
+      "sha256": "3ddc7cfcae3f346982329c6421bd5767771986664d934b5ed2ae37eba25fcf8d"
+    },
+    {
+      "path": "spikes/perf-study/static-server.mjs",
+      "category": "other",
+      "bytes": 1054,
+      "sha256": "9ba5d96fe8113eeec6da856d113c60779eda4cd39b358e6dbab89d302ea7e9a8"
+    },
+    {
+      "path": "spikes/perf-study/summarize.mjs",
+      "category": "other",
+      "bytes": 1920,
+      "sha256": "93426b6888b6a80d121cb47b27d538b3a918cf2bd9bcd1aa7204fada301fc50a"
+    },
+    {
+      "path": "spikes/perf-study/tablet.mjs",
+      "category": "other",
+      "bytes": 4455,
+      "sha256": "b14b1b94ba325384b79b7d50dbbcee28cbe4566b75c098ac00ecf61059d18fcf"
+    },
+    {
+      "path": "spikes/wasm-board/.gitignore",
+      "category": "other",
+      "bytes": 44,
+      "sha256": "d9d710df873a86c315646d8312db80a19b7411cdc0c59eb4bafd87e4b8b3d936"
+    },
+    {
+      "path": "spikes/wasm-board/build.sh",
+      "category": "other",
+      "bytes": 1199,
+      "sha256": "b8bb311915bf04e9a9b25a5f3a663513d62463310f0b0a2628bee7092c856913"
+    },
+    {
+      "path": "spikes/wasm-board/check-determinism.ts",
+      "category": "other",
+      "bytes": 1698,
+      "sha256": "c323f45b0aedf37866f7a731bf43072b6207ad23c2846de870064c5f346971eb"
+    },
+    {
+      "path": "spikes/wasm-board/rust/Cargo.toml",
+      "category": "configuration",
+      "bytes": 519,
+      "sha256": "06ee3c09984b9b14ad6e242ebe400574106a0f878c8aec9a10cef8561108e7cd"
+    },
+    {
+      "path": "spikes/wasm-board/rust/src/lib.rs",
+      "category": "other",
+      "bytes": 7262,
+      "sha256": "9a79a83df5dd87342786fde252fe489cf922a6cd6aa2b2cd1197d2690f877e1c"
+    },
+    {
+      "path": "spikes/wasm-board/rust/src/sim.rs",
+      "category": "other",
+      "bytes": 9556,
+      "sha256": "9246ff6aa83d89a65969748c320f893b03e50167c0c6043e2c311bf79bc2967b"
+    },
+    {
+      "path": "spikes/wasm-board/shaders/card.frag",
+      "category": "other",
+      "bytes": 397,
+      "sha256": "95a472776d51d46c46fa39eb4bf0be8ab3a9e3df54f2cfbdb2339f0e2762c2f7"
+    },
+    {
+      "path": "spikes/wasm-board/shaders/card.vert",
+      "category": "other",
+      "bytes": 902,
+      "sha256": "008e8ac5ea85a47a90823b82af82efefc89bd1a87146e672930db73a2de0a4c5"
+    },
+    {
+      "path": "spikes/wasm-board/shaders/particle.frag",
+      "category": "other",
+      "bytes": 231,
+      "sha256": "636c6104bd37113e41eeb7e29d933019980045661c826ad3fb710bcc9803b3bf"
+    },
+    {
+      "path": "spikes/wasm-board/shaders/particle.vert",
+      "category": "other",
+      "bytes": 305,
+      "sha256": "d52e1f0c91a80848df4929e80be37c8ca6e56ccc6bd8cf576c16c6968b16a20f"
+    },
+    {
+      "path": "spikes/wasm-board/web/glRenderer.ts",
+      "category": "other",
+      "bytes": 4958,
+      "sha256": "bbca78e6823b82db5f68877c2e1c0606adcfec9baa2511c89cec4de257b73dfc"
+    },
+    {
+      "path": "spikes/wasm-board/web/main.ts",
+      "category": "other",
+      "bytes": 3657,
+      "sha256": "a50c21cd72d437ba26d958163904f9bd8d3796ec4f67a60801565b0d26d23acf"
+    },
+    {
+      "path": "spikes/wasm-board/web/sim.ts",
+      "category": "other",
+      "bytes": 8561,
+      "sha256": "fcd945915fd71ec757131df027acddd71a141e8bf208389bb2c510a9f7ff82d0"
+    },
+    {
+      "path": "spikes/wasm-board/web/threeRenderer.ts",
+      "category": "other",
+      "bytes": 4270,
+      "sha256": "ded75e96f6689d2115c3f41b9fa883f5192104013b8e89ed4be605c84d9b5014"
+    },
+    {
       "path": "src/blueprint/definitions/devTerms.blueprint.json",
       "category": "source",
       "bytes": 289,
@@ -8025,8 +8193,8 @@
     {
       "path": "src/renderer/App.tsx",
       "category": "source",
-      "bytes": 30895,
-      "sha256": "7a2a335d425cb7c9d425286e4eb3323185d51b84240984d2fbc3b098328032b3"
+      "bytes": 31175,
+      "sha256": "2519eebaf5a0642fb8f5b32edfedbcf77107f775704a03123dd8b86e2fb21a4d"
     },
     {
       "path": "src/renderer/assets/ASSET_SOURCES.md",
@@ -16115,6 +16283,12 @@
       "category": "source",
       "bytes": 476,
       "sha256": "2e0838539c950dd7e50004556cf5c5220022386b8efb0222e579fde479f7d2ee"
+    },
+    {
+      "path": "src/renderer/dev/perfSeam.ts",
+      "category": "source",
+      "bytes": 2551,
+      "sha256": "92a77816210bd836775bab9f251a7b75ea6fa5732f7977cb1d10188c452edd47"
     },
     {
       "path": "src/renderer/dev/TestHall.module.css",
@@ -27455,7 +27629,7 @@
       "path": "src/renderer/App.tsx",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 602,
+      "lineCount": 609,
       "imports": [
         "file:src/renderer/assets/preloadRunAssets.ts",
         "file:src/renderer/audio/feverDuck.ts",
@@ -39721,6 +39895,27 @@
       "testedBy": [
         "file:src/renderer/dev/legacy/tileStepLegacy.test.ts"
       ]
+    },
+    {
+      "id": "file:src/renderer/dev/perfSeam.ts",
+      "path": "src/renderer/dev/perfSeam.ts",
+      "layer": "renderer",
+      "role": "production",
+      "lineCount": 51,
+      "imports": [
+        "file:src/renderer/store/useAppStore.ts",
+        "file:src/shared/chain-tier-rules.ts",
+        "file:src/shared/contracts.ts",
+        "file:src/shared/memorize-phase-rules.ts",
+        "file:src/shared/next-floor-transition-rules.ts",
+        "file:src/shared/run-creation-rules.ts",
+        "file:src/shared/save-data.ts"
+      ],
+      "exports": [
+        "symbol:src/renderer/dev/perfSeam.ts#installPerfSeam",
+        "symbol:src/renderer/dev/perfSeam.ts#perfRunAtLevel"
+      ],
+      "testedBy": []
     },
     {
       "id": "file:src/renderer/dev/TestHall.tsx",
@@ -60550,8 +60745,8 @@
       "name": "default",
       "kind": "ExportAssignment",
       "file": "src/renderer/App.tsx",
-      "line": 601,
-      "endLine": 601
+      "line": 608,
+      "endLine": 608
     },
     {
       "id": "symbol:src/renderer/assets/assetDropInReadiness.ts#ASSET_DROP_IN_CATEGORIES",
@@ -74264,6 +74459,22 @@
       "file": "src/renderer/dev/legacy/tileStepLegacy.ts",
       "line": 5,
       "endLine": 14
+    },
+    {
+      "id": "symbol:src/renderer/dev/perfSeam.ts#installPerfSeam",
+      "name": "installPerfSeam",
+      "kind": "value",
+      "file": "src/renderer/dev/perfSeam.ts",
+      "line": 24,
+      "endLine": 50
+    },
+    {
+      "id": "symbol:src/renderer/dev/perfSeam.ts#perfRunAtLevel",
+      "name": "perfRunAtLevel",
+      "kind": "value",
+      "file": "src/renderer/dev/perfSeam.ts",
+      "line": 17,
+      "endLine": 22
     },
     {
       "id": "symbol:src/renderer/dev/TestHall.tsx#default",
@@ -124087,6 +124298,18 @@
       "kind": "exports"
     },
     {
+      "id": "exports:src/renderer/dev/perfSeam.ts->symbol:src/renderer/dev/perfSeam.ts#installPerfSeam",
+      "source": "file:src/renderer/dev/perfSeam.ts",
+      "target": "symbol:src/renderer/dev/perfSeam.ts#installPerfSeam",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/dev/perfSeam.ts->symbol:src/renderer/dev/perfSeam.ts#perfRunAtLevel",
+      "source": "file:src/renderer/dev/perfSeam.ts",
+      "target": "symbol:src/renderer/dev/perfSeam.ts#perfRunAtLevel",
+      "kind": "exports"
+    },
+    {
       "id": "exports:src/renderer/dev/TestHall.tsx->symbol:src/renderer/dev/TestHall.tsx#default",
       "source": "file:src/renderer/dev/TestHall.tsx",
       "target": "symbol:src/renderer/dev/TestHall.tsx#default",
@@ -166651,6 +166874,48 @@
       "id": "imports:src/renderer/dev/legacy/tileStepLegacy.test.ts->src/renderer/dev/legacy/tileStepLegacy.ts",
       "source": "file:src/renderer/dev/legacy/tileStepLegacy.test.ts",
       "target": "file:src/renderer/dev/legacy/tileStepLegacy.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/dev/perfSeam.ts->src/renderer/store/useAppStore.ts",
+      "source": "file:src/renderer/dev/perfSeam.ts",
+      "target": "file:src/renderer/store/useAppStore.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/dev/perfSeam.ts->src/shared/chain-tier-rules.ts",
+      "source": "file:src/renderer/dev/perfSeam.ts",
+      "target": "file:src/shared/chain-tier-rules.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/dev/perfSeam.ts->src/shared/contracts.ts",
+      "source": "file:src/renderer/dev/perfSeam.ts",
+      "target": "file:src/shared/contracts.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/dev/perfSeam.ts->src/shared/memorize-phase-rules.ts",
+      "source": "file:src/renderer/dev/perfSeam.ts",
+      "target": "file:src/shared/memorize-phase-rules.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/dev/perfSeam.ts->src/shared/next-floor-transition-rules.ts",
+      "source": "file:src/renderer/dev/perfSeam.ts",
+      "target": "file:src/shared/next-floor-transition-rules.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/dev/perfSeam.ts->src/shared/run-creation-rules.ts",
+      "source": "file:src/renderer/dev/perfSeam.ts",
+      "target": "file:src/shared/run-creation-rules.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/dev/perfSeam.ts->src/shared/save-data.ts",
+      "source": "file:src/renderer/dev/perfSeam.ts",
+      "target": "file:src/shared/save-data.ts",
       "kind": "imports"
     },
     {
