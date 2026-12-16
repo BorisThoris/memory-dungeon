@@ -7,6 +7,7 @@ import CollectionScreen from './CollectionScreen';
 const collectionStoreMocks = vi.hoisted(() => ({
     closeSubscreen: vi.fn(),
     toggleRelicBan: vi.fn(),
+    equipCosmetic: vi.fn(),
     saveData: null as SaveData | null
 }));
 
@@ -27,6 +28,7 @@ vi.mock('../store/useAppStore', () => ({
         return selector({
             closeSubscreen: collectionStoreMocks.closeSubscreen,
             toggleRelicBan: collectionStoreMocks.toggleRelicBan,
+            equipCosmetic: collectionStoreMocks.equipCosmetic,
             saveData,
             settings: saveData.settings
         });
@@ -104,5 +106,24 @@ describe('CollectionScreen', () => {
         expect(full).toHaveAttribute('aria-pressed', 'false');
         expect(full).toBeDisabled();
         expect(full).toHaveTextContent('Ban list full');
+    });
+
+    it('leads the cosmetics with the card backs: an owned back is a pick, a locked one says what earns it', () => {
+        collectionStoreMocks.saveData = createDefaultSaveData();
+        collectionStoreMocks.saveData.achievements.ACH_FIRST_FEVER = true;
+        render(<CollectionScreen />);
+        act(() => {
+            screen.getByTestId('collection-tab-cosmetics').click();
+        });
+        const classic = screen.getByTestId('collection-cosmetic-card_back_classic');
+        expect(classic).toHaveAttribute('aria-pressed', 'true');
+        const ember = screen.getByTestId('collection-cosmetic-card_back_ember_crown');
+        expect(ember).toHaveAttribute('aria-pressed', 'false');
+        expect(ember.querySelector('img')?.getAttribute('src')).toContain('card-back-ember-crown');
+        act(() => ember.click());
+        expect(collectionStoreMocks.equipCosmetic).toHaveBeenCalledWith('card_back_ember_crown');
+        // Locked: not a button, and its card names the achievement.
+        expect(screen.queryByTestId('collection-cosmetic-card_back_warden_seal')).toBeNull();
+        expect(screen.getByText(/Earned by Achievement: Warden Felled/u)).toBeInTheDocument();
     });
 });

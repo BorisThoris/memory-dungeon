@@ -115,7 +115,10 @@ const CollectionScreen = () => {
         });
 
         // A card back shows its painting as a small card; an owned cosmetic is a button that puts it in its slot.
-        const cosmetics: CollectionEntry[] = getCosmeticCollectionRows(saveData).map((row) => {
+        // The backs lead the section (the slot a player sees most), then the crests, then the titles; catalog order within each.
+        const slotOrder = { card_back: 0, crest: 1, title: 2 } as const;
+        const cosmeticRows = [...getCosmeticCollectionRows(saveData)].sort((a, b) => slotOrder[a.slot] - slotOrder[b.slot]);
+        const cosmetics: CollectionEntry[] = cosmeticRows.map((row) => {
             const owned = row.status === 'owned';
             return {
                 id: row.id,
