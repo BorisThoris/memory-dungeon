@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { GAME_RULES_VERSION, type RunState } from '../../shared/contracts';
-import { descentMapFor } from './descentMapModel';
+import { descentMapFor, nextBossActFor } from './descentMapModel';
+import { nextBossEmblem } from './nextBossEmblem';
+import { actBossEmblemUrl, getBossEmblemUrls } from '../assets/ui/emblems/emblemArt';
 
 const at = (level: number, runRulesVersion: number | undefined = GAME_RULES_VERSION) =>
     ({ board: { level } as RunState['board'], stats: { highestLevel: level } as RunState['stats'], runRulesVersion });
@@ -45,5 +47,17 @@ describe('descentMapFor', () => {
         expect(map.wardenFloor).toBe(60);
         expect(map.acts.find((act) => act.state === 'current')?.id).toBe('deep');
         expect(map.next).toEqual({ name: 'The Cartographer', floorsAway: 10 });
+    });
+
+    it('names the boss the run walks toward, for the emblem over the doors before it', () => {
+        expect(nextBossActFor(at(1))).toBe('living_dungeon');
+        expect(nextBossActFor(at(16))).toBe('living_dungeon');
+        expect(nextBossActFor(at(17))).toBe('deep');
+        expect(nextBossActFor(at(40))).toBe('abyss');
+        expect(nextBossActFor(at(41))).toBeNull();
+        expect(nextBossEmblem(at(20))).toBe(actBossEmblemUrl('deep'));
+        expect(getBossEmblemUrls()).toHaveLength(3);
+        for (const act of ['living_dungeon', 'deep', 'abyss'] as const) expect(actBossEmblemUrl(act)).toBeTruthy();
+        expect(actBossEmblemUrl('gate')).toBeNull();
     });
 });

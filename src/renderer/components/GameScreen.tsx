@@ -149,6 +149,7 @@ import RunShell, { type RunShellTool } from './RunShell';
 import { profileDeepestFloor } from '../../shared/profile-deepest-floor';
 import { describeRunModeIdentity } from '../../shared/run-mode-identity';
 import { DescentMap } from './DescentMap';
+import { nextBossEmblem } from './nextBossEmblem';
 import { RUN_SHELL_GLYPHS } from './runShellGlyphs';
 import MainMenuBackground from './MainMenuBackground';
 import FloorClearBeat, { FLOOR_CLEAR_BEAT_EXIT_MS } from './FloorClearBeat';
@@ -3076,7 +3077,9 @@ const GameScreen = ({ achievements, run, suppressStatusOverlays = false }: GameS
                         doors={run.realmDoors}
                         endedIn={runRealmId(run)}
                         floorsIn={run.realmFloorsThisRun ?? {}}
+                        emblem={nextBossEmblem(run)}
                         heading={BOSS_DOOR_COPY}
+                        lean={settingsGraphicsQuality === 'low'}
                         onChoose={(index) => {
                             playMenuOpen();
                             travelThroughRealmDoor(index);

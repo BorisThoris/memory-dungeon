@@ -260,3 +260,139 @@
     .arch { height: 3rem; }
     .door { padding: 0.8rem; gap: 0.2rem; }
 }
+
+/*
+ * A painted door (`doorArt.ts`, batch B of the authored-assets plan): the realm's archway, its light breathing on top
+ * as an additive layer, and the realm's material drifting through the opening (`realmDoorDrift.ts`). The painting is
+ * portrait, so the arch stands upright and taller than the drawn one. A confluence door splits down the middle.
+ */
+.arch[data-art='painted'] {
+    position: relative;
+    display: flex;
+    /* The drawn arch centres its sigil (`place-items`); the painted panes fill the opening instead. */
+    align-items: stretch;
+    gap: 0;
+    width: auto;
+    height: clamp(6.5rem, 17vh, 10rem);
+    aspect-ratio: 13 / 18;
+    overflow: hidden;
+    border-radius: 50% 50% 0.3rem 0.3rem / 32% 32% 0.3rem 0.3rem;
+    background: #06080d;
+}
+
+.pane {
+    position: relative;
+    flex: 1 1 0;
+    min-width: 0;
+    overflow: hidden;
+    background: var(--door-base) center / cover no-repeat;
+}
+
+.arch[data-confluence='true'] .pane + .pane {
+    border-left: 1px solid color-mix(in srgb, var(--second-color) 70%, transparent);
+}
+
+.glow {
+    position: absolute;
+    inset: 0;
+    background: var(--door-glow) center / cover no-repeat;
+    mix-blend-mode: screen;
+    mix-blend-mode: plus-lighter;
+    opacity: var(--glow-rest, 0.6);
+    transition: filter 200ms ease;
+    animation: doorGlow 4.2s ease-in-out infinite alternate;
+}
+
+.door[data-severity='raging'] .glow { animation-duration: 2.2s; }
+.door[data-severity='calm'] .glow { animation-duration: 6s; }
+
+.door:hover .glow,
+.door:focus-visible .glow {
+    filter: brightness(1.45) saturate(1.1);
+}
+
+.drift {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+/* A mote is a strip as tall as the opening with its speck at the top, so moving the strip by its own height carries the speck across. */
+.drift i {
+    position: absolute;
+    top: 0;
+    left: calc(var(--x) * 100%);
+    width: var(--size);
+    height: 100%;
+    opacity: 0;
+    animation: moteFall var(--pass) linear var(--delay) infinite;
+}
+
+.drift i::before {
+    content: '';
+    display: block;
+    width: var(--size);
+    height: var(--size);
+    border-radius: 50%;
+    background: var(--mote, #e8f6ff);
+    box-shadow: 0 0 6px var(--mote, #e8f6ff);
+}
+
+.pane[data-realm='frost'] { --mote: #eef8ff; }
+.pane[data-realm='ember'] { --mote: #ffb45c; }
+.pane[data-realm='tide'] { --mote: #a8eee2; }
+.pane[data-realm='storm'] { --mote: #d8ccff; }
+.pane[data-realm='grove'] { --mote: #cdf28f; }
+.pane[data-realm='ember'] .drift i,
+.pane[data-realm='tide'] .drift i { animation-name: moteRise; }
+.pane[data-realm='storm'] .drift i::before { height: calc(var(--size) * 7); border-radius: 1px; box-shadow: none; opacity: 0.7; }
+.pane[data-realm='tide'] .drift i::before { background: transparent; border: 1px solid var(--mote); box-shadow: none; }
+
+@keyframes doorGlow {
+    from { opacity: calc(var(--glow-rest, 0.6) * 0.7); }
+    to { opacity: var(--glow-rest, 0.6); }
+}
+
+@keyframes moteFall {
+    0% { transform: translate(0, -10%); opacity: 0; }
+    15% { opacity: 0.9; }
+    85% { opacity: 0.9; }
+    100% { transform: translate(calc(var(--sway) * 8px), 100%); opacity: 0; }
+}
+
+@keyframes moteRise {
+    0% { transform: translate(0, 100%); opacity: 0; }
+    15% { opacity: 0.9; }
+    85% { opacity: 0.9; }
+    100% { transform: translate(calc(var(--sway) * 8px), -10%); opacity: 0; }
+}
+
+.emblem {
+    display: block;
+    width: clamp(3rem, 7vh, 4.5rem);
+    height: clamp(3rem, 7vh, 4.5rem);
+    margin: 0 auto 0.3rem;
+    border-radius: 50%;
+    box-shadow: 0 0 0 1px #d9b26a80, 0 0 1.4rem #00000090;
+}
+
+@media (max-width: 40rem) {
+    .arch[data-art='painted'] { width: auto; height: 5rem; }
+    .emblem { width: 2.6rem; height: 2.6rem; margin-bottom: 0.1rem; }
+}
+
+@media (max-height: 800px) and (min-width: 641px) {
+    .arch[data-art='painted'] { height: 5.4rem; }
+    .emblem { width: 2.6rem; height: 2.6rem; margin-bottom: 0.1rem; }
+}
+
+@media (max-height: 600px) and (min-width: 641px) {
+    .arch[data-art='painted'] { height: 3.4rem; }
+    .emblem { width: 2rem; height: 2rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .glow, .drift i { animation: none; }
+}
+
+.travel[data-reduce-motion='true'] .glow { animation: none; }

@@ -1,0 +1,5 @@
+{
+  "emblem-keeper": "c01",
+  "emblem-cartographer": "c02",
+  "emblem-warden": { "take": "c03", "crop": 0.14 }
+}

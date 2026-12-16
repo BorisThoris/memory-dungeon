@@ -22,4 +22,18 @@ describe('arena decisions', () => {
         fireEvent.click(second);
         expect(choose).toHaveBeenCalledExactlyOnceWith(1);
     });
+
+    it('paints every realm door, splits a confluence, and lets its material drift unless motion is reduced', () => {
+        const doors = [{ realmId: 'frost' as const, severity: 'wild' as const }, { realmId: 'storm' as const, severity: 'calm' as const, confluence: 'grove' as const }];
+        const { unmount } = render(<RealmTravel doors={doors} attunement={{}} floorsIn={{}} endedIn={null} onChoose={vi.fn()} emblem="emblem.webp" />);
+        expect(within(screen.getByTestId('realm-door-0')).getAllByTestId('realm-door-painting')).toHaveLength(1);
+        const split = within(screen.getByTestId('realm-door-1')).getAllByTestId('realm-door-painting');
+        expect(split.map((pane) => pane.getAttribute('data-realm'))).toEqual(['storm', 'grove']);
+        expect(split[0]!.querySelectorAll('i').length).toBeGreaterThan(0);
+        expect(screen.getByTestId('realm-travel-emblem')).toHaveAttribute('src', 'emblem.webp');
+        unmount();
+        render(<RealmTravel doors={doors} attunement={{}} floorsIn={{}} endedIn={null} onChoose={vi.fn()} reduceMotion />);
+        for (const pane of screen.getAllByTestId('realm-door-painting')) expect(pane.querySelectorAll('i')).toHaveLength(0);
+        expect(screen.queryByTestId('realm-travel-emblem')).toBeNull();
+    });
 });

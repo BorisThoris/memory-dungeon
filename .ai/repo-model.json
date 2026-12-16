@@ -3,13 +3,13 @@
   "generator": "scripts/ai-repo-model.mjs",
   "repository": {
     "name": "memory-dungeon",
-    "trackedFileCount": 3956,
-    "codeFileCount": 1712,
-    "exportedSymbolCount": 5615,
+    "trackedFileCount": 3982,
+    "codeFileCount": 1715,
+    "exportedSymbolCount": 5621,
     "contentItemCount": 16,
     "mechanicCount": 117,
     "stateFieldCount": 188,
-    "relationshipCount": 16180
+    "relationshipCount": 16208
   },
   "inventory": [
     {
@@ -2710,7 +2710,7 @@
       "path": "docs/system-diagrams/README.md",
       "category": "documentation",
       "bytes": 33564,
-      "sha256": "1995375e88d527b60cc9125929728ab938fe1dd173bdee716499dd926dc392cc"
+      "sha256": "0ddcd135fed5845f6fc33cc17cd373b6dca0a0b3da2748a8b1992778bfd1c2df"
     },
     {
       "path": "docs/THESIS_THE_ADDICTIVE_LOOP.md",
@@ -5455,6 +5455,12 @@
       "sha256": "fb433b101644de7d7407a9d94c7005f3996da0147f2cece47998a20952b06df6"
     },
     {
+      "path": "scripts/card-pipeline/boss-emblems.zimage.picks.json",
+      "category": "script",
+      "bytes": 113,
+      "sha256": "756166f1fee01d3382b35df8083c44190674856b781b88cee94b45abfba48249"
+    },
+    {
       "path": "scripts/card-pipeline/boss-rooms.zimage.manifest.json",
       "category": "script",
       "bytes": 3836,
@@ -5611,10 +5617,22 @@
       "sha256": "8dce73ef0e981ba73e689a6584611423aca07662086cea135083cc17f042e6f1"
     },
     {
+      "path": "scripts/card-pipeline/realm-door-export.py",
+      "category": "script",
+      "bytes": 2693,
+      "sha256": "e44599568641c951654d3754db82f538b1884b77fba710a149a8b012f9308b01"
+    },
+    {
       "path": "scripts/card-pipeline/realm-doors.zimage.manifest.json",
       "category": "script",
       "bytes": 4227,
       "sha256": "81263dca6ce681eec842e0fb2f875506c84d93a0dac808debec29a3f7d01c20e"
+    },
+    {
+      "path": "scripts/card-pipeline/realm-doors.zimage.picks.json",
+      "category": "script",
+      "bytes": 97,
+      "sha256": "5f7c5fa236f38eb82d7e26caf903f4f659210a87880bcba81bb11fb7e05c0336"
     },
     {
       "path": "scripts/card-pipeline/realm-rooms.zimage.manifest.json",
@@ -5663,6 +5681,12 @@
       "category": "script",
       "bytes": 4118,
       "sha256": "e3ad232106c21fa143ee8d1032bb8bc1bd170ab4b9209efc0ad0869a2e0ce7fd"
+    },
+    {
+      "path": "scripts/card-pipeline/residents.zimage.picks.json",
+      "category": "script",
+      "bytes": 217,
+      "sha256": "19ebbe83a421acadabaad324dcca7bec27ebcaf62afadb6db54e17677726bbd8"
     },
     {
       "path": "scripts/card-pipeline/scene-moods.zimage.manifest.json",
@@ -8097,8 +8121,8 @@
     {
       "path": "src/renderer/assets/ASSET_SOURCES.md",
       "category": "source",
-      "bytes": 24967,
-      "sha256": "b66ccf8a4f8db433a12bfdd20ae2b12259fc749d00946d60f7bfceddc9a98295"
+      "bytes": 27535,
+      "sha256": "d5c4dfa45f35d673096329a34ba05c7508f28d669b5a365c4f77ce345e4630a1"
     },
     {
       "path": "src/renderer/assets/assetDropInReadiness.test.ts",
@@ -11113,10 +11137,88 @@
       "sha256": "ec9a3d69a3a8384dd90b215309783ad5fe1c4f989e8ddbe95e2d37e1f23e58f5"
     },
     {
+      "path": "src/renderer/assets/ui/doors/door-ember-base.webp",
+      "category": "source",
+      "bytes": 23348,
+      "sha256": "7e4ba7ebe6968b216e23c4c3b5cf82e7f5061f8246248e81da8bfe1ec32c2f36"
+    },
+    {
+      "path": "src/renderer/assets/ui/doors/door-ember-glow.webp",
+      "category": "source",
+      "bytes": 46258,
+      "sha256": "983479d174954ded47aab568d2e048229404def456c52ea5a16d8289af0c3756"
+    },
+    {
+      "path": "src/renderer/assets/ui/doors/door-frost-base.webp",
+      "category": "source",
+      "bytes": 23108,
+      "sha256": "32d7ec07c37931ed9fcb79f9ca50c829f11ca43413b7dbd16025d1615ef05ad2"
+    },
+    {
+      "path": "src/renderer/assets/ui/doors/door-frost-glow.webp",
+      "category": "source",
+      "bytes": 82956,
+      "sha256": "ba6c23ccf7b0d30f055066eed8298df173672fbdee0885421ca2e59237b136e7"
+    },
+    {
+      "path": "src/renderer/assets/ui/doors/door-grove-base.webp",
+      "category": "source",
+      "bytes": 29580,
+      "sha256": "782b9ef7b794d1d9121f4be4163357c6aae8c1a764eb42d2a4799900e2d0e738"
+    },
+    {
+      "path": "src/renderer/assets/ui/doors/door-grove-glow.webp",
+      "category": "source",
+      "bytes": 26108,
+      "sha256": "c10daf35c1bccf13363186240cabf1ea30b13a6cdf2724a3f468222378482236"
+    },
+    {
+      "path": "src/renderer/assets/ui/doors/door-storm-base.webp",
+      "category": "source",
+      "bytes": 16828,
+      "sha256": "9fdd337343d85bcd458382dc3a801c7f97a12ac6af05f3f6490a129e1b327f6a"
+    },
+    {
+      "path": "src/renderer/assets/ui/doors/door-storm-glow.webp",
+      "category": "source",
+      "bytes": 60200,
+      "sha256": "b6a94cbc70a69598ce0613ed3a8c153898d1b31027f827da4814e741fb47ef1c"
+    },
+    {
+      "path": "src/renderer/assets/ui/doors/door-tide-base.webp",
+      "category": "source",
+      "bytes": 24252,
+      "sha256": "a3f3bec15308ea173990b44a65b5f70dfb9be646ea4a3203619d9598c307d561"
+    },
+    {
+      "path": "src/renderer/assets/ui/doors/door-tide-glow.webp",
+      "category": "source",
+      "bytes": 50856,
+      "sha256": "b0df30b897f7cb44bd3a58716a4444f411ac190c38fe60bf3f38f0f20416f724"
+    },
+    {
       "path": "src/renderer/assets/ui/doors/doorArt.ts",
       "category": "source",
       "bytes": 1389,
       "sha256": "2ed09c379bce4f19819ffe7b8fdcc91638067348572577fd1ac05a314ae61944"
+    },
+    {
+      "path": "src/renderer/assets/ui/emblems/emblem-cartographer.webp",
+      "category": "source",
+      "bytes": 4390,
+      "sha256": "b26fb60ea83daa23b2c3d89b58fdc6862e6d5d2ce98c30167c56abe49e15a91e"
+    },
+    {
+      "path": "src/renderer/assets/ui/emblems/emblem-keeper.webp",
+      "category": "source",
+      "bytes": 4436,
+      "sha256": "128da311e44aaa4943c439ad31e5144949275063bec26cd56d21f79ea9cb4317"
+    },
+    {
+      "path": "src/renderer/assets/ui/emblems/emblem-warden.webp",
+      "category": "source",
+      "bytes": 3828,
+      "sha256": "2ab5fa45ca06d731ce2c88b38e63a95c7371ad926803b3162158d97ba67304eb"
     },
     {
       "path": "src/renderer/assets/ui/emblems/emblemArt.ts",
@@ -11441,6 +11543,42 @@
       "category": "source",
       "bytes": 1272,
       "sha256": "ffbe335191c05b2f8f8102ada8ec316db8cb9028006821973f5b425e52cf42c0"
+    },
+    {
+      "path": "src/renderer/assets/ui/residents/resident-gossiping-skull.webp",
+      "category": "source",
+      "bytes": 4892,
+      "sha256": "7282295fd4f0cad6233f683e359b4a5da2c3bd2f8012b75682d1eaabb148a551"
+    },
+    {
+      "path": "src/renderer/assets/ui/residents/resident-hoarding-rat.webp",
+      "category": "source",
+      "bytes": 4518,
+      "sha256": "1f1b607f923f37cc9f1595b027ee1803be37e1868969cb465c5aea2f30a78894"
+    },
+    {
+      "path": "src/renderer/assets/ui/residents/resident-lost-sock.webp",
+      "category": "source",
+      "bytes": 3432,
+      "sha256": "5923c51f3dfa3042a9de3b101427e2b7c78cc5e0865a7f39168d956a93408996"
+    },
+    {
+      "path": "src/renderer/assets/ui/residents/resident-nervous-torchbearer.webp",
+      "category": "source",
+      "bytes": 2912,
+      "sha256": "777d687ecba129f947123b6aec6dd248dcc366eb9d663412a51be416a615d7a0"
+    },
+    {
+      "path": "src/renderer/assets/ui/residents/resident-off-duty-guard.webp",
+      "category": "source",
+      "bytes": 3730,
+      "sha256": "e87b68b28b29342c8d14a667a2a4cc6f2abd885b677375d111a6be0cb4955cfd"
+    },
+    {
+      "path": "src/renderer/assets/ui/residents/resident-sticky-toffee.webp",
+      "category": "source",
+      "bytes": 3402,
+      "sha256": "3a04a20a7bde7903f249b30f395924e51db8269c9c6bebe1315cac3d33a17986"
     },
     {
       "path": "src/renderer/assets/ui/residents/residentArt.ts",
@@ -13161,26 +13299,26 @@
     {
       "path": "src/renderer/components/DescentMap.module.css",
       "category": "source",
-      "bytes": 1785,
-      "sha256": "8bd4a45c1da0cb4c40592f8b6706389105a65fa97f314a99ad66013bbae5cc9d"
+      "bytes": 2456,
+      "sha256": "5185f1db4439fd93964000a7cc63a346e22836102fb4aaf1db065fb7393c18df"
     },
     {
       "path": "src/renderer/components/DescentMap.tsx",
       "category": "source",
-      "bytes": 2533,
-      "sha256": "d8d1c1bd84d7779999f7d4fe7303e3bbde8d8ef8d6a4fa733edd088b4fe9a36a"
+      "bytes": 3069,
+      "sha256": "a343198b3a356e5dcbba9e30adb934717faf0a0fb29250b67b25460ab22225b7"
     },
     {
       "path": "src/renderer/components/descentMapModel.test.ts",
       "category": "test",
-      "bytes": 2533,
-      "sha256": "464e8b6786775606b44bf0f23c9cfce691d61eb68d4db158ddc1148b8991850a"
+      "bytes": 3366,
+      "sha256": "7d93ad78427f0647abfc580ece48e0970d4798d56acc3d0afe4a6fe1bdfcbf45"
     },
     {
       "path": "src/renderer/components/descentMapModel.ts",
       "category": "source",
-      "bytes": 3220,
-      "sha256": "f4f6a386a5d4b86c5bbd725f90253252904279abe19b7fe6d46586be787783f6"
+      "bytes": 3582,
+      "sha256": "dac8abc251042ce725c27a894b4fb1cbfb4f4bb6dac78262dd47bd4d6dd439a2"
     },
     {
       "path": "src/renderer/components/distantCardPage.test.ts",
@@ -13413,20 +13551,20 @@
     {
       "path": "src/renderer/components/FloorResident.module.css",
       "category": "source",
-      "bytes": 2237,
-      "sha256": "2425266e12f77b42586641e04c61e48b2427bb66e7ec3b361586b597ff6e372d"
+      "bytes": 3060,
+      "sha256": "9da5a4347cd3ee70956e8b77e556dc728c4eeefdd4b06d59724feb5c5936974e"
     },
     {
       "path": "src/renderer/components/FloorResident.test.tsx",
       "category": "test",
-      "bytes": 2153,
-      "sha256": "c69544f60453bf952ea96d4664067cc74f87a7b0d8e4ba32a23ac3e551d62c27"
+      "bytes": 3013,
+      "sha256": "493b38ca2639e954ab4114374679a1ae8e875d66877e0b9ca27cfeb77703b404"
     },
     {
       "path": "src/renderer/components/FloorResident.tsx",
       "category": "source",
-      "bytes": 3358,
-      "sha256": "c5e7156448f91d0de177a3cc041671bdefb091e2f614060f85d83df24739ae3e"
+      "bytes": 3760,
+      "sha256": "c03fd937a9cf4fda8196248f8f5b756830d56e2615b6ef545f3ba069142b72b5"
     },
     {
       "path": "src/renderer/components/FoldWall.tsx",
@@ -13539,8 +13677,8 @@
     {
       "path": "src/renderer/components/GameScreen.tsx",
       "category": "source",
-      "bytes": 170668,
-      "sha256": "4429b2a9e2910d53871aec3429f36e9bad3e08230a00733333b962abac5173a7"
+      "bytes": 170837,
+      "sha256": "70b458d8e08fe2131ce8a73aad8ceee1769a3277a84db46526e96b57fec7092e"
     },
     {
       "path": "src/renderer/components/gameScreenFeedback.ts",
@@ -13885,6 +14023,12 @@
       "sha256": "52e97fcca621a8893be261200fd2c629822610e4db9efb901ed0995fb781c07b"
     },
     {
+      "path": "src/renderer/components/nextBossEmblem.ts",
+      "category": "source",
+      "bytes": 515,
+      "sha256": "41f57ef312012f11790c7b02f77f07b9efd5bf0e9bccb952b8522d8e1aed6611"
+    },
+    {
       "path": "src/renderer/components/nextFloorWarmupState.test.ts",
       "category": "test",
       "bytes": 1292,
@@ -14083,6 +14227,18 @@
       "sha256": "bc8264be5f47ddae389cf2d9eaff829dc84ded2c02d862d50ffc740323cadd5c"
     },
     {
+      "path": "src/renderer/components/realmDoorDrift.test.ts",
+      "category": "test",
+      "bytes": 1818,
+      "sha256": "0a028b51f17ccc5dd157921ed078c7fc7fcf95c9c5ce49e75bd78246d3856467"
+    },
+    {
+      "path": "src/renderer/components/realmDoorDrift.ts",
+      "category": "source",
+      "bytes": 3131,
+      "sha256": "9b8d718eb2d8f5e3b976733ad3e9904a6d7802a6a3563e6021a77f9e9705480a"
+    },
+    {
       "path": "src/renderer/components/realmParticles.test.ts",
       "category": "test",
       "bytes": 4416,
@@ -14163,20 +14319,20 @@
     {
       "path": "src/renderer/components/RealmTravel.module.css",
       "category": "source",
-      "bytes": 7626,
-      "sha256": "8cd0aa3f5fa02e504fce20453de84905bee36adedd5c67fe7e8ab4e36031bf2b"
+      "bytes": 11823,
+      "sha256": "b10883b69d29accdd4d95b40b5be888ff3dbb8cd4605e6bf7e737cb5068b76a9"
     },
     {
       "path": "src/renderer/components/RealmTravel.test.tsx",
       "category": "test",
-      "bytes": 1509,
-      "sha256": "b227b71d0396be68fb02f8c63af300ddb57e68c028d0514771983bca0606822b"
+      "bytes": 2785,
+      "sha256": "d4002378e967a319695768515c1a78e174efe4186afeec0cff9a11db3de4e65d"
     },
     {
       "path": "src/renderer/components/RealmTravel.tsx",
       "category": "source",
-      "bytes": 8464,
-      "sha256": "926198c036608272e68e77e3165b375ff7204b9a8f03709e53d46f37d50e803d"
+      "bytes": 11453,
+      "sha256": "91aff5f14774d55988537605b128d141707ba73431cc4ec72466a1143684a43e"
     },
     {
       "path": "src/renderer/components/relicPoolGlyphs.tsx",
@@ -27811,6 +27967,7 @@
       ],
       "testedBy": [
         "file:src/renderer/App.test.tsx",
+        "file:src/renderer/components/FloorResident.test.tsx",
         "file:src/renderer/components/startupIntroComponent.test.tsx",
         "file:src/renderer/components/StoreVault.test.tsx"
       ]
@@ -27847,7 +28004,9 @@
         "symbol:src/renderer/assets/ui/emblems/emblemArt.ts#bossEmblemUrl",
         "symbol:src/renderer/assets/ui/emblems/emblemArt.ts#getBossEmblemUrls"
       ],
-      "testedBy": []
+      "testedBy": [
+        "file:src/renderer/components/descentMapModel.test.ts"
+      ]
     },
     {
       "id": "file:src/renderer/assets/ui/index.ts",
@@ -27935,7 +28094,9 @@
         "symbol:src/renderer/assets/ui/residents/residentArt.ts#getResidentArtUrls",
         "symbol:src/renderer/assets/ui/residents/residentArt.ts#residentArtUrl"
       ],
-      "testedBy": []
+      "testedBy": [
+        "file:src/renderer/components/FloorResident.test.tsx"
+      ]
     },
     {
       "id": "file:src/renderer/assets/ui/sprites/ambient-v1.json",
@@ -30862,8 +31023,9 @@
       "path": "src/renderer/components/DescentMap.tsx",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 51,
+      "lineCount": 57,
       "imports": [
+        "file:src/renderer/assets/ui/emblems/emblemArt.ts",
         "file:src/renderer/components/descentMapModel.ts",
         "file:src/shared/contracts.ts",
         "file:src/shared/i18n.ts"
@@ -30878,9 +31040,11 @@
       "path": "src/renderer/components/descentMapModel.test.ts",
       "layer": "renderer",
       "role": "test",
-      "lineCount": 50,
+      "lineCount": 64,
       "imports": [
+        "file:src/renderer/assets/ui/emblems/emblemArt.ts",
         "file:src/renderer/components/descentMapModel.ts",
+        "file:src/renderer/components/nextBossEmblem.ts",
         "file:src/shared/contracts.ts"
       ],
       "exports": [],
@@ -30891,7 +31055,7 @@
       "path": "src/renderer/components/descentMapModel.ts",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 64,
+      "lineCount": 68,
       "imports": [
         "file:src/shared/contracts.ts",
         "file:src/shared/descent-length-rules.ts",
@@ -30903,7 +31067,8 @@
         "symbol:src/renderer/components/descentMapModel.ts#DescentMapAct",
         "symbol:src/renderer/components/descentMapModel.ts#DescentMapActState",
         "symbol:src/renderer/components/descentMapModel.ts#descentMapFor",
-        "symbol:src/renderer/components/descentMapModel.ts#DescentMapModel"
+        "symbol:src/renderer/components/descentMapModel.ts#DescentMapModel",
+        "symbol:src/renderer/components/descentMapModel.ts#nextBossActFor"
       ],
       "testedBy": [
         "file:src/renderer/components/descentMapModel.test.ts"
@@ -31515,8 +31680,10 @@
       "path": "src/renderer/components/FloorResident.test.tsx",
       "layer": "renderer",
       "role": "test",
-      "lineCount": 35,
+      "lineCount": 47,
       "imports": [
+        "file:src/renderer/assets/preloadStartupAssets.ts",
+        "file:src/renderer/assets/ui/residents/residentArt.ts",
         "file:src/renderer/components/FloorResident.tsx",
         "file:src/shared/floor-curio-greeting-rules.ts",
         "file:src/shared/floor-curio-rules.ts",
@@ -31530,8 +31697,9 @@
       "path": "src/renderer/components/FloorResident.tsx",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 50,
+      "lineCount": 56,
       "imports": [
+        "file:src/renderer/assets/ui/residents/residentArt.ts",
         "file:src/shared/contracts.ts",
         "file:src/shared/floor-curio-greeting-rules.ts",
         "file:src/shared/floor-curio-rules.ts",
@@ -31894,7 +32062,7 @@
       "path": "src/renderer/components/GameScreen.tsx",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 3149,
+      "lineCount": 3152,
       "imports": [
         "file:src/renderer/audio/dailyMusic.ts",
         "file:src/renderer/audio/gameSfx.ts",
@@ -31916,6 +32084,7 @@
         "file:src/renderer/components/MainMenuBackground.tsx",
         "file:src/renderer/components/matchScoreFloaterTiming.ts",
         "file:src/renderer/components/MemorizeSkipLayer.tsx",
+        "file:src/renderer/components/nextBossEmblem.ts",
         "file:src/renderer/components/nextFloorWarmupState.ts",
         "file:src/renderer/components/OddCardLegend.tsx",
         "file:src/renderer/components/OverlayModal.tsx",
@@ -32961,6 +33130,24 @@
       "testedBy": []
     },
     {
+      "id": "file:src/renderer/components/nextBossEmblem.ts",
+      "path": "src/renderer/components/nextBossEmblem.ts",
+      "layer": "renderer",
+      "role": "production",
+      "lineCount": 10,
+      "imports": [
+        "file:src/renderer/assets/ui/emblems/emblemArt.ts",
+        "file:src/renderer/components/descentMapModel.ts",
+        "file:src/shared/contracts.ts"
+      ],
+      "exports": [
+        "symbol:src/renderer/components/nextBossEmblem.ts#nextBossEmblem"
+      ],
+      "testedBy": [
+        "file:src/renderer/components/descentMapModel.test.ts"
+      ]
+    },
+    {
       "id": "file:src/renderer/components/nextFloorWarmupState.test.ts",
       "path": "src/renderer/components/nextFloorWarmupState.test.ts",
       "layer": "renderer",
@@ -33502,6 +33689,39 @@
       ]
     },
     {
+      "id": "file:src/renderer/components/realmDoorDrift.test.ts",
+      "path": "src/renderer/components/realmDoorDrift.test.ts",
+      "layer": "renderer",
+      "role": "test",
+      "lineCount": 36,
+      "imports": [
+        "file:src/renderer/components/realmDoorDrift.ts",
+        "file:src/shared/contracts.ts"
+      ],
+      "exports": [],
+      "testedBy": []
+    },
+    {
+      "id": "file:src/renderer/components/realmDoorDrift.ts",
+      "path": "src/renderer/components/realmDoorDrift.ts",
+      "layer": "renderer",
+      "role": "production",
+      "lineCount": 68,
+      "imports": [
+        "file:src/renderer/components/sceneClock.ts",
+        "file:src/shared/contracts.ts"
+      ],
+      "exports": [
+        "symbol:src/renderer/components/realmDoorDrift.ts#DoorMote",
+        "symbol:src/renderer/components/realmDoorDrift.ts#realmDoorDrift",
+        "symbol:src/renderer/components/realmDoorDrift.ts#RealmDoorDriftInput",
+        "symbol:src/renderer/components/realmDoorDrift.ts#realmDoorMoteCount"
+      ],
+      "testedBy": [
+        "file:src/renderer/components/realmDoorDrift.test.ts"
+      ]
+    },
+    {
       "id": "file:src/renderer/components/realmParticles.test.ts",
       "path": "src/renderer/components/realmParticles.test.ts",
       "layer": "renderer",
@@ -33762,7 +33982,7 @@
       "path": "src/renderer/components/RealmTravel.test.tsx",
       "layer": "renderer",
       "role": "test",
-      "lineCount": 26,
+      "lineCount": 40,
       "imports": [
         "file:src/renderer/components/RealmTravel.tsx"
       ],
@@ -33774,9 +33994,11 @@
       "path": "src/renderer/components/RealmTravel.tsx",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 147,
+      "lineCount": 184,
       "imports": [
         "file:src/renderer/a11y/toolbarRoving.ts",
+        "file:src/renderer/assets/ui/doors/doorArt.ts",
+        "file:src/renderer/components/realmDoorDrift.ts",
         "file:src/renderer/copy/componentProse.ts",
         "file:src/renderer/copy/elementClarity.ts",
         "file:src/renderer/copy/realmCopy.ts",
@@ -46131,6 +46353,7 @@
         "file:src/renderer/components/meteorImpactMotion.test.ts",
         "file:src/renderer/components/PlaytestQuestions.test.tsx",
         "file:src/renderer/components/ProfileScreen.test.tsx",
+        "file:src/renderer/components/realmDoorDrift.test.ts",
         "file:src/renderer/components/realmParticles.test.ts",
         "file:src/renderer/components/realmRoomArt.test.ts",
         "file:src/renderer/components/realmTileMarkKey.test.ts",
@@ -64753,8 +64976,8 @@
       "name": "DescentMap",
       "kind": "value",
       "file": "src/renderer/components/DescentMap.tsx",
-      "line": 11,
-      "endLine": 50
+      "line": 12,
+      "endLine": 56
     },
     {
       "id": "symbol:src/renderer/components/descentMapModel.ts#DescentMapAct",
@@ -64787,6 +65010,14 @@
       "file": "src/renderer/components/descentMapModel.ts",
       "line": 30,
       "endLine": 39
+    },
+    {
+      "id": "symbol:src/renderer/components/descentMapModel.ts#nextBossActFor",
+      "name": "nextBossActFor",
+      "kind": "value",
+      "file": "src/renderer/components/descentMapModel.ts",
+      "line": 66,
+      "endLine": 67
     },
     {
       "id": "symbol:src/renderer/components/distantCardPage.ts#createDistantCardPage",
@@ -65193,8 +65424,8 @@
       "name": "default",
       "kind": "function",
       "file": "src/renderer/components/FloorResident.tsx",
-      "line": 18,
-      "endLine": 49
+      "line": 22,
+      "endLine": 55
     },
     {
       "id": "symbol:src/renderer/components/FoldWall.tsx#FoldWall",
@@ -65449,40 +65680,40 @@
       "name": "default",
       "kind": "ExportAssignment",
       "file": "src/renderer/components/GameScreen.tsx",
-      "line": 3148,
-      "endLine": 3148
+      "line": 3151,
+      "endLine": 3151
     },
     {
       "id": "symbol:src/renderer/components/GameScreen.tsx#FLOOR_CLEAR_BEAT_FRAME_CAP_MS",
       "name": "FLOOR_CLEAR_BEAT_FRAME_CAP_MS",
       "kind": "value",
       "file": "src/renderer/components/GameScreen.tsx",
-      "line": 322,
-      "endLine": 322
+      "line": 323,
+      "endLine": 323
     },
     {
       "id": "symbol:src/renderer/components/GameScreen.tsx#FLOOR_CLEAR_BEAT_MS",
       "name": "FLOOR_CLEAR_BEAT_MS",
       "kind": "value",
       "file": "src/renderer/components/GameScreen.tsx",
-      "line": 320,
-      "endLine": 320
+      "line": 321,
+      "endLine": 321
     },
     {
       "id": "symbol:src/renderer/components/GameScreen.tsx#FLOOR_CLEAR_BEAT_STALL_CAP_MS",
       "name": "FLOOR_CLEAR_BEAT_STALL_CAP_MS",
       "kind": "value",
       "file": "src/renderer/components/GameScreen.tsx",
-      "line": 324,
-      "endLine": 324
+      "line": 325,
+      "endLine": 325
     },
     {
       "id": "symbol:src/renderer/components/GameScreen.tsx#LAST_PAIR_HOLD_MS",
       "name": "LAST_PAIR_HOLD_MS",
       "kind": "value",
       "file": "src/renderer/components/GameScreen.tsx",
-      "line": 314,
-      "endLine": 314
+      "line": 315,
+      "endLine": 315
     },
     {
       "id": "symbol:src/renderer/components/gameScreenFeedback.ts#getStackCashoutLaneCount",
@@ -66477,6 +66708,14 @@
       "endLine": 134
     },
     {
+      "id": "symbol:src/renderer/components/nextBossEmblem.ts#nextBossEmblem",
+      "name": "nextBossEmblem",
+      "kind": "value",
+      "file": "src/renderer/components/nextBossEmblem.ts",
+      "line": 6,
+      "endLine": 9
+    },
+    {
       "id": "symbol:src/renderer/components/nextFloorWarmupState.ts#BOARD_WARMUP_WAIT_CAP_MS",
       "name": "BOARD_WARMUP_WAIT_CAP_MS",
       "kind": "value",
@@ -67013,6 +67252,38 @@
       "endLine": 68
     },
     {
+      "id": "symbol:src/renderer/components/realmDoorDrift.ts#DoorMote",
+      "name": "DoorMote",
+      "kind": "interface",
+      "file": "src/renderer/components/realmDoorDrift.ts",
+      "line": 13,
+      "endLine": 24
+    },
+    {
+      "id": "symbol:src/renderer/components/realmDoorDrift.ts#realmDoorDrift",
+      "name": "realmDoorDrift",
+      "kind": "value",
+      "file": "src/renderer/components/realmDoorDrift.ts",
+      "line": 51,
+      "endLine": 67
+    },
+    {
+      "id": "symbol:src/renderer/components/realmDoorDrift.ts#RealmDoorDriftInput",
+      "name": "RealmDoorDriftInput",
+      "kind": "interface",
+      "file": "src/renderer/components/realmDoorDrift.ts",
+      "line": 26,
+      "endLine": 35
+    },
+    {
+      "id": "symbol:src/renderer/components/realmDoorDrift.ts#realmDoorMoteCount",
+      "name": "realmDoorMoteCount",
+      "kind": "value",
+      "file": "src/renderer/components/realmDoorDrift.ts",
+      "line": 45,
+      "endLine": 49
+    },
+    {
       "id": "symbol:src/renderer/components/realmParticles.ts#ELEMENT_CARD_MOTE",
       "name": "ELEMENT_CARD_MOTE",
       "kind": "value",
@@ -67481,8 +67752,8 @@
       "name": "default",
       "kind": "ExportAssignment",
       "file": "src/renderer/components/RealmTravel.tsx",
-      "line": 146,
-      "endLine": 146
+      "line": 183,
+      "endLine": 183
     },
     {
       "id": "symbol:src/renderer/components/relicPoolGlyphs.tsx#RELIC_POOL_GLYPHS",
@@ -103896,7 +104167,7 @@
         },
         {
           "path": "src/renderer/components/GameScreen.tsx",
-          "line": 1821
+          "line": 1822
         }
       ],
       "tests": [
@@ -108152,7 +108423,7 @@
         },
         {
           "path": "src/renderer/components/GameScreen.tsx",
-          "line": 1823
+          "line": 1824
         }
       ],
       "tests": [
@@ -117154,6 +117425,12 @@
       "kind": "exports"
     },
     {
+      "id": "exports:src/renderer/components/descentMapModel.ts->symbol:src/renderer/components/descentMapModel.ts#nextBossActFor",
+      "source": "file:src/renderer/components/descentMapModel.ts",
+      "target": "symbol:src/renderer/components/descentMapModel.ts#nextBossActFor",
+      "kind": "exports"
+    },
+    {
       "id": "exports:src/renderer/components/distantCardPage.ts->symbol:src/renderer/components/distantCardPage.ts#createDistantCardPage",
       "source": "file:src/renderer/components/distantCardPage.ts",
       "target": "symbol:src/renderer/components/distantCardPage.ts#createDistantCardPage",
@@ -118420,6 +118697,12 @@
       "kind": "exports"
     },
     {
+      "id": "exports:src/renderer/components/nextBossEmblem.ts->symbol:src/renderer/components/nextBossEmblem.ts#nextBossEmblem",
+      "source": "file:src/renderer/components/nextBossEmblem.ts",
+      "target": "symbol:src/renderer/components/nextBossEmblem.ts#nextBossEmblem",
+      "kind": "exports"
+    },
+    {
       "id": "exports:src/renderer/components/nextFloorWarmupState.ts->symbol:src/renderer/components/nextFloorWarmupState.ts#BOARD_WARMUP_WAIT_CAP_MS",
       "source": "file:src/renderer/components/nextFloorWarmupState.ts",
       "target": "symbol:src/renderer/components/nextFloorWarmupState.ts#BOARD_WARMUP_WAIT_CAP_MS",
@@ -118819,6 +119102,30 @@
       "id": "exports:src/renderer/components/realmCardMotion.ts->symbol:src/renderer/components/realmCardMotion.ts#ZERO_REALM_OFFSET",
       "source": "file:src/renderer/components/realmCardMotion.ts",
       "target": "symbol:src/renderer/components/realmCardMotion.ts#ZERO_REALM_OFFSET",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/components/realmDoorDrift.ts->symbol:src/renderer/components/realmDoorDrift.ts#DoorMote",
+      "source": "file:src/renderer/components/realmDoorDrift.ts",
+      "target": "symbol:src/renderer/components/realmDoorDrift.ts#DoorMote",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/components/realmDoorDrift.ts->symbol:src/renderer/components/realmDoorDrift.ts#realmDoorDrift",
+      "source": "file:src/renderer/components/realmDoorDrift.ts",
+      "target": "symbol:src/renderer/components/realmDoorDrift.ts#realmDoorDrift",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/components/realmDoorDrift.ts->symbol:src/renderer/components/realmDoorDrift.ts#RealmDoorDriftInput",
+      "source": "file:src/renderer/components/realmDoorDrift.ts",
+      "target": "symbol:src/renderer/components/realmDoorDrift.ts#RealmDoorDriftInput",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/components/realmDoorDrift.ts->symbol:src/renderer/components/realmDoorDrift.ts#realmDoorMoteCount",
+      "source": "file:src/renderer/components/realmDoorDrift.ts",
+      "target": "symbol:src/renderer/components/realmDoorDrift.ts#realmDoorMoteCount",
       "kind": "exports"
     },
     {
@@ -156109,6 +156416,12 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/renderer/components/DescentMap.tsx->src/renderer/assets/ui/emblems/emblemArt.ts",
+      "source": "file:src/renderer/components/DescentMap.tsx",
+      "target": "file:src/renderer/assets/ui/emblems/emblemArt.ts",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/renderer/components/DescentMap.tsx->src/renderer/components/descentMapModel.ts",
       "source": "file:src/renderer/components/DescentMap.tsx",
       "target": "file:src/renderer/components/descentMapModel.ts",
@@ -156127,9 +156440,21 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/renderer/components/descentMapModel.test.ts->src/renderer/assets/ui/emblems/emblemArt.ts",
+      "source": "file:src/renderer/components/descentMapModel.test.ts",
+      "target": "file:src/renderer/assets/ui/emblems/emblemArt.ts",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/renderer/components/descentMapModel.test.ts->src/renderer/components/descentMapModel.ts",
       "source": "file:src/renderer/components/descentMapModel.test.ts",
       "target": "file:src/renderer/components/descentMapModel.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/descentMapModel.test.ts->src/renderer/components/nextBossEmblem.ts",
+      "source": "file:src/renderer/components/descentMapModel.test.ts",
+      "target": "file:src/renderer/components/nextBossEmblem.ts",
       "kind": "imports"
     },
     {
@@ -156901,6 +157226,18 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/renderer/components/FloorResident.test.tsx->src/renderer/assets/preloadStartupAssets.ts",
+      "source": "file:src/renderer/components/FloorResident.test.tsx",
+      "target": "file:src/renderer/assets/preloadStartupAssets.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/FloorResident.test.tsx->src/renderer/assets/ui/residents/residentArt.ts",
+      "source": "file:src/renderer/components/FloorResident.test.tsx",
+      "target": "file:src/renderer/assets/ui/residents/residentArt.ts",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/renderer/components/FloorResident.test.tsx->src/renderer/components/FloorResident.tsx",
       "source": "file:src/renderer/components/FloorResident.test.tsx",
       "target": "file:src/renderer/components/FloorResident.tsx",
@@ -156922,6 +157259,12 @@
       "id": "imports:src/renderer/components/FloorResident.test.tsx->src/shared/game.ts",
       "source": "file:src/renderer/components/FloorResident.test.tsx",
       "target": "file:src/shared/game.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/FloorResident.tsx->src/renderer/assets/ui/residents/residentArt.ts",
+      "source": "file:src/renderer/components/FloorResident.tsx",
+      "target": "file:src/renderer/assets/ui/residents/residentArt.ts",
       "kind": "imports"
     },
     {
@@ -157828,6 +158171,12 @@
       "id": "imports:src/renderer/components/GameScreen.tsx->src/renderer/components/MemorizeSkipLayer.tsx",
       "source": "file:src/renderer/components/GameScreen.tsx",
       "target": "file:src/renderer/components/MemorizeSkipLayer.tsx",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/GameScreen.tsx->src/renderer/components/nextBossEmblem.ts",
+      "source": "file:src/renderer/components/GameScreen.tsx",
+      "target": "file:src/renderer/components/nextBossEmblem.ts",
       "kind": "imports"
     },
     {
@@ -159559,6 +159908,24 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/renderer/components/nextBossEmblem.ts->src/renderer/assets/ui/emblems/emblemArt.ts",
+      "source": "file:src/renderer/components/nextBossEmblem.ts",
+      "target": "file:src/renderer/assets/ui/emblems/emblemArt.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/nextBossEmblem.ts->src/renderer/components/descentMapModel.ts",
+      "source": "file:src/renderer/components/nextBossEmblem.ts",
+      "target": "file:src/renderer/components/descentMapModel.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/nextBossEmblem.ts->src/shared/contracts.ts",
+      "source": "file:src/renderer/components/nextBossEmblem.ts",
+      "target": "file:src/shared/contracts.ts",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/renderer/components/nextFloorWarmupState.test.ts->src/renderer/components/nextFloorWarmupState.ts",
       "source": "file:src/renderer/components/nextFloorWarmupState.test.ts",
       "target": "file:src/renderer/components/nextFloorWarmupState.ts",
@@ -160231,6 +160598,30 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/renderer/components/realmDoorDrift.test.ts->src/renderer/components/realmDoorDrift.ts",
+      "source": "file:src/renderer/components/realmDoorDrift.test.ts",
+      "target": "file:src/renderer/components/realmDoorDrift.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/realmDoorDrift.test.ts->src/shared/contracts.ts",
+      "source": "file:src/renderer/components/realmDoorDrift.test.ts",
+      "target": "file:src/shared/contracts.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/realmDoorDrift.ts->src/renderer/components/sceneClock.ts",
+      "source": "file:src/renderer/components/realmDoorDrift.ts",
+      "target": "file:src/renderer/components/sceneClock.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/realmDoorDrift.ts->src/shared/contracts.ts",
+      "source": "file:src/renderer/components/realmDoorDrift.ts",
+      "target": "file:src/shared/contracts.ts",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/renderer/components/realmParticles.test.ts->src/renderer/components/realmCardMotion.ts",
       "source": "file:src/renderer/components/realmParticles.test.ts",
       "target": "file:src/renderer/components/realmCardMotion.ts",
@@ -160528,6 +160919,18 @@
       "id": "imports:src/renderer/components/RealmTravel.tsx->src/renderer/a11y/toolbarRoving.ts",
       "source": "file:src/renderer/components/RealmTravel.tsx",
       "target": "file:src/renderer/a11y/toolbarRoving.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/RealmTravel.tsx->src/renderer/assets/ui/doors/doorArt.ts",
+      "source": "file:src/renderer/components/RealmTravel.tsx",
+      "target": "file:src/renderer/assets/ui/doors/doorArt.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/RealmTravel.tsx->src/renderer/components/realmDoorDrift.ts",
+      "source": "file:src/renderer/components/RealmTravel.tsx",
+      "target": "file:src/renderer/components/realmDoorDrift.ts",
       "kind": "imports"
     },
     {
@@ -193645,6 +194048,12 @@
       "kind": "tested_by"
     },
     {
+      "id": "tested_by:src/renderer/assets/preloadStartupAssets.ts->file:src/renderer/components/FloorResident.test.tsx",
+      "source": "file:src/renderer/assets/preloadStartupAssets.ts",
+      "target": "file:src/renderer/components/FloorResident.test.tsx",
+      "kind": "tested_by"
+    },
+    {
       "id": "tested_by:src/renderer/assets/preloadStartupAssets.ts->file:src/renderer/components/startupIntroComponent.test.tsx",
       "source": "file:src/renderer/assets/preloadStartupAssets.ts",
       "target": "file:src/renderer/components/startupIntroComponent.test.tsx",
@@ -193657,6 +194066,12 @@
       "kind": "tested_by"
     },
     {
+      "id": "tested_by:src/renderer/assets/ui/emblems/emblemArt.ts->file:src/renderer/components/descentMapModel.test.ts",
+      "source": "file:src/renderer/assets/ui/emblems/emblemArt.ts",
+      "target": "file:src/renderer/components/descentMapModel.test.ts",
+      "kind": "tested_by"
+    },
+    {
       "id": "tested_by:src/renderer/assets/ui/modeArt.ts->file:src/renderer/assets/ui/modeArt.test.ts",
       "source": "file:src/renderer/assets/ui/modeArt.ts",
       "target": "file:src/renderer/assets/ui/modeArt.test.ts",
@@ -193666,6 +194081,12 @@
       "id": "tested_by:src/renderer/assets/ui/relics/relicArt.ts->file:src/renderer/components/StoreVault.test.tsx",
       "source": "file:src/renderer/assets/ui/relics/relicArt.ts",
       "target": "file:src/renderer/components/StoreVault.test.tsx",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:src/renderer/assets/ui/residents/residentArt.ts->file:src/renderer/components/FloorResident.test.tsx",
+      "source": "file:src/renderer/assets/ui/residents/residentArt.ts",
+      "target": "file:src/renderer/components/FloorResident.test.tsx",
       "kind": "tested_by"
     },
     {
@@ -194701,6 +195122,12 @@
       "kind": "tested_by"
     },
     {
+      "id": "tested_by:src/renderer/components/nextBossEmblem.ts->file:src/renderer/components/descentMapModel.test.ts",
+      "source": "file:src/renderer/components/nextBossEmblem.ts",
+      "target": "file:src/renderer/components/descentMapModel.test.ts",
+      "kind": "tested_by"
+    },
+    {
       "id": "tested_by:src/renderer/components/nextFloorWarmupState.ts->file:src/renderer/components/GameScreen.test.tsx",
       "source": "file:src/renderer/components/nextFloorWarmupState.ts",
       "target": "file:src/renderer/components/GameScreen.test.tsx",
@@ -194782,6 +195209,12 @@
       "id": "tested_by:src/renderer/components/realmCardMotion.ts->file:src/renderer/components/realmParticles.test.ts",
       "source": "file:src/renderer/components/realmCardMotion.ts",
       "target": "file:src/renderer/components/realmParticles.test.ts",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:src/renderer/components/realmDoorDrift.ts->file:src/renderer/components/realmDoorDrift.test.ts",
+      "source": "file:src/renderer/components/realmDoorDrift.ts",
+      "target": "file:src/renderer/components/realmDoorDrift.test.ts",
       "kind": "tested_by"
     },
     {
@@ -198058,6 +198491,12 @@
       "id": "tested_by:src/shared/contracts.ts->file:src/renderer/components/ProfileScreen.test.tsx",
       "source": "file:src/shared/contracts.ts",
       "target": "file:src/renderer/components/ProfileScreen.test.tsx",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:src/shared/contracts.ts->file:src/renderer/components/realmDoorDrift.test.ts",
+      "source": "file:src/shared/contracts.ts",
+      "target": "file:src/renderer/components/realmDoorDrift.test.ts",
       "kind": "tested_by"
     },
     {
