@@ -1,0 +1,74 @@
+/*
+ * The same measurements on a real Android device's Chrome, over adb (RT7 Titan, 192.168.50.125:5555).
+ * The caller sets up `adb reverse tcp:5377 tcp:5377`, `adb reverse tcp:5378 tcp:5378` and
+ * `adb forward tcp:9333 localabstract:chrome_devtools_remote`, opens Chrome, and restores the device
+ * afterwards. Frame time here is the real device's vsync-paced rAF interval (Chrome's limit stays on).
+ */
+import { writeFileSync } from 'node:fs';
+import { chromium } from 'playwright';
+import { sampleFrames, webglRenderer } from './gpuBrowser.mjs';
+
+const OUT = process.env.OUT ?? 'tablet.json';
+const MS = Number(process.env.PHASE_MS ?? 5000);
+const browser = await chromium.connectOverCDP('http://127.0.0.1:9333');
+const context = browser.contexts()[0];
+const page = await context.newPage();
+const result = { rows: [] };
+const save = () => writeFileSync(OUT, JSON.stringify(result, null, 1));
+try {
+    await page.goto('about:blank');
+    result.renderer = await webglRenderer(page);
+    result.userAgent = await page.evaluate(() => navigator.userAgent);
+    result.webgpu = await page.evaluate(async () => !!(navigator.gpu && (await navigator.gpu.requestAdapter().catch(() => null))));
+    console.log(result.renderer, result.webgpu);
+    for (const impl of ['wasm', 'ts', 'three']) {
+        const t0 = Date.now();
+        await page.goto(`http://127.0.0.1:5378/?impl=${impl}`);
+        await page.waitForFunction(() => window.__spike?.state().firstFrameMs > 0, null, { timeout: 60_000 });
+        const row = { target: impl, firstFrameMs: Date.now() - t0 };
+        for (const [name, phase] of [['idle', 0], ['cascade', 2]]) {
+            await page.evaluate((p) => { window.__spike.setPhase(p); window.__spike.resetWork(); }, phase);
+            row[name] = { ...(await sampleFrames(page, MS)), work: await page.evaluate(() => window.__spike.work()) };
+        }
+        row.state = await page.evaluate(() => window.__spike.state());
+        console.log(JSON.stringify(row)); result.rows.push(row); save();
+    }
+    await page.goto('about:blank');
+    await page.evaluate((save) => {
+        localStorage.clear();
+    }, null).catch(() => {});
+    await page.addInitScript(() => {
+        if (sessionStorage.getItem('perf.seeded')) return;
+        localStorage.setItem('memory-dungeon-save-data', JSON.stringify({ schemaVersion: 10, bestScore: 0, achievements: {},
+            settings: { masterVolume: 0, musicVolume: 0, sfxVolume: 0, displayMode: 'windowed', uiScale: 1, reduceMotion: false },
+            onboardingDismissed: true, lastRunSummary: null, powersFtueSeen: true }));
+        localStorage.setItem('memory-dungeon.flashing-notice-seen', 'yes');
+        sessionStorage.setItem('perf.seeded', '1');
+    });
+    const t0 = Date.now();
+    await page.goto('http://127.0.0.1:5377/', { timeout: 180_000 });
+    await page.waitForFunction(() => !!window.__memoryDungeonPerf, null, { timeout: 180_000 });
+    result.gameSeamMs = Date.now() - t0;
+    for (const level of (process.env.LEVELS ?? '16,103').split(',').map(Number)) {
+        const row = { target: 'game', level, ...(await page.evaluate((l) => window.__memoryDungeonPerf.loadLevel(l), level)) };
+        await page.waitForTimeout(6000);
+        row.quality = await page.evaluate(() => window.__memoryDungeonPerf.store.getState().settings.graphicsQuality);
+        row.idle = await sampleFrames(page, MS);
+        await page.evaluate(() => {
+            const perf = window.__memoryDungeonPerf; const stats = { turns: 0 };
+            window.__perfDriver = { stats, timer: setInterval(() => {
+                const { run, pressTile } = perf.store.getState();
+                if (!run?.board || run.status !== 'playing' || run.board.flippedTileIds.length > 0) return;
+                const hidden = run.board.tiles.filter((t) => t.state === 'hidden');
+                const a = hidden[(stats.turns * 7919) % hidden.length]; const b = a && hidden.find((t) => t.pairKey === a.pairKey && t.id !== a.id);
+                if (!b) return; pressTile(a.id); pressTile(b.id); stats.turns += 1;
+            }, 40) };
+        });
+        row.cascade = await sampleFrames(page, MS);
+        row.turns = await page.evaluate(() => { clearInterval(window.__perfDriver.timer); return window.__perfDriver.stats.turns; });
+        console.log(JSON.stringify(row)); result.rows.push(row); save();
+    }
+} finally {
+    await page.close().catch(() => {});
+    await browser.close().catch(() => {});
+}

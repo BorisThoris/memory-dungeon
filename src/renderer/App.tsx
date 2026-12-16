@@ -296,6 +296,13 @@ const App = () => {
         };
     }, []);
 
+    /** Performance study seam (`dev/perfSeam.ts`): only in a build made with VITE_PERF_SEAM=1. */
+    useEffect(() => {
+        if (import.meta.env.VITE_PERF_SEAM === '1') {
+            void import('./dev/perfSeam').then((seam) => seam.installPerfSeam());
+        }
+    }, []);
+
     /** Dev-only E2E seam: keep long post-run UI tests focused on post-run behavior, not mismatch burn time. */
     useEffect(() => {
         if (!import.meta.env.DEV) {

@@ -1,0 +1,4 @@
+dist/
+web/pkg/
+rust/target/
+rust/Cargo.lock
