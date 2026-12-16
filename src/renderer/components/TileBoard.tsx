@@ -2315,8 +2315,15 @@ const TileBoard = forwardRef<TileBoardHandle, TileBoardProps>(function TileBoard
                 return;
             }
             const rawPickable = getPickableTileIds(board, interactive, allowGambitThirdFlip, zoneFlipCapacity);
+            /*
+             * The guided floor's marks say which cards to flip, not where a tool may aim. With Peek,
+             * Swap or Pin armed, Enter takes any card, as a click does: before this, Peek aimed by the
+             * keyboard on a new player's first floor answered "Flip a marked tile" and did nothing
+             * (found by `e2e/keyboard-only-run.spec.ts`, 2026-12-16).
+             */
+            const toolAimed = peekPowerVisualActive || tileSwapPowerVisualActive || pinModeBoardHintActive;
             const guidedPickable =
-                guidedTargetTileIds.length > 0
+                guidedTargetTileIds.length > 0 && !toolAimed
                     ? rawPickable.filter((tileId) => guidedTargetTileIds.includes(tileId))
                     : rawPickable;
             const pickable = guidedPickable.length > 0 ? guidedPickable : rawPickable;
@@ -2369,7 +2376,10 @@ const TileBoard = forwardRef<TileBoardHandle, TileBoardProps>(function TileBoard
             guidedTargetTileIds,
             handleTileSelect,
             interactive,
-            setFocusedTileId
+            peekPowerVisualActive,
+            pinModeBoardHintActive,
+            setFocusedTileId,
+            tileSwapPowerVisualActive
         ]
     );
 
