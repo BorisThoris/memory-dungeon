@@ -121,7 +121,7 @@ export interface DistantCardLookStats { looks: number; bytes: number; peakBytes:
 /** For the perf seam and tests: how many looks are held, their bytes, and how often the cache answered. */
 export const getDistantCardLookStats = (): DistantCardLookStats => ({ looks: looks.size, budgetBytes, ...stats });
 
-/** Tests: empty the cache and set its budget. */
+/** Empty the cache (the far-card layer unmounting) and set its budget (tests). */
 export const resetDistantCardLooks = (budget: number = DISTANT_CARD_LOOK_BUDGET_BYTES): void => {
     budgetBytes = budget;
     evictOver(-1);

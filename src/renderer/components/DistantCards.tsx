@@ -1,6 +1,7 @@
 import { memo, useContext, useEffect, useLayoutEffect, useMemo } from 'react';
 import { TilePickMeshRegistryContext } from './tileBoardSceneRegistries';
 import { createDistantCardPage, DISTANT_CARD_PAGE_SIZE, type DistantCardPageInput } from './distantCardPage';
+import { resetDistantCardLooks } from './distantCardLooks';
 
 interface Props extends DistantCardPageInput {
     interactive: boolean;
@@ -36,6 +37,8 @@ const CardPage = memo(CardPageView, (previous, next) =>
         index === next.indices[offset] && previous.board.tiles[index] === next.board.tiles[index]));
 
 export function DistantCards(props: Props) {
+    // The painted looks outlive a page but not the far-card layer: leaving the board frees them.
+    useEffect(() => () => resetDistantCardLooks(), []);
     const pages = useMemo(() => {
         const result = new Map<number, number[]>();
         for (const index of props.indices) {
