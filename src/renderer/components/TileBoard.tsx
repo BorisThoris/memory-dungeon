@@ -3261,6 +3261,8 @@ const TileBoard = forwardRef<TileBoardHandle, TileBoardProps>(function TileBoard
                     aria-label={DNG065_BOARD_APPLICATION_LABEL}
                     className={styles.boardCanvasApplication}
                     data-testid="tile-board-application"
+                    // The card the arrow keys stand on (the ring the scene draws), for a keyboard test to steer by.
+                    data-focused-tile-id={boardApplicationFocused && focusedTileId ? focusedTileId : undefined}
                     onBlur={handleBoardApplicationBlur}
                     onFocus={handleBoardApplicationFocus}
                     onKeyDown={handleBoardApplicationKeyDown}

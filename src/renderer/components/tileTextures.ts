@@ -52,7 +52,7 @@ import {
 } from '../cardFace/proceduralIllustration/illustrationCacheKey';
 import { ILLUSTRATION_GEN_SCHEMA_VERSION } from '../cardFace/proceduralIllustration/illustrationSchemaVersion';
 import { GAMEPLAY_CARD_VISUALS } from './gameplayVisualConfig';
-import { FINDABLE_MARKER_COLOR } from './findableMarkerColor';
+import { FINDABLE_MARKER_COLOR, traceFindableMarkPath } from './findableMarkerColor';
 
 export type FaceVariant = 'hidden' | 'active' | 'matched' | 'mismatch';
 export type TileFace = 'front' | 'back' | 'left' | 'right' | 'top' | 'bottom';
@@ -1595,8 +1595,16 @@ export const paintDistantCard = (canvas: HTMLCanvasElement, tile: Tile, faceUp: 
         }
     }
     if (tile.findableKind) {
+        // Its own silhouette in its colour, inked like the card's other marks: a sparkle, a diamond
+        // or a ring (`FINDABLE_MARK_SHAPE`), so the shape says which pickup when the colour cannot.
+        const r = canvas.width * 0.12;
+        traceFindableMarkPath(context, tile.findableKind, canvas.width * 0.78, canvas.height * 0.13, r);
+        context.lineJoin = 'round';
+        context.lineWidth = Math.max(1, canvas.width * 0.035);
+        context.strokeStyle = '#10191f';
+        context.stroke();
         context.fillStyle = FINDABLE_MARKER_COLOR[tile.findableKind];
-        context.beginPath(); context.arc(canvas.width*.8, canvas.height*.12, canvas.width*.05, 0, Math.PI*2); context.fill();
+        context.fill('evenodd');
     }
     const status = cardStatusMark(tile, openingLocked);
     if (status) paintCardStatus(context, canvas.width, canvas.height, status, faceUp);

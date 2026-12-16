@@ -12,7 +12,7 @@ import { RENDERER_THEME } from '../styles/theme';
  * threshold under every simulated colour vision, whether or not the two can be on one card: a
  * player compares one card's mark with another's.
  */
-export type BoardMarkShape = 'ring' | 'triangle' | 'square' | 'disc' | 'pin';
+export type BoardMarkShape = 'ring' | 'dashed-ring' | 'diamond' | 'triangle' | 'square' | 'disc' | 'pin';
 /** Where on the card, as the player sees it: the back's corners, or `face-…` on a face-up card. */
 export type BoardMarkSlot = 'upper-left' | 'upper-right' | 'lower-right' | 'top-centre' | 'bottom-centre' | 'face-upper-right';
 
@@ -31,10 +31,16 @@ export const BOARD_MARKS = {
     /** N-back anchor's marked card. A square (2026-12-10): as a ring it was dE00 3.2 from the clump read's for a tritanope. */
     anchor: { color: ANCHOR_MARK_COLOR, opacity: 0.9, shape: 'square', slot: 'upper-left' },
     clump: { color: '#7de8b8', opacity: 0.9, shape: 'ring', slot: 'upper-left' },
-    /** The next card of a clump read: fainter than the read itself, but still 3:1 on every back (was 0.34, 2.1:1 on bone). */
-    clumpNext: { color: '#7de8b8', opacity: 0.55, shape: 'ring', slot: 'upper-left' },
-    /** A pickup is on the face only (`player-visible-board.ts`): its ring shows once the card is turned. */
-    shardPickup: { color: FINDABLE_MARKER_COLOR.meteor_shard, opacity: 0.95, shape: 'ring', slot: 'face-upper-right' },
+    /**
+     * The next card of a clump read: the read's ring broken into dashes (2026-12-16), so it no longer
+     * differs from the read by its faintness alone; still 3:1 on every back (was 0.34, 2.1:1 on bone).
+     */
+    clumpNext: { color: '#7de8b8', opacity: 0.7, shape: 'dashed-ring', slot: 'upper-left' },
+    /**
+     * A pickup is on the face only (`player-visible-board.ts`): its mark shows once the card is turned.
+     * The shard's is a diamond and the Curio's a ring (2026-12-16, `FINDABLE_MARK_SHAPE`).
+     */
+    shardPickup: { color: FINDABLE_MARKER_COLOR.meteor_shard, opacity: 0.95, shape: 'diamond', slot: 'face-upper-right' },
     curioPickup: { color: FINDABLE_MARKER_COLOR.curio, opacity: 0.95, shape: 'ring', slot: 'face-upper-right' },
     peek: { color: '#59b4d9', opacity: 0.9, shape: 'ring', slot: 'upper-right' },
     /** Sticky fingers' locked slot, beside the padlock `cardStatusPaint` draws. Lighter than the old #c65a28, 2.1:1 on bone. */

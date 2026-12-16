@@ -19,13 +19,17 @@ import { HIGH_CONTRAST_CSS_VARS, RENDERER_THEME } from '../styles/theme';
 import { BOARD_MARK_PLATE, BOARD_MARKS, type BoardMarkId, RESOLVE_RIM_COLORS } from './boardMarkPalette';
 import { CARD_BACK_INK } from './cardBackInk';
 import { ELEMENT_CARD_BACK_BASE } from './elementCardBackPalette';
-import { FINDABLE_MARKER_COLOR } from './findableMarkerColor';
+import { FINDABLE_MARK_SHAPE, FINDABLE_MARKER_COLOR, traceFindableMarkPath } from './findableMarkerColor';
 import { SEEN_CARD_MARK_COLOR } from './seenCardMarkLayout';
 import {
+    CLUMP_NEXT_DASHES,
     getSharedAnchorSquareGeometry,
+    getSharedClumpNextDashedRingGeometry,
     getSharedFindableCornerRingGeometry,
+    getSharedFindableShardDiamondGeometry,
     getSharedWardTriangleGeometry
 } from './tileBoardRimGeometry';
+import type { FindableKind } from '../../shared/contracts';
 import {
     getTraitLaneReadabilityColor,
     getTraitLaneReadabilityPattern,
@@ -152,6 +156,18 @@ describe('card-back marks: where colour is the only cue', () => {
         expect(getSharedFindableCornerRingGeometry().parameters.thetaSegments).toBeGreaterThan(12);
         expect(BOARD_MARKS.spotlightWard.shape).toBe('triangle');
         expect(BOARD_MARKS.anchor.shape).toBe('square');
+        // 2026-12-16: the clump read's next card is a broken ring, the shard's face mark a diamond.
+        expect(BOARD_MARKS.clumpNext.shape).toBe('dashed-ring');
+        expect(getSharedClumpNextDashedRingGeometry().parameters.shapes).toHaveLength(CLUMP_NEXT_DASHES);
+        expect(BOARD_MARKS.shardPickup.shape).toBe('diamond');
+        expect(getSharedFindableShardDiamondGeometry().parameters.thetaSegments).toBe(4);
+        expect(getSharedFindableShardDiamondGeometry().parameters.thetaStart).toBe(0);
+        expect(BOARD_MARKS.curioPickup.shape).toBe('ring');
+    });
+
+    it('tells the clump read from its next card by shape, not by how faint it is', () => {
+        expect(BOARD_MARKS.clumpNext.slot).toBe(BOARD_MARKS.clump.slot);
+        expect(BOARD_MARKS.clumpNext.shape).not.toBe(BOARD_MARKS.clump.shape);
     });
 
     it('keeps every two marks of one shape in one corner apart for every colour vision, on every element back', () => {
@@ -187,8 +203,31 @@ describe('card-back marks: where colour is the only cue', () => {
         expect(faint).toEqual([]);
     });
 
-    it('keeps the pickups apart where a distant card shows them as one dot each', () => {
-        expect(shortfalls('pickup dots', FINDABLE_MARKER_COLOR, COLOUR_ONLY_MIN_DE00)).toEqual([]);
+    it('keeps the pickups apart where a distant card shows them as one mark each', () => {
+        expect(shortfalls('pickup marks', FINDABLE_MARKER_COLOR, COLOUR_ONLY_MIN_DE00)).toEqual([]);
+    });
+
+    it('gives every pickup its own silhouette on a distant card, so its colour is never the only cue', () => {
+        const kinds = Object.keys(FINDABLE_MARKER_COLOR) as FindableKind[];
+        expect(new Set(kinds.map((kind) => FINDABLE_MARK_SHAPE[kind])).size).toBe(kinds.length);
+        // What the painter traces: a star's eight points, a diamond's four corners, a ring's two circles.
+        const trace = (kind: FindableKind): string => {
+            const calls: string[] = [];
+            const recorder = {
+                beginPath: () => calls.push('begin'),
+                moveTo: () => calls.push('move'),
+                lineTo: () => calls.push('line'),
+                arc: () => calls.push('arc'),
+                closePath: () => calls.push('close')
+            };
+            traceFindableMarkPath(recorder, kind, 10, 10, 4);
+            return calls.join(' ');
+        };
+        expect(trace('score_glint')).toBe(`begin move ${'line '.repeat(7)}close`);
+        expect(trace('meteor_shard')).toBe('begin move line line line close');
+        expect(trace('curio')).toBe('begin arc close move arc close');
+        // The near card's corner mark: the shard a diamond, the Curio the round ring, a glint none.
+        expect(BOARD_MARKS.shardPickup.shape).not.toBe(BOARD_MARKS.curioPickup.shape);
     });
 
     it('gives the seen tick and the pin mark a shape and the contrast to read on every back', () => {
