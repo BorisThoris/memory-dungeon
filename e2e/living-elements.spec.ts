@@ -1,7 +1,20 @@
-import { test, expect } from '@playwright/test';
+import { test, expect, type Page } from '@playwright/test';
 import { buildVisualSaveJson, gotoWithSaveAndQuery } from './visualScreenHelpers';
 
 // Run on Windows through Start-IsolatedProcess.ps1, never on the interactive desktop.
+
+/**
+ * The cast guide hangs under the realm chip, which the slim run bar (2026-10-06) moved into the
+ * run-details disclosure: a player opens the details (···) and then presses Casts. Open the details
+ * the way a player does, unless they are already open.
+ */
+const openCastGuide = async (page: Page, timeout?: number): Promise<void> => {
+    const details = page.getByTestId('run-details');
+    if (!(await details.evaluate((node) => (node as HTMLDetailsElement).open, undefined, { timeout }))) {
+        await details.locator(':scope > summary').click({ timeout });
+    }
+    await page.getByTestId('element-cast-guide').click({ timeout });
+};
 test.use({ headless: true, viewport: { width: 1280, height: 800 }, launchOptions: { args: ['--mute-audio'] } });
 
 for (const suit of ['ember', 'tide', 'bone', 'moss'] as const) {
@@ -75,7 +88,7 @@ for (const suit of ['ember', 'tide', 'bone', 'moss'] as const) {
             expect(flipped).toEqual([]);
         }
         await page.screenshot({ path: `output/playwright/${suit}-terrain.png` });
-        await page.getByTestId('element-cast-guide').click();
+        await openCastGuide(page);
         await expect(page.getByTestId('element-cast-rules')).toBeVisible();
         await expect(page.getByTestId('element-cast-rules')).toContainText('Every pair casts');
         await page.getByTestId('element-cast-receipt').locator('summary').click();
@@ -92,7 +105,7 @@ test('the cast guide fits desktop, phone and landscape with Back always visible'
     await gotoWithSaveAndQuery(page, buildVisualSaveJson(true, false), 'hallRoom=element-flood');
     for (const [name, width, height] of [['desktop', 1280, 800], ['phone', 390, 844], ['landscape', 812, 375]] as const) {
         await page.setViewportSize({ width, height });
-        await page.getByTestId('element-cast-guide').click({ timeout: 90_000 });
+        await openCastGuide(page, 90_000);
         const guide = page.getByTestId('element-cast-rules');
         const back = guide.getByRole('button', { name: 'Back', exact: true });
         await expect(guide).toBeVisible();

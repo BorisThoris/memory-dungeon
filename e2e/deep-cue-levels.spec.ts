@@ -28,7 +28,10 @@ test('the deep game cues sit in their measured bands', async ({ page }) => {
         // timeout drops takes, so load again until the ones the bands read are there, and fail rather than
         // measure the synth fallback. The buffers outlive the real context each render closes.
         const sampled = await import('/src/renderer/audio/sampledSfx.ts');
-        const needed = ['flip', 'match-tier-low', 'match-tier-mid', 'match-tier-high', 'shuffle-full'] as const;
+        // The boss beats and the Dread play a recorded take ahead of their synth (authored cues, 2026-12-16): the
+        // bands read those takes, so they must have loaded too; so must the stings and the relic chime, which
+        // have no synth under them and would otherwise measure as silence.
+        const needed = ['flip', 'match-tier-low', 'match-tier-mid', 'match-tier-high', 'shuffle-full', 'keeper-swap', 'cartographer-turn', 'spiral-seal', 'dread-climb', 'store-open', 'boss-intro', 'relic-fire', 'study-tick'] as const;
         let loaded = false;
         for (let attempt = 0; attempt < 5 && !loaded; attempt += 1) {
             if (attempt > 0) sampled.resetSampledSfxForTests();
@@ -98,6 +101,11 @@ test('the deep game cues sit in their measured bands', async ({ page }) => {
             wanderer_step: deep('wandererStepsThisFloor'),
             dread_tier: () => sfx.playDeepGameSfx(run, { ...run, board: { ...run.board!, level: 2 }, dreadRagingFloors: 40, dreadWildFloors: 40 }, 1),
             'all eight at once': () => sfx.playDeepGameSfx(run, { ...run, holdsReleasedThisFloor: 1, wardenRedealsThisFloor: 1, keeperSwapsThisFloor: 1, cartographerTurnsThisFloor: 1, spiralRingsSealedThisFloor: 1, sleepersWokenThisFloor: 1, masksDroppedThisFloor: 1, wandererStepsThisFloor: 1 }, 1),
+            // The authored stings and chimes (2026-12-16), each the recorded take a run plays.
+            store_open: () => sfx.playStoreOpenSfx(1),
+            boss_intro: () => sfx.playBossIntroSfx(1),
+            'relic_fire (big)': () => { sfx.resetRelicFireSfxForTests(); sfx.playRelicFireSfx(1, 'big', 0); },
+            'study_tick (1 s left)': () => sfx.playStudyClosingTickSfx(1, 1),
             '(baseline) flip': () => sfx.playFlipSfx(1),
             '(baseline) match': () => sfx.playMatchSfx(1, 1),
             '(baseline) match, chain 6': () => sfx.playMatchSfx(1, 6),
@@ -112,6 +120,8 @@ test('the deep game cues sit in their measured bands', async ({ page }) => {
         return out;
     });
     const level = (name: string): Level => rows[name] as Level;
+    // The measured levels ride along with the report, so a drift says by how much.
+    await test.info().attach('levels.json', { body: JSON.stringify(rows, null, 2), contentType: 'application/json' });
     // Rendered the same way, the baselines are where the band is: a cue that drifts is a cue that moved.
     // The bands read the flip, the sound on every tile, within half a decibel on either path. Measured on the
     // samples (2026-10-30): flip -24.1, shuffle -23.5. The match takes were out of line with it (2026-10-27):

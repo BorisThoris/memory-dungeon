@@ -4209,8 +4209,8 @@
     {
       "path": "e2e/deep-cue-levels.spec.ts",
       "category": "test",
-      "bytes": 9107,
-      "sha256": "a092cb6bc00d647a9db14d63dd9824d90fbae6ed5b35d3b87dff7c7646d51013"
+      "bytes": 10129,
+      "sha256": "ebca8a9977f1a5fa7b94f7f378a7598deda34938d3b0251c11716e8aa28a9437"
     },
     {
       "path": "e2e/demo-flavour.spec.ts",
@@ -4317,8 +4317,8 @@
     {
       "path": "e2e/living-elements.spec.ts",
       "category": "test",
-      "bytes": 7783,
-      "sha256": "3232aa17f68bc502906ff430ed000a1a9d8e7151921552891b3828819de0ab52"
+      "bytes": 8381,
+      "sha256": "1f11cff94fb0b64dbab068a8bc8a579df16d3d135014976d87a88f6f677c61a1"
     },
     {
       "path": "e2e/locales.spec.ts",
