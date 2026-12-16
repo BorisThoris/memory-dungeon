@@ -1,6 +1,6 @@
 import { CanvasTexture, DynamicDrawUsage, InstancedBufferAttribute, InstancedMesh, Matrix4, PlaneGeometry, Scene, ShaderMaterial, SRGBColorSpace, Vector3, type Texture } from 'three';
 import type { BoardState, Tile } from '../../shared/contracts';
-import { paintDistantCard } from './tileTextures';
+import { distantCardLookKey, getDistantCardLook } from './distantCardLooks';
 import { getTileTransform } from './tileBoardTransform';
 import { CARD_PLANE_HEIGHT, CARD_PLANE_WIDTH } from './tileShatter';
 import { isTileBoardFaceUp } from './tileBoardFaceUp';
@@ -57,9 +57,7 @@ export function createDistantCardPage(tileSize: 16 | 32 | 64) {
     canvas.width = tileSize * 8;
     canvas.height = tileSize * 12;
     const context = canvas.getContext('2d')!;
-    const slot = document.createElement('canvas');
-    slot.width = tileSize;
-    slot.height = tileSize * 1.5;
+    const slotWidth = tileSize, slotHeight = tileSize * 1.5;
     const texture = new CanvasTexture(canvas);
     texture.colorSpace = SRGBColorSpace;
     const geometry = new PlaneGeometry(CARD_PLANE_WIDTH, CARD_PLANE_HEIGHT);
@@ -70,7 +68,7 @@ export function createDistantCardPage(tileSize: 16 | 32 | 64) {
     const mesh = new InstancedMesh(geometry, material, DISTANT_CARD_PAGE_SIZE);
     mesh.count = 0;
     mesh.instanceMatrix.setUsage(DynamicDrawUsage);
-    const painted: ({ tile: Tile; faceUp: boolean; locked: boolean; revision: number } | undefined)[] = [];
+    const painted: ({ tile: Tile; faceUp: boolean; locked: boolean; revision: number; look: string } | undefined)[] = [];
     let previous: DistantCardPageInput | null = null;
     const matrix = new Matrix4();
     const scale = new Vector3();
@@ -95,13 +93,18 @@ export function createDistantCardPage(tileSize: 16 | 32 | 64) {
                 stickyBlockedTileId: input.stickyBlockedTileId ?? null });
             const cached = painted[atlasSlot];
             if (!cached || cached.tile !== tile || cached.faceUp !== faceUp || cached.locked !== locked || cached.revision !== input.textureRevision) {
-                paintDistantCard(slot, tile, faceUp, locked);
-                const x = (atlasSlot % 8) * slot.width, y = Math.floor(atlasSlot / 8) * slot.height;
-                // Transparent corners/status removal must replace the previous slot, never accumulate it.
-                context.clearRect(x, y, slot.width, slot.height);
-                context.drawImage(slot, x, y);
-                painted[atlasSlot] = { tile, faceUp, locked, revision: input.textureRevision };
-                textureChanged = true;
+                // A turn hands the page new tile objects for cards whose look did not change: those keep their slot.
+                const look = distantCardLookKey(tile, faceUp, locked, tileSize, input.textureRevision);
+                if (cached?.look !== look) {
+                    // The look is painted once per distinct look (`distantCardLooks.ts`) and copied 1:1.
+                    const canvas = getDistantCardLook(look, tile, faceUp, locked, tileSize);
+                    const x = (atlasSlot % 8) * slotWidth, y = Math.floor(atlasSlot / 8) * slotHeight;
+                    // Transparent corners/status removal must replace the previous slot, never accumulate it.
+                    context.clearRect(x, y, slotWidth, slotHeight);
+                    context.drawImage(canvas, x, y);
+                    textureChanged = true;
+                }
+                painted[atlasSlot] = { tile, faceUp, locked, revision: input.textureRevision, look };
             }
             if (instancesChanged) offsets.setXY(instance, atlasSlot % 8, 7 - Math.floor(atlasSlot / 8));
             if (layoutChanged || instancesChanged) {

@@ -595,3 +595,127 @@ They were materials the warm-up never saw:
 - A 16-pair break in an interleaved A/B.
 - The e2e suites. Only `e2e/original-cards-meteor.spec.ts` was run, which includes the large board with
   bounded detail, zoom and pan. It passed.
+
+### Card art: each distant card's look painted once (2026-12-17, §6 step 2)
+
+**What the time was.** The 1013-pair cascade spent 81 to 87% of its busy time in `drawImage`, all of it in the
+distant cards' atlas pages (`distantCardPage.ts`; the profile's callers, `callersOf.mjs`). Two things multiplied:
+- A slot was painted from the full-size art: the element's back plate with its carved rune (320 x 467), the
+  equipped back, or the static face. That art is a GPU canvas and the slot a CPU one (`willReadFrequently`), so
+  every paint read the art back from the GPU: about 2.5 ms a card here (measured in isolation: 2000 paints of a
+  16 x 24 slot took 5.2 to 9.5 s; copying a ready slot 2000 times took 74 ms).
+- A turn hands the board new tile objects for every card, and a page repainted every slot whose tile object
+  changed. So every turn repainted all 2026 cards: one 4 to 6 s frame a turn, 3 turns in the 5 s phase.
+
+**The fix** (`distantCardLooks.ts`, renderer only; the rules are untouched):
+- A look is named by everything `paintDistantCard` reads for it (`distantCardLookKey`): the slot size, the art
+  revision, the base texture (an element's back, the equipped back, the static face; a newly equipped back is a
+  new texture), the pickup's shape and the status mark. A face-up look is the card's own (its overlay reads the
+  whole tile), named by the tile object.
+- Each look is painted once, by the same `paintDistantCard` on a canvas of the slot's size, and pages copy it
+  1:1. A face-up look's base (the static face) is scaled once per slot size and copied under its overlay.
+- A page keeps the name of the look in each slot and copies only when that name changes, so a turn copies the
+  slots that really changed, not the board.
+- Budget: 24 MiB of CPU canvases, least recently used evicted first. A page holds its own copy, so an evicted
+  look is only painted again. In every run below the cache held at most 124 looks, 1.8 MB, and evicted nothing.
+
+**Same pixels.**
+- Every look against the old paint, in the browser: 1200 cases (no element and the four elements; no pickup and
+  the three pickups; no mark, frost, vines in bloom, a fuse and seeds; face up and down; locked or not; slot
+  sizes 16, 32 and 64). 1200 of 1200 identical, maximum difference 0.
+- The atlas pages themselves, `base` against `after`, at 65 and 1013 pairs after the board mounts and after six
+  deterministic misses and six matches. Every page whose 64 cards were in the same state on both builds was
+  identical: 35 of 35 after mounting and 15 more after the turns. The other pages' cards were in different
+  states, because the two runs' timing diverged, so they were not comparable.
+- The detailed cards, the element backs' ink shader, the equipped back's glow and turning ring, the combo glow
+  and the pickup marks on detailed cards are drawn by code this change does not touch. The card-backs e2e walk
+  was run on both builds and its board screenshots compared by eye: the cards match. The rooms behind them
+  differ (each run picks its own room), so the screenshots differ pixel for pixel.
+
+**Before and after** (desktop, RTX 3090):
+- How it was run:
+  - `base` is HEAD 4a9033ce. Production perf-seam builds on private ports,
+    `LEVELS=103,222 PROFILE_FLIPS=1 PROFILE_LEVELS=103,222`, interleaved, the order reversed every other round.
+  - Four rounds against the first fixed build (the look cache only), at load 21 to 40 (a ship gate was
+    running). Then two rounds against the final build (the cache plus the kept slots), at load 15 to 30.
+  - The table is the final build's two rounds. Raw data and the profiles:
+    `/mnt/d/agent-work/memory-dungeon/2026-12-16-perf-art-cache/` (`ab2-*` final, `ab-*` first build;
+    `ab2-summary.md`, `ab-summary.md`).
+
+| Pairs | | Flips max frame | Cascade p95 / max frame | Cascade turns in 5 s | Card-art `drawImage`, share of cascade busy time |
+|---|---|---|---|---|---|
+| 65 | base | 242, 359 ms | 649 / 2642, 425 / 3649 ms | 20, 18 | about 4% (300 to 380 ms) |
+| 65 | after | 146, 245 ms | 322 / 504, 1454 / 1454 ms | 28, 15 | 2 to 4% (100 to 210 ms, the face-up looks) |
+| 1013 | base | 557, 3139 ms | 6096 / 6096, 6091 / 6091 ms | 3, 3 | 87.2, 83.4% |
+| 1013 | after | 186, 197 ms | 701 / 1003, 1639 / 1639 ms | 15, 12 | about 1% (70 to 90 ms) |
+
+- The first build's four rounds agree at 1013 pairs: cascade max 4.4 to 6.6 s on `base` against 0.7 to 2.4 s,
+  flips max 3.3 to 4.7 s against 0.2 to 0.3 s. That build still copied every slot each turn. Its page uploads
+  showed up as `texSubImage2D`, 13 to 43% of the cascade, which the kept slots removed (15% in the final
+  rounds, see below).
+- **What the 1013-pair cascade spends now:**
+  - `texSubImage2D`, about 15% of busy time. It is not the card pages: a trace of every upload in a settled
+    board's cascade (16 turns) put them at 14 ms. The rest is first uploads of the detailed cards' textures and
+    the departure effects' canvases.
+  - The room scene's own painting (`scenePaint.ts:204`): 6 to 18% of busy time as `drawImage`.
+  - The 65-pair cascade spent 45% in `texSubImage2D` on `base` too, so this is the next item for §6 step 2's
+    second bullet (finish the board's texture warm-up under the loading veil), not something this change added.
+- **Steady frames.** Flips p50 at 1013 pairs was 34 and 44 ms after, 40 and 42 ms on `base`: GL-bound
+  (`uniformMatrix4fv`, `drawElements`), as §10 found, and unchanged. In the first build's rounds `after` showed
+  42 to 48 ms against 7 to 16 ms, but there `base`'s phase was one 3 to 5 s frame and fast frames around it. An
+  isolated flip probe on a settled board gave 7.4 ms (`after`) and 10.2 ms (`base`).
+
+**Memory** (`spikes/perf-study/memTrace.mjs`: every WebGL texture at 4 bytes a texel plus a third for mips,
+every live 2D canvas after a forced GC, the GPU and renderer processes' RSS; final build's two rounds):
+
+| Pairs | When | GL textures, MB | Live 2D canvases, MB | Look cache | GPU process RSS, MB |
+|---|---|---|---|---|---|
+| 65 | after the idle phase | base 64.9, after 64.9 | base 54.4, after 53.5 | 4 looks, 0.1 MB | base 418 to 420, after 414 to 418 |
+| 65 | after the cascade | base 103, after 102 to 114 | base 75.3, after 76.3 to 94.5 | 40 to 68 looks, 0.9 to 1.6 MB | base 459 to 463, after 456 to 464 |
+| 1013 | after the idle phase | base 71.9, after 71.7 to 71.9 | base 62.9, after 65.3 to 71.6 | 44 to 72 looks, 0.9 to 1.6 MB | base 472 to 473, after 465 to 475 |
+| 1013 | after the cascade | base 77.9, after 112.5 to 128.3 | base 63.1, after 95.1 to 110.7 | 88 to 124 looks, 1.1 to 1.8 MB | base 464 to 479, after 466 to 474 |
+
+- The cache itself is at most 1.8 MB. The GL texture memory of a mounted board is the same, and the GPU
+  process's RSS is the same within the noise.
+- After the 1013-pair cascade, `after` holds about 35 to 50 MB more in textures and 30 to 45 MB more in canvases.
+  `after` played 12 to 15 turns in the phase and `base` 3, so 10 to 12 more pairs were face up and left: their
+  detailed faces and the departure effects' canvases (351 x 512 each). That is an inference from the turn
+  counts. It was not measured at an equal number of turns.
+- The first two rounds' texture figures counted a mip chain again on every regeneration. `memTrace.mjs` was fixed,
+  and only rounds 3 and later are quoted.
+
+**The RT7 tablet** (Chrome on Android 10, Mali-G57, `medium` tier, vsync-paced, `spikes/perf-study/tablet.mjs`
+with `SPIKES=` and `GAME_URL`):
+- 65 pairs, two interleaved rounds:
+  - Cascade p50: 287 and 270 ms (`after`) against 371 and 388 ms (`base`).
+  - Max frame: 4417 and 674 ms against 3978 and 1062 ms.
+  - Turns: 13 and 15 against 15 and 13.
+  - A small board, and its stalls are elsewhere.
+- 1013 pairs, two interleaved rounds:
+  - Cascade p50: 270 and 236 ms (`after`) against 1939 and 2175 ms (`base`).
+  - Turns in 5 s: 8 and 7 against 2 and 3.
+  - Max frame: 3.6 s in both builds.
+  - After the change, the remaining multi-second frames on the tablet are not the card art. They were not
+    profiled.
+- The device:
+  - Its own Slack (Intune) sign-in came to the front during the first attempt and stopped Chrome's frames, as in
+    §9. That run was abandoned (`tablet-aborted-base-1.*`).
+  - The script now brings Chrome back to the front before each run. The foreground app (that sign-in) and the
+    media volume (0) were recorded before and were the same after.
+  - The test origins' storage was cleared, and the adb forwards were removed. No settings, accounts or apps were
+    changed.
+
+**Checks run.**
+- `yarn typecheck`, and eslint on the changed files.
+- `distantCardLooks.test.ts`, `distantCardPage.test.ts` and `tileTextures.test.ts`.
+- e2e: `e2e/card-backs.spec.ts`, `e2e/original-cards-meteor.spec.ts` (both tests) and
+  `e2e/asset-streaming.spec.ts`, on the first build and again on the final one. 4 of 4 passed each time
+  (private port, `gpuq`, one worker).
+- The atlas comparison was run again on the final build: 35 of 35 pages identical after mounting, and 15 of 15
+  comparable pages identical after the turns.
+
+**Not verified.**
+- 4096 pairs.
+- Fever at large sizes.
+- A preview or peek with every distant card face up. Those looks were covered only by the 1200-case comparison.
+- A GPU-memory figure on the tablet.

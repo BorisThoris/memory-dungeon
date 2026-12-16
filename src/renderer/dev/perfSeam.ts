@@ -6,6 +6,7 @@ import type { RunState } from '../../shared/contracts';
 import { runChainTier } from '../../shared/chain-tier-rules';
 import { createPlayablePathFixture } from '../../shared/playable-path-fixtures';
 import { useAppStore } from '../store/useAppStore';
+import { getDistantCardLookStats } from '../components/distantCardLooks';
 
 /**
  * The performance study's seam (docs/product/PERFORMANCE_STACK_STUDY_2026-12-16.md).
@@ -25,6 +26,8 @@ export const perfRunAtLevel = (level: number, runSeed: number): RunState => {
 export const installPerfSeam = (): void => {
     (window as unknown as { __memoryDungeonPerf: unknown }).__memoryDungeonPerf = {
         store: useAppStore,
+        /** The distant cards' look cache (`distantCardLooks.ts`): looks held, bytes, hits, evictions. */
+        distantCardLooks: getDistantCardLookStats,
         chainTier: (): string => {
             const run = useAppStore.getState().run;
             return run ? runChainTier(run) : 'none';

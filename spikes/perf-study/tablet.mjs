@@ -3,6 +3,9 @@
  * The caller sets up `adb reverse tcp:5377 tcp:5377`, `adb reverse tcp:5378 tcp:5378` and
  * `adb forward tcp:9333 localabstract:chrome_devtools_remote`, opens Chrome, and restores the device
  * afterwards. Frame time here is the real device's vsync-paced rAF interval (Chrome's limit stays on).
+ *
+ * SPIKES=wasm,ts,three (the default) picks the spike's variants, SPIKES= none; GAME_URL is the game build
+ * (default http://127.0.0.1:5377), LEVELS its floors.
  */
 import { writeFileSync } from 'node:fs';
 import { chromium } from 'playwright';
@@ -10,6 +13,8 @@ import { sampleFrames, webglRenderer } from './gpuBrowser.mjs';
 
 const OUT = process.env.OUT ?? 'tablet.json';
 const MS = Number(process.env.PHASE_MS ?? 5000);
+const SPIKES = (process.env.SPIKES ?? 'wasm,ts,three').split(',').filter(Boolean);
+const GAME_URL = process.env.GAME_URL ?? 'http://127.0.0.1:5377';
 const browser = await chromium.connectOverCDP('http://127.0.0.1:9333');
 const context = browser.contexts()[0];
 const page = await context.newPage();
@@ -21,7 +26,7 @@ try {
     result.userAgent = await page.evaluate(() => navigator.userAgent);
     result.webgpu = await page.evaluate(async () => !!(navigator.gpu && (await navigator.gpu.requestAdapter().catch(() => null))));
     console.log(result.renderer, result.webgpu);
-    for (const impl of ['wasm', 'ts', 'three']) {
+    for (const impl of SPIKES) {
         const t0 = Date.now();
         await page.goto(`http://127.0.0.1:5378/?impl=${impl}`);
         await page.waitForFunction(() => window.__spike?.state().firstFrameMs > 0, null, { timeout: 60_000 });
@@ -46,7 +51,7 @@ try {
         sessionStorage.setItem('perf.seeded', '1');
     });
     const t0 = Date.now();
-    await page.goto('http://127.0.0.1:5377/', { timeout: 180_000 });
+    await page.goto(`${GAME_URL}/`, { timeout: 180_000 });
     await page.waitForFunction(() => !!window.__memoryDungeonPerf, null, { timeout: 180_000 });
     result.gameSeamMs = Date.now() - t0;
     for (const level of (process.env.LEVELS ?? '16,103').split(',').map(Number)) {
@@ -66,6 +71,7 @@ try {
         });
         row.cascade = await sampleFrames(page, MS);
         row.turns = await page.evaluate(() => { clearInterval(window.__perfDriver.timer); return window.__perfDriver.stats.turns; });
+        row.looks = await page.evaluate(() => window.__memoryDungeonPerf.distantCardLooks?.() ?? null);
         console.log(JSON.stringify(row)); result.rows.push(row); save();
     }
 } finally {
