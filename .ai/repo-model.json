@@ -1491,8 +1491,8 @@
     {
       "path": "docs/product/STORE_TRAITS_REDESIGN_2026-11-27.md",
       "category": "documentation",
-      "bytes": 206015,
-      "sha256": "5976dd9fe8b0ecadbd39dab1d65840d81ebe2e2b61a34308ccc66ffe5d37487c"
+      "bytes": 207675,
+      "sha256": "1ca29437ee5ff1f7c623834ab81444eea13f925b8971864655d098f8cdea96f0"
     },
     {
       "path": "docs/product/TASK_RECONCILIATION_2026-10-22.md",
@@ -20673,8 +20673,8 @@
     {
       "path": "src/shared/stop-shelf-experiment.test.ts",
       "category": "test",
-      "bytes": 5531,
-      "sha256": "e8ff15e77acf02629f4ce9a50aa114a11993fdfd74e5c914c088382d496da818"
+      "bytes": 5510,
+      "sha256": "a75f901a250e30e8b57994e10bcebb7ab9471f461a606cafcf1d3e1f2e5ef70b"
     },
     {
       "path": "src/shared/store-stock.test.ts",
@@ -23559,8 +23559,8 @@
     {
       "path": "vitest.config.mts",
       "category": "configuration",
-      "bytes": 3701,
-      "sha256": "2100b3d26dd113c265feaaa5a537d6ff7d132a5948abb86af20b1888bdcc9ac2"
+      "bytes": 3749,
+      "sha256": "96473e9ebb8e21fa8bfeccb5b33073b6aa4cc82541da5e5d7625645b06f9e9e0"
     },
     {
       "path": "vitest.setup.ts",
@@ -56147,7 +56147,7 @@
       "path": "src/shared/stop-shelf-experiment.test.ts",
       "layer": "shared",
       "role": "test",
-      "lineCount": 93,
+      "lineCount": 96,
       "imports": [
         "file:src/shared/contracts.ts",
         "file:src/shared/run-relic-rules.ts",
