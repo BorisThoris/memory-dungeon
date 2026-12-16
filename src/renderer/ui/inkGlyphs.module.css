@@ -1,5 +1,9 @@
-/* The ink-and-paper glyphs (`inkGlyphs.tsx`): sized by the text they sit in unless a caller says otherwise. */
-.glyph {
+/*
+ * The ink-and-paper glyphs (`inkGlyphs.tsx`): sized by the text they sit in unless a caller says
+ * otherwise. `:where` keeps this at no specificity, so a caller's class wins whatever order the
+ * stylesheets load in (the gameplay chunk is lazy).
+ */
+:where(.glyph) {
     display: inline-block;
     flex: none;
     width: 1.15em;
