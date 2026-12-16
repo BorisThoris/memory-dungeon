@@ -136,7 +136,7 @@ ceiling at $12.00. The $9.99 plan with a launch discount is still in line.
 - **Accessibility breadth, narrowed.** Colour alternatives are now common (Replicat, FLIP, Fluid; Mailu in copy), and so
   is reduced motion. What is still ours: text size, the screen-reader board mirror, the shake slider and no run clock,
   all together. Mailu's Race mode and Rune Caves' late floors use a clock; Neuroflip is on one everywhere.
-- **Achievements.** 39 (`ACHIEVEMENT_IDS` in `src/shared/save-data.ts`) against Mailu 26, Rune Caves 16, Momoawase 9, Replicat 33; P&P (49) and Fluid (47) still have more.
+- **Achievements.** 49 (`ACHIEVEMENT_IDS` in `src/shared/save-data.ts`; ten added 2026-12-16 for mastery, [`ACHIEVEMENTS_MASTERY_2026-12-16.md`](ACHIEVEMENTS_MASTERY_2026-12-16.md)) against Mailu 26, Rune Caves 16, Momoawase 9, Replicat 33, Fluid 47; level with P&P (49).
 
 ## 6. Could not verify
 

@@ -568,6 +568,33 @@ describe('save normalization', () => {
         expect(shouldSaveFieldRequireMigration('dungeonKeys')).toBe(false);
     });
 
+    it('loads a profile saved before the mastery achievements with what it held, and the ten new ones locked', () => {
+        // A profile written by the build with 39 achievements (before 2026-12-16): its record has no key for the ten.
+        const mastery = [
+            'ACH_KEEPER_NO_MISS',
+            'ACH_CARTOGRAPHER_NO_MISS',
+            'ACH_WARDEN_NO_MISS',
+            'ACH_CHAIN_THIRTY',
+            'ACH_THREE_MUTATORS_NO_MISS',
+            'ACH_PAR_FIFTEEN_UNDER',
+            'ACH_ZONE_FOUR_PERFECT',
+            'ACH_CONFLUENCE_NO_MISS',
+            'ACH_REALM_DEPTH_TEN',
+            'ACH_FLOOR_GOLD_HUNDRED'
+        ] as const;
+        const before = Object.fromEntries(
+            Object.entries({ ...createAchievementState(), ACH_FIRST_CLEAR: true, ACH_PENDULUM_FULL: true }).filter(
+                ([id]) => !(mastery as readonly string[]).includes(id)
+            )
+        );
+        expect(Object.keys(before)).toHaveLength(39);
+        const normalized = normalizeUnknownSaveDataOrThrow({ ...createDefaultSaveData(), achievements: before });
+        expect(Object.keys(normalized.achievements)).toHaveLength(49);
+        expect(normalized.achievements.ACH_FIRST_CLEAR).toBe(true);
+        expect(normalized.achievements.ACH_PENDULUM_FULL).toBe(true);
+        for (const id of mastery) expect(normalized.achievements[id], id).toBe(false);
+    });
+
     it('loads a schema-6 profile with its records intact and none of the retired fields', () => {
         const normalized = normalizeUnknownSaveDataOrThrow({
             schemaVersion: 6,
