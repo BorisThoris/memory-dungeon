@@ -1,0 +1,53 @@
+{
+  "$comment": "Batch D of docs/internal-wiki/AUTHORED_ASSETS_PLAN_2026-12-16.md (2026-12-16): the six floor residents (FloorResident.tsx, today a single stroke path each) as painted medallion tokens: each shown by an object that stands for it, the way the boss rooms name places and never persons. Steam-achievement medallion scaffold in the relics' gold-teal light. Cut to 128x128 WebP (relic-art-export.py --size 128 --manifest ... --picks residents.zimage.picks.json). Positive-only; candidate n at seed + n - 1.",
+  "defaults": {
+    "width": 768,
+    "height": 768,
+    "steps": 8,
+    "candidates": 3
+  },
+  "entries": [
+    {
+      "id": "resident-lost-sock",
+      "resident": "lost_sock",
+      "target": "src/renderer/assets/ui/residents/resident-lost-sock.webp",
+      "seed": 58010,
+      "prompt": "Dark fantasy game emblem: a single striped wool sock hanging from an iron nail, centred on a round dark stone medallion with a thin antique gold rim, gentle cyan rim glow and warm gold highlights, deep shadows, painterly digital painting in gold and teal, a single clear emblem that fills the square image edge to edge, crisp silhouette readable at small size."
+    },
+    {
+      "id": "resident-nervous-torchbearer",
+      "resident": "nervous_torchbearer",
+      "target": "src/renderer/assets/ui/residents/resident-nervous-torchbearer.webp",
+      "seed": 58020,
+      "prompt": "Dark fantasy game emblem: a wooden torch with a small flickering flame and drips of wax down its handle, centred on a round dark stone medallion with a thin antique gold rim, gentle cyan rim glow and warm gold highlights, deep shadows, painterly digital painting in gold and teal, a single clear emblem that fills the square image edge to edge, crisp silhouette readable at small size."
+    },
+    {
+      "id": "resident-hoarding-rat",
+      "resident": "hoarding_rat",
+      "target": "src/renderer/assets/ui/residents/resident-hoarding-rat.webp",
+      "seed": 58030,
+      "prompt": "Dark fantasy game emblem: a plump grey rat sitting on a small heap of gold coins and buttons, centred on a round dark stone medallion with a thin antique gold rim, gentle cyan rim glow and warm gold highlights, deep shadows, painterly digital painting in gold and teal, a single clear emblem that fills the square image edge to edge, crisp silhouette readable at small size."
+    },
+    {
+      "id": "resident-gossiping-skull",
+      "resident": "gossiping_skull",
+      "target": "src/renderer/assets/ui/residents/resident-gossiping-skull.webp",
+      "seed": 58040,
+      "prompt": "Dark fantasy game emblem: a grinning yellowed skull resting on a stack of old letters, centred on a round dark stone medallion with a thin antique gold rim, gentle cyan rim glow and warm gold highlights, deep shadows, painterly digital painting in gold and teal, a single clear emblem that fills the square image edge to edge, crisp silhouette readable at small size."
+    },
+    {
+      "id": "resident-off-duty-guard",
+      "resident": "off_duty_guard",
+      "target": "src/renderer/assets/ui/residents/resident-off-duty-guard.webp",
+      "seed": 58050,
+      "prompt": "Dark fantasy game emblem: a dented iron guard's helmet resting beside a pewter tankard, centred on a round dark stone medallion with a thin antique gold rim, gentle cyan rim glow and warm gold highlights, deep shadows, painterly digital painting in gold and teal, a single clear emblem that fills the square image edge to edge, crisp silhouette readable at small size."
+    },
+    {
+      "id": "resident-sticky-toffee",
+      "resident": "sticky_toffee",
+      "target": "src/renderer/assets/ui/residents/resident-sticky-toffee.webp",
+      "seed": 58060,
+      "prompt": "Dark fantasy game emblem: a glossy amber toffee in a twisted paper wrapper with a long sticky string, centred on a round dark stone medallion with a thin antique gold rim, gentle cyan rim glow and warm gold highlights, deep shadows, painterly digital painting in gold and teal, a single clear emblem that fills the square image edge to edge, crisp silhouette readable at small size."
+    }
+  ]
+}

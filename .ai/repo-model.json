@@ -3,7 +3,7 @@
   "generator": "scripts/ai-repo-model.mjs",
   "repository": {
     "name": "memory-dungeon",
-    "trackedFileCount": 3929,
+    "trackedFileCount": 3936,
     "codeFileCount": 1707,
     "exportedSymbolCount": 5601,
     "contentItemCount": 16,
@@ -919,6 +919,12 @@
       "sha256": "7d0edd8f7ef2bdea4be239e91fe5750a59037a19ef1697b091d3a8c30a07427f"
     },
     {
+      "path": "docs/internal-wiki/AUTHORED_ASSETS_PLAN_2026-12-16.md",
+      "category": "documentation",
+      "bytes": 22554,
+      "sha256": "dcdf0dea9eca0f224cf2c1bd0043be7e1a4e46580a2e86513e7d955cc557ecfd"
+    },
+    {
       "path": "docs/internal-wiki/COVERAGE.md",
       "category": "documentation",
       "bytes": 4919,
@@ -927,8 +933,8 @@
     {
       "path": "docs/internal-wiki/DOCS_CATALOG.md",
       "category": "documentation",
-      "bytes": 26532,
-      "sha256": "923d1001b9e0a5a3e668c0a24957f0a1af8774ae67128adc81509ce9b14c0546"
+      "bytes": 26851,
+      "sha256": "1c44be0384b14cc704b3350266fca02eebd86c929541ac865ba6cc61579f415a"
     },
     {
       "path": "docs/internal-wiki/E2E_AND_QA.md",
@@ -5191,6 +5197,12 @@
       "sha256": "a33010dc4006f5387e0a71183ad55243899d8314316de93d57257fa9d71f50c2"
     },
     {
+      "path": "scripts/audio-pipeline/jobs.authored-cues-2026-12-16.json",
+      "category": "script",
+      "bytes": 9363,
+      "sha256": "7848c478b8045ecf89397a1584791b896fa31595110ea2e16c267b73d16a7924"
+    },
+    {
       "path": "scripts/audio-pipeline/jobs.example.json",
       "category": "script",
       "bytes": 1385,
@@ -5437,6 +5449,12 @@
       "sha256": "6d05e60796493a0395e3d4c1676295c5276c95273d21aab92da5fd2b9af35244"
     },
     {
+      "path": "scripts/card-pipeline/boss-emblems.zimage.manifest.json",
+      "category": "script",
+      "bytes": 2348,
+      "sha256": "fb433b101644de7d7407a9d94c7005f3996da0147f2cece47998a20952b06df6"
+    },
+    {
       "path": "scripts/card-pipeline/boss-rooms.zimage.manifest.json",
       "category": "script",
       "bytes": 3836,
@@ -5575,6 +5593,12 @@
       "sha256": "8dce73ef0e981ba73e689a6584611423aca07662086cea135083cc17f042e6f1"
     },
     {
+      "path": "scripts/card-pipeline/realm-doors.zimage.manifest.json",
+      "category": "script",
+      "bytes": 4227,
+      "sha256": "81263dca6ce681eec842e0fb2f875506c84d93a0dac808debec29a3f7d01c20e"
+    },
+    {
       "path": "scripts/card-pipeline/realm-rooms.zimage.manifest.json",
       "category": "script",
       "bytes": 5436,
@@ -5591,6 +5615,12 @@
       "category": "script",
       "bytes": 2367,
       "sha256": "b1d59df0fabcb902116b64d2a5b5aa0514d463e13b289f05ed1371f17900377d"
+    },
+    {
+      "path": "scripts/card-pipeline/relics-pool.zimage.manifest.json",
+      "category": "script",
+      "bytes": 13565,
+      "sha256": "fbbc2ab9bf6d8cf095eb15b1918873caf5f0f2a6486bbb31e1bd447ab26ee8a7"
     },
     {
       "path": "scripts/card-pipeline/relics.zimage.manifest.json",
@@ -5611,6 +5641,12 @@
       "sha256": "51dd451a46a2985b79566ef378f727a1b683610daf1cd3d3db8bd6083900bc4b"
     },
     {
+      "path": "scripts/card-pipeline/residents.zimage.manifest.json",
+      "category": "script",
+      "bytes": 4118,
+      "sha256": "e3ad232106c21fa143ee8d1032bb8bc1bd170ab4b9209efc0ad0869a2e0ce7fd"
+    },
+    {
       "path": "scripts/card-pipeline/scene-moods.zimage.manifest.json",
       "category": "script",
       "bytes": 2927,
@@ -5627,6 +5663,12 @@
       "category": "script",
       "bytes": 18806,
       "sha256": "97a2e174ee8da165041e16065e2e49eabb7aced09c22b43435113b564470de19"
+    },
+    {
+      "path": "scripts/card-pipeline/store-wares.zimage.manifest.json",
+      "category": "script",
+      "bytes": 5269,
+      "sha256": "f5e9e5050f1f27192141a3043fe073cd88bffbfb9ff226834863db97e11df6e3"
     },
     {
       "path": "scripts/card-pipeline/trim-png-bounding-box.mjs",

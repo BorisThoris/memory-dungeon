@@ -1,0 +1,46 @@
+{
+  "$comment": "Batch B of docs/internal-wiki/AUTHORED_ASSETS_PLAN_2026-12-16.md (2026-12-16): one painted doorway per realm for the travel doors (RealmTravel.tsx), which show a Unicode sigil on a CSS gradient arch after a floor clear. Portrait, the arch filling the frame, the realm seen through the open door in its room's own palette (realm-rooms.zimage.manifest.json). Render with batch_local_zimage.py --manifest scripts/card-pipeline/realm-doors.zimage.manifest.json --out <dir>, pick, copy the take to target (a PNG master), then cut base + additive glow with scripts/scene-pipeline/segment_realm.py <take> <realm> <out> and export each to WebP (about 480x640) beside it. Positive-only prompts; candidate n at seed + n - 1.",
+  "defaults": {
+    "width": 832,
+    "height": 1152,
+    "steps": 8,
+    "candidates": 3
+  },
+  "entries": [
+    {
+      "id": "door-frost",
+      "realm": "frost",
+      "target": "src/renderer/assets/ui/doors/door-frost-v1.png",
+      "seed": 56010,
+      "prompt": "Dark fantasy digital painting, a tall round-topped stone archway seen straight on, the arch filling the whole image edge to edge, its heavy door swung open onto The Frozen Reach: a vaulted passage of glacial blue ice with icicles and a soft snowfall, pale cyan light pouring out through the opening across the worn threshold, the stone of the arch carved with a ring of frost runes, deep midnight blue-black shadows, painterly, symmetrical composition centred on the opening, clean unmarked surfaces."
+    },
+    {
+      "id": "door-ember",
+      "realm": "ember",
+      "target": "src/renderer/assets/ui/doors/door-ember-v1.png",
+      "seed": 56020,
+      "prompt": "Dark fantasy digital painting, a tall round-topped stone archway seen straight on, the arch filling the whole image edge to edge, its heavy door swung open onto The Cinder Deep: a basalt hall with molten lava channels and drifting embers, ember orange light pouring out through the opening across the worn threshold, the stone of the arch carved with a ring of fire runes, deep midnight blue-black shadows, painterly, symmetrical composition centred on the opening, clean unmarked surfaces."
+    },
+    {
+      "id": "door-tide",
+      "realm": "tide",
+      "target": "src/renderer/assets/ui/doors/door-tide-v1.png",
+      "seed": 56030,
+      "prompt": "Dark fantasy digital painting, a tall round-topped stone archway seen straight on, the arch filling the whole image edge to edge, its heavy door swung open onto The Drowned Vault: a sunken temple of green bronze columns standing in still dark water, rising bubbles, sea green light pouring out through the opening across the worn threshold, the stone of the arch carved with a ring of wave runes, deep midnight blue-black shadows, painterly, symmetrical composition centred on the opening, clean unmarked surfaces."
+    },
+    {
+      "id": "door-storm",
+      "realm": "storm",
+      "target": "src/renderer/assets/ui/doors/door-storm-v1.png",
+      "seed": 56040,
+      "prompt": "Dark fantasy digital painting, a tall round-topped stone archway seen straight on, the arch filling the whole image edge to edge, its heavy door swung open onto The Thunder Spire: an open stone platform with copper lightning rods under violet storm clouds split by lightning, violet light pouring out through the opening across the worn threshold, the stone of the arch carved with a ring of lightning runes, deep midnight blue-black shadows, painterly, symmetrical composition centred on the opening, clean unmarked surfaces."
+    },
+    {
+      "id": "door-grove",
+      "realm": "grove",
+      "target": "src/renderer/assets/ui/doors/door-grove-v1.png",
+      "seed": 56050,
+      "prompt": "Dark fantasy digital painting, a tall round-topped stone archway seen straight on, the arch filling the whole image edge to edge, its heavy door swung open onto The Overgrown Crypt: an ancient crypt taken over by great roots, moss, ferns and glowing fungi, moss green light pouring out through the opening across the worn threshold, the stone of the arch carved with a ring of leaf runes, deep midnight blue-black shadows, painterly, symmetrical composition centred on the opening, clean unmarked surfaces."
+    }
+  ]
+}

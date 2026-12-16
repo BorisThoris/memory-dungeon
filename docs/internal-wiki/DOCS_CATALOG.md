@@ -303,6 +303,7 @@
 | [DOCS_CATALOG.md](./DOCS_CATALOG.md) | This file |
 | [LEGACY_AND_CAVEATS.md](./LEGACY_AND_CAVEATS.md) | Legacy + doc caveats |
 | [COVERAGE.md](./COVERAGE.md) | Coverage methodology |
+| [AUTHORED_ASSETS_PLAN_2026-12-16.md](./AUTHORED_ASSETS_PLAN_2026-12-16.md) | Authored-assets plan: every art and sound filler a player still meets, ranked by visibility, the house prompt scaffold per family, owner conflicts, and generation batches with ready-to-run Z-Image manifests and ACE-Step jobs (2026-12-16) |
 | [APP_ANALYSIS.md](./APP_ANALYSIS.md) | Living app analysis: stamps, authority chain, multi-pass rollup findings, parity notes; dated filenames stub-link here |
 | [APP_ANALYSIS_SNAPSHOT_2026-04-17.md](./APP_ANALYSIS_SNAPSHOT_2026-04-17.md) | Redirect stub → [APP_ANALYSIS.md](./APP_ANALYSIS.md) |
 | [APP_ANALYSIS_TURBO_2026-04-18.md](./APP_ANALYSIS_TURBO_2026-04-18.md) | Redirect stub → [APP_ANALYSIS.md](./APP_ANALYSIS.md) |

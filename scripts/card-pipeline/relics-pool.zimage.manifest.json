@@ -1,0 +1,165 @@
+{
+  "$comment": "Batch F of docs/internal-wiki/AUTHORED_ASSETS_PLAN_2026-12-16.md (2026-12-16): the 22 relic-pool relics that still draw the placeholder token of relicPoolGlyphs.tsx, in the relics.zimage.manifest.json scaffold word for word. A separate manifest so relic-art-export.py (which exits on an entry without a pick) can run on this batch alone: --manifest scripts/card-pipeline/relics-pool.zimage.manifest.json --picks scripts/card-pipeline/relics-pool.zimage.picks.json. A file relic-<id>.webp wires itself (relicArt.ts glob) and is preloaded with the run (preloadRelicArtImages). Prompts positive-only; candidate n at seed + n - 1.",
+  "defaults": {
+    "width": 768,
+    "height": 768,
+    "steps": 8,
+    "candidates": 2
+  },
+  "entries": [
+    {
+      "id": "relic-almanac",
+      "relic": "almanac",
+      "target": "src/renderer/assets/ui/relics/relic-almanac.webp",
+      "seed": 71500,
+      "prompt": "Dark fantasy game relic: an open leather-bound almanac with gilt edges, faint gold star charts glowing on its pages, centred alone on a plain deep slate-blue ground with soft even studio light from the front, gentle cyan rim glow and warm gold highlights, painterly dark fantasy digital painting in gold and teal, one clear object filling the middle of the square image, crisp silhouette readable at small size."
+    },
+    {
+      "id": "relic-anvil",
+      "relic": "anvil",
+      "target": "src/renderer/assets/ui/relics/relic-anvil.webp",
+      "seed": 71510,
+      "prompt": "Dark fantasy game relic: a small forged iron anvil with a polished face catching a warm gold glint, centred alone on a plain deep slate-blue ground with soft even studio light from the front, gentle cyan rim glow and warm gold highlights, painterly dark fantasy digital painting in gold and teal, one clear object filling the middle of the square image, crisp silhouette readable at small size."
+    },
+    {
+      "id": "relic-chalk-mark",
+      "relic": "chalk_mark",
+      "target": "src/renderer/assets/ui/relics/relic-chalk-mark.webp",
+      "seed": 71520,
+      "prompt": "Dark fantasy game relic: a thick stick of white chalk lying beside a single bright chalk tick mark drawn on dark slate, centred alone on a plain deep slate-blue ground with soft even studio light from the front, gentle cyan rim glow and warm gold highlights, painterly dark fantasy digital painting in gold and teal, one clear object filling the middle of the square image, crisp silhouette readable at small size."
+    },
+    {
+      "id": "relic-clean-sweep",
+      "relic": "clean_sweep",
+      "target": "src/renderer/assets/ui/relics/relic-clean-sweep.webp",
+      "seed": 71530,
+      "prompt": "Dark fantasy game relic: a small besom broom of pale gold straw tied with a teal ribbon, centred alone on a plain deep slate-blue ground with soft even studio light from the front, gentle cyan rim glow and warm gold highlights, painterly dark fantasy digital painting in gold and teal, one clear object filling the middle of the square image, crisp silhouette readable at small size."
+    },
+    {
+      "id": "relic-conduit-lens",
+      "relic": "conduit_lens",
+      "target": "src/renderer/assets/ui/relics/relic-conduit-lens.webp",
+      "seed": 71540,
+      "prompt": "Dark fantasy game relic: a round brass-framed lens crackling with small yellow lightning arcs inside the glass, centred alone on a plain deep slate-blue ground with soft even studio light from the front, gentle cyan rim glow and warm gold highlights, painterly dark fantasy digital painting in gold and teal, one clear object filling the middle of the square image, crisp silhouette readable at small size."
+    },
+    {
+      "id": "relic-cornerstone",
+      "relic": "cornerstone",
+      "target": "src/renderer/assets/ui/relics/relic-cornerstone.webp",
+      "seed": 71550,
+      "prompt": "Dark fantasy game relic: a square carved cornerstone block with a gold inlaid right angle on its face, centred alone on a plain deep slate-blue ground with soft even studio light from the front, gentle cyan rim glow and warm gold highlights, painterly dark fantasy digital painting in gold and teal, one clear object filling the middle of the square image, crisp silhouette readable at small size."
+    },
+    {
+      "id": "relic-echo-bell",
+      "relic": "echo_bell",
+      "target": "src/renderer/assets/ui/relics/relic-echo-bell.webp",
+      "seed": 71560,
+      "prompt": "Dark fantasy game relic: a small cyan-glazed bronze hand bell with soft rings of cyan light around its rim, centred alone on a plain deep slate-blue ground with soft even studio light from the front, gentle cyan rim glow and warm gold highlights, painterly dark fantasy digital painting in gold and teal, one clear object filling the middle of the square image, crisp silhouette readable at small size."
+    },
+    {
+      "id": "relic-echo-drum",
+      "relic": "echo_drum",
+      "target": "src/renderer/assets/ui/relics/relic-echo-drum.webp",
+      "seed": 71570,
+      "prompt": "Dark fantasy game relic: a round hand drum with a taut pale skin and cyan lacing, a ripple of cyan light on its skin, centred alone on a plain deep slate-blue ground with soft even studio light from the front, gentle cyan rim glow and warm gold highlights, painterly dark fantasy digital painting in gold and teal, one clear object filling the middle of the square image, crisp silhouette readable at small size."
+    },
+    {
+      "id": "relic-fuse-cord",
+      "relic": "fuse_cord",
+      "target": "src/renderer/assets/ui/relics/relic-fuse-cord.webp",
+      "seed": 71580,
+      "prompt": "Dark fantasy game relic: a coiled length of tarred fuse cord with a bright gold spark burning at its tip, centred alone on a plain deep slate-blue ground with soft even studio light from the front, gentle cyan rim glow and warm gold highlights, painterly dark fantasy digital painting in gold and teal, one clear object filling the middle of the square image, crisp silhouette readable at small size."
+    },
+    {
+      "id": "relic-gleaners-basket",
+      "relic": "gleaners_basket",
+      "target": "src/renderer/assets/ui/relics/relic-gleaners-basket.webp",
+      "seed": 71590,
+      "prompt": "Dark fantasy game relic: a woven wicker basket holding a bound sheaf of golden wheat, centred alone on a plain deep slate-blue ground with soft even studio light from the front, gentle cyan rim glow and warm gold highlights, painterly dark fantasy digital painting in gold and teal, one clear object filling the middle of the square image, crisp silhouette readable at small size."
+    },
+    {
+      "id": "relic-heavy-mallet",
+      "relic": "heavy_mallet",
+      "target": "src/renderer/assets/ui/relics/relic-heavy-mallet.webp",
+      "seed": 71600,
+      "prompt": "Dark fantasy game relic: a heavy grey stone-headed mallet with iron bands on a thick wooden handle, centred alone on a plain deep slate-blue ground with soft even studio light from the front, gentle cyan rim glow and warm gold highlights, painterly dark fantasy digital painting in gold and teal, one clear object filling the middle of the square image, crisp silhouette readable at small size."
+    },
+    {
+      "id": "relic-keystone",
+      "relic": "keystone",
+      "target": "src/renderer/assets/ui/relics/relic-keystone.webp",
+      "seed": 71610,
+      "prompt": "Dark fantasy game relic: a wedge-shaped arch keystone of pale stone with a gold rune carved at its centre, centred alone on a plain deep slate-blue ground with soft even studio light from the front, gentle cyan rim glow and warm gold highlights, painterly dark fantasy digital painting in gold and teal, one clear object filling the middle of the square image, crisp silhouette readable at small size."
+    },
+    {
+      "id": "relic-kinship-knot",
+      "relic": "kinship_knot",
+      "target": "src/renderer/assets/ui/relics/relic-kinship-knot.webp",
+      "seed": 71620,
+      "prompt": "Dark fantasy game relic: two silk cords, one gold and one crimson, tied together in an ornate knot, centred alone on a plain deep slate-blue ground with soft even studio light from the front, gentle cyan rim glow and warm gold highlights, painterly dark fantasy digital painting in gold and teal, one clear object filling the middle of the square image, crisp silhouette readable at small size."
+    },
+    {
+      "id": "relic-plumb-line",
+      "relic": "plumb_line",
+      "target": "src/renderer/assets/ui/relics/relic-plumb-line.webp",
+      "seed": 71630,
+      "prompt": "Dark fantasy game relic: a brass plumb bob hanging straight from a taut gold thread, centred alone on a plain deep slate-blue ground with soft even studio light from the front, gentle cyan rim glow and warm gold highlights, painterly dark fantasy digital painting in gold and teal, one clear object filling the middle of the square image, crisp silhouette readable at small size."
+    },
+    {
+      "id": "relic-powder-keg",
+      "relic": "powder_keg",
+      "target": "src/renderer/assets/ui/relics/relic-powder-keg.webp",
+      "seed": 71640,
+      "prompt": "Dark fantasy game relic: a small oak powder keg with iron hoops and a short lit fuse on its lid, centred alone on a plain deep slate-blue ground with soft even studio light from the front, gentle cyan rim glow and warm gold highlights, painterly dark fantasy digital painting in gold and teal, one clear object filling the middle of the square image, crisp silhouette readable at small size."
+    },
+    {
+      "id": "relic-quench-tongs",
+      "relic": "quench_tongs",
+      "target": "src/renderer/assets/ui/relics/relic-quench-tongs.webp",
+      "seed": 71650,
+      "prompt": "Dark fantasy game relic: a pair of blacksmith tongs gripping a glowing orange ember, centred alone on a plain deep slate-blue ground with soft even studio light from the front, gentle cyan rim glow and warm gold highlights, painterly dark fantasy digital painting in gold and teal, one clear object filling the middle of the square image, crisp silhouette readable at small size."
+    },
+    {
+      "id": "relic-scouts-cord",
+      "relic": "scouts_cord",
+      "target": "src/renderer/assets/ui/relics/relic-scouts-cord.webp",
+      "seed": 71660,
+      "prompt": "Dark fantasy game relic: a short braided leather scout's cord with three knots and a brass bead, centred alone on a plain deep slate-blue ground with soft even studio light from the front, gentle cyan rim glow and warm gold highlights, painterly dark fantasy digital painting in gold and teal, one clear object filling the middle of the square image, crisp silhouette readable at small size."
+    },
+    {
+      "id": "relic-sickle",
+      "relic": "sickle",
+      "target": "src/renderer/assets/ui/relics/relic-sickle.webp",
+      "seed": 71670,
+      "prompt": "Dark fantasy game relic: a crescent steel sickle with a wrapped wooden grip, a gold glint along its edge, centred alone on a plain deep slate-blue ground with soft even studio light from the front, gentle cyan rim glow and warm gold highlights, painterly dark fantasy digital painting in gold and teal, one clear object filling the middle of the square image, crisp silhouette readable at small size."
+    },
+    {
+      "id": "relic-spyglass",
+      "relic": "spyglass",
+      "target": "src/renderer/assets/ui/relics/relic-spyglass.webp",
+      "seed": 71680,
+      "prompt": "Dark fantasy game relic: an extended brass spyglass with leather grips and a cyan gleam in its lens, centred alone on a plain deep slate-blue ground with soft even studio light from the front, gentle cyan rim glow and warm gold highlights, painterly dark fantasy digital painting in gold and teal, one clear object filling the middle of the square image, crisp silhouette readable at small size."
+    },
+    {
+      "id": "relic-stasis-seal",
+      "relic": "stasis_seal",
+      "target": "src/renderer/assets/ui/relics/relic-stasis-seal.webp",
+      "seed": 71690,
+      "prompt": "Dark fantasy game relic: a round deep blue wax seal pressed with a circular ring, a faint blue glow around it, centred alone on a plain deep slate-blue ground with soft even studio light from the front, gentle cyan rim glow and warm gold highlights, painterly dark fantasy digital painting in gold and teal, one clear object filling the middle of the square image, crisp silhouette readable at small size."
+    },
+    {
+      "id": "relic-surveyors-chain",
+      "relic": "surveyors_chain",
+      "target": "src/renderer/assets/ui/relics/relic-surveyors-chain.webp",
+      "seed": 71700,
+      "prompt": "Dark fantasy game relic: a loop of brass surveyor's chain links running between two iron pins, centred alone on a plain deep slate-blue ground with soft even studio light from the front, gentle cyan rim glow and warm gold highlights, painterly dark fantasy digital painting in gold and teal, one clear object filling the middle of the square image, crisp silhouette readable at small size."
+    },
+    {
+      "id": "relic-whisper-coin",
+      "relic": "whisper_coin",
+      "target": "src/renderer/assets/ui/relics/relic-whisper-coin.webp",
+      "seed": 71710,
+      "prompt": "Dark fantasy game relic: a thin gold coin engraved with a spiral, a faint cyan breath curling from its face, centred alone on a plain deep slate-blue ground with soft even studio light from the front, gentle cyan rim glow and warm gold highlights, painterly dark fantasy digital painting in gold and teal, one clear object filling the middle of the square image, crisp silhouette readable at small size."
+    }
+  ]
+}
