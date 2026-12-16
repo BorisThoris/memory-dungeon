@@ -5,11 +5,11 @@
     "name": "memory-dungeon",
     "trackedFileCount": 3934,
     "codeFileCount": 1711,
-    "exportedSymbolCount": 5625,
+    "exportedSymbolCount": 5621,
     "contentItemCount": 16,
     "mechanicCount": 117,
     "stateFieldCount": 188,
-    "relationshipCount": 16213
+    "relationshipCount": 16209
   },
   "inventory": [
     {
@@ -12885,8 +12885,8 @@
     {
       "path": "src/renderer/components/ChooseYourPathScreen.module.css",
       "category": "source",
-      "bytes": 37292,
-      "sha256": "942232048caec6ceaba5659be9a745dfde26c4a4f2e5d462d802e2d1c67f6778"
+      "bytes": 37506,
+      "sha256": "784506d0b3a32cd91470f5824a81396920387b15ed9bfd8f14a61adc7cef3dd3"
     },
     {
       "path": "src/renderer/components/ChooseYourPathScreen.test.tsx",
@@ -12903,8 +12903,8 @@
     {
       "path": "src/renderer/components/CodexScreen.module.css",
       "category": "source",
-      "bytes": 4275,
-      "sha256": "008d4bda20f94f372414a3f433714b41aec46acb91fc4ba55e28148b9d89d3cd"
+      "bytes": 4271,
+      "sha256": "8bd2330c4f454c7eb673e76656985c7a6b7d6d0ef4bc620408cd390538cc35e2"
     },
     {
       "path": "src/renderer/components/CodexScreen.test.tsx",
@@ -17349,14 +17349,14 @@
     {
       "path": "src/renderer/ui/inkGlyphCanvas.ts",
       "category": "source",
-      "bytes": 1767,
-      "sha256": "29a1b487d3432430493e664e010a51ce93ac95e92161040bdad6ef3745d923f3"
+      "bytes": 1760,
+      "sha256": "20185a66bcf93f3d88d2988743d131c53c80734d6d6bdeb04db38579cd64c39a"
     },
     {
       "path": "src/renderer/ui/inkGlyphPaths.ts",
       "category": "source",
-      "bytes": 16233,
-      "sha256": "910c8956e68229a3c8fe10f43b222300c22471138766b533a314d444af3a8272"
+      "bytes": 16219,
+      "sha256": "e475e1c79adbc4dc3f04e83f1e8fddad678055e00e7b336309918033bd79670a"
     },
     {
       "path": "src/renderer/ui/inkGlyphs.module.css",
@@ -17373,8 +17373,8 @@
     {
       "path": "src/renderer/ui/inkGlyphs.tsx",
       "category": "source",
-      "bytes": 3842,
-      "sha256": "76bc96f0b282cd54ab9b427f521f8fe457d1493a8ab626f1766d59aa2ec2511f"
+      "bytes": 3834,
+      "sha256": "4cf137960323a1cdee6fbc79c815dbaf55d6e4ce9d26943fd9a01f2536a7b35c"
     },
     {
       "path": "src/renderer/ui/MetaFrame.module.css",
@@ -43321,7 +43321,6 @@
         "file:src/renderer/ui/inkGlyphPaths.ts"
       ],
       "exports": [
-        "symbol:src/renderer/ui/inkGlyphCanvas.ts#CarvedInk",
         "symbol:src/renderer/ui/inkGlyphCanvas.ts#carveInkGlyph"
       ],
       "testedBy": []
@@ -43346,11 +43345,9 @@
         "symbol:src/renderer/ui/inkGlyphPaths.ts#EVOLUTION_GLYPH_PATHS",
         "symbol:src/renderer/ui/inkGlyphPaths.ts#INK_GLYPH_STROKE",
         "symbol:src/renderer/ui/inkGlyphPaths.ts#InkGlyphData",
-        "symbol:src/renderer/ui/inkGlyphPaths.ts#InkStroke",
         "symbol:src/renderer/ui/inkGlyphPaths.ts#METEOR_GLYPH_PATHS",
         "symbol:src/renderer/ui/inkGlyphPaths.ts#MUTATOR_GLYPH_PATHS",
         "symbol:src/renderer/ui/inkGlyphPaths.ts#REALM_SIGIL_PATHS",
-        "symbol:src/renderer/ui/inkGlyphPaths.ts#ring",
         "symbol:src/renderer/ui/inkGlyphPaths.ts#VOW_GLYPH_PATHS"
       ],
       "testedBy": [
@@ -43391,7 +43388,6 @@
         "symbol:src/renderer/ui/inkGlyphs.tsx#DepthMark",
         "symbol:src/renderer/ui/inkGlyphs.tsx#ElementRune",
         "symbol:src/renderer/ui/inkGlyphs.tsx#InkGlyph",
-        "symbol:src/renderer/ui/inkGlyphs.tsx#InkGlyphProps",
         "symbol:src/renderer/ui/inkGlyphs.tsx#MeteorGlyph",
         "symbol:src/renderer/ui/inkGlyphs.tsx#MutatorGlyph",
         "symbol:src/renderer/ui/inkGlyphs.tsx#RealmSigil",
@@ -78353,14 +78349,6 @@
       "endLine": 11
     },
     {
-      "id": "symbol:src/renderer/ui/inkGlyphCanvas.ts#CarvedInk",
-      "name": "CarvedInk",
-      "kind": "interface",
-      "file": "src/renderer/ui/inkGlyphCanvas.ts",
-      "line": 3,
-      "endLine": 8
-    },
-    {
       "id": "symbol:src/renderer/ui/inkGlyphCanvas.ts#carveInkGlyph",
       "name": "carveInkGlyph",
       "kind": "value",
@@ -78425,14 +78413,6 @@
       "endLine": 16
     },
     {
-      "id": "symbol:src/renderer/ui/inkGlyphPaths.ts#InkStroke",
-      "name": "InkStroke",
-      "kind": "type",
-      "file": "src/renderer/ui/inkGlyphPaths.ts",
-      "line": 15,
-      "endLine": 15
-    },
-    {
       "id": "symbol:src/renderer/ui/inkGlyphPaths.ts#METEOR_GLYPH_PATHS",
       "name": "METEOR_GLYPH_PATHS",
       "kind": "value",
@@ -78455,14 +78435,6 @@
       "file": "src/renderer/ui/inkGlyphPaths.ts",
       "line": 58,
       "endLine": 71
-    },
-    {
-      "id": "symbol:src/renderer/ui/inkGlyphPaths.ts#ring",
-      "name": "ring",
-      "kind": "value",
-      "file": "src/renderer/ui/inkGlyphPaths.ts",
-      "line": 22,
-      "endLine": 22
     },
     {
       "id": "symbol:src/renderer/ui/inkGlyphPaths.ts#VOW_GLYPH_PATHS",
@@ -78503,14 +78475,6 @@
       "file": "src/renderer/ui/inkGlyphs.tsx",
       "line": 38,
       "endLine": 60
-    },
-    {
-      "id": "symbol:src/renderer/ui/inkGlyphs.tsx#InkGlyphProps",
-      "name": "InkGlyphProps",
-      "kind": "interface",
-      "file": "src/renderer/ui/inkGlyphs.tsx",
-      "line": 29,
-      "endLine": 34
     },
     {
       "id": "symbol:src/renderer/ui/inkGlyphs.tsx#MeteorGlyph",
@@ -127380,12 +127344,6 @@
       "kind": "exports"
     },
     {
-      "id": "exports:src/renderer/ui/inkGlyphCanvas.ts->symbol:src/renderer/ui/inkGlyphCanvas.ts#CarvedInk",
-      "source": "file:src/renderer/ui/inkGlyphCanvas.ts",
-      "target": "symbol:src/renderer/ui/inkGlyphCanvas.ts#CarvedInk",
-      "kind": "exports"
-    },
-    {
       "id": "exports:src/renderer/ui/inkGlyphCanvas.ts->symbol:src/renderer/ui/inkGlyphCanvas.ts#carveInkGlyph",
       "source": "file:src/renderer/ui/inkGlyphCanvas.ts",
       "target": "symbol:src/renderer/ui/inkGlyphCanvas.ts#carveInkGlyph",
@@ -127434,12 +127392,6 @@
       "kind": "exports"
     },
     {
-      "id": "exports:src/renderer/ui/inkGlyphPaths.ts->symbol:src/renderer/ui/inkGlyphPaths.ts#InkStroke",
-      "source": "file:src/renderer/ui/inkGlyphPaths.ts",
-      "target": "symbol:src/renderer/ui/inkGlyphPaths.ts#InkStroke",
-      "kind": "exports"
-    },
-    {
       "id": "exports:src/renderer/ui/inkGlyphPaths.ts->symbol:src/renderer/ui/inkGlyphPaths.ts#METEOR_GLYPH_PATHS",
       "source": "file:src/renderer/ui/inkGlyphPaths.ts",
       "target": "symbol:src/renderer/ui/inkGlyphPaths.ts#METEOR_GLYPH_PATHS",
@@ -127455,12 +127407,6 @@
       "id": "exports:src/renderer/ui/inkGlyphPaths.ts->symbol:src/renderer/ui/inkGlyphPaths.ts#REALM_SIGIL_PATHS",
       "source": "file:src/renderer/ui/inkGlyphPaths.ts",
       "target": "symbol:src/renderer/ui/inkGlyphPaths.ts#REALM_SIGIL_PATHS",
-      "kind": "exports"
-    },
-    {
-      "id": "exports:src/renderer/ui/inkGlyphPaths.ts->symbol:src/renderer/ui/inkGlyphPaths.ts#ring",
-      "source": "file:src/renderer/ui/inkGlyphPaths.ts",
-      "target": "symbol:src/renderer/ui/inkGlyphPaths.ts#ring",
       "kind": "exports"
     },
     {
@@ -127491,12 +127437,6 @@
       "id": "exports:src/renderer/ui/inkGlyphs.tsx->symbol:src/renderer/ui/inkGlyphs.tsx#InkGlyph",
       "source": "file:src/renderer/ui/inkGlyphs.tsx",
       "target": "symbol:src/renderer/ui/inkGlyphs.tsx#InkGlyph",
-      "kind": "exports"
-    },
-    {
-      "id": "exports:src/renderer/ui/inkGlyphs.tsx->symbol:src/renderer/ui/inkGlyphs.tsx#InkGlyphProps",
-      "source": "file:src/renderer/ui/inkGlyphs.tsx",
-      "target": "symbol:src/renderer/ui/inkGlyphs.tsx#InkGlyphProps",
       "kind": "exports"
     },
     {
