@@ -25,7 +25,7 @@ import abyssSerpentSpinUrl from '../assets/textures/cards/card-back-abyss-serpen
 /**
  * The art of every card back (the cosmetics' `card_back` slot): the painted plate, the cyan light keyed out of it
  * (`cut_card_back_glow.py`, it rises with the chain), and the medallion's ring of light the chain turns
- * (`--disc 0.5 0.487 0.315`, the same disc on every back, so `CARD_BACK_SPIN_DISC_RADIUS_FRACTION` holds for all).
+ * (the classic's `--disc 0.5 0.487 0.315`; an earned back's disc is cut at its own ring and placed by `spinDisc`).
  *
  * Only the classic has a relief normal map (`back-normal.webp` is its labyrinth); the earned backs take the
  * procedural panel normal. The board loads only the equipped back's set (`setActiveCardBack` in `tileTextures.ts`).
@@ -49,14 +49,16 @@ export interface CardBackSpinDisc {
     r: number;
 }
 
+// The discs are measured from each plate's ring of cyan runes (`card-backs.zimage.picks.json`); all but the astrolabe's
+// are hollowed to the ring, so the emblem inside stays upright while its runes turn.
 export const CARD_BACK_ART: Readonly<Record<CardBackId, CardBackArt>> = {
     card_back_classic: { plate: classicPlateUrl, glow: classicGlowUrl, spin: classicSpinUrl, normal: classicNormalUrl },
-    card_back_lantern_moth: { plate: lanternMothPlateUrl, glow: lanternMothGlowUrl, spin: lanternMothSpinUrl, normal: null },
-    card_back_ember_crown: { plate: emberCrownPlateUrl, glow: emberCrownGlowUrl, spin: emberCrownSpinUrl, normal: null },
-    card_back_keepers_keys: { plate: keepersKeysPlateUrl, glow: keepersKeysGlowUrl, spin: keepersKeysSpinUrl, normal: null },
-    card_back_cartographer_astrolabe: { plate: astrolabePlateUrl, glow: astrolabeGlowUrl, spin: astrolabeSpinUrl, normal: null },
-    card_back_warden_seal: { plate: wardenSealPlateUrl, glow: wardenSealGlowUrl, spin: wardenSealSpinUrl, normal: null },
-    card_back_abyss_serpent: { plate: abyssSerpentPlateUrl, glow: abyssSerpentGlowUrl, spin: abyssSerpentSpinUrl, normal: null }
+    card_back_lantern_moth: { plate: lanternMothPlateUrl, glow: lanternMothGlowUrl, spin: lanternMothSpinUrl, spinDisc: { cx: 0.495, cy: 0.506, r: 0.316 }, normal: null },
+    card_back_ember_crown: { plate: emberCrownPlateUrl, glow: emberCrownGlowUrl, spin: emberCrownSpinUrl, spinDisc: { cx: 0.512, cy: 0.486, r: 0.328 }, normal: null },
+    card_back_keepers_keys: { plate: keepersKeysPlateUrl, glow: keepersKeysGlowUrl, spin: keepersKeysSpinUrl, spinDisc: { cx: 0.496, cy: 0.482, r: 0.328 }, normal: null },
+    card_back_cartographer_astrolabe: { plate: astrolabePlateUrl, glow: astrolabeGlowUrl, spin: astrolabeSpinUrl, spinDisc: { cx: 0.478, cy: 0.481, r: 0.319 }, normal: null },
+    card_back_warden_seal: { plate: wardenSealPlateUrl, glow: wardenSealGlowUrl, spin: wardenSealSpinUrl, spinDisc: { cx: 0.501, cy: 0.484, r: 0.274 }, normal: null },
+    card_back_abyss_serpent: { plate: abyssSerpentPlateUrl, glow: abyssSerpentGlowUrl, spin: abyssSerpentSpinUrl, spinDisc: { cx: 0.515, cy: 0.475, r: 0.349 }, normal: null }
 };
 
 export const cardBackPlateUrl = (id: CardBackId): string => CARD_BACK_ART[id].plate;

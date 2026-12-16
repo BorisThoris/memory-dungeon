@@ -413,7 +413,7 @@ export const COSMETIC_CATALOG: Record<CosmeticId, CosmeticDefinition> = {
         id: 'card_back_abyss_serpent',
         slot: 'card_back',
         label: tr.s('Abyss Serpent'),
-        description: tr.s('A card back: a golden serpent biting its own tail around a pearl of the deep.'),
+        description: tr.s('A card back: a golden serpent coiled round a pearl of the deep.'),
         unlockSource: tr.s('Achievement: Depth 5'),
         fallback: tr.s('Classic Card Back'),
         gameplayAffecting: false,
