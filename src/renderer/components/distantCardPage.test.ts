@@ -3,9 +3,10 @@ import { Matrix4, type CanvasTexture, type ShaderMaterial } from 'three';
 import { makeBoard, makePair } from '../../shared/test/game-fixtures';
 import { installCanvas2dMock } from '../../test/installCanvas2dMock';
 import { createDistantCardPage, type DistantCardPageInput } from './distantCardPage';
-import { paintDistantCard } from './tileTextures';
+import { getDistantCardLook } from './distantCardLooks';
 
-vi.mock('./tileTextures', () => ({ paintDistantCard: vi.fn() }));
+vi.mock('./distantCardLooks', () => ({ getDistantCardLook: vi.fn(() => document.createElement('canvas')) }));
+const paintDistantCard = getDistantCardLook;
 
 describe('distant card GPU page lifetime', () => {
     let restoreCanvas: () => void;
@@ -76,7 +77,7 @@ describe('distant card GPU page lifetime', () => {
         vi.mocked(paintDistantCard).mockClear();
         page.update({ ...first, board: { ...first.board, flippedTileIds: ['outside-this-page'] } });
         expect(paintDistantCard).toHaveBeenCalledTimes(1);
-        expect(paintDistantCard).toHaveBeenLastCalledWith(expect.anything(), first.board.tiles[0], false, false);
+        expect(paintDistantCard).toHaveBeenLastCalledWith(first.board.tiles[0], false, false, 32, 0);
         const context = (atlas(page).image as HTMLCanvasElement).getContext('2d')!;
         expect(context.clearRect).toHaveBeenLastCalledWith(0, 0, 32, 48);
     });

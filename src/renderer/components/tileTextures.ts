@@ -1666,13 +1666,30 @@ export const retainTileTextureWorkingSet = (cardIds: ReadonlySet<string>): void 
     }
 };
 
-/** Paint the same face/back assets into a small atlas slot without allocating a cached GPU texture per card. */
-export const paintDistantCard = (canvas: HTMLCanvasElement, tile: Tile, faceUp: boolean, openingLocked = false): void => {
+/** Scale a distant card's base into a cleared slot-sized canvas: the first, and costliest, step of `paintDistantCard`. */
+export const paintDistantCardBase = (context: CanvasRenderingContext2D, canvas: HTMLCanvasElement, base: CanvasTexture | null): void => {
+    if (base?.image) context.drawImage(base.image as CanvasImageSource, 0, 0, canvas.width, canvas.height);
+};
+
+/**
+ * The full-size art a distant card's slot is scaled from: the static face, the element's back plate (its carved
+ * rune included, `ElementCardBack.tsx`) or the equipped back. Every card with the same base shares this texture.
+ */
+export const getDistantCardBase = (tile: Tile, faceUp: boolean): CanvasTexture | null =>
+    faceUp ? getCardFaceStaticTexture() : tile.suit ? elementTexture(tile.suit, false) : getTileFaceTexture(tile, 'back', 'hidden', 'panel');
+
+/**
+ * Paint the same face/back assets into a small atlas slot without allocating a cached GPU texture per card.
+ * `scaledBase`, when given, is the base already scaled to this canvas's size by `paintDistantCardBase` (copied 1:1,
+ * so the pixels are the same as scaling it here); `distantCardLooks.ts` passes it so the base is scaled once.
+ */
+export const paintDistantCard = (canvas: HTMLCanvasElement, tile: Tile, faceUp: boolean, openingLocked = false,
+    scaledBase?: HTMLCanvasElement): void => {
     const context = canvas.getContext('2d', { willReadFrequently: true });
     if (!context) return;
     context.clearRect(0, 0, canvas.width, canvas.height);
-    const base = faceUp ? getCardFaceStaticTexture() : tile.suit ? elementTexture(tile.suit, false) : getTileFaceTexture(tile, 'back', 'hidden', 'panel');
-    if (base?.image) context.drawImage(base.image as CanvasImageSource, 0, 0, canvas.width, canvas.height);
+    if (scaledBase) context.drawImage(scaledBase, 0, 0);
+    else paintDistantCardBase(context, canvas, getDistantCardBase(tile, faceUp));
     if (faceUp) {
         const overlay = document.createElement('canvas');
         overlay.width = canvas.width; overlay.height = canvas.height;

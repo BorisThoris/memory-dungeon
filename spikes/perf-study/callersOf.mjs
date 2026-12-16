@@ -9,7 +9,7 @@ const self = new Map(); prof.samples.forEach((id, i) => self.set(id, (self.get(i
 const maps = new Map();
 const where = (cf) => {
     const m = /\/(assets\/[^?#]+\.js)/.exec(cf.url); if (!m) return null;
-    if (!maps.has(m[1])) { const f = join('dist-e2e-perf', `${m[1]}.map`); maps.set(m[1], existsSync(f) ? new SourceMapConsumer(JSON.parse(readFileSync(f, 'utf8'))) : null); }
+    if (!maps.has(m[1])) { const f = join(process.env.GAME_DIST ?? 'dist-e2e-perf', `${m[1]}.map`); maps.set(m[1], existsSync(f) ? new SourceMapConsumer(JSON.parse(readFileSync(f, 'utf8'))) : null); }
     const c = maps.get(m[1]); if (!c) return null;
     const p = c.originalPositionFor({ line: cf.lineNumber + 1, column: cf.columnNumber });
     return p.source ? `${p.source.replace(/^.*?(node_modules\/|src\/)/, '$1')}:${p.line} ${p.name ?? cf.functionName}` : null;

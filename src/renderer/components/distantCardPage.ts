@@ -1,6 +1,6 @@
 import { CanvasTexture, DynamicDrawUsage, InstancedBufferAttribute, InstancedMesh, Matrix4, PlaneGeometry, Scene, ShaderMaterial, SRGBColorSpace, Vector3, type Texture } from 'three';
 import type { BoardState, Tile } from '../../shared/contracts';
-import { paintDistantCard } from './tileTextures';
+import { getDistantCardLook } from './distantCardLooks';
 import { getTileTransform } from './tileBoardTransform';
 import { CARD_PLANE_HEIGHT, CARD_PLANE_WIDTH } from './tileShatter';
 import { isTileBoardFaceUp } from './tileBoardFaceUp';
@@ -57,9 +57,7 @@ export function createDistantCardPage(tileSize: 16 | 32 | 64) {
     canvas.width = tileSize * 8;
     canvas.height = tileSize * 12;
     const context = canvas.getContext('2d')!;
-    const slot = document.createElement('canvas');
-    slot.width = tileSize;
-    slot.height = tileSize * 1.5;
+    const slotWidth = tileSize, slotHeight = tileSize * 1.5;
     const texture = new CanvasTexture(canvas);
     texture.colorSpace = SRGBColorSpace;
     const geometry = new PlaneGeometry(CARD_PLANE_WIDTH, CARD_PLANE_HEIGHT);
@@ -95,11 +93,12 @@ export function createDistantCardPage(tileSize: 16 | 32 | 64) {
                 stickyBlockedTileId: input.stickyBlockedTileId ?? null });
             const cached = painted[atlasSlot];
             if (!cached || cached.tile !== tile || cached.faceUp !== faceUp || cached.locked !== locked || cached.revision !== input.textureRevision) {
-                paintDistantCard(slot, tile, faceUp, locked);
-                const x = (atlasSlot % 8) * slot.width, y = Math.floor(atlasSlot / 8) * slot.height;
+                // The look is painted once per distinct look (`distantCardLooks.ts`) and copied 1:1.
+                const look = getDistantCardLook(tile, faceUp, locked, tileSize, input.textureRevision);
+                const x = (atlasSlot % 8) * slotWidth, y = Math.floor(atlasSlot / 8) * slotHeight;
                 // Transparent corners/status removal must replace the previous slot, never accumulate it.
-                context.clearRect(x, y, slot.width, slot.height);
-                context.drawImage(slot, x, y);
+                context.clearRect(x, y, slotWidth, slotHeight);
+                context.drawImage(look, x, y);
                 painted[atlasSlot] = { tile, faceUp, locked, revision: input.textureRevision };
                 textureChanged = true;
             }
