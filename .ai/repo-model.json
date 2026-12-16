@@ -4149,8 +4149,8 @@
     {
       "path": "e2e/card-backs.spec.ts",
       "category": "test",
-      "bytes": 5606,
-      "sha256": "a9ce5ecdd7de293b5eae4c7e1564a42d5bac29a52a502b9cb23fc805f3b1e7e0"
+      "bytes": 5607,
+      "sha256": "69872d647b37c9771c271a36ee09ab65a2739e561a2d451b88cbbf9aa7338717"
     },
     {
       "path": "e2e/card-departure-groups.spec.ts",
@@ -14013,14 +14013,14 @@
     {
       "path": "src/renderer/components/CollectionScreen.test.tsx",
       "category": "test",
-      "bytes": 4639,
-      "sha256": "b1f9cfc09e2150de86446e862d45f60e723cebbb2faefa4553e03483c3a7d4bf"
+      "bytes": 5924,
+      "sha256": "54cdd377ee9d2773e1c59d71fe1cc8e2851d07f37f04493563576880b0fad5a7"
     },
     {
       "path": "src/renderer/components/CollectionScreen.tsx",
       "category": "source",
-      "bytes": 17464,
-      "sha256": "3a81b44630b17bb462bbc5e36387857cd0c14260dbc8cbcf3f32f0fa508c38c3"
+      "bytes": 17769,
+      "sha256": "6cb3f597f267572f545044526a1870e7e18100e6bcc340b2f1c0b16b1ba2e329"
     },
     {
       "path": "src/renderer/components/ColossusCard.module.css",
@@ -16461,8 +16461,8 @@
     {
       "path": "src/renderer/components/tileTextures.ts",
       "category": "source",
-      "bytes": 70558,
-      "sha256": "8e481926925d83c302b8b0eb50c113e0da76ad7abd4f5fb6eb19b81e75ce2299"
+      "bytes": 71014,
+      "sha256": "a01a13a604ec15958352bbb0f1c6d0f63c768d10a3ed800983188cc7c7b5018a"
     },
     {
       "path": "src/renderer/components/tileTextureWarmup.ts",
@@ -31808,7 +31808,7 @@
       "path": "src/renderer/components/CollectionScreen.test.tsx",
       "layer": "renderer",
       "role": "test",
-      "lineCount": 109,
+      "lineCount": 130,
       "imports": [
         "file:src/renderer/components/CollectionScreen.tsx",
         "file:src/shared/contracts.ts",
@@ -31822,7 +31822,7 @@
       "path": "src/renderer/components/CollectionScreen.tsx",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 313,
+      "lineCount": 316,
       "imports": [
         "file:src/renderer/assets/ui/achievements/achievementArt.ts",
         "file:src/renderer/assets/ui/relics/relicArt.ts",
@@ -39100,7 +39100,7 @@
       "path": "src/renderer/components/tileTextures.ts",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 1880,
+      "lineCount": 1890,
       "imports": [
         "file:src/renderer/cardFace/cardFaceOverlayPalette.ts",
         "file:src/renderer/cardFace/cardIllustrationDraw.ts",
@@ -66299,8 +66299,8 @@
       "name": "default",
       "kind": "ExportAssignment",
       "file": "src/renderer/components/CollectionScreen.tsx",
-      "line": 312,
-      "endLine": 312
+      "line": 315,
+      "endLine": 315
     },
     {
       "id": "symbol:src/renderer/components/ColossusCard.tsx#ColossusCard",
@@ -73875,16 +73875,16 @@
       "name": "applyAnisotropyToCachedTileTextures",
       "kind": "value",
       "file": "src/renderer/components/tileTextures.ts",
-      "line": 710,
-      "endLine": 724
+      "line": 720,
+      "endLine": 734
     },
     {
       "id": "symbol:src/renderer/components/tileTextures.ts#clearTileTextureCachesForDebug",
       "name": "clearTileTextureCachesForDebug",
       "kind": "value",
       "file": "src/renderer/components/tileTextures.ts",
-      "line": 1855,
-      "endLine": 1863
+      "line": 1865,
+      "endLine": 1873
     },
     {
       "id": "symbol:src/renderer/components/tileTextures.ts#CubeFace",
@@ -73915,168 +73915,168 @@
       "name": "forceIllustrationOverlayCacheVersionForTest",
       "kind": "value",
       "file": "src/renderer/components/tileTextures.ts",
-      "line": 1867,
-      "endLine": 1869
+      "line": 1877,
+      "endLine": 1879
     },
     {
       "id": "symbol:src/renderer/components/tileTextures.ts#formatTileFaceOverlayRegressionLogLine",
       "name": "formatTileFaceOverlayRegressionLogLine",
       "kind": "value",
       "file": "src/renderer/components/tileTextures.ts",
-      "line": 1473,
-      "endLine": 1477
+      "line": 1483,
+      "endLine": 1487
     },
     {
       "id": "symbol:src/renderer/components/tileTextures.ts#getCachedTileTextureKeysForDebug",
       "name": "getCachedTileTextureKeysForDebug",
       "kind": "value",
       "file": "src/renderer/components/tileTextures.ts",
-      "line": 1865,
-      "endLine": 1865
+      "line": 1875,
+      "endLine": 1875
     },
     {
       "id": "symbol:src/renderer/components/tileTextures.ts#getCardBackGlowTexture",
       "name": "getCardBackGlowTexture",
       "kind": "value",
       "file": "src/renderer/components/tileTextures.ts",
-      "line": 791,
-      "endLine": 791
+      "line": 801,
+      "endLine": 801
     },
     {
       "id": "symbol:src/renderer/components/tileTextures.ts#getCardBackRasterNormalMapTexture",
       "name": "getCardBackRasterNormalMapTexture",
       "kind": "value",
       "file": "src/renderer/components/tileTextures.ts",
-      "line": 751,
-      "endLine": 763
+      "line": 761,
+      "endLine": 773
     },
     {
       "id": "symbol:src/renderer/components/tileTextures.ts#getCardBackSpinDisc",
       "name": "getCardBackSpinDisc",
       "kind": "value",
       "file": "src/renderer/components/tileTextures.ts",
-      "line": 505,
-      "endLine": 505
+      "line": 515,
+      "endLine": 515
     },
     {
       "id": "symbol:src/renderer/components/tileTextures.ts#getCardBackSpinTexture",
       "name": "getCardBackSpinTexture",
       "kind": "value",
       "file": "src/renderer/components/tileTextures.ts",
-      "line": 794,
-      "endLine": 794
+      "line": 804,
+      "endLine": 804
     },
     {
       "id": "symbol:src/renderer/components/tileTextures.ts#getCardFaceGlowTexture",
       "name": "getCardFaceGlowTexture",
       "kind": "value",
       "file": "src/renderer/components/tileTextures.ts",
-      "line": 797,
-      "endLine": 797
+      "line": 807,
+      "endLine": 807
     },
     {
       "id": "symbol:src/renderer/components/tileTextures.ts#getCardFaceRasterNormalMapTexture",
       "name": "getCardFaceRasterNormalMapTexture",
       "kind": "value",
       "file": "src/renderer/components/tileTextures.ts",
-      "line": 736,
-      "endLine": 748
+      "line": 746,
+      "endLine": 758
     },
     {
       "id": "symbol:src/renderer/components/tileTextures.ts#getCardFaceStaticTexture",
       "name": "getCardFaceStaticTexture",
       "kind": "value",
       "file": "src/renderer/components/tileTextures.ts",
-      "line": 1801,
-      "endLine": 1818
+      "line": 1811,
+      "endLine": 1828
     },
     {
       "id": "symbol:src/renderer/components/tileTextures.ts#getCardPanelDisplacementTexture",
       "name": "getCardPanelDisplacementTexture",
       "kind": "value",
       "file": "src/renderer/components/tileTextures.ts",
-      "line": 883,
-      "endLine": 900
+      "line": 893,
+      "endLine": 910
     },
     {
       "id": "symbol:src/renderer/components/tileTextures.ts#getCardPanelNormalTexture",
       "name": "getCardPanelNormalTexture",
       "kind": "value",
       "file": "src/renderer/components/tileTextures.ts",
-      "line": 830,
-      "endLine": 847
+      "line": 840,
+      "endLine": 857
     },
     {
       "id": "symbol:src/renderer/components/tileTextures.ts#getElementBackPlateImage",
       "name": "getElementBackPlateImage",
       "kind": "value",
       "file": "src/renderer/components/tileTextures.ts",
-      "line": 1825,
-      "endLine": 1825
+      "line": 1835,
+      "endLine": 1835
     },
     {
       "id": "symbol:src/renderer/components/tileTextures.ts#getIllustrationPipelineDebugState",
       "name": "getIllustrationPipelineDebugState",
       "kind": "value",
       "file": "src/renderer/components/tileTextures.ts",
-      "line": 1871,
-      "endLine": 1879
+      "line": 1881,
+      "endLine": 1889
     },
     {
       "id": "symbol:src/renderer/components/tileTextures.ts#getOverlayPrewarmDebugState",
       "name": "getOverlayPrewarmDebugState",
       "kind": "value",
       "file": "src/renderer/components/tileTextures.ts",
-      "line": 1850,
-      "endLine": 1853
+      "line": 1860,
+      "endLine": 1863
     },
     {
       "id": "symbol:src/renderer/components/tileTextures.ts#getOverlayTextureCacheDebugState",
       "name": "getOverlayTextureCacheDebugState",
       "kind": "value",
       "file": "src/renderer/components/tileTextures.ts",
-      "line": 1835,
-      "endLine": 1848
+      "line": 1845,
+      "endLine": 1858
     },
     {
       "id": "symbol:src/renderer/components/tileTextures.ts#getTileFaceOverlayRegressionStamp",
       "name": "getTileFaceOverlayRegressionStamp",
       "kind": "value",
       "file": "src/renderer/components/tileTextures.ts",
-      "line": 1455,
-      "endLine": 1471
+      "line": 1465,
+      "endLine": 1481
     },
     {
       "id": "symbol:src/renderer/components/tileTextures.ts#getTileFaceOverlayTexture",
       "name": "getTileFaceOverlayTexture",
       "kind": "value",
       "file": "src/renderer/components/tileTextures.ts",
-      "line": 1622,
-      "endLine": 1639
+      "line": 1632,
+      "endLine": 1649
     },
     {
       "id": "symbol:src/renderer/components/tileTextures.ts#getTileFaceOverlayTextureCacheKey",
       "name": "getTileFaceOverlayTextureCacheKey",
       "kind": "value",
       "file": "src/renderer/components/tileTextures.ts",
-      "line": 1436,
-      "endLine": 1444
+      "line": 1446,
+      "endLine": 1454
     },
     {
       "id": "symbol:src/renderer/components/tileTextures.ts#getTileFaceRoughnessTexture",
       "name": "getTileFaceRoughnessTexture",
       "kind": "value",
       "file": "src/renderer/components/tileTextures.ts",
-      "line": 1607,
-      "endLine": 1620
+      "line": 1617,
+      "endLine": 1630
     },
     {
       "id": "symbol:src/renderer/components/tileTextures.ts#getTileFaceTexture",
       "name": "getTileFaceTexture",
       "kind": "value",
       "file": "src/renderer/components/tileTextures.ts",
-      "line": 1593,
-      "endLine": 1605
+      "line": 1603,
+      "endLine": 1615
     },
     {
       "id": "symbol:src/renderer/components/tileTextures.ts#invalidateVersionedTileFaceTextureCaches",
@@ -74099,64 +74099,64 @@
       "name": "paintDistantCard",
       "kind": "value",
       "file": "src/renderer/components/tileTextures.ts",
-      "line": 1660,
-      "endLine": 1689
+      "line": 1670,
+      "endLine": 1699
     },
     {
       "id": "symbol:src/renderer/components/tileTextures.ts#preloadEquippedCardBackImages",
       "name": "preloadEquippedCardBackImages",
       "kind": "value",
       "file": "src/renderer/components/tileTextures.ts",
-      "line": 511,
-      "endLine": 512
+      "line": 521,
+      "endLine": 522
     },
     {
       "id": "symbol:src/renderer/components/tileTextures.ts#preloadTileTextureImages",
       "name": "preloadTileTextureImages",
       "kind": "value",
       "file": "src/renderer/components/tileTextures.ts",
-      "line": 515,
-      "endLine": 521
+      "line": 525,
+      "endLine": 531
     },
     {
       "id": "symbol:src/renderer/components/tileTextures.ts#reserveTileTextureCards",
       "name": "reserveTileTextureCards",
       "kind": "value",
       "file": "src/renderer/components/tileTextures.ts",
-      "line": 1647,
-      "endLine": 1649
+      "line": 1657,
+      "endLine": 1659
     },
     {
       "id": "symbol:src/renderer/components/tileTextures.ts#resetDemandDrivenOverlayPrewarmForTest",
       "name": "resetDemandDrivenOverlayPrewarmForTest",
       "kind": "value",
       "file": "src/renderer/components/tileTextures.ts",
-      "line": 1795,
-      "endLine": 1799
+      "line": 1805,
+      "endLine": 1809
     },
     {
       "id": "symbol:src/renderer/components/tileTextures.ts#retainTileTextureWorkingSet",
       "name": "retainTileTextureWorkingSet",
       "kind": "value",
       "file": "src/renderer/components/tileTextures.ts",
-      "line": 1652,
-      "endLine": 1657
+      "line": 1662,
+      "endLine": 1667
     },
     {
       "id": "symbol:src/renderer/components/tileTextures.ts#runDemandDrivenTileFaceOverlayPrewarmSession",
       "name": "runDemandDrivenTileFaceOverlayPrewarmSession",
       "kind": "value",
       "file": "src/renderer/components/tileTextures.ts",
-      "line": 1754,
-      "endLine": 1792
+      "line": 1764,
+      "endLine": 1802
     },
     {
       "id": "symbol:src/renderer/components/tileTextures.ts#setCurrentTileFaceHeight",
       "name": "setCurrentTileFaceHeight",
       "kind": "value",
       "file": "src/renderer/components/tileTextures.ts",
-      "line": 1451,
-      "endLine": 1453
+      "line": 1461,
+      "endLine": 1463
     },
     {
       "id": "symbol:src/renderer/components/tileTextures.ts#setTileTextureSamplingQuality",
@@ -74171,16 +74171,16 @@
       "name": "showEquippedCardBack",
       "kind": "value",
       "file": "src/renderer/components/tileTextures.ts",
-      "line": 508,
-      "endLine": 508
+      "line": 518,
+      "endLine": 518
     },
     {
       "id": "symbol:src/renderer/components/tileTextures.ts#subscribeTextureImageUpdates",
       "name": "subscribeTextureImageUpdates",
       "kind": "value",
       "file": "src/renderer/components/tileTextures.ts",
-      "line": 1827,
-      "endLine": 1833
+      "line": 1837,
+      "endLine": 1843
     },
     {
       "id": "symbol:src/renderer/components/tileTextures.ts#TILE_TEXTURE_IMAGE_IDS",
