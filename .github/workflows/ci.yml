@@ -8,21 +8,16 @@
 name: CI
 
 on:
-  push:
-    branches: [main]
-    paths-ignore:
-      - 'docs/**'
-      - '**/*.md'
-      - 'project-media/**'
-      - 'project.meta.json'
+  # Manual only (owner's call, 2026-12-16): the self-hosted runners are a home PC.
+  # Run it from Actions -> this workflow -> Run workflow.
   workflow_dispatch:
 
-# One run at a time. A push while one runs waits; a later push replaces a waiting run (GitHub keeps only the
-# newest pending one), so superseded commits are skipped. The running job is not cancelled: main moves more
-# often than the whole suite takes, and cancelling in progress meant no run ever finished.
+# Only the newest run matters: a new push cancels the run in progress (owner's call, 2026-12-16: the
+# runners are on a home PC, so stale work must not hold them). If main moves faster than the suite runs,
+# runs will keep getting cancelled until pushes pause.
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 permissions:
   contents: read

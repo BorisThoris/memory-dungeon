@@ -1,6 +1,6 @@
 import { plural, tr } from '../../shared/i18n';
 import { plainText, renderEmphasis } from '../copy/emphasis';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useShallow } from 'zustand/react/shallow';
 import { ACHIEVEMENT_BY_ID } from '../../shared/achievements';
 import { FEATS, hasFeat } from '../../shared/feat-unlocks';
@@ -19,6 +19,8 @@ import { FittedGrid, MetaShell, SectionRail } from '../ui';
 import { collectionStorageNote } from '../copy/collectionStorageNote';
 import { hasDesktopBridge } from '../desktop-client';
 import { useAppStore } from '../store/useAppStore';
+import { achievementArtUrl, warmAchievementArt } from '../assets/ui/achievements/achievementArt';
+import { relicArtUrl } from '../assets/ui/relics/relicArt';
 import styles from './CollectionScreen.module.css';
 
 /**
@@ -44,7 +46,17 @@ interface CollectionEntry {
     relic?: { id: RelicId; banned: boolean; refused: boolean };
     /** The demo's Relics section (`content-lock.ts`): no toggle, and whether the demo holds the relic back. */
     demoRelic?: { id: RelicId; heldBack: boolean };
+    /**
+     * A small painting beside the title (batch C, 2026-12-16): an achievement's medallion (`achievementArt.ts`), greyed
+     * while locked, or a relic's painting as an ink plate (`relicArt.ts`). None when the thing has no painting yet.
+     */
+    art?: { url: string; kind: 'medallion' | 'plate'; dim: boolean };
 }
+
+const relicPlate = (id: RelicId, dim: boolean): CollectionEntry['art'] => {
+    const url = relicArtUrl(id);
+    return url ? { url, kind: 'plate', dim } : undefined;
+};
 
 interface CollectionSection {
     id: CollectionSectionId;
@@ -75,12 +87,14 @@ const CollectionScreen = () => {
         const achievements: CollectionEntry[] = ACHIEVEMENT_IDS.map((id) => {
             const def = ACHIEVEMENT_BY_ID[id];
             const earned = saveData.achievements[id] === true;
+            const url = achievementArtUrl(id);
             return {
                 id,
                 title: def?.title ?? id,
                 detail: def?.description ?? '',
                 status: earned ? tr.s('Earned') : tr.s('Locked'),
-                earned
+                earned,
+                art: url ? { url, kind: 'medallion', dim: !earned } : undefined
             };
         });
 
@@ -132,7 +146,8 @@ const CollectionScreen = () => {
                 detail: text.body,
                 status: held ? DEMO_LOCK_COPY.inFullGame() : rarityLabel[relicRarity(id, GAME_RULES_VERSION)],
                 earned: !held,
-                demoRelic: { id, heldBack: held }
+                demoRelic: { id, heldBack: held },
+                art: relicPlate(id, held)
             };
         });
         const relics: CollectionEntry[] = pool.map((id) => {
@@ -145,7 +160,8 @@ const CollectionScreen = () => {
                 detail: text.body,
                 status: banned ? tr.s('Banned') : refusal === 'cap' ? tr`Ban list full (${cap})` : refusal === 'rarity' ? tr.s('Keeps its rarity') : rarityLabel[relicRarity(id, GAME_RULES_VERSION)],
                 earned: banned,
-                relic: { id, banned, refused: refusal !== null }
+                relic: { id, banned, refused: refusal !== null },
+                art: relicPlate(id, banned)
             };
         });
 
@@ -160,6 +176,9 @@ const CollectionScreen = () => {
                 : { id: 'relics', label: tr.s('Relics'), kicker: tr.s('Store relic'), entries: demoRelics, earnedCount: pool.length - heldBack.length, badge: DEMO_LOCK_COPY.relicsBadge(pool.length - heldBack.length, pool.length), summary: DEMO_LOCK_COPY.relicsSummary(heldBack.length) }
         ];
     }, [saveData]);
+
+    // The medallions load with the screen, not with a run (nothing here is on the board): every page of the grid is warm.
+    useEffect(warmAchievementArt, []);
 
     const activeSection = sections.find((section) => section.id === activeSectionId) ?? sections[0]!;
     const honorMarks = getMetaHonorMarks(saveData);
@@ -205,6 +224,10 @@ const CollectionScreen = () => {
                 renderItem={(entry) => {
                     const body = (
                         <>
+                            {entry.art ? (
+                                <img alt="" aria-hidden="true" className={styles.cardArt} data-dim={entry.art.dim ? 'true' : 'false'} data-kind={entry.art.kind}
+                                    decoding="async" draggable={false} src={entry.art.url} />
+                            ) : null}
                             <span className={styles.cardHead}>
                                 <span className={styles.cardKicker}>{activeSection.kicker}</span>
                                 <span className={styles.cardStatus}>{entry.status}</span>
@@ -220,6 +243,7 @@ const CollectionScreen = () => {
                             aria-label={relic.banned ? tr`Lift the ban on ${entry.title}` : tr`Ban ${entry.title} from the shelf`}
                             aria-pressed={relic.banned}
                             className={`${styles.card} ${styles.relicCard}`}
+                            data-art={entry.art?.kind}
                             data-banned={relic.banned ? 'true' : 'false'}
                             data-section={activeSection.id}
                             data-testid={`collection-relic-${relic.id}`}
@@ -236,7 +260,7 @@ const CollectionScreen = () => {
                             {body}
                         </button>
                     ) : (
-                        <article className={styles.card} data-earned={entry.earned ? 'true' : 'false'} data-held-back={entry.demoRelic ? (entry.demoRelic.heldBack ? 'true' : 'false') : undefined}
+                        <article className={styles.card} data-art={entry.art?.kind} data-earned={entry.earned ? 'true' : 'false'} data-held-back={entry.demoRelic ? (entry.demoRelic.heldBack ? 'true' : 'false') : undefined}
                             data-section={activeSection.id} data-testid={entry.demoRelic ? `collection-relic-${entry.demoRelic.id}` : undefined}>
                             {body}
                         </article>
