@@ -34,7 +34,19 @@ export interface CardBackArt {
     plate: string;
     glow: string;
     spin: string | null;
+    /**
+     * Where the turning disc was cut (`cut_card_back_glow.py --disc cx cy r`): its centre as fractions of the plate's
+     * width and height, its radius as a fraction of the width, so the board turns it exactly over the painted ring.
+     * Absent on the classic, whose disc keeps the placement it was tuned with (`CARD_BACK_SPIN_SIZE`, centred).
+     */
+    spinDisc?: CardBackSpinDisc;
     normal: string | null;
+}
+
+export interface CardBackSpinDisc {
+    cx: number;
+    cy: number;
+    r: number;
 }
 
 export const CARD_BACK_ART: Readonly<Record<CardBackId, CardBackArt>> = {

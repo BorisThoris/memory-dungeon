@@ -11,7 +11,7 @@ import {
 import type { GraphicsQualityPreset, SaveData, Tile, TileSuit } from '../../shared/contracts';
 import { getEquippedCardBackId } from '../../shared/cosmetics';
 import { elementTexture } from './ElementCardBack';
-import { CARD_BACK_ART } from './cardBackArt';
+import { CARD_BACK_ART, type CardBackSpinDisc } from './cardBackArt';
 import type { CardBackId } from '../../shared/cosmetic-ids';
 import { cardStatusMark } from './realmTileMarkKey';
 import { paintCardStatus } from './cardStatusPaint';
@@ -500,6 +500,9 @@ const setActiveCardBack = (id: CardBackId): boolean => {
     emitTextureImageUpdate();
     return true;
 };
+
+/** The equipped back's turning disc, where it was cut (`CardBackArt.spinDisc`); null on the classic. */
+export const getCardBackSpinDisc = (): CardBackSpinDisc | null => CARD_BACK_ART[activeCardBackId].spinDisc ?? null;
 
 /** The save's card back on the board (`getEquippedCardBackId`); App calls it as the save loads and changes. */
 export const showEquippedCardBack = (save: SaveData): boolean => setActiveCardBack(getEquippedCardBackId(save));
