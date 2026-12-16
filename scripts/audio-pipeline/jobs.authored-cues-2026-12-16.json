@@ -198,5 +198,89 @@
       "keyscale": "A minor",
       "seed": 930221
     }
-  ]
+  ],
+  "picks": {
+    "keeper-swap": {
+      "take": "v01",
+      "start_s": 2.75,
+      "length_s": 1.5,
+      "lufs": -19.0,
+      "peak_dbfs": -3.3,
+      "status": "shipped"
+    },
+    "cartographer-turn": {
+      "take": "v02",
+      "start_s": 3.17,
+      "length_s": 1.2,
+      "lufs": -19.0,
+      "peak_dbfs": -3.6,
+      "status": "shipped"
+    },
+    "spiral-seal": {
+      "take": "v03",
+      "start_s": 3.0,
+      "length_s": 1.5,
+      "lufs": -22.0,
+      "peak_dbfs": -7.9,
+      "status": "shipped"
+    },
+    "dread-climb": {
+      "take": "v02",
+      "start_s": 1.86,
+      "length_s": 3.0,
+      "lufs": -18.7,
+      "peak_dbfs": -5.2,
+      "status": "shipped"
+    },
+    "relic-fire": {
+      "take": "v01",
+      "start_s": 2.9,
+      "length_s": 1.2,
+      "lufs": -24.0,
+      "peak_dbfs": -5.7,
+      "status": "shipped"
+    },
+    "study-closing-tick": {
+      "take": "v02",
+      "start_s": 1.02,
+      "length_s": 0.35,
+      "lufs": null,
+      "peak_dbfs": -12.0,
+      "status": "shipped"
+    },
+    "store-open": {
+      "take": "v02",
+      "start_s": 2.59,
+      "length_s": 2.5,
+      "lufs": -19.0,
+      "peak_dbfs": -5.2,
+      "status": "shipped behind the owner's call: useAuthoredStings.ts is the one call site"
+    },
+    "boss-intro": {
+      "take": "v02",
+      "start_s": 0.88,
+      "length_s": 4.0,
+      "lufs": -19.0,
+      "peak_dbfs": -6.3,
+      "status": "shipped behind the owner's call: useAuthoredStings.ts is the one call site"
+    },
+    "sleeper-wake": {
+      "take": "v01",
+      "status": "rejected: the best excerpt is gated (a 38 dB drop in 30 ms, 11 dB under its peak); the synth stays"
+    },
+    "wanderer-step": {
+      "take": "v03",
+      "status": "rejected: a held hiss with 17 dB of decay over 0.6 s, not a footfall; the synth stays"
+    },
+    "fever-arrival": {
+      "status": "rejected: no excerpt of the three takes starts out of quiet, holds one gesture and decays inside its window; the synth stays"
+    },
+    "warden-redeal": {
+      "status": "rejected: no excerpt of the three takes starts out of quiet, holds one gesture and decays inside its window; the synth stays"
+    },
+    "mask-drop": {
+      "status": "rejected: no excerpt of the three takes starts out of quiet, holds one gesture and decays inside its window; the synth stays"
+    }
+  },
+  "pickCriteria": "scripts/audio-pipeline/pick-ace-takes.py scores (onset, front energy, clipping), then the excerpt: the loudest part of a take (within 9 dB of its peak) that starts at least 10 dB out of quiet, peaks within 80 ms (within 60% of the window for the swells: dread-climb, sleeper-wake, store-open, boss-intro), and whose last quarter sits at least 10 dB under its peak; preferring one gesture (nothing within 6 dB of the peak after 120 ms). Rejected after: a hard gate (over 30 dB down in 30 ms) or under 20 dB of decay. No one listened: the bar is measured only."
 }

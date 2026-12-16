@@ -3,6 +3,7 @@ import { useRef } from 'react';
 import type { RunState } from '../../shared/contracts';
 import { getFloorCurio, type FloorCurioId } from '../../shared/floor-curio-rules';
 import { canGreetFloorCurio, floorCurioGreetingReply, runFloorCurioGreeting } from '../../shared/floor-curio-greeting-rules';
+import { residentArtUrl } from '../assets/ui/residents/residentArt';
 import styles from './FloorResident.module.css';
 
 const portraitPaths: Record<FloorCurioId, string> = {
@@ -14,12 +15,16 @@ const portraitPaths: Record<FloorCurioId, string> = {
     sticky_toffee: 'M12 13l-8-4v9l8-1 M30 13l8-4v9l-8-1 M12 12h18v18H12z M12 27l-8 4v-9l8 1 M30 27l8 4v-9l-8 1 M18 16v10 M24 16v10'
 };
 
-/** A resident stays identifiable on the floor; their conversation is opened deliberately. */
+/**
+ * A resident stays identifiable on the floor; their conversation is opened deliberately. Their portrait is painted
+ * (`residentArt.ts`) and idles, a slow sway, as a painted room is never still; reduced motion holds it.
+ */
 export default function FloorResident({ run, onGreet }: { run: RunState; onGreet: () => void }) {
     const detailsRef = useRef<HTMLDetailsElement>(null);
     const curio = getFloorCurio(run.floorCurioId as FloorCurioId);
     const greeting = runFloorCurioGreeting(run);
     if (!curio || !greeting) return null;
+    const art = residentArtUrl(curio.id);
     const close = () => {
         if (detailsRef.current) {
             detailsRef.current.open = false;
@@ -30,7 +35,8 @@ export default function FloorResident({ run, onGreet }: { run: RunState; onGreet
         <details className={styles.resident} data-testid="floor-resident" ref={detailsRef}
             onKeyDown={event => { if (event.key === 'Escape') { event.stopPropagation(); close(); } }}>
             <summary aria-label={tr`Meet ${curio.name.toLowerCase()}`} className={styles.summary}>
-                <svg aria-hidden="true" className={styles.portrait} viewBox="0 0 42 42" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d={portraitPaths[curio.id]} /></svg>
+                {art ? <img alt="" aria-hidden="true" className={styles.portrait} data-art="painted" decoding="async" draggable={false} src={art} />
+                    : <svg aria-hidden="true" className={styles.portrait} viewBox="0 0 42 42" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d={portraitPaths[curio.id]} /></svg>}
                 <span className={styles.name}>{curio.name}</span>
             </summary>
             <div className={styles.conversation} data-testid="resident-conversation">

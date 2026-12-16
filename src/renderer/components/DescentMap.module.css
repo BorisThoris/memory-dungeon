@@ -19,9 +19,35 @@
     min-width: 0;
 }
 
+.road {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    /* As tall as an emblem on every act, so the Gate's title lines up with the others'. */
+    min-height: 1.6rem;
+}
+
+/* The act's boss at the end of its road (`emblemArt.ts`): a small medallion, dimmed until the act is reached. */
+.emblem {
+    flex: 0 0 auto;
+    width: 1.6rem;
+    height: 1.6rem;
+    border-radius: 50%;
+    box-shadow: 0 0 0 1px var(--margin-hairline, rgba(242, 211, 157, 0.3));
+}
+
+.act[data-state='ahead'] .emblem {
+    filter: saturate(0.4) brightness(0.7);
+}
+
+.act[data-state='cleared'] .emblem {
+    box-shadow: 0 0 0 1px var(--margin-gold, #d9b26a);
+}
+
 .bar {
     position: relative;
     display: block;
+    flex: 1 1 auto;
     height: 0.4rem;
     overflow: hidden;
     border: 1px solid var(--margin-hairline, rgba(242, 211, 157, 0.3));

@@ -7,6 +7,10 @@ import { getSceneSpriteSheetUrls } from './ui/sprites';
 import { getElementSceneArtUrls } from '../components/elementSceneArt';
 import { getRealmRoomArtUrls } from '../components/realmRoomArt';
 import { getRelicArtUrls } from './ui/relics/relicArt';
+import { getWareArtUrls } from './ui/wares/wareArt';
+import { getResidentArtUrls } from './ui/residents/residentArt';
+import { getBossEmblemUrls } from './ui/emblems/emblemArt';
+import { getRealmDoorArtUrls } from './ui/doors/doorArt';
 import { offerSceneImage } from '../components/sceneBitmaps';
 
 type IdleWindow = Window &
@@ -165,18 +169,27 @@ const loadAndDecodeRasterQueue = async (urls: readonly string[], workers: number
 };
 
 /** The gameplay scene's backdrops, light layers and sprite strips, loaded, decoded and held (not the boot's 250ms glance). */
+/**
+ * The scene step's rasters: with the chemistry paintings this device will draw (the room paints them on its canvas
+ * mid-run), and the painted travel doors (`doorArt.ts`), which open after a floor clear.
+ */
+export const getSceneRasterUrls = (): string[] => [...getUiArtRows().map((row) => row.assetUrl), ...getSceneSpriteSheetUrls(), ...getElementSceneArtUrls(), ...getRealmRoomArtUrls(), ...getRealmDoorArtUrls()];
+
 export const preloadUiRasterImagesFully = async (timeoutMs = 6000): Promise<void> => {
-    // With the chemistry paintings this device will draw: the room paints them on its canvas mid-run.
-    const urls = [...getUiArtRows().map((row) => row.assetUrl), ...getSceneSpriteSheetUrls(), ...getElementSceneArtUrls(), ...getRealmRoomArtUrls()];
-    await loadAndDecodeRasterQueue(urls, 4, timeoutMs);
+    await loadAndDecodeRasterQueue(getSceneRasterUrls(), 4, timeoutMs);
 };
 
 /**
- * The store stop's relic paintings (ST-7, `relicArt.ts`): 21 files of a few KB, loaded and decoded on two workers of
- * their own beside the scene's, so they never queue behind its large room plates and land long before the board.
+ * The run's small paintings: the store stop's relics and tools (ST-7, `relicArt.ts`, `wareArt.ts`), the floor residents
+ * (`residentArt.ts`) and the act bosses' emblems (`emblemArt.ts`). Files of a few KB, loaded and
+ * decoded on two workers of their own beside the scene's, so they never queue behind its large room plates and land
+ * long before the board.
  */
+/** The small paintings `preloadRelicArtImages` holds, in the order its workers ask for them. */
+export const getRunPaintingUrls = (): string[] => [...getRelicArtUrls(), ...getWareArtUrls(), ...getResidentArtUrls(), ...getBossEmblemUrls()];
+
 export const preloadRelicArtImages = async (timeoutMs = 6000): Promise<void> => {
-    await loadAndDecodeRasterQueue(getRelicArtUrls(), 2, timeoutMs);
+    await loadAndDecodeRasterQueue(getRunPaintingUrls(), 2, timeoutMs);
 };
 
 export const preloadModePosterRasterImages = (): Promise<void> => {

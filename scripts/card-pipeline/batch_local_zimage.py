@@ -120,6 +120,7 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--cpu-offload", action="store_true", help="Force enable_model_cpu_offload (default below 23.5 GB free VRAM).")
     p.add_argument("--no-cpu-offload", action="store_true", help="Keep every component resident on the GPU (32 GB+ cards).")
     p.add_argument("--dry-run", action="store_true", help="Print the plan; do not import torch.")
+    p.add_argument("--skip-existing", action="store_true", help="Keep takes already on disk (resume an interrupted batch).")
     return p.parse_args()
 
 
@@ -185,6 +186,9 @@ def main() -> None:
         for take in range(e["candidates"]):
             seed = e["seed"] + take
             target = out_dir / f"{e['id']}-c{take + 1:02d}.png"
+            if args.skip_existing and target.exists():
+                paths.append(str(target))
+                continue
             t1 = time.time()
             image = pipe(
                 prompt=e["prompt"],

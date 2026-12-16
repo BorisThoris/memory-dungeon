@@ -17,3 +17,9 @@
 /* Wherever the resident shares the dock (phone, and a tablet held upright from 2026-10-16, where "A hoarding
    rat" lost its end), the name takes two short lines rather than losing its end ("An off-duty gu…"). */
 @media (max-width: 900px) { .name { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; white-space: normal; font-size: 0.875rem; line-height: 1.15; } }
+/* A painted resident (`residentArt.ts`): a round medallion, a little larger than the line drawing, that idles with a slow sway. */
+.portrait[data-art='painted'] { flex-basis: 2.6rem; width: 2.6rem; height: 2.6rem; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 1px #d9b26a90, 0 0.2rem 0.6rem #000a; animation: residentIdle 5.5s ease-in-out infinite; transform-origin: 50% 90%; }
+@keyframes residentIdle { 0%, 100% { transform: rotate(-2.5deg) translateY(0); } 50% { transform: rotate(2.5deg) translateY(-1px); } }
+@media (max-width: 900px) { .portrait[data-art='painted'] { flex-basis: 2.1rem; width: 2.1rem; height: 2.1rem; } }
+@media (prefers-reduced-motion: reduce) { .portrait[data-art='painted'] { animation: none; } }
+:global([data-reduce-motion='true']) .portrait[data-art='painted'] { animation: none; }

@@ -289,6 +289,18 @@ describe('preloadStartupCriticalAssets', () => {
         });
     });
 
+    it('holds the authored paintings in the run preload: doors in the scene step, emblems and residents with the relics', async () => {
+        const { getRunPaintingUrls, getSceneRasterUrls } = await import('./preloadStartupAssets');
+        const { getRealmDoorArtUrls } = await import('./ui/doors/doorArt');
+        const { getBossEmblemUrls } = await import('./ui/emblems/emblemArt');
+        const { getResidentArtUrls } = await import('./ui/residents/residentArt');
+        expect(getRealmDoorArtUrls()).toHaveLength(10);
+        const scene = getSceneRasterUrls();
+        for (const url of getRealmDoorArtUrls()) expect(scene).toContain(url);
+        const paintings = getRunPaintingUrls();
+        for (const url of [...getBossEmblemUrls(), ...getResidentArtUrls()]) expect(paintings).toContain(url);
+    });
+
     it('counts a queued scene raster unfinished until it lands or fails, a timed-out one included', async () => {
         // Images that wait to be told: the run preload's workers move on from one only by its timeout.
         const held: Array<{ url: string; image: { onload: (() => void) | null; onerror: (() => void) | null } }> = [];
@@ -302,9 +314,12 @@ describe('preloadStartupCriticalAssets', () => {
         }
         vi.stubGlobal('Image', HeldImage);
         Object.defineProperty(window, 'Image', { configurable: true, value: HeldImage });
-        const { preloadRelicArtImages, unfinishedSceneRasterUrls } = await import('./preloadStartupAssets');
+        const { getRunPaintingUrls, preloadRelicArtImages, unfinishedSceneRasterUrls } = await import('./preloadStartupAssets');
         const { getRelicArtUrls } = await import('./ui/relics/relicArt');
-        const urls = getRelicArtUrls();
+        const { getWareArtUrls } = await import('./ui/wares/wareArt');
+        const urls = getRunPaintingUrls();
+        // The relics' and the store tools' paintings are among them (batch A of the authored-assets plan).
+        for (const url of [...getRelicArtUrls(), ...getWareArtUrls()]) expect(urls).toContain(url);
         expect(urls.length).toBeGreaterThan(3);
 
         const done = preloadRelicArtImages(5);

@@ -4,8 +4,20 @@ import { createNewRun } from '../../shared/game';
 import { FLOOR_CURIOS } from '../../shared/floor-curio-rules';
 import { greetFloorCurio } from '../../shared/floor-curio-greeting-rules';
 import FloorResident from './FloorResident';
+import { getResidentArtUrls, residentArtUrl } from '../assets/ui/residents/residentArt';
+import { getRunPaintingUrls } from '../assets/preloadStartupAssets';
 
 describe('visible floor residents', () => {
+    it.each(FLOOR_CURIOS)('paints $name as a medallion that the run preloads', curio => {
+        const run = { ...createNewRun(0, { runSeed: 4242 }), status: 'playing' as const, floorCurioId: curio.id, floorCurioGreeted: false };
+        const { container } = render(<FloorResident onGreet={vi.fn()} run={run} />);
+        const portrait = container.querySelector('img[data-art="painted"]');
+        expect(portrait?.getAttribute('src')).toBe(residentArtUrl(curio.id));
+        expect(getRunPaintingUrls()).toContain(residentArtUrl(curio.id));
+    });
+    it('has a painting for every resident and no stray one', () => {
+        expect(getResidentArtUrls()).toHaveLength(FLOOR_CURIOS.length);
+    });
     it.each(FLOOR_CURIOS)('shows $name, its reply and reward after a single greeting', curio => {
         const run = { ...createNewRun(0, { runSeed: 4242 }), status: 'playing' as const, floorCurioId: curio.id, floorCurioGreeted: false };
         const onGreet = vi.fn();

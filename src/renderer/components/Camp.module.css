@@ -17,6 +17,8 @@
 .cardHead { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
 .cardHead h4 { margin: 0; font-weight: 500; font-size: 1.05rem; }
 .ware { width: 2rem; height: 2rem; flex: 0 0 auto; }
+/* A painted ware (`wareArt.ts`): the object on its slate ground, framed like a small relic. */
+.ware[data-art='painted'] { width: 2.6rem; height: 2.6rem; object-fit: cover; border: 1px solid #c9a24a80; border-radius: 0.3rem; box-shadow: 0 0.15rem 0.5rem #00000070; }
 .rank { display: flex; align-items: center; gap: 0.2rem; margin-left: auto; }
 .rank i { display: block; width: 0.45rem; height: 0.45rem; background: #3e4652; border: 1px solid #818997; border-radius: 50%; }
 .rank i[data-filled='true'] { background: #ffcf71; border-color: #ffcf71; box-shadow: 0 0 8px #ffcf7140; }

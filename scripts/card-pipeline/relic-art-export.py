@@ -36,12 +36,17 @@ def main() -> None:
     picks = json.loads(args.picks.read_text(encoding="utf-8"))
     for entry in entries:
         take = picks.get(entry["id"])
+        # A pick is "c01", or {"take": "c01", "crop": 0.04} for a tall object the default crop would cut.
+        crop = args.crop
+        if isinstance(take, dict):
+            crop = float(take.get("crop", crop))
+            take = take.get("take")
         if not take:
             raise SystemExit(f"No pick for {entry['id']} in {args.picks}")
         source = args.batch / f"{entry['id']}-{take}.png"
         image = Image.open(source).convert("RGB")
         width, height = image.size
-        margin_x, margin_y = int(width * args.crop), int(height * args.crop)
+        margin_x, margin_y = int(width * crop), int(height * crop)
         image = image.crop((margin_x, margin_y, width - margin_x, height - margin_y)).resize((args.size, args.size), Image.LANCZOS)
         target = ROOT / entry["target"]
         target.parent.mkdir(parents=True, exist_ok=True)

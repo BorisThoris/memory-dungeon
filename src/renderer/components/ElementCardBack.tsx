@@ -9,9 +9,11 @@ import { installCardBackInk } from './cardBackInk';
 import { ELEMENT_CARD_BACK_BASE, ELEMENT_CARD_BACK_RUNE_INK } from './elementCardBackPalette';
 import { carveInkGlyph } from '../ui/inkGlyphCanvas';
 import { ELEMENT_RUNE_PATHS } from '../ui/inkGlyphPaths';
+import { getElementBackPlateImage, subscribeTextureImageUpdates } from './tileTextures';
 
 /** Clean card bodies and a persistent rune. Fire, water, ice and growth move
- * through the shared particle pool, never as painted-on effects. */
+ * through the shared particle pool, never as painted-on effects. The body is a quiet painted plate of the element's
+ * material (`card-back-element-*.webp`), its mean held on the body colour, under the rune and the ink. */
 const W = 320;
 const H = Math.round(W * (CARD_PLANE_HEIGHT / CARD_PLANE_WIDTH));
 const INSET = 10;
@@ -36,6 +38,10 @@ const paintElement = (canvas: HTMLCanvasElement, suit: TileSuit): void => {
     clipCard(ctx);
     ctx.fillStyle = BASE[suit];
     ctx.fillRect(0, 0, W, H);
+    // The element's painted material (batch I of the authored-assets plan): a quiet plate whose mean stays on the
+    // body colour, so the rune and the ink on top read as before. Until it has decoded, the flat body stands in.
+    const plate = getElementBackPlateImage(suit);
+    if (plate) ctx.drawImage(plate, 0, 0, W, H);
     // Darken the edge a little so the card keeps its shape on the board.
     const v = ctx.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.35, W / 2, H / 2, Math.max(W, H) * 0.7);
     v.addColorStop(0, 'rgba(0, 0, 0, 0)');
@@ -91,6 +97,22 @@ const paintEmpowered = (canvas: HTMLCanvasElement, suit: TileSuit): void => {
 const GLOW_SPILL = 1.12;
 
 const textureCache = new Map<string, CanvasTexture>();
+/** The backs painted before their plate had decoded: repainted once it lands, in place, so every card keeps its texture. */
+const flatBacks = new Map<TileSuit, CanvasTexture>();
+let plateWatch: (() => void) | null = null;
+
+const repaintFlatBacks = (): void => {
+    for (const [suit, texture] of flatBacks) {
+        if (!getElementBackPlateImage(suit)) continue;
+        paintElement(texture.image as HTMLCanvasElement, suit);
+        texture.needsUpdate = true;
+        flatBacks.delete(suit);
+    }
+    if (flatBacks.size === 0 && plateWatch) {
+        plateWatch();
+        plateWatch = null;
+    }
+};
 
 // eslint-disable-next-line react-refresh/only-export-components -- Atlas LOD reuses the original card back.
 export const elementTexture = (suit: TileSuit, empowered: boolean): CanvasTexture => {
@@ -103,6 +125,10 @@ export const elementTexture = (suit: TileSuit, empowered: boolean): CanvasTextur
     if (empowered) paintEmpowered(canvas, suit);
     else paintElement(canvas, suit);
     const texture = new CanvasTexture(canvas);
+    if (!empowered && !getElementBackPlateImage(suit)) {
+        flatBacks.set(suit, texture);
+        plateWatch ??= subscribeTextureImageUpdates(repaintFlatBacks);
+    }
     texture.colorSpace = SRGBColorSpace;
     // Mipmapped: a tilted or distant card shrinks this, and without mips it shimmers.
     texture.minFilter = LinearMipmapLinearFilter;

@@ -1,12 +1,13 @@
 import { plural, tr } from '../../shared/i18n';
 import type { RunState } from '../../shared/contracts';
 import { descentMapFor } from './descentMapModel';
+import { actBossEmblemUrl } from '../assets/ui/emblems/emblemArt';
 import styles from './DescentMap.module.css';
 
 /**
  * The Descent's road on the pause sheet (`descentMapModel.ts`): one bar per act, as long as the act,
  * filled as far as the run has cleared it, with the act's floors and the boss at its end; under it
- * where the run stands and what it is walking toward.
+ * where the run stands and what it is walking toward. Each boss's emblem (`emblemArt.ts`) stands at its act's end.
  */
 export const DescentMap = ({ run }: { run: Pick<RunState, 'board' | 'stats'> & Partial<Pick<RunState, 'runRulesVersion'>> }) => {
     const map = descentMapFor(run);
@@ -21,8 +22,13 @@ export const DescentMap = ({ run }: { run: Pick<RunState, 'board' | 'stats'> & P
                         key={act.id}
                         style={{ flexGrow: act.lastLevel - act.firstLevel + 1 }}
                     >
-                        <span aria-hidden="true" className={styles.bar}>
-                            <span className={styles.fill} style={{ width: `${Math.round(act.cleared * 100)}%` }} />
+                        <span aria-hidden="true" className={styles.road}>
+                            <span className={styles.bar}>
+                                <span className={styles.fill} style={{ width: `${Math.round(act.cleared * 100)}%` }} />
+                            </span>
+                            {act.bossName && actBossEmblemUrl(act.id) ? (
+                                <img alt="" className={styles.emblem} data-testid={`descent-map-emblem-${act.id}`} decoding="async" draggable={false} src={actBossEmblemUrl(act.id) ?? undefined} />
+                            ) : null}
                         </span>
                         <span className={styles.title}>{act.title}</span>
                         <span className={styles.floors}>

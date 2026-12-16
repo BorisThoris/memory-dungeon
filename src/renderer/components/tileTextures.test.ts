@@ -62,7 +62,11 @@ describe('tileTextures layout', () => {
             'cardBackNormal',
             'edge',
             'panelRoughness',
-            'edgeRoughness'
+            'edgeRoughness',
+            'elementBackEmber',
+            'elementBackTide',
+            'elementBackMoss',
+            'elementBackBone'
         ]);
     });
 

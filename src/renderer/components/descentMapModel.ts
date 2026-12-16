@@ -61,3 +61,7 @@ export const descentMapFor = (run: Pick<RunState, 'board' | 'stats'> & Partial<P
         next: { name: ahead.name, floorsAway: Math.max(0, arrivesOn - floor) }
     };
 };
+
+/** The act whose boss the run walks toward (the doors before it wear that boss's emblem); null past the Warden. */
+export const nextBossActFor = (run: Pick<RunState, 'board' | 'stats'> & Partial<Pick<RunState, 'runRulesVersion'>>): DescentActId | null =>
+    descentMapFor(run).acts.find((act) => act.state !== 'cleared' && act.bossName !== null)?.id ?? null;

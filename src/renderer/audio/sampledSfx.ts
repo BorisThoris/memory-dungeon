@@ -54,7 +54,17 @@ export const SFX_SAMPLE_KEYS = [
     'drop-uncommon',
     'drop-rare',
     'drop-epic',
-    'drop-legendary'
+    'drop-legendary',
+    // Authored cues (2026-12-16, local ACE-Step): the deep game's boss beats, a relic firing, the study tick.
+    'keeper-swap',
+    'cartographer-turn',
+    'spiral-seal',
+    'dread-climb',
+    'relic-fire',
+    'study-tick',
+    // Owner's call (the plan: whether the store stop and a boss floor get a sting): `useAuthoredStings.ts`.
+    'store-open',
+    'boss-intro'
 ] as const satisfies readonly SfxSampleKey[];
 
 export const MATCH_TIER_SAMPLE_KEYS = [

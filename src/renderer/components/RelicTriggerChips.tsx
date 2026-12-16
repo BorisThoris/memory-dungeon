@@ -6,6 +6,7 @@ import {
     relicTriggerFeedback,
     type RelicTriggerFeedbackItem
 } from '../gameplay/relicTriggerFeedbackModel';
+import { playRelicFireSfx } from '../audio/gameSfx';
 import { publishItemEffects, relicTriggerItemEffect, type ItemEffect } from './itemEffects';
 import styles from './RelicTriggerChips.module.css';
 
@@ -24,10 +25,13 @@ const RELIC_CHIPS_NARROW_QUERY = '(max-width: 599px)';
 
 export const RelicTriggerChips = ({
     run,
-    reduceMotion
+    reduceMotion,
+    sfxGain = 0
 }: {
     run: Pick<RunState, 'relicTriggers' | 'board' | 'runSeed'>;
     reduceMotion: boolean;
+    /** The settings' effects gain: a batch of new triggers rings one chime (`playRelicFireSfx`). */
+    sfxGain?: number;
 }) => {
     // What has been read from the log, adjusted while rendering when the run changes (React's
     // "adjusting state when a prop changes"): on mount and for a different run, what is already in the
@@ -48,9 +52,17 @@ export const RelicTriggerChips = ({
     // The ring on the cards: published once per batch of new triggers.
     const fresh = read.fresh;
     const freshRunSeed = read.runSeed;
+    // The chime reads the gain through a ref, so a volume change does not ring the last batch again.
+    const sfxGainRef = useRef(sfxGain);
+    useLayoutEffect(() => {
+        sfxGainRef.current = sfxGain;
+    }, [sfxGain]);
     useEffect(() => {
         const effects = fresh.map((item) => relicTriggerItemEffect(item, freshRunSeed)).filter((effect): effect is ItemEffect => effect != null);
         publishItemEffects(effects);
+        if (fresh.length === 0) return;
+        const beat = fresh.some((item) => item.beat === 'big') ? 'big' : fresh.some((item) => item.beat === 'medium') ? 'medium' : 'small';
+        playRelicFireSfx(sfxGainRef.current, beat);
     }, [fresh, freshRunSeed]);
 
     // Each chip leaves on its own clock.

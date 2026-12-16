@@ -8,6 +8,8 @@ import { acquireToolbarRovingPause } from '../a11y/toolbarRoving';
 import { REALM_TRAVEL_COPY } from '../copy/realmCopy';
 import { useModalFocusTrap } from '../hooks/useModalFocusTrap';
 import { RealmSigil } from '../ui/inkGlyphs';
+import { realmDoorArt, type RealmDoorArt } from '../assets/ui/doors/doorArt';
+import { realmDoorDrift } from './realmDoorDrift';
 import styles from './RealmTravel.module.css';
 
 interface RealmTravelProps {
@@ -24,7 +26,29 @@ interface RealmTravelProps {
     /** Before an act boss (`boss-reward-rules.ts`): what the boss gives behind each door, and the heading that says so. */
     bossReward?: (door: RealmDoor) => string;
     heading?: { title: string; subtitle: string };
+    /** Low graphics quality: half the motes drifting through a painted door (`realmDoorDrift.ts`). */
+    lean?: boolean;
+    /** A painted emblem beside the heading (before an act boss: the boss's, `emblemArt.ts`). */
+    emblem?: string | null;
 }
+
+/** How bright a painted door's light rests: an attuned realm's door burns warmer (hover lifts any door to full). */
+const doorGlowRest = (attunement: number): number => Math.min(0.9, 0.55 + 0.1 * Math.max(0, attunement));
+
+/**
+ * One realm's painted doorway (`doorArt.ts`): the dark base, its light as an additive glow that breathes, and the realm's
+ * material drifting through the opening (`realmDoorDrift.ts`). A confluence door shows two, split down the middle.
+ */
+const PaintedDoorPane = ({ art, depth, lean, realm, severity, still }: { art: RealmDoorArt; depth: number; lean: boolean; realm: RealmId; severity: RealmDoor['severity']; still: boolean }): ReactElement => (
+    <span className={styles.pane} data-realm={realm} data-testid="door-painting" style={{ '--door-base': `url("${art.base}")`, '--door-glow': `url("${art.glow}")` } as CSSProperties}>
+        <span className={styles.glow} />
+        <span className={styles.drift}>
+            {realmDoorDrift({ realm, severity, depth, lean, still }).map((mote, index) => (
+                <i key={index} style={{ '--x': mote.x, '--delay': `${mote.delay.toFixed(2)}s`, '--pass': `${mote.duration.toFixed(2)}s`, '--size': `${mote.size.toFixed(1)}px`, '--sway': mote.sway.toFixed(2) } as CSSProperties} />
+            ))}
+        </span>
+    </span>
+);
 
 /**
  * The travel doors (`realm-rules.ts`), after every floor clear and the store stop when there is
@@ -36,7 +60,7 @@ interface RealmTravelProps {
  * Escape: a floor has to be somewhere, and Escape picking a door for the player would be a door
  * they did not choose.
  */
-const RealmTravel = ({ attunement, doors, endedIn, floorsIn, onChoose, summary, reduceMotion = false, bossReward, heading }: RealmTravelProps): ReactElement => {
+const RealmTravel = ({ attunement, doors, endedIn, floorsIn, onChoose, summary, reduceMotion = false, bossReward, heading, lean = false, emblem = null }: RealmTravelProps): ReactElement => {
     const rootRef = useRef<HTMLDivElement | null>(null);
     const firstRef = useRef<HTMLButtonElement | null>(null);
     const titleId = useId();
@@ -58,6 +82,7 @@ const RealmTravel = ({ attunement, doors, endedIn, floorsIn, onChoose, summary, 
         >
             {summary}
             <div className={styles.head}>
+                {emblem ? <img alt="" aria-hidden="true" className={styles.emblem} data-testid="realm-travel-emblem" decoding="async" draggable={false} src={emblem} /> : null}
                 <h2 className={styles.title} id={titleId}>
                     {heading?.title ?? REALM_TRAVEL_COPY.title}
                 </h2>
@@ -69,6 +94,8 @@ const RealmTravel = ({ attunement, doors, endedIn, floorsIn, onChoose, summary, 
                 {doors.map((door, index) => {
                     const realm = REALMS[door.realmId];
                     const been = floorsIn[door.realmId] ?? 0;
+                    const panes = (door.confluence ? [door.realmId, door.confluence] : [door.realmId]).map((paneRealm) => ({ realm: paneRealm, art: realmDoorArt(paneRealm) }));
+                    const painted = panes.every((pane) => pane.art !== null);
                     return (
                         <button
                             aria-label={REALM_TRAVEL_COPY.choose(door)}
@@ -85,14 +112,24 @@ const RealmTravel = ({ attunement, doors, endedIn, floorsIn, onChoose, summary, 
                             style={{ '--realm-color': realm.color, '--door-index': index, '--second-color': REALMS[door.confluence ?? door.realmId].color } as CSSProperties}
                             type="button"
                         >
-                            <span aria-hidden="true" className={styles.arch} data-confluence={door.confluence ? 'true' : undefined}>
-                                <span className={styles.sigil}><RealmSigil live={!reduceMotion} realm={door.realmId} /></span>
-                                {door.confluence ? (
-                                    <span className={styles.sigil} style={{ '--realm-color': REALMS[door.confluence].color } as CSSProperties}>
-                                        <RealmSigil live={!reduceMotion} realm={door.confluence} />
-                                    </span>
-                                ) : null}
-                            </span>
+                            {painted ? (
+                                <span aria-hidden="true" className={styles.arch} data-art="painted" data-confluence={door.confluence ? 'true' : undefined}
+                                    style={{ '--glow-rest': doorGlowRest(attunement[door.realmId] ?? 0) } as CSSProperties}>
+                                    {panes.map(({ realm: paneRealm, art }) => art ? (
+                                        <PaintedDoorPane art={art} depth={attunement[paneRealm] ?? 0} key={paneRealm} lean={lean}
+                                            realm={paneRealm} severity={door.severity} still={reduceMotion} />
+                                    ) : null)}
+                                </span>
+                            ) : (
+                                <span aria-hidden="true" className={styles.arch} data-confluence={door.confluence ? 'true' : undefined}>
+                                    <span className={styles.sigil}><RealmSigil live={!reduceMotion} realm={door.realmId} /></span>
+                                    {door.confluence ? (
+                                        <span className={styles.sigil} style={{ '--realm-color': REALMS[door.confluence].color } as CSSProperties}>
+                                            <RealmSigil live={!reduceMotion} realm={door.confluence} />
+                                        </span>
+                                    ) : null}
+                                </span>
+                            )}
                             <span className={styles.kicker}>{REALM_TRAVEL_COPY.doorKicker(door, endedIn)}</span>
                             <span className={styles.place}>{REALM_TRAVEL_COPY.placeLine(door)}</span>
                             {REALM_TRAVEL_COPY.attunedLine(attunement[door.realmId] ?? 0) ? (
