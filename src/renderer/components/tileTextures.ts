@@ -8,13 +8,17 @@ import {
     SRGBColorSpace,
     Texture
 } from 'three';
-import type { GraphicsQualityPreset, Tile } from '../../shared/contracts';
+import type { GraphicsQualityPreset, Tile, TileSuit } from '../../shared/contracts';
 import { elementTexture } from './ElementCardBack';
 import { cardStatusMark } from './realmTileMarkKey';
 import { paintCardStatus } from './cardStatusPaint';
 import { RENDERER_THEME } from '../styles/theme';
 import referenceBackTextureUrl from '../assets/textures/cards/card-back-painted.webp';
 import cardBackGlowTextureUrl from '../assets/textures/cards/card-back-glow-runes.webp';
+import elementBackEmberUrl from '../assets/textures/cards/card-back-element-ember.webp';
+import elementBackTideUrl from '../assets/textures/cards/card-back-element-tide.webp';
+import elementBackMossUrl from '../assets/textures/cards/card-back-element-moss.webp';
+import elementBackBoneUrl from '../assets/textures/cards/card-back-element-bone.webp';
 import cardBackSpinTextureUrl from '../assets/textures/cards/card-back-spin.webp';
 import cardFaceGlowTextureUrl from '../assets/textures/cards/card-face-glow.webp';
 import cardBackNormalTextureUrl from '../assets/textures/cards/back-normal.webp';
@@ -313,7 +317,12 @@ const textureImageUrls = {
     cardBackNormal: cardBackNormalTextureUrl,
     edge: edgeTextureUrl,
     panelRoughness: panelRoughnessTextureUrl,
-    edgeRoughness: edgeRoughnessTextureUrl
+    edgeRoughness: edgeRoughnessTextureUrl,
+    /** The element backs' painted plates (`ElementCardBack.tsx`, batch I of the authored-assets plan), under the rune and the ink. */
+    elementBackEmber: elementBackEmberUrl,
+    elementBackTide: elementBackTideUrl,
+    elementBackMoss: elementBackMossUrl,
+    elementBackBone: elementBackBoneUrl
 } as const;
 
 type TextureImageId = keyof typeof textureImageUrls;
@@ -328,8 +337,19 @@ export const TILE_TEXTURE_IMAGE_IDS = [
     'cardBackNormal',
     'edge',
     'panelRoughness',
-    'edgeRoughness'
+    'edgeRoughness',
+    'elementBackEmber',
+    'elementBackTide',
+    'elementBackMoss',
+    'elementBackBone'
 ] as const satisfies readonly TextureImageId[];
+
+const ELEMENT_BACK_PLATE_IDS = {
+    ember: 'elementBackEmber',
+    tide: 'elementBackTide',
+    moss: 'elementBackMoss',
+    bone: 'elementBackBone'
+} as const satisfies Record<TileSuit, TextureImageId>;
 
 const invalidateCachesAfterImageLoad = (id: TextureImageId): void => {
     if (id === 'cardReference') {
@@ -1734,6 +1754,9 @@ export const getCardFaceStaticTexture = (): CanvasTexture | null =>
 subscribeCardIllustrationImageReady(() => {
     scheduleOverlayRedrawForNewIllustration();
 });
+
+/** An element back's painted plate once it has decoded (it loads with the tile textures); null until then. */
+export const getElementBackPlateImage = (suit: TileSuit): HTMLImageElement | null => getTextureImage(ELEMENT_BACK_PLATE_IDS[suit]);
 
 export const subscribeTextureImageUpdates = (listener: () => void): (() => void) => {
     textureImageUpdateListeners.add(listener);

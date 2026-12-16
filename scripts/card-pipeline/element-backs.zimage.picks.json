@@ -1,0 +1,12 @@
+{
+  "card-back-element-ember": "c01",
+  "card-back-element-tide": "c03",
+  "card-back-element-moss": "c03",
+  "card-back-element-bone": "c03",
+  "measured": {
+    "ember": "#281b18",
+    "tide": "#152734",
+    "moss": "#1b291e",
+    "bone": "#34444c"
+  }
+}
