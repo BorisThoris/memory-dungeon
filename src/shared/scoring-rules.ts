@@ -133,7 +133,6 @@ export const tilesArePairMatch = (a: Tile, b: Tile): boolean => {
     return false;
 };
 
-/** Effective delay after two tiles are flipped (0 if immediate match). */
 /**
  * How long a miss waits when the player holds a tool that works on it.
  *
@@ -145,14 +144,37 @@ export const tilesArePairMatch = (a: Tile, b: Tile): boolean => {
  */
 export const MISS_DECISION_HOLD_MS = 2400;
 
-const missDecisionToolAvailable = (run: RunState): boolean =>
+/** True while a tool that works on a face-up miss (the Gambit's third card, or Undo) is in hand. */
+export const missDecisionToolAvailable = (run: Pick<RunState, 'gambitAvailableThisFloor' | 'gambitThirdFlipUsed' | 'undoUsesThisFloor'>): boolean =>
     (Boolean(run.gambitAvailableThisFloor) && !run.gambitThirdFlipUsed) || Number(run.undoUsesThisFloor) > 0;
 
+/**
+ * Wait for me on a miss (2026-12-16, Steam's "Playable at Your Own Pace"). With `RunState.waitOnMiss` on
+ * (the setting, or a Calm run), a miss made while the Gambit or Undo is in hand does not resolve on a clock:
+ * `computeFlipResolveDelayMs` gives no delay (null), the turn stays `resolving` with
+ * `timerState.resolveRemainingMs` null, and it goes on only when the player acts - plays the Gambit or Undo,
+ * taps a missed card, or presses Go on. Pause, suspend and restore keep it held, since a null resolve
+ * schedules nothing.
+ */
+export const isMissHeldForPlayer = (run: RunState): boolean => {
+    if (run.status !== 'resolving' || run.waitOnMiss !== true || !run.board) {
+        return false;
+    }
+    if (run.board.flippedTileIds.length !== 2 || run.timerState?.resolveRemainingMs != null) {
+        return false;
+    }
+    return missDecisionToolAvailable(run);
+};
+
+/**
+ * Effective delay after two tiles are flipped (0 if immediate match). Null when the miss waits for the
+ * player (`isMissHeldForPlayer`): there is no clock to run.
+ */
 export const computeFlipResolveDelayMs = (
     run: RunState,
     flippedTileIds: string[],
     opts: { resolveDelayMultiplier: number; echoFeedbackEnabled: boolean }
-): number => {
+): number | null => {
     if (!Array.isArray(flippedTileIds) || flippedTileIds.length !== 2 || !run.board) {
         return 0;
     }
@@ -170,6 +192,9 @@ export const computeFlipResolveDelayMs = (
         ms += ECHO_EXTRA_RESOLVE_MS;
     }
     if (missDecisionToolAvailable(run)) {
+        if (run.waitOnMiss === true) {
+            return null;
+        }
         ms = Math.max(ms, MISS_DECISION_HOLD_MS * opts.resolveDelayMultiplier);
     }
     return ms;

@@ -10,6 +10,7 @@ import {
     getMemorizeDurationForRun,
     getMemorizePerTileBudget,
     getPresentationMutatorMatchPenalty,
+    isMissHeldForPlayer,
     MISS_DECISION_HOLD_MS,
     tilesArePairMatch
 } from './scoring-rules';
@@ -94,6 +95,30 @@ describe('scoring-rules', () => {
                 })
             ).toBe(MISS_DECISION_HOLD_MS * 2);
         }
+        // Wait for me on a miss: with a tool in hand there is no clock at all, and the held turn reads as held.
+        for (const withTool of [{ gambitAvailableThisFloor: true, gambitThirdFlipUsed: false }, { undoUsesThisFloor: 1 }]) {
+            const waiting = { ...mismatched, ...withTool, waitOnMiss: true };
+            expect(
+                computeFlipResolveDelayMs(waiting, ['first', 'second'], { resolveDelayMultiplier: 1, echoFeedbackEnabled: true })
+            ).toBeNull();
+            const held = {
+                ...waiting,
+                status: 'resolving' as const,
+                board: { ...waiting.board!, flippedTileIds: ['first', 'second'] },
+                timerState: { ...waiting.timerState, resolveRemainingMs: null }
+            };
+            expect(isMissHeldForPlayer(held)).toBe(true);
+            // A running clock, or the option off, is not a held miss.
+            expect(isMissHeldForPlayer({ ...held, timerState: { ...held.timerState, resolveRemainingMs: 500 } })).toBe(false);
+            expect(isMissHeldForPlayer({ ...held, waitOnMiss: false })).toBe(false);
+        }
+        // With nothing in hand the option changes nothing: the miss resolves on the plain clock.
+        expect(
+            computeFlipResolveDelayMs({ ...mismatched, waitOnMiss: true }, ['first', 'second'], {
+                resolveDelayMultiplier: 2,
+                echoFeedbackEnabled: true
+            })
+        ).toBe(MATCH_DELAY_MS * 2 + 380);
     });
 
     it('returns no resolve delay for malformed flipped tile ids', () => {

@@ -480,6 +480,12 @@ export interface Settings {
     vibration?: boolean;
     /** The reading prose (Codex entries, Settings notes) one step up, apart from UI Scale (2026-11-17). */
     largerText?: boolean;
+    /**
+     * Wait for me on a miss (2026-12-16): while a Gambit or Undo is in hand, a miss waits for the
+     * player instead of the timed hold (`RunState.waitOnMiss`). Missing reads as off; a Calm run
+     * waits whatever this says.
+     */
+    waitOnMiss?: boolean;
     /** The keyboard's rebindable actions (`key-bindings.ts`); missing reads as the defaults. */
     keyBindings?: KeyBindings;
 }
@@ -1036,6 +1042,13 @@ export interface RunState {
     /** Copied from settings at run start for resolve timing. */
     resolveDelayMultiplier: number;
     echoFeedbackEnabled: boolean;
+    /**
+     * Wait for me on a miss (2026-12-16, Steam's "Playable at Your Own Pace"): while a Gambit or Undo
+     * is in hand, a miss stays face up until the player acts instead of resolving on a clock
+     * (`isMissHeldForPlayer` in `scoring-rules.ts`). On from the setting `waitOnMiss` or a Calm
+     * run; missing reads as off.
+     */
+    waitOnMiss?: boolean;
     /** Started from Wild / Joker menu (restart routing). */
     wildMenuRun: boolean;
     /** GP-O04: shuffle used this floor (for scholar-style bonus). */

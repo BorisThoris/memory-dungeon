@@ -661,6 +661,12 @@ const SettingsScreen = ({ presentation = 'page' }: SettingsScreenProps) => {
                                                         onChange={(next) => patchSettings('largerText', next)}
                                                     />
                                                     <ToggleRow
+                                                        checked={draft.waitOnMiss === true}
+                                                        hint={SETTINGS_HINTS.waitOnMiss}
+                                                        label={tr.s("Wait for me on a miss")}
+                                                        onChange={(next) => patchSettings('waitOnMiss', next)}
+                                                    />
+                                                    <ToggleRow
                                                         checked={draft.tileFocusAssist}
                                                         hint={SETTINGS_HINTS.tileFocusAssistRepeat}
                                                         label={tr.s("Board Focus Assist")}

@@ -64,6 +64,7 @@ export const DEFAULT_SETTINGS: Settings = {
     highContrast: false,
     vibration: true,
     largerText: false,
+    waitOnMiss: false,
     keyBindings: DEFAULT_KEY_BINDINGS
 };
 
@@ -440,6 +441,7 @@ export const settingsBoundarySchema = z.object({
     highContrast: z.unknown().optional(),
     vibration: z.unknown().optional(),
     largerText: z.unknown().optional(),
+    waitOnMiss: z.unknown().optional(),
     keyBindings: z.unknown().optional()
 });
 
@@ -576,6 +578,7 @@ const normalizeSettings = (input?: SettingsBoundary | Partial<Settings>): Settin
         highContrast: typeof source.highContrast === 'boolean' ? source.highContrast : false,
         vibration: typeof source.vibration === 'boolean' ? source.vibration : true,
         largerText: typeof source.largerText === 'boolean' ? source.largerText : false,
+        waitOnMiss: typeof source.waitOnMiss === 'boolean' ? source.waitOnMiss : false,
         keyBindings: normalizeKeyBindings(source.keyBindings)
     };
 };
