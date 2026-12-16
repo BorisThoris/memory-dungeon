@@ -403,6 +403,29 @@
     outline-offset: 2px;
 }
 
+/*
+ * On a phone the board's top row starts right under the HUD, so a strip there sat on the missed cards
+ * (`e2e/tools-usable.spec.ts`, 390x844). It stands on the dock instead, one line high: the kicker and Go on.
+ * The longer line stays in the status region for a screen reader.
+ */
+@media (max-width: 600px) {
+    .missHeldPrompt {
+        top: auto;
+        bottom: calc(var(--gameplay-dock-bottom-clearance, calc(env(safe-area-inset-bottom, 0px) + 4rem)) + 0.2rem);
+        padding: 0.2rem 0.3rem 0.2rem 0.6rem;
+    }
+
+    .missHeldLine {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+}
+
 /* The board's crown: the Colossus and the odd cards' key, centred under the HUD and over the stage. */
 /*
  * While the memorize countdown stands over the board's top edge, the odd cards' key keeps its room

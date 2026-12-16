@@ -2493,7 +2493,7 @@ const GameScreen = ({ achievements, run, suppressStatusOverlays = false }: GameS
                             >
                                 <div aria-atomic="true" aria-live="polite" role="status">
                                     <strong className={styles.missHeldKicker}>{MISS_HELD_COPY.kicker}</strong>{' '}
-                                    <span>{MISS_HELD_COPY.line(allowGambitThirdFlip, missHeldUndo)}</span>
+                                    <span className={styles.missHeldLine}>{MISS_HELD_COPY.line(allowGambitThirdFlip, missHeldUndo)}</span>
                                 </div>
                                 <button
                                     aria-label={MISS_HELD_COPY.goOnLabel}

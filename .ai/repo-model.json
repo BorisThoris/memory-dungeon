@@ -2697,8 +2697,8 @@
     {
       "path": "docs/steam/steam-store-page.md",
       "category": "documentation",
-      "bytes": 41775,
-      "sha256": "8fa37303aac6df93f8e2f93754912ec893d7d08cff36be024f37039eff4abc6e"
+      "bytes": 43123,
+      "sha256": "894b2fe2456887f694d16db0d6bdba3517fad17ec3a7f5f0630292ac7d560392"
     },
     {
       "path": "docs/SYMBOL_GUIDELINES.md",
@@ -4605,8 +4605,8 @@
     {
       "path": "e2e/tools-usable.spec.ts",
       "category": "test",
-      "bytes": 34078,
-      "sha256": "df09a4c991e0700df6f9a0dd21b216ae5eeac8be74c977158d29496a92d70bb5"
+      "bytes": 40655,
+      "sha256": "efa07c41d0d6829e2aee3341601b7941c7867e645b6f8be66a56defa496ceecf"
     },
     {
       "path": "e2e/traitMarkLegibility.ts",
@@ -6849,8 +6849,8 @@
     {
       "path": "src/locales/en.json",
       "category": "source",
-      "bytes": 396403,
-      "sha256": "c8eb8d5a2d155f0eb127e8698638c4d9b5d6cfbdda1e9367ff439207b8f0d24e"
+      "bytes": 396523,
+      "sha256": "1cda72d27d91ed30241809570eaa4162026379c2ea2b6f817ca92d3995e41d0f"
     },
     {
       "path": "src/locales/es.json",
@@ -14313,8 +14313,8 @@
     {
       "path": "src/renderer/components/GameScreen.module.css",
       "category": "source",
-      "bytes": 60643,
-      "sha256": "a6899db13f238c8d6ff64b7683a93665fcaeb7af5b444ea13bb11e0703eea797"
+      "bytes": 61382,
+      "sha256": "3eaa1a51b342f027200ab5a38ff13d899fd5507ddb3225728ed4b27ada99998f"
     },
     {
       "path": "src/renderer/components/GameScreen.test.tsx",
@@ -14325,8 +14325,8 @@
     {
       "path": "src/renderer/components/GameScreen.tsx",
       "category": "source",
-      "bytes": 173569,
-      "sha256": "5c8cbf561576edf7fcf56278fa9e10e91049f242c767d3815723eb139148493f"
+      "bytes": 173601,
+      "sha256": "22a410e9194e11aa9cece85ee92fb7a70fb5c44b0627ee6dbda144ec609b7c44"
     },
     {
       "path": "src/renderer/components/gameScreenFeedback.ts",
@@ -16905,8 +16905,8 @@
     {
       "path": "src/renderer/copy/screenCopy.ts",
       "category": "source",
-      "bytes": 6771,
-      "sha256": "eb851a4c867cb1e53e963909784b1149638714c7a358a084805572f6b7c8dd04"
+      "bytes": 6831,
+      "sha256": "0390ede4630ca7ad357f7ba9d62ae520b66a748d09a3b8afb279cdee348409ef"
     },
     {
       "path": "src/renderer/copy/settingsHints.ts",
