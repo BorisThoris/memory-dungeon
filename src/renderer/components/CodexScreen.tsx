@@ -202,7 +202,6 @@ const CodexScreen = ({ stackedOnGameplay = false }: CodexScreenProps) => {
                         }}
                         options={sections.map((section) => ({
                             badge: String(section.entries.length),
-                            glyph: <CodexGlyph className={styles.tabGlyph} id={section.id} />,
                             id: section.id,
                             label: section.label
                         }))}

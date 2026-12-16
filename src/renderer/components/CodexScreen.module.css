@@ -87,19 +87,12 @@
     color: var(--margin-gold);
 }
 
-/* The section's ink glyph (`CodexGlyph`) ahead of its kicker and on its rail tab. */
+/* The section's ink glyph (`CodexGlyph`) ahead of its kicker. (Not on the rail: twelve tabs with a mark each took a third row.) */
 .kickerGlyph {
     width: 1.45em;
     height: 1.45em;
     margin-right: 0.5em;
     vertical-align: -0.4em;
-}
-
-.tabGlyph {
-    width: 1em;
-    height: 1em;
-    margin-right: 0.3em;
-    opacity: 0.85;
 }
 
 .cardTitle {
