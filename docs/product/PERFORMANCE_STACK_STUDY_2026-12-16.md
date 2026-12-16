@@ -1,0 +1,428 @@
+# Performance stack study (2026-12-16)
+
+The owner asked: "We can switch everything to the most performant stack available and do a complete
+rewrite. Doing wasm for web deploys in the end." This study measures today's build, names the
+bottleneck and compares five candidate stacks. It includes one wasm spike measured side by side with
+today's build. It recommends a path, and the owner decides.
+
+**Short answer.** The bottleneck is not the language and not React:
+- Shader programs are linked on first use in the middle of play.
+- Card art is painted with 2D canvas on the main thread when a card changes.
+- A few rules functions do quadratic work on big boards.
+
+A Rust/wasm board and a TypeScript board doing the same job ran at the same speed, under 0.3 ms of
+script per frame at 1024 pairs. The recommendation is candidate (a), keep TypeScript and fix the
+measured hotspots, together with (e), an imperative instanced board renderer in TypeScript. A rewrite
+would cost 10 to 40 times more and fix nothing these measurements found. If the owner still wants
+wasm, the phased plan below moves the rules core first, behind a differential test against the
+TypeScript rules.
+
+## 1. How it was measured
+
+- **Browser:** headless Chromium (Playwright 1.57's headless shell) in the WSL VM, run through `gpuq`,
+  with `$(gpu-chromium-flags)` and `GALLIUM_DRIVER=d3d12`. Every run first read the WebGL renderer
+  string and refused to measure unless it named the RTX 3090:
+  `ANGLE (Microsoft Corporation, D3D12 (NVIDIA GeForce RTX 3090), OpenGL ES 3.1)`.
+- **Frame time:** the rAF interval with `--disable-frame-rate-limit --disable-gpu-vsync`, so the number
+  is what a frame costs, not the 16.7 ms vsync interval.
+  - A probe page that only clears the canvas ran at p50 0.7 ms (shell) and 0.5 ms (new headless) this
+    way. With the limit on it ran at 16.7 ms.
+  - The game was measured in the same mode as the spike.
+- **Build:** a production `vite build` made with `VITE_PERF_SEAM=1 VITE_SOURCEMAP=1`, written to
+  `dist-e2e-perf`, served by `vite preview` on private port 5377.
+  - The seam (`src/renderer/dev/perfSeam.ts`) is imported only behind that flag, so a shipping build
+    does not contain it.
+  - The seam deals a floor of any depth through the game's own `advanceToNextLevel`, without a miss
+    bank, so the harness can miss freely. The harness then plays it with the store's own `pressTile`.
+  - Settings: `graphicsQuality: high` (what the device classifier gives an RTX 3090), reduced motion
+    **off**, 1280 x 800 (the Steam Deck's panel).
+- **Harness:** `spikes/perf-study/measure.mjs`. Each board size gets three 5 s phases:
+  1. idle;
+  2. flips: one miss turn after another;
+  3. cascade: one match after another, so the chain climbs and the pop fires.
+  Runs were interleaved (`game, wasm, ts, three` in an order that rotates every run). Every sample
+  records the load average it ran under.
+- **Profiles:** CDP `Profiler` at 200 µs sampling. Every sample was mapped through the build's source
+  maps to its original file (`spikes/perf-study/profileBuckets.mjs`). Hot native calls were traced
+  back to the app code that called them (`callersOf.mjs`).
+- **Rules in Node:** `spikes/perf-study/rules-bench.ts`, `board-digest.ts`.
+- **Raw data:** `/mnt/d/agent-work/memory-dungeon/2026-12-16-perf-study/`. That holds the JSON results,
+  `.cpuprofile` files, screenshots of every board, `summary.md`, `chunks.txt`, `board-digests.txt`
+  and `determinism.txt`.
+
+**The machine was not quiet.** The VM was restarted externally every 10 to 30 minutes during the study.
+Its load average was 20 to 35 during the browser runs (16 cores, with CI and about 25 agent sessions
+sharing them) and 40 to 60 during the Node rules benchmarks.
+- Absolute milliseconds are therefore inflated, and the p95 and max columns are noisy.
+- The conclusions rest on the medians across runs, on comparisons inside one interleaved run, and on
+  the profiles' shares of main-thread time. The profiles are proportions and hold up better under load.
+
+**Which board sizes matter.** The Descent is forty floors (rules 93). Its boards are 4 to 24 pairs
+(`pair-curve.ts`). Bigger boards appear only past floor 60, in endless:
+
+| Pairs | Floor |
+|---|---|
+| 64 | ~103 |
+| 256 | ~163 |
+| 1024 | ~222 |
+| 4096 (the cap) | ~282 |
+
+Most players will only ever see 24 pairs or fewer. So the 16-pair numbers matter most for the
+product, and the 1024-pair numbers matter for the "it scales without end" promise.
+
+## 2. Today's build: the numbers
+
+### 2.1 Bundle
+
+From `chunks.txt`, the JS in `assets/`:
+
+| Chunk | Raw | gzip -9 | brotli |
+|---|---|---|---|
+| mainAfterLocale (app + rules) | 2279 KB | 796 KB | 665 KB |
+| vendor-pixi | 832 KB | 240 KB | 192 KB |
+| vendor-three | 708 KB | 183 KB | 148 KB |
+| ScreenCalloutQueue | 313 KB | 99 KB | 83 KB |
+| GameScreen | 193 KB | 66 KB | 56 KB |
+| vendor-r3f | 165 KB | 53 KB | 46 KB |
+| **all JS** | **4514 KB** | **1447 KB** | **1200 KB** |
+
+Non-JS assets come to 29.4 MB: art, audio, fonts and textures. A cold boot decodes about 25.8 MB over
+269 requests, because the run's assets are preloaded at boot (`preloadRunAssets.ts`). JS is about
+4 MB of that. **The download is dominated by art and audio, not code.** A wasm rewrite would leave the
+29 MB of assets as they are.
+
+### 2.2 Cold load
+
+Cold load is a fresh browser context with nothing cached, measured from navigation to an enabled
+main-menu Play button.
+
+| Run | DOMContentLoaded | First contentful paint | Menu interactive | Load average |
+|---|---|---|---|---|
+| 1 (first after a VM reboot, cold disk) | 13.4 s | 7.0 s | 71.6 s | 37 |
+| 2 | 2.4 s | 2.0 s | 14.0 s | 35 |
+| 3 | 0.66 s | 0.24 s | 32.4 s | 26 |
+
+The shell paints within 0.2 to 2 s. The menu then waits on the run-asset preload: 25.8 MB decoded,
+plus the day's music rendered at boot (`dailyMusicRender.ts`). That wait is where the seconds go. It is
+an asset and pipeline question, and the language of the rules has no part in it.
+
+### 2.3 Frame time by board size
+
+Frame time is the rAF interval in ms, uncapped, given as p50 / p95 / max. The rows are three runs:
+`game-r1`, then `inter#1` and `inter#2`, which were interleaved with the spike. The full table is in
+`summary.md`.
+
+| Pairs | Idle | Flips (misses) | Cascade (matches) |
+|---|---|---|---|
+| 16 | 75 / 244 / 289; 52 / 122 / 197; 23 / 47 / 95 | 48 / 183 / 479; 35 / 129 / 253; 27 / 76 / 193 | 348 / 3298 / 3298; 47 / 186 / 266; 29 / 96 / 187 |
+| 65 | 4.2 / 17 / 64; 3.8 / 16 / 58; 3.2 / 15 / 66 | 2.7 / 9499 / 9499; 3.1 / 5234 / 5234; 5.0 / 22 / 2459 | 6.2 / 117 / 1257; 130 / 345 / 2208; 143 / 372 / 1179 |
+| 323 | 18 / 374 / 2519; 14 / 47 / 395; 32 / 113 / 922 | 82 / 3313 / 3313; 115 / 3203 / 3203; 179 / 7564 / 7564 | 288 / 1687 / 1687; 158 / 231 / 469; 184 / 361 / 618 |
+| 1013 | 1.6 / 6.4 / 76; 9.0 / 71 / 2196; 4.9 / 29 / 5002 | 1.5 / 3391 / 5256; 10 / 8870 / 8870; 7.9 / 23363 / 23363 | 302 / 2190 / 2190; 169 / 434 / 2226; 515 / 8462 / 8462 |
+| 4054 | 79 / 5062 / 5062 | 15 / 18101 / 18101 | 4162 / 4332 / 4332 |
+
+How to read this:
+
+- **The turn is the problem, at every size.**
+  - At 65 pairs and up, an idle board renders in 2 to 10 ms.
+  - The first turns of a board stall for **2 to 23 seconds** (the flips p95 and max column).
+  - A match turn keeps frames at 130 to 500 ms p50 while its effects play.
+  - At 16 pairs the cascade p50 is 29 to 348 ms.
+  - The harness reached the Clean tier on every board but never Fever. Turns stalled for so long that
+    five seconds held only 4 to 26 of them. This is itself a finding. No separate "during Fever"
+    number exists for today's build.
+- **The 16-pair board idles worse than the 1024-pair board** (23 to 75 ms against 1.6 to 9 ms).
+  - Boards of up to 48 tiles render every card as a detailed card (`tileBoardCardWindow.ts`,
+    `ORIGINAL_BOARD_LIMIT`), each with its own glow, rim and back-ink materials.
+  - Bigger boards cap detailed cards at 24 and draw the rest as 64-card atlas pages in one draw call
+    each.
+  - The profile of the 16-pair cascade puts three.js itself at 22% of main-thread time, the board
+    renderer code at 19%, and `uniformMatrix4fv` at 6%: per-object overhead.
+- **Memory is not a problem.** The JS heap was 32 to 65 MB at every size, about 1,500 to 2,500 DOM
+  nodes, and about 1,000 to 2,000 listeners.
+- **Below 1024 pairs the board is not frame-bound at idle.** Idle frames of 1.6 to 4 ms, uncapped,
+  are already far inside a 16.7 ms budget.
+
+### 2.4 Where the main thread goes
+
+The cascade phase, as a share of busy main-thread time. The main thread was 95 to 99% busy during
+every game cascade.
+
+| Bucket | 16 pairs | 65 pairs | 1013 pairs |
+|---|---|---|---|
+| Shader programs linked on first use (`getProgramInfoLog` + `getShaderInfoLog`) | 36% (r1), ~0% (inter) | 28% | 26 to 31% |
+| Native `(program)` time: GL calls, the GPU process, compositing | 17 to 19% | 12% | 6 to 12% |
+| 2D canvas `drawImage` (card art pages, scene painting) | 4% | 13% | 11 to 16% |
+| three.js | 7 to 22% | 3% | 1% |
+| Board renderer code (`TileBoard*`, `cardDeparture*`, `DistantCards`) | 10 to 19% | 11% | 10% |
+| Rules (`src/shared`) | 3 to 5% | 6% | 23 to 26% |
+| React (react-dom + scheduler) | 2.5% | 6% | 1.3 to 1.6% |
+| @react-three/fiber | 3.4 to 3.6% | under 1% | 0.5% |
+| zustand | 0.4% | under 0.5% | 0.1% |
+| Garbage collection | 1.4% | 1% | 1.4 to 2.5% |
+
+What the hot entries are, traced back to their callers:
+
+- **`getProgramInfoLog`, 1.8 s of every 5 s cascade window, at every size.**
+  - Every sample comes from three.js's `WebGLProgram.getUniforms` -> `onFirstUse`. The first draw with
+    a new program runs `checkShaderErrors` (on by default in three). That reads the info log and
+    blocks the main thread until the GPU process has linked the program.
+  - The board's warm-up (`TileBoardScene.tsx`, `gl.compile(scene, camera)`, `shaderFirstUse.ts`)
+    compiles only the materials in the scene when it mounts. The departure, element-effect, shard and
+    particle materials that a match creates (`cardDepartureWorld.ts`, `cardElementFx.ts`,
+    `cardShardSystem.ts`, ...) are linked when they are first drawn, which is in the middle of the turn.
+  - It recurs on every new board in a page (the 1013-pair board was the fourth that page loaded).
+  - **This is the multi-second turn stall.**
+- **`drawImage`, about 0.9 s of the 5 s window at 1013 pairs.**
+  - `distantCardPage.ts` repaints a 64-card atlas page on the main thread with 2D canvas, through
+    `tileTextures.ts`, whenever a card on it changes. Then it re-uploads the page (`texSubImage2D`).
+  - `scenePaint.ts` (through `SceneCanvas.tsx`) paints the room every frame.
+- **Rules at 1013 pairs:**
+  - `playable-onboarding.ts` takes 14% of the busy time on its own. `firstUnmatchedPair` and
+    `isSafeOnboardingTile` scan the whole board with a `find` inside a loop on every render. That is
+    O(n²) for a tutorial that is not running.
+  - `realm-hold-policy.ts` takes 3%.
+- **React and zustand are not the bottleneck anywhere:** 1.3 to 6% for React and under 0.5% for zustand.
+  Moving the board off React gains at most a few percent of main-thread time. Moving the board off
+  three.js's per-object scene (the 16-pair case) gains more.
+
+### 2.5 The rules in Node
+
+Measured in Node with no renderer, at load 40 to 60, so the times are inflated about 2 to 3 times.
+Medians are over up to 12 turns. Build is the floor transition, `advanceToNextLevel`; resolve is
+`resolveBoardTurn`.
+
+| Pairs | Build | Resolve p50 | Resolve max |
+|---|---|---|---|
+| 22 | 100 ms | 6.8 ms | 117 ms |
+| 63 | 51 ms | 15.7 ms | 77 ms |
+| 253 | 211 ms | 18.2 ms | 39 ms |
+| 1013 | 0.9 to 1.3 s | 40 to 44 ms | 136 to 142 ms |
+| 2027 | 6.2 to 7.4 s | 64 to 94 ms | 345 to 536 ms |
+| 4054 | 38.4 s | 245 ms | 923 ms |
+
+- **Building a floor is quadratic.** It takes 5 to 6 times as long per doubling of the board above
+  1000 pairs. In the browser the 4054-pair floor took 8.7 s to deal, and the 1013-pair floor took
+  0.7 to 4.9 s.
+- **The two hotspots:**
+  - `tile-trait-rules.ts` `assignTileTraitsToGeneratedBoard` runs a `tiles.filter` inside a filter
+    over every pair key.
+  - `tile-suit-rules.ts` `dealTilesInClumps` runs a flood fill (`runSizeAt`) for every open cell,
+    inside a filter, for every oversized run.
+- **Resolving a turn grows about linearly** (`realm-weather-rules.ts` `resolveRealmTurn`,
+  `reconcileRealmHolds`).
+- **The scratch fix keeps every board identical.** `spikes/perf-study/scratch-rules-on.patch`
+  replaces the first hotspot with a count map and the second with run sizes labelled once per swap.
+  - It is not committed: rules changes go through their own review.
+  - Every dealt board stayed bit for bit identical. The SHA-256 of the board was equal at floors 16,
+    103, 163, 222 and 252 on seeds 4242 and 7 (`board-digests.txt`).
+  - Floor 222 on seed 4242 dropped from 3.9 s to 0.29 s.
+  - Other pairs were too noisy at load 55 to rank, but none got slower beyond the noise.
+  - **The quadratic part is an algorithm, not a language cost. It is fixable in TypeScript without a
+    rules bump.**
+
+## 3. The spike: a 1024-pair board in Rust/wasm, beside the same board in TypeScript
+
+`spikes/wasm-board/` holds the spike. It is not wired into the app. `build.sh` builds it, and
+`check-determinism.ts` checks it.
+
+- **The board:** 1024 pairs on a 64 x 32 grid, suits dealt in 8 x 8 clumps.
+- **The play:**
+  - A scripted turn every 12 ticks, with a flip animation.
+  - Misses in the "flips" phase.
+  - Matches in the "cascade" phase, and a pop that spreads through touching same-suit face-down cards
+    and their partners: 6 cells, or 16 at Fever.
+  - Fever from the third match in a row, which adds a glow pulse on every card and 3 times the
+    particles: 12 or 36 per popped card, up to 16,384 live particles.
+  - A cleared board is dealt again so the work never runs out.
+  - The harness's spike runs climbed to combos of 26 to 127, so Fever was held for most of every
+    cascade window.
+- **Fixed step:** one tick per frame, so every variant does the same work per frame.
+- **Rendering:** two instanced WebGL2 draws per frame (cards from a 1025-cell card atlas, and the
+  particles), the same GLSL for all three variants (`shaders/`), on a 1280 x 800 canvas at DPR 1.
+- **The three variants:**
+  - `wasm`: simulation and renderer in Rust (`rust/src/sim.rs`, `lib.rs`; `web-sys` WebGL2;
+    wasm-bindgen 0.2.129).
+  - `ts`: the same simulation (`web/sim.ts`) and the same GL calls in TypeScript.
+  - `three`: the TypeScript simulation drawn through three.js's `InstancedBufferGeometry` and
+    `RawShaderMaterial`, with no React.
+- **What it leaves out, compared with the game:** the painted room, HUD, card art detail, the element
+  departures, shards, sound, the DOM accessibility mirror, and every rule beyond flip, match and pop.
+  It is a ceiling for the board, not a port.
+
+**Determinism.** The Rust and TS simulations reached the same integer checksum (card states, faces,
+pops, turns, combo) at every checkpoint, from 120 to 12,120 ticks, across all three phases
+(`determinism.txt`). The spike's Mulberry32 equals `src/shared/rng.ts`'s `createMulberry32` for the
+first 1000 draws. The rule this shows: integer state and the game's own RNG can replay bit for bit
+across languages. Floats that feed a decision have to be computed the same way, as f64, then stored
+as f32, as the spike does.
+
+**Results.** Interleaved with the game, two runs each. The first spike round (`spike-a`) ran at load
+25 to 35. Its `three` rows are void: that variant drew nothing until `position` was given to three,
+and the fixed variant was measured in `inter`.
+
+| Variant | First frame, navigation to drawn frame | Frame p50 / p95, cascade at Fever | Script per frame p50 / p95, cascade | Main thread busy |
+|---|---|---|---|---|
+| wasm | 333 to 415 ms (608 to 1613 in spike-a) | 0.8 / 6.1, 1.0 / 10.1 | 0.2 / 2.8, 0.2 / 4.7 | 59% |
+| ts | 223 to 407 ms | 0.8 / 5.4, 1.0 / 12.5 | 0.2 / 1.4, 0.2 / 9.5 | 46% |
+| three | 259 to 497 ms | 0.8 / 5.8, 1.1 / 13.3 | 0.2 / 1.0, 0.3 / 8.2 | 55% |
+| game, 1013 pairs (same runs) | menu 14 to 32 s, then the board | 169 / 434, 515 / 8462 | (not separable) | 99% |
+
+- **The three variants cannot be told apart.**
+  - All of them hold 0.8 to 1.1 ms p50 frames at 1024 pairs with 2,000-plus particles. That is
+    above 1,000 fps uncapped against the game's 2 to 6 fps during a cascade.
+  - Their main-thread profile is GPU upload (`bufferSubData`, 19 to 37%) and native GL time. The
+    simulation itself is under 1% in every variant.
+  - Crossing from wasm to JS cost 0.9%.
+- **In Node,** 6000 Fever ticks took 536 to 743 ms in TS and 416 to 879 ms in wasm across four runs:
+  equal within the load noise.
+- **Sizes:**
+  - wasm module: 78 KB (45 KB after `wasm-opt -O3`, but Ubuntu's binaryen 108 breaks wasm-bindgen
+    0.2.129's externref table, so the measured build is the unoptimised 78 KB), plus 9 KB of JS glue.
+  - TS variant: 4 KB of JS.
+  - `three` variant: 510 KB of JS, because the whole of three.js is bundled. The game already ships it.
+
+**What the spike shows.** The thing that makes the spike roughly 150 times faster than the game at 1024
+pairs is the **architecture**:
+- no program linked mid-turn;
+- no 2D canvas painting per card change;
+- one instanced draw for the whole board;
+- a flat typed-array state.
+
+The language does not account for it. TypeScript on V8 does the same work in the same time as Rust on
+wasm. The leanest form of that architecture is available in TypeScript, and even through three.js.
+
+## 4. Constraints, checked in the code
+
+1. **Seeded replay, bit for bit.**
+   - The RNG is Mulberry32 with integer `Math.imul` (`rng.ts`) and ports exactly; the spike proves it.
+   - The risk is floating point in decisions. Rules call transcendental math in about ten places, and
+     the results feed a `round`, `floor` or `<=`:
+     - `pairsForFloor` `2 ** ((floor - 60) / 30)` (`pair-curve.ts`);
+     - `endless-rent-rules.ts` `**`;
+     - `floor-mutator-schedule.ts` `2 **`;
+     - `dread-rules.ts` `**` and `Math.log2`;
+     - `dread-composition-rules.ts` `Math.log2`;
+     - `element-group-rules.ts` `Math.log2`;
+     - `meteor-rules.ts` `Math.hypot(...) <= radius`, which decides which pairs a meteor takes;
+     - `combo-heat-rules.ts` `log2` and `exp` (presentation, but through the combo).
+   - V8's `Math.pow`, `log2`, `exp` and `hypot` are not guaranteed to match Rust's libm in the last
+     ulp. A port must either call the host's `Math` through `js-sys` (slow in Node and the web, and
+     not possible natively) or carry its own correctly rounded routines and re-derive every baseline.
+   - There are also 66 `.sort(` calls in `src/shared`. Any comparator with ties depends on the
+     engine's stable sort, which Rust's `sort_by` also guarantees. `Map` and `Set` insertion order
+     must become `IndexMap` or ordered vectors.
+   - **Any port is a rules bump unless a differential test proves every seeded board and every turn
+     equal.**
+2. **Accessibility.**
+   - The board has a DOM mirror (`tileBoardDomAccessibility.ts`, `tileBoardDomSurfaceModel.ts`) and
+     DOM screens with text scaling (`uiScale`). Keyboard focus lives in `src/renderer/keyboard`, and
+     gamepad navigation in `useGamepadNavigation.ts` over the DOM.
+   - Any stack keeps a DOM layer for these: (a), (b), the spike and (e) all do.
+   - A canvas-only engine, as in (c) and (d), has to rebuild them. Bevy has no screen-reader story.
+     Godot 4 recently added screen-reader support through AccessKit; check its maturity before relying
+     on it.
+3. **Tooling in TypeScript.**
+   - 681 test files and 4,662 `it`/`test` calls; the soak (`run-soak.ts`), the test hall
+     (`test-hall-rooms.ts`), the game lab MCP, the gate (`scripts/gate-run.mjs`), the mechanic
+     blocks (`src/mechanics`, 11.3k lines) and the i18n pipeline.
+   - All of these import the rules as TS modules: 55.6k lines in `src/shared`.
+   - With rules in Rust, each tool needs a wasm binding (it runs in Node). The TS tests either keep a
+     TS oracle, which means two implementations, or are ported.
+4. **Targets.**
+   - Static Cloudflare hosting (`wrangler.toml`: assets only, with no `_headers` file today).
+   - wasm threads need `SharedArrayBuffer`, which needs COOP/COEP headers. Those take a `_headers`
+     file, and they break any cross-origin embed that is not CORP-tagged. Nothing in the code uses
+     `SharedArrayBuffer` today.
+   - Single-threaded wasm needs no headers. A Web Worker running the TS rules needs none either.
+   - Electron (Steam, Linux, Deck) and the Android TWA (`docs/GOOGLE_PLAY.md`) run the web build as it
+     is.
+
+## 5. Candidates
+
+Effort is in rough person-weeks for an agent team, including keeping the gate green.
+
+| | (a) Keep TS, fix the hotspots | (b) Rules core in Rust -> wasm, UI stays DOM | (c) Rust + wgpu/Bevy, full rewrite, wasm web build | (d) Godot 4 or another engine with web export | (e) TS imperative instanced board renderer (plus a rules Web Worker) |
+|---|---|---|---|---|---|
+| Expected gain against the measured bottleneck | **Removes it.** Prewarm or parallel-compile every effect material: about 30% of turn time and the multi-second stalls. Turn off `checkShaderErrors` in production. Atlas-cached card art: 11 to 16%. O(n) onboarding: 14% at 1k pairs. O(n) deal: build 3.9 to 0.3 s. | About 0 at 16 to 65 pairs (rules are 3 to 6%). At 1k pairs the 23 to 26% rules share is mostly the quadratic code (a) fixes; wasm itself measured no faster than V8. | Fixes the stall only if pipelines are also precompiled, the same work as (a), and in a new engine. The spike's board speed is reachable in TS. | As (c), plus the engine's own web runtime | The spike's ~1 ms board at 1024 pairs (150x at 1k pairs). At 16 pairs it removes the per-object three.js cost (22%) and per-card materials. |
+| Cost (person-weeks) | **1 to 3** | 12 to 20, plus a permanent differential harness | 40 to 80 (78k renderer lines, every AGENTS.md room rule rebuilt) | 40 to 80, plus a GDScript or C# rules port (C# has no Godot 4 web export) | 3 to 6 |
+| Risk to determinism | None (the scratch patch kept boards bit for bit) | High: about 10 float sites, sort and Map order. A rules bump unless the differential test is perfect | High (as b) | Highest: GDScript floats and RNG | None (renderer only) |
+| Accessibility | Kept | Kept | Rebuilt or lost | Partly rebuilt | Kept (the DOM mirror stays) |
+| Tooling (soak, hall, lab, gate, vitest) | Kept | Bindings for everything; TS oracle or port | Rebuilt | Rebuilt | Kept |
+| Bundle | Same (1.2 MB brotli JS; assets 29 MB) | +80 to 300 KB wasm | Bevy or wgpu wasm builds are typically several MB before assets (not measured here) | Godot's web runtime is tens of MB uncompressed (not measured here) | Smaller (could drop R3F's 46 KB brotli for the board) |
+| Startup | Same; menu time is the asset preload | + wasm compile (spike: +100 to 200 ms for 78 KB) | Engine boot + wasm compile | Engine boot, typically seconds | Same |
+
+## 6. Recommendation
+
+**(a) now, then (e), and no rewrite.** Each step is measured with this harness before and after.
+
+1. **Shaders (days):**
+   - Compile every material a turn can create (departures, element effects, shards, particles,
+     meteor, colossus) during the run's loading screen with `renderer.compileAsync` (it uses
+     `KHR_parallel_shader_compile`). The loading screen already waits on assets (`noteRunBoardReleased`).
+   - Set `renderer.debug.checkShaderErrors = false` in production builds.
+   - Share one material per effect kind (`customProgramCacheKey`) instead of new programs per card.
+   - Gate: a turn on a fresh board shows no `getProgramInfoLog` in the profile.
+2. **Card art (days):** cache the painted card faces in a persistent atlas and update instance
+   attributes, instead of repainting 64-card pages with `drawImage` and `texSubImage2D` per change.
+3. **Rules hotspots (days):**
+   - Land the scratch patch (`spikes/perf-study/scratch-rules-on.patch`) behind a board-digest test
+     over a seed and floor matrix, so the bit-for-bit guarantee is tested on every commit.
+   - Make `playable-onboarding.ts` O(n), and skip it entirely when onboarding is dismissed.
+   - Profile `resolveRealmTurn` and `reconcileRealmHolds` for linear full-board copies.
+4. **(e) the board renderer (weeks):** draw cards, backs and marks as one instanced mesh (the spike's
+   `threeRenderer.ts` is the pattern, and three.js is already shipped). Keep the 24 detailed cards
+   and the departure effects as they are. Keep React for the HUD and the DOM mirror, which is where
+   accessibility lives.
+5. **Optional:** run `resolveBoardTurn` in a Web Worker for the 1k+ pair floors, so a slow turn never
+   blocks a frame. This needs no COOP/COEP (plain `postMessage`), and the TS rules stay the only
+   implementation.
+
+**If the owner still wants wasm ("doing wasm for web deploys in the end"),** here is the plan that keeps
+determinism and the gate:
+
+1. **Phase 0 (before any port):** make the TS rules float-safe. Replace the about ten transcendental
+   decision sites with integer or table math, and make the sort comparators total. That is one rules
+   bump, taken once, deliberately.
+2. **Phase 1:** a Rust crate for the pure core: the RNG, board dealing, turn resolution and the
+   chain/pop. Build it to wasm for Node and the browser.
+   - A differential gate step plays N seeds by M floors through both implementations and compares
+     board digests (like `board-digest.ts`) after every turn.
+   - TS stays the oracle, and the soak, hall, lab and vitest keep running on TS.
+3. **Phase 2:** switch the shipped game to call the wasm core through a thin adapter with the TS shape,
+   once the differential step has been green for a release.
+4. **Phase 3:** move tools to the wasm core one by one: soak, then lab, then hall. Retire TS rule
+   modules only when nothing imports them.
+5. **Renderer:** do (e) in TS. Do not move rendering to wasm: the spike shows no gain from it.
+6. **Never** run threads on the web unless the owner accepts COOP/COEP headers on Cloudflare (a
+   `_headers` file) and what they break.
+
+## 7. Owner decisions
+
+1. **Rewrite or not.** The measurements say the stall is the shader link and canvas painting, not the
+   language. Do you accept "(a) + (e), no rewrite" (about 4 to 9 person-weeks), or do you want the
+   wasm rules plan of section 6 anyway (12 to 20 person-weeks plus a permanent differential harness)?
+2. **Rules bump for float safety.** If wasm rules ever happen, Phase 0 changes about ten decision
+   sites, which reseeds every baseline once. Yes or no, and when?
+3. **Landing the deal optimisation.** Land the O(n) deal and trait assignment (bit-for-bit identical,
+   no bump) with a board-digest test? It makes floors past 200 deal in under a second instead of 1 to
+   38 seconds.
+4. **Deep floors.** Floors past about 160 (256+ pairs) are where every cost here explodes. Is 4096 pairs
+   still the cap you want (`LATE_PAIRS_MAX`), or would 1024 do?
+5. **COOP/COEP.** Allow cross-origin isolation headers on the Cloudflare deploy (needed only for wasm
+   threads or `SharedArrayBuffer`)? It is not needed for anything recommended here.
+6. **Startup.** The menu waits on a 25.8 MB preload and the day's music render: 14 to 32 s cold on a
+   loaded VM, while the shell paints in 0.2 to 2 s. Keep "nothing streams in play" as it is, or
+   preload only the menu's assets first and the run's behind the menu?
+
+## 8. Not measured, and why
+
+- **The RT7 tablet:** see section 9.
+- **Fever in today's build:** turn stalls kept the harness from reaching it within 5 s windows. The
+  spike measured Fever.
+- **wgpu or Bevy, and Godot:** not built. Their sizes and boot times in the table are labelled as not
+  measured. The spike measured the floor any of them could reach, and TS matched it.
+- **A Performance-panel trace of GPU-process time:** CPU profiles of the renderer main thread only.
+
+## 9. Tablet (RT7 Titan, Chrome over adb)
+
+See the addendum below.

@@ -248,6 +248,7 @@
 | [COMPLETE_PRODUCT_DEFINITION_OF_DONE.md](../product/COMPLETE_PRODUCT_DEFINITION_OF_DONE.md) | REG-068 complete-product DoD, scope bar, phase gates, and per-slice verification checklist |
 | [../qa/steam-package-smoke.md](../qa/steam-package-smoke.md) | SR-D2 packaged smoke test: `yarn qa:steam-smoke` plays the Linux `dir` build to floor 2 in the WSL VM (Xvfb, audio muted); the Windows exe stays manual; what a pass checks, and every pass with its timings |
 | [STEAM_ROLLBACK.md](../product/STEAM_ROLLBACK.md) | SR-D5 release and rollback recipe: `yarn steam` stage, upload to a `beta` branch per candidate, smoke-test, promote to `default`, keep the previous build id to set live again |
+| [PERFORMANCE_STACK_STUDY_2026-12-16.md](../product/PERFORMANCE_STACK_STUDY_2026-12-16.md) | Measured today's build on the RTX 3090 (frame time by board size, profiles, rules cost) against a Rust/wasm and TS 1024-pair board spike; the bottleneck (shader link on first use, canvas card painting, quadratic deal) and the stack recommendation with owner decisions (2026-12-16) |
 
 ---
 
