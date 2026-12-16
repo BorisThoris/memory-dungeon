@@ -20,6 +20,14 @@ export const SAVE_FIELD_POLICY_VERSION = 'save-224-v17';
 
 const SAVE_FIELD_POLICIES: readonly SaveFieldPolicy[] = [
     {
+        field: 'equippedCosmetics',
+        scope: 'persisted_save',
+        owner: 'SaveData',
+        migrationRequiredWhenChanged: true,
+        recoveryPolicy:
+            'Optional; a missing field reads as no pick. Unknown ids, ids in the wrong slot and ids the save no longer owns are dropped, and the slot shows its newest earned cosmetic.'
+    },
+    {
         field: 'runHistory',
         scope: 'persisted_save',
         owner: 'SaveData',

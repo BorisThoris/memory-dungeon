@@ -115,13 +115,14 @@ describe('CollectionScreen', () => {
         act(() => {
             screen.getByTestId('collection-tab-cosmetics').click();
         });
-        const classic = screen.getByTestId('collection-cosmetic-card_back_classic');
-        expect(classic).toHaveAttribute('aria-pressed', 'true');
+        // The newest earned back is on until the player picks; the classic stays a pick.
         const ember = screen.getByTestId('collection-cosmetic-card_back_ember_crown');
-        expect(ember).toHaveAttribute('aria-pressed', 'false');
+        expect(ember).toHaveAttribute('aria-pressed', 'true');
         expect(ember.querySelector('img')?.getAttribute('src')).toContain('card-back-ember-crown');
-        act(() => ember.click());
-        expect(collectionStoreMocks.equipCosmetic).toHaveBeenCalledWith('card_back_ember_crown');
+        const classic = screen.getByTestId('collection-cosmetic-card_back_classic');
+        expect(classic).toHaveAttribute('aria-pressed', 'false');
+        act(() => classic.click());
+        expect(collectionStoreMocks.equipCosmetic).toHaveBeenCalledWith('card_back_classic');
         // Locked: not a button, and its card names the achievement.
         expect(screen.queryByTestId('collection-cosmetic-card_back_warden_seal')).toBeNull();
         expect(screen.getByText(/Earned by Achievement: Warden Felled/u)).toBeInTheDocument();

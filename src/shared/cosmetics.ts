@@ -439,9 +439,6 @@ export const cosmeticIsOwned = (save: SaveData, id: string): boolean => {
     return def.earnedByAchievement !== undefined && save.achievements?.[def.earnedByAchievement] === true;
 };
 
-/** Slots whose default stays on until the player picks: a new card back would otherwise repaint every board unasked. */
-const SLOTS_KEPT_UNTIL_PICKED: ReadonlySet<CosmeticSlot> = new Set(['card_back']);
-
 /**
  * What each slot shows, given what the save owns.
  *
@@ -452,9 +449,10 @@ const SLOTS_KEPT_UNTIL_PICKED: ReadonlySet<CosmeticSlot> = new Set(['card_back']
  * anywhere. A reward nobody can see is not a reward. Later-listed earned cosmetics win over earlier
  * ones, which puts the newest thing they worked for in front of them.
  *
- * The card back is the exception (`SLOTS_KEPT_UNTIL_PICKED`): it is the whole board, so it stays the classic
- * until the player picks another, and an old save that already holds the achievements does not wake to a
- * different board.
+ * The card back follows the same rule. It was briefly kept on the classic until picked, which made an earned back
+ * invisible unless the player went looking (`cosmetic-reachability.test.ts`). It is also not the whole board:
+ * an element card draws its own back, so the earned back shows on unsuited cards, the loading deal and the
+ * Collection.
  */
 export const deriveCosmeticStates = (save: SaveData): CosmeticStateRow[] => {
     const equippedBySlot = new Map<CosmeticSlot, string>();
@@ -464,8 +462,7 @@ export const deriveCosmeticStates = (save: SaveData): CosmeticStateRow[] => {
         }
         const current = equippedBySlot.get(def.slot);
         const currentIsDefault = current !== undefined && COSMETIC_CATALOG[current as CosmeticId].defaultOwned === true;
-        const keepDefault = SLOTS_KEPT_UNTIL_PICKED.has(def.slot) && currentIsDefault;
-        if (current === undefined || ((currentIsDefault || def.defaultOwned !== true) && !keepDefault)) {
+        if (current === undefined || currentIsDefault || def.defaultOwned !== true) {
             equippedBySlot.set(def.slot, def.id);
         }
     }

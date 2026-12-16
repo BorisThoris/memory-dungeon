@@ -68,12 +68,12 @@ describe('REG-025 cosmetics catalog', () => {
         ]);
     });
 
-    it('the board keeps the classic back until the player picks another, and a pick holds while owned', () => {
+    it('an earned back replaces the classic until the player picks, and a pick holds while owned', () => {
         const save: SaveData = createDefaultSaveData();
         save.achievements.ACH_FIRST_FEVER = true;
         save.achievements.ACH_REACH_KEEPER = true;
-        // Earned but not picked: the board is unchanged.
-        expect(getEquippedCardBackId(save)).toBe('card_back_classic');
+        // Earned but not picked: the newest earned back in catalog order shows, as titles and crests do.
+        expect(getEquippedCardBackId(save)).toBe('card_back_keepers_keys');
 
         const picked = equipCosmetic(save, 'card_back_keepers_keys');
         expect(picked).not.toBeNull();
@@ -87,7 +87,7 @@ describe('REG-025 cosmetics catalog', () => {
         // A locked back cannot be picked, and a pick the save no longer owns falls back to the classic.
         expect(equipCosmetic(save, 'card_back_warden_seal')).toBeNull();
         const lost: SaveData = { ...picked!, achievements: { ...picked!.achievements, ACH_REACH_KEEPER: false } };
-        expect(getEquippedCardBackId(lost)).toBe('card_back_classic');
+        expect(getEquippedCardBackId(lost)).toBe('card_back_ember_crown');
     });
 
     it('a pick in another slot overrides the newest-earned rule there and leaves the card back alone', () => {
@@ -98,6 +98,7 @@ describe('REG-025 cosmetics catalog', () => {
         expect(getEquippedCosmeticId(picked, 'title')).toBe('title_seeker');
         expect(getEquippedCosmeticId(picked, 'crest')).toBe('crest_daily_bronze');
         expect(getEquippedCardBackId(picked)).toBe('card_back_classic');
+        expect(getEquippedCardBackId(equipCosmetic({ ...picked, achievements: { ...picked.achievements, ACH_FIRST_FEVER: true } }, 'title_seeker')!)).toBe('card_back_ember_crown');
     });
 
     it('the pick survives a save round trip, and an old or damaged save reads cleanly', () => {
@@ -108,11 +109,12 @@ describe('REG-025 cosmetics catalog', () => {
         expect(reloaded.equippedCosmetics).toEqual({ card_back: 'card_back_warden_seal' });
         expect(getEquippedCardBackId(reloaded)).toBe('card_back_warden_seal');
 
-        // A save from before the field: no pick, the classic back, and nothing written for it.
+        // A save from before the field: no pick and nothing written for it; the newest earned back shows.
         const { equippedCosmetics: _dropped, ...older } = JSON.parse(JSON.stringify(picked)) as SaveData;
         const fromOlder = normalizeSaveData(older);
         expect(fromOlder.equippedCosmetics).toBeUndefined();
-        expect(getEquippedCardBackId(fromOlder)).toBe('card_back_classic');
+        expect(getEquippedCardBackId(fromOlder)).toBe('card_back_warden_seal');
+        expect(getEquippedCardBackId(normalizeSaveData(createDefaultSaveData() as unknown as Record<string, unknown>))).toBe('card_back_classic');
 
         // Garbage, unknown ids and an id in the wrong slot are dropped; the rest of the picks stay.
         const damaged = normalizeSaveData({

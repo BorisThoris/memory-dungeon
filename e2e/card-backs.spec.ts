@@ -38,8 +38,10 @@ test.describe('earned card backs', () => {
         const collection = page.getByRole('region', { name: /collection/i });
         await expect(collection).toBeVisible();
         await page.getByTestId('collection-tab-cosmetics').click();
+        // With no pick yet, the newest earned back (last in catalog order) is on.
         const classic = page.getByTestId('collection-cosmetic-card_back_classic');
-        await expect(classic).toHaveAttribute('aria-pressed', 'true');
+        await expect(classic).toHaveAttribute('aria-pressed', 'false');
+        await expect(page.getByTestId(`collection-cosmetic-${EARNED[EARNED.length - 1]}`)).toHaveAttribute('aria-pressed', 'true');
         await page.screenshot({ path: 'test-results/card-backs/01-collection-cosmetics.png' });
 
         const picked = page.getByTestId('collection-cosmetic-card_back_warden_seal');
