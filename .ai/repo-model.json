@@ -3,13 +3,13 @@
   "generator": "scripts/ai-repo-model.mjs",
   "repository": {
     "name": "memory-dungeon",
-    "trackedFileCount": 4102,
-    "codeFileCount": 1731,
-    "exportedSymbolCount": 5679,
+    "trackedFileCount": 4109,
+    "codeFileCount": 1735,
+    "exportedSymbolCount": 5684,
     "contentItemCount": 16,
     "mechanicCount": 117,
     "stateFieldCount": 188,
-    "relationshipCount": 16370
+    "relationshipCount": 16407
   },
   "inventory": [
     {
@@ -2722,7 +2722,7 @@
       "path": "docs/system-diagrams/README.md",
       "category": "documentation",
       "bytes": 33564,
-      "sha256": "70737bf696bef51d1f6397bb0ecf53504f7bf444e9c4ebb7b6347566a4c4ecd5"
+      "sha256": "96eb0b1811e412c3abd1add3e7cd26b9e4d5898172693f2b80016c22151c24ff"
     },
     {
       "path": "docs/THESIS_THE_ADDICTIVE_LOOP.md",
@@ -6667,6 +6667,12 @@
       "sha256": "8403d18a273984073c352c9721594d49669c7154f1f540f1f4ee04daa7dea804"
     },
     {
+      "path": "spikes/perf-study/abSummary.mjs",
+      "category": "other",
+      "bytes": 2037,
+      "sha256": "c77bcfb5ce73c01e49b4b7fdec88634077b200fadb52f5d88a4505399f120d5e"
+    },
+    {
       "path": "spikes/perf-study/board-digest.ts",
       "category": "other",
       "bytes": 735,
@@ -6685,6 +6691,12 @@
       "sha256": "07a2a73ac5858d4d1f24f6d50443189c4f637095cda3095e96562555011cc318"
     },
     {
+      "path": "spikes/perf-study/fileShare.mjs",
+      "category": "other",
+      "bytes": 1480,
+      "sha256": "cc90b1045c82b0f29476d9a89aae9fa1f94299660f28663d3eb71bc47b7ec326"
+    },
+    {
       "path": "spikes/perf-study/gpuBrowser.mjs",
       "category": "other",
       "bytes": 2314,
@@ -6693,8 +6705,8 @@
     {
       "path": "spikes/perf-study/measure.mjs",
       "category": "other",
-      "bytes": 13844,
-      "sha256": "94eee684896841c5be1f9b1142b75ccdfd6ea2b6f4ca6addfaf44586c4f12e63"
+      "bytes": 14866,
+      "sha256": "3cdfc63aa46c4777379580bfbcb4aa267e4e32e2db4d5d7b376a7f91c70dad61"
     },
     {
       "path": "spikes/perf-study/profileBuckets.mjs",
@@ -6725,6 +6737,12 @@
       "category": "other",
       "bytes": 2855,
       "sha256": "3ddc7cfcae3f346982329c6421bd5767771986664d934b5ed2ae37eba25fcf8d"
+    },
+    {
+      "path": "spikes/perf-study/shaderTrace.mjs",
+      "category": "other",
+      "bytes": 7841,
+      "sha256": "1957bc8b529b6decb7cc56b1b9661448dc621a96dfee16b61203f398b2df0761"
     },
     {
       "path": "spikes/perf-study/static-server.mjs",
@@ -13783,6 +13801,18 @@
       "sha256": "de54ae578cc86e6ab0f16ba94c18b8b6ad8d6a506e64342a5efe076e173342a2"
     },
     {
+      "path": "src/renderer/components/cardProgramKeeper.test.ts",
+      "category": "test",
+      "bytes": 2114,
+      "sha256": "02dfdee4ef0adf2e5c8d6d658eb5f188b06f41fd634d21cb5ebd98c628e17596"
+    },
+    {
+      "path": "src/renderer/components/cardProgramKeeper.ts",
+      "category": "source",
+      "bytes": 3170,
+      "sha256": "aabb174b9023b4a54ec3a78b4b6cebeac78ae9f5ac9de8f087d0b4b055633135"
+    },
+    {
       "path": "src/renderer/components/cardShards.test.ts",
       "category": "test",
       "bytes": 4233,
@@ -13797,8 +13827,8 @@
     {
       "path": "src/renderer/components/cardShardSystem.ts",
       "category": "source",
-      "bytes": 14297,
-      "sha256": "1bf7d8285402ea15f99f61e5551ff64da5fea3094660e4143676d790ac2d58ac"
+      "bytes": 15451,
+      "sha256": "8af12740d832321cebdacce00523bb2d5510d4978ac7d1f7462255274f4a544e"
     },
     {
       "path": "src/renderer/components/cardStatusPaint.ts",
@@ -13977,8 +14007,8 @@
     {
       "path": "src/renderer/components/distantCardPage.ts",
       "category": "source",
-      "bytes": 6143,
-      "sha256": "63ada861a70e5472296fb6b657c4dbf6dc720e687e38c84791bb2ce4d4ed86e7"
+      "bytes": 7234,
+      "sha256": "010101da75562c10bd2ea3abcca414377b2bfeb8b0d75789f238147604b26ea0"
     },
     {
       "path": "src/renderer/components/DistantCards.tsx",
@@ -15337,16 +15367,22 @@
       "sha256": "f3a6cff90a1b511d29e29d4feadcf72499731c3282d3a3ba290c3413aedb101b"
     },
     {
+      "path": "src/renderer/components/shaderErrorChecks.ts",
+      "category": "source",
+      "bytes": 1380,
+      "sha256": "1a8db0f100561157d243769e224b5310c06aa8004f8bf32625f320d00a69f9a9"
+    },
+    {
       "path": "src/renderer/components/shaderFirstUse.test.ts",
       "category": "test",
-      "bytes": 2390,
-      "sha256": "5f1d14392351d75440ad553fcc34fe82c6fc03d86675f60ebd810ed87d613f83"
+      "bytes": 4322,
+      "sha256": "41fc7b50d80be605284db8bd4840b7081baef3abfd5cc592a87a4db4408beead"
     },
     {
       "path": "src/renderer/components/shaderFirstUse.ts",
       "category": "source",
-      "bytes": 2190,
-      "sha256": "ac549b22a1c3be39e1ca9d5e8010e4204f1488214f55494054c1cdad2b45e856"
+      "bytes": 3299,
+      "sha256": "e05793ed328c7fde28d94fc4cb57518fa4774446a95a7f9166af953f4ec55c22"
     },
     {
       "path": "src/renderer/components/shuffleFlipAnimation.test.ts",
@@ -15393,8 +15429,8 @@
     {
       "path": "src/renderer/components/StartupIntro.tsx",
       "category": "source",
-      "bytes": 38254,
-      "sha256": "e9cbbbfaa4a65f659da90457a405ae17b05359ba3929b59eec63992f60687494"
+      "bytes": 38379,
+      "sha256": "b284ee247d3e9276361e4a13ea5fe267632e56a804ec558cfe01b6b9670a61ec"
     },
     {
       "path": "src/renderer/components/startupIntroComponent.test.tsx",
@@ -15531,8 +15567,8 @@
     {
       "path": "src/renderer/components/TileBoard.tsx",
       "category": "source",
-      "bytes": 152854,
-      "sha256": "323837bf5da15eee50c594d7fd74a160806d8ed0d56c6c2a2cb23e3621945833"
+      "bytes": 152984,
+      "sha256": "f416d625013c04854af4723b74627101ddba708dd59b25b52e17488ae057cdd0"
     },
     {
       "path": "src/renderer/components/tileBoardBreakWave.test.ts",
@@ -15609,8 +15645,8 @@
     {
       "path": "src/renderer/components/tileBoardCardWindow.ts",
       "category": "source",
-      "bytes": 2586,
-      "sha256": "af8f624f32cc02f1333dc7382c28491206193a3b4391334fb669b1b39f4dd835"
+      "bytes": 2796,
+      "sha256": "94d41e0fadb704bb2170ad089b0d9cacd939e2fce105e466e4cf5728f80f178a"
     },
     {
       "path": "src/renderer/components/tileBoardDisposables.test.ts",
@@ -16041,14 +16077,14 @@
     {
       "path": "src/renderer/components/TileBoardScene.tsx",
       "category": "source",
-      "bytes": 37539,
-      "sha256": "427b30ed7b13f7a0bb8f0f8e950304fee53e760e2724240a688622422a018bc6"
+      "bytes": 38983,
+      "sha256": "20604ee8622d6c92aab4793dfcf456b43f3cc6d6ee9801ce638b650fa65b915d"
     },
     {
       "path": "src/renderer/components/TileBoardSceneBoardGroup.tsx",
       "category": "source",
-      "bytes": 10223,
-      "sha256": "eede6d0cea929c5d80d51c88fe19990e3cf85cb1e9f8838e0eadf3c788c43ff3"
+      "bytes": 10706,
+      "sha256": "924ed89cf8d43d79fed43ea2b5169e3913eedd35c8a98efb6a7a1cdd51aea5a7"
     },
     {
       "path": "src/renderer/components/tileBoardSceneFrame.test.ts",
@@ -20515,6 +20551,12 @@
       "sha256": "cae09074a7ffa1e38ce5ccd5d886d1e3642e2a72cb9da9b9429d6509c859acce"
     },
     {
+      "path": "src/shared/playable-onboarding-oracle.test.ts",
+      "category": "test",
+      "bytes": 6517,
+      "sha256": "41236e7853fabca4e24605b8d0e8115fe80ab8cd6a96dfa0f5f292ab23def867"
+    },
+    {
       "path": "src/shared/playable-onboarding.test.ts",
       "category": "test",
       "bytes": 11325,
@@ -20523,8 +20565,8 @@
     {
       "path": "src/shared/playable-onboarding.ts",
       "category": "source",
-      "bytes": 7025,
-      "sha256": "cd51e2f22c4171be8b186c15c5e7f260aef211075e831554c484cb014f6ecdad"
+      "bytes": 7986,
+      "sha256": "1b3cd337d2377248ce5691051d5abc26b6383ab08b07e757f1acf9f7368a134b"
     },
     {
       "path": "src/shared/playable-path-fixtures.test.ts",
@@ -31356,6 +31398,42 @@
       ]
     },
     {
+      "id": "file:src/renderer/components/cardProgramKeeper.test.ts",
+      "path": "src/renderer/components/cardProgramKeeper.test.ts",
+      "layer": "renderer",
+      "role": "test",
+      "lineCount": 43,
+      "imports": [
+        "file:src/renderer/components/cardProgramKeeper.ts",
+        "file:src/renderer/components/tileBoardCardWindow.ts",
+        "file:src/shared/contracts.ts",
+        "file:src/shared/memorize-phase-rules.ts",
+        "file:src/shared/next-floor-transition-rules.ts",
+        "file:src/shared/run-creation-rules.ts"
+      ],
+      "exports": [],
+      "testedBy": []
+    },
+    {
+      "id": "file:src/renderer/components/cardProgramKeeper.ts",
+      "path": "src/renderer/components/cardProgramKeeper.ts",
+      "layer": "renderer",
+      "role": "production",
+      "lineCount": 66,
+      "imports": [
+        "file:src/renderer/components/tileBoardCardWindow.ts",
+        "file:src/renderer/components/tileBoardRows.ts",
+        "file:src/renderer/components/tileBoardTransform.ts",
+        "file:src/shared/contracts.ts"
+      ],
+      "exports": [
+        "symbol:src/renderer/components/cardProgramKeeper.ts#buildCardProgramKeeperRow"
+      ],
+      "testedBy": [
+        "file:src/renderer/components/cardProgramKeeper.test.ts"
+      ]
+    },
+    {
       "id": "file:src/renderer/components/cardShards.test.ts",
       "path": "src/renderer/components/cardShards.test.ts",
       "layer": "renderer",
@@ -31401,7 +31479,7 @@
       "path": "src/renderer/components/cardShardSystem.ts",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 286,
+      "lineCount": 303,
       "imports": [
         "file:src/renderer/components/cardDepartureBudget.ts",
         "file:src/renderer/components/cardDepartureWorld.ts",
@@ -31413,7 +31491,8 @@
       ],
       "exports": [
         "symbol:src/renderer/components/cardShardSystem.ts#CardShardSystem",
-        "symbol:src/renderer/components/cardShardSystem.ts#createCardShardSystem"
+        "symbol:src/renderer/components/cardShardSystem.ts#createCardShardSystem",
+        "symbol:src/renderer/components/cardShardSystem.ts#prewarmCardShardShaders"
       ],
       "testedBy": [
         "file:src/renderer/components/cardDepartureResources.test.ts"
@@ -31911,7 +31990,7 @@
       "path": "src/renderer/components/distantCardPage.ts",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 113,
+      "lineCount": 135,
       "imports": [
         "file:src/renderer/components/tileBoardFaceUp.ts",
         "file:src/renderer/components/tileBoardRowMarkers.ts",
@@ -31923,7 +32002,8 @@
       "exports": [
         "symbol:src/renderer/components/distantCardPage.ts#createDistantCardPage",
         "symbol:src/renderer/components/distantCardPage.ts#DISTANT_CARD_PAGE_SIZE",
-        "symbol:src/renderer/components/distantCardPage.ts#DistantCardPageInput"
+        "symbol:src/renderer/components/distantCardPage.ts#DistantCardPageInput",
+        "symbol:src/renderer/components/distantCardPage.ts#prewarmDistantCardPageShaders"
       ],
       "testedBy": [
         "file:src/renderer/components/distantCardPage.test.ts"
@@ -35866,11 +35946,23 @@
       ]
     },
     {
+      "id": "file:src/renderer/components/shaderErrorChecks.ts",
+      "path": "src/renderer/components/shaderErrorChecks.ts",
+      "layer": "renderer",
+      "role": "production",
+      "lineCount": 23,
+      "imports": [],
+      "exports": [
+        "symbol:src/renderer/components/shaderErrorChecks.ts#applyShaderErrorChecks"
+      ],
+      "testedBy": []
+    },
+    {
       "id": "file:src/renderer/components/shaderFirstUse.test.ts",
       "path": "src/renderer/components/shaderFirstUse.test.ts",
       "layer": "renderer",
       "role": "test",
-      "lineCount": 57,
+      "lineCount": 99,
       "imports": [
         "file:src/renderer/components/shaderFirstUse.ts"
       ],
@@ -35882,7 +35974,7 @@
       "path": "src/renderer/components/shaderFirstUse.ts",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 50,
+      "lineCount": 70,
       "imports": [],
       "exports": [
         "symbol:src/renderer/components/shaderFirstUse.ts#finishShaderProgramsOffFrame",
@@ -35995,12 +36087,13 @@
       "path": "src/renderer/components/StartupIntro.tsx",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 983,
+      "lineCount": 985,
       "imports": [
         "file:src/renderer/a11y/focusables.ts",
         "file:src/renderer/assets/preloadStartupAssets.ts",
         "file:src/renderer/audio/uiSfx.ts",
         "file:src/renderer/cardFace/opentypeCardRankFont.ts",
+        "file:src/renderer/components/shaderErrorChecks.ts",
         "file:src/renderer/components/startupIntroConfig.ts",
         "file:src/renderer/components/startupIntroContract.ts",
         "file:src/renderer/components/startupIntroTextures.ts",
@@ -36436,12 +36529,13 @@
       "path": "src/renderer/components/TileBoard.tsx",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 3399,
+      "lineCount": 3401,
       "imports": [
         "file:src/renderer/audio/gameSfx.ts",
         "file:src/renderer/breakpoints.ts",
         "file:src/renderer/components/colossusStoneLayout.ts",
         "file:src/renderer/components/nextFloorWarmupState.ts",
+        "file:src/renderer/components/shaderErrorChecks.ts",
         "file:src/renderer/components/shuffleFlipAnimation.ts",
         "file:src/renderer/components/tileBoardCanvasContext.ts",
         "file:src/renderer/components/tileBoardDomAccessibility.ts",
@@ -36731,18 +36825,20 @@
       "path": "src/renderer/components/tileBoardCardWindow.ts",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 44,
+      "lineCount": 47,
       "imports": [
         "file:src/renderer/components/tileBoardViewport.ts",
         "file:src/renderer/components/tileShatter.ts",
         "file:src/shared/contracts.ts"
       ],
       "exports": [
+        "symbol:src/renderer/components/tileBoardCardWindow.ts#boardDrawsDistantCards",
         "symbol:src/renderer/components/tileBoardCardWindow.ts#CardWindow",
         "symbol:src/renderer/components/tileBoardCardWindow.ts#DETAILED_CARD_BUDGET",
         "symbol:src/renderer/components/tileBoardCardWindow.ts#getTileBoardCardWindow"
       ],
       "testedBy": [
+        "file:src/renderer/components/cardProgramKeeper.test.ts",
         "file:src/renderer/components/tileBoardCardWindow.test.ts"
       ]
     },
@@ -38059,7 +38155,7 @@
       "path": "src/renderer/components/TileBoardScene.tsx",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 782,
+      "lineCount": 804,
       "imports": [
         "file:src/renderer/cardFace/cardIllustrationImages.ts",
         "file:src/renderer/cardFace/cardIllustrationRegistry.ts",
@@ -38069,6 +38165,9 @@
         "file:src/renderer/components/cardDissolveMaterial.ts",
         "file:src/renderer/components/cardElementFx.ts",
         "file:src/renderer/components/cardFaceDetail.ts",
+        "file:src/renderer/components/cardProgramKeeper.ts",
+        "file:src/renderer/components/cardShardSystem.ts",
+        "file:src/renderer/components/distantCardPage.ts",
         "file:src/renderer/components/DistantCards.tsx",
         "file:src/renderer/components/ElementCardBack.tsx",
         "file:src/renderer/components/gameplayRenderProfile.ts",
@@ -38125,7 +38224,7 @@
       "path": "src/renderer/components/TileBoardSceneBoardGroup.tsx",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 227,
+      "lineCount": 244,
       "imports": [
         "file:src/renderer/components/ColossusStone.tsx",
         "file:src/renderer/components/FoldWall.tsx",
@@ -38139,6 +38238,7 @@
         "file:src/renderer/components/tileBoardPick.ts",
         "file:src/renderer/components/tileBoardRows.ts",
         "file:src/renderer/components/tileBoardRuneField.ts",
+        "file:src/renderer/components/tileBoardSceneRegistries.ts",
         "file:src/renderer/platformTilt/platformTiltTypes.ts",
         "file:src/shared/combo-heat-rules.ts",
         "file:src/shared/contracts.ts"
@@ -47369,6 +47469,7 @@
         "file:src/renderer/components/boardParticleCues.test.ts",
         "file:src/renderer/components/boardTrauma.test.ts",
         "file:src/renderer/components/cardDepartureResources.test.ts",
+        "file:src/renderer/components/cardProgramKeeper.test.ts",
         "file:src/renderer/components/ChooseYourPathScreen.test.tsx",
         "file:src/renderer/components/codexScreenModel.test.ts",
         "file:src/renderer/components/CollectionScreen.test.tsx",
@@ -47549,6 +47650,7 @@
         "file:src/shared/p2-contracts.test.ts",
         "file:src/shared/pairProximityHint.test.ts",
         "file:src/shared/personal-best.test.ts",
+        "file:src/shared/playable-onboarding-oracle.test.ts",
         "file:src/shared/player-visible-board.test.ts",
         "file:src/shared/playtest-report.test.ts",
         "file:src/shared/playthrough-solver.test.ts",
@@ -49780,6 +49882,7 @@
         "file:src/shared/gameplay-property-invariants.test.ts",
         "file:src/shared/misers-purse.test.ts",
         "file:src/shared/objective-board.test.ts",
+        "file:src/shared/playable-onboarding-oracle.test.ts",
         "file:src/shared/playable-onboarding.test.ts",
         "file:src/shared/playtest-report.test.ts",
         "file:src/shared/playthrough-solver.test.ts",
@@ -51881,6 +51984,7 @@
         "symbol:src/shared/memorize-phase-rules.ts#finishMemorizePhase"
       ],
       "testedBy": [
+        "file:src/renderer/components/cardProgramKeeper.test.ts",
         "file:src/shared/memorize-phase-rules.test.ts",
         "file:src/shared/relic-decide-rules.test.ts",
         "file:src/shared/relic-rework-rules.test.ts"
@@ -52448,6 +52552,7 @@
         "symbol:src/shared/next-floor-transition-rules.ts#advanceToNextLevel"
       ],
       "testedBy": [
+        "file:src/renderer/components/cardProgramKeeper.test.ts",
         "file:src/renderer/components/RunShellFeaturedGoal.test.tsx",
         "file:src/shared/elemental-encounter-goals.test.ts",
         "file:src/shared/meteor-rules.test.ts",
@@ -52780,6 +52885,22 @@
       ]
     },
     {
+      "id": "file:src/shared/playable-onboarding-oracle.test.ts",
+      "path": "src/shared/playable-onboarding-oracle.test.ts",
+      "layer": "shared",
+      "role": "test",
+      "lineCount": 131,
+      "imports": [
+        "file:src/shared/contracts.ts",
+        "file:src/shared/game-core.ts",
+        "file:src/shared/playable-onboarding.ts",
+        "file:src/shared/rng.ts",
+        "file:src/shared/tile-identity.ts"
+      ],
+      "exports": [],
+      "testedBy": []
+    },
+    {
       "id": "file:src/shared/playable-onboarding.test.ts",
       "path": "src/shared/playable-onboarding.test.ts",
       "layer": "shared",
@@ -52800,7 +52921,7 @@
       "path": "src/shared/playable-onboarding.ts",
       "layer": "shared",
       "role": "production",
-      "lineCount": 215,
+      "lineCount": 233,
       "imports": [
         "file:src/shared/contracts.ts",
         "file:src/shared/i18n.ts",
@@ -52821,6 +52942,7 @@
       ],
       "testedBy": [
         "file:src/renderer/components/PlayableOnboardingHarness.test.tsx",
+        "file:src/shared/playable-onboarding-oracle.test.ts",
         "file:src/shared/playable-onboarding.test.ts"
       ]
     },
@@ -55174,6 +55296,7 @@
       ],
       "testedBy": [
         "file:src/shared/flurry-rules.test.ts",
+        "file:src/shared/playable-onboarding-oracle.test.ts",
         "file:src/shared/rng.test.ts",
         "file:src/shared/tile-suit-rules.test.ts"
       ]
@@ -55256,6 +55379,7 @@
       ],
       "testedBy": [
         "file:src/renderer/App.test.tsx",
+        "file:src/renderer/components/cardProgramKeeper.test.ts",
         "file:src/renderer/store/metaOverlayExecutor.test.ts",
         "file:src/renderer/store/pauseResumeExecutor.test.ts",
         "file:src/renderer/store/playingTilePressResultApplier.test.ts",
@@ -58299,6 +58423,7 @@
         "file:src/shared/gameplay-property-invariants.test.ts",
         "file:src/shared/match-claim-rules.test.ts",
         "file:src/shared/pairProximityHint.test.ts",
+        "file:src/shared/playable-onboarding-oracle.test.ts",
         "file:src/shared/shifting-spotlight-rules.test.ts",
         "file:src/shared/softlock-fairness.test.ts",
         "file:src/shared/softlock-generator-contract.test.ts",
@@ -65809,6 +65934,14 @@
       "endLine": 65
     },
     {
+      "id": "symbol:src/renderer/components/cardProgramKeeper.ts#buildCardProgramKeeperRow",
+      "name": "buildCardProgramKeeperRow",
+      "kind": "value",
+      "file": "src/renderer/components/cardProgramKeeper.ts",
+      "line": 22,
+      "endLine": 65
+    },
+    {
       "id": "symbol:src/renderer/components/cardShards.ts#cardShardPieces",
       "name": "cardShardPieces",
       "kind": "value",
@@ -65909,16 +66042,24 @@
       "name": "CardShardSystem",
       "kind": "type",
       "file": "src/renderer/components/cardShardSystem.ts",
-      "line": 285,
-      "endLine": 285
+      "line": 302,
+      "endLine": 302
     },
     {
       "id": "symbol:src/renderer/components/cardShardSystem.ts#createCardShardSystem",
       "name": "createCardShardSystem",
       "kind": "value",
       "file": "src/renderer/components/cardShardSystem.ts",
-      "line": 156,
-      "endLine": 283
+      "line": 180,
+      "endLine": 300
+    },
+    {
+      "id": "symbol:src/renderer/components/cardShardSystem.ts#prewarmCardShardShaders",
+      "name": "prewarmCardShardShaders",
+      "kind": "value",
+      "file": "src/renderer/components/cardShardSystem.ts",
+      "line": 168,
+      "endLine": 178
     },
     {
       "id": "symbol:src/renderer/components/cardStatusPaint.ts#paintCardStatus",
@@ -66213,8 +66354,8 @@
       "name": "createDistantCardPage",
       "kind": "function",
       "file": "src/renderer/components/distantCardPage.ts",
-      "line": 24,
-      "endLine": 112
+      "line": 55,
+      "endLine": 134
     },
     {
       "id": "symbol:src/renderer/components/distantCardPage.ts#DISTANT_CARD_PAGE_SIZE",
@@ -66231,6 +66372,14 @@
       "file": "src/renderer/components/distantCardPage.ts",
       "line": 11,
       "endLine": 21
+    },
+    {
+      "id": "symbol:src/renderer/components/distantCardPage.ts#prewarmDistantCardPageShaders",
+      "name": "prewarmDistantCardPageShaders",
+      "kind": "value",
+      "file": "src/renderer/components/distantCardPage.ts",
+      "line": 42,
+      "endLine": 52
     },
     {
       "id": "symbol:src/renderer/components/DistantCards.tsx#DistantCards",
@@ -70273,20 +70422,28 @@
       "endLine": 1133
     },
     {
+      "id": "symbol:src/renderer/components/shaderErrorChecks.ts#applyShaderErrorChecks",
+      "name": "applyShaderErrorChecks",
+      "kind": "value",
+      "file": "src/renderer/components/shaderErrorChecks.ts",
+      "line": 20,
+      "endLine": 22
+    },
+    {
       "id": "symbol:src/renderer/components/shaderFirstUse.ts#finishShaderProgramsOffFrame",
       "name": "finishShaderProgramsOffFrame",
       "kind": "value",
       "file": "src/renderer/components/shaderFirstUse.ts",
-      "line": 23,
-      "endLine": 49
+      "line": 45,
+      "endLine": 69
     },
     {
       "id": "symbol:src/renderer/components/shaderFirstUse.ts#SHADER_FIRST_USE_MAX_LOOKS",
       "name": "SHADER_FIRST_USE_MAX_LOOKS",
       "kind": "value",
       "file": "src/renderer/components/shaderFirstUse.ts",
-      "line": 21,
-      "endLine": 21
+      "line": 26,
+      "endLine": 26
     },
     {
       "id": "symbol:src/renderer/components/shuffleFlipAnimation.ts#computeBoardEntranceMotionBudgetMs",
@@ -70405,8 +70562,8 @@
       "name": "default",
       "kind": "ExportAssignment",
       "file": "src/renderer/components/StartupIntro.tsx",
-      "line": 982,
-      "endLine": 982
+      "line": 984,
+      "endLine": 984
     },
     {
       "id": "symbol:src/renderer/components/startupIntroConfig.ts#createIntroSeed",
@@ -70661,32 +70818,32 @@
       "name": "BOARD_CROWN_PLACED_EVENT",
       "kind": "value",
       "file": "src/renderer/components/TileBoard.tsx",
-      "line": 308,
-      "endLine": 308
+      "line": 309,
+      "endLine": 309
     },
     {
       "id": "symbol:src/renderer/components/TileBoard.tsx#default",
       "name": "default",
       "kind": "ExportAssignment",
       "file": "src/renderer/components/TileBoard.tsx",
-      "line": 3398,
-      "endLine": 3398
+      "line": 3400,
+      "endLine": 3400
     },
     {
       "id": "symbol:src/renderer/components/TileBoard.tsx#TileBoardClientRect",
       "name": "TileBoardClientRect",
       "kind": "type",
       "file": "src/renderer/components/TileBoard.tsx",
-      "line": 310,
-      "endLine": 317
+      "line": 311,
+      "endLine": 318
     },
     {
       "id": "symbol:src/renderer/components/TileBoard.tsx#TileBoardHandle",
       "name": "TileBoardHandle",
       "kind": "type",
       "file": "src/renderer/components/TileBoard.tsx",
-      "line": 319,
-      "endLine": 323
+      "line": 320,
+      "endLine": 324
     },
     {
       "id": "symbol:src/renderer/components/tileBoardBreakWave.ts#BREAK_WAVE_MAX_DELAY_SECONDS",
@@ -71161,6 +71318,14 @@
       "endLine": 32
     },
     {
+      "id": "symbol:src/renderer/components/tileBoardCardWindow.ts#boardDrawsDistantCards",
+      "name": "boardDrawsDistantCards",
+      "kind": "value",
+      "file": "src/renderer/components/tileBoardCardWindow.ts",
+      "line": 10,
+      "endLine": 10
+    },
+    {
       "id": "symbol:src/renderer/components/tileBoardCardWindow.ts#CardWindow",
       "name": "CardWindow",
       "kind": "interface",
@@ -71181,8 +71346,8 @@
       "name": "getTileBoardCardWindow",
       "kind": "function",
       "file": "src/renderer/components/tileBoardCardWindow.ts",
-      "line": 10,
-      "endLine": 43
+      "line": 13,
+      "endLine": 46
     },
     {
       "id": "symbol:src/renderer/components/tileBoardDisposables.ts#disposeTileBoardResource",
@@ -72669,32 +72834,32 @@
       "name": "default",
       "kind": "ExportAssignment",
       "file": "src/renderer/components/TileBoardScene.tsx",
-      "line": 781,
-      "endLine": 781
+      "line": 803,
+      "endLine": 803
     },
     {
       "id": "symbol:src/renderer/components/TileBoardScene.tsx#TileBoardSceneHandle",
       "name": "TileBoardSceneHandle",
       "kind": "ExportSpecifier",
       "file": "src/renderer/components/TileBoardScene.tsx",
-      "line": 186,
-      "endLine": 186
+      "line": 189,
+      "endLine": 189
     },
     {
       "id": "symbol:src/renderer/components/TileBoardScene.tsx#TileHoverTiltState",
       "name": "TileHoverTiltState",
       "kind": "ExportSpecifier",
       "file": "src/renderer/components/TileBoardScene.tsx",
-      "line": 101,
-      "endLine": 101
+      "line": 104,
+      "endLine": 104
     },
     {
       "id": "symbol:src/renderer/components/TileBoardSceneBoardGroup.tsx#TileBoardSceneBoardGroup",
       "name": "TileBoardSceneBoardGroup",
       "kind": "value",
       "file": "src/renderer/components/TileBoardSceneBoardGroup.tsx",
-      "line": 65,
-      "endLine": 226
+      "line": 68,
+      "endLine": 243
     },
     {
       "id": "symbol:src/renderer/components/tileBoardSceneFrame.ts#runTileBoardSceneFrame",
@@ -92829,32 +92994,32 @@
       "name": "getPlayableOnboardingPrompt",
       "kind": "value",
       "file": "src/shared/playable-onboarding.ts",
-      "line": 214,
-      "endLine": 214
+      "line": 232,
+      "endLine": 232
     },
     {
       "id": "symbol:src/shared/playable-onboarding.ts#getPlayableOnboardingScenario",
       "name": "getPlayableOnboardingScenario",
       "kind": "value",
       "file": "src/shared/playable-onboarding.ts",
-      "line": 123,
-      "endLine": 179
+      "line": 134,
+      "endLine": 190
     },
     {
       "id": "symbol:src/shared/playable-onboarding.ts#getPlayableOnboardingScenarioForSave",
       "name": "getPlayableOnboardingScenarioForSave",
       "kind": "value",
       "file": "src/shared/playable-onboarding.ts",
-      "line": 181,
-      "endLine": 186
+      "line": 192,
+      "endLine": 197
     },
     {
       "id": "symbol:src/shared/playable-onboarding.ts#getPlayableOnboardingStep",
       "name": "getPlayableOnboardingStep",
       "kind": "value",
       "file": "src/shared/playable-onboarding.ts",
-      "line": 188,
-      "endLine": 212
+      "line": 199,
+      "endLine": 230
     },
     {
       "id": "symbol:src/shared/playable-onboarding.ts#OnboardingScenario",
@@ -118754,6 +118919,12 @@
       "kind": "exports"
     },
     {
+      "id": "exports:src/renderer/components/cardProgramKeeper.ts->symbol:src/renderer/components/cardProgramKeeper.ts#buildCardProgramKeeperRow",
+      "source": "file:src/renderer/components/cardProgramKeeper.ts",
+      "target": "symbol:src/renderer/components/cardProgramKeeper.ts#buildCardProgramKeeperRow",
+      "kind": "exports"
+    },
+    {
       "id": "exports:src/renderer/components/cardShards.ts->symbol:src/renderer/components/cardShards.ts#cardShardPieces",
       "source": "file:src/renderer/components/cardShards.ts",
       "target": "symbol:src/renderer/components/cardShards.ts#cardShardPieces",
@@ -118835,6 +119006,12 @@
       "id": "exports:src/renderer/components/cardShardSystem.ts->symbol:src/renderer/components/cardShardSystem.ts#createCardShardSystem",
       "source": "file:src/renderer/components/cardShardSystem.ts",
       "target": "symbol:src/renderer/components/cardShardSystem.ts#createCardShardSystem",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/components/cardShardSystem.ts->symbol:src/renderer/components/cardShardSystem.ts#prewarmCardShardShaders",
+      "source": "file:src/renderer/components/cardShardSystem.ts",
+      "target": "symbol:src/renderer/components/cardShardSystem.ts#prewarmCardShardShaders",
       "kind": "exports"
     },
     {
@@ -119069,6 +119246,12 @@
       "id": "exports:src/renderer/components/distantCardPage.ts->symbol:src/renderer/components/distantCardPage.ts#DistantCardPageInput",
       "source": "file:src/renderer/components/distantCardPage.ts",
       "target": "symbol:src/renderer/components/distantCardPage.ts#DistantCardPageInput",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/components/distantCardPage.ts->symbol:src/renderer/components/distantCardPage.ts#prewarmDistantCardPageShaders",
+      "source": "file:src/renderer/components/distantCardPage.ts",
+      "target": "symbol:src/renderer/components/distantCardPage.ts#prewarmDistantCardPageShaders",
       "kind": "exports"
     },
     {
@@ -122102,6 +122285,12 @@
       "kind": "exports"
     },
     {
+      "id": "exports:src/renderer/components/shaderErrorChecks.ts->symbol:src/renderer/components/shaderErrorChecks.ts#applyShaderErrorChecks",
+      "source": "file:src/renderer/components/shaderErrorChecks.ts",
+      "target": "symbol:src/renderer/components/shaderErrorChecks.ts#applyShaderErrorChecks",
+      "kind": "exports"
+    },
+    {
       "id": "exports:src/renderer/components/shaderFirstUse.ts->symbol:src/renderer/components/shaderFirstUse.ts#finishShaderProgramsOffFrame",
       "source": "file:src/renderer/components/shaderFirstUse.ts",
       "target": "symbol:src/renderer/components/shaderFirstUse.ts#finishShaderProgramsOffFrame",
@@ -122765,6 +122954,12 @@
       "id": "exports:src/renderer/components/tileBoardCardTint.ts->symbol:src/renderer/components/tileBoardCardTint.ts#TileBoardCardTintInput",
       "source": "file:src/renderer/components/tileBoardCardTint.ts",
       "target": "symbol:src/renderer/components/tileBoardCardTint.ts#TileBoardCardTintInput",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/components/tileBoardCardWindow.ts->symbol:src/renderer/components/tileBoardCardWindow.ts#boardDrawsDistantCards",
+      "source": "file:src/renderer/components/tileBoardCardWindow.ts",
+      "target": "symbol:src/renderer/components/tileBoardCardWindow.ts#boardDrawsDistantCards",
       "kind": "exports"
     },
     {
@@ -157457,6 +157652,66 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/renderer/components/cardProgramKeeper.test.ts->src/renderer/components/cardProgramKeeper.ts",
+      "source": "file:src/renderer/components/cardProgramKeeper.test.ts",
+      "target": "file:src/renderer/components/cardProgramKeeper.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/cardProgramKeeper.test.ts->src/renderer/components/tileBoardCardWindow.ts",
+      "source": "file:src/renderer/components/cardProgramKeeper.test.ts",
+      "target": "file:src/renderer/components/tileBoardCardWindow.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/cardProgramKeeper.test.ts->src/shared/contracts.ts",
+      "source": "file:src/renderer/components/cardProgramKeeper.test.ts",
+      "target": "file:src/shared/contracts.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/cardProgramKeeper.test.ts->src/shared/memorize-phase-rules.ts",
+      "source": "file:src/renderer/components/cardProgramKeeper.test.ts",
+      "target": "file:src/shared/memorize-phase-rules.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/cardProgramKeeper.test.ts->src/shared/next-floor-transition-rules.ts",
+      "source": "file:src/renderer/components/cardProgramKeeper.test.ts",
+      "target": "file:src/shared/next-floor-transition-rules.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/cardProgramKeeper.test.ts->src/shared/run-creation-rules.ts",
+      "source": "file:src/renderer/components/cardProgramKeeper.test.ts",
+      "target": "file:src/shared/run-creation-rules.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/cardProgramKeeper.ts->src/renderer/components/tileBoardCardWindow.ts",
+      "source": "file:src/renderer/components/cardProgramKeeper.ts",
+      "target": "file:src/renderer/components/tileBoardCardWindow.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/cardProgramKeeper.ts->src/renderer/components/tileBoardRows.ts",
+      "source": "file:src/renderer/components/cardProgramKeeper.ts",
+      "target": "file:src/renderer/components/tileBoardRows.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/cardProgramKeeper.ts->src/renderer/components/tileBoardTransform.ts",
+      "source": "file:src/renderer/components/cardProgramKeeper.ts",
+      "target": "file:src/renderer/components/tileBoardTransform.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/cardProgramKeeper.ts->src/shared/contracts.ts",
+      "source": "file:src/renderer/components/cardProgramKeeper.ts",
+      "target": "file:src/shared/contracts.ts",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/renderer/components/cardShards.test.ts->src/renderer/components/cardShards.ts",
       "source": "file:src/renderer/components/cardShards.test.ts",
       "target": "file:src/renderer/components/cardShards.ts",
@@ -164447,6 +164702,12 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/renderer/components/StartupIntro.tsx->src/renderer/components/shaderErrorChecks.ts",
+      "source": "file:src/renderer/components/StartupIntro.tsx",
+      "target": "file:src/renderer/components/shaderErrorChecks.ts",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/renderer/components/StartupIntro.tsx->src/renderer/components/startupIntroConfig.ts",
       "source": "file:src/renderer/components/StartupIntro.tsx",
       "target": "file:src/renderer/components/startupIntroConfig.ts",
@@ -165326,6 +165587,12 @@
       "id": "imports:src/renderer/components/TileBoard.tsx->src/renderer/components/nextFloorWarmupState.ts",
       "source": "file:src/renderer/components/TileBoard.tsx",
       "target": "file:src/renderer/components/nextFloorWarmupState.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/TileBoard.tsx->src/renderer/components/shaderErrorChecks.ts",
+      "source": "file:src/renderer/components/TileBoard.tsx",
+      "target": "file:src/renderer/components/shaderErrorChecks.ts",
       "kind": "imports"
     },
     {
@@ -167231,6 +167498,24 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/renderer/components/TileBoardScene.tsx->src/renderer/components/cardProgramKeeper.ts",
+      "source": "file:src/renderer/components/TileBoardScene.tsx",
+      "target": "file:src/renderer/components/cardProgramKeeper.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/TileBoardScene.tsx->src/renderer/components/cardShardSystem.ts",
+      "source": "file:src/renderer/components/TileBoardScene.tsx",
+      "target": "file:src/renderer/components/cardShardSystem.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/TileBoardScene.tsx->src/renderer/components/distantCardPage.ts",
+      "source": "file:src/renderer/components/TileBoardScene.tsx",
+      "target": "file:src/renderer/components/distantCardPage.ts",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/renderer/components/TileBoardScene.tsx->src/renderer/components/DistantCards.tsx",
       "source": "file:src/renderer/components/TileBoardScene.tsx",
       "target": "file:src/renderer/components/DistantCards.tsx",
@@ -167558,6 +167843,12 @@
       "id": "imports:src/renderer/components/TileBoardSceneBoardGroup.tsx->src/renderer/components/tileBoardRuneField.ts",
       "source": "file:src/renderer/components/TileBoardSceneBoardGroup.tsx",
       "target": "file:src/renderer/components/tileBoardRuneField.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/TileBoardSceneBoardGroup.tsx->src/renderer/components/tileBoardSceneRegistries.ts",
+      "source": "file:src/renderer/components/TileBoardSceneBoardGroup.tsx",
+      "target": "file:src/renderer/components/tileBoardSceneRegistries.ts",
       "kind": "imports"
     },
     {
@@ -182297,6 +182588,36 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/shared/playable-onboarding-oracle.test.ts->src/shared/contracts.ts",
+      "source": "file:src/shared/playable-onboarding-oracle.test.ts",
+      "target": "file:src/shared/contracts.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/playable-onboarding-oracle.test.ts->src/shared/game-core.ts",
+      "source": "file:src/shared/playable-onboarding-oracle.test.ts",
+      "target": "file:src/shared/game-core.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/playable-onboarding-oracle.test.ts->src/shared/playable-onboarding.ts",
+      "source": "file:src/shared/playable-onboarding-oracle.test.ts",
+      "target": "file:src/shared/playable-onboarding.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/playable-onboarding-oracle.test.ts->src/shared/rng.ts",
+      "source": "file:src/shared/playable-onboarding-oracle.test.ts",
+      "target": "file:src/shared/rng.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/playable-onboarding-oracle.test.ts->src/shared/tile-identity.ts",
+      "source": "file:src/shared/playable-onboarding-oracle.test.ts",
+      "target": "file:src/shared/tile-identity.ts",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/shared/playable-onboarding.test.ts->src/shared/board-generation.ts",
       "source": "file:src/shared/playable-onboarding.test.ts",
       "target": "file:src/shared/board-generation.ts",
@@ -197027,6 +197348,12 @@
       "kind": "tested_by"
     },
     {
+      "id": "tested_by:src/renderer/components/cardProgramKeeper.ts->file:src/renderer/components/cardProgramKeeper.test.ts",
+      "source": "file:src/renderer/components/cardProgramKeeper.ts",
+      "target": "file:src/renderer/components/cardProgramKeeper.test.ts",
+      "kind": "tested_by"
+    },
+    {
       "id": "tested_by:src/renderer/components/cardShards.ts->file:src/renderer/components/cardShards.test.ts",
       "source": "file:src/renderer/components/cardShards.ts",
       "target": "file:src/renderer/components/cardShards.test.ts",
@@ -198014,6 +198341,12 @@
       "id": "tested_by:src/renderer/components/tileBoardCardTint.ts->file:src/renderer/components/tileBoardCardTint.test.ts",
       "source": "file:src/renderer/components/tileBoardCardTint.ts",
       "target": "file:src/renderer/components/tileBoardCardTint.test.ts",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:src/renderer/components/tileBoardCardWindow.ts->file:src/renderer/components/cardProgramKeeper.test.ts",
+      "source": "file:src/renderer/components/tileBoardCardWindow.ts",
+      "target": "file:src/renderer/components/cardProgramKeeper.test.ts",
       "kind": "tested_by"
     },
     {
@@ -200801,6 +201134,12 @@
       "kind": "tested_by"
     },
     {
+      "id": "tested_by:src/shared/contracts.ts->file:src/renderer/components/cardProgramKeeper.test.ts",
+      "source": "file:src/shared/contracts.ts",
+      "target": "file:src/renderer/components/cardProgramKeeper.test.ts",
+      "kind": "tested_by"
+    },
+    {
       "id": "tested_by:src/shared/contracts.ts->file:src/renderer/components/ChooseYourPathScreen.test.tsx",
       "source": "file:src/shared/contracts.ts",
       "target": "file:src/renderer/components/ChooseYourPathScreen.test.tsx",
@@ -201878,6 +202217,12 @@
       "id": "tested_by:src/shared/contracts.ts->file:src/shared/personal-best.test.ts",
       "source": "file:src/shared/contracts.ts",
       "target": "file:src/shared/personal-best.test.ts",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:src/shared/contracts.ts->file:src/shared/playable-onboarding-oracle.test.ts",
+      "source": "file:src/shared/contracts.ts",
+      "target": "file:src/shared/playable-onboarding-oracle.test.ts",
       "kind": "tested_by"
     },
     {
@@ -203585,6 +203930,12 @@
       "kind": "tested_by"
     },
     {
+      "id": "tested_by:src/shared/game-core.ts->file:src/shared/playable-onboarding-oracle.test.ts",
+      "source": "file:src/shared/game-core.ts",
+      "target": "file:src/shared/playable-onboarding-oracle.test.ts",
+      "kind": "tested_by"
+    },
+    {
       "id": "tested_by:src/shared/game-core.ts->file:src/shared/playable-onboarding.test.ts",
       "source": "file:src/shared/game-core.ts",
       "target": "file:src/shared/playable-onboarding.test.ts",
@@ -204851,6 +205202,12 @@
       "kind": "tested_by"
     },
     {
+      "id": "tested_by:src/shared/memorize-phase-rules.ts->file:src/renderer/components/cardProgramKeeper.test.ts",
+      "source": "file:src/shared/memorize-phase-rules.ts",
+      "target": "file:src/renderer/components/cardProgramKeeper.test.ts",
+      "kind": "tested_by"
+    },
+    {
       "id": "tested_by:src/shared/memorize-phase-rules.ts->file:src/shared/memorize-phase-rules.test.ts",
       "source": "file:src/shared/memorize-phase-rules.ts",
       "target": "file:src/shared/memorize-phase-rules.test.ts",
@@ -205121,6 +205478,12 @@
       "kind": "tested_by"
     },
     {
+      "id": "tested_by:src/shared/next-floor-transition-rules.ts->file:src/renderer/components/cardProgramKeeper.test.ts",
+      "source": "file:src/shared/next-floor-transition-rules.ts",
+      "target": "file:src/renderer/components/cardProgramKeeper.test.ts",
+      "kind": "tested_by"
+    },
+    {
       "id": "tested_by:src/shared/next-floor-transition-rules.ts->file:src/renderer/components/RunShellFeaturedGoal.test.tsx",
       "source": "file:src/shared/next-floor-transition-rules.ts",
       "target": "file:src/renderer/components/RunShellFeaturedGoal.test.tsx",
@@ -205292,6 +205655,12 @@
       "id": "tested_by:src/shared/playable-onboarding.ts->file:src/renderer/components/PlayableOnboardingHarness.test.tsx",
       "source": "file:src/shared/playable-onboarding.ts",
       "target": "file:src/renderer/components/PlayableOnboardingHarness.test.tsx",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:src/shared/playable-onboarding.ts->file:src/shared/playable-onboarding-oracle.test.ts",
+      "source": "file:src/shared/playable-onboarding.ts",
+      "target": "file:src/shared/playable-onboarding-oracle.test.ts",
       "kind": "tested_by"
     },
     {
@@ -206159,6 +206528,12 @@
       "kind": "tested_by"
     },
     {
+      "id": "tested_by:src/shared/rng.ts->file:src/shared/playable-onboarding-oracle.test.ts",
+      "source": "file:src/shared/rng.ts",
+      "target": "file:src/shared/playable-onboarding-oracle.test.ts",
+      "kind": "tested_by"
+    },
+    {
       "id": "tested_by:src/shared/rng.ts->file:src/shared/rng.test.ts",
       "source": "file:src/shared/rng.ts",
       "target": "file:src/shared/rng.test.ts",
@@ -206180,6 +206555,12 @@
       "id": "tested_by:src/shared/run-creation-rules.ts->file:src/renderer/App.test.tsx",
       "source": "file:src/shared/run-creation-rules.ts",
       "target": "file:src/renderer/App.test.tsx",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:src/shared/run-creation-rules.ts->file:src/renderer/components/cardProgramKeeper.test.ts",
+      "source": "file:src/shared/run-creation-rules.ts",
+      "target": "file:src/renderer/components/cardProgramKeeper.test.ts",
       "kind": "tested_by"
     },
     {
@@ -208262,6 +208643,12 @@
       "id": "tested_by:src/shared/tile-identity.ts->file:src/shared/pairProximityHint.test.ts",
       "source": "file:src/shared/tile-identity.ts",
       "target": "file:src/shared/pairProximityHint.test.ts",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:src/shared/tile-identity.ts->file:src/shared/playable-onboarding-oracle.test.ts",
+      "source": "file:src/shared/tile-identity.ts",
+      "target": "file:src/shared/playable-onboarding-oracle.test.ts",
       "kind": "tested_by"
     },
     {
