@@ -20,7 +20,7 @@ for (const [id, us] of self) {
     total += us;
     const chain = []; let cur = parent.get(id);
     while (cur != null && chain.length < 40) { const w = where(nodes.get(cur).callFrame); if (w) chain.push(w); cur = parent.get(cur); }
-    const app = chain.filter((w) => w.startsWith('src/')).slice(0, 3).join(' <- ') || chain.slice(0, 3).join(' <- ');
+    const app = chain.filter((w) => w.startsWith("src/")).slice(0, Number(process.env.DEPTH ?? 3)).join(' <- ') || chain.slice(0, 3).join(' <- ');
     agg.set(app, (agg.get(app) ?? 0) + us);
 }
 console.log(`${target}: ${(total / 1000).toFixed(0)} ms`);
