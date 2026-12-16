@@ -5,6 +5,27 @@ import { desktopClient } from '../desktop-client';
 
 let consecutiveWriteFailures = 0;
 
+/** The last save revision main handed over with a reload (`saveFileWatch.ts`); 0 until one. */
+let saveRevision = 0;
+let onSaveWritten: (() => void) | null = null;
+
+export const noteSaveRevision = (revision: number): void => {
+    saveRevision = revision;
+};
+
+/** Wired once from `useAppStore`: after a write, ask whether the file had changed under the game. */
+export const registerSaveWrittenHandler = (fn: (() => void) | null): void => {
+    onSaveWritten = fn;
+};
+
+const notifySaveWritten = (): void => {
+    try {
+        onSaveWritten?.();
+    } catch (error) {
+        console.error('[persist] save-written handler failed', error);
+    }
+};
+
 type PersistenceWriteOperation = 'game' | 'settings';
 type SaveHealthStatus = 'ok' | 'transient_write_failed' | 'repeated_write_failed';
 
@@ -72,8 +93,9 @@ export const saveHealthCopyForSnapshot = (snapshot: SaveHealthSnapshot): string 
 
 export const persistSaveData = async (saveData: SaveData): Promise<SaveData> => {
     try {
-        const out = normalizeUnknownSaveDataOrThrow(await desktopClient.saveGame(saveData));
+        const out = normalizeUnknownSaveDataOrThrow(await desktopClient.saveGame(saveData, saveRevision));
         resetSaveHealth();
+        notifySaveWritten();
         return out;
     } catch (error) {
         consecutiveWriteFailures += 1;
@@ -91,6 +113,7 @@ export const persistSaveSettings = async (settings: Settings): Promise<Settings>
     try {
         const out = normalizeUnknownSettingsOrThrow(await desktopClient.saveSettings(settings));
         resetSaveHealth();
+        notifySaveWritten();
         return out;
     } catch (error) {
         consecutiveWriteFailures += 1;

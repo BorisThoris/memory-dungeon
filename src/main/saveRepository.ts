@@ -29,6 +29,11 @@ interface MachineStoreShape {
 export interface SaveRepository {
     getSaveData: () => unknown;
     setSaveData: (saveData: SaveData) => void;
+    /**
+     * Empties the synced file so a damaged one can be written over (its text was set aside first):
+     * `electron-store` reads the whole file before every write and refuses one that does not parse.
+     */
+    clearSaveFile?: () => void;
     /** Where the store keeps its file, so an unreadable save can be copied aside before reset. */
     saveFilePath: () => string;
     /** Window placement is a property of this machine, not of the save, so it never travels. */
@@ -112,6 +117,10 @@ export class ElectronStoreSaveRepository implements SaveRepository {
         } catch (error) {
             console.error('[persistence] machine settings write failed', error);
         }
+    }
+
+    clearSaveFile(): void {
+        this.store.clear();
     }
 
     saveFilePath(): string {

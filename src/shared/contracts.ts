@@ -1708,10 +1708,26 @@ export interface RendererErrorReport {
     readonly componentStack: string | null;
 }
 
+/**
+ * What the save file holds now, against what the running game last loaded or wrote (SR-B3,
+ * `src/main/save-file-guard.ts`). `reloaded`: Steam Cloud or another device replaced it, and this
+ * is the save to load (this session's copy is kept beside it). `rewrite`: the file is gone or
+ * damaged, so write the profile again. `unreadable`: a save this build cannot read replaced it.
+ */
+export type SaveFileCheckResult =
+    | { readonly status: 'unchanged' | 'rewrite' | 'unreadable' }
+    | { readonly status: 'reloaded'; readonly saveData: SaveData; readonly revision: number };
+
 export interface DesktopApi {
     saveSettings: (settings: Settings) => Promise<unknown>;
     getSaveData: () => Promise<unknown>;
-    saveGame: (data: SaveData) => Promise<unknown>;
+    /**
+     * `revision` is the last one `checkSaveFile` handed over (0 before any): a snapshot made from a
+     * profile that has since been replaced is kept aside, not written.
+     */
+    saveGame: (data: SaveData, revision?: number) => Promise<unknown>;
+    /** Has the save changed on disk under the running game? (`SaveFileCheckResult`) */
+    checkSaveFile: () => Promise<unknown>;
     /**
      * Sets an unreadable save aside and starts a fresh profile. Only reachable from the notice the
      * player sees when their save could not be read, and never destructive: the old file is kept.

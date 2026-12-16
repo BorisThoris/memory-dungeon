@@ -6,7 +6,8 @@ import { DESKTOP_IPC_CHANNELS } from '../shared/ipc-channels';
 const desktopApi: DesktopApi = {
     saveSettings: (settings) => ipcRenderer.invoke(DESKTOP_IPC_CHANNELS.saveSettings, settings),
     getSaveData: () => ipcRenderer.invoke(DESKTOP_IPC_CHANNELS.getSaveData),
-    saveGame: (data) => ipcRenderer.invoke(DESKTOP_IPC_CHANNELS.saveGame, data),
+    saveGame: (data, revision) => ipcRenderer.invoke(DESKTOP_IPC_CHANNELS.saveGame, data, revision),
+    checkSaveFile: () => ipcRenderer.invoke(DESKTOP_IPC_CHANNELS.checkSaveFile),
     recoverUnreadableSave: () => ipcRenderer.invoke(DESKTOP_IPC_CHANNELS.recoverUnreadableSave),
     reportRendererError: (report, kind) => ipcRenderer.invoke(DESKTOP_IPC_CHANNELS.reportRendererError, report, kind),
     getCrashReportSummary: () => ipcRenderer.invoke(DESKTOP_IPC_CHANNELS.getCrashReportSummary),

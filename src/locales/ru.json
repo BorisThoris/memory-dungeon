@@ -3387,6 +3387,7 @@
   "Your record": "Ваш рекорд",
   "Your relics": "Ваши реликвии",
   "Your runs over time": "Ваши забеги во времени",
+  "Your save changed on disk (Steam Cloud or another device), so it was loaded. The copy from this session is kept beside it.": "Ваш файл сохранения изменился на диске (Steam Cloud или другое устройство), поэтому он был загружен. Копия из этой сессии сохранена рядом с ним.",
   "Your saved progress is on disk and has not been changed. Reloading returns you to the menu.": "Ваш сохранённый прогресс на диске и не изменился. Перезагрузка вернёт вас в меню.",
   "Your turns ran out on floor {0}.": "Ваши ходы кончились на этаже {0}.",
   "Your water puts out fires and washes the cards around it along": "Ваша вода тушит огонь и смывает карты вокруг",

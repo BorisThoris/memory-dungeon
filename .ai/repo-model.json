@@ -3,13 +3,13 @@
   "generator": "scripts/ai-repo-model.mjs",
   "repository": {
     "name": "memory-dungeon",
-    "trackedFileCount": 3929,
-    "codeFileCount": 1707,
-    "exportedSymbolCount": 5601,
+    "trackedFileCount": 3934,
+    "codeFileCount": 1711,
+    "exportedSymbolCount": 5618,
     "contentItemCount": 16,
     "mechanicCount": 117,
     "stateFieldCount": 188,
-    "relationshipCount": 16149
+    "relationshipCount": 16187
   },
   "inventory": [
     {
@@ -927,8 +927,8 @@
     {
       "path": "docs/internal-wiki/DOCS_CATALOG.md",
       "category": "documentation",
-      "bytes": 26532,
-      "sha256": "923d1001b9e0a5a3e668c0a24957f0a1af8774ae67128adc81509ce9b14c0546"
+      "bytes": 26729,
+      "sha256": "a1e795160e87132ca1b20aedab427d48e49610bb070b169145f9d1cb86c20512"
     },
     {
       "path": "docs/internal-wiki/E2E_AND_QA.md",
@@ -1371,8 +1371,8 @@
     {
       "path": "docs/product/COMPETITOR_REFRESH_2026-12-15.md",
       "category": "documentation",
-      "bytes": 22470,
-      "sha256": "1c694311b6b6a1e060532f9b3894b767aeaff99e546304e379dbeccba6474070"
+      "bytes": 22648,
+      "sha256": "3e5798acbf25b7141e0f9850553f916cbb85c8022880902a56155984986fc27a"
     },
     {
       "path": "docs/product/COMPLETE_PRODUCT_DEFINITION_OF_DONE.md",
@@ -2623,6 +2623,12 @@
       "sha256": "d3dacc1ddfeac2cb217ce163666723d0fa6fb7102a3c54e212a0cb26ba73aab0"
     },
     {
+      "path": "docs/steam/steam-cloud.md",
+      "category": "documentation",
+      "bytes": 6535,
+      "sha256": "0c4514523ba801868d3dd14743b3eadf28ced32cde5c4fc54a77be3520c60531"
+    },
+    {
       "path": "docs/steam/steam-launch-plan.md",
       "category": "documentation",
       "bytes": 13227,
@@ -2679,8 +2685,8 @@
     {
       "path": "docs/steam/steam-store-page.md",
       "category": "documentation",
-      "bytes": 40691,
-      "sha256": "39be0432f6d52dff9f2d9ce33b277891ad507cb87cfcf99928628aa4cc37c1c6"
+      "bytes": 40770,
+      "sha256": "94e2efafe345d5748704a9257c19c034c723813030cb718e6caa795cb11710c6"
     },
     {
       "path": "docs/SYMBOL_GUIDELINES.md",
@@ -2704,7 +2710,7 @@
       "path": "docs/system-diagrams/README.md",
       "category": "documentation",
       "bytes": 33564,
-      "sha256": "84e4087fc9789bc9233a6f30c4ab678999eade90ad164f0bebcc8297a2735e72"
+      "sha256": "df0277f8c93dd84a28c7c378972dcd55e44b0a2df97095b34bff367eaaf57229"
     },
     {
       "path": "docs/THESIS_THE_ADDICTIVE_LOOP.md",
@@ -5895,8 +5901,8 @@
     {
       "path": "scripts/i18n/sources.json",
       "category": "script",
-      "bytes": 268378,
-      "sha256": "6ae399f3bbab3070f0a4cc2769102da34fb010f976cc4c8983e701da06014f8e"
+      "bytes": 268522,
+      "sha256": "6c7bbb80424d1c8423bdf1e647fae0fd8894c81af572e58d2a886d18a61977b5"
     },
     {
       "path": "scripts/mechanic-accountability.ts",
@@ -6549,44 +6555,44 @@
     {
       "path": "src/locales/de.json",
       "category": "source",
-      "bytes": 428042,
-      "sha256": "d9b750ce6f311489f4cf0a650e4a10e3e5f9d0fe84a431b25f9d3b34f3d583d3"
+      "bytes": 428347,
+      "sha256": "789f717fbe7492d2f5ca3907a244e77e18adbc52086e36898acd58ba33f53b34"
     },
     {
       "path": "src/locales/en.json",
       "category": "source",
-      "bytes": 394583,
-      "sha256": "40d7bce7b4bbb13f58937738ac7121f529a8bcb0925eb9c0d1dc1de523a8fadd"
+      "bytes": 394837,
+      "sha256": "5228e4a2879e2392aa504d0ee137bb10abd4305e0e1e2be8a0310265de6bc496"
     },
     {
       "path": "src/locales/es.json",
       "category": "source",
-      "bytes": 430138,
-      "sha256": "621efd4e5b23c150238fbf1ae45e50e883d734b639d1e36d48064933a7e56a49"
+      "bytes": 430423,
+      "sha256": "2d861048bc1f00791460a78f45a3cca63c6fbece9afafc900454fc9e88970d8a"
     },
     {
       "path": "src/locales/fr.json",
       "category": "source",
-      "bytes": 439716,
-      "sha256": "14f0970bc310ad223963191f807b520060d3f7493f9c84affbf04a195289bfca"
+      "bytes": 440009,
+      "sha256": "d478b7e89dab03ed00a335cd5df52ce6d1d6f511a482e98ec5b15a41b68f7a54"
     },
     {
       "path": "src/locales/pt-BR.json",
       "category": "source",
-      "bytes": 428237,
-      "sha256": "f7af0e8899773d6df98c34f628b3db28d788f443c84a48a7ff2f64137466c33a"
+      "bytes": 428509,
+      "sha256": "ae0bbfd5a084ca573db98c15267f0903faad4bd7b0a338e9b0d27288bc01d0ea"
     },
     {
       "path": "src/locales/ru.json",
       "category": "source",
-      "bytes": 569464,
-      "sha256": "281c8bc4736c1704ecde4450fc5cf013796f34987ab83ffc83ad532cd7bad7a2"
+      "bytes": 569847,
+      "sha256": "df04b49e4b3e588a7a1520f490e8b6b1cda556be617a8ada3dd4169e72cffc04"
     },
     {
       "path": "src/locales/zh-Hans.json",
       "category": "source",
-      "bytes": 392182,
-      "sha256": "fb0eeb228924eb9f0f5bccecaa6c04b4b16052504cd18ab1e7653e1111aa897e"
+      "bytes": 392458,
+      "sha256": "913d60fbfe30d8507077cb3df6270e78df54bf68c7b6ad2faab59edf4d87b26f"
     },
     {
       "path": "src/main/app-protocol.test.ts",
@@ -6675,8 +6681,8 @@
     {
       "path": "src/main/ipc.ts",
       "category": "source",
-      "bytes": 17364,
-      "sha256": "9f458c11abf2c11a93bc9be5268a47b6a50b040ae056943f80ea94a6d4632cd5"
+      "bytes": 17754,
+      "sha256": "256d77e257f509fe6cde140868d34159c21eef0e74183543ca8e4ce15a413e57"
     },
     {
       "path": "src/main/persistence-write-error.test.ts",
@@ -6693,8 +6699,8 @@
     {
       "path": "src/main/persistence.ts",
       "category": "source",
-      "bytes": 6342,
-      "sha256": "118d094a4dd11b44a25413443c6b3f69435a8f213da965244898b3335849d6cf"
+      "bytes": 13656,
+      "sha256": "348aa458259571d93c861a36d61f6108da7e0cb9d59024abf72a857789d1eab0"
     },
     {
       "path": "src/main/renderer-csp.test.ts",
@@ -6727,6 +6733,18 @@
       "sha256": "6e12fdfd5f06d1982f6bfeb823aad1c13d6ffc85e7cc9aeb5b036041726d9aba"
     },
     {
+      "path": "src/main/save-file-guard.test.ts",
+      "category": "test",
+      "bytes": 8811,
+      "sha256": "458d64f5bfaa9dbe77cc71a4544258cc935127e5c88bbd68928709ac057d878a"
+    },
+    {
+      "path": "src/main/save-file-guard.ts",
+      "category": "source",
+      "bytes": 5497,
+      "sha256": "4bc56d6ed31297e5fdff36c3f6a5c2bea232a41b6daf4cd0acd6d9aaa8af1006"
+    },
+    {
       "path": "src/main/save-recovery-fs.ts",
       "category": "source",
       "bytes": 592,
@@ -6741,8 +6759,8 @@
     {
       "path": "src/main/save-recovery.ts",
       "category": "source",
-      "bytes": 4125,
-      "sha256": "269fa02e2cf177be64750528709173edb003a737f71ddb401ddf5e418261a30a"
+      "bytes": 4740,
+      "sha256": "7ce654142f3f7e0a464228a0a51db6829ce5770188a25b5457d7d72d111f851a"
     },
     {
       "path": "src/main/saveRepository.test.ts",
@@ -6753,8 +6771,8 @@
     {
       "path": "src/main/saveRepository.ts",
       "category": "source",
-      "bytes": 5459,
-      "sha256": "97a46b4f7dcecc4d25a3925a4d6dbbd62320541c25d8ea0f0b59c854fc42ae31"
+      "bytes": 5771,
+      "sha256": "fb4517e4967544cdb360168ea2255066e26d45310b6ada978281423a6ea5a9e9"
     },
     {
       "path": "src/main/startup-display-mode.test.ts",
@@ -7959,8 +7977,8 @@
     {
       "path": "src/preload/index.ts",
       "category": "source",
-      "bytes": 2317,
-      "sha256": "8f887cb0b29e550353b074d6648cbfa130ead8abbc3cc1ed1b1e587daa3ac641"
+      "bytes": 2418,
+      "sha256": "3ba305da91d571285d0373723af0696d6e90f6ff6a0851ecf0d5f4218f65f4c3"
     },
     {
       "path": "src/renderer/a11y/focusables.test.ts",
@@ -16029,8 +16047,8 @@
     {
       "path": "src/renderer/desktop-client.ts",
       "category": "source",
-      "bytes": 8439,
-      "sha256": "520287a027f5eabaa58191e81a72f02f4982d19e7c794a466345fabcd505f5bf"
+      "bytes": 8651,
+      "sha256": "ade6dbc51d169a0bd287c3581ebcd1b70510b95ba8582899c47485a79d48f79d"
     },
     {
       "path": "src/renderer/desktop.d.ts",
@@ -16941,8 +16959,8 @@
     {
       "path": "src/renderer/store/persistBridge.ts",
       "category": "source",
-      "bytes": 4204,
-      "sha256": "c8aec1221e1ca47d1edafb3ae3b9dd0b1e258763cf07b47c3134ba97b59dfbbf"
+      "bytes": 4926,
+      "sha256": "65448c1ba24f9c975cfed832bdebb1e128cff53bbada68adad6e87201dc1474d"
     },
     {
       "path": "src/renderer/store/playingTilePressResultApplier.test.ts",
@@ -17095,6 +17113,18 @@
       "sha256": "062c21c69a4508bf24c70abb44e66462bc4d6e9d6ba6013305b6cc18240184b5"
     },
     {
+      "path": "src/renderer/store/saveFileWatch.test.ts",
+      "category": "test",
+      "bytes": 3625,
+      "sha256": "2680926c5157ed097be1fc19efadeffade1ac42b3e137e26aeab2b672679cc6e"
+    },
+    {
+      "path": "src/renderer/store/saveFileWatch.ts",
+      "category": "source",
+      "bytes": 3880,
+      "sha256": "fbf9a7ebb2de60eb8d0596bff65c59b50da34f3ef2e4395d08be3926bf79dbb6"
+    },
+    {
       "path": "src/renderer/store/savePreferenceExecutor.test.ts",
       "category": "test",
       "bytes": 5694,
@@ -17193,8 +17223,8 @@
     {
       "path": "src/renderer/store/useAppStore.ts",
       "category": "source",
-      "bytes": 49131,
-      "sha256": "3c7ebc38545ca1a2090f2a43afcf4bf271b3e8591fe33bb6bd195a4950f7c6b0"
+      "bytes": 50453,
+      "sha256": "5f0fcefaded41bc04aac2a439043e16a6168ea667c41655d476660a20c634e75"
     },
     {
       "path": "src/renderer/styles/App.module.css",
@@ -18093,8 +18123,8 @@
     {
       "path": "src/shared/contracts.ts",
       "category": "source",
-      "bytes": 91616,
-      "sha256": "756f156b65917ad92a371ddcc22932bcbf8612b46fe9451f36c9c47e04239ca2"
+      "bytes": 92542,
+      "sha256": "b06068fbaa8a1f28452711ac0dce9d6c016411f70c4625d3c288bcf3588103cf"
     },
     {
       "path": "src/shared/control-label-ambiguity.test.ts",
@@ -18999,8 +19029,8 @@
     {
       "path": "src/shared/ipc-channels.ts",
       "category": "source",
-      "bytes": 3463,
-      "sha256": "717d49037d14a9f4ea980e6e2bae2bf4afd2942e946f3c8b96fe8dce593825b3"
+      "bytes": 3594,
+      "sha256": "e5de81e1cb1f38cb04c1de6489a5855f50795300bde938a268ba1aeb6ac466e9"
     },
     {
       "path": "src/shared/keeper-rules.test.ts",
@@ -23839,7 +23869,7 @@
       "path": "src/main/ipc.ts",
       "layer": "main",
       "role": "production",
-      "lineCount": 393,
+      "lineCount": 404,
       "imports": [
         "file:src/main/persistence.ts",
         "file:src/main/steam.ts",
@@ -23897,8 +23927,9 @@
       "path": "src/main/persistence.ts",
       "layer": "main",
       "role": "production",
-      "lineCount": 168,
+      "lineCount": 324,
       "imports": [
+        "file:src/main/save-file-guard.ts",
         "file:src/main/save-recovery-fs.ts",
         "file:src/main/save-recovery.ts",
         "file:src/main/saveRepository.ts",
@@ -23913,7 +23944,8 @@
       ],
       "testedBy": [
         "file:src/main/ipc.test.ts",
-        "file:src/main/persistence.test.ts"
+        "file:src/main/persistence.test.ts",
+        "file:src/main/save-file-guard.test.ts"
       ]
     },
     {
@@ -23985,6 +24017,40 @@
       ]
     },
     {
+      "id": "file:src/main/save-file-guard.test.ts",
+      "path": "src/main/save-file-guard.test.ts",
+      "layer": "main",
+      "role": "test",
+      "lineCount": 199,
+      "imports": [
+        "file:src/main/persistence.ts",
+        "file:src/main/saveRepository.ts",
+        "file:src/shared/contracts.ts",
+        "file:src/shared/save-data.ts",
+        "file:src/shared/save-location.ts"
+      ],
+      "exports": [],
+      "testedBy": []
+    },
+    {
+      "id": "file:src/main/save-file-guard.ts",
+      "path": "src/main/save-file-guard.ts",
+      "layer": "main",
+      "role": "production",
+      "lineCount": 119,
+      "imports": [
+        "file:src/main/save-recovery.ts"
+      ],
+      "exports": [
+        "symbol:src/main/save-file-guard.ts#nodeSaveFileGuardFileSystem",
+        "symbol:src/main/save-file-guard.ts#REPLACED_MARKER",
+        "symbol:src/main/save-file-guard.ts#SaveFileGuard",
+        "symbol:src/main/save-file-guard.ts#SaveFileGuardFileSystem",
+        "symbol:src/main/save-file-guard.ts#SaveFileState"
+      ],
+      "testedBy": []
+    },
+    {
       "id": "file:src/main/save-recovery-fs.ts",
       "path": "src/main/save-recovery-fs.ts",
       "layer": "main",
@@ -24015,16 +24081,18 @@
       "path": "src/main/save-recovery.ts",
       "layer": "main",
       "role": "production",
-      "lineCount": 96,
+      "lineCount": 108,
       "imports": [],
       "exports": [
         "symbol:src/main/save-recovery.ts#isQuarantinedSaveName",
+        "symbol:src/main/save-recovery.ts#isSidecarName",
         "symbol:src/main/save-recovery.ts#pruneQuarantinedSaves",
         "symbol:src/main/save-recovery.ts#QUARANTINE_KEEP_COUNT",
         "symbol:src/main/save-recovery.ts#quarantineFileName",
         "symbol:src/main/save-recovery.ts#quarantineSaveFile",
         "symbol:src/main/save-recovery.ts#SaveRecoveryFileSystem",
-        "symbol:src/main/save-recovery.ts#SaveRecoveryResult"
+        "symbol:src/main/save-recovery.ts#SaveRecoveryResult",
+        "symbol:src/main/save-recovery.ts#sidecarFileName"
       ],
       "testedBy": [
         "file:src/main/persistence.test.ts",
@@ -24052,7 +24120,7 @@
       "path": "src/main/saveRepository.ts",
       "layer": "main",
       "role": "production",
-      "lineCount": 129,
+      "lineCount": 138,
       "imports": [
         "file:src/main/window-bounds.ts",
         "file:src/shared/contracts.ts",
@@ -24068,6 +24136,7 @@
       "testedBy": [
         "file:src/main/persistence-write-error.test.ts",
         "file:src/main/persistence.test.ts",
+        "file:src/main/save-file-guard.test.ts",
         "file:src/main/saveRepository.test.ts"
       ]
     },
@@ -27287,7 +27356,7 @@
       "path": "src/preload/index.ts",
       "layer": "preload",
       "role": "production",
-      "lineCount": 33,
+      "lineCount": 34,
       "imports": [
         "file:src/shared/automation-seam.ts",
         "file:src/shared/contracts.ts",
@@ -39551,7 +39620,7 @@
       "path": "src/renderer/desktop-client.ts",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 210,
+      "lineCount": 214,
       "imports": [
         "file:src/shared/contracts.ts",
         "file:src/shared/save-data.ts"
@@ -41986,7 +42055,7 @@
       "path": "src/renderer/store/persistBridge.ts",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 109,
+      "lineCount": 132,
       "imports": [
         "file:src/renderer/desktop-client.ts",
         "file:src/shared/contracts.ts",
@@ -41996,10 +42065,12 @@
       "exports": [
         "symbol:src/renderer/store/persistBridge.ts#createSaveHealthSnapshot",
         "symbol:src/renderer/store/persistBridge.ts#getSaveHealthSnapshot",
+        "symbol:src/renderer/store/persistBridge.ts#noteSaveRevision",
         "symbol:src/renderer/store/persistBridge.ts#persistenceNoticeForConsecutiveFailures",
         "symbol:src/renderer/store/persistBridge.ts#persistSaveData",
         "symbol:src/renderer/store/persistBridge.ts#persistSaveSettings",
         "symbol:src/renderer/store/persistBridge.ts#registerPersistenceWriteFailureHandler",
+        "symbol:src/renderer/store/persistBridge.ts#registerSaveWrittenHandler",
         "symbol:src/renderer/store/persistBridge.ts#saveHealthCopyForSnapshot"
       ],
       "testedBy": [
@@ -42528,6 +42599,43 @@
       ]
     },
     {
+      "id": "file:src/renderer/store/saveFileWatch.test.ts",
+      "path": "src/renderer/store/saveFileWatch.test.ts",
+      "layer": "renderer",
+      "role": "test",
+      "lineCount": 86,
+      "imports": [
+        "file:src/renderer/store/saveFileWatch.ts",
+        "file:src/shared/save-data.ts"
+      ],
+      "exports": [],
+      "testedBy": []
+    },
+    {
+      "id": "file:src/renderer/store/saveFileWatch.ts",
+      "path": "src/renderer/store/saveFileWatch.ts",
+      "layer": "renderer",
+      "role": "production",
+      "lineCount": 87,
+      "imports": [
+        "file:src/shared/contracts.ts",
+        "file:src/shared/i18n.ts",
+        "file:src/shared/save-data.ts"
+      ],
+      "exports": [
+        "symbol:src/renderer/store/saveFileWatch.ts#createSaveFileWatch",
+        "symbol:src/renderer/store/saveFileWatch.ts#normalizeSaveFileCheck",
+        "symbol:src/renderer/store/saveFileWatch.ts#SAVE_FILE_CHECK_INTERVAL_MS",
+        "symbol:src/renderer/store/saveFileWatch.ts#SAVE_RELOADED_NOTICE",
+        "symbol:src/renderer/store/saveFileWatch.ts#SaveFileCheckOutcome",
+        "symbol:src/renderer/store/saveFileWatch.ts#SaveFileWatchDeps",
+        "symbol:src/renderer/store/saveFileWatch.ts#startSaveFileWatch"
+      ],
+      "testedBy": [
+        "file:src/renderer/store/saveFileWatch.test.ts"
+      ]
+    },
+    {
       "id": "file:src/renderer/store/savePreferenceExecutor.test.ts",
       "path": "src/renderer/store/savePreferenceExecutor.test.ts",
       "layer": "renderer",
@@ -42837,7 +42945,7 @@
       "path": "src/renderer/store/useAppStore.ts",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 1215,
+      "lineCount": 1238,
       "imports": [
         "file:src/renderer/audio/gameSfx.ts",
         "file:src/renderer/audio/uiSfx.ts",
@@ -42868,6 +42976,7 @@
         "file:src/renderer/store/runStartState.ts",
         "file:src/renderer/store/runSurfaceState.ts",
         "file:src/renderer/store/runTimerController.ts",
+        "file:src/renderer/store/saveFileWatch.ts",
         "file:src/renderer/store/savePreferenceExecutor.ts",
         "file:src/renderer/store/seenCards.ts",
         "file:src/renderer/store/steamRunStats.ts",
@@ -42889,6 +42998,7 @@
         "file:src/shared/gameplay-core.ts",
         "file:src/shared/gameplay-journal.ts",
         "file:src/shared/hold-rules.ts",
+        "file:src/shared/honorUnlocks.ts",
         "file:src/shared/meteor-rules.ts",
         "file:src/shared/misers-purse-rules.ts",
         "file:src/shared/miss-bank.ts",
@@ -45713,7 +45823,7 @@
       "path": "src/shared/contracts.ts",
       "layer": "shared",
       "role": "production",
-      "lineCount": 1768,
+      "lineCount": 1784,
       "imports": [
         "file:src/shared/board-fold-rules.ts",
         "file:src/shared/elemental-loot-rules.ts",
@@ -45819,6 +45929,7 @@
         "symbol:src/shared/contracts.ts#RunTimerState",
         "symbol:src/shared/contracts.ts#SAVE_SCHEMA_VERSION",
         "symbol:src/shared/contracts.ts#SaveData",
+        "symbol:src/shared/contracts.ts#SaveFileCheckResult",
         "symbol:src/shared/contracts.ts#SCHOLAR_STYLE_FLOOR_BONUS_SCORE",
         "symbol:src/shared/contracts.ts#SessionStats",
         "symbol:src/shared/contracts.ts#Settings",
@@ -45847,6 +45958,7 @@
       "testedBy": [
         "file:src/main/ipc.test.ts",
         "file:src/main/persistence.test.ts",
+        "file:src/main/save-file-guard.test.ts",
         "file:src/main/saveRepository.test.ts",
         "file:src/renderer/App.test.tsx",
         "file:src/renderer/audio/feverDuck.test.ts",
@@ -49564,7 +49676,7 @@
       "path": "src/shared/ipc-channels.ts",
       "layer": "shared",
       "role": "production",
-      "lineCount": 71,
+      "lineCount": 74,
       "imports": [
         "file:src/shared/contracts.ts"
       ],
@@ -54978,6 +55090,7 @@
         "file:src/main/ipc.test.ts",
         "file:src/main/persistence-write-error.test.ts",
         "file:src/main/persistence.test.ts",
+        "file:src/main/save-file-guard.test.ts",
         "file:src/main/saveRepository.test.ts",
         "file:src/renderer/App.test.tsx",
         "file:src/renderer/components/CodexScreen.test.tsx",
@@ -55004,6 +55117,7 @@
         "file:src/renderer/store/runResolutionController.test.ts",
         "file:src/renderer/store/runStartExecutor.test.ts",
         "file:src/renderer/store/runStartState.test.ts",
+        "file:src/renderer/store/saveFileWatch.test.ts",
         "file:src/renderer/store/savePreferenceExecutor.test.ts",
         "file:src/renderer/store/savePreferenceSurfaceState.test.ts",
         "file:src/renderer/store/saveReadRecovery.test.ts",
@@ -55110,6 +55224,7 @@
         "symbol:src/shared/save-location.ts#UNPACKAGED_APP_DIR_NAME"
       ],
       "testedBy": [
+        "file:src/main/save-file-guard.test.ts",
         "file:src/main/saveRepository.test.ts",
         "file:src/shared/release-checklist.test.ts",
         "file:src/shared/save-location.test.ts"
@@ -58247,7 +58362,7 @@
       "kind": "value",
       "file": "src/main/ipc.ts",
       "line": 108,
-      "endLine": 392
+      "endLine": 403
     },
     {
       "id": "symbol:src/main/ipc.ts#RendererErrorSink",
@@ -58286,24 +58401,24 @@
       "name": "PersistenceService",
       "kind": "class",
       "file": "src/main/persistence.ts",
-      "line": 48,
-      "endLine": 167
+      "line": 63,
+      "endLine": 323
     },
     {
       "id": "symbol:src/main/persistence.ts#PersistenceWriteError",
       "name": "PersistenceWriteError",
       "kind": "class",
       "file": "src/main/persistence.ts",
-      "line": 19,
-      "endLine": 27
+      "line": 21,
+      "endLine": 29
     },
     {
       "id": "symbol:src/main/persistence.ts#RecoverUnreadableSaveResult",
       "name": "RecoverUnreadableSaveResult",
       "kind": "interface",
       "file": "src/main/persistence.ts",
-      "line": 44,
-      "endLine": 46
+      "line": 46,
+      "endLine": 48
     },
     {
       "id": "symbol:src/main/renderer-loader.ts#loadRendererEntry",
@@ -58338,6 +58453,46 @@
       "endLine": 21
     },
     {
+      "id": "symbol:src/main/save-file-guard.ts#nodeSaveFileGuardFileSystem",
+      "name": "nodeSaveFileGuardFileSystem",
+      "kind": "value",
+      "file": "src/main/save-file-guard.ts",
+      "line": 45,
+      "endLine": 65
+    },
+    {
+      "id": "symbol:src/main/save-file-guard.ts#REPLACED_MARKER",
+      "name": "REPLACED_MARKER",
+      "kind": "value",
+      "file": "src/main/save-file-guard.ts",
+      "line": 21,
+      "endLine": 21
+    },
+    {
+      "id": "symbol:src/main/save-file-guard.ts#SaveFileGuard",
+      "name": "SaveFileGuard",
+      "kind": "class",
+      "file": "src/main/save-file-guard.ts",
+      "line": 67,
+      "endLine": 118
+    },
+    {
+      "id": "symbol:src/main/save-file-guard.ts#SaveFileGuardFileSystem",
+      "name": "SaveFileGuardFileSystem",
+      "kind": "interface",
+      "file": "src/main/save-file-guard.ts",
+      "line": 32,
+      "endLine": 43
+    },
+    {
+      "id": "symbol:src/main/save-file-guard.ts#SaveFileState",
+      "name": "SaveFileState",
+      "kind": "type",
+      "file": "src/main/save-file-guard.ts",
+      "line": 23,
+      "endLine": 29
+    },
+    {
       "id": "symbol:src/main/save-recovery-fs.ts#nodeSaveRecoveryFileSystem",
       "name": "nodeSaveRecoveryFileSystem",
       "kind": "value",
@@ -58350,16 +58505,24 @@
       "name": "isQuarantinedSaveName",
       "kind": "value",
       "file": "src/main/save-recovery.ts",
-      "line": 34,
-      "endLine": 38
+      "line": 30,
+      "endLine": 31
+    },
+    {
+      "id": "symbol:src/main/save-recovery.ts#isSidecarName",
+      "name": "isSidecarName",
+      "kind": "value",
+      "file": "src/main/save-recovery.ts",
+      "line": 45,
+      "endLine": 49
     },
     {
       "id": "symbol:src/main/save-recovery.ts#pruneQuarantinedSaves",
       "name": "pruneQuarantinedSaves",
       "kind": "value",
       "file": "src/main/save-recovery.ts",
-      "line": 44,
-      "endLine": 51
+      "line": 55,
+      "endLine": 63
     },
     {
       "id": "symbol:src/main/save-recovery.ts#QUARANTINE_KEEP_COUNT",
@@ -58375,55 +58538,63 @@
       "kind": "value",
       "file": "src/main/save-recovery.ts",
       "line": 27,
-      "endLine": 32
+      "endLine": 28
     },
     {
       "id": "symbol:src/main/save-recovery.ts#quarantineSaveFile",
       "name": "quarantineSaveFile",
       "kind": "value",
       "file": "src/main/save-recovery.ts",
-      "line": 76,
-      "endLine": 95
+      "line": 88,
+      "endLine": 107
     },
     {
       "id": "symbol:src/main/save-recovery.ts#SaveRecoveryFileSystem",
       "name": "SaveRecoveryFileSystem",
       "kind": "interface",
       "file": "src/main/save-recovery.ts",
-      "line": 61,
-      "endLine": 69
+      "line": 73,
+      "endLine": 81
     },
     {
       "id": "symbol:src/main/save-recovery.ts#SaveRecoveryResult",
       "name": "SaveRecoveryResult",
       "kind": "interface",
       "file": "src/main/save-recovery.ts",
-      "line": 53,
-      "endLine": 58
+      "line": 65,
+      "endLine": 70
+    },
+    {
+      "id": "symbol:src/main/save-recovery.ts#sidecarFileName",
+      "name": "sidecarFileName",
+      "kind": "value",
+      "file": "src/main/save-recovery.ts",
+      "line": 38,
+      "endLine": 43
     },
     {
       "id": "symbol:src/main/saveRepository.ts#ElectronStoreSaveRepository",
       "name": "ElectronStoreSaveRepository",
       "kind": "class",
       "file": "src/main/saveRepository.ts",
-      "line": 74,
-      "endLine": 128
+      "line": 79,
+      "endLine": 137
     },
     {
       "id": "symbol:src/main/saveRepository.ts#KeyValueStore",
       "name": "KeyValueStore",
       "kind": "interface",
       "file": "src/main/saveRepository.ts",
-      "line": 40,
-      "endLine": 44
+      "line": 45,
+      "endLine": 49
     },
     {
       "id": "symbol:src/main/saveRepository.ts#migrateMachineLocalState",
       "name": "migrateMachineLocalState",
       "kind": "value",
       "file": "src/main/saveRepository.ts",
-      "line": 55,
-      "endLine": 72
+      "line": 60,
+      "endLine": 77
     },
     {
       "id": "symbol:src/main/saveRepository.ts#SaveRepository",
@@ -58431,7 +58602,7 @@
       "kind": "interface",
       "file": "src/main/saveRepository.ts",
       "line": 29,
-      "endLine": 37
+      "endLine": 42
     },
     {
       "id": "symbol:src/main/startup-display-mode.ts#resolveStartupDisplayMode",
@@ -74126,16 +74297,16 @@
       "name": "desktopClient",
       "kind": "value",
       "file": "src/renderer/desktop-client.ts",
-      "line": 203,
-      "endLine": 203
+      "line": 207,
+      "endLine": 207
     },
     {
       "id": "symbol:src/renderer/desktop-client.ts#hasDesktopBridge",
       "name": "hasDesktopBridge",
       "kind": "value",
       "file": "src/renderer/desktop-client.ts",
-      "line": 209,
-      "endLine": 209
+      "line": 213,
+      "endLine": 213
     },
     {
       "id": "symbol:src/renderer/desktop-client.ts#UNREADABLE_SAVE_KEY_PREFIX",
@@ -76638,56 +76809,72 @@
       "name": "createSaveHealthSnapshot",
       "kind": "value",
       "file": "src/renderer/store/persistBridge.ts",
-      "line": 46,
-      "endLine": 61
+      "line": 67,
+      "endLine": 82
     },
     {
       "id": "symbol:src/renderer/store/persistBridge.ts#getSaveHealthSnapshot",
       "name": "getSaveHealthSnapshot",
       "kind": "value",
       "file": "src/renderer/store/persistBridge.ts",
-      "line": 63,
-      "endLine": 64
+      "line": 84,
+      "endLine": 85
+    },
+    {
+      "id": "symbol:src/renderer/store/persistBridge.ts#noteSaveRevision",
+      "name": "noteSaveRevision",
+      "kind": "value",
+      "file": "src/renderer/store/persistBridge.ts",
+      "line": 12,
+      "endLine": 14
     },
     {
       "id": "symbol:src/renderer/store/persistBridge.ts#persistenceNoticeForConsecutiveFailures",
       "name": "persistenceNoticeForConsecutiveFailures",
       "kind": "value",
       "file": "src/renderer/store/persistBridge.ts",
-      "line": 107,
-      "endLine": 108
+      "line": 130,
+      "endLine": 131
     },
     {
       "id": "symbol:src/renderer/store/persistBridge.ts#persistSaveData",
       "name": "persistSaveData",
       "kind": "value",
       "file": "src/renderer/store/persistBridge.ts",
-      "line": 73,
-      "endLine": 88
+      "line": 94,
+      "endLine": 110
     },
     {
       "id": "symbol:src/renderer/store/persistBridge.ts#persistSaveSettings",
       "name": "persistSaveSettings",
       "kind": "value",
       "file": "src/renderer/store/persistBridge.ts",
-      "line": 90,
-      "endLine": 105
+      "line": 112,
+      "endLine": 128
     },
     {
       "id": "symbol:src/renderer/store/persistBridge.ts#registerPersistenceWriteFailureHandler",
       "name": "registerPersistenceWriteFailureHandler",
       "kind": "value",
       "file": "src/renderer/store/persistBridge.ts",
-      "line": 24,
-      "endLine": 26
+      "line": 45,
+      "endLine": 47
+    },
+    {
+      "id": "symbol:src/renderer/store/persistBridge.ts#registerSaveWrittenHandler",
+      "name": "registerSaveWrittenHandler",
+      "kind": "value",
+      "file": "src/renderer/store/persistBridge.ts",
+      "line": 17,
+      "endLine": 19
     },
     {
       "id": "symbol:src/renderer/store/persistBridge.ts#saveHealthCopyForSnapshot",
       "name": "saveHealthCopyForSnapshot",
       "kind": "value",
       "file": "src/renderer/store/persistBridge.ts",
-      "line": 66,
-      "endLine": 71
+      "line": 87,
+      "endLine": 92
     },
     {
       "id": "symbol:src/renderer/store/playingTilePressResultApplier.ts#applyPlayingTilePressSurfaceResult",
@@ -77170,6 +77357,62 @@
       "endLine": 8
     },
     {
+      "id": "symbol:src/renderer/store/saveFileWatch.ts#createSaveFileWatch",
+      "name": "createSaveFileWatch",
+      "kind": "value",
+      "file": "src/renderer/store/saveFileWatch.ts",
+      "line": 46,
+      "endLine": 70
+    },
+    {
+      "id": "symbol:src/renderer/store/saveFileWatch.ts#normalizeSaveFileCheck",
+      "name": "normalizeSaveFileCheck",
+      "kind": "value",
+      "file": "src/renderer/store/saveFileWatch.ts",
+      "line": 25,
+      "endLine": 35
+    },
+    {
+      "id": "symbol:src/renderer/store/saveFileWatch.ts#SAVE_FILE_CHECK_INTERVAL_MS",
+      "name": "SAVE_FILE_CHECK_INTERVAL_MS",
+      "kind": "value",
+      "file": "src/renderer/store/saveFileWatch.ts",
+      "line": 13,
+      "endLine": 13
+    },
+    {
+      "id": "symbol:src/renderer/store/saveFileWatch.ts#SAVE_RELOADED_NOTICE",
+      "name": "SAVE_RELOADED_NOTICE",
+      "kind": "value",
+      "file": "src/renderer/store/saveFileWatch.ts",
+      "line": 15,
+      "endLine": 17
+    },
+    {
+      "id": "symbol:src/renderer/store/saveFileWatch.ts#SaveFileCheckOutcome",
+      "name": "SaveFileCheckOutcome",
+      "kind": "type",
+      "file": "src/renderer/store/saveFileWatch.ts",
+      "line": 19,
+      "endLine": 22
+    },
+    {
+      "id": "symbol:src/renderer/store/saveFileWatch.ts#SaveFileWatchDeps",
+      "name": "SaveFileWatchDeps",
+      "kind": "interface",
+      "file": "src/renderer/store/saveFileWatch.ts",
+      "line": 37,
+      "endLine": 44
+    },
+    {
+      "id": "symbol:src/renderer/store/saveFileWatch.ts#startSaveFileWatch",
+      "name": "startSaveFileWatch",
+      "kind": "value",
+      "file": "src/renderer/store/saveFileWatch.ts",
+      "line": 73,
+      "endLine": 86
+    },
+    {
       "id": "symbol:src/renderer/store/savePreferenceExecutor.ts#executeMemoryHelpNoteDismiss",
       "name": "executeMemoryHelpNoteDismiss",
       "kind": "value",
@@ -77478,24 +77721,24 @@
       "name": "installRunPutDownTriggers",
       "kind": "value",
       "file": "src/renderer/store/useAppStore.ts",
-      "line": 1198,
-      "endLine": 1210
+      "line": 1221,
+      "endLine": 1233
     },
     {
       "id": "symbol:src/renderer/store/useAppStore.ts#putTheRunDown",
       "name": "putTheRunDown",
       "kind": "value",
       "file": "src/renderer/store/useAppStore.ts",
-      "line": 1176,
-      "endLine": 1189
+      "line": 1199,
+      "endLine": 1212
     },
     {
       "id": "symbol:src/renderer/store/useAppStore.ts#useAppStore",
       "name": "useAppStore",
       "kind": "value",
       "file": "src/renderer/store/useAppStore.ts",
-      "line": 315,
-      "endLine": 1111
+      "line": 319,
+      "endLine": 1115
     },
     {
       "id": "symbol:src/renderer/styles/theme.ts#applyHighContrastToDocument",
@@ -82190,8 +82433,8 @@
       "name": "DesktopApi",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1711,
-      "endLine": 1764
+      "line": 1721,
+      "endLine": 1780
     },
     {
       "id": "symbol:src/shared/contracts.ts#DisplayMode",
@@ -82750,8 +82993,8 @@
       "name": "RunImageSaveResult",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 1767,
-      "endLine": 1767
+      "line": 1783,
+      "endLine": 1783
     },
     {
       "id": "symbol:src/shared/contracts.ts#RunState",
@@ -82800,6 +83043,14 @@
       "file": "src/shared/contracts.ts",
       "line": 1554,
       "endLine": 1580
+    },
+    {
+      "id": "symbol:src/shared/contracts.ts#SaveFileCheckResult",
+      "name": "SaveFileCheckResult",
+      "kind": "type",
+      "file": "src/shared/contracts.ts",
+      "line": 1717,
+      "endLine": 1719
     },
     {
       "id": "symbol:src/shared/contracts.ts#SCHOLAR_STYLE_FLOOR_BONUS_SCORE",
@@ -88254,8 +88505,8 @@
       "name": "DESKTOP_IPC_CHANNELS",
       "kind": "value",
       "file": "src/shared/ipc-channels.ts",
-      "line": 29,
-      "endLine": 48
+      "line": 30,
+      "endLine": 50
     },
     {
       "id": "symbol:src/shared/ipc-channels.ts#IPC_CHANNELS",
@@ -88263,15 +88514,15 @@
       "kind": "value",
       "file": "src/shared/ipc-channels.ts",
       "line": 7,
-      "endLine": 26
+      "endLine": 27
     },
     {
       "id": "symbol:src/shared/ipc-channels.ts#IPC_CHANNELS_LEGACY_DESKTOP",
       "name": "IPC_CHANNELS_LEGACY_DESKTOP",
       "kind": "value",
       "file": "src/shared/ipc-channels.ts",
-      "line": 51,
-      "endLine": 70
+      "line": 53,
+      "endLine": 73
     },
     {
       "id": "symbol:src/shared/keeper-rules.ts#applyKeeperTurn",
@@ -106876,7 +107127,7 @@
         },
         {
           "path": "src/main/persistence.ts",
-          "line": 16
+          "line": 18
         }
       ],
       "tests": [
@@ -112141,6 +112392,36 @@
       "kind": "exports"
     },
     {
+      "id": "exports:src/main/save-file-guard.ts->symbol:src/main/save-file-guard.ts#nodeSaveFileGuardFileSystem",
+      "source": "file:src/main/save-file-guard.ts",
+      "target": "symbol:src/main/save-file-guard.ts#nodeSaveFileGuardFileSystem",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/main/save-file-guard.ts->symbol:src/main/save-file-guard.ts#REPLACED_MARKER",
+      "source": "file:src/main/save-file-guard.ts",
+      "target": "symbol:src/main/save-file-guard.ts#REPLACED_MARKER",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/main/save-file-guard.ts->symbol:src/main/save-file-guard.ts#SaveFileGuard",
+      "source": "file:src/main/save-file-guard.ts",
+      "target": "symbol:src/main/save-file-guard.ts#SaveFileGuard",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/main/save-file-guard.ts->symbol:src/main/save-file-guard.ts#SaveFileGuardFileSystem",
+      "source": "file:src/main/save-file-guard.ts",
+      "target": "symbol:src/main/save-file-guard.ts#SaveFileGuardFileSystem",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/main/save-file-guard.ts->symbol:src/main/save-file-guard.ts#SaveFileState",
+      "source": "file:src/main/save-file-guard.ts",
+      "target": "symbol:src/main/save-file-guard.ts#SaveFileState",
+      "kind": "exports"
+    },
+    {
       "id": "exports:src/main/save-recovery-fs.ts->symbol:src/main/save-recovery-fs.ts#nodeSaveRecoveryFileSystem",
       "source": "file:src/main/save-recovery-fs.ts",
       "target": "symbol:src/main/save-recovery-fs.ts#nodeSaveRecoveryFileSystem",
@@ -112150,6 +112431,12 @@
       "id": "exports:src/main/save-recovery.ts->symbol:src/main/save-recovery.ts#isQuarantinedSaveName",
       "source": "file:src/main/save-recovery.ts",
       "target": "symbol:src/main/save-recovery.ts#isQuarantinedSaveName",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/main/save-recovery.ts->symbol:src/main/save-recovery.ts#isSidecarName",
+      "source": "file:src/main/save-recovery.ts",
+      "target": "symbol:src/main/save-recovery.ts#isSidecarName",
       "kind": "exports"
     },
     {
@@ -112186,6 +112473,12 @@
       "id": "exports:src/main/save-recovery.ts->symbol:src/main/save-recovery.ts#SaveRecoveryResult",
       "source": "file:src/main/save-recovery.ts",
       "target": "symbol:src/main/save-recovery.ts#SaveRecoveryResult",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/main/save-recovery.ts->symbol:src/main/save-recovery.ts#sidecarFileName",
+      "source": "file:src/main/save-recovery.ts",
+      "target": "symbol:src/main/save-recovery.ts#sidecarFileName",
       "kind": "exports"
     },
     {
@@ -125875,6 +126168,12 @@
       "kind": "exports"
     },
     {
+      "id": "exports:src/renderer/store/persistBridge.ts->symbol:src/renderer/store/persistBridge.ts#noteSaveRevision",
+      "source": "file:src/renderer/store/persistBridge.ts",
+      "target": "symbol:src/renderer/store/persistBridge.ts#noteSaveRevision",
+      "kind": "exports"
+    },
+    {
       "id": "exports:src/renderer/store/persistBridge.ts->symbol:src/renderer/store/persistBridge.ts#persistenceNoticeForConsecutiveFailures",
       "source": "file:src/renderer/store/persistBridge.ts",
       "target": "symbol:src/renderer/store/persistBridge.ts#persistenceNoticeForConsecutiveFailures",
@@ -125896,6 +126195,12 @@
       "id": "exports:src/renderer/store/persistBridge.ts->symbol:src/renderer/store/persistBridge.ts#registerPersistenceWriteFailureHandler",
       "source": "file:src/renderer/store/persistBridge.ts",
       "target": "symbol:src/renderer/store/persistBridge.ts#registerPersistenceWriteFailureHandler",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/store/persistBridge.ts->symbol:src/renderer/store/persistBridge.ts#registerSaveWrittenHandler",
+      "source": "file:src/renderer/store/persistBridge.ts",
+      "target": "symbol:src/renderer/store/persistBridge.ts#registerSaveWrittenHandler",
       "kind": "exports"
     },
     {
@@ -126262,6 +126567,48 @@
       "id": "exports:src/renderer/store/runTimerResumeConditions.ts->symbol:src/renderer/store/runTimerResumeConditions.ts#shouldScheduleMemorizeTimerOnResume",
       "source": "file:src/renderer/store/runTimerResumeConditions.ts",
       "target": "symbol:src/renderer/store/runTimerResumeConditions.ts#shouldScheduleMemorizeTimerOnResume",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/store/saveFileWatch.ts->symbol:src/renderer/store/saveFileWatch.ts#createSaveFileWatch",
+      "source": "file:src/renderer/store/saveFileWatch.ts",
+      "target": "symbol:src/renderer/store/saveFileWatch.ts#createSaveFileWatch",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/store/saveFileWatch.ts->symbol:src/renderer/store/saveFileWatch.ts#normalizeSaveFileCheck",
+      "source": "file:src/renderer/store/saveFileWatch.ts",
+      "target": "symbol:src/renderer/store/saveFileWatch.ts#normalizeSaveFileCheck",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/store/saveFileWatch.ts->symbol:src/renderer/store/saveFileWatch.ts#SAVE_FILE_CHECK_INTERVAL_MS",
+      "source": "file:src/renderer/store/saveFileWatch.ts",
+      "target": "symbol:src/renderer/store/saveFileWatch.ts#SAVE_FILE_CHECK_INTERVAL_MS",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/store/saveFileWatch.ts->symbol:src/renderer/store/saveFileWatch.ts#SAVE_RELOADED_NOTICE",
+      "source": "file:src/renderer/store/saveFileWatch.ts",
+      "target": "symbol:src/renderer/store/saveFileWatch.ts#SAVE_RELOADED_NOTICE",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/store/saveFileWatch.ts->symbol:src/renderer/store/saveFileWatch.ts#SaveFileCheckOutcome",
+      "source": "file:src/renderer/store/saveFileWatch.ts",
+      "target": "symbol:src/renderer/store/saveFileWatch.ts#SaveFileCheckOutcome",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/store/saveFileWatch.ts->symbol:src/renderer/store/saveFileWatch.ts#SaveFileWatchDeps",
+      "source": "file:src/renderer/store/saveFileWatch.ts",
+      "target": "symbol:src/renderer/store/saveFileWatch.ts#SaveFileWatchDeps",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/store/saveFileWatch.ts->symbol:src/renderer/store/saveFileWatch.ts#startSaveFileWatch",
+      "source": "file:src/renderer/store/saveFileWatch.ts",
+      "target": "symbol:src/renderer/store/saveFileWatch.ts#startSaveFileWatch",
       "kind": "exports"
     },
     {
@@ -130486,6 +130833,12 @@
       "id": "exports:src/shared/contracts.ts->symbol:src/shared/contracts.ts#SaveData",
       "source": "file:src/shared/contracts.ts",
       "target": "symbol:src/shared/contracts.ts#SaveData",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/contracts.ts->symbol:src/shared/contracts.ts#SaveFileCheckResult",
+      "source": "file:src/shared/contracts.ts",
+      "target": "symbol:src/shared/contracts.ts#SaveFileCheckResult",
       "kind": "exports"
     },
     {
@@ -148984,6 +149337,12 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/main/persistence.ts->src/main/save-file-guard.ts",
+      "source": "file:src/main/persistence.ts",
+      "target": "file:src/main/save-file-guard.ts",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/main/persistence.ts->src/main/save-recovery-fs.ts",
       "source": "file:src/main/persistence.ts",
       "target": "file:src/main/save-recovery-fs.ts",
@@ -149041,6 +149400,42 @@
       "id": "imports:src/main/renderer-security-policy.test.ts->src/main/renderer-security-policy.ts",
       "source": "file:src/main/renderer-security-policy.test.ts",
       "target": "file:src/main/renderer-security-policy.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/main/save-file-guard.test.ts->src/main/persistence.ts",
+      "source": "file:src/main/save-file-guard.test.ts",
+      "target": "file:src/main/persistence.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/main/save-file-guard.test.ts->src/main/saveRepository.ts",
+      "source": "file:src/main/save-file-guard.test.ts",
+      "target": "file:src/main/saveRepository.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/main/save-file-guard.test.ts->src/shared/contracts.ts",
+      "source": "file:src/main/save-file-guard.test.ts",
+      "target": "file:src/shared/contracts.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/main/save-file-guard.test.ts->src/shared/save-data.ts",
+      "source": "file:src/main/save-file-guard.test.ts",
+      "target": "file:src/shared/save-data.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/main/save-file-guard.test.ts->src/shared/save-location.ts",
+      "source": "file:src/main/save-file-guard.test.ts",
+      "target": "file:src/shared/save-location.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/main/save-file-guard.ts->src/main/save-recovery.ts",
+      "source": "file:src/main/save-file-guard.ts",
+      "target": "file:src/main/save-recovery.ts",
       "kind": "imports"
     },
     {
@@ -169288,6 +169683,36 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/renderer/store/saveFileWatch.test.ts->src/renderer/store/saveFileWatch.ts",
+      "source": "file:src/renderer/store/saveFileWatch.test.ts",
+      "target": "file:src/renderer/store/saveFileWatch.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/store/saveFileWatch.test.ts->src/shared/save-data.ts",
+      "source": "file:src/renderer/store/saveFileWatch.test.ts",
+      "target": "file:src/shared/save-data.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/store/saveFileWatch.ts->src/shared/contracts.ts",
+      "source": "file:src/renderer/store/saveFileWatch.ts",
+      "target": "file:src/shared/contracts.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/store/saveFileWatch.ts->src/shared/i18n.ts",
+      "source": "file:src/renderer/store/saveFileWatch.ts",
+      "target": "file:src/shared/i18n.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/store/saveFileWatch.ts->src/shared/save-data.ts",
+      "source": "file:src/renderer/store/saveFileWatch.ts",
+      "target": "file:src/shared/save-data.ts",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/renderer/store/savePreferenceExecutor.test.ts->src/renderer/store/savePreferenceExecutor.ts",
       "source": "file:src/renderer/store/savePreferenceExecutor.test.ts",
       "target": "file:src/renderer/store/savePreferenceExecutor.ts",
@@ -169870,6 +170295,12 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/renderer/store/useAppStore.ts->src/renderer/store/saveFileWatch.ts",
+      "source": "file:src/renderer/store/useAppStore.ts",
+      "target": "file:src/renderer/store/saveFileWatch.ts",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/renderer/store/useAppStore.ts->src/renderer/store/savePreferenceExecutor.ts",
       "source": "file:src/renderer/store/useAppStore.ts",
       "target": "file:src/renderer/store/savePreferenceExecutor.ts",
@@ -169993,6 +170424,12 @@
       "id": "imports:src/renderer/store/useAppStore.ts->src/shared/hold-rules.ts",
       "source": "file:src/renderer/store/useAppStore.ts",
       "target": "file:src/shared/hold-rules.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/store/useAppStore.ts->src/shared/honorUnlocks.ts",
+      "source": "file:src/renderer/store/useAppStore.ts",
+      "target": "file:src/shared/honorUnlocks.ts",
       "kind": "imports"
     },
     {
@@ -192940,6 +193377,12 @@
       "kind": "tested_by"
     },
     {
+      "id": "tested_by:src/main/persistence.ts->file:src/main/save-file-guard.test.ts",
+      "source": "file:src/main/persistence.ts",
+      "target": "file:src/main/save-file-guard.test.ts",
+      "kind": "tested_by"
+    },
+    {
       "id": "tested_by:src/main/renderer-loader.ts->file:src/main/renderer-loader.test.ts",
       "source": "file:src/main/renderer-loader.ts",
       "target": "file:src/main/renderer-loader.test.ts",
@@ -192985,6 +193428,12 @@
       "id": "tested_by:src/main/saveRepository.ts->file:src/main/persistence.test.ts",
       "source": "file:src/main/saveRepository.ts",
       "target": "file:src/main/persistence.test.ts",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:src/main/saveRepository.ts->file:src/main/save-file-guard.test.ts",
+      "source": "file:src/main/saveRepository.ts",
+      "target": "file:src/main/save-file-guard.test.ts",
       "kind": "tested_by"
     },
     {
@@ -196132,6 +196581,12 @@
       "kind": "tested_by"
     },
     {
+      "id": "tested_by:src/renderer/store/saveFileWatch.ts->file:src/renderer/store/saveFileWatch.test.ts",
+      "source": "file:src/renderer/store/saveFileWatch.ts",
+      "target": "file:src/renderer/store/saveFileWatch.test.ts",
+      "kind": "tested_by"
+    },
+    {
       "id": "tested_by:src/renderer/store/savePreferenceExecutor.ts->file:src/renderer/store/savePreferenceExecutor.test.ts",
       "source": "file:src/renderer/store/savePreferenceExecutor.ts",
       "target": "file:src/renderer/store/savePreferenceExecutor.test.ts",
@@ -197311,6 +197766,12 @@
       "id": "tested_by:src/shared/contracts.ts->file:src/main/persistence.test.ts",
       "source": "file:src/shared/contracts.ts",
       "target": "file:src/main/persistence.test.ts",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:src/shared/contracts.ts->file:src/main/save-file-guard.test.ts",
+      "source": "file:src/shared/contracts.ts",
+      "target": "file:src/main/save-file-guard.test.ts",
       "kind": "tested_by"
     },
     {
@@ -203542,6 +204003,12 @@
       "kind": "tested_by"
     },
     {
+      "id": "tested_by:src/shared/save-data.ts->file:src/main/save-file-guard.test.ts",
+      "source": "file:src/shared/save-data.ts",
+      "target": "file:src/main/save-file-guard.test.ts",
+      "kind": "tested_by"
+    },
+    {
       "id": "tested_by:src/shared/save-data.ts->file:src/main/saveRepository.test.ts",
       "source": "file:src/shared/save-data.ts",
       "target": "file:src/main/saveRepository.test.ts",
@@ -203695,6 +204162,12 @@
       "id": "tested_by:src/shared/save-data.ts->file:src/renderer/store/runStartState.test.ts",
       "source": "file:src/shared/save-data.ts",
       "target": "file:src/renderer/store/runStartState.test.ts",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:src/shared/save-data.ts->file:src/renderer/store/saveFileWatch.test.ts",
+      "source": "file:src/shared/save-data.ts",
+      "target": "file:src/renderer/store/saveFileWatch.test.ts",
       "kind": "tested_by"
     },
     {
@@ -203953,6 +204426,12 @@
       "id": "tested_by:src/shared/save-field-policy.ts->file:src/shared/save-data.test.ts",
       "source": "file:src/shared/save-field-policy.ts",
       "target": "file:src/shared/save-data.test.ts",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:src/shared/save-location.ts->file:src/main/save-file-guard.test.ts",
+      "source": "file:src/shared/save-location.ts",
+      "target": "file:src/main/save-file-guard.test.ts",
       "kind": "tested_by"
     },
     {

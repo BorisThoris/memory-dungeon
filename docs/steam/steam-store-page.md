@@ -139,7 +139,7 @@ Where each line comes from (all in `src/shared/` unless noted):
 | Pin marks a card; the Tutorial Hall is practice that never touches the run | Codex `Pin tiles` (`src/mechanics/pin/mechanic.ts`); `TUTORIAL_HALL_COPY.practiceNote` |
 | The runs stay hard: a small miss bank, an empty bank ends the run | Codex miss bank; `miss-bank.ts`; `RunEndReason` `miss_budget` |
 
-Deliberately left out: Steam Cloud (rows not entered, never round-tripped), Steam leaderboards (built, SR-B5,
+Deliberately left out: Steam Cloud (rows not entered, never round-tripped; the running game no longer overwrites a save Steam replaced, `steam-cloud.md`), Steam leaderboards (built, SR-B5,
 but no board has been seen working in a real Steam build), today's descent and its daily board (built 2026-12-11,
 `docs/product/DAILY_SEED_2026-12-11.md`; its per-day boards are created by the client on the first upload, which only a
 real Steam build can show works, so no claim until one has), Steam Deck Verified (no hardware check, SR-C4), a demo (no demo app yet), the daily composed music
