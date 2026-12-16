@@ -3,13 +3,13 @@
   "generator": "scripts/ai-repo-model.mjs",
   "repository": {
     "name": "memory-dungeon",
-    "trackedFileCount": 3934,
-    "codeFileCount": 1711,
-    "exportedSymbolCount": 5618,
+    "trackedFileCount": 3935,
+    "codeFileCount": 1712,
+    "exportedSymbolCount": 5619,
     "contentItemCount": 16,
     "mechanicCount": 117,
     "stateFieldCount": 188,
-    "relationshipCount": 16187
+    "relationshipCount": 16196
   },
   "inventory": [
     {
@@ -2625,8 +2625,8 @@
     {
       "path": "docs/steam/steam-cloud.md",
       "category": "documentation",
-      "bytes": 6535,
-      "sha256": "0c4514523ba801868d3dd14743b3eadf28ced32cde5c4fc54a77be3520c60531"
+      "bytes": 8059,
+      "sha256": "2acf33ebfcbf4a137940634342dad0fed371e5fed2c26454c415249e0118ec2a"
     },
     {
       "path": "docs/steam/steam-launch-plan.md",
@@ -2710,7 +2710,7 @@
       "path": "docs/system-diagrams/README.md",
       "category": "documentation",
       "bytes": 33564,
-      "sha256": "df0277f8c93dd84a28c7c378972dcd55e44b0a2df97095b34bff367eaaf57229"
+      "sha256": "6a2047f5fec7634c30332d3288b98d4d39fd6e864b4afc1b5568759a35486288"
     },
     {
       "path": "docs/THESIS_THE_ADDICTIVE_LOOP.md",
@@ -6699,8 +6699,8 @@
     {
       "path": "src/main/persistence.ts",
       "category": "source",
-      "bytes": 13656,
-      "sha256": "348aa458259571d93c861a36d61f6108da7e0cb9d59024abf72a857789d1eab0"
+      "bytes": 15238,
+      "sha256": "678e281b93d88021b6ccdca83de26a256f6b004192c24701ee21c22cfb2eb68b"
     },
     {
       "path": "src/main/renderer-csp.test.ts",
@@ -6735,14 +6735,14 @@
     {
       "path": "src/main/save-file-guard.test.ts",
       "category": "test",
-      "bytes": 8811,
-      "sha256": "458d64f5bfaa9dbe77cc71a4544258cc935127e5c88bbd68928709ac057d878a"
+      "bytes": 11597,
+      "sha256": "6ea2ce2e434c7fbd6ae87f3e35e32804048547c1df060d842c40ec316d7d4e17"
     },
     {
       "path": "src/main/save-file-guard.ts",
       "category": "source",
-      "bytes": 5497,
-      "sha256": "4bc56d6ed31297e5fdff36c3f6a5c2bea232a41b6daf4cd0acd6d9aaa8af1006"
+      "bytes": 6044,
+      "sha256": "647935d2f17e4db2221a2b6d6d96c281e8f5e829b7acc37bc613221a5ccd00f2"
     },
     {
       "path": "src/main/save-recovery-fs.ts",
@@ -17113,6 +17113,12 @@
       "sha256": "062c21c69a4508bf24c70abb44e66462bc4d6e9d6ba6013305b6cc18240184b5"
     },
     {
+      "path": "src/renderer/store/saveFileReload.test.ts",
+      "category": "test",
+      "bytes": 2798,
+      "sha256": "5620d5b9b3122ee8561941b6de4164f1000a20e5d8b25bd6386cc7d20483f525"
+    },
+    {
       "path": "src/renderer/store/saveFileWatch.test.ts",
       "category": "test",
       "bytes": 3625,
@@ -23927,7 +23933,7 @@
       "path": "src/main/persistence.ts",
       "layer": "main",
       "role": "production",
-      "lineCount": 324,
+      "lineCount": 357,
       "imports": [
         "file:src/main/save-file-guard.ts",
         "file:src/main/save-recovery-fs.ts",
@@ -23938,6 +23944,7 @@
         "file:src/shared/save-data.ts"
       ],
       "exports": [
+        "symbol:src/main/persistence.ts#BROKEN_SAVE_SETTLE_MS",
         "symbol:src/main/persistence.ts#PersistenceService",
         "symbol:src/main/persistence.ts#PersistenceWriteError",
         "symbol:src/main/persistence.ts#RecoverUnreadableSaveResult"
@@ -24021,7 +24028,7 @@
       "path": "src/main/save-file-guard.test.ts",
       "layer": "main",
       "role": "test",
-      "lineCount": 199,
+      "lineCount": 259,
       "imports": [
         "file:src/main/persistence.ts",
         "file:src/main/saveRepository.ts",
@@ -24037,7 +24044,7 @@
       "path": "src/main/save-file-guard.ts",
       "layer": "main",
       "role": "production",
-      "lineCount": 119,
+      "lineCount": 129,
       "imports": [
         "file:src/main/save-recovery.ts"
       ],
@@ -42074,7 +42081,8 @@
         "symbol:src/renderer/store/persistBridge.ts#saveHealthCopyForSnapshot"
       ],
       "testedBy": [
-        "file:src/renderer/store/persistBridge.test.ts"
+        "file:src/renderer/store/persistBridge.test.ts",
+        "file:src/renderer/store/saveFileReload.test.ts"
       ]
     },
     {
@@ -42599,6 +42607,21 @@
       ]
     },
     {
+      "id": "file:src/renderer/store/saveFileReload.test.ts",
+      "path": "src/renderer/store/saveFileReload.test.ts",
+      "layer": "renderer",
+      "role": "test",
+      "lineCount": 60,
+      "imports": [
+        "file:src/renderer/store/persistBridge.ts",
+        "file:src/renderer/store/saveFileWatch.ts",
+        "file:src/renderer/store/useAppStore.ts",
+        "file:src/shared/save-data.ts"
+      ],
+      "exports": [],
+      "testedBy": []
+    },
+    {
       "id": "file:src/renderer/store/saveFileWatch.test.ts",
       "path": "src/renderer/store/saveFileWatch.test.ts",
       "layer": "renderer",
@@ -42632,6 +42655,7 @@
         "symbol:src/renderer/store/saveFileWatch.ts#startSaveFileWatch"
       ],
       "testedBy": [
+        "file:src/renderer/store/saveFileReload.test.ts",
         "file:src/renderer/store/saveFileWatch.test.ts"
       ]
     },
@@ -43029,6 +43053,7 @@
         "file:src/renderer/components/FlashingLightsNotice.test.tsx",
         "file:src/renderer/components/GameScreen.test.tsx",
         "file:src/renderer/components/SettingsScreen.test.tsx",
+        "file:src/renderer/store/saveFileReload.test.ts",
         "file:src/renderer/store/saveReadRecovery.test.ts",
         "file:src/renderer/store/useAppStore.test.ts"
       ]
@@ -55117,6 +55142,7 @@
         "file:src/renderer/store/runResolutionController.test.ts",
         "file:src/renderer/store/runStartExecutor.test.ts",
         "file:src/renderer/store/runStartState.test.ts",
+        "file:src/renderer/store/saveFileReload.test.ts",
         "file:src/renderer/store/saveFileWatch.test.ts",
         "file:src/renderer/store/savePreferenceExecutor.test.ts",
         "file:src/renderer/store/savePreferenceSurfaceState.test.ts",
@@ -58397,12 +58423,20 @@
       "endLine": 60
     },
     {
+      "id": "symbol:src/main/persistence.ts#BROKEN_SAVE_SETTLE_MS",
+      "name": "BROKEN_SAVE_SETTLE_MS",
+      "kind": "value",
+      "file": "src/main/persistence.ts",
+      "line": 64,
+      "endLine": 64
+    },
+    {
       "id": "symbol:src/main/persistence.ts#PersistenceService",
       "name": "PersistenceService",
       "kind": "class",
       "file": "src/main/persistence.ts",
-      "line": 63,
-      "endLine": 323
+      "line": 66,
+      "endLine": 356
     },
     {
       "id": "symbol:src/main/persistence.ts#PersistenceWriteError",
@@ -58474,7 +58508,7 @@
       "kind": "class",
       "file": "src/main/save-file-guard.ts",
       "line": 67,
-      "endLine": 118
+      "endLine": 128
     },
     {
       "id": "symbol:src/main/save-file-guard.ts#SaveFileGuardFileSystem",
@@ -112347,6 +112381,12 @@
       "id": "exports:src/main/ipc.ts->symbol:src/main/ipc.ts#RUN_IMAGE_WIDTH",
       "source": "file:src/main/ipc.ts",
       "target": "symbol:src/main/ipc.ts#RUN_IMAGE_WIDTH",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/main/persistence.ts->symbol:src/main/persistence.ts#BROKEN_SAVE_SETTLE_MS",
+      "source": "file:src/main/persistence.ts",
+      "target": "symbol:src/main/persistence.ts#BROKEN_SAVE_SETTLE_MS",
       "kind": "exports"
     },
     {
@@ -169683,6 +169723,30 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/renderer/store/saveFileReload.test.ts->src/renderer/store/persistBridge.ts",
+      "source": "file:src/renderer/store/saveFileReload.test.ts",
+      "target": "file:src/renderer/store/persistBridge.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/store/saveFileReload.test.ts->src/renderer/store/saveFileWatch.ts",
+      "source": "file:src/renderer/store/saveFileReload.test.ts",
+      "target": "file:src/renderer/store/saveFileWatch.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/store/saveFileReload.test.ts->src/renderer/store/useAppStore.ts",
+      "source": "file:src/renderer/store/saveFileReload.test.ts",
+      "target": "file:src/renderer/store/useAppStore.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/store/saveFileReload.test.ts->src/shared/save-data.ts",
+      "source": "file:src/renderer/store/saveFileReload.test.ts",
+      "target": "file:src/shared/save-data.ts",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/renderer/store/saveFileWatch.test.ts->src/renderer/store/saveFileWatch.ts",
       "source": "file:src/renderer/store/saveFileWatch.test.ts",
       "target": "file:src/renderer/store/saveFileWatch.ts",
@@ -196473,6 +196537,12 @@
       "kind": "tested_by"
     },
     {
+      "id": "tested_by:src/renderer/store/persistBridge.ts->file:src/renderer/store/saveFileReload.test.ts",
+      "source": "file:src/renderer/store/persistBridge.ts",
+      "target": "file:src/renderer/store/saveFileReload.test.ts",
+      "kind": "tested_by"
+    },
+    {
       "id": "tested_by:src/renderer/store/playingTilePressResultApplier.ts->file:src/renderer/store/playingTilePressResultApplier.test.ts",
       "source": "file:src/renderer/store/playingTilePressResultApplier.ts",
       "target": "file:src/renderer/store/playingTilePressResultApplier.test.ts",
@@ -196581,6 +196651,12 @@
       "kind": "tested_by"
     },
     {
+      "id": "tested_by:src/renderer/store/saveFileWatch.ts->file:src/renderer/store/saveFileReload.test.ts",
+      "source": "file:src/renderer/store/saveFileWatch.ts",
+      "target": "file:src/renderer/store/saveFileReload.test.ts",
+      "kind": "tested_by"
+    },
+    {
       "id": "tested_by:src/renderer/store/saveFileWatch.ts->file:src/renderer/store/saveFileWatch.test.ts",
       "source": "file:src/renderer/store/saveFileWatch.ts",
       "target": "file:src/renderer/store/saveFileWatch.test.ts",
@@ -196674,6 +196750,12 @@
       "id": "tested_by:src/renderer/store/useAppStore.ts->file:src/renderer/components/SettingsScreen.test.tsx",
       "source": "file:src/renderer/store/useAppStore.ts",
       "target": "file:src/renderer/components/SettingsScreen.test.tsx",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:src/renderer/store/useAppStore.ts->file:src/renderer/store/saveFileReload.test.ts",
+      "source": "file:src/renderer/store/useAppStore.ts",
+      "target": "file:src/renderer/store/saveFileReload.test.ts",
       "kind": "tested_by"
     },
     {
@@ -204162,6 +204244,12 @@
       "id": "tested_by:src/shared/save-data.ts->file:src/renderer/store/runStartState.test.ts",
       "source": "file:src/shared/save-data.ts",
       "target": "file:src/renderer/store/runStartState.test.ts",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:src/shared/save-data.ts->file:src/renderer/store/saveFileReload.test.ts",
+      "source": "file:src/shared/save-data.ts",
+      "target": "file:src/renderer/store/saveFileReload.test.ts",
       "kind": "tested_by"
     },
     {
