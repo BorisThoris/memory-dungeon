@@ -1,0 +1,60 @@
+{
+  "$comment": "Batch A of docs/internal-wiki/AUTHORED_ASSETS_PLAN_2026-12-16.md (2026-12-16): the store stop's tools (Another life, A peek, A shuffle, A bomb, A sweep, Inscribe) painted in the relics' gold-teal object style, so the 'Need help now?' row and the starting kits stop showing 40x40 SVG glyphs beside painted relics; plus the Miser's Purse relic, which is the Coin Purse kit's art. Render: py -3.12 scripts/card-pipeline/batch_local_zimage.py --manifest scripts/card-pipeline/store-wares.zimage.manifest.json --out <dir>; pick by eye into store-wares.zimage.picks.json ({\"<id>\": \"c01\"}, candidate n at seed + n - 1); cut with py -3.12 scripts/card-pipeline/relic-art-export.py --batch <dir> --manifest scripts/card-pipeline/store-wares.zimage.manifest.json --picks scripts/card-pipeline/store-wares.zimage.picks.json (192x192 WebP at each target). The ware-* targets need a new wareArt.ts barrel and a preload (see the plan); relic-misers-purse wires itself through relicArt.ts. Prompts positive-only.",
+  "defaults": {
+    "width": 768,
+    "height": 768,
+    "steps": 8,
+    "candidates": 3
+  },
+  "entries": [
+    {
+      "id": "ware-miss",
+      "target": "src/renderer/assets/ui/wares/ware-miss.webp",
+      "seed": 72000,
+      "prompt": "Dark fantasy game relic: a faceted crimson crystal heart with a warm inner glow, set in a thin antique gold cradle, centred alone on a plain deep slate-blue ground with soft even studio light from the front, gentle cyan rim glow and warm gold highlights, painterly dark fantasy digital painting in gold and teal, one clear object filling the middle of the square image, crisp silhouette readable at small size.",
+      "ware": "miss"
+    },
+    {
+      "id": "ware-peek",
+      "target": "src/renderer/assets/ui/wares/ware-peek.webp",
+      "seed": 72010,
+      "prompt": "Dark fantasy game relic: a pale blue scrying crystal standing on a small brass claw stand, a soft glint of light inside it, centred alone on a plain deep slate-blue ground with soft even studio light from the front, gentle cyan rim glow and warm gold highlights, painterly dark fantasy digital painting in gold and teal, one clear object filling the middle of the square image, crisp silhouette readable at small size.",
+      "ware": "peek"
+    },
+    {
+      "id": "ware-shuffle",
+      "target": "src/renderer/assets/ui/wares/ware-shuffle.webp",
+      "seed": 72020,
+      "prompt": "Dark fantasy game relic: a fan of three face-down playing cards with antique gold filigree backs, curving in a swirl around a cyan spark, centred alone on a plain deep slate-blue ground with soft even studio light from the front, gentle cyan rim glow and warm gold highlights, painterly dark fantasy digital painting in gold and teal, one clear object filling the middle of the square image, crisp silhouette readable at small size.",
+      "ware": "shuffle"
+    },
+    {
+      "id": "ware-bomb",
+      "target": "src/renderer/assets/ui/wares/ware-bomb.webp",
+      "seed": 72030,
+      "prompt": "Dark fantasy game relic: a round black iron bomb with brass bands and a short fuse burning with a bright gold spark, centred alone on a plain deep slate-blue ground with soft even studio light from the front, gentle cyan rim glow and warm gold highlights, painterly dark fantasy digital painting in gold and teal, one clear object filling the middle of the square image, crisp silhouette readable at small size.",
+      "ware": "bomb"
+    },
+    {
+      "id": "ware-sweep",
+      "target": "src/renderer/assets/ui/wares/ware-sweep.webp",
+      "seed": 72040,
+      "prompt": "Dark fantasy game relic: a small hand broom of golden straw bound to a dark wooden handle with a brass ferrule, centred alone on a plain deep slate-blue ground with soft even studio light from the front, gentle cyan rim glow and warm gold highlights, painterly dark fantasy digital painting in gold and teal, one clear object filling the middle of the square image, crisp silhouette readable at small size.",
+      "ware": "sweep"
+    },
+    {
+      "id": "ware-inscribe",
+      "target": "src/renderer/assets/ui/wares/ware-inscribe.webp",
+      "seed": 72050,
+      "prompt": "Dark fantasy game relic: a gold quill pen resting across a small parchment card with a glowing cyan rune freshly written on it, centred alone on a plain deep slate-blue ground with soft even studio light from the front, gentle cyan rim glow and warm gold highlights, painterly dark fantasy digital painting in gold and teal, one clear object filling the middle of the square image, crisp silhouette readable at small size.",
+      "ware": "inscribe"
+    },
+    {
+      "id": "relic-misers-purse",
+      "relic": "misers_purse",
+      "target": "src/renderer/assets/ui/relics/relic-misers-purse.webp",
+      "seed": 72060,
+      "prompt": "Dark fantasy game relic: a tight drawstring leather purse bulging with gold coins, its cord knotted twice and a single coin peeking from the mouth, centred alone on a plain deep slate-blue ground with soft even studio light from the front, gentle cyan rim glow and warm gold highlights, painterly dark fantasy digital painting in gold and teal, one clear object filling the middle of the square image, crisp silhouette readable at small size."
+    }
+  ]
+}

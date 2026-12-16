@@ -1,0 +1,32 @@
+{
+  "$comment": "Batch E of docs/internal-wiki/AUTHORED_ASSETS_PLAN_2026-12-16.md (2026-12-16): an emblem per act boss (Keeper of Halls, Cartographer, Warden) for the Descent map's act markers (DescentMap.tsx) and the boss-door heading, which are text and CSS bars today. Medallion scaffold, palette from each boss room (boss-rooms.zimage.manifest.json); objects, never persons. Cut to 128x128 WebP (relic-art-export.py --size 128 --manifest ... --picks boss-emblems.zimage.picks.json). Positive-only; candidate n at seed + n - 1.",
+  "defaults": {
+    "width": 768,
+    "height": 768,
+    "steps": 8,
+    "candidates": 3
+  },
+  "entries": [
+    {
+      "id": "emblem-keeper",
+      "boss": "keeper",
+      "target": "src/renderer/assets/ui/emblems/emblem-keeper.webp",
+      "seed": 57010,
+      "prompt": "Dark fantasy game emblem: an iron ring of old keys hanging before a small arched oak door, honey amber lantern light, centred on a round dark stone medallion with a thin antique gold rim, gentle cyan rim glow and warm gold highlights, deep shadows, painterly digital painting in gold and teal, a single clear emblem that fills the square image edge to edge, crisp silhouette readable at small size."
+    },
+    {
+      "id": "emblem-cartographer",
+      "boss": "cartographer",
+      "target": "src/renderer/assets/ui/emblems/emblem-cartographer.webp",
+      "seed": 57020,
+      "prompt": "Dark fantasy game emblem: a brass compass rose inside the nested rings of a small orrery, pale moonlight, centred on a round dark stone medallion with a thin antique gold rim, gentle cyan rim glow and warm gold highlights, deep shadows, painterly digital painting in gold and teal, a single clear emblem that fills the square image edge to edge, crisp silhouette readable at small size."
+    },
+    {
+      "id": "emblem-warden",
+      "boss": "warden",
+      "target": "src/renderer/assets/ui/emblems/emblem-warden.webp",
+      "seed": 57030,
+      "prompt": "Dark fantasy game emblem: a great iron gate bound shut with chains and a glowing violet seal, centred on a round dark stone medallion with a thin antique gold rim, gentle cyan rim glow and warm gold highlights, deep shadows, painterly digital painting in gold and teal, a single clear emblem that fills the square image edge to edge, crisp silhouette readable at small size."
+    }
+  ]
+}
