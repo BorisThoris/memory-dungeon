@@ -24,17 +24,28 @@ const fileSafeTimestamp = (nowIso: string): string => nowIso.replace(/[:.]/g, '-
  * The name to copy an unreadable save aside under. Keeps the original extension so the file still
  * opens in whatever the player uses to read JSON.
  */
-export const quarantineFileName = (saveFileName: string, nowIso: string): string => {
+export const quarantineFileName = (saveFileName: string, nowIso: string): string =>
+    sidecarFileName(saveFileName, QUARANTINE_MARKER, nowIso);
+
+export const isQuarantinedSaveName = (fileName: string, saveFileName: string): boolean =>
+    isSidecarName(fileName, saveFileName, QUARANTINE_MARKER);
+
+/**
+ * A copy kept beside the save under `<stem><marker><time><extension>`: the quarantine's
+ * `.unreadable-` and the save-file guard's `.replaced-` (`save-file-guard.ts`). Never the save's own
+ * name, so Steam Auto-Cloud's exact-name rule (`save-location.ts`) never syncs one.
+ */
+export const sidecarFileName = (saveFileName: string, marker: string, nowIso: string): string => {
     const dot = saveFileName.lastIndexOf('.');
     const stem = dot > 0 ? saveFileName.slice(0, dot) : saveFileName;
     const extension = dot > 0 ? saveFileName.slice(dot) : '';
-    return `${stem}${QUARANTINE_MARKER}${fileSafeTimestamp(nowIso)}${extension}`;
+    return `${stem}${marker}${fileSafeTimestamp(nowIso)}${extension}`;
 };
 
-export const isQuarantinedSaveName = (fileName: string, saveFileName: string): boolean => {
+export const isSidecarName = (fileName: string, saveFileName: string, marker: string): boolean => {
     const dot = saveFileName.lastIndexOf('.');
     const stem = dot > 0 ? saveFileName.slice(0, dot) : saveFileName;
-    return fileName.startsWith(`${stem}${QUARANTINE_MARKER}`);
+    return fileName.startsWith(`${stem}${marker}`);
 };
 
 /**
@@ -44,9 +55,10 @@ export const isQuarantinedSaveName = (fileName: string, saveFileName: string): b
 export const pruneQuarantinedSaves = (
     fileNames: readonly string[],
     saveFileName: string,
-    keep = QUARANTINE_KEEP_COUNT
+    keep = QUARANTINE_KEEP_COUNT,
+    marker = QUARANTINE_MARKER
 ): string[] => {
-    const quarantined = [...new Set(fileNames.filter((name) => isQuarantinedSaveName(name, saveFileName)))].sort();
+    const quarantined = [...new Set(fileNames.filter((name) => isSidecarName(name, saveFileName, marker)))].sort();
     return quarantined.slice(0, Math.max(0, quarantined.length - keep));
 };
 

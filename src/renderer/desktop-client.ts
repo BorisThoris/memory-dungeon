@@ -111,6 +111,10 @@ const fallbackClient: DesktopApi = {
         const currentSave = readStoredSave();
         return writeLocalSave(currentSave ? { ...data, settings: currentSave.settings } : data);
     },
+    async checkSaveFile(): Promise<{ status: 'unchanged' }> {
+        // One browser profile, one tab's storage: nothing outside the game replaces it while it runs.
+        return { status: 'unchanged' };
+    },
     async recoverUnreadableSave(): Promise<SaveData> {
         // The notice promises the old save is kept beside the new one: set the unreadable text
         // aside under its own key first, as the desktop build moves the file aside. If it cannot be

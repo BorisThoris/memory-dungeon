@@ -161,9 +161,9 @@ export const registerIpcHandlers = (
     register(IPC_CHANNELS.saveSaveSettings, saveSettings);
     register(IPC_CHANNELS_LEGACY_DESKTOP.saveSettings, saveSettings);
 
-    const saveGame = (_event: IpcMainInvokeEvent, saveData: unknown): SaveData => {
+    const saveGame = (_event: IpcMainInvokeEvent, saveData: unknown, revision?: unknown): SaveData => {
         try {
-            return persistence.saveGame(saveData);
+            return persistence.saveGame(saveData, revision);
         } catch (error) {
             console.error('[ipc] save-game failed', error);
             throw error;
@@ -171,6 +171,17 @@ export const registerIpcHandlers = (
     };
     register(IPC_CHANNELS.saveSaveGame, saveGame);
     register(IPC_CHANNELS_LEGACY_DESKTOP.saveGame, saveGame);
+
+    const checkSaveFile = () => {
+        try {
+            return persistence.checkSaveFile();
+        } catch (error) {
+            console.error('[ipc] check-save-file failed', error);
+            throw error;
+        }
+    };
+    register(IPC_CHANNELS.saveCheckFile, checkSaveFile);
+    register(IPC_CHANNELS_LEGACY_DESKTOP.checkSaveFile, checkSaveFile);
 
     const recoverUnreadableSave = () => {
         try {

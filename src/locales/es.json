@@ -3380,6 +3380,7 @@
   "Your record": "Tu récord",
   "Your relics": "Tus reliquias",
   "Your runs over time": "Tus partidas con el tiempo",
+  "Your save changed on disk (Steam Cloud or another device), so it was loaded. The copy from this session is kept beside it.": "Tu partida se ha modificado en el disco (Steam Cloud o en otro dispositivo), por lo que se ha cargado. La copia de esta sesión se conserva junto a ella.",
   "Your saved progress is on disk and has not been changed. Reloading returns you to the menu.": "Tu progreso guardado está en el disco y no ha cambiado. Recargar te devuelve al menú.",
   "Your turns ran out on floor {0}.": "Se acabaron tus turnos en el piso {0}.",
   "Your water puts out fires and washes the cards around it along": "Tu agua apaga fuegos y arrastra las cartas que la rodean",

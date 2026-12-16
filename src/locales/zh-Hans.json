@@ -3369,6 +3369,7 @@
   "Your record": "你的纪录",
   "Your relics": "你的遗物",
   "Your runs over time": "你随时间变化的对局记录",
+  "Your save changed on disk (Steam Cloud or another device), so it was loaded. The copy from this session is kept beside it.": "你的存档在磁盘上发生了变化（Steam Cloud 或其他设备），因此已加载该版本。本次会话的副本已保留在旁边。",
   "Your saved progress is on disk and has not been changed. Reloading returns you to the menu.": "你保存的进度在磁盘上，未被更改。重新加载会让你回到菜单。",
   "Your turns ran out on floor {0}.": "你的回合在第 {0} 层耗尽了。",
   "Your water puts out fires and washes the cards around it along": "你的水会扑灭火，并把周围的牌一并冲走",

@@ -49,6 +49,7 @@ import {
     executeMetaOverlayOpen
 } from './metaOverlayExecutor';
 import { desktopClient } from '../desktop-client';
+import { createSaveFileWatch, SAVE_RELOADED_NOTICE, startSaveFileWatch } from './saveFileWatch';
 import { createDefaultSaveData, normalizeSaveData, normalizeUnknownSaveDataOrThrow } from '../../shared/save-data';
 import { createRunResolutionController } from './runResolutionController';
 import { createRunTimerController } from './runTimerController';
@@ -63,8 +64,10 @@ import {
 import {
     persistSaveData,
     persistSaveSettings,
+    noteSaveRevision,
     persistenceNoticeForConsecutiveFailures,
-    registerPersistenceWriteFailureHandler
+    registerPersistenceWriteFailureHandler,
+    registerSaveWrittenHandler
 } from './persistBridge';
 import {
     createBoardPinModeToggleResult,
@@ -117,6 +120,7 @@ import {
 } from '../audio/uiSfx';
 import type { StoreNavigationAction } from './navigationModel';
 import { runPersistenceInBackground } from './backgroundPersistence';
+import { mergeHonorUnlockTags } from '../../shared/honorUnlocks';
 import { withReplayRunStart } from './replayRecordHooks';
 import { createPlaytestStoreSlice, playtestPendingRunEndAsk, playtestRunEndAskAfterLeaving } from './playtestStoreSlice';
 import { createHydratedAppStatePatch, SAVE_RECOVERY_FAILED_NOTICE } from './hydrationController';
@@ -1115,6 +1119,25 @@ registerPersistenceWriteFailureHandler(({ consecutive }) => {
         persistenceWriteNotice: persistenceNoticeForConsecutiveFailures(consecutive)
     });
 });
+
+// The save changed on disk under the running game (SR-B3): load it rather than write over it.
+const saveFileWatch = createSaveFileWatch({
+    check: () => desktopClient.checkSaveFile(),
+    isActive: () => {
+        const state = useAppStore.getState();
+        return state.hydrated && !state.saveWritesBlockedByReadFailure;
+    },
+    onReload: (saveData, revision) => {
+        noteSaveRevision(revision);
+        const merged = mergeHonorUnlockTags(saveData);
+        useAppStore.setState({ saveData: merged, settings: merged.settings, persistenceWriteNotice: SAVE_RELOADED_NOTICE });
+        if (merged !== saveData) runPersistenceInBackground(() => persistSaveDataSafely(merged));
+    },
+    onRewrite: () => runPersistenceInBackground(() => persistSaveDataSafely(useAppStore.getState().saveData))
+});
+registerSaveWrittenHandler(() => void saveFileWatch.checkNow());
+// Only the desktop shell has a file that can change under the game; read the bridge directly, as tests mock desktop-client.
+if (typeof window !== 'undefined' && window.desktop != null) startSaveFileWatch(saveFileWatch.checkNow);
 
 // Item drops are read off the run as it changes (`itemDropFeed.ts`), so a drop landing while the
 // game screen remounts between floors is still shown.
