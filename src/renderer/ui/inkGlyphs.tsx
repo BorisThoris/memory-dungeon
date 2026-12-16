@@ -26,7 +26,7 @@ import styles from './inkGlyphs.module.css';
  * ink draws in once, then it breathes. Reduced motion (the media query, or a `data-reduce-motion`
  * ancestor) leaves it drawn and still.
  */
-export interface InkGlyphProps {
+interface InkGlyphProps {
     className?: string;
     live?: boolean;
     /** A test hook and a styling handle: `data-ink-glyph="<family>:<id>"`. */
@@ -69,7 +69,7 @@ export const CodexGlyph = ({ id, ...rest }: InkGlyphSvgProps & { id: string }): 
     return data ? <InkGlyph data={data} tag={`codex:${id}`} {...rest} /> : null;
 };
 
-/** The element's rune; the same paths `ElementCardBack` carves on the card (`strokeInkGlyph`). */
+/** The element's rune; the same paths `ElementCardBack` carves on the card (`carveInkGlyph`). */
 export const ElementRune = ({ suit, ...rest }: InkGlyphSvgProps & { suit: TileSuit }): ReactElement => (
     <InkGlyph data={ELEMENT_RUNE_PATHS[suit]} tag={`rune:${suit}`} {...rest} />
 );

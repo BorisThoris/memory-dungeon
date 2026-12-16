@@ -1,6 +1,6 @@
 import { INK_GLYPH_STROKE, type InkGlyphData } from './inkGlyphPaths';
 
-export interface CarvedInk {
+interface CarvedInk {
     /** The dark edge the cut sits in. */
     readonly edge: string;
     /** The cut itself. */

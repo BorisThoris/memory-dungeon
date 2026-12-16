@@ -12,14 +12,14 @@ import type { DepthRungId } from '../../shared/depth-rules';
  * A stroke is a bare `d` string; `{ d, fill: true }` is a small solid (a pupil, a seal's dot), drawn
  * in the same ink. Keep 2 units of margin and a silhouette no other glyph in the family shares.
  */
-export type InkStroke = string | { readonly d: string; readonly fill: true };
+type InkStroke = string | { readonly d: string; readonly fill: true };
 export type InkGlyphData = readonly InkStroke[];
 
 /** One line weight for the whole family, in viewBox units (1.6 of 24, as `EvolutionGlyph` had). */
 export const INK_GLYPH_STROKE = 1.6;
 
 /** A circle as path data, so a glyph is paths only (canvas `Path2D` and SVG read the same string). */
-export const ring = (cx: number, cy: number, r: number): string => `M${cx - r} ${cy}a${r} ${r} 0 1 0 ${r * 2} 0a${r} ${r} 0 1 0 ${-r * 2} 0`;
+const ring = (cx: number, cy: number, r: number): string => `M${cx - r} ${cy}a${r} ${r} 0 1 0 ${r * 2} 0a${r} ${r} 0 1 0 ${-r * 2} 0`;
 const dot = (cx: number, cy: number, r = 1): InkStroke => ({ d: ring(cx, cy, r), fill: true });
 
 /**
