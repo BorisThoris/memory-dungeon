@@ -3,13 +3,13 @@
   "generator": "scripts/ai-repo-model.mjs",
   "repository": {
     "name": "memory-dungeon",
-    "trackedFileCount": 4013,
-    "codeFileCount": 1716,
-    "exportedSymbolCount": 5625,
+    "trackedFileCount": 4016,
+    "codeFileCount": 1718,
+    "exportedSymbolCount": 5628,
     "contentItemCount": 16,
     "mechanicCount": 117,
     "stateFieldCount": 188,
-    "relationshipCount": 16217
+    "relationshipCount": 16224
   },
   "inventory": [
     {
@@ -2710,7 +2710,7 @@
       "path": "docs/system-diagrams/README.md",
       "category": "documentation",
       "bytes": 33564,
-      "sha256": "823713220b1660bbf8e8d2362358d964e2aebcc79cc61982b63136e4e6292597"
+      "sha256": "db7d558fc55e9f44e72a79d9a8ec90890965c27e5423b9078c49be784e5a1c8e"
     },
     {
       "path": "docs/THESIS_THE_ADDICTIVE_LOOP.md",
@@ -4705,12 +4705,6 @@
       "sha256": "3e6d3c744e60a5106c4e21d11fd7e0fbd109a946ee61257c2b4fdc00331ee9f5"
     },
     {
-      "path": "e2e/zz-tmp-authored-doors2.spec.ts",
-      "category": "test",
-      "bytes": 1703,
-      "sha256": "7b74a5bf88de7ada207277c8a8e0b3f3724ff304862509749caf88ef8c0ff607"
-    },
-    {
       "path": "eslint.config.mjs",
       "category": "configuration",
       "bytes": 5469,
@@ -5205,8 +5199,8 @@
     {
       "path": "scripts/audio-pipeline/jobs.authored-cues-2026-12-16.json",
       "category": "script",
-      "bytes": 12262,
-      "sha256": "083d3c19f92d05137628773a0e87cd3259a2b724b971e0eed0483faeb23f6e2a"
+      "bytes": 12276,
+      "sha256": "cfb49aaae6f65c6169cf8a1765cf251ac7e87b095e6d57f70f995925e541dbb6"
     },
     {
       "path": "scripts/audio-pipeline/jobs.example.json",
@@ -8133,8 +8127,8 @@
     {
       "path": "src/renderer/assets/ASSET_SOURCES.md",
       "category": "source",
-      "bytes": 29587,
-      "sha256": "5fa946faa0a8fcadedf83c1526c4ad2cda9d59f53cc4ae2b4d815db4912e10b8"
+      "bytes": 29890,
+      "sha256": "9accc4f1f855b28e13e0b9b896fe9ba26f6018dd986fa3f6fb0417516e6354b2"
     },
     {
       "path": "src/renderer/assets/assetDropInReadiness.test.ts",
@@ -8449,6 +8443,12 @@
       "sha256": "e2f454c97b2efe3377c8f001d0dbf844e7af2b650126957dcc1b13f60e562d14"
     },
     {
+      "path": "src/renderer/assets/audio/sfx/boss-intro.ogg",
+      "category": "source",
+      "bytes": 67108,
+      "sha256": "909beb37d83756608a83dc7c533f5bea5bdf799318f19e78114704c944994f65"
+    },
+    {
       "path": "src/renderer/assets/audio/sfx/cartographer-turn.ogg",
       "category": "source",
       "bytes": 20532,
@@ -8583,8 +8583,8 @@
     {
       "path": "src/renderer/assets/audio/sfx/manifest.json",
       "category": "source",
-      "bytes": 4406,
-      "sha256": "523eec831ecfe1840827aa3d62bb6d5c7a9eeba1a9c1afad43e9a8759aed1c97"
+      "bytes": 4598,
+      "sha256": "e54bc55804529cbbf6902ed2034988611722079486c36f4ea442a9a35e70be1e"
     },
     {
       "path": "src/renderer/assets/audio/sfx/match-tier-high.ogg",
@@ -8789,6 +8789,12 @@
       "category": "source",
       "bytes": 25012,
       "sha256": "8bbe9837f68b88f74104c835d746af3122ab930c9bc203891edf218309a0e56f"
+    },
+    {
+      "path": "src/renderer/assets/audio/sfx/store-open.ogg",
+      "category": "source",
+      "bytes": 39996,
+      "sha256": "66984d77883010ac1949cb8bc065ba28a031987ea6544105776677e05a6ce7ef"
     },
     {
       "path": "src/renderer/assets/audio/sfx/study-tick.ogg",
@@ -12675,8 +12681,8 @@
     {
       "path": "src/renderer/audio/gameSfx.ts",
       "category": "source",
-      "bytes": 69564,
-      "sha256": "b6f9bb2a5122955686852be05061abd2fc7d39fc130b85c2aeade7b7337cf9b1"
+      "bytes": 70106,
+      "sha256": "61c75c49dcc6583c73d0a69ae1cf896c73782a6499b8b17449e0bbb40b4b38d7"
     },
     {
       "path": "src/renderer/audio/gameSfxCancellation.test.ts",
@@ -12741,8 +12747,8 @@
     {
       "path": "src/renderer/audio/sampledSfx.ts",
       "category": "source",
-      "bytes": 10125,
-      "sha256": "f6c906206b8aa11905b9f80358fe231647355a9e6db752155dbef4a801410879"
+      "bytes": 10270,
+      "sha256": "17d4e8cbf1cddaf7737896710e3ee4d987757d95964df8dcef3bc02fafc86401"
     },
     {
       "path": "src/renderer/audio/uiSfx.test.ts",
@@ -13863,8 +13869,8 @@
     {
       "path": "src/renderer/components/GameScreen.tsx",
       "category": "source",
-      "bytes": 170862,
-      "sha256": "68f5f9fe912dce3ba1aa1caafbadd65232b986048366a0b78fc5c0624c98e821"
+      "bytes": 171240,
+      "sha256": "1f851638a52fc9e45d60a561b76e47ef720f914a38c336654f6ba9095b4ce5d2"
     },
     {
       "path": "src/renderer/components/gameScreenFeedback.ts",
@@ -16721,6 +16727,18 @@
       "category": "source",
       "bytes": 4007,
       "sha256": "d1dfe5cc4a8158da7257a009a4e6ac465adce83771bc9501350390dd69e52863"
+    },
+    {
+      "path": "src/renderer/hooks/useAuthoredStings.test.tsx",
+      "category": "test",
+      "bytes": 2047,
+      "sha256": "aab79bf7350e8916413cb25caf61d1b91ea4a7bbc1c3edf5d9975a819a45dcd0"
+    },
+    {
+      "path": "src/renderer/hooks/useAuthoredStings.ts",
+      "category": "source",
+      "bytes": 1474,
+      "sha256": "7c518bc247f46a2b64624953ae1ad82a4e626b69003c7cf5768ea7609438b344"
     },
     {
       "path": "src/renderer/hooks/useCoarsePointer.test.tsx",
@@ -28047,7 +28065,7 @@
       "path": "src/renderer/assets/audio/sfx/manifest.json",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 56,
+      "lineCount": 58,
       "imports": [],
       "exports": [],
       "testedBy": [
@@ -28855,7 +28873,7 @@
       "path": "src/renderer/audio/gameSfx.ts",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 1538,
+      "lineCount": 1548,
       "imports": [
         "file:src/renderer/audio/audioSafety.ts",
         "file:src/renderer/audio/comboVoicing.ts",
@@ -28878,6 +28896,7 @@
         "symbol:src/renderer/audio/gameSfx.ts#CHUNK_BREAK_MAX_NOTES",
         "symbol:src/renderer/audio/gameSfx.ts#DeepGameCue",
         "symbol:src/renderer/audio/gameSfx.ts#deepGameCues",
+        "symbol:src/renderer/audio/gameSfx.ts#playBossIntroSfx",
         "symbol:src/renderer/audio/gameSfx.ts#playChainOpportunityBeatSfx",
         "symbol:src/renderer/audio/gameSfx.ts#playComboStageSfx",
         "symbol:src/renderer/audio/gameSfx.ts#playDeepGameSfx",
@@ -28896,6 +28915,7 @@
         "symbol:src/renderer/audio/gameSfx.ts#playRelicFireSfx",
         "symbol:src/renderer/audio/gameSfx.ts#playResolveSfx",
         "symbol:src/renderer/audio/gameSfx.ts#playShuffleSfx",
+        "symbol:src/renderer/audio/gameSfx.ts#playStoreOpenSfx",
         "symbol:src/renderer/audio/gameSfx.ts#playStudyClosingTickSfx",
         "symbol:src/renderer/audio/gameSfx.ts#playVoidSpewSfx",
         "symbol:src/renderer/audio/gameSfx.ts#REALM_EVENT_SOUND",
@@ -29076,7 +29096,7 @@
       "path": "src/renderer/audio/sampledSfx.ts",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 342,
+      "lineCount": 345,
       "imports": [
         "file:src/renderer/assets/audio/sfx/manifest.json",
         "file:src/renderer/audio/audioGlobUrlMap.ts",
@@ -32266,7 +32286,7 @@
       "path": "src/renderer/components/GameScreen.tsx",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 3152,
+      "lineCount": 3155,
       "imports": [
         "file:src/renderer/audio/dailyMusic.ts",
         "file:src/renderer/audio/gameSfx.ts",
@@ -32335,6 +32355,7 @@
         "file:src/renderer/gameplay/regPhase4PlayContract.ts",
         "file:src/renderer/gameplay/stickyFingersBlockedTileId.ts",
         "file:src/renderer/gameShellLayout.ts",
+        "file:src/renderer/hooks/useAuthoredStings.ts",
         "file:src/renderer/hooks/useCoarsePointer.ts",
         "file:src/renderer/hooks/useDistractionChannelTick.ts",
         "file:src/renderer/hooks/useEffectiveReducedMotion.ts",
@@ -40668,6 +40689,32 @@
       "testedBy": [
         "file:src/renderer/graphicsTier.test.ts"
       ]
+    },
+    {
+      "id": "file:src/renderer/hooks/useAuthoredStings.test.tsx",
+      "path": "src/renderer/hooks/useAuthoredStings.test.tsx",
+      "layer": "renderer",
+      "role": "test",
+      "lineCount": 43,
+      "imports": [],
+      "exports": [],
+      "testedBy": []
+    },
+    {
+      "id": "file:src/renderer/hooks/useAuthoredStings.ts",
+      "path": "src/renderer/hooks/useAuthoredStings.ts",
+      "layer": "renderer",
+      "role": "production",
+      "lineCount": 40,
+      "imports": [
+        "file:src/renderer/audio/gameSfx.ts",
+        "file:src/renderer/hooks/useLatestRef.ts",
+        "file:src/shared/floor-mutator-schedule.ts"
+      ],
+      "exports": [
+        "symbol:src/renderer/hooks/useAuthoredStings.ts#useAuthoredStings"
+      ],
+      "testedBy": []
     },
     {
       "id": "file:src/renderer/hooks/useCoarsePointer.test.tsx",
@@ -62270,16 +62317,24 @@
       "name": "DeepGameCue",
       "kind": "type",
       "file": "src/renderer/audio/gameSfx.ts",
-      "line": 1402,
-      "endLine": 1411
+      "line": 1412,
+      "endLine": 1421
     },
     {
       "id": "symbol:src/renderer/audio/gameSfx.ts#deepGameCues",
       "name": "deepGameCues",
       "kind": "value",
       "file": "src/renderer/audio/gameSfx.ts",
-      "line": 1417,
-      "endLine": 1432
+      "line": 1427,
+      "endLine": 1442
+    },
+    {
+      "id": "symbol:src/renderer/audio/gameSfx.ts#playBossIntroSfx",
+      "name": "playBossIntroSfx",
+      "kind": "value",
+      "file": "src/renderer/audio/gameSfx.ts",
+      "line": 1232,
+      "endLine": 1233
     },
     {
       "id": "symbol:src/renderer/audio/gameSfx.ts#playChainOpportunityBeatSfx",
@@ -62302,8 +62357,8 @@
       "name": "playDeepGameSfx",
       "kind": "value",
       "file": "src/renderer/audio/gameSfx.ts",
-      "line": 1523,
-      "endLine": 1524
+      "line": 1533,
+      "endLine": 1534
     },
     {
       "id": "symbol:src/renderer/audio/gameSfx.ts#playFlipSfx",
@@ -62334,16 +62389,16 @@
       "name": "playItemDropSfx",
       "kind": "value",
       "file": "src/renderer/audio/gameSfx.ts",
-      "line": 1379,
-      "endLine": 1380
+      "line": 1389,
+      "endLine": 1390
     },
     {
       "id": "symbol:src/renderer/audio/gameSfx.ts#playItemEffectSfx",
       "name": "playItemEffectSfx",
       "kind": "value",
       "file": "src/renderer/audio/gameSfx.ts",
-      "line": 1229,
-      "endLine": 1230
+      "line": 1239,
+      "endLine": 1240
     },
     {
       "id": "symbol:src/renderer/audio/gameSfx.ts#playLookingGlassSfx",
@@ -62426,6 +62481,14 @@
       "endLine": 1168
     },
     {
+      "id": "symbol:src/renderer/audio/gameSfx.ts#playStoreOpenSfx",
+      "name": "playStoreOpenSfx",
+      "kind": "value",
+      "file": "src/renderer/audio/gameSfx.ts",
+      "line": 1229,
+      "endLine": 1230
+    },
+    {
       "id": "symbol:src/renderer/audio/gameSfx.ts#playStudyClosingTickSfx",
       "name": "playStudyClosingTickSfx",
       "kind": "value",
@@ -62462,8 +62525,8 @@
       "name": "resetRelicFireSfxForTests",
       "kind": "value",
       "file": "src/renderer/audio/gameSfx.ts",
-      "line": 1225,
-      "endLine": 1227
+      "line": 1235,
+      "endLine": 1237
     },
     {
       "id": "symbol:src/renderer/audio/gameSfx.ts#resumeAudioContext",
@@ -62630,56 +62693,56 @@
       "name": "MATCH_TIER_SAMPLE_KEYS",
       "kind": "value",
       "file": "src/renderer/audio/sampledSfx.ts",
-      "line": 67,
-      "endLine": 71
+      "line": 70,
+      "endLine": 74
     },
     {
       "id": "symbol:src/renderer/audio/sampledSfx.ts#matchTierRootDepth",
       "name": "matchTierRootDepth",
       "kind": "function",
       "file": "src/renderer/audio/sampledSfx.ts",
-      "line": 176,
-      "endLine": 179
+      "line": 179,
+      "endLine": 182
     },
     {
       "id": "symbol:src/renderer/audio/sampledSfx.ts#maybePreloadSampledSfx",
       "name": "maybePreloadSampledSfx",
       "kind": "function",
       "file": "src/renderer/audio/sampledSfx.ts",
-      "line": 317,
-      "endLine": 325
+      "line": 320,
+      "endLine": 328
     },
     {
       "id": "symbol:src/renderer/audio/sampledSfx.ts#preloadSampledSfx",
       "name": "preloadSampledSfx",
       "kind": "function",
       "file": "src/renderer/audio/sampledSfx.ts",
-      "line": 281,
-      "endLine": 292
+      "line": 284,
+      "endLine": 295
     },
     {
       "id": "symbol:src/renderer/audio/sampledSfx.ts#resetSampledSfxForTests",
       "name": "resetSampledSfxForTests",
       "kind": "function",
       "file": "src/renderer/audio/sampledSfx.ts",
-      "line": 336,
-      "endLine": 341
+      "line": 339,
+      "endLine": 344
     },
     {
       "id": "symbol:src/renderer/audio/sampledSfx.ts#resolveMatchTierSampleKey",
       "name": "resolveMatchTierSampleKey",
       "kind": "function",
       "file": "src/renderer/audio/sampledSfx.ts",
-      "line": 182,
-      "endLine": 192
+      "line": 185,
+      "endLine": 195
     },
     {
       "id": "symbol:src/renderer/audio/sampledSfx.ts#SampledVoicing",
       "name": "SampledVoicing",
       "kind": "interface",
       "file": "src/renderer/audio/sampledSfx.ts",
-      "line": 170,
-      "endLine": 173
+      "line": 173,
+      "endLine": 176
     },
     {
       "id": "symbol:src/renderer/audio/sampledSfx.ts#SFX_SAMPLE_KEYS",
@@ -62687,7 +62750,7 @@
       "kind": "value",
       "file": "src/renderer/audio/sampledSfx.ts",
       "line": 18,
-      "endLine": 65
+      "endLine": 68
     },
     {
       "id": "symbol:src/renderer/audio/sampledSfx.ts#SfxSampleKey",
@@ -62702,16 +62765,16 @@
       "name": "silenceAllSampleVoices",
       "kind": "function",
       "file": "src/renderer/audio/sampledSfx.ts",
-      "line": 327,
-      "endLine": 334
+      "line": 330,
+      "endLine": 337
     },
     {
       "id": "symbol:src/renderer/audio/sampledSfx.ts#tryPlaySampled",
       "name": "tryPlaySampled",
       "kind": "function",
       "file": "src/renderer/audio/sampledSfx.ts",
-      "line": 194,
-      "endLine": 272
+      "line": 197,
+      "endLine": 275
     },
     {
       "id": "symbol:src/renderer/audio/uiSfx.ts#__resetUiSfxEngineForTests",
@@ -65918,40 +65981,40 @@
       "name": "default",
       "kind": "ExportAssignment",
       "file": "src/renderer/components/GameScreen.tsx",
-      "line": 3151,
-      "endLine": 3151
+      "line": 3154,
+      "endLine": 3154
     },
     {
       "id": "symbol:src/renderer/components/GameScreen.tsx#FLOOR_CLEAR_BEAT_FRAME_CAP_MS",
       "name": "FLOOR_CLEAR_BEAT_FRAME_CAP_MS",
       "kind": "value",
       "file": "src/renderer/components/GameScreen.tsx",
-      "line": 323,
-      "endLine": 323
+      "line": 324,
+      "endLine": 324
     },
     {
       "id": "symbol:src/renderer/components/GameScreen.tsx#FLOOR_CLEAR_BEAT_MS",
       "name": "FLOOR_CLEAR_BEAT_MS",
       "kind": "value",
       "file": "src/renderer/components/GameScreen.tsx",
-      "line": 321,
-      "endLine": 321
+      "line": 322,
+      "endLine": 322
     },
     {
       "id": "symbol:src/renderer/components/GameScreen.tsx#FLOOR_CLEAR_BEAT_STALL_CAP_MS",
       "name": "FLOOR_CLEAR_BEAT_STALL_CAP_MS",
       "kind": "value",
       "file": "src/renderer/components/GameScreen.tsx",
-      "line": 325,
-      "endLine": 325
+      "line": 326,
+      "endLine": 326
     },
     {
       "id": "symbol:src/renderer/components/GameScreen.tsx#LAST_PAIR_HOLD_MS",
       "name": "LAST_PAIR_HOLD_MS",
       "kind": "value",
       "file": "src/renderer/components/GameScreen.tsx",
-      "line": 315,
-      "endLine": 315
+      "line": 316,
+      "endLine": 316
     },
     {
       "id": "symbol:src/renderer/components/gameScreenFeedback.ts#getStackCashoutLaneCount",
@@ -75512,6 +75575,14 @@
       "file": "src/renderer/graphicsTier.ts",
       "line": 40,
       "endLine": 69
+    },
+    {
+      "id": "symbol:src/renderer/hooks/useAuthoredStings.ts#useAuthoredStings",
+      "name": "useAuthoredStings",
+      "kind": "value",
+      "file": "src/renderer/hooks/useAuthoredStings.ts",
+      "line": 12,
+      "endLine": 39
     },
     {
       "id": "symbol:src/renderer/hooks/useCoarsePointer.ts#useCoarsePointer",
@@ -104405,7 +104476,7 @@
         },
         {
           "path": "src/renderer/components/GameScreen.tsx",
-          "line": 1822
+          "line": 1825
         }
       ],
       "tests": [
@@ -105062,7 +105133,7 @@
         },
         {
           "path": "src/renderer/components/GameScreen.tsx",
-          "line": 77
+          "line": 78
         }
       ],
       "tests": [
@@ -108661,7 +108732,7 @@
         },
         {
           "path": "src/renderer/components/GameScreen.tsx",
-          "line": 1824
+          "line": 1827
         }
       ],
       "tests": [
@@ -115461,6 +115532,12 @@
       "kind": "exports"
     },
     {
+      "id": "exports:src/renderer/audio/gameSfx.ts->symbol:src/renderer/audio/gameSfx.ts#playBossIntroSfx",
+      "source": "file:src/renderer/audio/gameSfx.ts",
+      "target": "symbol:src/renderer/audio/gameSfx.ts#playBossIntroSfx",
+      "kind": "exports"
+    },
+    {
       "id": "exports:src/renderer/audio/gameSfx.ts->symbol:src/renderer/audio/gameSfx.ts#playChainOpportunityBeatSfx",
       "source": "file:src/renderer/audio/gameSfx.ts",
       "target": "symbol:src/renderer/audio/gameSfx.ts#playChainOpportunityBeatSfx",
@@ -115566,6 +115643,12 @@
       "id": "exports:src/renderer/audio/gameSfx.ts->symbol:src/renderer/audio/gameSfx.ts#playShuffleSfx",
       "source": "file:src/renderer/audio/gameSfx.ts",
       "target": "symbol:src/renderer/audio/gameSfx.ts#playShuffleSfx",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/audio/gameSfx.ts->symbol:src/renderer/audio/gameSfx.ts#playStoreOpenSfx",
+      "source": "file:src/renderer/audio/gameSfx.ts",
+      "target": "symbol:src/renderer/audio/gameSfx.ts#playStoreOpenSfx",
       "kind": "exports"
     },
     {
@@ -125382,6 +125465,12 @@
       "id": "exports:src/renderer/graphicsTier.ts->symbol:src/renderer/graphicsTier.ts#readGraphicsDeviceProfile",
       "source": "file:src/renderer/graphicsTier.ts",
       "target": "symbol:src/renderer/graphicsTier.ts#readGraphicsDeviceProfile",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/hooks/useAuthoredStings.ts->symbol:src/renderer/hooks/useAuthoredStings.ts#useAuthoredStings",
+      "source": "file:src/renderer/hooks/useAuthoredStings.ts",
+      "target": "symbol:src/renderer/hooks/useAuthoredStings.ts#useAuthoredStings",
       "kind": "exports"
     },
     {
@@ -158730,6 +158819,12 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/renderer/components/GameScreen.tsx->src/renderer/hooks/useAuthoredStings.ts",
+      "source": "file:src/renderer/components/GameScreen.tsx",
+      "target": "file:src/renderer/hooks/useAuthoredStings.ts",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/renderer/components/GameScreen.tsx->src/renderer/hooks/useCoarsePointer.ts",
       "source": "file:src/renderer/components/GameScreen.tsx",
       "target": "file:src/renderer/hooks/useCoarsePointer.ts",
@@ -168003,6 +168098,24 @@
       "id": "imports:src/renderer/graphicsTier.ts->src/shared/contracts.ts",
       "source": "file:src/renderer/graphicsTier.ts",
       "target": "file:src/shared/contracts.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/hooks/useAuthoredStings.ts->src/renderer/audio/gameSfx.ts",
+      "source": "file:src/renderer/hooks/useAuthoredStings.ts",
+      "target": "file:src/renderer/audio/gameSfx.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/hooks/useAuthoredStings.ts->src/renderer/hooks/useLatestRef.ts",
+      "source": "file:src/renderer/hooks/useAuthoredStings.ts",
+      "target": "file:src/renderer/hooks/useLatestRef.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/hooks/useAuthoredStings.ts->src/shared/floor-mutator-schedule.ts",
+      "source": "file:src/renderer/hooks/useAuthoredStings.ts",
+      "target": "file:src/shared/floor-mutator-schedule.ts",
       "kind": "imports"
     },
     {

@@ -254,7 +254,7 @@
       "length_s": 2.5,
       "lufs": -19.0,
       "peak_dbfs": -5.2,
-      "status": "rendered, owner call (the plan: the owner decides whether it plays)"
+      "status": "shipped behind the owner's call: useAuthoredStings.ts is the one call site"
     },
     "boss-intro": {
       "take": "v02",
@@ -262,7 +262,7 @@
       "length_s": 4.0,
       "lufs": -19.0,
       "peak_dbfs": -6.3,
-      "status": "rendered, owner call (the plan: the owner decides whether it plays)"
+      "status": "shipped behind the owner's call: useAuthoredStings.ts is the one call site"
     },
     "sleeper-wake": {
       "take": "v01",

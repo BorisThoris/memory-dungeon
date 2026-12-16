@@ -61,7 +61,10 @@ export const SFX_SAMPLE_KEYS = [
     'spiral-seal',
     'dread-climb',
     'relic-fire',
-    'study-tick'
+    'study-tick',
+    // Owner's call (the plan: whether the store stop and a boss floor get a sting): `useAuthoredStings.ts`.
+    'store-open',
+    'boss-intro'
 ] as const satisfies readonly SfxSampleKey[];
 
 export const MATCH_TIER_SAMPLE_KEYS = [

@@ -1222,6 +1222,16 @@ export const playRelicFireSfx = (rawGain: number, beat: 'small' | 'medium' | 'bi
         return tryPlaySampled('relic-fire', rawGain * (beat === 'big' ? 0.9 : beat === 'medium' ? 0.7 : 0.5));
     });
 
+/**
+ * The store stop opening and an act boss's floor dealt (authored cues, 2026-12-16; the owner's call, so
+ * each is one call site in `useAuthoredStings.ts`). Both were silent; an undecoded sample stays silent.
+ */
+export const playStoreOpenSfx = (rawGain: number): boolean =>
+    audioNeverThrowsBoolean(() => rawGain > 0.001 && tryPlaySampled('store-open', rawGain * 0.8));
+
+export const playBossIntroSfx = (rawGain: number): boolean =>
+    audioNeverThrowsBoolean(() => rawGain > 0.001 && tryPlaySampled('boss-intro', rawGain * 0.9));
+
 export const resetRelicFireSfxForTests = (): void => {
     lastRelicFireAt = Number.NEGATIVE_INFINITY;
 };

@@ -45,7 +45,9 @@
         "spiral-seal": { "file": "spiral-seal.ogg", "category": "realm", "envelope": "natural" },
         "dread-climb": { "file": "dread-climb.ogg", "category": "realm", "envelope": "natural" },
         "relic-fire": { "file": "relic-fire.ogg", "category": "power", "envelope": "natural" },
-        "study-tick": { "file": "study-tick.ogg", "category": "flip", "envelope": "natural" }
+        "study-tick": { "file": "study-tick.ogg", "category": "flip", "envelope": "natural" },
+        "store-open": { "file": "store-open.ogg", "category": "power", "envelope": "natural" },
+        "boss-intro": { "file": "boss-intro.ogg", "category": "realm", "envelope": "natural" }
     },
     "matchTierDepthRanges": {
         "match-tier-low": [1, 5],

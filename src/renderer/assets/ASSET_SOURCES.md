@@ -184,3 +184,5 @@ Batch G of `docs/internal-wiki/AUTHORED_ASSETS_PLAN_2026-12-16.md`. **AI-generat
 | `audio/sfx/dread-climb.ogg` | The Dread climbs a tier | `DEEP_GAME_CUE_SOUNDS.dread_tier` |
 | `audio/sfx/relic-fire.ogg` | A held relic firing, once per batch and never twice in 260 ms (`playRelicFireSfx`) | nothing: it was silent |
 | `audio/sfx/study-tick.ogg` | The study timer's last three seconds, two semitones higher each second | `playStudyClosingTickSfx`'s triangle |
+| `audio/sfx/store-open.ogg` | The store stop opening (`useAuthoredStings.ts`; the owner's call, one call site) | nothing: it opened silently |
+| `audio/sfx/boss-intro.ogg` | An act boss's floor dealt, once, not on a restore (`useAuthoredStings.ts`; the owner's call) | nothing: no boss sting existed |

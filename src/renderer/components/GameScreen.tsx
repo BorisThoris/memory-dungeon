@@ -36,6 +36,7 @@ import { RUN_SHELL_LINE_COPY } from '../copy/runDialogCopy';
 import { useResponsiveBoardLayout } from '../hooks/useResponsiveBoardLayout';
 import { useFinalPairAutoMatch } from '../hooks/useFinalPairAutoMatch';
 import { useItemEffectPublisher } from '../hooks/useItemEffectPublisher';
+import { useAuthoredStings } from '../hooks/useAuthoredStings';
 import { ItemDropPopup } from './ItemDropPopup';
 import type { ItemDrop } from './itemDrops';
 import { setScreenShakeIntensity } from './boardTrauma';
@@ -1498,6 +1499,8 @@ const GameScreen = ({ achievements, run, suppressStatusOverlays = false }: GameS
     // Every third floor from rules 100 the beat gives way to the stop; Descend there goes on, through the doors if they are due.
     const storeDue = run.status === 'levelComplete' && (run.runRulesVersion ?? 0) >= SNOWBALL_RELICS_FROM && isStoreStopFloor(run.lastLevelResult?.level) && !isPassAndPlayRun(run.passAndPlay) && !wardenChoiceOpen;
     const storeOpen = storeDue && storeKey === floorClearKey && travelKey !== floorClearKey;
+    // The store stop's sting and an act boss's (authored cues; the owner's call: this line is their only call site).
+    useAuthoredStings({ storeOpen, level: run.board?.level ?? null, rulesVersion: run.runRulesVersion, playing: run.status === 'playing' || run.status === 'resolving', sfxGain: shuffleSfxGain });
     const leaveStore = (): void => {
         if (travelDue) setTravelKey(floorClearKey);
         else continueToNextLevel();
