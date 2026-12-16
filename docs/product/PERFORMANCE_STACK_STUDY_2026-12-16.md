@@ -137,6 +137,19 @@ How to read this:
     each.
   - The profile of the 16-pair cascade puts three.js itself at 22% of main-thread time, the board
     renderer code at 19%, and `uniformMatrix4fv` at 6%: per-object overhead.
+- **What an idle frame does.** These are separate idle-phase profiles (`idleprof-*`). The main thread
+  was 95 to 99% busy even with no input.
+  - At 16 pairs:
+    - `texSubImage2D` takes 28%. three.js re-uploads canvas textures every frame (`uploadTexture`,
+      1.1 s of 5 s), plus the texture warm-up (`tileTextureWarmup.ts` through `TileBoardScene.tsx`,
+      0.6 s).
+    - Native GL time takes 21% and three.js takes 21%.
+  - At 323 pairs:
+    - Native GL time takes 46%.
+    - `uniformMatrix4fv` takes 13% (three's per-object `setProgram`) and three.js 17%: per-draw-call
+      overhead of a scene made of many objects.
+    - Painting the room (`scenePaint.ts`, `drawImage`) takes 8 to 13%.
+  - Neither profile has a React or zustand share worth naming at idle.
 - **Memory is not a problem.** The JS heap was 32 to 65 MB at every size, about 1,500 to 2,500 DOM
   nodes, and about 1,000 to 2,000 listeners.
 - **Below 1024 pairs the board is not frame-bound at idle.** Idle frames of 1.6 to 4 ms, uncapped,
@@ -273,6 +286,9 @@ and the fixed variant was measured in `inter`.
   - Their main-thread profile is GPU upload (`bufferSubData`, 19 to 37%) and native GL time. The
     simulation itself is under 1% in every variant.
   - Crossing from wasm to JS cost 0.9%.
+- **On the Mali-G57 tablet (section 9),** wasm's simulation was about 1.5 times cheaper than
+  TypeScript's per frame. That is the only place the language showed, and it was well inside the frame
+  budget either way.
 - **In Node,** 6000 Fever ticks took 536 to 743 ms in TS and 416 to 879 ms in wasm across four runs:
   equal within the load noise.
 - **Sizes:**
@@ -416,7 +432,8 @@ determinism and the gate:
 
 ## 8. Not measured, and why
 
-- **The RT7 tablet:** see section 9.
+- **The RT7 tablet:** only partly measured (section 9). The device's foreground was taken back during
+  the game runs.
 - **Fever in today's build:** turn stalls kept the harness from reaching it within 5 s windows. The
   spike measured Fever.
 - **wgpu or Bevy, and Godot:** not built. Their sizes and boot times in the table are labelled as not
@@ -425,4 +442,34 @@ determinism and the gate:
 
 ## 9. Tablet (RT7 Titan, Chrome over adb)
 
-See the addendum below.
+**The setup.**
+- Chrome 159 on Android 10, with `ANGLE (ARM, Mali-G57 MC3, OpenGL ES 3.2)`. The game's classifier
+  put it on the `medium` tier.
+- `navigator.gpu` gave no adapter, so there is **no WebGPU on this device**. A wgpu build would run on
+  its WebGL2 backend here.
+- Connection: `adb reverse` for ports 5377 and 5378, and `adb forward` to `chrome_devtools_remote`.
+  Script: `spikes/perf-study/tablet.mjs`.
+- No device settings were changed. The foreground app before the run (Slack's sign-in) was recorded
+  and was in front again afterwards. The study's tabs were closed, the origin's service worker and
+  storage were cleared, and the forwards were removed.
+
+**The spike, at 1024 pairs.** Frames are vsync-paced here: Chrome's limit stays on.
+
+| Variant | First frame | Idle frames | Fever cascade frames | Script per frame p50 / p95, idle | Script per frame p50 / p95, cascade |
+|---|---|---|---|---|---|
+| wasm | 459 ms | 16.9 / 17.0 ms (59.4 fps) | 16.9 / 16.9 ms | 0.4 / 0.9 ms | 0.9 / 1.8 ms |
+| ts | 347 ms | 16.9 / 16.9 ms (59.6 fps) | 16.9 / 16.9 ms | 0.5 / 1.3 ms | 1.4 / 4.9 ms |
+| three | 452 ms | 16.9 / 16.9 ms (59.6 fps) | 16.9 / 17.0 ms | 1.3 / 2.4 ms | 3.8 / 7.0 ms |
+
+All three hold 60 fps at Fever with 2,448 live particles. On this phone-class CPU, wasm's simulation
+is measurably cheaper than TypeScript's: 0.9 against 1.4 ms p50 in the cascade. Both are a small
+fraction of the 16.7 ms budget. three.js costs about 2.5 ms more per frame than raw WebGL2.
+
+**Today's game, 16 pairs.**
+- Idle: 33.7 ms p50, 354 ms p95 (12 fps).
+- Cascade: 337 ms p50, with a 4.7 s stall; 2 turns in 5 s.
+- The 65-pair run never finished. Partway through, the tablet's foreground switched back to the Slack
+  sign-in. That was not this study's doing; the device is shared with CI. Chrome went to the
+  background and its rAF stopped. The run was abandoned and the device restored.
+- The phone shows the same shape as the desktop: the board idles slowly and turns stall for seconds,
+  while the 1024-pair spike runs at 60 fps on the same device.
