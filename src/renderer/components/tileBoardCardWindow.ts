@@ -6,10 +6,13 @@ export const DETAILED_CARD_BUDGET = 24;
 const ORIGINAL_BOARD_LIMIT = 48;
 export interface CardWindow { detailed: number[]; distant: number[]; visible: number[] }
 
+/** Whether the board draws some cards as atlas pages (`DistantCards`) rather than every card in detail. */
+export const boardDrawsDistantCards = (board: BoardState): boolean => board.tiles.length > ORIGINAL_BOARD_LIMIT;
+
 /** Grid arithmetic visits only the viewport plus two cells of overscan, preserving global indices. */
 export function getTileBoardCardWindow(board: BoardState, compact: boolean, view: TileBoardViewportState,
     viewport: { width: number; height: number }, pixelHeight: number): CardWindow {
-    if (board.tiles.length <= ORIGINAL_BOARD_LIMIT) {
+    if (!boardDrawsDistantCards(board)) {
         const visible = board.tiles.map((_, index) => index);
         return { detailed: visible, distant: [], visible };
     }

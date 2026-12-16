@@ -506,3 +506,92 @@ fraction of the 16.7 ms budget. three.js costs about 2.5 ms more per frame than 
   with CI. With Chrome in the background its rAF stopped. The run was abandoned and the device restored.
 - The phone shows the same shape as the desktop: the board idles slowly and turns stall for seconds,
   while the 1024-pair spike runs at 60 fps on the same device.
+
+## 10. Fixes applied (2026-12-16, evening)
+
+Only fixes a rules rewrite would also keep: the renderer and per-render work. Floor building
+(`tile-trait-rules.ts`, `tile-suit-rules.ts`) and the 4096-pair cap are untouched.
+
+**What the stalls were.** The harness now traces every shader program in the page
+(`spikes/perf-study/shaderTrace.mjs`): which phase linked it, which phase first read it, how long the
+read blocked, and which board object draws it. Every program read during play had also been
+**linked** during play. None was a warmed program read late, so the 4.8 s give-up was not the cause.
+They were materials the warm-up never saw:
+- **The shard material** (`cardShardSystem.ts`). It has no warm copy. Each break makes its own, and it
+  is drawn in two passes, so it has two programs. A board's first break linked them: 0.5 to 4.4 s.
+- **A detailed card's materials** on boards over 48 cards. At the fitted zoom such a board mounts
+  with no detailed card, because only flipped cards are drawn in detail. So the warm-up compiled
+  none of them. The first flip linked eight programs: 0.7 to 4.6 s, the "first miss" stall. When the
+  flipped cards went back down, their materials were disposed and three freed the programs. The next
+  flip could link them again.
+- **The atlas page material** at 1013 pairs. When the window's card count crossed a page-size step,
+  every page was rebuilt. The old pages were disposed first, which freed the program, and the new
+  pages linked it again mid-match: 1.1 to 1.9 s.
+
+**The fixes.**
+- Kept warm copies, compiled with the board and never disposed:
+  - `prewarmCardShardShaders`;
+  - `prewarmDistantCardPageShaders`;
+  - `cardProgramKeeper.ts`: one face-down card of the board, drawn by the real `TileBezel` inside an
+    invisible group. It is not pickable and is in no frame or pick registry. It exists only on boards
+    over 48 cards.
+- `shaderFirstUse.ts`:
+  - It now finishes every program a material holds, both passes of a double-sided transparent one.
+    Before, it finished only `currentProgram`.
+  - It waits up to 30 s instead of 4.8 s, and stops at once on a lost context.
+  - `compileAsync` is not used. In three r183 it is `compile` plus an `isReady` poll, with no bound and
+    no uniform read. The existing `compile` plus off-frame finish already does that, and also does the read.
+- `renderer.debug.checkShaderErrors` is now on only in dev, in the e2e build, and in a perf-seam build
+  given a localStorage key (`shaderErrorChecks.ts`). It is set on both canvases.
+- `playable-onboarding.ts`:
+  - `firstUnmatchedPair` is one pass over the board.
+  - `getPlayableOnboardingStep` returns before searching when no step could show. That covers a
+    dismissed tutorial, a run not in play, floors past 2, and two pairs matched.
+  - An oracle test keeps the old search and compares it with the new one on 2400 generated boards
+    (`playable-onboarding-oracle.test.ts`). It fails on each of three mistakes planted on purpose.
+
+**Before and after.**
+- How it was run:
+  - Today's build (`base`, HEAD 500274ef) against the fixed build (`after`), production perf-seam
+    builds on private ports. Runs were interleaved: two rounds at load 13 to 30, then two more on the
+    final build at load 8 to 13.
+  - Each round was `LEVELS=16,103,222 PROFILE_FLIPS=1 PROFILE_LEVELS=103,222`.
+  - "Shader wait" is the total time program reads blocked in the idle, flips and cascade phases.
+  - The tables below are the final build's two rounds. The earlier rounds agree.
+  - Raw data: `/mnt/d/agent-work/memory-dungeon/2026-12-16-perf-fixes/` (`ab*.json`, the
+    `*-summary.md` files, profiles).
+
+| Pairs | | Shader wait in play | Programs first read in play | Flips max frame | Cascade max frame | Link-wait share of busy time, flips / cascade |
+|---|---|---|---|---|---|---|
+| 65 | base | 2209, 1914 ms | 10, 17 | 920, 400 ms | 675, 1168 ms | 23.6 / 18.3%, 10.8 / 34.8% |
+| 65 | after | 0, 0 | 0, 0 | 79, 69 ms | 269, 338 ms | 0 / 0 |
+| 1013 | base | 7065, 5532 ms | 8, 9 | 3241, 2400 ms | 3947, 2182 ms | 68.4 / 58.2%, 51.1 / 44.7% |
+| 1013 | after | 0, 0 | 0, 0 | 1320, 1328 ms | 1950, 1790 ms | 0 / 0 |
+
+- **Onboarding.** In the 1013-pair cascade profiles, `playable-onboarding.ts` took 9.3, 12.8, 11.7
+  and 5.3% of busy time on `base`. It took 0.00% in all six `after` profiles. The rules' share of the
+  1013-pair cascade fell from 23.9% to 8 to 10%.
+- **16 pairs.**
+  - Neither A/B round broke a card at 16 pairs, so both builds show no wait there.
+  - In two diagnostic runs, `base` linked the shard program mid-cascade: 970 ms and 2214 ms.
+  - One run of the first fixed build read no program late.
+- **The study's gate is met.** It asks that a turn on a fresh board show no `getProgramInfoLog` in
+  the profile. That held with three's checks turned back on too (the `checks` variant: a link-wait
+  share of 0 in both rounds).
+- **`checkShaderErrors`.** With the warm-up fixed, checks on and off made no measurable difference in
+  play: both read no program during play. It stays off in shipped builds as a guard. A program the
+  warm-up still misses then costs only its uniform lookup, not three log reads.
+- **What the 1013-pair turns spend now:**
+  - Cascade: 2D canvas `drawImage` takes 60 to 69% of busy time (§6 step 2, card art).
+  - Flips: native GL calls (`bindVertexArray`, `uniformMatrix4fv`, `clear`).
+- **The board's load did not grow measurably.** At 16 pairs the warm-up now links 21 to 22 programs
+  instead of 20. Program reads blocked for 1.0 to 3.0 s while the board loaded, against 0.9 to 2.6 s on
+  `base`, which is within the noise. This happens under the loading veil.
+
+**Not verified.**
+- The RT7 tablet.
+- Fever at large sizes.
+- 4096 pairs.
+- A 16-pair break in an interleaved A/B.
+- The e2e suites. Only `e2e/original-cards-meteor.spec.ts` was run, which includes the large board with
+  bounded detail, zoom and pan. It passed.

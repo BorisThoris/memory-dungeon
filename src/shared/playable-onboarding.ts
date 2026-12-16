@@ -1,5 +1,5 @@
 import { tr } from './i18n';
-import type { BoardState, RunState, SaveData } from './contracts';
+import type { BoardState, RunState, SaveData, Tile } from './contracts';
 import { runArrayCount } from './run-array-guards';
 import { runNonNegativeInteger } from './run-number-guards';
 import { normalizeSessionStats } from './session-stats-rules';
@@ -32,8 +32,7 @@ export interface PlayableOnboardingPrompt {
     targetTileIds: string[];
 }
 
-const isSafeOnboardingTile = (board: BoardState, pairKey: string, tileId: string): boolean => {
-    const tile = board.tiles.find((candidate) => candidate.id === tileId);
+const isSafeOnboardingTile = (board: BoardState, tile: Tile | undefined, pairKey: string): boolean => {
     if (!tile || tile.state === 'matched' || tile.state === 'removed' || isSingletonUtilityPairKey(tile.pairKey)) {
         return false;
     }
@@ -43,21 +42,33 @@ const isSafeOnboardingTile = (board: BoardState, pairKey: string, tileId: string
     return tile.findableKind == null;
 };
 
+/**
+ * The first pair, in board order, of exactly two safe cards: the pair the first step marks. One pass
+ * over the board (2026-12-16): it looked each card up again by id with a `find` over the whole board,
+ * O(n²) on every render, 14% of a 1013-pair board's busy time in the performance study. An id names
+ * the first card that carries it, as the `find` did (`playable-onboarding-oracle.test.ts`).
+ */
 const firstUnmatchedPair = (board: BoardState | null): string[] => {
     if (!board) {
         return [];
     }
+    const firstById = new Map<string, Tile>();
+    for (const tile of board.tiles) {
+        if (!firstById.has(tile.id)) firstById.set(tile.id, tile);
+    }
     const byPair = new Map<string, string[]>();
     for (const tile of board.tiles) {
-        if (!isSafeOnboardingTile(board, tile.pairKey, tile.id)) {
+        if (!isSafeOnboardingTile(board, firstById.get(tile.id), tile.pairKey)) {
             continue;
         }
-        byPair.set(tile.pairKey, [...(byPair.get(tile.pairKey) ?? []), tile.id]);
+        const ids = byPair.get(tile.pairKey);
+        if (ids) ids.push(tile.id);
+        else byPair.set(tile.pairKey, [tile.id]);
     }
-    return (
-        [...byPair.entries()].find(([pairKey, ids]) => ids.length === 2 && ids.every((id) => isSafeOnboardingTile(board, pairKey, id)))?.[1] ??
-        []
-    );
+    for (const ids of byPair.values()) {
+        if (ids.length === 2) return ids;
+    }
+    return [];
 };
 
 const getStepCopy = (
@@ -189,6 +200,13 @@ export const getPlayableOnboardingStep = (
     run: RunState,
     save: Pick<SaveData, 'onboardingDismissed' | 'powersFtueSeen'>
 ): PlayableOnboardingPrompt | null => {
+    // Nothing to show: dismissed, not in play, or past the steps (no board, past floor 2, two pairs
+    // matched), the same tests the scenario's handoff makes. Decided before the board is searched,
+    // so a run that is not in the tutorial never pays for it.
+    const board = run.board;
+    if (save.onboardingDismissed || run.status !== 'playing' || !board || board.level > 2 || runNonNegativeInteger(board.matchedPairs) > 1) {
+        return null;
+    }
     const scenario = getPlayableOnboardingScenario({
         board: run.board,
         onboardingDismissed: save.onboardingDismissed,
