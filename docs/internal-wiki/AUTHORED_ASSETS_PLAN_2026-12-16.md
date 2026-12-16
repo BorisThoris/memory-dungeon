@@ -31,6 +31,9 @@ Filler here means what a player can actually reach and see or hear. A grep hit i
   - Collection relics and results ledger, `2026-12-12-demo\screenshots`;
   - run loading, `2026-12-06-steam-smoke`;
   - floor clear, `2026-12-15-floorclear-fit`.
+- A fresh playtest started on 2026-12-16 at 16:10, when the VM was quiet. It reached floor 3 of the
+  careful run, `test-results/playtest/careful/0[1-3]-floor-*.png`, before an external VM restart stopped
+  it. Its floor-3 shot is where the element card backs below were found.
 - **Not looked at on screen:** the realm doors, Codex, Inventory, the Descent map, a boss floor and the
   main menu. Their rows below come from the code. Re-check them with
   `PLAYWRIGHT_PORT=5373 gpuq yarn test:e2e:playtest --workers=1` when the VM is quiet.
@@ -56,6 +59,10 @@ Filler here means what a player can actually reach and see or hear. A grep hit i
   reverted by request. `UI_ART.gameplayWorkshopScene` also has no consumer today, so neither version shows.
 - **Arcane board table** (`bg-board-arcane-table-v1`, a Pillow raster): it has a Z-Image slate alternative,
   not shipped by choice. Nothing has shown it since 2026-10-08, because the room has its own floor (AGENTS rule 4).
+- **Element card backs** (row 0 below): the flat body behind the rune and the per-card ink rosette was
+  built that way on purpose. `ElementCardBack.tsx` says "clean card bodies", and `cardBackInk.ts` says
+  "ink and paper only… never a fill". The colour-clarity gate also measures against those body colours.
+  Batch I paints only the plate under the rune and the ink. Ask before installing.
 - **Dock tool icons** (`gameplayIcons.tsx`): 2 px `currentColor` line icons. The store and the kits draw
   the same tools as multi-fill objects, so peek is an eye in the dock and a crystal in the store, and the
   bomb differs too. Painting the dock is not proposed: the icons are chrome at 24 px. The owner should say
@@ -121,6 +128,7 @@ Seed ranges, so nothing collides:
 | **56xxx** | realm doors (new) |
 | **57xxx** | boss emblems (new) |
 | **58xxx** | residents (new) |
+| **59xxx** | element card backs (new) |
 | 71000-71400 | relics |
 | **71500-71710** | pool relics (new) |
 | **72000-72060** | store wares (new) |
@@ -144,6 +152,7 @@ once it is requested after the board appears.
 
 | # | Item | Where it shows | Now | Target family | Size / format | Layers / alpha | Wiring | Preload | Batch |
 |---|---|---|---|---|---|---|---|---|---|
+| 0 | Element card backs: ember, tide, moss, bone | **Every hidden card** on a floor whose cards carry an element (the whole board on the floor-3 playtest shot) | Canvas flat fill plus a soft vignette, a Unicode rune (▲ ≈ ✿ ◆) in `system-ui` (`ElementCardBack.tsx` `paintElement`), and the per-card ink rosette and hatching shader (`cardBackInk.ts`). Next to the painted gold-labyrinth back of an unsuited card it reads as flat vector. | Material plate (new family) | Master 704x1024 PNG, runtime 320 px wide canvas (2x for phones) | Opaque plate under the drawn rune and the ink. The mean colour stays near `ELEMENT_CARD_BACK_BASE` (`colourClarity.test.ts`). A glow layer is optional: empowered light already comes from the shared particle pool. | `paintElement` draws the plate image before the vignette; rune and ink unchanged. Rune drawn as an authored SVG path instead of a font glyph (batch H). | Tile-texture preload (`preloadTileTextureImages`); the canvas is painted at floor warm-up | I (owner call) |
 | 1 | Store tools: Another life, A peek, A bomb (A sweep, Inscribe on trait-charge rules) | Store stop "Need help now?" row, every 3rd floor, beside the painted relics | 40x40 multi-fill SVG (`storeWareGlyphs.tsx`), visibly flat next to the relic paintings | Object, gold-teal | 192x192 WebP | Opaque, framed by the CSS | A new `ui/wares/wareArt.ts` (glob `ware-*.webp`, like `relicArt.ts`). `StoreVault.tsx:180` uses it, falling back to the glyph. | Add the ware URLs to `preloadRelicArtImages` | A |
 | 2 | Starting kits: seer, sapper, spare, purse | Setup sheet kit picker, every run start | Same SVG glyphs via `StoreRelicArt` (only `gilded` is painted); "No kit" is a dashed box | Same art as #1 plus `relic-misers-purse` | 192x192 WebP | Opaque | `StoreRelicArt` tries `relicArtUrl`, then `wareArtUrl`, then the glyph. `misers_purse` wires itself. | Menu screen: `preloadModePosterRasterImages` or the startup UI rasters | A |
 | 3 | Realm travel doors (5 realms; confluence doors show two) | After a floor clear and after the store stop; the boss-door variant | Unicode sigil (❄ ▲ ≈ ϟ ♣) on a CSS gradient arch (`RealmTravel.tsx:28`, `.arch`) | Doorway vignette | Master 832x1152 PNG, runtime about 480x640 WebP base + glow | Base plus additive realm-hue glow; the arch shape comes from the CSS `border-radius` clip | `.arch` gets `background-image` base, and a glow layer whose opacity follows hover, attunement and weather. The arch must grow (today `clamp(4rem,10vh,6rem)` tall); check 390x844 and 844x390. A confluence door shows its two realms' doors split down the middle. It needs a living touch (rule 3): a drift of the realm's material through the opening, from `sceneAmbient.ts`. | Run asset: join the scene step | B |
@@ -165,6 +174,7 @@ once it is requested after the board appears.
 | Batch | What | Count | Ready-to-run file | After rendering |
 |---|---|---|---|---|
 | **A** | Store tools and the kits' art | 7 (6 wares plus `relic-misers-purse`) | [`scripts/card-pipeline/store-wares.zimage.manifest.json`](../../scripts/card-pipeline/store-wares.zimage.manifest.json) | Write `store-wares.zimage.picks.json`, then `relic-art-export.py --batch <dir> --manifest …store-wares… --picks …store-wares.zimage.picks.json`. Add `ui/wares/wareArt.ts` and the fallbacks in `StoreVault` and `StoreRelicArt`, then preload. A row in `ASSET_SOURCES.md`. Look at the store and the setup sheet at phone and desktop sizes. |
+| **I** | Element card backs (owner call first) | 4 | [`scripts/card-pipeline/element-backs.zimage.manifest.json`](../../scripts/card-pipeline/element-backs.zimage.manifest.json) | Pick by the rune's legibility on top (composite a check sheet with the rune and ink), then downscale. Change `paintElement`, run `colourClarity.test.ts` and `ElementCardBack.test.ts`, and look at a suited board at deep combo and on a phone. Most visible of all if the owner says yes. |
 | **B** | Realm doors | 5 | [`scripts/card-pipeline/realm-doors.zimage.manifest.json`](../../scripts/card-pipeline/realm-doors.zimage.manifest.json) | Pick, `segment_realm.py` base and glow, WebP. The `RealmTravel` arch layout plus a drift of the realm's material (rule 3), with a test per door (present, more with depth, halved on lean, none when still). Preload in the scene step. |
 | **C** | Wire existing art, no GPU | C1 relic thumbnails in Collection; C2 39 achievement medallions (re-export the `_ACHIEVED` and `_UNACHIEVED` JPGs to 128 px WebP); C3 painted card backs on the loading screen | none | Owner confirmation for C1 and C2 (ink-and-paper). |
 | **D** | Floor residents | 6 | [`scripts/card-pipeline/residents.zimage.manifest.json`](../../scripts/card-pipeline/residents.zimage.manifest.json) | `relic-art-export.py --size 128`, a `residentArt.ts` glob, the `FloorResident` image, preload. |
@@ -175,7 +185,7 @@ once it is requested after the board appears.
 | **H** | Ink-and-paper and chrome SVGs | about 60 glyphs: mutators 13, Codex topics 12, element runes 4, realm sigils 5, Depth milestone marks, vows 2, evolutions 6 redrawn, meteor, dock redraw if the owner says so | none (hand-authored components) | `local-llm` can draft path data; review every glyph at 24 px. |
 
 **Counts:**
-- image manifests: 43 entries (A 7, B 5, D 6, E 3, F 22), at 2-3 takes each, about 110 renders, roughly 15
+- image manifests: 47 entries (A 7, B 5, D 6, E 3, F 22, I 4), at 2-3 takes each, about 120 renders, roughly 15
   minutes of Z-Image on the 3090;
 - audio: 13 ACE jobs (39 takes at 3 variants), plus 10 CC0 picks;
 - wire-only: 30 relic thumbnails, 39 achievement medallions, 1 loading deck.

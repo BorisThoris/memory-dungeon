@@ -1,0 +1,39 @@
+{
+  "$comment": "Batch I of docs/internal-wiki/AUTHORED_ASSETS_PLAN_2026-12-16.md (2026-12-16, OWNER CALL first): painted material plates for the four element card backs, today a flat canvas fill plus a Unicode rune (ElementCardBack.tsx paintElement) under the per-card ink shader (cardBackInk.ts). The plate replaces only the flat fill: the rune and the ink rosette stay drawn on top, the centre is kept quiet so the rune reads, and the plate's mean colour must stay near ELEMENT_CARD_BACK_BASE (colourClarity.test.ts measures marks against it). Portrait at the card's 0.74:1.08 ratio. Pick, then downscale to the canvas W=320 (or 2x) and draw it in paintElement before the vignette; preload with the tile textures. Positive-only prompts; candidate n at seed + n - 1.",
+  "defaults": {
+    "width": 704,
+    "height": 1024,
+    "steps": 8,
+    "candidates": 3
+  },
+  "entries": [
+    {
+      "id": "card-back-element-ember",
+      "suit": "ember",
+      "target": "src/renderer/assets/textures/cards/card-back-element-ember.png",
+      "seed": 59010,
+      "prompt": "Dark fantasy card back texture, a flat smooth rectangular panel of dark basalt stone with thin glowing ember veins and a faint warm soot bloom seen straight on and evenly lit, the material filling the whole image edge to edge, a calm quiet open centre, fine natural detail growing richer toward the edges, deep charcoal brown with ember orange glints, painterly digital painting, subtle low contrast surface, clean unmarked surfaces."
+    },
+    {
+      "id": "card-back-element-tide",
+      "suit": "tide",
+      "target": "src/renderer/assets/textures/cards/card-back-element-tide.png",
+      "seed": 59020,
+      "prompt": "Dark fantasy card back texture, a flat smooth rectangular panel of deep blue-green sea stone polished by water with faint caustic light ripples across it seen straight on and evenly lit, the material filling the whole image edge to edge, a calm quiet open centre, fine natural detail growing richer toward the edges, dark teal and midnight blue with pale cyan glints, painterly digital painting, subtle low contrast surface, clean unmarked surfaces."
+    },
+    {
+      "id": "card-back-element-moss",
+      "suit": "moss",
+      "target": "src/renderer/assets/textures/cards/card-back-element-moss.png",
+      "seed": 59030,
+      "prompt": "Dark fantasy card back texture, a flat smooth rectangular panel of dark slate overgrown at its edges with soft velvet moss and tiny lichen rosettes seen straight on and evenly lit, the material filling the whole image edge to edge, a calm quiet open centre, fine natural detail growing richer toward the edges, deep forest green and olive with pale green glints, painterly digital painting, subtle low contrast surface, clean unmarked surfaces."
+    },
+    {
+      "id": "card-back-element-bone",
+      "suit": "bone",
+      "target": "src/renderer/assets/textures/cards/card-back-element-bone.png",
+      "seed": 59040,
+      "prompt": "Dark fantasy card back texture, a flat smooth rectangular panel of pale weathered bone-grey stone with fine hairline fossil spirals seen straight on and evenly lit, the material filling the whole image edge to edge, a calm quiet open centre, fine natural detail growing richer toward the edges, cool blue-grey with soft ivory highlights, painterly digital painting, subtle low contrast surface, clean unmarked surfaces."
+    }
+  ]
+}
