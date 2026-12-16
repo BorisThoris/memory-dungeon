@@ -1,5 +1,5 @@
 {
-  "$comment": "Z-Image-Turbo batch for the Steam achievement icons (31 on 2026-10-24, DGE-028; 8 more on 2026-12-12 for the kits, the daily, the ban list and the relics). Steam takes a 64x64 JPG per achievement, achieved and unachieved; scripts/card-pipeline/steam-achievement-icons.py cuts both from the picked take. Prompts positive-only, one object per achievement read from its condition.",
+  "$comment": "Z-Image-Turbo batch for the Steam achievement icons (31 on 2026-10-24, DGE-028; 8 more on 2026-12-12 for the kits, the daily, the ban list and the relics; 10 more on 2026-12-16 for mastery: the bosses without a miss, the chain, mutators, par, the Zone, a confluence, a realm's depth and a rich clear). Steam takes a 64x64 JPG per achievement, achieved and unachieved; scripts/card-pipeline/steam-achievement-icons.py cuts both from the picked take. Prompts positive-only, one object per achievement read from its condition.",
   "defaults": {
     "width": 768,
     "height": 768,
@@ -240,6 +240,66 @@
       "target": "project-media/steam/achievements/ACH_PENDULUM_FULL.jpg",
       "seed": 55380,
       "prompt": "Dark fantasy game achievement emblem: a brass pendulum mid swing with four faint glowing arcs traced behind it, centred on a round dark stone medallion with a thin gold rim, warm rim light, deep shadows, painterly digital painting, a single clear emblem that fills the square image edge to edge, crisp silhouette readable at small size."
+    },
+    {
+      "id": "ACH_KEEPER_NO_MISS",
+      "target": "project-media/steam/achievements/ACH_KEEPER_NO_MISS.jpg",
+      "seed": 55390,
+      "prompt": "Dark fantasy game achievement emblem: a heavy iron ring of old keys, every key bright and whole, hanging before a tall arched stone hall door, centred on a round dark stone medallion with a thin gold rim, warm rim light, deep shadows, painterly digital painting, a single clear emblem that fills the square image edge to edge, crisp silhouette readable at small size."
+    },
+    {
+      "id": "ACH_CARTOGRAPHER_NO_MISS",
+      "target": "project-media/steam/achievements/ACH_CARTOGRAPHER_NO_MISS.jpg",
+      "seed": 55400,
+      "prompt": "Dark fantasy game achievement emblem: an unrolled blank parchment map crossed by one clean straight line of gold ink, a brass compass resting on it, centred on a round dark stone medallion with a thin gold rim, warm rim light, deep shadows, painterly digital painting, a single clear emblem that fills the square image edge to edge, crisp silhouette readable at small size."
+    },
+    {
+      "id": "ACH_WARDEN_NO_MISS",
+      "target": "project-media/steam/achievements/ACH_WARDEN_NO_MISS.jpg",
+      "seed": 55410,
+      "prompt": "Dark fantasy game achievement emblem: a great iron crowned helm with one wide open eye glowing steady gold at its brow, centred on a round dark stone medallion with a thin gold rim, warm rim light, deep shadows, painterly digital painting, a single clear emblem that fills the square image edge to edge, crisp silhouette readable at small size."
+    },
+    {
+      "id": "ACH_CHAIN_THIRTY",
+      "target": "project-media/steam/achievements/ACH_CHAIN_THIRTY.jpg",
+      "seed": 55420,
+      "prompt": "Dark fantasy game achievement emblem: a long chain of many golden links coiled in a tight spiral, glowing hotter toward its centre, small embers rising, centred on a round dark stone medallion with a thin gold rim, warm rim light, deep shadows, painterly digital painting, a single clear emblem that fills the square image edge to edge, crisp silhouette readable at small size."
+    },
+    {
+      "id": "ACH_THREE_MUTATORS_NO_MISS",
+      "target": "project-media/steam/achievements/ACH_THREE_MUTATORS_NO_MISS.jpg",
+      "seed": 55430,
+      "prompt": "Dark fantasy game achievement emblem: one calm upright candle flame standing still while three swirling ribbons of coloured wind, violet, green and blue, circle it, centred on a round dark stone medallion with a thin gold rim, warm rim light, deep shadows, painterly digital painting, a single clear emblem that fills the square image edge to edge, crisp silhouette readable at small size."
+    },
+    {
+      "id": "ACH_PAR_FIFTEEN_UNDER",
+      "target": "project-media/steam/achievements/ACH_PAR_FIFTEEN_UNDER.jpg",
+      "seed": 55440,
+      "prompt": "Dark fantasy game achievement emblem: a brass hourglass with nearly all of its golden sand still in the upper bulb, a small bright star above it, centred on a round dark stone medallion with a thin gold rim, warm rim light, deep shadows, painterly digital painting, a single clear emblem that fills the square image edge to edge, crisp silhouette readable at small size."
+    },
+    {
+      "id": "ACH_ZONE_FOUR_PERFECT",
+      "target": "project-media/steam/achievements/ACH_ZONE_FOUR_PERFECT.jpg",
+      "seed": 55450,
+      "prompt": "Dark fantasy game achievement emblem: four pairs of glowing playing cards fanned in a ring of white gold fire, sparks frozen still in the air around them, centred on a round dark stone medallion with a thin gold rim, warm rim light, deep shadows, painterly digital painting, a single clear emblem that fills the square image edge to edge, crisp silhouette readable at small size."
+    },
+    {
+      "id": "ACH_CONFLUENCE_NO_MISS",
+      "target": "project-media/steam/achievements/ACH_CONFLUENCE_NO_MISS.jpg",
+      "seed": 55460,
+      "prompt": "Dark fantasy game achievement emblem: two skies meeting inside one circle, one half storm clouds with blue lightning, the other half glowing red embers, joined by a clean bright seam, centred on a round dark stone medallion with a thin gold rim, warm rim light, deep shadows, painterly digital painting, a single clear emblem that fills the square image edge to edge, crisp silhouette readable at small size."
+    },
+    {
+      "id": "ACH_REALM_DEPTH_TEN",
+      "target": "project-media/steam/achievements/ACH_REALM_DEPTH_TEN.jpg",
+      "seed": 55470,
+      "prompt": "Dark fantasy game achievement emblem: a deep round well descending through ten glowing rings of light, frost blue, ember red, sea green and moss gold, into a bright core, centred on a round dark stone medallion with a thin gold rim, warm rim light, deep shadows, painterly digital painting, a single clear emblem that fills the square image edge to edge, crisp silhouette readable at small size."
+    },
+    {
+      "id": "ACH_FLOOR_GOLD_HUNDRED",
+      "target": "project-media/steam/achievements/ACH_FLOOR_GOLD_HUNDRED.jpg",
+      "seed": 55480,
+      "prompt": "Dark fantasy game achievement emblem: a bursting leather purse pouring a cascade of gold coins, coins bouncing and gleaming in mid air, centred on a round dark stone medallion with a thin gold rim, warm rim light, deep shadows, painterly digital painting, a single clear emblem that fills the square image edge to edge, crisp silhouette readable at small size."
     }
   ]
 }
