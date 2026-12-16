@@ -143,6 +143,8 @@
 
 .card[data-art] .cardBody {
     grid-area: body;
+    /* Not stretched to the row: the three-line clamp cuts at three lines, not at the card's foot. */
+    align-self: start;
 }
 
 .cardArt {
@@ -172,6 +174,8 @@
     outline-offset: 2px;
 }
 
+/* Locked, banned or held back: an ink silhouette, grey and faded, still legible at this size on the dark page. */
 .cardArt[data-dim='true'] {
-    filter: grayscale(1) brightness(0.55);
+    filter: grayscale(1) brightness(0.8);
+    opacity: 0.7;
 }

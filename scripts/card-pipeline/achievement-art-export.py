@@ -9,7 +9,7 @@ Collection and on the results screen, so this re-exports each achieved icon as a
 
 `achievementArt.ts` picks the files up by glob; `achievement-art.export.json` beside this script records which
 Steam icon each file was cut from (and names every runtime file for `yarn audit:renderer-assets`). There is no locked file: a locked achievement shows the
-same file under the CSS filter the Steam script uses for `_UNACHIEVED` (greyscale, dimmed), so the masters
+same file under a CSS filter (greyscale, faded; Steam's `_UNACHIEVED` convention), so the masters
 stay where they are and only one runtime file per achievement ships.
 Run, in the VM, after a new achievement's Steam icons are cut:
   python3 scripts/card-pipeline/achievement-art-export.py [--only ACH_X,ACH_Y]

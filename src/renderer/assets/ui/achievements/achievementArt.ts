@@ -4,8 +4,8 @@ import type { AchievementId } from '../../../../shared/contracts';
  * The achievements' medallions (authored-assets batch C2, 2026-12-16): the painted Steam achievement icons
  * (`project-media/steam/achievements/<API name>_ACHIEVED.jpg`, AI-generated, disclosed in `ASSET_SOURCES.md`)
  * re-exported as 128px WebP by `scripts/card-pipeline/achievement-art-export.py`, `ach-<name>.webp` for
- * `ACH_<NAME>`. A locked achievement shows the same file under a greyscale, dimmed filter (Steam's convention,
- * the same operation the Steam script bakes into `_UNACHIEVED`). An achievement without a file shows no medallion.
+ * `ACH_<NAME>`. A locked achievement shows the same file grey and faded by CSS (Steam's convention; lighter
+ * than the Steam script's `_UNACHIEVED`, which went near-black at this size). An achievement without a file shows no medallion.
  * Shown only off the board (Collection, the results screen): nothing here joins the run preload.
  */
 const files = import.meta.glob<string>('./ach-*.webp', { eager: true, query: '?url', import: 'default' });
