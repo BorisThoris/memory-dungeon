@@ -1,11 +1,10 @@
 import { tr } from './i18n';
-import type { SaveData } from './contracts';
-import { COSMETIC_IDS, type CosmeticId } from './cosmetic-ids';
+import type { AchievementId, CosmeticSlot, SaveData } from './contracts';
+import { CARD_BACK_IDS, COSMETIC_IDS, type CardBackId, type CosmeticId } from './cosmetic-ids';
 
-export { COSMETIC_IDS, type CosmeticId } from './cosmetic-ids';
+export { COSMETIC_IDS, type CardBackId, type CosmeticId } from './cosmetic-ids';
+export type { CosmeticSlot } from './contracts';
 
-export type CosmeticSlot = 'title' | 'crest' | 'card_back';
-export type CardThemeId = 'classic_card_back';
 export type CosmeticStatus = 'owned' | 'locked';
 export interface CosmeticDefinition {
     id: CosmeticId;
@@ -18,24 +17,16 @@ export interface CosmeticDefinition {
     fallback: string;
     gameplayAffecting: false;
     defaultOwned?: boolean;
+    /**
+     * Owned as soon as the save holds this achievement, read straight from `save.achievements` rather than
+     * granted as a tag: a profile that earned it before the cosmetic existed owns it on its first load.
+     */
+    earnedByAchievement?: AchievementId;
 }
 
 export interface CosmeticStateRow extends CosmeticDefinition {
     status: CosmeticStatus;
     equipped: boolean;
-}
-
-export interface CardThemeRow {
-    id: CardThemeId;
-    cosmeticId: CosmeticId | null;
-    label: string;
-    status: CosmeticStatus;
-    equipped: boolean;
-    previewAsset: string;
-    fallbackAsset: string;
-    asset: { back: string };
-    unlockSource: string;
-    readability: string;
 }
 
 export const COSMETIC_UNLOCK_PREFIX = 'cosmetic:' as const;
@@ -363,29 +354,72 @@ export const COSMETIC_CATALOG: Record<CosmeticId, CosmeticDefinition> = {
         fallback: tr.s('Seeker title'),
         gameplayAffecting: false
     },
-};
-
-export const CARD_THEME_CATALOG = {
-    card_back_classic: {
-        id: 'card_back_classic',
-        label: tr.s('Classic Card Back'),
-        asset: { back: '/src/renderer/assets/textures/cards/authored-card-back.svg' },
-        fallbackAsset: '/src/renderer/assets/textures/cards/authored-card-back.svg'
+    /*
+     * The earned card backs (gap 8 of the 2026-12-15 competitor refresh: Mailu's seven backs, all earned by play).
+     * Each is a painted back for the board's unsuited cards, owned through an achievement the player already
+     * chases, and changes nothing but the picture. Picked in the Collection; the art is `cardBackArt.ts`.
+     */
+    card_back_lantern_moth: {
+        id: 'card_back_lantern_moth',
+        slot: 'card_back',
+        label: tr.s('Lantern Moth'),
+        description: tr.s('A card back: a brass lantern on a starry indigo field, its moths circling the flame.'),
+        unlockSource: tr.s('Achievement: Five Descents'),
+        fallback: tr.s('Classic Card Back'),
+        gameplayAffecting: false,
+        earnedByAchievement: 'ACH_RUNS_FIVE'
+    },
+    card_back_ember_crown: {
+        id: 'card_back_ember_crown',
+        slot: 'card_back',
+        label: tr.s('Ember Crown'),
+        description: tr.s('A card back: a crown of flame burning like a sun on oxblood.'),
+        unlockSource: tr.s('Achievement: Fever'),
+        fallback: tr.s('Classic Card Back'),
+        gameplayAffecting: false,
+        earnedByAchievement: 'ACH_FIRST_FEVER'
+    },
+    card_back_keepers_keys: {
+        id: 'card_back_keepers_keys',
+        slot: 'card_back',
+        label: tr.s("Keeper's Keys"),
+        description: tr.s("A card back: the Keeper of Halls' crossed keys over a golden lock, in honey light."),
+        unlockSource: tr.s("Achievement: The Keeper's Door"),
+        fallback: tr.s('Classic Card Back'),
+        gameplayAffecting: false,
+        earnedByAchievement: 'ACH_REACH_KEEPER'
+    },
+    card_back_cartographer_astrolabe: {
+        id: 'card_back_cartographer_astrolabe',
+        slot: 'card_back',
+        label: tr.s("Cartographer's Astrolabe"),
+        description: tr.s("A card back: the Cartographer's brass astrolabe under gold constellations."),
+        unlockSource: tr.s("Achievement: The Cartographer's Table"),
+        fallback: tr.s('Classic Card Back'),
+        gameplayAffecting: false,
+        earnedByAchievement: 'ACH_REACH_CARTOGRAPHER'
+    },
+    card_back_warden_seal: {
+        id: 'card_back_warden_seal',
+        slot: 'card_back',
+        label: tr.s("Warden's Seal"),
+        description: tr.s("A card back: the Warden's violet seal, stamped with an open eye."),
+        unlockSource: tr.s('Achievement: Warden Felled'),
+        fallback: tr.s('Classic Card Back'),
+        gameplayAffecting: false,
+        earnedByAchievement: 'ACH_WARDEN_FELLED'
+    },
+    card_back_abyss_serpent: {
+        id: 'card_back_abyss_serpent',
+        slot: 'card_back',
+        label: tr.s('Abyss Serpent'),
+        description: tr.s('A card back: a golden serpent biting its own tail around a pearl of the deep.'),
+        unlockSource: tr.s('Achievement: Depth 5'),
+        fallback: tr.s('Classic Card Back'),
+        gameplayAffecting: false,
+        earnedByAchievement: 'ACH_DEPTH_FIVE'
     }
-} as const;
-
-const buildClassicCardThemeRow = (): CardThemeRow => ({
-    id: 'classic_card_back',
-    cosmeticId: null,
-    label: tr.s('Shared Card Back'),
-    status: 'owned',
-    equipped: true,
-    asset: CARD_THEME_CATALOG.card_back_classic.asset,
-    previewAsset: CARD_THEME_CATALOG.card_back_classic.asset.back,
-    fallbackAsset: CARD_THEME_CATALOG.card_back_classic.fallbackAsset,
-    unlockSource: tr.s('Default'),
-    readability: tr.s('All hidden cards use this same shared back; hidden-card theme variants are not available.')
-});
+};
 
 export const getCosmeticCatalogRows = (): CosmeticDefinition[] =>
     COSMETIC_IDS.map((id) => COSMETIC_CATALOG[id]);
@@ -399,19 +433,28 @@ export const cosmeticIsOwned = (save: SaveData, id: string): boolean => {
     if (!def) {
         return false;
     }
-    return def.defaultOwned === true || ownedCosmeticTags(save).has(cosmeticUnlockTag(id));
+    if (def.defaultOwned === true || ownedCosmeticTags(save).has(cosmeticUnlockTag(id))) {
+        return true;
+    }
+    return def.earnedByAchievement !== undefined && save.achievements?.[def.earnedByAchievement] === true;
 };
+
+/** Slots whose default stays on until the player picks: a new card back would otherwise repaint every board unasked. */
+const SLOTS_KEPT_UNTIL_PICKED: ReadonlySet<CosmeticSlot> = new Set(['card_back']);
 
 /**
  * What each slot shows, given what the save owns.
  *
- * An earned cosmetic wins over the slot's default. This used to be "first owned in catalog order",
- * and since every slot's default is owned from the start and listed first, the default always won —
+ * The player's own pick wins (`save.equippedCosmetics`, made in the Collection), as long as the save still owns
+ * it. Without a pick, an earned cosmetic wins over the slot's default. This used to be "first owned in catalog
+ * order", and since every slot's default is owned from the start and listed first, the default always won —
  * so earning the Daily Bronze Crest or the Ascendant V title changed nothing a player could see,
- * anywhere. A reward nobody can see is not a reward.
+ * anywhere. A reward nobody can see is not a reward. Later-listed earned cosmetics win over earlier
+ * ones, which puts the newest thing they worked for in front of them.
  *
- * There is no equip screen yet, so the rule has to pick for the player. Later-listed earned
- * cosmetics win over earlier ones, which puts the newest thing they worked for in front of them.
+ * The card back is the exception (`SLOTS_KEPT_UNTIL_PICKED`): it is the whole board, so it stays the classic
+ * until the player picks another, and an old save that already holds the achievements does not wake to a
+ * different board.
  */
 export const deriveCosmeticStates = (save: SaveData): CosmeticStateRow[] => {
     const equippedBySlot = new Map<CosmeticSlot, string>();
@@ -421,8 +464,14 @@ export const deriveCosmeticStates = (save: SaveData): CosmeticStateRow[] => {
         }
         const current = equippedBySlot.get(def.slot);
         const currentIsDefault = current !== undefined && COSMETIC_CATALOG[current as CosmeticId].defaultOwned === true;
-        if (current === undefined || currentIsDefault || def.defaultOwned !== true) {
+        const keepDefault = SLOTS_KEPT_UNTIL_PICKED.has(def.slot) && currentIsDefault;
+        if (current === undefined || ((currentIsDefault || def.defaultOwned !== true) && !keepDefault)) {
             equippedBySlot.set(def.slot, def.id);
+        }
+    }
+    for (const [slot, id] of Object.entries(save.equippedCosmetics ?? {}) as [CosmeticSlot, CosmeticId | undefined][]) {
+        if (id !== undefined && COSMETIC_CATALOG[id]?.slot === slot && cosmeticIsOwned(save, id)) {
+            equippedBySlot.set(slot, id);
         }
     }
 
@@ -451,14 +500,27 @@ export const getOwnedCosmeticIds = (save: SaveData): CosmeticId[] =>
 export const getEquippedCosmeticId = (save: SaveData, slot: CosmeticSlot): CosmeticId | null =>
     deriveCosmeticStates(save).find((row) => row.slot === slot && row.equipped)?.id ?? null;
 
-export const getCardThemeRows = (save: SaveData): CardThemeRow[] => {
-    void save;
-    return [buildClassicCardThemeRow()];
+const CARD_BACK_ID_SET: ReadonlySet<string> = new Set(CARD_BACK_IDS);
+
+export const isCardBackId = (value: unknown): value is CardBackId => typeof value === 'string' && CARD_BACK_ID_SET.has(value);
+
+/** The back the board draws for an unsuited card: the player's pick if the save still owns it, else the classic. */
+export const getEquippedCardBackId = (save: SaveData): CardBackId => {
+    const id = getEquippedCosmeticId(save, 'card_back');
+    return isCardBackId(id) ? id : 'card_back_classic';
 };
 
-export const getEquippedCardTheme = (save: SaveData): CardThemeRow =>
-    getCardThemeRows(save).find((row) => row.equipped) ?? buildClassicCardThemeRow();
+/**
+ * The save with `id` picked for its slot, or null when the save does not own it (a press on a locked card does
+ * nothing). Picking what the slot already shows still records the pick, so a chosen classic stays chosen.
+ */
+export const equipCosmetic = (save: SaveData, id: CosmeticId): SaveData | null => {
+    const def = COSMETIC_CATALOG[id];
+    if (!def || !cosmeticIsOwned(save, id)) {
+        return null;
+    }
+    return { ...save, equippedCosmetics: { ...save.equippedCosmetics, [def.slot]: id } };
+};
 
-// Gen 215: `resolveEquippedCardTheme` was a third name for `getEquippedCardTheme`; nothing used it.
 /** Re-exported from meta-progression (implementation there avoids a circular import). */
 export { getCosmeticTrackDefinitionRows as getCosmeticProgressTrackRows, getCosmeticTrackProgressSummary as getCosmeticTrackRows } from './meta-progression';

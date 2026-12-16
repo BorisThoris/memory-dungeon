@@ -10,6 +10,7 @@ import type { BoardFold } from './board-fold-rules';
 import type { KeyBindings } from './key-bindings';
 import type { ElementalPouch, ElementalStoreId } from './elemental-loot-rules';
 import type { StartingKitId } from './starting-kit-rules';
+import type { CosmeticId } from './cosmetic-ids';
 import type { PlaytestFloorAnswer, PlaytestModePersisted, PlaytestPredictionPersisted, PlaytestRunAnswers } from './playtest-answers';
 
 /** 10 (2026-10-20, DGE-031): `playerStats.descent` and the `descent:endless` unlock, the deep-game pack's one migration. */
@@ -1577,7 +1578,15 @@ export interface SaveData {
      * Each run holds it to its rules as it starts (`RunState.relicBans`). Absent when nothing is banned.
      */
     relicBans?: RelicId[];
+    /**
+     * The cosmetic the player picked for each slot in the Collection (`cosmetics.ts` `equipCosmetic`), the card back
+     * among them. Absent until a first pick; a slot without one shows its default rule (`deriveCosmeticStates`).
+     */
+    equippedCosmetics?: Partial<Record<CosmeticSlot, CosmeticId>>;
 }
+
+/** A cosmetic's slot (`cosmetics.ts`): what part of the game it dresses. */
+export type CosmeticSlot = 'title' | 'crest' | 'card_back';
 
 /**
  * Steam Rich Presence, as sent to the friends list. Declared here rather than in `rich-presence.ts`

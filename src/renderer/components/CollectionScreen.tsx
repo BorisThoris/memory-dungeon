@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { useShallow } from 'zustand/react/shallow';
 import { ACHIEVEMENT_BY_ID } from '../../shared/achievements';
 import { FEATS, hasFeat } from '../../shared/feat-unlocks';
-import { getCosmeticCollectionRows } from '../../shared/cosmetics';
+import { getCosmeticCollectionRows, isCardBackId, type CosmeticId } from '../../shared/cosmetics';
 import { HONOR_UNLOCK_CATALOG, HONOR_UNLOCK_ORDER, hasHonorUnlock } from '../../shared/honorUnlocks';
 import { getMetaHonorMarks, getPermanentUpgradeRows } from '../../shared/meta-progression';
 import { ACHIEVEMENT_IDS } from '../../shared/save-data';
@@ -21,6 +21,7 @@ import { hasDesktopBridge } from '../desktop-client';
 import { useAppStore } from '../store/useAppStore';
 import { achievementArtUrl, warmAchievementArt } from '../assets/ui/achievements/achievementArt';
 import { relicArtUrl } from '../assets/ui/relics/relicArt';
+import { cardBackPlateUrl } from './cardBackArt';
 import styles from './CollectionScreen.module.css';
 
 /**
@@ -50,7 +51,9 @@ interface CollectionEntry {
      * A small painting beside the title (batch C, 2026-12-16): an achievement's medallion (`achievementArt.ts`), greyed
      * while locked, or a relic's painting as an ink plate (`relicArt.ts`). None when the thing has no painting yet.
      */
-    art?: { url: string; kind: 'medallion' | 'plate'; dim: boolean };
+    art?: { url: string; kind: 'medallion' | 'plate' | 'card'; dim: boolean };
+    /** The Cosmetics section: an owned cosmetic the card puts in its slot when pressed, and whether it already is. */
+    cosmetic?: { id: CosmeticId; equipped: boolean };
 }
 
 const relicPlate = (id: RelicId, dim: boolean): CollectionEntry['art'] => {
@@ -71,9 +74,10 @@ interface CollectionSection {
 }
 
 const CollectionScreen = () => {
-    const { closeSubscreen, saveData, settings, steamConnected, toggleRelicBan } = useAppStore(
+    const { closeSubscreen, equipCosmetic, saveData, settings, steamConnected, toggleRelicBan } = useAppStore(
         useShallow((state) => ({
             closeSubscreen: state.closeSubscreen,
+            equipCosmetic: state.equipCosmetic,
             toggleRelicBan: state.toggleRelicBan,
             saveData: state.saveData,
             settings: state.settings,
@@ -110,13 +114,19 @@ const CollectionScreen = () => {
             return { id, title: def.title, detail: def.description, status: earned ? tr.s('Earned') : tr.s('Locked'), earned };
         });
 
-        const cosmetics: CollectionEntry[] = getCosmeticCollectionRows(saveData).map((row) => ({
-            id: row.id,
-            title: row.title ?? row.label,
-            detail: row.description,
-            status: row.equipped ? tr.s('Equipped') : row.status === 'owned' ? tr.s('Owned') : tr.s('Locked'),
-            earned: row.status === 'owned'
-        }));
+        // A card back shows its painting as a small card; an owned cosmetic is a button that puts it in its slot.
+        const cosmetics: CollectionEntry[] = getCosmeticCollectionRows(saveData).map((row) => {
+            const owned = row.status === 'owned';
+            return {
+                id: row.id,
+                title: row.title ?? row.label,
+                detail: owned ? row.description : tr`${row.description} Earned by ${row.unlockSource}.`,
+                status: row.equipped ? tr.s('Equipped') : owned ? tr.s('Owned') : tr.s('Locked'),
+                earned: owned,
+                ...(owned ? { cosmetic: { id: row.id, equipped: row.equipped } } : {}),
+                ...(isCardBackId(row.id) ? { art: { url: cardBackPlateUrl(row.id), kind: 'card' as const, dim: !owned } } : {})
+            };
+        });
 
         const upgrades: CollectionEntry[] = getPermanentUpgradeRows(saveData).map((row) => ({
             id: row.id,
@@ -237,6 +247,31 @@ const CollectionScreen = () => {
                         </>
                     );
                     const relic = entry.relic;
+                    const cosmetic = entry.cosmetic;
+                    if (cosmetic) {
+                        // An owned cosmetic's card is its pick: pressed, it goes in its slot (a card back onto the board).
+                        return (
+                            <button
+                                aria-label={cosmetic.equipped ? tr`${entry.title}, in use` : tr`Use ${entry.title}`}
+                                aria-pressed={cosmetic.equipped}
+                                className={`${styles.card} ${styles.relicCard}`}
+                                data-art={entry.art?.kind}
+                                data-earned="true"
+                                data-equipped={cosmetic.equipped ? 'true' : 'false'}
+                                data-section={activeSection.id}
+                                data-testid={`collection-cosmetic-${cosmetic.id}`}
+                                onClick={() => {
+                                    resumeUiSfxContext();
+                                    playUiClickSfx(uiGain);
+                                    equipCosmetic(cosmetic.id);
+                                }}
+                                title={plainText(entry.detail)}
+                                type="button"
+                            >
+                                {body}
+                            </button>
+                        );
+                    }
                     // A relic card is the ban toggle itself; a refused press is disabled rather than silent.
                     return relic ? (
                         <button
