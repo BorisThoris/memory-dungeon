@@ -706,15 +706,15 @@ with `SPIKES=` and `GAME_URL`):
     changed.
 
 **Checks run.**
-- `yarn typecheck`.
+- `yarn typecheck`, and eslint on the changed files.
 - `distantCardLooks.test.ts`, `distantCardPage.test.ts` and `tileTextures.test.ts`.
-- e2e on the cache-only build: `e2e/card-backs.spec.ts`, `e2e/original-cards-meteor.spec.ts` (both tests) and
-  `e2e/asset-streaming.spec.ts`. 4 of 4 passed (private port, `gpuq`, one worker).
+- e2e: `e2e/card-backs.spec.ts`, `e2e/original-cards-meteor.spec.ts` (both tests) and
+  `e2e/asset-streaming.spec.ts`, on the first build and again on the final one. 4 of 4 passed each time
+  (private port, `gpuq`, one worker).
+- The atlas comparison was run again on the final build: 35 of 35 pages identical after mounting, and 15 of 15
+  comparable pages identical after the turns.
 
 **Not verified.**
-- The e2e specs on the final build (the kept slots). That step changes which slots are copied, not how a look
-  is painted. The atlas comparison above was rerun on the final build: 35 of 35 identical after mounting, 15 of
-  15 comparable pages identical after turns.
 - 4096 pairs.
 - Fever at large sizes.
 - A preview or peek with every distant card face up. Those looks were covered only by the 1200-case comparison.
