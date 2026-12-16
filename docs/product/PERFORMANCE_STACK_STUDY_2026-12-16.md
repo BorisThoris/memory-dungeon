@@ -129,23 +129,33 @@ How to read this:
   - The first turns of a board stall for **2 to 23 seconds** (the flips p95 and max column).
   - A match turn keeps frames at 130 to 500 ms p50 while its effects play.
   - At 16 pairs the cascade p50 is 29 to 348 ms.
-  - The harness reached the Clean tier on every board but never Fever. Turns stalled for so long that
-    five seconds held only 4 to 26 of them. This is itself a finding. No separate "during Fever"
-    number exists for today's build.
-- **The 16-pair board idles worse than the 1024-pair board** (23 to 75 ms against 1.6 to 9 ms).
+  - The random-pair driver reached Clean on every board but never Fever: it does not play the board
+    the way a chain is built, and the game's own resolve delay (`MATCH_DELAY_MS`, 850 ms) caps turns
+    too.
+  - **Fever was measured on the cascade-clump fixture** (`playable-path-fixtures.ts`: Clean, Sharp,
+    then Fever on the third match), loaded through the seam and played in order (`v2.json`). It ran
+    at 150 ms p50, 401 ms p95 and 884 ms max, with Fever in 16 of the 22 tier samples.
+- **A small board idles worse than a big one.**
+  - The first runs measured 23 to 75 ms at 16 pairs, but they overlapped the boot's preload: 16 pairs
+    was the first board loaded.
+  - The `v2` run waited for the menu to finish booting, then measured 16, 65 and 16 pairs again. Both
+    16-pair boards idled at **30.5 and 31.6 ms p50** (about 30 fps uncapped on an RTX 3090). The 65-pair
+    board between them idled at 7.2 ms.
   - Boards of up to 48 tiles render every card as a detailed card (`tileBoardCardWindow.ts`,
     `ORIGINAL_BOARD_LIMIT`), each with its own glow, rim and back-ink materials.
   - Bigger boards cap detailed cards at 24 and draw the rest as 64-card atlas pages in one draw call
     each.
   - The profile of the 16-pair cascade puts three.js itself at 22% of main-thread time, the board
     renderer code at 19%, and `uniformMatrix4fv` at 6%: per-object overhead.
-- **What an idle frame does.** These are separate idle-phase profiles (`idleprof-*`). The main thread
-  was 95 to 99% busy even with no input.
-  - At 16 pairs:
-    - `texSubImage2D` takes 28%. three.js re-uploads canvas textures every frame (`uploadTexture`,
-      1.1 s of 5 s), plus the texture warm-up (`tileTextureWarmup.ts` through `TileBoardScene.tsx`,
-      0.6 s).
-    - Native GL time takes 21% and three.js takes 21%.
+- **What an idle frame does.** These are idle-phase profiles: `v2-*` after the boot settled, and
+  `idleprof-*`. The main thread was 95 to 99% busy even with no input.
+  - At 16 pairs, after the boot, on both boards:
+    - three.js's own render loop takes **40%**.
+    - Native GL time takes 17 to 18%, and `uniformMatrix4fv` 6%.
+    - `texSubImage2D` takes 5 to 6%; the 28% the first idle profile showed was the boot's uploads. Of
+      that, the board's texture warm-up (`tileTextureWarmup.ts`) still spent 0.4 s of 5 s ten
+      seconds after the board appeared.
+    - The cost is per object: every card is its own detailed mesh, with glow, rim and back materials.
   - At 323 pairs:
     - Native GL time takes 46%.
     - `uniformMatrix4fv` takes 13% (three's per-object `setProgram`) and three.js 17%: per-draw-call
@@ -185,7 +195,20 @@ What the hot entries are, traced back to their callers:
     compiles only the materials in the scene when it mounts. The departure, element-effect, shard and
     particle materials that a match creates (`cardDepartureWorld.ts`, `cardElementFx.ts`,
     `cardShardSystem.ts`, ...) are linked when they are first drawn, which is in the middle of the turn.
-  - It recurs on every new board in a page (the 1013-pair board was the fourth that page loaded).
+  - It recurs on every new board in a page. The 1013-pair board was the fourth that page loaded, and
+    the second 16-pair board of `v2` still spent 14.6% of its cascade there.
+  - **The flips phase pins it.** In `v2`, the first miss on the 65-pair board produced a 7.8 s frame.
+    71% of that window was `getProgramInfoLog`, and another 5.6% was `getShaderInfoLog`. On the
+    16-pair boards the flips had no such stall.
+  - **The board already tries to prevent this.** `TileBoardScene.tsx` compiles the scene, the card
+    backs, the element effects, the departures and the face overlays when a board mounts. Then
+    `shaderFirstUse.ts` waits for each program to be linked and reads it off the frame. That wait
+    gives up after `SHADER_FIRST_USE_MAX_LOOKS` = 300 looks of 16 ms, about 4.8 s.
+  - **Why it still happens is not yet proven.** Two candidates fit the data:
+    - On this driver, at this load, programs are not linked within the 4.8 s cap.
+    - The materials drawn in play produce different programs (defines, a different material instance
+      or cache key) from the ones warmed.
+  - The first step of the fix is to log which programs are first used during a turn.
   - **This is the multi-second turn stall.**
 - **`drawImage`, about 0.9 s of the 5 s window at 1013 pairs.**
   - `distantCardPage.ts` repaints a 64-card atlas page on the main thread with 2D canvas, through
@@ -301,8 +324,9 @@ and the fixed variant was measured in `inter`.
   - TS variant: 4 KB of JS.
   - `three` variant: 510 KB of JS, because the whole of three.js is bundled. The game already ships it.
 
-**What the spike shows.** The thing that makes the spike roughly 150 times faster than the game at 1024
-pairs is the **architecture**:
+**What the spike shows.** The spike's cascade frames are two orders of magnitude cheaper than the
+game's at 1024 pairs (0.8 to 1.1 ms p50 against 169 to 515 ms). The spike leaves a great deal out, so
+that ratio is a ceiling, not a forecast. What makes the difference is the **architecture**:
 - no program linked mid-turn;
 - no 2D canvas painting per card change;
 - one instanced draw for the whole board;
@@ -363,7 +387,7 @@ Effort is in rough person-weeks for an agent team, including keeping the gate gr
 
 | | (a) Keep TS, fix the hotspots | (b) Rules core in Rust -> wasm, UI stays DOM | (c) Rust + wgpu/Bevy, full rewrite, wasm web build | (d) Godot 4 or another engine with web export | (e) TS imperative instanced board renderer (plus a rules Web Worker) |
 |---|---|---|---|---|---|
-| Expected gain against the measured bottleneck | **Removes it.** Prewarm or parallel-compile every effect material: about 30% of turn time and the multi-second stalls. Turn off `checkShaderErrors` in production. Atlas-cached card art: 11 to 16%. O(n) onboarding: 14% at 1k pairs. O(n) deal: build 3.9 to 0.3 s. | About 0 at 16 to 65 pairs (rules are 3 to 6%). At 1k pairs the 23 to 26% rules share is mostly the quadratic code (a) fixes; wasm itself measured no faster than V8. | Fixes the stall only if pipelines are also precompiled, the same work as (a), and in a new engine. The spike's board speed is reachable in TS. | As (c), plus the engine's own web runtime | The spike's ~1 ms board at 1024 pairs (150x at 1k pairs). At 16 pairs it removes the per-object three.js cost (22%) and per-card materials. |
+| Expected gain against the measured bottleneck | **Targets it directly** (the shader fix is inferred from the call stacks, not yet tried). Make the existing prewarm cover what play actually draws: 26 to 71% of turn time and the multi-second stalls. Turn off `checkShaderErrors` in production. Atlas-cached card art: 11 to 16%. O(n) onboarding: 14% at 1k pairs. O(n) deal: build 3.9 to 0.3 s. | About 0 at 16 to 65 pairs (rules are 3 to 6%). At 1k pairs the 23 to 26% rules share is mostly the quadratic code (a) fixes; wasm itself measured no faster than V8. | Fixes the stall only if pipelines are also precompiled, the same work as (a), and in a new engine. The spike's board speed is reachable in TS. | As (c), plus the engine's own web runtime | The spike's ~1 ms board at 1024 pairs (two orders of magnitude at 1k pairs, as a ceiling). At 16 pairs it removes the per-object three.js cost (40% of an idle frame) and the per-card materials. |
 | Cost (person-weeks) | **1 to 3** | 12 to 20, plus a permanent differential harness | 40 to 80 (78k renderer lines, every AGENTS.md room rule rebuilt) | 40 to 80, plus a GDScript or C# rules port (whether Godot 4's C# exports to the web is unverified here) | 3 to 6 |
 | Risk to determinism | None (the scratch patch kept boards bit for bit) | High: about 10 float sites, sort and Map order. A rules bump unless the differential test is perfect | High (as b) | Highest: GDScript floats and RNG | None (renderer only) |
 | Accessibility | Kept | Kept | Rebuilt or lost | Partly rebuilt | Kept (the DOM mirror stays) |
@@ -376,17 +400,19 @@ Effort is in rough person-weeks for an agent team, including keeping the gate gr
 **(a) now, then (e), and no rewrite.** Each step is measured with this harness before and after.
 
 1. **Shaders (days):**
-   - Compile every material a turn can create (departures, element effects, shards, particles,
-     meteor, colossus) during the run's loading screen with `renderer.compileAsync` (it uses
-     `KHR_parallel_shader_compile`). The loading screen already waits on assets (`noteRunBoardReleased`).
-   - Set `renderer.debug.checkShaderErrors = false` in production builds.
+   - First, log which programs are first used during a turn (three's `renderer.info.programs` before
+     and after it). Then make the existing prewarm cover them. Either raise or replace the 4.8 s give-up
+     in `shaderFirstUse.ts`, or warm the exact material instances play uses, through
+     `renderer.compileAsync`.
+   - Try `renderer.debug.checkShaderErrors = false` in production. Measure it: it removes the
+     info-log read, but the first uniform lookup may still wait for the link.
    - Share one material per effect kind (`customProgramCacheKey`) instead of new programs per card.
    - Gate: a turn on a fresh board shows no `getProgramInfoLog` in the profile.
 2. **Card art (days):**
    - Cache the painted card faces in a persistent atlas and update instance attributes, instead of
      repainting 64-card pages with `drawImage` and `texSubImage2D` per change.
-   - Find the canvas textures that are marked `needsUpdate` every frame on small boards (28% of an
-     idle 16-pair frame) and upload them only when they change.
+   - Let the board's texture warm-up finish under the loading veil: it was still uploading 10 s after
+     a 16-pair board appeared.
 3. **Rules hotspots (days):**
    - Land the scratch patch (`spikes/perf-study/scratch-rules-on.patch`) behind a board-digest test
      over a seed and floor matrix, so the bit-for-bit guarantee is tested on every commit.
@@ -441,8 +467,8 @@ determinism and the gate:
 
 - **The RT7 tablet:** only partly measured (section 9). The device's foreground was taken back during
   the game runs.
-- **Fever in today's build:** turn stalls kept the harness from reaching it within 5 s windows. The
-  spike measured Fever.
+- **Fever at large sizes in today's build:** Fever was measured only on the 12-pair cascade-clump
+  fixture. The random driver never built a chain on the dealt boards.
 - **wgpu or Bevy, and Godot:** not built. Their sizes and boot times in the table are labelled as not
   measured. The spike measured the floor any of them could reach, and TS matched it.
 - **A Performance-panel trace of GPU-process time:** CPU profiles of the renderer main thread only.
