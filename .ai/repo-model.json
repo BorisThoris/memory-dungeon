@@ -3,7 +3,7 @@
   "generator": "scripts/ai-repo-model.mjs",
   "repository": {
     "name": "memory-dungeon",
-    "trackedFileCount": 3982,
+    "trackedFileCount": 4005,
     "codeFileCount": 1715,
     "exportedSymbolCount": 5621,
     "contentItemCount": 16,
@@ -5659,6 +5659,12 @@
       "sha256": "fbbc2ab9bf6d8cf095eb15b1918873caf5f0f2a6486bbb31e1bd447ab26ee8a7"
     },
     {
+      "path": "scripts/card-pipeline/relics-pool.zimage.picks.json",
+      "category": "script",
+      "bytes": 646,
+      "sha256": "bb61ec165da1509c37f72a50eae10b8b77354d43616565fcde0c2a100e3f64a0"
+    },
+    {
       "path": "scripts/card-pipeline/relics.zimage.manifest.json",
       "category": "script",
       "bytes": 18686,
@@ -8121,8 +8127,8 @@
     {
       "path": "src/renderer/assets/ASSET_SOURCES.md",
       "category": "source",
-      "bytes": 27535,
-      "sha256": "d5c4dfa45f35d673096329a34ba05c7508f28d669b5a365c4f77ce345e4630a1"
+      "bytes": 27827,
+      "sha256": "0e922ebdff9ed97e9d39155c214fea33ce4555cfacfa69f1b676642e473f39cd"
     },
     {
       "path": "src/renderer/assets/assetDropInReadiness.test.ts",
@@ -11353,6 +11359,18 @@
       "sha256": "3ce9bdb7891147baedfe0ade8423f059e8f63d4f19f20a3362bb24f011aad0e7"
     },
     {
+      "path": "src/renderer/assets/ui/relics/relic-almanac.webp",
+      "category": "source",
+      "bytes": 3010,
+      "sha256": "a85eba0a70d98689e3ee114acb189b86f78507a34b5244c2d5fa0cfbb26d1556"
+    },
+    {
+      "path": "src/renderer/assets/ui/relics/relic-anvil.webp",
+      "category": "source",
+      "bytes": 3002,
+      "sha256": "3449bb99ee88c15bff89b45dd65d5095bbb16ad978804d8a1f1b98b3daea3413"
+    },
+    {
       "path": "src/renderer/assets/ui/relics/relic-bellows.webp",
       "category": "source",
       "bytes": 2814,
@@ -11377,10 +11395,22 @@
       "sha256": "693adebb22bf5b63c0c97dd7eddfe3f9a92abe516674d4e344911ea4d79ef30b"
     },
     {
+      "path": "src/renderer/assets/ui/relics/relic-chalk-mark.webp",
+      "category": "source",
+      "bytes": 2268,
+      "sha256": "c30058b424670a9c747d5f39096b92c6feb172656a4ae0e094bfee48cf9efff6"
+    },
+    {
       "path": "src/renderer/assets/ui/relics/relic-cinder-heart.webp",
       "category": "source",
       "bytes": 4314,
       "sha256": "4c4ed9aba822276716f47a7e4579c5c6473ed86d919bcd3a51e18d39aced1de1"
+    },
+    {
+      "path": "src/renderer/assets/ui/relics/relic-clean-sweep.webp",
+      "category": "source",
+      "bytes": 3048,
+      "sha256": "6b2f5db3195a6651924b8ff0f0b86479ec6eb35c00848624bf4f81f61a7a01f7"
     },
     {
       "path": "src/renderer/assets/ui/relics/relic-compass-needle.webp",
@@ -11395,10 +11425,34 @@
       "sha256": "71283cbb73ae10869a1f9e5745dad3af13167cec0e7229c026696695b4efdb6d"
     },
     {
+      "path": "src/renderer/assets/ui/relics/relic-conduit-lens.webp",
+      "category": "source",
+      "bytes": 3478,
+      "sha256": "98607f3e6618a37eaf284612716c8d0a40dcc6b5656852b32d7af63d42c42e4a"
+    },
+    {
+      "path": "src/renderer/assets/ui/relics/relic-cornerstone.webp",
+      "category": "source",
+      "bytes": 3468,
+      "sha256": "6e871cb981f1059ba5ef0abfc36da80b92dc5458b984647059a1116d2cb07efe"
+    },
+    {
       "path": "src/renderer/assets/ui/relics/relic-deep-pockets.webp",
       "category": "source",
       "bytes": 5548,
       "sha256": "f490ee1f9837ef0d8d7a6aa4be63a299752e69ddf8283c544b0c1ecf84fdbf6c"
+    },
+    {
+      "path": "src/renderer/assets/ui/relics/relic-echo-bell.webp",
+      "category": "source",
+      "bytes": 2698,
+      "sha256": "c6cb9d896063a22729bf00874e49b5bbd265bdf71f1591f74a4845c94e1f3803"
+    },
+    {
+      "path": "src/renderer/assets/ui/relics/relic-echo-drum.webp",
+      "category": "source",
+      "bytes": 4708,
+      "sha256": "bbd7323f34a0f2a09984c0bc56ed512b77cd0f3601462aa9d765b8ff3c00d80a"
     },
     {
       "path": "src/renderer/assets/ui/relics/relic-flint.webp",
@@ -11411,6 +11465,12 @@
       "category": "source",
       "bytes": 3626,
       "sha256": "267e349106799ea627aafbc26d1f63ffba8c8f246becd75be659dd98800240a6"
+    },
+    {
+      "path": "src/renderer/assets/ui/relics/relic-fuse-cord.webp",
+      "category": "source",
+      "bytes": 3760,
+      "sha256": "1d6a631c921bd16ade5a98b39619ad49e7f4e51cde6a2b4cf039e9bf8f6d5860"
     },
     {
       "path": "src/renderer/assets/ui/relics/relic-gamblers-purse.webp",
@@ -11431,10 +11491,22 @@
       "sha256": "5ed9113a3d22d3b255b6b95fc11bd019a2bfc6d418ba5af495ae1ac449c1919c"
     },
     {
+      "path": "src/renderer/assets/ui/relics/relic-gleaners-basket.webp",
+      "category": "source",
+      "bytes": 7822,
+      "sha256": "b2eaea7f174b66d87889d8182cf26308e38f8e4dd26391866603dad11e812051"
+    },
+    {
       "path": "src/renderer/assets/ui/relics/relic-gravediggers-spade.webp",
       "category": "source",
       "bytes": 1922,
       "sha256": "4b4f03d6d0cb9bcae1accfe8fde127d75cea176f10ce58eacf6d8ac738f33822"
+    },
+    {
+      "path": "src/renderer/assets/ui/relics/relic-heavy-mallet.webp",
+      "category": "source",
+      "bytes": 2938,
+      "sha256": "44d7b3468c4e1921126a9f77c5d737084eac9ba96f36396510d1f405d964352c"
     },
     {
       "path": "src/renderer/assets/ui/relics/relic-hot-streak.webp",
@@ -11453,6 +11525,18 @@
       "category": "source",
       "bytes": 2850,
       "sha256": "34942d6da2a23e89658632dd16a7d138eda267a4bcd498e7c915ac8d387b6e5b"
+    },
+    {
+      "path": "src/renderer/assets/ui/relics/relic-keystone.webp",
+      "category": "source",
+      "bytes": 3460,
+      "sha256": "900b968ea02c00e08a466e2200e3e422a54d6a07cafbef3fd5cacfdffef9398b"
+    },
+    {
+      "path": "src/renderer/assets/ui/relics/relic-kinship-knot.webp",
+      "category": "source",
+      "bytes": 4518,
+      "sha256": "f0d0bcf20bdfa698e188830af2ee2ccbb0d9981a0e5d11d2fd1843ac2d5cc5e4"
     },
     {
       "path": "src/renderer/assets/ui/relics/relic-lead-apron.webp",
@@ -11509,6 +11593,30 @@
       "sha256": "e840f51041e1ab85024384ef56f71eec85ddc4c29b0164da1bb0a8408beb929b"
     },
     {
+      "path": "src/renderer/assets/ui/relics/relic-plumb-line.webp",
+      "category": "source",
+      "bytes": 1824,
+      "sha256": "b9b953b678e9c46a8cba82898780a7cee1708e3608765ffff0dc6fef8f1ac166"
+    },
+    {
+      "path": "src/renderer/assets/ui/relics/relic-powder-keg.webp",
+      "category": "source",
+      "bytes": 2596,
+      "sha256": "e6f2eaa718746b8e8f1007f6826f0fb6b5b9e759c081dc0593d31b96bca7c1ae"
+    },
+    {
+      "path": "src/renderer/assets/ui/relics/relic-quench-tongs.webp",
+      "category": "source",
+      "bytes": 2166,
+      "sha256": "1942f210598f7696d5da8f06d72c1d815fb44b83d49fe4b371e7c47ffa502694"
+    },
+    {
+      "path": "src/renderer/assets/ui/relics/relic-scouts-cord.webp",
+      "category": "source",
+      "bytes": 1954,
+      "sha256": "a2e08503e303c8151cf67abfaba65ddf9dd7733aa00e2fb43811f5ee47746406"
+    },
+    {
       "path": "src/renderer/assets/ui/relics/relic-scythe.webp",
       "category": "source",
       "bytes": 2684,
@@ -11521,10 +11629,34 @@
       "sha256": "df78e2a7d00feb411cd29f7845f18dda8c6e5c7f569744fe732c9c772d3ed2b3"
     },
     {
+      "path": "src/renderer/assets/ui/relics/relic-sickle.webp",
+      "category": "source",
+      "bytes": 2570,
+      "sha256": "88859825c5695d501906ef89fef5dafb6bd8b537cf235fd2243370824c52d2bc"
+    },
+    {
+      "path": "src/renderer/assets/ui/relics/relic-spyglass.webp",
+      "category": "source",
+      "bytes": 2520,
+      "sha256": "fcf89c86d60403c578a1ac87374516fe7eb2775c9422b8061da4ae8d85327876"
+    },
+    {
       "path": "src/renderer/assets/ui/relics/relic-stasis-anchor.webp",
       "category": "source",
       "bytes": 3558,
       "sha256": "e43f33293d8b38053833d69b8f6f787888f0fe18004bb7ed5d13f7939f9712db"
+    },
+    {
+      "path": "src/renderer/assets/ui/relics/relic-stasis-seal.webp",
+      "category": "source",
+      "bytes": 2042,
+      "sha256": "44c867a1369770fd92343f0193129dd9622b30af57669d9b403497773e3b2fdc"
+    },
+    {
+      "path": "src/renderer/assets/ui/relics/relic-surveyors-chain.webp",
+      "category": "source",
+      "bytes": 3462,
+      "sha256": "536d01206d6bab43e26f2366a82bb95dfa46e8970de6f717a24de04cec924948"
     },
     {
       "path": "src/renderer/assets/ui/relics/relic-tallow-candle.webp",
@@ -11537,6 +11669,12 @@
       "category": "source",
       "bytes": 4072,
       "sha256": "886052f9ff863392c9866d7c05855f5f6f18b1cbc6b08440c6f9324bce576968"
+    },
+    {
+      "path": "src/renderer/assets/ui/relics/relic-whisper-coin.webp",
+      "category": "source",
+      "bytes": 3772,
+      "sha256": "5af097d8982e8fac2f9e1b34e981f78ce1e76adf2c22a6880c5a9816de2c2c87"
     },
     {
       "path": "src/renderer/assets/ui/relics/relicArt.ts",
