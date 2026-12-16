@@ -2329,7 +2329,22 @@ older rules, the store screen for B (a fourth card in the shelf row on every vie
 shown (`stopShelfSeen` or similar, saved and restored), since the soak's set is not run state. The ban list's legality reads
 `STOP_SHELF_RELICS` and would need re-reading under B.
 
-**The value buyer** (`--buyer=value`, 30-relic shelves): pending: the runs were cut off by reboots and are being re-run in 100-seed chunks (2026-12-16).
+**The value buyer** (`--buyer=value`, 30-relic shelves): the first 200 seeds of each base, 800 paired seeds per player
+in all (the VM restarted every 10-30 minutes on 2026-12-16, so A and B were played in 25-seed chunks, `chunks.sh`, joined by
+`merge-chunks.mts`; today's cell is its 400-seed run cut to the same seeds). Store-on floors against today's, pooled:
+
+| Option minus today | informed-average | informed-careful |
+|---|---|---|
+| A, unseen-first | **+0.38 [-0.46, 1.18]** | **+0.84 [-0.52, 2.25]** |
+| B, a fourth place | **+0.47 [-0.44, 1.41]** | **+0.44 [-1.03, 1.86]** |
+| B minus A | +0.10 [-0.86, 1.05] | -0.40 [-1.90, 1.08] |
+
+The buyer that picks the best of what it is shown does not separate either option from today either, nor B from A. It spends a
+little more under both (average 1,096 gold today, 1,150 under A, 1,149 under B; careful 2,173, 2,237, 2,188) and buys about
+0.2 more relics, so the slightly higher points are bought with gold it otherwise left. Pick share under this buyer is not a
+fair read of the newest relics: `ABLATION_BUYER_VALUES` predates the Scythe and the Flint, which it values at nothing (0.0-0.2%
+of first purchases on every shelf); the Pendulum keeps 5.6-7.2% under every option, so B does not threaten its exemption under
+the value buyer. 0 invariant violations; the store-off arms equal today's seed for seed. The recommendation stands.
 
 **Reproduce.**
 
