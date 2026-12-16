@@ -59,7 +59,7 @@ import { gildedChainGold, hasRelic, isCampUpgrade, usesCampUpgrades, heldRelicId
 import { createMulberry32, hashStringToSeed, pickRngIndex, shuffleWithRng } from './rng';
 import { bannableRelics, legalRelicBans } from './relic-ban-rules';
 import { buyStoreItem, isStocked, isStoreStopFloor, poolRelicShelved, rerollPrice, rerollStopShelf, rollStoreStock, runGold, sellRelic, setAsideRelic, stopShelfRelics, storeOffer, storePurchaseCount, type StoreItemId, type StoreOfferRow } from './run-store-rules';
-import { canSetAsideRelic, relicSellValue, stopChoice } from './stop-choice-rules';
+import { canSetAsideRelic, noteStopShelfSeen, relicSellValue, resetStopShelfSeen, stopChoice } from './stop-choice-rules';
 import { isRankedOffer, offerRank, RANKED_RELIC_IDS, rarityRanks } from './rarity-rank-rules';
 import { scarceGold, STOP_INTEREST_CAP, STOP_INTEREST_PER } from './scarce-gold-rules';
 import { essenceOf, focusOf, isElementalStoreId, storeElement } from './elemental-loot-rules';
@@ -404,6 +404,8 @@ export const soakPoolPurchases = (reports: readonly Pick<SoakRunReport, 'relicLe
 /** Every relic a stop on these rules can put on its shelf: the union of the seeded draws over many seeds and stops. */
 export const storeRelicPool = (rulesVersion: number = GAME_RULES_VERSION): RelicId[] => {
     const seen = new Set<RelicId>();
+    // Measurement only: an unseen-first shelf experiment's last run must not steer this probe of the pool.
+    resetStopShelfSeen();
     // Every other draw on a streak (rules 112, `relic-streak-rules.ts`), so the relics only a streak shelves are counted too.
     for (let seed = 1; seed <= 400; seed += 1) for (const id of rollStoreStock(seed * 7_919, 3 * (1 + (seed % 13)), [], rulesVersion, seed % 2 === 0)) if (isRelicId(id)) seen.add(id);
     return RELIC_IDS.filter((id) => seen.has(id));
@@ -1751,6 +1753,8 @@ export const soakRun = ({
      */
     startingKit?: StartingKitId | null;
 }): SoakRunReport => {
+    // Measurement only (`STOP_SHELF_EXPERIMENT`, `--shelf-draw=unseen-first`): a new run has been shown no shelf.
+    resetStopShelfSeen();
     const rng = createMulberry32(hashStringToSeed(`soak:${seed}:${playerName}`));
     /*
      * The player's dice. One stream for the run for the players above; an informed player draws a fresh stream
@@ -2225,6 +2229,8 @@ export const soakRun = ({
                 // The stop as the run found it (ST-1, R14): gold against the shelf, and what was there.
                 const shelf = storeOffer(run);
                 const relicRows = shelf.filter((row) => isRelicId(row.id) && row.blocked !== 'owned' && row.blocked !== 'max_rank');
+                // Measurement only (`--shelf-draw=unseen-first`): the player has now been shown this shelf.
+                noteStopShelfSeen(stopShelfRelics(run));
                 for (const row of relicRows) {
                     const record = ledgerOf(row.id as RelicId);
                     record.offered += 1;
@@ -2287,6 +2293,7 @@ export const soakRun = ({
                     stopTally.rerolls += 1;
                     stopTally.rerollGold += price;
                     act('reroll', next);
+                    noteStopShelfSeen(stopShelfRelics(next));
                     return true;
                 };
                 const sell = (id: RelicId): void => {

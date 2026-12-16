@@ -42,6 +42,10 @@
  * value (`ABLATION_BUYER_VALUES`, set as the player's `plannedValues`) instead of by what they act on: the question whether
  * ST-4's pick-share bar measures the relics or the buyer's category order. Only the ranking changes; it is not the one-relic
  * `value` buyer of `yarn soak --relic-value`'s phase B. `--buyer=category` (the default) is the shipped plan.
+ *
+ * Shelf growth past 30 (measurement only, 2026-12-15; `STOP_SHELF_EXPERIMENT` in `stop-choice-rules.ts`):
+ * `--shelf-draw=unseen-first` draws, within each rolled rarity, relics not yet shown this run before ones already shown;
+ * `--shelf-places=N` fills N shelf places instead of three. `--shelf-draw=today` and no `--shelf-places` are the shipped draw.
  */
 import { spawn } from 'node:child_process';
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -56,6 +60,7 @@ import { RELIC_POOL_FAMILY, RELIC_POOL_READY } from '../src/shared/relic-pool-ru
 import { formatSoakEconomy, formatStopChoices } from './soak-economy-report';
 import { heldBackRelics, PICK_SHARE_HIGH, pickShareBar, pickShareLow, withRelicsReady, withRelicsUnready } from './soak-relic-value';
 import { legalRelicBans } from '../src/shared/relic-ban-rules';
+import { STOP_SHELF_RELICS, withStopShelfExperiment } from '../src/shared/stop-choice-rules';
 import {
     soakRelicBans,
     INFORMED_SOAK_PLAYERS,
@@ -167,8 +172,21 @@ const parseArgs = (argv: readonly string[]) => {
         unready: parseUnready(value('unready')),
         bans: count('bans', 10),
         banList: value('ban-list') ? legalRelicBans(value('ban-list')!.split(',').map((id) => id.trim()) as RelicId[], GAME_RULES_VERSION) : null,
-        pickShares: argv.includes('--pick-shares') || value('ready') !== undefined || value('unready') !== undefined
+        pickShares: argv.includes('--pick-shares') || value('ready') !== undefined || value('unready') !== undefined,
+        shelf: parseShelfExperiment(value('shelf-draw'), value('shelf-places'))
     };
+};
+
+/**
+ * `--shelf-draw=today|unseen-first` and `--shelf-places=N` (measurement only): the shelf experiment, defaulting to the shipped
+ * draw (three places, no preference). Throws on an unknown draw or a place count outside 1 to 6.
+ */
+export const parseShelfExperiment = (draw: string | undefined, places: string | undefined): { places: number; unseenFirst: boolean } => {
+    const mode = draw ?? 'today';
+    if (mode !== 'today' && mode !== 'unseen-first') throw new Error(`--shelf-draw=${mode}: the draws are today, unseen-first`);
+    const count = places === undefined ? STOP_SHELF_RELICS : Number(places);
+    if (!Number.isInteger(count) || count < 1 || count > 6) throw new Error(`--shelf-places=${places}: a whole number from 1 to 6`);
+    return { places: count, unseenFirst: mode === 'unseen-first' };
 };
 
 /** `--ready=a,b`: held-back pool relics only (a shipped relic is ready already; anything else is a typo). */
@@ -573,7 +591,8 @@ export const runStoreAblation = async (argv: readonly string[]): Promise<void> =
     const options = parseArgs(argv);
     // `--ready`: the named held relics on the shelf for this process alone (each shard readies its own).
     // `--unready`: the named shipped relics off the shelf, the same way (a smaller pool on the current rules).
-    await withRelicsUnready(options.unready, () => withRelicsReady(options.ready, () => playStoreAblation(options, argv)));
+    // `--shelf-draw` / `--shelf-places`: the shelf experiment, the same way (each shard sets its own).
+    await withStopShelfExperiment(options.shelf, () => withRelicsUnready(options.unready, () => withRelicsReady(options.ready, () => playStoreAblation(options, argv))));
 };
 
 const playStoreAblation = async (options: Options, argv: readonly string[]): Promise<void> => {
@@ -587,7 +606,7 @@ const playStoreAblation = async (options: Options, argv: readonly string[]): Pro
     const runs = options.jobs > 1 ? await runShards(options, argv) : tasks.map((task) => playTask(options, task));
     if (options.json) writeFileSync(options.json, JSON.stringify(runs));
     const lines = [
-        `# Store ablation: ${options.seeds} seeds from ${options.seedBase} x ${Object.keys(options.players).length} players x arms ${options.arms.join('/')}, cap ${options.floors} floors (${((Date.now() - started) / 1000).toFixed(0)} s)${options.buyer === 'value' ? ', buyer: value (relics ranked by ABLATION_BUYER_VALUES)' : ''}${options.ready.length > 0 ? `, readied: ${options.ready.join(', ')}` : ''}${options.unready.length > 0 ? `, unreadied: ${options.unready.join(', ')}` : ''}`,
+        `# Store ablation: ${options.seeds} seeds from ${options.seedBase} x ${Object.keys(options.players).length} players x arms ${options.arms.join('/')}, cap ${options.floors} floors (${((Date.now() - started) / 1000).toFixed(0)} s)${options.buyer === 'value' ? ', buyer: value (relics ranked by ABLATION_BUYER_VALUES)' : ''}${options.ready.length > 0 ? `, readied: ${options.ready.join(', ')}` : ''}${options.unready.length > 0 ? `, unreadied: ${options.unready.join(', ')}` : ''}${options.shelf.unseenFirst || options.shelf.places !== STOP_SHELF_RELICS ? `, shelf: ${options.shelf.places} places${options.shelf.unseenFirst ? ', unseen first' : ''}` : ''}`,
         ...reportDepth(options, runs),
         ...reportStore(options, runs),
         ...reportCharges(options, runs),

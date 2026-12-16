@@ -200,6 +200,43 @@ export const worksWithHeld = (id: RelicId, held: readonly RelicId[]): RelicId | 
 /** How many relics the shelf shows from rules 113: three, as before. */
 export const STOP_SHELF_RELICS = 3;
 
+/**
+ * Measurement only (2026-12-15, `yarn soak --ablate-store --shelf-draw=unseen-first --shelf-places=4`): two ways to grow the
+ * shelf past 30 relics, for the owner to choose between (`docs/product/STORE_TRAITS_REDESIGN_2026-11-27.md`, "Shelf growth
+ * past 30"). The shipped game never changes this: `places` stays `STOP_SHELF_RELICS` and `unseenFirst` false, and then
+ * the draw is the one it always was, die for die.
+ *
+ * - `places`: how many relics the draw fills (a fourth place). The ban list's legality still reads `STOP_SHELF_RELICS`.
+ * - `unseenFirst`: each draw rolls its rarity as before, then takes, from that rarity's bucket, only relics not yet shown
+ *   on a shelf this run while any are left (and the works-with swap the same). `seen` is written by the soak player
+ *   (`noteStopShelfSeen`: on arriving at a stop and after a reroll) and only read by the draw, so the two draws of one
+ *   stop (`rollStoreStock` and `rollStopOfferRanks`) agree. Shipping it would need a run field instead of this set.
+ */
+export const STOP_SHELF_EXPERIMENT: { places: number; unseenFirst: boolean; seen: Set<RelicId> } = { places: STOP_SHELF_RELICS, unseenFirst: false, seen: new Set() };
+
+/** Measurement only: runs `play` with the shelf experiment set, then puts the shipped draw back (also after a throw). */
+export const withStopShelfExperiment = async <T>(settings: { places?: number; unseenFirst?: boolean }, play: () => T | Promise<T>): Promise<T> => {
+    const before = { places: STOP_SHELF_EXPERIMENT.places, unseenFirst: STOP_SHELF_EXPERIMENT.unseenFirst };
+    STOP_SHELF_EXPERIMENT.places = settings.places ?? before.places;
+    STOP_SHELF_EXPERIMENT.unseenFirst = settings.unseenFirst ?? before.unseenFirst;
+    STOP_SHELF_EXPERIMENT.seen.clear();
+    try {
+        return await play();
+    } finally {
+        STOP_SHELF_EXPERIMENT.places = before.places;
+        STOP_SHELF_EXPERIMENT.unseenFirst = before.unseenFirst;
+        STOP_SHELF_EXPERIMENT.seen.clear();
+    }
+};
+
+/** Measurement only: the soak player notes a shelf it was shown (a no-op unless `unseenFirst` is on). */
+export const noteStopShelfSeen = (ids: readonly RelicId[]): void => {
+    if (STOP_SHELF_EXPERIMENT.unseenFirst) for (const id of ids) STOP_SHELF_EXPERIMENT.seen.add(id);
+};
+
+/** Measurement only: a new run has seen no shelf. */
+export const resetStopShelfSeen = (): void => STOP_SHELF_EXPERIMENT.seen.clear();
+
 /** The act a stop on `level` belongs to, or Endless past the Warden. */
 export const stopActForLevel = (level: number, rulesVersion: number | undefined): DescentActId | 'endless' => {
     const floor = Math.max(1, runNonNegativeInteger(level));
@@ -255,12 +292,13 @@ export const drawStopShelfRanked = ({ rng, candidates, held, act, kept = [], avo
     const ranks: Partial<Record<RelicId, number>> = {};
     // A ranked relic (rules 116) can be drawn at any rarity; every other relic only at its own.
     const inBucket = (id: RelicId, rarity: RelicRarity): boolean => ranked.includes(id) || relicRarity(id, rulesVersion) === rarity;
-    const shelf: RelicId[] = kept.filter((id) => !held.includes(id)).slice(0, STOP_SHELF_RELICS);
+    const places = STOP_SHELF_EXPERIMENT.places;
+    const shelf: RelicId[] = kept.filter((id) => !held.includes(id)).slice(0, places);
     for (const id of shelf) if (ranked.includes(id)) ranks[id] = keptRanks[id] ?? 1;
     const fresh = candidates.filter((id) => !held.includes(id) && !shelf.includes(id) && !avoid.includes(id));
     const stale = candidates.filter((id) => !held.includes(id) && !shelf.includes(id) && avoid.includes(id));
     const drawn: RelicId[] = [];
-    while (shelf.length + drawn.length < STOP_SHELF_RELICS) {
+    while (shelf.length + drawn.length < places) {
         const left = fresh.filter((id) => !drawn.includes(id));
         const pool = left.length > 0 ? left : stale.filter((id) => !drawn.includes(id));
         if (pool.length === 0) break;
@@ -268,15 +306,22 @@ export const drawStopShelfRanked = ({ rng, candidates, held, act, kept = [], avo
         const rarity = FALLBACK[wanted].find((candidate) => pool.some((id) => inBucket(id, candidate)))!;
         // Rules 116: a ranked relic away from its own rarity sits in the bucket as one place shared by all of them, so the four
         // do not crowd out a bucket's own relics (the rare bucket holds three of its own: four more places would halve each).
-        const home = pool.filter((id) => relicRarity(id, rulesVersion) === rarity);
-        const away = pool.filter((id) => ranked.includes(id) && relicRarity(id, rulesVersion) !== rarity);
+        const allHome = pool.filter((id) => relicRarity(id, rulesVersion) === rarity);
+        const allAway = pool.filter((id) => ranked.includes(id) && relicRarity(id, rulesVersion) !== rarity);
+        // Measurement only (`STOP_SHELF_EXPERIMENT.unseenFirst`): the rolled bucket's unseen relics, while it has any.
+        const unseen = (ids: RelicId[]): RelicId[] => ids.filter((id) => !STOP_SHELF_EXPERIMENT.seen.has(id));
+        const fresher = STOP_SHELF_EXPERIMENT.unseenFirst && unseen([...allHome, ...allAway]).length > 0;
+        const home = fresher ? unseen(allHome) : allHome;
+        const away = fresher ? unseen(allAway) : allAway;
         const pick = pickRngIndex(rng, home.length + (away.length > 0 ? 1 : 0));
         const id = pick < home.length ? home[pick]! : away[pickRngIndex(rng, away.length)]!;
         drawn.push(id);
         if (ranked.includes(id)) ranks[id] = RANK_OF_RARITY[rarity];
     }
     if (held.length > 0 && drawn.length > 0 && ![...shelf, ...drawn].some((id) => worksWithHeld(id, held) !== null)) {
-        const pairs = [...fresh, ...stale].filter((id) => !drawn.includes(id) && worksWithHeld(id, held) !== null);
+        const allPairs = [...fresh, ...stale].filter((id) => !drawn.includes(id) && worksWithHeld(id, held) !== null);
+        const unseenPairs = STOP_SHELF_EXPERIMENT.unseenFirst ? allPairs.filter((id) => !STOP_SHELF_EXPERIMENT.seen.has(id)) : [];
+        const pairs = unseenPairs.length > 0 ? unseenPairs : allPairs;
         if (pairs.length > 0) {
             const replaced = drawn[drawn.length - 1]!;
             const swapped = pairs[pickRngIndex(rng, pairs.length)]!;
