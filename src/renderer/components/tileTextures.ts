@@ -363,9 +363,23 @@ const ELEMENT_BACK_PLATE_IDS = {
     bone: 'elementBackBone'
 } as const satisfies Record<TileSuit, TextureImageId>;
 
+/*
+ * The hidden faces drawn from the back's plate. Their keys start with the render profile, not the texture version, so
+ * `invalidateVersionedTileFaceTextureCaches` never reached them: a face drawn before its plate decoded kept the
+ * procedural stand-in for good. Boot's preload hid that; switching backs on a mounted board showed it.
+ */
+const disposeHiddenBackFaces = (): void => {
+    for (const key of [...textureCache.keys()]) {
+        if (key.includes(':shared-hidden-back:')) {
+            disposeCachedTexture(key);
+        }
+    }
+};
+
 const invalidateCachesAfterImageLoad = (id: TextureImageId): void => {
     if (id === 'cardReference') {
         invalidateVersionedTileFaceTextureCaches();
+        disposeHiddenBackFaces();
     } else if (id === 'cardFace') {
         invalidateStaticCardFaceTexture();
     } else if (id === 'cardFaceNormal') {
@@ -487,11 +501,7 @@ const setActiveCardBack = (id: CardBackId): boolean => {
         rasterTextureCache.delete(imageId);
     }
     disposeRasterBackNormalTexture();
-    for (const key of [...textureCache.keys()]) {
-        if (key.includes(':shared-hidden-back:')) {
-            disposeCachedTexture(key);
-        }
-    }
+    disposeHiddenBackFaces();
     if (canDraw()) {
         for (const imageId of CARD_BACK_IMAGE_IDS) {
             void startTextureImageLoad(imageId, true);

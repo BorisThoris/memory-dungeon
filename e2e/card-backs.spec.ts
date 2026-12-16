@@ -7,8 +7,8 @@ import { buildVisualSaveJson, gotoWithSave, mainMenuPlayButton } from './visualS
 /**
  * The earned card backs (`cosmetics.ts`, `cardBackArt.ts`): owned through achievements, picked in the Collection's
  * Cosmetics section, drawn on the board. A save holding every back's achievement picks one in the Collection, starts a
- * run with it, then puts each other back on the same board and photographs it, with half the cards turned to the
- * element backs so both kinds of back are seen side by side. Screenshots in `test-results/card-backs/`.
+ * run with it, then puts each other back on the same board and photographs it, with half the pairs stripped of their
+ * element so the picked back and the element backs are seen side by side. Screenshots in `test-results/card-backs/`.
  */
 const EARNED = CARD_BACK_IDS.filter((id) => id !== 'card_back_classic');
 
@@ -28,6 +28,9 @@ test.describe('earned card backs', () => {
         page.on('console', (message) => {
             if (message.type() === 'error') errors.push(message.text());
         });
+        // performance's resource buffer fills on a run's boot, so the board's requests are counted here instead.
+        const finished: string[] = [];
+        page.on('requestfinished', (request) => finished.push(request.url()));
         await gotoWithSave(page, saveWithEveryBack());
         await expect(mainMenuPlayButton(page)).toBeVisible({ timeout: 120_000 });
 
@@ -57,16 +60,19 @@ test.describe('earned card backs', () => {
         await page.getByTestId('classic-setup-sheet').getByRole('button', { name: 'Start run', exact: true }).click();
         await expectGameplayReady(page);
 
-        // Half the board's pairs take an element, so its backs sit beside the picked one.
+        /*
+         * Every pair of a shipped floor carries an element (`tile-suit-rules.ts`), and a suited card wears its element's
+         * back; the picked back is the back of an unsuited card (an authored board, a snowed card). Half the pairs are
+         * stripped of their element here, so the picked back sits beside the element backs on one board.
+         */
         await page.evaluate(async () => {
             const { useAppStore } = await import('/src/renderer/store/useAppStore.ts');
             const state = useAppStore.getState();
             const board = state.run?.board;
             if (!state.run || !board) return;
-            const suits = ['ember', 'tide', 'moss', 'bone'] as const;
             const keys = [...new Set(board.tiles.map((tile) => tile.pairKey))];
-            const suitOf = new Map(keys.filter((_key, index) => index % 2 === 0).map((key, index) => [key, suits[index % suits.length]]));
-            const tiles = board.tiles.map((tile) => (suitOf.has(tile.pairKey) ? { ...tile, suit: suitOf.get(tile.pairKey) } : tile));
+            const plain = new Set(keys.filter((_key, index) => index % 2 === 0));
+            const tiles = board.tiles.map((tile) => (plain.has(tile.pairKey) ? { ...tile, suit: undefined } : tile));
             useAppStore.setState({ run: { ...state.run, board: { ...board, tiles } } });
         });
 
@@ -76,21 +82,9 @@ test.describe('earned card backs', () => {
                 const { useAppStore } = await import('/src/renderer/store/useAppStore.ts');
                 useAppStore.getState().equipCosmetic(back as never);
             }, id);
-            // The new back's plate is decoded and drawn: wait for its request to finish, then a few slow headless frames.
-            const plate = `${id.replace(/^card_back_/u, 'card-back-').replaceAll('_', '-')}`;
-            await expect
-                .poll(
-                    async () =>
-                        page.evaluate(
-                            (name) =>
-                                performance
-                                    .getEntriesByType('resource')
-                                    .some((entry) => entry.name.includes(name === 'card-back-classic' ? 'card-back-painted' : `${name}.webp`)),
-                            plate
-                        ),
-                    { timeout: 30_000 }
-                )
-                .toBe(true);
+            // The new back's plate has arrived (the classic's was in the boot preload), then a few slow headless frames.
+            const plate = id === 'card_back_classic' ? 'card-back-painted.webp' : `${id.replace(/^card_back_/u, 'card-back-').replaceAll('_', '-')}.webp`;
+            await expect.poll(() => finished.some((url) => url.includes(plate)), { timeout: 30_000 }).toBe(true);
             await page.waitForTimeout(2_500);
             await frame.screenshot({ path: `test-results/card-backs/board-${id}.png` });
         }
