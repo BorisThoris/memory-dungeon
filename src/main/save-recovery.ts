@@ -27,9 +27,6 @@ const fileSafeTimestamp = (nowIso: string): string => nowIso.replace(/[:.]/g, '-
 export const quarantineFileName = (saveFileName: string, nowIso: string): string =>
     sidecarFileName(saveFileName, QUARANTINE_MARKER, nowIso);
 
-export const isQuarantinedSaveName = (fileName: string, saveFileName: string): boolean =>
-    isSidecarName(fileName, saveFileName, QUARANTINE_MARKER);
-
 /**
  * A copy kept beside the save under `<stem><marker><time><extension>`: the quarantine's
  * `.unreadable-` and the save-file guard's `.replaced-` (`save-file-guard.ts`). Never the save's own

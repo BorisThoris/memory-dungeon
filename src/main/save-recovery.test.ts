@@ -1,12 +1,15 @@
 import { describe, expect, it } from 'vitest';
 import {
-    isQuarantinedSaveName,
+    isSidecarName,
     pruneQuarantinedSaves,
     QUARANTINE_KEEP_COUNT,
     quarantineFileName,
     quarantineSaveFile,
     type SaveRecoveryFileSystem
 } from './save-recovery';
+
+const isQuarantinedSaveName = (fileName: string, saveFileName: string): boolean =>
+    isSidecarName(fileName, saveFileName, '.unreadable-');
 
 const SAVE_FILE = 'memory-dungeon-save.json';
 
