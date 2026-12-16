@@ -3,7 +3,7 @@
   "generator": "scripts/ai-repo-model.mjs",
   "repository": {
     "name": "memory-dungeon",
-    "trackedFileCount": 4103,
+    "trackedFileCount": 4104,
     "codeFileCount": 1731,
     "exportedSymbolCount": 5679,
     "contentItemCount": 16,
@@ -1461,8 +1461,8 @@
     {
       "path": "docs/product/STEAM_RELEASE_PLAN_2026-11-27.md",
       "category": "documentation",
-      "bytes": 28851,
-      "sha256": "82adaf332c8fdb9a6b720fff650efffa58509b5e15344832bdf6dc242fe79a68"
+      "bytes": 29297,
+      "sha256": "f444388444a4b4620f79d6a156c132d37f29c1542d6041e55c49a5ac79189985"
     },
     {
       "path": "docs/product/STEAM_ROLLBACK.md",
@@ -4167,8 +4167,8 @@
     {
       "path": "e2e/castGuideHelpers.ts",
       "category": "test",
-      "bytes": 705,
-      "sha256": "1c8b8b5b514a713f6389b3d206cd25bc48d5a4680d4e021954be1f7ba1006b9c"
+      "bytes": 903,
+      "sha256": "1678c81c028e7fb1ae41c4b4b089596cbc8ed9fade7f45a84da3979ee9d4e8ce"
     },
     {
       "path": "e2e/chain-review-capture.spec.ts",
@@ -4239,8 +4239,8 @@
     {
       "path": "e2e/element-resonance.spec.ts",
       "category": "test",
-      "bytes": 11677,
-      "sha256": "415faf617742973b556ab9161dbbfe6c1fd229879395d31db51aaa4eae9ed9b6"
+      "bytes": 11738,
+      "sha256": "fa46979d2643a026eb4e9170d95eb95d3d536ffa287b1396f8330e33c4522466"
     },
     {
       "path": "e2e/elemental-goals-camp.spec.ts",
@@ -4553,6 +4553,12 @@
       "category": "test",
       "bytes": 4468,
       "sha256": "0c00174494e3ee9373a10946e2794d5c982e0ca49335fa43981e55c4d7184471"
+    },
+    {
+      "path": "e2e/steam-store-shots.spec.ts",
+      "category": "test",
+      "bytes": 11332,
+      "sha256": "6f6c3be6a6fc7d841f5951324c508eb8511310e8d4bd27b0c442425f0eb6b5fd"
     },
     {
       "path": "e2e/store-look.spec.ts",
