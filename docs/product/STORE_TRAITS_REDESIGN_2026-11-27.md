@@ -2275,7 +2275,7 @@ category buyer; 0 invariant violations in every run; the store-off arm is identi
 Both mechanisms do what they say: a run under A is shown 1.2 (average) and 3.3 (careful) more distinct relics, under B 3.1 and
 3.2 more; A leaves prices and the rarity mix where they were (B's 135 is the median of four prices on a shelf, not a price
 change). Neither moves the gold a run spends (within 1-2%) or the relics it buys (A +0.13 / +0.18, B +0.19 / +0.02). Gold, not choice, binds the planned buyer: a wider or fresher shelf changes which relic it buys, not how
-many, so neither can show a floors gain the soak can see.
+many, so under this buyer neither can show a floors gain the soak can see.
 
 **The dilution signal, re-checked** (store-on floors, 30-relic shelf minus 29, same option on both, paired by seed):
 
@@ -2309,7 +2309,7 @@ Tallow Candle, Long Look and (average) the Gambler's Purse join them under the b
 the lives relics (the Scythe +0.8 / +0.4 points, the Flint +0.8 / +0.8) and falls for the knowledge ones (the Loupe -1.2 /
 -1.3, the Pendulum to 0.30% / 0.18%); under A the newest move by under half a point, except the Spade (+0.9 / +1.6).
 
-**Recommendation.** By the rule written first: neither option's pooled interval lies below zero (none rejected), and neither's excludes zero above for
+**Recommendation** (category buyer; the value buyer below). By the rule written first: neither option's pooled interval lies below zero (none rejected), and neither's excludes zero above for
 either player (neither preferred on floors). A's point estimate is within 0.5 floors of B's for both players (-0.16 against
 +0.19 for the average player, -0.02 against -0.05 for the careful one), so **the recommendation is A, unseen-first**, with the
 plain caveat that the soak sees no floors gain from either: the shelf's size is not what limits the store, the gold is. A is
@@ -2329,9 +2329,7 @@ older rules, the store screen for B (a fourth card in the shelf row on every vie
 shown (`stopShelfSeen` or similar, saved and restored), since the soak's set is not run state. The ban list's legality reads
 `STOP_SHELF_RELICS` and would need re-reading under B.
 
-**Not run:** the value buyer (`--buyer=value`) on today's, A's and B's 30-relic shelves. On a machine at load 40-70 each
-400-seed pair of runs took about 75 minutes, and the category runs answer the floors question; the value buyer would mainly
-re-judge the Pendulum's exempt pick share under B (below).
+**The value buyer** (`--buyer=value`, 30-relic shelves): pending: the runs were cut off by reboots and are being re-run in 100-seed chunks (2026-12-16).
 
 **Reproduce.**
 
