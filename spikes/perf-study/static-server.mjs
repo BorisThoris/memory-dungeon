@@ -8,8 +8,9 @@ const types = { '.html': 'text/html', '.js': 'text/javascript', '.wasm': 'applic
 createServer(async (req, res) => {
     const path = normalize(decodeURIComponent(new URL(req.url, 'http://x').pathname)).replace(/^(\.\.[/\\])+/, '');
     try {
-        const body = await readFile(join(dir, path.endsWith('/') ? `${path}index.html` : path));
-        res.writeHead(200, { 'content-type': types[extname(path)] ?? 'application/octet-stream', 'cache-control': 'no-store' });
+        const file = join(dir, path.endsWith('/') ? `${path}index.html` : path);
+        const body = await readFile(file);
+        res.writeHead(200, { 'content-type': types[extname(file)] ?? 'application/octet-stream', 'cache-control': 'no-store' });
         res.end(body);
     } catch { res.writeHead(404); res.end(); }
 }).listen(port, '127.0.0.1', () => console.log(`serving ${dir} on http://127.0.0.1:${port}`));
