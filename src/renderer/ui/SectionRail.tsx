@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import styles from './SectionRail.module.css';
 
 /**
@@ -11,6 +12,8 @@ export interface SectionRailOption {
     label: string;
     /** Optional right-hand count, e.g. "8" or "3/16". */
     badge?: string;
+    /** Optional decorative mark ahead of the label (an `aria-hidden` ink glyph); the tab's name stays the label. */
+    glyph?: ReactNode;
 }
 
 export interface SectionRailProps {
@@ -40,6 +43,7 @@ const SectionRail = ({ activeId, controls, idPrefix, label, onSelect, options }:
                     tabIndex={option.id === activeId ? 0 : -1}
                     type="button"
                 >
+                    {option.glyph ?? null}
                     {option.label}
                     {option.badge ? <span className={styles.badge}>{option.badge}</span> : null}
                 </button>

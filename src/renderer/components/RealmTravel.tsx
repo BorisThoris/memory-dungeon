@@ -7,6 +7,7 @@ import { REALMS } from '../../shared/realm-rules';
 import { acquireToolbarRovingPause } from '../a11y/toolbarRoving';
 import { REALM_TRAVEL_COPY } from '../copy/realmCopy';
 import { useModalFocusTrap } from '../hooks/useModalFocusTrap';
+import { RealmSigil } from '../ui/inkGlyphs';
 import styles from './RealmTravel.module.css';
 
 interface RealmTravelProps {
@@ -24,14 +25,6 @@ interface RealmTravelProps {
     bossReward?: (door: RealmDoor) => string;
     heading?: { title: string; subtitle: string };
 }
-
-const SIGILS: Readonly<Record<RealmId, string>> = {
-    frost: '❄',
-    ember: '▲',
-    tide: '≈',
-    storm: 'ϟ',
-    grove: '♣'
-};
 
 /**
  * The travel doors (`realm-rules.ts`), after every floor clear and the store stop when there is
@@ -93,10 +86,10 @@ const RealmTravel = ({ attunement, doors, endedIn, floorsIn, onChoose, summary, 
                             type="button"
                         >
                             <span aria-hidden="true" className={styles.arch} data-confluence={door.confluence ? 'true' : undefined}>
-                                <span className={styles.sigil}>{SIGILS[door.realmId]}</span>
+                                <span className={styles.sigil}><RealmSigil live={!reduceMotion} realm={door.realmId} /></span>
                                 {door.confluence ? (
                                     <span className={styles.sigil} style={{ '--realm-color': REALMS[door.confluence].color } as CSSProperties}>
-                                        {SIGILS[door.confluence]}
+                                        <RealmSigil live={!reduceMotion} realm={door.confluence} />
                                     </span>
                                 ) : null}
                             </span>

@@ -1400,4 +1400,10 @@
 .depthLadder { position: relative; margin: 0.25rem 0 0.5rem; padding-bottom: 0.4rem; font-size: 0.8rem; color: var(--gold, #e1ad66); font-variant-numeric: lining-nums tabular-nums; }
 .depthLadder::before { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; border-radius: 2px; background: #ffffff1a; }
 .depthLadder::after { content: ''; position: absolute; left: 0; bottom: 0; height: 3px; width: calc(var(--depth-open, 0) * 100%); border-radius: 2px; background: var(--gold, #e1ad66); }
+/* The Depth's rung marks (`DepthMark`): a row of twenty, the closed ones faint, the chosen one in full gold. */
+.depthMarks { display: flex; flex-wrap: wrap; gap: 0.2rem; margin-top: 0.35rem; }
+.depthMark { width: 1.05rem; height: 1.05rem; color: var(--gold, #e1ad66); opacity: 0.75; }
+.depthMark[data-open='false'] { opacity: 0.22; }
+.depthMark[data-chosen='true'] { opacity: 1; filter: drop-shadow(0 0 4px color-mix(in srgb, var(--gold, #e1ad66) 70%, transparent)); }
+.vowGlyph { margin-right: 0.4em; color: var(--gold, #e1ad66); }
 

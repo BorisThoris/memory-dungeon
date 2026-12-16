@@ -7,6 +7,7 @@ import { isRecastRelic } from '../../shared/relic-decide-rules';
 import { runBlueprints } from '../../shared/boss-reward-rules';
 import { blueprintLine, EVOLUTION_LINES } from '../copy/relicEvolutionCopy';
 import { EvolutionGlyph } from './EvolutionGlyph';
+import { MeteorGlyph, MutatorGlyph } from '../ui/inkGlyphs';
 import { useLayoutEffect, useRef, useState } from 'react';
 import { useShallow } from 'zustand/react/shallow';
 import { MUTATOR_CATALOG } from '../../shared/game-catalog';
@@ -274,7 +275,7 @@ const InventoryScreen = ({ stackedOnGameplay = false }: InventoryScreenProps) =>
                                 const def = MUTATOR_CATALOG[id];
                                 return (
                                     <li className={styles.chip} key={id} title={def?.description ? plainText(def.description) : undefined}>
-                                        <strong>{def?.title ?? id}</strong>
+                                        <strong><MutatorGlyph className={styles.chipGlyph} id={id} live />{def?.title ?? id}</strong>
                                         {def?.description ? <span>{renderEmphasis(def.description)}</span> : null}
                                     </li>
                                 );
@@ -294,7 +295,7 @@ const InventoryScreen = ({ stackedOnGameplay = false }: InventoryScreenProps) =>
                     {tr.s("Charges and tokens")}
                 </h2>
                 <div className={styles.meteorCallout}>
-                    <span className={styles.meteorGlyph} aria-hidden="true">☄</span>
+                    <span className={styles.meteorGlyph} aria-hidden="true"><MeteorGlyph /></span>
                     <div className={styles.meteorCopy}>
                         <strong>{tr.s("Meteor strike")}</strong>
                         <p>{COMPONENT_PROSE.inventoryScreenCollectShardsThenChoose}</p>

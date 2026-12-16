@@ -32,6 +32,7 @@ import { useEscapeLeaves } from '../hooks/useEscapeLeaves';
 import { useAppStore } from '../store/useAppStore';
 import OverlayModal from './OverlayModal';
 import { PortalScene } from './PortalScene';
+import { DepthMark, VowGlyph } from '../ui/inkGlyphs';
 import styles from './ChooseYourPathScreen.module.css';
 import { CHOOSE_YOUR_PATH_COPY, CLASSIC_SETUP_COPY } from '../copy/screenCopy';
 import { DEFAULT_CLASSIC_RUN_SETUP, type ClassicRunSetup } from '../../shared/classic-run-setup';
@@ -779,6 +780,12 @@ const ChooseYourPathScreen = (): ReactElement => {
                                 <p aria-label={CLASSIC_SETUP_COPY.depthLadder(bestDepthOpened, MAX_DEPTH)} aria-valuemax={MAX_DEPTH} aria-valuemin={0} aria-valuenow={bestDepthOpened}
                                     className={styles.depthLadder} data-testid="setup-depth-ladder" role="progressbar" style={{ '--depth-open': bestDepthOpened / MAX_DEPTH } as CSSProperties}>
                                     {CLASSIC_SETUP_COPY.depthLadder(bestDepthOpened, MAX_DEPTH)}
+                                    {/* A mark per rung (`DepthMark`): lit where the player has opened it, the chosen one drawn in. */}
+                                    <span aria-hidden="true" className={styles.depthMarks} data-testid="setup-depth-marks">
+                                        {DEPTH_RUNGS.map((rung) => (
+                                            <DepthMark className={styles.depthMark} data-chosen={rung.depth === setup.depth ? 'true' : undefined} data-open={rung.depth <= bestDepthOpened ? 'true' : 'false'} id={rung.id} key={rung.id} live={rung.depth === setup.depth} />
+                                        ))}
+                                    </span>
                                 </p>
                                 <select aria-label={CLASSIC_SETUP_COPY.depthLabel} data-testid="setup-depth" value={setup.depth ?? 0}
                                     onChange={event => setSetup({ ...setup, depth: Number(event.target.value) || undefined })}>
@@ -823,7 +830,7 @@ const ChooseYourPathScreen = (): ReactElement => {
                                         type="checkbox"
                                     />
                                     <span className={styles.setupMark} aria-hidden="true" />
-                                    <span>{label}</span>
+                                    <span><VowGlyph className={styles.vowGlyph} key={setup.vows.includes(vow) ? 'taken' : 'open'} live={setup.vows.includes(vow)} vow={vow} />{label}</span>
                                 </label>
                             ))}
                             </>)}

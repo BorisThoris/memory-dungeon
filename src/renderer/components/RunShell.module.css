@@ -247,6 +247,11 @@
     color: var(--gold);
 }
 
+/* The mutator's mark ahead of its name (`MutatorGlyph`): the line stays text, the mark only leads it. */
+.mutatorGlyph {
+    margin-right: 0.3em;
+}
+
 /*
  * The rule the head is set on. A flex item aligned on the baseline, so it runs along the text's
  * own baseline between the identity and the score and never under either of them.

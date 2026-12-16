@@ -87,6 +87,21 @@
     color: var(--margin-gold);
 }
 
+/* The section's ink glyph (`CodexGlyph`) ahead of its kicker and on its rail tab. */
+.kickerGlyph {
+    width: 1.45em;
+    height: 1.45em;
+    margin-right: 0.5em;
+    vertical-align: -0.4em;
+}
+
+.tabGlyph {
+    width: 1.1em;
+    height: 1.1em;
+    margin-right: 0.4em;
+    opacity: 0.85;
+}
+
 .cardTitle {
     font-family: var(--margin-heading-font);
     font-size: clamp(1.15rem, 2.6vh, 1.4rem);

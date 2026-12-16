@@ -7,6 +7,8 @@ import { noopMeshRaycast } from './tileBoardPick';
 import { CARD_PLANE_HEIGHT, CARD_PLANE_WIDTH } from './tileShatter';
 import { installCardBackInk } from './cardBackInk';
 import { ELEMENT_CARD_BACK_BASE, ELEMENT_CARD_BACK_RUNE_INK } from './elementCardBackPalette';
+import { carveInkGlyph } from '../ui/inkGlyphCanvas';
+import { ELEMENT_RUNE_PATHS } from '../ui/inkGlyphPaths';
 
 /** Clean card bodies and a persistent rune. Fire, water, ice and growth move
  * through the shared particle pool, never as painted-on effects. */
@@ -43,6 +45,10 @@ const paintElement = (canvas: HTMLCanvasElement, suit: TileSuit): void => {
     // The rune, carved.
     const ink = RUNE_INK[suit];
     const { rune } = getTileSuit(suit);
+    if (carveInkGlyph(ctx, ELEMENT_RUNE_PATHS[suit], W / 2, H * 0.52, 120, ink, 1.25)) {
+        ctx.restore();
+        return;
+    }
     ctx.font = 'bold 96px system-ui, "Segoe UI Symbol", sans-serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';

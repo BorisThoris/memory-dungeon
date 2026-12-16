@@ -11,6 +11,7 @@ import { ScreenCalloutQueue } from './ScreenCalloutQueue';
 import styles from './TutorialHall.module.css';
 import { TUTORIAL_HALL_COPY } from '../copy/tutorialHallCopy';
 import { MetaShell, SectionRail, UiButton } from '../ui';
+import { ElementRune } from '../ui/inkGlyphs';
 
 interface Props { initialLessonId?: string; onClose: () => void; reduceMotion: boolean; graphicsQuality: GraphicsQualityPreset }
 const categories = [tr.s('Essentials'), tr.s('Elements'), tr.s('Combinations'), tr.s('Interactions')] as const;
@@ -113,7 +114,7 @@ export default function TutorialHall({ initialLessonId, onClose, reduceMotion, g
                         <button className={styles.lessonCard} data-testid={`tutorial-lesson-${lesson.id}`} key={lesson.id} onClick={() => begin(lesson)} type="button">
                             <span aria-hidden="true" className={styles.lessonElements}>
                                 {lesson.elements.map((suit, index) => (
-                                    <span key={suit} style={{ color: getTileSuit(suit).hue }}>{index ? ' + ' : ''}{getTileSuit(suit).rune}</span>
+                                    <span key={suit} style={{ color: getTileSuit(suit).hue }}>{index ? ' + ' : ''}<ElementRune suit={suit} /></span>
                                 ))}
                             </span>
                             <strong className={styles.lessonTitle}>{lesson.title}</strong>

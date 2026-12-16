@@ -28,6 +28,7 @@ import {
     CODEX_TOC,
     filterTopics
 } from './codexScreenModel';
+import { CodexGlyph } from '../ui/inkGlyphs';
 import styles from './CodexScreen.module.css';
 
 /**
@@ -201,6 +202,7 @@ const CodexScreen = ({ stackedOnGameplay = false }: CodexScreenProps) => {
                         }}
                         options={sections.map((section) => ({
                             badge: String(section.entries.length),
+                            glyph: <CodexGlyph className={styles.tabGlyph} id={section.id} />,
                             id: section.id,
                             label: section.label
                         }))}
@@ -231,7 +233,7 @@ const CodexScreen = ({ stackedOnGameplay = false }: CodexScreenProps) => {
                  * entry opens in place and reads in full.
                  */
                 <article className={styles.entry} data-section={openEntry.section.id} data-testid="codex-entry">
-                    <span className={styles.cardKicker}>{openEntry.section.kicker}</span>
+                    <span className={styles.cardKicker}><CodexGlyph className={styles.kickerGlyph} id={openEntry.section.id} />{openEntry.section.kicker}</span>
                     <strong className={styles.entryTitle}>{openEntry.entry.title}</strong>
                     <p className={styles.entryBody}>{renderEmphasis(openEntry.entry.description)}</p>
                     <UiButton
@@ -265,7 +267,7 @@ const CodexScreen = ({ stackedOnGameplay = false }: CodexScreenProps) => {
                             }}
                             type="button"
                         >
-                            <span className={styles.cardKicker}>{section.kicker}</span>
+                            <span className={styles.cardKicker}><CodexGlyph className={styles.kickerGlyph} id={section.id} />{section.kicker}</span>
                             <strong className={styles.cardTitle}>{entry.title}</strong>
                             <p className={styles.cardBody}>{summarize(entry.description)}</p>
                         </button>

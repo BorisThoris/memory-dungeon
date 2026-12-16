@@ -6,13 +6,14 @@ import { ELEMENT_NAMES } from '../../shared/element-alchemy-rules';
 import { elementReactionResult } from '../../shared/element-reaction-feedback';
 import { elementWashCapacity, elementCastPower } from '../../shared/element-group-rules';
 import { resonanceOf, resonanceTier, runElementResonance, pendingElementReaction, elementReactionSummary, ELEMENT_REACTIONS } from '../../shared/element-resonance-rules';
-import { TILE_SUITS, getTileSuit } from '../../shared/tile-suit-rules';
+import { TILE_SUITS } from '../../shared/tile-suit-rules';
 import { runChainTier, type ChainMomentumRun } from '../../shared/chain-tier-rules';
 import { CHAIN_MULT } from '../../shared/chunk-break-rules';
 import { focusOf } from '../../shared/elemental-loot-rules';
 import { ELEMENT_ACTION, ARENA_ACTION, focusSummary } from '../copy/elementClarity';
 import { useTutorialHall } from './tutorialHallContext';
 import styles from './ElementCastGuide.module.css';
+import { ElementRune } from '../ui/inkGlyphs';
 
 /** A glance reference. Guided examples live in the Tutorial Hall. */
 export function ElementCastGuide({ run }: { run: Pick<RunState, 'stats' | 'board' | 'realmId' | 'realmSecondaryId' | 'elementResonance' | 'elementalFocus' | 'elementalEssence' | 'elementStreak' | 'realmAttunement'> & ChainMomentumRun }) {
@@ -32,7 +33,7 @@ export function ElementCastGuide({ run }: { run: Pick<RunState, 'stats' | 'board
                     const focus = focusOf(run, suit);
                     const power = elementCastPower(run.stats.currentStreak, resonanceTier(resonanceOf(resonance, suit)) + focus, 1, multiplier);
                     return <div className={styles.rule} key={suit}>
-                        <strong><span aria-hidden="true">{getTileSuit(suit).rune} </span>{ELEMENT_NAMES[suit]}</strong>
+                        <strong><ElementRune suit={suit} /> {ELEMENT_NAMES[suit]}</strong>
                         <span>{ELEMENT_ACTION[suit]}</span>
                         <small>{suit === 'tide' ? elementWashCapacity(power) : power.targets}{tr.s("+ cards · +")}{power.extraReach} reach</small>
                         {pending ? <span className={styles.preview} data-testid={`element-next-${suit}`}><strong>{pending.definition.name} ×{pending.potency}</strong><br />{elementReactionSummary(pending.definition.kind, pending.potency)}</span> : null}

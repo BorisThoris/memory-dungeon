@@ -1,5 +1,5 @@
 import { plural, tr } from '../../shared/i18n';
-import { memo, useCallback, useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactElement } from 'react';
+import { Fragment, memo, useCallback, useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactElement } from 'react';
 import { rememberToolCharges, risenToolCharges, toolChargeBaseline, TOOL_FRESH_MS } from './runShellFreshTools';
 import { keyCodeLabel, TOOL_KEY_ACTIONS, toolSlotForCode } from '../../shared/key-bindings';
 import { currentKeyBindings, useKeyBindings } from '../keyboard/keyBindingsLive';
@@ -16,6 +16,7 @@ import { parTurnsForRun, turnsTakenThisFloor } from '../../shared/floor-par';
 import { missesLeft } from '../../shared/miss-bank';
 import { runGold } from '../../shared/run-store-rules';
 import { MUTATOR_CATALOG } from '../../shared/mechanics-encyclopedia';
+import { MutatorGlyph } from '../ui/inkGlyphs';
 import { handleHorizontalToolbarKeyDown, syncToolbarTabIndices } from '../a11y/toolbarRoving';
 import { useFocusLossRecovery } from '../a11y/focusLossRecovery';
 import { GameplayItemsIcon, GameplayMenuIcon } from '../ui/gameplayIcons';
@@ -851,7 +852,13 @@ const RunShell = ({
                                 ) : null}
                                 {mutatorTitles.length > 0 && shellLayout !== 'phone-portrait' ? (
                                     <span className={styles.mutator} data-testid="hud-mutators" title={tr.s("Mutator")}>
-                                        {mutatorTitles.join(' · ')}
+                                        {mutatorTitles.map((title, index) => (
+                                            <Fragment key={run.activeMutators[index]}>
+                                                {index > 0 ? ' · ' : null}
+                                                <MutatorGlyph className={styles.mutatorGlyph} id={run.activeMutators[index]!} live={!reduceMotion} />
+                                                {title}
+                                            </Fragment>
+                                        ))}
                                     </span>
                                 ) : null}
                                 {musicCredit ? (
