@@ -76,7 +76,9 @@ and that none is earned on the test pace or with achievements off.
 
 - **Medallions** are local Z-Image-Turbo takes from `steam-achievements.zimage.manifest.json` (the same medallion
   prompt as the other 39, seeds 55390 to 55480, three candidates each, raw takes in
-  `D:\agent-work\memory-dungeon\2026-12-16-achievements\takes`). `steam-achievement-icons.py --only` cuts the 256x256
+  `D:\agent-work\memory-dungeon\2026-12-16-achievements\takes`, picks in `picks`). Picked by eye: candidate 3 for Whole
+  Zone (abstract card faces, no lettering) and Two Skies, candidate 1 for the rest. True Chart was re-prompted after a
+  first look (its takes painted a square parchment instead of a medallion; now a compass on the medallion, `takes2`). `steam-achievement-icons.py --only` cuts the 256x256
   achieved and grey unachieved JPGs; `achievement-art-export.py --only` the 128px WebP the Collection shows.
 - **The Partner site** needs the ten rows and icons: `STEAM_RELEASE_PLAN_2026-11-27.md` SR-B1c.
 - Names and descriptions were written by hand. English strings are extracted; the six other catalogs are drafted by
