@@ -24,7 +24,7 @@ vi.mock('electron-store', () => ({
     }
 }));
 
-import { PersistenceService, PersistenceWriteError } from './persistence';
+import { BROKEN_SAVE_SETTLE_MS, PersistenceService, PersistenceWriteError } from './persistence';
 import { ElectronStoreSaveRepository } from './saveRepository';
 
 const savePath = (): string => join(dir.path, SAVE_FILE_NAME);
@@ -43,10 +43,14 @@ const replaceOnDisk = (saveData: SaveData | string): void =>
 const runsOnDisk = (): number | undefined => readJson(savePath()).saveData.playerStats?.runsFinished;
 
 let clock = 0;
+/** The service's clock stands still unless a test moves it, as a busy autosave would see it. */
+const wait = (ms: number): void => {
+    clock += ms;
+};
 /** Boots the service and hands the renderer its save, as hydration does. */
 const boot = (): PersistenceService => {
     const service = new PersistenceService(new ElectronStoreSaveRepository(), undefined, undefined, () =>
-        new Date(Date.UTC(2026, 11, 16, 12, 0, clock++)).toISOString()
+        new Date(Date.UTC(2026, 11, 16, 12) + clock).toISOString()
     );
     service.getStoredSaveData();
     return service;
@@ -113,6 +117,9 @@ describe('the save changed on disk under the running game (SR-B3)', () => {
         service.saveGame(profile(4));
         replaceOnDisk('{"saveData": {"schemaVer');
 
+        // Seen once, it may still be being written: left alone until a second look sees the same.
+        expect(service.checkSaveFile()).toEqual({ status: 'unchanged' });
+        wait(BROKEN_SAVE_SETTLE_MS);
         expect(service.checkSaveFile()).toEqual({ status: 'rewrite' });
         service.saveGame(profile(4));
 
@@ -127,9 +134,29 @@ describe('the save changed on disk under the running game (SR-B3)', () => {
         service.saveGame(profile(4));
         rmSync(savePath());
 
+        expect(service.checkSaveFile()).toEqual({ status: 'unchanged' });
+        wait(BROKEN_SAVE_SETTLE_MS);
         expect(service.checkSaveFile()).toEqual({ status: 'rewrite' });
         service.saveGame(profile(4));
         expect(runsOnDisk()).toBe(4);
+    });
+
+    it('(c) a save caught half way through an outside write is not written over; the whole one is loaded', () => {
+        const service = boot();
+        service.saveGame(profile(3));
+        const whole = JSON.stringify({ saveData: profile(9) }, undefined, '\t');
+        replaceOnDisk(whole.slice(0, 40));
+
+        expect(service.checkSaveFile()).toEqual({ status: 'unchanged' });
+        expect(() => service.saveGame(profile(4))).toThrow(PersistenceWriteError);
+        expect(readFileSync(savePath(), 'utf8')).toBe(whole.slice(0, 40));
+
+        wait(1_000);
+        replaceOnDisk(whole);
+        const check = service.checkSaveFile();
+        expect(check.status === 'reloaded' && check.saveData.playerStats?.runsFinished).toBe(9);
+        expect(runsOnDisk()).toBe(9);
+        expect(sidecars('.unreadable-')).toEqual([]);
     });
 
     it('(c) a save from a newer build is never overwritten; the write fails and this session’s copy is kept', () => {
@@ -144,6 +171,37 @@ describe('the save changed on disk under the running game (SR-B3)', () => {
         const kept = sidecars('.replaced-');
         expect(kept).toHaveLength(1);
         expect(readJson(join(dir.path, kept[0]!)).saveData.playerStats?.runsFinished).toBe(6);
+    });
+
+    it('(c) autosaves failing against a newer build’s save keep one copy, not push out earlier ones', () => {
+        const service = boot();
+        service.saveGame(profile(1));
+        replaceOnDisk(profile(50));
+        expect(service.checkSaveFile().status).toBe('reloaded');
+        const [earlier] = sidecars('.replaced-');
+
+        replaceOnDisk(JSON.stringify({ saveData: { ...profile(60), schemaVersion: SAVE_SCHEMA_VERSION + 1 } }));
+        for (let runs = 51; runs <= 57; runs += 1) {
+            expect(() => service.saveGame(profile(runs))).toThrow(PersistenceWriteError);
+        }
+
+        const kept = sidecars('.replaced-');
+        expect(kept).toHaveLength(2);
+        expect(kept).toContain(earlier);
+        const latest = kept.find((name) => name !== earlier)!;
+        expect(readJson(join(dir.path, latest)).saveData.playerStats?.runsFinished).toBe(57);
+    });
+
+    it('a renderer that loads afresh after a reload starts at revision 0 again, and its writes land', () => {
+        const service = boot();
+        service.saveGame(profile(3));
+        replaceOnDisk(profile(9));
+        expect(service.checkSaveFile()).toMatchObject({ status: 'reloaded', revision: 1 });
+
+        // A new window (or a reloaded renderer) hydrates and knows no revision.
+        service.getStoredSaveData();
+        service.saveGame(profile(10), 0);
+        expect(runsOnDisk()).toBe(10);
     });
 
     it('(d) after a resume the first check finds the save Steam brought down, whenever it lands', () => {
@@ -179,6 +237,7 @@ describe('the save changed on disk under the running game (SR-B3)', () => {
         expect(service.checkSaveFile().status).toBe('reloaded');
 
         // Sent before the renderer had the reload: it names revision 0.
+        wait(1_000);
         service.saveGame(profile(4), 0);
 
         expect(runsOnDisk()).toBe(9);
@@ -189,6 +248,7 @@ describe('the save changed on disk under the running game (SR-B3)', () => {
     it('keeps at most five copies beside the save', () => {
         const service = boot();
         for (let i = 0; i < 8; i += 1) {
+            wait(1_000);
             service.saveGame(profile(i));
             replaceOnDisk(profile(100 + i));
             expect(service.checkSaveFile().status).toBe('reloaded');

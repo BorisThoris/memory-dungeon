@@ -60,6 +60,9 @@ const parsesAsJson = (text: string): boolean => {
     }
 };
 
+/** How long a missing or unparseable save must stand unchanged before the game writes over it. */
+export const BROKEN_SAVE_SETTLE_MS = 5_000;
+
 export class PersistenceService {
     /** Sees the save change on disk while the game runs (SR-B3, `save-file-guard.ts`). */
     private readonly guard: SaveFileGuard;
@@ -68,6 +71,12 @@ export class PersistenceService {
      * names an older revision was made from the replaced profile and is kept aside, not written.
      */
     private revision = 0;
+    /**
+     * A missing or unparseable file seen once, by its text ('' when missing). It is acted on only
+     * when the next look sees the same: a file caught half way through someone else's write must
+     * not be set aside and written over before the rest of it lands.
+     */
+    private brokenSeen: { readonly key: string; readonly atMs: number } | null = null;
 
     constructor(
         private readonly repository: SaveRepository = new ElectronStoreSaveRepository(),
@@ -136,6 +145,8 @@ export class PersistenceService {
         const stored = this.readStoredSaveData();
         // What the renderer now holds is what is on disk: an outside change is measured from here.
         this.acceptSaveFile();
+        // A renderer that loads afresh (a new window, a reload) starts again at revision 0.
+        this.revision = 0;
         return stored;
     }
 
@@ -153,7 +164,10 @@ export class PersistenceService {
     checkSaveFile(): SaveFileCheckResult {
         const state = this.inspectSaveFile();
         if (state.kind === 'unchanged') return { status: 'unchanged' };
-        if (state.kind === 'missing' || !parsesAsJson(state.text)) return { status: 'rewrite' };
+        if (state.kind === 'missing' || !parsesAsJson(state.text)) {
+            return this.brokenHasSettled(state) ? { status: 'rewrite' } : { status: 'unchanged' };
+        }
+        this.brokenSeen = null;
         let outside: SaveData | null;
         try {
             outside = this.readStoredSaveData();
@@ -167,6 +181,18 @@ export class PersistenceService {
         this.acceptSaveFile();
         this.revision += 1;
         return { status: 'reloaded', saveData: outside, revision: this.revision };
+    }
+
+    /**
+     * True when this missing or unparseable file has stood as it is for {@link BROKEN_SAVE_SETTLE_MS};
+     * notes it otherwise.
+     */
+    private brokenHasSettled(state: SaveFileState): boolean {
+        const key = state.kind === 'changed' ? state.text : '';
+        const atMs = Date.parse(this.now());
+        if (this.brokenSeen?.key === key) return atMs - this.brokenSeen.atMs >= BROKEN_SAVE_SETTLE_MS;
+        this.brokenSeen = { atMs, key };
+        return false;
     }
 
     private keepSessionCopy(outsideText: string): void {
@@ -236,8 +262,15 @@ export class PersistenceService {
             return this.getSaveData();
         }
 
+        const broken = state.kind === 'missing' || (state.kind === 'changed' && !parsesAsJson(state.text));
+        if (broken && !this.brokenHasSettled(state)) {
+            // Maybe still being written by Steam or another device: fail this write, look again later.
+            throw new PersistenceWriteError('busy');
+        }
+        this.brokenSeen = null;
+
         if (state.kind === 'changed') {
-            if (!parsesAsJson(state.text)) {
+            if (broken) {
                 // Half written or damaged: set it aside as an unreadable save, then write this session's.
                 try {
                     quarantineSaveFile(this.repository.saveFilePath(), this.now(), this.recoveryFileSystem);

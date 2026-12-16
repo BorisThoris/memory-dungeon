@@ -69,6 +69,8 @@ export class SaveFileGuard {
     private baseline: { readonly text: string | null } | undefined;
     /** The outside text whose arrival has already had this session's copy set aside. */
     private keptAsideFor: string | null = null;
+    /** The sidecar kept for {@link keptAsideFor}, replaced by a later copy of the same session. */
+    private keptAsideName: string | null = null;
 
     constructor(
         private readonly savePath: () => string,
@@ -79,6 +81,7 @@ export class SaveFileGuard {
     accept(): void {
         this.baseline = { text: this.fs.readText(this.savePath()) };
         this.keptAsideFor = null;
+        this.keptAsideName = null;
     }
 
     inspect(): SaveFileState {
@@ -94,22 +97,29 @@ export class SaveFileGuard {
      */
     keepSessionCopy(outsideText: string | null, nowIso: string): string | null {
         if (this.baseline?.text == null || this.keptAsideFor === outsideText) return null;
-        const name = this.keepText(this.baseline.text, nowIso);
-        this.keptAsideFor = outsideText;
-        return name;
+        return this.keepText(this.baseline.text, nowIso, outsideText);
     }
 
-    /** Keeps the given save text beside the save under a `.replaced-` name, pruning old ones. */
-    keepText(text: string, nowIso: string, outsideText?: string | null): string {
+    /**
+     * Keeps the given save text beside the save under a `.replaced-` name, pruning old ones. A
+     * later copy against the same outside file replaces the one already kept for it, so a run of
+     * failing autosaves cannot push out the copies kept from earlier changes.
+     */
+    keepText(text: string, nowIso: string, outsideText: string | null = null): string {
         const savePath = this.savePath();
         const directory = this.fs.dirname(savePath);
         const saveFileName = this.fs.basename(savePath);
+        if (this.keptAsideName !== null && this.keptAsideFor === outsideText) {
+            this.fs.writeTextAtomic(this.fs.join(directory, this.keptAsideName), text);
+            return this.keptAsideName;
+        }
         let name = sidecarFileName(saveFileName, REPLACED_MARKER, nowIso);
         for (let n = 2; this.fs.exists(this.fs.join(directory, name)); n += 1) {
             name = sidecarFileName(saveFileName, REPLACED_MARKER, `${nowIso}-${n}`);
         }
         this.fs.writeTextAtomic(this.fs.join(directory, name), text);
-        if (outsideText !== undefined) this.keptAsideFor = outsideText;
+        this.keptAsideFor = outsideText;
+        this.keptAsideName = name;
         for (const old of pruneQuarantinedSaves(this.fs.listDirectory(directory), saveFileName, QUARANTINE_KEEP_COUNT, REPLACED_MARKER)) {
             this.fs.remove(this.fs.join(directory, old));
         }
