@@ -161,6 +161,11 @@ export interface AppState extends PlaytestStoreSlice {
     togglePeekMode: () => void;
     toggleTileSwapArmed: () => void;
     undoResolvingFlip: () => void;
+    /**
+     * Go on from a miss: the two missed cards turn back now. The Go on button of a miss held for the
+     * player (`isMissHeldForPlayer`), and the same as tapping a missed card.
+     */
+    goOnFromMiss: () => void;
     toggleRegionShuffleArmed: () => void;
     shuffleBoard: () => void;
     notifyMemorizeBoardReady: (boardKey: string) => void;

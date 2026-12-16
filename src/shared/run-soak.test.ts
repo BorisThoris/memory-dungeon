@@ -202,6 +202,19 @@ describe('the run soak', () => {
         expect(check(null, { ...base, bombCharges: 1.5 }, 'bomb')).not.toBeNull();
     });
 
+    it('holds a miss for the careful player and always finds the way on (Wait for me on a miss)', () => {
+        const check = SOAK_INVARIANTS['a miss held for the player always goes on when asked']!;
+        const hallRoom = testHallRoom('wait-on-miss');
+        const held = playTestHallStep(playTestHallStep(hallRoom.build(), { do: 'flip', tileId: 'a-1' })!, { do: 'flip', tileId: 'b-1' })!;
+        expect(held.status).toBe('resolving');
+        expect(check(null, held, 'flip')).toBeNull();
+        // A held turn the rules cannot resolve (a card that is not on the board) is caught, not passed.
+        expect(check(null, { ...held, board: { ...held.board!, flippedTileIds: ['a-1', 'nowhere'] } }, 'flip')).not.toBeNull();
+        // The careful player plays with the option on, so whole runs meet held misses; none breaks it.
+        const careful = soakRun({ seed: 4_242, player: SOAK_PLAYERS.careful, playerName: 'careful', maxFloors: 3 });
+        expect(careful.violations).toEqual([]);
+    });
+
     it('catches a Sleeper the magpie took back that still sleeps (rules 124)', () => {
         const check = SOAK_INVARIANTS['a Sleeper the magpie takes back sleeps no more (rules 124)']!;
         // The hall room's opening, played: two misses, the Sleeper S matched with no chain, the third miss brings the bird.

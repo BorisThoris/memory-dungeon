@@ -30,7 +30,7 @@ import { boardPoolLit, chalkMarkedTileIds } from './relic-pool-board';
 import { BLOOD_PRICE_GOLD, CLEAN_SWEEP_GOLD, HOT_STREAK_MATCH_GOLD, HOT_STREAK_MISS_GOLD, MEND_THREAD_LIVES } from './relic-pool-risk';
 import { runChainTier } from './chain-tier-rules';
 import { relicDesign } from './relic-design-rules';
-import { getMemorizeDurationForRun } from './scoring-rules';
+import { getMemorizeDurationForRun, isMissHeldForPlayer } from './scoring-rules';
 import { foldDoorOpenFor, foldRoomOf } from './board-fold-rules';
 import { tileCanBreakInChunk } from './chunk-break-rules';
 import { applyStillBell, canRingStillBell } from './still-bell-rules';
@@ -108,6 +108,12 @@ export interface SoakPlayer {
     elementRate: number;
     /** Pairs held before a release (`hold-rules.ts`); three when unset. */
     readonly holdRelease?: number;
+    /**
+     * Plays with Wait for me on a miss (`RunState.waitOnMiss`, the setting or a Calm run). The soak resolves every
+     * turn itself, so the hold changes nothing it measures; it is here so the invariant that a held miss always has
+     * a way on meets the held misses of whole runs.
+     */
+    readonly waitOnMiss?: boolean;
     /** Share of turns the player carves when it can (`carve-rules.ts`); never when unset. */
     readonly carveRate?: number;
     /**
@@ -183,7 +189,7 @@ export interface SoakMemoryModel {
 }
 
 export const SOAK_PLAYERS: Readonly<Record<'careful' | 'average' | 'sloppy' | 'wild' | 'planned' | 'banker' | 'banning' | 'kitted', SoakPlayer>> = {
-    careful: { missRate: 0.05, bombRate: 0.5, peekRate: 0.1, shuffleRate: 0.02, zoneRate: 0.5, elementRate: 0.9 },
+    careful: { waitOnMiss: true, missRate: 0.05, bombRate: 0.5, peekRate: 0.1, shuffleRate: 0.02, zoneRate: 0.5, elementRate: 0.9 },
     average: { missRate: 0.18, bombRate: 0.35, peekRate: 0.15, shuffleRate: 0.05, zoneRate: 0.5, elementRate: 0.6 },
     sloppy: { missRate: 0.4, bombRate: 0.25, peekRate: 0.2, shuffleRate: 0.08, zoneRate: 0.5, elementRate: 0.2 },
     wild: { wild: true, missRate: 0.18, bombRate: 0.35, peekRate: 0.15, shuffleRate: 0.05, zoneRate: 0.5, elementRate: 0.6 },
@@ -898,6 +904,15 @@ const opensStop = (before: RunState | null, run: RunState, action: string): bool
 
 /** The invariants written here, plus those of the mechanic blocks (`src/mechanics/<name>/soak.ts`). */
 export const SOAK_INVARIANTS: Readonly<Record<string, Check>> = {
+    /*
+     * Wait for me on a miss (`isMissHeldForPlayer`): no clock runs, so the turn must always have a way on. Going on
+     * (a missed card tapped, or Go on) is `resolveBoardTurn`, which has to leave `resolving`.
+     */
+    'a miss held for the player always goes on when asked': (_before, run) => {
+        if (!isMissHeldForPlayer(run)) return null;
+        const on = resolveBoardTurn(run);
+        return on.status !== 'resolving' ? null : 'going on from a held miss left the turn resolving';
+    },
     // Rules 113 (`stop-choice-rules.ts`): every stop a real choice.
     'gold never negative after a reroll, and a reroll costs exactly its price': (before, run, action) => {
         if (!before || action !== 'reroll') return null;
@@ -1783,9 +1798,10 @@ export const soakRun = ({
     // The starting kit: handed in, or the player's own; omitted when there is none, so the run is the one it was.
     const kitId = startingKit !== undefined ? startingKit : player.kit === 'random' ? soakStartingKit(seed) : player.kit ?? null;
     const kitted = kitId ? { startingKit: kitId } : {};
+    const waiting = player.waitOnMiss ? { waitOnMiss: true } : {};
     const created: RunState = player.wild
-        ? createWildRun(0, { echoFeedbackEnabled: false, gameMode: 'endless', runSeed: seed, campPreference, depth, runsFinished, ...banned, ...kitted, ...(rulesVersion != null ? { runRulesVersionOverride: rulesVersion } : {}) })
-        : createNewRun(0, { echoFeedbackEnabled: false, gameMode: 'endless', runSeed: seed, campPreference, depth, runsFinished, ...banned, ...kitted, ...(rulesVersion != null ? { runRulesVersionOverride: rulesVersion } : {}) });
+        ? createWildRun(0, { echoFeedbackEnabled: false, gameMode: 'endless', runSeed: seed, campPreference, depth, runsFinished, ...banned, ...kitted, ...waiting, ...(rulesVersion != null ? { runRulesVersionOverride: rulesVersion } : {}) })
+        : createNewRun(0, { echoFeedbackEnabled: false, gameMode: 'endless', runSeed: seed, campPreference, depth, runsFinished, ...banned, ...kitted, ...waiting, ...(rulesVersion != null ? { runRulesVersionOverride: rulesVersion } : {}) });
     let run: RunState = player.cashInPot != null ? { ...created, comboCashIn: true } : created;
     let step = 0;
     let turns = 0;

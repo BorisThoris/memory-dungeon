@@ -28,6 +28,7 @@ The tests are in `src/shared/game-lab-core.test.ts`.
 | `mode`         | `classic` (the default), `wild`, or `pass_and_play` (with `seats`).             |
 | `pace`         | `fast` is the test pace (`?pace=fast`, `descent-pace-rules.ts`).                 |
 | `depth`, `runsFinished`, `comboCashIn` | As in `CreateRunOptions` and the renderer's run start.   |
+| `waitOnMiss`   | Wait for me on a miss (the setting, or a Calm run): a miss with a Gambit or Undo in hand waits for the player. |
 | `hallRoom`     | Start in a test-hall room by id.                                                 |
 | `events`       | How much of each command's events to print: `brief` (the default), `full` or `none`. |
 
@@ -53,7 +54,9 @@ Each action is an object with exactly one key. A tile can be named by its index 
 
 `inspect` can name `run`, `board`, `visible`, `tiles` and `store`:
 
-- `run`: floor, misses left, the miss bank and its cap, gold, relics, mutators and every `*Charges` count.
+- `run`: floor, misses left, the miss bank and its cap, gold, relics, mutators and every `*Charges` count. While a turn
+  is face up it adds `resolveMs` (how long until it resolves by itself; null when no clock runs) and `missHeld`
+  (`isMissHeldForPlayer`: the miss waits for the player).
 - `board`: the truth grid. `visible`: the `playerVisibleBoard` grid.
 - `tiles`: every tile, with its index, id and flags.
 - `store`: the stop's offer, or `null` when no stop is open.

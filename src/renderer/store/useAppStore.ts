@@ -728,6 +728,14 @@ export const useAppStore = create<AppState>((set, get) => ({
         set(result.patch);
     },
 
+    goOnFromMiss: () => {
+        const { run, view } = get();
+        if (!run || view !== 'playing' || run.status !== 'resolving' || run.board?.flippedTileIds.length !== 2) {
+            return;
+        }
+        scheduleResolveTimer(0);
+    },
+
 
     shuffleBoard: () => {
         const { run, view } = get();

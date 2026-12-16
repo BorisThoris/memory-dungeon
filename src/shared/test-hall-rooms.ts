@@ -32,7 +32,7 @@ import { buyStoreItem, isStoreStopFloor, rerollPrice, rerollStopShelf, rollStore
 import { canSetAsideRelic, relicSellValue, STOP_CHOICE_FROM, STOP_SHELF_RELICS, stopActForLevel, worksWithHeld } from './stop-choice-rules';
 import { COMBO_CLEAR_GOLD_PER_STEP, COMBO_RUNG_GOLD_FROM_111, PRICE_FACTOR_BY_ACT, RELIC_PRICE_SCALE, SCARCE_GOLD_FROM, SCARCE_PAR_GOLD_CAP, STOP_INTEREST_CAP, stopInterestFor, SUPPLY_PRICE_SCALE } from './scarce-gold-rules';
 import { applyFusion, buildPaidGold, FUSION_PRICE, FUSIONS_FROM, interestFor, isSnowballRelicId, relicScoreMultiplier, SNOWBALL_RELICS_FROM } from './snowball-relic-rules';
-import { getMemorizeDurationForRun } from './scoring-rules';
+import { getMemorizeDurationForRun, isMissHeldForPlayer } from './scoring-rules';
 import { anchorMarkedTileId } from './n-back-anchor-rules';
 import { orthogonalNeighbourIndices } from './skittish-cards-rules';
 import { WILD_PAIR_KEY } from './tile-identity';
@@ -203,6 +203,7 @@ export type TestHallRoomId =
     | 'tile-swap'
     | 'row-shuffle'
     | 'undo'
+    | 'wait-on-miss'
     | 'flash-pair'
     | 'echo'
     | 'heavy'
@@ -308,6 +309,11 @@ export type TestHallStep =
     | { readonly do: 'swap'; readonly a: string; readonly b: string }
     | { readonly do: 'rowShuffle'; readonly row: number }
     | { readonly do: 'undo' }
+    /**
+     * Go on from the turn that is face up: what tapping a missed card or the Go on button does. It resolves the
+     * turn now, held or not; it fails when there is no two-card turn to resolve.
+     */
+    | { readonly do: 'goOn' }
     | { readonly do: 'flash' }
     | { readonly do: 'matchAnchor' }
     | { readonly do: 'matchOther' }
@@ -2019,6 +2025,49 @@ const BASE_TEST_HALL_ROOMS: readonly TestHallRoom[] = assembleList<TestHallRoom>
         ]
     },
     {
+        id: 'wait-on-miss',
+        title: 'Wait for me on a miss',
+        mechanic: 'With Wait for me on a miss (or a Calm run), a miss made with a Gambit or Undo in hand waits for the player: no clock runs until they act.',
+        graphMechanicIds: ['power.undo_resolve', 'power.gambit'],
+        tryThis: 'Miss with a and b and wait: nothing turns back. Undo it, miss again, then press Go on.',
+        build: () => room(['a:e b:t c:m', 'd:b a:e b:t', 'c:m d:b e:e', 'e:e f:t f:t'], { run: { waitOnMiss: true, undoUsesThisFloor: 1, gambitAvailableThisFloor: true, gambitThirdFlipUsed: false } }),
+        script: [
+            { step: { do: 'flip', tileId: 'a-1' }, says: 'one card up', expect: statusIs('playing') },
+            {
+                step: { do: 'flip', tileId: 'b-1' },
+                says: 'a miss with the Gambit and Undo in hand: held, with no clock running',
+                expect: expectAll(statusIs('resolving'), costsNothing, (r) => (isMissHeldForPlayer(r) && r.timerState.resolveRemainingMs === null ? null : `not held: resolve in ${r.timerState.resolveRemainingMs} ms`))
+            },
+            {
+                step: { do: 'undo' },
+                says: 'Undo takes the held miss back: nothing charged',
+                expect: expectAll(statusIs('playing'), costsNothing, isStanding('a'), isStanding('b'), (r) => (r.undoUsesThisFloor === 0 ? null : `undo ${r.undoUsesThisFloor}`))
+            },
+            { step: { do: 'flip', tileId: 'c-1' }, says: 'one card up again', expect: statusIs('playing') },
+            {
+                step: { do: 'flip', tileId: 'd-1' },
+                says: 'Undo is spent, the Gambit is not: the miss still waits',
+                expect: (r) => (isMissHeldForPlayer(r) ? null : 'the miss did not wait with the Gambit in hand')
+            },
+            {
+                step: { do: 'goOn' },
+                says: 'Go on: the miss resolves and costs one',
+                expect: expectAll(statusIs('playing'), missesAre(2), isStanding('c'), isStanding('d'))
+            },
+            {
+                step: { do: 'gambit', a: 'a-1', b: 'b-1', third: 'a-2' },
+                says: 'the Gambit from a held miss still makes the match',
+                expect: expectAll(isGone('a'), missesAre(2), (r) => (r.gambitThirdFlipUsed && !r.gambitAvailableThisFloor ? null : 'the gambit was not spent'))
+            },
+            { step: { do: 'flip', tileId: 'c-1' }, says: 'nothing left in hand', expect: statusIs('playing') },
+            {
+                step: { do: 'flip', tileId: 'd-1' },
+                says: 'with no tool in hand a miss resolves on its clock as before',
+                expect: expectAll(statusIs('resolving'), (r) => (!isMissHeldForPlayer(r) && (r.timerState.resolveRemainingMs ?? 0) > 0 ? null : `held with nothing in hand (resolve ${r.timerState.resolveRemainingMs})`))
+            }
+        ]
+    },
+    {
         id: 'pin',
         title: 'Pins',
         mechanic: 'A pin marks a hidden card to remember; a shuffle moves the cards, so it clears the pins.',
@@ -3426,6 +3475,8 @@ export const playTestHallStep = (run: RunState, step: TestHallStep): RunState | 
             return applyRegionShuffle(run, step.row);
         case 'undo':
             return cancelResolvingWithUndo(run);
+        case 'goOn':
+            return run.status === 'resolving' && run.board?.flippedTileIds.length === 2 ? resolveBoardTurn(run) : null;
         case 'flash':
             return applyFlashPair(run);
         case 'matchAnchor':

@@ -106,7 +106,8 @@ import {
     pickFloorScheduleEntry,
     usesEndlessFloorSchedule
 } from '../../shared/floor-mutator-schedule';
-import { GAMBIT_OPPORTUNITY_HINT_LINE } from '../copy/gameplayHints';
+import { GAMBIT_OPPORTUNITY_HINT_LINE, MISS_HELD_COPY } from '../copy/gameplayHints';
+import { isMissHeldForPlayer } from '../../shared/scoring-rules';
 import { useDistractionChannelTick } from '../hooks/useDistractionChannelTick';
 import { useEffectiveReducedMotion } from '../hooks/useEffectiveReducedMotion';
 import { useLatestRef } from '../hooks/useLatestRef';
@@ -625,7 +626,8 @@ const GameScreen = ({ achievements, run, suppressStatusOverlays = false }: GameS
             togglePeekMode: state.togglePeekMode,
             toggleRegionShuffleArmed: state.toggleRegionShuffleArmed,
             toggleTileSwapArmed: state.toggleTileSwapArmed,
-            undoResolvingFlip: state.undoResolvingFlip
+            undoResolvingFlip: state.undoResolvingFlip,
+            goOnFromMiss: state.goOnFromMiss
         }))
     );
     const saveData = useAppStore((state) => state.saveData);
@@ -955,7 +957,8 @@ const GameScreen = ({ achievements, run, suppressStatusOverlays = false }: GameS
         togglePeekMode,
         toggleRegionShuffleArmed,
         toggleTileSwapArmed,
-        undoResolvingFlip
+        undoResolvingFlip,
+        goOnFromMiss
     } = gameScreenActions;
 
     const playMenuOpen = useCallback((): void => {
@@ -1250,6 +1253,12 @@ const GameScreen = ({ achievements, run, suppressStatusOverlays = false }: GameS
      * card shut meanwhile, so only those two become pickable.
      */
     const resolvingPairTappable = run.status === 'resolving' && (run.board?.flippedTileIds.length ?? 0) === 2;
+    /*
+     * Wait for me on a miss (`isMissHeldForPlayer`): no clock runs, so the board says the turn is
+     * waiting and offers Go on, a real button (touch, Tab and Enter, a pad's focus ring).
+     */
+    const missHeld = isMissHeldForPlayer(run);
+    const missHeldUndo = missHeld && Number(run.undoUsesThisFloor) > 0;
     const zoneFlipCapacity = isZoneActive(run) ? runNonNegativeInteger(run.zone?.pairs) * 2 : 0;
     const wideRecallInPlay = run.activeMutators.includes('wide_recall');
     const silhouetteDuringPlay = run.activeMutators.includes('silhouette_twist');
@@ -2475,7 +2484,28 @@ const GameScreen = ({ achievements, run, suppressStatusOverlays = false }: GameS
 
                         {/* Shown, not spoken: the HUD announcer queues this same line (keyed per
                             pair), and as its own status region it was the third voice saying it. */}
-                        {gambitThirdPickActive ? (
+                        {missHeld ? (
+                            <div
+                                className={`${styles.gambitOpportunityHint} ${styles.missHeldPrompt}`}
+                                data-gambit={allowGambitThirdFlip ? 'true' : 'false'}
+                                data-testid="miss-held-prompt"
+                                data-undo={missHeldUndo ? 'true' : 'false'}
+                            >
+                                <div aria-atomic="true" aria-live="polite" role="status">
+                                    <strong className={styles.missHeldKicker}>{MISS_HELD_COPY.kicker}</strong>{' '}
+                                    <span>{MISS_HELD_COPY.line(allowGambitThirdFlip, missHeldUndo)}</span>
+                                </div>
+                                <button
+                                    aria-label={MISS_HELD_COPY.goOnLabel}
+                                    className={styles.missHeldGoOn}
+                                    data-testid="miss-held-go-on"
+                                    onClick={goOnFromMiss}
+                                    type="button"
+                                >
+                                    {MISS_HELD_COPY.goOn}
+                                </button>
+                            </div>
+                        ) : gambitThirdPickActive ? (
                             <div
                                 className={styles.gambitOpportunityHint}
                                 data-testid="gambit-opportunity-hint"

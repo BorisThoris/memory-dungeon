@@ -362,6 +362,47 @@
     color: color-mix(in srgb, var(--theme-text-muted) 70%, var(--theme-gold-bright) 30%);
 }
 
+/*
+ * Wait for me on a miss: the turn is held until the player acts. The strip takes presses here (its Go on
+ * button), unlike the Gambit hint it stands in for, and sits a step above the cards it does not cover.
+ */
+.missHeldPrompt {
+    pointer-events: auto;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.55rem;
+    font-size: 0.8rem;
+    color: var(--theme-text);
+}
+
+.missHeldKicker {
+    color: var(--theme-gold-bright);
+    font-weight: 700;
+}
+
+.missHeldGoOn {
+    min-height: 2.75rem;
+    min-width: 5.5rem;
+    padding: 0.4rem 0.9rem;
+    border-radius: var(--ui-radius-md, 10px);
+    border: 1px solid color-mix(in srgb, var(--theme-gold-bright) 55%, var(--theme-border-strong));
+    background: color-mix(in srgb, var(--theme-gold-deep) 40%, var(--theme-panel-alt));
+    color: var(--theme-text);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.missHeldGoOn:hover,
+.missHeldGoOn:focus-visible {
+    background: color-mix(in srgb, var(--theme-gold-deep) 60%, var(--theme-panel-alt));
+}
+
+.missHeldGoOn:focus-visible {
+    outline: 2px solid var(--theme-gold-bright);
+    outline-offset: 2px;
+}
+
 /* The board's crown: the Colossus and the odd cards' key, centred under the HUD and over the stage. */
 /*
  * While the memorize countdown stands over the board's top edge, the odd cards' key keeps its room

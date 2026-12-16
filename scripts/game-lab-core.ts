@@ -17,6 +17,7 @@ import { GAMEPLAY_CORE_SCHEMA_VERSION } from '../src/shared/gameplay-core-contra
 import { createNewRun, createWildRun } from '../src/shared/run-creation-rules';
 import { withFastDescent } from '../src/shared/descent-pace-rules';
 import { missBankCap, missesLeft } from '../src/shared/miss-bank';
+import { isMissHeldForPlayer } from '../src/shared/scoring-rules';
 import { isStoreStopFloor, runGold, storeOffer } from '../src/shared/run-store-rules';
 import { playerVisibleBoard } from '../src/shared/player-visible-board';
 import { isTileFlipBlocked } from '../src/shared/realm-weather-rules';
@@ -43,6 +44,8 @@ export interface LabStartOptions {
     runsFinished?: number;
     /** Cash in (`?combo2=1`). */
     comboCashIn?: boolean;
+    /** Wait for me on a miss (the setting, or a Calm run): `RunState.waitOnMiss`, `isMissHeldForPlayer`. */
+    waitOnMiss?: boolean;
     /** How much of each command's events to print: `brief` (the default: no source, no turn announcement), `full` or `none`. */
     events?: 'brief' | 'full' | 'none';
     /** Start in a test-hall room instead (`test-hall-rooms.ts`); `seed` then overrides the room's run seed, as a reseeded walk does. */
@@ -154,7 +157,8 @@ export const startLabSession = (options: LabStartOptions = {}): LabSession => {
         ...(depth !== undefined ? { depth } : {}),
         ...(runsFinished !== undefined ? { runsFinished } : {}),
         ...(rulesVersion !== undefined ? { runRulesVersionOverride: rulesVersion } : {}),
-        ...(mode === 'pass_and_play' ? { passAndPlaySeats: seats ?? 2 } : {})
+        ...(mode === 'pass_and_play' ? { passAndPlaySeats: seats ?? 2 } : {}),
+        ...(options.waitOnMiss === true ? { waitOnMiss: true } : {})
     };
     const created = mode === 'wild' ? createWildRun(0, createOptions) : createNewRun(0, createOptions);
     // The renderer's run start (`runStartState.ts`): the test pace and cash in are both patches on the created run.
@@ -277,7 +281,9 @@ export const inspectRun = (run: RunState): Record<string, unknown> => ({
     mutators: run.activeMutators,
     charges: runCharges(run),
     ...(run.realmId ? { realm: run.realmId } : {}),
-    storeStop: inspectStore(run) !== null
+    storeStop: inspectStore(run) !== null,
+    // A turn face up: how long until it resolves by itself (null: no clock), and whether it waits for the player.
+    ...(run.status === 'resolving' ? { resolveMs: run.timerState?.resolveRemainingMs ?? null, missHeld: isMissHeldForPlayer(run) } : {})
 });
 
 export const inspectSession = (session: LabSession, what: LabInspectWhat[] | LabInspectWhat = 'run'): Record<string, unknown> => {
