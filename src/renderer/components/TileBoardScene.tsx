@@ -9,6 +9,8 @@ import { prewarmCardElementFxShaders } from './cardElementFx';
 import { prewarmCardDepartureShaders } from './cardDepartureWorld';
 import { prewarmCardFaceOverlayShaders } from './cardDissolveMaterial';
 import { finishShaderProgramsOffFrame } from './shaderFirstUse';
+import { prewarmCardShardShaders } from './cardShardSystem';
+import { buildCardProgramKeeperRow } from './cardProgramKeeper';
 import { prewarmRealmTileMarks, realmTileMarkWarmupSteps } from './realmTileMarkTextures';
 import {
     forwardRef,
@@ -311,6 +313,8 @@ const TileBoardScene = forwardRef<TileBoardSceneHandle, TileBoardSceneProps>(({
             // And the shaders a match's departure draws with, so the first matches do not link them.
             prewarmCardElementFxShaders(warm);
             prewarmCardDepartureShaders(warm);
+            // And the pieces a card breaks into, which the first break linked mid-match.
+            prewarmCardShardShaders(warm);
             // And the face illustration's, which sits hidden with the faces until the first flip.
             prewarmCardFaceOverlayShaders(warm);
             // Compiled is not linked: read each program once it is, before the first flip or match draws it.
@@ -481,6 +485,13 @@ const TileBoardScene = forwardRef<TileBoardSceneHandle, TileBoardSceneProps>(({
             visibleCards: String(cardWindow.visible.length), logicalCards: String(board.tiles.length) });
     }, [board, cardWindow, gl]);
     useEffect(() => () => retainTileTextureWorkingSet(new Set()), []);
+    // On a board of atlas pages, one face-down card never shown keeps a detailed card's programs
+    // compiled with the board and alive while the window's cards come and go (`cardProgramKeeper.ts`).
+    const programKeeperRow = useMemo(
+        () => buildCardProgramKeeperRow(board, compact, reduceMotion),
+        // eslint-disable-next-line react-hooks/exhaustive-deps -- one keeper per floor: which card it is does not follow play.
+        [board.level, board.tiles.length, compact, reduceMotion]
+    );
     const {
         boardRuneFieldMetrics,
         flipLocked,
@@ -775,6 +786,7 @@ const TileBoardScene = forwardRef<TileBoardSceneHandle, TileBoardSceneProps>(({
                 shuffleStaggerTileCount={shuffleStaggerTileCount}
                 textureRevision={textureRevision}
                 tileBezelRows={tileBezelRows}
+                programKeeperRow={programKeeperRow}
                 tileFieldParallaxEnabled={tileFieldParallaxEnabled}
             />
         </>
