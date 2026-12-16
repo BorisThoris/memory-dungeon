@@ -137,3 +137,35 @@ describe('the variety pass achievements are earned in whole soak runs', () => {
         expect(warden, "no day's counted attempt reached the Warden").not.toBeNull();
     }, censusTimeout(300_000));
 });
+
+/*
+ * The mastery pass (2026-12-16, `docs/product/ACHIEVEMENTS_MASTERY_2026-12-16.md`): each of the ten earned by the careful
+ * player in a whole soak run. One walk over the seeds, stopping once all ten are seen. Measured 2026-12-16 (40 seeds, 60
+ * floors): the Keeper clean on 14, the Cartographer clean on 2, the Warden clean on 4, a chain of thirty on 6, three
+ * mutators clean on 7, fifteen under par on 8, a whole Zone of four on 1 (seed index 2), a confluence clean on 9, a
+ * realm ten deep on 4 and a hundred gold from one clear on 6. All ten were seen by seed index 17.
+ */
+describe('the mastery pass achievements are earned in whole soak runs', () => {
+    const MASTERY: readonly AchievementId[] = [
+        'ACH_KEEPER_NO_MISS',
+        'ACH_CARTOGRAPHER_NO_MISS',
+        'ACH_WARDEN_NO_MISS',
+        'ACH_CHAIN_THIRTY',
+        'ACH_THREE_MUTATORS_NO_MISS',
+        'ACH_PAR_FIFTEEN_UNDER',
+        'ACH_ZONE_FOUR_PERFECT',
+        'ACH_CONFLUENCE_NO_MISS',
+        'ACH_REALM_DEPTH_TEN',
+        'ACH_FLOOR_GOLD_HUNDRED'
+    ];
+
+    it('the careful player earns every one of the ten within the budget', () => {
+        const seen = new Map<AchievementId, number>();
+        for (let index = 0; index < 60 && seen.size < MASTERY.length; index += 1) {
+            const seed = 9_101 + index * 104_729;
+            const earned = playEarning(seed, { player: SOAK_PLAYERS.careful, playerName: 'careful', maxFloors: 60 });
+            for (const id of MASTERY) if (earned.unlocked.has(id) && !seen.has(id)) seen.set(id, seed);
+        }
+        expect(MASTERY.filter((id) => !seen.has(id)), 'mastery achievements no careful run earned').toEqual([]);
+    }, censusTimeout(600_000));
+});

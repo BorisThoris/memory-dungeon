@@ -40,7 +40,7 @@ Counts a player can actually reach, not counts declared somewhere:
 | Modes | 1 | Classic Run; Pass and Play is a shared game of the same rules on one device |
 | Mutators | 13 | `MUTATOR_IDS`; the endless cycle is 12 floors |
 | Floor archetypes | 17 | `FLOOR_ARCHETYPE_IDS` |
-| Achievements | 39 | `ACHIEVEMENT_IDS` |
+| Achievements | 49 | `ACHIEVEMENT_IDS` |
 
 ## Dependency advisories
 

@@ -2,11 +2,12 @@ import { expect, test } from '@playwright/test';
 import { buildVisualSaveJson, gotoWithSave, mainMenuPlayButton } from './visualScreenHelpers';
 
 /**
- * The achievements in the Collection with all 39 (eight added 2026-12-12, `docs/product/ACHIEVEMENTS_VARIETY_2026-12-12.md`):
+ * The achievements in the Collection with all 49 (eight added 2026-12-12, `docs/product/ACHIEVEMENTS_VARIETY_2026-12-12.md`;
+ * ten 2026-12-16, `docs/product/ACHIEVEMENTS_MASTERY_2026-12-16.md`):
  * the tally counts them, every page of the grid shows whole cards inside the window, and the pager reaches the last one.
  * At desktop and phone sizes; screenshots of every page in `test-results/achievements-collection/`.
  */
-const EARNED = ['ACH_FIRST_CLEAR', 'ACH_LEVEL_FIVE', 'ACH_KIT_KEEPER', 'ACH_DAILY_CLEAR', 'ACH_FULL_HANDS', 'ACH_PENDULUM_FULL'];
+const EARNED = ['ACH_FIRST_CLEAR', 'ACH_LEVEL_FIVE', 'ACH_KIT_KEEPER', 'ACH_DAILY_CLEAR', 'ACH_FULL_HANDS', 'ACH_PENDULUM_FULL', 'ACH_WARDEN_NO_MISS', 'ACH_ZONE_FOUR_PERFECT'];
 
 const saveWithEarned = (): string => {
     const save = JSON.parse(buildVisualSaveJson(true)) as { achievements: Record<string, boolean> };
@@ -30,7 +31,7 @@ for (const viewport of [
         await expect(mainMenuPlayButton(page)).toBeVisible({ timeout: 120_000 });
         await page.getByRole('button', { name: /^collection$/i }).click();
         await expect(page.getByTestId('collection-screen')).toBeVisible();
-        await expect(page.getByTestId('collection-tab-achievements')).toContainText(`${EARNED.length}/39`);
+        await expect(page.getByTestId('collection-tab-achievements')).toContainText(`${EARNED.length}/49`);
 
         const seen = new Set<string>();
         for (let pageIndex = 0; pageIndex < 40; pageIndex += 1) {
@@ -48,8 +49,9 @@ for (const viewport of [
             if ((await next.count()) === 0 || (await next.isDisabled())) break;
             await next.click();
         }
-        expect(seen.size).toBe(39);
-        for (const title of ['Packed for the Halls', 'Every Satchel', "Today's Mark", "The Day's Warden", 'Barred Path', 'Full Hands', 'Three Voices', 'Fourth Swing']) {
+        expect(seen.size).toBe(49);
+        for (const title of ['Packed for the Halls', 'Every Satchel', "Today's Mark", "The Day's Warden", 'Barred Path', 'Full Hands', 'Three Voices', 'Fourth Swing',
+            'Clean Halls', 'True Chart', 'Unblinking', 'Thirty Links', 'Unshaken', 'Fifteen Under', 'Whole Zone', 'Two Skies', 'Ten Deep', 'Hundredfold Clear']) {
             expect(seen.has(title), title).toBe(true);
         }
         expect(errors).toEqual([]);

@@ -43,8 +43,18 @@ Steamworks > Application > Stats & Achievements > Achievements. One row each, pl
 | ACH_FULL_HANDS | Full Hands | Hold four relics at once. |
 | ACH_RELIC_CHORUS | Three Voices | Have three different relics trigger on one floor. |
 | ACH_PENDULUM_FULL | Fourth Swing | Have the Pendulum light a partner four times on one floor. |
+| ACH_KEEPER_NO_MISS | Clean Halls | Clear the Keeper of Halls’ floor without a miss. |
+| ACH_CARTOGRAPHER_NO_MISS | True Chart | Clear the Cartographer’s floor without a miss. |
+| ACH_WARDEN_NO_MISS | Unblinking | Fell the Warden without a miss on its floor. |
+| ACH_CHAIN_THIRTY | Thirty Links | Build a chain of thirty matches in one run. |
+| ACH_THREE_MUTATORS_NO_MISS | Unshaken | Clear a floor with three mutators live, without a miss. |
+| ACH_PAR_FIFTEEN_UNDER | Fifteen Under | Clear a floor fifteen turns under its par. |
+| ACH_ZONE_FOUR_PERFECT | Whole Zone | Ignite a Zone of four pairs or more and match every pair in it. |
+| ACH_CONFLUENCE_NO_MISS | Two Skies | Clear a confluence of two realms without a miss. |
+| ACH_REALM_DEPTH_TEN | Ten Deep | Go ten deep into one realm: depth X on its door. |
+| ACH_FLOOR_GOLD_HUNDRED | Hundredfold Clear | Earn 100 gold or more from one floor clear. |
 
-39 achievements. Every one the game can award is listed; an API name
+49 achievements. Every one the game can award is listed; an API name
 missing from the dashboard makes that unlock fail at the Steam boundary.
 
 Icons: `<API Name>_ACHIEVED.jpg` and `<API Name>_UNACHIEVED.jpg`, 256x256 (Steam's bulk-upload names; see the script's docstring).

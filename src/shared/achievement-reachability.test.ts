@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { type AchievementId } from './contracts';
+import { type AchievementId, type FloorArchetypeId, type MutatorId } from './contracts';
 import {
     mergeStartingKitCleared,
     RELIC_CHORUS_RELICS,
@@ -8,8 +8,15 @@ import {
     DEPTH_ACHIEVEMENTS,
     evaluateAchievementUnlocks,
     REACH_FLOORS,
-    RUNS_FINISHED_THRESHOLDS
+    RUNS_FINISHED_THRESHOLDS,
+    CHAIN_MASTERY_LINKS,
+    FLOOR_GOLD_MASTERY,
+    MUTATORS_ON_A_CLEAN_FLOOR,
+    PERFECT_ZONE_PAIRS,
+    REALM_DEPTH_MASTERY,
+    TURNS_UNDER_PAR
 } from './achievements';
+import { ZONE_PAIRS_AT_LEGENDARY, ZONE_PAIRS_CAP } from './zone-rules';
 import { resolveChunkBreak } from './chunk-break-rules';
 import { descendIntoEndless } from './warden-rules';
 import { createPlayablePathFixture } from './playable-path-fixtures';
@@ -57,7 +64,7 @@ describe('achievement thresholds against real content', () => {
         // reachable — and that removing what earns one means removing the id, which is why the
         // four mode-tied marks went with their modes (docs/REMOVED_MODES.md).
         const known: AchievementId[] = [...ACHIEVEMENT_IDS];
-        expect(known).toHaveLength(39);
+        expect(known).toHaveLength(49);
         expect(CLASSIC_DESCENT_RULES).toBeGreaterThan(0);
     });
 
@@ -241,5 +248,122 @@ describe('the variety pass achievements', () => {
         expect(evaluateAchievementUnlocks(withFastDescent(everything), save)).toEqual([]);
         expect(evaluateAchievementUnlocks({ ...everything, achievementsEnabled: false }, save)).toEqual([]);
         expect(createNewRun(0, { practiceMode: true }).achievementsEnabled).toBe(false);
+    });
+});
+
+/*
+ * The mastery pass (2026-12-16, `docs/product/ACHIEVEMENTS_MASTERY_2026-12-16.md`): what each bar reads, that a floor's
+ * own result is read only on that floor, and what never earns it. That each is earned in play is shown in whole soak runs
+ * (`achievement-variety-soak.test.ts`, a census file).
+ */
+describe('the mastery pass achievements', () => {
+    const save = createDefaultSaveData();
+    const base = () => ({ ...createNewRun(0, { gameMode: 'endless', runSeed: 7 }), achievementsEnabled: true });
+    /** A run standing on the floor it just cleared, with that floor's result. */
+    const clearedFloor = (
+        options: { archetype?: FloorArchetypeId | null; mistakes?: number; par?: number; turns?: number; gold?: number } = {},
+        extra: Partial<ReturnType<typeof createNewRun>> = {}
+    ): ReturnType<typeof createNewRun> => {
+        const board = { ...makeBoard([makeTile('A1', 'A', 'A'), makeTile('A2', 'A', 'A')], { level: 12, floorArchetypeId: options.archetype ?? null }) };
+        return {
+            ...base(),
+            status: 'levelComplete' as const,
+            board,
+            lastLevelResult: {
+                level: 12,
+                scoreGained: 0,
+                rating: 'S' as const,
+                perfect: (options.mistakes ?? 0) === 0,
+                mistakes: options.mistakes ?? 0,
+                parTurns: options.par ?? 20,
+                turnsTaken: options.turns ?? 20,
+                goldEarned: options.gold ?? 0
+            },
+            ...extra
+        };
+    };
+    const earns = (run: ReturnType<typeof createNewRun>, id: AchievementId): boolean => evaluateAchievementUnlocks(run, save).includes(id);
+
+    it('asks each boss floor cleared without a miss, and only on that floor', () => {
+        const bosses = [
+            ['keeper_hall', 'ACH_KEEPER_NO_MISS'],
+            ['cartographer_hall', 'ACH_CARTOGRAPHER_NO_MISS'],
+            ['warden_hall', 'ACH_WARDEN_NO_MISS']
+        ] as const;
+        for (const [archetype, id] of bosses) {
+            expect(earns(clearedFloor({ archetype }), id), id).toBe(true);
+            expect(earns(clearedFloor({ archetype, mistakes: 1 }), id), `${id} with a miss`).toBe(false);
+            expect(earns(clearedFloor({ archetype: null }), id), `${id} on a plain floor`).toBe(false);
+            // Still playing the boss floor: nothing is cleared yet. Descended past it: the result names the floor before.
+            expect(earns({ ...clearedFloor({ archetype }), status: 'playing' }, id), `${id} mid-floor`).toBe(false);
+            const descended = clearedFloor({ archetype });
+            expect(earns({ ...descended, board: { ...descended.board!, level: 13 } }, id), `${id} after the descent`).toBe(false);
+        }
+    });
+
+    it('asks three mutators and a confluence weathered without a miss', () => {
+        const mutators: MutatorId[] = ['magpie_thief', 'skittish_cards', 'lantern_light'];
+        expect(mutators).toHaveLength(MUTATORS_ON_A_CLEAN_FLOOR);
+        expect(earns(clearedFloor({}, { activeMutators: mutators }), 'ACH_THREE_MUTATORS_NO_MISS')).toBe(true);
+        expect(earns(clearedFloor({}, { activeMutators: mutators.slice(0, 2) }), 'ACH_THREE_MUTATORS_NO_MISS')).toBe(false);
+        expect(earns(clearedFloor({ mistakes: 2 }, { activeMutators: mutators }), 'ACH_THREE_MUTATORS_NO_MISS')).toBe(false);
+        expect(earns(clearedFloor({}, { realmId: 'ember', realmSecondaryId: 'tide' }), 'ACH_CONFLUENCE_NO_MISS')).toBe(true);
+        expect(earns(clearedFloor({}, { realmId: 'ember', realmSecondaryId: null }), 'ACH_CONFLUENCE_NO_MISS')).toBe(false);
+        expect(earns(clearedFloor({ mistakes: 1 }, { realmId: 'ember', realmSecondaryId: 'tide' }), 'ACH_CONFLUENCE_NO_MISS')).toBe(false);
+    });
+
+    it('asks par beaten by fifteen turns and a hundred gold from the floor just cleared', () => {
+        expect(earns(clearedFloor({ par: 30, turns: 30 - TURNS_UNDER_PAR }), 'ACH_PAR_FIFTEEN_UNDER')).toBe(true);
+        expect(earns(clearedFloor({ par: 30, turns: 31 - TURNS_UNDER_PAR }), 'ACH_PAR_FIFTEEN_UNDER')).toBe(false);
+        expect(earns(clearedFloor({ gold: FLOOR_GOLD_MASTERY }), 'ACH_FLOOR_GOLD_HUNDRED')).toBe(true);
+        expect(earns(clearedFloor({ gold: FLOOR_GOLD_MASTERY - 1 }), 'ACH_FLOOR_GOLD_HUNDRED')).toBe(false);
+        // Misses do not take these away: beating par and the gold are their own measure.
+        expect(earns(clearedFloor({ mistakes: 3, par: 40, turns: 20 }), 'ACH_PAR_FIFTEEN_UNDER')).toBe(true);
+    });
+
+    it('asks a chain of thirty, a whole Legendary Zone and a realm ten deep', () => {
+        expect(earns({ ...base(), bestChainThisRun: CHAIN_MASTERY_LINKS - 1 }, 'ACH_CHAIN_THIRTY')).toBe(false);
+        expect(earns({ ...base(), bestChainThisRun: CHAIN_MASTERY_LINKS }, 'ACH_CHAIN_THIRTY')).toBe(true);
+        expect(earns({ ...base(), bestChainThisFloor: CHAIN_MASTERY_LINKS }, 'ACH_CHAIN_THIRTY')).toBe(true);
+        // A Zone of four is what a Legendary combo ignites, and no Zone is bigger than the cap.
+        expect(PERFECT_ZONE_PAIRS).toBe(ZONE_PAIRS_AT_LEGENDARY);
+        expect(PERFECT_ZONE_PAIRS).toBeLessThanOrEqual(ZONE_PAIRS_CAP);
+        const zone = (pairs: number, matched: number, missed: number) => ({ ...base(), lastZone: { key: 'zone:7:3:0', pairs, matched, missed, bonus: 0 } });
+        expect(earns(zone(4, 4, 0), 'ACH_ZONE_FOUR_PERFECT')).toBe(true);
+        expect(earns(zone(3, 3, 0), 'ACH_ZONE_FOUR_PERFECT')).toBe(false);
+        expect(earns(zone(5, 4, 0), 'ACH_ZONE_FOUR_PERFECT')).toBe(false);
+        expect(earns(zone(4, 3, 1), 'ACH_ZONE_FOUR_PERFECT')).toBe(false);
+        expect(earns({ ...base(), realmAttunement: { frost: REALM_DEPTH_MASTERY - 1, ember: 4 } }, 'ACH_REALM_DEPTH_TEN')).toBe(false);
+        expect(earns({ ...base(), realmAttunement: { frost: REALM_DEPTH_MASTERY } }, 'ACH_REALM_DEPTH_TEN')).toBe(true);
+    });
+
+    it('earns none of them on the test pace, a practice run or with achievements off', () => {
+        const everything = clearedFloor(
+            { archetype: 'warden_hall', par: 40, turns: 10, gold: 200 },
+            {
+                activeMutators: ['magpie_thief', 'skittish_cards', 'lantern_light'],
+                realmId: 'ember',
+                realmSecondaryId: 'tide',
+                bestChainThisRun: 40,
+                lastZone: { key: 'zone:7:3:0', pairs: 5, matched: 5, missed: 0, bonus: 0 },
+                realmAttunement: { grove: 12 }
+            }
+        );
+        const mastery: AchievementId[] = [
+            'ACH_WARDEN_NO_MISS',
+            'ACH_CHAIN_THIRTY',
+            'ACH_THREE_MUTATORS_NO_MISS',
+            'ACH_PAR_FIFTEEN_UNDER',
+            'ACH_ZONE_FOUR_PERFECT',
+            'ACH_CONFLUENCE_NO_MISS',
+            'ACH_REALM_DEPTH_TEN',
+            'ACH_FLOOR_GOLD_HUNDRED'
+        ];
+        expect(evaluateAchievementUnlocks(everything, save)).toEqual(expect.arrayContaining(mastery));
+        expect(evaluateAchievementUnlocks(withFastDescent(everything), save)).toEqual([]);
+        expect(evaluateAchievementUnlocks({ ...everything, achievementsEnabled: false }, save)).toEqual([]);
+        // Once held, none is announced again.
+        const held = { ...save, achievements: { ...save.achievements, ...Object.fromEntries(mastery.map((id) => [id, true])) } };
+        expect(evaluateAchievementUnlocks(everything, held).filter((id) => mastery.includes(id))).toEqual([]);
     });
 });

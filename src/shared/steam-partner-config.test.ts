@@ -16,7 +16,7 @@ import { createNewRun } from './game-core';
 import { buildRichPresence, richPresencePairs } from './rich-presence';
 import { RICH_PRESENCE_TOKEN_TEXT } from './steam-rich-presence-tokens';
 import { STEAM_ACHIEVEMENT_API_NAME } from './steam-achievement-api-names';
-import type { AchievementId, GameMode, RunState, SaveData } from './contracts';
+import { MUTATOR_IDS, type AchievementId, type GameMode, type RunState, type SaveData } from './contracts';
 
 const GAME_MODES: GameMode[] = ['endless'];
 
@@ -147,6 +147,18 @@ const runsFinished: Probe = (n) => ({ run: createNewRun(0), save: withPlayerStat
 const wardenAtDepth: Probe = (n) => onRun({ ...createNewRun(0), wardenOutcome: 'cleared', depth: n });
 const endlessFloor: Probe = (n) => onRun(withStats({ highestLevel: n }, { gameMode: 'endless' }));
 const score: Probe = (n) => onRun(withStats({ totalScore: n }));
+/** A run standing on the floor it has just cleared, without a miss (the mastery pass's floor rules). */
+const clearedFloor = (result: Partial<NonNullable<RunState['lastLevelResult']>>, run: Partial<RunState> = {}): RunState => {
+    const base = createNewRun(0);
+    const board = { level: 12, pairCount: 1, columns: 2, rows: 1, tiles: [], floorArchetypeId: null } as unknown as NonNullable<RunState['board']>;
+    return {
+        ...base,
+        ...run,
+        status: 'levelComplete',
+        board,
+        lastLevelResult: { level: 12, scoreGained: 0, rating: 'S', perfect: true, mistakes: 0, ...result }
+    };
+};
 const NUMBERED_RULE_PROBES: Partial<Record<AchievementId, Probe>> = {
     ACH_LEVEL_FIVE: (n) => onRun(withStats({ highestLevel: n })),
     ACH_SCORE_THOUSAND: score,
@@ -164,7 +176,14 @@ const NUMBERED_RULE_PROBES: Partial<Record<AchievementId, Probe>> = {
     ACH_DEPTH_FIVE: wardenAtDepth,
     ACH_DEPTH_TEN: wardenAtDepth,
     ACH_DEPTH_FIFTEEN: wardenAtDepth,
-    ACH_DEPTH_TWENTY: wardenAtDepth
+    ACH_DEPTH_TWENTY: wardenAtDepth,
+    // The mastery pass (2026-12-16).
+    ACH_CHAIN_THIRTY: (n) => onRun({ ...createNewRun(0), bestChainThisRun: n }),
+    ACH_THREE_MUTATORS_NO_MISS: (n) => onRun(clearedFloor({}, { activeMutators: MUTATOR_IDS.slice(0, n) })),
+    ACH_PAR_FIFTEEN_UNDER: (n) => onRun(clearedFloor({ parTurns: 40, turnsTaken: 40 - n })),
+    ACH_ZONE_FOUR_PERFECT: (n) => onRun({ ...createNewRun(0), lastZone: { key: 'zone:0:1:0', pairs: n, matched: n, missed: 0, bonus: 0 } }),
+    ACH_REALM_DEPTH_TEN: (n) => onRun({ ...createNewRun(0), realmAttunement: { frost: n } }),
+    ACH_FLOOR_GOLD_HUNDRED: (n) => onRun(clearedFloor({ goldEarned: n }))
 };
 
 describe('the Steam achievement API names (SR-B1)', () => {
