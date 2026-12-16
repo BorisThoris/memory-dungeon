@@ -31,6 +31,8 @@ export class ThreeRenderer {
         tex.flipY = false; tex.generateMipmaps = false; tex.minFilter = THREE.LinearFilter;
         const cardGeo = new THREE.InstancedBufferGeometry();
         cardGeo.setAttribute('a_quad', quad);
+        // three takes a non-indexed draw's vertex count from `position`; the shaders never read it.
+        cardGeo.setAttribute('position', quad);
         this.cardAttrs = new THREE.InstancedInterleavedBuffer(new Float32Array(N * CARD_FLOATS), CARD_FLOATS, 1);
         this.cardAttrs.setUsage(THREE.DynamicDrawUsage);
         cardGeo.setAttribute('a_i0', new THREE.InterleavedBufferAttribute(this.cardAttrs, 4, 0));
@@ -46,6 +48,7 @@ export class ThreeRenderer {
 
         this.partGeo = new THREE.InstancedBufferGeometry();
         this.partGeo.setAttribute('a_quad', quad);
+        this.partGeo.setAttribute('position', quad);
         this.partAttrs = new THREE.InstancedInterleavedBuffer(new Float32Array(MAX_PARTICLES * PARTICLE_FLOATS), PARTICLE_FLOATS, 1);
         this.partAttrs.setUsage(THREE.DynamicDrawUsage);
         this.partGeo.setAttribute('a_p', new THREE.InterleavedBufferAttribute(this.partAttrs, 4, 0));
