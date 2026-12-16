@@ -319,6 +319,13 @@ const TileBoardScene = forwardRef<TileBoardSceneHandle, TileBoardSceneProps>(({
             // Shaders still compile on first use.
         }
     }, [board, camera, faceHeight, gl, graphicsQuality, scene]);
+    // Performance study seam (`dev/perfSeam.ts`): the board's renderer and scene, for finding which
+    // programs play links. Only in a build made with VITE_PERF_SEAM=1.
+    useLayoutEffect(() => {
+        if (import.meta.env.VITE_PERF_SEAM === '1') {
+            (window as unknown as { __memoryDungeonBoardGl?: unknown }).__memoryDungeonBoardGl = { gl, scene };
+        }
+    }, [gl, scene]);
     /*
      * The NEXT floor, during this one's clear: the board it will deal is already decided
      * (`advanceToNextLevel` is a pure step from the clear), so its faces are drawn and uploaded a

@@ -14,12 +14,16 @@ import { writeFileSync } from 'node:fs';
 import { loadavg } from 'node:os';
 import { bucketProfile } from './profileBuckets.mjs';
 import { launchGpuChromium, sampleFrames, webglRenderer } from './gpuBrowser.mjs';
+import { installShaderTrace, setShaderPhase, takeShaderTrace } from './shaderTrace.mjs';
 
 const GAME_URL = process.env.GAME_URL ?? 'http://127.0.0.1:5377';
 const SPIKE_URL = process.env.SPIKE_URL ?? 'http://127.0.0.1:5378';
 const RUNS = Number(process.env.RUNS ?? 2);
 const PHASE_MS = Number(process.env.PHASE_MS ?? 5000);
 const OUT = process.env.OUT ?? 'perf-results.json';
+const GAME_DIST = process.env.GAME_DIST ?? 'dist-e2e-perf';
+/** Which programs each phase links and first reads (shaderTrace.mjs); SHADER_TRACE=0 turns it off. */
+const SHADER_TRACE = process.env.SHADER_TRACE !== '0';
 const TARGETS = (process.env.TARGETS ?? 'game,wasm,ts,three').split(',');
 /** Floors whose boards hold about 16, 64, 256, 1024 and 4096 pairs (pair-curve.ts, seed 4242). */
 const LEVELS = (process.env.LEVELS ?? '16,103,163,222,282').split(',').map(Number);
@@ -112,6 +116,7 @@ const measureGame = async (browser, runIndex) => {
     const errors = [];
     page.on('pageerror', (e) => errors.push(String(e).slice(0, 200)));
     await seedStorage(page);
+    if (SHADER_TRACE) await installShaderTrace(page);
     await page.goto(GAME_URL, { waitUntil: 'domcontentloaded', timeout: 180_000 });
     await page.waitForFunction(() => !!window.__memoryDungeonPerf, null, { timeout: 180_000 });
     // Let the boot finish (the menu's Play enabled) so the first board is not measured during the boot's preload.
@@ -126,7 +131,10 @@ const measureGame = async (browser, runIndex) => {
     const rows = [];
     for (const level of LEVELS) {
         const row = { target: 'game', run: runIndex, level };
+        const tag = `L${level}-${rows.filter((r) => r.level === level).length + 1}`;
+        const phase = (name) => (SHADER_TRACE ? setShaderPhase(page, `${tag}:${name}`) : undefined);
         try {
+            await phase('mount');
             const built = level === 0
                 ? await page.evaluate(() => window.__memoryDungeonPerf.loadCascadeClump())
                 : await page.evaluate((l) => window.__memoryDungeonPerf.loadLevel(l), level);
@@ -137,15 +145,16 @@ const measureGame = async (browser, runIndex) => {
             row.quality = await page.evaluate(() => window.__memoryDungeonPerf.store.getState().settings.graphicsQuality);
             const profileIdle = runIndex === 1 && process.env.PROFILE_IDLE === '1' && PROFILE_LEVELS.includes(level);
             if (profileIdle) { await cdp.send('Profiler.enable'); await cdp.send('Profiler.setSamplingInterval', { interval: 200 }); await cdp.send('Profiler.start'); }
+            await phase('idle');
             row.idle = { ...(await sampleFrames(page, PHASE_MS)), load: load() };
             if (profileIdle) {
                 const { profile: p } = await cdp.send('Profiler.stop');
                 row.idleProfile = bucketProfile(p);
                 writeFileSync(`${OUT.replace(/\.json$/, '')}-game-L${level}-${rows.filter((r) => r.level === level).length + 1}-idle.cpuprofile`, JSON.stringify(p));
             }
-            const tag = `L${level}-${rows.filter((r) => r.level === level).length + 1}`;
             const profileFlips = runIndex === 1 && process.env.PROFILE_FLIPS === '1' && PROFILE_LEVELS.includes(level) && level !== 0;
             if (profileFlips) { await cdp.send('Profiler.enable'); await cdp.send('Profiler.setSamplingInterval', { interval: 200 }); await cdp.send('Profiler.start'); }
+            await phase('flips');
             if (level !== 0) await startDriver(page, 'miss');
             row.flips = level === 0 ? null : { ...(await sampleFrames(page, PHASE_MS)), load: load(), driver: await stopDriver(page) };
             if (profileFlips) {
@@ -153,9 +162,11 @@ const measureGame = async (browser, runIndex) => {
                 row.flipsProfile = bucketProfile(p);
                 writeFileSync(`${OUT.replace(/\.json$/, '')}-game-${tag}-flips.cpuprofile`, JSON.stringify(p));
             }
+            await phase('between');
             await page.waitForTimeout(1500);
             const profile = runIndex === 1 && PROFILE_LEVELS.includes(level);
             if (profile) { await cdp.send('Profiler.enable'); await cdp.send('Profiler.setSamplingInterval', { interval: 200 }); await cdp.send('Profiler.start'); }
+            await phase('cascade');
             await startDriver(page, level === 0 ? 'ordered' : 'match');
             row.cascade = { ...(await sampleFrames(page, PHASE_MS)), load: load(), driver: await stopDriver(page) };
             if (profile) {
@@ -163,6 +174,8 @@ const measureGame = async (browser, runIndex) => {
                 row.cascadeProfile = bucketProfile(p);
                 writeFileSync(`${OUT.replace(/\.json$/, '')}-game-${tag}.cpuprofile`, JSON.stringify(p));
             }
+            await phase('after');
+            if (SHADER_TRACE) row.shaders = await takeShaderTrace(page, GAME_DIST, tag);
             row.memory = await heap(cdp);
             row.remaining = await page.evaluate(() => window.__memoryDungeonPerf.store.getState().run?.board?.tiles.filter((t) => t.state === 'hidden').length);
             await page.screenshot({ path: `${OUT.replace(/\.json$/, '')}-game-L${level}-r${runIndex}.png` });
