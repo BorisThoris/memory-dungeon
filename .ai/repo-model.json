@@ -3,13 +3,13 @@
   "generator": "scripts/ai-repo-model.mjs",
   "repository": {
     "name": "memory-dungeon",
-    "trackedFileCount": 4017,
-    "codeFileCount": 1716,
-    "exportedSymbolCount": 5632,
+    "trackedFileCount": 4022,
+    "codeFileCount": 1720,
+    "exportedSymbolCount": 5652,
     "contentItemCount": 16,
     "mechanicCount": 117,
     "stateFieldCount": 188,
-    "relationshipCount": 16235
+    "relationshipCount": 16295
   },
   "inventory": [
     {
@@ -2722,7 +2722,7 @@
       "path": "docs/system-diagrams/README.md",
       "category": "documentation",
       "bytes": 33564,
-      "sha256": "1d1846ab1cace0fb156c84bc593cf38e243728045ee4a2dbf1a736a9f7792c98"
+      "sha256": "b1b3b76603a485969b1d5142925b91af0a2ca0958dc7eaf6ff959768d59b7c44"
     },
     {
       "path": "docs/THESIS_THE_ADDICTIVE_LOOP.md",
@@ -13359,8 +13359,8 @@
     {
       "path": "src/renderer/components/cardStatusPaint.ts",
       "category": "source",
-      "bytes": 9795,
-      "sha256": "e8eefb7b404a84eb1941c41e9f2951c2a603aa39de3a0688b7c3b1929d8c968b"
+      "bytes": 10039,
+      "sha256": "d7da205133d1975d21daff90d7d5b67d5a9b3377cc0640b3eb7d8795f6610413"
     },
     {
       "path": "src/renderer/components/CathedralScene.test.tsx",
@@ -13383,8 +13383,8 @@
     {
       "path": "src/renderer/components/ChooseYourPathScreen.module.css",
       "category": "source",
-      "bytes": 36757,
-      "sha256": "4ddfa77502583b5e4d1086ac9bad557cacfa652aae6bf3d8468bb00365686a79"
+      "bytes": 37506,
+      "sha256": "784506d0b3a32cd91470f5824a81396920387b15ed9bfd8f14a61adc7cef3dd3"
     },
     {
       "path": "src/renderer/components/ChooseYourPathScreen.test.tsx",
@@ -13395,14 +13395,14 @@
     {
       "path": "src/renderer/components/ChooseYourPathScreen.tsx",
       "category": "source",
-      "bytes": 51455,
-      "sha256": "045731cb7221c1fe778e5b376e594393fa36f2b6992a6903fb2dbc445085a48f"
+      "bytes": 52330,
+      "sha256": "97263bd6b9bfc6ac5ce27e3f7f2d359408302eb63c264aa3d6bebc9bd77ed1e5"
     },
     {
       "path": "src/renderer/components/CodexScreen.module.css",
       "category": "source",
-      "bytes": 3983,
-      "sha256": "ed8567bf0560071165180ec9a9b0d73ba20b60ba5ee470c7483437aeb793e7d1"
+      "bytes": 4225,
+      "sha256": "54c9649960241e3f761b96b75259a575f4b57d52eb7f19bbac9f70a3621fadf1"
     },
     {
       "path": "src/renderer/components/CodexScreen.test.tsx",
@@ -13413,8 +13413,8 @@
     {
       "path": "src/renderer/components/CodexScreen.tsx",
       "category": "source",
-      "bytes": 13247,
-      "sha256": "f7c5dd8edaa9e7799fa88498277405a5224038004ff573431615b4e5634ba478"
+      "bytes": 13425,
+      "sha256": "a7b3178ee4de2a728cfa4d7cba1684be15e36072e13d01387e595d65cb2f62ad"
     },
     {
       "path": "src/renderer/components/codexScreenModel.test.ts",
@@ -13455,8 +13455,8 @@
     {
       "path": "src/renderer/components/ColossusCard.tsx",
       "category": "source",
-      "bytes": 5357,
-      "sha256": "083f19f6744e30a9de42bc2da80aea951d9812a4ac7c0755815d3f946ddc496a"
+      "bytes": 5422,
+      "sha256": "4e136a394592f628dbb8dd575c769047206e605f5c6d3e2627e9a32cc101bf5d"
     },
     {
       "path": "src/renderer/components/ColossusStone.tsx",
@@ -13551,8 +13551,8 @@
     {
       "path": "src/renderer/components/ElementCardBack.tsx",
       "category": "source",
-      "bytes": 8553,
-      "sha256": "ab7b77463d2bdad635b2de6d70e40ab816648c81313e559c7dcd33e30d843c0b"
+      "bytes": 8799,
+      "sha256": "ec13ac014957fe6fc84b84bacbd40a87f1cece4f98bc8b853d60232e46aa0de6"
     },
     {
       "path": "src/renderer/components/elementCardBackPalette.ts",
@@ -13581,8 +13581,8 @@
     {
       "path": "src/renderer/components/ElementCastGuide.tsx",
       "category": "source",
-      "bytes": 5199,
-      "sha256": "68edf7a5ea4a7aa57da577410fe1e91b63c7098462dc5f6cea05ac5ad616afcd"
+      "bytes": 5204,
+      "sha256": "4eb830b8de00ae5feef2631918e4c5a9b47c2a348042b64898d607c387f93bb5"
     },
     {
       "path": "src/renderer/components/elementCastParticles.test.ts",
@@ -13617,8 +13617,8 @@
     {
       "path": "src/renderer/components/ElementResonanceStrip.tsx",
       "category": "source",
-      "bytes": 4065,
-      "sha256": "4fe75393bcffa22194369c7e82361483ab6ea0387e210ffa43edc39c44a41e30"
+      "bytes": 4115,
+      "sha256": "895d9a4a3d9b7b44a97af801d04d2e6666fabf9a3c71ad4b4c923face1c825af"
     },
     {
       "path": "src/renderer/components/elementScene.test.ts",
@@ -13671,8 +13671,8 @@
     {
       "path": "src/renderer/components/EvolutionGlyph.tsx",
       "category": "source",
-      "bytes": 1809,
-      "sha256": "c40097a70501ba726d8bda1b0856907d2876a2c0caddf8f34b4c3c61abfd2fe2"
+      "bytes": 726,
+      "sha256": "8c3c15d34340219d5e8ad8c8ee1dd7be6f0c2c67d1d374abb3536dd9890dd236"
     },
     {
       "path": "src/renderer/components/feedbackBeatPipCssCoverage.test.ts",
@@ -13743,8 +13743,8 @@
     {
       "path": "src/renderer/components/FloorJourney.tsx",
       "category": "source",
-      "bytes": 3383,
-      "sha256": "b948d7cd34d899b73567fa43a38f9abef088820033afcebc4f1e89383bcf35d8"
+      "bytes": 3401,
+      "sha256": "05dfd1b882da4578968546f0e2375327e801b827468f7e7b0359d6d9062e8a1a"
     },
     {
       "path": "src/renderer/components/FloorResident.module.css",
@@ -13773,8 +13773,8 @@
     {
       "path": "src/renderer/components/GameOverScreen.module.css",
       "category": "source",
-      "bytes": 8291,
-      "sha256": "75aef829f2b08bc27b7ff0c0eae7f88fcce779aa7fa0bcf35782363af305bf45"
+      "bytes": 8367,
+      "sha256": "be877e5971db32b9292f24678b390644e5d068478d6d036f66ce78ba6ba98887"
     },
     {
       "path": "src/renderer/components/GameOverScreen.test.tsx",
@@ -13785,8 +13785,8 @@
     {
       "path": "src/renderer/components/GameOverScreen.tsx",
       "category": "source",
-      "bytes": 32904,
-      "sha256": "459cdba4e038099a0b4b3eed3b0ca95284ca642f9adc4496d15ee7a6847160a6"
+      "bytes": 33043,
+      "sha256": "d24d98292dced9d7fba14109b8a92fed3b6c2e328d961efaa8e0bdeecaa42a77"
     },
     {
       "path": "src/renderer/components/GamepadGlyph.module.css",
@@ -13875,8 +13875,8 @@
     {
       "path": "src/renderer/components/GameScreen.tsx",
       "category": "source",
-      "bytes": 170668,
-      "sha256": "4429b2a9e2910d53871aec3429f36e9bad3e08230a00733333b962abac5173a7"
+      "bytes": 171213,
+      "sha256": "1425c2bcc9f10bf2397ba600f9d75657bfca32f7359d16cfb2b74b12c57c1f68"
     },
     {
       "path": "src/renderer/components/gameScreenFeedback.ts",
@@ -13977,8 +13977,8 @@
     {
       "path": "src/renderer/components/InventoryScreen.tsx",
       "category": "source",
-      "bytes": 22951,
-      "sha256": "878e4d20cde2e67b0b5ec40d0881088db909a5071baab1e266a8bd900c595417"
+      "bytes": 23082,
+      "sha256": "43d584495b57a01412b03c46fa1a596aa0dae59036a8c042a5f4b0e0aafbec94"
     },
     {
       "path": "src/renderer/components/inventoryScreenModel.test.ts",
@@ -14241,8 +14241,8 @@
     {
       "path": "src/renderer/components/OddCardLegend.tsx",
       "category": "source",
-      "bytes": 1733,
-      "sha256": "80e5b68ba8a7cf0c7e3456eb7585867c6db3a4d3206fdbe1849aafa11cb6f8bf"
+      "bytes": 1779,
+      "sha256": "947a3fe05c3968bb0d82e0396f7a42706c938d7ff5926074899bc867f9ce5631"
     },
     {
       "path": "src/renderer/components/OverlayModal.module.css",
@@ -14499,8 +14499,8 @@
     {
       "path": "src/renderer/components/RealmTravel.module.css",
       "category": "source",
-      "bytes": 7626,
-      "sha256": "8cd0aa3f5fa02e504fce20453de84905bee36adedd5c67fe7e8ab4e36031bf2b"
+      "bytes": 7716,
+      "sha256": "f1a1c6699c7c12af8c04f67246155db8ae7d525831a5d2468487635d1b6b5264"
     },
     {
       "path": "src/renderer/components/RealmTravel.test.tsx",
@@ -14511,8 +14511,8 @@
     {
       "path": "src/renderer/components/RealmTravel.tsx",
       "category": "source",
-      "bytes": 8464,
-      "sha256": "926198c036608272e68e77e3165b375ff7204b9a8f03709e53d46f37d50e803d"
+      "bytes": 8435,
+      "sha256": "6b5cbc719c78f73ba773a485af35aa47e73b8b0c90d12d2af80120ab7914d27f"
     },
     {
       "path": "src/renderer/components/relicPoolGlyphs.tsx",
@@ -14613,8 +14613,8 @@
     {
       "path": "src/renderer/components/RunShell.module.css",
       "category": "source",
-      "bytes": 69799,
-      "sha256": "ac681c33639717313ed101c19966a50daf728a984474b6baa8f982dbcd437380"
+      "bytes": 69949,
+      "sha256": "3e065d16a74f82011cb6ab9e92465c757aaf855a660f7494ed2c94eff6c3fd28"
     },
     {
       "path": "src/renderer/components/RunShell.test.tsx",
@@ -14625,8 +14625,8 @@
     {
       "path": "src/renderer/components/RunShell.tsx",
       "category": "source",
-      "bytes": 68527,
-      "sha256": "a1a008cfcde6dca0e24c75078a4095d4c51133faf7920e571136b3a71f9f4018"
+      "bytes": 69064,
+      "sha256": "b836fd68e9b15da372f7bfb9e13a46c4390d176e8ed9b287d7a1ba3ef55c5c64"
     },
     {
       "path": "src/renderer/components/RunShellFeaturedGoal.test.tsx",
@@ -15891,8 +15891,8 @@
     {
       "path": "src/renderer/components/TutorialHall.tsx",
       "category": "source",
-      "bytes": 11509,
-      "sha256": "f03b8cec84ecd9eccf552998e9febb60f70b281a9603a98b8a9d5c86b3aa2833"
+      "bytes": 11559,
+      "sha256": "7cd89c0c631ac5d6ef3e7f3934df957a9bd1130a97c1ea1506736e2fa019c774"
     },
     {
       "path": "src/renderer/components/tutorialHallContext.ts",
@@ -17867,6 +17867,36 @@
       "category": "source",
       "bytes": 1405,
       "sha256": "dfa09a458bae2febfd3d1890b13dad944230b6c638b1a17de044dd5e0cd98546"
+    },
+    {
+      "path": "src/renderer/ui/inkGlyphCanvas.ts",
+      "category": "source",
+      "bytes": 1760,
+      "sha256": "20185a66bcf93f3d88d2988743d131c53c80734d6d6bdeb04db38579cd64c39a"
+    },
+    {
+      "path": "src/renderer/ui/inkGlyphPaths.ts",
+      "category": "source",
+      "bytes": 16219,
+      "sha256": "e475e1c79adbc4dc3f04e83f1e8fddad678055e00e7b336309918033bd79670a"
+    },
+    {
+      "path": "src/renderer/ui/inkGlyphs.module.css",
+      "category": "source",
+      "bytes": 1517,
+      "sha256": "61ec16fa73bdd424b10b96576fcf4c57c623215404dc756f04ab2296be294b89"
+    },
+    {
+      "path": "src/renderer/ui/inkGlyphs.test.tsx",
+      "category": "test",
+      "bytes": 3894,
+      "sha256": "985de24e218f01f14efbd77731ae7f9aad0d7cc01e3d877626e507a4ebc83b9a"
+    },
+    {
+      "path": "src/renderer/ui/inkGlyphs.tsx",
+      "category": "source",
+      "bytes": 3834,
+      "sha256": "4cf137960323a1cdee6fbc79c815dbaf55d6e4ce9d26943fd9a01f2536a7b35c"
     },
     {
       "path": "src/renderer/ui/MetaFrame.module.css",
@@ -30821,9 +30851,11 @@
       "path": "src/renderer/components/cardStatusPaint.ts",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 190,
+      "lineCount": 194,
       "imports": [
         "file:src/renderer/components/realmTileMarkKey.ts",
+        "file:src/renderer/ui/inkGlyphCanvas.ts",
+        "file:src/renderer/ui/inkGlyphPaths.ts",
         "file:src/shared/tile-suit-rules.ts"
       ],
       "exports": [
@@ -30923,7 +30955,7 @@
       "path": "src/renderer/components/ChooseYourPathScreen.tsx",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 882,
+      "lineCount": 889,
       "imports": [
         "file:src/renderer/assets/ui/index.ts",
         "file:src/renderer/assets/ui/modeArt.ts",
@@ -30940,6 +30972,7 @@
         "file:src/renderer/hooks/useEscapeLeaves.ts",
         "file:src/renderer/hooks/useMediaQuery.ts",
         "file:src/renderer/store/useAppStore.ts",
+        "file:src/renderer/ui/inkGlyphs.tsx",
         "file:src/shared/challenge-progression.ts",
         "file:src/shared/classic-run-setup.ts",
         "file:src/shared/content-lock-state.ts",
@@ -30980,7 +31013,7 @@
       "path": "src/renderer/components/CodexScreen.tsx",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 283,
+      "lineCount": 284,
       "imports": [
         "file:src/renderer/audio/uiSfx.ts",
         "file:src/renderer/components/codexScreenModel.ts",
@@ -30989,6 +31022,7 @@
         "file:src/renderer/hooks/useViewportSize.ts",
         "file:src/renderer/store/useAppStore.ts",
         "file:src/renderer/ui/index.ts",
+        "file:src/renderer/ui/inkGlyphs.tsx",
         "file:src/shared/content-lock-state.ts",
         "file:src/shared/game-catalog.ts",
         "file:src/shared/i18n.ts",
@@ -31041,7 +31075,8 @@
       ],
       "testedBy": [
         "file:src/renderer/components/codexScreenModel.test.ts",
-        "file:src/renderer/copy/floorCurioBeat.test.ts"
+        "file:src/renderer/copy/floorCurioBeat.test.ts",
+        "file:src/renderer/ui/inkGlyphs.test.tsx"
       ]
     },
     {
@@ -31099,9 +31134,10 @@
       "path": "src/renderer/components/ColossusCard.tsx",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 92,
+      "lineCount": 93,
       "imports": [
         "file:src/renderer/copy/colossusBeat.ts",
+        "file:src/renderer/ui/inkGlyphs.tsx",
         "file:src/shared/colossus-rules.ts",
         "file:src/shared/contracts.ts",
         "file:src/shared/element-alchemy-rules.ts",
@@ -31348,12 +31384,14 @@
       "path": "src/renderer/components/ElementCardBack.tsx",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 208,
+      "lineCount": 214,
       "imports": [
         "file:src/renderer/components/cardBackInk.ts",
         "file:src/renderer/components/elementCardBackPalette.ts",
         "file:src/renderer/components/tileBoardPick.ts",
         "file:src/renderer/components/tileShatter.ts",
+        "file:src/renderer/ui/inkGlyphCanvas.ts",
+        "file:src/renderer/ui/inkGlyphPaths.ts",
         "file:src/shared/contracts.ts",
         "file:src/shared/tile-suit-rules.ts"
       ],
@@ -31422,11 +31460,12 @@
       "path": "src/renderer/components/ElementCastGuide.tsx",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 60,
+      "lineCount": 61,
       "imports": [
         "file:src/renderer/components/tutorialHallContext.ts",
         "file:src/renderer/copy/componentProse.ts",
         "file:src/renderer/copy/elementClarity.ts",
+        "file:src/renderer/ui/inkGlyphs.tsx",
         "file:src/shared/chain-tier-rules.ts",
         "file:src/shared/chunk-break-rules.ts",
         "file:src/shared/contracts.ts",
@@ -31523,9 +31562,10 @@
       "path": "src/renderer/components/ElementResonanceStrip.tsx",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 72,
+      "lineCount": 73,
       "imports": [
         "file:src/renderer/components/ElementCastGuide.tsx",
+        "file:src/renderer/ui/inkGlyphs.tsx",
         "file:src/shared/contracts.ts",
         "file:src/shared/element-alchemy-rules.ts",
         "file:src/shared/element-resonance-rules.ts",
@@ -31685,8 +31725,10 @@
       "path": "src/renderer/components/EvolutionGlyph.tsx",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 31,
+      "lineCount": 15,
       "imports": [
+        "file:src/renderer/ui/inkGlyphPaths.ts",
+        "file:src/renderer/ui/inkGlyphs.tsx",
         "file:src/shared/boss-reward-rules.ts"
       ],
       "exports": [
@@ -31848,11 +31890,12 @@
       "path": "src/renderer/components/FloorJourney.tsx",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 42,
+      "lineCount": 43,
       "imports": [
         "file:src/renderer/copy/componentProse.ts",
         "file:src/renderer/copy/elementClarity.ts",
         "file:src/renderer/copy/realmCopy.ts",
+        "file:src/renderer/ui/inkGlyphs.tsx",
         "file:src/shared/contracts.ts",
         "file:src/shared/element-alchemy-rules.ts",
         "file:src/shared/elemental-loot-rules.ts",
@@ -31938,7 +31981,7 @@
       "path": "src/renderer/components/GameOverScreen.tsx",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 599,
+      "lineCount": 601,
       "imports": [
         "file:src/renderer/assets/ui/achievements/achievementArt.ts",
         "file:src/renderer/audio/gameSfx.ts",
@@ -31966,6 +32009,7 @@
         "file:src/renderer/steamStorePage.ts",
         "file:src/renderer/store/useAppStore.ts",
         "file:src/renderer/ui/index.ts",
+        "file:src/renderer/ui/inkGlyphs.tsx",
         "file:src/shared/achievements.ts",
         "file:src/shared/chain-tier-rules.ts",
         "file:src/shared/content-lock-state.ts",
@@ -32252,7 +32296,7 @@
       "path": "src/renderer/components/GameScreen.tsx",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 3149,
+      "lineCount": 3156,
       "imports": [
         "file:src/renderer/audio/dailyMusic.ts",
         "file:src/renderer/audio/gameSfx.ts",
@@ -32343,6 +32387,7 @@
         "file:src/renderer/store/playtestState.ts",
         "file:src/renderer/store/seenCards.ts",
         "file:src/renderer/store/useAppStore.ts",
+        "file:src/renderer/ui/inkGlyphs.tsx",
         "file:src/shared/board-power-actions.ts",
         "file:src/shared/board-powers.ts",
         "file:src/shared/boss-encounters.ts",
@@ -32637,7 +32682,7 @@
       "path": "src/renderer/components/InventoryScreen.tsx",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 397,
+      "lineCount": 398,
       "imports": [
         "file:src/renderer/audio/uiSfx.ts",
         "file:src/renderer/components/EvolutionGlyph.tsx",
@@ -32652,6 +32697,7 @@
         "file:src/renderer/hooks/useViewportSize.ts",
         "file:src/renderer/store/useAppStore.ts",
         "file:src/renderer/ui/index.ts",
+        "file:src/renderer/ui/inkGlyphs.tsx",
         "file:src/shared/boss-reward-rules.ts",
         "file:src/shared/game-catalog.ts",
         "file:src/shared/i18n.ts",
@@ -33358,9 +33404,10 @@
       "path": "src/renderer/components/OddCardLegend.tsx",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 35,
+      "lineCount": 36,
       "imports": [
         "file:src/renderer/copy/oddCardBeat.ts",
+        "file:src/renderer/ui/inkGlyphs.tsx",
         "file:src/shared/tile-suit-rules.ts"
       ],
       "exports": [
@@ -34132,13 +34179,14 @@
       "path": "src/renderer/components/RealmTravel.tsx",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 147,
+      "lineCount": 140,
       "imports": [
         "file:src/renderer/a11y/toolbarRoving.ts",
         "file:src/renderer/copy/componentProse.ts",
         "file:src/renderer/copy/elementClarity.ts",
         "file:src/renderer/copy/realmCopy.ts",
         "file:src/renderer/hooks/useModalFocusTrap.ts",
+        "file:src/renderer/ui/inkGlyphs.tsx",
         "file:src/shared/contracts.ts",
         "file:src/shared/i18n.ts",
         "file:src/shared/realm-rules.ts"
@@ -34389,7 +34437,7 @@
       "path": "src/renderer/components/RunShell.tsx",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 1156,
+      "lineCount": 1163,
       "imports": [
         "file:src/renderer/a11y/focusLossRecovery.ts",
         "file:src/renderer/a11y/toolbarRoving.ts",
@@ -34412,6 +34460,7 @@
         "file:src/renderer/keyboard/keyBindingsLive.ts",
         "file:src/renderer/store/memorizeClock.ts",
         "file:src/renderer/ui/gameplayIcons.tsx",
+        "file:src/renderer/ui/inkGlyphs.tsx",
         "file:src/shared/chain-rung-value-rules.ts",
         "file:src/shared/chain-tier-rules.ts",
         "file:src/shared/combo-cash-in-rules.ts",
@@ -38370,13 +38419,14 @@
       "path": "src/renderer/components/TutorialHall.tsx",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 160,
+      "lineCount": 161,
       "imports": [
         "file:src/renderer/components/ScreenCalloutQueue.tsx",
         "file:src/renderer/components/TileBoard.tsx",
         "file:src/renderer/copy/tutorialHallCopy.ts",
         "file:src/renderer/hooks/useEscapeLeaves.ts",
         "file:src/renderer/ui/index.ts",
+        "file:src/renderer/ui/inkGlyphs.tsx",
         "file:src/shared/contracts.ts",
         "file:src/shared/element-alchemy-rules.ts",
         "file:src/shared/element-reaction-feedback.ts",
@@ -43949,6 +43999,92 @@
       "testedBy": []
     },
     {
+      "id": "file:src/renderer/ui/inkGlyphCanvas.ts",
+      "path": "src/renderer/ui/inkGlyphCanvas.ts",
+      "layer": "renderer",
+      "role": "production",
+      "lineCount": 44,
+      "imports": [
+        "file:src/renderer/ui/inkGlyphPaths.ts"
+      ],
+      "exports": [
+        "symbol:src/renderer/ui/inkGlyphCanvas.ts#carveInkGlyph"
+      ],
+      "testedBy": []
+    },
+    {
+      "id": "file:src/renderer/ui/inkGlyphPaths.ts",
+      "path": "src/renderer/ui/inkGlyphPaths.ts",
+      "layer": "renderer",
+      "role": "production",
+      "lineCount": 234,
+      "imports": [
+        "file:src/shared/boss-reward-rules.ts",
+        "file:src/shared/classic-run-setup.ts",
+        "file:src/shared/contracts.ts",
+        "file:src/shared/depth-rules.ts"
+      ],
+      "exports": [
+        "symbol:src/renderer/ui/inkGlyphPaths.ts#CODEX_GLYPH_PATHS",
+        "symbol:src/renderer/ui/inkGlyphPaths.ts#CodexSectionId",
+        "symbol:src/renderer/ui/inkGlyphPaths.ts#DEPTH_MARK_PATHS",
+        "symbol:src/renderer/ui/inkGlyphPaths.ts#ELEMENT_RUNE_PATHS",
+        "symbol:src/renderer/ui/inkGlyphPaths.ts#EVOLUTION_GLYPH_PATHS",
+        "symbol:src/renderer/ui/inkGlyphPaths.ts#INK_GLYPH_STROKE",
+        "symbol:src/renderer/ui/inkGlyphPaths.ts#InkGlyphData",
+        "symbol:src/renderer/ui/inkGlyphPaths.ts#METEOR_GLYPH_PATHS",
+        "symbol:src/renderer/ui/inkGlyphPaths.ts#MUTATOR_GLYPH_PATHS",
+        "symbol:src/renderer/ui/inkGlyphPaths.ts#REALM_SIGIL_PATHS",
+        "symbol:src/renderer/ui/inkGlyphPaths.ts#VOW_GLYPH_PATHS"
+      ],
+      "testedBy": [
+        "file:src/renderer/ui/inkGlyphs.test.tsx"
+      ]
+    },
+    {
+      "id": "file:src/renderer/ui/inkGlyphs.test.tsx",
+      "path": "src/renderer/ui/inkGlyphs.test.tsx",
+      "layer": "renderer",
+      "role": "test",
+      "lineCount": 83,
+      "imports": [
+        "file:src/renderer/components/codexScreenModel.ts",
+        "file:src/renderer/ui/inkGlyphPaths.ts",
+        "file:src/renderer/ui/inkGlyphs.tsx",
+        "file:src/shared/contracts.ts",
+        "file:src/shared/depth-rules.ts",
+        "file:src/shared/tile-suit-rules.ts"
+      ],
+      "exports": [],
+      "testedBy": []
+    },
+    {
+      "id": "file:src/renderer/ui/inkGlyphs.tsx",
+      "path": "src/renderer/ui/inkGlyphs.tsx",
+      "layer": "renderer",
+      "role": "production",
+      "lineCount": 91,
+      "imports": [
+        "file:src/renderer/ui/inkGlyphPaths.ts",
+        "file:src/shared/classic-run-setup.ts",
+        "file:src/shared/contracts.ts",
+        "file:src/shared/depth-rules.ts"
+      ],
+      "exports": [
+        "symbol:src/renderer/ui/inkGlyphs.tsx#CodexGlyph",
+        "symbol:src/renderer/ui/inkGlyphs.tsx#DepthMark",
+        "symbol:src/renderer/ui/inkGlyphs.tsx#ElementRune",
+        "symbol:src/renderer/ui/inkGlyphs.tsx#InkGlyph",
+        "symbol:src/renderer/ui/inkGlyphs.tsx#MeteorGlyph",
+        "symbol:src/renderer/ui/inkGlyphs.tsx#MutatorGlyph",
+        "symbol:src/renderer/ui/inkGlyphs.tsx#RealmSigil",
+        "symbol:src/renderer/ui/inkGlyphs.tsx#VowGlyph"
+      ],
+      "testedBy": [
+        "file:src/renderer/ui/inkGlyphs.test.tsx"
+      ]
+    },
+    {
       "id": "file:src/renderer/ui/MetaFrame.tsx",
       "path": "src/renderer/ui/MetaFrame.tsx",
       "layer": "renderer",
@@ -46633,6 +46769,7 @@
         "file:src/renderer/store/seenCards.test.ts",
         "file:src/renderer/store/tilePressController.test.ts",
         "file:src/renderer/store/useAppStore.test.ts",
+        "file:src/renderer/ui/inkGlyphs.test.tsx",
         "file:src/shared/achievement-reachability.test.ts",
         "file:src/shared/achievement-variety-soak.test.ts",
         "file:src/shared/achievements.test.ts",
@@ -47282,6 +47419,7 @@
       ],
       "testedBy": [
         "file:src/renderer/components/ChooseYourPathScreen.test.tsx",
+        "file:src/renderer/ui/inkGlyphs.test.tsx",
         "file:src/shared/depth-rules.test.ts",
         "file:src/shared/difficulty-profile.test.ts",
         "file:src/shared/starting-kit-rules.test.ts"
@@ -57575,6 +57713,7 @@
         "file:src/renderer/components/colourClarity.test.ts",
         "file:src/renderer/components/RunShell.test.tsx",
         "file:src/renderer/components/RunShellFeaturedGoal.test.tsx",
+        "file:src/renderer/ui/inkGlyphs.test.tsx",
         "file:src/shared/archetype-pressure-simulation.test.ts",
         "file:src/shared/boss-encounters.test.ts",
         "file:src/shared/element-alchemy-rules.test.ts",
@@ -64949,8 +65088,8 @@
       "name": "paintCardStatus",
       "kind": "value",
       "file": "src/renderer/components/cardStatusPaint.ts",
-      "line": 52,
-      "endLine": 189
+      "line": 54,
+      "endLine": 193
     },
     {
       "id": "symbol:src/renderer/components/CathedralScene.tsx#CathedralScene",
@@ -65021,16 +65160,16 @@
       "name": "default",
       "kind": "ExportAssignment",
       "file": "src/renderer/components/ChooseYourPathScreen.tsx",
-      "line": 881,
-      "endLine": 881
+      "line": 888,
+      "endLine": 888
     },
     {
       "id": "symbol:src/renderer/components/CodexScreen.tsx#default",
       "name": "default",
       "kind": "ExportAssignment",
       "file": "src/renderer/components/CodexScreen.tsx",
-      "line": 282,
-      "endLine": 282
+      "line": 283,
+      "endLine": 283
     },
     {
       "id": "symbol:src/renderer/components/codexScreenModel.ts#buildCodexModeRows",
@@ -65117,16 +65256,16 @@
       "name": "ColossusCard",
       "kind": "function",
       "file": "src/renderer/components/ColossusCard.tsx",
-      "line": 24,
-      "endLine": 91
+      "line": 25,
+      "endLine": 92
     },
     {
       "id": "symbol:src/renderer/components/ColossusCard.tsx#ColossusCardProps",
       "name": "ColossusCardProps",
       "kind": "interface",
       "file": "src/renderer/components/ColossusCard.tsx",
-      "line": 9,
-      "endLine": 14
+      "line": 10,
+      "endLine": 15
     },
     {
       "id": "symbol:src/renderer/components/ColossusStone.tsx#ColossusStone",
@@ -65261,32 +65400,32 @@
       "name": "ElementCardBack",
       "kind": "value",
       "file": "src/renderer/components/ElementCardBack.tsx",
-      "line": 171,
-      "endLine": 207
+      "line": 177,
+      "endLine": 213
     },
     {
       "id": "symbol:src/renderer/components/ElementCardBack.tsx#elementTexture",
       "name": "elementTexture",
       "kind": "value",
       "file": "src/renderer/components/ElementCardBack.tsx",
-      "line": 90,
-      "endLine": 106
+      "line": 96,
+      "endLine": 112
     },
     {
       "id": "symbol:src/renderer/components/ElementCardBack.tsx#prewarmCardBackShaders",
       "name": "prewarmCardBackShaders",
       "kind": "value",
       "file": "src/renderer/components/ElementCardBack.tsx",
-      "line": 126,
-      "endLine": 143
+      "line": 132,
+      "endLine": 149
     },
     {
       "id": "symbol:src/renderer/components/ElementCardBack.tsx#prewarmElementCardTextures",
       "name": "prewarmElementCardTextures",
       "kind": "value",
       "file": "src/renderer/components/ElementCardBack.tsx",
-      "line": 110,
-      "endLine": 115
+      "line": 116,
+      "endLine": 121
     },
     {
       "id": "symbol:src/renderer/components/elementCardBackPalette.ts#ELEMENT_CARD_BACK_BASE",
@@ -65317,8 +65456,8 @@
       "name": "ElementCastGuide",
       "kind": "function",
       "file": "src/renderer/components/ElementCastGuide.tsx",
-      "line": 18,
-      "endLine": 59
+      "line": 19,
+      "endLine": 60
     },
     {
       "id": "symbol:src/renderer/components/elementCastParticles.ts#collectElementCastParticles",
@@ -65341,8 +65480,8 @@
       "name": "default",
       "kind": "ExportAssignment",
       "file": "src/renderer/components/ElementResonanceStrip.tsx",
-      "line": 71,
-      "endLine": 71
+      "line": 72,
+      "endLine": 72
     },
     {
       "id": "symbol:src/renderer/components/elementScene.ts#deriveElementScene",
@@ -65485,8 +65624,8 @@
       "name": "EvolutionGlyph",
       "kind": "value",
       "file": "src/renderer/components/EvolutionGlyph.tsx",
-      "line": 22,
-      "endLine": 30
+      "line": 10,
+      "endLine": 14
     },
     {
       "id": "symbol:src/renderer/components/findableMarkerColor.ts#FINDABLE_BACK_TINT",
@@ -65645,8 +65784,8 @@
       "name": "FloorJourney",
       "kind": "function",
       "file": "src/renderer/components/FloorJourney.tsx",
-      "line": 14,
-      "endLine": 41
+      "line": 15,
+      "endLine": 42
     },
     {
       "id": "symbol:src/renderer/components/FloorResident.tsx#default",
@@ -65669,8 +65808,8 @@
       "name": "default",
       "kind": "ExportAssignment",
       "file": "src/renderer/components/GameOverScreen.tsx",
-      "line": 598,
-      "endLine": 598
+      "line": 600,
+      "endLine": 600
     },
     {
       "id": "symbol:src/renderer/components/GamepadGlyph.tsx#GamepadGlyph",
@@ -65909,40 +66048,40 @@
       "name": "default",
       "kind": "ExportAssignment",
       "file": "src/renderer/components/GameScreen.tsx",
-      "line": 3148,
-      "endLine": 3148
+      "line": 3155,
+      "endLine": 3155
     },
     {
       "id": "symbol:src/renderer/components/GameScreen.tsx#FLOOR_CLEAR_BEAT_FRAME_CAP_MS",
       "name": "FLOOR_CLEAR_BEAT_FRAME_CAP_MS",
       "kind": "value",
       "file": "src/renderer/components/GameScreen.tsx",
-      "line": 322,
-      "endLine": 322
+      "line": 323,
+      "endLine": 323
     },
     {
       "id": "symbol:src/renderer/components/GameScreen.tsx#FLOOR_CLEAR_BEAT_MS",
       "name": "FLOOR_CLEAR_BEAT_MS",
       "kind": "value",
       "file": "src/renderer/components/GameScreen.tsx",
-      "line": 320,
-      "endLine": 320
+      "line": 321,
+      "endLine": 321
     },
     {
       "id": "symbol:src/renderer/components/GameScreen.tsx#FLOOR_CLEAR_BEAT_STALL_CAP_MS",
       "name": "FLOOR_CLEAR_BEAT_STALL_CAP_MS",
       "kind": "value",
       "file": "src/renderer/components/GameScreen.tsx",
-      "line": 324,
-      "endLine": 324
+      "line": 325,
+      "endLine": 325
     },
     {
       "id": "symbol:src/renderer/components/GameScreen.tsx#LAST_PAIR_HOLD_MS",
       "name": "LAST_PAIR_HOLD_MS",
       "kind": "value",
       "file": "src/renderer/components/GameScreen.tsx",
-      "line": 314,
-      "endLine": 314
+      "line": 315,
+      "endLine": 315
     },
     {
       "id": "symbol:src/renderer/components/gameScreenFeedback.ts#getStackCashoutLaneCount",
@@ -66277,8 +66416,8 @@
       "name": "default",
       "kind": "ExportAssignment",
       "file": "src/renderer/components/InventoryScreen.tsx",
-      "line": 396,
-      "endLine": 396
+      "line": 397,
+      "endLine": 397
     },
     {
       "id": "symbol:src/renderer/components/inventoryScreenModel.ts#createInventoryQuantityMap",
@@ -67013,8 +67152,8 @@
       "name": "OddCardLegend",
       "kind": "function",
       "file": "src/renderer/components/OddCardLegend.tsx",
-      "line": 12,
-      "endLine": 34
+      "line": 13,
+      "endLine": 35
     },
     {
       "id": "symbol:src/renderer/components/OverlayModal.tsx#default",
@@ -67941,8 +68080,8 @@
       "name": "default",
       "kind": "ExportAssignment",
       "file": "src/renderer/components/RealmTravel.tsx",
-      "line": 146,
-      "endLine": 146
+      "line": 139,
+      "endLine": 139
     },
     {
       "id": "symbol:src/renderer/components/relicPoolGlyphs.tsx#RELIC_POOL_GLYPHS",
@@ -68117,32 +68256,32 @@
       "name": "COMBO_LOST_MS",
       "kind": "value",
       "file": "src/renderer/components/RunShell.tsx",
-      "line": 188,
-      "endLine": 188
+      "line": 189,
+      "endLine": 189
     },
     {
       "id": "symbol:src/renderer/components/RunShell.tsx#default",
       "name": "default",
       "kind": "ExportAssignment",
       "file": "src/renderer/components/RunShell.tsx",
-      "line": 1155,
-      "endLine": 1155
+      "line": 1162,
+      "endLine": 1162
     },
     {
       "id": "symbol:src/renderer/components/RunShell.tsx#RunShellProps",
       "name": "RunShellProps",
       "kind": "interface",
       "file": "src/renderer/components/RunShell.tsx",
-      "line": 98,
-      "endLine": 135
+      "line": 99,
+      "endLine": 136
     },
     {
       "id": "symbol:src/renderer/components/RunShell.tsx#RunShellTool",
       "name": "RunShellTool",
       "kind": "interface",
       "file": "src/renderer/components/RunShell.tsx",
-      "line": 85,
-      "endLine": 96
+      "line": 86,
+      "endLine": 97
     },
     {
       "id": "symbol:src/renderer/components/runShellFreshTools.ts#rememberToolCharges",
@@ -73037,8 +73176,8 @@
       "name": "default",
       "kind": "function",
       "file": "src/renderer/components/TutorialHall.tsx",
-      "line": 18,
-      "endLine": 159
+      "line": 19,
+      "endLine": 160
     },
     {
       "id": "symbol:src/renderer/components/tutorialHallContext.ts#TutorialHallContext",
@@ -79135,6 +79274,166 @@
       "file": "src/renderer/ui/index.ts",
       "line": 11,
       "endLine": 11
+    },
+    {
+      "id": "symbol:src/renderer/ui/inkGlyphCanvas.ts#carveInkGlyph",
+      "name": "carveInkGlyph",
+      "kind": "value",
+      "file": "src/renderer/ui/inkGlyphCanvas.ts",
+      "line": 18,
+      "endLine": 43
+    },
+    {
+      "id": "symbol:src/renderer/ui/inkGlyphPaths.ts#CODEX_GLYPH_PATHS",
+      "name": "CODEX_GLYPH_PATHS",
+      "kind": "value",
+      "file": "src/renderer/ui/inkGlyphPaths.ts",
+      "line": 126,
+      "endLine": 151
+    },
+    {
+      "id": "symbol:src/renderer/ui/inkGlyphPaths.ts#CodexSectionId",
+      "name": "CodexSectionId",
+      "kind": "type",
+      "file": "src/renderer/ui/inkGlyphPaths.ts",
+      "line": 125,
+      "endLine": 125
+    },
+    {
+      "id": "symbol:src/renderer/ui/inkGlyphPaths.ts#DEPTH_MARK_PATHS",
+      "name": "DEPTH_MARK_PATHS",
+      "kind": "value",
+      "file": "src/renderer/ui/inkGlyphPaths.ts",
+      "line": 176,
+      "endLine": 217
+    },
+    {
+      "id": "symbol:src/renderer/ui/inkGlyphPaths.ts#ELEMENT_RUNE_PATHS",
+      "name": "ELEMENT_RUNE_PATHS",
+      "kind": "value",
+      "file": "src/renderer/ui/inkGlyphPaths.ts",
+      "line": 30,
+      "endLine": 50
+    },
+    {
+      "id": "symbol:src/renderer/ui/inkGlyphPaths.ts#EVOLUTION_GLYPH_PATHS",
+      "name": "EVOLUTION_GLYPH_PATHS",
+      "kind": "value",
+      "file": "src/renderer/ui/inkGlyphPaths.ts",
+      "line": 220,
+      "endLine": 233
+    },
+    {
+      "id": "symbol:src/renderer/ui/inkGlyphPaths.ts#INK_GLYPH_STROKE",
+      "name": "INK_GLYPH_STROKE",
+      "kind": "value",
+      "file": "src/renderer/ui/inkGlyphPaths.ts",
+      "line": 19,
+      "endLine": 19
+    },
+    {
+      "id": "symbol:src/renderer/ui/inkGlyphPaths.ts#InkGlyphData",
+      "name": "InkGlyphData",
+      "kind": "type",
+      "file": "src/renderer/ui/inkGlyphPaths.ts",
+      "line": 16,
+      "endLine": 16
+    },
+    {
+      "id": "symbol:src/renderer/ui/inkGlyphPaths.ts#METEOR_GLYPH_PATHS",
+      "name": "METEOR_GLYPH_PATHS",
+      "kind": "value",
+      "file": "src/renderer/ui/inkGlyphPaths.ts",
+      "line": 160,
+      "endLine": 160
+    },
+    {
+      "id": "symbol:src/renderer/ui/inkGlyphPaths.ts#MUTATOR_GLYPH_PATHS",
+      "name": "MUTATOR_GLYPH_PATHS",
+      "kind": "value",
+      "file": "src/renderer/ui/inkGlyphPaths.ts",
+      "line": 77,
+      "endLine": 122
+    },
+    {
+      "id": "symbol:src/renderer/ui/inkGlyphPaths.ts#REALM_SIGIL_PATHS",
+      "name": "REALM_SIGIL_PATHS",
+      "kind": "value",
+      "file": "src/renderer/ui/inkGlyphPaths.ts",
+      "line": 58,
+      "endLine": 71
+    },
+    {
+      "id": "symbol:src/renderer/ui/inkGlyphPaths.ts#VOW_GLYPH_PATHS",
+      "name": "VOW_GLYPH_PATHS",
+      "kind": "value",
+      "file": "src/renderer/ui/inkGlyphPaths.ts",
+      "line": 154,
+      "endLine": 157
+    },
+    {
+      "id": "symbol:src/renderer/ui/inkGlyphs.tsx#CodexGlyph",
+      "name": "CodexGlyph",
+      "kind": "value",
+      "file": "src/renderer/ui/inkGlyphs.tsx",
+      "line": 67,
+      "endLine": 70
+    },
+    {
+      "id": "symbol:src/renderer/ui/inkGlyphs.tsx#DepthMark",
+      "name": "DepthMark",
+      "kind": "value",
+      "file": "src/renderer/ui/inkGlyphs.tsx",
+      "line": 82,
+      "endLine": 84
+    },
+    {
+      "id": "symbol:src/renderer/ui/inkGlyphs.tsx#ElementRune",
+      "name": "ElementRune",
+      "kind": "value",
+      "file": "src/renderer/ui/inkGlyphs.tsx",
+      "line": 73,
+      "endLine": 75
+    },
+    {
+      "id": "symbol:src/renderer/ui/inkGlyphs.tsx#InkGlyph",
+      "name": "InkGlyph",
+      "kind": "value",
+      "file": "src/renderer/ui/inkGlyphs.tsx",
+      "line": 38,
+      "endLine": 60
+    },
+    {
+      "id": "symbol:src/renderer/ui/inkGlyphs.tsx#MeteorGlyph",
+      "name": "MeteorGlyph",
+      "kind": "value",
+      "file": "src/renderer/ui/inkGlyphs.tsx",
+      "line": 90,
+      "endLine": 90
+    },
+    {
+      "id": "symbol:src/renderer/ui/inkGlyphs.tsx#MutatorGlyph",
+      "name": "MutatorGlyph",
+      "kind": "value",
+      "file": "src/renderer/ui/inkGlyphs.tsx",
+      "line": 62,
+      "endLine": 65
+    },
+    {
+      "id": "symbol:src/renderer/ui/inkGlyphs.tsx#RealmSigil",
+      "name": "RealmSigil",
+      "kind": "value",
+      "file": "src/renderer/ui/inkGlyphs.tsx",
+      "line": 78,
+      "endLine": 80
+    },
+    {
+      "id": "symbol:src/renderer/ui/inkGlyphs.tsx#VowGlyph",
+      "name": "VowGlyph",
+      "kind": "value",
+      "file": "src/renderer/ui/inkGlyphs.tsx",
+      "line": 86,
+      "endLine": 88
     },
     {
       "id": "symbol:src/renderer/ui/MetaFrame.tsx#default",
@@ -103957,7 +104256,7 @@
         },
         {
           "path": "src/renderer/components/RunShell.tsx",
-          "line": 140
+          "line": 141
         }
       ],
       "tests": [
@@ -104500,7 +104799,7 @@
         },
         {
           "path": "src/renderer/components/GameScreen.tsx",
-          "line": 1821
+          "line": 1822
         }
       ],
       "tests": [
@@ -104883,11 +105182,11 @@
         },
         {
           "path": "src/renderer/components/cardStatusPaint.ts",
-          "line": 139
+          "line": 141
         },
         {
           "path": "src/renderer/components/OddCardLegend.tsx",
-          "line": 26
+          "line": 27
         },
         {
           "path": "src/renderer/copy/oddCardBeat.ts",
@@ -105300,7 +105599,7 @@
       "evidence": [
         {
           "path": "src/renderer/components/RunShell.tsx",
-          "line": 21
+          "line": 22
         },
         {
           "path": "src/renderer/components/gameScreenFeedback.ts",
@@ -105417,7 +105716,7 @@
         },
         {
           "path": "src/renderer/components/cardStatusPaint.ts",
-          "line": 178
+          "line": 182
         },
         {
           "path": "src/renderer/components/OddCardLegend.tsx",
@@ -107054,7 +107353,7 @@
         },
         {
           "path": "src/renderer/components/InventoryScreen.tsx",
-          "line": 26
+          "line": 27
         }
       ],
       "tests": [
@@ -107438,11 +107737,11 @@
         },
         {
           "path": "src/renderer/components/ChooseYourPathScreen.tsx",
-          "line": 41
+          "line": 42
         },
         {
           "path": "src/renderer/components/GameOverScreen.tsx",
-          "line": 22
+          "line": 23
         }
       ],
       "tests": [
@@ -108752,11 +109051,11 @@
         },
         {
           "path": "src/renderer/components/ChooseYourPathScreen.tsx",
-          "line": 188
+          "line": 189
         },
         {
           "path": "src/renderer/components/GameScreen.tsx",
-          "line": 1823
+          "line": 1824
         }
       ],
       "tests": [
@@ -108794,11 +109093,11 @@
         },
         {
           "path": "src/renderer/components/RunShell.tsx",
-          "line": 25
+          "line": 26
         },
         {
           "path": "src/renderer/components/GameOverScreen.tsx",
-          "line": 39
+          "line": 40
         }
       ],
       "tests": [
@@ -109156,7 +109455,7 @@
         },
         {
           "path": "src/renderer/components/RunShell.tsx",
-          "line": 507
+          "line": 508
         }
       ],
       "tests": [
@@ -109195,7 +109494,7 @@
         },
         {
           "path": "src/renderer/components/RunShell.tsx",
-          "line": 507
+          "line": 508
         }
       ],
       "tests": [
@@ -109229,7 +109528,7 @@
         },
         {
           "path": "src/renderer/components/RunShell.tsx",
-          "line": 507
+          "line": 508
         }
       ],
       "tests": [
@@ -109263,7 +109562,7 @@
         },
         {
           "path": "src/renderer/components/RunShell.tsx",
-          "line": 507
+          "line": 508
         }
       ],
       "tests": [
@@ -128165,6 +128464,126 @@
       "id": "exports:src/renderer/ui/index.ts->symbol:src/renderer/ui/index.ts#UiButtonVariant",
       "source": "file:src/renderer/ui/index.ts",
       "target": "symbol:src/renderer/ui/index.ts#UiButtonVariant",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/ui/inkGlyphCanvas.ts->symbol:src/renderer/ui/inkGlyphCanvas.ts#carveInkGlyph",
+      "source": "file:src/renderer/ui/inkGlyphCanvas.ts",
+      "target": "symbol:src/renderer/ui/inkGlyphCanvas.ts#carveInkGlyph",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/ui/inkGlyphPaths.ts->symbol:src/renderer/ui/inkGlyphPaths.ts#CODEX_GLYPH_PATHS",
+      "source": "file:src/renderer/ui/inkGlyphPaths.ts",
+      "target": "symbol:src/renderer/ui/inkGlyphPaths.ts#CODEX_GLYPH_PATHS",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/ui/inkGlyphPaths.ts->symbol:src/renderer/ui/inkGlyphPaths.ts#CodexSectionId",
+      "source": "file:src/renderer/ui/inkGlyphPaths.ts",
+      "target": "symbol:src/renderer/ui/inkGlyphPaths.ts#CodexSectionId",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/ui/inkGlyphPaths.ts->symbol:src/renderer/ui/inkGlyphPaths.ts#DEPTH_MARK_PATHS",
+      "source": "file:src/renderer/ui/inkGlyphPaths.ts",
+      "target": "symbol:src/renderer/ui/inkGlyphPaths.ts#DEPTH_MARK_PATHS",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/ui/inkGlyphPaths.ts->symbol:src/renderer/ui/inkGlyphPaths.ts#ELEMENT_RUNE_PATHS",
+      "source": "file:src/renderer/ui/inkGlyphPaths.ts",
+      "target": "symbol:src/renderer/ui/inkGlyphPaths.ts#ELEMENT_RUNE_PATHS",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/ui/inkGlyphPaths.ts->symbol:src/renderer/ui/inkGlyphPaths.ts#EVOLUTION_GLYPH_PATHS",
+      "source": "file:src/renderer/ui/inkGlyphPaths.ts",
+      "target": "symbol:src/renderer/ui/inkGlyphPaths.ts#EVOLUTION_GLYPH_PATHS",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/ui/inkGlyphPaths.ts->symbol:src/renderer/ui/inkGlyphPaths.ts#INK_GLYPH_STROKE",
+      "source": "file:src/renderer/ui/inkGlyphPaths.ts",
+      "target": "symbol:src/renderer/ui/inkGlyphPaths.ts#INK_GLYPH_STROKE",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/ui/inkGlyphPaths.ts->symbol:src/renderer/ui/inkGlyphPaths.ts#InkGlyphData",
+      "source": "file:src/renderer/ui/inkGlyphPaths.ts",
+      "target": "symbol:src/renderer/ui/inkGlyphPaths.ts#InkGlyphData",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/ui/inkGlyphPaths.ts->symbol:src/renderer/ui/inkGlyphPaths.ts#METEOR_GLYPH_PATHS",
+      "source": "file:src/renderer/ui/inkGlyphPaths.ts",
+      "target": "symbol:src/renderer/ui/inkGlyphPaths.ts#METEOR_GLYPH_PATHS",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/ui/inkGlyphPaths.ts->symbol:src/renderer/ui/inkGlyphPaths.ts#MUTATOR_GLYPH_PATHS",
+      "source": "file:src/renderer/ui/inkGlyphPaths.ts",
+      "target": "symbol:src/renderer/ui/inkGlyphPaths.ts#MUTATOR_GLYPH_PATHS",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/ui/inkGlyphPaths.ts->symbol:src/renderer/ui/inkGlyphPaths.ts#REALM_SIGIL_PATHS",
+      "source": "file:src/renderer/ui/inkGlyphPaths.ts",
+      "target": "symbol:src/renderer/ui/inkGlyphPaths.ts#REALM_SIGIL_PATHS",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/ui/inkGlyphPaths.ts->symbol:src/renderer/ui/inkGlyphPaths.ts#VOW_GLYPH_PATHS",
+      "source": "file:src/renderer/ui/inkGlyphPaths.ts",
+      "target": "symbol:src/renderer/ui/inkGlyphPaths.ts#VOW_GLYPH_PATHS",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/ui/inkGlyphs.tsx->symbol:src/renderer/ui/inkGlyphs.tsx#CodexGlyph",
+      "source": "file:src/renderer/ui/inkGlyphs.tsx",
+      "target": "symbol:src/renderer/ui/inkGlyphs.tsx#CodexGlyph",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/ui/inkGlyphs.tsx->symbol:src/renderer/ui/inkGlyphs.tsx#DepthMark",
+      "source": "file:src/renderer/ui/inkGlyphs.tsx",
+      "target": "symbol:src/renderer/ui/inkGlyphs.tsx#DepthMark",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/ui/inkGlyphs.tsx->symbol:src/renderer/ui/inkGlyphs.tsx#ElementRune",
+      "source": "file:src/renderer/ui/inkGlyphs.tsx",
+      "target": "symbol:src/renderer/ui/inkGlyphs.tsx#ElementRune",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/ui/inkGlyphs.tsx->symbol:src/renderer/ui/inkGlyphs.tsx#InkGlyph",
+      "source": "file:src/renderer/ui/inkGlyphs.tsx",
+      "target": "symbol:src/renderer/ui/inkGlyphs.tsx#InkGlyph",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/ui/inkGlyphs.tsx->symbol:src/renderer/ui/inkGlyphs.tsx#MeteorGlyph",
+      "source": "file:src/renderer/ui/inkGlyphs.tsx",
+      "target": "symbol:src/renderer/ui/inkGlyphs.tsx#MeteorGlyph",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/ui/inkGlyphs.tsx->symbol:src/renderer/ui/inkGlyphs.tsx#MutatorGlyph",
+      "source": "file:src/renderer/ui/inkGlyphs.tsx",
+      "target": "symbol:src/renderer/ui/inkGlyphs.tsx#MutatorGlyph",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/ui/inkGlyphs.tsx->symbol:src/renderer/ui/inkGlyphs.tsx#RealmSigil",
+      "source": "file:src/renderer/ui/inkGlyphs.tsx",
+      "target": "symbol:src/renderer/ui/inkGlyphs.tsx#RealmSigil",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/ui/inkGlyphs.tsx->symbol:src/renderer/ui/inkGlyphs.tsx#VowGlyph",
+      "source": "file:src/renderer/ui/inkGlyphs.tsx",
+      "target": "symbol:src/renderer/ui/inkGlyphs.tsx#VowGlyph",
       "kind": "exports"
     },
     {
@@ -155999,6 +156418,18 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/renderer/components/cardStatusPaint.ts->src/renderer/ui/inkGlyphCanvas.ts",
+      "source": "file:src/renderer/components/cardStatusPaint.ts",
+      "target": "file:src/renderer/ui/inkGlyphCanvas.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/cardStatusPaint.ts->src/renderer/ui/inkGlyphPaths.ts",
+      "source": "file:src/renderer/components/cardStatusPaint.ts",
+      "target": "file:src/renderer/ui/inkGlyphPaths.ts",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/renderer/components/cardStatusPaint.ts->src/shared/tile-suit-rules.ts",
       "source": "file:src/renderer/components/cardStatusPaint.ts",
       "target": "file:src/shared/tile-suit-rules.ts",
@@ -156269,6 +156700,12 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/renderer/components/ChooseYourPathScreen.tsx->src/renderer/ui/inkGlyphs.tsx",
+      "source": "file:src/renderer/components/ChooseYourPathScreen.tsx",
+      "target": "file:src/renderer/ui/inkGlyphs.tsx",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/renderer/components/ChooseYourPathScreen.tsx->src/shared/challenge-progression.ts",
       "source": "file:src/renderer/components/ChooseYourPathScreen.tsx",
       "target": "file:src/shared/challenge-progression.ts",
@@ -156404,6 +156841,12 @@
       "id": "imports:src/renderer/components/CodexScreen.tsx->src/renderer/ui/index.ts",
       "source": "file:src/renderer/components/CodexScreen.tsx",
       "target": "file:src/renderer/ui/index.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/CodexScreen.tsx->src/renderer/ui/inkGlyphs.tsx",
+      "source": "file:src/renderer/components/CodexScreen.tsx",
+      "target": "file:src/renderer/ui/inkGlyphs.tsx",
       "kind": "imports"
     },
     {
@@ -156626,6 +157069,12 @@
       "id": "imports:src/renderer/components/ColossusCard.tsx->src/renderer/copy/colossusBeat.ts",
       "source": "file:src/renderer/components/ColossusCard.tsx",
       "target": "file:src/renderer/copy/colossusBeat.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/ColossusCard.tsx->src/renderer/ui/inkGlyphs.tsx",
+      "source": "file:src/renderer/components/ColossusCard.tsx",
+      "target": "file:src/renderer/ui/inkGlyphs.tsx",
       "kind": "imports"
     },
     {
@@ -157013,6 +157462,18 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/renderer/components/ElementCardBack.tsx->src/renderer/ui/inkGlyphCanvas.ts",
+      "source": "file:src/renderer/components/ElementCardBack.tsx",
+      "target": "file:src/renderer/ui/inkGlyphCanvas.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/ElementCardBack.tsx->src/renderer/ui/inkGlyphPaths.ts",
+      "source": "file:src/renderer/components/ElementCardBack.tsx",
+      "target": "file:src/renderer/ui/inkGlyphPaths.ts",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/renderer/components/ElementCardBack.tsx->src/shared/contracts.ts",
       "source": "file:src/renderer/components/ElementCardBack.tsx",
       "target": "file:src/shared/contracts.ts",
@@ -157100,6 +157561,12 @@
       "id": "imports:src/renderer/components/ElementCastGuide.tsx->src/renderer/copy/elementClarity.ts",
       "source": "file:src/renderer/components/ElementCastGuide.tsx",
       "target": "file:src/renderer/copy/elementClarity.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/ElementCastGuide.tsx->src/renderer/ui/inkGlyphs.tsx",
+      "source": "file:src/renderer/components/ElementCastGuide.tsx",
+      "target": "file:src/renderer/ui/inkGlyphs.tsx",
       "kind": "imports"
     },
     {
@@ -157295,6 +157762,12 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/renderer/components/ElementResonanceStrip.tsx->src/renderer/ui/inkGlyphs.tsx",
+      "source": "file:src/renderer/components/ElementResonanceStrip.tsx",
+      "target": "file:src/renderer/ui/inkGlyphs.tsx",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/renderer/components/ElementResonanceStrip.tsx->src/shared/contracts.ts",
       "source": "file:src/renderer/components/ElementResonanceStrip.tsx",
       "target": "file:src/shared/contracts.ts",
@@ -157457,6 +157930,18 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/renderer/components/EvolutionGlyph.tsx->src/renderer/ui/inkGlyphPaths.ts",
+      "source": "file:src/renderer/components/EvolutionGlyph.tsx",
+      "target": "file:src/renderer/ui/inkGlyphPaths.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/EvolutionGlyph.tsx->src/renderer/ui/inkGlyphs.tsx",
+      "source": "file:src/renderer/components/EvolutionGlyph.tsx",
+      "target": "file:src/renderer/ui/inkGlyphs.tsx",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/renderer/components/EvolutionGlyph.tsx->src/shared/boss-reward-rules.ts",
       "source": "file:src/renderer/components/EvolutionGlyph.tsx",
       "target": "file:src/shared/boss-reward-rules.ts",
@@ -157586,6 +158071,12 @@
       "id": "imports:src/renderer/components/FloorJourney.tsx->src/renderer/copy/realmCopy.ts",
       "source": "file:src/renderer/components/FloorJourney.tsx",
       "target": "file:src/renderer/copy/realmCopy.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/FloorJourney.tsx->src/renderer/ui/inkGlyphs.tsx",
+      "source": "file:src/renderer/components/FloorJourney.tsx",
+      "target": "file:src/renderer/ui/inkGlyphs.tsx",
       "kind": "imports"
     },
     {
@@ -157874,6 +158365,12 @@
       "id": "imports:src/renderer/components/GameOverScreen.tsx->src/renderer/ui/index.ts",
       "source": "file:src/renderer/components/GameOverScreen.tsx",
       "target": "file:src/renderer/ui/index.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/GameOverScreen.tsx->src/renderer/ui/inkGlyphs.tsx",
+      "source": "file:src/renderer/components/GameOverScreen.tsx",
+      "target": "file:src/renderer/ui/inkGlyphs.tsx",
       "kind": "imports"
     },
     {
@@ -158975,6 +159472,12 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/renderer/components/GameScreen.tsx->src/renderer/ui/inkGlyphs.tsx",
+      "source": "file:src/renderer/components/GameScreen.tsx",
+      "target": "file:src/renderer/ui/inkGlyphs.tsx",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/renderer/components/GameScreen.tsx->src/shared/board-power-actions.ts",
       "source": "file:src/renderer/components/GameScreen.tsx",
       "target": "file:src/shared/board-power-actions.ts",
@@ -159518,6 +160021,12 @@
       "id": "imports:src/renderer/components/InventoryScreen.tsx->src/renderer/ui/index.ts",
       "source": "file:src/renderer/components/InventoryScreen.tsx",
       "target": "file:src/renderer/ui/index.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/InventoryScreen.tsx->src/renderer/ui/inkGlyphs.tsx",
+      "source": "file:src/renderer/components/InventoryScreen.tsx",
+      "target": "file:src/renderer/ui/inkGlyphs.tsx",
       "kind": "imports"
     },
     {
@@ -160298,6 +160807,12 @@
       "id": "imports:src/renderer/components/OddCardLegend.tsx->src/renderer/copy/oddCardBeat.ts",
       "source": "file:src/renderer/components/OddCardLegend.tsx",
       "target": "file:src/renderer/copy/oddCardBeat.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/OddCardLegend.tsx->src/renderer/ui/inkGlyphs.tsx",
+      "source": "file:src/renderer/components/OddCardLegend.tsx",
+      "target": "file:src/renderer/ui/inkGlyphs.tsx",
       "kind": "imports"
     },
     {
@@ -161285,6 +161800,12 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/renderer/components/RealmTravel.tsx->src/renderer/ui/inkGlyphs.tsx",
+      "source": "file:src/renderer/components/RealmTravel.tsx",
+      "target": "file:src/renderer/ui/inkGlyphs.tsx",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/renderer/components/RealmTravel.tsx->src/shared/contracts.ts",
       "source": "file:src/renderer/components/RealmTravel.tsx",
       "target": "file:src/shared/contracts.ts",
@@ -161738,6 +162259,12 @@
       "id": "imports:src/renderer/components/RunShell.tsx->src/renderer/ui/gameplayIcons.tsx",
       "source": "file:src/renderer/components/RunShell.tsx",
       "target": "file:src/renderer/ui/gameplayIcons.tsx",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/RunShell.tsx->src/renderer/ui/inkGlyphs.tsx",
+      "source": "file:src/renderer/components/RunShell.tsx",
+      "target": "file:src/renderer/ui/inkGlyphs.tsx",
       "kind": "imports"
     },
     {
@@ -166508,6 +167035,12 @@
       "id": "imports:src/renderer/components/TutorialHall.tsx->src/renderer/ui/index.ts",
       "source": "file:src/renderer/components/TutorialHall.tsx",
       "target": "file:src/renderer/ui/index.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/TutorialHall.tsx->src/renderer/ui/inkGlyphs.tsx",
+      "source": "file:src/renderer/components/TutorialHall.tsx",
+      "target": "file:src/renderer/ui/inkGlyphs.tsx",
       "kind": "imports"
     },
     {
@@ -171620,6 +172153,96 @@
       "id": "imports:src/renderer/ui/index.ts->src/renderer/ui/UiButton.tsx",
       "source": "file:src/renderer/ui/index.ts",
       "target": "file:src/renderer/ui/UiButton.tsx",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/ui/inkGlyphCanvas.ts->src/renderer/ui/inkGlyphPaths.ts",
+      "source": "file:src/renderer/ui/inkGlyphCanvas.ts",
+      "target": "file:src/renderer/ui/inkGlyphPaths.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/ui/inkGlyphPaths.ts->src/shared/boss-reward-rules.ts",
+      "source": "file:src/renderer/ui/inkGlyphPaths.ts",
+      "target": "file:src/shared/boss-reward-rules.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/ui/inkGlyphPaths.ts->src/shared/classic-run-setup.ts",
+      "source": "file:src/renderer/ui/inkGlyphPaths.ts",
+      "target": "file:src/shared/classic-run-setup.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/ui/inkGlyphPaths.ts->src/shared/contracts.ts",
+      "source": "file:src/renderer/ui/inkGlyphPaths.ts",
+      "target": "file:src/shared/contracts.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/ui/inkGlyphPaths.ts->src/shared/depth-rules.ts",
+      "source": "file:src/renderer/ui/inkGlyphPaths.ts",
+      "target": "file:src/shared/depth-rules.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/ui/inkGlyphs.test.tsx->src/renderer/components/codexScreenModel.ts",
+      "source": "file:src/renderer/ui/inkGlyphs.test.tsx",
+      "target": "file:src/renderer/components/codexScreenModel.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/ui/inkGlyphs.test.tsx->src/renderer/ui/inkGlyphPaths.ts",
+      "source": "file:src/renderer/ui/inkGlyphs.test.tsx",
+      "target": "file:src/renderer/ui/inkGlyphPaths.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/ui/inkGlyphs.test.tsx->src/renderer/ui/inkGlyphs.tsx",
+      "source": "file:src/renderer/ui/inkGlyphs.test.tsx",
+      "target": "file:src/renderer/ui/inkGlyphs.tsx",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/ui/inkGlyphs.test.tsx->src/shared/contracts.ts",
+      "source": "file:src/renderer/ui/inkGlyphs.test.tsx",
+      "target": "file:src/shared/contracts.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/ui/inkGlyphs.test.tsx->src/shared/depth-rules.ts",
+      "source": "file:src/renderer/ui/inkGlyphs.test.tsx",
+      "target": "file:src/shared/depth-rules.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/ui/inkGlyphs.test.tsx->src/shared/tile-suit-rules.ts",
+      "source": "file:src/renderer/ui/inkGlyphs.test.tsx",
+      "target": "file:src/shared/tile-suit-rules.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/ui/inkGlyphs.tsx->src/renderer/ui/inkGlyphPaths.ts",
+      "source": "file:src/renderer/ui/inkGlyphs.tsx",
+      "target": "file:src/renderer/ui/inkGlyphPaths.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/ui/inkGlyphs.tsx->src/shared/classic-run-setup.ts",
+      "source": "file:src/renderer/ui/inkGlyphs.tsx",
+      "target": "file:src/shared/classic-run-setup.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/ui/inkGlyphs.tsx->src/shared/contracts.ts",
+      "source": "file:src/renderer/ui/inkGlyphs.tsx",
+      "target": "file:src/shared/contracts.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/ui/inkGlyphs.tsx->src/shared/depth-rules.ts",
+      "source": "file:src/renderer/ui/inkGlyphs.tsx",
+      "target": "file:src/shared/depth-rules.ts",
       "kind": "imports"
     },
     {
@@ -195137,6 +195760,12 @@
       "kind": "tested_by"
     },
     {
+      "id": "tested_by:src/renderer/components/codexScreenModel.ts->file:src/renderer/ui/inkGlyphs.test.tsx",
+      "source": "file:src/renderer/components/codexScreenModel.ts",
+      "target": "file:src/renderer/ui/inkGlyphs.test.tsx",
+      "kind": "tested_by"
+    },
+    {
       "id": "tested_by:src/renderer/components/CollectionScreen.tsx->file:src/renderer/components/CollectionScreen.test.tsx",
       "source": "file:src/renderer/components/CollectionScreen.tsx",
       "target": "file:src/renderer/components/CollectionScreen.test.tsx",
@@ -197735,6 +198364,18 @@
       "kind": "tested_by"
     },
     {
+      "id": "tested_by:src/renderer/ui/inkGlyphPaths.ts->file:src/renderer/ui/inkGlyphs.test.tsx",
+      "source": "file:src/renderer/ui/inkGlyphPaths.ts",
+      "target": "file:src/renderer/ui/inkGlyphs.test.tsx",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:src/renderer/ui/inkGlyphs.tsx->file:src/renderer/ui/inkGlyphs.test.tsx",
+      "source": "file:src/renderer/ui/inkGlyphs.tsx",
+      "target": "file:src/renderer/ui/inkGlyphs.test.tsx",
+      "kind": "tested_by"
+    },
+    {
       "id": "tested_by:src/renderer/ui/strings/pairProximityUi.ts->file:src/renderer/ui/strings/pairProximityUi.test.ts",
       "source": "file:src/renderer/ui/strings/pairProximityUi.ts",
       "target": "file:src/renderer/ui/strings/pairProximityUi.test.ts",
@@ -199319,6 +199960,12 @@
       "kind": "tested_by"
     },
     {
+      "id": "tested_by:src/shared/contracts.ts->file:src/renderer/ui/inkGlyphs.test.tsx",
+      "source": "file:src/shared/contracts.ts",
+      "target": "file:src/renderer/ui/inkGlyphs.test.tsx",
+      "kind": "tested_by"
+    },
+    {
       "id": "tested_by:src/shared/contracts.ts->file:src/shared/achievement-reachability.test.ts",
       "source": "file:src/shared/contracts.ts",
       "target": "file:src/shared/achievement-reachability.test.ts",
@@ -200480,6 +201127,12 @@
       "id": "tested_by:src/shared/depth-rules.ts->file:src/renderer/components/ChooseYourPathScreen.test.tsx",
       "source": "file:src/shared/depth-rules.ts",
       "target": "file:src/renderer/components/ChooseYourPathScreen.test.tsx",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:src/shared/depth-rules.ts->file:src/renderer/ui/inkGlyphs.test.tsx",
+      "source": "file:src/shared/depth-rules.ts",
+      "target": "file:src/renderer/ui/inkGlyphs.test.tsx",
       "kind": "tested_by"
     },
     {
@@ -206324,6 +206977,12 @@
       "id": "tested_by:src/shared/tile-suit-rules.ts->file:src/renderer/components/RunShellFeaturedGoal.test.tsx",
       "source": "file:src/shared/tile-suit-rules.ts",
       "target": "file:src/renderer/components/RunShellFeaturedGoal.test.tsx",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:src/shared/tile-suit-rules.ts->file:src/renderer/ui/inkGlyphs.test.tsx",
+      "source": "file:src/shared/tile-suit-rules.ts",
+      "target": "file:src/renderer/ui/inkGlyphs.test.tsx",
       "kind": "tested_by"
     },
     {
