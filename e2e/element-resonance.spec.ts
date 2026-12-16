@@ -2,7 +2,7 @@ import { writeFileSync } from 'node:fs';
 import { expect as baseExpect, test, type Page } from '@playwright/test';
 import { buildVisualSaveJson, gotoWithSaveAndQuery } from './visualScreenHelpers';
 import { e2eLaunchOptions } from './launchOptions';
-import { openCastGuide } from './castGuideHelpers';
+import { openCastGuide, openRunDetails } from './castGuideHelpers';
 
 /**
  * Resonance in a real browser (`element-resonance-rules.ts`, 2026-10-02): every card gives off its
@@ -174,6 +174,7 @@ test.describe('on a phone', () => {
         const save = JSON.parse(buildVisualSaveJson(true, false));
         save.settings.masterVolume = 0;
         await gotoWithSaveAndQuery(page, JSON.stringify(save), 'hallRoom=element-flood');
+        await openRunDetails(page, 150_000);
         await expect(page.getByTestId('hud-resonance')).toBeVisible({ timeout: 150_000 });
         await expect(page.getByTestId('hud-resonance-tide')).toContainText('6');
         await page.screenshot({ path: 'output/playwright/element-strip-phone.png' });
