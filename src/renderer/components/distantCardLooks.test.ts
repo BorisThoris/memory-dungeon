@@ -2,7 +2,10 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Tile } from '../../shared/contracts';
 import { installCanvas2dMock } from '../../test/installCanvas2dMock';
 import { getDistantCardBase, paintDistantCard, paintDistantCardBase } from './tileTextures';
-import { getDistantCardLook, getDistantCardLookStats, resetDistantCardLooks } from './distantCardLooks';
+import { distantCardLookKey, getDistantCardLook as getLook, getDistantCardLookStats, resetDistantCardLooks } from './distantCardLooks';
+
+const getDistantCardLook = (tile: Tile, faceUp: boolean, locked: boolean, size: number, revision: number): HTMLCanvasElement =>
+    getLook(distantCardLookKey(tile, faceUp, locked, size, revision), tile, faceUp, locked, size);
 
 const bases = { face: { uuid: 'static-face' }, ember: { uuid: 'ember-back' }, tide: { uuid: 'tide-back' }, back: { uuid: 'classic-back' } };
 vi.mock('./tileTextures', () => ({

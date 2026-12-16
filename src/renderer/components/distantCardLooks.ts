@@ -75,29 +75,38 @@ const slotCanvas = (tileSize: number): HTMLCanvasElement => {
 };
 
 /**
- * The look of one distant card at one slot size: a canvas `tileSize` x `1.5 tileSize` holding exactly what
- * `paintDistantCard` paints for it. `textureRevision` is the board's art revision (an image landed, a back was
- * equipped); a look painted under an older revision is never returned.
+ * The name of a distant card's look at one slot size: everything `paintDistantCard` reads for it. Two cards with
+ * the same name look the same, so a page whose card became a new object with the same look keeps its slot as it
+ * is. `textureRevision` is the board's art revision (an image landed, a back was equipped).
  */
-export const getDistantCardLook = (tile: Tile, faceUp: boolean, locked: boolean, tileSize: number,
-    textureRevision: number): HTMLCanvasElement => {
-    const base = getDistantCardBase(tile, faceUp);
+export const distantCardLookKey = (tile: Tile, faceUp: boolean, locked: boolean, tileSize: number,
+    textureRevision: number): string => {
     // The base texture's uuid names the art it holds: an element's back, the equipped back (a new back is a new
     // texture), the static face. A back repainted in place when its plate decodes bumps the revision.
+    const base = getDistantCardBase(tile, faceUp);
     const art = `${tileSize}|${textureRevision}|${base?.uuid ?? 'none'}`;
-    const key = faceUp
-        ? `up|${art}|${tileKey(tile)}|${locked ? 1 : 0}`
-        : `down|${art}|${tile.findableKind ?? ''}|${(() => { const status = cardStatusMark(tile, locked); return status ? realmTileMarkKey(status) : ''; })()}`;
+    if (faceUp) return `up|${art}|${tileKey(tile)}|${locked ? 1 : 0}`;
+    const status = cardStatusMark(tile, locked);
+    return `down|${art}|${tile.findableKind ?? ''}|${status ? realmTileMarkKey(status) : ''}`;
+};
+
+/**
+ * The look named `key` (`distantCardLookKey`): a canvas `tileSize` x `1.5 tileSize` holding exactly what
+ * `paintDistantCard` paints for the card, painted now if the cache does not hold it.
+ */
+export const getDistantCardLook = (key: string, tile: Tile, faceUp: boolean, locked: boolean,
+    tileSize: number): HTMLCanvasElement => {
     const cached = take(key);
     if (cached) return cached;
     let scaledBase: HTMLCanvasElement | undefined;
     if (faceUp) {
-        const baseKey = `base|${art}`;
+        // The face-up look's key starts with its art: the static face at this size and revision.
+        const baseKey = `base|${key.split('|').slice(1, 4).join('|')}`;
         scaledBase = take(baseKey) ?? undefined;
         if (!scaledBase) {
             const canvas = slotCanvas(tileSize);
             const context = canvas.getContext('2d', { willReadFrequently: true });
-            if (context) paintDistantCardBase(context, canvas, base);
+            if (context) paintDistantCardBase(context, canvas, getDistantCardBase(tile, true));
             scaledBase = keep(baseKey, canvas);
         }
     }
