@@ -17,7 +17,7 @@ Steamworks > Application > Stats & Achievements > Achievements. One row each, pl
 | ACH_TRAIT_SCHOLAR | Trait Scholar | Match all four tile traits in a single run. |
 | ACH_NO_POWERS_TEN | Bare Hands | Reach floor 10 in a run where you used no powers. |
 | ACH_FIRST_FEVER | Fever | Break a chunk at the Fever rung of the chain. |
-| ACH_CHUNK_SIX | Fourfold | Take four pairs or more with a single chunk break - a Fever break at its cap. |
+| ACH_CHUNK_FOUR | Fourfold | Take four pairs or more with a single chunk break - a Fever break at its cap. |
 | ACH_EXTREME_FEVER | Extreme Fever | Clear a floor with the chain still at Fever when the last pair goes. |
 | ACH_NOTHING_HELD_IT | Nothing held it | Watch a suit's last pairs drop with a break, without a match touching them. |
 | ACH_CHAIN_REACTION | Chain reaction | Send a pop three waves deep: the wave walks on from where it stopped, and on again. |

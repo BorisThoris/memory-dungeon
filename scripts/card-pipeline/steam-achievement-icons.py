@@ -16,7 +16,7 @@ This reads the first dark-ground take `<takes>/<id>-cNN.png` (768x768) from a ru
                              table from `yarn steam:partner-config`; it needs Node, run it in the VM)
 
 A take is named for the entry's `id`, the in-game AchievementId; the icons are named for its Steam API
-name, the entry's `steamApiName` where it differs from the id (the score achievements, SR-B1: the
+name, the entry's `steamApiName` where it differs from the id (the score achievements and the chunk one, SR-B1: the
 take `ACH_SCORE_TEN_THOUSAND-c01.png` is the 100,000-point vault, cut to ACH_SCORE_HUNDRED_THOUSAND_*).
 
 The takes of the 2026-10-24 batch are in D:/agent-work/memory-dungeon/2026-10-24-steam-icons (not in

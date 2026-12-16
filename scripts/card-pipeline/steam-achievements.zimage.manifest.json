@@ -89,7 +89,8 @@
     },
     {
       "id": "ACH_CHUNK_SIX",
-      "target": "project-media/steam/achievements/ACH_CHUNK_SIX.jpg",
+      "steamApiName": "ACH_CHUNK_FOUR",
+      "target": "project-media/steam/achievements/ACH_CHUNK_FOUR.jpg",
       "seed": 55130,
       "prompt": "Dark fantasy game achievement emblem: four stone tiles shattering apart, centred on a round dark stone medallion with a thin gold rim, warm rim light, deep shadows, painterly digital painting, a single clear emblem that fills the square image edge to edge, crisp silhouette readable at small size."
     },

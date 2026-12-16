@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import {
     RICH_PRESENCE_VDF_PATH,
     renderAchievementRows,
@@ -185,10 +185,7 @@ describe('the Steam achievement API names (SR-B1)', () => {
         // An API name is permanent once a player unlocks it on Steam; a name that says a thousand
         // for a rule that asks ten thousand is wrong for ever. `ACH_SCORE_THOUSAND` was exactly
         // that until SR-B1. A new numbered name needs a probe here; a renumbered rule fails here.
-        // TEMPORARY: ACH_CHUNK_SIX asks four pairs; renamed in the next commit.
-        const numbered = ACHIEVEMENT_IDS.filter(
-            (id) => id !== 'ACH_CHUNK_SIX' && numberInApiName(STEAM_ACHIEVEMENT_API_NAME[id]) !== null
-        );
+        const numbered = ACHIEVEMENT_IDS.filter((id) => numberInApiName(STEAM_ACHIEVEMENT_API_NAME[id]) !== null);
         expect(numbered.length).toBeGreaterThan(10);
         for (const id of numbered) {
             const apiName = STEAM_ACHIEVEMENT_API_NAME[id];
@@ -200,5 +197,24 @@ describe('the Steam achievement API names (SR-B1)', () => {
             expect(evaluateAchievementUnlocks(at.run, at.save), `${apiName} at ${n}`).toContain(id);
             expect(evaluateAchievementUnlocks(below.run, below.save), `${apiName} at ${n - 1}`).not.toContain(id);
         }
+    });
+
+    it('names every icon and icon-manifest entry for its API name, and leaves no other icon', () => {
+        // The bulk upload assigns an icon by its file name, so an icon must carry the API name, not the id.
+        const manifest = JSON.parse(
+            readFileSync('scripts/card-pipeline/steam-achievements.zimage.manifest.json', 'utf8')
+        ) as { entries: { id: AchievementId; steamApiName?: string; target: string }[] };
+        expect(manifest.entries.map((entry) => entry.id).sort()).toEqual([...ACHIEVEMENT_IDS].sort());
+        for (const entry of manifest.entries) {
+            const apiName = STEAM_ACHIEVEMENT_API_NAME[entry.id];
+            expect(entry.steamApiName ?? entry.id, entry.id).toBe(apiName);
+            expect(entry.target, entry.id).toBe(`project-media/steam/achievements/${apiName}.jpg`);
+        }
+        const icons = readdirSync('project-media/steam/achievements').filter((file) => file.endsWith('.jpg'));
+        const expected = ACHIEVEMENT_IDS.flatMap((id) => [
+            `${STEAM_ACHIEVEMENT_API_NAME[id]}_ACHIEVED.jpg`,
+            `${STEAM_ACHIEVEMENT_API_NAME[id]}_UNACHIEVED.jpg`
+        ]);
+        expect(icons.sort()).toEqual(expected.sort());
     });
 });

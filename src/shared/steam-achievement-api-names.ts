@@ -10,7 +10,8 @@ import type { AchievementId } from './contracts';
  * their thresholds. `ACH_SCORE_THOUSAND` asks for 10,000 points and is `ACH_SCORE_TEN_THOUSAND` on
  * Steam; `ACH_SCORE_TEN_THOUSAND` asks for 100,000 and is `ACH_SCORE_HUNDRED_THOUSAND`. Note the
  * reuse: the in-game id `ACH_SCORE_TEN_THOUSAND` is not the Steam API name `ACH_SCORE_TEN_THOUSAND`.
- * Once players unlock these on Steam the API names can never change again.
+ * `ACH_CHUNK_SIX` ("Fourfold") asks four pairs from one break since the pop was capped, and is
+ * `ACH_CHUNK_FOUR` on Steam. Once players unlock these on Steam the API names can never change again.
  *
  * This lives in `shared/` rather than beside the adapter because the adapter imports the native
  * `steamworks.js` binding, which nothing under test can load. The map is the part that has to be
@@ -24,7 +25,7 @@ export const STEAM_ACHIEVEMENT_API_NAME = {
     ACH_LAST_LIFE: 'ACH_LAST_LIFE',
     ACH_LEVEL_FIVE: 'ACH_LEVEL_FIVE',
     ACH_FIRST_FEVER: 'ACH_FIRST_FEVER',
-    ACH_CHUNK_SIX: 'ACH_CHUNK_SIX',
+    ACH_CHUNK_SIX: 'ACH_CHUNK_FOUR',
     ACH_EXTREME_FEVER: 'ACH_EXTREME_FEVER',
     ACH_NOTHING_HELD_IT: 'ACH_NOTHING_HELD_IT',
     ACH_CHAIN_REACTION: 'ACH_CHAIN_REACTION',
