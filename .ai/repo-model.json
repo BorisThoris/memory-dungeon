@@ -3,7 +3,7 @@
   "generator": "scripts/ai-repo-model.mjs",
   "repository": {
     "name": "memory-dungeon",
-    "trackedFileCount": 4101,
+    "trackedFileCount": 4102,
     "codeFileCount": 1731,
     "exportedSymbolCount": 5679,
     "contentItemCount": 16,
@@ -4089,8 +4089,8 @@
     {
       "path": "e2e/a11y-scoped-routes.spec.ts",
       "category": "test",
-      "bytes": 8249,
-      "sha256": "dcfaa1b11f23b1cbad332f8804768bfacbec87c6271a396819b277938b9d3671"
+      "bytes": 8309,
+      "sha256": "efa4bbc77533a70ab56796af29062cc91cd6dfc050822f852edb5a227e673dc0"
     },
     {
       "path": "e2e/achievements-collection.spec.ts",
@@ -4125,8 +4125,8 @@
     {
       "path": "e2e/board-particles.spec.ts",
       "category": "test",
-      "bytes": 12429,
-      "sha256": "20f6f016e66164499f2faa528cc61eafc0363f6b4f80196df4ae0f3f1c829254"
+      "bytes": 12489,
+      "sha256": "e41aa8ac3f3b08443ae500fafac474f0c800996dbf6f955daf07065685cf49ae"
     },
     {
       "path": "e2e/boardOverlayClearance.ts",
@@ -4233,8 +4233,8 @@
     {
       "path": "e2e/element-resonance.spec.ts",
       "category": "test",
-      "bytes": 11619,
-      "sha256": "f933af325f43f6d60559217cded6b0531b3e93e4e1820dd05a042a610d907625"
+      "bytes": 11679,
+      "sha256": "3927e07e673c486ddb87d5442a4e2178355f1e9af742bffbff68cc1d0834c66e"
     },
     {
       "path": "e2e/elemental-goals-camp.spec.ts",
@@ -4315,10 +4315,16 @@
       "sha256": "c0f8b5bf9ba200613c36d26af14f9dcbc5c56b97fd232f12f2fc89387bee419a"
     },
     {
+      "path": "e2e/launchOptions.ts",
+      "category": "test",
+      "bytes": 3861,
+      "sha256": "a1379404d982608f096ef16157b58d037cabc2d3cd7ee88c7757f4c52b7c917c"
+    },
+    {
       "path": "e2e/living-elements.spec.ts",
       "category": "test",
-      "bytes": 8381,
-      "sha256": "1f11cff94fb0b64dbab068a8bc8a579df16d3d135014976d87a88f6f677c61a1"
+      "bytes": 8441,
+      "sha256": "070e6b68be16024adda576b651af2870e1a63f77d6699579671c7bfe4199e969"
     },
     {
       "path": "e2e/locales.spec.ts",
@@ -4545,8 +4551,8 @@
     {
       "path": "e2e/store-look.spec.ts",
       "category": "test",
-      "bytes": 7406,
-      "sha256": "2c5cb6e8af310a622bf2a4bfb625b1a04ca100e45a0b503dbe0ad6336a630b71"
+      "bytes": 7466,
+      "sha256": "c5e19b6f0abaec4157bbd98f071f884cdc5edc16bd81beadc2d8fba379f8e4c1"
     },
     {
       "path": "e2e/test-hall.spec.ts",
@@ -4563,8 +4569,8 @@
     {
       "path": "e2e/tile-card-face-dom.spec.ts",
       "category": "test",
-      "bytes": 1331,
-      "sha256": "491ea59785b15e235cdebf688b329773288e17a152ff892be2d23d9eb64770a2"
+      "bytes": 1375,
+      "sha256": "4cd9375ea079791633b82b289157703f647bbe26f233857564697d8e4f4a2d10"
     },
     {
       "path": "e2e/tile-card-face-illustration-benchmark.spec.ts",
@@ -4689,8 +4695,8 @@
     {
       "path": "e2e/visual-upgrade.spec.ts",
       "category": "test",
-      "bytes": 3188,
-      "sha256": "9e2ff03801973e35ada7cb832c22dc328897cfaccceee3f132c2a83cbce00531"
+      "bytes": 3248,
+      "sha256": "79fc0d9bc8d709daaf8416a44eeee1e47578c68c56fce92b59c54aa0a09fe6d4"
     },
     {
       "path": "e2e/visualInventoryDevices.ts",
@@ -4929,8 +4935,8 @@
     {
       "path": "playwright.config.ts",
       "category": "configuration",
-      "bytes": 6993,
-      "sha256": "23e53ca7582b3a4fbec8919beba9c224f1a735567d5118a601a6f51d4a0e4bb7"
+      "bytes": 4110,
+      "sha256": "e8ed911f352d92517a6bd7d914c4e6c751c181b7de2b5d9eacc7c8a3decec57b"
     },
     {
       "path": "playwright.demo.config.ts",
