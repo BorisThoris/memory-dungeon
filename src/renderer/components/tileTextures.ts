@@ -8,20 +8,19 @@ import {
     SRGBColorSpace,
     Texture
 } from 'three';
-import type { GraphicsQualityPreset, Tile, TileSuit } from '../../shared/contracts';
+import type { GraphicsQualityPreset, SaveData, Tile, TileSuit } from '../../shared/contracts';
+import { getEquippedCardBackId } from '../../shared/cosmetics';
 import { elementTexture } from './ElementCardBack';
+import { CARD_BACK_ART, type CardBackSpinDisc } from './cardBackArt';
+import type { CardBackId } from '../../shared/cosmetic-ids';
 import { cardStatusMark } from './realmTileMarkKey';
 import { paintCardStatus } from './cardStatusPaint';
 import { RENDERER_THEME } from '../styles/theme';
-import referenceBackTextureUrl from '../assets/textures/cards/card-back-painted.webp';
-import cardBackGlowTextureUrl from '../assets/textures/cards/card-back-glow-runes.webp';
 import elementBackEmberUrl from '../assets/textures/cards/card-back-element-ember.webp';
 import elementBackTideUrl from '../assets/textures/cards/card-back-element-tide.webp';
 import elementBackMossUrl from '../assets/textures/cards/card-back-element-moss.webp';
 import elementBackBoneUrl from '../assets/textures/cards/card-back-element-bone.webp';
-import cardBackSpinTextureUrl from '../assets/textures/cards/card-back-spin.webp';
 import cardFaceGlowTextureUrl from '../assets/textures/cards/card-face-glow.webp';
-import cardBackNormalTextureUrl from '../assets/textures/cards/back-normal.webp';
 import cardFaceTextureUrl from '../assets/textures/cards/front-face.webp';
 import cardFaceNormalTextureUrl from '../assets/textures/cards/front-normal.webp';
 import edgeTextureUrl from '../assets/textures/cards/edge.png';
@@ -300,21 +299,17 @@ export const invalidateVersionedTileFaceTextureCaches = (): void => {
  * flat placeholder vectors: a brown slab with a diamond on it. That is what every card in the game
  * was, front and back.
  */
+/*
+ * The card back's four images come from the equipped back (`cardBackArt.ts`, the Collection's pick), so they are
+ * resolved when they load (`textureImageUrl`) rather than listed here: the classic's are the gold labyrinth.
+ */
 const textureImageUrls = {
-    /** Hidden-side card raster (WebGL back plane, DOM .cardFaceBack): the gold labyrinth. */
-    cardReference: referenceBackTextureUrl,
-    /** The back's own light, keyed out of the plate: rises with the chain (`AnimatedCardBackGlow`). */
-    cardBackGlow: cardBackGlowTextureUrl,
-    /** The labyrinth medallion's light alone, turned over the still plate as the chain climbs. */
-    cardBackSpin: cardBackSpinTextureUrl,
     /** The gems set around the face's frame: the same light on the side the player is reading. */
     cardFaceGlow: cardFaceGlowTextureUrl,
     /** Face-up panel raster (WebGL front plane, DOM .cardFaceFront): the gold frame round the illustration. */
     cardFace: cardFaceTextureUrl,
     /** Tangent-space normal for WebGL face-up raster plane (`front-normal.webp`). */
     cardFaceNormal: cardFaceNormalTextureUrl,
-    /** Tangent-space normal for WebGL hidden-side raster plane (`back-normal.webp`). */
-    cardBackNormal: cardBackNormalTextureUrl,
     edge: edgeTextureUrl,
     panelRoughness: panelRoughnessTextureUrl,
     edgeRoughness: edgeRoughnessTextureUrl,
@@ -325,7 +320,24 @@ const textureImageUrls = {
     elementBackBone: elementBackBoneUrl
 } as const;
 
-type TextureImageId = keyof typeof textureImageUrls;
+/** The equipped back's images: the plate (WebGL back plane), its keyed light, the turning medallion, its relief normal. */
+const CARD_BACK_IMAGE_IDS = ['cardReference', 'cardBackGlow', 'cardBackSpin', 'cardBackNormal'] as const;
+type CardBackImageId = (typeof CARD_BACK_IMAGE_IDS)[number];
+type TextureImageId = keyof typeof textureImageUrls | CardBackImageId;
+
+let activeCardBackId: CardBackId = 'card_back_classic';
+
+const isCardBackImageId = (id: TextureImageId): id is CardBackImageId => (CARD_BACK_IMAGE_IDS as readonly string[]).includes(id);
+
+/** Where an image loads from; null for a back that has no such layer (an earned back has no relief normal). */
+const textureImageUrl = (id: TextureImageId): string | null => {
+    if (!isCardBackImageId(id)) {
+        return textureImageUrls[id];
+    }
+    const art = CARD_BACK_ART[activeCardBackId];
+    return id === 'cardReference' ? art.plate : id === 'cardBackGlow' ? art.glow : id === 'cardBackSpin' ? art.spin : art.normal;
+};
+
 
 export const TILE_TEXTURE_IMAGE_IDS = [
     'cardReference',
@@ -351,9 +363,23 @@ const ELEMENT_BACK_PLATE_IDS = {
     bone: 'elementBackBone'
 } as const satisfies Record<TileSuit, TextureImageId>;
 
+/*
+ * The hidden faces drawn from the back's plate. Their keys start with the render profile, not the texture version, so
+ * `invalidateVersionedTileFaceTextureCaches` never reached them: a face drawn before its plate decoded kept the
+ * procedural stand-in for good. Boot's preload hid that; switching backs on a mounted board showed it.
+ */
+const disposeHiddenBackFaces = (): void => {
+    for (const key of [...textureCache.keys()]) {
+        if (key.includes(':shared-hidden-back:')) {
+            disposeCachedTexture(key);
+        }
+    }
+};
+
 const invalidateCachesAfterImageLoad = (id: TextureImageId): void => {
     if (id === 'cardReference') {
         invalidateVersionedTileFaceTextureCaches();
+        disposeHiddenBackFaces();
     } else if (id === 'cardFace') {
         invalidateStaticCardFaceTexture();
     } else if (id === 'cardFaceNormal') {
@@ -447,11 +473,53 @@ const startTextureImageLoad = (id: TextureImageId, retryFailed: boolean): Promis
         }, TILE_TEXTURE_IMAGE_LOAD_TIMEOUT_MS);
     });
 
+    const url = textureImageUrl(id);
+    if (url === null) {
+        textureImages.set(id, { attempts: TILE_TEXTURE_IMAGE_MAX_ATTEMPTS, image: null, status: 'error' });
+        return Promise.resolve();
+    }
     textureImages.set(id, { attempts, image: null, promise, status: 'loading' });
-    image.src = textureImageUrls[id];
+    image.src = url;
 
     return promise;
 };
+
+/**
+ * Put another card back on the board (the Collection's pick, `getEquippedCardBackId`). The old back's images, its
+ * raster layers and every cached hidden face are dropped, and the new set starts loading; a load of the old set
+ * still in flight is ignored when it lands (its promise is no longer the map's). Listeners redraw, as for any image.
+ * Returns whether anything changed.
+ */
+const setActiveCardBack = (id: CardBackId): boolean => {
+    if (id === activeCardBackId || !(id in CARD_BACK_ART)) {
+        return false;
+    }
+    activeCardBackId = id;
+    for (const imageId of CARD_BACK_IMAGE_IDS) {
+        textureImages.delete(imageId);
+        rasterTextureCache.get(imageId)?.dispose();
+        rasterTextureCache.delete(imageId);
+    }
+    disposeRasterBackNormalTexture();
+    disposeHiddenBackFaces();
+    if (canDraw()) {
+        for (const imageId of CARD_BACK_IMAGE_IDS) {
+            void startTextureImageLoad(imageId, true);
+        }
+    }
+    emitTextureImageUpdate();
+    return true;
+};
+
+/** The equipped back's turning disc, where it was cut (`CardBackArt.spinDisc`); null on the classic. */
+export const getCardBackSpinDisc = (): CardBackSpinDisc | null => CARD_BACK_ART[activeCardBackId].spinDisc ?? null;
+
+/** The save's card back on the board (`getEquippedCardBackId`); App calls it as the save loads and changes. */
+export const showEquippedCardBack = (save: SaveData): boolean => setActiveCardBack(getEquippedCardBackId(save));
+
+/** The equipped back's images, decoded: the first board waits on them too, in case the pick changed after boot's preload. */
+export const preloadEquippedCardBackImages = (): Promise<void> =>
+    canDraw() ? Promise.all(CARD_BACK_IMAGE_IDS.map((id) => startTextureImageLoad(id, true))).then(() => undefined) : Promise.resolve();
 
 /** Ensures all card PNGs are decoded so the tile board can build CanvasTextures without a first-frame hitch. */
 export const preloadTileTextureImages = (): Promise<void> => {
@@ -1369,7 +1437,7 @@ const drawCardBase = (
 
 const buildKey = (tile: Tile, face: TileFace, variant: FaceVariant, layer: TileLayer): string => {
     if (face === 'back' && variant === 'hidden') {
-        return `${TILE_RENDER_PROFILE_CACHE_SALT}:${TILE_TEXTURE_VERSION}:${layer}:${variant}:${face}:shared-hidden-back`;
+        return `${TILE_RENDER_PROFILE_CACHE_SALT}:${TILE_TEXTURE_VERSION}:${layer}:${variant}:${face}:shared-hidden-back:${activeCardBackId}`;
     }
 
     return `${TILE_RENDER_PROFILE_CACHE_SALT}:${TILE_TEXTURE_VERSION}:${layer}:${variant}:${face}:${tile.id}:${tile.pairKey}:${tile.symbol}:${tile.label}`;

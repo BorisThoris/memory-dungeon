@@ -5,6 +5,9 @@ import type { GraphicsQualityPreset, RunState } from '../../shared/contracts';
 import { GameplayScene } from './GameplayScene';
 import { modeTitle } from './inventoryScreenModel';
 import styles from './RunLoadingScreen.module.css';
+import { useAppStore } from '../store/useAppStore';
+import { getEquippedCardBackId } from '../../shared/cosmetics';
+import { cardBackPlateUrl } from './cardBackArt';
 
 interface RunLoadingScreenProps {
     /** Null before a run exists; the screen then falls back to generic descent copy. */
@@ -36,6 +39,8 @@ export const RunLoadingScreen = ({ quality = 'medium', reduceMotion = false, run
     const [progress, setProgress] = useState<RunAssetProgress | null>(null);
     useEffect(() => subscribeRunAssetProgress(setProgress), []);
     const railFill = progress ? progress.completed / progress.total : 0;
+    // The deck being dealt is the board's own back: the one the player picked in the Collection.
+    const cardBackUrl = cardBackPlateUrl(getEquippedCardBackId(useAppStore((state) => state.saveData)));
 
     return (
         <div aria-live="polite" className={styles.screen} data-testid="run-loading-screen" role="status">
@@ -56,7 +61,7 @@ export const RunLoadingScreen = ({ quality = 'medium', reduceMotion = false, run
 
                 <div aria-hidden="true" className={styles.deck}>
                     {Array.from({ length: DEALT_CARD_COUNT }, (_unused, index) => (
-                        <span className={styles.card} key={index} style={{ '--deal-i': index } as CSSProperties} />
+                        <span className={styles.card} key={index} style={{ '--deal-i': index, '--card-back-image': `url("${cardBackUrl}")` } as CSSProperties} />
                     ))}
                 </div>
 

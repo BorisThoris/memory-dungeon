@@ -30,6 +30,7 @@ import { createCardArcaneGlowMaterial } from './cardArcaneGlowMaterial';
 import { createMatchedCardRimFireMaterial } from './matchedCardRimFireMaterial';
 import { gameplayRenderQualityProfile } from './gameplayRenderProfile';
 import { TileBoardCardSurface } from './TileBoardCardSurface';
+import type { CardBackSpinPlacement } from './AnimatedCardGlow';
 import { RealmTileMarks } from './RealmTileMarks';
 import { cardStatusBlocksTurning, cardStatusMark } from './realmTileMarkKey';
 import { ElementCardBack } from './ElementCardBack';
@@ -87,6 +88,7 @@ import type { TileTransform } from './tileBoardTransform';
 import {
     getCardBackGlowTexture,
     getCardBackRasterNormalMapTexture,
+    getCardBackSpinDisc,
     getCardBackSpinTexture,
     getCardFaceGlowTexture,
     getCardFaceRasterNormalMapTexture,
@@ -372,6 +374,14 @@ const TileBezelInner = ({
     const cardBackSpinTexture = useMemo(() => {
         void textureRevision;
         return getCardBackSpinTexture();
+    }, [textureRevision]);
+    // An earned back's disc sits where its own painting put it (`cardBackArt.ts`); the classic's stays centred.
+    const cardBackSpinPlacement = useMemo((): CardBackSpinPlacement | null => {
+        void textureRevision;
+        const disc = getCardBackSpinDisc();
+        return disc
+            ? { x: (disc.cx - 0.5) * CARD_WIDTH, y: (0.5 - disc.cy) * CARD_HEIGHT, scale: (2 * disc.r * CARD_WIDTH) / CARD_BACK_SPIN_SIZE }
+            : null;
     }, [textureRevision]);
     const cardBackSpinGeometry = useMemo(
         () => new PlaneGeometry(CARD_BACK_SPIN_SIZE, CARD_BACK_SPIN_SIZE, 1, 1),
@@ -824,6 +834,7 @@ const TileBezelInner = ({
                         cardBackGlowTexture={cardBackGlowTexture}
                         cardBackSpinGeometry={cardBackSpinGeometry}
                         cardBackSpinTexture={cardBackSpinTexture}
+                        cardBackSpinPlacement={cardBackSpinPlacement}
                         cardBackVisible={!faceUp}
                         cardFaceGlowTexture={cardFaceGlowTexture}
                         cardGlowAnimated={cardGlowAnimated && !statusBlocksTurning}

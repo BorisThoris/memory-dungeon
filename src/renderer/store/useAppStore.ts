@@ -1,5 +1,6 @@
 import { applyMissBudget } from '../../shared/miss-bank';
 import { toggleRelicBan as toggleRelicBanRule } from '../../shared/relic-ban-rules';
+import { equipCosmetic as equipCosmeticRule } from '../../shared/cosmetics';
 import { GAME_RULES_VERSION } from '../../shared/contracts';
 import { getActiveContentLock } from '../../shared/content-lock-state';
 import { applyEvolution } from '../../shared/relic-evolution-rules';
@@ -415,6 +416,13 @@ export const useAppStore = create<AppState>((set, get) => ({
         if (next === null) return;
         const { relicBans: _old, ...rest } = saveData;
         const nextSave: SaveData = next.length > 0 ? { ...rest, relicBans: next } : rest;
+        set({ saveData: nextSave });
+        runPersistenceInBackground(() => persistSaveDataSafely(nextSave));
+    },
+
+    equipCosmetic: (id) => {
+        const nextSave = equipCosmeticRule(get().saveData, id);
+        if (!nextSave) return;
         set({ saveData: nextSave });
         runPersistenceInBackground(() => persistSaveDataSafely(nextSave));
     },

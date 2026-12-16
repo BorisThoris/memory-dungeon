@@ -42,7 +42,16 @@ interface AnimatedCardGlowProps {
     /** The turning medallion, on the side that has one; omitted on the face. */
     spinGeometry?: PlaneGeometry;
     spinTexture?: Texture | null;
+    /** Where the disc turns, off the card's centre and scaled, for a back whose ring is not the classic's; null keeps it centred. */
+    spinPlacement?: CardBackSpinPlacement | null;
     z: number;
+}
+
+/** The turning disc's offset from the card's centre and its scale against `CARD_BACK_SPIN_SIZE` (`TileBezel.tsx`). */
+export interface CardBackSpinPlacement {
+    x: number;
+    y: number;
+    scale: number;
 }
 
 export const AnimatedCardGlow = memo(
@@ -57,6 +66,7 @@ export const AnimatedCardGlow = memo(
         seed,
         spinGeometry,
         spinTexture = null,
+        spinPlacement = null,
         z
     }: AnimatedCardGlowProps) => {
         const glowMatRef = useRef<MeshBasicMaterial | null>(null);
@@ -120,9 +130,10 @@ export const AnimatedCardGlow = memo(
                 {spinTexture && spinGeometry && animated ? (
                     <mesh
                         geometry={spinGeometry}
-                        position={[0, 0, z + 0.00008]}
+                        position={[spinPlacement?.x ?? 0, spinPlacement?.y ?? 0, z + 0.00008]}
                         raycast={noopMeshRaycast}
                         ref={spinMeshRef}
+                        scale={spinPlacement ? [spinPlacement.scale, spinPlacement.scale, 1] : 1}
                         renderOrder={5}
                         visible={visible}
                     >

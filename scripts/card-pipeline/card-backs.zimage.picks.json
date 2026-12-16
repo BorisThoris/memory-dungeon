@@ -1,0 +1,57 @@
+{
+  "$comment": "Takes chosen for the earned card backs (2026-12-16), by eye from the contact sheets: a clean ring of cyan runes round a centred emblem, the field distinct from the classic and the four element plates. Each take is cut out of its studio ground, padded (never stretched) to 1052x1536 on the classic's near-black surround, and its ring measured; the disc (cx, cy of the plate's width and height, r of its width) is the cutter's --disc and cardBackArt.ts's spinDisc, hollowed to the ring (--disc-inner 0.661) unless the emblem is round.",
+  "card-back-lantern-moth": {
+    "take": "c04",
+    "disc": [
+      0.495,
+      0.506,
+      0.316
+    ],
+    "discInner": 0.661
+  },
+  "card-back-ember-crown": {
+    "take": "c04",
+    "disc": [
+      0.512,
+      0.486,
+      0.328
+    ],
+    "discInner": 0.661
+  },
+  "card-back-keepers-keys": {
+    "take": "c02",
+    "disc": [
+      0.496,
+      0.482,
+      0.328
+    ],
+    "discInner": 0.661
+  },
+  "card-back-cartographer-astrolabe": {
+    "take": "c03",
+    "disc": [
+      0.478,
+      0.481,
+      0.319
+    ],
+    "discInner": 0.0
+  },
+  "card-back-warden-seal": {
+    "take": "c03",
+    "disc": [
+      0.501,
+      0.484,
+      0.274
+    ],
+    "discInner": 0.661
+  },
+  "card-back-abyss-serpent": {
+    "take": "c03",
+    "disc": [
+      0.515,
+      0.475,
+      0.349
+    ],
+    "discInner": 0.661
+  }
+}

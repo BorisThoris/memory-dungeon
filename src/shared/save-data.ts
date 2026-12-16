@@ -16,6 +16,7 @@ import {
     type GameMode,
     type MutatorId,
     type PlayerStatsPersisted,
+    type CosmeticSlot,
     type RelicId,
     type RunEndReason,
     type RunSummary,
@@ -25,7 +26,7 @@ import {
 import { z } from 'zod';
 import { DEFAULT_KEY_BINDINGS, normalizeKeyBindings } from './key-bindings';
 import type { ChainTier } from './chain-tier-rules';
-import { COSMETIC_IDS } from './cosmetic-ids';
+import { COSMETIC_IDS, COSMETIC_SLOTS, cosmeticSlotOfId, type CosmeticId } from './cosmetic-ids';
 import { HONOR_UNLOCK_IDS } from './honor-unlock-ids';
 import { runArray, runFilteredArray } from './run-array-guards';
 import { isRunRecord } from './run-record-guards';
@@ -458,6 +459,7 @@ export const saveDataBoundarySchema = objectBoundarySchema.extend({
     playerStats: unknownRecordBoundarySchema,
     powersFtueSeen: z.unknown().optional(),
     relicBans: z.unknown().optional(),
+    equippedCosmetics: z.unknown().optional(),
     schemaVersion: z.unknown().optional(),
     settings: z.preprocess(
         (value) => value && typeof value === 'object' && !Array.isArray(value) ? value : undefined,
@@ -485,6 +487,7 @@ type SaveDataNormalizationInput = {
     unlocks?: unknown;
     powersFtueSeen?: unknown;
     relicBans?: unknown;
+    equippedCosmetics?: unknown;
     memoryHelpNoteSeen?: unknown;
 };
 
@@ -745,8 +748,27 @@ export const normalizeSaveData = (input?: SaveDataNormalizationInput | null): Sa
         ...(input.memoryHelpNoteSeen === true ? { memoryHelpNoteSeen: true } : {}),
         // The ban list (`relic-ban-rules.ts`): kept only when it names a relic; an unknown id or a repeat is dropped.
         // The rules' own limits (the cap, the rarities) are applied as each run starts, so a list stays the player's.
-        ...(normalizeRelicBans(input.relicBans).length > 0 ? { relicBans: normalizeRelicBans(input.relicBans) } : {})
+        ...(normalizeRelicBans(input.relicBans).length > 0 ? { relicBans: normalizeRelicBans(input.relicBans) } : {}),
+        // The Collection's picks (`cosmetics.ts`): kept only when a slot names a cosmetic of that slot. Whether the save
+        // still owns it is asked as the slot is drawn, so a pick survives a profile that lost and regained the unlock.
+        ...(Object.keys(normalizeEquippedCosmetics(input.equippedCosmetics)).length > 0
+            ? { equippedCosmetics: normalizeEquippedCosmetics(input.equippedCosmetics) }
+            : {})
     };
+};
+
+const normalizeEquippedCosmetics = (input: unknown): Partial<Record<CosmeticSlot, CosmeticId>> => {
+    if (!isUnknownRecord(input)) {
+        return {};
+    }
+    const picks: Partial<Record<CosmeticSlot, CosmeticId>> = {};
+    for (const slot of COSMETIC_SLOTS) {
+        const id = input[slot];
+        if (typeof id === 'string' && cosmeticSlotOfId(id) === slot) {
+            picks[slot] = id as CosmeticId;
+        }
+    }
+    return picks;
 };
 
 const normalizeRelicBans = (input: unknown): RelicId[] =>

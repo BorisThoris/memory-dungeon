@@ -129,6 +129,7 @@ Seed ranges, so nothing collides:
 | **57xxx** | boss emblems (new) |
 | **58xxx** | residents (new) |
 | **59xxx** | element card backs (new) |
+| **60xxx** | earned card backs (`card-backs.zimage.manifest.json`, gap 8 of the competitor refresh) |
 | 71000-71400 | relics |
 | **71500-71710** | pool relics (new) |
 | **72000-72060** | store wares (new) |

@@ -1,0 +1,47 @@
+{
+  "$comment": "Earned card backs (gap 8 of docs/product/COMPETITOR_REFRESH_2026-12-15.md, 2026-12-16): six painted backs in the classic back's house style (card-back-painted.webp: gold filigree frame, a centred round medallion at the plate's centre ringed by cyan runes), each a different field and emblem. Rendered at the classic's runtime size (1056x1536, cropped to 1052x1536 WebP). The cyan runes are what cut_card_back_glow.py keys into the rising glow layer, and the medallion sits where the classic's does so the spin disc (0.5, 0.487, 0.315) lands on it. Positive-only prompts; candidate n at seed + n - 1.",
+  "defaults": {
+    "width": 1056,
+    "height": 1536,
+    "steps": 8,
+    "candidates": 4
+  },
+  "entries": [
+    {
+      "id": "card-back-lantern-moth",
+      "target": "src/renderer/assets/textures/cards/card-back-lantern-moth.webp",
+      "seed": 60010,
+      "prompt": "Ornate dark fantasy playing card back, a deep midnight indigo field patterned with tiny gold stars, the medallion holds a glowing brass lantern with a warm candle flame, pale moths with spread wings circling the lantern, seen straight on and evenly lit, a thick antique gold filigree border running along all four edges of the tall portrait card, a perfectly symmetrical design, a large round medallion in the exact centre of the card, a ring of glowing cyan runes circling the medallion, small glowing cyan gems at the four corners and the four points of the border, painterly dark fantasy digital painting in gold and teal, intricate fine detail, the card design filling the whole image edge to edge, crisp and readable at small size, clean unmarked surfaces."
+    },
+    {
+      "id": "card-back-ember-crown",
+      "target": "src/renderer/assets/textures/cards/card-back-ember-crown.webp",
+      "seed": 60020,
+      "prompt": "Ornate dark fantasy playing card back, a deep oxblood crimson field with fine gold flame scrollwork, the medallion holds a radiant crown of golden flames like a burning sun with straight rays, seen straight on and evenly lit, a thick antique gold filigree border running along all four edges of the tall portrait card, a perfectly symmetrical design, a large round medallion in the exact centre of the card, a ring of glowing cyan runes circling the medallion, small glowing cyan gems at the four corners and the four points of the border, painterly dark fantasy digital painting in gold and teal, intricate fine detail, the card design filling the whole image edge to edge, crisp and readable at small size, clean unmarked surfaces."
+    },
+    {
+      "id": "card-back-keepers-keys",
+      "target": "src/renderer/assets/textures/cards/card-back-keepers-keys.webp",
+      "seed": 60030,
+      "prompt": "Ornate dark fantasy playing card back, a black lacquer field with honey amber light and fine gold lattice, the medallion holds two ornate crossed iron keys over a golden keyhole, seen straight on and evenly lit, a thick antique gold filigree border running along all four edges of the tall portrait card, a perfectly symmetrical design, a large round medallion in the exact centre of the card, a ring of glowing cyan runes circling the medallion, small glowing cyan gems at the four corners and the four points of the border, painterly dark fantasy digital painting in gold and teal, intricate fine detail, the card design filling the whole image edge to edge, crisp and readable at small size, clean unmarked surfaces."
+    },
+    {
+      "id": "card-back-cartographer-astrolabe",
+      "target": "src/renderer/assets/textures/cards/card-back-cartographer-astrolabe.webp",
+      "seed": 60040,
+      "prompt": "Ornate dark fantasy playing card back, a midnight blue field of gold constellation lines and tiny stars, the medallion holds a brass astrolabe with a sixteen pointed compass rose and engraved concentric rings, seen straight on and evenly lit, a thick antique gold filigree border running along all four edges of the tall portrait card, a perfectly symmetrical design, a large round medallion in the exact centre of the card, a ring of glowing cyan runes circling the medallion, small glowing cyan gems at the four corners and the four points of the border, painterly dark fantasy digital painting in gold and teal, intricate fine detail, the card design filling the whole image edge to edge, crisp and readable at small size, clean unmarked surfaces."
+    },
+    {
+      "id": "card-back-warden-seal",
+      "target": "src/renderer/assets/textures/cards/card-back-warden-seal.webp",
+      "seed": 60050,
+      "prompt": "Ornate dark fantasy playing card back, a deep royal violet field with fine gold chain scrollwork, the medallion holds a heavy violet wax seal stamped with a single open watchful eye, seen straight on and evenly lit, a thick antique gold filigree border running along all four edges of the tall portrait card, a perfectly symmetrical design, a large round medallion in the exact centre of the card, a ring of glowing cyan runes circling the medallion, small glowing cyan gems at the four corners and the four points of the border, painterly dark fantasy digital painting in gold and teal, intricate fine detail, the card design filling the whole image edge to edge, crisp and readable at small size, clean unmarked surfaces."
+    },
+    {
+      "id": "card-back-abyss-serpent",
+      "target": "src/renderer/assets/textures/cards/card-back-abyss-serpent.webp",
+      "seed": 60060,
+      "prompt": "Ornate dark fantasy playing card back, a black abyssal teal field with faint gold scale patterns, the medallion holds a coiled golden serpent biting its own tail in a perfect circle around a dark glowing pearl, seen straight on and evenly lit, a thick antique gold filigree border running along all four edges of the tall portrait card, a perfectly symmetrical design, a large round medallion in the exact centre of the card, a ring of glowing cyan runes circling the medallion, small glowing cyan gems at the four corners and the four points of the border, painterly dark fantasy digital painting in gold and teal, intricate fine detail, the card design filling the whole image edge to edge, crisp and readable at small size, clean unmarked surfaces."
+    }
+  ]
+}
