@@ -3,7 +3,7 @@
   "generator": "scripts/ai-repo-model.mjs",
   "repository": {
     "name": "memory-dungeon",
-    "trackedFileCount": 4102,
+    "trackedFileCount": 4103,
     "codeFileCount": 1731,
     "exportedSymbolCount": 5679,
     "contentItemCount": 16,
@@ -1461,8 +1461,8 @@
     {
       "path": "docs/product/STEAM_RELEASE_PLAN_2026-11-27.md",
       "category": "documentation",
-      "bytes": 28760,
-      "sha256": "a0918bc899a1ff53d3f970846fbb0a01155eb776aff57918a82b75b3f2452dbc"
+      "bytes": 28851,
+      "sha256": "82adaf332c8fdb9a6b720fff650efffa58509b5e15344832bdf6dc242fe79a68"
     },
     {
       "path": "docs/product/STEAM_ROLLBACK.md",
@@ -4165,6 +4165,12 @@
       "sha256": "8188fee85e1d9810d931e772869783b3b5565d4337b21e69c45f1907dc0b4a42"
     },
     {
+      "path": "e2e/castGuideHelpers.ts",
+      "category": "test",
+      "bytes": 705,
+      "sha256": "1c8b8b5b514a713f6389b3d206cd25bc48d5a4680d4e021954be1f7ba1006b9c"
+    },
+    {
       "path": "e2e/chain-review-capture.spec.ts",
       "category": "test",
       "bytes": 5840,
@@ -4233,8 +4239,8 @@
     {
       "path": "e2e/element-resonance.spec.ts",
       "category": "test",
-      "bytes": 11679,
-      "sha256": "3927e07e673c486ddb87d5442a4e2178355f1e9af742bffbff68cc1d0834c66e"
+      "bytes": 11677,
+      "sha256": "415faf617742973b556ab9161dbbfe6c1fd229879395d31db51aaa4eae9ed9b6"
     },
     {
       "path": "e2e/elemental-goals-camp.spec.ts",
@@ -4323,8 +4329,8 @@
     {
       "path": "e2e/living-elements.spec.ts",
       "category": "test",
-      "bytes": 8441,
-      "sha256": "070e6b68be16024adda576b651af2870e1a63f77d6699579671c7bfe4199e969"
+      "bytes": 7831,
+      "sha256": "537384046eb28a9a8ce47113331c17b36b723d4803992e0bdfdb90da10f80882"
     },
     {
       "path": "e2e/locales.spec.ts",
@@ -5739,8 +5745,8 @@
     {
       "path": "scripts/card-pipeline/steam-achievement-icons.py",
       "category": "script",
-      "bytes": 6684,
-      "sha256": "e52855ed13a4fe8558d18d700004adec2830f25bf1b413ea6d470a8588516daa"
+      "bytes": 6894,
+      "sha256": "3545d05c2cf4d3d1579ce65fb901fd4f50d1d4b498246a19ecaee8894111f8c9"
     },
     {
       "path": "scripts/card-pipeline/steam-achievements.zimage.manifest.json",

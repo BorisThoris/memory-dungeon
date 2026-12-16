@@ -1,21 +1,10 @@
-import { test, expect, type Page } from '@playwright/test';
+import { test, expect } from '@playwright/test';
+import { openCastGuide } from './castGuideHelpers';
 import { buildVisualSaveJson, gotoWithSaveAndQuery } from './visualScreenHelpers';
 import { e2eLaunchOptions } from './launchOptions';
 
 // Run on Windows through Start-IsolatedProcess.ps1, never on the interactive desktop.
 
-/**
- * The cast guide hangs under the realm chip, which the slim run bar (2026-10-06) moved into the
- * run-details disclosure: a player opens the details (···) and then presses Casts. Open the details
- * the way a player does, unless they are already open.
- */
-const openCastGuide = async (page: Page, timeout?: number): Promise<void> => {
-    const details = page.getByTestId('run-details');
-    if (!(await details.evaluate((node) => (node as HTMLDetailsElement).open, undefined, { timeout }))) {
-        await details.locator(':scope > summary').click({ timeout });
-    }
-    await page.getByTestId('element-cast-guide').click({ timeout });
-};
 test.use({ headless: true, viewport: { width: 1280, height: 800 }, launchOptions: e2eLaunchOptions(['--mute-audio']) });
 
 for (const suit of ['ember', 'tide', 'bone', 'moss'] as const) {
