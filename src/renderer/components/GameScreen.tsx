@@ -62,7 +62,7 @@ import {
     canShuffleBoard
 } from '../../shared/board-powers';
 import type { CSSProperties, HTMLAttributes, ReactNode } from 'react';
-import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { Fragment, memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useShallow } from 'zustand/react/shallow';
 import {
     ABANDON_DIALOG_COPY,
@@ -212,6 +212,7 @@ import { useGameScreenPowerTileHints } from './useGameScreenPowerTileHints';
 import type { MatchScorePop, MatchScorePopPayoffChip, MismatchScorePop } from '../store/matchScorePop';
 
 import { MUTATOR_CATALOG } from '../../shared/mechanics-encyclopedia';
+import { MeteorGlyph, MutatorGlyph, DepthMark } from '../ui/inkGlyphs';
 import { matchScoreFloaterChainCue, matchScoreFloaterLiveRegionText, scoreTermsLiveRegionText } from '../copy/matchScoreFloater';
 import { isNextFloorWarmupPending, NEXT_FLOOR_WARMUP_HOLD_CAP_MS, setNextFloorWarmupHurried } from './nextFloorWarmupState';
 import { lookingGlassLegendEntry } from '../copy/lookingGlassBeat';
@@ -2082,7 +2083,7 @@ const GameScreen = ({ achievements, run, suppressStatusOverlays = false }: GameS
             },
             {
                 ...toolSpec('meteor'),
-                glyph: <span aria-hidden="true">☄</span>,
+                glyph: <MeteorGlyph />,
                 charges: meteorCharges(run),
                 armed: run.meteorArmed === true,
                 disabled: !canAimMeteor(run),
@@ -2485,7 +2486,7 @@ const GameScreen = ({ achievements, run, suppressStatusOverlays = false }: GameS
                             <div ref={setBoardCrown} className={styles.boardCrown} data-board-crown="true" data-memorize={run.status === 'memorize' ? 'true' : undefined} data-testid="board-crown">
                                 <div className={styles.crownNotices}>
                                 {depthShown ? (
-                                    <CrownNotice data-testid="depth-rule" kicker={RUN_SHELL_LINE_COPY.depthKicker(depthShown.depth)}>
+                                    <CrownNotice data-testid="depth-rule" kicker={<><DepthMark id={depthShown.id} live={!reduceMotion} style={{ marginRight: '0.3em' }} />{RUN_SHELL_LINE_COPY.depthKicker(depthShown.depth)}</>}>
                                         {depthShown.line}
                                     </CrownNotice>
                                 ) : null}
@@ -2824,7 +2825,13 @@ const GameScreen = ({ achievements, run, suppressStatusOverlays = false }: GameS
                                 <div>
                                     <dt>{tr.s("Mutator")}</dt>
                                     <dd data-testid="pause-mutators">
-                                        {run.activeMutators.map((id) => MUTATOR_CATALOG[id]?.title ?? id).join(' · ')}
+                                        {run.activeMutators.map((id, index) => (
+                                            <Fragment key={id}>
+                                                {index > 0 ? ' · ' : null}
+                                                <MutatorGlyph id={id} style={{ marginRight: '0.3em' }} />
+                                                {MUTATOR_CATALOG[id]?.title ?? id}
+                                            </Fragment>
+                                        ))}
                                     </dd>
                                 </div>
                             ) : null}

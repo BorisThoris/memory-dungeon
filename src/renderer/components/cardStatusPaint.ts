@@ -1,5 +1,7 @@
 import { TILE_SUIT_CATALOG } from '../../shared/tile-suit-rules';
 import { cardStatusBlocksTurning, type RealmTileMark } from './realmTileMarkKey';
+import { carveInkGlyph } from '../ui/inkGlyphCanvas';
+import { ELEMENT_RUNE_PATHS } from '../ui/inkGlyphPaths';
 
 const W = 256;
 const H = 374;
@@ -144,8 +146,10 @@ export const paintCardStatus = (
         ctx.beginPath(); ctx.moveTo(6, 6); ctx.lineTo(132, 6); ctx.lineTo(6, 132); ctx.closePath();
         outlined(ctx, next.hue, 9);
         ctx.strokeStyle = PAPER; ctx.lineWidth = 4; ctx.stroke();
-        ctx.fillStyle = INK; ctx.font = 'bold 50px system-ui, "Segoe UI Symbol", sans-serif';
-        ctx.fillText(next.rune, 44, 46);
+        if (!carveInkGlyph(ctx, ELEMENT_RUNE_PATHS[mark.turncoat], 44, 46, 56, { edge: PAPER, cut: INK }, 1.3)) {
+            ctx.fillStyle = INK; ctx.font = 'bold 50px system-ui, "Segoe UI Symbol", sans-serif';
+            ctx.fillText(next.rune, 44, 46);
+        }
         ctx.strokeStyle = INK; ctx.lineWidth = 15;
         ctx.beginPath(); ctx.arc(74, 74, 76, -0.2, Math.PI / 2 + 0.2); ctx.stroke();
         ctx.strokeStyle = PAPER; ctx.lineWidth = 7; ctx.stroke();

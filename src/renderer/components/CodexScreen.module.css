@@ -87,6 +87,14 @@
     color: var(--margin-gold);
 }
 
+/* The section's ink glyph (`CodexGlyph`) ahead of its kicker. (Not on the rail: twelve tabs with a mark each took a third row.) */
+.kickerGlyph {
+    width: 1.45em;
+    height: 1.45em;
+    margin-right: 0.5em;
+    vertical-align: -0.4em;
+}
+
 .cardTitle {
     font-family: var(--margin-heading-font);
     font-size: clamp(1.15rem, 2.6vh, 1.4rem);

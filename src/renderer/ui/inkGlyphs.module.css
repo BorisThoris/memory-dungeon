@@ -1,0 +1,64 @@
+/*
+ * The ink-and-paper glyphs (`inkGlyphs.tsx`): sized by the text they sit in unless a caller says
+ * otherwise. `:where` keeps this at no specificity, so a caller's class wins whatever order the
+ * stylesheets load in (the gameplay chunk is lazy).
+ */
+:where(.glyph) {
+    display: inline-block;
+    flex: none;
+    width: 1.15em;
+    height: 1.15em;
+    vertical-align: -0.2em;
+    overflow: visible;
+}
+
+/* A living glyph: the ink draws in once, then the mark breathes. */
+.live path:not(.solid) {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: inkDraw 900ms cubic-bezier(0.3, 0.6, 0.3, 1) forwards;
+}
+
+.live path:nth-child(2) { animation-delay: 120ms; }
+.live path:nth-child(3) { animation-delay: 240ms; }
+.live path:nth-child(n + 4) { animation-delay: 360ms; }
+
+.live .solid {
+    opacity: 0;
+    animation: inkSettle 400ms ease-out 600ms forwards;
+}
+
+.live {
+    animation: inkBreathe 3.6s ease-in-out 1.2s infinite;
+}
+
+@keyframes inkDraw {
+    to { stroke-dashoffset: 0; }
+}
+
+@keyframes inkSettle {
+    to { opacity: 1; }
+}
+
+@keyframes inkBreathe {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.72; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .live,
+    .live path,
+    .live .solid {
+        animation: none;
+        stroke-dashoffset: 0;
+        opacity: 1;
+    }
+}
+
+:global([data-reduce-motion='true']) .live,
+:global([data-reduce-motion='true']) .live path,
+:global([data-reduce-motion='true']) .live .solid {
+    animation: none;
+    stroke-dashoffset: 0;
+    opacity: 1;
+}

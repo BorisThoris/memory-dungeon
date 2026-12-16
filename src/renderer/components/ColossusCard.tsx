@@ -5,6 +5,7 @@ import { ELEMENT_NAMES } from '../../shared/element-alchemy-rules';
 import { TILE_SUIT_CATALOG } from '../../shared/tile-suit-rules';
 import { COLOSSUS_COPY, colossusBeatLine, colossusCardLabel, colossusClockLabel } from '../copy/colossusBeat';
 import styles from './ColossusCard.module.css';
+import { ElementRune } from '../ui/inkGlyphs';
 
 export interface ColossusCardProps {
     colossus: ColossusState;
@@ -43,7 +44,7 @@ export function ColossusCard({ colossus, event, reduceMotion }: ColossusCardProp
         >
             {/* Remounted on each turn of the fight, so the face's turn plays once per turn and never on a restore. */}
             <div key={event?.key ?? 'standing'} aria-hidden="true" className={styles.face} data-testid="colossus-face">
-                <span className={styles.rune}>{standing ? suit.rune : colossus.status === 'felled' ? '✕' : '⁘'}</span>
+                <span className={styles.rune}>{standing ? <ElementRune suit={showing} /> : colossus.status === 'felled' ? '✕' : '⁘'}</span>
             </div>
             <div className={styles.body}>
                 <div className={styles.head}>
@@ -64,7 +65,7 @@ export function ColossusCard({ colossus, event, reduceMotion }: ColossusCardProp
                                     style={{ '--step-hue': TILE_SUIT_CATALOG[element].hue } as CSSProperties}
                                     title={ELEMENT_NAMES[element]}
                                 >
-                                    <span className={styles.stepRune}>{TILE_SUIT_CATALOG[element].rune}</span>
+                                    <span className={styles.stepRune}><ElementRune suit={element} /></span>
                                     {index === (at + 1) % colossus.cycle.length && colossus.cycle.length > 1 ? <span className={styles.nextTag}>{COLOSSUS_COPY.next}</span> : null}
                                 </li>
                             ))}

@@ -112,6 +112,7 @@
     line-height: 1;
     color: var(--realm-color);
     text-shadow: 0 0 12px color-mix(in srgb, var(--realm-color) 80%, transparent);
+    filter: drop-shadow(0 0 6px color-mix(in srgb, var(--realm-color) 70%, transparent));
 }
 
 .kicker {

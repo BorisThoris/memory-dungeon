@@ -7,6 +7,7 @@ import { achievementArtUrl } from '../assets/ui/achievements/achievementArt';
 import { chainMeter } from '../../shared/chain-tier-rules';
 import { getActiveContentLock } from '../../shared/content-lock-state';
 import { MUTATOR_CATALOG } from '../../shared/game-catalog';
+import { MutatorGlyph } from '../ui/inkGlyphs';
 import { getSteamStorePageUrl } from '../steamStorePage';
 import type { MutatorId, RunState } from '../../shared/contracts';
 import { getGameOverNextRunRows } from '../../shared/game-over-next-run';
@@ -212,7 +213,7 @@ const GameOverScreen = ({ run }: GameOverScreenProps) => {
         saveAtRunStart: runStartSaveData,
         summary
     });
-    const mutatorChips = summary.activeMutators?.map((id) => mutatorLabel(id)) ?? [];
+    const mutatorChips = summary.activeMutators?.map((id) => ({ id, label: mutatorLabel(id) })) ?? [];
     const curioChips = gameOverScreenCopy.curioChips(run);
     // How bad the dungeon had become where the run ended: the run bar's own table (`dread-rules.ts`).
     const dreadReached = isPassAndPlayRun(run.passAndPlay) ? null : dreadTier(dreadForRun(run));
@@ -472,8 +473,9 @@ const GameOverScreen = ({ run }: GameOverScreenProps) => {
 
                             {mutatorChips.length > 0 ? (
                                 <div className={styles.metaStrip} data-testid="game-over-meta-strip">
-                                    {mutatorChips.map((label) => (
-                                        <span className={styles.metaChip} data-testid="game-over-mutator-chip" key={label}>
+                                    {mutatorChips.map(({ id, label }) => (
+                                        <span className={styles.metaChip} data-testid="game-over-mutator-chip" key={id}>
+                                            <MutatorGlyph id={id} />
                                             {label}
                                         </span>
                                     ))}

@@ -7,6 +7,7 @@ import { runNonNegativeInteger } from '../../shared/run-number-guards';
 import { TILE_SUITS, getTileSuit } from '../../shared/tile-suit-rules';
 import styles from './ElementResonanceStrip.module.css';
 import { ElementCastGuide } from './ElementCastGuide';
+import { ElementRune } from '../ui/inkGlyphs';
 
 /**
  * The resonance strip (2026-10-02, `element-resonance-rules.ts`): the four elements' stacks, which
@@ -47,7 +48,7 @@ const ElementResonanceStrip = ({
                         title={tr`${ELEMENT_NAMES[suit]}: ${plural(stacks, { one: '{0} stack', other: '{0} stacks' })}, tier ${resonanceTier(stacks)}, the next at ${stacksForTier(resonanceTier(stacks) + 1)}`}
                     >
                         <span aria-hidden="true" className={styles.rune}>
-                            {getTileSuit(suit).rune}
+                            <ElementRune suit={suit} />
                         </span>
                         <span className={styles.stacks}>{stacks}</span>
                         {inHand ? (

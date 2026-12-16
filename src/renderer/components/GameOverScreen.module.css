@@ -120,6 +120,7 @@
     font-size: 0.8rem;
     color: var(--margin-paper-soft);
 }
+.metaChip svg { margin-right: 0.35em; color: var(--margin-gold, #e1ad66); }
 .actionButtons {
     max-width: 16rem;
 }

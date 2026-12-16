@@ -9,6 +9,7 @@ import { REALMS, REALM_SEVERITIES, realmIntervalFor } from '../../shared/realm-r
 import { ARENA_ACTION } from '../copy/elementClarity';
 import { FLOOR_JOURNEY_REWARDS_LABEL, realmCarryoverLines } from '../copy/realmCopy';
 import styles from './FloorJourney.module.css';
+import { ElementRune } from '../ui/inkGlyphs';
 
 /** Keep the earned rewards and next destination readable for the whole intermission. */
 export function FloorJourney({ run, phase }: { run: RunState; phase: 'camp' | 'forge' | 'route' }) {
@@ -26,7 +27,7 @@ export function FloorJourney({ run, phase }: { run: RunState; phase: 'camp' | 'f
             {phase === 'camp' ? <span className={styles.next}>{tr.s("Floor")} {result.level + 1} ahead</span> : null}
             {TILE_SUITS.filter(suit => essenceOf(result.elementalDrops, suit) > 0).map(suit =>
                 <span key={suit} style={{ '--reward-color': getTileSuit(suit).hue } as CSSProperties}>
-                    <span aria-hidden="true">{getTileSuit(suit).rune}</span> +{essenceOf(result.elementalDrops, suit)} {ELEMENT_NAMES[suit]} essence
+                    <ElementRune suit={suit} /> +{essenceOf(result.elementalDrops, suit)} {ELEMENT_NAMES[suit]} essence
                 </span>)}
         </div>
         {run.nextRealm ? <details className={styles.destination} data-testid="camp-next-arena">

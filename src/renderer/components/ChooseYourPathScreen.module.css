@@ -1400,4 +1400,12 @@
 .depthLadder { position: relative; margin: 0.25rem 0 0.5rem; padding-bottom: 0.4rem; font-size: 0.8rem; color: var(--gold, #e1ad66); font-variant-numeric: lining-nums tabular-nums; }
 .depthLadder::before { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; border-radius: 2px; background: #ffffff1a; }
 .depthLadder::after { content: ''; position: absolute; left: 0; bottom: 0; height: 3px; width: calc(var(--depth-open, 0) * 100%); border-radius: 2px; background: var(--gold, #e1ad66); }
+/* The Depth's rung marks (`DepthMark`): a row of twenty, the closed ones faint, the chosen one in full gold. */
+.depthMarks { display: grid; grid-template-columns: repeat(20, minmax(0, 1fr)); gap: 0.15rem; margin-top: 0.35rem; }
+.depthMark { width: 100%; max-width: 1.15rem; height: auto; aspect-ratio: 1; color: var(--gold, #e1ad66); opacity: 0.75; }
+/* A sideways phone has no line to spare: the ladder's words and bar say it there. */
+@media (max-height: 480px) { .depthMarks { display: none; } }
+.depthMark[data-open='false'] { opacity: 0.22; }
+.depthMark[data-chosen='true'] { opacity: 1; filter: drop-shadow(0 0 4px color-mix(in srgb, var(--gold, #e1ad66) 70%, transparent)); }
+.vowGlyph { margin-right: 0.4em; color: var(--gold, #e1ad66); }
 
