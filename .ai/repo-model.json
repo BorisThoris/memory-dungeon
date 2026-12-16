@@ -12903,8 +12903,8 @@
     {
       "path": "src/renderer/components/CodexScreen.module.css",
       "category": "source",
-      "bytes": 4271,
-      "sha256": "8bd2330c4f454c7eb673e76656985c7a6b7d6d0ef4bc620408cd390538cc35e2"
+      "bytes": 4225,
+      "sha256": "54c9649960241e3f761b96b75259a575f4b57d52eb7f19bbac9f70a3621fadf1"
     },
     {
       "path": "src/renderer/components/CodexScreen.test.tsx",
@@ -12915,8 +12915,8 @@
     {
       "path": "src/renderer/components/CodexScreen.tsx",
       "category": "source",
-      "bytes": 13520,
-      "sha256": "321e771b0c03ab4b3f195787d2abb483b4d8fc53c8b1042938c256770b278700"
+      "bytes": 13425,
+      "sha256": "a7b3178ee4de2a728cfa4d7cba1684be15e36072e13d01387e595d65cb2f62ad"
     },
     {
       "path": "src/renderer/components/codexScreenModel.test.ts",
@@ -17361,8 +17361,8 @@
     {
       "path": "src/renderer/ui/inkGlyphs.module.css",
       "category": "source",
-      "bytes": 1366,
-      "sha256": "6bdd882b37eeaa869d983d84b4de812464c5beee99ea8223caba15850d908a17"
+      "bytes": 1517,
+      "sha256": "61ec16fa73bdd424b10b96576fcf4c57c623215404dc756f04ab2296be294b89"
     },
     {
       "path": "src/renderer/ui/inkGlyphs.test.tsx",
@@ -17451,8 +17451,8 @@
     {
       "path": "src/renderer/ui/SectionRail.tsx",
       "category": "source",
-      "bytes": 2624,
-      "sha256": "01798700fc9f7faabf7b54ab513c736f98926b661abeb590cdff7dfc2a10dda5"
+      "bytes": 2401,
+      "sha256": "58aa3978991b725071b4c671c1ea5a44088449b8e3a1ba9315c554e4aabe452e"
     },
     {
       "path": "src/renderer/ui/StatTile.module.css",
@@ -30416,7 +30416,7 @@
       "path": "src/renderer/components/CodexScreen.tsx",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 285,
+      "lineCount": 284,
       "imports": [
         "file:src/renderer/audio/uiSfx.ts",
         "file:src/renderer/components/codexScreenModel.ts",
@@ -43480,7 +43480,7 @@
       "path": "src/renderer/ui/SectionRail.tsx",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 72,
+      "lineCount": 68,
       "imports": [],
       "exports": [
         "symbol:src/renderer/ui/SectionRail.tsx#default",
@@ -64377,8 +64377,8 @@
       "name": "default",
       "kind": "ExportAssignment",
       "file": "src/renderer/components/CodexScreen.tsx",
-      "line": 284,
-      "endLine": 284
+      "line": 283,
+      "endLine": 283
     },
     {
       "id": "symbol:src/renderer/components/codexScreenModel.ts#buildCodexModeRows",
@@ -78633,24 +78633,24 @@
       "name": "default",
       "kind": "ExportAssignment",
       "file": "src/renderer/ui/SectionRail.tsx",
-      "line": 71,
-      "endLine": 71
+      "line": 67,
+      "endLine": 67
     },
     {
       "id": "symbol:src/renderer/ui/SectionRail.tsx#SectionRailOption",
       "name": "SectionRailOption",
       "kind": "interface",
       "file": "src/renderer/ui/SectionRail.tsx",
-      "line": 10,
-      "endLine": 17
+      "line": 9,
+      "endLine": 14
     },
     {
       "id": "symbol:src/renderer/ui/SectionRail.tsx#SectionRailProps",
       "name": "SectionRailProps",
       "kind": "interface",
       "file": "src/renderer/ui/SectionRail.tsx",
-      "line": 19,
-      "endLine": 28
+      "line": 16,
+      "endLine": 25
     },
     {
       "id": "symbol:src/renderer/ui/StatTile.tsx#default",
