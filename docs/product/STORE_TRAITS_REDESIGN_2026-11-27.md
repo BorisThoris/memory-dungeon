@@ -2228,3 +2228,112 @@ yarn soak --ablate-store --pick-shares --seeds=400 --jobs=4 --seed-base=<31337|1
 
 The folds (`fold.ts`, `fold-rv.ts`), the trigger-incidence probe (`zz-incidence.ts`), the hash script (`hash.ts`), the art takes
 and every output are kept in `D:\agent-work\memory-dungeon\2026-12-15-relics\`.
+
+## Shelf growth past 30: unseen-first vs a fourth place (2026-12-15)
+
+Measurement only; no rules changed. Rules 127 left one of two mechanisms owed before the next family: an unseen-first draw or
+a fourth shelf place. Both were built as soak switches and measured against today's 30-relic shelf, so the owner can choose.
+The definitions and the decision rule were written before any number was read (`decision-rule.txt` in the agent-work folder).
+
+**The switches** (`STOP_SHELF_EXPERIMENT` in `stop-choice-rules.ts`, set for one run by `withStopShelfExperiment`):
+
+- **A, unseen-first** (`yarn soak --ablate-store --shelf-draw=unseen-first`): each shelf place rolls its rarity exactly as
+  today (the act's weights, the same fallback), then draws only among that rarity's relics not yet shown on a shelf this run,
+  while any are left; a rarity whose relics have all been shown draws as today (no bag reset). Shown means on an opening shelf
+  or a rerolled one; the set-aside relic was shown already; the works-with swap prefers an unseen relic too. Keeping the rarity
+  roll keeps prices and the rarity mix unchanged (checked below), so A measures repetition, not a rarity shift. The run's seen
+  set lives in the soak (the soak player notes each shelf it is shown), never in the run state.
+- **B, a fourth place** (`--shelf-places=4`): the draw fills four places instead of three. Prices, gold, rerolls and the ban
+  list's legality (`STOP_SHELF_RELICS`, still 3) are unchanged.
+
+With neither flag the draw is the shipped one die for die: `stop-shelf-experiment.test.ts` pins a hash of 2,400 opening
+shelves, their ranks and rerolls to the tree before the switches existed, a 12-seed ablation's JSON is byte-identical, and
+the current tree reproduces the rules-127 ablation runs run for run, so today's 30- and 29-relic cells below are those runs
+(`abl-flint-*`, `abl-p29-*` of `2026-12-15-relics`). 400 paired seeds on bases 31337 and 1000003, both informed players,
+category buyer; 0 invariant violations in every run; the store-off arm is identical across all cells.
+
+**Store-on floors against today's 30-relic shelf, paired by seed** (base 31337 / base 1000003 / pooled, 95% bootstrap):
+
+| Option minus today | informed-average | informed-careful |
+|---|---|---|
+| A, unseen-first | +0.15 [-0.49, 0.77] / -0.47 [-1.02, 0.12] / **-0.16 [-0.60, 0.28]** | +0.04 [-1.16, 1.27] / -0.08 [-1.27, 1.18] / **-0.02 [-0.91, 0.82]** |
+| B, a fourth place | +0.17 [-0.49, 0.87] / +0.21 [-0.55, 0.96] / **+0.19 [-0.31, 0.71]** | -0.42 [-1.81, 1.01] / +0.32 [-1.08, 1.68] / **-0.05 [-1.06, 0.90]** |
+| B minus A | +0.03 [-0.69, 0.77] / +0.68 [-0.05, 1.40] / **+0.35 [-0.17, 0.89]** | -0.46 [-1.97, 1.01] / +0.40 [-0.99, 1.77] / **-0.03 [-1.04, 0.97]** |
+
+**Store gain** (store on minus off, pooled over both bases): today +4.63 [4.12, 5.17] (average) and +9.98 [8.95, 11.02]
+(careful); A +4.47 [3.99, 4.98] and +9.96 [8.91, 10.98]; B +4.83 [4.32, 5.32] and +9.93 [8.87, 10.99].
+
+**What each changes per run** (store on, both bases pooled; average / careful):
+
+| Shelf | gold spent | relics bought | distinct relics shown | median shelf price | rarity of places (c/u/r) |
+|---|---|---|---|---|---|
+| today | 924 / 1,880 | 4.90 / 6.36 | 10.5 / 15.0 | 126 / 221 | 63/33/4 / 62/32/6 |
+| A | 921 / 1,892 | 5.03 / 6.54 | 11.7 / 18.3 | 126 / 221 | 63/32/4 / 62/32/6 |
+| B | 933 / 1,871 | 5.09 / 6.38 | 13.6 / 18.2 | 135 / 221 | 64/31/4 / 62/32/6 |
+
+Both mechanisms do what they say: a run under A is shown 1.2 (average) and 3.3 (careful) more distinct relics, under B 3.1 and
+3.2 more; A leaves prices and the rarity mix where they were. Neither moves the gold a run spends (within 1-2%) or the relics it
+buys (+0.1 to +0.2). Gold, not choice, binds the planned buyer: a wider or fresher shelf changes which relic it buys, not how
+many, so neither can show a floors gain the soak can see.
+
+**The dilution signal, re-checked** (store-on floors, 30-relic shelf minus 29, same option on both, paired by seed):
+
+| Option | informed-average | informed-careful |
+|---|---|---|
+| today | -0.54 [-1.01, -0.06] / -0.12 [-0.68, 0.43] / **-0.33 [-0.69, 0.04]** | +0.61 [-0.52, 1.75] / +0.18 [-0.85, 1.19] / **+0.40 [-0.36, 1.23]** |
+| A, unseen-first | +0.01 [-0.52, 0.53] / -0.34 [-0.83, 0.17] / **-0.16 [-0.54, 0.20]** | +0.40 [-0.68, 1.50] / +0.27 [-0.78, 1.30] / **+0.33 [-0.40, 1.10]** |
+| B, a fourth place | +0.42 [-0.07, 0.93] / -0.30 [-0.86, 0.28] / **+0.06 [-0.32, 0.45]** | +1.30 [0.25, 2.40] / +0.20 [-0.89, 1.33] / **+0.75 [-0.05, 1.53]** |
+
+Every pooled interval holds zero. The 30th relic (the Flint) costs the average player less under A (-0.16) and nothing under B
+(+0.06), and under B it gains the careful player +0.75, one base cell excluding zero (the single-cell chance the dilution study
+warned about). The 29-relic shelf under B spends and buys as B's 30 does (940 / 1,857 gold, 5.09 / 6.40 relics).
+
+**Pick share** (first purchases, both bases pooled, category buyer, N = 30, bar 1/(2N) = 1.67%; average / careful):
+
+| Shelf | relics under the bar, not exempt | Jeweler's Loupe | Gravedigger's Spade | Pendulum (exempt) | Scythe | Flint | largest share |
+|---|---|---|---|---|---|---|---|
+| today | 11 / 11 | 3.78% / 3.53% | 9.13% / 9.51% | 0.68% / 0.46% | 4.28% / 5.30% | 4.20% / 4.93% | the Spade, 9.1% / 9.5% |
+| A | 10 / 12 | 3.98% / 3.20% | 10.00% / 11.13% | 0.54% / 0.46% | 4.49% / 5.15% | 4.22% / 4.94% | the Spade, 10.0% / 11.1% |
+| B | 15 / 14 | 2.59% / 2.19% | 11.04% / 11.47% | 0.30% / 0.18% | 5.10% / 5.68% | 4.96% / 5.73% | the Spade 11.0% / Mend Thread 11.5% |
+
+Today's eleven are the same under both players: the Glass Crown, Blood Price, Hot Streak, Second Wind, the Minted Halo, the
+Tide and Bone Hearts, the Interest Coin, the Stasis Anchor, the Gilded Chain and the Lead Apron (the Apron just under, at
+1.66% / 1.55%). A keeps the spread where it was: the Apron climbs over the bar for the average player, and for the careful one
+the Cinder Heart slips under it (1.56%, flagged by the decision rule). B concentrates it: shown four, the planned buyer takes
+its favourite more often, so the weak relics fall further (the Crown and Blood Price to 0.00%), and the Cinder Heart, the
+Tallow Candle, Long Look and (average) the Gambler's Purse join them under the bar. The newest relics' share rises under B for
+the lives relics (the Scythe +0.8 / +0.4 points, the Flint +0.8 / +0.8) and falls for the knowledge ones (the Loupe -1.2 /
+-1.3, the Pendulum to 0.30% / 0.18%); under A the newest move by under half a point, except the Spade (+0.9 / +1.6).
+
+**Recommendation.** By the rule written first: neither option's pooled interval lies below zero (none rejected), and neither's excludes zero above for
+either player (neither preferred on floors). A's point estimate is within 0.5 floors of B's for both players (-0.16 against
++0.19 for the average player, -0.02 against -0.05 for the careful one), so **the recommendation is A, unseen-first**, with the
+plain caveat that the soak sees no floors gain from either: the shelf's size is not what limits the store, the gold is. A is
+the cheaper and quieter change: the same prices, rarity mix, gold and relics per run, no new place on the store screen, the
+pick-share spread as it is (one new relic under the bar, at 1.56%), and what the player feels is the point of it: a run is
+shown 1.2 to 3.3 more different relics. B buys its variety by widening every stop, which concentrates first purchases on the
+planned buyer's favourites (15 / 14 relics under the bar against 11), takes the exempt Pendulum toward nothing, and needs a
+fourth card on the store row on every viewport. On the dilution signal both answer it by the rule (the point
+estimate up, the interval holding zero): A halves it (-0.16 against -0.33 for the average player), B removes it (+0.06, and
++0.75 for the careful player). That is B's one real argument: a fourth place makes room, so each new relic crowds the others
+less. The signal was not significant to begin with, so neither is a fix of a measured harm; if the owner weighs the next
+families' crowding above the purchase spread and the screen work, B is the defensible choice, and the numbers here support it
+as well as A on floors. If the owner's aim is that the store sells more, neither switch does it; that is a price or gold question.
+
+**What shipping either would need.** A rules bump (the shelf a seed draws changes), a hall room, the replay check of the
+older rules, the store screen for B (a fourth card in the shelf row on every viewport), and for A a run field for the relics
+shown (`stopShelfSeen` or similar, saved and restored), since the soak's set is not run state. The ban list's legality reads
+`STOP_SHELF_RELICS` and would need re-reading under B.
+
+**Not run:** the value buyer (`--buyer=value`) on today's, A's and B's 30-relic shelves. On a machine at load 40-70 each
+400-seed pair of runs took about 75 minutes, and the category runs answer the floors question; the value buyer would mainly
+re-judge the Pendulum's exempt pick share under B (below).
+
+**Reproduce.**
+
+```
+yarn soak --ablate-store --pick-shares --seeds=400 --jobs=4 --seed-base=<31337|1000003> --players=informed-average,informed-careful [--shelf-draw=unseen-first | --shelf-places=4] [--unready=flint] --json=<out>.json
+```
+
+The queue (`drive.sh`, `q*.txt`), the fold (`fold.mts`), the decision rule and every output are kept in
+`D:\agent-work\memory-dungeon\2026-12-15-shelf-growth\`.

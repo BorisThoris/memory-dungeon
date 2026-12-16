@@ -3,13 +3,13 @@
   "generator": "scripts/ai-repo-model.mjs",
   "repository": {
     "name": "memory-dungeon",
-    "trackedFileCount": 3927,
-    "codeFileCount": 1707,
-    "exportedSymbolCount": 5600,
+    "trackedFileCount": 3928,
+    "codeFileCount": 1708,
+    "exportedSymbolCount": 5604,
     "contentItemCount": 16,
     "mechanicCount": 117,
     "stateFieldCount": 188,
-    "relationshipCount": 16138
+    "relationshipCount": 16152
   },
   "inventory": [
     {
@@ -1359,8 +1359,8 @@
     {
       "path": "docs/product/COMPETITOR_GAPS_2026-12-08.md",
       "category": "documentation",
-      "bytes": 27374,
-      "sha256": "0f0872f51465fa5518b53499f6628be7c5ddbc5d0dda5f8698796988946ab45b"
+      "bytes": 27655,
+      "sha256": "725a635c136548933675b1436460f7aebe0f265d0baf978d4c4f08032fbe9d90"
     },
     {
       "path": "docs/product/COMPETITOR_REFRESH_2026-12-10.md",
@@ -1491,8 +1491,8 @@
     {
       "path": "docs/product/STORE_TRAITS_REDESIGN_2026-11-27.md",
       "category": "documentation",
-      "bytes": 196559,
-      "sha256": "916b15fcb3401693127737193ee6f4224a3f61641282ec83a4a68f04ec49738d"
+      "bytes": 206015,
+      "sha256": "5976dd9fe8b0ecadbd39dab1d65840d81ebe2e2b61a34308ccc66ffe5d37487c"
     },
     {
       "path": "docs/product/TASK_RECONCILIATION_2026-10-22.md",
@@ -2698,7 +2698,7 @@
       "path": "docs/system-diagrams/README.md",
       "category": "documentation",
       "bytes": 33564,
-      "sha256": "35c5e34bccb5e80fa9bdb6a2b3f9680a69c0ef72eb95f77ddb82122180a0e0fa"
+      "sha256": "dba6858e42a0300d0cf1a3f8e163cc2998e4b115ed8041cf645a917a3542764c"
     },
     {
       "path": "docs/THESIS_THE_ADDICTIVE_LOOP.md",
@@ -6435,8 +6435,8 @@
     {
       "path": "scripts/soak-store-ablation.ts",
       "category": "script",
-      "bytes": 41182,
-      "sha256": "7e8e6833ebe869e264ff536ce316433cae66110a62d097178ea193eafcb637c5"
+      "bytes": 42859,
+      "sha256": "06299ff8612f0c2c3d4ba240e929b8d9c58f40a7543ee4d8b44d20dc9cd4081c"
     },
     {
       "path": "scripts/steam-cloud-config.ts",
@@ -20313,8 +20313,8 @@
     {
       "path": "src/shared/run-soak.ts",
       "category": "source",
-      "bytes": 190015,
-      "sha256": "13359964baa14ef879d0286c75ba2c231550aafb68a186f4346eb704733c52eb"
+      "bytes": 190557,
+      "sha256": "e2e066bbdb91e7592b5ecbacc3f2e97cfccb60d04ae630ae7857c9cb30f838c0"
     },
     {
       "path": "src/shared/run-store-rules.test.ts",
@@ -20667,8 +20667,14 @@
     {
       "path": "src/shared/stop-choice-rules.ts",
       "category": "source",
-      "bytes": 21986,
-      "sha256": "dd5a6052da3c4d12cc83a387c5a02bd26c75ba3fa72b9c7adae819177d1da110"
+      "bytes": 25092,
+      "sha256": "885900b848b3479dadcb9cfa0327faf5267822d4ac2bf2d59d381160af226e11"
+    },
+    {
+      "path": "src/shared/stop-shelf-experiment.test.ts",
+      "category": "test",
+      "bytes": 5531,
+      "sha256": "e8ff15e77acf02629f4ce9a50aa114a11993fdfd74e5c914c088382d496da818"
     },
     {
       "path": "src/shared/store-stock.test.ts",
@@ -46080,6 +46086,7 @@
         "file:src/shared/steam-partner-config.test.ts",
         "file:src/shared/still-bell-rules.test.ts",
         "file:src/shared/stop-choice-rules.test.ts",
+        "file:src/shared/stop-shelf-experiment.test.ts",
         "file:src/shared/storm-glass-rules.test.ts",
         "file:src/shared/tile-floater-anchor-rules.test.ts",
         "file:src/shared/tile-state-rules.test.ts",
@@ -54299,7 +54306,8 @@
         "file:src/shared/relic-slots.test.ts",
         "file:src/shared/run-relic-rules.test.ts",
         "file:src/shared/run-soak.test.ts",
-        "file:src/shared/stop-choice-rules.test.ts"
+        "file:src/shared/stop-choice-rules.test.ts",
+        "file:src/shared/stop-shelf-experiment.test.ts"
       ]
     },
     {
@@ -54524,7 +54532,7 @@
       "path": "src/shared/run-soak.ts",
       "layer": "shared",
       "role": "production",
-      "lineCount": 2786,
+      "lineCount": 2793,
       "imports": [
         "file:src/mechanics/soak-index.ts",
         "file:src/shared/board-fold-rules.ts",
@@ -54653,6 +54661,7 @@
         "file:src/shared/run-soak.test.ts",
         "file:src/shared/starting-kit-rules.test.ts",
         "file:src/shared/stop-choice-rules.test.ts",
+        "file:src/shared/stop-shelf-experiment.test.ts",
         "file:src/shared/trait-charge-rules.test.ts"
       ]
     },
@@ -54757,6 +54766,7 @@
         "file:src/shared/run-store-rules.test.ts",
         "file:src/shared/snowball-relic-rules.test.ts",
         "file:src/shared/stop-choice-rules.test.ts",
+        "file:src/shared/stop-shelf-experiment.test.ts",
         "file:src/shared/store-stock.test.ts",
         "file:src/shared/trait-charge-rules.test.ts"
       ]
@@ -56085,7 +56095,7 @@
       "path": "src/shared/stop-choice-rules.ts",
       "layer": "shared",
       "role": "production",
-      "lineCount": 310,
+      "lineCount": 355,
       "imports": [
         "file:src/shared/contracts.ts",
         "file:src/shared/descent-length-rules.ts",
@@ -56100,6 +56110,7 @@
         "symbol:src/shared/stop-choice-rules.ts#canSetAsideRelic",
         "symbol:src/shared/stop-choice-rules.ts#drawStopShelf",
         "symbol:src/shared/stop-choice-rules.ts#drawStopShelfRanked",
+        "symbol:src/shared/stop-choice-rules.ts#noteStopShelfSeen",
         "symbol:src/shared/stop-choice-rules.ts#RARITY_WEIGHTS_BY_ACT",
         "symbol:src/shared/stop-choice-rules.ts#RELIC_RARITIES",
         "symbol:src/shared/stop-choice-rules.ts#RELIC_RARITY",
@@ -56109,23 +56120,43 @@
         "symbol:src/shared/stop-choice-rules.ts#RelicRarity",
         "symbol:src/shared/stop-choice-rules.ts#relicSellValue",
         "symbol:src/shared/stop-choice-rules.ts#RelicTag",
+        "symbol:src/shared/stop-choice-rules.ts#resetStopShelfSeen",
         "symbol:src/shared/stop-choice-rules.ts#STOP_CHOICE_FROM",
         "symbol:src/shared/stop-choice-rules.ts#STOP_REROLL_BASE",
         "symbol:src/shared/stop-choice-rules.ts#STOP_REROLL_STEP",
+        "symbol:src/shared/stop-choice-rules.ts#STOP_SHELF_EXPERIMENT",
         "symbol:src/shared/stop-choice-rules.ts#STOP_SHELF_RELICS",
         "symbol:src/shared/stop-choice-rules.ts#stopActForLevel",
         "symbol:src/shared/stop-choice-rules.ts#stopChoice",
         "symbol:src/shared/stop-choice-rules.ts#stopRerollPrice",
         "symbol:src/shared/stop-choice-rules.ts#StopShelfDraw",
         "symbol:src/shared/stop-choice-rules.ts#stopShelfRng",
+        "symbol:src/shared/stop-choice-rules.ts#withStopShelfExperiment",
         "symbol:src/shared/stop-choice-rules.ts#worksWithHeld"
       ],
       "testedBy": [
         "file:src/shared/rarity-rank-rules.test.ts",
         "file:src/shared/relic-pool-rules.test.ts",
         "file:src/shared/run-soak-relics.test.ts",
-        "file:src/shared/stop-choice-rules.test.ts"
+        "file:src/shared/stop-choice-rules.test.ts",
+        "file:src/shared/stop-shelf-experiment.test.ts"
       ]
+    },
+    {
+      "id": "file:src/shared/stop-shelf-experiment.test.ts",
+      "path": "src/shared/stop-shelf-experiment.test.ts",
+      "layer": "shared",
+      "role": "test",
+      "lineCount": 93,
+      "imports": [
+        "file:src/shared/contracts.ts",
+        "file:src/shared/run-relic-rules.ts",
+        "file:src/shared/run-soak.ts",
+        "file:src/shared/run-store-rules.ts",
+        "file:src/shared/stop-choice-rules.ts"
+      ],
+      "exports": [],
+      "testedBy": []
     },
     {
       "id": "file:src/shared/store-stock.test.ts",
@@ -96591,8 +96622,8 @@
       "name": "DOMINANT_MEDIAN_FLOOR",
       "kind": "value",
       "file": "src/shared/run-soak.ts",
-      "line": 476,
-      "endLine": 476
+      "line": 478,
+      "endLine": 478
     },
     {
       "id": "symbol:src/shared/run-soak.ts#evolvingSoakPlayer",
@@ -96607,16 +96638,16 @@
       "name": "flagRelicValues",
       "kind": "value",
       "file": "src/shared/run-soak.ts",
-      "line": 478,
-      "endLine": 488
+      "line": 480,
+      "endLine": 490
     },
     {
       "id": "symbol:src/shared/run-soak.ts#fuseCordOpening",
       "name": "fuseCordOpening",
       "kind": "value",
       "file": "src/shared/run-soak.ts",
-      "line": 1683,
-      "endLine": 1693
+      "line": 1685,
+      "endLine": 1695
     },
     {
       "id": "symbol:src/shared/run-soak.ts#INFORMED_SOAK_PLAYERS",
@@ -96647,32 +96678,32 @@
       "name": "SOAK_GOLD_SOURCES",
       "kind": "value",
       "file": "src/shared/run-soak.ts",
-      "line": 582,
-      "endLine": 582
+      "line": 584,
+      "endLine": 584
     },
     {
       "id": "symbol:src/shared/run-soak.ts#SOAK_INVARIANTS",
       "name": "SOAK_INVARIANTS",
       "kind": "value",
       "file": "src/shared/run-soak.ts",
-      "line": 898,
-      "endLine": 1671
+      "line": 900,
+      "endLine": 1673
     },
     {
       "id": "symbol:src/shared/run-soak.ts#SOAK_PAYBACK_KIND",
       "name": "SOAK_PAYBACK_KIND",
       "kind": "value",
       "file": "src/shared/run-soak.ts",
-      "line": 426,
-      "endLine": 433
+      "line": 428,
+      "endLine": 435
     },
     {
       "id": "symbol:src/shared/run-soak.ts#SOAK_PAYBACK_KIND_FROM_110",
       "name": "SOAK_PAYBACK_KIND_FROM_110",
       "kind": "value",
       "file": "src/shared/run-soak.ts",
-      "line": 438,
-      "endLine": 438
+      "line": 440,
+      "endLine": 440
     },
     {
       "id": "symbol:src/shared/run-soak.ts#SOAK_PLAYERS",
@@ -96695,8 +96726,8 @@
       "name": "soakActOf",
       "kind": "value",
       "file": "src/shared/run-soak.ts",
-      "line": 491,
-      "endLine": 492
+      "line": 493,
+      "endLine": 494
     },
     {
       "id": "symbol:src/shared/run-soak.ts#soakArmChooses",
@@ -96711,16 +96742,16 @@
       "name": "SoakCheck",
       "kind": "type",
       "file": "src/shared/run-soak.ts",
-      "line": 847,
-      "endLine": 847
+      "line": 849,
+      "endLine": 849
     },
     {
       "id": "symbol:src/shared/run-soak.ts#SoakGoldSource",
       "name": "SoakGoldSource",
       "kind": "type",
       "file": "src/shared/run-soak.ts",
-      "line": 581,
-      "endLine": 581
+      "line": 583,
+      "endLine": 583
     },
     {
       "id": "symbol:src/shared/run-soak.ts#soakInscription",
@@ -96743,24 +96774,24 @@
       "name": "SoakMemoryReport",
       "kind": "interface",
       "file": "src/shared/run-soak.ts",
-      "line": 639,
-      "endLine": 657
+      "line": 641,
+      "endLine": 659
     },
     {
       "id": "symbol:src/shared/run-soak.ts#soakPaybackKind",
       "name": "soakPaybackKind",
       "kind": "value",
       "file": "src/shared/run-soak.ts",
-      "line": 439,
-      "endLine": 440
+      "line": 441,
+      "endLine": 442
     },
     {
       "id": "symbol:src/shared/run-soak.ts#SoakPaybackKind",
       "name": "SoakPaybackKind",
       "kind": "type",
       "file": "src/shared/run-soak.ts",
-      "line": 425,
-      "endLine": 425
+      "line": 427,
+      "endLine": 427
     },
     {
       "id": "symbol:src/shared/run-soak.ts#SoakPlayer",
@@ -96791,48 +96822,48 @@
       "name": "soakRelicMeasure",
       "kind": "value",
       "file": "src/shared/run-soak.ts",
-      "line": 448,
-      "endLine": 451
+      "line": 450,
+      "endLine": 453
     },
     {
       "id": "symbol:src/shared/run-soak.ts#SoakRelicMeasure",
       "name": "SoakRelicMeasure",
       "kind": "type",
       "file": "src/shared/run-soak.ts",
-      "line": 447,
-      "endLine": 447
+      "line": 449,
+      "endLine": 449
     },
     {
       "id": "symbol:src/shared/run-soak.ts#SoakRelicRecord",
       "name": "SoakRelicRecord",
       "kind": "interface",
       "file": "src/shared/run-soak.ts",
-      "line": 613,
-      "endLine": 636
+      "line": 615,
+      "endLine": 638
     },
     {
       "id": "symbol:src/shared/run-soak.ts#SoakRelicValue",
       "name": "SoakRelicValue",
       "kind": "interface",
       "file": "src/shared/run-soak.ts",
-      "line": 454,
-      "endLine": 464
+      "line": 456,
+      "endLine": 466
     },
     {
       "id": "symbol:src/shared/run-soak.ts#soakRun",
       "name": "soakRun",
       "kind": "value",
       "file": "src/shared/run-soak.ts",
-      "line": 1706,
-      "endLine": 2785
+      "line": 1708,
+      "endLine": 2792
     },
     {
       "id": "symbol:src/shared/run-soak.ts#SoakRunReport",
       "name": "SoakRunReport",
       "kind": "interface",
       "file": "src/shared/run-soak.ts",
-      "line": 668,
-      "endLine": 844
+      "line": 670,
+      "endLine": 846
     },
     {
       "id": "symbol:src/shared/run-soak.ts#soakStartingKit",
@@ -96847,16 +96878,16 @@
       "name": "SoakStopChoiceTally",
       "kind": "interface",
       "file": "src/shared/run-soak.ts",
-      "line": 864,
-      "endLine": 889
+      "line": 866,
+      "endLine": 891
     },
     {
       "id": "symbol:src/shared/run-soak.ts#SoakStopRecord",
       "name": "SoakStopRecord",
       "kind": "interface",
       "file": "src/shared/run-soak.ts",
-      "line": 585,
-      "endLine": 610
+      "line": 587,
+      "endLine": 612
     },
     {
       "id": "symbol:src/shared/run-soak.ts#SoakStoreArm",
@@ -96879,8 +96910,8 @@
       "name": "SoakViolation",
       "kind": "interface",
       "file": "src/shared/run-soak.ts",
-      "line": 659,
-      "endLine": 666
+      "line": 661,
+      "endLine": 668
     },
     {
       "id": "symbol:src/shared/run-soak.ts#storeRelicPool",
@@ -96888,15 +96919,15 @@
       "kind": "value",
       "file": "src/shared/run-soak.ts",
       "line": 405,
-      "endLine": 410
+      "endLine": 412
     },
     {
       "id": "symbol:src/shared/run-soak.ts#USELESS_GAIN",
       "name": "USELESS_GAIN",
       "kind": "value",
       "file": "src/shared/run-soak.ts",
-      "line": 477,
-      "endLine": 477
+      "line": 479,
+      "endLine": 479
     },
     {
       "id": "symbol:src/shared/run-store-rules.ts#buyStoreItem",
@@ -99463,24 +99494,32 @@
       "name": "canSetAsideRelic",
       "kind": "value",
       "file": "src/shared/stop-choice-rules.ts",
-      "line": 309,
-      "endLine": 309
+      "line": 354,
+      "endLine": 354
     },
     {
       "id": "symbol:src/shared/stop-choice-rules.ts#drawStopShelf",
       "name": "drawStopShelf",
       "kind": "value",
       "file": "src/shared/stop-choice-rules.ts",
-      "line": 233,
-      "endLine": 233
+      "line": 270,
+      "endLine": 270
     },
     {
       "id": "symbol:src/shared/stop-choice-rules.ts#drawStopShelfRanked",
       "name": "drawStopShelfRanked",
       "kind": "value",
       "file": "src/shared/stop-choice-rules.ts",
-      "line": 254,
-      "endLine": 291
+      "line": 291,
+      "endLine": 336
+    },
+    {
+      "id": "symbol:src/shared/stop-choice-rules.ts#noteStopShelfSeen",
+      "name": "noteStopShelfSeen",
+      "kind": "value",
+      "file": "src/shared/stop-choice-rules.ts",
+      "line": 233,
+      "endLine": 235
     },
     {
       "id": "symbol:src/shared/stop-choice-rules.ts#RARITY_WEIGHTS_BY_ACT",
@@ -99543,8 +99582,8 @@
       "name": "relicSellValue",
       "kind": "value",
       "file": "src/shared/stop-choice-rules.ts",
-      "line": 306,
-      "endLine": 306
+      "line": 351,
+      "endLine": 351
     },
     {
       "id": "symbol:src/shared/stop-choice-rules.ts#RelicTag",
@@ -99553,6 +99592,14 @@
       "file": "src/shared/stop-choice-rules.ts",
       "line": 134,
       "endLine": 134
+    },
+    {
+      "id": "symbol:src/shared/stop-choice-rules.ts#resetStopShelfSeen",
+      "name": "resetStopShelfSeen",
+      "kind": "value",
+      "file": "src/shared/stop-choice-rules.ts",
+      "line": 238,
+      "endLine": 238
     },
     {
       "id": "symbol:src/shared/stop-choice-rules.ts#STOP_CHOICE_FROM",
@@ -99567,16 +99614,24 @@
       "name": "STOP_REROLL_BASE",
       "kind": "value",
       "file": "src/shared/stop-choice-rules.ts",
-      "line": 298,
-      "endLine": 298
+      "line": 343,
+      "endLine": 343
     },
     {
       "id": "symbol:src/shared/stop-choice-rules.ts#STOP_REROLL_STEP",
       "name": "STOP_REROLL_STEP",
       "kind": "value",
       "file": "src/shared/stop-choice-rules.ts",
-      "line": 299,
-      "endLine": 299
+      "line": 344,
+      "endLine": 344
+    },
+    {
+      "id": "symbol:src/shared/stop-choice-rules.ts#STOP_SHELF_EXPERIMENT",
+      "name": "STOP_SHELF_EXPERIMENT",
+      "kind": "value",
+      "file": "src/shared/stop-choice-rules.ts",
+      "line": 215,
+      "endLine": 215
     },
     {
       "id": "symbol:src/shared/stop-choice-rules.ts#STOP_SHELF_RELICS",
@@ -99591,8 +99646,8 @@
       "name": "stopActForLevel",
       "kind": "value",
       "file": "src/shared/stop-choice-rules.ts",
-      "line": 204,
-      "endLine": 207
+      "line": 241,
+      "endLine": 244
     },
     {
       "id": "symbol:src/shared/stop-choice-rules.ts#stopChoice",
@@ -99607,24 +99662,32 @@
       "name": "stopRerollPrice",
       "kind": "value",
       "file": "src/shared/stop-choice-rules.ts",
-      "line": 302,
-      "endLine": 303
+      "line": 347,
+      "endLine": 348
     },
     {
       "id": "symbol:src/shared/stop-choice-rules.ts#StopShelfDraw",
       "name": "StopShelfDraw",
       "kind": "interface",
       "file": "src/shared/stop-choice-rules.ts",
-      "line": 235,
-      "endLine": 251
+      "line": 272,
+      "endLine": 288
     },
     {
       "id": "symbol:src/shared/stop-choice-rules.ts#stopShelfRng",
       "name": "stopShelfRng",
       "kind": "value",
       "file": "src/shared/stop-choice-rules.ts",
-      "line": 294,
-      "endLine": 295
+      "line": 339,
+      "endLine": 340
+    },
+    {
+      "id": "symbol:src/shared/stop-choice-rules.ts#withStopShelfExperiment",
+      "name": "withStopShelfExperiment",
+      "kind": "value",
+      "file": "src/shared/stop-choice-rules.ts",
+      "line": 218,
+      "endLine": 230
     },
     {
       "id": "symbol:src/shared/stop-choice-rules.ts#worksWithHeld",
@@ -142986,6 +143049,12 @@
       "kind": "exports"
     },
     {
+      "id": "exports:src/shared/stop-choice-rules.ts->symbol:src/shared/stop-choice-rules.ts#noteStopShelfSeen",
+      "source": "file:src/shared/stop-choice-rules.ts",
+      "target": "symbol:src/shared/stop-choice-rules.ts#noteStopShelfSeen",
+      "kind": "exports"
+    },
+    {
       "id": "exports:src/shared/stop-choice-rules.ts->symbol:src/shared/stop-choice-rules.ts#RARITY_WEIGHTS_BY_ACT",
       "source": "file:src/shared/stop-choice-rules.ts",
       "target": "symbol:src/shared/stop-choice-rules.ts#RARITY_WEIGHTS_BY_ACT",
@@ -143040,6 +143109,12 @@
       "kind": "exports"
     },
     {
+      "id": "exports:src/shared/stop-choice-rules.ts->symbol:src/shared/stop-choice-rules.ts#resetStopShelfSeen",
+      "source": "file:src/shared/stop-choice-rules.ts",
+      "target": "symbol:src/shared/stop-choice-rules.ts#resetStopShelfSeen",
+      "kind": "exports"
+    },
+    {
       "id": "exports:src/shared/stop-choice-rules.ts->symbol:src/shared/stop-choice-rules.ts#STOP_CHOICE_FROM",
       "source": "file:src/shared/stop-choice-rules.ts",
       "target": "symbol:src/shared/stop-choice-rules.ts#STOP_CHOICE_FROM",
@@ -143055,6 +143130,12 @@
       "id": "exports:src/shared/stop-choice-rules.ts->symbol:src/shared/stop-choice-rules.ts#STOP_REROLL_STEP",
       "source": "file:src/shared/stop-choice-rules.ts",
       "target": "symbol:src/shared/stop-choice-rules.ts#STOP_REROLL_STEP",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/stop-choice-rules.ts->symbol:src/shared/stop-choice-rules.ts#STOP_SHELF_EXPERIMENT",
+      "source": "file:src/shared/stop-choice-rules.ts",
+      "target": "symbol:src/shared/stop-choice-rules.ts#STOP_SHELF_EXPERIMENT",
       "kind": "exports"
     },
     {
@@ -143091,6 +143172,12 @@
       "id": "exports:src/shared/stop-choice-rules.ts->symbol:src/shared/stop-choice-rules.ts#stopShelfRng",
       "source": "file:src/shared/stop-choice-rules.ts",
       "target": "symbol:src/shared/stop-choice-rules.ts#stopShelfRng",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/stop-choice-rules.ts->symbol:src/shared/stop-choice-rules.ts#withStopShelfExperiment",
+      "source": "file:src/shared/stop-choice-rules.ts",
+      "target": "symbol:src/shared/stop-choice-rules.ts#withStopShelfExperiment",
       "kind": "exports"
     },
     {
@@ -184845,6 +184932,36 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/shared/stop-shelf-experiment.test.ts->src/shared/contracts.ts",
+      "source": "file:src/shared/stop-shelf-experiment.test.ts",
+      "target": "file:src/shared/contracts.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/stop-shelf-experiment.test.ts->src/shared/run-relic-rules.ts",
+      "source": "file:src/shared/stop-shelf-experiment.test.ts",
+      "target": "file:src/shared/run-relic-rules.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/stop-shelf-experiment.test.ts->src/shared/run-soak.ts",
+      "source": "file:src/shared/stop-shelf-experiment.test.ts",
+      "target": "file:src/shared/run-soak.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/stop-shelf-experiment.test.ts->src/shared/run-store-rules.ts",
+      "source": "file:src/shared/stop-shelf-experiment.test.ts",
+      "target": "file:src/shared/run-store-rules.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/stop-shelf-experiment.test.ts->src/shared/stop-choice-rules.ts",
+      "source": "file:src/shared/stop-shelf-experiment.test.ts",
+      "target": "file:src/shared/stop-choice-rules.ts",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/shared/store-stock.test.ts->src/shared/floor-clear-transition.ts",
       "source": "file:src/shared/store-stock.test.ts",
       "target": "file:src/shared/floor-clear-transition.ts",
@@ -198747,6 +198864,12 @@
       "kind": "tested_by"
     },
     {
+      "id": "tested_by:src/shared/contracts.ts->file:src/shared/stop-shelf-experiment.test.ts",
+      "source": "file:src/shared/contracts.ts",
+      "target": "file:src/shared/stop-shelf-experiment.test.ts",
+      "kind": "tested_by"
+    },
+    {
       "id": "tested_by:src/shared/contracts.ts->file:src/shared/storm-glass-rules.test.ts",
       "source": "file:src/shared/contracts.ts",
       "target": "file:src/shared/storm-glass-rules.test.ts",
@@ -203115,6 +203238,12 @@
       "kind": "tested_by"
     },
     {
+      "id": "tested_by:src/shared/run-relic-rules.ts->file:src/shared/stop-shelf-experiment.test.ts",
+      "source": "file:src/shared/run-relic-rules.ts",
+      "target": "file:src/shared/stop-shelf-experiment.test.ts",
+      "kind": "tested_by"
+    },
+    {
       "id": "tested_by:src/shared/run-settings-rules.ts->file:src/renderer/store/runStartState.test.ts",
       "source": "file:src/shared/run-settings-rules.ts",
       "target": "file:src/renderer/store/runStartState.test.ts",
@@ -203277,6 +203406,12 @@
       "kind": "tested_by"
     },
     {
+      "id": "tested_by:src/shared/run-soak.ts->file:src/shared/stop-shelf-experiment.test.ts",
+      "source": "file:src/shared/run-soak.ts",
+      "target": "file:src/shared/stop-shelf-experiment.test.ts",
+      "kind": "tested_by"
+    },
+    {
       "id": "tested_by:src/shared/run-soak.ts->file:src/shared/trait-charge-rules.test.ts",
       "source": "file:src/shared/run-soak.ts",
       "target": "file:src/shared/trait-charge-rules.test.ts",
@@ -203388,6 +203523,12 @@
       "id": "tested_by:src/shared/run-store-rules.ts->file:src/shared/stop-choice-rules.test.ts",
       "source": "file:src/shared/run-store-rules.ts",
       "target": "file:src/shared/stop-choice-rules.test.ts",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:src/shared/run-store-rules.ts->file:src/shared/stop-shelf-experiment.test.ts",
+      "source": "file:src/shared/run-store-rules.ts",
+      "target": "file:src/shared/stop-shelf-experiment.test.ts",
       "kind": "tested_by"
     },
     {
@@ -204198,6 +204339,12 @@
       "id": "tested_by:src/shared/stop-choice-rules.ts->file:src/shared/stop-choice-rules.test.ts",
       "source": "file:src/shared/stop-choice-rules.ts",
       "target": "file:src/shared/stop-choice-rules.test.ts",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:src/shared/stop-choice-rules.ts->file:src/shared/stop-shelf-experiment.test.ts",
+      "source": "file:src/shared/stop-choice-rules.ts",
+      "target": "file:src/shared/stop-shelf-experiment.test.ts",
       "kind": "tested_by"
     },
     {
