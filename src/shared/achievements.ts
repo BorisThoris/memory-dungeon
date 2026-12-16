@@ -12,6 +12,9 @@ import { normalizeStartingKitsCleared, runStartingKit, STARTING_KITS, type Start
 import { isCountedDailyRun } from './daily-seed';
 import { heldRelicIds, RELIC_SLOTS } from './run-relic-rules';
 import { PENDULUM_PER_FLOOR } from './relic-pool-loom';
+import { isKeeperFloor } from './keeper-rules';
+import { isCartographerFloor } from './cartographer-rules';
+import { isWardenFloor } from './warden-rules';
 
 /** Run-score milestones, in points. Named for the Codex copy and the tests; the ids they unlock are older than the numbers. */
 export const SCORE_MILESTONE_FIRST = 10_000;
@@ -104,6 +107,41 @@ export const mostRelicsActingOnOneFloor = (run: Pick<RunState, 'relicTriggerTota
 /** The most times the Pendulum lit a partner on any one floor of the run. */
 export const mostPendulumLightsOnOneFloor = (run: Pick<RunState, 'relicTriggerTotals'>): number =>
     Math.max(0, ...(run.relicTriggerTotals ?? []).filter((total) => total.id === 'pendulum').map((total) => runNonNegativeInteger(total.times)));
+
+/*
+ * The mastery pass (2026-12-16, `docs/product/ACHIEVEMENTS_MASTERY_2026-12-16.md`): playing well where nothing asked it
+ * yet. Each reads state the run already carries and none asks for a count of sessions. A "clean" floor is one cleared with
+ * no miss on it (`LevelResult.mistakes`); powers are allowed, which keeps them apart from Perfect Memory.
+ */
+/** Links of one chain for `ACH_CHAIN_THIRTY`. */
+export const CHAIN_MASTERY_LINKS = 30;
+/** Mutators live on one floor cleared without a miss, for `ACH_THREE_MUTATORS_NO_MISS`. */
+export const MUTATORS_ON_A_CLEAN_FLOOR = 3;
+/** Turns under the floor's par, for `ACH_PAR_FIFTEEN_UNDER`. */
+export const TURNS_UNDER_PAR = 15;
+/**
+ * The smallest Zone whose every pair has to be matched for `ACH_ZONE_FOUR_PERFECT`: a Legendary one
+ * (`ZONE_PAIRS_AT_LEGENDARY`, written here because `zone-rules.ts` pulls in the turn engine; the test holds them equal).
+ */
+export const PERFECT_ZONE_PAIRS = 4;
+/** A realm's attunement depth (the travel door's numeral), for `ACH_REALM_DEPTH_TEN`. */
+export const REALM_DEPTH_MASTERY = 10;
+/** Gold one floor's clear pays (`LevelResult.goldEarned`), for `ACH_FLOOR_GOLD_HUNDRED`. */
+export const FLOOR_GOLD_MASTERY = 100;
+
+/**
+ * The floor this state has just cleared, or null: the run stands on the cleared board, whose result is the last one.
+ * After the descent `lastLevelResult` still names the floor before, so a rule about "the floor" asks for this.
+ */
+export const justClearedResult = (run: Pick<RunState, 'status' | 'board' | 'lastLevelResult'>): NonNullable<RunState['lastLevelResult']> | null => {
+    const result = run.lastLevelResult;
+    if (run.status !== 'levelComplete' || !result || !run.board || result.level !== run.board.level) return null;
+    return result;
+};
+
+/** The deepest attunement the run holds in any one realm. */
+export const deepestRealmAttunement = (run: Pick<RunState, 'realmAttunement'>): number =>
+    Math.max(0, ...Object.values(run.realmAttunement ?? {}).map((level) => runNonNegativeInteger(level)));
 
 /** Re-export encyclopedia copy (single source of truth). */
 export const ACHIEVEMENT_BY_ID: Record<AchievementId, AchievementDefinition> = ACHIEVEMENT_CATALOG;
@@ -256,6 +294,27 @@ export const evaluateAchievementUnlocks = (run: RunState, saveData: SaveData): A
     award('ACH_FULL_HANDS', heldRelicIds(run).length >= RELIC_SLOTS);
     award('ACH_RELIC_CHORUS', mostRelicsActingOnOneFloor(run) >= RELIC_CHORUS_RELICS);
     award('ACH_PENDULUM_FULL', mostPendulumLightsOnOneFloor(run) >= PENDULUM_PER_FLOOR);
+
+    // The mastery pass (2026-12-16): the floor just cleared, without a miss where it says so.
+    const cleared = justClearedResult(run);
+    const clean = cleared !== null && runNonNegativeInteger(cleared.mistakes) === 0;
+    award('ACH_KEEPER_NO_MISS', clean && isKeeperFloor(run.board));
+    award('ACH_CARTOGRAPHER_NO_MISS', clean && isCartographerFloor(run.board));
+    award('ACH_WARDEN_NO_MISS', clean && isWardenFloor(run.board));
+    award('ACH_THREE_MUTATORS_NO_MISS', clean && new Set(run.activeMutators ?? []).size >= MUTATORS_ON_A_CLEAN_FLOOR);
+    award('ACH_CONFLUENCE_NO_MISS', clean && run.realmSecondaryId != null);
+    award(
+        'ACH_PAR_FIFTEEN_UNDER',
+        cleared !== null && cleared.parTurns != null && cleared.turnsTaken != null && cleared.parTurns - cleared.turnsTaken >= TURNS_UNDER_PAR
+    );
+    award('ACH_FLOOR_GOLD_HUNDRED', cleared !== null && runNonNegativeInteger(cleared.goldEarned) >= FLOOR_GOLD_MASTERY);
+    award('ACH_CHAIN_THIRTY', Math.max(runNonNegativeInteger(run.bestChainThisRun), runNonNegativeInteger(run.bestChainThisFloor)) >= CHAIN_MASTERY_LINKS);
+    const zone = run.lastZone;
+    award(
+        'ACH_ZONE_FOUR_PERFECT',
+        zone != null && zone.pairs >= PERFECT_ZONE_PAIRS && zone.matched >= zone.pairs && runNonNegativeInteger(zone.missed) === 0
+    );
+    award('ACH_REALM_DEPTH_TEN', deepestRealmAttunement(run) >= REALM_DEPTH_MASTERY);
 
     return unlocked;
 };

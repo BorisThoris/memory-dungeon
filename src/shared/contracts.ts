@@ -388,7 +388,22 @@ export type AchievementId =
     | 'ACH_BANNED_WARDEN'
     | 'ACH_FULL_HANDS'
     | 'ACH_RELIC_CHORUS'
-    | 'ACH_PENDULUM_FULL';
+    | 'ACH_PENDULUM_FULL'
+    /*
+     * The mastery pass (2026-12-16, `docs/product/ACHIEVEMENTS_MASTERY_2026-12-16.md`): playing well where nothing asked
+     * it yet - the three bosses without a miss, a long chain, mutators and a confluence weathered clean, par beaten by far,
+     * a whole Zone, a realm gone deep and a rich clear.
+     */
+    | 'ACH_KEEPER_NO_MISS'
+    | 'ACH_CARTOGRAPHER_NO_MISS'
+    | 'ACH_WARDEN_NO_MISS'
+    | 'ACH_CHAIN_THIRTY'
+    | 'ACH_THREE_MUTATORS_NO_MISS'
+    | 'ACH_PAR_FIFTEEN_UNDER'
+    | 'ACH_ZONE_FOUR_PERFECT'
+    | 'ACH_CONFLUENCE_NO_MISS'
+    | 'ACH_REALM_DEPTH_TEN'
+    | 'ACH_FLOOR_GOLD_HUNDRED';
 
 export interface DebugFlags {
     showDebugTools: boolean;

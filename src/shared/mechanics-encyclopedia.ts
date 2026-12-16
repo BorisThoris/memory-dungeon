@@ -47,7 +47,7 @@ import { GAME_RULES_VERSION } from './contracts';
 import { descentLengthFor, lastLevelForDescentFloor, levelForDescentFloor } from './descent-length-rules';
 
 /** Monotonic reference doc version (increment when the encyclopedia meaningfully changes). */
-export const ENCYCLOPEDIA_VERSION = 161 as const;
+export const ENCYCLOPEDIA_VERSION = 162 as const;
 
 /** A floor the rules were written for, as the run numbers it today (`descent-length-rules.ts`: forty floors from rules 93). */
 const floorOf = (descentFloor: number): number => levelForDescentFloor(descentFloor, GAME_RULES_VERSION);
@@ -391,6 +391,57 @@ export const ACHIEVEMENT_CATALOG: Record<AchievementId, AchievementCodexEntry> =
         id: 'ACH_PENDULUM_FULL',
         title: tr.s("Fourth Swing"),
         description: tr.s("Have the Pendulum light a partner four times on one floor.")
+    },
+    // The mastery pass (2026-12-16): playing well where nothing asked it yet. "Without a miss" allows powers.
+    ACH_KEEPER_NO_MISS: {
+        id: 'ACH_KEEPER_NO_MISS',
+        title: tr.s("Clean Halls"),
+        description: tr.s("Clear the Keeper of Halls’ floor without a miss.")
+    },
+    ACH_CARTOGRAPHER_NO_MISS: {
+        id: 'ACH_CARTOGRAPHER_NO_MISS',
+        title: tr.s("True Chart"),
+        description: tr.s("Clear the Cartographer’s floor without a miss.")
+    },
+    ACH_WARDEN_NO_MISS: {
+        id: 'ACH_WARDEN_NO_MISS',
+        title: tr.s("Unblinking"),
+        description: tr.s("Fell the Warden without a miss on its floor.")
+    },
+    ACH_CHAIN_THIRTY: {
+        id: 'ACH_CHAIN_THIRTY',
+        title: tr.s("Thirty Links"),
+        description: tr.s("Build a chain of thirty matches in one run.")
+    },
+    ACH_THREE_MUTATORS_NO_MISS: {
+        id: 'ACH_THREE_MUTATORS_NO_MISS',
+        title: tr.s("Unshaken"),
+        description: tr.s("Clear a floor with three mutators live, without a miss.")
+    },
+    ACH_PAR_FIFTEEN_UNDER: {
+        id: 'ACH_PAR_FIFTEEN_UNDER',
+        title: tr.s("Fifteen Under"),
+        description: tr.s("Clear a floor fifteen turns under its par.")
+    },
+    ACH_ZONE_FOUR_PERFECT: {
+        id: 'ACH_ZONE_FOUR_PERFECT',
+        title: tr.s("Whole Zone"),
+        description: tr.s("Ignite a Zone of four pairs or more and match every pair in it.")
+    },
+    ACH_CONFLUENCE_NO_MISS: {
+        id: 'ACH_CONFLUENCE_NO_MISS',
+        title: tr.s("Two Skies"),
+        description: tr.s("Clear a confluence of two realms without a miss.")
+    },
+    ACH_REALM_DEPTH_TEN: {
+        id: 'ACH_REALM_DEPTH_TEN',
+        title: tr.s("Ten Deep"),
+        description: tr.s("Go ten deep into one realm: depth X on its door.")
+    },
+    ACH_FLOOR_GOLD_HUNDRED: {
+        id: 'ACH_FLOOR_GOLD_HUNDRED',
+        title: tr.s("Hundredfold Clear"),
+        description: tr.s("Earn 100 gold or more from one floor clear.")
     }
 };
 

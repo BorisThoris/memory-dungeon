@@ -145,7 +145,17 @@ export const ACHIEVEMENT_IDS = [
     'ACH_BANNED_WARDEN',
     'ACH_FULL_HANDS',
     'ACH_RELIC_CHORUS',
-    'ACH_PENDULUM_FULL'
+    'ACH_PENDULUM_FULL',
+    'ACH_KEEPER_NO_MISS',
+    'ACH_CARTOGRAPHER_NO_MISS',
+    'ACH_WARDEN_NO_MISS',
+    'ACH_CHAIN_THIRTY',
+    'ACH_THREE_MUTATORS_NO_MISS',
+    'ACH_PAR_FIFTEEN_UNDER',
+    'ACH_ZONE_FOUR_PERFECT',
+    'ACH_CONFLUENCE_NO_MISS',
+    'ACH_REALM_DEPTH_TEN',
+    'ACH_FLOOR_GOLD_HUNDRED'
 ] as const satisfies readonly AchievementId[];
 
 export const createAchievementState = (): AchievementState =>
