@@ -3,7 +3,7 @@
   "generator": "scripts/ai-repo-model.mjs",
   "repository": {
     "name": "memory-dungeon",
-    "trackedFileCount": 3936,
+    "trackedFileCount": 3937,
     "codeFileCount": 1707,
     "exportedSymbolCount": 5601,
     "contentItemCount": 16,
@@ -921,8 +921,8 @@
     {
       "path": "docs/internal-wiki/AUTHORED_ASSETS_PLAN_2026-12-16.md",
       "category": "documentation",
-      "bytes": 22554,
-      "sha256": "dcdf0dea9eca0f224cf2c1bd0043be7e1a4e46580a2e86513e7d955cc557ecfd"
+      "bytes": 24760,
+      "sha256": "07b066e22ca797e8490a0d3fc9f3565b05dfb7c1449b1bee8d85d2846d903bf8"
     },
     {
       "path": "docs/internal-wiki/COVERAGE.md",
@@ -5495,6 +5495,12 @@
       "category": "script",
       "bytes": 4803,
       "sha256": "7f19ffefa0009ab99c1145bff865b0614d0a8e42c75a9995b194f9714810eef6"
+    },
+    {
+      "path": "scripts/card-pipeline/element-backs.zimage.manifest.json",
+      "category": "script",
+      "bytes": 3410,
+      "sha256": "056fc8b1d917c4ee2a0e5b3585cb04bc658d45f3af9ae0e1dddab2a37656368f"
     },
     {
       "path": "scripts/card-pipeline/export-card-normal-webp.mjs",
