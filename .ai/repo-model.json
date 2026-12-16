@@ -5421,8 +5421,8 @@
     {
       "path": "scripts/card-pipeline/achievement-art-export.py",
       "category": "script",
-      "bytes": 2889,
-      "sha256": "7a4a0fc041fedf3b9aff81a0cd60f624c27f0d089bc24627305890d2feaf3c9b"
+      "bytes": 2880,
+      "sha256": "9663714846c17ccbadd2df87413ea067ca872812ce3199e96ae0262508e8cda6"
     },
     {
       "path": "scripts/card-pipeline/achievement-art.export.json",
@@ -8043,8 +8043,8 @@
     {
       "path": "src/renderer/assets/ASSET_SOURCES.md",
       "category": "source",
-      "bytes": 23827,
-      "sha256": "fe44237672eab8958689159cea4c91cc02bf75256ccbc63dc3fb59568a0a7323"
+      "bytes": 23884,
+      "sha256": "51be001ba3dbc008db1ce2d4e87256f6c108a736a41051ffc6534502d3adc757"
     },
     {
       "path": "src/renderer/assets/assetDropInReadiness.test.ts",
@@ -10185,8 +10185,8 @@
     {
       "path": "src/renderer/assets/ui/achievements/achievementArt.ts",
       "category": "source",
-      "bytes": 1687,
-      "sha256": "ab5d7b87305206d83ee265aeeea96b467ac92c7d546fac3caa8b4cffb17649eb"
+      "bytes": 1697,
+      "sha256": "f0ccc3cfbb724a8cab408d26bb0fba5332200322c270a182267a960af6e3055c"
     },
     {
       "path": "src/renderer/assets/ui/backgrounds/bg-board-arcane-table-v1.png",
@@ -13191,8 +13191,8 @@
     {
       "path": "src/renderer/components/CollectionScreen.module.css",
       "category": "source",
-      "bytes": 4510,
-      "sha256": "5aef83bf8107295ac147159075e448492f21b12b954b0713c3ed06a7a453c131"
+      "bytes": 4767,
+      "sha256": "f3e52a1cc8bd2f7ffe648f416cdc38e7f570a83779a23a13396d462d0ea06002"
     },
     {
       "path": "src/renderer/components/CollectionScreen.test.tsx",
