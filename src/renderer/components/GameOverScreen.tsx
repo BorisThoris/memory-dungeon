@@ -3,6 +3,7 @@ import { summarizeDescent } from '../../shared/descent-run-summary';
 import { normalizeDescentRecord } from '../../shared/descent-record';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ACHIEVEMENTS } from '../../shared/achievements';
+import { achievementArtUrl } from '../assets/ui/achievements/achievementArt';
 import { chainMeter } from '../../shared/chain-tier-rules';
 import { getActiveContentLock } from '../../shared/content-lock-state';
 import { MUTATOR_CATALOG } from '../../shared/game-catalog';
@@ -573,12 +574,17 @@ const GameOverScreen = ({ run }: GameOverScreenProps) => {
                             {gameOverScreenCopy.achievementHeading}
                         </h2>
                         <ul className={styles.achievementList}>
-                            {unlockedAchievements.map((achievement) => (
-                                <li className={styles.achievementItem} key={achievement.id}>
-                                    <strong>{achievement.title}</strong>
-                                    <span>{achievement.description}</span>
-                                </li>
-                            ))}
+                            {unlockedAchievements.map((achievement) => {
+                                // The medallion (`achievementArt.ts`); the results screen is after the run, so it loads here.
+                                const art = achievementArtUrl(achievement.id);
+                                return (
+                                    <li className={styles.achievementItem} data-art={art ? 'true' : undefined} key={achievement.id}>
+                                        {art ? <img alt="" aria-hidden="true" className={styles.achievementArt} decoding="async" draggable={false} src={art} /> : null}
+                                        <strong>{achievement.title}</strong>
+                                        <span>{achievement.description}</span>
+                                    </li>
+                                );
+                            })}
                         </ul>
                     </Panel>
                 ) : null}

@@ -178,6 +178,25 @@
     font-size: 0.875rem;
     line-height: 1.4;
 }
+/* An unlocked achievement's medallion (batch C, 2026-12-16): small and round beside its two lines, gold-ruled. */
+.achievementItem[data-art] {
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 0.75rem;
+    align-items: center;
+}
+.achievementItem[data-art] strong,
+.achievementItem[data-art] span {
+    grid-column: 2;
+}
+.achievementArt {
+    grid-row: 1 / span 2;
+    width: 2.75rem;
+    height: 2.75rem;
+    box-sizing: border-box;
+    border: 1px solid var(--margin-gold);
+    border-radius: 50%;
+    object-fit: cover;
+}
 .demoLedger {
     margin: 0.5rem 0;
     padding-left: 1rem;

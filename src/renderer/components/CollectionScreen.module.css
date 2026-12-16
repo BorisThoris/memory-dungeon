@@ -108,3 +108,70 @@
     text-decoration: line-through;
     color: var(--margin-paper-dim);
 }
+
+/*
+ * A card with a painting (batch C, 2026-12-16): the painting sits small in a left column beside the kind line and
+ * the title, the sentence runs full width under both, so the card keeps its height. This is an ink-and-paper page:
+ * a thumbnail framed like a printed plate, never a backdrop. An achievement's medallion is round and goes grey and
+ * dim while locked (Steam's convention); a relic's painting is a square plate with a ruled margin.
+ */
+.card[data-art] {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr;
+    grid-template-areas:
+        'art head'
+        'art title'
+        'body body';
+    column-gap: 0.65rem;
+    row-gap: 0.3rem;
+    align-content: start;
+}
+
+.card[data-art] .cardArt {
+    grid-area: art;
+}
+
+.card[data-art] .cardHead {
+    grid-area: head;
+}
+
+.card[data-art] .cardTitle {
+    grid-area: title;
+    align-self: start;
+}
+
+.card[data-art] .cardBody {
+    grid-area: body;
+}
+
+.cardArt {
+    display: block;
+    width: 2.75rem;
+    height: 2.75rem;
+    box-sizing: border-box;
+    object-fit: cover;
+}
+
+.cardArt[data-kind='medallion'] {
+    border: 1px solid var(--margin-hairline);
+    border-radius: 50%;
+}
+
+.card[data-earned='true'] .cardArt[data-kind='medallion'] {
+    border-color: var(--margin-gold);
+}
+
+/* A plate mark: a ruled margin of paper-dark around the painting, then a hairline. */
+.cardArt[data-kind='plate'] {
+    padding: 2px;
+    border: 1px solid var(--margin-paper-dim);
+    border-radius: 1px;
+    background: var(--margin-ink);
+    outline: 1px solid var(--margin-hairline);
+    outline-offset: 2px;
+}
+
+.cardArt[data-dim='true'] {
+    filter: grayscale(1) brightness(0.55);
+}

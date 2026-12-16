@@ -1,0 +1,197 @@
+{
+  "ACH_BANNED_WARDEN": {
+    "source": "project-media/steam/achievements/ACH_BANNED_WARDEN_ACHIEVED.jpg",
+    "target": "src/renderer/assets/ui/achievements/ach-banned-warden.webp",
+    "size": 128
+  },
+  "ACH_CHAIN_REACTION": {
+    "source": "project-media/steam/achievements/ACH_CHAIN_REACTION_ACHIEVED.jpg",
+    "target": "src/renderer/assets/ui/achievements/ach-chain-reaction.webp",
+    "size": 128
+  },
+  "ACH_CHUNK_SIX": {
+    "source": "project-media/steam/achievements/ACH_CHUNK_SIX_ACHIEVED.jpg",
+    "target": "src/renderer/assets/ui/achievements/ach-chunk-six.webp",
+    "size": 128
+  },
+  "ACH_DAILY_CLEAR": {
+    "source": "project-media/steam/achievements/ACH_DAILY_CLEAR_ACHIEVED.jpg",
+    "target": "src/renderer/assets/ui/achievements/ach-daily-clear.webp",
+    "size": 128
+  },
+  "ACH_DAILY_WARDEN": {
+    "source": "project-media/steam/achievements/ACH_DAILY_WARDEN_ACHIEVED.jpg",
+    "target": "src/renderer/assets/ui/achievements/ach-daily-warden.webp",
+    "size": 128
+  },
+  "ACH_DEPTH_FIFTEEN": {
+    "source": "project-media/steam/achievements/ACH_DEPTH_FIFTEEN_ACHIEVED.jpg",
+    "target": "src/renderer/assets/ui/achievements/ach-depth-fifteen.webp",
+    "size": 128
+  },
+  "ACH_DEPTH_FIVE": {
+    "source": "project-media/steam/achievements/ACH_DEPTH_FIVE_ACHIEVED.jpg",
+    "target": "src/renderer/assets/ui/achievements/ach-depth-five.webp",
+    "size": 128
+  },
+  "ACH_DEPTH_TEN": {
+    "source": "project-media/steam/achievements/ACH_DEPTH_TEN_ACHIEVED.jpg",
+    "target": "src/renderer/assets/ui/achievements/ach-depth-ten.webp",
+    "size": 128
+  },
+  "ACH_DEPTH_TWENTY": {
+    "source": "project-media/steam/achievements/ACH_DEPTH_TWENTY_ACHIEVED.jpg",
+    "target": "src/renderer/assets/ui/achievements/ach-depth-twenty.webp",
+    "size": 128
+  },
+  "ACH_ENDLESS_CYCLE": {
+    "source": "project-media/steam/achievements/ACH_ENDLESS_CYCLE_ACHIEVED.jpg",
+    "target": "src/renderer/assets/ui/achievements/ach-endless-cycle.webp",
+    "size": 128
+  },
+  "ACH_ENDLESS_ENTERED": {
+    "source": "project-media/steam/achievements/ACH_ENDLESS_ENTERED_ACHIEVED.jpg",
+    "target": "src/renderer/assets/ui/achievements/ach-endless-entered.webp",
+    "size": 128
+  },
+  "ACH_ENDLESS_TEN": {
+    "source": "project-media/steam/achievements/ACH_ENDLESS_TEN_ACHIEVED.jpg",
+    "target": "src/renderer/assets/ui/achievements/ach-endless-ten.webp",
+    "size": 128
+  },
+  "ACH_ENDLESS_TWENTY": {
+    "source": "project-media/steam/achievements/ACH_ENDLESS_TWENTY_ACHIEVED.jpg",
+    "target": "src/renderer/assets/ui/achievements/ach-endless-twenty.webp",
+    "size": 128
+  },
+  "ACH_EXTREME_FEVER": {
+    "source": "project-media/steam/achievements/ACH_EXTREME_FEVER_ACHIEVED.jpg",
+    "target": "src/renderer/assets/ui/achievements/ach-extreme-fever.webp",
+    "size": 128
+  },
+  "ACH_FIRST_CLEAR": {
+    "source": "project-media/steam/achievements/ACH_FIRST_CLEAR_ACHIEVED.jpg",
+    "target": "src/renderer/assets/ui/achievements/ach-first-clear.webp",
+    "size": 128
+  },
+  "ACH_FIRST_FEVER": {
+    "source": "project-media/steam/achievements/ACH_FIRST_FEVER_ACHIEVED.jpg",
+    "target": "src/renderer/assets/ui/achievements/ach-first-fever.webp",
+    "size": 128
+  },
+  "ACH_FULL_HANDS": {
+    "source": "project-media/steam/achievements/ACH_FULL_HANDS_ACHIEVED.jpg",
+    "target": "src/renderer/assets/ui/achievements/ach-full-hands.webp",
+    "size": 128
+  },
+  "ACH_KIT_EVERY": {
+    "source": "project-media/steam/achievements/ACH_KIT_EVERY_ACHIEVED.jpg",
+    "target": "src/renderer/assets/ui/achievements/ach-kit-every.webp",
+    "size": 128
+  },
+  "ACH_KIT_KEEPER": {
+    "source": "project-media/steam/achievements/ACH_KIT_KEEPER_ACHIEVED.jpg",
+    "target": "src/renderer/assets/ui/achievements/ach-kit-keeper.webp",
+    "size": 128
+  },
+  "ACH_LAST_LIFE": {
+    "source": "project-media/steam/achievements/ACH_LAST_LIFE_ACHIEVED.jpg",
+    "target": "src/renderer/assets/ui/achievements/ach-last-life.webp",
+    "size": 128
+  },
+  "ACH_LEVEL_FIVE": {
+    "source": "project-media/steam/achievements/ACH_LEVEL_FIVE_ACHIEVED.jpg",
+    "target": "src/renderer/assets/ui/achievements/ach-level-five.webp",
+    "size": 128
+  },
+  "ACH_NOTHING_HELD_IT": {
+    "source": "project-media/steam/achievements/ACH_NOTHING_HELD_IT_ACHIEVED.jpg",
+    "target": "src/renderer/assets/ui/achievements/ach-nothing-held-it.webp",
+    "size": 128
+  },
+  "ACH_NO_POWERS_TEN": {
+    "source": "project-media/steam/achievements/ACH_NO_POWERS_TEN_ACHIEVED.jpg",
+    "target": "src/renderer/assets/ui/achievements/ach-no-powers-ten.webp",
+    "size": 128
+  },
+  "ACH_PENDULUM_FULL": {
+    "source": "project-media/steam/achievements/ACH_PENDULUM_FULL_ACHIEVED.jpg",
+    "target": "src/renderer/assets/ui/achievements/ach-pendulum-full.webp",
+    "size": 128
+  },
+  "ACH_PERFECT_CLEAR": {
+    "source": "project-media/steam/achievements/ACH_PERFECT_CLEAR_ACHIEVED.jpg",
+    "target": "src/renderer/assets/ui/achievements/ach-perfect-clear.webp",
+    "size": 128
+  },
+  "ACH_REACH_CARTOGRAPHER": {
+    "source": "project-media/steam/achievements/ACH_REACH_CARTOGRAPHER_ACHIEVED.jpg",
+    "target": "src/renderer/assets/ui/achievements/ach-reach-cartographer.webp",
+    "size": 128
+  },
+  "ACH_REACH_KEEPER": {
+    "source": "project-media/steam/achievements/ACH_REACH_KEEPER_ACHIEVED.jpg",
+    "target": "src/renderer/assets/ui/achievements/ach-reach-keeper.webp",
+    "size": 128
+  },
+  "ACH_REACH_WARDEN": {
+    "source": "project-media/steam/achievements/ACH_REACH_WARDEN_ACHIEVED.jpg",
+    "target": "src/renderer/assets/ui/achievements/ach-reach-warden.webp",
+    "size": 128
+  },
+  "ACH_RELIC_CHORUS": {
+    "source": "project-media/steam/achievements/ACH_RELIC_CHORUS_ACHIEVED.jpg",
+    "target": "src/renderer/assets/ui/achievements/ach-relic-chorus.webp",
+    "size": 128
+  },
+  "ACH_RUNS_FIFTY": {
+    "source": "project-media/steam/achievements/ACH_RUNS_FIFTY_ACHIEVED.jpg",
+    "target": "src/renderer/assets/ui/achievements/ach-runs-fifty.webp",
+    "size": 128
+  },
+  "ACH_RUNS_FIVE": {
+    "source": "project-media/steam/achievements/ACH_RUNS_FIVE_ACHIEVED.jpg",
+    "target": "src/renderer/assets/ui/achievements/ach-runs-five.webp",
+    "size": 128
+  },
+  "ACH_RUNS_HUNDRED": {
+    "source": "project-media/steam/achievements/ACH_RUNS_HUNDRED_ACHIEVED.jpg",
+    "target": "src/renderer/assets/ui/achievements/ach-runs-hundred.webp",
+    "size": 128
+  },
+  "ACH_RUNS_TEN": {
+    "source": "project-media/steam/achievements/ACH_RUNS_TEN_ACHIEVED.jpg",
+    "target": "src/renderer/assets/ui/achievements/ach-runs-ten.webp",
+    "size": 128
+  },
+  "ACH_RUNS_TWENTY_FIVE": {
+    "source": "project-media/steam/achievements/ACH_RUNS_TWENTY_FIVE_ACHIEVED.jpg",
+    "target": "src/renderer/assets/ui/achievements/ach-runs-twenty-five.webp",
+    "size": 128
+  },
+  "ACH_SCORE_TEN_THOUSAND": {
+    "source": "project-media/steam/achievements/ACH_SCORE_TEN_THOUSAND_ACHIEVED.jpg",
+    "target": "src/renderer/assets/ui/achievements/ach-score-ten-thousand.webp",
+    "size": 128
+  },
+  "ACH_SCORE_THOUSAND": {
+    "source": "project-media/steam/achievements/ACH_SCORE_THOUSAND_ACHIEVED.jpg",
+    "target": "src/renderer/assets/ui/achievements/ach-score-thousand.webp",
+    "size": 128
+  },
+  "ACH_STREAK_TEN": {
+    "source": "project-media/steam/achievements/ACH_STREAK_TEN_ACHIEVED.jpg",
+    "target": "src/renderer/assets/ui/achievements/ach-streak-ten.webp",
+    "size": 128
+  },
+  "ACH_TRAIT_SCHOLAR": {
+    "source": "project-media/steam/achievements/ACH_TRAIT_SCHOLAR_ACHIEVED.jpg",
+    "target": "src/renderer/assets/ui/achievements/ach-trait-scholar.webp",
+    "size": 128
+  },
+  "ACH_WARDEN_FELLED": {
+    "source": "project-media/steam/achievements/ACH_WARDEN_FELLED_ACHIEVED.jpg",
+    "target": "src/renderer/assets/ui/achievements/ach-warden-felled.webp",
+    "size": 128
+  }
+}
