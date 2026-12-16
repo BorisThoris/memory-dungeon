@@ -16,17 +16,9 @@ export interface SaveFieldPolicy {
     recoveryPolicy: string;
 }
 
-export const SAVE_FIELD_POLICY_VERSION = 'save-224-v17';
+export const SAVE_FIELD_POLICY_VERSION = 'save-224-v18';
 
 const SAVE_FIELD_POLICIES: readonly SaveFieldPolicy[] = [
-    {
-        field: 'equippedCosmetics',
-        scope: 'persisted_save',
-        owner: 'SaveData',
-        migrationRequiredWhenChanged: true,
-        recoveryPolicy:
-            'Optional; a missing field reads as no pick. Unknown ids, ids in the wrong slot and ids the save no longer owns are dropped, and the slot shows its newest earned cosmetic.'
-    },
     {
         field: 'runHistory',
         scope: 'persisted_save',
@@ -215,6 +207,14 @@ const SAVE_FIELD_POLICIES: readonly SaveFieldPolicy[] = [
         owner: 'SaveData',
         migrationRequiredWhenChanged: true,
         recoveryPolicy: 'An id this build does not know and a repeat are dropped; a missing or empty list reads as nothing banned. The rules hold the rest of the list to the cap and the rarities as each run starts.'
+    },
+    {
+        field: 'equippedCosmetics',
+        scope: 'persisted_save',
+        owner: 'SaveData',
+        migrationRequiredWhenChanged: true,
+        recoveryPolicy:
+            'Optional; a missing field reads as no pick. Unknown ids, ids in the wrong slot and ids the save no longer owns are dropped, and the slot shows its newest earned cosmetic.'
     }
 ];
 
