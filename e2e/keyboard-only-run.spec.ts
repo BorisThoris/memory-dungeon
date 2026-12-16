@@ -131,7 +131,7 @@ const ARROWS: readonly [Arrow, number, number][] = [
     ['ArrowRight', 0, 1]
 ];
 
-/** Where an arrow from `from` lands: the first pickable card along that line (`moveFocusInGrid`). */
+/** Where an arrow from `from` lands, as `moveFocusInGrid` decides it. */
 const arrowFrom = (run: RunTruth, pickable: ReadonlySet<string>, from: number, dr: number, dc: number): number => {
     let r = Math.floor(from / run.columns) + dr;
     let c = (from % run.columns) + dc;
@@ -141,7 +141,24 @@ const arrowFrom = (run: RunTruth, pickable: ReadonlySet<string>, from: number, d
         r += dr;
         c += dc;
     }
-    return from;
+    // Nothing on the line: the nearest playable card on that side, fewest steps along, then least across.
+    const r0 = Math.floor(from / run.columns);
+    const c0 = from % run.columns;
+    let best = from;
+    let bestKey: [number, number] | null = null;
+    run.tiles.forEach((tile, index) => {
+        if (tile.state === 'removed' || !pickable.has(tile.id)) return;
+        const tr = Math.floor(index / run.columns);
+        const tc = index % run.columns;
+        const along = dr !== 0 ? (tr - r0) * dr : (tc - c0) * dc;
+        if (along <= 0) return;
+        const across = dr !== 0 ? Math.abs(tc - c0) : Math.abs(tr - r0);
+        if (!bestKey || along < bestKey[0] || (along === bestKey[0] && across < bestKey[1])) {
+            best = index;
+            bestKey = [along, across];
+        }
+    });
+    return best;
 };
 
 /** The arrow presses from the focused card to `targetId`, shortest first. */
