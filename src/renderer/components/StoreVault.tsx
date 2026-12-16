@@ -15,6 +15,7 @@ import { acquireToolbarRovingPause } from '../a11y/toolbarRoving';
 import { RELIC_RARITY_LABEL, STORE_SHEET_COPY } from '../copy/storeSheet';
 import { useModalFocusTrap } from '../hooks/useModalFocusTrap';
 import { storeWareGlyph } from './storeWareGlyphs';
+import { wareArtUrl } from '../assets/ui/wares/wareArt';
 import styles from './Camp.module.css';
 import { availableFusions, awakeningDefinition, BUILD_PAYS_FROM, FUSION_PRICE, relicAwakens, relicScoreFactors, relicScoreMultiplier, snowballRelicTitle } from '../../shared/snowball-relic-rules';
 import { isRelicId, relicDefinition } from '../../shared/run-relic-rules';
@@ -44,6 +45,13 @@ interface StoreVaultProps {
     /** ST-7: no purchase flight under reduced motion; the relic is simply in its slot. */
     reduceMotion?: boolean;
 }
+
+/** A supply's picture in its card head: the ware's painting (`wareArt.ts`) when it has one, else its drawn glyph. */
+const WareIcon = ({ id }: { id: StoreItemId }): ReactElement => {
+    const url = wareArtUrl(id);
+    return url ? <img alt="" aria-hidden="true" className={styles.ware} data-art="painted" decoding="async" draggable={false} src={url} />
+        : <svg className={styles.ware} viewBox="0 0 40 40" aria-hidden="true">{storeWareGlyph(id)}</svg>;
+};
 
 const RARITY_LABEL = RELIC_RARITY_LABEL;
 
@@ -177,7 +185,7 @@ const StoreVault = ({ run, floor, onBuy, onDescend, onEvolve, onFuse, onReroll, 
                         <StoreRelicCard bodyId={`${titleId}-${row.id}`} key={row.id} onBuy={buy} onSetAside={onSetAside} row={row} run={run} /> :
                         <article className={styles.card} key={row.id} data-testid={`store-row-${row.id}`} data-maxed={row.blocked === 'max_rank'} data-set-aside={row.setAside === true}>
                             <div className={styles.cardHead}>
-                                <svg className={styles.ware} viewBox="0 0 40 40" aria-hidden="true">{storeWareGlyph(row.id)}</svg>
+                                <WareIcon id={row.id} />
                                 <h4>{row.title}</h4>
                                 {choice ? <span className={lookStyles.priceTag} data-short={row.blocked === 'gold' ? 'true' : undefined} data-testid={`store-price-${row.id}`}>{STORE_LOOK_COPY.priceTag(row.price)}</span> : null}
                                 {row.rank !== undefined ? <span className={styles.rank} aria-label={tr`Rank ${row.rank} of 3`}>

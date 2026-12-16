@@ -5,6 +5,8 @@ import { storeOffer } from '../../shared/run-store-rules';
 import { storeRelicPool } from '../../shared/run-soak';
 import { playTestHallStep, testHallRoom } from '../../shared/test-hall-rooms';
 import { getRelicArtUrls, relicArtUrl } from '../assets/ui/relics/relicArt';
+import { getWareArtUrls, wareArtUrl } from '../assets/ui/wares/wareArt';
+import { getRunPaintingUrls } from '../assets/preloadStartupAssets';
 import StoreVault from './StoreVault';
 import { storeWhatIf } from './storeWhatIf';
 import { leaveNeedsAsking } from './storeLeave';
@@ -29,6 +31,17 @@ describe('ST-7: the stop looks like a shop', () => {
             expect(url, id).toBeTruthy();
             expect(urls.has(url!), id).toBe(true);
         }
+    });
+
+    it('paints the store tools and the Coin Purse kit, every painting in the run preload list', () => {
+        const preload = new Set(getRunPaintingUrls());
+        for (const ware of ['miss', 'peek', 'shuffle', 'bomb', 'sweep', 'inscribe']) {
+            const url = wareArtUrl(ware);
+            expect(url, ware).toBeTruthy();
+            expect(preload.has(url!), ware).toBe(true);
+        }
+        expect(getWareArtUrls()).toHaveLength(6);
+        expect(relicArtUrl('misers_purse')).toBeTruthy();
     });
 
     it('frames each shelf relic by rarity with a price tag and one verb on its button', () => {

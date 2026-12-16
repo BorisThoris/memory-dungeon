@@ -1,0 +1,9 @@
+{
+  "ware-miss": "c01",
+  "ware-peek": "c01",
+  "ware-shuffle": "c01",
+  "ware-bomb": "c01",
+  "ware-sweep": { "take": "c03", "crop": 0.03 },
+  "ware-inscribe": "c02",
+  "relic-misers-purse": "c01"
+}

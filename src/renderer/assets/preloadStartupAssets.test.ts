@@ -302,9 +302,12 @@ describe('preloadStartupCriticalAssets', () => {
         }
         vi.stubGlobal('Image', HeldImage);
         Object.defineProperty(window, 'Image', { configurable: true, value: HeldImage });
-        const { preloadRelicArtImages, unfinishedSceneRasterUrls } = await import('./preloadStartupAssets');
+        const { getRunPaintingUrls, preloadRelicArtImages, unfinishedSceneRasterUrls } = await import('./preloadStartupAssets');
         const { getRelicArtUrls } = await import('./ui/relics/relicArt');
-        const urls = getRelicArtUrls();
+        const { getWareArtUrls } = await import('./ui/wares/wareArt');
+        const urls = getRunPaintingUrls();
+        // The relics' and the store tools' paintings are among them (batch A of the authored-assets plan).
+        for (const url of [...getRelicArtUrls(), ...getWareArtUrls()]) expect(urls).toContain(url);
         expect(urls.length).toBeGreaterThan(3);
 
         const done = preloadRelicArtImages(5);
