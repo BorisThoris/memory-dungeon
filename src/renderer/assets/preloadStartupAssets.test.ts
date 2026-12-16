@@ -289,6 +289,18 @@ describe('preloadStartupCriticalAssets', () => {
         });
     });
 
+    it('holds the authored paintings in the run preload: doors in the scene step, emblems and residents with the relics', async () => {
+        const { getRunPaintingUrls, getSceneRasterUrls } = await import('./preloadStartupAssets');
+        const { getRealmDoorArtUrls } = await import('./ui/doors/doorArt');
+        const { getBossEmblemUrls } = await import('./ui/emblems/emblemArt');
+        const { getResidentArtUrls } = await import('./ui/residents/residentArt');
+        expect(getRealmDoorArtUrls()).toHaveLength(10);
+        const scene = getSceneRasterUrls();
+        for (const url of getRealmDoorArtUrls()) expect(scene).toContain(url);
+        const paintings = getRunPaintingUrls();
+        for (const url of [...getBossEmblemUrls(), ...getResidentArtUrls()]) expect(paintings).toContain(url);
+    });
+
     it('counts a queued scene raster unfinished until it lands or fails, a timed-out one included', async () => {
         // Images that wait to be told: the run preload's workers move on from one only by its timeout.
         const held: Array<{ url: string; image: { onload: (() => void) | null; onerror: (() => void) | null } }> = [];

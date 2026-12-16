@@ -47,7 +47,7 @@ const doorGlowRest = (attunement: number): number => Math.min(0.9, 0.55 + 0.1 * 
  * material drifting through the opening (`realmDoorDrift.ts`). A confluence door shows two, split down the middle.
  */
 const PaintedDoorPane = ({ art, depth, lean, realm, severity, still }: { art: RealmDoorArt; depth: number; lean: boolean; realm: RealmId; severity: RealmDoor['severity']; still: boolean }): ReactElement => (
-    <span className={styles.pane} data-realm={realm} data-testid="realm-door-painting" style={{ '--door-base': `url("${art.base}")`, '--door-glow': `url("${art.glow}")` } as CSSProperties}>
+    <span className={styles.pane} data-realm={realm} data-testid="door-painting" style={{ '--door-base': `url("${art.base}")`, '--door-glow': `url("${art.glow}")` } as CSSProperties}>
         <span className={styles.glow} />
         <span className={styles.drift}>
             {realmDoorDrift({ realm, severity, depth, lean, still }).map((mote, index) => (

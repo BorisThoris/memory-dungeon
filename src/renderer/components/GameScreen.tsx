@@ -2722,7 +2722,7 @@ const GameScreen = ({ achievements, run, suppressStatusOverlays = false }: GameS
                                 </div>
                             ) : null}
                             {/* A held relic firing (R5-R6): a chip under the HUD and a ring on its cards. */}
-                            <RelicTriggerChips run={run} reduceMotion={reduceMotion} />
+                            <RelicTriggerChips run={run} reduceMotion={reduceMotion} sfxGain={shuffleSfxGain} />
                             {distractionHudOn ? (
                                 <div
                                     aria-hidden="true"

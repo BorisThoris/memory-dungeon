@@ -169,11 +169,14 @@ const loadAndDecodeRasterQueue = async (urls: readonly string[], workers: number
 };
 
 /** The gameplay scene's backdrops, light layers and sprite strips, loaded, decoded and held (not the boot's 250ms glance). */
+/**
+ * The scene step's rasters: with the chemistry paintings this device will draw (the room paints them on its canvas
+ * mid-run), and the painted travel doors (`doorArt.ts`), which open after a floor clear.
+ */
+export const getSceneRasterUrls = (): string[] => [...getUiArtRows().map((row) => row.assetUrl), ...getSceneSpriteSheetUrls(), ...getElementSceneArtUrls(), ...getRealmRoomArtUrls(), ...getRealmDoorArtUrls()];
+
 export const preloadUiRasterImagesFully = async (timeoutMs = 6000): Promise<void> => {
-    // With the chemistry paintings this device will draw: the room paints them on its canvas mid-run; and the painted
-    // travel doors (`doorArt.ts`), which open after a floor clear.
-    const urls = [...getUiArtRows().map((row) => row.assetUrl), ...getSceneSpriteSheetUrls(), ...getElementSceneArtUrls(), ...getRealmRoomArtUrls(), ...getRealmDoorArtUrls()];
-    await loadAndDecodeRasterQueue(urls, 4, timeoutMs);
+    await loadAndDecodeRasterQueue(getSceneRasterUrls(), 4, timeoutMs);
 };
 
 /**

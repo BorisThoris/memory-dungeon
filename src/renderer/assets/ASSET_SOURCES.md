@@ -171,3 +171,16 @@ The owner asked for royalty-free sounds for the item effects and the item drops.
 | `audio/sfx/drop-rare.ogg` | A rare item drop | "Interface Sounds - https://kenney.nl/assets/interface-sounds", `glass_005.ogg` | Kenney (kenney.nl) | CC0 1.0 |
 | `audio/sfx/drop-epic.ogg` | An epic item drop | "Impact Sounds - https://kenney.nl/assets/impact-sounds", `impactBell_heavy_001.ogg` | Kenney (kenney.nl) | CC0 1.0 |
 | `audio/sfx/drop-legendary.ogg` | A legendary item drop | "Impact Sounds - https://kenney.nl/assets/impact-sounds", `impactBell_heavy_003.ogg` | Kenney (kenney.nl) | CC0 1.0 |
+
+## Authored cues (AI-generated, local ACE-Step 1.5, 2026-12-16)
+
+Batch G of `docs/internal-wiki/AUTHORED_ASSETS_PLAN_2026-12-16.md`. **AI-generated** text-to-music with the local **ACE-Step 1.5** (MIT licence, trained on licensed and royalty-free data), text-only prompts with no reference audio (`RIGHTS.md` workflow A), disclosed under SR-B6. Rendered at three takes per job from `scripts/audio-pipeline/jobs.authored-cues-2026-12-16.json`; the take and the excerpt were picked by measurement (no one listened): an attack out of near-quiet, one gesture, a decay inside the window, no clipping. Trimmed with a 5 ms fade in and a 120 ms fade out, levelled to -19 LUFS (the frequent cues -22 to -24, the tick by peak at -12 dBFS), 48 kHz stereo Ogg Vorbis q4. The picks, excerpts and measured levels are recorded in the jobs file. Each plays ahead of the procedural cue it sits on, which drops to 0.45x and stays the decode fallback. The WAV masters are on the build machine, not in the repo.
+
+| Runtime file | Plays for | Replaces (still under it) |
+|---|---|---|
+| `audio/sfx/keeper-swap.ogg` | The Keeper swaps its rooms | `DEEP_GAME_CUE_SOUNDS.keeper_swap` |
+| `audio/sfx/cartographer-turn.ogg` | The Cartographer turns its lower deck | `DEEP_GAME_CUE_SOUNDS.cartographer_turn` |
+| `audio/sfx/spiral-seal.ogg` | A ring of the Spiral seals | `DEEP_GAME_CUE_SOUNDS.spiral_seal` |
+| `audio/sfx/dread-climb.ogg` | The Dread climbs a tier | `DEEP_GAME_CUE_SOUNDS.dread_tier` |
+| `audio/sfx/relic-fire.ogg` | A held relic firing, once per batch and never twice in 260 ms (`playRelicFireSfx`) | nothing: it was silent |
+| `audio/sfx/study-tick.ogg` | The study timer's last three seconds, two semitones higher each second | `playStudyClosingTickSfx`'s triangle |

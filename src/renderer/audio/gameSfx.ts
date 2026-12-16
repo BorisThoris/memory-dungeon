@@ -511,10 +511,13 @@ export const playStudyClosingTickSfx = (gain: number, secondsLeft: number): void
     }
     // 3, 2, 1 → rising. A tick that does not move says "time passes"; one that rises says "now".
     const step = Math.max(0, 3 - Math.max(0, Math.min(3, Math.round(secondsLeft))));
+    // The recorded tick (authored cues, 2026-12-16) climbs by the same steps, two semitones each; the
+    // triangle under it stays at 0.45x, and alone when the sample has not decoded.
+    const sampled = tryPlaySampled('study-tick', gain * (0.5 + step * 0.1), { semitones: step * 2 });
     playTone({
         frequency: 660 + step * 120,
         durationSec: 0.045,
-        gain: gain * (0.14 + step * 0.03),
+        gain: gain * (0.14 + step * 0.03) * (sampled ? 0.45 : 1),
         type: 'triangle',
         category: 'flip'
     });
@@ -1203,6 +1206,26 @@ const ITEM_EFFECT_SAMPLES: Partial<Record<ItemEffectKind, readonly SfxSampleKey[
 };
 let itemSampleTurn = 0;
 
+/** The quiet gap between two relic chimes: several relics firing on one turn ring once. */
+export const RELIC_FIRE_SFX_GAP_MS = 260;
+let lastRelicFireAt = Number.NEGATIVE_INFINITY;
+
+/**
+ * A held relic firing (`RelicTriggerChips`), once per batch of triggers and never twice inside
+ * `RELIC_FIRE_SFX_GAP_MS`: a recorded chime (authored cues, 2026-12-16), louder for a big beat. It had no
+ * sound before, so there is no synth under it; an undecoded sample stays silent, as before.
+ */
+export const playRelicFireSfx = (rawGain: number, beat: 'small' | 'medium' | 'big', nowMs: number = performance.now()): boolean =>
+    audioNeverThrowsBoolean(() => {
+        if (rawGain <= 0.001 || nowMs - lastRelicFireAt < RELIC_FIRE_SFX_GAP_MS) return false;
+        lastRelicFireAt = nowMs;
+        return tryPlaySampled('relic-fire', rawGain * (beat === 'big' ? 0.9 : beat === 'medium' ? 0.7 : 0.5));
+    });
+
+export const resetRelicFireSfxForTests = (): void => {
+    lastRelicFireAt = Number.NEGATIVE_INFINITY;
+};
+
 export const playItemEffectSfx = (rawGain: number, kind: ItemEffectKind): void =>
     audioNeverThrows(() => playItemEffectSfxUnguarded(rawGain, kind));
 
@@ -1480,6 +1503,22 @@ const DEEP_GAME_CUE_SOUNDS: Readonly<Record<Exclude<DeepGameCue, 'hold_release'>
     }
 };
 
+/**
+ * The deep cues with a recorded take (authored cues, 2026-12-16, local ACE-Step): the sample plays first and
+ * the procedural sound under it at 0.45x, so the synth stays the decode fallback (the item-effect pattern).
+ */
+const DEEP_GAME_CUE_SAMPLES: Partial<Record<Exclude<DeepGameCue, 'hold_release'>, SfxSampleKey>> = {
+    keeper_swap: 'keeper-swap',
+    cartographer_turn: 'cartographer-turn',
+    spiral_seal: 'spiral-seal',
+    dread_tier: 'dread-climb'
+};
+
+const playDeepGameCue = (cue: Exclude<DeepGameCue, 'hold_release'>, gain: number): void => {
+    const sample = DEEP_GAME_CUE_SAMPLES[cue];
+    DEEP_GAME_CUE_SOUNDS[cue](sample !== undefined && tryPlaySampled(sample, gain) ? gain * 0.45 : gain);
+};
+
 /** Plays the deep game's cues for a change of run state (`applyResolvedRun`). */
 export const playDeepGameSfx = (before: RunState | null | undefined, after: RunState, rawGain: number): void =>
     audioNeverThrows(() => playDeepGameSfxUnguarded(before, after, rawGain));
@@ -1491,7 +1530,7 @@ const playDeepGameSfxUnguarded = (before: RunState | null | undefined, after: Ru
         const play = (): void =>
             cue === 'hold_release'
                 ? playHoldReleaseSfx(gain, Math.floor(runArray(before?.heldSeedIds).length / 2))
-                : DEEP_GAME_CUE_SOUNDS[cue](gain);
+                : playDeepGameCue(cue, gain);
         if (index === 0) play();
         else scheduleCue(play, index * 180);
     });

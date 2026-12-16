@@ -39,7 +39,13 @@
         "drop-uncommon": { "file": "drop-uncommon.ogg", "category": "power", "envelope": "natural" },
         "drop-rare": { "file": "drop-rare.ogg", "category": "power", "envelope": "natural" },
         "drop-epic": { "file": "drop-epic.ogg", "category": "power", "envelope": "natural" },
-        "drop-legendary": { "file": "drop-legendary.ogg", "category": "power", "envelope": "natural" }
+        "drop-legendary": { "file": "drop-legendary.ogg", "category": "power", "envelope": "natural" },
+        "keeper-swap": { "file": "keeper-swap.ogg", "category": "realm", "envelope": "natural" },
+        "cartographer-turn": { "file": "cartographer-turn.ogg", "category": "realm", "envelope": "natural" },
+        "spiral-seal": { "file": "spiral-seal.ogg", "category": "realm", "envelope": "natural" },
+        "dread-climb": { "file": "dread-climb.ogg", "category": "realm", "envelope": "natural" },
+        "relic-fire": { "file": "relic-fire.ogg", "category": "power", "envelope": "natural" },
+        "study-tick": { "file": "study-tick.ogg", "category": "flip", "envelope": "natural" }
     },
     "matchTierDepthRanges": {
         "match-tier-low": [1, 5],
