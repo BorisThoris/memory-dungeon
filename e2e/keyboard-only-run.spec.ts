@@ -83,6 +83,7 @@ interface RunTruth {
     readonly blocked: string | null;
     readonly focusedTileId: string | null;
     readonly boardFocused: boolean;
+    readonly guided: readonly string[];
 }
 
 /** The run as it stands: read only. */
@@ -90,7 +91,8 @@ const readRun = (page: Page): Promise<RunTruth> =>
     page.evaluate(async () => {
         const { useAppStore } = await import('/src/renderer/store/useAppStore.ts');
         const { getPickableTileIds } = await import('/src/renderer/components/tileBoardDomAccessibility.ts');
-        const { view, run } = useAppStore.getState();
+        const { getPlayableOnboardingStep } = await import('/src/shared/playable-onboarding.ts');
+        const { view, run, saveData } = useAppStore.getState();
         const board = run?.board ?? null;
         const app = document.querySelector('[data-testid="tile-board-application"]');
         const pickable =
@@ -115,7 +117,9 @@ const readRun = (page: Page): Promise<RunTruth> =>
             pickable,
             blocked: run?.stickyBlockIndex != null ? board?.tiles[run.stickyBlockIndex]?.id ?? null : null,
             focusedTileId: app?.getAttribute('data-focused-tile-id') ?? null,
-            boardFocused: app != null && (document.activeElement === app || app.contains(document.activeElement))
+            boardFocused: app != null && (document.activeElement === app || app.contains(document.activeElement)),
+            // A new player's first floor marks the cards to flip; the keyboard turns only those, as the marks say.
+            guided: run ? getPlayableOnboardingStep(run, saveData)?.targetTileIds ?? [] : []
         };
     });
 
@@ -216,7 +220,9 @@ const settle = async (page: Page): Promise<RunTruth> => {
 const playTurn = async (page: Page, miss: boolean): Promise<void> => {
     const run = await settle(page);
     if (run.status !== 'playing') return;
-    const hidden = run.tiles.filter((tile) => tile.state === 'hidden' && !tile.stuck && run.pickable.includes(tile.id));
+    const turnable = run.tiles.filter((tile) => tile.state === 'hidden' && !tile.stuck && run.pickable.includes(tile.id));
+    const guided = turnable.filter((tile) => run.guided.includes(tile.id));
+    const hidden = guided.length > 0 ? guided : turnable;
     const open = run.flipped.length === 1 ? run.tiles.find((tile) => tile.id === run.flipped[0]) : undefined;
     if (open) {
         const partner = hidden.find((tile) => tile.k === open.k && (open.q == null || tile.q === open.q + 1));
@@ -232,7 +238,9 @@ const playTurn = async (page: Page, miss: boolean): Promise<void> => {
     if (!(await turnCard(page, first.id))) return;
     const now = await readRun(page);
     if (now.status !== 'playing') return;
-    const left = now.tiles.filter((tile) => tile.state === 'hidden' && !tile.stuck && now.pickable.includes(tile.id));
+    const leftAll = now.tiles.filter((tile) => tile.state === 'hidden' && !tile.stuck && now.pickable.includes(tile.id));
+    const leftGuided = leftAll.filter((tile) => now.guided.includes(tile.id));
+    const left = leftGuided.length > 0 ? leftGuided : leftAll;
     const partner = left.find((tile) => tile.k === first.k && tile.id !== first.id && (first.q == null || tile.q === first.q + 1));
     const stranger = left.find((tile) => tile.k !== first.k);
     const second = miss ? stranger ?? partner : partner ?? stranger;
