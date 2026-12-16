@@ -191,7 +191,8 @@ export const evaluateAchievementUnlocks = (run: RunState, saveData: SaveData): A
      * Gen 181: the score milestones are a new record season. Under multiplicative scoring and the
      * floor-end bonus a clean player banks about a thousand by floor two and ten thousand by floor
      * seven, so the two milestones sit at ten and a hundred thousand - mid-run and deep-run - and
-     * keep their ids, which are Steam API names and never change.
+     * keep their ids, which save data holds. Their Steam API names state the real thresholds
+     * (`steam-achievement-api-names.ts`, SR-B1).
      */
     if (stats.totalScore >= SCORE_MILESTONE_FIRST && !saveData.achievements.ACH_SCORE_THOUSAND) {
         unlocked.push('ACH_SCORE_THOUSAND');

@@ -1,5 +1,6 @@
 import { applyMissBudget } from '../../shared/miss-bank';
 import { toggleRelicBan as toggleRelicBanRule } from '../../shared/relic-ban-rules';
+import { equipCosmetic as equipCosmeticRule } from '../../shared/cosmetics';
 import { GAME_RULES_VERSION } from '../../shared/contracts';
 import { getActiveContentLock } from '../../shared/content-lock-state';
 import { applyEvolution } from '../../shared/relic-evolution-rules';
@@ -419,6 +420,13 @@ export const useAppStore = create<AppState>((set, get) => ({
         runPersistenceInBackground(() => persistSaveDataSafely(nextSave));
     },
 
+    equipCosmetic: (id) => {
+        const nextSave = equipCosmeticRule(get().saveData, id);
+        if (!nextSave) return;
+        set({ saveData: nextSave });
+        runPersistenceInBackground(() => persistSaveDataSafely(nextSave));
+    },
+
     startPassAndPlayRun: (seats = PASS_AND_PLAY_MIN_SEATS) => {
         executeStoreRunStartRequest({ kind: 'passAndPlay', seats }, set, get);
     },
@@ -726,6 +734,14 @@ export const useAppStore = create<AppState>((set, get) => ({
         }
         clearResolveTimer();
         set(result.patch);
+    },
+
+    goOnFromMiss: () => {
+        const { run, view } = get();
+        if (!run || view !== 'playing' || run.status !== 'resolving' || run.board?.flippedTileIds.length !== 2) {
+            return;
+        }
+        scheduleResolveTimer(0);
     },
 
 

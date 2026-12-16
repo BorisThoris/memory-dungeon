@@ -414,6 +414,41 @@ describe('useAppStore timers', () => {
     });
 
 
+    it('holds a miss for the player with Wait for me on a miss, through a pause, until Go on', async () => {
+        useAppStore.setState({ settings: { ...useAppStore.getState().settings, waitOnMiss: true } });
+        useAppStore.getState().startRun();
+        notifyCurrentBoardReady();
+
+        const memorizeDuration = useAppStore.getState().run?.timerState.memorizeRemainingMs ?? 0;
+        await vi.advanceTimersByTimeAsync(memorizeDuration + 1);
+        expect(useAppStore.getState().run?.waitOnMiss).toBe(true);
+
+        const pairGroups = normalPairGroups(useAppStore.getState().run!.board!);
+        const firstTile = pairGroups[0]?.[0];
+        const mismatchTile = pairGroups[1]?.[0];
+        useAppStore.getState().pressTile(firstTile!.id);
+        useAppStore.getState().pressTile(mismatchTile!.id);
+        expect(useAppStore.getState().run?.status).toBe('resolving');
+        expect(useAppStore.getState().run?.timerState.resolveRemainingMs).toBeNull();
+
+        // A minute passes: no clock runs, so nothing resolves by itself.
+        await vi.advanceTimersByTimeAsync(60_000);
+        expect(useAppStore.getState().run?.status).toBe('resolving');
+        expect(useAppStore.getState().run?.stats.mismatches).toBe(0);
+
+        // A pause and back keeps it held.
+        useAppStore.getState().openSettings('playing');
+        expect(useAppStore.getState().run?.status).toBe('paused');
+        useAppStore.getState().closeSettings();
+        await vi.advanceTimersByTimeAsync(MISS_DECISION_HOLD_MS * 3);
+        expect(useAppStore.getState().run?.status).toBe('resolving');
+
+        useAppStore.getState().goOnFromMiss();
+        await vi.advanceTimersByTimeAsync(50);
+        expect(useAppStore.getState().run?.status).toBe('playing');
+        expect(useAppStore.getState().run?.stats.mismatches).toBe(1);
+    });
+
     it('goes on at once when a missed card is tapped during the decision hold', async () => {
         useAppStore.getState().startRun();
         notifyCurrentBoardReady();

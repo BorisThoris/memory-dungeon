@@ -14,7 +14,9 @@ const expect = baseExpect.configure({ timeout: 30_000 });
  * The unit suite and the hall walk tools through the rules; this asks whether a player can reach
  * them at all. Written when the question was "are bombs and the other things actually usable?" -
  * the answer for Undo and the Gambit was: only in principle, since both act on a miss and a miss
- * resolved in 850ms (`MISS_DECISION_HOLD_MS` now holds it while either is in hand).
+ * resolved in 850ms (`MISS_DECISION_HOLD_MS` now holds it while either is in hand). With Wait for me on a
+ * miss (the setting, or a Calm run) the miss is held with no clock at all until the player acts; the tests
+ * at the end walk that hold (`isMissHeldForPlayer`, hall room `wait-on-miss`).
  */
 
 interface Snapshot {
@@ -580,5 +582,127 @@ test.describe('Every tool can be used from the dock', () => {
         const after = await read(page);
         expect(after.states['a-1']).toBe('hidden');
         expect(after.states['b-1']).toBe('hidden');
+    });
+});
+
+/** The pace slider at its fastest: without the hold a miss would be gone in about a second (`MISS_DECISION_HOLD_MS` x 0.5). */
+const fastestPace = async (page: Page): Promise<void> => {
+    await page.evaluate(async () => {
+        const { useAppStore } = await import('/src/renderer/store/useAppStore.ts');
+        const run = useAppStore.getState().run!;
+        useAppStore.setState({ run: { ...run, resolveDelayMultiplier: 0.5 } });
+    });
+};
+
+const missesLeft = (page: Page): Promise<number | null> =>
+    page.evaluate(async () => {
+        const { useAppStore } = await import('/src/renderer/store/useAppStore.ts');
+        const { missesLeft: left } = await import('/src/shared/miss-bank.ts');
+        return left(useAppStore.getState().run!);
+    });
+
+/** Whether two client rects overlap. */
+const overlaps = (a: { x: number; y: number; width: number; height: number }, b: { left: number; top: number; width: number; height: number }): boolean =>
+    a.x < b.left + b.width && b.left < a.x + a.width && a.y < b.top + b.height && b.top < a.y + a.height;
+
+const tileRect = (page: Page, id: string) =>
+    page.evaluate((tileId) => {
+        const w = window as unknown as {
+            __e2eGetTileIdAtGrid1: (r: number, c: number) => string | null;
+            __e2eGetTileClientRectAtGrid1: (r: number, c: number) => { left: number; top: number; width: number; height: number } | null;
+        };
+        for (let r = 1; r <= 8; r += 1) {
+            for (let c = 1; c <= 8; c += 1) {
+                if (w.__e2eGetTileIdAtGrid1(r, c) === tileId) return w.__e2eGetTileClientRectAtGrid1(r, c);
+            }
+        }
+        return null;
+    }, id);
+
+test.describe('Wait for me on a miss (Playable at Your Own Pace)', () => {
+    // A cold hall room on a loaded machine can take most of the default two minutes to boot.
+    test.beforeEach(() => {
+        test.setTimeout(240_000);
+    });
+
+    test('a miss with a Gambit or Undo in hand waits until the player acts: Undo, then Go on by keyboard', async ({ page }) => {
+        await openRoom(page, 'wait-on-miss');
+        await fastestPace(page);
+        await pick(page, 'a-1');
+        await pick(page, 'b-1');
+        const prompt = page.getByTestId('miss-held-prompt');
+        await expect(prompt).toBeVisible();
+        // Read out once by its own status region, and named for both tools in hand.
+        await expect(prompt.getByRole('status')).toContainText(/your turn is waiting/i);
+        await expect(prompt.getByRole('status')).toContainText(/gambit.*undo/i);
+        // Five times the old hold at this pace: nothing turns back by itself.
+        await page.waitForTimeout(6_000);
+        expect((await read(page)).status).toBe('resolving');
+        expect((await read(page)).flipped).toEqual(['a-1', 'b-1']);
+        await page.screenshot({ path: test.info().outputPath('miss-held-desktop.png') });
+
+        await openItemsIfFolded(page);
+        await tool(page, /undo the flip/i).click({ force: true });
+        await expect.poll(async () => (await read(page)).undo, { timeout: 30_000 }).toBe(0);
+        expect((await read(page)).status).toBe('playing');
+        await expect(prompt).toHaveCount(0);
+        const missesBefore = await missesLeft(page);
+
+        // Undo spent, the Gambit still in hand: the next miss waits too, and Go on is a keyboard stop.
+        await pick(page, 'c-1');
+        await pick(page, 'd-1');
+        await expect(prompt).toBeVisible();
+        await expect(prompt).toHaveAttribute('data-undo', 'false');
+        await page.waitForTimeout(3_000);
+        expect((await read(page)).status).toBe('resolving');
+        const goOn = page.getByTestId('miss-held-go-on');
+        await expect(goOn).toHaveAccessibleName(/go on/i);
+        await goOn.focus();
+        await page.keyboard.press('Enter');
+        await expect.poll(async () => (await read(page)).status, { timeout: 30_000 }).toBe('playing');
+        const after = await read(page);
+        expect(after.states['c-1']).toBe('hidden');
+        expect(after.states['d-1']).toBe('hidden');
+        expect(await missesLeft(page)).toBe((missesBefore ?? 0) - 1);
+        await expect(prompt).toHaveCount(0);
+    });
+
+    test('without the option a miss still resolves by itself, with no prompt', async ({ page }) => {
+        await openRoom(page, 'undo');
+        await fastestPace(page);
+        await pick(page, 'a-1');
+        await pick(page, 'b-1');
+        await expect(page.getByTestId('miss-held-prompt')).toHaveCount(0);
+        await expect.poll(async () => (await read(page)).status, { timeout: 30_000 }).toBe('playing');
+        expect((await read(page)).states['a-1']).toBe('hidden');
+    });
+
+    test.describe('on a phone', () => {
+        test.use({ viewport: { width: 390, height: 844 }, hasTouch: true });
+        test('the prompt clears the missed cards and the dock, and a tap on Go on goes on', async ({ page }) => {
+            await openRoom(page, 'wait-on-miss');
+            await pick(page, 'a-1');
+            await pick(page, 'b-1');
+            const prompt = page.getByTestId('miss-held-prompt');
+            await expect(prompt).toBeVisible();
+            const box = (await prompt.boundingBox())!;
+            const viewport = page.viewportSize()!;
+            expect(box.x).toBeGreaterThanOrEqual(0);
+            expect(box.x + box.width).toBeLessThanOrEqual(viewport.width);
+            for (const id of ['a-1', 'b-1']) {
+                const rect = await tileRect(page, id);
+                expect(rect, `${id} is not on the board`).not.toBeNull();
+                expect(overlaps(box, rect!), `the prompt covers ${id}`).toBe(false);
+            }
+            const dock = await page.getByRole('toolbar', { name: /game controls/i }).boundingBox();
+            if (dock) {
+                expect(overlaps(box, { left: dock.x, top: dock.y, width: dock.width, height: dock.height }), 'the prompt covers the dock').toBe(false);
+            }
+            const goOn = (await page.getByTestId('miss-held-go-on').boundingBox())!;
+            expect(goOn.height).toBeGreaterThanOrEqual(44);
+            await page.screenshot({ path: test.info().outputPath('miss-held-phone.png') });
+            await page.getByTestId('miss-held-go-on').tap();
+            await expect.poll(async () => (await read(page)).status, { timeout: 30_000 }).toBe('playing');
+        });
     });
 });

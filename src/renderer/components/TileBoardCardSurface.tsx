@@ -8,7 +8,7 @@ import {
     type Texture
 } from 'three';
 
-import { AnimatedCardGlow } from './AnimatedCardGlow';
+import { AnimatedCardGlow, type CardBackSpinPlacement } from './AnimatedCardGlow';
 import type { GameplayRenderQualityProfile } from './gameplayRenderProfile';
 import { noopMeshRaycast } from './tileBoardPick';
 import { CARD_WEAR_Z_SLIVER, type CardWearAssetSet } from './tileBoardCardBend';
@@ -24,6 +24,7 @@ interface TileBoardCardSurfaceProps {
     cardBackGlowTexture: Texture | null;
     cardBackSpinGeometry: PlaneGeometry;
     cardBackSpinTexture: Texture | null;
+    cardBackSpinPlacement: CardBackSpinPlacement | null;
     cardHeat: number;
     /** False on a device that cannot afford the cards' moving light. */
     cardGlowAnimated: boolean;
@@ -58,6 +59,7 @@ export const TileBoardCardSurface = memo(
         cardBackGlowTexture,
         cardBackSpinGeometry,
         cardBackSpinTexture,
+        cardBackSpinPlacement,
         cardBackVisible,
         cardFaceGlowTexture,
         cardGlowAnimated,
@@ -175,6 +177,7 @@ export const TileBoardCardSurface = memo(
                     seed={seed}
                     spinGeometry={cardBackSpinGeometry}
                     spinTexture={cardBackSpinTexture}
+                    spinPlacement={cardBackSpinPlacement}
                     z={-CARD_WEAR_Z_SLIVER * 0.5}
                 />
             </group>

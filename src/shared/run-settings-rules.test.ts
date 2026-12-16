@@ -25,4 +25,13 @@ describe('applyRunSettings', () => {
             echoFeedbackEnabled: false
         });
     });
+
+    it('waits on a miss when the setting asks, and always on a run that asked for it (Calm)', () => {
+        const settings = createDefaultSaveData().settings;
+        const run = createNewRun(0, { runSeed: 123 });
+        expect(applyRunSettings(run, settings).waitOnMiss).toBe(false);
+        expect(applyRunSettings(run, { ...settings, waitOnMiss: true }).waitOnMiss).toBe(true);
+        const calm = createNewRun(0, { runSeed: 123, resolveDelayMultiplier: 1.35, waitOnMiss: true });
+        expect(applyRunSettings(calm, { ...settings, waitOnMiss: false }).waitOnMiss).toBe(true);
+    });
 });

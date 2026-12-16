@@ -1,4 +1,4 @@
-import { BufferAttribute, BufferGeometry, Color, DoubleSide, Group, Mesh, Quaternion, ShaderMaterial, Vector3, type Texture } from 'three';
+import { BufferAttribute, BufferGeometry, Color, DoubleSide, Group, Mesh, Quaternion, Scene, ShaderMaterial, Vector3, type Texture } from 'three';
 import type { GraphicsQualityPreset, Tile } from '../../shared/contracts';
 import { CARD_DISSOLVE_EDGE } from './cardDissolveMaterial';
 import { cardShardPieces, SHARD_STYLES, shardFlight, shardPath, shardPose, shardStyleOf, type ShardFlight, type ShardPath, type ShardPiece, type ShardStyleSpec } from './cardShards';
@@ -153,6 +153,30 @@ const pieceGeometry = (piece: ShardPiece): BufferGeometry => {
 
 const BLANK = { value: null as Texture | null };
 
+/** One construction for every break's material, so the kept warm copy shares their programs. */
+const shardMaterial = (uniforms: ShaderMaterial['uniforms']): ShaderMaterial =>
+    new ShaderMaterial({ vertexShader, fragmentShader, uniforms, side: DoubleSide, transparent: true, depthWrite: false });
+
+/*
+ * A kept copy of the shard material, compiled with the board (`TileBoardScene`). A break makes its
+ * own and drops it when its last piece is gone, and the first break of a board linked the program
+ * in the middle of the match: 0.5 to 4.4 s of blocked main thread on the RTX 3090 (2026-12-16,
+ * `spikes/perf-study/shaderTrace.mjs`). Transparent and double-sided, it is drawn in two passes, a
+ * program each; `renderer.compile` links both. Never disposed, so neither program is ever freed.
+ */
+let warmShards: Scene | null = null;
+export const prewarmCardShardShaders = (compile: (scene: Scene) => void): void => {
+    if (!warmShards) {
+        warmShards = new Scene();
+        const geometry = pieceGeometry({ cx: 0, cy: 0, outline: [[-0.1, -0.1], [0.1, -0.1], [0, 0.1]] });
+        warmShards.add(new Mesh(geometry, shardMaterial({
+            uFace: BLANK, uOverlay: BLANK, uBack: BLANK, uHasOverlay: { value: 0 }, uEdge: { value: new Color() },
+            uLook: { value: 0 }, uGo: { value: 0 }, uAge: { value: 0 }, uFade: { value: 0 }
+        })));
+    }
+    compile(warmShards);
+};
+
 export const createCardShardSystem = () => {
     const group = new Group();
     group.name = 'card-shards';
@@ -181,23 +205,16 @@ export const createCardShardSystem = () => {
             // Own the texture lifetime independently of the visible card window's cache eviction.
             const overlay = getTileFaceOverlayTexture(tile, 'matched', quality)?.clone() ?? null;
             const back = getTileFaceTexture(tile, 'back', 'hidden', 'panel');
-            const material = new ShaderMaterial({
-                vertexShader,
-                fragmentShader,
-                uniforms: {
-                    uFace: { value: face },
-                    uOverlay: overlay ? { value: overlay } : BLANK,
-                    uBack: { value: back ?? face },
-                    uHasOverlay: { value: overlay ? 1 : 0 },
-                    uEdge: { value: new Color(CARD_DISSOLVE_EDGE[tile.suit ?? 'none'] ?? '#ffd27a') },
-                    uLook: { value: style.look },
-                    uGo: { value: 0 },
-                    uAge: { value: 0 },
-                    uFade: { value: 0 }
-                },
-                side: DoubleSide,
-                transparent: true,
-                depthWrite: false
+            const material = shardMaterial({
+                uFace: { value: face },
+                uOverlay: overlay ? { value: overlay } : BLANK,
+                uBack: { value: back ?? face },
+                uHasOverlay: { value: overlay ? 1 : 0 },
+                uEdge: { value: new Color(CARD_DISSOLVE_EDGE[tile.suit ?? 'none'] ?? '#ffd27a') },
+                uLook: { value: style.look },
+                uGo: { value: 0 },
+                uAge: { value: 0 },
+                uFade: { value: 0 }
             });
             const pieces = cardShardPieces(seed, count).map((piece, index) => {
                 const mesh = new Mesh(pieceGeometry(piece), material);

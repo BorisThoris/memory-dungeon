@@ -11,6 +11,7 @@ export interface SettingsReferenceControlRow {
         | 'card_theme'
         | 'tutorial_hints'
         | 'resolve_delay'
+        | 'wait_on_miss'
         | 'weaker_shuffle'
         | 'card_bloom';
     label: string;
@@ -112,6 +113,23 @@ export const SETTINGS_REFERENCE_CONTROL_ROWS: readonly SettingsReferenceControlR
         ruleImpact: tr.s('Live preference; no rules version bump.'),
         achievementImplication: tr.s('No achievement impact.'),
         saveMigrationImplication: tr.s('Already in Settings.'),
+        migrationRequiredWhenEnabled: false,
+        rulesVersionRequiredWhenEnabled: false
+    },
+    {
+        id: 'wait_on_miss',
+        label: tr.s('Wait for me on a miss'),
+        status: 'live',
+        impact: 'preference',
+        persistedField: 'waitOnMiss',
+        visibleInSettings: true,
+        copy: tr.s('Live persisted accessibility pacing preference: a miss made with a Gambit or Undo in hand waits for the player instead of a clock. A Calm run waits whatever it says.'),
+        hint: tr.s('Live setting.'),
+        options: [],
+        persistedSettingKey: 'waitOnMiss',
+        ruleImpact: tr.s('Live preference; no rules version bump. It changes only when a miss resolves, never what it costs.'),
+        achievementImplication: tr.s('No achievement impact.'),
+        saveMigrationImplication: tr.s('Optional Settings field; a save without it reads as off.'),
         migrationRequiredWhenEnabled: false,
         rulesVersionRequiredWhenEnabled: false
     },

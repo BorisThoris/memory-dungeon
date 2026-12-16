@@ -76,7 +76,8 @@
 }
 
 /* Five card backs dealing into a fan — the board being laid out, before it can be drawn for real. Each is the
-   board's own painted back (`card-back-painted.webp`, already in the startup tile preload), not a gradient. */
+   board's own painted back, the one picked in the Collection (`--card-back-image`, set from `cardBackArt.ts`; the
+   classic `card-back-painted.webp` when unset), already in the tile preload, not a gradient. */
 .deck {
     display: flex;
     align-items: flex-end;
@@ -91,7 +92,7 @@
     height: 47px;
     border: 1px solid color-mix(in srgb, var(--theme-gold-bright) 38%, transparent);
     border-radius: 3px;
-    background: url('../assets/textures/cards/card-back-painted.webp') center / cover no-repeat,
+    background: var(--card-back-image, url('../assets/textures/cards/card-back-painted.webp')) center / cover no-repeat,
         color-mix(in srgb, var(--theme-void) 70%, transparent);
     box-shadow: 0 2px 6px color-mix(in srgb, var(--theme-void) 60%, transparent);
     opacity: 0;

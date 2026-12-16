@@ -47,6 +47,9 @@ describe('the retired cards, as options', () => {
         const options = buildClassicRunOptions(setup({ focusMutators: ['sticky_fingers'], pacing: 'calm' }));
         expect(options.resolveDelayMultiplier).toBeGreaterThan(1);
         expect(options.activeMutators).toEqual(['sticky_fingers']);
+        // Calm waits on a miss while a Gambit or Undo is in hand; Standard leaves it to the setting.
+        expect(options.waitOnMiss).toBe(true);
+        expect(buildClassicRunOptions(setup({})).waitOnMiss).toBeUndefined();
     });
 });
 

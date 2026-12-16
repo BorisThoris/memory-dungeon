@@ -44,6 +44,7 @@ import { hasDesktopBridge } from './desktop-client';
 import { hardwareBackApplies, useHardwareBack } from './hooks/useHardwareBack';
 import { setVibrationEnabled } from './input/vibrationSwitch';
 import { noteRunBoardReleased, preloadRunAssets } from './assets/preloadRunAssets';
+import { preloadEquippedCardBackImages, showEquippedCardBack } from './components/tileTextures';
 import { noteBootMilestone } from './bootMilestones';
 import { getNavigationShellChromeContract } from './store/navigationModel';
 import { summarizeReplayRecord, type ReplayRecordSummary } from '../shared/replay-record';
@@ -64,7 +65,9 @@ const GameScreen = lazy(async () => {
             noteBootMilestone('run-chunk');
             return loaded;
         }),
-        preloadRunAssets().then(() => noteBootMilestone('run-assets-awaited'))
+        preloadRunAssets().then(() => noteBootMilestone('run-assets-awaited')),
+        // The Collection's card back, if it was picked after boot's preload began (`cardBackArt.ts`).
+        preloadEquippedCardBackImages()
     ]);
     noteBootMilestone('run-board-released');
     // From here the board is on its way, and nothing new may be fetched for it (`e2e/asset-streaming.spec.ts`).
@@ -253,6 +256,11 @@ const App = () => {
     useEffect(() => {
         void hydrate();
     }, [hydrate]);
+
+    // The card back the player picked in the Collection goes on the board; set before the preload below asks for it.
+    useEffect(() => {
+        if (hydrated) showEquippedCardBack(saveData);
+    }, [hydrated, saveData]);
 
     /*
      * Start loading everything a run needs as soon as the save (and so the graphics setting) is

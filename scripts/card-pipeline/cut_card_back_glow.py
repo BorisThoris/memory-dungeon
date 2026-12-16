@@ -30,6 +30,9 @@ ap.add_argument('--height', type=int, default=1536, help='encode height; matches
 ap.add_argument('--disc', type=float, nargs=3, default=None, metavar=('CX', 'CY', 'R'),
                 help='medallion centre and radius as fractions of the plate, for the spinning layer')
 ap.add_argument('--disc-feather', type=float, default=0.22, help='fade width as a fraction of the radius')
+ap.add_argument('--disc-inner', type=float, default=0.0,
+                help='hollow the disc to a ring: the radius (fraction of the disc) inside which nothing turns, for a back '
+                     'whose centre emblem is not round (a lantern, keys, an eye) so only its ring of runes spins')
 args = ap.parse_args()
 out = Path(args.out)
 out.mkdir(parents=True, exist_ok=True)
@@ -80,6 +83,10 @@ if args.disc:
     dist = np.sqrt((xx - cx) ** 2 + (yy - cy) ** 2)
     t = np.clip((rad - dist) / max(rad * args.disc_feather, 1e-3), 0, 1)
     ring = t * t * (3 - 2 * t)
+    if args.disc_inner > 0:
+        inner = rad * args.disc_inner
+        u = np.clip((dist - inner) / max(rad * args.disc_feather, 1e-3), 0, 1)
+        ring = ring * u * u * (3 - 2 * u)
     lit = np.clip(runes_soft * 1.4 + gold_soft * 1.15, 0, 1) * ring
     x0, x1 = max(0, int(cx - rad)), min(W, int(cx + rad))
     y0, y1 = max(0, int(cy - rad)), min(H, int(cy + rad))

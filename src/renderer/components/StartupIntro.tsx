@@ -1,4 +1,5 @@
 import { tr } from '../../shared/i18n';
+import { applyShaderErrorChecks } from './shaderErrorChecks';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import {
     useCallback,
@@ -541,6 +542,7 @@ const RelicIntroScene = ({
                 antialias: true,
                 powerPreference: 'high-performance'
             }}
+            onCreated={({ gl }) => applyShaderErrorChecks(gl)}
         >
             <ambientLight color={colors.text} intensity={0.42} />
             <directionalLight color={palette.highlight} intensity={1.05} position={[3.4, 3.8, 6.4]} />

@@ -53,4 +53,46 @@ describe('a warmed shader program is first used before play', () => {
         expect(scheduled).toBe(SHADER_FIRST_USE_MAX_LOOKS - 1);
         expect(never.firstUses).toBe(0);
     });
+
+    it('reads both passes of a double-sided transparent material, not only its current program', () => {
+        const back = programFor(0);
+        const front = programFor(0);
+        const material = new MeshBasicMaterial();
+        const renderer = {
+            properties: { get: () => ({ currentProgram: front, programs: new Map([['back', back], ['front', front]]) }) }
+        } as unknown as Pick<WebGLRenderer, 'properties'>;
+        finishShaderProgramsOffFrame(renderer, [material], () => undefined);
+        expect(back.firstUses).toBe(1);
+        expect(front.firstUses).toBe(1);
+    });
+
+    it('waits well past the old 4.8 s for a slow link, and stops at once when the context is lost', () => {
+        expect(SHADER_FIRST_USE_MAX_LOOKS * 16).toBeGreaterThanOrEqual(30_000);
+        const slow = programFor(400);
+        const material = new MeshBasicMaterial();
+        const steps: Array<() => void> = [];
+        finishShaderProgramsOffFrame(rendererWith(new Map<Material, unknown>([[material, slow]])), [material], (step) => steps.push(step));
+        while (steps.length > 0) steps.shift()!();
+        expect(slow.firstUses).toBe(1);
+
+        let lost = false;
+        const never = programFor(Number.POSITIVE_INFINITY);
+        const other = new MeshBasicMaterial();
+        let scheduled = 0;
+        const lostSteps: Array<() => void> = [];
+        const renderer = {
+            properties: { get: () => ({ currentProgram: never }) },
+            getContext: () => ({ isContextLost: () => lost })
+        } as unknown as Pick<WebGLRenderer, 'properties'>;
+        finishShaderProgramsOffFrame(renderer, [other], (step) => {
+            scheduled += 1;
+            lostSteps.push(step);
+        });
+        lostSteps.shift()!();
+        lost = true;
+        lostSteps.shift()!();
+        expect(lostSteps).toHaveLength(0);
+        expect(scheduled).toBe(2);
+        expect(never.firstUses).toBe(0);
+    });
 });

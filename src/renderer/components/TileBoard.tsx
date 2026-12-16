@@ -57,6 +57,7 @@ import { usePlatformTiltField } from '../platformTilt/usePlatformTiltField';
 import styles from './TileBoard.module.css';
 import { playChainOpportunityBeatSfx, playShuffleSfx, resumeAudioContext } from '../audio/gameSfx';
 import TileBoardScene, { type TileBoardSceneHandle, type TileHoverTiltState } from './TileBoardScene';
+import { applyShaderErrorChecks } from './shaderErrorChecks';
 import { getResolvingSelectionState } from './tileResolvingSelection';
 import { DUNGEON_BOARD_STAGE_LAYER_POLICY, DUNGEON_BOARD_STAGE_PERFORMANCE_BUDGET } from './tileBoardStageLayers';
 import {
@@ -3320,6 +3321,7 @@ const TileBoard = forwardRef<TileBoardHandle, TileBoardProps>(function TileBoard
                                         premultipliedAlpha: false
                                     }}
                                     onCreated={({ gl }) => {
+                                        applyShaderErrorChecks(gl);
                                         handleCanvasCreated(gl.domElement as HTMLCanvasElement);
                                     }}
                                     shadows={false}

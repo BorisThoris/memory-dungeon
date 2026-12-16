@@ -86,7 +86,8 @@ export const buildClassicRunOptions = (setup: ClassicRunSetup): CreateRunOptions
         // `wildMenuRun` is the flag the HUD identity and the restart precedence read for a wild run;
         // without it a chaos descent said "Classic Dungeon" on the bar and retried as one.
         ...(setup.chaos ? { enableWildJoker: true, wildMenuRun: true } : {}),
-        ...(setup.pacing === 'calm' ? { resolveDelayMultiplier: 1.35 } : {}),
+        // Calm also waits on a miss while a Gambit or Undo is in hand (`RunState.waitOnMiss`).
+        ...(setup.pacing === 'calm' ? { resolveDelayMultiplier: 1.35, waitOnMiss: true } : {}),
         ...(setup.unrecorded ? { practiceMode: true } : {}),
         // A vow is a claim about how the run was played, so the shuffle it forbids has to be the
         // weaker one too — otherwise "no shuffle" only means "no button".

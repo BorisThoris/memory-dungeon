@@ -1,6 +1,7 @@
 import type { CarveDirection, FusionId, RelicId, TileTraitKind } from '../../shared/contracts';
 import type { BlueprintId } from '../../shared/boss-reward-rules';
 import type { StoreItemId } from '../../shared/run-store-rules';
+import type { CosmeticId } from '../../shared/cosmetic-ids';
 import type { ClassicRunSetup } from '../../shared/classic-run-setup';
 import type {
     AchievementId,
@@ -76,6 +77,8 @@ export interface AppState extends PlaytestStoreSlice {
      * when a rarity would be left too thin to fill the shelf. Saved to the profile; the next run started takes it.
      */
     toggleRelicBan: (id: RelicId) => void;
+    /** The Collection's pick (`cosmetics.ts` `equipCosmetic`): show an owned cosmetic in its slot, a card back on the board. A locked one changes nothing. */
+    equipCosmetic: (id: CosmeticId) => void;
     /** Same-device multiplayer; defaults to two seats. */
     startPassAndPlayRun: (seats?: number) => void;
     /**
@@ -161,6 +164,11 @@ export interface AppState extends PlaytestStoreSlice {
     togglePeekMode: () => void;
     toggleTileSwapArmed: () => void;
     undoResolvingFlip: () => void;
+    /**
+     * Go on from a miss: the two missed cards turn back now. The Go on button of a miss held for the
+     * player (`isMissHeldForPlayer`), and the same as tapping a missed card.
+     */
+    goOnFromMiss: () => void;
     toggleRegionShuffleArmed: () => void;
     shuffleBoard: () => void;
     notifyMemorizeBoardReady: (boardKey: string) => void;

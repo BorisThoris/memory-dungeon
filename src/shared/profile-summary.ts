@@ -88,7 +88,7 @@ export const buildProfileSaveShellSummary = (
 };
 
 /** The label of whatever is equipped in a slot, or the slot's default when nothing is. */
-const equippedCosmeticLabel = (save: SaveData, slot: 'title' | 'crest'): string | null => {
+const equippedCosmeticLabel = (save: SaveData, slot: 'title' | 'crest' | 'card_back'): string | null => {
     const id = getEquippedCosmeticId(save, slot);
     return id === null ? null : COSMETIC_CATALOG[id].label;
 };
@@ -120,6 +120,7 @@ export const getProfileSummaryRows = (save: SaveData): ProfileSummaryRow[] => {
     // line and the names take the cell.
     const title = equippedCosmeticLabel(save, 'title');
     const crest = equippedCosmeticLabel(save, 'crest');
+    const cardBack = equippedCosmeticLabel(save, 'card_back');
     return [
         { id: 'profile_level', label: tr.s('Profile level'), value: String(summary.profileLevel), source: tr.s('Honor marks') },
         { id: 'honor_marks', label: tr.s('Honor marks'), value: String(summary.honorMarks), source: tr.s('Achievements/dailies/mastery') },
@@ -129,7 +130,7 @@ export const getProfileSummaryRows = (save: SaveData): ProfileSummaryRow[] => {
             id: 'cosmetics',
             label: tr.s('Title'),
             value: title ?? tr.s('None'),
-            source: tr`${crest ?? tr.s('No crest')} · ${summary.cosmeticOwned} owned`
+            source: tr`${crest ?? tr.s('No crest')} · ${cardBack ?? tr.s('Classic back')} · ${summary.cosmeticOwned} owned`
         },
         /*
          * Two different numbers on one row, because the difference is the point and a seventh row

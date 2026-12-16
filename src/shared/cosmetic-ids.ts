@@ -34,8 +34,43 @@ export const COSMETIC_IDS = [
     'title_sandcatcher',
     'title_weathered',
     'title_confluent',
-    'title_past_the_gate'
+    'title_past_the_gate',
+    // The earned card backs (gap 8 of the 2026-12-15 competitor refresh): each one an achievement's, variety only.
+    'card_back_lantern_moth',
+    'card_back_ember_crown',
+    'card_back_keepers_keys',
+    'card_back_cartographer_astrolabe',
+    'card_back_warden_seal',
+    'card_back_abyss_serpent'
 ] as const;
 
 export type CosmeticId = (typeof COSMETIC_IDS)[number];
 
+/** Every card back, the classic first: the ids the board's art (`cardBackArt.ts`) and the save's pick know. */
+export const CARD_BACK_IDS = [
+    'card_back_classic',
+    'card_back_lantern_moth',
+    'card_back_ember_crown',
+    'card_back_keepers_keys',
+    'card_back_cartographer_astrolabe',
+    'card_back_warden_seal',
+    'card_back_abyss_serpent'
+] as const satisfies readonly CosmeticId[];
+
+export type CardBackId = (typeof CARD_BACK_IDS)[number];
+
+
+/** The slots, in the order the save's picks are read (`save-data.ts`). The type is `CosmeticSlot` in `contracts.ts`. */
+export const COSMETIC_SLOTS = ['title', 'crest', 'card_back'] as const;
+
+/**
+ * A cosmetic's slot read from its id's prefix, for the save's normalizer, which cannot import the catalog (it would
+ * close an import cycle through `meta-progression.ts`). `cosmetics.test.ts` holds it to the catalog's own `slot`.
+ */
+export const cosmeticSlotOfId = (id: string): (typeof COSMETIC_SLOTS)[number] | null => {
+    if (!(COSMETIC_IDS as readonly string[]).includes(id)) return null;
+    if (id.startsWith('card_back_')) return 'card_back';
+    if (id.startsWith('crest_')) return 'crest';
+    if (id.startsWith('title_')) return 'title';
+    return null;
+};

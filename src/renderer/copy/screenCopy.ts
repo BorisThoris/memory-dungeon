@@ -119,7 +119,7 @@ export const CLASSIC_SETUP_COPY = {
     pinVowShort: tr.s('Pin vow'),
     pacingLabel: tr.s('Pacing'),
     /** Named for a player whose memory is not their strong suit (2026-12-13); the helps beyond it are in Settings › Gameplay › Assist. */
-    pacingHint: tr.s('Calm gives a longer look at the board and slower turns. More help: Settings › Gameplay › Assist.'),
+    pacingHint: tr.s('Calm gives a longer look at the board and slower turns, and a miss waits for you while a Gambit or Undo is in hand. More help: Settings › Gameplay › Assist.'),
     calmLabel: tr.s('Calm: slower resolves'),
     chaosLabel: tr.s('Wild: a joker tile and a chaotic floor set'),
     unrecordedLabel: tr.s('Do not record this run'),

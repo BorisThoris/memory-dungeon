@@ -2,6 +2,7 @@ import { writeFileSync } from 'node:fs';
 import { expect as baseExpect, test, type Page } from '@playwright/test';
 import { buildVisualSaveJson, gotoWithSaveAndQuery } from './visualScreenHelpers';
 import { e2eLaunchOptions } from './launchOptions';
+import { openCastGuide, openRunDetails } from './castGuideHelpers';
 
 /**
  * Resonance in a real browser (`element-resonance-rules.ts`, 2026-10-02): every card gives off its
@@ -76,7 +77,7 @@ test('cards give off their element, the strip counts the stacks, and fire meetin
         const { useAppStore } = await import('/src/renderer/store/useAppStore.ts');
         return useAppStore.getState().run!.board!.tiles.filter((tile) => tile.pairKey === 'c').every((tile) => tile.state === 'hidden');
     })).toBe(true);
-    await page.getByTestId('element-cast-guide').click();
+    await openCastGuide(page);
     await expect(page.getByTestId('element-next-tide')).toContainText('Steam ×2');
     await expect(page.getByTestId('element-next-tide')).toContainText('reveal up to 2 faces');
     await page.screenshot({ path: 'output/playwright/element-next-reaction.png' });
@@ -150,7 +151,7 @@ test('cards give off their element, the strip counts the stacks, and fire meetin
     await expect.poll(() => count(page, 'status-bursts')).toBeGreaterThan(0);
     await expect.poll(() => count(page, 'ground-bursts')).toBeGreaterThan(0);
     await page.screenshot({ path: 'output/playwright/element-cast-pop-off.png' });
-    await page.getByTestId('element-cast-guide').click();
+    await openCastGuide(page);
     await expect(page.getByTestId('element-cast-rules')).toBeVisible();
     await expect(page.getByTestId('element-cast-rules').locator('details').first()).not.toHaveAttribute('open', '');
     await expect(page.getByTestId('element-cast-receipt')).toContainText('8 tied down');
@@ -173,6 +174,7 @@ test.describe('on a phone', () => {
         const save = JSON.parse(buildVisualSaveJson(true, false));
         save.settings.masterVolume = 0;
         await gotoWithSaveAndQuery(page, JSON.stringify(save), 'hallRoom=element-flood');
+        await openRunDetails(page, 150_000);
         await expect(page.getByTestId('hud-resonance')).toBeVisible({ timeout: 150_000 });
         await expect(page.getByTestId('hud-resonance-tide')).toContainText('6');
         await page.screenshot({ path: 'output/playwright/element-strip-phone.png' });

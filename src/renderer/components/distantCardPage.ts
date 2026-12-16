@@ -1,4 +1,4 @@
-import { CanvasTexture, DynamicDrawUsage, InstancedBufferAttribute, InstancedMesh, Matrix4, PlaneGeometry, ShaderMaterial, SRGBColorSpace, Vector3 } from 'three';
+import { CanvasTexture, DynamicDrawUsage, InstancedBufferAttribute, InstancedMesh, Matrix4, PlaneGeometry, Scene, ShaderMaterial, SRGBColorSpace, Vector3, type Texture } from 'three';
 import type { BoardState, Tile } from '../../shared/contracts';
 import { paintDistantCard } from './tileTextures';
 import { getTileTransform } from './tileBoardTransform';
@@ -20,6 +20,37 @@ export interface DistantCardPageInput {
     stickyBlockedTileId?: string | null;
 }
 
+/** One construction for every page's material, so the kept warm copy shares their program. */
+const pageMaterial = (atlas: Texture | null): ShaderMaterial => new ShaderMaterial({
+    uniforms: { atlas: { value: atlas } }, transparent: true, depthWrite: true,
+    vertexShader: `attribute vec2 slotOffset; varying vec2 atlasUv;
+        void main(){atlasUv=(uv+slotOffset)/8.;gl_Position=projectionMatrix*modelViewMatrix*instanceMatrix*vec4(position,1.);}`,
+    fragmentShader: `uniform sampler2D atlas; varying vec2 atlasUv;
+        void main(){vec4 pixel=texture2D(atlas,atlasUv);if(pixel.a<.1)discard;gl_FragColor=pixel;
+        #include <tonemapping_fragment>
+        #include <colorspace_fragment>
+        }`
+});
+
+/*
+ * A kept page, compiled with the board (`TileBoardScene`). When the window's card count crossed a
+ * page-size step (`DistantCards`' `tileSize`), every page was rebuilt: the old ones disposed first,
+ * three freed the program no material held, and the new pages linked it again in the middle of a
+ * match, 1.1 to 1.9 s at 1013 pairs (2026-12-16, `spikes/perf-study/shaderTrace.mjs`). Never disposed.
+ */
+let warmPage: Scene | null = null;
+export const prewarmDistantCardPageShaders = (compile: (scene: Scene) => void): void => {
+    if (!warmPage) {
+        const geometry = new PlaneGeometry(CARD_PLANE_WIDTH, CARD_PLANE_HEIGHT);
+        geometry.setAttribute('slotOffset', new InstancedBufferAttribute(new Float32Array(2), 2));
+        const mesh = new InstancedMesh(geometry, pageMaterial(null), 1);
+        mesh.count = 0;
+        warmPage = new Scene();
+        warmPage.add(mesh);
+    }
+    compile(warmPage);
+};
+
 /** A spatial page owns one persistent GPU allocation, even as cards enter or leave detailed LOD. */
 export function createDistantCardPage(tileSize: 16 | 32 | 64) {
     const canvas = document.createElement('canvas');
@@ -35,16 +66,7 @@ export function createDistantCardPage(tileSize: 16 | 32 | 64) {
     const offsets = new InstancedBufferAttribute(new Float32Array(DISTANT_CARD_PAGE_SIZE * 2), 2);
     offsets.setUsage(DynamicDrawUsage);
     geometry.setAttribute('slotOffset', offsets);
-    const material = new ShaderMaterial({
-        uniforms: { atlas: { value: texture } }, transparent: true, depthWrite: true,
-        vertexShader: `attribute vec2 slotOffset; varying vec2 atlasUv;
-            void main(){atlasUv=(uv+slotOffset)/8.;gl_Position=projectionMatrix*modelViewMatrix*instanceMatrix*vec4(position,1.);}`,
-        fragmentShader: `uniform sampler2D atlas; varying vec2 atlasUv;
-            void main(){vec4 pixel=texture2D(atlas,atlasUv);if(pixel.a<.1)discard;gl_FragColor=pixel;
-            #include <tonemapping_fragment>
-            #include <colorspace_fragment>
-            }`
-    });
+    const material = pageMaterial(texture);
     const mesh = new InstancedMesh(geometry, material, DISTANT_CARD_PAGE_SIZE);
     mesh.count = 0;
     mesh.instanceMatrix.setUsage(DynamicDrawUsage);

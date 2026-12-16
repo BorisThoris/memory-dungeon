@@ -48,6 +48,8 @@ export interface CreateRunOptions {
     /** Hook powers: defaults on if undefined. */
     enablePeek?: boolean;
     resolveDelayMultiplier?: number;
+    /** Wait for me on a miss (`RunState.waitOnMiss`); a Calm setup asks for it. */
+    waitOnMiss?: boolean;
     echoFeedbackEnabled?: boolean;
     wildMenuRun?: boolean;
     /** First-run guidance: build floor 1 as ordinary real pairs so prompts never target specials. */
@@ -189,6 +191,7 @@ export const createNewRun = (bestScore: number, options: CreateRunOptions = {}):
         weakerShuffleMode,
         shuffleScoreTaxActive,
         resolveDelayMultiplier: options.resolveDelayMultiplier ?? 1,
+        ...(options.waitOnMiss === true ? { waitOnMiss: true } : {}),
         echoFeedbackEnabled: options.echoFeedbackEnabled ?? true,
         wildMenuRun: options.wildMenuRun ?? false,
         shuffleUsedThisFloor: false,

@@ -3,13 +3,13 @@
   "generator": "scripts/ai-repo-model.mjs",
   "repository": {
     "name": "memory-dungeon",
-    "trackedFileCount": 4102,
+    "trackedFileCount": 4104,
     "codeFileCount": 1731,
     "exportedSymbolCount": 5679,
     "contentItemCount": 16,
     "mechanicCount": 117,
     "stateFieldCount": 188,
-    "relationshipCount": 16370
+    "relationshipCount": 16372
   },
   "inventory": [
     {
@@ -1461,8 +1461,8 @@
     {
       "path": "docs/product/STEAM_RELEASE_PLAN_2026-11-27.md",
       "category": "documentation",
-      "bytes": 27752,
-      "sha256": "c85d78794681fdb74ef7c7b6dea5b454b7f2425dcfd538bfc35a12b504b3b7e0"
+      "bytes": 29297,
+      "sha256": "f444388444a4b4620f79d6a156c132d37f29c1542d6041e55c49a5ac79189985"
     },
     {
       "path": "docs/product/STEAM_ROLLBACK.md",
@@ -2722,7 +2722,7 @@
       "path": "docs/system-diagrams/README.md",
       "category": "documentation",
       "bytes": 33564,
-      "sha256": "70737bf696bef51d1f6397bb0ecf53504f7bf444e9c4ebb7b6347566a4c4ecd5"
+      "sha256": "1181fa9f8f33b2889ce9fa98b5056309cfc271df398ab95867d0c14800a8b39f"
     },
     {
       "path": "docs/THESIS_THE_ADDICTIVE_LOOP.md",
@@ -4165,6 +4165,12 @@
       "sha256": "8188fee85e1d9810d931e772869783b3b5565d4337b21e69c45f1907dc0b4a42"
     },
     {
+      "path": "e2e/castGuideHelpers.ts",
+      "category": "test",
+      "bytes": 903,
+      "sha256": "1678c81c028e7fb1ae41c4b4b089596cbc8ed9fade7f45a84da3979ee9d4e8ce"
+    },
+    {
       "path": "e2e/chain-review-capture.spec.ts",
       "category": "test",
       "bytes": 5840,
@@ -4233,8 +4239,8 @@
     {
       "path": "e2e/element-resonance.spec.ts",
       "category": "test",
-      "bytes": 11679,
-      "sha256": "3927e07e673c486ddb87d5442a4e2178355f1e9af742bffbff68cc1d0834c66e"
+      "bytes": 11738,
+      "sha256": "fa46979d2643a026eb4e9170d95eb95d3d536ffa287b1396f8330e33c4522466"
     },
     {
       "path": "e2e/elemental-goals-camp.spec.ts",
@@ -4323,8 +4329,8 @@
     {
       "path": "e2e/living-elements.spec.ts",
       "category": "test",
-      "bytes": 8441,
-      "sha256": "070e6b68be16024adda576b651af2870e1a63f77d6699579671c7bfe4199e969"
+      "bytes": 7831,
+      "sha256": "537384046eb28a9a8ce47113331c17b36b723d4803992e0bdfdb90da10f80882"
     },
     {
       "path": "e2e/locales.spec.ts",
@@ -4547,6 +4553,12 @@
       "category": "test",
       "bytes": 4468,
       "sha256": "0c00174494e3ee9373a10946e2794d5c982e0ca49335fa43981e55c4d7184471"
+    },
+    {
+      "path": "e2e/steam-store-shots.spec.ts",
+      "category": "test",
+      "bytes": 11332,
+      "sha256": "6f6c3be6a6fc7d841f5951324c508eb8511310e8d4bd27b0c442425f0eb6b5fd"
     },
     {
       "path": "e2e/store-look.spec.ts",
@@ -5739,14 +5751,14 @@
     {
       "path": "scripts/card-pipeline/steam-achievement-icons.py",
       "category": "script",
-      "bytes": 6121,
-      "sha256": "438a09346d839b324a9a8934812afcf0423cbd7fb6064092f12f3cc20bf707f1"
+      "bytes": 6894,
+      "sha256": "3545d05c2cf4d3d1579ce65fb901fd4f50d1d4b498246a19ecaee8894111f8c9"
     },
     {
       "path": "scripts/card-pipeline/steam-achievements.zimage.manifest.json",
       "category": "script",
-      "bytes": 18806,
-      "sha256": "97a2e174ee8da165041e16065e2e49eabb7aced09c22b43435113b564470de19"
+      "bytes": 19219,
+      "sha256": "97846f5a361c5b700f51cb9a2668fa68588fc895e4f4b69b1ce62b54720aecae"
     },
     {
       "path": "scripts/card-pipeline/store-wares.zimage.manifest.json",
@@ -18549,8 +18561,8 @@
     {
       "path": "src/shared/achievements.ts",
       "category": "source",
-      "bytes": 13072,
-      "sha256": "3c54b4de726d782e180718cde2120f273d053b44d80eae6adfd7259241520467"
+      "bytes": 13149,
+      "sha256": "2b2f22988d067951e7cd923ff2cf2fcb025e4ecb3fcc30f6e3cb785d54e9e00c"
     },
     {
       "path": "src/shared/ai-repo-model.test.ts",
@@ -21651,8 +21663,8 @@
     {
       "path": "src/shared/steam-achievement-api-names.ts",
       "category": "source",
-      "bytes": 2373,
-      "sha256": "7a6fc424f70c0ba826393cddf7a1f7fd44d7cc46bf8c0b9b0b6098f16bc5b71f"
+      "bytes": 3076,
+      "sha256": "be1b69da5e56cbb34f0483d8ec590984129db19c88fffcfc4cb6b1dd42ddaba5"
     },
     {
       "path": "src/shared/steam-depot-script.test.ts",
@@ -21669,8 +21681,8 @@
     {
       "path": "src/shared/steam-partner-config.test.ts",
       "category": "test",
-      "bytes": 4403,
-      "sha256": "2042bd327d32d0fa8464f76cf8118b93e25c6c79bd8c50687550394295e1f8c2"
+      "bytes": 10763,
+      "sha256": "fe20526d56b2d6891e29cb958097196187c7efd0eca4b5e1334b7f78e53ad5a6"
     },
     {
       "path": "src/shared/steam-rich-presence-tokens.ts",
@@ -45048,7 +45060,7 @@
       "path": "src/shared/achievements.ts",
       "layer": "shared",
       "role": "production",
-      "lineCount": 262,
+      "lineCount": 263,
       "imports": [
         "file:src/shared/contracts.ts",
         "file:src/shared/daily-seed.ts",
@@ -49799,6 +49811,7 @@
         "file:src/shared/secondary-objectives.test.ts",
         "file:src/shared/softlock-fairness.test.ts",
         "file:src/shared/starting-kit-rules.test.ts",
+        "file:src/shared/steam-partner-config.test.ts",
         "file:src/shared/still-bell-rules.test.ts",
         "file:src/shared/stop-choice-rules.test.ts",
         "file:src/shared/store-stock.test.ts",
@@ -57438,7 +57451,7 @@
       "path": "src/shared/steam-achievement-api-names.ts",
       "layer": "shared",
       "role": "production",
-      "lineCount": 53,
+      "lineCount": 61,
       "imports": [
         "file:src/shared/contracts.ts"
       ],
@@ -57494,10 +57507,11 @@
       "path": "src/shared/steam-partner-config.test.ts",
       "layer": "shared",
       "role": "test",
-      "lineCount": 100,
+      "lineCount": 221,
       "imports": [
         "file:src/shared/achievements.ts",
         "file:src/shared/contracts.ts",
+        "file:src/shared/game-core.ts",
         "file:src/shared/rich-presence.ts",
         "file:src/shared/save-data.ts",
         "file:src/shared/steam-achievement-api-names.ts",
@@ -80734,7 +80748,7 @@
       "kind": "value",
       "file": "src/shared/achievements.ts",
       "line": 136,
-      "endLine": 261
+      "endLine": 262
     },
     {
       "id": "symbol:src/shared/achievements.ts#getAchievementProgressRows",
@@ -101437,8 +101451,8 @@
       "name": "STEAM_ACHIEVEMENT_API_NAME",
       "kind": "value",
       "file": "src/shared/steam-achievement-api-names.ts",
-      "line": 12,
-      "endLine": 52
+      "line": 20,
+      "endLine": 60
     },
     {
       "id": "symbol:src/shared/steam-leaderboards.ts#isSteamLeaderboardId",
@@ -187913,6 +187927,12 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/shared/steam-partner-config.test.ts->src/shared/game-core.ts",
+      "source": "file:src/shared/steam-partner-config.test.ts",
+      "target": "file:src/shared/game-core.ts",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/shared/steam-partner-config.test.ts->src/shared/rich-presence.ts",
       "source": "file:src/shared/steam-partner-config.test.ts",
       "target": "file:src/shared/rich-presence.ts",
@@ -203696,6 +203716,12 @@
       "id": "tested_by:src/shared/game-core.ts->file:src/shared/starting-kit-rules.test.ts",
       "source": "file:src/shared/game-core.ts",
       "target": "file:src/shared/starting-kit-rules.test.ts",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:src/shared/game-core.ts->file:src/shared/steam-partner-config.test.ts",
+      "source": "file:src/shared/game-core.ts",
+      "target": "file:src/shared/steam-partner-config.test.ts",
       "kind": "tested_by"
     },
     {
