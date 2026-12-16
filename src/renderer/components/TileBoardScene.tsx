@@ -10,6 +10,7 @@ import { prewarmCardDepartureShaders } from './cardDepartureWorld';
 import { prewarmCardFaceOverlayShaders } from './cardDissolveMaterial';
 import { finishShaderProgramsOffFrame } from './shaderFirstUse';
 import { prewarmCardShardShaders } from './cardShardSystem';
+import { prewarmDistantCardPageShaders } from './distantCardPage';
 import { buildCardProgramKeeperRow } from './cardProgramKeeper';
 import { prewarmRealmTileMarks, realmTileMarkWarmupSteps } from './realmTileMarkTextures';
 import {
@@ -315,6 +316,8 @@ const TileBoardScene = forwardRef<TileBoardSceneHandle, TileBoardSceneProps>(({
             prewarmCardDepartureShaders(warm);
             // And the pieces a card breaks into, which the first break linked mid-match.
             prewarmCardShardShaders(warm);
+            // And the atlas pages' program, which a rebuild of the pages freed and linked again mid-match.
+            prewarmDistantCardPageShaders(warm);
             // And the face illustration's, which sits hidden with the faces until the first flip.
             prewarmCardFaceOverlayShaders(warm);
             // Compiled is not linked: read each program once it is, before the first flip or match draws it.

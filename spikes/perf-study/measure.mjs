@@ -117,6 +117,8 @@ const measureGame = async (browser, runIndex) => {
     page.on('pageerror', (e) => errors.push(String(e).slice(0, 200)));
     await seedStorage(page);
     if (SHADER_TRACE) await installShaderTrace(page);
+    // A build without shader error checks (shaderErrorChecks.ts) turns them back on with this key, to measure both.
+    if (process.env.CHECK_SHADER_ERRORS === '1') await page.addInitScript(() => localStorage.setItem('memory-dungeon.perf.check-shader-errors', '1'));
     await page.goto(GAME_URL, { waitUntil: 'domcontentloaded', timeout: 180_000 });
     await page.waitForFunction(() => !!window.__memoryDungeonPerf, null, { timeout: 180_000 });
     // Let the boot finish (the menu's Play enabled) so the first board is not measured during the boot's preload.
