@@ -3,13 +3,13 @@
   "generator": "scripts/ai-repo-model.mjs",
   "repository": {
     "name": "memory-dungeon",
-    "trackedFileCount": 3937,
-    "codeFileCount": 1707,
-    "exportedSymbolCount": 5601,
+    "trackedFileCount": 4017,
+    "codeFileCount": 1716,
+    "exportedSymbolCount": 5632,
     "contentItemCount": 16,
     "mechanicCount": 117,
     "stateFieldCount": 188,
-    "relationshipCount": 16149
+    "relationshipCount": 16235
   },
   "inventory": [
     {
@@ -51,20 +51,20 @@
     {
       "path": ".github/workflows/ci.yml",
       "category": "configuration",
-      "bytes": 5507,
-      "sha256": "a1da5d9bf0f29940cdac5f066fbcc0f25cef510287b49da652d617d485abbda8"
+      "bytes": 5462,
+      "sha256": "16e50fe08dd69a16afbbb2b4fce64c6d6dfeddfef3066e90f89e92f3a6226784"
     },
     {
       "path": ".github/workflows/project-meta-refresh.yml",
       "category": "configuration",
-      "bytes": 5410,
-      "sha256": "70a43acba60926caa08a5743e674ab6d0579884d40f1027a0d4da781ae9e1c3b"
+      "bytes": 5409,
+      "sha256": "67998d7c10a6192d392a21a3d0cff4b08727c9ca0dac424e673af5681462652f"
     },
     {
       "path": ".github/workflows/project-meta.yml",
       "category": "configuration",
-      "bytes": 1119,
-      "sha256": "c3ce6907f678060cac9db49dcc93399069d6dcaaa9dc0edcbf2b77308905fa33"
+      "bytes": 1210,
+      "sha256": "1684dca4f2039a1421e8fbc835ca92e6807dc56fb0d2eeaed64882f75e15b0c8"
     },
     {
       "path": ".gitignore",
@@ -933,8 +933,8 @@
     {
       "path": "docs/internal-wiki/DOCS_CATALOG.md",
       "category": "documentation",
-      "bytes": 26851,
-      "sha256": "1c44be0384b14cc704b3350266fca02eebd86c929541ac865ba6cc61579f415a"
+      "bytes": 27425,
+      "sha256": "effea9a1e6690d40969fbd29ebeb7a4e62401b2072b9579b78f7d5be06330f06"
     },
     {
       "path": "docs/internal-wiki/E2E_AND_QA.md",
@@ -1365,8 +1365,8 @@
     {
       "path": "docs/product/COMPETITOR_GAPS_2026-12-08.md",
       "category": "documentation",
-      "bytes": 27515,
-      "sha256": "00548b6922fcca3bb751c8e757a98244f3c331e3e3da04184981c8a1bde9a41d"
+      "bytes": 27796,
+      "sha256": "2e3dc3ae7194f0f2b5c60e48305135b4fa541bd359a28ee232fa981db3e97697"
     },
     {
       "path": "docs/product/COMPETITOR_REFRESH_2026-12-10.md",
@@ -1377,8 +1377,8 @@
     {
       "path": "docs/product/COMPETITOR_REFRESH_2026-12-15.md",
       "category": "documentation",
-      "bytes": 22470,
-      "sha256": "1c694311b6b6a1e060532f9b3894b767aeaff99e546304e379dbeccba6474070"
+      "bytes": 22648,
+      "sha256": "3e5798acbf25b7141e0f9850553f916cbb85c8022880902a56155984986fc27a"
     },
     {
       "path": "docs/product/COMPLETE_PRODUCT_DEFINITION_OF_DONE.md",
@@ -1397,6 +1397,12 @@
       "category": "documentation",
       "bytes": 12490,
       "sha256": "1acd5a70de19550779350bc7911ad0a57a504c88c2664daa1df66e666db38115"
+    },
+    {
+      "path": "docs/product/PERFORMANCE_STACK_STUDY_2026-12-16.md",
+      "category": "documentation",
+      "bytes": 34229,
+      "sha256": "f15f256abe0fb2e32dad520b07e1dc687623087d67c94db4e2d0ba0296cfcf84"
     },
     {
       "path": "docs/product/PLAYER_RESEARCH_2026-11-27.md",
@@ -1503,8 +1509,8 @@
     {
       "path": "docs/product/STORE_TRAITS_REDESIGN_2026-11-27.md",
       "category": "documentation",
-      "bytes": 196559,
-      "sha256": "916b15fcb3401693127737193ee6f4224a3f61641282ec83a4a68f04ec49738d"
+      "bytes": 207675,
+      "sha256": "1ca29437ee5ff1f7c623834ab81444eea13f925b8971864655d098f8cdea96f0"
     },
     {
       "path": "docs/product/TASK_RECONCILIATION_2026-10-22.md",
@@ -2629,6 +2635,12 @@
       "sha256": "d3dacc1ddfeac2cb217ce163666723d0fa6fb7102a3c54e212a0cb26ba73aab0"
     },
     {
+      "path": "docs/steam/steam-cloud.md",
+      "category": "documentation",
+      "bytes": 8059,
+      "sha256": "2acf33ebfcbf4a137940634342dad0fed371e5fed2c26454c415249e0118ec2a"
+    },
+    {
       "path": "docs/steam/steam-launch-plan.md",
       "category": "documentation",
       "bytes": 13227,
@@ -2685,8 +2697,8 @@
     {
       "path": "docs/steam/steam-store-page.md",
       "category": "documentation",
-      "bytes": 40691,
-      "sha256": "39be0432f6d52dff9f2d9ce33b277891ad507cb87cfcf99928628aa4cc37c1c6"
+      "bytes": 41775,
+      "sha256": "8fa37303aac6df93f8e2f93754912ec893d7d08cff36be024f37039eff4abc6e"
     },
     {
       "path": "docs/SYMBOL_GUIDELINES.md",
@@ -2710,7 +2722,7 @@
       "path": "docs/system-diagrams/README.md",
       "category": "documentation",
       "bytes": 33564,
-      "sha256": "84e4087fc9789bc9233a6f30c4ab678999eade90ad164f0bebcc8297a2735e72"
+      "sha256": "1d1846ab1cace0fb156c84bc593cf38e243728045ee4a2dbf1a736a9f7792c98"
     },
     {
       "path": "docs/THESIS_THE_ADDICTIVE_LOOP.md",
@@ -4297,6 +4309,12 @@
       "sha256": "b47cd2386c5aab0620db6dfdaf3d35a502eba59e447a1611c8877860ba6529e8"
     },
     {
+      "path": "e2e/keyboard-only-run.spec.ts",
+      "category": "test",
+      "bytes": 20736,
+      "sha256": "c0f8b5bf9ba200613c36d26af14f9dcbc5c56b97fd232f12f2fc89387bee419a"
+    },
+    {
       "path": "e2e/living-elements.spec.ts",
       "category": "test",
       "bytes": 7783,
@@ -5431,6 +5449,18 @@
       "sha256": "050ec3266db8a375eb1db81af8bc8e2a31db2b1aac04b023f62d48c2912ac718"
     },
     {
+      "path": "scripts/card-pipeline/achievement-art-export.py",
+      "category": "script",
+      "bytes": 2880,
+      "sha256": "9663714846c17ccbadd2df87413ea067ca872812ce3199e96ae0262508e8cda6"
+    },
+    {
+      "path": "scripts/card-pipeline/achievement-art.export.json",
+      "category": "script",
+      "bytes": 7809,
+      "sha256": "9872eb893d1035f8b8a611f8b5007400ff548c8a01e294d1e07527f97586f709"
+    },
+    {
       "path": "scripts/card-pipeline/batch_local_card_backs.py",
       "category": "script",
       "bytes": 669,
@@ -5943,8 +5973,8 @@
     {
       "path": "scripts/i18n/sources.json",
       "category": "script",
-      "bytes": 268378,
-      "sha256": "6ae399f3bbab3070f0a4cc2769102da34fb010f976cc4c8983e701da06014f8e"
+      "bytes": 268522,
+      "sha256": "6c7bbb80424d1c8423bdf1e647fae0fd8894c81af572e58d2a886d18a61977b5"
     },
     {
       "path": "scripts/mechanic-accountability.ts",
@@ -6495,8 +6525,8 @@
     {
       "path": "scripts/soak-store-ablation.ts",
       "category": "script",
-      "bytes": 41182,
-      "sha256": "7e8e6833ebe869e264ff536ce316433cae66110a62d097178ea193eafcb637c5"
+      "bytes": 42859,
+      "sha256": "06299ff8612f0c2c3d4ba240e929b8d9c58f40a7543ee4d8b44d20dc9cd4081c"
     },
     {
       "path": "scripts/steam-cloud-config.ts",
@@ -6583,6 +6613,168 @@
       "sha256": "8403d18a273984073c352c9721594d49669c7154f1f540f1f4ee04daa7dea804"
     },
     {
+      "path": "spikes/perf-study/board-digest.ts",
+      "category": "other",
+      "bytes": 735,
+      "sha256": "0070d9a9fcbb5328305a475ff59e1b9b13b29946739f80fb97c2b02b9dedae6d"
+    },
+    {
+      "path": "spikes/perf-study/callersOf.mjs",
+      "category": "other",
+      "bytes": 1904,
+      "sha256": "b3a4107e891473fed72e350dd68265b4d49bf1f106e5b5bf82769860c47da141"
+    },
+    {
+      "path": "spikes/perf-study/cpuprof-top.mjs",
+      "category": "other",
+      "bytes": 1439,
+      "sha256": "07a2a73ac5858d4d1f24f6d50443189c4f637095cda3095e96562555011cc318"
+    },
+    {
+      "path": "spikes/perf-study/gpuBrowser.mjs",
+      "category": "other",
+      "bytes": 2314,
+      "sha256": "50678354004299d77258d534524f5259fa6c02fd3d04d755d0fcbd2530f44688"
+    },
+    {
+      "path": "spikes/perf-study/measure.mjs",
+      "category": "other",
+      "bytes": 13844,
+      "sha256": "94eee684896841c5be1f9b1142b75ccdfd6ea2b6f4ca6addfaf44586c4f12e63"
+    },
+    {
+      "path": "spikes/perf-study/profileBuckets.mjs",
+      "category": "other",
+      "bytes": 3628,
+      "sha256": "f3729f4eaa322fd176905db0fa844e7e729b65a9630484a883ae4962ceed9fc6"
+    },
+    {
+      "path": "spikes/perf-study/results-summary-2026-12-16.md",
+      "category": "other",
+      "bytes": 4694,
+      "sha256": "32b89f39b097d1cd5dec1d2ceee3e96095be70ce2039386ff913038ef2126f38"
+    },
+    {
+      "path": "spikes/perf-study/rules-bench.ts",
+      "category": "other",
+      "bytes": 1913,
+      "sha256": "baac252e367f0d04ddbde393479bc67ae8affc34f59100bbdabe551ffbc848c2"
+    },
+    {
+      "path": "spikes/perf-study/runAtLevel.ts",
+      "category": "other",
+      "bytes": 755,
+      "sha256": "9cca660f1a883bea5a7950a7017b6e3f79c4a9c9b6d1150539c0ff0c8ff6ae89"
+    },
+    {
+      "path": "spikes/perf-study/scratch-rules-on.patch",
+      "category": "other",
+      "bytes": 2855,
+      "sha256": "3ddc7cfcae3f346982329c6421bd5767771986664d934b5ed2ae37eba25fcf8d"
+    },
+    {
+      "path": "spikes/perf-study/static-server.mjs",
+      "category": "other",
+      "bytes": 1054,
+      "sha256": "9ba5d96fe8113eeec6da856d113c60779eda4cd39b358e6dbab89d302ea7e9a8"
+    },
+    {
+      "path": "spikes/perf-study/summarize.mjs",
+      "category": "other",
+      "bytes": 1920,
+      "sha256": "93426b6888b6a80d121cb47b27d538b3a918cf2bd9bcd1aa7204fada301fc50a"
+    },
+    {
+      "path": "spikes/perf-study/tablet.mjs",
+      "category": "other",
+      "bytes": 4455,
+      "sha256": "b14b1b94ba325384b79b7d50dbbcee28cbe4566b75c098ac00ecf61059d18fcf"
+    },
+    {
+      "path": "spikes/wasm-board/.gitignore",
+      "category": "other",
+      "bytes": 44,
+      "sha256": "d9d710df873a86c315646d8312db80a19b7411cdc0c59eb4bafd87e4b8b3d936"
+    },
+    {
+      "path": "spikes/wasm-board/build.sh",
+      "category": "other",
+      "bytes": 1199,
+      "sha256": "b8bb311915bf04e9a9b25a5f3a663513d62463310f0b0a2628bee7092c856913"
+    },
+    {
+      "path": "spikes/wasm-board/check-determinism.ts",
+      "category": "other",
+      "bytes": 1698,
+      "sha256": "c323f45b0aedf37866f7a731bf43072b6207ad23c2846de870064c5f346971eb"
+    },
+    {
+      "path": "spikes/wasm-board/rust/Cargo.toml",
+      "category": "configuration",
+      "bytes": 519,
+      "sha256": "06ee3c09984b9b14ad6e242ebe400574106a0f878c8aec9a10cef8561108e7cd"
+    },
+    {
+      "path": "spikes/wasm-board/rust/src/lib.rs",
+      "category": "other",
+      "bytes": 7262,
+      "sha256": "9a79a83df5dd87342786fde252fe489cf922a6cd6aa2b2cd1197d2690f877e1c"
+    },
+    {
+      "path": "spikes/wasm-board/rust/src/sim.rs",
+      "category": "other",
+      "bytes": 9556,
+      "sha256": "9246ff6aa83d89a65969748c320f893b03e50167c0c6043e2c311bf79bc2967b"
+    },
+    {
+      "path": "spikes/wasm-board/shaders/card.frag",
+      "category": "other",
+      "bytes": 397,
+      "sha256": "95a472776d51d46c46fa39eb4bf0be8ab3a9e3df54f2cfbdb2339f0e2762c2f7"
+    },
+    {
+      "path": "spikes/wasm-board/shaders/card.vert",
+      "category": "other",
+      "bytes": 902,
+      "sha256": "008e8ac5ea85a47a90823b82af82efefc89bd1a87146e672930db73a2de0a4c5"
+    },
+    {
+      "path": "spikes/wasm-board/shaders/particle.frag",
+      "category": "other",
+      "bytes": 231,
+      "sha256": "636c6104bd37113e41eeb7e29d933019980045661c826ad3fb710bcc9803b3bf"
+    },
+    {
+      "path": "spikes/wasm-board/shaders/particle.vert",
+      "category": "other",
+      "bytes": 305,
+      "sha256": "d52e1f0c91a80848df4929e80be37c8ca6e56ccc6bd8cf576c16c6968b16a20f"
+    },
+    {
+      "path": "spikes/wasm-board/web/glRenderer.ts",
+      "category": "other",
+      "bytes": 4958,
+      "sha256": "bbca78e6823b82db5f68877c2e1c0606adcfec9baa2511c89cec4de257b73dfc"
+    },
+    {
+      "path": "spikes/wasm-board/web/main.ts",
+      "category": "other",
+      "bytes": 3657,
+      "sha256": "a50c21cd72d437ba26d958163904f9bd8d3796ec4f67a60801565b0d26d23acf"
+    },
+    {
+      "path": "spikes/wasm-board/web/sim.ts",
+      "category": "other",
+      "bytes": 8561,
+      "sha256": "fcd945915fd71ec757131df027acddd71a141e8bf208389bb2c510a9f7ff82d0"
+    },
+    {
+      "path": "spikes/wasm-board/web/threeRenderer.ts",
+      "category": "other",
+      "bytes": 4270,
+      "sha256": "ded75e96f6689d2115c3f41b9fa883f5192104013b8e89ed4be605c84d9b5014"
+    },
+    {
       "path": "src/blueprint/definitions/devTerms.blueprint.json",
       "category": "source",
       "bytes": 289,
@@ -6597,44 +6789,44 @@
     {
       "path": "src/locales/de.json",
       "category": "source",
-      "bytes": 428042,
-      "sha256": "d9b750ce6f311489f4cf0a650e4a10e3e5f9d0fe84a431b25f9d3b34f3d583d3"
+      "bytes": 428347,
+      "sha256": "789f717fbe7492d2f5ca3907a244e77e18adbc52086e36898acd58ba33f53b34"
     },
     {
       "path": "src/locales/en.json",
       "category": "source",
-      "bytes": 394583,
-      "sha256": "40d7bce7b4bbb13f58937738ac7121f529a8bcb0925eb9c0d1dc1de523a8fadd"
+      "bytes": 394837,
+      "sha256": "5228e4a2879e2392aa504d0ee137bb10abd4305e0e1e2be8a0310265de6bc496"
     },
     {
       "path": "src/locales/es.json",
       "category": "source",
-      "bytes": 430138,
-      "sha256": "621efd4e5b23c150238fbf1ae45e50e883d734b639d1e36d48064933a7e56a49"
+      "bytes": 430423,
+      "sha256": "2d861048bc1f00791460a78f45a3cca63c6fbece9afafc900454fc9e88970d8a"
     },
     {
       "path": "src/locales/fr.json",
       "category": "source",
-      "bytes": 439716,
-      "sha256": "14f0970bc310ad223963191f807b520060d3f7493f9c84affbf04a195289bfca"
+      "bytes": 440009,
+      "sha256": "d478b7e89dab03ed00a335cd5df52ce6d1d6f511a482e98ec5b15a41b68f7a54"
     },
     {
       "path": "src/locales/pt-BR.json",
       "category": "source",
-      "bytes": 428237,
-      "sha256": "f7af0e8899773d6df98c34f628b3db28d788f443c84a48a7ff2f64137466c33a"
+      "bytes": 428509,
+      "sha256": "ae0bbfd5a084ca573db98c15267f0903faad4bd7b0a338e9b0d27288bc01d0ea"
     },
     {
       "path": "src/locales/ru.json",
       "category": "source",
-      "bytes": 569464,
-      "sha256": "281c8bc4736c1704ecde4450fc5cf013796f34987ab83ffc83ad532cd7bad7a2"
+      "bytes": 569847,
+      "sha256": "df04b49e4b3e588a7a1520f490e8b6b1cda556be617a8ada3dd4169e72cffc04"
     },
     {
       "path": "src/locales/zh-Hans.json",
       "category": "source",
-      "bytes": 392182,
-      "sha256": "fb0eeb228924eb9f0f5bccecaa6c04b4b16052504cd18ab1e7653e1111aa897e"
+      "bytes": 392458,
+      "sha256": "913d60fbfe30d8507077cb3df6270e78df54bf68c7b6ad2faab59edf4d87b26f"
     },
     {
       "path": "src/main/app-protocol.test.ts",
@@ -6723,8 +6915,8 @@
     {
       "path": "src/main/ipc.ts",
       "category": "source",
-      "bytes": 17364,
-      "sha256": "9f458c11abf2c11a93bc9be5268a47b6a50b040ae056943f80ea94a6d4632cd5"
+      "bytes": 17754,
+      "sha256": "256d77e257f509fe6cde140868d34159c21eef0e74183543ca8e4ce15a413e57"
     },
     {
       "path": "src/main/persistence-write-error.test.ts",
@@ -6741,8 +6933,8 @@
     {
       "path": "src/main/persistence.ts",
       "category": "source",
-      "bytes": 6342,
-      "sha256": "118d094a4dd11b44a25413443c6b3f69435a8f213da965244898b3335849d6cf"
+      "bytes": 15238,
+      "sha256": "678e281b93d88021b6ccdca83de26a256f6b004192c24701ee21c22cfb2eb68b"
     },
     {
       "path": "src/main/renderer-csp.test.ts",
@@ -6775,6 +6967,18 @@
       "sha256": "6e12fdfd5f06d1982f6bfeb823aad1c13d6ffc85e7cc9aeb5b036041726d9aba"
     },
     {
+      "path": "src/main/save-file-guard.test.ts",
+      "category": "test",
+      "bytes": 11597,
+      "sha256": "6ea2ce2e434c7fbd6ae87f3e35e32804048547c1df060d842c40ec316d7d4e17"
+    },
+    {
+      "path": "src/main/save-file-guard.ts",
+      "category": "source",
+      "bytes": 6044,
+      "sha256": "647935d2f17e4db2221a2b6d6d96c281e8f5e829b7acc37bc613221a5ccd00f2"
+    },
+    {
       "path": "src/main/save-recovery-fs.ts",
       "category": "source",
       "bytes": 592,
@@ -6783,14 +6987,14 @@
     {
       "path": "src/main/save-recovery.test.ts",
       "category": "test",
-      "bytes": 4203,
-      "sha256": "c0a0a76421c917f2dfe6d6275c157fbd5cefd7d9d50925a6ac4e19aff1b83317"
+      "bytes": 4338,
+      "sha256": "0f57ae242f7e0dd92a83f82dd5e17d4ce33555ac09c13c84fd6e8a599dac3229"
     },
     {
       "path": "src/main/save-recovery.ts",
       "category": "source",
-      "bytes": 4125,
-      "sha256": "269fa02e2cf177be64750528709173edb003a737f71ddb401ddf5e418261a30a"
+      "bytes": 4587,
+      "sha256": "8573172bf2d2530e1e08702c96c504c552189be5b5e5a89b315b4b79ffef66d3"
     },
     {
       "path": "src/main/saveRepository.test.ts",
@@ -6801,8 +7005,8 @@
     {
       "path": "src/main/saveRepository.ts",
       "category": "source",
-      "bytes": 5459,
-      "sha256": "97a46b4f7dcecc4d25a3925a4d6dbbd62320541c25d8ea0f0b59c854fc42ae31"
+      "bytes": 5771,
+      "sha256": "fb4517e4967544cdb360168ea2255066e26d45310b6ada978281423a6ea5a9e9"
     },
     {
       "path": "src/main/startup-display-mode.test.ts",
@@ -8007,8 +8211,8 @@
     {
       "path": "src/preload/index.ts",
       "category": "source",
-      "bytes": 2317,
-      "sha256": "8f887cb0b29e550353b074d6648cbfa130ead8abbc3cc1ed1b1e587daa3ac641"
+      "bytes": 2418,
+      "sha256": "3ba305da91d571285d0373723af0696d6e90f6ff6a0851ecf0d5f4218f65f4c3"
     },
     {
       "path": "src/renderer/a11y/focusables.test.ts",
@@ -8073,14 +8277,14 @@
     {
       "path": "src/renderer/App.tsx",
       "category": "source",
-      "bytes": 30895,
-      "sha256": "7a2a335d425cb7c9d425286e4eb3323185d51b84240984d2fbc3b098328032b3"
+      "bytes": 31175,
+      "sha256": "2519eebaf5a0642fb8f5b32edfedbcf77107f775704a03123dd8b86e2fb21a4d"
     },
     {
       "path": "src/renderer/assets/ASSET_SOURCES.md",
       "category": "source",
-      "bytes": 22832,
-      "sha256": "f015e0be40eaee59136a88ca791d4dcc92412e20761a6e1632a0e5e675950d94"
+      "bytes": 23884,
+      "sha256": "51be001ba3dbc008db1ce2d4e87256f6c108a736a41051ffc6534502d3adc757"
     },
     {
       "path": "src/renderer/assets/assetDropInReadiness.test.ts",
@@ -9977,6 +10181,252 @@
       "category": "source",
       "bytes": 6409385,
       "sha256": "df5aa85b14bbdd2fcc650bbd372fbe6814b342a20be87be9a23bbaae710fd855"
+    },
+    {
+      "path": "src/renderer/assets/ui/achievements/ach-banned-warden.webp",
+      "category": "source",
+      "bytes": 3334,
+      "sha256": "651e49d4c1ff79469975a613f79744fbbeb38d79e8a301773f7f27afc279c7b8"
+    },
+    {
+      "path": "src/renderer/assets/ui/achievements/ach-chain-reaction.webp",
+      "category": "source",
+      "bytes": 3584,
+      "sha256": "d0e94d929db204dc04e1857de79497b6eb7703cd30a336c5a3174b7537acf8c5"
+    },
+    {
+      "path": "src/renderer/assets/ui/achievements/ach-chunk-six.webp",
+      "category": "source",
+      "bytes": 2390,
+      "sha256": "636cdd73476571f313f477259f08acf2684299bc7736e0ce8e567f77a9d170ff"
+    },
+    {
+      "path": "src/renderer/assets/ui/achievements/ach-daily-clear.webp",
+      "category": "source",
+      "bytes": 3312,
+      "sha256": "fefa89588c91e303d41f36738de867182663938b52cae8c94c2625423ce88b9b"
+    },
+    {
+      "path": "src/renderer/assets/ui/achievements/ach-daily-warden.webp",
+      "category": "source",
+      "bytes": 2816,
+      "sha256": "39fd0140f57a712eba79556ca4ef9e6f8f6d7bce5900b45edd698cbe0379d082"
+    },
+    {
+      "path": "src/renderer/assets/ui/achievements/ach-depth-fifteen.webp",
+      "category": "source",
+      "bytes": 2820,
+      "sha256": "ae3bcca07cbd7f826e027926c29a1bb0ef100475b4eea272847869521c44c04d"
+    },
+    {
+      "path": "src/renderer/assets/ui/achievements/ach-depth-five.webp",
+      "category": "source",
+      "bytes": 2550,
+      "sha256": "d61c28635e2374fce27fb5825b520dc60a4c849a767bd566aa1e4ab6a43eda79"
+    },
+    {
+      "path": "src/renderer/assets/ui/achievements/ach-depth-ten.webp",
+      "category": "source",
+      "bytes": 2620,
+      "sha256": "aba88796fd16317b061d97ee59490576a80cc2aa121ad53b324cd86f1f13428a"
+    },
+    {
+      "path": "src/renderer/assets/ui/achievements/ach-depth-twenty.webp",
+      "category": "source",
+      "bytes": 2308,
+      "sha256": "b38a02e2bad50c5a7e1fbe2edfde2053a265de14635d55ad6d25cd09fec67aa7"
+    },
+    {
+      "path": "src/renderer/assets/ui/achievements/ach-endless-cycle.webp",
+      "category": "source",
+      "bytes": 3476,
+      "sha256": "e305391f33cb327e6f4e433d0b019b3aa6a400eb2687edc40d33bc542c2aaf54"
+    },
+    {
+      "path": "src/renderer/assets/ui/achievements/ach-endless-entered.webp",
+      "category": "source",
+      "bytes": 2722,
+      "sha256": "41d9743d79d4fb5f7db90e5c52d939762211c17d67f16461cbd10f57b2324077"
+    },
+    {
+      "path": "src/renderer/assets/ui/achievements/ach-endless-ten.webp",
+      "category": "source",
+      "bytes": 2402,
+      "sha256": "d2d037cdbbe1e6340b61084f422cf14d0b63ecef4b5dbf325ee71eb4de7fc2a4"
+    },
+    {
+      "path": "src/renderer/assets/ui/achievements/ach-endless-twenty.webp",
+      "category": "source",
+      "bytes": 1200,
+      "sha256": "f8d325df4fa39bd64d16d961a3d16f129db393094130455e5d3cb243abc52c4a"
+    },
+    {
+      "path": "src/renderer/assets/ui/achievements/ach-extreme-fever.webp",
+      "category": "source",
+      "bytes": 2714,
+      "sha256": "86b05dbc21a70b1a64e76b42162b468d20c1f35fd76ce540d026788340775d06"
+    },
+    {
+      "path": "src/renderer/assets/ui/achievements/ach-first-clear.webp",
+      "category": "source",
+      "bytes": 3112,
+      "sha256": "9129b9e24a0657ae4b7f41b5503838ce37f75ac25d0b9c62756a7dd0726c6027"
+    },
+    {
+      "path": "src/renderer/assets/ui/achievements/ach-first-fever.webp",
+      "category": "source",
+      "bytes": 2566,
+      "sha256": "6ce9d33b67773937e0ded2b953c967df788f2440bdefa042e4696c7a241a20dc"
+    },
+    {
+      "path": "src/renderer/assets/ui/achievements/ach-full-hands.webp",
+      "category": "source",
+      "bytes": 3158,
+      "sha256": "e43aea264a70c98d5e3a62d4234754d2ad8ec77ad809cddda93b9fe725aed63a"
+    },
+    {
+      "path": "src/renderer/assets/ui/achievements/ach-kit-every.webp",
+      "category": "source",
+      "bytes": 3470,
+      "sha256": "0f3204fee69438ec8af7cf7610dcd4b943c48d3c3b4685b150fbc7bc816b567c"
+    },
+    {
+      "path": "src/renderer/assets/ui/achievements/ach-kit-keeper.webp",
+      "category": "source",
+      "bytes": 3606,
+      "sha256": "75abcec1148a1c767bbe140c3b302fb70022aa4c82a97f417cb448d080e9dcc9"
+    },
+    {
+      "path": "src/renderer/assets/ui/achievements/ach-last-life.webp",
+      "category": "source",
+      "bytes": 2308,
+      "sha256": "4a881bfd5e4109600e2121547ea3766a95fb1d46bf9ccfcea945767663e41491"
+    },
+    {
+      "path": "src/renderer/assets/ui/achievements/ach-level-five.webp",
+      "category": "source",
+      "bytes": 2892,
+      "sha256": "d56c53e932da61214977efea10a47971516349742d56e4fef167d7bedc9e7389"
+    },
+    {
+      "path": "src/renderer/assets/ui/achievements/ach-no-powers-ten.webp",
+      "category": "source",
+      "bytes": 3046,
+      "sha256": "69bf5b5ab2b750c9096839ffe05b80a3d918749c0a83620389d3a3076ff2ff9b"
+    },
+    {
+      "path": "src/renderer/assets/ui/achievements/ach-nothing-held-it.webp",
+      "category": "source",
+      "bytes": 2996,
+      "sha256": "5c3f649e65391dcf9b2dc822759d5546fca40913e53d5822b59500c1084b9936"
+    },
+    {
+      "path": "src/renderer/assets/ui/achievements/ach-pendulum-full.webp",
+      "category": "source",
+      "bytes": 2366,
+      "sha256": "f0db36897dc0665e2343db20a5f19d1e7725427dc8ed3b1397e75feb5b2e1286"
+    },
+    {
+      "path": "src/renderer/assets/ui/achievements/ach-perfect-clear.webp",
+      "category": "source",
+      "bytes": 3432,
+      "sha256": "d4a70ae19437e631ef49effa360a35f932d30724e6feafe045403ccd2788e247"
+    },
+    {
+      "path": "src/renderer/assets/ui/achievements/ach-reach-cartographer.webp",
+      "category": "source",
+      "bytes": 2580,
+      "sha256": "fe23fe92f4171f84daa4d1d1f74096a7fe15a75bc152c7c6848708115d9726e4"
+    },
+    {
+      "path": "src/renderer/assets/ui/achievements/ach-reach-keeper.webp",
+      "category": "source",
+      "bytes": 1946,
+      "sha256": "42304a5e126e76f5fe714da6c1da7f173d682a6f3143dca206df0d68efddf3fb"
+    },
+    {
+      "path": "src/renderer/assets/ui/achievements/ach-reach-warden.webp",
+      "category": "source",
+      "bytes": 4016,
+      "sha256": "ef061fa93e4707f05dbf908410afe1761487cd07aa2c0c8ee69fc4439411ae2a"
+    },
+    {
+      "path": "src/renderer/assets/ui/achievements/ach-relic-chorus.webp",
+      "category": "source",
+      "bytes": 2736,
+      "sha256": "0e484caa89b832f3eba75acb39dd9650c78e3ca2909c6b46878502ae3149f6e5"
+    },
+    {
+      "path": "src/renderer/assets/ui/achievements/ach-runs-fifty.webp",
+      "category": "source",
+      "bytes": 3070,
+      "sha256": "c7cdf25807374baab8697cb6f1bc76f31df0536d03d6316b5fb5a1312c797620"
+    },
+    {
+      "path": "src/renderer/assets/ui/achievements/ach-runs-five.webp",
+      "category": "source",
+      "bytes": 2330,
+      "sha256": "dffad6a81de854c5925d02628fc782b5af6993c648ac8edc4f64c96051c8f31a"
+    },
+    {
+      "path": "src/renderer/assets/ui/achievements/ach-runs-hundred.webp",
+      "category": "source",
+      "bytes": 2928,
+      "sha256": "71ea4ab86b0e6bae9a4c2a6659919f943da5ef5788e2b9a21c475747cb14f667"
+    },
+    {
+      "path": "src/renderer/assets/ui/achievements/ach-runs-ten.webp",
+      "category": "source",
+      "bytes": 2706,
+      "sha256": "0ee51493c518d5d8732b87680c1a5936a59b494439434c37d5a94fe931dc7916"
+    },
+    {
+      "path": "src/renderer/assets/ui/achievements/ach-runs-twenty-five.webp",
+      "category": "source",
+      "bytes": 2596,
+      "sha256": "6c573897ccb49c5c3d40168698394f414c1694181fada0ebf232667dfdb52c7b"
+    },
+    {
+      "path": "src/renderer/assets/ui/achievements/ach-score-ten-thousand.webp",
+      "category": "source",
+      "bytes": 2540,
+      "sha256": "d357f5143520b5f6292206573493815aa903b2b0f448cb9a9765643dd6af3e9c"
+    },
+    {
+      "path": "src/renderer/assets/ui/achievements/ach-score-thousand.webp",
+      "category": "source",
+      "bytes": 4110,
+      "sha256": "0af964ddb2b0cd568d0b2f442759d012b9a8efaa9f483d1619b64c84d9042e5b"
+    },
+    {
+      "path": "src/renderer/assets/ui/achievements/ach-streak-ten.webp",
+      "category": "source",
+      "bytes": 2984,
+      "sha256": "f1927dbb2cba236a93407440b3a0969a151cb6bc5edbc9b4970fe0fe3fb685a9"
+    },
+    {
+      "path": "src/renderer/assets/ui/achievements/ach-trait-scholar.webp",
+      "category": "source",
+      "bytes": 2970,
+      "sha256": "1741578fb9cb11b893d3e5eb23a9a73bd6a48921c5fb58c3e893c4c2c168a30a"
+    },
+    {
+      "path": "src/renderer/assets/ui/achievements/ach-warden-felled.webp",
+      "category": "source",
+      "bytes": 3444,
+      "sha256": "6d7a848ebf62ffbd644042ff46a247524f0876073bb86c318185fa46dadbcf1b"
+    },
+    {
+      "path": "src/renderer/assets/ui/achievements/achievementArt.test.ts",
+      "category": "test",
+      "bytes": 583,
+      "sha256": "5aec988e8ac38795f7976576a6aadaa7d95856b316b104b5dce7e1e61d6f5e33"
+    },
+    {
+      "path": "src/renderer/assets/ui/achievements/achievementArt.ts",
+      "category": "source",
+      "bytes": 1697,
+      "sha256": "f0ccc3cfbb724a8cab408d26bb0fba5332200322c270a182267a960af6e3055c"
     },
     {
       "path": "src/renderer/assets/ui/backgrounds/bg-board-arcane-table-v1.png",
@@ -12657,8 +13107,8 @@
     {
       "path": "src/renderer/components/boardMarkPalette.ts",
       "category": "source",
-      "bytes": 3940,
-      "sha256": "c8e73f742809ec41130f5500d81d9a5204301a26c5b5a6f930ec5ec76ddf9f95"
+      "bytes": 4177,
+      "sha256": "ed45ef707eb55e00b52752e3b3ecf9606ecbcb24928150fcb02a7a6f5e406314"
     },
     {
       "path": "src/renderer/components/boardMatchImpact.test.ts",
@@ -12981,8 +13431,8 @@
     {
       "path": "src/renderer/components/CollectionScreen.module.css",
       "category": "source",
-      "bytes": 2817,
-      "sha256": "c6a3c5ee74ae807f4b654d3711f07968d63bd12a14d2af44e2ae8bd6eab933eb"
+      "bytes": 4767,
+      "sha256": "f3e52a1cc8bd2f7ffe648f416cdc38e7f570a83779a23a13396d462d0ea06002"
     },
     {
       "path": "src/renderer/components/CollectionScreen.test.tsx",
@@ -12993,8 +13443,8 @@
     {
       "path": "src/renderer/components/CollectionScreen.tsx",
       "category": "source",
-      "bytes": 13792,
-      "sha256": "02eb699ec9ab69281587237d0f0458b6030d886076b82d7b96aad4bdf5adcbdf"
+      "bytes": 15253,
+      "sha256": "1b50d32bada56304957a40c34ca79f27b77978bab775eb850fc8f2cdba3f5335"
     },
     {
       "path": "src/renderer/components/ColossusCard.module.css",
@@ -13029,8 +13479,8 @@
     {
       "path": "src/renderer/components/colourClarity.test.ts",
       "category": "test",
-      "bytes": 15138,
-      "sha256": "4d72f806661edd3ee4c75500a38255ebe4f02a87c79be8fec1b5d6ef7b9f73dc"
+      "bytes": 17501,
+      "sha256": "413032f2e52db1eeffa6e7b606bb9d978ef046abe84b71d362936ab5215cdfd4"
     },
     {
       "path": "src/renderer/components/DailyBoard.module.css",
@@ -13233,8 +13683,8 @@
     {
       "path": "src/renderer/components/findableMarkerColor.ts",
       "category": "source",
-      "bytes": 967,
-      "sha256": "821b27a930c24c4f7ec5e73f45075b19e3e1678ead4f8852b536488d193ba427"
+      "bytes": 3285,
+      "sha256": "948ae56095e378133cb9c609ae23673498803155067da93c5b9d699fd09c4db2"
     },
     {
       "path": "src/renderer/components/FlashingLightsNotice.test.tsx",
@@ -13323,8 +13773,8 @@
     {
       "path": "src/renderer/components/GameOverScreen.module.css",
       "category": "source",
-      "bytes": 7752,
-      "sha256": "ea8807be09cc29a8862fef006a0516d700fc2cb525467797696a1e5a4390019f"
+      "bytes": 8291,
+      "sha256": "75aef829f2b08bc27b7ff0c0eae7f88fcce779aa7fa0bcf35782363af305bf45"
     },
     {
       "path": "src/renderer/components/GameOverScreen.test.tsx",
@@ -13335,8 +13785,8 @@
     {
       "path": "src/renderer/components/GameOverScreen.tsx",
       "category": "source",
-      "bytes": 32324,
-      "sha256": "c4ae35dbf7ec0cb8bece9b568001495053e448561c935996564512b74c32df47"
+      "bytes": 32904,
+      "sha256": "459cdba4e038099a0b4b3eed3b0ca95284ca642f9adc4496d15ee7a6847160a6"
     },
     {
       "path": "src/renderer/components/GamepadGlyph.module.css",
@@ -14139,8 +14589,8 @@
     {
       "path": "src/renderer/components/RunLoadingScreen.module.css",
       "category": "source",
-      "bytes": 5647,
-      "sha256": "5b8a1898118ea906cf28fe1b2f680cf5a40e415113983ab9495460ed9ad088d9"
+      "bytes": 5821,
+      "sha256": "17a85642bfffd47ee8634690e5b6d39a671b989c51f3a8d11d10751ef1eaf923"
     },
     {
       "path": "src/renderer/components/runLoadingScreen.test.tsx",
@@ -14595,8 +15045,8 @@
     {
       "path": "src/renderer/components/TileBezel.tsx",
       "category": "source",
-      "bytes": 39243,
-      "sha256": "1640d5d232257424351007b4341daf8f8a867cefa8ed27e24f414a25a42a1b4b"
+      "bytes": 39457,
+      "sha256": "3661189a5f185341f94710d5daf136acf49db159d69adc7f0404f97c608055de"
     },
     {
       "path": "src/renderer/components/TileBoard.module.css",
@@ -14607,14 +15057,14 @@
     {
       "path": "src/renderer/components/TileBoard.test.tsx",
       "category": "test",
-      "bytes": 26817,
-      "sha256": "dc337782b8f0e6a2874935c95ef0b51c31c2d5500a1d66479758cc804afad778"
+      "bytes": 27551,
+      "sha256": "89d25ae2214f3a193a35e797e4c7b5ef0b1df1bdea6f75990f111fbde462f427"
     },
     {
       "path": "src/renderer/components/TileBoard.tsx",
       "category": "source",
-      "bytes": 151985,
-      "sha256": "1bcf8b1b995931de721ad3d82712659988e2073e57f8eeabe03e2237b9ada41a"
+      "bytes": 152854,
+      "sha256": "323837bf5da15eee50c594d7fd74a160806d8ed0d56c6c2a2cb23e3621945833"
     },
     {
       "path": "src/renderer/components/tileBoardBreakWave.test.ts",
@@ -14709,14 +15159,14 @@
     {
       "path": "src/renderer/components/tileBoardDomAccessibility.test.ts",
       "category": "test",
-      "bytes": 22767,
-      "sha256": "40069b4c824a23e6e5cc78d80c2fe14c026667a088ae908c910347b90203f5b2"
+      "bytes": 24340,
+      "sha256": "af6001f68dcabd21e9e4e29384facdb17598a35b8838f02b9c9b8b3b707a2812"
     },
     {
       "path": "src/renderer/components/tileBoardDomAccessibility.ts",
       "category": "source",
-      "bytes": 19029,
-      "sha256": "d2181ebddfc9b230699b2b7ec3f104d3721039ae4834aa0f6801ba9d5c50a035"
+      "bytes": 20193,
+      "sha256": "0ec1c61f96ba39aec48654e09e4138e6fd574a6c6354831dbea08b51cad37671"
     },
     {
       "path": "src/renderer/components/tileBoardDomSurfaceModel.test.ts",
@@ -15033,8 +15483,8 @@
     {
       "path": "src/renderer/components/TileBoardReadabilityMarkers.tsx",
       "category": "source",
-      "bytes": 76737,
-      "sha256": "a535257f849d38deffebe59affc896ac57ef69b1abe5da489044781a5552e7e8"
+      "bytes": 76852,
+      "sha256": "88d248b1c11b67e70c53e81963d42c6061bc8c259ae5db841f34217fa463ae86"
     },
     {
       "path": "src/renderer/components/tileBoardRegistry.test.ts",
@@ -15069,8 +15519,8 @@
     {
       "path": "src/renderer/components/tileBoardRimGeometry.ts",
       "category": "source",
-      "bytes": 8613,
-      "sha256": "d553c09e5bc6b9e88a70226348d1baf8059966795cb3191e9976cd74c303d805"
+      "bytes": 10429,
+      "sha256": "96c9c595ae0b2c856989879fb08864f83fd8cc3efe462d917ae8a101b8f94847"
     },
     {
       "path": "src/renderer/components/tileBoardRimVisualState.test.ts",
@@ -15411,8 +15861,8 @@
     {
       "path": "src/renderer/components/tileTextures.ts",
       "category": "source",
-      "bytes": 66307,
-      "sha256": "540c77e3e338b85d9a1ffe0574b3aee15f0d85bc862bf1770228190b79b81793"
+      "bytes": 66749,
+      "sha256": "ce4af5c557c83e4b4f064a9a549c9dc4326d46a9d5e0c71c432b9b7e5c6ea890"
     },
     {
       "path": "src/renderer/components/tileTextureWarmup.ts",
@@ -16077,8 +16527,8 @@
     {
       "path": "src/renderer/desktop-client.ts",
       "category": "source",
-      "bytes": 8439,
-      "sha256": "520287a027f5eabaa58191e81a72f02f4982d19e7c794a466345fabcd505f5bf"
+      "bytes": 8651,
+      "sha256": "ade6dbc51d169a0bd287c3581ebcd1b70510b95ba8582899c47485a79d48f79d"
     },
     {
       "path": "src/renderer/desktop.d.ts",
@@ -16163,6 +16613,12 @@
       "category": "source",
       "bytes": 476,
       "sha256": "2e0838539c950dd7e50004556cf5c5220022386b8efb0222e579fde479f7d2ee"
+    },
+    {
+      "path": "src/renderer/dev/perfSeam.ts",
+      "category": "source",
+      "bytes": 3221,
+      "sha256": "91d6418a6766773a8be90361d9cc169d84a495095ad11068843e7dc274be0d1c"
     },
     {
       "path": "src/renderer/dev/TestHall.module.css",
@@ -16989,8 +17445,8 @@
     {
       "path": "src/renderer/store/persistBridge.ts",
       "category": "source",
-      "bytes": 4204,
-      "sha256": "c8aec1221e1ca47d1edafb3ae3b9dd0b1e258763cf07b47c3134ba97b59dfbbf"
+      "bytes": 4926,
+      "sha256": "65448c1ba24f9c975cfed832bdebb1e128cff53bbada68adad6e87201dc1474d"
     },
     {
       "path": "src/renderer/store/playingTilePressResultApplier.test.ts",
@@ -17143,6 +17599,24 @@
       "sha256": "062c21c69a4508bf24c70abb44e66462bc4d6e9d6ba6013305b6cc18240184b5"
     },
     {
+      "path": "src/renderer/store/saveFileReload.test.ts",
+      "category": "test",
+      "bytes": 2798,
+      "sha256": "5620d5b9b3122ee8561941b6de4164f1000a20e5d8b25bd6386cc7d20483f525"
+    },
+    {
+      "path": "src/renderer/store/saveFileWatch.test.ts",
+      "category": "test",
+      "bytes": 3625,
+      "sha256": "2680926c5157ed097be1fc19efadeffade1ac42b3e137e26aeab2b672679cc6e"
+    },
+    {
+      "path": "src/renderer/store/saveFileWatch.ts",
+      "category": "source",
+      "bytes": 3880,
+      "sha256": "fbf9a7ebb2de60eb8d0596bff65c59b50da34f3ef2e4395d08be3926bf79dbb6"
+    },
+    {
       "path": "src/renderer/store/savePreferenceExecutor.test.ts",
       "category": "test",
       "bytes": 5694,
@@ -17241,8 +17715,8 @@
     {
       "path": "src/renderer/store/useAppStore.ts",
       "category": "source",
-      "bytes": 49131,
-      "sha256": "3c7ebc38545ca1a2090f2a43afcf4bf271b3e8591fe33bb6bd195a4950f7c6b0"
+      "bytes": 50453,
+      "sha256": "5f0fcefaded41bc04aac2a439043e16a6168ea667c41655d476660a20c634e75"
     },
     {
       "path": "src/renderer/styles/App.module.css",
@@ -18141,8 +18615,8 @@
     {
       "path": "src/shared/contracts.ts",
       "category": "source",
-      "bytes": 91616,
-      "sha256": "756f156b65917ad92a371ddcc22932bcbf8612b46fe9451f36c9c47e04239ca2"
+      "bytes": 92542,
+      "sha256": "b06068fbaa8a1f28452711ac0dce9d6c016411f70c4625d3c288bcf3588103cf"
     },
     {
       "path": "src/shared/control-label-ambiguity.test.ts",
@@ -19047,8 +19521,8 @@
     {
       "path": "src/shared/ipc-channels.ts",
       "category": "source",
-      "bytes": 3463,
-      "sha256": "717d49037d14a9f4ea980e6e2bae2bf4afd2942e946f3c8b96fe8dce593825b3"
+      "bytes": 3594,
+      "sha256": "e5de81e1cb1f38cb04c1de6489a5855f50795300bde938a268ba1aeb6ac466e9"
     },
     {
       "path": "src/shared/keeper-rules.test.ts",
@@ -20373,8 +20847,8 @@
     {
       "path": "src/shared/run-soak.ts",
       "category": "source",
-      "bytes": 190015,
-      "sha256": "13359964baa14ef879d0286c75ba2c231550aafb68a186f4346eb704733c52eb"
+      "bytes": 190557,
+      "sha256": "e2e066bbdb91e7592b5ecbacc3f2e97cfccb60d04ae630ae7857c9cb30f838c0"
     },
     {
       "path": "src/shared/run-store-rules.test.ts",
@@ -20727,8 +21201,14 @@
     {
       "path": "src/shared/stop-choice-rules.ts",
       "category": "source",
-      "bytes": 21986,
-      "sha256": "dd5a6052da3c4d12cc83a387c5a02bd26c75ba3fa72b9c7adae819177d1da110"
+      "bytes": 25092,
+      "sha256": "885900b848b3479dadcb9cfa0327faf5267822d4ac2bf2d59d381160af226e11"
+    },
+    {
+      "path": "src/shared/stop-shelf-experiment.test.ts",
+      "category": "test",
+      "bytes": 5510,
+      "sha256": "a75f901a250e30e8b57994e10bcebb7ab9471f461a606cafcf1d3e1f2e5ef70b"
     },
     {
       "path": "src/shared/store-stock.test.ts",
@@ -23613,8 +24093,8 @@
     {
       "path": "vitest.config.mts",
       "category": "configuration",
-      "bytes": 3701,
-      "sha256": "2100b3d26dd113c265feaaa5a537d6ff7d132a5948abb86af20b1888bdcc9ac2"
+      "bytes": 3749,
+      "sha256": "96473e9ebb8e21fa8bfeccb5b33073b6aa4cc82541da5e5d7625645b06f9e9e0"
     },
     {
       "path": "vitest.setup.ts",
@@ -23887,7 +24367,7 @@
       "path": "src/main/ipc.ts",
       "layer": "main",
       "role": "production",
-      "lineCount": 393,
+      "lineCount": 404,
       "imports": [
         "file:src/main/persistence.ts",
         "file:src/main/steam.ts",
@@ -23945,8 +24425,9 @@
       "path": "src/main/persistence.ts",
       "layer": "main",
       "role": "production",
-      "lineCount": 168,
+      "lineCount": 357,
       "imports": [
+        "file:src/main/save-file-guard.ts",
         "file:src/main/save-recovery-fs.ts",
         "file:src/main/save-recovery.ts",
         "file:src/main/saveRepository.ts",
@@ -23955,13 +24436,15 @@
         "file:src/shared/save-data.ts"
       ],
       "exports": [
+        "symbol:src/main/persistence.ts#BROKEN_SAVE_SETTLE_MS",
         "symbol:src/main/persistence.ts#PersistenceService",
         "symbol:src/main/persistence.ts#PersistenceWriteError",
         "symbol:src/main/persistence.ts#RecoverUnreadableSaveResult"
       ],
       "testedBy": [
         "file:src/main/ipc.test.ts",
-        "file:src/main/persistence.test.ts"
+        "file:src/main/persistence.test.ts",
+        "file:src/main/save-file-guard.test.ts"
       ]
     },
     {
@@ -24033,6 +24516,40 @@
       ]
     },
     {
+      "id": "file:src/main/save-file-guard.test.ts",
+      "path": "src/main/save-file-guard.test.ts",
+      "layer": "main",
+      "role": "test",
+      "lineCount": 259,
+      "imports": [
+        "file:src/main/persistence.ts",
+        "file:src/main/saveRepository.ts",
+        "file:src/shared/contracts.ts",
+        "file:src/shared/save-data.ts",
+        "file:src/shared/save-location.ts"
+      ],
+      "exports": [],
+      "testedBy": []
+    },
+    {
+      "id": "file:src/main/save-file-guard.ts",
+      "path": "src/main/save-file-guard.ts",
+      "layer": "main",
+      "role": "production",
+      "lineCount": 129,
+      "imports": [
+        "file:src/main/save-recovery.ts"
+      ],
+      "exports": [
+        "symbol:src/main/save-file-guard.ts#nodeSaveFileGuardFileSystem",
+        "symbol:src/main/save-file-guard.ts#REPLACED_MARKER",
+        "symbol:src/main/save-file-guard.ts#SaveFileGuard",
+        "symbol:src/main/save-file-guard.ts#SaveFileGuardFileSystem",
+        "symbol:src/main/save-file-guard.ts#SaveFileState"
+      ],
+      "testedBy": []
+    },
+    {
       "id": "file:src/main/save-recovery-fs.ts",
       "path": "src/main/save-recovery-fs.ts",
       "layer": "main",
@@ -24051,7 +24568,7 @@
       "path": "src/main/save-recovery.test.ts",
       "layer": "main",
       "role": "test",
-      "lineCount": 101,
+      "lineCount": 104,
       "imports": [
         "file:src/main/save-recovery.ts"
       ],
@@ -24063,16 +24580,17 @@
       "path": "src/main/save-recovery.ts",
       "layer": "main",
       "role": "production",
-      "lineCount": 96,
+      "lineCount": 105,
       "imports": [],
       "exports": [
-        "symbol:src/main/save-recovery.ts#isQuarantinedSaveName",
+        "symbol:src/main/save-recovery.ts#isSidecarName",
         "symbol:src/main/save-recovery.ts#pruneQuarantinedSaves",
         "symbol:src/main/save-recovery.ts#QUARANTINE_KEEP_COUNT",
         "symbol:src/main/save-recovery.ts#quarantineFileName",
         "symbol:src/main/save-recovery.ts#quarantineSaveFile",
         "symbol:src/main/save-recovery.ts#SaveRecoveryFileSystem",
-        "symbol:src/main/save-recovery.ts#SaveRecoveryResult"
+        "symbol:src/main/save-recovery.ts#SaveRecoveryResult",
+        "symbol:src/main/save-recovery.ts#sidecarFileName"
       ],
       "testedBy": [
         "file:src/main/persistence.test.ts",
@@ -24100,7 +24618,7 @@
       "path": "src/main/saveRepository.ts",
       "layer": "main",
       "role": "production",
-      "lineCount": 129,
+      "lineCount": 138,
       "imports": [
         "file:src/main/window-bounds.ts",
         "file:src/shared/contracts.ts",
@@ -24116,6 +24634,7 @@
       "testedBy": [
         "file:src/main/persistence-write-error.test.ts",
         "file:src/main/persistence.test.ts",
+        "file:src/main/save-file-guard.test.ts",
         "file:src/main/saveRepository.test.ts"
       ]
     },
@@ -27335,7 +27854,7 @@
       "path": "src/preload/index.ts",
       "layer": "preload",
       "role": "production",
-      "lineCount": 33,
+      "lineCount": 34,
       "imports": [
         "file:src/shared/automation-seam.ts",
         "file:src/shared/contracts.ts",
@@ -27503,7 +28022,7 @@
       "path": "src/renderer/App.tsx",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 602,
+      "lineCount": 609,
       "imports": [
         "file:src/renderer/assets/preloadRunAssets.ts",
         "file:src/renderer/audio/feverDuck.ts",
@@ -27693,6 +28212,36 @@
       "testedBy": [
         "file:src/renderer/App.test.tsx",
         "file:src/renderer/components/startupIntroComponent.test.tsx"
+      ]
+    },
+    {
+      "id": "file:src/renderer/assets/ui/achievements/achievementArt.test.ts",
+      "path": "src/renderer/assets/ui/achievements/achievementArt.test.ts",
+      "layer": "renderer",
+      "role": "test",
+      "lineCount": 15,
+      "imports": [
+        "file:src/renderer/assets/ui/achievements/achievementArt.ts",
+        "file:src/shared/save-data.ts"
+      ],
+      "exports": [],
+      "testedBy": []
+    },
+    {
+      "id": "file:src/renderer/assets/ui/achievements/achievementArt.ts",
+      "path": "src/renderer/assets/ui/achievements/achievementArt.ts",
+      "layer": "renderer",
+      "role": "production",
+      "lineCount": 35,
+      "imports": [
+        "file:src/shared/contracts.ts"
+      ],
+      "exports": [
+        "symbol:src/renderer/assets/ui/achievements/achievementArt.ts#achievementArtUrl",
+        "symbol:src/renderer/assets/ui/achievements/achievementArt.ts#warmAchievementArt"
+      ],
+      "testedBy": [
+        "file:src/renderer/assets/ui/achievements/achievementArt.test.ts"
       ]
     },
     {
@@ -29512,7 +30061,7 @@
       "path": "src/renderer/components/boardMarkPalette.ts",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 63,
+      "lineCount": 69,
       "imports": [
         "file:src/renderer/components/findableMarkerColor.ts",
         "file:src/renderer/components/tileBoardReadability.ts",
@@ -30514,8 +31063,10 @@
       "path": "src/renderer/components/CollectionScreen.tsx",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 254,
+      "lineCount": 278,
       "imports": [
+        "file:src/renderer/assets/ui/achievements/achievementArt.ts",
+        "file:src/renderer/assets/ui/relics/relicArt.ts",
         "file:src/renderer/audio/uiSfx.ts",
         "file:src/renderer/copy/collectionStorageNote.ts",
         "file:src/renderer/copy/emphasis.tsx",
@@ -30621,7 +31172,7 @@
       "path": "src/renderer/components/colourClarity.test.ts",
       "layer": "renderer",
       "role": "test",
-      "lineCount": 315,
+      "lineCount": 354,
       "imports": [
         "file:src/renderer/components/boardMarkPalette.ts",
         "file:src/renderer/components/cardBackInk.ts",
@@ -31160,14 +31711,17 @@
       "path": "src/renderer/components/findableMarkerColor.ts",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 24,
+      "lineCount": 82,
       "imports": [
         "file:src/shared/contracts.ts"
       ],
       "exports": [
         "symbol:src/renderer/components/findableMarkerColor.ts#FINDABLE_BACK_TINT",
+        "symbol:src/renderer/components/findableMarkerColor.ts#FINDABLE_MARK_SHAPE",
         "symbol:src/renderer/components/findableMarkerColor.ts#FINDABLE_MARKER_COLOR",
-        "symbol:src/renderer/components/findableMarkerColor.ts#findableWearsRing"
+        "symbol:src/renderer/components/findableMarkerColor.ts#FindableMarkShape",
+        "symbol:src/renderer/components/findableMarkerColor.ts#findableWearsRing",
+        "symbol:src/renderer/components/findableMarkerColor.ts#traceFindableMarkPath"
       ],
       "testedBy": [
         "file:src/renderer/components/colourClarity.test.ts"
@@ -31384,8 +31938,9 @@
       "path": "src/renderer/components/GameOverScreen.tsx",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 593,
+      "lineCount": 599,
       "imports": [
+        "file:src/renderer/assets/ui/achievements/achievementArt.ts",
         "file:src/renderer/audio/gameSfx.ts",
         "file:src/renderer/audio/uiSfx.ts",
         "file:src/renderer/components/CathedralScene.tsx",
@@ -35109,7 +35664,7 @@
       "path": "src/renderer/components/TileBezel.tsx",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 947,
+      "lineCount": 949,
       "imports": [
         "file:src/renderer/components/cardArcaneGlowMaterial.ts",
         "file:src/renderer/components/cardDissolveMaterial.ts",
@@ -35161,7 +35716,7 @@
       "path": "src/renderer/components/TileBoard.test.tsx",
       "layer": "renderer",
       "role": "test",
-      "lineCount": 715,
+      "lineCount": 734,
       "imports": [
         "file:src/renderer/components/TileBoard.tsx",
         "file:src/renderer/components/tileBoardStageLayers.ts",
@@ -35177,7 +35732,7 @@
       "path": "src/renderer/components/TileBoard.tsx",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 3387,
+      "lineCount": 3399,
       "imports": [
         "file:src/renderer/audio/gameSfx.ts",
         "file:src/renderer/breakpoints.ts",
@@ -35519,7 +36074,7 @@
       "path": "src/renderer/components/tileBoardDomAccessibility.test.ts",
       "layer": "renderer",
       "role": "test",
-      "lineCount": 496,
+      "lineCount": 522,
       "imports": [
         "file:src/renderer/components/tileBoardDomAccessibility.ts",
         "file:src/shared/contracts.ts"
@@ -35532,7 +36087,7 @@
       "path": "src/renderer/components/tileBoardDomAccessibility.ts",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 436,
+      "lineCount": 456,
       "imports": [
         "file:src/renderer/components/tileBoardFlipLock.ts",
         "file:src/renderer/components/tileBoardPick.ts",
@@ -36504,7 +37059,7 @@
       "path": "src/renderer/components/TileBoardReadabilityMarkers.tsx",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 1450,
+      "lineCount": 1451,
       "imports": [
         "file:src/renderer/components/boardMarkPalette.ts",
         "file:src/renderer/components/tileBoardPick.ts",
@@ -36602,23 +37157,26 @@
       "path": "src/renderer/components/tileBoardRimGeometry.ts",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 222,
+      "lineCount": 265,
       "imports": [
         "file:src/renderer/components/gameplayVisualConfig.ts",
         "file:src/renderer/components/tileShatter.ts",
         "file:src/shared/contracts.ts"
       ],
       "exports": [
+        "symbol:src/renderer/components/tileBoardRimGeometry.ts#CLUMP_NEXT_DASHES",
         "symbol:src/renderer/components/tileBoardRimGeometry.ts#getArcaneGlowRoundedRectRingGeometry",
         "symbol:src/renderer/components/tileBoardRimGeometry.ts#getCardAuraGeometry",
         "symbol:src/renderer/components/tileBoardRimGeometry.ts#getFocusRoundedRectRingGeometry",
         "symbol:src/renderer/components/tileBoardRimGeometry.ts#getMatchedRoundedRectRingGeometry",
         "symbol:src/renderer/components/tileBoardRimGeometry.ts#getResolvingRoundedRectRingGeometry",
         "symbol:src/renderer/components/tileBoardRimGeometry.ts#getSharedAnchorSquareGeometry",
+        "symbol:src/renderer/components/tileBoardRimGeometry.ts#getSharedClumpNextDashedRingGeometry",
         "symbol:src/renderer/components/tileBoardRimGeometry.ts#getSharedCurseRingGeometry",
         "symbol:src/renderer/components/tileBoardRimGeometry.ts#getSharedFindableCornerHaloGeometry",
         "symbol:src/renderer/components/tileBoardRimGeometry.ts#getSharedFindableCornerRingGeometry",
         "symbol:src/renderer/components/tileBoardRimGeometry.ts#getSharedFindableScoreGlyphGeometry",
+        "symbol:src/renderer/components/tileBoardRimGeometry.ts#getSharedFindableShardDiamondGeometry",
         "symbol:src/renderer/components/tileBoardRimGeometry.ts#getSharedFindableShardGlyphGeometry",
         "symbol:src/renderer/components/tileBoardRimGeometry.ts#getSharedFocusRingGeometry",
         "symbol:src/renderer/components/tileBoardRimGeometry.ts#getSharedResolvingCrispRingGeometry",
@@ -37682,7 +38240,7 @@
       "path": "src/renderer/components/tileTextures.ts",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 1791,
+      "lineCount": 1799,
       "imports": [
         "file:src/renderer/cardFace/cardFaceOverlayPalette.ts",
         "file:src/renderer/cardFace/cardIllustrationDraw.ts",
@@ -39599,7 +40157,7 @@
       "path": "src/renderer/desktop-client.ts",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 210,
+      "lineCount": 214,
       "imports": [
         "file:src/shared/contracts.ts",
         "file:src/shared/save-data.ts"
@@ -39769,6 +40327,28 @@
       "testedBy": [
         "file:src/renderer/dev/legacy/tileStepLegacy.test.ts"
       ]
+    },
+    {
+      "id": "file:src/renderer/dev/perfSeam.ts",
+      "path": "src/renderer/dev/perfSeam.ts",
+      "layer": "renderer",
+      "role": "production",
+      "lineCount": 59,
+      "imports": [
+        "file:src/renderer/store/useAppStore.ts",
+        "file:src/shared/chain-tier-rules.ts",
+        "file:src/shared/contracts.ts",
+        "file:src/shared/memorize-phase-rules.ts",
+        "file:src/shared/next-floor-transition-rules.ts",
+        "file:src/shared/playable-path-fixtures.ts",
+        "file:src/shared/run-creation-rules.ts",
+        "file:src/shared/save-data.ts"
+      ],
+      "exports": [
+        "symbol:src/renderer/dev/perfSeam.ts#installPerfSeam",
+        "symbol:src/renderer/dev/perfSeam.ts#perfRunAtLevel"
+      ],
+      "testedBy": []
     },
     {
       "id": "file:src/renderer/dev/TestHall.tsx",
@@ -42034,7 +42614,7 @@
       "path": "src/renderer/store/persistBridge.ts",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 109,
+      "lineCount": 132,
       "imports": [
         "file:src/renderer/desktop-client.ts",
         "file:src/shared/contracts.ts",
@@ -42044,14 +42624,17 @@
       "exports": [
         "symbol:src/renderer/store/persistBridge.ts#createSaveHealthSnapshot",
         "symbol:src/renderer/store/persistBridge.ts#getSaveHealthSnapshot",
+        "symbol:src/renderer/store/persistBridge.ts#noteSaveRevision",
         "symbol:src/renderer/store/persistBridge.ts#persistenceNoticeForConsecutiveFailures",
         "symbol:src/renderer/store/persistBridge.ts#persistSaveData",
         "symbol:src/renderer/store/persistBridge.ts#persistSaveSettings",
         "symbol:src/renderer/store/persistBridge.ts#registerPersistenceWriteFailureHandler",
+        "symbol:src/renderer/store/persistBridge.ts#registerSaveWrittenHandler",
         "symbol:src/renderer/store/persistBridge.ts#saveHealthCopyForSnapshot"
       ],
       "testedBy": [
-        "file:src/renderer/store/persistBridge.test.ts"
+        "file:src/renderer/store/persistBridge.test.ts",
+        "file:src/renderer/store/saveFileReload.test.ts"
       ]
     },
     {
@@ -42576,6 +43159,59 @@
       ]
     },
     {
+      "id": "file:src/renderer/store/saveFileReload.test.ts",
+      "path": "src/renderer/store/saveFileReload.test.ts",
+      "layer": "renderer",
+      "role": "test",
+      "lineCount": 60,
+      "imports": [
+        "file:src/renderer/store/persistBridge.ts",
+        "file:src/renderer/store/saveFileWatch.ts",
+        "file:src/renderer/store/useAppStore.ts",
+        "file:src/shared/save-data.ts"
+      ],
+      "exports": [],
+      "testedBy": []
+    },
+    {
+      "id": "file:src/renderer/store/saveFileWatch.test.ts",
+      "path": "src/renderer/store/saveFileWatch.test.ts",
+      "layer": "renderer",
+      "role": "test",
+      "lineCount": 86,
+      "imports": [
+        "file:src/renderer/store/saveFileWatch.ts",
+        "file:src/shared/save-data.ts"
+      ],
+      "exports": [],
+      "testedBy": []
+    },
+    {
+      "id": "file:src/renderer/store/saveFileWatch.ts",
+      "path": "src/renderer/store/saveFileWatch.ts",
+      "layer": "renderer",
+      "role": "production",
+      "lineCount": 87,
+      "imports": [
+        "file:src/shared/contracts.ts",
+        "file:src/shared/i18n.ts",
+        "file:src/shared/save-data.ts"
+      ],
+      "exports": [
+        "symbol:src/renderer/store/saveFileWatch.ts#createSaveFileWatch",
+        "symbol:src/renderer/store/saveFileWatch.ts#normalizeSaveFileCheck",
+        "symbol:src/renderer/store/saveFileWatch.ts#SAVE_FILE_CHECK_INTERVAL_MS",
+        "symbol:src/renderer/store/saveFileWatch.ts#SAVE_RELOADED_NOTICE",
+        "symbol:src/renderer/store/saveFileWatch.ts#SaveFileCheckOutcome",
+        "symbol:src/renderer/store/saveFileWatch.ts#SaveFileWatchDeps",
+        "symbol:src/renderer/store/saveFileWatch.ts#startSaveFileWatch"
+      ],
+      "testedBy": [
+        "file:src/renderer/store/saveFileReload.test.ts",
+        "file:src/renderer/store/saveFileWatch.test.ts"
+      ]
+    },
+    {
       "id": "file:src/renderer/store/savePreferenceExecutor.test.ts",
       "path": "src/renderer/store/savePreferenceExecutor.test.ts",
       "layer": "renderer",
@@ -42885,7 +43521,7 @@
       "path": "src/renderer/store/useAppStore.ts",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 1215,
+      "lineCount": 1238,
       "imports": [
         "file:src/renderer/audio/gameSfx.ts",
         "file:src/renderer/audio/uiSfx.ts",
@@ -42916,6 +43552,7 @@
         "file:src/renderer/store/runStartState.ts",
         "file:src/renderer/store/runSurfaceState.ts",
         "file:src/renderer/store/runTimerController.ts",
+        "file:src/renderer/store/saveFileWatch.ts",
         "file:src/renderer/store/savePreferenceExecutor.ts",
         "file:src/renderer/store/seenCards.ts",
         "file:src/renderer/store/steamRunStats.ts",
@@ -42937,6 +43574,7 @@
         "file:src/shared/gameplay-core.ts",
         "file:src/shared/gameplay-journal.ts",
         "file:src/shared/hold-rules.ts",
+        "file:src/shared/honorUnlocks.ts",
         "file:src/shared/meteor-rules.ts",
         "file:src/shared/misers-purse-rules.ts",
         "file:src/shared/miss-bank.ts",
@@ -42967,6 +43605,7 @@
         "file:src/renderer/components/FlashingLightsNotice.test.tsx",
         "file:src/renderer/components/GameScreen.test.tsx",
         "file:src/renderer/components/SettingsScreen.test.tsx",
+        "file:src/renderer/store/saveFileReload.test.ts",
         "file:src/renderer/store/saveReadRecovery.test.ts",
         "file:src/renderer/store/useAppStore.test.ts"
       ]
@@ -45761,7 +46400,7 @@
       "path": "src/shared/contracts.ts",
       "layer": "shared",
       "role": "production",
-      "lineCount": 1768,
+      "lineCount": 1784,
       "imports": [
         "file:src/shared/board-fold-rules.ts",
         "file:src/shared/elemental-loot-rules.ts",
@@ -45867,6 +46506,7 @@
         "symbol:src/shared/contracts.ts#RunTimerState",
         "symbol:src/shared/contracts.ts#SAVE_SCHEMA_VERSION",
         "symbol:src/shared/contracts.ts#SaveData",
+        "symbol:src/shared/contracts.ts#SaveFileCheckResult",
         "symbol:src/shared/contracts.ts#SCHOLAR_STYLE_FLOOR_BONUS_SCORE",
         "symbol:src/shared/contracts.ts#SessionStats",
         "symbol:src/shared/contracts.ts#Settings",
@@ -45895,6 +46535,7 @@
       "testedBy": [
         "file:src/main/ipc.test.ts",
         "file:src/main/persistence.test.ts",
+        "file:src/main/save-file-guard.test.ts",
         "file:src/main/saveRepository.test.ts",
         "file:src/renderer/App.test.tsx",
         "file:src/renderer/audio/feverDuck.test.ts",
@@ -46147,6 +46788,7 @@
         "file:src/shared/steam-partner-config.test.ts",
         "file:src/shared/still-bell-rules.test.ts",
         "file:src/shared/stop-choice-rules.test.ts",
+        "file:src/shared/stop-shelf-experiment.test.ts",
         "file:src/shared/storm-glass-rules.test.ts",
         "file:src/shared/tile-floater-anchor-rules.test.ts",
         "file:src/shared/tile-state-rules.test.ts",
@@ -49612,7 +50254,7 @@
       "path": "src/shared/ipc-channels.ts",
       "layer": "shared",
       "role": "production",
-      "lineCount": 71,
+      "lineCount": 74,
       "imports": [
         "file:src/shared/contracts.ts"
       ],
@@ -54368,7 +55010,8 @@
         "file:src/shared/relic-slots.test.ts",
         "file:src/shared/run-relic-rules.test.ts",
         "file:src/shared/run-soak.test.ts",
-        "file:src/shared/stop-choice-rules.test.ts"
+        "file:src/shared/stop-choice-rules.test.ts",
+        "file:src/shared/stop-shelf-experiment.test.ts"
       ]
     },
     {
@@ -54593,7 +55236,7 @@
       "path": "src/shared/run-soak.ts",
       "layer": "shared",
       "role": "production",
-      "lineCount": 2786,
+      "lineCount": 2793,
       "imports": [
         "file:src/mechanics/soak-index.ts",
         "file:src/shared/board-fold-rules.ts",
@@ -54722,6 +55365,7 @@
         "file:src/shared/run-soak.test.ts",
         "file:src/shared/starting-kit-rules.test.ts",
         "file:src/shared/stop-choice-rules.test.ts",
+        "file:src/shared/stop-shelf-experiment.test.ts",
         "file:src/shared/trait-charge-rules.test.ts"
       ]
     },
@@ -54826,6 +55470,7 @@
         "file:src/shared/run-store-rules.test.ts",
         "file:src/shared/snowball-relic-rules.test.ts",
         "file:src/shared/stop-choice-rules.test.ts",
+        "file:src/shared/stop-shelf-experiment.test.ts",
         "file:src/shared/store-stock.test.ts",
         "file:src/shared/trait-charge-rules.test.ts"
       ]
@@ -55026,8 +55671,10 @@
         "file:src/main/ipc.test.ts",
         "file:src/main/persistence-write-error.test.ts",
         "file:src/main/persistence.test.ts",
+        "file:src/main/save-file-guard.test.ts",
         "file:src/main/saveRepository.test.ts",
         "file:src/renderer/App.test.tsx",
+        "file:src/renderer/assets/ui/achievements/achievementArt.test.ts",
         "file:src/renderer/components/CodexScreen.test.tsx",
         "file:src/renderer/components/CollectionScreen.test.tsx",
         "file:src/renderer/components/FlashingLightsNotice.test.tsx",
@@ -55052,6 +55699,8 @@
         "file:src/renderer/store/runResolutionController.test.ts",
         "file:src/renderer/store/runStartExecutor.test.ts",
         "file:src/renderer/store/runStartState.test.ts",
+        "file:src/renderer/store/saveFileReload.test.ts",
+        "file:src/renderer/store/saveFileWatch.test.ts",
         "file:src/renderer/store/savePreferenceExecutor.test.ts",
         "file:src/renderer/store/savePreferenceSurfaceState.test.ts",
         "file:src/renderer/store/saveReadRecovery.test.ts",
@@ -55158,6 +55807,7 @@
         "symbol:src/shared/save-location.ts#UNPACKAGED_APP_DIR_NAME"
       ],
       "testedBy": [
+        "file:src/main/save-file-guard.test.ts",
         "file:src/main/saveRepository.test.ts",
         "file:src/shared/release-checklist.test.ts",
         "file:src/shared/save-location.test.ts"
@@ -56155,7 +56805,7 @@
       "path": "src/shared/stop-choice-rules.ts",
       "layer": "shared",
       "role": "production",
-      "lineCount": 310,
+      "lineCount": 355,
       "imports": [
         "file:src/shared/contracts.ts",
         "file:src/shared/descent-length-rules.ts",
@@ -56170,6 +56820,7 @@
         "symbol:src/shared/stop-choice-rules.ts#canSetAsideRelic",
         "symbol:src/shared/stop-choice-rules.ts#drawStopShelf",
         "symbol:src/shared/stop-choice-rules.ts#drawStopShelfRanked",
+        "symbol:src/shared/stop-choice-rules.ts#noteStopShelfSeen",
         "symbol:src/shared/stop-choice-rules.ts#RARITY_WEIGHTS_BY_ACT",
         "symbol:src/shared/stop-choice-rules.ts#RELIC_RARITIES",
         "symbol:src/shared/stop-choice-rules.ts#RELIC_RARITY",
@@ -56179,23 +56830,43 @@
         "symbol:src/shared/stop-choice-rules.ts#RelicRarity",
         "symbol:src/shared/stop-choice-rules.ts#relicSellValue",
         "symbol:src/shared/stop-choice-rules.ts#RelicTag",
+        "symbol:src/shared/stop-choice-rules.ts#resetStopShelfSeen",
         "symbol:src/shared/stop-choice-rules.ts#STOP_CHOICE_FROM",
         "symbol:src/shared/stop-choice-rules.ts#STOP_REROLL_BASE",
         "symbol:src/shared/stop-choice-rules.ts#STOP_REROLL_STEP",
+        "symbol:src/shared/stop-choice-rules.ts#STOP_SHELF_EXPERIMENT",
         "symbol:src/shared/stop-choice-rules.ts#STOP_SHELF_RELICS",
         "symbol:src/shared/stop-choice-rules.ts#stopActForLevel",
         "symbol:src/shared/stop-choice-rules.ts#stopChoice",
         "symbol:src/shared/stop-choice-rules.ts#stopRerollPrice",
         "symbol:src/shared/stop-choice-rules.ts#StopShelfDraw",
         "symbol:src/shared/stop-choice-rules.ts#stopShelfRng",
+        "symbol:src/shared/stop-choice-rules.ts#withStopShelfExperiment",
         "symbol:src/shared/stop-choice-rules.ts#worksWithHeld"
       ],
       "testedBy": [
         "file:src/shared/rarity-rank-rules.test.ts",
         "file:src/shared/relic-pool-rules.test.ts",
         "file:src/shared/run-soak-relics.test.ts",
-        "file:src/shared/stop-choice-rules.test.ts"
+        "file:src/shared/stop-choice-rules.test.ts",
+        "file:src/shared/stop-shelf-experiment.test.ts"
       ]
+    },
+    {
+      "id": "file:src/shared/stop-shelf-experiment.test.ts",
+      "path": "src/shared/stop-shelf-experiment.test.ts",
+      "layer": "shared",
+      "role": "test",
+      "lineCount": 96,
+      "imports": [
+        "file:src/shared/contracts.ts",
+        "file:src/shared/run-relic-rules.ts",
+        "file:src/shared/run-soak.ts",
+        "file:src/shared/run-store-rules.ts",
+        "file:src/shared/stop-choice-rules.ts"
+      ],
+      "exports": [],
+      "testedBy": []
     },
     {
       "id": "file:src/shared/store-stock.test.ts",
@@ -58295,7 +58966,7 @@
       "kind": "value",
       "file": "src/main/ipc.ts",
       "line": 108,
-      "endLine": 392
+      "endLine": 403
     },
     {
       "id": "symbol:src/main/ipc.ts#RendererErrorSink",
@@ -58330,28 +59001,36 @@
       "endLine": 60
     },
     {
+      "id": "symbol:src/main/persistence.ts#BROKEN_SAVE_SETTLE_MS",
+      "name": "BROKEN_SAVE_SETTLE_MS",
+      "kind": "value",
+      "file": "src/main/persistence.ts",
+      "line": 64,
+      "endLine": 64
+    },
+    {
       "id": "symbol:src/main/persistence.ts#PersistenceService",
       "name": "PersistenceService",
       "kind": "class",
       "file": "src/main/persistence.ts",
-      "line": 48,
-      "endLine": 167
+      "line": 66,
+      "endLine": 356
     },
     {
       "id": "symbol:src/main/persistence.ts#PersistenceWriteError",
       "name": "PersistenceWriteError",
       "kind": "class",
       "file": "src/main/persistence.ts",
-      "line": 19,
-      "endLine": 27
+      "line": 21,
+      "endLine": 29
     },
     {
       "id": "symbol:src/main/persistence.ts#RecoverUnreadableSaveResult",
       "name": "RecoverUnreadableSaveResult",
       "kind": "interface",
       "file": "src/main/persistence.ts",
-      "line": 44,
-      "endLine": 46
+      "line": 46,
+      "endLine": 48
     },
     {
       "id": "symbol:src/main/renderer-loader.ts#loadRendererEntry",
@@ -58386,6 +59065,46 @@
       "endLine": 21
     },
     {
+      "id": "symbol:src/main/save-file-guard.ts#nodeSaveFileGuardFileSystem",
+      "name": "nodeSaveFileGuardFileSystem",
+      "kind": "value",
+      "file": "src/main/save-file-guard.ts",
+      "line": 45,
+      "endLine": 65
+    },
+    {
+      "id": "symbol:src/main/save-file-guard.ts#REPLACED_MARKER",
+      "name": "REPLACED_MARKER",
+      "kind": "value",
+      "file": "src/main/save-file-guard.ts",
+      "line": 21,
+      "endLine": 21
+    },
+    {
+      "id": "symbol:src/main/save-file-guard.ts#SaveFileGuard",
+      "name": "SaveFileGuard",
+      "kind": "class",
+      "file": "src/main/save-file-guard.ts",
+      "line": 67,
+      "endLine": 128
+    },
+    {
+      "id": "symbol:src/main/save-file-guard.ts#SaveFileGuardFileSystem",
+      "name": "SaveFileGuardFileSystem",
+      "kind": "interface",
+      "file": "src/main/save-file-guard.ts",
+      "line": 32,
+      "endLine": 43
+    },
+    {
+      "id": "symbol:src/main/save-file-guard.ts#SaveFileState",
+      "name": "SaveFileState",
+      "kind": "type",
+      "file": "src/main/save-file-guard.ts",
+      "line": 23,
+      "endLine": 29
+    },
+    {
       "id": "symbol:src/main/save-recovery-fs.ts#nodeSaveRecoveryFileSystem",
       "name": "nodeSaveRecoveryFileSystem",
       "kind": "value",
@@ -58394,20 +59113,20 @@
       "endLine": 14
     },
     {
-      "id": "symbol:src/main/save-recovery.ts#isQuarantinedSaveName",
-      "name": "isQuarantinedSaveName",
+      "id": "symbol:src/main/save-recovery.ts#isSidecarName",
+      "name": "isSidecarName",
       "kind": "value",
       "file": "src/main/save-recovery.ts",
-      "line": 34,
-      "endLine": 38
+      "line": 42,
+      "endLine": 46
     },
     {
       "id": "symbol:src/main/save-recovery.ts#pruneQuarantinedSaves",
       "name": "pruneQuarantinedSaves",
       "kind": "value",
       "file": "src/main/save-recovery.ts",
-      "line": 44,
-      "endLine": 51
+      "line": 52,
+      "endLine": 60
     },
     {
       "id": "symbol:src/main/save-recovery.ts#QUARANTINE_KEEP_COUNT",
@@ -58423,55 +59142,63 @@
       "kind": "value",
       "file": "src/main/save-recovery.ts",
       "line": 27,
-      "endLine": 32
+      "endLine": 28
     },
     {
       "id": "symbol:src/main/save-recovery.ts#quarantineSaveFile",
       "name": "quarantineSaveFile",
       "kind": "value",
       "file": "src/main/save-recovery.ts",
-      "line": 76,
-      "endLine": 95
+      "line": 85,
+      "endLine": 104
     },
     {
       "id": "symbol:src/main/save-recovery.ts#SaveRecoveryFileSystem",
       "name": "SaveRecoveryFileSystem",
       "kind": "interface",
       "file": "src/main/save-recovery.ts",
-      "line": 61,
-      "endLine": 69
+      "line": 70,
+      "endLine": 78
     },
     {
       "id": "symbol:src/main/save-recovery.ts#SaveRecoveryResult",
       "name": "SaveRecoveryResult",
       "kind": "interface",
       "file": "src/main/save-recovery.ts",
-      "line": 53,
-      "endLine": 58
+      "line": 62,
+      "endLine": 67
+    },
+    {
+      "id": "symbol:src/main/save-recovery.ts#sidecarFileName",
+      "name": "sidecarFileName",
+      "kind": "value",
+      "file": "src/main/save-recovery.ts",
+      "line": 35,
+      "endLine": 40
     },
     {
       "id": "symbol:src/main/saveRepository.ts#ElectronStoreSaveRepository",
       "name": "ElectronStoreSaveRepository",
       "kind": "class",
       "file": "src/main/saveRepository.ts",
-      "line": 74,
-      "endLine": 128
+      "line": 79,
+      "endLine": 137
     },
     {
       "id": "symbol:src/main/saveRepository.ts#KeyValueStore",
       "name": "KeyValueStore",
       "kind": "interface",
       "file": "src/main/saveRepository.ts",
-      "line": 40,
-      "endLine": 44
+      "line": 45,
+      "endLine": 49
     },
     {
       "id": "symbol:src/main/saveRepository.ts#migrateMachineLocalState",
       "name": "migrateMachineLocalState",
       "kind": "value",
       "file": "src/main/saveRepository.ts",
-      "line": 55,
-      "endLine": 72
+      "line": 60,
+      "endLine": 77
     },
     {
       "id": "symbol:src/main/saveRepository.ts#SaveRepository",
@@ -58479,7 +59206,7 @@
       "kind": "interface",
       "file": "src/main/saveRepository.ts",
       "line": 29,
-      "endLine": 37
+      "endLine": 42
     },
     {
       "id": "symbol:src/main/startup-display-mode.ts#resolveStartupDisplayMode",
@@ -60598,8 +61325,8 @@
       "name": "default",
       "kind": "ExportAssignment",
       "file": "src/renderer/App.tsx",
-      "line": 601,
-      "endLine": 601
+      "line": 608,
+      "endLine": 608
     },
     {
       "id": "symbol:src/renderer/assets/assetDropInReadiness.ts#ASSET_DROP_IN_CATEGORIES",
@@ -60840,6 +61567,22 @@
       "file": "src/renderer/assets/preloadStartupAssets.ts",
       "line": 187,
       "endLine": 199
+    },
+    {
+      "id": "symbol:src/renderer/assets/ui/achievements/achievementArt.ts#achievementArtUrl",
+      "name": "achievementArtUrl",
+      "kind": "value",
+      "file": "src/renderer/assets/ui/achievements/achievementArt.ts",
+      "line": 17,
+      "endLine": 17
+    },
+    {
+      "id": "symbol:src/renderer/assets/ui/achievements/achievementArt.ts#warmAchievementArt",
+      "name": "warmAchievementArt",
+      "kind": "value",
+      "file": "src/renderer/assets/ui/achievements/achievementArt.ts",
+      "line": 22,
+      "endLine": 34
     },
     {
       "id": "symbol:src/renderer/assets/ui/index.ts#getUiArtRows",
@@ -63126,8 +63869,8 @@
       "name": "BOARD_MARK_PLATE",
       "kind": "value",
       "file": "src/renderer/components/boardMarkPalette.ts",
-      "line": 52,
-      "endLine": 52
+      "line": 58,
+      "endLine": 58
     },
     {
       "id": "symbol:src/renderer/components/boardMarkPalette.ts#BOARD_MARKS",
@@ -63135,7 +63878,7 @@
       "kind": "value",
       "file": "src/renderer/components/boardMarkPalette.ts",
       "line": 26,
-      "endLine": 47
+      "endLine": 53
     },
     {
       "id": "symbol:src/renderer/components/boardMarkPalette.ts#BoardMark",
@@ -63150,8 +63893,8 @@
       "name": "BoardMarkId",
       "kind": "type",
       "file": "src/renderer/components/boardMarkPalette.ts",
-      "line": 49,
-      "endLine": 49
+      "line": 55,
+      "endLine": 55
     },
     {
       "id": "symbol:src/renderer/components/boardMarkPalette.ts#BoardMarkShape",
@@ -63174,16 +63917,16 @@
       "name": "PINNED_BACK_TINT",
       "kind": "value",
       "file": "src/renderer/components/boardMarkPalette.ts",
-      "line": 62,
-      "endLine": 62
+      "line": 68,
+      "endLine": 68
     },
     {
       "id": "symbol:src/renderer/components/boardMarkPalette.ts#RESOLVE_RIM_COLORS",
       "name": "RESOLVE_RIM_COLORS",
       "kind": "value",
       "file": "src/renderer/components/boardMarkPalette.ts",
-      "line": 55,
-      "endLine": 59
+      "line": 61,
+      "endLine": 65
     },
     {
       "id": "symbol:src/renderer/components/boardMatchImpact.ts#beginMatchImpact",
@@ -64366,8 +65109,8 @@
       "name": "default",
       "kind": "ExportAssignment",
       "file": "src/renderer/components/CollectionScreen.tsx",
-      "line": 253,
-      "endLine": 253
+      "line": 277,
+      "endLine": 277
     },
     {
       "id": "symbol:src/renderer/components/ColossusCard.tsx#ColossusCard",
@@ -64754,6 +65497,14 @@
       "endLine": 19
     },
     {
+      "id": "symbol:src/renderer/components/findableMarkerColor.ts#FINDABLE_MARK_SHAPE",
+      "name": "FINDABLE_MARK_SHAPE",
+      "kind": "value",
+      "file": "src/renderer/components/findableMarkerColor.ts",
+      "line": 34,
+      "endLine": 38
+    },
+    {
       "id": "symbol:src/renderer/components/findableMarkerColor.ts#FINDABLE_MARKER_COLOR",
       "name": "FINDABLE_MARKER_COLOR",
       "kind": "value",
@@ -64762,12 +65513,28 @@
       "endLine": 12
     },
     {
+      "id": "symbol:src/renderer/components/findableMarkerColor.ts#FindableMarkShape",
+      "name": "FindableMarkShape",
+      "kind": "type",
+      "file": "src/renderer/components/findableMarkerColor.ts",
+      "line": 32,
+      "endLine": 32
+    },
+    {
       "id": "symbol:src/renderer/components/findableMarkerColor.ts#findableWearsRing",
       "name": "findableWearsRing",
       "kind": "value",
       "file": "src/renderer/components/findableMarkerColor.ts",
       "line": 22,
       "endLine": 23
+    },
+    {
+      "id": "symbol:src/renderer/components/findableMarkerColor.ts#traceFindableMarkPath",
+      "name": "traceFindableMarkPath",
+      "kind": "value",
+      "file": "src/renderer/components/findableMarkerColor.ts",
+      "line": 44,
+      "endLine": 81
     },
     {
       "id": "symbol:src/renderer/components/FlashingLightsNotice.tsx#default",
@@ -64902,8 +65669,8 @@
       "name": "default",
       "kind": "ExportAssignment",
       "file": "src/renderer/components/GameOverScreen.tsx",
-      "line": 592,
-      "endLine": 592
+      "line": 598,
+      "endLine": 598
     },
     {
       "id": "symbol:src/renderer/components/GamepadGlyph.tsx#GamepadGlyph",
@@ -68854,16 +69621,16 @@
       "name": "TileBezel",
       "kind": "value",
       "file": "src/renderer/components/TileBezel.tsx",
-      "line": 946,
-      "endLine": 946
+      "line": 948,
+      "endLine": 948
     },
     {
       "id": "symbol:src/renderer/components/TileBezel.tsx#TileHoverTiltState",
       "name": "TileHoverTiltState",
       "kind": "interface",
       "file": "src/renderer/components/TileBezel.tsx",
-      "line": 171,
-      "endLine": 175
+      "line": 172,
+      "endLine": 176
     },
     {
       "id": "symbol:src/renderer/components/TileBoard.tsx#BOARD_CROWN_PLACED_EVENT",
@@ -68878,8 +69645,8 @@
       "name": "default",
       "kind": "ExportAssignment",
       "file": "src/renderer/components/TileBoard.tsx",
-      "line": 3386,
-      "endLine": 3386
+      "line": 3398,
+      "endLine": 3398
     },
     {
       "id": "symbol:src/renderer/components/TileBoard.tsx#TileBoardClientRect",
@@ -69422,8 +70189,8 @@
       "name": "getFocusedTileLiveLabel",
       "kind": "value",
       "file": "src/renderer/components/tileBoardDomAccessibility.ts",
-      "line": 352,
-      "endLine": 435
+      "line": 372,
+      "endLine": 455
     },
     {
       "id": "symbol:src/renderer/components/tileBoardDomAccessibility.ts#getPickableTileIds",
@@ -69487,7 +70254,7 @@
       "kind": "value",
       "file": "src/renderer/components/tileBoardDomAccessibility.ts",
       "line": 314,
-      "endLine": 350
+      "endLine": 370
     },
     {
       "id": "symbol:src/renderer/components/tileBoardDomSurfaceModel.ts#buildTileBoardDomSurfaceModel",
@@ -70478,8 +71245,8 @@
       "name": "TileBoardReadabilityMarkers",
       "kind": "value",
       "file": "src/renderer/components/TileBoardReadabilityMarkers.tsx",
-      "line": 230,
-      "endLine": 1449
+      "line": 231,
+      "endLine": 1450
     },
     {
       "id": "symbol:src/renderer/components/tileBoardRegistry.ts#createTileBoardItemRegistry",
@@ -70546,44 +71313,52 @@
       "endLine": 27
     },
     {
+      "id": "symbol:src/renderer/components/tileBoardRimGeometry.ts#CLUMP_NEXT_DASHES",
+      "name": "CLUMP_NEXT_DASHES",
+      "kind": "value",
+      "file": "src/renderer/components/tileBoardRimGeometry.ts",
+      "line": 76,
+      "endLine": 76
+    },
+    {
       "id": "symbol:src/renderer/components/tileBoardRimGeometry.ts#getArcaneGlowRoundedRectRingGeometry",
       "name": "getArcaneGlowRoundedRectRingGeometry",
       "kind": "value",
       "file": "src/renderer/components/tileBoardRimGeometry.ts",
-      "line": 194,
-      "endLine": 199
+      "line": 237,
+      "endLine": 242
     },
     {
       "id": "symbol:src/renderer/components/tileBoardRimGeometry.ts#getCardAuraGeometry",
       "name": "getCardAuraGeometry",
       "kind": "value",
       "file": "src/renderer/components/tileBoardRimGeometry.ts",
-      "line": 188,
-      "endLine": 192
+      "line": 231,
+      "endLine": 235
     },
     {
       "id": "symbol:src/renderer/components/tileBoardRimGeometry.ts#getFocusRoundedRectRingGeometry",
       "name": "getFocusRoundedRectRingGeometry",
       "kind": "value",
       "file": "src/renderer/components/tileBoardRimGeometry.ts",
-      "line": 167,
-      "endLine": 172
+      "line": 210,
+      "endLine": 215
     },
     {
       "id": "symbol:src/renderer/components/tileBoardRimGeometry.ts#getMatchedRoundedRectRingGeometry",
       "name": "getMatchedRoundedRectRingGeometry",
       "kind": "value",
       "file": "src/renderer/components/tileBoardRimGeometry.ts",
-      "line": 174,
-      "endLine": 185
+      "line": 217,
+      "endLine": 228
     },
     {
       "id": "symbol:src/renderer/components/tileBoardRimGeometry.ts#getResolvingRoundedRectRingGeometry",
       "name": "getResolvingRoundedRectRingGeometry",
       "kind": "value",
       "file": "src/renderer/components/tileBoardRimGeometry.ts",
-      "line": 160,
-      "endLine": 165
+      "line": 203,
+      "endLine": 208
     },
     {
       "id": "symbol:src/renderer/components/tileBoardRimGeometry.ts#getSharedAnchorSquareGeometry",
@@ -70592,6 +71367,14 @@
       "file": "src/renderer/components/tileBoardRimGeometry.ts",
       "line": 53,
       "endLine": 58
+    },
+    {
+      "id": "symbol:src/renderer/components/tileBoardRimGeometry.ts#getSharedClumpNextDashedRingGeometry",
+      "name": "getSharedClumpNextDashedRingGeometry",
+      "kind": "value",
+      "file": "src/renderer/components/tileBoardRimGeometry.ts",
+      "line": 83,
+      "endLine": 101
     },
     {
       "id": "symbol:src/renderer/components/tileBoardRimGeometry.ts#getSharedCurseRingGeometry",
@@ -70622,32 +71405,40 @@
       "name": "getSharedFindableScoreGlyphGeometry",
       "kind": "value",
       "file": "src/renderer/components/tileBoardRimGeometry.ts",
-      "line": 67,
-      "endLine": 72
+      "line": 110,
+      "endLine": 115
+    },
+    {
+      "id": "symbol:src/renderer/components/tileBoardRimGeometry.ts#getSharedFindableShardDiamondGeometry",
+      "name": "getSharedFindableShardDiamondGeometry",
+      "kind": "value",
+      "file": "src/renderer/components/tileBoardRimGeometry.ts",
+      "line": 68,
+      "endLine": 73
     },
     {
       "id": "symbol:src/renderer/components/tileBoardRimGeometry.ts#getSharedFindableShardGlyphGeometry",
       "name": "getSharedFindableShardGlyphGeometry",
       "kind": "value",
       "file": "src/renderer/components/tileBoardRimGeometry.ts",
-      "line": 60,
-      "endLine": 65
+      "line": 103,
+      "endLine": 108
     },
     {
       "id": "symbol:src/renderer/components/tileBoardRimGeometry.ts#getSharedFocusRingGeometry",
       "name": "getSharedFocusRingGeometry",
       "kind": "value",
       "file": "src/renderer/components/tileBoardRimGeometry.ts",
-      "line": 214,
-      "endLine": 221
+      "line": 257,
+      "endLine": 264
     },
     {
       "id": "symbol:src/renderer/components/tileBoardRimGeometry.ts#getSharedResolvingCrispRingGeometry",
       "name": "getSharedResolvingCrispRingGeometry",
       "kind": "value",
       "file": "src/renderer/components/tileBoardRimGeometry.ts",
-      "line": 205,
-      "endLine": 212
+      "line": 248,
+      "endLine": 255
     },
     {
       "id": "symbol:src/renderer/components/tileBoardRimGeometry.ts#getSharedWardTriangleGeometry",
@@ -71854,8 +72645,8 @@
       "name": "clearTileTextureCachesForDebug",
       "kind": "value",
       "file": "src/renderer/components/tileTextures.ts",
-      "line": 1766,
-      "endLine": 1774
+      "line": 1774,
+      "endLine": 1782
     },
     {
       "id": "symbol:src/renderer/components/tileTextures.ts#CubeFace",
@@ -71886,8 +72677,8 @@
       "name": "forceIllustrationOverlayCacheVersionForTest",
       "kind": "value",
       "file": "src/renderer/components/tileTextures.ts",
-      "line": 1778,
-      "endLine": 1780
+      "line": 1786,
+      "endLine": 1788
     },
     {
       "id": "symbol:src/renderer/components/tileTextures.ts#formatTileFaceOverlayRegressionLogLine",
@@ -71902,8 +72693,8 @@
       "name": "getCachedTileTextureKeysForDebug",
       "kind": "value",
       "file": "src/renderer/components/tileTextures.ts",
-      "line": 1776,
-      "endLine": 1776
+      "line": 1784,
+      "endLine": 1784
     },
     {
       "id": "symbol:src/renderer/components/tileTextures.ts#getCardBackGlowTexture",
@@ -71950,8 +72741,8 @@
       "name": "getCardFaceStaticTexture",
       "kind": "value",
       "file": "src/renderer/components/tileTextures.ts",
-      "line": 1715,
-      "endLine": 1732
+      "line": 1723,
+      "endLine": 1740
     },
     {
       "id": "symbol:src/renderer/components/tileTextures.ts#getCardPanelDisplacementTexture",
@@ -71974,24 +72765,24 @@
       "name": "getIllustrationPipelineDebugState",
       "kind": "value",
       "file": "src/renderer/components/tileTextures.ts",
-      "line": 1782,
-      "endLine": 1790
+      "line": 1790,
+      "endLine": 1798
     },
     {
       "id": "symbol:src/renderer/components/tileTextures.ts#getOverlayPrewarmDebugState",
       "name": "getOverlayPrewarmDebugState",
       "kind": "value",
       "file": "src/renderer/components/tileTextures.ts",
-      "line": 1761,
-      "endLine": 1764
+      "line": 1769,
+      "endLine": 1772
     },
     {
       "id": "symbol:src/renderer/components/tileTextures.ts#getOverlayTextureCacheDebugState",
       "name": "getOverlayTextureCacheDebugState",
       "kind": "value",
       "file": "src/renderer/components/tileTextures.ts",
-      "line": 1746,
-      "endLine": 1759
+      "line": 1754,
+      "endLine": 1767
     },
     {
       "id": "symbol:src/renderer/components/tileTextures.ts#getTileFaceOverlayRegressionStamp",
@@ -72055,7 +72846,7 @@
       "kind": "value",
       "file": "src/renderer/components/tileTextures.ts",
       "line": 1582,
-      "endLine": 1603
+      "endLine": 1611
     },
     {
       "id": "symbol:src/renderer/components/tileTextures.ts#preloadTileTextureImages",
@@ -72078,8 +72869,8 @@
       "name": "resetDemandDrivenOverlayPrewarmForTest",
       "kind": "value",
       "file": "src/renderer/components/tileTextures.ts",
-      "line": 1709,
-      "endLine": 1713
+      "line": 1717,
+      "endLine": 1721
     },
     {
       "id": "symbol:src/renderer/components/tileTextures.ts#retainTileTextureWorkingSet",
@@ -72094,8 +72885,8 @@
       "name": "runDemandDrivenTileFaceOverlayPrewarmSession",
       "kind": "value",
       "file": "src/renderer/components/tileTextures.ts",
-      "line": 1668,
-      "endLine": 1706
+      "line": 1676,
+      "endLine": 1714
     },
     {
       "id": "symbol:src/renderer/components/tileTextures.ts#setCurrentTileFaceHeight",
@@ -72118,8 +72909,8 @@
       "name": "subscribeTextureImageUpdates",
       "kind": "value",
       "file": "src/renderer/components/tileTextures.ts",
-      "line": 1738,
-      "endLine": 1744
+      "line": 1746,
+      "endLine": 1752
     },
     {
       "id": "symbol:src/renderer/components/tileTextures.ts#TILE_TEXTURE_IMAGE_IDS",
@@ -74174,16 +74965,16 @@
       "name": "desktopClient",
       "kind": "value",
       "file": "src/renderer/desktop-client.ts",
-      "line": 203,
-      "endLine": 203
+      "line": 207,
+      "endLine": 207
     },
     {
       "id": "symbol:src/renderer/desktop-client.ts#hasDesktopBridge",
       "name": "hasDesktopBridge",
       "kind": "value",
       "file": "src/renderer/desktop-client.ts",
-      "line": 209,
-      "endLine": 209
+      "line": 213,
+      "endLine": 213
     },
     {
       "id": "symbol:src/renderer/desktop-client.ts#UNREADABLE_SAVE_KEY_PREFIX",
@@ -74312,6 +75103,22 @@
       "file": "src/renderer/dev/legacy/tileStepLegacy.ts",
       "line": 5,
       "endLine": 14
+    },
+    {
+      "id": "symbol:src/renderer/dev/perfSeam.ts#installPerfSeam",
+      "name": "installPerfSeam",
+      "kind": "value",
+      "file": "src/renderer/dev/perfSeam.ts",
+      "line": 25,
+      "endLine": 58
+    },
+    {
+      "id": "symbol:src/renderer/dev/perfSeam.ts#perfRunAtLevel",
+      "name": "perfRunAtLevel",
+      "kind": "value",
+      "file": "src/renderer/dev/perfSeam.ts",
+      "line": 18,
+      "endLine": 23
     },
     {
       "id": "symbol:src/renderer/dev/TestHall.tsx#default",
@@ -76686,56 +77493,72 @@
       "name": "createSaveHealthSnapshot",
       "kind": "value",
       "file": "src/renderer/store/persistBridge.ts",
-      "line": 46,
-      "endLine": 61
+      "line": 67,
+      "endLine": 82
     },
     {
       "id": "symbol:src/renderer/store/persistBridge.ts#getSaveHealthSnapshot",
       "name": "getSaveHealthSnapshot",
       "kind": "value",
       "file": "src/renderer/store/persistBridge.ts",
-      "line": 63,
-      "endLine": 64
+      "line": 84,
+      "endLine": 85
+    },
+    {
+      "id": "symbol:src/renderer/store/persistBridge.ts#noteSaveRevision",
+      "name": "noteSaveRevision",
+      "kind": "value",
+      "file": "src/renderer/store/persistBridge.ts",
+      "line": 12,
+      "endLine": 14
     },
     {
       "id": "symbol:src/renderer/store/persistBridge.ts#persistenceNoticeForConsecutiveFailures",
       "name": "persistenceNoticeForConsecutiveFailures",
       "kind": "value",
       "file": "src/renderer/store/persistBridge.ts",
-      "line": 107,
-      "endLine": 108
+      "line": 130,
+      "endLine": 131
     },
     {
       "id": "symbol:src/renderer/store/persistBridge.ts#persistSaveData",
       "name": "persistSaveData",
       "kind": "value",
       "file": "src/renderer/store/persistBridge.ts",
-      "line": 73,
-      "endLine": 88
+      "line": 94,
+      "endLine": 110
     },
     {
       "id": "symbol:src/renderer/store/persistBridge.ts#persistSaveSettings",
       "name": "persistSaveSettings",
       "kind": "value",
       "file": "src/renderer/store/persistBridge.ts",
-      "line": 90,
-      "endLine": 105
+      "line": 112,
+      "endLine": 128
     },
     {
       "id": "symbol:src/renderer/store/persistBridge.ts#registerPersistenceWriteFailureHandler",
       "name": "registerPersistenceWriteFailureHandler",
       "kind": "value",
       "file": "src/renderer/store/persistBridge.ts",
-      "line": 24,
-      "endLine": 26
+      "line": 45,
+      "endLine": 47
+    },
+    {
+      "id": "symbol:src/renderer/store/persistBridge.ts#registerSaveWrittenHandler",
+      "name": "registerSaveWrittenHandler",
+      "kind": "value",
+      "file": "src/renderer/store/persistBridge.ts",
+      "line": 17,
+      "endLine": 19
     },
     {
       "id": "symbol:src/renderer/store/persistBridge.ts#saveHealthCopyForSnapshot",
       "name": "saveHealthCopyForSnapshot",
       "kind": "value",
       "file": "src/renderer/store/persistBridge.ts",
-      "line": 66,
-      "endLine": 71
+      "line": 87,
+      "endLine": 92
     },
     {
       "id": "symbol:src/renderer/store/playingTilePressResultApplier.ts#applyPlayingTilePressSurfaceResult",
@@ -77218,6 +78041,62 @@
       "endLine": 8
     },
     {
+      "id": "symbol:src/renderer/store/saveFileWatch.ts#createSaveFileWatch",
+      "name": "createSaveFileWatch",
+      "kind": "value",
+      "file": "src/renderer/store/saveFileWatch.ts",
+      "line": 46,
+      "endLine": 70
+    },
+    {
+      "id": "symbol:src/renderer/store/saveFileWatch.ts#normalizeSaveFileCheck",
+      "name": "normalizeSaveFileCheck",
+      "kind": "value",
+      "file": "src/renderer/store/saveFileWatch.ts",
+      "line": 25,
+      "endLine": 35
+    },
+    {
+      "id": "symbol:src/renderer/store/saveFileWatch.ts#SAVE_FILE_CHECK_INTERVAL_MS",
+      "name": "SAVE_FILE_CHECK_INTERVAL_MS",
+      "kind": "value",
+      "file": "src/renderer/store/saveFileWatch.ts",
+      "line": 13,
+      "endLine": 13
+    },
+    {
+      "id": "symbol:src/renderer/store/saveFileWatch.ts#SAVE_RELOADED_NOTICE",
+      "name": "SAVE_RELOADED_NOTICE",
+      "kind": "value",
+      "file": "src/renderer/store/saveFileWatch.ts",
+      "line": 15,
+      "endLine": 17
+    },
+    {
+      "id": "symbol:src/renderer/store/saveFileWatch.ts#SaveFileCheckOutcome",
+      "name": "SaveFileCheckOutcome",
+      "kind": "type",
+      "file": "src/renderer/store/saveFileWatch.ts",
+      "line": 19,
+      "endLine": 22
+    },
+    {
+      "id": "symbol:src/renderer/store/saveFileWatch.ts#SaveFileWatchDeps",
+      "name": "SaveFileWatchDeps",
+      "kind": "interface",
+      "file": "src/renderer/store/saveFileWatch.ts",
+      "line": 37,
+      "endLine": 44
+    },
+    {
+      "id": "symbol:src/renderer/store/saveFileWatch.ts#startSaveFileWatch",
+      "name": "startSaveFileWatch",
+      "kind": "value",
+      "file": "src/renderer/store/saveFileWatch.ts",
+      "line": 73,
+      "endLine": 86
+    },
+    {
       "id": "symbol:src/renderer/store/savePreferenceExecutor.ts#executeMemoryHelpNoteDismiss",
       "name": "executeMemoryHelpNoteDismiss",
       "kind": "value",
@@ -77526,24 +78405,24 @@
       "name": "installRunPutDownTriggers",
       "kind": "value",
       "file": "src/renderer/store/useAppStore.ts",
-      "line": 1198,
-      "endLine": 1210
+      "line": 1221,
+      "endLine": 1233
     },
     {
       "id": "symbol:src/renderer/store/useAppStore.ts#putTheRunDown",
       "name": "putTheRunDown",
       "kind": "value",
       "file": "src/renderer/store/useAppStore.ts",
-      "line": 1176,
-      "endLine": 1189
+      "line": 1199,
+      "endLine": 1212
     },
     {
       "id": "symbol:src/renderer/store/useAppStore.ts#useAppStore",
       "name": "useAppStore",
       "kind": "value",
       "file": "src/renderer/store/useAppStore.ts",
-      "line": 315,
-      "endLine": 1111
+      "line": 319,
+      "endLine": 1115
     },
     {
       "id": "symbol:src/renderer/styles/theme.ts#applyHighContrastToDocument",
@@ -82238,8 +83117,8 @@
       "name": "DesktopApi",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1711,
-      "endLine": 1764
+      "line": 1721,
+      "endLine": 1780
     },
     {
       "id": "symbol:src/shared/contracts.ts#DisplayMode",
@@ -82798,8 +83677,8 @@
       "name": "RunImageSaveResult",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 1767,
-      "endLine": 1767
+      "line": 1783,
+      "endLine": 1783
     },
     {
       "id": "symbol:src/shared/contracts.ts#RunState",
@@ -82848,6 +83727,14 @@
       "file": "src/shared/contracts.ts",
       "line": 1554,
       "endLine": 1580
+    },
+    {
+      "id": "symbol:src/shared/contracts.ts#SaveFileCheckResult",
+      "name": "SaveFileCheckResult",
+      "kind": "type",
+      "file": "src/shared/contracts.ts",
+      "line": 1717,
+      "endLine": 1719
     },
     {
       "id": "symbol:src/shared/contracts.ts#SCHOLAR_STYLE_FLOOR_BONUS_SCORE",
@@ -88302,8 +89189,8 @@
       "name": "DESKTOP_IPC_CHANNELS",
       "kind": "value",
       "file": "src/shared/ipc-channels.ts",
-      "line": 29,
-      "endLine": 48
+      "line": 30,
+      "endLine": 50
     },
     {
       "id": "symbol:src/shared/ipc-channels.ts#IPC_CHANNELS",
@@ -88311,15 +89198,15 @@
       "kind": "value",
       "file": "src/shared/ipc-channels.ts",
       "line": 7,
-      "endLine": 26
+      "endLine": 27
     },
     {
       "id": "symbol:src/shared/ipc-channels.ts#IPC_CHANNELS_LEGACY_DESKTOP",
       "name": "IPC_CHANNELS_LEGACY_DESKTOP",
       "kind": "value",
       "file": "src/shared/ipc-channels.ts",
-      "line": 51,
-      "endLine": 70
+      "line": 53,
+      "endLine": 73
     },
     {
       "id": "symbol:src/shared/keeper-rules.ts#applyKeeperTurn",
@@ -96670,8 +97557,8 @@
       "name": "DOMINANT_MEDIAN_FLOOR",
       "kind": "value",
       "file": "src/shared/run-soak.ts",
-      "line": 476,
-      "endLine": 476
+      "line": 478,
+      "endLine": 478
     },
     {
       "id": "symbol:src/shared/run-soak.ts#evolvingSoakPlayer",
@@ -96686,16 +97573,16 @@
       "name": "flagRelicValues",
       "kind": "value",
       "file": "src/shared/run-soak.ts",
-      "line": 478,
-      "endLine": 488
+      "line": 480,
+      "endLine": 490
     },
     {
       "id": "symbol:src/shared/run-soak.ts#fuseCordOpening",
       "name": "fuseCordOpening",
       "kind": "value",
       "file": "src/shared/run-soak.ts",
-      "line": 1683,
-      "endLine": 1693
+      "line": 1685,
+      "endLine": 1695
     },
     {
       "id": "symbol:src/shared/run-soak.ts#INFORMED_SOAK_PLAYERS",
@@ -96726,32 +97613,32 @@
       "name": "SOAK_GOLD_SOURCES",
       "kind": "value",
       "file": "src/shared/run-soak.ts",
-      "line": 582,
-      "endLine": 582
+      "line": 584,
+      "endLine": 584
     },
     {
       "id": "symbol:src/shared/run-soak.ts#SOAK_INVARIANTS",
       "name": "SOAK_INVARIANTS",
       "kind": "value",
       "file": "src/shared/run-soak.ts",
-      "line": 898,
-      "endLine": 1671
+      "line": 900,
+      "endLine": 1673
     },
     {
       "id": "symbol:src/shared/run-soak.ts#SOAK_PAYBACK_KIND",
       "name": "SOAK_PAYBACK_KIND",
       "kind": "value",
       "file": "src/shared/run-soak.ts",
-      "line": 426,
-      "endLine": 433
+      "line": 428,
+      "endLine": 435
     },
     {
       "id": "symbol:src/shared/run-soak.ts#SOAK_PAYBACK_KIND_FROM_110",
       "name": "SOAK_PAYBACK_KIND_FROM_110",
       "kind": "value",
       "file": "src/shared/run-soak.ts",
-      "line": 438,
-      "endLine": 438
+      "line": 440,
+      "endLine": 440
     },
     {
       "id": "symbol:src/shared/run-soak.ts#SOAK_PLAYERS",
@@ -96774,8 +97661,8 @@
       "name": "soakActOf",
       "kind": "value",
       "file": "src/shared/run-soak.ts",
-      "line": 491,
-      "endLine": 492
+      "line": 493,
+      "endLine": 494
     },
     {
       "id": "symbol:src/shared/run-soak.ts#soakArmChooses",
@@ -96790,16 +97677,16 @@
       "name": "SoakCheck",
       "kind": "type",
       "file": "src/shared/run-soak.ts",
-      "line": 847,
-      "endLine": 847
+      "line": 849,
+      "endLine": 849
     },
     {
       "id": "symbol:src/shared/run-soak.ts#SoakGoldSource",
       "name": "SoakGoldSource",
       "kind": "type",
       "file": "src/shared/run-soak.ts",
-      "line": 581,
-      "endLine": 581
+      "line": 583,
+      "endLine": 583
     },
     {
       "id": "symbol:src/shared/run-soak.ts#soakInscription",
@@ -96822,24 +97709,24 @@
       "name": "SoakMemoryReport",
       "kind": "interface",
       "file": "src/shared/run-soak.ts",
-      "line": 639,
-      "endLine": 657
+      "line": 641,
+      "endLine": 659
     },
     {
       "id": "symbol:src/shared/run-soak.ts#soakPaybackKind",
       "name": "soakPaybackKind",
       "kind": "value",
       "file": "src/shared/run-soak.ts",
-      "line": 439,
-      "endLine": 440
+      "line": 441,
+      "endLine": 442
     },
     {
       "id": "symbol:src/shared/run-soak.ts#SoakPaybackKind",
       "name": "SoakPaybackKind",
       "kind": "type",
       "file": "src/shared/run-soak.ts",
-      "line": 425,
-      "endLine": 425
+      "line": 427,
+      "endLine": 427
     },
     {
       "id": "symbol:src/shared/run-soak.ts#SoakPlayer",
@@ -96870,48 +97757,48 @@
       "name": "soakRelicMeasure",
       "kind": "value",
       "file": "src/shared/run-soak.ts",
-      "line": 448,
-      "endLine": 451
+      "line": 450,
+      "endLine": 453
     },
     {
       "id": "symbol:src/shared/run-soak.ts#SoakRelicMeasure",
       "name": "SoakRelicMeasure",
       "kind": "type",
       "file": "src/shared/run-soak.ts",
-      "line": 447,
-      "endLine": 447
+      "line": 449,
+      "endLine": 449
     },
     {
       "id": "symbol:src/shared/run-soak.ts#SoakRelicRecord",
       "name": "SoakRelicRecord",
       "kind": "interface",
       "file": "src/shared/run-soak.ts",
-      "line": 613,
-      "endLine": 636
+      "line": 615,
+      "endLine": 638
     },
     {
       "id": "symbol:src/shared/run-soak.ts#SoakRelicValue",
       "name": "SoakRelicValue",
       "kind": "interface",
       "file": "src/shared/run-soak.ts",
-      "line": 454,
-      "endLine": 464
+      "line": 456,
+      "endLine": 466
     },
     {
       "id": "symbol:src/shared/run-soak.ts#soakRun",
       "name": "soakRun",
       "kind": "value",
       "file": "src/shared/run-soak.ts",
-      "line": 1706,
-      "endLine": 2785
+      "line": 1708,
+      "endLine": 2792
     },
     {
       "id": "symbol:src/shared/run-soak.ts#SoakRunReport",
       "name": "SoakRunReport",
       "kind": "interface",
       "file": "src/shared/run-soak.ts",
-      "line": 668,
-      "endLine": 844
+      "line": 670,
+      "endLine": 846
     },
     {
       "id": "symbol:src/shared/run-soak.ts#soakStartingKit",
@@ -96926,16 +97813,16 @@
       "name": "SoakStopChoiceTally",
       "kind": "interface",
       "file": "src/shared/run-soak.ts",
-      "line": 864,
-      "endLine": 889
+      "line": 866,
+      "endLine": 891
     },
     {
       "id": "symbol:src/shared/run-soak.ts#SoakStopRecord",
       "name": "SoakStopRecord",
       "kind": "interface",
       "file": "src/shared/run-soak.ts",
-      "line": 585,
-      "endLine": 610
+      "line": 587,
+      "endLine": 612
     },
     {
       "id": "symbol:src/shared/run-soak.ts#SoakStoreArm",
@@ -96958,8 +97845,8 @@
       "name": "SoakViolation",
       "kind": "interface",
       "file": "src/shared/run-soak.ts",
-      "line": 659,
-      "endLine": 666
+      "line": 661,
+      "endLine": 668
     },
     {
       "id": "symbol:src/shared/run-soak.ts#storeRelicPool",
@@ -96967,15 +97854,15 @@
       "kind": "value",
       "file": "src/shared/run-soak.ts",
       "line": 405,
-      "endLine": 410
+      "endLine": 412
     },
     {
       "id": "symbol:src/shared/run-soak.ts#USELESS_GAIN",
       "name": "USELESS_GAIN",
       "kind": "value",
       "file": "src/shared/run-soak.ts",
-      "line": 477,
-      "endLine": 477
+      "line": 479,
+      "endLine": 479
     },
     {
       "id": "symbol:src/shared/run-store-rules.ts#buyStoreItem",
@@ -99542,24 +100429,32 @@
       "name": "canSetAsideRelic",
       "kind": "value",
       "file": "src/shared/stop-choice-rules.ts",
-      "line": 309,
-      "endLine": 309
+      "line": 354,
+      "endLine": 354
     },
     {
       "id": "symbol:src/shared/stop-choice-rules.ts#drawStopShelf",
       "name": "drawStopShelf",
       "kind": "value",
       "file": "src/shared/stop-choice-rules.ts",
-      "line": 233,
-      "endLine": 233
+      "line": 270,
+      "endLine": 270
     },
     {
       "id": "symbol:src/shared/stop-choice-rules.ts#drawStopShelfRanked",
       "name": "drawStopShelfRanked",
       "kind": "value",
       "file": "src/shared/stop-choice-rules.ts",
-      "line": 254,
-      "endLine": 291
+      "line": 291,
+      "endLine": 336
+    },
+    {
+      "id": "symbol:src/shared/stop-choice-rules.ts#noteStopShelfSeen",
+      "name": "noteStopShelfSeen",
+      "kind": "value",
+      "file": "src/shared/stop-choice-rules.ts",
+      "line": 233,
+      "endLine": 235
     },
     {
       "id": "symbol:src/shared/stop-choice-rules.ts#RARITY_WEIGHTS_BY_ACT",
@@ -99622,8 +100517,8 @@
       "name": "relicSellValue",
       "kind": "value",
       "file": "src/shared/stop-choice-rules.ts",
-      "line": 306,
-      "endLine": 306
+      "line": 351,
+      "endLine": 351
     },
     {
       "id": "symbol:src/shared/stop-choice-rules.ts#RelicTag",
@@ -99632,6 +100527,14 @@
       "file": "src/shared/stop-choice-rules.ts",
       "line": 134,
       "endLine": 134
+    },
+    {
+      "id": "symbol:src/shared/stop-choice-rules.ts#resetStopShelfSeen",
+      "name": "resetStopShelfSeen",
+      "kind": "value",
+      "file": "src/shared/stop-choice-rules.ts",
+      "line": 238,
+      "endLine": 238
     },
     {
       "id": "symbol:src/shared/stop-choice-rules.ts#STOP_CHOICE_FROM",
@@ -99646,16 +100549,24 @@
       "name": "STOP_REROLL_BASE",
       "kind": "value",
       "file": "src/shared/stop-choice-rules.ts",
-      "line": 298,
-      "endLine": 298
+      "line": 343,
+      "endLine": 343
     },
     {
       "id": "symbol:src/shared/stop-choice-rules.ts#STOP_REROLL_STEP",
       "name": "STOP_REROLL_STEP",
       "kind": "value",
       "file": "src/shared/stop-choice-rules.ts",
-      "line": 299,
-      "endLine": 299
+      "line": 344,
+      "endLine": 344
+    },
+    {
+      "id": "symbol:src/shared/stop-choice-rules.ts#STOP_SHELF_EXPERIMENT",
+      "name": "STOP_SHELF_EXPERIMENT",
+      "kind": "value",
+      "file": "src/shared/stop-choice-rules.ts",
+      "line": 215,
+      "endLine": 215
     },
     {
       "id": "symbol:src/shared/stop-choice-rules.ts#STOP_SHELF_RELICS",
@@ -99670,8 +100581,8 @@
       "name": "stopActForLevel",
       "kind": "value",
       "file": "src/shared/stop-choice-rules.ts",
-      "line": 204,
-      "endLine": 207
+      "line": 241,
+      "endLine": 244
     },
     {
       "id": "symbol:src/shared/stop-choice-rules.ts#stopChoice",
@@ -99686,24 +100597,32 @@
       "name": "stopRerollPrice",
       "kind": "value",
       "file": "src/shared/stop-choice-rules.ts",
-      "line": 302,
-      "endLine": 303
+      "line": 347,
+      "endLine": 348
     },
     {
       "id": "symbol:src/shared/stop-choice-rules.ts#StopShelfDraw",
       "name": "StopShelfDraw",
       "kind": "interface",
       "file": "src/shared/stop-choice-rules.ts",
-      "line": 235,
-      "endLine": 251
+      "line": 272,
+      "endLine": 288
     },
     {
       "id": "symbol:src/shared/stop-choice-rules.ts#stopShelfRng",
       "name": "stopShelfRng",
       "kind": "value",
       "file": "src/shared/stop-choice-rules.ts",
-      "line": 294,
-      "endLine": 295
+      "line": 339,
+      "endLine": 340
+    },
+    {
+      "id": "symbol:src/shared/stop-choice-rules.ts#withStopShelfExperiment",
+      "name": "withStopShelfExperiment",
+      "kind": "value",
+      "file": "src/shared/stop-choice-rules.ts",
+      "line": 218,
+      "endLine": 230
     },
     {
       "id": "symbol:src/shared/stop-choice-rules.ts#worksWithHeld",
@@ -106523,7 +107442,7 @@
         },
         {
           "path": "src/renderer/components/GameOverScreen.tsx",
-          "line": 21
+          "line": 22
         }
       ],
       "tests": [
@@ -106924,7 +107843,7 @@
         },
         {
           "path": "src/main/persistence.ts",
-          "line": 16
+          "line": 18
         }
       ],
       "tests": [
@@ -107879,7 +108798,7 @@
         },
         {
           "path": "src/renderer/components/GameOverScreen.tsx",
-          "line": 38
+          "line": 39
         }
       ],
       "tests": [
@@ -112147,6 +113066,12 @@
       "kind": "exports"
     },
     {
+      "id": "exports:src/main/persistence.ts->symbol:src/main/persistence.ts#BROKEN_SAVE_SETTLE_MS",
+      "source": "file:src/main/persistence.ts",
+      "target": "symbol:src/main/persistence.ts#BROKEN_SAVE_SETTLE_MS",
+      "kind": "exports"
+    },
+    {
       "id": "exports:src/main/persistence.ts->symbol:src/main/persistence.ts#PersistenceService",
       "source": "file:src/main/persistence.ts",
       "target": "symbol:src/main/persistence.ts#PersistenceService",
@@ -112189,15 +113114,45 @@
       "kind": "exports"
     },
     {
+      "id": "exports:src/main/save-file-guard.ts->symbol:src/main/save-file-guard.ts#nodeSaveFileGuardFileSystem",
+      "source": "file:src/main/save-file-guard.ts",
+      "target": "symbol:src/main/save-file-guard.ts#nodeSaveFileGuardFileSystem",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/main/save-file-guard.ts->symbol:src/main/save-file-guard.ts#REPLACED_MARKER",
+      "source": "file:src/main/save-file-guard.ts",
+      "target": "symbol:src/main/save-file-guard.ts#REPLACED_MARKER",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/main/save-file-guard.ts->symbol:src/main/save-file-guard.ts#SaveFileGuard",
+      "source": "file:src/main/save-file-guard.ts",
+      "target": "symbol:src/main/save-file-guard.ts#SaveFileGuard",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/main/save-file-guard.ts->symbol:src/main/save-file-guard.ts#SaveFileGuardFileSystem",
+      "source": "file:src/main/save-file-guard.ts",
+      "target": "symbol:src/main/save-file-guard.ts#SaveFileGuardFileSystem",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/main/save-file-guard.ts->symbol:src/main/save-file-guard.ts#SaveFileState",
+      "source": "file:src/main/save-file-guard.ts",
+      "target": "symbol:src/main/save-file-guard.ts#SaveFileState",
+      "kind": "exports"
+    },
+    {
       "id": "exports:src/main/save-recovery-fs.ts->symbol:src/main/save-recovery-fs.ts#nodeSaveRecoveryFileSystem",
       "source": "file:src/main/save-recovery-fs.ts",
       "target": "symbol:src/main/save-recovery-fs.ts#nodeSaveRecoveryFileSystem",
       "kind": "exports"
     },
     {
-      "id": "exports:src/main/save-recovery.ts->symbol:src/main/save-recovery.ts#isQuarantinedSaveName",
+      "id": "exports:src/main/save-recovery.ts->symbol:src/main/save-recovery.ts#isSidecarName",
       "source": "file:src/main/save-recovery.ts",
-      "target": "symbol:src/main/save-recovery.ts#isQuarantinedSaveName",
+      "target": "symbol:src/main/save-recovery.ts#isSidecarName",
       "kind": "exports"
     },
     {
@@ -112234,6 +113189,12 @@
       "id": "exports:src/main/save-recovery.ts->symbol:src/main/save-recovery.ts#SaveRecoveryResult",
       "source": "file:src/main/save-recovery.ts",
       "target": "symbol:src/main/save-recovery.ts#SaveRecoveryResult",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/main/save-recovery.ts->symbol:src/main/save-recovery.ts#sidecarFileName",
+      "source": "file:src/main/save-recovery.ts",
+      "target": "symbol:src/main/save-recovery.ts#sidecarFileName",
       "kind": "exports"
     },
     {
@@ -114028,6 +114989,18 @@
       "id": "exports:src/renderer/assets/preloadStartupAssets.ts->symbol:src/renderer/assets/preloadStartupAssets.ts#warmModePosterRasterImagesInBackground",
       "source": "file:src/renderer/assets/preloadStartupAssets.ts",
       "target": "symbol:src/renderer/assets/preloadStartupAssets.ts#warmModePosterRasterImagesInBackground",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/assets/ui/achievements/achievementArt.ts->symbol:src/renderer/assets/ui/achievements/achievementArt.ts#achievementArtUrl",
+      "source": "file:src/renderer/assets/ui/achievements/achievementArt.ts",
+      "target": "symbol:src/renderer/assets/ui/achievements/achievementArt.ts#achievementArtUrl",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/assets/ui/achievements/achievementArt.ts->symbol:src/renderer/assets/ui/achievements/achievementArt.ts#warmAchievementArt",
+      "source": "file:src/renderer/assets/ui/achievements/achievementArt.ts",
+      "target": "symbol:src/renderer/assets/ui/achievements/achievementArt.ts#warmAchievementArt",
       "kind": "exports"
     },
     {
@@ -116965,15 +117938,33 @@
       "kind": "exports"
     },
     {
+      "id": "exports:src/renderer/components/findableMarkerColor.ts->symbol:src/renderer/components/findableMarkerColor.ts#FINDABLE_MARK_SHAPE",
+      "source": "file:src/renderer/components/findableMarkerColor.ts",
+      "target": "symbol:src/renderer/components/findableMarkerColor.ts#FINDABLE_MARK_SHAPE",
+      "kind": "exports"
+    },
+    {
       "id": "exports:src/renderer/components/findableMarkerColor.ts->symbol:src/renderer/components/findableMarkerColor.ts#FINDABLE_MARKER_COLOR",
       "source": "file:src/renderer/components/findableMarkerColor.ts",
       "target": "symbol:src/renderer/components/findableMarkerColor.ts#FINDABLE_MARKER_COLOR",
       "kind": "exports"
     },
     {
+      "id": "exports:src/renderer/components/findableMarkerColor.ts->symbol:src/renderer/components/findableMarkerColor.ts#FindableMarkShape",
+      "source": "file:src/renderer/components/findableMarkerColor.ts",
+      "target": "symbol:src/renderer/components/findableMarkerColor.ts#FindableMarkShape",
+      "kind": "exports"
+    },
+    {
       "id": "exports:src/renderer/components/findableMarkerColor.ts->symbol:src/renderer/components/findableMarkerColor.ts#findableWearsRing",
       "source": "file:src/renderer/components/findableMarkerColor.ts",
       "target": "symbol:src/renderer/components/findableMarkerColor.ts#findableWearsRing",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/components/findableMarkerColor.ts->symbol:src/renderer/components/findableMarkerColor.ts#traceFindableMarkPath",
+      "source": "file:src/renderer/components/findableMarkerColor.ts",
+      "target": "symbol:src/renderer/components/findableMarkerColor.ts#traceFindableMarkPath",
       "kind": "exports"
     },
     {
@@ -121309,6 +122300,12 @@
       "kind": "exports"
     },
     {
+      "id": "exports:src/renderer/components/tileBoardRimGeometry.ts->symbol:src/renderer/components/tileBoardRimGeometry.ts#CLUMP_NEXT_DASHES",
+      "source": "file:src/renderer/components/tileBoardRimGeometry.ts",
+      "target": "symbol:src/renderer/components/tileBoardRimGeometry.ts#CLUMP_NEXT_DASHES",
+      "kind": "exports"
+    },
+    {
       "id": "exports:src/renderer/components/tileBoardRimGeometry.ts->symbol:src/renderer/components/tileBoardRimGeometry.ts#getArcaneGlowRoundedRectRingGeometry",
       "source": "file:src/renderer/components/tileBoardRimGeometry.ts",
       "target": "symbol:src/renderer/components/tileBoardRimGeometry.ts#getArcaneGlowRoundedRectRingGeometry",
@@ -121345,6 +122342,12 @@
       "kind": "exports"
     },
     {
+      "id": "exports:src/renderer/components/tileBoardRimGeometry.ts->symbol:src/renderer/components/tileBoardRimGeometry.ts#getSharedClumpNextDashedRingGeometry",
+      "source": "file:src/renderer/components/tileBoardRimGeometry.ts",
+      "target": "symbol:src/renderer/components/tileBoardRimGeometry.ts#getSharedClumpNextDashedRingGeometry",
+      "kind": "exports"
+    },
+    {
       "id": "exports:src/renderer/components/tileBoardRimGeometry.ts->symbol:src/renderer/components/tileBoardRimGeometry.ts#getSharedCurseRingGeometry",
       "source": "file:src/renderer/components/tileBoardRimGeometry.ts",
       "target": "symbol:src/renderer/components/tileBoardRimGeometry.ts#getSharedCurseRingGeometry",
@@ -121366,6 +122369,12 @@
       "id": "exports:src/renderer/components/tileBoardRimGeometry.ts->symbol:src/renderer/components/tileBoardRimGeometry.ts#getSharedFindableScoreGlyphGeometry",
       "source": "file:src/renderer/components/tileBoardRimGeometry.ts",
       "target": "symbol:src/renderer/components/tileBoardRimGeometry.ts#getSharedFindableScoreGlyphGeometry",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/components/tileBoardRimGeometry.ts->symbol:src/renderer/components/tileBoardRimGeometry.ts#getSharedFindableShardDiamondGeometry",
+      "source": "file:src/renderer/components/tileBoardRimGeometry.ts",
+      "target": "symbol:src/renderer/components/tileBoardRimGeometry.ts#getSharedFindableShardDiamondGeometry",
       "kind": "exports"
     },
     {
@@ -124135,6 +125144,18 @@
       "kind": "exports"
     },
     {
+      "id": "exports:src/renderer/dev/perfSeam.ts->symbol:src/renderer/dev/perfSeam.ts#installPerfSeam",
+      "source": "file:src/renderer/dev/perfSeam.ts",
+      "target": "symbol:src/renderer/dev/perfSeam.ts#installPerfSeam",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/dev/perfSeam.ts->symbol:src/renderer/dev/perfSeam.ts#perfRunAtLevel",
+      "source": "file:src/renderer/dev/perfSeam.ts",
+      "target": "symbol:src/renderer/dev/perfSeam.ts#perfRunAtLevel",
+      "kind": "exports"
+    },
+    {
       "id": "exports:src/renderer/dev/TestHall.tsx->symbol:src/renderer/dev/TestHall.tsx#default",
       "source": "file:src/renderer/dev/TestHall.tsx",
       "target": "symbol:src/renderer/dev/TestHall.tsx#default",
@@ -125923,6 +126944,12 @@
       "kind": "exports"
     },
     {
+      "id": "exports:src/renderer/store/persistBridge.ts->symbol:src/renderer/store/persistBridge.ts#noteSaveRevision",
+      "source": "file:src/renderer/store/persistBridge.ts",
+      "target": "symbol:src/renderer/store/persistBridge.ts#noteSaveRevision",
+      "kind": "exports"
+    },
+    {
       "id": "exports:src/renderer/store/persistBridge.ts->symbol:src/renderer/store/persistBridge.ts#persistenceNoticeForConsecutiveFailures",
       "source": "file:src/renderer/store/persistBridge.ts",
       "target": "symbol:src/renderer/store/persistBridge.ts#persistenceNoticeForConsecutiveFailures",
@@ -125944,6 +126971,12 @@
       "id": "exports:src/renderer/store/persistBridge.ts->symbol:src/renderer/store/persistBridge.ts#registerPersistenceWriteFailureHandler",
       "source": "file:src/renderer/store/persistBridge.ts",
       "target": "symbol:src/renderer/store/persistBridge.ts#registerPersistenceWriteFailureHandler",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/store/persistBridge.ts->symbol:src/renderer/store/persistBridge.ts#registerSaveWrittenHandler",
+      "source": "file:src/renderer/store/persistBridge.ts",
+      "target": "symbol:src/renderer/store/persistBridge.ts#registerSaveWrittenHandler",
       "kind": "exports"
     },
     {
@@ -126310,6 +127343,48 @@
       "id": "exports:src/renderer/store/runTimerResumeConditions.ts->symbol:src/renderer/store/runTimerResumeConditions.ts#shouldScheduleMemorizeTimerOnResume",
       "source": "file:src/renderer/store/runTimerResumeConditions.ts",
       "target": "symbol:src/renderer/store/runTimerResumeConditions.ts#shouldScheduleMemorizeTimerOnResume",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/store/saveFileWatch.ts->symbol:src/renderer/store/saveFileWatch.ts#createSaveFileWatch",
+      "source": "file:src/renderer/store/saveFileWatch.ts",
+      "target": "symbol:src/renderer/store/saveFileWatch.ts#createSaveFileWatch",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/store/saveFileWatch.ts->symbol:src/renderer/store/saveFileWatch.ts#normalizeSaveFileCheck",
+      "source": "file:src/renderer/store/saveFileWatch.ts",
+      "target": "symbol:src/renderer/store/saveFileWatch.ts#normalizeSaveFileCheck",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/store/saveFileWatch.ts->symbol:src/renderer/store/saveFileWatch.ts#SAVE_FILE_CHECK_INTERVAL_MS",
+      "source": "file:src/renderer/store/saveFileWatch.ts",
+      "target": "symbol:src/renderer/store/saveFileWatch.ts#SAVE_FILE_CHECK_INTERVAL_MS",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/store/saveFileWatch.ts->symbol:src/renderer/store/saveFileWatch.ts#SAVE_RELOADED_NOTICE",
+      "source": "file:src/renderer/store/saveFileWatch.ts",
+      "target": "symbol:src/renderer/store/saveFileWatch.ts#SAVE_RELOADED_NOTICE",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/store/saveFileWatch.ts->symbol:src/renderer/store/saveFileWatch.ts#SaveFileCheckOutcome",
+      "source": "file:src/renderer/store/saveFileWatch.ts",
+      "target": "symbol:src/renderer/store/saveFileWatch.ts#SaveFileCheckOutcome",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/store/saveFileWatch.ts->symbol:src/renderer/store/saveFileWatch.ts#SaveFileWatchDeps",
+      "source": "file:src/renderer/store/saveFileWatch.ts",
+      "target": "symbol:src/renderer/store/saveFileWatch.ts#SaveFileWatchDeps",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/store/saveFileWatch.ts->symbol:src/renderer/store/saveFileWatch.ts#startSaveFileWatch",
+      "source": "file:src/renderer/store/saveFileWatch.ts",
+      "target": "symbol:src/renderer/store/saveFileWatch.ts#startSaveFileWatch",
       "kind": "exports"
     },
     {
@@ -130534,6 +131609,12 @@
       "id": "exports:src/shared/contracts.ts->symbol:src/shared/contracts.ts#SaveData",
       "source": "file:src/shared/contracts.ts",
       "target": "symbol:src/shared/contracts.ts#SaveData",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/contracts.ts->symbol:src/shared/contracts.ts#SaveFileCheckResult",
+      "source": "file:src/shared/contracts.ts",
+      "target": "symbol:src/shared/contracts.ts#SaveFileCheckResult",
       "kind": "exports"
     },
     {
@@ -143071,6 +144152,12 @@
       "kind": "exports"
     },
     {
+      "id": "exports:src/shared/stop-choice-rules.ts->symbol:src/shared/stop-choice-rules.ts#noteStopShelfSeen",
+      "source": "file:src/shared/stop-choice-rules.ts",
+      "target": "symbol:src/shared/stop-choice-rules.ts#noteStopShelfSeen",
+      "kind": "exports"
+    },
+    {
       "id": "exports:src/shared/stop-choice-rules.ts->symbol:src/shared/stop-choice-rules.ts#RARITY_WEIGHTS_BY_ACT",
       "source": "file:src/shared/stop-choice-rules.ts",
       "target": "symbol:src/shared/stop-choice-rules.ts#RARITY_WEIGHTS_BY_ACT",
@@ -143125,6 +144212,12 @@
       "kind": "exports"
     },
     {
+      "id": "exports:src/shared/stop-choice-rules.ts->symbol:src/shared/stop-choice-rules.ts#resetStopShelfSeen",
+      "source": "file:src/shared/stop-choice-rules.ts",
+      "target": "symbol:src/shared/stop-choice-rules.ts#resetStopShelfSeen",
+      "kind": "exports"
+    },
+    {
       "id": "exports:src/shared/stop-choice-rules.ts->symbol:src/shared/stop-choice-rules.ts#STOP_CHOICE_FROM",
       "source": "file:src/shared/stop-choice-rules.ts",
       "target": "symbol:src/shared/stop-choice-rules.ts#STOP_CHOICE_FROM",
@@ -143140,6 +144233,12 @@
       "id": "exports:src/shared/stop-choice-rules.ts->symbol:src/shared/stop-choice-rules.ts#STOP_REROLL_STEP",
       "source": "file:src/shared/stop-choice-rules.ts",
       "target": "symbol:src/shared/stop-choice-rules.ts#STOP_REROLL_STEP",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/stop-choice-rules.ts->symbol:src/shared/stop-choice-rules.ts#STOP_SHELF_EXPERIMENT",
+      "source": "file:src/shared/stop-choice-rules.ts",
+      "target": "symbol:src/shared/stop-choice-rules.ts#STOP_SHELF_EXPERIMENT",
       "kind": "exports"
     },
     {
@@ -143176,6 +144275,12 @@
       "id": "exports:src/shared/stop-choice-rules.ts->symbol:src/shared/stop-choice-rules.ts#stopShelfRng",
       "source": "file:src/shared/stop-choice-rules.ts",
       "target": "symbol:src/shared/stop-choice-rules.ts#stopShelfRng",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/stop-choice-rules.ts->symbol:src/shared/stop-choice-rules.ts#withStopShelfExperiment",
+      "source": "file:src/shared/stop-choice-rules.ts",
+      "target": "symbol:src/shared/stop-choice-rules.ts#withStopShelfExperiment",
       "kind": "exports"
     },
     {
@@ -149032,6 +150137,12 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/main/persistence.ts->src/main/save-file-guard.ts",
+      "source": "file:src/main/persistence.ts",
+      "target": "file:src/main/save-file-guard.ts",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/main/persistence.ts->src/main/save-recovery-fs.ts",
       "source": "file:src/main/persistence.ts",
       "target": "file:src/main/save-recovery-fs.ts",
@@ -149089,6 +150200,42 @@
       "id": "imports:src/main/renderer-security-policy.test.ts->src/main/renderer-security-policy.ts",
       "source": "file:src/main/renderer-security-policy.test.ts",
       "target": "file:src/main/renderer-security-policy.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/main/save-file-guard.test.ts->src/main/persistence.ts",
+      "source": "file:src/main/save-file-guard.test.ts",
+      "target": "file:src/main/persistence.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/main/save-file-guard.test.ts->src/main/saveRepository.ts",
+      "source": "file:src/main/save-file-guard.test.ts",
+      "target": "file:src/main/saveRepository.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/main/save-file-guard.test.ts->src/shared/contracts.ts",
+      "source": "file:src/main/save-file-guard.test.ts",
+      "target": "file:src/shared/contracts.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/main/save-file-guard.test.ts->src/shared/save-data.ts",
+      "source": "file:src/main/save-file-guard.test.ts",
+      "target": "file:src/shared/save-data.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/main/save-file-guard.test.ts->src/shared/save-location.ts",
+      "source": "file:src/main/save-file-guard.test.ts",
+      "target": "file:src/shared/save-location.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/main/save-file-guard.ts->src/main/save-recovery.ts",
+      "source": "file:src/main/save-file-guard.ts",
+      "target": "file:src/main/save-recovery.ts",
       "kind": "imports"
     },
     {
@@ -152980,6 +154127,24 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/renderer/assets/ui/achievements/achievementArt.test.ts->src/renderer/assets/ui/achievements/achievementArt.ts",
+      "source": "file:src/renderer/assets/ui/achievements/achievementArt.test.ts",
+      "target": "file:src/renderer/assets/ui/achievements/achievementArt.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/assets/ui/achievements/achievementArt.test.ts->src/shared/save-data.ts",
+      "source": "file:src/renderer/assets/ui/achievements/achievementArt.test.ts",
+      "target": "file:src/shared/save-data.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/assets/ui/achievements/achievementArt.ts->src/shared/contracts.ts",
+      "source": "file:src/renderer/assets/ui/achievements/achievementArt.ts",
+      "target": "file:src/shared/contracts.ts",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/renderer/assets/ui/index.ts->src/renderer/assets/ui/modeArt.ts",
       "source": "file:src/renderer/assets/ui/index.ts",
       "target": "file:src/renderer/assets/ui/modeArt.ts",
@@ -155332,6 +156497,18 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/renderer/components/CollectionScreen.tsx->src/renderer/assets/ui/achievements/achievementArt.ts",
+      "source": "file:src/renderer/components/CollectionScreen.tsx",
+      "target": "file:src/renderer/assets/ui/achievements/achievementArt.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/CollectionScreen.tsx->src/renderer/assets/ui/relics/relicArt.ts",
+      "source": "file:src/renderer/components/CollectionScreen.tsx",
+      "target": "file:src/renderer/assets/ui/relics/relicArt.ts",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/renderer/components/CollectionScreen.tsx->src/renderer/audio/uiSfx.ts",
       "source": "file:src/renderer/components/CollectionScreen.tsx",
       "target": "file:src/renderer/audio/uiSfx.ts",
@@ -156541,6 +157718,12 @@
       "id": "imports:src/renderer/components/GameOverScreen.test.tsx->src/shared/save-data.ts",
       "source": "file:src/renderer/components/GameOverScreen.test.tsx",
       "target": "file:src/shared/save-data.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/GameOverScreen.tsx->src/renderer/assets/ui/achievements/achievementArt.ts",
+      "source": "file:src/renderer/components/GameOverScreen.tsx",
+      "target": "file:src/renderer/assets/ui/achievements/achievementArt.ts",
       "kind": "imports"
     },
     {
@@ -166702,6 +167885,54 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/renderer/dev/perfSeam.ts->src/renderer/store/useAppStore.ts",
+      "source": "file:src/renderer/dev/perfSeam.ts",
+      "target": "file:src/renderer/store/useAppStore.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/dev/perfSeam.ts->src/shared/chain-tier-rules.ts",
+      "source": "file:src/renderer/dev/perfSeam.ts",
+      "target": "file:src/shared/chain-tier-rules.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/dev/perfSeam.ts->src/shared/contracts.ts",
+      "source": "file:src/renderer/dev/perfSeam.ts",
+      "target": "file:src/shared/contracts.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/dev/perfSeam.ts->src/shared/memorize-phase-rules.ts",
+      "source": "file:src/renderer/dev/perfSeam.ts",
+      "target": "file:src/shared/memorize-phase-rules.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/dev/perfSeam.ts->src/shared/next-floor-transition-rules.ts",
+      "source": "file:src/renderer/dev/perfSeam.ts",
+      "target": "file:src/shared/next-floor-transition-rules.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/dev/perfSeam.ts->src/shared/playable-path-fixtures.ts",
+      "source": "file:src/renderer/dev/perfSeam.ts",
+      "target": "file:src/shared/playable-path-fixtures.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/dev/perfSeam.ts->src/shared/run-creation-rules.ts",
+      "source": "file:src/renderer/dev/perfSeam.ts",
+      "target": "file:src/shared/run-creation-rules.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/dev/perfSeam.ts->src/shared/save-data.ts",
+      "source": "file:src/renderer/dev/perfSeam.ts",
+      "target": "file:src/shared/save-data.ts",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/renderer/dev/TestHall.tsx->src/renderer/dev/testHallLoader.ts",
       "source": "file:src/renderer/dev/TestHall.tsx",
       "target": "file:src/renderer/dev/testHallLoader.ts",
@@ -169336,6 +170567,60 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/renderer/store/saveFileReload.test.ts->src/renderer/store/persistBridge.ts",
+      "source": "file:src/renderer/store/saveFileReload.test.ts",
+      "target": "file:src/renderer/store/persistBridge.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/store/saveFileReload.test.ts->src/renderer/store/saveFileWatch.ts",
+      "source": "file:src/renderer/store/saveFileReload.test.ts",
+      "target": "file:src/renderer/store/saveFileWatch.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/store/saveFileReload.test.ts->src/renderer/store/useAppStore.ts",
+      "source": "file:src/renderer/store/saveFileReload.test.ts",
+      "target": "file:src/renderer/store/useAppStore.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/store/saveFileReload.test.ts->src/shared/save-data.ts",
+      "source": "file:src/renderer/store/saveFileReload.test.ts",
+      "target": "file:src/shared/save-data.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/store/saveFileWatch.test.ts->src/renderer/store/saveFileWatch.ts",
+      "source": "file:src/renderer/store/saveFileWatch.test.ts",
+      "target": "file:src/renderer/store/saveFileWatch.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/store/saveFileWatch.test.ts->src/shared/save-data.ts",
+      "source": "file:src/renderer/store/saveFileWatch.test.ts",
+      "target": "file:src/shared/save-data.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/store/saveFileWatch.ts->src/shared/contracts.ts",
+      "source": "file:src/renderer/store/saveFileWatch.ts",
+      "target": "file:src/shared/contracts.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/store/saveFileWatch.ts->src/shared/i18n.ts",
+      "source": "file:src/renderer/store/saveFileWatch.ts",
+      "target": "file:src/shared/i18n.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/store/saveFileWatch.ts->src/shared/save-data.ts",
+      "source": "file:src/renderer/store/saveFileWatch.ts",
+      "target": "file:src/shared/save-data.ts",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/renderer/store/savePreferenceExecutor.test.ts->src/renderer/store/savePreferenceExecutor.ts",
       "source": "file:src/renderer/store/savePreferenceExecutor.test.ts",
       "target": "file:src/renderer/store/savePreferenceExecutor.ts",
@@ -169918,6 +171203,12 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/renderer/store/useAppStore.ts->src/renderer/store/saveFileWatch.ts",
+      "source": "file:src/renderer/store/useAppStore.ts",
+      "target": "file:src/renderer/store/saveFileWatch.ts",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/renderer/store/useAppStore.ts->src/renderer/store/savePreferenceExecutor.ts",
       "source": "file:src/renderer/store/useAppStore.ts",
       "target": "file:src/renderer/store/savePreferenceExecutor.ts",
@@ -170041,6 +171332,12 @@
       "id": "imports:src/renderer/store/useAppStore.ts->src/shared/hold-rules.ts",
       "source": "file:src/renderer/store/useAppStore.ts",
       "target": "file:src/shared/hold-rules.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/store/useAppStore.ts->src/shared/honorUnlocks.ts",
+      "source": "file:src/renderer/store/useAppStore.ts",
+      "target": "file:src/shared/honorUnlocks.ts",
       "kind": "imports"
     },
     {
@@ -184960,6 +186257,36 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/shared/stop-shelf-experiment.test.ts->src/shared/contracts.ts",
+      "source": "file:src/shared/stop-shelf-experiment.test.ts",
+      "target": "file:src/shared/contracts.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/stop-shelf-experiment.test.ts->src/shared/run-relic-rules.ts",
+      "source": "file:src/shared/stop-shelf-experiment.test.ts",
+      "target": "file:src/shared/run-relic-rules.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/stop-shelf-experiment.test.ts->src/shared/run-soak.ts",
+      "source": "file:src/shared/stop-shelf-experiment.test.ts",
+      "target": "file:src/shared/run-soak.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/stop-shelf-experiment.test.ts->src/shared/run-store-rules.ts",
+      "source": "file:src/shared/stop-shelf-experiment.test.ts",
+      "target": "file:src/shared/run-store-rules.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/stop-shelf-experiment.test.ts->src/shared/stop-choice-rules.ts",
+      "source": "file:src/shared/stop-shelf-experiment.test.ts",
+      "target": "file:src/shared/stop-choice-rules.ts",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/shared/store-stock.test.ts->src/shared/floor-clear-transition.ts",
       "source": "file:src/shared/store-stock.test.ts",
       "target": "file:src/shared/floor-clear-transition.ts",
@@ -192988,6 +194315,12 @@
       "kind": "tested_by"
     },
     {
+      "id": "tested_by:src/main/persistence.ts->file:src/main/save-file-guard.test.ts",
+      "source": "file:src/main/persistence.ts",
+      "target": "file:src/main/save-file-guard.test.ts",
+      "kind": "tested_by"
+    },
+    {
       "id": "tested_by:src/main/renderer-loader.ts->file:src/main/renderer-loader.test.ts",
       "source": "file:src/main/renderer-loader.ts",
       "target": "file:src/main/renderer-loader.test.ts",
@@ -193033,6 +194366,12 @@
       "id": "tested_by:src/main/saveRepository.ts->file:src/main/persistence.test.ts",
       "source": "file:src/main/saveRepository.ts",
       "target": "file:src/main/persistence.test.ts",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:src/main/saveRepository.ts->file:src/main/save-file-guard.test.ts",
+      "source": "file:src/main/saveRepository.ts",
+      "target": "file:src/main/save-file-guard.test.ts",
       "kind": "tested_by"
     },
     {
@@ -193171,6 +194510,12 @@
       "id": "tested_by:src/renderer/assets/preloadStartupAssets.ts->file:src/renderer/components/startupIntroComponent.test.tsx",
       "source": "file:src/renderer/assets/preloadStartupAssets.ts",
       "target": "file:src/renderer/components/startupIntroComponent.test.tsx",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:src/renderer/assets/ui/achievements/achievementArt.ts->file:src/renderer/assets/ui/achievements/achievementArt.test.ts",
+      "source": "file:src/renderer/assets/ui/achievements/achievementArt.ts",
+      "target": "file:src/renderer/assets/ui/achievements/achievementArt.test.ts",
       "kind": "tested_by"
     },
     {
@@ -196072,6 +197417,12 @@
       "kind": "tested_by"
     },
     {
+      "id": "tested_by:src/renderer/store/persistBridge.ts->file:src/renderer/store/saveFileReload.test.ts",
+      "source": "file:src/renderer/store/persistBridge.ts",
+      "target": "file:src/renderer/store/saveFileReload.test.ts",
+      "kind": "tested_by"
+    },
+    {
       "id": "tested_by:src/renderer/store/playingTilePressResultApplier.ts->file:src/renderer/store/playingTilePressResultApplier.test.ts",
       "source": "file:src/renderer/store/playingTilePressResultApplier.ts",
       "target": "file:src/renderer/store/playingTilePressResultApplier.test.ts",
@@ -196180,6 +197531,18 @@
       "kind": "tested_by"
     },
     {
+      "id": "tested_by:src/renderer/store/saveFileWatch.ts->file:src/renderer/store/saveFileReload.test.ts",
+      "source": "file:src/renderer/store/saveFileWatch.ts",
+      "target": "file:src/renderer/store/saveFileReload.test.ts",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:src/renderer/store/saveFileWatch.ts->file:src/renderer/store/saveFileWatch.test.ts",
+      "source": "file:src/renderer/store/saveFileWatch.ts",
+      "target": "file:src/renderer/store/saveFileWatch.test.ts",
+      "kind": "tested_by"
+    },
+    {
       "id": "tested_by:src/renderer/store/savePreferenceExecutor.ts->file:src/renderer/store/savePreferenceExecutor.test.ts",
       "source": "file:src/renderer/store/savePreferenceExecutor.ts",
       "target": "file:src/renderer/store/savePreferenceExecutor.test.ts",
@@ -196267,6 +197630,12 @@
       "id": "tested_by:src/renderer/store/useAppStore.ts->file:src/renderer/components/SettingsScreen.test.tsx",
       "source": "file:src/renderer/store/useAppStore.ts",
       "target": "file:src/renderer/components/SettingsScreen.test.tsx",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:src/renderer/store/useAppStore.ts->file:src/renderer/store/saveFileReload.test.ts",
+      "source": "file:src/renderer/store/useAppStore.ts",
+      "target": "file:src/renderer/store/saveFileReload.test.ts",
       "kind": "tested_by"
     },
     {
@@ -197359,6 +198728,12 @@
       "id": "tested_by:src/shared/contracts.ts->file:src/main/persistence.test.ts",
       "source": "file:src/shared/contracts.ts",
       "target": "file:src/main/persistence.test.ts",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:src/shared/contracts.ts->file:src/main/save-file-guard.test.ts",
+      "source": "file:src/shared/contracts.ts",
+      "target": "file:src/main/save-file-guard.test.ts",
       "kind": "tested_by"
     },
     {
@@ -198871,6 +200246,12 @@
       "id": "tested_by:src/shared/contracts.ts->file:src/shared/stop-choice-rules.test.ts",
       "source": "file:src/shared/contracts.ts",
       "target": "file:src/shared/stop-choice-rules.test.ts",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:src/shared/contracts.ts->file:src/shared/stop-shelf-experiment.test.ts",
+      "source": "file:src/shared/contracts.ts",
+      "target": "file:src/shared/stop-shelf-experiment.test.ts",
       "kind": "tested_by"
     },
     {
@@ -203248,6 +204629,12 @@
       "kind": "tested_by"
     },
     {
+      "id": "tested_by:src/shared/run-relic-rules.ts->file:src/shared/stop-shelf-experiment.test.ts",
+      "source": "file:src/shared/run-relic-rules.ts",
+      "target": "file:src/shared/stop-shelf-experiment.test.ts",
+      "kind": "tested_by"
+    },
+    {
       "id": "tested_by:src/shared/run-settings-rules.ts->file:src/renderer/store/runStartState.test.ts",
       "source": "file:src/shared/run-settings-rules.ts",
       "target": "file:src/renderer/store/runStartState.test.ts",
@@ -203410,6 +204797,12 @@
       "kind": "tested_by"
     },
     {
+      "id": "tested_by:src/shared/run-soak.ts->file:src/shared/stop-shelf-experiment.test.ts",
+      "source": "file:src/shared/run-soak.ts",
+      "target": "file:src/shared/stop-shelf-experiment.test.ts",
+      "kind": "tested_by"
+    },
+    {
       "id": "tested_by:src/shared/run-soak.ts->file:src/shared/trait-charge-rules.test.ts",
       "source": "file:src/shared/run-soak.ts",
       "target": "file:src/shared/trait-charge-rules.test.ts",
@@ -203524,6 +204917,12 @@
       "kind": "tested_by"
     },
     {
+      "id": "tested_by:src/shared/run-store-rules.ts->file:src/shared/stop-shelf-experiment.test.ts",
+      "source": "file:src/shared/run-store-rules.ts",
+      "target": "file:src/shared/stop-shelf-experiment.test.ts",
+      "kind": "tested_by"
+    },
+    {
       "id": "tested_by:src/shared/run-store-rules.ts->file:src/shared/store-stock.test.ts",
       "source": "file:src/shared/run-store-rules.ts",
       "target": "file:src/shared/store-stock.test.ts",
@@ -203590,6 +204989,12 @@
       "kind": "tested_by"
     },
     {
+      "id": "tested_by:src/shared/save-data.ts->file:src/main/save-file-guard.test.ts",
+      "source": "file:src/shared/save-data.ts",
+      "target": "file:src/main/save-file-guard.test.ts",
+      "kind": "tested_by"
+    },
+    {
       "id": "tested_by:src/shared/save-data.ts->file:src/main/saveRepository.test.ts",
       "source": "file:src/shared/save-data.ts",
       "target": "file:src/main/saveRepository.test.ts",
@@ -203599,6 +205004,12 @@
       "id": "tested_by:src/shared/save-data.ts->file:src/renderer/App.test.tsx",
       "source": "file:src/shared/save-data.ts",
       "target": "file:src/renderer/App.test.tsx",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:src/shared/save-data.ts->file:src/renderer/assets/ui/achievements/achievementArt.test.ts",
+      "source": "file:src/shared/save-data.ts",
+      "target": "file:src/renderer/assets/ui/achievements/achievementArt.test.ts",
       "kind": "tested_by"
     },
     {
@@ -203743,6 +205154,18 @@
       "id": "tested_by:src/shared/save-data.ts->file:src/renderer/store/runStartState.test.ts",
       "source": "file:src/shared/save-data.ts",
       "target": "file:src/renderer/store/runStartState.test.ts",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:src/shared/save-data.ts->file:src/renderer/store/saveFileReload.test.ts",
+      "source": "file:src/shared/save-data.ts",
+      "target": "file:src/renderer/store/saveFileReload.test.ts",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:src/shared/save-data.ts->file:src/renderer/store/saveFileWatch.test.ts",
+      "source": "file:src/shared/save-data.ts",
+      "target": "file:src/renderer/store/saveFileWatch.test.ts",
       "kind": "tested_by"
     },
     {
@@ -204001,6 +205424,12 @@
       "id": "tested_by:src/shared/save-field-policy.ts->file:src/shared/save-data.test.ts",
       "source": "file:src/shared/save-field-policy.ts",
       "target": "file:src/shared/save-data.test.ts",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:src/shared/save-location.ts->file:src/main/save-file-guard.test.ts",
+      "source": "file:src/shared/save-location.ts",
+      "target": "file:src/main/save-file-guard.test.ts",
       "kind": "tested_by"
     },
     {
@@ -204337,6 +205766,12 @@
       "id": "tested_by:src/shared/stop-choice-rules.ts->file:src/shared/stop-choice-rules.test.ts",
       "source": "file:src/shared/stop-choice-rules.ts",
       "target": "file:src/shared/stop-choice-rules.test.ts",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:src/shared/stop-choice-rules.ts->file:src/shared/stop-shelf-experiment.test.ts",
+      "source": "file:src/shared/stop-choice-rules.ts",
+      "target": "file:src/shared/stop-shelf-experiment.test.ts",
       "kind": "tested_by"
     },
     {
