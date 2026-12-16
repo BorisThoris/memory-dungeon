@@ -2248,8 +2248,9 @@ The definitions and the decision rule were written before any number was read (`
 
 With neither flag the draw is the shipped one die for die: `stop-shelf-experiment.test.ts` pins a hash of 2,400 opening
 shelves, their ranks and rerolls to the tree before the switches existed, a 12-seed ablation's JSON is byte-identical, and
-the current tree reproduces the rules-127 ablation runs run for run, so today's 30- and 29-relic cells below are those runs
-(`abl-flint-*`, `abl-p29-*` of `2026-12-15-relics`). 400 paired seeds on bases 31337 and 1000003, both informed players,
+the current tree reproduces the rules-127 ablation runs run for run on the seeds checked (the first 12 of the 30-relic shelf's
+and the first 6 of the 29's, both arms, base 31337), so today's 30- and 29-relic cells below are those runs (`abl-flint-*`,
+`abl-p29-*` of `2026-12-15-relics`). 400 paired seeds on bases 31337 and 1000003, both informed players,
 category buyer; 0 invariant violations in every run; the store-off arm is identical across all cells.
 
 **Store-on floors against today's 30-relic shelf, paired by seed** (base 31337 / base 1000003 / pooled, 95% bootstrap):
@@ -2272,8 +2273,8 @@ category buyer; 0 invariant violations in every run; the store-off arm is identi
 | B | 933 / 1,871 | 5.09 / 6.38 | 13.6 / 18.2 | 135 / 221 | 64/31/4 / 62/32/6 |
 
 Both mechanisms do what they say: a run under A is shown 1.2 (average) and 3.3 (careful) more distinct relics, under B 3.1 and
-3.2 more; A leaves prices and the rarity mix where they were. Neither moves the gold a run spends (within 1-2%) or the relics it
-buys (+0.1 to +0.2). Gold, not choice, binds the planned buyer: a wider or fresher shelf changes which relic it buys, not how
+3.2 more; A leaves prices and the rarity mix where they were (B's 135 is the median of four prices on a shelf, not a price
+change). Neither moves the gold a run spends (within 1-2%) or the relics it buys (A +0.13 / +0.18, B +0.19 / +0.02). Gold, not choice, binds the planned buyer: a wider or fresher shelf changes which relic it buys, not how
 many, so neither can show a floors gain the soak can see.
 
 **The dilution signal, re-checked** (store-on floors, 30-relic shelf minus 29, same option on both, paired by seed):
@@ -2284,9 +2285,12 @@ many, so neither can show a floors gain the soak can see.
 | A, unseen-first | +0.01 [-0.52, 0.53] / -0.34 [-0.83, 0.17] / **-0.16 [-0.54, 0.20]** | +0.40 [-0.68, 1.50] / +0.27 [-0.78, 1.30] / **+0.33 [-0.40, 1.10]** |
 | B, a fourth place | +0.42 [-0.07, 0.93] / -0.30 [-0.86, 0.28] / **+0.06 [-0.32, 0.45]** | +1.30 [0.25, 2.40] / +0.20 [-0.89, 1.33] / **+0.75 [-0.05, 1.53]** |
 
-Every pooled interval holds zero. The 30th relic (the Flint) costs the average player less under A (-0.16) and nothing under B
-(+0.06), and under B it gains the careful player +0.75, one base cell excluding zero (the single-cell chance the dilution study
-warned about). The 29-relic shelf under B spends and buys as B's 30 does (940 / 1,857 gold, 5.09 / 6.40 relics).
+Every pooled interval holds zero, and the comparison that asks whether an option changes the 30th relic's cost, per seed
+((option's 30 - 29) - (today's 30 - 29)), separates neither from zero: A +0.17 [-0.30, 0.62] (average) and -0.06 [-1.03, 0.88]
+(careful), B +0.39 [-0.15, 0.91] and +0.35 [-0.74, 1.39]. Part of B's rise is its 29-relic shelf falling rather than its 30
+rising: B on 29 relics against today's 29 is -0.20 [-0.72, 0.33] and -0.40 [-1.33, 0.47], and on base 31337, where B's careful
+30 - 29 reaches +1.30, B's 29 is -1.10 below today's. A on 29 relics against today's 29: -0.32 [-0.78, 0.14] and
++0.04 [-0.77, 0.84].
 
 **Pick share** (first purchases, both bases pooled, category buyer, N = 30, bar 1/(2N) = 1.67%; average / careful):
 
@@ -2313,12 +2317,12 @@ the cheaper and quieter change: the same prices, rarity mix, gold and relics per
 pick-share spread as it is (one new relic under the bar, at 1.56%), and what the player feels is the point of it: a run is
 shown 1.2 to 3.3 more different relics. B buys its variety by widening every stop, which concentrates first purchases on the
 planned buyer's favourites (15 / 14 relics under the bar against 11), takes the exempt Pendulum toward nothing, and needs a
-fourth card on the store row on every viewport. On the dilution signal both answer it by the rule (the point
-estimate up, the interval holding zero): A halves it (-0.16 against -0.33 for the average player), B removes it (+0.06, and
-+0.75 for the careful player). That is B's one real argument: a fourth place makes room, so each new relic crowds the others
-less. The signal was not significant to begin with, so neither is a fix of a measured harm; if the owner weighs the next
-families' crowding above the purchase spread and the screen work, B is the defensible choice, and the numbers here support it
-as well as A on floors. If the owner's aim is that the store sells more, neither switch does it; that is a price or gold question.
+fourth card on the store row on every viewport. On the dilution signal the rule's test reads yes for the average player under
+both (30 - 29 moves from -0.33 to -0.16 under A and to +0.06 under B, intervals holding zero) and, under A, not for the careful
+one (+0.40 to +0.33). But the per-seed difference in differences separates neither option from today (above), and the signal
+itself was never significant, so neither option is shown to fix a harm. The case for B is the argument, not the numbers: a
+fourth place makes room, so each later family crowds the others less; if the owner weighs that above the purchase spread and
+the screen work, B is defensible on these floors too. If the owner's aim is that the store sells more, neither switch does it; that is a price or gold question.
 
 **What shipping either would need.** A rules bump (the shelf a seed draws changes), a hall room, the replay check of the
 older rules, the store screen for B (a fourth card in the shelf row on every viewport), and for A a run field for the relics

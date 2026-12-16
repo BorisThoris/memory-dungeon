@@ -40,7 +40,8 @@ export const CENSUS_TEST_FILES = [
     'src/shared/gate-changed.test.ts',
     'src/shared/gameplay-journal-cost.test.ts',
     'src/shared/playtest-dry-run.test.ts',
-    'src/shared/achievement-variety-soak.test.ts'
+    'src/shared/achievement-variety-soak.test.ts',
+    'src/shared/stop-shelf-experiment.test.ts'
 ];
 
 const maxWorkers = process.platform === 'win32' ? 2 : Math.max(1, os.availableParallelism());
