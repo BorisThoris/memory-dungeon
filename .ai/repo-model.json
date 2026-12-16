@@ -3,13 +3,13 @@
   "generator": "scripts/ai-repo-model.mjs",
   "repository": {
     "name": "memory-dungeon",
-    "trackedFileCount": 3929,
-    "codeFileCount": 1707,
-    "exportedSymbolCount": 5601,
+    "trackedFileCount": 3972,
+    "codeFileCount": 1709,
+    "exportedSymbolCount": 5603,
     "contentItemCount": 16,
     "mechanicCount": 117,
     "stateFieldCount": 188,
-    "relationshipCount": 16149
+    "relationshipCount": 16159
   },
   "inventory": [
     {
@@ -51,20 +51,20 @@
     {
       "path": ".github/workflows/ci.yml",
       "category": "configuration",
-      "bytes": 5507,
-      "sha256": "a1da5d9bf0f29940cdac5f066fbcc0f25cef510287b49da652d617d485abbda8"
+      "bytes": 5462,
+      "sha256": "16e50fe08dd69a16afbbb2b4fce64c6d6dfeddfef3066e90f89e92f3a6226784"
     },
     {
       "path": ".github/workflows/project-meta-refresh.yml",
       "category": "configuration",
-      "bytes": 5410,
-      "sha256": "70a43acba60926caa08a5743e674ab6d0579884d40f1027a0d4da781ae9e1c3b"
+      "bytes": 5409,
+      "sha256": "67998d7c10a6192d392a21a3d0cff4b08727c9ca0dac424e673af5681462652f"
     },
     {
       "path": ".github/workflows/project-meta.yml",
       "category": "configuration",
-      "bytes": 1119,
-      "sha256": "c3ce6907f678060cac9db49dcc93399069d6dcaaa9dc0edcbf2b77308905fa33"
+      "bytes": 1210,
+      "sha256": "1684dca4f2039a1421e8fbc835ca92e6807dc56fb0d2eeaed64882f75e15b0c8"
     },
     {
       "path": ".gitignore",
@@ -2704,7 +2704,7 @@
       "path": "docs/system-diagrams/README.md",
       "category": "documentation",
       "bytes": 33564,
-      "sha256": "84e4087fc9789bc9233a6f30c4ab678999eade90ad164f0bebcc8297a2735e72"
+      "sha256": "8628ae44279a36b465269be89761d0ed5aed73d0f6318e2eef51f8907e55eed0"
     },
     {
       "path": "docs/THESIS_THE_ADDICTIVE_LOOP.md",
@@ -5419,6 +5419,18 @@
       "sha256": "050ec3266db8a375eb1db81af8bc8e2a31db2b1aac04b023f62d48c2912ac718"
     },
     {
+      "path": "scripts/card-pipeline/achievement-art-export.py",
+      "category": "script",
+      "bytes": 2889,
+      "sha256": "7a4a0fc041fedf3b9aff81a0cd60f624c27f0d089bc24627305890d2feaf3c9b"
+    },
+    {
+      "path": "scripts/card-pipeline/achievement-art.export.json",
+      "category": "script",
+      "bytes": 7809,
+      "sha256": "9872eb893d1035f8b8a611f8b5007400ff548c8a01e294d1e07527f97586f709"
+    },
+    {
       "path": "scripts/card-pipeline/batch_local_card_backs.py",
       "category": "script",
       "bytes": 669,
@@ -8031,8 +8043,8 @@
     {
       "path": "src/renderer/assets/ASSET_SOURCES.md",
       "category": "source",
-      "bytes": 22832,
-      "sha256": "f015e0be40eaee59136a88ca791d4dcc92412e20761a6e1632a0e5e675950d94"
+      "bytes": 23827,
+      "sha256": "fe44237672eab8958689159cea4c91cc02bf75256ccbc63dc3fb59568a0a7323"
     },
     {
       "path": "src/renderer/assets/assetDropInReadiness.test.ts",
@@ -9929,6 +9941,252 @@
       "category": "source",
       "bytes": 6409385,
       "sha256": "df5aa85b14bbdd2fcc650bbd372fbe6814b342a20be87be9a23bbaae710fd855"
+    },
+    {
+      "path": "src/renderer/assets/ui/achievements/ach-banned-warden.webp",
+      "category": "source",
+      "bytes": 3334,
+      "sha256": "651e49d4c1ff79469975a613f79744fbbeb38d79e8a301773f7f27afc279c7b8"
+    },
+    {
+      "path": "src/renderer/assets/ui/achievements/ach-chain-reaction.webp",
+      "category": "source",
+      "bytes": 3584,
+      "sha256": "d0e94d929db204dc04e1857de79497b6eb7703cd30a336c5a3174b7537acf8c5"
+    },
+    {
+      "path": "src/renderer/assets/ui/achievements/ach-chunk-six.webp",
+      "category": "source",
+      "bytes": 2390,
+      "sha256": "636cdd73476571f313f477259f08acf2684299bc7736e0ce8e567f77a9d170ff"
+    },
+    {
+      "path": "src/renderer/assets/ui/achievements/ach-daily-clear.webp",
+      "category": "source",
+      "bytes": 3312,
+      "sha256": "fefa89588c91e303d41f36738de867182663938b52cae8c94c2625423ce88b9b"
+    },
+    {
+      "path": "src/renderer/assets/ui/achievements/ach-daily-warden.webp",
+      "category": "source",
+      "bytes": 2816,
+      "sha256": "39fd0140f57a712eba79556ca4ef9e6f8f6d7bce5900b45edd698cbe0379d082"
+    },
+    {
+      "path": "src/renderer/assets/ui/achievements/ach-depth-fifteen.webp",
+      "category": "source",
+      "bytes": 2820,
+      "sha256": "ae3bcca07cbd7f826e027926c29a1bb0ef100475b4eea272847869521c44c04d"
+    },
+    {
+      "path": "src/renderer/assets/ui/achievements/ach-depth-five.webp",
+      "category": "source",
+      "bytes": 2550,
+      "sha256": "d61c28635e2374fce27fb5825b520dc60a4c849a767bd566aa1e4ab6a43eda79"
+    },
+    {
+      "path": "src/renderer/assets/ui/achievements/ach-depth-ten.webp",
+      "category": "source",
+      "bytes": 2620,
+      "sha256": "aba88796fd16317b061d97ee59490576a80cc2aa121ad53b324cd86f1f13428a"
+    },
+    {
+      "path": "src/renderer/assets/ui/achievements/ach-depth-twenty.webp",
+      "category": "source",
+      "bytes": 2308,
+      "sha256": "b38a02e2bad50c5a7e1fbe2edfde2053a265de14635d55ad6d25cd09fec67aa7"
+    },
+    {
+      "path": "src/renderer/assets/ui/achievements/ach-endless-cycle.webp",
+      "category": "source",
+      "bytes": 3476,
+      "sha256": "e305391f33cb327e6f4e433d0b019b3aa6a400eb2687edc40d33bc542c2aaf54"
+    },
+    {
+      "path": "src/renderer/assets/ui/achievements/ach-endless-entered.webp",
+      "category": "source",
+      "bytes": 2722,
+      "sha256": "41d9743d79d4fb5f7db90e5c52d939762211c17d67f16461cbd10f57b2324077"
+    },
+    {
+      "path": "src/renderer/assets/ui/achievements/ach-endless-ten.webp",
+      "category": "source",
+      "bytes": 2402,
+      "sha256": "d2d037cdbbe1e6340b61084f422cf14d0b63ecef4b5dbf325ee71eb4de7fc2a4"
+    },
+    {
+      "path": "src/renderer/assets/ui/achievements/ach-endless-twenty.webp",
+      "category": "source",
+      "bytes": 1200,
+      "sha256": "f8d325df4fa39bd64d16d961a3d16f129db393094130455e5d3cb243abc52c4a"
+    },
+    {
+      "path": "src/renderer/assets/ui/achievements/ach-extreme-fever.webp",
+      "category": "source",
+      "bytes": 2714,
+      "sha256": "86b05dbc21a70b1a64e76b42162b468d20c1f35fd76ce540d026788340775d06"
+    },
+    {
+      "path": "src/renderer/assets/ui/achievements/ach-first-clear.webp",
+      "category": "source",
+      "bytes": 3112,
+      "sha256": "9129b9e24a0657ae4b7f41b5503838ce37f75ac25d0b9c62756a7dd0726c6027"
+    },
+    {
+      "path": "src/renderer/assets/ui/achievements/ach-first-fever.webp",
+      "category": "source",
+      "bytes": 2566,
+      "sha256": "6ce9d33b67773937e0ded2b953c967df788f2440bdefa042e4696c7a241a20dc"
+    },
+    {
+      "path": "src/renderer/assets/ui/achievements/ach-full-hands.webp",
+      "category": "source",
+      "bytes": 3158,
+      "sha256": "e43aea264a70c98d5e3a62d4234754d2ad8ec77ad809cddda93b9fe725aed63a"
+    },
+    {
+      "path": "src/renderer/assets/ui/achievements/ach-kit-every.webp",
+      "category": "source",
+      "bytes": 3470,
+      "sha256": "0f3204fee69438ec8af7cf7610dcd4b943c48d3c3b4685b150fbc7bc816b567c"
+    },
+    {
+      "path": "src/renderer/assets/ui/achievements/ach-kit-keeper.webp",
+      "category": "source",
+      "bytes": 3606,
+      "sha256": "75abcec1148a1c767bbe140c3b302fb70022aa4c82a97f417cb448d080e9dcc9"
+    },
+    {
+      "path": "src/renderer/assets/ui/achievements/ach-last-life.webp",
+      "category": "source",
+      "bytes": 2308,
+      "sha256": "4a881bfd5e4109600e2121547ea3766a95fb1d46bf9ccfcea945767663e41491"
+    },
+    {
+      "path": "src/renderer/assets/ui/achievements/ach-level-five.webp",
+      "category": "source",
+      "bytes": 2892,
+      "sha256": "d56c53e932da61214977efea10a47971516349742d56e4fef167d7bedc9e7389"
+    },
+    {
+      "path": "src/renderer/assets/ui/achievements/ach-no-powers-ten.webp",
+      "category": "source",
+      "bytes": 3046,
+      "sha256": "69bf5b5ab2b750c9096839ffe05b80a3d918749c0a83620389d3a3076ff2ff9b"
+    },
+    {
+      "path": "src/renderer/assets/ui/achievements/ach-nothing-held-it.webp",
+      "category": "source",
+      "bytes": 2996,
+      "sha256": "5c3f649e65391dcf9b2dc822759d5546fca40913e53d5822b59500c1084b9936"
+    },
+    {
+      "path": "src/renderer/assets/ui/achievements/ach-pendulum-full.webp",
+      "category": "source",
+      "bytes": 2366,
+      "sha256": "f0db36897dc0665e2343db20a5f19d1e7725427dc8ed3b1397e75feb5b2e1286"
+    },
+    {
+      "path": "src/renderer/assets/ui/achievements/ach-perfect-clear.webp",
+      "category": "source",
+      "bytes": 3432,
+      "sha256": "d4a70ae19437e631ef49effa360a35f932d30724e6feafe045403ccd2788e247"
+    },
+    {
+      "path": "src/renderer/assets/ui/achievements/ach-reach-cartographer.webp",
+      "category": "source",
+      "bytes": 2580,
+      "sha256": "fe23fe92f4171f84daa4d1d1f74096a7fe15a75bc152c7c6848708115d9726e4"
+    },
+    {
+      "path": "src/renderer/assets/ui/achievements/ach-reach-keeper.webp",
+      "category": "source",
+      "bytes": 1946,
+      "sha256": "42304a5e126e76f5fe714da6c1da7f173d682a6f3143dca206df0d68efddf3fb"
+    },
+    {
+      "path": "src/renderer/assets/ui/achievements/ach-reach-warden.webp",
+      "category": "source",
+      "bytes": 4016,
+      "sha256": "ef061fa93e4707f05dbf908410afe1761487cd07aa2c0c8ee69fc4439411ae2a"
+    },
+    {
+      "path": "src/renderer/assets/ui/achievements/ach-relic-chorus.webp",
+      "category": "source",
+      "bytes": 2736,
+      "sha256": "0e484caa89b832f3eba75acb39dd9650c78e3ca2909c6b46878502ae3149f6e5"
+    },
+    {
+      "path": "src/renderer/assets/ui/achievements/ach-runs-fifty.webp",
+      "category": "source",
+      "bytes": 3070,
+      "sha256": "c7cdf25807374baab8697cb6f1bc76f31df0536d03d6316b5fb5a1312c797620"
+    },
+    {
+      "path": "src/renderer/assets/ui/achievements/ach-runs-five.webp",
+      "category": "source",
+      "bytes": 2330,
+      "sha256": "dffad6a81de854c5925d02628fc782b5af6993c648ac8edc4f64c96051c8f31a"
+    },
+    {
+      "path": "src/renderer/assets/ui/achievements/ach-runs-hundred.webp",
+      "category": "source",
+      "bytes": 2928,
+      "sha256": "71ea4ab86b0e6bae9a4c2a6659919f943da5ef5788e2b9a21c475747cb14f667"
+    },
+    {
+      "path": "src/renderer/assets/ui/achievements/ach-runs-ten.webp",
+      "category": "source",
+      "bytes": 2706,
+      "sha256": "0ee51493c518d5d8732b87680c1a5936a59b494439434c37d5a94fe931dc7916"
+    },
+    {
+      "path": "src/renderer/assets/ui/achievements/ach-runs-twenty-five.webp",
+      "category": "source",
+      "bytes": 2596,
+      "sha256": "6c573897ccb49c5c3d40168698394f414c1694181fada0ebf232667dfdb52c7b"
+    },
+    {
+      "path": "src/renderer/assets/ui/achievements/ach-score-ten-thousand.webp",
+      "category": "source",
+      "bytes": 2540,
+      "sha256": "d357f5143520b5f6292206573493815aa903b2b0f448cb9a9765643dd6af3e9c"
+    },
+    {
+      "path": "src/renderer/assets/ui/achievements/ach-score-thousand.webp",
+      "category": "source",
+      "bytes": 4110,
+      "sha256": "0af964ddb2b0cd568d0b2f442759d012b9a8efaa9f483d1619b64c84d9042e5b"
+    },
+    {
+      "path": "src/renderer/assets/ui/achievements/ach-streak-ten.webp",
+      "category": "source",
+      "bytes": 2984,
+      "sha256": "f1927dbb2cba236a93407440b3a0969a151cb6bc5edbc9b4970fe0fe3fb685a9"
+    },
+    {
+      "path": "src/renderer/assets/ui/achievements/ach-trait-scholar.webp",
+      "category": "source",
+      "bytes": 2970,
+      "sha256": "1741578fb9cb11b893d3e5eb23a9a73bd6a48921c5fb58c3e893c4c2c168a30a"
+    },
+    {
+      "path": "src/renderer/assets/ui/achievements/ach-warden-felled.webp",
+      "category": "source",
+      "bytes": 3444,
+      "sha256": "6d7a848ebf62ffbd644042ff46a247524f0876073bb86c318185fa46dadbcf1b"
+    },
+    {
+      "path": "src/renderer/assets/ui/achievements/achievementArt.test.ts",
+      "category": "test",
+      "bytes": 583,
+      "sha256": "5aec988e8ac38795f7976576a6aadaa7d95856b316b104b5dce7e1e61d6f5e33"
+    },
+    {
+      "path": "src/renderer/assets/ui/achievements/achievementArt.ts",
+      "category": "source",
+      "bytes": 1687,
+      "sha256": "ab5d7b87305206d83ee265aeeea96b467ac92c7d546fac3caa8b4cffb17649eb"
     },
     {
       "path": "src/renderer/assets/ui/backgrounds/bg-board-arcane-table-v1.png",
@@ -12933,8 +13191,8 @@
     {
       "path": "src/renderer/components/CollectionScreen.module.css",
       "category": "source",
-      "bytes": 2817,
-      "sha256": "c6a3c5ee74ae807f4b654d3711f07968d63bd12a14d2af44e2ae8bd6eab933eb"
+      "bytes": 4510,
+      "sha256": "5aef83bf8107295ac147159075e448492f21b12b954b0713c3ed06a7a453c131"
     },
     {
       "path": "src/renderer/components/CollectionScreen.test.tsx",
@@ -12945,8 +13203,8 @@
     {
       "path": "src/renderer/components/CollectionScreen.tsx",
       "category": "source",
-      "bytes": 13792,
-      "sha256": "02eb699ec9ab69281587237d0f0458b6030d886076b82d7b96aad4bdf5adcbdf"
+      "bytes": 15253,
+      "sha256": "1b50d32bada56304957a40c34ca79f27b77978bab775eb850fc8f2cdba3f5335"
     },
     {
       "path": "src/renderer/components/ColossusCard.module.css",
@@ -13275,8 +13533,8 @@
     {
       "path": "src/renderer/components/GameOverScreen.module.css",
       "category": "source",
-      "bytes": 7752,
-      "sha256": "ea8807be09cc29a8862fef006a0516d700fc2cb525467797696a1e5a4390019f"
+      "bytes": 8291,
+      "sha256": "75aef829f2b08bc27b7ff0c0eae7f88fcce779aa7fa0bcf35782363af305bf45"
     },
     {
       "path": "src/renderer/components/GameOverScreen.test.tsx",
@@ -13287,8 +13545,8 @@
     {
       "path": "src/renderer/components/GameOverScreen.tsx",
       "category": "source",
-      "bytes": 32324,
-      "sha256": "c4ae35dbf7ec0cb8bece9b568001495053e448561c935996564512b74c32df47"
+      "bytes": 32904,
+      "sha256": "459cdba4e038099a0b4b3eed3b0ca95284ca642f9adc4496d15ee7a6847160a6"
     },
     {
       "path": "src/renderer/components/GamepadGlyph.module.css",
@@ -14091,8 +14349,8 @@
     {
       "path": "src/renderer/components/RunLoadingScreen.module.css",
       "category": "source",
-      "bytes": 5647,
-      "sha256": "5b8a1898118ea906cf28fe1b2f680cf5a40e415113983ab9495460ed9ad088d9"
+      "bytes": 5821,
+      "sha256": "17a85642bfffd47ee8634690e5b6d39a671b989c51f3a8d11d10751ef1eaf923"
     },
     {
       "path": "src/renderer/components/runLoadingScreen.test.tsx",
@@ -27648,6 +27906,36 @@
       ]
     },
     {
+      "id": "file:src/renderer/assets/ui/achievements/achievementArt.test.ts",
+      "path": "src/renderer/assets/ui/achievements/achievementArt.test.ts",
+      "layer": "renderer",
+      "role": "test",
+      "lineCount": 15,
+      "imports": [
+        "file:src/renderer/assets/ui/achievements/achievementArt.ts",
+        "file:src/shared/save-data.ts"
+      ],
+      "exports": [],
+      "testedBy": []
+    },
+    {
+      "id": "file:src/renderer/assets/ui/achievements/achievementArt.ts",
+      "path": "src/renderer/assets/ui/achievements/achievementArt.ts",
+      "layer": "renderer",
+      "role": "production",
+      "lineCount": 35,
+      "imports": [
+        "file:src/shared/contracts.ts"
+      ],
+      "exports": [
+        "symbol:src/renderer/assets/ui/achievements/achievementArt.ts#achievementArtUrl",
+        "symbol:src/renderer/assets/ui/achievements/achievementArt.ts#warmAchievementArt"
+      ],
+      "testedBy": [
+        "file:src/renderer/assets/ui/achievements/achievementArt.test.ts"
+      ]
+    },
+    {
       "id": "file:src/renderer/assets/ui/index.ts",
       "path": "src/renderer/assets/ui/index.ts",
       "layer": "renderer",
@@ -30466,8 +30754,10 @@
       "path": "src/renderer/components/CollectionScreen.tsx",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 254,
+      "lineCount": 278,
       "imports": [
+        "file:src/renderer/assets/ui/achievements/achievementArt.ts",
+        "file:src/renderer/assets/ui/relics/relicArt.ts",
         "file:src/renderer/audio/uiSfx.ts",
         "file:src/renderer/copy/collectionStorageNote.ts",
         "file:src/renderer/copy/emphasis.tsx",
@@ -31336,8 +31626,9 @@
       "path": "src/renderer/components/GameOverScreen.tsx",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 593,
+      "lineCount": 599,
       "imports": [
+        "file:src/renderer/assets/ui/achievements/achievementArt.ts",
         "file:src/renderer/audio/gameSfx.ts",
         "file:src/renderer/audio/uiSfx.ts",
         "file:src/renderer/components/CathedralScene.tsx",
@@ -54980,6 +55271,7 @@
         "file:src/main/persistence.test.ts",
         "file:src/main/saveRepository.test.ts",
         "file:src/renderer/App.test.tsx",
+        "file:src/renderer/assets/ui/achievements/achievementArt.test.ts",
         "file:src/renderer/components/CodexScreen.test.tsx",
         "file:src/renderer/components/CollectionScreen.test.tsx",
         "file:src/renderer/components/FlashingLightsNotice.test.tsx",
@@ -60794,6 +61086,22 @@
       "endLine": 199
     },
     {
+      "id": "symbol:src/renderer/assets/ui/achievements/achievementArt.ts#achievementArtUrl",
+      "name": "achievementArtUrl",
+      "kind": "value",
+      "file": "src/renderer/assets/ui/achievements/achievementArt.ts",
+      "line": 17,
+      "endLine": 17
+    },
+    {
+      "id": "symbol:src/renderer/assets/ui/achievements/achievementArt.ts#warmAchievementArt",
+      "name": "warmAchievementArt",
+      "kind": "value",
+      "file": "src/renderer/assets/ui/achievements/achievementArt.ts",
+      "line": 22,
+      "endLine": 34
+    },
+    {
       "id": "symbol:src/renderer/assets/ui/index.ts#getUiArtRows",
       "name": "getUiArtRows",
       "kind": "value",
@@ -64318,8 +64626,8 @@
       "name": "default",
       "kind": "ExportAssignment",
       "file": "src/renderer/components/CollectionScreen.tsx",
-      "line": 253,
-      "endLine": 253
+      "line": 277,
+      "endLine": 277
     },
     {
       "id": "symbol:src/renderer/components/ColossusCard.tsx#ColossusCard",
@@ -64854,8 +65162,8 @@
       "name": "default",
       "kind": "ExportAssignment",
       "file": "src/renderer/components/GameOverScreen.tsx",
-      "line": 592,
-      "endLine": 592
+      "line": 598,
+      "endLine": 598
     },
     {
       "id": "symbol:src/renderer/components/GamepadGlyph.tsx#GamepadGlyph",
@@ -106475,7 +106783,7 @@
         },
         {
           "path": "src/renderer/components/GameOverScreen.tsx",
-          "line": 21
+          "line": 22
         }
       ],
       "tests": [
@@ -107831,7 +108139,7 @@
         },
         {
           "path": "src/renderer/components/GameOverScreen.tsx",
-          "line": 38
+          "line": 39
         }
       ],
       "tests": [
@@ -113980,6 +114288,18 @@
       "id": "exports:src/renderer/assets/preloadStartupAssets.ts->symbol:src/renderer/assets/preloadStartupAssets.ts#warmModePosterRasterImagesInBackground",
       "source": "file:src/renderer/assets/preloadStartupAssets.ts",
       "target": "symbol:src/renderer/assets/preloadStartupAssets.ts#warmModePosterRasterImagesInBackground",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/assets/ui/achievements/achievementArt.ts->symbol:src/renderer/assets/ui/achievements/achievementArt.ts#achievementArtUrl",
+      "source": "file:src/renderer/assets/ui/achievements/achievementArt.ts",
+      "target": "symbol:src/renderer/assets/ui/achievements/achievementArt.ts#achievementArtUrl",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/assets/ui/achievements/achievementArt.ts->symbol:src/renderer/assets/ui/achievements/achievementArt.ts#warmAchievementArt",
+      "source": "file:src/renderer/assets/ui/achievements/achievementArt.ts",
+      "target": "symbol:src/renderer/assets/ui/achievements/achievementArt.ts#warmAchievementArt",
       "kind": "exports"
     },
     {
@@ -152932,6 +153252,24 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/renderer/assets/ui/achievements/achievementArt.test.ts->src/renderer/assets/ui/achievements/achievementArt.ts",
+      "source": "file:src/renderer/assets/ui/achievements/achievementArt.test.ts",
+      "target": "file:src/renderer/assets/ui/achievements/achievementArt.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/assets/ui/achievements/achievementArt.test.ts->src/shared/save-data.ts",
+      "source": "file:src/renderer/assets/ui/achievements/achievementArt.test.ts",
+      "target": "file:src/shared/save-data.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/assets/ui/achievements/achievementArt.ts->src/shared/contracts.ts",
+      "source": "file:src/renderer/assets/ui/achievements/achievementArt.ts",
+      "target": "file:src/shared/contracts.ts",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/renderer/assets/ui/index.ts->src/renderer/assets/ui/modeArt.ts",
       "source": "file:src/renderer/assets/ui/index.ts",
       "target": "file:src/renderer/assets/ui/modeArt.ts",
@@ -155284,6 +155622,18 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/renderer/components/CollectionScreen.tsx->src/renderer/assets/ui/achievements/achievementArt.ts",
+      "source": "file:src/renderer/components/CollectionScreen.tsx",
+      "target": "file:src/renderer/assets/ui/achievements/achievementArt.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/CollectionScreen.tsx->src/renderer/assets/ui/relics/relicArt.ts",
+      "source": "file:src/renderer/components/CollectionScreen.tsx",
+      "target": "file:src/renderer/assets/ui/relics/relicArt.ts",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/renderer/components/CollectionScreen.tsx->src/renderer/audio/uiSfx.ts",
       "source": "file:src/renderer/components/CollectionScreen.tsx",
       "target": "file:src/renderer/audio/uiSfx.ts",
@@ -156493,6 +156843,12 @@
       "id": "imports:src/renderer/components/GameOverScreen.test.tsx->src/shared/save-data.ts",
       "source": "file:src/renderer/components/GameOverScreen.test.tsx",
       "target": "file:src/shared/save-data.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/GameOverScreen.tsx->src/renderer/assets/ui/achievements/achievementArt.ts",
+      "source": "file:src/renderer/components/GameOverScreen.tsx",
+      "target": "file:src/renderer/assets/ui/achievements/achievementArt.ts",
       "kind": "imports"
     },
     {
@@ -193126,6 +193482,12 @@
       "kind": "tested_by"
     },
     {
+      "id": "tested_by:src/renderer/assets/ui/achievements/achievementArt.ts->file:src/renderer/assets/ui/achievements/achievementArt.test.ts",
+      "source": "file:src/renderer/assets/ui/achievements/achievementArt.ts",
+      "target": "file:src/renderer/assets/ui/achievements/achievementArt.test.ts",
+      "kind": "tested_by"
+    },
+    {
       "id": "tested_by:src/renderer/assets/ui/modeArt.ts->file:src/renderer/assets/ui/modeArt.test.ts",
       "source": "file:src/renderer/assets/ui/modeArt.ts",
       "target": "file:src/renderer/assets/ui/modeArt.test.ts",
@@ -203551,6 +203913,12 @@
       "id": "tested_by:src/shared/save-data.ts->file:src/renderer/App.test.tsx",
       "source": "file:src/shared/save-data.ts",
       "target": "file:src/renderer/App.test.tsx",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:src/shared/save-data.ts->file:src/renderer/assets/ui/achievements/achievementArt.test.ts",
+      "source": "file:src/shared/save-data.ts",
+      "target": "file:src/renderer/assets/ui/achievements/achievementArt.test.ts",
       "kind": "tested_by"
     },
     {
