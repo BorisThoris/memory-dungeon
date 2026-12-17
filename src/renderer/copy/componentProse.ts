@@ -17,7 +17,7 @@ export const COMPONENT_PROSE = {
     realmTravelYourMatchesChangeThe: tr.s("Your matches change the arena"),
     settingsScreenTapTwoCardsTo: tr.s("Tap two cards to match. Arrow keys move focus; Enter flips."),
     /** The Input line while a pad is in hand (Deck Verified: no keyboard words in front of a controller player). */
-    settingsScreenPadInput: tr.s("The d-pad or the left stick moves between cards and A turns one. Menu pauses, B goes back."),
+    settingsScreenPadInput: tr.s("The d-pad or the left stick moves between cards and A flips one. Menu pauses, B goes back."),
     settingsScreenNothingAboutHowYou: tr.s("Nothing about how you play is sent anywhere. If you claim the world record, the name and score you enter go to the record board."),
     settingsScreenSavesStayOnThis: tr.s("Saves stay on this device; there is no cloud sync in this build."),
     settingsScreenPutsEverySettingBack: tr.s("Puts every setting back to its default. Your saves, profile level, history, honors and cosmetics are kept."),

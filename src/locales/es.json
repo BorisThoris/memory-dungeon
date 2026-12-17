@@ -600,7 +600,9 @@
   "Choose": "Elegir",
   "Choose Meteor in your inventory or dock, then select a card to strike its area. Cancelling costs nothing.": "Elige Meteoro en tu inventario o barra, luego selecciona una carta para golpear su zona. Cancelar no cuesta nada.",
   "Choose Scholar or Pin vow to add a contract": "Elige Erudito o Voto de fijación para añadir un contrato",
+  "Choose a card of a pair you have seen both cards of: it carries {0} from now on. Press Inscribe again or B to cancel.": "Elige una carta de una pareja de la que hayas visto ambas cartas: a partir de ahora lleva {0}. Pulsa Inscribir de nuevo o B para cancelar.",
   "Choose a card of a pair you have seen both cards of: it carries {0} from now on. Press Inscribe again or Escape to cancel.": "Elige una carta de una pareja cuyas dos cartas hayas visto: lleva {0} a partir de ahora. Pulsa Inscribir de nuevo o Escape para cancelar.",
+  "Choose a card to bomb. Press Bomb again or B to cancel.": "Elige una carta para bombardear. Pulsa Bomba de nuevo o B para cancelar.",
   "Choose a card to bomb. Press Bomb again or Escape to cancel.": "Elige una carta para bombardear. Pulsa Bomba de nuevo o Escape para cancelar.",
   "Choose a key for each action. Tools are counted left to right along the dock below the board. Escape, Enter, Space, Tab and the arrow keys stay as they are.": "Elige una tecla para cada acción. Las herramientas se cuentan de izquierda a derecha en la barra bajo el tablero. Escape, Intro, Espacio, Tab y las flechas se mantienen.",
   "Choose a lesson": "Elige una lección",
@@ -4002,5 +4004,6 @@
   "Live persisted accessibility pacing preference: a miss made with a Gambit or Undo in hand waits for the player instead of a clock. A Calm run waits whatever it says.": "Preferencia de ritmo de accesibilidad guardada: un fallo hecho con un Gambito o Deshacer en la mano espera al jugador en lugar de a un reloj. Una partida en Calma espera siempre, diga lo que diga.",
   "Turn a third card for the Gambit, or go on when you are ready.": "Voltea una tercera carta para el Gambito, o continúa cuando estés listo.",
   "Turn a third card for the Gambit, press Undo, or go on when you are ready.": "Voltea una tercera carta para el Gambito, pulsa Deshacer, o continúa cuando estés listo.",
-  "While you hold a Gambit or Undo, a miss stays face up until you play one or go on. Calm runs always wait. Starts with your next run.": "Mientras tengas un Gambito o Deshacer, un fallo queda boca arriba hasta que juegues uno o continúes. Las partidas en Calma siempre esperan. Empieza en tu próxima partida."
+  "While you hold a Gambit or Undo, a miss stays face up until you play one or go on. Calm runs always wait. Starts with your next run.": "Mientras tengas un Gambito o Deshacer, un fallo queda boca arriba hasta que juegues uno o continúes. Las partidas en Calma siempre esperan. Empieza en tu próxima partida.",
+  "The d-pad or the left stick moves between cards and A flips one. Menu pauses, B goes back.": "La cruz direccional o la palanca izquierda se mueven entre las cartas y A voltea una. Menú pausa, B vuelve atrás."
 }

@@ -601,6 +601,7 @@
   "Choose Meteor in your inventory or dock, then select a card to strike its area. Cancelling costs nothing.": "Escolha Meteoro no seu inventário ou na barra, depois selecione uma carta para atingir a área dela. Cancelar não custa nada.",
   "Choose Scholar or Pin vow to add a contract": "Escolha Erudito ou voto de Fixação para adicionar um contrato",
   "Choose a card of a pair you have seen both cards of: it carries {0} from now on. Press Inscribe again or Escape to cancel.": "Escolha uma carta de um par do qual você viu as duas cartas: ele carrega {0} a partir de agora. Aperte Inscrever de novo ou Esc para cancelar.",
+  "Choose a card to bomb. Press Bomb again or B to cancel.": "Escolha uma carta para bombear. Pressione Bomba novamente ou B para cancelar.",
   "Choose a card to bomb. Press Bomb again or Escape to cancel.": "Escolha uma carta para bombardear. Aperte Bomba de novo ou Esc para cancelar.",
   "Choose a key for each action. Tools are counted left to right along the dock below the board. Escape, Enter, Space, Tab and the arrow keys stay as they are.": "Escolha uma tecla para cada ação. As ferramentas são contadas da esquerda para a direita na barra abaixo do tabuleiro. Esc, Enter, Espaço, Tab e as setas permanecem como estão.",
   "Choose a lesson": "Escolha uma lição",
@@ -2928,6 +2929,7 @@
   "The cursed pair must be the last real pair you clear on this floor (not resolved early).": "O par maldito deve ser o último par real que você limpa neste andar (não resolvido antes).",
   "The cursed pair was matched early.": "O par maldito foi combinado cedo.",
   "The cycle's second boss floor and sustain pressure frame the final read.": "O segundo andar de chefe do ciclo e a pressão de sustentação emolduram a leitura final.",
+  "The d-pad or the left stick moves between cards and A flips one. Menu pauses, B goes back.": "O D-pad ou o analógico esquerdo movem entre as cartas e A vira uma. Menu pausa, B volta.",
   "The deepest floor of each run": "O andar mais profundo de cada partida",
   "The demo holds back {0} relics from the shelf. The ban list opens in the full game.": "A demo retém {0} relíquias da prateleira. A lista de banimento abre no jogo completo.",
   "The demo holds back {0} relics from the shelf; the full game has them all.": "A demo retém {0} relíquias da prateleira; o jogo completo tem todas elas.",
@@ -4002,5 +4004,6 @@
   "Live persisted accessibility pacing preference: a miss made with a Gambit or Undo in hand waits for the player instead of a clock. A Calm run waits whatever it says.": "Preferência de ritmo de acessibilidade salva: um erro feito com um Lance ou Desfazer na mão espera pelo jogador em vez de um relógio. Uma partida no Calmo espera sempre, seja qual for o ajuste.",
   "Turn a third card for the Gambit, or go on when you are ready.": "Vire uma terceira carta para o Lance, ou continue quando estiver pronto.",
   "Turn a third card for the Gambit, press Undo, or go on when you are ready.": "Vire uma terceira carta para o Lance, pressione Desfazer, ou continue quando estiver pronto.",
-  "While you hold a Gambit or Undo, a miss stays face up until you play one or go on. Calm runs always wait. Starts with your next run.": "Enquanto você tiver um Lance ou Desfazer, um erro fica virado para cima até você jogar um ou continuar. Partidas no Calmo sempre esperam. Vale a partir da próxima partida."
+  "While you hold a Gambit or Undo, a miss stays face up until you play one or go on. Calm runs always wait. Starts with your next run.": "Enquanto você tiver um Lance ou Desfazer, um erro fica virado para cima até você jogar um ou continuar. Partidas no Calmo sempre esperam. Vale a partir da próxima partida.",
+  "Choose a card of a pair you have seen both cards of: it carries {0} from now on. Press Inscribe again or B to cancel.": "Escolha uma carta de um par em que você já viu as duas cartas: ela carrega {0} a partir de agora. Pressione Inscrever novamente ou B para cancelar."
 }

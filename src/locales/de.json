@@ -600,6 +600,7 @@
   "Choose Meteor in your inventory or dock, then select a card to strike its area. Cancelling costs nothing.": "Wähle Meteor in deinem Inventar oder Dock und dann eine Karte, um ihren Bereich zu treffen. Abbrechen kostet nichts.",
   "Choose Scholar or Pin vow to add a contract": "Wähle Gelehrter oder Fixier-Schwur, um einen Vertrag hinzuzufügen",
   "Choose a card of a pair you have seen both cards of: it carries {0} from now on. Press Inscribe again or Escape to cancel.": "Wähle eine Karte eines Paars, dessen beide Karten du gesehen hast: es trägt ab sofort {0}. Drücke erneut Inschrift oder Escape zum Abbrechen.",
+  "Choose a card to bomb. Press Bomb again or B to cancel.": "Wähle eine Karte aus, die du mit einer Bombe triffst. Drücke Bombe erneut oder B, um abzubrechen.",
   "Choose a card to bomb. Press Bomb again or Escape to cancel.": "Wähle eine Karte zum Bombardieren. Drücke erneut Bombe oder Escape zum Abbrechen.",
   "Choose a key for each action. Tools are counted left to right along the dock below the board. Escape, Enter, Space, Tab and the arrow keys stay as they are.": "Wähle für jede Aktion eine Taste. Werkzeuge werden von links nach rechts im Dock unter dem Brett gezählt. Escape, Enter, Leertaste, Tab und die Pfeiltasten bleiben, wie sie sind.",
   "Choose a lesson": "Wähle eine Lektion",
@@ -3951,5 +3952,7 @@
   "The playtest has ended. Thank you.": "Das Testspiel ist beendet. Danke.",
   "The playtest is on: questions appear while you play. Copy the report and send it when you are done.": "Das Testspiel läuft: Während du spielst, erscheinen Fragen. Kopiere den Bericht und schicke ihn, wenn du fertig bist.",
   "The playtest needs the normal build": "Das Testspiel braucht die normale Version",
-  "When you are done, open Settings, About, Move progress, press Copy playtest report, and send the text to whoever invited you.": "Wenn du fertig bist, öffne Einstellungen, Über, Fortschritt übertragen, drücke Testbericht kopieren und schicke den Text an die Person, die dich eingeladen hat."
+  "When you are done, open Settings, About, Move progress, press Copy playtest report, and send the text to whoever invited you.": "Wenn du fertig bist, öffne Einstellungen, Über, Fortschritt übertragen, drücke Testbericht kopieren und schicke den Text an die Person, die dich eingeladen hat.",
+  "Choose a card of a pair you have seen both cards of: it carries {0} from now on. Press Inscribe again or B to cancel.": "Wähle eine Karte eines Paares, dessen beide Karten du gesehen hast: Sie trägt ab jetzt {0}. Drücke Inschrift erneut oder B, um abzubrechen.",
+  "The d-pad or the left stick moves between cards and A flips one. Menu pauses, B goes back.": "Das D-Pad oder der linke Analogstick wechselt zwischen den Karten, und A deckt eine auf. Menü pausiert, B geht zurück."
 }
