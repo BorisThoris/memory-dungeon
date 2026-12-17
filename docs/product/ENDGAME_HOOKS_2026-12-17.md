@@ -56,6 +56,11 @@ post-Warden states above were confirmed through the hall rooms that start on the
 
 Highest player value first, each inside the owner's design decisions (meta is variety only, no power unlocks):
 
+0. **A bug the audit found: choosing Endless shut the ladder.** A run that felled the Warden and went on into Endless
+   ends by the rent or a miss, never by `warden_cleared`, so `recordDescent` counted no Warden clear, opened no next
+   Depth and set no Endless unlock, while the achievements did count the fall. Probed with a Depth 3 Endless run:
+   `wardenClears: 0, bestDepth: 0`. `runFelledWarden` (`descent-record.ts`) now reads the Endless flag too, and the
+   results screen's firsts follow it. No rules change: the record is the profile's, not the run's.
 1. **Kit marks** (Balatro's stake stickers): for every start (each kit and no kit), the deepest Depth at which the
    Warden fell with it. Shown on the setup sheet's kit tiles and in the chase list. Mechanic block
    `progression.kit_marks`, hall room, save field `playerStats.kitMarks`.
