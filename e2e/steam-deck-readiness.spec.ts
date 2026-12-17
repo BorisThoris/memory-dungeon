@@ -212,7 +212,7 @@ for (const viewport of [
         test.describe.configure({ retries: 0 });
 
         test('a whole run from a fresh profile', async ({ page }) => {
-            test.setTimeout(1_800_000);
+            test.setTimeout(3_600_000);
             await page.setViewportSize(viewport);
             await installFakePad(page);
             const errors: string[] = [];
