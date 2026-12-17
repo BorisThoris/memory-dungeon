@@ -42,7 +42,10 @@ const log = (...a) => console.log(new Date().toISOString().slice(11, 19), ...a);
 const SAVE = JSON.stringify({
     schemaVersion: 10, bestScore: 0, achievements: {},
     settings: { masterVolume: 0, musicVolume: 0, sfxVolume: 0, displayMode: 'windowed', uiScale: 1, reduceMotion: false, graphicsQuality: 'high' },
-    onboardingDismissed: true, lastRunSummary: null, powersFtueSeen: true
+    onboardingDismissed: true, lastRunSummary: null, powersFtueSeen: true,
+    // The classic back, picked: a deep floor unlocks an earned back, which an unpicked slot puts on mid-run, and the
+    // switch re-uploads the back's art in a flip (2026-12-17). A floor's own costs are measured without that event.
+    equippedCosmetics: { card_back: 'card_back_classic' }
 });
 
 const seedStorage = (page) => page.addInitScript((save) => {

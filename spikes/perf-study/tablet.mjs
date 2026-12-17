@@ -88,9 +88,11 @@ try {
             try {
                 if (chromeInFront()) return;
                 row.interrupted = { ...row.interrupted, [name]: true };
+                // In page time, to line up with the long frames' `at`.
+                (row.stolenAt ??= []).push(Math.round(Date.now() - pageOrigin));
                 adb('shell', 'am', 'start', '-n', 'com.android.chrome/com.google.android.apps.chrome.Main');
             } catch { /* the next look tries again */ }
-        }, 3000) : null;
+        }, 2000) : null;
         const value = await step().finally(() => watch && clearInterval(watch));
         if (cdp) {
             const { profile } = await cdp.send('Profiler.stop');
@@ -104,6 +106,7 @@ try {
     await page.goto(`${GAME_URL}/`, { timeout: 180_000 });
     await page.waitForFunction(() => !!window.__memoryDungeonPerf, null, { timeout: 180_000 });
     result.gameSeamMs = Date.now() - t0;
+    const pageOrigin = await page.evaluate(() => performance.timeOrigin);
     // WAIT_BOOT=1: measure the boards after the boot's preload (the menu's Play enabled), as measure.mjs does;
     // without it the first board is measured while the boot is still preparing the run (the day's music, the art).
     if (process.env.WAIT_BOOT === '1') {
