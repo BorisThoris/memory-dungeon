@@ -6,13 +6,15 @@ import { createCardShardSystem } from './cardShardSystem';
 import { createCardDepartureWorld } from './cardDepartureWorld';
 import { getTileFaceOverlayTexture } from './tileTextures';
 
-vi.mock('./tileTextures', async () => {
+vi.mock('./tileTextures', async (importOriginal) => {
     const { Texture } = await import('three');
+    const { shareTileTexture } = await importOriginal<typeof import('./tileTextures')>();
     const face = new Texture();
     return {
         getCardFaceStaticTexture: () => face,
         getTileFaceTexture: () => face,
-        getTileFaceOverlayTexture: vi.fn(() => new Texture())
+        getTileFaceOverlayTexture: vi.fn(() => new Texture()),
+        shareTileTexture
     };
 });
 
@@ -76,6 +78,8 @@ describe('departure graphics resources', () => {
         overlays.forEach((overlay, index) => {
             expect(overlay).not.toBe(cacheTextures[index]);
             expect(overlay.source).toBe(cacheTextures[index]!.source);
+            // Sharing it does not mark the canvas changed, which uploaded it again for the card and the effect.
+            expect(overlay.source.version).toBe(0);
             // Eviction of the card's cache entry must not take ownership of the effect's clone.
             cacheTextures[index]!.dispose();
         });
