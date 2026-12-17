@@ -56,6 +56,16 @@ describe('the Descent record (DGE-031)', () => {
         expect(save.playerStats?.descent?.wardenClears).toBe(2);
     });
 
+    it('counts the Warden an Endless run went on from: the clear, the next Depth and the Endless unlock', () => {
+        // The run felled the Warden at Depth 3, chose Endless, and the rent ended it (a later Warden may even have set `fell`).
+        const endless = finished(66, 'rent_unpaid', { endless: true, wardenOutcome: 'fell', depth: 3 });
+        const save = recordDescent(createDefaultSaveData(), endless);
+        expect(save.playerStats?.descent).toMatchObject({ wardenClears: 1, bestDepth: 4, deepestFloor: 66 });
+        expect(isEndlessUnlocked(save)).toBe(true);
+        // A run that never reached Endless and did not take the win counts no clear.
+        expect(recordDescent(createDefaultSaveData(), finished(40, 'miss_budget', { depth: 3 })).playerStats?.descent).toMatchObject({ wardenClears: 0, bestDepth: 0 });
+    });
+
     it('writes nothing for a test-pace run or a shared table', () => {
         const save = createDefaultSaveData();
         expect(recordDescent(save, withFastDescent(finished(60, 'warden_cleared')))).toBe(save);

@@ -29,6 +29,10 @@ describe('the Descent on the results screen (DGE-007)', () => {
         expect(summarizeDescent(runAt(18), record).firsts).toEqual([]);
         expect(summarizeDescent(runAt(60, { runEndReason: 'warden_cleared' }), record).firsts).toContain('the first Warden felled');
         expect(summarizeDescent(runAt(30), null).firsts).toEqual([]);
+        // An Endless run went on from a felled Warden: the rent ended it, and the firsts still name the Warden and the Depth.
+        const endless = summarizeDescent(runAt(64, { runEndReason: 'rent_unpaid', endless: true, depth: 2 }), { ...record, bestDepth: 2 }).firsts;
+        expect(endless).toContain('the first Warden felled');
+        expect(endless).toContain('Depth 3 opened');
     });
 
     it('the share sentence carries the act and the Dread, and its key still parses', () => {

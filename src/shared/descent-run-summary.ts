@@ -5,6 +5,7 @@ import { DREAD_TIERS, dreadForRun, dreadTier } from './dread-rules';
 import { nextMilestone } from './milestone-rules';
 import { runNonNegativeInteger } from './run-number-guards';
 import { MAX_DEPTH, runDepth } from './depth-rules';
+import { runFelledWarden } from './descent-record';
 
 /**
  * Where a run ended, in the Descent's words (DGE-007): the act, the Dread tier, the next milestone
@@ -30,21 +31,23 @@ const actIndex = (id: string | null | undefined): number => DESCENT_ACTS.findInd
 const tierIndex = (id: string | null | undefined): number => DREAD_TIERS.findIndex((tier) => tier.id === id);
 
 export const summarizeDescent = (
-    run: Pick<RunState, 'board' | 'stats' | 'runEndReason' | 'dreadRagingFloors' | 'dreadWildFloors'> & Partial<Pick<RunState, 'depth' | 'runRulesVersion'>>,
+    run: Pick<RunState, 'board' | 'stats' | 'runEndReason' | 'dreadRagingFloors' | 'dreadWildFloors'> & Partial<Pick<RunState, 'depth' | 'runRulesVersion' | 'endless'>>,
     recordAtStart: DescentRecordPersisted | null
 ): DescentRunSummary => {
     const floor = Math.max(1, runNonNegativeInteger(run.stats.highestLevel), runNonNegativeInteger(run.board?.level));
     const act = descentActForLevel(floor, run.runRulesVersion);
     const tier = dreadTier(dreadForRun(run)).tier;
     const won = run.runEndReason === 'warden_cleared';
+    // Endless counts the Warden it went on from (`runFelledWarden`): its firsts say so; its next boss is still ahead.
+    const felled = runFelledWarden(run);
     const ahead = nextMilestone(floor, run.runRulesVersion);
     const firsts: string[] = [];
     if (recordAtStart) {
         if (actIndex(act.id) > 0 && actIndex(act.id) > actIndex(recordAtStart.deepestActId)) firsts.push(tr`first time in ${act.title}`);
-        if (won && recordAtStart.wardenClears === 0) firsts.push(tr.s('the first Warden felled'));
+        if (felled && recordAtStart.wardenClears === 0) firsts.push(tr.s('the first Warden felled'));
         if (tierIndex(tier.id) > 0 && tierIndex(tier.id) > tierIndex(recordAtStart.deepestDreadTierId)) firsts.push(tr`first time at ${tier.name}`);
         if (floor > recordAtStart.deepestFloor && recordAtStart.deepestFloor > 0) firsts.push(tr`deepest yet, past floor ${recordAtStart.deepestFloor}`);
-        if (won && runDepth(run) < MAX_DEPTH && runDepth(run) + 1 > recordAtStart.bestDepth) firsts.push(tr`Depth ${runDepth(run) + 1} opened`);
+        if (felled && runDepth(run) < MAX_DEPTH && runDepth(run) + 1 > recordAtStart.bestDepth) firsts.push(tr`Depth ${runDepth(run) + 1} opened`);
     }
     return {
         floor,
