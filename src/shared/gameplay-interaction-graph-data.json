@@ -4300,6 +4300,75 @@
                 "src/shared/kit-marks-rules.test.ts",
                 "src/shared/test-hall-rooms.test.ts"
             ]
+        },
+        {
+            "id": "progression.authored_challenges",
+            "label": "Authored challenges",
+            "kind": "progression",
+            "role": "a_fixed_list_of_hand_made_setups_completed_by_felling_the_warden_a_title_at_most_never_a_power",
+            "evidence": [
+                "src/shared/authored-challenges.ts",
+                "src/shared/cosmetics.ts",
+                "src/renderer/store/runStartState.ts",
+                "src/renderer/store/runResolutionController.ts",
+                "src/renderer/components/ChooseYourPathScreen.tsx"
+            ],
+            "reads": [
+                "challengeId",
+                "wardenOutcome",
+                "endless",
+                "challengesCompleted"
+            ],
+            "writes": [
+                "challengesCompleted"
+            ],
+            "enables": [],
+            "blocks": [],
+            "softlockGuards": [
+                "every-challenge-won-by-the-ten-percent-player",
+                "a-completed-mark-is-never-taken-back"
+            ],
+            "tests": [
+                "src/shared/authored-challenges.test.ts",
+                "src/shared/test-hall-rooms.test.ts"
+            ]
+        },
+        {
+            "id": "progression.seeded_trials",
+            "label": "Seeded trials",
+            "kind": "progression",
+            "role": "one_seed_a_day_and_one_a_week_with_fixed_modifiers_the_first_attempt_counts_on_its_own_board",
+            "evidence": [
+                "src/shared/daily-seed.ts",
+                "src/shared/trial-modifiers.ts",
+                "src/renderer/store/runStartState.ts",
+                "src/renderer/store/runResolutionController.ts",
+                "src/renderer/components/ChooseYourPathScreen.tsx",
+                "src/main/steam-leaderboards.ts",
+                "scripts/sim-trials.ts"
+            ],
+            "reads": [
+                "dailySeed",
+                "weeklyTrial",
+                "wardenOutcome",
+                "depth",
+                "startingKit"
+            ],
+            "writes": [
+                "dailySeed",
+                "weeklyTrial"
+            ],
+            "enables": [],
+            "blocks": [],
+            "softlockGuards": [
+                "every-weeks-set-measured-at-the-warden-bar",
+                "a-trial-opens-one-depth-past-the-ladder-at-most"
+            ],
+            "tests": [
+                "src/shared/daily-seed.test.ts",
+                "src/shared/trial-modifiers.test.ts",
+                "src/shared/test-hall-rooms.test.ts"
+            ]
         }
     ],
     "edges": [
@@ -6186,6 +6255,30 @@
             "target": "feedback.gameplay_hud",
             "kind": "displays",
             "label": "each start’s mark on the setup sheet, and the starts still unmarked in the chase list after a win"
+        },
+        {
+            "source": "hazard.warden",
+            "target": "progression.authored_challenges",
+            "kind": "triggers",
+            "label": "the Warden felled under a challenge completes it"
+        },
+        {
+            "source": "progression.authored_challenges",
+            "target": "feedback.gameplay_hud",
+            "kind": "displays",
+            "label": "the list with each completed mark, the challenge in the run details, and the completion on the results"
+        },
+        {
+            "source": "hazard.warden",
+            "target": "progression.seeded_trials",
+            "kind": "triggers",
+            "label": "the counted attempt ends, the Warden felled or not, and the period keeps it"
+        },
+        {
+            "source": "progression.seeded_trials",
+            "target": "feedback.gameplay_hud",
+            "kind": "displays",
+            "label": "the day’s modifier and the week’s set on their entries, in the run details and on the results"
         }
     ],
     "coverage": {

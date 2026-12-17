@@ -3,6 +3,7 @@
 import type { MechanicBlock } from './define';
 import almanac from './almanac/mechanic';
 import anvil from './anvil/mechanic';
+import authoredChallenges from './authored_challenges/mechanic';
 import bellows from './bellows/mechanic';
 import boardTurnResolution from './board_turn_resolution/mechanic';
 import bomb from './bomb/mechanic';
@@ -93,6 +94,7 @@ import scoreAndRewards from './score_and_rewards/mechanic';
 import scoreGlint from './score_glint/mechanic';
 import scoutsCord from './scouts_cord/mechanic';
 import scythe from './scythe/mechanic';
+import seededTrials from './seeded_trials/mechanic';
 import sessionTracking from './session_tracking/mechanic';
 import shuffle from './shuffle/mechanic';
 import shuffleCharge from './shuffle_charge/mechanic';
@@ -121,4 +123,4 @@ import wildMatchToken from './wild_match_token/mechanic';
 import wildRun from './wild_run/mechanic';
 
 /** Every mechanic block, in folder order. */
-export const MECHANIC_BLOCKS: readonly MechanicBlock[] = [almanac, anvil, bellows, boardTurnResolution, bomb, bossReward, buildEvaluation, cartographer, carve, chainChunkFever, cleanup, colossus, comboHeatPerks, compassNeedle, conduit, contractLoadout, crucibleCharge, curio, decidingRelics, depths, dread, dreadComposition, echo, elementAlchemy, elementGroups, elementResonance, endlessRent, featuredStreak, flashPair, flashPairCharge, flint, floorClear, flurry, fold, fuseCord, gambit, gambitToken, gameplayCommands, gameplayHud, gameplayReplay, gleanersBasket, gold, gravediggersSpade, heavy, hold, hourglassPair, ignitionZone, inscribe, jewelersLoupe, keeper, kinshipKnot, kitMarks, lanternLight, layers, learnedRule, lodestone, lookingGlass, magpieThief, masks, masonsSquare, matchRule, memorize, meteorCharge, meteorShard, missBank, mutatorLoadout, nBackAnchor, peek, peekCharge, pendulum, pin, plumbLine, powderKeg, quenchTongs, rarityRanks, realmSway, realmTravel, realmWeather, regionShuffle, regionShuffleCharge, relicBans, relicEvolutions, relics, reprise, restlessFloor, runFlow, runSetup, runSummary, scoreAndRewards, scoreGlint, scoutsCord, scythe, sessionTracking, shuffle, shuffleCharge, sickle, skittishCards, sleepers, softlockFairness, spiral, startingKits, stasis, stillBellCharge, storeStop, stormGlassCharge, surveyorsChain, sweep, tileSwap, turncoatPair, undoCharge, undoResolve, voidSpew, wanderers, warden, wildJokerTile, wildMatch, wildMatchToken, wildRun];
+export const MECHANIC_BLOCKS: readonly MechanicBlock[] = [almanac, anvil, authoredChallenges, bellows, boardTurnResolution, bomb, bossReward, buildEvaluation, cartographer, carve, chainChunkFever, cleanup, colossus, comboHeatPerks, compassNeedle, conduit, contractLoadout, crucibleCharge, curio, decidingRelics, depths, dread, dreadComposition, echo, elementAlchemy, elementGroups, elementResonance, endlessRent, featuredStreak, flashPair, flashPairCharge, flint, floorClear, flurry, fold, fuseCord, gambit, gambitToken, gameplayCommands, gameplayHud, gameplayReplay, gleanersBasket, gold, gravediggersSpade, heavy, hold, hourglassPair, ignitionZone, inscribe, jewelersLoupe, keeper, kinshipKnot, kitMarks, lanternLight, layers, learnedRule, lodestone, lookingGlass, magpieThief, masks, masonsSquare, matchRule, memorize, meteorCharge, meteorShard, missBank, mutatorLoadout, nBackAnchor, peek, peekCharge, pendulum, pin, plumbLine, powderKeg, quenchTongs, rarityRanks, realmSway, realmTravel, realmWeather, regionShuffle, regionShuffleCharge, relicBans, relicEvolutions, relics, reprise, restlessFloor, runFlow, runSetup, runSummary, scoreAndRewards, scoreGlint, scoutsCord, scythe, seededTrials, sessionTracking, shuffle, shuffleCharge, sickle, skittishCards, sleepers, softlockFairness, spiral, startingKits, stasis, stillBellCharge, storeStop, stormGlassCharge, surveyorsChain, sweep, tileSwap, turncoatPair, undoCharge, undoResolve, voidSpew, wanderers, warden, wildJokerTile, wildMatch, wildMatchToken, wildRun];
