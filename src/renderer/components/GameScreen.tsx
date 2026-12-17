@@ -2155,7 +2155,7 @@ const GameScreen = ({ achievements, run, suppressStatusOverlays = false }: GameS
                 charges: run.bombCharges,
                 armed: bombArmed,
                 disabled: bombTargetTileId(run) === null && bombChoices.length === 0,
-                title: bombArmed ? BOMB_TOOL_COPY.armed
+                title: bombArmed ? (padPrompts ? BOMB_TOOL_COPY.armedPad : BOMB_TOOL_COPY.armed)
                     : bombTargetTileId(run) !== null ? BOMB_TOOL_COPY.ready
                     : run.status === 'resolving' ? BOMB_TOOL_COPY.resolving
                     : run.status !== 'playing' ? BOMB_TOOL_COPY.unavailable
@@ -2199,7 +2199,7 @@ const GameScreen = ({ achievements, run, suppressStatusOverlays = false }: GameS
                 charges: run.inscribeCharges ?? 0,
                 armed: inscribeTrait !== null,
                 disabled: inscribeChoices.length === 0,
-                title: inscribeTrait ? INSCRIBE_TOOL_COPY.armed(inscribeTrait)
+                title: inscribeTrait ? (padPrompts ? INSCRIBE_TOOL_COPY.armedPad : INSCRIBE_TOOL_COPY.armed)(inscribeTrait)
                     : inscribeChoices.length > 0 ? INSCRIBE_TOOL_COPY.ready
                     : INSCRIBE_TOOL_COPY.blocked(run.board.tiles.map((tile) => inscribeBlocked(run, tile.id)).find((block) => block === 'status' || block === 'flipped') ?? 'none'),
                 onClick: () => {
@@ -2458,7 +2458,7 @@ const GameScreen = ({ achievements, run, suppressStatusOverlays = false }: GameS
                         data-html-ui-layer="gameplay-chrome-v2"
                     >
                         <RunShell
-                            feedback={run.meteorArmed ? METEOR_TOOL_COPY.armed : bombArmed ? BOMB_TOOL_COPY.armed : inscribeTrait ? INSCRIBE_TOOL_COPY.armed(inscribeTrait) : ''}
+                            feedback={run.meteorArmed ? METEOR_TOOL_COPY.armed : bombArmed ? (padPrompts ? BOMB_TOOL_COPY.armedPad : BOMB_TOOL_COPY.armed) : inscribeTrait ? (padPrompts ? INSCRIBE_TOOL_COPY.armedPad : INSCRIBE_TOOL_COPY.armed)(inscribeTrait) : ''}
                             onboardingLine={!bombArmed && onboardingStep && run.status === 'playing' ? onboardingStep.prompt : null}
                             hintLine={bombArmed || run.meteorArmed ? null : curioItemHint(run)}
                             onPause={pause}
@@ -2466,7 +2466,7 @@ const GameScreen = ({ achievements, run, suppressStatusOverlays = false }: GameS
                             personalBestDepth={run.achievementsEnabled && (run.board?.level ?? 0) > profileDeepestFloor(saveData)}
                             playtest={playtestOn}
                             musicCredit={settingsDailyMusicEnabled ? dailyMusicCreditLine(runRealmId(run)) : null}
-                            politeAnnouncement={run.meteorArmed ? METEOR_TOOL_COPY.armed : bombArmed ? BOMB_TOOL_COPY.armed : inscribeTrait ? INSCRIBE_TOOL_COPY.armed(inscribeTrait) : politeHudAnnouncement}
+                            politeAnnouncement={run.meteorArmed ? METEOR_TOOL_COPY.armed : bombArmed ? (padPrompts ? BOMB_TOOL_COPY.armedPad : BOMB_TOOL_COPY.armed) : inscribeTrait ? (padPrompts ? INSCRIBE_TOOL_COPY.armedPad : INSCRIBE_TOOL_COPY.armed)(inscribeTrait) : politeHudAnnouncement}
                             reduceMotion={reduceMotion}
                             run={run}
                             sfxGain={shuffleSfxGain}

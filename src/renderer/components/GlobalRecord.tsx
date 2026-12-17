@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { desktopClient } from '../desktop-client';
-import { useGamepadConnected } from '../hooks/useGamepadNavigation';
+import { useSteamTextKeyboard } from '../input/useSteamTextKeyboard';
 import { fetchGlobalRecord, submitGlobalRecord, type GlobalRecord, type GlobalRecordEvidence } from '../records/globalRecord';
 import { reject } from '../records/playerNames.mjs';
 import OverlayModal from './OverlayModal';
@@ -89,38 +89,6 @@ const WorldRecordBadge = ({ onChallenge, waiting }: { onChallenge: () => void; w
     </section>;
 };
 
-/** A focus and the click that caused it arrive together; one keyboard request covers both. */
-const KEYBOARD_REQUEST_DEBOUNCE_MS = 400;
-
-/**
- * Steam's floating keyboard for the name field (SR-C3). A Deck or a pad player has no keyboard to
- * type a name with; Steam can lay one over the game, placed clear of the field. Asked on focus and
- * again on a click, since a keyboard the player dismissed does not come back on focus alone. Main
- * decides whether it is wanted (a Deck, or a pad plugged in); in a browser this resolves false.
- */
-const useGamepadKeyboard = (): ((field: HTMLInputElement) => void) => {
-    const padConnected = useGamepadConnected();
-    const lastRequestAt = useRef(0);
-    return (field) => {
-        const now = Date.now();
-        if (now - lastRequestAt.current < KEYBOARD_REQUEST_DEBOUNCE_MS) return;
-        lastRequestAt.current = now;
-        const rect = field.getBoundingClientRect();
-        const scale = typeof window !== 'undefined' && window.devicePixelRatio > 0 ? window.devicePixelRatio : 1;
-        try {
-            void desktopClient.showGamepadKeyboard?.({
-                x: Math.round(rect.left * scale),
-                y: Math.round(rect.top * scale),
-                width: Math.round(rect.width * scale),
-                height: Math.round(rect.height * scale),
-                padConnected
-            })?.catch?.(() => {});
-        } catch {
-            /* No keyboard is no worse than before: the field still takes typing. */
-        }
-    };
-};
-
 const onSteam = async (): Promise<boolean> => {
     try { return (await desktopClient.isSteamConnected?.()) === true; } catch { return false; }
 };
@@ -134,7 +102,7 @@ export const GlobalRecordResult = ({ score, resultKey, eligible: eligibleRun = t
     const [error, setError] = useState('');
     const [busy, setBusy] = useState(false);
     const [outcome, setOutcome] = useState<'saved' | 'beaten' | null>(null);
-    const openGamepadKeyboard = useGamepadKeyboard();
+    const openGamepadKeyboard = useSteamTextKeyboard();
     useEffect(() => {
         let alive = true;
         setOpen(false);setOutcome(null);setError('');setName('');

@@ -34,6 +34,7 @@ import OverlayModal from './OverlayModal';
 import { PortalScene } from './PortalScene';
 import { DepthMark, VowGlyph } from '../ui/inkGlyphs';
 import styles from './ChooseYourPathScreen.module.css';
+import { useSteamTextKeyboard } from '../input/useSteamTextKeyboard';
 import { CHOOSE_YOUR_PATH_COPY, CLASSIC_SETUP_COPY } from '../copy/screenCopy';
 import { DEFAULT_CLASSIC_RUN_SETUP, type ClassicRunSetup } from '../../shared/classic-run-setup';
 import { dailyDateKeyUtc, dailyDayOf } from '../../shared/daily-seed';
@@ -138,6 +139,7 @@ const ChooseYourPathScreen = (): ReactElement => {
     const [query, setQuery] = useState('');
     const [group, setGroup] = useState<RunModeGroup | null>(null);
     const [sharedKeyText, setSharedKeyText] = useState('');
+    const openSteamKeyboard = useSteamTextKeyboard();
     const [sharedKeyRejected, setSharedKeyRejected] = useState(false);
     const [detailMode, setDetailMode] = useState<RunModeDefinition | null>(null);
     const [setupOpen, setSetupOpen] = useState(false);
@@ -540,6 +542,7 @@ const ChooseYourPathScreen = (): ReactElement => {
                                                     autoComplete="off"
                                                     id="choose-path-mode-filter"
                                                     onChange={(event) => setQuery(event.target.value)}
+                                                    onClick={(event) => openSteamKeyboard(event.currentTarget)}
                                                     placeholder={tr.s("Search modes")}
                                                     type="search"
                                                     value={query}
@@ -625,6 +628,8 @@ const ChooseYourPathScreen = (): ReactElement => {
                                         <span className={styles.srOnly}>{CHOOSE_YOUR_PATH_COPY.sharedRunLabel}</span>
                                         <input
                                             autoComplete="off"
+                                            data-testid="choose-path-shared-run-key"
+                                            onClick={(event) => openSteamKeyboard(event.currentTarget)}
                                             onChange={(event) => {
                                                 setSharedKeyText(event.target.value);
                                                 setSharedKeyRejected(false);
