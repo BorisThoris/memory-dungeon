@@ -16,7 +16,7 @@ export interface SaveFieldPolicy {
     recoveryPolicy: string;
 }
 
-export const SAVE_FIELD_POLICY_VERSION = 'save-224-v19';
+export const SAVE_FIELD_POLICY_VERSION = 'save-224-v20';
 
 const SAVE_FIELD_POLICIES: readonly SaveFieldPolicy[] = [
     {
@@ -223,6 +223,22 @@ const SAVE_FIELD_POLICIES: readonly SaveFieldPolicy[] = [
         migrationRequiredWhenChanged: true,
         recoveryPolicy:
             'Kit marks (kit-marks-rules.ts): a profile without them reads as no start marked (runs before them are not reconstructed). A start this build does not ship, or a Depth that is not a whole number from 0 to the ladder\'s last, is dropped; a mark only ever rises, so a damaged entry can cost a mark but never adds one.'
+    },
+    {
+        field: 'playerStats.weeklyTrial',
+        scope: 'persisted_save',
+        owner: 'PlayerStatsPersisted',
+        migrationRequiredWhenChanged: true,
+        recoveryPolicy:
+            'The weekly trial (daily-seed.ts), the daily record\'s shape with an ISO week key (YYYYWww) for the day. A profile without it reads as no week played. A week key that is not a real ISO week, or a missing rules version, is dropped; one entry per week, the last sixty kept, the weeks-played total never below the weeks kept. A week spent on its first start stays spent.'
+    },
+    {
+        field: 'playerStats.challengesCompleted',
+        scope: 'persisted_save',
+        owner: 'PlayerStatsPersisted',
+        migrationRequiredWhenChanged: true,
+        recoveryPolicy:
+            'Authored challenges completed (authored-challenges.ts). A profile without the list reads as none completed. An id this build does not list, or a repeat, is dropped; the list only grows, so a damaged entry can cost a mark but never adds one. A title it names is derived from it, never stored apart.'
     }
 ];
 

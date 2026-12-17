@@ -1,7 +1,8 @@
 import { FEAT_IDS, FEAT_OPTION_IDS, featOptionTag, featTag } from './feat-unlocks';
 import { ENDLESS_UNLOCK_TAG, normalizeDescentRecord } from './descent-record';
 import { normalizeReplayRecord } from './replay-record';
-import { normalizeDailyRecord } from './daily-seed';
+import { normalizeDailyRecord, normalizeWeeklyRecord } from './daily-seed';
+import { normalizeChallengesCompleted } from './authored-challenges';
 import { normalizeStartingKitsCleared } from './starting-kit-rules';
 import { normalizeKitMarks } from './kit-marks-rules';
 import { normalizePlaytestRuns } from './playtest-run-log';
@@ -740,6 +741,10 @@ export const normalizeSaveData = (input?: SaveDataNormalizationInput | null): Sa
             ...(psIn.replayRecord !== undefined ? { replayRecord: normalizeReplayRecord(psIn.replayRecord) } : {}),
             // Today's descent (`daily-seed.ts`): kept only when the save carries one, a damaged day dropped.
             ...(psIn.dailySeed !== undefined ? { dailySeed: normalizeDailyRecord(psIn.dailySeed) } : {}),
+            // The weekly trial (`daily-seed.ts`): the daily's record with a week for a day, kept only when the save carries one.
+            ...(psIn.weeklyTrial !== undefined ? { weeklyTrial: normalizeWeeklyRecord(psIn.weeklyTrial) } : {}),
+            // Authored challenges (`authored-challenges.ts`): kept only when one is completed, an unknown id dropped.
+            ...(normalizeChallengesCompleted(psIn.challengesCompleted).length > 0 ? { challengesCompleted: normalizeChallengesCompleted(psIn.challengesCompleted) } : {}),
             // The kits a floor was cleared with (`ACH_KIT_EVERY`): kept only when it names a shipped kit.
             ...(normalizeStartingKitsCleared(psIn.startingKitsCleared).length > 0
                 ? { startingKitsCleared: normalizeStartingKitsCleared(psIn.startingKitsCleared) }
