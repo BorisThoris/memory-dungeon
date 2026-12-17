@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { getFocusableElements, handleTabFocusTrapEvent } from './focusables';
+import { focusFirstTabbableOrContainer, getFocusableElements, handleTabFocusTrapEvent } from './focusables';
 
 describe('focusables', () => {
     afterEach(() => {
@@ -44,5 +44,20 @@ describe('focusables', () => {
 
         expect(event.preventDefault).toHaveBeenCalledTimes(1);
         expect(document.activeElement?.textContent).toBe('First command');
+    });
+});
+
+describe('focusFirstTabbableOrContainer', () => {
+    it('opens a dialog on its first control, not on a body that only takes the focus to scroll', () => {
+        const dialog = document.createElement('div');
+        const body = document.createElement('div');
+        body.setAttribute('tabindex', '0');
+        body.dataset.scrollRegion = 'true';
+        const resume = document.createElement('button');
+        dialog.append(body, resume);
+        document.body.append(dialog);
+        focusFirstTabbableOrContainer(dialog);
+        expect(document.activeElement).toBe(resume);
+        dialog.remove();
     });
 });
