@@ -49,8 +49,9 @@ export const normalizeDescentRecord = (input: unknown): DescentRecordPersisted =
  * end reason alone missed it: a player who chose Endless at Depth n had the Warden counted by the achievements but
  * not by the record, and Depth n + 1 stayed shut (found 2026-12-17, `ENDGAME_HOOKS_2026-12-17.md`).
  */
-export const runFelledWarden = (run: Pick<RunState, 'runEndReason' | 'endless'>): boolean =>
-    run.runEndReason === 'warden_cleared' || run.endless === true;
+export const runFelledWarden = (run: Partial<Pick<RunState, 'runEndReason' | 'endless' | 'wardenOutcome'>>): boolean =>
+    // `wardenOutcome: 'cleared'` is the floor's clear itself, before the player has chosen (the kit marks' hall room reads it there).
+    run.runEndReason === 'warden_cleared' || run.endless === true || run.wardenOutcome === 'cleared';
 
 /** Whether this profile has cleared the Warden and so opened Endless. */
 export const isEndlessUnlocked = (save: Pick<SaveData, 'unlocks'>): boolean => (save.unlocks ?? []).includes(ENDLESS_UNLOCK_TAG);

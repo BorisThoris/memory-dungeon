@@ -1055,7 +1055,7 @@
 
 .kitOption {
     display: grid;
-    grid-template-columns: auto auto 1fr;
+    grid-template-columns: auto auto 1fr auto;
     align-items: center;
     gap: 0.6rem;
     min-height: var(--margin-touch);
@@ -1085,6 +1085,45 @@
     color: var(--margin-gold);
     font-style: italic;
     font-size: 0.78rem;
+}
+
+/* Kit marks (`kit-marks-rules.ts`): the line under a kit's trade, and the Depth in the tile's corner. */
+.kitMarkNote {
+    color: var(--margin-gold);
+    font-style: italic;
+    font-size: 0.78rem;
+}
+
+/* In the list the line under the trade says the mark; the corner badge is for the tiles. */
+.setupGroup:not([data-kits='tiles']) .kitMark {
+    display: none;
+}
+
+.kitMark {
+    justify-self: end;
+    min-width: 1.3rem;
+    padding: 0 0.25rem;
+    border: 1px solid var(--margin-gold);
+    border-radius: 0.65rem;
+    color: var(--margin-gold);
+    font-size: 0.72rem;
+    line-height: 1.2rem;
+    text-align: center;
+}
+
+.setupGroup[data-kits='tiles'] .kitMark {
+    position: absolute;
+    top: -0.3rem;
+    right: -0.3rem;
+    min-width: 1.1rem;
+    padding: 0 0.15rem;
+    background: var(--margin-ink, #14110d);
+    font-size: 0.66rem;
+    line-height: 1rem;
+}
+
+.setupGroup[data-kits='tiles'] .kitChosen .kitMarkNote {
+    display: block;
 }
 
 .kitNoArt {

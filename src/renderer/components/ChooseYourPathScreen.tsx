@@ -4,6 +4,7 @@ import { GAME_RULES_VERSION } from '../../shared/contracts';
 import { legalRelicBans } from '../../shared/relic-ban-rules';
 import { normalizeDescentRecord } from '../../shared/descent-record';
 import { DEPTH_RUNGS, MAX_DEPTH } from '../../shared/depth-rules';
+import { KIT_MARK_PLAIN, kitMarkDepth, kitMarkLine, normalizeKitMarks } from '../../shared/kit-marks-rules';
 import { hasFeatOption } from '../../shared/feat-unlocks';
 import { useCallback, useId, useMemo, useState, type CSSProperties, type ReactElement, type ReactNode } from 'react';
 import { useShallow } from 'zustand/react/shallow';
@@ -184,6 +185,8 @@ const ChooseYourPathScreen = (): ReactElement => {
     }, [browseModes, group, query]);
     const gateRows = useMemo(() => getChallengeModeGateRows(saveData), [saveData]);
     const bestDepthOpened = normalizeDescentRecord(saveData.playerStats?.descent).bestDepth;
+    // Kit marks (`kit-marks-rules.ts`): the deepest Depth the Warden fell at with each start, on its tile.
+    const kitMarks = normalizeKitMarks(saveData.playerStats?.kitMarks);
     /*
      * The setup sheet's kits as a row of their art rather than a list: on a phone or a short window, where
      * six rows of art and words are taller than the sheet, and wherever the Depths add their group, which
@@ -751,7 +754,15 @@ const ChooseYourPathScreen = (): ReactElement => {
                                             <strong>{kit ? kit.title : CLASSIC_SETUP_COPY.kitNone}</strong>
                                             <span>{kit ? kit.body : CLASSIC_SETUP_COPY.kitNoneBody}</span>
                                             {kitLocked ? <em className={styles.kitLockedNote}>{DEMO_LOCK_COPY.inFullGame()}</em> : null}
+                                            {kitMarkDepth(kitMarks, kit?.id ?? KIT_MARK_PLAIN) !== null ? <em className={styles.kitMarkNote}>{kitMarkLine(kitMarks, kit?.id ?? KIT_MARK_PLAIN)}</em> : null}
                                         </span>
+                                        {/* The mark on the tile: the Depth the Warden fell at with this start (a dot at Depth 0). */}
+                                        {(() => {
+                                            const marked = kitMarkDepth(kitMarks, kit?.id ?? KIT_MARK_PLAIN);
+                                            return marked === null ? null : (
+                                                <span aria-hidden="true" className={styles.kitMark} data-testid={`setup-kit-mark-${kit?.id ?? 'none'}`}>{marked > 0 ? marked : '\u2022'}</span>
+                                            );
+                                        })()}
                                     </label>
                                     );
                                 })}
@@ -763,6 +774,7 @@ const ChooseYourPathScreen = (): ReactElement => {
                                     <p className={styles.kitChosen} data-testid="setup-kit-chosen">
                                         <strong>{chosen ? chosen.title : CLASSIC_SETUP_COPY.kitNone}</strong>
                                         <span>{chosen ? chosen.body : CLASSIC_SETUP_COPY.kitNoneBody}</span>
+                                        <em className={styles.kitMarkNote} data-testid="setup-kit-chosen-mark">{kitMarkLine(kitMarks, chosen?.id ?? KIT_MARK_PLAIN)}</em>
                                     </p>
                                 );
                             })() : null}
