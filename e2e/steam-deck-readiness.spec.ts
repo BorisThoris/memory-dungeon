@@ -322,7 +322,8 @@ for (const viewport of [
                             const gold = await readGold(page);
                             expect(await store.locator('[data-testid^="store-buy-"]:enabled').count(), `something to buy with ${gold} gold`).toBeGreaterThan(0);
                             await padPress(page, { testId: '^store-buy-' }, 'a store item');
-                            await expect.poll(() => readGold(page), { timeout: 15_000, message: 'A on Buy spent gold' }).toBeLessThan(gold);
+                            // A minute: at a load of 35 the buy landed (its status line said so) after 15 s had passed.
+                            await expect.poll(() => readGold(page), { timeout: 60_000, message: 'A on Buy spent gold' }).toBeLessThan(gold);
                             bought = true;
                         }
                         await padPress(page, { name: 'descend' }, 'Descend');
