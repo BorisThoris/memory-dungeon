@@ -10,7 +10,8 @@ import {
     type ClassicRunSetup
 } from '../../shared/classic-run-setup';
 import type { RunShareKey } from '../../shared/run-share-key';
-import { dailyShareKey } from '../../shared/daily-seed';
+import { trialShareKey } from '../../shared/daily-seed';
+import { authoredChallenge, challengeRunOptions } from '../../shared/authored-challenges';
 import { getActiveContentLock } from '../../shared/content-lock-state';
 import { applyRunSettings } from '../../shared/run-settings-rules';
 import { withFastDescent } from '../../shared/descent-pace-rules';
@@ -63,8 +64,13 @@ export type RunStartRequest =
     | { kind: 'endless'; setup?: ClassicRunSetup }
     | { kind: 'passAndPlay'; seats: number }
     | { key: RunShareKey; kind: 'shared' }
-    /** Today's descent (`daily-seed.ts`): the day's seed, and whether this start is the day's counted attempt. */
-    | { dateKey: string; counted: boolean; kind: 'dailySeed' };
+    /**
+     * A seeded trial (`daily-seed.ts`): today's descent (a day key) or the weekly trial (a week key), and whether this
+     * start is the trial's counted attempt.
+     */
+    | { dateKey: string; counted: boolean; kind: 'dailySeed' }
+    /** An authored challenge (`authored-challenges.ts`): its setup on a fresh seed. */
+    | { challengeId: string; kind: 'challenge' };
 
 interface RunStartPlan {
     patch: RunStartStatePatch;
@@ -82,7 +88,12 @@ export const createRunStartPlan = ({
     settings: Settings;
 }): RunStartPlan | null => {
     // The demo has no Today's descent (`content-lock.ts`): its seed and its Steam board are the full game's.
-    if (request.kind === 'dailySeed' && !getActiveContentLock().dailySeedOpen) {
+    // The seeded trials and the challenges are the full game's, as the daily is.
+    if ((request.kind === 'dailySeed' || request.kind === 'challenge') && !getActiveContentLock().dailySeedOpen) {
+        return null;
+    }
+    const challenge = request.kind === 'challenge' ? authoredChallenge(request.challengeId) : null;
+    if (request.kind === 'challenge' && !challenge) {
         return null;
     }
     const bestScore = saveData.bestScore;
@@ -130,10 +141,15 @@ export const createRunStartPlan = ({
              * floor stay out, so everyone on one rules version is dealt the same game.
              */
             run = {
-                ...createRunFromShareKey(dailyShareKey(request.dateKey, GAME_RULES_VERSION), bestScore),
+                ...createRunFromShareKey(trialShareKey(request.dateKey, GAME_RULES_VERSION), bestScore),
                 dailySeed: { dateKey: request.dateKey, counted: request.counted }
             };
             telemetryExtra = { dailySeed: true, dailyCounted: request.counted };
+            break;
+        }
+        case 'challenge': {
+            run = createChallengeRun(challenge!, saveData);
+            telemetryExtra = { challenge: challenge!.id };
             break;
         }
     }
@@ -174,8 +190,22 @@ export const createRestartRun = (previousRun: RunState | null, saveData: SaveDat
     return previousRun?.comboCashIn ? { ...paced, comboCashIn: true } : paced;
 };
 
+/**
+ * An authored challenge's run: its setup on a fresh seed, with the profile's runs (for the omens) and never its ban
+ * list or first-run floor, since the challenge is the same for everyone.
+ */
+const createChallengeRun = (challenge: NonNullable<ReturnType<typeof authoredChallenge>>, saveData: SaveData): RunState => ({
+    ...createNewRun(saveData.bestScore, { ...challengeRunOptions(challenge), runsFinished: Math.max(0, Math.floor(saveData.playerStats?.runsFinished ?? 0)) }),
+    challengeId: challenge.id
+});
+
 const restartRunFor = (previousRun: RunState | null, saveData: SaveData): RunState => {
     const bestScore = saveData.bestScore;
+    // A challenge restarts as the same challenge, on a fresh seed.
+    const challenge = authoredChallenge(previousRun?.challengeId);
+    if (challenge) {
+        return createChallengeRun(challenge, saveData);
+    }
     const meta = metaRelicOptionsForSave(saveData);
 
     /*

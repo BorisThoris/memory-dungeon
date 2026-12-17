@@ -1,7 +1,7 @@
 import { runDepth } from '../../shared/depth-rules';
 import { descentActForLevel } from '../../shared/floor-mutator-schedule';
 import { recordFeats } from '../../shared/feat-unlocks';
-import { recordDescent } from '../../shared/descent-record';
+import { recordDescent, runFelledWarden } from '../../shared/descent-record';
 import { recordKitMark } from '../../shared/kit-marks-rules';
 import { evaluateAchievementUnlocks, mergeStartingKitCleared } from '../../shared/achievements';
 import type {
@@ -45,7 +45,8 @@ import { isPassAndPlayRun } from '../../shared/pass-and-play-rules';
 import { getChainTier } from '../../shared/chain-tier-rules';
 import { runNonNegativeInteger } from '../../shared/run-number-guards';
 import { withRunAssist } from './runAssist';
-import { isCountedDailyRun, recordDailyAttemptEnd } from '../../shared/daily-seed';
+import { isCountedTrialRun, recordDailyAttemptEnd } from '../../shared/daily-seed';
+import { recordChallengeCompleted } from '../../shared/authored-challenges';
 import { withPlaytestRun, withReplayRunEnd } from './replayRecordHooks';
 import { heldRelicIds } from '../../shared/run-relic-rules';
 import type { PlaytestRunEnd } from './playtestState';
@@ -210,6 +211,8 @@ export const createRunResolutionController = ({
                 nextSave = normalizeSaveData(recordDescent(nextSave, nextRun));
                 // Kit marks (`kit-marks-rules.ts`): the deepest Depth the Warden fell at with this run's start.
                 nextSave = normalizeSaveData(recordKitMark(nextSave, nextRun));
+                // Authored challenges (`authored-challenges.ts`): the Warden felled under a challenge completes it.
+                nextSave = normalizeSaveData(recordChallengeCompleted(nextSave, nextRun));
                 nextSave = mergeEncoreFromRun(nextSave, nextRun.matchedPairKeysThisRun);
                 if (!nextRun.powersUsedThisRun) {
                     nextSave = mergeBestFloorNoPowers(nextSave, nextRun.stats.highestLevel);
@@ -221,20 +224,21 @@ export const createRunResolutionController = ({
                     // Appended before normalization so the cap and the schema are applied in one place.
                     runHistory: appendRunHistory(nextSave, buildRunHistoryRecord(nextRun, new Date().toISOString()))
                 });
-                // Today's descent (`daily-seed.ts`): the day's counted attempt writes how it went, and posts.
+                // A seeded trial (`daily-seed.ts`, the day's or the week's): the counted attempt writes how it went, and posts.
                 const daily = nextRun.dailySeed;
-                if (daily && isCountedDailyRun(nextRun)) {
+                if (daily && isCountedTrialRun(nextRun)) {
                     nextSave = recordDailyAttemptEnd(nextSave, daily.dateKey, {
                         score: nextRun.lastRunSummary?.totalScore ?? nextRun.stats.totalScore,
                         floor: nextRun.lastRunSummary?.highestLevel ?? nextRun.stats.highestLevel,
-                        assisted: nextRun.lastRunSummary?.assisted === true || nextRun.assisted === true
+                        assisted: nextRun.lastRunSummary?.assisted === true || nextRun.assisted === true,
+                        wardenFelled: runFelledWarden(nextRun)
                     });
                 }
                 nextSave = mergeHonorUnlockTags(nextSave);
                 // Only a recorded run: test pace and a shared table send Steam nothing.
                 publishRunStats?.(nextSave);
                 publishLeaderboardRun?.(nextRun);
-                if (daily && isCountedDailyRun(nextRun)) publishDailyRun?.(nextRun);
+                if (daily && isCountedTrialRun(nextRun)) publishDailyRun?.(nextRun);
             }
 
             const summary = nextRun.lastRunSummary;
