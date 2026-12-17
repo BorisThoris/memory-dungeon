@@ -268,3 +268,59 @@ describe('applyGamepadAction', () => {
         });
     });
 });
+
+describe('a slider or a list under the pad', () => {
+    it('steps a slider on left and right and tells its change handler, and stays on it at the ends', () => {
+        const slider = document.createElement('input');
+        slider.type = 'range';
+        slider.min = '0';
+        slider.max = '2';
+        slider.step = '1';
+        slider.value = '1';
+        place(slider, 0, 0);
+        document.body.append(slider);
+        const neighbour = button('neighbour', 200, 0);
+        const heard: string[] = [];
+        slider.addEventListener('input', () => heard.push(slider.value));
+        slider.focus();
+        expect(applyGamepadAction('right')).toBe(true);
+        expect(slider.value).toBe('2');
+        // At the top it holds the push: the ring does not jump to the button beside it.
+        expect(applyGamepadAction('right')).toBe(true);
+        expect(document.activeElement).toBe(slider);
+        applyGamepadAction('left');
+        applyGamepadAction('left');
+        expect(heard).toEqual(['2', '1', '0']);
+        expect(neighbour).not.toBe(document.activeElement);
+    });
+
+    it('walks a drop-down list\'s options on left and right, past a disabled one', () => {
+        const list = document.createElement('select');
+        for (const [value, disabled] of [['en', false], ['de', true], ['fr', false]] as const) {
+            const option = document.createElement('option');
+            option.value = value;
+            option.disabled = disabled;
+            list.append(option);
+        }
+        place(list, 0, 0);
+        document.body.append(list);
+        const changed: string[] = [];
+        list.addEventListener('change', () => changed.push(list.value));
+        list.focus();
+        applyGamepadAction('right');
+        expect(list.value).toBe('fr');
+        applyGamepadAction('left');
+        expect(changed).toEqual(['fr', 'en']);
+    });
+
+    it('still leaves a slider up and down', () => {
+        const slider = document.createElement('input');
+        slider.type = 'range';
+        place(slider, 0, 0);
+        document.body.append(slider);
+        const below = button('below', 0, 100);
+        slider.focus();
+        applyGamepadAction('down');
+        expect(document.activeElement).toBe(below);
+    });
+});

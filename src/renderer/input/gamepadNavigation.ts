@@ -150,6 +150,63 @@ const moveFocusInOrder = (step: 1 | -1, root: Document): boolean => {
 };
 
 /**
+ * Set a form control's value the way a person's input does, so React's `onChange` hears it: through the prototype's
+ * own setter (React tracks the value the element's setter last saw, and a plain assignment would look unchanged to
+ * it), then the `input` and `change` events a slider drag or a list pick fires.
+ */
+const setControlValue = (element: HTMLInputElement | HTMLSelectElement, value: string): void => {
+    const prototype = element instanceof HTMLSelectElement ? HTMLSelectElement.prototype : HTMLInputElement.prototype;
+    Object.getOwnPropertyDescriptor(prototype, 'value')?.set?.call(element, value);
+    element.dispatchEvent(new Event('input', { bubbles: true }));
+    element.dispatchEvent(new Event('change', { bubbles: true }));
+};
+
+/**
+ * Left and right on a slider or a drop-down list change its value, as they do on a console's options screen. A pad
+ * cannot drag a slider, and the arrow keys a screen would answer are not sent for a direction outside the board, so
+ * Settings' volumes, its language list and the setup sheet's camp list could only be looked at (Deck Verified walk,
+ * 2026-12-17). Up and down walk away from the control. At either end the push is still the control's: held left
+ * on a volume runs it to nothing and stops there, rather than jumping the ring to whatever stands beside it.
+ */
+const adjustControl = (active: HTMLElement, direction: FocusDirection): boolean => {
+    if (direction !== 'left' && direction !== 'right') {
+        return false;
+    }
+    const step = direction === 'right' ? 1 : -1;
+    if (active instanceof HTMLInputElement && active.type === 'range' && !active.disabled) {
+        // Worked out here rather than by `stepUp`, which happy-dom does not implement and would leave the tests blind.
+        const min = Number.isFinite(Number.parseFloat(active.min)) ? Number.parseFloat(active.min) : 0;
+        const max = Number.isFinite(Number.parseFloat(active.max)) ? Number.parseFloat(active.max) : 100;
+        const parsedStep = Number.parseFloat(active.step);
+        const size = Number.isFinite(parsedStep) && parsedStep > 0 ? parsedStep : (max - min) / 100 || 1;
+        const current = Number.parseFloat(active.value);
+        const from = Number.isFinite(current) ? current : min;
+        const stepped = Math.min(max, Math.max(min, min + Math.round((from - min) / size + step) * size));
+        // Trimmed to the step's decimals, so 0.1 steps write 0.3 and not 0.30000000000000004.
+        const decimals = (String(size).split('.')[1] ?? '').length;
+        const next = Number(stepped.toFixed(decimals));
+        if (next !== from) {
+            setControlValue(active, String(next));
+        }
+        return true;
+    }
+    if (active instanceof HTMLSelectElement && !active.disabled) {
+        const options = Array.from(active.options);
+        let index = active.selectedIndex + step;
+        while (index >= 0 && index < options.length && options[index]?.disabled) {
+            index += step;
+        }
+        const next = options[index];
+        if (!next) {
+            return true;
+        }
+        setControlValue(active, next.value);
+        return true;
+    }
+    return false;
+};
+
+/**
  * Run one pad action against the live document. Returns whether anything happened, which the
  * caller uses to decide if the pad is the input device currently in charge.
  */
@@ -170,6 +227,9 @@ export const applyGamepadAction = (action: GamepadActionId, root: Document = doc
         // from the dock's first tool never reached Bomb. The toolbar's own arrow keys get first
         // refusal, the same as the board's, and hand the stick back at either end.
         if (toolbarRegion(root.activeElement) && dispatchKey(active, ARROW_KEYS[direction], ARROW_KEYS[direction])) {
+            return true;
+        }
+        if (adjustControl(active, direction)) {
             return true;
         }
         return moveFocusSpatially(direction, root);
