@@ -82,7 +82,16 @@ try {
         await front(page);
         if (cdp) await cdp.send('Profiler.start');
         if (TRACE) await setShaderPhase(page, `L${row.level}:${name}`);
-        const value = await step();
+        // A phase waits on Chrome's frames, which stop while the sign-in is in front: watch, bring Chrome back, and
+        // mark the phase as interrupted (its numbers include the time Chrome was behind).
+        const watch = ADB_DEVICE ? setInterval(() => {
+            try {
+                if (chromeInFront()) return;
+                row.interrupted = { ...row.interrupted, [name]: true };
+                adb('shell', 'am', 'start', '-n', 'com.android.chrome/com.google.android.apps.chrome.Main');
+            } catch { /* the next look tries again */ }
+        }, 3000) : null;
+        const value = await step().finally(() => watch && clearInterval(watch));
         if (cdp) {
             const { profile } = await cdp.send('Profiler.stop');
             writeFileSync(`${OUT.replace(/\.json$/, '')}-L${row.level}-${name}.cpuprofile`, JSON.stringify(profile));
