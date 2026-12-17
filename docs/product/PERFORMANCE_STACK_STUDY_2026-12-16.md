@@ -719,3 +719,125 @@ with `SPIKES=` and `GAME_URL`):
 - Fever at large sizes.
 - A preview or peek with every distant card face up. Those looks were covered only by the 1200-case comparison.
 - A GPU-memory figure on the tablet.
+
+### Texture uploads, and the tablet's multi-second frames (2026-12-17, §6 step 2)
+
+**How the uploads were found.** `spikes/perf-study/uploadTrace.mjs` (`UPLOAD_TRACE=1` in `measure.mjs`, `TRACE=1` in
+`tablet.mjs`) wraps every `texImage2D`, `texSubImage2D`, `texStorage2D` and `generateMipmap`. For each call it records the
+phase, the time the call blocked, the size, the GL texture it went into, the source object, where the source canvas
+was created (the render loop's own stack names only three.js), and who freed a texture that had taken a large upload.
+`uploadSummary.mjs` prints it by phase and caller.
+
+**What play uploaded mid-turn, and the fixes** (renderer only; the same textures and pixels, only the uploads move or go):
+- **Every texture, again, on each sampling sync.** `setTileTextureSamplingQuality` marked every cached face, the panel
+  maps and the two painted normal maps for upload on every call, whether or not their sampling changed. It runs on each
+  floor's warm-up and whenever an image lands (`textureRevision`). The 816 x 1290 face normal map alone took 0.9 s in
+  one flip at 65 pairs. Now a texture is marked only when its mips or filters change, and a changed anisotropy marks
+  its own (`applyAnisotropyToCachedTileTextures`), which the forced upload used to carry.
+- **The face, again, for every departure.** The match effects (`cardElementFx.ts`, `cardShardSystem.ts`) took the
+  card's matched face with `clone()`. In three r183 `Texture.copy` sets `needsUpdate`, which bumps the shared
+  source's version, so every texture on that canvas uploaded it again: 25 to 130 ms a card on the desktop.
+  `shareTileTexture` makes the copy and keeps the source's version, so three reuses the upload already made. On a
+  16-pair board, whose faces the warm-up has already uploaded, that was every departure.
+- **The panel normal and displacement maps** were marked again by every detailed card as it mounted. Now only when made.
+- **The painted rasters on boards over 48 cards.** No card is drawn in detail on such a board until the first flip, so
+  the face and back normal maps, the face and back glows and the medallion (816 x 1290 to 1052 x 1536 images) uploaded
+  in that flip's frame. The board's warm-up (`tileTextureWarmup.ts`, `sharedTextures`) now uploads them for every size.
+- **Not changed, and why:**
+  - A face drawn for the first time rasterizes on its upload: the illustration is decoded at its drawn size. That cost
+    8 to 15 ms for the first variant of a card and 2 to 4 ms for the next (a dev-build probe on the 3090). In play it
+    lands in the flip that first shows the card. The harness presses both cards of a match in the same tick, so on
+    boards over 48 cards it lands in the departure instead, which is why the 65-pair cascade still shows 25 to 130 ms
+    uploads per departure in both builds. Drawing every face ahead is what boards up to 48 cards do; at 65 pairs and
+    beyond it would hold about 0.7 MB per face and variant.
+  - The room's painting (`scenePaint.ts`) is a 2D canvas painted every frame, not a WebGL texture: no upload of it shows
+    in any trace. Its `drawImage` cost is the room being alive (AGENTS.md rule 3), not an upload.
+  - A card back unlocked mid-run goes on at once when the player never picked one (`deriveCosmeticStates`). That switch
+    frees the old back's textures, a mounted card re-uploads the freed one once, and the new back's art uploads on its
+    first flip (0.1 to 1.7 s, one time). The deep floors the seam deals unlock a back, so `measure.mjs` now pins the
+    classic back to keep this one-off out of a floor's numbers.
+  - The board's warm-up still runs into the first seconds after the seam deals a floor: the seam has no loading screen
+    to wait under. In a run the loading screen waits for it (`setBoardWarmupPending`).
+
+**The tablet's 3.6 s frames: the day's music, finished on the main thread.** `tablet.mjs` now records a CPU profile
+of each board's mount, idle and cascade (`PROFILE=1`). On `base`, `dailyMusicRender.ts` took 59 to 74% of the main
+thread's busy time in the 65-pair idle and cascade. The longest busy stretch was 3.1 s, 2.4 s of it the room
+(`loopReverb`), then the levelling and the WAV encoding. The day's six pieces are rendered offline at boot
+(`prepareDailyMusic`), but each piece's two channels were then folded, roomed, levelled and encoded in one
+synchronous call on the main thread. On the Mali tablet that is seconds per piece, six pieces. `tablet.mjs` loads a
+floor without waiting for the boot, so it measured those frames. A player who presses Play before the boot finishes
+gets them in the first floors; one who waits gets them on the menu.
+- **The fix:** the finishing code moved to `dailyMusicFinish.ts` and runs in a module worker
+  (`dailyMusicFinish.worker.ts`; the CSP already allows `worker-src 'self' blob:`). Where a worker cannot start, it
+  runs in the page as before. A worker that never answers leaves its realm on the recorded loop after 120 s.
+- The room's loop is written out per delay line instead of looping over objects. It is bit for bit the old output: an
+  oracle test keeps the old loop and compares every sample (`dailyMusicRender.test.ts`; a planted off-by-one fails it).
+- Checked in headless Chromium: six workers start, six WAVs come back, no page errors. The offline render itself is
+  not deterministic from run to run in Chromium (two `base` boots with the same player key gave different WAV hashes),
+  so whole-file hashes cannot compare the builds. The oracle test is the identity check.
+- **What remains on the tablet:** at 65 pairs a 2.9 to 3.7 s frame still appears once, 5 to 6 s after the seam deals
+  the floor, in both builds. The profiles that caught it show no music. They show the board mounting: 2.5 s of the room
+  painting, the shader finish and the realm marks' uploads. In a run this happens under the loading screen. The
+  harness's 6 s wait is shorter than the tablet's mount, so the frame falls into the measured idle phase. It was not
+  fixed. Other long frames came from the device's own Slack (Intune) sign-in taking the foreground. `tablet.mjs` now
+  brings Chrome back before each phase, watches every 2 s during a phase, and records when the foreground was lost
+  (`stolenAt`).
+
+**Before and after.**
+- How it was run:
+  - `base` is HEAD aa16f8e9; `after` is the uploads fix plus the music worker (a0ea4a00). Production perf-seam builds on
+    private ports (5642, 5853).
+  - Desktop: `LEVELS=16,103,222`, two interleaved rounds with the order reversed in the second, `UPLOAD_TRACE=1`, the
+    classic back pinned. The load was 20 to 39: the VM was restarted mid-task and every session came back at once.
+    Frame maxima are noisy at that load; the upload totals are counts and hold up better.
+  - Tablet: `tablet.mjs`, `LEVELS=103,222`, `base, after, after, base`.
+  - Raw data: `/mnt/d/agent-work/memory-dungeon/2026-12-17-perf-uploads/` (`ab4-*` desktop, `tab3-*` tablet,
+    `tdiag*` the traced and profiled tablet runs, `diag-*` the first traces, `ab-*` and `ab3-*` earlier rounds at load
+    17 to 32 without the pinned back).
+
+Desktop, RTX 3090 (texture uploads per phase: calls / blocking ms (longest call)):
+
+| Pairs | | Uploads in flips | Uploads in cascade | Cascade p50 / max frame | Cascade turns in 5 s |
+|---|---|---|---|---|---|
+| 16 | base | 20 / 80 (79), 152 / 464 (82) | 92 / 411 (222), 93 / 339 (227) | 270 / 823, 244 / 680 ms | 13, 14 |
+| 16 | after | 30 / 4 (3), 131 / 343 (29) | 14 / 2 (1), 42 / 8 (4) | 26 / 583, 345 / 3212 ms | 5, 7 |
+| 65 | base | 48 / 25 (4), 48 / 23 (4) | 231 / 2245 (998), 100 / 11029 (5841) | 153 / 1145, 201 / 3099 ms | 17, 8 |
+| 65 | after | 57 / 42 (9), 44 / 49 (17) | 208 / 1466 (156), 110 / 3926 (3610) | 235 / 1550, 255 / 4176 ms | 19, 9 |
+| 1013 | base | 52 / 29 (9), 56 / 27 (5) | 440 / 4370 (4088), 440 / 342 (247) | 183 / 5936, 191 / 1203 ms | 12, 12 |
+| 1013 | after | 48 / 21 (4), 52 / 97 (21) | 492 / 896 (311), 228 / 71 (17) | 5 / 819, 293 / 979 ms | 13, 9 |
+
+- **16 pairs:** the departures' re-uploads are gone: 2 and 8 ms of uploads in the cascade, against 411 and 339 ms
+  (22 re-uploads of faces the warm-up had already uploaded). The face glow no longer uploads in the first flip. The
+  16-pair cascade turn counts are not comparable: the 16-pair board's warm-up was still running into the measured
+  phases in both builds (no loading screen in the seam), and `after` round 2 ran at load 35.
+- **65 and 1013 pairs:** what is left in the cascade is the first raster of faces never drawn before (above), whose
+  cost swings from 2 to 130 ms a call with the machine's load in both builds. The rasters' re-uploads in flips (0.4 to
+  1.2 s at 65 pairs in the earlier `ab-*` rounds, before the back was pinned) do not occur in `after`.
+- Frame times at this load do not separate the builds; the earlier `ab-*` and `ab3-*` rounds agree.
+
+RT7 tablet (Mali-G57, `medium`, vsync-paced; two rounds each, interleaved):
+
+| Pairs | | Idle max frame | Cascade p50 / max frame | Cascade turns in 5 s | Frames over 1 s, mount to cascade |
+|---|---|---|---|---|---|
+| 65 | base | 3607, 3169 ms | 354 / 4299, 303 / 3186 ms | 5, 11 | 2, 2 |
+| 65 | after | 3708, 2916 ms | 202 / 607, 253 / 507 ms | 19, 19 | 1, 1 (the board's mount) |
+| 1013 | base | 51, 51 ms | 202 / 489, 202 / 523 ms | 24, 24 | 4, 3 (in the mount phase) |
+| 1013 | after | 51, 67 ms | 202 / 506, 202 / 641 ms | 25, 24 | 0, 0 |
+
+- The cascade's worst frame at 65 pairs fell from 3.2 to 4.3 s to 0.5 to 0.6 s, and the turns from 5 to 11 to 19.
+- At 1013 pairs `base`'s multi-second frames now fall in the mount phase, because the music finishes earlier in a
+  short run than it did in §10's runs (which measured 3.5 to 3.7 s cascade maxima there). `after` has none.
+- In the traced and profiled runs (`tdiag-*`), `after`'s idle and cascade profiles show no main-thread busy stretch
+  over 0.55 s, and the day's music shows only its scheduling (tens of ms).
+- The device: the foreground app before the runs was the Slack (Intune) sign-in and the media volume 0. Both were the
+  same afterwards. The sign-in had restarted itself during the session (a new task id). Once, Chrome was left in front
+  and the cleanup's back key went to the launcher; the sign-in came back to the front by itself. `tablet-ab.sh` now
+  presses back only when Chrome is in front. The origins' storage was cleared, the adb forwards were removed, and no
+  settings, accounts or apps were changed.
+
+**Checks run.**
+- `yarn typecheck`; eslint on the changed files.
+- vitest: `tileTextures.test.ts` (three new tests, each failing with its fix undone), `dailyMusicRender.test.ts`
+  (the oracle and the finishing), `cardDepartureResources.test.ts` (the effect's overlay shares the canvas without
+  marking it changed), `cardElementFx.test.ts`, `distantCardLooks.test.ts`, `cardFaceDetail.test.ts`,
+  `preloadStartupAssets.test.ts`, and the scene tests.
