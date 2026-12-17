@@ -4268,6 +4268,38 @@
             "tests": [
                 "src/shared/relic-pool-forge.test.ts"
             ]
+        },
+        {
+            "id": "progression.kit_marks",
+            "label": "Kit marks",
+            "kind": "progression",
+            "role": "felling_the_warden_marks_the_start_the_run_made_at_its_depth_a_goal_per_kit_never_a_power",
+            "evidence": [
+                "src/shared/kit-marks-rules.ts",
+                "src/shared/descent-record.ts",
+                "src/renderer/store/runResolutionController.ts",
+                "src/renderer/components/ChooseYourPathScreen.tsx"
+            ],
+            "reads": [
+                "depth",
+                "startingKit",
+                "wardenOutcome",
+                "endless",
+                "kitMarks"
+            ],
+            "writes": [
+                "kitMarks"
+            ],
+            "enables": [],
+            "blocks": [],
+            "softlockGuards": [
+                "a-mark-changes-no-run",
+                "a-mark-only-rises"
+            ],
+            "tests": [
+                "src/shared/kit-marks-rules.test.ts",
+                "src/shared/test-hall-rooms.test.ts"
+            ]
         }
     ],
     "edges": [
@@ -6142,6 +6174,18 @@
             "target": "inventory.quench_tongs",
             "kind": "grants",
             "label": "the Quench Tongs are bought at the stop from rules 127"
+        },
+        {
+            "source": "hazard.warden",
+            "target": "progression.kit_marks",
+            "kind": "triggers",
+            "label": "the Warden felled (the win, or Endless gone on from it) marks the run’s start at its Depth"
+        },
+        {
+            "source": "progression.kit_marks",
+            "target": "feedback.gameplay_hud",
+            "kind": "displays",
+            "label": "each start’s mark on the setup sheet, and the starts still unmarked in the chase list after a win"
         }
     ],
     "coverage": {

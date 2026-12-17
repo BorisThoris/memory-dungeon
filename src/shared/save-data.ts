@@ -3,6 +3,7 @@ import { ENDLESS_UNLOCK_TAG, normalizeDescentRecord } from './descent-record';
 import { normalizeReplayRecord } from './replay-record';
 import { normalizeDailyRecord } from './daily-seed';
 import { normalizeStartingKitsCleared } from './starting-kit-rules';
+import { normalizeKitMarks } from './kit-marks-rules';
 import { normalizePlaytestRuns } from './playtest-run-log';
 import { normalizePlaytestMode, normalizePlaytestPredictions } from './playtest-answers';
 import { isRelicId, RELIC_IDS } from './run-relic-rules';
@@ -743,6 +744,8 @@ export const normalizeSaveData = (input?: SaveDataNormalizationInput | null): Sa
             ...(normalizeStartingKitsCleared(psIn.startingKitsCleared).length > 0
                 ? { startingKitsCleared: normalizeStartingKitsCleared(psIn.startingKitsCleared) }
                 : {}),
+            // Kit marks (`kit-marks-rules.ts`): kept only when one start has a mark, a damaged entry dropped.
+            ...(Object.keys(normalizeKitMarks(psIn.kitMarks)).length > 0 ? { kitMarks: normalizeKitMarks(psIn.kitMarks) } : {}),
             // The playtest's per-run record (ST-8): kept only when the save carries one, a damaged run dropped.
             ...(psIn.playtestRuns !== undefined ? { playtestRuns: normalizePlaytestRuns(psIn.playtestRuns) } : {}),
             // The self-guided playtest (ST-8): on only while the tester is in it; a damaged flag reads as off.

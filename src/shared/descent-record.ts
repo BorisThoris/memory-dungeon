@@ -43,6 +43,16 @@ export const normalizeDescentRecord = (input: unknown): DescentRecordPersisted =
     };
 };
 
+/**
+ * Whether the run felled the Warden: it took the win, or went on into Endless. A run only enters Endless from a
+ * cleared Warden (`descendIntoEndless`), and it ends there by the rent or a miss, never by `warden_cleared`, so the
+ * end reason alone missed it: a player who chose Endless at Depth n had the Warden counted by the achievements but
+ * not by the record, and Depth n + 1 stayed shut (found 2026-12-17, `ENDGAME_HOOKS_2026-12-17.md`).
+ */
+export const runFelledWarden = (run: Partial<Pick<RunState, 'runEndReason' | 'endless' | 'wardenOutcome'>>): boolean =>
+    // `wardenOutcome: 'cleared'` is the floor's clear itself, before the player has chosen (the kit marks' hall room reads it there).
+    run.runEndReason === 'warden_cleared' || run.endless === true || run.wardenOutcome === 'cleared';
+
 /** Whether this profile has cleared the Warden and so opened Endless. */
 export const isEndlessUnlocked = (save: Pick<SaveData, 'unlocks'>): boolean => (save.unlocks ?? []).includes(ENDLESS_UNLOCK_TAG);
 
@@ -57,7 +67,7 @@ export const recordDescent = (save: SaveData, run: RunState): SaveData => {
     const deeper = floor > before.deepestFloor;
     const reached = dreadTier(dreadForRun(run)).tier.id;
     const worse = before.deepestDreadTierId === null || TIER_IDS.indexOf(reached) > TIER_IDS.indexOf(before.deepestDreadTierId);
-    const won = run.runEndReason === 'warden_cleared';
+    const won = runFelledWarden(run);
     const descent: DescentRecordPersisted = {
         ...before,
         wardenClears: before.wardenClears + (won ? 1 : 0),

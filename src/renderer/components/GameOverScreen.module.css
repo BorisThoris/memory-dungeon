@@ -124,6 +124,19 @@
 .actionButtons {
     max-width: 16rem;
 }
+/* The Warden's epilogue (`endgame-chase.ts`): the run's last words, set apart from the facts above it. */
+.epilogue {
+    margin: 0.25rem 0 0;
+    color: var(--margin-paper);
+    font-style: italic;
+    line-height: 1.5;
+}
+/* What waits below: the chase list after a felled Warden, above the next-run rows. */
+.chase {
+    display: grid;
+    gap: 0.6rem;
+    margin-top: 1rem;
+}
 .nextRunGrid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));

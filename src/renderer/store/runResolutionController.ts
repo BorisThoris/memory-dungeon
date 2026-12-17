@@ -2,6 +2,7 @@ import { runDepth } from '../../shared/depth-rules';
 import { descentActForLevel } from '../../shared/floor-mutator-schedule';
 import { recordFeats } from '../../shared/feat-unlocks';
 import { recordDescent } from '../../shared/descent-record';
+import { recordKitMark } from '../../shared/kit-marks-rules';
 import { evaluateAchievementUnlocks, mergeStartingKitCleared } from '../../shared/achievements';
 import type {
     AchievementId,
@@ -207,6 +208,8 @@ export const createRunResolutionController = ({
                 playtestLastRunEnd = { endedAtMs, relicIds: heldRelicIds(nextRun) };
                 // The Descent's record (DGE-031): depth, Dread, Warden clears and the Endless unlock.
                 nextSave = normalizeSaveData(recordDescent(nextSave, nextRun));
+                // Kit marks (`kit-marks-rules.ts`): the deepest Depth the Warden fell at with this run's start.
+                nextSave = normalizeSaveData(recordKitMark(nextSave, nextRun));
                 nextSave = mergeEncoreFromRun(nextSave, nextRun.matchedPairKeysThisRun);
                 if (!nextRun.powersUsedThisRun) {
                     nextSave = mergeBestFloorNoPowers(nextSave, nextRun.stats.highestLevel);

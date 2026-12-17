@@ -1497,6 +1497,8 @@ export interface PlayerStatsPersisted {
     dailySeed?: DailyRecordPersisted;
     /** The starting kits a floor has been cleared with (`starting-kit-rules.ts`, `ACH_KIT_EVERY`); absent until the first. */
     startingKitsCleared?: StartingKitId[];
+    /** Kit marks (`kit-marks-rules.ts`): per start (`plain` or a kit), the deepest Depth the Warden fell at; absent until the first. */
+    kitMarks?: Partial<Record<StartingKitId | 'plain', number>>;
     /** The playtest's per-run record (`playtest-run-log.ts`, ST-8): the last thirty recorded runs; absent on an older profile. */
     playtestRuns?: PlaytestRunRecordPersisted[];
     /** The self-guided playtest (`playtest-answers.ts`, ST-8): on while the tester is in it; absent otherwise. */

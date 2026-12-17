@@ -11,6 +11,7 @@ import { MutatorGlyph } from '../ui/inkGlyphs';
 import { getSteamStorePageUrl } from '../steamStorePage';
 import type { MutatorId, RunState } from '../../shared/contracts';
 import { getGameOverNextRunRows } from '../../shared/game-over-next-run';
+import { endgameChaseRows, showsEndgameChase, wardenEpilogue } from '../../shared/endgame-chase';
 import { useShallow } from 'zustand/react/shallow';
 import { playComboStageSfx, sfxGainFromSettings } from '../audio/gameSfx';
 import { playGameOverOpenSfx, playUiBackSfx, playUiCopySfx, resumeUiSfxContext, uiSfxGainFromSettings } from '../audio/uiSfx';
@@ -234,6 +235,10 @@ const GameOverScreen = ({ run }: GameOverScreenProps) => {
         ? null
         : summarizeDescent(run, runStartSaveData?.playerStats?.descent ? normalizeDescentRecord(runStartSaveData.playerStats.descent) : null);
     const firstsLine = descent ? descentFirstsLine(descent) : null;
+    // What waits below (`endgame-chase.ts`): after the Warden falls, its epilogue for this Depth and what to chase next.
+    const chaseShown = showsEndgameChase(run);
+    const epilogueLine = chaseShown ? wardenEpilogue(run) : null;
+    const chaseRows = chaseShown ? endgameChaseRows(run, saveData) : [];
     // The dungeon remembers (`run-signature-rules.ts`): the run that took the profile to a discovery says what the next one holds.
     const runsFinished = saveData.playerStats?.runsFinished ?? 0;
     const countedThisRun = runStartSaveData != null && runsFinished === (runStartSaveData.playerStats?.runsFinished ?? 0) + 1;
@@ -412,6 +417,11 @@ const GameOverScreen = ({ run }: GameOverScreenProps) => {
                                 {wardenLine}
                             </p>
                         ) : null}
+                        {epilogueLine ? (
+                            <p className={styles.epilogue} data-testid="game-over-epilogue">
+                                {epilogueLine}
+                            </p>
+                        ) : null}
                         {/* Old summaries may not include an ending reason. */}
                         {endReasonLine ? null : (
                             <p className={styles.copy}>{gameOverScreenCopy.floorCaption(summary.highestLevel)}</p>
@@ -460,6 +470,21 @@ const GameOverScreen = ({ run }: GameOverScreenProps) => {
                                     : gameOverScreenCopy.personalBestMatched}
                             </p>
                         )}
+                        {/* What waits below (`endgame-chase.ts`): in the panel a player reads, not behind Run details. */}
+                        {chaseRows.length > 0 ? (
+                            <section aria-label={tr.s('What waits below')} className={styles.chase} data-testid="game-over-chase">
+                                <span className={styles.panelKicker}>{tr.s('What waits below')}</span>
+                                <div className={styles.nextRunGrid}>
+                                    {chaseRows.map((row) => (
+                                        <div className={styles.nextRunCard} data-chase-row={row.id} key={row.id}>
+                                            <strong>{row.title}</strong>
+                                            <span>{row.value}</span>
+                                            <p>{row.detail}</p>
+                                        </div>
+                                    ))}
+                                </div>
+                            </section>
+                        ) : null}
 
                     </Panel>
 
