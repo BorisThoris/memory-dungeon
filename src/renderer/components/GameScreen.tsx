@@ -1057,6 +1057,18 @@ const GameScreen = ({ achievements, run, suppressStatusOverlays = false }: GameS
                 setInscribeArmed(null);
                 return;
             }
+            /*
+             * The dock's other aimed tools (Peek, Swap, Row, Pin) put down the same way. Escape paused the run over an
+             * armed one instead, so a pad's B, which is Escape, could not cancel it (Deck walk, 2026-12-17).
+             */
+            if (event.key === 'Escape' && useAppStore.getState().view === 'playing') {
+                const app = useAppStore.getState();
+                if (app.peekModeArmed || app.regionShuffleArmed || app.tileSwapArmed || app.boardPinMode) {
+                    event.preventDefault();
+                    useAppStore.setState({ boardPinMode: false, peekModeArmed: false, regionShuffleArmed: false, tileSwapArmed: false, tileSwapFirstTileId: null });
+                    return;
+                }
+            }
             if (state.shortcutsHelpOpen) {
                 return;
             }

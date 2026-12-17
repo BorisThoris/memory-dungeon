@@ -265,6 +265,8 @@ export const auditScreen = async (page: Page, shotsDir: string, screen: string):
         capped: walk.capped
     };
     deckFindings.push(findings);
+    // Printed as it is found, so a walk that fails later still reports the screens before it.
+    console.log(`[deck] ${screen} ${JSON.stringify({ ...findings, underHouse: findings.underHouse.length })}`);
     await page.screenshot({ path: `${shotsDir}/${String(deckFindings.length).padStart(2, '0')}-${screen}.png` });
     return findings;
 };
