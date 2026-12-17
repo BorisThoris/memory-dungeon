@@ -275,6 +275,8 @@ for (const viewport of [
             await pressPad(page, PAD.menu);
             await expect(page.getByTestId('game-pause-overlay')).toBeVisible({ timeout: 15_000 });
             await expect(page.getByTestId('game-pause-overlay').locator('[data-testid^="gamepad-glyph-"]').first()).toBeVisible();
+            // It opens on Resume, so A straight away plays on (not on its scrolling body, which takes the focus at 720).
+            await expect(page.getByTestId('game-pause-overlay').getByRole('button', { name: 'Resume', exact: true })).toBeFocused();
             await auditScreen(page, shots, 'pause');
             await pressPad(page, PAD.b);
             await expect(page.getByTestId('game-pause-overlay')).toHaveCount(0, { timeout: 15_000 });
