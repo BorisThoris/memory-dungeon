@@ -23,6 +23,8 @@ export const SWEEP_TOOL_COPY = {
 export const INSCRIBE_TOOL_COPY = {
     ready: tr.s('Inscribe: write a trait onto a pair whose two cards you have turned'),
     armed: (trait: TileTraitKind): string => tr`Choose a card of a pair you have seen both cards of: it carries ${TILE_TRAIT_COPY[trait].label} from now on. Press Inscribe again or Escape to cancel.`,
+    /** The same line while a pad is in hand: its B is the Escape. */
+    armedPad: (trait: TileTraitKind): string => tr`Choose a card of a pair you have seen both cards of: it carries ${TILE_TRAIT_COPY[trait].label} from now on. Press Inscribe again or B to cancel.`,
     blocked: (block: InscribeBlock | 'none'): string =>
         block === 'status' ? tr.s('Inscribe: wait for the floor to begin')
             : block === 'flipped' ? tr.s('Inscribe: finish the current turn first')

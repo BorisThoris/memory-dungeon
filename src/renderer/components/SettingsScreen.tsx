@@ -66,6 +66,7 @@ import {
 } from './settingsNavigationModel';
 import styles from './SettingsScreen.module.css';
 import { useDevOptions } from '../dev/useDevOptions';
+import { useGamepadPrompts } from '../input/lastInputDevice';
 
 interface SettingsScreenProps {
     presentation?: 'page' | 'modal';
@@ -88,6 +89,7 @@ const SettingsScreen = ({ presentation = 'page' }: SettingsScreenProps) => {
      * logs nobody writes, and Show save file opened nothing.
      */
     const desktop = hasDesktopBridge();
+    const padPrompts = useGamepadPrompts();
     const comboPopEffects = useDevOptions(state => state.comboPopEffects);
     const setComboPopEffects = useDevOptions(state => state.setComboPopEffects);
     const {
@@ -491,8 +493,12 @@ const SettingsScreen = ({ presentation = 'page' }: SettingsScreenProps) => {
                                         {activeCategory === 'controls' && showSubsection('input') ? (
                                             <SettingsSection title={tr.s("Input")}>
                                                 <p className={styles.headerCopy}>
-                                                    {COMPONENT_PROSE.settingsScreenTapTwoCardsTo}{' '}
-                                                    {draftKeyBindings.pause ? tr`${keyCodeLabel(draftKeyBindings.pause)} pauses.` : tr.s('Escape pauses.')}
+                                                    {padPrompts ? COMPONENT_PROSE.settingsScreenPadInput : (
+                                                        <>
+                                                            {COMPONENT_PROSE.settingsScreenTapTwoCardsTo}{' '}
+                                                            {draftKeyBindings.pause ? tr`${keyCodeLabel(draftKeyBindings.pause)} pauses.` : tr.s('Escape pauses.')}
+                                                        </>
+                                                    )}
                                                 </p>
                                             </SettingsSection>
                                         ) : null}

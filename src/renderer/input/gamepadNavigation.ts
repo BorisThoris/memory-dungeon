@@ -60,6 +60,12 @@ export const listNavigableElements = (root: Document = document): HTMLElement[] 
         if (rect.width <= 1 && rect.height <= 1) {
             return false;
         }
+        // Inside a shut <details> (the results screen's Run details) a control keeps a box in Chromium but is not
+        // shown: the bumpers stepped onto Copy result and Save image there, unseen (Deck walk, 2026-12-17).
+        const details = element.closest('details');
+        if (details && !details.open && !element.closest('summary')) {
+            return false;
+        }
         const style = root.defaultView?.getComputedStyle(element);
         return !style || (style.visibility !== 'hidden' && style.display !== 'none');
     });
@@ -130,10 +136,57 @@ const moveFocusSpatially =(direction: FocusDirection, root: Document): boolean =
         .filter((element) => element !== active)
         .map((element) => ({ rect: navigableRect(element), value: element }));
     const next = pickSpatialNeighbour(navigableRect(active), candidates, direction);
+    if (scrollBeforeLeaving(active, next ?? null, direction)) {
+        return true;
+    }
     if (!next) {
         return false;
     }
     next.focus();
+    return true;
+};
+
+/** How far one push scrolls a pane: most of a page, so a line read at the bottom is still there at the top. */
+const SCROLL_PAGE_SHARE = 0.75;
+
+/** The nearest pane around the focus (itself included) that can still scroll the way pushed. */
+const scrollPaneAround = (element: HTMLElement, direction: FocusDirection): HTMLElement | null => {
+    if (direction !== 'up' && direction !== 'down') {
+        return null;
+    }
+    for (let node: HTMLElement | null = element; node; node = node.parentElement) {
+        const overflow = node.ownerDocument.defaultView?.getComputedStyle(node).overflowY ?? '';
+        if (!/auto|scroll/u.test(overflow) || node.scrollHeight <= node.clientHeight + 1) {
+            continue;
+        }
+        const room = direction === 'down' ? node.scrollHeight - node.clientHeight - node.scrollTop : node.scrollTop;
+        if (room > 1) {
+            return node;
+        }
+    }
+    return null;
+};
+
+/**
+ * Text in a scrolling pane is content too: Settings' About runs on past its last button, and a pad could reach every
+ * control there but never read the rows after the last one (Deck walk, 2026-12-17). Up or down scrolls the pane a
+ * page before the focus leaves it, or before it jumps to a control more than a page away and skips what lies between.
+ */
+const scrollBeforeLeaving = (active: HTMLElement, next: HTMLElement | null, direction: FocusDirection): boolean => {
+    const pane = scrollPaneAround(active, direction);
+    if (!pane) {
+        return false;
+    }
+    const view = pane.getBoundingClientRect();
+    const page = pane.clientHeight * SCROLL_PAGE_SHARE;
+    if (next && pane.contains(next)) {
+        const target = navigableRect(next);
+        const near = direction === 'down' ? target.top <= view.bottom + page : target.bottom >= view.top - page;
+        if (near) {
+            return false;
+        }
+    }
+    pane.scrollBy({ top: direction === 'down' ? page : -page });
     return true;
 };
 
@@ -147,6 +200,63 @@ const moveFocusInOrder = (step: 1 | -1, root: Document): boolean => {
     const next = elements[(index + step + elements.length) % elements.length];
     next?.focus();
     return true;
+};
+
+/**
+ * Set a form control's value the way a person's input does, so React's `onChange` hears it: through the prototype's
+ * own setter (React tracks the value the element's setter last saw, and a plain assignment would look unchanged to
+ * it), then the `input` and `change` events a slider drag or a list pick fires.
+ */
+const setControlValue = (element: HTMLInputElement | HTMLSelectElement, value: string): void => {
+    const prototype = element instanceof HTMLSelectElement ? HTMLSelectElement.prototype : HTMLInputElement.prototype;
+    Object.getOwnPropertyDescriptor(prototype, 'value')?.set?.call(element, value);
+    element.dispatchEvent(new Event('input', { bubbles: true }));
+    element.dispatchEvent(new Event('change', { bubbles: true }));
+};
+
+/**
+ * Left and right on a slider or a drop-down list change its value, as they do on a console's options screen. A pad
+ * cannot drag a slider, and the arrow keys a screen would answer are not sent for a direction outside the board, so
+ * Settings' volumes, its language list and the setup sheet's camp list could only be looked at (Deck Verified walk,
+ * 2026-12-17). Up and down walk away from the control. At either end the push is still the control's: held left
+ * on a volume runs it to nothing and stops there, rather than jumping the ring to whatever stands beside it.
+ */
+const adjustControl = (active: HTMLElement, direction: FocusDirection): boolean => {
+    if (direction !== 'left' && direction !== 'right') {
+        return false;
+    }
+    const step = direction === 'right' ? 1 : -1;
+    if (active instanceof HTMLInputElement && active.type === 'range' && !active.disabled) {
+        // Worked out here rather than by `stepUp`, which happy-dom does not implement and would leave the tests blind.
+        const min = Number.isFinite(Number.parseFloat(active.min)) ? Number.parseFloat(active.min) : 0;
+        const max = Number.isFinite(Number.parseFloat(active.max)) ? Number.parseFloat(active.max) : 100;
+        const parsedStep = Number.parseFloat(active.step);
+        const size = Number.isFinite(parsedStep) && parsedStep > 0 ? parsedStep : (max - min) / 100 || 1;
+        const current = Number.parseFloat(active.value);
+        const from = Number.isFinite(current) ? current : min;
+        const stepped = Math.min(max, Math.max(min, min + Math.round((from - min) / size + step) * size));
+        // Trimmed to the step's decimals, so 0.1 steps write 0.3 and not 0.30000000000000004.
+        const decimals = (String(size).split('.')[1] ?? '').length;
+        const next = Number(stepped.toFixed(decimals));
+        if (next !== from) {
+            setControlValue(active, String(next));
+        }
+        return true;
+    }
+    if (active instanceof HTMLSelectElement && !active.disabled) {
+        const options = Array.from(active.options);
+        let index = active.selectedIndex + step;
+        while (index >= 0 && index < options.length && options[index]?.disabled) {
+            index += step;
+        }
+        const next = options[index];
+        if (!next) {
+            return true;
+        }
+        setControlValue(active, next.value);
+        return true;
+    }
+    return false;
 };
 
 /**
@@ -170,6 +280,9 @@ export const applyGamepadAction = (action: GamepadActionId, root: Document = doc
         // from the dock's first tool never reached Bomb. The toolbar's own arrow keys get first
         // refusal, the same as the board's, and hand the stick back at either end.
         if (toolbarRegion(root.activeElement) && dispatchKey(active, ARROW_KEYS[direction], ARROW_KEYS[direction])) {
+            return true;
+        }
+        if (adjustControl(active, direction)) {
             return true;
         }
         return moveFocusSpatially(direction, root);

@@ -58,6 +58,8 @@ export const STORE_SHEET_COPY = {
 export const BOMB_TOOL_COPY = {
     waiting: tr.s('Bomb: choose a card to remove its pair'),
     armed: tr.s('Choose a card to bomb. Press Bomb again or Escape to cancel.'),
+    /** The same line while a pad is in hand: its B is the Escape (Deck Verified: prompts name the buttons held). */
+    armedPad: tr.s('Choose a card to bomb. Press Bomb again or B to cancel.'),
     unavailable: tr.s('Bomb: wait for the floor to begin'),
     resolving: tr.s('Bomb: finish the current pair first'),
     lastPair: tr.s('Bomb: the last pair must be matched'),

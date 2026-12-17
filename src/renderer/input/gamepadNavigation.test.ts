@@ -268,3 +268,126 @@ describe('applyGamepadAction', () => {
         });
     });
 });
+
+describe('a slider or a list under the pad', () => {
+    it('steps a slider on left and right and tells its change handler, and stays on it at the ends', () => {
+        const slider = document.createElement('input');
+        slider.type = 'range';
+        slider.min = '0';
+        slider.max = '2';
+        slider.step = '1';
+        slider.value = '1';
+        place(slider, 0, 0);
+        document.body.append(slider);
+        const neighbour = button('neighbour', 200, 0);
+        const heard: string[] = [];
+        slider.addEventListener('input', () => heard.push(slider.value));
+        slider.focus();
+        expect(applyGamepadAction('right')).toBe(true);
+        expect(slider.value).toBe('2');
+        // At the top it holds the push: the ring does not jump to the button beside it.
+        expect(applyGamepadAction('right')).toBe(true);
+        expect(document.activeElement).toBe(slider);
+        applyGamepadAction('left');
+        applyGamepadAction('left');
+        expect(heard).toEqual(['2', '1', '0']);
+        expect(neighbour).not.toBe(document.activeElement);
+    });
+
+    it('walks a drop-down list\'s options on left and right, past a disabled one', () => {
+        const list = document.createElement('select');
+        for (const [value, disabled] of [['en', false], ['de', true], ['fr', false]] as const) {
+            const option = document.createElement('option');
+            option.value = value;
+            option.disabled = disabled;
+            list.append(option);
+        }
+        place(list, 0, 0);
+        document.body.append(list);
+        const changed: string[] = [];
+        list.addEventListener('change', () => changed.push(list.value));
+        list.focus();
+        applyGamepadAction('right');
+        expect(list.value).toBe('fr');
+        applyGamepadAction('left');
+        expect(changed).toEqual(['fr', 'en']);
+    });
+
+    it('still leaves a slider up and down', () => {
+        const slider = document.createElement('input');
+        slider.type = 'range';
+        place(slider, 0, 0);
+        document.body.append(slider);
+        const below = button('below', 0, 100);
+        slider.focus();
+        applyGamepadAction('down');
+        expect(document.activeElement).toBe(below);
+    });
+});
+
+describe('a scrolling pane under the pad', () => {
+    const pane = (scrollTop: number): HTMLElement => {
+        const element = document.createElement('div');
+        element.style.overflowY = 'auto';
+        Object.defineProperty(element, 'scrollHeight', { configurable: true, value: 1000 });
+        Object.defineProperty(element, 'clientHeight', { configurable: true, value: 400 });
+        element.scrollTop = scrollTop;
+        element.scrollBy = vi.fn() as unknown as HTMLElement['scrollBy'];
+        place(element, 0, 0, 600, 400);
+        document.body.append(element);
+        return element;
+    };
+
+    it('scrolls a page down from the last control before the focus leaves, so the rows after it can be read', () => {
+        const scroller = pane(0);
+        const last = document.createElement('button');
+        place(last, 0, 300);
+        scroller.append(last);
+        const outside = button('outside', 0, 500);
+        last.focus();
+        expect(applyGamepadAction('down')).toBe(true);
+        expect(scroller.scrollBy).toHaveBeenCalledWith({ top: 300 });
+        expect(document.activeElement).toBe(last);
+        expect(outside).not.toBe(document.activeElement);
+    });
+
+    it('walks to the next control in the pane when it is within a page', () => {
+        const scroller = pane(0);
+        const first = document.createElement('button');
+        const second = document.createElement('button');
+        place(first, 0, 100);
+        place(second, 0, 600);
+        scroller.append(first, second);
+        first.focus();
+        applyGamepadAction('down');
+        expect(document.activeElement).toBe(second);
+        expect(scroller.scrollBy).not.toHaveBeenCalled();
+    });
+
+    it('leaves the pane once it is scrolled to the end', () => {
+        const scroller = pane(600);
+        const last = document.createElement('button');
+        place(last, 0, 300);
+        scroller.append(last);
+        const outside = button('outside', 0, 500);
+        last.focus();
+        applyGamepadAction('down');
+        expect(document.activeElement).toBe(outside);
+    });
+});
+
+describe('a shut details', () => {
+    it('keeps its controls off the pad until it is opened, but not its summary', () => {
+        const details = document.createElement('details');
+        const summary = document.createElement('summary');
+        summary.tabIndex = 0;
+        const inside = document.createElement('button');
+        details.append(summary, inside);
+        document.body.append(details);
+        place(summary, 0, 0);
+        place(inside, 0, 50);
+        expect(listNavigableElements(document)).toEqual([summary]);
+        details.open = true;
+        expect(listNavigableElements(document)).toEqual([summary, inside]);
+    });
+});

@@ -303,6 +303,16 @@ describe('GameScreen (OVR-014)', () => {
         expect(useAppStore.getState().run!.bombCharges).toBe(0);
     });
 
+    it('puts down an armed Peek, Swap, Row or Pin on Escape (a pad\'s B) without pausing', () => {
+        renderBombRun();
+        for (const armed of ['peekModeArmed', 'tileSwapArmed', 'regionShuffleArmed', 'boardPinMode'] as const) {
+            act(() => useAppStore.setState({ [armed]: true }));
+            fireEvent.keyDown(document, { key: 'Escape', code: 'Escape' });
+            expect(useAppStore.getState()[armed]).toBe(false);
+            expect(useAppStore.getState().run!.status).toBe('playing');
+        }
+    });
+
     it('uses the latest Bomb arm state when a card calls the previous canvas-frame listener', () => {
         const run = renderBombRun();
         const previousFramePick = tilePickMock.callback!;

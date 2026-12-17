@@ -30,6 +30,7 @@ import {
 } from './codexScreenModel';
 import { CodexGlyph } from '../ui/inkGlyphs';
 import styles from './CodexScreen.module.css';
+import { useSteamTextKeyboard } from '../input/useSteamTextKeyboard';
 
 /**
  * Codex. One section rail, one filter, one grid of entries. Each entry is a card: the section
@@ -117,6 +118,7 @@ const CodexScreen = ({ stackedOnGameplay = false }: CodexScreenProps) => {
         }))
     );
     const [filterQuery, setFilterQuery] = useState('');
+    const openSteamKeyboard = useSteamTextKeyboard();
     const [debouncedFilterQuery, setDebouncedFilterQuery] = useState('');
     const [activeSectionId, setActiveSectionId] = useState('core');
     const [openEntryKey, setOpenEntryKey] = useState<string | null>(null);
@@ -213,6 +215,7 @@ const CodexScreen = ({ stackedOnGameplay = false }: CodexScreenProps) => {
                             autoComplete="off"
                             className={styles.filterInput}
                             id="codex-filter-query"
+                            onClick={(event) => openSteamKeyboard(event.currentTarget)}
                             onChange={(e) => {
                                 setFilterQuery(e.target.value);
                                 setOpenEntryKey(null);

@@ -14,6 +14,7 @@ file is only about whether the build clears a launch checklist. The open release
 | Item | State | Where |
 |---|---|---|
 | Full controller support | **Done.** A directional focus driver runs every screen from a pad. Directions move the focus ring by geometry rather than tab order; the board region keeps first refusal on a direction and hands it back at its edge, so the ring is never trapped. | `src/shared/gamepad-input.ts`, `src/renderer/input/`, `src/renderer/hooks/useGamepadNavigation.ts`, `e2e/controller-navigation.spec.ts` |
+| Steam Deck Verified, headless half | **Passes 2026-12-17.** The whole game walked pad-only at 1280x800 and 1280x720: every control reachable by the d-pad, focus always visible, no text under 9 px, no keyboard words in front of a pad, Steam's keyboard on every text field. What only a Deck can confirm is listed in the checklist. | `docs/steam/steam-deck-verified.md`, `e2e/steam-deck-readiness.spec.ts` |
 | Steam Deck resolution | **Verified.** 1280x800 is one of the fit contract's viewports, so all 22 surfaces are held to fitting it with no scrollbar, no sub-12px text, no clipped text and nothing below the fold. | `e2e/ui-fit-contract.spec.ts` |
 | Every other resolution | **Verified** at 1440x900, 1024x768, 834x1112, 390x844 and 812x375 by the same contract. | `e2e/ui-fit-contract.spec.ts` |
 | Window size and position | **Done.** Restored across launches, clamped back onto a display that still exists, and never stored below the size floor. | `src/main/window-bounds.ts`, `src/main/index.ts` |

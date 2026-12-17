@@ -3,13 +3,13 @@
   "generator": "scripts/ai-repo-model.mjs",
   "repository": {
     "name": "memory-dungeon",
-    "trackedFileCount": 4147,
-    "codeFileCount": 1738,
-    "exportedSymbolCount": 5715,
+    "trackedFileCount": 4156,
+    "codeFileCount": 1743,
+    "exportedSymbolCount": 5718,
     "contentItemCount": 16,
     "mechanicCount": 117,
     "stateFieldCount": 188,
-    "relationshipCount": 16476
+    "relationshipCount": 16497
   },
   "inventory": [
     {
@@ -933,8 +933,8 @@
     {
       "path": "docs/internal-wiki/DOCS_CATALOG.md",
       "category": "documentation",
-      "bytes": 27910,
-      "sha256": "9d9d76e6aaf34e707b2c098ee21843d51c9fa5568de759bc9f218408f2201e05"
+      "bytes": 28129,
+      "sha256": "7028a73a449106f5f1a6fb23b1b860b96ddd2595e28f570919755196e89725e1"
     },
     {
       "path": "docs/internal-wiki/E2E_AND_QA.md",
@@ -1383,8 +1383,8 @@
     {
       "path": "docs/product/COMPETITOR_REFRESH_2026-12-15.md",
       "category": "documentation",
-      "bytes": 23805,
-      "sha256": "1b759973263c9e9984c3fed0cf4227196d61e915f7f067485b7df4eebd91c57d"
+      "bytes": 24784,
+      "sha256": "40ce9dc647cb9f511ee07a984cbd34d99f6331fe4301cdf64c0e2bbc6ced76b9"
     },
     {
       "path": "docs/product/COMPLETE_PRODUCT_DEFINITION_OF_DONE.md",
@@ -1467,8 +1467,8 @@
     {
       "path": "docs/product/STEAM_RELEASE_PLAN_2026-11-27.md",
       "category": "documentation",
-      "bytes": 30197,
-      "sha256": "b00a340547346da100d80bb3a31b6228978a728e47efa2363e20155a27f18a0f"
+      "bytes": 30628,
+      "sha256": "1a9509f3e88a5c5092dc9d5f4444fad96d27b4d0f95be9d6afe69beba3622e58"
     },
     {
       "path": "docs/product/STEAM_ROLLBACK.md",
@@ -2637,14 +2637,20 @@
     {
       "path": "docs/STEAM_READINESS.md",
       "category": "documentation",
-      "bytes": 13737,
-      "sha256": "2700d3f4de5a559de2e0bb0115ce95d243b7a4d418715ced161b81301d9bdf68"
+      "bytes": 14144,
+      "sha256": "f1b9633ab22cb7399640b976134b2a34bce05f00561cae5fc845f561b76c685a"
     },
     {
       "path": "docs/steam/steam-cloud.md",
       "category": "documentation",
       "bytes": 8059,
       "sha256": "2acf33ebfcbf4a137940634342dad0fed371e5fed2c26454c415249e0118ec2a"
+    },
+    {
+      "path": "docs/steam/steam-deck-verified.md",
+      "category": "documentation",
+      "bytes": 10367,
+      "sha256": "fda0ff2e10a476a95b05278ed511c824efbd9b1e58edc336b51f5e8b4102ea50"
     },
     {
       "path": "docs/steam/steam-launch-plan.md",
@@ -2728,7 +2734,7 @@
       "path": "docs/system-diagrams/README.md",
       "category": "documentation",
       "bytes": 33564,
-      "sha256": "d023007f76392a1badc9b86a65b3097ecc1adea133a718fd746d4cbe69c15ebd"
+      "sha256": "11827a1595cfeda80dc22f0577ad145edc3969a1349d5a517bfa010746e55f71"
     },
     {
       "path": "docs/THESIS_THE_ADDICTIVE_LOOP.md",
@@ -4135,6 +4141,12 @@
       "sha256": "e41aa8ac3f3b08443ae500fafac474f0c800996dbf6f955daf07065685cf49ae"
     },
     {
+      "path": "e2e/boardArrowWalk.ts",
+      "category": "test",
+      "bytes": 8522,
+      "sha256": "3a4212de5ae8d2f4345079d937a8ba00c36697ed4867b4c630169bff7961259d"
+    },
+    {
       "path": "e2e/boardOverlayClearance.ts",
       "category": "test",
       "bytes": 3796,
@@ -4223,6 +4235,12 @@
       "category": "test",
       "bytes": 4049,
       "sha256": "b4442a32bba51ba43f1d0dfa3366aa6e58b0ff20c7146ccb7546635063d80cc9"
+    },
+    {
+      "path": "e2e/deckAudit.ts",
+      "category": "test",
+      "bytes": 18603,
+      "sha256": "33e48e84c1591696d3d66ac6794cd530aab37b0d847c62a56108ace15a164478"
     },
     {
       "path": "e2e/deep-cue-levels.spec.ts",
@@ -4329,8 +4347,8 @@
     {
       "path": "e2e/keyboard-only-run.spec.ts",
       "category": "test",
-      "bytes": 20736,
-      "sha256": "c0f8b5bf9ba200613c36d26af14f9dcbc5c56b97fd232f12f2fc89387bee419a"
+      "bytes": 13064,
+      "sha256": "5243314e7c0de81f590a728922f3f68c80afd8165efc51ec1ee6ac5f4f44f39a"
     },
     {
       "path": "e2e/launchOptions.ts",
@@ -4565,6 +4583,12 @@
       "category": "test",
       "bytes": 4468,
       "sha256": "0c00174494e3ee9373a10946e2794d5c982e0ca49335fa43981e55c4d7184471"
+    },
+    {
+      "path": "e2e/steam-deck-readiness.spec.ts",
+      "category": "test",
+      "bytes": 22704,
+      "sha256": "b09d480aadb1001ba652998f5a64b3ee028d94433a77fc7d71f61fea79376c52"
     },
     {
       "path": "e2e/steam-store-shots.spec.ts",
@@ -6909,8 +6933,8 @@
     {
       "path": "src/locales/en.json",
       "category": "source",
-      "bytes": 399389,
-      "sha256": "1a8fef36bca58c3249e2d7ce28f5bee15c1808e3b6bedca58a2b80a9f5990c5f"
+      "bytes": 399943,
+      "sha256": "0bfe7dcbc8c332313b3767c76afcce170402ec1321f2a0c25001dc9508d0d813"
     },
     {
       "path": "src/locales/es.json",
@@ -8331,14 +8355,14 @@
     {
       "path": "src/renderer/a11y/focusables.test.ts",
       "category": "test",
-      "bytes": 1751,
-      "sha256": "59cfb3234bad9236904af40da295a1d5bedb270efb680d83a58563756711a9a1"
+      "bytes": 2401,
+      "sha256": "eec115089fb7e554a15427a929d3213fe757cabb99f774ae30dde76aaf298a07"
     },
     {
       "path": "src/renderer/a11y/focusables.ts",
       "category": "source",
-      "bytes": 5183,
-      "sha256": "9c0dcf8b746437b8105c186d90d83cdd61f90304e2cb1ce14901ec09411071c0"
+      "bytes": 5412,
+      "sha256": "481cf1033bad565d562a47ba31bd0623a52dccd1e2fa40d54212476067b8f62b"
     },
     {
       "path": "src/renderer/a11y/focusLossRecovery.test.tsx",
@@ -14073,8 +14097,8 @@
     {
       "path": "src/renderer/components/ChooseYourPathScreen.module.css",
       "category": "source",
-      "bytes": 37506,
-      "sha256": "784506d0b3a32cd91470f5824a81396920387b15ed9bfd8f14a61adc7cef3dd3"
+      "bytes": 37818,
+      "sha256": "d8f32463e121ddf634e92e70d4b0a956b121b25f678aa218bbdbea6eb7ef9954"
     },
     {
       "path": "src/renderer/components/ChooseYourPathScreen.test.tsx",
@@ -14085,8 +14109,8 @@
     {
       "path": "src/renderer/components/ChooseYourPathScreen.tsx",
       "category": "source",
-      "bytes": 52330,
-      "sha256": "97263bd6b9bfc6ac5ce27e3f7f2d359408302eb63c264aa3d6bebc9bd77ed1e5"
+      "bytes": 52755,
+      "sha256": "403ec12387234be480a931def43094e6d6c824bae6723c0c9200b01a5a993e99"
     },
     {
       "path": "src/renderer/components/CodexScreen.module.css",
@@ -14103,8 +14127,8 @@
     {
       "path": "src/renderer/components/CodexScreen.tsx",
       "category": "source",
-      "bytes": 13425,
-      "sha256": "a7b3178ee4de2a728cfa4d7cba1684be15e36072e13d01387e595d65cb2f62ad"
+      "bytes": 13637,
+      "sha256": "5b7e09cbc5cb2ce74e0edeae85b62e1ccd315dddfae9b2be5aa6c8fd02de7ef6"
     },
     {
       "path": "src/renderer/components/codexScreenModel.test.ts",
@@ -14577,14 +14601,14 @@
     {
       "path": "src/renderer/components/GameScreen.test.tsx",
       "category": "test",
-      "bytes": 80901,
-      "sha256": "55f893d32bcb0b4385f2efeefa52c2b715c870b7bd31c7bc722c3aefd9b6b1ea"
+      "bytes": 81432,
+      "sha256": "eef37bb82a1be262a844c64405cb5d4ff7d05b15a41d8974d48e32166a16a6c0"
     },
     {
       "path": "src/renderer/components/GameScreen.tsx",
       "category": "source",
-      "bytes": 173601,
-      "sha256": "22a410e9194e11aa9cece85ee92fb7a70fb5c44b0627ee6dbda144ec609b7c44"
+      "bytes": 174636,
+      "sha256": "b06cb543f2d75c809f77b91cb0b28533d4025c54e04ad98fb25ba4d3dcfea41e"
     },
     {
       "path": "src/renderer/components/gameScreenFeedback.ts",
@@ -14625,8 +14649,8 @@
     {
       "path": "src/renderer/components/GlobalRecord.tsx",
       "category": "source",
-      "bytes": 11024,
-      "sha256": "c714e652de7d1564c528f87ed344c9b9d45f66c39b4dc68b0207b9a0f433a2f8"
+      "bytes": 9514,
+      "sha256": "8af7528f8aa0c6b99546cbbad8cc09b7058d97f6b42e180129b6171729390976"
     },
     {
       "path": "src/renderer/components/goldRain.test.ts",
@@ -14973,8 +14997,8 @@
     {
       "path": "src/renderer/components/OverlayModal.tsx",
       "category": "source",
-      "bytes": 11669,
-      "sha256": "da616081f8df52bb42827a7f6ec0efa06d0df96eff5ae096de48baeb1ce8ec7b"
+      "bytes": 11840,
+      "sha256": "039b6d0b94588f94156c721bfcee5ccf151b595bb404985209df00a53b0a072f"
     },
     {
       "path": "src/renderer/components/pairProximityBadges.ts",
@@ -15591,8 +15615,8 @@
     {
       "path": "src/renderer/components/SettingsScreen.tsx",
       "category": "source",
-      "bytes": 75576,
-      "sha256": "57ea2615f724b1b3b79aa24cb2672ccd30dd8eae72d87588460e7db9b1174471"
+      "bytes": 75981,
+      "sha256": "398957b6aa41183270ce9c800512f83f5994964dc64644884f6a1df60e2d5273"
     },
     {
       "path": "src/renderer/components/shaderErrorChecks.ts",
@@ -15891,14 +15915,14 @@
     {
       "path": "src/renderer/components/tileBoardDomAccessibility.test.ts",
       "category": "test",
-      "bytes": 24340,
-      "sha256": "af6001f68dcabd21e9e4e29384facdb17598a35b8838f02b9c9b8b3b707a2812"
+      "bytes": 24875,
+      "sha256": "309bfa93a9ad5635e116b59162c78967babf966d065a1621972c495084097222"
     },
     {
       "path": "src/renderer/components/tileBoardDomAccessibility.ts",
       "category": "source",
-      "bytes": 20193,
-      "sha256": "0ec1c61f96ba39aec48654e09e4138e6fd574a6c6354831dbea08b51cad37671"
+      "bytes": 20438,
+      "sha256": "0228e53ae588de41bafda8b695459d69747471b94a97adf1951340e57b0a352f"
     },
     {
       "path": "src/renderer/components/tileBoardDomSurfaceModel.test.ts",
@@ -16851,8 +16875,8 @@
     {
       "path": "src/renderer/copy/componentProse.ts",
       "category": "source",
-      "bytes": 3144,
-      "sha256": "e53da5f96897b434788bf89c7f4e1bf5e887a1dd138bd19a1e50e7566e7b3dcb"
+      "bytes": 3389,
+      "sha256": "0e5bcf5e29679e9319845dc65afc05d57fb639e7b2d6b5ecafed596420b69d9d"
     },
     {
       "path": "src/renderer/copy/dailySeedCopy.ts",
@@ -17199,8 +17223,8 @@
     {
       "path": "src/renderer/copy/storeSheet.ts",
       "category": "source",
-      "bytes": 4310,
-      "sha256": "a8e4a99e43448a1b2eb564981d0925eccccaffe6982afeeefc8433330f22a7fc"
+      "bytes": 4506,
+      "sha256": "563b30fda7a687725c03b21e0aec34a0c43c6bc37bb16442248956333fcd0899"
     },
     {
       "path": "src/renderer/copy/suspendedRunCopy.ts",
@@ -17211,8 +17235,8 @@
     {
       "path": "src/renderer/copy/traitChargeToolCopy.ts",
       "category": "source",
-      "bytes": 2640,
-      "sha256": "f2e5302dc936cf7180fd4ed8ce631a62422671e6dec5f63a1eb7a6c61b840e4c"
+      "bytes": 2909,
+      "sha256": "9fa742689f475d37e249e9149e9f6d9112f83346c0a5bcc823239f33d206ac0e"
     },
     {
       "path": "src/renderer/copy/traitInteractionLaneMap.test.ts",
@@ -17545,10 +17569,16 @@
       "sha256": "111cbe85970f7a99c5dca9314d0dac08a31386adc4051cc8a49ec77b8427b3d1"
     },
     {
+      "path": "src/renderer/hooks/useEscapeLeaves.test.tsx",
+      "category": "test",
+      "bytes": 1302,
+      "sha256": "87df28842c098858e05064dab94ded9531ef703a7c900d3d1205cbb056fc3858"
+    },
+    {
       "path": "src/renderer/hooks/useEscapeLeaves.ts",
       "category": "source",
-      "bytes": 2462,
-      "sha256": "6f7714df95ed6aceaac71c7f98b2b525e6899b161e4336927adca6b9c4e873ed"
+      "bytes": 3059,
+      "sha256": "2056d8a0ada1d07c4eefcd73fffce876094c7b39dc9228188b1c25cfe6619387"
     },
     {
       "path": "src/renderer/hooks/useFinalPairAutoMatch.test.tsx",
@@ -17561,6 +17591,18 @@
       "category": "source",
       "bytes": 705,
       "sha256": "2ad91b81528b0ca6c39edc2f6997c79f3215270671ba75e5b0aa17f7c72344a7"
+    },
+    {
+      "path": "src/renderer/hooks/useFocusableScrollRegion.test.tsx",
+      "category": "test",
+      "bytes": 1801,
+      "sha256": "9bd1f5d268a7803415160714f185ee9154cd47b6a299a782b244af0e667b8a6e"
+    },
+    {
+      "path": "src/renderer/hooks/useFocusableScrollRegion.ts",
+      "category": "source",
+      "bytes": 2673,
+      "sha256": "f95950dc1f57939eb6b8dbf5133bbd9aed3ea210db3e0716078972d22b0ef7b5"
     },
     {
       "path": "src/renderer/hooks/useGamepadNavigation.test.tsx",
@@ -17715,14 +17757,14 @@
     {
       "path": "src/renderer/input/gamepadNavigation.test.ts",
       "category": "test",
-      "bytes": 11068,
-      "sha256": "9bf90d400bb16916cf22c2db889df048181a9e583e83923c39bcbb77f27f5e2f"
+      "bytes": 16076,
+      "sha256": "69a5005c903cfabbf118945b4aeb618632f419a973e735a03c51c88b0be4bd4f"
     },
     {
       "path": "src/renderer/input/gamepadNavigation.ts",
       "category": "source",
-      "bytes": 9417,
-      "sha256": "c0a747e46bb54cbf6bf4c76bbd89e4c389b93232f011c80723284e20e87ece47"
+      "bytes": 15114,
+      "sha256": "838b997b5044d28feb5c6ef5389579d715781b845d73acef181ce2a673a152a1"
     },
     {
       "path": "src/renderer/input/gamepadRumble.test.ts",
@@ -17771,6 +17813,18 @@
       "category": "source",
       "bytes": 3894,
       "sha256": "ba6b31d57b2b39494edfe1cc0b229afea3f868b0c7918730f592d1b24de13f2e"
+    },
+    {
+      "path": "src/renderer/input/useSteamTextKeyboard.test.tsx",
+      "category": "test",
+      "bytes": 1429,
+      "sha256": "7ede46dd2533f01ab1b850c023ce8fab64a0e657eda09b1103f769d791856291"
+    },
+    {
+      "path": "src/renderer/input/useSteamTextKeyboard.ts",
+      "category": "source",
+      "bytes": 2072,
+      "sha256": "7a05b151656feb49431380b5e4b5bebe3209a15b748e6fe4e35d5d5b8db6ef20"
     },
     {
       "path": "src/renderer/input/vibrationSwitch.ts",
@@ -28648,7 +28702,7 @@
       "path": "src/renderer/a11y/focusables.test.ts",
       "layer": "renderer",
       "role": "test",
-      "lineCount": 49,
+      "lineCount": 64,
       "imports": [
         "file:src/renderer/a11y/focusables.ts"
       ],
@@ -28660,7 +28714,7 @@
       "path": "src/renderer/a11y/focusables.ts",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 142,
+      "lineCount": 147,
       "imports": [],
       "exports": [
         "symbol:src/renderer/a11y/focusables.ts#FOCUSABLE_SELECTOR",
@@ -31854,7 +31908,7 @@
       "path": "src/renderer/components/ChooseYourPathScreen.tsx",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 889,
+      "lineCount": 894,
       "imports": [
         "file:src/renderer/assets/ui/index.ts",
         "file:src/renderer/assets/ui/modeArt.ts",
@@ -31870,6 +31924,7 @@
         "file:src/renderer/copy/screenCopy.ts",
         "file:src/renderer/hooks/useEscapeLeaves.ts",
         "file:src/renderer/hooks/useMediaQuery.ts",
+        "file:src/renderer/input/useSteamTextKeyboard.ts",
         "file:src/renderer/store/useAppStore.ts",
         "file:src/renderer/ui/inkGlyphs.tsx",
         "file:src/shared/challenge-progression.ts",
@@ -31912,13 +31967,14 @@
       "path": "src/renderer/components/CodexScreen.tsx",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 284,
+      "lineCount": 287,
       "imports": [
         "file:src/renderer/audio/uiSfx.ts",
         "file:src/renderer/components/codexScreenModel.ts",
         "file:src/renderer/copy/emphasis.tsx",
         "file:src/renderer/copy/screenCopy.ts",
         "file:src/renderer/hooks/useViewportSize.ts",
+        "file:src/renderer/input/useSteamTextKeyboard.ts",
         "file:src/renderer/store/useAppStore.ts",
         "file:src/renderer/ui/index.ts",
         "file:src/renderer/ui/inkGlyphs.tsx",
@@ -33237,7 +33293,7 @@
       "path": "src/renderer/components/GameScreen.test.tsx",
       "layer": "renderer",
       "role": "test",
-      "lineCount": 1852,
+      "lineCount": 1862,
       "imports": [
         "file:src/renderer/components/GameScreen.tsx",
         "file:src/renderer/components/gameScreenFeedback.ts",
@@ -33259,7 +33315,7 @@
       "path": "src/renderer/components/GameScreen.tsx",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 3192,
+      "lineCount": 3204,
       "imports": [
         "file:src/renderer/audio/dailyMusic.ts",
         "file:src/renderer/audio/gameSfx.ts",
@@ -33496,12 +33552,12 @@
       "path": "src/renderer/components/GlobalRecord.tsx",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 186,
+      "lineCount": 154,
       "imports": [
         "file:src/renderer/components/OverlayModal.tsx",
         "file:src/renderer/copy/screenCopy.ts",
         "file:src/renderer/desktop-client.ts",
-        "file:src/renderer/hooks/useGamepadNavigation.ts",
+        "file:src/renderer/input/useSteamTextKeyboard.ts",
         "file:src/renderer/records/globalRecord.ts",
         "file:src/shared/content-lock-state.ts",
         "file:src/shared/contracts.ts"
@@ -34418,11 +34474,12 @@
       "path": "src/renderer/components/OverlayModal.tsx",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 297,
+      "lineCount": 299,
       "imports": [
         "file:src/renderer/a11y/overlayModalBodyState.ts",
         "file:src/renderer/a11y/toolbarRoving.ts",
         "file:src/renderer/hooks/useEscapeLeaves.ts",
+        "file:src/renderer/hooks/useFocusableScrollRegion.ts",
         "file:src/renderer/hooks/useModalFocusTrap.ts",
         "file:src/renderer/ui/index.ts",
         "file:src/shared/overlay-decision-policy.ts"
@@ -36191,7 +36248,7 @@
       "path": "src/renderer/components/SettingsScreen.tsx",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 1140,
+      "lineCount": 1146,
       "imports": [
         "file:src/renderer/audio/uiSfx.ts",
         "file:src/renderer/breakpoints.ts",
@@ -36214,6 +36271,7 @@
         "file:src/renderer/hooks/useEscapeLeaves.ts",
         "file:src/renderer/hooks/useModalFocusTrap.ts",
         "file:src/renderer/hooks/useViewportSize.ts",
+        "file:src/renderer/input/lastInputDevice.ts",
         "file:src/renderer/saveTransfer.ts",
         "file:src/renderer/store/backgroundPersistence.ts",
         "file:src/renderer/store/playtestState.ts",
@@ -37167,7 +37225,7 @@
       "path": "src/renderer/components/tileBoardDomAccessibility.test.ts",
       "layer": "renderer",
       "role": "test",
-      "lineCount": 522,
+      "lineCount": 530,
       "imports": [
         "file:src/renderer/components/tileBoardDomAccessibility.ts",
         "file:src/shared/contracts.ts"
@@ -37180,7 +37238,7 @@
       "path": "src/renderer/components/tileBoardDomAccessibility.ts",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 456,
+      "lineCount": 458,
       "imports": [
         "file:src/renderer/components/tileBoardFlipLock.ts",
         "file:src/renderer/components/tileBoardPick.ts",
@@ -40112,7 +40170,7 @@
       "path": "src/renderer/copy/componentProse.ts",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 35,
+      "lineCount": 37,
       "imports": [
         "file:src/shared/i18n.ts"
       ],
@@ -41098,7 +41156,7 @@
       "path": "src/renderer/copy/storeSheet.ts",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 67,
+      "lineCount": 69,
       "imports": [
         "file:src/shared/i18n.ts",
         "file:src/shared/run-store-rules.ts",
@@ -41131,7 +41189,7 @@
       "path": "src/renderer/copy/traitChargeToolCopy.ts",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 40,
+      "lineCount": 42,
       "imports": [
         "file:src/shared/contracts.ts",
         "file:src/shared/i18n.ts",
@@ -41281,6 +41339,7 @@
         "file:src/renderer/components/DailyBoard.test.tsx",
         "file:src/renderer/components/GlobalRecord.test.tsx",
         "file:src/renderer/hooks/useRichPresence.test.ts",
+        "file:src/renderer/input/useSteamTextKeyboard.test.tsx",
         "file:src/renderer/store/achievementPersistence.test.ts",
         "file:src/renderer/store/persistBridge.test.ts"
       ]
@@ -41930,19 +41989,35 @@
       ]
     },
     {
+      "id": "file:src/renderer/hooks/useEscapeLeaves.test.tsx",
+      "path": "src/renderer/hooks/useEscapeLeaves.test.tsx",
+      "layer": "renderer",
+      "role": "test",
+      "lineCount": 37,
+      "imports": [
+        "file:src/renderer/hooks/useEscapeLeaves.ts",
+        "file:src/renderer/input/gamepadNavigation.ts"
+      ],
+      "exports": [],
+      "testedBy": []
+    },
+    {
       "id": "file:src/renderer/hooks/useEscapeLeaves.ts",
       "path": "src/renderer/hooks/useEscapeLeaves.ts",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 68,
+      "lineCount": 79,
       "imports": [
-        "file:src/renderer/hooks/useLatestRef.ts"
+        "file:src/renderer/hooks/useLatestRef.ts",
+        "file:src/renderer/input/gamepadNavigation.ts"
       ],
       "exports": [
         "symbol:src/renderer/hooks/useEscapeLeaves.ts#targetAllowsEscapeToLeave",
         "symbol:src/renderer/hooks/useEscapeLeaves.ts#useEscapeLeaves"
       ],
-      "testedBy": []
+      "testedBy": [
+        "file:src/renderer/hooks/useEscapeLeaves.test.tsx"
+      ]
     },
     {
       "id": "file:src/renderer/hooks/useFinalPairAutoMatch.test.tsx",
@@ -41973,6 +42048,34 @@
       ],
       "testedBy": [
         "file:src/renderer/hooks/useFinalPairAutoMatch.test.tsx"
+      ]
+    },
+    {
+      "id": "file:src/renderer/hooks/useFocusableScrollRegion.test.tsx",
+      "path": "src/renderer/hooks/useFocusableScrollRegion.test.tsx",
+      "layer": "renderer",
+      "role": "test",
+      "lineCount": 43,
+      "imports": [
+        "file:src/renderer/hooks/useFocusableScrollRegion.ts"
+      ],
+      "exports": [],
+      "testedBy": []
+    },
+    {
+      "id": "file:src/renderer/hooks/useFocusableScrollRegion.ts",
+      "path": "src/renderer/hooks/useFocusableScrollRegion.ts",
+      "layer": "renderer",
+      "role": "production",
+      "lineCount": 58,
+      "imports": [
+        "file:src/renderer/a11y/focusables.ts"
+      ],
+      "exports": [
+        "symbol:src/renderer/hooks/useFocusableScrollRegion.ts#useFocusableScrollRegion"
+      ],
+      "testedBy": [
+        "file:src/renderer/hooks/useFocusableScrollRegion.test.tsx"
       ]
     },
     {
@@ -42373,7 +42476,7 @@
       "path": "src/renderer/input/gamepadNavigation.test.ts",
       "layer": "renderer",
       "role": "test",
-      "lineCount": 271,
+      "lineCount": 394,
       "imports": [
         "file:src/renderer/input/gamepadNavigation.ts"
       ],
@@ -42385,7 +42488,7 @@
       "path": "src/renderer/input/gamepadNavigation.ts",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 202,
+      "lineCount": 315,
       "imports": [
         "file:src/renderer/a11y/focusables.ts",
         "file:src/renderer/input/spatialFocus.ts",
@@ -42399,6 +42502,7 @@
         "symbol:src/renderer/input/gamepadNavigation.ts#navigableRect"
       ],
       "testedBy": [
+        "file:src/renderer/hooks/useEscapeLeaves.test.tsx",
         "file:src/renderer/hooks/useGamepadNavigation.test.tsx",
         "file:src/renderer/input/gamepadNavigation.test.ts",
         "file:src/renderer/input/lastInputDevice.test.tsx"
@@ -42541,6 +42645,37 @@
       ],
       "testedBy": [
         "file:src/renderer/input/touchHaptics.test.ts"
+      ]
+    },
+    {
+      "id": "file:src/renderer/input/useSteamTextKeyboard.test.tsx",
+      "path": "src/renderer/input/useSteamTextKeyboard.test.tsx",
+      "layer": "renderer",
+      "role": "test",
+      "lineCount": 30,
+      "imports": [
+        "file:src/renderer/desktop-client.ts",
+        "file:src/renderer/input/useSteamTextKeyboard.ts"
+      ],
+      "exports": [],
+      "testedBy": []
+    },
+    {
+      "id": "file:src/renderer/input/useSteamTextKeyboard.ts",
+      "path": "src/renderer/input/useSteamTextKeyboard.ts",
+      "layer": "renderer",
+      "role": "production",
+      "lineCount": 40,
+      "imports": [
+        "file:src/renderer/desktop-client.ts",
+        "file:src/renderer/hooks/useGamepadNavigation.ts"
+      ],
+      "exports": [
+        "symbol:src/renderer/input/useSteamTextKeyboard.ts#STEAM_KEYBOARD_REQUEST_DEBOUNCE_MS",
+        "symbol:src/renderer/input/useSteamTextKeyboard.ts#useSteamTextKeyboard"
+      ],
+      "testedBy": [
+        "file:src/renderer/input/useSteamTextKeyboard.test.tsx"
       ]
     },
     {
@@ -62481,7 +62616,7 @@
       "kind": "value",
       "file": "src/renderer/a11y/focusables.ts",
       "line": 83,
-      "endLine": 91
+      "endLine": 96
     },
     {
       "id": "symbol:src/renderer/a11y/focusables.ts#getFocusableElements",
@@ -62496,8 +62631,8 @@
       "name": "handleTabFocusTrapEvent",
       "kind": "value",
       "file": "src/renderer/a11y/focusables.ts",
-      "line": 97,
-      "endLine": 141
+      "line": 102,
+      "endLine": 146
     },
     {
       "id": "symbol:src/renderer/a11y/focusables.ts#MODAL_PROGRAMMATIC_FOCUS_OPTIONS",
@@ -66512,16 +66647,16 @@
       "name": "default",
       "kind": "ExportAssignment",
       "file": "src/renderer/components/ChooseYourPathScreen.tsx",
-      "line": 888,
-      "endLine": 888
+      "line": 893,
+      "endLine": 893
     },
     {
       "id": "symbol:src/renderer/components/CodexScreen.tsx#default",
       "name": "default",
       "kind": "ExportAssignment",
       "file": "src/renderer/components/CodexScreen.tsx",
-      "line": 283,
-      "endLine": 283
+      "line": 286,
+      "endLine": 286
     },
     {
       "id": "symbol:src/renderer/components/codexScreenModel.ts#buildCodexModeRows",
@@ -67464,8 +67599,8 @@
       "name": "default",
       "kind": "ExportAssignment",
       "file": "src/renderer/components/GameScreen.tsx",
-      "line": 3191,
-      "endLine": 3191
+      "line": 3203,
+      "endLine": 3203
     },
     {
       "id": "symbol:src/renderer/components/GameScreen.tsx#FLOOR_CLEAR_BEAT_FRAME_CAP_MS",
@@ -67568,8 +67703,8 @@
       "name": "GlobalRecordResult",
       "kind": "value",
       "file": "src/renderer/components/GlobalRecord.tsx",
-      "line": 128,
-      "endLine": 185
+      "line": 96,
+      "endLine": 153
     },
     {
       "id": "symbol:src/renderer/components/goldRain.ts#buildGoldRain",
@@ -68584,24 +68719,24 @@
       "name": "default",
       "kind": "ExportAssignment",
       "file": "src/renderer/components/OverlayModal.tsx",
-      "line": 296,
-      "endLine": 296
+      "line": 298,
+      "endLine": 298
     },
     {
       "id": "symbol:src/renderer/components/OverlayModal.tsx#ModalAction",
       "name": "ModalAction",
       "kind": "interface",
       "file": "src/renderer/components/OverlayModal.tsx",
-      "line": 11,
-      "endLine": 16
+      "line": 12,
+      "endLine": 17
     },
     {
       "id": "symbol:src/renderer/components/OverlayModal.tsx#OVERLAY_MODAL_EXIT_MS",
       "name": "OVERLAY_MODAL_EXIT_MS",
       "kind": "value",
       "file": "src/renderer/components/OverlayModal.tsx",
-      "line": 24,
-      "endLine": 24
+      "line": 25,
+      "endLine": 25
     },
     {
       "id": "symbol:src/renderer/components/pairProximityBadges.ts#badgeTexture",
@@ -70840,8 +70975,8 @@
       "name": "default",
       "kind": "ExportAssignment",
       "file": "src/renderer/components/SettingsScreen.tsx",
-      "line": 1139,
-      "endLine": 1139
+      "line": 1145,
+      "endLine": 1145
     },
     {
       "id": "symbol:src/renderer/components/shaderErrorChecks.ts#applyShaderErrorChecks",
@@ -71800,8 +71935,8 @@
       "name": "getFocusedTileLiveLabel",
       "kind": "value",
       "file": "src/renderer/components/tileBoardDomAccessibility.ts",
-      "line": 372,
-      "endLine": 455
+      "line": 374,
+      "endLine": 457
     },
     {
       "id": "symbol:src/renderer/components/tileBoardDomAccessibility.ts#getPickableTileIds",
@@ -71865,7 +72000,7 @@
       "kind": "value",
       "file": "src/renderer/components/tileBoardDomAccessibility.ts",
       "line": 314,
-      "endLine": 370
+      "endLine": 372
     },
     {
       "id": "symbol:src/renderer/components/tileBoardDomSurfaceModel.ts#buildTileBoardDomSurfaceModel",
@@ -75321,7 +75456,7 @@
       "kind": "value",
       "file": "src/renderer/copy/componentProse.ts",
       "line": 7,
-      "endLine": 34
+      "endLine": 36
     },
     {
       "id": "symbol:src/renderer/copy/dailySeedCopy.ts#DAILY_SEED_COPY",
@@ -76449,7 +76584,7 @@
       "kind": "value",
       "file": "src/renderer/copy/storeSheet.ts",
       "line": 58,
-      "endLine": 66
+      "endLine": 68
     },
     {
       "id": "symbol:src/renderer/copy/storeSheet.ts#RELIC_RARITY_LABEL",
@@ -76481,7 +76616,7 @@
       "kind": "value",
       "file": "src/renderer/copy/traitChargeToolCopy.ts",
       "line": 23,
-      "endLine": 39
+      "endLine": 41
     },
     {
       "id": "symbol:src/renderer/copy/traitChargeToolCopy.ts#SWEEP_TOOL_COPY",
@@ -77264,16 +77399,16 @@
       "name": "targetAllowsEscapeToLeave",
       "kind": "value",
       "file": "src/renderer/hooks/useEscapeLeaves.ts",
-      "line": 11,
-      "endLine": 26
+      "line": 12,
+      "endLine": 37
     },
     {
       "id": "symbol:src/renderer/hooks/useEscapeLeaves.ts#useEscapeLeaves",
       "name": "useEscapeLeaves",
       "kind": "value",
       "file": "src/renderer/hooks/useEscapeLeaves.ts",
-      "line": 42,
-      "endLine": 67
+      "line": 53,
+      "endLine": 78
     },
     {
       "id": "symbol:src/renderer/hooks/useFinalPairAutoMatch.ts#useFinalPairAutoMatch",
@@ -77282,6 +77417,14 @@
       "file": "src/renderer/hooks/useFinalPairAutoMatch.ts",
       "line": 6,
       "endLine": 15
+    },
+    {
+      "id": "symbol:src/renderer/hooks/useFocusableScrollRegion.ts#useFocusableScrollRegion",
+      "name": "useFocusableScrollRegion",
+      "kind": "value",
+      "file": "src/renderer/hooks/useFocusableScrollRegion.ts",
+      "line": 12,
+      "endLine": 57
     },
     {
       "id": "symbol:src/renderer/hooks/useGamepadNavigation.ts#useGamepadConnected",
@@ -77496,8 +77639,8 @@
       "name": "applyGamepadAction",
       "kind": "value",
       "file": "src/renderer/input/gamepadNavigation.ts",
-      "line": 156,
-      "endLine": 201
+      "line": 266,
+      "endLine": 314
     },
     {
       "id": "symbol:src/renderer/input/gamepadNavigation.ts#GAMEPAD_ACTIVE_ATTRIBUTE",
@@ -77512,8 +77655,8 @@
       "name": "isDispatchingGamepadKey",
       "kind": "value",
       "file": "src/renderer/input/gamepadNavigation.ts",
-      "line": 75,
-      "endLine": 75
+      "line": 81,
+      "endLine": 81
     },
     {
       "id": "symbol:src/renderer/input/gamepadNavigation.ts#listNavigableElements",
@@ -77521,7 +77664,7 @@
       "kind": "value",
       "file": "src/renderer/input/gamepadNavigation.ts",
       "line": 51,
-      "endLine": 65
+      "endLine": 71
     },
     {
       "id": "symbol:src/renderer/input/gamepadNavigation.ts#navigableRect",
@@ -77754,6 +77897,22 @@
       "file": "src/renderer/input/touchHaptics.ts",
       "line": 22,
       "endLine": 22
+    },
+    {
+      "id": "symbol:src/renderer/input/useSteamTextKeyboard.ts#STEAM_KEYBOARD_REQUEST_DEBOUNCE_MS",
+      "name": "STEAM_KEYBOARD_REQUEST_DEBOUNCE_MS",
+      "kind": "value",
+      "file": "src/renderer/input/useSteamTextKeyboard.ts",
+      "line": 6,
+      "endLine": 6
+    },
+    {
+      "id": "symbol:src/renderer/input/useSteamTextKeyboard.ts#useSteamTextKeyboard",
+      "name": "useSteamTextKeyboard",
+      "kind": "value",
+      "file": "src/renderer/input/useSteamTextKeyboard.ts",
+      "line": 18,
+      "endLine": 39
     },
     {
       "id": "symbol:src/renderer/input/vibrationSwitch.ts#setVibrationEnabled",
@@ -106447,7 +106606,7 @@
         },
         {
           "path": "src/renderer/components/GameScreen.tsx",
-          "line": 1835
+          "line": 1847
         }
       ],
       "tests": [
@@ -109385,7 +109544,7 @@
         },
         {
           "path": "src/renderer/components/ChooseYourPathScreen.tsx",
-          "line": 42
+          "line": 43
         },
         {
           "path": "src/renderer/components/GameOverScreen.tsx",
@@ -110699,11 +110858,11 @@
         },
         {
           "path": "src/renderer/components/ChooseYourPathScreen.tsx",
-          "line": 189
+          "line": 191
         },
         {
           "path": "src/renderer/components/GameScreen.tsx",
-          "line": 1837
+          "line": 1849
         }
       ],
       "tests": [
@@ -127763,6 +127922,12 @@
       "kind": "exports"
     },
     {
+      "id": "exports:src/renderer/hooks/useFocusableScrollRegion.ts->symbol:src/renderer/hooks/useFocusableScrollRegion.ts#useFocusableScrollRegion",
+      "source": "file:src/renderer/hooks/useFocusableScrollRegion.ts",
+      "target": "symbol:src/renderer/hooks/useFocusableScrollRegion.ts#useFocusableScrollRegion",
+      "kind": "exports"
+    },
+    {
       "id": "exports:src/renderer/hooks/useGamepadNavigation.ts->symbol:src/renderer/hooks/useGamepadNavigation.ts#useGamepadConnected",
       "source": "file:src/renderer/hooks/useGamepadNavigation.ts",
       "target": "symbol:src/renderer/hooks/useGamepadNavigation.ts#useGamepadConnected",
@@ -128114,6 +128279,18 @@
       "id": "exports:src/renderer/input/touchHaptics.ts->symbol:src/renderer/input/touchHaptics.ts#VibrateFn",
       "source": "file:src/renderer/input/touchHaptics.ts",
       "target": "symbol:src/renderer/input/touchHaptics.ts#VibrateFn",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/input/useSteamTextKeyboard.ts->symbol:src/renderer/input/useSteamTextKeyboard.ts#STEAM_KEYBOARD_REQUEST_DEBOUNCE_MS",
+      "source": "file:src/renderer/input/useSteamTextKeyboard.ts",
+      "target": "symbol:src/renderer/input/useSteamTextKeyboard.ts#STEAM_KEYBOARD_REQUEST_DEBOUNCE_MS",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/input/useSteamTextKeyboard.ts->symbol:src/renderer/input/useSteamTextKeyboard.ts#useSteamTextKeyboard",
+      "source": "file:src/renderer/input/useSteamTextKeyboard.ts",
+      "target": "symbol:src/renderer/input/useSteamTextKeyboard.ts#useSteamTextKeyboard",
       "kind": "exports"
     },
     {
@@ -158840,6 +159017,12 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/renderer/components/ChooseYourPathScreen.tsx->src/renderer/input/useSteamTextKeyboard.ts",
+      "source": "file:src/renderer/components/ChooseYourPathScreen.tsx",
+      "target": "file:src/renderer/input/useSteamTextKeyboard.ts",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/renderer/components/ChooseYourPathScreen.tsx->src/renderer/store/useAppStore.ts",
       "source": "file:src/renderer/components/ChooseYourPathScreen.tsx",
       "target": "file:src/renderer/store/useAppStore.ts",
@@ -158975,6 +159158,12 @@
       "id": "imports:src/renderer/components/CodexScreen.tsx->src/renderer/hooks/useViewportSize.ts",
       "source": "file:src/renderer/components/CodexScreen.tsx",
       "target": "file:src/renderer/hooks/useViewportSize.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/CodexScreen.tsx->src/renderer/input/useSteamTextKeyboard.ts",
+      "source": "file:src/renderer/components/CodexScreen.tsx",
+      "target": "file:src/renderer/input/useSteamTextKeyboard.ts",
       "kind": "imports"
     },
     {
@@ -162128,9 +162317,9 @@
       "kind": "imports"
     },
     {
-      "id": "imports:src/renderer/components/GlobalRecord.tsx->src/renderer/hooks/useGamepadNavigation.ts",
+      "id": "imports:src/renderer/components/GlobalRecord.tsx->src/renderer/input/useSteamTextKeyboard.ts",
       "source": "file:src/renderer/components/GlobalRecord.tsx",
-      "target": "file:src/renderer/hooks/useGamepadNavigation.ts",
+      "target": "file:src/renderer/input/useSteamTextKeyboard.ts",
       "kind": "imports"
     },
     {
@@ -163145,6 +163334,12 @@
       "id": "imports:src/renderer/components/OverlayModal.tsx->src/renderer/hooks/useEscapeLeaves.ts",
       "source": "file:src/renderer/components/OverlayModal.tsx",
       "target": "file:src/renderer/hooks/useEscapeLeaves.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/OverlayModal.tsx->src/renderer/hooks/useFocusableScrollRegion.ts",
+      "source": "file:src/renderer/components/OverlayModal.tsx",
+      "target": "file:src/renderer/hooks/useFocusableScrollRegion.ts",
       "kind": "imports"
     },
     {
@@ -165371,6 +165566,12 @@
       "id": "imports:src/renderer/components/SettingsScreen.tsx->src/renderer/hooks/useViewportSize.ts",
       "source": "file:src/renderer/components/SettingsScreen.tsx",
       "target": "file:src/renderer/hooks/useViewportSize.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/SettingsScreen.tsx->src/renderer/input/lastInputDevice.ts",
+      "source": "file:src/renderer/components/SettingsScreen.tsx",
+      "target": "file:src/renderer/input/lastInputDevice.ts",
       "kind": "imports"
     },
     {
@@ -171116,9 +171317,27 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/renderer/hooks/useEscapeLeaves.test.tsx->src/renderer/hooks/useEscapeLeaves.ts",
+      "source": "file:src/renderer/hooks/useEscapeLeaves.test.tsx",
+      "target": "file:src/renderer/hooks/useEscapeLeaves.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/hooks/useEscapeLeaves.test.tsx->src/renderer/input/gamepadNavigation.ts",
+      "source": "file:src/renderer/hooks/useEscapeLeaves.test.tsx",
+      "target": "file:src/renderer/input/gamepadNavigation.ts",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/renderer/hooks/useEscapeLeaves.ts->src/renderer/hooks/useLatestRef.ts",
       "source": "file:src/renderer/hooks/useEscapeLeaves.ts",
       "target": "file:src/renderer/hooks/useLatestRef.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/hooks/useEscapeLeaves.ts->src/renderer/input/gamepadNavigation.ts",
+      "source": "file:src/renderer/hooks/useEscapeLeaves.ts",
+      "target": "file:src/renderer/input/gamepadNavigation.ts",
       "kind": "imports"
     },
     {
@@ -171149,6 +171368,18 @@
       "id": "imports:src/renderer/hooks/useFinalPairAutoMatch.ts->src/shared/final-pair-rules.ts",
       "source": "file:src/renderer/hooks/useFinalPairAutoMatch.ts",
       "target": "file:src/shared/final-pair-rules.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/hooks/useFocusableScrollRegion.test.tsx->src/renderer/hooks/useFocusableScrollRegion.ts",
+      "source": "file:src/renderer/hooks/useFocusableScrollRegion.test.tsx",
+      "target": "file:src/renderer/hooks/useFocusableScrollRegion.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/hooks/useFocusableScrollRegion.ts->src/renderer/a11y/focusables.ts",
+      "source": "file:src/renderer/hooks/useFocusableScrollRegion.ts",
+      "target": "file:src/renderer/a11y/focusables.ts",
       "kind": "imports"
     },
     {
@@ -171623,6 +171854,30 @@
       "id": "imports:src/renderer/input/touchHaptics.ts->src/renderer/input/vibrationSwitch.ts",
       "source": "file:src/renderer/input/touchHaptics.ts",
       "target": "file:src/renderer/input/vibrationSwitch.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/input/useSteamTextKeyboard.test.tsx->src/renderer/desktop-client.ts",
+      "source": "file:src/renderer/input/useSteamTextKeyboard.test.tsx",
+      "target": "file:src/renderer/desktop-client.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/input/useSteamTextKeyboard.test.tsx->src/renderer/input/useSteamTextKeyboard.ts",
+      "source": "file:src/renderer/input/useSteamTextKeyboard.test.tsx",
+      "target": "file:src/renderer/input/useSteamTextKeyboard.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/input/useSteamTextKeyboard.ts->src/renderer/desktop-client.ts",
+      "source": "file:src/renderer/input/useSteamTextKeyboard.ts",
+      "target": "file:src/renderer/desktop-client.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/input/useSteamTextKeyboard.ts->src/renderer/hooks/useGamepadNavigation.ts",
+      "source": "file:src/renderer/input/useSteamTextKeyboard.ts",
+      "target": "file:src/renderer/hooks/useGamepadNavigation.ts",
       "kind": "imports"
     },
     {
@@ -200108,6 +200363,12 @@
       "kind": "tested_by"
     },
     {
+      "id": "tested_by:src/renderer/desktop-client.ts->file:src/renderer/input/useSteamTextKeyboard.test.tsx",
+      "source": "file:src/renderer/desktop-client.ts",
+      "target": "file:src/renderer/input/useSteamTextKeyboard.test.tsx",
+      "kind": "tested_by"
+    },
+    {
       "id": "tested_by:src/renderer/desktop-client.ts->file:src/renderer/store/achievementPersistence.test.ts",
       "source": "file:src/renderer/desktop-client.ts",
       "target": "file:src/renderer/store/achievementPersistence.test.ts",
@@ -200240,9 +200501,21 @@
       "kind": "tested_by"
     },
     {
+      "id": "tested_by:src/renderer/hooks/useEscapeLeaves.ts->file:src/renderer/hooks/useEscapeLeaves.test.tsx",
+      "source": "file:src/renderer/hooks/useEscapeLeaves.ts",
+      "target": "file:src/renderer/hooks/useEscapeLeaves.test.tsx",
+      "kind": "tested_by"
+    },
+    {
       "id": "tested_by:src/renderer/hooks/useFinalPairAutoMatch.ts->file:src/renderer/hooks/useFinalPairAutoMatch.test.tsx",
       "source": "file:src/renderer/hooks/useFinalPairAutoMatch.ts",
       "target": "file:src/renderer/hooks/useFinalPairAutoMatch.test.tsx",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:src/renderer/hooks/useFocusableScrollRegion.ts->file:src/renderer/hooks/useFocusableScrollRegion.test.tsx",
+      "source": "file:src/renderer/hooks/useFocusableScrollRegion.ts",
+      "target": "file:src/renderer/hooks/useFocusableScrollRegion.test.tsx",
       "kind": "tested_by"
     },
     {
@@ -200300,6 +200573,12 @@
       "kind": "tested_by"
     },
     {
+      "id": "tested_by:src/renderer/input/gamepadNavigation.ts->file:src/renderer/hooks/useEscapeLeaves.test.tsx",
+      "source": "file:src/renderer/input/gamepadNavigation.ts",
+      "target": "file:src/renderer/hooks/useEscapeLeaves.test.tsx",
+      "kind": "tested_by"
+    },
+    {
       "id": "tested_by:src/renderer/input/gamepadNavigation.ts->file:src/renderer/hooks/useGamepadNavigation.test.tsx",
       "source": "file:src/renderer/input/gamepadNavigation.ts",
       "target": "file:src/renderer/hooks/useGamepadNavigation.test.tsx",
@@ -200345,6 +200624,12 @@
       "id": "tested_by:src/renderer/input/touchHaptics.ts->file:src/renderer/input/touchHaptics.test.ts",
       "source": "file:src/renderer/input/touchHaptics.ts",
       "target": "file:src/renderer/input/touchHaptics.test.ts",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:src/renderer/input/useSteamTextKeyboard.ts->file:src/renderer/input/useSteamTextKeyboard.test.tsx",
+      "source": "file:src/renderer/input/useSteamTextKeyboard.ts",
+      "target": "file:src/renderer/input/useSteamTextKeyboard.test.tsx",
       "kind": "tested_by"
     },
     {

@@ -85,8 +85,13 @@ export const focusFirstTabbableOrContainer = (
     focusOptions: FocusOptions = MODAL_PROGRAMMATIC_FOCUS_OPTIONS
 ): void => {
     const list = getFocusableElements(container);
-    // A dialog whose body carries its own controls can name the one it should open on; otherwise the first.
-    const target = list.find((element) => element.hasAttribute('data-modal-initial-focus')) ?? list[0] ?? container;
+    // A dialog whose body carries its own controls can name the one it should open on; otherwise the first control.
+    // A body that only takes the focus so it can be scrolled (`useFocusableScrollRegion`) is never where a dialog opens.
+    const target =
+        list.find((element) => element.hasAttribute('data-modal-initial-focus')) ??
+        list.find((element) => element.dataset.scrollRegion !== 'true') ??
+        list[0] ??
+        container;
     target?.focus(focusOptions);
 };
 

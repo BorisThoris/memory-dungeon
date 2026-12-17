@@ -339,8 +339,10 @@ export const moveFocusInGrid = (
     let nr = r + dr;
     let nc = c + dc;
     while (nr >= 0 && nr < rows && nc >= 0 && nc < cols) {
+        // A board can hold fewer cards than rows times columns (an odd last row): a missing cell is a gap to pass over.
+        // Read as a card, it threw inside the board's key handler and the arrow went nowhere (Deck walk, 2026-12-17).
         const t = board.tiles[nr * cols + nc];
-        if (t.state !== 'removed' && pickable.has(t.id)) {
+        if (t && t.state !== 'removed' && pickable.has(t.id)) {
             return t.id;
         }
         nr += dr;

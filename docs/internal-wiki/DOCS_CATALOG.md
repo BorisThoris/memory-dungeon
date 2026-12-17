@@ -347,5 +347,6 @@
 | [product/ACHIEVEMENTS_MASTERY_2026-12-16.md](../product/ACHIEVEMENTS_MASTERY_2026-12-16.md) | Ten achievements for playing well where nothing asked it yet (the three bosses without a miss, a chain of thirty, three mutators and a confluence weathered clean, fifteen under par, a whole Zone, a realm ten deep, a hundred-gold clear), 49 in all: what each reads, why none rewards worse play, a pay-for feature or an accessibility option, and the soak rates that earn each (2026-12-16) |
 | [steam/steam-launch-plan.md](../steam/steam-launch-plan.md) | The Steam launch plan: page, festival, pricing and launch timing (2026-11-28) |
 | [steam/steam-store-page.md](../steam/steam-store-page.md) | Draft Steam store page text for the owner's review: no app id yet (2026-11-28) |
+| [steam/steam-deck-verified.md](../steam/steam-deck-verified.md) | Steam Deck Verified: Valve's criteria as a checklist, what the pad-only walk at 1280x800 and 1280x720 proves, what only a real Deck can (2026-12-17) |
 | [steam/steam-cloud.md](../steam/steam-cloud.md) | Steam Cloud: the save changed on disk under the running game, the four cases before and after, what a real Steam build must prove (2026-12-16) |
 | [steam/steam-store-i18n/README.md](../steam/steam-store-i18n/README.md) | The store page's translations: source text and one file per Steam language (2026-11-28) |
