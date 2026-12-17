@@ -51,32 +51,38 @@ const padToBoard = async (page: Page): Promise<void> => {
     await padTo(page, { testId: '^tile-board-application$' }, 'the board');
 };
 
-/** Walk the board's cursor to a card with the d-pad and press A on it. False when the board moved under the walk. */
+/**
+ * Walk the board's cursor to a card with the d-pad and press A on it. False when the board moved under the walk.
+ * On a loaded machine a tap can be read as a hold (the cursor runs on a card) or fall between two reads (nothing
+ * turns), as `fakeGamepad.ts` explains, so the walk is checked before A and A is tried again if nothing turned.
+ */
 const padTurnCard = async (page: Page, targetId: string): Promise<boolean> => {
-    await padToBoard(page);
-    for (let attempt = 0; attempt < 4; attempt += 1) {
+    const turned = async (before: number): Promise<boolean> => {
+        const now = await readRun(page);
+        return now.flipped.includes(targetId) || now.flipped.length !== before || now.status !== 'playing'
+            || now.tiles.find((tile) => tile.id === targetId)?.state !== 'hidden';
+    };
+    for (let tries = 0; tries < 3; tries += 1) {
+        for (let attempt = 0; attempt < 4; attempt += 1) {
+            await padToBoard(page);
+            const run = await readRun(page);
+            if (run.status !== 'playing' || !run.pickable.includes(targetId)) return false;
+            if ((run.focusedTileId ?? run.pickable[0]) === targetId) break;
+            const path = arrowPath(run, targetId);
+            if (!path) throw new Error(`no d-pad path to ${targetId} on floor ${run.level}`);
+            for (const key of path) await pressPad(page, ARROW_BUTTON[key]);
+        }
         const run = await readRun(page);
-        if (run.status !== 'playing' || !run.pickable.includes(targetId)) return false;
-        const path = arrowPath(run, targetId);
-        if (!path) throw new Error(`no d-pad path to ${targetId} on floor ${run.level}`);
-        for (const key of path) await pressPad(page, ARROW_BUTTON[key]);
-        const after = await readRun(page);
-        if (!after.boardFocused) await padToBoard(page);
-        if ((after.focusedTileId ?? after.pickable[0]) === targetId) break;
+        if (!run.boardFocused) continue;
+        const before = run.flipped.length;
+        await pressPad(page, PAD.a);
+        const deadline = Date.now() + 10_000;
+        while (Date.now() < deadline) {
+            if (await turned(before)) return true;
+            await page.waitForTimeout(250);
+        }
     }
-    const before = (await readRun(page)).flipped.length;
-    await pressPad(page, PAD.a);
-    await expect
-        .poll(
-            async () => {
-                const now = await readRun(page);
-                return now.flipped.includes(targetId) || now.flipped.length !== before || now.status !== 'playing'
-                    || now.tiles.find((tile) => tile.id === targetId)?.state !== 'hidden';
-            },
-            { timeout: 15_000, message: `A on ${targetId} turned nothing` }
-        )
-        .toBe(true);
-    return true;
+    throw new Error(`A on ${targetId} turned nothing, three times`);
 };
 
 const readGold = (page: Page): Promise<number> =>
