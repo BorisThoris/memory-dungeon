@@ -91,6 +91,8 @@ const explore = (page: Page, target: PadTarget | null, cap = 160): Promise<Explo
             while (queue.length > 0 && parent.size < cap && !found) {
                 const el = queue.shift()!;
                 el.focus();
+                // The board puts its cursor on a card from its focus handler, a React render later.
+                if (isBoard(el)) await new Promise((resolve) => setTimeout(resolve, 120));
                 if (!hasRing(el)) noRing.push(label(el));
                 for (const direction of ['up', 'down', 'left', 'right'] as const) {
                     if (adjusts(el) && (direction === 'left' || direction === 'right')) continue;
@@ -204,6 +206,8 @@ export interface ScreenFindings {
     readonly underHouse: string[];
     readonly keyWords: string[];
     readonly clipped: string[];
+    /** Text another element paints over, or two text boxes running into each other (`describeFit`). */
+    readonly overlapping: string[];
     readonly capped: boolean;
 }
 
@@ -262,6 +266,7 @@ export const auditScreen = async (page: Page, shotsDir: string, screen: string):
         underHouse: text.underHouse,
         keyWords: [...new Set(text.keyWords)],
         clipped: fit.clipped,
+        overlapping: [...fit.covered, ...fit.overlapping],
         capped: walk.capped
     };
     deckFindings.push(findings);

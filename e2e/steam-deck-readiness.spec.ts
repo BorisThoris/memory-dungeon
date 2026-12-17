@@ -12,7 +12,7 @@ import {
     steamKeyboardRequests,
     type ScreenFindings
 } from './deckAudit';
-import { mainMenuPlayButton } from './visualScreenHelpers';
+import { buildVisualSaveJson, gotoWithSave, mainMenuPlayButton } from './visualScreenHelpers';
 
 /**
  * Steam Deck Verified, everything a headless browser can check (`docs/steam/steam-deck-verified.md` has the
@@ -22,7 +22,7 @@ import { mainMenuPlayButton } from './visualScreenHelpers';
  * - a whole run from a fresh profile: the intro, the menu, Choose Your Path, the setup sheet, floors by d-pad and A,
  *   a dock tool armed with A and cancelled with B, the pause menu (Menu), the Controls list (Y), the store stop
  *   after floor three (buy, Descend), the travel doors, a floor thrown away to the results screen, back to the menu;
- * - every meta screen from the menu: Collection, Codex, Profile, Inventory and each Settings category, left the way
+ * - every meta screen from a returning player's menu: Collection, Codex, Profile, Inventory and each Settings category, left the way
  *   a Deck leaves it, with B; a Settings slider and the setup sheet's camp list changed with left and right;
  * - every text field asks for Steam's floating keyboard when A presses it.
  *
@@ -158,6 +158,7 @@ const reportFindings = (findings: readonly ScreenFindings[]): void => {
             f.underHouse.length ? ` under 12px ${f.underHouse.length}` : '',
             f.keyWords.length ? ` key words ${JSON.stringify(f.keyWords)}` : '',
             f.clipped.length ? ` clipped ${JSON.stringify(f.clipped)}` : '',
+            f.overlapping.length ? ` overlapping ${JSON.stringify(f.overlapping)}` : '',
             f.capped ? ' (walk capped)' : ''
         ].join('')
     );
@@ -174,6 +175,7 @@ const expectDeckClean = (findings: readonly ScreenFindings[]): void => {
         expect.soft(f.underValve, `${f.screen}: text under Valve's 9 px`).toEqual([]);
         expect.soft(f.keyWords, `${f.screen}: keyboard words in front of a pad player`).toEqual([]);
         expect.soft(f.clipped, `${f.screen}: clipped text`).toEqual([]);
+        expect.soft(f.overlapping, `${f.screen}: text run over or covered`).toEqual([]);
     }
 };
 
@@ -187,7 +189,7 @@ for (const viewport of [
     test.describe(`Steam Deck readiness at ${size}, pad only`, () => {
         test.describe.configure({ retries: 0 });
 
-        test('a whole run from a fresh profile, then every meta screen', async ({ page }) => {
+        test('a whole run from a fresh profile', async ({ page }) => {
             test.setTimeout(1_800_000);
             await page.setViewportSize(viewport);
             await installFakePad(page);
@@ -268,8 +270,19 @@ for (const viewport of [
             let bought = false;
             let descended = false;
             let level = 1;
+            let lastState = '';
+            let sameState = 0;
             for (let step = 0; step < 400; step += 1) {
                 const run = await settle(page);
+                // A walk that stops moving says where it stands instead of running out the clock.
+                const state = `${run.view}/${run.status} floor ${run.level} flipped ${run.flipped.join(',')} hidden ${run.tiles.filter((tile) => tile.state === 'hidden').length}`;
+                sameState = state === lastState ? sameState + 1 : 0;
+                if (state !== lastState) console.log(`[deck] run ${state}`);
+                lastState = state;
+                if (sameState >= 12) {
+                    await page.screenshot({ path: `${shots}/stuck.png` });
+                    throw new Error(`the pad walk stopped moving at ${state}`);
+                }
                 if (run.view === 'gameOver' || run.status === 'gameOver') {
                     if (!descended) throw new Error(`the run ended on floor ${run.level} before the store stop`);
                     break;
@@ -335,10 +348,23 @@ for (const viewport of [
             await backToMenu(page);
             expect(await readView(page)).toBe('menu');
 
-            await walkMetaScreens(page, shots);
-
             expect(bought, 'something was bought at the store stop with A').toBe(true);
             expect(descended, 'Descend was pressed with A').toBe(true);
+            expect(errors).toEqual([]);
+            expectDeckClean(deckFindings);
+        });
+
+        test('every meta screen from the menu, a returning player', async ({ page }) => {
+            test.setTimeout(900_000);
+            await page.setViewportSize(viewport);
+            await installFakePad(page);
+            const errors: string[] = [];
+            page.on('pageerror', (error) => errors.push(`pageerror: ${error.message}`));
+            await gotoWithSave(page, buildVisualSaveJson(true));
+            await expect(mainMenuPlayButton(page)).toBeVisible({ timeout: 60_000 });
+            await spyOnSteamKeyboard(page);
+            await pressPad(page, PAD.down);
+            await walkMetaScreens(page, `${shots}/meta`);
             expect(errors).toEqual([]);
             expectDeckClean(deckFindings);
         });

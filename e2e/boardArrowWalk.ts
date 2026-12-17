@@ -81,8 +81,9 @@ export const arrowFrom = (run: RunTruth, pickable: ReadonlySet<string>, from: nu
     let r = Math.floor(from / run.columns) + dr;
     let c = (from % run.columns) + dc;
     while (r >= 0 && r < run.rows && c >= 0 && c < run.columns) {
-        const tile = run.tiles[r * run.columns + c]!;
-        if (tile.state !== 'removed' && pickable.has(tile.id)) return r * run.columns + c;
+        // A board can hold fewer cards than its rows times columns (an odd last row): a missing cell is a gap.
+        const tile = run.tiles[r * run.columns + c];
+        if (tile && tile.state !== 'removed' && pickable.has(tile.id)) return r * run.columns + c;
         r += dr;
         c += dc;
     }
