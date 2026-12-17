@@ -136,6 +136,16 @@ const walkMetaScreens = async (page: Page, shots: string): Promise<void> => {
         await padPress(page, { name: `^(?:[IVX]+)?${category}$` }, `Settings' ${category}`);
         await page.waitForTimeout(300);
         await auditScreen(page, shots, `settings-${category.toLowerCase().replace(/\W+/gu, '-')}`);
+        // A pane longer than the window is read to its end with the pad: down scrolls it before the focus leaves.
+        const pane = panel.locator('[class*="contentScroll"]').first();
+        const overflows = await pane.evaluate((el) => el.scrollHeight > el.clientHeight + 1).catch(() => false);
+        if (overflows) {
+            await pressPad(page, PAD.right);
+            const atEnd = () => pane.evaluate((el) => el.scrollTop + el.clientHeight >= el.scrollHeight - 2);
+            for (let push = 0; push < 30 && !(await atEnd()); push += 1) await pressPad(page, PAD.down);
+            expect(await atEnd(), `the pad reads Settings' ${category} to its end`).toBe(true);
+            await padTo(page, { name: `^(?:[IVX]+)?${category}$` }, `Settings' ${category}`);
+        }
         const slider = panel.locator('input[type="range"]:enabled').first();
         if (await slider.count()) {
             // Left and right change a slider: a pad cannot drag one.

@@ -841,6 +841,8 @@
 }
 
 .setupGroups .setupGroup[data-group='camp'] { grid-area: camp; }
+/* Clear of the hint above it: the pad's focus ring (2px, offset 2px) and its glow ran over the hint's last line at 1280x800 (Deck walk, 2026-12-17). */
+.setupGroup[data-group='camp'] > select { margin-top: 0.4rem; }
 .setupGroups .setupGroup[data-group='kits'] { grid-area: kits; }
 .setupGroups .setupGroup[data-group='depth'] { grid-area: depth; }
 .setupGroups .setupGroup[data-group='vows'] { grid-area: vows; }
