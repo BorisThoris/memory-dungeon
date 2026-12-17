@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { useLatestRef } from './useLatestRef';
+import { isDispatchingGamepadKey } from '../input/gamepadNavigation';
 
 /**
  * Whether Escape from this target means "leave the screen" rather than "clear this field".
@@ -10,6 +11,16 @@ import { useLatestRef } from './useLatestRef';
  */
 export const targetAllowsEscapeToLeave = (target: EventTarget | null): boolean => {
   if (!(target instanceof HTMLElement)) {
+    return true;
+  }
+
+  /*
+   * A pad's B is back wherever the focus stands. Its Escape is not a typist clearing a field: text comes from Steam's
+   * floating keyboard, which takes its own B, and a list or a slider is changed with left and right. Held to the
+   * keyboard's rule, B on the Codex filter, the setup sheet's camp list or Settings' language list did nothing, and a
+   * Deck player who had pressed A on one had to walk off it before B would leave (Deck walk, 2026-12-17).
+   */
+  if (isDispatchingGamepadKey()) {
     return true;
   }
 
