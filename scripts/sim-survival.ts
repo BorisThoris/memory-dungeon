@@ -19,6 +19,7 @@
 import { automaticCampReward } from '../src/shared/automatic-camp-rules';
 import { turnTripleThird } from '../src/shared/match-rule-rules';
 import { GAME_RULES_VERSION, type RunState } from '../src/shared/contracts';
+import type { CreateRunOptions } from '../src/shared/run-creation-rules';
 import { buildBoard } from '../src/shared/board-generation';
 import { countFindablePairs } from '../src/shared/board-tile-generation-rules';
 import { filterMutatorsByContentLock } from '../src/shared/content-lock-state';
@@ -69,7 +70,12 @@ export interface SurvivalRun {
     warden: 'cleared' | 'fell' | null;
 }
 
-export const simulateSurvivalRun = (seed: number, missRate: number, floorCap = SURVIVAL_FLOOR_CAP, useItems = false, depth = 0): SurvivalRun => {
+/**
+ * `setup` (the seeded trials, `scripts/sim-trials.ts`): a run started with these options - a kit, a vow, Wild, a Depth -
+ * dealt by \`createNewRun\` itself, the way the game deals it. Without it the run is the gate's, bit for bit.
+ */
+export const simulateSurvivalRun = (seed: number, missRate: number, floorCap = SURVIVAL_FLOOR_CAP, useItems = false, depth = 0, setup?: CreateRunOptions): SurvivalRun => {
+    if (setup) return playSurvivalRun(seed, missRate, floorCap, useItems, { ...finishMemorizePhase(createNewRun(0, { echoFeedbackEnabled: false, gameMode: 'endless', realm: null, ...setup, runSeed: seed })), status: 'playing' });
     const entry = pickFloorScheduleEntry(seed, GAME_RULES_VERSION, 1, 'endless');
     const mutators = filterMutatorsByContentLock(entry.mutators);
     const board = buildBoard(1, {
@@ -82,13 +88,18 @@ export const simulateSurvivalRun = (seed: number, missRate: number, floorCap = S
         featuredObjectiveId: entry.featuredObjectiveId,
         cycleFloor: entry.cycleFloor
     });
-    let run: RunState = {
+    const run: RunState = {
         ...finishMemorizePhase(createNewRun(0, { echoFeedbackEnabled: false, gameMode: 'endless', runSeed: seed, realm: null, depth })),
         activeMutators: mutators,
         board,
         status: 'playing',
         findablesTotalThisFloor: countFindablePairs(board.tiles)
     };
+    return playSurvivalRun(seed, missRate, floorCap, useItems, run);
+};
+
+const playSurvivalRun = (seed: number, missRate: number, floorCap: number, useItems: boolean, started: RunState): SurvivalRun => {
+    let run = started;
     const tally: SurvivalRun = { floorReached: 1, comboEarned: 0, clearEarned: 0, expired: 0, warden: null };
     for (let floor = 1; floor <= floorCap; floor += 1) {
         tally.floorReached = floor;
