@@ -60,6 +60,12 @@ export const listNavigableElements = (root: Document = document): HTMLElement[] 
         if (rect.width <= 1 && rect.height <= 1) {
             return false;
         }
+        // Inside a shut <details> (the results screen's Run details) a control keeps a box in Chromium but is not
+        // shown: the bumpers stepped onto Copy result and Save image there, unseen (Deck walk, 2026-12-17).
+        const details = element.closest('details');
+        if (details && !details.open && !element.closest('summary')) {
+            return false;
+        }
         const style = root.defaultView?.getComputedStyle(element);
         return !style || (style.visibility !== 'hidden' && style.display !== 'none');
     });

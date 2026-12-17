@@ -283,7 +283,11 @@ export const auditScreen = async (page: Page, shotsDir: string, screen: string):
             const panes = Array.from(document.querySelectorAll<HTMLElement>('body *')).filter(
                 (el) => /auto|scroll/u.test(getComputedStyle(el).overflowY) && el.scrollHeight > el.clientHeight + 1
             );
-            return panes.flatMap((pane) => Array.from(pane.querySelectorAll('*')).map(name));
+            // What a shut <details> holds is not on screen either, though Chromium still gives it boxes.
+            const shut = Array.from(document.querySelectorAll('details:not([open])')).flatMap((details) =>
+                Array.from(details.querySelectorAll('*')).filter((el) => !el.closest('summary'))
+            );
+            return [...panes.flatMap((pane) => Array.from(pane.querySelectorAll('*'))), ...shut].map(name);
         })
     );
     const outsidePanes = (entry: string): boolean => !entry.split(' × ').some((part) => inPanes.has(part));

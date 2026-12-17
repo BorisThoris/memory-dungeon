@@ -375,3 +375,19 @@ describe('a scrolling pane under the pad', () => {
         expect(document.activeElement).toBe(outside);
     });
 });
+
+describe('a shut details', () => {
+    it('keeps its controls off the pad until it is opened, but not its summary', () => {
+        const details = document.createElement('details');
+        const summary = document.createElement('summary');
+        summary.tabIndex = 0;
+        const inside = document.createElement('button');
+        details.append(summary, inside);
+        document.body.append(details);
+        place(summary, 0, 0);
+        place(inside, 0, 50);
+        expect(listNavigableElements(document)).toEqual([summary]);
+        details.open = true;
+        expect(listNavigableElements(document)).toEqual([summary, inside]);
+    });
+});
