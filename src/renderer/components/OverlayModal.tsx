@@ -3,6 +3,7 @@ import { acquireToolbarRovingPause } from '../a11y/toolbarRoving';
 import { acquireOverlayModalBodyState } from '../a11y/overlayModalBodyState';
 import { getOverlayDecisionPolicyRow } from '../../shared/overlay-decision-policy';
 import { targetAllowsEscapeToLeave } from '../hooks/useEscapeLeaves';
+import { useFocusableScrollRegion } from '../hooks/useFocusableScrollRegion';
 import { useModalFocusTrap } from '../hooks/useModalFocusTrap';
 import { MetaFrame, OverlayActionDock, ScreenTitle } from '../ui';
 import type { OverlayActionPlacement } from '../ui';
@@ -164,6 +165,7 @@ const OverlayModal = ({
     const titleId = useId();
     const subtitleId = useId();
     const bodyId = useId();
+    const bodyScrollRegionRef = useFocusableScrollRegion(titleId);
     const describedBy = [subtitle ? subtitleId : null, children ? bodyId : null].filter(Boolean).join(' ') || undefined;
     const modalKind = modalKindFor(actions, Boolean(children));
     const decisionPolicy = getOverlayDecisionPolicyRow(modalKind);
@@ -272,7 +274,7 @@ const OverlayModal = ({
                         </p>
                     )}
                     {children && (
-                        <div className={styles.body} data-testid="overlay-modal-body" id={bodyId}>
+                        <div className={styles.body} data-testid="overlay-modal-body" id={bodyId} ref={bodyScrollRegionRef}>
                             {children}
                         </div>
                     )}
