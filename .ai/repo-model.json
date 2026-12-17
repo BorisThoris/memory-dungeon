@@ -3,13 +3,13 @@
   "generator": "scripts/ai-repo-model.mjs",
   "repository": {
     "name": "memory-dungeon",
-    "trackedFileCount": 4144,
-    "codeFileCount": 1736,
-    "exportedSymbolCount": 5707,
+    "trackedFileCount": 4147,
+    "codeFileCount": 1738,
+    "exportedSymbolCount": 5715,
     "contentItemCount": 16,
     "mechanicCount": 117,
     "stateFieldCount": 188,
-    "relationshipCount": 16455
+    "relationshipCount": 16476
   },
   "inventory": [
     {
@@ -1407,8 +1407,8 @@
     {
       "path": "docs/product/PERFORMANCE_STACK_STUDY_2026-12-16.md",
       "category": "documentation",
-      "bytes": 40145,
-      "sha256": "37b2a72e74aa09a67e2e96c5af61c1fd5153419c68692f63d7fb625ff90162e3"
+      "bytes": 49431,
+      "sha256": "d31e130849f4038d6b7f7ec41c5b977588382a3753b39abf53d52d5da50d0529"
     },
     {
       "path": "docs/product/PLAYER_RESEARCH_2026-11-27.md",
@@ -2728,7 +2728,7 @@
       "path": "docs/system-diagrams/README.md",
       "category": "documentation",
       "bytes": 33564,
-      "sha256": "d1c375d54c1847af180b03720e7e66d07fa6de7c9ea975381e2d5d9502397518"
+      "sha256": "d023007f76392a1badc9b86a65b3097ecc1adea133a718fd746d4cbe69c15ebd"
     },
     {
       "path": "docs/THESIS_THE_ADDICTIVE_LOOP.md",
@@ -6705,8 +6705,8 @@
     {
       "path": "spikes/perf-study/abSummary.mjs",
       "category": "other",
-      "bytes": 2037,
-      "sha256": "c77bcfb5ce73c01e49b4b7fdec88634077b200fadb52f5d88a4505399f120d5e"
+      "bytes": 3041,
+      "sha256": "caa4b80324dc7ef8d62ca929a0314f8a601f44a35ba9ebd4f4a7c01b9dc89617"
     },
     {
       "path": "spikes/perf-study/board-digest.ts",
@@ -6717,8 +6717,8 @@
     {
       "path": "spikes/perf-study/callersOf.mjs",
       "category": "other",
-      "bytes": 1904,
-      "sha256": "b3a4107e891473fed72e350dd68265b4d49bf1f106e5b5bf82769860c47da141"
+      "bytes": 1958,
+      "sha256": "5ccc03991ec9b1854fcfa378e10acd99f1dbde1048cbacf7e2fab81bf6285b30"
     },
     {
       "path": "spikes/perf-study/cpuprof-top.mjs",
@@ -6741,8 +6741,14 @@
     {
       "path": "spikes/perf-study/measure.mjs",
       "category": "other",
-      "bytes": 14866,
-      "sha256": "3cdfc63aa46c4777379580bfbcb4aa267e4e32e2db4d5d7b376a7f91c70dad61"
+      "bytes": 15456,
+      "sha256": "31589d564f9b5c6c6b0e9d0a0f7c009c5888e1f2791f6477883fd8cf0ce1ab6d"
+    },
+    {
+      "path": "spikes/perf-study/memTrace.mjs",
+      "category": "other",
+      "bytes": 5002,
+      "sha256": "cb209de0279d6906686b982fa7cbd89f6c15568746938254157a8e7cfbf97822"
     },
     {
       "path": "spikes/perf-study/profileBuckets.mjs",
@@ -6795,8 +6801,8 @@
     {
       "path": "spikes/perf-study/tablet.mjs",
       "category": "other",
-      "bytes": 4455,
-      "sha256": "b14b1b94ba325384b79b7d50dbbcee28cbe4566b75c098ac00ecf61059d18fcf"
+      "bytes": 4846,
+      "sha256": "a43870a7eed52a50f053e59da41c65c03b775667f13c02bc42b1e65e9846c04a"
     },
     {
       "path": "spikes/wasm-board/.gitignore",
@@ -14209,22 +14215,34 @@
       "sha256": "dac8abc251042ce725c27a894b4fb1cbfb4f4bb6dac78262dd47bd4d6dd439a2"
     },
     {
+      "path": "src/renderer/components/distantCardLooks.test.ts",
+      "category": "test",
+      "bytes": 5358,
+      "sha256": "85646a538710d33aef7ef92f1c1dd9a4d1f727cae5bf3c5c2c1799fa7519ca90"
+    },
+    {
+      "path": "src/renderer/components/distantCardLooks.ts",
+      "category": "source",
+      "bytes": 6274,
+      "sha256": "0f1d41bfafaf5149f34ecfad7e1c23362f6ac12ff59116f83ab2b78afc1aac09"
+    },
+    {
       "path": "src/renderer/components/distantCardPage.test.ts",
       "category": "test",
-      "bytes": 5391,
-      "sha256": "bb7d29f6c8775f44761d4e32caedc9c51f75c4b2d5af3060b046612c1d745cb9"
+      "bytes": 6280,
+      "sha256": "1460d4dc1e7d50498a116718201bcde42a9603aa89a19ea59b9f78fd6685640a"
     },
     {
       "path": "src/renderer/components/distantCardPage.ts",
       "category": "source",
-      "bytes": 7234,
-      "sha256": "010101da75562c10bd2ea3abcca414377b2bfeb8b0d75789f238147604b26ea0"
+      "bytes": 7669,
+      "sha256": "0f73566f68abe0ae55ef475f22d50f296f67c6517d55f61cb7d5176cebcaeeaf"
     },
     {
       "path": "src/renderer/components/DistantCards.tsx",
       "category": "source",
-      "bytes": 2822,
-      "sha256": "d4aedce0f75c1b4d416ac5b0ae9fc944dc8f31738b6090ce3d0bfa8a63778f41"
+      "bytes": 3036,
+      "sha256": "5334bf00e7fada70325f2c3447d452cd6c73d7b65816d8356b99584b8367d2ae"
     },
     {
       "path": "src/renderer/components/ElementCardBack.test.ts",
@@ -16575,8 +16593,8 @@
     {
       "path": "src/renderer/components/tileTextures.ts",
       "category": "source",
-      "bytes": 71014,
-      "sha256": "a01a13a604ec15958352bbb0f1c6d0f63c768d10a3ed800983188cc7c7b5018a"
+      "bytes": 71998,
+      "sha256": "659ee29527eb32a6a50c50f7bf4861997dcdaab8c9d79ca29eb7b39da2047bd5"
     },
     {
       "path": "src/renderer/components/tileTextureWarmup.ts",
@@ -17331,8 +17349,8 @@
     {
       "path": "src/renderer/dev/perfSeam.ts",
       "category": "source",
-      "bytes": 3221,
-      "sha256": "91d6418a6766773a8be90361d9cc169d84a495095ad11068843e7dc274be0d1c"
+      "bytes": 3452,
+      "sha256": "f5bff0bae531fe9623843787bf7bccd3b9dd2c5642da5fed4ad003524136f60c"
     },
     {
       "path": "src/renderer/dev/TestHall.module.css",
@@ -32201,14 +32219,53 @@
       ]
     },
     {
+      "id": "file:src/renderer/components/distantCardLooks.test.ts",
+      "path": "src/renderer/components/distantCardLooks.test.ts",
+      "layer": "renderer",
+      "role": "test",
+      "lineCount": 89,
+      "imports": [
+        "file:src/renderer/components/distantCardLooks.ts",
+        "file:src/renderer/components/tileTextures.ts",
+        "file:src/shared/contracts.ts",
+        "file:src/test/installCanvas2dMock.ts"
+      ],
+      "exports": [],
+      "testedBy": []
+    },
+    {
+      "id": "file:src/renderer/components/distantCardLooks.ts",
+      "path": "src/renderer/components/distantCardLooks.ts",
+      "layer": "renderer",
+      "role": "production",
+      "lineCount": 130,
+      "imports": [
+        "file:src/renderer/components/realmTileMarkKey.ts",
+        "file:src/renderer/components/tileTextures.ts",
+        "file:src/shared/contracts.ts"
+      ],
+      "exports": [
+        "symbol:src/renderer/components/distantCardLooks.ts#DISTANT_CARD_LOOK_BUDGET_BYTES",
+        "symbol:src/renderer/components/distantCardLooks.ts#distantCardLookKey",
+        "symbol:src/renderer/components/distantCardLooks.ts#DistantCardLookStats",
+        "symbol:src/renderer/components/distantCardLooks.ts#getDistantCardLook",
+        "symbol:src/renderer/components/distantCardLooks.ts#getDistantCardLookStats",
+        "symbol:src/renderer/components/distantCardLooks.ts#resetDistantCardLooks"
+      ],
+      "testedBy": [
+        "file:src/renderer/components/distantCardLooks.test.ts",
+        "file:src/renderer/components/distantCardPage.test.ts"
+      ]
+    },
+    {
       "id": "file:src/renderer/components/distantCardPage.test.ts",
       "path": "src/renderer/components/distantCardPage.test.ts",
       "layer": "renderer",
       "role": "test",
-      "lineCount": 96,
+      "lineCount": 112,
       "imports": [
+        "file:src/renderer/components/distantCardLooks.ts",
         "file:src/renderer/components/distantCardPage.ts",
-        "file:src/renderer/components/tileTextures.ts",
         "file:src/shared/test/game-fixtures.ts",
         "file:src/test/installCanvas2dMock.ts"
       ],
@@ -32220,13 +32277,13 @@
       "path": "src/renderer/components/distantCardPage.ts",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 135,
+      "lineCount": 138,
       "imports": [
+        "file:src/renderer/components/distantCardLooks.ts",
         "file:src/renderer/components/tileBoardFaceUp.ts",
         "file:src/renderer/components/tileBoardRowMarkers.ts",
         "file:src/renderer/components/tileBoardTransform.ts",
         "file:src/renderer/components/tileShatter.ts",
-        "file:src/renderer/components/tileTextures.ts",
         "file:src/shared/contracts.ts"
       ],
       "exports": [
@@ -32244,8 +32301,9 @@
       "path": "src/renderer/components/DistantCards.tsx",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 51,
+      "lineCount": 54,
       "imports": [
+        "file:src/renderer/components/distantCardLooks.ts",
         "file:src/renderer/components/distantCardPage.ts",
         "file:src/renderer/components/tileBoardSceneRegistries.ts"
       ],
@@ -39279,7 +39337,7 @@
       "path": "src/renderer/components/tileTextures.ts",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 1890,
+      "lineCount": 1907,
       "imports": [
         "file:src/renderer/cardFace/cardFaceOverlayPalette.ts",
         "file:src/renderer/cardFace/cardIllustrationDraw.ts",
@@ -39322,6 +39380,7 @@
         "symbol:src/renderer/components/tileTextures.ts#getCardFaceStaticTexture",
         "symbol:src/renderer/components/tileTextures.ts#getCardPanelDisplacementTexture",
         "symbol:src/renderer/components/tileTextures.ts#getCardPanelNormalTexture",
+        "symbol:src/renderer/components/tileTextures.ts#getDistantCardBase",
         "symbol:src/renderer/components/tileTextures.ts#getElementBackPlateImage",
         "symbol:src/renderer/components/tileTextures.ts#getIllustrationPipelineDebugState",
         "symbol:src/renderer/components/tileTextures.ts#getOverlayPrewarmDebugState",
@@ -39334,6 +39393,7 @@
         "symbol:src/renderer/components/tileTextures.ts#invalidateVersionedTileFaceTextureCaches",
         "symbol:src/renderer/components/tileTextures.ts#OverlayPrewarmDebugState",
         "symbol:src/renderer/components/tileTextures.ts#paintDistantCard",
+        "symbol:src/renderer/components/tileTextures.ts#paintDistantCardBase",
         "symbol:src/renderer/components/tileTextures.ts#preloadEquippedCardBackImages",
         "symbol:src/renderer/components/tileTextures.ts#preloadTileTextureImages",
         "symbol:src/renderer/components/tileTextures.ts#reserveTileTextureCards",
@@ -39352,7 +39412,7 @@
       "testedBy": [
         "file:src/renderer/components/cardDepartureResources.test.ts",
         "file:src/renderer/components/cardFaceDetail.test.ts",
-        "file:src/renderer/components/distantCardPage.test.ts",
+        "file:src/renderer/components/distantCardLooks.test.ts",
         "file:src/renderer/components/tileTextures.test.ts"
       ]
     },
@@ -41381,8 +41441,9 @@
       "path": "src/renderer/dev/perfSeam.ts",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 59,
+      "lineCount": 62,
       "imports": [
+        "file:src/renderer/components/distantCardLooks.ts",
         "file:src/renderer/store/useAppStore.ts",
         "file:src/shared/chain-tier-rules.ts",
         "file:src/shared/contracts.ts",
@@ -47735,6 +47796,7 @@
         "file:src/renderer/components/colourClarity.test.ts",
         "file:src/renderer/components/DailyBoard.test.tsx",
         "file:src/renderer/components/descentMapModel.test.ts",
+        "file:src/renderer/components/distantCardLooks.test.ts",
         "file:src/renderer/components/elementScene.test.ts",
         "file:src/renderer/components/FloorClearBeat.test.tsx",
         "file:src/renderer/components/GameOverScreen.test.tsx",
@@ -59894,6 +59956,7 @@
       ],
       "testedBy": [
         "file:src/renderer/cardFace/cardIllustrationDraw.test.ts",
+        "file:src/renderer/components/distantCardLooks.test.ts",
         "file:src/renderer/components/distantCardPage.test.ts",
         "file:src/renderer/components/tileTextures.test.ts"
       ]
@@ -66661,12 +66724,60 @@
       "endLine": 67
     },
     {
+      "id": "symbol:src/renderer/components/distantCardLooks.ts#DISTANT_CARD_LOOK_BUDGET_BYTES",
+      "name": "DISTANT_CARD_LOOK_BUDGET_BYTES",
+      "kind": "value",
+      "file": "src/renderer/components/distantCardLooks.ts",
+      "line": 22,
+      "endLine": 22
+    },
+    {
+      "id": "symbol:src/renderer/components/distantCardLooks.ts#distantCardLookKey",
+      "name": "distantCardLookKey",
+      "kind": "value",
+      "file": "src/renderer/components/distantCardLooks.ts",
+      "line": 82,
+      "endLine": 91
+    },
+    {
+      "id": "symbol:src/renderer/components/distantCardLooks.ts#DistantCardLookStats",
+      "name": "DistantCardLookStats",
+      "kind": "interface",
+      "file": "src/renderer/components/distantCardLooks.ts",
+      "line": 118,
+      "endLine": 119
+    },
+    {
+      "id": "symbol:src/renderer/components/distantCardLooks.ts#getDistantCardLook",
+      "name": "getDistantCardLook",
+      "kind": "value",
+      "file": "src/renderer/components/distantCardLooks.ts",
+      "line": 97,
+      "endLine": 116
+    },
+    {
+      "id": "symbol:src/renderer/components/distantCardLooks.ts#getDistantCardLookStats",
+      "name": "getDistantCardLookStats",
+      "kind": "value",
+      "file": "src/renderer/components/distantCardLooks.ts",
+      "line": 122,
+      "endLine": 122
+    },
+    {
+      "id": "symbol:src/renderer/components/distantCardLooks.ts#resetDistantCardLooks",
+      "name": "resetDistantCardLooks",
+      "kind": "value",
+      "file": "src/renderer/components/distantCardLooks.ts",
+      "line": 125,
+      "endLine": 129
+    },
+    {
       "id": "symbol:src/renderer/components/distantCardPage.ts#createDistantCardPage",
       "name": "createDistantCardPage",
       "kind": "function",
       "file": "src/renderer/components/distantCardPage.ts",
       "line": 55,
-      "endLine": 134
+      "endLine": 137
     },
     {
       "id": "symbol:src/renderer/components/distantCardPage.ts#DISTANT_CARD_PAGE_SIZE",
@@ -66697,8 +66808,8 @@
       "name": "DistantCards",
       "kind": "function",
       "file": "src/renderer/components/DistantCards.tsx",
-      "line": 38,
-      "endLine": 50
+      "line": 39,
+      "endLine": 53
     },
     {
       "id": "symbol:src/renderer/components/ElementCardBack.tsx#ElementCardBack",
@@ -74145,8 +74256,8 @@
       "name": "clearTileTextureCachesForDebug",
       "kind": "value",
       "file": "src/renderer/components/tileTextures.ts",
-      "line": 1865,
-      "endLine": 1873
+      "line": 1882,
+      "endLine": 1890
     },
     {
       "id": "symbol:src/renderer/components/tileTextures.ts#CubeFace",
@@ -74177,8 +74288,8 @@
       "name": "forceIllustrationOverlayCacheVersionForTest",
       "kind": "value",
       "file": "src/renderer/components/tileTextures.ts",
-      "line": 1877,
-      "endLine": 1879
+      "line": 1894,
+      "endLine": 1896
     },
     {
       "id": "symbol:src/renderer/components/tileTextures.ts#formatTileFaceOverlayRegressionLogLine",
@@ -74193,8 +74304,8 @@
       "name": "getCachedTileTextureKeysForDebug",
       "kind": "value",
       "file": "src/renderer/components/tileTextures.ts",
-      "line": 1875,
-      "endLine": 1875
+      "line": 1892,
+      "endLine": 1892
     },
     {
       "id": "symbol:src/renderer/components/tileTextures.ts#getCardBackGlowTexture",
@@ -74249,8 +74360,8 @@
       "name": "getCardFaceStaticTexture",
       "kind": "value",
       "file": "src/renderer/components/tileTextures.ts",
-      "line": 1811,
-      "endLine": 1828
+      "line": 1828,
+      "endLine": 1845
     },
     {
       "id": "symbol:src/renderer/components/tileTextures.ts#getCardPanelDisplacementTexture",
@@ -74269,36 +74380,44 @@
       "endLine": 857
     },
     {
+      "id": "symbol:src/renderer/components/tileTextures.ts#getDistantCardBase",
+      "name": "getDistantCardBase",
+      "kind": "value",
+      "file": "src/renderer/components/tileTextures.ts",
+      "line": 1678,
+      "endLine": 1679
+    },
+    {
       "id": "symbol:src/renderer/components/tileTextures.ts#getElementBackPlateImage",
       "name": "getElementBackPlateImage",
       "kind": "value",
       "file": "src/renderer/components/tileTextures.ts",
-      "line": 1835,
-      "endLine": 1835
+      "line": 1852,
+      "endLine": 1852
     },
     {
       "id": "symbol:src/renderer/components/tileTextures.ts#getIllustrationPipelineDebugState",
       "name": "getIllustrationPipelineDebugState",
       "kind": "value",
       "file": "src/renderer/components/tileTextures.ts",
-      "line": 1881,
-      "endLine": 1889
+      "line": 1898,
+      "endLine": 1906
     },
     {
       "id": "symbol:src/renderer/components/tileTextures.ts#getOverlayPrewarmDebugState",
       "name": "getOverlayPrewarmDebugState",
       "kind": "value",
       "file": "src/renderer/components/tileTextures.ts",
-      "line": 1860,
-      "endLine": 1863
+      "line": 1877,
+      "endLine": 1880
     },
     {
       "id": "symbol:src/renderer/components/tileTextures.ts#getOverlayTextureCacheDebugState",
       "name": "getOverlayTextureCacheDebugState",
       "kind": "value",
       "file": "src/renderer/components/tileTextures.ts",
-      "line": 1845,
-      "endLine": 1858
+      "line": 1862,
+      "endLine": 1875
     },
     {
       "id": "symbol:src/renderer/components/tileTextures.ts#getTileFaceOverlayRegressionStamp",
@@ -74361,8 +74480,16 @@
       "name": "paintDistantCard",
       "kind": "value",
       "file": "src/renderer/components/tileTextures.ts",
+      "line": 1686,
+      "endLine": 1716
+    },
+    {
+      "id": "symbol:src/renderer/components/tileTextures.ts#paintDistantCardBase",
+      "name": "paintDistantCardBase",
+      "kind": "value",
+      "file": "src/renderer/components/tileTextures.ts",
       "line": 1670,
-      "endLine": 1699
+      "endLine": 1672
     },
     {
       "id": "symbol:src/renderer/components/tileTextures.ts#preloadEquippedCardBackImages",
@@ -74393,8 +74520,8 @@
       "name": "resetDemandDrivenOverlayPrewarmForTest",
       "kind": "value",
       "file": "src/renderer/components/tileTextures.ts",
-      "line": 1805,
-      "endLine": 1809
+      "line": 1822,
+      "endLine": 1826
     },
     {
       "id": "symbol:src/renderer/components/tileTextures.ts#retainTileTextureWorkingSet",
@@ -74409,8 +74536,8 @@
       "name": "runDemandDrivenTileFaceOverlayPrewarmSession",
       "kind": "value",
       "file": "src/renderer/components/tileTextures.ts",
-      "line": 1764,
-      "endLine": 1802
+      "line": 1781,
+      "endLine": 1819
     },
     {
       "id": "symbol:src/renderer/components/tileTextures.ts#setCurrentTileFaceHeight",
@@ -74441,8 +74568,8 @@
       "name": "subscribeTextureImageUpdates",
       "kind": "value",
       "file": "src/renderer/components/tileTextures.ts",
-      "line": 1837,
-      "endLine": 1843
+      "line": 1854,
+      "endLine": 1860
     },
     {
       "id": "symbol:src/renderer/components/tileTextures.ts#TILE_TEXTURE_IMAGE_IDS",
@@ -76649,16 +76776,16 @@
       "name": "installPerfSeam",
       "kind": "value",
       "file": "src/renderer/dev/perfSeam.ts",
-      "line": 25,
-      "endLine": 58
+      "line": 26,
+      "endLine": 61
     },
     {
       "id": "symbol:src/renderer/dev/perfSeam.ts#perfRunAtLevel",
       "name": "perfRunAtLevel",
       "kind": "value",
       "file": "src/renderer/dev/perfSeam.ts",
-      "line": 18,
-      "endLine": 23
+      "line": 19,
+      "endLine": 24
     },
     {
       "id": "symbol:src/renderer/dev/TestHall.tsx#default",
@@ -119716,6 +119843,42 @@
       "kind": "exports"
     },
     {
+      "id": "exports:src/renderer/components/distantCardLooks.ts->symbol:src/renderer/components/distantCardLooks.ts#DISTANT_CARD_LOOK_BUDGET_BYTES",
+      "source": "file:src/renderer/components/distantCardLooks.ts",
+      "target": "symbol:src/renderer/components/distantCardLooks.ts#DISTANT_CARD_LOOK_BUDGET_BYTES",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/components/distantCardLooks.ts->symbol:src/renderer/components/distantCardLooks.ts#distantCardLookKey",
+      "source": "file:src/renderer/components/distantCardLooks.ts",
+      "target": "symbol:src/renderer/components/distantCardLooks.ts#distantCardLookKey",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/components/distantCardLooks.ts->symbol:src/renderer/components/distantCardLooks.ts#DistantCardLookStats",
+      "source": "file:src/renderer/components/distantCardLooks.ts",
+      "target": "symbol:src/renderer/components/distantCardLooks.ts#DistantCardLookStats",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/components/distantCardLooks.ts->symbol:src/renderer/components/distantCardLooks.ts#getDistantCardLook",
+      "source": "file:src/renderer/components/distantCardLooks.ts",
+      "target": "symbol:src/renderer/components/distantCardLooks.ts#getDistantCardLook",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/components/distantCardLooks.ts->symbol:src/renderer/components/distantCardLooks.ts#getDistantCardLookStats",
+      "source": "file:src/renderer/components/distantCardLooks.ts",
+      "target": "symbol:src/renderer/components/distantCardLooks.ts#getDistantCardLookStats",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/components/distantCardLooks.ts->symbol:src/renderer/components/distantCardLooks.ts#resetDistantCardLooks",
+      "source": "file:src/renderer/components/distantCardLooks.ts",
+      "target": "symbol:src/renderer/components/distantCardLooks.ts#resetDistantCardLooks",
+      "kind": "exports"
+    },
+    {
       "id": "exports:src/renderer/components/distantCardPage.ts->symbol:src/renderer/components/distantCardPage.ts#createDistantCardPage",
       "source": "file:src/renderer/components/distantCardPage.ts",
       "target": "symbol:src/renderer/components/distantCardPage.ts#createDistantCardPage",
@@ -125422,6 +125585,12 @@
       "kind": "exports"
     },
     {
+      "id": "exports:src/renderer/components/tileTextures.ts->symbol:src/renderer/components/tileTextures.ts#getDistantCardBase",
+      "source": "file:src/renderer/components/tileTextures.ts",
+      "target": "symbol:src/renderer/components/tileTextures.ts#getDistantCardBase",
+      "kind": "exports"
+    },
+    {
       "id": "exports:src/renderer/components/tileTextures.ts->symbol:src/renderer/components/tileTextures.ts#getElementBackPlateImage",
       "source": "file:src/renderer/components/tileTextures.ts",
       "target": "symbol:src/renderer/components/tileTextures.ts#getElementBackPlateImage",
@@ -125491,6 +125660,12 @@
       "id": "exports:src/renderer/components/tileTextures.ts->symbol:src/renderer/components/tileTextures.ts#paintDistantCard",
       "source": "file:src/renderer/components/tileTextures.ts",
       "target": "symbol:src/renderer/components/tileTextures.ts#paintDistantCard",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/components/tileTextures.ts->symbol:src/renderer/components/tileTextures.ts#paintDistantCardBase",
+      "source": "file:src/renderer/components/tileTextures.ts",
+      "target": "symbol:src/renderer/components/tileTextures.ts#paintDistantCardBase",
       "kind": "exports"
     },
     {
@@ -159355,15 +159530,57 @@
       "kind": "imports"
     },
     {
-      "id": "imports:src/renderer/components/distantCardPage.test.ts->src/renderer/components/distantCardPage.ts",
-      "source": "file:src/renderer/components/distantCardPage.test.ts",
-      "target": "file:src/renderer/components/distantCardPage.ts",
+      "id": "imports:src/renderer/components/distantCardLooks.test.ts->src/renderer/components/distantCardLooks.ts",
+      "source": "file:src/renderer/components/distantCardLooks.test.ts",
+      "target": "file:src/renderer/components/distantCardLooks.ts",
       "kind": "imports"
     },
     {
-      "id": "imports:src/renderer/components/distantCardPage.test.ts->src/renderer/components/tileTextures.ts",
-      "source": "file:src/renderer/components/distantCardPage.test.ts",
+      "id": "imports:src/renderer/components/distantCardLooks.test.ts->src/renderer/components/tileTextures.ts",
+      "source": "file:src/renderer/components/distantCardLooks.test.ts",
       "target": "file:src/renderer/components/tileTextures.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/distantCardLooks.test.ts->src/shared/contracts.ts",
+      "source": "file:src/renderer/components/distantCardLooks.test.ts",
+      "target": "file:src/shared/contracts.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/distantCardLooks.test.ts->src/test/installCanvas2dMock.ts",
+      "source": "file:src/renderer/components/distantCardLooks.test.ts",
+      "target": "file:src/test/installCanvas2dMock.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/distantCardLooks.ts->src/renderer/components/realmTileMarkKey.ts",
+      "source": "file:src/renderer/components/distantCardLooks.ts",
+      "target": "file:src/renderer/components/realmTileMarkKey.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/distantCardLooks.ts->src/renderer/components/tileTextures.ts",
+      "source": "file:src/renderer/components/distantCardLooks.ts",
+      "target": "file:src/renderer/components/tileTextures.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/distantCardLooks.ts->src/shared/contracts.ts",
+      "source": "file:src/renderer/components/distantCardLooks.ts",
+      "target": "file:src/shared/contracts.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/distantCardPage.test.ts->src/renderer/components/distantCardLooks.ts",
+      "source": "file:src/renderer/components/distantCardPage.test.ts",
+      "target": "file:src/renderer/components/distantCardLooks.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/distantCardPage.test.ts->src/renderer/components/distantCardPage.ts",
+      "source": "file:src/renderer/components/distantCardPage.test.ts",
+      "target": "file:src/renderer/components/distantCardPage.ts",
       "kind": "imports"
     },
     {
@@ -159376,6 +159593,12 @@
       "id": "imports:src/renderer/components/distantCardPage.test.ts->src/test/installCanvas2dMock.ts",
       "source": "file:src/renderer/components/distantCardPage.test.ts",
       "target": "file:src/test/installCanvas2dMock.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/distantCardPage.ts->src/renderer/components/distantCardLooks.ts",
+      "source": "file:src/renderer/components/distantCardPage.ts",
+      "target": "file:src/renderer/components/distantCardLooks.ts",
       "kind": "imports"
     },
     {
@@ -159403,15 +159626,15 @@
       "kind": "imports"
     },
     {
-      "id": "imports:src/renderer/components/distantCardPage.ts->src/renderer/components/tileTextures.ts",
-      "source": "file:src/renderer/components/distantCardPage.ts",
-      "target": "file:src/renderer/components/tileTextures.ts",
-      "kind": "imports"
-    },
-    {
       "id": "imports:src/renderer/components/distantCardPage.ts->src/shared/contracts.ts",
       "source": "file:src/renderer/components/distantCardPage.ts",
       "target": "file:src/shared/contracts.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/DistantCards.tsx->src/renderer/components/distantCardLooks.ts",
+      "source": "file:src/renderer/components/DistantCards.tsx",
+      "target": "file:src/renderer/components/distantCardLooks.ts",
       "kind": "imports"
     },
     {
@@ -170626,6 +170849,12 @@
       "id": "imports:src/renderer/dev/legacy/tileStepLegacy.test.ts->src/renderer/dev/legacy/tileStepLegacy.ts",
       "source": "file:src/renderer/dev/legacy/tileStepLegacy.test.ts",
       "target": "file:src/renderer/dev/legacy/tileStepLegacy.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/dev/perfSeam.ts->src/renderer/components/distantCardLooks.ts",
+      "source": "file:src/renderer/dev/perfSeam.ts",
+      "target": "file:src/renderer/components/distantCardLooks.ts",
       "kind": "imports"
     },
     {
@@ -198151,6 +198380,18 @@
       "kind": "tested_by"
     },
     {
+      "id": "tested_by:src/renderer/components/distantCardLooks.ts->file:src/renderer/components/distantCardLooks.test.ts",
+      "source": "file:src/renderer/components/distantCardLooks.ts",
+      "target": "file:src/renderer/components/distantCardLooks.test.ts",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:src/renderer/components/distantCardLooks.ts->file:src/renderer/components/distantCardPage.test.ts",
+      "source": "file:src/renderer/components/distantCardLooks.ts",
+      "target": "file:src/renderer/components/distantCardPage.test.ts",
+      "kind": "tested_by"
+    },
+    {
       "id": "tested_by:src/renderer/components/distantCardPage.ts->file:src/renderer/components/distantCardPage.test.ts",
       "source": "file:src/renderer/components/distantCardPage.ts",
       "target": "file:src/renderer/components/distantCardPage.test.ts",
@@ -199513,9 +199754,9 @@
       "kind": "tested_by"
     },
     {
-      "id": "tested_by:src/renderer/components/tileTextures.ts->file:src/renderer/components/distantCardPage.test.ts",
+      "id": "tested_by:src/renderer/components/tileTextures.ts->file:src/renderer/components/distantCardLooks.test.ts",
       "source": "file:src/renderer/components/tileTextures.ts",
-      "target": "file:src/renderer/components/distantCardPage.test.ts",
+      "target": "file:src/renderer/components/distantCardLooks.test.ts",
       "kind": "tested_by"
     },
     {
@@ -201898,6 +202139,12 @@
       "id": "tested_by:src/shared/contracts.ts->file:src/renderer/components/descentMapModel.test.ts",
       "source": "file:src/shared/contracts.ts",
       "target": "file:src/renderer/components/descentMapModel.test.ts",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:src/shared/contracts.ts->file:src/renderer/components/distantCardLooks.test.ts",
+      "source": "file:src/shared/contracts.ts",
+      "target": "file:src/renderer/components/distantCardLooks.test.ts",
       "kind": "tested_by"
     },
     {
@@ -209920,6 +210167,12 @@
       "id": "tested_by:src/test/installCanvas2dMock.ts->file:src/renderer/cardFace/cardIllustrationDraw.test.ts",
       "source": "file:src/test/installCanvas2dMock.ts",
       "target": "file:src/renderer/cardFace/cardIllustrationDraw.test.ts",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:src/test/installCanvas2dMock.ts->file:src/renderer/components/distantCardLooks.test.ts",
+      "source": "file:src/test/installCanvas2dMock.ts",
+      "target": "file:src/renderer/components/distantCardLooks.test.ts",
       "kind": "tested_by"
     },
     {
