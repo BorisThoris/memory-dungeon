@@ -3,13 +3,13 @@
   "generator": "scripts/ai-repo-model.mjs",
   "repository": {
     "name": "memory-dungeon",
-    "trackedFileCount": 4147,
-    "codeFileCount": 1738,
-    "exportedSymbolCount": 5715,
+    "trackedFileCount": 4155,
+    "codeFileCount": 1744,
+    "exportedSymbolCount": 5736,
     "contentItemCount": 16,
-    "mechanicCount": 117,
-    "stateFieldCount": 188,
-    "relationshipCount": 16476
+    "mechanicCount": 118,
+    "stateFieldCount": 189,
+    "relationshipCount": 16572
   },
   "inventory": [
     {
@@ -843,8 +843,8 @@
     {
       "path": "docs/gameplay/GAMEPLAY_MECHANICS_CATALOG.auto-appendix.md",
       "category": "documentation",
-      "bytes": 181247,
-      "sha256": "8079ed9bcb35d4e85fe723a8441a823a4590389a2419fffc89ddd7e0bf66b118"
+      "bytes": 181815,
+      "sha256": "5fbc1eae69a6504113952bf152ed16d1eddbb017c5b8d7b51b55dbbe9be1b30b"
     },
     {
       "path": "docs/gameplay/GAMEPLAY_MECHANICS_CATALOG.md",
@@ -933,8 +933,8 @@
     {
       "path": "docs/internal-wiki/DOCS_CATALOG.md",
       "category": "documentation",
-      "bytes": 27910,
-      "sha256": "9d9d76e6aaf34e707b2c098ee21843d51c9fa5568de759bc9f218408f2201e05"
+      "bytes": 28379,
+      "sha256": "d1876ce0af9abdb7d69bcc9d1b73688f054c3ad02b194b37a99cf2d0166ab1aa"
     },
     {
       "path": "docs/internal-wiki/E2E_AND_QA.md",
@@ -1397,6 +1397,12 @@
       "category": "documentation",
       "bytes": 12114,
       "sha256": "89acc69b67f8cfc4abf099f32e4dabea26c1be8de20005f2a8f18f0426ff4256"
+    },
+    {
+      "path": "docs/product/ENDGAME_HOOKS_2026-12-17.md",
+      "category": "documentation",
+      "bytes": 9426,
+      "sha256": "6ab35f2e49edc399cb6f69e7fecda7a78ad0a3564f4a2e8a5028f5c78663efed"
     },
     {
       "path": "docs/product/MARKET_REVIEW_2026-11-27.md",
@@ -2728,7 +2734,7 @@
       "path": "docs/system-diagrams/README.md",
       "category": "documentation",
       "bytes": 33564,
-      "sha256": "d023007f76392a1badc9b86a65b3097ecc1adea133a718fd746d4cbe69c15ebd"
+      "sha256": "1a16a567cb5ad3ab488bf2c2c25e87c2215b5128341ae36953bb49588cc5bd06"
     },
     {
       "path": "docs/THESIS_THE_ADDICTIVE_LOOP.md",
@@ -4259,6 +4265,12 @@
       "category": "test",
       "bytes": 4628,
       "sha256": "0f2257ce91584d33a77c61e08d0a4ae0ff0c76634939860d3117b8cbd1bfc126"
+    },
+    {
+      "path": "e2e/endgame-chase.spec.ts",
+      "category": "test",
+      "bytes": 4731,
+      "sha256": "51aa8966ba9f51f1ebe7352421571ece1213d510a821877ecc4b439b0de3f1c3"
     },
     {
       "path": "e2e/fakeGamepad.ts",
@@ -6909,8 +6921,8 @@
     {
       "path": "src/locales/en.json",
       "category": "source",
-      "bytes": 399389,
-      "sha256": "1a8fef36bca58c3249e2d7ce28f5bee15c1808e3b6bedca58a2b80a9f5990c5f"
+      "bytes": 404815,
+      "sha256": "251817e1c24d209d9cdb193c43802f7841ea3c98c8e28572904d36d679805653"
     },
     {
       "path": "src/locales/es.json",
@@ -7611,8 +7623,8 @@
     {
       "path": "src/mechanics/hall-index.ts",
       "category": "source",
-      "bytes": 7100,
-      "sha256": "8ab3d2d105380c95e234831cb7065ad4f19a4930db7efc849b5b4ff6e61faf8b"
+      "bytes": 7217,
+      "sha256": "217d55aa079843ce6a3623be79913db1c141c5a251385905edc6db44a03dffd1"
     },
     {
       "path": "src/mechanics/heavy/mechanic.ts",
@@ -7653,8 +7665,8 @@
     {
       "path": "src/mechanics/index.ts",
       "category": "source",
-      "bytes": 7421,
-      "sha256": "b29789a06bd93f0d6b863f139dff5e7549b7bac343ba7bd4db38ac626edc3687"
+      "bytes": 7476,
+      "sha256": "43f1c1b9513ca659c7696df6946d5f752130a46f17ba37c2517ecf7a6ae89069"
     },
     {
       "path": "src/mechanics/inscribe/mechanic.ts",
@@ -7697,6 +7709,18 @@
       "category": "source",
       "bytes": 2554,
       "sha256": "768584fbb3cde3382aa09e716b7bd75f304f64dcfbb7cc9da56a0c67f21f1bab"
+    },
+    {
+      "path": "src/mechanics/kit_marks/hall.ts",
+      "category": "source",
+      "bytes": 3180,
+      "sha256": "39313a71f7bb5919848a870e8adbf64f2c574040f1559b73d5422c38664a4c4d"
+    },
+    {
+      "path": "src/mechanics/kit_marks/mechanic.ts",
+      "category": "source",
+      "bytes": 3359,
+      "sha256": "9de095e343ae468b8c7a5f3385b5d42b4213d20332d96a92b3ac9c439718d137"
     },
     {
       "path": "src/mechanics/lantern_light/hall.ts",
@@ -14073,8 +14097,8 @@
     {
       "path": "src/renderer/components/ChooseYourPathScreen.module.css",
       "category": "source",
-      "bytes": 37506,
-      "sha256": "784506d0b3a32cd91470f5824a81396920387b15ed9bfd8f14a61adc7cef3dd3"
+      "bytes": 38460,
+      "sha256": "94da6bf0c09a06590cee336cc4ca0d5ffb45c97dfcf4edc9755633def03ca8db"
     },
     {
       "path": "src/renderer/components/ChooseYourPathScreen.test.tsx",
@@ -14085,8 +14109,8 @@
     {
       "path": "src/renderer/components/ChooseYourPathScreen.tsx",
       "category": "source",
-      "bytes": 52330,
-      "sha256": "97263bd6b9bfc6ac5ce27e3f7f2d359408302eb63c264aa3d6bebc9bd77ed1e5"
+      "bytes": 53652,
+      "sha256": "62c66c04eb422bdf0b0eaedddc668d88cd86cc2b3676e8c1ea3c89503d049030"
     },
     {
       "path": "src/renderer/components/CodexScreen.module.css",
@@ -14481,8 +14505,8 @@
     {
       "path": "src/renderer/components/GameOverScreen.module.css",
       "category": "source",
-      "bytes": 8367,
-      "sha256": "be877e5971db32b9292f24678b390644e5d068478d6d036f66ce78ba6ba98887"
+      "bytes": 8747,
+      "sha256": "5bfd03ec1c53f3f219a6fc84bb669e6132398ae0aa4584f5306359169db15ae3"
     },
     {
       "path": "src/renderer/components/GameOverScreen.test.tsx",
@@ -14493,8 +14517,8 @@
     {
       "path": "src/renderer/components/GameOverScreen.tsx",
       "category": "source",
-      "bytes": 33043,
-      "sha256": "d24d98292dced9d7fba14109b8a92fed3b6c2e328d961efaa8e0bdeecaa42a77"
+      "bytes": 34756,
+      "sha256": "c801e6a63190127072637dee8ce0de1759b09a24960e5ee55de8ebf4406fec50"
     },
     {
       "path": "src/renderer/components/GamepadGlyph.module.css",
@@ -18279,8 +18303,8 @@
     {
       "path": "src/renderer/store/runResolutionController.ts",
       "category": "source",
-      "bytes": 16158,
-      "sha256": "321cff99c3e2301563cb2db573b7845946911613ed0f7abcebd699d1c88e5f26"
+      "bytes": 16413,
+      "sha256": "6675c8084e7f1b660430afb48add943ae3607869b9694f8949269ed2661eb946"
     },
     {
       "path": "src/renderer/store/runStartExecutor.test.ts",
@@ -18783,8 +18807,8 @@
     {
       "path": "src/shared/__snapshots__/mechanics-catalog-appendix-builder.test.ts.snap",
       "category": "source",
-      "bytes": 181751,
-      "sha256": "147fe933f43d6ad699c65945a911b840d658d3aa1f5dc1abe3724654461ad689"
+      "bytes": 182327,
+      "sha256": "2a32617bcd9645f1321d21ec2544203cbcbaccf1e8f597553d6fabdc8bc0f39b"
     },
     {
       "path": "src/shared/accessibility-targets-audit.test.ts",
@@ -19389,8 +19413,8 @@
     {
       "path": "src/shared/contracts.ts",
       "category": "source",
-      "bytes": 94303,
-      "sha256": "9329029380cd6d10d7f8b7e9c235e8ce786d2d91f0f413872de841fda85d58bd"
+      "bytes": 94505,
+      "sha256": "0064234b6d502e70209939576848393de2fac1deb6b9cd61cbc5a1f8790be87c"
     },
     {
       "path": "src/shared/control-label-ambiguity.test.ts",
@@ -19557,26 +19581,26 @@
     {
       "path": "src/shared/descent-record.test.ts",
       "category": "test",
-      "bytes": 4998,
-      "sha256": "6c26033fc48592cd955229d8df334810e672ff13e874af72029b0366e618f6e1"
+      "bytes": 5842,
+      "sha256": "37b17a874f9ed14c2b15f18afc6e4372223d2a517a3c854a9c9ecca381cba476"
     },
     {
       "path": "src/shared/descent-record.ts",
       "category": "source",
-      "bytes": 4369,
-      "sha256": "0569f755debcd85c548d872d2ead01d138fa552fe23113ebb9d25923d1cb33de"
+      "bytes": 5165,
+      "sha256": "90dfb27fd5296c4df53b55f63af3a03b4ab629bff77be781ac4ecb4e21132d57"
     },
     {
       "path": "src/shared/descent-run-summary.test.ts",
       "category": "test",
-      "bytes": 2492,
-      "sha256": "6526269f3e4bf4779be27a7663d4a3853c5bed5f94fafbff65a0f226b6d2d12c"
+      "bytes": 2881,
+      "sha256": "f59c95098df23fe89e2eca26e56610918eb45682ec6b2479018c6d1a393f1d3d"
     },
     {
       "path": "src/shared/descent-run-summary.ts",
       "category": "source",
-      "bytes": 3248,
-      "sha256": "6c9385fd9c037b901fd4ec5f776a87051d9bc9e1943380309ca7959662a74aff"
+      "bytes": 3478,
+      "sha256": "abb2b4adb9be54530ad5a6ac11c25d65491c7993bf679f7e24ab912a8a0068ed"
     },
     {
       "path": "src/shared/descent-schedule-golden.test.ts",
@@ -19751,6 +19775,18 @@
       "category": "source",
       "bytes": 4171,
       "sha256": "d7f213459fe86855d195f9ec93c5b618997b6673feca1ccbec5e740e38602e26"
+    },
+    {
+      "path": "src/shared/endgame-chase.test.ts",
+      "category": "test",
+      "bytes": 3913,
+      "sha256": "dac8115b3d22641efa3e282062dd40675461eb4d9e4cedd20d91b9168859a348"
+    },
+    {
+      "path": "src/shared/endgame-chase.ts",
+      "category": "source",
+      "bytes": 7044,
+      "sha256": "6bfa2fe1fb73161a698d9d3921d4fae0d3748239b4ec4cc633045777aa9a4f42"
     },
     {
       "path": "src/shared/endless-rent-rules.test.ts",
@@ -20091,8 +20127,8 @@
     {
       "path": "src/shared/gameplay-interaction-graph-data.json",
       "category": "source",
-      "bytes": 216145,
-      "sha256": "43230f4f2b0558df08a14c3954e5bb70dd2779f41530aa5647cd4d687d83a978"
+      "bytes": 217754,
+      "sha256": "b3a1332ee4d1946312ee90af2f64f1410e00145e658db39b3c5052a94d8f38c0"
     },
     {
       "path": "src/shared/gameplay-interaction-graph.test.ts",
@@ -20323,6 +20359,18 @@
       "sha256": "4dc5c3f7f1dd7c9797022e70023721f93461c325159ac916be28b8144be823be"
     },
     {
+      "path": "src/shared/kit-marks-rules.test.ts",
+      "category": "test",
+      "bytes": 3815,
+      "sha256": "7a16cf5a88958f4b165ed325a460984faf0789498440ac1d46937c0745ff895a"
+    },
+    {
+      "path": "src/shared/kit-marks-rules.ts",
+      "category": "source",
+      "bytes": 4995,
+      "sha256": "e957b2969a04c49153b434ca0b19779c33e00762437f77ababefceecca875818"
+    },
+    {
       "path": "src/shared/lantern-light-rules.test.ts",
       "category": "test",
       "bytes": 2294,
@@ -20512,7 +20560,7 @@
       "path": "src/shared/mechanics-encyclopedia.ts",
       "category": "source",
       "bytes": 59090,
-      "sha256": "2f2a97726f08606a9ef13314b0070bfb4af67aaf21f770e86d1354ca60cc9fb3"
+      "sha256": "859f74356a5142d8c3b6280a8879d1533e55d88049b29fdf9b2c8ebb5c5cdd6d"
     },
     {
       "path": "src/shared/memorize-phase-rules.test.ts",
@@ -21681,14 +21729,14 @@
     {
       "path": "src/shared/save-data.test.ts",
       "category": "test",
-      "bytes": 35997,
-      "sha256": "6303dfd205542d1380e0995f7239140467b1cc99d059b20267485328acf3f10a"
+      "bytes": 36033,
+      "sha256": "49d3fdd3c05926b425166d0d0577dfd7d21f44f5a4204d54bfde3594d99f54c1"
     },
     {
       "path": "src/shared/save-data.ts",
       "category": "source",
-      "bytes": 38511,
-      "sha256": "07a8dc1b968d1c87abacad0181ea93b8cb9836b471d2865f932d25e6b609ec57"
+      "bytes": 38806,
+      "sha256": "cfc187f4a45826318946ce8f67659faced239a3f8aa4dac59e53bd8b3d7e3e0f"
     },
     {
       "path": "src/shared/save-field-policy.test.ts",
@@ -21699,8 +21747,8 @@
     {
       "path": "src/shared/save-field-policy.ts",
       "category": "source",
-      "bytes": 10635,
-      "sha256": "a8bc7f80d10cad13af88f76cabc6eddd91f34388c6c0c95baabfce44de26b114"
+      "bytes": 11156,
+      "sha256": "773771e1643cca46d2fea24485da3f3bc7ea27d3f60344bbefeb0f79b6228cff"
     },
     {
       "path": "src/shared/save-location.test.ts",
@@ -26673,7 +26721,7 @@
       "path": "src/mechanics/hall-index.ts",
       "layer": "other",
       "role": "production",
-      "lineCount": 107,
+      "lineCount": 109,
       "imports": [
         "file:src/mechanics/bellows/hall.ts",
         "file:src/mechanics/bomb/hall.ts",
@@ -26697,6 +26745,7 @@
         "file:src/mechanics/hold/hall.ts",
         "file:src/mechanics/hourglass_pair/hall.ts",
         "file:src/mechanics/jewelers_loupe/hall.ts",
+        "file:src/mechanics/kit_marks/hall.ts",
         "file:src/mechanics/lantern_light/hall.ts",
         "file:src/mechanics/layers/hall.ts",
         "file:src/mechanics/learned_rule/hall.ts",
@@ -26826,7 +26875,7 @@
       "path": "src/mechanics/index.ts",
       "layer": "other",
       "role": "production",
-      "lineCount": 124,
+      "lineCount": 125,
       "imports": [
         "file:src/mechanics/almanac/mechanic.ts",
         "file:src/mechanics/anvil/mechanic.ts",
@@ -26880,6 +26929,7 @@
         "file:src/mechanics/jewelers_loupe/mechanic.ts",
         "file:src/mechanics/keeper/mechanic.ts",
         "file:src/mechanics/kinship_knot/mechanic.ts",
+        "file:src/mechanics/kit_marks/mechanic.ts",
         "file:src/mechanics/lantern_light/mechanic.ts",
         "file:src/mechanics/layers/mechanic.ts",
         "file:src/mechanics/learned_rule/mechanic.ts",
@@ -27055,6 +27105,39 @@
       ],
       "exports": [
         "symbol:src/mechanics/kinship_knot/soak.ts#invariants"
+      ],
+      "testedBy": []
+    },
+    {
+      "id": "file:src/mechanics/kit_marks/hall.ts",
+      "path": "src/mechanics/kit_marks/hall.ts",
+      "layer": "other",
+      "role": "production",
+      "lineCount": 51,
+      "imports": [
+        "file:src/shared/contracts.ts",
+        "file:src/shared/kit-marks-rules.ts",
+        "file:src/shared/save-data.ts",
+        "file:src/shared/test-hall-kit.ts",
+        "file:src/shared/test-hall-rooms.ts"
+      ],
+      "exports": [
+        "symbol:src/mechanics/kit_marks/hall.ts#rooms"
+      ],
+      "testedBy": []
+    },
+    {
+      "id": "file:src/mechanics/kit_marks/mechanic.ts",
+      "path": "src/mechanics/kit_marks/mechanic.ts",
+      "layer": "other",
+      "role": "production",
+      "lineCount": 57,
+      "imports": [
+        "file:src/mechanics/define.ts",
+        "file:src/shared/i18n.ts"
+      ],
+      "exports": [
+        "symbol:src/mechanics/kit_marks/mechanic.ts#default"
       ],
       "testedBy": []
     },
@@ -31854,7 +31937,7 @@
       "path": "src/renderer/components/ChooseYourPathScreen.tsx",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 889,
+      "lineCount": 901,
       "imports": [
         "file:src/renderer/assets/ui/index.ts",
         "file:src/renderer/assets/ui/modeArt.ts",
@@ -31881,6 +31964,7 @@
         "file:src/shared/descent-record.ts",
         "file:src/shared/feat-unlocks.ts",
         "file:src/shared/i18n.ts",
+        "file:src/shared/kit-marks-rules.ts",
         "file:src/shared/pass-and-play-rules.ts",
         "file:src/shared/relic-ban-rules.ts",
         "file:src/shared/run-mode-catalog.ts",
@@ -32944,7 +33028,7 @@
       "path": "src/renderer/components/GameOverScreen.tsx",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 601,
+      "lineCount": 626,
       "imports": [
         "file:src/renderer/assets/ui/achievements/achievementArt.ts",
         "file:src/renderer/audio/gameSfx.ts",
@@ -32981,6 +33065,7 @@
         "file:src/shared/descent-record.ts",
         "file:src/shared/descent-run-summary.ts",
         "file:src/shared/dread-rules.ts",
+        "file:src/shared/endgame-chase.ts",
         "file:src/shared/game-catalog.ts",
         "file:src/shared/game-over-next-run.ts",
         "file:src/shared/i18n.ts",
@@ -44041,7 +44126,7 @@
       "path": "src/renderer/store/runResolutionController.ts",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 334,
+      "lineCount": 337,
       "imports": [
         "file:src/renderer/audio/gameSfx.ts",
         "file:src/renderer/store/achievementPersistence.ts",
@@ -44062,6 +44147,7 @@
         "file:src/shared/gameplay-core-adapters.ts",
         "file:src/shared/gameplay-core-contracts.ts",
         "file:src/shared/honorUnlocks.ts",
+        "file:src/shared/kit-marks-rules.ts",
         "file:src/shared/pass-and-play-rules.ts",
         "file:src/shared/run-array-guards.ts",
         "file:src/shared/run-history-log.ts",
@@ -47635,7 +47721,7 @@
       "path": "src/shared/contracts.ts",
       "layer": "shared",
       "role": "production",
-      "lineCount": 1821,
+      "lineCount": 1823,
       "imports": [
         "file:src/shared/board-fold-rules.ts",
         "file:src/shared/cosmetic-ids.ts",
@@ -47926,6 +48012,7 @@
         "file:src/shared/element-resonance-rules.test.ts",
         "file:src/shared/elemental-encounter-goals.test.ts",
         "file:src/shared/elemental-loot-rules.test.ts",
+        "file:src/shared/endgame-chase.test.ts",
         "file:src/shared/endless-rent-rules.test.ts",
         "file:src/shared/exploit-surface.test.ts",
         "file:src/shared/feat-unlocks.test.ts",
@@ -47951,6 +48038,7 @@
         "file:src/shared/held-pair-rules.test.ts",
         "file:src/shared/hold-rules.test.ts",
         "file:src/shared/keeper-rules.test.ts",
+        "file:src/shared/kit-marks-rules.test.ts",
         "file:src/shared/lantern-light-rules.test.ts",
         "file:src/shared/learned-rule-rules.test.ts",
         "file:src/shared/level-clear-rules.test.ts",
@@ -48535,6 +48623,8 @@
         "file:src/renderer/ui/inkGlyphs.test.tsx",
         "file:src/shared/depth-rules.test.ts",
         "file:src/shared/difficulty-profile.test.ts",
+        "file:src/shared/endgame-chase.test.ts",
+        "file:src/shared/kit-marks-rules.test.ts",
         "file:src/shared/starting-kit-rules.test.ts"
       ]
     },
@@ -48591,6 +48681,7 @@
         "file:src/shared/descent-pace-rules.test.ts",
         "file:src/shared/descent-record.test.ts",
         "file:src/shared/descent-run-summary.test.ts",
+        "file:src/shared/endgame-chase.test.ts",
         "file:src/shared/endless-rent-rules.test.ts",
         "file:src/shared/floor-mutator-schedule.test.ts",
         "file:src/shared/floor-schedule-reachability.test.ts",
@@ -48656,7 +48747,9 @@
         "file:src/shared/achievement-reachability.test.ts",
         "file:src/shared/descent-length-rules.test.ts",
         "file:src/shared/descent-pace-rules.test.ts",
-        "file:src/shared/descent-record.test.ts"
+        "file:src/shared/descent-record.test.ts",
+        "file:src/shared/endgame-chase.test.ts",
+        "file:src/shared/kit-marks-rules.test.ts"
       ]
     },
     {
@@ -48664,7 +48757,7 @@
       "path": "src/shared/descent-record.test.ts",
       "layer": "shared",
       "role": "test",
-      "lineCount": 85,
+      "lineCount": 95,
       "imports": [
         "file:src/shared/contracts.ts",
         "file:src/shared/descent-length-rules.ts",
@@ -48682,7 +48775,7 @@
       "path": "src/shared/descent-record.ts",
       "layer": "shared",
       "role": "production",
-      "lineCount": 77,
+      "lineCount": 87,
       "imports": [
         "file:src/shared/contracts.ts",
         "file:src/shared/depth-rules.ts",
@@ -48695,12 +48788,14 @@
         "symbol:src/shared/descent-record.ts#ENDLESS_UNLOCK_TAG",
         "symbol:src/shared/descent-record.ts#isEndlessUnlocked",
         "symbol:src/shared/descent-record.ts#normalizeDescentRecord",
-        "symbol:src/shared/descent-record.ts#recordDescent"
+        "symbol:src/shared/descent-record.ts#recordDescent",
+        "symbol:src/shared/descent-record.ts#runFelledWarden"
       ],
       "testedBy": [
         "file:src/shared/depth-rules.test.ts",
         "file:src/shared/descent-record.test.ts",
-        "file:src/shared/descent-run-summary.test.ts"
+        "file:src/shared/descent-run-summary.test.ts",
+        "file:src/shared/endgame-chase.test.ts"
       ]
     },
     {
@@ -48708,7 +48803,7 @@
       "path": "src/shared/descent-run-summary.test.ts",
       "layer": "shared",
       "role": "test",
-      "lineCount": 41,
+      "lineCount": 45,
       "imports": [
         "file:src/shared/descent-length-rules.ts",
         "file:src/shared/descent-record.ts",
@@ -48725,10 +48820,11 @@
       "path": "src/shared/descent-run-summary.ts",
       "layer": "shared",
       "role": "production",
-      "lineCount": 58,
+      "lineCount": 61,
       "imports": [
         "file:src/shared/contracts.ts",
         "file:src/shared/depth-rules.ts",
+        "file:src/shared/descent-record.ts",
         "file:src/shared/dread-rules.ts",
         "file:src/shared/floor-mutator-schedule.ts",
         "file:src/shared/i18n.ts",
@@ -49362,6 +49458,54 @@
       ]
     },
     {
+      "id": "file:src/shared/endgame-chase.test.ts",
+      "path": "src/shared/endgame-chase.test.ts",
+      "layer": "shared",
+      "role": "test",
+      "lineCount": 62,
+      "imports": [
+        "file:src/shared/contracts.ts",
+        "file:src/shared/depth-rules.ts",
+        "file:src/shared/descent-length-rules.ts",
+        "file:src/shared/descent-pace-rules.ts",
+        "file:src/shared/descent-record.ts",
+        "file:src/shared/endgame-chase.ts",
+        "file:src/shared/feat-unlocks.ts",
+        "file:src/shared/game.ts",
+        "file:src/shared/kit-marks-rules.ts",
+        "file:src/shared/save-data.ts"
+      ],
+      "exports": [],
+      "testedBy": []
+    },
+    {
+      "id": "file:src/shared/endgame-chase.ts",
+      "path": "src/shared/endgame-chase.ts",
+      "layer": "shared",
+      "role": "production",
+      "lineCount": 113,
+      "imports": [
+        "file:src/shared/contracts.ts",
+        "file:src/shared/depth-rules.ts",
+        "file:src/shared/descent-length-rules.ts",
+        "file:src/shared/descent-record.ts",
+        "file:src/shared/feat-unlocks.ts",
+        "file:src/shared/i18n.ts",
+        "file:src/shared/kit-marks-rules.ts"
+      ],
+      "exports": [
+        "symbol:src/shared/endgame-chase.ts#CHASE_FEATS_NAMED",
+        "symbol:src/shared/endgame-chase.ts#EndgameChaseRow",
+        "symbol:src/shared/endgame-chase.ts#endgameChaseRows",
+        "symbol:src/shared/endgame-chase.ts#showsEndgameChase",
+        "symbol:src/shared/endgame-chase.ts#WARDEN_EPILOGUES",
+        "symbol:src/shared/endgame-chase.ts#wardenEpilogue"
+      ],
+      "testedBy": [
+        "file:src/shared/endgame-chase.test.ts"
+      ]
+    },
+    {
       "id": "file:src/shared/endless-rent-rules.test.ts",
       "path": "src/shared/endless-rent-rules.test.ts",
       "layer": "shared",
@@ -49463,6 +49607,7 @@
         "symbol:src/shared/feat-unlocks.ts#recordFeats"
       ],
       "testedBy": [
+        "file:src/shared/endgame-chase.test.ts",
         "file:src/shared/feat-unlocks.test.ts"
       ]
     },
@@ -50441,6 +50586,7 @@
         "file:src/shared/element-ground-rules.test.ts",
         "file:src/shared/element-resonance-rules.test.ts",
         "file:src/shared/elemental-encounter-goals.test.ts",
+        "file:src/shared/endgame-chase.test.ts",
         "file:src/shared/endless-rent-rules.test.ts",
         "file:src/shared/feat-unlocks.test.ts",
         "file:src/shared/flip-tile-transition.test.ts",
@@ -50452,6 +50598,7 @@
         "file:src/shared/gameplay-journal-trust.test.ts",
         "file:src/shared/hold-rules.test.ts",
         "file:src/shared/keeper-rules.test.ts",
+        "file:src/shared/kit-marks-rules.test.ts",
         "file:src/shared/level-clear-rules.test.ts",
         "file:src/shared/mask-rules.test.ts",
         "file:src/shared/match-rule-rules.test.ts",
@@ -50945,7 +51092,7 @@
       "path": "src/shared/gameplay-interaction-graph-data.json",
       "layer": "shared",
       "role": "production",
-      "lineCount": 6168,
+      "lineCount": 6212,
       "imports": [],
       "exports": [],
       "testedBy": []
@@ -51606,6 +51753,57 @@
       "testedBy": [
         "file:src/renderer/components/KeyBindingsEditor.test.tsx",
         "file:src/shared/key-bindings.test.ts"
+      ]
+    },
+    {
+      "id": "file:src/shared/kit-marks-rules.test.ts",
+      "path": "src/shared/kit-marks-rules.test.ts",
+      "layer": "shared",
+      "role": "test",
+      "lineCount": 58,
+      "imports": [
+        "file:src/shared/contracts.ts",
+        "file:src/shared/depth-rules.ts",
+        "file:src/shared/descent-pace-rules.ts",
+        "file:src/shared/game.ts",
+        "file:src/shared/kit-marks-rules.ts",
+        "file:src/shared/save-data.ts",
+        "file:src/shared/starting-kit-rules.ts"
+      ],
+      "exports": [],
+      "testedBy": []
+    },
+    {
+      "id": "file:src/shared/kit-marks-rules.ts",
+      "path": "src/shared/kit-marks-rules.ts",
+      "layer": "shared",
+      "role": "production",
+      "lineCount": 86,
+      "imports": [
+        "file:src/shared/contracts.ts",
+        "file:src/shared/depth-rules.ts",
+        "file:src/shared/descent-record.ts",
+        "file:src/shared/i18n.ts",
+        "file:src/shared/run-number-guards.ts",
+        "file:src/shared/starting-kit-rules.ts"
+      ],
+      "exports": [
+        "symbol:src/shared/kit-marks-rules.ts#KIT_MARK_PLAIN",
+        "symbol:src/shared/kit-marks-rules.ts#KIT_MARK_STARTS",
+        "symbol:src/shared/kit-marks-rules.ts#kitMarkDepth",
+        "symbol:src/shared/kit-marks-rules.ts#kitMarkFromRun",
+        "symbol:src/shared/kit-marks-rules.ts#kitMarkLine",
+        "symbol:src/shared/kit-marks-rules.ts#KitMarks",
+        "symbol:src/shared/kit-marks-rules.ts#kitMarkStart",
+        "symbol:src/shared/kit-marks-rules.ts#KitMarkStart",
+        "symbol:src/shared/kit-marks-rules.ts#kitMarkStartTitle",
+        "symbol:src/shared/kit-marks-rules.ts#normalizeKitMarks",
+        "symbol:src/shared/kit-marks-rules.ts#recordKitMark",
+        "symbol:src/shared/kit-marks-rules.ts#startsUnmarkedAt"
+      ],
+      "testedBy": [
+        "file:src/shared/endgame-chase.test.ts",
+        "file:src/shared/kit-marks-rules.test.ts"
       ]
     },
     {
@@ -56877,7 +57075,7 @@
       "path": "src/shared/save-data.test.ts",
       "layer": "shared",
       "role": "test",
-      "lineCount": 825,
+      "lineCount": 826,
       "imports": [
         "file:src/shared/contracts.ts",
         "file:src/shared/save-data.ts",
@@ -56892,7 +57090,7 @@
       "path": "src/shared/save-data.ts",
       "layer": "shared",
       "role": "production",
-      "lineCount": 840,
+      "lineCount": 843,
       "imports": [
         "file:src/shared/chain-tier-rules.ts",
         "file:src/shared/contracts.ts",
@@ -56903,6 +57101,7 @@
         "file:src/shared/gameplay-journal.ts",
         "file:src/shared/honor-unlock-ids.ts",
         "file:src/shared/key-bindings.ts",
+        "file:src/shared/kit-marks-rules.ts",
         "file:src/shared/playtest-answers.ts",
         "file:src/shared/playtest-run-log.ts",
         "file:src/shared/replay-record.ts",
@@ -56992,11 +57191,13 @@
         "file:src/shared/daily-seed.test.ts",
         "file:src/shared/depth-rules.test.ts",
         "file:src/shared/descent-record.test.ts",
+        "file:src/shared/endgame-chase.test.ts",
         "file:src/shared/feat-unlocks.test.ts",
         "file:src/shared/first-run-help-center.test.ts",
         "file:src/shared/game-over-next-run.test.ts",
         "file:src/shared/honorUnlocks.test.ts",
         "file:src/shared/key-bindings.test.ts",
+        "file:src/shared/kit-marks-rules.test.ts",
         "file:src/shared/local-progress-registry.test.ts",
         "file:src/shared/main-menu-hub-quality.test.ts",
         "file:src/shared/meta-progression-delta.test.ts",
@@ -57034,7 +57235,7 @@
       "path": "src/shared/save-field-policy.ts",
       "layer": "shared",
       "role": "production",
-      "lineCount": 228,
+      "lineCount": 236,
       "imports": [],
       "exports": [
         "symbol:src/shared/save-field-policy.ts#getSaveFieldPolicies",
@@ -57885,6 +58086,7 @@
         "file:src/shared/achievement-reachability.test.ts",
         "file:src/shared/achievement-variety-soak.test.ts",
         "file:src/shared/content-lock.test.ts",
+        "file:src/shared/kit-marks-rules.test.ts",
         "file:src/shared/starting-kit-rules.test.ts"
       ]
     },
@@ -61496,16 +61698,16 @@
       "name": "BLOCK_HALL_ROOMS",
       "kind": "value",
       "file": "src/mechanics/hall-index.ts",
-      "line": 54,
-      "endLine": 103
+      "line": 55,
+      "endLine": 105
     },
     {
       "id": "symbol:src/mechanics/hall-index.ts#BlockHallRoomId",
       "name": "BlockHallRoomId",
       "kind": "type",
       "file": "src/mechanics/hall-index.ts",
-      "line": 106,
-      "endLine": 106
+      "line": 108,
+      "endLine": 108
     },
     {
       "id": "symbol:src/mechanics/heavy/mechanic.ts#default",
@@ -61560,8 +61762,8 @@
       "name": "MECHANIC_BLOCKS",
       "kind": "value",
       "file": "src/mechanics/index.ts",
-      "line": 123,
-      "endLine": 123
+      "line": 124,
+      "endLine": 124
     },
     {
       "id": "symbol:src/mechanics/inscribe/mechanic.ts#default",
@@ -61618,6 +61820,22 @@
       "file": "src/mechanics/kinship_knot/soak.ts",
       "line": 7,
       "endLine": 31
+    },
+    {
+      "id": "symbol:src/mechanics/kit_marks/hall.ts#rooms",
+      "name": "rooms",
+      "kind": "value",
+      "file": "src/mechanics/kit_marks/hall.ts",
+      "line": 16,
+      "endLine": 50
+    },
+    {
+      "id": "symbol:src/mechanics/kit_marks/mechanic.ts#default",
+      "name": "default",
+      "kind": "ExportAssignment",
+      "file": "src/mechanics/kit_marks/mechanic.ts",
+      "line": 10,
+      "endLine": 56
     },
     {
       "id": "symbol:src/mechanics/lantern_light/hall.ts#rooms",
@@ -66512,8 +66730,8 @@
       "name": "default",
       "kind": "ExportAssignment",
       "file": "src/renderer/components/ChooseYourPathScreen.tsx",
-      "line": 888,
-      "endLine": 888
+      "line": 900,
+      "endLine": 900
     },
     {
       "id": "symbol:src/renderer/components/CodexScreen.tsx#default",
@@ -67224,8 +67442,8 @@
       "name": "default",
       "kind": "ExportAssignment",
       "file": "src/renderer/components/GameOverScreen.tsx",
-      "line": 600,
-      "endLine": 600
+      "line": 625,
+      "endLine": 625
     },
     {
       "id": "symbol:src/renderer/components/GamepadGlyph.tsx#GamepadGlyph",
@@ -79432,8 +79650,8 @@
       "name": "createRunResolutionController",
       "kind": "value",
       "file": "src/renderer/store/runResolutionController.ts",
-      "line": 100,
-      "endLine": 333
+      "line": 101,
+      "endLine": 336
     },
     {
       "id": "symbol:src/renderer/store/runStartExecutor.ts#executeRunStartRequest",
@@ -84872,8 +85090,8 @@
       "name": "AchievementUnlockResult",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 1722,
-      "endLine": 1724
+      "line": 1724,
+      "endLine": 1726
     },
     {
       "id": "symbol:src/shared/contracts.ts#BoardPresentationMode",
@@ -84960,16 +85178,16 @@
       "name": "CosmeticSlot",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 1617,
-      "endLine": 1617
+      "line": 1619,
+      "endLine": 1619
     },
     {
       "id": "symbol:src/shared/contracts.ts#CrashReportSummary",
       "name": "CrashReportSummary",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1730,
-      "endLine": 1735
+      "line": 1732,
+      "endLine": 1737
     },
     {
       "id": "symbol:src/shared/contracts.ts#CURSED_LAST_BONUS_SCORE",
@@ -85024,8 +85242,8 @@
       "name": "DesktopApi",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1758,
-      "endLine": 1817
+      "line": 1760,
+      "endLine": 1819
     },
     {
       "id": "symbol:src/shared/contracts.ts#DisplayMode",
@@ -85168,8 +85386,8 @@
       "name": "GamepadKeyboardRequest",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1712,
-      "endLine": 1719
+      "line": 1714,
+      "endLine": 1721
     },
     {
       "id": "symbol:src/shared/contracts.ts#GameplayCommandJournalEntry",
@@ -85385,15 +85603,15 @@
       "kind": "interface",
       "file": "src/shared/contracts.ts",
       "line": 1479,
-      "endLine": 1506
+      "endLine": 1508
     },
     {
       "id": "symbol:src/shared/contracts.ts#PlaytestRunRecordPersisted",
       "name": "PlaytestRunRecordPersisted",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1512,
-      "endLine": 1530
+      "line": 1514,
+      "endLine": 1532
     },
     {
       "id": "symbol:src/shared/contracts.ts#Rating",
@@ -85496,32 +85714,32 @@
       "name": "RendererErrorKind",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 1738,
-      "endLine": 1738
+      "line": 1740,
+      "endLine": 1740
     },
     {
       "id": "symbol:src/shared/contracts.ts#RendererErrorReport",
       "name": "RendererErrorReport",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1741,
-      "endLine": 1746
+      "line": 1743,
+      "endLine": 1748
     },
     {
       "id": "symbol:src/shared/contracts.ts#ReplayEndEntryPersisted",
       "name": "ReplayEndEntryPersisted",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1533,
-      "endLine": 1539
+      "line": 1535,
+      "endLine": 1541
     },
     {
       "id": "symbol:src/shared/contracts.ts#ReplayRecordPersisted",
       "name": "ReplayRecordPersisted",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1542,
-      "endLine": 1549
+      "line": 1544,
+      "endLine": 1551
     },
     {
       "id": "symbol:src/shared/contracts.ts#RepriseTurn",
@@ -85552,16 +85770,16 @@
       "name": "RichPresenceState",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1625,
-      "endLine": 1629
+      "line": 1627,
+      "endLine": 1631
     },
     {
       "id": "symbol:src/shared/contracts.ts#RichPresenceToken",
       "name": "RichPresenceToken",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 1623,
-      "endLine": 1623
+      "line": 1625,
+      "endLine": 1625
     },
     {
       "id": "symbol:src/shared/contracts.ts#RunEndReason",
@@ -85576,16 +85794,16 @@
       "name": "RunHistoryRecord",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1556,
-      "endLine": 1581
+      "line": 1558,
+      "endLine": 1583
     },
     {
       "id": "symbol:src/shared/contracts.ts#RunImageSaveResult",
       "name": "RunImageSaveResult",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 1820,
-      "endLine": 1820
+      "line": 1822,
+      "endLine": 1822
     },
     {
       "id": "symbol:src/shared/contracts.ts#RunState",
@@ -85632,16 +85850,16 @@
       "name": "SaveData",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1583,
-      "endLine": 1614
+      "line": 1585,
+      "endLine": 1616
     },
     {
       "id": "symbol:src/shared/contracts.ts#SaveFileCheckResult",
       "name": "SaveFileCheckResult",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 1754,
-      "endLine": 1756
+      "line": 1756,
+      "endLine": 1758
     },
     {
       "id": "symbol:src/shared/contracts.ts#SCHOLAR_STYLE_FLOOR_BONUS_SCORE",
@@ -85696,64 +85914,64 @@
       "name": "SteamDailyBoardView",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1694,
-      "endLine": 1706
+      "line": 1696,
+      "endLine": 1708
     },
     {
       "id": "symbol:src/shared/contracts.ts#SteamDailyResult",
       "name": "SteamDailyResult",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1670,
-      "endLine": 1673
+      "line": 1672,
+      "endLine": 1675
     },
     {
       "id": "symbol:src/shared/contracts.ts#SteamDailyRun",
       "name": "SteamDailyRun",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1663,
-      "endLine": 1667
+      "line": 1665,
+      "endLine": 1669
     },
     {
       "id": "symbol:src/shared/contracts.ts#SteamLeaderboardId",
       "name": "SteamLeaderboardId",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 1643,
-      "endLine": 1643
+      "line": 1645,
+      "endLine": 1645
     },
     {
       "id": "symbol:src/shared/contracts.ts#SteamLeaderboardRow",
       "name": "SteamLeaderboardRow",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1675,
-      "endLine": 1681
+      "line": 1677,
+      "endLine": 1683
     },
     {
       "id": "symbol:src/shared/contracts.ts#SteamLeaderboardRun",
       "name": "SteamLeaderboardRun",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1650,
-      "endLine": 1660
+      "line": 1652,
+      "endLine": 1662
     },
     {
       "id": "symbol:src/shared/contracts.ts#SteamLeaderboardView",
       "name": "SteamLeaderboardView",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1684,
-      "endLine": 1688
+      "line": 1686,
+      "endLine": 1690
     },
     {
       "id": "symbol:src/shared/contracts.ts#SteamRunStats",
       "name": "SteamRunStats",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1636,
-      "endLine": 1640
+      "line": 1638,
+      "endLine": 1642
     },
     {
       "id": "symbol:src/shared/contracts.ts#SubscreenReturnView",
@@ -86824,8 +87042,8 @@
       "name": "isEndlessUnlocked",
       "kind": "value",
       "file": "src/shared/descent-record.ts",
-      "line": 47,
-      "endLine": 47
+      "line": 57,
+      "endLine": 57
     },
     {
       "id": "symbol:src/shared/descent-record.ts#normalizeDescentRecord",
@@ -86840,24 +87058,32 @@
       "name": "recordDescent",
       "kind": "value",
       "file": "src/shared/descent-record.ts",
-      "line": 53,
-      "endLine": 76
+      "line": 63,
+      "endLine": 86
+    },
+    {
+      "id": "symbol:src/shared/descent-record.ts#runFelledWarden",
+      "name": "runFelledWarden",
+      "kind": "value",
+      "file": "src/shared/descent-record.ts",
+      "line": 52,
+      "endLine": 54
     },
     {
       "id": "symbol:src/shared/descent-run-summary.ts#DescentRunSummary",
       "name": "DescentRunSummary",
       "kind": "interface",
       "file": "src/shared/descent-run-summary.ts",
-      "line": 18,
-      "endLine": 27
+      "line": 19,
+      "endLine": 28
     },
     {
       "id": "symbol:src/shared/descent-run-summary.ts#summarizeDescent",
       "name": "summarizeDescent",
       "kind": "value",
       "file": "src/shared/descent-run-summary.ts",
-      "line": 32,
-      "endLine": 57
+      "line": 33,
+      "endLine": 60
     },
     {
       "id": "symbol:src/shared/desktop-api-boundary.ts#normalizeRendererErrorReport",
@@ -87810,6 +88036,54 @@
       "file": "src/shared/elemental-loot-rules.ts",
       "line": 12,
       "endLine": 12
+    },
+    {
+      "id": "symbol:src/shared/endgame-chase.ts#CHASE_FEATS_NAMED",
+      "name": "CHASE_FEATS_NAMED",
+      "kind": "value",
+      "file": "src/shared/endgame-chase.ts",
+      "line": 27,
+      "endLine": 27
+    },
+    {
+      "id": "symbol:src/shared/endgame-chase.ts#EndgameChaseRow",
+      "name": "EndgameChaseRow",
+      "kind": "interface",
+      "file": "src/shared/endgame-chase.ts",
+      "line": 19,
+      "endLine": 24
+    },
+    {
+      "id": "symbol:src/shared/endgame-chase.ts#endgameChaseRows",
+      "name": "endgameChaseRows",
+      "kind": "value",
+      "file": "src/shared/endgame-chase.ts",
+      "line": 34,
+      "endLine": 80
+    },
+    {
+      "id": "symbol:src/shared/endgame-chase.ts#showsEndgameChase",
+      "name": "showsEndgameChase",
+      "kind": "value",
+      "file": "src/shared/endgame-chase.ts",
+      "line": 30,
+      "endLine": 31
+    },
+    {
+      "id": "symbol:src/shared/endgame-chase.ts#WARDEN_EPILOGUES",
+      "name": "WARDEN_EPILOGUES",
+      "kind": "value",
+      "file": "src/shared/endgame-chase.ts",
+      "line": 83,
+      "endLine": 105
+    },
+    {
+      "id": "symbol:src/shared/endgame-chase.ts#wardenEpilogue",
+      "name": "wardenEpilogue",
+      "kind": "value",
+      "file": "src/shared/endgame-chase.ts",
+      "line": 108,
+      "endLine": 112
     },
     {
       "id": "symbol:src/shared/endless-rent-rules.ts#ENDLESS_RENT_GROWTH",
@@ -91314,6 +91588,102 @@
       "file": "src/shared/key-bindings.ts",
       "line": 114,
       "endLine": 117
+    },
+    {
+      "id": "symbol:src/shared/kit-marks-rules.ts#KIT_MARK_PLAIN",
+      "name": "KIT_MARK_PLAIN",
+      "kind": "value",
+      "file": "src/shared/kit-marks-rules.ts",
+      "line": 19,
+      "endLine": 19
+    },
+    {
+      "id": "symbol:src/shared/kit-marks-rules.ts#KIT_MARK_STARTS",
+      "name": "KIT_MARK_STARTS",
+      "kind": "value",
+      "file": "src/shared/kit-marks-rules.ts",
+      "line": 25,
+      "endLine": 25
+    },
+    {
+      "id": "symbol:src/shared/kit-marks-rules.ts#kitMarkDepth",
+      "name": "kitMarkDepth",
+      "kind": "value",
+      "file": "src/shared/kit-marks-rules.ts",
+      "line": 60,
+      "endLine": 60
+    },
+    {
+      "id": "symbol:src/shared/kit-marks-rules.ts#kitMarkFromRun",
+      "name": "kitMarkFromRun",
+      "kind": "value",
+      "file": "src/shared/kit-marks-rules.ts",
+      "line": 41,
+      "endLine": 46
+    },
+    {
+      "id": "symbol:src/shared/kit-marks-rules.ts#kitMarkLine",
+      "name": "kitMarkLine",
+      "kind": "value",
+      "file": "src/shared/kit-marks-rules.ts",
+      "line": 81,
+      "endLine": 85
+    },
+    {
+      "id": "symbol:src/shared/kit-marks-rules.ts#KitMarks",
+      "name": "KitMarks",
+      "kind": "type",
+      "file": "src/shared/kit-marks-rules.ts",
+      "line": 22,
+      "endLine": 22
+    },
+    {
+      "id": "symbol:src/shared/kit-marks-rules.ts#kitMarkStart",
+      "name": "kitMarkStart",
+      "kind": "value",
+      "file": "src/shared/kit-marks-rules.ts",
+      "line": 31,
+      "endLine": 31
+    },
+    {
+      "id": "symbol:src/shared/kit-marks-rules.ts#KitMarkStart",
+      "name": "KitMarkStart",
+      "kind": "type",
+      "file": "src/shared/kit-marks-rules.ts",
+      "line": 20,
+      "endLine": 20
+    },
+    {
+      "id": "symbol:src/shared/kit-marks-rules.ts#kitMarkStartTitle",
+      "name": "kitMarkStartTitle",
+      "kind": "value",
+      "file": "src/shared/kit-marks-rules.ts",
+      "line": 34,
+      "endLine": 35
+    },
+    {
+      "id": "symbol:src/shared/kit-marks-rules.ts#normalizeKitMarks",
+      "name": "normalizeKitMarks",
+      "kind": "value",
+      "file": "src/shared/kit-marks-rules.ts",
+      "line": 49,
+      "endLine": 57
+    },
+    {
+      "id": "symbol:src/shared/kit-marks-rules.ts#recordKitMark",
+      "name": "recordKitMark",
+      "kind": "value",
+      "file": "src/shared/kit-marks-rules.ts",
+      "line": 63,
+      "endLine": 74
+    },
+    {
+      "id": "symbol:src/shared/kit-marks-rules.ts#startsUnmarkedAt",
+      "name": "startsUnmarkedAt",
+      "kind": "value",
+      "file": "src/shared/kit-marks-rules.ts",
+      "line": 77,
+      "endLine": 78
     },
     {
       "id": "symbol:src/shared/lantern-light-rules.ts#LANTERN_MAX_LIT",
@@ -100224,216 +100594,216 @@
       "name": "ACHIEVEMENT_IDS",
       "kind": "value",
       "file": "src/shared/save-data.ts",
-      "line": 111,
-      "endLine": 161
+      "line": 112,
+      "endLine": 162
     },
     {
       "id": "symbol:src/shared/save-data.ts#createAchievementState",
       "name": "createAchievementState",
       "kind": "value",
       "file": "src/shared/save-data.ts",
-      "line": 163,
-      "endLine": 170
+      "line": 164,
+      "endLine": 171
     },
     {
       "id": "symbol:src/shared/save-data.ts#createDefaultSaveData",
       "name": "createDefaultSaveData",
       "kind": "value",
       "file": "src/shared/save-data.ts",
-      "line": 409,
-      "endLine": 421
+      "line": 410,
+      "endLine": 422
     },
     {
       "id": "symbol:src/shared/save-data.ts#DEFAULT_SETTINGS",
       "name": "DEFAULT_SETTINGS",
       "kind": "value",
       "file": "src/shared/save-data.ts",
-      "line": 38,
-      "endLine": 70
+      "line": 39,
+      "endLine": 71
     },
     {
       "id": "symbol:src/shared/save-data.ts#MACHINE_LOCAL_SETTING_KEYS",
       "name": "MACHINE_LOCAL_SETTING_KEYS",
       "kind": "value",
       "file": "src/shared/save-data.ts",
-      "line": 630,
-      "endLine": 630
+      "line": 631,
+      "endLine": 631
     },
     {
       "id": "symbol:src/shared/save-data.ts#MachineLocalSettingKey",
       "name": "MachineLocalSettingKey",
       "kind": "type",
       "file": "src/shared/save-data.ts",
-      "line": 631,
-      "endLine": 631
+      "line": 632,
+      "endLine": 632
     },
     {
       "id": "symbol:src/shared/save-data.ts#MachineLocalSettings",
       "name": "MachineLocalSettings",
       "kind": "type",
       "file": "src/shared/save-data.ts",
-      "line": 632,
-      "endLine": 632
+      "line": 633,
+      "endLine": 633
     },
     {
       "id": "symbol:src/shared/save-data.ts#mergeBestFloorNoPowers",
       "name": "mergeBestFloorNoPowers",
       "kind": "value",
       "file": "src/shared/save-data.ts",
-      "line": 819,
-      "endLine": 830
+      "line": 822,
+      "endLine": 833
     },
     {
       "id": "symbol:src/shared/save-data.ts#mergeChainFloorStats",
       "name": "mergeChainFloorStats",
       "kind": "value",
       "file": "src/shared/save-data.ts",
-      "line": 792,
-      "endLine": 805
+      "line": 795,
+      "endLine": 808
     },
     {
       "id": "symbol:src/shared/save-data.ts#mergeEncoreFromRun",
       "name": "mergeEncoreFromRun",
       "kind": "value",
       "file": "src/shared/save-data.ts",
-      "line": 832,
-      "endLine": 839
+      "line": 835,
+      "endLine": 842
     },
     {
       "id": "symbol:src/shared/save-data.ts#mergeRunsFinished",
       "name": "mergeRunsFinished",
       "kind": "value",
       "file": "src/shared/save-data.ts",
-      "line": 811,
-      "endLine": 817
+      "line": 814,
+      "endLine": 820
     },
     {
       "id": "symbol:src/shared/save-data.ts#normalizeMachineLocalSettings",
       "name": "normalizeMachineLocalSettings",
       "kind": "value",
       "file": "src/shared/save-data.ts",
-      "line": 637,
-      "endLine": 650
+      "line": 638,
+      "endLine": 651
     },
     {
       "id": "symbol:src/shared/save-data.ts#normalizeRunSummary",
       "name": "normalizeRunSummary",
       "kind": "value",
       "file": "src/shared/save-data.ts",
-      "line": 303,
-      "endLine": 407
+      "line": 304,
+      "endLine": 408
     },
     {
       "id": "symbol:src/shared/save-data.ts#normalizeSaveData",
       "name": "normalizeSaveData",
       "kind": "value",
       "file": "src/shared/save-data.ts",
-      "line": 688,
-      "endLine": 768
+      "line": 689,
+      "endLine": 771
     },
     {
       "id": "symbol:src/shared/save-data.ts#normalizeUnknownSaveData",
       "name": "normalizeUnknownSaveData",
       "kind": "value",
       "file": "src/shared/save-data.ts",
-      "line": 599,
-      "endLine": 602
+      "line": 600,
+      "endLine": 603
     },
     {
       "id": "symbol:src/shared/save-data.ts#normalizeUnknownSaveDataOrThrow",
       "name": "normalizeUnknownSaveDataOrThrow",
       "kind": "value",
       "file": "src/shared/save-data.ts",
-      "line": 604,
-      "endLine": 616
+      "line": 605,
+      "endLine": 617
     },
     {
       "id": "symbol:src/shared/save-data.ts#normalizeUnknownSettings",
       "name": "normalizeUnknownSettings",
       "kind": "value",
       "file": "src/shared/save-data.ts",
-      "line": 618,
-      "endLine": 621
+      "line": 619,
+      "endLine": 622
     },
     {
       "id": "symbol:src/shared/save-data.ts#normalizeUnknownSettingsOrThrow",
       "name": "normalizeUnknownSettingsOrThrow",
       "kind": "value",
       "file": "src/shared/save-data.ts",
-      "line": 680,
-      "endLine": 686
+      "line": 681,
+      "endLine": 687
     },
     {
       "id": "symbol:src/shared/save-data.ts#overlayMachineLocalSettings",
       "name": "overlayMachineLocalSettings",
       "kind": "value",
       "file": "src/shared/save-data.ts",
-      "line": 662,
-      "endLine": 668
+      "line": 663,
+      "endLine": 669
     },
     {
       "id": "symbol:src/shared/save-data.ts#RUN_HISTORY_SEED_CAP",
       "name": "RUN_HISTORY_SEED_CAP",
       "kind": "value",
       "file": "src/shared/save-data.ts",
-      "line": 186,
-      "endLine": 186
+      "line": 187,
+      "endLine": 187
     },
     {
       "id": "symbol:src/shared/save-data.ts#saveDataBoundarySchema",
       "name": "saveDataBoundarySchema",
       "kind": "value",
       "file": "src/shared/save-data.ts",
-      "line": 461,
-      "endLine": 479
+      "line": 462,
+      "endLine": 480
     },
     {
       "id": "symbol:src/shared/save-data.ts#SETTINGS_NUMERIC_RANGES",
       "name": "SETTINGS_NUMERIC_RANGES",
       "kind": "value",
       "file": "src/shared/save-data.ts",
-      "line": 102,
-      "endLine": 109
+      "line": 103,
+      "endLine": 110
     },
     {
       "id": "symbol:src/shared/save-data.ts#settingsBoundarySchema",
       "name": "settingsBoundarySchema",
       "kind": "value",
       "file": "src/shared/save-data.ts",
-      "line": 429,
-      "endLine": 457
+      "line": 430,
+      "endLine": 458
     },
     {
       "id": "symbol:src/shared/save-data.ts#splitMachineLocalSettings",
       "name": "splitMachineLocalSettings",
       "kind": "value",
       "file": "src/shared/save-data.ts",
-      "line": 653,
-      "endLine": 656
+      "line": 654,
+      "endLine": 657
     },
     {
       "id": "symbol:src/shared/save-data.ts#SyncedSaveData",
       "name": "SyncedSaveData",
       "kind": "type",
       "file": "src/shared/save-data.ts",
-      "line": 634,
-      "endLine": 634
+      "line": 635,
+      "endLine": 635
     },
     {
       "id": "symbol:src/shared/save-data.ts#withoutMachineLocalSettings",
       "name": "withoutMachineLocalSettings",
       "kind": "value",
       "file": "src/shared/save-data.ts",
-      "line": 671,
-      "endLine": 678
+      "line": 672,
+      "endLine": 679
     },
     {
       "id": "symbol:src/shared/save-field-policy.ts#getSaveFieldPolicies",
       "name": "getSaveFieldPolicies",
       "kind": "value",
       "file": "src/shared/save-field-policy.ts",
-      "line": 221,
-      "endLine": 222
+      "line": 229,
+      "endLine": 230
     },
     {
       "id": "symbol:src/shared/save-field-policy.ts#SAVE_FIELD_POLICY_VERSION",
@@ -100464,8 +100834,8 @@
       "name": "shouldSaveFieldRequireMigration",
       "kind": "value",
       "file": "src/shared/save-field-policy.ts",
-      "line": 224,
-      "endLine": 227
+      "line": 232,
+      "endLine": 235
     },
     {
       "id": "symbol:src/shared/save-location.ts#formatSteamCloudRules",
@@ -109385,11 +109755,11 @@
         },
         {
           "path": "src/renderer/components/ChooseYourPathScreen.tsx",
-          "line": 42
+          "line": 43
         },
         {
           "path": "src/renderer/components/GameOverScreen.tsx",
-          "line": 23
+          "line": 24
         }
       ],
       "tests": [
@@ -109786,7 +110156,7 @@
         },
         {
           "path": "src/shared/save-data.ts",
-          "line": 36
+          "line": 37
         },
         {
           "path": "src/main/persistence.ts",
@@ -110699,7 +111069,7 @@
         },
         {
           "path": "src/renderer/components/ChooseYourPathScreen.tsx",
-          "line": 189
+          "line": 192
         },
         {
           "path": "src/renderer/components/GameScreen.tsx",
@@ -110745,7 +111115,7 @@
         },
         {
           "path": "src/renderer/components/GameOverScreen.tsx",
-          "line": 40
+          "line": 41
         }
       ],
       "tests": [
@@ -110770,6 +111140,47 @@
       "blocks": [],
       "softlockGuards": [
         "dread-never-falls"
+      ]
+    },
+    {
+      "id": "mechanic:progression.kit_marks",
+      "mechanicId": "progression.kit_marks",
+      "label": "Kit marks",
+      "kind": "progression",
+      "role": "felling_the_warden_marks_the_start_the_run_made_at_its_depth_a_goal_per_kit_never_a_power",
+      "evidence": [
+        {
+          "path": "src/shared/kit-marks-rules.ts",
+          "line": 9
+        },
+        {
+          "path": "src/shared/descent-record.ts",
+          "line": 53
+        },
+        {
+          "path": "src/renderer/store/runResolutionController.ts",
+          "line": 5
+        },
+        {
+          "path": "src/renderer/components/ChooseYourPathScreen.tsx",
+          "line": 7
+        }
+      ],
+      "tests": [
+        {
+          "path": "src/shared/kit-marks-rules.test.ts",
+          "line": 8
+        },
+        {
+          "path": "src/shared/test-hall-rooms.test.ts",
+          "line": 1
+        }
+      ],
+      "enables": [],
+      "blocks": [],
+      "softlockGuards": [
+        "a-mark-changes-no-run",
+        "a-mark-only-rises"
       ]
     },
     {
@@ -111532,7 +111943,8 @@
       "id": "state:depth",
       "name": "depth",
       "readBy": [
-        "mechanic:progression.depths"
+        "mechanic:progression.depths",
+        "mechanic:progression.kit_marks"
       ],
       "writtenBy": [
         "mechanic:progression.depths"
@@ -111645,7 +112057,8 @@
       "id": "state:endless",
       "name": "endless",
       "readBy": [
-        "mechanic:hazard.endless_rent"
+        "mechanic:hazard.endless_rent",
+        "mechanic:progression.kit_marks"
       ],
       "writtenBy": []
     },
@@ -112036,6 +112449,16 @@
       ],
       "writtenBy": [
         "mechanic:hazard.keeper"
+      ]
+    },
+    {
+      "id": "state:kitMarks",
+      "name": "kitMarks",
+      "readBy": [
+        "mechanic:progression.kit_marks"
+      ],
+      "writtenBy": [
+        "mechanic:progression.kit_marks"
       ]
     },
     {
@@ -113108,6 +113531,7 @@
       "id": "state:startingKit",
       "name": "startingKit",
       "readBy": [
+        "mechanic:progression.kit_marks",
         "mechanic:progression.run_setup"
       ],
       "writtenBy": [
@@ -113514,7 +113938,8 @@
       "id": "state:wardenOutcome",
       "name": "wardenOutcome",
       "readBy": [
-        "mechanic:hazard.warden"
+        "mechanic:hazard.warden",
+        "mechanic:progression.kit_marks"
       ],
       "writtenBy": [
         "mechanic:hazard.warden"
@@ -114569,6 +114994,13 @@
       "target": "mechanic:feedback.gameplay_hud",
       "kind": "displays",
       "label": "the tier beside the floor, a bar toward the next tier named before it arrives, and the tier reached on the results"
+    },
+    {
+      "id": "displays:mechanic:progression.kit_marks->mechanic:feedback.gameplay_hud:each start’s mark on the setup sheet, and the starts still unmarked in the chase list after a win",
+      "source": "mechanic:progression.kit_marks",
+      "target": "mechanic:feedback.gameplay_hud",
+      "kind": "displays",
+      "label": "each start’s mark on the setup sheet, and the starts still unmarked in the chase list after a win"
     },
     {
       "id": "displays:mechanic:progression.run_flow->file:src/renderer/store/gameplayFeedbackAdapter.ts",
@@ -116012,6 +116444,18 @@
       "id": "exports:src/mechanics/kinship_knot/soak.ts->symbol:src/mechanics/kinship_knot/soak.ts#invariants",
       "source": "file:src/mechanics/kinship_knot/soak.ts",
       "target": "symbol:src/mechanics/kinship_knot/soak.ts#invariants",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/mechanics/kit_marks/hall.ts->symbol:src/mechanics/kit_marks/hall.ts#rooms",
+      "source": "file:src/mechanics/kit_marks/hall.ts",
+      "target": "symbol:src/mechanics/kit_marks/hall.ts#rooms",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/mechanics/kit_marks/mechanic.ts->symbol:src/mechanics/kit_marks/mechanic.ts#default",
+      "source": "file:src/mechanics/kit_marks/mechanic.ts",
+      "target": "symbol:src/mechanics/kit_marks/mechanic.ts#default",
       "kind": "exports"
     },
     {
@@ -134933,6 +135377,12 @@
       "kind": "exports"
     },
     {
+      "id": "exports:src/shared/descent-record.ts->symbol:src/shared/descent-record.ts#runFelledWarden",
+      "source": "file:src/shared/descent-record.ts",
+      "target": "symbol:src/shared/descent-record.ts#runFelledWarden",
+      "kind": "exports"
+    },
+    {
       "id": "exports:src/shared/descent-run-summary.ts->symbol:src/shared/descent-run-summary.ts#DescentRunSummary",
       "source": "file:src/shared/descent-run-summary.ts",
       "target": "symbol:src/shared/descent-run-summary.ts#DescentRunSummary",
@@ -135656,6 +136106,42 @@
       "id": "exports:src/shared/elemental-loot-rules.ts->symbol:src/shared/elemental-loot-rules.ts#usesElementalLoot",
       "source": "file:src/shared/elemental-loot-rules.ts",
       "target": "symbol:src/shared/elemental-loot-rules.ts#usesElementalLoot",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/endgame-chase.ts->symbol:src/shared/endgame-chase.ts#CHASE_FEATS_NAMED",
+      "source": "file:src/shared/endgame-chase.ts",
+      "target": "symbol:src/shared/endgame-chase.ts#CHASE_FEATS_NAMED",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/endgame-chase.ts->symbol:src/shared/endgame-chase.ts#EndgameChaseRow",
+      "source": "file:src/shared/endgame-chase.ts",
+      "target": "symbol:src/shared/endgame-chase.ts#EndgameChaseRow",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/endgame-chase.ts->symbol:src/shared/endgame-chase.ts#endgameChaseRows",
+      "source": "file:src/shared/endgame-chase.ts",
+      "target": "symbol:src/shared/endgame-chase.ts#endgameChaseRows",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/endgame-chase.ts->symbol:src/shared/endgame-chase.ts#showsEndgameChase",
+      "source": "file:src/shared/endgame-chase.ts",
+      "target": "symbol:src/shared/endgame-chase.ts#showsEndgameChase",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/endgame-chase.ts->symbol:src/shared/endgame-chase.ts#WARDEN_EPILOGUES",
+      "source": "file:src/shared/endgame-chase.ts",
+      "target": "symbol:src/shared/endgame-chase.ts#WARDEN_EPILOGUES",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/endgame-chase.ts->symbol:src/shared/endgame-chase.ts#wardenEpilogue",
+      "source": "file:src/shared/endgame-chase.ts",
+      "target": "symbol:src/shared/endgame-chase.ts#wardenEpilogue",
       "kind": "exports"
     },
     {
@@ -138284,6 +138770,78 @@
       "id": "exports:src/shared/key-bindings.ts->symbol:src/shared/key-bindings.ts#toolSlotForCode",
       "source": "file:src/shared/key-bindings.ts",
       "target": "symbol:src/shared/key-bindings.ts#toolSlotForCode",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/kit-marks-rules.ts->symbol:src/shared/kit-marks-rules.ts#KIT_MARK_PLAIN",
+      "source": "file:src/shared/kit-marks-rules.ts",
+      "target": "symbol:src/shared/kit-marks-rules.ts#KIT_MARK_PLAIN",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/kit-marks-rules.ts->symbol:src/shared/kit-marks-rules.ts#KIT_MARK_STARTS",
+      "source": "file:src/shared/kit-marks-rules.ts",
+      "target": "symbol:src/shared/kit-marks-rules.ts#KIT_MARK_STARTS",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/kit-marks-rules.ts->symbol:src/shared/kit-marks-rules.ts#kitMarkDepth",
+      "source": "file:src/shared/kit-marks-rules.ts",
+      "target": "symbol:src/shared/kit-marks-rules.ts#kitMarkDepth",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/kit-marks-rules.ts->symbol:src/shared/kit-marks-rules.ts#kitMarkFromRun",
+      "source": "file:src/shared/kit-marks-rules.ts",
+      "target": "symbol:src/shared/kit-marks-rules.ts#kitMarkFromRun",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/kit-marks-rules.ts->symbol:src/shared/kit-marks-rules.ts#kitMarkLine",
+      "source": "file:src/shared/kit-marks-rules.ts",
+      "target": "symbol:src/shared/kit-marks-rules.ts#kitMarkLine",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/kit-marks-rules.ts->symbol:src/shared/kit-marks-rules.ts#KitMarks",
+      "source": "file:src/shared/kit-marks-rules.ts",
+      "target": "symbol:src/shared/kit-marks-rules.ts#KitMarks",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/kit-marks-rules.ts->symbol:src/shared/kit-marks-rules.ts#kitMarkStart",
+      "source": "file:src/shared/kit-marks-rules.ts",
+      "target": "symbol:src/shared/kit-marks-rules.ts#kitMarkStart",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/kit-marks-rules.ts->symbol:src/shared/kit-marks-rules.ts#KitMarkStart",
+      "source": "file:src/shared/kit-marks-rules.ts",
+      "target": "symbol:src/shared/kit-marks-rules.ts#KitMarkStart",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/kit-marks-rules.ts->symbol:src/shared/kit-marks-rules.ts#kitMarkStartTitle",
+      "source": "file:src/shared/kit-marks-rules.ts",
+      "target": "symbol:src/shared/kit-marks-rules.ts#kitMarkStartTitle",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/kit-marks-rules.ts->symbol:src/shared/kit-marks-rules.ts#normalizeKitMarks",
+      "source": "file:src/shared/kit-marks-rules.ts",
+      "target": "symbol:src/shared/kit-marks-rules.ts#normalizeKitMarks",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/kit-marks-rules.ts->symbol:src/shared/kit-marks-rules.ts#recordKitMark",
+      "source": "file:src/shared/kit-marks-rules.ts",
+      "target": "symbol:src/shared/kit-marks-rules.ts#recordKitMark",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/kit-marks-rules.ts->symbol:src/shared/kit-marks-rules.ts#startsUnmarkedAt",
+      "source": "file:src/shared/kit-marks-rules.ts",
+      "target": "symbol:src/shared/kit-marks-rules.ts#startsUnmarkedAt",
       "kind": "exports"
     },
     {
@@ -152114,6 +152672,30 @@
       "kind": "implemented_by"
     },
     {
+      "id": "implemented_by:mechanic:progression.kit_marks->file:src/renderer/components/ChooseYourPathScreen.tsx",
+      "source": "mechanic:progression.kit_marks",
+      "target": "file:src/renderer/components/ChooseYourPathScreen.tsx",
+      "kind": "implemented_by"
+    },
+    {
+      "id": "implemented_by:mechanic:progression.kit_marks->file:src/renderer/store/runResolutionController.ts",
+      "source": "mechanic:progression.kit_marks",
+      "target": "file:src/renderer/store/runResolutionController.ts",
+      "kind": "implemented_by"
+    },
+    {
+      "id": "implemented_by:mechanic:progression.kit_marks->file:src/shared/descent-record.ts",
+      "source": "mechanic:progression.kit_marks",
+      "target": "file:src/shared/descent-record.ts",
+      "kind": "implemented_by"
+    },
+    {
+      "id": "implemented_by:mechanic:progression.kit_marks->file:src/shared/kit-marks-rules.ts",
+      "source": "mechanic:progression.kit_marks",
+      "target": "file:src/shared/kit-marks-rules.ts",
+      "kind": "implemented_by"
+    },
+    {
       "id": "implemented_by:mechanic:progression.run_flow->file:src/renderer/store/levelCompleteSurfaceState.ts",
       "source": "mechanic:progression.run_flow",
       "target": "file:src/renderer/store/levelCompleteSurfaceState.ts",
@@ -153740,6 +154322,12 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/mechanics/hall-index.ts->src/mechanics/kit_marks/hall.ts",
+      "source": "file:src/mechanics/hall-index.ts",
+      "target": "file:src/mechanics/kit_marks/hall.ts",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/mechanics/hall-index.ts->src/mechanics/lantern_light/hall.ts",
       "source": "file:src/mechanics/hall-index.ts",
       "target": "file:src/mechanics/lantern_light/hall.ts",
@@ -154286,6 +154874,12 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/mechanics/index.ts->src/mechanics/kit_marks/mechanic.ts",
+      "source": "file:src/mechanics/index.ts",
+      "target": "file:src/mechanics/kit_marks/mechanic.ts",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/mechanics/index.ts->src/mechanics/lantern_light/mechanic.ts",
       "source": "file:src/mechanics/index.ts",
       "target": "file:src/mechanics/lantern_light/mechanic.ts",
@@ -154757,6 +155351,48 @@
       "id": "imports:src/mechanics/kinship_knot/soak.ts->src/shared/run-soak.ts",
       "source": "file:src/mechanics/kinship_knot/soak.ts",
       "target": "file:src/shared/run-soak.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/mechanics/kit_marks/hall.ts->src/shared/contracts.ts",
+      "source": "file:src/mechanics/kit_marks/hall.ts",
+      "target": "file:src/shared/contracts.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/mechanics/kit_marks/hall.ts->src/shared/kit-marks-rules.ts",
+      "source": "file:src/mechanics/kit_marks/hall.ts",
+      "target": "file:src/shared/kit-marks-rules.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/mechanics/kit_marks/hall.ts->src/shared/save-data.ts",
+      "source": "file:src/mechanics/kit_marks/hall.ts",
+      "target": "file:src/shared/save-data.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/mechanics/kit_marks/hall.ts->src/shared/test-hall-kit.ts",
+      "source": "file:src/mechanics/kit_marks/hall.ts",
+      "target": "file:src/shared/test-hall-kit.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/mechanics/kit_marks/hall.ts->src/shared/test-hall-rooms.ts",
+      "source": "file:src/mechanics/kit_marks/hall.ts",
+      "target": "file:src/shared/test-hall-rooms.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/mechanics/kit_marks/mechanic.ts->src/mechanics/define.ts",
+      "source": "file:src/mechanics/kit_marks/mechanic.ts",
+      "target": "file:src/mechanics/define.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/mechanics/kit_marks/mechanic.ts->src/shared/i18n.ts",
+      "source": "file:src/mechanics/kit_marks/mechanic.ts",
+      "target": "file:src/shared/i18n.ts",
       "kind": "imports"
     },
     {
@@ -158906,6 +159542,12 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/renderer/components/ChooseYourPathScreen.tsx->src/shared/kit-marks-rules.ts",
+      "source": "file:src/renderer/components/ChooseYourPathScreen.tsx",
+      "target": "file:src/shared/kit-marks-rules.ts",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/renderer/components/ChooseYourPathScreen.tsx->src/shared/pass-and-play-rules.ts",
       "source": "file:src/renderer/components/ChooseYourPathScreen.tsx",
       "target": "file:src/shared/pass-and-play-rules.ts",
@@ -160673,6 +161315,12 @@
       "id": "imports:src/renderer/components/GameOverScreen.tsx->src/shared/dread-rules.ts",
       "source": "file:src/renderer/components/GameOverScreen.tsx",
       "target": "file:src/shared/dread-rules.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/GameOverScreen.tsx->src/shared/endgame-chase.ts",
+      "source": "file:src/renderer/components/GameOverScreen.tsx",
+      "target": "file:src/shared/endgame-chase.ts",
       "kind": "imports"
     },
     {
@@ -173192,6 +173840,12 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/renderer/store/runResolutionController.ts->src/shared/kit-marks-rules.ts",
+      "source": "file:src/renderer/store/runResolutionController.ts",
+      "target": "file:src/shared/kit-marks-rules.ts",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/renderer/store/runResolutionController.ts->src/shared/pass-and-play-rules.ts",
       "source": "file:src/renderer/store/runResolutionController.ts",
       "target": "file:src/shared/pass-and-play-rules.ts",
@@ -178442,6 +179096,12 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/shared/descent-run-summary.ts->src/shared/descent-record.ts",
+      "source": "file:src/shared/descent-run-summary.ts",
+      "target": "file:src/shared/descent-record.ts",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/shared/descent-run-summary.ts->src/shared/dread-rules.ts",
       "source": "file:src/shared/descent-run-summary.ts",
       "target": "file:src/shared/dread-rules.ts",
@@ -179231,6 +179891,108 @@
       "id": "imports:src/shared/elemental-loot-rules.ts->src/shared/tile-suit-rules.ts",
       "source": "file:src/shared/elemental-loot-rules.ts",
       "target": "file:src/shared/tile-suit-rules.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/endgame-chase.test.ts->src/shared/contracts.ts",
+      "source": "file:src/shared/endgame-chase.test.ts",
+      "target": "file:src/shared/contracts.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/endgame-chase.test.ts->src/shared/depth-rules.ts",
+      "source": "file:src/shared/endgame-chase.test.ts",
+      "target": "file:src/shared/depth-rules.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/endgame-chase.test.ts->src/shared/descent-length-rules.ts",
+      "source": "file:src/shared/endgame-chase.test.ts",
+      "target": "file:src/shared/descent-length-rules.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/endgame-chase.test.ts->src/shared/descent-pace-rules.ts",
+      "source": "file:src/shared/endgame-chase.test.ts",
+      "target": "file:src/shared/descent-pace-rules.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/endgame-chase.test.ts->src/shared/descent-record.ts",
+      "source": "file:src/shared/endgame-chase.test.ts",
+      "target": "file:src/shared/descent-record.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/endgame-chase.test.ts->src/shared/endgame-chase.ts",
+      "source": "file:src/shared/endgame-chase.test.ts",
+      "target": "file:src/shared/endgame-chase.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/endgame-chase.test.ts->src/shared/feat-unlocks.ts",
+      "source": "file:src/shared/endgame-chase.test.ts",
+      "target": "file:src/shared/feat-unlocks.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/endgame-chase.test.ts->src/shared/game.ts",
+      "source": "file:src/shared/endgame-chase.test.ts",
+      "target": "file:src/shared/game.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/endgame-chase.test.ts->src/shared/kit-marks-rules.ts",
+      "source": "file:src/shared/endgame-chase.test.ts",
+      "target": "file:src/shared/kit-marks-rules.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/endgame-chase.test.ts->src/shared/save-data.ts",
+      "source": "file:src/shared/endgame-chase.test.ts",
+      "target": "file:src/shared/save-data.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/endgame-chase.ts->src/shared/contracts.ts",
+      "source": "file:src/shared/endgame-chase.ts",
+      "target": "file:src/shared/contracts.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/endgame-chase.ts->src/shared/depth-rules.ts",
+      "source": "file:src/shared/endgame-chase.ts",
+      "target": "file:src/shared/depth-rules.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/endgame-chase.ts->src/shared/descent-length-rules.ts",
+      "source": "file:src/shared/endgame-chase.ts",
+      "target": "file:src/shared/descent-length-rules.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/endgame-chase.ts->src/shared/descent-record.ts",
+      "source": "file:src/shared/endgame-chase.ts",
+      "target": "file:src/shared/descent-record.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/endgame-chase.ts->src/shared/feat-unlocks.ts",
+      "source": "file:src/shared/endgame-chase.ts",
+      "target": "file:src/shared/feat-unlocks.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/endgame-chase.ts->src/shared/i18n.ts",
+      "source": "file:src/shared/endgame-chase.ts",
+      "target": "file:src/shared/i18n.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/endgame-chase.ts->src/shared/kit-marks-rules.ts",
+      "source": "file:src/shared/endgame-chase.ts",
+      "target": "file:src/shared/kit-marks-rules.ts",
       "kind": "imports"
     },
     {
@@ -181607,6 +182369,84 @@
       "id": "imports:src/shared/key-bindings.test.ts->src/shared/save-data.ts",
       "source": "file:src/shared/key-bindings.test.ts",
       "target": "file:src/shared/save-data.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/kit-marks-rules.test.ts->src/shared/contracts.ts",
+      "source": "file:src/shared/kit-marks-rules.test.ts",
+      "target": "file:src/shared/contracts.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/kit-marks-rules.test.ts->src/shared/depth-rules.ts",
+      "source": "file:src/shared/kit-marks-rules.test.ts",
+      "target": "file:src/shared/depth-rules.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/kit-marks-rules.test.ts->src/shared/descent-pace-rules.ts",
+      "source": "file:src/shared/kit-marks-rules.test.ts",
+      "target": "file:src/shared/descent-pace-rules.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/kit-marks-rules.test.ts->src/shared/game.ts",
+      "source": "file:src/shared/kit-marks-rules.test.ts",
+      "target": "file:src/shared/game.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/kit-marks-rules.test.ts->src/shared/kit-marks-rules.ts",
+      "source": "file:src/shared/kit-marks-rules.test.ts",
+      "target": "file:src/shared/kit-marks-rules.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/kit-marks-rules.test.ts->src/shared/save-data.ts",
+      "source": "file:src/shared/kit-marks-rules.test.ts",
+      "target": "file:src/shared/save-data.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/kit-marks-rules.test.ts->src/shared/starting-kit-rules.ts",
+      "source": "file:src/shared/kit-marks-rules.test.ts",
+      "target": "file:src/shared/starting-kit-rules.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/kit-marks-rules.ts->src/shared/contracts.ts",
+      "source": "file:src/shared/kit-marks-rules.ts",
+      "target": "file:src/shared/contracts.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/kit-marks-rules.ts->src/shared/depth-rules.ts",
+      "source": "file:src/shared/kit-marks-rules.ts",
+      "target": "file:src/shared/depth-rules.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/kit-marks-rules.ts->src/shared/descent-record.ts",
+      "source": "file:src/shared/kit-marks-rules.ts",
+      "target": "file:src/shared/descent-record.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/kit-marks-rules.ts->src/shared/i18n.ts",
+      "source": "file:src/shared/kit-marks-rules.ts",
+      "target": "file:src/shared/i18n.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/kit-marks-rules.ts->src/shared/run-number-guards.ts",
+      "source": "file:src/shared/kit-marks-rules.ts",
+      "target": "file:src/shared/run-number-guards.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/kit-marks-rules.ts->src/shared/starting-kit-rules.ts",
+      "source": "file:src/shared/kit-marks-rules.ts",
+      "target": "file:src/shared/starting-kit-rules.ts",
       "kind": "imports"
     },
     {
@@ -188147,6 +188987,12 @@
       "id": "imports:src/shared/save-data.ts->src/shared/key-bindings.ts",
       "source": "file:src/shared/save-data.ts",
       "target": "file:src/shared/key-bindings.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/save-data.ts->src/shared/kit-marks-rules.ts",
+      "source": "file:src/shared/save-data.ts",
+      "target": "file:src/shared/kit-marks-rules.ts",
       "kind": "imports"
     },
     {
@@ -195228,6 +196074,36 @@
       "kind": "reads"
     },
     {
+      "id": "reads:mechanic:progression.kit_marks->state:depth",
+      "source": "mechanic:progression.kit_marks",
+      "target": "state:depth",
+      "kind": "reads"
+    },
+    {
+      "id": "reads:mechanic:progression.kit_marks->state:endless",
+      "source": "mechanic:progression.kit_marks",
+      "target": "state:endless",
+      "kind": "reads"
+    },
+    {
+      "id": "reads:mechanic:progression.kit_marks->state:kitMarks",
+      "source": "mechanic:progression.kit_marks",
+      "target": "state:kitMarks",
+      "kind": "reads"
+    },
+    {
+      "id": "reads:mechanic:progression.kit_marks->state:startingKit",
+      "source": "mechanic:progression.kit_marks",
+      "target": "state:startingKit",
+      "kind": "reads"
+    },
+    {
+      "id": "reads:mechanic:progression.kit_marks->state:wardenOutcome",
+      "source": "mechanic:progression.kit_marks",
+      "target": "state:wardenOutcome",
+      "kind": "reads"
+    },
+    {
       "id": "reads:mechanic:progression.run_flow->state:lastLevelResult",
       "source": "mechanic:progression.run_flow",
       "target": "state:lastLevelResult",
@@ -197227,6 +198103,18 @@
     {
       "id": "tested_by:mechanic:progression.dread->file:src/shared/test-hall-rooms.test.ts",
       "source": "mechanic:progression.dread",
+      "target": "file:src/shared/test-hall-rooms.test.ts",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:mechanic:progression.kit_marks->file:src/shared/kit-marks-rules.test.ts",
+      "source": "mechanic:progression.kit_marks",
+      "target": "file:src/shared/kit-marks-rules.test.ts",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:mechanic:progression.kit_marks->file:src/shared/test-hall-rooms.test.ts",
+      "source": "mechanic:progression.kit_marks",
       "target": "file:src/shared/test-hall-rooms.test.ts",
       "kind": "tested_by"
     },
@@ -202922,6 +203810,12 @@
       "kind": "tested_by"
     },
     {
+      "id": "tested_by:src/shared/contracts.ts->file:src/shared/endgame-chase.test.ts",
+      "source": "file:src/shared/contracts.ts",
+      "target": "file:src/shared/endgame-chase.test.ts",
+      "kind": "tested_by"
+    },
+    {
       "id": "tested_by:src/shared/contracts.ts->file:src/shared/endless-rent-rules.test.ts",
       "source": "file:src/shared/contracts.ts",
       "target": "file:src/shared/endless-rent-rules.test.ts",
@@ -203069,6 +203963,12 @@
       "id": "tested_by:src/shared/contracts.ts->file:src/shared/keeper-rules.test.ts",
       "source": "file:src/shared/contracts.ts",
       "target": "file:src/shared/keeper-rules.test.ts",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:src/shared/contracts.ts->file:src/shared/kit-marks-rules.test.ts",
+      "source": "file:src/shared/contracts.ts",
+      "target": "file:src/shared/kit-marks-rules.test.ts",
       "kind": "tested_by"
     },
     {
@@ -203810,6 +204710,18 @@
       "kind": "tested_by"
     },
     {
+      "id": "tested_by:src/shared/depth-rules.ts->file:src/shared/endgame-chase.test.ts",
+      "source": "file:src/shared/depth-rules.ts",
+      "target": "file:src/shared/endgame-chase.test.ts",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:src/shared/depth-rules.ts->file:src/shared/kit-marks-rules.test.ts",
+      "source": "file:src/shared/depth-rules.ts",
+      "target": "file:src/shared/kit-marks-rules.test.ts",
+      "kind": "tested_by"
+    },
+    {
       "id": "tested_by:src/shared/depth-rules.ts->file:src/shared/starting-kit-rules.test.ts",
       "source": "file:src/shared/depth-rules.ts",
       "target": "file:src/shared/starting-kit-rules.test.ts",
@@ -203873,6 +204785,12 @@
       "id": "tested_by:src/shared/descent-length-rules.ts->file:src/shared/descent-run-summary.test.ts",
       "source": "file:src/shared/descent-length-rules.ts",
       "target": "file:src/shared/descent-run-summary.test.ts",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:src/shared/descent-length-rules.ts->file:src/shared/endgame-chase.test.ts",
+      "source": "file:src/shared/descent-length-rules.ts",
+      "target": "file:src/shared/endgame-chase.test.ts",
       "kind": "tested_by"
     },
     {
@@ -204002,6 +204920,18 @@
       "kind": "tested_by"
     },
     {
+      "id": "tested_by:src/shared/descent-pace-rules.ts->file:src/shared/endgame-chase.test.ts",
+      "source": "file:src/shared/descent-pace-rules.ts",
+      "target": "file:src/shared/endgame-chase.test.ts",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:src/shared/descent-pace-rules.ts->file:src/shared/kit-marks-rules.test.ts",
+      "source": "file:src/shared/descent-pace-rules.ts",
+      "target": "file:src/shared/kit-marks-rules.test.ts",
+      "kind": "tested_by"
+    },
+    {
       "id": "tested_by:src/shared/descent-record.ts->file:src/shared/depth-rules.test.ts",
       "source": "file:src/shared/descent-record.ts",
       "target": "file:src/shared/depth-rules.test.ts",
@@ -204017,6 +204947,12 @@
       "id": "tested_by:src/shared/descent-record.ts->file:src/shared/descent-run-summary.test.ts",
       "source": "file:src/shared/descent-record.ts",
       "target": "file:src/shared/descent-run-summary.test.ts",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:src/shared/descent-record.ts->file:src/shared/endgame-chase.test.ts",
+      "source": "file:src/shared/descent-record.ts",
+      "target": "file:src/shared/endgame-chase.test.ts",
       "kind": "tested_by"
     },
     {
@@ -204224,6 +205160,12 @@
       "kind": "tested_by"
     },
     {
+      "id": "tested_by:src/shared/endgame-chase.ts->file:src/shared/endgame-chase.test.ts",
+      "source": "file:src/shared/endgame-chase.ts",
+      "target": "file:src/shared/endgame-chase.test.ts",
+      "kind": "tested_by"
+    },
+    {
       "id": "tested_by:src/shared/endless-rent-rules.ts->file:src/shared/endless-rent-rules.test.ts",
       "source": "file:src/shared/endless-rent-rules.ts",
       "target": "file:src/shared/endless-rent-rules.test.ts",
@@ -204233,6 +205175,12 @@
       "id": "tested_by:src/shared/endless-rent-rules.ts->file:src/shared/run-death-cause.test.ts",
       "source": "file:src/shared/endless-rent-rules.ts",
       "target": "file:src/shared/run-death-cause.test.ts",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:src/shared/feat-unlocks.ts->file:src/shared/endgame-chase.test.ts",
+      "source": "file:src/shared/feat-unlocks.ts",
+      "target": "file:src/shared/endgame-chase.test.ts",
       "kind": "tested_by"
     },
     {
@@ -205274,6 +206222,12 @@
       "kind": "tested_by"
     },
     {
+      "id": "tested_by:src/shared/game.ts->file:src/shared/endgame-chase.test.ts",
+      "source": "file:src/shared/game.ts",
+      "target": "file:src/shared/endgame-chase.test.ts",
+      "kind": "tested_by"
+    },
+    {
       "id": "tested_by:src/shared/game.ts->file:src/shared/endless-rent-rules.test.ts",
       "source": "file:src/shared/game.ts",
       "target": "file:src/shared/endless-rent-rules.test.ts",
@@ -205337,6 +206291,12 @@
       "id": "tested_by:src/shared/game.ts->file:src/shared/keeper-rules.test.ts",
       "source": "file:src/shared/game.ts",
       "target": "file:src/shared/keeper-rules.test.ts",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:src/shared/game.ts->file:src/shared/kit-marks-rules.test.ts",
+      "source": "file:src/shared/game.ts",
+      "target": "file:src/shared/kit-marks-rules.test.ts",
       "kind": "tested_by"
     },
     {
@@ -206027,6 +206987,18 @@
       "id": "tested_by:src/shared/key-bindings.ts->file:src/shared/key-bindings.test.ts",
       "source": "file:src/shared/key-bindings.ts",
       "target": "file:src/shared/key-bindings.test.ts",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:src/shared/kit-marks-rules.ts->file:src/shared/endgame-chase.test.ts",
+      "source": "file:src/shared/kit-marks-rules.ts",
+      "target": "file:src/shared/endgame-chase.test.ts",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:src/shared/kit-marks-rules.ts->file:src/shared/kit-marks-rules.test.ts",
+      "source": "file:src/shared/kit-marks-rules.ts",
+      "target": "file:src/shared/kit-marks-rules.test.ts",
       "kind": "tested_by"
     },
     {
@@ -208628,6 +209600,12 @@
       "kind": "tested_by"
     },
     {
+      "id": "tested_by:src/shared/save-data.ts->file:src/shared/endgame-chase.test.ts",
+      "source": "file:src/shared/save-data.ts",
+      "target": "file:src/shared/endgame-chase.test.ts",
+      "kind": "tested_by"
+    },
+    {
       "id": "tested_by:src/shared/save-data.ts->file:src/shared/feat-unlocks.test.ts",
       "source": "file:src/shared/save-data.ts",
       "target": "file:src/shared/feat-unlocks.test.ts",
@@ -208655,6 +209633,12 @@
       "id": "tested_by:src/shared/save-data.ts->file:src/shared/key-bindings.test.ts",
       "source": "file:src/shared/save-data.ts",
       "target": "file:src/shared/key-bindings.test.ts",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:src/shared/save-data.ts->file:src/shared/kit-marks-rules.test.ts",
+      "source": "file:src/shared/save-data.ts",
+      "target": "file:src/shared/kit-marks-rules.test.ts",
       "kind": "tested_by"
     },
     {
@@ -209051,6 +210035,12 @@
       "id": "tested_by:src/shared/starting-kit-rules.ts->file:src/shared/content-lock.test.ts",
       "source": "file:src/shared/starting-kit-rules.ts",
       "target": "file:src/shared/content-lock.test.ts",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:src/shared/starting-kit-rules.ts->file:src/shared/kit-marks-rules.test.ts",
+      "source": "file:src/shared/starting-kit-rules.ts",
+      "target": "file:src/shared/kit-marks-rules.test.ts",
       "kind": "tested_by"
     },
     {
@@ -210431,6 +211421,13 @@
       "target": "mechanic:core.gameplay_commands",
       "kind": "triggers",
       "label": "matched Score Glint command"
+    },
+    {
+      "id": "triggers:mechanic:hazard.warden->mechanic:progression.kit_marks:the Warden felled (the win, or Endless gone on from it) marks the run’s start at its Depth",
+      "source": "mechanic:hazard.warden",
+      "target": "mechanic:progression.kit_marks",
+      "kind": "triggers",
+      "label": "the Warden felled (the win, or Endless gone on from it) marks the run’s start at its Depth"
     },
     {
       "id": "triggers:mechanic:inventory.still_bell_charge->mechanic:board.realm_weather:the held cards go free, and the realm answers with one strike",
@@ -212560,6 +213557,12 @@
       "id": "writes:mechanic:progression.dread->state:dreadWildFloors",
       "source": "mechanic:progression.dread",
       "target": "state:dreadWildFloors",
+      "kind": "writes"
+    },
+    {
+      "id": "writes:mechanic:progression.kit_marks->state:kitMarks",
+      "source": "mechanic:progression.kit_marks",
+      "target": "state:kitMarks",
       "kind": "writes"
     },
     {
