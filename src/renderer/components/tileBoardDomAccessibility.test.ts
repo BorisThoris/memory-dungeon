@@ -369,6 +369,14 @@ describe('tile board DOM accessibility helpers', () => {
         expect(moveFocusInGrid(blockedBoard, 'b1', 'right', true, false)).toBe('b2');
     });
 
+    it('passes over the missing cells of an odd last row instead of throwing', () => {
+        // Three cards on a 2x2 grid: down from the top right has no card under it.
+        const oddBoard: BoardState = { ...board, tiles: [board.tiles[0]!, board.tiles[1]!, board.tiles[2]!] };
+        const topRight = oddBoard.tiles[1]!.id;
+        expect(() => moveFocusInGrid(oddBoard, topRight, 'down', true, false)).not.toThrow();
+        expect(moveFocusInGrid(oddBoard, topRight, 'down', true, false)).toBe(oddBoard.tiles[2]!.id);
+    });
+
     it('reaches a card with no playable neighbour in its row or column', () => {
         const wide: BoardState = {
             ...board,
