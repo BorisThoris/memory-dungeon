@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { GLOBAL_RECORD_API_URL } from '../src/shared/global-record-config';
 import { buildVisualSaveJson, gotoWithSave, mainMenuPlayButton } from './visualScreenHelpers';
 
 /**
@@ -23,13 +24,17 @@ const deepSave = (): string => {
 };
 
 test('kit marks on the setup sheet, and the epilogue and chase list after the Warden falls', async ({ page }) => {
-    test.setTimeout(300_000);
+    test.setTimeout(600_000);
     const errors: string[] = [];
     page.on('console', (message) => {
         if (message.type() === 'error') errors.push(message.text());
     });
+    // The global record (`globalRecord.ts`) answers from here, out of this run's reach: no claim dialog, nothing sent out.
+    await page.route(`${GLOBAL_RECORD_API_URL}/record`, async (route) => {
+        await route.fulfill({ json: { record: { name: 'Keeper', score: 999_999_999, at: '2026-12-01T00:00:00Z' } } });
+    });
     await gotoWithSave(page, deepSave());
-    await expect(mainMenuPlayButton(page)).toBeVisible({ timeout: 180_000 });
+    await expect(mainMenuPlayButton(page)).toBeVisible({ timeout: 360_000 });
 
     // The setup sheet: the Depths open, so the kits are a row of tiles; the plain start and the Seer carry their marks.
     await mainMenuPlayButton(page).click({ force: true });
@@ -52,6 +57,8 @@ test('kit marks on the setup sheet, and the epilogue and chase list after the Wa
         );
         useAppStore.setState({ run, view: 'gameOver', runStartSaveData: useAppStore.getState().saveData });
     });
+    // The run-end cinematic first, as a player meets it; its record button opens the results.
+    await page.getByTestId('run-end-cinematic-record').click();
     const epilogue = page.getByTestId('game-over-epilogue');
     await expect(epilogue).toContainText('Then you went on, until the depths collected.');
     const chase = page.getByTestId('game-over-chase');

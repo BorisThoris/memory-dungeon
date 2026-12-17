@@ -470,6 +470,21 @@ const GameOverScreen = ({ run }: GameOverScreenProps) => {
                                     : gameOverScreenCopy.personalBestMatched}
                             </p>
                         )}
+                        {/* What waits below (`endgame-chase.ts`): in the panel a player reads, not behind Run details. */}
+                        {chaseRows.length > 0 ? (
+                            <section aria-label={tr.s('What waits below')} className={styles.chase} data-testid="game-over-chase">
+                                <span className={styles.panelKicker}>{tr.s('What waits below')}</span>
+                                <div className={styles.nextRunGrid}>
+                                    {chaseRows.map((row) => (
+                                        <div className={styles.nextRunCard} data-chase-row={row.id} key={row.id}>
+                                            <strong>{row.title}</strong>
+                                            <span>{row.value}</span>
+                                            <p>{row.detail}</p>
+                                        </div>
+                                    ))}
+                                </div>
+                            </section>
+                        ) : null}
 
                     </Panel>
 
@@ -543,20 +558,6 @@ const GameOverScreen = ({ run }: GameOverScreenProps) => {
                               * mode the buttons already offer, "Build recap" restated the mutator
                               * chips above, and "Local share" printed an export string.
                               */}
-                            {chaseRows.length > 0 ? (
-                                <section aria-label={tr.s('What waits below')} className={styles.chase} data-testid="game-over-chase">
-                                    <span className={styles.panelKicker}>{tr.s('What waits below')}</span>
-                                    <div className={styles.nextRunGrid}>
-                                        {chaseRows.map((row) => (
-                                            <div className={styles.nextRunCard} data-chase-row={row.id} key={row.id}>
-                                                <strong>{row.title}</strong>
-                                                <span>{row.value}</span>
-                                                <p>{row.detail}</p>
-                                            </div>
-                                        ))}
-                                    </div>
-                                </section>
-                            ) : null}
                             <div className={styles.nextRunGrid} data-testid="game-over-next-run-loop">
                                 {nextRunRows
                                     .filter((row) => row.id === 'chain_target' || row.id === 'next_goal')
