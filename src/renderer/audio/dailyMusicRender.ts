@@ -1,4 +1,5 @@
 import type { DailyMusicNote, DailyMusicPiece, DailyMusicTimbre, DailyMusicVoice } from '../../shared/daily-music-composer';
+import { DAILY_MUSIC_SAMPLE_RATE as SAMPLE_RATE, finishDailyLoop, type DailyLoopTake } from './dailyMusicFinish';
 
 /**
  * The day's piece made sound (`daily-music-composer.ts` writes it). Rendered once, offline, into a
@@ -21,10 +22,7 @@ import type { DailyMusicNote, DailyMusicPiece, DailyMusicTimbre, DailyMusicVoice
  * back onto the head, so the end flows into the start the way the bars do.
  */
 
-const SAMPLE_RATE = 32_000;
 const TAIL_SECONDS = 2.5;
-/** The level the realm loops were matched to (-19.3 LUFS, `AGENTS.md`); RMS stands in for it here. */
-const TARGET_RMS_DB = -20;
 
 const midiHz = (pitch: number): number => 440 * 2 ** ((pitch - 69) / 12);
 
@@ -193,104 +191,59 @@ const makeNoise = (ctx: BaseAudioContext): AudioBuffer => {
 /** Seconds one loop of the piece lasts. */
 export const dailyPieceSeconds = (piece: DailyMusicPiece): number => (piece.loopBeats * 60) / piece.bpm;
 
-/** Fold the rendered tail back onto the head, so the loop's last releases ring into its first bar. */
-export const foldLoop = (data: Float32Array, loopSamples: number): Float32Array => {
-    const out = new Float32Array(loopSamples);
-    for (let i = 0; i < data.length; i += 1) out[i % loopSamples]! += data[i]!;
-    return out;
-};
-
-/**
- * A Schroeder room - four combs in parallel, two all-passes in series - run over the loop twice,
- * keeping the second pass, so the room's decay from the end of the loop is already ringing at its
- * start: the reverb is as seamless as the loop. `spread` offsets the delays for the second channel.
- */
-export const loopReverb = (dry: Float32Array, sampleRate: number, wet: number, spread = 0): Float32Array => {
-    const scale = sampleRate / 44_100;
-    const combs = [1557, 1617, 1491, 1422].map((d) => Math.round((d + spread) * scale));
-    const allpasses = [225, 556].map((d) => Math.round((d + spread) * scale));
-    const feedback = 0.8;
-    const damp = 0.25;
-    const length = dry.length;
-    const combState = combs.map((d) => ({ buffer: new Float32Array(d), index: 0, low: 0 }));
-    const allState = allpasses.map((d) => ({ buffer: new Float32Array(d), index: 0 }));
-    const out = new Float32Array(length);
-    for (let pass = 0; pass < 2; pass += 1) {
-        for (let i = 0; i < length; i += 1) {
-            const input = dry[i]! * 0.015;
-            let sum = 0;
-            for (const comb of combState) {
-                const delayed = comb.buffer[comb.index]!;
-                comb.low = delayed * (1 - damp) + comb.low * damp;
-                comb.buffer[comb.index] = input + comb.low * feedback;
-                comb.index = (comb.index + 1) % comb.buffer.length;
-                sum += delayed;
-            }
-            for (const ap of allState) {
-                const delayed = ap.buffer[ap.index]!;
-                ap.buffer[ap.index] = sum + delayed * 0.5;
-                ap.index = (ap.index + 1) % ap.buffer.length;
-                sum = delayed - sum * 0.5;
-            }
-            if (pass === 1) out[i] = dry[i]! + sum * wet;
-        }
-    }
-    return out;
-};
-
-/** Level the loop to the realm loops' level, never past a safe peak. */
-export const levelLoop = (channels: Float32Array[]): Float32Array[] => {
-    let sumSquares = 0;
-    let peak = 0;
-    let count = 0;
-    for (const data of channels) {
-        for (const sample of data) {
-            sumSquares += sample * sample;
-            peak = Math.max(peak, Math.abs(sample));
-        }
-        count += data.length;
-    }
-    const rms = Math.sqrt(sumSquares / Math.max(1, count));
-    if (rms <= 0) return channels;
-    const gain = Math.min(10 ** (TARGET_RMS_DB / 20) / rms, 0.94 / Math.max(peak, 1e-6));
-    for (const data of channels) for (let i = 0; i < data.length; i += 1) data[i]! *= gain;
-    return channels;
-};
-
-/** 16-bit PCM WAV, the format the music element plays everywhere. */
-export const encodeWav = (channels: readonly Float32Array[], sampleRate: number): Blob => {
-    const frames = channels[0]?.length ?? 0;
-    const bytes = 44 + frames * channels.length * 2;
-    const view = new DataView(new ArrayBuffer(bytes));
-    const text = (offset: number, value: string) => {
-        for (let i = 0; i < value.length; i += 1) view.setUint8(offset + i, value.charCodeAt(i));
-    };
-    text(0, 'RIFF');
-    view.setUint32(4, bytes - 8, true);
-    text(8, 'WAVE');
-    text(12, 'fmt ');
-    view.setUint32(16, 16, true);
-    view.setUint16(20, 1, true);
-    view.setUint16(22, channels.length, true);
-    view.setUint32(24, sampleRate, true);
-    view.setUint32(28, sampleRate * channels.length * 2, true);
-    view.setUint16(32, channels.length * 2, true);
-    view.setUint16(34, 16, true);
-    text(36, 'data');
-    view.setUint32(40, frames * channels.length * 2, true);
-    let offset = 44;
-    for (let i = 0; i < frames; i += 1) {
-        for (const data of channels) {
-            const sample = Math.max(-1, Math.min(1, data[i]!));
-            view.setInt16(offset, sample < 0 ? sample * 0x8000 : sample * 0x7fff, true);
-            offset += 2;
-        }
-    }
-    return new Blob([view.buffer], { type: 'audio/wav' });
-};
-
 /** How wet each realm's room is: the glass and the reed in a bigger hall than the kit. */
 const ROOM_WET: Readonly<Record<DailyMusicTimbre, number>> = { warm: 0.28, glass: 0.42, reed: 0.34, wood: 0.26, electric: 0.22 };
+
+/** A worker that finishes takes (`dailyMusicFinish.worker.ts`), or null where there is none. */
+const startFinishWorker = (): Worker | null => {
+    if (typeof Worker === 'undefined') return null;
+    try {
+        return new Worker(new URL('./dailyMusicFinish.worker.ts', import.meta.url), { type: 'module' });
+    } catch {
+        return null;
+    }
+};
+
+/** A worker that never answers leaves its realm on the recorded loop rather than holding the boot. */
+const FINISH_WORKER_TIMEOUT_MS = 120_000;
+
+/**
+ * Finish a take off the main thread. The room and the levelling run over every sample of both channels:
+ * seconds of script a piece on a phone-class CPU, six pieces while the game boots, so on the RT7 tablet
+ * they were the multi-second frames of the menu and the first floors (`docs/product/PERFORMANCE_STACK_STUDY_2026-12-16.md` §10).
+ * A worker runs the same code; where there is no worker it runs here, as before.
+ */
+const finishOffThread = (take: DailyLoopTake): Promise<Blob> => {
+    const worker = startFinishWorker();
+    if (!worker) return Promise.resolve(finishDailyLoop(take));
+    return new Promise<Blob>((resolve, reject) => {
+        let settled = false;
+        const settle = (finish: () => void): void => {
+            if (settled) return;
+            settled = true;
+            globalThis.clearTimeout(timer);
+            worker.terminate();
+            finish();
+        };
+        const timer = globalThis.setTimeout(() => settle(() => reject(new Error('daily music worker timed out'))), FINISH_WORKER_TIMEOUT_MS);
+        worker.onmessage = (event: MessageEvent<{ wav?: Blob; error?: string }>) => settle(() => {
+            if (event.data.wav) resolve(event.data.wav);
+            else reject(new Error(event.data.error ?? 'daily music worker failed'));
+        });
+        // A worker that cannot start (a blocked script, a missing chunk) finishes the take here instead.
+        worker.onerror = (event) => {
+            event.preventDefault();
+            settle(() => {
+                try {
+                    resolve(finishDailyLoop(take));
+                } catch (error) {
+                    reject(error);
+                }
+            });
+        };
+        worker.postMessage(take);
+    });
+};
 
 /** Render the piece to a seamless, levelled loop, as a WAV blob. */
 export const renderDailyPiece = async (piece: DailyMusicPiece): Promise<Blob> => {
@@ -321,8 +274,10 @@ export const renderDailyPiece = async (piece: DailyMusicPiece): Promise<Blob> =>
     const secondsPerBeat = 60 / piece.bpm;
     piece.notes.forEach((note, index) => scheduleNote(renderer, piece, note, index, secondsPerBeat));
     const rendered = await ctx.startRendering();
-    const loopSamples = Math.round(loopSeconds * SAMPLE_RATE);
-    const wet = ROOM_WET[piece.timbre];
-    const channels = [0, 1].map((channel) => loopReverb(foldLoop(rendered.getChannelData(channel), loopSamples), SAMPLE_RATE, wet, channel * 23));
-    return encodeWav(levelLoop(channels), SAMPLE_RATE);
+    return finishOffThread({
+        left: rendered.getChannelData(0),
+        right: rendered.getChannelData(1),
+        loopSamples: Math.round(loopSeconds * SAMPLE_RATE),
+        wet: ROOM_WET[piece.timbre]
+    });
 };

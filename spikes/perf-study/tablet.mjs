@@ -6,15 +6,24 @@
  *
  * SPIKES=wasm,ts,three (the default) picks the spike's variants, SPIKES= none; GAME_URL is the game build
  * (default http://127.0.0.1:5377), LEVELS its floors.
+ * TRACE=1 also records every shader program and texture upload per phase (shaderTrace.mjs, uploadTrace.mjs;
+ * GAME_DIST names the build's folder, for its source maps); PROFILE=1 records a CPU profile of each board's
+ * mount, idle and cascade, written beside OUT. Every frame over 250 ms is listed with its page time.
  */
 import { writeFileSync } from 'node:fs';
 import { chromium } from 'playwright';
 import { sampleFrames, webglRenderer } from './gpuBrowser.mjs';
+import { bucketProfile } from './profileBuckets.mjs';
+import { installShaderTrace, setShaderPhase, takeShaderTrace } from './shaderTrace.mjs';
+import { installUploadTrace, takeUploadTrace } from './uploadTrace.mjs';
 
 const OUT = process.env.OUT ?? 'tablet.json';
 const MS = Number(process.env.PHASE_MS ?? 5000);
 const SPIKES = (process.env.SPIKES ?? 'wasm,ts,three').split(',').filter(Boolean);
 const GAME_URL = process.env.GAME_URL ?? 'http://127.0.0.1:5377';
+const GAME_DIST = process.env.GAME_DIST ?? 'dist-e2e-perf';
+const TRACE = process.env.TRACE === '1';
+const PROFILE = process.env.PROFILE === '1';
 const browser = await chromium.connectOverCDP('http://127.0.0.1:9333');
 const context = browser.contexts()[0];
 const page = await context.newPage();
@@ -50,15 +59,35 @@ try {
         localStorage.setItem('memory-dungeon.flashing-notice-seen', 'yes');
         sessionStorage.setItem('perf.seeded', '1');
     });
+    if (TRACE) { await installShaderTrace(page); await installUploadTrace(page); }
+    const cdp = PROFILE ? await context.newCDPSession(page) : null;
+    if (cdp) { await cdp.send('Profiler.enable'); await cdp.send('Profiler.setSamplingInterval', { interval: 500 }); }
+    // A CPU profile around one step, kept beside OUT, with its buckets in the row.
+    const profiled = async (row, name, step) => {
+        if (cdp) await cdp.send('Profiler.start');
+        if (TRACE) await setShaderPhase(page, `L${row.level}:${name}`);
+        const value = await step();
+        if (cdp) {
+            const { profile } = await cdp.send('Profiler.stop');
+            writeFileSync(`${OUT.replace(/\.json$/, '')}-L${row.level}-${name}.cpuprofile`, JSON.stringify(profile));
+            row.profiles = { ...row.profiles, [name]: bucketProfile(profile) };
+        }
+        return value;
+    };
     const t0 = Date.now();
     await page.goto(`${GAME_URL}/`, { timeout: 180_000 });
     await page.waitForFunction(() => !!window.__memoryDungeonPerf, null, { timeout: 180_000 });
     result.gameSeamMs = Date.now() - t0;
     for (const level of (process.env.LEVELS ?? '16,103').split(',').map(Number)) {
-        const row = { target: 'game', level, ...(await page.evaluate((l) => window.__memoryDungeonPerf.loadLevel(l), level)) };
-        await page.waitForTimeout(6000);
+        const row = { target: 'game', level };
+        row.mountAt = await page.evaluate(() => Math.round(performance.now()));
+        Object.assign(row, await profiled(row, 'mount', async () => {
+            const built = await page.evaluate((l) => window.__memoryDungeonPerf.loadLevel(l), level);
+            row.mountFrames = await sampleFrames(page, 6000);
+            return built;
+        }));
         row.quality = await page.evaluate(() => window.__memoryDungeonPerf.store.getState().settings.graphicsQuality);
-        row.idle = await sampleFrames(page, MS);
+        row.idle = await profiled(row, 'idle', () => sampleFrames(page, MS));
         await page.evaluate(() => {
             const perf = window.__memoryDungeonPerf; const stats = { turns: 0 };
             window.__perfDriver = { stats, timer: setInterval(() => {
@@ -69,9 +98,14 @@ try {
                 if (!b) return; pressTile(a.id); pressTile(b.id); stats.turns += 1;
             }, 40) };
         });
-        row.cascade = await sampleFrames(page, MS);
+        row.cascade = await profiled(row, 'cascade', () => sampleFrames(page, MS));
         row.turns = await page.evaluate(() => { clearInterval(window.__perfDriver.timer); return window.__perfDriver.stats.turns; });
         row.looks = await page.evaluate(() => window.__memoryDungeonPerf.distantCardLooks?.() ?? null);
+        if (TRACE) {
+            await setShaderPhase(page, `L${level}:after`);
+            row.shaders = await takeShaderTrace(page, GAME_DIST, `L${level}`);
+            row.uploads = await takeUploadTrace(page, GAME_DIST, `L${level}`);
+        }
         console.log(JSON.stringify(row)); result.rows.push(row); save();
     }
 } finally {

@@ -20,12 +20,15 @@ export const webglRenderer = (page) => page.evaluate(() => {
     return ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER);
 });
 
-/** Samples rAF intervals for `ms` and returns p50/p95/p99/max in ms plus the frame count. */
+/**
+ * Samples rAF intervals for `ms` and returns p50/p95/p99/max in ms plus the frame count, and every frame over
+ * 250 ms with the page time it ended at (`long`), to line up with a profile or a trace.
+ */
 export const sampleFrames = (page, ms) => page.evaluate((duration) => new Promise((resolve) => {
-    const deltas = []; let last = performance.now(); const end = last + duration;
-    const tick = (now) => { deltas.push(now - last); last = now; if (now < end) requestAnimationFrame(tick); else {
+    const deltas = []; const long = []; let last = performance.now(); const end = last + duration;
+    const tick = (now) => { deltas.push(now - last); if (now - last > 250) long.push({ at: Math.round(now), ms: Math.round(now - last) }); last = now; if (now < end) requestAnimationFrame(tick); else {
         const s = [...deltas].sort((a, b) => a - b); const q = (p) => s[Math.min(s.length - 1, Math.floor(p * s.length))];
-        resolve({ frames: s.length, p50: +q(.5).toFixed(2), p95: +q(.95).toFixed(2), p99: +q(.99).toFixed(2), max: +s[s.length - 1].toFixed(1), fps: +(1000 * s.length / duration).toFixed(1) });
+        resolve({ frames: s.length, p50: +q(.5).toFixed(2), p95: +q(.95).toFixed(2), p99: +q(.99).toFixed(2), max: +s[s.length - 1].toFixed(1), fps: +(1000 * s.length / duration).toFixed(1), long });
     } };
     requestAnimationFrame(tick);
 }), ms);
