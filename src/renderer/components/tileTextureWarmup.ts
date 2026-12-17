@@ -1,6 +1,11 @@
 import type { Texture } from 'three';
 import type { BoardState, GraphicsQualityPreset, Tile } from '../../shared/contracts';
 import {
+    getCardBackGlowTexture,
+    getCardBackRasterNormalMapTexture,
+    getCardBackSpinTexture,
+    getCardFaceGlowTexture,
+    getCardFaceRasterNormalMapTexture,
     getCardFaceStaticTexture,
     getCardPanelDisplacementTexture,
     getCardPanelNormalTexture,
@@ -44,8 +49,23 @@ const texturesForTile = (tile: Tile, graphicsQuality: GraphicsQualityPreset, fac
         .map((draw) => draw())
         .filter((texture): texture is Texture => texture != null);
 
+/**
+ * What every detailed card draws with, whatever its face: the static face, the panel maps, and the
+ * painted rasters' normal maps and glows. On a board over 48 cards no card is drawn in detail until the
+ * first flip, so the rasters (816 x 1290 to 1052 x 1536 images) uploaded in that flip's frame; they go
+ * up here, with the board, for every size.
+ */
 const sharedTextures = (): Texture[] => {
-    const shared: (Texture | null)[] = [getCardFaceStaticTexture(), getCardPanelNormalTexture(), getCardPanelDisplacementTexture()];
+    const shared: (Texture | null)[] = [
+        getCardFaceStaticTexture(),
+        getCardPanelNormalTexture(),
+        getCardPanelDisplacementTexture(),
+        getCardFaceRasterNormalMapTexture(),
+        getCardBackRasterNormalMapTexture(),
+        getCardFaceGlowTexture(),
+        getCardBackGlowTexture(),
+        getCardBackSpinTexture()
+    ];
     return shared.filter((texture): texture is Texture => texture != null);
 };
 

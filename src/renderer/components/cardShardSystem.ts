@@ -3,7 +3,7 @@ import type { GraphicsQualityPreset, Tile } from '../../shared/contracts';
 import { CARD_DISSOLVE_EDGE } from './cardDissolveMaterial';
 import { cardShardPieces, SHARD_STYLES, shardFlight, shardPath, shardPose, shardStyleOf, type ShardFlight, type ShardPath, type ShardPiece, type ShardStyleSpec } from './cardShards';
 import { CARD_PLANE_HEIGHT, CARD_PLANE_WIDTH } from './tileShatter';
-import { getCardFaceStaticTexture, getTileFaceOverlayTexture, getTileFaceTexture } from './tileTextures';
+import { getCardFaceStaticTexture, getTileFaceOverlayTexture, getTileFaceTexture, shareTileTexture } from './tileTextures';
 import { cardDepartureEffectBudget } from './cardDepartureBudget';
 import type { DepartureBinding } from './cardDepartureWorld';
 
@@ -203,7 +203,7 @@ export const createCardShardSystem = () => {
             const count = Math.max(3, Math.round(style.count * (quality === 'low' ? 0.5 : quality === 'medium' ? 0.75 : 1)));
             const face = getCardFaceStaticTexture();
             // Own the texture lifetime independently of the visible card window's cache eviction.
-            const overlay = getTileFaceOverlayTexture(tile, 'matched', quality)?.clone() ?? null;
+            const overlay = shareTileTexture(getTileFaceOverlayTexture(tile, 'matched', quality));
             const back = getTileFaceTexture(tile, 'back', 'hidden', 'panel');
             const material = shardMaterial({
                 uFace: { value: face },

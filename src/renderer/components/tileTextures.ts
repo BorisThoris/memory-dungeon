@@ -118,16 +118,35 @@ const TEXTURE_SIZE = 512;
 let tileTextureSamplingQuality: GraphicsQualityPreset = 'medium';
 let lastOverlayTextureQuality: GraphicsQualityPreset | null = null;
 
+/**
+ * Mips and filters for a quality tier. three applies them only when it uploads, so a texture whose
+ * sampling changes is marked for upload; one whose sampling is already this tier is left alone. Marking
+ * every cached texture on each call (a floor's warm-up, every image that landed) uploaded every face, the
+ * normal maps and the board's shared canvases again mid-turn: the 816 x 1290 face normal map alone took
+ * 0.9 s in a flip at 65 pairs (spikes/perf-study/uploadTrace.mjs, 2026-12-17).
+ */
 const applyCanvasTileTextureSampling = (texture: CanvasTexture | Texture, quality: GraphicsQualityPreset): void => {
-    if (quality === 'low') {
-        texture.generateMipmaps = false;
-        texture.minFilter = LinearFilter;
-    } else {
-        texture.generateMipmaps = true;
-        texture.minFilter = LinearMipmapLinearFilter;
-    }
+    const generateMipmaps = quality !== 'low';
+    const minFilter = generateMipmaps ? LinearMipmapLinearFilter : LinearFilter;
+    if (texture.generateMipmaps === generateMipmaps && texture.minFilter === minFilter && texture.magFilter === LinearFilter) return;
+    texture.generateMipmaps = generateMipmaps;
+    texture.minFilter = minFilter;
     texture.magFilter = LinearFilter;
     texture.needsUpdate = true;
+};
+
+/**
+ * A second texture on the same canvas or image, with its own disposal lifetime (a match effect that
+ * outlives the card window's cache entry). `clone()` marks the shared source changed, so every texture
+ * on it uploaded the canvas again - the departure's first frame, at 25 to 130 ms a card. Nothing about
+ * the pixels changed: the copy keeps the source's version, and three shares the upload already made.
+ */
+export const shareTileTexture = <T extends Texture>(texture: T | null): T | null => {
+    if (!texture) return null;
+    const sourceVersion = texture.source.version;
+    const copy = texture.clone();
+    copy.source.version = sourceVersion;
+    return copy;
 };
 
 /** Sync mips + minification filter with `graphicsQuality` whenever the WebGL tier changes. */
@@ -719,17 +738,25 @@ let rasterAnisotropy = 1;
 /** Sharper sampling on tilted quads; call once per WebGL context with device cap. */
 export const applyAnisotropyToCachedTileTextures = (anisotropy: number): void => {
     rasterAnisotropy = anisotropy;
-    for (const texture of rasterTextureCache.values()) {
+    // These took a new anisotropy through the upload the sampling sync used to force on every call; that
+    // sync now marks only what changed, so a changed anisotropy marks its own.
+    const setUploaded = (texture: Texture): void => {
+        if (texture.anisotropy === anisotropy) return;
         texture.anisotropy = anisotropy;
+        texture.needsUpdate = true;
+    };
+    // The plain rasters too: the board's warm-up may upload them before the first board sets this.
+    for (const texture of rasterTextureCache.values()) {
+        setUploaded(texture);
     }
     for (const texture of textureCache.values()) {
-        texture.anisotropy = anisotropy;
+        setUploaded(texture);
     }
     if (cachedRasterFaceNormalTexture) {
-        cachedRasterFaceNormalTexture.anisotropy = anisotropy;
+        setUploaded(cachedRasterFaceNormalTexture);
     }
     if (cachedRasterBackNormalTexture) {
-        cachedRasterBackNormalTexture.anisotropy = anisotropy;
+        setUploaded(cachedRasterBackNormalTexture);
     }
 };
 
@@ -739,6 +766,7 @@ const createRasterNormalMapTexture = (image: HTMLImageElement): Texture => {
     texture.wrapS = ClampToEdgeWrapping;
     texture.wrapT = ClampToEdgeWrapping;
     applyCanvasTileTextureSampling(texture, tileTextureSamplingQuality);
+    texture.needsUpdate = true;
     return texture;
 };
 
@@ -846,7 +874,9 @@ export const getCardPanelNormalTexture = (): CanvasTexture | null => {
         256
     );
 
-    if (texture) {
+    // Wrapped once, when it is made: every detailed card asks for it as it mounts, and marking it again
+    // uploaded it again on every flip.
+    if (texture && texture.wrapS !== RepeatWrapping) {
         texture.wrapS = RepeatWrapping;
         texture.wrapT = RepeatWrapping;
         texture.repeat.set(2.35, 2.35);
@@ -899,7 +929,9 @@ export const getCardPanelDisplacementTexture = (): CanvasTexture | null => {
         256
     );
 
-    if (texture) {
+    // Wrapped once, when it is made: every detailed card asks for it as it mounts, and marking it again
+    // uploaded it again on every flip.
+    if (texture && texture.wrapS !== RepeatWrapping) {
         texture.wrapS = RepeatWrapping;
         texture.wrapT = RepeatWrapping;
         texture.repeat.set(2.35, 2.35);

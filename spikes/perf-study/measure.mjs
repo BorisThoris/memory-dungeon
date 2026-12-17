@@ -16,6 +16,7 @@ import { bucketProfile } from './profileBuckets.mjs';
 import { launchGpuChromium, sampleFrames, webglRenderer } from './gpuBrowser.mjs';
 import { installShaderTrace, setShaderPhase, takeShaderTrace } from './shaderTrace.mjs';
 import { installMemTrace, takeMemTrace } from './memTrace.mjs';
+import { installUploadTrace, setUploadPhase, takeUploadTrace } from './uploadTrace.mjs';
 
 const GAME_URL = process.env.GAME_URL ?? 'http://127.0.0.1:5377';
 const SPIKE_URL = process.env.SPIKE_URL ?? 'http://127.0.0.1:5378';
@@ -27,6 +28,8 @@ const GAME_DIST = process.env.GAME_DIST ?? 'dist-e2e-perf';
 const SHADER_TRACE = process.env.SHADER_TRACE !== '0';
 /** Texture and 2D canvas bytes, and process RSS, after the idle phase and after the cascade (memTrace.mjs); MEM_TRACE=0 turns it off. */
 const MEM_TRACE = process.env.MEM_TRACE !== '0';
+/** Every texture upload per phase, its blocking time and whose texture it was (uploadTrace.mjs); UPLOAD_TRACE=1 turns it on. */
+const UPLOAD_TRACE = process.env.UPLOAD_TRACE === '1';
 const TARGETS = (process.env.TARGETS ?? 'game,wasm,ts,three').split(',');
 /** Floors whose boards hold about 16, 64, 256, 1024 and 4096 pairs (pair-curve.ts, seed 4242). */
 const LEVELS = (process.env.LEVELS ?? '16,103,163,222,282').split(',').map(Number);
@@ -121,6 +124,7 @@ const measureGame = async (browser, runIndex) => {
     await seedStorage(page);
     if (SHADER_TRACE) await installShaderTrace(page);
     if (MEM_TRACE) await installMemTrace(page);
+    if (UPLOAD_TRACE) await installUploadTrace(page);
     const browserCdp = MEM_TRACE ? await browser.newBrowserCDPSession().catch(() => null) : null;
     // A build without shader error checks (shaderErrorChecks.ts) turns them back on with this key, to measure both.
     if (process.env.CHECK_SHADER_ERRORS === '1') await page.addInitScript(() => localStorage.setItem('memory-dungeon.perf.check-shader-errors', '1'));
@@ -139,7 +143,10 @@ const measureGame = async (browser, runIndex) => {
     for (const level of LEVELS) {
         const row = { target: 'game', run: runIndex, level };
         const tag = `L${level}-${rows.filter((r) => r.level === level).length + 1}`;
-        const phase = (name) => (SHADER_TRACE ? setShaderPhase(page, `${tag}:${name}`) : undefined);
+        const phase = async (name) => {
+            if (SHADER_TRACE) await setShaderPhase(page, `${tag}:${name}`);
+            if (UPLOAD_TRACE) await setUploadPhase(page, `${tag}:${name}`);
+        };
         try {
             await phase('mount');
             const built = level === 0
@@ -184,6 +191,7 @@ const measureGame = async (browser, runIndex) => {
             }
             await phase('after');
             if (SHADER_TRACE) row.shaders = await takeShaderTrace(page, GAME_DIST, tag);
+            if (UPLOAD_TRACE) row.uploads = await takeUploadTrace(page, GAME_DIST, tag);
             row.memory = await heap(cdp);
             if (MEM_TRACE) row.mem = { ...row.mem, after: await takeMemTrace(page, cdp, browserCdp) };
             row.remaining = await page.evaluate(() => window.__memoryDungeonPerf.store.getState().run?.board?.tiles.filter((t) => t.state === 'hidden').length);

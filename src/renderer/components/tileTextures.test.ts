@@ -14,7 +14,13 @@ import {
     subscribeTextureImageUpdates,
     TILE_TEXTURE_IMAGE_IDS
 } from './tileTextures';
-import { retainTileTextureWorkingSet } from './tileTextures';
+import {
+    applyAnisotropyToCachedTileTextures,
+    getCardPanelNormalTexture,
+    retainTileTextureWorkingSet,
+    setTileTextureSamplingQuality,
+    shareTileTexture
+} from './tileTextures';
 import * as illustrationImages from '../cardFace/cardIllustrationImages';
 
 vi.mock('../cardFace/proceduralIllustration/drawProceduralTarotIllustration', () => ({
@@ -411,5 +417,43 @@ describe('tileTextures layout', () => {
         expect(state.overlayTexture.overlayKeyCount).toBe(0);
         expect(state.illustrationBitmap.entryCount).toBe(0);
         expect(state.overlayTexture.versionToken).toBe('illustrationSchemaVersion=99|textureVersion=777');
+    });
+
+    // Each of these marked a texture for upload mid-turn without changing a pixel (uploadTrace.mjs, 2026-12-17).
+    describe('uploads only what changed', () => {
+        it('marks a cached face for upload only when its sampling or anisotropy changes', () => {
+            setTileTextureSamplingQuality('high');
+            const face = getTileFaceOverlayTexture(baseTile('alpha', 'pair-alpha'), 'active', 'high')!;
+            const version = face.version;
+            setTileTextureSamplingQuality('high');
+            applyAnisotropyToCachedTileTextures(face.anisotropy);
+            expect(face.version).toBe(version);
+            applyAnisotropyToCachedTileTextures(face.anisotropy + 1);
+            expect(face.version).toBe(version + 1);
+            const normal = getCardPanelNormalTexture()!;
+            const normalVersion = normal.version;
+            setTileTextureSamplingQuality('low');
+            expect(normal.version).toBe(normalVersion + 1);
+            expect(normal.generateMipmaps).toBe(false);
+        });
+
+        it('hands out the panel normal map without marking it again', () => {
+            const first = getCardPanelNormalTexture()!;
+            const version = first.version;
+            expect(getCardPanelNormalTexture()).toBe(first);
+            expect(first.version).toBe(version);
+            expect(first.repeat.x).toBeCloseTo(2.35);
+        });
+
+        it('shares a face with a match effect without uploading its canvas again', () => {
+            const face = getTileFaceOverlayTexture(baseTile('beta', 'pair-beta'), 'matched', 'high')!;
+            const sourceVersion = face.source.version;
+            const copy = shareTileTexture(face)!;
+            expect(copy).not.toBe(face);
+            expect(copy.source).toBe(face.source);
+            expect(face.source.version).toBe(sourceVersion);
+            expect(copy.version).toBeGreaterThan(0);
+            expect(shareTileTexture(null)).toBeNull();
+        });
     });
 });

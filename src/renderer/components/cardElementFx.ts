@@ -2,7 +2,7 @@ import { Color, DoubleSide, Group, Mesh, NormalBlending, PlaneGeometry, Scene, S
 import type { GraphicsQualityPreset, Tile, TileSuit } from '../../shared/contracts';
 import { CARD_DISSOLVE_EDGE } from './cardDissolveMaterial';
 import { CARD_PLANE_HEIGHT, CARD_PLANE_WIDTH } from './tileShatter';
-import { getCardFaceStaticTexture, getTileFaceOverlayTexture } from './tileTextures';
+import { getCardFaceStaticTexture, getTileFaceOverlayTexture, shareTileTexture } from './tileTextures';
 import { cardDepartureEffectBudget } from './cardDepartureBudget';
 import { createDepartureSheet } from './cardDepartureSheet';
 import type { DepartureBinding } from './cardDepartureWorld';
@@ -200,8 +200,8 @@ export const createCardElementFxSystem = () => {
             const duration = CARD_ELEMENT_FX_SECONDS[kind];
             const face = getCardFaceStaticTexture();
             // The card window can evict its texture while this departure is still drawing.
-            // A clone shares the canvas/source but gives the effect its own disposal lifetime.
-            const overlay = getTileFaceOverlayTexture(tile, 'matched', quality)?.clone() ?? null;
+            // A copy shares the canvas and its upload but gives the effect its own disposal lifetime.
+            const overlay = shareTileTexture(getTileFaceOverlayTexture(tile, 'matched', quality));
             const tint = new Color(CARD_DISSOLVE_EDGE[tile.suit ?? 'none'] ?? '#ffd27a');
             const shared = {
                 uT: { value: 0 },
