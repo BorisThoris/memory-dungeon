@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import type { SteamDailyBoardView } from '../../shared/contracts';
 import { isDemoBuild } from '../../shared/content-lock-state';
 import { desktopClient } from '../desktop-client';
-import { DAILY_SEED_COPY } from '../copy/dailySeedCopy';
+import { trialCopyFor } from '../copy/trialsCopy';
 import { STEAM_LEADERBOARD_COPY as STEAM } from '../copy/screenCopy';
 import { dailyBoardDisplay, readDailyBoard, type DailyBoardTab } from '../records/dailyBoard';
 import styles from './DailyBoard.module.css';
@@ -41,6 +41,8 @@ export const DailyBoard = ({
     testId?: string;
 }) => {
     const view = useDailyBoard(dateKey, rulesVersion, refreshKey);
+    // The day's board or the week's (`daily-seed.ts`): one board, its words by the key.
+    const DAILY_SEED_COPY = trialCopyFor(dateKey);
     const [tab, setTab] = useState<DailyBoardTab>('world');
     // The demo keeps no boards and reads none (`content-lock.ts`).
     if (isDemoBuild()) return null;

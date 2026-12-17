@@ -34,6 +34,8 @@ export const WEEKLY_TRIAL_COPY = {
     resultRank: (rank: number, entries: number): string =>
         entries > 0 ? tr`Ranked ${score(rank)} of ${score(entries)} on the week's Steam leaderboard.` : tr`Ranked ${score(rank)} on the week's Steam leaderboard.`,
     resultReplay: (): string => tr.s("Not counted for the week: this week's trial was already played."),
+    resultLocal: (): string => DAILY_SEED_COPY.resultLocal(),
+    resultAssisted: (): string => DAILY_SEED_COPY.resultAssisted(),
     boardLabel: (): string => tr.s("This week's leaderboard"),
     boardLoading: (): string => tr.s("Reading this week's leaderboard…"),
     boardOffSteam: (): string => tr.s("This week's leaderboard is on Steam."),

@@ -45,8 +45,9 @@ import { discoveryAt } from '../../shared/run-signature-rules';
 import { GATE_OMEN_COPY } from '../copy/verbArrivalCopy';
 import { markRateAsked, ratePromptFor } from '../rateGame';
 import { fullGameLedgerLine } from '../copy/fullGameLedgerCopy';
-import { DAILY_SEED_COPY } from '../copy/dailySeedCopy';
-import { isCountedDailyRun } from '../../shared/daily-seed';
+import { CHALLENGE_COPY, trialCopyFor, trialResultHeading } from '../copy/trialsCopy';
+import { authoredChallenge, challengeCompletedBy } from '../../shared/authored-challenges';
+import { isCountedTrialRun } from '../../shared/daily-seed';
 import { DailyBoard } from './DailyBoard';
 
 interface GameOverScreenProps {
@@ -250,7 +251,12 @@ const GameOverScreen = ({ run }: GameOverScreenProps) => {
     const endingHeat = chainMeter(summary.bestStreak).fill;
     // Today's descent (`daily-seed.ts`): the day, and where the counted attempt landed once Steam answers.
     const daily = run.dailySeed ?? null;
-    const dailyCounted = daily !== null && isCountedDailyRun(run);
+    // The day's or the week's trial (`daily-seed.ts`): one record and one board, its words by the key.
+    const DAILY_SEED_COPY = trialCopyFor(daily?.dateKey ?? '');
+    const dailyCounted = daily !== null && isCountedTrialRun(run);
+    // An authored challenge (`authored-challenges.ts`): named, and whether this run completed it.
+    const challenge = authoredChallenge(run.challengeId);
+    const challengeLine = challenge ? (challengeCompletedBy(run) ? CHALLENGE_COPY.resultCompleted(challenge.name) : CHALLENGE_COPY.resultOpen(challenge.name)) : null;
     const dailyRank = dailyCounted && dailyBoardResult?.dateKey === daily.dateKey ? dailyBoardResult : null;
     const dailyLine = daily === null
         ? null
@@ -372,9 +378,14 @@ const GameOverScreen = ({ run }: GameOverScreenProps) => {
                         />
                         {daily ? (
                             <p className={styles.copy} data-daily-counted={dailyCounted ? 'true' : 'false'} data-testid="game-over-daily-seed">
-                                <strong>{DAILY_SEED_COPY.resultHeading(daily.dateKey)}</strong>
+                                <strong>{trialResultHeading(daily.dateKey)}</strong>
                                 <br />
                                 {dailyLine}
+                            </p>
+                        ) : null}
+                        {challengeLine ? (
+                            <p className={styles.copy} data-challenge-completed={challengeCompletedBy(run) ? 'true' : 'false'} data-testid="game-over-challenge">
+                                {challengeLine}
                             </p>
                         ) : null}
                         {/* The counted day's board, read again once Steam has taken the upload (its rank arriving). */}
