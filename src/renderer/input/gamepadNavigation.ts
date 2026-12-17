@@ -130,10 +130,57 @@ const moveFocusSpatially =(direction: FocusDirection, root: Document): boolean =
         .filter((element) => element !== active)
         .map((element) => ({ rect: navigableRect(element), value: element }));
     const next = pickSpatialNeighbour(navigableRect(active), candidates, direction);
+    if (scrollBeforeLeaving(active, next ?? null, direction)) {
+        return true;
+    }
     if (!next) {
         return false;
     }
     next.focus();
+    return true;
+};
+
+/** How far one push scrolls a pane: most of a page, so a line read at the bottom is still there at the top. */
+const SCROLL_PAGE_SHARE = 0.75;
+
+/** The nearest pane around the focus (itself included) that can still scroll the way pushed. */
+const scrollPaneAround = (element: HTMLElement, direction: FocusDirection): HTMLElement | null => {
+    if (direction !== 'up' && direction !== 'down') {
+        return null;
+    }
+    for (let node: HTMLElement | null = element; node; node = node.parentElement) {
+        const overflow = node.ownerDocument.defaultView?.getComputedStyle(node).overflowY ?? '';
+        if (!/auto|scroll/u.test(overflow) || node.scrollHeight <= node.clientHeight + 1) {
+            continue;
+        }
+        const room = direction === 'down' ? node.scrollHeight - node.clientHeight - node.scrollTop : node.scrollTop;
+        if (room > 1) {
+            return node;
+        }
+    }
+    return null;
+};
+
+/**
+ * Text in a scrolling pane is content too: Settings' About runs on past its last button, and a pad could reach every
+ * control there but never read the rows after the last one (Deck walk, 2026-12-17). Up or down scrolls the pane a
+ * page before the focus leaves it, or before it jumps to a control more than a page away and skips what lies between.
+ */
+const scrollBeforeLeaving = (active: HTMLElement, next: HTMLElement | null, direction: FocusDirection): boolean => {
+    const pane = scrollPaneAround(active, direction);
+    if (!pane) {
+        return false;
+    }
+    const view = pane.getBoundingClientRect();
+    const page = pane.clientHeight * SCROLL_PAGE_SHARE;
+    if (next && pane.contains(next)) {
+        const target = navigableRect(next);
+        const near = direction === 'down' ? target.top <= view.bottom + page : target.bottom >= view.top - page;
+        if (near) {
+            return false;
+        }
+    }
+    pane.scrollBy({ top: direction === 'down' ? page : -page });
     return true;
 };
 

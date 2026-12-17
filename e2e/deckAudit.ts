@@ -84,6 +84,10 @@ const explore = (page: Page, target: PadTarget | null, cap = 160): Promise<Explo
                 const holder = el instanceof HTMLInputElement ? el.labels?.[0] ?? el.closest('label') : el.closest('label');
                 return holder ? ringOn(holder) || ringOn(holder, '::before') || ringOn(holder, '::after') : false;
             };
+            // Every scroll position, put back after the walk: focusing a control scrolls it into view.
+            const scrolls = Array.from(document.querySelectorAll<HTMLElement>('*'))
+                .filter((element) => element.scrollHeight > element.clientHeight || element.scrollWidth > element.clientWidth)
+                .map((element) => [element, element.scrollTop, element.scrollLeft] as const);
             const parent = new Map<HTMLElement, [HTMLElement, string] | null>([[start, null]]);
             const queue: HTMLElement[] = [start];
             const noRing: string[] = [];
@@ -121,7 +125,11 @@ const explore = (page: Page, target: PadTarget | null, cap = 160): Promise<Explo
                 path = [];
                 for (let step = parent.get(found); step; step = parent.get(step[0])) path.unshift(step[1]);
             }
-            start.focus();
+            start.focus({ preventScroll: true });
+            for (const [element, top, left] of scrolls) {
+                element.scrollTop = top;
+                element.scrollLeft = left;
+            }
             return {
                 start: label(start),
                 reached: parent.size,
@@ -208,6 +216,8 @@ export interface ScreenFindings {
     readonly clipped: string[];
     /** Text another element paints over, or two text boxes running into each other (`describeFit`). */
     readonly overlapping: string[];
+    /** A pane that scrolls with nothing in it a pad can stand on, so the pad cannot scroll it (`scrollBeforeLeaving`). */
+    readonly stuckPanes: string[];
     readonly capped: boolean;
 }
 
@@ -223,8 +233,8 @@ const KEYBOARD_WORDS = /\b(?:press|hit|tap)\s+(?:esc|escape|enter|space|tab|shif
 export const auditScreen = async (page: Page, shotsDir: string, screen: string): Promise<ScreenFindings> => {
     mkdirSync(shotsDir, { recursive: true });
     await expect(page.locator('html'), `${screen}: the pad is driving`).toHaveAttribute('data-gamepad-active', 'true');
-    const walk = await explore(page, null);
-    expect(walk.error, `${screen}: the pad's focus stands on something`).toBeUndefined();
+    // Looked at and measured before the walk below, which scrolls whatever it focuses into view.
+    await page.screenshot({ path: `${shotsDir}/${String(deckFindings.length + 1).padStart(2, '0')}-${screen}.png` });
     const text = await page.evaluate((source) => {
         const pattern = new RegExp(source.slice(1, source.lastIndexOf('/')), source.slice(source.lastIndexOf('/') + 1));
         const shown = (el: Element): boolean => {
@@ -258,6 +268,35 @@ export const auditScreen = async (page: Page, shotsDir: string, screen: string):
         };
     }, String(KEYBOARD_WORDS));
     const fit = await describeFit(page);
+    /*
+     * Text a scrolling pane holds below its fold is not clipped for a pad player: up and down scroll the pane before
+     * the focus leaves it (`scrollBeforeLeaving`). `describeFit` names it as clipped, or as running into the header the
+     * pane scrolls under, so those names are set aside here; a pane the pad cannot scroll is its own finding below.
+     */
+    const inPanes = new Set(
+        await page.evaluate(() => {
+            const name = (el: Element): string => {
+                const testId = el.getAttribute('data-testid');
+                const text = (el.textContent ?? '').trim().slice(0, 32);
+                return testId ? `[${testId}] ${text}` : `${el.tagName.toLowerCase()} ${text}`;
+            };
+            const panes = Array.from(document.querySelectorAll<HTMLElement>('body *')).filter(
+                (el) => /auto|scroll/u.test(getComputedStyle(el).overflowY) && el.scrollHeight > el.clientHeight + 1
+            );
+            return panes.flatMap((pane) => Array.from(pane.querySelectorAll('*')).map(name));
+        })
+    );
+    const outsidePanes = (entry: string): boolean => !entry.split(' × ').some((part) => inPanes.has(part));
+    const walk = await explore(page, null);
+    expect(walk.error, `${screen}: the pad's focus stands on something`).toBeUndefined();
+    const stuckPanes = await page.evaluate(async () => {
+        const nav = await import('/src/renderer/input/gamepadNavigation.ts');
+        const navigable = nav.listNavigableElements(document);
+        return Array.from(document.querySelectorAll<HTMLElement>('body *'))
+            .filter((el) => /auto|scroll/u.test(getComputedStyle(el).overflowY) && el.scrollHeight > el.clientHeight + 1)
+            .filter((el) => el.getClientRects().length > 0 && !navigable.some((control) => el.contains(control)))
+            .map((el) => `${el.tagName.toLowerCase()}.${el.className}`.slice(0, 60));
+    });
     const findings: ScreenFindings = {
         screen,
         unreachable: walk.unreachable,
@@ -265,14 +304,14 @@ export const auditScreen = async (page: Page, shotsDir: string, screen: string):
         underValve: text.underValve,
         underHouse: text.underHouse,
         keyWords: [...new Set(text.keyWords)],
-        clipped: fit.clipped,
-        overlapping: [...fit.covered, ...fit.overlapping],
+        clipped: fit.clipped.filter(outsidePanes),
+        overlapping: [...fit.covered, ...fit.overlapping].filter(outsidePanes),
+        stuckPanes,
         capped: walk.capped
     };
     deckFindings.push(findings);
     // Printed as it is found, so a walk that fails later still reports the screens before it.
     console.log(`[deck] ${screen} ${JSON.stringify({ ...findings, underHouse: findings.underHouse.length })}`);
-    await page.screenshot({ path: `${shotsDir}/${String(deckFindings.length).padStart(2, '0')}-${screen}.png` });
     return findings;
 };
 

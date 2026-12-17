@@ -128,10 +128,11 @@ const walkMetaScreens = async (page: Page, shots: string): Promise<void> => {
     const panel = page.getByTestId('settings-shell-panel');
     await expect(panel).toBeVisible({ timeout: 20_000 });
     await pressPad(page, PAD.down);
-    const categories = await panel.locator('nav button').allTextContents();
+    // The label alone: each entry also carries a roman numeral, and "IV" + "Video" reads as "IVVideo".
+    const categories = await panel.locator('nav button [class*="categoryLabel"]').allTextContents();
     expect(categories.length, 'Settings lists its categories').toBeGreaterThan(1);
     for (const raw of categories) {
-        const category = raw.replace(/^[IVX]+/u, '').trim();
+        const category = raw.trim();
         await padPress(page, { name: `^(?:[IVX]+)?${category}$` }, `Settings' ${category}`);
         await page.waitForTimeout(300);
         await auditScreen(page, shots, `settings-${category.toLowerCase().replace(/\W+/gu, '-')}`);
@@ -145,6 +146,9 @@ const walkMetaScreens = async (page: Page, shots: string): Promise<void> => {
             await expect.poll(() => slider.inputValue(), { message: `left/right changed ${label}` }).not.toBe(before);
         }
     }
+    // The sliders left a draft: Save with A (B over a draft asks whether to drop it, and B again keeps it).
+    await padPress(page, { name: '^Save$' }, 'Save');
+    await expect(panel.getByRole('button', { name: 'Save', exact: true })).toBeDisabled({ timeout: 10_000 });
     await backToMenu(page);
 };
 
@@ -159,6 +163,7 @@ const reportFindings = (findings: readonly ScreenFindings[]): void => {
             f.keyWords.length ? ` key words ${JSON.stringify(f.keyWords)}` : '',
             f.clipped.length ? ` clipped ${JSON.stringify(f.clipped)}` : '',
             f.overlapping.length ? ` overlapping ${JSON.stringify(f.overlapping)}` : '',
+            f.stuckPanes.length ? ` panes a pad cannot scroll ${JSON.stringify(f.stuckPanes)}` : '',
             f.capped ? ' (walk capped)' : ''
         ].join('')
     );
@@ -176,6 +181,7 @@ const expectDeckClean = (findings: readonly ScreenFindings[]): void => {
         expect.soft(f.keyWords, `${f.screen}: keyboard words in front of a pad player`).toEqual([]);
         expect.soft(f.clipped, `${f.screen}: clipped text`).toEqual([]);
         expect.soft(f.overlapping, `${f.screen}: text run over or covered`).toEqual([]);
+        expect.soft(f.stuckPanes, `${f.screen}: scrolling panes a pad cannot scroll`).toEqual([]);
     }
 };
 

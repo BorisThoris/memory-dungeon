@@ -324,3 +324,54 @@ describe('a slider or a list under the pad', () => {
         expect(document.activeElement).toBe(below);
     });
 });
+
+describe('a scrolling pane under the pad', () => {
+    const pane = (scrollTop: number): HTMLElement => {
+        const element = document.createElement('div');
+        element.style.overflowY = 'auto';
+        Object.defineProperty(element, 'scrollHeight', { configurable: true, value: 1000 });
+        Object.defineProperty(element, 'clientHeight', { configurable: true, value: 400 });
+        element.scrollTop = scrollTop;
+        element.scrollBy = vi.fn() as unknown as HTMLElement['scrollBy'];
+        place(element, 0, 0, 600, 400);
+        document.body.append(element);
+        return element;
+    };
+
+    it('scrolls a page down from the last control before the focus leaves, so the rows after it can be read', () => {
+        const scroller = pane(0);
+        const last = document.createElement('button');
+        place(last, 0, 300);
+        scroller.append(last);
+        const outside = button('outside', 0, 500);
+        last.focus();
+        expect(applyGamepadAction('down')).toBe(true);
+        expect(scroller.scrollBy).toHaveBeenCalledWith({ top: 300 });
+        expect(document.activeElement).toBe(last);
+        expect(outside).not.toBe(document.activeElement);
+    });
+
+    it('walks to the next control in the pane when it is within a page', () => {
+        const scroller = pane(0);
+        const first = document.createElement('button');
+        const second = document.createElement('button');
+        place(first, 0, 100);
+        place(second, 0, 600);
+        scroller.append(first, second);
+        first.focus();
+        applyGamepadAction('down');
+        expect(document.activeElement).toBe(second);
+        expect(scroller.scrollBy).not.toHaveBeenCalled();
+    });
+
+    it('leaves the pane once it is scrolled to the end', () => {
+        const scroller = pane(600);
+        const last = document.createElement('button');
+        place(last, 0, 300);
+        scroller.append(last);
+        const outside = button('outside', 0, 500);
+        last.focus();
+        applyGamepadAction('down');
+        expect(document.activeElement).toBe(outside);
+    });
+});
