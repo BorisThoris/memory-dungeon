@@ -129,6 +129,8 @@ export const TrialCalendarSheet = ({
                                                     aria-selected={isSelected}
                                                     className={styles.day}
                                                     data-date={day.dateKey}
+                                                    // The sheet opens on the day in focus (today), so the arrows and the d-pad work at once.
+                                                    data-modal-initial-focus={isSelected ? 'true' : undefined}
                                                     data-modifier={day.modifiers.length > 0 ? 'true' : undefined}
                                                     data-state={dayState(day)}
                                                     data-testid={`trial-calendar-day-${day.dateKey}`}

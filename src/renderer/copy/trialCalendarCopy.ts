@@ -82,7 +82,7 @@ export const TRIAL_CALENDAR_COPY = {
     streakLine: (summary: DailySummary, playedInWindow: number): string => {
         const played = plural(playedInWindow, { one: '{0} of the last 60 days played', other: '{0} of the last 60 days played' });
         const inARow = summary.daysInARow >= 1 ? ` · ${plural(summary.daysInARow, { one: '{0} day in a row', other: '{0} days in a row' })}` : '';
-        const longest = summary.longestDaysInARow >= 2 ? ` · ${tr`longest run ${summary.longestDaysInARow}`}` : '';
+        const longest = summary.longestDaysInARow >= 2 && summary.longestDaysInARow > summary.daysInARow ? ` · ${tr`longest run ${summary.longestDaysInARow}`}` : '';
         return `${played}${inARow}${longest}`;
     },
     weeksLine: (summary: DailySummary): string => {

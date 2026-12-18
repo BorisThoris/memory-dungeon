@@ -15,7 +15,6 @@ const NOW = new Date('2026-12-24T12:00:00Z');
 const PAD_A = 0;
 const PAD_B = 1;
 const DPAD_UP = 12;
-const DPAD_DOWN = 13;
 const DPAD_LEFT = 14;
 const SIZES = [
     [1280, 720],
@@ -120,8 +119,8 @@ test.describe('The trials calendar on the Profile', () => {
         await expect(sheet.getByTestId('trial-calendar-streak')).toHaveText('9 of the last 60 days played · 3 days in a row');
         await expect(sheet.getByTestId('trial-calendar-detail-place')).toHaveText('Place 41, provisional until December 25, 00:00 UTC');
 
-        // The one day that holds the tab stop is today; the arrows walk from it.
-        await tabTo(page, 'trial-calendar-day-20261224');
+        // The sheet opens on the one day that holds the tab stop, today; the arrows walk from it.
+        await expect.poll(() => focusedTestId(page)).toBe('trial-calendar-day-20261224');
         await page.keyboard.press('ArrowLeft');
         expect(await focusedTestId(page)).toBe('trial-calendar-day-20261223');
         await page.keyboard.press('ArrowLeft');
@@ -180,9 +179,8 @@ test.describe('The trials calendar on the Profile', () => {
         await pressPad(page, PAD_A);
         const sheet = page.getByTestId('trial-calendar-sheet');
         await expect(sheet).toBeVisible();
-        // Down from the sheet's tabs onto today, the grid's one stop.
-        await padUntil(page, DPAD_DOWN, (id) => id?.startsWith('trial-calendar-day-') === true, 'a day of the calendar');
-        expect(await focusedTestId(page)).toBe('trial-calendar-day-20261224');
+        // The sheet opens on today, the grid's one stop.
+        await expect.poll(() => focusedTestId(page)).toBe('trial-calendar-day-20261224');
         await pressPad(page, DPAD_LEFT);
         expect(await focusedTestId(page)).toBe('trial-calendar-day-20261223');
         await pressPad(page, DPAD_UP);
@@ -195,6 +193,8 @@ test.describe('The trials calendar on the Profile', () => {
         await expectSheetFits(page, 844, 390);
         await page.screenshot({ path: `${DIR}/06-pad-844x390.png` });
 
+        // Up off the window's first week, the grid hands the d-pad back and the ring walks out to the sheet's tabs.
+        await padUntil(page, DPAD_UP, (id) => id?.startsWith('trial-calendar-tab-') === true, "the sheet's tabs");
         await pressPad(page, PAD_B);
         await expect(sheet).toHaveCount(0);
     });
