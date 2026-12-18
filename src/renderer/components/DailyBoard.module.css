@@ -74,6 +74,20 @@
     font-size: 1rem;
 }
 
+/* Under the place: provisional until the period closes, or final. Body type, quieter than the place. */
+.standing {
+    display: block;
+    margin-top: 0.1rem;
+    color: var(--margin-paper-dim, #b9b4b4);
+    font-family: var(--margin-body-font, Georgia, serif);
+    font-size: 0.78rem;
+    font-style: italic;
+}
+
+.place[data-standing='final'] .standing {
+    font-style: normal;
+}
+
 .empty {
     margin: 0.25rem 0 0;
     color: var(--margin-paper-soft, #d7d3d3);

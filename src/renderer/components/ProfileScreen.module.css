@@ -136,6 +136,27 @@
     font-variant-numeric: lining-nums tabular-nums;
 }
 
+/* The trials' calendar, beside the daily line: a word in gold, as the ledger's own tabs are words. */
+.ledgerLink {
+    min-height: 44px;
+    padding: 0 0.2rem;
+    border: 0;
+    border-bottom: 1px solid color-mix(in srgb, var(--margin-gold) 55%, transparent);
+    background: transparent;
+    color: var(--margin-gold);
+    font-family: var(--margin-body-font);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+.ledgerLink:hover,
+.ledgerLink:focus-visible {
+    color: var(--margin-paper);
+}
+
 .ledgerTabs {
     display: flex;
     flex-wrap: wrap;

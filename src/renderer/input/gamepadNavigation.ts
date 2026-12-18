@@ -96,9 +96,12 @@ const dispatchKey = (target: EventTarget, key: string, code: string): boolean =>
 const applicationRegion = (element: Element | null): HTMLElement | null =>
     element instanceof HTMLElement ? element.closest<HTMLElement>('[role="application"]') : null;
 
-/** A `role="toolbar"` runs WAI-ARIA roving focus: its arrow keys move along it. */
+/**
+ * A `role="toolbar"` runs WAI-ARIA roving focus: its arrow keys move along it. So does a `role="grid"` (the trials'
+ * calendar, `TrialCalendarSheet.tsx`): one day holds the tab stop and the arrow keys walk the days.
+ */
 const toolbarRegion = (element: Element | null): HTMLElement | null =>
-    element instanceof HTMLElement ? element.closest<HTMLElement>('[role="toolbar"]') : null;
+    element instanceof HTMLElement ? element.closest<HTMLElement>('[role="toolbar"], [role="grid"]') : null;
 
 const moveFocusSpatially =(direction: FocusDirection, root: Document): boolean => {
     const active = root.activeElement instanceof HTMLElement ? root.activeElement : null;

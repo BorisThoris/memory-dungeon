@@ -3,6 +3,8 @@ import { dailyDateKeyUtc, summarizeDailyRecord, weeklyWeekKeyUtc } from '../../s
 import { AUTHORED_CHALLENGES, challengesCompleted } from '../../shared/authored-challenges';
 import { CHALLENGE_COPY, WEEKLY_TRIAL_COPY } from '../copy/trialsCopy';
 import { DAILY_SEED_COPY } from '../copy/dailySeedCopy';
+import { TRIAL_CALENDAR_COPY } from '../copy/trialCalendarCopy';
+import TrialCalendarSheet from './TrialCalendarSheet';
 import { useState } from 'react';
 import { useShallow } from 'zustand/react/shallow';
 import { countEligibleHonors, totalHonorUnlocks } from '../../shared/honorUnlocks';
@@ -95,6 +97,9 @@ const ProfileScreen = () => {
     // The weekly trial: weeks played, the best week and this week's counted score.
     const weeklyRecord = summarizeDailyRecord(saveData, weeklyWeekKeyUtc(Date.now()));
     const challengesDone = challengesCompleted(saveData).length;
+    // The trials' calendar (`TrialCalendarSheet.tsx`): the daily's last sixty days and the weekly trial's weeks, opened from the daily line.
+    const [calendarOpenedAt, setCalendarOpenedAt] = useState<number | null>(null);
+    const trialsPlayed = dailyRecord.daysPlayed > 0 || weeklyRecord.daysPlayed > 0;
     // One copy state per screen would make every row read "Copied" at once, so each row owns which
     // one of them was pressed.
     const [copiedRunKey, setCopiedRunKey] = useState<string | null>(null);
@@ -172,6 +177,21 @@ const ProfileScreen = () => {
                         <span className={styles.ledgerNote} data-testid="profile-weekly-trial-record">
                             {WEEKLY_TRIAL_COPY.profileLine(weeklyRecord)}
                         </span>
+                    ) : null}
+                    {ledgerView === 'runs' && trialsPlayed ? (
+                        <button
+                            aria-label={TRIAL_CALENDAR_COPY.openAria()}
+                            className={styles.ledgerLink}
+                            data-testid="profile-trial-calendar-open"
+                            onClick={() => {
+                                resumeUiSfxContext();
+                                playUiClickSfx(uiGain);
+                                setCalendarOpenedAt(Date.now());
+                            }}
+                            type="button"
+                        >
+                            {TRIAL_CALENDAR_COPY.open()}
+                        </button>
                     ) : null}
                     {ledgerView === 'runs' && challengesDone > 0 ? (
                         <span className={styles.ledgerNote} data-testid="profile-challenges-record">
@@ -377,6 +397,19 @@ const ProfileScreen = () => {
                     />
                 )}
             </section>
+
+            {calendarOpenedAt !== null ? (
+                <TrialCalendarSheet
+                    initialTab={dailyRecord.daysPlayed > 0 ? 'days' : 'weeks'}
+                    nowMs={calendarOpenedAt}
+                    onClose={() => {
+                        resumeUiSfxContext();
+                        playUiBackSfx(uiGain);
+                        setCalendarOpenedAt(null);
+                    }}
+                    saveData={saveData}
+                />
+            ) : null}
 
             <div className={styles.footer}>
                 {nextObjective ? (

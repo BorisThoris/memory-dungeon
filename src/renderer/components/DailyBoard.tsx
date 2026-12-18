@@ -76,7 +76,15 @@ export const DailyBoard = ({
                     ))}
                 </div>
             </div>
-            {shown.place ? <p className={styles.place} data-testid="daily-board-place">{shown.place}</p> : null}
+            {shown.place ? (
+                <p className={styles.place} data-standing={shown.standing ?? undefined} data-testid="daily-board-place">
+                    {shown.place}
+                    {/* Today's or this week's place still moves until the period closes (UTC); a past one is final. */}
+                    {shown.standingLine ? (
+                        <span className={styles.standing} data-testid="daily-board-standing">{shown.standingLine}</span>
+                    ) : null}
+                </p>
+            ) : null}
             {shown.empty ? (
                 <p className={styles.empty}>{shown.empty}</p>
             ) : (
