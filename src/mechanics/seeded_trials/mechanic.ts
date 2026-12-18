@@ -46,5 +46,11 @@ export default defineMechanic({
         }
     },
     hall: { rooms: ['seeded-trials'] },
+    soak: {
+        invariants: [
+            'a trial or a challenge keeps its setup in play: Depth, kit, vows, Wild and its mark never change',
+            'a Pin-vowed run never places more pins than its vow allows'
+        ]
+    },
     codex: { none: 'The Codex does not describe seeds or share keys (the daily has no topic either); each trial names its modifiers on its own entry, and every modifier has its own Codex topic already.' }
 });
