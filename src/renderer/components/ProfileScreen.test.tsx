@@ -272,6 +272,31 @@ describe('ProfileScreen', () => {
         expect(screen.queryByTestId('profile-save-trust-panel')).toBeNull();
     });
 
+    it('opens the trials calendar from the daily line once a trial is played, and offers none before', () => {
+        render(<ProfileScreen />);
+        fireEvent.click(screen.getByTestId('profile-ledger-runs'));
+        expect(screen.queryByTestId('profile-trial-calendar-open')).not.toBeInTheDocument();
+    });
+
+    it('opens the trials calendar on the days, with the days played marked, and closes it', () => {
+        const saveData = createDefaultSaveData();
+        const today = new Date().toISOString().slice(0, 10).replaceAll('-', '');
+        saveData.playerStats = {
+            ...(saveData.playerStats ?? { bestFloorNoPowers: 0, encorePairKeysLastRun: [] }),
+            dailySeed: { daysPlayed: 1, days: [{ dateKey: today, rulesVersion: 130, score: 900, floor: 6, ended: true }] }
+        };
+        profileStoreMocks.saveData = saveData;
+        render(<ProfileScreen />);
+        fireEvent.click(screen.getByTestId('profile-ledger-runs'));
+        fireEvent.click(screen.getByRole('button', { name: 'Open the calendar of past trials' }));
+        const sheet = screen.getByTestId('trial-calendar-sheet');
+        expect(within(sheet).getByTestId('trial-calendar-tab-days')).toHaveAttribute('aria-selected', 'true');
+        expect(within(sheet).getByTestId(`trial-calendar-day-${today}`)).toHaveAttribute('data-state', 'played');
+        expect(within(sheet).getByTestId('trial-calendar-detail-result')).toHaveTextContent('floor 6, 900 score');
+        fireEvent.click(within(sheet).getByRole('button', { name: 'Close' }));
+        expect(screen.queryByTestId('trial-calendar-sheet')).not.toBeInTheDocument();
+    });
+
     it('returns to the menu on Back', async () => {
         const user = userEvent.setup();
         render(<ProfileScreen />);

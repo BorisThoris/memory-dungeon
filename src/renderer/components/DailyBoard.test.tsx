@@ -38,6 +38,19 @@ describe("today's board in the game", () => {
         expect([...screen.getByTestId('daily-board-rows').querySelectorAll('li')].map((li) => li.textContent)).toEqual(['2Grace9,050', '41You3,300']);
     });
 
+    it("marks the player's place provisional while the day is open, and final once it has closed", async () => {
+        vi.spyOn(desktopClient, 'getDailyLeaderboard').mockResolvedValue(board as never);
+        const now = vi.spyOn(Date, 'now').mockReturnValue(Date.parse('2026-12-13T18:00:00Z'));
+        const view = render(<DailyBoard dateKey="20261213" rulesVersion={125} />);
+        expect(await screen.findByTestId('daily-board-standing')).toHaveTextContent('Provisional until December 14, 00:00 UTC');
+        expect(screen.getByTestId('daily-board-place')).toHaveAttribute('data-standing', 'provisional');
+        view.unmount();
+        now.mockReturnValue(Date.parse('2026-12-15T09:00:00Z'));
+        render(<DailyBoard dateKey="20261213" rulesVersion={125} />);
+        expect(await screen.findByTestId('daily-board-standing')).toHaveTextContent('Final: the period has closed');
+        expect(screen.getByTestId('daily-board-place')).toHaveAttribute('data-standing', 'final');
+    });
+
     it('says a day nobody has posted is empty, and reads again when asked to refresh', async () => {
         const read = vi.spyOn(desktopClient, 'getDailyLeaderboard').mockResolvedValue({ ...board, world: [], friends: [], player: null, entries: 0 } as never);
         const view = render(<DailyBoard dateKey="20261213" rulesVersion={125} refreshKey="" />);

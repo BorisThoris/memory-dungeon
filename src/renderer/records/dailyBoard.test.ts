@@ -66,7 +66,32 @@ describe("today's board as lines", () => {
 
     it('says what an empty day and an empty friends list are, and no place before the player posts', () => {
         const empty = view({ world: [], friends: [], player: null, entries: 0 });
-        expect(dailyBoardDisplay(empty, 'world')).toEqual({ lines: [], own: null, place: null, empty: "No one has posted today's descent yet." });
+        expect(dailyBoardDisplay(empty, 'world')).toEqual({ lines: [], own: null, place: null, empty: "No one has posted today's descent yet.", standing: null, standingLine: null });
         expect(dailyBoardDisplay(empty, 'friends').empty).toBe("None of your friends has posted today's descent yet.");
+    });
+});
+
+describe("a trial board's place: provisional until the period closes (UTC), then final", () => {
+    it("reads today's place provisional, with when the day closes, until UTC midnight", () => {
+        const open = dailyBoardDisplay(view(), 'world', Date.parse('2026-12-13T23:59:59Z'));
+        expect(open.standing).toBe('provisional');
+        expect(open.standingLine).toBe('Provisional until December 14, 00:00 UTC');
+        const closed = dailyBoardDisplay(view(), 'world', Date.parse('2026-12-14T00:00:00Z'));
+        expect(closed.standing).toBe('final');
+        expect(closed.standingLine).toBe('Final: the period has closed');
+    });
+
+    it("reads this week's place provisional until Monday 00:00 UTC", () => {
+        const week = view({ dateKey: '2026W51' });
+        const open = dailyBoardDisplay(week, 'world', Date.parse('2026-12-20T12:00:00Z'));
+        expect(open.place).toBe('Your place this week: 41 of 1,204');
+        expect(open.standingLine).toBe('Provisional until Monday, December 21, 00:00 UTC');
+        expect(dailyBoardDisplay(week, 'world', Date.parse('2026-12-21T00:00:00Z')).standing).toBe('final');
+    });
+
+    it('says nothing of a standing before the player has a place', () => {
+        const shown = dailyBoardDisplay(view({ player: null }), 'world', Date.parse('2026-12-13T12:00:00Z'));
+        expect(shown.standing).toBeNull();
+        expect(shown.standingLine).toBeNull();
     });
 });

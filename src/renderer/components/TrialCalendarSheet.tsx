@@ -52,10 +52,14 @@ export const TrialCalendarSheet = ({
     };
 
     const onGridKeyDown = (event: KeyboardEvent<HTMLDivElement>): void => {
+        // From the day the key came from, not the last render's pick: two quick presses (a pad's) land before React draws.
+        const fromKey = event.target instanceof HTMLElement ? event.target.dataset.date : undefined;
+        const from = fromKey ? daily.days.findIndex((day) => day.dateKey === fromKey) : -1;
+        if (from < 0) return;
         const step = STEP[event.key];
-        const target = event.key === 'Home' ? 0 : event.key === 'End' ? daily.days.length - 1 : step === undefined ? null : selectedIndex + step;
+        const target = event.key === 'Home' ? 0 : event.key === 'End' ? daily.days.length - 1 : step === undefined ? null : from + step;
         // Off either end of the window the key is not the grid's: the pad's push walks on out of it.
-        if (target === null || target < 0 || target >= daily.days.length || target === selectedIndex) return;
+        if (target === null || target < 0 || target >= daily.days.length || target === from) return;
         event.preventDefault();
         focusDay(target);
     };
