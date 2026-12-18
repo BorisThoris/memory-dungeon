@@ -4695,8 +4695,8 @@
     {
       "path": "e2e/trial-calendar.spec.ts",
       "category": "test",
-      "bytes": 10909,
-      "sha256": "20ce9480410da5764ef20113abb4503b0087b65e387e3df0d35bd136b009a3b3"
+      "bytes": 10924,
+      "sha256": "5cbdbb5929c906023ed19365ff9d1ed267c3bf5cb7193e8325ec3a5bb9f17a50"
     },
     {
       "path": "e2e/ui-design-reference.spec.ts",
@@ -6123,8 +6123,8 @@
     {
       "path": "scripts/i18n/sources.json",
       "category": "script",
-      "bytes": 281033,
-      "sha256": "cbdf7f6b43b9b7641ce6058f3a465a530ff6915fc51e15e0a91c57aaf6f2466a"
+      "bytes": 281038,
+      "sha256": "d606575087d712ebc1f4e0b2821bcb00a99853e39c9fb0a52b6b4ab9ceb1e2d9"
     },
     {
       "path": "scripts/mechanic-accountability.ts",
@@ -6987,44 +6987,44 @@
     {
       "path": "src/locales/de.json",
       "category": "source",
-      "bytes": 447761,
-      "sha256": "62b7563db44e1a2e7306f15adc30b43e8dd67b7260885df2fbb031be8d4b1525"
+      "bytes": 447776,
+      "sha256": "165117005451188347a8d41093bcdfc8ce56fadb221fc9b490e04a4d90463cda"
     },
     {
       "path": "src/locales/en.json",
       "category": "source",
-      "bytes": 412485,
-      "sha256": "f3d3c82e1456487c1e6c922defe0479df116ba2b523ff03966f64873f1adce47"
+      "bytes": 412495,
+      "sha256": "4b5f7150323c3cac6396a58adc7658ff794a1aeecbdb175e71cae384be51d7d0"
     },
     {
       "path": "src/locales/es.json",
       "category": "source",
-      "bytes": 449714,
-      "sha256": "bf8d3363fbdf06465fc570fd10c29f732d6d42ee6049470979319bc3be069e51"
+      "bytes": 449724,
+      "sha256": "066f85721ac2ce330725d5e69d9e5c24f2d7c3e0b09a3fe7bddcdb401f2bc6bc"
     },
     {
       "path": "src/locales/fr.json",
       "category": "source",
-      "bytes": 459734,
-      "sha256": "087afd500e04a981960acd18952536eac29453dde560165bae873ac4b1992ebb"
+      "bytes": 459744,
+      "sha256": "9c51ecbf29f66c2fc8581b05622a0b61d6dfef690a1f54aaf88cddd157eb90e5"
     },
     {
       "path": "src/locales/pt-BR.json",
       "category": "source",
-      "bytes": 447794,
-      "sha256": "dc46c3d913096a51335acba1d3ec2e79d947581d2ec75a4dc0104c747e582534"
+      "bytes": 447804,
+      "sha256": "939f20a616b1b10866f60138792f0d652efcbcba636bc568a3540a2331262ee7"
     },
     {
       "path": "src/locales/ru.json",
       "category": "source",
-      "bytes": 595368,
-      "sha256": "8b565d2944094b663cbdbde55085f60453746d3443a5bad1b29e17c046c029a4"
+      "bytes": 595386,
+      "sha256": "cdc4f40cc0e4dfe136a7fa82b802c87646f1b25f7038bfb8f8e4e20ed6698e46"
     },
     {
       "path": "src/locales/zh-Hans.json",
       "category": "source",
-      "bytes": 410096,
-      "sha256": "cd15c344db3124a0e0a54d7f05d0a3cb493526e46d26cc2d03bddab3949f070e"
+      "bytes": 410101,
+      "sha256": "edeb9ed91870539d89c34933bdfc24e05400344f4b9c2b1c2429c6f919ee920d"
     },
     {
       "path": "src/main/app-protocol.test.ts",
@@ -16761,8 +16761,8 @@
     {
       "path": "src/renderer/components/TrialCalendarSheet.test.tsx",
       "category": "test",
-      "bytes": 8466,
-      "sha256": "e8fdb32d766a05a3368513cb98ae86d840f3989b12ee402b70339155455aa770"
+      "bytes": 8486,
+      "sha256": "70158eb95e5a4bf93ddcd7c785a00397dc15b4310b70a061b6dbda72d337d6e2"
     },
     {
       "path": "src/renderer/components/TrialCalendarSheet.tsx",
@@ -17385,8 +17385,8 @@
     {
       "path": "src/renderer/copy/trialCalendarCopy.ts",
       "category": "source",
-      "bytes": 7603,
-      "sha256": "544854d77c13234f5c2841d3c21211517d9e2790397270183cdb84465b59456a"
+      "bytes": 7749,
+      "sha256": "0d9e99de9cce4e7514c30b35d464c7bb07e85fb1551bf3c32543538f3100c3de"
     },
     {
       "path": "src/renderer/copy/trialsCopy.ts",
@@ -41663,7 +41663,7 @@
       "path": "src/renderer/copy/trialCalendarCopy.ts",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 122,
+      "lineCount": 125,
       "imports": [
         "file:src/renderer/copy/trialsCopy.ts",
         "file:src/shared/contracts.ts",
@@ -77655,8 +77655,8 @@
       "name": "TRIAL_CALENDAR_COPY",
       "kind": "value",
       "file": "src/renderer/copy/trialCalendarCopy.ts",
-      "line": 70,
-      "endLine": 121
+      "line": 73,
+      "endLine": 124
     },
     {
       "id": "symbol:src/renderer/copy/trialCalendarCopy.ts#trialClosesLabel",
