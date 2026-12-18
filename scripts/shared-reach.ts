@@ -43,6 +43,8 @@ export const SHARED_REACH_EXEMPTIONS: Record<string, string> = {
     'softlock-generator-contract.ts': 'Softlock seed contract the softlock gate enforces.',
     'run-soak.ts':
         'The whole-run invariant soak, run by `yarn soak` and its unit test; it plays runs through the game\'s own functions and checks every action, so no run ever imports it.',
+    'seeded-trials-soak.ts':
+        'The soak\'s weekly-trial and challenge runs, played by `yarn soak` and its unit test through the game\'s own start functions; no run imports the soak.',
 
     // Build and script inputs.
     'blueprintAstPoc.ts': 'The dev-only AST round-trip target named in scripts/ast-allowlist.json and read by the Vite dev endpoint; referenced from JSON, so no import edge reaches it.',
