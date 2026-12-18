@@ -63,9 +63,12 @@ const entryResult = (entry: DailyDayPersisted, current: boolean): string => {
     return parts.join(', ');
 };
 
-/** A place as the calendar and the boards read it: provisional while the period is open, final after. */
+/**
+ * A stored place as the calendar reads it. The save keeps the rank the run was given when it posted, always while its
+ * period was open, so after the period it is the place when posted, never a final standing (the board may have moved).
+ */
 const placeLine = (rank: number, standing: TrialStanding, key: string): string =>
-    standing === 'provisional' ? tr`Place ${score(rank)}, provisional until ${trialClosesLabel(key)}` : tr`Place ${score(rank)}, final`;
+    standing === 'provisional' ? tr`Place ${score(rank)}, provisional until ${trialClosesLabel(key)}` : tr`Place ${score(rank)} when posted`;
 
 export const TRIAL_CALENDAR_COPY = {
     open: (): string => tr.s('Calendar'),

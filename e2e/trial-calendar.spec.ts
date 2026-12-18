@@ -129,8 +129,8 @@ test.describe('The trials calendar on the Profile', () => {
         await page.keyboard.press('ArrowLeft');
         expect(await focusedTestId(page)).toBe('trial-calendar-day-20261220');
         await expect(sheet.getByTestId('trial-calendar-detail-result')).toHaveText('floor 60, 12,400 score, the Warden fell');
-        await expect(sheet.getByTestId('trial-calendar-detail-place')).toHaveText('Place 3, final');
-        await expect(sheet.getByTestId('trial-calendar-day-20261220')).toHaveAttribute('aria-label', /Sunday, December 20, 2026\. floor 60, 12,400 score, the Warden fell\. modifier: .+\. Place 3, final/);
+        await expect(sheet.getByTestId('trial-calendar-detail-place')).toHaveText('Place 3 when posted');
+        await expect(sheet.getByTestId('trial-calendar-day-20261220')).toHaveAttribute('aria-label', /Sunday, December 20, 2026\. floor 60, 12,400 score, the Warden fell\. modifier: .+\. Place 3 when posted/);
         await page.screenshot({ path: `${DIR}/02-days-warden-day-1280x720.png` });
         // Up a week twice: into the days before the modifiers began.
         await page.keyboard.press('ArrowUp');
@@ -157,7 +157,7 @@ test.describe('The trials calendar on the Profile', () => {
         await tabTo(page, 'trial-calendar-tab-weeks');
         await page.keyboard.press('Enter');
         await expect(sheet.getByTestId('trial-calendar-week-2026W52')).toContainText('Not played yet');
-        await expect(sheet.getByTestId('trial-calendar-week-2026W51')).toContainText('Place 12, final');
+        await expect(sheet.getByTestId('trial-calendar-week-2026W51')).toContainText('Place 12 when posted');
         for (const [width, height] of SIZES) {
             await page.setViewportSize({ width, height });
             await expectSheetFits(page, width, height);

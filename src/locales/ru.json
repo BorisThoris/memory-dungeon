@@ -4179,7 +4179,6 @@
   "Not played yet": "Ещё не сыграно",
   "Open the calendar of past trials": "Открыть календарь прошлых испытаний",
   "Past trials": "Прошлые испытания",
-  "Place {0}, final": "Место {0}, окончательно",
   "Place {0}, provisional until {1}": "Место {0}, предварительно до {1}",
   "Played": "Сыграно",
   "Provisional until {0}": "Предварительно до {0}",
@@ -4207,5 +4206,6 @@
   "{0} weeks in a row#one": "{0} неделя подряд",
   "{0} weeks in a row#few": "{0} недели подряд",
   "{0} weeks in a row#many": "{0} недель подряд",
-  "{0} weeks in a row#other": "{0} недели подряд"
+  "{0} weeks in a row#other": "{0} недели подряд",
+  "Place {0} when posted": "Место {0} на момент публикации"
 }

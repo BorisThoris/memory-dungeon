@@ -60,10 +60,10 @@ describe('the trials calendar sheet', () => {
         const warden = screen.getByTestId('trial-calendar-day-20261220');
         expect(warden).toHaveTextContent('2060');
         expect(warden.getAttribute('aria-label')).toBe(
-            `Sunday, December 20, 2026. floor 60, 12,400 score, the Warden fell. modifier: ${trialModifiersLine([dailyModifierForDateKey('20261220')])}. Place 3, final`
+            `Sunday, December 20, 2026. floor 60, 12,400 score, the Warden fell. modifier: ${trialModifiersLine([dailyModifierForDateKey('20261220')])}. Place 3 when posted`
         );
         // Before 2026-12-19 a day has no modifier.
-        expect(screen.getByTestId('trial-calendar-day-20261201').getAttribute('aria-label')).toBe('Tuesday, December 1, 2026. floor 23, 4,210 score. Place 88, final');
+        expect(screen.getByTestId('trial-calendar-day-20261201').getAttribute('aria-label')).toBe('Tuesday, December 1, 2026. floor 23, 4,210 score. Place 88 when posted');
         expect(screen.getByTestId('trial-calendar-day-20261218')).not.toHaveAttribute('data-modifier');
         expect(screen.getByTestId('trial-calendar-day-20261219')).toHaveAttribute('data-modifier', 'true');
         expect(screen.getByTestId('trial-calendar-streak')).toHaveTextContent('5 of the last 60 days played · 3 days in a row');
@@ -112,7 +112,7 @@ describe('the trials calendar sheet', () => {
     it('picks a day by pointer', () => {
         renderSheet();
         fireEvent.click(screen.getByTestId('trial-calendar-day-20261220'));
-        expect(screen.getByTestId('trial-calendar-detail-place')).toHaveTextContent('Place 3, final');
+        expect(screen.getByTestId('trial-calendar-detail-place')).toHaveTextContent('Place 3 when posted');
         expect(screen.getByTestId('trial-calendar-detail')).toHaveAttribute('data-state', 'warden');
     });
 
@@ -130,7 +130,7 @@ describe('the trials calendar sheet', () => {
         const last = screen.getByTestId('trial-calendar-week-2026W51');
         expect(last).toHaveTextContent('floor 31, 7,700 score');
         expect(last).toHaveTextContent(trialModifiersLine(weeklyTrialModifiers('2026W51')));
-        expect(last).toHaveTextContent('Place 12, final');
+        expect(last).toHaveTextContent('Place 12 when posted');
         expect(screen.getByTestId('trial-calendar-weeks-line')).toHaveTextContent('1 week played');
     });
 

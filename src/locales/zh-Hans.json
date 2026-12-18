@@ -4023,7 +4023,6 @@
   "Not played yet": "尚未游玩",
   "Open the calendar of past trials": "打开往期试炼日历",
   "Past trials": "往期试炼",
-  "Place {0}, final": "排名 {0}，最终",
   "Place {0}, provisional until {1}": "排名 {0}，暂定至 {1}",
   "Played": "已游玩",
   "Provisional until {0}": "暂定至 {0}",
@@ -4045,5 +4044,6 @@
   "{0} (today)": "{0}（今天）",
   "{0} score": "{0} 分",
   "{0} of the last 60 days played#other": "最近 60 天中游玩了 {0} 天",
-  "{0} weeks in a row#other": "连续 {0} 周"
+  "{0} weeks in a row#other": "连续 {0} 周",
+  "Place {0} when posted": "发布时排名 {0}"
 }

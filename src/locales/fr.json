@@ -4127,7 +4127,6 @@
   "Not played yet": "Pas encore joué",
   "Open the calendar of past trials": "Ouvrir le calendrier des épreuves passées",
   "Past trials": "Épreuves passées",
-  "Place {0}, final": "Place {0}, définitive",
   "Place {0}, provisional until {1}": "Place {0}, provisoire jusqu'au {1}",
   "Played": "Joué",
   "Provisional until {0}": "Provisoire jusqu'au {0}",
@@ -4153,5 +4152,6 @@
   "{0} of the last 60 days played#many": "{0} des 60 derniers jours joués",
   "{0} weeks in a row#one": "{0} semaine d'affilée",
   "{0} weeks in a row#other": "{0} semaines d'affilée",
-  "{0} weeks in a row#many": "{0} semaines d'affilée"
+  "{0} weeks in a row#many": "{0} semaines d'affilée",
+  "Place {0} when posted": "Place {0} à la publication"
 }
