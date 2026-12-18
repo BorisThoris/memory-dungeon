@@ -56,4 +56,4 @@ Focused UI/menu one-shots live in [`../ui/`](../ui/README.md): click, confirm, b
 
 ## Pipeline
 
-Generate offline with ACE-Step, trim to tight one-shots, normalize, keep WAV masters, and export OGG runtime files. Use `scripts/audio-pipeline/jobs.memory-dungeon-app-audio.json` for the full app-audio batch, or `jobs.sfx.example.json` for the smaller gameplay-only example.
+No AI generation (owner, 2026-12-18): the ACE-Step cues here are kept as they are. A new or changed cue is a CC0 recording or a procedural sound: trim to a tight one-shot, normalize, keep the WAV master, and export the OGG runtime file (`yarn audio:export-runtime-ogg`).

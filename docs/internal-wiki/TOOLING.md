@@ -98,12 +98,6 @@ The repo uses a **single** root `tsconfig.json` for `tsc --noEmit` so CSS module
 | `yarn face-panels:manifest:zimage` | Rebuild `face-panels.zimage.manifest.json` (80 tiered motifs, 2× render size) |
 | `yarn face-panels:local:zimage` | Z-Image-Turbo face-panel batch (`face-panels.zimage.manifest.json`); `:dry` variant lists the plan |
 | `yarn face-panels:install:zimage` | Downsample picked takes to the 520×592 `face-panel-NN.png` masters, then run `yarn face-panels:export-runtime-webp` |
-| `yarn audio:ace-step:batch` | `py -3 scripts/audio-pipeline/batch_ace_step.py` — local **ACE-Step 1.5** batch (Python 3.11+ venv; see `scripts/audio-pipeline/README.md`; outputs under `tmp/audio/ace-step/`) |
-| `yarn audio:ace-step:batch:dry` | Same with `--dry-run` (no torch) |
-| `yarn audio:ace-step:app:xl` | Full app batch on the 4B `acestep-v15-xl-turbo` checkpoint (8 steps, two takes) |
-| `yarn audio:ace-step:ambience` | Portfolio run-bed job on XL turbo (three takes) |
-| `yarn audio:ace-step:run-bed` | Gameplay run-loop candidates on XL turbo guided by Ballance-pack reference blends (`jobs.run-bed-ambience.json`; build the blends first with `build-ambience-reference-mix.py`) |
-| `yarn audio:ace-step:run-bed:library` | Comparison candidates guided by the vault beds and the freesound library (`jobs.run-bed-library.json`) |
 | `yarn face-panels:export-runtime-webp` | Export checked-in `face-panel-NN.png` masters to runtime WebP and rebuild `facePanelRasterUrls.ts` |
 | `yarn gen:face-panel-raster-urls` | Rebuild `facePanelRasterUrls.ts` after adding/removing `face-panel-NN.webp` runtime files |
 | `yarn card-normals:export-runtime-webp` | Export checked-in card normal-map PNG masters to smaller runtime WebP maps |
@@ -165,20 +159,8 @@ The repo uses a **single** root `tsconfig.json` for `tsc --noEmit` so CSS module
 | `card-pipeline/trim-png-bounding-box.mjs` | PNG trim |
 | `card-pipeline/cardTextureConstants.mjs` | Shared constants for pipeline |
 | `card-pipeline/*.ps1` | Windows PowerShell helpers for textures |
-| `audio-pipeline/batch_ace_step.py` | ACE-Step 1.5 JSON job batch → `tmp/audio/ace-step/` + manifest |
-| `audio-pipeline/pick-ace-takes.py` | Objective take scoring for `v##` renders → picks JSON for `install-ace-app-outputs.mjs --picks` |
-| `audio-pipeline/jobs.portfolio-ambience.json` | Fallback run bed (`yarn audio:ace-step:ambience`; installed as `assets/audio/portfolio-feedback-pack/demo-ambience-loop.wav`, used only when `music/run-loop.ogg` is absent) |
-| `audio-pipeline/build-ambience-reference-mix.py` | Level-matched crossfade chain of reference tracks (the `dont_modify` beds by default, or a `--list` of paths incl. MP3s) → `reference-audio/*.wav` (gitignored) for `reference_audio` |
-| `audio-pipeline/jobs.run-bed-ambience.json` | Run-loop candidates guided by blends of the Ballance pack (`dont_modify/`, `yarn audio:ace-step:run-bed`) |
-| `audio-pipeline/jobs.run-bed-library.json` | Comparison run-loop candidates: vault beds alone and the curated freesound library next to the repo (`yarn audio:ace-step:run-bed:library`) |
-| `audio-pipeline/run-bed-references-ballance-*.txt`, `run-bed-references*.txt` | Reference track lists (paths relative to the Repos folder, resolved from worktrees too) fed to `build-ambience-reference-mix.py --list` |
-| `audio-pipeline/make-seamless-loop.py` | Seamless loop + RMS/peak match for a chosen ACE-Step loop take (menu/run beds, portfolio ambience) |
-| `audio-pipeline/jobs.example.json` | Example jobs (`text2music`, reference audio, `cover`) |
-| `audio-pipeline/jobs.game-ambient.example.json` | Text-only ambient/menu + run tension (no `samples/` files) |
-| `audio-pipeline/jobs.sfx.example.json` | ACE-Step captions for gameplay one-shots → trim → `src/renderer/assets/audio/sfx/` |
-| `audio-pipeline/MUSIC_SCENE_BRIEF.md` | Main-menu painting translated into caption language for the loops, paired with the Ballance reference blends |
-| `audio-pipeline/RIGHTS.md` / `EVENT_MAP.md` / `PROMPTS.md` | Legal strategy, SFX mapping, caption seeds |
-| `audio-pipeline/README.md` | Install + rights notes for ACE-Step |
+| `audio-pipeline/RIGHTS.md` / `EVENT_MAP.md` | Where each shipped file came from, SFX mapping |
+| `audio-pipeline/README.md` | No AI music or sound generation (owner, 2026-12-18): the ACE-Step pipeline was removed; the shipped tracks are kept as ordinary assets. What is left: the OGG export and the procedural cues |
 
 ## Config files (pointers)
 

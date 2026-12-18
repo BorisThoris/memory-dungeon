@@ -138,8 +138,7 @@ Seed ranges, so nothing collides:
 
 | Source | Recipe |
 |---|---|
-| ACE-Step 1.5 (cues and loops) | `run-ace-batch.mjs` with `CROSS_REPO_LIBS_ROOT` and `ACESTEP_PYTHON` set; `text2music`, 8 steps, key `A minor` (the run music's A, B, D, E frame). Pick takes **by measurement** (`pick-ace-takes.py`: onset spikiness, brightness, level evenness, clipping, loop seam). Then trim, 48 kHz stereo 16-bit WAV masters, and `export-runtime-ogg.mjs` (q4 for sfx/ui, q5 for music). |
-| ACE-Step references | **Text only (`RIGHTS.md` workflow A).** The existing cue jobs were steered by the `dont_modify/` Ballance rip, which `RIGHTS.md` flags for clearance before a commercial release. New jobs carry no `reference_audio`. If one needs steering, use the shipped CC0 takes (`sfx/realm-*.ogg`, `sfx/item-*.ogg`) at 0.2 to 0.4. |
+| ACE-Step 1.5 (cues and loops) | **Removed 2026-12-18 (owner): no AI music or sound generation.** The shipped tracks stay as they are; a new or changed cue is a CC0 recording or a procedural sound. |
 | CC0 recordings | Kenney packs and lentikula / OpenGameArt CC0. Trim to a one-shot. Realm sounds sit at about -19 LUFS and -1.5 dBTP, 48 kHz Ogg q5; item sounds are peak-normalised to -5 dBFS. `"envelope": "natural"`. Credit in `ASSET_SOURCES.md` and `scripts/third-party-notices.mjs`. |
 | Wiring pattern | The manifest entry in `audio/sfx/manifest.json`. The sample plays ahead of a quieter synth layer (0.45x, the `playItemEffectSfx` pattern), so the procedural sound stays as the decode fallback. `preloadSampledSfx` loads it with the run. |
 

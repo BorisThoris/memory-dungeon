@@ -24,10 +24,9 @@ workflow (delivery to `main`, the gate, testing, the hall, the soak, driving the
 - Every track is preloaded with the run (`preloadGameplayMusic`, and the day's pieces through
   `prepareDailyMusic` in the same step): nothing streams or renders in play.
 - A realm loop is not also played anywhere else (the ambient bed is noise only, and off).
-- Any file in `music/realm/` plays, so a new one is chosen before it is installed. Generated audio
-  (ACE-Step) is chosen **by measurement** (onset spikiness, brightness, level evenness, clipping, the
-  loop seam), not left waiting for someone to listen, and levelled to the run loop (-19.3 LUFS).
-  Record the picks and the criteria in the jobs file (`assets/audio/realm-ambience.jobs.json`).
+- Any file in `music/realm/` plays, so a new one is chosen before it is installed, and levelled to the
+  run loop (-19.3 LUFS). No AI music or sound generation (owner, 2026-12-18): the ACE-Step pipeline is
+  removed, and the realm loops it made are kept as ordinary assets.
 
 ## 2. Everything the combo drives climbs with it, without end
 

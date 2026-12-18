@@ -16,4 +16,4 @@
 | game-over-open | `game-over-open.ogg` | Game-over screen reveal |
 | ui-copy | `ui-copy.ogg` | Successful copy/share feedback |
 
-Generated candidates should come from `scripts/audio-pipeline/jobs.memory-dungeon-app-audio.json`, then be trimmed/normalized before replacing these placeholders.
+No AI generation (owner, 2026-12-18): these files are kept as they are. A replacement is a CC0 recording or a procedural sound, trimmed and normalized.

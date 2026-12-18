@@ -41,7 +41,7 @@ Music: `menu-loop.ogg` and `run-loop.ogg` for runtime playback; `menu-loop.wav` 
 
 ## Offline generation
 
-Use `scripts/audio-pipeline/jobs.memory-dungeon-app-audio.json` for the full app-audio ACE-Step batch. Reference audio paths are under `scripts/audio-pipeline/reference-audio/` (run `yarn audio:prep-ace-app` for procedural stubs, or add licensed originals per `reference-audio/README.md`) with conservative `audio_cover_strength` values. Raw renders land under `tmp/audio/ace-step/`; trim one-shots, normalize, and copy finals into:
+No AI music or sound generation (owner, 2026-12-18): the ACE-Step pipeline was removed; the shipped tracks are kept as ordinary assets. To change a sound, replace its master by hand, then copy finals into:
 
 - `src/renderer/assets/audio/sfx/`
 - `src/renderer/assets/audio/ui/`

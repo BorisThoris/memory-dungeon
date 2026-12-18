@@ -179,7 +179,8 @@ and say which one was used.
 - Summaries of files, logs and diffs, per-item batch work, first drafts, and **composition as data**
   (a test hall room layout, a palette, copy variants): the `local-llm` MCP (`delegate`,
   `delegate_batch`). Its output is untrusted: validate it and run the tests.
-- Music and stingers: ACE-Step 1.5 through the repo's `.venv-audio` (evict the Ollama model first).
+- Music and sound: **no AI generation** (owner, 2026-12-18). The ACE-Step pipeline is removed; the shipped
+  tracks are kept as assets. New cues are CC0 recordings or procedural.
 - Art: Z-Image-Turbo or SDXL; TTS: Kokoro; 3D: Hunyuan3D. Art rules: positive-only prompts,
   relightable layers, and no backdrops on the ink-and-paper screens (Collection, Codex, Profile,
   Inventory, Settings).

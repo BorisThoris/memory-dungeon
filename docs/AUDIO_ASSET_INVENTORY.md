@@ -1,5 +1,7 @@
 # Memory Dungeon — audio asset inventory
 
+> **2026-12-18:** No AI music or sound generation (owner, 2026-12-18): the ACE-Step pipeline was removed; the shipped tracks are kept as ordinary assets. The scripts and job files linked below no longer exist; this page records how the kept files were made.
+
 Ultra-deep catalog of **all shipped audio roles** (26 targets): runtime triggers, Memory Dungeon style intent, ACE batch **duration** (ffmpeg trim window via [`install-ace-app-outputs.mjs`](../scripts/audio-pipeline/install-ace-app-outputs.mjs)), **reference** legacy filenames, **materialize** sources, runtime OGG one-shots/music loops, WAV masters, and **procedural** fallbacks.
 
 For end-to-end wiring, see [AUDIO_INTEGRATION.md](./AUDIO_INTEGRATION.md).
