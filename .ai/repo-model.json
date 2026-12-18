@@ -1485,8 +1485,8 @@
     {
       "path": "docs/product/STEAM_RELEASE_PLAN_2026-11-27.md",
       "category": "documentation",
-      "bytes": 30628,
-      "sha256": "1a9509f3e88a5c5092dc9d5f4444fad96d27b4d0f95be9d6afe69beba3622e58"
+      "bytes": 31359,
+      "sha256": "71adc4db7917b31f30678dc47061edb425142a30282b367f9510c70f5855ac70"
     },
     {
       "path": "docs/product/STEAM_ROLLBACK.md",
@@ -2673,8 +2673,8 @@
     {
       "path": "docs/steam/steam-launch-plan.md",
       "category": "documentation",
-      "bytes": 13227,
-      "sha256": "20f230a3aa05a5b183cef769be90af972a20303d661d8b28478092df6aa3364e"
+      "bytes": 16519,
+      "sha256": "4d4b6349195c43f86d7958fa415b45cbade89a661eb3f5b8b41f6d471998d845"
     },
     {
       "path": "docs/steam/steam-store-i18n/brazilian.txt",
@@ -4371,8 +4371,8 @@
     {
       "path": "e2e/keyboard-only-run.spec.ts",
       "category": "test",
-      "bytes": 13064,
-      "sha256": "5243314e7c0de81f590a728922f3f68c80afd8165efc51ec1ee6ac5f4f44f39a"
+      "bytes": 13962,
+      "sha256": "95fec058b5f3354c10bbdeb1a7bc4e16d455cb5d9a384f6f1956d62d0a78a080"
     },
     {
       "path": "e2e/launchOptions.ts",
@@ -4581,8 +4581,8 @@
     {
       "path": "e2e/setup-sheet-depths-fit.spec.ts",
       "category": "test",
-      "bytes": 11464,
-      "sha256": "b263f2c0a5612af86326dfe85bc09abcd623d1534b9b20f5d528a29ce88d1ed6"
+      "bytes": 11652,
+      "sha256": "3dbfdb57d6f10f4b4a45aad15d3c3f6f56548f834750e91c2b12b101403cfc03"
     },
     {
       "path": "e2e/shared-run-key.spec.ts",
@@ -4707,8 +4707,8 @@
     {
       "path": "e2e/ui-fit-contract.spec.ts",
       "category": "test",
-      "bytes": 37335,
-      "sha256": "70fd3a018d762ac8e74ea1303707379de5b550c61173850e9526d284f90399bb"
+      "bytes": 43063,
+      "sha256": "d385af2f7b017a9446e6f35b31212c9f485b20ac96d804ac24325d0b2276667a"
     },
     {
       "path": "e2e/ui-reachability-gate.spec.ts",
@@ -4737,8 +4737,8 @@
     {
       "path": "e2e/uiFit.ts",
       "category": "test",
-      "bytes": 12676,
-      "sha256": "846e98e0e5589a7731618d40e0d4430c23c80a3ca7c1f3a291733894916ec6d0"
+      "bytes": 13011,
+      "sha256": "27e3ef5be10251199a35700a15eb13b7646aaff97cbaa9320a44357919aa945b"
     },
     {
       "path": "e2e/uiReachability.ts",
@@ -14211,8 +14211,8 @@
     {
       "path": "src/renderer/components/ChooseYourPathScreen.module.css",
       "category": "source",
-      "bytes": 40201,
-      "sha256": "ee6d5a948c7ba1dd6840de81d65f9428fe510675fe38447424441124c8c1e23b"
+      "bytes": 45460,
+      "sha256": "2816990730716b5c1235c06f308dee425bb75b4e31c1e3acf14b083d5656e324"
     },
     {
       "path": "src/renderer/components/ChooseYourPathScreen.test.tsx",
@@ -14223,8 +14223,8 @@
     {
       "path": "src/renderer/components/ChooseYourPathScreen.tsx",
       "category": "source",
-      "bytes": 61659,
-      "sha256": "b790510ad3032dce5177fa51e3483d7b50e182b4a46c3e789de7e13d33e33b51"
+      "bytes": 62515,
+      "sha256": "fc4f0710a22f0c4aa06ff1fce0a88034b2b49dc54019794f884a9db83239045b"
     },
     {
       "path": "src/renderer/components/CodexScreen.module.css",
@@ -32276,7 +32276,7 @@
       "path": "src/renderer/components/ChooseYourPathScreen.tsx",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 1031,
+      "lineCount": 1035,
       "imports": [
         "file:src/renderer/assets/ui/index.ts",
         "file:src/renderer/assets/ui/modeArt.ts",
@@ -67551,8 +67551,8 @@
       "name": "default",
       "kind": "ExportAssignment",
       "file": "src/renderer/components/ChooseYourPathScreen.tsx",
-      "line": 1030,
-      "endLine": 1030
+      "line": 1034,
+      "endLine": 1034
     },
     {
       "id": "symbol:src/renderer/components/CodexScreen.tsx#default",

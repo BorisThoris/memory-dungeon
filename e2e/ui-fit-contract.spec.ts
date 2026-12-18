@@ -5,11 +5,14 @@ import { describeFit } from './uiFit';
 import { findUnreachableControls } from './uiReachability';
 import { dismissStartupIntro } from './startupIntroHelpers';
 import { dealEveryTraitFaceUp, measureTraitMarks, openTraitMarkBoard } from './traitMarkLegibility';
+import { auditScreen, PAD } from './deckAudit';
+import { installFakePad, pressPad } from './fakeGamepad';
 import {
     buildPopulatedProfileSaveJson,
     buildVisualSaveJson,
     gotoWithSave,
     mainMenuPlayButton,
+    openChooseYourPath,
     waitForMainMenuPlay,
     openLevel1Play,
     waitLevel1PlayReady
@@ -375,6 +378,92 @@ test.describe('UI fit contract', () => {
             });
         });
     }
+
+    /*
+     * Choose Your Path (`ChooseYourPathScreen`). The weekly trial and the Challenges (entries III and IV, bd918b75)
+     * put entries V and VI below the fold of every phone, behind the page's own scroller: 221px at 390x844, 271 at
+     * 375x667, 93 at 844x390 and 130 at 667x375 (2026-12-18). Nothing here measured the page, so nothing said so.
+     * Its sizes: the contract's, the small upright phone, both sideways phones, and the 1280x720 and 1920x1080
+     * desktops. The clock stands on the day of the next year whose daily and weekly modifiers are the longest
+     * (`Today: Depth 1: Short study`, three weekly marks under September's date), so the entries are at their
+     * tallest. The page is arrived at once and the window changes around it, as a phone turned in the hand.
+     * At every size: the fit report, every entry wholly in the window, every control reached by Tab inside the
+     * window, and by the d-pad (`auditScreen`, the Deck audit's breadth-first walk with the shipping navigation).
+     */
+    const CHOOSE_PATH_VIEWPORTS = [
+        ...VIEWPORTS,
+        { id: 'phone-375x667', width: 375, height: 667 },
+        { id: 'sideways-844x390', width: 844, height: 390 },
+        { id: 'sideways-667x375', width: 667, height: 375 },
+        { id: '1280x720', width: 1280, height: 720 },
+        { id: '1920x1080', width: 1920, height: 1080 }
+    ] as const;
+    const CHOOSE_PATH_NOW = new Date('2027-09-25T12:00:00Z');
+    const CHOOSE_PATH_ENTRIES = [
+        'choose-path-launcher',
+        'choose-path-daily-seed',
+        'choose-path-daily-seed-modifier',
+        'choose-path-weekly-trial',
+        'choose-path-challenges',
+        'mode-pass-and-play',
+        'choose-path-shared-run'
+    ] as const;
+
+    test('choose your path fits every window', async ({ page }) => {
+        test.setTimeout(420_000);
+        await installFakePad(page);
+        await page.clock.setFixedTime(CHOOSE_PATH_NOW);
+        await gotoWithSave(page, buildVisualSaveJson(true));
+        await waitForMainMenuPlay(page, 180_000);
+        await openChooseYourPath(page);
+        const failures: string[] = [];
+        for (const viewport of CHOOSE_PATH_VIEWPORTS) {
+            await page.setViewportSize({ width: viewport.width, height: viewport.height });
+            await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
+            await page.waitForTimeout(700);
+            const summary = `choose your path @ ${viewport.id}`;
+            await page.screenshot({ path: `test-results/ui-fit/choose-path-${viewport.width}x${viewport.height}.png` });
+            failures.push(...(await fitFailures(page, 'choose your path', viewport.id)));
+            for (const testId of CHOOSE_PATH_ENTRIES) {
+                const box = await page.getByTestId(testId).boundingBox();
+                if (!box || box.y < -1 || box.y + box.height > viewport.height + 1 || box.x < -1 || box.x + box.width > viewport.width + 1) {
+                    failures.push(`${summary}: ${testId} not wholly in the window (${JSON.stringify(box)})`);
+                }
+            }
+            // Tab, from nothing focused, through every control of the page: each one focused, inside the window.
+            const tabbed = await page.evaluate(() => {
+                const screen = document.querySelector('[data-testid="choose-path-screen"]');
+                const controls = Array.from(screen?.querySelectorAll<HTMLElement>('button, input, select, a[href]') ?? []).filter(
+                    (el) => !(el as HTMLButtonElement).disabled && el.getClientRects().length > 0
+                );
+                return controls.length;
+            });
+            const reached = new Set<string>();
+            const outside: string[] = [];
+            for (let press = 0; press < tabbed * 2 + 8; press += 1) {
+                await page.keyboard.press('Tab');
+                const at = await page.evaluate(() => {
+                    const el = document.activeElement as HTMLElement | null;
+                    if (!el || !el.closest('[data-testid="choose-path-screen"]')) return null;
+                    const r = el.getBoundingClientRect();
+                    const key = `${el.tagName.toLowerCase()}#${el.getAttribute('data-testid') ?? ''}[${(el.getAttribute('aria-label') ?? el.textContent ?? '').trim().slice(0, 32)}]`;
+                    return { key, inside: r.top >= -1 && r.left >= -1 && r.bottom <= innerHeight + 1 && r.right <= innerWidth + 1 };
+                });
+                if (!at) continue;
+                reached.add(at.key);
+                if (!at.inside) outside.push(at.key);
+            }
+            if (reached.size < tabbed) failures.push(`${summary}: Tab reached ${reached.size} of ${tabbed} controls`);
+            if (outside.length > 0) failures.push(`${summary}: Tab focused outside the window - ${[...new Set(outside)].join(' | ')}`);
+            // The d-pad: every control reachable from where the pad's focus lands.
+            await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
+            await pressPad(page, PAD.down);
+            const deck = await auditScreen(page, 'test-results/ui-fit/choose-path-pad', `choose-path-${viewport.id}`);
+            if (deck.unreachable.length > 0) failures.push(`${summary}: the d-pad cannot reach - ${deck.unreachable.join(' | ')}`);
+            if (deck.noRing.length > 0) failures.push(`${summary}: no focus ring on - ${deck.noRing.join(' | ')}`);
+        }
+        expect(failures, 'choose your path: does not fit every window').toEqual([]);
+    });
 
     /*
      * Profile's runs over time (`run-trends.ts`): the fourth ledger tab, on a full history whose
