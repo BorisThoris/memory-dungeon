@@ -3,7 +3,7 @@
   "generator": "scripts/ai-repo-model.mjs",
   "repository": {
     "name": "memory-dungeon",
-    "trackedFileCount": 4159,
+    "trackedFileCount": 4170,
     "codeFileCount": 1768,
     "exportedSymbolCount": 5823,
     "contentItemCount": 16,
@@ -69,8 +69,8 @@
     {
       "path": ".gitignore",
       "category": "other",
-      "bytes": 1154,
-      "sha256": "d00cf172e50c69f0eb0419490881cedf9a9890b67848ebff8033f2c598408f41"
+      "bytes": 1193,
+      "sha256": "17c84f331bd69e5c3e2e3a1729bac0b0b31442edf382b8f8dee1e342285d3349"
     },
     {
       "path": ".idea/.gitignore",
@@ -927,8 +927,8 @@
     {
       "path": "docs/internal-wiki/DOCS_CATALOG.md",
       "category": "documentation",
-      "bytes": 29338,
-      "sha256": "a27bd435c7815e0717a283d790a7203fae50e93dff74c3d595acf6fe2b89a356"
+      "bytes": 29495,
+      "sha256": "ac827465da5dbb7a774301a0b236f2657d292d950920ef5e0daaab19201a1b48"
     },
     {
       "path": "docs/internal-wiki/E2E_AND_QA.md",
@@ -2721,8 +2721,14 @@
     {
       "path": "docs/steam/steam-store-page.md",
       "category": "documentation",
-      "bytes": 43219,
-      "sha256": "2dbad8a30a94df6e89ea952765ba342f20ef182c1b3a3dc675394538eb68790f"
+      "bytes": 43220,
+      "sha256": "aaac7331ef67996e4890c50cc50fdc5a8ac39409fd9072cb67d39537c6009826"
+    },
+    {
+      "path": "docs/steam/steam-trailer.md",
+      "category": "documentation",
+      "bytes": 8010,
+      "sha256": "ba32367380227aef237cb5ebe8d3c361052244b0b0f4d8f015c86a8ef7a62e56"
     },
     {
       "path": "docs/SYMBOL_GUIDELINES.md",
@@ -6545,6 +6551,66 @@
       "category": "script",
       "bytes": 8632,
       "sha256": "0bd3c0a55bd610c59d9e41e05c47ce36ef60298d542663203f6d7965f204076f"
+    },
+    {
+      "path": "scripts/trailer-pipeline/build.mjs",
+      "category": "script",
+      "bytes": 14768,
+      "sha256": "0baed6a8896190db6351b5740b1990c20a5db13c05bd56888761ecbcef6a9c98"
+    },
+    {
+      "path": "scripts/trailer-pipeline/capture.mjs",
+      "category": "script",
+      "bytes": 13636,
+      "sha256": "d2cb7450f75b82e23106cd495599a3dae21ec5865c227e6740f5cca1b035fc63"
+    },
+    {
+      "path": "scripts/trailer-pipeline/cards.mjs",
+      "category": "script",
+      "bytes": 4830,
+      "sha256": "221fbf6073d51ed6011cc52767629ef127555fc5d9a9229acd389426a645ad15"
+    },
+    {
+      "path": "scripts/trailer-pipeline/edit.json",
+      "category": "script",
+      "bytes": 6435,
+      "sha256": "a693bf379e8fb17f7aa1b13fcf4732dad5975b9b7f303d3508c71ee83596398a"
+    },
+    {
+      "path": "scripts/trailer-pipeline/lines.json",
+      "category": "script",
+      "bytes": 802,
+      "sha256": "bae44ee9d7459bd2e456ba75b6b4966953427d6a3911c9f91e2ddff3fa8da83a"
+    },
+    {
+      "path": "scripts/trailer-pipeline/saves/fresh.json",
+      "category": "script",
+      "bytes": 542,
+      "sha256": "b5dbd5a4acf35f6fe04724ea41b98769487dcf278f018248c443ac3a8c35c5aa"
+    },
+    {
+      "path": "scripts/trailer-pipeline/scenarios/deep.mjs",
+      "category": "script",
+      "bytes": 2119,
+      "sha256": "4f6ad33beb738031f3e420d7177fa88a3248161dd243992d8cc858d5eda0ad96"
+    },
+    {
+      "path": "scripts/trailer-pipeline/scenarios/descent.mjs",
+      "category": "script",
+      "bytes": 2952,
+      "sha256": "416bbfb86b784bccf4eacf5653ba9da6735b6cc0cd9bcc5f363e5573140d01f0"
+    },
+    {
+      "path": "scripts/trailer-pipeline/scenarios/lib.mjs",
+      "category": "script",
+      "bytes": 8329,
+      "sha256": "0dc6fdd9283bb8fbed899727933d7873bc6512a2cb9e3d5ca5160c177bafe92f"
+    },
+    {
+      "path": "scripts/trailer-pipeline/scenarios/scout.mjs",
+      "category": "script",
+      "bytes": 1487,
+      "sha256": "81b2ee363f57e9dde2e59e66c73d5a63bca7030647389257acebffc9986d989e"
     },
     {
       "path": "scripts/typecheck.mjs",
