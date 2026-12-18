@@ -124,8 +124,8 @@ paying):
 | By Mon 4 Jan | Owner + agents | First playable build uploaded (`STEAM_APP_ID=5862720 STEAM_DEPOT_ID=5862721 yarn steam`, then `yarn steam:upload` with the owner's login), played through Steam for 5 minutes, submitted for review (up to 14 business days). The re-rendered audio follows as a build update before release. |
 | **Thu 28 Jan 2027** (target) | Owner | Release. With the fee already paid, the earliest is about 14 days after the page is approved (about 22 Jan if approved 8 Jan); 28 Jan leaves a few days for a slow build review. |
 
-**What Steamworks shows for app 5862720 (read 2026-12-18, nothing changed there).** Release state Unavailable, no
-release date, no launch discount; package `Memory Dungeon` (2014974) hidden with no approved price; one depot,
+**What Steamworks shows for app 5862720 (read 2026-12-18; filled in 2026-12-19 with the owner's go-ahead, below).**
+Release state Unavailable, no launch discount; package `Memory Dungeon` (2014974) hidden, priced at the $7.99 tier on 2026-12-19; one depot,
 **5862721** "Memory Dungeon Content" (`STEAM_DEPOT_ID=5862721`), no build uploaded yet. Steam's release rules on the
 page: both reviews approved, Coming Soon for two weeks, and 21 days since the first app credit was bought (long past).
 **Build reviews are "currently taking up to 14 business days"**, so the build review, not the fee or the page, now
@@ -136,14 +136,39 @@ an update before release.
 | Checklist (store presence) | State |
 |---|---|
 | Descriptions, capsule images, library assets, developer and publisher names | done |
-| Basic info, supported players, content survey, planned release date, controller support description, 5+ gameplay screenshots, support info, descriptive tags | to do (the copy, survey answers, tags and 10 screenshots are drafted in `steam-store-page.md`, `STEAM_CONTENT_SURVEY_2026-12-07.md`, `project-media/steam-art/shots/`) |
+| Basic info, supported players, Early Access questions, content survey, planned release date, controller support description, support info, descriptive tags | done 2026-12-19 (details below) |
+| 5+ gameplay screenshots | to do (the owner's upload; the browser upload needs their approval at the PC). Six are staged in `D:\agent-work\memory-dungeon\2026-12-18-steam\upload-shots\`: three 1920x1080 stills from trailer v1 with no caption on screen, plus `frozen-cards`, `triples-floor` and `camp-store`. Five other files in `project-media/steam-art/shots/` show the test pace's TEST tag in the run bar (forest-chain, forest-match, storm-colossus, storm-inferno-combo, water-realm-board): recapture them on the normal pace before using them |
 | App icon, shortcut icon (Community) | to do (`project-media/steam-art/community_icon.jpg`, `shortcut_icon.png`) |
-| Cloud saves, achievements, accessibility features | recommended, to do (`yarn steam:partner-config`, `steam-cloud.md`) |
+| Cloud saves, achievements | recommended, to do (`yarn steam:partner-config`, `steam-cloud.md`) |
+| Accessibility features | done 2026-12-19 |
 
 | Checklist (game build) | State |
 |---|---|
 | System requirements, app configuration, depot, install directory, depot languages, packages match, Windows depot, depots attached | done |
-| Platform support matches (Steamworks and the store page disagree on OS: Windows only), pricing and published pricing, **gameplay trailer visible on the store (required)**, user agreement settings, a build uploaded, played through Steam for 5 minutes, launch options, common redistributables | to do |
+| Platform support matches (Windows, 64-bit only), pricing and published pricing ($7.99 tier, every currency), user agreement settings (no EULA), launch options (`Memory Dungeon.exe`, Windows, 64-bit), common redistributables (VC++ 2026, for the steamworks native module) | done 2026-12-19, Steamworks settings published |
+| **Gameplay trailer visible on the store (required)**, a build uploaded, played through Steam for 5 minutes | to do (the owner: the 44 MB trailer is over the browser tool's upload size, and the build upload needs the owner's steamcmd login) |
+
+What was entered on 2026-12-19 (store page edits are a draft until the page is submitted for review):
+- Players: single-player, and local (shared or split screen) PvP for Pass and Play; Remote Play Together left on.
+  Genres Casual (primary), Indie, Strategy; 20 tags (Casual, Strategy, Card Game, Roguelike, Roguelite, ...).
+- Controller: partial support, Xbox controllers (no controller glyphs, so not full support; no PlayStation, no
+  Steam Input).
+- Accessibility: adjustable difficulty, save anytime, custom volume controls, colour alternatives, contrast
+  controls, camera comfort, keyboard-only, mouse-only and touch-only play; timed input without quick-time events.
+  Not claimed: adjustable text size (interface scaling only), narrated menus, captions, subtitles.
+- Package price: the $7.99 tier with Steam's multi-variable conversion (GBP 6.49, EUR 7.79, ...), set to publish after Valve's review.
+- Release date Thu 28 Jan 2027, 10:00 PST; customers see "January 2027", so a slipped build review does not break
+  a shown date.
+- Support website: the itch page. No support e-mail is set (the owner's choice of address).
+- Early Access ticked, the six answers from `steam-store-page.md` (the "full version" answer reworded to Valve's
+  "We plan to" form; "full controller support" softened to "controller support on every screen"; the price answer names no
+  currency, as the form asks: "We plan to raise the price when the game leaves Early Access").
+- About This Game: "31 achievements" corrected to 49, and the "If your memory isn't your strong suit" section added.
+- Content survey **published**: no mature content; general topics Fear (bleak, not realistic) and Online
+  interactivity (the global record shows typed names); violence only the "bones/skeletons" line (skulls in the art),
+  which gives Germany a 12 with "Gewalt"; Brazil 10. Generative AI: yes, pre-generated only, with the statement from
+  `STEAM_CONTENT_SURVEY_2026-12-07.md` widened to "the music and many of the sound effects (ACE-Step 1.5)", since the
+  authored cues of 16 Dec (boss stings, store-open, dread, relic-fire, study tick) are ACE-Step takes too.
 
 Defaults this timeline takes so nothing waits (each still the owner's to change): no demo at launch (one can follow
 as its own app); the store lists English only until a native review (the game still ships its six drafted
