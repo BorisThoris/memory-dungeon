@@ -145,6 +145,10 @@ test.describe('The trials calendar on the Profile', () => {
             await page.setViewportSize({ width, height });
             await page.getByTestId('trial-calendar-day-20261130').scrollIntoViewIfNeeded();
             await expectSheetFits(page, width, height);
+            // Wide, and sideways on a phone, the three months stand side by side; upright on a phone they stack.
+            const tops = await sheet.locator('[role="grid"]').evaluateAll((grids) => grids.map((grid) => Math.round(grid.getBoundingClientRect().top)));
+            expect(tops).toHaveLength(3);
+            expect(new Set(tops).size).toBe(width >= 800 ? 1 : 3);
             await page.screenshot({ path: `${DIR}/03-days-${width}x${height}.png` });
         }
 
