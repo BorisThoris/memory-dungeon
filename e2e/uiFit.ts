@@ -20,8 +20,12 @@ export interface FitReport {
     overlapping: string[];
 }
 
-export const describeFit = async (page: Page): Promise<FitReport> =>
-    page.evaluate(() => {
+/**
+ * `scope`, a selector, judges only what is inside the first element it matches (a dialog over a screen that has
+ * its own fit to answer for); the whole document when left out.
+ */
+export const describeFit = async (page: Page, scope?: string): Promise<FitReport> =>
+    page.evaluate((scopeSelector) => {
         // Screen-reader-only text is clipped on purpose and parked outside the window; it is
         // not something a player can see, so it is not something that can fail to fit.
         const srOnly = (el: Element): boolean => {
@@ -73,7 +77,8 @@ export const describeFit = async (page: Page): Promise<FitReport> =>
             const text = (el.textContent ?? '').trim().slice(0, 32);
             return testId ? `[${testId}] ${text}` : `${el.tagName.toLowerCase()} ${text}`;
         };
-        const all = Array.from(document.querySelectorAll('*'));
+        const root: ParentNode = (scopeSelector ? document.querySelector(scopeSelector) : null) ?? document;
+        const all = Array.from(root.querySelectorAll('*'));
         const leaves = all.filter((el) => el.children.length === 0 && (el.textContent ?? '').trim().length > 0 && shown(el));
         // What a leaf actually shows: its box cut down by every clipping ancestor. A card whose
         // meta line runs past its clipped cell is clipped, not overlapping the pager below it.
@@ -221,5 +226,5 @@ export const describeFit = async (page: Page): Promise<FitReport> =>
         }
 
         return { scrollers, undersized, clipped, belowFold, covered, overlapping };
-    });
+    }, scope ?? null);
 

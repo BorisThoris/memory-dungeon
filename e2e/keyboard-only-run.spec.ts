@@ -90,13 +90,28 @@ const turnCard = async (page: Page, targetId: string): Promise<boolean> => {
     if (!(await steerTo(page, targetId))) return false;
     const before = (await readRun(page)).flipped.length;
     await page.keyboard.press('Enter');
-    await expect
-        .poll(async () => {
-            const now = await readRun(page);
-            return now.flipped.includes(targetId) || now.flipped.length !== before || now.status !== 'playing'
-                || now.tiles.find((tile) => tile.id === targetId)?.state !== 'hidden';
-        }, { timeout: 15_000, message: `Enter on ${targetId} turned nothing` })
-        .toBe(true);
+    let reads = 0;
+    try {
+        await expect
+            .poll(async () => {
+                const now = await readRun(page);
+                reads += 1;
+                return now.flipped.includes(targetId) || now.flipped.length !== before || now.status !== 'playing'
+                    || now.tiles.find((tile) => tile.id === targetId)?.state !== 'hidden';
+            }, { timeout: 15_000, message: `Enter on ${targetId} turned nothing` })
+            .toBe(true);
+    } catch (error) {
+        /*
+         * Two failures that are not a dropped key, both seen on a loaded VM (2026-12-18): the page answered no
+         * read at all in the window (the renderer starved through a floor clear, and the snapshot showed the
+         * next floor), and the board's WebGL context was lost, when the board rightly takes no key. Say which.
+         */
+        const gpuLost = await page.getByTestId('tile-board-gpu-lost').isVisible().catch(() => false);
+        const why = reads === 0 ? 'the page answered no read in the window (a starved renderer, not a dropped key)'
+            : gpuLost ? 'the board lost its WebGL context and takes no key until it is restored' : null;
+        if (why) throw new Error(`Enter on ${targetId}: ${why}`, { cause: error });
+        throw error;
+    }
     return true;
 };
 

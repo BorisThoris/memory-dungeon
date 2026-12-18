@@ -73,12 +73,14 @@ const openSheet = async (page: Page): Promise<void> => {
 };
 
 /**
- * What does not fit at the window the page has now: the fit contract's report, and Start run outside the window.
- * A scroller is the sheet's only if it is in the dialog: Choose Your Path behind it is a page of its own,
- * and at 375x667 it scrolls with or without the sheet (its library list is the fit contract's to judge).
+ * What does not fit at the window the page has now: the fit contract's report on the sheet, and Start run outside
+ * the window. Only the sheet is judged: Choose Your Path behind it is a page of its own, and at 375x667 it scrolls
+ * with or without the sheet (its library list is the fit contract's to judge). Its Challenges row (2026-12-18)
+ * put the page's lower sections past the fold behind the sheet at every phone size, which is that page's report,
+ * not this one's.
  */
 const failuresHere = async (page: Page, label: string): Promise<string[]> => {
-    const fit = await describeFit(page);
+    const fit = await describeFit(page, '[data-testid="classic-setup-sheet"]');
     const report = {
         ...fit,
         scrollers: fit.scrollers.filter((row) => row.startsWith('[overlay-modal-body]')),
