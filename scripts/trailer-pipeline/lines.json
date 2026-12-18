@@ -1,0 +1,15 @@
+{
+    "lines": [
+        { "id": "l1-reactions", "text": "Matches set off chain reactions" },
+        { "id": "l2-remember", "text": "Remember every card" },
+        { "id": "l2-find", "text": "Find its pair" },
+        { "id": "l3-chain", "text": "Keep the chain. The board breaks for you." },
+        { "id": "l4-store", "text": "A store every third floor" },
+        { "id": "l4-relics", "text": "Relics bend the rules" },
+        { "id": "l5-realms", "text": "Five realms. Their weather plays against you." },
+        { "id": "l6-colossus", "text": "Fell the Colossus" },
+        { "id": "l7-warden", "text": "Face the Warden" },
+        { "id": "l8-back", "text": "Then Endless, twenty Depths, a trial every week" }
+    ],
+    "end": { "text": "Wishlist on Steam", "sub": "A memory roguelite" }
+}

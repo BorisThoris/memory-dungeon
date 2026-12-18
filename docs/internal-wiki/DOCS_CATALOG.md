@@ -350,6 +350,7 @@
 | [product/SEEDED_TRIALS_2026-12-18.md](../product/SEEDED_TRIALS_2026-12-18.md) | The weekly trial (an ISO week's seed with two or three modifiers), the daily's modifier of the day from 2026-12-19 UTC, and ten authored challenges: the modifier pool, the boards, the records, the Depth-ladder guard and the winnability measurement (2026-12-18) |
 | [steam/steam-launch-plan.md](../steam/steam-launch-plan.md) | The Steam launch plan: page, festival, pricing and launch timing (2026-11-28) |
 | [steam/steam-store-page.md](../steam/steam-store-page.md) | Draft Steam store page text for the owner's review: no app id yet (2026-11-28) |
+| [steam/steam-trailer.md](../steam/steam-trailer.md) | Steam gameplay trailer v1: the script, how the takes are captured and the cut rebuilt (2026-12-18) |
 | [steam/steam-deck-verified.md](../steam/steam-deck-verified.md) | Steam Deck Verified: Valve's criteria as a checklist, what the pad-only walk at 1280x800 and 1280x720 proves, what only a real Deck can (2026-12-17) |
 | [steam/steam-cloud.md](../steam/steam-cloud.md) | Steam Cloud: the save changed on disk under the running game, the four cases before and after, what a real Steam build must prove (2026-12-16) |
 | [steam/steam-store-i18n/README.md](../steam/steam-store-i18n/README.md) | The store page's translations: source text and one file per Steam language (2026-11-28) |

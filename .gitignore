@@ -44,3 +44,4 @@ project-media/.captures/
 .gate-cache/
 # ST-8 playtest sessions: testers' runs stay out of the repo (docs/product/PLAYTEST_KIT_RESEARCH_RULES.md)
 playtest-round-*/
+/project-media/steam-art/trailer/*.mp4

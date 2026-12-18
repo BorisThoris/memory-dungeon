@@ -1,0 +1,224 @@
+{
+    "about": "The cut of trailer v1. Each shot: take, from (a mark in the take's marks.json, plus or minus seconds), dur (s), lines laid over it (id from lines.json, at/dur in s within the shot), optional crop [x, y, w, h] and push (slow push-in). Shots dissolve 0.3 s into each other.",
+    "shots": [
+        {
+            "beat": "hook: a grove cascade at Fever on the Thunder Spire, into a Kindled Sky reaction",
+            "take": "descent",
+            "from": "f4-play+0.5",
+            "dur": 5.6,
+            "lines": [
+                {
+                    "id": "l1-reactions",
+                    "at": 2.2,
+                    "dur": 3.1
+                }
+            ]
+        },
+        {
+            "beat": "the rule: the deal and the study period",
+            "take": "descent",
+            "from": "f1-board+0.2",
+            "dur": 3.4,
+            "lines": [
+                {
+                    "id": "l2-remember",
+                    "at": 0.5,
+                    "dur": 2.7
+                }
+            ]
+        },
+        {
+            "beat": "the rule: two flips, a match, the pop",
+            "take": "descent",
+            "from": "f1-play+0.1",
+            "dur": 3.5,
+            "lines": [
+                {
+                    "id": "l2-find",
+                    "at": 0.3,
+                    "dur": 3.0
+                }
+            ]
+        },
+        {
+            "beat": "the chain: Fire, Blaze, Grove, the floor clears",
+            "take": "descent",
+            "from": "f2-play+1.2",
+            "dur": 5.6,
+            "lines": [
+                {
+                    "id": "l3-chain",
+                    "at": 0.3,
+                    "dur": 3.6
+                }
+            ]
+        },
+        {
+            "beat": "the run: the store stop, a relic bought",
+            "take": "descent",
+            "from": "store+0.2",
+            "dur": 4.2,
+            "crop": [
+                380,
+                0,
+                1160,
+                652
+            ],
+            "lines": [
+                {
+                    "id": "l4-store",
+                    "at": 0.25,
+                    "dur": 1.8
+                },
+                {
+                    "id": "l4-relics",
+                    "at": 2.15,
+                    "dur": 1.9
+                }
+            ]
+        },
+        {
+            "beat": "realms: the Thunder Spire's storm over a study",
+            "take": "descent",
+            "from": "f4-board+1.0",
+            "dur": 3.4,
+            "lines": [
+                {
+                    "id": "l5-realms",
+                    "at": 0.3,
+                    "dur": 3.0
+                }
+            ]
+        },
+        {
+            "beat": "realms: the doors before the boss, three realms to choose from",
+            "take": "descent",
+            "from": "f13-doors+0.1",
+            "dur": 2.3
+        },
+        {
+            "beat": "realms: the Frozen Reach",
+            "take": "descent",
+            "from": "f7-play-0.4",
+            "dur": 2.6
+        },
+        {
+            "beat": "the Colossus cracks and falls",
+            "take": "descent",
+            "from": "f7-play+0.9",
+            "dur": 4.6,
+            "lines": [
+                {
+                    "id": "l6-colossus",
+                    "at": 0.3,
+                    "dur": 3.9
+                }
+            ]
+        },
+        {
+            "beat": "the Warden's hall: the deal under the Warden",
+            "take": "deep",
+            "from": "f40-board+0.1",
+            "dur": 2.6
+        },
+        {
+            "beat": "the Warden's floor at Fever: Frost, Frostbloom, the Warden felled",
+            "take": "deep",
+            "from": "f40-clear-4.8",
+            "dur": 4.6,
+            "lines": [
+                {
+                    "id": "l7-warden",
+                    "at": 0.3,
+                    "dur": 3.4
+                }
+            ]
+        },
+        {
+            "beat": "The Warden falls: the Descent won, Endless offered",
+            "take": "deep",
+            "from": "warden-felled+0.4",
+            "dur": 3.8,
+            "crop": [
+                560,
+                315,
+                800,
+                450
+            ],
+            "lines": [
+                {
+                    "id": "l8-back",
+                    "at": 0.5,
+                    "dur": 3.1
+                }
+            ]
+        }
+    ],
+    "end": {
+        "dur": 5.5
+    },
+    "poster": 3.2,
+    "fx": [
+        {
+            "mark": "^fx-flip$",
+            "file": "flip.ogg",
+            "gain": 0.55
+        },
+        {
+            "mark": "^fx-match-(none|clean)$",
+            "file": "match-tier-low.ogg",
+            "gain": 0.8
+        },
+        {
+            "mark": "^fx-match-sharp$",
+            "file": "match-tier-mid.ogg",
+            "gain": 0.8
+        },
+        {
+            "mark": "^fx-match-fever$",
+            "file": "match-tier-high.ogg",
+            "gain": 0.8
+        },
+        {
+            "mark": "^fx-clear$",
+            "file": "floor-clear.ogg",
+            "gain": 0.8
+        },
+        {
+            "mark": "^store-buy$",
+            "file": "drop-rare.ogg",
+            "gain": 0.7
+        }
+    ],
+    "music": {
+        "about": "The bed follows the realm on screen, as the run's music does (each realm's loop, crossfaded 1.5 s on the cut). TRAILER_MUSIC or --music replaces the whole bed with one file.",
+        "bed": [
+            {
+                "file": "src/renderer/assets/audio/music/realm/storm-ambience.ogg",
+                "from": 0
+            },
+            {
+                "file": "src/renderer/assets/audio/music/realm/grove-ambience.ogg",
+                "from": 5.2
+            },
+            {
+                "file": "src/renderer/assets/audio/music/realm/storm-ambience.ogg",
+                "from": 20.6,
+                "offset": 8
+            },
+            {
+                "file": "src/renderer/assets/audio/music/realm/frost-ambience.ogg",
+                "from": 25.7
+            },
+            {
+                "file": "src/renderer/assets/audio/music/realm/tide-ambience.ogg",
+                "from": 32.3
+            }
+        ]
+    },
+    "mix": {
+        "about": "Music leads; the game's effects sit about 3 LU under it (measured: music -19.3 LUFS, effects stem -12.2 LUFS before this gain).",
+        "music": 1.0,
+        "fx": 0.32
+    }
+}

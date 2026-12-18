@@ -1,0 +1,19 @@
+{
+    "schemaVersion": 10,
+    "bestScore": 0,
+    "achievements": {},
+    "settings": {
+        "masterVolume": 0,
+        "musicVolume": 0,
+        "sfxVolume": 0,
+        "displayMode": "windowed",
+        "uiScale": 1,
+        "reduceMotion": false,
+        "pairProximityHintsEnabled": false,
+        "tileFocusAssist": false,
+        "debugFlags": { "showDebugTools": false, "allowBoardReveal": false, "disableAchievementsOnDebug": true }
+    },
+    "onboardingDismissed": true,
+    "lastRunSummary": null,
+    "powersFtueSeen": true
+}

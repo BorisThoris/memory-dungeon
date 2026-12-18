@@ -365,10 +365,10 @@ lands); 7 Wanderers or masks on a deep floor; 8 Pass and Play with two scores; 9
 good result; 10 a calm early floor at study time, to show what a new player sees first.
 
 ## Trailer (optional, strongly recommended)
-None in Steam format yet. The only video is a 10 s portrait reel (`public/trailers/reel.mp4`, 1080x1920,
-"Remember this. Find its pair. Break the chain.") made for social posts. Steam wants landscape MP4 (H.264,
-AAC), 1920x1080, gameplay in the first seconds (Steam cuts its microtrailers from the first trailer). The
-release plan's Workstream F lists what it should show.
+Trailer v1 (2026-12-18): `project-media/steam-art/trailer/memory-dungeon-trailer-v1.mp4`, 48 s, 1920x1080 at
+60 fps, H.264 + AAC, gameplay from the first frame. Its script, how it was captured and how to rebuild it (and swap in
+the re-rendered music) are in [`steam-trailer.md`](steam-trailer.md). The 10 s portrait reel
+(`public/trailers/reel.mp4`) stays for social posts.
 
 ## Unverified
 - **The weaker-memory section (2026-12-13)** is in all seven files; the six translations were drafted 2026-12-14 by
