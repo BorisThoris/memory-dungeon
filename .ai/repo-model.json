@@ -4701,8 +4701,8 @@
     {
       "path": "e2e/ui-fit-contract.spec.ts",
       "category": "test",
-      "bytes": 37335,
-      "sha256": "70fd3a018d762ac8e74ea1303707379de5b550c61173850e9526d284f90399bb"
+      "bytes": 43063,
+      "sha256": "d385af2f7b017a9446e6f35b31212c9f485b20ac96d804ac24325d0b2276667a"
     },
     {
       "path": "e2e/ui-reachability-gate.spec.ts",
@@ -14013,8 +14013,8 @@
     {
       "path": "src/renderer/components/ChooseYourPathScreen.module.css",
       "category": "source",
-      "bytes": 41530,
-      "sha256": "a4d83ea58d731fac54d094ae80334b06087271c9d31c575fd8e5900339ea6056"
+      "bytes": 45460,
+      "sha256": "2816990730716b5c1235c06f308dee425bb75b4e31c1e3acf14b083d5656e324"
     },
     {
       "path": "src/renderer/components/ChooseYourPathScreen.test.tsx",
@@ -14025,8 +14025,8 @@
     {
       "path": "src/renderer/components/ChooseYourPathScreen.tsx",
       "category": "source",
-      "bytes": 61659,
-      "sha256": "b790510ad3032dce5177fa51e3483d7b50e182b4a46c3e789de7e13d33e33b51"
+      "bytes": 62515,
+      "sha256": "fc4f0710a22f0c4aa06ff1fce0a88034b2b49dc54019794f884a9db83239045b"
     },
     {
       "path": "src/renderer/components/CodexScreen.module.css",
@@ -32078,7 +32078,7 @@
       "path": "src/renderer/components/ChooseYourPathScreen.tsx",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 1031,
+      "lineCount": 1035,
       "imports": [
         "file:src/renderer/assets/ui/index.ts",
         "file:src/renderer/assets/ui/modeArt.ts",
@@ -67353,8 +67353,8 @@
       "name": "default",
       "kind": "ExportAssignment",
       "file": "src/renderer/components/ChooseYourPathScreen.tsx",
-      "line": 1030,
-      "endLine": 1030
+      "line": 1034,
+      "endLine": 1034
     },
     {
       "id": "symbol:src/renderer/components/CodexScreen.tsx#default",
