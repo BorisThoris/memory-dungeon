@@ -95,8 +95,9 @@
 .months {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.9rem 1.2rem;
+    gap: 0.7rem 0.9rem;
     justify-content: center;
+    align-items: flex-start;
 }
 
 .month {
@@ -116,7 +117,7 @@
 
 .week {
     display: grid;
-    grid-template-columns: repeat(7, var(--trial-calendar-cell, 2.15rem));
+    grid-template-columns: repeat(7, var(--trial-calendar-cell, 1.95rem));
     gap: 2px;
 }
 
@@ -132,7 +133,7 @@
     display: grid;
     align-content: center;
     justify-items: center;
-    height: var(--trial-calendar-cell-height, 2.4rem);
+    height: var(--trial-calendar-cell-height, 2.25rem);
     border-radius: 3px;
     font-variant-numeric: lining-nums tabular-nums;
 }
@@ -148,6 +149,7 @@
     background: transparent;
     color: var(--margin-paper);
     cursor: pointer;
+    scroll-margin: 2.5rem 0 6.5rem;
 }
 
 .date {
@@ -208,10 +210,18 @@
     outline-offset: 1px;
 }
 
+/*
+ * The day in focus stays in view under the grid: where the sheet scrolls (a phone, either way up), the detail sits on the
+ * body's lower edge while the months pass under it, and a day the arrows reach scrolls clear of it.
+ */
 .detail {
+    position: sticky;
+    bottom: 0;
+    z-index: 1;
     display: grid;
     gap: 0.15rem;
     padding: 0.5rem 0.7rem;
+    background: var(--margin-ink, #131111);
     border: 1px solid var(--margin-hairline-soft);
     border-left: 2px solid var(--margin-hairline);
     border-radius: 3px;
@@ -283,5 +293,21 @@
 
     .legend {
         display: none;
+    }
+
+    /* Two lines rather than four: the parts of the detail run on side by side. */
+    .detail {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0 0.9rem;
+        padding: 0.3rem 0.6rem;
+    }
+
+    .detailHeading {
+        flex-basis: 100%;
+    }
+
+    .day {
+        scroll-margin-bottom: 4rem;
     }
 }

@@ -78,14 +78,15 @@ describe('the daily calendar', () => {
         expect(december.weeks[0]?.[0]).toBeNull();
         expect(december.weeks[0]?.[1]).toMatchObject({ dateKey: '20261201', dayOfMonth: 1 });
         expect(december.weeks[0]?.[1]?.day?.entry?.wardenFelled).toBe(true);
-        // The 25th to the 31st are still to come: on the grid, not in the window.
+        // The 25th to the 27th are still to come: in today's week, not in the window; the week after is left off.
         const dates = december.weeks.flat().filter((cell) => cell !== null);
-        expect(dates).toHaveLength(31);
-        expect(dates.filter((cell) => cell.day === null).map((cell) => cell.dayOfMonth)).toEqual([25, 26, 27, 28, 29, 30, 31]);
+        expect(dates).toHaveLength(27);
+        expect(dates.filter((cell) => cell.day === null).map((cell) => cell.dayOfMonth)).toEqual([25, 26, 27]);
         for (const month of calendar.months) for (const week of month.weeks) expect(week).toHaveLength(7);
-        // October is in the grid only from the 26th.
-        const october = calendar.months[0]!.weeks.flat().filter((cell) => cell?.day);
-        expect(october.map((cell) => cell?.dayOfMonth)).toEqual([26, 27, 28, 29, 30, 31]);
+        // October keeps only the week the window starts in: the 26th to the 31st, a pad for 1 November.
+        expect(calendar.months[0]!.weeks).toHaveLength(1);
+        expect(calendar.months[0]!.weeks[0]!.map((cell) => cell?.dayOfMonth ?? null)).toEqual([26, 27, 28, 29, 30, 31, null]);
+        expect(calendar.months[1]!.weeks).toHaveLength(6);
     });
 
     it('reads the days in a row as an observation, up to today or yesterday', () => {

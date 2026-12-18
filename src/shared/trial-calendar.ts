@@ -76,7 +76,10 @@ export interface TrialCalendarMonth {
     readonly year: number;
     /** 1 to 12. */
     readonly month: number;
-    /** Monday-first rows of seven: `null` pads the first row before the 1st and the last row after the month ends. */
+    /**
+     * Monday-first rows of seven, only the weeks holding a day of the window: `null` pads a row before the 1st and after the
+     * month's last day; a date of a kept row outside the window is a cell with no day.
+     */
     readonly weeks: readonly (readonly (TrialCalendarCell | null)[])[];
 }
 
@@ -128,7 +131,10 @@ export const buildDailyCalendar = (save: Pick<SaveData, 'playerStats'>, nowMs: n
             cells.push({ dateKey, dayOfMonth, day: byKey.get(dateKey) ?? null });
         }
         while (cells.length % 7 !== 0) cells.push(null);
-        const weeks = Array.from({ length: cells.length / 7 }, (_, row) => cells.slice(row * 7, row * 7 + 7));
+        // A week with no day of the window in it is left off: the first and last month show only the weeks the window reaches.
+        const weeks = Array.from({ length: cells.length / 7 }, (_, row) => cells.slice(row * 7, row * 7 + 7)).filter((week) =>
+            week.some((cell) => cell?.day)
+        );
         return { monthKey, year, month, weeks };
     });
     return {
