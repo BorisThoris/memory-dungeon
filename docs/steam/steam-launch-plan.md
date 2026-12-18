@@ -102,7 +102,7 @@ paying):
 
 | Rule | Effect |
 |---|---|
-| Waiting period after the $100 app fee: 30 days (the 27 November plan read 21; this plan assumes the longer), counted from payment | The owner says a fee is already paid. If it was paid before about 28 Dec, the wait is not what sets the date; the store review and the 14 days of Coming Soon are. |
+| Waiting period after the $100 app fee: 30 days (the 27 November plan read 21; this plan assumes the longer), counted from payment | Paid: app 5862720 exists. If the fee was paid before about 28 Dec, the wait is not what sets the date; the store review and the 14 days of Coming Soon are. |
 | Store page review, 3-5 business days, slower now (Valve's own reason for cancelling the Fest) and over Valve's holiday | Submit the page the day the fee is paid; the capsules (`project-media/steam-art/`), 10 screenshots and the drafted copy exist. |
 | Coming Soon public at least 14 days before release | Page approved by about 8 Jan leaves room for a late-January release. |
 | Build review, a few business days | Submit the release build by about Mon 11 Jan. It needs the re-rendered audio (below) and the real app id baked in (`yarn steam`, `yarn steam:upload`). |
@@ -110,7 +110,7 @@ paying):
 
 | When | Who | What |
 |---|---|---|
-| Now (by Mon 21 Dec) | Owner | Confirm the unused app credit (Steamworks); create the app; set the name and price; submit the store page with the existing art and the drafted copy; sign the content survey. |
+| Now (by Mon 21 Dec) | Owner | In app 5862720: set the name and price; submit the store page with the existing art and the drafted copy; sign the content survey. |
 | 21 Dec - 8 Jan | Agents | Re-render the Ballance-steered audio from text only (the one code-side blocker for a paid release). Trailer v1 from real play. |
 | 21 Dec - 8 Jan | Owner | Partner-site rows: 49 achievements and icons, three stats, the leaderboards (best score, deepest floor, the daily and weekly patterns), rich presence file, Auto-Cloud. |
 | ~8 Jan | Valve | Store page approved; Coming Soon goes live. |
