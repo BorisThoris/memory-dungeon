@@ -141,6 +141,21 @@ From 2026-12-19 UTC each day carries one modifier (a kit, Wild, a vow or Depth 1
 (`DAILY_<YYYYMMDD>_R<rules>_<code>`); days before are unchanged. The weekly trial runs on this same machinery with an ISO
 week for a day. See [`SEEDED_TRIALS_2026-12-18.md`](SEEDED_TRIALS_2026-12-18.md).
 
+## Since: the calendar of past trials and the provisional place (2026-12-18)
+
+Gap 4 of [`COMPETITOR_REFRESH_2026-12-18.md`](COMPETITOR_REFRESH_2026-12-18.md), presentation only: no rule, save field or
+rules version changed. The Profile's Recent runs tab has a **Calendar** link beside the daily line. It opens a sheet
+(`TrialCalendarSheet.tsx`, model in `src/shared/trial-calendar.ts`). **Days** shows the last 60 UTC days as Monday-first
+month grids. Each day shows whether it was played, left unfinished or ended with the Warden felled, plus the floor
+reached, and a gold tick from 2026-12-19 on, when days have a modifier. The day in focus is spelled out under the grid:
+score, floor, modifier, and the stored Steam place, provisional on today and final before. The line above the grid
+counts the days played and the days in a row, as an observation. **Weeks** lists the weekly trial newest first, back to
+the first week played. The grid keeps one tab stop. The arrow keys move a day or a week, and Home and End jump to the ends
+of the window. A pad sends the same keys, because `gamepadNavigation.ts` gives a `role="grid"` first refusal, as it does a
+toolbar. The trial boards (`DailyBoard.tsx`) now mark the player's place provisional until the day or week closes,
+naming the UTC time it closes, and final after. The copy never counts down. Checked by
+`src/shared/trial-calendar.test.ts`, `TrialCalendarSheet.test.tsx`, the board tests and `e2e/trial-calendar.spec.ts`.
+
 ## Left out on purpose
 
 - **The Steam store page** makes no claim about the daily until a real Steam build has shown the board working
