@@ -33,7 +33,7 @@ are marked **checked**.
 
 | # | Decision | Default this plan assumes |
 |---|---|---|
-| O1 | Pay the $100 app fee for Memory Dungeon (the account's only credit went to VoiceDrift). Starts the 21-day wait before release. ([appfee](https://partner.steamgames.com/doc/gettingstarted/appfee)) | Paid this week |
+| O1 | Steam Direct app fee for Memory Dungeon: $100 per app. **2026-12-18: the owner says a fee is already paid.** The earlier note that the account's credit went to VoiceDrift had no source (no VoiceDrift app id is recorded anywhere) and is withdrawn; check Steamworks for an unused app credit. The waiting period before release counts from when the fee was paid. ([appfee](https://partner.steamgames.com/doc/gettingstarted/appfee)) | Paid this week |
 | O2 | Target: February 2027 Next Fest (register by **Sun 10 Jan 2027, 23:59 PST**; Fest 22 Feb - 1 Mar) or June 2027 (14-21 June) ([feb_2027](https://partner.steamgames.com/doc/marketing/upcoming_events/nextfest/feb_2027)) | **Decided 2026-12-18: release as soon as possible, no Next Fest** (the February Fest was cancelled; June would push the release past 21 June). Timeline in `docs/steam/steam-launch-plan.md` > Launch timeline: target Thu 28 Jan 2027. |
 | O3 | Price | $9.99 (the October plan's number), 10-15% launch discount |
 | O4 | Demo as its own free app | Yes, for Next Fest |

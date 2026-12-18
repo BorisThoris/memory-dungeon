@@ -102,7 +102,7 @@ paying):
 
 | Rule | Effect |
 |---|---|
-| Waiting period after the $100 app fee: 30 days (the 27 November plan read 21; this plan assumes the longer) | Fee paid Mon 21 Dec makes Wed 20 Jan the first legal day. Every day the fee waits moves the release a day. |
+| Waiting period after the $100 app fee: 30 days (the 27 November plan read 21; this plan assumes the longer), counted from payment | The owner says a fee is already paid. If it was paid before about 28 Dec, the wait is not what sets the date; the store review and the 14 days of Coming Soon are. |
 | Store page review, 3-5 business days, slower now (Valve's own reason for cancelling the Fest) and over Valve's holiday | Submit the page the day the fee is paid; the capsules (`project-media/steam-art/`), 10 screenshots and the drafted copy exist. |
 | Coming Soon public at least 14 days before release | Page approved by about 8 Jan leaves room for a late-January release. |
 | Build review, a few business days | Submit the release build by about Mon 11 Jan. It needs the re-rendered audio (below) and the real app id baked in (`yarn steam`, `yarn steam:upload`). |
@@ -110,12 +110,12 @@ paying):
 
 | When | Who | What |
 |---|---|---|
-| Now (by Mon 21 Dec) | Owner | Pay the fee; set the name and price; submit the store page with the existing art and the drafted copy; sign the content survey. |
+| Now (by Mon 21 Dec) | Owner | Confirm the unused app credit (Steamworks); create the app; set the name and price; submit the store page with the existing art and the drafted copy; sign the content survey. |
 | 21 Dec - 8 Jan | Agents | Re-render the Ballance-steered audio from text only (the one code-side blocker for a paid release). Trailer v1 from real play. |
 | 21 Dec - 8 Jan | Owner | Partner-site rows: 49 achievements and icons, three stats, the leaderboards (best score, deepest floor, the daily and weekly patterns), rich presence file, Auto-Cloud. |
 | ~8 Jan | Valve | Store page approved; Coming Soon goes live. |
 | By Mon 11 Jan | Owner + agents | Release build uploaded to a `beta` branch, smoke-tested (`STEAM_ROLLBACK.md`), submitted for review; launch discount set. |
-| **Thu 28 Jan 2027** (target) | Owner | Release. The first legal day is 30 days after the fee; 28 Jan leaves a week for a slow review. |
+| **Thu 28 Jan 2027** (target) | Owner | Release. With the fee already paid, the earliest is about 14 days after the page is approved (about 22 Jan if approved 8 Jan); 28 Jan leaves a few days for a slow build review. |
 
 Defaults this timeline takes so nothing waits (each still the owner's to change): no demo at launch (one can follow
 as its own app); the store lists English only until a native review (the game still ships its six drafted
@@ -149,7 +149,7 @@ Shortest route to a reviewable build: SR-A1, A2, A3, A5 (the release plan schedu
 
 ## Owner decisions
 
-1. **Pay the $100 Steam Direct fee** for a Memory Dungeon app (the account's credit went to VoiceDrift).
+1. **The Steam Direct fee**: the owner says one is already paid (2026-12-18). Check Steamworks for an unused app credit; the old note that it went to VoiceDrift had no source.
 2. **Price**: $9.99 with a 20% launch discount recommended; or $9.99 with 10-15% as the 27 November plan
    assumed.
 3. **Desktop wrapper**: keep Electron (already built and Steam-wired; recommended) and fund the SR-A list, or
