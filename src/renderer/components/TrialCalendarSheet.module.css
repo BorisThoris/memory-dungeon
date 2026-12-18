@@ -1,0 +1,313 @@
+/* The trials' calendar: ink and paper, no backdrop art (the Profile's rule). Every size here is at or above 12px. */
+
+.tabs {
+    display: flex;
+    gap: 0 1.2rem;
+    border-bottom: 1px solid var(--margin-hairline);
+}
+
+.tab {
+    min-height: 44px;
+    margin-bottom: -1px;
+    padding: 0;
+    border: 0;
+    border-bottom: 1px solid transparent;
+    background: transparent;
+    color: var(--margin-paper-dim);
+    font-family: var(--margin-body-font);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+.tab:hover,
+.tab:focus-visible {
+    color: var(--margin-paper);
+}
+
+.tab[data-selected='true'] {
+    border-bottom-color: var(--margin-gold);
+    color: var(--margin-gold);
+}
+
+.days,
+.weeks {
+    display: grid;
+    gap: 0.55rem;
+    min-width: 0;
+}
+
+.line {
+    margin: 0;
+    font-size: 0.82rem;
+    font-style: italic;
+    color: var(--margin-paper-dim);
+    font-variant-numeric: lining-nums tabular-nums;
+}
+
+.legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.75rem;
+    color: var(--margin-paper-dim);
+}
+
+.legend li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+/* A day's mark, drawn in CSS: a filled ink square played, a hollow one left unfinished, gold when the Warden fell. */
+.swatch {
+    display: inline-block;
+    flex: 0 0 auto;
+    width: 0.75rem;
+    height: 0.75rem;
+    border: 1px solid var(--margin-hairline);
+    border-radius: 2px;
+}
+
+.swatch[data-state='played'] {
+    border-color: var(--margin-paper-dim);
+    background: color-mix(in srgb, var(--margin-paper) 30%, transparent);
+}
+
+.swatch[data-state='unfinished'] {
+    border: 1px dashed var(--margin-paper-dim);
+}
+
+.swatch[data-state='warden'] {
+    border-color: var(--margin-gold);
+    background: color-mix(in srgb, var(--margin-gold) 55%, transparent);
+}
+
+.swatch[data-today='true'] {
+    border: 2px solid var(--margin-gold);
+}
+
+.months {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem 0.75rem;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.month {
+    display: grid;
+    gap: 2px;
+    flex: 0 0 auto;
+}
+
+.monthTitle {
+    margin-bottom: 0.15rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--margin-gold);
+}
+
+.week {
+    display: grid;
+    grid-template-columns: repeat(7, var(--trial-calendar-cell, 1.85rem));
+    gap: 2px;
+}
+
+.weekday {
+    font-size: 0.75rem;
+    text-align: center;
+    color: var(--margin-paper-dim);
+}
+
+.pad,
+.outside,
+.day {
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    height: var(--trial-calendar-cell-height, 2.1rem);
+    border-radius: 3px;
+    font-variant-numeric: lining-nums tabular-nums;
+}
+
+.outside {
+    font-size: 0.75rem;
+    color: color-mix(in srgb, var(--margin-paper-dim) 55%, transparent);
+}
+
+.day {
+    position: relative;
+    border: 1px solid var(--margin-hairline-soft);
+    background: transparent;
+    color: var(--margin-paper);
+    cursor: pointer;
+    scroll-margin: 2.5rem 0 6.5rem;
+}
+
+.date {
+    font-size: 0.75rem;
+    line-height: 1;
+    color: var(--margin-paper-dim);
+}
+
+.floor {
+    min-height: 0.8rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    line-height: 1;
+}
+
+.day[data-state='played'] {
+    border-color: var(--margin-paper-dim);
+    background: color-mix(in srgb, var(--margin-paper) 16%, transparent);
+}
+
+.day[data-state='unfinished'] {
+    border: 1px dashed var(--margin-paper-dim);
+}
+
+.day[data-state='warden'] {
+    border-color: var(--margin-gold);
+    background: color-mix(in srgb, var(--margin-gold) 28%, transparent);
+}
+
+.day[data-state='warden'] .floor {
+    color: var(--margin-gold);
+}
+
+/* The day's modifier, from 2026-12-19: a gold tick in the corner. */
+.day[data-modifier='true']::after {
+    content: '';
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--margin-gold);
+}
+
+.day[data-today='true'] {
+    box-shadow: inset 0 0 0 1px var(--margin-gold);
+}
+
+.day[aria-selected='true'] {
+    outline: 2px solid var(--margin-gold);
+    outline-offset: 1px;
+}
+
+.day:focus-visible,
+:global(html[data-gamepad-active='true']) .day:focus {
+    outline: 3px solid var(--margin-paper);
+    outline-offset: 1px;
+}
+
+/*
+ * The day in focus stays in view under the grid: where the sheet scrolls (a phone, either way up), the detail sits on the
+ * body's lower edge while the months pass under it, and a day the arrows reach scrolls clear of it.
+ */
+.detail {
+    position: sticky;
+    bottom: 0;
+    z-index: 1;
+    display: grid;
+    gap: 0.15rem;
+    padding: 0.5rem 0.7rem;
+    background: var(--margin-ink, #131111);
+    border: 1px solid var(--margin-hairline-soft);
+    border-left: 2px solid var(--margin-hairline);
+    border-radius: 3px;
+    font-size: 0.82rem;
+    color: var(--margin-paper-dim);
+}
+
+.detail[data-state='warden'] {
+    border-left-color: var(--margin-gold);
+}
+
+.detailHeading {
+    color: var(--margin-paper);
+    font-size: 0.88rem;
+}
+
+.weekList {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.weekRow {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+    gap: 0.6rem;
+    padding: 0.5rem 0.15rem;
+    border-bottom: 1px solid var(--margin-hairline);
+}
+
+.weekRow .swatch {
+    margin-top: 0.25rem;
+}
+
+.weekText {
+    display: grid;
+    gap: 0.1rem;
+    min-width: 0;
+    font-size: 0.82rem;
+    color: var(--margin-paper-dim);
+}
+
+.weekText strong {
+    color: var(--margin-paper);
+}
+
+.weekText em {
+    font-size: 0.75rem;
+}
+
+/* A phone held upright: the months stack, the cells take the width. */
+@media (max-width: 560px) {
+    .months {
+        --trial-calendar-cell: minmax(0, 1fr);
+        display: grid;
+        justify-content: stretch;
+    }
+}
+
+/* A phone held sideways, or any short window: the three months side by side, the cells shorter. */
+@media (max-height: 500px) {
+    .months {
+        --trial-calendar-cell: 1.85rem;
+        --trial-calendar-cell-height: 1.95rem;
+        flex-wrap: nowrap;
+    }
+
+    .legend {
+        display: none;
+    }
+
+    /* Two lines rather than four: the parts of the detail run on side by side. */
+    .detail {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0 0.9rem;
+        padding: 0.3rem 0.6rem;
+    }
+
+    .detailHeading {
+        flex-basis: 100%;
+    }
+
+    .day {
+        scroll-margin-bottom: 4rem;
+    }
+}

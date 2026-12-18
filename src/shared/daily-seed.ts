@@ -2,6 +2,7 @@ import type { DailyDayPersisted, DailyRecordPersisted, RunState, SaveData } from
 import { hashStringToSeed } from './rng';
 import { runNonNegativeInteger } from './run-number-guards';
 import type { RunShareKey } from './run-share-key';
+import { dailyModifierForDateKey, trialModifierCode, weeklyTrialModifiers, withTrialModifiers, type TrialModifier } from './trial-modifiers';
 
 /**
  * Today's descent: a daily **seed**, never a mode (thesis Appendix C.7 and §95; the owner's ruling of
@@ -33,6 +34,17 @@ import type { RunShareKey } from './run-share-key';
  */
 
 export const DAILY_SEED_DERIVATION_PREFIX = 'memory-dungeon:daily:v1:';
+/** The weekly trial's seed derivation (`weeklySeedForWeekKey`), the daily's with its own name. */
+export const WEEKLY_SEED_DERIVATION_PREFIX = 'memory-dungeon:weekly:v1:';
+
+/**
+ * The first UTC day the daily carries a modifier of the day (`dailyModifierForDateKey`). Gated on a date so no day
+ * already played changes: every day before it is dealt exactly as it was, and its board keeps its name.
+ */
+export const DAILY_MODIFIERS_FROM = '20261219';
+
+/** Weeks kept in the weekly trial's history; the total keeps counting past it. */
+export const WEEKLY_HISTORY_LIMIT = 60;
 
 /** Days kept in the history; the totals keep counting past it. */
 export const DAILY_HISTORY_LIMIT = 60;
@@ -64,15 +76,97 @@ export const dailySeedForDateKey = (key: string): number => {
     return seed === 0 ? 1 : seed;
 };
 
-/** The run a day deals, as a share key: Classic, the given rules, nothing else. */
-export const dailyShareKey = (key: string, rulesVersion: number): RunShareKey => ({
-    variant: 'classic',
-    rulesVersion,
-    seed: dailySeedForDateKey(key)
-});
+/** The day's modifier (`trial-modifiers.ts`): one from `DAILY_MODIFIERS_FROM` on, none before it. */
+export const dailyModifiers = (key: string): TrialModifier[] => (key >= DAILY_MODIFIERS_FROM && isDailyDateKey(key) ? [dailyModifierForDateKey(key)] : []);
 
-/** The day's Steam board. One per day and rules version: two builds on one day deal different games. */
-export const dailyLeaderboardName = (key: string, rulesVersion: number): string => `DAILY_${key}_R${Math.floor(rulesVersion)}`;
+/** The run a day deals, as a share key: Classic, the given rules, and the day's modifier from `DAILY_MODIFIERS_FROM` on. */
+export const dailyShareKey = (key: string, rulesVersion: number): RunShareKey =>
+    withTrialModifiers({ variant: 'classic', rulesVersion, seed: dailySeedForDateKey(key) }, dailyModifiers(key));
+
+/**
+ * The day's Steam board. One per day and rules version: two builds on one day deal different games. A day with a
+ * modifier names it too (`_K2`), so a build from before the modifiers never posts a plain board beside it.
+ */
+export const dailyLeaderboardName = (key: string, rulesVersion: number): string => {
+    const code = trialModifierCode(dailyModifiers(key));
+    return `DAILY_${key}_R${Math.floor(rulesVersion)}${code ? `_${code}` : ''}`;
+};
+
+/*
+ * The weekly trial: one seed per ISO week (UTC, weeks start on Monday, week 1 holds the year's first Thursday),
+ * keyed `YYYYWww`, with a fixed set of two or three modifiers drawn by the week (`weeklyTrialModifiers`). It is
+ * the daily's machinery with a week for a day: the same share key, the same first-attempt-counts record, the
+ * same Steam board shape (`WEEKLY_<YYYYWww>_R<rules>_<modifiers>`).
+ */
+const WEEK_KEY_PATTERN = /^(\d{4})W(\d{2})$/u;
+const DAY_MS = 86_400_000;
+
+/** The ISO week (UTC) of an instant, as `YYYYWww`. */
+export const weeklyWeekKeyUtc = (nowMs: number): string => {
+    const date = new Date(nowMs);
+    const midnight = Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate());
+    const weekday = (date.getUTCDay() + 6) % 7;
+    const thursday = midnight + (3 - weekday) * DAY_MS;
+    const year = new Date(thursday).getUTCFullYear();
+    const week = 1 + Math.floor((thursday - Date.UTC(year, 0, 1)) / DAY_MS / 7);
+    return `${pad(year, 4)}W${pad(week, 2)}`;
+};
+
+/** Monday 00:00 UTC of a week key, or null when the key is not a real ISO week. */
+export const weeklyWeekKeyToUtcMs = (key: string): number | null => {
+    const match = WEEK_KEY_PATTERN.exec(key);
+    if (!match) return null;
+    const year = Number(match[1]);
+    const week = Number(match[2]);
+    const jan4 = Date.UTC(year, 0, 4);
+    const monday = jan4 - ((new Date(jan4).getUTCDay() + 6) % 7) * DAY_MS + (week - 1) * 7 * DAY_MS;
+    return week >= 1 && weeklyWeekKeyUtc(monday) === key ? monday : null;
+};
+
+export const isWeeklyWeekKey = (value: unknown): value is string => typeof value === 'string' && weeklyWeekKeyToUtcMs(value) !== null;
+
+/** The week's seed: the same on every machine and in every time zone. */
+export const weeklySeedForWeekKey = (key: string): number => {
+    const seed = hashStringToSeed(`${WEEKLY_SEED_DERIVATION_PREFIX}${key}`) & 0x7fffffff;
+    return seed === 0 ? 1 : seed;
+};
+
+/** The run a week deals: Classic at the given rules with the week's modifiers. */
+export const weeklyShareKey = (key: string, rulesVersion: number): RunShareKey =>
+    withTrialModifiers({ variant: 'classic', rulesVersion, seed: weeklySeedForWeekKey(key) }, weeklyTrialModifiers(key));
+
+/** The week's Steam board, named in the daily's style with the week's modifiers. */
+export const weeklyLeaderboardName = (key: string, rulesVersion: number): string =>
+    `WEEKLY_${key}_R${Math.floor(rulesVersion)}_${trialModifierCode(weeklyTrialModifiers(key))}`;
+
+/** What a trial key names: a day (the daily) or an ISO week (the weekly trial). */
+export type TrialPeriod = 'day' | 'week';
+
+export const trialPeriodOf = (key: unknown): TrialPeriod | null => (isDailyDateKey(key) ? 'day' : isWeeklyWeekKey(key) ? 'week' : null);
+
+export const isTrialKey = (value: unknown): value is string => trialPeriodOf(value) !== null;
+
+/** A trial's modifiers, whichever period it is. */
+export const trialModifiers = (key: string): TrialModifier[] =>
+    trialPeriodOf(key) === 'week' ? weeklyTrialModifiers(key) : trialPeriodOf(key) === 'day' ? dailyModifiers(key) : [];
+
+/** A trial's share key, whichever period it is. */
+export const trialShareKey = (key: string, rulesVersion: number): RunShareKey =>
+    trialPeriodOf(key) === 'week' ? weeklyShareKey(key, rulesVersion) : dailyShareKey(key, rulesVersion);
+
+/** A trial's Steam board, whichever period it is. */
+export const trialLeaderboardName = (key: string, rulesVersion: number): string =>
+    trialPeriodOf(key) === 'week' ? weeklyLeaderboardName(key, rulesVersion) : dailyLeaderboardName(key, rulesVersion);
+
+/** How many whole periods `later` is after `earlier` (days, or weeks); null unless both are keys of one period. */
+export const trialPeriodsBetween = (earlier: string, later: string): number | null => {
+    const period = trialPeriodOf(earlier);
+    if (period === null || trialPeriodOf(later) !== period) return null;
+    if (period === 'day') return dailyDaysBetween(earlier, later);
+    const a = weeklyWeekKeyToUtcMs(earlier);
+    const b = weeklyWeekKeyToUtcMs(later);
+    return a === null || b === null ? null : Math.round((b - a) / (7 * DAY_MS));
+};
 
 /** How many whole days `later` is after `earlier`; null when either is not a day key. */
 export const dailyDaysBetween = (earlier: string, later: string): number | null => {
@@ -84,69 +178,90 @@ export const dailyDaysBetween = (earlier: string, later: string): number | null 
 
 export const emptyDailyRecord = (): DailyRecordPersisted => ({ daysPlayed: 0, days: [] });
 
-const normalizeDay = (input: unknown): DailyDayPersisted | null => {
+/**
+ * A stored trial record read back whole: a damaged entry is dropped, one entry per period, newest last, the history
+ * capped. The weekly trial's record has the daily's shape, its entries keyed by week (`dateKey` holds `YYYYWww`).
+ */
+const normalizeTrialRecord = (input: unknown, period: TrialPeriod): DailyRecordPersisted => {
+    if (!input || typeof input !== 'object' || Array.isArray(input)) return emptyDailyRecord();
+    const source = input as Record<string, unknown>;
+    const limit = period === 'week' ? WEEKLY_HISTORY_LIMIT : DAILY_HISTORY_LIMIT;
+    const byKey = new Map<string, DailyDayPersisted>();
+    for (const raw of Array.isArray(source.days) ? source.days.slice(-limit * 2) : []) {
+        const day = normalizeDay(raw, period);
+        if (day && !byKey.has(day.dateKey)) byKey.set(day.dateKey, day);
+    }
+    const days = [...byKey.values()].sort((a, b) => (a.dateKey < b.dateKey ? -1 : a.dateKey > b.dateKey ? 1 : 0)).slice(-limit);
+    return { daysPlayed: Math.max(runNonNegativeInteger(source.daysPlayed), days.length), days };
+};
+
+const normalizeDay = (input: unknown, period: TrialPeriod): DailyDayPersisted | null => {
     if (!input || typeof input !== 'object' || Array.isArray(input)) return null;
     const source = input as Record<string, unknown>;
-    if (!isDailyDateKey(source.dateKey)) return null;
+    if (trialPeriodOf(source.dateKey) !== period) return null;
     const rulesVersion = runNonNegativeInteger(source.rulesVersion);
     if (rulesVersion <= 0) return null;
     return {
-        dateKey: source.dateKey,
+        dateKey: source.dateKey as string,
         rulesVersion,
         score: runNonNegativeInteger(source.score),
         floor: runNonNegativeInteger(source.floor),
         ended: source.ended === true,
         ...(source.assisted === true ? { assisted: true } : {}),
-        ...(runNonNegativeInteger(source.rank) > 0 ? { rank: runNonNegativeInteger(source.rank) } : {})
+        ...(runNonNegativeInteger(source.rank) > 0 ? { rank: runNonNegativeInteger(source.rank) } : {}),
+        ...(source.wardenFelled === true ? { wardenFelled: true } : {})
     };
 };
 
-/** A stored record read back whole: a damaged day is dropped, one entry per day, newest last, the history capped. */
-export const normalizeDailyRecord = (input: unknown): DailyRecordPersisted => {
-    if (!input || typeof input !== 'object' || Array.isArray(input)) return emptyDailyRecord();
-    const source = input as Record<string, unknown>;
-    const byDay = new Map<string, DailyDayPersisted>();
-    for (const raw of Array.isArray(source.days) ? source.days.slice(-DAILY_HISTORY_LIMIT * 2) : []) {
-        const day = normalizeDay(raw);
-        if (day && !byDay.has(day.dateKey)) byDay.set(day.dateKey, day);
-    }
-    const days = [...byDay.values()].sort((a, b) => (a.dateKey < b.dateKey ? -1 : a.dateKey > b.dateKey ? 1 : 0)).slice(-DAILY_HISTORY_LIMIT);
-    return { daysPlayed: Math.max(runNonNegativeInteger(source.daysPlayed), days.length), days };
-};
+/** A stored daily record read back whole: a damaged day is dropped, one entry per day, newest last, the history capped. */
+export const normalizeDailyRecord = (input: unknown): DailyRecordPersisted => normalizeTrialRecord(input, 'day');
 
-const dailyRecordOf = (save: Pick<SaveData, 'playerStats'>): DailyRecordPersisted => normalizeDailyRecord(save.playerStats?.dailySeed);
+/** The weekly trial's record read back whole, the daily's rules with a week for a day. */
+export const normalizeWeeklyRecord = (input: unknown): DailyRecordPersisted => normalizeTrialRecord(input, 'week');
 
-/** Whether this profile has already started the day's counted attempt. */
-export const dailyAttemptUsed = (save: Pick<SaveData, 'playerStats'>, key: string): boolean =>
-    dailyRecordOf(save).days.some((day) => day.dateKey === key);
+type TrialStats = Pick<SaveData, 'playerStats'>;
 
-/** The day's entry, if the profile has one. */
-export const dailyDayOf = (save: Pick<SaveData, 'playerStats'>, key: string): DailyDayPersisted | null =>
-    dailyRecordOf(save).days.find((day) => day.dateKey === key) ?? null;
+/** The record a trial key writes to: the daily's for a day, the weekly trial's for a week. */
+const trialRecordOf = (save: TrialStats, key: string): DailyRecordPersisted =>
+    trialPeriodOf(key) === 'week' ? normalizeWeeklyRecord(save.playerStats?.weeklyTrial) : normalizeDailyRecord(save.playerStats?.dailySeed);
 
-const withDailyRecord = (save: SaveData, daily: DailyRecordPersisted): SaveData => ({
+/** Whether this profile has already started the trial's counted attempt (the day's, or the week's). */
+export const dailyAttemptUsed = (save: TrialStats, key: string): boolean => trialRecordOf(save, key).days.some((day) => day.dateKey === key);
+
+/** The trial's entry (the day's, or the week's), if the profile has one. */
+export const dailyDayOf = (save: TrialStats, key: string): DailyDayPersisted | null =>
+    trialRecordOf(save, key).days.find((day) => day.dateKey === key) ?? null;
+
+const withTrialRecord = (save: SaveData, key: string, record: DailyRecordPersisted): SaveData => ({
     ...save,
-    playerStats: { ...(save.playerStats ?? { bestFloorNoPowers: 0, encorePairKeysLastRun: [] }), dailySeed: daily }
+    playerStats: {
+        ...(save.playerStats ?? { bestFloorNoPowers: 0, encorePairKeysLastRun: [] }),
+        ...(trialPeriodOf(key) === 'week' ? { weeklyTrial: record } : { dailySeed: record })
+    }
 });
 
+const normalizeFor = (key: string, record: unknown): DailyRecordPersisted =>
+    trialPeriodOf(key) === 'week' ? normalizeWeeklyRecord(record) : normalizeDailyRecord(record);
+
 /**
- * The day's attempt, spent as it starts. A second call for the same day changes nothing, so the first
- * attempt is the one that counts however the player gets back to the menu.
+ * The trial's attempt (the day's, or the week's), spent as it starts. A second call for the same key changes
+ * nothing, so the first attempt is the one that counts however the player gets back to the menu.
  */
 export const recordDailyAttemptStart = (save: SaveData, key: string, rulesVersion: number): SaveData => {
-    const before = dailyRecordOf(save);
+    if (trialPeriodOf(key) === null) return save;
+    const before = trialRecordOf(save, key);
     if (before.days.some((day) => day.dateKey === key)) return save;
     const day: DailyDayPersisted = { dateKey: key, rulesVersion, score: 0, floor: 0, ended: false };
-    return withDailyRecord(save, normalizeDailyRecord({ daysPlayed: before.daysPlayed + 1, days: [...before.days, day] }));
+    return withTrialRecord(save, key, normalizeFor(key, { daysPlayed: before.daysPlayed + 1, days: [...before.days, day] }));
 };
 
-/** The counted attempt as it ended. Only the day's own entry changes, and only once. */
+/** The counted attempt as it ended. Only the trial's own entry changes, and only once. */
 export const recordDailyAttemptEnd = (
     save: SaveData,
     key: string,
-    result: { score: number; floor: number; assisted: boolean }
+    result: { score: number; floor: number; assisted: boolean; wardenFelled?: boolean }
 ): SaveData => {
-    const before = dailyRecordOf(save);
+    const before = trialRecordOf(save, key);
     const index = before.days.findIndex((day) => day.dateKey === key);
     const current = before.days[index];
     if (!current || current.ended) return save;
@@ -155,40 +270,43 @@ export const recordDailyAttemptEnd = (
         score: runNonNegativeInteger(result.score),
         floor: runNonNegativeInteger(result.floor),
         ended: true,
-        ...(result.assisted ? { assisted: true } : {})
+        ...(result.assisted ? { assisted: true } : {}),
+        ...(result.wardenFelled ? { wardenFelled: true } : {})
     };
     const days = before.days.map((day, at) => (at === index ? ended : day));
-    return withDailyRecord(save, { ...before, days });
+    return withTrialRecord(save, key, { ...before, days });
 };
 
-/** The rank Steam gave the day's upload, kept beside the day. */
+/** The rank Steam gave the trial's upload, kept beside its entry. */
 export const recordDailyRank = (save: SaveData, key: string, rank: number): SaveData => {
-    const before = dailyRecordOf(save);
+    const before = trialRecordOf(save, key);
     if (rank <= 0 || !before.days.some((day) => day.dateKey === key)) return save;
-    return withDailyRecord(save, { ...before, days: before.days.map((day) => (day.dateKey === key ? { ...day, rank: Math.floor(rank) } : day)) });
+    return withTrialRecord(save, key, { ...before, days: before.days.map((day) => (day.dateKey === key ? { ...day, rank: Math.floor(rank) } : day)) });
 };
 
 export interface DailySummary {
+    /** Days played (the daily), or weeks played (the weekly trial). */
     readonly daysPlayed: number;
-    /** Consecutive days up to today or yesterday: an observation, never a penalty (thesis §25.1.3). */
+    /** Consecutive periods up to this one or the last: an observation, never a penalty (thesis §25.1.3). */
     readonly daysInARow: number;
     readonly longestDaysInARow: number;
     readonly best: DailyDayPersisted | null;
     readonly today: DailyDayPersisted | null;
 }
 
-export const summarizeDailyRecord = (save: Pick<SaveData, 'playerStats'>, todayKey: string): DailySummary => {
-    const { daysPlayed, days } = dailyRecordOf(save);
+/** The record of the trial `todayKey` belongs to (a day: the daily; a week: the weekly trial), summed up. */
+export const summarizeDailyRecord = (save: TrialStats, todayKey: string): DailySummary => {
+    const { daysPlayed, days } = trialRecordOf(save, todayKey);
     let longest = 0;
     let run = 0;
     let previous: string | null = null;
     for (const day of days) {
-        run = previous !== null && dailyDaysBetween(previous, day.dateKey) === 1 ? run + 1 : 1;
+        run = previous !== null && trialPeriodsBetween(previous, day.dateKey) === 1 ? run + 1 : 1;
         longest = Math.max(longest, run);
         previous = day.dateKey;
     }
     const last = days.at(-1);
-    const gap = last ? dailyDaysBetween(last.dateKey, todayKey) : null;
+    const gap = last ? trialPeriodsBetween(last.dateKey, todayKey) : null;
     const current = gap !== null && gap >= 0 && gap <= 1 ? run : 0;
     const best = days.filter((day) => day.ended && !day.assisted).reduce<DailyDayPersisted | null>(
         (top, day) => (top === null || day.score > top.score ? day : top),
@@ -197,9 +315,17 @@ export const summarizeDailyRecord = (save: Pick<SaveData, 'playerStats'>, todayK
     return { daysPlayed, daysInARow: current, longestDaysInARow: longest, best, today: days.find((day) => day.dateKey === todayKey) ?? null };
 };
 
-/** What a run knows of the day it belongs to. */
+/** What a run knows of the trial it belongs to: its key (a day or a week) and whether it is the counted attempt. */
 export type DailyRunMark = NonNullable<RunState['dailySeed']>;
 
-/** Whether this run is the day's counted attempt and may write to the day's record. */
-export const isCountedDailyRun = (run: Pick<RunState, 'dailySeed' | 'descentPace' | 'passAndPlay'>): boolean =>
+/** Whether this run is a trial's counted attempt (the day's or the week's) and may write to its record and board. */
+export const isCountedTrialRun = (run: Pick<RunState, 'dailySeed' | 'descentPace' | 'passAndPlay'>): boolean =>
     run.dailySeed?.counted === true && run.descentPace !== 'fast' && !run.passAndPlay;
+
+/** Whether this run is the day's counted attempt: the daily's achievements read this, never a week's run. */
+export const isCountedDailyRun = (run: Pick<RunState, 'dailySeed' | 'descentPace' | 'passAndPlay'>): boolean =>
+    isCountedTrialRun(run) && trialPeriodOf(run.dailySeed?.dateKey) === 'day';
+
+/** Whether this run is the week's counted attempt. */
+export const isCountedWeeklyRun = (run: Pick<RunState, 'dailySeed' | 'descentPace' | 'passAndPlay'>): boolean =>
+    isCountedTrialRun(run) && trialPeriodOf(run.dailySeed?.dateKey) === 'week';

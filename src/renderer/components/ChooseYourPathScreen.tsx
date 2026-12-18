@@ -38,7 +38,11 @@ import styles from './ChooseYourPathScreen.module.css';
 import { useSteamTextKeyboard } from '../input/useSteamTextKeyboard';
 import { CHOOSE_YOUR_PATH_COPY, CLASSIC_SETUP_COPY } from '../copy/screenCopy';
 import { DEFAULT_CLASSIC_RUN_SETUP, type ClassicRunSetup } from '../../shared/classic-run-setup';
-import { dailyDateKeyUtc, dailyDayOf } from '../../shared/daily-seed';
+import { dailyDateKeyUtc, dailyDayOf, dailyModifiers, weeklyWeekKeyUtc } from '../../shared/daily-seed';
+import { trialModifierLine, trialModifierName, trialModifiersLine, weeklyTrialModifiers } from '../../shared/trial-modifiers';
+import { AUTHORED_CHALLENGES, challengeSetupLine, challengesCompleted } from '../../shared/authored-challenges';
+import { COSMETIC_CATALOG } from '../../shared/cosmetics';
+import { CHALLENGE_COPY, dailyModifierNote, WEEKLY_TRIAL_COPY } from '../copy/trialsCopy';
 import { DAILY_SEED_COPY } from '../copy/dailySeedCopy';
 import { DailyBoard } from './DailyBoard';
 import { STARTING_KITS } from '../../shared/starting-kit-rules';
@@ -92,8 +96,10 @@ const ChooseYourPathScreen = (): ReactElement => {
     const {
         closeSubscreen,
         openSettings,
+        startChallengeRun,
         startDailySeedRun,
         startPassAndPlayRun,
+        startWeeklyTrialRun,
         startRun,
         startSharedRun,
         saveData,
@@ -102,7 +108,9 @@ const ChooseYourPathScreen = (): ReactElement => {
         useShallow((state) => ({
             closeSubscreen: state.closeSubscreen,
             openSettings: state.openSettings,
+            startChallengeRun: state.startChallengeRun,
             startDailySeedRun: state.startDailySeedRun,
+            startWeeklyTrialRun: state.startWeeklyTrialRun,
             startPassAndPlayRun: state.startPassAndPlayRun,
             startRun: state.startRun,
             startSharedRun: state.startSharedRun,
@@ -137,6 +145,9 @@ const ChooseYourPathScreen = (): ReactElement => {
     useEscapeLeaves(leaveToMenu);
 
     const [browseOpen, setBrowseOpen] = useState(true);
+    const [challengesOpen, setChallengesOpen] = useState(false);
+    // The day and the week as the screen opens; the store reads the clock again on the press, so the press decides.
+    const [screenNow] = useState(() => Date.now());
     const [query, setQuery] = useState('');
     const [group, setGroup] = useState<RunModeGroup | null>(null);
     const [sharedKeyText, setSharedKeyText] = useState('');
@@ -414,8 +425,60 @@ const ChooseYourPathScreen = (): ReactElement => {
      * Entry II: today's descent (`daily-seed.ts`), a seed in the one mode rather than a mode of its own. The
      * day is read as the screen renders; the store reads it again on the press, so the press decides the day.
      */
-    const todayKey = dailyDateKeyUtc(Date.now());
+    const todayKey = dailyDateKeyUtc(screenNow);
     const todayPlayed = dailyDayOf(saveData, todayKey);
+    const todayModifiers = dailyModifiers(todayKey);
+    /* Entry III: the weekly trial (`daily-seed.ts`), the daily's machinery with a week for a day and a fixed set of modifiers. */
+    const weekKey = weeklyWeekKeyUtc(screenNow);
+    const weekPlayed = dailyDayOf(saveData, weekKey);
+    const weekModifiers = weeklyTrialModifiers(weekKey);
+    const renderWeeklyTrial = (index: number): ReactElement | null => contentLock.dailySeedOpen ? (
+        <section aria-label={WEEKLY_TRIAL_COPY.title()} className={styles.dailySeed} data-testid="choose-path-weekly-trial">
+            <span className={styles.numeral} translate="no">{numeral(index)}</span>
+            <h2 className={styles.entryTitle}>{WEEKLY_TRIAL_COPY.title()}</h2>
+            <span className={styles.entryNote} data-testid="choose-path-weekly-trial-note">
+                {weekPlayed ? WEEKLY_TRIAL_COPY.playedNote(weekPlayed.floor, weekPlayed.score, weekPlayed.ended) : WEEKLY_TRIAL_COPY.weekNote(weekKey)}
+            </span>
+            <button
+                className={`${styles.word} ${weekPlayed ? '' : styles.wordGold} ${styles.wordSmall}`.trim()}
+                data-testid="choose-path-weekly-trial-start"
+                onClick={() => {
+                    playOpen();
+                    startWeeklyTrialRun();
+                }}
+                type="button"
+            >
+                {weekPlayed ? DAILY_SEED_COPY.again() : DAILY_SEED_COPY.start()}
+            </button>
+            <ul aria-label={WEEKLY_TRIAL_COPY.modifiersLabel()} className={styles.trialModifierList} data-testid="choose-path-weekly-trial-modifiers">
+                {weekModifiers.map((modifier) => (
+                    <li key={trialModifierName(modifier)} title={trialModifierLine(modifier)}>{trialModifierName(modifier)}</li>
+                ))}
+            </ul>
+            <DailyBoard className={styles.dailyBoard} dateKey={weekKey} rulesVersion={GAME_RULES_VERSION} testId="choose-path-weekly-board" />
+        </section>
+    ) : null;
+    /* Entry IV: the authored challenges (`authored-challenges.ts`), a list on a sheet of its own. */
+    const challengesDone = challengesCompleted(saveData);
+    const renderChallenges = (index: number): ReactElement | null => contentLock.dailySeedOpen ? (
+        <section aria-label={CHALLENGE_COPY.title()} className={styles.dailySeed} data-testid="choose-path-challenges">
+            <span className={styles.numeral} translate="no">{numeral(index)}</span>
+            <h2 className={styles.entryTitle}>{CHALLENGE_COPY.title()}</h2>
+            <span className={styles.entryNote} data-testid="choose-path-challenges-note">{CHALLENGE_COPY.progress(challengesDone.length, AUTHORED_CHALLENGES.length)}</span>
+            <button
+                className={`${styles.word} ${styles.wordSmall}`}
+                data-testid="choose-path-challenges-open"
+                onClick={() => {
+                    playOpen();
+                    setChallengesOpen(true);
+                }}
+                type="button"
+            >
+                {CHALLENGE_COPY.open()}
+            </button>
+            <span className={styles.entryDescription}>{CHALLENGE_COPY.blurb()}</span>
+        </section>
+    ) : null;
     const renderDailySeed = (index: number): ReactElement => contentLock.dailySeedOpen ? (
         <section aria-label={DAILY_SEED_COPY.title()} className={styles.dailySeed} data-testid="choose-path-daily-seed">
             <span className={styles.numeral} translate="no">{numeral(index)}</span>
@@ -434,7 +497,13 @@ const ChooseYourPathScreen = (): ReactElement => {
             >
                 {todayPlayed ? DAILY_SEED_COPY.again() : DAILY_SEED_COPY.start()}
             </button>
-            <span className={styles.entryDescription}>{DAILY_SEED_COPY.blurb()}</span>
+            <span className={styles.entryDescription}>
+                {DAILY_SEED_COPY.blurb()}
+                {/* The day's modifier (`trial-modifiers.ts`), from 2026-12-19 UTC. */}
+                {todayModifiers.length > 0 ? (
+                    <span className={styles.trialModifiers} data-testid="choose-path-daily-seed-modifier"> {dailyModifierNote(trialModifiersLine(todayModifiers))}</span>
+                ) : null}
+            </span>
             {/* The day's board at today's rules: top five, friends and the player's place on Steam; a quiet line elsewhere. */}
             <DailyBoard className={styles.dailyBoard} dateKey={todayKey} rulesVersion={GAME_RULES_VERSION} testId="choose-path-daily-board" />
         </section>
@@ -448,7 +517,8 @@ const ChooseYourPathScreen = (): ReactElement => {
         </section>
     );
     const dailyEntryIndex = launchMode ? 1 : 0;
-    const libraryStart = dailyEntryIndex + 1;
+    const trialEntries = contentLock.dailySeedOpen ? 2 : 0;
+    const libraryStart = dailyEntryIndex + 1 + trialEntries;
 
     const detailGate = detailMode ? gateRows.find((row) => row.modeId === detailMode.id) : null;
     const sharedEntryIndex = libraryStart + browseModes.length;
@@ -528,6 +598,8 @@ const ChooseYourPathScreen = (): ReactElement => {
                         {launchMode ? renderLaunch(launchMode) : null}
 
                         {renderDailySeed(dailyEntryIndex)}
+                        {renderWeeklyTrial(dailyEntryIndex + 1)}
+                        {renderChallenges(dailyEntryIndex + 2)}
 
                         {browseOpen ? (
                             <section
@@ -692,6 +764,59 @@ const ChooseYourPathScreen = (): ReactElement => {
                     {detailMode.availability !== 'available' ? (
                         <p className={styles.detailMuted}>{COMPONENT_PROSE.chooseYourPathScreenThisModeIsIntentionally}</p>
                     ) : null}
+                </OverlayModal>
+            ) : null}
+
+            {challengesOpen ? (
+                <OverlayModal
+                    actions={[
+                        {
+                            label: CHALLENGE_COPY.close(),
+                            onClick: () => {
+                                playBack();
+                                setChallengesOpen(false);
+                            },
+                            variant: 'secondary'
+                        }
+                    ]}
+                    onEscape={() => {
+                        playBack();
+                        setChallengesOpen(false);
+                    }}
+                    subtitle={CHALLENGE_COPY.sheetSubtitle()}
+                    testId="challenges-sheet"
+                    title={CHALLENGE_COPY.title()}
+                    wide
+                >
+                    <ol className={styles.challengeList} data-testid="challenge-list">
+                        {AUTHORED_CHALLENGES.map((challenge) => {
+                            const done = challengesDone.includes(challenge.id);
+                            const reward = Object.values(COSMETIC_CATALOG).find((def) => def.earnedByChallenge === challenge.id) ?? null;
+                            return (
+                                <li className={styles.challengeRow} data-completed={done ? 'true' : 'false'} data-testid={`challenge-${challenge.id}`} key={challenge.id}>
+                                    <span className={styles.challengeText}>
+                                        <strong>{challenge.name}</strong>
+                                        <span>{challenge.premise}</span>
+                                        <em>{challengeSetupLine(challenge)}{reward ? ` · ${CHALLENGE_COPY.reward(reward.label)}` : ''}</em>
+                                    </span>
+                                    {done ? <span className={styles.challengeDone} data-testid={`challenge-${challenge.id}-completed`}>{CHALLENGE_COPY.completed()}</span> : null}
+                                    <button
+                                        aria-label={`${CHALLENGE_COPY.start()}: ${challenge.name}`}
+                                        className={`${styles.word} ${styles.wordSmall}`}
+                                        data-testid={`challenge-${challenge.id}-start`}
+                                        onClick={() => {
+                                            playOpen();
+                                            setChallengesOpen(false);
+                                            startChallengeRun(challenge.id);
+                                        }}
+                                        type="button"
+                                    >
+                                        {CHALLENGE_COPY.start()}
+                                    </button>
+                                </li>
+                            );
+                        })}
+                    </ol>
                 </OverlayModal>
             ) : null}
 

@@ -1,6 +1,10 @@
 import { tr } from '../../shared/i18n';
-import { dailyDateKeyUtc, summarizeDailyRecord } from '../../shared/daily-seed';
+import { dailyDateKeyUtc, summarizeDailyRecord, weeklyWeekKeyUtc } from '../../shared/daily-seed';
+import { AUTHORED_CHALLENGES, challengesCompleted } from '../../shared/authored-challenges';
+import { CHALLENGE_COPY, WEEKLY_TRIAL_COPY } from '../copy/trialsCopy';
 import { DAILY_SEED_COPY } from '../copy/dailySeedCopy';
+import { TRIAL_CALENDAR_COPY } from '../copy/trialCalendarCopy';
+import TrialCalendarSheet from './TrialCalendarSheet';
 import { useState } from 'react';
 import { useShallow } from 'zustand/react/shallow';
 import { countEligibleHonors, totalHonorUnlocks } from '../../shared/honorUnlocks';
@@ -90,6 +94,12 @@ const ProfileScreen = () => {
     const replayRecord = summarizeReplayRecord(saveData.playerStats?.replayRecord);
     // Today's descent (`daily-seed.ts`): the days played, the best and the days in a row, as an observation only.
     const dailyRecord = summarizeDailyRecord(saveData, dailyDateKeyUtc(Date.now()));
+    // The weekly trial: weeks played, the best week and this week's counted score.
+    const weeklyRecord = summarizeDailyRecord(saveData, weeklyWeekKeyUtc(Date.now()));
+    const challengesDone = challengesCompleted(saveData).length;
+    // The trials' calendar (`TrialCalendarSheet.tsx`): the daily's last sixty days and the weekly trial's weeks, opened from the daily line.
+    const [calendarOpenedAt, setCalendarOpenedAt] = useState<number | null>(null);
+    const trialsPlayed = dailyRecord.daysPlayed > 0 || weeklyRecord.daysPlayed > 0;
     // One copy state per screen would make every row read "Copied" at once, so each row owns which
     // one of them was pressed.
     const [copiedRunKey, setCopiedRunKey] = useState<string | null>(null);
@@ -161,6 +171,31 @@ const ProfileScreen = () => {
                     {ledgerView === 'runs' && dailyRecord.daysPlayed > 0 ? (
                         <span className={styles.ledgerNote} data-testid="profile-daily-seed-record">
                             {DAILY_SEED_COPY.profileLine(dailyRecord)}
+                        </span>
+                    ) : null}
+                    {ledgerView === 'runs' && weeklyRecord.daysPlayed > 0 ? (
+                        <span className={styles.ledgerNote} data-testid="profile-weekly-trial-record">
+                            {WEEKLY_TRIAL_COPY.profileLine(weeklyRecord)}
+                        </span>
+                    ) : null}
+                    {ledgerView === 'runs' && trialsPlayed ? (
+                        <button
+                            aria-label={TRIAL_CALENDAR_COPY.openAria()}
+                            className={styles.ledgerLink}
+                            data-testid="profile-trial-calendar-open"
+                            onClick={() => {
+                                resumeUiSfxContext();
+                                playUiClickSfx(uiGain);
+                                setCalendarOpenedAt(Date.now());
+                            }}
+                            type="button"
+                        >
+                            {TRIAL_CALENDAR_COPY.open()}
+                        </button>
+                    ) : null}
+                    {ledgerView === 'runs' && challengesDone > 0 ? (
+                        <span className={styles.ledgerNote} data-testid="profile-challenges-record">
+                            {`${CHALLENGE_COPY.title()}: ${CHALLENGE_COPY.progress(challengesDone, AUTHORED_CHALLENGES.length)}`}
                         </span>
                     ) : null}
                     <div aria-label={PROFILE_LEDGER_COPY.tabAriaLabel} className={styles.ledgerTabs} role="tablist">
@@ -362,6 +397,19 @@ const ProfileScreen = () => {
                     />
                 )}
             </section>
+
+            {calendarOpenedAt !== null ? (
+                <TrialCalendarSheet
+                    initialTab={dailyRecord.daysPlayed > 0 ? 'days' : 'weeks'}
+                    nowMs={calendarOpenedAt}
+                    onClose={() => {
+                        resumeUiSfxContext();
+                        playUiBackSfx(uiGain);
+                        setCalendarOpenedAt(null);
+                    }}
+                    saveData={saveData}
+                />
+            ) : null}
 
             <div className={styles.footer}>
                 {nextObjective ? (

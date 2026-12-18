@@ -135,6 +135,27 @@ grace did not come back (`docs/REMOVED_MODES.md`).
 | The quiet line in the browser; with the bridge faked as Steam, the results screen and the entry show the top five, the place and the Friends tab; the demo's entry has no board | `e2e/daily-seed.spec.ts` (screenshots `01`, `04`, `04b`, `05`); `e2e/demo-flavour.spec.ts` |
 | **Needs a real Steam build** | That the client may create `DAILY_*` boards for this app ID, that Steam allows a board per day without a limit that bites, that `globalRank` comes back on the first upload, the entry count's freshness, the community page's display name (a client-created board has none until set), that `downloadScores` reads a client-created board, and that the around-user request with an empty range returns just the player's entry |
 
+## Since: modifiers and the weekly trial (2026-12-18)
+
+From 2026-12-19 UTC each day carries one modifier (a kit, Wild, a vow or Depth 1), and its board takes the modifier's code
+(`DAILY_<YYYYMMDD>_R<rules>_<code>`); days before are unchanged. The weekly trial runs on this same machinery with an ISO
+week for a day. See [`SEEDED_TRIALS_2026-12-18.md`](SEEDED_TRIALS_2026-12-18.md).
+
+## Since: the calendar of past trials and the provisional place (2026-12-18)
+
+Gap 4 of [`COMPETITOR_REFRESH_2026-12-18.md`](COMPETITOR_REFRESH_2026-12-18.md), presentation only: no rule, save field or
+rules version changed. The Profile's Recent runs tab has a **Calendar** link beside the daily line. It opens a sheet
+(`TrialCalendarSheet.tsx`, model in `src/shared/trial-calendar.ts`). **Days** shows the last 60 UTC days as Monday-first
+month grids. Each day shows whether it was played, left unfinished or ended with the Warden felled, plus the floor
+reached, and a gold tick from 2026-12-19 on, when days have a modifier. The day in focus is spelled out under the grid:
+score, floor, modifier, and the stored Steam place, provisional on today and final before. The line above the grid
+counts the days played and the days in a row, as an observation. **Weeks** lists the weekly trial newest first, back to
+the first week played. The grid keeps one tab stop. The arrow keys move a day or a week, and Home and End jump to the ends
+of the window. A pad sends the same keys, because `gamepadNavigation.ts` gives a `role="grid"` first refusal, as it does a
+toolbar. The trial boards (`DailyBoard.tsx`) now mark the player's place provisional until the day or week closes,
+naming the UTC time it closes, and final after. The copy never counts down. Checked by
+`src/shared/trial-calendar.test.ts`, `TrialCalendarSheet.test.tsx`, the board tests and `e2e/trial-calendar.spec.ts`.
+
 ## Left out on purpose
 
 - **The Steam store page** makes no claim about the daily until a real Steam build has shown the board working

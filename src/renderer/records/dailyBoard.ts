@@ -1,5 +1,7 @@
 import type { DesktopApi, SteamDailyBoardView, SteamLeaderboardRow } from '../../shared/contracts';
-import { DAILY_SEED_COPY } from '../copy/dailySeedCopy';
+import { trialStanding, type TrialStanding } from '../../shared/trial-calendar';
+import { TRIAL_CALENDAR_COPY } from '../copy/trialCalendarCopy';
+import { trialCopyFor } from '../copy/trialsCopy';
 import { STEAM_LEADERBOARD_COPY as STEAM } from '../copy/screenCopy';
 
 /**
@@ -50,6 +52,10 @@ export interface DailyBoardDisplay {
     readonly place: string | null;
     /** What an empty tab says instead of rows. */
     readonly empty: string | null;
+    /** The place's standing: provisional until the day or the week closes (UTC), final after; null with no place. */
+    readonly standing: TrialStanding | null;
+    /** "Provisional until 25 December, 00:00 UTC", or "Final: the period has closed"; null with no place. */
+    readonly standingLine: string | null;
 }
 
 const number = (value: number): string => value.toLocaleString('en');
@@ -63,12 +69,17 @@ const lineOf = (row: SteamLeaderboardRow): DailyBoardLine => ({
     isPlayer: row.isPlayer
 });
 
-export const dailyBoardDisplay = (view: SteamDailyBoardView, tab: DailyBoardTab): DailyBoardDisplay => {
+/** The board's lines at an instant (`nowMs`): the place reads provisional until the trial's period ends, then final. */
+export const dailyBoardDisplay = (view: SteamDailyBoardView, tab: DailyBoardTab, nowMs: number = Date.now()): DailyBoardDisplay => {
+    const DAILY_SEED_COPY = trialCopyFor(view.dateKey);
     const rows = tab === 'world' ? view.world : view.friends;
     const lines = rows.map(lineOf);
     const ownShown = rows.some((row) => row.isPlayer);
     const own = tab === 'world' && view.player && !ownShown && view.player.rank > 0 ? lineOf(view.player) : null;
     const place = view.player && view.player.rank > 0 ? DAILY_SEED_COPY.boardPlace(view.player.rank, view.entries) : null;
     const empty = lines.length > 0 ? null : tab === 'world' ? DAILY_SEED_COPY.boardEmpty() : DAILY_SEED_COPY.boardFriendsEmpty();
-    return { lines, own, place, empty };
+    const standing = place ? trialStanding(view.dateKey, nowMs) : null;
+    const standingLine =
+        standing === 'provisional' ? TRIAL_CALENDAR_COPY.boardProvisional(view.dateKey) : standing === 'final' ? TRIAL_CALENDAR_COPY.boardFinal() : null;
+    return { lines, own, place, empty, standing, standingLine };
 };

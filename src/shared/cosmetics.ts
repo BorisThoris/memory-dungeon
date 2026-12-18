@@ -1,6 +1,7 @@
 import { tr } from './i18n';
 import type { AchievementId, CosmeticSlot, SaveData } from './contracts';
 import { CARD_BACK_IDS, COSMETIC_IDS, type CardBackId, type CosmeticId } from './cosmetic-ids';
+import { allChallengesCompleted, isChallengeCompleted } from './authored-challenges';
 
 export { COSMETIC_IDS, type CardBackId, type CosmeticId } from './cosmetic-ids';
 export type { CosmeticSlot } from './contracts';
@@ -22,6 +23,11 @@ export interface CosmeticDefinition {
      * granted as a tag: a profile that earned it before the cosmetic existed owns it on its first load.
      */
     earnedByAchievement?: AchievementId;
+    /**
+     * Owned once the save holds this authored challenge completed (`authored-challenges.ts`), or every one of them
+     * (`'all'`); read off `playerStats.challengesCompleted`, never granted as a tag.
+     */
+    earnedByChallenge?: string;
 }
 
 export interface CosmeticStateRow extends CosmeticDefinition {
@@ -359,6 +365,36 @@ export const COSMETIC_CATALOG: Record<CosmeticId, CosmeticDefinition> = {
      * Each is a painted back for the board's unsuited cards, owned through an achievement the player already
      * chases, and changes nothing but the picture. Picked in the Collection; the art is `cardBackArt.ts`.
      */
+    title_vowbound: {
+        id: 'title_vowbound',
+        slot: 'title',
+        label: tr.s('Vowbound'),
+        description: tr.s('A title for felling the Warden under every vow at once.'),
+        unlockSource: tr.s('Challenge: Every Vow'),
+        fallback: tr.s('Seeker title'),
+        gameplayAffecting: false,
+        earnedByChallenge: 'every_vow'
+    },
+    title_lightless: {
+        id: 'title_lightless',
+        slot: 'title',
+        label: tr.s('Lightless'),
+        description: tr.s('A title for felling the Warden at Depth 4 from the first floor.'),
+        unlockSource: tr.s('Challenge: The Long Dark'),
+        fallback: tr.s('Seeker title'),
+        gameplayAffecting: false,
+        earnedByChallenge: 'the_long_dark'
+    },
+    title_trialmaster: {
+        id: 'title_trialmaster',
+        slot: 'title',
+        label: tr.s('Trialmaster'),
+        description: tr.s('A title for completing every authored challenge.'),
+        unlockSource: tr.s('Challenges: every one'),
+        fallback: tr.s('Seeker title'),
+        gameplayAffecting: false,
+        earnedByChallenge: 'all'
+    },
     card_back_lantern_moth: {
         id: 'card_back_lantern_moth',
         slot: 'card_back',
@@ -435,6 +471,9 @@ export const cosmeticIsOwned = (save: SaveData, id: string): boolean => {
     }
     if (def.defaultOwned === true || ownedCosmeticTags(save).has(cosmeticUnlockTag(id))) {
         return true;
+    }
+    if (def.earnedByChallenge !== undefined) {
+        return def.earnedByChallenge === 'all' ? allChallengesCompleted(save) : isChallengeCompleted(save, def.earnedByChallenge);
     }
     return def.earnedByAchievement !== undefined && save.achievements?.[def.earnedByAchievement] === true;
 };

@@ -94,6 +94,13 @@ export interface AppState extends PlaytestStoreSlice {
      */
     startDailySeedRun: () => void;
     /**
+     * The weekly trial (`daily-seed.ts`): the ISO week's seed with its fixed modifiers, the daily's rules with a week for a
+     * day. The week's first start is its counted attempt; a later start plays the same run and counts nothing.
+     */
+    startWeeklyTrialRun: () => void;
+    /** An authored challenge (`authored-challenges.ts`): its setup on a fresh seed; felling the Warden completes it. */
+    startChallengeRun: (challengeId: string) => void;
+    /**
      * Where the day's counted attempt landed on its Steam board, once Steam answers (`daily-seed.ts`); null
      * outside Steam, before the answer, or when the run did not post. Keyed by the day so a stale answer shows nowhere.
      */

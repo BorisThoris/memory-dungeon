@@ -35,6 +35,10 @@ export const COSMETIC_IDS = [
     'title_weathered',
     'title_confluent',
     'title_past_the_gate',
+    // The authored challenges' titles (`authored-challenges.ts`): variety only, read off the completed list.
+    'title_vowbound',
+    'title_lightless',
+    'title_trialmaster',
     // The earned card backs (gap 8 of the 2026-12-15 competitor refresh): each one an achievement's, variety only.
     'card_back_lantern_moth',
     'card_back_ember_crown',

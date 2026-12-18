@@ -1204,10 +1204,13 @@ export interface RunState {
     /** The test pace (`descent-pace-rules.ts`): the run jumps down the Descent's ladder and counts toward no record. */
     descentPace?: 'fast' | null;
     /**
-     * Today's descent (`daily-seed.ts`): the UTC day whose seed this run plays, and whether it is that
-     * day's counted attempt. Absent on every other run, a shared key of the same seed included.
+     * A seeded trial (`daily-seed.ts`): the key of the trial this run plays - a UTC day `YYYYMMDD` (today's descent)
+     * or an ISO week `YYYYWww` (the weekly trial) - and whether it is that trial's counted attempt. Absent on every
+     * other run, a shared key of the same seed included.
      */
     dailySeed?: { readonly dateKey: string; readonly counted: boolean } | null;
+    /** An authored challenge (`authored-challenges.ts`): the one this run plays; felling the Warden completes it. */
+    challengeId?: string | null;
     /** The combo pays (`combo-pay-rules.ts`, rules 106): the gold the run's rungs have paid, for the census and the results. */
     comboRungGold?: number;
     /** Cash in (`combo-cash-in-rules.ts`, prototype behind `?combo2=1`): the run holds its combo's pay in a pot. */
@@ -1468,6 +1471,8 @@ export interface DailyDayPersisted {
     assisted?: boolean;
     /** The place Steam gave the day's upload, when there was one. */
     rank?: number;
+    /** The counted attempt felled the Warden (written from 2026-12-18; absent before). */
+    wardenFelled?: boolean;
 }
 
 /** Today's descent on a profile: the days kept (the last sixty) and how many were ever played. */
@@ -1495,6 +1500,10 @@ export interface PlayerStatsPersisted {
     replayRecord?: ReplayRecordPersisted;
     /** Today's descent (`daily-seed.ts`): the days played and how each went; absent until the first. */
     dailySeed?: DailyRecordPersisted;
+    /** The weekly trial (`daily-seed.ts`): the daily's record with a week for a day (`dateKey` holds `YYYYWww`); absent until the first. */
+    weeklyTrial?: DailyRecordPersisted;
+    /** Authored challenges (`authored-challenges.ts`): the ids completed (the Warden felled under the challenge); absent until the first. */
+    challengesCompleted?: string[];
     /** The starting kits a floor has been cleared with (`starting-kit-rules.ts`, `ACH_KIT_EVERY`); absent until the first. */
     startingKitsCleared?: StartingKitId[];
     /** Kit marks (`kit-marks-rules.ts`): per start (`plain` or a kit), the deepest Depth the Warden fell at; absent until the first. */

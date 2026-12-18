@@ -535,7 +535,7 @@ describe('save normalization', () => {
     it('documents which persisted fields require save migrations', () => {
         const policies = getSaveFieldPolicies();
 
-        expect(SAVE_FIELD_POLICY_VERSION).toBe('save-224-v19');
+        expect(SAVE_FIELD_POLICY_VERSION).toBe('save-224-v20');
         expect(policies.map((policy) => policy.field)).toEqual([
             'runHistory',
             'runHistory.shareKey',
@@ -563,7 +563,9 @@ describe('save normalization', () => {
             'settings.seenCardMarksEnabled',
             'relicBans',
             'equippedCosmetics',
-            'playerStats.kitMarks'
+            'playerStats.kitMarks',
+            'playerStats.weeklyTrial',
+            'playerStats.challengesCompleted'
         ]);
         expect(policies.every((policy) => policy.scope === 'persisted_save')).toBe(true);
         expect(shouldSaveFieldRequireMigration('runHistory')).toBe(true);

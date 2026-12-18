@@ -74,8 +74,9 @@ export const recordDescent = (save: SaveData, run: RunState): SaveData => {
         deepestFloor: deeper ? floor : before.deepestFloor,
         deepestActId: deeper && floor > 0 ? descentActForLevel(floor, run.runRulesVersion).id : before.deepestActId,
         deepestDreadTierId: worse ? (reached as DescentRecordPersisted['deepestDreadTierId']) : before.deepestDreadTierId,
-        // The Depths (`depth-rules.ts`): the Warden felled at Depth n opens n + 1.
-        bestDepth: won ? Math.max(before.bestDepth, Math.min(MAX_DEPTH, runDepth(run) + 1)) : before.bestDepth
+        // The Depths (`depth-rules.ts`): the Warden felled at Depth n opens n + 1. A seeded trial or an authored challenge
+        // sets its own Depth, so it opens one rung past the profile's ladder at most: the ladder is still climbed a rung at a time.
+        bestDepth: won ? Math.max(before.bestDepth, Math.min(MAX_DEPTH, runDepth(run) + 1, run.dailySeed || run.challengeId ? before.bestDepth + 1 : MAX_DEPTH)) : before.bestDepth
     };
     const unlocks = won ? [...new Set([...(save.unlocks ?? []), ENDLESS_UNLOCK_TAG])] : save.unlocks;
     return {

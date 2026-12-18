@@ -72,6 +72,8 @@ Highest player value first, each inside the owner's design decisions (meta is va
 
 ## 4. Left for the owner
 
+- **Built 2026-12-18** ([`SEEDED_TRIALS_2026-12-18.md`](SEEDED_TRIALS_2026-12-18.md)): the weekly trial, the daily's modifier of
+  the day (from 2026-12-19 UTC) and ten authored challenges. The two items below are kept as they were written.
 - **A weekly trial** with fixed modifiers (a kit, mutators, a vow) on a seeded week, beside the daily. It needs a menu
   entry, a share-key shape and a Steam board per week; it is the largest remaining gap, and a call on whether a second
   daily-like surface is wanted before launch.

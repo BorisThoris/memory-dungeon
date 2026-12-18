@@ -55,7 +55,7 @@ import { createDefaultSaveData, normalizeSaveData, normalizeUnknownSaveDataOrThr
 import { createRunResolutionController } from './runResolutionController';
 import { createRunTimerController } from './runTimerController';
 import { publishSteamDailyRun, publishSteamLeaderboardRun, publishSteamRunStats } from './steamRunStats';
-import { dailyAttemptUsed, dailyDateKeyUtc, recordDailyAttemptStart, recordDailyRank } from '../../shared/daily-seed';
+import { dailyAttemptUsed, dailyDateKeyUtc, recordDailyAttemptStart, recordDailyRank, weeklyWeekKeyUtc } from '../../shared/daily-seed';
 import { comboCashInRequested, fastDescentRequested } from '../testPace';
 import {
     ACHIEVEMENT_SYNC_FAILURE_NOTICE,
@@ -455,6 +455,24 @@ export const useAppStore = create<AppState>((set, get) => ({
         const spent = normalizeSaveData(recordDailyAttemptStart(get().saveData, dateKey, started.runRulesVersion));
         set({ saveData: spent, dailyBoardResult: null });
         runPersistenceInBackground(() => persistSaveDataSafely(spent));
+    },
+
+    startWeeklyTrialRun: () => {
+        if (!getActiveContentLock().dailySeedOpen) return;
+        // The ISO week (UTC) as the run starts: the run keeps it, however long it lasts.
+        const weekKey = weeklyWeekKeyUtc(Date.now());
+        const counted = !dailyAttemptUsed(get().saveData, weekKey) && !fastDescentRequested() && !comboCashInRequested();
+        executeStoreRunStartRequest({ counted, dateKey: weekKey, kind: 'dailySeed' }, set, get);
+        const started = get().run;
+        if (started?.dailySeed?.counted !== true || started.dailySeed.dateKey !== weekKey) return;
+        // Spent as it starts, the daily's rule.
+        const spent = normalizeSaveData(recordDailyAttemptStart(get().saveData, weekKey, started.runRulesVersion));
+        set({ saveData: spent, dailyBoardResult: null });
+        runPersistenceInBackground(() => persistSaveDataSafely(spent));
+    },
+
+    startChallengeRun: (challengeId) => {
+        executeStoreRunStartRequest({ challengeId, kind: 'challenge' }, set, get);
     },
 
     startSharedRun: (pastedText) => {

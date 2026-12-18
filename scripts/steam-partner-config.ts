@@ -24,6 +24,8 @@ import { RICH_PRESENCE_TOKEN_TEXT } from '../src/shared/steam-rich-presence-toke
 import { STEAM_ACHIEVEMENT_API_NAME } from '../src/shared/steam-achievement-api-names';
 import { STEAM_STAT_API_NAME, STEAM_STAT_DISPLAY_NAME } from '../src/shared/steam-stats';
 import { STEAM_LEADERBOARDS } from '../src/shared/steam-leaderboards';
+import { dailyLeaderboardName, weeklyLeaderboardName } from '../src/shared/daily-seed';
+import { GAME_RULES_VERSION } from '../src/shared/contracts';
 
 /** Where the upload-ready Rich Presence file lives, relative to the repository root. */
 export const RICH_PRESENCE_VDF_PATH = 'project-media/steam/rich_presence_english.vdf';
@@ -115,6 +117,16 @@ export const renderLeaderboardRows = (): string =>
         ...STEAM_LEADERBOARDS.map(
             (board) => `| ${board.apiName} | ${board.displayName} | ${SORT_TEXT[board.sort]} | ${DISPLAY_TEXT[board.display]} |`
         ),
+        '',
+        'No row for the seeded trials: the client creates each of their boards on its first upload',
+        '(`findOrCreateLeaderboard`, Descending, Numeric, the score ranked and the floor in the details), so they need none here:',
+        '',
+        '| Name pattern | What | Example |',
+        '|---|---|---|',
+        `| DAILY_<YYYYMMDD>_R<rules>[_<modifier>] | Today's descent, per UTC day and rules version; from 2026-12-19 the day's modifier code | ${dailyLeaderboardName('20261219', GAME_RULES_VERSION)} |`,
+        `| WEEKLY_<YYYYWww>_R<rules>_<modifiers> | The weekly trial, per ISO week (UTC) and rules version, with the week's modifier code | ${weeklyLeaderboardName('2026W52', GAME_RULES_VERSION)} |`,
+        '',
+        'Modifier codes (`trialModifierCode`): K<kit code> a starting kit, W Wild, S the Scholar vow, P the Pin vow, D<n> a Depth.',
         ''
     ].join('\n');
 

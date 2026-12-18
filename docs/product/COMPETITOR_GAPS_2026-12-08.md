@@ -1,6 +1,6 @@
 # Competitor gaps: a feature-level deep dive (2026-12-08)
 
-**Latest pass:** [`COMPETITOR_REFRESH_2026-12-15.md`](COMPETITOR_REFRESH_2026-12-15.md) (new entrants, Steam categories, gaps since 12-10).
+**Latest pass:** [`COMPETITOR_REFRESH_2026-12-18.md`](COMPETITOR_REFRESH_2026-12-18.md) (the February 2027 Next Fest cancelled, the leaders' new modes). Before it: [`COMPETITOR_REFRESH_2026-12-15.md`](COMPETITOR_REFRESH_2026-12-15.md) (new entrants, Steam categories, gaps since 12-10).
 
 Follows [`MARKET_REVIEW_2026-11-27.md`](MARKET_REVIEW_2026-11-27.md), which covered who sells a memory roguelike on
 Steam and what players of comparable games complain about. This pass goes one level down: **feature by feature, what

@@ -54,6 +54,10 @@ import { lookingGlassHudTitle } from '../copy/lookingGlassBeat';
 import { lookingGlassMatchesUntilTurn } from '../../shared/looking-glass-rules';
 import type { TileSuit } from '../../shared/contracts';
 import { useGamepadPrompts } from '../input/lastInputDevice';
+import { trialModifiers } from '../../shared/daily-seed';
+import { trialModifiersLine } from '../../shared/trial-modifiers';
+import { authoredChallenge } from '../../shared/authored-challenges';
+import { CHALLENGE_COPY, trialRunLabel } from '../copy/trialsCopy';
 
 /** How open the Dread's eye is at a tier: 0 at the first, 1 at the last. */
 const dreadEyeOpen = (tierId: string): number => Math.max(0, DREAD_TIERS.findIndex((tier) => tier.id === tierId)) / Math.max(1, DREAD_TIERS.length - 1);
@@ -859,6 +863,18 @@ const RunShell = ({
                                                 {title}
                                             </Fragment>
                                         ))}
+                                    </span>
+                                ) : null}
+                                {/* A seeded trial or an authored challenge: what this run is, and the modifiers it plays under. */}
+                                {run.dailySeed ? (
+                                    <span className={styles.music} data-testid="hud-trial">
+                                        {trialRunLabel(run.dailySeed.dateKey)}
+                                        {trialModifiers(run.dailySeed.dateKey).length > 0 ? ` · ${trialModifiersLine(trialModifiers(run.dailySeed.dateKey))}` : ''}
+                                    </span>
+                                ) : null}
+                                {authoredChallenge(run.challengeId) ? (
+                                    <span className={styles.music} data-testid="hud-challenge">
+                                        {CHALLENGE_COPY.runLabel(authoredChallenge(run.challengeId)!.name)} · {authoredChallenge(run.challengeId)!.premise}
                                     </span>
                                 ) : null}
                                 {musicCredit ? (

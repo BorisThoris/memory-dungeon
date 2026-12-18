@@ -14,6 +14,8 @@ import { runBossCounters } from './soak-boss-counters';
 import { runStoreAblation } from './soak-store-ablation';
 import { runStartingKits } from './soak-starting-kits';
 import { formatSoakEconomy, formatStopChoices } from './soak-economy-report';
+import { soakChallenges, soakWeeklyTrials } from '../src/shared/seeded-trials-soak';
+import { weeklyWeekKeyUtc } from '../src/shared/daily-seed';
 
 const argv = process.argv.slice(2);
 // `yarn soak --ablate-store`: the same seeds with the store on and off, paired (`scripts/soak-store-ablation.ts`).
@@ -40,7 +42,7 @@ const rotateDepths = argv.includes('--depths');
 
 let violations = 0;
 // The informed players (ST-0) join the soak: they remember, so peeks and lit cards reach their play.
-for (const [name, player] of ablate || relicValue || bossCounters || startingKits ? [] : Object.entries({ ...SOAK_PLAYERS, ...INFORMED_SOAK_PLAYERS })) {
+for (const [name, player] of ablate || relicValue || bossCounters || startingKits || argv.includes('--trials-only') ? [] : Object.entries({ ...SOAK_PLAYERS, ...INFORMED_SOAK_PLAYERS })) {
     const reports = Array.from({ length: seeds }, (_unused, index) =>
         soakRun({ seed: 31_337 + index * 7_919, player, playerName: name, maxFloors: floors, depth: rotateDepths ? index % (MAX_DEPTH + 1) : 0 })
     );
@@ -79,6 +81,26 @@ for (const [name, player] of ablate || relicValue || bossCounters || startingKit
     if (pool.length > 0) process.stdout.write(`  pool relics bought (stops): ${pool.map((entry) => `${entry.id} ${entry.bought}`).join(', ')}\n`);
     for (const violation of found.slice(0, 10)) {
         process.stdout.write(`  ${JSON.stringify(violation)}\n`);
+    }
+}
+
+// The seeded trials and the challenges (`seeded-trials-soak.ts`): 52 weeks from this one and every challenge, played by
+// the average and the careful players under every invariant. `--trials-only` skips the players above.
+if (!ablate && !relicValue && !bossCounters && !startingKits) {
+    const trials = [...soakWeeklyTrials(weeklyWeekKeyUtc(Date.now()), 52), ...soakChallenges()];
+    for (const name of ['average', 'careful'] as const) {
+        const reports = trials.map((trial, index) =>
+            soakRun({ seed: 31_337 + index * 7_919, player: SOAK_PLAYERS[name], playerName: `trial-${name}`, maxFloors: floors, trial })
+        );
+        const found = reports.flatMap((report) => report.violations);
+        violations += found.length;
+        // The soak never takes the win: a run that cleared 39 floors stood before the Warden (floor 40, rules 93).
+        const reached = reports.filter((report) => report.floorsCleared >= 39).length;
+        process.stdout.write(
+            `trials (${name}): ${reports.length} runs (52 weeks, ${trials.length - 52} challenges), ${reports.reduce((sum, report) => sum + report.floorsCleared, 0)} floors, ` +
+                `${reports.filter((report) => report.trial !== undefined).length} under a trial, ${reached} reached the Warden, ${found.length} violations\n`
+        );
+        for (const violation of found.slice(0, 10)) process.stdout.write(`  ${JSON.stringify(violation)}\n`);
     }
 }
 
