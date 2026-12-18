@@ -18,6 +18,7 @@ import { invariants as powderKegInvariants } from './powder_keg/soak';
 import { invariants as quenchTongsInvariants } from './quench_tongs/soak';
 import { invariants as relicBansInvariants } from './relic_bans/soak';
 import { invariants as scytheInvariants } from './scythe/soak';
+import { invariants as seededTrialsInvariants } from './seeded_trials/soak';
 import { invariants as sickleInvariants } from './sickle/soak';
 import { invariants as startingKitsInvariants } from './starting_kits/soak';
 import { invariants as surveyorsChainInvariants } from './surveyors_chain/soak';
@@ -41,6 +42,7 @@ export const BLOCK_SOAK_INVARIANTS: Readonly<Record<string, SoakCheck>> = {
     ...quenchTongsInvariants,
     ...relicBansInvariants,
     ...scytheInvariants,
+    ...seededTrialsInvariants,
     ...sickleInvariants,
     ...startingKitsInvariants,
     ...surveyorsChainInvariants
