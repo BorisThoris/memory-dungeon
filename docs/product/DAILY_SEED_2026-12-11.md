@@ -135,6 +135,12 @@ grace did not come back (`docs/REMOVED_MODES.md`).
 | The quiet line in the browser; with the bridge faked as Steam, the results screen and the entry show the top five, the place and the Friends tab; the demo's entry has no board | `e2e/daily-seed.spec.ts` (screenshots `01`, `04`, `04b`, `05`); `e2e/demo-flavour.spec.ts` |
 | **Needs a real Steam build** | That the client may create `DAILY_*` boards for this app ID, that Steam allows a board per day without a limit that bites, that `globalRank` comes back on the first upload, the entry count's freshness, the community page's display name (a client-created board has none until set), that `downloadScores` reads a client-created board, and that the around-user request with an empty range returns just the player's entry |
 
+## Since: modifiers and the weekly trial (2026-12-18)
+
+From 2026-12-19 UTC each day carries one modifier (a kit, Wild, a vow or Depth 1), and its board takes the modifier's code
+(`DAILY_<YYYYMMDD>_R<rules>_<code>`); days before are unchanged. The weekly trial runs on this same machinery with an ISO
+week for a day. See [`SEEDED_TRIALS_2026-12-18.md`](SEEDED_TRIALS_2026-12-18.md).
+
 ## Left out on purpose
 
 - **The Steam store page** makes no claim about the daily until a real Steam build has shown the board working
