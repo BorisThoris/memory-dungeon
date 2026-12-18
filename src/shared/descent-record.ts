@@ -53,6 +53,14 @@ export const runFelledWarden = (run: Partial<Pick<RunState, 'runEndReason' | 'en
     // `wardenOutcome: 'cleared'` is the floor's clear itself, before the player has chosen (the kit marks' hall room reads it there).
     run.runEndReason === 'warden_cleared' || run.endless === true || run.wardenOutcome === 'cleared';
 
+/**
+ * The deepest Depth open after a win at this run's Depth, from the ladder as it stood (`bestDepthBefore`): the Warden
+ * felled at Depth n opens n + 1. A seeded trial or an authored challenge sets its own Depth, so it opens one rung past
+ * the profile's ladder at most: the ladder is still climbed a rung at a time. The record and the results both read this.
+ */
+export const depthOpenedByWin = (run: Partial<Pick<RunState, 'depth' | 'dailySeed' | 'challengeId'>>, bestDepthBefore: number): number =>
+    Math.max(bestDepthBefore, Math.min(MAX_DEPTH, runDepth(run) + 1, run.dailySeed || run.challengeId ? bestDepthBefore + 1 : MAX_DEPTH));
+
 /** Whether this profile has cleared the Warden and so opened Endless. */
 export const isEndlessUnlocked = (save: Pick<SaveData, 'unlocks'>): boolean => (save.unlocks ?? []).includes(ENDLESS_UNLOCK_TAG);
 
@@ -74,9 +82,8 @@ export const recordDescent = (save: SaveData, run: RunState): SaveData => {
         deepestFloor: deeper ? floor : before.deepestFloor,
         deepestActId: deeper && floor > 0 ? descentActForLevel(floor, run.runRulesVersion).id : before.deepestActId,
         deepestDreadTierId: worse ? (reached as DescentRecordPersisted['deepestDreadTierId']) : before.deepestDreadTierId,
-        // The Depths (`depth-rules.ts`): the Warden felled at Depth n opens n + 1. A seeded trial or an authored challenge
-        // sets its own Depth, so it opens one rung past the profile's ladder at most: the ladder is still climbed a rung at a time.
-        bestDepth: won ? Math.max(before.bestDepth, Math.min(MAX_DEPTH, runDepth(run) + 1, run.dailySeed || run.challengeId ? before.bestDepth + 1 : MAX_DEPTH)) : before.bestDepth
+        // The Depths (`depth-rules.ts`): the Warden felled at Depth n opens n + 1, a trial's or a challenge's one rung at most.
+        bestDepth: won ? depthOpenedByWin(run, before.bestDepth) : before.bestDepth
     };
     const unlocks = won ? [...new Set([...(save.unlocks ?? []), ENDLESS_UNLOCK_TAG])] : save.unlocks;
     return {
