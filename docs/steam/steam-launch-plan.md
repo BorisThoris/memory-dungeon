@@ -81,7 +81,7 @@ Things that weigh on the price, for the owner:
 
 ## Demo advice
 
-Yes: a separate free demo app, released for the February 2027 Next Fest (or June if February slips).
+Not at launch (owner, 2026-12-18: release as soon as possible; the February Next Fest is cancelled). A separate free demo app can follow the release; what it should hold stays below.
 - Scope (a suggestion; the existing lock decides what it actually cuts): the Gate (floors 1-8), Classic Run only, achievements off (SR-A1), a clear
   "the Descent goes on for forty floors" end screen with the wishlist button (`VITE_STEAM_STORE_URL` exists).
   `docs/STEAM_DEMO_CYCLE.md` has the earlier demo/full matrix; re-cut it against the current single mode.
@@ -93,28 +93,36 @@ Yes: a separate free demo app, released for the February 2027 Next Fest (or June
 
 ## Launch timeline
 
-The release plan's dates stand (February Next Fest, release about 15 April 2027). The Steam rules behind them:
+**Owner decision 2026-12-18: release as soon as possible, without Next Fest.** Valve cancelled the February 2027
+Next Fest (`docs/product/COMPETITOR_REFRESH_2026-12-18.md`), and the June Fest (14-21 June) would push the release
+past 21 June. The plan below replaces the February one. Nothing in it has been done in Steamworks yet.
 
-| Rule | What it means here |
-|---|---|
-| Steam Direct app fee, $100 per app (Valve pays it back once the app earns enough; the threshold, commonly cited as $1,000, was not checked here) | The account's only credit went to VoiceDrift; Memory Dungeon needs its own (O1). Paying starts a waiting period before release: 21 or 30 days, the two plans disagree (see Unverified in `steam-store-page.md`). Either is long past by April. |
-| Store page review, 3-5 business days (the release plan, from Steamworks' releasing page) | Submit by Thu 10 Dec, the release plan's date; Valve's holiday staffing is unverified, so don't slip. |
-| Coming Soon page public at least 2 weeks before release | Coming Soon from mid-December collects wishlists through the Winter Sale traffic and Next Fest. |
-| Build review, separate from the page (a few business days, like the page; not checked here) | Submit the release build about three weeks before the date (the plan says ~22 Mar for ~15 Apr). |
-| Demo: its own app, its own page and build review | Created and reviewed before the Next Fest press preview (submit ~18 Jan). |
-| Next Fest registration | Register by **Sun 10 Jan 2027, 23:59 PST** for the 22 Feb - 1 Mar Fest. |
-| Don't launch inside a big sale | Avoid the Winter Sale (17 Dec - 4 Jan) and the Spring Sale (18-25 Mar). |
+What sets the earliest date (Steam's rules, as the earlier plans read them; check each on the Partner site when
+paying):
 
-| When | What |
+| Rule | Effect |
 |---|---|
-| Week of 30 Nov | Owner: pay the fee, choose price and name. Fix SR-A1, A2, A3, A6 (small). Screenshot pass at normal pace (shot list in `steam-store-page.md`). |
-| By Thu 10 Dec | Store page filled (this draft, the art in `project-media/steam-art/`, real screenshots) and submitted for review. |
-| Mid-December | Coming Soon live. Trailer v1. SteamPipe pipeline (SR-A5). |
-| By 10 Jan | Next Fest registration (go/no-go). Demo app created. |
-| ~18 Jan | Demo build and page submitted. |
-| 22 Feb - 1 Mar | Next Fest. |
-| ~22 Mar | Release build submitted, launch discount set up. |
-| ~Thu 15 Apr 2027 | Release. |
+| Waiting period after the $100 app fee: 30 days (the 27 November plan read 21; this plan assumes the longer) | Fee paid Mon 21 Dec makes Wed 20 Jan the first legal day. Every day the fee waits moves the release a day. |
+| Store page review, 3-5 business days, slower now (Valve's own reason for cancelling the Fest) and over Valve's holiday | Submit the page the day the fee is paid; the capsules (`project-media/steam-art/`), 10 screenshots and the drafted copy exist. |
+| Coming Soon public at least 14 days before release | Page approved by about 8 Jan leaves room for a late-January release. |
+| Build review, a few business days | Submit the release build by about Mon 11 Jan. It needs the re-rendered audio (below) and the real app id baked in (`yarn steam`, `yarn steam:upload`). |
+| Don't launch inside a big sale; a game must be out 30 days before a sale to discount in it | Released by mid-February, it can join the Spring Sale (18-25 Mar). |
+
+| When | Who | What |
+|---|---|---|
+| Now (by Mon 21 Dec) | Owner | Pay the fee; set the name and price; submit the store page with the existing art and the drafted copy; sign the content survey. |
+| 21 Dec - 8 Jan | Agents | Re-render the Ballance-steered audio from text only (the one code-side blocker for a paid release). Trailer v1 from real play. |
+| 21 Dec - 8 Jan | Owner | Partner-site rows: 49 achievements and icons, three stats, the leaderboards (best score, deepest floor, the daily and weekly patterns), rich presence file, Auto-Cloud. |
+| ~8 Jan | Valve | Store page approved; Coming Soon goes live. |
+| By Mon 11 Jan | Owner + agents | Release build uploaded to a `beta` branch, smoke-tested (`STEAM_ROLLBACK.md`), submitted for review; launch discount set. |
+| **Thu 28 Jan 2027** (target) | Owner | Release. The first legal day is 30 days after the fee; 28 Jan leaves a week for a slow review. |
+
+Defaults this timeline takes so nothing waits (each still the owner's to change): no demo at launch (one can follow
+as its own app); the store lists English only until a native review (the game still ships its six drafted
+locales, O6); $9.99 with a 20% launch discount; the Steam Deck hardware check after launch, since it is not a
+release requirement.
+
+The earlier February plan, for the record: Next Fest 22 Feb - 1 Mar, release about 15 April 2027.
 
 ## The desktop build: already there, missing the Steam pipe
 
@@ -158,6 +166,6 @@ Shortest route to a reviewable build: SR-A1, A2, A3, A5 (the release plan schedu
    Roguelite"); keep "Seeker of Shards" in the logo either way.
 8. **Languages at launch**: English only (recommended until a native review), or the drafted locales after a
    paid review.
-9. **Demo for Next Fest** (recommended) and whether to aim at February or June 2027.
+9. ~~Demo for Next Fest, February or June 2027~~ Decided 2026-12-18: release as soon as possible, no Next Fest; a demo can follow.
 10. **The global record on the title screen**: keep it on Steam, replace it with Steam leaderboards, or hide it.
 11. **Who checks a Steam Deck** (none on the LAN; the Kinhank and RT7 can't stand in).
