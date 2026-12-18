@@ -149,7 +149,7 @@ Shortest route to a reviewable build: SR-A1, A2, A3, A5 (the release plan schedu
 
 ## Owner decisions
 
-1. **The Steam Direct fee**: the owner says one is already paid (2026-12-18). Check Steamworks for an unused app credit; the old note that it went to VoiceDrift had no source.
+1. ~~The Steam Direct fee~~ Paid: the app exists, **app id 5862720** (owner, 2026-12-18). `yarn steam` takes it as `STEAM_APP_ID=5862720`; the depot id comes from the app's SteamPipe page.
 2. **Price**: $9.99 with a 20% launch discount recommended; or $9.99 with 10-15% as the 27 November plan
    assumed.
 3. **Desktop wrapper**: keep Electron (already built and Steam-wired; recommended) and fund the SR-A list, or
