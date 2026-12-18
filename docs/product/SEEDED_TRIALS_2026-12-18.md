@@ -90,7 +90,14 @@ gate's 100 seeds, and judges the owner's bar (at 15% misses half of runs reach t
 sim neither shuffles nor pins, so a vow plays as its plain twin; it measures the kit, Wild and the Depth. Challenges need
 only the 10% clear (they may be harder than the plain descent); their 15% reach is reported.
 
-RESULTS_PLACEHOLDER
+Run 2026-12-18 (rules 127, weeks 2026-W51 to 2027-W49, 41 distinct setups x 100 seeds x two players): **every setup
+passes.** The weekly sets' 15% reach runs from 63% (Sapper's Pouch · Wild · Depth 3; plain Wild 63%) to 75% (Coin Purse
+with Depth 2 or 3), against 70% for the plain start; the 10% player clears 95-100%. The ten challenges: 10% clear 97-100%,
+15% reach 63% (Every Vow) to 75% (A Thin Purse). Wild costs the sim most (about 7 points); Depths 1-3 cost it almost
+nothing, because the rungs they add (a shorter study, no misses sold, two to open) bite a player who forgets or buys
+misses, and the sim's player does neither: a human will find the Depth weeks and The Long Dark harder than these
+numbers. Each week's own seed is reported too: 49 of 52 fell the Warden at 10%; the 10% player died on 2026-W52's board
+(floor 39), 2027-W14's (floor 1) and 2027-W24's (floor 29), one board's luck each, which is why the bar is a share of seeds.
 
 `yarn soak --trials-only --check` plays the same 52 weeks and all ten challenges by the average and careful soak players
 under every invariant, including two new ones (a trial's setup never moves in play; a Pin-vowed run never exceeds its
