@@ -11,6 +11,7 @@ import {
 } from '../../shared/classic-run-setup';
 import type { RunShareKey } from '../../shared/run-share-key';
 import { trialShareKey } from '../../shared/daily-seed';
+import { normalizeDescentRecord } from '../../shared/descent-record';
 import { authoredChallenge, challengeRunOptions } from '../../shared/authored-challenges';
 import { getActiveContentLock } from '../../shared/content-lock-state';
 import { applyRunSettings } from '../../shared/run-settings-rules';
@@ -199,6 +200,9 @@ const createChallengeRun = (challenge: NonNullable<ReturnType<typeof authoredCha
     challengeId: challenge.id
 });
 
+/** A setup at another Depth (0: none). */
+const withDepth = ({ depth: _dropped, ...rest }: ClassicRunSetup, depth: number): ClassicRunSetup => (depth > 0 ? { ...rest, depth } : rest);
+
 const restartRunFor = (previousRun: RunState | null, saveData: SaveData): RunState => {
     const bestScore = saveData.bestScore;
     // A challenge restarts as the same challenge, on a fresh seed.
@@ -222,7 +226,14 @@ const restartRunFor = (previousRun: RunState | null, saveData: SaveData): RunSta
      * vows, the joker, the record toggle — and the one-flag branches below each restart one of
      * them and forget the rest. Read the whole setup back off the run and restart all of it.
      */
-    const setup = previousRun ? classicRunSetupFromRun(previousRun) : null;
+    const setupRead = previousRun ? classicRunSetupFromRun(previousRun) : null;
+    /*
+     * A seeded trial sets its own Depth (`trial-modifiers.ts`), past the profile's ladder perhaps; its restart is a plain
+     * run on a fresh seed, which the ladder's cap for trials (`depthOpenedByWin`) no longer sees. So the restart plays
+     * the deepest Depth the profile has open, never the trial's beyond it, as the setup sheet would.
+     */
+    const openDepth = normalizeDescentRecord(saveData.playerStats?.descent).bestDepth;
+    const setup = setupRead && previousRun?.dailySeed && (setupRead.depth ?? 0) > openDepth ? withDepth(setupRead, openDepth) : setupRead;
     if (setup && !isDefaultClassicRunSetup(setup)) {
         return createNewRun(bestScore, {
             ...meta,
