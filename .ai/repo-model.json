@@ -3,7 +3,7 @@
   "generator": "scripts/ai-repo-model.mjs",
   "repository": {
     "name": "memory-dungeon",
-    "trackedFileCount": 4192,
+    "trackedFileCount": 4159,
     "codeFileCount": 1768,
     "exportedSymbolCount": 5823,
     "contentItemCount": 16,
@@ -129,8 +129,8 @@
     {
       "path": "AGENTS.md",
       "category": "other",
-      "bytes": 7927,
-      "sha256": "903227b7934527825fe3b3988e8e969b8a67b6f471483aaec17c26bf3a014597"
+      "bytes": 7807,
+      "sha256": "b7c2ca6375fd683745292cfbda6d0af9210ba3dbf2560bb39a12a220e005bda2"
     },
     {
       "path": "assets/audio/portfolio-feedback-pack.jobs.json",
@@ -199,12 +199,6 @@
       "sha256": "7372fdf7eb25f1b6441c84a538fdce9c28147dae741d6699768d8334bef46b38"
     },
     {
-      "path": "assets/audio/realm-ambience.jobs.json",
-      "category": "configuration",
-      "bytes": 4287,
-      "sha256": "fc61b4f4df890185073ed18c324f67cabbf92c82a48fdb44747b3c6a5f7b5d8b"
-    },
-    {
       "path": "assets/generated/card-backs/memory-dungeon-card-backs.png",
       "category": "asset",
       "bytes": 61963,
@@ -225,8 +219,8 @@
     {
       "path": "CLAUDE.md",
       "category": "other",
-      "bytes": 15917,
-      "sha256": "38fda0648b2139d4f60521d2225f9b713936d8dd19ef02ae4d609f3fb597f3ce"
+      "bytes": 15996,
+      "sha256": "7a835a5e97451597118b4f7659589dc9194ca20cff233c94be38236a6681fdb5"
     },
     {
       "path": "CONTRIBUTING.md",
@@ -285,14 +279,14 @@
     {
       "path": "docs/AUDIO_ASSET_INVENTORY.md",
       "category": "documentation",
-      "bytes": 13316,
-      "sha256": "cb9788f783630ff26653a0f4e7f06fd4c6abd2056aa034dab1d8fe36567db098"
+      "bytes": 13575,
+      "sha256": "15edb7466ddb68379e214921ffc6ba8991c3cf38c8340255a11e7daf7b41bbd6"
     },
     {
       "path": "docs/AUDIO_INTEGRATION.md",
       "category": "documentation",
-      "bytes": 4110,
-      "sha256": "8ffbacb96dbc9f964d044a4577328a46fb5768ba51bcb6dde6caaf1f852f2303"
+      "bytes": 3883,
+      "sha256": "658f5a3633db5fa975557ebff83513266ce4b7c4856eea3af048ac7c7bc66a25"
     },
     {
       "path": "docs/AUDIO_INTERACTION_MATRIX.md",
@@ -921,8 +915,8 @@
     {
       "path": "docs/internal-wiki/AUTHORED_ASSETS_PLAN_2026-12-16.md",
       "category": "documentation",
-      "bytes": 24863,
-      "sha256": "a7d95bea7385e581f568201a3175cd8967611eb0eaba2295ff168d4b4e82dce8"
+      "bytes": 24314,
+      "sha256": "f74f25b4c5731020c6b8033cc235938ef2411dd52e679f8ef1df4917280b4d1b"
     },
     {
       "path": "docs/internal-wiki/COVERAGE.md",
@@ -981,8 +975,8 @@
     {
       "path": "docs/internal-wiki/TOOLING.md",
       "category": "documentation",
-      "bytes": 20345,
-      "sha256": "b2aab79e5f91adabd88b4e0506831e7e93e9e228575e7e9c08470583dc673feb"
+      "bytes": 17733,
+      "sha256": "50ed6fb751542a1e28da821284b721af66b8b163b46ffa65542aac5299e2a21d"
     },
     {
       "path": "docs/LEADERBOARDS_DEFERRAL.md",
@@ -1485,8 +1479,8 @@
     {
       "path": "docs/product/STEAM_RELEASE_PLAN_2026-11-27.md",
       "category": "documentation",
-      "bytes": 30628,
-      "sha256": "1a9509f3e88a5c5092dc9d5f4444fad96d27b4d0f95be9d6afe69beba3622e58"
+      "bytes": 31359,
+      "sha256": "71adc4db7917b31f30678dc47061edb425142a30282b367f9510c70f5855ac70"
     },
     {
       "path": "docs/product/STEAM_ROLLBACK.md",
@@ -2673,8 +2667,8 @@
     {
       "path": "docs/steam/steam-launch-plan.md",
       "category": "documentation",
-      "bytes": 13227,
-      "sha256": "20f230a3aa05a5b183cef769be90af972a20303d661d8b28478092df6aa3364e"
+      "bytes": 16519,
+      "sha256": "4d4b6349195c43f86d7958fa415b45cbade89a661eb3f5b8b41f6d471998d845"
     },
     {
       "path": "docs/steam/steam-store-i18n/brazilian.txt",
@@ -4371,8 +4365,8 @@
     {
       "path": "e2e/keyboard-only-run.spec.ts",
       "category": "test",
-      "bytes": 13064,
-      "sha256": "5243314e7c0de81f590a728922f3f68c80afd8165efc51ec1ee6ac5f4f44f39a"
+      "bytes": 13962,
+      "sha256": "95fec058b5f3354c10bbdeb1a7bc4e16d455cb5d9a384f6f1956d62d0a78a080"
     },
     {
       "path": "e2e/launchOptions.ts",
@@ -4581,8 +4575,8 @@
     {
       "path": "e2e/setup-sheet-depths-fit.spec.ts",
       "category": "test",
-      "bytes": 11464,
-      "sha256": "b263f2c0a5612af86326dfe85bc09abcd623d1534b9b20f5d528a29ce88d1ed6"
+      "bytes": 11652,
+      "sha256": "3dbfdb57d6f10f4b4a45aad15d3c3f6f56548f834750e91c2b12b101403cfc03"
     },
     {
       "path": "e2e/shared-run-key.spec.ts",
@@ -4737,8 +4731,8 @@
     {
       "path": "e2e/uiFit.ts",
       "category": "test",
-      "bytes": 12676,
-      "sha256": "846e98e0e5589a7731618d40e0d4430c23c80a3ca7c1f3a291733894916ec6d0"
+      "bytes": 13011,
+      "sha256": "27e3ef5be10251199a35700a15eb13b7646aaff97cbaa9320a44357919aa945b"
     },
     {
       "path": "e2e/uiReachability.ts",
@@ -4911,8 +4905,8 @@
     {
       "path": "package.json",
       "category": "configuration",
-      "bytes": 36628,
-      "sha256": "169b134e3fb27bc2c67dcf9404096d0dc892b61a91e8192dc99081f8456d0ba5"
+      "bytes": 32894,
+      "sha256": "29abc74a08941515751264944942fb123a12d1e2b4c3237e85bc6846900d2d84"
     },
     {
       "path": "packages/notifications/package.json",
@@ -5233,30 +5227,6 @@
       "sha256": "426511f1380bc30dac5318b79a9601889acc94ea7bb601a45c85c498378ed384"
     },
     {
-      "path": "scripts/audio-pipeline/apply-reference-coverage-priority.mjs",
-      "category": "script",
-      "bytes": 4240,
-      "sha256": "0d10552ff70e6d2b545d09993a0d005557b932ccafb33e9e5cf7376ad6d69ab7"
-    },
-    {
-      "path": "scripts/audio-pipeline/batch_ace_step.py",
-      "category": "script",
-      "bytes": 22893,
-      "sha256": "78792f95dce7822d1606fa24f58e33015a358a6b5c3837cfd28a8c6b616eb631"
-    },
-    {
-      "path": "scripts/audio-pipeline/build-ambience-reference-mix.py",
-      "category": "script",
-      "bytes": 6033,
-      "sha256": "358c17cda3c2de78e3b142189867708075d69a2d51df72ec496a025209b5c4eb"
-    },
-    {
-      "path": "scripts/audio-pipeline/environment.audio.example.env",
-      "category": "script",
-      "bytes": 1059,
-      "sha256": "161b6b72066a11e25b083411c950ef728fac585e1e2431039fc51dab99c0d69c"
-    },
-    {
       "path": "scripts/audio-pipeline/EVENT_MAP.md",
       "category": "script",
       "bytes": 2345,
@@ -5267,12 +5237,6 @@
       "category": "script",
       "bytes": 2132,
       "sha256": "2ecbaef9a933c62aa76c85ae8e2bb80d4851dbda49f5a862119483dc85ad82aa"
-    },
-    {
-      "path": "scripts/audio-pipeline/full-audio-setup.ps1",
-      "category": "script",
-      "bytes": 1428,
-      "sha256": "8dab4f2ded346c1ecdf29cabe19cdcf86c090d9283eaa92defdd1f155f73cb1e"
     },
     {
       "path": "scripts/audio-pipeline/generate-portfolio-feedback-pack.mjs",
@@ -5287,178 +5251,22 @@
       "sha256": "bdb0ebfc47c615d5f40340c8ad4654db5f35ff1c9b1a20397ff74a0311162046"
     },
     {
-      "path": "scripts/audio-pipeline/generated-ace-step-app-last-run.json",
-      "category": "script",
-      "bytes": 9167,
-      "sha256": "106dee30e49895cf6a91917fe72b0a9961df4af39fecafbef0ad15623224a6c5"
-    },
-    {
-      "path": "scripts/audio-pipeline/install-ace-app-outputs.mjs",
-      "category": "script",
-      "bytes": 11577,
-      "sha256": "8fa17191319e0b1ceebf1f8cd77e36a102fa6179048075a39d851f9aa385d475"
-    },
-    {
-      "path": "scripts/audio-pipeline/install-acestep.ps1",
-      "category": "script",
-      "bytes": 2476,
-      "sha256": "a33010dc4006f5387e0a71183ad55243899d8314316de93d57257fa9d71f50c2"
-    },
-    {
-      "path": "scripts/audio-pipeline/jobs.authored-cues-2026-12-16.json",
-      "category": "script",
-      "bytes": 12276,
-      "sha256": "cfb49aaae6f65c6169cf8a1765cf251ac7e87b095e6d57f70f995925e541dbb6"
-    },
-    {
-      "path": "scripts/audio-pipeline/jobs.example.json",
-      "category": "script",
-      "bytes": 1385,
-      "sha256": "e4835753dddc505007f335289da0aad5637c61b8d64b81f0db37fe08e5c4fedd"
-    },
-    {
-      "path": "scripts/audio-pipeline/jobs.game-ambient.example.json",
-      "category": "script",
-      "bytes": 1054,
-      "sha256": "9ed2fb6320a66cbdede3634c4321fc6276ab542b6c7ae559ed36ec888d98953c"
-    },
-    {
-      "path": "scripts/audio-pipeline/jobs.hybrid-ambient.json",
-      "category": "script",
-      "bytes": 1218,
-      "sha256": "b643a85028ce0552c8daa393de1ca0d2fa227340f548dc03c86c54a773ac6d78"
-    },
-    {
-      "path": "scripts/audio-pipeline/jobs.memory-dungeon-app-audio.json",
-      "category": "script",
-      "bytes": 16273,
-      "sha256": "c8101c4f87b3c23399f2bfbc4b56ecc90fe062a2e425790a563c79d827ff2271"
-    },
-    {
-      "path": "scripts/audio-pipeline/jobs.music-chill.json",
-      "category": "script",
-      "bytes": 550,
-      "sha256": "8fd31208e2db4f0ab87e6f180503814be27af19be31d1ad72506ad7c72bf0d4d"
-    },
-    {
-      "path": "scripts/audio-pipeline/jobs.portfolio-ambience.json",
-      "category": "script",
-      "bytes": 877,
-      "sha256": "c60a621fe14032527e09436f24bdd7ce382b28f1dd535285cc9917f467f00d44"
-    },
-    {
-      "path": "scripts/audio-pipeline/jobs.run-bed-ambience.json",
-      "category": "script",
-      "bytes": 2952,
-      "sha256": "5cf7d1646fffebe94b782105c705b78d40a78f630f4d948bf5ac6df3f204ed4a"
-    },
-    {
-      "path": "scripts/audio-pipeline/jobs.run-bed-library.json",
-      "category": "script",
-      "bytes": 3307,
-      "sha256": "06be8c8d4539dcced751288e3995b089ca0e6359aeee38277a1ea795d9d020ea"
-    },
-    {
-      "path": "scripts/audio-pipeline/jobs.sfx.example.json",
-      "category": "script",
-      "bytes": 4394,
-      "sha256": "89375898651a189767613f9e311b9aaf0004b49fe93b3cd07a348e7859b524a0"
-    },
-    {
-      "path": "scripts/audio-pipeline/jobs.smoke-one.json",
-      "category": "script",
-      "bytes": 444,
-      "sha256": "9ab4ee8be000000c0e0eda8f61ebd3ad14bb301d50c973d29f4062318d3bdaa5"
-    },
-    {
-      "path": "scripts/audio-pipeline/make-seamless-loop.py",
-      "category": "script",
-      "bytes": 3758,
-      "sha256": "3c9c5fcbac668141b838fb087c81b903a25e8460c9089c606f38424aba5000f2"
-    },
-    {
-      "path": "scripts/audio-pipeline/materialize-reference-audio-from-pack.mjs",
-      "category": "script",
-      "bytes": 5107,
-      "sha256": "b5ecf588505821d2426fc5be2bb6ac6f35e618d7be5e901b04b86d91ac2fd7f3"
-    },
-    {
-      "path": "scripts/audio-pipeline/materialize-reference-audio.mjs",
-      "category": "script",
-      "bytes": 2419,
-      "sha256": "5685baeb51d9a9ef60af81747881d61a03303a693e6119cfa8676a7d91debeca"
-    },
-    {
-      "path": "scripts/audio-pipeline/MUSIC_SCENE_BRIEF.md",
-      "category": "script",
-      "bytes": 3563,
-      "sha256": "eafc3125d01e4078dc8d7db1ec71171de06055d14eb3ab6c030e52cd075d5a6b"
-    },
-    {
-      "path": "scripts/audio-pipeline/pick-ace-takes.py",
-      "category": "script",
-      "bytes": 4878,
-      "sha256": "736b58021cf3287acfafdcaa7a760c3ac7b4576976092cd9da44debfb58b2841"
-    },
-    {
       "path": "scripts/audio-pipeline/proceduralBeatPrimitives.mjs",
       "category": "script",
       "bytes": 9274,
       "sha256": "8a15f30b58ae1f43527a609eea483e9c1f0dce480a363939566e505b4438c958"
     },
     {
-      "path": "scripts/audio-pipeline/PROMPTS.md",
-      "category": "script",
-      "bytes": 3254,
-      "sha256": "acd0f5de9d5c33297de3e1efcfa0b9f1b1e7770d8d5e4de06fcb25065ce8a0d5"
-    },
-    {
       "path": "scripts/audio-pipeline/README.md",
       "category": "script",
-      "bytes": 22925,
-      "sha256": "a10cb053a1a2217edca0942e4f5ab4f91374e14742e022c481de19b6b0eb120a"
-    },
-    {
-      "path": "scripts/audio-pipeline/reference-audio/README.md",
-      "category": "script",
-      "bytes": 798,
-      "sha256": "efd1b6c97fac7efebc9d9672a0efc13158f5215b80eaaf4bef0d57867d91ceb8"
+      "bytes": 843,
+      "sha256": "18286a1901485d511c6cc8f44cbe2d1555077571458cf45463d9becb456f46c6"
     },
     {
       "path": "scripts/audio-pipeline/RIGHTS.md",
       "category": "script",
       "bytes": 2094,
       "sha256": "e5b638e17d86919f719662b398231d16b4eb649d2d1dd725d9772a226ac21190"
-    },
-    {
-      "path": "scripts/audio-pipeline/run-ace-batch.mjs",
-      "category": "script",
-      "bytes": 962,
-      "sha256": "b4bbcf0ce71a7d4e2a6d109a810b6ed37e1cdd55ae7d19e6870df9b319234317"
-    },
-    {
-      "path": "scripts/audio-pipeline/run-bed-references-ballance-all.txt",
-      "category": "script",
-      "bytes": 3079,
-      "sha256": "e198e16af3b3d937219c7e0fe4c586330828a80b80e688a80ed53581358ce2d1"
-    },
-    {
-      "path": "scripts/audio-pipeline/run-bed-references-ballance-music.txt",
-      "category": "script",
-      "bytes": 794,
-      "sha256": "4737ced741c520d7c3570de01f8ce19956610bb639dfae611041d95850e43db6"
-    },
-    {
-      "path": "scripts/audio-pipeline/run-bed-references-vault.txt",
-      "category": "script",
-      "bytes": 2190,
-      "sha256": "9cd2ea5f0f73d8528dcc4bf7d4e9e55ddde0fe5b03aef8996218cc64d2440396"
-    },
-    {
-      "path": "scripts/audio-pipeline/run-bed-references.txt",
-      "category": "script",
-      "bytes": 2378,
-      "sha256": "d7b7fad14700035994124da32b72e084a7b5be987b6a9311ca3633a6c9c0af32"
     },
     {
       "path": "scripts/audio-pipeline/samples/.gitkeep",
@@ -5471,12 +5279,6 @@
       "category": "script",
       "bytes": 492,
       "sha256": "6f75edd0c4d8fe9d5041e1e82d99bd3ecdb3f1158ad395b41a7c2303f88b1336"
-    },
-    {
-      "path": "scripts/audio-pipeline/setup-audio-env.ps1",
-      "category": "script",
-      "bytes": 3707,
-      "sha256": "5d2a848ac96da3adb3fb44d310c9b116c4b3cd5f6d2574da98429a9feb4c1dd4"
     },
     {
       "path": "scripts/audit-generation-claims.ts",
@@ -9057,8 +8859,8 @@
     {
       "path": "src/renderer/assets/audio/sfx/README.md",
       "category": "source",
-      "bytes": 4803,
-      "sha256": "25974417a0e5d2a6481d25c48951185b1e5e7d92a681a949c759d69327b9a817"
+      "bytes": 4798,
+      "sha256": "8f717cb90dc93e8050eaaaf8a9e9148ff654233c1e4e0c1fe15ea6d17d0a25a7"
     },
     {
       "path": "src/renderer/assets/audio/sfx/realm-burnout.ogg",
@@ -9267,8 +9069,8 @@
     {
       "path": "src/renderer/assets/audio/ui/README.md",
       "category": "source",
-      "bytes": 1205,
-      "sha256": "3ae78c418496f4db03d5bf344400973c476c511bfe65c55bcd9167e5d8d4f1c3"
+      "bytes": 1194,
+      "sha256": "8e4348dfe4842dff774e7314eb688c9baf7247d14f15634324cbb2104020c168"
     },
     {
       "path": "src/renderer/assets/audio/ui/run-start.ogg",
@@ -14211,8 +14013,8 @@
     {
       "path": "src/renderer/components/ChooseYourPathScreen.module.css",
       "category": "source",
-      "bytes": 40201,
-      "sha256": "ee6d5a948c7ba1dd6840de81d65f9428fe510675fe38447424441124c8c1e23b"
+      "bytes": 41530,
+      "sha256": "a4d83ea58d731fac54d094ae80334b06087271c9d31c575fd8e5900339ea6056"
     },
     {
       "path": "src/renderer/components/ChooseYourPathScreen.test.tsx",
