@@ -4,6 +4,7 @@ import { weeklySeedForWeekKey, weeklyWeekKeyUtc } from '../src/shared/daily-seed
 import { trialModifierName, weeklyTrialModifiers } from '../src/shared/trial-modifiers';
 import { expectGameplayReady, openModeLibrary } from './playablePathHelpers';
 import { installFakePad, pressPad } from './fakeGamepad';
+import { openChooseYourPath } from './visualScreenHelpers';
 
 /**
  * The weekly trial and the authored challenges (`daily-seed.ts`, `authored-challenges.ts`) from the menu: entry III names the
@@ -97,8 +98,9 @@ test.describe('Seeded trials and challenges', () => {
         await expect(page.getByTestId('hud-trial')).toContainText("This week's trial");
         await page.screenshot({ path: `${DIR}/desktop-02-week-run-details.png` });
 
+        // Back to the menu in the same session (a fresh load would read the boot save, not this one).
         await toMenu(page);
-        await openModeLibrary(page);
+        await openChooseYourPath(page);
         await expect(page.getByTestId('choose-path-weekly-trial-note')).toContainText('Counted');
         await tabTo(page, 'choose-path-challenges-open');
         await page.keyboard.press('Enter');
