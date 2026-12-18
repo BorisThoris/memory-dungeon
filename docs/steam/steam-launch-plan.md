@@ -114,8 +114,29 @@ paying):
 | 21 Dec - 8 Jan | Agents | Re-render the Ballance-steered audio from text only (the one code-side blocker for a paid release). Trailer v1 from real play. |
 | 21 Dec - 8 Jan | Owner | Partner-site rows: 49 achievements and icons, three stats, the leaderboards (best score, deepest floor, the daily and weekly patterns), rich presence file, Auto-Cloud. |
 | ~8 Jan | Valve | Store page approved; Coming Soon goes live. |
-| By Mon 11 Jan | Owner + agents | Release build uploaded to a `beta` branch, smoke-tested (`STEAM_ROLLBACK.md`), submitted for review; launch discount set. |
+| By Mon 4 Jan | Owner + agents | First playable build uploaded (`STEAM_APP_ID=5862720 STEAM_DEPOT_ID=5862721 yarn steam`, then `yarn steam:upload` with the owner's login), played through Steam for 5 minutes, submitted for review (up to 14 business days). The re-rendered audio follows as a build update before release. |
 | **Thu 28 Jan 2027** (target) | Owner | Release. With the fee already paid, the earliest is about 14 days after the page is approved (about 22 Jan if approved 8 Jan); 28 Jan leaves a few days for a slow build review. |
+
+**What Steamworks shows for app 5862720 (read 2026-12-18, nothing changed there).** Release state Unavailable, no
+release date, no launch discount; package `Memory Dungeon` (2014974) hidden with no approved price; one depot,
+**5862721** "Memory Dungeon Content" (`STEAM_DEPOT_ID=5862721`), no build uploaded yet. Steam's release rules on the
+page: both reviews approved, Coming Soon for two weeks, and 21 days since the first app credit was bought (long past).
+**Build reviews are "currently taking up to 14 business days"**, so the build review, not the fee or the page, now
+sets the date: to release on 28 Jan the build must be submitted by about Mon 4 Jan. Steam lets a build be updated
+during and after review, so submit the first playable build as early as possible and upload the re-rendered audio as
+an update before release.
+
+| Checklist (store presence) | State |
+|---|---|
+| Descriptions, capsule images, library assets, developer and publisher names | done |
+| Basic info, supported players, content survey, planned release date, controller support description, 5+ gameplay screenshots, support info, descriptive tags | to do (the copy, survey answers, tags and 10 screenshots are drafted in `steam-store-page.md`, `STEAM_CONTENT_SURVEY_2026-12-07.md`, `project-media/steam-art/shots/`) |
+| App icon, shortcut icon (Community) | to do (`project-media/steam-art/community_icon.jpg`, `shortcut_icon.png`) |
+| Cloud saves, achievements, accessibility features | recommended, to do (`yarn steam:partner-config`, `steam-cloud.md`) |
+
+| Checklist (game build) | State |
+|---|---|
+| System requirements, app configuration, depot, install directory, depot languages, packages match, Windows depot, depots attached | done |
+| Platform support matches (Steamworks and the store page disagree on OS: Windows only), pricing and published pricing, **gameplay trailer visible on the store (required)**, user agreement settings, a build uploaded, played through Steam for 5 minutes, launch options, common redistributables | to do |
 
 Defaults this timeline takes so nothing waits (each still the owner's to change): no demo at launch (one can follow
 as its own app); the store lists English only until a native review (the game still ships its six drafted
