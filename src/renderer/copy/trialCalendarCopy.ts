@@ -117,7 +117,5 @@ export const TRIAL_CALENDAR_COPY = {
     weekModifiers: (week: TrialCalendarWeek): string => tr`Modifiers: ${trialModifiersLine(week.modifiers)}`,
     /** The trial boards (`DailyBoard.tsx`): the player's place still moves until the period closes. */
     boardProvisional: (key: string): string => tr`Provisional until ${trialClosesLabel(key)}`,
-    boardFinal: (): string => tr.s('Final: the period has closed'),
-    boardProvisionalTag: (): string => tr.s('provisional'),
-    boardFinalTag: (): string => tr.s('final')
+    boardFinal: (): string => tr.s('Final: the period has closed')
 } as const;
