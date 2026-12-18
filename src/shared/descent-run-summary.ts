@@ -5,7 +5,7 @@ import { DREAD_TIERS, dreadForRun, dreadTier } from './dread-rules';
 import { nextMilestone } from './milestone-rules';
 import { runNonNegativeInteger } from './run-number-guards';
 import { MAX_DEPTH, runDepth } from './depth-rules';
-import { runFelledWarden } from './descent-record';
+import { depthOpenedByWin, runFelledWarden } from './descent-record';
 
 /**
  * Where a run ended, in the Descent's words (DGE-007): the act, the Dread tier, the next milestone
@@ -31,7 +31,7 @@ const actIndex = (id: string | null | undefined): number => DESCENT_ACTS.findInd
 const tierIndex = (id: string | null | undefined): number => DREAD_TIERS.findIndex((tier) => tier.id === id);
 
 export const summarizeDescent = (
-    run: Pick<RunState, 'board' | 'stats' | 'runEndReason' | 'dreadRagingFloors' | 'dreadWildFloors'> & Partial<Pick<RunState, 'depth' | 'runRulesVersion' | 'endless'>>,
+    run: Pick<RunState, 'board' | 'stats' | 'runEndReason' | 'dreadRagingFloors' | 'dreadWildFloors'> & Partial<Pick<RunState, 'depth' | 'runRulesVersion' | 'endless' | 'dailySeed' | 'challengeId'>>,
     recordAtStart: DescentRecordPersisted | null
 ): DescentRunSummary => {
     const floor = Math.max(1, runNonNegativeInteger(run.stats.highestLevel), runNonNegativeInteger(run.board?.level));
@@ -47,7 +47,9 @@ export const summarizeDescent = (
         if (felled && recordAtStart.wardenClears === 0) firsts.push(tr.s('the first Warden felled'));
         if (tierIndex(tier.id) > 0 && tierIndex(tier.id) > tierIndex(recordAtStart.deepestDreadTierId)) firsts.push(tr`first time at ${tier.name}`);
         if (floor > recordAtStart.deepestFloor && recordAtStart.deepestFloor > 0) firsts.push(tr`deepest yet, past floor ${recordAtStart.deepestFloor}`);
-        if (felled && runDepth(run) < MAX_DEPTH && runDepth(run) + 1 > recordAtStart.bestDepth) firsts.push(tr`Depth ${runDepth(run) + 1} opened`);
+        // What the record opens (`depthOpenedByWin`): a trial or a challenge opens one rung past the ladder, not its own Depth's next.
+        const opened = depthOpenedByWin(run, recordAtStart.bestDepth);
+        if (felled && runDepth(run) < MAX_DEPTH && opened > recordAtStart.bestDepth) firsts.push(tr`Depth ${opened} opened`);
     }
     return {
         floor,

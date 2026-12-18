@@ -31,13 +31,15 @@ export const showsEndgameChase = (run: Partial<Pick<RunState, 'runEndReason' | '
     !run.passAndPlay && run.descentPace !== 'fast' && runFelledWarden(run);
 
 /** The chase list for a run that felled the Warden, read off the profile as the run left it. */
-export const endgameChaseRows = (run: Pick<RunState, 'depth' | 'runRulesVersion'>, save: Pick<SaveData, 'playerStats' | 'unlocks'>): EndgameChaseRow[] => {
+export const endgameChaseRows = (run: Pick<RunState, 'depth' | 'runRulesVersion'> & Partial<Pick<RunState, 'dailySeed' | 'challengeId'>>, save: Pick<SaveData, 'playerStats' | 'unlocks'>): EndgameChaseRow[] => {
     const record = normalizeDescentRecord(save.playerStats?.descent);
     const depth = runDepth(run);
     const rows: EndgameChaseRow[] = [];
 
     // The deepest Depth open: a felled Warden opened the one below it (`recordDescent`), or the ladder ends here.
-    const opened = depth < MAX_DEPTH ? DEPTH_RUNGS[Math.min(MAX_DEPTH, Math.max(record.bestDepth, depth + 1)) - 1] ?? null : null;
+    // A trial or a challenge set its own Depth and opened one rung past the ladder at most: the record says which.
+    const reach = run.dailySeed || run.challengeId ? Math.max(1, record.bestDepth) : Math.max(record.bestDepth, depth + 1);
+    const opened = depth < MAX_DEPTH ? DEPTH_RUNGS[Math.min(MAX_DEPTH, reach) - 1] ?? null : null;
     rows.push(
         opened
             ? { id: 'next_depth', title: tr.s('Next Depth'), value: tr`Depth ${opened.depth}: ${opened.name}`, detail: opened.line }

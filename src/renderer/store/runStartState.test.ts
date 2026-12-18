@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { GAME_RULES_VERSION } from '../../shared/contracts';
-import { dailySeedForDateKey } from '../../shared/daily-seed';
+import { dailySeedForDateKey, weeklyShareKey } from '../../shared/daily-seed';
+import { createRunFromShareKey } from '../../shared/run-from-share-key';
+import { recordDescent } from '../../shared/descent-record';
+import { descentLengthFor } from '../../shared/descent-length-rules';
 import { evaluateAchievementUnlocks } from '../../shared/achievements';
 import { createNewRun, createWildRun } from '../../shared/game-core';
 import { createDefaultSaveData } from '../../shared/save-data';
@@ -172,4 +175,24 @@ describe('runStartState', () => {
         expect(endless.wildMenuRun).toBe(false);
     });
 
+
+    it("a trial's Play again keeps the profile's Depth ladder: the trial's Depth past it is not handed to a plain run", () => {
+        // 2026-W52 deals the Seer's Satchel under the Pin vow at Depth 3; a fresh profile has no Depth open.
+        const saveData = createDefaultSaveData();
+        const trial = { ...createRunFromShareKey(weeklyShareKey('2026W52', GAME_RULES_VERSION), 0), dailySeed: { dateKey: '2026W52', counted: true } };
+        expect(trial.depth).toBe(3);
+        const again = createRestartRun(trial, saveData);
+        expect(again.dailySeed ?? null).toBeNull();
+        expect(again.depth ?? 0).toBe(0);
+        // The rest of the setup comes back on a fresh seed, as any setup's restart does.
+        expect(again.startingKit).toBe('seer');
+        expect(again.activeContract?.maxPinsTotalRun).toBe(10);
+        // Felled there, the restarted run opens one rung, as the trial itself would have.
+        const floor = descentLengthFor(again.runRulesVersion);
+        const won = { ...again, status: 'gameOver' as const, runEndReason: 'warden_cleared' as const, wardenOutcome: 'cleared' as const, stats: { ...again.stats, highestLevel: floor } };
+        expect(recordDescent(saveData, won).playerStats?.descent?.bestDepth).toBe(1);
+        // A profile with Depth 3 open keeps it on the restart.
+        const deep = { ...saveData, playerStats: { ...saveData.playerStats!, descent: { ...saveData.playerStats!.descent!, bestDepth: 3 } } };
+        expect(createRestartRun(trial, deep as typeof saveData).depth).toBe(3);
+    });
 });

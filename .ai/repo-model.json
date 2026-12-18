@@ -3,13 +3,13 @@
   "generator": "scripts/ai-repo-model.mjs",
   "repository": {
     "name": "memory-dungeon",
-    "trackedFileCount": 4191,
-    "codeFileCount": 1767,
-    "exportedSymbolCount": 5822,
+    "trackedFileCount": 4192,
+    "codeFileCount": 1768,
+    "exportedSymbolCount": 5823,
     "contentItemCount": 16,
     "mechanicCount": 120,
     "stateFieldCount": 193,
-    "relationshipCount": 16831
+    "relationshipCount": 16853
   },
   "inventory": [
     {
@@ -2752,7 +2752,7 @@
       "path": "docs/system-diagrams/README.md",
       "category": "documentation",
       "bytes": 33564,
-      "sha256": "07ff8d7839a6aa02d3be57a368f20c9d34094122df7ba42ba89dad029dcb5239"
+      "sha256": "588c5cbbc51b6e354eedfa082e5d1fb8ace4e94e637c611fa3a4ad0bd6058d4f"
     },
     {
       "path": "docs/THESIS_THE_ADDICTIVE_LOOP.md",
@@ -18495,14 +18495,14 @@
     {
       "path": "src/renderer/store/runStartState.test.ts",
       "category": "test",
-      "bytes": 8225,
-      "sha256": "5b6b92b9d8b52afb27c04f216f93cf9a8c0a2a7b1e9194eef69bbd769be81e18"
+      "bytes": 9998,
+      "sha256": "11f1a503c86d8b45a936d9788471cfe2d197b3d427ced07cb800a74d0ab87511"
     },
     {
       "path": "src/renderer/store/runStartState.ts",
       "category": "source",
-      "bytes": 11299,
-      "sha256": "390b6fce1f38b61384147a27e758f7a2e8ec9cf6cd7ef9abefbd4c1be819873f"
+      "bytes": 12145,
+      "sha256": "0e1ac88d6f9978178a1720583f58eb15104c074f7b4ae39bb36007c308ac375e"
     },
     {
       "path": "src/renderer/store/runSurfaceState.test.ts",
@@ -19773,8 +19773,8 @@
     {
       "path": "src/shared/descent-record.ts",
       "category": "source",
-      "bytes": 5407,
-      "sha256": "85a799e061125f40e8165837e8f8f5e3fcb074c9aaaa708477037cf89ae53c14"
+      "bytes": 5830,
+      "sha256": "bce32ca6dac563181c22742ab7be00f4415620c1191bc1eb0401e830d8ecf132"
     },
     {
       "path": "src/shared/descent-run-summary.test.ts",
@@ -19785,8 +19785,8 @@
     {
       "path": "src/shared/descent-run-summary.ts",
       "category": "source",
-      "bytes": 3478,
-      "sha256": "abb2b4adb9be54530ad5a6ac11c25d65491c7993bf679f7e24ab912a8a0068ed"
+      "bytes": 3711,
+      "sha256": "51e81880cbe653ae07468c32f7fad85d93d3f42ca29b3f0fdfd3d9de269127c3"
     },
     {
       "path": "src/shared/descent-schedule-golden.test.ts",
@@ -19971,8 +19971,8 @@
     {
       "path": "src/shared/endgame-chase.ts",
       "category": "source",
-      "bytes": 7044,
-      "sha256": "6bfa2fe1fb73161a698d9d3921d4fae0d3748239b4ec4cc633045777aa9a4f42"
+      "bytes": 7307,
+      "sha256": "759c7812f36abd5bd17c23dbcf08a48b7b01e09882850866ba9ebafd2c0710e6"
     },
     {
       "path": "src/shared/endless-rent-rules.test.ts",
@@ -22013,6 +22013,12 @@
       "category": "test",
       "bytes": 4052,
       "sha256": "81216bcf0c2150d513941664c09a5c123cb372a6ac99d543f689c22bca6d47e2"
+    },
+    {
+      "path": "src/shared/seeded-trials-ladder.test.ts",
+      "category": "test",
+      "bytes": 2361,
+      "sha256": "035242043b48db410ea7d83548c3cdfbb9d91b7be10994ffc973c42260906ecd"
     },
     {
       "path": "src/shared/seeded-trials-soak.ts",
@@ -44714,14 +44720,17 @@
       "path": "src/renderer/store/runStartState.test.ts",
       "layer": "renderer",
       "role": "test",
-      "lineCount": 176,
+      "lineCount": 199,
       "imports": [
         "file:src/renderer/store/runStartState.ts",
         "file:src/shared/achievements.ts",
         "file:src/shared/classic-run-setup.ts",
         "file:src/shared/contracts.ts",
         "file:src/shared/daily-seed.ts",
+        "file:src/shared/descent-length-rules.ts",
+        "file:src/shared/descent-record.ts",
         "file:src/shared/game-core.ts",
+        "file:src/shared/run-from-share-key.ts",
         "file:src/shared/run-settings-rules.ts",
         "file:src/shared/save-data.ts"
       ],
@@ -44733,7 +44742,7 @@
       "path": "src/renderer/store/runStartState.ts",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 259,
+      "lineCount": 270,
       "imports": [
         "file:src/renderer/store/runSurfaceState.ts",
         "file:src/renderer/testPace.ts",
@@ -44743,6 +44752,7 @@
         "file:src/shared/contracts.ts",
         "file:src/shared/daily-seed.ts",
         "file:src/shared/descent-pace-rules.ts",
+        "file:src/shared/descent-record.ts",
         "file:src/shared/game-core.ts",
         "file:src/shared/run-from-share-key.ts",
         "file:src/shared/run-settings-rules.ts",
@@ -48671,6 +48681,7 @@
         "file:src/shared/scoring-rules.test.ts",
         "file:src/shared/secondary-objective-rules.test.ts",
         "file:src/shared/secondary-objectives.test.ts",
+        "file:src/shared/seeded-trials-ladder.test.ts",
         "file:src/shared/shifting-spotlight-rules.test.ts",
         "file:src/shared/skittish-cards-rules.test.ts",
         "file:src/shared/sleeper-rules.test.ts",
@@ -49261,6 +49272,7 @@
         "symbol:src/shared/descent-length-rules.ts#STRIDE_DESCENT_LENGTH"
       ],
       "testedBy": [
+        "file:src/renderer/store/runStartState.test.ts",
         "file:src/shared/achievement-reachability.test.ts",
         "file:src/shared/balance-simulation.test.ts",
         "file:src/shared/board-layers-rules.test.ts",
@@ -49282,6 +49294,7 @@
         "file:src/shared/mask-rules.test.ts",
         "file:src/shared/match-rule-rules.test.ts",
         "file:src/shared/run-soak-relics.test.ts",
+        "file:src/shared/seeded-trials-ladder.test.ts",
         "file:src/shared/sim-endless-health.test.ts",
         "file:src/shared/sim-endless-output.test.ts",
         "file:src/shared/sleeper-rules.test.ts",
@@ -49365,7 +49378,7 @@
       "path": "src/shared/descent-record.ts",
       "layer": "shared",
       "role": "production",
-      "lineCount": 88,
+      "lineCount": 95,
       "imports": [
         "file:src/shared/contracts.ts",
         "file:src/shared/depth-rules.ts",
@@ -49374,6 +49387,7 @@
         "file:src/shared/run-number-guards.ts"
       ],
       "exports": [
+        "symbol:src/shared/descent-record.ts#depthOpenedByWin",
         "symbol:src/shared/descent-record.ts#emptyDescentRecord",
         "symbol:src/shared/descent-record.ts#ENDLESS_UNLOCK_TAG",
         "symbol:src/shared/descent-record.ts#isEndlessUnlocked",
@@ -49382,10 +49396,12 @@
         "symbol:src/shared/descent-record.ts#runFelledWarden"
       ],
       "testedBy": [
+        "file:src/renderer/store/runStartState.test.ts",
         "file:src/shared/depth-rules.test.ts",
         "file:src/shared/descent-record.test.ts",
         "file:src/shared/descent-run-summary.test.ts",
         "file:src/shared/endgame-chase.test.ts",
+        "file:src/shared/seeded-trials-ladder.test.ts",
         "file:src/shared/trial-modifiers.test.ts"
       ]
     },
@@ -49411,7 +49427,7 @@
       "path": "src/shared/descent-run-summary.ts",
       "layer": "shared",
       "role": "production",
-      "lineCount": 61,
+      "lineCount": 63,
       "imports": [
         "file:src/shared/contracts.ts",
         "file:src/shared/depth-rules.ts",
@@ -49428,7 +49444,8 @@
       ],
       "testedBy": [
         "file:src/shared/depth-rules.test.ts",
-        "file:src/shared/descent-run-summary.test.ts"
+        "file:src/shared/descent-run-summary.test.ts",
+        "file:src/shared/seeded-trials-ladder.test.ts"
       ]
     },
     {
@@ -50074,7 +50091,7 @@
       "path": "src/shared/endgame-chase.ts",
       "layer": "shared",
       "role": "production",
-      "lineCount": 113,
+      "lineCount": 115,
       "imports": [
         "file:src/shared/contracts.ts",
         "file:src/shared/depth-rules.ts",
@@ -50093,7 +50110,8 @@
         "symbol:src/shared/endgame-chase.ts#wardenEpilogue"
       ],
       "testedBy": [
-        "file:src/shared/endgame-chase.test.ts"
+        "file:src/shared/endgame-chase.test.ts",
+        "file:src/shared/seeded-trials-ladder.test.ts"
       ]
     },
     {
@@ -51221,6 +51239,7 @@
         "file:src/shared/run-relic-rules.test.ts",
         "file:src/shared/run-soak.test.ts",
         "file:src/shared/run-store-rules.test.ts",
+        "file:src/shared/seeded-trials-ladder.test.ts",
         "file:src/shared/sleeper-rules.test.ts",
         "file:src/shared/snowball-relic-rules.test.ts",
         "file:src/shared/spiral-rules.test.ts",
@@ -56608,6 +56627,7 @@
         "symbol:src/shared/run-from-share-key.ts#createRunFromShareKey"
       ],
       "testedBy": [
+        "file:src/renderer/store/runStartState.test.ts",
         "file:src/shared/content-lock.test.ts",
         "file:src/shared/daily-seed.test.ts",
         "file:src/shared/depth-rules.test.ts",
@@ -57813,6 +57833,7 @@
         "file:src/shared/run-settings-rules.test.ts",
         "file:src/shared/run-summary-rules.test.ts",
         "file:src/shared/save-data.test.ts",
+        "file:src/shared/seeded-trials-ladder.test.ts",
         "file:src/shared/steam-partner-config.test.ts",
         "file:src/shared/steam-stats.test.ts",
         "file:src/shared/trial-modifiers.test.ts"
@@ -58127,6 +58148,24 @@
       "role": "test",
       "lineCount": 83,
       "imports": [],
+      "exports": [],
+      "testedBy": []
+    },
+    {
+      "id": "file:src/shared/seeded-trials-ladder.test.ts",
+      "path": "src/shared/seeded-trials-ladder.test.ts",
+      "layer": "shared",
+      "role": "test",
+      "lineCount": 42,
+      "imports": [
+        "file:src/shared/contracts.ts",
+        "file:src/shared/descent-length-rules.ts",
+        "file:src/shared/descent-record.ts",
+        "file:src/shared/descent-run-summary.ts",
+        "file:src/shared/endgame-chase.ts",
+        "file:src/shared/game.ts",
+        "file:src/shared/save-data.ts"
+      ],
       "exports": [],
       "testedBy": []
     },
@@ -80616,56 +80655,56 @@
       "name": "createRestartRun",
       "kind": "value",
       "file": "src/renderer/store/runStartState.ts",
-      "line": 187,
-      "endLine": 191
+      "line": 188,
+      "endLine": 192
     },
     {
       "id": "symbol:src/renderer/store/runStartState.ts#createRunStartPlan",
       "name": "createRunStartPlan",
       "kind": "value",
       "file": "src/renderer/store/runStartState.ts",
-      "line": 81,
-      "endLine": 184
+      "line": 82,
+      "endLine": 185
     },
     {
       "id": "symbol:src/renderer/store/runStartState.ts#createRunStartStatePatch",
       "name": "createRunStartStatePatch",
       "kind": "value",
       "file": "src/renderer/store/runStartState.ts",
-      "line": 30,
-      "endLine": 36
+      "line": 31,
+      "endLine": 37
     },
     {
       "id": "symbol:src/renderer/store/runStartState.ts#createRunStartTelemetryPayload",
       "name": "createRunStartTelemetryPayload",
       "kind": "value",
       "file": "src/renderer/store/runStartState.ts",
-      "line": 38,
-      "endLine": 47
+      "line": 39,
+      "endLine": 48
     },
     {
       "id": "symbol:src/renderer/store/runStartState.ts#RunStartRequest",
       "name": "RunStartRequest",
       "kind": "type",
       "file": "src/renderer/store/runStartState.ts",
-      "line": 63,
-      "endLine": 73
+      "line": 64,
+      "endLine": 74
     },
     {
       "id": "symbol:src/renderer/store/runStartState.ts#RunStartStatePatch",
       "name": "RunStartStatePatch",
       "kind": "interface",
       "file": "src/renderer/store/runStartState.ts",
-      "line": 23,
-      "endLine": 28
+      "line": 24,
+      "endLine": 29
     },
     {
       "id": "symbol:src/renderer/store/runStartState.ts#RunStartTelemetryExtra",
       "name": "RunStartTelemetryExtra",
       "kind": "type",
       "file": "src/renderer/store/runStartState.ts",
-      "line": 21,
-      "endLine": 21
+      "line": 22,
+      "endLine": 22
     },
     {
       "id": "symbol:src/renderer/store/runSurfaceState.ts#canPauseRunSurface",
@@ -88212,6 +88251,14 @@
       "endLine": 52
     },
     {
+      "id": "symbol:src/shared/descent-record.ts#depthOpenedByWin",
+      "name": "depthOpenedByWin",
+      "kind": "value",
+      "file": "src/shared/descent-record.ts",
+      "line": 61,
+      "endLine": 62
+    },
+    {
       "id": "symbol:src/shared/descent-record.ts#emptyDescentRecord",
       "name": "emptyDescentRecord",
       "kind": "value",
@@ -88232,8 +88279,8 @@
       "name": "isEndlessUnlocked",
       "kind": "value",
       "file": "src/shared/descent-record.ts",
-      "line": 57,
-      "endLine": 57
+      "line": 65,
+      "endLine": 65
     },
     {
       "id": "symbol:src/shared/descent-record.ts#normalizeDescentRecord",
@@ -88248,8 +88295,8 @@
       "name": "recordDescent",
       "kind": "value",
       "file": "src/shared/descent-record.ts",
-      "line": 63,
-      "endLine": 87
+      "line": 71,
+      "endLine": 94
     },
     {
       "id": "symbol:src/shared/descent-record.ts#runFelledWarden",
@@ -88273,7 +88320,7 @@
       "kind": "value",
       "file": "src/shared/descent-run-summary.ts",
       "line": 33,
-      "endLine": 60
+      "endLine": 62
     },
     {
       "id": "symbol:src/shared/desktop-api-boundary.ts#normalizeRendererErrorReport",
@@ -89249,7 +89296,7 @@
       "kind": "value",
       "file": "src/shared/endgame-chase.ts",
       "line": 34,
-      "endLine": 80
+      "endLine": 82
     },
     {
       "id": "symbol:src/shared/endgame-chase.ts#showsEndgameChase",
@@ -89264,16 +89311,16 @@
       "name": "WARDEN_EPILOGUES",
       "kind": "value",
       "file": "src/shared/endgame-chase.ts",
-      "line": 83,
-      "endLine": 105
+      "line": 85,
+      "endLine": 107
     },
     {
       "id": "symbol:src/shared/endgame-chase.ts#wardenEpilogue",
       "name": "wardenEpilogue",
       "kind": "value",
       "file": "src/shared/endgame-chase.ts",
-      "line": 108,
-      "endLine": 112
+      "line": 110,
+      "endLine": 114
     },
     {
       "id": "symbol:src/shared/endless-rent-rules.ts#ENDLESS_RENT_GROWTH",
@@ -112422,7 +112469,7 @@
         },
         {
           "path": "src/renderer/store/runStartState.ts",
-          "line": 14
+          "line": 15
         },
         {
           "path": "src/renderer/store/runResolutionController.ts",
@@ -112737,7 +112784,7 @@
         },
         {
           "path": "src/renderer/store/runStartState.test.ts",
-          "line": 8
+          "line": 11
         }
       ],
       "enables": [
@@ -137263,6 +137310,12 @@
       "id": "exports:src/shared/descent-pace-rules.ts->symbol:src/shared/descent-pace-rules.ts#withFastDescent",
       "source": "file:src/shared/descent-pace-rules.ts",
       "target": "symbol:src/shared/descent-pace-rules.ts#withFastDescent",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/descent-record.ts->symbol:src/shared/descent-record.ts#depthOpenedByWin",
+      "source": "file:src/shared/descent-record.ts",
+      "target": "symbol:src/shared/descent-record.ts#depthOpenedByWin",
       "kind": "exports"
     },
     {
@@ -176527,9 +176580,27 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/renderer/store/runStartState.test.ts->src/shared/descent-length-rules.ts",
+      "source": "file:src/renderer/store/runStartState.test.ts",
+      "target": "file:src/shared/descent-length-rules.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/store/runStartState.test.ts->src/shared/descent-record.ts",
+      "source": "file:src/renderer/store/runStartState.test.ts",
+      "target": "file:src/shared/descent-record.ts",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/renderer/store/runStartState.test.ts->src/shared/game-core.ts",
       "source": "file:src/renderer/store/runStartState.test.ts",
       "target": "file:src/shared/game-core.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/store/runStartState.test.ts->src/shared/run-from-share-key.ts",
+      "source": "file:src/renderer/store/runStartState.test.ts",
+      "target": "file:src/shared/run-from-share-key.ts",
       "kind": "imports"
     },
     {
@@ -176590,6 +176661,12 @@
       "id": "imports:src/renderer/store/runStartState.ts->src/shared/descent-pace-rules.ts",
       "source": "file:src/renderer/store/runStartState.ts",
       "target": "file:src/shared/descent-pace-rules.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/store/runStartState.ts->src/shared/descent-record.ts",
+      "source": "file:src/renderer/store/runStartState.ts",
+      "target": "file:src/shared/descent-record.ts",
       "kind": "imports"
     },
     {
@@ -191977,6 +192054,48 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/shared/seeded-trials-ladder.test.ts->src/shared/contracts.ts",
+      "source": "file:src/shared/seeded-trials-ladder.test.ts",
+      "target": "file:src/shared/contracts.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/seeded-trials-ladder.test.ts->src/shared/descent-length-rules.ts",
+      "source": "file:src/shared/seeded-trials-ladder.test.ts",
+      "target": "file:src/shared/descent-length-rules.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/seeded-trials-ladder.test.ts->src/shared/descent-record.ts",
+      "source": "file:src/shared/seeded-trials-ladder.test.ts",
+      "target": "file:src/shared/descent-record.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/seeded-trials-ladder.test.ts->src/shared/descent-run-summary.ts",
+      "source": "file:src/shared/seeded-trials-ladder.test.ts",
+      "target": "file:src/shared/descent-run-summary.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/seeded-trials-ladder.test.ts->src/shared/endgame-chase.ts",
+      "source": "file:src/shared/seeded-trials-ladder.test.ts",
+      "target": "file:src/shared/endgame-chase.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/seeded-trials-ladder.test.ts->src/shared/game.ts",
+      "source": "file:src/shared/seeded-trials-ladder.test.ts",
+      "target": "file:src/shared/game.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/seeded-trials-ladder.test.ts->src/shared/save-data.ts",
+      "source": "file:src/shared/seeded-trials-ladder.test.ts",
+      "target": "file:src/shared/save-data.ts",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/shared/seeded-trials-soak.ts->src/shared/authored-challenges.ts",
       "source": "file:src/shared/seeded-trials-soak.ts",
       "target": "file:src/shared/authored-challenges.ts",
@@ -207361,6 +207480,12 @@
       "kind": "tested_by"
     },
     {
+      "id": "tested_by:src/shared/contracts.ts->file:src/shared/seeded-trials-ladder.test.ts",
+      "source": "file:src/shared/contracts.ts",
+      "target": "file:src/shared/seeded-trials-ladder.test.ts",
+      "kind": "tested_by"
+    },
+    {
       "id": "tested_by:src/shared/contracts.ts->file:src/shared/shifting-spotlight-rules.test.ts",
       "source": "file:src/shared/contracts.ts",
       "target": "file:src/shared/shifting-spotlight-rules.test.ts",
@@ -207733,6 +207858,12 @@
       "kind": "tested_by"
     },
     {
+      "id": "tested_by:src/shared/descent-length-rules.ts->file:src/renderer/store/runStartState.test.ts",
+      "source": "file:src/shared/descent-length-rules.ts",
+      "target": "file:src/renderer/store/runStartState.test.ts",
+      "kind": "tested_by"
+    },
+    {
       "id": "tested_by:src/shared/descent-length-rules.ts->file:src/shared/achievement-reachability.test.ts",
       "source": "file:src/shared/descent-length-rules.ts",
       "target": "file:src/shared/achievement-reachability.test.ts",
@@ -207859,6 +207990,12 @@
       "kind": "tested_by"
     },
     {
+      "id": "tested_by:src/shared/descent-length-rules.ts->file:src/shared/seeded-trials-ladder.test.ts",
+      "source": "file:src/shared/descent-length-rules.ts",
+      "target": "file:src/shared/seeded-trials-ladder.test.ts",
+      "kind": "tested_by"
+    },
+    {
       "id": "tested_by:src/shared/descent-length-rules.ts->file:src/shared/sim-endless-health.test.ts",
       "source": "file:src/shared/descent-length-rules.ts",
       "target": "file:src/shared/sim-endless-health.test.ts",
@@ -207937,6 +208074,12 @@
       "kind": "tested_by"
     },
     {
+      "id": "tested_by:src/shared/descent-record.ts->file:src/renderer/store/runStartState.test.ts",
+      "source": "file:src/shared/descent-record.ts",
+      "target": "file:src/renderer/store/runStartState.test.ts",
+      "kind": "tested_by"
+    },
+    {
       "id": "tested_by:src/shared/descent-record.ts->file:src/shared/depth-rules.test.ts",
       "source": "file:src/shared/descent-record.ts",
       "target": "file:src/shared/depth-rules.test.ts",
@@ -207961,6 +208104,12 @@
       "kind": "tested_by"
     },
     {
+      "id": "tested_by:src/shared/descent-record.ts->file:src/shared/seeded-trials-ladder.test.ts",
+      "source": "file:src/shared/descent-record.ts",
+      "target": "file:src/shared/seeded-trials-ladder.test.ts",
+      "kind": "tested_by"
+    },
+    {
       "id": "tested_by:src/shared/descent-record.ts->file:src/shared/trial-modifiers.test.ts",
       "source": "file:src/shared/descent-record.ts",
       "target": "file:src/shared/trial-modifiers.test.ts",
@@ -207976,6 +208125,12 @@
       "id": "tested_by:src/shared/descent-run-summary.ts->file:src/shared/descent-run-summary.test.ts",
       "source": "file:src/shared/descent-run-summary.ts",
       "target": "file:src/shared/descent-run-summary.test.ts",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:src/shared/descent-run-summary.ts->file:src/shared/seeded-trials-ladder.test.ts",
+      "source": "file:src/shared/descent-run-summary.ts",
+      "target": "file:src/shared/seeded-trials-ladder.test.ts",
       "kind": "tested_by"
     },
     {
@@ -208174,6 +208329,12 @@
       "id": "tested_by:src/shared/endgame-chase.ts->file:src/shared/endgame-chase.test.ts",
       "source": "file:src/shared/endgame-chase.ts",
       "target": "file:src/shared/endgame-chase.test.ts",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:src/shared/endgame-chase.ts->file:src/shared/seeded-trials-ladder.test.ts",
+      "source": "file:src/shared/endgame-chase.ts",
+      "target": "file:src/shared/seeded-trials-ladder.test.ts",
       "kind": "tested_by"
     },
     {
@@ -209494,6 +209655,12 @@
       "id": "tested_by:src/shared/game.ts->file:src/shared/run-store-rules.test.ts",
       "source": "file:src/shared/game.ts",
       "target": "file:src/shared/run-store-rules.test.ts",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:src/shared/game.ts->file:src/shared/seeded-trials-ladder.test.ts",
+      "source": "file:src/shared/game.ts",
+      "target": "file:src/shared/seeded-trials-ladder.test.ts",
       "kind": "tested_by"
     },
     {
@@ -211717,6 +211884,12 @@
       "kind": "tested_by"
     },
     {
+      "id": "tested_by:src/shared/run-from-share-key.ts->file:src/renderer/store/runStartState.test.ts",
+      "source": "file:src/shared/run-from-share-key.ts",
+      "target": "file:src/renderer/store/runStartState.test.ts",
+      "kind": "tested_by"
+    },
+    {
       "id": "tested_by:src/shared/run-from-share-key.ts->file:src/shared/content-lock.test.ts",
       "source": "file:src/shared/run-from-share-key.ts",
       "target": "file:src/shared/content-lock.test.ts",
@@ -212782,6 +212955,12 @@
       "id": "tested_by:src/shared/save-data.ts->file:src/shared/save-data.test.ts",
       "source": "file:src/shared/save-data.ts",
       "target": "file:src/shared/save-data.test.ts",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:src/shared/save-data.ts->file:src/shared/seeded-trials-ladder.test.ts",
+      "source": "file:src/shared/save-data.ts",
+      "target": "file:src/shared/seeded-trials-ladder.test.ts",
       "kind": "tested_by"
     },
     {
