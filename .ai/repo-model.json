@@ -3,13 +3,13 @@
   "generator": "scripts/ai-repo-model.mjs",
   "repository": {
     "name": "memory-dungeon",
-    "trackedFileCount": 4170,
-    "codeFileCount": 1768,
-    "exportedSymbolCount": 5823,
+    "trackedFileCount": 4173,
+    "codeFileCount": 1770,
+    "exportedSymbolCount": 5825,
     "contentItemCount": 16,
     "mechanicCount": 120,
     "stateFieldCount": 193,
-    "relationshipCount": 16853
+    "relationshipCount": 16858
   },
   "inventory": [
     {
@@ -2667,8 +2667,8 @@
     {
       "path": "docs/steam/steam-launch-plan.md",
       "category": "documentation",
-      "bytes": 16519,
-      "sha256": "4d4b6349195c43f86d7958fa415b45cbade89a661eb3f5b8b41f6d471998d845"
+      "bytes": 17490,
+      "sha256": "177b9824275d7aa7af1542ba9dda1dfe32cc5d59d396b24c6e608555f88448b5"
     },
     {
       "path": "docs/steam/steam-store-i18n/brazilian.txt",
@@ -2721,8 +2721,8 @@
     {
       "path": "docs/steam/steam-store-page.md",
       "category": "documentation",
-      "bytes": 43220,
-      "sha256": "aaac7331ef67996e4890c50cc50fdc5a8ac39409fd9072cb67d39537c6009826"
+      "bytes": 46100,
+      "sha256": "60dfe6b601dbe3c6fdb1107047fb23e9290223db2775ab30f51a1bbf43257e35"
     },
     {
       "path": "docs/steam/steam-trailer.md",
@@ -2752,7 +2752,7 @@
       "path": "docs/system-diagrams/README.md",
       "category": "documentation",
       "bytes": 33564,
-      "sha256": "588c5cbbc51b6e354eedfa082e5d1fb8ace4e94e637c611fa3a4ad0bd6058d4f"
+      "sha256": "4a5cac3ba81deaa9b1f22155769cafa7f76c864ee664b807df6a05bb25ff63c0"
     },
     {
       "path": "docs/THESIS_THE_ADDICTIVE_LOOP.md",
@@ -4911,8 +4911,8 @@
     {
       "path": "package.json",
       "category": "configuration",
-      "bytes": 32894,
-      "sha256": "29abc74a08941515751264944942fb123a12d1e2b4c3237e85bc6846900d2d84"
+      "bytes": 32943,
+      "sha256": "393a4c6d16064ffb6d60797bb6a60c77f175c88984c24767c0d341c1cc37314c"
     },
     {
       "path": "packages/notifications/package.json",
@@ -5333,6 +5333,12 @@
       "category": "script",
       "bytes": 1723,
       "sha256": "cc03f1ab51f8709cd0c5e809e8464790826487d390fcdbf665eea47a06c1c4a1"
+    },
+    {
+      "path": "scripts/build-itch.mjs",
+      "category": "script",
+      "bytes": 4482,
+      "sha256": "91fd4cd9a5582c4aa60c60b136834c8f492093b383f58879c7d1ca360a13ebb5"
     },
     {
       "path": "scripts/build-project-trailers.mjs",
@@ -5931,8 +5937,8 @@
     {
       "path": "scripts/i18n/sources.json",
       "category": "script",
-      "bytes": 281038,
-      "sha256": "d606575087d712ebc1f4e0b2821bcb00a99853e39c9fb0a52b6b4ab9ceb1e2d9"
+      "bytes": 281064,
+      "sha256": "e2a24d2b20eab507d93196efc2c7e755281546544c415859eb624a140978f62a"
     },
     {
       "path": "scripts/mechanic-accountability.ts",
@@ -6855,44 +6861,44 @@
     {
       "path": "src/locales/de.json",
       "category": "source",
-      "bytes": 447776,
-      "sha256": "165117005451188347a8d41093bcdfc8ce56fadb221fc9b490e04a4d90463cda"
+      "bytes": 447794,
+      "sha256": "e14da63d50e43c71126332dc27c45a3d6916ecf90c913f36fbccdc0266d0555a"
     },
     {
       "path": "src/locales/en.json",
       "category": "source",
-      "bytes": 412495,
-      "sha256": "4b5f7150323c3cac6396a58adc7658ff794a1aeecbdb175e71cae384be51d7d0"
+      "bytes": 412513,
+      "sha256": "b7ddab690cd3f836c9229d15c2d15a99dff396858872f2ce4cc58c11484c349f"
     },
     {
       "path": "src/locales/es.json",
       "category": "source",
-      "bytes": 449724,
-      "sha256": "066f85721ac2ce330725d5e69d9e5c24f2d7c3e0b09a3fe7bddcdb401f2bc6bc"
+      "bytes": 449742,
+      "sha256": "e21c7adda77b251e1194aa26bfb8371dcf6d0d2704c933c09d9df61570df0546"
     },
     {
       "path": "src/locales/fr.json",
       "category": "source",
-      "bytes": 459744,
-      "sha256": "9c51ecbf29f66c2fc8581b05622a0b61d6dfef690a1f54aaf88cddd157eb90e5"
+      "bytes": 459763,
+      "sha256": "806da6d150ae5f0473f1edeb558431f900ded9e15e10a4f58037c56d695208e7"
     },
     {
       "path": "src/locales/pt-BR.json",
       "category": "source",
-      "bytes": 447804,
-      "sha256": "939f20a616b1b10866f60138792f0d652efcbcba636bc568a3540a2331262ee7"
+      "bytes": 447822,
+      "sha256": "88bfcee41620fb44271e59a18f92ee8fec6bf804f97ae290ec89f82d8d8d1959"
     },
     {
       "path": "src/locales/ru.json",
       "category": "source",
-      "bytes": 595386,
-      "sha256": "cdc4f40cc0e4dfe136a7fa82b802c87646f1b25f7038bfb8f8e4e20ed6698e46"
+      "bytes": 595408,
+      "sha256": "3a0b0e46d037c33e9eab9db47cd01c011617edc79bdd80ebfceacb673cae692a"
     },
     {
       "path": "src/locales/zh-Hans.json",
       "category": "source",
-      "bytes": 410101,
-      "sha256": "edeb9ed91870539d89c34933bdfc24e05400344f4b9c2b1c2429c6f919ee920d"
+      "bytes": 410124,
+      "sha256": "181d87d29c5420f1e62d9d44f99a4d1526ff484cb09e6407789b263bb17edb8c"
     },
     {
       "path": "src/main/app-protocol.test.ts",
@@ -14781,8 +14787,8 @@
     {
       "path": "src/renderer/components/MainMenu.module.css",
       "category": "source",
-      "bytes": 21944,
-      "sha256": "504e22cee65b25563e8b58165ace6b8df36cee18bdd19d4dba99a4c88e13c717"
+      "bytes": 22844,
+      "sha256": "edb62d5bd0302718ca84e15f58842072a1d0de80c241202c4ed018b3560837ff"
     },
     {
       "path": "src/renderer/components/MainMenu.test.tsx",
@@ -14793,8 +14799,8 @@
     {
       "path": "src/renderer/components/MainMenu.tsx",
       "category": "source",
-      "bytes": 18783,
-      "sha256": "19bf6ef5d8ba36a1ba07b32c26a884d072cb8df620fb38925e848cdf8ceec886"
+      "bytes": 19368,
+      "sha256": "6df0ec78ccd872def6c116ac1ecfc03df227d3abc2e226e57e2738d12cfa785f"
     },
     {
       "path": "src/renderer/components/MainMenuBackground.module.css",
@@ -17995,6 +18001,18 @@
       "sha256": "21a091168ecb7a13967fd9fd504c898a712578e109d4bfa97fa7f251b21cde62"
     },
     {
+      "path": "src/renderer/releaseTag.test.ts",
+      "category": "test",
+      "bytes": 520,
+      "sha256": "05126791f02c6fcd0b2e1980e62b531eb61629a0de3d8e558ea49656c7afa491"
+    },
+    {
+      "path": "src/renderer/releaseTag.ts",
+      "category": "source",
+      "bytes": 501,
+      "sha256": "a32a71c58375f215e96b0b7584086eb67da6794d5fd52c4e76f5535a087179d6"
+    },
+    {
       "path": "src/renderer/saveTransfer.test.ts",
       "category": "test",
       "bytes": 2920,
@@ -18009,14 +18027,14 @@
     {
       "path": "src/renderer/serviceWorker.test.ts",
       "category": "test",
-      "bytes": 2251,
-      "sha256": "c9c7f4870f7140a9ac33ded26a75788f1fe081f022affe1c17dc5f9b1d4a8a1f"
+      "bytes": 2463,
+      "sha256": "2a0f00773a609772f4ab924a4367be86f62f966e4cea637f677bbd4c334786d8"
     },
     {
       "path": "src/renderer/serviceWorker.ts",
       "category": "source",
-      "bytes": 3467,
-      "sha256": "6db589e9592f15187e2241f55566246f8fdad1afae4a82c7375f5d9ad6e7b0ff"
+      "bytes": 3849,
+      "sha256": "c17737581eb93727fbfe948b8a2bd7c89682a4acb9ecb2a93ad878f4d691d848"
     },
     {
       "path": "src/renderer/share/runShareCardCanvas.ts",
@@ -22563,8 +22581,8 @@
     {
       "path": "src/vite-env.d.ts",
       "category": "source",
-      "bytes": 309,
-      "sha256": "3791eab1e60d045b08051dea3ce08177340f7678f4d156a3923aa8b1814ac073"
+      "bytes": 448,
+      "sha256": "61ab823a219797f29e24ac7f32f1619974e1b47446e50cec554adfe344de0c66"
     },
     {
       "path": "steam_appid.txt",
@@ -34256,7 +34274,7 @@
       "path": "src/renderer/components/MainMenu.tsx",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 344,
+      "lineCount": 354,
       "imports": [
         "file:src/renderer/assets/ui/index.ts",
         "file:src/renderer/audio/uiSfx.ts",
@@ -34272,6 +34290,7 @@
         "file:src/renderer/desktop-client.ts",
         "file:src/renderer/hooks/useViewportSize.ts",
         "file:src/renderer/platformTilt/usePlatformTiltField.ts",
+        "file:src/renderer/releaseTag.ts",
         "file:src/renderer/store/useAppStore.ts",
         "file:src/shared/contracts.ts",
         "file:src/shared/i18n.ts",
@@ -43417,6 +43436,33 @@
       "testedBy": []
     },
     {
+      "id": "file:src/renderer/releaseTag.test.ts",
+      "path": "src/renderer/releaseTag.test.ts",
+      "layer": "renderer",
+      "role": "test",
+      "lineCount": 16,
+      "imports": [
+        "file:src/renderer/releaseTag.ts"
+      ],
+      "exports": [],
+      "testedBy": []
+    },
+    {
+      "id": "file:src/renderer/releaseTag.ts",
+      "path": "src/renderer/releaseTag.ts",
+      "layer": "renderer",
+      "role": "production",
+      "lineCount": 10,
+      "imports": [],
+      "exports": [
+        "symbol:src/renderer/releaseTag.ts#getReleaseTag",
+        "symbol:src/renderer/releaseTag.ts#ReleaseTag"
+      ],
+      "testedBy": [
+        "file:src/renderer/releaseTag.test.ts"
+      ]
+    },
+    {
       "id": "file:src/renderer/saveTransfer.test.ts",
       "path": "src/renderer/saveTransfer.test.ts",
       "layer": "renderer",
@@ -43463,7 +43509,7 @@
       "path": "src/renderer/serviceWorker.test.ts",
       "layer": "renderer",
       "role": "test",
-      "lineCount": 46,
+      "lineCount": 50,
       "imports": [
         "file:src/renderer/serviceWorker.ts"
       ],
@@ -43475,7 +43521,7 @@
       "path": "src/renderer/serviceWorker.ts",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 78,
+      "lineCount": 83,
       "imports": [],
       "exports": [
         "symbol:src/renderer/serviceWorker.ts#registerServiceWorker",
@@ -69075,8 +69121,8 @@
       "name": "default",
       "kind": "ExportAssignment",
       "file": "src/renderer/components/MainMenu.tsx",
-      "line": 343,
-      "endLine": 343
+      "line": 353,
+      "endLine": 353
     },
     {
       "id": "symbol:src/renderer/components/MainMenuBackground.tsx#default",
@@ -79279,6 +79325,22 @@
       "endLine": 41
     },
     {
+      "id": "symbol:src/renderer/releaseTag.ts#getReleaseTag",
+      "name": "getReleaseTag",
+      "kind": "value",
+      "file": "src/renderer/releaseTag.ts",
+      "line": 8,
+      "endLine": 9
+    },
+    {
+      "id": "symbol:src/renderer/releaseTag.ts#ReleaseTag",
+      "name": "ReleaseTag",
+      "kind": "type",
+      "file": "src/renderer/releaseTag.ts",
+      "line": 6,
+      "endLine": 6
+    },
+    {
       "id": "symbol:src/renderer/saveTransfer.ts#downloadPlaytestReport",
       "name": "downloadPlaytestReport",
       "kind": "value",
@@ -79363,40 +79425,40 @@
       "name": "registerServiceWorker",
       "kind": "value",
       "file": "src/renderer/serviceWorker.ts",
-      "line": 39,
-      "endLine": 77
+      "line": 43,
+      "endLine": 82
     },
     {
       "id": "symbol:src/renderer/serviceWorker.ts#reloadOnStaleChunk",
       "name": "reloadOnStaleChunk",
       "kind": "value",
       "file": "src/renderer/serviceWorker.ts",
-      "line": 26,
-      "endLine": 37
+      "line": 30,
+      "endLine": 41
     },
     {
       "id": "symbol:src/renderer/serviceWorker.ts#ServiceWorkerEnv",
       "name": "ServiceWorkerEnv",
       "kind": "interface",
       "file": "src/renderer/serviceWorker.ts",
-      "line": 8,
-      "endLine": 14
+      "line": 10,
+      "endLine": 18
     },
     {
       "id": "symbol:src/renderer/serviceWorker.ts#shouldRegisterServiceWorker",
       "name": "shouldRegisterServiceWorker",
       "kind": "value",
       "file": "src/renderer/serviceWorker.ts",
-      "line": 16,
-      "endLine": 17
+      "line": 20,
+      "endLine": 21
     },
     {
       "id": "symbol:src/renderer/serviceWorker.ts#STALE_CHUNK_RELOAD_KEY",
       "name": "STALE_CHUNK_RELOAD_KEY",
       "kind": "value",
       "file": "src/renderer/serviceWorker.ts",
-      "line": 24,
-      "endLine": 24
+      "line": 28,
+      "endLine": 28
     },
     {
       "id": "symbol:src/renderer/share/runShareCardCanvas.ts#drawRunShareCard",
@@ -130551,6 +130613,18 @@
       "kind": "exports"
     },
     {
+      "id": "exports:src/renderer/releaseTag.ts->symbol:src/renderer/releaseTag.ts#getReleaseTag",
+      "source": "file:src/renderer/releaseTag.ts",
+      "target": "symbol:src/renderer/releaseTag.ts#getReleaseTag",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/releaseTag.ts->symbol:src/renderer/releaseTag.ts#ReleaseTag",
+      "source": "file:src/renderer/releaseTag.ts",
+      "target": "symbol:src/renderer/releaseTag.ts#ReleaseTag",
+      "kind": "exports"
+    },
+    {
       "id": "exports:src/renderer/saveTransfer.ts->symbol:src/renderer/saveTransfer.ts#downloadPlaytestReport",
       "source": "file:src/renderer/saveTransfer.ts",
       "target": "symbol:src/renderer/saveTransfer.ts#downloadPlaytestReport",
@@ -165672,6 +165746,12 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/renderer/components/MainMenu.tsx->src/renderer/releaseTag.ts",
+      "source": "file:src/renderer/components/MainMenu.tsx",
+      "target": "file:src/renderer/releaseTag.ts",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/renderer/components/MainMenu.tsx->src/renderer/store/useAppStore.ts",
       "source": "file:src/renderer/components/MainMenu.tsx",
       "target": "file:src/renderer/store/useAppStore.ts",
@@ -174999,6 +175079,12 @@
       "id": "imports:src/renderer/records/globalRecord.ts->src/shared/global-record-config.ts",
       "source": "file:src/renderer/records/globalRecord.ts",
       "target": "file:src/shared/global-record-config.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/releaseTag.test.ts->src/renderer/releaseTag.ts",
+      "source": "file:src/renderer/releaseTag.test.ts",
+      "target": "file:src/renderer/releaseTag.ts",
       "kind": "imports"
     },
     {
@@ -204297,6 +204383,12 @@
       "id": "tested_by:src/renderer/records/globalRecord.ts->file:src/renderer/records/globalRecord.test.ts",
       "source": "file:src/renderer/records/globalRecord.ts",
       "target": "file:src/renderer/records/globalRecord.test.ts",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:src/renderer/releaseTag.ts->file:src/renderer/releaseTag.test.ts",
+      "source": "file:src/renderer/releaseTag.ts",
+      "target": "file:src/renderer/releaseTag.test.ts",
       "kind": "tested_by"
     },
     {

@@ -24,6 +24,7 @@ import { GlobalRecordBadge } from './GlobalRecord';
 import { SUSPENDED_RUN_COPY } from '../copy/suspendedRunCopy';
 import FlashingLightsNotice from './FlashingLightsNotice';
 import MemoryHelpNote from './MemoryHelpNote';
+import { getReleaseTag } from '../releaseTag';
 
 interface MainMenuProps {
     saveData: SaveData;
@@ -61,6 +62,7 @@ const MainMenu = ({
     onOpenSettings
 }: MainMenuProps) => {
     const openTutorial = useTutorialHall();
+    const releaseTag = getReleaseTag();
     const {
         achievementBridgeNotice,
         clearAchievementBridgeNotice,
@@ -208,10 +210,18 @@ const MainMenu = ({
                           * to a screen reader. Found in Gen 253 by a demo-readiness assertion that
                           * had been red on main long enough for nobody to notice.
                           */}
-                        <h1 className={styles.title}>
-                            <span>{tr.s("Memory")}</span>{' '}
-                            <span>{tr.s("Dungeon")}</span>
-                        </h1>
+                        <div className={styles.titleMount}>
+                            <h1 className={styles.title}>
+                                <span>{tr.s("Memory")}</span>{' '}
+                                <span>{tr.s("Dungeon")}</span>
+                            </h1>
+                            {/* A stamp beside the title, outside the h1 so its name stays "Memory Dungeon". */}
+                            {releaseTag ? (
+                                <span className={styles.releaseTag} data-testid="main-menu-release-tag">
+                                    {tr.s("Beta")}
+                                </span>
+                            ) : null}
+                        </div>
                         <span aria-hidden="true" className={styles.rule} />
                         <p className={styles.tagline}>{COMPONENT_PROSE.mainMenuTestYourMindConquer}</p>
                         <GlobalRecordBadge onChallenge={() => { playMenuOpen(); onPlay(); }} />

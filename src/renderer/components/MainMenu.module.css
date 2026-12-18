@@ -171,6 +171,33 @@
     text-wrap: balance;
 }
 
+/* The title and, on a tagged build, its stamp. The stamp is placed off the title's top-right corner
+   and takes no room in the column, so the fitted layout is the same with and without it. */
+.titleMount {
+    position: relative;
+}
+
+.releaseTag {
+    position: absolute;
+    top: 0;
+    right: 0;
+    transform: translate(70%, -10%) rotate(9deg);
+    padding: 0.18em 0.55em 0.14em;
+    border: 1px solid var(--margin-gold);
+    border-radius: 3px;
+    background: color-mix(in srgb, var(--margin-ink) 82%, transparent);
+    font-family: var(--margin-body-font);
+    font-size: clamp(0.75rem, 1.5vh, 0.85rem);
+    font-weight: 700;
+    letter-spacing: 0.24em;
+    line-height: 1.2;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--margin-gold);
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--margin-gold) 25%, transparent), 0 4px 14px #0008;
+    pointer-events: none;
+}
+
 .rule {
     display: block;
     width: clamp(4rem, 12vw, 8rem);

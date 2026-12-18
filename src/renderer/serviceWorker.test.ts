@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { reloadOnStaleChunk, shouldRegisterServiceWorker, STALE_CHUNK_RELOAD_KEY } from './serviceWorker';
 
-const web = { production: true, desktop: false, secureContext: true, supported: true, protocol: 'https:' };
+const web = { production: true, desktop: false, secureContext: true, supported: true, protocol: 'https:', rootBase: true };
 
 describe('offline service worker registration', () => {
     it('registers on a production web build', () => {
@@ -14,6 +14,10 @@ describe('offline service worker registration', () => {
         expect(shouldRegisterServiceWorker({ ...web, protocol: 'app:' })).toBe(false);
         expect(shouldRegisterServiceWorker({ ...web, secureContext: false })).toBe(false);
         expect(shouldRegisterServiceWorker({ ...web, supported: false })).toBe(false);
+    });
+
+    it('stays off on a relative-base build (the itch.io upload, served from a shared host)', () => {
+        expect(shouldRegisterServiceWorker({ ...web, rootBase: false })).toBe(false);
     });
 });
 

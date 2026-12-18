@@ -58,7 +58,14 @@ What the table says:
 
 ## Price (owner decides)
 
-**Recommended: $9.99, with a 20% launch discount ($7.99) for the first week.**
+**Decided (owner, 2026-12-18): paid Early Access at $7.99, rising to $9.99 at 1.0, with a 10% launch-week
+discount ($7.19).** Checked on the US store 2026-12-18: Replicat $9.99 (99% of 223 reviews), Pairs & Perils $9.99
+(74% of 139, on sale at $3.99), Lost Mastery $7.99, Neuroflip $5.99 (Nov 2026), Memoria Arcana $4.99. None of the
+five is in Early Access. Early Access sits under the two $9.99 leaders while the game is unfinished, and the
+stated rise to 1.0 is the reason to buy early. The question list and drafted answers are in
+`steam-store-page.md` ("Early Access questions").
+
+The earlier recommendation, kept for the record: $9.99, with a 20% launch discount ($7.99) for the first week.
 $9.99 sits exactly with the two titles players will compare it to (Replicat, Pairs & Perils) and above the
 $4.99-$7.99 hobby releases. What Memory Dungeon brings to that comparison: forty floors in four acts, three
 named bosses, Endless and twenty Depths after the Warden, five realms, Pass and Play, 49 achievements, full
@@ -110,7 +117,7 @@ paying):
 
 | When | Who | What |
 |---|---|---|
-| Now (by Mon 21 Dec) | Owner | In app 5862720: set the name and price; submit the store page with the existing art and the drafted copy; sign the content survey. |
+| Now (by Mon 21 Dec) | Owner | In app 5862720: set the name and the $7.99 price; tick Early Access and paste the Early Access answers (`steam-store-page.md`); submit the store page with the existing art and the drafted copy; sign the content survey. |
 | 21 Dec - 8 Jan | Agents | Re-render the Ballance-steered audio from text only (the one code-side blocker for a paid release). Trailer v1 from real play. |
 | 21 Dec - 8 Jan | Owner | Partner-site rows: 49 achievements and icons, three stats, the leaderboards (best score, deepest floor, the daily and weekly patterns), rich presence file, Auto-Cloud. |
 | ~8 Jan | Valve | Store page approved; Coming Soon goes live. |
@@ -140,7 +147,7 @@ an update before release.
 
 Defaults this timeline takes so nothing waits (each still the owner's to change): no demo at launch (one can follow
 as its own app); the store lists English only until a native review (the game still ships its six drafted
-locales, O6); $9.99 with a 20% launch discount; the Steam Deck hardware check after launch, since it is not a
+locales, O6); Early Access at $7.99 with a 10% launch discount; the Steam Deck hardware check after launch, since it is not a
 release requirement.
 
 The earlier February plan, for the record: Next Fest 22 Feb - 1 Mar, release about 15 April 2027.
@@ -171,8 +178,7 @@ Shortest route to a reviewable build: SR-A1, A2, A3, A5 (the release plan schedu
 ## Owner decisions
 
 1. ~~The Steam Direct fee~~ Paid: the app exists, **app id 5862720** (owner, 2026-12-18). `yarn steam` takes it as `STEAM_APP_ID=5862720`; the depot id comes from the app's SteamPipe page.
-2. **Price**: $9.99 with a 20% launch discount recommended; or $9.99 with 10-15% as the 27 November plan
-   assumed.
+2. ~~**Price**~~ Decided 2026-12-18: Early Access at $7.99, $9.99 at 1.0, 10% launch-week discount.
 3. **Desktop wrapper**: keep Electron (already built and Steam-wired; recommended) and fund the SR-A list, or
    anything else. No reason found to switch.
 4. **AI content disclosure**: approve or edit the survey text in `steam-store-page.md` (SDXL card art, Z-Image
@@ -182,7 +188,10 @@ Shortest route to a reviewable build: SR-A1, A2, A3, A5 (the release plan schedu
 5. **Audio rights (blocks a paid release)**: every shipped cue and the run music were steered by a rip of
    Ballance (2004) as reference audio (`scripts/audio-pipeline/RIGHTS.md`). Get clearance, or re-render the
    cues with text-only or licensed references before release.
-6. **The free browser version**: keep the full game free on itch and the web, or cap it at the demo's content.
+6. **The free browser version**: the full game stays free on itch for now, tagged Beta (owner, 2026-12-18: "free for
+   now, I'll change it later"). Capping it at the demo's content stays the alternative.
+   `yarn build:itch <dir>` builds the upload (relative base, the Beta stamp on the title page, itch's embed bridge
+   in the CSP, no offline worker on itch's shared host).
 7. **Name**: "Memory Dungeon" alone (recommended), or with a genre subtitle ("Memory Dungeon: A Memory
    Roguelite"); keep "Seeker of Shards" in the logo either way.
 8. **Languages at launch**: English only (recommended until a native review), or the drafted locales after a

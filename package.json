@@ -19,6 +19,7 @@
     "dev:electron": "wait-on tcp:5173 file:dist-electron/main/index.js file:dist-electron/preload/index.js && cross-env VITE_DEV_SERVER_URL=http://127.0.0.1:5173 electronmon dist-electron/main/index.js",
     "build": "yarn clean && yarn build:renderer && yarn build:electron",
     "build:cloudflare": "yarn build:renderer",
+    "build:itch": "node scripts/build-itch.mjs",
     "build:renderer": "vite build",
     "deploy:pages": "node scripts/deploy-pages.mjs",
     "deploy:pages:test": "node scripts/deploy-pages.mjs --project=memory-dungeon-test",

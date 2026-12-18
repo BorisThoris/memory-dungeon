@@ -188,10 +188,54 @@ before the store review.)
 - Controller support: Full (Xbox and generic pads through the browser gamepad API). There are no controller
   glyphs yet (SR-C2); fix that before ticking "Full controller support" in the Steam Deck survey.
 - Developer / Publisher: the owner's name or studio as shown in Steamworks.
-- Website: `https://boristhoris.itch.io/memory-dungeon` (the itch page, published 2026-10-11 as a free browser beta with optional donations per `D:\agent-work\memory-dungeon\2026-10-11-itch-publish\artful-page\final-delivery.json`; its current state was not checked live). Steam allows a
-  website link in the basic info, not in the description. Whether to keep a free browser version next to a
-  paid Steam one is an owner decision (`steam-launch-plan.md`).
-- Price: the owner's call; recommended $9.99 with a 20% launch discount (see `steam-launch-plan.md`).
+- Website: `https://boristhoris.itch.io/memory-dungeon` (the free browser beta; checked live 2026-12-18, still the
+  October build until the 2026-12-18 refresh goes up). Steam allows a website link in the basic info, not in the
+  description. The full game stays free there for now (owner, 2026-12-18: "free for now, I'll change it later");
+  capping it at the demo's content is the alternative (`steam-launch-plan.md`).
+- Price: **$7.99 in Early Access, $9.99 at 1.0** (owner, 2026-12-18), with a 10% launch-week discount ($7.19). See `steam-launch-plan.md`.
+- Release type: **Early Access** (owner, 2026-12-18). Tick Early Access in the store page's basic info and fill the Early Access questions below.
+
+## Early Access questions (Steamworks asks these when Early Access is ticked)
+
+Drafted 2026-12-18 from what the game has (`docs/product/ENDGAME_HOOKS_2026-12-17.md` section 1, the Codex) and
+what is open (`steam-launch-plan.md`, `COMPETITOR_REFRESH_2026-12-18.md` section 3). Valve shows these answers on the
+store page, so they promise only what the repo already plans. Check the question wording in Steamworks; it is
+quoted here as the earlier plans read it. No time-based words ("now", "new"), per Steam's text rules.
+
+**Why Early Access?**
+Memory Dungeon is a complete run from the first floor to the Warden and on into Endless, and it is balanced by
+thousands of simulated runs. What simulations cannot tell us is how real players read a board: which relics feel
+dead, which realms feel unfair, where a run stops being fun. Early Access lets players shape the balance, the
+challenge list and the translations before 1.0.
+
+**Approximately how long will this game be in Early Access?**
+About six months.
+
+**How is the full version planned to differ from the Early Access version?**
+- Balance passes on relics, realms and the Depth ladder, from players' runs and reports.
+- More authored challenges and weekly trials.
+- A harder setting past Depth 20 for players who finish the ladder.
+- Store and interface languages beyond English after a native-speaker review (French, German, Spanish,
+  Brazilian Portuguese, Russian, Simplified Chinese).
+- Steam Deck verification.
+
+**What is the current state of the Early Access version?**
+The whole Descent is playable: forty floors in four acts, three named bosses and the Warden, then Endless and
+twenty Depths after the Warden. Five realms, six starting kits, a daily descent, a weekly trial, ten authored
+challenges, Pass and Play for 2-4 players on one device, 49 achievements, and full mouse, keyboard and controller
+support. English only.
+
+**Will the game be priced differently during and after Early Access?**
+Yes. $7.99 during Early Access, rising to $9.99 at 1.0. Buying in Early Access includes 1.0 at no extra cost.
+
+**How are you planning on involving the Community in your development process?**
+Through the Steam discussions and reviews, and the game's own report form (Settings > About > Report a
+problem). Balance changes are listed in each update's
+notes with the reason, and the most-asked-for fixes go first.
+
+Before submitting, check each claim against the build being uploaded: the counts above (49 achievements: `STEAM_ACHIEVEMENT_API_NAME` in
+`steam-achievement-api-names.ts` on 2026-12-18; ten challenges in `authored-challenges.ts`). Steam Cloud and the
+leaderboards stay out of these answers until a real Steam build has shown them working (as in the About text).
 
 ## Steam accessibility features (checked 2026-12-15)
 

@@ -3,7 +3,9 @@
  *
  * Only a production web build registers it: never the dev server (it would cache modules under
  * hot reload), never the desktop build (it serves its files from disk through app://game), and
- * never a page that is not a secure context, where the browser refuses a worker anyway.
+ * never a page that is not a secure context, where the browser refuses a worker anyway. Nor a
+ * build with a relative base (the itch.io upload, `yarn build:itch`): the worker and its cache list
+ * are written for a site served from the root, and itch serves every game from one shared host.
  */
 export interface ServiceWorkerEnv {
     production: boolean;
@@ -11,10 +13,12 @@ export interface ServiceWorkerEnv {
     secureContext: boolean;
     supported: boolean;
     protocol: string;
+    /** The build's base URL is the site root (`import.meta.env.BASE_URL === '/'`). */
+    rootBase: boolean;
 }
 
 export const shouldRegisterServiceWorker = (env: ServiceWorkerEnv): boolean =>
-    env.production && !env.desktop && env.secureContext && env.supported && (env.protocol === 'https:' || env.protocol === 'http:');
+    env.production && env.rootBase && !env.desktop && env.secureContext && env.supported && (env.protocol === 'https:' || env.protocol === 'http:');
 
 /*
  * A tab (or the Play app) left open across a deploy asks for a lazy chunk the new build renamed
@@ -42,7 +46,8 @@ export const registerServiceWorker = (): void => {
         desktop: typeof window !== 'undefined' && window.desktop != null,
         secureContext: typeof window !== 'undefined' && window.isSecureContext,
         supported: typeof navigator !== 'undefined' && 'serviceWorker' in navigator,
-        protocol: typeof location !== 'undefined' ? location.protocol : ''
+        protocol: typeof location !== 'undefined' ? location.protocol : '',
+        rootBase: import.meta.env.BASE_URL === '/'
     };
     if (!shouldRegisterServiceWorker(env)) {
         return;
