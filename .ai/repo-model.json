@@ -3,13 +3,13 @@
   "generator": "scripts/ai-repo-model.mjs",
   "repository": {
     "name": "memory-dungeon",
-    "trackedFileCount": 4183,
-    "codeFileCount": 1762,
-    "exportedSymbolCount": 5803,
+    "trackedFileCount": 4191,
+    "codeFileCount": 1767,
+    "exportedSymbolCount": 5822,
     "contentItemCount": 16,
     "mechanicCount": 120,
     "stateFieldCount": 193,
-    "relationshipCount": 16779
+    "relationshipCount": 16831
   },
   "inventory": [
     {
@@ -933,8 +933,8 @@
     {
       "path": "docs/internal-wiki/DOCS_CATALOG.md",
       "category": "documentation",
-      "bytes": 28943,
-      "sha256": "09c730fa065dadc6e51ddfb519ee63be11c4c33187842440c5fe595002877af2"
+      "bytes": 29338,
+      "sha256": "a27bd435c7815e0717a283d790a7203fae50e93dff74c3d595acf6fe2b89a356"
     },
     {
       "path": "docs/internal-wiki/E2E_AND_QA.md",
@@ -1371,8 +1371,8 @@
     {
       "path": "docs/product/COMPETITOR_GAPS_2026-12-08.md",
       "category": "documentation",
-      "bytes": 27796,
-      "sha256": "2e3dc3ae7194f0f2b5c60e48305135b4fa541bd359a28ee232fa981db3e97697"
+      "bytes": 27943,
+      "sha256": "4ebfbe47f4af09f85ed3fa8ff09e7c6f47ab6c071bfa0f1cbb1bf942aee5f18d"
     },
     {
       "path": "docs/product/COMPETITOR_REFRESH_2026-12-10.md",
@@ -1387,6 +1387,12 @@
       "sha256": "40ce9dc647cb9f511ee07a984cbd34d99f6331fe4301cdf64c0e2bbc6ced76b9"
     },
     {
+      "path": "docs/product/COMPETITOR_REFRESH_2026-12-18.md",
+      "category": "documentation",
+      "bytes": 18979,
+      "sha256": "315018aa8abea1ebca6fb79a8ff4320ba86f1f3decd73b81a8cbc9f42d0eb281"
+    },
+    {
       "path": "docs/product/COMPLETE_PRODUCT_DEFINITION_OF_DONE.md",
       "category": "documentation",
       "bytes": 6576,
@@ -1395,8 +1401,8 @@
     {
       "path": "docs/product/DAILY_SEED_2026-12-11.md",
       "category": "documentation",
-      "bytes": 12497,
-      "sha256": "2f386b476f59d34e80a8507f06914e907d6ad2998f4e7f50089f91af35658fe5"
+      "bytes": 13973,
+      "sha256": "e76b06a3893d2920bf5f62bf8f3d472f28fe0c2d6021bf21440140cec831f3ec"
     },
     {
       "path": "docs/product/ENDGAME_HOOKS_2026-12-17.md",
@@ -2746,7 +2752,7 @@
       "path": "docs/system-diagrams/README.md",
       "category": "documentation",
       "bytes": 33564,
-      "sha256": "88446d3fa92ff129c2d212e9cbcfa43c4d5306ac817688945bf8f43ca1a27733"
+      "sha256": "07ff8d7839a6aa02d3be57a368f20c9d34094122df7ba42ba89dad029dcb5239"
     },
     {
       "path": "docs/THESIS_THE_ADDICTIVE_LOOP.md",
@@ -4551,8 +4557,8 @@
     {
       "path": "e2e/seeded-trials.spec.ts",
       "category": "test",
-      "bytes": 7738,
-      "sha256": "d30e31b06a043704c31793fe5eebba972fb0f18ca43dbc5ce1e45f542facad22"
+      "bytes": 7904,
+      "sha256": "df7da0f0fb656512cf6eac2179594fa5f67e0f5df3a1747581134890e6fe3ad2"
     },
     {
       "path": "e2e/seen-card-marks.spec.ts",
@@ -4685,6 +4691,12 @@
       "category": "test",
       "bytes": 7982,
       "sha256": "b736ffc0bb5e41be7124e4d751cd6ad6eff8ca1f4f7d846ca3d28474a374defa"
+    },
+    {
+      "path": "e2e/trial-calendar.spec.ts",
+      "category": "test",
+      "bytes": 10909,
+      "sha256": "20ce9480410da5764ef20113abb4503b0087b65e387e3df0d35bd136b009a3b3"
     },
     {
       "path": "e2e/ui-design-reference.spec.ts",
@@ -6111,8 +6123,8 @@
     {
       "path": "scripts/i18n/sources.json",
       "category": "script",
-      "bytes": 275454,
-      "sha256": "3925032dc4910fc9afc93ac471b6eba67be236407674b00ca3c91026295084c1"
+      "bytes": 279279,
+      "sha256": "b534c65823944a3367b3e2ed35fb0948af3aaee1ea8ca9f97abad8f6a51e184b"
     },
     {
       "path": "scripts/mechanic-accountability.ts",
@@ -6975,44 +6987,44 @@
     {
       "path": "src/locales/de.json",
       "category": "source",
-      "bytes": 440048,
-      "sha256": "b2f0346008e9ac81546c21e347e5fdc7a475ffdebb573f85d9ede83a68e57b29"
+      "bytes": 445826,
+      "sha256": "4fa726b7965e9cba592bcacc30444faefbd8d454fd259f484805d2f07634197a"
     },
     {
       "path": "src/locales/en.json",
       "category": "source",
-      "bytes": 410673,
-      "sha256": "3460e7147fe024d3431ff5aab3b8d01ef940252cacec80d839c83597e1d1cab4"
+      "bytes": 412485,
+      "sha256": "f3d3c82e1456487c1e6c922defe0479df116ba2b523ff03966f64873f1adce47"
     },
     {
       "path": "src/locales/es.json",
       "category": "source",
-      "bytes": 441976,
-      "sha256": "159ebee54fe14d16e23cdc22429c8f80497911e22dc83c252925a9533d17f4a5"
+      "bytes": 447706,
+      "sha256": "e790606463b4a61ef7e3dfdc494671231097ff099514e1e0b390823203d35082"
     },
     {
       "path": "src/locales/fr.json",
       "category": "source",
-      "bytes": 451854,
-      "sha256": "3fd6a9fc243bf222d69431fd0659d04d2c082f7cafbac8bb5010df1fa6767fce"
+      "bytes": 457613,
+      "sha256": "295c56caa41545f1b0b9e046777bfc4d2a6be17b4c881a266f494445d711b29d"
     },
     {
       "path": "src/locales/pt-BR.json",
       "category": "source",
-      "bytes": 440064,
-      "sha256": "8e882d2bf921a759c74669aca6f0188b0fc748f276fad3ddf043229dec391b98"
+      "bytes": 445763,
+      "sha256": "e1262dbeaa24e54648808ba9f598ed1d268b662ec36257644b224d57daadc34c"
     },
     {
       "path": "src/locales/ru.json",
       "category": "source",
-      "bytes": 585258,
-      "sha256": "4bee88ed05abaedede5d6464b439020a74e0e3a75b1be913a98c1515f3d9d23c"
+      "bytes": 592589,
+      "sha256": "aa9be1ad06a544ae3f18c89ffcce22759e6107e1c93cdb959c6d8b33e7924f46"
     },
     {
       "path": "src/locales/zh-Hans.json",
       "category": "source",
-      "bytes": 403289,
-      "sha256": "70ded54da39dd0f847d998cd042441381852c069a295b7632070fe18f424faac"
+      "bytes": 408448,
+      "sha256": "b54d16fc4400a37622d036ff7abe6d145d52cb18ad363df9e08424366a25a7fa"
     },
     {
       "path": "src/main/app-protocol.test.ts",
@@ -14301,20 +14313,20 @@
     {
       "path": "src/renderer/components/DailyBoard.module.css",
       "category": "source",
-      "bytes": 2824,
-      "sha256": "efdf7ed391d206d97a424679607ad09a86780fb324ec2d6d82e35d9db1b3dc6a"
+      "bytes": 3208,
+      "sha256": "fc2875154e338cf7d536d3f4b0e1d3a722ff4af786d6ae2490de7a581fc4a25a"
     },
     {
       "path": "src/renderer/components/DailyBoard.test.tsx",
       "category": "test",
-      "bytes": 3471,
-      "sha256": "f63197c6a88cba73471ca9083997111a9c20ec2a32a2e2bff35f7432e7c7958f"
+      "bytes": 4470,
+      "sha256": "498fa24b5498be35d786a8bdbdf2c044b2cee4155583e33c842d427bfb166e21"
     },
     {
       "path": "src/renderer/components/DailyBoard.tsx",
       "category": "source",
-      "bytes": 4702,
-      "sha256": "67159735fc006fba4c30f47f23ee96194f140b21145b12a814e596b6b3ae6e72"
+      "bytes": 5145,
+      "sha256": "7ea70ce01c81fbb57cf1ddad3bf9c4fbecd04db68350746bd78533d73f81f58c"
     },
     {
       "path": "src/renderer/components/DescentMap.module.css",
@@ -15225,20 +15237,20 @@
     {
       "path": "src/renderer/components/ProfileScreen.module.css",
       "category": "source",
-      "bytes": 14942,
-      "sha256": "135a4e4ea53702247c96ec2260252c2930583e6c7eda6838fa950a7ad5a26e5f"
+      "bytes": 15518,
+      "sha256": "d6674a0989ae1e5c2b080b3a9264a673f57feabceee95b9024e86de8dcbadd69"
     },
     {
       "path": "src/renderer/components/ProfileScreen.test.tsx",
       "category": "test",
-      "bytes": 16276,
-      "sha256": "fb7abe9a7aa284f6b4010d7600b1836efa6cc75f2d24d64823e2a6f41763a1a5"
+      "bytes": 17913,
+      "sha256": "1a0e0d262315a6b1a9994fe069e86f3f700cc4d4c13ac79d5f8bbc2542916ba0"
     },
     {
       "path": "src/renderer/components/ProfileScreen.tsx",
       "category": "source",
-      "bytes": 23991,
-      "sha256": "efa94e6e91fe57a3a4f42a94f706b75756a0c3824a2079909de10434fc51d917"
+      "bytes": 25644,
+      "sha256": "8a500e3584be17ec193b1dc6fbd77a54cb1f04d8e14c4cf7e45733a9f30eeb94"
     },
     {
       "path": "src/renderer/components/realmAmbience.ts",
@@ -16741,6 +16753,24 @@
       "sha256": "9599831f0a5e9e1b869324a84187e8c968d5bbb851316c8ddd7e9c86754953bb"
     },
     {
+      "path": "src/renderer/components/TrialCalendarSheet.module.css",
+      "category": "source",
+      "bytes": 6551,
+      "sha256": "4fad58a374e418a5d4d9588404d42ed90c9a0fa9a90f45b1f87bb3b5691c7cd0"
+    },
+    {
+      "path": "src/renderer/components/TrialCalendarSheet.test.tsx",
+      "category": "test",
+      "bytes": 8466,
+      "sha256": "e8fdb32d766a05a3368513cb98ae86d840f3989b12ee402b70339155455aa770"
+    },
+    {
+      "path": "src/renderer/components/TrialCalendarSheet.tsx",
+      "category": "source",
+      "bytes": 11945,
+      "sha256": "a82b3d743c4f938732e1b783489fc35cdd8126e4becbf334638a41e506f3a0b3"
+    },
+    {
       "path": "src/renderer/components/TutorialHall.module.css",
       "category": "source",
       "bytes": 4695,
@@ -17353,6 +17383,12 @@
       "sha256": "1916f1c3331a96155378f3906713b3deba01751c0cec9ca04fe0cef2de525a21"
     },
     {
+      "path": "src/renderer/copy/trialCalendarCopy.ts",
+      "category": "source",
+      "bytes": 7603,
+      "sha256": "544854d77c13234f5c2841d3c21211517d9e2790397270183cdb84465b59456a"
+    },
+    {
       "path": "src/renderer/copy/trialsCopy.ts",
       "category": "source",
       "bytes": 5232,
@@ -17871,8 +17907,8 @@
     {
       "path": "src/renderer/input/gamepadNavigation.ts",
       "category": "source",
-      "bytes": 15114,
-      "sha256": "838b997b5044d28feb5c6ef5389579d715781b845d73acef181ce2a673a152a1"
+      "bytes": 15271,
+      "sha256": "9339c9fc7c9d6f2feab61f0a599c3d2b66ec795e9aa4936ee154cf56e24a7f90"
     },
     {
       "path": "src/renderer/input/gamepadRumble.test.ts",
@@ -18051,14 +18087,14 @@
     {
       "path": "src/renderer/records/dailyBoard.test.ts",
       "category": "test",
-      "bytes": 4306,
-      "sha256": "5c67b6c4767e86604a05d82879853da4d1d37f5191168207028a3dd9d12612df"
+      "bytes": 5775,
+      "sha256": "a4730288312105e42c985db8529b67ffb946c520d3f35c11042415d68c16ee57"
     },
     {
       "path": "src/renderer/records/dailyBoard.ts",
       "category": "source",
-      "bytes": 3274,
-      "sha256": "ac027f926c38deafb8ebaa5af181da6cbd76cdac5a96c4b4506cc78382c7ab8e"
+      "bytes": 4159,
+      "sha256": "ab7adf4d8f26f978cb3df5ac5fc2863f0507eeb99b708210a319b27c527983db"
     },
     {
       "path": "src/renderer/records/globalRecord.test.ts",
@@ -22427,6 +22463,18 @@
       "category": "source",
       "bytes": 1702,
       "sha256": "33c8802e87279eba4c0c0b8a7cdd22ceb167f4b2b3e7049dd07d821de02b7b81"
+    },
+    {
+      "path": "src/shared/trial-calendar.test.ts",
+      "category": "test",
+      "bytes": 8314,
+      "sha256": "3d6d5f57583080a385c37f8ba2985f56e3a85cb6c765ae8de252d52d9c5baa48"
+    },
+    {
+      "path": "src/shared/trial-calendar.ts",
+      "category": "source",
+      "bytes": 8235,
+      "sha256": "855fc6695635a89336dbd2c831423cd3f122b30a070441bd340c782a324940eb"
     },
     {
       "path": "src/shared/trial-modifiers.test.ts",
@@ -32506,7 +32554,7 @@
       "path": "src/renderer/components/DailyBoard.test.tsx",
       "layer": "renderer",
       "role": "test",
-      "lineCount": 58,
+      "lineCount": 71,
       "imports": [
         "file:src/renderer/components/DailyBoard.tsx",
         "file:src/renderer/desktop-client.ts",
@@ -32520,7 +32568,7 @@
       "path": "src/renderer/components/DailyBoard.tsx",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 101,
+      "lineCount": 109,
       "imports": [
         "file:src/renderer/copy/screenCopy.ts",
         "file:src/renderer/copy/trialsCopy.ts",
@@ -35157,7 +35205,7 @@
       "path": "src/renderer/components/ProfileScreen.test.tsx",
       "layer": "renderer",
       "role": "test",
-      "lineCount": 374,
+      "lineCount": 399,
       "imports": [
         "file:src/renderer/components/ProfileScreen.tsx",
         "file:src/shared/contracts.ts",
@@ -35171,13 +35219,15 @@
       "path": "src/renderer/components/ProfileScreen.tsx",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 409,
+      "lineCount": 442,
       "imports": [
         "file:src/renderer/audio/uiSfx.ts",
         "file:src/renderer/components/RunTrendSparkline.tsx",
+        "file:src/renderer/components/TrialCalendarSheet.tsx",
         "file:src/renderer/copy/dailySeedCopy.ts",
         "file:src/renderer/copy/profileProgress.ts",
         "file:src/renderer/copy/runHistory.ts",
+        "file:src/renderer/copy/trialCalendarCopy.ts",
         "file:src/renderer/copy/trialsCopy.ts",
         "file:src/renderer/hooks/useCopyToClipboard.ts",
         "file:src/renderer/hooks/useViewportSize.ts",
@@ -39858,6 +39908,42 @@
       ]
     },
     {
+      "id": "file:src/renderer/components/TrialCalendarSheet.test.tsx",
+      "path": "src/renderer/components/TrialCalendarSheet.test.tsx",
+      "layer": "renderer",
+      "role": "test",
+      "lineCount": 146,
+      "imports": [
+        "file:src/renderer/components/TrialCalendarSheet.tsx",
+        "file:src/renderer/input/gamepadNavigation.ts",
+        "file:src/shared/contracts.ts",
+        "file:src/shared/trial-modifiers.ts"
+      ],
+      "exports": [],
+      "testedBy": []
+    },
+    {
+      "id": "file:src/renderer/components/TrialCalendarSheet.tsx",
+      "path": "src/renderer/components/TrialCalendarSheet.tsx",
+      "layer": "renderer",
+      "role": "production",
+      "lineCount": 191,
+      "imports": [
+        "file:src/renderer/components/OverlayModal.tsx",
+        "file:src/renderer/copy/trialCalendarCopy.ts",
+        "file:src/shared/contracts.ts",
+        "file:src/shared/trial-calendar.ts"
+      ],
+      "exports": [
+        "symbol:src/renderer/components/TrialCalendarSheet.tsx#default",
+        "symbol:src/renderer/components/TrialCalendarSheet.tsx#TrialCalendarSheet",
+        "symbol:src/renderer/components/TrialCalendarSheet.tsx#TrialCalendarTab"
+      ],
+      "testedBy": [
+        "file:src/renderer/components/TrialCalendarSheet.test.tsx"
+      ]
+    },
+    {
       "id": "file:src/renderer/components/TutorialHall.tsx",
       "path": "src/renderer/components/TutorialHall.tsx",
       "layer": "renderer",
@@ -41567,6 +41653,29 @@
       ]
     },
     {
+      "id": "file:src/renderer/copy/trialCalendarCopy.ts",
+      "path": "src/renderer/copy/trialCalendarCopy.ts",
+      "layer": "renderer",
+      "role": "production",
+      "lineCount": 122,
+      "imports": [
+        "file:src/renderer/copy/trialsCopy.ts",
+        "file:src/shared/contracts.ts",
+        "file:src/shared/daily-seed.ts",
+        "file:src/shared/i18n.ts",
+        "file:src/shared/trial-calendar.ts",
+        "file:src/shared/trial-modifiers.ts"
+      ],
+      "exports": [
+        "symbol:src/renderer/copy/trialCalendarCopy.ts#calendarDayLabel",
+        "symbol:src/renderer/copy/trialCalendarCopy.ts#calendarMonthLabel",
+        "symbol:src/renderer/copy/trialCalendarCopy.ts#calendarWeekdays",
+        "symbol:src/renderer/copy/trialCalendarCopy.ts#TRIAL_CALENDAR_COPY",
+        "symbol:src/renderer/copy/trialCalendarCopy.ts#trialClosesLabel"
+      ],
+      "testedBy": []
+    },
+    {
       "id": "file:src/renderer/copy/trialsCopy.ts",
       "path": "src/renderer/copy/trialsCopy.ts",
       "layer": "renderer",
@@ -42838,7 +42947,7 @@
       "path": "src/renderer/input/gamepadNavigation.ts",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 315,
+      "lineCount": 318,
       "imports": [
         "file:src/renderer/a11y/focusables.ts",
         "file:src/renderer/input/spatialFocus.ts",
@@ -42852,6 +42961,7 @@
         "symbol:src/renderer/input/gamepadNavigation.ts#navigableRect"
       ],
       "testedBy": [
+        "file:src/renderer/components/TrialCalendarSheet.test.tsx",
         "file:src/renderer/hooks/useEscapeLeaves.test.tsx",
         "file:src/renderer/hooks/useGamepadNavigation.test.tsx",
         "file:src/renderer/input/gamepadNavigation.test.ts",
@@ -43358,7 +43468,7 @@
       "path": "src/renderer/records/dailyBoard.test.ts",
       "layer": "renderer",
       "role": "test",
-      "lineCount": 73,
+      "lineCount": 98,
       "imports": [
         "file:src/renderer/records/dailyBoard.ts",
         "file:src/shared/contracts.ts"
@@ -43371,11 +43481,13 @@
       "path": "src/renderer/records/dailyBoard.ts",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 76,
+      "lineCount": 86,
       "imports": [
         "file:src/renderer/copy/screenCopy.ts",
+        "file:src/renderer/copy/trialCalendarCopy.ts",
         "file:src/renderer/copy/trialsCopy.ts",
-        "file:src/shared/contracts.ts"
+        "file:src/shared/contracts.ts",
+        "file:src/shared/trial-calendar.ts"
       ],
       "exports": [
         "symbol:src/renderer/records/dailyBoard.ts#dailyBoardDisplay",
@@ -48380,6 +48492,7 @@
         "file:src/renderer/components/tileResolvingSelection.test.ts",
         "file:src/renderer/components/tileShatter.test.ts",
         "file:src/renderer/components/tileTextures.test.ts",
+        "file:src/renderer/components/TrialCalendarSheet.test.tsx",
         "file:src/renderer/copy/colossusBeat.test.ts",
         "file:src/renderer/copy/oddCardBeat.test.ts",
         "file:src/renderer/desktop-client.test.ts",
@@ -48581,6 +48694,7 @@
         "file:src/shared/tile-trait-rules.test.ts",
         "file:src/shared/trait-charge-rules.test.ts",
         "file:src/shared/trait-opportunities.test.ts",
+        "file:src/shared/trial-calendar.test.ts",
         "file:src/shared/trial-modifiers.test.ts",
         "file:src/shared/turn-match-board-resolution-rules.test.ts",
         "file:src/shared/turn-match-scoring-summary-rules.test.ts",
@@ -48984,6 +49098,7 @@
         "file:src/renderer/store/runStartState.test.ts",
         "file:src/shared/achievement-variety-soak.test.ts",
         "file:src/shared/daily-seed.test.ts",
+        "file:src/shared/trial-calendar.test.ts",
         "file:src/shared/trial-modifiers.test.ts"
       ]
     },
@@ -59935,6 +60050,49 @@
       ]
     },
     {
+      "id": "file:src/shared/trial-calendar.test.ts",
+      "path": "src/shared/trial-calendar.test.ts",
+      "layer": "shared",
+      "role": "test",
+      "lineCount": 144,
+      "imports": [
+        "file:src/shared/contracts.ts",
+        "file:src/shared/daily-seed.ts",
+        "file:src/shared/trial-calendar.ts",
+        "file:src/shared/trial-modifiers.ts"
+      ],
+      "exports": [],
+      "testedBy": []
+    },
+    {
+      "id": "file:src/shared/trial-calendar.ts",
+      "path": "src/shared/trial-calendar.ts",
+      "layer": "shared",
+      "role": "production",
+      "lineCount": 190,
+      "imports": [
+        "file:src/shared/contracts.ts",
+        "file:src/shared/daily-seed.ts",
+        "file:src/shared/trial-modifiers.ts"
+      ],
+      "exports": [
+        "symbol:src/shared/trial-calendar.ts#buildDailyCalendar",
+        "symbol:src/shared/trial-calendar.ts#buildWeeklyCalendar",
+        "symbol:src/shared/trial-calendar.ts#DailyCalendar",
+        "symbol:src/shared/trial-calendar.ts#TrialCalendarCell",
+        "symbol:src/shared/trial-calendar.ts#TrialCalendarDay",
+        "symbol:src/shared/trial-calendar.ts#TrialCalendarMonth",
+        "symbol:src/shared/trial-calendar.ts#TrialCalendarWeek",
+        "symbol:src/shared/trial-calendar.ts#trialPeriodEndMs",
+        "symbol:src/shared/trial-calendar.ts#trialStanding",
+        "symbol:src/shared/trial-calendar.ts#TrialStanding",
+        "symbol:src/shared/trial-calendar.ts#WeeklyCalendar"
+      ],
+      "testedBy": [
+        "file:src/shared/trial-calendar.test.ts"
+      ]
+    },
+    {
       "id": "file:src/shared/trial-modifiers.test.ts",
       "path": "src/shared/trial-modifiers.test.ts",
       "layer": "shared",
@@ -59982,6 +60140,8 @@
         "symbol:src/shared/trial-modifiers.ts#withTrialModifiers"
       ],
       "testedBy": [
+        "file:src/renderer/components/TrialCalendarSheet.test.tsx",
+        "file:src/shared/trial-calendar.test.ts",
         "file:src/shared/trial-modifiers.test.ts"
       ]
     },
@@ -67505,15 +67665,15 @@
       "kind": "value",
       "file": "src/renderer/components/DailyBoard.tsx",
       "line": 30,
-      "endLine": 98
+      "endLine": 106
     },
     {
       "id": "symbol:src/renderer/components/DailyBoard.tsx#default",
       "name": "default",
       "kind": "ExportAssignment",
       "file": "src/renderer/components/DailyBoard.tsx",
-      "line": 100,
-      "endLine": 100
+      "line": 108,
+      "endLine": 108
     },
     {
       "id": "symbol:src/renderer/components/DescentMap.tsx#DescentMap",
@@ -69688,8 +69848,8 @@
       "name": "default",
       "kind": "ExportAssignment",
       "file": "src/renderer/components/ProfileScreen.tsx",
-      "line": 408,
-      "endLine": 408
+      "line": 441,
+      "endLine": 441
     },
     {
       "id": "symbol:src/renderer/components/realmAmbience.ts#pulseRealmEvent",
@@ -75540,6 +75700,30 @@
       "endLine": 46
     },
     {
+      "id": "symbol:src/renderer/components/TrialCalendarSheet.tsx#default",
+      "name": "default",
+      "kind": "ExportAssignment",
+      "file": "src/renderer/components/TrialCalendarSheet.tsx",
+      "line": 190,
+      "endLine": 190
+    },
+    {
+      "id": "symbol:src/renderer/components/TrialCalendarSheet.tsx#TrialCalendarSheet",
+      "name": "TrialCalendarSheet",
+      "kind": "value",
+      "file": "src/renderer/components/TrialCalendarSheet.tsx",
+      "line": 27,
+      "endLine": 188
+    },
+    {
+      "id": "symbol:src/renderer/components/TrialCalendarSheet.tsx#TrialCalendarTab",
+      "name": "TrialCalendarTab",
+      "kind": "type",
+      "file": "src/renderer/components/TrialCalendarSheet.tsx",
+      "line": 20,
+      "endLine": 20
+    },
+    {
       "id": "symbol:src/renderer/components/TutorialHall.tsx#default",
       "name": "default",
       "kind": "function",
@@ -77404,6 +77588,46 @@
       "endLine": 101
     },
     {
+      "id": "symbol:src/renderer/copy/trialCalendarCopy.ts#calendarDayLabel",
+      "name": "calendarDayLabel",
+      "kind": "value",
+      "file": "src/renderer/copy/trialCalendarCopy.ts",
+      "line": 30,
+      "endLine": 33
+    },
+    {
+      "id": "symbol:src/renderer/copy/trialCalendarCopy.ts#calendarMonthLabel",
+      "name": "calendarMonthLabel",
+      "kind": "value",
+      "file": "src/renderer/copy/trialCalendarCopy.ts",
+      "line": 36,
+      "endLine": 37
+    },
+    {
+      "id": "symbol:src/renderer/copy/trialCalendarCopy.ts#calendarWeekdays",
+      "name": "calendarWeekdays",
+      "kind": "value",
+      "file": "src/renderer/copy/trialCalendarCopy.ts",
+      "line": 40,
+      "endLine": 45
+    },
+    {
+      "id": "symbol:src/renderer/copy/trialCalendarCopy.ts#TRIAL_CALENDAR_COPY",
+      "name": "TRIAL_CALENDAR_COPY",
+      "kind": "value",
+      "file": "src/renderer/copy/trialCalendarCopy.ts",
+      "line": 70,
+      "endLine": 121
+    },
+    {
+      "id": "symbol:src/renderer/copy/trialCalendarCopy.ts#trialClosesLabel",
+      "name": "trialClosesLabel",
+      "kind": "value",
+      "file": "src/renderer/copy/trialCalendarCopy.ts",
+      "line": 48,
+      "endLine": 55
+    },
+    {
       "id": "symbol:src/renderer/copy/trialsCopy.ts#CHALLENGE_COPY",
       "name": "CHALLENGE_COPY",
       "kind": "value",
@@ -78408,8 +78632,8 @@
       "name": "applyGamepadAction",
       "kind": "value",
       "file": "src/renderer/input/gamepadNavigation.ts",
-      "line": 266,
-      "endLine": 314
+      "line": 269,
+      "endLine": 317
     },
     {
       "id": "symbol:src/renderer/input/gamepadNavigation.ts#GAMEPAD_ACTIVE_ATTRIBUTE",
@@ -79080,40 +79304,40 @@
       "name": "dailyBoardDisplay",
       "kind": "value",
       "file": "src/renderer/records/dailyBoard.ts",
-      "line": 66,
-      "endLine": 75
+      "line": 73,
+      "endLine": 85
     },
     {
       "id": "symbol:src/renderer/records/dailyBoard.ts#DailyBoardDisplay",
       "name": "DailyBoardDisplay",
       "kind": "interface",
       "file": "src/renderer/records/dailyBoard.ts",
-      "line": 45,
-      "endLine": 53
+      "line": 47,
+      "endLine": 59
     },
     {
       "id": "symbol:src/renderer/records/dailyBoard.ts#DailyBoardLine",
       "name": "DailyBoardLine",
       "kind": "interface",
       "file": "src/renderer/records/dailyBoard.ts",
-      "line": 35,
-      "endLine": 43
+      "line": 37,
+      "endLine": 45
     },
     {
       "id": "symbol:src/renderer/records/dailyBoard.ts#DailyBoardTab",
       "name": "DailyBoardTab",
       "kind": "type",
       "file": "src/renderer/records/dailyBoard.ts",
-      "line": 12,
-      "endLine": 12
+      "line": 14,
+      "endLine": 14
     },
     {
       "id": "symbol:src/renderer/records/dailyBoard.ts#readDailyBoard",
       "name": "readDailyBoard",
       "kind": "value",
       "file": "src/renderer/records/dailyBoard.ts",
-      "line": 18,
-      "endLine": 33
+      "line": 20,
+      "endLine": 35
     },
     {
       "id": "symbol:src/renderer/records/globalRecord.ts#fetchGlobalRecord",
@@ -106028,6 +106252,94 @@
       "endLine": 11
     },
     {
+      "id": "symbol:src/shared/trial-calendar.ts#buildDailyCalendar",
+      "name": "buildDailyCalendar",
+      "kind": "value",
+      "file": "src/shared/trial-calendar.ts",
+      "line": 101,
+      "endLine": 147
+    },
+    {
+      "id": "symbol:src/shared/trial-calendar.ts#buildWeeklyCalendar",
+      "name": "buildWeeklyCalendar",
+      "kind": "value",
+      "file": "src/shared/trial-calendar.ts",
+      "line": 168,
+      "endLine": 189
+    },
+    {
+      "id": "symbol:src/shared/trial-calendar.ts#DailyCalendar",
+      "name": "DailyCalendar",
+      "kind": "interface",
+      "file": "src/shared/trial-calendar.ts",
+      "line": 86,
+      "endLine": 96
+    },
+    {
+      "id": "symbol:src/shared/trial-calendar.ts#TrialCalendarCell",
+      "name": "TrialCalendarCell",
+      "kind": "interface",
+      "file": "src/shared/trial-calendar.ts",
+      "line": 67,
+      "endLine": 71
+    },
+    {
+      "id": "symbol:src/shared/trial-calendar.ts#TrialCalendarDay",
+      "name": "TrialCalendarDay",
+      "kind": "interface",
+      "file": "src/shared/trial-calendar.ts",
+      "line": 52,
+      "endLine": 64
+    },
+    {
+      "id": "symbol:src/shared/trial-calendar.ts#TrialCalendarMonth",
+      "name": "TrialCalendarMonth",
+      "kind": "interface",
+      "file": "src/shared/trial-calendar.ts",
+      "line": 73,
+      "endLine": 84
+    },
+    {
+      "id": "symbol:src/shared/trial-calendar.ts#TrialCalendarWeek",
+      "name": "TrialCalendarWeek",
+      "kind": "interface",
+      "file": "src/shared/trial-calendar.ts",
+      "line": 150,
+      "endLine": 158
+    },
+    {
+      "id": "symbol:src/shared/trial-calendar.ts#trialPeriodEndMs",
+      "name": "trialPeriodEndMs",
+      "kind": "value",
+      "file": "src/shared/trial-calendar.ts",
+      "line": 30,
+      "endLine": 41
+    },
+    {
+      "id": "symbol:src/shared/trial-calendar.ts#trialStanding",
+      "name": "trialStanding",
+      "kind": "value",
+      "file": "src/shared/trial-calendar.ts",
+      "line": 46,
+      "endLine": 49
+    },
+    {
+      "id": "symbol:src/shared/trial-calendar.ts#TrialStanding",
+      "name": "TrialStanding",
+      "kind": "type",
+      "file": "src/shared/trial-calendar.ts",
+      "line": 44,
+      "endLine": 44
+    },
+    {
+      "id": "symbol:src/shared/trial-calendar.ts#WeeklyCalendar",
+      "name": "WeeklyCalendar",
+      "kind": "interface",
+      "file": "src/shared/trial-calendar.ts",
+      "line": 160,
+      "endLine": 165
+    },
+    {
       "id": "symbol:src/shared/trial-modifiers.ts#DAILY_MODIFIER_POOL",
       "name": "DAILY_MODIFIER_POOL",
       "kind": "value",
@@ -127570,6 +127882,24 @@
       "kind": "exports"
     },
     {
+      "id": "exports:src/renderer/components/TrialCalendarSheet.tsx->symbol:src/renderer/components/TrialCalendarSheet.tsx#default",
+      "source": "file:src/renderer/components/TrialCalendarSheet.tsx",
+      "target": "symbol:src/renderer/components/TrialCalendarSheet.tsx#default",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/components/TrialCalendarSheet.tsx->symbol:src/renderer/components/TrialCalendarSheet.tsx#TrialCalendarSheet",
+      "source": "file:src/renderer/components/TrialCalendarSheet.tsx",
+      "target": "symbol:src/renderer/components/TrialCalendarSheet.tsx#TrialCalendarSheet",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/components/TrialCalendarSheet.tsx->symbol:src/renderer/components/TrialCalendarSheet.tsx#TrialCalendarTab",
+      "source": "file:src/renderer/components/TrialCalendarSheet.tsx",
+      "target": "symbol:src/renderer/components/TrialCalendarSheet.tsx#TrialCalendarTab",
+      "kind": "exports"
+    },
+    {
       "id": "exports:src/renderer/components/TutorialHall.tsx->symbol:src/renderer/components/TutorialHall.tsx#default",
       "source": "file:src/renderer/components/TutorialHall.tsx",
       "target": "symbol:src/renderer/components/TutorialHall.tsx#default",
@@ -128965,6 +129295,36 @@
       "id": "exports:src/renderer/copy/traitInteractionLaneMap.ts->symbol:src/renderer/copy/traitInteractionLaneMap.ts#traitInteractionLaneMapAttr",
       "source": "file:src/renderer/copy/traitInteractionLaneMap.ts",
       "target": "symbol:src/renderer/copy/traitInteractionLaneMap.ts#traitInteractionLaneMapAttr",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/copy/trialCalendarCopy.ts->symbol:src/renderer/copy/trialCalendarCopy.ts#calendarDayLabel",
+      "source": "file:src/renderer/copy/trialCalendarCopy.ts",
+      "target": "symbol:src/renderer/copy/trialCalendarCopy.ts#calendarDayLabel",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/copy/trialCalendarCopy.ts->symbol:src/renderer/copy/trialCalendarCopy.ts#calendarMonthLabel",
+      "source": "file:src/renderer/copy/trialCalendarCopy.ts",
+      "target": "symbol:src/renderer/copy/trialCalendarCopy.ts#calendarMonthLabel",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/copy/trialCalendarCopy.ts->symbol:src/renderer/copy/trialCalendarCopy.ts#calendarWeekdays",
+      "source": "file:src/renderer/copy/trialCalendarCopy.ts",
+      "target": "symbol:src/renderer/copy/trialCalendarCopy.ts#calendarWeekdays",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/copy/trialCalendarCopy.ts->symbol:src/renderer/copy/trialCalendarCopy.ts#TRIAL_CALENDAR_COPY",
+      "source": "file:src/renderer/copy/trialCalendarCopy.ts",
+      "target": "symbol:src/renderer/copy/trialCalendarCopy.ts#TRIAL_CALENDAR_COPY",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/copy/trialCalendarCopy.ts->symbol:src/renderer/copy/trialCalendarCopy.ts#trialClosesLabel",
+      "source": "file:src/renderer/copy/trialCalendarCopy.ts",
+      "target": "symbol:src/renderer/copy/trialCalendarCopy.ts#trialClosesLabel",
       "kind": "exports"
     },
     {
@@ -150436,6 +150796,72 @@
       "kind": "exports"
     },
     {
+      "id": "exports:src/shared/trial-calendar.ts->symbol:src/shared/trial-calendar.ts#buildDailyCalendar",
+      "source": "file:src/shared/trial-calendar.ts",
+      "target": "symbol:src/shared/trial-calendar.ts#buildDailyCalendar",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/trial-calendar.ts->symbol:src/shared/trial-calendar.ts#buildWeeklyCalendar",
+      "source": "file:src/shared/trial-calendar.ts",
+      "target": "symbol:src/shared/trial-calendar.ts#buildWeeklyCalendar",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/trial-calendar.ts->symbol:src/shared/trial-calendar.ts#DailyCalendar",
+      "source": "file:src/shared/trial-calendar.ts",
+      "target": "symbol:src/shared/trial-calendar.ts#DailyCalendar",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/trial-calendar.ts->symbol:src/shared/trial-calendar.ts#TrialCalendarCell",
+      "source": "file:src/shared/trial-calendar.ts",
+      "target": "symbol:src/shared/trial-calendar.ts#TrialCalendarCell",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/trial-calendar.ts->symbol:src/shared/trial-calendar.ts#TrialCalendarDay",
+      "source": "file:src/shared/trial-calendar.ts",
+      "target": "symbol:src/shared/trial-calendar.ts#TrialCalendarDay",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/trial-calendar.ts->symbol:src/shared/trial-calendar.ts#TrialCalendarMonth",
+      "source": "file:src/shared/trial-calendar.ts",
+      "target": "symbol:src/shared/trial-calendar.ts#TrialCalendarMonth",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/trial-calendar.ts->symbol:src/shared/trial-calendar.ts#TrialCalendarWeek",
+      "source": "file:src/shared/trial-calendar.ts",
+      "target": "symbol:src/shared/trial-calendar.ts#TrialCalendarWeek",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/trial-calendar.ts->symbol:src/shared/trial-calendar.ts#trialPeriodEndMs",
+      "source": "file:src/shared/trial-calendar.ts",
+      "target": "symbol:src/shared/trial-calendar.ts#trialPeriodEndMs",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/trial-calendar.ts->symbol:src/shared/trial-calendar.ts#trialStanding",
+      "source": "file:src/shared/trial-calendar.ts",
+      "target": "symbol:src/shared/trial-calendar.ts#trialStanding",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/trial-calendar.ts->symbol:src/shared/trial-calendar.ts#TrialStanding",
+      "source": "file:src/shared/trial-calendar.ts",
+      "target": "symbol:src/shared/trial-calendar.ts#TrialStanding",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/trial-calendar.ts->symbol:src/shared/trial-calendar.ts#WeeklyCalendar",
+      "source": "file:src/shared/trial-calendar.ts",
+      "target": "symbol:src/shared/trial-calendar.ts#WeeklyCalendar",
+      "kind": "exports"
+    },
+    {
       "id": "exports:src/shared/trial-modifiers.ts->symbol:src/shared/trial-modifiers.ts#DAILY_MODIFIER_POOL",
       "source": "file:src/shared/trial-modifiers.ts",
       "target": "symbol:src/shared/trial-modifiers.ts#DAILY_MODIFIER_POOL",
@@ -166195,6 +166621,12 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/renderer/components/ProfileScreen.tsx->src/renderer/components/TrialCalendarSheet.tsx",
+      "source": "file:src/renderer/components/ProfileScreen.tsx",
+      "target": "file:src/renderer/components/TrialCalendarSheet.tsx",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/renderer/components/ProfileScreen.tsx->src/renderer/copy/dailySeedCopy.ts",
       "source": "file:src/renderer/components/ProfileScreen.tsx",
       "target": "file:src/renderer/copy/dailySeedCopy.ts",
@@ -166210,6 +166642,12 @@
       "id": "imports:src/renderer/components/ProfileScreen.tsx->src/renderer/copy/runHistory.ts",
       "source": "file:src/renderer/components/ProfileScreen.tsx",
       "target": "file:src/renderer/copy/runHistory.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/ProfileScreen.tsx->src/renderer/copy/trialCalendarCopy.ts",
+      "source": "file:src/renderer/components/ProfileScreen.tsx",
+      "target": "file:src/renderer/copy/trialCalendarCopy.ts",
       "kind": "imports"
     },
     {
@@ -172057,6 +172495,54 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/renderer/components/TrialCalendarSheet.test.tsx->src/renderer/components/TrialCalendarSheet.tsx",
+      "source": "file:src/renderer/components/TrialCalendarSheet.test.tsx",
+      "target": "file:src/renderer/components/TrialCalendarSheet.tsx",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/TrialCalendarSheet.test.tsx->src/renderer/input/gamepadNavigation.ts",
+      "source": "file:src/renderer/components/TrialCalendarSheet.test.tsx",
+      "target": "file:src/renderer/input/gamepadNavigation.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/TrialCalendarSheet.test.tsx->src/shared/contracts.ts",
+      "source": "file:src/renderer/components/TrialCalendarSheet.test.tsx",
+      "target": "file:src/shared/contracts.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/TrialCalendarSheet.test.tsx->src/shared/trial-modifiers.ts",
+      "source": "file:src/renderer/components/TrialCalendarSheet.test.tsx",
+      "target": "file:src/shared/trial-modifiers.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/TrialCalendarSheet.tsx->src/renderer/components/OverlayModal.tsx",
+      "source": "file:src/renderer/components/TrialCalendarSheet.tsx",
+      "target": "file:src/renderer/components/OverlayModal.tsx",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/TrialCalendarSheet.tsx->src/renderer/copy/trialCalendarCopy.ts",
+      "source": "file:src/renderer/components/TrialCalendarSheet.tsx",
+      "target": "file:src/renderer/copy/trialCalendarCopy.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/TrialCalendarSheet.tsx->src/shared/contracts.ts",
+      "source": "file:src/renderer/components/TrialCalendarSheet.tsx",
+      "target": "file:src/shared/contracts.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/TrialCalendarSheet.tsx->src/shared/trial-calendar.ts",
+      "source": "file:src/renderer/components/TrialCalendarSheet.tsx",
+      "target": "file:src/shared/trial-calendar.ts",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/renderer/components/TutorialHall.tsx->src/renderer/components/ScreenCalloutQueue.tsx",
       "source": "file:src/renderer/components/TutorialHall.tsx",
       "target": "file:src/renderer/components/ScreenCalloutQueue.tsx",
@@ -173347,6 +173833,42 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/renderer/copy/trialCalendarCopy.ts->src/renderer/copy/trialsCopy.ts",
+      "source": "file:src/renderer/copy/trialCalendarCopy.ts",
+      "target": "file:src/renderer/copy/trialsCopy.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/copy/trialCalendarCopy.ts->src/shared/contracts.ts",
+      "source": "file:src/renderer/copy/trialCalendarCopy.ts",
+      "target": "file:src/shared/contracts.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/copy/trialCalendarCopy.ts->src/shared/daily-seed.ts",
+      "source": "file:src/renderer/copy/trialCalendarCopy.ts",
+      "target": "file:src/shared/daily-seed.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/copy/trialCalendarCopy.ts->src/shared/i18n.ts",
+      "source": "file:src/renderer/copy/trialCalendarCopy.ts",
+      "target": "file:src/shared/i18n.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/copy/trialCalendarCopy.ts->src/shared/trial-calendar.ts",
+      "source": "file:src/renderer/copy/trialCalendarCopy.ts",
+      "target": "file:src/shared/trial-calendar.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/copy/trialCalendarCopy.ts->src/shared/trial-modifiers.ts",
+      "source": "file:src/renderer/copy/trialCalendarCopy.ts",
+      "target": "file:src/shared/trial-modifiers.ts",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/renderer/copy/trialsCopy.ts->src/renderer/copy/dailySeedCopy.ts",
       "source": "file:src/renderer/copy/trialsCopy.ts",
       "target": "file:src/renderer/copy/dailySeedCopy.ts",
@@ -174523,6 +175045,12 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/renderer/records/dailyBoard.ts->src/renderer/copy/trialCalendarCopy.ts",
+      "source": "file:src/renderer/records/dailyBoard.ts",
+      "target": "file:src/renderer/copy/trialCalendarCopy.ts",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/renderer/records/dailyBoard.ts->src/renderer/copy/trialsCopy.ts",
       "source": "file:src/renderer/records/dailyBoard.ts",
       "target": "file:src/renderer/copy/trialsCopy.ts",
@@ -174532,6 +175060,12 @@
       "id": "imports:src/renderer/records/dailyBoard.ts->src/shared/contracts.ts",
       "source": "file:src/renderer/records/dailyBoard.ts",
       "target": "file:src/shared/contracts.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/records/dailyBoard.ts->src/shared/trial-calendar.ts",
+      "source": "file:src/renderer/records/dailyBoard.ts",
+      "target": "file:src/shared/trial-calendar.ts",
       "kind": "imports"
     },
     {
@@ -193849,6 +194383,48 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/shared/trial-calendar.test.ts->src/shared/contracts.ts",
+      "source": "file:src/shared/trial-calendar.test.ts",
+      "target": "file:src/shared/contracts.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/trial-calendar.test.ts->src/shared/daily-seed.ts",
+      "source": "file:src/shared/trial-calendar.test.ts",
+      "target": "file:src/shared/daily-seed.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/trial-calendar.test.ts->src/shared/trial-calendar.ts",
+      "source": "file:src/shared/trial-calendar.test.ts",
+      "target": "file:src/shared/trial-calendar.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/trial-calendar.test.ts->src/shared/trial-modifiers.ts",
+      "source": "file:src/shared/trial-calendar.test.ts",
+      "target": "file:src/shared/trial-modifiers.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/trial-calendar.ts->src/shared/contracts.ts",
+      "source": "file:src/shared/trial-calendar.ts",
+      "target": "file:src/shared/contracts.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/trial-calendar.ts->src/shared/daily-seed.ts",
+      "source": "file:src/shared/trial-calendar.ts",
+      "target": "file:src/shared/daily-seed.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/trial-calendar.ts->src/shared/trial-modifiers.ts",
+      "source": "file:src/shared/trial-calendar.ts",
+      "target": "file:src/shared/trial-modifiers.ts",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/shared/trial-modifiers.test.ts->src/shared/contracts.ts",
       "source": "file:src/shared/trial-modifiers.test.ts",
       "target": "file:src/shared/contracts.ts",
@@ -203005,6 +203581,12 @@
       "kind": "tested_by"
     },
     {
+      "id": "tested_by:src/renderer/components/TrialCalendarSheet.tsx->file:src/renderer/components/TrialCalendarSheet.test.tsx",
+      "source": "file:src/renderer/components/TrialCalendarSheet.tsx",
+      "target": "file:src/renderer/components/TrialCalendarSheet.test.tsx",
+      "kind": "tested_by"
+    },
+    {
       "id": "tested_by:src/renderer/components/TutorialHall.tsx->file:src/renderer/App.test.tsx",
       "source": "file:src/renderer/components/TutorialHall.tsx",
       "target": "file:src/renderer/App.test.tsx",
@@ -203542,6 +204124,12 @@
       "id": "tested_by:src/renderer/input/carveSwipe.ts->file:src/renderer/input/carveSwipe.test.ts",
       "source": "file:src/renderer/input/carveSwipe.ts",
       "target": "file:src/renderer/input/carveSwipe.test.ts",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:src/renderer/input/gamepadNavigation.ts->file:src/renderer/components/TrialCalendarSheet.test.tsx",
+      "source": "file:src/renderer/input/gamepadNavigation.ts",
+      "target": "file:src/renderer/components/TrialCalendarSheet.test.tsx",
       "kind": "tested_by"
     },
     {
@@ -205699,6 +206287,12 @@
       "kind": "tested_by"
     },
     {
+      "id": "tested_by:src/shared/contracts.ts->file:src/renderer/components/TrialCalendarSheet.test.tsx",
+      "source": "file:src/shared/contracts.ts",
+      "target": "file:src/renderer/components/TrialCalendarSheet.test.tsx",
+      "kind": "tested_by"
+    },
+    {
       "id": "tested_by:src/shared/contracts.ts->file:src/renderer/copy/colossusBeat.test.ts",
       "source": "file:src/shared/contracts.ts",
       "target": "file:src/renderer/copy/colossusBeat.test.ts",
@@ -206905,6 +207499,12 @@
       "kind": "tested_by"
     },
     {
+      "id": "tested_by:src/shared/contracts.ts->file:src/shared/trial-calendar.test.ts",
+      "source": "file:src/shared/contracts.ts",
+      "target": "file:src/shared/trial-calendar.test.ts",
+      "kind": "tested_by"
+    },
+    {
       "id": "tested_by:src/shared/contracts.ts->file:src/shared/trial-modifiers.test.ts",
       "source": "file:src/shared/contracts.ts",
       "target": "file:src/shared/trial-modifiers.test.ts",
@@ -207064,6 +207664,12 @@
       "id": "tested_by:src/shared/daily-seed.ts->file:src/shared/daily-seed.test.ts",
       "source": "file:src/shared/daily-seed.ts",
       "target": "file:src/shared/daily-seed.test.ts",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:src/shared/daily-seed.ts->file:src/shared/trial-calendar.test.ts",
+      "source": "file:src/shared/daily-seed.ts",
+      "target": "file:src/shared/trial-calendar.test.ts",
       "kind": "tested_by"
     },
     {
@@ -213322,6 +213928,24 @@
       "id": "tested_by:src/shared/trait-sighting.ts->file:src/shared/trait-charge-rules.test.ts",
       "source": "file:src/shared/trait-sighting.ts",
       "target": "file:src/shared/trait-charge-rules.test.ts",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:src/shared/trial-calendar.ts->file:src/shared/trial-calendar.test.ts",
+      "source": "file:src/shared/trial-calendar.ts",
+      "target": "file:src/shared/trial-calendar.test.ts",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:src/shared/trial-modifiers.ts->file:src/renderer/components/TrialCalendarSheet.test.tsx",
+      "source": "file:src/shared/trial-modifiers.ts",
+      "target": "file:src/renderer/components/TrialCalendarSheet.test.tsx",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:src/shared/trial-modifiers.ts->file:src/shared/trial-calendar.test.ts",
+      "source": "file:src/shared/trial-modifiers.ts",
+      "target": "file:src/shared/trial-calendar.test.ts",
       "kind": "tested_by"
     },
     {
