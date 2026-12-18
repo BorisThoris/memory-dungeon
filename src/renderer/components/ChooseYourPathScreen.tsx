@@ -498,7 +498,8 @@ const ChooseYourPathScreen = (): ReactElement => {
                 {todayPlayed ? DAILY_SEED_COPY.again() : DAILY_SEED_COPY.start()}
             </button>
             <span className={styles.entryDescription}>
-                {DAILY_SEED_COPY.blurb()}
+                {/* The blurb on its own, so a page too small for it keeps the day's modifier. */}
+                <span className={styles.blurb}>{DAILY_SEED_COPY.blurb()}</span>
                 {/* The day's modifier (`trial-modifiers.ts`), from 2026-12-19 UTC. */}
                 {todayModifiers.length > 0 ? (
                     <span className={styles.trialModifiers} data-testid="choose-path-daily-seed-modifier"> {dailyModifierNote(trialModifiersLine(todayModifiers))}</span>
@@ -597,138 +598,141 @@ const ChooseYourPathScreen = (): ReactElement => {
 
                         {launchMode ? renderLaunch(launchMode) : null}
 
-                        {renderDailySeed(dailyEntryIndex)}
-                        {renderWeeklyTrial(dailyEntryIndex + 1)}
-                        {renderChallenges(dailyEntryIndex + 2)}
+                        {/* Entries II on, in one box: sideways on a phone they are the spread's second column. */}
+                        <div className={styles.ladder}>
+                            {renderDailySeed(dailyEntryIndex)}
+                            {renderWeeklyTrial(dailyEntryIndex + 1)}
+                            {renderChallenges(dailyEntryIndex + 2)}
 
-                        {browseOpen ? (
-                            <section
-                                aria-label={tr.s("Browse modes")}
-                                className={styles.browse}
-                                data-testid="choose-path-more-modes"
-                                id="choose-path-more-modes"
-                            >
-                                {hasLibrary ? (
-                                    <>
-                                        <div className={styles.browseHead}>
-                                            <label className={styles.search}>
-                                                <span className={styles.srOnly}>{tr.s("Filter modes")}</span>
-                                                <input
-                                                    autoComplete="off"
-                                                    id="choose-path-mode-filter"
-                                                    onChange={(event) => setQuery(event.target.value)}
-                                                    onClick={(event) => openSteamKeyboard(event.currentTarget)}
-                                                    placeholder={tr.s("Search modes")}
-                                                    type="search"
-                                                    value={query}
-                                                />
-                                            </label>
-                                            <p
-                                                aria-live="polite"
-                                                className={styles.browseCount}
-                                                data-testid="choose-path-mode-count"
+                            {browseOpen ? (
+                                <section
+                                    aria-label={tr.s("Browse modes")}
+                                    className={styles.browse}
+                                    data-testid="choose-path-more-modes"
+                                    id="choose-path-more-modes"
+                                >
+                                    {hasLibrary ? (
+                                        <>
+                                            <div className={styles.browseHead}>
+                                                <label className={styles.search}>
+                                                    <span className={styles.srOnly}>{tr.s("Filter modes")}</span>
+                                                    <input
+                                                        autoComplete="off"
+                                                        id="choose-path-mode-filter"
+                                                        onChange={(event) => setQuery(event.target.value)}
+                                                        onClick={(event) => openSteamKeyboard(event.currentTarget)}
+                                                        placeholder={tr.s("Search modes")}
+                                                        type="search"
+                                                        value={query}
+                                                    />
+                                                </label>
+                                                <p
+                                                    aria-live="polite"
+                                                    className={styles.browseCount}
+                                                    data-testid="choose-path-mode-count"
+                                                >
+                                                    {CHOOSE_YOUR_PATH_COPY.modeCount(visibleModes.length, browseModes.length)}
+                                                </p>
+                                            </div>
+                                            <div
+                                                aria-label={CHOOSE_YOUR_PATH_COPY.groupFilterLabel}
+                                                className={styles.groupChips}
+                                                data-testid="choose-path-group-filter"
+                                                role="group"
                                             >
-                                                {CHOOSE_YOUR_PATH_COPY.modeCount(visibleModes.length, browseModes.length)}
-                                            </p>
-                                        </div>
-                                        <div
-                                            aria-label={CHOOSE_YOUR_PATH_COPY.groupFilterLabel}
-                                            className={styles.groupChips}
-                                            data-testid="choose-path-group-filter"
-                                            role="group"
-                                        >
-                                            <button
-                                                aria-pressed={group === null}
-                                                className={`${styles.chip} ${group === null ? styles.chipOn : ''}`.trim()}
-                                                onClick={() => {
-                                                    playClick();
-                                                    setGroup(null);
-                                                }}
-                                                type="button"
-                                            >
-                                                {CHOOSE_YOUR_PATH_COPY.groupFilterAll}
-                                                <span className={styles.chipCount}>{browseModes.length}</span>
-                                            </button>
-                                            {RUN_MODE_GROUP_ORDER.filter((name) => (groupCounts.get(name) ?? 0) > 0).map((name) => (
                                                 <button
-                                                    aria-pressed={group === name}
-                                                    className={`${styles.chip} ${group === name ? styles.chipOn : ''}`.trim()}
-                                                    key={name}
+                                                    aria-pressed={group === null}
+                                                    className={`${styles.chip} ${group === null ? styles.chipOn : ''}`.trim()}
                                                     onClick={() => {
                                                         playClick();
-                                                        setGroup(group === name ? null : name);
+                                                        setGroup(null);
                                                     }}
                                                     type="button"
                                                 >
-                                                    {RUN_MODE_GROUP_LABEL[name]}
-                                                    <span className={styles.chipCount}>{groupCounts.get(name)}</span>
+                                                    {CHOOSE_YOUR_PATH_COPY.groupFilterAll}
+                                                    <span className={styles.chipCount}>{browseModes.length}</span>
                                                 </button>
+                                                {RUN_MODE_GROUP_ORDER.filter((name) => (groupCounts.get(name) ?? 0) > 0).map((name) => (
+                                                    <button
+                                                        aria-pressed={group === name}
+                                                        className={`${styles.chip} ${group === name ? styles.chipOn : ''}`.trim()}
+                                                        key={name}
+                                                        onClick={() => {
+                                                            playClick();
+                                                            setGroup(group === name ? null : name);
+                                                        }}
+                                                        type="button"
+                                                    >
+                                                        {RUN_MODE_GROUP_LABEL[name]}
+                                                        <span className={styles.chipCount}>{groupCounts.get(name)}</span>
+                                                    </button>
+                                                ))}
+                                            </div>
+                                        </>
+                                    ) : null}
+
+                                    {visibleModes.length > 0 ? (
+                                        <div aria-label={tr.s("Modes")} className={styles.entries} data-testid="choose-path-mode-grid" role="list">
+                                            {visibleModes.map((def, index) => (
+                                                <div key={def.id} role="listitem">
+                                                    {renderEntry(def, libraryStart + index)}
+                                                </div>
                                             ))}
                                         </div>
-                                    </>
-                                ) : null}
-
-                                {visibleModes.length > 0 ? (
-                                    <div aria-label={tr.s("Modes")} className={styles.entries} data-testid="choose-path-mode-grid" role="list">
-                                        {visibleModes.map((def, index) => (
-                                            <div key={def.id} role="listitem">
-                                                {renderEntry(def, libraryStart + index)}
-                                            </div>
-                                        ))}
-                                    </div>
-                                ) : (
-                                    <p className={styles.empty} data-testid="choose-path-mode-grid">
-                                        {CHOOSE_YOUR_PATH_COPY.noSearchResults}
-                                    </p>
-                                )}
-
-                                {/* The last entry: a run someone else played, pasted in. */}
-                                <form
-                                    className={styles.sharedRun}
-                                    data-testid="choose-path-shared-run"
-                                    onSubmit={(event) => {
-                                        event.preventDefault();
-                                        playClick();
-                                        if (!parseRunShareKey(sharedKeyText)) {
-                                            setSharedKeyRejected(true);
-                                            return;
-                                        }
-                                        setSharedKeyRejected(false);
-                                        startSharedRun(sharedKeyText);
-                                    }}
-                                >
-                                    <span className={styles.numeral} translate="no">{numeral(sharedEntryIndex)}</span>
-                                    <span className={styles.entryTitle}>{CHOOSE_YOUR_PATH_COPY.sharedRunLabel}</span>
-                                    <label className={styles.sharedRunField}>
-                                        <span className={styles.srOnly}>{CHOOSE_YOUR_PATH_COPY.sharedRunLabel}</span>
-                                        <input
-                                            autoComplete="off"
-                                            data-testid="choose-path-shared-run-key"
-                                            onClick={(event) => openSteamKeyboard(event.currentTarget)}
-                                            onChange={(event) => {
-                                                setSharedKeyText(event.target.value);
-                                                setSharedKeyRejected(false);
-                                            }}
-                                            placeholder={CHOOSE_YOUR_PATH_COPY.sharedRunPlaceholder}
-                                            type="text"
-                                            value={sharedKeyText}
-                                        />
-                                    </label>
-                                    <button
-                                        className={`${styles.word} ${styles.wordSmall}`}
-                                        disabled={sharedKeyText.trim() === ''}
-                                        type="submit"
-                                    >
-                                        {CHOOSE_YOUR_PATH_COPY.sharedRunPlay}
-                                    </button>
-                                    {sharedKeyRejected ? (
-                                        <p className={styles.sharedRunError} data-testid="choose-path-shared-run-error" role="alert">
-                                            {CHOOSE_YOUR_PATH_COPY.sharedRunUnreadable}
+                                    ) : (
+                                        <p className={styles.empty} data-testid="choose-path-mode-grid">
+                                            {CHOOSE_YOUR_PATH_COPY.noSearchResults}
                                         </p>
-                                    ) : null}
-                                </form>
-                            </section>
-                        ) : null}
+                                    )}
+
+                                    {/* The last entry: a run someone else played, pasted in. */}
+                                    <form
+                                        className={styles.sharedRun}
+                                        data-testid="choose-path-shared-run"
+                                        onSubmit={(event) => {
+                                            event.preventDefault();
+                                            playClick();
+                                            if (!parseRunShareKey(sharedKeyText)) {
+                                                setSharedKeyRejected(true);
+                                                return;
+                                            }
+                                            setSharedKeyRejected(false);
+                                            startSharedRun(sharedKeyText);
+                                        }}
+                                    >
+                                        <span className={styles.numeral} translate="no">{numeral(sharedEntryIndex)}</span>
+                                        <span className={styles.entryTitle}>{CHOOSE_YOUR_PATH_COPY.sharedRunLabel}</span>
+                                        <label className={styles.sharedRunField}>
+                                            <span className={styles.srOnly}>{CHOOSE_YOUR_PATH_COPY.sharedRunLabel}</span>
+                                            <input
+                                                autoComplete="off"
+                                                data-testid="choose-path-shared-run-key"
+                                                onClick={(event) => openSteamKeyboard(event.currentTarget)}
+                                                onChange={(event) => {
+                                                    setSharedKeyText(event.target.value);
+                                                    setSharedKeyRejected(false);
+                                                }}
+                                                placeholder={CHOOSE_YOUR_PATH_COPY.sharedRunPlaceholder}
+                                                type="text"
+                                                value={sharedKeyText}
+                                            />
+                                        </label>
+                                        <button
+                                            className={`${styles.word} ${styles.wordSmall}`}
+                                            disabled={sharedKeyText.trim() === ''}
+                                            type="submit"
+                                        >
+                                            {CHOOSE_YOUR_PATH_COPY.sharedRunPlay}
+                                        </button>
+                                        {sharedKeyRejected ? (
+                                            <p className={styles.sharedRunError} data-testid="choose-path-shared-run-error" role="alert">
+                                                {CHOOSE_YOUR_PATH_COPY.sharedRunUnreadable}
+                                            </p>
+                                        ) : null}
+                                    </form>
+                                </section>
+                            ) : null}
+                        </div>
                     </main>
                 </div>
 
