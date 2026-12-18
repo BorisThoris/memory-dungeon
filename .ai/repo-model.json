@@ -6123,8 +6123,8 @@
     {
       "path": "scripts/i18n/sources.json",
       "category": "script",
-      "bytes": 279279,
-      "sha256": "b534c65823944a3367b3e2ed35fb0948af3aaee1ea8ca9f97abad8f6a51e184b"
+      "bytes": 281033,
+      "sha256": "cbdf7f6b43b9b7641ce6058f3a465a530ff6915fc51e15e0a91c57aaf6f2466a"
     },
     {
       "path": "scripts/mechanic-accountability.ts",
@@ -6987,8 +6987,8 @@
     {
       "path": "src/locales/de.json",
       "category": "source",
-      "bytes": 445826,
-      "sha256": "4fa726b7965e9cba592bcacc30444faefbd8d454fd259f484805d2f07634197a"
+      "bytes": 447761,
+      "sha256": "62b7563db44e1a2e7306f15adc30b43e8dd67b7260885df2fbb031be8d4b1525"
     },
     {
       "path": "src/locales/en.json",
@@ -6999,32 +6999,32 @@
     {
       "path": "src/locales/es.json",
       "category": "source",
-      "bytes": 447706,
-      "sha256": "e790606463b4a61ef7e3dfdc494671231097ff099514e1e0b390823203d35082"
+      "bytes": 449714,
+      "sha256": "bf8d3363fbdf06465fc570fd10c29f732d6d42ee6049470979319bc3be069e51"
     },
     {
       "path": "src/locales/fr.json",
       "category": "source",
-      "bytes": 457613,
-      "sha256": "295c56caa41545f1b0b9e046777bfc4d2a6be17b4c881a266f494445d711b29d"
+      "bytes": 459734,
+      "sha256": "087afd500e04a981960acd18952536eac29453dde560165bae873ac4b1992ebb"
     },
     {
       "path": "src/locales/pt-BR.json",
       "category": "source",
-      "bytes": 445763,
-      "sha256": "e1262dbeaa24e54648808ba9f598ed1d268b662ec36257644b224d57daadc34c"
+      "bytes": 447794,
+      "sha256": "dc46c3d913096a51335acba1d3ec2e79d947581d2ec75a4dc0104c747e582534"
     },
     {
       "path": "src/locales/ru.json",
       "category": "source",
-      "bytes": 592589,
-      "sha256": "aa9be1ad06a544ae3f18c89ffcce22759e6107e1c93cdb959c6d8b33e7924f46"
+      "bytes": 595368,
+      "sha256": "8b565d2944094b663cbdbde55085f60453746d3443a5bad1b29e17c046c029a4"
     },
     {
       "path": "src/locales/zh-Hans.json",
       "category": "source",
-      "bytes": 408448,
-      "sha256": "b54d16fc4400a37622d036ff7abe6d145d52cb18ad363df9e08424366a25a7fa"
+      "bytes": 410096,
+      "sha256": "cd15c344db3124a0e0a54d7f05d0a3cb493526e46d26cc2d03bddab3949f070e"
     },
     {
       "path": "src/main/app-protocol.test.ts",
@@ -8205,8 +8205,8 @@
     {
       "path": "src/mechanics/seeded_trials/mechanic.ts",
       "category": "source",
-      "bytes": 3378,
-      "sha256": "edbc11f71585644391b9fbad0bac5967244aa3b253e48fa187f362fc58fc2728"
+      "bytes": 3614,
+      "sha256": "bf5308b1bc1f103d38ba9b5c4aef3ec413f1cca13d4569648e5b9309eb4599b1"
     },
     {
       "path": "src/mechanics/seeded_trials/soak.ts",
@@ -28389,7 +28389,7 @@
       "path": "src/mechanics/seeded_trials/mechanic.ts",
       "layer": "other",
       "role": "production",
-      "lineCount": 51,
+      "lineCount": 57,
       "imports": [
         "file:src/mechanics/define.ts"
       ],
@@ -63121,7 +63121,7 @@
       "kind": "ExportAssignment",
       "file": "src/mechanics/seeded_trials/mechanic.ts",
       "line": 10,
-      "endLine": 50
+      "endLine": 56
     },
     {
       "id": "symbol:src/mechanics/seeded_trials/soak.ts#invariants",
