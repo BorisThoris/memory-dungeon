@@ -123,6 +123,7 @@
     "lab:mcp": "tsx scripts/game-lab-mcp.ts",
     "sim:curve": "tsx scripts/sim-difficulty-curve.ts",
     "sim:survival": "tsx scripts/sim-survival.ts",
+    "sim:trials": "tsx scripts/sim-trials.ts",
     "sim:goldilocks": "tsx scripts/sim-goldilocks.ts",
     "sim:memory-survival": "tsx scripts/sim-memory-survival.ts",
     "sim:deep-census": "tsx scripts/sim-deep-census.ts",

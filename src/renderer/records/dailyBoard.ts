@@ -1,5 +1,5 @@
 import type { DesktopApi, SteamDailyBoardView, SteamLeaderboardRow } from '../../shared/contracts';
-import { DAILY_SEED_COPY } from '../copy/dailySeedCopy';
+import { trialCopyFor } from '../copy/trialsCopy';
 import { STEAM_LEADERBOARD_COPY as STEAM } from '../copy/screenCopy';
 
 /**
@@ -64,6 +64,7 @@ const lineOf = (row: SteamLeaderboardRow): DailyBoardLine => ({
 });
 
 export const dailyBoardDisplay = (view: SteamDailyBoardView, tab: DailyBoardTab): DailyBoardDisplay => {
+    const DAILY_SEED_COPY = trialCopyFor(view.dateKey);
     const rows = tab === 'world' ? view.world : view.friends;
     const lines = rows.map(lineOf);
     const ownShown = rows.some((row) => row.isPlayer);

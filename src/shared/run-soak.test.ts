@@ -7,6 +7,7 @@ import { relicBanCap } from './relic-ban-rules';
 import { GAME_RULES_VERSION } from './contracts';
 import { censusTimeout } from '../test/censusTimeout';
 import { playTestHallStep, testHallRoom } from './test-hall-rooms';
+import { soakChallenges, soakWeeklyTrials } from './seeded-trials-soak';
 
 const SOAK_SEEDS = Number(process.env.RUN_SOAK_SEEDS ?? 12);
 
@@ -26,6 +27,15 @@ describe('the run soak', () => {
             expect(reports.reduce((sum, report) => sum + report.floorsCleared, 0)).toBeGreaterThan(SOAK_SEEDS);
         });
     }
+
+    it('plays every challenge and eight weeks of trials clean, each run under its own setup (seeded trials)', () => {
+        const trials = [...soakWeeklyTrials('2026W51', 8), ...soakChallenges()];
+        const reports = trials.map((trial, index) => soakRun({ seed: 7_001 + index * 104_729, player: SOAK_PLAYERS.average, playerName: 'trial', maxFloors: 12, trial }));
+        expect(reports.flatMap((report) => report.violations)).toEqual([]);
+        // Not vacuous: every run named its trial and played floors under it.
+        expect(reports.map((report) => report.trial)).toEqual(trials.map((trial) => trial.label));
+        expect(reports.every((report) => report.floorsCleared > 0)).toBe(true);
+    }, censusTimeout(300_000));
 
     it('plays the banning player with a full legal list on every run, through stops, and never meets a banned relic', () => {
         const reports = Array.from({ length: 8 }, (_unused, index) => soakRun({ seed: 7_001 + index * 104_729, player: SOAK_PLAYERS.banning, playerName: 'banning' }));

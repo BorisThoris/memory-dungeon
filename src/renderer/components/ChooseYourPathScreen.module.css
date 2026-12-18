@@ -740,6 +740,80 @@
     }
 }
 
+/* ---- entries III and IV: the weekly trial and the challenges (`daily-seed.ts`, `authored-challenges.ts`) ---- */
+.trialModifiers {
+    color: var(--margin-gold);
+}
+
+/* The week's modifiers as a row of named marks under the title, wrapping on a phone. */
+.trialModifierList {
+    grid-column: 2 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.2rem 0.9rem;
+    margin: 0.25rem 0 0;
+    padding: 0;
+    list-style: none;
+    color: var(--margin-gold);
+    font-size: 0.85rem;
+    letter-spacing: 0.04em;
+}
+
+.trialModifierList li::before {
+    content: '\25C6\00a0';
+    font-size: 0.7em;
+    opacity: 0.8;
+}
+
+.challengeList {
+    display: grid;
+    gap: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.challengeRow {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: 0.3rem 0.8rem;
+    padding: 0.55rem 0.15rem;
+    border-bottom: 1px solid var(--margin-hairline);
+}
+
+.challengeText {
+    display: grid;
+    gap: 0.1rem;
+    min-width: 0;
+}
+
+.challengeText span {
+    font-size: 0.9rem;
+}
+
+.challengeText em {
+    font-size: 0.78rem;
+    opacity: 0.8;
+}
+
+.challengeDone {
+    color: var(--margin-gold);
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+@media (max-width: 560px) {
+    .challengeRow {
+        grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    .challengeDone {
+        grid-column: 1;
+    }
+}
+
 /* ---- the last entry: a shared run --------------------------------------------------- */
 .sharedRun {
     display: grid;

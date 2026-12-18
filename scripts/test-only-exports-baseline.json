@@ -55,7 +55,6 @@
         "src/shared/challenge-progression.ts getChallengeModeMotivationSummary",
         "src/shared/combo-heat-perks.ts nextComboHeatPerkAt",
         "src/shared/content-security-policy.ts policyAllowsDevServer",
-        "src/shared/cosmetics.ts getOwnedCosmeticIds",
         "src/shared/desktop-api-boundary.ts normalizeUnknownDisplayMode",
         "src/shared/findables.ts getFindableRows",
         "src/shared/floor-mutator-schedule.ts getFloorArchetypeProgressionReport",

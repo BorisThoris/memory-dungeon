@@ -3,13 +3,13 @@
   "generator": "scripts/ai-repo-model.mjs",
   "repository": {
     "name": "memory-dungeon",
-    "trackedFileCount": 4169,
-    "codeFileCount": 1751,
-    "exportedSymbolCount": 5743,
+    "trackedFileCount": 4183,
+    "codeFileCount": 1762,
+    "exportedSymbolCount": 5803,
     "contentItemCount": 16,
-    "mechanicCount": 118,
-    "stateFieldCount": 189,
-    "relationshipCount": 16601
+    "mechanicCount": 120,
+    "stateFieldCount": 193,
+    "relationshipCount": 16779
   },
   "inventory": [
     {
@@ -843,8 +843,8 @@
     {
       "path": "docs/gameplay/GAMEPLAY_MECHANICS_CATALOG.auto-appendix.md",
       "category": "documentation",
-      "bytes": 181815,
-      "sha256": "5fbc1eae69a6504113952bf152ed16d1eddbb017c5b8d7b51b55dbbe9be1b30b"
+      "bytes": 182889,
+      "sha256": "652bc7e842dd28cab249090185fb24ceee7ed9e7f7aaa5a630a38d15bb3d1c37"
     },
     {
       "path": "docs/gameplay/GAMEPLAY_MECHANICS_CATALOG.md",
@@ -933,8 +933,8 @@
     {
       "path": "docs/internal-wiki/DOCS_CATALOG.md",
       "category": "documentation",
-      "bytes": 28598,
-      "sha256": "917e9f81b83935ea680d1c3f7fa3a1e99032762dc5337c893b6c0e3d4eccfb8e"
+      "bytes": 28943,
+      "sha256": "09c730fa065dadc6e51ddfb519ee63be11c4c33187842440c5fe595002877af2"
     },
     {
       "path": "docs/internal-wiki/E2E_AND_QA.md",
@@ -1395,14 +1395,14 @@
     {
       "path": "docs/product/DAILY_SEED_2026-12-11.md",
       "category": "documentation",
-      "bytes": 12114,
-      "sha256": "89acc69b67f8cfc4abf099f32e4dabea26c1be8de20005f2a8f18f0426ff4256"
+      "bytes": 12497,
+      "sha256": "2f386b476f59d34e80a8507f06914e907d6ad2998f4e7f50089f91af35658fe5"
     },
     {
       "path": "docs/product/ENDGAME_HOOKS_2026-12-17.md",
       "category": "documentation",
-      "bytes": 9426,
-      "sha256": "6ab35f2e49edc399cb6f69e7fecda7a78ad0a3564f4a2e8a5028f5c78663efed"
+      "bytes": 9667,
+      "sha256": "a5f12e3af8854bc76963fa81e144c43f238229d1917daac8da465292bbcc1dec"
     },
     {
       "path": "docs/product/MARKET_REVIEW_2026-11-27.md",
@@ -1439,6 +1439,12 @@
       "category": "documentation",
       "bytes": 822,
       "sha256": "82a0b97fa09221f0f29d0f5dff86a1b78d85e3ddd289bc0268a8503c6c813042"
+    },
+    {
+      "path": "docs/product/SEEDED_TRIALS_2026-12-18.md",
+      "category": "documentation",
+      "bytes": 8157,
+      "sha256": "7d33864527186ef9f33b857491bcd04779837c444afa0412f543667f7b0c6b22"
     },
     {
       "path": "docs/product/STARTING_KITS_2026-12-11.md",
@@ -2740,7 +2746,7 @@
       "path": "docs/system-diagrams/README.md",
       "category": "documentation",
       "bytes": 33564,
-      "sha256": "f845f7c75b711757527edd1747176340283ae2a965924c89dff170ed74e881cf"
+      "sha256": "88446d3fa92ff129c2d212e9cbcfa43c4d5306ac817688945bf8f43ca1a27733"
     },
     {
       "path": "docs/THESIS_THE_ADDICTIVE_LOOP.md",
@@ -4543,6 +4549,12 @@
       "sha256": "1bf9b6475bb1d03d94d9d162172cede1deb36be67460a531abbcdef465254c7d"
     },
     {
+      "path": "e2e/seeded-trials.spec.ts",
+      "category": "test",
+      "bytes": 7738,
+      "sha256": "d30e31b06a043704c31793fe5eebba972fb0f18ca43dbc5ce1e45f542facad22"
+    },
+    {
       "path": "e2e/seen-card-marks.spec.ts",
       "category": "test",
       "bytes": 7399,
@@ -4887,8 +4899,8 @@
     {
       "path": "package.json",
       "category": "configuration",
-      "bytes": 36581,
-      "sha256": "f424787ae5f98fc99c76cb020a9085363dc963bd53357bf297fe7a57328730e3"
+      "bytes": 36628,
+      "sha256": "169b134e3fb27bc2c67dcf9404096d0dc892b61a91e8192dc99081f8456d0ba5"
     },
     {
       "path": "packages/notifications/package.json",
@@ -6537,8 +6549,8 @@
     {
       "path": "scripts/shared-reach.ts",
       "category": "script",
-      "bytes": 10560,
-      "sha256": "940f4fcede90794a8b9ca29f8032b67aec1c420a3a5cba9e91d67f5bca510b7d"
+      "bytes": 10751,
+      "sha256": "c4a6b39daf07e6bae37539b6454c706814dbb86f4648792e9a7d452757ade8b1"
     },
     {
       "path": "scripts/sim-archetype-pressure.ts",
@@ -6615,8 +6627,14 @@
     {
       "path": "scripts/sim-survival.ts",
       "category": "script",
-      "bytes": 13951,
-      "sha256": "fa1caa5cbd1a01d4cfc8ccdb8c84b567b42fce3c665d5861f1fa0cb70204c774"
+      "bytes": 14751,
+      "sha256": "03ed597463f130e7f7d74c1f68ed65daa890b828568f5409c62dea880cf3b687"
+    },
+    {
+      "path": "scripts/sim-trials.ts",
+      "category": "script",
+      "bytes": 8360,
+      "sha256": "dddfacaa508bd0304eaccecb63d72bd37eb971231140abc3533157dfc6fd5f37"
     },
     {
       "path": "scripts/soak-boss-counters.ts",
@@ -6639,8 +6657,8 @@
     {
       "path": "scripts/soak-runs.ts",
       "category": "script",
-      "bytes": 9235,
-      "sha256": "f283734b376f9a2e03a7cf6ae1db196c324d922749f66639f54714bb21fe43f6"
+      "bytes": 10864,
+      "sha256": "672d9e172f347cf5cbb1833457a9d3195d4bd2e3d564f2446a584549388bd621"
     },
     {
       "path": "scripts/soak-starting-kits.ts",
@@ -6669,8 +6687,8 @@
     {
       "path": "scripts/steam-partner-config.ts",
       "category": "script",
-      "bytes": 5870,
-      "sha256": "124a2e3a9cb884ec19747c7e7962f4b854b1a2e38631305f642295bc2fea5fc3"
+      "bytes": 6893,
+      "sha256": "5b9b6682276f9d9924dce0e41582030444eaf55d8dd668dd1b32becf8302cedb"
     },
     {
       "path": "scripts/store-action-reachability.ts",
@@ -6693,8 +6711,8 @@
     {
       "path": "scripts/test-only-exports-baseline.json",
       "category": "script",
-      "bytes": 8829,
-      "sha256": "063c28c69097bd0605c6eed09d6164bbbda9b1356c2f8bc9f6dcabb238015f91"
+      "bytes": 8774,
+      "sha256": "2b0ffd2af0a9929c6d2ed9d10e41f4a3a00eb952ae38ab0b67c3a935380cb4c5"
     },
     {
       "path": "scripts/test-only-exports.ts",
@@ -6963,8 +6981,8 @@
     {
       "path": "src/locales/en.json",
       "category": "source",
-      "bytes": 405369,
-      "sha256": "9ade81009b3ec105f0e6dbe1ade4dfb8924b716fd0af3cb84955d946f1ec3111"
+      "bytes": 410673,
+      "sha256": "3460e7147fe024d3431ff5aab3b8d01ef940252cacec80d839c83597e1d1cab4"
     },
     {
       "path": "src/locales/es.json",
@@ -7204,7 +7222,7 @@
       "path": "src/main/steam-leaderboards.ts",
       "category": "source",
       "bytes": 14049,
-      "sha256": "f998b995e4ced74f45a338da29a6a2e566fc2f41868e1517cb3c753814b08be3"
+      "sha256": "d6d1a4165d68dde929171206bb0dc5ae80683656768470c10fc013074d036cc4"
     },
     {
       "path": "src/main/steam.test.ts",
@@ -7259,6 +7277,18 @@
       "category": "source",
       "bytes": 5383,
       "sha256": "ef3cdeaacf04d0731aa090bf4b6117ec7f72226b83493940b12c09c9ce96d42d"
+    },
+    {
+      "path": "src/mechanics/authored_challenges/hall.ts",
+      "category": "source",
+      "bytes": 3674,
+      "sha256": "1e8cab0f797c8bb62dadb13f54132fd9f50fabee841d25da3d2f473b4ab70ae2"
+    },
+    {
+      "path": "src/mechanics/authored_challenges/mechanic.ts",
+      "category": "source",
+      "bytes": 2996,
+      "sha256": "7dfb8226514e360a33040cc84cec7304d7ed2252eceef456820bcaad84f91554"
     },
     {
       "path": "src/mechanics/bellows/hall.ts",
@@ -7665,8 +7695,8 @@
     {
       "path": "src/mechanics/hall-index.ts",
       "category": "source",
-      "bytes": 7217,
-      "sha256": "217d55aa079843ce6a3623be79913db1c141c5a251385905edc6db44a03dffd1"
+      "bytes": 7521,
+      "sha256": "86c95e5142642e81b5a8dfed743eb61d563803e97e70b76fb2d7a479b1a097b9"
     },
     {
       "path": "src/mechanics/heavy/mechanic.ts",
@@ -7707,8 +7737,8 @@
     {
       "path": "src/mechanics/index.ts",
       "category": "source",
-      "bytes": 7476,
-      "sha256": "43f1c1b9513ca659c7696df6946d5f752130a46f17ba37c2517ecf7a6ae89069"
+      "bytes": 7628,
+      "sha256": "d703dd2bf748ee671945ed323516486c1b835171389ba5a02a42aa61c07cd4d4"
     },
     {
       "path": "src/mechanics/inscribe/mechanic.ts",
@@ -8155,6 +8185,24 @@
       "sha256": "d7fed1287010c51724f893e1f7a58cf0dbe350f84c630e39f867fc26c263f69d"
     },
     {
+      "path": "src/mechanics/seeded_trials/hall.ts",
+      "category": "source",
+      "bytes": 4978,
+      "sha256": "dbc09ad11ca011025bc63bfe33db52b9056af8f1164365d1fa7da247380716d8"
+    },
+    {
+      "path": "src/mechanics/seeded_trials/mechanic.ts",
+      "category": "source",
+      "bytes": 3378,
+      "sha256": "edbc11f71585644391b9fbad0bac5967244aa3b253e48fa187f362fc58fc2728"
+    },
+    {
+      "path": "src/mechanics/seeded_trials/soak.ts",
+      "category": "source",
+      "bytes": 1356,
+      "sha256": "edafc1835b6b20211448c5f804e41f3a1f852771c7c3042436dc541efd22e2b7"
+    },
+    {
       "path": "src/mechanics/session_tracking/hall.ts",
       "category": "source",
       "bytes": 1968,
@@ -8211,8 +8259,8 @@
     {
       "path": "src/mechanics/soak-index.ts",
       "category": "source",
-      "bytes": 2357,
-      "sha256": "684dbfc36945a34419ab41db3524db1b3bacbc5d8d69d6b126052ef98db8cf1e"
+      "bytes": 2465,
+      "sha256": "eb56c499ac6b0479b291a23c79970249106540d529c68955bf351478021af61b"
     },
     {
       "path": "src/mechanics/softlock_fairness/mechanic.ts",
@@ -14151,8 +14199,8 @@
     {
       "path": "src/renderer/components/ChooseYourPathScreen.module.css",
       "category": "source",
-      "bytes": 38774,
-      "sha256": "31cb3d538553a4452e947f82d0603e0850dd54dd3d8d6cd10c272b7a03f6571d"
+      "bytes": 40201,
+      "sha256": "ee6d5a948c7ba1dd6840de81d65f9428fe510675fe38447424441124c8c1e23b"
     },
     {
       "path": "src/renderer/components/ChooseYourPathScreen.test.tsx",
@@ -14163,8 +14211,8 @@
     {
       "path": "src/renderer/components/ChooseYourPathScreen.tsx",
       "category": "source",
-      "bytes": 54077,
-      "sha256": "d7e4ff0f6f529fb7b01476e6af01b78efbac389767e5b0d3e2241db8dffbfc0e"
+      "bytes": 61659,
+      "sha256": "b790510ad3032dce5177fa51e3483d7b50e182b4a46c3e789de7e13d33e33b51"
     },
     {
       "path": "src/renderer/components/CodexScreen.module.css",
@@ -14265,8 +14313,8 @@
     {
       "path": "src/renderer/components/DailyBoard.tsx",
       "category": "source",
-      "bytes": 4568,
-      "sha256": "f4c2e2b7bbd410d050492c9b3e3050952d06d270c2c4206b18f14cbfe34a02b3"
+      "bytes": 4702,
+      "sha256": "67159735fc006fba4c30f47f23ee96194f140b21145b12a814e596b6b3ae6e72"
     },
     {
       "path": "src/renderer/components/DescentMap.module.css",
@@ -14571,8 +14619,8 @@
     {
       "path": "src/renderer/components/GameOverScreen.tsx",
       "category": "source",
-      "bytes": 34756,
-      "sha256": "c801e6a63190127072637dee8ce0de1759b09a24960e5ee55de8ebf4406fec50"
+      "bytes": 35679,
+      "sha256": "19057e70d680cd9c31a7861b980a57413de9e830108238e1638ef9092e5d776a"
     },
     {
       "path": "src/renderer/components/GamepadGlyph.module.css",
@@ -15189,8 +15237,8 @@
     {
       "path": "src/renderer/components/ProfileScreen.tsx",
       "category": "source",
-      "bytes": 22893,
-      "sha256": "46ea7538b311e65037785a2350f43e667e293e831dcc5c7d5eec3a478c4ab972"
+      "bytes": 23991,
+      "sha256": "efa94e6e91fe57a3a4f42a94f706b75756a0c3824a2079909de10434fc51d917"
     },
     {
       "path": "src/renderer/components/realmAmbience.ts",
@@ -15429,8 +15477,8 @@
     {
       "path": "src/renderer/components/RunShell.tsx",
       "category": "source",
-      "bytes": 69064,
-      "sha256": "b836fd68e9b15da372f7bfb9e13a46c4390d176e8ed9b287d7a1ba3ef55c5c64"
+      "bytes": 70344,
+      "sha256": "fa5ea11ed1066a70cbf2460d2363f9218d4fc021d6aac9888242a4be58eeb646"
     },
     {
       "path": "src/renderer/components/RunShellFeaturedGoal.test.tsx",
@@ -17305,6 +17353,12 @@
       "sha256": "1916f1c3331a96155378f3906713b3deba01751c0cec9ca04fe0cef2de525a21"
     },
     {
+      "path": "src/renderer/copy/trialsCopy.ts",
+      "category": "source",
+      "bytes": 5232,
+      "sha256": "2d46ab324a2007321ea6bc36a3ee325f33052f73e6fcccaa519305379c67b98e"
+    },
+    {
       "path": "src/renderer/copy/tutorialHallCopy.ts",
       "category": "source",
       "bytes": 550,
@@ -18003,8 +18057,8 @@
     {
       "path": "src/renderer/records/dailyBoard.ts",
       "category": "source",
-      "bytes": 3224,
-      "sha256": "3c4d2cb9f822cb49dc4f05399d863c1b318c71e0781d421fbc93d41bf002819f"
+      "bytes": 3274,
+      "sha256": "ac027f926c38deafb8ebaa5af181da6cbd76cdac5a96c4b4506cc78382c7ab8e"
     },
     {
       "path": "src/renderer/records/globalRecord.test.ts",
@@ -18123,8 +18177,8 @@
     {
       "path": "src/renderer/store/appStoreTypes.ts",
       "category": "source",
-      "bytes": 10089,
-      "sha256": "d776f8b3844d409e2db159dd5b9229e3be067707b1b1788ff1c7ea87ba9cb20d"
+      "bytes": 10554,
+      "sha256": "e2621acde5910d7c722dc1766b017148e9f96432627ccb2550b0a02108cea613"
     },
     {
       "path": "src/renderer/store/backgroundPersistence.test.ts",
@@ -18387,8 +18441,8 @@
     {
       "path": "src/renderer/store/runResolutionController.ts",
       "category": "source",
-      "bytes": 16413,
-      "sha256": "6675c8084e7f1b660430afb48add943ae3607869b9694f8949269ed2661eb946"
+      "bytes": 16797,
+      "sha256": "fa736bf0811057856d7540c5295d8c92bcbe135504967724a9eb226cf858b605"
     },
     {
       "path": "src/renderer/store/runStartExecutor.test.ts",
@@ -18411,8 +18465,8 @@
     {
       "path": "src/renderer/store/runStartState.ts",
       "category": "source",
-      "bytes": 9794,
-      "sha256": "f0eebae0f6b5ceb7d34a4457938f773be13fa1a130e2d4b3c15a3751a7020449"
+      "bytes": 11299,
+      "sha256": "390b6fce1f38b61384147a27e758f7a2e8ec9cf6cd7ef9abefbd4c1be819873f"
     },
     {
       "path": "src/renderer/store/runSurfaceState.test.ts",
@@ -18514,7 +18568,7 @@
       "path": "src/renderer/store/steamRunStats.ts",
       "category": "source",
       "bytes": 3681,
-      "sha256": "e1d02ac23cfd4a2c011c183dd7757575405447a0de39139697dadf13c6baeef0"
+      "sha256": "aeace73f8df1aeb6652892dca1d0306187283b685ad07a7f1cf6160017652ce7"
     },
     {
       "path": "src/renderer/store/storeActionReachability.test.ts",
@@ -18567,8 +18621,8 @@
     {
       "path": "src/renderer/store/useAppStore.ts",
       "category": "source",
-      "bytes": 51022,
-      "sha256": "0d56bfbf05c3aea5dce7a0cbbe17efea2b8a985d8e443af0694def3d8e3d42c4"
+      "bytes": 52065,
+      "sha256": "e1e323d8703330dbe02a373cb05c4a8fa6403a8281f1b211eabb63df97916d69"
     },
     {
       "path": "src/renderer/styles/App.module.css",
@@ -18891,8 +18945,8 @@
     {
       "path": "src/shared/__snapshots__/mechanics-catalog-appendix-builder.test.ts.snap",
       "category": "source",
-      "bytes": 182327,
-      "sha256": "2a32617bcd9645f1321d21ec2544203cbcbaccf1e8f597553d6fabdc8bc0f39b"
+      "bytes": 183423,
+      "sha256": "b9d61d644c66684981d01d045ceafa8d95a844dd390982d6c167ffc7306a9c9d"
     },
     {
       "path": "src/shared/accessibility-targets-audit.test.ts",
@@ -18941,6 +18995,18 @@
       "category": "test",
       "bytes": 8305,
       "sha256": "466fbafe67aa1d9b96bb077f78025a39a688a04e121c141ae5c110ac5d4a5e18"
+    },
+    {
+      "path": "src/shared/authored-challenges.test.ts",
+      "category": "test",
+      "bytes": 3765,
+      "sha256": "8001e5fc9d9f68b09e272dc12e6faa95d562c7d815005d924f98016b80028e0c"
+    },
+    {
+      "path": "src/shared/authored-challenges.ts",
+      "category": "source",
+      "bytes": 6728,
+      "sha256": "ca13f919547b8e574456c72c93a3f4e2d0b4fb15714ea36adb3f4c291151aa70"
     },
     {
       "path": "src/shared/authored-floors.test.ts",
@@ -19497,8 +19563,8 @@
     {
       "path": "src/shared/contracts.ts",
       "category": "source",
-      "bytes": 94505,
-      "sha256": "0064234b6d502e70209939576848393de2fac1deb6b9cd61cbc5a1f8790be87c"
+      "bytes": 95226,
+      "sha256": "666373a8a02538f2b3c461e677204ab46347e5de3d6b8111a00afed9f90df98b"
     },
     {
       "path": "src/shared/control-label-ambiguity.test.ts",
@@ -19521,8 +19587,8 @@
     {
       "path": "src/shared/cosmetic-ids.ts",
       "category": "source",
-      "bytes": 2538,
-      "sha256": "77432d8101b3f82a18b22d16fe6a55ee8d654ae3acd48619d1fbeb89c33b37e8"
+      "bytes": 2718,
+      "sha256": "f627f9202b13a4d01626b6a28c6069e77db47c7c4d51a40467622b741b9dc904"
     },
     {
       "path": "src/shared/cosmetic-reachability.test.ts",
@@ -19539,8 +19605,8 @@
     {
       "path": "src/shared/cosmetics.ts",
       "category": "source",
-      "bytes": 20186,
-      "sha256": "01b2f5ffc7439aa6ab78997e28088596cae0063e1b53c81eb35af04bb0e8b6b5"
+      "bytes": 21820,
+      "sha256": "6567a6b9082b34055ab90d1b62fdb1694648723978180158118ccaa70dd8a539"
     },
     {
       "path": "src/shared/crash-report-summary.test.ts",
@@ -19611,8 +19677,8 @@
     {
       "path": "src/shared/daily-seed.ts",
       "category": "source",
-      "bytes": 10959,
-      "sha256": "3ccee8dd0cc9d2530b069be48dc3a598f6fa342cc3617bdc5f26ab9977327f6a"
+      "bytes": 18703,
+      "sha256": "6515d4bb45b0e8926e9fbe41d8d01ac36565aff0a797b836d9ba9bead7c5a5e2"
     },
     {
       "path": "src/shared/deep-census.test.ts",
@@ -19671,8 +19737,8 @@
     {
       "path": "src/shared/descent-record.ts",
       "category": "source",
-      "bytes": 5165,
-      "sha256": "90dfb27fd5296c4df53b55f63af3a03b4ab629bff77be781ac4ecb4e21132d57"
+      "bytes": 5407,
+      "sha256": "85a799e061125f40e8165837e8f8f5e3fcb074c9aaaa708477037cf89ae53c14"
     },
     {
       "path": "src/shared/descent-run-summary.test.ts",
@@ -20211,8 +20277,8 @@
     {
       "path": "src/shared/gameplay-interaction-graph-data.json",
       "category": "source",
-      "bytes": 217754,
-      "sha256": "b3a1332ee4d1946312ee90af2f64f1410e00145e658db39b3c5052a94d8f38c0"
+      "bytes": 221353,
+      "sha256": "b7f79755faf7f142d5c46617037670799483e390d33dd9bd7fc8bf99b792e633"
     },
     {
       "path": "src/shared/gameplay-interaction-graph.test.ts",
@@ -21753,14 +21819,14 @@
     {
       "path": "src/shared/run-soak.test.ts",
       "category": "test",
-      "bytes": 19946,
-      "sha256": "c105cc9f272cbd5645914861562ce42bca0f9d91a6a31f0dd5a7a9d1524e1957"
+      "bytes": 20755,
+      "sha256": "a2428670c83a6af72aa195c09ac73f2ea77bf0b134afc80d3151284d63cb9273"
     },
     {
       "path": "src/shared/run-soak.ts",
       "category": "source",
-      "bytes": 191535,
-      "sha256": "6dc338aedf0414fd58be0eeb4215241fd988949658ef5b9088481862bbb5b545"
+      "bytes": 192292,
+      "sha256": "502278f6c49cc385019a7d5264abc1bfbac6d1f30684f074434409bb635775a5"
     },
     {
       "path": "src/shared/run-store-rules.test.ts",
@@ -21813,14 +21879,14 @@
     {
       "path": "src/shared/save-data.test.ts",
       "category": "test",
-      "bytes": 36033,
-      "sha256": "49d3fdd3c05926b425166d0d0577dfd7d21f44f5a4204d54bfde3594d99f54c1"
+      "bytes": 36119,
+      "sha256": "e8efff92fe6ff14f624f7d917460275a8d2f82d47c49316eb91c43c74d6ad256"
     },
     {
       "path": "src/shared/save-data.ts",
       "category": "source",
-      "bytes": 38806,
-      "sha256": "cfc187f4a45826318946ce8f67659faced239a3f8aa4dac59e53bd8b3d7e3e0f"
+      "bytes": 39432,
+      "sha256": "8eeac887b158e7ce97282a29149a391fd3f4ef728d1f72858ae3ac596431408b"
     },
     {
       "path": "src/shared/save-field-policy.test.ts",
@@ -21831,8 +21897,8 @@
     {
       "path": "src/shared/save-field-policy.ts",
       "category": "source",
-      "bytes": 11156,
-      "sha256": "773771e1643cca46d2fea24485da3f3bc7ea27d3f60344bbefeb0f79b6228cff"
+      "bytes": 12247,
+      "sha256": "e1b4230bc624a52042104e4b3f58be43eed36ccc1fe6e59b32fe009ea15d52b3"
     },
     {
       "path": "src/shared/save-location.test.ts",
@@ -21911,6 +21977,12 @@
       "category": "test",
       "bytes": 4052,
       "sha256": "81216bcf0c2150d513941664c09a5c123cb372a6ac99d543f689c22bca6d47e2"
+    },
+    {
+      "path": "src/shared/seeded-trials-soak.ts",
+      "category": "source",
+      "bytes": 1875,
+      "sha256": "32ba498eb68667375f54bc091825e8989193a64343a57ae2bcf63d19cd300aaa"
     },
     {
       "path": "src/shared/session-stats-rules.test.ts",
@@ -22065,8 +22137,8 @@
     {
       "path": "src/shared/steam-leaderboards.ts",
       "category": "source",
-      "bytes": 6896,
-      "sha256": "dfe6e13c05308a9210bb0c933d98827253ab21d40362d63a3704756c82030b78"
+      "bytes": 7238,
+      "sha256": "e7d88f091d288080db41a2e0953f95bb5a4022622eb3b8d78ab25588c9777104"
     },
     {
       "path": "src/shared/steam-partner-config.test.ts",
@@ -22355,6 +22427,18 @@
       "category": "source",
       "bytes": 1702,
       "sha256": "33c8802e87279eba4c0c0b8a7cdd22ceb167f4b2b3e7049dd07d821de02b7b81"
+    },
+    {
+      "path": "src/shared/trial-modifiers.test.ts",
+      "category": "test",
+      "bytes": 8957,
+      "sha256": "569998a1714ccaf156bd636aa9353159646cb90f09fb90b460de42bc66b9aec1"
+    },
+    {
+      "path": "src/shared/trial-modifiers.ts",
+      "category": "source",
+      "bytes": 6526,
+      "sha256": "c237957e35dab94df44cab7099f9c4f18d40d156af82714afda4a22a9fec6447"
     },
     {
       "path": "src/shared/turn-match-board-cleanup-rules.test.ts",
@@ -25785,6 +25869,39 @@
       ]
     },
     {
+      "id": "file:src/mechanics/authored_challenges/hall.ts",
+      "path": "src/mechanics/authored_challenges/hall.ts",
+      "layer": "other",
+      "role": "production",
+      "lineCount": 64,
+      "imports": [
+        "file:src/shared/authored-challenges.ts",
+        "file:src/shared/contracts.ts",
+        "file:src/shared/cosmetics.ts",
+        "file:src/shared/save-data.ts",
+        "file:src/shared/test-hall-kit.ts",
+        "file:src/shared/test-hall-rooms.ts"
+      ],
+      "exports": [
+        "symbol:src/mechanics/authored_challenges/hall.ts#rooms"
+      ],
+      "testedBy": []
+    },
+    {
+      "id": "file:src/mechanics/authored_challenges/mechanic.ts",
+      "path": "src/mechanics/authored_challenges/mechanic.ts",
+      "layer": "other",
+      "role": "production",
+      "lineCount": 48,
+      "imports": [
+        "file:src/mechanics/define.ts"
+      ],
+      "exports": [
+        "symbol:src/mechanics/authored_challenges/mechanic.ts#default"
+      ],
+      "testedBy": []
+    },
+    {
       "id": "file:src/mechanics/bellows/hall.ts",
       "path": "src/mechanics/bellows/hall.ts",
       "layer": "other",
@@ -26805,8 +26922,9 @@
       "path": "src/mechanics/hall-index.ts",
       "layer": "other",
       "role": "production",
-      "lineCount": 109,
+      "lineCount": 113,
       "imports": [
+        "file:src/mechanics/authored_challenges/hall.ts",
         "file:src/mechanics/bellows/hall.ts",
         "file:src/mechanics/bomb/hall.ts",
         "file:src/mechanics/boss_reward/hall.ts",
@@ -26847,6 +26965,7 @@
         "file:src/mechanics/restless_floor/hall.ts",
         "file:src/mechanics/score_glint/hall.ts",
         "file:src/mechanics/scythe/hall.ts",
+        "file:src/mechanics/seeded_trials/hall.ts",
         "file:src/mechanics/session_tracking/hall.ts",
         "file:src/mechanics/sleepers/hall.ts",
         "file:src/mechanics/spiral/hall.ts",
@@ -26959,10 +27078,11 @@
       "path": "src/mechanics/index.ts",
       "layer": "other",
       "role": "production",
-      "lineCount": 125,
+      "lineCount": 127,
       "imports": [
         "file:src/mechanics/almanac/mechanic.ts",
         "file:src/mechanics/anvil/mechanic.ts",
+        "file:src/mechanics/authored_challenges/mechanic.ts",
         "file:src/mechanics/bellows/mechanic.ts",
         "file:src/mechanics/board_turn_resolution/mechanic.ts",
         "file:src/mechanics/bomb/mechanic.ts",
@@ -27054,6 +27174,7 @@
         "file:src/mechanics/score_glint/mechanic.ts",
         "file:src/mechanics/scouts_cord/mechanic.ts",
         "file:src/mechanics/scythe/mechanic.ts",
+        "file:src/mechanics/seeded_trials/mechanic.ts",
         "file:src/mechanics/session_tracking/mechanic.ts",
         "file:src/mechanics/shuffle_charge/mechanic.ts",
         "file:src/mechanics/shuffle/mechanic.ts",
@@ -28196,6 +28317,55 @@
       "testedBy": []
     },
     {
+      "id": "file:src/mechanics/seeded_trials/hall.ts",
+      "path": "src/mechanics/seeded_trials/hall.ts",
+      "layer": "other",
+      "role": "production",
+      "lineCount": 83,
+      "imports": [
+        "file:src/shared/contracts.ts",
+        "file:src/shared/daily-seed.ts",
+        "file:src/shared/descent-record.ts",
+        "file:src/shared/run-from-share-key.ts",
+        "file:src/shared/save-data.ts",
+        "file:src/shared/test-hall-kit.ts",
+        "file:src/shared/test-hall-rooms.ts"
+      ],
+      "exports": [
+        "symbol:src/mechanics/seeded_trials/hall.ts#rooms"
+      ],
+      "testedBy": []
+    },
+    {
+      "id": "file:src/mechanics/seeded_trials/mechanic.ts",
+      "path": "src/mechanics/seeded_trials/mechanic.ts",
+      "layer": "other",
+      "role": "production",
+      "lineCount": 51,
+      "imports": [
+        "file:src/mechanics/define.ts"
+      ],
+      "exports": [
+        "symbol:src/mechanics/seeded_trials/mechanic.ts#default"
+      ],
+      "testedBy": []
+    },
+    {
+      "id": "file:src/mechanics/seeded_trials/soak.ts",
+      "path": "src/mechanics/seeded_trials/soak.ts",
+      "layer": "other",
+      "role": "production",
+      "lineCount": 26,
+      "imports": [
+        "file:src/shared/contracts.ts",
+        "file:src/shared/run-soak.ts"
+      ],
+      "exports": [
+        "symbol:src/mechanics/seeded_trials/soak.ts#invariants"
+      ],
+      "testedBy": []
+    },
+    {
       "id": "file:src/mechanics/session_tracking/hall.ts",
       "path": "src/mechanics/session_tracking/hall.ts",
       "layer": "other",
@@ -28334,7 +28504,7 @@
       "path": "src/mechanics/soak-index.ts",
       "layer": "other",
       "role": "production",
-      "lineCount": 48,
+      "lineCount": 50,
       "imports": [
         "file:src/mechanics/almanac/soak.ts",
         "file:src/mechanics/anvil/soak.ts",
@@ -28353,6 +28523,7 @@
         "file:src/mechanics/quench_tongs/soak.ts",
         "file:src/mechanics/relic_bans/soak.ts",
         "file:src/mechanics/scythe/soak.ts",
+        "file:src/mechanics/seeded_trials/soak.ts",
         "file:src/mechanics/sickle/soak.ts",
         "file:src/mechanics/starting_kits/soak.ts",
         "file:src/mechanics/surveyors_chain/soak.ts",
@@ -32051,7 +32222,7 @@
       "path": "src/renderer/components/ChooseYourPathScreen.tsx",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 906,
+      "lineCount": 1031,
       "imports": [
         "file:src/renderer/assets/ui/index.ts",
         "file:src/renderer/assets/ui/modeArt.ts",
@@ -32065,15 +32236,18 @@
         "file:src/renderer/copy/fullGameLedgerCopy.ts",
         "file:src/renderer/copy/passAndPlay.ts",
         "file:src/renderer/copy/screenCopy.ts",
+        "file:src/renderer/copy/trialsCopy.ts",
         "file:src/renderer/hooks/useEscapeLeaves.ts",
         "file:src/renderer/hooks/useMediaQuery.ts",
         "file:src/renderer/input/useSteamTextKeyboard.ts",
         "file:src/renderer/store/useAppStore.ts",
         "file:src/renderer/ui/inkGlyphs.tsx",
+        "file:src/shared/authored-challenges.ts",
         "file:src/shared/challenge-progression.ts",
         "file:src/shared/classic-run-setup.ts",
         "file:src/shared/content-lock-state.ts",
         "file:src/shared/contracts.ts",
+        "file:src/shared/cosmetics.ts",
         "file:src/shared/daily-seed.ts",
         "file:src/shared/depth-rules.ts",
         "file:src/shared/descent-record.ts",
@@ -32084,7 +32258,8 @@
         "file:src/shared/relic-ban-rules.ts",
         "file:src/shared/run-mode-catalog.ts",
         "file:src/shared/run-share-key.ts",
-        "file:src/shared/starting-kit-rules.ts"
+        "file:src/shared/starting-kit-rules.ts",
+        "file:src/shared/trial-modifiers.ts"
       ],
       "exports": [
         "symbol:src/renderer/components/ChooseYourPathScreen.tsx#default"
@@ -32345,10 +32520,10 @@
       "path": "src/renderer/components/DailyBoard.tsx",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 99,
+      "lineCount": 101,
       "imports": [
-        "file:src/renderer/copy/dailySeedCopy.ts",
         "file:src/renderer/copy/screenCopy.ts",
+        "file:src/renderer/copy/trialsCopy.ts",
         "file:src/renderer/desktop-client.ts",
         "file:src/renderer/records/dailyBoard.ts",
         "file:src/shared/content-lock-state.ts",
@@ -33144,7 +33319,7 @@
       "path": "src/renderer/components/GameOverScreen.tsx",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 626,
+      "lineCount": 637,
       "imports": [
         "file:src/renderer/assets/ui/achievements/achievementArt.ts",
         "file:src/renderer/audio/gameSfx.ts",
@@ -33156,13 +33331,13 @@
         "file:src/renderer/components/RunEndCinematic.tsx",
         "file:src/renderer/components/RunEndStamp.tsx",
         "file:src/renderer/components/RunShareImageButton.tsx",
-        "file:src/renderer/copy/dailySeedCopy.ts",
         "file:src/renderer/copy/fullGameLedgerCopy.ts",
         "file:src/renderer/copy/gameOverScreen.ts",
         "file:src/renderer/copy/passAndPlay.ts",
         "file:src/renderer/copy/realmCopy.ts",
         "file:src/renderer/copy/runEndStamp.ts",
         "file:src/renderer/copy/screenCopy.ts",
+        "file:src/renderer/copy/trialsCopy.ts",
         "file:src/renderer/copy/verbArrivalCopy.ts",
         "file:src/renderer/hooks/useCopyToClipboard.ts",
         "file:src/renderer/hooks/useEscapeLeaves.ts",
@@ -33174,6 +33349,7 @@
         "file:src/renderer/ui/index.ts",
         "file:src/renderer/ui/inkGlyphs.tsx",
         "file:src/shared/achievements.ts",
+        "file:src/shared/authored-challenges.ts",
         "file:src/shared/chain-tier-rules.ts",
         "file:src/shared/content-lock-state.ts",
         "file:src/shared/contracts.ts",
@@ -34995,17 +35171,19 @@
       "path": "src/renderer/components/ProfileScreen.tsx",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 394,
+      "lineCount": 409,
       "imports": [
         "file:src/renderer/audio/uiSfx.ts",
         "file:src/renderer/components/RunTrendSparkline.tsx",
         "file:src/renderer/copy/dailySeedCopy.ts",
         "file:src/renderer/copy/profileProgress.ts",
         "file:src/renderer/copy/runHistory.ts",
+        "file:src/renderer/copy/trialsCopy.ts",
         "file:src/renderer/hooks/useCopyToClipboard.ts",
         "file:src/renderer/hooks/useViewportSize.ts",
         "file:src/renderer/store/useAppStore.ts",
         "file:src/renderer/ui/index.ts",
+        "file:src/shared/authored-challenges.ts",
         "file:src/shared/contracts.ts",
         "file:src/shared/daily-seed.ts",
         "file:src/shared/honorUnlocks.ts",
@@ -35662,7 +35840,7 @@
       "path": "src/renderer/components/RunShell.tsx",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 1163,
+      "lineCount": 1179,
       "imports": [
         "file:src/renderer/a11y/focusLossRecovery.ts",
         "file:src/renderer/a11y/toolbarRoving.ts",
@@ -35678,6 +35856,7 @@
         "file:src/renderer/copy/playtestQuestionsCopy.ts",
         "file:src/renderer/copy/realmCopy.ts",
         "file:src/renderer/copy/runDialogCopy.ts",
+        "file:src/renderer/copy/trialsCopy.ts",
         "file:src/renderer/gameShellLayout.ts",
         "file:src/renderer/hooks/useCountUp.ts",
         "file:src/renderer/input/lastInputDevice.ts",
@@ -35686,12 +35865,14 @@
         "file:src/renderer/store/memorizeClock.ts",
         "file:src/renderer/ui/gameplayIcons.tsx",
         "file:src/renderer/ui/inkGlyphs.tsx",
+        "file:src/shared/authored-challenges.ts",
         "file:src/shared/chain-rung-value-rules.ts",
         "file:src/shared/chain-tier-rules.ts",
         "file:src/shared/combo-cash-in-rules.ts",
         "file:src/shared/combo-heat-rules.ts",
         "file:src/shared/combo-pay-rules.ts",
         "file:src/shared/contracts.ts",
+        "file:src/shared/daily-seed.ts",
         "file:src/shared/dread-rules.ts",
         "file:src/shared/element-alchemy-rules.ts",
         "file:src/shared/endless-rent-rules.ts",
@@ -35710,6 +35891,7 @@
         "file:src/shared/run-store-rules.ts",
         "file:src/shared/secondary-objectives.ts",
         "file:src/shared/tile-suit-rules.ts",
+        "file:src/shared/trial-modifiers.ts",
         "file:src/shared/warden-rules.ts",
         "file:src/shared/zone-rules.ts"
       ],
@@ -41385,6 +41567,28 @@
       ]
     },
     {
+      "id": "file:src/renderer/copy/trialsCopy.ts",
+      "path": "src/renderer/copy/trialsCopy.ts",
+      "layer": "renderer",
+      "role": "production",
+      "lineCount": 83,
+      "imports": [
+        "file:src/renderer/copy/dailySeedCopy.ts",
+        "file:src/shared/daily-seed.ts",
+        "file:src/shared/i18n.ts"
+      ],
+      "exports": [
+        "symbol:src/renderer/copy/trialsCopy.ts#CHALLENGE_COPY",
+        "symbol:src/renderer/copy/trialsCopy.ts#dailyModifierNote",
+        "symbol:src/renderer/copy/trialsCopy.ts#trialCopyFor",
+        "symbol:src/renderer/copy/trialsCopy.ts#trialResultHeading",
+        "symbol:src/renderer/copy/trialsCopy.ts#trialRunLabel",
+        "symbol:src/renderer/copy/trialsCopy.ts#WEEKLY_TRIAL_COPY",
+        "symbol:src/renderer/copy/trialsCopy.ts#weekRangeLabel"
+      ],
+      "testedBy": []
+    },
+    {
       "id": "file:src/renderer/copy/tutorialHallCopy.ts",
       "path": "src/renderer/copy/tutorialHallCopy.ts",
       "layer": "renderer",
@@ -43167,10 +43371,10 @@
       "path": "src/renderer/records/dailyBoard.ts",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 75,
+      "lineCount": 76,
       "imports": [
-        "file:src/renderer/copy/dailySeedCopy.ts",
         "file:src/renderer/copy/screenCopy.ts",
+        "file:src/renderer/copy/trialsCopy.ts",
         "file:src/shared/contracts.ts"
       ],
       "exports": [
@@ -43481,7 +43685,7 @@
       "path": "src/renderer/store/appStoreTypes.ts",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 190,
+      "lineCount": 197,
       "imports": [
         "file:src/renderer/store/matchScorePop.ts",
         "file:src/renderer/store/playtestStoreSlice.ts",
@@ -44322,7 +44526,7 @@
       "path": "src/renderer/store/runResolutionController.ts",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 337,
+      "lineCount": 341,
       "imports": [
         "file:src/renderer/audio/gameSfx.ts",
         "file:src/renderer/store/achievementPersistence.ts",
@@ -44333,6 +44537,7 @@
         "file:src/renderer/store/replayRecordHooks.ts",
         "file:src/renderer/store/runAssist.ts",
         "file:src/shared/achievements.ts",
+        "file:src/shared/authored-challenges.ts",
         "file:src/shared/chain-tier-rules.ts",
         "file:src/shared/contracts.ts",
         "file:src/shared/daily-seed.ts",
@@ -44416,10 +44621,11 @@
       "path": "src/renderer/store/runStartState.ts",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 229,
+      "lineCount": 259,
       "imports": [
         "file:src/renderer/store/runSurfaceState.ts",
         "file:src/renderer/testPace.ts",
+        "file:src/shared/authored-challenges.ts",
         "file:src/shared/classic-run-setup.ts",
         "file:src/shared/content-lock-state.ts",
         "file:src/shared/contracts.ts",
@@ -44939,7 +45145,7 @@
       "path": "src/renderer/store/useAppStore.ts",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 1254,
+      "lineCount": 1272,
       "imports": [
         "file:src/renderer/audio/gameSfx.ts",
         "file:src/renderer/audio/uiSfx.ts",
@@ -45832,6 +46038,53 @@
       "imports": [],
       "exports": [],
       "testedBy": []
+    },
+    {
+      "id": "file:src/shared/authored-challenges.test.ts",
+      "path": "src/shared/authored-challenges.test.ts",
+      "layer": "shared",
+      "role": "test",
+      "lineCount": 65,
+      "imports": [
+        "file:src/shared/authored-challenges.ts",
+        "file:src/shared/contracts.ts",
+        "file:src/shared/cosmetics.ts",
+        "file:src/shared/run-creation-rules.ts",
+        "file:src/shared/save-data.ts"
+      ],
+      "exports": [],
+      "testedBy": []
+    },
+    {
+      "id": "file:src/shared/authored-challenges.ts",
+      "path": "src/shared/authored-challenges.ts",
+      "layer": "shared",
+      "role": "production",
+      "lineCount": 138,
+      "imports": [
+        "file:src/shared/classic-run-setup.ts",
+        "file:src/shared/contracts.ts",
+        "file:src/shared/descent-record.ts",
+        "file:src/shared/i18n.ts",
+        "file:src/shared/run-creation-rules.ts"
+      ],
+      "exports": [
+        "symbol:src/shared/authored-challenges.ts#allChallengesCompleted",
+        "symbol:src/shared/authored-challenges.ts#AUTHORED_CHALLENGES",
+        "symbol:src/shared/authored-challenges.ts#authoredChallenge",
+        "symbol:src/shared/authored-challenges.ts#AuthoredChallenge",
+        "symbol:src/shared/authored-challenges.ts#challengeCompletedBy",
+        "symbol:src/shared/authored-challenges.ts#challengeRunOptions",
+        "symbol:src/shared/authored-challenges.ts#challengesCompleted",
+        "symbol:src/shared/authored-challenges.ts#challengeSetupLine",
+        "symbol:src/shared/authored-challenges.ts#isAuthoredChallengeId",
+        "symbol:src/shared/authored-challenges.ts#isChallengeCompleted",
+        "symbol:src/shared/authored-challenges.ts#normalizeChallengesCompleted",
+        "symbol:src/shared/authored-challenges.ts#recordChallengeCompleted"
+      ],
+      "testedBy": [
+        "file:src/shared/authored-challenges.test.ts"
+      ]
     },
     {
       "id": "file:src/shared/authored-floors.test.ts",
@@ -47917,7 +48170,7 @@
       "path": "src/shared/contracts.ts",
       "layer": "shared",
       "role": "production",
-      "lineCount": 1823,
+      "lineCount": 1832,
       "imports": [
         "file:src/shared/board-fold-rules.ts",
         "file:src/shared/cosmetic-ids.ts",
@@ -48159,6 +48412,7 @@
         "file:src/shared/achievement-reachability.test.ts",
         "file:src/shared/achievement-variety-soak.test.ts",
         "file:src/shared/achievements.test.ts",
+        "file:src/shared/authored-challenges.test.ts",
         "file:src/shared/authored-floors.test.ts",
         "file:src/shared/automatic-camp-rules.test.ts",
         "file:src/shared/bad-floor-is-quiet.test.ts",
@@ -48327,6 +48581,7 @@
         "file:src/shared/tile-trait-rules.test.ts",
         "file:src/shared/trait-charge-rules.test.ts",
         "file:src/shared/trait-opportunities.test.ts",
+        "file:src/shared/trial-modifiers.test.ts",
         "file:src/shared/turn-match-board-resolution-rules.test.ts",
         "file:src/shared/turn-match-scoring-summary-rules.test.ts",
         "file:src/shared/turn-mismatch-rules.test.ts",
@@ -48382,7 +48637,7 @@
       "path": "src/shared/cosmetic-ids.ts",
       "layer": "shared",
       "role": "production",
-      "lineCount": 77,
+      "lineCount": 81,
       "imports": [],
       "exports": [
         "symbol:src/shared/cosmetic-ids.ts#CARD_BACK_IDS",
@@ -48430,8 +48685,9 @@
       "path": "src/shared/cosmetics.ts",
       "layer": "shared",
       "role": "production",
-      "lineCount": 524,
+      "lineCount": 563,
       "imports": [
+        "file:src/shared/authored-challenges.ts",
         "file:src/shared/contracts.ts",
         "file:src/shared/cosmetic-ids.ts",
         "file:src/shared/i18n.ts",
@@ -48461,6 +48717,7 @@
         "symbol:src/shared/cosmetics.ts#isCardBackId"
       ],
       "testedBy": [
+        "file:src/shared/authored-challenges.test.ts",
         "file:src/shared/cosmetic-reachability.test.ts",
         "file:src/shared/cosmetics.test.ts",
         "file:src/shared/feat-unlocks.test.ts"
@@ -48673,15 +48930,17 @@
       "path": "src/shared/daily-seed.ts",
       "layer": "shared",
       "role": "production",
-      "lineCount": 206,
+      "lineCount": 332,
       "imports": [
         "file:src/shared/contracts.ts",
         "file:src/shared/rng.ts",
         "file:src/shared/run-number-guards.ts",
-        "file:src/shared/run-share-key.ts"
+        "file:src/shared/run-share-key.ts",
+        "file:src/shared/trial-modifiers.ts"
       ],
       "exports": [
         "symbol:src/shared/daily-seed.ts#DAILY_HISTORY_LIMIT",
+        "symbol:src/shared/daily-seed.ts#DAILY_MODIFIERS_FROM",
         "symbol:src/shared/daily-seed.ts#DAILY_SEED_DERIVATION_PREFIX",
         "symbol:src/shared/daily-seed.ts#dailyAttemptUsed",
         "symbol:src/shared/daily-seed.ts#dailyDateKeyToUtcMs",
@@ -48689,23 +48948,43 @@
         "symbol:src/shared/daily-seed.ts#dailyDayOf",
         "symbol:src/shared/daily-seed.ts#dailyDaysBetween",
         "symbol:src/shared/daily-seed.ts#dailyLeaderboardName",
+        "symbol:src/shared/daily-seed.ts#dailyModifiers",
         "symbol:src/shared/daily-seed.ts#DailyRunMark",
         "symbol:src/shared/daily-seed.ts#dailySeedForDateKey",
         "symbol:src/shared/daily-seed.ts#dailyShareKey",
         "symbol:src/shared/daily-seed.ts#DailySummary",
         "symbol:src/shared/daily-seed.ts#emptyDailyRecord",
         "symbol:src/shared/daily-seed.ts#isCountedDailyRun",
+        "symbol:src/shared/daily-seed.ts#isCountedTrialRun",
+        "symbol:src/shared/daily-seed.ts#isCountedWeeklyRun",
         "symbol:src/shared/daily-seed.ts#isDailyDateKey",
+        "symbol:src/shared/daily-seed.ts#isTrialKey",
+        "symbol:src/shared/daily-seed.ts#isWeeklyWeekKey",
         "symbol:src/shared/daily-seed.ts#normalizeDailyRecord",
+        "symbol:src/shared/daily-seed.ts#normalizeWeeklyRecord",
         "symbol:src/shared/daily-seed.ts#recordDailyAttemptEnd",
         "symbol:src/shared/daily-seed.ts#recordDailyAttemptStart",
         "symbol:src/shared/daily-seed.ts#recordDailyRank",
-        "symbol:src/shared/daily-seed.ts#summarizeDailyRecord"
+        "symbol:src/shared/daily-seed.ts#summarizeDailyRecord",
+        "symbol:src/shared/daily-seed.ts#trialLeaderboardName",
+        "symbol:src/shared/daily-seed.ts#trialModifiers",
+        "symbol:src/shared/daily-seed.ts#TrialPeriod",
+        "symbol:src/shared/daily-seed.ts#trialPeriodOf",
+        "symbol:src/shared/daily-seed.ts#trialPeriodsBetween",
+        "symbol:src/shared/daily-seed.ts#trialShareKey",
+        "symbol:src/shared/daily-seed.ts#WEEKLY_HISTORY_LIMIT",
+        "symbol:src/shared/daily-seed.ts#WEEKLY_SEED_DERIVATION_PREFIX",
+        "symbol:src/shared/daily-seed.ts#weeklyLeaderboardName",
+        "symbol:src/shared/daily-seed.ts#weeklySeedForWeekKey",
+        "symbol:src/shared/daily-seed.ts#weeklyShareKey",
+        "symbol:src/shared/daily-seed.ts#weeklyWeekKeyToUtcMs",
+        "symbol:src/shared/daily-seed.ts#weeklyWeekKeyUtc"
       ],
       "testedBy": [
         "file:src/renderer/store/runStartState.test.ts",
         "file:src/shared/achievement-variety-soak.test.ts",
-        "file:src/shared/daily-seed.test.ts"
+        "file:src/shared/daily-seed.test.ts",
+        "file:src/shared/trial-modifiers.test.ts"
       ]
     },
     {
@@ -48971,7 +49250,7 @@
       "path": "src/shared/descent-record.ts",
       "layer": "shared",
       "role": "production",
-      "lineCount": 87,
+      "lineCount": 88,
       "imports": [
         "file:src/shared/contracts.ts",
         "file:src/shared/depth-rules.ts",
@@ -48991,7 +49270,8 @@
         "file:src/shared/depth-rules.test.ts",
         "file:src/shared/descent-record.test.ts",
         "file:src/shared/descent-run-summary.test.ts",
-        "file:src/shared/endgame-chase.test.ts"
+        "file:src/shared/endgame-chase.test.ts",
+        "file:src/shared/trial-modifiers.test.ts"
       ]
     },
     {
@@ -51288,7 +51568,7 @@
       "path": "src/shared/gameplay-interaction-graph-data.json",
       "layer": "shared",
       "role": "production",
-      "lineCount": 6212,
+      "lineCount": 6305,
       "imports": [],
       "exports": [],
       "testedBy": []
@@ -56107,6 +56387,7 @@
         "file:src/renderer/store/pauseResumeExecutor.test.ts",
         "file:src/renderer/store/playingTilePressResultApplier.test.ts",
         "file:src/shared/achievement-reachability.test.ts",
+        "file:src/shared/authored-challenges.test.ts",
         "file:src/shared/classic-run-setup.test.ts",
         "file:src/shared/content-lock.test.ts",
         "file:src/shared/descent-length-rules.test.ts",
@@ -56218,7 +56499,8 @@
         "file:src/shared/elemental-encounter-goals.test.ts",
         "file:src/shared/relic-ban-rules.test.ts",
         "file:src/shared/run-from-share-key.test.ts",
-        "file:src/shared/starting-kit-rules.test.ts"
+        "file:src/shared/starting-kit-rules.test.ts",
+        "file:src/shared/trial-modifiers.test.ts"
       ]
     },
     {
@@ -56758,7 +57040,8 @@
         "file:src/shared/relic-ban-rules.test.ts",
         "file:src/shared/run-from-share-key.test.ts",
         "file:src/shared/run-share-key.test.ts",
-        "file:src/shared/starting-kit-rules.test.ts"
+        "file:src/shared/starting-kit-rules.test.ts",
+        "file:src/shared/trial-modifiers.test.ts"
       ]
     },
     {
@@ -56887,13 +57170,14 @@
       "path": "src/shared/run-soak.test.ts",
       "layer": "shared",
       "role": "test",
-      "lineCount": 240,
+      "lineCount": 250,
       "imports": [
         "file:src/shared/contracts.ts",
         "file:src/shared/game.ts",
         "file:src/shared/relic-ban-rules.ts",
         "file:src/shared/run-relic-rules.ts",
         "file:src/shared/run-soak.ts",
+        "file:src/shared/seeded-trials-soak.ts",
         "file:src/shared/test-hall-rooms.ts",
         "file:src/test/censusTimeout.ts"
       ],
@@ -56905,7 +57189,7 @@
       "path": "src/shared/run-soak.ts",
       "layer": "shared",
       "role": "production",
-      "lineCount": 2809,
+      "lineCount": 2820,
       "imports": [
         "file:src/mechanics/soak-index.ts",
         "file:src/shared/board-fold-rules.ts",
@@ -57271,7 +57555,7 @@
       "path": "src/shared/save-data.test.ts",
       "layer": "shared",
       "role": "test",
-      "lineCount": 826,
+      "lineCount": 828,
       "imports": [
         "file:src/shared/contracts.ts",
         "file:src/shared/save-data.ts",
@@ -57286,8 +57570,9 @@
       "path": "src/shared/save-data.ts",
       "layer": "shared",
       "role": "production",
-      "lineCount": 843,
+      "lineCount": 848,
       "imports": [
+        "file:src/shared/authored-challenges.ts",
         "file:src/shared/chain-tier-rules.ts",
         "file:src/shared/contracts.ts",
         "file:src/shared/cosmetic-ids.ts",
@@ -57381,6 +57666,7 @@
         "file:src/shared/achievement-reachability.test.ts",
         "file:src/shared/achievement-variety-soak.test.ts",
         "file:src/shared/achievements.test.ts",
+        "file:src/shared/authored-challenges.test.ts",
         "file:src/shared/challenge-progression.test.ts",
         "file:src/shared/cosmetic-reachability.test.ts",
         "file:src/shared/cosmetics.test.ts",
@@ -57413,7 +57699,8 @@
         "file:src/shared/run-summary-rules.test.ts",
         "file:src/shared/save-data.test.ts",
         "file:src/shared/steam-partner-config.test.ts",
-        "file:src/shared/steam-stats.test.ts"
+        "file:src/shared/steam-stats.test.ts",
+        "file:src/shared/trial-modifiers.test.ts"
       ]
     },
     {
@@ -57431,7 +57718,7 @@
       "path": "src/shared/save-field-policy.ts",
       "layer": "shared",
       "role": "production",
-      "lineCount": 236,
+      "lineCount": 252,
       "imports": [],
       "exports": [
         "symbol:src/shared/save-field-policy.ts#getSaveFieldPolicies",
@@ -57727,6 +58014,29 @@
       "imports": [],
       "exports": [],
       "testedBy": []
+    },
+    {
+      "id": "file:src/shared/seeded-trials-soak.ts",
+      "path": "src/shared/seeded-trials-soak.ts",
+      "layer": "shared",
+      "role": "production",
+      "lineCount": 36,
+      "imports": [
+        "file:src/shared/authored-challenges.ts",
+        "file:src/shared/contracts.ts",
+        "file:src/shared/daily-seed.ts",
+        "file:src/shared/run-creation-rules.ts",
+        "file:src/shared/run-from-share-key.ts",
+        "file:src/shared/trial-modifiers.ts"
+      ],
+      "exports": [
+        "symbol:src/shared/seeded-trials-soak.ts#soakChallenges",
+        "symbol:src/shared/seeded-trials-soak.ts#SoakTrial",
+        "symbol:src/shared/seeded-trials-soak.ts#soakWeeklyTrials"
+      ],
+      "testedBy": [
+        "file:src/shared/run-soak.test.ts"
+      ]
     },
     {
       "id": "file:src/shared/session-stats-rules.test.ts",
@@ -58318,7 +58628,7 @@
       "path": "src/shared/steam-leaderboards.ts",
       "layer": "shared",
       "role": "production",
-      "lineCount": 135,
+      "lineCount": 137,
       "imports": [
         "file:src/shared/contracts.ts",
         "file:src/shared/daily-seed.ts"
@@ -58339,7 +58649,8 @@
       ],
       "testedBy": [
         "file:src/shared/daily-seed.test.ts",
-        "file:src/shared/steam-partner-config.test.ts"
+        "file:src/shared/steam-partner-config.test.ts",
+        "file:src/shared/trial-modifiers.test.ts"
       ]
     },
     {
@@ -59621,6 +59932,57 @@
       "testedBy": [
         "file:src/shared/run-soak-relics.test.ts",
         "file:src/shared/trait-charge-rules.test.ts"
+      ]
+    },
+    {
+      "id": "file:src/shared/trial-modifiers.test.ts",
+      "path": "src/shared/trial-modifiers.test.ts",
+      "layer": "shared",
+      "role": "test",
+      "lineCount": 156,
+      "imports": [
+        "file:src/shared/contracts.ts",
+        "file:src/shared/daily-seed.ts",
+        "file:src/shared/descent-record.ts",
+        "file:src/shared/run-from-share-key.ts",
+        "file:src/shared/run-share-key.ts",
+        "file:src/shared/save-data.ts",
+        "file:src/shared/steam-leaderboards.ts",
+        "file:src/shared/trial-modifiers.ts"
+      ],
+      "exports": [],
+      "testedBy": []
+    },
+    {
+      "id": "file:src/shared/trial-modifiers.ts",
+      "path": "src/shared/trial-modifiers.ts",
+      "layer": "shared",
+      "role": "production",
+      "lineCount": 128,
+      "imports": [
+        "file:src/shared/depth-rules.ts",
+        "file:src/shared/i18n.ts",
+        "file:src/shared/rng.ts",
+        "file:src/shared/run-share-key.ts",
+        "file:src/shared/starting-kit-rules.ts"
+      ],
+      "exports": [
+        "symbol:src/shared/trial-modifiers.ts#DAILY_MODIFIER_POOL",
+        "symbol:src/shared/trial-modifiers.ts#dailyModifierForDateKey",
+        "symbol:src/shared/trial-modifiers.ts#TRIAL_KITS",
+        "symbol:src/shared/trial-modifiers.ts#TRIAL_RULES",
+        "symbol:src/shared/trial-modifiers.ts#TrialModifier",
+        "symbol:src/shared/trial-modifiers.ts#trialModifierCode",
+        "symbol:src/shared/trial-modifiers.ts#trialModifierLine",
+        "symbol:src/shared/trial-modifiers.ts#trialModifierName",
+        "symbol:src/shared/trial-modifiers.ts#trialModifiersLine",
+        "symbol:src/shared/trial-modifiers.ts#TrialVowModifier",
+        "symbol:src/shared/trial-modifiers.ts#WEEKLY_TRIAL_DEPTHS",
+        "symbol:src/shared/trial-modifiers.ts#weeklyTrialModifiers",
+        "symbol:src/shared/trial-modifiers.ts#withTrialModifiers"
+      ],
+      "testedBy": [
+        "file:src/shared/trial-modifiers.test.ts"
       ]
     },
     {
@@ -61194,6 +61556,22 @@
       "endLine": 112
     },
     {
+      "id": "symbol:src/mechanics/authored_challenges/hall.ts#rooms",
+      "name": "rooms",
+      "kind": "value",
+      "file": "src/mechanics/authored_challenges/hall.ts",
+      "line": 24,
+      "endLine": 63
+    },
+    {
+      "id": "symbol:src/mechanics/authored_challenges/mechanic.ts#default",
+      "name": "default",
+      "kind": "ExportAssignment",
+      "file": "src/mechanics/authored_challenges/mechanic.ts",
+      "line": 9,
+      "endLine": 47
+    },
+    {
       "id": "symbol:src/mechanics/bellows/hall.ts#rooms",
       "name": "rooms",
       "kind": "value",
@@ -61894,16 +62272,16 @@
       "name": "BLOCK_HALL_ROOMS",
       "kind": "value",
       "file": "src/mechanics/hall-index.ts",
-      "line": 55,
-      "endLine": 105
+      "line": 57,
+      "endLine": 109
     },
     {
       "id": "symbol:src/mechanics/hall-index.ts#BlockHallRoomId",
       "name": "BlockHallRoomId",
       "kind": "type",
       "file": "src/mechanics/hall-index.ts",
-      "line": 108,
-      "endLine": 108
+      "line": 112,
+      "endLine": 112
     },
     {
       "id": "symbol:src/mechanics/heavy/mechanic.ts#default",
@@ -61958,8 +62336,8 @@
       "name": "MECHANIC_BLOCKS",
       "kind": "value",
       "file": "src/mechanics/index.ts",
-      "line": 124,
-      "endLine": 124
+      "line": 126,
+      "endLine": 126
     },
     {
       "id": "symbol:src/mechanics/inscribe/mechanic.ts#default",
@@ -62570,6 +62948,30 @@
       "endLine": 45
     },
     {
+      "id": "symbol:src/mechanics/seeded_trials/hall.ts#rooms",
+      "name": "rooms",
+      "kind": "value",
+      "file": "src/mechanics/seeded_trials/hall.ts",
+      "line": 42,
+      "endLine": 82
+    },
+    {
+      "id": "symbol:src/mechanics/seeded_trials/mechanic.ts#default",
+      "name": "default",
+      "kind": "ExportAssignment",
+      "file": "src/mechanics/seeded_trials/mechanic.ts",
+      "line": 10,
+      "endLine": 50
+    },
+    {
+      "id": "symbol:src/mechanics/seeded_trials/soak.ts#invariants",
+      "name": "invariants",
+      "kind": "value",
+      "file": "src/mechanics/seeded_trials/soak.ts",
+      "line": 17,
+      "endLine": 25
+    },
+    {
       "id": "symbol:src/mechanics/session_tracking/hall.ts#rooms",
       "name": "rooms",
       "kind": "value",
@@ -62646,8 +63048,8 @@
       "name": "BLOCK_SOAK_INVARIANTS",
       "kind": "value",
       "file": "src/mechanics/soak-index.ts",
-      "line": 26,
-      "endLine": 47
+      "line": 27,
+      "endLine": 49
     },
     {
       "id": "symbol:src/mechanics/softlock_fairness/mechanic.ts#default",
@@ -66950,8 +67352,8 @@
       "name": "default",
       "kind": "ExportAssignment",
       "file": "src/renderer/components/ChooseYourPathScreen.tsx",
-      "line": 905,
-      "endLine": 905
+      "line": 1030,
+      "endLine": 1030
     },
     {
       "id": "symbol:src/renderer/components/CodexScreen.tsx#default",
@@ -67103,15 +67505,15 @@
       "kind": "value",
       "file": "src/renderer/components/DailyBoard.tsx",
       "line": 30,
-      "endLine": 96
+      "endLine": 98
     },
     {
       "id": "symbol:src/renderer/components/DailyBoard.tsx#default",
       "name": "default",
       "kind": "ExportAssignment",
       "file": "src/renderer/components/DailyBoard.tsx",
-      "line": 98,
-      "endLine": 98
+      "line": 100,
+      "endLine": 100
     },
     {
       "id": "symbol:src/renderer/components/DescentMap.tsx#DescentMap",
@@ -67662,8 +68064,8 @@
       "name": "default",
       "kind": "ExportAssignment",
       "file": "src/renderer/components/GameOverScreen.tsx",
-      "line": 625,
-      "endLine": 625
+      "line": 636,
+      "endLine": 636
     },
     {
       "id": "symbol:src/renderer/components/GamepadGlyph.tsx#GamepadGlyph",
@@ -69286,8 +69688,8 @@
       "name": "default",
       "kind": "ExportAssignment",
       "file": "src/renderer/components/ProfileScreen.tsx",
-      "line": 393,
-      "endLine": 393
+      "line": 408,
+      "endLine": 408
     },
     {
       "id": "symbol:src/renderer/components/realmAmbience.ts#pulseRealmEvent",
@@ -70150,32 +70552,32 @@
       "name": "COMBO_LOST_MS",
       "kind": "value",
       "file": "src/renderer/components/RunShell.tsx",
-      "line": 189,
-      "endLine": 189
+      "line": 193,
+      "endLine": 193
     },
     {
       "id": "symbol:src/renderer/components/RunShell.tsx#default",
       "name": "default",
       "kind": "ExportAssignment",
       "file": "src/renderer/components/RunShell.tsx",
-      "line": 1162,
-      "endLine": 1162
+      "line": 1178,
+      "endLine": 1178
     },
     {
       "id": "symbol:src/renderer/components/RunShell.tsx#RunShellProps",
       "name": "RunShellProps",
       "kind": "interface",
       "file": "src/renderer/components/RunShell.tsx",
-      "line": 99,
-      "endLine": 136
+      "line": 103,
+      "endLine": 140
     },
     {
       "id": "symbol:src/renderer/components/RunShell.tsx#RunShellTool",
       "name": "RunShellTool",
       "kind": "interface",
       "file": "src/renderer/components/RunShell.tsx",
-      "line": 86,
-      "endLine": 97
+      "line": 90,
+      "endLine": 101
     },
     {
       "id": "symbol:src/renderer/components/runShellFreshTools.ts#rememberToolCharges",
@@ -77002,6 +77404,62 @@
       "endLine": 101
     },
     {
+      "id": "symbol:src/renderer/copy/trialsCopy.ts#CHALLENGE_COPY",
+      "name": "CHALLENGE_COPY",
+      "kind": "value",
+      "file": "src/renderer/copy/trialsCopy.ts",
+      "line": 69,
+      "endLine": 82
+    },
+    {
+      "id": "symbol:src/renderer/copy/trialsCopy.ts#dailyModifierNote",
+      "name": "dailyModifierNote",
+      "kind": "value",
+      "file": "src/renderer/copy/trialsCopy.ts",
+      "line": 56,
+      "endLine": 56
+    },
+    {
+      "id": "symbol:src/renderer/copy/trialsCopy.ts#trialCopyFor",
+      "name": "trialCopyFor",
+      "kind": "value",
+      "file": "src/renderer/copy/trialsCopy.ts",
+      "line": 59,
+      "endLine": 59
+    },
+    {
+      "id": "symbol:src/renderer/copy/trialsCopy.ts#trialResultHeading",
+      "name": "trialResultHeading",
+      "kind": "value",
+      "file": "src/renderer/copy/trialsCopy.ts",
+      "line": 62,
+      "endLine": 63
+    },
+    {
+      "id": "symbol:src/renderer/copy/trialsCopy.ts#trialRunLabel",
+      "name": "trialRunLabel",
+      "kind": "value",
+      "file": "src/renderer/copy/trialsCopy.ts",
+      "line": 66,
+      "endLine": 67
+    },
+    {
+      "id": "symbol:src/renderer/copy/trialsCopy.ts#WEEKLY_TRIAL_COPY",
+      "name": "WEEKLY_TRIAL_COPY",
+      "kind": "value",
+      "file": "src/renderer/copy/trialsCopy.ts",
+      "line": 25,
+      "endLine": 53
+    },
+    {
+      "id": "symbol:src/renderer/copy/trialsCopy.ts#weekRangeLabel",
+      "name": "weekRangeLabel",
+      "kind": "value",
+      "file": "src/renderer/copy/trialsCopy.ts",
+      "line": 13,
+      "endLine": 23
+    },
+    {
       "id": "symbol:src/renderer/copy/tutorialHallCopy.ts#TUTORIAL_HALL_COPY",
       "name": "TUTORIAL_HALL_COPY",
       "kind": "value",
@@ -78623,7 +79081,7 @@
       "kind": "value",
       "file": "src/renderer/records/dailyBoard.ts",
       "line": 66,
-      "endLine": 74
+      "endLine": 75
     },
     {
       "id": "symbol:src/renderer/records/dailyBoard.ts#DailyBoardDisplay",
@@ -78975,7 +79433,7 @@
       "kind": "interface",
       "file": "src/renderer/store/appStoreTypes.ts",
       "line": 19,
-      "endLine": 189
+      "endLine": 196
     },
     {
       "id": "symbol:src/renderer/store/backgroundPersistence.ts#runPersistenceInBackground",
@@ -79902,8 +80360,8 @@
       "name": "createRunResolutionController",
       "kind": "value",
       "file": "src/renderer/store/runResolutionController.ts",
-      "line": 101,
-      "endLine": 336
+      "line": 102,
+      "endLine": 340
     },
     {
       "id": "symbol:src/renderer/store/runStartExecutor.ts#executeRunStartRequest",
@@ -79934,56 +80392,56 @@
       "name": "createRestartRun",
       "kind": "value",
       "file": "src/renderer/store/runStartState.ts",
-      "line": 171,
-      "endLine": 175
+      "line": 187,
+      "endLine": 191
     },
     {
       "id": "symbol:src/renderer/store/runStartState.ts#createRunStartPlan",
       "name": "createRunStartPlan",
       "kind": "value",
       "file": "src/renderer/store/runStartState.ts",
-      "line": 75,
-      "endLine": 168
+      "line": 81,
+      "endLine": 184
     },
     {
       "id": "symbol:src/renderer/store/runStartState.ts#createRunStartStatePatch",
       "name": "createRunStartStatePatch",
       "kind": "value",
       "file": "src/renderer/store/runStartState.ts",
-      "line": 29,
-      "endLine": 35
+      "line": 30,
+      "endLine": 36
     },
     {
       "id": "symbol:src/renderer/store/runStartState.ts#createRunStartTelemetryPayload",
       "name": "createRunStartTelemetryPayload",
       "kind": "value",
       "file": "src/renderer/store/runStartState.ts",
-      "line": 37,
-      "endLine": 46
+      "line": 38,
+      "endLine": 47
     },
     {
       "id": "symbol:src/renderer/store/runStartState.ts#RunStartRequest",
       "name": "RunStartRequest",
       "kind": "type",
       "file": "src/renderer/store/runStartState.ts",
-      "line": 62,
-      "endLine": 67
+      "line": 63,
+      "endLine": 73
     },
     {
       "id": "symbol:src/renderer/store/runStartState.ts#RunStartStatePatch",
       "name": "RunStartStatePatch",
       "kind": "interface",
       "file": "src/renderer/store/runStartState.ts",
-      "line": 22,
-      "endLine": 27
+      "line": 23,
+      "endLine": 28
     },
     {
       "id": "symbol:src/renderer/store/runStartState.ts#RunStartTelemetryExtra",
       "name": "RunStartTelemetryExtra",
       "kind": "type",
       "file": "src/renderer/store/runStartState.ts",
-      "line": 20,
-      "endLine": 20
+      "line": 21,
+      "endLine": 21
     },
     {
       "id": "symbol:src/renderer/store/runSurfaceState.ts#canPauseRunSurface",
@@ -80550,16 +81008,16 @@
       "name": "installRunPutDownTriggers",
       "kind": "value",
       "file": "src/renderer/store/useAppStore.ts",
-      "line": 1237,
-      "endLine": 1249
+      "line": 1255,
+      "endLine": 1267
     },
     {
       "id": "symbol:src/renderer/store/useAppStore.ts#putTheRunDown",
       "name": "putTheRunDown",
       "kind": "value",
       "file": "src/renderer/store/useAppStore.ts",
-      "line": 1215,
-      "endLine": 1228
+      "line": 1233,
+      "endLine": 1246
     },
     {
       "id": "symbol:src/renderer/store/useAppStore.ts#useAppStore",
@@ -80567,7 +81025,7 @@
       "kind": "value",
       "file": "src/renderer/store/useAppStore.ts",
       "line": 320,
-      "endLine": 1131
+      "endLine": 1149
     },
     {
       "id": "symbol:src/renderer/styles/theme.ts#applyHighContrastToDocument",
@@ -81992,6 +82450,102 @@
       "file": "src/shared/achievements.ts",
       "line": 121,
       "endLine": 121
+    },
+    {
+      "id": "symbol:src/shared/authored-challenges.ts#allChallengesCompleted",
+      "name": "allChallengesCompleted",
+      "kind": "value",
+      "file": "src/shared/authored-challenges.ts",
+      "line": 124,
+      "endLine": 124
+    },
+    {
+      "id": "symbol:src/shared/authored-challenges.ts#AUTHORED_CHALLENGES",
+      "name": "AUTHORED_CHALLENGES",
+      "kind": "value",
+      "file": "src/shared/authored-challenges.ts",
+      "line": 29,
+      "endLine": 90
+    },
+    {
+      "id": "symbol:src/shared/authored-challenges.ts#authoredChallenge",
+      "name": "authoredChallenge",
+      "kind": "value",
+      "file": "src/shared/authored-challenges.ts",
+      "line": 94,
+      "endLine": 94
+    },
+    {
+      "id": "symbol:src/shared/authored-challenges.ts#AuthoredChallenge",
+      "name": "AuthoredChallenge",
+      "kind": "interface",
+      "file": "src/shared/authored-challenges.ts",
+      "line": 19,
+      "endLine": 25
+    },
+    {
+      "id": "symbol:src/shared/authored-challenges.ts#challengeCompletedBy",
+      "name": "challengeCompletedBy",
+      "kind": "value",
+      "file": "src/shared/authored-challenges.ts",
+      "line": 105,
+      "endLine": 111
+    },
+    {
+      "id": "symbol:src/shared/authored-challenges.ts#challengeRunOptions",
+      "name": "challengeRunOptions",
+      "kind": "value",
+      "file": "src/shared/authored-challenges.ts",
+      "line": 99,
+      "endLine": 99
+    },
+    {
+      "id": "symbol:src/shared/authored-challenges.ts#challengesCompleted",
+      "name": "challengesCompleted",
+      "kind": "value",
+      "file": "src/shared/authored-challenges.ts",
+      "line": 119,
+      "endLine": 119
+    },
+    {
+      "id": "symbol:src/shared/authored-challenges.ts#challengeSetupLine",
+      "name": "challengeSetupLine",
+      "kind": "value",
+      "file": "src/shared/authored-challenges.ts",
+      "line": 102,
+      "endLine": 102
+    },
+    {
+      "id": "symbol:src/shared/authored-challenges.ts#isAuthoredChallengeId",
+      "name": "isAuthoredChallengeId",
+      "kind": "value",
+      "file": "src/shared/authored-challenges.ts",
+      "line": 96,
+      "endLine": 96
+    },
+    {
+      "id": "symbol:src/shared/authored-challenges.ts#isChallengeCompleted",
+      "name": "isChallengeCompleted",
+      "kind": "value",
+      "file": "src/shared/authored-challenges.ts",
+      "line": 121,
+      "endLine": 121
+    },
+    {
+      "id": "symbol:src/shared/authored-challenges.ts#normalizeChallengesCompleted",
+      "name": "normalizeChallengesCompleted",
+      "kind": "value",
+      "file": "src/shared/authored-challenges.ts",
+      "line": 114,
+      "endLine": 117
+    },
+    {
+      "id": "symbol:src/shared/authored-challenges.ts#recordChallengeCompleted",
+      "name": "recordChallengeCompleted",
+      "kind": "value",
+      "file": "src/shared/authored-challenges.ts",
+      "line": 127,
+      "endLine": 137
     },
     {
       "id": "symbol:src/shared/authored-floors.ts#AUTHORED_FLOOR_LAST_LEVEL",
@@ -85334,16 +85888,16 @@
       "name": "AchievementState",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 1444,
-      "endLine": 1444
+      "line": 1447,
+      "endLine": 1447
     },
     {
       "id": "symbol:src/shared/contracts.ts#AchievementUnlockResult",
       "name": "AchievementUnlockResult",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 1724,
-      "endLine": 1726
+      "line": 1733,
+      "endLine": 1735
     },
     {
       "id": "symbol:src/shared/contracts.ts#BoardPresentationMode",
@@ -85430,16 +85984,16 @@
       "name": "CosmeticSlot",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 1619,
-      "endLine": 1619
+      "line": 1628,
+      "endLine": 1628
     },
     {
       "id": "symbol:src/shared/contracts.ts#CrashReportSummary",
       "name": "CrashReportSummary",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1732,
-      "endLine": 1737
+      "line": 1741,
+      "endLine": 1746
     },
     {
       "id": "symbol:src/shared/contracts.ts#CURSED_LAST_BONUS_SCORE",
@@ -85454,16 +86008,16 @@
       "name": "DailyDayPersisted",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1459,
-      "endLine": 1471
+      "line": 1462,
+      "endLine": 1476
     },
     {
       "id": "symbol:src/shared/contracts.ts#DailyRecordPersisted",
       "name": "DailyRecordPersisted",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1474,
-      "endLine": 1477
+      "line": 1479,
+      "endLine": 1482
     },
     {
       "id": "symbol:src/shared/contracts.ts#DEBUG_REVEAL_MS",
@@ -85486,16 +86040,16 @@
       "name": "DescentRecordPersisted",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1447,
-      "endLine": 1456
+      "line": 1450,
+      "endLine": 1459
     },
     {
       "id": "symbol:src/shared/contracts.ts#DesktopApi",
       "name": "DesktopApi",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1760,
-      "endLine": 1819
+      "line": 1769,
+      "endLine": 1828
     },
     {
       "id": "symbol:src/shared/contracts.ts#DisplayMode",
@@ -85638,8 +86192,8 @@
       "name": "GamepadKeyboardRequest",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1714,
-      "endLine": 1721
+      "line": 1723,
+      "endLine": 1730
     },
     {
       "id": "symbol:src/shared/contracts.ts#GameplayCommandJournalEntry",
@@ -85854,16 +86408,16 @@
       "name": "PlayerStatsPersisted",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1479,
-      "endLine": 1508
+      "line": 1484,
+      "endLine": 1517
     },
     {
       "id": "symbol:src/shared/contracts.ts#PlaytestRunRecordPersisted",
       "name": "PlaytestRunRecordPersisted",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1514,
-      "endLine": 1532
+      "line": 1523,
+      "endLine": 1541
     },
     {
       "id": "symbol:src/shared/contracts.ts#Rating",
@@ -85966,32 +86520,32 @@
       "name": "RendererErrorKind",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 1740,
-      "endLine": 1740
+      "line": 1749,
+      "endLine": 1749
     },
     {
       "id": "symbol:src/shared/contracts.ts#RendererErrorReport",
       "name": "RendererErrorReport",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1743,
-      "endLine": 1748
+      "line": 1752,
+      "endLine": 1757
     },
     {
       "id": "symbol:src/shared/contracts.ts#ReplayEndEntryPersisted",
       "name": "ReplayEndEntryPersisted",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1535,
-      "endLine": 1541
+      "line": 1544,
+      "endLine": 1550
     },
     {
       "id": "symbol:src/shared/contracts.ts#ReplayRecordPersisted",
       "name": "ReplayRecordPersisted",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1544,
-      "endLine": 1551
+      "line": 1553,
+      "endLine": 1560
     },
     {
       "id": "symbol:src/shared/contracts.ts#RepriseTurn",
@@ -86022,16 +86576,16 @@
       "name": "RichPresenceState",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1627,
-      "endLine": 1631
+      "line": 1636,
+      "endLine": 1640
     },
     {
       "id": "symbol:src/shared/contracts.ts#RichPresenceToken",
       "name": "RichPresenceToken",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 1625,
-      "endLine": 1625
+      "line": 1634,
+      "endLine": 1634
     },
     {
       "id": "symbol:src/shared/contracts.ts#RunEndReason",
@@ -86046,16 +86600,16 @@
       "name": "RunHistoryRecord",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1558,
-      "endLine": 1583
+      "line": 1567,
+      "endLine": 1592
     },
     {
       "id": "symbol:src/shared/contracts.ts#RunImageSaveResult",
       "name": "RunImageSaveResult",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 1822,
-      "endLine": 1822
+      "line": 1831,
+      "endLine": 1831
     },
     {
       "id": "symbol:src/shared/contracts.ts#RunState",
@@ -86063,7 +86617,7 @@
       "kind": "interface",
       "file": "src/shared/contracts.ts",
       "line": 949,
-      "endLine": 1442
+      "endLine": 1445
     },
     {
       "id": "symbol:src/shared/contracts.ts#RunStatus",
@@ -86102,16 +86656,16 @@
       "name": "SaveData",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1585,
-      "endLine": 1616
+      "line": 1594,
+      "endLine": 1625
     },
     {
       "id": "symbol:src/shared/contracts.ts#SaveFileCheckResult",
       "name": "SaveFileCheckResult",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 1756,
-      "endLine": 1758
+      "line": 1765,
+      "endLine": 1767
     },
     {
       "id": "symbol:src/shared/contracts.ts#SCHOLAR_STYLE_FLOOR_BONUS_SCORE",
@@ -86166,64 +86720,64 @@
       "name": "SteamDailyBoardView",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1696,
-      "endLine": 1708
+      "line": 1705,
+      "endLine": 1717
     },
     {
       "id": "symbol:src/shared/contracts.ts#SteamDailyResult",
       "name": "SteamDailyResult",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1672,
-      "endLine": 1675
+      "line": 1681,
+      "endLine": 1684
     },
     {
       "id": "symbol:src/shared/contracts.ts#SteamDailyRun",
       "name": "SteamDailyRun",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1665,
-      "endLine": 1669
+      "line": 1674,
+      "endLine": 1678
     },
     {
       "id": "symbol:src/shared/contracts.ts#SteamLeaderboardId",
       "name": "SteamLeaderboardId",
       "kind": "type",
       "file": "src/shared/contracts.ts",
-      "line": 1645,
-      "endLine": 1645
+      "line": 1654,
+      "endLine": 1654
     },
     {
       "id": "symbol:src/shared/contracts.ts#SteamLeaderboardRow",
       "name": "SteamLeaderboardRow",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1677,
-      "endLine": 1683
+      "line": 1686,
+      "endLine": 1692
     },
     {
       "id": "symbol:src/shared/contracts.ts#SteamLeaderboardRun",
       "name": "SteamLeaderboardRun",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1652,
-      "endLine": 1662
+      "line": 1661,
+      "endLine": 1671
     },
     {
       "id": "symbol:src/shared/contracts.ts#SteamLeaderboardView",
       "name": "SteamLeaderboardView",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1686,
-      "endLine": 1690
+      "line": 1695,
+      "endLine": 1699
     },
     {
       "id": "symbol:src/shared/contracts.ts#SteamRunStats",
       "name": "SteamRunStats",
       "kind": "interface",
       "file": "src/shared/contracts.ts",
-      "line": 1638,
-      "endLine": 1642
+      "line": 1647,
+      "endLine": 1651
     },
     {
       "id": "symbol:src/shared/contracts.ts#SubscreenReturnView",
@@ -86342,16 +86896,16 @@
       "name": "CARD_BACK_IDS",
       "kind": "value",
       "file": "src/shared/cosmetic-ids.ts",
-      "line": 50,
-      "endLine": 58
+      "line": 54,
+      "endLine": 62
     },
     {
       "id": "symbol:src/shared/cosmetic-ids.ts#CardBackId",
       "name": "CardBackId",
       "kind": "type",
       "file": "src/shared/cosmetic-ids.ts",
-      "line": 60,
-      "endLine": 60
+      "line": 64,
+      "endLine": 64
     },
     {
       "id": "symbol:src/shared/cosmetic-ids.ts#COSMETIC_IDS",
@@ -86359,199 +86913,199 @@
       "kind": "value",
       "file": "src/shared/cosmetic-ids.ts",
       "line": 1,
-      "endLine": 45
+      "endLine": 49
     },
     {
       "id": "symbol:src/shared/cosmetic-ids.ts#COSMETIC_SLOTS",
       "name": "COSMETIC_SLOTS",
       "kind": "value",
       "file": "src/shared/cosmetic-ids.ts",
-      "line": 64,
-      "endLine": 64
+      "line": 68,
+      "endLine": 68
     },
     {
       "id": "symbol:src/shared/cosmetic-ids.ts#CosmeticId",
       "name": "CosmeticId",
       "kind": "type",
       "file": "src/shared/cosmetic-ids.ts",
-      "line": 47,
-      "endLine": 47
+      "line": 51,
+      "endLine": 51
     },
     {
       "id": "symbol:src/shared/cosmetic-ids.ts#cosmeticSlotOfId",
       "name": "cosmeticSlotOfId",
       "kind": "value",
       "file": "src/shared/cosmetic-ids.ts",
-      "line": 70,
-      "endLine": 76
+      "line": 74,
+      "endLine": 80
     },
     {
       "id": "symbol:src/shared/cosmetics.ts#CardBackId",
       "name": "CardBackId",
       "kind": "ExportSpecifier",
       "file": "src/shared/cosmetics.ts",
-      "line": 5,
-      "endLine": 5
+      "line": 6,
+      "endLine": 6
     },
     {
       "id": "symbol:src/shared/cosmetics.ts#COSMETIC_CATALOG",
       "name": "COSMETIC_CATALOG",
       "kind": "value",
       "file": "src/shared/cosmetics.ts",
-      "line": 34,
-      "endLine": 422
+      "line": 40,
+      "endLine": 458
     },
     {
       "id": "symbol:src/shared/cosmetics.ts#COSMETIC_IDS",
       "name": "COSMETIC_IDS",
       "kind": "ExportSpecifier",
       "file": "src/shared/cosmetics.ts",
-      "line": 5,
-      "endLine": 5
+      "line": 6,
+      "endLine": 6
     },
     {
       "id": "symbol:src/shared/cosmetics.ts#COSMETIC_UNLOCK_PREFIX",
       "name": "COSMETIC_UNLOCK_PREFIX",
       "kind": "value",
       "file": "src/shared/cosmetics.ts",
-      "line": 32,
-      "endLine": 32
+      "line": 38,
+      "endLine": 38
     },
     {
       "id": "symbol:src/shared/cosmetics.ts#CosmeticDefinition",
       "name": "CosmeticDefinition",
       "kind": "interface",
       "file": "src/shared/cosmetics.ts",
-      "line": 9,
-      "endLine": 25
+      "line": 10,
+      "endLine": 31
     },
     {
       "id": "symbol:src/shared/cosmetics.ts#CosmeticId",
       "name": "CosmeticId",
       "kind": "ExportSpecifier",
       "file": "src/shared/cosmetics.ts",
-      "line": 5,
-      "endLine": 5
+      "line": 6,
+      "endLine": 6
     },
     {
       "id": "symbol:src/shared/cosmetics.ts#cosmeticIsOwned",
       "name": "cosmeticIsOwned",
       "kind": "value",
       "file": "src/shared/cosmetics.ts",
-      "line": 431,
-      "endLine": 440
+      "line": 467,
+      "endLine": 479
     },
     {
       "id": "symbol:src/shared/cosmetics.ts#CosmeticSlot",
       "name": "CosmeticSlot",
       "kind": "ExportSpecifier",
       "file": "src/shared/cosmetics.ts",
-      "line": 6,
-      "endLine": 6
+      "line": 7,
+      "endLine": 7
     },
     {
       "id": "symbol:src/shared/cosmetics.ts#CosmeticStateRow",
       "name": "CosmeticStateRow",
       "kind": "interface",
       "file": "src/shared/cosmetics.ts",
-      "line": 27,
-      "endLine": 30
+      "line": 33,
+      "endLine": 36
     },
     {
       "id": "symbol:src/shared/cosmetics.ts#CosmeticStatus",
       "name": "CosmeticStatus",
       "kind": "type",
       "file": "src/shared/cosmetics.ts",
-      "line": 8,
-      "endLine": 8
+      "line": 9,
+      "endLine": 9
     },
     {
       "id": "symbol:src/shared/cosmetics.ts#cosmeticUnlockTag",
       "name": "cosmeticUnlockTag",
       "kind": "value",
       "file": "src/shared/cosmetics.ts",
-      "line": 429,
-      "endLine": 429
+      "line": 465,
+      "endLine": 465
     },
     {
       "id": "symbol:src/shared/cosmetics.ts#deriveCosmeticStates",
       "name": "deriveCosmeticStates",
       "kind": "value",
       "file": "src/shared/cosmetics.ts",
-      "line": 457,
-      "endLine": 483
+      "line": 496,
+      "endLine": 522
     },
     {
       "id": "symbol:src/shared/cosmetics.ts#equipCosmetic",
       "name": "equipCosmetic",
       "kind": "value",
       "file": "src/shared/cosmetics.ts",
-      "line": 514,
-      "endLine": 520
+      "line": 553,
+      "endLine": 559
     },
     {
       "id": "symbol:src/shared/cosmetics.ts#getCosmeticCatalogRows",
       "name": "getCosmeticCatalogRows",
       "kind": "value",
       "file": "src/shared/cosmetics.ts",
-      "line": 424,
-      "endLine": 425
+      "line": 460,
+      "endLine": 461
     },
     {
       "id": "symbol:src/shared/cosmetics.ts#getCosmeticCollectionRows",
       "name": "getCosmeticCollectionRows",
       "kind": "value",
       "file": "src/shared/cosmetics.ts",
-      "line": 490,
-      "endLine": 490
+      "line": 529,
+      "endLine": 529
     },
     {
       "id": "symbol:src/shared/cosmetics.ts#getCosmeticProgressTrackRows",
       "name": "getCosmeticProgressTrackRows",
       "kind": "ExportSpecifier",
       "file": "src/shared/cosmetics.ts",
-      "line": 523,
-      "endLine": 523
+      "line": 562,
+      "endLine": 562
     },
     {
       "id": "symbol:src/shared/cosmetics.ts#getCosmeticTrackRows",
       "name": "getCosmeticTrackRows",
       "kind": "ExportSpecifier",
       "file": "src/shared/cosmetics.ts",
-      "line": 523,
-      "endLine": 523
+      "line": 562,
+      "endLine": 562
     },
     {
       "id": "symbol:src/shared/cosmetics.ts#getEquippedCardBackId",
       "name": "getEquippedCardBackId",
       "kind": "value",
       "file": "src/shared/cosmetics.ts",
-      "line": 505,
-      "endLine": 508
+      "line": 544,
+      "endLine": 547
     },
     {
       "id": "symbol:src/shared/cosmetics.ts#getEquippedCosmeticId",
       "name": "getEquippedCosmeticId",
       "kind": "value",
       "file": "src/shared/cosmetics.ts",
-      "line": 497,
-      "endLine": 498
+      "line": 536,
+      "endLine": 537
     },
     {
       "id": "symbol:src/shared/cosmetics.ts#getOwnedCosmeticIds",
       "name": "getOwnedCosmeticIds",
       "kind": "value",
       "file": "src/shared/cosmetics.ts",
-      "line": 492,
-      "endLine": 495
+      "line": 531,
+      "endLine": 534
     },
     {
       "id": "symbol:src/shared/cosmetics.ts#isCardBackId",
       "name": "isCardBackId",
       "kind": "value",
       "file": "src/shared/cosmetics.ts",
-      "line": 502,
-      "endLine": 502
+      "line": 541,
+      "endLine": 541
     },
     {
       "id": "symbol:src/shared/crash-report-summary.ts#describeCrashReports",
@@ -86790,160 +87344,320 @@
       "name": "DAILY_HISTORY_LIMIT",
       "kind": "value",
       "file": "src/shared/daily-seed.ts",
-      "line": 38,
-      "endLine": 38
+      "line": 50,
+      "endLine": 50
+    },
+    {
+      "id": "symbol:src/shared/daily-seed.ts#DAILY_MODIFIERS_FROM",
+      "name": "DAILY_MODIFIERS_FROM",
+      "kind": "value",
+      "file": "src/shared/daily-seed.ts",
+      "line": 44,
+      "endLine": 44
     },
     {
       "id": "symbol:src/shared/daily-seed.ts#DAILY_SEED_DERIVATION_PREFIX",
       "name": "DAILY_SEED_DERIVATION_PREFIX",
       "kind": "value",
       "file": "src/shared/daily-seed.ts",
-      "line": 35,
-      "endLine": 35
+      "line": 36,
+      "endLine": 36
     },
     {
       "id": "symbol:src/shared/daily-seed.ts#dailyAttemptUsed",
       "name": "dailyAttemptUsed",
       "kind": "value",
       "file": "src/shared/daily-seed.ts",
-      "line": 120,
-      "endLine": 121
+      "line": 229,
+      "endLine": 229
     },
     {
       "id": "symbol:src/shared/daily-seed.ts#dailyDateKeyToUtcMs",
       "name": "dailyDateKeyToUtcMs",
       "kind": "value",
       "file": "src/shared/daily-seed.ts",
-      "line": 51,
-      "endLine": 57
+      "line": 63,
+      "endLine": 69
     },
     {
       "id": "symbol:src/shared/daily-seed.ts#dailyDateKeyUtc",
       "name": "dailyDateKeyUtc",
       "kind": "value",
       "file": "src/shared/daily-seed.ts",
-      "line": 45,
-      "endLine": 48
+      "line": 57,
+      "endLine": 60
     },
     {
       "id": "symbol:src/shared/daily-seed.ts#dailyDayOf",
       "name": "dailyDayOf",
       "kind": "value",
       "file": "src/shared/daily-seed.ts",
-      "line": 124,
-      "endLine": 125
+      "line": 232,
+      "endLine": 233
     },
     {
       "id": "symbol:src/shared/daily-seed.ts#dailyDaysBetween",
       "name": "dailyDaysBetween",
       "kind": "value",
       "file": "src/shared/daily-seed.ts",
-      "line": 78,
-      "endLine": 83
+      "line": 172,
+      "endLine": 177
     },
     {
       "id": "symbol:src/shared/daily-seed.ts#dailyLeaderboardName",
       "name": "dailyLeaderboardName",
       "kind": "value",
       "file": "src/shared/daily-seed.ts",
-      "line": 75,
-      "endLine": 75
+      "line": 90,
+      "endLine": 93
+    },
+    {
+      "id": "symbol:src/shared/daily-seed.ts#dailyModifiers",
+      "name": "dailyModifiers",
+      "kind": "value",
+      "file": "src/shared/daily-seed.ts",
+      "line": 80,
+      "endLine": 80
     },
     {
       "id": "symbol:src/shared/daily-seed.ts#DailyRunMark",
       "name": "DailyRunMark",
       "kind": "type",
       "file": "src/shared/daily-seed.ts",
-      "line": 201,
-      "endLine": 201
+      "line": 319,
+      "endLine": 319
     },
     {
       "id": "symbol:src/shared/daily-seed.ts#dailySeedForDateKey",
       "name": "dailySeedForDateKey",
       "kind": "value",
       "file": "src/shared/daily-seed.ts",
-      "line": 62,
-      "endLine": 65
+      "line": 74,
+      "endLine": 77
     },
     {
       "id": "symbol:src/shared/daily-seed.ts#dailyShareKey",
       "name": "dailyShareKey",
       "kind": "value",
       "file": "src/shared/daily-seed.ts",
-      "line": 68,
-      "endLine": 72
+      "line": 83,
+      "endLine": 84
     },
     {
       "id": "symbol:src/shared/daily-seed.ts#DailySummary",
       "name": "DailySummary",
       "kind": "interface",
       "file": "src/shared/daily-seed.ts",
-      "line": 171,
-      "endLine": 178
+      "line": 287,
+      "endLine": 295
     },
     {
       "id": "symbol:src/shared/daily-seed.ts#emptyDailyRecord",
       "name": "emptyDailyRecord",
       "kind": "value",
       "file": "src/shared/daily-seed.ts",
-      "line": 85,
-      "endLine": 85
+      "line": 179,
+      "endLine": 179
     },
     {
       "id": "symbol:src/shared/daily-seed.ts#isCountedDailyRun",
       "name": "isCountedDailyRun",
       "kind": "value",
       "file": "src/shared/daily-seed.ts",
-      "line": 204,
-      "endLine": 205
+      "line": 326,
+      "endLine": 327
+    },
+    {
+      "id": "symbol:src/shared/daily-seed.ts#isCountedTrialRun",
+      "name": "isCountedTrialRun",
+      "kind": "value",
+      "file": "src/shared/daily-seed.ts",
+      "line": 322,
+      "endLine": 323
+    },
+    {
+      "id": "symbol:src/shared/daily-seed.ts#isCountedWeeklyRun",
+      "name": "isCountedWeeklyRun",
+      "kind": "value",
+      "file": "src/shared/daily-seed.ts",
+      "line": 330,
+      "endLine": 331
     },
     {
       "id": "symbol:src/shared/daily-seed.ts#isDailyDateKey",
       "name": "isDailyDateKey",
       "kind": "value",
       "file": "src/shared/daily-seed.ts",
-      "line": 59,
-      "endLine": 59
+      "line": 71,
+      "endLine": 71
+    },
+    {
+      "id": "symbol:src/shared/daily-seed.ts#isTrialKey",
+      "name": "isTrialKey",
+      "kind": "value",
+      "file": "src/shared/daily-seed.ts",
+      "line": 147,
+      "endLine": 147
+    },
+    {
+      "id": "symbol:src/shared/daily-seed.ts#isWeeklyWeekKey",
+      "name": "isWeeklyWeekKey",
+      "kind": "value",
+      "file": "src/shared/daily-seed.ts",
+      "line": 126,
+      "endLine": 126
     },
     {
       "id": "symbol:src/shared/daily-seed.ts#normalizeDailyRecord",
       "name": "normalizeDailyRecord",
       "kind": "value",
       "file": "src/shared/daily-seed.ts",
-      "line": 105,
-      "endLine": 115
+      "line": 217,
+      "endLine": 217
+    },
+    {
+      "id": "symbol:src/shared/daily-seed.ts#normalizeWeeklyRecord",
+      "name": "normalizeWeeklyRecord",
+      "kind": "value",
+      "file": "src/shared/daily-seed.ts",
+      "line": 220,
+      "endLine": 220
     },
     {
       "id": "symbol:src/shared/daily-seed.ts#recordDailyAttemptEnd",
       "name": "recordDailyAttemptEnd",
       "kind": "value",
       "file": "src/shared/daily-seed.ts",
-      "line": 144,
-      "endLine": 162
+      "line": 259,
+      "endLine": 278
     },
     {
       "id": "symbol:src/shared/daily-seed.ts#recordDailyAttemptStart",
       "name": "recordDailyAttemptStart",
       "kind": "value",
       "file": "src/shared/daily-seed.ts",
-      "line": 136,
-      "endLine": 141
+      "line": 250,
+      "endLine": 256
     },
     {
       "id": "symbol:src/shared/daily-seed.ts#recordDailyRank",
       "name": "recordDailyRank",
       "kind": "value",
       "file": "src/shared/daily-seed.ts",
-      "line": 165,
-      "endLine": 169
+      "line": 281,
+      "endLine": 285
     },
     {
       "id": "symbol:src/shared/daily-seed.ts#summarizeDailyRecord",
       "name": "summarizeDailyRecord",
       "kind": "value",
       "file": "src/shared/daily-seed.ts",
-      "line": 180,
-      "endLine": 198
+      "line": 298,
+      "endLine": 316
+    },
+    {
+      "id": "symbol:src/shared/daily-seed.ts#trialLeaderboardName",
+      "name": "trialLeaderboardName",
+      "kind": "value",
+      "file": "src/shared/daily-seed.ts",
+      "line": 158,
+      "endLine": 159
+    },
+    {
+      "id": "symbol:src/shared/daily-seed.ts#trialModifiers",
+      "name": "trialModifiers",
+      "kind": "value",
+      "file": "src/shared/daily-seed.ts",
+      "line": 150,
+      "endLine": 151
+    },
+    {
+      "id": "symbol:src/shared/daily-seed.ts#TrialPeriod",
+      "name": "TrialPeriod",
+      "kind": "type",
+      "file": "src/shared/daily-seed.ts",
+      "line": 143,
+      "endLine": 143
+    },
+    {
+      "id": "symbol:src/shared/daily-seed.ts#trialPeriodOf",
+      "name": "trialPeriodOf",
+      "kind": "value",
+      "file": "src/shared/daily-seed.ts",
+      "line": 145,
+      "endLine": 145
+    },
+    {
+      "id": "symbol:src/shared/daily-seed.ts#trialPeriodsBetween",
+      "name": "trialPeriodsBetween",
+      "kind": "value",
+      "file": "src/shared/daily-seed.ts",
+      "line": 162,
+      "endLine": 169
+    },
+    {
+      "id": "symbol:src/shared/daily-seed.ts#trialShareKey",
+      "name": "trialShareKey",
+      "kind": "value",
+      "file": "src/shared/daily-seed.ts",
+      "line": 154,
+      "endLine": 155
+    },
+    {
+      "id": "symbol:src/shared/daily-seed.ts#WEEKLY_HISTORY_LIMIT",
+      "name": "WEEKLY_HISTORY_LIMIT",
+      "kind": "value",
+      "file": "src/shared/daily-seed.ts",
+      "line": 47,
+      "endLine": 47
+    },
+    {
+      "id": "symbol:src/shared/daily-seed.ts#WEEKLY_SEED_DERIVATION_PREFIX",
+      "name": "WEEKLY_SEED_DERIVATION_PREFIX",
+      "kind": "value",
+      "file": "src/shared/daily-seed.ts",
+      "line": 38,
+      "endLine": 38
+    },
+    {
+      "id": "symbol:src/shared/daily-seed.ts#weeklyLeaderboardName",
+      "name": "weeklyLeaderboardName",
+      "kind": "value",
+      "file": "src/shared/daily-seed.ts",
+      "line": 139,
+      "endLine": 140
+    },
+    {
+      "id": "symbol:src/shared/daily-seed.ts#weeklySeedForWeekKey",
+      "name": "weeklySeedForWeekKey",
+      "kind": "value",
+      "file": "src/shared/daily-seed.ts",
+      "line": 129,
+      "endLine": 132
+    },
+    {
+      "id": "symbol:src/shared/daily-seed.ts#weeklyShareKey",
+      "name": "weeklyShareKey",
+      "kind": "value",
+      "file": "src/shared/daily-seed.ts",
+      "line": 135,
+      "endLine": 136
+    },
+    {
+      "id": "symbol:src/shared/daily-seed.ts#weeklyWeekKeyToUtcMs",
+      "name": "weeklyWeekKeyToUtcMs",
+      "kind": "value",
+      "file": "src/shared/daily-seed.ts",
+      "line": 116,
+      "endLine": 124
+    },
+    {
+      "id": "symbol:src/shared/daily-seed.ts#weeklyWeekKeyUtc",
+      "name": "weeklyWeekKeyUtc",
+      "kind": "value",
+      "file": "src/shared/daily-seed.ts",
+      "line": 105,
+      "endLine": 113
     },
     {
       "id": "symbol:src/shared/deep-census.ts#DEEP_CENSUS_FLOORS",
@@ -87311,7 +88025,7 @@
       "kind": "value",
       "file": "src/shared/descent-record.ts",
       "line": 63,
-      "endLine": 86
+      "endLine": 87
     },
     {
       "id": "symbol:src/shared/descent-record.ts#runFelledWarden",
@@ -100134,8 +100848,8 @@
       "name": "fuseCordOpening",
       "kind": "value",
       "file": "src/shared/run-soak.ts",
-      "line": 1700,
-      "endLine": 1710
+      "line": 1702,
+      "endLine": 1712
     },
     {
       "id": "symbol:src/shared/run-soak.ts#INFORMED_SOAK_PLAYERS",
@@ -100174,8 +100888,8 @@
       "name": "SOAK_INVARIANTS",
       "kind": "value",
       "file": "src/shared/run-soak.ts",
-      "line": 906,
-      "endLine": 1688
+      "line": 908,
+      "endLine": 1690
     },
     {
       "id": "symbol:src/shared/run-soak.ts#SOAK_PAYBACK_KIND",
@@ -100230,8 +100944,8 @@
       "name": "SoakCheck",
       "kind": "type",
       "file": "src/shared/run-soak.ts",
-      "line": 855,
-      "endLine": 855
+      "line": 857,
+      "endLine": 857
     },
     {
       "id": "symbol:src/shared/run-soak.ts#SoakGoldSource",
@@ -100342,8 +101056,8 @@
       "name": "soakRun",
       "kind": "value",
       "file": "src/shared/run-soak.ts",
-      "line": 1723,
-      "endLine": 2808
+      "line": 1725,
+      "endLine": 2819
     },
     {
       "id": "symbol:src/shared/run-soak.ts#SoakRunReport",
@@ -100351,7 +101065,7 @@
       "kind": "interface",
       "file": "src/shared/run-soak.ts",
       "line": 676,
-      "endLine": 852
+      "endLine": 854
     },
     {
       "id": "symbol:src/shared/run-soak.ts#soakStartingKit",
@@ -100366,8 +101080,8 @@
       "name": "SoakStopChoiceTally",
       "kind": "interface",
       "file": "src/shared/run-soak.ts",
-      "line": 872,
-      "endLine": 897
+      "line": 874,
+      "endLine": 899
     },
     {
       "id": "symbol:src/shared/run-soak.ts#SoakStopRecord",
@@ -100846,216 +101560,216 @@
       "name": "ACHIEVEMENT_IDS",
       "kind": "value",
       "file": "src/shared/save-data.ts",
-      "line": 112,
-      "endLine": 162
+      "line": 113,
+      "endLine": 163
     },
     {
       "id": "symbol:src/shared/save-data.ts#createAchievementState",
       "name": "createAchievementState",
       "kind": "value",
       "file": "src/shared/save-data.ts",
-      "line": 164,
-      "endLine": 171
+      "line": 165,
+      "endLine": 172
     },
     {
       "id": "symbol:src/shared/save-data.ts#createDefaultSaveData",
       "name": "createDefaultSaveData",
       "kind": "value",
       "file": "src/shared/save-data.ts",
-      "line": 410,
-      "endLine": 422
+      "line": 411,
+      "endLine": 423
     },
     {
       "id": "symbol:src/shared/save-data.ts#DEFAULT_SETTINGS",
       "name": "DEFAULT_SETTINGS",
       "kind": "value",
       "file": "src/shared/save-data.ts",
-      "line": 39,
-      "endLine": 71
+      "line": 40,
+      "endLine": 72
     },
     {
       "id": "symbol:src/shared/save-data.ts#MACHINE_LOCAL_SETTING_KEYS",
       "name": "MACHINE_LOCAL_SETTING_KEYS",
       "kind": "value",
       "file": "src/shared/save-data.ts",
-      "line": 631,
-      "endLine": 631
+      "line": 632,
+      "endLine": 632
     },
     {
       "id": "symbol:src/shared/save-data.ts#MachineLocalSettingKey",
       "name": "MachineLocalSettingKey",
       "kind": "type",
       "file": "src/shared/save-data.ts",
-      "line": 632,
-      "endLine": 632
+      "line": 633,
+      "endLine": 633
     },
     {
       "id": "symbol:src/shared/save-data.ts#MachineLocalSettings",
       "name": "MachineLocalSettings",
       "kind": "type",
       "file": "src/shared/save-data.ts",
-      "line": 633,
-      "endLine": 633
+      "line": 634,
+      "endLine": 634
     },
     {
       "id": "symbol:src/shared/save-data.ts#mergeBestFloorNoPowers",
       "name": "mergeBestFloorNoPowers",
       "kind": "value",
       "file": "src/shared/save-data.ts",
-      "line": 822,
-      "endLine": 833
+      "line": 827,
+      "endLine": 838
     },
     {
       "id": "symbol:src/shared/save-data.ts#mergeChainFloorStats",
       "name": "mergeChainFloorStats",
       "kind": "value",
       "file": "src/shared/save-data.ts",
-      "line": 795,
-      "endLine": 808
+      "line": 800,
+      "endLine": 813
     },
     {
       "id": "symbol:src/shared/save-data.ts#mergeEncoreFromRun",
       "name": "mergeEncoreFromRun",
       "kind": "value",
       "file": "src/shared/save-data.ts",
-      "line": 835,
-      "endLine": 842
+      "line": 840,
+      "endLine": 847
     },
     {
       "id": "symbol:src/shared/save-data.ts#mergeRunsFinished",
       "name": "mergeRunsFinished",
       "kind": "value",
       "file": "src/shared/save-data.ts",
-      "line": 814,
-      "endLine": 820
+      "line": 819,
+      "endLine": 825
     },
     {
       "id": "symbol:src/shared/save-data.ts#normalizeMachineLocalSettings",
       "name": "normalizeMachineLocalSettings",
       "kind": "value",
       "file": "src/shared/save-data.ts",
-      "line": 638,
-      "endLine": 651
+      "line": 639,
+      "endLine": 652
     },
     {
       "id": "symbol:src/shared/save-data.ts#normalizeRunSummary",
       "name": "normalizeRunSummary",
       "kind": "value",
       "file": "src/shared/save-data.ts",
-      "line": 304,
-      "endLine": 408
+      "line": 305,
+      "endLine": 409
     },
     {
       "id": "symbol:src/shared/save-data.ts#normalizeSaveData",
       "name": "normalizeSaveData",
       "kind": "value",
       "file": "src/shared/save-data.ts",
-      "line": 689,
-      "endLine": 771
+      "line": 690,
+      "endLine": 776
     },
     {
       "id": "symbol:src/shared/save-data.ts#normalizeUnknownSaveData",
       "name": "normalizeUnknownSaveData",
       "kind": "value",
       "file": "src/shared/save-data.ts",
-      "line": 600,
-      "endLine": 603
+      "line": 601,
+      "endLine": 604
     },
     {
       "id": "symbol:src/shared/save-data.ts#normalizeUnknownSaveDataOrThrow",
       "name": "normalizeUnknownSaveDataOrThrow",
       "kind": "value",
       "file": "src/shared/save-data.ts",
-      "line": 605,
-      "endLine": 617
+      "line": 606,
+      "endLine": 618
     },
     {
       "id": "symbol:src/shared/save-data.ts#normalizeUnknownSettings",
       "name": "normalizeUnknownSettings",
       "kind": "value",
       "file": "src/shared/save-data.ts",
-      "line": 619,
-      "endLine": 622
+      "line": 620,
+      "endLine": 623
     },
     {
       "id": "symbol:src/shared/save-data.ts#normalizeUnknownSettingsOrThrow",
       "name": "normalizeUnknownSettingsOrThrow",
       "kind": "value",
       "file": "src/shared/save-data.ts",
-      "line": 681,
-      "endLine": 687
+      "line": 682,
+      "endLine": 688
     },
     {
       "id": "symbol:src/shared/save-data.ts#overlayMachineLocalSettings",
       "name": "overlayMachineLocalSettings",
       "kind": "value",
       "file": "src/shared/save-data.ts",
-      "line": 663,
-      "endLine": 669
+      "line": 664,
+      "endLine": 670
     },
     {
       "id": "symbol:src/shared/save-data.ts#RUN_HISTORY_SEED_CAP",
       "name": "RUN_HISTORY_SEED_CAP",
       "kind": "value",
       "file": "src/shared/save-data.ts",
-      "line": 187,
-      "endLine": 187
+      "line": 188,
+      "endLine": 188
     },
     {
       "id": "symbol:src/shared/save-data.ts#saveDataBoundarySchema",
       "name": "saveDataBoundarySchema",
       "kind": "value",
       "file": "src/shared/save-data.ts",
-      "line": 462,
-      "endLine": 480
+      "line": 463,
+      "endLine": 481
     },
     {
       "id": "symbol:src/shared/save-data.ts#SETTINGS_NUMERIC_RANGES",
       "name": "SETTINGS_NUMERIC_RANGES",
       "kind": "value",
       "file": "src/shared/save-data.ts",
-      "line": 103,
-      "endLine": 110
+      "line": 104,
+      "endLine": 111
     },
     {
       "id": "symbol:src/shared/save-data.ts#settingsBoundarySchema",
       "name": "settingsBoundarySchema",
       "kind": "value",
       "file": "src/shared/save-data.ts",
-      "line": 430,
-      "endLine": 458
+      "line": 431,
+      "endLine": 459
     },
     {
       "id": "symbol:src/shared/save-data.ts#splitMachineLocalSettings",
       "name": "splitMachineLocalSettings",
       "kind": "value",
       "file": "src/shared/save-data.ts",
-      "line": 654,
-      "endLine": 657
+      "line": 655,
+      "endLine": 658
     },
     {
       "id": "symbol:src/shared/save-data.ts#SyncedSaveData",
       "name": "SyncedSaveData",
       "kind": "type",
       "file": "src/shared/save-data.ts",
-      "line": 635,
-      "endLine": 635
+      "line": 636,
+      "endLine": 636
     },
     {
       "id": "symbol:src/shared/save-data.ts#withoutMachineLocalSettings",
       "name": "withoutMachineLocalSettings",
       "kind": "value",
       "file": "src/shared/save-data.ts",
-      "line": 672,
-      "endLine": 679
+      "line": 673,
+      "endLine": 680
     },
     {
       "id": "symbol:src/shared/save-field-policy.ts#getSaveFieldPolicies",
       "name": "getSaveFieldPolicies",
       "kind": "value",
       "file": "src/shared/save-field-policy.ts",
-      "line": 229,
-      "endLine": 230
+      "line": 245,
+      "endLine": 246
     },
     {
       "id": "symbol:src/shared/save-field-policy.ts#SAVE_FIELD_POLICY_VERSION",
@@ -101086,8 +101800,8 @@
       "name": "shouldSaveFieldRequireMigration",
       "kind": "value",
       "file": "src/shared/save-field-policy.ts",
-      "line": 232,
-      "endLine": 235
+      "line": 248,
+      "endLine": 251
     },
     {
       "id": "symbol:src/shared/save-location.ts#formatSteamCloudRules",
@@ -101648,6 +102362,30 @@
       "file": "src/shared/secondary-objectives.ts",
       "line": 9,
       "endLine": 9
+    },
+    {
+      "id": "symbol:src/shared/seeded-trials-soak.ts#soakChallenges",
+      "name": "soakChallenges",
+      "kind": "value",
+      "file": "src/shared/seeded-trials-soak.ts",
+      "line": 31,
+      "endLine": 35
+    },
+    {
+      "id": "symbol:src/shared/seeded-trials-soak.ts#SoakTrial",
+      "name": "SoakTrial",
+      "kind": "interface",
+      "file": "src/shared/seeded-trials-soak.ts",
+      "line": 13,
+      "endLine": 16
+    },
+    {
+      "id": "symbol:src/shared/seeded-trials-soak.ts#soakWeeklyTrials",
+      "name": "soakWeeklyTrials",
+      "kind": "value",
+      "file": "src/shared/seeded-trials-soak.ts",
+      "line": 19,
+      "endLine": 28
     },
     {
       "id": "symbol:src/shared/session-stats-rules.ts#addTileTraitCountStats",
@@ -102822,8 +103560,8 @@
       "name": "normalizeSteamDailyBoardRequest",
       "kind": "value",
       "file": "src/shared/steam-leaderboards.ts",
-      "line": 84,
-      "endLine": 88
+      "line": 85,
+      "endLine": 89
     },
     {
       "id": "symbol:src/shared/steam-leaderboards.ts#normalizeSteamDailyRun",
@@ -102831,7 +103569,7 @@
       "kind": "value",
       "file": "src/shared/steam-leaderboards.ts",
       "line": 70,
-      "endLine": 78
+      "endLine": 79
     },
     {
       "id": "symbol:src/shared/steam-leaderboards.ts#normalizeSteamLeaderboardRun",
@@ -102870,8 +103608,8 @@
       "name": "steamDailyDayOpen",
       "kind": "value",
       "file": "src/shared/steam-leaderboards.ts",
-      "line": 94,
-      "endLine": 98
+      "line": 95,
+      "endLine": 100
     },
     {
       "id": "symbol:src/shared/steam-leaderboards.ts#SteamLeaderboardDefinition",
@@ -102886,24 +103624,24 @@
       "name": "steamLeaderboardRow",
       "kind": "value",
       "file": "src/shared/steam-leaderboards.ts",
-      "line": 129,
-      "endLine": 134
+      "line": 131,
+      "endLine": 136
     },
     {
       "id": "symbol:src/shared/steam-leaderboards.ts#steamLeaderboardRunEligible",
       "name": "steamLeaderboardRunEligible",
       "kind": "value",
       "file": "src/shared/steam-leaderboards.ts",
-      "line": 106,
-      "endLine": 113
+      "line": 108,
+      "endLine": 115
     },
     {
       "id": "symbol:src/shared/steam-leaderboards.ts#steamLeaderboardScores",
       "name": "steamLeaderboardScores",
       "kind": "value",
       "file": "src/shared/steam-leaderboards.ts",
-      "line": 116,
-      "endLine": 126
+      "line": 118,
+      "endLine": 128
     },
     {
       "id": "symbol:src/shared/steam-rich-presence-tokens.ts#RICH_PRESENCE_TOKEN_TEXT",
@@ -105290,6 +106028,110 @@
       "endLine": 11
     },
     {
+      "id": "symbol:src/shared/trial-modifiers.ts#DAILY_MODIFIER_POOL",
+      "name": "DAILY_MODIFIER_POOL",
+      "kind": "value",
+      "file": "src/shared/trial-modifiers.ts",
+      "line": 38,
+      "endLine": 42
+    },
+    {
+      "id": "symbol:src/shared/trial-modifiers.ts#dailyModifierForDateKey",
+      "name": "dailyModifierForDateKey",
+      "kind": "value",
+      "file": "src/shared/trial-modifiers.ts",
+      "line": 56,
+      "endLine": 57
+    },
+    {
+      "id": "symbol:src/shared/trial-modifiers.ts#TRIAL_KITS",
+      "name": "TRIAL_KITS",
+      "kind": "value",
+      "file": "src/shared/trial-modifiers.ts",
+      "line": 29,
+      "endLine": 29
+    },
+    {
+      "id": "symbol:src/shared/trial-modifiers.ts#TRIAL_RULES",
+      "name": "TRIAL_RULES",
+      "kind": "value",
+      "file": "src/shared/trial-modifiers.ts",
+      "line": 32,
+      "endLine": 32
+    },
+    {
+      "id": "symbol:src/shared/trial-modifiers.ts#TrialModifier",
+      "name": "TrialModifier",
+      "kind": "type",
+      "file": "src/shared/trial-modifiers.ts",
+      "line": 22,
+      "endLine": 26
+    },
+    {
+      "id": "symbol:src/shared/trial-modifiers.ts#trialModifierCode",
+      "name": "trialModifierCode",
+      "kind": "value",
+      "file": "src/shared/trial-modifiers.ts",
+      "line": 85,
+      "endLine": 94
+    },
+    {
+      "id": "symbol:src/shared/trial-modifiers.ts#trialModifierLine",
+      "name": "trialModifierLine",
+      "kind": "value",
+      "file": "src/shared/trial-modifiers.ts",
+      "line": 113,
+      "endLine": 124
+    },
+    {
+      "id": "symbol:src/shared/trial-modifiers.ts#trialModifierName",
+      "name": "trialModifierName",
+      "kind": "value",
+      "file": "src/shared/trial-modifiers.ts",
+      "line": 97,
+      "endLine": 110
+    },
+    {
+      "id": "symbol:src/shared/trial-modifiers.ts#trialModifiersLine",
+      "name": "trialModifiersLine",
+      "kind": "value",
+      "file": "src/shared/trial-modifiers.ts",
+      "line": 127,
+      "endLine": 127
+    },
+    {
+      "id": "symbol:src/shared/trial-modifiers.ts#TrialVowModifier",
+      "name": "TrialVowModifier",
+      "kind": "type",
+      "file": "src/shared/trial-modifiers.ts",
+      "line": 20,
+      "endLine": 20
+    },
+    {
+      "id": "symbol:src/shared/trial-modifiers.ts#WEEKLY_TRIAL_DEPTHS",
+      "name": "WEEKLY_TRIAL_DEPTHS",
+      "kind": "value",
+      "file": "src/shared/trial-modifiers.ts",
+      "line": 35,
+      "endLine": 35
+    },
+    {
+      "id": "symbol:src/shared/trial-modifiers.ts#weeklyTrialModifiers",
+      "name": "weeklyTrialModifiers",
+      "kind": "value",
+      "file": "src/shared/trial-modifiers.ts",
+      "line": 47,
+      "endLine": 53
+    },
+    {
+      "id": "symbol:src/shared/trial-modifiers.ts#withTrialModifiers",
+      "name": "withTrialModifiers",
+      "kind": "value",
+      "file": "src/shared/trial-modifiers.ts",
+      "line": 60,
+      "endLine": 79
+    },
+    {
       "id": "symbol:src/shared/turn-match-board-cleanup-rules.ts#orderAroundLock",
       "name": "orderAroundLock",
       "kind": "value",
@@ -106526,7 +107368,7 @@
         },
         {
           "path": "src/renderer/components/RunShell.tsx",
-          "line": 141
+          "line": 145
         }
       ],
       "tests": [
@@ -106651,7 +107493,7 @@
         },
         {
           "path": "src/shared/run-soak.test.ts",
-          "line": 140
+          "line": 150
         }
       ],
       "enables": [
@@ -106703,7 +107545,7 @@
         },
         {
           "path": "src/shared/run-soak.test.ts",
-          "line": 108
+          "line": 118
         }
       ],
       "enables": [],
@@ -106749,7 +107591,7 @@
         },
         {
           "path": "src/shared/run-soak.test.ts",
-          "line": 119
+          "line": 129
         }
       ],
       "enables": [
@@ -106796,7 +107638,7 @@
         },
         {
           "path": "src/shared/run-soak.test.ts",
-          "line": 119
+          "line": 129
         }
       ],
       "enables": [
@@ -106843,7 +107685,7 @@
         },
         {
           "path": "src/shared/run-soak.test.ts",
-          "line": 119
+          "line": 129
         }
       ],
       "enables": [
@@ -106886,7 +107728,7 @@
         },
         {
           "path": "src/shared/run-soak.test.ts",
-          "line": 129
+          "line": 139
         }
       ],
       "enables": [],
@@ -106935,7 +107777,7 @@
         },
         {
           "path": "src/shared/run-soak.test.ts",
-          "line": 111
+          "line": 121
         }
       ],
       "enables": [],
@@ -107133,7 +107975,7 @@
         },
         {
           "path": "src/shared/run-soak.test.ts",
-          "line": 78
+          "line": 88
         }
       ],
       "enables": [],
@@ -107261,7 +108103,7 @@
         },
         {
           "path": "src/shared/run-soak.test.ts",
-          "line": 145
+          "line": 155
         }
       ],
       "enables": [
@@ -107312,7 +108154,7 @@
         },
         {
           "path": "src/shared/run-soak.test.ts",
-          "line": 145
+          "line": 155
         }
       ],
       "enables": [
@@ -107474,7 +108316,7 @@
         },
         {
           "path": "src/shared/run-soak.test.ts",
-          "line": 120
+          "line": 130
         }
       ],
       "enables": [
@@ -107522,7 +108364,7 @@
         },
         {
           "path": "src/shared/run-soak.test.ts",
-          "line": 110
+          "line": 120
         }
       ],
       "enables": [],
@@ -107736,7 +108578,7 @@
         },
         {
           "path": "src/shared/run-soak.test.ts",
-          "line": 52
+          "line": 62
         }
       ],
       "enables": [
@@ -107772,7 +108614,7 @@
         },
         {
           "path": "src/shared/run-soak.test.ts",
-          "line": 52
+          "line": 62
         },
         {
           "path": "src/shared/test-hall-rooms.test.ts",
@@ -107814,7 +108656,7 @@
         },
         {
           "path": "src/shared/run-soak.test.ts",
-          "line": 145
+          "line": 155
         }
       ],
       "enables": [
@@ -108008,7 +108850,7 @@
         },
         {
           "path": "src/shared/run-soak.test.ts",
-          "line": 120
+          "line": 130
         }
       ],
       "enables": [],
@@ -108200,7 +109042,7 @@
         },
         {
           "path": "src/shared/run-soak.test.ts",
-          "line": 99
+          "line": 109
         }
       ],
       "enables": [
@@ -108507,7 +109349,7 @@
         },
         {
           "path": "src/shared/run-soak.test.ts",
-          "line": 96
+          "line": 106
         }
       ],
       "enables": [
@@ -108813,7 +109655,7 @@
         },
         {
           "path": "src/shared/run-soak.test.ts",
-          "line": 104
+          "line": 114
         }
       ],
       "enables": [
@@ -110007,7 +110849,7 @@
         },
         {
           "path": "src/renderer/components/ChooseYourPathScreen.tsx",
-          "line": 44
+          "line": 48
         },
         {
           "path": "src/renderer/components/GameOverScreen.tsx",
@@ -110072,7 +110914,7 @@
         },
         {
           "path": "src/shared/run-soak.test.ts",
-          "line": 107
+          "line": 117
         }
       ],
       "enables": [
@@ -110120,7 +110962,7 @@
         },
         {
           "path": "src/shared/run-soak.test.ts",
-          "line": 105
+          "line": 115
         }
       ],
       "enables": [
@@ -110408,7 +111250,7 @@
         },
         {
           "path": "src/shared/save-data.ts",
-          "line": 37
+          "line": 5
         },
         {
           "path": "src/main/persistence.ts",
@@ -110513,7 +111355,7 @@
         },
         {
           "path": "src/shared/run-soak.test.ts",
-          "line": 25
+          "line": 26
         }
       ],
       "enables": [
@@ -110561,7 +111403,7 @@
         },
         {
           "path": "src/shared/run-soak.test.ts",
-          "line": 77
+          "line": 87
         }
       ],
       "enables": [],
@@ -110713,7 +111555,7 @@
         },
         {
           "path": "src/shared/run-soak.test.ts",
-          "line": 87
+          "line": 97
         }
       ],
       "enables": [],
@@ -110763,7 +111605,7 @@
         },
         {
           "path": "src/shared/run-soak.test.ts",
-          "line": 142
+          "line": 152
         }
       ],
       "enables": [
@@ -111252,6 +112094,51 @@
       ]
     },
     {
+      "id": "mechanic:progression.authored_challenges",
+      "mechanicId": "progression.authored_challenges",
+      "label": "Authored challenges",
+      "kind": "progression",
+      "role": "a_fixed_list_of_hand_made_setups_completed_by_felling_the_warden_a_title_at_most_never_a_power",
+      "evidence": [
+        {
+          "path": "src/shared/authored-challenges.ts",
+          "line": 8
+        },
+        {
+          "path": "src/shared/cosmetics.ts",
+          "line": 4
+        },
+        {
+          "path": "src/renderer/store/runStartState.ts",
+          "line": 14
+        },
+        {
+          "path": "src/renderer/store/runResolutionController.ts",
+          "line": 49
+        },
+        {
+          "path": "src/renderer/components/ChooseYourPathScreen.tsx",
+          "line": 43
+        }
+      ],
+      "tests": [
+        {
+          "path": "src/shared/authored-challenges.test.ts",
+          "line": 4
+        },
+        {
+          "path": "src/shared/test-hall-rooms.test.ts",
+          "line": 1
+        }
+      ],
+      "enables": [],
+      "blocks": [],
+      "softlockGuards": [
+        "every-challenge-won-by-the-ten-percent-player",
+        "a-completed-mark-is-never-taken-back"
+      ]
+    },
+    {
       "id": "mechanic:progression.boss_reward",
       "mechanicId": "progression.boss_reward",
       "label": "Boss rewards by the door",
@@ -111286,7 +112173,7 @@
         },
         {
           "path": "src/shared/run-soak.test.ts",
-          "line": 74
+          "line": 84
         }
       ],
       "enables": [],
@@ -111321,7 +112208,7 @@
         },
         {
           "path": "src/renderer/components/ChooseYourPathScreen.tsx",
-          "line": 194
+          "line": 205
         },
         {
           "path": "src/renderer/components/GameScreen.tsx",
@@ -111381,7 +112268,7 @@
         },
         {
           "path": "src/shared/run-soak.test.ts",
-          "line": 108
+          "line": 118
         },
         {
           "path": "src/renderer/components/RunShell.test.tsx",
@@ -111551,6 +112438,63 @@
         "menu-owned-selection",
         "copy-on-run-start",
         "no-mid-run-contract-edit"
+      ]
+    },
+    {
+      "id": "mechanic:progression.seeded_trials",
+      "mechanicId": "progression.seeded_trials",
+      "label": "Seeded trials",
+      "kind": "progression",
+      "role": "one_seed_a_day_and_one_a_week_with_fixed_modifiers_the_first_attempt_counts_on_its_own_board",
+      "evidence": [
+        {
+          "path": "src/shared/daily-seed.ts",
+          "line": 154
+        },
+        {
+          "path": "src/shared/trial-modifiers.ts",
+          "line": 8
+        },
+        {
+          "path": "src/renderer/store/runStartState.ts",
+          "line": 13
+        },
+        {
+          "path": "src/renderer/store/runResolutionController.ts",
+          "line": 227
+        },
+        {
+          "path": "src/renderer/components/ChooseYourPathScreen.tsx",
+          "line": 45
+        },
+        {
+          "path": "src/main/steam-leaderboards.ts",
+          "line": 1
+        },
+        {
+          "path": "scripts/sim-trials.ts",
+          "line": 2
+        }
+      ],
+      "tests": [
+        {
+          "path": "src/shared/daily-seed.test.ts",
+          "line": 1
+        },
+        {
+          "path": "src/shared/trial-modifiers.test.ts",
+          "line": 1
+        },
+        {
+          "path": "src/shared/test-hall-rooms.test.ts",
+          "line": 1
+        }
+      ],
+      "enables": [],
+      "blocks": [],
+      "softlockGuards": [
+        "every-weeks-set-measured-at-the-warden-bar",
+        "a-trial-opens-one-depth-past-the-ladder-at-most"
       ]
     },
     {
@@ -111766,7 +112710,7 @@
         },
         {
           "path": "src/renderer/components/RunShell.tsx",
-          "line": 508
+          "line": 512
         }
       ],
       "tests": [
@@ -111805,7 +112749,7 @@
         },
         {
           "path": "src/renderer/components/RunShell.tsx",
-          "line": 508
+          "line": 512
         }
       ],
       "tests": [
@@ -111839,7 +112783,7 @@
         },
         {
           "path": "src/renderer/components/RunShell.tsx",
-          "line": 508
+          "line": 512
         }
       ],
       "tests": [
@@ -111873,7 +112817,7 @@
         },
         {
           "path": "src/renderer/components/RunShell.tsx",
-          "line": 508
+          "line": 512
         }
       ],
       "tests": [
@@ -112071,6 +113015,24 @@
       ]
     },
     {
+      "id": "state:challengeId",
+      "name": "challengeId",
+      "readBy": [
+        "mechanic:progression.authored_challenges"
+      ],
+      "writtenBy": []
+    },
+    {
+      "id": "state:challengesCompleted",
+      "name": "challengesCompleted",
+      "readBy": [
+        "mechanic:progression.authored_challenges"
+      ],
+      "writtenBy": [
+        "mechanic:progression.authored_challenges"
+      ]
+    },
+    {
       "id": "state:chunkDropsThisRun",
       "name": "chunkDropsThisRun",
       "readBy": [
@@ -112184,6 +113146,16 @@
       ]
     },
     {
+      "id": "state:dailySeed",
+      "name": "dailySeed",
+      "readBy": [
+        "mechanic:progression.seeded_trials"
+      ],
+      "writtenBy": [
+        "mechanic:progression.seeded_trials"
+      ]
+    },
+    {
       "id": "state:dangerTraits",
       "name": "dangerTraits",
       "readBy": [
@@ -112196,7 +113168,8 @@
       "name": "depth",
       "readBy": [
         "mechanic:progression.depths",
-        "mechanic:progression.kit_marks"
+        "mechanic:progression.kit_marks",
+        "mechanic:progression.seeded_trials"
       ],
       "writtenBy": [
         "mechanic:progression.depths"
@@ -112310,6 +113283,7 @@
       "name": "endless",
       "readBy": [
         "mechanic:hazard.endless_rent",
+        "mechanic:progression.authored_challenges",
         "mechanic:progression.kit_marks"
       ],
       "writtenBy": []
@@ -113784,7 +114758,8 @@
       "name": "startingKit",
       "readBy": [
         "mechanic:progression.kit_marks",
-        "mechanic:progression.run_setup"
+        "mechanic:progression.run_setup",
+        "mechanic:progression.seeded_trials"
       ],
       "writtenBy": [
         "mechanic:inventory.starting_kits"
@@ -114191,7 +115166,9 @@
       "name": "wardenOutcome",
       "readBy": [
         "mechanic:hazard.warden",
-        "mechanic:progression.kit_marks"
+        "mechanic:progression.authored_challenges",
+        "mechanic:progression.kit_marks",
+        "mechanic:progression.seeded_trials"
       ],
       "writtenBy": [
         "mechanic:hazard.warden"
@@ -114205,6 +115182,16 @@
       ],
       "writtenBy": [
         "mechanic:hazard.warden"
+      ]
+    },
+    {
+      "id": "state:weeklyTrial",
+      "name": "weeklyTrial",
+      "readBy": [
+        "mechanic:progression.seeded_trials"
+      ],
+      "writtenBy": [
+        "mechanic:progression.seeded_trials"
       ]
     },
     {
@@ -115227,6 +116214,13 @@
       "label": "shows wildcard consumption and remaining balance"
     },
     {
+      "id": "displays:mechanic:progression.authored_challenges->mechanic:feedback.gameplay_hud:the list with each completed mark, the challenge in the run details, and the completion on the results",
+      "source": "mechanic:progression.authored_challenges",
+      "target": "mechanic:feedback.gameplay_hud",
+      "kind": "displays",
+      "label": "the list with each completed mark, the challenge in the run details, and the completion on the results"
+    },
+    {
       "id": "displays:mechanic:progression.boss_reward->mechanic:feedback.gameplay_hud:each door before the boss names its reward, and the clear says what the boss gave",
       "source": "mechanic:progression.boss_reward",
       "target": "mechanic:feedback.gameplay_hud",
@@ -115266,6 +116260,13 @@
       "target": "mechanic:feedback.gameplay_hud",
       "kind": "displays",
       "label": "projects typed floor readiness parasite and banish outcomes"
+    },
+    {
+      "id": "displays:mechanic:progression.seeded_trials->mechanic:feedback.gameplay_hud:the day’s modifier and the week’s set on their entries, in the run details and on the results",
+      "source": "mechanic:progression.seeded_trials",
+      "target": "mechanic:feedback.gameplay_hud",
+      "kind": "displays",
+      "label": "the day’s modifier and the week’s set on their entries, in the run details and on the results"
     },
     {
       "id": "displays:mechanic:progression.store_stop->mechanic:feedback.gameplay_hud:store sheet on the floor-clear beat",
@@ -116078,6 +117079,18 @@
       "id": "exports:src/mechanics/assemble.ts->symbol:src/mechanics/assemble.ts#assembleRecord",
       "source": "file:src/mechanics/assemble.ts",
       "target": "symbol:src/mechanics/assemble.ts#assembleRecord",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/mechanics/authored_challenges/hall.ts->symbol:src/mechanics/authored_challenges/hall.ts#rooms",
+      "source": "file:src/mechanics/authored_challenges/hall.ts",
+      "target": "symbol:src/mechanics/authored_challenges/hall.ts#rooms",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/mechanics/authored_challenges/mechanic.ts->symbol:src/mechanics/authored_challenges/mechanic.ts#default",
+      "source": "file:src/mechanics/authored_challenges/mechanic.ts",
+      "target": "symbol:src/mechanics/authored_challenges/mechanic.ts#default",
       "kind": "exports"
     },
     {
@@ -117110,6 +118123,24 @@
       "id": "exports:src/mechanics/scythe/soak.ts->symbol:src/mechanics/scythe/soak.ts#sickleBeat",
       "source": "file:src/mechanics/scythe/soak.ts",
       "target": "symbol:src/mechanics/scythe/soak.ts#sickleBeat",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/mechanics/seeded_trials/hall.ts->symbol:src/mechanics/seeded_trials/hall.ts#rooms",
+      "source": "file:src/mechanics/seeded_trials/hall.ts",
+      "target": "symbol:src/mechanics/seeded_trials/hall.ts#rooms",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/mechanics/seeded_trials/mechanic.ts->symbol:src/mechanics/seeded_trials/mechanic.ts#default",
+      "source": "file:src/mechanics/seeded_trials/mechanic.ts",
+      "target": "symbol:src/mechanics/seeded_trials/mechanic.ts#default",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/mechanics/seeded_trials/soak.ts->symbol:src/mechanics/seeded_trials/soak.ts#invariants",
+      "source": "file:src/mechanics/seeded_trials/soak.ts",
+      "target": "symbol:src/mechanics/seeded_trials/soak.ts#invariants",
       "kind": "exports"
     },
     {
@@ -127937,6 +128968,48 @@
       "kind": "exports"
     },
     {
+      "id": "exports:src/renderer/copy/trialsCopy.ts->symbol:src/renderer/copy/trialsCopy.ts#CHALLENGE_COPY",
+      "source": "file:src/renderer/copy/trialsCopy.ts",
+      "target": "symbol:src/renderer/copy/trialsCopy.ts#CHALLENGE_COPY",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/copy/trialsCopy.ts->symbol:src/renderer/copy/trialsCopy.ts#dailyModifierNote",
+      "source": "file:src/renderer/copy/trialsCopy.ts",
+      "target": "symbol:src/renderer/copy/trialsCopy.ts#dailyModifierNote",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/copy/trialsCopy.ts->symbol:src/renderer/copy/trialsCopy.ts#trialCopyFor",
+      "source": "file:src/renderer/copy/trialsCopy.ts",
+      "target": "symbol:src/renderer/copy/trialsCopy.ts#trialCopyFor",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/copy/trialsCopy.ts->symbol:src/renderer/copy/trialsCopy.ts#trialResultHeading",
+      "source": "file:src/renderer/copy/trialsCopy.ts",
+      "target": "symbol:src/renderer/copy/trialsCopy.ts#trialResultHeading",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/copy/trialsCopy.ts->symbol:src/renderer/copy/trialsCopy.ts#trialRunLabel",
+      "source": "file:src/renderer/copy/trialsCopy.ts",
+      "target": "symbol:src/renderer/copy/trialsCopy.ts#trialRunLabel",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/copy/trialsCopy.ts->symbol:src/renderer/copy/trialsCopy.ts#WEEKLY_TRIAL_COPY",
+      "source": "file:src/renderer/copy/trialsCopy.ts",
+      "target": "symbol:src/renderer/copy/trialsCopy.ts#WEEKLY_TRIAL_COPY",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/copy/trialsCopy.ts->symbol:src/renderer/copy/trialsCopy.ts#weekRangeLabel",
+      "source": "file:src/renderer/copy/trialsCopy.ts",
+      "target": "symbol:src/renderer/copy/trialsCopy.ts#weekRangeLabel",
+      "kind": "exports"
+    },
+    {
       "id": "exports:src/renderer/copy/tutorialHallCopy.ts->symbol:src/renderer/copy/tutorialHallCopy.ts#TUTORIAL_HALL_COPY",
       "source": "file:src/renderer/copy/tutorialHallCopy.ts",
       "target": "symbol:src/renderer/copy/tutorialHallCopy.ts#TUTORIAL_HALL_COPY",
@@ -131681,6 +132754,78 @@
       "kind": "exports"
     },
     {
+      "id": "exports:src/shared/authored-challenges.ts->symbol:src/shared/authored-challenges.ts#allChallengesCompleted",
+      "source": "file:src/shared/authored-challenges.ts",
+      "target": "symbol:src/shared/authored-challenges.ts#allChallengesCompleted",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/authored-challenges.ts->symbol:src/shared/authored-challenges.ts#AUTHORED_CHALLENGES",
+      "source": "file:src/shared/authored-challenges.ts",
+      "target": "symbol:src/shared/authored-challenges.ts#AUTHORED_CHALLENGES",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/authored-challenges.ts->symbol:src/shared/authored-challenges.ts#authoredChallenge",
+      "source": "file:src/shared/authored-challenges.ts",
+      "target": "symbol:src/shared/authored-challenges.ts#authoredChallenge",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/authored-challenges.ts->symbol:src/shared/authored-challenges.ts#AuthoredChallenge",
+      "source": "file:src/shared/authored-challenges.ts",
+      "target": "symbol:src/shared/authored-challenges.ts#AuthoredChallenge",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/authored-challenges.ts->symbol:src/shared/authored-challenges.ts#challengeCompletedBy",
+      "source": "file:src/shared/authored-challenges.ts",
+      "target": "symbol:src/shared/authored-challenges.ts#challengeCompletedBy",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/authored-challenges.ts->symbol:src/shared/authored-challenges.ts#challengeRunOptions",
+      "source": "file:src/shared/authored-challenges.ts",
+      "target": "symbol:src/shared/authored-challenges.ts#challengeRunOptions",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/authored-challenges.ts->symbol:src/shared/authored-challenges.ts#challengesCompleted",
+      "source": "file:src/shared/authored-challenges.ts",
+      "target": "symbol:src/shared/authored-challenges.ts#challengesCompleted",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/authored-challenges.ts->symbol:src/shared/authored-challenges.ts#challengeSetupLine",
+      "source": "file:src/shared/authored-challenges.ts",
+      "target": "symbol:src/shared/authored-challenges.ts#challengeSetupLine",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/authored-challenges.ts->symbol:src/shared/authored-challenges.ts#isAuthoredChallengeId",
+      "source": "file:src/shared/authored-challenges.ts",
+      "target": "symbol:src/shared/authored-challenges.ts#isAuthoredChallengeId",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/authored-challenges.ts->symbol:src/shared/authored-challenges.ts#isChallengeCompleted",
+      "source": "file:src/shared/authored-challenges.ts",
+      "target": "symbol:src/shared/authored-challenges.ts#isChallengeCompleted",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/authored-challenges.ts->symbol:src/shared/authored-challenges.ts#normalizeChallengesCompleted",
+      "source": "file:src/shared/authored-challenges.ts",
+      "target": "symbol:src/shared/authored-challenges.ts#normalizeChallengesCompleted",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/authored-challenges.ts->symbol:src/shared/authored-challenges.ts#recordChallengeCompleted",
+      "source": "file:src/shared/authored-challenges.ts",
+      "target": "symbol:src/shared/authored-challenges.ts#recordChallengeCompleted",
+      "kind": "exports"
+    },
+    {
       "id": "exports:src/shared/authored-floors.ts->symbol:src/shared/authored-floors.ts#AUTHORED_FLOOR_LAST_LEVEL",
       "source": "file:src/shared/authored-floors.ts",
       "target": "symbol:src/shared/authored-floors.ts#AUTHORED_FLOOR_LAST_LEVEL",
@@ -135281,6 +136426,12 @@
       "kind": "exports"
     },
     {
+      "id": "exports:src/shared/daily-seed.ts->symbol:src/shared/daily-seed.ts#DAILY_MODIFIERS_FROM",
+      "source": "file:src/shared/daily-seed.ts",
+      "target": "symbol:src/shared/daily-seed.ts#DAILY_MODIFIERS_FROM",
+      "kind": "exports"
+    },
+    {
       "id": "exports:src/shared/daily-seed.ts->symbol:src/shared/daily-seed.ts#DAILY_SEED_DERIVATION_PREFIX",
       "source": "file:src/shared/daily-seed.ts",
       "target": "symbol:src/shared/daily-seed.ts#DAILY_SEED_DERIVATION_PREFIX",
@@ -135323,6 +136474,12 @@
       "kind": "exports"
     },
     {
+      "id": "exports:src/shared/daily-seed.ts->symbol:src/shared/daily-seed.ts#dailyModifiers",
+      "source": "file:src/shared/daily-seed.ts",
+      "target": "symbol:src/shared/daily-seed.ts#dailyModifiers",
+      "kind": "exports"
+    },
+    {
       "id": "exports:src/shared/daily-seed.ts->symbol:src/shared/daily-seed.ts#DailyRunMark",
       "source": "file:src/shared/daily-seed.ts",
       "target": "symbol:src/shared/daily-seed.ts#DailyRunMark",
@@ -135359,15 +136516,45 @@
       "kind": "exports"
     },
     {
+      "id": "exports:src/shared/daily-seed.ts->symbol:src/shared/daily-seed.ts#isCountedTrialRun",
+      "source": "file:src/shared/daily-seed.ts",
+      "target": "symbol:src/shared/daily-seed.ts#isCountedTrialRun",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/daily-seed.ts->symbol:src/shared/daily-seed.ts#isCountedWeeklyRun",
+      "source": "file:src/shared/daily-seed.ts",
+      "target": "symbol:src/shared/daily-seed.ts#isCountedWeeklyRun",
+      "kind": "exports"
+    },
+    {
       "id": "exports:src/shared/daily-seed.ts->symbol:src/shared/daily-seed.ts#isDailyDateKey",
       "source": "file:src/shared/daily-seed.ts",
       "target": "symbol:src/shared/daily-seed.ts#isDailyDateKey",
       "kind": "exports"
     },
     {
+      "id": "exports:src/shared/daily-seed.ts->symbol:src/shared/daily-seed.ts#isTrialKey",
+      "source": "file:src/shared/daily-seed.ts",
+      "target": "symbol:src/shared/daily-seed.ts#isTrialKey",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/daily-seed.ts->symbol:src/shared/daily-seed.ts#isWeeklyWeekKey",
+      "source": "file:src/shared/daily-seed.ts",
+      "target": "symbol:src/shared/daily-seed.ts#isWeeklyWeekKey",
+      "kind": "exports"
+    },
+    {
       "id": "exports:src/shared/daily-seed.ts->symbol:src/shared/daily-seed.ts#normalizeDailyRecord",
       "source": "file:src/shared/daily-seed.ts",
       "target": "symbol:src/shared/daily-seed.ts#normalizeDailyRecord",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/daily-seed.ts->symbol:src/shared/daily-seed.ts#normalizeWeeklyRecord",
+      "source": "file:src/shared/daily-seed.ts",
+      "target": "symbol:src/shared/daily-seed.ts#normalizeWeeklyRecord",
       "kind": "exports"
     },
     {
@@ -135392,6 +136579,84 @@
       "id": "exports:src/shared/daily-seed.ts->symbol:src/shared/daily-seed.ts#summarizeDailyRecord",
       "source": "file:src/shared/daily-seed.ts",
       "target": "symbol:src/shared/daily-seed.ts#summarizeDailyRecord",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/daily-seed.ts->symbol:src/shared/daily-seed.ts#trialLeaderboardName",
+      "source": "file:src/shared/daily-seed.ts",
+      "target": "symbol:src/shared/daily-seed.ts#trialLeaderboardName",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/daily-seed.ts->symbol:src/shared/daily-seed.ts#trialModifiers",
+      "source": "file:src/shared/daily-seed.ts",
+      "target": "symbol:src/shared/daily-seed.ts#trialModifiers",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/daily-seed.ts->symbol:src/shared/daily-seed.ts#TrialPeriod",
+      "source": "file:src/shared/daily-seed.ts",
+      "target": "symbol:src/shared/daily-seed.ts#TrialPeriod",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/daily-seed.ts->symbol:src/shared/daily-seed.ts#trialPeriodOf",
+      "source": "file:src/shared/daily-seed.ts",
+      "target": "symbol:src/shared/daily-seed.ts#trialPeriodOf",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/daily-seed.ts->symbol:src/shared/daily-seed.ts#trialPeriodsBetween",
+      "source": "file:src/shared/daily-seed.ts",
+      "target": "symbol:src/shared/daily-seed.ts#trialPeriodsBetween",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/daily-seed.ts->symbol:src/shared/daily-seed.ts#trialShareKey",
+      "source": "file:src/shared/daily-seed.ts",
+      "target": "symbol:src/shared/daily-seed.ts#trialShareKey",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/daily-seed.ts->symbol:src/shared/daily-seed.ts#WEEKLY_HISTORY_LIMIT",
+      "source": "file:src/shared/daily-seed.ts",
+      "target": "symbol:src/shared/daily-seed.ts#WEEKLY_HISTORY_LIMIT",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/daily-seed.ts->symbol:src/shared/daily-seed.ts#WEEKLY_SEED_DERIVATION_PREFIX",
+      "source": "file:src/shared/daily-seed.ts",
+      "target": "symbol:src/shared/daily-seed.ts#WEEKLY_SEED_DERIVATION_PREFIX",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/daily-seed.ts->symbol:src/shared/daily-seed.ts#weeklyLeaderboardName",
+      "source": "file:src/shared/daily-seed.ts",
+      "target": "symbol:src/shared/daily-seed.ts#weeklyLeaderboardName",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/daily-seed.ts->symbol:src/shared/daily-seed.ts#weeklySeedForWeekKey",
+      "source": "file:src/shared/daily-seed.ts",
+      "target": "symbol:src/shared/daily-seed.ts#weeklySeedForWeekKey",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/daily-seed.ts->symbol:src/shared/daily-seed.ts#weeklyShareKey",
+      "source": "file:src/shared/daily-seed.ts",
+      "target": "symbol:src/shared/daily-seed.ts#weeklyShareKey",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/daily-seed.ts->symbol:src/shared/daily-seed.ts#weeklyWeekKeyToUtcMs",
+      "source": "file:src/shared/daily-seed.ts",
+      "target": "symbol:src/shared/daily-seed.ts#weeklyWeekKeyToUtcMs",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/daily-seed.ts->symbol:src/shared/daily-seed.ts#weeklyWeekKeyUtc",
+      "source": "file:src/shared/daily-seed.ts",
+      "target": "symbol:src/shared/daily-seed.ts#weeklyWeekKeyUtc",
       "kind": "exports"
     },
     {
@@ -146423,6 +147688,24 @@
       "kind": "exports"
     },
     {
+      "id": "exports:src/shared/seeded-trials-soak.ts->symbol:src/shared/seeded-trials-soak.ts#soakChallenges",
+      "source": "file:src/shared/seeded-trials-soak.ts",
+      "target": "symbol:src/shared/seeded-trials-soak.ts#soakChallenges",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/seeded-trials-soak.ts->symbol:src/shared/seeded-trials-soak.ts#SoakTrial",
+      "source": "file:src/shared/seeded-trials-soak.ts",
+      "target": "symbol:src/shared/seeded-trials-soak.ts#SoakTrial",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/seeded-trials-soak.ts->symbol:src/shared/seeded-trials-soak.ts#soakWeeklyTrials",
+      "source": "file:src/shared/seeded-trials-soak.ts",
+      "target": "symbol:src/shared/seeded-trials-soak.ts#soakWeeklyTrials",
+      "kind": "exports"
+    },
+    {
       "id": "exports:src/shared/session-stats-rules.ts->symbol:src/shared/session-stats-rules.ts#addTileTraitCountStats",
       "source": "file:src/shared/session-stats-rules.ts",
       "target": "symbol:src/shared/session-stats-rules.ts#addTileTraitCountStats",
@@ -149150,6 +150433,84 @@
       "id": "exports:src/shared/trait-sighting.ts->symbol:src/shared/trait-sighting.ts#traitCharges",
       "source": "file:src/shared/trait-sighting.ts",
       "target": "symbol:src/shared/trait-sighting.ts#traitCharges",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/trial-modifiers.ts->symbol:src/shared/trial-modifiers.ts#DAILY_MODIFIER_POOL",
+      "source": "file:src/shared/trial-modifiers.ts",
+      "target": "symbol:src/shared/trial-modifiers.ts#DAILY_MODIFIER_POOL",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/trial-modifiers.ts->symbol:src/shared/trial-modifiers.ts#dailyModifierForDateKey",
+      "source": "file:src/shared/trial-modifiers.ts",
+      "target": "symbol:src/shared/trial-modifiers.ts#dailyModifierForDateKey",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/trial-modifiers.ts->symbol:src/shared/trial-modifiers.ts#TRIAL_KITS",
+      "source": "file:src/shared/trial-modifiers.ts",
+      "target": "symbol:src/shared/trial-modifiers.ts#TRIAL_KITS",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/trial-modifiers.ts->symbol:src/shared/trial-modifiers.ts#TRIAL_RULES",
+      "source": "file:src/shared/trial-modifiers.ts",
+      "target": "symbol:src/shared/trial-modifiers.ts#TRIAL_RULES",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/trial-modifiers.ts->symbol:src/shared/trial-modifiers.ts#TrialModifier",
+      "source": "file:src/shared/trial-modifiers.ts",
+      "target": "symbol:src/shared/trial-modifiers.ts#TrialModifier",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/trial-modifiers.ts->symbol:src/shared/trial-modifiers.ts#trialModifierCode",
+      "source": "file:src/shared/trial-modifiers.ts",
+      "target": "symbol:src/shared/trial-modifiers.ts#trialModifierCode",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/trial-modifiers.ts->symbol:src/shared/trial-modifiers.ts#trialModifierLine",
+      "source": "file:src/shared/trial-modifiers.ts",
+      "target": "symbol:src/shared/trial-modifiers.ts#trialModifierLine",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/trial-modifiers.ts->symbol:src/shared/trial-modifiers.ts#trialModifierName",
+      "source": "file:src/shared/trial-modifiers.ts",
+      "target": "symbol:src/shared/trial-modifiers.ts#trialModifierName",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/trial-modifiers.ts->symbol:src/shared/trial-modifiers.ts#trialModifiersLine",
+      "source": "file:src/shared/trial-modifiers.ts",
+      "target": "symbol:src/shared/trial-modifiers.ts#trialModifiersLine",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/trial-modifiers.ts->symbol:src/shared/trial-modifiers.ts#TrialVowModifier",
+      "source": "file:src/shared/trial-modifiers.ts",
+      "target": "symbol:src/shared/trial-modifiers.ts#TrialVowModifier",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/trial-modifiers.ts->symbol:src/shared/trial-modifiers.ts#WEEKLY_TRIAL_DEPTHS",
+      "source": "file:src/shared/trial-modifiers.ts",
+      "target": "symbol:src/shared/trial-modifiers.ts#WEEKLY_TRIAL_DEPTHS",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/trial-modifiers.ts->symbol:src/shared/trial-modifiers.ts#weeklyTrialModifiers",
+      "source": "file:src/shared/trial-modifiers.ts",
+      "target": "symbol:src/shared/trial-modifiers.ts#weeklyTrialModifiers",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/shared/trial-modifiers.ts->symbol:src/shared/trial-modifiers.ts#withTrialModifiers",
+      "source": "file:src/shared/trial-modifiers.ts",
+      "target": "symbol:src/shared/trial-modifiers.ts#withTrialModifiers",
       "kind": "exports"
     },
     {
@@ -152882,6 +154243,36 @@
       "kind": "implemented_by"
     },
     {
+      "id": "implemented_by:mechanic:progression.authored_challenges->file:src/renderer/components/ChooseYourPathScreen.tsx",
+      "source": "mechanic:progression.authored_challenges",
+      "target": "file:src/renderer/components/ChooseYourPathScreen.tsx",
+      "kind": "implemented_by"
+    },
+    {
+      "id": "implemented_by:mechanic:progression.authored_challenges->file:src/renderer/store/runResolutionController.ts",
+      "source": "mechanic:progression.authored_challenges",
+      "target": "file:src/renderer/store/runResolutionController.ts",
+      "kind": "implemented_by"
+    },
+    {
+      "id": "implemented_by:mechanic:progression.authored_challenges->file:src/renderer/store/runStartState.ts",
+      "source": "mechanic:progression.authored_challenges",
+      "target": "file:src/renderer/store/runStartState.ts",
+      "kind": "implemented_by"
+    },
+    {
+      "id": "implemented_by:mechanic:progression.authored_challenges->file:src/shared/authored-challenges.ts",
+      "source": "mechanic:progression.authored_challenges",
+      "target": "file:src/shared/authored-challenges.ts",
+      "kind": "implemented_by"
+    },
+    {
+      "id": "implemented_by:mechanic:progression.authored_challenges->file:src/shared/cosmetics.ts",
+      "source": "mechanic:progression.authored_challenges",
+      "target": "file:src/shared/cosmetics.ts",
+      "kind": "implemented_by"
+    },
+    {
       "id": "implemented_by:mechanic:progression.boss_reward->file:src/renderer/components/GameScreen.tsx",
       "source": "mechanic:progression.boss_reward",
       "target": "file:src/renderer/components/GameScreen.tsx",
@@ -153035,6 +154426,48 @@
       "id": "implemented_by:mechanic:progression.run_setup->file:src/shared/run-creation-rules.ts",
       "source": "mechanic:progression.run_setup",
       "target": "file:src/shared/run-creation-rules.ts",
+      "kind": "implemented_by"
+    },
+    {
+      "id": "implemented_by:mechanic:progression.seeded_trials->file:scripts/sim-trials.ts",
+      "source": "mechanic:progression.seeded_trials",
+      "target": "file:scripts/sim-trials.ts",
+      "kind": "implemented_by"
+    },
+    {
+      "id": "implemented_by:mechanic:progression.seeded_trials->file:src/main/steam-leaderboards.ts",
+      "source": "mechanic:progression.seeded_trials",
+      "target": "file:src/main/steam-leaderboards.ts",
+      "kind": "implemented_by"
+    },
+    {
+      "id": "implemented_by:mechanic:progression.seeded_trials->file:src/renderer/components/ChooseYourPathScreen.tsx",
+      "source": "mechanic:progression.seeded_trials",
+      "target": "file:src/renderer/components/ChooseYourPathScreen.tsx",
+      "kind": "implemented_by"
+    },
+    {
+      "id": "implemented_by:mechanic:progression.seeded_trials->file:src/renderer/store/runResolutionController.ts",
+      "source": "mechanic:progression.seeded_trials",
+      "target": "file:src/renderer/store/runResolutionController.ts",
+      "kind": "implemented_by"
+    },
+    {
+      "id": "implemented_by:mechanic:progression.seeded_trials->file:src/renderer/store/runStartState.ts",
+      "source": "mechanic:progression.seeded_trials",
+      "target": "file:src/renderer/store/runStartState.ts",
+      "kind": "implemented_by"
+    },
+    {
+      "id": "implemented_by:mechanic:progression.seeded_trials->file:src/shared/daily-seed.ts",
+      "source": "mechanic:progression.seeded_trials",
+      "target": "file:src/shared/daily-seed.ts",
+      "kind": "implemented_by"
+    },
+    {
+      "id": "implemented_by:mechanic:progression.seeded_trials->file:src/shared/trial-modifiers.ts",
+      "source": "mechanic:progression.seeded_trials",
+      "target": "file:src/shared/trial-modifiers.ts",
       "kind": "implemented_by"
     },
     {
@@ -153742,6 +155175,48 @@
     {
       "id": "imports:src/mechanics/assemble.ts->src/mechanics/define.ts",
       "source": "file:src/mechanics/assemble.ts",
+      "target": "file:src/mechanics/define.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/mechanics/authored_challenges/hall.ts->src/shared/authored-challenges.ts",
+      "source": "file:src/mechanics/authored_challenges/hall.ts",
+      "target": "file:src/shared/authored-challenges.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/mechanics/authored_challenges/hall.ts->src/shared/contracts.ts",
+      "source": "file:src/mechanics/authored_challenges/hall.ts",
+      "target": "file:src/shared/contracts.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/mechanics/authored_challenges/hall.ts->src/shared/cosmetics.ts",
+      "source": "file:src/mechanics/authored_challenges/hall.ts",
+      "target": "file:src/shared/cosmetics.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/mechanics/authored_challenges/hall.ts->src/shared/save-data.ts",
+      "source": "file:src/mechanics/authored_challenges/hall.ts",
+      "target": "file:src/shared/save-data.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/mechanics/authored_challenges/hall.ts->src/shared/test-hall-kit.ts",
+      "source": "file:src/mechanics/authored_challenges/hall.ts",
+      "target": "file:src/shared/test-hall-kit.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/mechanics/authored_challenges/hall.ts->src/shared/test-hall-rooms.ts",
+      "source": "file:src/mechanics/authored_challenges/hall.ts",
+      "target": "file:src/shared/test-hall-rooms.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/mechanics/authored_challenges/mechanic.ts->src/mechanics/define.ts",
+      "source": "file:src/mechanics/authored_challenges/mechanic.ts",
       "target": "file:src/mechanics/define.ts",
       "kind": "imports"
     },
@@ -154484,6 +155959,12 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/mechanics/hall-index.ts->src/mechanics/authored_challenges/hall.ts",
+      "source": "file:src/mechanics/hall-index.ts",
+      "target": "file:src/mechanics/authored_challenges/hall.ts",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/mechanics/hall-index.ts->src/mechanics/bellows/hall.ts",
       "source": "file:src/mechanics/hall-index.ts",
       "target": "file:src/mechanics/bellows/hall.ts",
@@ -154724,6 +156205,12 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/mechanics/hall-index.ts->src/mechanics/seeded_trials/hall.ts",
+      "source": "file:src/mechanics/hall-index.ts",
+      "target": "file:src/mechanics/seeded_trials/hall.ts",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/mechanics/hall-index.ts->src/mechanics/session_tracking/hall.ts",
       "source": "file:src/mechanics/hall-index.ts",
       "target": "file:src/mechanics/session_tracking/hall.ts",
@@ -154865,6 +156352,12 @@
       "id": "imports:src/mechanics/index.ts->src/mechanics/anvil/mechanic.ts",
       "source": "file:src/mechanics/index.ts",
       "target": "file:src/mechanics/anvil/mechanic.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/mechanics/index.ts->src/mechanics/authored_challenges/mechanic.ts",
+      "source": "file:src/mechanics/index.ts",
+      "target": "file:src/mechanics/authored_challenges/mechanic.ts",
       "kind": "imports"
     },
     {
@@ -155411,6 +156904,12 @@
       "id": "imports:src/mechanics/index.ts->src/mechanics/scythe/mechanic.ts",
       "source": "file:src/mechanics/index.ts",
       "target": "file:src/mechanics/scythe/mechanic.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/mechanics/index.ts->src/mechanics/seeded_trials/mechanic.ts",
+      "source": "file:src/mechanics/index.ts",
+      "target": "file:src/mechanics/seeded_trials/mechanic.ts",
       "kind": "imports"
     },
     {
@@ -156434,6 +157933,66 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/mechanics/seeded_trials/hall.ts->src/shared/contracts.ts",
+      "source": "file:src/mechanics/seeded_trials/hall.ts",
+      "target": "file:src/shared/contracts.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/mechanics/seeded_trials/hall.ts->src/shared/daily-seed.ts",
+      "source": "file:src/mechanics/seeded_trials/hall.ts",
+      "target": "file:src/shared/daily-seed.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/mechanics/seeded_trials/hall.ts->src/shared/descent-record.ts",
+      "source": "file:src/mechanics/seeded_trials/hall.ts",
+      "target": "file:src/shared/descent-record.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/mechanics/seeded_trials/hall.ts->src/shared/run-from-share-key.ts",
+      "source": "file:src/mechanics/seeded_trials/hall.ts",
+      "target": "file:src/shared/run-from-share-key.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/mechanics/seeded_trials/hall.ts->src/shared/save-data.ts",
+      "source": "file:src/mechanics/seeded_trials/hall.ts",
+      "target": "file:src/shared/save-data.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/mechanics/seeded_trials/hall.ts->src/shared/test-hall-kit.ts",
+      "source": "file:src/mechanics/seeded_trials/hall.ts",
+      "target": "file:src/shared/test-hall-kit.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/mechanics/seeded_trials/hall.ts->src/shared/test-hall-rooms.ts",
+      "source": "file:src/mechanics/seeded_trials/hall.ts",
+      "target": "file:src/shared/test-hall-rooms.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/mechanics/seeded_trials/mechanic.ts->src/mechanics/define.ts",
+      "source": "file:src/mechanics/seeded_trials/mechanic.ts",
+      "target": "file:src/mechanics/define.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/mechanics/seeded_trials/soak.ts->src/shared/contracts.ts",
+      "source": "file:src/mechanics/seeded_trials/soak.ts",
+      "target": "file:src/shared/contracts.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/mechanics/seeded_trials/soak.ts->src/shared/run-soak.ts",
+      "source": "file:src/mechanics/seeded_trials/soak.ts",
+      "target": "file:src/shared/run-soak.ts",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/mechanics/session_tracking/hall.ts->src/shared/test-hall-kit.ts",
       "source": "file:src/mechanics/session_tracking/hall.ts",
       "target": "file:src/shared/test-hall-kit.ts",
@@ -156635,6 +158194,12 @@
       "id": "imports:src/mechanics/soak-index.ts->src/mechanics/scythe/soak.ts",
       "source": "file:src/mechanics/soak-index.ts",
       "target": "file:src/mechanics/scythe/soak.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/mechanics/soak-index.ts->src/mechanics/seeded_trials/soak.ts",
+      "source": "file:src/mechanics/soak-index.ts",
+      "target": "file:src/mechanics/seeded_trials/soak.ts",
       "kind": "imports"
     },
     {
@@ -159776,6 +161341,12 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/renderer/components/ChooseYourPathScreen.tsx->src/renderer/copy/trialsCopy.ts",
+      "source": "file:src/renderer/components/ChooseYourPathScreen.tsx",
+      "target": "file:src/renderer/copy/trialsCopy.ts",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/renderer/components/ChooseYourPathScreen.tsx->src/renderer/hooks/useEscapeLeaves.ts",
       "source": "file:src/renderer/components/ChooseYourPathScreen.tsx",
       "target": "file:src/renderer/hooks/useEscapeLeaves.ts",
@@ -159806,6 +161377,12 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/renderer/components/ChooseYourPathScreen.tsx->src/shared/authored-challenges.ts",
+      "source": "file:src/renderer/components/ChooseYourPathScreen.tsx",
+      "target": "file:src/shared/authored-challenges.ts",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/renderer/components/ChooseYourPathScreen.tsx->src/shared/challenge-progression.ts",
       "source": "file:src/renderer/components/ChooseYourPathScreen.tsx",
       "target": "file:src/shared/challenge-progression.ts",
@@ -159827,6 +161404,12 @@
       "id": "imports:src/renderer/components/ChooseYourPathScreen.tsx->src/shared/contracts.ts",
       "source": "file:src/renderer/components/ChooseYourPathScreen.tsx",
       "target": "file:src/shared/contracts.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/ChooseYourPathScreen.tsx->src/shared/cosmetics.ts",
+      "source": "file:src/renderer/components/ChooseYourPathScreen.tsx",
+      "target": "file:src/shared/cosmetics.ts",
       "kind": "imports"
     },
     {
@@ -159893,6 +161476,12 @@
       "id": "imports:src/renderer/components/ChooseYourPathScreen.tsx->src/shared/starting-kit-rules.ts",
       "source": "file:src/renderer/components/ChooseYourPathScreen.tsx",
       "target": "file:src/shared/starting-kit-rules.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/ChooseYourPathScreen.tsx->src/shared/trial-modifiers.ts",
+      "source": "file:src/renderer/components/ChooseYourPathScreen.tsx",
+      "target": "file:src/shared/trial-modifiers.ts",
       "kind": "imports"
     },
     {
@@ -160382,15 +161971,15 @@
       "kind": "imports"
     },
     {
-      "id": "imports:src/renderer/components/DailyBoard.tsx->src/renderer/copy/dailySeedCopy.ts",
-      "source": "file:src/renderer/components/DailyBoard.tsx",
-      "target": "file:src/renderer/copy/dailySeedCopy.ts",
-      "kind": "imports"
-    },
-    {
       "id": "imports:src/renderer/components/DailyBoard.tsx->src/renderer/copy/screenCopy.ts",
       "source": "file:src/renderer/components/DailyBoard.tsx",
       "target": "file:src/renderer/copy/screenCopy.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/DailyBoard.tsx->src/renderer/copy/trialsCopy.ts",
+      "source": "file:src/renderer/components/DailyBoard.tsx",
+      "target": "file:src/renderer/copy/trialsCopy.ts",
       "kind": "imports"
     },
     {
@@ -161492,12 +163081,6 @@
       "kind": "imports"
     },
     {
-      "id": "imports:src/renderer/components/GameOverScreen.tsx->src/renderer/copy/dailySeedCopy.ts",
-      "source": "file:src/renderer/components/GameOverScreen.tsx",
-      "target": "file:src/renderer/copy/dailySeedCopy.ts",
-      "kind": "imports"
-    },
-    {
       "id": "imports:src/renderer/components/GameOverScreen.tsx->src/renderer/copy/fullGameLedgerCopy.ts",
       "source": "file:src/renderer/components/GameOverScreen.tsx",
       "target": "file:src/renderer/copy/fullGameLedgerCopy.ts",
@@ -161531,6 +163114,12 @@
       "id": "imports:src/renderer/components/GameOverScreen.tsx->src/renderer/copy/screenCopy.ts",
       "source": "file:src/renderer/components/GameOverScreen.tsx",
       "target": "file:src/renderer/copy/screenCopy.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/GameOverScreen.tsx->src/renderer/copy/trialsCopy.ts",
+      "source": "file:src/renderer/components/GameOverScreen.tsx",
+      "target": "file:src/renderer/copy/trialsCopy.ts",
       "kind": "imports"
     },
     {
@@ -161597,6 +163186,12 @@
       "id": "imports:src/renderer/components/GameOverScreen.tsx->src/shared/achievements.ts",
       "source": "file:src/renderer/components/GameOverScreen.tsx",
       "target": "file:src/shared/achievements.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/GameOverScreen.tsx->src/shared/authored-challenges.ts",
+      "source": "file:src/renderer/components/GameOverScreen.tsx",
+      "target": "file:src/shared/authored-challenges.ts",
       "kind": "imports"
     },
     {
@@ -164618,6 +166213,12 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/renderer/components/ProfileScreen.tsx->src/renderer/copy/trialsCopy.ts",
+      "source": "file:src/renderer/components/ProfileScreen.tsx",
+      "target": "file:src/renderer/copy/trialsCopy.ts",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/renderer/components/ProfileScreen.tsx->src/renderer/hooks/useCopyToClipboard.ts",
       "source": "file:src/renderer/components/ProfileScreen.tsx",
       "target": "file:src/renderer/hooks/useCopyToClipboard.ts",
@@ -164639,6 +166240,12 @@
       "id": "imports:src/renderer/components/ProfileScreen.tsx->src/renderer/ui/index.ts",
       "source": "file:src/renderer/components/ProfileScreen.tsx",
       "target": "file:src/renderer/ui/index.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/ProfileScreen.tsx->src/shared/authored-challenges.ts",
+      "source": "file:src/renderer/components/ProfileScreen.tsx",
+      "target": "file:src/shared/authored-challenges.ts",
       "kind": "imports"
     },
     {
@@ -165548,6 +167155,12 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/renderer/components/RunShell.tsx->src/renderer/copy/trialsCopy.ts",
+      "source": "file:src/renderer/components/RunShell.tsx",
+      "target": "file:src/renderer/copy/trialsCopy.ts",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/renderer/components/RunShell.tsx->src/renderer/gameShellLayout.ts",
       "source": "file:src/renderer/components/RunShell.tsx",
       "target": "file:src/renderer/gameShellLayout.ts",
@@ -165596,6 +167209,12 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/renderer/components/RunShell.tsx->src/shared/authored-challenges.ts",
+      "source": "file:src/renderer/components/RunShell.tsx",
+      "target": "file:src/shared/authored-challenges.ts",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/renderer/components/RunShell.tsx->src/shared/chain-rung-value-rules.ts",
       "source": "file:src/renderer/components/RunShell.tsx",
       "target": "file:src/shared/chain-rung-value-rules.ts",
@@ -165629,6 +167248,12 @@
       "id": "imports:src/renderer/components/RunShell.tsx->src/shared/contracts.ts",
       "source": "file:src/renderer/components/RunShell.tsx",
       "target": "file:src/shared/contracts.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/RunShell.tsx->src/shared/daily-seed.ts",
+      "source": "file:src/renderer/components/RunShell.tsx",
+      "target": "file:src/shared/daily-seed.ts",
       "kind": "imports"
     },
     {
@@ -165737,6 +167362,12 @@
       "id": "imports:src/renderer/components/RunShell.tsx->src/shared/tile-suit-rules.ts",
       "source": "file:src/renderer/components/RunShell.tsx",
       "target": "file:src/shared/tile-suit-rules.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/components/RunShell.tsx->src/shared/trial-modifiers.ts",
+      "source": "file:src/renderer/components/RunShell.tsx",
+      "target": "file:src/shared/trial-modifiers.ts",
       "kind": "imports"
     },
     {
@@ -171716,6 +173347,24 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/renderer/copy/trialsCopy.ts->src/renderer/copy/dailySeedCopy.ts",
+      "source": "file:src/renderer/copy/trialsCopy.ts",
+      "target": "file:src/renderer/copy/dailySeedCopy.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/copy/trialsCopy.ts->src/shared/daily-seed.ts",
+      "source": "file:src/renderer/copy/trialsCopy.ts",
+      "target": "file:src/shared/daily-seed.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/copy/trialsCopy.ts->src/shared/i18n.ts",
+      "source": "file:src/renderer/copy/trialsCopy.ts",
+      "target": "file:src/shared/i18n.ts",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/renderer/copy/tutorialHallCopy.ts->src/shared/i18n.ts",
       "source": "file:src/renderer/copy/tutorialHallCopy.ts",
       "target": "file:src/shared/i18n.ts",
@@ -172868,15 +174517,15 @@
       "kind": "imports"
     },
     {
-      "id": "imports:src/renderer/records/dailyBoard.ts->src/renderer/copy/dailySeedCopy.ts",
-      "source": "file:src/renderer/records/dailyBoard.ts",
-      "target": "file:src/renderer/copy/dailySeedCopy.ts",
-      "kind": "imports"
-    },
-    {
       "id": "imports:src/renderer/records/dailyBoard.ts->src/renderer/copy/screenCopy.ts",
       "source": "file:src/renderer/records/dailyBoard.ts",
       "target": "file:src/renderer/copy/screenCopy.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/records/dailyBoard.ts->src/renderer/copy/trialsCopy.ts",
+      "source": "file:src/renderer/records/dailyBoard.ts",
+      "target": "file:src/renderer/copy/trialsCopy.ts",
       "kind": "imports"
     },
     {
@@ -174170,6 +175819,12 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/renderer/store/runResolutionController.ts->src/shared/authored-challenges.ts",
+      "source": "file:src/renderer/store/runResolutionController.ts",
+      "target": "file:src/shared/authored-challenges.ts",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/renderer/store/runResolutionController.ts->src/shared/chain-tier-rules.ts",
       "source": "file:src/renderer/store/runResolutionController.ts",
       "target": "file:src/shared/chain-tier-rules.ts",
@@ -174365,6 +176020,12 @@
       "id": "imports:src/renderer/store/runStartState.ts->src/renderer/testPace.ts",
       "source": "file:src/renderer/store/runStartState.ts",
       "target": "file:src/renderer/testPace.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/store/runStartState.ts->src/shared/authored-challenges.ts",
+      "source": "file:src/renderer/store/runStartState.ts",
+      "target": "file:src/shared/authored-challenges.ts",
       "kind": "imports"
     },
     {
@@ -176129,6 +177790,66 @@
       "id": "imports:src/shared/archetype-pressure-simulation.test.ts->src/test/censusTimeout.ts",
       "source": "file:src/shared/archetype-pressure-simulation.test.ts",
       "target": "file:src/test/censusTimeout.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/authored-challenges.test.ts->src/shared/authored-challenges.ts",
+      "source": "file:src/shared/authored-challenges.test.ts",
+      "target": "file:src/shared/authored-challenges.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/authored-challenges.test.ts->src/shared/contracts.ts",
+      "source": "file:src/shared/authored-challenges.test.ts",
+      "target": "file:src/shared/contracts.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/authored-challenges.test.ts->src/shared/cosmetics.ts",
+      "source": "file:src/shared/authored-challenges.test.ts",
+      "target": "file:src/shared/cosmetics.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/authored-challenges.test.ts->src/shared/run-creation-rules.ts",
+      "source": "file:src/shared/authored-challenges.test.ts",
+      "target": "file:src/shared/run-creation-rules.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/authored-challenges.test.ts->src/shared/save-data.ts",
+      "source": "file:src/shared/authored-challenges.test.ts",
+      "target": "file:src/shared/save-data.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/authored-challenges.ts->src/shared/classic-run-setup.ts",
+      "source": "file:src/shared/authored-challenges.ts",
+      "target": "file:src/shared/classic-run-setup.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/authored-challenges.ts->src/shared/contracts.ts",
+      "source": "file:src/shared/authored-challenges.ts",
+      "target": "file:src/shared/contracts.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/authored-challenges.ts->src/shared/descent-record.ts",
+      "source": "file:src/shared/authored-challenges.ts",
+      "target": "file:src/shared/descent-record.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/authored-challenges.ts->src/shared/i18n.ts",
+      "source": "file:src/shared/authored-challenges.ts",
+      "target": "file:src/shared/i18n.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/authored-challenges.ts->src/shared/run-creation-rules.ts",
+      "source": "file:src/shared/authored-challenges.ts",
+      "target": "file:src/shared/run-creation-rules.ts",
       "kind": "imports"
     },
     {
@@ -178730,6 +180451,12 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/shared/cosmetics.ts->src/shared/authored-challenges.ts",
+      "source": "file:src/shared/cosmetics.ts",
+      "target": "file:src/shared/authored-challenges.ts",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/shared/cosmetics.ts->src/shared/contracts.ts",
       "source": "file:src/shared/cosmetics.ts",
       "target": "file:src/shared/contracts.ts",
@@ -179003,6 +180730,12 @@
       "id": "imports:src/shared/daily-seed.ts->src/shared/run-share-key.ts",
       "source": "file:src/shared/daily-seed.ts",
       "target": "file:src/shared/run-share-key.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/daily-seed.ts->src/shared/trial-modifiers.ts",
+      "source": "file:src/shared/daily-seed.ts",
+      "target": "file:src/shared/trial-modifiers.ts",
       "kind": "imports"
     },
     {
@@ -188534,6 +190267,12 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/shared/run-soak.test.ts->src/shared/seeded-trials-soak.ts",
+      "source": "file:src/shared/run-soak.test.ts",
+      "target": "file:src/shared/seeded-trials-soak.ts",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/shared/run-soak.test.ts->src/shared/test-hall-rooms.ts",
       "source": "file:src/shared/run-soak.test.ts",
       "target": "file:src/shared/test-hall-rooms.ts",
@@ -189326,6 +191065,12 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/shared/save-data.ts->src/shared/authored-challenges.ts",
+      "source": "file:src/shared/save-data.ts",
+      "target": "file:src/shared/authored-challenges.ts",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/shared/save-data.ts->src/shared/chain-tier-rules.ts",
       "source": "file:src/shared/save-data.ts",
       "target": "file:src/shared/chain-tier-rules.ts",
@@ -189695,6 +191440,42 @@
       "id": "imports:src/shared/secondary-objectives.ts->src/shared/secondary-objective-rules.ts",
       "source": "file:src/shared/secondary-objectives.ts",
       "target": "file:src/shared/secondary-objective-rules.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/seeded-trials-soak.ts->src/shared/authored-challenges.ts",
+      "source": "file:src/shared/seeded-trials-soak.ts",
+      "target": "file:src/shared/authored-challenges.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/seeded-trials-soak.ts->src/shared/contracts.ts",
+      "source": "file:src/shared/seeded-trials-soak.ts",
+      "target": "file:src/shared/contracts.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/seeded-trials-soak.ts->src/shared/daily-seed.ts",
+      "source": "file:src/shared/seeded-trials-soak.ts",
+      "target": "file:src/shared/daily-seed.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/seeded-trials-soak.ts->src/shared/run-creation-rules.ts",
+      "source": "file:src/shared/seeded-trials-soak.ts",
+      "target": "file:src/shared/run-creation-rules.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/seeded-trials-soak.ts->src/shared/run-from-share-key.ts",
+      "source": "file:src/shared/seeded-trials-soak.ts",
+      "target": "file:src/shared/run-from-share-key.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/seeded-trials-soak.ts->src/shared/trial-modifiers.ts",
+      "source": "file:src/shared/seeded-trials-soak.ts",
+      "target": "file:src/shared/trial-modifiers.ts",
       "kind": "imports"
     },
     {
@@ -192065,6 +193846,84 @@
       "id": "imports:src/shared/trait-sighting.ts->src/shared/run-number-guards.ts",
       "source": "file:src/shared/trait-sighting.ts",
       "target": "file:src/shared/run-number-guards.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/trial-modifiers.test.ts->src/shared/contracts.ts",
+      "source": "file:src/shared/trial-modifiers.test.ts",
+      "target": "file:src/shared/contracts.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/trial-modifiers.test.ts->src/shared/daily-seed.ts",
+      "source": "file:src/shared/trial-modifiers.test.ts",
+      "target": "file:src/shared/daily-seed.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/trial-modifiers.test.ts->src/shared/descent-record.ts",
+      "source": "file:src/shared/trial-modifiers.test.ts",
+      "target": "file:src/shared/descent-record.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/trial-modifiers.test.ts->src/shared/run-from-share-key.ts",
+      "source": "file:src/shared/trial-modifiers.test.ts",
+      "target": "file:src/shared/run-from-share-key.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/trial-modifiers.test.ts->src/shared/run-share-key.ts",
+      "source": "file:src/shared/trial-modifiers.test.ts",
+      "target": "file:src/shared/run-share-key.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/trial-modifiers.test.ts->src/shared/save-data.ts",
+      "source": "file:src/shared/trial-modifiers.test.ts",
+      "target": "file:src/shared/save-data.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/trial-modifiers.test.ts->src/shared/steam-leaderboards.ts",
+      "source": "file:src/shared/trial-modifiers.test.ts",
+      "target": "file:src/shared/steam-leaderboards.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/trial-modifiers.test.ts->src/shared/trial-modifiers.ts",
+      "source": "file:src/shared/trial-modifiers.test.ts",
+      "target": "file:src/shared/trial-modifiers.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/trial-modifiers.ts->src/shared/depth-rules.ts",
+      "source": "file:src/shared/trial-modifiers.ts",
+      "target": "file:src/shared/depth-rules.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/trial-modifiers.ts->src/shared/i18n.ts",
+      "source": "file:src/shared/trial-modifiers.ts",
+      "target": "file:src/shared/i18n.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/trial-modifiers.ts->src/shared/rng.ts",
+      "source": "file:src/shared/trial-modifiers.ts",
+      "target": "file:src/shared/rng.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/trial-modifiers.ts->src/shared/run-share-key.ts",
+      "source": "file:src/shared/trial-modifiers.ts",
+      "target": "file:src/shared/run-share-key.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/shared/trial-modifiers.ts->src/shared/starting-kit-rules.ts",
+      "source": "file:src/shared/trial-modifiers.ts",
+      "target": "file:src/shared/starting-kit-rules.ts",
       "kind": "imports"
     },
     {
@@ -196416,6 +198275,30 @@
       "kind": "reads"
     },
     {
+      "id": "reads:mechanic:progression.authored_challenges->state:challengeId",
+      "source": "mechanic:progression.authored_challenges",
+      "target": "state:challengeId",
+      "kind": "reads"
+    },
+    {
+      "id": "reads:mechanic:progression.authored_challenges->state:challengesCompleted",
+      "source": "mechanic:progression.authored_challenges",
+      "target": "state:challengesCompleted",
+      "kind": "reads"
+    },
+    {
+      "id": "reads:mechanic:progression.authored_challenges->state:endless",
+      "source": "mechanic:progression.authored_challenges",
+      "target": "state:endless",
+      "kind": "reads"
+    },
+    {
+      "id": "reads:mechanic:progression.authored_challenges->state:wardenOutcome",
+      "source": "mechanic:progression.authored_challenges",
+      "target": "state:wardenOutcome",
+      "kind": "reads"
+    },
+    {
       "id": "reads:mechanic:progression.boss_reward->state:blueprints",
       "source": "mechanic:progression.boss_reward",
       "target": "state:blueprints",
@@ -196521,6 +198404,36 @@
       "id": "reads:mechanic:progression.run_setup->state:startingKit",
       "source": "mechanic:progression.run_setup",
       "target": "state:startingKit",
+      "kind": "reads"
+    },
+    {
+      "id": "reads:mechanic:progression.seeded_trials->state:dailySeed",
+      "source": "mechanic:progression.seeded_trials",
+      "target": "state:dailySeed",
+      "kind": "reads"
+    },
+    {
+      "id": "reads:mechanic:progression.seeded_trials->state:depth",
+      "source": "mechanic:progression.seeded_trials",
+      "target": "state:depth",
+      "kind": "reads"
+    },
+    {
+      "id": "reads:mechanic:progression.seeded_trials->state:startingKit",
+      "source": "mechanic:progression.seeded_trials",
+      "target": "state:startingKit",
+      "kind": "reads"
+    },
+    {
+      "id": "reads:mechanic:progression.seeded_trials->state:wardenOutcome",
+      "source": "mechanic:progression.seeded_trials",
+      "target": "state:wardenOutcome",
+      "kind": "reads"
+    },
+    {
+      "id": "reads:mechanic:progression.seeded_trials->state:weeklyTrial",
+      "source": "mechanic:progression.seeded_trials",
+      "target": "state:weeklyTrial",
       "kind": "reads"
     },
     {
@@ -198443,6 +200356,18 @@
       "kind": "tested_by"
     },
     {
+      "id": "tested_by:mechanic:progression.authored_challenges->file:src/shared/authored-challenges.test.ts",
+      "source": "mechanic:progression.authored_challenges",
+      "target": "file:src/shared/authored-challenges.test.ts",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:mechanic:progression.authored_challenges->file:src/shared/test-hall-rooms.test.ts",
+      "source": "mechanic:progression.authored_challenges",
+      "target": "file:src/shared/test-hall-rooms.test.ts",
+      "kind": "tested_by"
+    },
+    {
       "id": "tested_by:mechanic:progression.boss_reward->file:src/shared/boss-reward-rules.test.ts",
       "source": "mechanic:progression.boss_reward",
       "target": "file:src/shared/boss-reward-rules.test.ts",
@@ -198567,6 +200492,24 @@
       "id": "tested_by:mechanic:progression.run_setup->file:src/shared/run-creation-rules.test.ts",
       "source": "mechanic:progression.run_setup",
       "target": "file:src/shared/run-creation-rules.test.ts",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:mechanic:progression.seeded_trials->file:src/shared/daily-seed.test.ts",
+      "source": "mechanic:progression.seeded_trials",
+      "target": "file:src/shared/daily-seed.test.ts",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:mechanic:progression.seeded_trials->file:src/shared/test-hall-rooms.test.ts",
+      "source": "mechanic:progression.seeded_trials",
+      "target": "file:src/shared/test-hall-rooms.test.ts",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:mechanic:progression.seeded_trials->file:src/shared/trial-modifiers.test.ts",
+      "source": "mechanic:progression.seeded_trials",
+      "target": "file:src/shared/trial-modifiers.test.ts",
       "kind": "tested_by"
     },
     {
@@ -202376,6 +204319,12 @@
       "kind": "tested_by"
     },
     {
+      "id": "tested_by:src/shared/authored-challenges.ts->file:src/shared/authored-challenges.test.ts",
+      "source": "file:src/shared/authored-challenges.ts",
+      "target": "file:src/shared/authored-challenges.test.ts",
+      "kind": "tested_by"
+    },
+    {
       "id": "tested_by:src/shared/authored-floors.ts->file:src/shared/authored-floors.test.ts",
       "source": "file:src/shared/authored-floors.ts",
       "target": "file:src/shared/authored-floors.test.ts",
@@ -203942,6 +205891,12 @@
       "kind": "tested_by"
     },
     {
+      "id": "tested_by:src/shared/contracts.ts->file:src/shared/authored-challenges.test.ts",
+      "source": "file:src/shared/contracts.ts",
+      "target": "file:src/shared/authored-challenges.test.ts",
+      "kind": "tested_by"
+    },
+    {
       "id": "tested_by:src/shared/contracts.ts->file:src/shared/authored-floors.test.ts",
       "source": "file:src/shared/contracts.ts",
       "target": "file:src/shared/authored-floors.test.ts",
@@ -204950,6 +206905,12 @@
       "kind": "tested_by"
     },
     {
+      "id": "tested_by:src/shared/contracts.ts->file:src/shared/trial-modifiers.test.ts",
+      "source": "file:src/shared/contracts.ts",
+      "target": "file:src/shared/trial-modifiers.test.ts",
+      "kind": "tested_by"
+    },
+    {
       "id": "tested_by:src/shared/contracts.ts->file:src/shared/turn-match-board-resolution-rules.test.ts",
       "source": "file:src/shared/contracts.ts",
       "target": "file:src/shared/turn-match-board-resolution-rules.test.ts",
@@ -205013,6 +206974,12 @@
       "id": "tested_by:src/shared/cosmetic-ids.ts->file:src/shared/cosmetics.test.ts",
       "source": "file:src/shared/cosmetic-ids.ts",
       "target": "file:src/shared/cosmetics.test.ts",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:src/shared/cosmetics.ts->file:src/shared/authored-challenges.test.ts",
+      "source": "file:src/shared/cosmetics.ts",
+      "target": "file:src/shared/authored-challenges.test.ts",
       "kind": "tested_by"
     },
     {
@@ -205097,6 +207064,12 @@
       "id": "tested_by:src/shared/daily-seed.ts->file:src/shared/daily-seed.test.ts",
       "source": "file:src/shared/daily-seed.ts",
       "target": "file:src/shared/daily-seed.test.ts",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:src/shared/daily-seed.ts->file:src/shared/trial-modifiers.test.ts",
+      "source": "file:src/shared/daily-seed.ts",
+      "target": "file:src/shared/trial-modifiers.test.ts",
       "kind": "tested_by"
     },
     {
@@ -205379,6 +207352,12 @@
       "id": "tested_by:src/shared/descent-record.ts->file:src/shared/endgame-chase.test.ts",
       "source": "file:src/shared/descent-record.ts",
       "target": "file:src/shared/endgame-chase.test.ts",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:src/shared/descent-record.ts->file:src/shared/trial-modifiers.test.ts",
+      "source": "file:src/shared/descent-record.ts",
+      "target": "file:src/shared/trial-modifiers.test.ts",
       "kind": "tested_by"
     },
     {
@@ -208970,6 +210949,12 @@
       "kind": "tested_by"
     },
     {
+      "id": "tested_by:src/shared/run-creation-rules.ts->file:src/shared/authored-challenges.test.ts",
+      "source": "file:src/shared/run-creation-rules.ts",
+      "target": "file:src/shared/authored-challenges.test.ts",
+      "kind": "tested_by"
+    },
+    {
       "id": "tested_by:src/shared/run-creation-rules.ts->file:src/shared/classic-run-setup.test.ts",
       "source": "file:src/shared/run-creation-rules.ts",
       "target": "file:src/shared/classic-run-setup.test.ts",
@@ -209165,6 +211150,12 @@
       "id": "tested_by:src/shared/run-from-share-key.ts->file:src/shared/starting-kit-rules.test.ts",
       "source": "file:src/shared/run-from-share-key.ts",
       "target": "file:src/shared/starting-kit-rules.test.ts",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:src/shared/run-from-share-key.ts->file:src/shared/trial-modifiers.test.ts",
+      "source": "file:src/shared/run-from-share-key.ts",
+      "target": "file:src/shared/trial-modifiers.test.ts",
       "kind": "tested_by"
     },
     {
@@ -209465,6 +211456,12 @@
       "id": "tested_by:src/shared/run-share-key.ts->file:src/shared/starting-kit-rules.test.ts",
       "source": "file:src/shared/run-share-key.ts",
       "target": "file:src/shared/starting-kit-rules.test.ts",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:src/shared/run-share-key.ts->file:src/shared/trial-modifiers.test.ts",
+      "source": "file:src/shared/run-share-key.ts",
+      "target": "file:src/shared/trial-modifiers.test.ts",
       "kind": "tested_by"
     },
     {
@@ -209990,6 +211987,12 @@
       "kind": "tested_by"
     },
     {
+      "id": "tested_by:src/shared/save-data.ts->file:src/shared/authored-challenges.test.ts",
+      "source": "file:src/shared/save-data.ts",
+      "target": "file:src/shared/authored-challenges.test.ts",
+      "kind": "tested_by"
+    },
+    {
       "id": "tested_by:src/shared/save-data.ts->file:src/shared/challenge-progression.test.ts",
       "source": "file:src/shared/save-data.ts",
       "target": "file:src/shared/challenge-progression.test.ts",
@@ -210188,6 +212191,12 @@
       "kind": "tested_by"
     },
     {
+      "id": "tested_by:src/shared/save-data.ts->file:src/shared/trial-modifiers.test.ts",
+      "source": "file:src/shared/save-data.ts",
+      "target": "file:src/shared/trial-modifiers.test.ts",
+      "kind": "tested_by"
+    },
+    {
       "id": "tested_by:src/shared/save-field-policy.ts->file:src/shared/release-checklist.test.ts",
       "source": "file:src/shared/save-field-policy.ts",
       "target": "file:src/shared/release-checklist.test.ts",
@@ -210311,6 +212320,12 @@
       "id": "tested_by:src/shared/secondary-objectives.ts->file:src/shared/secondary-objectives.test.ts",
       "source": "file:src/shared/secondary-objectives.ts",
       "target": "file:src/shared/secondary-objectives.test.ts",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:src/shared/seeded-trials-soak.ts->file:src/shared/run-soak.test.ts",
+      "source": "file:src/shared/seeded-trials-soak.ts",
+      "target": "file:src/shared/run-soak.test.ts",
       "kind": "tested_by"
     },
     {
@@ -210497,6 +212512,12 @@
       "id": "tested_by:src/shared/steam-leaderboards.ts->file:src/shared/steam-partner-config.test.ts",
       "source": "file:src/shared/steam-leaderboards.ts",
       "target": "file:src/shared/steam-partner-config.test.ts",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:src/shared/steam-leaderboards.ts->file:src/shared/trial-modifiers.test.ts",
+      "source": "file:src/shared/steam-leaderboards.ts",
+      "target": "file:src/shared/trial-modifiers.test.ts",
       "kind": "tested_by"
     },
     {
@@ -211304,6 +213325,12 @@
       "kind": "tested_by"
     },
     {
+      "id": "tested_by:src/shared/trial-modifiers.ts->file:src/shared/trial-modifiers.test.ts",
+      "source": "file:src/shared/trial-modifiers.ts",
+      "target": "file:src/shared/trial-modifiers.test.ts",
+      "kind": "tested_by"
+    },
+    {
       "id": "tested_by:src/shared/turn-match-board-cleanup-rules.ts->file:src/shared/turn-match-board-cleanup-rules.test.ts",
       "source": "file:src/shared/turn-match-board-cleanup-rules.ts",
       "target": "file:src/shared/turn-match-board-cleanup-rules.test.ts",
@@ -211849,11 +213876,25 @@
       "label": "matched Score Glint command"
     },
     {
+      "id": "triggers:mechanic:hazard.warden->mechanic:progression.authored_challenges:the Warden felled under a challenge completes it",
+      "source": "mechanic:hazard.warden",
+      "target": "mechanic:progression.authored_challenges",
+      "kind": "triggers",
+      "label": "the Warden felled under a challenge completes it"
+    },
+    {
       "id": "triggers:mechanic:hazard.warden->mechanic:progression.kit_marks:the Warden felled (the win, or Endless gone on from it) marks the run’s start at its Depth",
       "source": "mechanic:hazard.warden",
       "target": "mechanic:progression.kit_marks",
       "kind": "triggers",
       "label": "the Warden felled (the win, or Endless gone on from it) marks the run’s start at its Depth"
+    },
+    {
+      "id": "triggers:mechanic:hazard.warden->mechanic:progression.seeded_trials:the counted attempt ends, the Warden felled or not, and the period keeps it",
+      "source": "mechanic:hazard.warden",
+      "target": "mechanic:progression.seeded_trials",
+      "kind": "triggers",
+      "label": "the counted attempt ends, the Warden felled or not, and the period keeps it"
     },
     {
       "id": "triggers:mechanic:inventory.still_bell_charge->mechanic:board.realm_weather:the held cards go free, and the realm answers with one strike",
@@ -213956,6 +215997,12 @@
       "kind": "writes"
     },
     {
+      "id": "writes:mechanic:progression.authored_challenges->state:challengesCompleted",
+      "source": "mechanic:progression.authored_challenges",
+      "target": "state:challengesCompleted",
+      "kind": "writes"
+    },
+    {
       "id": "writes:mechanic:progression.boss_reward->state:blueprints",
       "source": "mechanic:progression.boss_reward",
       "target": "state:blueprints",
@@ -214037,6 +216084,18 @@
       "id": "writes:mechanic:progression.run_setup->state:activeMutators",
       "source": "mechanic:progression.run_setup",
       "target": "state:activeMutators",
+      "kind": "writes"
+    },
+    {
+      "id": "writes:mechanic:progression.seeded_trials->state:dailySeed",
+      "source": "mechanic:progression.seeded_trials",
+      "target": "state:dailySeed",
+      "kind": "writes"
+    },
+    {
+      "id": "writes:mechanic:progression.seeded_trials->state:weeklyTrial",
+      "source": "mechanic:progression.seeded_trials",
+      "target": "state:weeklyTrial",
       "kind": "writes"
     },
     {

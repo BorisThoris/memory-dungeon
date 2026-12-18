@@ -1,5 +1,5 @@
 import type { RunState, SaveData, SteamDailyResult, SteamDailyRun, SteamLeaderboardRun } from '../../shared/contracts';
-import { isCountedDailyRun } from '../../shared/daily-seed';
+import { isCountedTrialRun } from '../../shared/daily-seed';
 import { isPassAndPlayRun } from '../../shared/pass-and-play-rules';
 import { steamRunStatsFromSave } from '../../shared/steam-stats';
 import { desktopClient } from '../desktop-client';
@@ -42,7 +42,7 @@ export const steamLeaderboardRunFrom = (run: RunState): SteamLeaderboardRun | nu
 
 /** The day's counted attempt as its own board takes it (`daily-seed.ts`); null for any other run. */
 export const steamDailyRunFrom = (run: RunState): SteamDailyRun | null => {
-    if (!run.dailySeed || !isCountedDailyRun(run)) return null;
+    if (!run.dailySeed || !isCountedTrialRun(run)) return null;
     const entry = steamLeaderboardRunFrom(run);
     if (!entry) return null;
     return { ...entry, dateKey: run.dailySeed.dateKey, rulesVersion: run.lastRunSummary?.runRulesVersion ?? run.runRulesVersion };

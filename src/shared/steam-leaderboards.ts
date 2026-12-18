@@ -1,5 +1,5 @@
 import type { SteamDailyRun, SteamLeaderboardId, SteamLeaderboardRow, SteamLeaderboardRun } from './contracts';
-import { dailyDateKeyUtc, dailyDaysBetween, isDailyDateKey } from './daily-seed';
+import { dailyDateKeyUtc, isTrialKey, trialPeriodOf, trialPeriodsBetween, weeklyWeekKeyUtc } from './daily-seed';
 
 /**
  * Steam leaderboards (SR-B5): world and friends boards for the Steam build. The browser build keeps
@@ -11,7 +11,7 @@ import { dailyDateKeyUtc, dailyDaysBetween, isDailyDateKey } from './daily-seed'
  *
  * A later fixed board is one more entry here plus what it ranks in {@link steamLeaderboardScores}; the
  * adapter, the IPC and the printer all read this table. Today's descent is not in it: its boards are one
- * per day and rules version (`dailyLeaderboardName`), found or created by the client on the first upload,
+ * per day and rules version (`dailyLeaderboardName`), and the weekly trial's one per week (`weeklyLeaderboardName`), found or created by the client on the first upload,
  * so ordinary runs never post to them and the Partner site needs no row per day.
  */
 export interface SteamLeaderboardDefinition {
@@ -71,7 +71,8 @@ export const normalizeSteamDailyRun = (value: unknown): SteamDailyRun | null => 
     const run = normalizeSteamLeaderboardRun(value);
     if (!run) return null;
     const record = value as Record<string, unknown>;
-    if (!isDailyDateKey(record.dateKey)) return null;
+    // A day (today's descent) or an ISO week (the weekly trial): the same board shape, one per period.
+    if (!isTrialKey(record.dateKey)) return null;
     const rulesVersion = record.rulesVersion;
     if (typeof rulesVersion !== 'number' || !Number.isSafeInteger(rulesVersion) || rulesVersion <= 0) return null;
     return { ...run, dateKey: record.dateKey, rulesVersion };
@@ -82,7 +83,7 @@ export const normalizeSteamDailyRun = (value: unknown): SteamDailyRun | null => 
  * nothing, so the renderer cannot have main look up any board name it likes.
  */
 export const normalizeSteamDailyBoardRequest = (dateKey: unknown, rulesVersion: unknown): { dateKey: string; rulesVersion: number } | null => {
-    if (!isDailyDateKey(dateKey)) return null;
+    if (!isTrialKey(dateKey)) return null;
     if (typeof rulesVersion !== 'number' || !Number.isSafeInteger(rulesVersion) || rulesVersion <= 0) return null;
     return { dateKey, rulesVersion };
 };
@@ -92,8 +93,9 @@ export const normalizeSteamDailyBoardRequest = (dateKey: unknown, rulesVersion: 
  * midnight still posts and a wrong clock cannot open a board for a day that has not come.
  */
 export const steamDailyDayOpen = (dateKey: string, nowMs: number): boolean => {
-    const today = dailyDateKeyUtc(nowMs);
-    const gap = dailyDaysBetween(dateKey, today);
+    // A week key (the weekly trial) is open this week or the last, by the same rule.
+    const today = trialPeriodOf(dateKey) === 'week' ? weeklyWeekKeyUtc(nowMs) : dailyDateKeyUtc(nowMs);
+    const gap = trialPeriodsBetween(dateKey, today);
     return gap === 0 || gap === 1;
 };
 

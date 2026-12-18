@@ -18,7 +18,7 @@ import type {
     SteamLeaderboardRun,
     SteamLeaderboardView
 } from '../shared/contracts';
-import { dailyLeaderboardName } from '../shared/daily-seed';
+import { trialLeaderboardName } from '../shared/daily-seed';
 import {
     STEAM_LEADERBOARD_BY_ID,
     STEAM_LEADERBOARD_ROWS,
@@ -180,7 +180,7 @@ export const createSteamLeaderboards = (
             if (!enabled || !steamLeaderboardRunEligible(run) || !steamDailyDayOpen(run.dateKey, dayClock())) {
                 return null;
             }
-            const name = dailyLeaderboardName(run.dateKey, run.rulesVersion);
+            const name = trialLeaderboardName(run.dateKey, run.rulesVersion);
             if (dailyResults.has(name)) return dailyResults.get(name) ?? null;
             dailyResults.set(name, null);
             try {
@@ -217,7 +217,7 @@ export const createSteamLeaderboards = (
         getDailyBoard: async (dateKey, rulesVersion) => {
             // The demo never reads a board: its own app has none, and the full game's day is not its to show.
             if (!enabled || !steamDailyDayOpen(dateKey, dayClock())) return null;
-            const name = dailyLeaderboardName(dateKey, rulesVersion);
+            const name = trialLeaderboardName(dateKey, rulesVersion);
             const cached = dailyCache.get(name);
             if (cached && now() - cached.at < STEAM_LEADERBOARD_CACHE_MS) return cached.view;
             const empty: SteamDailyBoardView = { dateKey, rulesVersion, world: [], friends: [], player: null, entries: 0 };

@@ -680,6 +680,8 @@ export interface SoakRunReport {
     relicBans: RelicId[];
     /** The starting kit the run started with (`starting-kit-rules.ts`): absent for a plain start. */
     startingKit?: StartingKitId;
+    /** The seeded trial or authored challenge the run played (`soakRun`'s `trial`): absent for any other run. */
+    trial?: string;
     floorsCleared: number;
     turns: number;
     ended: string;
@@ -1733,7 +1735,8 @@ export const soakRun = ({
     observe,
     rulesVersion,
     relicBans,
-    startingKit
+    startingKit,
+    trial
 }: {
     seed: number;
     player: SoakPlayer;
@@ -1767,6 +1770,11 @@ export const soakRun = ({
      * or none (null). The player's dice are seeded by `playerName` alone, so a kit run is paired with its plain twin.
      */
     startingKit?: StartingKitId | null;
+    /**
+     * A seeded trial or an authored challenge (`daily-seed.ts`, `authored-challenges.ts`): the run is the one `start` deals
+     * for the seed (its kit, vows, Wild, Depth and mark, as the game deals them) in place of the player's own start. The report names it.
+     */
+    trial?: { readonly label: string; readonly start: (seed: number) => RunState };
 }): SoakRunReport => {
     // Measurement only (`STOP_SHELF_EXPERIMENT`, `--shelf-draw=unseen-first`): a new run has been shown no shelf.
     resetStopShelfSeen();
@@ -1802,7 +1810,9 @@ export const soakRun = ({
     const created: RunState = player.wild
         ? createWildRun(0, { echoFeedbackEnabled: false, gameMode: 'endless', runSeed: seed, campPreference, depth, runsFinished, ...banned, ...kitted, ...waiting, ...(rulesVersion != null ? { runRulesVersionOverride: rulesVersion } : {}) })
         : createNewRun(0, { echoFeedbackEnabled: false, gameMode: 'endless', runSeed: seed, campPreference, depth, runsFinished, ...banned, ...kitted, ...waiting, ...(rulesVersion != null ? { runRulesVersionOverride: rulesVersion } : {}) });
-    let run: RunState = player.cashInPot != null ? { ...created, comboCashIn: true } : created;
+    // A trial or a challenge: its setup, as the game deals it, over the player's own start.
+    const trialRun: RunState = trial ? { ...trial.start(seed), echoFeedbackEnabled: false } : created;
+    let run: RunState = player.cashInPot != null ? { ...trialRun, comboCashIn: true } : trialRun;
     let step = 0;
     let turns = 0;
     let purchases = 0;
@@ -2681,6 +2691,7 @@ export const soakRun = ({
     return {
         seed,
         player: playerName,
+        ...(trial ? { trial: trial.label } : {}),
         floorsCleared,
         turns,
         ended: run.status === 'gameOver' ? String(run.runEndReason) : run.status,
