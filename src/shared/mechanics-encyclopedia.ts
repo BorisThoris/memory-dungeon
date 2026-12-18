@@ -47,7 +47,7 @@ import { GAME_RULES_VERSION } from './contracts';
 import { descentLengthFor, lastLevelForDescentFloor, levelForDescentFloor } from './descent-length-rules';
 
 /** Monotonic reference doc version (increment when the encyclopedia meaningfully changes). */
-export const ENCYCLOPEDIA_VERSION = 163 as const;
+export const ENCYCLOPEDIA_VERSION = 164 as const;
 
 /** A floor the rules were written for, as the run numbers it today (`descent-length-rules.ts`: forty floors from rules 93). */
 const floorOf = (descentFloor: number): number => levelForDescentFloor(descentFloor, GAME_RULES_VERSION);
@@ -595,13 +595,13 @@ export const ENCYCLOPEDIA_SCORING_AND_SURVIVAL_TOPICS: readonly EncyclopediaTopi
         id: 'sys_cartographer',
         title: tr.s('The Cartographer'),
         description:
-            tr`Floor 40, the end of the Deep, is the **Cartographer**: the one boss floor dealt **two decks deep**, and for the study window the deck beneath is **charted** - each waiting card's edge shows its element. Then **every ${CARTOGRAPHER_TURN_EVERY_MATCHES}rd match** the deck beneath turns a **quarter, clockwise**: each ring of cells carries its waiting cards a quarter of the way round. The cards on top never move. A **pinned** card keeps what lies under it. What the Cartographer gives when it falls is the door you took before it.`
+            tr`Floor ${levelForDescentFloor(40, GAME_RULES_VERSION)}, the end of the Deep, is the **Cartographer**: the one boss floor dealt **two decks deep**, and for the study window the deck beneath is **charted** - each waiting card's edge shows its element. Then **every ${CARTOGRAPHER_TURN_EVERY_MATCHES}rd match** the deck beneath turns a **quarter, clockwise**: each ring of cells carries its waiting cards a quarter of the way round. The cards on top never move. A **pinned** card keeps what lies under it. What the Cartographer gives when it falls is the door you took before it.`
     },
     {
         id: 'sys_keeper',
         title: tr.s('The Keeper of Halls'),
         description:
-            tr`Floor 24, the end of the Living Dungeon, is the **Keeper of Halls**: a Fold, two rooms and a doorway, whose rooms **swap sides every ${KEEPER_SWAP_EVERY_TURNS}th turn**. Each card keeps its place inside its room, so what you know stays true, a room's width over. A **pinned** card stays where it is, and so does the card across from it. The swap comes before the Wanderers step. What the Keeper gives when it falls is the door you took before it.`
+            tr`Floor ${levelForDescentFloor(24, GAME_RULES_VERSION)}, the end of the Living Dungeon, is the **Keeper of Halls**: a Fold, two rooms and a doorway, whose rooms **swap sides every ${KEEPER_SWAP_EVERY_TURNS}th turn**. Each card keeps its place inside its room, so what you know stays true, a room's width over. A **pinned** card stays where it is, and so does the card across from it. The swap comes before the Wanderers step. What the Keeper gives when it falls is the door you took before it.`
     },
     {
         id: 'sys_warden',

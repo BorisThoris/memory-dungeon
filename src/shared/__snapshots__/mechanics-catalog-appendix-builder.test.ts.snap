@@ -10,7 +10,7 @@ exports[`mechanics-catalog-appendix-builder > matches stable appendix snapshot 1
 | Constant / count | Value |
 | --- | --- |
 | \`GAME_RULES_VERSION\` | 127 |
-| \`ENCYCLOPEDIA_VERSION\` | 163 |
+| \`ENCYCLOPEDIA_VERSION\` | 164 |
 | Mutator entries (\`MUTATOR_CATALOG\`) | 13 |
 | Achievement entries (\`ACHIEVEMENT_CATALOG\`) | 49 |
 | \`GameMode\` codex ids | endless |
