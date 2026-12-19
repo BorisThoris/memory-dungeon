@@ -12,7 +12,6 @@ import { getResidentArtUrls } from './ui/residents/residentArt';
 import { getBossEmblemUrls } from './ui/emblems/emblemArt';
 import { getRealmDoorArtUrls } from './ui/doors/doorArt';
 import { offerSceneImage } from '../components/sceneBitmaps';
-import { pixelTwinUrls } from './ui-pixel/pixelUiArt';
 
 type IdleWindow = Window &
     typeof globalThis & {
@@ -174,7 +173,7 @@ const loadAndDecodeRasterQueue = async (urls: readonly string[], workers: number
  * The scene step's rasters: with the chemistry paintings this device will draw (the room paints them on its canvas
  * mid-run), and the painted travel doors (`doorArt.ts`), which open after a floor clear.
  */
-export const getSceneRasterUrls = (): string[] => [...getUiArtRows().map((row) => row.assetUrl), ...getSceneSpriteSheetUrls(), ...getElementSceneArtUrls(), ...getRealmRoomArtUrls(), ...getRealmDoorArtUrls(), ...pixelTwinUrls('doors')];
+export const getSceneRasterUrls = (): string[] => [...getUiArtRows().map((row) => row.assetUrl), ...getSceneSpriteSheetUrls(), ...getElementSceneArtUrls(), ...getRealmRoomArtUrls(), ...getRealmDoorArtUrls()];
 
 export const preloadUiRasterImagesFully = async (timeoutMs = 6000): Promise<void> => {
     await loadAndDecodeRasterQueue(getSceneRasterUrls(), 4, timeoutMs);
@@ -187,7 +186,7 @@ export const preloadUiRasterImagesFully = async (timeoutMs = 6000): Promise<void
  * long before the board.
  */
 /** The small paintings `preloadRelicArtImages` holds, in the order its workers ask for them. */
-export const getRunPaintingUrls = (): string[] => [...getRelicArtUrls(), ...getWareArtUrls(), ...getResidentArtUrls(), ...getBossEmblemUrls(), ...pixelTwinUrls('relics', 'wares', 'residents', 'emblems')];
+export const getRunPaintingUrls = (): string[] => [...getRelicArtUrls(), ...getWareArtUrls(), ...getResidentArtUrls(), ...getBossEmblemUrls()];
 
 export const preloadRelicArtImages = async (timeoutMs = 6000): Promise<void> => {
     await loadAndDecodeRasterQueue(getRunPaintingUrls(), 2, timeoutMs);

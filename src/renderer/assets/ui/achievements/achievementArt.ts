@@ -1,5 +1,5 @@
 import { onPixelArtChange } from '../../../pixel/pixelArtMode';
-import { pixelTwins, styled } from '../../ui-pixel/pixelUiArt';
+import { pixelTwins, styled } from '../../../pixel/pixelUiArt';
 import type { AchievementId } from '../../../../shared/contracts';
 
 /**

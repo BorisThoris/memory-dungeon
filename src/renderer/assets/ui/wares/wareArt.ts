@@ -1,4 +1,4 @@
-import { pixelTwins, styled } from '../../ui-pixel/pixelUiArt';
+import { pixelTwins, styled } from '../../../pixel/pixelUiArt';
 /**
  * The store stop's tools painted as objects (batch A of `AUTHORED_ASSETS_PLAN_2026-12-16.md`): Another life, A peek,
  * A shuffle, A bomb, A sweep and Inscribe, in the relics' gold-teal style so the "Need help now?" row and the starting

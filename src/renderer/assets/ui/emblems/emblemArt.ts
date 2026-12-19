@@ -1,4 +1,4 @@
-import { pixelTwins, styled } from '../../ui-pixel/pixelUiArt';
+import { pixelTwins, styled } from '../../../pixel/pixelUiArt';
 import type { DescentActId } from '../../../../shared/floor-mutator-schedule';
 
 /**

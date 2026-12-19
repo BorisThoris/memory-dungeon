@@ -1,4 +1,4 @@
-import { pixelTwins, styled } from '../../ui-pixel/pixelUiArt';
+import { pixelTwins, styled } from '../../../pixel/pixelUiArt';
 /**
  * The floor residents painted (batch D of `AUTHORED_ASSETS_PLAN_2026-12-16.md`): the lost sock, the nervous torchbearer,
  * the hoarding rat, the gossiping skull, the off-duty guard and the sticky toffee, each on a round stone medallion in the
