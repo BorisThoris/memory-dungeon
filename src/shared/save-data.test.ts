@@ -561,6 +561,7 @@ describe('save normalization', () => {
             'settings.pairProximityHintsEnabled',
             'settings.dailyMusicEnabled',
             'settings.seenCardMarksEnabled',
+            'settings.pixelArt',
             'relicBans',
             'equippedCosmetics',
             'playerStats.kitMarks',
