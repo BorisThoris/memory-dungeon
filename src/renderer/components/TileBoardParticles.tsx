@@ -21,6 +21,11 @@ import { TILE_SUIT_CATALOG } from '../../shared/tile-suit-rules';
 import { createCardDepartureWorld } from './cardDepartureWorld';
 import type { DepartureSource } from './cardDepartureGrouping';
 import { emitRoomSpill } from './roomSpill';
+import { isPixelArtActive } from '../pixel/pixelArtMode';
+import { emitPowder } from '../pixel/powderBus';
+import { pixelFaceIndexForUrl } from '../pixel/pixelCards';
+import { resolveCardIllustrationUrl } from '../cardFace/resolveCardIllustrationUrl';
+import { CARD_ILLUSTRATION_REGISTRY } from '../cardFace/cardIllustrationRegistry';
 import { Vector3 } from 'three';
 import { CARD_PLANE_HEIGHT, CARD_PLANE_WIDTH } from './tileShatter';
 import { collectElementReactionParticles } from './elementReactionParticles';
@@ -161,6 +166,31 @@ export const TileBoardParticles = ({ board, compact, graphicsQuality, reduceMoti
                 tint: cue.kind === 'match' ? cardDepartureSparkTint(tile.suit) : undefined
             });
             if (emitted > 0) totals.current[cue.kind] += 1;
+            // Pixel art: the card's own pixels go to the matter layer (`PixelPowderLayer`) and come apart there.
+            if (isPixelArtActive() && !reduceMotion) {
+                const cx = anchor?.x ?? transform.baseX + transform.layoutJitterX;
+                const cy = anchor?.y ?? transform.baseY + transform.layoutJitterY;
+                const cz = anchor?.z ?? 0.04;
+                const rect = gl.domElement.getBoundingClientRect();
+                // The card's corners through its group's world matrix (the board's fit and zoom included); its layout slot if it has no group.
+                group?.updateMatrixWorld();
+                const toScreen = (dx: number, dy: number) => {
+                    const p = group ? group.localToWorld(new Vector3(dx, dy, 0)) : new Vector3(cx + dx, cy + dy, cz);
+                    p.project(camera);
+                    return { x: rect.left + ((p.x + 1) / 2) * rect.width, y: rect.top + ((1 - p.y) / 2) * rect.height };
+                };
+                // Bounds over all four corners: a card turned on the board still stamps the right way up.
+                const corners = [toScreen(-CARD_PLANE_WIDTH / 2, CARD_PLANE_HEIGHT / 2), toScreen(CARD_PLANE_WIDTH / 2, CARD_PLANE_HEIGHT / 2),
+                    toScreen(-CARD_PLANE_WIDTH / 2, -CARD_PLANE_HEIGHT / 2), toScreen(CARD_PLANE_WIDTH / 2, -CARD_PLANE_HEIGHT / 2)];
+                const a = { x: Math.min(...corners.map((c) => c.x)), y: Math.min(...corners.map((c) => c.y)) };
+                const b = { x: Math.max(...corners.map((c) => c.x)), y: Math.max(...corners.map((c) => c.y)) };
+                const delayMs = (cue.delay + (cue.kind === 'match' ? MATCH_CONTACT_SECONDS : 0)) * 1000;
+                if (cue.kind === 'flip') emitPowder({ kind: 'spray', suit: tile.suit ?? null, x: (a.x + b.x) / 2, y: a.y + (b.y - a.y) * 0.15, delayMs });
+                else emitPowder({ kind: 'card', key: `${tile.id}:${occurrence}`, suit: tile.suit ?? null,
+                    face: pixelFaceIndexForUrl(resolveCardIllustrationUrl(tile, CARD_ILLUSTRATION_REGISTRY) ?? tile.pairKey),
+                    left: a.x, top: a.y, width: b.x - a.x, height: b.y - a.y, delayMs });
+                continue;
+            }
             // From Blazing, the card a player turns trails flame across its face (`flipFlameTrail.ts`).
             if (cue.kind === 'flip' && !reduceMotion) {
                 const palette = themeOf(comboTheme);

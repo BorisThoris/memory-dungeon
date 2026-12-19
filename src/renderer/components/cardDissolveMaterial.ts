@@ -9,6 +9,7 @@ import {
     Vector2,
     type MeshStandardMaterial
 } from 'three';
+import { isPixelArtActive } from '../pixel/pixelArtMode';
 import type { TileSuit } from '../../shared/contracts';
 
 /**
@@ -240,6 +241,7 @@ export const prewarmCardFaceOverlayShaders = (compile: (scene: Scene) => void): 
 export const setCardDissolve = (material: CardDissolveMaterial | null | undefined, amount: number): void => {
     const uniforms = cardDissolveUniforms(material);
     if (!uniforms) return;
-    const next = Math.min(1, Math.max(0, amount));
+    // Pixel art: the card's pixels have gone to the matter layer (`PixelPowderLayer`), so the card itself goes at once.
+    const next = isPixelArtActive() && amount > 0.02 ? 1 : Math.min(1, Math.max(0, amount));
     if (uniforms.uDissolve.value !== next) uniforms.uDissolve.value = next;
 };

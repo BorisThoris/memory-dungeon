@@ -232,9 +232,10 @@ export function paintPixelCardBack(
 }
 
 /** The face's paper and frame filling `canvas`, with no icon: the static front every face card shares. */
-export function paintPixelCardFront(target: Ctx, canvas: HTMLCanvasElement): void {
+export function paintPixelCardFront(target: Ctx, canvas: HTMLCanvasElement, suit?: string | null): void {
+  const rim = suit ? SUIT_LOOK[suit]?.rim : undefined;
   blitCard(target, canvas, (g) => {
-    drawCardShell(g, 0, 0, PIXEL_CARD_W, PIXEL_CARD_H, 'PA');
+    drawCardShell(g, 0, 0, PIXEL_CARD_W, PIXEL_CARD_H, 'PA', rim);
     fill(g, 'PS', 5, 5, PIXEL_CARD_W - 10, 1);
     fill(g, 'PS', 5, PIXEL_CARD_H - 6, PIXEL_CARD_W - 10, 1);
     fill(g, 'PS', 5, 5, 1, PIXEL_CARD_H - 10);

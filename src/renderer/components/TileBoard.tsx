@@ -1,6 +1,7 @@
 import { COMPONENT_PROSE } from '../copy/componentProse';
 import { pixelBoardDpr } from '../pixel/pixelArtMode';
 import { PixelPalettePass } from '../pixel/PixelPalettePass';
+import { PixelPowderLayer } from '../pixel/PixelPowderLayer';
 import { useAppStore } from '../store/useAppStore';
 import { startsWithCopyPrefix, tr } from '../../shared/i18n';
 import { boardDealKey } from '../../shared/board-layers-rules';
@@ -3393,6 +3394,7 @@ const TileBoard = forwardRef<TileBoardHandle, TileBoardProps>(function TileBoard
                                         pinModeBoardHintActive={pinModeBoardHintActive}
                                     />
                                 </Canvas>
+                                {pixelArt ? <PixelPowderLayer /> : null}
                             </div>
                         </TileBoardErrorBoundary>
 
