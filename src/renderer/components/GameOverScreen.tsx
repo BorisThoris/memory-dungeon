@@ -270,13 +270,14 @@ const GameOverScreen = ({ run }: GameOverScreenProps) => {
 
     return (
         <section className={styles.shell} ref={shellRef}>
-            <MainMenuBackground
+            {/* Pixel art: the pixel hall below is the whole backdrop; the soft glow field would blur it. */}
+            {settings.pixelArt === true ? null : <MainMenuBackground
                 fieldTiltRef={fieldTiltRef}
                 graphicsQuality={settings.graphicsQuality}
                 height={height}
                 reduceMotion={settings.reduceMotion}
                 width={width}
-            />
+            />}
             <div aria-hidden="true" className={styles.sceneLayer}>
                 <CathedralScene
                     heat={endingHeat}

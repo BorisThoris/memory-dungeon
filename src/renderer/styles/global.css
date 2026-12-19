@@ -294,6 +294,8 @@ html.pixel-art * {
     --ui-font-display-family: 'Silkscreen', 'Courier New', monospace !important;
 }
 
+/* Inherited: CSS backgrounds (doors, the loading deck, frames) scale nearest-neighbour too. */
+html.pixel-art,
 html.pixel-art img,
 html.pixel-art canvas {
     image-rendering: crisp-edges;

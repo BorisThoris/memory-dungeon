@@ -1,3 +1,4 @@
+import { pixelTwins, styled, styledList } from '../../ui-pixel/pixelUiArt';
 import type { RealmId } from '../../../../shared/contracts';
 
 /**
@@ -9,13 +10,14 @@ import type { RealmId } from '../../../../shared/contracts';
  * keeps the drawn arch and its sigil.
  */
 const files = import.meta.glob<string>('./door-*-{base,glow}.webp', { eager: true, query: '?url', import: 'default' });
+const PIXEL = pixelTwins('doors', files);
 
 export interface RealmDoorArt {
     readonly base: string;
     readonly glow: string;
 }
 
-const layer = (realm: RealmId, name: 'base' | 'glow'): string | undefined => files[`./door-${realm}-${name}.webp`];
+const layer = (realm: RealmId, name: 'base' | 'glow'): string | undefined => styled(PIXEL, files[`./door-${realm}-${name}.webp`]);
 
 export const realmDoorArt = (realm: RealmId): RealmDoorArt | null => {
     const base = layer(realm, 'base');
@@ -24,4 +26,4 @@ export const realmDoorArt = (realm: RealmId): RealmDoorArt | null => {
 };
 
 /** Every door layer, for the run preload (the scene step): the doors open after a floor clear, mid-run. */
-export const getRealmDoorArtUrls = (): string[] => Object.values(files);
+export const getRealmDoorArtUrls = (): string[] => styledList(PIXEL, Object.values(files));

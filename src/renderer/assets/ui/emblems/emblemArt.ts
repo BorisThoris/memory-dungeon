@@ -1,3 +1,4 @@
+import { pixelTwins, styled, styledList } from '../../ui-pixel/pixelUiArt';
 import type { DescentActId } from '../../../../shared/floor-mutator-schedule';
 
 /**
@@ -7,6 +8,7 @@ import type { DescentActId } from '../../../../shared/floor-mutator-schedule';
  * and disclosed in `ASSET_SOURCES.md`). Shown at each act's end on the Descent map and over the doors before a boss.
  */
 const files = import.meta.glob<string>('./emblem-*.webp', { eager: true, query: '?url', import: 'default' });
+const PIXEL = pixelTwins('emblems', files);
 
 export type ActBossId = 'keeper' | 'cartographer' | 'warden';
 
@@ -18,9 +20,9 @@ export const ACT_BOSS: Readonly<Record<DescentActId, ActBossId | null>> = {
     abyss: 'warden'
 };
 
-export const bossEmblemUrl = (boss: ActBossId | null): string | null => (boss ? files[`./emblem-${boss}.webp`] ?? null : null);
+export const bossEmblemUrl = (boss: ActBossId | null): string | null => styled(PIXEL, boss ? files[`./emblem-${boss}.webp`] ?? null : null);
 
 export const actBossEmblemUrl = (act: DescentActId): string | null => bossEmblemUrl(ACT_BOSS[act]);
 
 /** Every emblem, for the run preload: the pause sheet's map and the boss doors open mid-run. */
-export const getBossEmblemUrls = (): string[] => Object.values(files);
+export const getBossEmblemUrls = (): string[] => styledList(PIXEL, Object.values(files));

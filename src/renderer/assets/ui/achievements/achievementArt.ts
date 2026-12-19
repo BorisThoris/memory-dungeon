@@ -1,3 +1,5 @@
+import { onPixelArtChange } from '../../../pixel/pixelArtMode';
+import { pixelTwins, styled } from '../../ui-pixel/pixelUiArt';
 import type { AchievementId } from '../../../../shared/contracts';
 
 /**
@@ -9,14 +11,19 @@ import type { AchievementId } from '../../../../shared/contracts';
  * Shown only off the board (Collection, the results screen): nothing here joins the run preload.
  */
 const files = import.meta.glob<string>('./ach-*.webp', { eager: true, query: '?url', import: 'default' });
+const PIXEL = pixelTwins('achievements', files);
 
 const ACHIEVEMENT_ART: Readonly<Partial<Record<AchievementId, string>>> = Object.fromEntries(
     Object.entries(files).map(([path, url]) => [`ACH_${path.replace(/^\.\/ach-/u, '').replace(/\.webp$/u, '').replace(/-/gu, '_').toUpperCase()}`, url])
 );
 
-export const achievementArtUrl = (id: string): string | null => ACHIEVEMENT_ART[id as AchievementId] ?? null;
+export const achievementArtUrl = (id: string): string | null => styled(PIXEL, ACHIEVEMENT_ART[id as AchievementId] ?? null);
 
 let warmed = false;
+// The other style's medallions are new pictures: warm them again on the next screen that lists them.
+onPixelArtChange(() => {
+    warmed = false;
+});
 
 /** Decode every medallion once when a screen that lists them opens, so paging the list never waits on one. */
 export const warmAchievementArt = (): void => {
@@ -28,7 +35,7 @@ export const warmAchievementArt = (): void => {
         if (typeof url === 'string') {
             const image = new Image();
             image.decoding = 'async';
-            image.src = url;
+            image.src = styled(PIXEL, url);
         }
     }
 };

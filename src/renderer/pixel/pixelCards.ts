@@ -290,3 +290,18 @@ export function pixelFaceIndexForUrl(src: string): number {
   for (let i = 0; i < src.length; i++) h = (Math.imul(h, 31) + src.charCodeAt(i)) | 0;
   return Math.abs(h) % PIXEL_FACE_COUNT;
 }
+
+let backDataUrl: string | null = null;
+
+/** The plain pixel card back as an image URL, for CSS that draws card backs (the run's loading screen). */
+export function pixelCardBackDataUrl(doc: Document = document): string {
+  if (backDataUrl) return backDataUrl;
+  const canvas = doc.createElement('canvas');
+  canvas.width = 60;
+  canvas.height = 84;
+  const g = canvas.getContext('2d');
+  if (!g) return '';
+  paintPixelCardBack(g, canvas);
+  backDataUrl = canvas.toDataURL('image/png');
+  return backDataUrl;
+}

@@ -8,6 +8,7 @@ import styles from './RunLoadingScreen.module.css';
 import { useAppStore } from '../store/useAppStore';
 import { getEquippedCardBackId } from '../../shared/cosmetics';
 import { cardBackPlateUrl } from './cardBackArt';
+import { pixelCardBackDataUrl } from '../pixel/pixelCards';
 
 interface RunLoadingScreenProps {
     /** Null before a run exists; the screen then falls back to generic descent copy. */
@@ -40,7 +41,9 @@ export const RunLoadingScreen = ({ quality = 'medium', reduceMotion = false, run
     useEffect(() => subscribeRunAssetProgress(setProgress), []);
     const railFill = progress ? progress.completed / progress.total : 0;
     // The deck being dealt is the board's own back: the one the player picked in the Collection.
-    const cardBackUrl = cardBackPlateUrl(getEquippedCardBackId(useAppStore((state) => state.saveData)));
+    const equippedBackUrl = cardBackPlateUrl(getEquippedCardBackId(useAppStore((state) => state.saveData)));
+    const pixelArt = useAppStore((state) => state.settings.pixelArt === true);
+    const cardBackUrl = pixelArt ? pixelCardBackDataUrl() : equippedBackUrl;
 
     return (
         <div aria-live="polite" className={styles.screen} data-testid="run-loading-screen" role="status">

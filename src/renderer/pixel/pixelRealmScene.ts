@@ -18,6 +18,7 @@ import {
   type PixelColour,
   type PixelTint,
 } from './pixelPalette';
+import { SceneWeather } from './sceneWeather';
 
 /** How wide the dithered seam between two light rungs is, as a share of a rung. */
 const DITHER_SPREAD = 0.4;
@@ -447,7 +448,7 @@ const REALMS: Record<PixelRealmId, Realm> = {
           kind: 'fly',
           ph: Math.random() * 9,
         });
-      if (Math.random() < 0.05)
+      if (Math.random() < 0.3)
         s.spawn({
           x: s.ri(0, W),
           y: -2,
@@ -835,6 +836,8 @@ export class PixelRealmScene {
   private readonly tintId = new Int8Array(W * H);
   private readonly index = new Map<number, number>(PIXEL_RGB.map((c, i) => [(c[0] << 16) | (c[1] << 8) | c[2], i]));
   private parts: Particle[] = [];
+  /** The weather as matter, cell by cell (`sceneWeather.ts`). */
+  readonly weather = new SceneWeather(W, H);
   private realm: PixelRealmId = 'hall';
   private clock = 0;
   private flashLevel = 0;
@@ -876,6 +879,7 @@ export class PixelRealmScene {
     pg.clearRect(0, 0, W, H);
     REALMS[id].bg(pen);
     this.parts = [];
+    this.weather.clear();
   }
 
   setDread(level: number): void {
@@ -893,7 +897,14 @@ export class PixelRealmScene {
   }
 
   spawn(o: Partial<Particle> & Pick<Particle, 'x' | 'y' | 'kind'>): void {
-    if (!this.options.motion || this.parts.length > 900) return;
+    if (!this.options.motion) return;
+    // The weather is matter (`sceneWeather.ts`): it piles, pools and lies where it lands.
+    const col = o.col ?? 'PA';
+    if (o.kind === 'snow') return this.weather.flake(o.x, o.y, o.vy ?? 0.5, o.vx ?? 0, col);
+    if (o.kind === 'rain') return this.weather.drop(o.x, o.y, o.vy ?? 4, o.vx ?? 0, col, o.floor);
+    if (o.kind === 'leaf') return this.weather.leaf(o.x, o.y, o.vy ?? 0.35, o.vx ?? 0, col);
+    if (o.kind === 'drip') return this.weather.drop(o.x, o.y, 3, 0, col, 150 + (Math.round(o.x) % 20));
+    if (this.parts.length > 900) return;
     this.parts.push({ vx: 0, vy: 0, g: 0, life: 60, age: 0, col: 'PA', lt: 0, ph: 0, floor: H, ...o });
   }
 
@@ -991,6 +1002,8 @@ export class PixelRealmScene {
     realm.back(this, t);
     this.lamp(160, 94, 110, 1.3);
     this.stepParticles(t, motion);
+    if (motion) this.weather.step();
+    this.weather.draw((c, x, y) => p.R(c, x, y));
     if (weather && motion && realm.front) realm.front(this, t);
     if (this.boltT > 0 && this.boltPts) {
       this.boltT -= dt;

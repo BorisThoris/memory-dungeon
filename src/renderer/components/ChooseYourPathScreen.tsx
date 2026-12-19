@@ -529,7 +529,7 @@ const ChooseYourPathScreen = (): ReactElement => {
             {/* The recommended run's poster is the scene behind the page, sunk into the ink as the
                 cathedral is behind the title page; the stage art stands in when there is none. The
                 Classic poster is a living scene (`PortalScene`); the other posters are stills. */}
-            {launchMode?.posterKey === 'classic' ? (
+            {launchMode?.posterKey === 'classic' || settings.pixelArt === true ? (
                 <div aria-hidden="true" className={styles.scene} data-testid="choose-path-scene-layer" data-scene="portal">
                     <PortalScene quality={settings.graphicsQuality} reduceMotion={settings.reduceMotion} />
                 </div>
@@ -547,13 +547,14 @@ const ChooseYourPathScreen = (): ReactElement => {
               * room rather than on a picture. It is already blurred in the art, so it moves with a
               * transform and an opacity and never a filter.
               */}
-            <div
+            {/* Pixel art keeps the pixel portal for every mode and drops the painted haze, a blur. */}
+            {settings.pixelArt === true ? null : <div
                 aria-hidden="true"
                 className={styles.ambient}
                 data-still={settings.reduceMotion ? 'true' : 'false'}
                 data-testid="choose-path-ambient"
                 style={{ backgroundImage: `url(${UI_ART.choosePathAmbient})` }}
-            />
+            />}
             <div aria-hidden="true" className={styles.scrim} />
 
             <div className={styles.page}>
