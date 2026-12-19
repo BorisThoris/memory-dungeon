@@ -5,7 +5,10 @@
 //! cover yet (a mutator, a relic, a trait it has not learnt) is refused with `Unsupported(feature)`: the port never
 //! guesses.
 
+pub mod common;
 pub mod flip;
+pub mod realm;
+pub mod resolve;
 pub mod rng;
 pub mod state;
 pub mod study;
@@ -35,6 +38,19 @@ pub enum Action {
     },
     Buy {
         id: String,
+    },
+    /// The test hall's turn steps: every named card flipped (one already up is the turn's own), then resolved.
+    Match {
+        #[serde(rename = "pairKey")]
+        pair_key: String,
+    },
+    Miss {
+        a: String,
+        b: String,
+    },
+    Turn {
+        a: String,
+        b: String,
     },
     /// Anything else the corpus holds; the port names it and refuses it.
     #[serde(other)]
@@ -67,7 +83,9 @@ pub fn apply(run: &RunState, action: &Action) -> Step {
     match action {
         Action::Study => study::finish_memorize_phase(run),
         Action::Flip { tile_id } => flip::flip_tile(run, tile_id),
-        Action::Resolve => Err(Refusal::Unsupported("action.resolve".into())),
+        Action::Resolve => resolve::resolve_board_turn(run),
+        Action::Match { pair_key } => resolve::play_match_step(run, pair_key),
+        Action::Miss { a, b } | Action::Turn { a, b } => resolve::play_whole_turn(run, &[a.clone(), b.clone()]),
         Action::Descend => Err(Refusal::Unsupported("action.descend".into())),
         Action::Shuffle => Err(Refusal::Unsupported("action.shuffle".into())),
         Action::Bomb { .. } => Err(Refusal::Unsupported("action.bomb".into())),

@@ -1,0 +1,852 @@
+//! `resolveBoardTurn` for two cards (`board-turn-transition.ts`, through `applyBoardTurnResolveCommand`): the miss
+//! path (`turn-mismatch-rules.ts`), the miss bank (`miss-bank.ts`) and the wrapper chain each turn passes through.
+//!
+//! A match, a Gambit's third card, Triples and the other match rules, and every wrapper whose own rule is not ported
+//! are refused at their TS gate.
+
+use serde_json::{json, Map, Value};
+
+use crate::common::{calculate_rating, clear_resolve_state, normalize_session_stats, add_trait_counts, check_no_depth, uniq};
+use crate::flip::tiles_are_pair_match;
+use crate::realm::{apply_realm_turn_to_run, js_num, resolve_realm_turn, Outcome, RealmTurnInput};
+use crate::rng::{hash_string_to_seed, mulberry, pick_rng_index};
+use crate::state::{nni, nni_value, string_array, Board, RunState, Tile};
+use crate::study::normalize_recall_focus;
+use crate::{unsupported, Step};
+
+/// The relics whose every hook on the miss path is ported. Any other relic is refused.
+const PORTED_RELICS: [&str; 9] = [
+    "deep_pockets", "misers_purse", "gilded_chain", "long_look", "tallow_candle", "tide_heart", "moss_heart", "frenzy_dial",
+    "second_wind",
+];
+/// Pool relics (`relic-pool-*.ts`) with no hook a miss reaches (`onMiss`, `missCost`, `waiveMiss`, `onComboBreak`; an
+/// `onChainLink` fires only when the chain grows), and no other rule on the miss path reads them.
+const MISS_INERT_POOL_RELICS: [&str; 29] = [
+    "cinder_heart", "bone_heart", "chalk_mark", "whisper_coin", "spyglass", "cartographers_pin", "cornerstone", "keystone",
+    "flint", "anvil", "quench_tongs", "scythe", "sickle", "gleaners_basket", "bellows", "fuse_cord", "pendulum",
+    "surveyors_chain", "clean_sweep", "heavy_mallet", "conduit_lens", "conduit_coil", "stasis_anchor", "stasis_seal",
+    "echo_bell", "compass_needle", "masons_square", "jewelers_loupe", "almanac",
+];
+/// Mutators that act on a miss and are not ported.
+const MISS_MUTATORS: [(&str, &str); 3] =
+    [("skittish_cards", "mutator.skittish_cards"), ("magpie_thief", "mutator.magpie_thief"), ("restless_floor", "mutator.restless_floor")];
+
+const MISS_BANK_CAP: f64 = 4.0;
+const MISS_BANK_COMBO_RUNG: f64 = 5.0;
+const MISS_BANK_SCALES_FROM: f64 = 73.0;
+const MISS_BANK_CAP_PAIRS: f64 = 6.0;
+const CAMP_RULES_VERSION: f64 = 58.0;
+const CAMP_UPGRADE_MAX_RANK: f64 = 3.0;
+const CAMP_UPGRADES: [&str; 4] = ["long_look", "deep_pockets", "gilded_chain", "tallow_candle"];
+const GILDED_CHAIN_GOLD: f64 = 2.0;
+const RELIC_REWORK_FROM: f64 = 110.0;
+const LONG_LOOK_MISSES: f64 = 2.0;
+const RELIC_TRIGGER_LOG_MAX: usize = 12;
+const RELIC_TRIGGER_TOTALS_MAX: usize = 600;
+const VOID_SPEW_FROM: f64 = 16.0;
+const FORGOTTEN_TILE_LEDGER_LIMIT: usize = 16;
+const HOLD_METER_SEGMENTS: f64 = 6.0;
+const REPRISE_FROM: f64 = 83.0;
+const REPRISE_MEMORY: usize = 5;
+const SLEEPER_RULES_FROM: f64 = 84.0;
+const KEEPER_RULES_FROM: f64 = 81.0;
+const CARTOGRAPHER_RULES_FROM: f64 = 82.0;
+const SPIRAL_RULES_FROM: f64 = 85.0;
+
+fn rules(run: &RunState) -> f64 {
+    run.run_rules_version
+}
+
+fn arch(board: Option<&Board>) -> Option<&str> {
+    board.and_then(|b| b.str("floorArchetypeId"))
+}
+
+/// What the whole two-card resolve reads that is not ported, checked on the run before the turn.
+fn check_supported(run: &RunState, board: &Board) -> Result<(), String> {
+    check_no_depth(run)?;
+    if let Some(id) = run.relics.iter().find(|id| !PORTED_RELICS.contains(&id.as_str()) && !MISS_INERT_POOL_RELICS.contains(&id.as_str())) {
+        return unsupported(&format!("relic.{id}"));
+    }
+    if run.get("evolutions").is_some_and(|v| v.as_array().is_some_and(|a| !a.is_empty())) {
+        return unsupported("relic.evolutions");
+    }
+    if run.get("fusions").is_some_and(|v| v.as_array().is_some_and(|a| !a.is_empty())) {
+        return unsupported("relic.fusions");
+    }
+    for id in ["mend_thread", "kinship_knot"] {
+        if run.get("relicPoolFloorState").and_then(|s| s.get(id)).and_then(|s| s.get("armed")) == Some(&Value::Bool(true)) {
+            return unsupported(&format!("relic_pool.{id}"));
+        }
+    }
+    if board.rest.get("tripleKeys").is_some_and(|v| v.as_array().is_some_and(|a| !a.is_empty()))
+        || board.rest.get("pendingTripleKey").is_some_and(|v| !v.is_null())
+    {
+        return unsupported("match_rule.triples");
+    }
+    if let Some(rule) = board.str("matchRule") {
+        return unsupported(&format!("match_rule.{rule}"));
+    }
+    Ok(())
+}
+
+pub fn resolve_board_turn(run: &RunState) -> Step {
+    // `applyBoardTurnResolveCommand`: only a resolving board with two or three cards turned.
+    let Some(board) = run.board.as_ref() else { return unsupported("resolve.no_board").map_err(Into::into) };
+    if run.status != "resolving" {
+        return Err(String::from("resolve.not_resolving").into());
+    }
+    let flipped = board.flipped_tile_ids.clone();
+    if flipped.len() == 3 {
+        return Err(String::from("resolve.gambit_three").into());
+    }
+    if flipped.len() != 2 {
+        return Err(String::from("resolve.rejected").into());
+    }
+    let (Some(first), Some(second)) = (board.tile(&flipped[0]).cloned(), board.tile(&flipped[1]).cloned()) else {
+        return Err(String::from("resolve.rejected").into());
+    };
+    if tiles_are_pair_match(&first, &second) && board.rest.get("tripleKeys").map_or(true, |v| v.as_array().map_or(true, |a| a.is_empty())) && board.str("matchRule").is_none() {
+        return Err(String::from("resolve.match").into());
+    }
+    check_supported(run, board)?;
+    let turned = resolve_mismatch(run, board, &flipped, &[first, second], 1.0)?;
+    let budgeted = apply_miss_budget(run, turned)?;
+    let held = apply_hold_turn(run, budgeted);
+    let slept = apply_sleeper_turn(run, held)?;
+    let kept = apply_keeper_turn(run, slept)?;
+    let mapped = apply_cartographer_turn(run, kept)?;
+    let wandered = apply_wanderer_turn(run, mapped)?;
+    let layered = apply_layer_turn(run, wandered)?;
+    let warded = apply_warden_turn(run, layered)?;
+    let carved = spend_carve_on_pop(run, warded)?;
+    let reprised = record_reprise_turn(run, carved);
+    apply_spiral_turn(run, reprised).map_err(Into::into)
+}
+
+/// `playWholeTurn` (test-hall-rooms.ts): flip each card not already up, then resolve. A refused flip fails the step.
+pub fn play_whole_turn(run: &RunState, tile_ids: &[String]) -> Step {
+    let already_up: Vec<String> = run.board.as_ref().map(|b| b.flipped_tile_ids.clone()).unwrap_or_default();
+    let mut next = run.clone();
+    for id in tile_ids {
+        if already_up.contains(id) {
+            continue;
+        }
+        let flipped = crate::flip::flip_tile(&next, id)?;
+        if flipped == next {
+            return Err(String::from("hall.turn_refused").into());
+        }
+        next = flipped;
+    }
+    if next == *run {
+        return Err(String::from("hall.turn_refused").into());
+    }
+    resolve_board_turn(&next)
+}
+
+/// The hall's `match` step: the pair's two face-down halves, in board order.
+pub fn play_match_step(run: &RunState, pair_key: &str) -> Step {
+    let halves: Vec<String> = run
+        .board
+        .as_ref()
+        .map(|b| b.tiles.iter().filter(|t| t.pair_key == pair_key && t.state == "hidden").map(|t| t.id.clone()).collect())
+        .unwrap_or_default();
+    if halves.len() < 2 {
+        return Err(String::from("hall.turn_refused").into());
+    }
+    play_whole_turn(run, &halves[..2])
+}
+
+// ---- turn-mismatch-rules.ts ----
+
+fn resolve_mismatch(run: &RunState, board: &Board, tile_ids: &[String], source: &[Tile], tries_delta: f64) -> Result<RunState, String> {
+    // `poolComboShield`: no ported relic shields the combo.
+    let missed = resolve_miss_turn(run, board, tile_ids, source, tries_delta)?;
+    Ok(forfeit_pot_on_break(run, missed))
+}
+
+fn resolve_miss_turn(run: &RunState, board: &Board, tile_ids: &[String], source: &[Tile], tries_delta: f64) -> Result<RunState, String> {
+    let stats = normalize_session_stats(&run.stats);
+    // `calculateTileTraitMismatchPenalty`: Heavy costs one try more.
+    let trait_tries = if source.iter().any(|t| t.rest.get("tileTraitKind").and_then(Value::as_str) == Some("heavy")) { 1.0 } else { 0.0 };
+    let tries = nni_value(stats.get("tries")) + nni(tries_delta + trait_tries);
+    let contract_fail = match run.get("activeContract").and_then(|c| c.get("maxMismatches")) {
+        Some(Value::Null) | None => false,
+        Some(max) => max.as_f64().map_or(false, |m| tries > m),
+    };
+    let mut turned_back = board.clone();
+    turned_back.flipped_tile_ids = Vec::new();
+    for tile in turned_back.tiles.iter_mut() {
+        if tile_ids.contains(&tile.id) && tile.state != "matched" && tile.state != "removed" {
+            tile.state = "hidden".into();
+        }
+    }
+    for (mutator, feature) in MISS_MUTATORS {
+        if run.has_mutator(mutator) {
+            return unsupported(feature);
+        }
+    }
+    let (spun_board, spotlight_nonce) = rotate_shifting_spotlight(run, turned_back);
+    let turns_after = run.nni("turnsThisFloor") + 1.0;
+    let mismatches = nni_value(stats.get("mismatches"));
+    let streak = nni_value(stats.get("currentStreak"));
+    // `resolveVoidSpew`: only a combo of Inferno or more spews.
+    if streak >= VOID_SPEW_FROM {
+        return unsupported("void_spew");
+    }
+    let pinned = string_array(run.get("pinnedTileIds"));
+    let realm = resolve_realm_turn(RealmTurnInput {
+        run,
+        board: spun_board,
+        outcome: Outcome::Miss,
+        tile_ids: tile_ids.to_vec(),
+        source_tiles: source.to_vec(),
+        turns_this_floor: turns_after,
+        pinned_tile_ids: pinned,
+        pairs_by_suit: vec![],
+        group_tile_ids: vec![],
+    })?;
+    let mut missed = run.clone();
+    apply_realm_turn_to_run(run, &realm, &mut missed);
+    missed.status = if contract_fail { "gameOver".into() } else { "playing".into() };
+    let end_reason = if contract_fail {
+        json!("contract")
+    } else {
+        run.get("runEndReason").cloned().unwrap_or(Value::Null)
+    };
+    missed.set("runEndReason", end_reason);
+    missed.board = Some(realm.board.clone());
+    missed.set("shiftingSpotlightNonce", json!(spotlight_nonce));
+    missed.set("magpieTheftsThisFloor", json!(run.nni("magpieTheftsThisFloor")));
+    missed.set("voidSpewsThisFloor", json!(run.nni("voidSpewsThisFloor")));
+    missed.set("restlessDriftsThisFloor", json!(run.nni("restlessDriftsThisFloor")));
+    missed.set("skittishFlinchesThisFloor", json!(run.nni("skittishFlinchesThisFloor")));
+    missed.sticky_block_index = None;
+    missed.recall_focus = normalize_recall_focus(run.recall_focus - 1.0);
+    missed.set("recallMistakesThisFloor", json!(run.nni("recallMistakesThisFloor") + 1.0));
+    missed.set("turnsThisFloor", json!(turns_after));
+    let mut forgotten = string_array(run.get("forgottenTileIdsThisFloor"));
+    for id in tile_ids {
+        if !forgotten.contains(id) {
+            forgotten.push(id.clone());
+        }
+    }
+    let skip = forgotten.len().saturating_sub(FORGOTTEN_TILE_LEDGER_LIMIT);
+    missed.set("forgottenTileIdsThisFloor", json!(forgotten[skip..].to_vec()));
+    missed.set("chunkPairsThisChain", json!(0));
+    missed.set("skipMomentumThisChain", json!(0));
+    missed.set("comboLinksCarried", json!(0));
+    let mut next_stats: Map<String, Value> = stats.clone();
+    next_stats.insert("tries".into(), json!(tries));
+    next_stats.insert("mismatches".into(), json!(mismatches + 1.0));
+    next_stats.insert("currentStreak".into(), json!(0));
+    next_stats.insert("rating".into(), json!(calculate_rating(tries)));
+    next_stats.insert("highestLevel".into(), json!(nni_value(stats.get("highestLevel")).max(nni(board.level))));
+    let source_refs: Vec<&Tile> = source.iter().collect();
+    next_stats.insert("tileTraitMismatches".into(), add_trait_counts(stats.get("tileTraitMismatches"), &source_refs));
+    missed.stats = Value::Object(next_stats);
+    missed.timer_state = clear_resolve_state(run);
+    // `resolveColossusTurn` and `resolveOddCardTurn`: a no-op on a board without them.
+    let b = missed.board.as_ref().unwrap();
+    if b.rest.get("colossus").and_then(|c| c.get("status")).and_then(Value::as_str) == Some("standing") {
+        return unsupported("colossus");
+    }
+    if b.tiles.iter().any(|t| t.rest.get("turncoat").is_some_and(|v| !v.is_null()) || t.rest.get("hourglass").is_some_and(|v| !v.is_null())) {
+        return unsupported("odd_cards");
+    }
+    Ok(missed)
+}
+
+/// `forfeitPotOnBreak`.
+fn forfeit_pot_on_break(before: &RunState, mut after: RunState) -> RunState {
+    if after.get("comboCashIn") != Some(&Value::Bool(true)) {
+        return after;
+    }
+    let pot = before.get("comboPot");
+    let score = nni_value(pot.and_then(|p| p.get("score")));
+    let gold = nni_value(pot.and_then(|p| p.get("gold")));
+    let broke = nni_value(after.stats.get("currentStreak")) == 0.0 && nni_value(before.stats.get("currentStreak")) > 0.0;
+    if !broke || !(score > 0.0 || gold > 0.0) {
+        return after;
+    }
+    let lost = after.nni("comboPotsLost") + 1.0;
+    after.set("comboPot", Value::Null);
+    after.set("comboPotsLost", json!(lost));
+    after.set("lastComboPotLoss", json!({ "score": score, "gold": gold, "key": format!("pot-lost:{}", js_num(lost)) }));
+    after
+}
+
+/// `rotateRunShiftingSpotlight`.
+fn rotate_shifting_spotlight(run: &RunState, mut board: Board) -> (Board, Value) {
+    let nonce_base = match run.get("shiftingSpotlightNonce") {
+        Some(Value::Null) | None => json!(0),
+        Some(v) => v.clone(),
+    };
+    if !run.has_mutator("shifting_spotlight") || is_board_complete(&board) {
+        return (board, nonce_base);
+    }
+    let next = nonce_base.as_f64().unwrap_or(f64::NAN) + 1.0;
+    let mut groups: Vec<(String, Vec<&Tile>)> = Vec::new();
+    for tile in &board.tiles {
+        if tile.pair_key == crate::common::WILD_PAIR_KEY {
+            continue;
+        }
+        if let Some(entry) = groups.iter_mut().find(|(k, _)| *k == tile.pair_key) {
+            entry.1.push(tile);
+        } else {
+            groups.push((tile.pair_key.clone(), vec![tile]));
+        }
+    }
+    let keys: Vec<String> = groups
+        .iter()
+        .filter(|(_, tiles)| !tiles.iter().any(|t| t.state == "removed") && !tiles.iter().all(|t| t.state == "matched"))
+        .map(|(k, _)| k.clone())
+        .collect();
+    let (ward, bounty) = if keys.is_empty() {
+        (Value::Null, Value::Null)
+    } else {
+        let mut rng = mulberry(hash_string_to_seed(&format!(
+            "shiftSpotlight:{}:{}:{}:{}",
+            js_num(run.run_rules_version),
+            js_num(run.run_seed),
+            js_num(board.level),
+            js_num(next)
+        )));
+        let mut shuffled = keys.clone();
+        let mut i = shuffled.len() - 1;
+        while i > 0 {
+            let j = pick_rng_index(&mut rng, i + 1);
+            shuffled.swap(i, j);
+            i -= 1;
+        }
+        if shuffled.len() == 1 {
+            (Value::Null, json!(shuffled[0]))
+        } else {
+            (json!(shuffled[0]), json!(shuffled[1]))
+        }
+    };
+    board.rest.insert("wardPairKey".into(), ward);
+    board.rest.insert("bountyPairKey".into(), bounty);
+    (board, json!(next))
+}
+
+/// `isBoardComplete`.
+pub fn is_board_complete(board: &Board) -> bool {
+    let beneath_live = board.rest.get("beneath").and_then(Value::as_array).is_some_and(|a| a.iter().any(crate::state::js_truthy));
+    !beneath_live
+        && board
+            .tiles
+            .iter()
+            .all(|t| crate::common::is_singleton_utility_pair_key(&t.pair_key) || t.state == "matched" || t.state == "removed")
+}
+
+// ---- miss-bank.ts ----
+
+#[derive(Clone)]
+struct Grant {
+    floor: f64,
+    misses: f64,
+}
+
+fn pairs_for_floor(level: f64) -> f64 {
+    let floor = level.floor().max(1.0);
+    let authored = [4.0, 6.0, 7.0];
+    if floor <= 3.0 {
+        return authored[floor as usize - 1];
+    }
+    if floor > 60.0 {
+        return (24.0 * 2f64.powf((floor - 60.0) / 30.0)).round().min(4096.0);
+    }
+    let raw = (7.0 + 2.4 * (floor - 3.0).sqrt()).round();
+    raw.max(2.0).min(24.0)
+}
+
+fn board_pairs(run: &RunState) -> f64 {
+    if rules(run) >= MISS_BANK_SCALES_FROM {
+        let level = run.board.as_ref().map(|b| b.level).unwrap_or(1.0);
+        pairs_for_floor(nni(level).max(1.0))
+    } else {
+        0.0
+    }
+}
+
+/// `relicRank`.
+fn relic_rank(run: &RunState, id: &str) -> f64 {
+    if !run.has_relic(id) {
+        return 0.0;
+    }
+    let bought = match run.get("storePurchases").and_then(|p| p.get(id)) {
+        None | Some(Value::Null) => 1.0,
+        Some(v) => v.as_f64().unwrap_or(f64::NAN),
+    };
+    if rules(run) >= CAMP_RULES_VERSION && CAMP_UPGRADES.contains(&id) {
+        CAMP_UPGRADE_MAX_RANK.min((if bought.is_finite() { bought.floor() } else { 1.0 }).max(1.0))
+    } else {
+        1.0
+    }
+}
+
+/// `missBankCap` (no Depth, no Glass Crown: refused before).
+fn miss_bank_cap(run: &RunState) -> f64 {
+    MISS_BANK_CAP + (board_pairs(run) / MISS_BANK_CAP_PAIRS).floor() + relic_rank(run, "deep_pockets")
+        - if run.has_relic("misers_purse") { 1.0 } else { 0.0 }
+}
+
+fn read_bank(run: &RunState) -> Option<Vec<Grant>> {
+    match run.get("missBank") {
+        None | Some(Value::Null) => None,
+        Some(Value::Array(items)) => Some(
+            items
+                .iter()
+                .map(|g| Grant { floor: g.get("floor").and_then(Value::as_f64).unwrap_or(f64::NAN), misses: g.get("misses").and_then(Value::as_f64).unwrap_or(f64::NAN) })
+                .collect(),
+        ),
+        Some(_) => Some(Vec::new()),
+    }
+}
+
+fn write_bank(grants: &[Grant]) -> Value {
+    Value::Array(grants.iter().map(|g| json!({ "floor": g.floor, "misses": g.misses })).collect())
+}
+
+/// `normalizeMissBank`.
+fn normalize_bank(grants: &[Grant]) -> Vec<Grant> {
+    let mut by_floor: Vec<(f64, f64)> = Vec::new();
+    for grant in grants {
+        let misses = nni(grant.misses);
+        if misses <= 0.0 {
+            continue;
+        }
+        let floor = nni(grant.floor).max(1.0);
+        if let Some(entry) = by_floor.iter_mut().find(|(f, _)| *f == floor) {
+            entry.1 += misses;
+        } else {
+            by_floor.push((floor, misses));
+        }
+    }
+    by_floor.sort_by(|a, b| a.0.partial_cmp(&b.0).unwrap());
+    by_floor.into_iter().map(|(floor, misses)| Grant { floor, misses }).collect()
+}
+
+fn sum_misses(grants: &[Grant]) -> f64 {
+    grants.iter().map(|g| nni(g.misses)).sum()
+}
+
+fn grant_misses(grants: &[Grant], floor: f64, misses: f64, cap: f64) -> Vec<Grant> {
+    let mut all = grants.to_vec();
+    all.push(Grant { floor, misses });
+    let mut next = normalize_bank(&all);
+    let mut over = sum_misses(&next) - cap;
+    for grant in next.iter_mut() {
+        if over <= 0.0 {
+            break;
+        }
+        let taken = over.min(grant.misses);
+        grant.misses -= taken;
+        over -= taken;
+    }
+    normalize_bank(&next)
+}
+
+fn spend_miss(grants: &[Grant]) -> Vec<Grant> {
+    let mut next = normalize_bank(grants);
+    if let Some(first) = next.first_mut() {
+        first.misses -= 1.0;
+    }
+    normalize_bank(&next)
+}
+
+fn combo_misses_earned(before: f64, after: f64) -> f64 {
+    ((nni(after) / MISS_BANK_COMBO_RUNG).floor() - (nni(before) / MISS_BANK_COMBO_RUNG).floor()).max(0.0)
+}
+
+fn relic_uses_this_floor(run: &RunState, id: &str) -> f64 {
+    nni_value(run.get("relicUsesThisFloor").and_then(|u| u.get(id)))
+}
+
+/// `countRelicUse`.
+fn count_relic_use(run: &mut RunState, id: &str) {
+    let uses = relic_uses_this_floor(run, id) + 1.0;
+    let mut map = run.get("relicUsesThisFloor").and_then(Value::as_object).cloned().unwrap_or_default();
+    map.insert(id.into(), json!(uses));
+    run.set("relicUsesThisFloor", Value::Object(map));
+}
+
+/// `recordRelicTrigger`. `trigger` holds the input's fields in order.
+fn record_relic_trigger(run: &mut RunState, trigger: Map<String, Value>) {
+    let log: Vec<Value> = run.get("relicTriggers").and_then(Value::as_array).cloned().unwrap_or_default();
+    let seq = log.last().and_then(|e| e.get("seq")).and_then(Value::as_f64).map_or(1.0, |s| s + 1.0);
+    let floor = run.board.as_ref().map(|b| b.level).unwrap_or(0.0);
+    let mut entry = trigger;
+    entry.insert("seq".into(), json!(seq));
+    entry.insert("floor".into(), json!(floor));
+    let entry = Value::Object(entry);
+    let mut next_log = log;
+    next_log.push(entry.clone());
+    let skip = next_log.len().saturating_sub(RELIC_TRIGGER_LOG_MAX);
+    run.set("relicTriggers", Value::Array(next_log[skip..].to_vec()));
+    // `countTrigger`.
+    let mut totals: Vec<Value> = run.get("relicTriggerTotals").and_then(Value::as_array).cloned().unwrap_or_default();
+    let amount = entry.get("amount").and_then(Value::as_f64).filter(|a| a.is_finite()).map_or(0.0, |a| a.max(0.0));
+    let id = entry.get("id").cloned().unwrap_or(Value::Null);
+    let at = totals.iter().position(|row| row.get("floor").and_then(Value::as_f64) == Some(floor) && row.get("id") == Some(&id));
+    match at {
+        None => {
+            totals.push(json!({ "floor": floor, "id": id, "times": 1, "amount": amount }));
+            let skip = totals.len().saturating_sub(RELIC_TRIGGER_TOTALS_MAX);
+            totals = totals[skip..].to_vec();
+        }
+        Some(at) => {
+            let row = totals[at].as_object_mut().unwrap();
+            let times = row.get("times").and_then(Value::as_f64).unwrap_or(f64::NAN) + 1.0;
+            let total = row.get("amount").and_then(Value::as_f64).unwrap_or(f64::NAN) + amount;
+            row.insert("times".into(), json!(times));
+            row.insert("amount".into(), json!(total));
+        }
+    }
+    run.set("relicTriggerTotals", Value::Array(totals));
+}
+
+fn trigger(id: &str, effect: &str, amount: f64, tile_ids: Option<Vec<String>>) -> Map<String, Value> {
+    let mut m = Map::new();
+    m.insert("id".into(), json!(id));
+    m.insert("effect".into(), json!(effect));
+    m.insert("amount".into(), json!(amount));
+    if let Some(ids) = tile_ids {
+        m.insert("tileIds".into(), json!(ids));
+    }
+    m
+}
+
+/// `applyLongLookMiss`.
+fn apply_long_look_miss(before: &RunState, mut after: RunState, rank: f64) -> RunState {
+    let allowed = if rank > 0.0 { LONG_LOOK_MISSES + rank - 1.0 } else { 0.0 };
+    if rules(&after) < RELIC_REWORK_FROM || !after.has_relic("long_look") || after.board.is_none() || relic_uses_this_floor(&after, "long_look") >= allowed {
+        return after;
+    }
+    let turned: Vec<String> = before.board.as_ref().map(|b| b.flipped_tile_ids.clone()).unwrap_or_default();
+    let lit = uniq(string_array(after.get("lanternLitTileIds")));
+    let board = after.board.as_ref().unwrap();
+    let mut partners: Vec<String> = Vec::new();
+    for card in board.tiles.iter().filter(|t| turned.contains(&t.id)) {
+        for tile in &board.tiles {
+            if tile.id != card.id && !turned.contains(&tile.id) && tile.pair_key == card.pair_key && tile.state == "hidden" {
+                partners.push(tile.id.clone());
+            }
+        }
+    }
+    let fresh: Vec<String> = uniq(partners).into_iter().filter(|id| !lit.contains(id)).collect();
+    if fresh.is_empty() {
+        return after;
+    }
+    let mut next_lit = lit;
+    next_lit.extend(fresh.iter().cloned());
+    after.set("lanternLitTileIds", json!(next_lit));
+    record_relic_trigger(&mut after, trigger("long_look", "reveal", fresh.len() as f64, Some(fresh)));
+    count_relic_use(&mut after, "long_look");
+    after
+}
+
+fn relic_lives_held(run: &RunState, id: &str) -> f64 {
+    nni_value(run.get("relicLivesHeldThisFloor").and_then(|m| m.get(id)))
+}
+
+/// `relicMissWaiver` at rules 127 (relics decide, the streak rules): the run a relic forgave, or none.
+fn relic_miss_waiver(before: &RunState, after: &RunState) -> Option<RunState> {
+    let flipped: Vec<String> = before.board.as_ref().map(|b| b.flipped_tile_ids.clone()).unwrap_or_default();
+    let waive = |id: &str| {
+        let mut next = after.clone();
+        record_relic_trigger(&mut next, trigger(id, "free_miss", 1.0, Some(flipped.clone())));
+        count_relic_use(&mut next, id);
+        next
+    };
+    let spend_held = |id: &str| {
+        let mut next = after.clone();
+        let mut map = next.get("relicLivesHeldThisFloor").and_then(Value::as_object).cloned().unwrap_or_default();
+        map.insert(id.into(), json!(relic_lives_held(after, id) - 1.0));
+        next.set("relicLivesHeldThisFloor", Value::Object(map));
+        record_relic_trigger(&mut next, trigger(id, "free_miss", 1.0, Some(flipped.clone())));
+        next
+    };
+    let turned_tide = before
+        .board
+        .as_ref()
+        .is_some_and(|b| b.tiles.iter().any(|t| flipped.contains(&t.id) && t.suit() == Some("tide")));
+    // `tideHeartFreeMisses`: one from rules 112.
+    if after.has_relic("tide_heart") && relic_uses_this_floor(after, "tide_heart") < 1.0 && turned_tide {
+        return Some(waive("tide_heart"));
+    }
+    if after.has_relic("moss_heart") && relic_lives_held(after, "moss_heart") > 0.0 {
+        return Some(spend_held("moss_heart"));
+    }
+    if after.has_relic("frenzy_dial") && relic_lives_held(after, "frenzy_dial") > 0.0 {
+        return Some(spend_held("frenzy_dial"));
+    }
+    // `frenzyDialLivesLeft` from rules 112 is the lives held: answered above. The Gambler's Purse is refused before.
+    if after.has_relic("second_wind") && relic_uses_this_floor(after, "second_wind") < 1.0 {
+        return Some(waive("second_wind"));
+    }
+    None
+}
+
+/// `gildedChainGold`.
+fn gilded_chain_gold(run: &RunState) -> f64 {
+    let rank = relic_rank(run, "gilded_chain");
+    if rank > 0.0 {
+        GILDED_CHAIN_GOLD + rank - 1.0
+    } else {
+        0.0
+    }
+}
+
+/// `applyMissBudget`, with no pool relic and no waiver relic (refused before).
+fn apply_miss_budget(before: &RunState, turned: RunState) -> Result<RunState, String> {
+    if read_bank(&turned).is_none() {
+        return Ok(turned);
+    }
+    let missed_turn = stat(&turned, "mismatches") > stat(before, "mismatches");
+    let rank = relic_rank(&turned, "long_look");
+    let mut after = if missed_turn { apply_long_look_miss(before, turned, rank) } else { turned };
+    let bank = read_bank(&after).unwrap();
+    let level = nni(after.board.as_ref().map(|b| b.level).or(before.board.as_ref().map(|b| b.level)).unwrap_or(1.0)).max(1.0);
+    let earned = combo_misses_earned(stat(before, "currentStreak"), stat(&after, "currentStreak"));
+    if earned > 0.0 {
+        let gilded = gilded_chain_gold(&after) * earned;
+        let cap = miss_bank_cap(&after);
+        after.set("missBank", write_bank(&grant_misses(&bank, level, earned, cap)));
+        if gilded > 0.0 {
+            let gold = after.nni("gold") + gilded;
+            after.set("gold", json!(gold));
+        }
+        return Ok(after);
+    }
+    let missed = stat(&after, "mismatches") > stat(before, "mismatches");
+    if !missed {
+        return Ok(after);
+    }
+    let charged = (stat(&after, "tries") - stat(before, "tries")).max(1.0);
+    // `chargeMiss`: a relic may forgive the miss (`relicMissWaiver`; no pool relic waives, refused before).
+    if let Some(forgiven) = relic_miss_waiver(before, &after) {
+        return Ok(forgiven);
+    }
+    let left = sum_misses(&normalize_bank(&bank));
+    if left > 0.0 {
+        let cost = charged;
+        let mut grants = bank;
+        let spend = cost.min(left);
+        let mut spent = 0.0;
+        while spent < spend {
+            grants = spend_miss(&grants);
+            spent += 1.0;
+        }
+        let cap_without = miss_bank_cap(&after) - relic_rank(&after, "deep_pockets");
+        if rules(&after) >= RELIC_REWORK_FROM && after.has_relic("deep_pockets") && left > cap_without {
+            record_relic_trigger(&mut after, trigger("deep_pockets", "cap", 1.0, None));
+        }
+        after.set("missBank", write_bank(&grants));
+        let spent_before = match before.get("missesSpentThisRun") {
+            None | Some(Value::Null) => 0.0,
+            Some(v) => v.as_f64().unwrap_or(f64::NAN),
+        };
+        after.set("missesSpentThisRun", json!(spent_before + spend));
+        return Ok(after);
+    }
+    if after.status != "playing" {
+        return Ok(after);
+    }
+    after.status = "gameOver".into();
+    after.set("runEndReason", json!("miss_budget"));
+    if let Some(board) = after.board.as_mut() {
+        board.flipped_tile_ids = Vec::new();
+    }
+    after.timer_state = clear_resolve_state(&after);
+    Ok(after)
+}
+
+fn stat(run: &RunState, key: &str) -> f64 {
+    nni_value(run.stats.get(key))
+}
+
+// ---- the wrappers ----
+
+fn held_seed_ids(run: &RunState) -> Vec<String> {
+    string_array(run.get("heldSeedIds"))
+}
+
+fn holding(run: &RunState) -> bool {
+    crate::state::js_truthy(run.get("holding").unwrap_or(&Value::Null))
+}
+
+/// `applyHoldTurn` (no Depth: six segments).
+fn apply_hold_turn(before: &RunState, mut after: RunState) -> RunState {
+    let (Some(_), Some(after_board)) = (before.board.as_ref(), after.board.as_ref()) else { return after };
+    if after.status == "levelComplete" || after.status == "gameOver" {
+        let seeds = after.get("heldSeedIds").and_then(Value::as_array).map_or(0, Vec::len);
+        if holding(before) || seeds > 0 {
+            after.set("holding", json!(false));
+            after.set("heldSeedIds", json!([]));
+        }
+        return after;
+    }
+    let missed = stat(&after, "mismatches") > stat(before, "mismatches");
+    let matched = after_board.matched_pairs > before.board.as_ref().unwrap().matched_pairs;
+    let links = HOLD_METER_SEGMENTS.min(before.nni("holdLinks"));
+    if holding(before) {
+        let still_matched = |id: &String| after_board.tile(id).is_some_and(|t| t.state == "matched");
+        let seeds = held_seed_ids(before);
+        if missed {
+            let pairs = (seeds.len() / 2) as f64;
+            let keep = if pairs <= 1.0 { pairs } else { (pairs / 2.0).ceil() };
+            let from = ((pairs - keep) * 2.0) as usize;
+            let kept: Vec<String> = seeds.iter().skip(from).filter(|id| still_matched(id)).cloned().collect();
+            after.set("heldSeedIds", json!(kept));
+            return after;
+        }
+        if matched {
+            let mut next: Vec<String> = seeds.iter().filter(|id| still_matched(id)).cloned().collect();
+            next.extend(before.board.as_ref().unwrap().flipped_tile_ids.iter().filter(|id| still_matched(id)).cloned());
+            after.set("heldSeedIds", json!(next));
+            return after;
+        }
+        let kept: Vec<String> = seeds.iter().filter(|id| still_matched(id)).cloned().collect();
+        if kept.len() != seeds.len() {
+            after.set("heldSeedIds", json!(kept));
+        }
+        return after;
+    }
+    if missed {
+        if links > 0.0 {
+            after.set("holdLinks", json!(0));
+        }
+        return after;
+    }
+    if matched {
+        after.set("holdLinks", json!(HOLD_METER_SEGMENTS.min(links + 1.0)));
+    }
+    after
+}
+
+fn turned(before: &RunState, after: &RunState) -> bool {
+    after.nni("turnsThisFloor") != before.nni("turnsThisFloor")
+}
+
+/// `applySleeperTurn`: refused where a Sleeper would sleep or wake.
+fn apply_sleeper_turn(before: &RunState, after: RunState) -> Result<RunState, String> {
+    let (Some(bb), Some(ab)) = (before.board.as_ref(), after.board.as_ref()) else { return Ok(after) };
+    if rules(&after) < SLEEPER_RULES_FROM || ab.level != bb.level || after.status != "playing" || !turned(before, &after) {
+        return Ok(after);
+    }
+    let was_matched: Vec<&str> = bb.tiles.iter().filter(|t| t.state == "matched").map(|t| t.id.as_str()).collect();
+    if ab.tiles.iter().any(|t| t.truthy("sleeper") && t.state == "matched" && !was_matched.contains(&t.id.as_str())) {
+        return unsupported("sleepers");
+    }
+    if after.get("sleepingPairs").and_then(Value::as_array).is_some_and(|a| !a.is_empty()) {
+        return unsupported("sleepers");
+    }
+    Ok(after)
+}
+
+fn apply_keeper_turn(_before: &RunState, after: RunState) -> Result<RunState, String> {
+    if rules(&after) >= KEEPER_RULES_FROM && after.status == "playing" && arch(after.board.as_ref()) == Some("keeper_hall") {
+        return unsupported("floor.keeper_hall");
+    }
+    Ok(after)
+}
+
+fn apply_cartographer_turn(before: &RunState, after: RunState) -> Result<RunState, String> {
+    if rules(&after) >= CARTOGRAPHER_RULES_FROM
+        && after.status == "playing"
+        && arch(after.board.as_ref()) == Some("cartographer_hall")
+        && after.nni("matchResolutionsThisFloor") != before.nni("matchResolutionsThisFloor")
+    {
+        return unsupported("floor.cartographer_hall");
+    }
+    Ok(after)
+}
+
+/// `applyWandererTurn`: footprints fade every turn; a Wanderer's step is refused.
+fn apply_wanderer_turn(before: &RunState, mut after: RunState) -> Result<RunState, String> {
+    if before.board.is_none() || after.board.is_none() {
+        return Ok(after);
+    }
+    if after.nni("turnsThisFloor") <= before.nni("turnsThisFloor") {
+        return Ok(after);
+    }
+    let board = after.board.as_mut().unwrap();
+    for tile in board.tiles.iter_mut() {
+        let Some(footprint) = tile.rest.get("footprint").cloned() else { continue };
+        if !crate::state::js_truthy(&footprint) {
+            continue;
+        }
+        let left = footprint.as_f64().unwrap_or(1.0) - 1.0;
+        if left > 0.0 {
+            tile.rest.insert("footprint".into(), json!(left));
+        } else {
+            tile.rest.shift_remove("footprint");
+        }
+    }
+    if after.status != "playing" {
+        return Ok(after);
+    }
+    if after.board.as_ref().unwrap().tiles.iter().any(|t| t.rest.get("wanderer") == Some(&Value::Bool(true))) {
+        return unsupported("wanderers");
+    }
+    Ok(after)
+}
+
+fn apply_layer_turn(_before: &RunState, after: RunState) -> Result<RunState, String> {
+    if (after.status == "playing" || after.status == "resolving")
+        && after
+            .board
+            .as_ref()
+            .and_then(|b| b.rest.get("beneath"))
+            .and_then(Value::as_array)
+            .is_some_and(|a| a.iter().any(crate::state::js_truthy))
+    {
+        return unsupported("board.layers");
+    }
+    Ok(after)
+}
+
+fn apply_warden_turn(before: &RunState, after: RunState) -> Result<RunState, String> {
+    if arch(after.board.as_ref()) == Some("warden_hall") && after.nni("turnsThisFloor") > before.nni("turnsThisFloor") {
+        return unsupported("floor.warden_hall");
+    }
+    Ok(after)
+}
+
+fn live_carve(run: &RunState) -> bool {
+    matches!(run.get("carveDirection").and_then(Value::as_str), Some("up" | "down" | "left" | "right"))
+}
+
+fn spend_carve_on_pop(before: &RunState, after: RunState) -> Result<RunState, String> {
+    if live_carve(before) && live_carve(&after) && after.nni("chunkPairsBrokenThisFloor") > before.nni("chunkPairsBrokenThisFloor") {
+        return unsupported("carve");
+    }
+    Ok(after)
+}
+
+/// `recordRepriseTurn`.
+fn record_reprise_turn(before: &RunState, mut after: RunState) -> RunState {
+    let (Some(bb), Some(ab)) = (before.board.as_ref(), after.board.as_ref()) else { return after };
+    if rules(&after) < REPRISE_FROM || ab.level != bb.level || !turned(before, &after) {
+        return after;
+    }
+    let missed = stat(&after, "mismatches") > stat(before, "mismatches");
+    let turn = if missed {
+        json!({ "matched": false, "score": 0 })
+    } else {
+        json!({ "matched": true, "score": (stat(&after, "totalScore") - stat(before, "totalScore")).max(0.0) })
+    };
+    let mut turns: Vec<Value> = after.get("repriseTurns").and_then(Value::as_array).cloned().unwrap_or_default();
+    turns.push(turn);
+    let skip = turns.len().saturating_sub(REPRISE_MEMORY);
+    after.set("repriseTurns", Value::Array(turns[skip..].to_vec()));
+    after
+}
+
+fn apply_spiral_turn(before: &RunState, after: RunState) -> Result<RunState, String> {
+    if rules(&after) >= SPIRAL_RULES_FROM && arch(after.board.as_ref()) == Some("spiral_hall") && after.status == "playing" && turned(before, &after) {
+        return unsupported("floor.spiral_hall");
+    }
+    Ok(after)
+}
