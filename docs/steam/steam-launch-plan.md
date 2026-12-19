@@ -165,8 +165,9 @@ What was entered on 2026-12-19 (store page edits are a draft until the page is s
   currency, as the form asks: "We plan to raise the price when the game leaves Early Access").
 - About This Game: "31 achievements" corrected to 49, and the "If your memory isn't your strong suit" section added.
 - Content survey **published**: no mature content; general topics Fear (bleak, not realistic) and Online
-  interactivity (the global record shows typed names); violence only the "bones/skeletons" line (skulls in the art),
-  which gives Germany a 12 with "Gewalt"; Brazil 10. Generative AI: yes, pre-generated only, with the statement from
+  interactivity (the global record shows typed names); no violence (republished the same day without the
+  "bones/skeletons" line, at the owner's word). Brazil 10 (Medo); Germany still 12, now for "Ängstigende Inhalte"
+  (the Fear topic), no longer "Gewalt". Generative AI: yes, pre-generated only, with the statement from
   `STEAM_CONTENT_SURVEY_2026-12-07.md` widened to "the music and many of the sound effects (ACE-Step 1.5)", since the
   authored cues of 16 Dec (boss stings, store-open, dread, relic-fire, study tick) are ACE-Step takes too.
 
