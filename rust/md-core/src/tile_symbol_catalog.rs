@@ -42,3 +42,11 @@ pub fn get_symbol_set_for_level(level: f64) -> Vec<SymbolEntry> {
         _ => CALLSIGNS.iter().map(|(s, l)| SymbolEntry { symbol: s.to_string(), label: l.to_string() }).collect(),
     }
 }
+
+/// `ALL_TILE_SYMBOLS_FOR_GALLERY`: letters, numbers, callsigns.
+pub fn all_tile_symbols_for_gallery() -> Vec<SymbolEntry> {
+    let mut all = get_symbol_set_for_level(SYMBOL_BAND_LAST_LEVEL_LETTER);
+    all.extend(get_symbol_set_for_level(1.0));
+    all.extend(get_symbol_set_for_level(SYMBOL_BAND_LAST_LEVEL_LETTER + 1.0));
+    all
+}

@@ -169,10 +169,13 @@ pub fn deal_sequences(board: &Board, run_seed: f64, keep: &[String]) -> Option<B
     Some(dealt)
 }
 
-/// `dealMatchRule` for a board dealt one deck deep (the caller refuses the layers).
+/// `dealMatchRule`.
 pub fn deal_match_rule(board: Board, rule: Option<&str>, run_seed: f64, keep: &[String]) -> Result<Board, String> {
+    let beneath = board.rest.get("beneath").and_then(Value::as_array).is_some_and(|cards| cards.iter().any(|c| !c.is_null()));
     match rule {
         None => Ok(board),
+        // A floor dealt two decks deep keeps a partner beneath: it takes Opposites instead.
+        Some(_) if beneath => deal_opposites(board, run_seed),
         Some("opposites") => deal_opposites(board, run_seed),
         Some(rule @ ("triples" | "sequences")) => {
             let dealt = if rule == "sequences" { deal_sequences(&board, run_seed, keep) } else { deal_triples(&board, run_seed, keep) };

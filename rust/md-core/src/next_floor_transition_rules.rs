@@ -10,7 +10,7 @@ use crate::board_build_rules::{build_board, BuildBoardOptions};
 use crate::board_tile_generation_rules::is_singleton_utility_pair_key;
 use crate::descent_length_rules::{content_floor, descent_floor_for, descent_length_for, last_level_for_descent_floor, level_for_descent_floor};
 use crate::floor_mutator_schedule::{
-    descent_act_for_floor, descent_act_for_level, pick_floor_schedule_entry, run_follows_floor_schedule, scheduled_floor_mutators,
+    descent_act_for_level, pick_floor_schedule_entry, run_follows_floor_schedule, scheduled_floor_mutators,
 };
 use crate::jsmath::num_to_string;
 use crate::next_floor_run_state_rules::create_next_floor_run_state;
@@ -35,8 +35,6 @@ const MASK_MIN_PAIRS: f64 = 8.0;
 const SLEEPER_RULES_FROM: f64 = 84.0;
 const SLEEPER_FROM_FLOOR: f64 = 41.0;
 const SLEEPER_MIN_PAIRS: f64 = 8.0;
-const LAYERS_RULES_FROM: f64 = 72.0;
-const LAYERS_APART_FROM: f64 = 74.0;
 const LEARNED_RULES_FROM: f64 = 86.0;
 const LEARNED_RULES_FIRST_FLOOR: f64 = 41.0;
 const LEARNED_RULE_TABLE: [&str; 3] = ["masked_suit", "wandering_suit", "sleeping_suit"];
@@ -449,15 +447,7 @@ pub fn advance_to_next_level(run: &RunState) -> Result<RunState, String> {
     if rules >= SLEEPER_RULES_FROM && gate_omen_count("sleeper", cf, pairs, &omens, 0.0, SLEEPER_MIN_PAIRS) > 0.0 {
         return unsupported("dealer.sleeper_omen");
     }
-    let layered_gate = rules >= LAYERS_RULES_FROM
-        && descent_act_for_floor(cf).id == "deep"
-        && (odd.str("floorTag") != Some("boss") || (rules >= 82.0 && odd.str("floorArchetypeId") == Some("cartographer_hall")))
-        && !odd.rest.get("fold").is_some_and(crate::state::js_truthy)
-        && !(rules >= LAYERS_APART_FROM && odd.str("floorArchetypeId") == Some("restless_hall"))
-        && odd.tiles.len() >= 8;
-    if layered_gate {
-        return unsupported("dealer.layers");
-    }
+    let odd = crate::board_layers_rules::deal_layers(odd, seed, rules)?;
     let rule = match_rule_for(seed, rules, odd.level, odd.str("floorTag"), descent_length_for(rules))?;
     let recipe_kept = if rules >= crate::match_rule_rules::THREES_KEEP_RECIPES_FROM {
         crate::realm_rules::featured_recipe_element_pair_keys(&odd)

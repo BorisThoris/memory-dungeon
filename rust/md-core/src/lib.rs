@@ -8,6 +8,7 @@
 pub mod authored_floors;
 pub mod board_build_rules;
 pub mod board_fold_rules;
+pub mod board_layers_rules;
 pub mod board_tile_generation_rules;
 pub mod colossus_rules;
 pub mod descent_length_rules;
