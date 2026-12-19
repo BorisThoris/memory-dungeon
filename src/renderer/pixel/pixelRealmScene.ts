@@ -17,6 +17,7 @@ import {
   type PixelColour,
   type PixelTint,
 } from './pixelPalette';
+import { MAX_GPU_LAMPS, PixelSceneGpu } from './pixelSceneGpu';
 import { SceneWeather } from './sceneWeather';
 
 /** How wide the dithered seam between two light rungs is, as a share of a rung. */
@@ -843,12 +844,25 @@ export interface PixelSceneOptions {
 export class PixelRealmScene {
   readonly canvas: HTMLCanvasElement;
   readonly pen: Pen;
-  private readonly g: CanvasRenderingContext2D;
+  /** True when the room is lit on the GPU. */
+  get onGpu(): boolean {
+    return this.gpu !== null;
+  }
+  /** The GPU the room is lit on, for headless captures to check. */
+  gpuName(): string | null {
+    return this.gpu ? this.gpu.rendererName() : null;
+  }
+  /** The GPU lighting pass, or null where WebGL2 is missing: then the CPU lights the room (`shadeOnCpu`). */
+  private readonly gpu: PixelSceneGpu | null;
+  private readonly g: CanvasRenderingContext2D | null;
+  /** This frame's lamps in order: x, y, radius, strength in the first row, the tint (or -1) in the second. */
+  private readonly lampData = new Float32Array(MAX_GPU_LAMPS * 4 * 2);
+  private lampCount = 0;
   /** The room's still picture and the frame being drawn, as palette indices. */
   private readonly plate = new Uint8Array(W * H);
   private readonly frameBuf = new Uint8Array(W * H);
-  private readonly image: ImageData;
-  private readonly out: Uint32Array;
+  private readonly image: ImageData | null;
+  private readonly out: Uint32Array | null;
   /** Each palette colour as a canvas pixel word. */
   private readonly words = new Uint32Array(PIXEL_RGB.map(([r, g, b]) => (255 << 24) | (b << 16) | (g << 8) | r));
   private readonly light = new Float32Array(W * H);
@@ -869,12 +883,19 @@ export class PixelRealmScene {
     this.canvas = doc.createElement('canvas');
     this.canvas.width = W;
     this.canvas.height = H;
-    const g = this.canvas.getContext('2d');
-    if (!g) throw new Error('pixel scene: no 2d context');
-    this.g = g;
-    g.imageSmoothingEnabled = false;
-    this.image = g.createImageData(W, H);
-    this.out = new Uint32Array(this.image.data.buffer);
+    this.gpu = PixelSceneGpu.create(this.canvas, W, H);
+    if (this.gpu) {
+      this.g = null;
+      this.image = null;
+      this.out = null;
+    } else {
+      const g = this.canvas.getContext('2d');
+      if (!g) throw new Error('pixel scene: no 2d context');
+      this.g = g;
+      g.imageSmoothingEnabled = false;
+      this.image = g.createImageData(W, H);
+      this.out = new Uint32Array(this.image.data.buffer);
+    }
     this.pen = new Pen(this.frameBuf, 1);
     this.setRealm('hall');
   }
@@ -925,6 +946,12 @@ export class PixelRealmScene {
 
   lamp(x: number, y: number, r: number, k: number, tint?: PixelTint): void {
     const ti = tint === undefined ? -1 : PIXEL_TINTS.indexOf(tint);
+    if (this.lampCount < MAX_GPU_LAMPS) {
+      const n = this.lampCount++;
+      this.lampData.set([x, y, r, k], n * 4);
+      this.lampData[MAX_GPU_LAMPS * 4 + n * 4] = ti;
+    }
+    if (this.gpu) return;
     const x0 = Math.max(0, (x - r) | 0);
     const x1 = Math.min(W - 1, (x + r) | 0);
     const y0 = Math.max(0, (y - r) | 0);
@@ -1006,8 +1033,11 @@ export class PixelRealmScene {
     const t = this.clock;
     const p = this.pen;
     const realm = REALMS[this.realm];
-    this.light.fill(0);
-    this.tintW.fill(0);
+    this.lampCount = 0;
+    if (!this.gpu) {
+      this.light.fill(0);
+      this.tintW.fill(0);
+    }
     const buf = this.frameBuf;
     buf.set(this.plate);
     if (this.realm === 'ember' && motion)
@@ -1110,8 +1140,27 @@ export class PixelRealmScene {
 
   /** Light every pixel by stepping its palette ladder, dithered; tinted lights recolour; dread remaps. */
   private shade(amb: number, lighting: boolean): void {
+    if (this.gpu) {
+      this.gpu.render({
+        indices: this.frameBuf,
+        lamps: this.lampData,
+        lampCount: this.lampCount,
+        amb,
+        flash: this.flashLevel,
+        dread: this.dread,
+        spread: DITHER_SPREAD,
+        lighting,
+      });
+      return;
+    }
+    this.shadeOnCpu(amb, lighting);
+  }
+
+  /** The same lighting on the CPU, for a device without WebGL2. */
+  private shadeOnCpu(amb: number, lighting: boolean): void {
     const buf = this.frameBuf;
     const out = this.out;
+    if (!out || !this.g || !this.image) return;
     const words = this.words;
     const light = this.light;
     const tintW = this.tintW;
