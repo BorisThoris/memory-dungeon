@@ -842,10 +842,13 @@ const getRasterTexture = (imageId: TextureImageId): Texture | null => {
 };
 
 /** The card back's rune light, additive over the painted plate. */
-export const getCardBackGlowTexture = (): Texture | null => getRasterTexture('cardBackGlow');
+export const getCardBackGlowTexture = (): Texture | null => (isPixelArtActive() ? null : getRasterTexture('cardBackGlow'));
 
-/** The card back's labyrinth medallion, additive and turned by the chain. */
-export const getCardBackSpinTexture = (): Texture | null => getRasterTexture('cardBackSpin');
+/**
+ * The card back's labyrinth medallion, additive and turned by the chain. Pixel art has none: the pixel back is its
+ * own drawing, and a painted disc turning over it would be the one smooth thing on the card.
+ */
+export const getCardBackSpinTexture = (): Texture | null => (isPixelArtActive() ? null : getRasterTexture('cardBackSpin'));
 
 /** The card face's gems, additive over the painted frame. */
 export const getCardFaceGlowTexture = (): Texture | null => getRasterTexture('cardFaceGlow');
