@@ -1,0 +1,18 @@
+[package]
+name = "md-core"
+version = "0.1.0"
+edition.workspace = true
+publish = false
+description = "Memory Dungeon's rules, ported from src/shared: deterministic, seeded, no I/O."
+
+[lib]
+crate-type = ["rlib", "cdylib"]
+
+[dependencies]
+# Phase 1 carries the fields it has not typed yet as JSON (`RunState::rest`); they leave as they are ported.
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+
+[features]
+# Breaks one rule constant on purpose, for the harness's red check (parity/run.sh).
+break-parity = []

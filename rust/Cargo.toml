@@ -1,0 +1,19 @@
+[workspace]
+resolver = "2"
+members = ["md-core", "md-parity"]
+
+[workspace.package]
+edition = "2021"
+publish = false
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+
+# The size build of md-core for the web: `cargo build -p md-core --profile wasm --target wasm32-unknown-unknown`.
+[profile.wasm]
+inherits = "release"
+opt-level = "z"
+strip = true

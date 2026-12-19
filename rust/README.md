@@ -1,0 +1,46 @@
+# rust/: the Rust rewrite
+
+The plan is [`docs/rust-rewrite/PLAN.md`](../docs/rust-rewrite/PLAN.md); the latest parity numbers are in
+[`docs/rust-rewrite/STATUS.md`](../docs/rust-rewrite/STATUS.md).
+
+| Path | What |
+|---|---|
+| `md-core/` | The rules, ported from `src/shared`. No I/O, deterministic, builds to wasm32 and native. |
+| `md-parity/` | The harness: replays TS-recorded traces through md-core and reports where they agree. |
+| `parity/record.ts` | The TS recorder (soak players and test-hall walks), read-only imports of `src/shared`. |
+| `parity/run.sh` | One command: record, replay, and the red check. `--report` writes STATUS.md. |
+
+```bash
+rust/parity/run.sh                 # record (SEEDS=1-4), replay, red check
+rust/parity/run.sh --no-record     # replay the corpus already in rust/target/parity-corpus
+rust/parity/run.sh --report        # and write docs/rust-rewrite/STATUS.md
+```
+
+A fresh checkout needs `node_modules` (a worktree: `ln -s <main checkout>/node_modules node_modules`). On the shared VM
+keep cargo at `-j 4` or less (`JOBS=2`), and check `uptime` first.
+
+## How to port a rule
+
+1. **Port the TS function as it is**, one Rust function per TS function, named after it (`finalizeLevel` ->
+   `finalize_level`), with a doc line naming the TS file. Same order of operations, same branches, same constants.
+   Do not "improve" a rule while porting it: parity first, then a deliberate change in both.
+2. **Fail closed.** Wherever the TS reads something the port does not cover yet (a mutator, a relic hook, a tile
+   trait, a realm mechanic), return `unsupported("area.feature")` (a `Result<_, String>` that `?` turns into
+   `Refusal::Unsupported`) *before* changing anything. Name features `area.thing` so STATUS.md groups them:
+   `mutator.magpie_thief`, `relic.long_look`, `relic_pool.on_miss.scouts_cord`, `trait.heavy`, `realm.weather`.
+   A gate is only safe if it is the exact condition under which the TS code would act; when in doubt, refuse.
+3. **State.** `RunState`, `Board` and `Tile` (`md-core/src/state.rs`) type the fields ported code uses; every other
+   field rides in `rest` untouched. When a ported rule needs a field, either promote it to a typed field or use the
+   `rest` helpers (`run.nni("turnsThisFloor")`, `run.set(key, value)`, `tile.truthy("frost")`). Keep absent vs
+   `null` vs `false` exactly as the TS writes them: `{...(cond ? { field } : {})}` means *absent* otherwise.
+4. **JS numbers.** Everything is `f64`. `runNonNegativeInteger` is `state::nni`. `Math.round` rounds half toward
+   +inf (`(x + 0.5).floor()`), not Rust's `round`. `Math.max`/`min` with NaN differ from `f64::max`: guard if NaN
+   can occur. No `mul_add`. `**`, `Math.log2`, `Math.exp`, `Math.hypot` are not guaranteed to match: route them
+   through one `jsmath` module and test it against Node on the inputs the rules use.
+5. **Order.** JS arrays and object keys keep insertion order (integer-like keys first). Use `Vec`, `serde_json::Map`
+   (`preserve_order`) or `IndexMap`, never `HashMap`/`HashSet` for anything iterated. Sorts: `sort_by` (stable).
+   `Array.prototype.sort` with no comparator sorts as strings.
+6. **RNG.** Only through `rng.rs` (`mulberry`, `pick_rng_index`, `shuffle_with_rng`, `hash_string_to_seed`), seeded
+   with the same strings as the TS (`format!` the template literal exactly).
+7. **Prove it.** `rust/parity/run.sh --no-record` before and after; the action's row must move from unsupported to
+   matched, and nothing that matched may start to differ. A difference is a bug in the port until shown otherwise.
