@@ -27,7 +27,7 @@ cargo build --release -q -j "${JOBS:-4}" -p md-parity
 ./target/release/md-parity "$CORPUS" "${REPORT[@]}" --json target/parity.json > target/parity.md
 cat target/parity.json; echo
 if [ "$RED" = 1 ]; then
-  # A harness that cannot fail proves nothing: break one constant (the echo's extra resolve time) and expect differences.
+  # A harness that cannot fail proves nothing: break one constant (the miss-decision hold, 2400 ms) and expect differences.
   CARGO_TARGET_DIR=target/red cargo build --release -q -j "${JOBS:-4}" -p md-parity --features md-core/break-parity
   target/red/release/md-parity "$CORPUS" --json target/parity-red.json > /dev/null
   node -e "const r=require('./target/parity-red.json'), g=require('./target/parity.json'); if (r.differed <= g.differed) { console.error('harness did not go red:', r); process.exit(1); } console.log('red check: broken constant ->', r.differed - g.differed, 'more actions differ')"

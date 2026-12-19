@@ -49,7 +49,7 @@ const soakAction = (label: string, before: RunState, after: RunState): Action =>
     switch (head) {
         case 'study':
             // The soak's study may grab pairs in the Flurry first (`studyWithFlurry`): only a plain study is a plain action.
-            return JSON.stringify(before.board) === JSON.stringify(after.board) ? { do: 'study' } : { do: 'raw', label: 'study-flurry' };
+            return JSON.stringify(before.board) === JSON.stringify(after.board) && before.flipHistory.length === after.flipHistory.length ? { do: 'study' } : { do: 'raw', label: 'study-flurry' };
         case 'resolve':
         case 'descend':
         case 'shuffle':

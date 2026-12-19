@@ -5,7 +5,10 @@
 //! cover yet (a mutator, a relic, a trait it has not learnt) is refused with `Unsupported(feature)`: the port never
 //! guesses.
 
+pub mod ffi;
 pub mod flip;
+pub mod powers;
+pub mod relic_pool;
 pub mod rng;
 pub mod state;
 pub mod study;
@@ -69,9 +72,10 @@ pub fn apply(run: &RunState, action: &Action) -> Step {
         Action::Flip { tile_id } => flip::flip_tile(run, tile_id),
         Action::Resolve => Err(Refusal::Unsupported("action.resolve".into())),
         Action::Descend => Err(Refusal::Unsupported("action.descend".into())),
-        Action::Shuffle => Err(Refusal::Unsupported("action.shuffle".into())),
-        Action::Bomb { .. } => Err(Refusal::Unsupported("action.bomb".into())),
-        Action::Peek { .. } => Err(Refusal::Unsupported("action.peek".into())),
+        Action::Shuffle => powers::apply_shuffle(run),
+        Action::Bomb { tile_id: Some(tile_id) } => powers::apply_bomb(run, tile_id),
+        Action::Bomb { tile_id: None } => Err(Refusal::Unsupported("action.bomb_face_up".into())),
+        Action::Peek { tile_id } => powers::apply_peek(run, tile_id),
         Action::Buy { .. } => Err(Refusal::Unsupported("action.buy".into())),
         Action::Other => Err(Refusal::Unsupported("action.other".into())),
     }

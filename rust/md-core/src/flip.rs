@@ -6,16 +6,12 @@ use crate::state::{string_array, RunState};
 use crate::{unsupported, Step};
 
 pub const MATCH_DELAY_MS: f64 = 850.0;
-const ECHO_EXTRA_RESOLVE_MS: f64 = if cfg!(feature = "break-parity") { 381.0 } else { 380.0 };
-const MISS_DECISION_HOLD_MS: f64 = 2400.0;
+const ECHO_EXTRA_RESOLVE_MS: f64 = 380.0;
+/// `break-parity` moves it by one millisecond: the red check proves the harness can fail. (Not a delay
+/// scaled by `resolveDelayMultiplier`: the soak runs those at 0, where a broken one would not show.)
+const MISS_DECISION_HOLD_MS: f64 = if cfg!(feature = "break-parity") { 2401.0 } else { 2400.0 };
 pub const WILD_PAIR_KEY: &str = "__wild__";
 const TRAIT_CHARGES_FROM: u32 = 115;
-
-/// Pool relics with an `onFlip` hook (`relic-pool-*.ts`): not ported.
-const FLIP_HOOK_RELICS: [&str; 13] = [
-    "bone_heart", "chalk_mark", "flint", "anvil", "quench_tongs", "scythe", "sickle", "gleaners_basket", "pendulum",
-    "surveyors_chain", "compass_needle", "lodestone", "almanac",
-];
 
 /// `tilesArePairMatch`.
 pub fn tiles_are_pair_match(a: &crate::state::Tile, b: &crate::state::Tile) -> bool {
@@ -51,7 +47,7 @@ fn flip_resolve_delay_ms(run: &RunState, flipped: &[String]) -> Option<f64> {
     Some(ms)
 }
 
-/// Fail closed on what the flip reads that is not ported: Triples and Sequences, Element pairs, pool relics' flip hooks.
+/// Fail closed on what the flip reads that is not ported: Triples and Sequences, Element pairs.
 fn check_supported(run: &RunState) -> Result<(), String> {
     let board = run.board.as_ref().expect("checked");
     if board.rest.get("tripleKeys").is_some_and(|v| v.as_array().is_some_and(|a| !a.is_empty())) {
@@ -59,9 +55,6 @@ fn check_supported(run: &RunState) -> Result<(), String> {
     }
     if board.str("matchRule") == Some("element_pairs") {
         return unsupported("match_rule.element_pairs");
-    }
-    if let Some(id) = FLIP_HOOK_RELICS.iter().find(|id| run.has_relic(id)) {
-        return unsupported(&format!("relic_pool.on_flip.{id}"));
     }
     Ok(())
 }
@@ -146,6 +139,9 @@ pub fn flip_tile(run: &RunState, tile_id: &str) -> Step {
     board.flipped_tile_ids = flipped;
     next.flip_history.push(tile_id.to_string());
     next.timer_state.resolve_remaining_ms = resolve_remaining_ms;
+
+    // Rules 114 (`relic-pool-rules.ts`): the pool's relics answer the flip.
+    crate::relic_pool::on_pool_flip(run, &mut next, tile_id)?;
 
     // `recordSighting` (rules 115): the card is one the player has now seen.
     if next.rules() >= TRAIT_CHARGES_FROM {

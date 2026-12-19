@@ -4,7 +4,6 @@ members = ["md-core", "md-parity"]
 
 [workspace.package]
 edition = "2021"
-publish = false
 
 [profile.release]
 opt-level = 3
