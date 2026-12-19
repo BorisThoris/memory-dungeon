@@ -1,4 +1,4 @@
-import { pixelTwins, styled, styledList } from '../../ui-pixel/pixelUiArt';
+import { pixelTwins, styled } from '../../ui-pixel/pixelUiArt';
 /**
  * The floor residents painted (batch D of `AUTHORED_ASSETS_PLAN_2026-12-16.md`): the lost sock, the nervous torchbearer,
  * the hoarding rat, the gossiping skull, the off-duty guard and the sticky toffee, each on a round stone medallion in the
@@ -16,4 +16,4 @@ const RESIDENT_ART: Readonly<Record<string, string>> = Object.fromEntries(
 export const residentArtUrl = (id: string): string | null => styled(PIXEL, RESIDENT_ART[id] ?? null);
 
 /** Every resident painting, for the run preload: a resident appears on the board mid-run. */
-export const getResidentArtUrls = (): string[] => styledList(PIXEL, Object.values(RESIDENT_ART));
+export const getResidentArtUrls = (): string[] => Object.values(RESIDENT_ART);

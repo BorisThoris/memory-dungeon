@@ -1,4 +1,4 @@
-import { pixelTwins, styled, styledList } from '../../ui-pixel/pixelUiArt';
+import { pixelTwins, styled } from '../../ui-pixel/pixelUiArt';
 /**
  * The store stop's tools painted as objects (batch A of `AUTHORED_ASSETS_PLAN_2026-12-16.md`): Another life, A peek,
  * A shuffle, A bomb, A sweep and Inscribe, in the relics' gold-teal style so the "Need help now?" row and the starting
@@ -16,4 +16,4 @@ const WARE_ART: Readonly<Record<string, string>> = Object.fromEntries(
 export const wareArtUrl = (id: string): string | null => styled(PIXEL, WARE_ART[id] ?? null);
 
 /** Every ware painting, for the run preload (`preloadRelicArtImages`): nothing streams in play. */
-export const getWareArtUrls = (): string[] => styledList(PIXEL, Object.values(WARE_ART));
+export const getWareArtUrls = (): string[] => Object.values(WARE_ART);

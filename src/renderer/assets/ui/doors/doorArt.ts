@@ -1,4 +1,4 @@
-import { pixelTwins, styled, styledList } from '../../ui-pixel/pixelUiArt';
+import { pixelTwins, styled } from '../../ui-pixel/pixelUiArt';
 import type { RealmId } from '../../../../shared/contracts';
 
 /**
@@ -26,4 +26,4 @@ export const realmDoorArt = (realm: RealmId): RealmDoorArt | null => {
 };
 
 /** Every door layer, for the run preload (the scene step): the doors open after a floor clear, mid-run. */
-export const getRealmDoorArtUrls = (): string[] => styledList(PIXEL, Object.values(files));
+export const getRealmDoorArtUrls = (): string[] => Object.values(files);

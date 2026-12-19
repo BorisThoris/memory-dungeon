@@ -1,4 +1,4 @@
-import { pixelTwins, styled, styledList } from '../../ui-pixel/pixelUiArt';
+import { pixelTwins, styled } from '../../ui-pixel/pixelUiArt';
 import type { DescentActId } from '../../../../shared/floor-mutator-schedule';
 
 /**
@@ -25,4 +25,4 @@ export const bossEmblemUrl = (boss: ActBossId | null): string | null => styled(P
 export const actBossEmblemUrl = (act: DescentActId): string | null => bossEmblemUrl(ACT_BOSS[act]);
 
 /** Every emblem, for the run preload: the pause sheet's map and the boss doors open mid-run. */
-export const getBossEmblemUrls = (): string[] => styledList(PIXEL, Object.values(files));
+export const getBossEmblemUrls = (): string[] => Object.values(files);
