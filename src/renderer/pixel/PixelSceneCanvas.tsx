@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { composePixelView } from './pixelSceneView';
 import { PixelRealmScene, type PixelBurstKind, type PixelRealmId } from './pixelRealmScene';
 import styles from './PixelSceneCanvas.module.css';
 
@@ -39,9 +40,10 @@ export function PixelSceneCanvas({ realm, dread = 0, still, beats, burst = 'gold
     const host = hostRef.current;
     if (!host) return;
     const scene = new PixelRealmScene(host.ownerDocument);
-    scene.canvas.className = styles.canvas;
-    if (testId) scene.canvas.dataset.testid = testId;
-    host.appendChild(scene.canvas);
+    const view = composePixelView(scene, host);
+    view.canvas.className = styles.canvas;
+    if (testId) view.canvas.dataset.testid = testId;
+    host.appendChild(view.canvas);
     sceneRef.current = scene;
     let raf = 0;
     let last = performance.now();
@@ -52,13 +54,15 @@ export function PixelSceneCanvas({ realm, dread = 0, still, beats, burst = 'gold
       last = now;
       if (acc < FRAME_MS) return;
       scene.frame(acc / 1000);
+      view.draw();
       acc = 0;
     };
     scene.frame(0);
+    view.draw();
     raf = requestAnimationFrame(tick);
     return () => {
       cancelAnimationFrame(raf);
-      scene.canvas.remove();
+      view.dispose();
       sceneRef.current = null;
     };
   }, [testId]);

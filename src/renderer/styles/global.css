@@ -282,6 +282,8 @@ html[data-gamepad-active='true'] [tabindex]:focus {
     font-weight: 400;
     font-display: block;
     src: url('../assets/fonts/silkscreen/silkscreen-regular.ttf') format('truetype');
+    /* Silkscreen sets wide: at the size of the faces it stands in for, labels overflowed their cells on a phone. */
+    size-adjust: 80%;
 }
 
 html.pixel-art,

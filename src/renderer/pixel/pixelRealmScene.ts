@@ -36,6 +36,7 @@ export const PIXEL_REALM_IDS = [
   'cartographer',
   'warden',
   'hall',
+  'portal',
 ] as const;
 export type PixelRealmId = (typeof PIXEL_REALM_IDS)[number];
 
@@ -63,7 +64,19 @@ interface Realm {
   bg: (p: Pen) => void;
   back: (s: PixelRealmScene, t: number) => void;
   front?: (s: PixelRealmScene, t: number) => void;
+  /**
+   * The columns a tall screen keeps (`portraitWindows`), side by side, so a phone sees the room's landmarks
+   * (pillars, torches, the centrepiece) instead of the middle sliver a crop would leave. Cut on the brick
+   * period (12) so the wall runs on across a seam.
+   */
+  portrait?: readonly (readonly [number, number])[];
 }
+
+const DEFAULT_PORTRAIT: readonly (readonly [number, number])[] = [
+  [0, 48],
+  [108, 212],
+  [272, 320],
+];
 
 /** Drawing helpers bound to one 2D context, with a seeded random source for the static plates. */
 class Pen {
@@ -617,26 +630,63 @@ const REALMS: Record<PixelRealmId, Realm> = {
         });
     },
   },
-  // The plain dungeon hall: menus, the store and any screen without a realm.
+  // The plain dungeon hall: menus, the store and any screen without a realm. A lit stair goes down
+  // through the great arch, the shard the game is named for turning in the doorway above it.
   hall: {
-    amb: -1.2,
+    amb: -0.85,
+    portrait: [
+      [12, 48],
+      [60, 84],
+      [108, 212],
+      [236, 260],
+      [272, 308],
+    ],
     bg(p) {
       p.bricks(0, 0, W, 112, 'BG', 'D2');
-      p.vault(160, 8, 50, 112, 'K');
-      p.dith('D3', 110, 12, 100, 100, 3);
+      p.vault(160, 10, 50, 112, 'K');
+      // The stair: treads narrowing and darkening as they go down and away.
+      for (let i = 0; i < 12; i++) {
+        const y = 110 - i * 6;
+        const half = 46 - i * 2.6;
+        const top: PixelColour = i < 3 ? 'S1' : i < 6 ? 'S0' : i < 9 ? 'D4' : 'D3';
+        p.R(top, 160 - half, y - 1, half * 2, 2);
+        p.R('K', 160 - half, y + 1, half * 2, 4);
+        p.R(i < 5 ? 'S0' : 'D3', 160 - half, y + 1, 2, 4);
+        p.R(i < 5 ? 'S0' : 'D3', 160 + half - 2, y + 1, 2, 4);
+      }
+      p.arch(160, 10, 50, 112, 'S1', 4);
+      p.arch(160, 12, 47, 112, 'S0', 2);
+      for (let k = 0; k < 9; k++) {
+        const a = Math.PI + (k / 8) * Math.PI;
+        p.R('GD', Math.round(160 + Math.cos(a) * 52) - 1, Math.round(60 + Math.sin(a) * 52) - 1, 3, 3);
+      }
       p.pillar(20, 0, 112, 22, ['K', 'S0', 'S1']);
       p.pillar(278, 0, 112, 22, ['K', 'S0', 'S1']);
+      // Banners of the house: violet cloth, a gold shard.
+      for (const x of [86, 222]) {
+        p.R('GD', x - 9, 8, 20, 2);
+        p.R('V0', x - 7, 10, 16, 38);
+        p.R('V', x - 6, 10, 2, 38);
+        for (let j = 0; j < 4; j++) p.R('V0', x - 7 + j, 48 + j, 16 - j * 2, 1);
+        p.R('G', x, 22, 2, 2);
+        p.R('GL', x - 1, 24, 4, 4);
+        p.R('G', x, 28, 2, 4);
+        p.R('GD', x, 32, 2, 2);
+      }
       p.floorPlane(112, 'D3', 'D2', 'K');
       p.ell('GD', 160, 158, 120, 15);
-      for (const x of [70, 250]) {
-        p.R('K', x - 1, 60, 3, 14);
-        p.R('GDD', x - 3, 72, 7, 2);
+      p.ell('GDD', 160, 158, 100, 11);
+      for (const x of [62, 258]) {
+        p.R('K', x - 1, 62, 3, 14);
+        p.R('GDD', x - 3, 74, 7, 2);
+        p.R('GD', x - 4, 60, 9, 2);
       }
     },
     back(s, t) {
-      for (const x of [70, 250]) {
-        s.pen.flame(x, 60, 8, t, x);
-        s.lamp(x, 54, 54, 1.4 + 0.2 * Math.sin(t * 11 + x), 'F1');
+      const p = s.pen;
+      for (const x of [62, 258]) {
+        p.flame(x, 60, 9, t, x);
+        s.lamp(x, 54, 58, 1.5 + 0.2 * Math.sin(t * 11 + x), 'F1');
         if (Math.random() < 0.08)
           s.spawn({
             x: x + s.ri(-2, 2),
@@ -650,7 +700,103 @@ const REALMS: Record<PixelRealmId, Realm> = {
             kind: 'ember',
           });
       }
-      s.lamp(160, 60, 70, 0.6, 'V');
+      // The shard: a turning crystal over the stair, its light thrown down the treads.
+      const cy = 58 + Math.round(Math.sin(t * 1.4) * 3);
+      const turn = Math.cos(t * 0.9);
+      const hw = Math.max(1, Math.round(Math.abs(turn) * 7));
+      for (let j = -12; j <= 12; j++) {
+        const w = Math.round(hw * (1 - Math.abs(j) / 13));
+        if (w <= 0) continue;
+        p.R('V0', 160 - w, cy + j, w * 2, 1);
+        p.R(turn > 0 ? 'VL' : 'V', 160 - w + 1, cy + j, Math.max(1, w - 1), 1);
+      }
+      p.R('PA', 160 - Math.round(turn * 2), cy - 6, 1, 3);
+      s.lamp(160, cy, 46, 1.7, 'V');
+      s.lamp(160, 100, 40, 0.8, 'V');
+      if (Math.random() < 0.2)
+        s.spawn({
+          x: 160 + s.ri(-10, 10),
+          y: cy + s.ri(-10, 10),
+          vx: (Math.random() - 0.5) * 0.3,
+          vy: -0.15 - Math.random() * 0.2,
+          life: 90,
+          col: 'VL',
+          lt: 0.5,
+          tn: 'V',
+          kind: 'mote',
+        });
+    },
+  },
+  // The way in (Choose your path): a ring of old stone on a dais, a gate turning in it.
+  portal: {
+    amb: -0.9,
+    portrait: [
+      [12, 48],
+      [96, 224],
+      [272, 308],
+    ],
+    bg(p) {
+      p.bricks(0, 0, W, 120, 'D2', 'D3');
+      p.pillar(20, 0, 120, 22, ['K', 'S0', 'S1']);
+      p.pillar(278, 0, 120, 22, ['K', 'S0', 'S1']);
+      p.floorPlane(120, 'D3', 'D2', 'K');
+      // The dais: three steps up to the ring.
+      for (let i = 0; i < 3; i++) {
+        const half = 96 - i * 16;
+        const y = 132 - i * 6;
+        p.R('S0', 160 - half, y, half * 2, 2);
+        p.R('D4', 160 - half, y + 2, half * 2, 4);
+        p.R('K', 160 - half, y + 6, half * 2, 1);
+      }
+      p.ell('K', 160, 70, 56, 56, true);
+      for (let r = 50; r <= 56; r++) p.ell(r < 52 ? 'S1' : r > 54 ? 'K' : 'S0', 160, 70, r, r);
+      for (let k = 0; k < 16; k++) {
+        const a = (k / 16) * Math.PI * 2;
+        p.R(k % 4 ? 'GD' : 'G', Math.round(160 + Math.cos(a) * 53), Math.round(70 + Math.sin(a) * 53), 2, 2);
+      }
+      for (const x of [74, 246]) {
+        p.R('GDD', x - 6, 112, 12, 3);
+        p.R('GD', x - 5, 112, 10, 1);
+        p.R('K', x - 1, 115, 3, 13);
+        p.R('GDD', x - 4, 127, 8, 2);
+      }
+    },
+    back(s, t) {
+      const p = s.pen;
+      const bands: PixelColour[] = ['D3', 'T0', 'T1', 'T0', 'D4', 'V0', 'T0', 'D3'];
+      for (let y = 22; y <= 118; y++)
+        for (let x = 112; x <= 208; x++) {
+          const dx = x - 160;
+          const dy = y - 70;
+          const r = Math.hypot(dx, dy);
+          if (r > 48) continue;
+          const a = Math.atan2(dy, dx);
+          const v = (a * 3) / Math.PI + r * 0.12 - t * 1.6;
+          const band = ((Math.floor(v * 2) % bands.length) + bands.length) % bands.length;
+          if (r > 40 && BAYER4[(y & 3) * 4 + (x & 3)] < (r - 40) * 2) continue;
+          p.R(r < 4 ? 'T2' : bands[band], x, y);
+        }
+      s.lamp(160, 70, 56, 1.0 + 0.2 * Math.sin(t * 3), 'T2');
+      s.lamp(160, 130, 50, 0.8, 'T2');
+      for (const x of [74, 246]) {
+        p.flame(x - 2, 112, 10, t, x);
+        p.flame(x + 2, 112, 7, t, x + 5);
+        s.lamp(x, 104, 46, 1.3 + 0.2 * Math.sin(t * 12 + x), 'F1');
+      }
+      if (Math.random() < 0.3) {
+        const a = Math.random() * Math.PI * 2;
+        s.spawn({
+          x: 160 + Math.cos(a) * 46,
+          y: 70 + Math.sin(a) * 46,
+          vx: -Math.cos(a) * 0.5 - Math.sin(a) * 0.4,
+          vy: -Math.sin(a) * 0.5 + Math.cos(a) * 0.4,
+          life: 80,
+          col: Math.random() < 0.5 ? 'I1' : 'T2',
+          lt: 0.4,
+          tn: 'T2',
+          kind: 'mote',
+        });
+      }
     },
   },
 };
@@ -710,6 +856,11 @@ export class PixelRealmScene {
     this.plate.width = W;
     this.plate.height = H;
     this.setRealm('hall');
+  }
+
+  /** The columns a tall screen keeps for this room, left to right. */
+  portraitWindows(): readonly (readonly [number, number])[] {
+    return REALMS[this.realm].portrait ?? DEFAULT_PORTRAIT;
   }
 
   get realmId(): PixelRealmId {

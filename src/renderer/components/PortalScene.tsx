@@ -58,7 +58,7 @@ export function PortalScene({ quality, reduceMotion }: PortalSceneProps) {
         >
             <div className={plate.plate} data-testid="portal-scene-plate">
                 {pixelArt ? (
-                    <PixelSceneCanvas realm={'tide'} still={still} testId="portal-scene-canvas" />
+                    <PixelSceneCanvas realm={'portal'} still={still} testId="portal-scene-canvas" />
                 ) : (
                     <SceneCanvas
                         compose={compose}

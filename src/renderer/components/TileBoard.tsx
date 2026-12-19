@@ -1,5 +1,6 @@
 import { COMPONENT_PROSE } from '../copy/componentProse';
 import { pixelBoardDpr } from '../pixel/pixelArtMode';
+import { PixelPalettePass } from '../pixel/PixelPalettePass';
 import { useAppStore } from '../store/useAppStore';
 import { startsWithCopyPrefix, tr } from '../../shared/i18n';
 import { boardDealKey } from '../../shared/board-layers-rules';
@@ -3333,6 +3334,7 @@ const TileBoard = forwardRef<TileBoardHandle, TileBoardProps>(function TileBoard
                                     shadows={false}
                                     camera={{ fov: 42, near: 0.1, far: 100, position: [0, 0, 10.5] }}
                                 >
+                                    {pixelArt ? <PixelPalettePass /> : null}
                                     <TileBoardScene
                                         allowGambitThirdFlip={allowGambitThirdFlip}
                                         zoneFlipCapacity={zoneFlipCapacity}
