@@ -5,13 +5,39 @@
 //! cover yet (a mutator, a relic, a trait it has not learnt) is refused with `Unsupported(feature)`: the port never
 //! guesses.
 
+pub mod authored_floors;
+pub mod board_build_rules;
+pub mod board_tile_generation_rules;
+pub mod descent_length_rules;
 pub mod flip;
+pub mod floor_curio_rules;
+pub mod floor_mutator_schedule;
+pub mod jsmath;
+pub mod miss_bank;
+pub mod next_floor_run_state_rules;
+pub mod next_floor_transition_rules;
+pub mod pair_curve;
+pub mod realm_rules;
 pub mod rng;
+pub mod run_creation_rules;
+pub mod run_signature_rules;
+pub mod scoring_rules;
+pub mod session_stats_rules;
+pub mod shifting_spotlight_rules;
 pub mod state;
 pub mod study;
+pub mod tile_suit_rules;
+pub mod tile_symbol_catalog;
+pub mod tile_trait_rules;
 
 use serde::Deserialize;
+pub use run_creation_rules::CreateRunOptions;
 pub use state::RunState;
+
+/// `createNewRun(bestScore, options)` for the options `CreateRunOptions` carries: a run from its seed.
+pub fn create_run(options: &CreateRunOptions) -> Step {
+    Ok(run_creation_rules::create_new_run(options)?)
+}
 
 /// What a step of play is: the soak's actions and the test hall's steps, in one vocabulary.
 #[derive(Clone, Debug, Deserialize)]
@@ -24,6 +50,8 @@ pub enum Action {
     },
     Resolve,
     Descend,
+    /// The test hall's `advance` step: `advanceToNextLevel` on a cleared floor.
+    Advance,
     Shuffle,
     Bomb {
         #[serde(rename = "tileId")]
@@ -68,7 +96,8 @@ pub fn apply(run: &RunState, action: &Action) -> Step {
         Action::Study => study::finish_memorize_phase(run),
         Action::Flip { tile_id } => flip::flip_tile(run, tile_id),
         Action::Resolve => Err(Refusal::Unsupported("action.resolve".into())),
-        Action::Descend => Err(Refusal::Unsupported("action.descend".into())),
+        // The soak's descend and the hall's advance are both `advanceToNextLevel`.
+        Action::Descend | Action::Advance => Ok(next_floor_transition_rules::advance_to_next_level(run)?),
         Action::Shuffle => Err(Refusal::Unsupported("action.shuffle".into())),
         Action::Bomb { .. } => Err(Refusal::Unsupported("action.bomb".into())),
         Action::Peek { .. } => Err(Refusal::Unsupported("action.peek".into())),

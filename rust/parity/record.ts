@@ -116,7 +116,9 @@ for (const player of players) {
             }
         });
         if (initial) {
-            actions += write(`soak-${player}-${seed}`, { kind: 'soak', seed, player, floors }, initial, steps);
+            // The createNewRun options soakRun passes this player (`run-soak.ts`), so md-parity can create the run itself.
+            const create = { runSeed: seed, waitOnMiss: SOAK_PLAYERS[player].waitOnMiss === true, runsFinished: seed % 12, depth: 0 };
+            actions += write(`soak-${player}-${seed}`, { kind: 'soak', seed, player, floors, create }, initial, steps);
             traces += 1;
         }
     }
