@@ -8,10 +8,9 @@
  */
 import {
   BAYER4,
-  nearestPixelColour,
+  PIXEL_COLOUR_NAMES,
   PIXEL_DREAD_TABLE,
   PIXEL_LADDER,
-  PIXEL_PALETTE,
   PIXEL_RGB,
   PIXEL_TINT_TABLE,
   PIXEL_TINTS,
@@ -21,7 +20,7 @@ import {
 import { SceneWeather } from './sceneWeather';
 
 /** How wide the dithered seam between two light rungs is, as a share of a rung. */
-const DITHER_SPREAD = 0.4;
+const DITHER_SPREAD = 0.14;
 export const PIXEL_SCENE_W = 320;
 export const PIXEL_SCENE_H = 180;
 const W = PIXEL_SCENE_W;
@@ -79,11 +78,18 @@ const DEFAULT_PORTRAIT: readonly (readonly [number, number])[] = [
   [272, 320],
 ];
 
-/** Drawing helpers bound to one 2D context, with a seeded random source for the static plates. */
+const COLOUR_INDEX: Readonly<Record<PixelColour, number>> = Object.fromEntries(
+  PIXEL_COLOUR_NAMES.map((name, i) => [name, i])
+) as Record<PixelColour, number>;
+
+/**
+ * Drawing helpers that write palette indices into a W x H buffer (no canvas calls): a room is drawn in the palette
+ * itself, so nothing has to be read back and matched to it afterwards.
+ */
 class Pen {
   private seed: number;
   constructor(
-    readonly g: CanvasRenderingContext2D,
+    readonly buf: Uint8Array,
     seed: number
   ) {
     this.seed = seed | 0;
@@ -97,41 +103,49 @@ class Pen {
   ri(a: number, b: number): number {
     return a + Math.floor(this.rnd() * (b - a + 1));
   }
+  /** One pixel, clipped. */
+  dot(ci: number, x: number, y: number): void {
+    if (x < 0 || y < 0 || x >= W || y >= H) return;
+    this.buf[y * W + x] = ci;
+  }
   R(c: PixelColour, x: number, y: number, w = 1, h = 1): void {
-    this.g.fillStyle = PIXEL_PALETTE[c];
-    this.g.fillRect(Math.round(x), Math.round(y), w, h);
+    const ci = COLOUR_INDEX[c];
+    const x0 = Math.max(0, Math.round(x));
+    const y0 = Math.max(0, Math.round(y));
+    const x1 = Math.min(W, Math.round(x) + Math.round(w));
+    const y1 = Math.min(H, Math.round(y) + Math.round(h));
+    for (let j = y0; j < y1; j++) this.buf.fill(ci, j * W + x0, j * W + Math.max(x0, x1));
   }
   dith(c: PixelColour, x: number, y: number, w: number, h: number, k: number): void {
-    this.g.fillStyle = PIXEL_PALETTE[c];
+    const ci = COLOUR_INDEX[c];
     for (let j = y; j < y + h; j++)
-      for (let i = x; i < x + w; i++) if (BAYER4[(j & 3) * 4 + (i & 3)] < k) this.g.fillRect(i, j, 1, 1);
+      for (let i = x; i < x + w; i++) if (BAYER4[(j & 3) * 4 + (i & 3)] < k) this.dot(ci, i, j);
   }
   ell(c: PixelColour, cx: number, cy: number, rx: number, ry: number, fill = false): void {
-    const g = this.g;
-    g.fillStyle = PIXEL_PALETTE[c];
+    const ci = COLOUR_INDEX[c];
     for (let y = -ry; y <= ry; y++) {
       const sx = Math.sqrt(Math.max(0, 1 - (y / ry) ** 2)) * rx;
-      if (fill) g.fillRect(Math.round(cx - sx), Math.round(cy + y), Math.round(sx * 2) + 1, 1);
+      if (fill) this.R(c, Math.round(cx - sx), Math.round(cy + y), Math.round(sx * 2) + 1, 1);
       else {
-        g.fillRect(Math.round(cx - sx), Math.round(cy + y), 1, 1);
-        g.fillRect(Math.round(cx + sx), Math.round(cy + y), 1, 1);
+        this.dot(ci, Math.round(cx - sx), Math.round(cy + y));
+        this.dot(ci, Math.round(cx + sx), Math.round(cy + y));
       }
     }
     if (!fill)
       for (let x = -rx; x <= rx; x++) {
         const sy = Math.sqrt(Math.max(0, 1 - (x / rx) ** 2)) * ry;
-        g.fillRect(Math.round(cx + x), Math.round(cy - sy), 1, 1);
-        g.fillRect(Math.round(cx + x), Math.round(cy + sy), 1, 1);
+        this.dot(ci, Math.round(cx + x), Math.round(cy - sy));
+        this.dot(ci, Math.round(cx + x), Math.round(cy + sy));
       }
   }
   floorPlane(top: number, a: PixelColour, b: PixelColour, line: PixelColour): void {
     for (let y = top; y < H; y++) this.R((y - top) / (H - top) < 0.5 ? a : b, 0, y, W, 1);
     this.dith(b, 0, top + (((H - top) / 2) | 0) - 6, W, 6, 6);
-    this.g.fillStyle = PIXEL_PALETTE[line];
+    const li = COLOUR_INDEX[line];
     for (let k = -8; k <= 8; k++) {
       const x0 = 160 + k * 12;
       const x1 = 160 + k * 60;
-      for (let y = top; y < H; y++) this.g.fillRect(Math.round(x0 + (x1 - x0) * ((y - top) / (H - top))), y, 1, 1);
+      for (let y = top; y < H; y++) this.dot(li, Math.round(x0 + (x1 - x0) * ((y - top) / (H - top))), y);
     }
     for (let y = top + 3, s = 3; y < H; y += s, s += 2) this.R(line, 0, y, W, 1);
   }
@@ -830,11 +844,16 @@ export class PixelRealmScene {
   readonly canvas: HTMLCanvasElement;
   readonly pen: Pen;
   private readonly g: CanvasRenderingContext2D;
-  private readonly plate: HTMLCanvasElement;
+  /** The room's still picture and the frame being drawn, as palette indices. */
+  private readonly plate = new Uint8Array(W * H);
+  private readonly frameBuf = new Uint8Array(W * H);
+  private readonly image: ImageData;
+  private readonly out: Uint32Array;
+  /** Each palette colour as a canvas pixel word. */
+  private readonly words = new Uint32Array(PIXEL_RGB.map(([r, g, b]) => (255 << 24) | (b << 16) | (g << 8) | r));
   private readonly light = new Float32Array(W * H);
   private readonly tintW = new Float32Array(W * H);
   private readonly tintId = new Int8Array(W * H);
-  private readonly index = new Map<number, number>(PIXEL_RGB.map((c, i) => [(c[0] << 16) | (c[1] << 8) | c[2], i]));
   private parts: Particle[] = [];
   /** The weather as matter, cell by cell (`sceneWeather.ts`). */
   readonly weather = new SceneWeather(W, H);
@@ -850,14 +869,13 @@ export class PixelRealmScene {
     this.canvas = doc.createElement('canvas');
     this.canvas.width = W;
     this.canvas.height = H;
-    const g = this.canvas.getContext('2d', { willReadFrequently: true });
+    const g = this.canvas.getContext('2d');
     if (!g) throw new Error('pixel scene: no 2d context');
     this.g = g;
     g.imageSmoothingEnabled = false;
-    this.pen = new Pen(g, 1);
-    this.plate = doc.createElement('canvas');
-    this.plate.width = W;
-    this.plate.height = H;
+    this.image = g.createImageData(W, H);
+    this.out = new Uint32Array(this.image.data.buffer);
+    this.pen = new Pen(this.frameBuf, 1);
     this.setRealm('hall');
   }
 
@@ -872,11 +890,8 @@ export class PixelRealmScene {
 
   setRealm(id: PixelRealmId): void {
     this.realm = id;
-    const pg = this.plate.getContext('2d');
-    if (!pg) return;
-    pg.imageSmoothingEnabled = false;
-    const pen = new Pen(pg, PIXEL_REALM_IDS.indexOf(id) * 977 + 3);
-    pg.clearRect(0, 0, W, H);
+    const pen = new Pen(this.plate, PIXEL_REALM_IDS.indexOf(id) * 977 + 3);
+    this.plate.fill(0);
     REALMS[id].bg(pen);
     this.parts = [];
     this.weather.clear();
@@ -914,11 +929,12 @@ export class PixelRealmScene {
     const x1 = Math.min(W - 1, (x + r) | 0);
     const y0 = Math.max(0, (y - r) | 0);
     const y1 = Math.min(H - 1, (y + r) | 0);
+    const inv = 1 / (r * r);
     for (let j = y0; j <= y1; j++)
       for (let i = x0; i <= x1; i++) {
-        const d = Math.hypot(i - x, j - y) / r;
-        if (d >= 1) continue;
-        const v = k * (1 - d * d);
+        const d2 = ((i - x) * (i - x) + (j - y) * (j - y)) * inv;
+        if (d2 >= 1) continue;
+        const v = k * (1 - d2);
         const q = j * W + i;
         this.light[q] += v;
         if (ti >= 0 && v > this.tintW[q] * 0.6) {
@@ -988,16 +1004,18 @@ export class PixelRealmScene {
     const { lighting, weather, motion } = this.options;
     if (motion) this.clock += Math.min(0.05, dt);
     const t = this.clock;
-    const g = this.g;
     const p = this.pen;
     const realm = REALMS[this.realm];
     this.light.fill(0);
     this.tintW.fill(0);
-    g.drawImage(this.plate, 0, 0);
+    const buf = this.frameBuf;
+    buf.set(this.plate);
     if (this.realm === 'ember' && motion)
       for (let y = 0; y < 110; y++) {
+        // The heat shimmer: a row of the wall slips a pixel sideways.
         const o = Math.round(Math.sin(y * 0.5 + t * 7) * 0.6);
-        if (o) g.drawImage(this.plate, 0, y, W, 1, o, y, W, 1);
+        if (o > 0) buf.copyWithin(y * W + o, y * W, y * W + W - o);
+        else if (o < 0) buf.copyWithin(y * W, y * W - o, y * W + W);
       }
     realm.back(this, t);
     this.lamp(160, 94, 110, 1.3);
@@ -1092,35 +1110,29 @@ export class PixelRealmScene {
 
   /** Light every pixel by stepping its palette ladder, dithered; tinted lights recolour; dread remaps. */
   private shade(amb: number, lighting: boolean): void {
-    const img = this.g.getImageData(0, 0, W, H);
-    const d = img.data;
+    const buf = this.frameBuf;
+    const out = this.out;
+    const words = this.words;
+    const light = this.light;
+    const tintW = this.tintW;
     const flash = this.flashLevel;
     const dreadCut = this.dread;
-    for (let y = 0, o = 0; y < H; y++)
-      for (let x = 0; x < W; x++, o += 4) {
-        const key = (d[o] << 16) | (d[o + 1] << 8) | d[o + 2];
-        let ix = this.index.get(key);
-        if (ix === undefined) {
-          ix = nearestPixelColour([d[o], d[o + 1], d[o + 2]]);
-          this.index.set(key, ix);
-        }
-        const q = y * W + x;
+    for (let y = 0, q = 0; y < H; y++)
+      for (let x = 0; x < W; x++, q++) {
+        const ix = buf[q];
         // Dither only near a rung's edge: clean bands of light with a seam of checker between them, as hand pixel art does.
         const b = 0.5 + ((BAYER4[(y & 3) * 4 + (x & 3)] + 0.5) / 16 - 0.5) * DITHER_SPREAD;
         let rung = 3;
         if (lighting) {
-          rung = Math.max(0, Math.min(4, Math.floor(amb + Math.min(3.2, this.light[q]) + 3 + b)));
-          if (rung > 3 && flash < 0.5 && this.light[q] < 2.8) rung = 3;
+          const l = light[q];
+          rung = Math.max(0, Math.min(4, Math.floor(amb + (l < 3.2 ? l : 3.2) + 3 + b)));
+          if (rung > 3 && flash < 0.5 && l < 2.8) rung = 3;
         }
         let c = PIXEL_LADDER[ix][rung];
-        if (lighting && this.tintW[q] > 0 && b < Math.min(0.85, this.tintW[q] * 0.55))
-          c = PIXEL_TINT_TABLE[this.tintId[q]][c];
+        if (lighting && tintW[q] > 0 && b < Math.min(0.85, tintW[q] * 0.55)) c = PIXEL_TINT_TABLE[this.tintId[q]][c];
         if (dreadCut > 0 && b < dreadCut) c = PIXEL_DREAD_TABLE[c];
-        const rgb = PIXEL_RGB[c];
-        d[o] = rgb[0];
-        d[o + 1] = rgb[1];
-        d[o + 2] = rgb[2];
+        out[q] = words[c];
       }
-    this.g.putImageData(img, 0, 0);
+    this.g.putImageData(this.image, 0, 0);
   }
 }

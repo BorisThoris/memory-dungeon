@@ -1,6 +1,4 @@
 import { COMPONENT_PROSE } from '../copy/componentProse';
-import { pixelBoardDpr } from '../pixel/pixelArtMode';
-import { PixelPalettePass } from '../pixel/PixelPalettePass';
 import { PixelPowderLayer } from '../pixel/PixelPowderLayer';
 import { useAppStore } from '../store/useAppStore';
 import { startsWithCopyPrefix, tr } from '../../shared/i18n';
@@ -2191,7 +2189,8 @@ const TileBoard = forwardRef<TileBoardHandle, TileBoardProps>(function TileBoard
     // Pixel art draws the board at about 420 pixels across and lets the browser scale it up nearest-neighbour
     // (`html.pixel-art` in global.css), so the cards, their flips and every effect on them come out as pixels.
     const pixelArt = useAppStore((state) => state.settings.pixelArt === true);
-    const dpr = pixelArt ? pixelBoardDpr(width) : paintedDpr;
+    // Pixel art renders the board at full resolution: the cards are drawn as pixel art, nothing is filtered after.
+    const dpr = paintedDpr;
     const resolvedBoardAa = adaptive.resolvedAa;
     const canvasContext = getTileBoardCanvasContextConfig(resolvedBoardAa, webglCanvasRemountKey);
     /** Avoid forcing discrete/high-power GPU contexts unless the player explicitly chose high quality. */
@@ -3324,7 +3323,7 @@ const TileBoard = forwardRef<TileBoardHandle, TileBoardProps>(function TileBoard
                                     key={`${canvasContext.key}${pixelArt ? ':pixel' : ''}`}
                                     gl={{
                                         alpha: true,
-                                        antialias: pixelArt ? false : canvasContext.antialias,
+                                        antialias: canvasContext.antialias,
                                         powerPreference: glPowerPreference,
                                         premultipliedAlpha: false
                                     }}
@@ -3335,7 +3334,6 @@ const TileBoard = forwardRef<TileBoardHandle, TileBoardProps>(function TileBoard
                                     shadows={false}
                                     camera={{ fov: 42, near: 0.1, far: 100, position: [0, 0, 10.5] }}
                                 >
-                                    {pixelArt ? <PixelPalettePass /> : null}
                                     <TileBoardScene
                                         allowGambitThirdFlip={allowGambitThirdFlip}
                                         zoneFlipCapacity={zoneFlipCapacity}

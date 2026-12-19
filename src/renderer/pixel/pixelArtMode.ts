@@ -25,7 +25,9 @@ export function onPixelArtChange(listener: (on: boolean) => void): () => void {
   return () => listeners.delete(listener);
 }
 
-/** The board's pixel ratio in pixel art: about 420 render pixels across the board, never above 1. */
-export const PIXEL_BOARD_RENDER_WIDTH = 420;
-export const pixelBoardDpr = (boardCssWidth: number): number =>
-  Math.min(1, Math.max(0.12, PIXEL_BOARD_RENDER_WIDTH / Math.max(1, boardCssWidth)));
+/**
+ * The size of one art pixel in CSS pixels on a desktop-sized screen: the backdrop's 320 columns across a 1600 px
+ * window, and the cell of the falling-sand layer, so matter and room share one grain. Smaller screens scale it down.
+ */
+export const PIXEL_GRAIN_CSS = 5;
+export const pixelGrain = (cssWidth: number): number => Math.max(2, Math.min(PIXEL_GRAIN_CSS, cssWidth / 320));

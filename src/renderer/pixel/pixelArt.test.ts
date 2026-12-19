@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { isPixelArtActive, onPixelArtChange, pixelBoardDpr, setPixelArtActive } from './pixelArtMode';
+import { isPixelArtActive, onPixelArtChange, pixelGrain, setPixelArtActive } from './pixelArtMode';
 import { PIXEL_FACE_COUNT, pixelFaceIndexForUrl, pixelFaceSpec, registerPixelFaceUrls } from './pixelCards';
 import { PIXEL_ICON_ORDER, PIXEL_ICONS } from './pixelIcons';
 import { PIXEL_PALETTE } from './pixelPalette';
@@ -35,10 +35,10 @@ describe('pixel art', () => {
     expect(Object.keys(PIXEL_PALETTE)).toHaveLength(32);
   });
 
-  it('renders the board at about 420 pixels across, never above the CSS size', () => {
-    expect(pixelBoardDpr(1680)).toBeCloseTo(0.25);
-    expect(pixelBoardDpr(300)).toBe(1);
-    expect(pixelBoardDpr(100_000)).toBeGreaterThan(0);
+  it('keeps one art-pixel grain: 5 CSS px on a desktop window, finer on a phone', () => {
+    expect(pixelGrain(1600)).toBe(5);
+    expect(pixelGrain(390)).toBe(2);
+    expect(pixelGrain(4000)).toBe(5);
   });
 
   it('marks the document and tells listeners once per change', () => {

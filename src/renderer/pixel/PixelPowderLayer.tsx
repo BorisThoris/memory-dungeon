@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { computeIllustrationPixelRect } from '../cardFace/cardIllustrationRect';
-import { pixelBoardDpr } from './pixelArtMode';
+import { pixelGrain } from './pixelArtMode';
 import { paintPixelCardFront, paintPixelFaceIllustration } from './pixelCards';
 import { nearestPixelColour } from './pixelPalette';
 import { powderFateOf, subscribePowder, type PowderEvent } from './powderBus';
@@ -28,7 +28,7 @@ export function PixelPowderLayer() {
 
     const resize = (): void => {
       const rect = canvas.getBoundingClientRect();
-      const ratio = pixelBoardDpr(rect.width);
+      const ratio = 1 / pixelGrain(window.innerWidth);
       const w = Math.max(1, Math.round(rect.width * ratio));
       const h = Math.max(1, Math.round(rect.height * ratio));
       if (w === sim.width && h === sim.height) return;
