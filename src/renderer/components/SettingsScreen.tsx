@@ -601,6 +601,12 @@ const SettingsScreen = ({ presentation = 'page' }: SettingsScreenProps) => {
                                                 />
                                                 <div className={styles.toggleStack}>
                                                     <ToggleRow
+                                                        checked={draft.pixelArt === true}
+                                                        hint={SETTINGS_HINTS.pixelArt}
+                                                        label={tr.s("Pixel art")}
+                                                        onChange={(next) => patchSettings('pixelArt', next)}
+                                                    />
+                                                    <ToggleRow
                                                         checked={draft.boardBloomEnabled}
                                                         disabled={draft.graphicsQuality === 'low'}
                                                         hint={SETTINGS_HINTS.boardBloomEnabled}

@@ -1,6 +1,8 @@
 import { useCallback, useRef, type ReactElement } from 'react';
+import { isPixelArtActive, onPixelArtChange } from '../pixel/pixelArtMode';
+import { paintPixelCardBack } from '../pixel/pixelCards';
 import { useFrame } from '@react-three/fiber';
-import { AdditiveBlending, CanvasTexture, DoubleSide, LinearFilter, LinearMipmapLinearFilter, Mesh, MeshBasicMaterial, PlaneGeometry, Scene, SRGBColorSpace } from 'three';
+import { AdditiveBlending, CanvasTexture, DoubleSide, LinearFilter, LinearMipmapLinearFilter, NearestFilter, Mesh, MeshBasicMaterial, PlaneGeometry, Scene, SRGBColorSpace } from 'three';
 import type { TileSuit } from '../../shared/contracts';
 import { getTileSuit, TILE_SUITS } from '../../shared/tile-suit-rules';
 import { noopMeshRaycast } from './tileBoardPick';
@@ -122,17 +124,21 @@ export const elementTexture = (suit: TileSuit, empowered: boolean): CanvasTextur
     const canvas = document.createElement('canvas');
     canvas.width = W;
     canvas.height = H;
-    if (empowered) paintEmpowered(canvas, suit);
+    const pixel = isPixelArtActive();
+    const pixelContext = pixel ? canvas.getContext('2d') : null;
+    if (pixelContext) paintPixelCardBack(pixelContext, canvas, suit, empowered);
+    else if (empowered) paintEmpowered(canvas, suit);
     else paintElement(canvas, suit);
     const texture = new CanvasTexture(canvas);
-    if (!empowered && !getElementBackPlateImage(suit)) {
+    if (!pixel && !empowered && !getElementBackPlateImage(suit)) {
         flatBacks.set(suit, texture);
         plateWatch ??= subscribeTextureImageUpdates(repaintFlatBacks);
     }
     texture.colorSpace = SRGBColorSpace;
     // Mipmapped: a tilted or distant card shrinks this, and without mips it shimmers.
-    texture.minFilter = LinearMipmapLinearFilter;
-    texture.magFilter = LinearFilter;
+    texture.minFilter = pixel ? NearestFilter : LinearMipmapLinearFilter;
+    texture.magFilter = pixel ? NearestFilter : LinearFilter;
+    texture.generateMipmaps = !pixel;
     textureCache.set(key, texture);
     return texture;
 };
@@ -237,3 +243,10 @@ export const ElementCardBack = ({
         {empowered ? <EmpoweredGlow reduceMotion={reduceMotion} suit={suit} /> : null}
     </group>;
 };
+
+// The element backs are drawn again in the other style when Pixel art is switched.
+onPixelArtChange(() => {
+    for (const texture of textureCache.values()) texture.dispose();
+    textureCache.clear();
+    flatBacks.clear();
+});

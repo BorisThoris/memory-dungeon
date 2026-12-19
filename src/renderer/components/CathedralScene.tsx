@@ -1,6 +1,8 @@
 import { useCallback, useRef } from 'react';
 import type { GraphicsQualityPreset } from '../../shared/contracts';
 import { SCENE_SPRITES } from '../assets/ui/sprites';
+import { PixelSceneCanvas } from '../pixel/PixelSceneCanvas';
+import { useAppStore } from '../store/useAppStore';
 import { useSceneEffectTier } from '../hooks/useSceneEffectTier';
 import { useSceneLook } from '../hooks/useSceneLook';
 import { composeCathedralScene } from './cathedralSceneFrame';
@@ -59,6 +61,7 @@ export function CathedralScene({ heat = null, mood = 'menu', quality, reduceMoti
     const lookRef = useRef({ x: 0, y: 0 });
     const tier = useSceneEffectTier(quality, reduceMotion);
     const still = tier === 'still';
+    const pixelArt = useAppStore((state) => state.settings.pixelArt === true);
     const alive = tier === 'full';
     const candles = SCENE_SPRITES.cathedralCandles;
     useSceneLook(sceneRef, alive, lookRef);
@@ -81,15 +84,19 @@ export function CathedralScene({ heat = null, mood = 'menu', quality, reduceMoti
             style={{ '--scene-plate-aspect': `${candles.plate[0]} / ${candles.plate[1]}` } as React.CSSProperties}
         >
             <div className={plate.plate} data-testid="cathedral-scene-plate">
-                <SceneCanvas
-                    compose={compose}
-                    fps={alive ? SCENE_FPS_FULL : SCENE_FPS_LEAN}
-                    maxScale={tier === 'lean' ? 1 : SCENE_CANVAS_MAX_SCALE}
-                    lookRef={lookRef}
-                    plate={candles.plate}
-                    still={still}
-                    testId="cathedral-scene-canvas"
-                />
+                {pixelArt ? (
+                    <PixelSceneCanvas realm={'hall'} still={still} testId="cathedral-scene-canvas" />
+                ) : (
+                    <SceneCanvas
+                        compose={compose}
+                        fps={alive ? SCENE_FPS_FULL : SCENE_FPS_LEAN}
+                        maxScale={tier === 'lean' ? 1 : SCENE_CANVAS_MAX_SCALE}
+                        lookRef={lookRef}
+                        plate={candles.plate}
+                        still={still}
+                        testId="cathedral-scene-canvas"
+                    />
+                )}
             </div>
         </div>
     );

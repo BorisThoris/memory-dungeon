@@ -3,6 +3,8 @@ import type { GraphicsQualityPreset } from '../../shared/contracts';
 import type { ChainTier } from '../../shared/chain-tier-rules';
 import type { ComboHeatStage } from '../../shared/combo-heat-rules';
 import { SCENE_SPRITES } from '../assets/ui/sprites';
+import { PixelSceneCanvas } from '../pixel/PixelSceneCanvas';
+import { useAppStore } from '../store/useAppStore';
 import { useSceneEffectTier } from '../hooks/useSceneEffectTier';
 import { useSceneLook } from '../hooks/useSceneLook';
 import { ElementSceneLayers } from './ElementSceneLayers';
@@ -176,6 +178,11 @@ export function GameplayScene({
     const spewing = useBeat(mood?.spewKey ?? null, 1100);
     const realmStruck = useBeat(mood?.realmEventKey ?? null, 900);
     const effectTier = useSceneEffectTier(quality, reduceMotion);
+    const pixelArt = useAppStore((state) => state.settings.pixelArt === true);
+    const pixelBeats = useMemo(
+        () => ({ hitKey: mood?.hitKey, missKey: mood?.missKey, freezeKey: mood?.freezeKey, realmEventKey: mood?.realmEventKey, feverKey, pulseKey, cleared }),
+        [mood?.hitKey, mood?.missKey, mood?.freezeKey, mood?.realmEventKey, feverKey, pulseKey, cleared]
+    );
     const still = effectTier === 'still';
     const alive = effectTier === 'full';
     const flames = SCENE_SPRITES.gameplayFlames;
@@ -249,16 +256,26 @@ export function GameplayScene({
             }
         >
             <div className={`${plate.plate} ${styles.plate}`} data-testid="gameplay-scene-plate">
-                <SceneCanvas
-                    compose={compose}
-                    fps={alive ? SCENE_FPS_FULL : SCENE_FPS_LEAN}
-                    maxScale={gameplaySceneMaxScale(effectTier, quality)}
-                    lookRef={lookRef}
-                    plate={flames.plate}
-                    prime={primeSrcs}
-                    still={still}
-                    testId="gameplay-scene-canvas"
-                />
+                {pixelArt ? (
+                    <PixelSceneCanvas
+                        beats={pixelBeats}
+                        dread={mood?.plate === 'void' ? 1 : mood?.peril ? 0.25 : 0}
+                        realm={mood?.realmRoom ?? 'hall'}
+                        still={still}
+                        testId="gameplay-scene-canvas"
+                    />
+                ) : (
+                    <SceneCanvas
+                        compose={compose}
+                        fps={alive ? SCENE_FPS_FULL : SCENE_FPS_LEAN}
+                        maxScale={gameplaySceneMaxScale(effectTier, quality)}
+                        lookRef={lookRef}
+                        plate={flames.plate}
+                        prime={primeSrcs}
+                        still={still}
+                        testId="gameplay-scene-canvas"
+                    />
+                )}
                 {/* What chemistry is in the room, for the tests and anything that reads the room; the canvas paints it. */}
                 {mood?.elements ? <ElementSceneLayers scene={mood.elements} still={still} alive={alive} plate={mood.plate} /> : null}
                 {/* The black hole: the room collapses into it once, on the miss that opened it. */}

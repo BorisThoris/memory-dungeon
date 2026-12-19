@@ -490,6 +490,11 @@ export interface Settings {
      */
     highContrast?: boolean;
     /**
+     * Pixel art (2026-12-19): every realm, the menus' halls, the cards and the board drawn as pixel art in
+     * one palette (`src/renderer/pixel/`), with the weather and light live. Missing reads as off.
+     */
+    pixelArt?: boolean;
+    /**
      * Phone taps and controller rumble (2026-11-17); missing reads as on. Reduce Motion still stops
      * them outright; this lets a player keep the motion and drop the buzz.
      */

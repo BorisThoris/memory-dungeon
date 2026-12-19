@@ -1,4 +1,6 @@
 import { COMPONENT_PROSE } from '../copy/componentProse';
+import { pixelBoardDpr } from '../pixel/pixelArtMode';
+import { useAppStore } from '../store/useAppStore';
 import { startsWithCopyPrefix, tr } from '../../shared/i18n';
 import { boardDealKey } from '../../shared/board-layers-rules';
 import { boardFitFrame, boardGridWorldSize } from './tileBoardResponsiveLayout';
@@ -2182,8 +2184,12 @@ const TileBoard = forwardRef<TileBoardHandle, TileBoardProps>(function TileBoard
         savedGraphicsQuality: graphicsQuality ?? 'medium'
     });
     /** Cap DPR for GPU cost (PERF-001 + internal adaptive motion tier). */
-    const dpr = getRenderPixelRatio(width, height, deviceDpr, adaptive.dprCap,
+    const paintedDpr = getRenderPixelRatio(width, height, deviceDpr, adaptive.dprCap,
         graphicsQuality === 'high' ? 3840 * 2160 : graphicsQuality === 'low' ? 1920 * 1080 : 2560 * 1440);
+    // Pixel art draws the board at about 420 pixels across and lets the browser scale it up nearest-neighbour
+    // (`html.pixel-art` in global.css), so the cards, their flips and every effect on them come out as pixels.
+    const pixelArt = useAppStore((state) => state.settings.pixelArt === true);
+    const dpr = pixelArt ? pixelBoardDpr(width) : paintedDpr;
     const resolvedBoardAa = adaptive.resolvedAa;
     const canvasContext = getTileBoardCanvasContextConfig(resolvedBoardAa, webglCanvasRemountKey);
     /** Avoid forcing discrete/high-power GPU contexts unless the player explicitly chose high quality. */
@@ -3313,10 +3319,10 @@ const TileBoard = forwardRef<TileBoardHandle, TileBoardProps>(function TileBoard
                                     aria-hidden
                                     className={styles.canvas}
                                     dpr={dpr}
-                                    key={canvasContext.key}
+                                    key={`${canvasContext.key}${pixelArt ? ':pixel' : ''}`}
                                     gl={{
                                         alpha: true,
-                                        antialias: canvasContext.antialias,
+                                        antialias: pixelArt ? false : canvasContext.antialias,
                                         powerPreference: glPowerPreference,
                                         premultipliedAlpha: false
                                     }}

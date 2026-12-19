@@ -1,6 +1,8 @@
 import { useCallback, useRef, type CSSProperties } from 'react';
 import type { GraphicsQualityPreset } from '../../shared/contracts';
 import { SCENE_SPRITES } from '../assets/ui/sprites';
+import { PixelSceneCanvas } from '../pixel/PixelSceneCanvas';
+import { useAppStore } from '../store/useAppStore';
 import { useSceneEffectTier } from '../hooks/useSceneEffectTier';
 import { useSceneLook } from '../hooks/useSceneLook';
 import { composePortalScene } from './portalSceneFrame';
@@ -35,6 +37,7 @@ export function PortalScene({ quality, reduceMotion }: PortalSceneProps) {
     const lookRef = useRef({ x: 0, y: 0 });
     const tier = useSceneEffectTier(quality, reduceMotion);
     const still = tier === 'still';
+    const pixelArt = useAppStore((state) => state.settings.pixelArt === true);
     const alive = tier === 'full';
     const set = SCENE_SPRITES.portalVortex;
     useSceneLook(sceneRef, alive, lookRef);
@@ -54,15 +57,19 @@ export function PortalScene({ quality, reduceMotion }: PortalSceneProps) {
             style={{ '--scene-plate-aspect': `${set.plate[0]} / ${set.plate[1]}` } as CSSProperties}
         >
             <div className={plate.plate} data-testid="portal-scene-plate">
-                <SceneCanvas
-                    compose={compose}
-                    fps={alive ? SCENE_FPS_FULL : SCENE_FPS_LEAN}
-                    maxScale={tier === 'lean' ? 1 : SCENE_CANVAS_MAX_SCALE}
-                    lookRef={lookRef}
-                    plate={set.plate}
-                    still={still}
-                    testId="portal-scene-canvas"
-                />
+                {pixelArt ? (
+                    <PixelSceneCanvas realm={'tide'} still={still} testId="portal-scene-canvas" />
+                ) : (
+                    <SceneCanvas
+                        compose={compose}
+                        fps={alive ? SCENE_FPS_FULL : SCENE_FPS_LEAN}
+                        maxScale={tier === 'lean' ? 1 : SCENE_CANVAS_MAX_SCALE}
+                        lookRef={lookRef}
+                        plate={set.plate}
+                        still={still}
+                        testId="portal-scene-canvas"
+                    />
+                )}
             </div>
         </div>
     );

@@ -2019,3 +2019,25 @@
 
 /* A paid rent reads as done. */
 .milestone[data-rent-paid='true'] .milestoneFraction { color: #b8e6b0; }
+
+/* Pixel art (`html.pixel-art`): the run bar's labels, numbers and tool names in the pixel face; the run line stays in Lora. */
+:global(html.pixel-art) .scoreLabel,
+:global(html.pixel-art) .scoreValue,
+:global(html.pixel-art) .rungLabel,
+:global(html.pixel-art) .rungMultiplier,
+:global(html.pixel-art) .rungValue,
+:global(html.pixel-art) .comboLabel,
+:global(html.pixel-art) .toolLabel,
+:global(html.pixel-art) .personalBest,
+:global(html.pixel-art) .goldLabel,
+:global(html.pixel-art) .floorWord,
+:global(html.pixel-art) .lifeCount,
+:global(html.pixel-art) .lifeLabel,
+:global(html.pixel-art) .dreadTier,
+:global(html.pixel-art) .milestoneName,
+:global(html.pixel-art) .milestoneFraction {
+    font-family: var(--pixel-font);
+    font-weight: 400;
+    font-style: normal;
+    letter-spacing: 0.04em;
+}

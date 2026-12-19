@@ -3,11 +3,15 @@ import {
     ClampToEdgeWrapping,
     LinearFilter,
     LinearMipmapLinearFilter,
+    NearestFilter,
     NoColorSpace,
     RepeatWrapping,
     SRGBColorSpace,
     Texture
 } from 'three';
+import { isPixelArtActive, onPixelArtChange } from '../pixel/pixelArtMode';
+import { paintPixelCardBack, paintPixelCardFront, paintPixelFaceIllustration, pixelFaceIndexForUrl, registerPixelFaceUrls } from '../pixel/pixelCards';
+import { ALL_FACE_PANEL_URLS_ORDERED } from '../cardFace/facePanelRasterUrls';
 import type { GraphicsQualityPreset, SaveData, Tile, TileSuit } from '../../shared/contracts';
 import { getEquippedCardBackId } from '../../shared/cosmetics';
 import { elementTexture } from './ElementCardBack';
@@ -126,12 +130,24 @@ let lastOverlayTextureQuality: GraphicsQualityPreset | null = null;
  * 0.9 s in a flip at 65 pairs (spikes/perf-study/uploadTrace.mjs, 2026-12-17).
  */
 const applyCanvasTileTextureSampling = (texture: CanvasTexture | Texture, quality: GraphicsQualityPreset): void => {
+    if (isPixelArtActive()) {
+        if (texture.minFilter !== NearestFilter || texture.magFilter !== NearestFilter || texture.generateMipmaps) applyPixelSampling(texture);
+        return;
+    }
     const generateMipmaps = quality !== 'low';
     const minFilter = generateMipmaps ? LinearMipmapLinearFilter : LinearFilter;
     if (texture.generateMipmaps === generateMipmaps && texture.minFilter === minFilter && texture.magFilter === LinearFilter) return;
     texture.generateMipmaps = generateMipmaps;
     texture.minFilter = minFilter;
     texture.magFilter = LinearFilter;
+    texture.needsUpdate = true;
+};
+
+/** Pixel art samples every card texture nearest-neighbour with no mips, so its pixels stay square on the board. */
+const applyPixelSampling = (texture: CanvasTexture | Texture): void => {
+    texture.generateMipmaps = false;
+    texture.minFilter = NearestFilter;
+    texture.magFilter = NearestFilter;
     texture.needsUpdate = true;
 };
 
@@ -1363,6 +1379,12 @@ const drawCardFrontArtwork = (
     const outerGrain = tier === 'full' ? 52 : tier === 'standard' ? 28 : 0;
 
     context.clearRect(0, 0, width, height);
+    if (isPixelArtActive()) {
+        const rect = computeIllustrationPixelRect(width, height);
+        const url = resolveCardIllustrationUrl(tile, CARD_ILLUSTRATION_REGISTRY);
+        paintPixelFaceIllustration(context, pixelFaceIndexForUrl(url ?? tile.pairKey), rect.x, rect.y, rect.width, rect.height);
+        return;
+    }
     if (outerGrain > 0) {
         drawNoise(context, width, height, outerGrain, `rgba(${c.grainRgb},${c.grainAlpha * 0.65})`, rng);
     }
@@ -1528,6 +1550,10 @@ const drawFace = (
     layer: TileLayer
 ): void => {
     const normalizedLayer = normalizeLayer(layer);
+    if (isPixelArtActive() && normalizedLayer === 'panel') {
+        paintPixelCardBack(context, canvas);
+        return;
+    }
     const palette = getPalette(variant, normalizedLayer);
     const seed = hashString(buildKey(tile, face, variant, layer));
     const rng = createRng(seed);
@@ -1861,6 +1887,10 @@ export const getCardFaceStaticTexture = (): CanvasTexture | null =>
     createTexture(
         `static-card-face:${TILE_RENDER_PROFILE_CACHE_SALT}:${TILE_TEXTURE_VERSION}`,
         (context, canvas) => {
+            if (isPixelArtActive()) {
+                paintPixelCardFront(context, canvas);
+                return;
+            }
             const rendered = drawCardRasterFullBleed(context, canvas, 'cardFace', 1);
 
             if (!rendered) {
@@ -1935,4 +1965,17 @@ export const getIllustrationPipelineDebugState = (): {
     illustrationBitmap: getProceduralIllustrationBitmapCacheDebugState(),
     overlayPrewarm: getOverlayPrewarmDebugState(),
     overlayTexture: getOverlayTextureCacheDebugState()
+});
+
+// The 80 painted face panels map one to one onto the 80 pixel faces, so no two pairs ever share a face.
+registerPixelFaceUrls(ALL_FACE_PANEL_URLS_ORDERED);
+
+// A change of style drops every card texture built for the other one; the board redraws from the listeners.
+onPixelArtChange(() => {
+    disposeAllCachedTextures();
+    for (const [id, texture] of rasterTextureCache) {
+        texture.dispose();
+        rasterTextureCache.delete(id);
+    }
+    emitTextureImageUpdate();
 });

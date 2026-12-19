@@ -1,4 +1,5 @@
 import { tr } from '../shared/i18n';
+import { setPixelArtActive } from './pixel/pixelArtMode';
 import { lazy, Suspense, useCallback, useEffect, useRef, useState, type MouseEvent } from 'react';
 import { createPortal } from 'react-dom';
 import { useShallow } from 'zustand/react/shallow';
@@ -180,6 +181,8 @@ const App = () => {
     );
     // Dialogs portal to `document.body`, outside the app root's inline theme: High Contrast goes on `<html>` too.
     useEffect(() => applyHighContrastToDocument(highContrast), [highContrast]);
+    // Pixel art: the class on <html> and the flag the card textures read, set before anything below renders.
+    setPixelArtActive(settings.pixelArt === true);
     const largerText = settings.largerText === true;
     useEffect(() => applyLargerTextToDocument(largerText), [largerText]);
     // Phone taps and controller rumble read this switch directly (vibrationSwitch.ts).

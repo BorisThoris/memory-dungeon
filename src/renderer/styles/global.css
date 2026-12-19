@@ -270,3 +270,37 @@ html[data-gamepad-active='true'] [tabindex]:focus {
     outline: none;
     box-shadow: var(--theme-focus-ring, 0 0 0 2px var(--theme-focus, #f1d4a0));
 }
+
+/*
+ * Pixel art (Settings > Video > Graphics, 2026-12-19). `pixel-art` on <html> (`pixel/pixelArtMode.ts`):
+ * headings and display type in Silkscreen, every raster scaled nearest-neighbour so its pixels stay square.
+ * The board's canvas renders at pixel resolution (`pixelBoardDpr`) and is scaled the same way.
+ */
+@font-face {
+    font-family: 'Silkscreen';
+    font-style: normal;
+    font-weight: 400;
+    font-display: block;
+    src: url('../assets/fonts/silkscreen/silkscreen-regular.ttf') format('truetype');
+}
+
+html.pixel-art,
+html.pixel-art * {
+    --pixel-font: 'Silkscreen', 'Courier New', monospace;
+    --margin-heading-font: 'Silkscreen', 'Courier New', monospace !important;
+    --theme-display-font: 'Silkscreen', 'Courier New', monospace !important;
+    --ui-font-display-family: 'Silkscreen', 'Courier New', monospace !important;
+}
+
+html.pixel-art img,
+html.pixel-art canvas {
+    image-rendering: crisp-edges;
+    image-rendering: pixelated;
+}
+
+html.pixel-art h1,
+html.pixel-art h2,
+html.pixel-art h3 {
+    font-weight: 400;
+    letter-spacing: 0.02em;
+}

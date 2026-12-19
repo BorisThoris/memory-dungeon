@@ -202,6 +202,13 @@ const SAVE_FIELD_POLICIES: readonly SaveFieldPolicy[] = [
         recoveryPolicy: 'A missing or invalid seen-card mark toggle falls back to off, the unassisted default.'
     },
     {
+        field: 'settings.pixelArt',
+        scope: 'persisted_save',
+        owner: 'Settings',
+        migrationRequiredWhenChanged: true,
+        recoveryPolicy: 'A missing or invalid pixel art toggle falls back to off, the painted look.'
+    },
+    {
         field: 'relicBans',
         scope: 'persisted_save',
         owner: 'SaveData',
