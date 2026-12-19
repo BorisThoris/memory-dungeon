@@ -30,6 +30,8 @@ export function spriteProblems(sprite: PixelSprite): string[] {
 
 /** Paints a sprite into a canvas of its own size. */
 export function paintSprite(canvas: HTMLCanvasElement, sprite: PixelSprite): void {
+  const problems = spriteProblems(sprite);
+  if (problems.length) throw new Error(`pixel sprite is malformed: ${problems.join('; ')}`);
   const width = sprite.rows[0]?.length ?? 0;
   canvas.width = width;
   canvas.height = sprite.rows.length;
