@@ -252,6 +252,15 @@
 
 ---
 
+## `docs/rust-rewrite/`
+
+| File | Summary |
+|------|---------|
+| [PLAN.md](../rust-rewrite/PLAN.md) | The Rust rewrite (owner's call, 2026-12-20): wgpu + winit chosen over Bevy and macroquad, how UI, i18n, audio, saves, Steam and the CSP work, phases with exit criteria, and how parity with the TS rules is proved |
+| [STATUS.md](../rust-rewrite/STATUS.md) | The parity harness's latest numbers: per action kind and per mechanic, what `md-core` matches, differs on or has not ported yet |
+
+---
+
 ## `docs/refinement-tasks/` (REF backlog)
 
 | File | Summary |

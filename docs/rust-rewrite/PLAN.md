@@ -1,0 +1,212 @@
+# Rust rewrite: plan (2026-12-20)
+
+The owner's word: "feel free to rewrite the entire game in the most performant stack for us. Can be made wasm in
+the end to deploy to web". Warned that it competes with the Steam release (Thu 28 Jan 2027), the owner chose
+"Full rewrite anyway". This document is the plan. Phase 1 (the rules core and its parity harness) started on the
+branch `claude/rust-rewrite-d40336` in the top-level `rust/` workspace.
+
+**Ground rules for the whole rewrite.**
+- The TypeScript game on `main` stays the shipping game, untouched by this work, until the Rust game reaches
+  parity (section 5). The Steam launch ships the TypeScript build.
+- The owner's game-design decisions in `CLAUDE.md` and `AGENTS.md` do not change. The rewrite ports them; it does
+  not reopen them.
+- Free licenses only (MIT / Apache-2.0 / zlib / OFL for fonts). Every crate below is one of those.
+- The TypeScript rules are the oracle until the switch: nothing in Rust is "right" unless the parity harness says
+  it plays the same as TS.
+- Read with [the performance stack study](../product/PERFORMANCE_STACK_STUDY_2026-12-16.md): it measured today's
+  build and a Rust/wasm board spike (`spikes/wasm-board`) side by side. Its numbers are cited here, marked
+  *(study)*; numbers measured for this plan are marked *(measured)*; anything else is *(cited)* or *(estimate)*.
+
+## 1. The stack
+
+**Chosen: Rust, with `wgpu` for rendering (WebGPU where the browser has it, WebGL2 otherwise; Vulkan, DX12 and
+Metal natively), `winit` for windows and input, and a small game-owned UI layer. Not Bevy, not macroquad.**
+
+| | wgpu + winit (chosen) | Bevy | macroquad |
+|---|---|---|---|
+| What it is | A graphics API and a window crate; the game owns its loop, scene and UI | A full ECS engine (renderer on wgpu, UI, audio, assets) | A tiny immediate-mode 2D/3D library on miniquad (GL) |
+| Web backend | WebGPU, or WebGL2 through its GL backend | Same as wgpu (it is built on it) | WebGL1/2 only |
+| Phone without WebGPU (the RT7 tablet has none *(study)*) | Runs on WebGL2 | Runs on WebGL2 | Runs |
+| wasm size, empty window, release | see section 1.1 | Several MB before assets *(cited; study: "not measured")* | Hundreds of KB *(cited)* |
+| Start-up | wasm compile of the module only | ECS + plugin start-up, several hundred ms more on a phone *(estimate)* | Fastest |
+| Text / CJK shaping (zh-Hans ships) | `cosmic-text` (+ `glyphon` on wgpu): full shaping and fallback | Its own text stack (cosmic-text since 0.15) | Bitmap glyphs, no shaping: zh-Hans and complex text would be ours to build |
+| Accessibility | `accesskit` + `accesskit_winit` natively, a DOM mirror on the web (as today) | AccessKit integration, partial | None |
+| Determinism of the rules | Rules are a plain crate, independent of all three | Same | Same |
+| Control over frame cost | Full: one instanced draw for the board, as the spike did | Good, but the ECS and its render graph sit between us and the GPU | Full, but GL-only |
+
+Why wgpu + winit:
+- The study found the frame cost is shader links on first use, card art painted on the CPU and quadratic rules
+  work, not the language. A rewrite only wins if it fixes those by construction: every pipeline is built at load
+  (wgpu makes pipeline creation explicit, so "nothing compiles in play" becomes a load-time step), card art lives
+  in a GPU atlas, and the board is one instanced draw. The spike already showed that board at 1024 pairs costs
+  0.9 ms p50 of script per frame on the tablet in wasm against 1.4 ms in TS *(study)*.
+- Bevy would give us all of that too, but it is the largest binary and the slowest start of the three on the
+  device class that matters most (phones), and its ECS is a second architecture to learn on top of a game whose
+  rules are already a pure reducer. We would use a fraction of it.
+- macroquad is the smallest and fastest to start, but it has no text shaping (seven locales, one of them CJK), no
+  accessibility, and only GL. Those are the expensive parts to build ourselves.
+- The rules crate (`md-core`) depends on none of these. If the render choice is wrong, it is replaced without
+  touching the rules.
+
+### 1.1 Sizes measured for this plan
+
+Filled in from `rust/` builds on the VM (release, `opt-level = "z"`, `lto = true`, `codegen-units = 1`,
+`panic = "abort"`, wasm32-unknown-unknown, no wasm-opt unless stated). See the "Measurements" section at the end.
+
+## 2. How each part of the game works in the rewrite
+
+### 2.1 Crates
+
+```
+rust/
+  md-core/      the rules: run state, board, turns, miss bank, floors, store, mutators, relics, realms.
+                No I/O, no clock, no floats from the host. Deterministic. Compiles to wasm and native.
+  md-parity/    the parity harness (native binary): replays TS-recorded traces through md-core.
+  parity/       the TS recorder (tsx scripts that import src/shared read-only and write traces).
+  -- later --
+  md-render/    wgpu renderer: board (instanced), rooms (layers, life, weather), effects, the pixel style.
+  md-ui/        menus, HUD, sheets: layout + cosmic-text, AccessKit tree.
+  md-audio/     music and cues.
+  md-platform/  saves, settings, Steam, web storage; one trait, a native and a web impl.
+  md-app/       the game: winit loop, scenes, input (keyboard, mouse, touch, gamepad via gilrs).
+```
+
+### 2.2 Rules (`md-core`)
+
+- A pure reducer, `reduce(run, command) -> Result<(run, events), Refusal>`, the same shape as
+  `reduceGameplayCommand` (`gameplay-core.ts`). The renderer, the soak, the lab and the hall all drive it.
+- Seeded exactly as `rng.ts`: Mulberry32 on `u32` with wrapping multiplies, `hashStringToSeed` over UTF-16 code
+  units, `pickRngIndex` in `f64`. Proven bit for bit by the harness (section 4).
+- JS semantics that must be reproduced, not approximated: `Math.round` (half toward +inf), `Math.floor` on f64,
+  `Math.imul`/`>>>`, stable sorts only, insertion-ordered maps (`Vec`/`IndexMap`, never `HashMap`), absent vs
+  `false` fields (`Option`).
+- Transcendental math (`**`, `Math.log2`, `Math.exp`, `Math.hypot`) feeds about ten decisions *(study, section
+  4)*. V8 implements these with fdlibm (`src/base/ieee754.cc`); `md-core` carries its own port of the same
+  routines (`md-core/src/jsmath.rs`), never the platform libm, and a test compares it against Node over a sweep
+  of the inputs the rules use. If a routine cannot be matched, that site is changed in TS first, as one
+  deliberate rules bump (the study's "Phase 0").
+- Rules versions: `md-core` plays the current rules version only (127 at the start). A run, share key or replay
+  from an older rules version is refused with a clear message. **This breaks old share keys and old replays**
+  when the Rust game ships; the TS game keeps playing them until then. If the owner wants old keys to keep
+  working, the old version gates are ported too (they are all in the TS source, gated on `runRulesVersion`).
+
+### 2.3 Rendering
+
+- `wgpu` with every pipeline created during the loading screen (the Rust equivalent of the shader prewarm), card
+  faces baked into a texture atlas once per look, the board drawn as one instanced mesh (the spike's pattern).
+- The painted rooms, their life, weather, gold that lands and lies (AGENTS.md rules 2 to 4) become render
+  systems over the same data the TS renderer uses (`REALM_FLOORS`, the ambient atlas). Each AGENTS.md test
+  ("present per room, more of it deeper, halved on lean, none when still") is ported with it.
+- **The pixel-art style** (branch `feat/pixel-art-style`: powder sim, GPU-lit pixel rooms, sprites in
+  `src/renderer/pixel/`) is carried over, not reimplemented now. When Phase 3 starts, its shaders port to WGSL
+  as they are, the powder sim moves into Rust (it is a cellular automaton: a natural fit), and the sprites are
+  reused as assets.
+- Phones: one render scale and a pixel budget, as `sceneCanvasWindow` does today; the `lean` and `still` tiers
+  stay.
+
+### 2.4 UI, text and i18n
+
+- Menus, HUD and sheets are drawn by `md-ui`: a small retained layout (flex-like rows and columns) with
+  `cosmic-text` shaping and a glyph atlas (`glyphon`). Fonts: today's OFL faces plus Noto Sans SC for zh-Hans.
+- Copy stays in the seven catalogs (`src/locales/*.json`: en, zh-Hans, ru, es, pt-BR, de, fr). They are read at
+  build time and embedded; keys and ICU-style plurals stay as they are, so `yarn i18n:fill` and the glossary keep
+  working on the same files. The rules stay locale-free, as `i18n-rules-isolation.test.ts` requires today.
+- `uiScale`, colour-vision modes and reduced motion are settings `md-ui` and `md-render` read.
+- Accessibility: natively an AccessKit tree (screen readers on Windows, macOS, Linux). On the web, a hidden DOM
+  mirror of the board and the current screen, as `tileBoardDomAccessibility.ts` does today, fed from the same
+  tree. Gamepad (gilrs) and keyboard navigation walk that tree.
+
+### 2.5 Audio
+
+- `kira` (MIT/Apache) natively and on the web (it plays through Web Audio there), or `cpal` + our own mixer if
+  kira's web start-up is too slow. The rules in AGENTS.md rule 1 hold: the realm's loop or the day's piece on the
+  music bus, crossfades between realms, the Fever duck, everything preloaded with the run.
+- The day's music (`daily-music-composer.ts`) is pure: it ports to Rust like the rules, with its own parity test
+  (same notes for the same install key and date).
+- No AI-generated music or sound (owner, 2026-12-18).
+
+### 2.6 Saves
+
+- **Keep the current save format.** `SaveData` (`save-data.ts`, `SAVE_SCHEMA_VERSION`) is JSON; `md-platform`
+  reads and writes the same JSON with `serde`, through a port of `normalizeUnknownSaveData` (the boundary that
+  tolerates old and damaged saves). A player's Steam Cloud save and web save carry over with no migration step.
+- A parity test loads every save fixture the TS tests use and checks the normalized result is equal.
+- Natively the file lives where Electron's does today, so Steam Cloud's Auto-Cloud rows (`STEAM_CLOUD_SETUP.md`)
+  stay valid. On the web, `localStorage`/IndexedDB under the same keys.
+
+### 2.7 Steam and Electron
+
+- The Steam build becomes a native Rust binary (Windows, Linux/Deck; macOS later). `steamworks-rs`
+  (MIT/Apache) replaces `steamworks.js` for achievements, leaderboards, cloud and overlay.
+- Electron is retired once the native build passes the packaged smoke test (`docs/qa/steam-package-smoke.md`).
+  Until then, an intermediate option costs little: Electron can host the wasm build unchanged, since it runs the
+  web build today.
+- The Android TWA keeps wrapping the web build.
+
+### 2.8 CSP and the web deploy
+
+- Today's CSP has `script-src 'self'` (`content-security-policy.ts`). Instantiating wasm needs
+  `'wasm-unsafe-eval'` added to `script-src` (not `'unsafe-eval'`). That is the only CSP change.
+- Single-threaded wasm: no COOP/COEP headers, no `SharedArrayBuffer`, nothing changes on Cloudflare. Threads
+  stay off unless the owner accepts those headers *(study, owner decision 5)*.
+- The wasm is served pre-compressed (brotli) from the same static assets; `WebAssembly.instantiateStreaming`.
+
+## 3. Phases and exit criteria
+
+| Phase | What | Exit criterion |
+|---|---|---|
+| **1. Rules core** (started) | Port `src/shared` rules to `md-core`, core loop first (board, flips, matches, misses, miss bank, floor clear, store stop), then widen mechanic by mechanic in the order the corpus uses them. | The parity harness (section 4) is green on the whole corpus in both modes: every soak player for 200 seeds to the run's end, and every test-hall walk. Zero `unsupported`. |
+| **2. Tools on the Rust core** | wasm bindings for Node; the soak, lab and hall run on `md-core` with the TS run as the oracle beside them; a gate step runs the parity harness. | `yarn soak` and `yarn lab` give identical reports on either core; the gate's parity step is green for a release cycle. |
+| **3. Renderer** | `md-render` + `md-app`: board, rooms, effects, the pixel style, at today's quality on phone viewports (390x844, 844x390 at DPR 3). | Playtest screenshots side by side with the TS build for every transition in `e2e/playtest.spec.ts`; frame time at least as good as TS at 16, 65 and 1024 pairs on the 3090 and on the tablet. |
+| **4. UI, text, audio** | `md-ui`, `md-audio`, the seven locales, AccessKit/DOM mirror, settings. | Every screen reachable, every catalog key shown, screen reader walk-through of a floor, audio rules of AGENTS.md rule 1 tested. |
+| **5. Platform** | Saves (same JSON), Steam via steamworks-rs, web storage, CSP. | A save written by the TS build loads in Rust and back; the packaged smoke test passes on the native build; achievements and cloud round-trip on a Steam beta branch. |
+| **6. Switch** | Web deploy of the wasm build on the test deployment, then production; Steam beta branch, then default. | A full release cycle on the beta branches with no parity or crash regressions; the owner signs off. Then the TS rules are retired module by module. |
+
+Phases 3 to 5 can run in parallel once Phase 2 is done; Phase 1 is the long pole, since the rules closure of the
+core loop alone is about 300 files and 49k lines of TypeScript *(measured: the import closure of
+`gameplay-core.ts`, `game.ts` and `run-store-rules.ts`)*.
+
+## 4. How parity is proved
+
+**The corpus.** Traces recorded from the TypeScript rules by `rust/parity/record.ts`:
+- the soak players (`SOAK_PLAYERS` in `run-soak.ts`: careful, average, sloppy, wild, ...) over a range of seeds,
+  each action captured through the soak's `observe` hook as `{action, before, after}`;
+- the test-hall walks (`TEST_HALL_ROOMS`, at their own seed and at `TEST_HALL_RESEEDS`).
+
+Each step is turned into an md-core command by reading the before/after states (which card turned, what was
+bought), since the soak's action strings do not carry the target.
+
+**Two modes, both reported.**
+- **Free run:** md-core creates the run from the seed and plays the whole action list; it stops at the first
+  action whose state differs. This is the only mode that proves "same seed, same game" end to end.
+- **Step-wise:** md-core is handed the TS state before each action, applies that one action and compares with
+  the TS state after it. One gap then does not hide everything behind it, so it gives the per-action and
+  per-mechanic table.
+
+**What is compared.** The whole TS run state, minus a short named ignore list (the command and event journals,
+the wall-clock timer). Fields md-core does not model are carried through untouched, so if TS changed one, it shows
+up as a difference: nothing passes by not being looked at.
+
+**Fail closed.** An action or a live feature md-core has not ported (a mutator, a relic, a trait, a power) returns
+`Unsupported(feature)`. The report counts matched, differed and unsupported separately, per action kind and per
+feature, and never counts unsupported as matched.
+
+**The harness goes red.** A test breaks one rule constant on purpose and checks the harness reports the
+difference.
+
+One command runs it all: `rust/parity/run.sh` (records the corpus with tsx, then runs `md-parity`).
+
+## 5. Parity status
+
+See [STATUS.md](STATUS.md), regenerated by `rust/parity/run.sh --report`.
+
+## 6. Risks
+
+- **Schedule.** The Steam launch ships the TS game; this plan does not compete with it for the release. The
+  rewrite is a long project (the study estimated 40 to 80 person-weeks for a full rewrite).
+- **Two implementations while porting.** Every rules change on `main` during the rewrite has to be ported too.
+  The parity harness catches what is missed, as long as it records from the current `main`.
+- **Floats.** Section 2.2. If a transcendental routine cannot be matched bit for bit, that rule changes in TS
+  first, as one rules bump.
+- **Accessibility and phones** are the two places a canvas-drawn game regresses most easily; both have exit
+  criteria of their own.
