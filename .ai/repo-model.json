@@ -3,7 +3,7 @@
   "generator": "scripts/ai-repo-model.mjs",
   "repository": {
     "name": "memory-dungeon",
-    "trackedFileCount": 4173,
+    "trackedFileCount": 4633,
     "codeFileCount": 1770,
     "exportedSymbolCount": 5825,
     "contentItemCount": 16,
@@ -227,6 +227,2766 @@
       "category": "other",
       "bytes": 1260,
       "sha256": "df3b1d261a0b22756661b315860cf280c0fe65727ca2293c954cb5f3122a3ebd"
+    },
+    {
+      "path": "dist-fix/.well-known/assetlinks.json",
+      "category": "configuration",
+      "bytes": 444,
+      "sha256": "2c310b455412c0d26503ab7c5ffcf8347be5ca9399a5b34c8e51e6893b800e8f"
+    },
+    {
+      "path": "dist-fix/apple-touch-icon.png",
+      "category": "asset",
+      "bytes": 1637,
+      "sha256": "0145206fb2d1e66fc1066faac868571d055581fdd1788ed52f5fd76e4354ee2e"
+    },
+    {
+      "path": "dist-fix/artwork/cover-break-the-chain.jpg",
+      "category": "asset",
+      "bytes": 115513,
+      "sha256": "8a6f575f240a286c07e889a7c6b25ae98f2cf3d9b60a4dd78f6f786c83649f33"
+    },
+    {
+      "path": "dist-fix/artwork/cover-gameplay.jpg",
+      "category": "asset",
+      "bytes": 117971,
+      "sha256": "0bb10b0e5a7fef19eae05dcbe85c14bc503d7a5388401cb295f01c38611e9173"
+    },
+    {
+      "path": "dist-fix/artwork/cover-remember-this.jpg",
+      "category": "asset",
+      "bytes": 265869,
+      "sha256": "8948396d02474c9a9b44820181e9e4098237daf76c0f2e37a16ea5d19150be92"
+    },
+    {
+      "path": "dist-fix/artwork/end-card.jpg",
+      "category": "asset",
+      "bytes": 161582,
+      "sha256": "50e831c3ae64b3f10c001b5a89635fa559a908d165a158b4073dc03a60178b2f"
+    },
+    {
+      "path": "dist-fix/asset-manifest.json",
+      "category": "configuration",
+      "bytes": 19766,
+      "sha256": "96b728e5c39409442cb7eb61f40777f975d20b74a6042311422dba4c3ae47d12"
+    },
+    {
+      "path": "dist-fix/assets/ach-chain-thirty-DyxiUiPu.webp",
+      "category": "asset",
+      "bytes": 4116,
+      "sha256": "81e11efd51cfd6026c19291da864a547ccd0c4ccc5e6746f3cab59c0a11009bc"
+    },
+    {
+      "path": "dist-fix/assets/ach-realm-depth-ten-D4aFX7wI.webp",
+      "category": "asset",
+      "bytes": 5344,
+      "sha256": "0ea6c65407a5f3b5d3069b9c5aa5807d31a474161e930791bee9528a2eec096b"
+    },
+    {
+      "path": "dist-fix/assets/ach-score-thousand-BN1xr7Ql.webp",
+      "category": "asset",
+      "bytes": 4110,
+      "sha256": "0af964ddb2b0cd568d0b2f442759d012b9a8efaa9f483d1619b64c84d9042e5b"
+    },
+    {
+      "path": "dist-fix/assets/ach-zone-four-perfect-B9iO8TMa.webp",
+      "category": "asset",
+      "bytes": 4658,
+      "sha256": "256d7088551e6f14d8d2d154f16707c78cd720c12c84d4af346dd58e3f0d55ae"
+    },
+    {
+      "path": "dist-fix/assets/ambient-fog-v1-CSKHoxpK.webp",
+      "category": "asset",
+      "bytes": 13446,
+      "sha256": "a4e4a6e9aa16cb35ce1fe724d92a948ccacd6f3f16bfbea68f5d6bdc9768a286"
+    },
+    {
+      "path": "dist-fix/assets/ambient-v1-Dt_Cvr54.webp",
+      "category": "asset",
+      "bytes": 79542,
+      "sha256": "25e0f855e7b72379db69ec6552fa2aac0e4d5fbf53816ce29f83a4f688ab2da0"
+    },
+    {
+      "path": "dist-fix/assets/back-normal-DkSpKg7W.webp",
+      "category": "asset",
+      "bytes": 1031336,
+      "sha256": "a7e52bdd2e36bbb07d52e7b35d6460d90c6c31191fefe737ac88fc5983bbd5ff"
+    },
+    {
+      "path": "dist-fix/assets/bg-board-arcane-table-v1-CiZe9Fb3.webp",
+      "category": "asset",
+      "bytes": 57174,
+      "sha256": "d9018f8efd54c5ef18228f7b149acf14c2ba3d8cf570a54262e38afc38a09479"
+    },
+    {
+      "path": "dist-fix/assets/bg-choose-path-stage-ambient-v2-rOn8mb1c.webp",
+      "category": "asset",
+      "bytes": 12342,
+      "sha256": "8ca36105f0b54aece2eb161c0b42bf7df8b8a8008a24b5cb8305c022099ac56e"
+    },
+    {
+      "path": "dist-fix/assets/bg-choose-path-stage-v1-C7AkMFJ-.webp",
+      "category": "asset",
+      "bytes": 52158,
+      "sha256": "f81275c8ca06d75af62fbec6108260605298589d5ec6647e34eafc974fd79a05"
+    },
+    {
+      "path": "dist-fix/assets/bg-gameplay-arcane-workshop-v1-CB_Ra6hq.webp",
+      "category": "asset",
+      "bytes": 136838,
+      "sha256": "261cf8c30186e98809487f66c96626786c4c79374fd1de7224fdb0a9b5d8db9c"
+    },
+    {
+      "path": "dist-fix/assets/bg-gameplay-dungeon-ring-v1-bFwVD2p8.webp",
+      "category": "asset",
+      "bytes": 182236,
+      "sha256": "f88cacc7c74b7ad67188eed4254e05032ae5a14b437339b3ae6b243a2c088e7d"
+    },
+    {
+      "path": "dist-fix/assets/bg-gameplay-dungeon-ring-v2-base-mwdfNrLx.webp",
+      "category": "asset",
+      "bytes": 312780,
+      "sha256": "821d76aa43979c16461a8d6d218eb7284de439340071977e38e67cd59be7d5c0"
+    },
+    {
+      "path": "dist-fix/assets/bg-gameplay-dungeon-ring-v2-glow-ring--EBlxkvn.webp",
+      "category": "asset",
+      "bytes": 109700,
+      "sha256": "0a8f325c3b52f8ac0d90bbc0d7708dbf51f9dd45f7de000f08d7944107fecef6"
+    },
+    {
+      "path": "dist-fix/assets/bg-gameplay-dungeon-ring-v2-glow-runes-CeHijVKo.webp",
+      "category": "asset",
+      "bytes": 16526,
+      "sha256": "4657d92b0e8bcfa15caa76543b417d486e448387b58907bd6396f6ef2b8e8eb9"
+    },
+    {
+      "path": "dist-fix/assets/bg-gameplay-dungeon-ring-v2-glow-torches-BbCzSIL1.webp",
+      "category": "asset",
+      "bytes": 237096,
+      "sha256": "3fabe2444fb5da72d6f4d930942d72935a4b635a84e03531518fdea2fcd35b47"
+    },
+    {
+      "path": "dist-fix/assets/bg-gameplay-dungeon-ring-v2-light-ring-DsSIIPaW.webp",
+      "category": "asset",
+      "bytes": 174988,
+      "sha256": "697a3160fa105690c5c05da43893c1b71c5d5b14b02808a98ef8947787d82dd7"
+    },
+    {
+      "path": "dist-fix/assets/bg-gameplay-dungeon-ring-v2-light-torches-l-BKql-t2x.webp",
+      "category": "asset",
+      "bytes": 100196,
+      "sha256": "1d6c257736e44eb0b005183721d8ba579c05b4aa1bc57dd14ac314489cffe7ac"
+    },
+    {
+      "path": "dist-fix/assets/bg-gameplay-dungeon-ring-v2-light-torches-r-CvxqjTnY.webp",
+      "category": "asset",
+      "bytes": 111684,
+      "sha256": "50b40bd28fdf42140c81bb26bf499a5c9d0d7fba7fab4a0d51e49497d81adf1a"
+    },
+    {
+      "path": "dist-fix/assets/bg-gameplay-dungeon-ring-v2-sprite-flame-00-GlX_bcmW.webp",
+      "category": "asset",
+      "bytes": 24876,
+      "sha256": "0050ca054c56e0f8d0060a33da6ab5f306f527ddfdcac2ef8e4180b6e0463eac"
+    },
+    {
+      "path": "dist-fix/assets/bg-gameplay-dungeon-ring-v2-sprite-flame-01-BRa0emym.webp",
+      "category": "asset",
+      "bytes": 15738,
+      "sha256": "8557a4e46b4234b88b11c8b775493bf70e9844938858f4c42d98ebb15b713485"
+    },
+    {
+      "path": "dist-fix/assets/bg-gameplay-dungeon-ring-v2-sprite-flame-02-BpFIw56J.webp",
+      "category": "asset",
+      "bytes": 8398,
+      "sha256": "7137abe2a9e568bb470286fd0a23bc7166d39d25f19baaa0d51e68016df3a48f"
+    },
+    {
+      "path": "dist-fix/assets/bg-gameplay-dungeon-ring-v2-sprite-flame-03-K2HypZIw.webp",
+      "category": "asset",
+      "bytes": 13636,
+      "sha256": "bfa02d0ed4e8b22a9315284c3b58c34ffb2fef4ffe36ed81762e889e16e12b76"
+    },
+    {
+      "path": "dist-fix/assets/bg-gameplay-dungeon-ring-v2-sprite-flame-04-CP6YToYN.webp",
+      "category": "asset",
+      "bytes": 18814,
+      "sha256": "12696dd2f33d4d7caeddc82dabe12cfb5f1fa04f23bfeffcd799d3607b7bbc58"
+    },
+    {
+      "path": "dist-fix/assets/bg-gameplay-dungeon-ring-v2-sprite-flame-05-CWKcIcMA.webp",
+      "category": "asset",
+      "bytes": 32066,
+      "sha256": "84008271487abc712a5f559940effe6c3ea69ad86d67c15e3212658ce1399d2d"
+    },
+    {
+      "path": "dist-fix/assets/bg-gameplay-element-blaze-v1-BwdOrPHA.webp",
+      "category": "asset",
+      "bytes": 255760,
+      "sha256": "610399f3f44d74d48172db67df4221f47af8f546c749d04bbaec3c82714e26f5"
+    },
+    {
+      "path": "dist-fix/assets/bg-gameplay-element-blaze-v1-mobile-C8R8mz34.webp",
+      "category": "asset",
+      "bytes": 104268,
+      "sha256": "1c23f3958accd18b4c6fb14283340dde7b3c6c11d34de071747964a2efae97a6"
+    },
+    {
+      "path": "dist-fix/assets/bg-gameplay-element-downpour-v1-Bq6NIVRR.webp",
+      "category": "asset",
+      "bytes": 275780,
+      "sha256": "fb88efb88e8820cc1d6d5458fb995f7ae2e62bbbfea6e7294f792d19dab575fe"
+    },
+    {
+      "path": "dist-fix/assets/bg-gameplay-element-downpour-v1-mobile-CYeEN_ov.webp",
+      "category": "asset",
+      "bytes": 107630,
+      "sha256": "71c0632f4bded5b21f5b30a916fea34c72079ae57af9beb9bb082069e0058391"
+    },
+    {
+      "path": "dist-fix/assets/bg-gameplay-element-firestorm-v1-Dm_RGU_D.webp",
+      "category": "asset",
+      "bytes": 217832,
+      "sha256": "94d2b2251d242fc36db56c9aca6af97628a2fa6707a1c7ae63f90e8d28280f16"
+    },
+    {
+      "path": "dist-fix/assets/bg-gameplay-element-firestorm-v1-mobile-B1M9cHv1.webp",
+      "category": "asset",
+      "bytes": 89498,
+      "sha256": "12d9ff66c0ebc067afb0b33fc26b547ead933a58a942637c4d26fc21b631e139"
+    },
+    {
+      "path": "dist-fix/assets/bg-gameplay-element-flood-v1-BQEE8HWU.webp",
+      "category": "asset",
+      "bytes": 254834,
+      "sha256": "fc947a4dd0b7278359e485ce42ccb676dad1ebd9ae0f5a0ea21b54802c218374"
+    },
+    {
+      "path": "dist-fix/assets/bg-gameplay-element-flood-v1-mobile-CQxckDr7.webp",
+      "category": "asset",
+      "bytes": 107726,
+      "sha256": "04926f818f4a0d6e75824b93289aa9dc441df6916a2e9010144bd4474d3e8275"
+    },
+    {
+      "path": "dist-fix/assets/bg-gameplay-element-freezeover-v1-D8X7x1IJ.webp",
+      "category": "asset",
+      "bytes": 229072,
+      "sha256": "e3e459edea332d26ffbcc794310d835fdbe341d11a0a3993acfed8461e7898c5"
+    },
+    {
+      "path": "dist-fix/assets/bg-gameplay-element-freezeover-v1-mobile-CYGKEaA0.webp",
+      "category": "asset",
+      "bytes": 94458,
+      "sha256": "273ea7c5031248d3db8f695249ae91fc65409852cc1193923e60f9c2720681b2"
+    },
+    {
+      "path": "dist-fix/assets/bg-gameplay-element-frostbloom-v1-CZCVLPI-.webp",
+      "category": "asset",
+      "bytes": 279314,
+      "sha256": "51b4f535514d595732958a4658b40c3375884169b074c2543d96a0ac56ff0eb4"
+    },
+    {
+      "path": "dist-fix/assets/bg-gameplay-element-frostbloom-v1-mobile-DXk9TikI.webp",
+      "category": "asset",
+      "bytes": 113842,
+      "sha256": "2209657e97b77a67f0f0bed4379572a0f67e125852575a1ac5da912502e22949"
+    },
+    {
+      "path": "dist-fix/assets/bg-gameplay-element-hailstorm-v1-DF1pA7es.webp",
+      "category": "asset",
+      "bytes": 275986,
+      "sha256": "c1326c77bccc3a38bc5e3b20bc809036e43870a68c62be5b917b7afe17ff3d1b"
+    },
+    {
+      "path": "dist-fix/assets/bg-gameplay-element-hailstorm-v1-mobile-Ctz-lTN5.webp",
+      "category": "asset",
+      "bytes": 110348,
+      "sha256": "426b3b2a1a2b7312e707951b88059202b99e71ba77a68ae7fa3a5aea24b3133f"
+    },
+    {
+      "path": "dist-fix/assets/bg-gameplay-element-melt-v1-mobile-DSChxFz3.webp",
+      "category": "asset",
+      "bytes": 118608,
+      "sha256": "00091ea9d63bc0b2c7fa150171c5fe341ddb3ff9033860b7391a9b621d1601f6"
+    },
+    {
+      "path": "dist-fix/assets/bg-gameplay-element-melt-v1-msJPcIOx.webp",
+      "category": "asset",
+      "bytes": 298106,
+      "sha256": "358439ff866bf7d0ff8c453caadd6951d47ebf416a90c8b7f69a772155163826"
+    },
+    {
+      "path": "dist-fix/assets/bg-gameplay-element-steam-v1-BpjV2jG9.webp",
+      "category": "asset",
+      "bytes": 234164,
+      "sha256": "9572446e7123ca91c3df493a445199b38f483b3933d5e08e319709b7fc9420e2"
+    },
+    {
+      "path": "dist-fix/assets/bg-gameplay-element-steam-v1-mobile-C-fXUac2.webp",
+      "category": "asset",
+      "bytes": 97686,
+      "sha256": "766ca864a7ebcc91fd7629f38a6ca6eaa3305fc0ce45072805c884042da95f4d"
+    },
+    {
+      "path": "dist-fix/assets/bg-gameplay-element-thornstorm-v1-Ddb2PuBp.webp",
+      "category": "asset",
+      "bytes": 229216,
+      "sha256": "93cd1490e32c4daeac1dc6b9614bae0dfddc8801045614db106ba0225a610df8"
+    },
+    {
+      "path": "dist-fix/assets/bg-gameplay-element-thornstorm-v1-mobile-Dd_7DjMv.webp",
+      "category": "asset",
+      "bytes": 99428,
+      "sha256": "8e54feacbfa45c37ba10dd044eccd7a79782fd3458709cb2766d361d311dd152"
+    },
+    {
+      "path": "dist-fix/assets/bg-gameplay-realm-cartographer-v1-base-C3aVsr9o.webp",
+      "category": "asset",
+      "bytes": 240498,
+      "sha256": "361de9397cbbc87914e564d04be741e0f9f848061d6c1b6bb27d90e6b6303c07"
+    },
+    {
+      "path": "dist-fix/assets/bg-gameplay-realm-cartographer-v1-glow-candles-B0iKO9Pq.webp",
+      "category": "asset",
+      "bytes": 87646,
+      "sha256": "b3b42518c51a9b443d917bb9573becb215d0bec796fb72e7410f98accce5d1a6"
+    },
+    {
+      "path": "dist-fix/assets/bg-gameplay-realm-cartographer-v1-glow-moon-CsMUPF3U.webp",
+      "category": "asset",
+      "bytes": 28040,
+      "sha256": "cd07eb830d22cb66acb8c0cab0b3577d64a16aefc5a86842cc8fed4282b0ccdb"
+    },
+    {
+      "path": "dist-fix/assets/bg-gameplay-realm-cartographer-v1-glow-orrery-v2dYgV95.webp",
+      "category": "asset",
+      "bytes": 35362,
+      "sha256": "30155d27fe36620eaa48d56058c6f89a0516fb46b36814dcfb2577310ec4c73b"
+    },
+    {
+      "path": "dist-fix/assets/bg-gameplay-realm-ember-v1-base-DBdoyPIq.webp",
+      "category": "asset",
+      "bytes": 194178,
+      "sha256": "253c56e7f827642a6c6d1ad006d447bc9051f882f7d4822f5a5b5883b53719e4"
+    },
+    {
+      "path": "dist-fix/assets/bg-gameplay-realm-ember-v1-glow-braziers-DULHZBbD.webp",
+      "category": "asset",
+      "bytes": 22778,
+      "sha256": "186fc5b4d0da666dcd215776fe979e4f2318dfdaab89e04055d9d891c857eabe"
+    },
+    {
+      "path": "dist-fix/assets/bg-gameplay-realm-ember-v1-glow-lava-CL6lGfAt.webp",
+      "category": "asset",
+      "bytes": 38642,
+      "sha256": "176ae36121892314c351c86a63e6ccb0bff277fb9e5445c370e89fc4c4ffc08d"
+    },
+    {
+      "path": "dist-fix/assets/bg-gameplay-realm-ember-v1-sprite-brazier-rr-nU6Vn-su.webp",
+      "category": "asset",
+      "bytes": 7978,
+      "sha256": "574fb07707291b67e942dfdac560271aeacfd92e9cd5fab4a6f808ce5eab323b"
+    },
+    {
+      "path": "dist-fix/assets/bg-gameplay-realm-ember-v1-sprite-ring-Bq139CSh.webp",
+      "category": "asset",
+      "bytes": 7198,
+      "sha256": "36b2f315fd7eda56523d3f6aa297b867d92b2c4e8e164c0255e14353180114ee"
+    },
+    {
+      "path": "dist-fix/assets/bg-gameplay-realm-ember-v1-sprite-seam-l-BHvL1dbC.webp",
+      "category": "asset",
+      "bytes": 293832,
+      "sha256": "13932dcf3de538d9916659c5e45eb3561f4495ff3cde04aa8e2154cb968cc614"
+    },
+    {
+      "path": "dist-fix/assets/bg-gameplay-realm-ember-v1-sprite-seam-r-DXIbetn-.webp",
+      "category": "asset",
+      "bytes": 7154,
+      "sha256": "16907508e4db5b2e1fcc09c5e7651551d3c825fa445216ead9240b092305ea27"
+    },
+    {
+      "path": "dist-fix/assets/bg-gameplay-realm-frost-v1-base-wxaYTUJq.webp",
+      "category": "asset",
+      "bytes": 130556,
+      "sha256": "911ca6a6cb7faa422a743816a0748ba61426fbfbab0b0f9e48b1da0ee12a7953"
+    },
+    {
+      "path": "dist-fix/assets/bg-gameplay-realm-frost-v1-glow-ice-DmoQi4mu.webp",
+      "category": "asset",
+      "bytes": 103412,
+      "sha256": "94f6600108f223eea2770ebd0529dfea1d048c81fd64f991465bef1f6983012d"
+    },
+    {
+      "path": "dist-fix/assets/bg-gameplay-realm-frost-v1-glow-ring-BdBu4uf_.webp",
+      "category": "asset",
+      "bytes": 30776,
+      "sha256": "ec4a3b900e9ea3276a87c80add332e47598cd5af65d842b60c4c1f24f3d3d273"
+    },
+    {
+      "path": "dist-fix/assets/bg-gameplay-realm-frost-v1-glow-snow-Bi1opIcg.webp",
+      "category": "asset",
+      "bytes": 100672,
+      "sha256": "8ddb5b6fb577747c65c68cd44257c6bf97c4d3503d2f4d4ebc451a5f8d91fe7c"
+    },
+    {
+      "path": "dist-fix/assets/bg-gameplay-realm-frost-v1-sprite-ice-l-CAXjnL62.webp",
+      "category": "asset",
+      "bytes": 227664,
+      "sha256": "a71a1740be1fa6667b922ba8cff2de3cb81072f7d1a4ad6c42700f8a4ba7c2cb"
+    },
+    {
+      "path": "dist-fix/assets/bg-gameplay-realm-frost-v1-sprite-ice-r-C87uXyQL.webp",
+      "category": "asset",
+      "bytes": 7440,
+      "sha256": "3efae98facc88174b61777f9c81e35345058c719c0cd3ca2dbed0d2207520714"
+    },
+    {
+      "path": "dist-fix/assets/bg-gameplay-realm-grove-v1-base-Dc1sp3wj.webp",
+      "category": "asset",
+      "bytes": 269106,
+      "sha256": "8837548027bf9bd672f33ef53c8c5c4ec7ab3eeee480000805f5934573e5980f"
+    },
+    {
+      "path": "dist-fix/assets/bg-gameplay-realm-grove-v1-glow-canopy-DZP7f8bk.webp",
+      "category": "asset",
+      "bytes": 11948,
+      "sha256": "07f60e244998f4b580439e093595b43b83e70277b08c2b648b69c233d642c75f"
+    },
+    {
+      "path": "dist-fix/assets/bg-gameplay-realm-grove-v1-glow-fungi-w43oVcid.webp",
+      "category": "asset",
+      "bytes": 131602,
+      "sha256": "d1985dbeb882d871abee8e31cb1d079829203a18dadfdaa551b05d24000824e9"
+    },
+    {
+      "path": "dist-fix/assets/bg-gameplay-realm-grove-v1-glow-ring-BDD74nAA.webp",
+      "category": "asset",
+      "bytes": 67954,
+      "sha256": "684e5c54f08267dd256d886c98d519f7420adebcee1ac95655730d7af9363d2d"
+    },
+    {
+      "path": "dist-fix/assets/bg-gameplay-realm-grove-v1-sprite-canopy-QBAkeiUJ.webp",
+      "category": "asset",
+      "bytes": 125736,
+      "sha256": "e16a69e064e4701ca9c9a71a8b3a5c4385b19df0f776369c3ab66f10e61dd779"
+    },
+    {
+      "path": "dist-fix/assets/bg-gameplay-realm-keeper-v1-base-DKxhLxgY.webp",
+      "category": "asset",
+      "bytes": 213802,
+      "sha256": "3c753345c9916d968ab989604dd54ce2e40cf1b81c2c2ffdb8fa68806955f8c4"
+    },
+    {
+      "path": "dist-fix/assets/bg-gameplay-realm-keeper-v1-glow-lanterns-CelS9s1j.webp",
+      "category": "asset",
+      "bytes": 81164,
+      "sha256": "ed508a70b9eb42810ba3425170a5d4870340572fef6625241374cd0bf5a10c39"
+    },
+    {
+      "path": "dist-fix/assets/bg-gameplay-realm-keeper-v1-glow-runes-L2rWLnQn.webp",
+      "category": "asset",
+      "bytes": 25366,
+      "sha256": "150f5b407a3bcf2c9c45734f59942f896e89d942f28882b39585762436434f41"
+    },
+    {
+      "path": "dist-fix/assets/bg-gameplay-realm-storm-v1-base-DrQ9itR0.webp",
+      "category": "asset",
+      "bytes": 198252,
+      "sha256": "e017584f271ffcde8c795626036d0faff27eac34e1d9d0561d03bd622ccb0fae"
+    },
+    {
+      "path": "dist-fix/assets/bg-gameplay-realm-storm-v1-glow-bolts-DG7OcUwR.webp",
+      "category": "asset",
+      "bytes": 38210,
+      "sha256": "85d2573b7bf73d3eb36745330f421ba0bd0dd1f99b47279e9ae0b8487c512b2f"
+    },
+    {
+      "path": "dist-fix/assets/bg-gameplay-realm-storm-v1-glow-puddles-DYayQWQC.webp",
+      "category": "asset",
+      "bytes": 30658,
+      "sha256": "d8e1f5c28fcc808d450e58e354ee94a7ef4e5f7f261dae9ea8854a250448e5d3"
+    },
+    {
+      "path": "dist-fix/assets/bg-gameplay-realm-storm-v1-glow-ring-BQEywal6.webp",
+      "category": "asset",
+      "bytes": 78352,
+      "sha256": "293697f3b9325dbe57514142772933f64007e538162d4020ae70de662a5b881f"
+    },
+    {
+      "path": "dist-fix/assets/bg-gameplay-realm-storm-v1-glow-sky-BdHGw1hF.webp",
+      "category": "asset",
+      "bytes": 51950,
+      "sha256": "13a31c01814cd19119b51fc8e1336954166e3bc742c02a14f401382c33a14151"
+    },
+    {
+      "path": "dist-fix/assets/bg-gameplay-realm-storm-v1-sprite-puddles-BxOLicn0.webp",
+      "category": "asset",
+      "bytes": 15798,
+      "sha256": "bb6749dcd8817628a39194a066d3d7b2d0dede82c32284dde82ca64e62b932f2"
+    },
+    {
+      "path": "dist-fix/assets/bg-gameplay-realm-storm-v1-sprite-sky-light-DiSbvv93.webp",
+      "category": "asset",
+      "bytes": 474684,
+      "sha256": "6e7cedb81e843d2cbcae0d64c44bd4b0ef07177ec05accfdd8066bdc83ec7495"
+    },
+    {
+      "path": "dist-fix/assets/bg-gameplay-realm-tide-v1-base-D9BMPKUn.webp",
+      "category": "asset",
+      "bytes": 159940,
+      "sha256": "cc90baee2b19c56f4acbab59e70bf8c7f8aa71ce93fc2fb74dc0b979b845046a"
+    },
+    {
+      "path": "dist-fix/assets/bg-gameplay-realm-tide-v1-glow-pillars-DHJ1pwq6.webp",
+      "category": "asset",
+      "bytes": 58774,
+      "sha256": "028beae8ddd65d7f6baa2342eb201fd896469aec92aa23590c690d8b4139b4d9"
+    },
+    {
+      "path": "dist-fix/assets/bg-gameplay-realm-tide-v1-glow-ring-DtcIZcNZ.webp",
+      "category": "asset",
+      "bytes": 30966,
+      "sha256": "70545965bce554944417bd6fd8a67322fa9b5ebcd37c54690db15be679097c68"
+    },
+    {
+      "path": "dist-fix/assets/bg-gameplay-realm-tide-v1-glow-shaft-Cexdp7rk.webp",
+      "category": "asset",
+      "bytes": 31438,
+      "sha256": "d93ee74a490bdad4d43e8e4a51191888901a2dd0bc1140fa608785cda42b412d"
+    },
+    {
+      "path": "dist-fix/assets/bg-gameplay-realm-tide-v1-glow-water-Cnafp28x.webp",
+      "category": "asset",
+      "bytes": 37772,
+      "sha256": "a6f22e9ec4c7051304d08984fe471a733f336fd4904a6cb39c4a021fee51d8b9"
+    },
+    {
+      "path": "dist-fix/assets/bg-gameplay-realm-tide-v1-sprite-shaft-CFJANM5v.webp",
+      "category": "asset",
+      "bytes": 9748,
+      "sha256": "f6fb6b306c385e2d6791d5786a82aef04032ad8646efec799df91e70cc196459"
+    },
+    {
+      "path": "dist-fix/assets/bg-gameplay-realm-tide-v1-sprite-water-light-CTmJD7Vx.webp",
+      "category": "asset",
+      "bytes": 378192,
+      "sha256": "d44fbe68c8ba368bc184419310d53883cdd10425ba3194f56fa3ae629fe2364b"
+    },
+    {
+      "path": "dist-fix/assets/bg-gameplay-realm-warden-v1-base-CIu04nXN.webp",
+      "category": "asset",
+      "bytes": 224770,
+      "sha256": "72da87db58ec5836752bae757b4762d4b8ebf2279c3c558623228ed36357abbd"
+    },
+    {
+      "path": "dist-fix/assets/bg-gameplay-realm-warden-v1-glow-cracks-DvKaZSSw.webp",
+      "category": "asset",
+      "bytes": 75450,
+      "sha256": "8c1c1da936ffb18cd4ab7960efdf10d29d9e22f19bfaeb6a261f292e5fe17aa9"
+    },
+    {
+      "path": "dist-fix/assets/bg-gameplay-realm-warden-v1-glow-runes-HmeCM_SK.webp",
+      "category": "asset",
+      "bytes": 51928,
+      "sha256": "a511023eab734da5f94fede5717e75ff3378acc50c1e2a28193e8e2cab5a10a2"
+    },
+    {
+      "path": "dist-fix/assets/bg-gameplay-shop-v1-Z-XO_78p.webp",
+      "category": "asset",
+      "bytes": 174638,
+      "sha256": "b40f5eba0ef4f71d419f2d6907f243bbc1ec919df54f19135408fe6de8150d17"
+    },
+    {
+      "path": "dist-fix/assets/bg-gameplay-void-v1-B1IC82bp.webp",
+      "category": "asset",
+      "bytes": 106306,
+      "sha256": "cf62ec2a662484417d3fdc4105473f06ad54238de745a25c58eb224fbf91c0b4"
+    },
+    {
+      "path": "dist-fix/assets/bg-main-menu-cathedral-v1-a71Bjs8l.webp",
+      "category": "asset",
+      "bytes": 106482,
+      "sha256": "5aacb39ed1783bb84aa1a74946835bce6cd692f9e3d39758353ee991e25e3c99"
+    },
+    {
+      "path": "dist-fix/assets/bg-main-menu-cathedral-v2-base-xXmQ7AyO.webp",
+      "category": "asset",
+      "bytes": 185772,
+      "sha256": "cb425355047563029c3e60392477f1169abb6d7c3b4b16715c213d0e0ad14a0a"
+    },
+    {
+      "path": "dist-fix/assets/bg-main-menu-cathedral-v2-glow-candles-CPGn0-PN.webp",
+      "category": "asset",
+      "bytes": 249130,
+      "sha256": "f97fc6f5016aeeb7a6c4844e7acc4dd0ef5f568403acd0a779be6b487ae281ea"
+    },
+    {
+      "path": "dist-fix/assets/bg-main-menu-cathedral-v2-glow-wisps-CJ0hZwgG.webp",
+      "category": "asset",
+      "bytes": 214596,
+      "sha256": "3ad018cec258504ce4f3b744dc0f0f51e80cb824836dc4f407d4ba52d08e2368"
+    },
+    {
+      "path": "dist-fix/assets/bg-main-menu-cathedral-v2-sprite-candle-00-CtTSOOih.webp",
+      "category": "asset",
+      "bytes": 4278,
+      "sha256": "dbe169928486650ecd9ecc23c3617324b6aafb7f8a8b944daa0590956c696f90"
+    },
+    {
+      "path": "dist-fix/assets/bg-main-menu-cathedral-v2-sprite-candle-03-CQ7WwvRo.webp",
+      "category": "asset",
+      "bytes": 4688,
+      "sha256": "86be4766d3d8a4c7778e9d1e2cf7caada474cd89083214f8f17de2a176036a16"
+    },
+    {
+      "path": "dist-fix/assets/bg-main-menu-cathedral-v2-sprite-candle-26-C4ami_fo.webp",
+      "category": "asset",
+      "bytes": 4856,
+      "sha256": "d631833b42576535e3d2795ec6a5ca66bb65648766a38b3d798af9adc0a1608d"
+    },
+    {
+      "path": "dist-fix/assets/bg-main-menu-cathedral-v2-sprite-candle-27-CSe1wBSS.webp",
+      "category": "asset",
+      "bytes": 4102,
+      "sha256": "d93dfade7d4991d439bd6165695cf4cc15cc505068be4e01cb16b7d820550bb3"
+    },
+    {
+      "path": "dist-fix/assets/bg-mode-classic-v1-CncKHjrQ.webp",
+      "category": "asset",
+      "bytes": 216262,
+      "sha256": "122afba5357bf0248800642c672ab5003bf3d9c359fd39a82ecca79fab0692e4"
+    },
+    {
+      "path": "dist-fix/assets/bg-mode-classic-v2-base-_ETMGhKA.webp",
+      "category": "asset",
+      "bytes": 379524,
+      "sha256": "d4aa4ecb79030451028ec685f381f1cdd76e96638912968e8ed5a398191e1353"
+    },
+    {
+      "path": "dist-fix/assets/bg-mode-classic-v2-glow-moon-B7vJNu_2.webp",
+      "category": "asset",
+      "bytes": 52718,
+      "sha256": "be846eb811e7ec9e166b5f5cb214f6b05ac065a9a115284705da8fdb02b21baa"
+    },
+    {
+      "path": "dist-fix/assets/bg-mode-classic-v2-glow-runes-DzmAPlYD.webp",
+      "category": "asset",
+      "bytes": 631808,
+      "sha256": "aa5c4117761a6ff58369e9f3fffd1165ede9cba939f43ff280fa0065d43a226b"
+    },
+    {
+      "path": "dist-fix/assets/bg-mode-classic-v2-sprite-vortex-CTQ1iRgN.webp",
+      "category": "asset",
+      "bytes": 11990,
+      "sha256": "79c79eb50063e29dba08365a9aea770d9585a102e526000beb547a97070deda5"
+    },
+    {
+      "path": "dist-fix/assets/bg-mode-classic-v2-stars-C2a5NYow.webp",
+      "category": "asset",
+      "bytes": 183096,
+      "sha256": "8eeea42860ceca7ecb8e87a163f00147567a2594a3a3d741a20e1ed9d4a49b91"
+    },
+    {
+      "path": "dist-fix/assets/bg-mode-daily-v1-CPysKVcA.webp",
+      "category": "asset",
+      "bytes": 246616,
+      "sha256": "a91893c541c19cb4d6bf1239053ed4e23f617d7e8da272080d4240443956ceea"
+    },
+    {
+      "path": "dist-fix/assets/bg-mode-endless-v1-Difso7OL.webp",
+      "category": "asset",
+      "bytes": 77548,
+      "sha256": "26df90c241e31e3c03c719ccb71a785f2f34216cde8efba32362b55a9a35fd78"
+    },
+    {
+      "path": "dist-fix/assets/bg-mode-meditation-v1-C8dc5lK_.webp",
+      "category": "asset",
+      "bytes": 37356,
+      "sha256": "fe6874b281305530182f922d7e7508874131fef738c154f2fdd4349df734c1f5"
+    },
+    {
+      "path": "dist-fix/assets/bg-mode-mirror-puzzle-v1-CV9Pme3-.webp",
+      "category": "asset",
+      "bytes": 64432,
+      "sha256": "900da0dbeeb0734160bf53911addcde15e84a876292d7388c36987a379d6f767"
+    },
+    {
+      "path": "dist-fix/assets/bg-mode-pass-and-play-v1-CLtLS1hU.webp",
+      "category": "asset",
+      "bytes": 91146,
+      "sha256": "b4d4666f65c9430c974bb8bd3f7d25f087aa4847d7a03c1bc74268409dbddeb2"
+    },
+    {
+      "path": "dist-fix/assets/bg-mode-pin-vow-v1-CxuAoJns.webp",
+      "category": "asset",
+      "bytes": 76094,
+      "sha256": "3ad438dbbe6488218814eb892924caa9c2dab3b4d27a46110833c09f8247d3a8"
+    },
+    {
+      "path": "dist-fix/assets/bg-mode-practice-v1-DEsZnahk.webp",
+      "category": "asset",
+      "bytes": 48772,
+      "sha256": "2a2bb073fcaa47f13d94e849721d12442257765267d4232dc99a9961d1a775fe"
+    },
+    {
+      "path": "dist-fix/assets/bg-mode-puzzle-v1-DsUZ_xIn.webp",
+      "category": "asset",
+      "bytes": 79212,
+      "sha256": "6691bcfa6c9008c3d05dc41e36e8cfcbcea4a8b9ce94f7cc48f1b3c14cbcab14"
+    },
+    {
+      "path": "dist-fix/assets/bg-mode-scholar-v1-7A-PohJ9.webp",
+      "category": "asset",
+      "bytes": 94864,
+      "sha256": "05bc8f2e5387c74eaf7183be5a932543fd6e40c719c7b89469f5822ef0d555e6"
+    },
+    {
+      "path": "dist-fix/assets/bg-mode-wild-v1-Dzclg5Ze.webp",
+      "category": "asset",
+      "bytes": 96700,
+      "sha256": "d258d9381a476fdb1b7b32ec9ebbb21ffadd1069b6e46d4669d3b7933bd8e3fe"
+    },
+    {
+      "path": "dist-fix/assets/boss-intro-C9tZcxQ1.ogg",
+      "category": "asset",
+      "bytes": 67108,
+      "sha256": "909beb37d83756608a83dc7c533f5bea5bdf799318f19e78114704c944994f65"
+    },
+    {
+      "path": "dist-fix/assets/card-back-abyss-serpent-glow-DeqD2gKS.webp",
+      "category": "asset",
+      "bytes": 110764,
+      "sha256": "0c3ad2daa44686e7a8009ed2a8faf1180848d2bccb0b106c8e3ab62785ad4900"
+    },
+    {
+      "path": "dist-fix/assets/card-back-abyss-serpent-rcBEXcei.webp",
+      "category": "asset",
+      "bytes": 205520,
+      "sha256": "68dda1c2743bb8808aa515ee4b8b6d4277649fc682ea686cc20c85fc2f7127a9"
+    },
+    {
+      "path": "dist-fix/assets/card-back-abyss-serpent-spin-D-f8Opgq.webp",
+      "category": "asset",
+      "bytes": 106142,
+      "sha256": "019fbe01e2be4ac5bb9e7ece1a98f26e997e63c94b7e9bb7dd4b982a92bbe1fc"
+    },
+    {
+      "path": "dist-fix/assets/card-back-cartographer-astrolabe-D8Oaz6jT.webp",
+      "category": "asset",
+      "bytes": 196000,
+      "sha256": "31a877d5107c06f8c6e6a2a093c3a250f29e0324681969daee3e5b66d8e967b6"
+    },
+    {
+      "path": "dist-fix/assets/card-back-cartographer-astrolabe-glow-DUPkWjkm.webp",
+      "category": "asset",
+      "bytes": 89880,
+      "sha256": "8c036dbc7a2b7135311481e1197f6fba6609d3295dd1351d160440f58919240f"
+    },
+    {
+      "path": "dist-fix/assets/card-back-cartographer-astrolabe-spin-CWvMovBU.webp",
+      "category": "asset",
+      "bytes": 155920,
+      "sha256": "cf4e6c1d8336503b09e34d1ff78ced4153f51c310127d74ca184911628fece0a"
+    },
+    {
+      "path": "dist-fix/assets/card-back-element-ember-AHj-gB1n.webp",
+      "category": "asset",
+      "bytes": 4534,
+      "sha256": "c19e4d5ea2fdc10da463a45d21654fb08c67647758a2f7db87f6a79088c1cb98"
+    },
+    {
+      "path": "dist-fix/assets/card-back-element-moss-C1sCpgIJ.webp",
+      "category": "asset",
+      "bytes": 9354,
+      "sha256": "845f6c0c9158ab85d90313ea77c771fbb56503df219ce5de928f6d380bf7ae69"
+    },
+    {
+      "path": "dist-fix/assets/card-back-ember-crown-CuN5bYKF.webp",
+      "category": "asset",
+      "bytes": 201528,
+      "sha256": "1a2f319b6197de9bd921a28d4355f79f77129557cbf05db3ea2b27e82ae12173"
+    },
+    {
+      "path": "dist-fix/assets/card-back-ember-crown-glow-DrRZSeTH.webp",
+      "category": "asset",
+      "bytes": 68098,
+      "sha256": "ef050dcea23fe5206b28604540510fd7f7cb73220d36b8d58a2f8ea4acd77173"
+    },
+    {
+      "path": "dist-fix/assets/card-back-ember-crown-spin-D93tJy6B.webp",
+      "category": "asset",
+      "bytes": 106266,
+      "sha256": "8d1b681eeb54c11f297e5c3d4a82a4d9e813ed0c1f151c748d2a278dc1459bea"
+    },
+    {
+      "path": "dist-fix/assets/card-back-glow-runes-BE-9FV4-.webp",
+      "category": "asset",
+      "bytes": 155404,
+      "sha256": "6fa634b8b3326f84a095149e7390f54a46f4981103e49110f0082e47cbe9cf3a"
+    },
+    {
+      "path": "dist-fix/assets/card-back-keepers-keys-Byb1Jy9i.webp",
+      "category": "asset",
+      "bytes": 246822,
+      "sha256": "53dd496dfee5057204cda051ab8cf031bd553c855b1088b36bf9a40dc513d929"
+    },
+    {
+      "path": "dist-fix/assets/card-back-keepers-keys-glow-Ckk0oNtC.webp",
+      "category": "asset",
+      "bytes": 79068,
+      "sha256": "fea98e8322cc5b61a29195e0dc1fdd9e080101d7916b4a8f1c94116b09e67d9d"
+    },
+    {
+      "path": "dist-fix/assets/card-back-keepers-keys-spin-BUZdPATg.webp",
+      "category": "asset",
+      "bytes": 110662,
+      "sha256": "0e5842688703330b3cbf46c5bc9f1e610f02a8fe2f9f5dd2e82e532ecfa08d86"
+    },
+    {
+      "path": "dist-fix/assets/card-back-lantern-moth-9Bq9_Q_K.webp",
+      "category": "asset",
+      "bytes": 137004,
+      "sha256": "27035618e0f8148065657e4cf0d0c8655310a881086f74b78f2cd3136dcb22dd"
+    },
+    {
+      "path": "dist-fix/assets/card-back-lantern-moth-glow-Bjqbf6oS.webp",
+      "category": "asset",
+      "bytes": 75232,
+      "sha256": "58c367f15bfc0b10972e45aa86f2d4776da8288407ee413a4977b23968a470db"
+    },
+    {
+      "path": "dist-fix/assets/card-back-lantern-moth-spin-BRf9sH0V.webp",
+      "category": "asset",
+      "bytes": 95312,
+      "sha256": "7bc9c2d51960d6fd2fc81602c9a5d8f5b77897b58991cd4d8fc836bea9311b08"
+    },
+    {
+      "path": "dist-fix/assets/card-back-painted-zT9nml9V.webp",
+      "category": "asset",
+      "bytes": 430608,
+      "sha256": "61bab2c30328265e08807066e31ec02619e89060cc978161dfce12efa718da6c"
+    },
+    {
+      "path": "dist-fix/assets/card-back-spin-Ni3eK3La.webp",
+      "category": "asset",
+      "bytes": 271694,
+      "sha256": "acb5d6d1d98350795fe2bc8b9d9b221522ac816a76d2f79f0b32e62739604ae0"
+    },
+    {
+      "path": "dist-fix/assets/card-back-warden-seal-DoMGWhWJ.webp",
+      "category": "asset",
+      "bytes": 168120,
+      "sha256": "20a7edeaa4ef407da15ac845cde5ad8fe852ee9b7b9d79fa8d49ca07dc4d8c39"
+    },
+    {
+      "path": "dist-fix/assets/card-back-warden-seal-glow-CqEWOwN-.webp",
+      "category": "asset",
+      "bytes": 63740,
+      "sha256": "71f0af244c937d77e1adbe8efa42222cdab5a528d0a15c3bc5022972da5cbc91"
+    },
+    {
+      "path": "dist-fix/assets/card-back-warden-seal-spin-Coa0fhNH.webp",
+      "category": "asset",
+      "bytes": 74484,
+      "sha256": "07299f5c464b5371f45b9390b387077e1e14da2641386fa64ef746ef17fafbdc"
+    },
+    {
+      "path": "dist-fix/assets/card-face-glow-D48eGG-V.webp",
+      "category": "asset",
+      "bytes": 62722,
+      "sha256": "719dade6b762d49623e1ec9a8b72dc900e9d1077854f5dc46f7fd9bd9e1d17e1"
+    },
+    {
+      "path": "dist-fix/assets/cardFaceDetail-Hb8HSVdq.js",
+      "category": "other",
+      "bytes": 2053,
+      "sha256": "8f1e489052f0730b98d42c4efa8f5e904698ffe7ae72ee09a17db71b55a7c44c"
+    },
+    {
+      "path": "dist-fix/assets/cardFaceDetail-Hb8HSVdq.js.map",
+      "category": "other",
+      "bytes": 13106,
+      "sha256": "e9199c035fcb0c788847f441ccff103c459fa42472f9200b9170a80fd3843a4d"
+    },
+    {
+      "path": "dist-fix/assets/cartographer-turn-zk8ZjTSq.ogg",
+      "category": "asset",
+      "bytes": 20532,
+      "sha256": "8379cefe4d5d3c7a673d8fa7f2496ba9b606f450cc07698d8e630a70a1967346"
+    },
+    {
+      "path": "dist-fix/assets/cinzel-latin-500-normal-BQI1hJxy.woff2",
+      "category": "asset",
+      "bytes": 14600,
+      "sha256": "e3c0e2ece8aa8c67dc43db73fa9124b2fafc27933a7a74c5ead4dfd28fab2de5"
+    },
+    {
+      "path": "dist-fix/assets/cinzel-latin-500-normal-DVA-NKib.woff",
+      "category": "asset",
+      "bytes": 17072,
+      "sha256": "5ac880137c1e01bb513e8db9049e1fffacb6591f8ef619cbb1434d65b6bcb766"
+    },
+    {
+      "path": "dist-fix/assets/cinzel-latin-600-normal-C4M8-_l5.woff",
+      "category": "asset",
+      "bytes": 17176,
+      "sha256": "b189c236702b3e0a6274ef6ab5dfc3924f3381729bf4203e05e2a3b3579192c3"
+    },
+    {
+      "path": "dist-fix/assets/cinzel-latin-600-normal-DdCmoF-5.woff2",
+      "category": "asset",
+      "bytes": 14776,
+      "sha256": "1c7206d2e9bc595f6b43967784e9be40d562a4744e77351a57ae674a355b9f77"
+    },
+    {
+      "path": "dist-fix/assets/cinzel-latin-700-normal-Ca1xIpTQ.woff2",
+      "category": "asset",
+      "bytes": 14684,
+      "sha256": "f763485b99e209a68b3242ffd83cdf30805fec91a112c8928c4f2e08daa962e2"
+    },
+    {
+      "path": "dist-fix/assets/cinzel-latin-700-normal-DF3_tZ4d.woff",
+      "category": "asset",
+      "bytes": 17156,
+      "sha256": "d4083979a1e53e009d1fb05c0e4d607ba24ef56268ab062e05fca40fd81c3cad"
+    },
+    {
+      "path": "dist-fix/assets/cinzel-latin-800-normal-C3y_3H8U.woff",
+      "category": "asset",
+      "bytes": 17248,
+      "sha256": "b0f5531d66a43ccceb986f5baf2c4d169a41f31571ad02d05e9bbedd726eb82f"
+    },
+    {
+      "path": "dist-fix/assets/cinzel-latin-800-normal-Cl7zscEi.woff2",
+      "category": "asset",
+      "bytes": 14864,
+      "sha256": "7a5be7ce3c419e7e0971778b8d85768b23de8eaa23dcc18149ab451c4c6b928a"
+    },
+    {
+      "path": "dist-fix/assets/cormorant-garamond-cyrillic-400-italic-AH1vqu4S.woff",
+      "category": "asset",
+      "bytes": 16012,
+      "sha256": "0fbe68f0ae86850291607fed0654535ca0e4e59774f2083be8e6a2b0838330fe"
+    },
+    {
+      "path": "dist-fix/assets/cormorant-garamond-cyrillic-400-italic-D3GtrbRZ.woff2",
+      "category": "asset",
+      "bytes": 12720,
+      "sha256": "109ce34012f204b9794f2fa2e8e6fdff52b156636cd5da86d86ae7142b48aa03"
+    },
+    {
+      "path": "dist-fix/assets/cormorant-garamond-cyrillic-400-normal-CVFrM67f.woff",
+      "category": "asset",
+      "bytes": 15696,
+      "sha256": "11a86b7cdc25186a0a119cfc4e9269032ae8b11aa9e70acf98e48ac5d05e390d"
+    },
+    {
+      "path": "dist-fix/assets/cormorant-garamond-cyrillic-400-normal-DD2KOZkl.woff2",
+      "category": "asset",
+      "bytes": 12776,
+      "sha256": "0d23162e67528fdc5fe1b12bedc525a69bbdc86d5d9f3c2ee9e9ee459934ecd4"
+    },
+    {
+      "path": "dist-fix/assets/cormorant-garamond-cyrillic-500-normal-CyAY5ZLS.woff2",
+      "category": "asset",
+      "bytes": 12920,
+      "sha256": "30aec8d9cdb4ea84534ffcd7c58b0f06069f63dc177b5aafd7438627dfe10fb8"
+    },
+    {
+      "path": "dist-fix/assets/cormorant-garamond-cyrillic-500-normal-DkJXBcIH.woff",
+      "category": "asset",
+      "bytes": 15760,
+      "sha256": "77aa93b818437cd94c9b77eb8f06593a7401696bc05af21cb199ec8fa540c706"
+    },
+    {
+      "path": "dist-fix/assets/cormorant-garamond-cyrillic-600-normal-C2atO-64.woff2",
+      "category": "asset",
+      "bytes": 13016,
+      "sha256": "012bad3c47fada69f033bab125a60357379d69080ecfd37282e636f8390c6bf9"
+    },
+    {
+      "path": "dist-fix/assets/cormorant-garamond-cyrillic-600-normal-FNmA3REe.woff",
+      "category": "asset",
+      "bytes": 15824,
+      "sha256": "bd9271a11ce512935f8eb74d3663cec7b70640917b80eaeaee3acc2804b3f96e"
+    },
+    {
+      "path": "dist-fix/assets/cormorant-garamond-latin-400-italic-BLh7T8o8.woff",
+      "category": "asset",
+      "bytes": 32888,
+      "sha256": "337d07118277acbf5a0eb19c602aaf917b2485585360f2c7139ce42d9d4e6cc1"
+    },
+    {
+      "path": "dist-fix/assets/cormorant-garamond-latin-400-italic-Dc_OZ8oc.woff2",
+      "category": "asset",
+      "bytes": 23660,
+      "sha256": "e48e58027030df56869b795ca6f19b7012158275f7ad7cde1900b4a0b68d02e2"
+    },
+    {
+      "path": "dist-fix/assets/cormorant-garamond-latin-400-normal-B-1hWBU7.woff2",
+      "category": "asset",
+      "bytes": 22876,
+      "sha256": "8048ac209bec741e1c29cd0cfac5aac1c0c2ba8c3ddbd4a58fa9bd92ef5c63c2"
+    },
+    {
+      "path": "dist-fix/assets/cormorant-garamond-latin-400-normal-B7YtguxJ.woff",
+      "category": "asset",
+      "bytes": 30980,
+      "sha256": "b926f33f9d3d5cb64e639b8fe9ad5380560a63f3e7a29d212f2b80a2d22ec051"
+    },
+    {
+      "path": "dist-fix/assets/cormorant-garamond-latin-500-normal-BsRWmXhO.woff2",
+      "category": "asset",
+      "bytes": 23312,
+      "sha256": "8197bf53615ddc8c423f444c7f0eec63b7fa0ba093fcfbec60dfdd28429b0fc8"
+    },
+    {
+      "path": "dist-fix/assets/cormorant-garamond-latin-500-normal-zIXX3Q-H.woff",
+      "category": "asset",
+      "bytes": 31372,
+      "sha256": "314ee3edd5ddcdef5cf2374c1126b8be9f7f1ebd6c5c66a23c237f3b836a3ec1"
+    },
+    {
+      "path": "dist-fix/assets/cormorant-garamond-latin-600-normal-2CBVLo0M.woff",
+      "category": "asset",
+      "bytes": 31304,
+      "sha256": "6d837ba78b1d06e83248201bfc5de93b6e1c67aed36820021cff3db9602542c8"
+    },
+    {
+      "path": "dist-fix/assets/cormorant-garamond-latin-600-normal-Co1r35X9.woff2",
+      "category": "asset",
+      "bytes": 23396,
+      "sha256": "ae062b6d5ae308e7edf61b28b07b9984bbb6e961b1f34d9b2c2f4389c33f21ea"
+    },
+    {
+      "path": "dist-fix/assets/dailyMusicFinish.worker-vPTABYPj.js",
+      "category": "other",
+      "bytes": 2035,
+      "sha256": "eccdc194a22bf7290ad2a9eabeba904d84b4690f7f38e0bf225719228eb4bffe"
+    },
+    {
+      "path": "dist-fix/assets/dailyMusicFinish.worker-vPTABYPj.js.map",
+      "category": "other",
+      "bytes": 11558,
+      "sha256": "234b891309d50781645454a3a8b3b25fd417d65b42f30aa1c845f229c3a594c3"
+    },
+    {
+      "path": "dist-fix/assets/de-COePZojr.json",
+      "category": "configuration",
+      "bytes": 447798,
+      "sha256": "6a08a83ce07cfcd20c4d97d07a380b774b4d17010440fee0a3fdd1be0583d297"
+    },
+    {
+      "path": "dist-fix/assets/de-CrH3N1oJ.js",
+      "category": "other",
+      "bytes": 97,
+      "sha256": "e6584226e2016df297a4686f3687f788b570c02791ea3869ec0100c43e1c4761"
+    },
+    {
+      "path": "dist-fix/assets/de-CrH3N1oJ.js.map",
+      "category": "other",
+      "bytes": 190,
+      "sha256": "431583df78e4d24970f8b5eac86edfac2132c5c279cd895b97a1b8b09d2a6364"
+    },
+    {
+      "path": "dist-fix/assets/demo-ambience-loop-0lfDWEpL.ogg",
+      "category": "asset",
+      "bytes": 352411,
+      "sha256": "b6c397488b9c70c70b559f4d9a72c27c937bea60207edbb12705643b162aa71a"
+    },
+    {
+      "path": "dist-fix/assets/door-ember-base-CJluWyVg.webp",
+      "category": "asset",
+      "bytes": 23348,
+      "sha256": "7e4ba7ebe6968b216e23c4c3b5cf82e7f5061f8246248e81da8bfe1ec32c2f36"
+    },
+    {
+      "path": "dist-fix/assets/door-ember-glow-Ck1dt3Lc.webp",
+      "category": "asset",
+      "bytes": 46258,
+      "sha256": "983479d174954ded47aab568d2e048229404def456c52ea5a16d8289af0c3756"
+    },
+    {
+      "path": "dist-fix/assets/door-frost-base-CMXZrfiV.webp",
+      "category": "asset",
+      "bytes": 23108,
+      "sha256": "32d7ec07c37931ed9fcb79f9ca50c829f11ca43413b7dbd16025d1615ef05ad2"
+    },
+    {
+      "path": "dist-fix/assets/door-frost-glow-B_dR9cSO.webp",
+      "category": "asset",
+      "bytes": 82956,
+      "sha256": "ba6c23ccf7b0d30f055066eed8298df173672fbdee0885421ca2e59237b136e7"
+    },
+    {
+      "path": "dist-fix/assets/door-grove-base-CFIz7rCU.webp",
+      "category": "asset",
+      "bytes": 29580,
+      "sha256": "782b9ef7b794d1d9121f4be4163357c6aae8c1a764eb42d2a4799900e2d0e738"
+    },
+    {
+      "path": "dist-fix/assets/door-grove-glow-UngJfpkt.webp",
+      "category": "asset",
+      "bytes": 26108,
+      "sha256": "c10daf35c1bccf13363186240cabf1ea30b13a6cdf2724a3f468222378482236"
+    },
+    {
+      "path": "dist-fix/assets/door-storm-base-DLfuJp9X.webp",
+      "category": "asset",
+      "bytes": 16828,
+      "sha256": "9fdd337343d85bcd458382dc3a801c7f97a12ac6af05f3f6490a129e1b327f6a"
+    },
+    {
+      "path": "dist-fix/assets/door-storm-glow-BIykqhid.webp",
+      "category": "asset",
+      "bytes": 60200,
+      "sha256": "b6a94cbc70a69598ce0613ed3a8c153898d1b31027f827da4814e741fb47ef1c"
+    },
+    {
+      "path": "dist-fix/assets/door-tide-base-dcwW-agN.webp",
+      "category": "asset",
+      "bytes": 24252,
+      "sha256": "a3f3bec15308ea173990b44a65b5f70dfb9be646ea4a3203619d9598c307d561"
+    },
+    {
+      "path": "dist-fix/assets/door-tide-glow-DkoP5rnb.webp",
+      "category": "asset",
+      "bytes": 50856,
+      "sha256": "b0df30b897f7cb44bd3a58716a4444f411ac190c38fe60bf3f38f0f20416f724"
+    },
+    {
+      "path": "dist-fix/assets/dread-climb-2kXlfVW8.ogg",
+      "category": "asset",
+      "bytes": 46708,
+      "sha256": "1bc36c8bcdecb4141eecb5646310df9750331823cc24cfdb5a8a87492da53f29"
+    },
+    {
+      "path": "dist-fix/assets/drop-common-C1sTuvJ9.ogg",
+      "category": "asset",
+      "bytes": 5368,
+      "sha256": "55daea04c27bbd584717640cc32b6f99f9151b9d5044465f5da53904a4d1295b"
+    },
+    {
+      "path": "dist-fix/assets/drop-epic-D0-yqXYU.ogg",
+      "category": "asset",
+      "bytes": 14680,
+      "sha256": "21aaaa6cef3f20282eb766ad504e79288bf3247fb880355dfd43a2ce11a8ab31"
+    },
+    {
+      "path": "dist-fix/assets/drop-legendary-qoymY6rv.ogg",
+      "category": "asset",
+      "bytes": 8827,
+      "sha256": "c6dcc92ba921ac8de7e2c8c8c59483707c64af71d6fdafac1367b7efffc8e5b2"
+    },
+    {
+      "path": "dist-fix/assets/drop-rare-zua-_snq.ogg",
+      "category": "asset",
+      "bytes": 4809,
+      "sha256": "c916bc16e8edeb9b55571a30dea7ac880328bed4205f0910c8ae3b576fe5a0e1"
+    },
+    {
+      "path": "dist-fix/assets/drop-uncommon-CIA3rPFT.ogg",
+      "category": "asset",
+      "bytes": 6070,
+      "sha256": "4539e2c0ae18001c318d43021e7aee19a60639b01d3866a9d62192930338ea39"
+    },
+    {
+      "path": "dist-fix/assets/edge-D2HFwHS7.png",
+      "category": "asset",
+      "bytes": 129464,
+      "sha256": "30c52c9d94895d1af4a58b8b7a83c0fca1c4813446d21edab812e2fbd64a5696"
+    },
+    {
+      "path": "dist-fix/assets/edge-roughness-BKZHUI5n.png",
+      "category": "asset",
+      "bytes": 289855,
+      "sha256": "1564c9176c8193e31006afbded40316a0bf98b5286c5c79b37ad8b36c7641b81"
+    },
+    {
+      "path": "dist-fix/assets/ember-ambience-BkNEotPB.ogg",
+      "category": "asset",
+      "bytes": 428694,
+      "sha256": "0285816ad79a128d61694a866a53b1a61e56c3fcd03fcf7a5f69015a7f6544c9"
+    },
+    {
+      "path": "dist-fix/assets/emblem-cartographer-BT5Hnbj-.webp",
+      "category": "asset",
+      "bytes": 4390,
+      "sha256": "b26fb60ea83daa23b2c3d89b58fdc6862e6d5d2ce98c30167c56abe49e15a91e"
+    },
+    {
+      "path": "dist-fix/assets/emblem-keeper-BKx86pn2.webp",
+      "category": "asset",
+      "bytes": 4436,
+      "sha256": "128da311e44aaa4943c439ad31e5144949275063bec26cd56d21f79ea9cb4317"
+    },
+    {
+      "path": "dist-fix/assets/es-BDeA7NPJ.json",
+      "category": "configuration",
+      "bytes": 449746,
+      "sha256": "c8605bd06817b027d1c2d26249a186fe18622908a52bf7aea03979e04156480b"
+    },
+    {
+      "path": "dist-fix/assets/es-BKPxTPrH.js",
+      "category": "other",
+      "bytes": 97,
+      "sha256": "507b490c6509119f28bc2e5d0360a14253a0a2cb44a9cd0dc8a9f12c38faf66e"
+    },
+    {
+      "path": "dist-fix/assets/es-BKPxTPrH.js.map",
+      "category": "other",
+      "bytes": 190,
+      "sha256": "24787ebe8c7fc2446f193dc88cadd6beccdc3147e149b4583c41a3571aeb81f6"
+    },
+    {
+      "path": "dist-fix/assets/face-panel-01-x4KfjZTT.webp",
+      "category": "asset",
+      "bytes": 30174,
+      "sha256": "89a5c13838de59b1cbe158caa442d868bd6d865e06ace92472a66ee8c9ba2a96"
+    },
+    {
+      "path": "dist-fix/assets/face-panel-02-Bb9x9xZI.webp",
+      "category": "asset",
+      "bytes": 41500,
+      "sha256": "3e1f1e038b8e82d67e94330926945b0d94b25086e687d18033f195a871590edd"
+    },
+    {
+      "path": "dist-fix/assets/face-panel-03-lf3Lm9mx.webp",
+      "category": "asset",
+      "bytes": 23288,
+      "sha256": "00628346ccc7e99048764ac8b5168cb076e5a4eb02a43f0491a031d7d129347d"
+    },
+    {
+      "path": "dist-fix/assets/face-panel-04-1TOp5e2S.webp",
+      "category": "asset",
+      "bytes": 38052,
+      "sha256": "a6fc50ecf41bf523593ff3e3824758c3d2ee52bca77d220cc0f0f951d0b92a1d"
+    },
+    {
+      "path": "dist-fix/assets/face-panel-05-RwOC0o_D.webp",
+      "category": "asset",
+      "bytes": 25288,
+      "sha256": "ddeea7ea91f6bbc4dc4c03acc43284705bfb9e99f8b33496a1a32af08a3b41d3"
+    },
+    {
+      "path": "dist-fix/assets/face-panel-06-DGHRWpWd.webp",
+      "category": "asset",
+      "bytes": 48040,
+      "sha256": "c391b065669b01c7d85a184da9cdaa48eff89ad026fd22684388c6130fa26938"
+    },
+    {
+      "path": "dist-fix/assets/face-panel-07-DYmFNIqT.webp",
+      "category": "asset",
+      "bytes": 22912,
+      "sha256": "ad3b37167ba1634e92b00bb4315b5c503725315fd4a0b8186f00bfa7197e980d"
+    },
+    {
+      "path": "dist-fix/assets/face-panel-08-CEB7z4xZ.webp",
+      "category": "asset",
+      "bytes": 34322,
+      "sha256": "b910189857a9939b93fba4c2a9ab2d87a918a3bc6b28cadc36165d522a3e786f"
+    },
+    {
+      "path": "dist-fix/assets/face-panel-09-B-yU_3g_.webp",
+      "category": "asset",
+      "bytes": 46204,
+      "sha256": "34e6d2b0b7563948d85376e26c7876f46d388510de925955ad336fbdd4db0b0c"
+    },
+    {
+      "path": "dist-fix/assets/face-panel-10-nQsMwSnZ.webp",
+      "category": "asset",
+      "bytes": 20224,
+      "sha256": "104448f3ac34b4fb43253ab2599d69eed47e27b5390728eaf155061f6ba78678"
+    },
+    {
+      "path": "dist-fix/assets/face-panel-11-BkdDxngf.webp",
+      "category": "asset",
+      "bytes": 39894,
+      "sha256": "08a396a480d02e8cf60f8b6fc0c4861b536322536f6e0730aaf64dfabcb7bc15"
+    },
+    {
+      "path": "dist-fix/assets/face-panel-12-BSAhbtc_.webp",
+      "category": "asset",
+      "bytes": 45972,
+      "sha256": "f3b8e439e135614bd0a60dda4d7c315157d9f5dee44077a36960b2814988c7b7"
+    },
+    {
+      "path": "dist-fix/assets/face-panel-13-DeXrW5Br.webp",
+      "category": "asset",
+      "bytes": 33416,
+      "sha256": "b9524cb121931b4dbd924ad8f35b6395a954f52e56b983fe003c27a36175e864"
+    },
+    {
+      "path": "dist-fix/assets/face-panel-14-66w-R-Z5.webp",
+      "category": "asset",
+      "bytes": 34560,
+      "sha256": "c34cda2bc0c80f49b48aba9af6d08592b4da58140d41c1ce10ba5055e2617159"
+    },
+    {
+      "path": "dist-fix/assets/face-panel-15-dmFkfv_R.webp",
+      "category": "asset",
+      "bytes": 44728,
+      "sha256": "1abf5e7a4b2683f1f5a79ff8f3b30a855409093ba7d3e0aad7daac98a0ec150f"
+    },
+    {
+      "path": "dist-fix/assets/face-panel-16-BCBOBpOJ.webp",
+      "category": "asset",
+      "bytes": 20384,
+      "sha256": "4c531b1c5a9ecf00bbf61670bb0dd52ebac413874c7bcdfb74d467959ecfa8b3"
+    },
+    {
+      "path": "dist-fix/assets/face-panel-17-BNNywkaJ.webp",
+      "category": "asset",
+      "bytes": 30586,
+      "sha256": "a2475d6a859d81f7bcdaf74007869a23577a066bc3b943e68aa5e23c0c1d939e"
+    },
+    {
+      "path": "dist-fix/assets/face-panel-18-DLsPzXSE.webp",
+      "category": "asset",
+      "bytes": 38928,
+      "sha256": "1fee26c718c3abed144e7e8bb994db44ca6ea86860e8759c8217abb16f8d4b9f"
+    },
+    {
+      "path": "dist-fix/assets/face-panel-19-DkMMnidX.webp",
+      "category": "asset",
+      "bytes": 31194,
+      "sha256": "b6afff6b074f4dcd260f15829c6fef99d29ef6cdf31fb24d0e4a3842de6ead41"
+    },
+    {
+      "path": "dist-fix/assets/face-panel-20-Bi47HLp5.webp",
+      "category": "asset",
+      "bytes": 41578,
+      "sha256": "17878607d149476aac05615b93a4f5ad3e15fe1c21f42cc9e9b6faebb5b632de"
+    },
+    {
+      "path": "dist-fix/assets/face-panel-21-D8iVMgMV.webp",
+      "category": "asset",
+      "bytes": 33122,
+      "sha256": "96104eb79725c87ce80f1f893367706e5c333158500f2ee231af013f10655807"
+    },
+    {
+      "path": "dist-fix/assets/face-panel-22-NXih8_EL.webp",
+      "category": "asset",
+      "bytes": 36072,
+      "sha256": "24a823406aaf0634187c04f7a2d4fd21785ddb0925fadeddbd206d4028fcb053"
+    },
+    {
+      "path": "dist-fix/assets/face-panel-23-DvH8Az6I.webp",
+      "category": "asset",
+      "bytes": 28128,
+      "sha256": "83bbe0c91e268600c6d5d7e0b4f79387bbd74c4a407b98cd0465edb4c65611d9"
+    },
+    {
+      "path": "dist-fix/assets/face-panel-24-CNKDZQKz.webp",
+      "category": "asset",
+      "bytes": 50428,
+      "sha256": "39479cc78e4b28fa7a66509748dd6f4eedfaf9e4ed234abec2ca8d9bfa631ccb"
+    },
+    {
+      "path": "dist-fix/assets/face-panel-25-LcnWoAYk.webp",
+      "category": "asset",
+      "bytes": 44054,
+      "sha256": "4763b7f628581a2fc0f218b3d8d10fc1ac2284875aecb8bc3a536258f85ac129"
+    },
+    {
+      "path": "dist-fix/assets/face-panel-26-D1Tw436J.webp",
+      "category": "asset",
+      "bytes": 52516,
+      "sha256": "9993623a0c6805b43d0f36722f0a7ba74e6f7566899d4a4837ae2c7cf6188ec1"
+    },
+    {
+      "path": "dist-fix/assets/face-panel-27-bcz6WopM.webp",
+      "category": "asset",
+      "bytes": 28062,
+      "sha256": "61b8596e94c5e8ef6cc942d5dd04d168a67a20407f27c76e97fe476d3090bee0"
+    },
+    {
+      "path": "dist-fix/assets/face-panel-28-Crv0U9MJ.webp",
+      "category": "asset",
+      "bytes": 33342,
+      "sha256": "3095e195388271e31914251523b0c530f0d8f33a58d6c19b8859a1bee1b76c27"
+    },
+    {
+      "path": "dist-fix/assets/face-panel-29-DviYiwaM.webp",
+      "category": "asset",
+      "bytes": 55800,
+      "sha256": "2ee290e8059856d7a2f76f3e42c6bd1dd92291bbd6cb297e71a01d0a5a8360f9"
+    },
+    {
+      "path": "dist-fix/assets/face-panel-30-DWFxNWiH.webp",
+      "category": "asset",
+      "bytes": 29944,
+      "sha256": "f1011c7000f3cf0ef65441e54e9dab49dba8565c8ffc316ec3c2e1ba3c98f69a"
+    },
+    {
+      "path": "dist-fix/assets/face-panel-31-DVgJltzl.webp",
+      "category": "asset",
+      "bytes": 40662,
+      "sha256": "73db7bbddc17e7f66d238c7a42398e2a91d439511a5ed07e13019df094370251"
+    },
+    {
+      "path": "dist-fix/assets/face-panel-32-CfOSJM7c.webp",
+      "category": "asset",
+      "bytes": 43690,
+      "sha256": "fca19583fd31648955f85926e092aa17b63edb5dd44859fafead94b47b0c2421"
+    },
+    {
+      "path": "dist-fix/assets/face-panel-33-DXXY6_k8.webp",
+      "category": "asset",
+      "bytes": 16382,
+      "sha256": "f7b58ba5b92856e633a716f25f635941914307d8bdaed94ba6738d4b2d6f8867"
+    },
+    {
+      "path": "dist-fix/assets/face-panel-34-Bt9iuMRZ.webp",
+      "category": "asset",
+      "bytes": 19944,
+      "sha256": "708670f94645e20900a8bf121c4371817610601336227242840486f7929fb367"
+    },
+    {
+      "path": "dist-fix/assets/face-panel-35-109AUKa5.webp",
+      "category": "asset",
+      "bytes": 32170,
+      "sha256": "9c2192df24e114b8939ed9074fe1c8598cf276ba67a5d8e8a3d1cb28ea0e2e8d"
+    },
+    {
+      "path": "dist-fix/assets/face-panel-36-hpX_VWh-.webp",
+      "category": "asset",
+      "bytes": 60736,
+      "sha256": "a2cb9c95030661ad9187fac5ab05353f957570ae9ed2ea55c9c63c01cd2097d5"
+    },
+    {
+      "path": "dist-fix/assets/face-panel-37-Bw_4RFzq.webp",
+      "category": "asset",
+      "bytes": 36676,
+      "sha256": "49d33b669f1d5976650dff04270706dc73b903c3270450fcb6a45acc4c65b02b"
+    },
+    {
+      "path": "dist-fix/assets/face-panel-38-BUxoQr3g.webp",
+      "category": "asset",
+      "bytes": 36588,
+      "sha256": "ebaff10544a61b5e0525dd89a3f67523b5168218009a533df0dc07e316850f9b"
+    },
+    {
+      "path": "dist-fix/assets/face-panel-39-D4Ttxb2d.webp",
+      "category": "asset",
+      "bytes": 35596,
+      "sha256": "1785bb03f8de4a33656e5447463dbd958e3fac49cdeba4bd0886b302a66958d6"
+    },
+    {
+      "path": "dist-fix/assets/face-panel-40-BJM5l7ip.webp",
+      "category": "asset",
+      "bytes": 26882,
+      "sha256": "5d8dbde02fad96a038e3de289047a334fe616a6c2f299e518c3c9b11c756de8c"
+    },
+    {
+      "path": "dist-fix/assets/face-panel-41-CR75VuZc.webp",
+      "category": "asset",
+      "bytes": 28518,
+      "sha256": "ed064c38ab1bbffbf6c5c26aaafd28427ee711f6b1fe26284a275f74f0f31326"
+    },
+    {
+      "path": "dist-fix/assets/face-panel-42-G3BKEbX0.webp",
+      "category": "asset",
+      "bytes": 37046,
+      "sha256": "b9fd10ae2c19ddfe2c41e45d8cb11197bb74f8e47b9c7a2ebb461f6dc0a399e9"
+    },
+    {
+      "path": "dist-fix/assets/face-panel-43-DX3vQSHe.webp",
+      "category": "asset",
+      "bytes": 40048,
+      "sha256": "9f00e13f3092f688ba480f3da2ac9e63017151a719b61e0e3a8eca371c53fc25"
+    },
+    {
+      "path": "dist-fix/assets/face-panel-44-B1BQ3qAe.webp",
+      "category": "asset",
+      "bytes": 49102,
+      "sha256": "96ea6b8a098714c44b0636250dd5a82370a7b7e00993423ce73057d1ec5b9209"
+    },
+    {
+      "path": "dist-fix/assets/face-panel-45-CJDHAC2Q.webp",
+      "category": "asset",
+      "bytes": 32266,
+      "sha256": "a9682bdc798780fceebaec47ddd9908b38b7b2f49ea4cf64e3195349d960c059"
+    },
+    {
+      "path": "dist-fix/assets/face-panel-46-xorS7wM3.webp",
+      "category": "asset",
+      "bytes": 26722,
+      "sha256": "bbf94185766b5217b2f24410631a89c376a7aec7b7b0b4d4b911307f456971ba"
+    },
+    {
+      "path": "dist-fix/assets/face-panel-47-BRMA4n0L.webp",
+      "category": "asset",
+      "bytes": 58424,
+      "sha256": "4ea2d70f08830ed6fb3ca1b9fea49cfc3f9e8d46f5ccd704f34b140831e70dc0"
+    },
+    {
+      "path": "dist-fix/assets/face-panel-48-Cqn7JWnW.webp",
+      "category": "asset",
+      "bytes": 43764,
+      "sha256": "0e19158d33e041c0d10fb71a9bd5cc013c065a15baa6a166abad0d4899cd6b9c"
+    },
+    {
+      "path": "dist-fix/assets/face-panel-49-B9ZzCrSQ.webp",
+      "category": "asset",
+      "bytes": 54406,
+      "sha256": "23d0dd08bf544ef94dc50610e1da52cdad3abd58ca77e76fcf1e8b55ac95316f"
+    },
+    {
+      "path": "dist-fix/assets/face-panel-50-BXswNBTK.webp",
+      "category": "asset",
+      "bytes": 30914,
+      "sha256": "4a9ee582f951c2fa8a4a90dd0f2a78b4fe96b4025d7354e2abeb653506d69476"
+    },
+    {
+      "path": "dist-fix/assets/face-panel-51-B0XMsZEA.webp",
+      "category": "asset",
+      "bytes": 34162,
+      "sha256": "eed0a725abd9627aaffab02136d3350c0490d42ab7588976457a045305d4a04f"
+    },
+    {
+      "path": "dist-fix/assets/face-panel-52-BKHthjj4.webp",
+      "category": "asset",
+      "bytes": 43934,
+      "sha256": "324f1d9f60122e7850d2633d137ca95fd78060923823eec0feac8af1623de498"
+    },
+    {
+      "path": "dist-fix/assets/face-panel-53-Cffhbv__.webp",
+      "category": "asset",
+      "bytes": 36412,
+      "sha256": "db6465a0a38cfa7c5db1eb2ab65a132cedae367ee540e5b4ee2f606f4d72083f"
+    },
+    {
+      "path": "dist-fix/assets/face-panel-54-5dpNAqCd.webp",
+      "category": "asset",
+      "bytes": 39818,
+      "sha256": "f8603ec4d5e3a0961d78cf7802c34f6d7ab48bd544a8fb44ae05fe9cfaa65ee6"
+    },
+    {
+      "path": "dist-fix/assets/face-panel-55-BNX1lgE8.webp",
+      "category": "asset",
+      "bytes": 35018,
+      "sha256": "fb8288414a53281e70abd2b1c2b0f3d2a0a7d4258117ed2101dd2d6280bc71dc"
+    },
+    {
+      "path": "dist-fix/assets/face-panel-56-CqbIn2K4.webp",
+      "category": "asset",
+      "bytes": 32656,
+      "sha256": "4c7592a05d2c23d55e275781993ff51414e5f90943b67fa8026fb878424d9fda"
+    },
+    {
+      "path": "dist-fix/assets/face-panel-57-DksRH8DI.webp",
+      "category": "asset",
+      "bytes": 59986,
+      "sha256": "dce19a05645ab6df1d5061265952d5c1460e35b99ff4dd74b224fdd0c511f8fa"
+    },
+    {
+      "path": "dist-fix/assets/face-panel-58-BWsnlHtK.webp",
+      "category": "asset",
+      "bytes": 47494,
+      "sha256": "41c2614874083700e7b0727dfa6a8fa3ab784021b701cd3c579dae5eddd0da97"
+    },
+    {
+      "path": "dist-fix/assets/face-panel-59-Cy-QMi6L.webp",
+      "category": "asset",
+      "bytes": 23224,
+      "sha256": "91008984d9b99f764ee025a588675566018c38259dab72b32346b3bb59777860"
+    },
+    {
+      "path": "dist-fix/assets/face-panel-60-CJVKMAWn.webp",
+      "category": "asset",
+      "bytes": 54826,
+      "sha256": "5fd74783005b7a2f6a7f5fd01d5cf8e77e37b26d8a0186506428bbad38749253"
+    },
+    {
+      "path": "dist-fix/assets/face-panel-61-Bwy4fLp3.webp",
+      "category": "asset",
+      "bytes": 42998,
+      "sha256": "5adc3ee671f79a137655db5bdf397012d6c23dc23a3efac5c79f107dc73b6131"
+    },
+    {
+      "path": "dist-fix/assets/face-panel-62-CCu1mMz8.webp",
+      "category": "asset",
+      "bytes": 21736,
+      "sha256": "59784f7edb65945a2dabeb912366593c2497d9dfbc6277104d6f9f17e6efb192"
+    },
+    {
+      "path": "dist-fix/assets/face-panel-63-CAImlKRE.webp",
+      "category": "asset",
+      "bytes": 52442,
+      "sha256": "433103a4bf1904b93b544a156f32cca1cb209e714c38feb2c6594c82788b5a39"
+    },
+    {
+      "path": "dist-fix/assets/face-panel-64-B-0J3c0R.webp",
+      "category": "asset",
+      "bytes": 40058,
+      "sha256": "defd16cbd913e456bbb20578be49563d82c5d70bbcc0d71e8de84f7fa7d7d53a"
+    },
+    {
+      "path": "dist-fix/assets/face-panel-65-S-shjMMW.webp",
+      "category": "asset",
+      "bytes": 34628,
+      "sha256": "b19c8407e5049ebcc6ebb3080c91d793ec46b5665cb04dfec51d435d74111886"
+    },
+    {
+      "path": "dist-fix/assets/face-panel-66-biu6CmE7.webp",
+      "category": "asset",
+      "bytes": 55096,
+      "sha256": "002b60e4b7e04ae451999551c704727c68430ab16f137d89c9c813ce277494be"
+    },
+    {
+      "path": "dist-fix/assets/face-panel-67-DkjrDsga.webp",
+      "category": "asset",
+      "bytes": 48796,
+      "sha256": "aed12780984704e25c087cbe21507ba230c0aeec0cf6ecb3f1dd1436812a6683"
+    },
+    {
+      "path": "dist-fix/assets/face-panel-68-C9mShQ8o.webp",
+      "category": "asset",
+      "bytes": 40652,
+      "sha256": "b41ebc87a7674c75be08ac2703dc9aa4b65e63257a3c470023ff3197dfe32fa0"
+    },
+    {
+      "path": "dist-fix/assets/face-panel-69-D3S2EVCK.webp",
+      "category": "asset",
+      "bytes": 15502,
+      "sha256": "1c3fad57441162fc1d57b5b7f7ef16a3e520a65dbe833c733e40fb1db805e765"
+    },
+    {
+      "path": "dist-fix/assets/face-panel-70-UV-2AkmN.webp",
+      "category": "asset",
+      "bytes": 37410,
+      "sha256": "d041cf7918109e0e6432a6501c0ad19e6900c184368634210dd3c0280e4d6c18"
+    },
+    {
+      "path": "dist-fix/assets/face-panel-71-ZX9LWZlb.webp",
+      "category": "asset",
+      "bytes": 43102,
+      "sha256": "b753f6de5637bef2bb1cd0ded2c9a22afed3b1fac73b3ddaf371b96fac2e8b08"
+    },
+    {
+      "path": "dist-fix/assets/face-panel-72-CiHBIIB4.webp",
+      "category": "asset",
+      "bytes": 54382,
+      "sha256": "8742507297b6bce3a62e45e69d5962abc39f8ba8f727cf5bea8ee5c0e76fa7f9"
+    },
+    {
+      "path": "dist-fix/assets/face-panel-73-BeJopZ0y.webp",
+      "category": "asset",
+      "bytes": 50850,
+      "sha256": "8c6b33e170f10b4530c55d9f6dd96f9378ed2c80b5d9e9907e1a6a648a3df6a8"
+    },
+    {
+      "path": "dist-fix/assets/face-panel-74-Nz3e5SpA.webp",
+      "category": "asset",
+      "bytes": 32134,
+      "sha256": "852df7423ac1f29d41732a3f66530e6f44c95afa75ab886577f3dc5fec041486"
+    },
+    {
+      "path": "dist-fix/assets/face-panel-75-CjEtSbzG.webp",
+      "category": "asset",
+      "bytes": 45864,
+      "sha256": "5076102c469a37498a01524d7a383150ef0846361f8dff9d93c113d6caacb32e"
+    },
+    {
+      "path": "dist-fix/assets/face-panel-76-CGfuUjtM.webp",
+      "category": "asset",
+      "bytes": 30416,
+      "sha256": "4adb054e2f6e5e4a9aaa46d7be97b12ddb5fb9906083917a72f27f01cf4578b1"
+    },
+    {
+      "path": "dist-fix/assets/face-panel-77-BISc5tsT.webp",
+      "category": "asset",
+      "bytes": 50060,
+      "sha256": "f8deec1c76d81d825844415d2a73d32abcd186222b046c67341e8c61bbf601b0"
+    },
+    {
+      "path": "dist-fix/assets/face-panel-78-CzEp8RW9.webp",
+      "category": "asset",
+      "bytes": 27212,
+      "sha256": "4fd3bdef31fcc77d0730a58859d84b9528f81bb2a1bd3857a5404b0252dc5e2e"
+    },
+    {
+      "path": "dist-fix/assets/face-panel-79-BwuXmUs7.webp",
+      "category": "asset",
+      "bytes": 56452,
+      "sha256": "2e779501b8378094bf60bb6df145d535cf2fbf29686e4ae77f4e49f7588522c8"
+    },
+    {
+      "path": "dist-fix/assets/face-panel-80-zcXzzntV.webp",
+      "category": "asset",
+      "bytes": 37360,
+      "sha256": "e81f9be4cde3f1cc661531bc8a8b3d81e65a9f9ab8bdfa5d74735d242b88b01a"
+    },
+    {
+      "path": "dist-fix/assets/flip-BiAVqX0r.ogg",
+      "category": "asset",
+      "bytes": 66614,
+      "sha256": "fc0f826273131b40f612e34615df5b18e58f024f50ca4daf7fbdb65f34112f0a"
+    },
+    {
+      "path": "dist-fix/assets/floor-clear-Cs5kCsaX.ogg",
+      "category": "asset",
+      "bytes": 105901,
+      "sha256": "dbb4fa4c3ee32f53b1371d50695790e7543ac919352f496080eec58c6d2b3783"
+    },
+    {
+      "path": "dist-fix/assets/fonts-cyrillic-CGfA80_-.css",
+      "category": "other",
+      "bytes": 3145,
+      "sha256": "fa829bdfa1e2511fdb5d408ac943c6c47724ed85f0848e0a5ac7b739ad784733"
+    },
+    {
+      "path": "dist-fix/assets/fr-CSPGKV7_.json",
+      "category": "configuration",
+      "bytes": 459767,
+      "sha256": "70dc36e5b3f0455984b7a2b514fb0db69bfb81b8f6ef16fa1e188c0777eae9db"
+    },
+    {
+      "path": "dist-fix/assets/fr-D4O8mW1U.js",
+      "category": "other",
+      "bytes": 97,
+      "sha256": "30846c863a9528b02c553276d680e5caad5cd14dea170ab250608dbb8c69e536"
+    },
+    {
+      "path": "dist-fix/assets/fr-D4O8mW1U.js.map",
+      "category": "other",
+      "bytes": 190,
+      "sha256": "82ebe2c712c4038ce0231227f15c6c22a560d49ec1fc5c2e7928589a7b4a18ef"
+    },
+    {
+      "path": "dist-fix/assets/front-face-BzUFfQtj.webp",
+      "category": "asset",
+      "bytes": 437222,
+      "sha256": "84028256be8f80d3ff3d9f762e0f45cc9575063742511e6add81fed03dc194ae"
+    },
+    {
+      "path": "dist-fix/assets/front-normal-CuPgK172.webp",
+      "category": "asset",
+      "bytes": 571490,
+      "sha256": "d1dc62e836167c322fec560d89102c774cd5f50c3ba556ad1660d8cfece664d3"
+    },
+    {
+      "path": "dist-fix/assets/frost-ambience-DDXnv4bJ.ogg",
+      "category": "asset",
+      "bytes": 363155,
+      "sha256": "f9613b4330e6783cd035d217dff8420d88a6784dd86f558f96d2197d518d9847"
+    },
+    {
+      "path": "dist-fix/assets/gambit-commit-D2YepCD4.ogg",
+      "category": "asset",
+      "bytes": 85196,
+      "sha256": "5a8dfe6e3f721c45f84fc7c82ee677ed2a95eb111c9f90aaf3365f12ef653b61"
+    },
+    {
+      "path": "dist-fix/assets/game-over-open-CNy8zeM7.ogg",
+      "category": "asset",
+      "bytes": 60506,
+      "sha256": "fa5d4c294defa1f6261ec40ea62e036d16fe45c596c7d8b070a57266048dc4de"
+    },
+    {
+      "path": "dist-fix/assets/GameScreen-DQvH8f_w.css",
+      "category": "other",
+      "bytes": 130244,
+      "sha256": "f8a40c915874d00a36a970f8214b9b63a22ad9dff40c04df48ac98c963db13c4"
+    },
+    {
+      "path": "dist-fix/assets/GameScreen-k6VPIO7q.js",
+      "category": "other",
+      "bytes": 203905,
+      "sha256": "6aac1a645b5d8e63ea32bb78a71c11974efb940fe272639f2d59edeeee2ffa45"
+    },
+    {
+      "path": "dist-fix/assets/GameScreen-k6VPIO7q.js.map",
+      "category": "other",
+      "bytes": 877626,
+      "sha256": "7860e8ec2f50f6db244b134d94471e22d2490df981e8f867fc258c0e0433a5c0"
+    },
+    {
+      "path": "dist-fix/assets/gold-coin-v1-sprite-turn-ZaLXkGaC.webp",
+      "category": "asset",
+      "bytes": 79342,
+      "sha256": "1e41fad5f637b32ffa72f21f0f81dec1e787479872221018b219855ec16cc721"
+    },
+    {
+      "path": "dist-fix/assets/grove-ambience-CuJooOlK.ogg",
+      "category": "asset",
+      "bytes": 427581,
+      "sha256": "1312f63f980ba5b21a56c72e55a5b1867bce13a6fbd936ea7a3309815810af64"
+    },
+    {
+      "path": "dist-fix/assets/intro-sting-CQerEI5G.ogg",
+      "category": "asset",
+      "bytes": 70939,
+      "sha256": "c1e74d2c9f64e0e6a60e30d3d684d4edea90c310d6732433f907b4f19f91b461"
+    },
+    {
+      "path": "dist-fix/assets/item-bomb-1-CRuSNldc.ogg",
+      "category": "asset",
+      "bytes": 11683,
+      "sha256": "d700bbd1241cbabb25a87d8ca6cad27dae4a4443738012b73cb364b34d396907"
+    },
+    {
+      "path": "dist-fix/assets/item-bomb-2-CWzsdQXF.ogg",
+      "category": "asset",
+      "bytes": 20032,
+      "sha256": "600e3c7c39b097a51341aa4f182b44475f1b5d0efb79ce7f8fbde2a2bf629364"
+    },
+    {
+      "path": "dist-fix/assets/item-flash-BF-JgSpP.ogg",
+      "category": "asset",
+      "bytes": 4810,
+      "sha256": "ebb58a7128e97894f563cfdeeed77e5db9db0a99caa6e75e3b9da1a6e7a3eef5"
+    },
+    {
+      "path": "dist-fix/assets/item-meteor-CGHAygGo.ogg",
+      "category": "asset",
+      "bytes": 13794,
+      "sha256": "cbe25592b20c356c0d275262588181a4dc6e77312681693bc1a43f675f219294"
+    },
+    {
+      "path": "dist-fix/assets/item-pin-I0pZ9tgn.ogg",
+      "category": "asset",
+      "bytes": 13359,
+      "sha256": "8bbca15fb0b172bf19602e522ae0619105daf2e3c2d96b6966c7ebe955c87b11"
+    },
+    {
+      "path": "dist-fix/assets/item-swap-BMBlCbAU.ogg",
+      "category": "asset",
+      "bytes": 12025,
+      "sha256": "08882ef299bf006f372c922fb138a5032238da45984f64ee55d68cc3e7953559"
+    },
+    {
+      "path": "dist-fix/assets/item-undo-Crn1XBho.ogg",
+      "category": "asset",
+      "bytes": 9670,
+      "sha256": "7b28132688dc788667197508f7e51b3c8aab0fc02ab83f310929554e34795946"
+    },
+    {
+      "path": "dist-fix/assets/item-wild-Ck2sw-3y.ogg",
+      "category": "asset",
+      "bytes": 6230,
+      "sha256": "880ca1a1740ca0da724cccae448630b963bda175390ed4957cf61a3d3191f7dc"
+    },
+    {
+      "path": "dist-fix/assets/keeper-swap-9PKm-0k2.ogg",
+      "category": "asset",
+      "bytes": 27654,
+      "sha256": "7956f0f93110aa0b44c1b8263abb772e8ebf182584a3522735b853851912d1cb"
+    },
+    {
+      "path": "dist-fix/assets/lora-cyrillic-400-italic-BZqWJcgY.woff2",
+      "category": "asset",
+      "bytes": 12512,
+      "sha256": "aaeb039ba0ecdbc75108a6f66ee9f6745315412de78a4061cc90365b513fc4a3"
+    },
+    {
+      "path": "dist-fix/assets/lora-cyrillic-400-italic-rXhP2Nh9.woff",
+      "category": "asset",
+      "bytes": 15160,
+      "sha256": "6513bdc7edb3251950f15c7d469bc80f0ac4afeb446b26af8925f8436476b112"
+    },
+    {
+      "path": "dist-fix/assets/lora-cyrillic-400-normal-BedExNGj.woff",
+      "category": "asset",
+      "bytes": 14068,
+      "sha256": "00c4fd60fee87cab410c027d7d1232e7c762446950dbc7856b155b6d38f51d4d"
+    },
+    {
+      "path": "dist-fix/assets/lora-cyrillic-400-normal-CbVom6TB.woff2",
+      "category": "asset",
+      "bytes": 11480,
+      "sha256": "d1f41090bba5100d2857cf974e2ae542d4be61556febbb2b5afd072c2e42fdea"
+    },
+    {
+      "path": "dist-fix/assets/lora-cyrillic-500-italic-D2bUnDRr.woff2",
+      "category": "asset",
+      "bytes": 12944,
+      "sha256": "5a2b8761b75d9bac2849aa3e21420bd62e69483efae6923445b161bf67c8df0b"
+    },
+    {
+      "path": "dist-fix/assets/lora-cyrillic-500-italic-p3syZHoO.woff",
+      "category": "asset",
+      "bytes": 15668,
+      "sha256": "fdbf1ba918b557911e1698b0295a06729ce82777a1963fc11ccfb0259b342a2b"
+    },
+    {
+      "path": "dist-fix/assets/lora-cyrillic-500-normal-B7VECUNf.woff",
+      "category": "asset",
+      "bytes": 14468,
+      "sha256": "c70239ea2036f760296f354ce2522532708bd62035f46ff07b3cf3da4312fbf5"
+    },
+    {
+      "path": "dist-fix/assets/lora-cyrillic-500-normal-CGcjVW1P.woff2",
+      "category": "asset",
+      "bytes": 11916,
+      "sha256": "b1693c55066ecf7c2b60a74c7761169256c8c1b7bcfe829fc0dc4f18306ee334"
+    },
+    {
+      "path": "dist-fix/assets/lora-cyrillic-600-normal-DuzuWObJ.woff2",
+      "category": "asset",
+      "bytes": 12056,
+      "sha256": "b3ba5dad180e78000d8c3f3aec5f589fb05e3a83d8486caea70449179d522cd2"
+    },
+    {
+      "path": "dist-fix/assets/lora-cyrillic-600-normal-j6UMqgXb.woff",
+      "category": "asset",
+      "bytes": 14564,
+      "sha256": "56d20e6e99a4a49b9db438bc285cde7a51ce1267897200d73c7c6169e91e2e6d"
+    },
+    {
+      "path": "dist-fix/assets/lora-latin-400-italic-DYjZp4sZ.woff2",
+      "category": "asset",
+      "bytes": 22756,
+      "sha256": "723cc14fe86bc9fadb2f5f34efb421d246edb240a18d2a7828d2edc041d79996"
+    },
+    {
+      "path": "dist-fix/assets/lora-latin-400-italic-wRLkZNVE.woff",
+      "category": "asset",
+      "bytes": 27728,
+      "sha256": "76be671f89ee79e378064c08e112fec82b4fc573958f9e876fd4a9a82a3bedc2"
+    },
+    {
+      "path": "dist-fix/assets/lora-latin-400-normal-DBJS-Hc6.woff",
+      "category": "asset",
+      "bytes": 25960,
+      "sha256": "5c813f4975bc7267f6b5a2086370e8651144b26b107a1d71c3f4ba287ad143f1"
+    },
+    {
+      "path": "dist-fix/assets/lora-latin-400-normal-DnxXpLNu.woff2",
+      "category": "asset",
+      "bytes": 21148,
+      "sha256": "ac079950fd9885261c0f73d9e87233f31b5427333ce0eb20e26c119458493c40"
+    },
+    {
+      "path": "dist-fix/assets/lora-latin-500-italic-D1ptFfg7.woff2",
+      "category": "asset",
+      "bytes": 23376,
+      "sha256": "dd02a01aa86a3d388db13495b13509af4af12551fc3aa978aceecc51b8e4c17b"
+    },
+    {
+      "path": "dist-fix/assets/lora-latin-500-italic-DaWhScir.woff",
+      "category": "asset",
+      "bytes": 28684,
+      "sha256": "572e264730f5d1ea3616d7f6daee1871dfdef7c98655f95b4b044cdc62f421a4"
+    },
+    {
+      "path": "dist-fix/assets/lora-latin-500-normal-Dbc_1yrl.woff",
+      "category": "asset",
+      "bytes": 26828,
+      "sha256": "6601a7355a763bed9214f8931ac93b066a07e8ddd33ccc4915806a51cba9d74d"
+    },
+    {
+      "path": "dist-fix/assets/lora-latin-500-normal-Dh16O2IA.woff2",
+      "category": "asset",
+      "bytes": 21900,
+      "sha256": "03bcdff46fdcba0524c012d0392a5459023955e517d185c95a038e1f1e350523"
+    },
+    {
+      "path": "dist-fix/assets/lora-latin-600-normal-B-3RcLOQ.woff2",
+      "category": "asset",
+      "bytes": 21916,
+      "sha256": "7bbfe9f3c9e9d6d07e17da4d5229a42b042cc2e16024993cb687dc08cc762557"
+    },
+    {
+      "path": "dist-fix/assets/lora-latin-600-normal-Dc3EneHn.woff",
+      "category": "asset",
+      "bytes": 26812,
+      "sha256": "e395f87029ff87a7850f15959c4e64dc941c90df34efb3aea1ac8624aa3327b7"
+    },
+    {
+      "path": "dist-fix/assets/main-B9MCKQ6B.js",
+      "category": "other",
+      "bytes": 7508,
+      "sha256": "1fc1028a57bd0a07486b17345caf0e7e41800d47227a12c7732668d1ef34f453"
+    },
+    {
+      "path": "dist-fix/assets/main-B9MCKQ6B.js.map",
+      "category": "other",
+      "bytes": 33871,
+      "sha256": "e726a93a333df6672e27fdb7715f620822448a6a6f7f6a3258342a311f5c4c95"
+    },
+    {
+      "path": "dist-fix/assets/mainAfterLocale-CNxc_1B-.css",
+      "category": "other",
+      "bytes": 218692,
+      "sha256": "13389d572397a508498ad69c114ca6aa0b9ca9e5939fad982ca69600981b9bf2"
+    },
+    {
+      "path": "dist-fix/assets/mainAfterLocale-j3Q0_B-i.js",
+      "category": "other",
+      "bytes": 2704172,
+      "sha256": "203c827c95f7493588fe2b4bf3972b6e2abf792307c5e16b3562902b64085c74"
+    },
+    {
+      "path": "dist-fix/assets/mainAfterLocale-j3Q0_B-i.js.map",
+      "category": "other",
+      "bytes": 9333183,
+      "sha256": "837ab2a95d960555184e39b4750173e6bd2c7319eec8c10d0d32ab0e3f42e628"
+    },
+    {
+      "path": "dist-fix/assets/match-tier-high-B-klA2WF.ogg",
+      "category": "asset",
+      "bytes": 103914,
+      "sha256": "d806836cd0946b88c4be1cc6d0dbcda7aed22b0ad478cd74dcf1445f94fa528f"
+    },
+    {
+      "path": "dist-fix/assets/match-tier-low-Cb_9AXF3.ogg",
+      "category": "asset",
+      "bytes": 79816,
+      "sha256": "5c3eea45b7a7c6e951699110711ff6f3128e70f227fe74d442726df6a6cec60e"
+    },
+    {
+      "path": "dist-fix/assets/match-tier-mid-B5O21bAu.ogg",
+      "category": "asset",
+      "bytes": 93755,
+      "sha256": "b67ccd1c93bdeb707aac63da97e220a971cd7adf59b26edc02fd6d0b5879203c"
+    },
+    {
+      "path": "dist-fix/assets/menu-loop-sLXCcWIm.ogg",
+      "category": "asset",
+      "bytes": 501369,
+      "sha256": "5482f6168faf041bbc7015d1c1125eea8e4d00fa740eb9fa10c1a175de41f150"
+    },
+    {
+      "path": "dist-fix/assets/menu-open-Bbq-FSHy.ogg",
+      "category": "asset",
+      "bytes": 64123,
+      "sha256": "3aa7e186b5dc3c0b6df86401a2f0e2c89128b0e73f4bf2abc969f3b4e34a5955"
+    },
+    {
+      "path": "dist-fix/assets/mismatch-QRB6rtDI.ogg",
+      "category": "asset",
+      "bytes": 75883,
+      "sha256": "cc34bcdb9054c6084e2473c39ece5ae94233741b1f13a96bdb66abcf90903e3a"
+    },
+    {
+      "path": "dist-fix/assets/mode-dungeon-showcase-D0h5x4HP.webp",
+      "category": "asset",
+      "bytes": 88368,
+      "sha256": "2fefad4549112dcfd7b6e9e1309099144e8b35e9e65af55e2ef8560eba5d4d7e"
+    },
+    {
+      "path": "dist-fix/assets/overlay-frost-v1-B5XAvylP.webp",
+      "category": "asset",
+      "bytes": 207302,
+      "sha256": "09825c8da1855056e629baefdf12f8076a5b4d39650616611b75ec14c51c3990"
+    },
+    {
+      "path": "dist-fix/assets/overlay-snow-dungeon-v1-BClpt1iv.webp",
+      "category": "asset",
+      "bytes": 221586,
+      "sha256": "1e5ef99289a649400481569c8bb40276ce9b1a93997992e7b0510d2fa759bdca"
+    },
+    {
+      "path": "dist-fix/assets/overlay-snow-shop-v1-DsFj2NvL.webp",
+      "category": "asset",
+      "bytes": 59482,
+      "sha256": "2c3d57e089fc7ed2e34ee097ee0aa836573138e99c52e6cfa05468dc17a7293d"
+    },
+    {
+      "path": "dist-fix/assets/overlay-snow-void-v1-Bok1Djed.webp",
+      "category": "asset",
+      "bytes": 26794,
+      "sha256": "a710b73bd27510fa4864fb596ce1b957db555dcb179d80d3abbcb624a062f471"
+    },
+    {
+      "path": "dist-fix/assets/overlay-wet-dungeon-v1-Dk14M1Tb.webp",
+      "category": "asset",
+      "bytes": 146936,
+      "sha256": "fa49b9fafc211e262011edd026ae5e2364a30eeef18c759d59623884c9ef4c7e"
+    },
+    {
+      "path": "dist-fix/assets/panel-roughness-CTjxiCa6.png",
+      "category": "asset",
+      "bytes": 308715,
+      "sha256": "e95dadc20d569647eea5fc3908eb1e5e3ead77e3cae7a5f00cbb44caab18265a"
+    },
+    {
+      "path": "dist-fix/assets/pause-open-ZGT24nF9.ogg",
+      "category": "asset",
+      "bytes": 51586,
+      "sha256": "29231890c3736e8d38448d9132f4774d8ea12fc9c8a8d84a1b7695a0b5bf2699"
+    },
+    {
+      "path": "dist-fix/assets/pause-resume-3wrD1bqf.ogg",
+      "category": "asset",
+      "bytes": 47257,
+      "sha256": "1348bb5074e5fb53d39ec29ca2ca0cf56fe06ef932b47c52785c790e2787ddbe"
+    },
+    {
+      "path": "dist-fix/assets/peek-power-DO1kNqEJ.ogg",
+      "category": "asset",
+      "bytes": 92030,
+      "sha256": "f21c5398b1dabe4aca586929441551ca65e5251cac013de004d8dd3342f164cf"
+    },
+    {
+      "path": "dist-fix/assets/power-arm-DORkQTlK.ogg",
+      "category": "asset",
+      "bytes": 82164,
+      "sha256": "cd5fc67e5f7b81731c95317e5cfb7a9e89fa6f2e4a16833ae39e7f8aef10eed1"
+    },
+    {
+      "path": "dist-fix/assets/pt-BR-CfWTljWL.js",
+      "category": "other",
+      "bytes": 103,
+      "sha256": "66b851634afafd73ed8274ad0c8ec6765713cc4e72bc56c889aac683b04e4dff"
+    },
+    {
+      "path": "dist-fix/assets/pt-BR-CfWTljWL.js.map",
+      "category": "other",
+      "bytes": 198,
+      "sha256": "17bfedae731a8284bae10d4adf99bfb530e1f2374971cc89152f197bf494f89e"
+    },
+    {
+      "path": "dist-fix/assets/pt-BR-ZsfffLmv.json",
+      "category": "configuration",
+      "bytes": 447826,
+      "sha256": "184c0a566cfafd3e0975fc7a2c2256536438fd5788587d4d891ec9d1d932118f"
+    },
+    {
+      "path": "dist-fix/assets/realm-burnout-j-OUxoFz.ogg",
+      "category": "asset",
+      "bytes": 25054,
+      "sha256": "ccdb38f9f47d104e3a301784c8711f80b6a8aabb9b0e8dfad195493a04b3517f"
+    },
+    {
+      "path": "dist-fix/assets/realm-douse-FP_IKRyM.ogg",
+      "category": "asset",
+      "bytes": 23901,
+      "sha256": "aa1aaeccfc46abd141c87331d2b270b9c7f13a2a51d4607224f00b684db5b50a"
+    },
+    {
+      "path": "dist-fix/assets/realm-earth-BigTtZ5w.ogg",
+      "category": "asset",
+      "bytes": 33184,
+      "sha256": "73c0245a7c42ab2bca58c3ba16808adacac7f822e312e5db13a69c72c707c259"
+    },
+    {
+      "path": "dist-fix/assets/realm-fire-1-wLjEpquo.ogg",
+      "category": "asset",
+      "bytes": 43890,
+      "sha256": "b3e23f25c9ba2b7f86ca63aed1ba46c72600df58fc6cfd5f8e4b7665ea17175e"
+    },
+    {
+      "path": "dist-fix/assets/realm-fire-2-CONzk2dz.ogg",
+      "category": "asset",
+      "bytes": 40274,
+      "sha256": "fbdd1c950b3f34774ae126ec62b5645a08a4da6dc1e107f8e7b40e4e53407a7f"
+    },
+    {
+      "path": "dist-fix/assets/realm-fire-3-iTX6R9t9.ogg",
+      "category": "asset",
+      "bytes": 37511,
+      "sha256": "cff12b3b598c0be3abe746b7f15da8de72d30f99d3c18753b87af870b90379e1"
+    },
+    {
+      "path": "dist-fix/assets/realm-ice-1-Dl_nRPHh.ogg",
+      "category": "asset",
+      "bytes": 41105,
+      "sha256": "8ac1f75cb195e19170a1cb111b84ec7dd8b34f7a4b2c269ea9d3dfa1319dede6"
+    },
+    {
+      "path": "dist-fix/assets/realm-ice-2-BfesiRUN.ogg",
+      "category": "asset",
+      "bytes": 37761,
+      "sha256": "863538649060d832faa0dec50f5ee85270824ecbe2ee75663cce4aef5b0f9af6"
+    },
+    {
+      "path": "dist-fix/assets/realm-ice-3-H-vgme1u.ogg",
+      "category": "asset",
+      "bytes": 31524,
+      "sha256": "24496ef6e84e2a2ed02a4f1731c2f49331002d79add0a47a4a7350d4dbfb8a23"
+    },
+    {
+      "path": "dist-fix/assets/realm-lightning-1-DJJoML2X.ogg",
+      "category": "asset",
+      "bytes": 52671,
+      "sha256": "feec8c18726874e9484d278084621077daa5ef7730dfac3a36b577723a6eef8c"
+    },
+    {
+      "path": "dist-fix/assets/realm-lightning-2-5cNckRJW.ogg",
+      "category": "asset",
+      "bytes": 46955,
+      "sha256": "9b2bd85d82b6ef786192d3477da6cf44f65af4a8c6864e49b921218160d04a03"
+    },
+    {
+      "path": "dist-fix/assets/realm-static-CuUakJW7.ogg",
+      "category": "asset",
+      "bytes": 23246,
+      "sha256": "555c6d3ff5f472ec5208a6756611c39e8e927ed836cb6d5cf5484cd05b29b53f"
+    },
+    {
+      "path": "dist-fix/assets/realm-water-1-CEv3vQNG.ogg",
+      "category": "asset",
+      "bytes": 43902,
+      "sha256": "3be2f46e905d9a5a88425d11ba662b74cfd1f33e00f55a051acf9081a85f3ef5"
+    },
+    {
+      "path": "dist-fix/assets/realm-water-2-Bc9gq8dM.ogg",
+      "category": "asset",
+      "bytes": 44351,
+      "sha256": "393febf6d0d0c09cd767f82066380efae090951bc761831bfac795a969bd0880"
+    },
+    {
+      "path": "dist-fix/assets/realm-wind-CcnKeY1d.ogg",
+      "category": "asset",
+      "bytes": 30257,
+      "sha256": "543a7b0145f08b26f91f5705650528445cfd592595ccef8d8251b1a807edc3c7"
+    },
+    {
+      "path": "dist-fix/assets/relic-cartographers-pin-DoMBaYIP.webp",
+      "category": "asset",
+      "bytes": 4184,
+      "sha256": "693adebb22bf5b63c0c97dd7eddfe3f9a92abe516674d4e344911ea4d79ef30b"
+    },
+    {
+      "path": "dist-fix/assets/relic-cinder-heart-CcA5Mk4N.webp",
+      "category": "asset",
+      "bytes": 4314,
+      "sha256": "4c4ed9aba822276716f47a7e4579c5c6473ed86d919bcd3a51e18d39aced1de1"
+    },
+    {
+      "path": "dist-fix/assets/relic-compass-needle-DEHOEdEu.webp",
+      "category": "asset",
+      "bytes": 4464,
+      "sha256": "980f37ff19e550b106ffc2be09b3d86d01b94477c9ef04050a4727ebf13bac49"
+    },
+    {
+      "path": "dist-fix/assets/relic-deep-pockets-BwNGxhFG.webp",
+      "category": "asset",
+      "bytes": 5548,
+      "sha256": "f490ee1f9837ef0d8d7a6aa4be63a299752e69ddf8283c544b0c1ecf84fdbf6c"
+    },
+    {
+      "path": "dist-fix/assets/relic-echo-drum-DmrgDcNN.webp",
+      "category": "asset",
+      "bytes": 4708,
+      "sha256": "bbd7323f34a0f2a09984c0bc56ed512b77cd0f3601462aa9d765b8ff3c00d80a"
+    },
+    {
+      "path": "dist-fix/assets/relic-fire-suqUz3nc.ogg",
+      "category": "asset",
+      "bytes": 21303,
+      "sha256": "64f85a3a7cf3aeb71747be3188b78ed5334f7941acf81d9ad773da6953c39f43"
+    },
+    {
+      "path": "dist-fix/assets/relic-gamblers-purse-Bt0bSMps.webp",
+      "category": "asset",
+      "bytes": 5798,
+      "sha256": "0f87430fc6d6ffd9f07f05e9bac0e82805536ddf0922d7dc277782fa2f0c8bd8"
+    },
+    {
+      "path": "dist-fix/assets/relic-glass-crown-Ctb0BwTF.webp",
+      "category": "asset",
+      "bytes": 5384,
+      "sha256": "5ed9113a3d22d3b255b6b95fc11bd019a2bfc6d418ba5af495ae1ac449c1919c"
+    },
+    {
+      "path": "dist-fix/assets/relic-gleaners-basket-Ck7IUE-P.webp",
+      "category": "asset",
+      "bytes": 7822,
+      "sha256": "b2eaea7f174b66d87889d8182cf26308e38f8e4dd26391866603dad11e812051"
+    },
+    {
+      "path": "dist-fix/assets/relic-kinship-knot-BZwNC3ot.webp",
+      "category": "asset",
+      "bytes": 4518,
+      "sha256": "f0d0bcf20bdfa698e188830af2ee2ccbb0d9981a0e5d11d2fd1843ac2d5cc5e4"
+    },
+    {
+      "path": "dist-fix/assets/relic-misers-purse-DWqlR1kF.webp",
+      "category": "asset",
+      "bytes": 4428,
+      "sha256": "161097436d0244b18400c684b01686554b4a9a4e708ff1ba8c668db4de84625f"
+    },
+    {
+      "path": "dist-fix/assets/relic-moss-heart-CYCuRYDa.webp",
+      "category": "asset",
+      "bytes": 4512,
+      "sha256": "8e8b66cdc005a3dcaf78a2efe0619599210504453e4e6c322fbb7c9038b55ac7"
+    },
+    {
+      "path": "dist-fix/assets/resident-gossiping-skull-CosjHrvS.webp",
+      "category": "asset",
+      "bytes": 4892,
+      "sha256": "7282295fd4f0cad6233f683e359b4a5da2c3bd2f8012b75682d1eaabb148a551"
+    },
+    {
+      "path": "dist-fix/assets/resident-hoarding-rat-HiAUrw5G.webp",
+      "category": "asset",
+      "bytes": 4518,
+      "sha256": "1f1b607f923f37cc9f1595b027ee1803be37e1868969cb465c5aea2f30a78894"
+    },
+    {
+      "path": "dist-fix/assets/ru-8PUyw5JM.js",
+      "category": "other",
+      "bytes": 97,
+      "sha256": "9fd76286ab0cec03692560a23751322866bc39f53a47add6dea6961968b72156"
+    },
+    {
+      "path": "dist-fix/assets/ru-8PUyw5JM.js.map",
+      "category": "other",
+      "bytes": 190,
+      "sha256": "0269d72cee7eb595006bb33997eaab0bed3f2523a2ea0d2e0bedbb43f3a495c0"
+    },
+    {
+      "path": "dist-fix/assets/ru-Dv5eMFLL.json",
+      "category": "configuration",
+      "bytes": 595412,
+      "sha256": "18f9e249a5755477b450abed6600c4e7f2c6935eee25480c449c88df9ce22149"
+    },
+    {
+      "path": "dist-fix/assets/run-loop-C4LXeVZR.ogg",
+      "category": "asset",
+      "bytes": 456034,
+      "sha256": "d1c488605f077dd25efdda79fc7cf2e00fb622c8b9629adfab09c5a304af1fdc"
+    },
+    {
+      "path": "dist-fix/assets/run-start-Ph1p8Zgw.ogg",
+      "category": "asset",
+      "bytes": 70636,
+      "sha256": "7fe46efca321067da260d0be13e06cba7c78be59e67f73532ca9008cd65ecdfc"
+    },
+    {
+      "path": "dist-fix/assets/ScreenCalloutQueue-B8auaVbr.js",
+      "category": "other",
+      "bytes": 324496,
+      "sha256": "ddc2be4dc22a919eb46fb479944b54533b1ce867928d1d855235ae196625aba4"
+    },
+    {
+      "path": "dist-fix/assets/ScreenCalloutQueue-B8auaVbr.js.map",
+      "category": "other",
+      "bytes": 1484078,
+      "sha256": "d19b8c8af612cc7e5296a3bc57ada3a9d11da1f4a9dab330dfd96708508354ee"
+    },
+    {
+      "path": "dist-fix/assets/ScreenCalloutQueue-Ccrc5Gsd.css",
+      "category": "other",
+      "bytes": 26150,
+      "sha256": "c5019318c7a28872714e47e5a5cb30a00586418525bcf5ea718377d053da26e7"
+    },
+    {
+      "path": "dist-fix/assets/shuffle-full-DkoOYx3k.ogg",
+      "category": "asset",
+      "bytes": 112622,
+      "sha256": "658c563f1bce23a58319fbc7a4809e451c7d17961fca566a1521e80845b62b04"
+    },
+    {
+      "path": "dist-fix/assets/shuffle-quick-BLnEw_QD.ogg",
+      "category": "asset",
+      "bytes": 63323,
+      "sha256": "670ef0a037d4f59c4a1c75060bdc0f2c2d1665b6a0ea125329f1fea6cf8fe33d"
+    },
+    {
+      "path": "dist-fix/assets/source-sans-3-cyrillic-400-normal-BVbB_TTQ.woff",
+      "category": "asset",
+      "bytes": 11996,
+      "sha256": "093b509f3d66d4865b859bb62c7f254ec88bd085f98ce89567baf728d7bb0bc2"
+    },
+    {
+      "path": "dist-fix/assets/source-sans-3-cyrillic-400-normal-CtuXH52I.woff2",
+      "category": "asset",
+      "bytes": 9560,
+      "sha256": "2970cb53e47b065260eaafc51a5f33053d9f9ce5623bb99d3675522376645d2d"
+    },
+    {
+      "path": "dist-fix/assets/source-sans-3-cyrillic-500-normal-DjTRy0hg.woff",
+      "category": "asset",
+      "bytes": 11964,
+      "sha256": "854ddb466daab3829c14d4962374b5ce26fca5d356342321affed4c05eca660d"
+    },
+    {
+      "path": "dist-fix/assets/source-sans-3-cyrillic-500-normal-tdtP-H_r.woff2",
+      "category": "asset",
+      "bytes": 9584,
+      "sha256": "b494809bfd4ba1ccd0022762e4df5381e51fcbf125b8ed446f1b96e5ae746d4b"
+    },
+    {
+      "path": "dist-fix/assets/source-sans-3-cyrillic-600-normal-8Kh7OBgr.woff2",
+      "category": "asset",
+      "bytes": 9596,
+      "sha256": "6377f872c3b02c9147755253993890b4ee48c7a70729e0b5a2f36a30ae97aaf3"
+    },
+    {
+      "path": "dist-fix/assets/source-sans-3-cyrillic-600-normal-Ck0kAeMV.woff",
+      "category": "asset",
+      "bytes": 11980,
+      "sha256": "3afe8048806f47a5ae570e1806eba74c514f97edef95ea31914d1df178423c14"
+    },
+    {
+      "path": "dist-fix/assets/source-sans-3-cyrillic-700-normal-Dl1M6YOt.woff2",
+      "category": "asset",
+      "bytes": 9600,
+      "sha256": "d255d6ebc897f13dc0a538c6ab34e98f2aa6e431d757b49e1131063cefa373ea"
+    },
+    {
+      "path": "dist-fix/assets/source-sans-3-cyrillic-700-normal-DNBqHSZg.woff",
+      "category": "asset",
+      "bytes": 11892,
+      "sha256": "db23c4a8ba1375f13807ce8de020a624117bbe9eee308f6237fb99d99cf66676"
+    },
+    {
+      "path": "dist-fix/assets/source-sans-3-latin-400-normal-BUqGJvNN.woff",
+      "category": "asset",
+      "bytes": 19940,
+      "sha256": "f95139b7f14dbe116c76ec81e994234b8ee5dad47ab3673be4f40fbc948e4010"
+    },
+    {
+      "path": "dist-fix/assets/source-sans-3-latin-400-normal-D-qvVDfm.woff2",
+      "category": "asset",
+      "bytes": 15628,
+      "sha256": "6edbd48bf7fa0e34a5ad9f8da9e73a70d3ae7f51791deb8362c868fed9a7f68c"
+    },
+    {
+      "path": "dist-fix/assets/source-sans-3-latin-500-normal-BAyaNC7i.woff",
+      "category": "asset",
+      "bytes": 19904,
+      "sha256": "cb0bcb4e680ac2863c6c0fceb557f6ccff5e10ba5eff76bd8ba9c13751f979cc"
+    },
+    {
+      "path": "dist-fix/assets/source-sans-3-latin-500-normal-BhM-JhU8.woff2",
+      "category": "asset",
+      "bytes": 15564,
+      "sha256": "0f8776ec2d5271f5a81cf6088389ef39441549129df2bcb7b00a996871fd367c"
+    },
+    {
+      "path": "dist-fix/assets/source-sans-3-latin-600-normal-BsKDx9fW.woff",
+      "category": "asset",
+      "bytes": 19948,
+      "sha256": "b735a019eb94347f4ff35b25d6fdfcea7fa45e3e16ebddf7dfd334bffcc024ac"
+    },
+    {
+      "path": "dist-fix/assets/source-sans-3-latin-600-normal-CJIMooLV.woff2",
+      "category": "asset",
+      "bytes": 15652,
+      "sha256": "580c6561987cd9c704bc20c808c2aa7543cbdd4eaca8ec334ae4985e61971333"
+    },
+    {
+      "path": "dist-fix/assets/source-sans-3-latin-700-normal--BUlHaoU.woff2",
+      "category": "asset",
+      "bytes": 15536,
+      "sha256": "1fc65bcc7790d534cf67a5e046f3f324aad8cc6dc364ec5ad296a18d42868464"
+    },
+    {
+      "path": "dist-fix/assets/source-sans-3-latin-700-normal-CQb81nKJ.woff",
+      "category": "asset",
+      "bytes": 19828,
+      "sha256": "7fda41d7af57b54156cfc1101335bcc91e851cc268e258e0ea8e0d912efb0a37"
+    },
+    {
+      "path": "dist-fix/assets/source-sans-3-latin-800-normal-BI_NSKzJ.woff2",
+      "category": "asset",
+      "bytes": 15624,
+      "sha256": "ebe2c8aaf43425fd67b7a652890fb53d0dfb1b78e8d1e5db0afa4c1631ac735a"
+    },
+    {
+      "path": "dist-fix/assets/source-sans-3-latin-800-normal-BIplM960.js",
+      "category": "other",
+      "bytes": 154,
+      "sha256": "5b81cff675a8a131246e2b1041ffe3ff23cc79c8bd748f663f17333ff8d3ba36"
+    },
+    {
+      "path": "dist-fix/assets/source-sans-3-latin-800-normal-BIplM960.js.map",
+      "category": "other",
+      "bytes": 329,
+      "sha256": "09bf71c9d40f1d8808f5fb02e855c60e364cb3dd9a0a1308bd1c8556f215c564"
+    },
+    {
+      "path": "dist-fix/assets/spiral-seal-CwAyiOjg.ogg",
+      "category": "asset",
+      "bytes": 25012,
+      "sha256": "8bbe9837f68b88f74104c835d746af3122ab930c9bc203891edf218309a0e56f"
+    },
+    {
+      "path": "dist-fix/assets/store-open-CA6Bb7m-.ogg",
+      "category": "asset",
+      "bytes": 39996,
+      "sha256": "66984d77883010ac1949cb8bc065ba28a031987ea6544105776677e05a6ce7ef"
+    },
+    {
+      "path": "dist-fix/assets/storm-ambience-DKJeto4x.ogg",
+      "category": "asset",
+      "bytes": 399899,
+      "sha256": "d2d3012d325a4a57fb1a37476420928bde45e8ee52a1f92e408286c32dccd963"
+    },
+    {
+      "path": "dist-fix/assets/study-tick-FJ25uG1o.ogg",
+      "category": "asset",
+      "bytes": 9704,
+      "sha256": "02483733f93baf42e796f267af8109ede18cc4b3978ad67b208fb195586a9a5d"
+    },
+    {
+      "path": "dist-fix/assets/tide-ambience-BNjyEZaq.ogg",
+      "category": "asset",
+      "bytes": 437614,
+      "sha256": "1756ab265486180cab326874870772d03bce95bfa718b5c52306cf1fcbdc65b8"
+    },
+    {
+      "path": "dist-fix/assets/tileTextureWarmup-CM_bmTuf.js",
+      "category": "other",
+      "bytes": 1351,
+      "sha256": "584dde994dc339698b122220fb8c9bfa52261b3ff7640c5951ea0424ddff244a"
+    },
+    {
+      "path": "dist-fix/assets/tileTextureWarmup-CM_bmTuf.js.map",
+      "category": "other",
+      "bytes": 9636,
+      "sha256": "eaa7f0fb74a063e0ef513eed7a681613921c55159e183aa7f2e953f6b13ead07"
+    },
+    {
+      "path": "dist-fix/assets/TutorialHall-BUv0_U-U.js",
+      "category": "other",
+      "bytes": 12099,
+      "sha256": "77b979dccca9c2231d04e228481b27ddccb127d57c8a2faca96f0b376f715422"
+    },
+    {
+      "path": "dist-fix/assets/TutorialHall-BUv0_U-U.js.map",
+      "category": "other",
+      "bytes": 35553,
+      "sha256": "f8bfa8a2bca4231504c40b5e18bd1ca068e59066ac04018e7c2f4e9e5a013624"
+    },
+    {
+      "path": "dist-fix/assets/TutorialHall-D57RcA76.css",
+      "category": "other",
+      "bytes": 4384,
+      "sha256": "8c51e7fb4350a4fec70c5d2444da086628d92644dd45672817f07537d01c48f0"
+    },
+    {
+      "path": "dist-fix/assets/ui-back-CGfiRUX1.ogg",
+      "category": "asset",
+      "bytes": 48717,
+      "sha256": "b63ab3c3db9ed8fb522ea9ef8a6555211d0bfa44eddbfae94aabd3628d3f44df"
+    },
+    {
+      "path": "dist-fix/assets/ui-click-C6Ore5wF.ogg",
+      "category": "asset",
+      "bytes": 53168,
+      "sha256": "334ddd71e3f320125f035bc3c136c49cf1169a65a0f1bdf8755682d33f6d9602"
+    },
+    {
+      "path": "dist-fix/assets/ui-confirm-BUyQ8DWI.ogg",
+      "category": "asset",
+      "bytes": 43748,
+      "sha256": "be026f09c2f541cd27bec06548b36070b81e5a5f8d268f016ef136e3b43046b4"
+    },
+    {
+      "path": "dist-fix/assets/ui-copy-C9Nk33Lp.ogg",
+      "category": "asset",
+      "bytes": 35547,
+      "sha256": "4ba96d6be5b2fd1a2a65c941a493561eb336c7b7bb3d0e9563b7b414081296c7"
+    },
+    {
+      "path": "dist-fix/assets/ui-counter-oifvpMbz.ogg",
+      "category": "asset",
+      "bytes": 35705,
+      "sha256": "e9825f761c767beac077db4780a3cf75f384203783834a26840ad6e15e29de7e"
+    },
+    {
+      "path": "dist-fix/assets/VECFINAL-D5VwU32u.svg",
+      "category": "asset",
+      "bytes": 307174,
+      "sha256": "d75a92982b85eeabfc7eac1c27f17680251def5c213456dc4a7480172e38f924"
+    },
+    {
+      "path": "dist-fix/assets/vendor-pixi-CFLJDsvP.js",
+      "category": "other",
+      "bytes": 851943,
+      "sha256": "dcf27e0b9301c7df33ff8567e9d179a0dda2aa8240b24f0b93df92c6ba9e5c52"
+    },
+    {
+      "path": "dist-fix/assets/vendor-pixi-CFLJDsvP.js.map",
+      "category": "other",
+      "bytes": 3460984,
+      "sha256": "48e8ab8479478183ec78cbc31b836168a384199b07bc961435dec3660b30e6e9"
+    },
+    {
+      "path": "dist-fix/assets/vendor-r3f-CWlIfE3S.js",
+      "category": "other",
+      "bytes": 168778,
+      "sha256": "62e5520d707954de6c6cc1b7e55a5c96655869ca569f1ac18078838148ddc180"
+    },
+    {
+      "path": "dist-fix/assets/vendor-r3f-CWlIfE3S.js.map",
+      "category": "other",
+      "bytes": 975156,
+      "sha256": "29fa775af0367c08f517d1e29f187245e4e4221514bcdb4e53a1a21638da831c"
+    },
+    {
+      "path": "dist-fix/assets/vendor-three-DQdFZCKn.js",
+      "category": "other",
+      "bytes": 724667,
+      "sha256": "f39e09bbdc1ace4f2161f3bb7948cddd17ef7a9c2da45ea5eb5536b3b9de054e"
+    },
+    {
+      "path": "dist-fix/assets/vendor-three-DQdFZCKn.js.map",
+      "category": "other",
+      "bytes": 3078267,
+      "sha256": "4f0c5b2598ac6196bb8ab61272a9d17ef3a39ff4c00a9ca42ccf5eda8bbcf53d"
+    },
+    {
+      "path": "dist-fix/assets/ware-shuffle-C12-2ZTy.webp",
+      "category": "asset",
+      "bytes": 5526,
+      "sha256": "0ca2fb4b0ed5eb800be57cf1a1772584aa582b1be33736a3bfecb9cb3f36bb34"
+    },
+    {
+      "path": "dist-fix/assets/zh-Hans-DVj44lnz.js",
+      "category": "other",
+      "bytes": 107,
+      "sha256": "36084beea9865e5da364dc7db07db04db4fc7a3dba01ba2cd27feb3b09ce8277"
+    },
+    {
+      "path": "dist-fix/assets/zh-Hans-DVj44lnz.js.map",
+      "category": "other",
+      "bytes": 204,
+      "sha256": "b6b983ba063e47f82849a74f49a8c16c1267ed7e63b1825318b42da7fd2b1a57"
+    },
+    {
+      "path": "dist-fix/assets/zh-Hans-Dzt69U5b.json",
+      "category": "configuration",
+      "bytes": 410128,
+      "sha256": "3e018d3bf0f8f8bd71dd4eaa9358488ebb5d77b2e6e9c3d4f425481d4b25ec61"
+    },
+    {
+      "path": "dist-fix/favicon.ico",
+      "category": "asset",
+      "bytes": 1489,
+      "sha256": "2ced9a264279a648b6892ed3ca4be496da341a092b8f5e520d62e910fda40d8a"
+    },
+    {
+      "path": "dist-fix/favicon.svg",
+      "category": "asset",
+      "bytes": 351,
+      "sha256": "2b73a08382bcb9aad2d03713592e6301b2433c38e413f303920b93408db27f4e"
+    },
+    {
+      "path": "dist-fix/icon-192.png",
+      "category": "asset",
+      "bytes": 2599,
+      "sha256": "bc800e057f94137330d973b1d8dab13775acdd60324365c0260da87d50aa913a"
+    },
+    {
+      "path": "dist-fix/icon-512.png",
+      "category": "asset",
+      "bytes": 7949,
+      "sha256": "a5b720bf69029ba1b92004f9920c87c0ac6dfbff3a95747cd2cee84b0e46f734"
+    },
+    {
+      "path": "dist-fix/icon-maskable-512.png",
+      "category": "asset",
+      "bytes": 4663,
+      "sha256": "38434f2badf17768e15ceddbd555ddcf8c980e225ca172921ce0722f4ee645b6"
+    },
+    {
+      "path": "dist-fix/index.html",
+      "category": "other",
+      "bytes": 11852,
+      "sha256": "d238a8ad48bc8166a6c6ef07713a985dc031c7b1b2636229808ed9c85d9acde6"
+    },
+    {
+      "path": "dist-fix/og-image.jpg",
+      "category": "asset",
+      "bytes": 133706,
+      "sha256": "8ba314f395c714d78b16fff926aa56e51ba5e93abf0c9c2ff68b6578a580581e"
+    },
+    {
+      "path": "dist-fix/privacy.html",
+      "category": "other",
+      "bytes": 7153,
+      "sha256": "0f2a7df1674846b330872a5285cf55a983bf14e51ce4fc1addff7cb28e40eb7b"
+    },
+    {
+      "path": "dist-fix/site.webmanifest",
+      "category": "other",
+      "bytes": 768,
+      "sha256": "cc244381eb3af221d22bb2a3fe89c8ae269e843267576b54384b119aca96cb3e"
+    },
+    {
+      "path": "dist-fix/sw.js",
+      "category": "other",
+      "bytes": 7766,
+      "sha256": "b8077b969c8a520cdd86a6ea61bc9076af375396454d6dfa04322eb4c441d55a"
+    },
+    {
+      "path": "dist-fix/trailers/reel.jpg",
+      "category": "asset",
+      "bytes": 79947,
+      "sha256": "2734fd02f45d3e3f24d538cf8078e3ea07658ef7af7d4a1013158e36025cbbe3"
+    },
+    {
+      "path": "dist-fix/trailers/reel.mp4",
+      "category": "other",
+      "bytes": 7433720,
+      "sha256": "aa226b2be3021854007f0bf9a8a9e87294d9c54eb4ac1ca556eb00ae9017868b"
+    },
+    {
+      "path": "dist-fix/wip-assets/svg/board-a-card-states.svg",
+      "category": "asset",
+      "bytes": 818854,
+      "sha256": "a6438af368865ca0330dccfb88b0e193437490164d345b7f9e4510a0fdbda89a"
+    },
+    {
+      "path": "dist-fix/wip-assets/svg/board-a-color-palette.svg",
+      "category": "asset",
+      "bytes": 469583,
+      "sha256": "8a21a923051196c1718725978d05bfce989cdc6255a1fbb01f1b05b7b12628ce"
+    },
+    {
+      "path": "dist-fix/wip-assets/svg/board-a-interactions.svg",
+      "category": "asset",
+      "bytes": 539751,
+      "sha256": "5dbd50cce3abcd0ef3d5142deb6424d8d7eea752fce00e2a10d7abfc6cbe8480"
+    },
+    {
+      "path": "dist-fix/wip-assets/svg/board-a-main-gameplay.svg",
+      "category": "asset",
+      "bytes": 661738,
+      "sha256": "788730231817c0f745c7adb89273e2c5ed84b1a923c6b312743833bd5ce19b14"
+    },
+    {
+      "path": "dist-fix/wip-assets/svg/board-a-sidebar-in-game.svg",
+      "category": "asset",
+      "bytes": 370994,
+      "sha256": "8c4c1bbf190bd0430c839119d80d716d306e7c3237a6569d8718e05efdcadb4f"
+    },
+    {
+      "path": "dist-fix/wip-assets/svg/board-a-top-bar-details.svg",
+      "category": "asset",
+      "bytes": 429074,
+      "sha256": "ccd32bd9f2f863ccb287a587096b27774ce988b0b307367f2c9fab5d99cb56d7"
+    },
+    {
+      "path": "dist-fix/wip-assets/svg/board-a-typography.svg",
+      "category": "asset",
+      "bytes": 331169,
+      "sha256": "8dc26cf352c3e94d17a8e3ba8cc8418666bd008fcb9d7355187fb592aab50082"
+    },
+    {
+      "path": "dist-fix/wip-assets/svg/board-a-visual-theme.svg",
+      "category": "asset",
+      "bytes": 453687,
+      "sha256": "f6666a0b286ef9fb9bc41883c15263d556c3580b56bdd88b7492d6689b56e4bf"
+    },
+    {
+      "path": "dist-fix/wip-assets/svg/board-b-main-menu.svg",
+      "category": "asset",
+      "bytes": 676613,
+      "sha256": "db5031b0a9281b33e3bd25b18002517b91ff22e323699b3e89ddaecffab1f855"
+    },
+    {
+      "path": "dist-fix/wip-assets/svg/board-b-mode-selection.svg",
+      "category": "asset",
+      "bytes": 483482,
+      "sha256": "50440659e0a4fefff6b79e1a0cf77c3159e5e8e58361a902b9e6d907beffe792"
+    },
+    {
+      "path": "dist-fix/wip-assets/svg/board-b-settings.svg",
+      "category": "asset",
+      "bytes": 468602,
+      "sha256": "54ab4a976a4c4176e3d67b2f6194d010d8fa4142b36dfa5141a3820c5da3e248"
     },
     {
       "path": "docs/agent/GAMEPLAY_RULES_EDIT_MAP.md",
@@ -4539,8 +7299,8 @@
     {
       "path": "e2e/resume-run.spec.ts",
       "category": "test",
-      "bytes": 3808,
-      "sha256": "9dfa5642b71af06a410a1277dbbe763f6f0f9919dc4200bddb5314f44b6fc1fd"
+      "bytes": 4570,
+      "sha256": "42a37fe3d20651e1a76045f31de8b11042df7a0aad2e0f4f8bafb5402aec801e"
     },
     {
       "path": "e2e/run-share-image.spec.ts",
@@ -5980,7 +8740,7 @@
       "path": "scripts/play/generate-twa.mjs",
       "category": "script",
       "bytes": 3505,
-      "sha256": "596d9ada03de907534f193934f6349638743fd29b0fab3285629e60525756900"
+      "sha256": "3346aab6af231e685a7a7efdfa2e29f0c4e3f0701cf1c91ae8fb13415020e89b"
     },
     {
       "path": "scripts/playtest-dry-run.ts",
@@ -14787,8 +17547,8 @@
     {
       "path": "src/renderer/components/MainMenu.module.css",
       "category": "source",
-      "bytes": 22844,
-      "sha256": "edb62d5bd0302718ca84e15f58842072a1d0de80c241202c4ed018b3560837ff"
+      "bytes": 23252,
+      "sha256": "faa9087ce98db6c50342b63afa366ed8709b4e35dd441092618c9b76a5bd48af"
     },
     {
       "path": "src/renderer/components/MainMenu.test.tsx",
