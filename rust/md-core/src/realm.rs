@@ -637,6 +637,126 @@ fn rng_for(kind: &str, run: &RunState, level: f64, turns: f64) -> impl FnMut() -
     )))
 }
 
+const SCALD_FUSE: f64 = 2.0;
+
+/// `movable`: face down and not pinned.
+fn movable(tiles: &[Tile], index: usize, pinned: &[String]) -> bool {
+    tiles.get(index).is_some_and(|t| t.state == "hidden" && !pinned.contains(&t.id))
+}
+
+/// `resolveRealmBacklash` (mutates `tiles`): the realm answers a miss on the missed cards.
+#[allow(clippy::too_many_arguments)]
+fn resolve_realm_backlash(
+    realm_id: &str,
+    tiles: &mut [Tile],
+    dirty: &mut [bool],
+    columns: f64,
+    pinned: &[String],
+    missed_ids: &[String],
+    rng: &mut impl FnMut() -> f64,
+    alchemy: &mut AlchemyLog,
+) -> Option<(&'static str, Vec<String>)> {
+    let at = |tiles: &[Tile], id: &str| tiles.iter().position(|t| t.id == id);
+    let missed: Vec<String> = missed_ids
+        .iter()
+        .filter(|id| at(tiles, id).is_some_and(|i| tiles[i].state == "hidden" && is_real_card(&tiles[i])))
+        .cloned()
+        .collect();
+    if missed.is_empty() {
+        return None;
+    }
+    let mut touched: Vec<String> = Vec::new();
+    let has_fuse = |t: &Tile| t.rest.get("fuse").is_some_and(|v| !v.is_null());
+    match realm_id {
+        "ember" => {
+            for id in &missed {
+                let index = at(tiles, id).unwrap();
+                let burning = tiles.iter().filter(|t| t.state == "hidden" && has_fuse(t)).count();
+                if has_fuse(&tiles[index]) || burning >= WILDFIRE_MAX_BURNING {
+                    continue;
+                }
+                if !element_lands(tiles, dirty, index, "ember", alchemy) {
+                    continue;
+                }
+                tiles[index].rest.insert("fuse".into(), json!(SCALD_FUSE));
+                dirty[index] = true;
+                touched.push(id.clone());
+            }
+            (!touched.is_empty()).then_some(("scald", touched))
+        }
+        "tide" => {
+            let cols = columns.max(1.0);
+            for id in &missed {
+                let index = at(tiles, id).unwrap();
+                if !movable(tiles, index, pinned) {
+                    continue;
+                }
+                let mut below = index as f64 + cols;
+                if below >= tiles.len() as f64 {
+                    below = index as f64 % cols;
+                }
+                let below = below as usize;
+                if below == index || !movable(tiles, below, pinned) {
+                    continue;
+                }
+                if !element_would_land(&tiles[below], "tide") {
+                    continue;
+                }
+                if !element_lands(tiles, dirty, index, "tide", alchemy) {
+                    continue;
+                }
+                let other_id = tiles[below].id.clone();
+                tiles.swap(index, below);
+                dirty[index] = true;
+                dirty[below] = true;
+                touched.push(id.clone());
+                touched.push(other_id);
+            }
+            (!touched.is_empty()).then(|| ("undertow", uniq(touched)))
+        }
+        "storm" => {
+            for id in &missed {
+                let index = at(tiles, id).unwrap();
+                if !movable(tiles, index, pinned) {
+                    continue;
+                }
+                let pool: Vec<usize> = (0..tiles.len())
+                    .filter(|&n| {
+                        n != index && movable(tiles, n, pinned) && !missed.contains(&tiles[n].id) && tiles[n].pair_key != tiles[index].pair_key
+                    })
+                    .collect();
+                if pool.is_empty() {
+                    continue;
+                }
+                let far = pool[pick_rng_index(rng, pool.len())];
+                let other_id = tiles[far].id.clone();
+                tiles.swap(index, far);
+                dirty[index] = true;
+                dirty[far] = true;
+                touched.push(id.clone());
+                touched.push(other_id);
+            }
+            (!touched.is_empty()).then(|| ("static", uniq(touched)))
+        }
+        "grove" => {
+            for id in &missed {
+                let index = at(tiles, id).unwrap();
+                if pinned.contains(id) || vined(&tiles[index]) {
+                    continue;
+                }
+                if !element_lands(tiles, dirty, index, "moss", alchemy) {
+                    continue;
+                }
+                tiles[index].rest.insert("vined".into(), json!(true));
+                dirty[index] = true;
+                touched.push(id.clone());
+            }
+            (!touched.is_empty()).then_some(("snare", touched))
+        }
+        _ => None,
+    }
+}
+
 /// `resolveRealmTurn`.
 pub fn resolve_realm_turn(input: RealmTurnInput) -> Result<RealmTurnResult, String> {
     let RealmTurnInput { run, board, outcome, tile_ids, source_tiles, turns_this_floor, pinned_tile_ids, pairs_by_suit, group_tile_ids: _ } =
@@ -737,12 +857,23 @@ pub fn resolve_realm_turn(input: RealmTurnInput) -> Result<RealmTurnResult, Stri
             events.push(json!({ "key": event_key(run, level, turns, "frostbite"), "kind": "frostbite", "tileIds": froze }));
         }
     }
+    let mut backlashes = 0.0;
     if !still {
         for answering in [Some(realm_id.clone()), secondary_id.clone()].into_iter().flatten() {
             if answering == "frost" || !realm_backlash_runs(&severity, realm_attunement_level(run, Some(&answering))) {
                 continue;
             }
-            return Err("realm.backlash".into());
+            let kind = if answering == realm_id { "backlash".to_string() } else { format!("backlash:{answering}") };
+            let mut rng = rng_for(&kind, run, level, turns);
+            if let Some((kind, ids)) =
+                resolve_realm_backlash(&answering, &mut tiles, &mut dirty, board_columns(&board), &pinned, &tile_ids, &mut rng, &mut alchemy)
+            {
+                backlashes += 1.0;
+                for id in &ids {
+                    touched_this_turn.push(id.clone());
+                }
+                events.push(json!({ "key": event_key(run, level, turns, kind), "kind": kind, "tileIds": ids }));
+            }
         }
     }
 
@@ -906,7 +1037,7 @@ pub fn resolve_realm_turn(input: RealmTurnInput) -> Result<RealmTurnResult, Stri
         burnouts,
         vines_cut: 0.0,
         frozen,
-        backlashes: 0.0,
+        backlashes,
         sway,
         tips: 0.0,
         casts: 0.0,

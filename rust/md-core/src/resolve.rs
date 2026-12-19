@@ -15,9 +15,9 @@ use crate::study::normalize_recall_focus;
 use crate::{unsupported, Step};
 
 /// The relics whose every hook on the miss path is ported. Any other relic is refused.
-const PORTED_RELICS: [&str; 9] = [
+const PORTED_RELICS: [&str; 12] = [
     "deep_pockets", "misers_purse", "gilded_chain", "long_look", "tallow_candle", "tide_heart", "moss_heart", "frenzy_dial",
-    "second_wind",
+    "second_wind", "lead_apron", "mend_thread", "lodestone",
 ];
 /// Pool relics (`relic-pool-*.ts`) with no hook a miss reaches (`onMiss`, `missCost`, `waiveMiss`, `onComboBreak`; an
 /// `onChainLink` fires only when the chain grows), and no other rule on the miss path reads them.
@@ -78,15 +78,43 @@ fn check_supported(run: &RunState, board: &Board) -> Result<(), String> {
             return unsupported(&format!("relic_pool.{id}"));
         }
     }
-    if board.rest.get("tripleKeys").is_some_and(|v| v.as_array().is_some_and(|a| !a.is_empty()))
-        || board.rest.get("pendingTripleKey").is_some_and(|v| !v.is_null())
-    {
-        return unsupported("match_rule.triples");
-    }
-    if let Some(rule) = board.str("matchRule") {
-        return unsupported(&format!("match_rule.{rule}"));
-    }
     Ok(())
+}
+
+fn absent(tile: &Tile, key: &str) -> bool {
+    tile.rest.get(key).map_or(true, Value::is_null)
+}
+
+/// `isElementPairable`.
+fn is_element_pairable(board: &Board, tile: &Tile) -> bool {
+    let board_key = |key: &str| board.rest.get(key).and_then(Value::as_str);
+    tile.suit().is_some()
+        && !crate::common::is_singleton_utility_pair_key(&tile.pair_key)
+        && absent(tile, "mask")
+        && absent(tile, "shownSuit")
+        && absent(tile, "turncoat")
+        && absent(tile, "hourglass")
+        && !tile.truthy("wanderer")
+        && !tile.truthy("sleeper")
+        && absent(tile, "findableKind")
+        && board_key("cursedPairKey") != Some(tile.pair_key.as_str())
+        && board_key("wardPairKey") != Some(tile.pair_key.as_str())
+        && board_key("bountyPairKey") != Some(tile.pair_key.as_str())
+}
+
+/// The Element pairs half of `tilesMatchOnBoard` (the plain rule is asked apart).
+fn element_pair_match(board: &Board, a: &Tile, b: &Tile) -> bool {
+    board.str("matchRule") == Some("element_pairs")
+        && a.id != b.id
+        && a.suit() == b.suit()
+        && is_element_pairable(board, a)
+        && is_element_pairable(board, b)
+        && [a, b].iter().all(|card| {
+            board
+                .tiles
+                .iter()
+                .any(|t| t.pair_key == card.pair_key && t.id != card.id && t.state == "hidden" && is_element_pairable(board, t))
+        })
 }
 
 pub fn resolve_board_turn(run: &RunState) -> Step {
@@ -105,8 +133,16 @@ pub fn resolve_board_turn(run: &RunState) -> Step {
     let (Some(first), Some(second)) = (board.tile(&flipped[0]).cloned(), board.tile(&flipped[1]).cloned()) else {
         return Err(String::from("resolve.rejected").into());
     };
-    if tiles_are_pair_match(&first, &second) && board.rest.get("tripleKeys").map_or(true, |v| v.as_array().map_or(true, |a| a.is_empty())) && board.str("matchRule").is_none() {
-        return Err(String::from("resolve.match").into());
+    // Two of a three resolved without the third are a miss (`pendingTripleKey`, `isTripleKey`). The Opposites rule acts
+    // on the deal only; Element pairs makes two cards of one element a pair (`rekeyElementPair`, not ported).
+    let two_of_three = first.pair_key == second.pair_key && string_array(board.rest.get("tripleKeys")).contains(&first.pair_key);
+    if !two_of_three {
+        if !tiles_are_pair_match(&first, &second) && element_pair_match(board, &first, &second) {
+            return Err(String::from("match_rule.element_pairs.rekey").into());
+        }
+        if tiles_are_pair_match(&first, &second) {
+            return Err(String::from("resolve.match").into());
+        }
     }
     check_supported(run, board)?;
     let turned = resolve_mismatch(run, board, &flipped, &[first, second], 1.0)?;
@@ -546,6 +582,35 @@ fn apply_long_look_miss(before: &RunState, mut after: RunState, rank: f64) -> Ru
     after
 }
 
+/// `poolFloorScratch`.
+fn pool_scratch(run: &RunState, id: &str) -> Map<String, Value> {
+    run.get("relicPoolFloorState").and_then(|s| s.get(id)).and_then(Value::as_object).cloned().unwrap_or_default()
+}
+
+/// `withPoolFloorScratch`.
+fn set_pool_scratch(run: &mut RunState, id: &str, scratch: Value) {
+    let mut map = run.get("relicPoolFloorState").and_then(Value::as_object).cloned().unwrap_or_default();
+    map.insert(id.into(), scratch);
+    run.set("relicPoolFloorState", Value::Object(map));
+}
+
+/// `turnedTiles` (relic-pool-trait.ts): the turn's cards, in board order.
+fn turned_tiles(before: &RunState) -> Vec<&Tile> {
+    let Some(board) = before.board.as_ref() else { return Vec::new() };
+    board.tiles.iter().filter(|t| board.flipped_tile_ids.contains(&t.id)).collect()
+}
+
+/// `apronCovers`.
+fn apron_covers(before: &RunState) -> bool {
+    relic_uses_this_floor(before, "lead_apron") < 1.0
+        && turned_tiles(before).iter().any(|t| t.rest.get("tileTraitKind").and_then(Value::as_str) == Some("heavy"))
+}
+
+/// `bankHolds`.
+fn bank_holds(run: &RunState) -> f64 {
+    run.get("missBank").and_then(Value::as_array).map_or(0.0, |a| a.iter().map(|g| nni_value(g.get("misses"))).sum())
+}
+
 fn relic_lives_held(run: &RunState, id: &str) -> f64 {
     nni_value(run.get("relicLivesHeldThisFloor").and_then(|m| m.get(id)))
 }
@@ -623,14 +688,43 @@ fn apply_miss_budget(before: &RunState, turned: RunState) -> Result<RunState, St
     if !missed {
         return Ok(after);
     }
-    let charged = (stat(&after, "tries") - stat(before, "tries")).max(1.0);
-    // `chargeMiss`: a relic may forgive the miss (`relicMissWaiver`; no pool relic waives, refused before).
+    let charged_base = (stat(&after, "tries") - stat(before, "tries")).max(1.0);
+    // `poolMissCost`: the Lead Apron takes a Heavy card's extra try back, once a floor.
+    let charged = if after.has_relic("lead_apron") && charged_base >= 2.0 && apron_covers(before) {
+        (charged_base - 1.0).floor().max(1.0)
+    } else {
+        charged_base
+    };
+    // `onPoolMiss`, in the pool's hook order (trait, risk, wayfinding).
+    let forgiven = relic_miss_waiver(before, &after).is_some();
+    if after.has_relic("lead_apron")
+        && !(forgiven || charged_base < 2.0 || charged >= charged_base || !apron_covers(before) || bank_holds(&after) < charged_base)
+    {
+        let heavy: Vec<String> = turned_tiles(before)
+            .into_iter()
+            .filter(|t| t.rest.get("tileTraitKind").and_then(Value::as_str) == Some("heavy"))
+            .map(|t| t.id.clone())
+            .collect();
+        record_relic_trigger(&mut after, trigger("lead_apron", "life", 1.0, Some(heavy)));
+        count_relic_use(&mut after, "lead_apron");
+    }
+    if after.has_relic("mend_thread") && !forgiven {
+        let misses = nni_value(pool_scratch(&after, "mend_thread").get("count"));
+        set_pool_scratch(&mut after, "mend_thread", json!({ "count": misses + 1.0 }));
+    }
+    if after.has_relic("lodestone") {
+        let armed = pool_scratch(&after, "lodestone").get("armed") == Some(&Value::Bool(true));
+        if !(armed || relic_uses_this_floor(&after, "lodestone") >= 1.0) {
+            set_pool_scratch(&mut after, "lodestone", json!({ "armed": true }));
+        }
+    }
+    // `chargeMiss`: a relic may forgive the miss (`relicMissWaiver`; no ported pool relic waives).
     if let Some(forgiven) = relic_miss_waiver(before, &after) {
         return Ok(forgiven);
     }
     let left = sum_misses(&normalize_bank(&bank));
     if left > 0.0 {
-        let cost = charged;
+        let cost = charged; // the Gambler's Purse's wager is refused before
         let mut grants = bank;
         let spend = cost.min(left);
         let mut spent = 0.0;
@@ -787,9 +881,76 @@ fn apply_wanderer_turn(before: &RunState, mut after: RunState) -> Result<RunStat
     if after.status != "playing" {
         return Ok(after);
     }
-    if after.board.as_ref().unwrap().tiles.iter().any(|t| t.rest.get("wanderer") == Some(&Value::Bool(true))) {
-        return unsupported("wanderers");
+    // `resolveWandererSteps`.
+    let turns = after.nni("turnsThisFloor");
+    if !(turns > 0.0 && turns % 3.0 == 0.0) {
+        return Ok(after);
     }
+    let pinned = string_array(after.get("pinnedTileIds"));
+    let locked = after.sticky_block_index;
+    let board = after.board.as_ref().unwrap();
+    let realm_held = |t: &Tile| ["frost", "fuse", "vined", "snowed"].iter().any(|k| t.truthy(k));
+    let free = |t: &Tile| t.state == "hidden" && !pinned.contains(&t.id) && !realm_held(t);
+    let is_locked = |i: usize| locked == Some(i as f64);
+    let walkers: Vec<usize> = (0..board.tiles.len())
+        .filter(|&i| board.tiles[i].rest.get("wanderer") == Some(&Value::Bool(true)) && !is_locked(i) && free(&board.tiles[i]))
+        .collect();
+    if walkers.is_empty() {
+        return Ok(after);
+    }
+    if crate::common::has_fold(board) {
+        return unsupported("board.fold");
+    }
+    let mut rng = mulberry(hash_string_to_seed(&format!(
+        "wander:{}:{}:{}:{}",
+        js_num(after.run_seed),
+        js_num(after.run_rules_version),
+        js_num(board.level),
+        js_num(turns)
+    )));
+    let mut spent: Vec<usize> = Vec::new();
+    let mut steps: Vec<(usize, usize)> = Vec::new();
+    let mut order = walkers;
+    let columns = crate::common::board_columns(board).max(1.0);
+    while !order.is_empty() {
+        let walker = order.remove(pick_rng_index(&mut rng, order.len()));
+        if spent.contains(&walker) {
+            continue;
+        }
+        let cells: Vec<usize> = crate::common::orthogonal_neighbour_indices(walker, columns, board.tiles.len())
+            .into_iter()
+            .filter(|&cell| {
+                let there = &board.tiles[cell];
+                !is_locked(cell)
+                    && !spent.contains(&cell)
+                    && free(there)
+                    && !there.truthy("wanderer")
+                    && there.pair_key != board.tiles[walker].pair_key
+            })
+            .collect();
+        if cells.is_empty() {
+            continue;
+        }
+        let to = cells[pick_rng_index(&mut rng, cells.len())];
+        spent.push(walker);
+        spent.push(to);
+        steps.push((walker, to));
+    }
+    if steps.is_empty() {
+        return Ok(after);
+    }
+    // `applyWandererSteps`, a footprint of one turn (the Cartographer's Thread is an evolution, refused before).
+    let count = steps.len() as f64;
+    let board = after.board.as_mut().unwrap();
+    for (from, to) in steps {
+        let walker = board.tiles[from].clone();
+        let mut other = board.tiles[to].clone();
+        other.rest.insert("footprint".into(), json!(1));
+        board.tiles[from] = other;
+        board.tiles[to] = walker;
+    }
+    let walked = after.nni("wandererStepsThisFloor") + count;
+    after.set("wandererStepsThisFloor", json!(walked));
     Ok(after)
 }
 
