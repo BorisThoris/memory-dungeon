@@ -10,11 +10,22 @@ use crate::session_stats_rules::normalize_session_stats;
 use crate::state::{Board, RunState, TimerState};
 
 pub const INITIAL_REGION_SHUFFLE_CHARGES: f64 = 1.0;
+const RELIC_STREAK_FROM: f64 = 112.0;
+
+/// `gamblersPurseHeldNextFloor` (`relic-streak-rules.ts`).
+fn gamblers_purse_held_next_floor(run: &RunState) -> Value {
+    let won = if run.run_rules_version >= RELIC_STREAK_FROM && run.has_relic("gamblers_purse") {
+        crate::state::nni_value(run.last_level_result.as_ref().and_then(|r| r.get("gamblersPurseLives")))
+    } else {
+        0.0
+    };
+    if won > 0.0 { json!({ "gamblers_purse": won }) } else { json!({}) }
+}
 const RELIC_POOL_FROM: f64 = 114.0;
 const TRAIT_CHARGES_FROM: f64 = 115.0;
 
-/// `createNextFloorRunState(run, { activeMutators, board, memorizeRemainingMs })`. Relic hooks
-/// (`gamblersPurseHeldNextFloor`, `onPoolFloorStart`) are no-ops here: the caller refuses a run that holds relics.
+/// `createNextFloorRunState(run, { activeMutators, board, memorizeRemainingMs })`. `onPoolFloorStart` is a no-op:
+/// the caller refuses the one relic with a floor-start hook (the Spyglass).
 pub fn create_next_floor_run_state(run: &RunState, active_mutators: Vec<String>, board: Board, memorize_remaining_ms: f64) -> RunState {
     let stats = normalize_session_stats(&run.stats);
     let carried_chain = stats["currentStreak"].as_f64().unwrap_or(0.0);
@@ -108,8 +119,7 @@ pub fn create_next_floor_run_state(run: &RunState, active_mutators: Vec<String>,
         ("elementPairsRekeyedThisFloor", json!(0)),
         ("flurryGrabsThisFloor", json!(0)),
         ("relicUsesThisFloor", json!({})),
-        // `gamblersPurseHeldNextFloor`: {} without the Purse.
-        ("relicLivesHeldThisFloor", json!({})),
+        ("relicLivesHeldThisFloor", gamblers_purse_held_next_floor(run)),
         ("tideHeartShownThisFloor", json!(0)),
     ];
     if run.run_rules_version >= TRAIT_CHARGES_FROM {

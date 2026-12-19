@@ -7,16 +7,22 @@
 
 pub mod authored_floors;
 pub mod board_build_rules;
+pub mod board_fold_rules;
 pub mod board_tile_generation_rules;
+pub mod colossus_rules;
 pub mod descent_length_rules;
+pub mod dread_composition_rules;
 pub mod flip;
 pub mod floor_curio_rules;
 pub mod floor_mutator_schedule;
 pub mod jsmath;
+pub mod match_rule_rules;
 pub mod miss_bank;
 pub mod next_floor_run_state_rules;
 pub mod next_floor_transition_rules;
 pub mod pair_curve;
+pub mod realm_carryover_rules;
+pub mod realm_hold_policy;
 pub mod realm_rules;
 pub mod rng;
 pub mod run_creation_rules;

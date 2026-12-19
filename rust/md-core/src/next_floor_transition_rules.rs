@@ -22,12 +22,8 @@ use crate::scoring_rules::get_memorize_duration_for_run;
 use crate::state::{nni, nni_value, string_array, Board, RunState};
 use crate::tile_suit_rules::TILE_SUITS;
 use crate::unsupported;
+use crate::dread_composition_rules::{dread_at, dread_purchase, DREAD_COMPOSITION_FROM};
 
-const FOLD_RULES_FROM: f64 = 71.0;
-const FOLD_FROM_FLOOR: f64 = 13.0;
-const FOLD_CYCLE_FLOORS: [f64; 2] = [4.0, 11.0];
-const COLOSSUS_RULES_FROM: f64 = 62.0;
-const COLOSSUS_MIN_PAIRS: f64 = 6.0;
 const ODD_CARD_RULES_FROM: f64 = 62.0;
 const ODD_CARD_MIN_PAIRS: f64 = 6.0;
 const TURNCOAT_RETIRED_FROM: f64 = 108.0;
@@ -51,23 +47,6 @@ const SNOWBALL_RELICS_FROM: f64 = 100.0;
 
 fn pair_count(board: &Board) -> f64 {
     board.rest.get("pairCount").and_then(Value::as_f64).unwrap_or(0.0)
-}
-
-fn num(board: &Board, key: &str) -> Option<f64> {
-    board.rest.get(key).and_then(Value::as_f64)
-}
-
-/// `isFoldFloor`.
-fn is_fold_floor(board: &Board, rules: f64) -> bool {
-    let columns = num(board, "columns").unwrap_or(0.0);
-    let rows = num(board, "rows").unwrap_or(0.0);
-    (rules >= 81.0 && board.str("floorArchetypeId") == Some("keeper_hall") && columns >= 4.0 && rows >= 2.0)
-        || (rules >= FOLD_RULES_FROM
-            && content_floor(board) >= FOLD_FROM_FLOOR
-            && board.str("floorTag") != Some("boss")
-            && num(board, "cycleFloor").is_some_and(|c| FOLD_CYCLE_FLOORS.contains(&c))
-            && columns >= 4.0
-            && rows >= 2.0)
 }
 
 /// `plainPairKeys` (`odd-card-rules.ts`).
@@ -223,6 +202,136 @@ fn match_rule_for(run_seed: f64, rules: f64, level: f64, floor_tag: Option<&str>
 }
 
 /// `advanceToNextLevel(run)`.
+/// `preferredSuitFor(rule, id)` (`learned-rule-rules.ts`).
+fn learned_suit(rule: &Value, id: &str) -> Option<String> {
+    if rule.get("id").and_then(Value::as_str) == Some(id) {
+        rule.get("suit").and_then(Value::as_str).map(str::to_string)
+    } else {
+        None
+    }
+}
+
+/// `preferredDrawIndex` (`learned-rule-rules.ts`).
+fn preferred_draw_index(pool: &[String], rng: &mut impl FnMut() -> f64, is_preferred: Option<&dyn Fn(&str) -> bool>) -> usize {
+    if let Some(prefer) = is_preferred {
+        let preferred: Vec<usize> = pool.iter().enumerate().filter(|(_, k)| prefer(k)).map(|(i, _)| i).collect();
+        if !preferred.is_empty() {
+            return preferred[pick_rng_index(rng, preferred.len())];
+        }
+    }
+    pick_rng_index(rng, pool.len())
+}
+
+/// `dealWanderers` (`wanderer-rules.ts`), with `wanted` the schedule's count, the omen's and the Dread's.
+fn deal_wanderers(mut board: Board, run_seed: f64, rules: f64, wanted: f64, prefer_suit: Option<&str>) -> Board {
+    let mut pool: Vec<String> = plain_pair_keys(&board)
+        .into_iter()
+        .filter(|key| board.tiles.iter().filter(|t| &t.pair_key == key).all(|t| !t.truthy("wanderer")))
+        .collect();
+    let mut rng = mulberry(hash_string_to_seed(&format!(
+        "wanderers:{}:{}:{}",
+        num_to_string(run_seed),
+        num_to_string(rules),
+        num_to_string(board.level)
+    )));
+    let suit_of = |key: &str| board.tiles.iter().find(|t| t.pair_key == key).and_then(|t| t.suit().map(str::to_string));
+    let mut chosen: Vec<String> = Vec::new();
+    while (chosen.len() as f64) < wanted && !pool.is_empty() {
+        let index = match prefer_suit {
+            Some(suit) => {
+                let test = |key: &str| suit_of(key).as_deref() == Some(suit);
+                preferred_draw_index(&pool, &mut rng, Some(&test))
+            }
+            None => preferred_draw_index(&pool, &mut rng, None),
+        };
+        let key = pool.remove(index);
+        if !chosen.contains(&key) {
+            chosen.push(key);
+        }
+    }
+    for tile in board.tiles.iter_mut() {
+        if chosen.contains(&tile.pair_key) {
+            tile.rest.insert("wanderer".into(), Value::Bool(true));
+        }
+    }
+    board
+}
+
+/// `dealMasks` (`mask-rules.ts`), with `dealt` the schedule's count, the omen's and the Dread's.
+fn deal_masks(mut board: Board, run_seed: f64, rules: f64, dealt: f64, prefer_suit: Option<&str>) -> Board {
+    let mut halves: Vec<(String, Vec<usize>)> = Vec::new();
+    for (index, tile) in board.tiles.iter().enumerate() {
+        if is_singleton_utility_pair_key(&tile.pair_key) {
+            continue;
+        }
+        match halves.iter_mut().find(|(k, _)| *k == tile.pair_key) {
+            Some(entry) => entry.1.push(index),
+            None => halves.push((tile.pair_key.clone(), vec![index])),
+        }
+    }
+    let mut suits: Vec<String> = Vec::new();
+    for tile in &board.tiles {
+        if let Some(suit) = tile.rest.get("suit").filter(|v| crate::state::js_truthy(v)).and_then(Value::as_str) {
+            if !suits.iter().any(|s| s == suit) {
+                suits.push(suit.to_string());
+            }
+        }
+    }
+    suits.sort();
+    if suits.len() < 2 {
+        return board;
+    }
+    let plain = |pair: &[usize]| {
+        pair.len() == 2
+            && pair.iter().all(|&i| {
+                let t = &board.tiles[i];
+                t.state == "hidden"
+                    && t.has("suit")
+                    && !t.has("turncoat")
+                    && !t.has("mask")
+                    && !t.truthy("frost")
+                    && !t.truthy("fuse")
+                    && !t.truthy("vined")
+                    && !t.truthy("snowed")
+            })
+    };
+    let mut pool: Vec<String> = halves.iter().filter(|(_, pair)| plain(pair)).map(|(k, _)| k.clone()).collect();
+    let mut rng = mulberry(hash_string_to_seed(&format!(
+        "masks:{}:{}:{}",
+        num_to_string(run_seed),
+        num_to_string(rules),
+        num_to_string(board.level)
+    )));
+    let first_suit = |key: &str| -> Option<String> {
+        halves.iter().find(|(k, _)| k == key).and_then(|(_, pair)| board.tiles[pair[0]].suit().map(str::to_string))
+    };
+    let mut masks: Vec<(String, String)> = Vec::new();
+    while (masks.len() as f64) < dealt && !pool.is_empty() {
+        let index = match prefer_suit {
+            Some(suit) => {
+                let test = |key: &str| first_suit(key).as_deref() == Some(suit);
+                preferred_draw_index(&pool, &mut rng, Some(&test))
+            }
+            None => preferred_draw_index(&pool, &mut rng, None),
+        };
+        let key = pool.remove(index);
+        let Some((_, pair)) = halves.iter().find(|(k, _)| *k == key) else { continue };
+        let card = &board.tiles[pair[pick_rng_index(&mut rng, 2)]];
+        let others: Vec<&String> = suits.iter().filter(|s| Some(s.as_str()) != card.suit()).collect();
+        let mask = others[pick_rng_index(&mut rng, others.len())].clone();
+        match masks.iter_mut().find(|(id, _)| *id == card.id) {
+            Some(entry) => entry.1 = mask,
+            None => masks.push((card.id.clone(), mask)),
+        }
+    }
+    for tile in board.tiles.iter_mut() {
+        if let Some((_, mask)) = masks.iter().find(|(id, _)| *id == tile.id) {
+            tile.rest.insert("mask".into(), Value::String(mask.clone()));
+        }
+    }
+    board
+}
+
 pub fn advance_to_next_level(run: &RunState) -> Result<RunState, String> {
     let Some(cleared) = run.board.as_ref().filter(|_| run.status == "levelComplete") else {
         return Ok(run.clone());
@@ -235,11 +344,17 @@ pub fn advance_to_next_level(run: &RunState) -> Result<RunState, String> {
     if nni_value(run.get("depth")) > 0.0 {
         return unsupported("depth.descend");
     }
-    if let Some(relic) = run.relics.first() {
-        return unsupported(&format!("relic.{relic}.descend"));
+    // The relics a descend reads: the bank's cap (Deep Pockets, the Miser's Purse; the Glass Crown only before
+    // rules 110), the study (Long Look before rules 110), the Gambler's Purse's held lives and the pool's
+    // floor-start hook, which only the Spyglass has (`relic-pool-board.ts`).
+    if rules < 110.0 && !run.relics.is_empty() {
+        return unsupported("relic.before_rework.descend");
     }
-    if !string_array(run.get("evolutions")).is_empty() {
-        return unsupported("relic_evolution.descend");
+    if run.has_relic("spyglass") {
+        return unsupported("relic_pool.on_floor_start.spyglass");
+    }
+    if string_array(run.get("evolutions")).iter().any(|e| e == "unmasking_glass") {
+        return unsupported("relic_evolution.unmasking_glass");
     }
     if rules < SNOWBALL_RELICS_FROM {
         return unsupported("camp.automatic_reward");
@@ -273,17 +388,11 @@ pub fn advance_to_next_level(run: &RunState) -> Result<RunState, String> {
             cycle_floor,
         },
     )?;
-    if is_fold_floor(&built, rules) {
-        return unsupported("dealer.fold");
-    }
+    let folded = crate::board_fold_rules::fold_board(built, seed, rules);
     let door = next_floor_realm_door(run);
-    let (entered, realm_fields) = enter_realm_floor(run, built, door.as_ref());
-    if nni_value(run.get("realmChill")) > 0.0 {
-        return unsupported("realm.chill");
-    }
-    if rules >= COLOSSUS_RULES_FROM && entered.str("floorTag") == Some("boss") && pair_count(&entered) >= COLOSSUS_MIN_PAIRS {
-        return unsupported("dealer.colossus");
-    }
+    let (entered, realm_fields) = enter_realm_floor(run, folded, door.as_ref());
+    let entered = crate::realm_carryover_rules::apply_realm_chill(entered, nni_value(run.get("realmChill")), seed, rules);
+    let entered = crate::colossus_rules::raise_colossus(entered, seed, rules)?;
     let omens: Vec<String> = match run.get("gateOmens") {
         Some(Value::Array(_)) => string_array(run.get("gateOmens")),
         Some(v) if !v.is_null() => return unsupported("gate_omens.shape"),
@@ -313,19 +422,30 @@ pub fn advance_to_next_level(run: &RunState) -> Result<RunState, String> {
     if rules >= SLEEPER_RULES_FROM && pairs >= SLEEPER_MIN_PAIRS && cf >= SLEEPER_FROM_FLOOR {
         return unsupported("dealer.sleepers");
     }
+    // The Dread's purchase (`dread-composition-rules.ts`): a floor that deals Sleepers is refused above, so their count
+    // is 0 here.
+    let dread_bought = if rules >= DREAD_COMPOSITION_FROM {
+        let field = |key: &str| realm_fields.iter().find(|(k, _)| *k == key).map(|(_, v)| v.clone()).or_else(|| run.get(key).cloned());
+        let dread = dread_at(entered.level, nni_value(field("dreadRagingFloors").as_ref()), nni_value(field("dreadWildFloors").as_ref()));
+        dread_purchase(dread, (0.0, masks, wanderers))?
+    } else {
+        (0.0, 0.0, 0.0)
+    };
     let odd = deal_odd_cards(entered, seed, rules)?;
-    if wanderers > 0.0 {
-        return unsupported("dealer.wanderers");
-    }
-    if gate_omen_count("wanderer", cf, pairs, &omens, wanderers, WANDERER_MIN_PAIRS) > 0.0 {
-        return unsupported("dealer.wanderer_omen");
-    }
-    if masks > 0.0 {
-        return unsupported("dealer.masks");
-    }
-    if gate_omen_count("mask", cf, pairs, &omens, masks, MASK_MIN_PAIRS) > 0.0 {
-        return unsupported("dealer.mask_omen");
-    }
+    let wander_omen = gate_omen_count("wanderer", cf, pairs, &omens, wanderers, WANDERER_MIN_PAIRS);
+    let odd = if wanderers > 0.0 || wander_omen > 0.0 {
+        let prefer = learned_suit(&learned_rule, "wandering_suit");
+        deal_wanderers(odd, seed, rules, wanderers + wander_omen + dread_bought.2, prefer.as_deref())
+    } else {
+        odd
+    };
+    let mask_omen = gate_omen_count("mask", cf, pairs, &omens, masks, MASK_MIN_PAIRS);
+    let odd = if masks > 0.0 || mask_omen > 0.0 {
+        let prefer = learned_suit(&learned_rule, "masked_suit");
+        deal_masks(odd, seed, rules, masks + mask_omen + dread_bought.1, prefer.as_deref())
+    } else {
+        odd
+    };
     if rules >= SLEEPER_RULES_FROM && gate_omen_count("sleeper", cf, pairs, &omens, 0.0, SLEEPER_MIN_PAIRS) > 0.0 {
         return unsupported("dealer.sleeper_omen");
     }
@@ -338,14 +458,13 @@ pub fn advance_to_next_level(run: &RunState) -> Result<RunState, String> {
     if layered_gate {
         return unsupported("dealer.layers");
     }
-    let mut next_board = odd;
-    match match_rule_for(seed, rules, next_board.level, next_board.str("floorTag"), descent_length_for(rules))? {
-        None => {}
-        Some("element_pairs") => {
-            next_board.rest.insert("matchRule".into(), json!("element_pairs"));
-        }
-        Some(other) => return unsupported(&format!("dealer.match_rule.{other}")),
-    }
+    let rule = match_rule_for(seed, rules, odd.level, odd.str("floorTag"), descent_length_for(rules))?;
+    let recipe_kept = if rules >= crate::match_rule_rules::THREES_KEEP_RECIPES_FROM {
+        crate::realm_rules::featured_recipe_element_pair_keys(&odd)
+    } else {
+        Vec::new()
+    };
+    let next_board = crate::match_rule_rules::deal_match_rule(odd, rule, seed, &recipe_kept)?;
     let mut memorize_run = run.clone();
     memorize_run.active_mutators = active_mutators.clone();
     memorize_run.board = Some(next_board.clone());
@@ -357,7 +476,14 @@ pub fn advance_to_next_level(run: &RunState) -> Result<RunState, String> {
         transition.set(key, value);
     }
     transition.set("learnedRule", learned_rule);
-    transition.set("dreadBought", Value::Null);
+    transition.set(
+        "dreadBought",
+        if dread_bought.0 + dread_bought.1 + dread_bought.2 > 0.0 {
+            json!({ "sleeper": dread_bought.0, "mask": dread_bought.1, "wanderer": dread_bought.2 })
+        } else {
+            Value::Null
+        },
+    );
     if fresh_recipe {
         transition.set("elementStreak", Value::Null);
     }
