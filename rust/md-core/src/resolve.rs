@@ -57,7 +57,7 @@ fn arch(board: Option<&Board>) -> Option<&str> {
 }
 
 /// What the whole two-card resolve reads that is not ported, checked on the run before the turn.
-fn check_supported(run: &RunState, _board: &Board) -> Result<(), String> {
+pub(crate) fn check_supported(run: &RunState, _board: &Board) -> Result<(), String> {
     check_no_depth(run)?;
     if let Some(id) = run.relics.iter().find(|id| !PORTED_RELICS.contains(&id.as_str()) && !MISS_INERT_POOL_RELICS.contains(&id.as_str())) {
         return unsupported(&format!("relic.{id}"));
@@ -743,7 +743,7 @@ fn gilded_chain_gold(run: &RunState) -> f64 {
 }
 
 /// `applyMissBudget`, with no pool relic and no waiver relic (refused before).
-fn apply_miss_budget(before: &RunState, turned: RunState) -> Result<RunState, String> {
+pub(crate) fn apply_miss_budget(before: &RunState, turned: RunState) -> Result<RunState, String> {
     if read_miss_bank(&turned).is_none() {
         return Ok(turned);
     }

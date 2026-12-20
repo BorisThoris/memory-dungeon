@@ -20,6 +20,7 @@ pub mod ffi;
 pub mod flip;
 pub mod floor_curio_rules;
 pub mod floor_mutator_schedule;
+pub mod hold_rules;
 pub mod jsmath;
 pub mod learned_rule_rules;
 pub mod mask_rules;
@@ -34,6 +35,7 @@ pub mod realm_hold_policy;
 pub mod realm_rules;
 pub mod realm_weather_rules;
 pub mod relic_pool;
+pub mod reprise_rules;
 pub mod resolve;
 pub mod rng;
 pub mod run_creation_rules;
@@ -44,12 +46,14 @@ pub mod scoring_rules;
 pub mod session_stats_rules;
 pub mod shifting_spotlight_rules;
 pub mod state;
+pub mod stop_choice_rules;
 pub mod study;
 pub mod tile_identity;
 pub mod tile_suit_rules;
 pub mod tile_symbol_catalog;
 pub mod tile_trait_rules;
 pub mod wanderer_rules;
+pub mod zone_rules;
 
 use serde::Deserialize;
 pub use run_creation_rules::CreateRunOptions;
@@ -98,6 +102,10 @@ pub enum Action {
         a: String,
         b: String,
     },
+    /// A soak action the recorder could not name by a command (`label` is the soak's own).
+    Raw {
+        label: String,
+    },
     /// Anything else the corpus holds; the port names it and refuses it.
     #[serde(other)]
     Other,
@@ -139,6 +147,13 @@ pub fn apply(run: &RunState, action: &Action) -> Step {
         Action::Bomb { tile_id: None } => Err(Refusal::Unsupported("action.bomb_face_up".into())),
         Action::Peek { tile_id } => powers::apply_peek(run, tile_id),
         Action::Buy { id } => Ok(run_store_rules::buy_store_item(run, id)?.unwrap_or_else(|| run.clone())),
+        Action::Raw { label } => match label.split_once(':').unwrap_or((label.as_str(), "")) {
+            ("hold", "") => Ok(hold_rules::start_hold(run)?),
+            ("reprise", "") => Ok(reprise_rules::reprise(run)?),
+            ("ignite", "") => Ok(zone_rules::ignite_zone(run)?),
+            ("setaside", id) => Ok(stop_choice_rules::set_aside_relic(run, id).unwrap_or_else(|| run.clone())),
+            (head, _) => Err(Refusal::Unsupported(format!("raw.{head}"))),
+        },
         Action::Other => Err(Refusal::Unsupported("action.other".into())),
     }
 }
