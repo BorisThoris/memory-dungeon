@@ -32,6 +32,7 @@ pub mod jsmath;
 pub mod learned_rule_rules;
 pub mod mask_rules;
 pub mod match_claim_rules;
+pub mod match_resolution;
 pub mod match_rule_rules;
 pub mod match_turn_rules;
 pub mod miss_bank;

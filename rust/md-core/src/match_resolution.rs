@@ -1,0 +1,348 @@
+//! `resolveMatchedPair` (`board-turn-transition.ts`): a matched pair from two flips. What it claims, what its pop
+//! takes, what it pays, the counters it moves, the realm's answer, the relics' answer, and the floor clear when the
+//! board is done. Each piece is the module named after its TS file; this keeps the TS order between them.
+//!
+//! Fails closed on what the match reads and md-core has not ported: findables (rewards go through the gameplay
+//! core), the joker, Conduit and Stasis traits, the Anchor Chain and the Looking Glass, cash-in, a Colossus, Turncoats,
+//! the Moss Heart, and relics outside `MATCH_PORTED_RELICS`.
+
+use serde_json::{json, Map, Value};
+
+use crate::chain_tier_rules::{higher_chain_tier, run_chain_tier};
+use crate::chunk_break_rules::chunk_break_momentum_pairs;
+use crate::combo_heat_perks::{combo_heat_perks_active, run_combo_heat_perks};
+use crate::combo_pay_rules::combo_rung_gold;
+use crate::common::add_trait_counts;
+use crate::match_claim_rules::derive_match_claim_context;
+use crate::match_turn_rules::{
+    followup_n_back_counter, resolve_lantern_light, resolve_turn_match_board_cleanup, resolve_turn_match_progress,
+    resolve_turn_match_scoring_summary, select_sticky_fingers_block_index, ProgressInput, LANTERN_MAX_LIT,
+};
+use crate::realm_weather_rules::{apply_realm_turn_to_run, resolve_realm_turn, Outcome, RealmTurnInput};
+use crate::relic_pool::{on_pool_match, record_trigger, PoolMatch};
+use crate::resolve::{apply_swaps, is_board_complete, odd_card_turn, restless_swaps, rotate_shifting_spotlight};
+use crate::run_relic_rules::relic_rank;
+use crate::session_stats_rules::normalize_session_stats;
+use crate::snowball_relic_rules::count_element_match;
+use crate::state::{nni, nni_value, string_array, Board, RunState, Tile};
+use crate::turn_match_board_resolution_rules::{resolve_turn_match_board_resolution, sway_suit_of};
+
+/// Relics whose answer to a match is ported (or that do nothing on one): the ready pool relics (their hooks run in
+/// `on_pool_match`), the store's four and the Miser's Purse (they act on the bank, the study and the clear), the
+/// Hearts (Cinder and Bone through the pool; Tide here; Moss refused below), the Halo and the Crown (score factors).
+const MATCH_PORTED_RELICS: &[&str] = &[
+    "deep_pockets", "gilded_chain", "long_look", "tallow_candle", "misers_purse", "tide_heart", "moss_heart",
+    "minted_halo", "glass_crown", "cinder_heart", "bone_heart",
+];
+
+const MATCH_REFUSED_MUTATORS: [(&str, &str); 2] = [("n_back_anchor", "mutator.n_back_anchor"), ("looking_glass", "mutator.looking_glass")];
+
+const RELICS_DECIDE_FROM: f64 = 109.0;
+const RELIC_REWORK_FROM: f64 = 110.0;
+const RELIC_STREAK_FROM: f64 = 112.0;
+const CANDLE_RANKS_FROM: f64 = 77.0;
+const TALLOW_CANDLE_MATCHES: f64 = 4.0;
+const TALLOW_CANDLE_MATCHES_FROM_112: f64 = 3.0;
+const TIDE_HEART_PAIRS_SHOWN: f64 = 1.0;
+const HEAVY_MATCH_SCORE: f64 = 35.0;
+
+fn trait_of(tile: &Tile) -> Option<&str> {
+    tile.rest.get("tileTraitKind").and_then(Value::as_str)
+}
+
+fn check_match_supported(run: &RunState, board: &Board, first: &Tile, second: &Tile) -> Result<(), String> {
+    crate::common::check_no_depth(run)?;
+    let ready: Vec<&str> = crate::relic_pool::READY.iter().map(|(id, _)| *id).collect();
+    if let Some(id) = run.relics.iter().find(|id| !ready.contains(&id.as_str()) && !MATCH_PORTED_RELICS.contains(&id.as_str())) {
+        return Err(format!("relic.{id}"));
+    }
+    for key in ["evolutions", "fusions", "awakened"] {
+        if run.get(key).and_then(Value::as_array).is_some_and(|a| !a.is_empty()) {
+            return Err(format!("relic.{key}"));
+        }
+    }
+    for (mutator, feature) in MATCH_REFUSED_MUTATORS {
+        if run.has_mutator(mutator) {
+            return Err(feature.into());
+        }
+    }
+    if run.get("comboCashIn") == Some(&Value::Bool(true)) {
+        return Err("combo.cash_in".into());
+    }
+    if crate::common::has_fold(board) {
+        return Err("board.fold".into());
+    }
+    if board.rest.get("colossus").is_some_and(|c| !c.is_null()) {
+        return Err("colossus.match".into());
+    }
+    if board.tiles.iter().any(|t| t.rest.get("turncoat").is_some_and(|v| !v.is_null())) {
+        return Err("odd_cards.turncoat".into());
+    }
+    for tile in [first, second] {
+        if tile.rest.get("findableKind").is_some_and(|v| !v.is_null()) {
+            return Err("findable.match".into());
+        }
+        if matches!(trait_of(tile), Some("conduit" | "stasis")) {
+            return Err(format!("trait.match.{}", trait_of(tile).unwrap()));
+        }
+    }
+    if first.suit() == Some("moss") && run.has_relic("moss_heart") {
+        return Err("relic.moss_heart.match".into());
+    }
+    for id in ["mend_thread", "kinship_knot"] {
+        if run.get("relicPoolFloorState").and_then(|s| s.get(id)).and_then(|s| s.get("armed")) == Some(&Value::Bool(true)) {
+            return Err(format!("relic_pool.{id}"));
+        }
+    }
+    Ok(())
+}
+
+/// `applyTideHeartMatch` (`relic-streak-rules.ts`).
+fn apply_tide_heart_match(run: &mut RunState, suit: Option<&str>) {
+    if run.run_rules_version < RELIC_STREAK_FROM || suit != Some("tide") || !run.has_relic("tide_heart") || run.board.is_none() {
+        return;
+    }
+    if run.nni("tideHeartShownThisFloor") >= TIDE_HEART_PAIRS_SHOWN {
+        return;
+    }
+    let lit = string_array(run.get("lanternLitTileIds"));
+    let board = run.board.as_ref().unwrap();
+    let mut by_pair: Vec<(String, Vec<String>)> = Vec::new();
+    for t in &board.tiles {
+        if t.suit() != Some("tide") || t.state != "hidden" || lit.contains(&t.id) {
+            continue;
+        }
+        match by_pair.iter_mut().find(|(k, _)| *k == t.pair_key) {
+            Some((_, v)) => v.push(t.id.clone()),
+            None => by_pair.push((t.pair_key.clone(), vec![t.id.clone()])),
+        }
+    }
+    let pairs: Vec<Vec<String>> = by_pair.into_iter().map(|(_, v)| v).filter(|v| v.len() == 2).collect();
+    if pairs.is_empty() {
+        return;
+    }
+    let seed = format!(
+        "tide-heart:{}:{}:{}:{}",
+        crate::jsmath::num_to_string(run.run_seed),
+        crate::jsmath::num_to_string(run.run_rules_version),
+        crate::jsmath::num_to_string(board.level),
+        crate::jsmath::num_to_string(run.nni("turnsThisFloor"))
+    );
+    let mut rng = crate::rng::mulberry(crate::rng::hash_string_to_seed(&seed));
+    let shown = pairs[crate::rng::pick_rng_index(&mut rng, pairs.len())].clone();
+    let mut all = lit;
+    all.extend(shown.iter().cloned());
+    run.set("lanternLitTileIds", all.into());
+    let n = run.nni("tideHeartShownThisFloor") + 1.0;
+    run.set("tideHeartShownThisFloor", json!(n));
+    let mut t = Map::new();
+    t.insert("id".into(), "tide_heart".into());
+    t.insert("effect".into(), "reveal".into());
+    t.insert("amount".into(), json!(shown.len() as f64));
+    t.insert("tileIds".into(), shown.into());
+    record_trigger(run, t, None);
+}
+
+/// `applyRelicMatch` (`relic-match-rules.ts`). The Cinder and Bone Hearts act through the pool from rules 114 (their
+/// reworks are ready); the Moss Heart is refused before the match.
+fn apply_relic_match(before: &RunState, next: &mut RunState, suit: Option<&str>, candle_lit: &[String]) {
+    if before.run_rules_version < RELICS_DECIDE_FROM || next.board.as_ref().map_or(true, is_board_complete) {
+        return;
+    }
+    if !candle_lit.is_empty() {
+        let mut t = Map::new();
+        t.insert("id".into(), "tallow_candle".into());
+        t.insert("effect".into(), "light".into());
+        t.insert("amount".into(), json!(candle_lit.len() as f64));
+        t.insert("tileIds".into(), candle_lit.to_vec().into());
+        record_trigger(next, t, None);
+    }
+    apply_tide_heart_match(next, suit);
+}
+
+/// The Tallow Candle's matches a floor (`relic-streak-rules.ts`, `relic-rework-rules.ts`).
+fn candle_matches(run: &RunState) -> f64 {
+    let rank = relic_rank(run, "tallow_candle");
+    if run.run_rules_version >= RELIC_STREAK_FROM {
+        if rank > 0.0 { TALLOW_CANDLE_MATCHES_FROM_112 + rank - 1.0 } else { 0.0 }
+    } else if run.run_rules_version >= RELIC_REWORK_FROM {
+        if rank > 0.0 { TALLOW_CANDLE_MATCHES + rank - 1.0 } else { 0.0 }
+    } else if run.run_rules_version >= CANDLE_RANKS_FROM {
+        rank
+    } else {
+        1.0
+    }
+}
+
+/// `resolveMatchedPair` for two flips (no third card).
+pub fn resolve_matched_pair(run: &RunState, source_board: &Board, first: &Tile, second: &Tile) -> Result<RunState, String> {
+    check_match_supported(run, source_board, first, second)?;
+    let claim = derive_match_claim_context(first, second);
+    if claim.used_wild {
+        return Err("wild.match".into());
+    }
+    let resolution = resolve_turn_match_board_resolution(run, source_board, &first.id, &second.id, None, false);
+    let board = resolution.board;
+    let chunk = resolution.chunk_break;
+    if chunk.claimed_findable_kind.is_some() {
+        return Err("findable.chunk".into());
+    }
+    // `resolveTileTraitEffects` with no Conduit or Stasis on the pair (refused above): Echo's peek, Heavy's score.
+    let traits: Vec<&str> = [first, second].iter().filter_map(|t| trait_of(t)).collect();
+    let peek_gain = if traits.contains(&"echo") { 1.0 } else { 0.0 };
+    let mut uniq_traits: Vec<&str> = Vec::new();
+    for t in traits {
+        if !uniq_traits.contains(&t) {
+            uniq_traits.push(t);
+        }
+    }
+    let trait_score: f64 = uniq_traits.iter().map(|t| if *t == "heavy" { HEAVY_MATCH_SCORE } else { 0.0 }).sum();
+
+    let scoring = resolve_turn_match_scoring_summary(
+        run,
+        source_board,
+        &board,
+        &claim.matched_pair_key,
+        &[],
+        claim.findable_score_bonus + trait_score,
+        chunk.score,
+    )?;
+    let (spun_board, spotlight_nonce) = rotate_shifting_spotlight(run, board.clone());
+    let matched_ids = vec![first.id.clone(), second.id.clone()];
+    let cleanup = resolve_turn_match_board_cleanup(run, &matched_ids, scoring.recall_bonus);
+    let progress = resolve_turn_match_progress(
+        run,
+        &ProgressInput {
+            chunk_pairs_broken: chunk.broken_pair_keys.len() as f64,
+            chunk_score: chunk.score,
+            chunk_tier: chunk.tier,
+            chain_after: scoring.current_streak,
+            chunk_dropped_pairs: chunk.dropped_pair_keys.len() as f64,
+            chunk_momentum_pairs: chunk_break_momentum_pairs(&chunk),
+            chunk_ripple_waves: chunk.waves,
+            cursed_matched_early: scoring.cursed_matched_early,
+            findables_claimed_delta: claim.findables_claimed_delta,
+        },
+    );
+    let turns = nni_value(progress.get("turnsThisFloor"));
+    let mut board_after_drift = spun_board.clone();
+    let mut drifted = false;
+    if run.has_mutator("restless_floor") {
+        let swaps = restless_swaps(run, &spun_board, &cleanup.pinned_tile_ids, turns);
+        drifted = !swaps.is_empty();
+        apply_swaps(&mut board_after_drift, &swaps);
+    }
+    // The lantern, the Tallow Candle and the combo's afterglow.
+    let candle_count = if run.run_rules_version >= RELIC_REWORK_FROM { run.nni("matchResolutionsThisFloor") } else { nni(source_board.matched_pairs) };
+    let candle_lit = run.has_relic("tallow_candle") && candle_count < candle_matches(run);
+    let heat = run_combo_heat_perks(run);
+    let lantern_lights = run.has_mutator("lantern_light") || candle_lit;
+    let lantern_max = if lantern_lights { LANTERN_MAX_LIT } else { heat.afterglow };
+    let lantern_lit = if lantern_max > 0.0 {
+        resolve_lantern_light(&board_after_drift, &matched_ids, turns, run.run_seed, run.run_rules_version, lantern_max)
+    } else {
+        vec![]
+    };
+    // The realm answers: the sway's pairs by suit, and the group that casts.
+    let mut pairs_by_suit: Vec<(String, f64)> = Vec::new();
+    let mut sway_pairs = vec![first.pair_key.clone()];
+    sway_pairs.extend(chunk.broken_pair_keys.iter().cloned());
+    for key in &sway_pairs {
+        if let Some(suit) = sway_suit_of(source_board.tiles.iter().find(|t| &t.pair_key == key)) {
+            match pairs_by_suit.iter_mut().find(|(s, _)| s == suit) {
+                Some((_, n)) => *n += 1.0,
+                None => pairs_by_suit.push((suit.to_string(), 1.0)),
+            }
+        }
+    }
+    let group_tile_ids: Vec<String> = source_board.tiles.iter().filter(|t| sway_pairs.contains(&t.pair_key)).map(|t| t.id.clone()).collect();
+    let realm = resolve_realm_turn(RealmTurnInput {
+        run,
+        board: board_after_drift,
+        outcome: Outcome::Match,
+        tile_ids: matched_ids.clone(),
+        source_tiles: vec![first.clone(), second.clone()],
+        turns_this_floor: turns,
+        pinned_tile_ids: cleanup.pinned_tile_ids.clone(),
+        pairs_by_suit,
+        group_tile_ids,
+    })?;
+    let board_after_realm = realm.board.clone();
+    let stats = normalize_session_stats(&run.stats);
+    let streak_after = nni(scoring.current_streak);
+
+    let mut next = run.clone();
+    next.status = "playing".into();
+    next.board = Some(board_after_realm.clone());
+    next.set("shiftingSpotlightNonce", spotlight_nonce);
+    next.set("restlessDriftsThisFloor", json!(run.nni("restlessDriftsThisFloor") + if drifted { 1.0 } else { 0.0 }));
+    next.set("lookingGlassTurnsThisFloor", json!(run.nni("lookingGlassTurnsThisFloor")));
+    next.set("lanternLitTileIds", lantern_lit.clone().into());
+    next.set("lanternLightsThisFloor", json!(run.nni("lanternLightsThisFloor") + if lantern_lights && !lantern_lit.is_empty() { 1.0 } else { 0.0 }));
+    next.set("heatPerkTurnsThisFloor", json!(run.nni("heatPerkTurnsThisFloor") + if combo_heat_perks_active(&heat) { 1.0 } else { 0.0 }));
+    next.set("wildMatchesRemaining", json!(run.nni("wildMatchesRemaining")));
+    next.set("peekCharges", json!(run.nni("peekCharges") + peek_gain));
+    next.set("shuffleCharges", json!(run.nni("shuffleCharges")));
+    next.set("regionShuffleCharges", json!(run.nni("regionShuffleCharges")));
+    next.set("flashPairCharges", json!(run.nni("flashPairCharges")));
+    next.set("nBackMatchCounter", json!(followup_n_back_counter(run)));
+    next.set("nBackAnchorPairKey", Value::Null);
+    next.set("anchorClaimsThisFloor", json!(run.nni("anchorClaimsThisFloor")));
+    let mut keys = string_array(run.get("matchedPairKeysThisRun"));
+    keys.push(scoring.encore_key.clone());
+    next.set("matchedPairKeysThisRun", keys.into());
+    if let Some(counts) = count_element_match(run, first.suit()) {
+        next.set("elementMatchesThisRun", counts);
+    }
+    next.set("pinnedTileIds", cleanup.pinned_tile_ids.clone().into());
+    next.recall_focus = cleanup.recall_focus;
+    next.set("recallMatchesThisFloor", json!(cleanup.recall_matches_this_floor));
+    next.set("recallBonusScoreThisFloor", json!(cleanup.recall_bonus_score_this_floor));
+    next.set("forgottenTileIdsThisFloor", cleanup.forgotten_tile_ids_this_floor.clone().into());
+    next.sticky_block_index = select_sticky_fingers_block_index(run, &board_after_realm, &first.id).map(|i| i as f64);
+    for (k, v) in progress.iter() {
+        next.set(k, v.clone());
+    }
+    let mut next_stats = stats.clone();
+    next_stats.insert("totalScore".into(), json!(nni(scoring.total_score)));
+    next_stats.insert("currentLevelScore".into(), json!(nni(scoring.current_level_score)));
+    next_stats.insert("bestScore".into(), json!(nni(scoring.best_score).max(nni(scoring.total_score))));
+    next_stats.insert("matchesFound".into(), json!(nni_value(stats.get("matchesFound")) + 1.0));
+    next_stats.insert("currentStreak".into(), json!(streak_after));
+    next_stats.insert("bestStreak".into(), json!(nni_value(stats.get("bestStreak")).max(streak_after)));
+    next_stats.insert("highestLevel".into(), json!(nni_value(stats.get("highestLevel")).max(nni(board.level))));
+    next_stats.insert("tileTraitMatches".into(), add_trait_counts(stats.get("tileTraitMatches"), &[first, second]));
+    next.stats = Value::Object(next_stats);
+    next.timer_state = crate::common::clear_resolve_state(run);
+
+    // The combo pays a rung reached in gold (`combo-pay-rules.ts`).
+    let rung_gold = combo_rung_gold(run, &next);
+    if rung_gold > 0.0 {
+        let gold = next.nni("gold") + rung_gold;
+        next.set("gold", json!(gold));
+        next.set("comboRungGold", json!(run.nni("comboRungGold") + rung_gold));
+    }
+    let snapshot = next.clone();
+    apply_realm_turn_to_run(&snapshot, &realm, &mut next);
+    if next.board.is_some() {
+        odd_card_turn(&mut next, turns);
+    }
+    let shown = run_chain_tier(&next);
+    let peak_floor = higher_chain_tier(run.get("peakChainTierThisFloor").and_then(Value::as_str), Some(shown));
+    let peak_run = higher_chain_tier(run.get("peakChainTierThisRun").and_then(Value::as_str), Some(shown));
+    next.set("peakChainTierThisFloor", json!(peak_floor));
+    next.set("peakChainTierThisRun", json!(peak_run));
+    // `releaseStrandedStasisBlock`.
+    if next.sticky_block_index.is_some() && next.board.as_ref().is_some_and(|b| crate::powers::count_fully_hidden_pairs(&b.tiles) <= 1) {
+        next.sticky_block_index = None;
+    }
+    let candle_lit_ids: Vec<String> = if candle_lit && !run.has_mutator("lantern_light") { lantern_lit.clone() } else { vec![] };
+    apply_relic_match(run, &mut next, first.suit(), &candle_lit_ids);
+    let clears = is_board_complete(next.board.as_ref().unwrap_or(&spun_board));
+    on_pool_match(run, &mut next, &PoolMatch { tiles: [first, second], clears, pop_pairs: chunk.broken_pair_keys.len() as f64 })?;
+    let completion = next.board.clone().unwrap_or(spun_board);
+    if is_board_complete(&completion) {
+        return crate::floor_clear_transition::finalize_level(&next, &completion);
+    }
+    Ok(next)
+}

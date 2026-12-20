@@ -136,12 +136,14 @@ pub fn resolve_board_turn(run: &RunState) -> Step {
         if !tiles_are_pair_match(&first, &second) && element_pair_match(board, &first, &second) {
             return Err(String::from("match_rule.element_pairs.rekey").into());
         }
-        if tiles_are_pair_match(&first, &second) {
-            return Err(String::from("resolve.match").into());
-        }
     }
-    check_supported(run, board)?;
-    let turned = resolve_mismatch(run, board, &flipped, &[first, second], 1.0)?;
+    let is_match = !two_of_three && tiles_are_pair_match(&first, &second);
+    let turned = if is_match {
+        crate::match_resolution::resolve_matched_pair(run, board, &first, &second)?
+    } else {
+        check_supported(run, board)?;
+        resolve_mismatch(run, board, &flipped, &[first, second], 1.0)?
+    };
     let budgeted = apply_miss_budget(run, turned)?;
     let held = apply_hold_turn(run, budgeted);
     let slept = apply_sleeper_turn(run, held)?;
@@ -316,7 +318,7 @@ fn seeded(tag: &str, run: &RunState, level: f64, turns: f64) -> impl FnMut() -> 
 }
 
 /// `applyRestlessDrift`: the named cells trade cards.
-fn apply_swaps(board: &mut Board, swaps: &[(usize, usize)]) {
+pub(crate) fn apply_swaps(board: &mut Board, swaps: &[(usize, usize)]) {
     for &(a, b) in swaps {
         if a != b && a < board.tiles.len() && b < board.tiles.len() {
             board.tiles.swap(a, b);
@@ -352,7 +354,7 @@ fn skittish_swaps(run: &RunState, board: &Board, missed: &[String], pinned: &[St
 }
 
 /// `resolveRestlessDrift`.
-fn restless_swaps(run: &RunState, board: &Board, pinned: &[String], turns: f64) -> Vec<(usize, usize)> {
+pub(crate) fn restless_swaps(run: &RunState, board: &Board, pinned: &[String], turns: f64) -> Vec<(usize, usize)> {
     if !(turns > 0.0 && turns % 3.0 == 0.0) {
         return Vec::new();
     }
@@ -419,7 +421,7 @@ const HOURGLASS_GOLD: f64 = 3.0;
 const HOURGLASS_SCORE: f64 = 60.0;
 
 /// `resolveOddCardTurn` and `applyOddCardTurnToRun` with no Turncoat on the board (refused before): the Hourglasses run.
-fn odd_card_turn(run: &mut RunState, turns_after: f64) {
+pub(crate) fn odd_card_turn(run: &mut RunState, turns_after: f64) {
     let board = run.board.as_mut().unwrap();
     if !board.tiles.iter().any(|t| t.rest.get("hourglass").is_some_and(|v| !v.is_null())) {
         return;
@@ -497,7 +499,7 @@ fn forfeit_pot_on_break(before: &RunState, mut after: RunState) -> RunState {
 }
 
 /// `rotateRunShiftingSpotlight`.
-fn rotate_shifting_spotlight(run: &RunState, mut board: Board) -> (Board, Value) {
+pub(crate) fn rotate_shifting_spotlight(run: &RunState, mut board: Board) -> (Board, Value) {
     let nonce_base = match run.get("shiftingSpotlightNonce") {
         Some(Value::Null) | None => json!(0),
         Some(v) => v.clone(),
