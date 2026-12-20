@@ -441,7 +441,7 @@ fn render(report: &Report) -> String {
         s.push_str(&format!("| {kind} | {ended} | {matched} | {total} |\n"));
     }
     s.push_str("\nWhere free runs stopped:\n\n| Stop | Traces |\n|---|---|\n");
-    for (reason, count) in top(&report.free_run_stops, 25) {
+    for (reason, count) in top(&report.free_run_stops, 80) {
         s.push_str(&format!("| {reason} | {count} |\n"));
     }
     s.push_str("\n## Not ported yet (unsupported, by feature)\n\n| Feature | Actions |\n|---|---|\n");

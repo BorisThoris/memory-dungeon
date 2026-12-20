@@ -2,7 +2,7 @@
 //! takes, what it pays, the counters it moves, the realm's answer, the relics' answer, and the floor clear when the
 //! board is done. Each piece is the module named after its TS file; this keeps the TS order between them.
 //!
-//! Fails closed on what the match reads and md-core has not ported: the joker, Conduit and Stasis traits, the Anchor Chain and the Looking Glass, cash-in, a Colossus, Turncoats,
+//! Fails closed on what the match reads and md-core has not ported: the joker, the Stasis Anchor's lock, the Anchor Chain and the Looking Glass, cash-in, a Colossus, Turncoats,
 //! the Moss Heart, and relics outside `MATCH_PORTED_RELICS`.
 
 use serde_json::{json, Map, Value};
@@ -31,7 +31,7 @@ use crate::turn_match_board_resolution_rules::{resolve_turn_match_board_resoluti
 /// Hearts (Cinder and Bone through the pool; Tide here; Moss refused below), the Halo and the Crown (score factors).
 const MATCH_PORTED_RELICS: &[&str] = &[
     "deep_pockets", "gilded_chain", "long_look", "tallow_candle", "misers_purse", "tide_heart", "moss_heart",
-    "minted_halo", "glass_crown", "cinder_heart", "bone_heart",
+    "minted_halo", "glass_crown", "cinder_heart", "bone_heart", "interest_coin",
 ];
 
 const MATCH_REFUSED_MUTATORS: [(&str, &str); 2] = [("n_back_anchor", "mutator.n_back_anchor"), ("looking_glass", "mutator.looking_glass")];
@@ -49,7 +49,7 @@ fn trait_of(tile: &Tile) -> Option<&str> {
     tile.rest.get("tileTraitKind").and_then(Value::as_str)
 }
 
-fn check_match_supported(run: &RunState, board: &Board, first: &Tile, second: &Tile) -> Result<(), String> {
+fn check_match_supported(run: &RunState, board: &Board, first: &Tile) -> Result<(), String> {
     crate::common::check_no_depth(run)?;
     let ready: Vec<&str> = crate::relic_pool::READY.iter().map(|(id, _)| *id).collect();
     if let Some(id) = run.relics.iter().find(|id| !ready.contains(&id.as_str()) && !MATCH_PORTED_RELICS.contains(&id.as_str())) {
@@ -77,11 +77,6 @@ fn check_match_supported(run: &RunState, board: &Board, first: &Tile, second: &T
     if board.tiles.iter().any(|t| t.rest.get("turncoat").is_some_and(|v| !v.is_null())) {
         return Err("odd_cards.turncoat".into());
     }
-    for tile in [first, second] {
-        if matches!(trait_of(tile), Some("conduit" | "stasis")) {
-            return Err(format!("trait.match.{}", trait_of(tile).unwrap()));
-        }
-    }
     if first.suit() == Some("moss") && run.has_relic("moss_heart") {
         return Err("relic.moss_heart.match".into());
     }
@@ -91,6 +86,86 @@ fn check_match_supported(run: &RunState, board: &Board, first: &Tile, second: &T
         }
     }
     Ok(())
+}
+
+/// `resolveTileTraitEffects` for a match (`tile-trait-rules.ts`): what the pair's traits pay.
+struct TraitReward {
+    peek_gain: f64,
+    score_bonus: f64,
+    sticky_block_index: Option<usize>,
+}
+
+/// `collectAdjacentTraitTiles`: trait cards beside the pair, not of it, still on the board, each once.
+fn adjacent_trait_tiles<'a>(board: &'a Board, source: &[&Tile]) -> Vec<(usize, &'a Tile)> {
+    let columns = crate::common::board_columns(board);
+    let mut seen: Vec<&str> = Vec::new();
+    let mut out = Vec::new();
+    for tile in source {
+        let Some(index) = board.tiles.iter().position(|t| t.id == tile.id) else { continue };
+        for n in crate::common::orthogonal_neighbour_indices(index, columns, board.tiles.len()) {
+            let neighbour = &board.tiles[n];
+            if source.iter().any(|t| t.id == neighbour.id || t.pair_key == neighbour.pair_key)
+                || seen.contains(&neighbour.id.as_str())
+                || trait_of(neighbour).is_none()
+                || neighbour.state == "matched"
+                || neighbour.state == "removed"
+            {
+                continue;
+            }
+            seen.push(&neighbour.id);
+            out.push((n, neighbour));
+        }
+    }
+    out
+}
+
+/// `selectStasisBlockIndex`.
+fn stasis_block_index(board: &Board, source: &[&Tile]) -> Option<usize> {
+    if crate::powers::count_fully_hidden_pairs(&board.tiles) <= 1 {
+        return None;
+    }
+    adjacent_trait_tiles(board, source)
+        .into_iter()
+        .filter(|(_, t)| t.state == "hidden" && !source.iter().any(|s| s.pair_key == t.pair_key))
+        .map(|(i, _)| i)
+        .min()
+}
+
+fn match_trait_reward(board: &Board, source: &[&Tile]) -> TraitReward {
+    let mut traits: Vec<&str> = Vec::new();
+    for t in source.iter().filter_map(|t| trait_of(t)) {
+        if !traits.contains(&t) {
+            traits.push(t);
+        }
+    }
+    let has = |k: &str| traits.contains(&k);
+    let adjacent = adjacent_trait_tiles(board, source);
+    let adjacent_has = |k: &str| adjacent.iter().any(|(_, t)| trait_of(t) == Some(k));
+    let mut reward = TraitReward {
+        peek_gain: if has("echo") { 1.0 } else { 0.0 },
+        score_bonus: traits.iter().map(|t| if *t == "heavy" { HEAVY_MATCH_SCORE } else { 0.0 }).sum(),
+        sticky_block_index: None,
+    };
+    if has("conduit") && !adjacent.is_empty() {
+        reward.score_bonus += adjacent.len() as f64 * 12.0;
+        if adjacent_has("echo") {
+            // `trait.conduit_echo_peek`: one peek charge, no stack limit.
+            reward.peek_gain += 1.0;
+        }
+        if adjacent_has("stasis") {
+            if let Some(index) = stasis_block_index(board, source) {
+                reward.sticky_block_index = Some(index);
+                reward.score_bonus += 10.0;
+            }
+        }
+    }
+    if has("stasis") {
+        reward.sticky_block_index = stasis_block_index(board, source);
+        if reward.sticky_block_index.is_some() {
+            reward.score_bonus += 10.0;
+        }
+    }
+    reward
 }
 
 /// `applyTideHeartMatch` (`relic-streak-rules.ts`).
@@ -224,7 +299,7 @@ fn findable_score(kind: Option<&str>) -> f64 {
 
 /// `resolveMatchedPair` for two flips (no third card).
 pub fn resolve_matched_pair(run: &RunState, source_board: &Board, first: &Tile, second: &Tile) -> Result<RunState, String> {
-    check_match_supported(run, source_board, first, second)?;
+    check_match_supported(run, source_board, first)?;
     let claim = derive_match_claim_context(first, second);
     if claim.used_wild {
         return Err("wild.match".into());
@@ -245,17 +320,12 @@ pub fn resolve_matched_pair(run: &RunState, source_board: &Board, first: &Tile, 
     let board = resolution.board;
     let chunk = resolution.chunk_break;
     let chunk_findable = findable_score(chunk.claimed_findable_kind.as_deref());
-    // `resolveTileTraitEffects` with no Conduit or Stasis on the pair (refused above): Echo's peek, Heavy's score.
-    let traits: Vec<&str> = [first, second].iter().filter_map(|t| trait_of(t)).collect();
-    let peek_gain = if traits.contains(&"echo") { 1.0 } else { 0.0 };
-    let mut uniq_traits: Vec<&str> = Vec::new();
-    for t in traits {
-        if !uniq_traits.contains(&t) {
-            uniq_traits.push(t);
-        }
+    let traits = match_trait_reward(source_board, &[first, second]);
+    if traits.sticky_block_index.is_some() && run.has_relic("stasis_anchor") {
+        return Err("relic_pool.stasis_anchor".into());
     }
-    let trait_score: f64 = uniq_traits.iter().map(|t| if *t == "heavy" { HEAVY_MATCH_SCORE } else { 0.0 }).sum();
-
+    let peek_gain = traits.peek_gain;
+    let trait_score = traits.score_bonus;
     let scoring = resolve_turn_match_scoring_summary(
         run,
         source_board,
@@ -357,7 +427,10 @@ pub fn resolve_matched_pair(run: &RunState, source_board: &Board, first: &Tile, 
     next.set("recallMatchesThisFloor", json!(cleanup.recall_matches_this_floor));
     next.set("recallBonusScoreThisFloor", json!(cleanup.recall_bonus_score_this_floor));
     next.set("forgottenTileIdsThisFloor", cleanup.forgotten_tile_ids_this_floor.clone().into());
-    next.sticky_block_index = select_sticky_fingers_block_index(run, &board_after_realm, &first.id).map(|i| i as f64);
+    next.sticky_block_index = traits
+        .sticky_block_index
+        .or_else(|| select_sticky_fingers_block_index(run, &board_after_realm, &first.id))
+        .map(|i| i as f64);
     for (k, v) in progress.iter() {
         next.set(k, v.clone());
     }
