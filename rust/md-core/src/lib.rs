@@ -11,6 +11,7 @@ pub mod board_fold_rules;
 pub mod board_layers_rules;
 pub mod board_tile_generation_rules;
 pub mod colossus_rules;
+pub mod common;
 pub mod descent_length_rules;
 pub mod dread_composition_rules;
 pub mod dread_rules;
@@ -28,10 +29,12 @@ pub mod next_floor_run_state_rules;
 pub mod next_floor_transition_rules;
 pub mod pair_curve;
 pub mod powers;
+pub mod realm;
 pub mod realm_carryover_rules;
 pub mod realm_hold_policy;
 pub mod realm_rules;
 pub mod relic_pool;
+pub mod resolve;
 pub mod rng;
 pub mod run_creation_rules;
 pub mod run_relic_rules;
@@ -80,6 +83,19 @@ pub enum Action {
     Buy {
         id: String,
     },
+    /// The test hall's turn steps: every named card flipped (one already up is the turn's own), then resolved.
+    Match {
+        #[serde(rename = "pairKey")]
+        pair_key: String,
+    },
+    Miss {
+        a: String,
+        b: String,
+    },
+    Turn {
+        a: String,
+        b: String,
+    },
     /// Anything else the corpus holds; the port names it and refuses it.
     #[serde(other)]
     Other,
@@ -111,7 +127,9 @@ pub fn apply(run: &RunState, action: &Action) -> Step {
     match action {
         Action::Study => study::finish_memorize_phase(run),
         Action::Flip { tile_id } => flip::flip_tile(run, tile_id),
-        Action::Resolve => Err(Refusal::Unsupported("action.resolve".into())),
+        Action::Resolve => resolve::resolve_board_turn(run),
+        Action::Match { pair_key } => resolve::play_match_step(run, pair_key),
+        Action::Miss { a, b } | Action::Turn { a, b } => resolve::play_whole_turn(run, &[a.clone(), b.clone()]),
         // The soak's descend and the hall's advance are both `advanceToNextLevel`.
         Action::Descend | Action::Advance => Ok(next_floor_transition_rules::advance_to_next_level(run)?),
         Action::Shuffle => powers::apply_shuffle(run),

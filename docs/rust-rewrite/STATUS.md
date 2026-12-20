@@ -10,19 +10,19 @@ Traces: 813.
 
 | Corpus | Actions | Matched | Differed | Unsupported |
 |---|---|---|---|---|
-| hall | 2374 | 12 (0.5%) | 0 | 2362 |
-| soak | 4286 | 2299 (53.6%) | 0 | 1987 |
-| **all** | 6660 | 2311 (34.7%) | 0 | 4349 |
+| hall | 2374 | 24 (1.0%) | 0 | 2350 |
+| soak | 4286 | 2456 (57.3%) | 0 | 1830 |
+| **all** | 6660 | 2480 (37.2%) | 0 | 4180 |
 
 ## Step-wise, by action
 
 | Action | Actions | Matched | Differed | Unsupported |
 |---|---|---|---|---|
 | `flip` | 2270 | 1898 (83.6%) | 0 | 372 |
-| `resolve` | 1061 | 0 (0.0%) | 0 | 1061 |
+| `resolve` | 1061 | 157 (14.8%) | 0 | 904 |
 | `match` | 926 | 0 (0.0%) | 0 | 926 |
 | `raw` | 517 | 0 (0.0%) | 0 | 517 |
-| `miss` | 307 | 0 (0.0%) | 0 | 307 |
+| `miss` | 307 | 12 (3.9%) | 0 | 295 |
 | `clear` | 291 | 0 (0.0%) | 0 | 291 |
 | `peek` | 186 | 125 (67.2%) | 0 | 61 |
 | `buy` | 136 | 0 (0.0%) | 0 | 136 |
@@ -84,83 +84,83 @@ md-core plays each trace on its own state from the start (a soak trace from the 
 
 | Corpus | Traces played to the end | Actions matched before the stop | Actions |
 |---|---|---|---|
-| hall | 3 | 9 | 2374 |
-| soak | 0 | 54 | 4286 |
+| hall | 6 | 21 | 2374 |
+| soak | 0 | 57 | 4286 |
 
 Where free runs stopped:
 
 | Stop | Traces |
 |---|---|
-| hall: unsupported action.match | 285 |
+| hall: unsupported rules_version.92 | 352 |
 | hall: unsupported action.clear | 144 |
-| hall: unsupported action.miss | 117 |
 | hall: unsupported action.hold | 42 |
-| hall: unsupported rules_version.92 | 39 |
 | hall: unsupported action.missAny | 27 |
-| hall: unsupported action.turn | 27 |
+| hall: unsupported rules_version.114 | 24 |
 | hall: unsupported action.pin | 21 |
-| soak: unsupported action.resolve | 12 |
+| hall: unsupported rules_version.109 | 15 |
+| hall: unsupported rules_version.110 | 12 |
+| soak: unsupported resolve.match | 12 |
 | hall: unsupported action.carve | 9 |
 | hall: unsupported action.flurry | 9 |
+| hall: unsupported resolve.match | 9 |
 | hall: unsupported rules_version.115 | 9 |
 | hall: unsupported action.ignite | 6 |
 | hall: unsupported action.matchOther | 6 |
 | hall: unsupported action.sweep-refused | 6 |
+| hall: unsupported rules_version.107 | 6 |
+| hall: unsupported rules_version.112 | 6 |
 | hall: unsupported rules_version.117 | 6 |
+| hall: unsupported rules_version.118 | 6 |
+| hall: unsupported rules_version.120 | 6 |
+| hall: unsupported rules_version.124 | 6 |
+| hall: unsupported rules_version.51 | 4 |
 | hall: unsupported action.bomb_face_up | 3 |
 | hall: unsupported action.flash | 3 |
-| hall: unsupported action.gambit | 3 |
-| hall: unsupported action.greet | 3 |
-| hall: unsupported action.meteor | 3 |
-| hall: unsupported action.rowShuffle | 3 |
-| hall: unsupported action.stillBell | 3 |
-| hall: unsupported action.stormGlass | 3 |
-| hall: unsupported action.swap | 3 |
 
 ## Not ported yet (unsupported, by feature)
 
 | Feature | Actions |
 |---|---|
-| `action.resolve` | 1061 |
-| `action.match` | 926 |
+| `rules_version.92` | 1099 |
+| `resolve.match` | 865 |
 | `action.raw` | 517 |
-| `action.miss` | 307 |
 | `action.clear` | 291 |
 | `match_rule.element_pairs` | 181 |
-| `rules_version.92` | 165 |
 | `action.buy` | 136 |
-| `action.turn` | 105 |
 | `action.missAny` | 93 |
 | `match_rule.triples` | 80 |
+| `rules_version.114` | 69 |
+| `rules_version.110` | 51 |
 | `action.reroll` | 48 |
+| `rules_version.109` | 48 |
 | `action.hold` | 42 |
+| `rules_version.124` | 42 |
 | `action.zoneFlip` | 36 |
+| `rules_version.112` | 36 |
 | `action.release` | 33 |
+| `rules_version.123` | 30 |
 | `action.matchOther` | 27 |
 | `relic_pool.on_peek.jewelers_loupe` | 25 |
 | `action.flurry` | 24 |
+| `rules_version.115` | 24 |
+| `rules_version.118` | 24 |
+| `rules_version.120` | 24 |
 | `action.pin` | 21 |
+| `rules_version.117` | 21 |
+| `rules_version.107` | 18 |
+| `match_rule.element_pairs.rekey` | 16 |
 | `action.carve` | 15 |
-| `rules_version.115` | 15 |
+| `rules_version.111` | 15 |
 | `action.reprise` | 12 |
-| `rules_version.117` | 12 |
+| `relic.interest_coin` | 11 |
 | `action.sweep-refused` | 9 |
 | `action.three` | 9 |
-| `rules_version.120` | 9 |
-| `rules_version.123` | 9 |
+| `rules_version.106` | 9 |
+| `rules_version.119` | 9 |
+| `rules_version.126` | 9 |
 | `realm.holds` | 7 |
 | `action.bomb_face_up` | 6 |
 | `action.crucible` | 6 |
-| `action.gambit` | 6 |
-| `action.ignite` | 6 |
-| `action.inscribe` | 6 |
-| `action.inscribe-refused` | 6 |
-| `action.meteor` | 6 |
-| `action.sweep` | 6 |
-| `action.undo` | 6 |
-| `rules_version.111` | 6 |
-| `rules_version.112` | 6 |
-| `rules_version.114` | 6 |
 
 ## Differences (by action and field)
 

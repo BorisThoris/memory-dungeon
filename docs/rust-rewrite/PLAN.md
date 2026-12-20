@@ -55,11 +55,12 @@ From `rust/` builds on the VM (`cargo build -p md-core --profile wasm --target w
 
 | What | Raw | gzip -9 |
 |---|---|---|
-| `md-core` as of 2026-12-20 (rng, flip, study, peek, bomb, shuffle, six pool relics' flip hooks; `serde` + `serde_json`; exports `md_alloc`, `md_free`, `md_apply`, one JSON-in/JSON-out entry point) *(measured)* | 215,867 B | 75,708 B |
+| `md-core` as of 2026-12-20, first slice (rng, flip, study, peek, bomb, shuffle, six pool relics' flip hooks; `serde` + `serde_json`; exports `md_alloc`, `md_free`, `md_apply`, one JSON-in/JSON-out entry point) *(measured)* | 215,867 B | 75,708 B |
+| `md-core` with descend, run creation and miss resolution merged in (44 files, 8.3k lines of Rust) *(measured)* | 575,121 B | 183,185 B |
 | The study's board spike (`spikes/wasm-board`) *(study)* | 78 KB | |
 
-Most of today's `md-core` wasm is `serde_json` and float formatting, not rules; it will grow with the rules, and
-the JSON boundary goes away when the renderer links the crate directly. The render stacks were **not measured**
+The rules now dominate the size (tile catalog, board generation, realm); it will grow with the port, so the
+Phase 2 exit adds a size budget, and the JSON boundary goes away when the renderer links the crate directly. The render stacks were **not measured**
 for this plan (the VM was at load 25 to 55 throughout and a wgpu build is a heavy job): an empty-window wgpu,
 Bevy and macroquad build, raw and compressed, and its start-up on the RT7 tablet are the first task of Phase 3,
 before any renderer code. If wgpu's empty window costs more than about 2 MB compressed on the web, Phase 3
@@ -101,6 +102,10 @@ rust/
   from an older rules version is refused with a clear message. **This breaks old share keys and old replays**
   when the Rust game ships; the TS game keeps playing them until then. If the owner wants old keys to keep
   working, the old version gates are ported too (they are all in the TS source, gated on `runRulesVersion`).
+  The test hall is the catch: most of its rooms pin an older rules version (92 to 126) to stage their mechanic,
+  so 1,528 of the 2,374 recorded hall actions are refused today for that reason alone (2026-12-20). Before Phase 1
+  can close, either the rooms move to the current version (a TS change on `main`, owner's call) or `md-core`
+  ports the version gates those rooms use. Measured: the parity report's `rules_version.N` rows.
 
 ### 2.3 Rendering
 

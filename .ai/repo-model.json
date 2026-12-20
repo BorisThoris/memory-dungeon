@@ -3,7 +3,7 @@
   "generator": "scripts/ai-repo-model.mjs",
   "repository": {
     "name": "memory-dungeon",
-    "trackedFileCount": 4225,
+    "trackedFileCount": 4228,
     "codeFileCount": 1770,
     "exportedSymbolCount": 5825,
     "contentItemCount": 16,
@@ -2637,14 +2637,14 @@
     {
       "path": "docs/rust-rewrite/PLAN.md",
       "category": "documentation",
-      "bytes": 16936,
-      "sha256": "a32e28a4c400e4e24811574f799cf0ba98391c7422e17ef5f2d78c89fade2511"
+      "bytes": 17553,
+      "sha256": "14642b03bbcf44081e6ba6b1b9d667612b2bac520adb556fe0e48e33523bfcc0"
     },
     {
       "path": "docs/rust-rewrite/STATUS.md",
       "category": "documentation",
-      "bytes": 5591,
-      "sha256": "581b8f768f6b4a9d71cc66a65430533950a44e686cd5e708a4414cb4cf8167bf"
+      "bytes": 5681,
+      "sha256": "2c8c835f7633adde1b9c7747e5da9cde4e4c6be1dcdd1a0daca54456d72e596a"
     },
     {
       "path": "docs/STEAM_CLOUD_SETUP.md",
@@ -5287,6 +5287,12 @@
       "sha256": "87cdcd902d1cb04c2cd71c8b24c5e1980c67e2b64e923f78e61f0281a8285adc"
     },
     {
+      "path": "rust/md-core/src/common.rs",
+      "category": "other",
+      "bytes": 5594,
+      "sha256": "b6f9d928cf0a4945a8304368e8b830a33684df3779d82f11275ea3d874c09008"
+    },
+    {
       "path": "rust/md-core/src/descent_length_rules.rs",
       "category": "other",
       "bytes": 2395,
@@ -5349,8 +5355,8 @@
     {
       "path": "rust/md-core/src/lib.rs",
       "category": "other",
-      "bytes": 3968,
-      "sha256": "b64813ed9783bc3acd2a9b409f7291db269446671307229d876eb9ed7d6b364b"
+      "bytes": 4496,
+      "sha256": "e91c48c11cacd634edb3cb003b42ef06fcfaa2a87263c6b943b02028c3d5c4b8"
     },
     {
       "path": "rust/md-core/src/mask_rules.rs",
@@ -5413,10 +5419,22 @@
       "sha256": "4a5e231d91f50def4825b14495c2914cd6c6efb00eb5fd42922cd369a4880f0d"
     },
     {
+      "path": "rust/md-core/src/realm.rs",
+      "category": "other",
+      "bytes": 57006,
+      "sha256": "f066618d9000d58a0ec83292281ea48ae9095d266a02e39eca523a9870cfd2fd"
+    },
+    {
       "path": "rust/md-core/src/relic_pool.rs",
       "category": "other",
       "bytes": 11676,
       "sha256": "b07d93a0256072e57bbb318f38ea7d926ca37e381bd868bf7b6afe150f28c56d"
+    },
+    {
+      "path": "rust/md-core/src/resolve.rs",
+      "category": "other",
+      "bytes": 54785,
+      "sha256": "62b81f39a806c64d0ab3bf7821864f0c27e8399c83a5fd2c9641b69f3c24151a"
     },
     {
       "path": "rust/md-core/src/rng.rs",
