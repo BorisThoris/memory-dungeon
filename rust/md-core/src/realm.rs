@@ -87,8 +87,300 @@ fn realm_backlash_runs(severity: &str, depth: f64) -> bool {
 }
 
 /// `isRealmWeatherTurn`: the clock runs on raging floors only.
-fn is_realm_weather_turn(severity: &str, turns: f64) -> bool {
-    severity == "raging" && nni(turns) > 0.0
+fn is_realm_weather_turn(realm_id: &str, severity: &str, turns: f64) -> bool {
+    if severity != "raging" {
+        return false;
+    }
+    let turns = nni(turns);
+    turns > 0.0 && turns % realm_interval_for(realm_id, severity) == 0.0
+}
+
+/// `realmIntervalFor`: the realm's interval, less one when raging, never under two.
+fn realm_interval_for(realm_id: &str, severity: &str) -> f64 {
+    let base = match realm_id {
+        "frost" | "storm" => 4.0,
+        _ => 3.0,
+    };
+    let delta = match severity {
+        "calm" => 1.0,
+        "wild" => 0.0,
+        _ => -1.0,
+    };
+    f64::max(2.0, base + delta)
+}
+
+const REALM_PEAK_EVERY: f64 = 3.0;
+const FIRESTORM_MAX_BURNING: usize = 6;
+
+fn has_fuse(t: &Tile) -> bool {
+    t.rest.get("fuse").is_some_and(|v| !v.is_null())
+}
+
+fn burning_count(tiles: &[Tile]) -> usize {
+    tiles.iter().filter(|t| t.state == "hidden" && has_fuse(t)).count()
+}
+
+/// `cycleTiles`: each moves one step along the list, the last to the first.
+fn cycle_tiles(tiles: &mut [Tile], dirty: &mut [bool], indices: &[usize]) {
+    if indices.len() < 2 {
+        return;
+    }
+    let moved: Vec<Tile> = indices.iter().map(|&i| tiles[i].clone()).collect();
+    let n = moved.len();
+    for (at, &index) in indices.iter().enumerate() {
+        tiles[index] = moved[(at + n - 1) % n].clone();
+        dirty[index] = true;
+    }
+}
+
+struct WeatherCtx<'a> {
+    columns: f64,
+    pinned: &'a [String],
+}
+
+fn blizzard(tiles: &mut [Tile], dirty: &mut [bool], ctx: &WeatherCtx, rng: &mut impl FnMut() -> f64, wind_east: bool, alchemy: &mut AlchemyLog) -> Vec<String> {
+    let cols = ctx.columns.max(1.0) as usize;
+    let mut rows: Vec<Vec<usize>> = Vec::new();
+    let mut row = 0;
+    while row * cols < tiles.len() {
+        let mut indices = Vec::new();
+        for col in 0..cols {
+            let index = row * cols + col;
+            if index < tiles.len() && movable(tiles, index, ctx.pinned) {
+                indices.push(index);
+            }
+        }
+        if indices.len() >= 2 {
+            rows.push(indices);
+        }
+        row += 1;
+    }
+    if rows.is_empty() {
+        return Vec::new();
+    }
+    let indices = rows[pick_rng_index(rng, rows.len())].clone();
+    let order: Vec<usize> = if wind_east { indices.clone() } else { indices.iter().rev().cloned().collect() };
+    cycle_tiles(tiles, dirty, &order);
+    let ids: Vec<String> = indices.iter().map(|&i| tiles[i].id.clone()).collect();
+    for &index in &indices {
+        if element_lands(tiles, dirty, index, "bone", alchemy) {
+            tiles[index].rest.insert("snowed".into(), json!(true));
+            dirty[index] = true;
+        }
+    }
+    ids
+}
+
+fn current(tiles: &mut [Tile], dirty: &mut [bool], ctx: &WeatherCtx, sweep: f64, alchemy: &mut AlchemyLog) -> (Vec<String>, f64) {
+    let cols = ctx.columns.max(1.0) as usize;
+    for step in 0..cols {
+        let col = ((sweep as usize) + step) % cols;
+        let mut reached = Vec::new();
+        let mut index = col;
+        while index < tiles.len() {
+            if movable(tiles, index, ctx.pinned) {
+                reached.push(index);
+            }
+            index += cols;
+        }
+        let indices: Vec<usize> = reached.iter().cloned().filter(|&i| element_would_land(&tiles[i], "tide")).collect();
+        if indices.len() >= 2 {
+            for &index in &reached {
+                if !indices.contains(&index) {
+                    element_lands(tiles, dirty, index, "tide", alchemy);
+                }
+            }
+            cycle_tiles(tiles, dirty, &indices);
+            return (indices.iter().map(|&i| tiles[i].id.clone()).collect(), col as f64);
+        }
+    }
+    (Vec::new(), -1.0)
+}
+
+fn thunderclap(tiles: &[Tile], ctx: &WeatherCtx) -> Vec<String> {
+    let cols = ctx.columns.max(1.0) as usize;
+    let mut best: Vec<String> = Vec::new();
+    let mut row = 0;
+    while row * cols < tiles.len() {
+        let len = cols.min(tiles.len() - row * cols);
+        let ids: Vec<String> = (0..len).map(|c| row * cols + c).filter(|&i| tiles[i].state == "hidden").map(|i| tiles[i].id.clone()).collect();
+        if ids.len() > best.len() {
+            best = ids;
+        }
+        row += 1;
+    }
+    best
+}
+
+fn spread_every_fire(tiles: &mut [Tile], dirty: &mut [bool], ctx: &WeatherCtx, rng: &mut impl FnMut() -> f64, alchemy: &mut AlchemyLog) -> Vec<String> {
+    let mut spread = Vec::new();
+    let burning: Vec<usize> = (0..tiles.len()).filter(|&i| tiles[i].state == "hidden" && has_fuse(&tiles[i])).collect();
+    for index in burning {
+        if burning_count(tiles) >= FIRESTORM_MAX_BURNING {
+            break;
+        }
+        let near: Vec<usize> = orthogonal_neighbour_indices(index, ctx.columns, tiles.len())
+            .into_iter()
+            .filter(|&n| tiles[n].state == "hidden" && !has_fuse(&tiles[n]) && is_real_card(&tiles[n]))
+            .collect();
+        if near.is_empty() {
+            continue;
+        }
+        let pick = near[pick_rng_index(rng, near.len())];
+        if !element_lands(tiles, dirty, pick, "ember", alchemy) {
+            continue;
+        }
+        tiles[pick].rest.insert("fuse".into(), json!(WILDFIRE_FUSE));
+        dirty[pick] = true;
+        spread.push(tiles[pick].id.clone());
+    }
+    spread
+}
+
+fn lightning(tiles: &mut [Tile], dirty: &mut [bool], ctx: &WeatherCtx, rng: &mut impl FnMut() -> f64, strikes: f64) -> Vec<String> {
+    let mut pool: Vec<usize> = (0..tiles.len()).filter(|&i| movable(tiles, i, ctx.pinned)).collect();
+    let mut lit = Vec::new();
+    let mut strike = 0.0;
+    while strike < strikes && pool.len() >= 2 {
+        let a = pool.remove(pick_rng_index(rng, pool.len()));
+        let others: Vec<usize> = pool.iter().cloned().filter(|&i| tiles[i].pair_key != tiles[a].pair_key).collect();
+        let candidates = if others.is_empty() { pool.clone() } else { others };
+        let b = candidates[pick_rng_index(rng, candidates.len())];
+        let at = pool.iter().position(|&i| i == b).unwrap();
+        pool.remove(at);
+        tiles.swap(a, b);
+        dirty[a] = true;
+        dirty[b] = true;
+        lit.push(tiles[a].id.clone());
+        lit.push(tiles[b].id.clone());
+        strike += 1.0;
+    }
+    lit
+}
+
+fn overgrowth(tiles: &mut [Tile], dirty: &mut [bool], ctx: &WeatherCtx, rng: &mut impl FnMut() -> f64, count: f64, alchemy: &mut AlchemyLog) -> Vec<String> {
+    let mut grown = Vec::new();
+    let mut n = 0.0;
+    while n < count {
+        n += 1.0;
+        let open: Vec<usize> = (0..tiles.len())
+            .filter(|&i| tiles[i].state == "hidden" && !vined(&tiles[i]) && !ctx.pinned.contains(&tiles[i].id) && is_real_card(&tiles[i]))
+            .collect();
+        if open.is_empty() {
+            break;
+        }
+        let creeping: Vec<usize> = open
+            .iter()
+            .cloned()
+            .filter(|&i| orthogonal_neighbour_indices(i, ctx.columns, tiles.len()).iter().any(|&near| vined(&tiles[near])))
+            .collect();
+        let pool = if creeping.is_empty() { open } else { creeping };
+        let index = pool[pick_rng_index(rng, pool.len())];
+        if !element_lands(tiles, dirty, index, "moss", alchemy) {
+            continue;
+        }
+        tiles[index].rest.insert("vined".into(), json!(true));
+        dirty[index] = true;
+        grown.push(tiles[index].id.clone());
+    }
+    grown
+}
+
+fn wildfire(tiles: &mut [Tile], dirty: &mut [bool], rng: &mut impl FnMut() -> f64, count: f64, alchemy: &mut AlchemyLog) -> Vec<String> {
+    let mut lit = Vec::new();
+    let mut n = 0.0;
+    while n < count {
+        n += 1.0;
+        if burning_count(tiles) >= WILDFIRE_MAX_BURNING {
+            break;
+        }
+        let open: Vec<usize> = (0..tiles.len()).filter(|&i| tiles[i].state == "hidden" && !has_fuse(&tiles[i]) && is_real_card(&tiles[i])).collect();
+        if open.is_empty() {
+            break;
+        }
+        let index = open[pick_rng_index(rng, open.len())];
+        if !element_lands(tiles, dirty, index, "ember", alchemy) {
+            continue;
+        }
+        tiles[index].rest.insert("fuse".into(), json!(WILDFIRE_FUSE));
+        dirty[index] = true;
+        lit.push(tiles[index].id.clone());
+    }
+    lit
+}
+
+/// `strikeWeather` (a Fold board is refused before): the cards touched, the event's kind, the cards lit.
+#[allow(clippy::too_many_arguments)]
+fn strike_weather(
+    weather_realm: &str,
+    peak: bool,
+    tiles: &mut [Tile],
+    dirty: &mut [bool],
+    ctx: &WeatherCtx,
+    rng: &mut impl FnMut() -> f64,
+    alchemy: &mut AlchemyLog,
+    run: &RunState,
+    level: f64,
+    count: f64,
+    reach: f64,
+) -> (Vec<String>, &'static str, Vec<String>) {
+    match weather_realm {
+        "frost" => {
+            if peak {
+                for index in 0..tiles.len() {
+                    if tiles[index].state == "hidden" && element_lands(tiles, dirty, index, "bone", alchemy) {
+                        tiles[index].rest.insert("snowed".into(), json!(true));
+                        dirty[index] = true;
+                    }
+                }
+                let touched = tiles.iter().filter(|t| t.state == "hidden").map(|t| t.id.clone()).collect();
+                return (touched, "whiteout", vec![]);
+            }
+            let wind_east = hash_string_to_seed(&format!("realm-wind:{}:{}", js_num(run.run_seed), js_num(level))) % 2 == 0;
+            (blizzard(tiles, dirty, ctx, rng, wind_east, alchemy), "blizzard", vec![])
+        }
+        "ember" => {
+            let mut touched = wildfire(tiles, dirty, rng, reach, alchemy);
+            if peak {
+                touched.extend(spread_every_fire(tiles, dirty, ctx, rng, alchemy));
+                (touched, "firestorm", vec![])
+            } else {
+                (touched, "wildfire", vec![])
+            }
+        }
+        "tide" => {
+            let (first_ids, first_col) = current(tiles, dirty, ctx, count, alchemy);
+            let next_col = first_col + 1.0;
+            if peak && first_col >= 0.0 && next_col >= 0.0 {
+                let (more, _) = current(tiles, dirty, ctx, next_col, alchemy);
+                let mut touched = first_ids.clone();
+                touched.extend(more.into_iter().filter(|id| !first_ids.contains(id)));
+                (touched, "springtide", vec![])
+            } else {
+                (first_ids, "current", vec![])
+            }
+        }
+        "storm" => {
+            let touched = if peak { thunderclap(tiles, ctx) } else { lightning(tiles, dirty, ctx, rng, reach) };
+            let lit = touched.clone();
+            (touched, if peak { "thunderclap" } else { "lightning" }, lit)
+        }
+        _ => {
+            let mut touched = overgrowth(tiles, dirty, ctx, rng, reach, alchemy);
+            let mut kind = "overgrowth";
+            if peak {
+                for index in 0..tiles.len() {
+                    if tiles[index].state == "hidden" && vined(&tiles[index]) {
+                        tiles[index].rest.insert("bloom".into(), json!(true));
+                        dirty[index] = true;
+                    }
+                }
+                touched = tiles.iter().filter(|t| t.state == "hidden" && t.rest.get("bloom") == Some(&Value::Bool(true))).map(|t| t.id.clone()).collect();
+                kind = "bloom";
+            }
+            (touched, kind, vec![])
+        }
+    }
 }
 
 /// `isRealCard`.
@@ -470,7 +762,7 @@ fn reconcile_realm_holds(tiles: &mut Vec<Tile>, dirty: &mut [bool], columns: f64
 }
 
 /// `releaseRealmHoldsIfStuck`.
-fn release_realm_holds_if_stuck(tiles: &mut Vec<Tile>, dirty: &mut [bool]) -> Vec<String> {
+pub fn release_realm_holds_if_stuck(tiles: &mut Vec<Tile>, dirty: &mut [bool]) -> Vec<String> {
     let mut freed = reconcile_realm_holds(tiles, dirty, 1.0, None, &[]).freed;
     if board_has_turnable_pair(tiles) {
         return freed;
@@ -877,6 +1169,10 @@ pub fn resolve_realm_turn(input: RealmTurnInput) -> Result<RealmTurnResult, Stri
         }
     }
 
+    // A reaction can remove rime after the ordinary cast; weather reads the anchors as they are now.
+    let mut weather_pinned: Vec<String> = pinned_tile_ids.clone();
+    weather_pinned.extend(ground_anchored_tile_ids(&tiles, &ground));
+
     // 3. The clocks tick.
     let mut burnt_out: Vec<usize> = Vec::new();
     for index in 0..tiles.len() {
@@ -949,9 +1245,33 @@ pub fn resolve_realm_turn(input: RealmTurnInput) -> Result<RealmTurnResult, Stri
     }
 
     // 4. The weather.
-    if !still && is_realm_weather_turn(&severity, turns) {
-        // Refused on every raging turn, a superset of the TS clock's turns (`realmIntervalFor` not ported).
-        return Err("realm.weather".into());
+    let mut weather = 0.0;
+    let mut peaks = 0.0;
+    let mut lit_tile_ids: Vec<String> = Vec::new();
+    if !still && is_realm_weather_turn(&realm_id, &severity, turns) {
+        if has_fold(&board) {
+            return Err("board.fold".into());
+        }
+        let count = run.nni("realmWeatherThisFloor");
+        let weather_realm = match &secondary_id {
+            Some(secondary) if count % 2.0 == 1.0 => secondary.clone(),
+            _ => realm_id.clone(),
+        };
+        let weather_reach = severity_reach(&severity)
+            + if severity == "raging" { (nni(realm_attunement_level(run, Some(&weather_realm))) / DEPTH_PER_REACH).floor() } else { 0.0 };
+        let peak = (count + 1.0) % REALM_PEAK_EVERY == 0.0;
+        let mut rng = rng_for(&weather_realm, run, level, turns);
+        let ctx = WeatherCtx { columns: board_columns(&board), pinned: &weather_pinned };
+        let (touched, kind, lit) =
+            strike_weather(&weather_realm, peak, &mut tiles, &mut dirty, &ctx, &mut rng, &mut alchemy, run, level, count, weather_reach);
+        lit_tile_ids.extend(lit);
+        if !touched.is_empty() {
+            weather += 1.0;
+            if peak {
+                peaks += 1.0;
+            }
+            events.push(json!({ "key": event_key(run, level, turns, kind), "kind": kind, "tileIds": touched }));
+        }
     }
 
     if !alchemy.neutralized.is_empty() {
@@ -1027,10 +1347,10 @@ pub fn resolve_realm_turn(input: RealmTurnInput) -> Result<RealmTurnResult, Stri
         board: out_board,
         realm_id: Some(realm_id),
         gold_delta,
-        lit_tile_ids: vec![],
+        lit_tile_ids: uniq(lit_tile_ids),
         events,
-        weather: 0.0,
-        peaks: 0.0,
+        weather,
+        peaks,
         secondary_id,
         reactions: 0.0,
         doused: 0.0,

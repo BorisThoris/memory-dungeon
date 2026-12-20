@@ -28,8 +28,7 @@ const MISS_INERT_POOL_RELICS: [&str; 29] = [
     "echo_bell", "compass_needle", "masons_square", "jewelers_loupe", "almanac",
 ];
 /// Mutators that act on a miss and are not ported.
-const MISS_MUTATORS: [(&str, &str); 3] =
-    [("skittish_cards", "mutator.skittish_cards"), ("magpie_thief", "mutator.magpie_thief"), ("restless_floor", "mutator.restless_floor")];
+const MISS_MUTATORS: [(&str, &str); 1] = [("magpie_thief", "mutator.magpie_thief")];
 
 const MISS_BANK_CAP: f64 = 4.0;
 const MISS_BANK_COMBO_RUNG: f64 = 5.0;
@@ -62,7 +61,7 @@ fn arch(board: Option<&Board>) -> Option<&str> {
 }
 
 /// What the whole two-card resolve reads that is not ported, checked on the run before the turn.
-fn check_supported(run: &RunState, board: &Board) -> Result<(), String> {
+fn check_supported(run: &RunState, _board: &Board) -> Result<(), String> {
     check_no_depth(run)?;
     if let Some(id) = run.relics.iter().find(|id| !PORTED_RELICS.contains(&id.as_str()) && !MISS_INERT_POOL_RELICS.contains(&id.as_str())) {
         return unsupported(&format!("relic.{id}"));
@@ -221,8 +220,26 @@ fn resolve_miss_turn(run: &RunState, board: &Board, tile_ids: &[String], source:
             return unsupported(feature);
         }
     }
-    let (spun_board, spotlight_nonce) = rotate_shifting_spotlight(run, turned_back);
+    let pinned_ids = string_array(run.get("pinnedTileIds"));
     let turns_after = run.nni("turnsThisFloor") + 1.0;
+    // `resolveSkittishFlinch`: each missed card trades cells with a face-down neighbour of another pair.
+    let mut flinched = false;
+    if run.has_mutator("skittish_cards") {
+        if crate::common::has_fold(&turned_back) {
+            return unsupported("board.fold");
+        }
+        let swaps = skittish_swaps(run, &turned_back, tile_ids, &pinned_ids, turns_after);
+        flinched = !swaps.is_empty();
+        apply_swaps(&mut turned_back, &swaps);
+    }
+    let (mut spun_board, spotlight_nonce) = rotate_shifting_spotlight(run, turned_back);
+    // `resolveRestlessDrift`: every third turn, a few face-down cards trade places.
+    let mut drifted = false;
+    if run.has_mutator("restless_floor") {
+        let swaps = restless_swaps(run, &spun_board, &pinned_ids, turns_after);
+        drifted = !swaps.is_empty();
+        apply_swaps(&mut spun_board, &swaps);
+    }
     let mismatches = nni_value(stats.get("mismatches"));
     let streak = nni_value(stats.get("currentStreak"));
     // `resolveVoidSpew`: only a combo of Inferno or more spews.
@@ -254,8 +271,8 @@ fn resolve_miss_turn(run: &RunState, board: &Board, tile_ids: &[String], source:
     missed.set("shiftingSpotlightNonce", json!(spotlight_nonce));
     missed.set("magpieTheftsThisFloor", json!(run.nni("magpieTheftsThisFloor")));
     missed.set("voidSpewsThisFloor", json!(run.nni("voidSpewsThisFloor")));
-    missed.set("restlessDriftsThisFloor", json!(run.nni("restlessDriftsThisFloor")));
-    missed.set("skittishFlinchesThisFloor", json!(run.nni("skittishFlinchesThisFloor")));
+    missed.set("restlessDriftsThisFloor", json!(run.nni("restlessDriftsThisFloor") + if drifted { 1.0 } else { 0.0 }));
+    missed.set("skittishFlinchesThisFloor", json!(run.nni("skittishFlinchesThisFloor") + if flinched { 1.0 } else { 0.0 }));
     missed.sticky_block_index = None;
     missed.recall_focus = normalize_recall_focus(run.recall_focus - 1.0);
     missed.set("recallMistakesThisFloor", json!(run.nni("recallMistakesThisFloor") + 1.0));
@@ -282,14 +299,185 @@ fn resolve_miss_turn(run: &RunState, board: &Board, tile_ids: &[String], source:
     missed.stats = Value::Object(next_stats);
     missed.timer_state = clear_resolve_state(run);
     // `resolveColossusTurn` and `resolveOddCardTurn`: a no-op on a board without them.
+    colossus_miss_turn(&mut missed, turns_after)?;
     let b = missed.board.as_ref().unwrap();
-    if b.rest.get("colossus").and_then(|c| c.get("status")).and_then(Value::as_str) == Some("standing") {
-        return unsupported("colossus");
+    if b.tiles.iter().any(|t| t.rest.get("turncoat").is_some_and(|v| !v.is_null())) {
+        return unsupported("odd_cards.turncoat");
     }
-    if b.tiles.iter().any(|t| t.rest.get("turncoat").is_some_and(|v| !v.is_null()) || t.rest.get("hourglass").is_some_and(|v| !v.is_null())) {
-        return unsupported("odd_cards");
-    }
+    odd_card_turn(&mut missed, turns_after);
     Ok(missed)
+}
+
+fn seeded(tag: &str, run: &RunState, level: f64, turns: f64) -> impl FnMut() -> f64 {
+    mulberry(hash_string_to_seed(&format!(
+        "{tag}:{}:{}:{}:{}",
+        js_num(run.run_seed),
+        js_num(run.run_rules_version),
+        js_num(level),
+        js_num(turns)
+    )))
+}
+
+/// `applyRestlessDrift`: the named cells trade cards.
+fn apply_swaps(board: &mut Board, swaps: &[(usize, usize)]) {
+    for &(a, b) in swaps {
+        if a != b && a < board.tiles.len() && b < board.tiles.len() {
+            board.tiles.swap(a, b);
+        }
+    }
+}
+
+/// `resolveSkittishFlinch`.
+fn skittish_swaps(run: &RunState, board: &Board, missed: &[String], pinned: &[String], turns: f64) -> Vec<(usize, usize)> {
+    let movable = |i: usize| board.tiles.get(i).is_some_and(|t| t.state == "hidden" && !pinned.contains(&t.id));
+    let mut rng = seeded("skittish", run, board.level, turns);
+    let mut moved: Vec<usize> = Vec::new();
+    let mut swaps = Vec::new();
+    for id in missed {
+        let Some(a) = board.tiles.iter().position(|t| t.id == *id) else { continue };
+        if moved.contains(&a) || !movable(a) {
+            continue;
+        }
+        let pair_key = &board.tiles[a].pair_key;
+        let neighbours: Vec<usize> = crate::common::orthogonal_neighbour_indices(a, crate::common::board_columns(board), board.tiles.len())
+            .into_iter()
+            .filter(|&i| movable(i) && !moved.contains(&i) && board.tiles[i].pair_key != *pair_key)
+            .collect();
+        if neighbours.is_empty() {
+            continue;
+        }
+        let b = neighbours[pick_rng_index(&mut rng, neighbours.len())];
+        moved.push(a);
+        moved.push(b);
+        swaps.push((a, b));
+    }
+    swaps
+}
+
+/// `resolveRestlessDrift`.
+fn restless_swaps(run: &RunState, board: &Board, pinned: &[String], turns: f64) -> Vec<(usize, usize)> {
+    if !(turns > 0.0 && turns % 3.0 == 0.0) {
+        return Vec::new();
+    }
+    let mut pool: Vec<usize> = (0..board.tiles.len()).filter(|&i| board.tiles[i].state == "hidden" && !pinned.contains(&board.tiles[i].id)).collect();
+    if pool.len() < 2 {
+        return Vec::new();
+    }
+    let mut rng = seeded("restless", run, board.level, turns);
+    let wanted = (run.nni("restlessDriftsThisFloor") + 1.0).min(3.0) as usize;
+    let mut swaps = Vec::new();
+    while swaps.len() < wanted && pool.len() >= 2 {
+        let a = pool.remove(pick_rng_index(&mut rng, pool.len()));
+        let partners: Vec<usize> = pool.iter().cloned().filter(|&i| board.tiles[i].pair_key != board.tiles[a].pair_key).collect();
+        let candidates = if partners.is_empty() { pool.clone() } else { partners };
+        let b = candidates[pick_rng_index(&mut rng, candidates.len())];
+        let at = pool.iter().position(|&i| i == b).unwrap();
+        pool.remove(at);
+        swaps.push((a, b));
+    }
+    swaps
+}
+
+/// `resolveColossusTurn` on a miss and `applyColossusTurnToRun`: the Colossus turns; one that runs out of turns
+/// splits (not ported).
+fn colossus_miss_turn(run: &mut RunState, turns_after: f64) -> Result<(), String> {
+    let board = run.board.as_mut().unwrap();
+    let Some(colossus) = board.rest.get("colossus").and_then(Value::as_object).cloned() else { return Ok(()) };
+    if colossus.get("status").and_then(Value::as_str) != Some("standing") {
+        return Ok(());
+    }
+    let num = |k: &str| colossus.get(k).and_then(Value::as_f64).unwrap_or(f64::NAN);
+    let cycle: Vec<Value> = colossus.get("cycle").and_then(Value::as_array).cloned().unwrap_or_default();
+    if cycle.is_empty() {
+        return unsupported("colossus.cycle");
+    }
+    let step = num("step");
+    let showing = cycle[(step as usize) % cycle.len()].clone();
+    let key = format!("colossus:{}:{}", js_num(board.level), js_num(turns_after));
+    let hits = num("hits");
+    if hits == 0.0 {
+        return unsupported("colossus.felled");
+    }
+    let turns_left = num("turnsLeft") - 1.0;
+    if turns_left <= 0.0 {
+        return unsupported("colossus.split");
+    }
+    let fixed = colossus.get("form").and_then(Value::as_str) == Some("fixed");
+    let mut next = colossus.clone();
+    next.insert("turnsLeft".into(), json!(turns_left));
+    next.insert("step".into(), json!(if fixed { 0.0 } else { step + 1.0 }));
+    board.rest.insert("colossus".into(), Value::Object(next));
+    let event = json!({ "key": key, "kind": "turn", "element": showing, "hits": 0, "hitsLeft": hits, "turnsLeft": turns_left, "pairs": 0 });
+    run.set("lastColossusEvent", event);
+    let hits_floor = run.nni("colossusHitsThisFloor");
+    run.set("colossusHitsThisFloor", json!(hits_floor));
+    let splits = run.nni("colossusSplitsThisFloor");
+    run.set("colossusSplitsThisFloor", json!(splits));
+    let felled = run.nni("colossiFelledThisRun");
+    run.set("colossiFelledThisRun", json!(felled));
+    Ok(())
+}
+
+const HOURGLASS_GOLD: f64 = 3.0;
+const HOURGLASS_SCORE: f64 = 60.0;
+
+/// `resolveOddCardTurn` and `applyOddCardTurnToRun` with no Turncoat on the board (refused before): the Hourglasses run.
+fn odd_card_turn(run: &mut RunState, turns_after: f64) {
+    let board = run.board.as_mut().unwrap();
+    if !board.tiles.iter().any(|t| t.rest.get("hourglass").is_some_and(|v| !v.is_null())) {
+        return;
+    }
+    let (mut caught, mut spent) = (0.0, 0.0);
+    let mut seen: Vec<String> = Vec::new();
+    for tile in board.tiles.iter_mut() {
+        if tile.rest.get("hourglass").map_or(true, Value::is_null) {
+            continue;
+        }
+        let sand = nni_value(tile.rest.get("hourglass"));
+        let once = |seen: &mut Vec<String>, key: &str| if seen.iter().any(|k| k == key) { false } else { seen.push(key.to_string()); true };
+        if tile.state == "matched" || tile.state == "removed" {
+            if sand > 0.0 && once(&mut seen, &tile.pair_key) {
+                caught += 1.0;
+            }
+            tile.rest.shift_remove("hourglass");
+        } else if sand <= 1.0 {
+            if once(&mut seen, &tile.pair_key) {
+                spent += 1.0;
+            }
+            tile.rest.shift_remove("hourglass");
+        } else {
+            tile.rest.insert("hourglass".into(), json!(sand - 1.0));
+        }
+    }
+    let level = board.level;
+    let key = format!("hourglass:{}:{}", js_num(level), js_num(turns_after));
+    let turned = run.nni("turncoatTurnsThisFloor");
+    run.set("turncoatTurnsThisFloor", json!(turned));
+    let event = if caught > 0.0 {
+        Some(json!({ "key": key, "kind": "caught", "pairs": caught, "gold": HOURGLASS_GOLD * caught, "score": HOURGLASS_SCORE * caught }))
+    } else if spent > 0.0 {
+        Some(json!({ "key": key, "kind": "spent", "pairs": spent, "gold": 0, "score": 0 }))
+    } else {
+        None
+    };
+    if let Some(event) = event {
+        run.set("lastHourglassEvent", event);
+        let c = run.nni("hourglassesCaughtThisRun") + caught;
+        run.set("hourglassesCaughtThisRun", json!(c));
+        let sp = run.nni("hourglassesSpentThisFloor") + if caught > 0.0 { 0.0 } else { spent };
+        run.set("hourglassesSpentThisFloor", json!(sp));
+    }
+    if caught > 0.0 {
+        let gold = run.nni("gold") + HOURGLASS_GOLD * caught;
+        run.set("gold", json!(gold));
+        let score = HOURGLASS_SCORE * caught;
+        let mut stats = run.stats.as_object().cloned().unwrap_or_default();
+        let total = nni_value(stats.get("totalScore"));
+        stats.insert("totalScore".into(), json!(total + score));
+        stats.insert("currentLevelScore".into(), json!(nni_value(stats.get("currentLevelScore")) + score));
+        stats.insert("bestScore".into(), json!(nni_value(stats.get("bestScore")).max(total + score)));
+        run.stats = Value::Object(stats);
+    }
 }
 
 /// `forfeitPotOnBreak`.
@@ -954,17 +1142,83 @@ fn apply_wanderer_turn(before: &RunState, mut after: RunState) -> Result<RunStat
     Ok(after)
 }
 
-fn apply_layer_turn(_before: &RunState, after: RunState) -> Result<RunState, String> {
-    if (after.status == "playing" || after.status == "resolving")
-        && after
-            .board
-            .as_ref()
-            .and_then(|b| b.rest.get("beneath"))
-            .and_then(Value::as_array)
-            .is_some_and(|a| a.iter().any(crate::state::js_truthy))
-    {
-        return unsupported("board.layers");
+/// `applyLayerTurn`: `promoteRunBeneath` while the floor plays.
+fn apply_layer_turn(_before: &RunState, mut after: RunState) -> Result<RunState, String> {
+    if after.status != "playing" && after.status != "resolving" {
+        return Ok(after);
     }
+    let Some(board) = after.board.as_ref() else { return Ok(after) };
+    let Some(under) = board.rest.get("beneath").filter(|v| crate::state::js_truthy(v)) else { return Ok(after) };
+    let mut beneath: Vec<Value> = under.as_array().cloned().unwrap_or_default();
+    let count = |b: &[Value]| b.iter().filter(|c| crate::state::js_truthy(c)).count() as f64;
+    let before_count = count(&beneath);
+    if before_count == 0.0 {
+        return Ok(after);
+    }
+    let keep = held_seed_ids(&after);
+    let mut tiles = board.tiles.clone();
+    let mut spent: Vec<Value> = Vec::new();
+    let mut changed = false;
+    let cleared = |t: Option<&Tile>| t.is_some_and(|t| t.state == "matched" || t.state == "removed");
+    let to_tile = |v: &Value| serde_json::from_value::<Tile>(v.clone()).map_err(|e| format!("board.layers ({e})"));
+    for index in 0..beneath.len() {
+        let card = &beneath[index];
+        if !crate::state::js_truthy(card) || !cleared(tiles.get(index)) || keep.contains(&tiles[index].id) {
+            continue;
+        }
+        let card = to_tile(card)?;
+        spent.push(serde_json::to_value(&tiles[index]).unwrap());
+        tiles[index] = card;
+        changed = true;
+        beneath[index] = Value::Null;
+    }
+    let columns = crate::common::board_columns(board).floor().max(1.0) as usize;
+    let distance = |a: usize, b: usize| (a % columns).abs_diff(b % columns) + (a / columns).abs_diff(b / columns);
+    let mut guard = beneath.len();
+    while guard > 0 {
+        guard -= 1;
+        let mut on_grid: Vec<(String, usize)> = Vec::new();
+        for tile in &tiles {
+            if tile.state == "hidden" && !crate::common::is_singleton_utility_pair_key(&tile.pair_key) {
+                if let Some(entry) = on_grid.iter_mut().find(|(k, _)| *k == tile.pair_key) {
+                    entry.1 += 1;
+                } else {
+                    on_grid.push((tile.pair_key.clone(), 1));
+                }
+            }
+        }
+        if !beneath.iter().any(crate::state::js_truthy) || on_grid.iter().any(|(_, n)| *n >= 2) {
+            break;
+        }
+        let waiting = beneath.iter().position(|c| {
+            !c.is_null() && c.get("pairKey").and_then(Value::as_str).is_some_and(|k| on_grid.iter().any(|(g, _)| g == k))
+        });
+        let from = waiting.or_else(|| beneath.iter().position(crate::state::js_truthy));
+        let Some(from) = from else { break };
+        let open = (0..tiles.len())
+            .filter(|&cell| cleared(tiles.get(cell)) && beneath.get(cell).map_or(true, Value::is_null) && !keep.contains(&tiles[cell].id))
+            .min_by_key(|&cell| (distance(from, cell), cell));
+        let Some(open) = open else { break };
+        let card = to_tile(&beneath[from])?;
+        spent.push(serde_json::to_value(&tiles[open]).unwrap());
+        tiles[open] = card;
+        changed = true;
+        beneath[from] = Value::Null;
+    }
+    if !changed {
+        return Ok(after);
+    }
+    let mut dirty = vec![false; tiles.len()];
+    crate::realm::release_realm_holds_if_stuck(&mut tiles, &mut dirty);
+    let after_count = count(&beneath);
+    let mut all_spent: Vec<Value> = board.rest.get("spent").and_then(Value::as_array).cloned().unwrap_or_default();
+    all_spent.extend(spent);
+    let risen = after.nni("layerCardsRisenThisFloor") + before_count - after_count;
+    let board = after.board.as_mut().unwrap();
+    board.tiles = tiles;
+    board.rest.insert("beneath".into(), Value::Array(beneath));
+    board.rest.insert("spent".into(), Value::Array(all_spent));
+    after.set("layerCardsRisenThisFloor", json!(risen));
     Ok(after)
 }
 
