@@ -27,7 +27,7 @@ Metal natively), `winit` for windows and input, and a small game-owned UI layer.
 | What it is | A graphics API and a window crate; the game owns its loop, scene and UI | A full ECS engine (renderer on wgpu, UI, audio, assets) | A tiny immediate-mode 2D/3D library on miniquad (GL) |
 | Web backend | WebGPU, or WebGL2 through its GL backend | Same as wgpu (it is built on it) | WebGL1/2 only |
 | Phone without WebGPU (the RT7 tablet has none *(study)*) | Runs on WebGL2 | Runs on WebGL2 | Runs |
-| wasm size, empty window, release | see section 1.1 | Several MB before assets *(cited; study: "not measured")* | Hundreds of KB *(cited)* |
+| wasm size, empty window, release | Not measured yet (section 1.1) | Several MB before assets *(cited; study: "not measured")* | Hundreds of KB *(cited)* |
 | Start-up | wasm compile of the module only | ECS + plugin start-up, several hundred ms more on a phone *(estimate)* | Fastest |
 | Text / CJK shaping (zh-Hans ships) | `cosmic-text` (+ `glyphon` on wgpu): full shaping and fallback | Its own text stack (cosmic-text since 0.15) | Bitmap glyphs, no shaping: zh-Hans and complex text would be ours to build |
 | Accessibility | `accesskit` + `accesskit_winit` natively, a DOM mirror on the web (as today) | AccessKit integration, partial | None |
@@ -50,8 +50,20 @@ Why wgpu + winit:
 
 ### 1.1 Sizes measured for this plan
 
-Filled in from `rust/` builds on the VM (release, `opt-level = "z"`, `lto = true`, `codegen-units = 1`,
-`panic = "abort"`, wasm32-unknown-unknown, no wasm-opt unless stated). See the "Measurements" section at the end.
+From `rust/` builds on the VM (`cargo build -p md-core --profile wasm --target wasm32-unknown-unknown`: release,
+`opt-level = "z"`, `lto = true`, `codegen-units = 1`, `panic = "abort"`, symbols stripped, no wasm-opt):
+
+| What | Raw | gzip -9 |
+|---|---|---|
+| `md-core` as of 2026-12-20 (rng, flip, study, peek, bomb, shuffle, six pool relics' flip hooks; `serde` + `serde_json`; exports `md_alloc`, `md_free`, `md_apply`, one JSON-in/JSON-out entry point) *(measured)* | 215,867 B | 75,708 B |
+| The study's board spike (`spikes/wasm-board`) *(study)* | 78 KB | |
+
+Most of today's `md-core` wasm is `serde_json` and float formatting, not rules; it will grow with the rules, and
+the JSON boundary goes away when the renderer links the crate directly. The render stacks were **not measured**
+for this plan (the VM was at load 25 to 55 throughout and a wgpu build is a heavy job): an empty-window wgpu,
+Bevy and macroquad build, raw and compressed, and its start-up on the RT7 tablet are the first task of Phase 3,
+before any renderer code. If wgpu's empty window costs more than about 2 MB compressed on the web, Phase 3
+revisits the choice with those numbers.
 
 ## 2. How each part of the game works in the rewrite
 
@@ -157,7 +169,7 @@ rust/
 |---|---|---|
 | **1. Rules core** (started) | Port `src/shared` rules to `md-core`, core loop first (board, flips, matches, misses, miss bank, floor clear, store stop), then widen mechanic by mechanic in the order the corpus uses them. | The parity harness (section 4) is green on the whole corpus in both modes: every soak player for 200 seeds to the run's end, and every test-hall walk. Zero `unsupported`. |
 | **2. Tools on the Rust core** | wasm bindings for Node; the soak, lab and hall run on `md-core` with the TS run as the oracle beside them; a gate step runs the parity harness. | `yarn soak` and `yarn lab` give identical reports on either core; the gate's parity step is green for a release cycle. |
-| **3. Renderer** | `md-render` + `md-app`: board, rooms, effects, the pixel style, at today's quality on phone viewports (390x844, 844x390 at DPR 3). | Playtest screenshots side by side with the TS build for every transition in `e2e/playtest.spec.ts`; frame time at least as good as TS at 16, 65 and 1024 pairs on the 3090 and on the tablet. |
+| **3. Renderer** | First, the empty-window size and start-up of wgpu, Bevy and macroquad on the web and the tablet (section 1.1). Then `md-render` + `md-app`: board, rooms, effects, the pixel style, at today's quality on phone viewports (390x844, 844x390 at DPR 3). | Playtest screenshots side by side with the TS build for every transition in `e2e/playtest.spec.ts`; frame time at least as good as TS at 16, 65 and 1024 pairs on the 3090 and on the tablet. |
 | **4. UI, text, audio** | `md-ui`, `md-audio`, the seven locales, AccessKit/DOM mirror, settings. | Every screen reachable, every catalog key shown, screen reader walk-through of a floor, audio rules of AGENTS.md rule 1 tested. |
 | **5. Platform** | Saves (same JSON), Steam via steamworks-rs, web storage, CSP. | A save written by the TS build loads in Rust and back; the packaged smoke test passes on the native build; achievements and cloud round-trip on a Steam beta branch. |
 | **6. Switch** | Web deploy of the wasm build on the test deployment, then production; Steam beta branch, then default. | A full release cycle on the beta branches with no parity or crash regressions; the owner signs off. Then the TS rules are retired module by module. |

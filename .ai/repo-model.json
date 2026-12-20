@@ -3,7 +3,7 @@
   "generator": "scripts/ai-repo-model.mjs",
   "repository": {
     "name": "memory-dungeon",
-    "trackedFileCount": 4192,
+    "trackedFileCount": 4225,
     "codeFileCount": 1770,
     "exportedSymbolCount": 5825,
     "contentItemCount": 16,
@@ -2637,14 +2637,14 @@
     {
       "path": "docs/rust-rewrite/PLAN.md",
       "category": "documentation",
-      "bytes": 15863,
-      "sha256": "6ee023e845cad8ef1d590b9503fa4b94dc37c8d971cbfd7d0227a153df6506a1"
+      "bytes": 16936,
+      "sha256": "a32e28a4c400e4e24811574f799cf0ba98391c7422e17ef5f2d78c89fade2511"
     },
     {
       "path": "docs/rust-rewrite/STATUS.md",
       "category": "documentation",
-      "bytes": 5297,
-      "sha256": "187ad7e5edd3afbec0f134694686a757f864efa89806c507c2fbd964a7b44ee7"
+      "bytes": 5591,
+      "sha256": "581b8f768f6b4a9d71cc66a65430533950a44e686cd5e708a4414cb4cf8167bf"
     },
     {
       "path": "docs/STEAM_CLOUD_SETUP.md",
@@ -5251,6 +5251,66 @@
       "sha256": "d58b9286c2611cf0a45be2f456290a5654382d730488db7d9932b2edc2731391"
     },
     {
+      "path": "rust/md-core/src/authored_floors.rs",
+      "category": "other",
+      "bytes": 12498,
+      "sha256": "f2d29490ba038b3b0528b6a588f7af237881f1923eea198f6ba47682d8e10fe7"
+    },
+    {
+      "path": "rust/md-core/src/board_build_rules.rs",
+      "category": "other",
+      "bytes": 8210,
+      "sha256": "19702e270c8a3dd552386841285983682d39615abd4898b2f6eef498a815cea4"
+    },
+    {
+      "path": "rust/md-core/src/board_fold_rules.rs",
+      "category": "other",
+      "bytes": 3867,
+      "sha256": "71d3ae6bbf22c5bf3a56cf51727376b058f9dd9803a41efa4c9e21b81e57e1ab"
+    },
+    {
+      "path": "rust/md-core/src/board_layers_rules.rs",
+      "category": "other",
+      "bytes": 5171,
+      "sha256": "bce02503ec82ca8b32f3c8fe22e15a762e72dc71af85fbd7a25358bf46e1f1e9"
+    },
+    {
+      "path": "rust/md-core/src/board_tile_generation_rules.rs",
+      "category": "other",
+      "bytes": 7210,
+      "sha256": "05c6e1791875b576422642ecc19bef50de7ffc2dc7ecc8f50e2dcb7ac4a33f99"
+    },
+    {
+      "path": "rust/md-core/src/colossus_rules.rs",
+      "category": "other",
+      "bytes": 2855,
+      "sha256": "87cdcd902d1cb04c2cd71c8b24c5e1980c67e2b64e923f78e61f0281a8285adc"
+    },
+    {
+      "path": "rust/md-core/src/descent_length_rules.rs",
+      "category": "other",
+      "bytes": 2395,
+      "sha256": "787fc9576fa7affb370f02f115240b3e72f1e2d79edbcc7fa6f7842090bfcad0"
+    },
+    {
+      "path": "rust/md-core/src/dread_composition_rules.rs",
+      "category": "other",
+      "bytes": 2737,
+      "sha256": "d7c9e49fa846af6d7516076a22af04c91bb158d26f656988842e5178225c07bc"
+    },
+    {
+      "path": "rust/md-core/src/dread_rules.rs",
+      "category": "other",
+      "bytes": 455,
+      "sha256": "2f1f97b7435b9c8de410b49268c2a8b4fcecd0d16a708f962f412f97b15e0b6c"
+    },
+    {
+      "path": "rust/md-core/src/element_alchemy_rules.rs",
+      "category": "other",
+      "bytes": 780,
+      "sha256": "450f9c5b7f2e924b2da293a415412aa07b8e5870d765aaeffd96fe912a319dbf"
+    },
+    {
       "path": "rust/md-core/src/ffi.rs",
       "category": "other",
       "bytes": 2335,
@@ -5263,16 +5323,94 @@
       "sha256": "889b521bfb1a974b5585704882c23c478b8c3ba800ed1847ac8377f3386be955"
     },
     {
+      "path": "rust/md-core/src/floor_curio_rules.rs",
+      "category": "other",
+      "bytes": 1784,
+      "sha256": "36b9111468c70c7b355226ca9afae61c8ce496d0485e410084937291d7dfa811"
+    },
+    {
+      "path": "rust/md-core/src/floor_mutator_schedule.rs",
+      "category": "other",
+      "bytes": 10607,
+      "sha256": "e15d25ad31b7073c5e3cf53b93255f3faa2896085e50f74139f69f3edf280a2e"
+    },
+    {
+      "path": "rust/md-core/src/jsmath.rs",
+      "category": "other",
+      "bytes": 2804,
+      "sha256": "d83248816d616faa616ce15192804c067595016a05b9dcdb70d513a20bccbe56"
+    },
+    {
+      "path": "rust/md-core/src/learned_rule_rules.rs",
+      "category": "other",
+      "bytes": 939,
+      "sha256": "5d0cd8cfd1b8e24e1e9943b60ca7489db350bc58b4005221d32891806e9768e3"
+    },
+    {
       "path": "rust/md-core/src/lib.rs",
       "category": "other",
-      "bytes": 2606,
-      "sha256": "8db89a37881842cbd203244459af619385d8ddfb716eb4391a8703486cfbf023"
+      "bytes": 3968,
+      "sha256": "b64813ed9783bc3acd2a9b409f7291db269446671307229d876eb9ed7d6b364b"
+    },
+    {
+      "path": "rust/md-core/src/mask_rules.rs",
+      "category": "other",
+      "bytes": 3493,
+      "sha256": "fa439a9d057b06c9fe268e3cf1a303fa8c8a42460bb09519b272567ad4253eae"
+    },
+    {
+      "path": "rust/md-core/src/match_rule_rules.rs",
+      "category": "other",
+      "bytes": 7951,
+      "sha256": "ffeda09151020ab3c1e9ace36f0d3e8848c155341b999cd43fabaec37b5bd056"
+    },
+    {
+      "path": "rust/md-core/src/miss_bank.rs",
+      "category": "other",
+      "bytes": 3917,
+      "sha256": "2d92702a94773b342469e44b2e08be981b0fbf6a18923257cf63e4d098e86982"
+    },
+    {
+      "path": "rust/md-core/src/next_floor_run_state_rules.rs",
+      "category": "other",
+      "bytes": 7386,
+      "sha256": "36073338de28f6dc1103ea45763790967c624a9f73b92ef0798f2e92041e25f9"
+    },
+    {
+      "path": "rust/md-core/src/next_floor_transition_rules.rs",
+      "category": "other",
+      "bytes": 15802,
+      "sha256": "90abfce80c1fc77a213f9d34b22f3ce6e8deefbfb8ad17a62bf9e1d12497e966"
+    },
+    {
+      "path": "rust/md-core/src/pair_curve.rs",
+      "category": "other",
+      "bytes": 899,
+      "sha256": "cd15a0cb0caff7d484daac210f58a9c0cb4aa05d17e7d83c9f0372d6661c6844"
     },
     {
       "path": "rust/md-core/src/powers.rs",
       "category": "other",
       "bytes": 10917,
       "sha256": "1539b6ee67d9601116eb229e2af5e8a8ffc9e4b32b7b34428d3f0fb89e1d77f2"
+    },
+    {
+      "path": "rust/md-core/src/realm_carryover_rules.rs",
+      "category": "other",
+      "bytes": 2029,
+      "sha256": "ccaa34f47f3f835329b0c8d00ca15ff0b6f15ce71bf5028b1418ca4e1a04caef"
+    },
+    {
+      "path": "rust/md-core/src/realm_hold_policy.rs",
+      "category": "other",
+      "bytes": 7586,
+      "sha256": "2467fe4576450058725219526f06f7809b3cdeae245dca56603d72e799afa931"
+    },
+    {
+      "path": "rust/md-core/src/realm_rules.rs",
+      "category": "other",
+      "bytes": 9465,
+      "sha256": "4a5e231d91f50def4825b14495c2914cd6c6efb00eb5fd42922cd369a4880f0d"
     },
     {
       "path": "rust/md-core/src/relic_pool.rs",
@@ -5287,6 +5425,42 @@
       "sha256": "c20cee138bc6266f7639c6f7200c8713238681cc0c7406b064f3367d4f5c4304"
     },
     {
+      "path": "rust/md-core/src/run_creation_rules.rs",
+      "category": "other",
+      "bytes": 9285,
+      "sha256": "462542dbebaf58d5bf0fa75e79b27c29cc215dd86c48b51d0457f2d49d255416"
+    },
+    {
+      "path": "rust/md-core/src/run_relic_rules.rs",
+      "category": "other",
+      "bytes": 961,
+      "sha256": "86eb096d30ac104d4e9d042368eeb315d7280768d3b0f730069d53e059559330"
+    },
+    {
+      "path": "rust/md-core/src/run_signature_rules.rs",
+      "category": "other",
+      "bytes": 2936,
+      "sha256": "7f887720c5f288becd903783fcc9f8b562b56021a3dce1c9c4369a905ffe46ca"
+    },
+    {
+      "path": "rust/md-core/src/scoring_rules.rs",
+      "category": "other",
+      "bytes": 2147,
+      "sha256": "7e56047730426822bb409d1b2400e40654fe3ae4543287e4021f62f74e459b59"
+    },
+    {
+      "path": "rust/md-core/src/session_stats_rules.rs",
+      "category": "other",
+      "bytes": 2188,
+      "sha256": "e87d5dfbb753fd0266d328d6832cecee5e704fbfa35c35a79ff48b1bc1119281"
+    },
+    {
+      "path": "rust/md-core/src/shifting_spotlight_rules.rs",
+      "category": "other",
+      "bytes": 1804,
+      "sha256": "389ddb66c8e26a447800e80a42f92d352e2792c96b4c1103f374d7a474c3d746"
+    },
+    {
       "path": "rust/md-core/src/state.rs",
       "category": "other",
       "bytes": 4546,
@@ -5299,6 +5473,30 @@
       "sha256": "9a7106cf5a0ad1c2b8c744f26bde6585f818b5d2651f6c7e6daca7bc56c030ef"
     },
     {
+      "path": "rust/md-core/src/tile_suit_rules.rs",
+      "category": "other",
+      "bytes": 13755,
+      "sha256": "311738e5fb390263b96029913701978a1edef4254a8d256ac61baa362294a6f4"
+    },
+    {
+      "path": "rust/md-core/src/tile_symbol_catalog.rs",
+      "category": "other",
+      "bytes": 2159,
+      "sha256": "15ae6dd34ecca26b9ba124527615eeb6bb101ee212cd3319e7d06e71405d3dcd"
+    },
+    {
+      "path": "rust/md-core/src/tile_trait_rules.rs",
+      "category": "other",
+      "bytes": 9968,
+      "sha256": "81450576caf8af0e96392827d37d26cdebf795f73956c8baf7506efd77f47aed"
+    },
+    {
+      "path": "rust/md-core/src/wanderer_rules.rs",
+      "category": "other",
+      "bytes": 1741,
+      "sha256": "86b872c0fc75deab92e22d9d1608b5d27ab8141fa8d8e36003147d08ad1c4229"
+    },
+    {
       "path": "rust/md-parity/Cargo.toml",
       "category": "configuration",
       "bytes": 351,
@@ -5307,14 +5505,14 @@
     {
       "path": "rust/md-parity/src/main.rs",
       "category": "other",
-      "bytes": 13545,
-      "sha256": "631bcd72e7e91727c678282c13653e30c9e5b61b3539cdb83bbb53a4c36c6f56"
+      "bytes": 17632,
+      "sha256": "750aa39aeaa97834e55e2adc65fba6dea3f33ce68f945c73c8cf770c826bb68e"
     },
     {
       "path": "rust/parity/record.ts",
       "category": "other",
-      "bytes": 6329,
-      "sha256": "90c493f972e3c3f6174fc3db01fe32a91922c65e6e49a512923f6df4816bfbea"
+      "bytes": 6596,
+      "sha256": "d33328cdc8ee29153615dc9251d28805270152f54fe2faf85bb4909784dbc9f3"
     },
     {
       "path": "rust/parity/run.sh",

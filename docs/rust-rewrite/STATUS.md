@@ -11,8 +11,8 @@ Traces: 813.
 | Corpus | Actions | Matched | Differed | Unsupported |
 |---|---|---|---|---|
 | hall | 2374 | 12 (0.5%) | 0 | 2362 |
-| soak | 4286 | 2164 (50.5%) | 0 | 2122 |
-| **all** | 6660 | 2176 (32.7%) | 0 | 4484 |
+| soak | 4286 | 2299 (53.6%) | 0 | 1987 |
+| **all** | 6660 | 2311 (34.7%) | 0 | 4349 |
 
 ## Step-wise, by action
 
@@ -26,7 +26,7 @@ Traces: 813.
 | `clear` | 291 | 0 (0.0%) | 0 | 291 |
 | `peek` | 186 | 125 (67.2%) | 0 | 61 |
 | `buy` | 136 | 0 (0.0%) | 0 | 136 |
-| `descend` | 135 | 0 (0.0%) | 0 | 135 |
+| `descend` | 135 | 135 (100.0%) | 0 | 0 |
 | `study` | 116 | 101 (87.1%) | 0 | 15 |
 | `turn` | 105 | 0 (0.0%) | 0 | 105 |
 | `missAny` | 93 | 0 (0.0%) | 0 | 93 |
@@ -70,9 +70,17 @@ Traces: 813.
 | `wild` | 3 | 0 (0.0%) | 0 | 3 |
 | `matchBurning` | 1 | 0 (0.0%) | 0 | 1 |
 
+## Run creation
+
+md-core's `create_run` from each soak trace's seed and options, against the run TS created (its first state).
+
+| Created | Runs | Matched | Differed | Unsupported |
+|---|---|---|---|---|
+| `create` | 12 | 12 (100.0%) | 0 | 0 |
+
 ## Free run
 
-md-core plays each trace on its own state from the start and stops at the first action that is not equal.
+md-core plays each trace on its own state from the start (a soak trace from the run md-core created) and stops at the first action that is not equal.
 
 | Corpus | Traces played to the end | Actions matched before the stop | Actions |
 |---|---|---|---|
@@ -119,13 +127,11 @@ Where free runs stopped:
 | `action.miss` | 307 |
 | `action.clear` | 291 |
 | `match_rule.element_pairs` | 181 |
+| `rules_version.92` | 165 |
 | `action.buy` | 136 |
-| `action.descend` | 135 |
-| `rules_version.92` | 111 |
 | `action.turn` | 105 |
 | `action.missAny` | 93 |
 | `match_rule.triples` | 80 |
-| `action.advance` | 63 |
 | `action.reroll` | 48 |
 | `action.hold` | 42 |
 | `action.zoneFlip` | 36 |
@@ -152,6 +158,8 @@ Where free runs stopped:
 | `action.meteor` | 6 |
 | `action.sweep` | 6 |
 | `action.undo` | 6 |
+| `rules_version.111` | 6 |
+| `rules_version.112` | 6 |
 | `rules_version.114` | 6 |
 
 ## Differences (by action and field)
