@@ -2637,8 +2637,8 @@
     {
       "path": "docs/rust-rewrite/PLAN.md",
       "category": "documentation",
-      "bytes": 17553,
-      "sha256": "14642b03bbcf44081e6ba6b1b9d667612b2bac520adb556fe0e48e33523bfcc0"
+      "bytes": 18476,
+      "sha256": "4441bdb1f18e49ef83845f45f9751a46d82fe1a7485bfe20b61aac3d72898a24"
     },
     {
       "path": "docs/rust-rewrite/STATUS.md",

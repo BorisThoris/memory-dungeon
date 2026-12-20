@@ -27,7 +27,7 @@ Metal natively), `winit` for windows and input, and a small game-owned UI layer.
 | What it is | A graphics API and a window crate; the game owns its loop, scene and UI | A full ECS engine (renderer on wgpu, UI, audio, assets) | A tiny immediate-mode 2D/3D library on miniquad (GL) |
 | Web backend | WebGPU, or WebGL2 through its GL backend | Same as wgpu (it is built on it) | WebGL1/2 only |
 | Phone without WebGPU (the RT7 tablet has none *(study)*) | Runs on WebGL2 | Runs on WebGL2 | Runs |
-| wasm size, empty window, release | Not measured yet (section 1.1) | Several MB before assets *(cited; study: "not measured")* | Hundreds of KB *(cited)* |
+| wasm size, empty window, release | 1.61 MB, 603 KB gzip, + 13 KB gzip JS (WebGPU + WebGL2) *(measured, 1.1)* | Several MB before assets *(cited; not measured)* | 361 KB, 135 KB gzip, + 14 KB gzip `gl.js` *(measured, 1.1)* |
 | Start-up | wasm compile of the module only | ECS + plugin start-up, several hundred ms more on a phone *(estimate)* | Fastest |
 | Text / CJK shaping (zh-Hans ships) | `cosmic-text` (+ `glyphon` on wgpu): full shaping and fallback | Its own text stack (cosmic-text since 0.15) | Bitmap glyphs, no shaping: zh-Hans and complex text would be ours to build |
 | Accessibility | `accesskit` + `accesskit_winit` natively, a DOM mirror on the web (as today) | AccessKit integration, partial | None |
@@ -59,12 +59,25 @@ From `rust/` builds on the VM (`cargo build -p md-core --profile wasm --target w
 | `md-core` with descend, run creation and miss resolution merged in (44 files, 8.3k lines of Rust) *(measured)* | 575,121 B | 183,185 B |
 | The study's board spike (`spikes/wasm-board`) *(study)* | 78 KB | |
 
-The rules now dominate the size (tile catalog, board generation, realm); it will grow with the port, so the
-Phase 2 exit adds a size budget, and the JSON boundary goes away when the renderer links the crate directly. The render stacks were **not measured**
-for this plan (the VM was at load 25 to 55 throughout and a wgpu build is a heavy job): an empty-window wgpu,
-Bevy and macroquad build, raw and compressed, and its start-up on the RT7 tablet are the first task of Phase 3,
-before any renderer code. If wgpu's empty window costs more than about 2 MB compressed on the web, Phase 3
-revisits the choice with those numbers.
+The size grows with the rules ported (it more than doubled when descend, run creation and misses landed; which
+parts weigh most has not been profiled), so the Phase 2 exit adds a size budget; the JSON boundary goes away
+when the renderer links the crate directly.
+
+Empty-window builds, same profile, wgpu 30.0.2 and macroquad 0.4.16 (sources kept in
+`D:\agent-work\memory-dungeon\2026-12-20-stack-size`) *(measured)*:
+
+| Empty window, clear to a colour | wasm raw | wasm gzip -9 | JS glue gzip |
+|---|---|---|---|
+| wgpu on a canvas, WebGPU + WebGL2 backends, `wasm-bindgen --target web` (no winit) | 1,610,313 B | 603,091 B | 13,260 B |
+| macroquad, default features off | 361,021 B | 134,834 B | 14,113 B (`gl.js`) |
+| Bevy | not measured: a Bevy build at the VM's load (25 to 55) is a half-hour heavy job | | |
+
+wgpu costs about 470 KB gzip more than macroquad's raw GL (not profiled; most likely naga, its shader
+translator). That is the price of WebGPU, one shader language for every backend, and native Vulkan/DX12/Metal; on a phone it
+is about one second more of download on a slow 4G link, once, then cached. Not measured yet: winit on top
+(expected small), wasm-opt (binaryen here breaks on wasm-bindgen 0.2.129+, study), start-up time on the RT7
+tablet, and Bevy. Phase 3 starts by measuring those; if wgpu's start-up on the tablet is more than about 300 ms
+worse than macroquad's, Phase 3 revisits the choice with those numbers.
 
 ## 2. How each part of the game works in the rewrite
 
@@ -200,8 +213,8 @@ bought), since the soak's action strings do not carry the target.
   the TS state after it. One gap then does not hide everything behind it, so it gives the per-action and
   per-mechanic table.
 
-**What is compared.** The whole TS run state, minus a short named ignore list (the command and event journals,
-the wall-clock timer). Fields md-core does not model are carried through untouched, so if TS changed one, it shows
+**What is compared.** The whole TS run state, minus a short named ignore list (today only the command and event
+journals; the timers are compared, since the rules set them). Fields md-core does not model are carried through untouched, so if TS changed one, it shows
 up as a difference: nothing passes by not being looked at.
 
 **Fail closed.** An action or a live feature md-core has not ported (a mutator, a relic, a trait, a power) returns
