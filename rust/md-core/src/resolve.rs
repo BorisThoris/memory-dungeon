@@ -117,20 +117,21 @@ fn element_pair_match(board: &Board, a: &Tile, b: &Tile) -> bool {
 }
 
 pub fn resolve_board_turn(run: &RunState) -> Step {
-    // `applyBoardTurnResolveCommand`: only a resolving board with two or three cards turned.
-    let Some(board) = run.board.as_ref() else { return unsupported("resolve.no_board").map_err(Into::into) };
-    if run.status != "resolving" {
-        return Err(String::from("resolve.not_resolving").into());
+    // `resolveBoardTurn`: the gameplay core takes a resolving board with two or three cards up; anything else falls
+    // back to the compatibility transition, the same one without the status gate (`game.ts`).
+    let Some(board) = run.board.as_ref() else { return Ok(run.clone()) };
+    if run.status == "gameOver" {
+        return Ok(run.clone());
     }
     let flipped = board.flipped_tile_ids.clone();
     if flipped.len() == 3 {
         return Err(String::from("resolve.gambit_three").into());
     }
     if flipped.len() != 2 {
-        return Err(String::from("resolve.rejected").into());
+        return Ok(run.clone());
     }
     let (Some(first), Some(second)) = (board.tile(&flipped[0]).cloned(), board.tile(&flipped[1]).cloned()) else {
-        return Err(String::from("resolve.rejected").into());
+        return Ok(run.clone());
     };
     // Two of a three resolved without the third are a miss (`pendingTripleKey`, `isTripleKey`). The Opposites rule acts
     // on the deal only; Element pairs makes two cards of one element a pair (`rekeyElementPair`, not ported).
