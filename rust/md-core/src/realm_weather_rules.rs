@@ -1,17 +1,30 @@
-//! The realm's part of a turn: `resolveRealmTurn` and `applyRealmTurnToRun` (`realm-weather-rules.ts`), with what they
-//! read from `realm-rules.ts`, `realm-sway-rules.ts`, `element-resonance-rules.ts`, `element-alchemy-rules.ts`,
-//! `realm-hold-policy.ts` and `realm-carryover-rules.ts`.
+//! The realm's part of a turn: `resolveRealmTurn` and `applyRealmTurnToRun` (`realm-weather-rules.ts`).
 //!
-//! Ported: the sway, a miss's shed stacks and charges, frostbite, the clocks (frost and fuses, burnouts and their
-//! spread), the hold policy, and the run fields the turn writes. Refused (fail closed): a match's realm answer and
-//! cast, a sway tip, backlash, the weather clock (raging floors), a Fold.
+//! Entry point: `resolve_realm_turn(RealmTurnInput) -> Result<RealmTurnResult, String>` (its doc lists what a caller
+//! passes). Both outcomes are ported in TS order: the sway and its tip, a miss's shed stacks, frostbite and
+//! backlash, a match's answer (seed harvest, released charge, rime calm, resonance and the streak, doused fires, cut
+//! vines, thaw), the matched group's ground and cast (`element_ground_rules`, `element_group_rules`, the forged
+//! focus), a primed streak's reaction, the clocks, the weather, the hold policy and the cast's receipt
+//! (`element_cast_feedback`). Refused (fail closed): a Fold board on a match, and a Fold board where fuses spread
+//! or the weather strikes.
 
 use serde_json::{json, Map, Value};
 
 use crate::common::{board_columns, has_fold, is_wild_pair_key, orthogonal_neighbour_indices, uniq};
-use crate::element_alchemy_rules::{element_alchemy, element_would_land, is_elemental};
+use crate::element_alchemy_rules::{element_lands, element_would_land, is_elemental, AlchemyLog};
 pub use crate::element_alchemy_rules::tile_charge;
 use crate::realm_hold_policy::reconcile_realm_holds_tracked;
+use crate::chain_tier_rules::run_chain_tier;
+use crate::chunk_break_rules::chain_mult;
+use crate::element_alchemy_rules::empowered_match_gold;
+use crate::element_cast_feedback::finish_element_cast;
+use crate::element_ground_rules::{cast_elemental_ground, ground_anchored_tile_ids, read_elemental_ground};
+use crate::element_group_rules::{cards_within_reach, cast_element, CastInput};
+use crate::element_resonance_match_rules::{
+    element_reaction_summary, resolve_element_reaction, resonance_after_match, resonance_of, resonance_tier, run_element_resonance,
+    run_element_streak, ResonanceTurn, Streak,
+};
+use crate::elemental_loot_rules::{apply_forged_cast, focus_of};
 pub use crate::realm_rules::run_realm_id;
 use crate::realm_rules::featured_recipe_pair_keys;
 use crate::rng::{hash_string_to_seed, mulberry, pick_rng_index};
@@ -19,7 +32,6 @@ use crate::state::{js_truthy, nni, nni_value, string_array, Board, RunState, Til
 
 pub const REALM_IDS: [&str; 5] = ["frost", "ember", "tide", "storm", "grove"];
 const SUIT_ORDER: [&str; 4] = ["ember", "tide", "moss", "bone"];
-const GROUND_SUITS: [&str; 4] = ["ember", "tide", "bone", "moss"];
 const REALM_SWAY_TIP: f64 = 5.0;
 const REALM_SWAY_TIPS_PER_FLOOR: f64 = 1.0;
 const FROSTBITE_TURNS: f64 = 2.0;
@@ -31,6 +43,10 @@ const DEPTH_BACKLASH_WILD: f64 = 3.0;
 const DEPTH_BACKLASH_CALM: f64 = 6.0;
 const DEPTH_PER_REACH: f64 = 4.0;
 const FEATURED_RECIPE_WEATHER_GUARD_FROM: f64 = 65.0;
+const DOUSE_GOLD: f64 = 2.0;
+const VINE_CUT_GOLD: f64 = 1.0;
+const BLOOM_CUT_GOLD: f64 = 3.0;
+const DEPTH_PER_RESONANCE: f64 = 3.0;
 const ELEMENT_REACTION_KINDS: [&str; 6] = ["steam", "blaze", "melt", "freezeover", "flood", "frostbloom"];
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
@@ -387,36 +403,6 @@ fn is_real_card(tile: &Tile) -> bool {
     !crate::common::is_singleton_utility_pair_key(&tile.pair_key)
 }
 
-#[derive(Default)]
-struct AlchemyLog {
-    empowered: Vec<String>,
-    neutralized: Vec<String>,
-}
-
-/// `elementLands` (mutates `tiles`).
-fn element_lands(tiles: &mut [Tile], dirty: &mut [bool], index: usize, element: &str, log: &mut AlchemyLog) -> bool {
-    let Some(tile) = tiles.get(index) else { return false };
-    match element_alchemy(tile, element) {
-        None => true,
-        Some("empowered") => {
-            if !log.empowered.contains(&tile.id) {
-                let id = tile.id.clone();
-                let charge = tile_charge(tile) + 1.0;
-                tiles[index].rest.insert("empowered".into(), json!(charge));
-                dirty[index] = true;
-                log.empowered.push(id);
-            }
-            false
-        }
-        Some(_) => {
-            if !log.neutralized.contains(&tile.id) {
-                log.neutralized.push(tile.id.clone());
-            }
-            false
-        }
-    }
-}
-
 fn frost_of(tile: &Tile) -> Option<&Value> {
     tile.rest.get("frost").filter(|v| !v.is_null())
 }
@@ -442,32 +428,7 @@ fn weather_guarded_recipe_tile_ids(board: &Board, rules: f64) -> Vec<String> {
     board.tiles.iter().filter(|t| keys.contains(&t.pair_key)).map(|t| t.id.clone()).collect()
 }
 
-/// `readElementalGround`.
-fn read_elemental_ground(board: &Board) -> Vec<Option<String>> {
-    let ground = board.rest.get("elementalGround").and_then(Value::as_array);
-    board
-        .tiles
-        .iter()
-        .enumerate()
-        .map(|(i, _)| {
-            ground
-                .and_then(|g| g.get(i))
-                .and_then(Value::as_str)
-                .filter(|s| GROUND_SUITS.contains(s))
-                .map(str::to_string)
-        })
-        .collect()
-}
 
-/// `groundAnchoredTileIds`.
-fn ground_anchored_tile_ids(tiles: &[Tile], ground: &[Option<String>]) -> Vec<String> {
-    tiles
-        .iter()
-        .enumerate()
-        .filter(|(i, t)| t.state == "hidden" && (ground.get(*i).and_then(|g| g.as_deref()) == Some("bone") || t.truthy("rime")))
-        .map(|(_, t)| t.id.clone())
-        .collect()
-}
 
 /// `boardHasTurnablePair`.
 fn board_has_turnable_pair(tiles: &[Tile]) -> bool {
@@ -552,23 +513,7 @@ pub struct RealmTurnResult {
     pub still_turns: f64,
 }
 
-/// `runElementResonance`: `run.elementResonance ?? {}`.
-fn run_element_resonance(run: &RunState) -> Value {
-    match run.get("elementResonance") {
-        Some(v) if !v.is_null() => v.clone(),
-        _ => json!({}),
-    }
-}
 
-/// `runElementStreak`.
-fn run_element_streak(run: &RunState) -> Value {
-    match run.get("elementStreak") {
-        Some(s) if s.get("suit").is_some_and(js_truthy) && nni_value(s.get("links")) > 0.0 => {
-            json!({ "suit": s.get("suit").unwrap(), "links": nni_value(s.get("links")) })
-        }
-        _ => Value::Null,
-    }
-}
 
 /// `runRealmSway`: `run.realmSway ?? {}`.
 fn run_realm_sway(run: &RunState) -> Value {
@@ -642,13 +587,7 @@ fn event_key(run: &RunState, level: f64, turns: f64, kind: &str) -> String {
 }
 
 /// A number as JS prints it in a template literal (integers without a fraction).
-pub fn js_num(x: f64) -> String {
-    if x.fract() == 0.0 && x.abs() < 1e21 {
-        format!("{}", x as i64)
-    } else {
-        format!("{x}")
-    }
-}
+pub use crate::i18n_en::js_num;
 
 fn rng_for(kind: &str, run: &RunState, level: f64, turns: f64) -> impl FnMut() -> f64 {
     mulberry(hash_string_to_seed(&format!(
@@ -781,9 +720,15 @@ fn resolve_realm_backlash(
     }
 }
 
-/// `resolveRealmTurn`.
+/// `resolveRealmTurn`: the realm's answer to a resolved turn, on the board the turn produced.
+///
+/// Preconditions (fail closed otherwise): rules 127; a match on a board without a Fold. For a match the caller
+/// passes, as `board-turn-transition.ts` does: `board` = the board after the drift, `tile_ids` = the two matched
+/// cards, `source_tiles` = those cards as they were turned, `pairs_by_suit` = the pair matched and every pair the
+/// pop took, by suit in insertion order, `group_tile_ids` = every card of those pairs (source board order),
+/// `pinned_tile_ids` = the cleanup's pins.
 pub fn resolve_realm_turn(input: RealmTurnInput) -> Result<RealmTurnResult, String> {
-    let RealmTurnInput { run, board, outcome, tile_ids, source_tiles, turns_this_floor, pinned_tile_ids, pairs_by_suit, group_tile_ids: _ } =
+    let RealmTurnInput { run, board, outcome, tile_ids, source_tiles, turns_this_floor, pinned_tile_ids, pairs_by_suit, group_tile_ids } =
         input;
     let start_realm = run_realm_id(run);
     let still_before = nni_value(run.get("realmStillTurns"));
@@ -808,21 +753,26 @@ pub fn resolve_realm_turn(input: RealmTurnInput) -> Result<RealmTurnResult, Stri
         empowered: 0.0,
         neutralized: 0.0,
         resonance: run_element_resonance(run),
-        streak: run_element_streak(run),
+        streak: Streak::to_value(&run_element_streak(run)),
         score_delta: 0.0,
         element_reactions: 0.0,
         still_turns: still_before,
     };
     let Some(start_realm_id) = start_realm.clone() else { return Ok(empty(board)) };
-    if outcome == Outcome::Match {
-        return Err("realm.match".into());
+    // A Fold's wall cuts neighbours (`foldCutsEdge`), which the ported geometry does not model.
+    if outcome == Outcome::Match && has_fold(&board) {
+        return Err("board.fold".into());
     }
     let severity = run_realm_severity(run);
-    let still = still_before > 0.0;
+    let mut still = still_before > 0.0;
     let level = board.level;
     let turns = nni(turns_this_floor);
-    let ground = read_elemental_ground(&board);
+    let mut ground = read_elemental_ground(&board);
+    // `castImpact`: None is `undefined`; `cast_changed` is `castImpact !== board.elementCast`.
+    let mut cast_impact: Option<Value> = board.rest.get("elementCast").cloned();
+    let mut cast_changed = false;
     let recipe_guard = weather_guarded_recipe_tile_ids(&board, nni(run.run_rules_version));
+    let columns = board_columns(&board);
     let mut pinned: Vec<String> = pinned_tile_ids.clone();
     pinned.extend(ground_anchored_tile_ids(&board.tiles, &ground));
     pinned.extend(recipe_guard.iter().cloned());
@@ -830,38 +780,142 @@ pub fn resolve_realm_turn(input: RealmTurnInput) -> Result<RealmTurnResult, Stri
     let mut dirty = vec![false; tiles.len()];
     let index_of = |id: &str, tiles: &[Tile]| tiles.iter().position(|t| t.id == id);
     let mut events: Vec<Value> = Vec::new();
-    let realm_id = start_realm_id.clone();
-    let secondary_id = run_realm_secondary_id(run);
+    let mut realm_id = start_realm_id.clone();
+    let mut secondary_id = run_realm_secondary_id(run);
     let mut gold_delta = 0.0;
-    let frozen;
+    let mut reactions = 0.0;
+    let mut doused = 0.0;
     let mut burnouts = 0.0;
+    let mut vines_cut = 0.0;
+    let mut tips = 0.0;
+    let mut casts = 0.0;
     let mut touched_this_turn: Vec<String> = Vec::new();
     let mut alchemy = AlchemyLog::default();
     let mut resonance = run_element_resonance(run);
-    let still_turns = (still_before - 1.0).max(0.0);
+    // `resonanceAfterMiss(resonance, [])`: no stacks shed, the streak broken, no reaction.
+    let mut resonance_turn = ResonanceTurn { resonance: resonance.clone(), streak: None, score: 0.0, reaction: None };
+    let mut score_delta = 0.0;
+    let mut element_reactions = 0.0;
+    let mut still_turns = (still_before - 1.0).max(0.0);
 
-    // 1. The sway.
-    let sway = sway_after_turn(&run_realm_sway(run), Some(&realm_id), outcome, &pairs_by_suit);
-    if sway_tip(&sway, Some(&realm_id), run.nni("realmTipsThisFloor")).is_some() {
-        return Err("realm.sway_tip".into());
+    // 1. The sway, and at its tip the floor turns.
+    let mut sway = sway_after_turn(&run_realm_sway(run), Some(&realm_id), outcome, &pairs_by_suit);
+    if let Some(tip_to) = sway_tip(&sway, Some(&realm_id), run.nni("realmTipsThisFloor")) {
+        let from = realm_id.clone();
+        realm_id = tip_to.to_string();
+        secondary_id = None;
+        tips += 1.0;
+        reactions += 1.0;
+        sway = json!({});
+        events.push(json!({
+            "key": event_key(run, level, turns, "tip"), "kind": "reaction", "tileIds": tile_ids,
+            "reaction": realm_reaction_name(&from, tip_to), "from": from, "to": tip_to, "cause": "sway", "gold": 0
+        }));
     }
     let depth = realm_attunement_level(run, Some(&realm_id));
     let reach = severity_reach(&severity) + if severity == "raging" { (nni(depth) / DEPTH_PER_REACH).floor() } else { 0.0 };
 
     // 1b. A miss sheds stacks and charges.
-    resonance = resonance_after_miss(&resonance, &source_tiles);
-    let streak_after = Value::Null; // a miss breaks the streak (`resonanceAfterMiss` gives `streak: null`)
-    for id in &tile_ids {
-        let Some(at) = index_of(id, &tiles) else { continue };
-        if tile_charge(&tiles[at]) == 0.0 {
-            continue;
+    if outcome == Outcome::Miss {
+        resonance = resonance_after_miss(&resonance, &source_tiles);
+        resonance_turn = ResonanceTurn { resonance: resonance.clone(), streak: None, score: 0.0, reaction: None };
+        for id in &tile_ids {
+            let Some(at) = index_of(id, &tiles) else { continue };
+            if tile_charge(&tiles[at]) == 0.0 {
+                continue;
+            }
+            tiles[at].rest.shift_remove("empowered");
+            dirty[at] = true;
         }
-        tiles[at].rest.shift_remove("empowered");
-        dirty[at] = true;
     }
 
-    // 2. The realm answers the miss: frostbite.
-    if !still && (realm_id == "frost" || secondary_id.as_deref() == Some("frost")) {
+    // 2. The realm answers the turn.
+    if outcome == Outcome::Match {
+        let mut matched: Vec<Tile> = Vec::new();
+        let mut seen: Vec<&String> = Vec::new();
+        for id in tile_ids.iter().chain(group_tile_ids.iter()) {
+            if seen.contains(&id) {
+                continue;
+            }
+            seen.push(id);
+            if let Some(t) = source_tiles.iter().find(|t| t.id == *id).or_else(|| index_of(id, &tiles).map(|i| &tiles[i])) {
+                matched.push(t.clone());
+            }
+        }
+        let released = empowered_match_gold(&matched);
+        let harvest: f64 = matched.iter().map(|t| nni_value(t.rest.get("seeded")).min(2.0)).sum();
+        if harvest > 0.0 {
+            gold_delta += harvest;
+            let ids: Vec<String> = matched.iter().filter(|t| t.truthy("seeded")).map(|t| t.id.clone()).collect();
+            events.push(json!({ "key": event_key(run, level, turns, "seed-harvest"), "kind": "harvest", "tileIds": ids, "gold": harvest }));
+        }
+        if matched.iter().any(|t| t.truthy("rime")) {
+            still_turns = still_turns.max(1.0 + focus_of(run, "bone"));
+        }
+        if released > 0.0 {
+            gold_delta += released;
+            let ids: Vec<String> = matched.iter().filter(|t| tile_charge(t) > 0.0).map(|t| t.id.clone()).collect();
+            events.push(json!({ "key": event_key(run, level, turns, "released"), "kind": "released", "tileIds": ids, "gold": released }));
+        }
+        let cast_suit = pairs_by_suit.first().map(|(s, _)| s.clone());
+        let extra = match &cast_suit {
+            Some(s) if Some(suit_realm(s)) == Some(realm_id.as_str()) || Some(suit_realm(s)) == secondary_id.as_deref() => {
+                (nni(realm_attunement_level(run, Some(suit_realm(s)))) / DEPTH_PER_RESONANCE).floor()
+            }
+            _ => 0.0,
+        };
+        resonance_turn = resonance_after_match(
+            &resonance,
+            run_element_streak(run).as_ref(),
+            &pairs_by_suit,
+            &matched,
+            extra,
+            realm_attunement_level(run, Some("storm")),
+        );
+        resonance = resonance_turn.resonance.clone();
+        score_delta += resonance_turn.score;
+        if resonance_turn.reaction.as_ref().is_some_and(|r| r.definition.kind == "freezeover") {
+            still = true;
+        }
+        if source_tiles.iter().any(|t| t.has("fuse")) {
+            doused += 1.0;
+            gold_delta += DOUSE_GOLD;
+            events.push(json!({ "key": event_key(run, level, turns, "doused"), "kind": "doused", "tileIds": tile_ids, "gold": DOUSE_GOLD }));
+        }
+        let mut cut: Vec<String> = Vec::new();
+        let mut cut_gold = 0.0;
+        let mut thawed: Vec<String> = Vec::new();
+        for id in &tile_ids {
+            let Some(at) = index_of(id, &tiles) else { continue };
+            for near in orthogonal_neighbour_indices(at, columns, tiles.len()) {
+                let tile = &tiles[near];
+                if tile.state != "hidden" {
+                    continue;
+                }
+                if tile.rest.get("vined") == Some(&Value::Bool(true)) {
+                    let id = tile.id.clone();
+                    cut_gold += if tile.rest.get("bloom") == Some(&Value::Bool(true)) { BLOOM_CUT_GOLD } else { VINE_CUT_GOLD };
+                    tiles[near].rest.shift_remove("vined");
+                    tiles[near].rest.shift_remove("bloom");
+                    dirty[near] = true;
+                    cut.push(id);
+                } else if nni_value(tile.rest.get("frost")) > 0.0 {
+                    let id = tile.id.clone();
+                    tiles[near].rest.shift_remove("frost");
+                    dirty[near] = true;
+                    thawed.push(id);
+                }
+            }
+        }
+        if !cut.is_empty() {
+            vines_cut += cut.len() as f64;
+            gold_delta += cut_gold;
+            events.push(json!({ "key": event_key(run, level, turns, "harvest"), "kind": "harvest", "tileIds": cut, "gold": cut_gold }));
+        }
+        if !thawed.is_empty() {
+            events.push(json!({ "key": event_key(run, level, turns, "shatter"), "kind": "thaw", "tileIds": thawed }));
+        }
+    } else if !still && (realm_id == "frost" || secondary_id.as_deref() == Some("frost")) {
         let turns_frozen = if severity == "raging" { FROSTBITE_TURNS_RAGING } else { FROSTBITE_TURNS };
         let mut froze: Vec<String> = Vec::new();
         for id in &tile_ids {
@@ -882,16 +936,14 @@ pub fn resolve_realm_turn(input: RealmTurnInput) -> Result<RealmTurnResult, Stri
         }
     }
     let mut backlashes = 0.0;
-    if !still {
+    if outcome == Outcome::Miss && !still {
         for answering in [Some(realm_id.clone()), secondary_id.clone()].into_iter().flatten() {
             if answering == "frost" || !realm_backlash_runs(&severity, realm_attunement_level(run, Some(&answering))) {
                 continue;
             }
             let kind = if answering == realm_id { "backlash".to_string() } else { format!("backlash:{answering}") };
             let mut rng = rng_for(&kind, run, level, turns);
-            if let Some((kind, ids)) =
-                resolve_realm_backlash(&answering, &mut tiles, &mut dirty, board_columns(&board), &pinned, &tile_ids, &mut rng, &mut alchemy)
-            {
+            if let Some((kind, ids)) = resolve_realm_backlash(&answering, &mut tiles, &mut dirty, columns, &pinned, &tile_ids, &mut rng, &mut alchemy) {
                 backlashes += 1.0;
                 for id in &ids {
                     touched_this_turn.push(id.clone());
@@ -901,7 +953,184 @@ pub fn resolve_realm_turn(input: RealmTurnInput) -> Result<RealmTurnResult, Stri
         }
     }
 
-    // A reaction can remove rime after the ordinary cast; weather reads the anchors as they are now.
+    let mut lit_tile_ids: Vec<String> = Vec::new();
+    // 2b. The matched group casts its element (`element-group-rules.ts`).
+    if outcome == Outcome::Match && !group_tile_ids.is_empty() {
+        let cast_suit = pairs_by_suit.first().map(|(s, _)| s.clone());
+        let tier = cast_suit.as_deref().map_or(0.0, |s| resonance_tier(resonance_of(&resonance, s)) + focus_of(run, s));
+        let cast_group: Vec<String> = group_tile_ids
+            .iter()
+            .filter(|id| index_of(id, &tiles).and_then(|i| tiles[i].suit()).map(str::to_string) == cast_suit)
+            .cloned()
+            .collect();
+        let field = cast_suit.as_deref().map(|s| {
+            cast_elemental_ground(&mut tiles, &mut dirty, columns, &ground, &cast_group, &tile_ids, s, &realm_id, secondary_id.as_deref(), &mut alchemy)
+        });
+        if let Some(f) = &field {
+            ground = f.ground.clone();
+            gold_delta += f.gold;
+            score_delta += f.score;
+            still_turns = still_turns.max(f.still_turns);
+            if f.still_turns > 0.0 {
+                still = true;
+            }
+            if f.resonance_gain > 0.0 {
+                let mut next = resonance.as_object().cloned().unwrap_or_default();
+                for suit in &f.reaction_elements {
+                    let have = resonance_of(&Value::Object(next.clone()), suit);
+                    next.insert(suit.clone(), json!(have + f.resonance_gain));
+                }
+                resonance = Value::Object(next);
+            }
+            lit_tile_ids.extend(f.lit_tile_ids.iter().cloned());
+            touched_this_turn.extend(f.touched_tile_ids.iter().cloned());
+            pinned = pinned_tile_ids.clone();
+            pinned.extend(ground_anchored_tile_ids(&tiles, &ground));
+        }
+        let mut cast_pinned: Vec<String> = pinned_tile_ids.clone();
+        cast_pinned.extend(recipe_guard.iter().cloned());
+        let quench = field.as_ref().is_some_and(|f| f.quench_fire)
+            || resonance_turn.reaction.as_ref().is_some_and(|r| r.definition.kind == "steam" || r.definition.kind == "melt");
+        let anchored = pinned.clone();
+        let cast = cast_element(
+            &mut tiles,
+            &mut dirty,
+            &mut alchemy,
+            CastInput {
+                columns,
+                group_tile_ids: &cast_group,
+                realm_id: Some(&realm_id),
+                secondary_id: secondary_id.as_deref(),
+                pinned: &cast_pinned,
+                anchored: &anchored,
+                tier,
+                combo: run.stats.get("currentStreak").and_then(Value::as_f64).unwrap_or(0.0),
+                quench_fire: quench,
+                multiplier: chain_mult(run_chain_tier(run)),
+            },
+        );
+        if let Some(mut cast) = cast {
+            let forged = apply_forged_cast(&mut tiles, &mut dirty, &cast.touched_tile_ids, &cast.suit, focus_of(run, &cast.suit));
+            lit_tile_ids.extend(forged.lit.iter().cloned());
+            alchemy.empowered.extend(forged.charged.iter().cloned());
+            for contact in cast.contacts.iter_mut() {
+                if contact.get("tileId").and_then(Value::as_str).is_some_and(|id| forged.charged.iter().any(|c| c == id)) {
+                    contact["outcome"] = json!("charged");
+                }
+            }
+            let focus_calm = if cast.suit == "bone" { focus_of(run, "bone") } else { 0.0 };
+            if focus_calm > 0.0 {
+                still_turns = still_turns.max(focus_calm);
+                still = true;
+            }
+            let forge_detail = [
+                if focus_calm > 0.0 { format!("{} calm turns banked by Frost focus", js_num(focus_calm)) } else { String::new() },
+                if !forged.charged.is_empty() { format!("{} fires converted to charge", forged.charged.len()) } else { String::new() },
+                if !forged.lit.is_empty() { format!("{} faces revealed by the current", forged.lit.len()) } else { String::new() },
+                if !forged.bloomed.is_empty() { format!("{} seeds ripened", forged.bloomed.len()) } else { String::new() },
+            ]
+            .into_iter()
+            .filter(|s| !s.is_empty())
+            .collect::<Vec<_>>()
+            .join(" · ");
+            if !forge_detail.is_empty() {
+                cast.summary += &format!(" · Focus: {forge_detail}");
+            }
+            pinned = pinned_tile_ids.clone();
+            pinned.extend(ground_anchored_tile_ids(&tiles, &ground));
+            let key = event_key(run, level, turns, cast.kind);
+            let reactions_list: Vec<Value> = match field.as_ref().and_then(|f| f.reaction_impact.clone()) {
+                Some(mut impact) => {
+                    impact["eventKey"] = json!(format!("{key}:ground"));
+                    vec![impact]
+                }
+                None => vec![],
+            };
+            let detail = [field.as_ref().map(|f| f.detail.clone()).unwrap_or_default(), forge_detail.clone()]
+                .into_iter()
+                .filter(|s| !s.is_empty())
+                .collect::<Vec<_>>()
+                .join(" · ");
+            cast_impact = Some(json!({
+                "key": key, "suit": cast.suit, "sourceCells": cast.source_cells, "contacts": cast.contacts,
+                "multiplier": cast.multiplier, "power": cast.power, "groupPairs": cast.group_pairs,
+                "reactions": reactions_list, "reaction": field.as_ref().and_then(|f| f.reaction.clone()), "detail": detail
+            }));
+            cast_changed = true;
+            casts += 1.0;
+            touched_this_turn.extend(cast.touched_tile_ids.iter().cloned());
+            let mut ids: Vec<String> = Vec::new();
+            for id in cast.group_tile_ids.iter().chain(cast.touched_tile_ids.iter()).chain(field.iter().flat_map(|f| f.touched_tile_ids.iter())) {
+                if !ids.contains(id) {
+                    ids.push(id.clone());
+                }
+            }
+            let mut event = json!({ "key": key, "kind": cast.kind, "tileIds": ids });
+            if let Some(f) = &field {
+                event["ground"] = json!({ "cells": f.cells, "reaction": f.reaction, "detail": format!("{} · {}", cast.summary, f.detail) });
+                event["gold"] = json!(f.gold);
+            }
+            events.push(event);
+        }
+    }
+
+    // 2c. A primed streak meets a different element: the two react.
+    if let Some(pending) = resonance_turn.reaction.clone() {
+        let def = pending.definition;
+        let potency = pending.potency;
+        let group: Vec<usize> = group_tile_ids.iter().filter_map(|id| index_of(id, &tiles)).collect();
+        let nearest = cards_within_reach(&tiles, columns.max(1.0), &group, tiles.len() as f64);
+        let reaction = resolve_element_reaction(def.kind, potency, &mut tiles, &mut dirty, &nearest, Some(&mut alchemy));
+        touched_this_turn.extend(reaction.touched_tile_ids.iter().cloned());
+        if cast_impact.as_ref().is_some_and(js_truthy) {
+            let detail = format!("Amplified {} ×{}: {}", def.name, js_num(potency), element_reaction_summary(def.kind, potency));
+            let mut ci = cast_impact.clone().unwrap();
+            let mut list = ci.get("reactions").and_then(Value::as_array).cloned().unwrap_or_default();
+            list.push(json!({
+                "eventKey": event_key(run, level, turns, def.kind), "kind": def.kind, "scope": "streak", "potency": potency,
+                "sourceCells": group, "changes": reaction.changes, "gold": reaction.gold, "score": reaction.score,
+                "stillTurns": reaction.still_turns, "resonanceGain": reaction.resonance_gain
+            }));
+            ci["reaction"] = json!(def.name);
+            ci["reactions"] = json!(list);
+            let old_detail = ci.get("detail").map(js_template).unwrap_or_else(|| "undefined".into());
+            ci["detail"] = json!(format!("{old_detail} · {detail}"));
+            let key = ci.get("key").cloned();
+            cast_impact = Some(ci);
+            cast_changed = true;
+            if let Some(ev) = events.iter_mut().find(|e| e.get("key") == key.as_ref() && key.is_some()) {
+                if ev.get("ground").is_some_and(js_truthy) {
+                    let gd = ev["ground"].get("detail").map(js_template).unwrap_or_else(|| "undefined".into());
+                    ev["ground"]["detail"] = json!(format!("{gd} · {detail}"));
+                }
+            }
+        }
+        element_reactions += 1.0;
+        gold_delta += reaction.gold;
+        score_delta += reaction.score;
+        lit_tile_ids.extend(reaction.lit_tile_ids.iter().cloned());
+        still_turns = still_turns.max(reaction.still_turns);
+        if reaction.resonance_gain > 0.0 {
+            let mut next = resonance.as_object().cloned().unwrap_or_default();
+            for suit in def.elements {
+                let have = resonance_of(&Value::Object(next.clone()), suit);
+                next.insert(suit.to_string(), json!(have + reaction.resonance_gain));
+            }
+            resonance = Value::Object(next);
+        }
+        let mut ids = tile_ids.clone();
+        ids.extend(reaction.touched_tile_ids.iter().cloned());
+        let mut event = json!({
+            "key": event_key(run, level, turns, def.kind), "kind": def.kind, "tileIds": ids, "reaction": def.name,
+            "potency": reaction.potency, "from": suit_realm(&pending.spent.suit)
+        });
+        if reaction.gold > 0.0 {
+            event["gold"] = json!(reaction.gold);
+        }
+        events.push(event);
+    }
+
+    // A reaction can remove rime after the cast; weather reads the anchors as they are now.
     let mut weather_pinned: Vec<String> = pinned_tile_ids.clone();
     weather_pinned.extend(ground_anchored_tile_ids(&tiles, &ground));
 
@@ -943,7 +1172,6 @@ pub fn resolve_realm_turn(input: RealmTurnInput) -> Result<RealmTurnResult, Stri
         gold_delta -= burnt_out.len() as f64 * BURNOUT_GOLD;
         let mut spread_rng = rng_for("spread", run, level, turns);
         let mut spread: Vec<String> = Vec::new();
-        let columns = board_columns(&board);
         if has_fold(&board) {
             return Err("board.fold".into());
         }
@@ -979,7 +1207,6 @@ pub fn resolve_realm_turn(input: RealmTurnInput) -> Result<RealmTurnResult, Stri
     // 4. The weather.
     let mut weather = 0.0;
     let mut peaks = 0.0;
-    let mut lit_tile_ids: Vec<String> = Vec::new();
     if !still && is_realm_weather_turn(&realm_id, &severity, turns) {
         if has_fold(&board) {
             return Err("board.fold".into());
@@ -993,7 +1220,7 @@ pub fn resolve_realm_turn(input: RealmTurnInput) -> Result<RealmTurnResult, Stri
             + if severity == "raging" { (nni(realm_attunement_level(run, Some(&weather_realm))) / DEPTH_PER_REACH).floor() } else { 0.0 };
         let peak = (count + 1.0) % REALM_PEAK_EVERY == 0.0;
         let mut rng = rng_for(&weather_realm, run, level, turns);
-        let ctx = WeatherCtx { columns: board_columns(&board), pinned: &weather_pinned };
+        let ctx = WeatherCtx { columns, pinned: &weather_pinned };
         let (touched, kind, lit) =
             strike_weather(&weather_realm, peak, &mut tiles, &mut dirty, &ctx, &mut rng, &mut alchemy, run, level, count, weather_reach);
         lit_tile_ids.extend(lit);
@@ -1017,17 +1244,12 @@ pub fn resolve_realm_turn(input: RealmTurnInput) -> Result<RealmTurnResult, Stri
     let mut hold_pins: Vec<String> = pinned_tile_ids.clone();
     hold_pins.extend(recipe_guard.iter().cloned());
     hold_pins.extend(tiles.iter().filter(|t| t.truthy("rime")).map(|t| t.id.clone()));
-    let columns = board_columns(&board);
     let hold_policy = reconcile_realm_holds_tracked(&mut tiles, &mut dirty, columns, Some(&board.tiles), &hold_pins);
     let stuck = release_realm_holds_if_stuck(&mut tiles, &mut dirty);
     let freed = uniq(hold_policy.freed.iter().cloned().chain(stuck));
-    frozen = tiles
+    let frozen = tiles
         .iter()
-        .filter(|t| {
-            t.state == "hidden"
-                && frost_positive(t)
-                && board.tiles.iter().find(|o| o.id == t.id).map_or(true, |o| !frost_positive(o))
-        })
+        .filter(|t| t.state == "hidden" && frost_positive(t) && board.tiles.iter().find(|o| o.id == t.id).map_or(true, |o| !frost_positive(o)))
         .count() as f64;
     let mut index = events.len();
     while index > 0 {
@@ -1041,11 +1263,7 @@ pub fn resolve_realm_turn(input: RealmTurnInput) -> Result<RealmTurnResult, Stri
         ids.extend(hold_policy.added.iter().cloned());
         let ids: Vec<String> = uniq(ids)
             .into_iter()
-            .filter(|id| {
-                tiles.iter().find(|t| t.id == *id).is_some_and(|t| {
-                    t.state == "hidden" && if frost_event { frost_positive(t) } else { vined(t) }
-                })
-            })
+            .filter(|id| tiles.iter().find(|t| t.id == *id).is_some_and(|t| t.state == "hidden" && if frost_event { frost_positive(t) } else { vined(t) }))
             .collect();
         if !ids.is_empty() {
             events[index]["tileIds"] = json!(ids);
@@ -1058,6 +1276,17 @@ pub fn resolve_realm_turn(input: RealmTurnInput) -> Result<RealmTurnResult, Stri
     }
 
     let changed = dirty.iter().any(|d| *d);
+    if cast_changed && cast_impact.as_ref().is_some_and(js_truthy) {
+        let finished = finish_element_cast(cast_impact.as_ref().unwrap(), &tiles);
+        let key = finished.get("key").cloned();
+        let detail = finished.get("detail").cloned().unwrap_or(Value::Null);
+        if let Some(ev) = events.iter_mut().find(|e| key.is_some() && e.get("key") == key.as_ref()) {
+            if ev.get("ground").is_some_and(js_truthy) {
+                ev["ground"]["detail"] = detail;
+            }
+        }
+        cast_impact = Some(finished);
+    }
     let ground_differs = ground.iter().enumerate().any(|(i, cell)| {
         let old = board.rest.get("elementalGround").and_then(|g| g.get(i)).filter(|v| !v.is_null());
         match (cell, old) {
@@ -1067,13 +1296,20 @@ pub fn resolve_realm_turn(input: RealmTurnInput) -> Result<RealmTurnResult, Stri
         }
     });
     let mut out_board = board.clone();
-    if changed || ground_differs {
+    if changed || cast_changed || ground_differs {
         out_board.tiles = tiles;
         out_board.rest.insert(
             "elementalGround".into(),
             Value::Array(ground.iter().map(|g| g.clone().map(Value::String).unwrap_or(Value::Null)).collect()),
         );
-        // `elementCast: castImpact`, unchanged on a miss: an absent field stays absent.
+        match &cast_impact {
+            Some(ci) => {
+                out_board.rest.insert("elementCast".into(), ci.clone());
+            }
+            None => {
+                out_board.rest.shift_remove("elementCast");
+            }
+        }
     }
     Ok(RealmTurnResult {
         board: out_board,
@@ -1084,23 +1320,65 @@ pub fn resolve_realm_turn(input: RealmTurnInput) -> Result<RealmTurnResult, Stri
         weather,
         peaks,
         secondary_id,
-        reactions: 0.0,
-        doused: 0.0,
+        reactions,
+        doused,
         burnouts,
-        vines_cut: 0.0,
+        vines_cut,
         frozen,
         backlashes,
         sway,
-        tips: 0.0,
-        casts: 0.0,
+        tips,
+        casts,
         empowered: alchemy.empowered.len() as f64,
         neutralized: alchemy.neutralized.len() as f64,
         resonance,
-        streak: streak_after,
-        score_delta: 0.0,
-        element_reactions: 0.0,
+        streak: Streak::to_value(&resonance_turn.streak),
+        score_delta,
+        element_reactions,
         still_turns,
     })
+}
+
+/// A value as a JS template literal prints it (strings bare).
+fn js_template(v: &Value) -> String {
+    match v {
+        Value::String(s) => s.clone(),
+        Value::Number(n) => js_num(n.as_f64().unwrap_or(0.0)),
+        Value::Null => "null".into(),
+        Value::Bool(b) => b.to_string(),
+        _ => "[object Object]".into(),
+    }
+}
+
+/// `realmReactionName` (`realm-omen-rules.ts`, English).
+fn realm_reaction_name(from: &str, to: &str) -> &'static str {
+    match (from, to) {
+        ("frost", "frost") => "Deep Freeze",
+        ("frost", "ember") => "Thaw",
+        ("frost", "tide") => "Meltwater",
+        ("frost", "storm") => "Hailstorm",
+        ("frost", _) => "First Spring",
+        ("ember", "frost") => "Quench",
+        ("ember", "ember") => "Flare",
+        ("ember", "tide") => "Steam",
+        ("ember", "storm") => "Firestorm",
+        ("ember", _) => "Ashbloom",
+        ("tide", "frost") => "Freeze-over",
+        ("tide", "ember") => "Boil",
+        ("tide", "tide") => "Surge",
+        ("tide", "storm") => "Downpour",
+        ("tide", _) => "Mire",
+        ("storm", "frost") => "Whiteout",
+        ("storm", "ember") => "Kindled Sky",
+        ("storm", "tide") => "Deluge",
+        ("storm", "storm") => "Squall",
+        ("storm", _) => "Thornstorm",
+        (_, "frost") => "Frostbloom",
+        (_, "ember") => "Wildfire",
+        (_, "tide") => "Flood",
+        (_, "storm") => "Green Lightning",
+        _ => "Overrun",
+    }
 }
 
 fn add(run: &RunState, key: &str, delta: f64) -> Value {

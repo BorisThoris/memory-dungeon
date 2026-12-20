@@ -745,10 +745,33 @@ fn gilded_chain_gold(run: &RunState) -> f64 {
 }
 
 /// `applyMissBudget`, with no pool relic and no waiver relic (refused before).
+/// `mendThreadLife` (`relic-pool-risk.ts`) with the miss bank's `lifeBank`: the life a Mend Thread match armed goes back
+/// in the bank this turn, never past the cap.
+fn mend_thread_life(mut run: RunState) -> RunState {
+    let scratch = pool_scratch(&run, "mend_thread");
+    if scratch.get("armed") != Some(&Value::Bool(true)) {
+        return run;
+    }
+    let misses = nni_value(scratch.get("count"));
+    set_pool_scratch(&mut run, "mend_thread", json!({ "count": misses }));
+    let Some(bank) = read_miss_bank(&run) else { return run };
+    let left = sum_misses(&crate::miss_bank::normalize_miss_bank(&bank));
+    let cap = miss_bank_cap_plain(&run);
+    if left >= cap {
+        return run;
+    }
+    let level = nni(run.board.as_ref().map_or(1.0, |b| b.level)).max(1.0);
+    run.set("missBank", miss_bank_value(&grant_misses(&bank, level, 1.0, cap)));
+    record_relic_trigger(&mut run, trigger("mend_thread", "life", 1.0, None));
+    count_relic_use(&mut run, "mend_thread");
+    run
+}
+
 pub(crate) fn apply_miss_budget(before: &RunState, turned: RunState) -> Result<RunState, String> {
     if read_miss_bank(&turned).is_none() {
         return Ok(turned);
     }
+    let turned = mend_thread_life(turned);
     let missed_turn = stat(&turned, "mismatches") > stat(before, "mismatches");
     let rank = relic_rank(&turned, "long_look");
     let mut after = if missed_turn { apply_long_look_miss(before, turned, rank) } else { turned };
