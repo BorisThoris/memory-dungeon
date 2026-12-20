@@ -2643,8 +2643,8 @@
     {
       "path": "docs/rust-rewrite/STATUS.md",
       "category": "documentation",
-      "bytes": 7290,
-      "sha256": "eddf886b76f70bd3d94de92585c10d04e3a13b8216bd320fb9de6c0edab5dcab"
+      "bytes": 8604,
+      "sha256": "84f5ab73fe0b340703bb417f4bf4ceafda492db2d82e5a96133f5e72623c59c3"
     },
     {
       "path": "docs/STEAM_CLOUD_SETUP.md",
@@ -5475,8 +5475,8 @@
     {
       "path": "rust/md-core/src/lib.rs",
       "category": "other",
-      "bytes": 6186,
-      "sha256": "b845c5da6fb9480dfc3e81270c23374a142d2dc548a9ace7393493031efa9e14"
+      "bytes": 7118,
+      "sha256": "dea717cae84c761fe539557cb52aa31e44972d4e1b17fa4f1d5f1859f66afac5"
     },
     {
       "path": "rust/md-core/src/mask_rules.rs",
@@ -5493,8 +5493,8 @@
     {
       "path": "rust/md-core/src/match_resolution.rs",
       "category": "other",
-      "bytes": 23197,
-      "sha256": "b52b46873f6a5b6fece0b2f635d1268fffa2cf8ba0dc6bc6e6aaefcfceffd949"
+      "bytes": 27006,
+      "sha256": "d449a555c531b1a239b9d90ab7143bc13462c7c1e3c0810e51382a12e8607dc4"
     },
     {
       "path": "rust/md-core/src/match_rule_rules.rs",
@@ -5595,8 +5595,8 @@
     {
       "path": "rust/md-core/src/resolve.rs",
       "category": "other",
-      "bytes": 51120,
-      "sha256": "93eeae7c53530c33cdf46b5a285cbf4eec1d6be4a02fe4d4216114df2113c294"
+      "bytes": 51992,
+      "sha256": "cfd39c7bc2d48e8cd54043cd5d44f04b6f4bb55705a318116472521aa66a2e1d"
     },
     {
       "path": "rust/md-core/src/rng.rs",
@@ -5757,8 +5757,8 @@
     {
       "path": "rust/md-parity/src/main.rs",
       "category": "other",
-      "bytes": 19277,
-      "sha256": "ab84ad5d56284bd765527cbfbe8866df2276087a72a4e731c13595362d67338d"
+      "bytes": 19947,
+      "sha256": "10dce75754a4122cb61ed6b47762c8f46499b63c201082228a93134ec6cbb1c3"
     },
     {
       "path": "rust/parity/gen-stop-shelf.mts",

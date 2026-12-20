@@ -160,11 +160,23 @@ impl From<String> for Refusal {
     }
 }
 
+/// The rules versions md-core plays: 127, which the game ships, and the older versions the test-hall rooms are pinned
+/// to (the owner's call, 2026-12-20: port the old rules, leave the rooms). A version joins once the parity corpus plays
+/// at least one of its actions through md-core and none differs (`PARITY_ANY_RULES=1` measures one outside the list).
+/// The corpus proves the branches its rooms reach; an old branch no room reaches stays unchecked.
+pub const SUPPORTED_RULES: &[u32] = &[51, 66, 84, 92, 103, 106, 107, 109, 110, 111, 112, 114, 115, 117, 118, 119, 120, 123, 124, 126, 127];
+
 /// Plays one action on the run.
 pub fn apply(run: &RunState, action: &Action) -> Step {
-    if run.rules() != 127 {
+    if !SUPPORTED_RULES.contains(&run.rules()) {
         return Err(Refusal::Unsupported(format!("rules_version.{}", run.rules())));
     }
+    apply_any_rules(run, action)
+}
+
+/// `apply` without the rules-version gate, for the parity harness to measure a version before it joins
+/// `SUPPORTED_RULES`. Not for play: a version outside the list may read a branch md-core has not ported.
+pub fn apply_any_rules(run: &RunState, action: &Action) -> Step {
     match action {
         Action::Study => study::finish_memorize_phase(run),
         Action::Flip { tile_id } => flip::flip_tile(run, tile_id),

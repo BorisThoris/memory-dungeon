@@ -153,7 +153,8 @@ fn step(before: &Value, action: &Value, after: &Value) -> Verdict {
         Ok(Action::Other) | Err(_) => return Verdict::Unsupported(format!("action.{}", action_kind(action))),
         Ok(parsed) => parsed,
     };
-    match apply(&run, &parsed) {
+    let played = if std::env::var_os("PARITY_ANY_RULES").is_some() { md_core::apply_any_rules(&run, &parsed) } else { apply(&run, &parsed) };
+    match played {
         Err(Refusal::Unsupported(feature)) => Verdict::Unsupported(feature),
         Ok(next) => {
             let got = serde_json::to_value(&next).expect("serializes");
@@ -254,6 +255,8 @@ struct Report {
     resolve_unsupported: BTreeMap<String, u64>,
     /// Matched resolves by what the turn was: a match, a miss, a match that cleared the floor.
     resolve_outcomes: BTreeMap<String, u64>,
+    /// Step-wise, by corpus and rules version.
+    by_rules: BTreeMap<String, Tally>,
 }
 
 fn main() {
@@ -287,6 +290,8 @@ fn main() {
             let name = action_kind(action);
             report.by_kind.entry(kind.clone()).or_default().add(&verdict);
             report.by_action.entry(name.clone()).or_default().add(&verdict);
+            let rules = before.get("runRulesVersion").and_then(Value::as_f64).unwrap_or(0.0);
+            report.by_rules.entry(format!("{kind} {rules:03}")).or_default().add(&verdict);
             match &verdict {
                 Verdict::Unsupported(feature) => {
                     *report.unsupported.entry(feature.clone()).or_default() += 1;
@@ -418,6 +423,11 @@ fn render(report: &Report) -> String {
         all.unsupported += tally.unsupported;
     }
     s.push_str(&all.row("**all**"));
+    s.push_str("\n\n## Step-wise, by rules version\n\n| Corpus, rules | Actions | Matched | Differed | Unsupported |\n|---|---|---|---|---|\n");
+    for (key, tally) in &report.by_rules {
+        s.push_str(&tally.row(&format!("`{key}`")));
+        s.push('\n');
+    }
     s.push_str("\n\n## Step-wise, by action\n\n| Action | Actions | Matched | Differed | Unsupported |\n|---|---|---|---|---|\n");
     let mut actions: Vec<_> = report.by_action.iter().collect();
     actions.sort_by(|a, b| b.1.total.cmp(&a.1.total).then(a.0.cmp(b.0)));

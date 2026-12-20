@@ -664,7 +664,24 @@ fn relic_lives_held(run: &RunState, id: &str) -> f64 {
 }
 
 /// `relicMissWaiver` at rules 127 (relics decide, the streak rules): the run a relic forgave, or none.
+/// `frenzyDialLivesLeft` (`relic-decide-rules.ts`): from rules 112 the lives held; before, the Flurry's grabs bank them.
+fn frenzy_dial_lives_left(run: &RunState) -> f64 {
+    let rules = run.run_rules_version;
+    if rules < 109.0 || !run.has_relic("frenzy_dial") {
+        return 0.0;
+    }
+    if rules >= 112.0 {
+        return relic_lives_held(run, "frenzy_dial");
+    }
+    let (per_life, max_lives): (f64, f64) = if rules >= 110.0 { (1.0, 3.0) } else { (2.0, 2.0) };
+    (max_lives.min((run.nni("flurryGrabsThisFloor") / per_life).floor()) - relic_uses_this_floor(run, "frenzy_dial")).max(0.0)
+}
+
 fn relic_miss_waiver(before: &RunState, after: &RunState) -> Option<RunState> {
+    // `relicsDecide`: the waivers are rules 109's.
+    if after.run_rules_version < 109.0 {
+        return None;
+    }
     let flipped: Vec<String> = before.board.as_ref().map(|b| b.flipped_tile_ids.clone()).unwrap_or_default();
     let waive = |id: &str| {
         let mut next = after.clone();
@@ -684,17 +701,21 @@ fn relic_miss_waiver(before: &RunState, after: &RunState) -> Option<RunState> {
         .board
         .as_ref()
         .is_some_and(|b| b.tiles.iter().any(|t| flipped.contains(&t.id) && t.suit() == Some("tide")));
-    // `tideHeartFreeMisses`: one from rules 112.
-    if after.has_relic("tide_heart") && relic_uses_this_floor(after, "tide_heart") < 1.0 && turned_tide {
+    // `tideHeartFreeMisses`: two, one from rules 112.
+    let tide_free = if after.run_rules_version >= 112.0 { 1.0 } else { 2.0 };
+    if after.has_relic("tide_heart") && relic_uses_this_floor(after, "tide_heart") < tide_free && turned_tide {
         return Some(waive("tide_heart"));
     }
     if after.has_relic("moss_heart") && relic_lives_held(after, "moss_heart") > 0.0 {
         return Some(spend_held("moss_heart"));
     }
-    if after.has_relic("frenzy_dial") && relic_lives_held(after, "frenzy_dial") > 0.0 {
+    if after.run_rules_version >= 112.0 && after.has_relic("frenzy_dial") && relic_lives_held(after, "frenzy_dial") > 0.0 {
         return Some(spend_held("frenzy_dial"));
     }
-    // `frenzyDialLivesLeft` from rules 112 is the lives held: answered above. The Gambler's Purse is refused before.
+    if frenzy_dial_lives_left(after) > 0.0 {
+        return Some(waive("frenzy_dial"));
+    }
+    // The Gambler's Purse is refused before.
     if after.has_relic("second_wind") && relic_uses_this_floor(after, "second_wind") < 1.0 {
         return Some(waive("second_wind"));
     }

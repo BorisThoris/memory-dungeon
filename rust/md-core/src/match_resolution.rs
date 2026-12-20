@@ -44,12 +44,15 @@ const TALLOW_CANDLE_MATCHES: f64 = 4.0;
 const TALLOW_CANDLE_MATCHES_FROM_112: f64 = 3.0;
 const TIDE_HEART_PAIRS_SHOWN: f64 = 1.0;
 const HEAVY_MATCH_SCORE: f64 = 35.0;
+const CINDER_HEART_MAX_LIT: f64 = 3.0;
+const BONE_HEART_SHOWN: f64 = 1.0;
+const MOSS_HEART_LIVES: f64 = 2.0;
 
 fn trait_of(tile: &Tile) -> Option<&str> {
     tile.rest.get("tileTraitKind").and_then(Value::as_str)
 }
 
-fn check_match_supported(run: &RunState, board: &Board, first: &Tile) -> Result<(), String> {
+fn check_match_supported(run: &RunState, board: &Board) -> Result<(), String> {
     crate::common::check_no_depth(run)?;
     let ready: Vec<&str> = crate::relic_pool::READY.iter().map(|(id, _)| *id).collect();
     if let Some(id) = run.relics.iter().find(|id| !ready.contains(&id.as_str()) && !MATCH_PORTED_RELICS.contains(&id.as_str())) {
@@ -70,9 +73,6 @@ fn check_match_supported(run: &RunState, board: &Board, first: &Tile) -> Result<
     }
     if board.tiles.iter().any(|t| t.rest.get("turncoat").is_some_and(|v| !v.is_null())) {
         return Err("odd_cards.turncoat".into());
-    }
-    if first.suit() == Some("moss") && run.has_relic("moss_heart") {
-        return Err("relic.moss_heart.match".into());
     }
     for id in ["mend_thread", "kinship_knot"] {
         if run.get("relicPoolFloorState").and_then(|s| s.get(id)).and_then(|s| s.get("armed")) == Some(&Value::Bool(true)) {
@@ -208,9 +208,13 @@ fn apply_tide_heart_match(run: &mut RunState, suit: Option<&str>) {
     record_trigger(run, t, None);
 }
 
-/// `applyRelicMatch` (`relic-match-rules.ts`). The Cinder and Bone Hearts act through the pool from rules 114 (their
-/// reworks are ready); the Moss Heart is refused before the match.
-fn apply_relic_match(before: &RunState, next: &mut RunState, suit: Option<&str>, candle_lit: &[String]) {
+/// `relicPoolReworks`: the Cinder and Bone Hearts act through the pool from rules 114 (their reworks are ready).
+fn pool_reworks(run: &RunState) -> bool {
+    run.run_rules_version >= 114.0
+}
+
+/// `applyRelicMatch` (`relic-match-rules.ts`): the Hearts answer their element's match.
+fn apply_relic_match(before: &RunState, next: &mut RunState, suit: Option<&str>, matched: &[String], candle_lit: &[String]) {
     if before.run_rules_version < RELICS_DECIDE_FROM || next.board.as_ref().map_or(true, is_board_complete) {
         return;
     }
@@ -222,7 +226,77 @@ fn apply_relic_match(before: &RunState, next: &mut RunState, suit: Option<&str>,
         t.insert("tileIds".into(), candle_lit.to_vec().into());
         record_trigger(next, t, None);
     }
+    let board = next.board.clone().unwrap();
+    let turns = next.nni("turnsThisFloor");
+    let lit_now = |run: &RunState| string_array(run.get("lanternLitTileIds"));
+    let light = |run: &mut RunState, id: &str, effect: &str, lit: Vec<String>, fresh: Vec<String>| {
+        let mut all = lit;
+        all.extend(fresh.iter().cloned());
+        run.set("lanternLitTileIds", all.into());
+        let mut t = Map::new();
+        t.insert("id".into(), id.into());
+        t.insert("effect".into(), effect.into());
+        t.insert("amount".into(), json!(fresh.len() as f64));
+        t.insert("tileIds".into(), fresh.into());
+        record_trigger(run, t, None);
+    };
+    if suit == Some("ember") && next.has_relic("cinder_heart") && !pool_reworks(next) {
+        let lit = lit_now(next);
+        // `withLitTurned`: the cards already lit count as face up.
+        let mut turned = board.clone();
+        for tile in turned.tiles.iter_mut() {
+            if lit.contains(&tile.id) && tile.state == "hidden" {
+                tile.state = "flipped".into();
+            }
+        }
+        let fresh = resolve_lantern_light(&turned, matched, turns, next.run_seed, next.run_rules_version, CINDER_HEART_MAX_LIT);
+        if !fresh.is_empty() {
+            light(next, "cinder_heart", "light", lit, fresh);
+        }
+    }
+    if suit == Some("bone") && next.has_relic("bone_heart") && !pool_reworks(next) {
+        let lit = lit_now(next);
+        let mut dark: Vec<String> = board.tiles.iter().filter(|t| t.state == "hidden" && !lit.contains(&t.id)).map(|t| t.id.clone()).collect();
+        let seed = format!(
+            "bone-heart:{}:{}:{}:{}",
+            crate::jsmath::num_to_string(next.run_seed),
+            crate::jsmath::num_to_string(next.run_rules_version),
+            crate::jsmath::num_to_string(board.level),
+            crate::jsmath::num_to_string(turns)
+        );
+        let mut rng = crate::rng::mulberry(crate::rng::hash_string_to_seed(&seed));
+        let mut shown = Vec::new();
+        while (shown.len() as f64) < BONE_HEART_SHOWN && !dark.is_empty() {
+            let at = crate::rng::pick_rng_index(&mut rng, dark.len());
+            shown.push(dark.remove(at));
+        }
+        if !shown.is_empty() {
+            light(next, "bone_heart", "reveal", lit, shown);
+        }
+    }
     apply_tide_heart_match(next, suit);
+    if suit == Some("moss") && next.has_relic("moss_heart") && next.get("missBank").is_some_and(|b| !b.is_null()) && crate::relic_pool::uses_this_floor(next, "moss_heart") < MOSS_HEART_LIVES {
+        let cap = crate::miss_bank::miss_bank_cap_plain(next);
+        let bank = crate::miss_bank::read_miss_bank(next).unwrap_or_default();
+        let left = crate::miss_bank::sum_misses(&crate::miss_bank::normalize_miss_bank(&bank));
+        let mut t = Map::new();
+        t.insert("id".into(), "moss_heart".into());
+        t.insert("effect".into(), "life".into());
+        t.insert("amount".into(), json!(1));
+        if left < cap {
+            let granted = crate::miss_bank::grant_misses(&bank, board.level.max(1.0), 1.0, cap);
+            next.set("missBank", crate::miss_bank::miss_bank_value(&granted));
+            record_trigger(next, t, None);
+            crate::relic_pool::count_use(next, "moss_heart");
+        } else if next.run_rules_version >= RELIC_REWORK_FROM {
+            let mut held = next.get("relicLivesHeldThisFloor").and_then(Value::as_object).cloned().unwrap_or_default();
+            let n = nni_value(held.get("moss_heart")) + 1.0;
+            held.insert("moss_heart".into(), json!(n));
+            next.set("relicLivesHeldThisFloor", Value::Object(held));
+            record_trigger(next, t, None);
+            crate::relic_pool::count_use(next, "moss_heart");
+        }
+    }
 }
 
 /// The Tallow Candle's matches a floor (`relic-streak-rules.ts`, `relic-rework-rules.ts`).
@@ -293,7 +367,7 @@ fn findable_score(kind: Option<&str>) -> f64 {
 
 /// `resolveMatchedPair` for two flips (no third card).
 pub fn resolve_matched_pair(run: &RunState, source_board: &Board, first: &Tile, second: &Tile) -> Result<RunState, String> {
-    check_match_supported(run, source_board, first)?;
+    check_match_supported(run, source_board)?;
     let claim = derive_match_claim_context(first, second);
     if claim.used_wild {
         return Err("wild.match".into());
@@ -466,7 +540,7 @@ pub fn resolve_matched_pair(run: &RunState, source_board: &Board, first: &Tile, 
         next.sticky_block_index = None;
     }
     let candle_lit_ids: Vec<String> = if candle_lit && !run.has_mutator("lantern_light") { lantern_lit.clone() } else { vec![] };
-    apply_relic_match(run, &mut next, first.suit(), &candle_lit_ids);
+    apply_relic_match(run, &mut next, first.suit(), &matched_ids, &candle_lit_ids);
     let clears = is_board_complete(next.board.as_ref().unwrap_or(&spun_board));
     on_pool_match(run, &mut next, &PoolMatch { tiles: [first, second], clears, pop_pairs: chunk.broken_pair_keys.len() as f64 })?;
     let completion = next.board.clone().unwrap_or(spun_board);
