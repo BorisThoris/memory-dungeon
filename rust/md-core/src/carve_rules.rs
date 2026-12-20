@@ -5,7 +5,7 @@
 //! `on_carved_side(index: usize, origins: &[usize], columns: usize, direction: &str) -> bool` [`onCarvedSide`],
 //! `carve_step(index: usize, columns: usize, total: usize, direction: &str) -> Option<usize>` [`carveStep`],
 //! `spend_carve(run: RunState) -> RunState` [`spendCarve`], `spend_carve_on_pop(before: &RunState, after: RunState)
-//! -> RunState` [`spendCarveOnPop`]. Not ported: setting a carve (`canCarve`, `carve`), which reads the verb staircase.
+//! -> RunState` [`spendCarveOnPop`]. `can_carve`, `carve` [`canCarve`, `carve`].
 
 use serde_json::{json, Value};
 
@@ -48,6 +48,38 @@ pub fn carve_step(index: usize, columns: usize, total: usize, direction: &str) -
         "down" => (index + columns < total).then_some(index + columns),
         _ => (index >= columns).then(|| index - columns),
     }
+}
+
+/// `isCarveUnlocked`: rules 79, and the floor the verb staircase names (7 from rules 89, 25 before).
+fn carve_unlocked(run: &RunState) -> bool {
+    let first = if run.run_rules_version >= 89.0 { 7.0 } else { 25.0 };
+    run.run_rules_version >= CARVE_FROM && run.board.as_ref().map_or(0.0, crate::descent_length_rules::content_floor) >= first
+}
+
+/// `canCarve`: between turns, unlocked, two links in the meter, none already set.
+pub fn can_carve(run: &RunState) -> bool {
+    run.status == "playing"
+        && run.board.as_ref().is_some_and(|b| b.flipped_tile_ids.is_empty())
+        && carve_unlocked(run)
+        && live_carve(run).is_none()
+        && crate::state::nni(run.nni("holdLinks")) >= CARVE_LINKS
+}
+
+/// `carve`: two links spent, the direction on the board until a pop uses it. Depth (three links) is refused.
+pub fn carve(run: &RunState, direction: &str) -> Result<RunState, String> {
+    if run.nni("depth") > 0.0 {
+        return Err("depth".into());
+    }
+    if !can_carve(run) || !CARVE_DIRECTIONS.contains(&direction) {
+        return Ok(run.clone());
+    }
+    let mut next = run.clone();
+    let links = crate::state::nni(run.nni("holdLinks"));
+    let carves = run.nni("carvesThisFloor");
+    next.set("carveDirection", json!(direction));
+    next.set("holdLinks", json!(links - CARVE_LINKS));
+    next.set("carvesThisFloor", json!(carves + 1.0));
+    Ok(next)
 }
 
 /// `spendCarve`.

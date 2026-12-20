@@ -52,7 +52,7 @@ fn trait_of(tile: &Tile) -> Option<&str> {
     tile.rest.get("tileTraitKind").and_then(Value::as_str)
 }
 
-fn check_match_supported(run: &RunState, board: &Board) -> Result<(), String> {
+fn check_match_supported(run: &RunState, _board: &Board) -> Result<(), String> {
     crate::common::check_no_depth(run)?;
     let ready: Vec<&str> = crate::relic_pool::READY.iter().map(|(id, _)| *id).collect();
     if let Some(id) = run.relics.iter().find(|id| !ready.contains(&id.as_str()) && !MATCH_PORTED_RELICS.contains(&id.as_str())) {
@@ -70,9 +70,6 @@ fn check_match_supported(run: &RunState, board: &Board) -> Result<(), String> {
     }
     if run.get("comboCashIn") == Some(&Value::Bool(true)) {
         return Err("combo.cash_in".into());
-    }
-    if board.tiles.iter().any(|t| t.rest.get("turncoat").is_some_and(|v| !v.is_null())) {
-        return Err("odd_cards.turncoat".into());
     }
     for id in ["mend_thread", "kinship_knot"] {
         if run.get("relicPoolFloorState").and_then(|s| s.get(id)).and_then(|s| s.get("armed")) == Some(&Value::Bool(true)) {

@@ -43,10 +43,8 @@ const FORGOTTEN_TILE_LEDGER_LIMIT: usize = 16;
 const HOLD_METER_SEGMENTS: f64 = 6.0;
 const REPRISE_FROM: f64 = 83.0;
 const REPRISE_MEMORY: usize = 5;
-const SLEEPER_RULES_FROM: f64 = 84.0;
 const KEEPER_RULES_FROM: f64 = 81.0;
 const CARTOGRAPHER_RULES_FROM: f64 = 82.0;
-const SPIRAL_RULES_FROM: f64 = 85.0;
 
 fn rules(run: &RunState) -> f64 {
     run.run_rules_version
@@ -351,10 +349,6 @@ fn resolve_miss_turn(run: &RunState, board: &Board, tile_ids: &[String], source:
     missed.timer_state = clear_resolve_state(run);
     // `resolveColossusTurn` and `resolveOddCardTurn`: a no-op on a board without them.
     colossus_miss_turn(&mut missed, turns_after)?;
-    let b = missed.board.as_ref().unwrap();
-    if b.tiles.iter().any(|t| t.rest.get("turncoat").is_some_and(|v| !v.is_null())) {
-        return unsupported("odd_cards.turncoat");
-    }
     odd_card_turn(&mut missed, turns_after);
     Ok(missed)
 }
@@ -445,7 +439,8 @@ const HOURGLASS_SCORE: f64 = 60.0;
 /// `resolveOddCardTurn` and `applyOddCardTurnToRun` with no Turncoat on the board (refused before): the Hourglasses run.
 pub(crate) fn odd_card_turn(run: &mut RunState, turns_after: f64) {
     let board = run.board.as_mut().unwrap();
-    if !board.tiles.iter().any(|t| t.rest.get("hourglass").is_some_and(|v| !v.is_null())) {
+    let present = |t: &Tile, key: &str| t.rest.get(key).is_some_and(|v| !v.is_null());
+    if !board.tiles.iter().any(|t| present(t, "hourglass") || present(t, "turncoat")) {
         return;
     }
     let (mut caught, mut spent) = (0.0, 0.0);
@@ -470,9 +465,46 @@ pub(crate) fn odd_card_turn(run: &mut RunState, turns_after: f64) {
             tile.rest.insert("hourglass".into(), json!(sand - 1.0));
         }
     }
+    // Every Turncoat keeps its promise first; the next promises are then read off the turned board. One the realm has
+    // hold of (burning, frozen, snowed over, bound) does not turn.
+    let truthy = |t: &Tile, key: &str| t.rest.get(key).is_some_and(crate::state::js_truthy);
+    let held: Vec<String> = board
+        .tiles
+        .iter()
+        .filter(|t| present(t, "turncoat") && ["frost", "fuse", "vined", "snowed"].iter().any(|k| truthy(t, k)))
+        .map(|t| t.pair_key.clone())
+        .collect();
+    let mut turned_pairs: Vec<String> = Vec::new();
+    for tile in board.tiles.iter_mut() {
+        if !present(tile, "turncoat") {
+            continue;
+        }
+        if tile.state == "matched" || tile.state == "removed" {
+            tile.rest.shift_remove("turncoat");
+            tile.rest.shift_remove("turncoatDealt");
+            continue;
+        }
+        if held.contains(&tile.pair_key) {
+            continue;
+        }
+        let promised = tile.rest.get("turncoat").cloned().unwrap_or(Value::Null);
+        if tile.rest.get("suit") != Some(&promised) && !turned_pairs.contains(&tile.pair_key) {
+            turned_pairs.push(tile.pair_key.clone());
+        }
+        tile.rest.insert("suit".into(), promised);
+    }
+    let snapshot = board.tiles.clone();
+    for tile in board.tiles.iter_mut() {
+        if !present(tile, "turncoat") {
+            continue;
+        }
+        if let Some(suit) = tile.suit().map(str::to_string) {
+            tile.rest.insert("turncoat".into(), json!(crate::next_floor_transition_rules::turncoat_next_suit(&snapshot, &suit)));
+        }
+    }
     let level = board.level;
     let key = format!("hourglass:{}:{}", js_num(level), js_num(turns_after));
-    let turned = run.nni("turncoatTurnsThisFloor");
+    let turned = run.nni("turncoatTurnsThisFloor") + turned_pairs.len() as f64;
     run.set("turncoatTurnsThisFloor", json!(turned));
     let event = if caught > 0.0 {
         Some(json!({ "key": key, "kind": "caught", "pairs": caught, "gold": HOURGLASS_GOLD * caught, "score": HOURGLASS_SCORE * caught }))
@@ -970,37 +1002,115 @@ fn turned(before: &RunState, after: &RunState) -> bool {
     after.nni("turnsThisFloor") != before.nni("turnsThisFloor")
 }
 
-/// `applySleeperTurn`: refused where a Sleeper would sleep or wake.
+/// `applySleeperTurn` (`sleeper-rules.ts`).
 fn apply_sleeper_turn(before: &RunState, after: RunState) -> Result<RunState, String> {
-    let (Some(bb), Some(ab)) = (before.board.as_ref(), after.board.as_ref()) else { return Ok(after) };
-    if rules(&after) < SLEEPER_RULES_FROM || ab.level != bb.level || after.status != "playing" || !turned(before, &after) {
+    crate::sleeper_rules::apply_sleeper_turn(before, after)
+}
+
+const KEEPER_SWAP_EVERY_TURNS: f64 = 4.0;
+const CARTOGRAPHER_TURN_EVERY_MATCHES: f64 = 3.0;
+
+fn board_columns(board: &Board) -> usize {
+    nni_value(board.rest.get("columns")).max(1.0) as usize
+}
+
+/// `applyKeeperTurn` (`keeper-rules.ts`): on every fourth resolved turn the Fold's two rooms swap sides, each card keeping
+/// its place inside its room; a pinned card holds its cell and the one across from it.
+fn apply_keeper_turn(before: &RunState, mut after: RunState) -> Result<RunState, String> {
+    if rules(&after) < KEEPER_RULES_FROM || after.status != "playing" || arch(after.board.as_ref()) != Some("keeper_hall") {
         return Ok(after);
     }
-    let was_matched: Vec<&str> = bb.tiles.iter().filter(|t| t.state == "matched").map(|t| t.id.as_str()).collect();
-    if ab.tiles.iter().any(|t| t.truthy("sleeper") && t.state == "matched" && !was_matched.contains(&t.id.as_str())) {
-        return unsupported("sleepers");
+    let turns = after.nni("turnsThisFloor");
+    if turns == before.nni("turnsThisFloor") {
+        return Ok(after);
     }
-    if after.get("sleepingPairs").and_then(Value::as_array).is_some_and(|a| !a.is_empty()) {
-        return unsupported("sleepers");
+    if after.nni("depth") > 0.0 {
+        return unsupported("depth.keeper");
     }
+    if !(turns > 0.0 && turns % KEEPER_SWAP_EVERY_TURNS == 0.0) {
+        return Ok(after);
+    }
+    let pinned = string_array(after.get("pinnedTileIds"));
+    let board = after.board.as_mut().unwrap();
+    // `keeperSwapCells`: each left-room cell with the one a room's width to its right.
+    let mut cells: Vec<(usize, usize)> = Vec::new();
+    if let Some(after_column) = board.rest.get("fold").filter(|f| !f.is_null()).map(|f| nni_value(f.get("afterColumn"))) {
+        let columns = board_columns(board);
+        let width = after_column as usize + 1;
+        let total = board.tiles.len();
+        let mut row = 0;
+        while row * columns < total {
+            for col in 0..width {
+                let (a, b) = (row * columns + col, row * columns + width + col);
+                if width + col < columns && b < total {
+                    cells.push((a, b));
+                }
+            }
+            row += 1;
+        }
+    }
+    let mut beneath: Option<Vec<Value>> = board.rest.get("beneath").and_then(Value::as_array).cloned();
+    for (a, b) in cells {
+        if pinned.contains(&board.tiles[a].id) || pinned.contains(&board.tiles[b].id) {
+            continue;
+        }
+        board.tiles.swap(a, b);
+        if let Some(cards) = beneath.as_mut() {
+            let len = a.max(b) + 1;
+            if cards.len() < len {
+                cards.resize(len, Value::Null);
+            }
+            cards.swap(a, b);
+        }
+    }
+    if let Some(cards) = beneath {
+        board.rest.insert("beneath".into(), Value::Array(cards));
+    }
+    let swaps = after.nni("keeperSwapsThisFloor");
+    after.set("keeperSwapsThisFloor", json!(swaps + 1.0));
     Ok(after)
 }
 
-fn apply_keeper_turn(_before: &RunState, after: RunState) -> Result<RunState, String> {
-    if rules(&after) >= KEEPER_RULES_FROM && after.status == "playing" && arch(after.board.as_ref()) == Some("keeper_hall") {
-        return unsupported("floor.keeper_hall");
+/// `applyCartographerTurn`: on every third match of the floor the lower deck turns a quarter, ring by ring; a cell under
+/// a pinned card holds.
+fn apply_cartographer_turn(before: &RunState, mut after: RunState) -> Result<RunState, String> {
+    if rules(&after) < CARTOGRAPHER_RULES_FROM || after.status != "playing" || arch(after.board.as_ref()) != Some("cartographer_hall") {
+        return Ok(after);
     }
-    Ok(after)
-}
-
-fn apply_cartographer_turn(before: &RunState, after: RunState) -> Result<RunState, String> {
-    if rules(&after) >= CARTOGRAPHER_RULES_FROM
-        && after.status == "playing"
-        && arch(after.board.as_ref()) == Some("cartographer_hall")
-        && after.nni("matchResolutionsThisFloor") != before.nni("matchResolutionsThisFloor")
-    {
-        return unsupported("floor.cartographer_hall");
+    let matches = after.nni("matchResolutionsThisFloor");
+    if matches == before.nni("matchResolutionsThisFloor") {
+        return Ok(after);
     }
+    if after.nni("depth") > 0.0 {
+        return unsupported("depth.cartographer");
+    }
+    if matches % CARTOGRAPHER_TURN_EVERY_MATCHES != 0.0 {
+        return Ok(after);
+    }
+    let pinned = string_array(after.get("pinnedTileIds"));
+    let board = after.board.as_mut().unwrap();
+    if let Some(old) = board.rest.get("beneath").filter(|b| !b.is_null()).and_then(Value::as_array).cloned() {
+        let mut beneath = old.clone();
+        let at = |cell: usize| old.get(cell).cloned().unwrap_or(Value::Null);
+        let rows = nni_value(board.rest.get("rows")) as usize;
+        for ring in crate::spiral_rules::board_rings(board_columns(board), rows, board.tiles.len()) {
+            let cells: Vec<usize> = ring.into_iter().filter(|&cell| !board.tiles.get(cell).is_some_and(|t| pinned.contains(&t.id))).collect();
+            let step = cells.len() / 4;
+            if step == 0 {
+                continue;
+            }
+            let cards: Vec<Value> = cells.iter().map(|&cell| at(cell)).collect();
+            for (index, &cell) in cells.iter().enumerate() {
+                if beneath.len() <= cell {
+                    beneath.resize(cell + 1, Value::Null);
+                }
+                beneath[cell] = cards[(index + cells.len() - step) % cells.len()].clone();
+            }
+        }
+        board.rest.insert("beneath".into(), Value::Array(beneath));
+    }
+    let turned = after.nni("cartographerTurnsThisFloor");
+    after.set("cartographerTurnsThisFloor", json!(turned + 1.0));
     Ok(after)
 }
 
@@ -1178,22 +1288,72 @@ fn apply_layer_turn(_before: &RunState, mut after: RunState) -> Result<RunState,
     Ok(after)
 }
 
+/// `WARDEN_REDEAL_EVERY_TURNS` and `WARDEN_TEST_FROM` (`warden-rules.ts`).
+const WARDEN_REDEAL_EVERY_TURNS: f64 = 5.0;
+const WARDEN_TEST_FROM: f64 = 78.0;
+
+/// `applyWardenTurn`: after every resolved turn on the Warden's floor, a miss for a turn past par (or the run's end on
+/// an empty bank), and on every fifth turn the face-down, unpinned cards dealt again among their own cells.
 fn apply_warden_turn(before: &RunState, after: RunState) -> Result<RunState, String> {
-    if arch(after.board.as_ref()) == Some("warden_hall") && after.nni("turnsThisFloor") > before.nni("turnsThisFloor") {
-        return unsupported("floor.warden_hall");
+    if arch(after.board.as_ref()) != Some("warden_hall") {
+        return Ok(after);
     }
-    Ok(after)
+    let turns = after.nni("turnsThisFloor");
+    if turns <= before.nni("turnsThisFloor") {
+        return Ok(after);
+    }
+    if after.nni("depth") > 0.0 {
+        return unsupported("depth.warden");
+    }
+    let mut run = after;
+    let par = crate::floor_par::par_turns_for_board(run.board.as_ref());
+    if run.status == "playing" && turns > par {
+        if let Some(bank) = read_miss_bank(&run) {
+            let left = sum_misses(&normalize_miss_bank(&bank));
+            if left > 0.0 {
+                run.set("missBank", miss_bank_value(&spend_miss(&bank)));
+                let spent = run.nni("missesSpentThisRun");
+                run.set("missesSpentThisRun", json!(spent + 1.0));
+            } else {
+                run.status = "gameOver".into();
+                run.set("runEndReason", json!("miss_budget"));
+                let board = run.board.as_mut().unwrap();
+                for tile in board.tiles.iter_mut() {
+                    if tile.rest.get("footprint").is_some_and(crate::state::js_truthy) {
+                        tile.rest.shift_remove("footprint");
+                    }
+                }
+                board.flipped_tile_ids = Vec::new();
+                run.timer_state = clear_resolve_state(&run);
+            }
+        }
+    }
+    let holding = run.run_rules_version >= WARDEN_TEST_FROM && run.get("holding").is_some_and(crate::state::js_truthy);
+    if run.status == "playing" && turns > 0.0 && turns % WARDEN_REDEAL_EVERY_TURNS == 0.0 && !holding {
+        let pinned = string_array(run.get("pinnedTileIds"));
+        let board = run.board.as_ref().unwrap();
+        let seed = format!("warden:{}:{}:{}:{}", js_num(run.run_seed.floor()), js_num(run.run_rules_version), js_num(board.level), js_num(turns));
+        let cells: Vec<usize> = board.tiles.iter().enumerate().filter(|(_, t)| t.state == "hidden" && !pinned.contains(&t.id)).map(|(i, _)| i).collect();
+        if cells.len() >= 2 {
+            let mut rng = mulberry(hash_string_to_seed(&seed));
+            let dealt = crate::rng::shuffle_with_rng(&mut rng, &cells.iter().map(|&i| board.tiles[i].clone()).collect::<Vec<_>>());
+            let board = run.board.as_mut().unwrap();
+            for (at, &index) in cells.iter().enumerate() {
+                board.tiles[index] = dealt[at].clone();
+            }
+        }
+        let redeals = run.nni("wardenRedealsThisFloor");
+        run.set("wardenRedealsThisFloor", json!(redeals + 1.0));
+    }
+    if run.status == "gameOver" {
+        run.set("wardenOutcome", json!("fell"));
+    }
+    Ok(run)
 }
 
-fn live_carve(run: &RunState) -> bool {
-    matches!(run.get("carveDirection").and_then(Value::as_str), Some("up" | "down" | "left" | "right"))
-}
-
+/// `spendCarveOnPop` (`carve-rules.ts`).
 fn spend_carve_on_pop(before: &RunState, after: RunState) -> Result<RunState, String> {
-    if live_carve(before) && live_carve(&after) && after.nni("chunkPairsBrokenThisFloor") > before.nni("chunkPairsBrokenThisFloor") {
-        return unsupported("carve");
-    }
-    Ok(after)
+    Ok(crate::carve_rules::spend_carve_on_pop(before, after))
 }
 
 /// `recordRepriseTurn`.
@@ -1215,9 +1375,39 @@ fn record_reprise_turn(before: &RunState, mut after: RunState) -> RunState {
     after
 }
 
+/// `applySpiralTurn` (`spiral-rules.ts`): a cleared live ring seals and the inner ring is dealt; at par turns, or with
+/// no ring left, the floor is survived and cleared.
 fn apply_spiral_turn(before: &RunState, after: RunState) -> Result<RunState, String> {
-    if rules(&after) >= SPIRAL_RULES_FROM && arch(after.board.as_ref()) == Some("spiral_hall") && after.status == "playing" && turned(before, &after) {
-        return unsupported("floor.spiral_hall");
+    use crate::spiral_rules::{held_seed_ids, seal_spiral_rings, spiral_holds, survive_fields, wipe_footprints};
+    let Some(board) = after.board.as_ref() else { return Ok(after) };
+    if !spiral_holds(&after, board) || after.status != "playing" {
+        return Ok(after);
     }
-    Ok(after)
+    let turns = after.nni("turnsThisFloor");
+    if turns == before.nni("turnsThisFloor") {
+        return Ok(after);
+    }
+    let seed = format!(
+        "spiral:{}:{}:{}:{}",
+        js_num(after.run_seed),
+        js_num(after.run_rules_version),
+        js_num(board.level),
+        js_num(after.get("turnsThisFloor").and_then(Value::as_f64).unwrap_or(0.0))
+    );
+    let sealed = seal_spiral_rings(board, &seed, &held_seed_ids(&after));
+    let mut next = after;
+    if let Some(sealed_board) = sealed.board {
+        next.board = Some(sealed_board);
+        let count = next.nni("spiralRingsSealedThisFloor");
+        next.set("spiralRingsSealedThisFloor", json!(count + sealed.sealed));
+    }
+    if !sealed.rings_left || turns >= crate::floor_par::par_turns_for_board(next.board.as_ref()) {
+        if let Some(board) = next.board.as_mut() {
+            wipe_footprints(board);
+        }
+        survive_fields(&mut next);
+        let board = next.board.clone().unwrap();
+        return crate::floor_clear_transition::finalize_level(&next, &board);
+    }
+    Ok(next)
 }

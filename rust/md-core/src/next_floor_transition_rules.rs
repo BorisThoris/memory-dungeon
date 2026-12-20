@@ -28,6 +28,7 @@ use crate::dread_rules::dread_at;
 const ODD_CARD_RULES_FROM: f64 = 62.0;
 const ODD_CARD_MIN_PAIRS: f64 = 6.0;
 const TURNCOAT_RETIRED_FROM: f64 = 108.0;
+const TURNCOAT_FROM_FLOOR: f64 = 5.0;
 const HOURGLASS_FROM_FLOOR: f64 = 3.0;
 const WANDERER_RULES_FROM: f64 = 70.0;
 const WANDERER_MIN_PAIRS: f64 = 8.0;
@@ -86,13 +87,29 @@ pub(crate) fn plain_pair_keys(board: &Board) -> Vec<String> {
         .collect()
 }
 
-/// `dealOddCards` from rules 108 (the Turncoat retired): the Hourglass only.
+/// `turncoatNextSuit` (`odd-card-rules.ts`): the element after `own`, in the catalogue's order, of those some other
+/// standing pair holds (and `own`).
+pub(crate) fn turncoat_next_suit(tiles: &[crate::state::Tile], own: &str) -> String {
+    let held = |suit: &str| {
+        suit == own
+            || tiles.iter().any(|t| {
+                t.suit() == Some(suit)
+                    && t.rest.get("turncoat").map_or(true, Value::is_null)
+                    && t.state != "matched"
+                    && t.state != "removed"
+                    && !is_singleton_utility_pair_key(&t.pair_key)
+            })
+    };
+    let suits: Vec<&str> = TILE_SUITS.iter().copied().filter(|s| held(s)).collect();
+    let at = suits.iter().position(|s| *s == own).map_or(0, |i| i + 1);
+    suits[at % suits.len()].to_string()
+}
+
+/// `dealOddCards`: before rules 108 a Turncoat (always under a standing Colossus, else on half the floors from floor 5),
+/// then the Hourglass.
 fn deal_odd_cards(mut board: Board, run_seed: f64, rules: f64) -> Result<Board, String> {
     if rules < ODD_CARD_RULES_FROM || pair_count(&board) < ODD_CARD_MIN_PAIRS {
         return Ok(board);
-    }
-    if rules < TURNCOAT_RETIRED_FROM {
-        return unsupported("dealer.turncoat");
     }
     let mut rng = mulberry(hash_string_to_seed(&format!(
         "odd-cards:{}:{}:{}",
@@ -100,8 +117,38 @@ fn deal_odd_cards(mut board: Board, run_seed: f64, rules: f64) -> Result<Board, 
         num_to_string(rules),
         num_to_string(board.level)
     )));
-    let _turncoat_roll = rng();
+    let turncoat_roll = rng();
     let hourglass_roll = rng();
+    let mut suits_held: Vec<&str> = Vec::new();
+    for tile in &board.tiles {
+        if let Some(suit) = tile.suit() {
+            if !is_singleton_utility_pair_key(&tile.pair_key) && !suits_held.contains(&suit) {
+                suits_held.push(suit);
+            }
+        }
+    }
+    let colossus_stands = board.rest.get("colossus").and_then(|c| c.get("status")).and_then(Value::as_str) == Some("standing");
+    if rules < TURNCOAT_RETIRED_FROM
+        && content_floor(&board) >= TURNCOAT_FROM_FLOOR
+        && suits_held.len() >= 2
+        && (colossus_stands || turncoat_roll < 0.5)
+    {
+        let protected: Vec<String> = if rules >= 64.0 { crate::realm_rules::featured_recipe_pair_keys(&board) } else { Vec::new() };
+        let candidates: Vec<String> = plain_pair_keys(&board).into_iter().filter(|k| !protected.contains(k)).collect();
+        if !candidates.is_empty() {
+            let key = candidates[pick_rng_index(&mut rng, candidates.len())].clone();
+            let own = board.tiles.iter().find(|t| t.pair_key == key).and_then(|t| t.suit()).unwrap_or("").to_string();
+            // The next element is read off the board without this pair, so mark it first.
+            for tile in board.tiles.iter_mut().filter(|t| t.pair_key == key) {
+                tile.rest.insert("turncoat".into(), json!(own));
+            }
+            let next = turncoat_next_suit(&board.tiles, &own);
+            for tile in board.tiles.iter_mut().filter(|t| t.pair_key == key) {
+                tile.rest.insert("turncoat".into(), json!(next));
+                tile.rest.insert("turncoatDealt".into(), json!(own));
+            }
+        }
+    }
     if content_floor(&board) >= HOURGLASS_FROM_FLOOR && hourglass_roll < 0.5 {
         let candidates = plain_pair_keys(&board);
         if !candidates.is_empty() {

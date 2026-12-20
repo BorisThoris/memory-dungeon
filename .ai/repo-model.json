@@ -3,7 +3,7 @@
   "generator": "scripts/ai-repo-model.mjs",
   "repository": {
     "name": "memory-dungeon",
-    "trackedFileCount": 4268,
+    "trackedFileCount": 4270,
     "codeFileCount": 1770,
     "exportedSymbolCount": 5825,
     "contentItemCount": 16,
@@ -2643,8 +2643,8 @@
     {
       "path": "docs/rust-rewrite/STATUS.md",
       "category": "documentation",
-      "bytes": 9511,
-      "sha256": "240710c6e7885454d4d7f6b62ee2a0ecb6f30dcda06cb0e59bff815cd0448cf2"
+      "bytes": 9171,
+      "sha256": "d2987eb5aaa19ea9b8d1e8ab0062795cddbc285ca9c36290ed6bc9c12f6287c0"
     },
     {
       "path": "docs/STEAM_CLOUD_SETUP.md",
@@ -5289,8 +5289,8 @@
     {
       "path": "rust/md-core/src/carve_rules.rs",
       "category": "other",
-      "bytes": 3029,
-      "sha256": "ca5e1c27ab18e7d059dff50f6b2c551e45407308017411bbb7a392aec47f557d"
+      "bytes": 4380,
+      "sha256": "a63204e8607a6d52507e808f18242bfa01a9a6a3dd8aa80ae2e483e2e4689c3c"
     },
     {
       "path": "rust/md-core/src/chain_tier_rules.rs",
@@ -5421,8 +5421,8 @@
     {
       "path": "rust/md-core/src/floor_clear_transition.rs",
       "category": "other",
-      "bytes": 15969,
-      "sha256": "d8e687ae0ed642437f9ec8fceed80f65bbbf2b92119b742d246049f0bc4c69bc"
+      "bytes": 18026,
+      "sha256": "f7befc3f505c5d7f3e49715a14cac12361bad0d19b91034322b583acfe395d08"
     },
     {
       "path": "rust/md-core/src/floor_curio_rules.rs",
@@ -5475,8 +5475,8 @@
     {
       "path": "rust/md-core/src/lib.rs",
       "category": "other",
-      "bytes": 8005,
-      "sha256": "5d36a5bb95ee4ad603334c855da02f221dc0297e6f6298482ba385565ac48740"
+      "bytes": 8214,
+      "sha256": "5d39ca08dc7322db2c490784a6740550ff96420fec213e5e3d2577b8ed002d3e"
     },
     {
       "path": "rust/md-core/src/mask_rules.rs",
@@ -5493,8 +5493,8 @@
     {
       "path": "rust/md-core/src/match_resolution.rs",
       "category": "other",
-      "bytes": 27006,
-      "sha256": "d449a555c531b1a239b9d90ab7143bc13462c7c1e3c0810e51382a12e8607dc4"
+      "bytes": 26862,
+      "sha256": "8ab87033e226b6b3c0221cb6d6239f95e2de8144129a1589a9c778f00a029841"
     },
     {
       "path": "rust/md-core/src/match_rule_rules.rs",
@@ -5523,8 +5523,8 @@
     {
       "path": "rust/md-core/src/next_floor_transition_rules.rs",
       "category": "other",
-      "bytes": 16200,
-      "sha256": "607349b32c841d95b7ab2a8556e5d4e302c22603e9b7bd357a46a7ff1ad766b9"
+      "bytes": 18680,
+      "sha256": "b08b1a56707308a3a94b471f680b428c3517c698d6ee7d5cbf83331a4fd4bbc5"
     },
     {
       "path": "rust/md-core/src/pair_curve.rs",
@@ -5595,8 +5595,8 @@
     {
       "path": "rust/md-core/src/resolve.rs",
       "category": "other",
-      "bytes": 54564,
-      "sha256": "23b809ff25ba5cd617989deeac55abfd5f5903da113bb29eb0d20a56a9a048a9"
+      "bytes": 63215,
+      "sha256": "77c94018197ba017a30b20117d5329cd8cebeefe388b5298937eeb7bcacf55ff"
     },
     {
       "path": "rust/md-core/src/rng.rs",
@@ -5665,10 +5665,22 @@
       "sha256": "389ddb66c8e26a447800e80a42f92d352e2792c96b4c1103f374d7a474c3d746"
     },
     {
+      "path": "rust/md-core/src/sleeper_rules.rs",
+      "category": "other",
+      "bytes": 7429,
+      "sha256": "b5bce0ced04ae6702a439aba103d912cd7ee8d42ea5c71dadbb0238a6195208b"
+    },
+    {
       "path": "rust/md-core/src/snowball_relic_rules.rs",
       "category": "other",
       "bytes": 7172,
       "sha256": "e537e2aa4f352dbeae5031548b11d4c3e423a87978ec3c06c7a04e38ab6385d1"
+    },
+    {
+      "path": "rust/md-core/src/spiral_rules.rs",
+      "category": "other",
+      "bytes": 7842,
+      "sha256": "7242e4bcec1b5aa4dec4e52a8879c087f9b24a1afda16f9f2ba1094860c54774"
     },
     {
       "path": "rust/md-core/src/state.rs",
@@ -5769,8 +5781,8 @@
     {
       "path": "rust/parity/record.ts",
       "category": "other",
-      "bytes": 6596,
-      "sha256": "d33328cdc8ee29153615dc9251d28805270152f54fe2faf85bb4909784dbc9f3"
+      "bytes": 7042,
+      "sha256": "2673d6aa202c521b0c8dd5c594498058c40d67e4da80d9a7bc51e8f478bf4026"
     },
     {
       "path": "rust/parity/run.sh",

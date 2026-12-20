@@ -37,7 +37,6 @@ use crate::session_stats_rules::normalize_session_stats;
 use crate::snowball_relic_rules::{awaken_grown_relics, clear_interest_for, floor_keeps_crown, interest_for, next_clean_floor_streak, on_snowball};
 use crate::state::{js_truthy, nni, nni_value, string_array, Board, RunState};
 
-const SPIRAL_RULES_FROM: f64 = 85.0;
 const SLEEPER_RULES_FROM: f64 = 84.0;
 const WARDEN_TEST_FROM: f64 = 78.0;
 const STOP_CHOICE_FROM: f64 = 113.0;
@@ -64,12 +63,6 @@ fn check_supported(run: &RunState, cleared: &Board) -> Result<(), String> {
     if run.get("descentPace").and_then(Value::as_str) == Some("fast") {
         return Err("pace.fast".into());
     }
-    if run.run_rules_version >= SPIRAL_RULES_FROM && cleared.str("floorArchetypeId") == Some("spiral_hall") {
-        return Err("floor.spiral_hall".into());
-    }
-    if run.run_rules_version >= SLEEPER_RULES_FROM && non_empty_array(run, "sleepingPairs") {
-        return Err("sleepers".into());
-    }
     // `wardenTestHolds({...run, board: clearedBoard}) && !run.wardenFelled`: the Warden deals again (Depth is refused above).
     let severity = run.get("realmSeverity").and_then(Value::as_str);
     if run.run_rules_version >= WARDEN_TEST_FROM
@@ -93,8 +86,60 @@ pub fn finalize_level(run: &RunState, cleared_board: &Board) -> Result<RunState,
         return Ok(run.clone());
     }
     check_supported(run, cleared_board)?;
+    // The Spiral (`spiral-rules.ts`): a board emptied before par seals its live ring and is dealt inside it; the floor
+    // ends only at par or with the last ring, survived.
+    let spiral = crate::spiral_rules::spiral_holds(run, cleared_board);
+    let survived_run;
+    let run = if spiral {
+        if !run.get("spiralSurvived").is_some_and(js_truthy) {
+            let seed = format!(
+                "spiral-clear:{}:{}:{}:{}",
+                crate::jsmath::num_to_string(run.run_seed.floor()),
+                crate::jsmath::num_to_string(run.run_rules_version),
+                crate::jsmath::num_to_string(cleared_board.level),
+                crate::jsmath::num_to_string(run.get("turnsThisFloor").and_then(Value::as_f64).unwrap_or(0.0))
+            );
+            let sealed = crate::spiral_rules::seal_spiral_rings(cleared_board, &seed, &crate::spiral_rules::held_seed_ids(run));
+            if sealed.rings_left {
+                let mut next = run.clone();
+                next.status = "playing".into();
+                let mut board = sealed.board.unwrap_or_else(|| cleared_board.clone());
+                board.flipped_tile_ids = Vec::new();
+                next.board = Some(board);
+                let count = run.nni("spiralRingsSealedThisFloor");
+                next.set("spiralRingsSealedThisFloor", json!(count + sealed.sealed));
+                return Ok(next);
+            }
+        }
+        let mut next = run.clone();
+        crate::spiral_rules::survive_fields(&mut next);
+        survived_run = next;
+        &survived_run
+    } else {
+        run
+    };
+    // Sleepers (`sleeper-rules.ts`): a board cleared with a pair asleep wakes it, and the floor goes on; one with
+    // nowhere to wake leaves the board clear and the floor ends.
+    let woken_run;
+    let run = if !spiral && run.run_rules_version >= SLEEPER_RULES_FROM && non_empty_array(run, "sleepingPairs") {
+        let (woken, board) = crate::sleeper_rules::wake_all_sleepers(run, cleared_board);
+        if let Some(mut board) = board {
+            let mut next = woken;
+            next.status = "playing".into();
+            board.flipped_tile_ids = Vec::new();
+            next.board = Some(board);
+            return Ok(next);
+        }
+        woken_run = woken;
+        &woken_run
+    } else {
+        run
+    };
 
     let mut board = cleared_board.clone();
+    if spiral {
+        crate::spiral_rules::wipe_footprints(&mut board);
+    }
     board.flipped_tile_ids = Vec::new();
     let level = board.level;
     let pairs = pair_count(&board);

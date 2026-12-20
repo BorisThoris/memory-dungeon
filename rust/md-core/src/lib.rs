@@ -73,7 +73,9 @@ pub mod secondary_objective_rules;
 pub mod secondary_objectives;
 pub mod session_stats_rules;
 pub mod shifting_spotlight_rules;
+pub mod sleeper_rules;
 pub mod snowball_relic_rules;
+pub mod spiral_rules;
 pub mod state;
 pub mod stop_choice_rules;
 pub mod stop_shelf_catalog;
@@ -136,6 +138,10 @@ pub enum Action {
     /// The test hall's `hold`, `reprise` and `ignite` steps (the soak names them as `raw` labels).
     Hold,
     Reprise,
+    /// The test hall's `carve` step.
+    Carve {
+        direction: String,
+    },
     /// The test hall's `pin` step: `togglePinnedTile`.
     Pin {
         #[serde(rename = "tileId")]
@@ -198,6 +204,7 @@ pub fn apply_any_rules(run: &RunState, action: &Action) -> Step {
         Action::Clear => resolve::play_clear_step(run),
         Action::MissAny => resolve::play_miss_any_step(run),
         Action::Pin { tile_id } => powers::toggle_pinned_tile(run, tile_id),
+        Action::Carve { direction } => Ok(carve_rules::carve(run, direction)?),
         Action::Hold => Ok(hold_rules::start_hold(run)?),
         Action::Reprise => Ok(reprise_rules::reprise(run)?),
         Action::Ignite => Ok(zone_rules::ignite_zone(run)?),
