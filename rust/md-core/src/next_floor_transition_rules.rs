@@ -43,6 +43,8 @@ const MATCH_RULES_FROM: f64 = 94.0;
 const RULE_FLOORS_GROW_FROM: f64 = 98.0;
 const MATCH_RULE_GATE_FLOORS: [f64; 2] = [4.0, 5.0];
 const SNOWBALL_RELICS_FROM: f64 = 100.0;
+/// `AUTOMATIC_CAMP_RULES_VERSION` (`automatic-camp-rules.ts`).
+const AUTOMATIC_CAMP_RULES_VERSION: f64 = 61.0;
 
 fn pair_count(board: &Board) -> f64 {
     board.rest.get("pairCount").and_then(Value::as_f64).unwrap_or(0.0)
@@ -225,7 +227,9 @@ pub fn advance_to_next_level(run: &RunState) -> Result<RunState, String> {
     if string_array(run.get("evolutions")).iter().any(|e| e == "unmasking_glass") {
         return unsupported("relic_evolution.unmasking_glass");
     }
-    if rules < SNOWBALL_RELICS_FROM {
+    // Before rules 100 the camp buys for the player on a stop floor (`automaticCampReward`, from rules 61); off a stop
+    // floor, and before rules 61, it leaves the run as it is.
+    if rules < SNOWBALL_RELICS_FROM && rules >= AUTOMATIC_CAMP_RULES_VERSION && crate::run_store_rules::is_store_stop_floor(cleared.level) {
         return unsupported("camp.automatic_reward");
     }
     let next_level = nni(cleared.level).max(1.0) + 1.0;

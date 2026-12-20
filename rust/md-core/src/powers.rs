@@ -235,3 +235,36 @@ pub fn apply_shuffle(run: &RunState) -> Step {
     promote_run_beneath(&next)?;
     Ok(next)
 }
+
+/// `MAX_PINNED_TILES` (`contracts.ts`), what `maxPinnedTilesForRun` returns for every run.
+const MAX_PINNED_TILES: usize = 3;
+
+/// `togglePinnedTile` (`board-power-state.ts`): a face-down card pinned, or unpinned if it was; a new pin counts toward
+/// the contract's cap for the run.
+pub fn toggle_pinned_tile(run: &RunState, tile_id: &str) -> Step {
+    let Some(board) = run.board.as_ref().filter(|_| run.status == "playing") else { return Ok(run.clone()) };
+    if !board.tiles.iter().any(|t| t.id == tile_id && t.state == "hidden") {
+        return Ok(run.clone());
+    }
+    let current = string_array(run.get("pinnedTileIds"));
+    let mut next = run.clone();
+    if current.iter().any(|id| id == tile_id) {
+        let kept: Vec<String> = current.into_iter().filter(|id| id != tile_id).collect();
+        next.set("pinnedTileIds", kept.into());
+        return Ok(next);
+    }
+    if current.len() >= MAX_PINNED_TILES {
+        return Ok(run.clone());
+    }
+    let placed = nni_value(run.get("pinsPlacedCountThisRun"));
+    if let Some(cap) = run.get("activeContract").and_then(|c| c.get("maxPinsTotalRun")).filter(|c| !c.is_null()) {
+        if placed >= nni_value(Some(cap)) {
+            return Ok(run.clone());
+        }
+    }
+    let mut pinned = current;
+    pinned.push(tile_id.to_string());
+    next.set("pinnedTileIds", pinned.into());
+    next.set("pinsPlacedCountThisRun", serde_json::json!(placed + 1.0));
+    Ok(next)
+}

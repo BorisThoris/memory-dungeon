@@ -136,6 +136,11 @@ pub enum Action {
     /// The test hall's `hold`, `reprise` and `ignite` steps (the soak names them as `raw` labels).
     Hold,
     Reprise,
+    /// The test hall's `pin` step: `togglePinnedTile`.
+    Pin {
+        #[serde(rename = "tileId")]
+        tile_id: String,
+    },
     Ignite,
     Turn {
         a: String,
@@ -192,6 +197,7 @@ pub fn apply_any_rules(run: &RunState, action: &Action) -> Step {
         Action::Match { pair_key } => resolve::play_match_step(run, pair_key),
         Action::Clear => resolve::play_clear_step(run),
         Action::MissAny => resolve::play_miss_any_step(run),
+        Action::Pin { tile_id } => powers::toggle_pinned_tile(run, tile_id),
         Action::Hold => Ok(hold_rules::start_hold(run)?),
         Action::Reprise => Ok(reprise_rules::reprise(run)?),
         Action::Ignite => Ok(zone_rules::ignite_zone(run)?),

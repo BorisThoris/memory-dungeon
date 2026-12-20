@@ -198,7 +198,15 @@ fn mulberry_for_shelf(run_seed: f64, floor: f64, reroll: f64) -> impl FnMut() ->
     )))
 }
 
-/// `rollStoreStock` from rules 113 (the stop choice): the supplies, then the opening shelf. Err on older rules.
+/// `STOP_CHOICE_FROM` (`stop-choice-rules.ts`): from rules 113 a stop draws its shelf by rarity.
+const STOP_CHOICE_FROM: f64 = 113.0;
+/// `SNOWBALL_RELICS_FROM`: from rules 100 a stop draws three relics from the seed.
+const SNOWBALL_RELICS_FROM: f64 = 100.0;
+/// `CANDLE_RANKS_FROM`: from rules 77 the camp sells the Tallow Candle in ranks too.
+const CANDLE_RANKS_FROM: f64 = 77.0;
+
+/// `rollStoreStock`: from rules 113 (the stop choice) the supplies, then the opening shelf; from rules 58 to 99 the
+/// camp's whole list (`campItemsFor`). The seeded shelves of rules 100 to 112 and the loot before rules 58 are refused.
 #[allow(clippy::too_many_arguments)]
 pub fn roll_store_stock(
     run_seed: f64,
@@ -210,6 +218,17 @@ pub fn roll_store_stock(
     set_aside_rank: Option<f64>,
     bans: &[String],
 ) -> Result<Vec<String>, String> {
+    if rules_version < STOP_CHOICE_FROM {
+        if rules_version >= SNOWBALL_RELICS_FROM || rules_version < CAMP_RULES_VERSION {
+            return Err(format!("store.stock_rules.{}", crate::jsmath::num_to_string(rules_version)));
+        }
+        let mut camp: Vec<String> = vec!["long_look".into(), "deep_pockets".into(), "gilded_chain".into()];
+        if rules_version >= CANDLE_RANKS_FROM {
+            camp.push("tallow_candle".into());
+        }
+        camp.extend(["miss".to_string(), "peek".to_string(), "bomb".to_string()]);
+        return Ok(camp);
+    }
     let mut stock: Vec<String> = vec!["miss".into(), "peek".into(), "bomb".into()];
     if rules_version >= TRAIT_CHARGES_FROM {
         stock.push("sweep".into());

@@ -10,9 +10,9 @@ Traces: 813.
 
 | Corpus | Actions | Matched | Differed | Unsupported |
 |---|---|---|---|---|
-| hall | 2374 | 1269 (53.5%) | 0 | 1105 |
+| hall | 2374 | 1332 (56.1%) | 0 | 1042 |
 | soak | 4286 | 3417 (79.7%) | 0 | 869 |
-| **all** | 6660 | 4686 (70.4%) | 0 | 1974 |
+| **all** | 6660 | 4749 (71.3%) | 0 | 1911 |
 
 ## Step-wise, by rules version
 
@@ -22,7 +22,7 @@ Traces: 813.
 | `hall 054` | 6 | 0 (0.0%) | 0 | 6 |
 | `hall 066` | 9 | 6 (66.7%) | 0 | 3 |
 | `hall 084` | 3 | 2 (66.7%) | 0 | 1 |
-| `hall 092` | 1573 | 793 (50.4%) | 0 | 780 |
+| `hall 092` | 1573 | 856 (54.4%) | 0 | 717 |
 | `hall 099` | 6 | 0 (0.0%) | 0 | 6 |
 | `hall 100` | 9 | 0 (0.0%) | 0 | 9 |
 | `hall 102` | 6 | 0 (0.0%) | 0 | 6 |
@@ -58,7 +58,7 @@ Traces: 813.
 | `match` | 926 | 491 (53.0%) | 0 | 435 |
 | `raw` | 517 | 186 (36.0%) | 0 | 331 |
 | `miss` | 307 | 262 (85.3%) | 0 | 45 |
-| `clear` | 291 | 156 (53.6%) | 0 | 135 |
+| `clear` | 291 | 198 (68.0%) | 0 | 93 |
 | `peek` | 186 | 152 (81.7%) | 0 | 34 |
 | `buy` | 136 | 89 (65.4%) | 0 | 47 |
 | `descend` | 135 | 135 (100.0%) | 0 | 0 |
@@ -74,7 +74,7 @@ Traces: 813.
 | `release` | 33 | 0 (0.0%) | 0 | 33 |
 | `matchOther` | 27 | 0 (0.0%) | 0 | 27 |
 | `flurry` | 24 | 0 (0.0%) | 0 | 24 |
-| `pin` | 21 | 0 (0.0%) | 0 | 21 |
+| `pin` | 21 | 21 (100.0%) | 0 | 0 |
 | `carve` | 15 | 0 (0.0%) | 0 | 15 |
 | `reprise` | 12 | 12 (100.0%) | 0 | 0 |
 | `sweep-refused` | 9 | 0 (0.0%) | 0 | 9 |
@@ -146,27 +146,26 @@ md-core plays each trace on its own state from the start (a soak trace from the 
 
 | Corpus | Traces played to the end | Actions matched before the stop | Actions |
 |---|---|---|---|
-| hall | 383 | 1125 | 2374 |
+| hall | 407 | 1194 | 2374 |
 | soak | 1 | 642 | 4286 |
 
 Where free runs stopped:
 
 | Stop | Traces |
 |---|---|
-| hall: unsupported store.stock_rules.92 | 39 |
-| hall: unsupported camp.automatic_reward | 33 |
-| hall: unsupported floor.warden_hall | 24 |
-| hall: unsupported action.pin | 21 |
+| hall: unsupported dealer.turncoat | 27 |
+| hall: unsupported floor.warden_hall | 27 |
 | hall: unsupported action.carve | 15 |
+| hall: unsupported camp.automatic_reward | 15 |
 | hall: unsupported depth | 15 |
+| hall: unsupported floor.keeper_hall | 15 |
+| hall: unsupported floor.cartographer_hall | 12 |
 | hall: unsupported floor.spiral_hall | 12 |
 | hall: unsupported rules_version.113 | 12 |
 | hall: unsupported sleepers | 12 |
 | hall: unsupported action.flurry | 9 |
 | hall: unsupported action.reroll | 9 |
 | hall: unsupported endless.rent | 9 |
-| hall: unsupported floor.cartographer_hall | 9 |
-| hall: unsupported floor.keeper_hall | 9 |
 | hall: unsupported mutator.magpie_thief | 9 |
 | hall: unsupported rules_version.116 | 9 |
 | hall: unsupported action.bomb_face_up | 6 |
@@ -178,6 +177,8 @@ Where free runs stopped:
 | hall: unsupported action.undo | 6 |
 | hall: unsupported action.zoneFlip | 6 |
 | hall: unsupported boss_reward.blueprint | 6 |
+| hall: unsupported dealer.sleepers | 6 |
+| hall: unsupported relic.before_rework.descend | 6 |
 | hall: unsupported relic.evolutions | 6 |
 | hall: unsupported relic.gamblers_purse | 6 |
 | hall: unsupported relic.hot_streak | 6 |
@@ -200,6 +201,7 @@ Where free runs stopped:
 | hall: unsupported action.wild | 3 |
 | hall: unsupported combo.cash_in | 3 |
 | hall: unsupported match_rule.element_pairs | 3 |
+| hall: unsupported mutator.looking_glass | 3 |
 | hall: unsupported odd_cards.turncoat | 3 |
 | hall: unsupported relic.blood_price | 3 |
 | hall: unsupported relic.minted_halo | 3 |
@@ -225,7 +227,7 @@ Where free runs stopped:
 | Feature | Actions |
 |---|---|
 | `match_rule.element_pairs` | 185 |
-| `floor.warden_hall` | 159 |
+| `floor.warden_hall` | 162 |
 | `depth` | 135 |
 | `raw.zone-flip` | 132 |
 | `match_rule.triples` | 80 |
@@ -233,11 +235,9 @@ Where free runs stopped:
 | `floor.keeper_hall` | 63 |
 | `raw.release` | 54 |
 | `action.reroll` | 48 |
-| `camp.automatic_reward` | 48 |
 | `floor.spiral_hall` | 48 |
 | `mutator.looking_glass` | 48 |
 | `raw.study-flurry` | 46 |
-| `store.stock_rules.92` | 45 |
 | `floor.cartographer_hall` | 42 |
 | `sleepers` | 42 |
 | `action.zoneFlip` | 36 |
@@ -245,14 +245,15 @@ Where free runs stopped:
 | `action.release` | 33 |
 | `mutator.magpie_thief` | 33 |
 | `action.matchOther` | 27 |
+| `dealer.turncoat` | 27 |
 | `store.buy_relic` | 26 |
 | `action.flurry` | 24 |
 | `action.buy` | 21 |
-| `action.pin` | 21 |
 | `raw.flip` | 18 |
 | `match_rule.element_pairs.rekey` | 16 |
 | `raw.zone-resolve` | 16 |
 | `action.carve` | 15 |
+| `camp.automatic_reward` | 15 |
 | `board.layers` | 14 |
 | `raw.crucible` | 14 |
 | `raw.reroll` | 14 |
@@ -264,6 +265,7 @@ Where free runs stopped:
 | `raw.storm-glass` | 10 |
 | `relic_pool.stasis_anchor` | 10 |
 | `action.bomb_face_up` | 9 |
+| `action.sweep-refused` | 9 |
 
 ## Differences (by action and field)
 
