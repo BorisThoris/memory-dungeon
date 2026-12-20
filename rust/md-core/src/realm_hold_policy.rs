@@ -6,6 +6,7 @@ use std::collections::HashMap;
 use serde_json::{json, Value};
 
 use crate::board_tile_generation_rules::{is_singleton_utility_pair_key, WILD_PAIR_KEY};
+use crate::element_alchemy_rules::element_would_land;
 use crate::state::Tile;
 
 pub const MIN_HELD_PAIRS: usize = 2;
@@ -48,23 +49,6 @@ fn free_pair(tiles: &[Tile]) -> bool {
         keys.push(&tile.pair_key);
     }
     false
-}
-
-/// `elementWouldLand(tile, element)`: the card neither drinks the element (its own) nor puts it out.
-pub fn element_would_land(tile: &Tile, element: &str) -> bool {
-    let elemental = tile.has("suit") && !is_singleton_utility_pair_key(&tile.pair_key) && tile.pair_key != WILD_PAIR_KEY;
-    if !elemental {
-        return true;
-    }
-    let suit = tile.suit().unwrap_or("");
-    let neutralizes = match suit {
-        "tide" => "ember",
-        "ember" => "bone",
-        "bone" => "moss",
-        "moss" => "tide",
-        _ => "",
-    };
-    suit != element && neutralizes != element
 }
 
 /// `reconcileRealmHolds(tiles, columns, before, pinned)`, editing `tiles` in place. Returns nothing: no caller here

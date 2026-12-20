@@ -22,7 +22,8 @@ use crate::scoring_rules::get_memorize_duration_for_run;
 use crate::state::{nni, nni_value, string_array, Board, RunState};
 use crate::tile_suit_rules::TILE_SUITS;
 use crate::unsupported;
-use crate::dread_composition_rules::{dread_at, dread_purchase, DREAD_COMPOSITION_FROM};
+use crate::dread_composition_rules::{dread_purchase, DREAD_COMPOSITION_FROM};
+use crate::dread_rules::dread_at;
 
 const ODD_CARD_RULES_FROM: f64 = 62.0;
 const ODD_CARD_MIN_PAIRS: f64 = 6.0;
@@ -48,7 +49,7 @@ fn pair_count(board: &Board) -> f64 {
 }
 
 /// `plainPairKeys` (`odd-card-rules.ts`).
-fn plain_pair_keys(board: &Board) -> Vec<String> {
+pub(crate) fn plain_pair_keys(board: &Board) -> Vec<String> {
     let marked: Vec<&str> = ["cursedPairKey", "wardPairKey", "bountyPairKey"].iter().filter_map(|k| board.str(k)).collect();
     let mut halves: Vec<(String, Vec<usize>)> = Vec::new();
     for (index, tile) in board.tiles.iter().enumerate() {
@@ -200,136 +201,6 @@ fn match_rule_for(run_seed: f64, rules: f64, level: f64, floor_tag: Option<&str>
 }
 
 /// `advanceToNextLevel(run)`.
-/// `preferredSuitFor(rule, id)` (`learned-rule-rules.ts`).
-fn learned_suit(rule: &Value, id: &str) -> Option<String> {
-    if rule.get("id").and_then(Value::as_str) == Some(id) {
-        rule.get("suit").and_then(Value::as_str).map(str::to_string)
-    } else {
-        None
-    }
-}
-
-/// `preferredDrawIndex` (`learned-rule-rules.ts`).
-fn preferred_draw_index(pool: &[String], rng: &mut impl FnMut() -> f64, is_preferred: Option<&dyn Fn(&str) -> bool>) -> usize {
-    if let Some(prefer) = is_preferred {
-        let preferred: Vec<usize> = pool.iter().enumerate().filter(|(_, k)| prefer(k)).map(|(i, _)| i).collect();
-        if !preferred.is_empty() {
-            return preferred[pick_rng_index(rng, preferred.len())];
-        }
-    }
-    pick_rng_index(rng, pool.len())
-}
-
-/// `dealWanderers` (`wanderer-rules.ts`), with `wanted` the schedule's count, the omen's and the Dread's.
-fn deal_wanderers(mut board: Board, run_seed: f64, rules: f64, wanted: f64, prefer_suit: Option<&str>) -> Board {
-    let mut pool: Vec<String> = plain_pair_keys(&board)
-        .into_iter()
-        .filter(|key| board.tiles.iter().filter(|t| &t.pair_key == key).all(|t| !t.truthy("wanderer")))
-        .collect();
-    let mut rng = mulberry(hash_string_to_seed(&format!(
-        "wanderers:{}:{}:{}",
-        num_to_string(run_seed),
-        num_to_string(rules),
-        num_to_string(board.level)
-    )));
-    let suit_of = |key: &str| board.tiles.iter().find(|t| t.pair_key == key).and_then(|t| t.suit().map(str::to_string));
-    let mut chosen: Vec<String> = Vec::new();
-    while (chosen.len() as f64) < wanted && !pool.is_empty() {
-        let index = match prefer_suit {
-            Some(suit) => {
-                let test = |key: &str| suit_of(key).as_deref() == Some(suit);
-                preferred_draw_index(&pool, &mut rng, Some(&test))
-            }
-            None => preferred_draw_index(&pool, &mut rng, None),
-        };
-        let key = pool.remove(index);
-        if !chosen.contains(&key) {
-            chosen.push(key);
-        }
-    }
-    for tile in board.tiles.iter_mut() {
-        if chosen.contains(&tile.pair_key) {
-            tile.rest.insert("wanderer".into(), Value::Bool(true));
-        }
-    }
-    board
-}
-
-/// `dealMasks` (`mask-rules.ts`), with `dealt` the schedule's count, the omen's and the Dread's.
-fn deal_masks(mut board: Board, run_seed: f64, rules: f64, dealt: f64, prefer_suit: Option<&str>) -> Board {
-    let mut halves: Vec<(String, Vec<usize>)> = Vec::new();
-    for (index, tile) in board.tiles.iter().enumerate() {
-        if is_singleton_utility_pair_key(&tile.pair_key) {
-            continue;
-        }
-        match halves.iter_mut().find(|(k, _)| *k == tile.pair_key) {
-            Some(entry) => entry.1.push(index),
-            None => halves.push((tile.pair_key.clone(), vec![index])),
-        }
-    }
-    let mut suits: Vec<String> = Vec::new();
-    for tile in &board.tiles {
-        if let Some(suit) = tile.rest.get("suit").filter(|v| crate::state::js_truthy(v)).and_then(Value::as_str) {
-            if !suits.iter().any(|s| s == suit) {
-                suits.push(suit.to_string());
-            }
-        }
-    }
-    suits.sort();
-    if suits.len() < 2 {
-        return board;
-    }
-    let plain = |pair: &[usize]| {
-        pair.len() == 2
-            && pair.iter().all(|&i| {
-                let t = &board.tiles[i];
-                t.state == "hidden"
-                    && t.has("suit")
-                    && !t.has("turncoat")
-                    && !t.has("mask")
-                    && !t.truthy("frost")
-                    && !t.truthy("fuse")
-                    && !t.truthy("vined")
-                    && !t.truthy("snowed")
-            })
-    };
-    let mut pool: Vec<String> = halves.iter().filter(|(_, pair)| plain(pair)).map(|(k, _)| k.clone()).collect();
-    let mut rng = mulberry(hash_string_to_seed(&format!(
-        "masks:{}:{}:{}",
-        num_to_string(run_seed),
-        num_to_string(rules),
-        num_to_string(board.level)
-    )));
-    let first_suit = |key: &str| -> Option<String> {
-        halves.iter().find(|(k, _)| k == key).and_then(|(_, pair)| board.tiles[pair[0]].suit().map(str::to_string))
-    };
-    let mut masks: Vec<(String, String)> = Vec::new();
-    while (masks.len() as f64) < dealt && !pool.is_empty() {
-        let index = match prefer_suit {
-            Some(suit) => {
-                let test = |key: &str| first_suit(key).as_deref() == Some(suit);
-                preferred_draw_index(&pool, &mut rng, Some(&test))
-            }
-            None => preferred_draw_index(&pool, &mut rng, None),
-        };
-        let key = pool.remove(index);
-        let Some((_, pair)) = halves.iter().find(|(k, _)| *k == key) else { continue };
-        let card = &board.tiles[pair[pick_rng_index(&mut rng, 2)]];
-        let others: Vec<&String> = suits.iter().filter(|s| Some(s.as_str()) != card.suit()).collect();
-        let mask = others[pick_rng_index(&mut rng, others.len())].clone();
-        match masks.iter_mut().find(|(id, _)| *id == card.id) {
-            Some(entry) => entry.1 = mask,
-            None => masks.push((card.id.clone(), mask)),
-        }
-    }
-    for tile in board.tiles.iter_mut() {
-        if let Some((_, mask)) = masks.iter().find(|(id, _)| *id == tile.id) {
-            tile.rest.insert("mask".into(), Value::String(mask.clone()));
-        }
-    }
-    board
-}
-
 pub fn advance_to_next_level(run: &RunState) -> Result<RunState, String> {
     let Some(cleared) = run.board.as_ref().filter(|_| run.status == "levelComplete") else {
         return Ok(run.clone());
@@ -432,15 +303,15 @@ pub fn advance_to_next_level(run: &RunState) -> Result<RunState, String> {
     let odd = deal_odd_cards(entered, seed, rules)?;
     let wander_omen = gate_omen_count("wanderer", cf, pairs, &omens, wanderers, WANDERER_MIN_PAIRS);
     let odd = if wanderers > 0.0 || wander_omen > 0.0 {
-        let prefer = learned_suit(&learned_rule, "wandering_suit");
-        deal_wanderers(odd, seed, rules, wanderers + wander_omen + dread_bought.2, prefer.as_deref())
+        let prefer = crate::learned_rule_rules::learned_suit(&learned_rule, "wandering_suit");
+        crate::wanderer_rules::deal_wanderers(odd, seed, rules, wanderers + wander_omen + dread_bought.2, prefer.as_deref())
     } else {
         odd
     };
     let mask_omen = gate_omen_count("mask", cf, pairs, &omens, masks, MASK_MIN_PAIRS);
     let odd = if masks > 0.0 || mask_omen > 0.0 {
-        let prefer = learned_suit(&learned_rule, "masked_suit");
-        deal_masks(odd, seed, rules, masks + mask_omen + dread_bought.1, prefer.as_deref())
+        let prefer = crate::learned_rule_rules::learned_suit(&learned_rule, "masked_suit");
+        crate::mask_rules::deal_masks(odd, seed, rules, masks + mask_omen + dread_bought.1, prefer.as_deref())
     } else {
         odd
     };

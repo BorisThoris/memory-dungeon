@@ -1,23 +1,14 @@
-//! `dread-composition-rules.ts` (with `dread-rules.ts`'s `dreadAt`): what the Dread buys on a floor.
+//! `dread-composition-rules.ts`: what the Dread buys on a floor.
 
 use crate::jsmath;
-use crate::state::nni;
 
 pub const DREAD_COMPOSITION_FROM: f64 = 87.0;
-pub const DREAD_PER_FLOOR: f64 = 3.0;
-pub const DREAD_RAGING_MULTIPLIER: f64 = 1.15;
-pub const DREAD_WILD_MULTIPLIER: f64 = 1.05;
 pub const DREAD_BUYS_FROM: f64 = 160.0;
 pub const DREAD_POINTS_PER_DOUBLING: f64 = 6.0;
 pub const DREAD_EXTRA_CAP: f64 = 2.0;
 pub const DREAD_TOO_CHEAP_SHARE: f64 = 1.0 / 8.0;
 /// sleeper, mask, wanderer: the table, dearest first.
 const FOR_SALE: [(&str, f64); 3] = [("sleeper", 9.0), ("mask", 6.0), ("wanderer", 4.0)];
-
-/// `dreadAt(floor, raging, wild)`.
-pub fn dread_at(floor: f64, raging: f64, wild: f64) -> f64 {
-    DREAD_PER_FLOOR * nni(floor).max(1.0) * jsmath::pow(DREAD_RAGING_MULTIPLIER, nni(raging)) * jsmath::pow(DREAD_WILD_MULTIPLIER, nni(wild))
-}
 
 /// `dreadBudget(dread)`. V8's `**` is fdlibm's pow, which is not glibc's: the two may differ by an ulp. The budget
 /// only reads the Dread against 160 and its doublings, so a Dread within a hair of one of those is refused.

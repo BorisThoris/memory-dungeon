@@ -4,7 +4,8 @@ use serde_json::json;
 
 use crate::board_tile_generation_rules::is_singleton_utility_pair_key;
 use crate::jsmath::num_to_string;
-use crate::realm_hold_policy::{element_would_land, reconcile_realm_holds};
+use crate::element_alchemy_rules::element_would_land;
+use crate::realm_hold_policy::reconcile_realm_holds;
 use crate::rng::{hash_string_to_seed, mulberry, shuffle_with_rng};
 use crate::state::{nni, Board};
 
