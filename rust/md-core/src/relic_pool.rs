@@ -662,3 +662,10 @@ pub fn on_pool_match(before: &RunState, run: &mut RunState, ctx: &PoolMatch) -> 
     }
     Ok(())
 }
+
+/// `onPoolFloorClear`: on a floor clear, with `lastLevelResult` written. Of the pool's hooks only Clean Sweep answers a
+/// clear, and it is held back (not in `READY`), so no live relic acts: the run is the one it was.
+pub fn on_pool_floor_clear(_before: &RunState, run: RunState) -> RunState {
+    debug_assert!(!READY.iter().any(|(id, _)| *id == "clean_sweep"), "Clean Sweep became ready: port its onFloorClear");
+    run
+}

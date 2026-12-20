@@ -167,3 +167,18 @@ pub fn apply(run: &RunState, action: &Action) -> Step {
         Action::Other => Err(Refusal::Unsupported("action.other".into())),
     }
 }
+pub mod boss_reward_rules;
+pub mod chain_tier_shim;
+pub mod elemental_loot_rules;
+pub mod endless_rent_rules;
+pub mod floor_clear_momentum_bonus_rules;
+pub mod floor_clear_transition;
+pub mod floor_par;
+pub mod level_clear_rules;
+pub mod rarity_rank_rules;
+pub mod relic_streak_rules;
+pub mod scarce_gold_rules;
+pub mod secondary_objective_rules;
+pub mod secondary_objectives;
+pub mod snowball_relic_rules;
+pub mod stop_shelf_catalog;

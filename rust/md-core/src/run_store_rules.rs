@@ -133,3 +133,107 @@ pub fn buy_store_item(run: &RunState, id: &str) -> Result<Option<RunState>, Stri
     }
     Ok(Some(next))
 }
+
+const GOLD_FLOOR_CLEAR_BASE: f64 = 2.0;
+const GOLD_PER_TURN_UNDER_PAR: f64 = 1.0;
+const GOLD_UNDER_PAR_CAP: f64 = 3.0;
+
+/// `floorClearGold` (the clear's gold before rules 111; the floor clear asks only then, and refuses those rules).
+pub fn floor_clear_gold(tier: &str, turns_under_par: f64) -> f64 {
+    let by_tier = match tier {
+        "clean" => 1.0,
+        "sharp" => 2.0,
+        "fever" => 3.0,
+        _ => 0.0,
+    };
+    GOLD_FLOOR_CLEAR_BASE + by_tier + GOLD_UNDER_PAR_CAP.min(nni(turns_under_par)) * GOLD_PER_TURN_UNDER_PAR
+}
+
+/// The opening shelf of a stop (`openingShelf`), at the catalog's rules version only.
+#[allow(clippy::too_many_arguments)]
+fn opening_shelf(
+    run_seed: f64,
+    floor: f64,
+    owned: &[String],
+    rules_version: f64,
+    on_streak: bool,
+    set_aside: Option<&str>,
+    set_aside_rank: Option<f64>,
+    bans: &[String],
+) -> Result<crate::stop_choice_rules::StopShelfRanked, String> {
+    use crate::stop_shelf_catalog::{CATALOG_RULES, RANKED_RELIC_IDS, SHELF_CANDIDATES_OFF_STREAK, SHELF_CANDIDATES_ON_STREAK};
+    if rules_version != CATALOG_RULES {
+        return Err(format!("store.stock_rules.{}", crate::jsmath::num_to_string(rules_version)));
+    }
+    // `stopShelfCandidates`: at rules 127 `relicShelvedAt` holds for every relic at every floor.
+    let candidates: Vec<String> = (if on_streak { SHELF_CANDIDATES_ON_STREAK } else { SHELF_CANDIDATES_OFF_STREAK })
+        .iter()
+        .filter(|id| !owned.iter().any(|o| o == *id) && !bans.iter().any(|b| b == *id))
+        .map(|id| id.to_string())
+        .collect();
+    // `held: owned.filter(isRelicId)`.
+    let held: Vec<String> = owned.iter().filter(|id| !is_supply_id(id)).cloned().collect();
+    let mut rng = mulberry_for_shelf(run_seed, floor, 0.0);
+    let kept: Vec<String> = set_aside.map(|s| vec![s.to_string()]).unwrap_or_default();
+    let ranked: &[&str] = if crate::rarity_rank_rules::rarity_ranks(rules_version) { RANKED_RELIC_IDS } else { &[] };
+    let kept_ranks: Vec<(String, f64)> = match (set_aside, set_aside_rank) {
+        (Some(id), Some(rank)) if rank != 0.0 => vec![(id.to_string(), rank)],
+        _ => Vec::new(),
+    };
+    crate::stop_choice_rules::draw_stop_shelf_ranked(&mut rng, &candidates, &held, crate::stop_choice_rules::stop_act_for_level(floor, rules_version), &kept, ranked, &kept_ranks)
+}
+
+fn is_supply_id(id: &str) -> bool {
+    matches!(id, "miss" | "peek" | "shuffle" | "bomb" | "sweep" | "inscribe") || id.starts_with("focus_") || id.starts_with("prime_")
+}
+
+/// `stopShelfRng`.
+fn mulberry_for_shelf(run_seed: f64, floor: f64, reroll: f64) -> impl FnMut() -> f64 {
+    use crate::jsmath::num_to_string;
+    crate::rng::mulberry(crate::rng::hash_string_to_seed(&format!(
+        "stop-shelf:{}:{}:{}",
+        num_to_string(run_seed.floor()),
+        num_to_string(floor.floor()),
+        num_to_string(nni(reroll))
+    )))
+}
+
+/// `rollStoreStock` from rules 113 (the stop choice): the supplies, then the opening shelf. Err on older rules.
+#[allow(clippy::too_many_arguments)]
+pub fn roll_store_stock(
+    run_seed: f64,
+    floor: f64,
+    owned: &[String],
+    rules_version: f64,
+    on_streak: bool,
+    set_aside: Option<&str>,
+    set_aside_rank: Option<f64>,
+    bans: &[String],
+) -> Result<Vec<String>, String> {
+    let mut stock: Vec<String> = vec!["miss".into(), "peek".into(), "bomb".into()];
+    if rules_version >= TRAIT_CHARGES_FROM {
+        stock.push("sweep".into());
+        stock.push("inscribe".into());
+    }
+    stock.extend(opening_shelf(run_seed, floor, owned, rules_version, on_streak, set_aside, set_aside_rank, bans)?.shelf);
+    Ok(stock)
+}
+
+/// `rollStopOfferRanks`: the ranks the opening shelf offers its ranked relics at.
+#[allow(clippy::too_many_arguments)]
+pub fn roll_stop_offer_ranks(
+    run_seed: f64,
+    floor: f64,
+    owned: &[String],
+    rules_version: f64,
+    on_streak: bool,
+    set_aside: Option<&str>,
+    set_aside_rank: Option<f64>,
+    bans: &[String],
+) -> Result<Map<String, Value>, String> {
+    if !crate::rarity_rank_rules::rarity_ranks(rules_version) {
+        return Ok(Map::new());
+    }
+    let ranks = opening_shelf(run_seed, floor, owned, rules_version, on_streak, set_aside, set_aside_rank, bans)?.ranks;
+    Ok(ranks.into_iter().map(|(k, v)| (k, json!(v))).collect())
+}

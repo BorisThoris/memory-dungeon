@@ -244,3 +244,51 @@ pub fn enter_realm_floor_with(
     fields.extend(fresh_realm_floor_counters());
     (board, fields)
 }
+
+const CONFLUENCE_GOLD_MULTIPLIER: f64 = 2.0;
+const CONFLUENCE_FIRST_FLOOR: f64 = 4.0;
+const CONFLUENCE_CHANCE: f64 = 0.34;
+const REALM_DOOR_COUNT: usize = 3;
+
+/// `REALM_SEVERITIES[severity].goldMultiplier`.
+fn severity_gold_multiplier(severity: &str) -> f64 {
+    match severity {
+        "wild" => 1.25,
+        "raging" => 1.5,
+        _ => 1.0,
+    }
+}
+
+/// `realmClearGold`.
+pub fn realm_clear_gold(base_gold: f64, severity: Option<&str>, confluence: bool, attunement: f64) -> f64 {
+    let multiplier = if confluence { CONFLUENCE_GOLD_MULTIPLIER } else { severity.map(severity_gold_multiplier).unwrap_or(1.0) };
+    (nni(base_gold) * (multiplier + crate::realm_carryover_rules::attunement_gold_bonus(attunement)) + 0.5).floor()
+}
+
+/// `rollRealmDoors`: the doors a clear offers, as the JSON the run stores (`{realmId, severity, confluence?}`).
+pub fn roll_realm_doors(run_seed: f64, cleared_level: f64, ended_in: Option<&str>) -> Vec<Value> {
+    let mut rng = mulberry(hash_string_to_seed(&format!(
+        "realm-doors:{}:{}",
+        num_to_string(run_seed.floor()),
+        num_to_string(cleared_level.floor())
+    )));
+    let others: Vec<&str> = REALM_IDS.iter().copied().filter(|id| Some(*id) != ended_in).collect();
+    let others = shuffle_with_rng(&mut rng, &others);
+    let realms: Vec<&str> = match ended_in {
+        Some(ended) => vec![ended, others[0], others[1]],
+        None => others.iter().copied().take(REALM_DOOR_COUNT).collect(),
+    };
+    let severities = shuffle_with_rng(&mut rng, &["calm", "wild", "raging"]);
+    let doors: Vec<(&str, &str)> = realms.iter().enumerate().map(|(i, r)| (*r, *severities.get(i).unwrap_or(&"wild"))).collect();
+    let shown = shuffle_with_rng(&mut rng, &doors);
+    let mut out: Vec<Value> = shown.iter().map(|(r, s)| json!({ "realmId": r, "severity": s })).collect();
+    if cleared_level + 1.0 >= CONFLUENCE_FIRST_FLOOR && rng() < CONFLUENCE_CHANCE {
+        if let Some(wild) = shown.iter().position(|(_, s)| *s == "wild") {
+            let host = shown[wild].0;
+            let partners: Vec<&str> = REALM_IDS.iter().copied().filter(|id| *id != host).collect();
+            let partner = partners[pick_rng_index(&mut rng, partners.len())];
+            out[wild].as_object_mut().expect("door").insert("confluence".into(), json!(partner));
+        }
+    }
+    out
+}

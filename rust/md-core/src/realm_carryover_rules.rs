@@ -54,3 +54,60 @@ pub fn apply_realm_chill(mut board: Board, chill: f64, run_seed: f64, rules: f64
     board.tiles = tiles;
     board
 }
+
+const SMOKE_MAX: f64 = 3.0;
+const CHILL_FROZEN_THRESHOLD: f64 = 4.0;
+const CHILL_CARDS: f64 = 2.0;
+const ATTUNEMENT_GOLD_STEP: f64 = 0.25;
+const ATTUNEMENT_FULL_STEP_LEVELS: f64 = 3.0;
+const ATTUNEMENT_DEEP_GOLD_STEP: f64 = 0.05;
+const ATTUNEMENT_PER_CLEAR: f64 = 1.0;
+const ATTUNEMENT_CLEAN_BONUS: f64 = 1.0;
+const ATTUNEMENT_FADE: f64 = 1.0;
+
+/// `attunementGoldBonus`.
+pub fn attunement_gold_bonus(level: f64) -> f64 {
+    let depth = nni(level);
+    ATTUNEMENT_GOLD_STEP * ATTUNEMENT_FULL_STEP_LEVELS.min(depth) + ATTUNEMENT_DEEP_GOLD_STEP * 0f64.max(depth - ATTUNEMENT_FULL_STEP_LEVELS)
+}
+
+/// `realmFloorWasClean`.
+fn realm_floor_was_clean(run: &crate::state::RunState, realm_id: &str, turns_taken: f64, par_turns: f64) -> bool {
+    match realm_id {
+        "frost" => run.nni("realmFrozenThisFloor") == 0.0,
+        "ember" => run.nni("realmBurnoutsThisFloor") == 0.0,
+        "tide" | "storm" => nni(turns_taken) <= nni(par_turns),
+        "grove" => run.nni("realmVinesCutThisFloor") >= 2.0,
+        _ => false,
+    }
+}
+
+pub struct RealmCarryover {
+    pub realm_smoke: f64,
+    pub realm_chill: f64,
+    pub realm_attunement: serde_json::Map<String, serde_json::Value>,
+    pub attuned: Option<String>,
+}
+
+/// `realmCarryoverAtClear`, for a run in a realm (`realmId` given; the floor clear asks only then).
+pub fn realm_carryover_at_clear(run: &crate::state::RunState, realm_id: &str, turns_taken: f64, par_turns: f64) -> RealmCarryover {
+    let mut attunement = run.get("realmAttunement").and_then(serde_json::Value::as_object).cloned().unwrap_or_default();
+    let clean = realm_floor_was_clean(run, realm_id, turns_taken, par_turns);
+    let before = crate::state::nni_value(attunement.get(realm_id));
+    let others: Vec<String> = attunement.keys().filter(|k| k.as_str() != realm_id).cloned().collect();
+    for other in others {
+        let faded = 0f64.max(crate::state::nni_value(attunement.get(&other)) - ATTUNEMENT_FADE);
+        if faded > 0.0 {
+            attunement.insert(other, json!(faded));
+        } else {
+            attunement.shift_remove(&other);
+        }
+    }
+    attunement.insert(realm_id.into(), json!(before + ATTUNEMENT_PER_CLEAR + if clean { ATTUNEMENT_CLEAN_BONUS } else { 0.0 }));
+    RealmCarryover {
+        realm_smoke: SMOKE_MAX.min(run.nni("realmBurnoutsThisFloor")),
+        realm_chill: if run.nni("realmFrozenThisFloor") >= CHILL_FROZEN_THRESHOLD { CHILL_CARDS } else { 0.0 },
+        realm_attunement: attunement,
+        attuned: Some(realm_id.into()),
+    }
+}
