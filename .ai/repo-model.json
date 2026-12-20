@@ -4539,8 +4539,8 @@
     {
       "path": "e2e/resume-run.spec.ts",
       "category": "test",
-      "bytes": 3808,
-      "sha256": "9dfa5642b71af06a410a1277dbbe763f6f0f9919dc4200bddb5314f44b6fc1fd"
+      "bytes": 4570,
+      "sha256": "42a37fe3d20651e1a76045f31de8b11042df7a0aad2e0f4f8bafb5402aec801e"
     },
     {
       "path": "e2e/run-share-image.spec.ts",
@@ -5986,7 +5986,7 @@
       "path": "scripts/play/generate-twa.mjs",
       "category": "script",
       "bytes": 3505,
-      "sha256": "596d9ada03de907534f193934f6349638743fd29b0fab3285629e60525756900"
+      "sha256": "3346aab6af231e685a7a7efdfa2e29f0c4e3f0701cf1c91ae8fb13415020e89b"
     },
     {
       "path": "scripts/playtest-dry-run.ts",
@@ -15573,8 +15573,8 @@
     {
       "path": "src/renderer/components/MainMenu.module.css",
       "category": "source",
-      "bytes": 22844,
-      "sha256": "edb62d5bd0302718ca84e15f58842072a1d0de80c241202c4ed018b3560837ff"
+      "bytes": 23252,
+      "sha256": "faa9087ce98db6c50342b63afa366ed8709b4e35dd441092618c9b76a5bd48af"
     },
     {
       "path": "src/renderer/components/MainMenu.test.tsx",

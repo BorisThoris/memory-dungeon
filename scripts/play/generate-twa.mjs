@@ -32,8 +32,8 @@ const json = {
     path: 'D:/agent-work/memory-dungeon/play-secrets/upload.jks',
     alias: 'upload',
   },
-  appVersionName: '1.0.0',
-  appVersionCode: 1,
+  appVersionName: '1.0.1',
+  appVersionCode: 2,
   shortcuts: [],
   generatorApp: 'bubblewrap-core-1.27.0',
   webManifestUrl: `https://${host}/site.webmanifest`,
@@ -52,7 +52,7 @@ const json = {
   fileHandlers: [],
   launchHandlerClientMode: '',
   displayOverride: [],
-  appVersion: '1.0.0',
+  appVersion: '1.0.1',
 };
 
 const out = path.resolve(process.argv[2] ?? 'android');

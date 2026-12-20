@@ -44,6 +44,15 @@ test.describe('a run put down and picked up again', () => {
         const continueButton = page.getByRole('button', { name: 'Continue', exact: true });
         await expect(continueButton).toContainText(`Floor ${before!.floor}`);
         await expect(mainMenuPlayButton(page)).toHaveCount(0);
+        // Continue leads the row and New run sits beside it as a word: an entry's width:100% once made New run's flex
+        // basis the whole row, leaving Continue 8px wide with its title under New run (2026-12-19).
+        const row = await page.getByTestId('main-menu-continue-row').evaluate((el) => {
+            const [cont, fresh] = [...el.querySelectorAll('button')].map((b) => b.getBoundingClientRect());
+            const title = el.querySelector('[data-testid="main-menu-continue"] > span:nth-child(2)')!.getBoundingClientRect();
+            return { cont: cont.width, fresh: fresh.width, titleSpill: title.right - cont.right };
+        });
+        expect(row.cont).toBeGreaterThan(row.fresh);
+        expect(row.titleSpill).toBeLessThanOrEqual(1);
 
         await continueButton.click();
         await expect(page.getByTestId('game-hud')).toBeVisible({ timeout: 60_000 });

@@ -380,10 +380,13 @@
     color: var(--margin-paper-dim);
 }
 
-/* Beside Continue: a new run is the second choice, a word rather than a ladder rung. */
+/* Beside Continue: a new run is the second choice, a word rather than a ladder rung. It sizes to its word:
+   an entry is width 100%, which as this button's flex basis took the whole row and left Continue 8px wide,
+   its title spilling under "New run" on every screen (seen on the RT7 tablet, 2026-12-19). */
 .playRow .entryNewRun {
     display: flex;
     flex: 0 0 auto;
+    width: auto;
     align-items: center;
     padding-inline: 1rem;
     border-left: 1px solid var(--margin-hairline);
@@ -533,6 +536,8 @@
     .entries .entryNote, .entries .leader { display: none; }
     .entryPlay { min-height: 3.8rem; }
     .playRow { padding: 0.25rem 0.65rem; border: 1px solid var(--margin-rule); border-radius: 8px; background: radial-gradient(ellipse at left, #e1ad661d, #131111a8); box-shadow: inset 0 1px 0 #ffe0a827, 0 8px 28px #0005; }
+    /* A 390-412px phone: Continue's title ran 3-5px past its half of the row; New run gives back some padding. */
+    .playRow .entryNewRun { padding-inline: 0.6rem; }
     .colophon { margin-top: 0.65rem; letter-spacing: 0.12em; }
 }
 /* A small phone (360x640): the colophon sat 35px under the bottom edge and the menu scrolled (2026-12-14). The crest
