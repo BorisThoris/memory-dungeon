@@ -190,6 +190,61 @@ pub fn play_match_step(run: &RunState, pair_key: &str) -> Step {
     play_whole_turn(run, &halves[..2])
 }
 
+/// `isTileFlipBlocked`: a face-down card that is frozen or held by vines.
+fn is_tile_flip_blocked(tile: &Tile) -> bool {
+    tile.state == "hidden" && (crate::state::nni_value(tile.rest.get("frost")) > 0.0 || tile.rest.get("vined") == Some(&Value::Bool(true)))
+}
+
+/// The hall's `clear` step: real pairs only (a joker is the Wild run's to carry), and only a pair whose face-down halves
+/// can all be turned; each is played as a `match` step, at most 64 times, while the run is playing.
+pub fn play_clear_step(run: &RunState) -> Step {
+    let mut next = run.clone();
+    for _ in 0..64 {
+        if next.status != "playing" {
+            break;
+        }
+        let Some(board) = next.board.as_ref() else { break };
+        let tiles = &board.tiles;
+        let pair_key = tiles
+            .iter()
+            .find(|t| {
+                t.state == "hidden"
+                    && t.pair_key != crate::common::WILD_PAIR_KEY
+                    && tiles.iter().filter(|o| o.pair_key == t.pair_key && o.state == "hidden").all(|half| !is_tile_flip_blocked(half))
+            })
+            .map(|t| t.pair_key.clone());
+        let Some(pair_key) = pair_key else { break };
+        match play_match_step(&next, &pair_key) {
+            Ok(played) => next = played,
+            // A refused turn leaves the run as it was; TS walks the same pair again until its guard runs out.
+            Err(crate::Refusal::Unsupported(feature)) if feature == "hall.turn_refused" => break,
+            Err(other) => return Err(other),
+        }
+    }
+    Ok(next)
+}
+
+/// The hall's `missAny` step: the first turnable face-down card and the first of another pair after it, resolved; refused
+/// unless it cost a try.
+pub fn play_miss_any_step(run: &RunState) -> Step {
+    let hidden: Vec<&Tile> = run
+        .board
+        .as_ref()
+        .map(|b| b.tiles.iter().filter(|t| t.state == "hidden" && t.pair_key != crate::common::WILD_PAIR_KEY && !is_tile_flip_blocked(t)).collect())
+        .unwrap_or_default();
+    let (Some(first), Some(second)) = (hidden.first(), hidden.iter().find(|t| hidden.first().is_some_and(|f| t.pair_key != f.pair_key))) else {
+        return Err(String::from("hall.turn_refused").into());
+    };
+    let flipped = crate::flip::flip_tile(&crate::flip::flip_tile(run, &first.id)?, &second.id)?;
+    let next = resolve_board_turn(&flipped)?;
+    let tries = |r: &RunState| nni_value(normalize_session_stats(&r.stats).get("tries"));
+    if tries(&next) > tries(run) {
+        Ok(next)
+    } else {
+        Err(String::from("hall.turn_refused").into())
+    }
+}
+
 // ---- turn-mismatch-rules.ts ----
 
 fn resolve_mismatch(run: &RunState, board: &Board, tile_ids: &[String], source: &[Tile], tries_delta: f64) -> Result<RunState, String> {

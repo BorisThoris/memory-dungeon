@@ -10,9 +10,9 @@ Traces: 813.
 
 | Corpus | Actions | Matched | Differed | Unsupported |
 |---|---|---|---|---|
-| hall | 2374 | 1023 (43.1%) | 0 | 1351 |
+| hall | 2374 | 1269 (53.5%) | 0 | 1105 |
 | soak | 4286 | 3417 (79.7%) | 0 | 869 |
-| **all** | 6660 | 4440 (66.7%) | 0 | 2220 |
+| **all** | 6660 | 4686 (70.4%) | 0 | 1974 |
 
 ## Step-wise, by rules version
 
@@ -22,30 +22,30 @@ Traces: 813.
 | `hall 054` | 6 | 0 (0.0%) | 0 | 6 |
 | `hall 066` | 9 | 6 (66.7%) | 0 | 3 |
 | `hall 084` | 3 | 2 (66.7%) | 0 | 1 |
-| `hall 092` | 1573 | 598 (38.0%) | 0 | 975 |
+| `hall 092` | 1573 | 793 (50.4%) | 0 | 780 |
 | `hall 099` | 6 | 0 (0.0%) | 0 | 6 |
 | `hall 100` | 9 | 0 (0.0%) | 0 | 9 |
 | `hall 102` | 6 | 0 (0.0%) | 0 | 6 |
-| `hall 103` | 6 | 3 (50.0%) | 0 | 3 |
+| `hall 103` | 6 | 6 (100.0%) | 0 | 0 |
 | `hall 106` | 9 | 9 (100.0%) | 0 | 0 |
-| `hall 107` | 27 | 9 (33.3%) | 0 | 18 |
+| `hall 107` | 27 | 12 (44.4%) | 0 | 15 |
 | `hall 109` | 63 | 48 (76.2%) | 0 | 15 |
-| `hall 110` | 63 | 48 (76.2%) | 0 | 15 |
-| `hall 111` | 30 | 12 (40.0%) | 0 | 18 |
-| `hall 112` | 75 | 36 (48.0%) | 0 | 39 |
+| `hall 110` | 63 | 51 (81.0%) | 0 | 12 |
+| `hall 111` | 30 | 18 (60.0%) | 0 | 12 |
+| `hall 112` | 75 | 45 (60.0%) | 0 | 30 |
 | `hall 113` | 30 | 0 (0.0%) | 0 | 30 |
-| `hall 114` | 99 | 60 (60.6%) | 0 | 39 |
+| `hall 114` | 99 | 72 (72.7%) | 0 | 27 |
 | `hall 115` | 60 | 24 (40.0%) | 0 | 36 |
 | `hall 116` | 15 | 0 (0.0%) | 0 | 15 |
 | `hall 117` | 21 | 21 (100.0%) | 0 | 0 |
-| `hall 118` | 45 | 24 (53.3%) | 0 | 21 |
+| `hall 118` | 45 | 27 (60.0%) | 0 | 18 |
 | `hall 119` | 9 | 9 (100.0%) | 0 | 0 |
 | `hall 120` | 24 | 15 (62.5%) | 0 | 9 |
 | `hall 122` | 6 | 0 (0.0%) | 0 | 6 |
 | `hall 123` | 30 | 30 (100.0%) | 0 | 0 |
 | `hall 124` | 42 | 18 (42.9%) | 0 | 24 |
 | `hall 126` | 9 | 9 (100.0%) | 0 | 0 |
-| `hall 127` | 93 | 36 (38.7%) | 0 | 57 |
+| `hall 127` | 93 | 48 (51.6%) | 0 | 45 |
 | `soak 127` | 4286 | 3417 (79.7%) | 0 | 869 |
 
 
@@ -55,20 +55,20 @@ Traces: 813.
 |---|---|---|---|---|
 | `flip` | 2270 | 2009 (88.5%) | 0 | 261 |
 | `resolve` | 1061 | 836 (78.8%) | 0 | 225 |
-| `match` | 926 | 482 (52.1%) | 0 | 444 |
+| `match` | 926 | 491 (53.0%) | 0 | 435 |
 | `raw` | 517 | 186 (36.0%) | 0 | 331 |
 | `miss` | 307 | 262 (85.3%) | 0 | 45 |
-| `clear` | 291 | 0 (0.0%) | 0 | 291 |
+| `clear` | 291 | 156 (53.6%) | 0 | 135 |
 | `peek` | 186 | 152 (81.7%) | 0 | 34 |
 | `buy` | 136 | 89 (65.4%) | 0 | 47 |
 | `descend` | 135 | 135 (100.0%) | 0 | 0 |
 | `study` | 116 | 116 (100.0%) | 0 | 0 |
 | `turn` | 105 | 96 (91.4%) | 0 | 9 |
-| `missAny` | 93 | 0 (0.0%) | 0 | 93 |
+| `missAny` | 93 | 30 (32.3%) | 0 | 63 |
 | `advance` | 63 | 6 (9.5%) | 0 | 57 |
 | `reroll` | 48 | 0 (0.0%) | 0 | 48 |
 | `bomb` | 45 | 36 (80.0%) | 0 | 9 |
-| `hold` | 42 | 0 (0.0%) | 0 | 42 |
+| `hold` | 42 | 33 (78.6%) | 0 | 9 |
 | `shuffle` | 36 | 35 (97.2%) | 0 | 1 |
 | `zoneFlip` | 36 | 0 (0.0%) | 0 | 36 |
 | `release` | 33 | 0 (0.0%) | 0 | 33 |
@@ -76,12 +76,12 @@ Traces: 813.
 | `flurry` | 24 | 0 (0.0%) | 0 | 24 |
 | `pin` | 21 | 0 (0.0%) | 0 | 21 |
 | `carve` | 15 | 0 (0.0%) | 0 | 15 |
-| `reprise` | 12 | 0 (0.0%) | 0 | 12 |
+| `reprise` | 12 | 12 (100.0%) | 0 | 0 |
 | `sweep-refused` | 9 | 0 (0.0%) | 0 | 9 |
 | `three` | 9 | 0 (0.0%) | 0 | 9 |
 | `crucible` | 6 | 0 (0.0%) | 0 | 6 |
 | `gambit` | 6 | 0 (0.0%) | 0 | 6 |
-| `ignite` | 6 | 0 (0.0%) | 0 | 6 |
+| `ignite` | 6 | 6 (100.0%) | 0 | 0 |
 | `inscribe` | 6 | 0 (0.0%) | 0 | 6 |
 | `inscribe-refused` | 6 | 0 (0.0%) | 0 | 6 |
 | `meteor` | 6 | 0 (0.0%) | 0 | 6 |
@@ -146,35 +146,44 @@ md-core plays each trace on its own state from the start (a soak trace from the 
 
 | Corpus | Traces played to the end | Actions matched before the stop | Actions |
 |---|---|---|---|
-| hall | 251 | 882 | 2374 |
+| hall | 383 | 1125 | 2374 |
 | soak | 1 | 642 | 4286 |
 
 Where free runs stopped:
 
 | Stop | Traces |
 |---|---|
-| hall: unsupported action.clear | 240 |
-| hall: unsupported action.hold | 42 |
-| hall: unsupported action.missAny | 42 |
+| hall: unsupported store.stock_rules.92 | 39 |
+| hall: unsupported camp.automatic_reward | 33 |
+| hall: unsupported floor.warden_hall | 24 |
 | hall: unsupported action.pin | 21 |
-| hall: unsupported action.reprise | 12 |
+| hall: unsupported action.carve | 15 |
+| hall: unsupported depth | 15 |
 | hall: unsupported floor.spiral_hall | 12 |
+| hall: unsupported rules_version.113 | 12 |
 | hall: unsupported sleepers | 12 |
-| hall: unsupported action.carve | 9 |
 | hall: unsupported action.flurry | 9 |
+| hall: unsupported action.reroll | 9 |
+| hall: unsupported endless.rent | 9 |
 | hall: unsupported floor.cartographer_hall | 9 |
-| hall: unsupported floor.warden_hall | 9 |
-| hall: unsupported gold.before_scarce | 9 |
+| hall: unsupported floor.keeper_hall | 9 |
 | hall: unsupported mutator.magpie_thief | 9 |
+| hall: unsupported rules_version.116 | 9 |
 | hall: unsupported action.bomb_face_up | 6 |
 | hall: unsupported action.crucible | 6 |
-| hall: unsupported action.ignite | 6 |
 | hall: unsupported action.matchOther | 6 |
 | hall: unsupported action.meteor | 6 |
+| hall: unsupported action.release | 6 |
 | hall: unsupported action.sweep-refused | 6 |
 | hall: unsupported action.undo | 6 |
+| hall: unsupported action.zoneFlip | 6 |
+| hall: unsupported boss_reward.blueprint | 6 |
 | hall: unsupported relic.evolutions | 6 |
+| hall: unsupported relic.gamblers_purse | 6 |
+| hall: unsupported relic.hot_streak | 6 |
+| hall: unsupported store.stock_rules.111 | 6 |
 | soak: unsupported store.buy_relic | 4 |
+| hall: unsupported action.buy | 3 |
 | hall: unsupported action.flash | 3 |
 | hall: unsupported action.gambit | 3 |
 | hall: unsupported action.greet | 3 |
@@ -190,13 +199,21 @@ Where free runs stopped:
 | hall: unsupported action.three-out-of-order | 3 |
 | hall: unsupported action.wild | 3 |
 | hall: unsupported combo.cash_in | 3 |
-| hall: unsupported depth | 3 |
 | hall: unsupported match_rule.element_pairs | 3 |
 | hall: unsupported odd_cards.turncoat | 3 |
+| hall: unsupported relic.blood_price | 3 |
 | hall: unsupported relic.minted_halo | 3 |
+| hall: unsupported relic.second_wind | 3 |
 | hall: unsupported relic_pool.on_peek.jewelers_loupe | 3 |
 | hall: unsupported relic_pool.stasis_anchor | 3 |
+| hall: unsupported rules_version.100 | 3 |
+| hall: unsupported rules_version.102 | 3 |
 | hall: unsupported rules_version.122 | 3 |
+| hall: unsupported rules_version.54 | 3 |
+| hall: unsupported store.stock_rules.109 | 3 |
+| hall: unsupported store.stock_rules.110 | 3 |
+| hall: unsupported store.stock_rules.115 | 3 |
+| hall: unsupported void_spew | 3 |
 | soak: unsupported raw.reroll | 3 |
 | soak: unsupported raw.crucible | 2 |
 | hall: unsupported action.matchBurning | 1 |
@@ -207,28 +224,26 @@ Where free runs stopped:
 
 | Feature | Actions |
 |---|---|
-| `action.clear` | 291 |
-| `match_rule.element_pairs` | 184 |
-| `floor.warden_hall` | 156 |
+| `match_rule.element_pairs` | 185 |
+| `floor.warden_hall` | 159 |
+| `depth` | 135 |
 | `raw.zone-flip` | 132 |
-| `depth` | 117 |
-| `action.missAny` | 93 |
 | `match_rule.triples` | 80 |
-| `mutator.n_back_anchor` | 76 |
+| `mutator.n_back_anchor` | 78 |
+| `floor.keeper_hall` | 63 |
 | `raw.release` | 54 |
 | `action.reroll` | 48 |
 | `camp.automatic_reward` | 48 |
 | `floor.spiral_hall` | 48 |
 | `mutator.looking_glass` | 48 |
 | `raw.study-flurry` | 46 |
-| `action.hold` | 42 |
-| `floor.keeper_hall` | 39 |
+| `store.stock_rules.92` | 45 |
+| `floor.cartographer_hall` | 42 |
+| `sleepers` | 42 |
 | `action.zoneFlip` | 36 |
-| `floor.cartographer_hall` | 36 |
 | `relic_pool.on_peek.jewelers_loupe` | 34 |
 | `action.release` | 33 |
 | `mutator.magpie_thief` | 33 |
-| `sleepers` | 30 |
 | `action.matchOther` | 27 |
 | `store.buy_relic` | 26 |
 | `action.flurry` | 24 |
@@ -241,8 +256,10 @@ Where free runs stopped:
 | `board.layers` | 14 |
 | `raw.crucible` | 14 |
 | `raw.reroll` | 14 |
-| `action.reprise` | 12 |
+| `combo.cash_in` | 12 |
 | `relic.evolutions` | 12 |
+| `relic.gamblers_purse` | 12 |
+| `rules_version.113` | 12 |
 | `relic.interest_coin` | 11 |
 | `raw.storm-glass` | 10 |
 | `relic_pool.stasis_anchor` | 10 |

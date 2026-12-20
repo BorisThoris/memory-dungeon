@@ -4,7 +4,7 @@
 use serde_json::{json, Map, Value};
 
 use crate::scarce_gold_rules::{scarce_gold, stop_interest_for};
-use crate::state::{nni_value, RunState};
+use crate::state::{nni, nni_value, RunState};
 
 const SNOWBALL_RELICS_FROM: f64 = 100.0;
 const AWAKENING_FROM: f64 = 103.0;
@@ -95,6 +95,19 @@ pub fn awaken_grown_relics(mut run: RunState) -> RunState {
         result.insert("awakened".into(), json!(woke));
     }
     run
+}
+
+/// `BUILD_PAYS_FROM`: from rules 101 a floor clear's gold goes through the build too.
+const BUILD_PAYS_FROM: u32 = 101;
+
+/// `buildPaidGold`: a clear's gold through every held relic's factor, rounded down, from rules 101 until rules 111
+/// (`scarce-gold-rules.ts`), where the build multiplies score only.
+pub fn build_paid_gold(run: &RunState, gold: f64) -> Result<f64, String> {
+    if run.run_rules_version >= BUILD_PAYS_FROM.into() && !scarce_gold(run) {
+        Ok((nni(gold) * relic_score_multiplier(run)?).floor())
+    } else {
+        Ok(gold)
+    }
 }
 
 // ---- the parts a match reads ----

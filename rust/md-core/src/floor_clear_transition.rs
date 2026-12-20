@@ -7,7 +7,7 @@
 //! `finalizeLevel(survived, survived.board)`). `Err(feature)` names what it reads that md-core does not play:
 //! the Spiral (`floor.spiral_hall`), Sleepers (`sleepers`), the Warden's re-deal (`floor.warden_redeal`), Depth,
 //! fusions and awakened relics (`relic.fusions`, `relic.awakened`), the test pace (`pace.fast`), the Endless's rent
-//! (`endless.rent`), the pre-111 gold (`gold.before_scarce`), a stop shelf off the catalog's rules (`store.*`).
+//! (`endless.rent`), a stop shelf off the catalog's rules (`store.*`).
 
 use serde_json::{json, Map, Value};
 
@@ -27,7 +27,9 @@ use crate::realm_weather_rules::{realm_attunement_level, run_realm_secondary_id,
 use crate::relic_pool::{on_pool_floor_clear, record_trigger};
 use crate::relic_streak_rules::gamblers_purse_win;
 use crate::run_store_rules::{is_store_stop_floor, roll_stop_offer_ranks, roll_store_stock};
+use crate::run_store_rules::floor_clear_gold;
 use crate::scarce_gold_rules::{combo_clear_gold, scarce_gold, scarce_par_gold};
+use crate::snowball_relic_rules::build_paid_gold;
 use crate::scoring_rules::calculate_rating;
 use crate::secondary_objective_rules::get_floor_clear_objective_result;
 use crate::secondary_objectives::get_floor_clear_level_result_tags;
@@ -79,9 +81,6 @@ fn check_supported(run: &RunState, cleared: &Board) -> Result<(), String> {
     }
     if uses_elemental_loot(run) {
         return Err("elemental_loot".into());
-    }
-    if !scarce_gold(run) {
-        return Err("gold.before_scarce".into());
     }
     Ok(())
 }
@@ -139,14 +138,20 @@ pub fn finalize_level(run: &RunState, cleared_board: &Board) -> Result<RunState,
     let realm_id = run_realm_id(run);
     let severity = run_realm_severity(run);
     let gold_doubled = run.has_relic("misers_purse");
-    // Scarce gold (rules 111, checked above): the combo's steps and the turns under par.
-    let combo_steps = combo_clear_steps(
-        nni_value(run.get("bestChainThisFloor")),
-        chain_momentum(run_ladder_chain_of(&stats), run_chain_momentum_pairs(run)),
-        pairs,
-    );
+    // Rules 111 (`scarce-gold-rules.ts`): the clear pays the combo's best rung and the turns under par, nothing flat.
+    let scarce = scarce_gold(run);
+    let combo_steps = if scarce {
+        combo_clear_steps(nni_value(run.get("bestChainThisFloor")), chain_momentum(run_ladder_chain_of(&stats), run_chain_momentum_pairs(run)), pairs)
+    } else {
+        0.0
+    };
     let combo_base = combo_clear_gold(combo_steps);
-    let clear_base = combo_base + scarce_par_gold(floor_bonus.turns_under_par);
+    let clear_base = if scarce {
+        combo_base + scarce_par_gold(floor_bonus.turns_under_par)
+    } else {
+        // The build pays (rules 101): the clear's gold through every held relic's factor.
+        build_paid_gold(run, floor_clear_gold(momentum_bonus.tier, floor_bonus.turns_under_par))?
+    };
     let realm_gold = realm_clear_gold(
         clear_base,
         realm_id.as_ref().map(|_| severity.as_str()),
@@ -154,7 +159,7 @@ pub fn finalize_level(run: &RunState, cleared_board: &Board) -> Result<RunState,
         realm_attunement_level(run, realm_id.as_deref()),
     );
     let gold_earned = if gold_doubled { realm_gold * MISERS_PURSE_GOLD_MULTIPLIER } else { realm_gold };
-    let combo_clear = if clear_base > 0.0 { ((gold_earned * combo_base) / clear_base).floor() } else { 0.0 };
+    let combo_clear = if scarce && clear_base > 0.0 { ((gold_earned * combo_base) / clear_base).floor() } else { 0.0 };
     let run_gold = nni_value(run.get("gold"));
     let stop_floor = is_store_stop_floor(level);
     let interest = clear_interest_for(run, run_gold + gold_earned, stop_floor);
@@ -184,8 +189,10 @@ pub fn finalize_level(run: &RunState, cleared_board: &Board) -> Result<RunState,
     if gold_doubled && gold_earned > 0.0 {
         level_result.insert("goldDoubled".into(), json!(true));
     }
-    level_result.insert("comboClearGold".into(), json!(combo_clear));
-    level_result.insert("stopInterest".into(), json!(interest));
+    if scarce {
+        level_result.insert("comboClearGold".into(), json!(combo_clear));
+        level_result.insert("stopInterest".into(), json!(interest));
+    }
     if purse_lives > 0.0 {
         level_result.insert("gamblersPurseLives".into(), json!(purse_lives));
     }

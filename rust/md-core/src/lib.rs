@@ -129,6 +129,14 @@ pub enum Action {
         a: String,
         b: String,
     },
+    /// The test hall's `clear` step: every real pair whose halves can all be turned, matched in board order.
+    Clear,
+    /// The test hall's `missAny` step: the first two turnable cards of different pairs, turned and resolved.
+    MissAny,
+    /// The test hall's `hold`, `reprise` and `ignite` steps (the soak names them as `raw` labels).
+    Hold,
+    Reprise,
+    Ignite,
     Turn {
         a: String,
         b: String,
@@ -182,6 +190,11 @@ pub fn apply_any_rules(run: &RunState, action: &Action) -> Step {
         Action::Flip { tile_id } => flip::flip_tile(run, tile_id),
         Action::Resolve => resolve::resolve_board_turn(run),
         Action::Match { pair_key } => resolve::play_match_step(run, pair_key),
+        Action::Clear => resolve::play_clear_step(run),
+        Action::MissAny => resolve::play_miss_any_step(run),
+        Action::Hold => Ok(hold_rules::start_hold(run)?),
+        Action::Reprise => Ok(reprise_rules::reprise(run)?),
+        Action::Ignite => Ok(zone_rules::ignite_zone(run)?),
         Action::Miss { a, b } | Action::Turn { a, b } => resolve::play_whole_turn(run, &[a.clone(), b.clone()]),
         // The soak's descend and the hall's advance are both `advanceToNextLevel`.
         Action::Descend | Action::Advance => Ok(next_floor_transition_rules::advance_to_next_level(run)?),
