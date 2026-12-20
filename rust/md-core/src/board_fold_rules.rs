@@ -99,3 +99,59 @@ pub fn fold_board(board: Board, run_seed: f64, rules: f64) -> Board {
     }
     folded
 }
+
+/// The board's Fold, read off `board.fold` (`null` or absent: none).
+#[derive(Clone, Debug, PartialEq)]
+pub struct BoardFold {
+    pub after_column: f64,
+    pub door_rows: Vec<f64>,
+}
+
+/// `board.fold`, typed.
+pub fn board_fold(board: &Board) -> Option<BoardFold> {
+    let fold = board.rest.get("fold")?.as_object()?;
+    Some(BoardFold {
+        after_column: fold.get("afterColumn").and_then(Value::as_f64).unwrap_or(f64::NAN),
+        door_rows: fold.get("doorRows").and_then(Value::as_array).map(|rows| rows.iter().filter_map(Value::as_f64).collect()).unwrap_or_default(),
+    })
+}
+
+/// `foldCutsEdge`: true when the wall stands between cells `a` and `b` on a `columns`-wide grid.
+pub fn fold_cuts_edge(a: usize, b: usize, columns: f64, fold: Option<&BoardFold>, cross_doors: bool) -> bool {
+    let Some(fold) = fold else { return false };
+    let cols = columns.floor().max(1.0) as usize;
+    let (col_a, col_b) = ((a % cols) as f64, (b % cols) as f64);
+    let straddles = col_a.min(col_b) <= fold.after_column && col_a.max(col_b) > fold.after_column;
+    if !straddles {
+        return false;
+    }
+    let (row_a, row_b) = (a / cols, b / cols);
+    if row_a != row_b {
+        return true;
+    }
+    !(cross_doors && fold.door_rows.contains(&(row_a as f64)))
+}
+
+/// `foldDoorCells`.
+pub fn fold_door_cells(board: &Board) -> Vec<f64> {
+    let Some(fold) = board_fold(board) else { return Vec::new() };
+    let cols = crate::common::board_columns(board).floor().max(1.0);
+    fold.door_rows.iter().flat_map(|row| [row * cols + fold.after_column, row * cols + fold.after_column + 1.0]).collect()
+}
+
+/// `foldDoorOpenFor`: whether a break seeded on these cells may cross the doorway (`-1` for a missing seed).
+pub fn fold_door_open_for(board: &Board, seed_indices: &[f64]) -> bool {
+    if board_fold(board).is_none() {
+        return true;
+    }
+    let doors = fold_door_cells(board);
+    seed_indices.iter().any(|index| doors.contains(index))
+}
+
+/// `foldRoomOf`: 0 left of the wall, 1 right of it.
+pub fn fold_room_of(board: &Board, index: usize) -> u8 {
+    match board_fold(board) {
+        Some(fold) if (index as f64 % crate::common::board_columns(board).floor().max(1.0)) > fold.after_column => 1,
+        _ => 0,
+    }
+}
