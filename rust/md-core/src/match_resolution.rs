@@ -2,8 +2,7 @@
 //! takes, what it pays, the counters it moves, the realm's answer, the relics' answer, and the floor clear when the
 //! board is done. Each piece is the module named after its TS file; this keeps the TS order between them.
 //!
-//! Fails closed on what the match reads and md-core has not ported: findables (rewards go through the gameplay
-//! core), the joker, Conduit and Stasis traits, the Anchor Chain and the Looking Glass, cash-in, a Colossus, Turncoats,
+//! Fails closed on what the match reads and md-core has not ported: the joker, Conduit and Stasis traits, the Anchor Chain and the Looking Glass, cash-in, a Colossus, Turncoats,
 //! the Moss Heart, and relics outside `MATCH_PORTED_RELICS`.
 
 use serde_json::{json, Map, Value};
@@ -79,9 +78,6 @@ fn check_match_supported(run: &RunState, board: &Board, first: &Tile, second: &T
         return Err("odd_cards.turncoat".into());
     }
     for tile in [first, second] {
-        if tile.rest.get("findableKind").is_some_and(|v| !v.is_null()) {
-            return Err("findable.match".into());
-        }
         if matches!(trait_of(tile), Some("conduit" | "stasis")) {
             return Err(format!("trait.match.{}", trait_of(tile).unwrap()));
         }
@@ -174,6 +170,58 @@ fn candle_matches(run: &RunState) -> f64 {
     }
 }
 
+/// `curioItemFor` (`curio-rules.ts`): the item a Curio holds, never the purse twice.
+fn curio_item_for(run: &RunState, level: f64) -> &'static str {
+    let purse_seen = run.has_relic("misers_purse") || run.nni("misersPurseOffers") > 0.0;
+    let rules = run.run_rules_version;
+    let all: &[&'static str] = if rules >= 69.0 {
+        &["crucible", "storm_glass", "misers_purse", "still_bell"]
+    } else if rules >= 68.0 {
+        &["crucible", "storm_glass", "misers_purse"]
+    } else if rules >= 67.0 {
+        &["crucible", "storm_glass"]
+    } else {
+        &["crucible"]
+    };
+    let pool: Vec<&'static str> = all.iter().copied().filter(|i| *i != "misers_purse" || !purse_seen).collect();
+    let seed = format!(
+        "curio-item:{}:{}:{}",
+        crate::jsmath::num_to_string(run.run_seed),
+        crate::jsmath::num_to_string(level),
+        crate::jsmath::num_to_string(run.nni("curiosClaimedThisRun"))
+    );
+    let mut rng = crate::rng::mulberry(crate::rng::hash_string_to_seed(&seed));
+    pool[crate::rng::pick_rng_index(&mut rng, pool.len())]
+}
+
+/// `claimCurio` (`curio-rules.ts`).
+fn claim_curio(run: &mut RunState, level: f64, pair_key: &str) {
+    let item = curio_item_for(run, level);
+    let claimed = run.nni("curiosClaimedThisRun");
+    run.set("curiosClaimedThisRun", json!(claimed + 1.0));
+    let key = format!(
+        "curio:{}:{}:{}:{}",
+        crate::jsmath::num_to_string(run.run_seed),
+        crate::jsmath::num_to_string(level),
+        crate::jsmath::num_to_string(claimed),
+        pair_key
+    );
+    run.set("lastCurioDrop", json!({ "key": key, "item": item }));
+    let field = match item {
+        "crucible" => "crucibleCharges",
+        "storm_glass" => "stormGlassCharges",
+        "still_bell" => "stillBellCharges",
+        _ => "misersPurseOffers",
+    };
+    let n = run.nni(field) + 1.0;
+    run.set(field, json!(n));
+}
+
+/// `resolveFindableMatchRewardThroughGameplayCore`: only the Score Glint is paid through the core (+25 score).
+fn findable_score(kind: Option<&str>) -> f64 {
+    if kind == Some("score_glint") { 25.0 } else { 0.0 }
+}
+
 /// `resolveMatchedPair` for two flips (no third card).
 pub fn resolve_matched_pair(run: &RunState, source_board: &Board, first: &Tile, second: &Tile) -> Result<RunState, String> {
     check_match_supported(run, source_board, first, second)?;
@@ -181,12 +229,22 @@ pub fn resolve_matched_pair(run: &RunState, source_board: &Board, first: &Tile, 
     if claim.used_wild {
         return Err("wild.match".into());
     }
+    let mut claimed_run = run.clone();
+    match claim.claimed_findable_kind.as_deref() {
+        Some("meteor_shard") => {
+            let n = claimed_run.nni("meteorCharges") + 1.0;
+            claimed_run.set("meteorCharges", json!(n));
+        }
+        Some("curio") => claim_curio(&mut claimed_run, source_board.level, &first.pair_key),
+        _ => {}
+    }
+    let run = &claimed_run;
+    // A migrated findable pays what the core pays; any other pays its flat score (`FINDABLE_MATCH_SCORE`).
+    let findable_bonus = if claim.claimed_findable_kind.as_deref() == Some("score_glint") { findable_score(Some("score_glint")) } else { claim.findable_score_bonus };
     let resolution = resolve_turn_match_board_resolution(run, source_board, &first.id, &second.id, None, false);
     let board = resolution.board;
     let chunk = resolution.chunk_break;
-    if chunk.claimed_findable_kind.is_some() {
-        return Err("findable.chunk".into());
-    }
+    let chunk_findable = findable_score(chunk.claimed_findable_kind.as_deref());
     // `resolveTileTraitEffects` with no Conduit or Stasis on the pair (refused above): Echo's peek, Heavy's score.
     let traits: Vec<&str> = [first, second].iter().filter_map(|t| trait_of(t)).collect();
     let peek_gain = if traits.contains(&"echo") { 1.0 } else { 0.0 };
@@ -204,8 +262,8 @@ pub fn resolve_matched_pair(run: &RunState, source_board: &Board, first: &Tile, 
         &board,
         &claim.matched_pair_key,
         &[],
-        claim.findable_score_bonus + trait_score,
-        chunk.score,
+        findable_bonus + trait_score,
+        chunk.score + chunk_findable,
     )?;
     let (spun_board, spotlight_nonce) = rotate_shifting_spotlight(run, board.clone());
     let matched_ids = vec![first.id.clone(), second.id.clone()];
@@ -214,14 +272,14 @@ pub fn resolve_matched_pair(run: &RunState, source_board: &Board, first: &Tile, 
         run,
         &ProgressInput {
             chunk_pairs_broken: chunk.broken_pair_keys.len() as f64,
-            chunk_score: chunk.score,
+            chunk_score: chunk.score + chunk_findable,
             chunk_tier: chunk.tier,
             chain_after: scoring.current_streak,
             chunk_dropped_pairs: chunk.dropped_pair_keys.len() as f64,
             chunk_momentum_pairs: chunk_break_momentum_pairs(&chunk),
             chunk_ripple_waves: chunk.waves,
             cursed_matched_early: scoring.cursed_matched_early,
-            findables_claimed_delta: claim.findables_claimed_delta,
+            findables_claimed_delta: claim.findables_claimed_delta + if chunk.claimed_findable_kind.is_some() { 1.0 } else { 0.0 },
         },
     );
     let turns = nni_value(progress.get("turnsThisFloor"));

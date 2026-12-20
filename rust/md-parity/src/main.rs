@@ -250,6 +250,10 @@ struct Report {
     examples: BTreeMap<String, String>,
     free_run: BTreeMap<String, (u64, u64, u64)>, // kind -> (traces played to the end, actions matched in a row, actions)
     free_run_stops: BTreeMap<String, u64>,
+    /// A two-card resolve's refusals, by feature: what the match and miss paths still lack.
+    resolve_unsupported: BTreeMap<String, u64>,
+    /// Matched resolves by what the turn was: a match, a miss, a match that cleared the floor.
+    resolve_outcomes: BTreeMap<String, u64>,
 }
 
 fn main() {
@@ -284,7 +288,12 @@ fn main() {
             report.by_kind.entry(kind.clone()).or_default().add(&verdict);
             report.by_action.entry(name.clone()).or_default().add(&verdict);
             match &verdict {
-                Verdict::Unsupported(feature) => *report.unsupported.entry(feature.clone()).or_default() += 1,
+                Verdict::Unsupported(feature) => {
+                    *report.unsupported.entry(feature.clone()).or_default() += 1;
+                    if name == "resolve" {
+                        *report.resolve_unsupported.entry(feature.clone()).or_default() += 1;
+                    }
+                }
                 Verdict::Differed(paths) => {
                     let mut fields: Vec<String> = paths.iter().map(|p| field_of(p)).collect();
                     fields.dedup();
@@ -294,7 +303,19 @@ fn main() {
                         report.examples.entry(key).or_insert_with(|| format!("{}: {}", trace.name, paths.join("; ")));
                     }
                 }
-                Verdict::Matched => {}
+                Verdict::Matched => {
+                    if name == "resolve" {
+                        let stat = |run: &Value, key: &str| run.get("stats").and_then(|s| s.get(key)).and_then(Value::as_f64).unwrap_or(0.0);
+                        let outcome = if after.get("status").and_then(Value::as_str) == Some("levelComplete") {
+                            "match that cleared the floor"
+                        } else if stat(after, "matchesFound") > stat(&before, "matchesFound") {
+                            "match"
+                        } else {
+                            "miss"
+                        };
+                        *report.resolve_outcomes.entry(outcome.to_string()).or_default() += 1;
+                    }
+                }
             }
             before = after.clone();
         }
@@ -403,6 +424,14 @@ fn render(report: &Report) -> String {
     for (name, tally) in actions {
         s.push_str(&tally.row(&format!("`{name}`")));
         s.push('\n');
+    }
+    s.push_str("\n### Two-card resolves\n\nMatched, by what the turn was:\n\n| Turn | Matched |\n|---|---|\n");
+    for (outcome, count) in &report.resolve_outcomes {
+        s.push_str(&format!("| {outcome} | {count} |\n"));
+    }
+    s.push_str("\nRefused, by feature:\n\n| Feature | Resolves |\n|---|---|\n");
+    for (feature, count) in top(&report.resolve_unsupported, 25) {
+        s.push_str(&format!("| `{feature}` | {count} |\n"));
     }
     s.push_str("\n## Run creation\n\nmd-core's `create_run` from each soak trace's seed and options, against the run TS created (its first state).\n\n| Created | Runs | Matched | Differed | Unsupported |\n|---|---|---|---|---|\n");
     s.push_str(&report.create.row("`create`"));
