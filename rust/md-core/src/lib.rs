@@ -24,6 +24,7 @@ pub mod hold_rules;
 pub mod jsmath;
 pub mod learned_rule_rules;
 pub mod mask_rules;
+pub mod match_turn_rules;
 pub mod match_rule_rules;
 pub mod miss_bank;
 pub mod next_floor_run_state_rules;

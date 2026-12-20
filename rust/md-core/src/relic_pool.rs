@@ -5,7 +5,9 @@
 use serde_json::{json, Map, Value};
 
 use crate::flip::WILD_PAIR_KEY;
-use crate::state::{nni_value, string_array, Board, RunState, Tile};
+use crate::jsmath::num_to_string;
+use crate::rng::{hash_string_to_seed, mulberry, pick_rng_index};
+use crate::state::{nni, nni_value, string_array, Board, RunState, Tile};
 
 pub const RELIC_POOL_FROM: u32 = 114;
 const RELIC_TRIGGER_LOG_MAX: usize = 12;
@@ -270,6 +272,391 @@ pub fn on_pool_flip(before: &RunState, run: &mut RunState, tile_id: &str) -> Res
                 }
             }
             // Live relics with no flip hook.
+            _ => {}
+        }
+    }
+    Ok(())
+}
+
+// ---- onMatch (`onPoolMatch`), the ready relics that answer a match, in hook order ----
+
+/// `PoolMatchContext` minus `before` and `takePair` (the take is `takePairOffBoard`, as the match passes it).
+pub struct PoolMatch<'a> {
+    pub tiles: [&'a Tile; 2],
+    pub clears: bool,
+    pub pop_pairs: f64,
+}
+
+const CONDUIT_COIL_CARDS: usize = 2;
+const CINDER_HEART_LIT_FROM_114: f64 = 2.0;
+const CARTOGRAPHERS_PIN_CARDS: usize = 1;
+const HOT_STREAK_MATCH_GOLD: f64 = 1.0;
+const MEND_THREAD_MISSES: f64 = 1.0;
+const MEND_THREAD_LIVES: f64 = 1.0;
+const GRAVEDIGGERS_SPADE_PER_FLOOR: f64 = 2.0;
+const SCYTHE_EVERY: f64 = 2.0;
+const SCYTHE_PER_FLOOR: f64 = 3.0;
+const FLINT_PER_FLOOR: f64 = 3.0;
+
+fn carries(tiles: &[&Tile; 2], kind: &str) -> bool {
+    tiles.iter().any(|t| t.rest.get("tileTraitKind").and_then(Value::as_str) == Some(kind))
+}
+
+fn index_of(board: &Board, id: &str) -> Option<usize> {
+    board.tiles.iter().position(|t| t.id == id)
+}
+
+fn cols_of(board: &Board) -> usize {
+    crate::common::board_columns(board).floor().max(1.0) as usize
+}
+
+/// `sidesTouching`.
+fn sides_touching(board: &Board, index: usize) -> usize {
+    let count = board.tiles.len();
+    let cols = cols_of(board);
+    let col = index % cols;
+    (index >= cols) as usize + (index + cols < count) as usize + (col > 0) as usize + (col + 1 < cols && index + 1 < count) as usize
+}
+
+fn on_board_edge(board: &Board, index: usize) -> bool {
+    index < board.tiles.len() && sides_touching(board, index) <= 3
+}
+
+/// `acrossBoard`.
+fn across_board(board: &Board, index: usize) -> Option<usize> {
+    if index >= board.tiles.len() {
+        return None;
+    }
+    let cols = cols_of(board);
+    let rows = board.tiles.len().div_ceil(cols);
+    let across = (rows - 1 - index / cols) * cols + (cols - 1 - index % cols);
+    (across != index && across < board.tiles.len()).then_some(across)
+}
+
+fn matched_cells(before: &Board, tiles: &[&Tile; 2]) -> Vec<usize> {
+    tiles.iter().filter_map(|t| index_of(before, &t.id)).collect()
+}
+
+fn pay_gold(run: &mut RunState, id: &str, amount: f64) {
+    let paid = nni(amount);
+    if paid > 0.0 {
+        let gold = run.nni("gold") + paid;
+        run.set("gold", json!(gold));
+        let mut t = Map::new();
+        t.insert("id".into(), id.into());
+        t.insert("effect".into(), "gold".into());
+        t.insert("amount".into(), json!(paid));
+        record_trigger(run, t, None);
+    }
+}
+
+fn trigger_map(id: &str, effect: &str, amount: f64, tile_ids: Option<&[String]>) -> Map<String, Value> {
+    let mut t = Map::new();
+    t.insert("id".into(), id.into());
+    t.insert("effect".into(), effect.into());
+    t.insert("amount".into(), json!(amount));
+    if let Some(ids) = tile_ids {
+        t.insert("tileIds".into(), ids.to_vec().into());
+    }
+    t
+}
+
+/// `traitLightBeside`. Folded boards are refused before a match resolves.
+fn trait_light_beside(run: &RunState, matched: &[String], max: usize, salt: &str) -> Vec<String> {
+    let Some(board) = run.board.as_ref() else { return vec![] };
+    if max == 0 {
+        return vec![];
+    }
+    let lit = string_array(run.get("lanternLitTileIds"));
+    let columns = crate::common::board_columns(board);
+    let mut touching: Vec<usize> = Vec::new();
+    for id in matched {
+        let Some(index) = index_of(board, id) else { continue };
+        for nb in crate::common::orthogonal_neighbour_indices(index, columns, board.tiles.len()) {
+            if let Some(t) = board.tiles.get(nb) {
+                if t.state == "hidden" && !lit.contains(&t.id) && !touching.contains(&nb) {
+                    touching.push(nb);
+                }
+            }
+        }
+    }
+    touching.sort_unstable();
+    if touching.len() <= max {
+        return touching.iter().map(|&i| board.tiles[i].id.clone()).collect();
+    }
+    let seed = format!(
+        "{salt}:{}:{}:{}:{}",
+        num_to_string(run.run_seed),
+        num_to_string(run.run_rules_version),
+        num_to_string(board.level),
+        num_to_string(run.nni("turnsThisFloor"))
+    );
+    let mut rng = mulberry(hash_string_to_seed(&seed));
+    let mut picked = Vec::new();
+    while picked.len() < max && !touching.is_empty() {
+        let i = touching.remove(pick_rng_index(&mut rng, touching.len()));
+        picked.push(board.tiles[i].id.clone());
+    }
+    picked
+}
+
+fn pairs_left(board: &Board) -> usize {
+    let mut keys: Vec<&str> = Vec::new();
+    for t in board.tiles.iter().filter(|t| real_card(t) && (t.state == "hidden" || t.state == "flipped")) {
+        if !keys.contains(&t.pair_key.as_str()) {
+            keys.push(&t.pair_key);
+        }
+    }
+    keys.len()
+}
+
+/// Real pairs still on the board, by first appearance (a JS `Map` keeps insertion order).
+fn by_key(board: &Board) -> Vec<(String, Vec<usize>)> {
+    let mut out: Vec<(String, Vec<usize>)> = Vec::new();
+    for (index, t) in board.tiles.iter().enumerate() {
+        if !real_card(t) || t.state == "removed" || t.state == "matched" {
+            continue;
+        }
+        match out.iter_mut().find(|(k, _)| *k == t.pair_key) {
+            Some((_, v)) => v.push(index),
+            None => out.push((t.pair_key.clone(), vec![index])),
+        }
+    }
+    out
+}
+
+/// `reapTarget` (harvest) and the Spade's `spadeTarget` (`suit` set): the pair to take, nearest the match (or widest).
+fn reap_target(board: &Board, cells: &[usize], turned: &[String], lay: &Board, widest: bool, suit: Option<Option<&str>>) -> Option<String> {
+    if pairs_left(board) <= 1 {
+        return None;
+    }
+    let cols = cols_of(board);
+    let steps = |a: usize, b: usize| (a / cols).abs_diff(b / cols) + (a % cols).abs_diff(b % cols);
+    let mut best: Option<(String, usize, usize, usize)> = None; // key, distance, first, span
+    for (key, indexes) in by_key(board) {
+        if indexes.len() != 2 {
+            continue;
+        }
+        let bad = indexes.iter().any(|&i| {
+            let t = &board.tiles[i];
+            t.state != "hidden" || if let Some(s) = suit { t.suit() != s } else { turned.contains(&t.id) }
+        });
+        if bad {
+            continue;
+        }
+        let laid: Vec<Option<usize>> = indexes.iter().map(|&i| index_of(lay, &board.tiles[i].id)).collect();
+        if laid.iter().any(|l| l.map_or(true, |l| lay.tiles[l].state != "hidden")) {
+            continue;
+        }
+        let distance: usize = indexes.iter().map(|&i| cells.iter().map(|&c| steps(i, c)).sum::<usize>()).sum();
+        let first = *indexes.iter().min().unwrap();
+        if suit.is_some() {
+            if best.as_ref().map_or(true, |b| distance < b.1 || (distance == b.1 && first < b.2)) {
+                best = Some((key, distance, first, 0));
+            }
+            continue;
+        }
+        let span = if widest { steps(indexes[0], indexes[1]) } else { 0 };
+        let closer = best.as_ref().map_or(true, |b| distance < b.1 || (distance == b.1 && first < b.2));
+        if best.as_ref().map_or(true, |b| span > b.3 || (span == b.3 && closer)) {
+            best = Some((key, distance, first, span));
+        }
+    }
+    best.map(|b| b.0)
+}
+
+/// A pair taken by a relic: as a bomb takes it, but no power spent, and a light on it goes with it.
+fn relic_take(run: &RunState, id: &str, key: &str) -> Result<RunState, String> {
+    let board = run.board.as_ref().expect("board");
+    let ids: Vec<String> = board.tiles.iter().filter(|t| t.pair_key == key).map(|t| t.id.clone()).collect();
+    let mut taken = crate::powers::take_pair_off_board(run, key).map_err(|r| match r {
+        crate::Refusal::Unsupported(f) => f,
+    })?;
+    match run.get("powersUsedThisRun") {
+        Some(v) => taken.set("powersUsedThisRun", v.clone()),
+        None => {
+            taken.rest.remove("powersUsedThisRun");
+        }
+    }
+    if let Some(Value::Array(_)) = run.get("lanternLitTileIds") {
+        let kept: Vec<String> = string_array(run.get("lanternLitTileIds")).into_iter().filter(|i| !ids.contains(i)).collect();
+        taken.set("lanternLitTileIds", kept.into());
+    }
+    record_trigger(&mut taken, trigger_map(id, "pop", 1.0, Some(&ids)), None);
+    count_use(&mut taken, id);
+    Ok(taken)
+}
+
+fn player_match(before: &RunState, run: &RunState, ctx: &PoolMatch) -> bool {
+    !ctx.clears
+        && !in_study(before)
+        && run.get("zoneReplaying") != Some(&Value::Bool(true))
+        && !before.get("holding").is_some_and(crate::state::js_truthy)
+        && run.board.is_some()
+        && before.board.is_some()
+}
+
+fn scratch_ids(run: &RunState, id: &str) -> Vec<String> {
+    string_array(floor_scratch(run, id).get("tileIds"))
+}
+
+/// `onPoolMatch(before, run, ctx)`.
+pub fn on_pool_match(before: &RunState, run: &mut RunState, ctx: &PoolMatch) -> Result<(), String> {
+    let matched: Vec<String> = ctx.tiles.iter().map(|t| t.id.clone()).collect();
+    for id in live(before) {
+        match id {
+            "conduit_coil" => {
+                if carries(&ctx.tiles, "conduit") {
+                    let ids = trait_light_beside(run, &matched, CONDUIT_COIL_CARDS, "conduit-coil");
+                    light_cards(run, id, &ids, "light");
+                }
+            }
+            "cinder_heart" => {
+                if ctx.clears || ctx.tiles[0].suit() != Some("ember") || run.board.is_none() {
+                    continue;
+                }
+                let lit = string_array(run.get("lanternLitTileIds"));
+                let mut board = run.board.clone().unwrap();
+                for t in board.tiles.iter_mut() {
+                    if lit.contains(&t.id) && t.state == "hidden" {
+                        t.state = "flipped".into();
+                    }
+                }
+                let fresh = crate::match_turn_rules::resolve_lantern_light(&board, &matched, run.nni("turnsThisFloor"), run.run_seed, run.run_rules_version, CINDER_HEART_LIT_FROM_114);
+                light_cards(run, id, &fresh, "light");
+            }
+            "cartographers_pin" => {
+                let (Some(bb), Some(rb)) = (before.board.as_ref(), run.board.clone()) else { continue };
+                if ctx.clears {
+                    continue;
+                }
+                let lit = string_array(run.get("lanternLitTileIds"));
+                for index in matched_cells(bb, &ctx.tiles) {
+                    if !on_board_edge(bb, index) {
+                        continue;
+                    }
+                    let target = across_board(&rb, index).and_then(|a| rb.tiles.get(a));
+                    if let Some(t) = target {
+                        if t.state == "hidden" && !lit.contains(&t.id) && showable(t) {
+                            let ids: Vec<String> = vec![t.id.clone()].into_iter().take(CARTOGRAPHERS_PIN_CARDS).collect();
+                            light_cards(run, id, &ids, "light");
+                            break;
+                        }
+                    }
+                }
+            }
+            "hot_streak" => {
+                if crate::chain_tier_rules::run_chain_tier(before) == "fever" {
+                    pay_gold(run, id, HOT_STREAK_MATCH_GOLD);
+                }
+            }
+            "mend_thread" => {
+                let s = floor_scratch(run, id);
+                let misses = nni_value(s.get("count"));
+                if misses >= MEND_THREAD_MISSES && uses_this_floor(run, id) < MEND_THREAD_LIVES {
+                    let mut n = Map::new();
+                    n.insert("count".into(), json!(misses));
+                    n.insert("armed".into(), true.into());
+                    with_floor_scratch(run, id, n);
+                }
+            }
+            "masons_square" => {
+                let (Some(bb), Some(rb)) = (before.board.as_ref(), run.board.clone()) else { continue };
+                if ctx.clears || run.get("zoneReplaying") == Some(&Value::Bool(true)) {
+                    continue;
+                }
+                let cells: Vec<Option<usize>> = ctx.tiles.iter().map(|t| index_of(bb, &t.id)).collect();
+                let (Some(a), Some(b)) = (cells[0], cells[1]) else { continue };
+                let cols = cols_of(bb);
+                let (ra, ca, rbw, cb) = (a / cols, a % cols, b / cols, b % cols);
+                let corners: Vec<usize> = if ra == rbw || ca == cb { vec![] } else { vec![ra * cols + cb, rbw * cols + ca] };
+                let ids: Vec<String> = corners.iter().filter_map(|&i| rb.tiles.get(i)).filter(|t| showable(t)).map(|t| t.id.clone()).collect();
+                light_cards(run, id, &ids, "light");
+            }
+            "bellows" => {
+                if ctx.clears || run.get("zoneReplaying") == Some(&Value::Bool(true)) {
+                    continue;
+                }
+                let combo = nni_value(before.stats.get("currentStreak"));
+                let stage = crate::combo_heat_perks::combo_heat_stage(combo);
+                // `bellowsHeatStage` is the stage one up, except Cold and the top stage, which stay.
+                if stage == "cold" || stage == "legendary" {
+                    continue;
+                }
+                let was = string_array(before.get("lanternLitTileIds"));
+                let lit: Vec<String> = string_array(run.get("lanternLitTileIds")).into_iter().filter(|i| !was.contains(i)).collect();
+                if !lit.is_empty() {
+                    let n = lit.len() as f64;
+                    record_trigger(run, trigger_map(id, "light", n, Some(&lit)), None);
+                }
+            }
+            "gravediggers_spade" => {
+                if ctx.clears
+                    || in_study(before)
+                    || run.get("zoneReplaying") == Some(&Value::Bool(true))
+                    || before.get("holding").is_some_and(crate::state::js_truthy)
+                    || run.board.is_none()
+                    || before.board.is_none()
+                {
+                    continue;
+                }
+                let first = ctx.tiles[0];
+                if !real_card(first) {
+                    continue;
+                }
+                let row_tile = scratch_ids(run, id).first().cloned();
+                let row_suit = row_tile.as_ref().and_then(|tid| run.board.as_ref().unwrap().tile(tid)).map(|t| t.suit().map(str::to_string));
+                let row_scratch = |run: &mut RunState| {
+                    let mut n = Map::new();
+                    n.insert("tileIds".into(), vec![first.id.clone()].into());
+                    with_floor_scratch(run, id, n);
+                };
+                let open = uses_this_floor(run, id) < GRAVEDIGGERS_SPADE_PER_FLOOR;
+                // `rowSuit == null`: no row, or its card's suit is null/absent.
+                let row_suit = row_suit.flatten();
+                if row_suit.is_none() || row_suit.as_deref() != first.suit() || !open {
+                    row_scratch(run);
+                    continue;
+                }
+                let bb = before.board.as_ref().unwrap();
+                let cells: Vec<usize> = ctx.tiles.iter().filter_map(|t| index_of(bb, &t.id)).collect();
+                let key = reap_target(run.board.as_ref().unwrap(), &cells, &[], bb, false, Some(first.suit()));
+                let Some(key) = key else {
+                    row_scratch(run);
+                    continue;
+                };
+                let mut dug = relic_take(run, id, &key)?;
+                with_floor_scratch(&mut dug, id, Map::new());
+                *run = dug;
+            }
+            "scythe" => {
+                if !player_match(before, run, ctx) {
+                    continue;
+                }
+                let mut s = floor_scratch(run, id);
+                let count = s.get("count").and_then(Value::as_f64).unwrap_or(0.0) + 1.0;
+                s.insert("count".into(), json!(count));
+                with_floor_scratch(run, id, s);
+                if count % SCYTHE_EVERY == 0.0 && uses_this_floor(run, id) < SCYTHE_PER_FLOOR {
+                    let bb = before.board.as_ref().unwrap();
+                    let cells: Vec<usize> = ctx.tiles.iter().filter_map(|t| index_of(bb, &t.id)).collect();
+                    if let Some(key) = reap_target(run.board.as_ref().unwrap(), &cells, &scratch_ids(run, id), bb, false, None) {
+                        *run = relic_take(run, id, &key)?;
+                    }
+                }
+            }
+            "flint" => {
+                if !player_match(before, run, ctx) || nni(ctx.pop_pairs) != 0.0 {
+                    continue;
+                }
+                if uses_this_floor(run, id) < FLINT_PER_FLOOR {
+                    let bb = before.board.as_ref().unwrap();
+                    let cells: Vec<usize> = ctx.tiles.iter().filter_map(|t| index_of(bb, &t.id)).collect();
+                    if let Some(key) = reap_target(run.board.as_ref().unwrap(), &cells, &scratch_ids(run, id), bb, true, None) {
+                        *run = relic_take(run, id, &key)?;
+                    }
+                }
+            }
             _ => {}
         }
     }

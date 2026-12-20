@@ -156,7 +156,7 @@ pub fn take_pair_off_board(run: &RunState, pair_key: &str) -> Step {
 }
 
 /// `countFullyHiddenPairs`.
-fn count_fully_hidden_pairs(tiles: &[Tile]) -> usize {
+pub(crate) fn count_fully_hidden_pairs(tiles: &[Tile]) -> usize {
     let mut counts: Vec<(&str, usize)> = Vec::new();
     for tile in tiles.iter().filter(|t| t.state == "hidden") {
         match counts.iter_mut().find(|(k, _)| *k == tile.pair_key) {
