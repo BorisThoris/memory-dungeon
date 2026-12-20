@@ -3,13 +3,13 @@
   "generator": "scripts/ai-repo-model.mjs",
   "repository": {
     "name": "memory-dungeon",
-    "trackedFileCount": 4321,
-    "codeFileCount": 1786,
-    "exportedSymbolCount": 5890,
+    "trackedFileCount": 4200,
+    "codeFileCount": 1793,
+    "exportedSymbolCount": 5904,
     "contentItemCount": 16,
     "mechanicCount": 120,
     "stateFieldCount": 193,
-    "relationshipCount": 16986
+    "relationshipCount": 17014
   },
   "inventory": [
     {
@@ -2752,7 +2752,7 @@
       "path": "docs/system-diagrams/README.md",
       "category": "documentation",
       "bytes": 33564,
-      "sha256": "7a1a3cb7b8de6bef64860abd0ac546dd76384afc3d9e53b98858051cbf7f2756"
+      "sha256": "46375f4852698095153199b117cee8e2e08b15c08c598601a32d2c35bfd97056"
     },
     {
       "path": "docs/THESIS_THE_ADDICTIVE_LOOP.md",
@@ -5969,12 +5969,6 @@
       "category": "script",
       "bytes": 11460,
       "sha256": "ed5d80c3b3e1ec691480302440d72e317d5553ac8a3f06d52276dd253890a3c1"
-    },
-    {
-      "path": "scripts/pixel-art/pixelate-ui.py",
-      "category": "script",
-      "bytes": 2818,
-      "sha256": "a9880f664829fdc7c8f0af8076688c29212fa3a1944900f56c460b20058836e3"
     },
     {
       "path": "scripts/play/build-aab.ps1",
@@ -10251,8 +10245,8 @@
     {
       "path": "src/renderer/assets/preloadStartupAssets.ts",
       "category": "source",
-      "bytes": 12767,
-      "sha256": "ddb8209aaa3e2090f9d2b01d3de78db2ab4b1ea4154d767e90f5ee57bebf95da"
+      "bytes": 12624,
+      "sha256": "23f1ee33dcfb9f7063bfe1b3922c68f4a80aeb90507cccadd929b627883158c5"
     },
     {
       "path": "src/renderer/assets/README.md",
@@ -10493,774 +10487,6 @@
       "category": "source",
       "bytes": 6409385,
       "sha256": "df5aa85b14bbdd2fcc650bbd372fbe6814b342a20be87be9a23bbaae710fd855"
-    },
-    {
-      "path": "src/renderer/assets/ui-pixel/achievements/ach-banned-warden.png",
-      "category": "source",
-      "bytes": 2354,
-      "sha256": "28220ae99d9c93049d1488ab5f3b6a8d886e0fca8603ac694db791e53083fb19"
-    },
-    {
-      "path": "src/renderer/assets/ui-pixel/achievements/ach-cartographer-no-miss.png",
-      "category": "source",
-      "bytes": 2219,
-      "sha256": "59329efdeb061e5eb11a5accf24a7c92feeec9c2a5189fc212bf1fd8673c60b0"
-    },
-    {
-      "path": "src/renderer/assets/ui-pixel/achievements/ach-chain-reaction.png",
-      "category": "source",
-      "bytes": 1932,
-      "sha256": "43ae2cca0a9f963d42dd538af9197663f3b3718e9ca66dde144e7c71f4190855"
-    },
-    {
-      "path": "src/renderer/assets/ui-pixel/achievements/ach-chain-thirty.png",
-      "category": "source",
-      "bytes": 2053,
-      "sha256": "8810befe39dee5310dab613f782c5633a58c09fee9963e611d993a2d2b095b01"
-    },
-    {
-      "path": "src/renderer/assets/ui-pixel/achievements/ach-chunk-six.png",
-      "category": "source",
-      "bytes": 1735,
-      "sha256": "8aff00c40f8d33d29fbd344c7b19071ae434829e6364c6f45c9f7b5b1d7d9e4b"
-    },
-    {
-      "path": "src/renderer/assets/ui-pixel/achievements/ach-confluence-no-miss.png",
-      "category": "source",
-      "bytes": 2392,
-      "sha256": "8811e938fb5c7109333479cfde097615c565995e174f502a4b12303b3dc2ac3a"
-    },
-    {
-      "path": "src/renderer/assets/ui-pixel/achievements/ach-daily-clear.png",
-      "category": "source",
-      "bytes": 2483,
-      "sha256": "b17e54c21a4050febe49d2da58005e53a23a1ac92b8a344c66b4afa8ca27eecf"
-    },
-    {
-      "path": "src/renderer/assets/ui-pixel/achievements/ach-daily-warden.png",
-      "category": "source",
-      "bytes": 2461,
-      "sha256": "cdb796f41cd7072bb671e700182d6fe64824972e053306d0bd1e4b3899100af8"
-    },
-    {
-      "path": "src/renderer/assets/ui-pixel/achievements/ach-depth-fifteen.png",
-      "category": "source",
-      "bytes": 1972,
-      "sha256": "803489a184a5d8834a65015ed169d2c434885d857055a3946e54a2fe9b818342"
-    },
-    {
-      "path": "src/renderer/assets/ui-pixel/achievements/ach-depth-five.png",
-      "category": "source",
-      "bytes": 2164,
-      "sha256": "12e07d7875aab00a75b66944f39502f29db52e5dbe5a95a39549c8bb9c710b30"
-    },
-    {
-      "path": "src/renderer/assets/ui-pixel/achievements/ach-depth-ten.png",
-      "category": "source",
-      "bytes": 1934,
-      "sha256": "05749c5287f114f8467efe6caa14cd1ca1b7b6bd0f68318daf6d283625b9e8d1"
-    },
-    {
-      "path": "src/renderer/assets/ui-pixel/achievements/ach-depth-twenty.png",
-      "category": "source",
-      "bytes": 1905,
-      "sha256": "86a0ebca196e8c95336978b184c9bec7c3d0e2a8fc6527d1f9856f57cc729bcb"
-    },
-    {
-      "path": "src/renderer/assets/ui-pixel/achievements/ach-endless-cycle.png",
-      "category": "source",
-      "bytes": 2406,
-      "sha256": "bc1340bc6da44d6e8e8379306127af1cce7ebcf406b6d84dfa05a535be13b9e8"
-    },
-    {
-      "path": "src/renderer/assets/ui-pixel/achievements/ach-endless-entered.png",
-      "category": "source",
-      "bytes": 2001,
-      "sha256": "8a0479be400321c6c1c57b59a6c4087781cbfb166e1101bf0632e9d8362a1622"
-    },
-    {
-      "path": "src/renderer/assets/ui-pixel/achievements/ach-endless-ten.png",
-      "category": "source",
-      "bytes": 1656,
-      "sha256": "2ade2a55d9f18d1d8c22a14e2a59441fb307bf5dab43fb4e48069b31e2d010f5"
-    },
-    {
-      "path": "src/renderer/assets/ui-pixel/achievements/ach-endless-twenty.png",
-      "category": "source",
-      "bytes": 1450,
-      "sha256": "0f6d29f802d88b2592b0225b67266576b70cb3f87e0307188c28d440a957b6a6"
-    },
-    {
-      "path": "src/renderer/assets/ui-pixel/achievements/ach-extreme-fever.png",
-      "category": "source",
-      "bytes": 1811,
-      "sha256": "1815f95df35fc9772192046a1cb2e2575597d248b9473c5553d390e6ff6395e3"
-    },
-    {
-      "path": "src/renderer/assets/ui-pixel/achievements/ach-first-clear.png",
-      "category": "source",
-      "bytes": 2085,
-      "sha256": "f2adc92bc52c13b07c006549a281f57fd22eb212630ff5ebaca32d18a6c128f7"
-    },
-    {
-      "path": "src/renderer/assets/ui-pixel/achievements/ach-first-fever.png",
-      "category": "source",
-      "bytes": 1469,
-      "sha256": "b4293be5c4d74c8ebe32c601d64e049efa46a958d3ce9ac2c483384dff33012d"
-    },
-    {
-      "path": "src/renderer/assets/ui-pixel/achievements/ach-floor-gold-hundred.png",
-      "category": "source",
-      "bytes": 2525,
-      "sha256": "c7368549ee48c2d1ea41e2f94deda04688656837e71a70c9cc3bb00d9c5c76fc"
-    },
-    {
-      "path": "src/renderer/assets/ui-pixel/achievements/ach-full-hands.png",
-      "category": "source",
-      "bytes": 2131,
-      "sha256": "3f5e6a3b82c0961ac27a4bbabc78cd87ace929b3bce25c76ffe29cd67283c523"
-    },
-    {
-      "path": "src/renderer/assets/ui-pixel/achievements/ach-keeper-no-miss.png",
-      "category": "source",
-      "bytes": 2379,
-      "sha256": "913bf0fec45ca02e463a9faa968837d7958e4adfdc4356b0040af67f0ea4ac37"
-    },
-    {
-      "path": "src/renderer/assets/ui-pixel/achievements/ach-kit-every.png",
-      "category": "source",
-      "bytes": 2068,
-      "sha256": "78acebe5a103600c9e3b99c3600082128fa2a747cc5ca63a580f6473621982f7"
-    },
-    {
-      "path": "src/renderer/assets/ui-pixel/achievements/ach-kit-keeper.png",
-      "category": "source",
-      "bytes": 2067,
-      "sha256": "1929da0b9fdefe1a614af20fc0a00761cafed805379eaf4de562ca65c19f7656"
-    },
-    {
-      "path": "src/renderer/assets/ui-pixel/achievements/ach-last-life.png",
-      "category": "source",
-      "bytes": 1820,
-      "sha256": "06553b2c99612bce141b9823383b6e07dd35579438e7afa0cf874371df54e79e"
-    },
-    {
-      "path": "src/renderer/assets/ui-pixel/achievements/ach-level-five.png",
-      "category": "source",
-      "bytes": 1737,
-      "sha256": "95e5a10ab48cd08a4b0da89d0d179fef57796488e01996f34bd60fbe86725ea3"
-    },
-    {
-      "path": "src/renderer/assets/ui-pixel/achievements/ach-no-powers-ten.png",
-      "category": "source",
-      "bytes": 2401,
-      "sha256": "c813a3bc1d2104178eec2ea14bf76de661927e225e98a15e75b665193288106f"
-    },
-    {
-      "path": "src/renderer/assets/ui-pixel/achievements/ach-nothing-held-it.png",
-      "category": "source",
-      "bytes": 2325,
-      "sha256": "fd2f65ec4c248ea6dc0911c7b1b63c5b40a39dd0e0a44cb80cd9aebb28e65df3"
-    },
-    {
-      "path": "src/renderer/assets/ui-pixel/achievements/ach-par-fifteen-under.png",
-      "category": "source",
-      "bytes": 2353,
-      "sha256": "e844c4cc63e31125e5d96d72832329a3d7652bf4ab65d5b801732f9617820c08"
-    },
-    {
-      "path": "src/renderer/assets/ui-pixel/achievements/ach-pendulum-full.png",
-      "category": "source",
-      "bytes": 1737,
-      "sha256": "9ad871922393110bc86600a204514223fdc7e4632d34d30c884f1b1fadca9cb9"
-    },
-    {
-      "path": "src/renderer/assets/ui-pixel/achievements/ach-perfect-clear.png",
-      "category": "source",
-      "bytes": 2561,
-      "sha256": "e7174ebbc9f288a358832f3884da93886f3ad368f849860410ba0abfeff3567c"
-    },
-    {
-      "path": "src/renderer/assets/ui-pixel/achievements/ach-reach-cartographer.png",
-      "category": "source",
-      "bytes": 1924,
-      "sha256": "2937bdecdbaafbf47fb72e59d10774d56f9c59d70279d36f809d6b1dda1195c4"
-    },
-    {
-      "path": "src/renderer/assets/ui-pixel/achievements/ach-reach-keeper.png",
-      "category": "source",
-      "bytes": 1447,
-      "sha256": "e98e71c450a7f66da419dd6c77340aa20a5ede94b227b5806651ce6b65164017"
-    },
-    {
-      "path": "src/renderer/assets/ui-pixel/achievements/ach-reach-warden.png",
-      "category": "source",
-      "bytes": 2506,
-      "sha256": "860a110ccc4b73acbb7af3dac457c9316ef208d4d314795a1225cc0f44a88bdc"
-    },
-    {
-      "path": "src/renderer/assets/ui-pixel/achievements/ach-realm-depth-ten.png",
-      "category": "source",
-      "bytes": 3163,
-      "sha256": "771cab75d99d72c3470cac4675dddd04f3238bec69afb693b4c886f0866ff914"
-    },
-    {
-      "path": "src/renderer/assets/ui-pixel/achievements/ach-relic-chorus.png",
-      "category": "source",
-      "bytes": 1945,
-      "sha256": "6733f262f99a301cb508562c4d76abf4d51d8f14ef706350c5a85ff677235c35"
-    },
-    {
-      "path": "src/renderer/assets/ui-pixel/achievements/ach-runs-fifty.png",
-      "category": "source",
-      "bytes": 2175,
-      "sha256": "d02be29dacf63928963b08465229d76596301ee8708c85a6142f84a0b7d0e140"
-    },
-    {
-      "path": "src/renderer/assets/ui-pixel/achievements/ach-runs-five.png",
-      "category": "source",
-      "bytes": 2078,
-      "sha256": "6b48942b411732246bea6b3c73cb947efe430a2f235ab9ed1fc0dc862e0b34ca"
-    },
-    {
-      "path": "src/renderer/assets/ui-pixel/achievements/ach-runs-hundred.png",
-      "category": "source",
-      "bytes": 2213,
-      "sha256": "f161a226518241bf33c6cb7bd60317abf38eb247f1448fb45a4a67ac13c5ea04"
-    },
-    {
-      "path": "src/renderer/assets/ui-pixel/achievements/ach-runs-ten.png",
-      "category": "source",
-      "bytes": 2177,
-      "sha256": "33a1fc78063cb89824a82e53e66dfb867877a7ac198f4aa1a3b77526e2b426ac"
-    },
-    {
-      "path": "src/renderer/assets/ui-pixel/achievements/ach-runs-twenty-five.png",
-      "category": "source",
-      "bytes": 1837,
-      "sha256": "c1f94c455e32c585c6ddcc7ed4c3709f214afdaa0b6e3a492f84d45610fde866"
-    },
-    {
-      "path": "src/renderer/assets/ui-pixel/achievements/ach-score-ten-thousand.png",
-      "category": "source",
-      "bytes": 1799,
-      "sha256": "6711294d8878c29f7ed2e3aa4680b2f3566dffee823586efaab3a4ffcef5bb63"
-    },
-    {
-      "path": "src/renderer/assets/ui-pixel/achievements/ach-score-thousand.png",
-      "category": "source",
-      "bytes": 2276,
-      "sha256": "938f0bf1b9620cc3ad406406a064fd60e77f4740afacc3581362eb41bc9470d2"
-    },
-    {
-      "path": "src/renderer/assets/ui-pixel/achievements/ach-streak-ten.png",
-      "category": "source",
-      "bytes": 1960,
-      "sha256": "0d12c1aef143fc1f5f1f2ff762e52b608007c9c987454f33ac630d11bf71c4ca"
-    },
-    {
-      "path": "src/renderer/assets/ui-pixel/achievements/ach-three-mutators-no-miss.png",
-      "category": "source",
-      "bytes": 2225,
-      "sha256": "5c1c195dacd78c613a3086dc30c875cceec01728a91773e9d9a2f185b35b10e2"
-    },
-    {
-      "path": "src/renderer/assets/ui-pixel/achievements/ach-trait-scholar.png",
-      "category": "source",
-      "bytes": 1604,
-      "sha256": "b575000afd8b9601f6013c7088132d8c235bd228b7ae8e18889f8413212ee3cd"
-    },
-    {
-      "path": "src/renderer/assets/ui-pixel/achievements/ach-warden-felled.png",
-      "category": "source",
-      "bytes": 2239,
-      "sha256": "3354b4621f1728b5d282329ed2b12a74d29525242567f5c7fc999a5d1320a784"
-    },
-    {
-      "path": "src/renderer/assets/ui-pixel/achievements/ach-warden-no-miss.png",
-      "category": "source",
-      "bytes": 2555,
-      "sha256": "93b3c84838abf0a1d25fa700b48584d73401cfbcdbe0f08e9c25dfd5aebb480f"
-    },
-    {
-      "path": "src/renderer/assets/ui-pixel/achievements/ach-zone-four-perfect.png",
-      "category": "source",
-      "bytes": 2828,
-      "sha256": "67858ca3437f6bbaa82a0f67e94f826fb552fd04e53ad13c642f963f7b326544"
-    },
-    {
-      "path": "src/renderer/assets/ui-pixel/doors/door-ember-base.png",
-      "category": "source",
-      "bytes": 5038,
-      "sha256": "62abd77e8c076e1594aa0d750e9e781e0fd8634f0a5c9a497665f9078839eb90"
-    },
-    {
-      "path": "src/renderer/assets/ui-pixel/doors/door-ember-glow.png",
-      "category": "source",
-      "bytes": 3555,
-      "sha256": "115a637e15f26c14751f4503a5dfd7cc941bbb28e4966a6c6682a4ec2a38b050"
-    },
-    {
-      "path": "src/renderer/assets/ui-pixel/doors/door-frost-base.png",
-      "category": "source",
-      "bytes": 6015,
-      "sha256": "187af2345dcc58ecccd2dffac3bb9420d7e77749f966b259a0da45e53166cccd"
-    },
-    {
-      "path": "src/renderer/assets/ui-pixel/doors/door-frost-glow.png",
-      "category": "source",
-      "bytes": 5232,
-      "sha256": "86d45837f7a9974fcb2ed12a3b0f0ab9f1fd3dcf5bf0e80a2a23a55c08ab459c"
-    },
-    {
-      "path": "src/renderer/assets/ui-pixel/doors/door-grove-base.png",
-      "category": "source",
-      "bytes": 6885,
-      "sha256": "cbfa908569bbed0e282b54d8f4095854e2f2c92fd71cfeb2ca67e36a6f4023d3"
-    },
-    {
-      "path": "src/renderer/assets/ui-pixel/doors/door-grove-glow.png",
-      "category": "source",
-      "bytes": 2608,
-      "sha256": "095a8a79cbcff1e2444ee9a28cee27a29937fa43519c29b7d8bc37d3fe9d236a"
-    },
-    {
-      "path": "src/renderer/assets/ui-pixel/doors/door-storm-base.png",
-      "category": "source",
-      "bytes": 4420,
-      "sha256": "fea2531836746436d67ad87be87592d3a2382f14ade3dc9fe8292e7d7c7c47c7"
-    },
-    {
-      "path": "src/renderer/assets/ui-pixel/doors/door-storm-glow.png",
-      "category": "source",
-      "bytes": 3597,
-      "sha256": "97d127887403069aa53e4ac1b31a36aaf62030d1ad6d19f1bf7e19ec02252f66"
-    },
-    {
-      "path": "src/renderer/assets/ui-pixel/doors/door-tide-base.png",
-      "category": "source",
-      "bytes": 5250,
-      "sha256": "0aa36f4d6e31561abfec299f50ad2d4e002208a93cc004e6d31a55a9b081efd5"
-    },
-    {
-      "path": "src/renderer/assets/ui-pixel/doors/door-tide-glow.png",
-      "category": "source",
-      "bytes": 4899,
-      "sha256": "f93b38cee0b8b226033972f023ac774ec8ac76304194e60a88480d410d5808eb"
-    },
-    {
-      "path": "src/renderer/assets/ui-pixel/emblems/emblem-cartographer.png",
-      "category": "source",
-      "bytes": 2948,
-      "sha256": "05d37f04b4afcdfdd3c9a10c34587eeecdf101d86a5e054edd78830076ac28ad"
-    },
-    {
-      "path": "src/renderer/assets/ui-pixel/emblems/emblem-keeper.png",
-      "category": "source",
-      "bytes": 2645,
-      "sha256": "532a9d547e5be0815a1b87b5cb694f1b5a017ec39161b4f2c89da31e988fe40d"
-    },
-    {
-      "path": "src/renderer/assets/ui-pixel/emblems/emblem-warden.png",
-      "category": "source",
-      "bytes": 2316,
-      "sha256": "a0b3986d111bb5d96eb1437469f39fbe70838e80788acfbf8a2ae33f66def31a"
-    },
-    {
-      "path": "src/renderer/assets/ui-pixel/pixelUiArt.ts",
-      "category": "source",
-      "bytes": 1835,
-      "sha256": "85dace983811d0c0f4422b1f11d2c894620a2d951a32c7dc413cb1960e97e7d2"
-    },
-    {
-      "path": "src/renderer/assets/ui-pixel/relics/relic-almanac.png",
-      "category": "source",
-      "bytes": 1708,
-      "sha256": "dde6e3bd4f7f0d98f844410f8e6a886a0f7a69e1c5dc57c7436a042fe203a933"
-    },
-    {
-      "path": "src/renderer/assets/ui-pixel/relics/relic-anvil.png",
-      "category": "source",
-      "bytes": 1716,
-      "sha256": "fb0b0c7c3c7373332c0eb254c0e622e40afe3a7995050c40507880b830f9de4d"
-    },
-    {
-      "path": "src/renderer/assets/ui-pixel/relics/relic-bellows.png",
-      "category": "source",
-      "bytes": 1958,
-      "sha256": "b30b30525f93b55a2dc6900edd3aced2826571a2f5e13a7d53a3b925332481cc"
-    },
-    {
-      "path": "src/renderer/assets/ui-pixel/relics/relic-blood-price.png",
-      "category": "source",
-      "bytes": 1369,
-      "sha256": "61564a97727d511c2cd74592289100461069c84c9fcaac788b5bf07cd85dfd70"
-    },
-    {
-      "path": "src/renderer/assets/ui-pixel/relics/relic-bone-heart.png",
-      "category": "source",
-      "bytes": 1772,
-      "sha256": "fe3ea546c7e60a2842971d32a8eedf49415d1aa1470a734293bdc25c1e7c44fa"
-    },
-    {
-      "path": "src/renderer/assets/ui-pixel/relics/relic-cartographers-pin.png",
-      "category": "source",
-      "bytes": 1770,
-      "sha256": "0ec3b1fade1ee61e47a7c248d5a227670997a8660959c6331f5e7d10263c8663"
-    },
-    {
-      "path": "src/renderer/assets/ui-pixel/relics/relic-chalk-mark.png",
-      "category": "source",
-      "bytes": 1838,
-      "sha256": "9893a335cc8c1af9364644b4ed453f427d3939bbc7dd057720241b625f7d2c4c"
-    },
-    {
-      "path": "src/renderer/assets/ui-pixel/relics/relic-cinder-heart.png",
-      "category": "source",
-      "bytes": 1710,
-      "sha256": "0c7a11d21098f83555fe7c6bd608926cfcfd3ec919347390477dc938760b9301"
-    },
-    {
-      "path": "src/renderer/assets/ui-pixel/relics/relic-clean-sweep.png",
-      "category": "source",
-      "bytes": 1190,
-      "sha256": "a66c5444d60747923e9ff8db2d908d1c628b36b167162a82f6803fa499f05c22"
-    },
-    {
-      "path": "src/renderer/assets/ui-pixel/relics/relic-compass-needle.png",
-      "category": "source",
-      "bytes": 2498,
-      "sha256": "cf81e0f4e058199341384d4c30e244ccaa5a6559daed0f428c0e7754bc51231b"
-    },
-    {
-      "path": "src/renderer/assets/ui-pixel/relics/relic-conduit-coil.png",
-      "category": "source",
-      "bytes": 1993,
-      "sha256": "70ceaef4bf4037bea54bb649e72297e2153e9819f2a40693e3360be5e4a95295"
-    },
-    {
-      "path": "src/renderer/assets/ui-pixel/relics/relic-conduit-lens.png",
-      "category": "source",
-      "bytes": 2266,
-      "sha256": "b7db95157b2ce31cbe2d3bcfe2617457a7ea70351a00a71956325ec8159a569e"
-    },
-    {
-      "path": "src/renderer/assets/ui-pixel/relics/relic-cornerstone.png",
-      "category": "source",
-      "bytes": 1762,
-      "sha256": "478d71ab671086c650e283c539a9188e8205415c0efc847c31fcfe7ed74ab9af"
-    },
-    {
-      "path": "src/renderer/assets/ui-pixel/relics/relic-deep-pockets.png",
-      "category": "source",
-      "bytes": 3130,
-      "sha256": "3dc51168db56be1bd972ff281d758c4167a01884fc4e7876535c886b73bb3c63"
-    },
-    {
-      "path": "src/renderer/assets/ui-pixel/relics/relic-echo-bell.png",
-      "category": "source",
-      "bytes": 1850,
-      "sha256": "cdadd967402abe5e49a2d9ad869911d79147109632a47703704646b24aa5c9e9"
-    },
-    {
-      "path": "src/renderer/assets/ui-pixel/relics/relic-echo-drum.png",
-      "category": "source",
-      "bytes": 2042,
-      "sha256": "eae04d88019118d1bd1d6c997b9644d0cc20c6bf91e132418b062f79582bb34c"
-    },
-    {
-      "path": "src/renderer/assets/ui-pixel/relics/relic-flint.png",
-      "category": "source",
-      "bytes": 2086,
-      "sha256": "b154e9f1b0a017a4145ef12c6c6328ebf32b3d3e6975f72b332e6d88ca07643e"
-    },
-    {
-      "path": "src/renderer/assets/ui-pixel/relics/relic-frenzy-dial.png",
-      "category": "source",
-      "bytes": 1459,
-      "sha256": "2b6dc8e0f89ba9c54a82bf580232e30cb1e949143e96e36fc63073394f9a4f2e"
-    },
-    {
-      "path": "src/renderer/assets/ui-pixel/relics/relic-fuse-cord.png",
-      "category": "source",
-      "bytes": 1543,
-      "sha256": "a187743689f958449cbdf0cdddf42d4b9a366ab426e8e113bad38aec665a9292"
-    },
-    {
-      "path": "src/renderer/assets/ui-pixel/relics/relic-gamblers-purse.png",
-      "category": "source",
-      "bytes": 2160,
-      "sha256": "20415e4e74bc0add8708c223682f4892932ccc401513928d6dd7ef5b511f93c2"
-    },
-    {
-      "path": "src/renderer/assets/ui-pixel/relics/relic-gilded-chain.png",
-      "category": "source",
-      "bytes": 1600,
-      "sha256": "a346e96887ead9ce7b98f650d108af705db98ebd9551889d52eefd01c951360d"
-    },
-    {
-      "path": "src/renderer/assets/ui-pixel/relics/relic-glass-crown.png",
-      "category": "source",
-      "bytes": 2561,
-      "sha256": "b51a410311aa99c90dd77916cf4969e2a0b93f0d0935126365f70c9d0456ae81"
-    },
-    {
-      "path": "src/renderer/assets/ui-pixel/relics/relic-gleaners-basket.png",
-      "category": "source",
-      "bytes": 2636,
-      "sha256": "0e845613bfe2139e07063b9c3befd69a88ae8fcf13e06d23c2ff5b028bd66070"
-    },
-    {
-      "path": "src/renderer/assets/ui-pixel/relics/relic-gravediggers-spade.png",
-      "category": "source",
-      "bytes": 1294,
-      "sha256": "397d38040c6e75afd4ec7ce4743eed700d91e999fd8df6db63a2a622e39b4bb9"
-    },
-    {
-      "path": "src/renderer/assets/ui-pixel/relics/relic-heavy-mallet.png",
-      "category": "source",
-      "bytes": 1729,
-      "sha256": "7df5b88c42510cd824f3e2ee0ef49d7346fef978ffd13ba498dc05310cccd13d"
-    },
-    {
-      "path": "src/renderer/assets/ui-pixel/relics/relic-hot-streak.png",
-      "category": "source",
-      "bytes": 1114,
-      "sha256": "d5e84e2d745948f64451a9cf758cc1df94bda4254bd54de322ad8a2e2fb42faa"
-    },
-    {
-      "path": "src/renderer/assets/ui-pixel/relics/relic-interest-coin.png",
-      "category": "source",
-      "bytes": 1280,
-      "sha256": "1af2fa2169516790a6e474b2a6cd5ed216cf3f887e3c9d9c74fe0b58f6aca061"
-    },
-    {
-      "path": "src/renderer/assets/ui-pixel/relics/relic-jewelers-loupe.png",
-      "category": "source",
-      "bytes": 1614,
-      "sha256": "fbb933117bfb62d2ac2aca5a99e0fb87c9e1af30a6de8a3bdaeaf59261693350"
-    },
-    {
-      "path": "src/renderer/assets/ui-pixel/relics/relic-keystone.png",
-      "category": "source",
-      "bytes": 1681,
-      "sha256": "0f387e0731faca50c928a9826f90a06abeb0c17ad0d9125eebaae591fe368692"
-    },
-    {
-      "path": "src/renderer/assets/ui-pixel/relics/relic-kinship-knot.png",
-      "category": "source",
-      "bytes": 2240,
-      "sha256": "1889fb0208437bf697e4ea1761ea7892f978b90b8f998f1da840251ea8097fe3"
-    },
-    {
-      "path": "src/renderer/assets/ui-pixel/relics/relic-lead-apron.png",
-      "category": "source",
-      "bytes": 1715,
-      "sha256": "c6c377d088fd71090bf003d5bdb6d083651e75455320a5dcb54f5bf4acafb165"
-    },
-    {
-      "path": "src/renderer/assets/ui-pixel/relics/relic-lodestone.png",
-      "category": "source",
-      "bytes": 1843,
-      "sha256": "6b590222ab407888db09d386cbe4d4d37425b9394d4446b30687d442c3f46eda"
-    },
-    {
-      "path": "src/renderer/assets/ui-pixel/relics/relic-long-look.png",
-      "category": "source",
-      "bytes": 1831,
-      "sha256": "051e697d66bf9b19d53cf507df2c21fba45e1342bd740dd6e889b3df9a000e58"
-    },
-    {
-      "path": "src/renderer/assets/ui-pixel/relics/relic-masons-square.png",
-      "category": "source",
-      "bytes": 1474,
-      "sha256": "a68c386bfb9affef527faa3527146720ed8b8611bac5e8d35f130f3cdbef9fc5"
-    },
-    {
-      "path": "src/renderer/assets/ui-pixel/relics/relic-mend-thread.png",
-      "category": "source",
-      "bytes": 1044,
-      "sha256": "42b7d2bed5457e37e8d0f9d9a20fcf15d58648708374cf65e61108ba4982b83c"
-    },
-    {
-      "path": "src/renderer/assets/ui-pixel/relics/relic-minted-halo.png",
-      "category": "source",
-      "bytes": 2185,
-      "sha256": "97bf0633e2fda8a51705b5750bc0f321c3f1dea86d0095dec61715b61cc95b1b"
-    },
-    {
-      "path": "src/renderer/assets/ui-pixel/relics/relic-misers-purse.png",
-      "category": "source",
-      "bytes": 2570,
-      "sha256": "c68e0f4313a4f28d4301ee8b7cd232a73db44f41bad0a1e070df821c95319317"
-    },
-    {
-      "path": "src/renderer/assets/ui-pixel/relics/relic-moss-heart.png",
-      "category": "source",
-      "bytes": 1730,
-      "sha256": "eabbbde51184c3f227bc47a684c7cbe48104b33f141bb8c396301d6631ba3fcd"
-    },
-    {
-      "path": "src/renderer/assets/ui-pixel/relics/relic-pendulum.png",
-      "category": "source",
-      "bytes": 1724,
-      "sha256": "aa3bf698a1f6c89bea14e8eefd1561c31eefbd84ae7bf1b795003930e9a57e44"
-    },
-    {
-      "path": "src/renderer/assets/ui-pixel/relics/relic-plumb-line.png",
-      "category": "source",
-      "bytes": 1347,
-      "sha256": "938a9d3f390fb164a8c51cb40369be05cf8502224e05254cd6c168c592646042"
-    },
-    {
-      "path": "src/renderer/assets/ui-pixel/relics/relic-powder-keg.png",
-      "category": "source",
-      "bytes": 1776,
-      "sha256": "51d1bbfd2f4d47e3e08120bcd16174dabb4528654fc9042d0f7a86ed34d4c7ca"
-    },
-    {
-      "path": "src/renderer/assets/ui-pixel/relics/relic-quench-tongs.png",
-      "category": "source",
-      "bytes": 1172,
-      "sha256": "f8131dad67219b871220489758de05f3a098fd6750375ec4eac592c1cd09ebd0"
-    },
-    {
-      "path": "src/renderer/assets/ui-pixel/relics/relic-scouts-cord.png",
-      "category": "source",
-      "bytes": 1228,
-      "sha256": "0200cf0fa99d51a4a54da859d51e9d9223081a811fc30bacf75d08e3d7862a9d"
-    },
-    {
-      "path": "src/renderer/assets/ui-pixel/relics/relic-scythe.png",
-      "category": "source",
-      "bytes": 1626,
-      "sha256": "c07d42018df820daa141d9ba7c23c797913b08bfe80e395c6e4044f85990aeb7"
-    },
-    {
-      "path": "src/renderer/assets/ui-pixel/relics/relic-second-wind.png",
-      "category": "source",
-      "bytes": 1828,
-      "sha256": "9e4d3b4166f8e5bbcaada77a7020ff60a9d6a66267e3ea423e0e25f007f4c483"
-    },
-    {
-      "path": "src/renderer/assets/ui-pixel/relics/relic-sickle.png",
-      "category": "source",
-      "bytes": 1331,
-      "sha256": "e389f1683f8c208c2283d2e05d92df04e7f456b0158420896379283d42ad1874"
-    },
-    {
-      "path": "src/renderer/assets/ui-pixel/relics/relic-spyglass.png",
-      "category": "source",
-      "bytes": 1995,
-      "sha256": "776499326dc867a9cae781f95d15a060cbeca1b6ee22c0ce3b2a6c7072416af6"
-    },
-    {
-      "path": "src/renderer/assets/ui-pixel/relics/relic-stasis-anchor.png",
-      "category": "source",
-      "bytes": 1717,
-      "sha256": "e11c3156733c468971823105b0d562f71fdeec5121d4dbe931cd9a520150f63a"
-    },
-    {
-      "path": "src/renderer/assets/ui-pixel/relics/relic-stasis-seal.png",
-      "category": "source",
-      "bytes": 1835,
-      "sha256": "b9a9ac6d955274acb72f581c5b527af959c44eafbc74f3686c2363d406b18a6d"
-    },
-    {
-      "path": "src/renderer/assets/ui-pixel/relics/relic-surveyors-chain.png",
-      "category": "source",
-      "bytes": 2163,
-      "sha256": "e73604b40b128083edd6871070b549e6da25e80ef29247a7fbb6ea7c49e634bd"
-    },
-    {
-      "path": "src/renderer/assets/ui-pixel/relics/relic-tallow-candle.png",
-      "category": "source",
-      "bytes": 1541,
-      "sha256": "6e5e04173d80cf34bc179f09e1cdde5409275be63f674c6f3825134e0a8394cb"
-    },
-    {
-      "path": "src/renderer/assets/ui-pixel/relics/relic-tide-heart.png",
-      "category": "source",
-      "bytes": 1906,
-      "sha256": "ed449b947d3f4b703d5cfb0058344166323eeabcdf916400ec0c5722afde8816"
-    },
-    {
-      "path": "src/renderer/assets/ui-pixel/relics/relic-whisper-coin.png",
-      "category": "source",
-      "bytes": 1518,
-      "sha256": "e03ae55c4b8b83c417d8cde764e86a10060e499e71182a1b9739f486f084d294"
-    },
-    {
-      "path": "src/renderer/assets/ui-pixel/residents/resident-gossiping-skull.png",
-      "category": "source",
-      "bytes": 2751,
-      "sha256": "10cbbdddd0ca483cb65b634dfbfccbbc97b3c7e0d8ed46c46353c7b6edc33dbf"
-    },
-    {
-      "path": "src/renderer/assets/ui-pixel/residents/resident-hoarding-rat.png",
-      "category": "source",
-      "bytes": 2650,
-      "sha256": "8299add1b2971a2972c4265b7c4d4ae54b72b902f736e4fc939edaee0aaeffc6"
-    },
-    {
-      "path": "src/renderer/assets/ui-pixel/residents/resident-lost-sock.png",
-      "category": "source",
-      "bytes": 2790,
-      "sha256": "8d30708ced821b59678740d8a14125f917b518f8f9d7becb211131b8740e6791"
-    },
-    {
-      "path": "src/renderer/assets/ui-pixel/residents/resident-nervous-torchbearer.png",
-      "category": "source",
-      "bytes": 2315,
-      "sha256": "ef2e8e9a6e5acacd0b947d180d7e753d05fd185efe60ac1d76cd1fc3cc2fd15f"
-    },
-    {
-      "path": "src/renderer/assets/ui-pixel/residents/resident-off-duty-guard.png",
-      "category": "source",
-      "bytes": 2866,
-      "sha256": "31b2fdcc26df3d68fbc751bd2d001d801c1e711d13665e7e36c68d1818e0af4f"
-    },
-    {
-      "path": "src/renderer/assets/ui-pixel/residents/resident-sticky-toffee.png",
-      "category": "source",
-      "bytes": 2408,
-      "sha256": "8ecd327188c1c08d0d694e00ae3116b36146786a1fffaffeefce650831bcf7d9"
-    },
-    {
-      "path": "src/renderer/assets/ui-pixel/wares/ware-bomb.png",
-      "category": "source",
-      "bytes": 2259,
-      "sha256": "e6e771e8252220a7268634e7ce4b9571e5a0c46284f752781ed841d71877ed40"
-    },
-    {
-      "path": "src/renderer/assets/ui-pixel/wares/ware-inscribe.png",
-      "category": "source",
-      "bytes": 2358,
-      "sha256": "0646b2e2c2c5edb2b77247b8fb78634619c3086d61a8341be0999c820b8bc428"
-    },
-    {
-      "path": "src/renderer/assets/ui-pixel/wares/ware-miss.png",
-      "category": "source",
-      "bytes": 1648,
-      "sha256": "7722c6abe27323232838500afe2e09899917d3bac7af4ae203235ce7e8a74b08"
-    },
-    {
-      "path": "src/renderer/assets/ui-pixel/wares/ware-peek.png",
-      "category": "source",
-      "bytes": 1843,
-      "sha256": "5d0009acc89cfd39c94578e8fba22cdc7bc76af3cdcc58840e9f02fbb4e979f7"
-    },
-    {
-      "path": "src/renderer/assets/ui-pixel/wares/ware-shuffle.png",
-      "category": "source",
-      "bytes": 1607,
-      "sha256": "6f69ed94af39a20406b000a8c6d76687e3378b7fd179c179e0e6cbf1055c0987"
-    },
-    {
-      "path": "src/renderer/assets/ui-pixel/wares/ware-sweep.png",
-      "category": "source",
-      "bytes": 1146,
-      "sha256": "9bde9d671503f380eb6a5f7d71fdda5b311f335d5d184720149f73b5475f8eeb"
     },
     {
       "path": "src/renderer/assets/ui/achievements/ach-banned-warden.webp",
@@ -11566,7 +10792,7 @@
       "path": "src/renderer/assets/ui/achievements/achievementArt.ts",
       "category": "source",
       "bytes": 2055,
-      "sha256": "157f16ad592d57123d9780ecaf744a4d7f60335943881dc10edddf8a8b34e59c"
+      "sha256": "fac25ec67ab9e782601ba12165c0ae39269442b5ee4bee3f47d3b4ad10f65538"
     },
     {
       "path": "src/renderer/assets/ui/backgrounds/bg-board-arcane-table-v1.png",
@@ -12724,7 +11950,7 @@
       "path": "src/renderer/assets/ui/doors/doorArt.ts",
       "category": "source",
       "bytes": 1510,
-      "sha256": "9475c213e61b974ebfe2d892607f3440b3b881ddcdb0f7dd3d6ec6d68a6e1a6b"
+      "sha256": "1c96ccb417cf42e4564255b30a4529d93c4e069d6fda93499e798f35a93a2b73"
     },
     {
       "path": "src/renderer/assets/ui/emblems/emblem-cartographer.webp",
@@ -12748,7 +11974,7 @@
       "path": "src/renderer/assets/ui/emblems/emblemArt.ts",
       "category": "source",
       "bytes": 1530,
-      "sha256": "59af218077e979d2c01ab43cbad98f48faf33d05ddc12e142627e274bdd48a4d"
+      "sha256": "936928f1665c2e4e579f6ef398e7af2898ae31271bae72d52a53a4a457ef6c97"
     },
     {
       "path": "src/renderer/assets/ui/frames/hud-segment-ornament.svg",
@@ -13198,7 +12424,7 @@
       "path": "src/renderer/assets/ui/relics/relicArt.ts",
       "category": "source",
       "bytes": 1394,
-      "sha256": "b38f6e0f035df01a86dc5bf85fc1c814f9734c31684763e8f78717b602da36e1"
+      "sha256": "7cd55565c7c8941c59d03cc36bc742dd5888f2214d248e27defe2ce2e4bc376e"
     },
     {
       "path": "src/renderer/assets/ui/residents/resident-gossiping-skull.webp",
@@ -13240,7 +12466,7 @@
       "path": "src/renderer/assets/ui/residents/residentArt.ts",
       "category": "source",
       "bytes": 1258,
-      "sha256": "a4cd2c834d09f838f59e79cc272562f8f3b0b4ded1846e0e1a7c3c32fd1382d8"
+      "sha256": "b59b7f66d32bf8561f5ec71e15b9ff600e41393c221aee61018ee8243cccf905"
     },
     {
       "path": "src/renderer/assets/ui/sprites/ambient-fog-v1.webp",
@@ -14008,7 +13234,7 @@
       "path": "src/renderer/assets/ui/wares/wareArt.ts",
       "category": "source",
       "bytes": 1266,
-      "sha256": "ec03b61f403b0631a5d972ca350b0b600c8039ae9c7ec32d8d6a427065ad7a95"
+      "sha256": "512b745769db8877116c29649ab69de83167f6eab0fe9eb9141de7fde05c7fce"
     },
     {
       "path": "src/renderer/audio/audioCueSafety.test.ts",
@@ -16593,8 +15819,8 @@
     {
       "path": "src/renderer/components/TileBoard.tsx",
       "category": "source",
-      "bytes": 153787,
-      "sha256": "6d1f3be58e5a84e78a82f4cb4140cefd3a977762f0d39b885e8f62b1d9484520"
+      "bytes": 153656,
+      "sha256": "5e380cf7fa68e82c8366ee496b2f67d9e307f92bb04f0ab7fa13017a0a4d1fc7"
     },
     {
       "path": "src/renderer/components/tileBoardBreakWave.test.ts",
@@ -17391,8 +16617,8 @@
     {
       "path": "src/renderer/components/tileTextures.ts",
       "category": "source",
-      "bytes": 76067,
-      "sha256": "c918b0fa0c2fc72689f8bf6690389f62b62bc5a963e7526c2130bf7e5f30fca5"
+      "bytes": 76267,
+      "sha256": "f20923bee4bb414d6a8d0a043a7c906ebebfa4d47856503f3bd3208883b8ddca"
     },
     {
       "path": "src/renderer/components/tileTextureWarmup.ts",
@@ -18663,14 +17889,14 @@
     {
       "path": "src/renderer/pixel/pixelArt.test.ts",
       "category": "test",
-      "bytes": 2326,
-      "sha256": "049ec4c7a731f7ad812a4280a83800fae0f3cb31b60cf562fd60d4b2973a4df9"
+      "bytes": 2293,
+      "sha256": "e325e8aa55c868a977e9feba5d64d4d2e031aa7afb795de71256294473a5e31f"
     },
     {
       "path": "src/renderer/pixel/pixelArtMode.ts",
       "category": "source",
-      "bytes": 1260,
-      "sha256": "6403e44bdac375282f9d89219410553002f6ebd85e8e2d0cc70254963425fc2e"
+      "bytes": 1349,
+      "sha256": "d20d83f3bf41a05134cb2161f3d23cf43ab9ed960dc9f8f4ff3b3e3af074a3d7"
     },
     {
       "path": "src/renderer/pixel/pixelCards.ts",
@@ -18691,34 +17917,28 @@
       "sha256": "9b6ecb60faf6f191397e2458caf7d63fd8dd1339463478b6c8c91a57a631808d"
     },
     {
-      "path": "src/renderer/pixel/PixelPalettePass.tsx",
-      "category": "source",
-      "bytes": 4533,
-      "sha256": "279cdea15df8a590195f665a67e488d414156c25afb2bfc8d7feb4f4236f811b"
-    },
-    {
       "path": "src/renderer/pixel/PixelPowderLayer.module.css",
       "category": "source",
-      "bytes": 176,
-      "sha256": "b23462152c6348af81d98c082afda16752f4ae745aa6890cda196a9847c78b60"
+      "bytes": 162,
+      "sha256": "e848c87c8a67b9f4a506ef6eb0c1658aa5a334a11d931aaf8efc1e4cf13a2e0d"
     },
     {
       "path": "src/renderer/pixel/PixelPowderLayer.tsx",
       "category": "source",
-      "bytes": 5152,
-      "sha256": "104be93d6da2eb31cc1ab1d403a6f3ce210a01bcb1160db40772bba9897ada94"
+      "bytes": 5157,
+      "sha256": "854d5e91f13aff0d2e9ac21a552629542a0dc41dade4ebec2bf2771d008d81f9"
     },
     {
       "path": "src/renderer/pixel/pixelRealmScene.ts",
       "category": "source",
-      "bytes": 38484,
-      "sha256": "9451c56e4b0480304436a96bfe8ab4f1539e17ed7529c99305120aed4759d701"
+      "bytes": 40759,
+      "sha256": "3840051759f16a46c870df0b84df81099b0400791311872761ec85e400cec52d"
     },
     {
       "path": "src/renderer/pixel/PixelSceneCanvas.module.css",
       "category": "source",
-      "bytes": 252,
-      "sha256": "937c7fb3a835e31d97f909f603d8a1871789a50a7b716df190a4fe2502a72dc5"
+      "bytes": 232,
+      "sha256": "8ee78bb9139277e84efe8fe362acce207d77d753848401a9d4a6efdee31c9b00"
     },
     {
       "path": "src/renderer/pixel/PixelSceneCanvas.tsx",
@@ -18727,10 +17947,34 @@
       "sha256": "ff21c5208694a485c4a94a0a54e04078ee13ebc4978fc1908de62dc775990c92"
     },
     {
+      "path": "src/renderer/pixel/pixelSceneGpu.ts",
+      "category": "source",
+      "bytes": 8133,
+      "sha256": "110b6c2cd6ce856359b2b518d713fa57f8109dee6b3d4a611d69b5635b0a283e"
+    },
+    {
       "path": "src/renderer/pixel/pixelSceneView.ts",
       "category": "source",
       "bytes": 4093,
       "sha256": "ef225caaa5f4c26bab370935e776d539d692a49f8810a9cc40baed1261ccfc49"
+    },
+    {
+      "path": "src/renderer/pixel/pixelSprites.test.ts",
+      "category": "test",
+      "bytes": 1401,
+      "sha256": "af6f348fdb5781a672062f02d5a63079d15c4e8ff0f4f78280547ece21a9aa31"
+    },
+    {
+      "path": "src/renderer/pixel/pixelSprites.ts",
+      "category": "source",
+      "bytes": 2910,
+      "sha256": "204a24636a45418cd4e0f2f788e301ccedbc60ab44dd3ebd46df2e58e667f271"
+    },
+    {
+      "path": "src/renderer/pixel/pixelUiArt.ts",
+      "category": "source",
+      "bytes": 1449,
+      "sha256": "dbd35e3c5b2b6a3bb67e269b4f0ee553407561702280d0fb8c3e7725097fc22f"
     },
     {
       "path": "src/renderer/pixel/powderBus.ts",
@@ -18761,6 +18005,36 @@
       "category": "source",
       "bytes": 13070,
       "sha256": "fc6ddba2a5190676e98398fee9a091ccbca0cd2dd9e64ef4e3aecb9d9c094738"
+    },
+    {
+      "path": "src/renderer/pixel/sprites/achievementSprites.ts",
+      "category": "source",
+      "bytes": 50699,
+      "sha256": "96129d3f4fef6eb74eed57d82f0d85428e212c9927dfabeab2660960c51f8af6"
+    },
+    {
+      "path": "src/renderer/pixel/sprites/index.ts",
+      "category": "source",
+      "bytes": 681,
+      "sha256": "abd50a2537347fb432e97cf11ad44219645c359c53979542c2318da6c00008ff"
+    },
+    {
+      "path": "src/renderer/pixel/sprites/miscSprites.ts",
+      "category": "source",
+      "bytes": 39451,
+      "sha256": "fa2c74f1fd486aff46688a9e249533e554b4dd69af70bb9f501092b1e20c1899"
+    },
+    {
+      "path": "src/renderer/pixel/sprites/relicSpritesA.ts",
+      "category": "source",
+      "bytes": 26070,
+      "sha256": "8abab7abcaac46b973c783945524d84e2ed1c0c6329586aee5d8a70c6a1f4b17"
+    },
+    {
+      "path": "src/renderer/pixel/sprites/relicSpritesB.ts",
+      "category": "source",
+      "bytes": 24822,
+      "sha256": "63aced060d19807997c2c24f64da610ff5d6d8f16671fa0bf967119734b11f7a"
     },
     {
       "path": "src/renderer/platformTilt/PlatformTiltContext.ts",
@@ -30130,9 +29404,8 @@
       "path": "src/renderer/assets/preloadStartupAssets.ts",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 318,
+      "lineCount": 317,
       "imports": [
-        "file:src/renderer/assets/ui-pixel/pixelUiArt.ts",
         "file:src/renderer/assets/ui/doors/doorArt.ts",
         "file:src/renderer/assets/ui/emblems/emblemArt.ts",
         "file:src/renderer/assets/ui/index.ts",
@@ -30173,22 +29446,6 @@
       ]
     },
     {
-      "id": "file:src/renderer/assets/ui-pixel/pixelUiArt.ts",
-      "path": "src/renderer/assets/ui-pixel/pixelUiArt.ts",
-      "layer": "renderer",
-      "role": "production",
-      "lineCount": 35,
-      "imports": [
-        "file:src/renderer/pixel/pixelArtMode.ts"
-      ],
-      "exports": [
-        "symbol:src/renderer/assets/ui-pixel/pixelUiArt.ts#pixelTwins",
-        "symbol:src/renderer/assets/ui-pixel/pixelUiArt.ts#pixelTwinUrls",
-        "symbol:src/renderer/assets/ui-pixel/pixelUiArt.ts#styled"
-      ],
-      "testedBy": []
-    },
-    {
       "id": "file:src/renderer/assets/ui/achievements/achievementArt.test.ts",
       "path": "src/renderer/assets/ui/achievements/achievementArt.test.ts",
       "layer": "renderer",
@@ -30208,8 +29465,8 @@
       "role": "production",
       "lineCount": 42,
       "imports": [
-        "file:src/renderer/assets/ui-pixel/pixelUiArt.ts",
         "file:src/renderer/pixel/pixelArtMode.ts",
+        "file:src/renderer/pixel/pixelUiArt.ts",
         "file:src/shared/contracts.ts"
       ],
       "exports": [
@@ -30227,7 +29484,7 @@
       "role": "production",
       "lineCount": 30,
       "imports": [
-        "file:src/renderer/assets/ui-pixel/pixelUiArt.ts",
+        "file:src/renderer/pixel/pixelUiArt.ts",
         "file:src/shared/contracts.ts"
       ],
       "exports": [
@@ -30244,7 +29501,7 @@
       "role": "production",
       "lineCount": 29,
       "imports": [
-        "file:src/renderer/assets/ui-pixel/pixelUiArt.ts",
+        "file:src/renderer/pixel/pixelUiArt.ts",
         "file:src/shared/floor-mutator-schedule.ts"
       ],
       "exports": [
@@ -30323,7 +29580,7 @@
       "role": "production",
       "lineCount": 22,
       "imports": [
-        "file:src/renderer/assets/ui-pixel/pixelUiArt.ts",
+        "file:src/renderer/pixel/pixelUiArt.ts",
         "file:src/shared/contracts.ts"
       ],
       "exports": [
@@ -30341,7 +29598,7 @@
       "role": "production",
       "lineCount": 20,
       "imports": [
-        "file:src/renderer/assets/ui-pixel/pixelUiArt.ts"
+        "file:src/renderer/pixel/pixelUiArt.ts"
       ],
       "exports": [
         "symbol:src/renderer/assets/ui/residents/residentArt.ts#getResidentArtUrls",
@@ -30529,7 +29786,7 @@
       "role": "production",
       "lineCount": 20,
       "imports": [
-        "file:src/renderer/assets/ui-pixel/pixelUiArt.ts"
+        "file:src/renderer/pixel/pixelUiArt.ts"
       ],
       "exports": [
         "symbol:src/renderer/assets/ui/wares/wareArt.ts#getWareArtUrls",
@@ -38075,7 +37332,7 @@
       "path": "src/renderer/components/TileBoard.tsx",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 3411,
+      "lineCount": 3409,
       "imports": [
         "file:src/renderer/audio/gameSfx.ts",
         "file:src/renderer/breakpoints.ts",
@@ -38110,8 +37367,6 @@
         "file:src/renderer/gameplay/regPhase4PlayContract.ts",
         "file:src/renderer/hooks/useCoarsePointer.ts",
         "file:src/renderer/hooks/useViewportSize.ts",
-        "file:src/renderer/pixel/pixelArtMode.ts",
-        "file:src/renderer/pixel/PixelPalettePass.tsx",
         "file:src/renderer/pixel/PixelPowderLayer.tsx",
         "file:src/renderer/platformTilt/usePlatformTiltField.ts",
         "file:src/renderer/store/useAppStore.ts",
@@ -40599,7 +39854,7 @@
       "path": "src/renderer/components/tileTextures.ts",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 1982,
+      "lineCount": 1985,
       "imports": [
         "file:src/renderer/cardFace/cardFaceOverlayPalette.ts",
         "file:src/renderer/cardFace/cardIllustrationDraw.ts",
@@ -44067,13 +43322,13 @@
       "path": "src/renderer/pixel/pixelArtMode.ts",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 32,
+      "lineCount": 34,
       "imports": [],
       "exports": [
         "symbol:src/renderer/pixel/pixelArtMode.ts#isPixelArtActive",
         "symbol:src/renderer/pixel/pixelArtMode.ts#onPixelArtChange",
-        "symbol:src/renderer/pixel/pixelArtMode.ts#PIXEL_BOARD_RENDER_WIDTH",
-        "symbol:src/renderer/pixel/pixelArtMode.ts#pixelBoardDpr",
+        "symbol:src/renderer/pixel/pixelArtMode.ts#PIXEL_GRAIN_CSS",
+        "symbol:src/renderer/pixel/pixelArtMode.ts#pixelGrain",
         "symbol:src/renderer/pixel/pixelArtMode.ts#setPixelArtActive"
       ],
       "testedBy": [
@@ -44155,20 +43410,6 @@
       ]
     },
     {
-      "id": "file:src/renderer/pixel/PixelPalettePass.tsx",
-      "path": "src/renderer/pixel/PixelPalettePass.tsx",
-      "layer": "renderer",
-      "role": "production",
-      "lineCount": 142,
-      "imports": [
-        "file:src/renderer/pixel/pixelPalette.ts"
-      ],
-      "exports": [
-        "symbol:src/renderer/pixel/PixelPalettePass.tsx#PixelPalettePass"
-      ],
-      "testedBy": []
-    },
-    {
       "id": "file:src/renderer/pixel/PixelPowderLayer.tsx",
       "path": "src/renderer/pixel/PixelPowderLayer.tsx",
       "layer": "renderer",
@@ -44192,9 +43433,10 @@
       "path": "src/renderer/pixel/pixelRealmScene.ts",
       "layer": "renderer",
       "role": "production",
-      "lineCount": 1127,
+      "lineCount": 1188,
       "imports": [
         "file:src/renderer/pixel/pixelPalette.ts",
+        "file:src/renderer/pixel/pixelSceneGpu.ts",
         "file:src/renderer/pixel/sceneWeather.ts"
       ],
       "exports": [
@@ -44226,6 +43468,22 @@
       "testedBy": []
     },
     {
+      "id": "file:src/renderer/pixel/pixelSceneGpu.ts",
+      "path": "src/renderer/pixel/pixelSceneGpu.ts",
+      "layer": "renderer",
+      "role": "production",
+      "lineCount": 205,
+      "imports": [
+        "file:src/renderer/pixel/pixelPalette.ts"
+      ],
+      "exports": [
+        "symbol:src/renderer/pixel/pixelSceneGpu.ts#GpuShadeFrame",
+        "symbol:src/renderer/pixel/pixelSceneGpu.ts#MAX_GPU_LAMPS",
+        "symbol:src/renderer/pixel/pixelSceneGpu.ts#PixelSceneGpu"
+      ],
+      "testedBy": []
+    },
+    {
       "id": "file:src/renderer/pixel/pixelSceneView.ts",
       "path": "src/renderer/pixel/pixelSceneView.ts",
       "layer": "renderer",
@@ -44238,6 +43496,56 @@
       "exports": [
         "symbol:src/renderer/pixel/pixelSceneView.ts#composePixelView",
         "symbol:src/renderer/pixel/pixelSceneView.ts#PixelView"
+      ],
+      "testedBy": []
+    },
+    {
+      "id": "file:src/renderer/pixel/pixelSprites.test.ts",
+      "path": "src/renderer/pixel/pixelSprites.test.ts",
+      "layer": "renderer",
+      "role": "test",
+      "lineCount": 35,
+      "imports": [
+        "file:src/renderer/pixel/pixelSprites.ts",
+        "file:src/renderer/pixel/sprites/index.ts"
+      ],
+      "exports": [],
+      "testedBy": []
+    },
+    {
+      "id": "file:src/renderer/pixel/pixelSprites.ts",
+      "path": "src/renderer/pixel/pixelSprites.ts",
+      "layer": "renderer",
+      "role": "production",
+      "lineCount": 73,
+      "imports": [
+        "file:src/renderer/pixel/pixelPalette.ts"
+      ],
+      "exports": [
+        "symbol:src/renderer/pixel/pixelSprites.ts#paintSprite",
+        "symbol:src/renderer/pixel/pixelSprites.ts#PixelSprite",
+        "symbol:src/renderer/pixel/pixelSprites.ts#PixelSpriteSet",
+        "symbol:src/renderer/pixel/pixelSprites.ts#spriteProblems",
+        "symbol:src/renderer/pixel/pixelSprites.ts#spriteUrl"
+      ],
+      "testedBy": [
+        "file:src/renderer/pixel/pixelSprites.test.ts"
+      ]
+    },
+    {
+      "id": "file:src/renderer/pixel/pixelUiArt.ts",
+      "path": "src/renderer/pixel/pixelUiArt.ts",
+      "layer": "renderer",
+      "role": "production",
+      "lineCount": 29,
+      "imports": [
+        "file:src/renderer/pixel/pixelArtMode.ts",
+        "file:src/renderer/pixel/pixelSprites.ts",
+        "file:src/renderer/pixel/sprites/index.ts"
+      ],
+      "exports": [
+        "symbol:src/renderer/pixel/pixelUiArt.ts#pixelTwins",
+        "symbol:src/renderer/pixel/pixelUiArt.ts#styled"
       ],
       "testedBy": []
     },
@@ -44319,6 +43627,85 @@
       "testedBy": [
         "file:src/renderer/pixel/sceneWeather.test.ts"
       ]
+    },
+    {
+      "id": "file:src/renderer/pixel/sprites/achievementSprites.ts",
+      "path": "src/renderer/pixel/sprites/achievementSprites.ts",
+      "layer": "renderer",
+      "role": "production",
+      "lineCount": 1791,
+      "imports": [
+        "file:src/renderer/pixel/pixelSprites.ts"
+      ],
+      "exports": [
+        "symbol:src/renderer/pixel/sprites/achievementSprites.ts#ACHIEVEMENT_SPRITES"
+      ],
+      "testedBy": []
+    },
+    {
+      "id": "file:src/renderer/pixel/sprites/index.ts",
+      "path": "src/renderer/pixel/sprites/index.ts",
+      "layer": "renderer",
+      "role": "production",
+      "lineCount": 16,
+      "imports": [
+        "file:src/renderer/pixel/pixelSprites.ts",
+        "file:src/renderer/pixel/sprites/achievementSprites.ts",
+        "file:src/renderer/pixel/sprites/miscSprites.ts",
+        "file:src/renderer/pixel/sprites/relicSpritesA.ts",
+        "file:src/renderer/pixel/sprites/relicSpritesB.ts"
+      ],
+      "exports": [
+        "symbol:src/renderer/pixel/sprites/index.ts#PIXEL_SPRITE_SETS"
+      ],
+      "testedBy": [
+        "file:src/renderer/pixel/pixelSprites.test.ts"
+      ]
+    },
+    {
+      "id": "file:src/renderer/pixel/sprites/miscSprites.ts",
+      "path": "src/renderer/pixel/sprites/miscSprites.ts",
+      "layer": "renderer",
+      "role": "production",
+      "lineCount": 1033,
+      "imports": [
+        "file:src/renderer/pixel/pixelSprites.ts"
+      ],
+      "exports": [
+        "symbol:src/renderer/pixel/sprites/miscSprites.ts#DOOR_SPRITES",
+        "symbol:src/renderer/pixel/sprites/miscSprites.ts#EMBLEM_SPRITES",
+        "symbol:src/renderer/pixel/sprites/miscSprites.ts#RESIDENT_SPRITES",
+        "symbol:src/renderer/pixel/sprites/miscSprites.ts#WARE_SPRITES"
+      ],
+      "testedBy": []
+    },
+    {
+      "id": "file:src/renderer/pixel/sprites/relicSpritesA.ts",
+      "path": "src/renderer/pixel/sprites/relicSpritesA.ts",
+      "layer": "renderer",
+      "role": "production",
+      "lineCount": 813,
+      "imports": [
+        "file:src/renderer/pixel/pixelSprites.ts"
+      ],
+      "exports": [
+        "symbol:src/renderer/pixel/sprites/relicSpritesA.ts#RELIC_SPRITES_A"
+      ],
+      "testedBy": []
+    },
+    {
+      "id": "file:src/renderer/pixel/sprites/relicSpritesB.ts",
+      "path": "src/renderer/pixel/sprites/relicSpritesB.ts",
+      "layer": "renderer",
+      "role": "production",
+      "lineCount": 773,
+      "imports": [
+        "file:src/renderer/pixel/pixelSprites.ts"
+      ],
+      "exports": [
+        "symbol:src/renderer/pixel/sprites/relicSpritesB.ts#RELIC_SPRITES_B"
+      ],
+      "testedBy": []
     },
     {
       "id": "file:src/renderer/platformTilt/PlatformTiltContext.ts",
@@ -64891,144 +64278,120 @@
       "name": "getRunPaintingUrls",
       "kind": "value",
       "file": "src/renderer/assets/preloadStartupAssets.ts",
-      "line": 190,
-      "endLine": 190
+      "line": 189,
+      "endLine": 189
     },
     {
       "id": "symbol:src/renderer/assets/preloadStartupAssets.ts#getSceneRasterUrls",
       "name": "getSceneRasterUrls",
       "kind": "value",
       "file": "src/renderer/assets/preloadStartupAssets.ts",
-      "line": 177,
-      "endLine": 177
+      "line": 176,
+      "endLine": 176
     },
     {
       "id": "symbol:src/renderer/assets/preloadStartupAssets.ts#preloadModePosterRasterImages",
       "name": "preloadModePosterRasterImages",
       "kind": "value",
       "file": "src/renderer/assets/preloadStartupAssets.ts",
-      "line": 196,
-      "endLine": 199
+      "line": 195,
+      "endLine": 198
     },
     {
       "id": "symbol:src/renderer/assets/preloadStartupAssets.ts#preloadRelicArtImages",
       "name": "preloadRelicArtImages",
       "kind": "value",
       "file": "src/renderer/assets/preloadStartupAssets.ts",
-      "line": 192,
-      "endLine": 194
+      "line": 191,
+      "endLine": 193
     },
     {
       "id": "symbol:src/renderer/assets/preloadStartupAssets.ts#preloadStartupCriticalAssets",
       "name": "preloadStartupCriticalAssets",
       "kind": "value",
       "file": "src/renderer/assets/preloadStartupAssets.ts",
-      "line": 284,
-      "endLine": 317
+      "line": 283,
+      "endLine": 316
     },
     {
       "id": "symbol:src/renderer/assets/preloadStartupAssets.ts#preloadUiRasterImages",
       "name": "preloadUiRasterImages",
       "kind": "value",
       "file": "src/renderer/assets/preloadStartupAssets.ts",
-      "line": 106,
-      "endLine": 109
+      "line": 105,
+      "endLine": 108
     },
     {
       "id": "symbol:src/renderer/assets/preloadStartupAssets.ts#preloadUiRasterImagesFully",
       "name": "preloadUiRasterImagesFully",
       "kind": "value",
       "file": "src/renderer/assets/preloadStartupAssets.ts",
-      "line": 179,
-      "endLine": 181
+      "line": 178,
+      "endLine": 180
     },
     {
       "id": "symbol:src/renderer/assets/preloadStartupAssets.ts#resetStartupAssetPreloadStateForTests",
       "name": "resetStartupAssetPreloadStateForTests",
       "kind": "value",
       "file": "src/renderer/assets/preloadStartupAssets.ts",
-      "line": 230,
-      "endLine": 237
+      "line": 229,
+      "endLine": 236
     },
     {
       "id": "symbol:src/renderer/assets/preloadStartupAssets.ts#STARTUP_PRELOAD_INITIAL_LABEL",
       "name": "STARTUP_PRELOAD_INITIAL_LABEL",
       "kind": "value",
       "file": "src/renderer/assets/preloadStartupAssets.ts",
-      "line": 261,
-      "endLine": 261
+      "line": 260,
+      "endLine": 260
     },
     {
       "id": "symbol:src/renderer/assets/preloadStartupAssets.ts#STARTUP_PRELOAD_STEP_TOTAL",
       "name": "STARTUP_PRELOAD_STEP_TOTAL",
       "kind": "value",
       "file": "src/renderer/assets/preloadStartupAssets.ts",
-      "line": 263,
-      "endLine": 263
+      "line": 262,
+      "endLine": 262
     },
     {
       "id": "symbol:src/renderer/assets/preloadStartupAssets.ts#StartupPreloadProgress",
       "name": "StartupPreloadProgress",
       "kind": "interface",
       "file": "src/renderer/assets/preloadStartupAssets.ts",
-      "line": 242,
-      "endLine": 249
+      "line": 241,
+      "endLine": 248
     },
     {
       "id": "symbol:src/renderer/assets/preloadStartupAssets.ts#StartupPreloadStepId",
       "name": "StartupPreloadStepId",
       "kind": "type",
       "file": "src/renderer/assets/preloadStartupAssets.ts",
-      "line": 240,
-      "endLine": 240
+      "line": 239,
+      "endLine": 239
     },
     {
       "id": "symbol:src/renderer/assets/preloadStartupAssets.ts#unfinishedSceneRasterUrls",
       "name": "unfinishedSceneRasterUrls",
       "kind": "value",
       "file": "src/renderer/assets/preloadStartupAssets.ts",
-      "line": 125,
-      "endLine": 125
+      "line": 124,
+      "endLine": 124
     },
     {
       "id": "symbol:src/renderer/assets/preloadStartupAssets.ts#warmCardIllustrationsInBackground",
       "name": "warmCardIllustrationsInBackground",
       "kind": "value",
       "file": "src/renderer/assets/preloadStartupAssets.ts",
-      "line": 215,
-      "endLine": 228
+      "line": 214,
+      "endLine": 227
     },
     {
       "id": "symbol:src/renderer/assets/preloadStartupAssets.ts#warmModePosterRasterImagesInBackground",
       "name": "warmModePosterRasterImagesInBackground",
       "kind": "value",
       "file": "src/renderer/assets/preloadStartupAssets.ts",
-      "line": 201,
-      "endLine": 213
-    },
-    {
-      "id": "symbol:src/renderer/assets/ui-pixel/pixelUiArt.ts#pixelTwins",
-      "name": "pixelTwins",
-      "kind": "value",
-      "file": "src/renderer/assets/ui-pixel/pixelUiArt.ts",
-      "line": 12,
-      "endLine": 20
-    },
-    {
-      "id": "symbol:src/renderer/assets/ui-pixel/pixelUiArt.ts#pixelTwinUrls",
-      "name": "pixelTwinUrls",
-      "kind": "value",
-      "file": "src/renderer/assets/ui-pixel/pixelUiArt.ts",
-      "line": 31,
-      "endLine": 34
-    },
-    {
-      "id": "symbol:src/renderer/assets/ui-pixel/pixelUiArt.ts#styled",
-      "name": "styled",
-      "kind": "value",
-      "file": "src/renderer/assets/ui-pixel/pixelUiArt.ts",
-      "line": 23,
-      "endLine": 24
+      "line": 200,
+      "endLine": 212
     },
     {
       "id": "symbol:src/renderer/assets/ui/achievements/achievementArt.ts#achievementArtUrl",
@@ -73427,32 +72790,32 @@
       "name": "BOARD_CROWN_PLACED_EVENT",
       "kind": "value",
       "file": "src/renderer/components/TileBoard.tsx",
-      "line": 313,
-      "endLine": 313
+      "line": 311,
+      "endLine": 311
     },
     {
       "id": "symbol:src/renderer/components/TileBoard.tsx#default",
       "name": "default",
       "kind": "ExportAssignment",
       "file": "src/renderer/components/TileBoard.tsx",
-      "line": 3410,
-      "endLine": 3410
+      "line": 3408,
+      "endLine": 3408
     },
     {
       "id": "symbol:src/renderer/components/TileBoard.tsx#TileBoardClientRect",
       "name": "TileBoardClientRect",
       "kind": "type",
       "file": "src/renderer/components/TileBoard.tsx",
-      "line": 315,
-      "endLine": 322
+      "line": 313,
+      "endLine": 320
     },
     {
       "id": "symbol:src/renderer/components/TileBoard.tsx#TileBoardHandle",
       "name": "TileBoardHandle",
       "kind": "type",
       "file": "src/renderer/components/TileBoard.tsx",
-      "line": 324,
-      "endLine": 328
+      "line": 322,
+      "endLine": 326
     },
     {
       "id": "symbol:src/renderer/components/tileBoardBreakWave.ts#BREAK_WAVE_MAX_DELAY_SECONDS",
@@ -76443,8 +75806,8 @@
       "name": "clearTileTextureCachesForDebug",
       "kind": "value",
       "file": "src/renderer/components/tileTextures.ts",
-      "line": 1944,
-      "endLine": 1952
+      "line": 1947,
+      "endLine": 1955
     },
     {
       "id": "symbol:src/renderer/components/tileTextures.ts#CubeFace",
@@ -76475,24 +75838,24 @@
       "name": "forceIllustrationOverlayCacheVersionForTest",
       "kind": "value",
       "file": "src/renderer/components/tileTextures.ts",
-      "line": 1956,
-      "endLine": 1958
+      "line": 1959,
+      "endLine": 1961
     },
     {
       "id": "symbol:src/renderer/components/tileTextures.ts#formatTileFaceOverlayRegressionLogLine",
       "name": "formatTileFaceOverlayRegressionLogLine",
       "kind": "value",
       "file": "src/renderer/components/tileTextures.ts",
-      "line": 1537,
-      "endLine": 1541
+      "line": 1540,
+      "endLine": 1544
     },
     {
       "id": "symbol:src/renderer/components/tileTextures.ts#getCachedTileTextureKeysForDebug",
       "name": "getCachedTileTextureKeysForDebug",
       "kind": "value",
       "file": "src/renderer/components/tileTextures.ts",
-      "line": 1954,
-      "endLine": 1954
+      "line": 1957,
+      "endLine": 1957
     },
     {
       "id": "symbol:src/renderer/components/tileTextures.ts#getCardBackGlowTexture",
@@ -76523,16 +75886,16 @@
       "name": "getCardBackSpinTexture",
       "kind": "value",
       "file": "src/renderer/components/tileTextures.ts",
-      "line": 848,
-      "endLine": 848
+      "line": 851,
+      "endLine": 851
     },
     {
       "id": "symbol:src/renderer/components/tileTextures.ts#getCardFaceGlowTexture",
       "name": "getCardFaceGlowTexture",
       "kind": "value",
       "file": "src/renderer/components/tileTextures.ts",
-      "line": 851,
-      "endLine": 851
+      "line": 854,
+      "endLine": 854
     },
     {
       "id": "symbol:src/renderer/components/tileTextures.ts#getCardFaceRasterNormalMapTexture",
@@ -76547,104 +75910,104 @@
       "name": "getCardFaceStaticTexture",
       "kind": "value",
       "file": "src/renderer/components/tileTextures.ts",
-      "line": 1886,
-      "endLine": 1907
+      "line": 1889,
+      "endLine": 1910
     },
     {
       "id": "symbol:src/renderer/components/tileTextures.ts#getCardPanelDisplacementTexture",
       "name": "getCardPanelDisplacementTexture",
       "kind": "value",
       "file": "src/renderer/components/tileTextures.ts",
-      "line": 939,
-      "endLine": 958
+      "line": 942,
+      "endLine": 961
     },
     {
       "id": "symbol:src/renderer/components/tileTextures.ts#getCardPanelNormalTexture",
       "name": "getCardPanelNormalTexture",
       "kind": "value",
       "file": "src/renderer/components/tileTextures.ts",
-      "line": 884,
-      "endLine": 903
+      "line": 887,
+      "endLine": 906
     },
     {
       "id": "symbol:src/renderer/components/tileTextures.ts#getDistantCardBase",
       "name": "getDistantCardBase",
       "kind": "value",
       "file": "src/renderer/components/tileTextures.ts",
-      "line": 1736,
-      "endLine": 1737
+      "line": 1739,
+      "endLine": 1740
     },
     {
       "id": "symbol:src/renderer/components/tileTextures.ts#getElementBackPlateImage",
       "name": "getElementBackPlateImage",
       "kind": "value",
       "file": "src/renderer/components/tileTextures.ts",
-      "line": 1914,
-      "endLine": 1914
+      "line": 1917,
+      "endLine": 1917
     },
     {
       "id": "symbol:src/renderer/components/tileTextures.ts#getIllustrationPipelineDebugState",
       "name": "getIllustrationPipelineDebugState",
       "kind": "value",
       "file": "src/renderer/components/tileTextures.ts",
-      "line": 1960,
-      "endLine": 1968
+      "line": 1963,
+      "endLine": 1971
     },
     {
       "id": "symbol:src/renderer/components/tileTextures.ts#getOverlayPrewarmDebugState",
       "name": "getOverlayPrewarmDebugState",
       "kind": "value",
       "file": "src/renderer/components/tileTextures.ts",
-      "line": 1939,
-      "endLine": 1942
+      "line": 1942,
+      "endLine": 1945
     },
     {
       "id": "symbol:src/renderer/components/tileTextures.ts#getOverlayTextureCacheDebugState",
       "name": "getOverlayTextureCacheDebugState",
       "kind": "value",
       "file": "src/renderer/components/tileTextures.ts",
-      "line": 1924,
-      "endLine": 1937
+      "line": 1927,
+      "endLine": 1940
     },
     {
       "id": "symbol:src/renderer/components/tileTextures.ts#getTileFaceOverlayRegressionStamp",
       "name": "getTileFaceOverlayRegressionStamp",
       "kind": "value",
       "file": "src/renderer/components/tileTextures.ts",
-      "line": 1519,
-      "endLine": 1535
+      "line": 1522,
+      "endLine": 1538
     },
     {
       "id": "symbol:src/renderer/components/tileTextures.ts#getTileFaceOverlayTexture",
       "name": "getTileFaceOverlayTexture",
       "kind": "value",
       "file": "src/renderer/components/tileTextures.ts",
-      "line": 1690,
-      "endLine": 1707
+      "line": 1693,
+      "endLine": 1710
     },
     {
       "id": "symbol:src/renderer/components/tileTextures.ts#getTileFaceOverlayTextureCacheKey",
       "name": "getTileFaceOverlayTextureCacheKey",
       "kind": "value",
       "file": "src/renderer/components/tileTextures.ts",
-      "line": 1500,
-      "endLine": 1508
+      "line": 1503,
+      "endLine": 1511
     },
     {
       "id": "symbol:src/renderer/components/tileTextures.ts#getTileFaceRoughnessTexture",
       "name": "getTileFaceRoughnessTexture",
       "kind": "value",
       "file": "src/renderer/components/tileTextures.ts",
-      "line": 1675,
-      "endLine": 1688
+      "line": 1678,
+      "endLine": 1691
     },
     {
       "id": "symbol:src/renderer/components/tileTextures.ts#getTileFaceTexture",
       "name": "getTileFaceTexture",
       "kind": "value",
       "file": "src/renderer/components/tileTextures.ts",
-      "line": 1661,
-      "endLine": 1673
+      "line": 1664,
+      "endLine": 1676
     },
     {
       "id": "symbol:src/renderer/components/tileTextures.ts#invalidateVersionedTileFaceTextureCaches",
@@ -76667,16 +76030,16 @@
       "name": "paintDistantCard",
       "kind": "value",
       "file": "src/renderer/components/tileTextures.ts",
-      "line": 1744,
-      "endLine": 1774
+      "line": 1747,
+      "endLine": 1777
     },
     {
       "id": "symbol:src/renderer/components/tileTextures.ts#paintDistantCardBase",
       "name": "paintDistantCardBase",
       "kind": "value",
       "file": "src/renderer/components/tileTextures.ts",
-      "line": 1728,
-      "endLine": 1730
+      "line": 1731,
+      "endLine": 1733
     },
     {
       "id": "symbol:src/renderer/components/tileTextures.ts#preloadEquippedCardBackImages",
@@ -76699,40 +76062,40 @@
       "name": "reserveTileTextureCards",
       "kind": "value",
       "file": "src/renderer/components/tileTextures.ts",
-      "line": 1715,
-      "endLine": 1717
+      "line": 1718,
+      "endLine": 1720
     },
     {
       "id": "symbol:src/renderer/components/tileTextures.ts#resetDemandDrivenOverlayPrewarmForTest",
       "name": "resetDemandDrivenOverlayPrewarmForTest",
       "kind": "value",
       "file": "src/renderer/components/tileTextures.ts",
-      "line": 1880,
-      "endLine": 1884
+      "line": 1883,
+      "endLine": 1887
     },
     {
       "id": "symbol:src/renderer/components/tileTextures.ts#retainTileTextureWorkingSet",
       "name": "retainTileTextureWorkingSet",
       "kind": "value",
       "file": "src/renderer/components/tileTextures.ts",
-      "line": 1720,
-      "endLine": 1725
+      "line": 1723,
+      "endLine": 1728
     },
     {
       "id": "symbol:src/renderer/components/tileTextures.ts#runDemandDrivenTileFaceOverlayPrewarmSession",
       "name": "runDemandDrivenTileFaceOverlayPrewarmSession",
       "kind": "value",
       "file": "src/renderer/components/tileTextures.ts",
-      "line": 1839,
-      "endLine": 1877
+      "line": 1842,
+      "endLine": 1880
     },
     {
       "id": "symbol:src/renderer/components/tileTextures.ts#setCurrentTileFaceHeight",
       "name": "setCurrentTileFaceHeight",
       "kind": "value",
       "file": "src/renderer/components/tileTextures.ts",
-      "line": 1515,
-      "endLine": 1517
+      "line": 1518,
+      "endLine": 1520
     },
     {
       "id": "symbol:src/renderer/components/tileTextures.ts#setTileTextureSamplingQuality",
@@ -76763,8 +76126,8 @@
       "name": "subscribeTextureImageUpdates",
       "kind": "value",
       "file": "src/renderer/components/tileTextures.ts",
-      "line": 1916,
-      "endLine": 1922
+      "line": 1919,
+      "endLine": 1925
     },
     {
       "id": "symbol:src/renderer/components/tileTextures.ts#TILE_TEXTURE_IMAGE_IDS",
@@ -80167,20 +79530,20 @@
       "endLine": 26
     },
     {
-      "id": "symbol:src/renderer/pixel/pixelArtMode.ts#PIXEL_BOARD_RENDER_WIDTH",
-      "name": "PIXEL_BOARD_RENDER_WIDTH",
+      "id": "symbol:src/renderer/pixel/pixelArtMode.ts#PIXEL_GRAIN_CSS",
+      "name": "PIXEL_GRAIN_CSS",
       "kind": "value",
       "file": "src/renderer/pixel/pixelArtMode.ts",
-      "line": 29,
-      "endLine": 29
+      "line": 32,
+      "endLine": 32
     },
     {
-      "id": "symbol:src/renderer/pixel/pixelArtMode.ts#pixelBoardDpr",
-      "name": "pixelBoardDpr",
+      "id": "symbol:src/renderer/pixel/pixelArtMode.ts#pixelGrain",
+      "name": "pixelGrain",
       "kind": "value",
       "file": "src/renderer/pixel/pixelArtMode.ts",
-      "line": 30,
-      "endLine": 31
+      "line": 33,
+      "endLine": 33
     },
     {
       "id": "symbol:src/renderer/pixel/pixelArtMode.ts#setPixelArtActive",
@@ -80447,14 +79810,6 @@
       "endLine": 89
     },
     {
-      "id": "symbol:src/renderer/pixel/PixelPalettePass.tsx#PixelPalettePass",
-      "name": "PixelPalettePass",
-      "kind": "function",
-      "file": "src/renderer/pixel/PixelPalettePass.tsx",
-      "line": 85,
-      "endLine": 141
-    },
-    {
       "id": "symbol:src/renderer/pixel/PixelPowderLayer.tsx#PixelPowderLayer",
       "name": "PixelPowderLayer",
       "kind": "function",
@@ -80491,8 +79846,8 @@
       "name": "PixelBurstKind",
       "kind": "type",
       "file": "src/renderer/pixel/pixelRealmScene.ts",
-      "line": 813,
-      "endLine": 813
+      "line": 828,
+      "endLine": 828
     },
     {
       "id": "symbol:src/renderer/pixel/pixelRealmScene.ts#PixelRealmId",
@@ -80507,16 +79862,16 @@
       "name": "PixelRealmScene",
       "kind": "class",
       "file": "src/renderer/pixel/pixelRealmScene.ts",
-      "line": 829,
-      "endLine": 1126
+      "line": 844,
+      "endLine": 1187
     },
     {
       "id": "symbol:src/renderer/pixel/pixelRealmScene.ts#PixelSceneOptions",
       "name": "PixelSceneOptions",
       "kind": "interface",
       "file": "src/renderer/pixel/pixelRealmScene.ts",
-      "line": 823,
-      "endLine": 827
+      "line": 838,
+      "endLine": 842
     },
     {
       "id": "symbol:src/renderer/pixel/PixelSceneCanvas.tsx#PixelSceneBeats",
@@ -80543,6 +79898,30 @@
       "endLine": 30
     },
     {
+      "id": "symbol:src/renderer/pixel/pixelSceneGpu.ts#GpuShadeFrame",
+      "name": "GpuShadeFrame",
+      "kind": "interface",
+      "file": "src/renderer/pixel/pixelSceneGpu.ts",
+      "line": 71,
+      "endLine": 80
+    },
+    {
+      "id": "symbol:src/renderer/pixel/pixelSceneGpu.ts#MAX_GPU_LAMPS",
+      "name": "MAX_GPU_LAMPS",
+      "kind": "value",
+      "file": "src/renderer/pixel/pixelSceneGpu.ts",
+      "line": 12,
+      "endLine": 12
+    },
+    {
+      "id": "symbol:src/renderer/pixel/pixelSceneGpu.ts#PixelSceneGpu",
+      "name": "PixelSceneGpu",
+      "kind": "class",
+      "file": "src/renderer/pixel/pixelSceneGpu.ts",
+      "line": 82,
+      "endLine": 174
+    },
+    {
       "id": "symbol:src/renderer/pixel/pixelSceneView.ts#composePixelView",
       "name": "composePixelView",
       "kind": "function",
@@ -80557,6 +79936,62 @@
       "file": "src/renderer/pixel/pixelSceneView.ts",
       "line": 14,
       "endLine": 18
+    },
+    {
+      "id": "symbol:src/renderer/pixel/pixelSprites.ts#paintSprite",
+      "name": "paintSprite",
+      "kind": "function",
+      "file": "src/renderer/pixel/pixelSprites.ts",
+      "line": 32,
+      "endLine": 51
+    },
+    {
+      "id": "symbol:src/renderer/pixel/pixelSprites.ts#PixelSprite",
+      "name": "PixelSprite",
+      "kind": "interface",
+      "file": "src/renderer/pixel/pixelSprites.ts",
+      "line": 9,
+      "endLine": 13
+    },
+    {
+      "id": "symbol:src/renderer/pixel/pixelSprites.ts#PixelSpriteSet",
+      "name": "PixelSpriteSet",
+      "kind": "type",
+      "file": "src/renderer/pixel/pixelSprites.ts",
+      "line": 15,
+      "endLine": 15
+    },
+    {
+      "id": "symbol:src/renderer/pixel/pixelSprites.ts#spriteProblems",
+      "name": "spriteProblems",
+      "kind": "function",
+      "file": "src/renderer/pixel/pixelSprites.ts",
+      "line": 18,
+      "endLine": 29
+    },
+    {
+      "id": "symbol:src/renderer/pixel/pixelSprites.ts#spriteUrl",
+      "name": "spriteUrl",
+      "kind": "function",
+      "file": "src/renderer/pixel/pixelSprites.ts",
+      "line": 56,
+      "endLine": 72
+    },
+    {
+      "id": "symbol:src/renderer/pixel/pixelUiArt.ts#pixelTwins",
+      "name": "pixelTwins",
+      "kind": "value",
+      "file": "src/renderer/pixel/pixelUiArt.ts",
+      "line": 12,
+      "endLine": 24
+    },
+    {
+      "id": "symbol:src/renderer/pixel/pixelUiArt.ts#styled",
+      "name": "styled",
+      "kind": "value",
+      "file": "src/renderer/pixel/pixelUiArt.ts",
+      "line": 27,
+      "endLine": 28
     },
     {
       "id": "symbol:src/renderer/pixel/powderBus.ts#emitPowder",
@@ -80645,6 +80080,70 @@
       "file": "src/renderer/pixel/sceneWeather.ts",
       "line": 28,
       "endLine": 28
+    },
+    {
+      "id": "symbol:src/renderer/pixel/sprites/achievementSprites.ts#ACHIEVEMENT_SPRITES",
+      "name": "ACHIEVEMENT_SPRITES",
+      "kind": "value",
+      "file": "src/renderer/pixel/sprites/achievementSprites.ts",
+      "line": 4,
+      "endLine": 1790
+    },
+    {
+      "id": "symbol:src/renderer/pixel/sprites/index.ts#PIXEL_SPRITE_SETS",
+      "name": "PIXEL_SPRITE_SETS",
+      "kind": "value",
+      "file": "src/renderer/pixel/sprites/index.ts",
+      "line": 8,
+      "endLine": 15
+    },
+    {
+      "id": "symbol:src/renderer/pixel/sprites/miscSprites.ts#DOOR_SPRITES",
+      "name": "DOOR_SPRITES",
+      "kind": "value",
+      "file": "src/renderer/pixel/sprites/miscSprites.ts",
+      "line": 481,
+      "endLine": 1032
+    },
+    {
+      "id": "symbol:src/renderer/pixel/sprites/miscSprites.ts#EMBLEM_SPRITES",
+      "name": "EMBLEM_SPRITES",
+      "kind": "value",
+      "file": "src/renderer/pixel/sprites/miscSprites.ts",
+      "line": 390,
+      "endLine": 478
+    },
+    {
+      "id": "symbol:src/renderer/pixel/sprites/miscSprites.ts#RESIDENT_SPRITES",
+      "name": "RESIDENT_SPRITES",
+      "kind": "value",
+      "file": "src/renderer/pixel/sprites/miscSprites.ts",
+      "line": 199,
+      "endLine": 387
+    },
+    {
+      "id": "symbol:src/renderer/pixel/sprites/miscSprites.ts#WARE_SPRITES",
+      "name": "WARE_SPRITES",
+      "kind": "value",
+      "file": "src/renderer/pixel/sprites/miscSprites.ts",
+      "line": 4,
+      "endLine": 196
+    },
+    {
+      "id": "symbol:src/renderer/pixel/sprites/relicSpritesA.ts#RELIC_SPRITES_A",
+      "name": "RELIC_SPRITES_A",
+      "kind": "value",
+      "file": "src/renderer/pixel/sprites/relicSpritesA.ts",
+      "line": 4,
+      "endLine": 812
+    },
+    {
+      "id": "symbol:src/renderer/pixel/sprites/relicSpritesB.ts#RELIC_SPRITES_B",
+      "name": "RELIC_SPRITES_B",
+      "kind": "value",
+      "file": "src/renderer/pixel/sprites/relicSpritesB.ts",
+      "line": 4,
+      "endLine": 772
     },
     {
       "id": "symbol:src/renderer/platformTilt/PlatformTiltContext.ts#PlatformTiltContext",
@@ -109875,7 +109374,7 @@
         },
         {
           "path": "src/renderer/components/TileBoard.tsx",
-          "line": 7
+          "line": 5
         }
       ],
       "tests": [
@@ -120694,24 +120193,6 @@
       "id": "exports:src/renderer/assets/preloadStartupAssets.ts->symbol:src/renderer/assets/preloadStartupAssets.ts#warmModePosterRasterImagesInBackground",
       "source": "file:src/renderer/assets/preloadStartupAssets.ts",
       "target": "symbol:src/renderer/assets/preloadStartupAssets.ts#warmModePosterRasterImagesInBackground",
-      "kind": "exports"
-    },
-    {
-      "id": "exports:src/renderer/assets/ui-pixel/pixelUiArt.ts->symbol:src/renderer/assets/ui-pixel/pixelUiArt.ts#pixelTwins",
-      "source": "file:src/renderer/assets/ui-pixel/pixelUiArt.ts",
-      "target": "symbol:src/renderer/assets/ui-pixel/pixelUiArt.ts#pixelTwins",
-      "kind": "exports"
-    },
-    {
-      "id": "exports:src/renderer/assets/ui-pixel/pixelUiArt.ts->symbol:src/renderer/assets/ui-pixel/pixelUiArt.ts#pixelTwinUrls",
-      "source": "file:src/renderer/assets/ui-pixel/pixelUiArt.ts",
-      "target": "symbol:src/renderer/assets/ui-pixel/pixelUiArt.ts#pixelTwinUrls",
-      "kind": "exports"
-    },
-    {
-      "id": "exports:src/renderer/assets/ui-pixel/pixelUiArt.ts->symbol:src/renderer/assets/ui-pixel/pixelUiArt.ts#styled",
-      "source": "file:src/renderer/assets/ui-pixel/pixelUiArt.ts",
-      "target": "symbol:src/renderer/assets/ui-pixel/pixelUiArt.ts#styled",
       "kind": "exports"
     },
     {
@@ -132067,15 +131548,15 @@
       "kind": "exports"
     },
     {
-      "id": "exports:src/renderer/pixel/pixelArtMode.ts->symbol:src/renderer/pixel/pixelArtMode.ts#PIXEL_BOARD_RENDER_WIDTH",
+      "id": "exports:src/renderer/pixel/pixelArtMode.ts->symbol:src/renderer/pixel/pixelArtMode.ts#PIXEL_GRAIN_CSS",
       "source": "file:src/renderer/pixel/pixelArtMode.ts",
-      "target": "symbol:src/renderer/pixel/pixelArtMode.ts#PIXEL_BOARD_RENDER_WIDTH",
+      "target": "symbol:src/renderer/pixel/pixelArtMode.ts#PIXEL_GRAIN_CSS",
       "kind": "exports"
     },
     {
-      "id": "exports:src/renderer/pixel/pixelArtMode.ts->symbol:src/renderer/pixel/pixelArtMode.ts#pixelBoardDpr",
+      "id": "exports:src/renderer/pixel/pixelArtMode.ts->symbol:src/renderer/pixel/pixelArtMode.ts#pixelGrain",
       "source": "file:src/renderer/pixel/pixelArtMode.ts",
-      "target": "symbol:src/renderer/pixel/pixelArtMode.ts#pixelBoardDpr",
+      "target": "symbol:src/renderer/pixel/pixelArtMode.ts#pixelGrain",
       "kind": "exports"
     },
     {
@@ -132277,12 +131758,6 @@
       "kind": "exports"
     },
     {
-      "id": "exports:src/renderer/pixel/PixelPalettePass.tsx->symbol:src/renderer/pixel/PixelPalettePass.tsx#PixelPalettePass",
-      "source": "file:src/renderer/pixel/PixelPalettePass.tsx",
-      "target": "symbol:src/renderer/pixel/PixelPalettePass.tsx#PixelPalettePass",
-      "kind": "exports"
-    },
-    {
       "id": "exports:src/renderer/pixel/PixelPowderLayer.tsx->symbol:src/renderer/pixel/PixelPowderLayer.tsx#PixelPowderLayer",
       "source": "file:src/renderer/pixel/PixelPowderLayer.tsx",
       "target": "symbol:src/renderer/pixel/PixelPowderLayer.tsx#PixelPowderLayer",
@@ -132349,6 +131824,24 @@
       "kind": "exports"
     },
     {
+      "id": "exports:src/renderer/pixel/pixelSceneGpu.ts->symbol:src/renderer/pixel/pixelSceneGpu.ts#GpuShadeFrame",
+      "source": "file:src/renderer/pixel/pixelSceneGpu.ts",
+      "target": "symbol:src/renderer/pixel/pixelSceneGpu.ts#GpuShadeFrame",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/pixel/pixelSceneGpu.ts->symbol:src/renderer/pixel/pixelSceneGpu.ts#MAX_GPU_LAMPS",
+      "source": "file:src/renderer/pixel/pixelSceneGpu.ts",
+      "target": "symbol:src/renderer/pixel/pixelSceneGpu.ts#MAX_GPU_LAMPS",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/pixel/pixelSceneGpu.ts->symbol:src/renderer/pixel/pixelSceneGpu.ts#PixelSceneGpu",
+      "source": "file:src/renderer/pixel/pixelSceneGpu.ts",
+      "target": "symbol:src/renderer/pixel/pixelSceneGpu.ts#PixelSceneGpu",
+      "kind": "exports"
+    },
+    {
       "id": "exports:src/renderer/pixel/pixelSceneView.ts->symbol:src/renderer/pixel/pixelSceneView.ts#composePixelView",
       "source": "file:src/renderer/pixel/pixelSceneView.ts",
       "target": "symbol:src/renderer/pixel/pixelSceneView.ts#composePixelView",
@@ -132358,6 +131851,48 @@
       "id": "exports:src/renderer/pixel/pixelSceneView.ts->symbol:src/renderer/pixel/pixelSceneView.ts#PixelView",
       "source": "file:src/renderer/pixel/pixelSceneView.ts",
       "target": "symbol:src/renderer/pixel/pixelSceneView.ts#PixelView",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/pixel/pixelSprites.ts->symbol:src/renderer/pixel/pixelSprites.ts#paintSprite",
+      "source": "file:src/renderer/pixel/pixelSprites.ts",
+      "target": "symbol:src/renderer/pixel/pixelSprites.ts#paintSprite",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/pixel/pixelSprites.ts->symbol:src/renderer/pixel/pixelSprites.ts#PixelSprite",
+      "source": "file:src/renderer/pixel/pixelSprites.ts",
+      "target": "symbol:src/renderer/pixel/pixelSprites.ts#PixelSprite",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/pixel/pixelSprites.ts->symbol:src/renderer/pixel/pixelSprites.ts#PixelSpriteSet",
+      "source": "file:src/renderer/pixel/pixelSprites.ts",
+      "target": "symbol:src/renderer/pixel/pixelSprites.ts#PixelSpriteSet",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/pixel/pixelSprites.ts->symbol:src/renderer/pixel/pixelSprites.ts#spriteProblems",
+      "source": "file:src/renderer/pixel/pixelSprites.ts",
+      "target": "symbol:src/renderer/pixel/pixelSprites.ts#spriteProblems",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/pixel/pixelSprites.ts->symbol:src/renderer/pixel/pixelSprites.ts#spriteUrl",
+      "source": "file:src/renderer/pixel/pixelSprites.ts",
+      "target": "symbol:src/renderer/pixel/pixelSprites.ts#spriteUrl",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/pixel/pixelUiArt.ts->symbol:src/renderer/pixel/pixelUiArt.ts#pixelTwins",
+      "source": "file:src/renderer/pixel/pixelUiArt.ts",
+      "target": "symbol:src/renderer/pixel/pixelUiArt.ts#pixelTwins",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/pixel/pixelUiArt.ts->symbol:src/renderer/pixel/pixelUiArt.ts#styled",
+      "source": "file:src/renderer/pixel/pixelUiArt.ts",
+      "target": "symbol:src/renderer/pixel/pixelUiArt.ts#styled",
       "kind": "exports"
     },
     {
@@ -132424,6 +131959,54 @@
       "id": "exports:src/renderer/pixel/sceneWeather.ts->symbol:src/renderer/pixel/sceneWeather.ts#SETTLED_CAP",
       "source": "file:src/renderer/pixel/sceneWeather.ts",
       "target": "symbol:src/renderer/pixel/sceneWeather.ts#SETTLED_CAP",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/pixel/sprites/achievementSprites.ts->symbol:src/renderer/pixel/sprites/achievementSprites.ts#ACHIEVEMENT_SPRITES",
+      "source": "file:src/renderer/pixel/sprites/achievementSprites.ts",
+      "target": "symbol:src/renderer/pixel/sprites/achievementSprites.ts#ACHIEVEMENT_SPRITES",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/pixel/sprites/index.ts->symbol:src/renderer/pixel/sprites/index.ts#PIXEL_SPRITE_SETS",
+      "source": "file:src/renderer/pixel/sprites/index.ts",
+      "target": "symbol:src/renderer/pixel/sprites/index.ts#PIXEL_SPRITE_SETS",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/pixel/sprites/miscSprites.ts->symbol:src/renderer/pixel/sprites/miscSprites.ts#DOOR_SPRITES",
+      "source": "file:src/renderer/pixel/sprites/miscSprites.ts",
+      "target": "symbol:src/renderer/pixel/sprites/miscSprites.ts#DOOR_SPRITES",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/pixel/sprites/miscSprites.ts->symbol:src/renderer/pixel/sprites/miscSprites.ts#EMBLEM_SPRITES",
+      "source": "file:src/renderer/pixel/sprites/miscSprites.ts",
+      "target": "symbol:src/renderer/pixel/sprites/miscSprites.ts#EMBLEM_SPRITES",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/pixel/sprites/miscSprites.ts->symbol:src/renderer/pixel/sprites/miscSprites.ts#RESIDENT_SPRITES",
+      "source": "file:src/renderer/pixel/sprites/miscSprites.ts",
+      "target": "symbol:src/renderer/pixel/sprites/miscSprites.ts#RESIDENT_SPRITES",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/pixel/sprites/miscSprites.ts->symbol:src/renderer/pixel/sprites/miscSprites.ts#WARE_SPRITES",
+      "source": "file:src/renderer/pixel/sprites/miscSprites.ts",
+      "target": "symbol:src/renderer/pixel/sprites/miscSprites.ts#WARE_SPRITES",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/pixel/sprites/relicSpritesA.ts->symbol:src/renderer/pixel/sprites/relicSpritesA.ts#RELIC_SPRITES_A",
+      "source": "file:src/renderer/pixel/sprites/relicSpritesA.ts",
+      "target": "symbol:src/renderer/pixel/sprites/relicSpritesA.ts#RELIC_SPRITES_A",
+      "kind": "exports"
+    },
+    {
+      "id": "exports:src/renderer/pixel/sprites/relicSpritesB.ts->symbol:src/renderer/pixel/sprites/relicSpritesB.ts#RELIC_SPRITES_B",
+      "source": "file:src/renderer/pixel/sprites/relicSpritesB.ts",
+      "target": "symbol:src/renderer/pixel/sprites/relicSpritesB.ts#RELIC_SPRITES_B",
       "kind": "exports"
     },
     {
@@ -161560,12 +161143,6 @@
       "kind": "imports"
     },
     {
-      "id": "imports:src/renderer/assets/preloadStartupAssets.ts->src/renderer/assets/ui-pixel/pixelUiArt.ts",
-      "source": "file:src/renderer/assets/preloadStartupAssets.ts",
-      "target": "file:src/renderer/assets/ui-pixel/pixelUiArt.ts",
-      "kind": "imports"
-    },
-    {
       "id": "imports:src/renderer/assets/preloadStartupAssets.ts->src/renderer/assets/ui/doors/doorArt.ts",
       "source": "file:src/renderer/assets/preloadStartupAssets.ts",
       "target": "file:src/renderer/assets/ui/doors/doorArt.ts",
@@ -161650,12 +161227,6 @@
       "kind": "imports"
     },
     {
-      "id": "imports:src/renderer/assets/ui-pixel/pixelUiArt.ts->src/renderer/pixel/pixelArtMode.ts",
-      "source": "file:src/renderer/assets/ui-pixel/pixelUiArt.ts",
-      "target": "file:src/renderer/pixel/pixelArtMode.ts",
-      "kind": "imports"
-    },
-    {
       "id": "imports:src/renderer/assets/ui/achievements/achievementArt.test.ts->src/renderer/assets/ui/achievements/achievementArt.ts",
       "source": "file:src/renderer/assets/ui/achievements/achievementArt.test.ts",
       "target": "file:src/renderer/assets/ui/achievements/achievementArt.ts",
@@ -161668,15 +161239,15 @@
       "kind": "imports"
     },
     {
-      "id": "imports:src/renderer/assets/ui/achievements/achievementArt.ts->src/renderer/assets/ui-pixel/pixelUiArt.ts",
-      "source": "file:src/renderer/assets/ui/achievements/achievementArt.ts",
-      "target": "file:src/renderer/assets/ui-pixel/pixelUiArt.ts",
-      "kind": "imports"
-    },
-    {
       "id": "imports:src/renderer/assets/ui/achievements/achievementArt.ts->src/renderer/pixel/pixelArtMode.ts",
       "source": "file:src/renderer/assets/ui/achievements/achievementArt.ts",
       "target": "file:src/renderer/pixel/pixelArtMode.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/assets/ui/achievements/achievementArt.ts->src/renderer/pixel/pixelUiArt.ts",
+      "source": "file:src/renderer/assets/ui/achievements/achievementArt.ts",
+      "target": "file:src/renderer/pixel/pixelUiArt.ts",
       "kind": "imports"
     },
     {
@@ -161686,9 +161257,9 @@
       "kind": "imports"
     },
     {
-      "id": "imports:src/renderer/assets/ui/doors/doorArt.ts->src/renderer/assets/ui-pixel/pixelUiArt.ts",
+      "id": "imports:src/renderer/assets/ui/doors/doorArt.ts->src/renderer/pixel/pixelUiArt.ts",
       "source": "file:src/renderer/assets/ui/doors/doorArt.ts",
-      "target": "file:src/renderer/assets/ui-pixel/pixelUiArt.ts",
+      "target": "file:src/renderer/pixel/pixelUiArt.ts",
       "kind": "imports"
     },
     {
@@ -161698,9 +161269,9 @@
       "kind": "imports"
     },
     {
-      "id": "imports:src/renderer/assets/ui/emblems/emblemArt.ts->src/renderer/assets/ui-pixel/pixelUiArt.ts",
+      "id": "imports:src/renderer/assets/ui/emblems/emblemArt.ts->src/renderer/pixel/pixelUiArt.ts",
       "source": "file:src/renderer/assets/ui/emblems/emblemArt.ts",
-      "target": "file:src/renderer/assets/ui-pixel/pixelUiArt.ts",
+      "target": "file:src/renderer/pixel/pixelUiArt.ts",
       "kind": "imports"
     },
     {
@@ -161728,9 +161299,9 @@
       "kind": "imports"
     },
     {
-      "id": "imports:src/renderer/assets/ui/relics/relicArt.ts->src/renderer/assets/ui-pixel/pixelUiArt.ts",
+      "id": "imports:src/renderer/assets/ui/relics/relicArt.ts->src/renderer/pixel/pixelUiArt.ts",
       "source": "file:src/renderer/assets/ui/relics/relicArt.ts",
-      "target": "file:src/renderer/assets/ui-pixel/pixelUiArt.ts",
+      "target": "file:src/renderer/pixel/pixelUiArt.ts",
       "kind": "imports"
     },
     {
@@ -161740,9 +161311,9 @@
       "kind": "imports"
     },
     {
-      "id": "imports:src/renderer/assets/ui/residents/residentArt.ts->src/renderer/assets/ui-pixel/pixelUiArt.ts",
+      "id": "imports:src/renderer/assets/ui/residents/residentArt.ts->src/renderer/pixel/pixelUiArt.ts",
       "source": "file:src/renderer/assets/ui/residents/residentArt.ts",
-      "target": "file:src/renderer/assets/ui-pixel/pixelUiArt.ts",
+      "target": "file:src/renderer/pixel/pixelUiArt.ts",
       "kind": "imports"
     },
     {
@@ -161824,9 +161395,9 @@
       "kind": "imports"
     },
     {
-      "id": "imports:src/renderer/assets/ui/wares/wareArt.ts->src/renderer/assets/ui-pixel/pixelUiArt.ts",
+      "id": "imports:src/renderer/assets/ui/wares/wareArt.ts->src/renderer/pixel/pixelUiArt.ts",
       "source": "file:src/renderer/assets/ui/wares/wareArt.ts",
-      "target": "file:src/renderer/assets/ui-pixel/pixelUiArt.ts",
+      "target": "file:src/renderer/pixel/pixelUiArt.ts",
       "kind": "imports"
     },
     {
@@ -171922,18 +171493,6 @@
       "kind": "imports"
     },
     {
-      "id": "imports:src/renderer/components/TileBoard.tsx->src/renderer/pixel/pixelArtMode.ts",
-      "source": "file:src/renderer/components/TileBoard.tsx",
-      "target": "file:src/renderer/pixel/pixelArtMode.ts",
-      "kind": "imports"
-    },
-    {
-      "id": "imports:src/renderer/components/TileBoard.tsx->src/renderer/pixel/PixelPalettePass.tsx",
-      "source": "file:src/renderer/components/TileBoard.tsx",
-      "target": "file:src/renderer/pixel/PixelPalettePass.tsx",
-      "kind": "imports"
-    },
-    {
       "id": "imports:src/renderer/components/TileBoard.tsx->src/renderer/pixel/PixelPowderLayer.tsx",
       "source": "file:src/renderer/components/TileBoard.tsx",
       "target": "file:src/renderer/pixel/PixelPowderLayer.tsx",
@@ -177244,12 +176803,6 @@
       "kind": "imports"
     },
     {
-      "id": "imports:src/renderer/pixel/PixelPalettePass.tsx->src/renderer/pixel/pixelPalette.ts",
-      "source": "file:src/renderer/pixel/PixelPalettePass.tsx",
-      "target": "file:src/renderer/pixel/pixelPalette.ts",
-      "kind": "imports"
-    },
-    {
       "id": "imports:src/renderer/pixel/PixelPowderLayer.tsx->src/renderer/cardFace/cardIllustrationRect.ts",
       "source": "file:src/renderer/pixel/PixelPowderLayer.tsx",
       "target": "file:src/renderer/cardFace/cardIllustrationRect.ts",
@@ -177292,6 +176845,12 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/renderer/pixel/pixelRealmScene.ts->src/renderer/pixel/pixelSceneGpu.ts",
+      "source": "file:src/renderer/pixel/pixelRealmScene.ts",
+      "target": "file:src/renderer/pixel/pixelSceneGpu.ts",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/renderer/pixel/pixelRealmScene.ts->src/renderer/pixel/sceneWeather.ts",
       "source": "file:src/renderer/pixel/pixelRealmScene.ts",
       "target": "file:src/renderer/pixel/sceneWeather.ts",
@@ -177310,6 +176869,12 @@
       "kind": "imports"
     },
     {
+      "id": "imports:src/renderer/pixel/pixelSceneGpu.ts->src/renderer/pixel/pixelPalette.ts",
+      "source": "file:src/renderer/pixel/pixelSceneGpu.ts",
+      "target": "file:src/renderer/pixel/pixelPalette.ts",
+      "kind": "imports"
+    },
+    {
       "id": "imports:src/renderer/pixel/pixelSceneView.ts->src/renderer/pixel/pixelPalette.ts",
       "source": "file:src/renderer/pixel/pixelSceneView.ts",
       "target": "file:src/renderer/pixel/pixelPalette.ts",
@@ -177319,6 +176884,42 @@
       "id": "imports:src/renderer/pixel/pixelSceneView.ts->src/renderer/pixel/pixelRealmScene.ts",
       "source": "file:src/renderer/pixel/pixelSceneView.ts",
       "target": "file:src/renderer/pixel/pixelRealmScene.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/pixel/pixelSprites.test.ts->src/renderer/pixel/pixelSprites.ts",
+      "source": "file:src/renderer/pixel/pixelSprites.test.ts",
+      "target": "file:src/renderer/pixel/pixelSprites.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/pixel/pixelSprites.test.ts->src/renderer/pixel/sprites/index.ts",
+      "source": "file:src/renderer/pixel/pixelSprites.test.ts",
+      "target": "file:src/renderer/pixel/sprites/index.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/pixel/pixelSprites.ts->src/renderer/pixel/pixelPalette.ts",
+      "source": "file:src/renderer/pixel/pixelSprites.ts",
+      "target": "file:src/renderer/pixel/pixelPalette.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/pixel/pixelUiArt.ts->src/renderer/pixel/pixelArtMode.ts",
+      "source": "file:src/renderer/pixel/pixelUiArt.ts",
+      "target": "file:src/renderer/pixel/pixelArtMode.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/pixel/pixelUiArt.ts->src/renderer/pixel/pixelSprites.ts",
+      "source": "file:src/renderer/pixel/pixelUiArt.ts",
+      "target": "file:src/renderer/pixel/pixelSprites.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/pixel/pixelUiArt.ts->src/renderer/pixel/sprites/index.ts",
+      "source": "file:src/renderer/pixel/pixelUiArt.ts",
+      "target": "file:src/renderer/pixel/sprites/index.ts",
       "kind": "imports"
     },
     {
@@ -177355,6 +176956,60 @@
       "id": "imports:src/renderer/pixel/sceneWeather.ts->src/renderer/pixel/pixelPalette.ts",
       "source": "file:src/renderer/pixel/sceneWeather.ts",
       "target": "file:src/renderer/pixel/pixelPalette.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/pixel/sprites/achievementSprites.ts->src/renderer/pixel/pixelSprites.ts",
+      "source": "file:src/renderer/pixel/sprites/achievementSprites.ts",
+      "target": "file:src/renderer/pixel/pixelSprites.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/pixel/sprites/index.ts->src/renderer/pixel/pixelSprites.ts",
+      "source": "file:src/renderer/pixel/sprites/index.ts",
+      "target": "file:src/renderer/pixel/pixelSprites.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/pixel/sprites/index.ts->src/renderer/pixel/sprites/achievementSprites.ts",
+      "source": "file:src/renderer/pixel/sprites/index.ts",
+      "target": "file:src/renderer/pixel/sprites/achievementSprites.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/pixel/sprites/index.ts->src/renderer/pixel/sprites/miscSprites.ts",
+      "source": "file:src/renderer/pixel/sprites/index.ts",
+      "target": "file:src/renderer/pixel/sprites/miscSprites.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/pixel/sprites/index.ts->src/renderer/pixel/sprites/relicSpritesA.ts",
+      "source": "file:src/renderer/pixel/sprites/index.ts",
+      "target": "file:src/renderer/pixel/sprites/relicSpritesA.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/pixel/sprites/index.ts->src/renderer/pixel/sprites/relicSpritesB.ts",
+      "source": "file:src/renderer/pixel/sprites/index.ts",
+      "target": "file:src/renderer/pixel/sprites/relicSpritesB.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/pixel/sprites/miscSprites.ts->src/renderer/pixel/pixelSprites.ts",
+      "source": "file:src/renderer/pixel/sprites/miscSprites.ts",
+      "target": "file:src/renderer/pixel/pixelSprites.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/pixel/sprites/relicSpritesA.ts->src/renderer/pixel/pixelSprites.ts",
+      "source": "file:src/renderer/pixel/sprites/relicSpritesA.ts",
+      "target": "file:src/renderer/pixel/pixelSprites.ts",
+      "kind": "imports"
+    },
+    {
+      "id": "imports:src/renderer/pixel/sprites/relicSpritesB.ts->src/renderer/pixel/pixelSprites.ts",
+      "source": "file:src/renderer/pixel/sprites/relicSpritesB.ts",
+      "target": "file:src/renderer/pixel/pixelSprites.ts",
       "kind": "imports"
     },
     {
@@ -206770,6 +206425,12 @@
       "kind": "tested_by"
     },
     {
+      "id": "tested_by:src/renderer/pixel/pixelSprites.ts->file:src/renderer/pixel/pixelSprites.test.ts",
+      "source": "file:src/renderer/pixel/pixelSprites.ts",
+      "target": "file:src/renderer/pixel/pixelSprites.test.ts",
+      "kind": "tested_by"
+    },
+    {
       "id": "tested_by:src/renderer/pixel/powderSim.ts->file:src/renderer/pixel/powderSim.test.ts",
       "source": "file:src/renderer/pixel/powderSim.ts",
       "target": "file:src/renderer/pixel/powderSim.test.ts",
@@ -206779,6 +206440,12 @@
       "id": "tested_by:src/renderer/pixel/sceneWeather.ts->file:src/renderer/pixel/sceneWeather.test.ts",
       "source": "file:src/renderer/pixel/sceneWeather.ts",
       "target": "file:src/renderer/pixel/sceneWeather.test.ts",
+      "kind": "tested_by"
+    },
+    {
+      "id": "tested_by:src/renderer/pixel/sprites/index.ts->file:src/renderer/pixel/pixelSprites.test.ts",
+      "source": "file:src/renderer/pixel/sprites/index.ts",
+      "target": "file:src/renderer/pixel/pixelSprites.test.ts",
       "kind": "tested_by"
     },
     {
