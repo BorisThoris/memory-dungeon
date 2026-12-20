@@ -5,16 +5,6 @@ use serde_json::{json, Map, Value};
 use crate::scoring_rules::calculate_rating;
 use crate::state::nni_value;
 
-const TRAIT_KINDS: [&str; 4] = ["echo", "heavy", "conduit", "stasis"];
-
-fn trait_counts(value: Option<&Value>) -> Value {
-    let mut out = Map::new();
-    for kind in TRAIT_KINDS {
-        out.insert(kind.into(), json!(nni_value(value.and_then(|v| v.get(kind)))));
-    }
-    Value::Object(out)
-}
-
 /// `normalizeSessionStats(stats)` (bestScoreFallback 0). `runRecord`: anything but a plain object reads as `{}`.
 pub fn normalize_session_stats(stats: &Value) -> Map<String, Value> {
     let empty = Map::new();
@@ -42,8 +32,8 @@ pub fn normalize_session_stats(stats: &Value) -> Map<String, Value> {
     out.insert("currentStreak".into(), json!(n("currentStreak")));
     out.insert("bestStreak".into(), json!(n("bestStreak")));
     out.insert("perfectClears".into(), json!(n("perfectClears")));
-    out.insert("tileTraitMatches".into(), trait_counts(source.get("tileTraitMatches")));
-    out.insert("tileTraitMismatches".into(), trait_counts(source.get("tileTraitMismatches")));
+    out.insert("tileTraitMatches".into(), Value::Object(crate::common::normalize_trait_counts(source.get("tileTraitMatches"))));
+    out.insert("tileTraitMismatches".into(), Value::Object(crate::common::normalize_trait_counts(source.get("tileTraitMismatches"))));
     out.insert("shufflesUsed".into(), json!(n("shufflesUsed")));
     out
 }

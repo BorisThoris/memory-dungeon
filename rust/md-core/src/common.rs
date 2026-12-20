@@ -5,35 +5,9 @@ use serde_json::{json, Map, Value};
 
 use crate::state::{nni, nni_value, Board, RunState, Tile};
 
-pub const WILD_PAIR_KEY: &str = "__wild__";
-
-/// `isSingletonUtilityPairKey`: the wild joker is the last card with no partner.
-pub fn is_singleton_utility_pair_key(pair_key: &str) -> bool {
-    pair_key == WILD_PAIR_KEY
-}
-
-pub fn is_wild_pair_key(pair_key: &str) -> bool {
-    pair_key == WILD_PAIR_KEY
-}
-
-/// `calculateRating`.
-pub fn calculate_rating(tries: f64) -> &'static str {
-    if tries == 0.0 {
-        "S++"
-    } else if tries == 1.0 {
-        "S"
-    } else if tries == 2.0 {
-        "A"
-    } else if tries <= 4.0 {
-        "B"
-    } else if tries <= 6.0 {
-        "C"
-    } else if tries <= 8.0 {
-        "D"
-    } else {
-        "F"
-    }
-}
+pub use crate::scoring_rules::calculate_rating;
+pub use crate::session_stats_rules::normalize_session_stats;
+pub use crate::tile_identity::{is_singleton_utility_pair_key, is_wild_pair_key, WILD_PAIR_KEY};
 
 const TRAIT_KINDS: [&str; 4] = ["echo", "heavy", "conduit", "stasis"];
 
@@ -65,36 +39,6 @@ pub fn add_trait_counts(counts: Option<&Value>, tiles: &[&Tile]) -> Value {
         next.insert(kind.into(), json!(n + 1.0));
     }
     Value::Object(next)
-}
-
-fn is_rating(v: Option<&Value>) -> bool {
-    matches!(v.and_then(Value::as_str), Some("S++" | "S" | "A" | "B" | "C" | "D"))
-}
-
-/// `normalizeSessionStats` (bestScore fallback 0).
-pub fn normalize_session_stats(stats: &Value) -> Map<String, Value> {
-    let g = |k: &str| stats.get(k);
-    let tries = nni_value(g("tries"));
-    let mut m = Map::new();
-    m.insert("totalScore".into(), json!(nni_value(g("totalScore"))));
-    m.insert("currentLevelScore".into(), json!(nni_value(g("currentLevelScore"))));
-    m.insert("bestScore".into(), json!(nni_value(g("bestScore"))));
-    m.insert("tries".into(), json!(tries));
-    m.insert(
-        "rating".into(),
-        if is_rating(g("rating")) { g("rating").cloned().unwrap() } else { json!(calculate_rating(tries)) },
-    );
-    m.insert("levelsCleared".into(), json!(nni_value(g("levelsCleared"))));
-    m.insert("matchesFound".into(), json!(nni_value(g("matchesFound"))));
-    m.insert("mismatches".into(), json!(nni_value(g("mismatches"))));
-    m.insert("highestLevel".into(), json!(nni_value(g("highestLevel")).max(1.0)));
-    m.insert("currentStreak".into(), json!(nni_value(g("currentStreak"))));
-    m.insert("bestStreak".into(), json!(nni_value(g("bestStreak"))));
-    m.insert("perfectClears".into(), json!(nni_value(g("perfectClears"))));
-    m.insert("tileTraitMatches".into(), Value::Object(normalize_trait_counts(g("tileTraitMatches"))));
-    m.insert("tileTraitMismatches".into(), Value::Object(normalize_trait_counts(g("tileTraitMismatches"))));
-    m.insert("shufflesUsed".into(), json!(nni_value(g("shufflesUsed"))));
-    m
 }
 
 /// A number field of the stats as `runNonNegativeInteger` reads it.

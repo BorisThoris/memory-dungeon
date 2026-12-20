@@ -82,52 +82,6 @@ pub fn apply_peek(run: &RunState, tile_id: &str) -> Step {
     Ok(next)
 }
 
-/// `held` (`realm-hold-policy.ts`): `(tile.frost ?? 0) > 0 || tile.vined === true`.
-fn tile_held(tile: &Tile) -> bool {
-    tile.rest.get("frost").and_then(Value::as_f64).is_some_and(|f| f > 0.0) || tile.rest.get("vined") == Some(&Value::Bool(true))
-}
-
-/// `boardHasTurnablePair` (`realm-weather-rules.ts`).
-fn board_has_turnable_pair(tiles: &[Tile]) -> bool {
-    let blocked = |t: &Tile| nni_value(t.rest.get("frost")) > 0.0 || t.rest.get("vined") == Some(&Value::Bool(true));
-    let open: Vec<&Tile> = tiles.iter().filter(|t| t.state == "hidden" && !blocked(t)).collect();
-    if !tiles.iter().any(|t| t.state == "hidden") {
-        return true;
-    }
-    if open.iter().any(|t| t.pair_key == WILD_PAIR_KEY) && open.len() >= 2 {
-        return true;
-    }
-    let mut seen: Vec<&str> = Vec::new();
-    for tile in open {
-        if tile.pair_key == WILD_PAIR_KEY {
-            continue;
-        }
-        if seen.contains(&tile.pair_key.as_str()) {
-            return true;
-        }
-        seen.push(&tile.pair_key);
-    }
-    false
-}
-
-/// `releaseRealmHoldsIfStuck` with no held cohort on the board (the only case ported: `reconcileRealmHolds` is then a no-op).
-fn release_realm_holds_if_stuck(tiles: &mut [Tile]) -> Result<(), String> {
-    if tiles.iter().any(|t| t.state == "hidden" && tile_held(t)) {
-        return unsupported("realm.holds");
-    }
-    if board_has_turnable_pair(tiles) {
-        return Ok(());
-    }
-    for tile in tiles.iter_mut() {
-        if tile.state == "hidden" && (tile.has("frost") || tile.has("vined")) {
-            tile.rest.shift_remove("frost");
-            tile.rest.shift_remove("vined");
-            tile.rest.shift_remove("bloom");
-        }
-    }
-    Ok(())
-}
-
 /// `promoteRunBeneath`, where nothing waits beneath (the only case ported).
 fn promote_run_beneath(run: &RunState) -> Result<(), String> {
     let waiting = run
@@ -190,7 +144,8 @@ pub fn take_pair_off_board(run: &RunState, pair_key: &str) -> Step {
             tile.rest.shift_remove("hourglass");
         }
     }
-    release_realm_holds_if_stuck(&mut board.tiles)?;
+    let mut dirty = vec![false; board.tiles.len()];
+    crate::realm_weather_rules::release_realm_holds_if_stuck(&mut board.tiles, &mut dirty);
     board.flipped_tile_ids.clear();
     board.matched_pairs = nni(board.matched_pairs) + 1.0;
     next.set("powersUsedThisRun", true.into());

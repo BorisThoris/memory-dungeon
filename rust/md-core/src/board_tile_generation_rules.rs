@@ -7,16 +7,11 @@ use crate::rng::{derive_level_tile_rng_seed, hash_string_to_seed, mulberry, pick
 use crate::state::Tile;
 use crate::tile_symbol_catalog::get_symbol_set_for_level;
 
-pub const WILD_PAIR_KEY: &str = "__wild__";
+pub use crate::tile_identity::{is_singleton_utility_pair_key, WILD_PAIR_KEY};
 const PICKUP_BASELINE_RULES_VERSION: f64 = 8.0;
 pub const CURIO_RULES_VERSION: f64 = 66.0;
 pub const CURIO_FROM_FLOOR: f64 = 2.0;
 pub const CURIO_GLINT_SHARE: f64 = 0.2;
-
-/// `isSingletonUtilityPairKey`.
-pub fn is_singleton_utility_pair_key(pair_key: &str) -> bool {
-    pair_key == WILD_PAIR_KEY
-}
 
 /// `atomicVariantForPairKey`: `(h * 31 + code) | 0` over UTF-16 units, then `Math.abs(h) % 8`.
 pub fn atomic_variant_for_pair_key(pair_key: &str) -> f64 {
