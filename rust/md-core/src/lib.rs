@@ -39,6 +39,7 @@ pub mod rng;
 pub mod run_creation_rules;
 pub mod run_relic_rules;
 pub mod run_signature_rules;
+pub mod run_store_rules;
 pub mod scoring_rules;
 pub mod session_stats_rules;
 pub mod shifting_spotlight_rules;
@@ -137,7 +138,7 @@ pub fn apply(run: &RunState, action: &Action) -> Step {
         Action::Bomb { tile_id: Some(tile_id) } => powers::apply_bomb(run, tile_id),
         Action::Bomb { tile_id: None } => Err(Refusal::Unsupported("action.bomb_face_up".into())),
         Action::Peek { tile_id } => powers::apply_peek(run, tile_id),
-        Action::Buy { .. } => Err(Refusal::Unsupported("action.buy".into())),
+        Action::Buy { id } => Ok(run_store_rules::buy_store_item(run, id)?.unwrap_or_else(|| run.clone())),
         Action::Other => Err(Refusal::Unsupported("action.other".into())),
     }
 }
