@@ -9,6 +9,11 @@
 use serde_json::{json, Map, Value};
 
 use crate::common::{board_columns, has_fold, is_wild_pair_key, orthogonal_neighbour_indices, uniq};
+use crate::element_alchemy_rules::{element_alchemy, element_would_land, is_elemental};
+pub use crate::element_alchemy_rules::tile_charge;
+use crate::realm_hold_policy::reconcile_realm_holds_tracked;
+pub use crate::realm_rules::run_realm_id;
+use crate::realm_rules::featured_recipe_pair_keys;
 use crate::rng::{hash_string_to_seed, mulberry, pick_rng_index};
 use crate::state::{js_truthy, nni, nni_value, string_array, Board, RunState, Tile};
 
@@ -25,7 +30,6 @@ const BURNOUT_GOLD: f64 = 1.0;
 const DEPTH_BACKLASH_WILD: f64 = 3.0;
 const DEPTH_BACKLASH_CALM: f64 = 6.0;
 const DEPTH_PER_REACH: f64 = 4.0;
-const MIN_HELD_PAIRS: usize = 2;
 const FEATURED_RECIPE_WEATHER_GUARD_FROM: f64 = 65.0;
 const ELEMENT_REACTION_KINDS: [&str; 6] = ["steam", "blaze", "melt", "freezeover", "flood", "frostbloom"];
 
@@ -42,11 +46,6 @@ pub fn suit_realm(suit: &str) -> &'static str {
         "moss" => "grove",
         _ => "frost",
     }
-}
-
-/// `runRealmId`.
-pub fn run_realm_id(run: &RunState) -> Option<String> {
-    run.get("realmId").and_then(Value::as_str).filter(|id| REALM_IDS.contains(id)).map(str::to_string)
 }
 
 /// `runRealmSecondaryId`.
@@ -388,53 +387,10 @@ fn is_real_card(tile: &Tile) -> bool {
     !crate::common::is_singleton_utility_pair_key(&tile.pair_key)
 }
 
-/// `isElemental` (element-alchemy-rules.ts).
-fn is_elemental(tile: &Tile) -> bool {
-    tile.suit().is_some() && !crate::common::is_singleton_utility_pair_key(&tile.pair_key) && !is_wild_pair_key(&tile.pair_key)
-}
-
-/// `tileCharge`.
-pub fn tile_charge(tile: &Tile) -> f64 {
-    match tile.rest.get("empowered") {
-        Some(Value::Bool(true)) => 1.0,
-        Some(Value::Number(n)) => n.as_f64().filter(|x| x.is_finite()).map(|x| x.floor().max(0.0)).unwrap_or(0.0),
-        _ => 0.0,
-    }
-}
-
-fn element_neutralizes(suit: &str) -> &'static str {
-    match suit {
-        "tide" => "ember",
-        "ember" => "bone",
-        "bone" => "moss",
-        _ => "tide",
-    }
-}
-
 #[derive(Default)]
 struct AlchemyLog {
     empowered: Vec<String>,
     neutralized: Vec<String>,
-}
-
-/// `elementAlchemy`.
-fn element_alchemy(tile: &Tile, element: &str) -> Option<&'static str> {
-    if !is_elemental(tile) {
-        return None;
-    }
-    let suit = tile.suit().unwrap();
-    if suit == element {
-        return Some("empowered");
-    }
-    if element_neutralizes(suit) == element {
-        return Some("neutralized");
-    }
-    None
-}
-
-/// `elementWouldLand`.
-fn element_would_land(tile: &Tile, element: &str) -> bool {
-    element_alchemy(tile, element).is_none()
 }
 
 /// `elementLands` (mutates `tiles`).
@@ -472,29 +428,6 @@ fn vined(tile: &Tile) -> bool {
 /// `(tile.frost ?? 0) > 0`, compared as JS compares (a non-number reads through `>`; only numbers occur).
 fn frost_positive(tile: &Tile) -> bool {
     frost_of(tile).and_then(Value::as_f64).is_some_and(|f| f > 0.0)
-}
-
-/// `featuredRecipePairKeys`.
-fn featured_recipe_pair_keys(board: &Board) -> Vec<String> {
-    let id = board.str("featuredObjectiveId");
-    let (primer, catalyst) = match id {
-        Some("calm_reaction") => ("tide", "bone"),
-        Some("amplified_reaction") => ("ember", "tide"),
-        _ => return Vec::new(),
-    };
-    // `new Map(tiles.map(t => [t.pairKey, t.suit]))`: first-seen key order, last suit wins.
-    let mut pairs: Vec<(String, Option<String>)> = Vec::new();
-    for tile in &board.tiles {
-        let suit = tile.suit().map(str::to_string);
-        if let Some(entry) = pairs.iter_mut().find(|(k, _)| *k == tile.pair_key) {
-            entry.1 = suit;
-        } else {
-            pairs.push((tile.pair_key.clone(), suit));
-        }
-    }
-    let mut keys: Vec<String> = pairs.iter().filter(|(_, s)| s.as_deref() == Some(primer)).take(2).map(|(k, _)| k.clone()).collect();
-    keys.extend(pairs.iter().filter(|(_, s)| s.as_deref() == Some(catalyst)).take(1).map(|(k, _)| k.clone()));
-    uniq(keys)
 }
 
 /// `weatherGuardedRecipeTileIds`.
@@ -560,210 +493,9 @@ fn board_has_turnable_pair(tiles: &[Tile]) -> bool {
     false
 }
 
-#[derive(Clone, Copy, PartialEq)]
-enum Hold {
-    Frost,
-    Vined,
-}
-
-fn has_hold(tile: &Tile, kind: Hold) -> bool {
-    match kind {
-        Hold::Frost => frost_positive(tile),
-        Hold::Vined => vined(tile),
-    }
-}
-
-fn held(tile: &Tile) -> bool {
-    frost_positive(tile) || vined(tile)
-}
-
-fn real_for_holds(tile: &Tile) -> bool {
-    !crate::common::is_singleton_utility_pair_key(&tile.pair_key) && !is_wild_pair_key(&tile.pair_key)
-}
-
-fn free_pair(tiles: &[Tile]) -> bool {
-    let mut keys: Vec<&str> = Vec::new();
-    for tile in tiles {
-        if tile.state != "hidden" || held(tile) || !real_for_holds(tile) {
-            continue;
-        }
-        if keys.contains(&tile.pair_key.as_str()) {
-            return true;
-        }
-        keys.push(&tile.pair_key);
-    }
-    false
-}
-
-struct HoldResult {
-    added: Vec<String>,
-    freed: Vec<String>,
-}
-
-/// `reconcileRealmHolds` (realm-hold-policy.ts). Tiles are compared by their hold fields, which is what the TS
-/// identity restore at its end amounts to; `dirty` marks a tile replaced.
-fn reconcile_realm_holds(tiles: &mut Vec<Tile>, dirty: &mut [bool], columns: f64, before: Option<&[Tile]>, pinned: &[String]) -> HoldResult {
-    let original: Vec<Tile> = tiles.clone();
-    let original_dirty: Vec<bool> = dirty.to_vec();
-    let prior = |id: &str| before.and_then(|b| b.iter().find(|t| t.id == id));
-    let mut pairs: Vec<(String, Vec<usize>)> = Vec::new();
-    for (index, tile) in tiles.iter().enumerate() {
-        if tile.state == "hidden" && real_for_holds(tile) {
-            if let Some(entry) = pairs.iter_mut().find(|(k, _)| *k == tile.pair_key) {
-                entry.1.push(index);
-            } else {
-                pairs.push((tile.pair_key.clone(), vec![index]));
-            }
-        }
-    }
-    let clear = |tiles: &mut Vec<Tile>, kind: Hold| {
-        for tile in tiles.iter_mut() {
-            if tile.state != "hidden" || !has_hold(tile, kind) {
-                continue;
-            }
-            match kind {
-                Hold::Frost => {
-                    tile.rest.shift_remove("frost");
-                }
-                Hold::Vined => {
-                    tile.rest.shift_remove("vined");
-                    tile.rest.shift_remove("bloom");
-                }
-            }
-        }
-    };
-    let established = |kind: Hold| original.iter().any(|t| has_hold(t, kind) && prior(&t.id).is_some_and(|p| has_hold(p, kind)));
-    let mut kinds = vec![Hold::Frost, Hold::Vined];
-    // `kinds.sort((a, b) => Number(est(b)) - Number(est(a)))`: stable, established first.
-    kinds.sort_by_key(|k| -(established(*k) as i32));
-    clear(tiles, Hold::Frost);
-    clear(tiles, Hold::Vined);
-    for kind in kinds {
-        let requested: Vec<usize> =
-            original.iter().enumerate().filter(|(_, t)| t.state == "hidden" && has_hold(t, kind)).map(|(i, _)| i).collect();
-        if requested.is_empty() {
-            continue;
-        }
-        let fresh = before.is_some()
-            && requested.iter().any(|&cell| prior(&tiles[cell].id).map_or(true, |p| !has_hold(p, kind)));
-        let requested_keys: Vec<String> = uniq(requested.iter().map(|&c| tiles[c].pair_key.clone()));
-        let existing_durations: Vec<f64> = requested
-            .iter()
-            .filter(|&&cell| prior(&tiles[cell].id).is_some_and(|p| frost_of(p).is_some_and(js_truthy)))
-            .map(|&cell| frost_of(&original[cell]).and_then(Value::as_f64).unwrap_or(0.0))
-            .filter(|n| *n > 0.0)
-            .collect();
-        let duration = if !existing_durations.is_empty() {
-            existing_durations.iter().cloned().fold(f64::INFINITY, f64::min)
-        } else {
-            requested.iter().map(|&c| frost_of(&original[c]).and_then(Value::as_f64).unwrap_or(0.0)).fold(1.0, f64::max)
-        };
-        let bloom = requested.iter().any(|&c| original[c].truthy("bloom"));
-        let width = columns.max(1.0);
-        let other = if kind == Hold::Frost { Hold::Vined } else { Hold::Frost };
-        let existing_pair = |tiles: &Vec<Tile>, cells: &[usize]| {
-            cells.iter().all(|&cell| {
-                prior(&tiles[cell].id).is_some_and(|old| has_hold(old, kind)) && has_hold(&original[cell], kind)
-            })
-        };
-        let distance = |cells: &[usize]| {
-            let mut best = f64::INFINITY;
-            for &cell in cells {
-                for &from in &requested {
-                    let d = ((cell as f64 / width).floor() - (from as f64 / width).floor()).abs()
-                        + ((cell as f64 % width) - (from as f64 % width)).abs();
-                    best = best.min(d);
-                }
-            }
-            best
-        };
-        let element = if kind == Hold::Frost { "bone" } else { "moss" };
-        let mut candidates: Vec<Vec<usize>> = pairs
-            .iter()
-            .map(|(_, cells)| cells.clone())
-            .filter(|cells| {
-                cells.len() == 2
-                    && cells.iter().all(|&cell| {
-                        let tile = &tiles[cell];
-                        let established_other = has_hold(&original[cell], other)
-                            && (before.is_none() || prior(&tile.id).is_some_and(|p| has_hold(p, other)));
-                        !established_other
-                            && !pinned.contains(&tile.id)
-                            && element_would_land(tile, element)
-                            && !has_hold(tile, other)
-                            && (fresh || has_hold(&original[cell], kind))
-                    })
-            })
-            .collect();
-        {
-            let snapshot = tiles.clone();
-            candidates.sort_by(|a, b| {
-                let ka = (existing_pair(&snapshot, b) as i32) - (existing_pair(&snapshot, a) as i32);
-                if ka != 0 {
-                    return ka.cmp(&0);
-                }
-                let kb = (requested_keys.contains(&snapshot[b[0]].pair_key) as i32)
-                    - (requested_keys.contains(&snapshot[a[0]].pair_key) as i32);
-                if kb != 0 {
-                    return kb.cmp(&0);
-                }
-                distance(a).partial_cmp(&distance(b)).unwrap_or(std::cmp::Ordering::Equal)
-            });
-        }
-        let target = if fresh { MIN_HELD_PAIRS.max(requested_keys.len()) } else { candidates.len() };
-        let mut chosen = 0;
-        for cells in &candidates {
-            if chosen >= target {
-                break;
-            }
-            let saved: Vec<Tile> = cells.iter().map(|&c| tiles[c].clone()).collect();
-            for &cell in cells {
-                match kind {
-                    Hold::Frost => {
-                        tiles[cell].rest.insert("frost".into(), json!(duration));
-                    }
-                    Hold::Vined => {
-                        tiles[cell].rest.insert("vined".into(), json!(true));
-                        if bloom {
-                            tiles[cell].rest.insert("bloom".into(), json!(true));
-                        }
-                    }
-                }
-            }
-            if free_pair(tiles) {
-                chosen += 1;
-            } else {
-                for (i, &cell) in cells.iter().enumerate() {
-                    tiles[cell] = saved[i].clone();
-                }
-            }
-        }
-        if chosen < MIN_HELD_PAIRS {
-            clear(tiles, kind);
-        }
-    }
-    // Identity restore: a tile whose frost, vined and bloom are as they were is the tile it was.
-    for (index, tile) in tiles.iter_mut().enumerate() {
-        let old = &original[index];
-        let same = tile.rest.get("frost") == old.rest.get("frost")
-            && tile.rest.get("vined") == old.rest.get("vined")
-            && tile.rest.get("bloom") == old.rest.get("bloom");
-        if same {
-            *tile = old.clone();
-            dirty[index] = original_dirty[index];
-        } else {
-            dirty[index] = true;
-        }
-    }
-    HoldResult {
-        added: tiles.iter().zip(&original).filter(|(t, o)| held(t) && !held(o)).map(|(t, _)| t.id.clone()).collect(),
-        freed: tiles.iter().zip(&original).filter(|(t, o)| !held(t) && held(o)).map(|(t, _)| t.id.clone()).collect(),
-    }
-}
-
 /// `releaseRealmHoldsIfStuck`.
 pub fn release_realm_holds_if_stuck(tiles: &mut Vec<Tile>, dirty: &mut [bool]) -> Vec<String> {
-    let mut freed = reconcile_realm_holds(tiles, dirty, 1.0, None, &[]).freed;
+    let mut freed = reconcile_realm_holds_tracked(tiles, dirty, 1.0, None, &[]).freed;
     if board_has_turnable_pair(tiles) {
         return freed;
     }
@@ -1286,7 +1018,7 @@ pub fn resolve_realm_turn(input: RealmTurnInput) -> Result<RealmTurnResult, Stri
     hold_pins.extend(recipe_guard.iter().cloned());
     hold_pins.extend(tiles.iter().filter(|t| t.truthy("rime")).map(|t| t.id.clone()));
     let columns = board_columns(&board);
-    let hold_policy = reconcile_realm_holds(&mut tiles, &mut dirty, columns, Some(&board.tiles), &hold_pins);
+    let hold_policy = reconcile_realm_holds_tracked(&mut tiles, &mut dirty, columns, Some(&board.tiles), &hold_pins);
     let stuck = release_realm_holds_if_stuck(&mut tiles, &mut dirty);
     let freed = uniq(hold_policy.freed.iter().cloned().chain(stuck));
     frozen = tiles

@@ -10,7 +10,7 @@ const ECHO_EXTRA_RESOLVE_MS: f64 = 380.0;
 /// `break-parity` moves it by one millisecond: the red check proves the harness can fail. (Not a delay
 /// scaled by `resolveDelayMultiplier`: the soak runs those at 0, where a broken one would not show.)
 const MISS_DECISION_HOLD_MS: f64 = if cfg!(feature = "break-parity") { 2401.0 } else { 2400.0 };
-pub const WILD_PAIR_KEY: &str = "__wild__";
+pub use crate::tile_identity::WILD_PAIR_KEY;
 const TRAIT_CHARGES_FROM: u32 = 115;
 
 /// `tilesArePairMatch`.

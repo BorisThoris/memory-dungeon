@@ -8,7 +8,9 @@ use serde_json::{json, Map, Value};
 
 use crate::common::{calculate_rating, clear_resolve_state, normalize_session_stats, add_trait_counts, check_no_depth, uniq};
 use crate::flip::tiles_are_pair_match;
-use crate::realm::{apply_realm_turn_to_run, js_num, resolve_realm_turn, Outcome, RealmTurnInput};
+use crate::miss_bank::{grant_misses, miss_bank_cap_plain, miss_bank_value, normalize_miss_bank, read_miss_bank, sum_misses, Grant};
+use crate::run_relic_rules::relic_rank;
+use crate::realm_weather_rules::{apply_realm_turn_to_run, js_num, resolve_realm_turn, Outcome, RealmTurnInput};
 use crate::rng::{hash_string_to_seed, mulberry, pick_rng_index};
 use crate::state::{nni, nni_value, string_array, Board, RunState, Tile};
 use crate::study::normalize_recall_focus;
@@ -30,13 +32,7 @@ const MISS_INERT_POOL_RELICS: [&str; 29] = [
 /// Mutators that act on a miss and are not ported.
 const MISS_MUTATORS: [(&str, &str); 1] = [("magpie_thief", "mutator.magpie_thief")];
 
-const MISS_BANK_CAP: f64 = 4.0;
 const MISS_BANK_COMBO_RUNG: f64 = 5.0;
-const MISS_BANK_SCALES_FROM: f64 = 73.0;
-const MISS_BANK_CAP_PAIRS: f64 = 6.0;
-const CAMP_RULES_VERSION: f64 = 58.0;
-const CAMP_UPGRADE_MAX_RANK: f64 = 3.0;
-const CAMP_UPGRADES: [&str; 4] = ["long_look", "deep_pockets", "gilded_chain", "tallow_candle"];
 const GILDED_CHAIN_GOLD: f64 = 2.0;
 const RELIC_REWORK_FROM: f64 = 110.0;
 const LONG_LOOK_MISSES: f64 = 2.0;
@@ -61,7 +57,7 @@ fn arch(board: Option<&Board>) -> Option<&str> {
 }
 
 /// What the whole two-card resolve reads that is not ported, checked on the run before the turn.
-fn check_supported(run: &RunState, _board: &Board) -> Result<(), String> {
+pub(crate) fn check_supported(run: &RunState, _board: &Board) -> Result<(), String> {
     check_no_depth(run)?;
     if let Some(id) = run.relics.iter().find(|id| !PORTED_RELICS.contains(&id.as_str()) && !MISS_INERT_POOL_RELICS.contains(&id.as_str())) {
         return unsupported(&format!("relic.{id}"));
@@ -566,118 +562,12 @@ pub fn is_board_complete(board: &Board) -> bool {
 
 // ---- miss-bank.ts ----
 
-#[derive(Clone)]
-struct Grant {
-    floor: f64,
-    misses: f64,
-}
-
-fn pairs_for_floor(level: f64) -> f64 {
-    let floor = level.floor().max(1.0);
-    let authored = [4.0, 6.0, 7.0];
-    if floor <= 3.0 {
-        return authored[floor as usize - 1];
-    }
-    if floor > 60.0 {
-        return (24.0 * 2f64.powf((floor - 60.0) / 30.0)).round().min(4096.0);
-    }
-    let raw = (7.0 + 2.4 * (floor - 3.0).sqrt()).round();
-    raw.max(2.0).min(24.0)
-}
-
-fn board_pairs(run: &RunState) -> f64 {
-    if rules(run) >= MISS_BANK_SCALES_FROM {
-        let level = run.board.as_ref().map(|b| b.level).unwrap_or(1.0);
-        pairs_for_floor(nni(level).max(1.0))
-    } else {
-        0.0
-    }
-}
-
-/// `relicRank`.
-fn relic_rank(run: &RunState, id: &str) -> f64 {
-    if !run.has_relic(id) {
-        return 0.0;
-    }
-    let bought = match run.get("storePurchases").and_then(|p| p.get(id)) {
-        None | Some(Value::Null) => 1.0,
-        Some(v) => v.as_f64().unwrap_or(f64::NAN),
-    };
-    if rules(run) >= CAMP_RULES_VERSION && CAMP_UPGRADES.contains(&id) {
-        CAMP_UPGRADE_MAX_RANK.min((if bought.is_finite() { bought.floor() } else { 1.0 }).max(1.0))
-    } else {
-        1.0
-    }
-}
-
-/// `missBankCap` (no Depth, no Glass Crown: refused before).
-fn miss_bank_cap(run: &RunState) -> f64 {
-    MISS_BANK_CAP + (board_pairs(run) / MISS_BANK_CAP_PAIRS).floor() + relic_rank(run, "deep_pockets")
-        - if run.has_relic("misers_purse") { 1.0 } else { 0.0 }
-}
-
-fn read_bank(run: &RunState) -> Option<Vec<Grant>> {
-    match run.get("missBank") {
-        None | Some(Value::Null) => None,
-        Some(Value::Array(items)) => Some(
-            items
-                .iter()
-                .map(|g| Grant { floor: g.get("floor").and_then(Value::as_f64).unwrap_or(f64::NAN), misses: g.get("misses").and_then(Value::as_f64).unwrap_or(f64::NAN) })
-                .collect(),
-        ),
-        Some(_) => Some(Vec::new()),
-    }
-}
-
-fn write_bank(grants: &[Grant]) -> Value {
-    Value::Array(grants.iter().map(|g| json!({ "floor": g.floor, "misses": g.misses })).collect())
-}
-
-/// `normalizeMissBank`.
-fn normalize_bank(grants: &[Grant]) -> Vec<Grant> {
-    let mut by_floor: Vec<(f64, f64)> = Vec::new();
-    for grant in grants {
-        let misses = nni(grant.misses);
-        if misses <= 0.0 {
-            continue;
-        }
-        let floor = nni(grant.floor).max(1.0);
-        if let Some(entry) = by_floor.iter_mut().find(|(f, _)| *f == floor) {
-            entry.1 += misses;
-        } else {
-            by_floor.push((floor, misses));
-        }
-    }
-    by_floor.sort_by(|a, b| a.0.partial_cmp(&b.0).unwrap());
-    by_floor.into_iter().map(|(floor, misses)| Grant { floor, misses }).collect()
-}
-
-fn sum_misses(grants: &[Grant]) -> f64 {
-    grants.iter().map(|g| nni(g.misses)).sum()
-}
-
-fn grant_misses(grants: &[Grant], floor: f64, misses: f64, cap: f64) -> Vec<Grant> {
-    let mut all = grants.to_vec();
-    all.push(Grant { floor, misses });
-    let mut next = normalize_bank(&all);
-    let mut over = sum_misses(&next) - cap;
-    for grant in next.iter_mut() {
-        if over <= 0.0 {
-            break;
-        }
-        let taken = over.min(grant.misses);
-        grant.misses -= taken;
-        over -= taken;
-    }
-    normalize_bank(&next)
-}
-
 fn spend_miss(grants: &[Grant]) -> Vec<Grant> {
-    let mut next = normalize_bank(grants);
+    let mut next = normalize_miss_bank(grants);
     if let Some(first) = next.first_mut() {
         first.misses -= 1.0;
     }
-    normalize_bank(&next)
+    normalize_miss_bank(&next)
 }
 
 fn combo_misses_earned(before: f64, after: f64) -> f64 {
@@ -853,20 +743,20 @@ fn gilded_chain_gold(run: &RunState) -> f64 {
 }
 
 /// `applyMissBudget`, with no pool relic and no waiver relic (refused before).
-fn apply_miss_budget(before: &RunState, turned: RunState) -> Result<RunState, String> {
-    if read_bank(&turned).is_none() {
+pub(crate) fn apply_miss_budget(before: &RunState, turned: RunState) -> Result<RunState, String> {
+    if read_miss_bank(&turned).is_none() {
         return Ok(turned);
     }
     let missed_turn = stat(&turned, "mismatches") > stat(before, "mismatches");
     let rank = relic_rank(&turned, "long_look");
     let mut after = if missed_turn { apply_long_look_miss(before, turned, rank) } else { turned };
-    let bank = read_bank(&after).unwrap();
+    let bank = read_miss_bank(&after).unwrap();
     let level = nni(after.board.as_ref().map(|b| b.level).or(before.board.as_ref().map(|b| b.level)).unwrap_or(1.0)).max(1.0);
     let earned = combo_misses_earned(stat(before, "currentStreak"), stat(&after, "currentStreak"));
     if earned > 0.0 {
         let gilded = gilded_chain_gold(&after) * earned;
-        let cap = miss_bank_cap(&after);
-        after.set("missBank", write_bank(&grant_misses(&bank, level, earned, cap)));
+        let cap = miss_bank_cap_plain(&after);
+        after.set("missBank", miss_bank_value(&grant_misses(&bank, level, earned, cap)));
         if gilded > 0.0 {
             let gold = after.nni("gold") + gilded;
             after.set("gold", json!(gold));
@@ -911,7 +801,7 @@ fn apply_miss_budget(before: &RunState, turned: RunState) -> Result<RunState, St
     if let Some(forgiven) = relic_miss_waiver(before, &after) {
         return Ok(forgiven);
     }
-    let left = sum_misses(&normalize_bank(&bank));
+    let left = sum_misses(&normalize_miss_bank(&bank));
     if left > 0.0 {
         let cost = charged; // the Gambler's Purse's wager is refused before
         let mut grants = bank;
@@ -921,11 +811,11 @@ fn apply_miss_budget(before: &RunState, turned: RunState) -> Result<RunState, St
             grants = spend_miss(&grants);
             spent += 1.0;
         }
-        let cap_without = miss_bank_cap(&after) - relic_rank(&after, "deep_pockets");
+        let cap_without = miss_bank_cap_plain(&after) - relic_rank(&after, "deep_pockets");
         if rules(&after) >= RELIC_REWORK_FROM && after.has_relic("deep_pockets") && left > cap_without {
             record_relic_trigger(&mut after, trigger("deep_pockets", "cap", 1.0, None));
         }
-        after.set("missBank", write_bank(&grants));
+        after.set("missBank", miss_bank_value(&grants));
         let spent_before = match before.get("missesSpentThisRun") {
             None | Some(Value::Null) => 0.0,
             Some(v) => v.as_f64().unwrap_or(f64::NAN),
@@ -1210,7 +1100,7 @@ fn apply_layer_turn(_before: &RunState, mut after: RunState) -> Result<RunState,
         return Ok(after);
     }
     let mut dirty = vec![false; tiles.len()];
-    crate::realm::release_realm_holds_if_stuck(&mut tiles, &mut dirty);
+    crate::realm_weather_rules::release_realm_holds_if_stuck(&mut tiles, &mut dirty);
     let after_count = count(&beneath);
     let mut all_spent: Vec<Value> = board.rest.get("spent").and_then(Value::as_array).cloned().unwrap_or_default();
     all_spent.extend(spent);

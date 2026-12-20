@@ -58,7 +58,7 @@ pub fn normalize_miss_bank(grants: &[Grant]) -> Vec<Grant> {
     by_floor.into_iter().map(|(floor, misses)| Grant { floor, misses }).collect()
 }
 
-fn sum_misses(grants: &[Grant]) -> f64 {
+pub fn sum_misses(grants: &[Grant]) -> f64 {
     grants.iter().map(|g| nni(g.misses)).sum()
 }
 
