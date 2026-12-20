@@ -1,0 +1,98 @@
+//! `snowball-relic-rules.ts`: the parts a floor clear reads (interest, the Glass Crown's streak, awakenings).
+//! Fusions and awakened relics are refused by the floor clear before any of this is read.
+
+use serde_json::{json, Value};
+
+use crate::scarce_gold_rules::{scarce_gold, stop_interest_for};
+use crate::state::{nni_value, RunState};
+
+const SNOWBALL_RELICS_FROM: f64 = 100.0;
+const AWAKENING_FROM: f64 = 103.0;
+const RELICS_DECIDE_FROM: f64 = 109.0;
+const HEART_AWAKENS_AT: f64 = 24.0;
+const HALO_AWAKENS_AT: f64 = 30.0;
+const DIAL_AWAKENS_AT: f64 = 12.0;
+const CROWN_AWAKENS_AT: f64 = 3.0;
+const COIN_AWAKENS_AT: f64 = 25.0;
+const INTEREST_PER: f64 = 5.0;
+const INTEREST_CAP: f64 = 5.0;
+/// `RECAST_AT_109` (`relic-decide-rules.ts`).
+const RECAST_AT_109: [&str; 5] = ["cinder_heart", "tide_heart", "moss_heart", "bone_heart", "frenzy_dial"];
+
+pub fn on_snowball(run: &RunState) -> bool {
+    run.run_rules_version >= SNOWBALL_RELICS_FROM
+}
+
+fn is_recast_relic(run: &RunState, id: &str) -> bool {
+    run.run_rules_version >= RELICS_DECIDE_FROM && RECAST_AT_109.contains(&id)
+}
+
+fn is_awake(run: &RunState, id: &str) -> bool {
+    run.run_rules_version >= AWAKENING_FROM && crate::state::string_array(run.get("awakened")).iter().any(|a| a == id)
+}
+
+/// `interestFor`: the Interest Coin's own pay before rules 111; nothing once gold is scarce. Err on what it reads unported.
+pub fn interest_for(run: &RunState) -> Result<f64, String> {
+    if !on_snowball(run) || !run.has_relic("interest_coin") || scarce_gold(run) {
+        return Ok(0.0);
+    }
+    // Compound Coin and the awakened bonus are refused with the fusions and awakenings; the plain Coin is this.
+    Ok(INTEREST_CAP.min((nni_value(run.get("gold")) / INTEREST_PER).floor()))
+}
+
+/// `clearInterestFor`.
+pub fn clear_interest_for(run: &RunState, gold: f64, stop_floor: bool) -> f64 {
+    if scarce_gold(run) && (stop_floor || run.has_relic("interest_coin")) { stop_interest_for(gold) } else { 0.0 }
+}
+
+/// `floorKeepsCrown` (without the Storm Crown, a fusion the floor clear refuses).
+pub fn floor_keeps_crown(tries: f64) -> bool {
+    tries == 0.0
+}
+
+/// `nextCleanFloorStreak` (the awakened Crown's halving is refused with the awakenings).
+pub fn next_clean_floor_streak(run: &RunState, clean: bool) -> f64 {
+    if clean { run.nni("cleanFloorStreak") + 1.0 } else { 0.0 }
+}
+
+/// `relicAwakens`.
+fn relic_awakens(run: &RunState, id: &str) -> bool {
+    const SNOWBALL: [&str; 8] = ["cinder_heart", "tide_heart", "moss_heart", "bone_heart", "minted_halo", "frenzy_dial", "glass_crown", "interest_coin"];
+    run.run_rules_version >= AWAKENING_FROM && SNOWBALL.contains(&id) && !is_recast_relic(run, id) && !(id == "interest_coin" && scarce_gold(run))
+}
+
+/// `AWAKENINGS[...].reached`.
+fn awakening_reached(run: &RunState, id: &str) -> bool {
+    let element_matches = |suit: &str| nni_value(run.get("elementMatchesThisRun").and_then(|m| m.get(suit)));
+    match id {
+        "cinder_heart" => element_matches("ember") >= HEART_AWAKENS_AT,
+        "tide_heart" => element_matches("tide") >= HEART_AWAKENS_AT,
+        "moss_heart" => element_matches("moss") >= HEART_AWAKENS_AT,
+        "bone_heart" => element_matches("bone") >= HEART_AWAKENS_AT,
+        "minted_halo" => run.nni("gold") >= HALO_AWAKENS_AT,
+        "frenzy_dial" => run.nni("flurryGrabsThisRun") >= DIAL_AWAKENS_AT,
+        "glass_crown" => run.nni("cleanFloorStreak") >= CROWN_AWAKENS_AT,
+        "interest_coin" => run.nni("gold") >= COIN_AWAKENS_AT,
+        _ => false,
+    }
+}
+
+/// `awakenGrownRelics`, in `AWAKENINGS` order.
+pub fn awaken_grown_relics(mut run: RunState) -> RunState {
+    if run.run_rules_version < AWAKENING_FROM {
+        return run;
+    }
+    const ORDER: [&str; 8] = ["cinder_heart", "tide_heart", "moss_heart", "bone_heart", "minted_halo", "frenzy_dial", "glass_crown", "interest_coin"];
+    let woke: Vec<&str> =
+        ORDER.iter().copied().filter(|id| run.has_relic(id) && relic_awakens(&run, id) && !is_awake(&run, id) && awakening_reached(&run, id)).collect();
+    if woke.is_empty() {
+        return run;
+    }
+    let mut awakened: Vec<Value> = run.get("awakened").and_then(Value::as_array).cloned().unwrap_or_default();
+    awakened.extend(woke.iter().map(|id| json!(id)));
+    run.set("awakened", Value::Array(awakened));
+    if let Some(Value::Object(result)) = run.last_level_result.as_mut() {
+        result.insert("awakened".into(), json!(woke));
+    }
+    run
+}
