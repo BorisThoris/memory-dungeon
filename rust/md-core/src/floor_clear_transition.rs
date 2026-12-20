@@ -12,7 +12,8 @@
 use serde_json::{json, Map, Value};
 
 use crate::boss_reward_rules::{apply_boss_reward, offers_boss_doors};
-use crate::chain_tier_shim::{chain_momentum, combo_clear_steps, get_chain_tier, higher_chain_tier, run_chain_momentum_pairs};
+use crate::chain_tier_rules::{chain_momentum, get_chain_tier, higher_chain_tier, run_chain_momentum_pairs};
+use crate::combo_pay_rules::combo_clear_steps;
 use crate::common::{check_no_depth, clear_resolve_state};
 use crate::elemental_loot_rules::uses_elemental_loot;
 use crate::endless_rent_rules::settle_endless_rent;
@@ -134,7 +135,7 @@ pub fn finalize_level(run: &RunState, cleared_board: &Board) -> Result<RunState,
     }
     let peak_floor = run.get("peakChainTierThisFloor").and_then(Value::as_str);
     let floor_chain_tier =
-        higher_chain_tier(Some(higher_chain_tier(peak_floor, momentum_bonus.tier)), get_chain_tier(run.nni("bestChainThisFloor"), pairs));
+        higher_chain_tier(Some(higher_chain_tier(peak_floor, Some(momentum_bonus.tier))), Some(get_chain_tier(run.nni("bestChainThisFloor"), pairs)));
     let realm_id = run_realm_id(run);
     let severity = run_realm_severity(run);
     let gold_doubled = run.has_relic("misers_purse");
@@ -231,7 +232,7 @@ pub fn finalize_level(run: &RunState, cleared_board: &Board) -> Result<RunState,
     next_stats.insert("perfectClears".into(), json!(stat("perfectClears") + if perfect { 1.0 } else { 0.0 }));
     next.stats = Value::Object(next_stats);
     let peak_run = run.get("peakChainTierThisRun").and_then(Value::as_str);
-    next.set("peakChainTierThisRun", json!(higher_chain_tier(peak_run, floor_chain_tier)));
+    next.set("peakChainTierThisRun", json!(higher_chain_tier(peak_run, Some(floor_chain_tier))));
     let stop_interest = if stop_floor { interest_for(run)? } else { 0.0 };
     next.set("gold", json!(run_gold + gold_earned + stop_interest + interest));
     if on_snowball(run) {

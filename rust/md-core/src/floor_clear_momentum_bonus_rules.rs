@@ -1,6 +1,6 @@
 //! `floor-clear-momentum-bonus-rules.ts`: the momentum standing as the floor's last pair went, and its rung.
 
-use crate::chain_tier_shim::{chain_momentum, get_chain_tier};
+use crate::chain_tier_rules::{chain_momentum, get_chain_tier};
 
 pub const EXTREME_FEVER_BONUS_TAG: &str = "extreme_fever";
 

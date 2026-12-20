@@ -6,7 +6,8 @@
 
 use serde_json::{json, Map, Value};
 
-use crate::chain_tier_rules::{chain_momentum, chain_tier_rungs, get_chain_tier, run_chain_momentum_pairs, run_chain_tier, run_ladder_chain};
+use crate::chain_tier_rules::{chain_momentum, run_chain_momentum_pairs};
+use crate::combo_pay_rules::{combo_multiplier_for, combo_pays};
 use crate::common::orthogonal_neighbour_indices;
 use crate::rng::{hash_string_to_seed, mulberry, pick_rng_index};
 use crate::session_stats_rules::normalize_session_stats;
@@ -18,159 +19,6 @@ const RECALL_FOCUS_MATCH_SCORE: f64 = 8.0;
 const SHIFTING_BOUNTY_MATCH_BONUS: f64 = 30.0;
 const SHIFTING_WARD_MATCH_PENALTY: f64 = 22.0;
 pub const LANTERN_MAX_LIT: f64 = 3.0;
-
-// ---- combo-pay-rules.ts ----
-pub const COMBO_PAYS_FROM: f64 = 106.0;
-pub const COMBO_PAST_FEVER_STEP: f64 = 3.0;
-pub const COMBO_RUNG_GOLD: f64 = 1.0;
-/// `scarce-gold-rules.ts`.
-pub const SCARCE_GOLD_FROM: f64 = 111.0;
-pub const COMBO_RUNG_GOLD_FROM_111: f64 = 2.0;
-pub const COMBO_STRIKES_FROM: f64 = 107.0;
-pub const COMBO_FEVER_BLOWS: f64 = 2.0;
-
-/// `CHAIN_RUNG_SCORE_MULTIPLIER` (`chain-rung-value-rules.ts`).
-pub fn chain_rung_score_multiplier(tier: &str) -> f64 {
-    match tier {
-        "clean" => 2.0,
-        "sharp" => 4.0,
-        "fever" => 8.0,
-        _ => 1.0,
-    }
-}
-
-pub fn combo_pays(run: &RunState) -> bool {
-    nni(run.run_rules_version) >= COMBO_PAYS_FROM
-}
-
-pub fn scarce_gold(run: &RunState) -> bool {
-    nni(run.run_rules_version) >= SCARCE_GOLD_FROM
-}
-
-pub fn combo_multiplier_for(momentum: f64, pairs_on_floor: Option<f64>) -> f64 {
-    let depth = nni(momentum);
-    let tier = get_chain_tier(depth, pairs_on_floor);
-    if tier != "fever" {
-        return chain_rung_score_multiplier(tier);
-    }
-    let past = depth - chain_tier_rungs(pairs_on_floor).fever;
-    chain_rung_score_multiplier("fever") + (past / COMBO_PAST_FEVER_STEP).floor()
-}
-
-pub fn combo_step(multiplier: f64) -> f64 {
-    let fever = chain_rung_score_multiplier("fever");
-    if multiplier >= fever {
-        3.0 + (multiplier - fever)
-    } else if multiplier >= chain_rung_score_multiplier("sharp") {
-        2.0
-    } else if multiplier >= chain_rung_score_multiplier("clean") {
-        1.0
-    } else {
-        0.0
-    }
-}
-
-pub fn combo_clear_steps(best_chain: f64, clear_momentum: f64, pairs_on_floor: Option<f64>) -> f64 {
-    combo_step(combo_multiplier_for(nni(best_chain).max(nni(clear_momentum)), pairs_on_floor))
-}
-
-fn board_pair_count(run: &RunState) -> Option<f64> {
-    run.board.as_ref().and_then(|b| b.rest.get("pairCount")).and_then(Value::as_f64)
-}
-
-pub fn run_combo_multiplier(run: &RunState) -> f64 {
-    if combo_pays(run) {
-        combo_multiplier_for(chain_momentum(run_ladder_chain(run), run_chain_momentum_pairs(run)), board_pair_count(run))
-    } else {
-        1.0
-    }
-}
-
-pub fn combo_rung_gold(before: &RunState, after: &RunState) -> f64 {
-    if !combo_pays(after) {
-        return 0.0;
-    }
-    let pairs = board_pair_count(after);
-    let from = combo_step(combo_multiplier_for(chain_momentum(run_ladder_chain(before), run_chain_momentum_pairs(before)), pairs));
-    let to = combo_step(combo_multiplier_for(chain_momentum(run_ladder_chain(after), run_chain_momentum_pairs(after)), pairs));
-    (to - from).max(0.0) * if scarce_gold(after) { COMBO_RUNG_GOLD_FROM_111 } else { COMBO_RUNG_GOLD }
-}
-
-pub fn combo_colossus_blows(run: &RunState) -> f64 {
-    if nni(run.run_rules_version) >= COMBO_STRIKES_FROM && run_chain_tier(run) == "fever" {
-        COMBO_FEVER_BLOWS
-    } else {
-        1.0
-    }
-}
-
-// ---- snowball-relic-rules.ts (the parts a match reads) ----
-const SNOWBALL_RELICS_FROM: f64 = 100.0;
-const RELICS_DECIDE_FROM: f64 = 109.0;
-const HEART_STEP: f64 = 0.03;
-const HALO_STEP: f64 = 0.02;
-const HALO_CAP: f64 = 2.0;
-const DIAL_STEP: f64 = 0.05;
-const CROWN_STEP: f64 = 0.25;
-const HEART_SUIT: [(&str, &str); 4] = [("cinder_heart", "ember"), ("tide_heart", "tide"), ("moss_heart", "moss"), ("bone_heart", "bone")];
-const RECAST_AT_109: [&str; 5] = ["cinder_heart", "tide_heart", "moss_heart", "bone_heart", "frenzy_dial"];
-
-fn on_snowball(run: &RunState) -> bool {
-    run.run_rules_version >= SNOWBALL_RELICS_FROM
-}
-
-fn is_recast(run: &RunState, id: &str) -> bool {
-    run.run_rules_version >= RELICS_DECIDE_FROM && RECAST_AT_109.contains(&id)
-}
-
-/// Fusions and awakenings change these factors; the resolve refuses runs holding either (`check_supported`), and
-/// this refuses them again so the factor is never silently wrong.
-pub fn relic_score_multiplier(run: &RunState) -> Result<f64, String> {
-    if !on_snowball(run) {
-        return Ok(1.0);
-    }
-    let non_empty = |key: &str| run.get(key).and_then(Value::as_array).is_some_and(|a| !a.is_empty());
-    if non_empty("fusions") || non_empty("awakened") {
-        return Err("relic.snowball_fusion_or_awakened".into());
-    }
-    let element = |suit: &str| nni_value(run.get("elementMatchesThisRun").and_then(|m| m.get(suit)));
-    let mut product = 1.0;
-    let mut push = |factor: f64| {
-        if factor > 1.0 {
-            product *= factor;
-        }
-    };
-    for (id, suit) in HEART_SUIT {
-        if run.has_relic(id) && !is_recast(run, id) {
-            push(1.0 + HEART_STEP * element(suit));
-        }
-    }
-    if run.has_relic("minted_halo") {
-        push(1.0 + HALO_CAP.min(HALO_STEP * run.nni("gold")));
-    }
-    if run.has_relic("frenzy_dial") && !is_recast(run, "frenzy_dial") {
-        push(1.0 + DIAL_STEP * run.nni("flurryGrabsThisRun"));
-    }
-    if run.has_relic("glass_crown") {
-        push(1.0 + CROWN_STEP * run.nni("cleanFloorStreak"));
-    }
-    Ok(product)
-}
-
-/// `countElementMatch`: the run's `elementMatchesThisRun`, or `None` when it is left as it was.
-pub fn count_element_match(run: &RunState, suit: Option<&str>) -> Option<Value> {
-    let suit = suit?;
-    if !on_snowball(run) {
-        return None;
-    }
-    let mut counts = match run.get("elementMatchesThisRun") {
-        Some(Value::Object(m)) => m.clone(),
-        _ => Map::new(),
-    };
-    let n = nni_value(counts.get(suit)) + 1.0;
-    counts.insert(suit.to_string(), json!(n));
-    Some(Value::Object(counts))
-}
 
 // ---- the score ----
 /// `calculateMatchScore` (`scoring-rules.ts`). Inputs are finite here; `runFiniteNumber` passes them through.
@@ -267,7 +115,7 @@ pub fn resolve_turn_match_scoring_summary(
         + floored_delta(spotlight_delta)
         - nni(penalty))
         .max(0.0);
-    let relic_multiplier = relic_score_multiplier(run)?;
+    let relic_multiplier = crate::snowball_relic_rules::relic_score_multiplier(run)?;
     let match_score = if relic_multiplier > 1.0 { (base * relic_multiplier).floor() } else { base };
     let total_score = stat("totalScore") + match_score;
     let current_level_score = stat("currentLevelScore") + match_score;

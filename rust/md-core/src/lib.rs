@@ -15,6 +15,7 @@ pub mod chain_tier_rules;
 pub mod chunk_break_rules;
 pub mod colossus_rules;
 pub mod combo_heat_perks;
+pub mod combo_pay_rules;
 pub mod combo_heat_rules;
 pub mod common;
 pub mod descent_length_rules;
@@ -168,7 +169,6 @@ pub fn apply(run: &RunState, action: &Action) -> Step {
     }
 }
 pub mod boss_reward_rules;
-pub mod chain_tier_shim;
 pub mod elemental_loot_rules;
 pub mod endless_rent_rules;
 pub mod floor_clear_momentum_bonus_rules;

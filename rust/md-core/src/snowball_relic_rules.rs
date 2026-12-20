@@ -1,7 +1,7 @@
 //! `snowball-relic-rules.ts`: the parts a floor clear reads (interest, the Glass Crown's streak, awakenings).
 //! Fusions and awakened relics are refused by the floor clear before any of this is read.
 
-use serde_json::{json, Value};
+use serde_json::{json, Map, Value};
 
 use crate::scarce_gold_rules::{scarce_gold, stop_interest_for};
 use crate::state::{nni_value, RunState};
@@ -95,4 +95,61 @@ pub fn awaken_grown_relics(mut run: RunState) -> RunState {
         result.insert("awakened".into(), json!(woke));
     }
     run
+}
+
+// ---- the parts a match reads ----
+const HEART_STEP: f64 = 0.03;
+const HALO_STEP: f64 = 0.02;
+const HALO_CAP: f64 = 2.0;
+const DIAL_STEP: f64 = 0.05;
+const CROWN_STEP: f64 = 0.25;
+const HEART_SUIT: [(&str, &str); 4] = [("cinder_heart", "ember"), ("tide_heart", "tide"), ("moss_heart", "moss"), ("bone_heart", "bone")];
+
+/// Fusions and awakenings change these factors; the resolve refuses runs holding either (`check_supported`), and
+/// this refuses them again so the factor is never silently wrong.
+pub fn relic_score_multiplier(run: &RunState) -> Result<f64, String> {
+    if !on_snowball(run) {
+        return Ok(1.0);
+    }
+    let non_empty = |key: &str| run.get(key).and_then(Value::as_array).is_some_and(|a| !a.is_empty());
+    if non_empty("fusions") || non_empty("awakened") {
+        return Err("relic.snowball_fusion_or_awakened".into());
+    }
+    let element = |suit: &str| nni_value(run.get("elementMatchesThisRun").and_then(|m| m.get(suit)));
+    let mut product = 1.0;
+    let mut push = |factor: f64| {
+        if factor > 1.0 {
+            product *= factor;
+        }
+    };
+    for (id, suit) in HEART_SUIT {
+        if run.has_relic(id) && !is_recast_relic(run, id) {
+            push(1.0 + HEART_STEP * element(suit));
+        }
+    }
+    if run.has_relic("minted_halo") {
+        push(1.0 + HALO_CAP.min(HALO_STEP * run.nni("gold")));
+    }
+    if run.has_relic("frenzy_dial") && !is_recast_relic(run, "frenzy_dial") {
+        push(1.0 + DIAL_STEP * run.nni("flurryGrabsThisRun"));
+    }
+    if run.has_relic("glass_crown") {
+        push(1.0 + CROWN_STEP * run.nni("cleanFloorStreak"));
+    }
+    Ok(product)
+}
+
+/// `countElementMatch`: the run's `elementMatchesThisRun`, or `None` when it is left as it was.
+pub fn count_element_match(run: &RunState, suit: Option<&str>) -> Option<Value> {
+    let suit = suit?;
+    if !on_snowball(run) {
+        return None;
+    }
+    let mut counts = match run.get("elementMatchesThisRun") {
+        Some(Value::Object(m)) => m.clone(),
+        _ => Map::new(),
+    };
+    let n = nni_value(counts.get(suit)) + 1.0;
+    counts.insert(suit.to_string(), json!(n));
+    Some(Value::Object(counts))
 }

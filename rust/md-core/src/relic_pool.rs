@@ -578,7 +578,7 @@ pub fn on_pool_match(before: &RunState, run: &mut RunState, ctx: &PoolMatch) -> 
                     continue;
                 }
                 let combo = nni_value(before.stats.get("currentStreak"));
-                let stage = crate::combo_heat_perks::combo_heat_stage(combo);
+                let stage = crate::combo_heat_rules::combo_heat_stage(combo);
                 // `bellowsHeatStage` is the stage one up, except Cold and the top stage, which stay.
                 if stage == "cold" || stage == "legendary" {
                     continue;
