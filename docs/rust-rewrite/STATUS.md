@@ -11,8 +11,8 @@ Traces: 813.
 | Corpus | Actions | Matched | Differed | Unsupported |
 |---|---|---|---|---|
 | hall | 2374 | 24 (1.0%) | 0 | 2350 |
-| soak | 4286 | 2456 (57.3%) | 0 | 1830 |
-| **all** | 6660 | 2480 (37.2%) | 0 | 4180 |
+| soak | 4286 | 2738 (63.9%) | 0 | 1548 |
+| **all** | 6660 | 2762 (41.5%) | 0 | 3898 |
 
 ## Step-wise, by action
 
@@ -21,18 +21,18 @@ Traces: 813.
 | `flip` | 2270 | 1898 (83.6%) | 0 | 372 |
 | `resolve` | 1061 | 157 (14.8%) | 0 | 904 |
 | `match` | 926 | 0 (0.0%) | 0 | 926 |
-| `raw` | 517 | 0 (0.0%) | 0 | 517 |
+| `raw` | 517 | 186 (36.0%) | 0 | 331 |
 | `miss` | 307 | 12 (3.9%) | 0 | 295 |
 | `clear` | 291 | 0 (0.0%) | 0 | 291 |
 | `peek` | 186 | 125 (67.2%) | 0 | 61 |
-| `buy` | 136 | 0 (0.0%) | 0 | 136 |
+| `buy` | 136 | 89 (65.4%) | 0 | 47 |
 | `descend` | 135 | 135 (100.0%) | 0 | 0 |
 | `study` | 116 | 101 (87.1%) | 0 | 15 |
 | `turn` | 105 | 0 (0.0%) | 0 | 105 |
 | `missAny` | 93 | 0 (0.0%) | 0 | 93 |
 | `advance` | 63 | 0 (0.0%) | 0 | 63 |
 | `reroll` | 48 | 0 (0.0%) | 0 | 48 |
-| `bomb` | 45 | 29 (64.4%) | 0 | 16 |
+| `bomb` | 45 | 36 (80.0%) | 0 | 9 |
 | `hold` | 42 | 0 (0.0%) | 0 | 42 |
 | `shuffle` | 36 | 23 (63.9%) | 0 | 13 |
 | `zoneFlip` | 36 | 0 (0.0%) | 0 | 36 |
@@ -123,16 +123,17 @@ Where free runs stopped:
 |---|---|
 | `rules_version.92` | 1099 |
 | `resolve.match` | 865 |
-| `action.raw` | 517 |
 | `action.clear` | 291 |
 | `match_rule.element_pairs` | 181 |
-| `action.buy` | 136 |
+| `raw.zone-flip` | 132 |
 | `action.missAny` | 93 |
 | `match_rule.triples` | 80 |
 | `rules_version.114` | 69 |
+| `raw.release` | 54 |
 | `rules_version.110` | 51 |
 | `action.reroll` | 48 |
 | `rules_version.109` | 48 |
+| `raw.study-flurry` | 46 |
 | `action.hold` | 42 |
 | `rules_version.124` | 42 |
 | `action.zoneFlip` | 36 |
@@ -140,27 +141,26 @@ Where free runs stopped:
 | `action.release` | 33 |
 | `rules_version.123` | 30 |
 | `action.matchOther` | 27 |
+| `store.buy_relic` | 26 |
 | `relic_pool.on_peek.jewelers_loupe` | 25 |
 | `action.flurry` | 24 |
 | `rules_version.115` | 24 |
 | `rules_version.118` | 24 |
 | `rules_version.120` | 24 |
+| `action.buy` | 21 |
 | `action.pin` | 21 |
 | `rules_version.117` | 21 |
+| `raw.flip` | 18 |
 | `rules_version.107` | 18 |
 | `match_rule.element_pairs.rekey` | 16 |
+| `raw.zone-resolve` | 16 |
 | `action.carve` | 15 |
 | `rules_version.111` | 15 |
+| `raw.crucible` | 14 |
+| `raw.reroll` | 14 |
 | `action.reprise` | 12 |
 | `relic.interest_coin` | 11 |
-| `action.sweep-refused` | 9 |
-| `action.three` | 9 |
-| `rules_version.106` | 9 |
-| `rules_version.119` | 9 |
-| `rules_version.126` | 9 |
-| `realm.holds` | 7 |
-| `action.bomb_face_up` | 6 |
-| `action.crucible` | 6 |
+| `raw.storm-glass` | 10 |
 
 ## Differences (by action and field)
 
