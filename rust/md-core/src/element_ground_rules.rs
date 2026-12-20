@@ -76,6 +76,7 @@ pub fn cast_elemental_ground(
     realm_id: &str,
     secondary_id: Option<&str>,
     alchemy: &mut AlchemyLog,
+    fold: Option<&crate::board_fold_rules::BoardFold>,
 ) -> GroundCast {
     let mut ground: Vec<Option<String>> = (0..tiles.len()).map(|i| previous.get(i).cloned().flatten()).collect();
     let mut sources: Vec<usize> = group_tile_ids.iter().filter_map(|id| tiles.iter().position(|t| t.id == *id)).collect();
@@ -87,7 +88,7 @@ pub fn cast_elemental_ground(
         }
     }
     for &i in sources.iter() {
-        for n in orthogonal_neighbour_indices(i, columns.max(1.0), tiles.len()) {
+        for n in orthogonal_neighbour_indices(i, columns.max(1.0), tiles.len(), fold) {
             if !footprint.contains(&n) {
                 footprint.push(n);
             }

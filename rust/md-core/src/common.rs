@@ -54,8 +54,8 @@ pub fn clear_resolve_state(run: &RunState) -> crate::state::TimerState {
     t
 }
 
-/// `orthogonalNeighbourIndices` (no Fold: a Fold board is refused before this is reached).
-pub fn orthogonal_neighbour_indices(index: usize, columns: f64, tile_count: usize) -> Vec<usize> {
+/// `orthogonalNeighbourIndices` (`skittish-cards-rules.ts`): a Fold's wall cuts the edges it stands between.
+pub fn orthogonal_neighbour_indices(index: usize, columns: f64, tile_count: usize, fold: Option<&crate::board_fold_rules::BoardFold>) -> Vec<usize> {
     let cols = (columns.floor() as i64).max(1) as usize;
     let row = index / cols;
     let col = index % cols;
@@ -72,7 +72,15 @@ pub fn orthogonal_neighbour_indices(index: usize, columns: f64, tile_count: usiz
     if col < cols - 1 && index + 1 < tile_count {
         out.push(index + 1);
     }
+    if fold.is_some() {
+        out.retain(|&cell| !crate::board_fold_rules::fold_cuts_edge(index, cell, cols as f64, fold, true));
+    }
     out
+}
+
+/// The board's Fold (`board.fold`).
+pub fn fold_of(board: &Board) -> Option<crate::board_fold_rules::BoardFold> {
+    crate::board_fold_rules::board_fold(board)
 }
 
 pub fn board_columns(board: &Board) -> f64 {

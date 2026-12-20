@@ -2,7 +2,7 @@
 //! takes, what it pays, the counters it moves, the realm's answer, the relics' answer, and the floor clear when the
 //! board is done. Each piece is the module named after its TS file; this keeps the TS order between them.
 //!
-//! Fails closed on what the match reads and md-core has not ported: the joker, the Stasis Anchor's lock, the Anchor Chain and the Looking Glass, cash-in, a Colossus, Turncoats,
+//! Fails closed on what the match reads and md-core has not ported: the joker, the Stasis Anchor's lock, the Anchor Chain and the Looking Glass, cash-in, Turncoats,
 //! the Moss Heart, and relics outside `MATCH_PORTED_RELICS`.
 
 use serde_json::{json, Map, Value};
@@ -68,12 +68,6 @@ fn check_match_supported(run: &RunState, board: &Board, first: &Tile) -> Result<
     if run.get("comboCashIn") == Some(&Value::Bool(true)) {
         return Err("combo.cash_in".into());
     }
-    if crate::common::has_fold(board) {
-        return Err("board.fold".into());
-    }
-    if board.rest.get("colossus").is_some_and(|c| !c.is_null()) {
-        return Err("colossus.match".into());
-    }
     if board.tiles.iter().any(|t| t.rest.get("turncoat").is_some_and(|v| !v.is_null())) {
         return Err("odd_cards.turncoat".into());
     }
@@ -102,7 +96,7 @@ fn adjacent_trait_tiles<'a>(board: &'a Board, source: &[&Tile]) -> Vec<(usize, &
     let mut out = Vec::new();
     for tile in source {
         let Some(index) = board.tiles.iter().position(|t| t.id == tile.id) else { continue };
-        for n in crate::common::orthogonal_neighbour_indices(index, columns, board.tiles.len()) {
+        for n in crate::common::orthogonal_neighbour_indices(index, columns, board.tiles.len(), None) {
             let neighbour = &board.tiles[n];
             if source.iter().any(|t| t.id == neighbour.id || t.pair_key == neighbour.pair_key)
                 || seen.contains(&neighbour.id.as_str())
@@ -392,7 +386,7 @@ pub fn resolve_matched_pair(run: &RunState, source_board: &Board, first: &Tile, 
         source_tiles: vec![first.clone(), second.clone()],
         turns_this_floor: turns,
         pinned_tile_ids: cleanup.pinned_tile_ids.clone(),
-        pairs_by_suit,
+        pairs_by_suit: pairs_by_suit.clone(),
         group_tile_ids,
     })?;
     let board_after_realm = realm.board.clone();
@@ -455,7 +449,11 @@ pub fn resolve_matched_pair(run: &RunState, source_board: &Board, first: &Tile, 
     }
     let snapshot = next.clone();
     apply_realm_turn_to_run(&snapshot, &realm, &mut next);
-    if next.board.is_some() {
+    if let Some(board) = next.board.clone() {
+        // The Colossus takes the turn last (`colossus-rules.ts`); from rules 107 a hit at Fever lands twice.
+        let blows = crate::combo_pay_rules::combo_colossus_blows(&next);
+        let turn = crate::colossus_rules::resolve_colossus_turn(board, Some(&pairs_by_suit), turns, blows);
+        crate::colossus_rules::apply_colossus_turn_to_run(&mut next, turn);
         odd_card_turn(&mut next, turns);
     }
     let shown = run_chain_tier(&next);

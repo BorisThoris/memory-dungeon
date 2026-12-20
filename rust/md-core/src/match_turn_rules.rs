@@ -155,7 +155,7 @@ pub fn select_sticky_fingers_block_index(run: &RunState, board: &Board, first_ma
     }
     let from = board.tile_index(first_matched)?;
     let columns = crate::common::board_columns(board);
-    let mut n: Vec<usize> = orthogonal_neighbour_indices(from, columns, board.tiles.len())
+    let mut n: Vec<usize> = orthogonal_neighbour_indices(from, columns, board.tiles.len(), crate::common::fold_of(board).as_ref())
         .into_iter()
         .filter(|&i| board.tiles.get(i).is_some_and(|t| t.state == "hidden"))
         .collect();
@@ -214,7 +214,7 @@ pub fn resolve_lantern_light(board: &Board, matched: &[String], turns_this_floor
     let mut touching: Vec<usize> = Vec::new();
     for id in matched {
         let Some(index) = board.tile_index(id) else { continue };
-        for nb in orthogonal_neighbour_indices(index, columns, board.tiles.len()) {
+        for nb in orthogonal_neighbour_indices(index, columns, board.tiles.len(), crate::common::fold_of(board).as_ref()) {
             if board.tiles.get(nb).is_some_and(|t| t.state == "hidden") && !touching.contains(&nb) {
                 touching.push(nb);
             }

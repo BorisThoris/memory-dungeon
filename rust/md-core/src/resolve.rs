@@ -224,9 +224,6 @@ fn resolve_miss_turn(run: &RunState, board: &Board, tile_ids: &[String], source:
     // `resolveSkittishFlinch`: each missed card trades cells with a face-down neighbour of another pair.
     let mut flinched = false;
     if run.has_mutator("skittish_cards") {
-        if crate::common::has_fold(&turned_back) {
-            return unsupported("board.fold");
-        }
         let swaps = skittish_swaps(run, &turned_back, tile_ids, &pinned_ids, turns_after);
         flinched = !swaps.is_empty();
         apply_swaps(&mut turned_back, &swaps);
@@ -338,7 +335,7 @@ fn skittish_swaps(run: &RunState, board: &Board, missed: &[String], pinned: &[St
             continue;
         }
         let pair_key = &board.tiles[a].pair_key;
-        let neighbours: Vec<usize> = crate::common::orthogonal_neighbour_indices(a, crate::common::board_columns(board), board.tiles.len())
+        let neighbours: Vec<usize> = crate::common::orthogonal_neighbour_indices(a, crate::common::board_columns(board), board.tiles.len(), crate::common::fold_of(board).as_ref())
             .into_iter()
             .filter(|&i| movable(i) && !moved.contains(&i) && board.tiles[i].pair_key != *pair_key)
             .collect();
@@ -379,41 +376,11 @@ pub(crate) fn restless_swaps(run: &RunState, board: &Board, pinned: &[String], t
 
 /// `resolveColossusTurn` on a miss and `applyColossusTurnToRun`: the Colossus turns; one that runs out of turns
 /// splits (not ported).
+/// `resolveColossusTurn` on a miss: no blow, the clock runs (`turn-mismatch-rules.ts`).
 fn colossus_miss_turn(run: &mut RunState, turns_after: f64) -> Result<(), String> {
-    let board = run.board.as_mut().unwrap();
-    let Some(colossus) = board.rest.get("colossus").and_then(Value::as_object).cloned() else { return Ok(()) };
-    if colossus.get("status").and_then(Value::as_str) != Some("standing") {
-        return Ok(());
-    }
-    let num = |k: &str| colossus.get(k).and_then(Value::as_f64).unwrap_or(f64::NAN);
-    let cycle: Vec<Value> = colossus.get("cycle").and_then(Value::as_array).cloned().unwrap_or_default();
-    if cycle.is_empty() {
-        return unsupported("colossus.cycle");
-    }
-    let step = num("step");
-    let showing = cycle[(step as usize) % cycle.len()].clone();
-    let key = format!("colossus:{}:{}", js_num(board.level), js_num(turns_after));
-    let hits = num("hits");
-    if hits == 0.0 {
-        return unsupported("colossus.felled");
-    }
-    let turns_left = num("turnsLeft") - 1.0;
-    if turns_left <= 0.0 {
-        return unsupported("colossus.split");
-    }
-    let fixed = colossus.get("form").and_then(Value::as_str) == Some("fixed");
-    let mut next = colossus.clone();
-    next.insert("turnsLeft".into(), json!(turns_left));
-    next.insert("step".into(), json!(if fixed { 0.0 } else { step + 1.0 }));
-    board.rest.insert("colossus".into(), Value::Object(next));
-    let event = json!({ "key": key, "kind": "turn", "element": showing, "hits": 0, "hitsLeft": hits, "turnsLeft": turns_left, "pairs": 0 });
-    run.set("lastColossusEvent", event);
-    let hits_floor = run.nni("colossusHitsThisFloor");
-    run.set("colossusHitsThisFloor", json!(hits_floor));
-    let splits = run.nni("colossusSplitsThisFloor");
-    run.set("colossusSplitsThisFloor", json!(splits));
-    let felled = run.nni("colossiFelledThisRun");
-    run.set("colossiFelledThisRun", json!(felled));
+    let Some(board) = run.board.clone() else { return Ok(()) };
+    let turn = crate::colossus_rules::resolve_colossus_turn(board, None, turns_after, 1.0);
+    crate::colossus_rules::apply_colossus_turn_to_run(run, turn);
     Ok(())
 }
 
@@ -1002,9 +969,6 @@ fn apply_wanderer_turn(before: &RunState, mut after: RunState) -> Result<RunStat
     if walkers.is_empty() {
         return Ok(after);
     }
-    if crate::common::has_fold(board) {
-        return unsupported("board.fold");
-    }
     let mut rng = mulberry(hash_string_to_seed(&format!(
         "wander:{}:{}:{}:{}",
         js_num(after.run_seed),
@@ -1021,7 +985,7 @@ fn apply_wanderer_turn(before: &RunState, mut after: RunState) -> Result<RunStat
         if spent.contains(&walker) {
             continue;
         }
-        let cells: Vec<usize> = crate::common::orthogonal_neighbour_indices(walker, columns, board.tiles.len())
+        let cells: Vec<usize> = crate::common::orthogonal_neighbour_indices(walker, columns, board.tiles.len(), crate::common::fold_of(board).as_ref())
             .into_iter()
             .filter(|&cell| {
                 let there = &board.tiles[cell];

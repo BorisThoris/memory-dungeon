@@ -4,6 +4,7 @@
 use serde_json::{json, Value};
 
 use crate::common::orthogonal_neighbour_indices;
+use crate::board_fold_rules::BoardFold;
 use crate::element_alchemy_rules::{charge_kin, element_alchemy, element_lands, element_would_land, AlchemyLog};
 use crate::i18n_en::js_num;
 use crate::realm_hold_policy::reconcile_realm_holds_tracked;
@@ -61,7 +62,7 @@ fn frost(tile: &Tile) -> f64 {
 }
 
 /// `cardsWithinReach`: face-down real cards within `reach` steps of any of `from`, nearest first.
-pub fn cards_within_reach(tiles: &[Tile], columns: f64, from: &[usize], reach: f64) -> Vec<usize> {
+pub fn cards_within_reach(tiles: &[Tile], columns: f64, from: &[usize], reach: f64, fold: Option<&BoardFold>) -> Vec<usize> {
     let mut seen: Vec<(usize, f64)> = Vec::new();
     let set = |seen: &mut Vec<(usize, f64)>, i: usize, step: f64| {
         if let Some(e) = seen.iter_mut().find(|(k, _)| *k == i) {
@@ -78,7 +79,7 @@ pub fn cards_within_reach(tiles: &[Tile], columns: f64, from: &[usize], reach: f
     while step <= reach {
         let mut next = Vec::new();
         for &index in &frontier {
-            for near in orthogonal_neighbour_indices(index, columns, tiles.len()) {
+            for near in orthogonal_neighbour_indices(index, columns, tiles.len(), fold) {
                 if seen.iter().any(|(k, _)| *k == near) {
                     continue;
                 }
@@ -96,7 +97,7 @@ pub fn cards_within_reach(tiles: &[Tile], columns: f64, from: &[usize], reach: f
 }
 
 /// `elementalContactGroups`.
-pub fn elemental_contact_groups(tiles: &[Tile], columns: f64, reached: &[usize]) -> Vec<Vec<usize>> {
+pub fn elemental_contact_groups(tiles: &[Tile], columns: f64, reached: &[usize], fold: Option<&BoardFold>) -> Vec<Vec<usize>> {
     let mut remaining: Vec<usize> = (0..tiles.len()).filter(|&i| tiles[i].state == "hidden" && is_real(&tiles[i])).collect();
     let mut groups = Vec::new();
     for &start in reached {
@@ -105,7 +106,7 @@ pub fn elemental_contact_groups(tiles: &[Tile], columns: f64, reached: &[usize])
         let mut group = vec![start];
         let mut at = 0;
         while at < group.len() {
-            for next in orthogonal_neighbour_indices(group[at], columns, tiles.len()) {
+            for next in orthogonal_neighbour_indices(group[at], columns, tiles.len(), fold) {
                 if let Some(p) = remaining.iter().position(|&r| r == next) {
                     if tiles[next].rest.get("suit") == tiles[start].rest.get("suit") {
                         remaining.remove(p);
@@ -169,6 +170,8 @@ impl OrderedMap {
 
 pub struct CastInput<'a> {
     pub columns: f64,
+    /// The Fold's wall: a cast reaches through the doorway, never the wall.
+    pub fold: Option<&'a BoardFold>,
     pub group_tile_ids: &'a [String],
     pub realm_id: Option<&'a str>,
     pub secondary_id: Option<&'a str>,
@@ -182,7 +185,7 @@ pub struct CastInput<'a> {
 
 /// `castElement` (mutates `tiles`). None when the group has no element.
 pub fn cast_element(tiles: &mut Vec<Tile>, dirty: &mut [bool], alchemy: &mut AlchemyLog, input: CastInput) -> Option<ElementCast> {
-    let CastInput { columns, group_tile_ids, realm_id, secondary_id, pinned, anchored, tier, combo, quench_fire, multiplier } = input;
+    let CastInput { columns, fold, group_tile_ids, realm_id, secondary_id, pinned, anchored, tier, combo, quench_fire, multiplier } = input;
     let cols = columns.max(1.0);
     let pinned_has = |id: &str| pinned.iter().any(|p| p == id);
     let group: Vec<usize> = group_tile_ids.iter().filter_map(|id| tiles.iter().position(|t| t.id == *id)).collect();
@@ -200,8 +203,8 @@ pub fn cast_element(tiles: &mut Vec<Tile>, dirty: &mut [bool], alchemy: &mut Alc
     let power = element_cast_power(combo, steps, group_pairs, multiplier);
     let own = Some(suit_realm(suit)) == realm_id || Some(suit_realm(suit)) == secondary_id;
     let reach = if own { ELEMENT_REACH_IN_OWN_REALM } else { ELEMENT_REACH } + power.extra_reach;
-    let within = cards_within_reach(tiles, cols, &group, (tiles.len() as f64).min(reach));
-    let mut groups = elemental_contact_groups(tiles, cols, &within);
+    let within = cards_within_reach(tiles, cols, &group, (tiles.len() as f64).min(reach), fold);
+    let mut groups = elemental_contact_groups(tiles, cols, &within, fold);
     let reached: Vec<usize> = groups.iter().flatten().copied().collect();
     let before: Vec<Tile> = tiles.clone();
     for &index in &reached {

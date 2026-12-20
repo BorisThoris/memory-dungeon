@@ -372,7 +372,7 @@ fn trait_light_beside(run: &RunState, matched: &[String], max: usize, salt: &str
     let mut touching: Vec<usize> = Vec::new();
     for id in matched {
         let Some(index) = index_of(board, id) else { continue };
-        for nb in crate::common::orthogonal_neighbour_indices(index, columns, board.tiles.len()) {
+        for nb in crate::common::orthogonal_neighbour_indices(index, columns, board.tiles.len(), crate::common::fold_of(board).as_ref()) {
             if let Some(t) = board.tiles.get(nb) {
                 if t.state == "hidden" && !lit.contains(&t.id) && !touching.contains(&nb) {
                     touching.push(nb);
@@ -433,6 +433,10 @@ fn reap_target(board: &Board, cells: &[usize], turned: &[String], lay: &Board, w
     let cols = cols_of(board);
     let steps = |a: usize, b: usize| (a / cols).abs_diff(b / cols) + (a % cols).abs_diff(b % cols);
     let mut best: Option<(String, usize, usize, usize)> = None; // key, distance, first, span
+    // The Fold (`board-fold-rules.ts`): nothing is taken through the wall, and through the door only from a match in it.
+    let seeds: Vec<f64> = cells.iter().map(|&c| c as f64).collect();
+    let rooms: Option<Vec<u8>> = (crate::board_fold_rules::board_fold(board).is_some() && !crate::board_fold_rules::fold_door_open_for(board, &seeds))
+        .then(|| cells.iter().map(|&c| crate::board_fold_rules::fold_room_of(board, c)).collect());
     for (key, indexes) in by_key(board) {
         if indexes.len() != 2 {
             continue;
@@ -447,6 +451,12 @@ fn reap_target(board: &Board, cells: &[usize], turned: &[String], lay: &Board, w
         let laid: Vec<Option<usize>> = indexes.iter().map(|&i| index_of(lay, &board.tiles[i].id)).collect();
         if laid.iter().any(|l| l.map_or(true, |l| lay.tiles[l].state != "hidden")) {
             continue;
+        }
+        // The rooms are read where the cards lay as the turn began.
+        if let Some(rooms) = &rooms {
+            if laid.iter().any(|l| l.map_or(true, |l| !rooms.contains(&crate::board_fold_rules::fold_room_of(board, l)))) {
+                continue;
+            }
         }
         let distance: usize = indexes.iter().map(|&i| cells.iter().map(|&c| steps(i, c)).sum::<usize>()).sum();
         let first = *indexes.iter().min().unwrap();

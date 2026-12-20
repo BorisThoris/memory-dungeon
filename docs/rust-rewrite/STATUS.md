@@ -11,15 +11,15 @@ Traces: 813.
 | Corpus | Actions | Matched | Differed | Unsupported |
 |---|---|---|---|---|
 | hall | 2374 | 36 (1.5%) | 0 | 2338 |
-| soak | 4286 | 3158 (73.7%) | 0 | 1128 |
-| **all** | 6660 | 3194 (48.0%) | 0 | 3466 |
+| soak | 4286 | 3396 (79.2%) | 0 | 890 |
+| **all** | 6660 | 3432 (51.5%) | 0 | 3228 |
 
 ## Step-wise, by action
 
 | Action | Actions | Matched | Differed | Unsupported |
 |---|---|---|---|---|
 | `flip` | 2270 | 1898 (83.6%) | 0 | 372 |
-| `resolve` | 1061 | 577 (54.4%) | 0 | 484 |
+| `resolve` | 1061 | 815 (76.8%) | 0 | 246 |
 | `match` | 926 | 6 (0.6%) | 0 | 920 |
 | `raw` | 517 | 186 (36.0%) | 0 | 331 |
 | `miss` | 307 | 12 (3.9%) | 0 | 295 |
@@ -76,29 +76,27 @@ Matched, by what the turn was:
 
 | Turn | Matched |
 |---|---|
-| match | 350 |
-| match that cleared the floor | 70 |
-| miss | 157 |
+| match | 553 |
+| match that cleared the floor | 101 |
+| miss | 161 |
 
 Refused, by feature:
 
 | Feature | Resolves |
 |---|---|
-| `colossus.match` | 151 |
-| `board.fold` | 138 |
 | `mutator.n_back_anchor` | 76 |
 | `mutator.looking_glass` | 39 |
+| `floor.keeper_hall` | 37 |
+| `relic.moss_heart.match` | 23 |
 | `match_rule.element_pairs.rekey` | 16 |
-| `relic.moss_heart.match` | 14 |
 | `board.layers` | 13 |
 | `relic.interest_coin` | 11 |
 | `relic.frenzy_dial` | 7 |
+| `relic_pool.stasis_anchor` | 7 |
 | `mutator.magpie_thief` | 6 |
 | `resolve.gambit_three` | 5 |
 | `relic.minted_halo` | 4 |
 | `void_spew` | 2 |
-| `colossus.split` | 1 |
-| `floor.keeper_hall` | 1 |
 
 ## Run creation
 
@@ -177,8 +175,6 @@ Where free runs stopped:
 | `rules_version.92` | 1099 |
 | `action.clear` | 291 |
 | `match_rule.element_pairs` | 181 |
-| `colossus.match` | 151 |
-| `board.fold` | 138 |
 | `raw.zone-flip` | 132 |
 | `action.missAny` | 93 |
 | `match_rule.triples` | 80 |
@@ -192,6 +188,7 @@ Where free runs stopped:
 | `action.hold` | 42 |
 | `rules_version.124` | 42 |
 | `mutator.looking_glass` | 39 |
+| `floor.keeper_hall` | 37 |
 | `action.zoneFlip` | 36 |
 | `rules_version.112` | 36 |
 | `action.release` | 33 |
@@ -203,6 +200,7 @@ Where free runs stopped:
 | `rules_version.115` | 24 |
 | `rules_version.118` | 24 |
 | `rules_version.120` | 24 |
+| `relic.moss_heart.match` | 23 |
 | `action.buy` | 21 |
 | `action.pin` | 21 |
 | `rules_version.117` | 21 |

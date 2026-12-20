@@ -10,7 +10,8 @@
 
 use serde_json::{json, Map, Value};
 
-use crate::common::{board_columns, has_fold, is_wild_pair_key, orthogonal_neighbour_indices, uniq};
+use crate::board_fold_rules::BoardFold;
+use crate::common::{board_columns, is_wild_pair_key, orthogonal_neighbour_indices, uniq};
 use crate::element_alchemy_rules::{element_lands, element_would_land, is_elemental, AlchemyLog};
 pub use crate::element_alchemy_rules::tile_charge;
 use crate::realm_hold_policy::reconcile_realm_holds_tracked;
@@ -148,9 +149,26 @@ fn cycle_tiles(tiles: &mut [Tile], dirty: &mut [bool], indices: &[usize]) {
     }
 }
 
+/// `FOLD_WEATHER_FROM`: the Fold's rooms keep their own weather.
+const FOLD_WEATHER_FROM: f64 = 87.0;
+
 struct WeatherCtx<'a> {
     columns: f64,
     pinned: &'a [String],
+    fold: Option<&'a BoardFold>,
+    roomed: bool,
+}
+
+/// `rowSegments`: a row's cells, split at the Fold's wall when the rooms keep their weather.
+fn row_segments(indices: Vec<usize>, ctx: &WeatherCtx) -> Vec<Vec<usize>> {
+    match ctx.fold {
+        Some(fold) if ctx.roomed => {
+            let cols = ctx.columns.floor().max(1.0) as usize;
+            let room = |i: &usize| (i % cols) as f64 > fold.after_column;
+            vec![indices.iter().cloned().filter(|i| !room(i)).collect(), indices.into_iter().filter(|i| room(i)).collect()]
+        }
+        _ => vec![indices],
+    }
 }
 
 fn blizzard(tiles: &mut [Tile], dirty: &mut [bool], ctx: &WeatherCtx, rng: &mut impl FnMut() -> f64, wind_east: bool, alchemy: &mut AlchemyLog) -> Vec<String> {
@@ -165,8 +183,10 @@ fn blizzard(tiles: &mut [Tile], dirty: &mut [bool], ctx: &WeatherCtx, rng: &mut 
                 indices.push(index);
             }
         }
-        if indices.len() >= 2 {
-            rows.push(indices);
+        for segment in row_segments(indices, ctx) {
+            if segment.len() >= 2 {
+                rows.push(segment);
+            }
         }
         row += 1;
     }
@@ -218,9 +238,11 @@ fn thunderclap(tiles: &[Tile], ctx: &WeatherCtx) -> Vec<String> {
     let mut row = 0;
     while row * cols < tiles.len() {
         let len = cols.min(tiles.len() - row * cols);
-        let ids: Vec<String> = (0..len).map(|c| row * cols + c).filter(|&i| tiles[i].state == "hidden").map(|i| tiles[i].id.clone()).collect();
-        if ids.len() > best.len() {
-            best = ids;
+        for segment in row_segments((0..len).map(|c| row * cols + c).collect(), ctx) {
+            let ids: Vec<String> = segment.into_iter().filter(|&i| tiles[i].state == "hidden").map(|i| tiles[i].id.clone()).collect();
+            if ids.len() > best.len() {
+                best = ids;
+            }
         }
         row += 1;
     }
@@ -234,7 +256,7 @@ fn spread_every_fire(tiles: &mut [Tile], dirty: &mut [bool], ctx: &WeatherCtx, r
         if burning_count(tiles) >= FIRESTORM_MAX_BURNING {
             break;
         }
-        let near: Vec<usize> = orthogonal_neighbour_indices(index, ctx.columns, tiles.len())
+        let near: Vec<usize> = orthogonal_neighbour_indices(index, ctx.columns, tiles.len(), ctx.fold)
             .into_iter()
             .filter(|&n| tiles[n].state == "hidden" && !has_fuse(&tiles[n]) && is_real_card(&tiles[n]))
             .collect();
@@ -287,7 +309,7 @@ fn overgrowth(tiles: &mut [Tile], dirty: &mut [bool], ctx: &WeatherCtx, rng: &mu
         let creeping: Vec<usize> = open
             .iter()
             .cloned()
-            .filter(|&i| orthogonal_neighbour_indices(i, ctx.columns, tiles.len()).iter().any(|&near| vined(&tiles[near])))
+            .filter(|&i| orthogonal_neighbour_indices(i, ctx.columns, tiles.len(), ctx.fold).iter().any(|&near| vined(&tiles[near])))
             .collect();
         let pool = if creeping.is_empty() { open } else { creeping };
         let index = pool[pick_rng_index(rng, pool.len())];
@@ -365,7 +387,11 @@ fn strike_weather(
         }
         "tide" => {
             let (first_ids, first_col) = current(tiles, dirty, ctx, count, alchemy);
-            let next_col = first_col + 1.0;
+            // The springtide's second column stays in the first one's room on a Fold floor.
+            let next_col = match ctx.fold {
+                Some(fold) if ctx.roomed && first_col == fold.after_column => first_col - 1.0,
+                _ => first_col + 1.0,
+            };
             if peak && first_col >= 0.0 && next_col >= 0.0 {
                 let (more, _) = current(tiles, dirty, ctx, next_col, alchemy);
                 let mut touched = first_ids.clone();
@@ -759,10 +785,9 @@ pub fn resolve_realm_turn(input: RealmTurnInput) -> Result<RealmTurnResult, Stri
         still_turns: still_before,
     };
     let Some(start_realm_id) = start_realm.clone() else { return Ok(empty(board)) };
-    // A Fold's wall cuts neighbours (`foldCutsEdge`), which the ported geometry does not model.
-    if outcome == Outcome::Match && has_fold(&board) {
-        return Err("board.fold".into());
-    }
+    // The Fold's wall (`board-fold-rules.ts`): every neighbour step stops at it; from rules 87 its rooms keep their weather.
+    let fold = crate::board_fold_rules::board_fold(&board);
+    let roomed = run.run_rules_version >= FOLD_WEATHER_FROM && fold.is_some();
     let severity = run_realm_severity(run);
     let mut still = still_before > 0.0;
     let level = board.level;
@@ -887,7 +912,7 @@ pub fn resolve_realm_turn(input: RealmTurnInput) -> Result<RealmTurnResult, Stri
         let mut thawed: Vec<String> = Vec::new();
         for id in &tile_ids {
             let Some(at) = index_of(id, &tiles) else { continue };
-            for near in orthogonal_neighbour_indices(at, columns, tiles.len()) {
+            for near in orthogonal_neighbour_indices(at, columns, tiles.len(), fold.as_ref()) {
                 let tile = &tiles[near];
                 if tile.state != "hidden" {
                     continue;
@@ -964,7 +989,7 @@ pub fn resolve_realm_turn(input: RealmTurnInput) -> Result<RealmTurnResult, Stri
             .cloned()
             .collect();
         let field = cast_suit.as_deref().map(|s| {
-            cast_elemental_ground(&mut tiles, &mut dirty, columns, &ground, &cast_group, &tile_ids, s, &realm_id, secondary_id.as_deref(), &mut alchemy)
+            cast_elemental_ground(&mut tiles, &mut dirty, columns, &ground, &cast_group, &tile_ids, s, &realm_id, secondary_id.as_deref(), &mut alchemy, fold.as_ref())
         });
         if let Some(f) = &field {
             ground = f.ground.clone();
@@ -998,6 +1023,7 @@ pub fn resolve_realm_turn(input: RealmTurnInput) -> Result<RealmTurnResult, Stri
             &mut alchemy,
             CastInput {
                 columns,
+                fold: fold.as_ref(),
                 group_tile_ids: &cast_group,
                 realm_id: Some(&realm_id),
                 secondary_id: secondary_id.as_deref(),
@@ -1079,7 +1105,7 @@ pub fn resolve_realm_turn(input: RealmTurnInput) -> Result<RealmTurnResult, Stri
         let def = pending.definition;
         let potency = pending.potency;
         let group: Vec<usize> = group_tile_ids.iter().filter_map(|id| index_of(id, &tiles)).collect();
-        let nearest = cards_within_reach(&tiles, columns.max(1.0), &group, tiles.len() as f64);
+        let nearest = cards_within_reach(&tiles, columns.max(1.0), &group, tiles.len() as f64, None);
         let reaction = resolve_element_reaction(def.kind, potency, &mut tiles, &mut dirty, &nearest, Some(&mut alchemy));
         touched_this_turn.extend(reaction.touched_tile_ids.iter().cloned());
         if cast_impact.as_ref().is_some_and(js_truthy) {
@@ -1172,11 +1198,8 @@ pub fn resolve_realm_turn(input: RealmTurnInput) -> Result<RealmTurnResult, Stri
         gold_delta -= burnt_out.len() as f64 * BURNOUT_GOLD;
         let mut spread_rng = rng_for("spread", run, level, turns);
         let mut spread: Vec<String> = Vec::new();
-        if has_fold(&board) {
-            return Err("board.fold".into());
-        }
         for &index in &burnt_out {
-            let mut near: Vec<usize> = orthogonal_neighbour_indices(index, columns, tiles.len())
+            let mut near: Vec<usize> = orthogonal_neighbour_indices(index, columns, tiles.len(), fold.as_ref())
                 .into_iter()
                 .filter(|&n| {
                     let t = &tiles[n];
@@ -1208,9 +1231,6 @@ pub fn resolve_realm_turn(input: RealmTurnInput) -> Result<RealmTurnResult, Stri
     let mut weather = 0.0;
     let mut peaks = 0.0;
     if !still && is_realm_weather_turn(&realm_id, &severity, turns) {
-        if has_fold(&board) {
-            return Err("board.fold".into());
-        }
         let count = run.nni("realmWeatherThisFloor");
         let weather_realm = match &secondary_id {
             Some(secondary) if count % 2.0 == 1.0 => secondary.clone(),
@@ -1220,7 +1240,7 @@ pub fn resolve_realm_turn(input: RealmTurnInput) -> Result<RealmTurnResult, Stri
             + if severity == "raging" { (nni(realm_attunement_level(run, Some(&weather_realm))) / DEPTH_PER_REACH).floor() } else { 0.0 };
         let peak = (count + 1.0) % REALM_PEAK_EVERY == 0.0;
         let mut rng = rng_for(&weather_realm, run, level, turns);
-        let ctx = WeatherCtx { columns, pinned: &weather_pinned };
+        let ctx = WeatherCtx { columns, pinned: &weather_pinned, fold: fold.as_ref(), roomed };
         let (touched, kind, lit) =
             strike_weather(&weather_realm, peak, &mut tiles, &mut dirty, &ctx, &mut rng, &mut alchemy, run, level, count, weather_reach);
         lit_tile_ids.extend(lit);
