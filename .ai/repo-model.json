@@ -3,7 +3,7 @@
   "generator": "scripts/ai-repo-model.mjs",
   "repository": {
     "name": "memory-dungeon",
-    "trackedFileCount": 4281,
+    "trackedFileCount": 4293,
     "codeFileCount": 1770,
     "exportedSymbolCount": 5825,
     "contentItemCount": 16,
@@ -2637,8 +2637,8 @@
     {
       "path": "docs/rust-rewrite/PLAN.md",
       "category": "documentation",
-      "bytes": 18476,
-      "sha256": "4441bdb1f18e49ef83845f45f9751a46d82fe1a7485bfe20b61aac3d72898a24"
+      "bytes": 20459,
+      "sha256": "8e3179c67f19e6f594a1a900fa89d78724d8965761ce9f7a0dd347e45f5e908d"
     },
     {
       "path": "docs/rust-rewrite/STATUS.md",
@@ -5235,14 +5235,74 @@
     {
       "path": "rust/Cargo.lock",
       "category": "other",
-      "bytes": 5115,
-      "sha256": "f9494faba5335635a8c3b9d525c2e4740ad20d7e676445177f274fe6c05b3431"
+      "bytes": 26846,
+      "sha256": "337f56192103aa18d662f14eb80a148758b131d6467583fcbf216d1f7efe9840"
     },
     {
       "path": "rust/Cargo.toml",
       "category": "configuration",
-      "bytes": 358,
-      "sha256": "139bfd2c42ec9c6514a2b2bb79fb27a4133e8271702772428b4a46afdc9d82c6"
+      "bytes": 507,
+      "sha256": "287465ed0fc8835a42faedb42e8866577cccbd229bb27a9b7374f13c49547182"
+    },
+    {
+      "path": "rust/md-audio/Cargo.toml",
+      "category": "configuration",
+      "bytes": 780,
+      "sha256": "29769609681b8f11106ddd06ad954ad697276c77cef4c89ba7c483b78ccefc78"
+    },
+    {
+      "path": "rust/md-audio/src/assets.rs",
+      "category": "other",
+      "bytes": 2656,
+      "sha256": "434e18ee009c4f7c2d26b225c4c25818112d31c4a4a97b3540f53fc569876074"
+    },
+    {
+      "path": "rust/md-audio/src/composer.rs",
+      "category": "other",
+      "bytes": 18919,
+      "sha256": "e7863599de3026822b1e4ce0c2a69675aaa7ff88667ecc76170842d9bf72dea3"
+    },
+    {
+      "path": "rust/md-audio/src/decode.rs",
+      "category": "other",
+      "bytes": 1454,
+      "sha256": "4eb3fbb302a32a5e61a2e88d55cbdb997ed48afa125e231700bb0e61cf852a85"
+    },
+    {
+      "path": "rust/md-audio/src/director.rs",
+      "category": "other",
+      "bytes": 13310,
+      "sha256": "e30723c0079ac1b0db453374ea1e2ff4fceabd1a9e9b6b73a3939551bbc8554c"
+    },
+    {
+      "path": "rust/md-audio/src/lib.rs",
+      "category": "other",
+      "bytes": 593,
+      "sha256": "6ddcd00b14b28dcded097147b75ab673bcd8b2687a8a851a919d8b45d9ea4137"
+    },
+    {
+      "path": "rust/md-audio/src/mixer.rs",
+      "category": "other",
+      "bytes": 9399,
+      "sha256": "7a8a317859e41165294f861258172d36f28295181cb7f5cad2d68d8ec1e82dd5"
+    },
+    {
+      "path": "rust/md-audio/tests/composer_parity.rs",
+      "category": "other",
+      "bytes": 3713,
+      "sha256": "a4f2882509e29bda0085cafff60ab62ebdea729d4d53264c8fe781366c1e7a23"
+    },
+    {
+      "path": "rust/md-audio/tests/mixer.rs",
+      "category": "other",
+      "bytes": 5558,
+      "sha256": "19024b6475f637d0dda343429b36d89ee54538eb62cad6fc30a7bd13903fa923"
+    },
+    {
+      "path": "rust/md-audio/tests/music_rules.rs",
+      "category": "other",
+      "bytes": 11016,
+      "sha256": "65f8026dca3461f4537c23420a4dcdee31729e6019313be42d481a56acad6e09"
     },
     {
       "path": "rust/md-core/Cargo.toml",
@@ -5839,10 +5899,22 @@
       "sha256": "7b2fc3cff5f001accb66774d2e4e7ee3ecc350889c8745f5cc39ecfbf97e3927"
     },
     {
+      "path": "rust/parity/audio.sh",
+      "category": "other",
+      "bytes": 1497,
+      "sha256": "3ab0ab31ed32cd2c8fa2100c8c8a83ab070a377000ca5a86f97e1bac2d6c4205"
+    },
+    {
       "path": "rust/parity/gen-stop-shelf.mts",
       "category": "other",
       "bytes": 6223,
       "sha256": "a8f711991b099603711888d435afdcec123ae19db8157d72adff1456c64bfe10"
+    },
+    {
+      "path": "rust/parity/record-daily-music.ts",
+      "category": "other",
+      "bytes": 3510,
+      "sha256": "85f82158c585c8f1f7e0b764a754fd3a1e0089710ee92dd8733ac97bcc30c901"
     },
     {
       "path": "rust/parity/record.ts",
@@ -5859,8 +5931,8 @@
     {
       "path": "rust/README.md",
       "category": "documentation",
-      "bytes": 3574,
-      "sha256": "d31a2ecd99fd7e83e8144d2021ff4cc064cd03bca040355decb468821ee473d8"
+      "bytes": 3806,
+      "sha256": "de3554684fdebc3f5c8cdd4c71cf6448a7cba6d5632e97840c4c77d79889812e"
     },
     {
       "path": "scripts/accessibility-targets.ts",

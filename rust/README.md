@@ -8,6 +8,8 @@ The plan is [`docs/rust-rewrite/PLAN.md`](../docs/rust-rewrite/PLAN.md); the lat
 | `md-core/` | The rules, ported from `src/shared`. No I/O, deterministic, builds to wasm32 and native. |
 | `md-parity/` | The harness: replays TS-recorded traces through md-core and reports where they agree. |
 | `parity/record.ts` | The TS recorder (soak players and test-hall walks), read-only imports of `src/shared`. |
+| `md-audio/` | The day's music composer (ported, with its own parity test) and the music mixer on kira. |
+| `parity/record-daily-music.ts`, `parity/audio.sh` | The composer's corpus from TS, and md-audio's checks in one command. |
 | `parity/run.sh` | One command: record, replay, and the red check. `--report` writes STATUS.md. |
 
 ```bash

@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["md-core", "md-parity"]
+members = ["md-core", "md-parity", "md-audio"]
 
 [workspace.package]
 edition = "2021"
@@ -16,3 +16,7 @@ panic = "abort"
 inherits = "release"
 opt-level = "z"
 strip = true
+
+# md-audio's tests decode every shipped Ogg file; lewton unoptimised takes minutes for that.
+[profile.dev.package.lewton]
+opt-level = 3
