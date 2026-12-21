@@ -91,11 +91,21 @@ pub struct RunState {
     pub rest: Rest,
 }
 
+/// The run's typed fields, by their JSON names: `get`, `set` and `nni` read only the rest, so they never see these.
+const TYPED_FIELDS: [&str; 19] = [
+    "status", "board", "stats", "runSeed", "runRulesVersion", "timerState", "activeMutators", "relics", "flipHistory",
+    "peekRevealedTileIds", "flashPairRevealedTileIds", "gambitAvailableThisFloor", "gambitThirdFlipUsed",
+    "undoUsesThisFloor", "stickyBlockIndex", "resolveDelayMultiplier", "echoFeedbackEnabled", "recallFocus",
+    "lastLevelResult",
+];
+
 impl RunState {
     pub fn get(&self, key: &str) -> Option<&Value> {
+        debug_assert!(!TYPED_FIELDS.contains(&key), "RunState::get({key}): a typed field");
         self.rest.get(key)
     }
     pub fn set(&mut self, key: &str, value: Value) {
+        debug_assert!(!TYPED_FIELDS.contains(&key), "RunState::set({key}): a typed field");
         if let Some(slot) = self.rest.get_mut(key) {
             *slot = value;
         } else {
@@ -104,6 +114,7 @@ impl RunState {
     }
     /// `runNonNegativeInteger(run[key])`.
     pub fn nni(&self, key: &str) -> f64 {
+        debug_assert!(!TYPED_FIELDS.contains(&key), "RunState::nni({key}): a typed field");
         nni_value(self.rest.get(key))
     }
     pub fn has_mutator(&self, id: &str) -> bool {

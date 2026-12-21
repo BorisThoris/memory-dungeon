@@ -5601,8 +5601,8 @@
     {
       "path": "rust/md-core/src/realm_weather_rules.rs",
       "category": "other",
-      "bytes": 67960,
-      "sha256": "eeb9e15f675995f3b4353ba3a5e4cf550d21e008823d0eada4d66412df69ca99"
+      "bytes": 68250,
+      "sha256": "90dcda1b84d3e32b1805fa12d0480745bbf5e172b8904b4cfafc2710593a115d"
     },
     {
       "path": "rust/md-core/src/relic_ban_rules.rs",
@@ -5739,8 +5739,8 @@
     {
       "path": "rust/md-core/src/state.rs",
       "category": "other",
-      "bytes": 4546,
-      "sha256": "d8cbe74cc4ed162e96d5bffa13d75690bbba4587816d9e51568e10b0f7dae2cf"
+      "bytes": 5335,
+      "sha256": "64d51a522c92f8ddf552ca581582a7bb918fa6ff6992c3cf3f3a6c59b67ef052"
     },
     {
       "path": "rust/md-core/src/stop_choice_rules.rs",
@@ -5781,14 +5781,14 @@
     {
       "path": "rust/md-core/src/tile_trait_rules.rs",
       "category": "other",
-      "bytes": 9968,
-      "sha256": "81450576caf8af0e96392827d37d26cdebf795f73956c8baf7506efd77f47aed"
+      "bytes": 9919,
+      "sha256": "2e0d88e9ada7bf72c0a60d1a3ea8a9c18bb06a22e2d56d1a0efcc3da844d8367"
     },
     {
       "path": "rust/md-core/src/trait_charge_rules.rs",
       "category": "other",
-      "bytes": 6170,
-      "sha256": "9173172d9d5ee37cbb57216dbfd48a099a25f10977cea3a374838b6086156e22"
+      "bytes": 6186,
+      "sha256": "8bb4a4d768d651fe4357ad707b79ac4a3a468e59173f9267b07bb87953668109"
     },
     {
       "path": "rust/md-core/src/turn_match_board_resolution_rules.rs",
@@ -5835,8 +5835,8 @@
     {
       "path": "rust/md-parity/src/main.rs",
       "category": "other",
-      "bytes": 20731,
-      "sha256": "ad36b81650d9fcf88486b29fef5e21c2568531152439676971839b4f6b789089"
+      "bytes": 20771,
+      "sha256": "550ef529c4e1dbff3633e21755a22262d3a5568d75b888776f2e4da288c2f0e7"
     },
     {
       "path": "rust/parity/gen-stop-shelf.mts",

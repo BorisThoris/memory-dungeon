@@ -123,10 +123,7 @@ fn count_remaining_fully_hidden_pairs(tiles: &[Tile]) -> usize {
 
 /// `getBoardTraitInteractionPreviewLines(board).length > 0` on a freshly dealt board.
 fn has_interaction_preview(tiles: &[Tile], columns: usize) -> Result<bool, String> {
-    if tiles.len() > 48 {
-        // TS reads `getBoardReadIndex` above 48 tiles: not ported.
-        return crate::unsupported("board_read_index.large_board");
-    }
+    // Above 48 tiles TS reads the same counts off `getBoardReadIndex` (a cache of positions and fully hidden pairs).
     for (index, tile) in tiles.iter().enumerate() {
         let Some(kind) = trait_of(tile) else { continue };
         if gone(tile) {

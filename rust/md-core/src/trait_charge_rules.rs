@@ -94,10 +94,9 @@ pub fn apply_sweep(run: &RunState, trait_kind: &str) -> Step {
     let mut next = run.clone();
     next.set("sweepCharges", json!((run.nni("sweepCharges") - 1.0).max(0.0)));
     next.set("sweepsThisFloor", json!(run.nni("sweepsThisFloor") + 1.0));
-    if let Some(index) = run.get("stickyBlockIndex").and_then(Value::as_f64) {
-        if cells.contains(&index) {
-            next.set("stickyBlockIndex", Value::Null);
-        }
+    // A lock on a card that has left points at nothing: it goes with the pair.
+    if run.sticky_block_index.is_some_and(|index| cells.contains(&index)) {
+        next.sticky_block_index = None;
     }
     next.set("lanternLitTileIds", json!(string_array(run.get("lanternLitTileIds")).into_iter().filter(|id| !ids.contains(id)).collect::<Vec<_>>()));
     next.peek_revealed_tile_ids = run.peek_revealed_tile_ids.iter().filter(|id| !ids.contains(id)).cloned().collect();

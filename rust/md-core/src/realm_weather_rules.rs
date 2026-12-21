@@ -1295,7 +1295,9 @@ pub fn resolve_realm_turn(input: RealmTurnInput) -> Result<RealmTurnResult, Stri
         events.push(json!({ "key": event_key(run, level, turns, "thaw"), "kind": "thaw", "tileIds": freed }));
     }
 
-    let changed = dirty.iter().any(|d| *d);
+    // TS asks whether a cell holds another tile object than it started with: two swaps that undo each other (the
+    // undertow takes two missed cards of one column down and back) leave every cell as it was, and the board unchanged.
+    let changed = dirty.iter().enumerate().any(|(i, d)| *d && tiles.get(i) != board.tiles.get(i));
     if cast_changed && cast_impact.as_ref().is_some_and(js_truthy) {
         let finished = finish_element_cast(cast_impact.as_ref().unwrap(), &tiles);
         let key = finished.get("key").cloned();

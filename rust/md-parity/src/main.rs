@@ -293,7 +293,7 @@ fn main() {
 
         // Step-wise: each action from the TS state before it.
         let mut before = trace.initial.clone();
-        for (action, after) in &trace.steps {
+        for (index, (action, after)) in trace.steps.iter().enumerate() {
             let verdict = step(&before, action, after);
             let name = action_kind(action);
             report.by_kind.entry(kind.clone()).or_default().add(&verdict);
@@ -313,7 +313,7 @@ fn main() {
                     for field in fields {
                         let key = format!("{name} {field}");
                         *report.differed_fields.entry(key.clone()).or_default() += 1;
-                        report.examples.entry(key).or_insert_with(|| format!("{}: {}", trace.name, paths.join("; ")));
+                        report.examples.entry(key).or_insert_with(|| format!("{} step {index}: {}", trace.name, paths.join("; ")));
                     }
                 }
                 Verdict::Matched => {
