@@ -175,10 +175,11 @@ fn step(before: &Value, action: &Value, after: &Value) -> Verdict {
 fn create_options(trace: &Trace) -> Result<CreateRunOptions, String> {
     let seed = trace.seed.ok_or("create.no_seed")?;
     let player = trace.player.clone().unwrap_or_default();
-    if !matches!(player.as_str(), "careful" | "average" | "sloppy") {
+    let create = trace.create.clone().unwrap_or(Value::Null);
+    // A trace recorded before the header carried a player's bans, kit and Wild setup can only be created for the plain players.
+    if trace.create.is_none() && !matches!(player.as_str(), "careful" | "average" | "sloppy") {
         return Err(format!("create.player.{player}"));
     }
-    let create = trace.create.clone().unwrap_or(Value::Null);
     let num = |key: &str| create.get(key).and_then(Value::as_f64);
     Ok(CreateRunOptions {
         run_seed: seed,
@@ -189,6 +190,9 @@ fn create_options(trace: &Trace) -> Result<CreateRunOptions, String> {
         depth: num("depth").unwrap_or(0.0),
         camp_preference: create.get("campPreference").and_then(Value::as_str).map(str::to_string),
         best_score: 0.0,
+        wild: create.get("wild").and_then(Value::as_bool).unwrap_or(false),
+        relic_bans: create.get("relicBans").and_then(Value::as_array).map(|a| a.iter().filter_map(Value::as_str).map(String::from).collect()).unwrap_or_default(),
+        starting_kit: create.get("startingKit").and_then(Value::as_str).map(String::from),
     })
 }
 
@@ -201,7 +205,11 @@ fn create_verdict(trace: &Trace) -> (Verdict, Option<Value>) {
     match create_run(&options) {
         Err(Refusal::Unsupported(feature)) => (Verdict::Unsupported(feature), None),
         Ok(run) => {
-            let got = serde_json::to_value(&run).expect("serializes");
+            let mut got = serde_json::to_value(&run).expect("serializes");
+            // The banker's soak turns cash-in on over the run it created (`run-soak.ts`: `comboCashIn: true`).
+            if trace.create.as_ref().and_then(|c| c.get("comboCashIn")).and_then(Value::as_bool) == Some(true) {
+                got["comboCashIn"] = Value::Bool(true);
+            }
             let mut out = Vec::new();
             diff("", &got, &trace.initial, &mut out);
             if out.is_empty() { (Verdict::Matched, Some(got)) } else { (Verdict::Differed(out), None) }

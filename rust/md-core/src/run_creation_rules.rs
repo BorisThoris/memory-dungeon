@@ -1,5 +1,5 @@
-//! `run-creation-rules.ts`: `createNewRun`, for the options the soak's plain players start with (no kit, no bans,
-//! no fixed board, no pass-and-play, no practice, no Wild setup). Anything else is refused.
+//! `run-creation-rules.ts`: `createNewRun` (and `createWildRun`), for the options the soak's players start with: a
+//! Wild run, a ban list, a starting kit, waiting on a miss. No fixed board, pass-and-play, practice or Depth.
 
 use serde_json::{json, Map, Value};
 
@@ -30,6 +30,12 @@ pub struct CreateRunOptions {
     pub depth: f64,
     pub camp_preference: Option<String>,
     pub best_score: f64,
+    /// `createWildRun`: the joker dealt, the Wild menu's run (its chaos set is the floor schedule's, from rules 65).
+    pub wild: bool,
+    /// The ban list asked for (`relicBans`), held to the rules.
+    pub relic_bans: Vec<String>,
+    /// The starting kit asked for (`startingKit`).
+    pub starting_kit: Option<String>,
 }
 
 /// `createNewRun(bestScore, options)`.
@@ -45,13 +51,16 @@ pub fn create_new_run(o: &CreateRunOptions) -> Result<RunState, String> {
     let mut archetype: Option<String> = None;
     let mut featured: Option<String> = None;
     let mut cycle_floor: Option<f64> = None;
-    if game_mode == "endless" && run_follows_floor_schedule(&game_mode, rules, false) {
+    if game_mode == "endless" && run_follows_floor_schedule(&game_mode, rules, o.wild) {
         let entry = pick_floor_schedule_entry(run_seed, rules, 1.0, &game_mode);
-        active_mutators = scheduled_floor_mutators(&entry.mutators, false);
+        active_mutators = scheduled_floor_mutators(&entry.mutators, o.wild);
         floor_tag = entry.floor_tag;
         archetype = entry.floor_archetype_id;
         featured = entry.featured_objective_id;
         cycle_floor = entry.cycle_floor;
+    }
+    if o.wild && !run_follows_floor_schedule(&game_mode, rules, true) {
+        return unsupported("create.wild_chaos_set");
     }
     let built = build_board(
         1.0,
@@ -59,7 +68,7 @@ pub fn create_new_run(o: &CreateRunOptions) -> Result<RunState, String> {
             run_seed,
             run_rules_version: rules,
             active_mutators: &active_mutators,
-            include_wild_tile: false,
+            include_wild_tile: o.wild,
             floor_tag: &floor_tag,
             floor_archetype_id: archetype.as_deref(),
             featured_objective_id: featured.as_deref(),
@@ -105,6 +114,11 @@ pub fn create_new_run(o: &CreateRunOptions) -> Result<RunState, String> {
     if let Some(camp) = &o.camp_preference {
         put("campPreference", json!(camp));
     }
+    // An empty list is no field, so the run is the one it was.
+    let bans = crate::relic_ban_rules::legal_relic_bans(&o.relic_bans, rules)?;
+    if !bans.is_empty() {
+        put("relicBans", json!(bans));
+    }
     put("gameMode", json!(game_mode));
     put("shuffleNonce", json!(0));
     put("activeMutators", json!(active_mutators));
@@ -132,7 +146,7 @@ pub fn create_new_run(o: &CreateRunOptions) -> Result<RunState, String> {
     put("undoUsesThisFloor", json!(1));
     put("gambitAvailableThisFloor", json!(true));
     put("gambitThirdFlipUsed", json!(false));
-    put("wildMatchesRemaining", json!(0));
+    put("wildMatchesRemaining", json!(if o.wild { 1 } else { 0 }));
     put("matchScoreMultiplier", json!(1));
     put("nBackMatchCounter", json!(0));
     put("nBackAnchorPairKey", Value::Null);
@@ -145,11 +159,11 @@ pub fn create_new_run(o: &CreateRunOptions) -> Result<RunState, String> {
         put("waitOnMiss", json!(true));
     }
     put("echoFeedbackEnabled", json!(o.echo_feedback_enabled.unwrap_or(true)));
-    put("wildMenuRun", json!(false));
+    put("wildMenuRun", json!(o.wild));
     put("shuffleUsedThisFloor", json!(false));
     put("cursedMatchedEarlyThisFloor", json!(false));
     put("matchResolutionsThisFloor", json!(0));
-    put("flashPairCharges", json!(0));
+    put("flashPairCharges", json!(if o.wild { 1 } else { 0 }));
     put("flashPairRevealedTileIds", json!([]));
     put("regionShuffleCharges", json!(INITIAL_REGION_SHUFFLE_CHARGES));
     put("pinsPlacedCountThisRun", json!(0));
@@ -201,6 +215,10 @@ pub fn create_new_run(o: &CreateRunOptions) -> Result<RunState, String> {
         put(k, v);
     }
     let mut run: RunState = serde_json::from_value(Value::Object(m)).map_err(|e| format!("state.read ({e})"))?;
+    // The starting kit swaps the plain start's tools, misses, gold or relic; none (or one the start cannot pay for) leaves it.
+    if let Some(kit) = o.starting_kit.as_deref().filter(|_| rules >= crate::starting_kit_rules::STARTING_KITS_FROM) {
+        crate::starting_kit_rules::apply_starting_kit(&mut run, kit);
+    }
     let memorize_ms = get_memorize_duration_for_run(&run, 1.0);
     run.timer_state = TimerState {
         memorize_remaining_ms: Some(memorize_ms),

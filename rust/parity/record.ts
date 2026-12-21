@@ -14,9 +14,21 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { gzipSync } from 'node:zlib';
 import { type RunState } from '../../src/shared/contracts';
-import { SOAK_PLAYERS, soakRun } from '../../src/shared/run-soak';
+import { SOAK_PLAYERS, soakRelicBans, soakRun, soakStartingKit } from '../../src/shared/run-soak';
 import { playTestHallStep, testHallWalks, type TestHallStep } from '../../src/shared/test-hall-rooms';
 import { chooseRealmDoor } from '../../src/shared/realm-rules';
+
+/**
+ * A study with Flurry grabs, as its presses. An odd last press is held, then either a wrong tap ended the study (the held
+ * card goes back down) or the sim's next press was refused (a card frozen in the grab) and the card stays up into play:
+ * `held` says which, read off the run after.
+ */
+const studyFlurryAction = (before: RunState, after: RunState) => {
+    const presses = after.flipHistory.slice(before.flipHistory.length);
+    const last = presses[presses.length - 1];
+    const held = presses.length % 2 === 1 && last !== undefined && (after.board?.flippedTileIds ?? []).includes(last);
+    return held ? { do: 'studyFlurry', presses, held: true } : { do: 'studyFlurry', presses };
+};
 
 type Json = null | boolean | number | string | Json[] | { [key: string]: Json };
 type State = Record<string, Json>;
@@ -50,7 +62,7 @@ const soakAction = (label: string, before: RunState, after: RunState): Action =>
     switch (head) {
         case 'study':
             // The soak's study may grab pairs in the Flurry first (`studyWithFlurry`): only a plain study is a plain action.
-            return JSON.stringify(before.board) === JSON.stringify(after.board) && before.flipHistory.length === after.flipHistory.length ? { do: 'study' } : { do: 'studyFlurry', presses: after.flipHistory.slice(before.flipHistory.length) };
+            return JSON.stringify(before.board) === JSON.stringify(after.board) && before.flipHistory.length === after.flipHistory.length ? { do: 'study' } : studyFlurryAction(before, after);
         case 'resolve':
         case 'descend':
         case 'shuffle':
@@ -87,6 +99,12 @@ const soakAction = (label: string, before: RunState, after: RunState): Action =>
             if (tileId) return { do: 'zoneFlip', tileId };
             // A zone flip the rules refused (the soak's pick, no card named) left the run as it was, as one of no card must.
             return JSON.stringify(after) === JSON.stringify(before) ? { do: 'zoneFlip', tileId: '' } : { do: 'raw', label };
+        }
+        case 'carve': {
+            // The soak's carve names no direction: it is the one the run carries after it (none when the carve was refused).
+            const direction = (after as { carveDirection?: string }).carveDirection;
+            if (direction && JSON.stringify(after) !== JSON.stringify(before)) return { do: 'carve', direction };
+            return JSON.stringify(after) === JSON.stringify(before) ? { do: 'carve', direction: '' } : { do: 'raw', label };
         }
         case 'zone-resolve':
             return { do: 'zoneResolve' };
@@ -141,7 +159,21 @@ for (const player of players) {
         });
         if (initial) {
             // The createNewRun options soakRun passes this player (`run-soak.ts`), so md-parity can create the run itself.
-            const create = { runSeed: seed, waitOnMiss: SOAK_PLAYERS[player].waitOnMiss === true, runsFinished: seed % 12, depth: 0 };
+            // The Wild player starts a Wild run; the banning player its own legal ban list; the kitted player a kit of its seed.
+            const self = SOAK_PLAYERS[player];
+            const bans = self.bans ? soakRelicBans(seed, self.bans) : [];
+            const kit = self.kit === 'random' ? soakStartingKit(seed) : self.kit ?? null;
+            const create = {
+                runSeed: seed,
+                waitOnMiss: self.waitOnMiss === true,
+                runsFinished: seed % 12,
+                depth: 0,
+                ...(self.wild ? { wild: true } : {}),
+                ...(bans.length > 0 ? { relicBans: bans } : {}),
+                ...(kit ? { startingKit: kit } : {}),
+                // Not a creation option: the soak sets it over the created run for a player who cashes in.
+                ...(self.cashInPot != null ? { comboCashIn: true } : {})
+            };
             actions += write(`soak-${player}-${seed}`, { kind: 'soak', seed, player, floors, create }, initial, steps);
             traces += 1;
         }

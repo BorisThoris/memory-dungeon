@@ -3,7 +3,7 @@
   "generator": "scripts/ai-repo-model.mjs",
   "repository": {
     "name": "memory-dungeon",
-    "trackedFileCount": 4279,
+    "trackedFileCount": 4281,
     "codeFileCount": 1770,
     "exportedSymbolCount": 5825,
     "contentItemCount": 16,
@@ -5463,8 +5463,8 @@
     {
       "path": "rust/md-core/src/flurry_rules.rs",
       "category": "other",
-      "bytes": 5975,
-      "sha256": "7dfa7dc82dd74014ea70985ee526b692b3d0722da481e9b44a75a66d7bc8abb6"
+      "bytes": 5996,
+      "sha256": "e4764c68adcf2731c64c7ee3410bc9952f33be8dcb0414aff59b461623baef2f"
     },
     {
       "path": "rust/md-core/src/hold_rules.rs",
@@ -5499,8 +5499,8 @@
     {
       "path": "rust/md-core/src/lib.rs",
       "category": "other",
-      "bytes": 18143,
-      "sha256": "4d20894ea2faecd903b163c842f6e2e798ef759bd3e30c4bc943724cd64928a5"
+      "bytes": 18364,
+      "sha256": "bfe8f8ab66e67caccddd40a29d669e3a0a8ffc08756e5acac3d5a638326bac29"
     },
     {
       "path": "rust/md-core/src/mask_rules.rs",
@@ -5605,6 +5605,12 @@
       "sha256": "eeb9e15f675995f3b4353ba3a5e4cf550d21e008823d0eada4d66412df69ca99"
     },
     {
+      "path": "rust/md-core/src/relic_ban_rules.rs",
+      "category": "other",
+      "bytes": 4084,
+      "sha256": "135a6090101fe0388125d49fdd3175ef3d45d3f338ae52661170b0be3b851804"
+    },
+    {
       "path": "rust/md-core/src/relic_evolution_rules.rs",
       "category": "other",
       "bytes": 2651,
@@ -5649,8 +5655,8 @@
     {
       "path": "rust/md-core/src/run_creation_rules.rs",
       "category": "other",
-      "bytes": 9285,
-      "sha256": "462542dbebaf58d5bf0fa75e79b27c29cc215dd86c48b51d0457f2d49d255416"
+      "bytes": 10352,
+      "sha256": "8ff1b9bb62a30e0caeb071c51c3c35f2d976157a00283e37c9f0ca9b1667a8fa"
     },
     {
       "path": "rust/md-core/src/run_relic_rules.rs",
@@ -5723,6 +5729,12 @@
       "category": "other",
       "bytes": 7842,
       "sha256": "7242e4bcec1b5aa4dec4e52a8879c087f9b24a1afda16f9f2ba1094860c54774"
+    },
+    {
+      "path": "rust/md-core/src/starting_kit_rules.rs",
+      "category": "other",
+      "bytes": 2218,
+      "sha256": "ad70fe0532f5759f44ad514c58d857cfae481329a8ae7ac3ec35f2af1340fc9a"
     },
     {
       "path": "rust/md-core/src/state.rs",
@@ -5823,8 +5835,8 @@
     {
       "path": "rust/md-parity/src/main.rs",
       "category": "other",
-      "bytes": 19947,
-      "sha256": "10dce75754a4122cb61ed6b47762c8f46499b63c201082228a93134ec6cbb1c3"
+      "bytes": 20731,
+      "sha256": "ad36b81650d9fcf88486b29fef5e21c2568531152439676971839b4f6b789089"
     },
     {
       "path": "rust/parity/gen-stop-shelf.mts",
@@ -5835,8 +5847,8 @@
     {
       "path": "rust/parity/record.ts",
       "category": "other",
-      "bytes": 8592,
-      "sha256": "2f9e70981854b6390846f1f0c1ddc6db9d212ab72ab493e1efc862f1132b1487"
+      "bytes": 10515,
+      "sha256": "3b2461c81a339b4691473e0f09de0161f1c50ac93461f8ae6adb3712ebabbff4"
     },
     {
       "path": "rust/parity/run.sh",

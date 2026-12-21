@@ -134,13 +134,13 @@ pub fn flurry_step(run: &RunState, a: &str, b: &str) -> Step {
 
 /// The soak's study with the Flurry (`studyWithFlurry`), replayed from the cards it turned: each two a grab, a card left
 /// held the wrong tap that ended the study; then the study ends.
-pub fn study_with_presses(run: &RunState, presses: &[String]) -> Step {
+pub fn study_with_presses(run: &RunState, presses: &[String], held: bool) -> Step {
     let mut current = run.clone();
     for chunk in presses.chunks(2) {
         current = flurry_press(&current, &chunk[0])?;
         if chunk.len() == 2 {
             current = flurry_press(&current, &chunk[1])?;
-        } else if current.status == "memorize" {
+        } else if current.status == "memorize" && !held {
             current = end_study(&current)?;
         }
     }

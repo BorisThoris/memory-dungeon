@@ -95,6 +95,8 @@ pub mod tile_trait_rules;
 pub mod turn_match_board_resolution_rules;
 pub mod wanderer_rules;
 pub mod warden_rules;
+pub mod relic_ban_rules;
+pub mod starting_kit_rules;
 pub mod zone_rules;
 
 use serde::Deserialize;
@@ -189,6 +191,9 @@ pub enum Action {
     /// The soak's study with Flurry grabs, by the cards it turned.
     StudyFlurry {
         presses: Vec<String>,
+        /// An odd last press whose card stays held into play (the next press was refused), not a wrong tap.
+        #[serde(default)]
+        held: bool,
     },
     MatchAnchor,
     MatchOther,
@@ -322,7 +327,7 @@ pub fn apply_any_rules(run: &RunState, action: &Action) -> Step {
         Action::MatchAnchor => resolve::play_match_anchor_step(run),
         Action::MatchOther => resolve::play_match_other_step(run),
         Action::Flurry { a, b } => flurry_rules::flurry_step(run, a, b),
-        Action::StudyFlurry { presses } => flurry_rules::study_with_presses(run, presses),
+        Action::StudyFlurry { presses, held } => flurry_rules::study_with_presses(run, presses, *held),
         Action::Sweep { trait_kind } => {
             let swept = trait_charge_rules::apply_sweep(run, trait_kind)?;
             if swept == *run { Err(Refusal::Unsupported("hall.turn_refused".into())) } else { Ok(swept) }
