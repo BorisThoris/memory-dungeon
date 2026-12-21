@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>Memory Dungeon (Rust)</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #030305; overflow: hidden; }
+  canvas { display: block; width: 100vw; height: 100vh; touch-action: none; }
+  #error { position: fixed; inset: auto 0 0 0; color: #f0c46e; font: 14px monospace; padding: 8px; }
+</style>
+</head>
+<body>
+<canvas id="md-canvas"></canvas>
+<div id="error"></div>
+<script type="module">
+  // The whole loader: fetch and instantiate the wasm (wasm-bindgen `--target web`); the game takes the canvas.
+  import init from './pkg/md_app.js';
+  init().catch((e) => { document.getElementById('error').textContent = String(e); console.error(e); });
+</script>
+</body>
+</html>
