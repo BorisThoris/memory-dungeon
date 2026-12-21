@@ -230,3 +230,30 @@ pub fn create_new_run(o: &CreateRunOptions) -> Result<RunState, String> {
     seat_floor_curio(&mut run, pick_floor_curio(run_seed, 1.0, rules));
     Ok(run)
 }
+
+impl CreateRunOptions {
+    /// The options as TS names them (`CreateRunOptions` in `run-creation-rules.ts`, plus `wild` for `createWildRun`):
+    /// `runSeed` (required), `gameMode`, `echoFeedbackEnabled`, `waitOnMiss`, `runsFinished`, `depth`, `campPreference`,
+    /// `bestScore`, `wild`, `relicBans`, `startingKit`. Absent fields take `createNewRun`'s defaults.
+    pub fn from_json(options: &Value) -> Result<CreateRunOptions, String> {
+        let num = |key: &str| options.get(key).and_then(Value::as_f64);
+        let text = |key: &str| options.get(key).and_then(Value::as_str).map(str::to_string);
+        Ok(CreateRunOptions {
+            run_seed: num("runSeed").ok_or("create.no_seed")?,
+            game_mode: text("gameMode"),
+            echo_feedback_enabled: options.get("echoFeedbackEnabled").and_then(Value::as_bool),
+            wait_on_miss: options.get("waitOnMiss").and_then(Value::as_bool).unwrap_or(false),
+            runs_finished: num("runsFinished").unwrap_or(0.0),
+            depth: num("depth").unwrap_or(0.0),
+            camp_preference: text("campPreference"),
+            best_score: num("bestScore").unwrap_or(0.0),
+            wild: options.get("wild").and_then(Value::as_bool).unwrap_or(false),
+            relic_bans: options
+                .get("relicBans")
+                .and_then(Value::as_array)
+                .map(|ids| ids.iter().filter_map(Value::as_str).map(String::from).collect())
+                .unwrap_or_default(),
+            starting_kit: text("startingKit"),
+        })
+    }
+}

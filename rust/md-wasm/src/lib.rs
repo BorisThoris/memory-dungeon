@@ -1,0 +1,55 @@
+//! md-core for JavaScript (PLAN.md Phase 2): the rules behind a JSON-string boundary, so the soak, the lab and the
+//! hall can play a run on the Rust core in Node with the TS run beside it as the oracle. Every call answers a JSON
+//! string: `{"ok": <run>}`, or `{"refused": "<feature>"}` where md-core fails closed (`Refusal::Unsupported`), or
+//! `{"error": "<what>"}` for input it cannot read.
+
+use md_core::{Action, CreateRunOptions, Refusal, RunState};
+use serde_json::{json, Value};
+use wasm_bindgen::prelude::*;
+
+fn answer(step: Result<RunState, Refusal>) -> String {
+    match step {
+        Ok(run) => match serde_json::to_value(&run) {
+            Ok(run) => json!({ "ok": run }).to_string(),
+            Err(e) => json!({ "error": format!("state.write ({e})") }).to_string(),
+        },
+        Err(Refusal::Unsupported(feature)) => json!({ "refused": feature }).to_string(),
+    }
+}
+
+fn error(what: String) -> String {
+    json!({ "error": what }).to_string()
+}
+
+/// `createNewRun` / `createWildRun` with TS's option names (`CreateRunOptions::from_json`).
+#[wasm_bindgen(js_name = createRun)]
+pub fn create_run(options: &str) -> String {
+    let options: Value = match serde_json::from_str(options) {
+        Ok(options) => options,
+        Err(e) => return error(format!("options.read ({e})")),
+    };
+    match CreateRunOptions::from_json(&options) {
+        Ok(options) => answer(md_core::create_run(&options)),
+        Err(e) => error(e),
+    }
+}
+
+/// One action (`md_core::Action`, as the parity traces write it) on a run.
+#[wasm_bindgen]
+pub fn apply(run: &str, action: &str) -> String {
+    let run: RunState = match serde_json::from_str(run) {
+        Ok(run) => run,
+        Err(e) => return error(format!("state.read ({e})")),
+    };
+    let action: Action = match serde_json::from_str(action) {
+        Ok(Action::Other) | Err(_) => return json!({ "refused": "action.unknown" }).to_string(),
+        Ok(action) => action,
+    };
+    answer(md_core::apply(&run, &action))
+}
+
+/// The rules version md-core plays.
+#[wasm_bindgen(js_name = rulesVersion)]
+pub fn rules_version() -> f64 {
+    md_core::run_creation_rules::GAME_RULES_VERSION
+}
