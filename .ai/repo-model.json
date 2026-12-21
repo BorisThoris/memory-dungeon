@@ -5835,8 +5835,8 @@
     {
       "path": "rust/md-parity/src/main.rs",
       "category": "other",
-      "bytes": 20771,
-      "sha256": "550ef529c4e1dbff3633e21755a22262d3a5568d75b888776f2e4da288c2f0e7"
+      "bytes": 22033,
+      "sha256": "7b2fc3cff5f001accb66774d2e4e7ee3ecc350889c8745f5cc39ecfbf97e3927"
     },
     {
       "path": "rust/parity/gen-stop-shelf.mts",

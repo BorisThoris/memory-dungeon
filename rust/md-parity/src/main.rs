@@ -74,7 +74,8 @@ fn read_trace(path: &Path) -> Result<Trace, String> {
 
 /// Where two JSON values differ: paths, numbers compared as f64 (JS has one number type).
 fn diff(path: &str, a: &Value, b: &Value, out: &mut Vec<String>) {
-    if out.len() >= 8 {
+    // Equal subtrees (nearly all of a deep board) are passed over without building a path for every node beneath.
+    if out.len() >= 8 || a == b {
         return;
     }
     match (a, b) {
@@ -145,11 +146,11 @@ fn action_kind(action: &Value) -> String {
 }
 
 fn step(before: &Value, action: &Value, after: &Value) -> Verdict {
-    let run: RunState = match serde_json::from_value(before.clone()) {
+    let run: RunState = match RunState::deserialize(before) {
         Ok(run) => run,
         Err(e) => return Verdict::Unsupported(format!("state.read ({e})")),
     };
-    let parsed: Action = match serde_json::from_value(action.clone()) {
+    let parsed: Action = match Action::deserialize(action) {
         Ok(Action::Other) | Err(_) => return Verdict::Unsupported(format!("action.{}", action_kind(action))),
         Ok(parsed) => parsed,
     };
@@ -293,8 +294,15 @@ fn main() {
 
         // Step-wise: each action from the TS state before it.
         let mut before = trace.initial.clone();
+        // Why the free run would stop at each step (None: it goes on), from the same verdicts.
+        let mut stops: Vec<Option<String>> = Vec::with_capacity(trace.steps.len());
         for (index, (action, after)) in trace.steps.iter().enumerate() {
             let verdict = step(&before, action, after);
+            stops.push(match &verdict {
+                Verdict::Matched => None,
+                Verdict::Differed(_) => Some(format!("differed on {}", action_kind(action))),
+                Verdict::Unsupported(feature) => Some(format!("unsupported {feature}")),
+            });
             let name = action_kind(action);
             report.by_kind.entry(kind.clone()).or_default().add(&verdict);
             report.by_action.entry(name.clone()).or_default().add(&verdict);
@@ -360,20 +368,31 @@ fn main() {
                 }
             }
         }
-        let playable = if stop.is_none() { &trace.steps[..] } else { &trace.steps[..0] };
-        for (action, after) in playable {
-            match step(&own, action, after) {
-                Verdict::Matched => {
-                    in_a_row += 1;
-                    own = after.clone();
-                }
-                Verdict::Differed(_) => {
-                    stop = Some(format!("differed on {}", action_kind(action)));
-                    break;
-                }
-                Verdict::Unsupported(feature) => {
-                    stop = Some(format!("unsupported {feature}"));
-                    break;
+        // After a match the free run goes on from TS's state after it, which is the step-wise run's next input: only its
+        // first step (from md-core's own created run) is new; every later one is the step-wise verdict.
+        if stop.is_none() {
+            if let Some((action, after)) = trace.steps.first() {
+                let first = if own == trace.initial { stops[0].clone() } else {
+                    match step(&own, action, after) {
+                        Verdict::Matched => None,
+                        Verdict::Differed(_) => Some(format!("differed on {}", action_kind(action))),
+                        Verdict::Unsupported(feature) => Some(format!("unsupported {feature}")),
+                    }
+                };
+                match first {
+                    Some(reason) => stop = Some(reason),
+                    None => {
+                        in_a_row = 1;
+                        for reason in &stops[1..] {
+                            match reason {
+                                None => in_a_row += 1,
+                                Some(reason) => {
+                                    stop = Some(reason.clone());
+                                    break;
+                                }
+                            }
+                        }
+                    }
                 }
             }
         }
