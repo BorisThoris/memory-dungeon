@@ -1,0 +1,22 @@
+[package]
+name = "md-audio"
+version = "0.1.0"
+edition.workspace = true
+publish = false
+description = "Memory Dungeon's audio: the day's music composer (ported from TS) and the music mixer on kira."
+
+[dependencies]
+md-core = { path = "../md-core" }
+# No default features: no cpal (the device) and no symphonia (MPL-2.0); the Ogg Vorbis files are decoded by lewton.
+kira = { version = "0.12", default-features = false }
+lewton = "0.10"
+
+[dev-dependencies]
+serde_json = { version = "1", features = ["preserve_order"] }
+flate2 = "1"
+
+[features]
+# The real audio device (cpal). Off by default: tests run on kira's mock backend and never open a device.
+device = ["kira/cpal"]
+# Breaks one composer constant by one ulp, for the parity red check (rust/parity/audio.sh).
+break-parity = []

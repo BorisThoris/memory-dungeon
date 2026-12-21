@@ -155,6 +155,26 @@ rust/
   (same notes for the same install key and date).
 - No AI-generated music or sound (owner, 2026-12-18).
 
+**Started (2026-12-21): `rust/md-audio`.**
+- `composer.rs` is `daily-music-composer.ts` note for note, on md-core's `rng`. `rust/parity/audio.sh` records 40
+  install keys x 25 dates (1000 salts) x 6 pieces from the TS (`rust/parity/record-daily-music.ts`, every number as its IEEE bits)
+  and `tests/composer_parity.rs` composes them again: 6000 pieces, 2,557,675 notes, all identical. Its red check
+  (`--features break-parity`, one constant off by one ulp) fails it.
+- `director.rs` is the music bus with no audio in it, on an explicit clock: the track key (`musicTrackKey`), the day's
+  piece ahead of the loop, `master x clamp(music x layer x fever x gap)`, the 1200 ms crossfade between run-family
+  tracks (also mid-fade, and back), the Fever duck (0.6 for 900 ms, once per event), the resolution-gap duck, pause /
+  suppress / hidden, and "nothing streams" (a key with nothing preloaded is silent and recorded).
+  `tests/music_rules.rs` holds AGENTS.md rule 1 on it.
+- `mixer.rs` is kira 0.12 on top of it: a music bus and a cue bus, every shipped track and cue (`assets.rs`, read in
+  place from `src/renderer/assets/audio`) decoded into memory by `preload`, none after. kira runs without default
+  features: no cpal unless the `device` feature is on (tests use kira's `MockBackend`, so no device is opened), no
+  symphonia (MPL-2.0); Ogg Vorbis is decoded by lewton (MIT/Apache). kira itself pulls in `triple_buffer` (MPL-2.0).
+- Still to do: the note-to-sound renderer (`dailyMusicRender.ts` + `dailyMusicFinish.ts`, Web Audio synthesis; the
+  mixer takes a rendered piece through `add_daily_piece` but nothing renders one in Rust yet, so the recorded loops
+  play), the adaptive layer (`resolveAdaptiveMusicState`, needs the run lifecycle in md-app), the cue logic
+  (`gameSfx.ts`, `uiSfx.ts`, `realmSfx`, combo voicing), the sfx volume settings wiring, the web backend's start-up
+  measurement, and a run of the `device` feature on real hardware (Windows, the tablet).
+
 ### 2.6 Saves
 
 - **Keep the current save format.** `SaveData` (`save-data.ts`, `SAVE_SCHEMA_VERSION`) is JSON; `md-platform`
