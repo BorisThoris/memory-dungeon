@@ -286,8 +286,8 @@ fn lightning(tiles: &mut [Tile], dirty: &mut [bool], ctx: &WeatherCtx, rng: &mut
         let at = pool.iter().position(|&i| i == b).unwrap();
         pool.remove(at);
         tiles.swap(a, b);
-        dirty[a] = true;
-        dirty[b] = true;
+        // A swap moves the tile objects: whether each is a rebuilt one moves with it.
+        dirty.swap(a, b);
         lit.push(tiles[a].id.clone());
         lit.push(tiles[b].id.clone());
         strike += 1.0;
@@ -696,8 +696,7 @@ fn resolve_realm_backlash(
                 }
                 let other_id = tiles[below].id.clone();
                 tiles.swap(index, below);
-                dirty[index] = true;
-                dirty[below] = true;
+                dirty.swap(index, below);
                 touched.push(id.clone());
                 touched.push(other_id);
             }
@@ -720,8 +719,7 @@ fn resolve_realm_backlash(
                 let far = pool[pick_rng_index(rng, pool.len())];
                 let other_id = tiles[far].id.clone();
                 tiles.swap(index, far);
-                dirty[index] = true;
-                dirty[far] = true;
+                dirty.swap(index, far);
                 touched.push(id.clone());
                 touched.push(other_id);
             }
@@ -1295,9 +1293,10 @@ pub fn resolve_realm_turn(input: RealmTurnInput) -> Result<RealmTurnResult, Stri
         events.push(json!({ "key": event_key(run, level, turns, "thaw"), "kind": "thaw", "tileIds": freed }));
     }
 
-    // TS asks whether a cell holds another tile object than it started with: two swaps that undo each other (the
-    // undertow takes two missed cards of one column down and back) leave every cell as it was, and the board unchanged.
-    let changed = dirty.iter().enumerate().any(|(i, d)| *d && tiles.get(i) != board.tiles.get(i));
+    // TS asks whether a cell holds another tile object than it started with (`tile !== board.tiles[index]`): a rebuilt
+    // tile (`dirty`, which follows its tile through a swap) or another cell's tile. Two swaps that undo each other (the
+    // undertow takes two missed cards of one column down and back) leave every cell its own tile, and the board unchanged.
+    let changed = dirty.iter().enumerate().any(|(i, d)| *d || tiles.get(i).map(|t| &t.id) != board.tiles.get(i).map(|t| &t.id));
     if cast_changed && cast_impact.as_ref().is_some_and(js_truthy) {
         let finished = finish_element_cast(cast_impact.as_ref().unwrap(), &tiles);
         let key = finished.get("key").cloned();

@@ -5601,8 +5601,8 @@
     {
       "path": "rust/md-core/src/realm_weather_rules.rs",
       "category": "other",
-      "bytes": 68250,
-      "sha256": "90dcda1b84d3e32b1805fa12d0480745bbf5e172b8904b4cfafc2710593a115d"
+      "bytes": 68409,
+      "sha256": "3a13464d330fca8dc6017f1eac42578f69be5290140d2b256b1cdd476b5baa0e"
     },
     {
       "path": "rust/md-core/src/relic_ban_rules.rs",
