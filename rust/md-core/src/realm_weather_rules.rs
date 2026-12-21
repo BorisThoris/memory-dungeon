@@ -141,11 +141,13 @@ fn cycle_tiles(tiles: &mut [Tile], dirty: &mut [bool], indices: &[usize]) {
     if indices.len() < 2 {
         return;
     }
+    // The tiles move as they are (TS moves the objects): whether each is a rebuilt one moves with it.
     let moved: Vec<Tile> = indices.iter().map(|&i| tiles[i].clone()).collect();
+    let rebuilt: Vec<bool> = indices.iter().map(|&i| dirty[i]).collect();
     let n = moved.len();
     for (at, &index) in indices.iter().enumerate() {
         tiles[index] = moved[(at + n - 1) % n].clone();
-        dirty[index] = true;
+        dirty[index] = rebuilt[(at + n - 1) % n];
     }
 }
 
