@@ -8,5 +8,6 @@ description = "Replays TS-recorded traces through md-core and reports where they
 [dependencies]
 md-core = { path = "../md-core" }
 serde = { version = "1", features = ["derive"] }
-serde_json = { version = "1", features = ["preserve_order"] }
+# float_roundtrip: read every double to the nearest f64, as JSON.parse does; the same in every crate, so a -p build and a workspace build agree.
+serde_json = { version = "1", features = ["preserve_order", "float_roundtrip"] }
 flate2 = "1"
