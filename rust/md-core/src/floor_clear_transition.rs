@@ -6,7 +6,7 @@
 //! run's board (`finalizeLevel(lockedRun, completionBoard)` in `board-turn-transition.ts`, and the turn wrappers'
 //! `finalizeLevel(survived, survived.board)`). `Err(feature)` names what it reads that md-core does not play:
 //! the Spiral (`floor.spiral_hall`), Sleepers (`sleepers`), the Warden's re-deal (`floor.warden_redeal`), Depth,
-//! fusions and awakened relics (`relic.fusions`, `relic.awakened`), the test pace (`pace.fast`), the Endless's rent
+//! fusions (`relic.fusions`), the test pace (`pace.fast`), the Endless's rent
 //! (`endless.rent`), a stop shelf off the catalog's rules (`store.*`).
 
 use serde_json::{json, Map, Value};
@@ -56,9 +56,6 @@ fn check_supported(run: &RunState, _cleared: &Board) -> Result<(), String> {
     check_no_depth(run)?;
     if non_empty_array(run, "fusions") {
         return Err("relic.fusions".into());
-    }
-    if non_empty_array(run, "awakened") {
-        return Err("relic.awakened".into());
     }
     if run.get("descentPace").and_then(Value::as_str) == Some("fast") {
         return Err("pace.fast".into());

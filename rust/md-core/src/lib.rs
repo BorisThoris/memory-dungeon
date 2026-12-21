@@ -94,6 +94,7 @@ pub mod tile_symbol_catalog;
 pub mod tile_trait_rules;
 pub mod turn_match_board_resolution_rules;
 pub mod wanderer_rules;
+pub mod warden_rules;
 pub mod zone_rules;
 
 use serde::Deserialize;
@@ -425,6 +426,8 @@ pub fn apply_any_rules(run: &RunState, action: &Action) -> Step {
             ("crucible", "") => crucible_rules::crucible_step(run),
             ("cash in", "") => Ok(combo_cash_in_rules::cash_in_combo(run)),
             ("reroll", "") => Ok(run_store_rules::reroll_stop_shelf(run)?.unwrap_or_else(|| run.clone())),
+            // `descendIntoEndless` (`warden-rules.ts`): past the Warden, the same run goes on into Endless.
+            ("endless", "") => Ok(warden_rules::descend_into_endless(run)),
             ("setaside", id) => Ok(stop_choice_rules::set_aside_relic(run, id).unwrap_or_else(|| run.clone())),
             (head, _) => Err(Refusal::Unsupported(format!("raw.{head}"))),
         },

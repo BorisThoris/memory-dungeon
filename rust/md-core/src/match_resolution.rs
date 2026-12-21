@@ -131,10 +131,8 @@ fn check_match_supported(run: &RunState, _board: &Board) -> Result<(), String> {
     if let Some(id) = run.relics.iter().find(|id| !ready.contains(&id.as_str()) && !MATCH_PORTED_RELICS.contains(&id.as_str())) {
         return Err(format!("relic.{id}"));
     }
-    for key in ["fusions", "awakened"] {
-        if run.get(key).and_then(Value::as_array).is_some_and(|a| !a.is_empty()) {
-            return Err(format!("relic.{key}"));
-        }
+    if run.get("fusions").and_then(Value::as_array).is_some_and(|a| !a.is_empty()) {
+        return Err("relic.fusions".into());
     }
     for (mutator, feature) in MATCH_REFUSED_MUTATORS {
         if run.has_mutator(mutator) {

@@ -161,9 +161,6 @@ pub fn resolve_zone(run: &RunState) -> Result<RunState, String> {
     let pairs = crate::state::nni_value(run.get("zone").and_then(|z| z.get("pairs")));
     let up = board.flipped_tile_ids.clone();
     let triples = string_array(board.rest.get("tripleKeys"));
-    if !triples.is_empty() {
-        return Err("match_rule.triples".into());
-    }
     let mut by_pair: Vec<(String, Vec<String>)> = Vec::new();
     for id in &up {
         if let Some(tile) = board.tile(id) {
@@ -175,10 +172,22 @@ pub fn resolve_zone(run: &RunState) -> Result<RunState, String> {
     }
     let mut matches: Vec<Vec<String>> = Vec::new();
     let mut leftovers: Vec<String> = Vec::new();
-    for (_, ids) in by_pair {
-        if ids.len() >= 2 {
-            matches.push(ids[..2].to_vec());
-            leftovers.extend(ids[2..].iter().cloned());
+    for (pair_key, ids) in by_pair {
+        // A Triples floor's three (`match-rule-rules.ts`) is a match only with all three seen; on Sequences the replay
+        // turns them one, two, three (`inSequenceOrder`, a stable sort by `seq`).
+        let size = if triples.contains(&pair_key) { 3 } else { 2 };
+        if ids.len() >= size {
+            if size == 3 {
+                let mut ordered: Vec<&String> = ids.iter().collect();
+                ordered.sort_by(|a, b| {
+                    let seq = |id: &String| board.tile(id).and_then(|t| t.rest.get("seq")).and_then(Value::as_f64).unwrap_or(0.0);
+                    seq(a).partial_cmp(&seq(b)).unwrap_or(std::cmp::Ordering::Equal)
+                });
+                matches.push(ordered[..3].iter().map(|id| (*id).clone()).collect());
+            } else {
+                matches.push(ids[..2].to_vec());
+            }
+            leftovers.extend(ids[size..].iter().cloned());
         } else {
             leftovers.extend(ids);
         }

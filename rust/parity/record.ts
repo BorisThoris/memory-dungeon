@@ -84,7 +84,9 @@ const soakAction = (label: string, before: RunState, after: RunState): Action =>
             // The Zone's flip names no card: it is the first card the flip history gained (the last one resolves the Zone,
             // whose replay turns the cards again after it).
             const tileId = after.flipHistory[before.flipHistory.length];
-            return tileId ? { do: 'zoneFlip', tileId } : { do: 'raw', label };
+            if (tileId) return { do: 'zoneFlip', tileId };
+            // A zone flip the rules refused (the soak's pick, no card named) left the run as it was, as one of no card must.
+            return JSON.stringify(after) === JSON.stringify(before) ? { do: 'zoneFlip', tileId: '' } : { do: 'raw', label };
         }
         case 'zone-resolve':
             return { do: 'zoneResolve' };

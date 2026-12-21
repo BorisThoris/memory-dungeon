@@ -3,7 +3,7 @@
   "generator": "scripts/ai-repo-model.mjs",
   "repository": {
     "name": "memory-dungeon",
-    "trackedFileCount": 4278,
+    "trackedFileCount": 4279,
     "codeFileCount": 1770,
     "exportedSymbolCount": 5825,
     "contentItemCount": 16,
@@ -5439,8 +5439,8 @@
     {
       "path": "rust/md-core/src/floor_clear_transition.rs",
       "category": "other",
-      "bytes": 21559,
-      "sha256": "0a932dbc775db7c2c8e8140f1f9aa212ed2687ff47114f7d8db1895a18777231"
+      "bytes": 21428,
+      "sha256": "5f9c4bcb214074760c835348b172aac87586e4105d02f31549d3496cd7d519ef"
     },
     {
       "path": "rust/md-core/src/floor_curio_rules.rs",
@@ -5499,8 +5499,8 @@
     {
       "path": "rust/md-core/src/lib.rs",
       "category": "other",
-      "bytes": 17936,
-      "sha256": "8a0171e8d5054af4bc18537a4a04a145a7336cb547819cc1efac6acb1bc3e623"
+      "bytes": 18143,
+      "sha256": "4d20894ea2faecd903b163c842f6e2e798ef759bd3e30c4bc943724cd64928a5"
     },
     {
       "path": "rust/md-core/src/mask_rules.rs",
@@ -5517,8 +5517,8 @@
     {
       "path": "rust/md-core/src/match_resolution.rs",
       "category": "other",
-      "bytes": 33521,
-      "sha256": "2d7133b650dccec5432d3ac7701025997f9856ef80680f24ea4a84cb55e171d7"
+      "bytes": 33468,
+      "sha256": "8be48fb670a01d70521e13ddd4146a25e7c04b27aedc64b5ef840ff1696434c4"
     },
     {
       "path": "rust/md-core/src/match_rule_rules.rs",
@@ -5637,8 +5637,8 @@
     {
       "path": "rust/md-core/src/resolve.rs",
       "category": "other",
-      "bytes": 83881,
-      "sha256": "5adfde3c1abfc0844f11f8e84e4f26b8e4473a993cc5403ab2b26f4877c97e7a"
+      "bytes": 84296,
+      "sha256": "0e3490a137a3c1b7ed5d98313ac32fd5d0a8ee0e04149c6e8a73c1355a34d797"
     },
     {
       "path": "rust/md-core/src/rng.rs",
@@ -5667,8 +5667,8 @@
     {
       "path": "rust/md-core/src/run_store_rules.rs",
       "category": "other",
-      "bytes": 26330,
-      "sha256": "40ad243da4b42b785b03b34961257b1428e57f9719322effe5033e8ed5300669"
+      "bytes": 26999,
+      "sha256": "9d2edbab40beb6a548349759fe91847b94a2cf9c491de1bc9d848e86ef379d64"
     },
     {
       "path": "rust/md-core/src/scarce_gold_rules.rs",
@@ -5715,8 +5715,8 @@
     {
       "path": "rust/md-core/src/snowball_relic_rules.rs",
       "category": "other",
-      "bytes": 8923,
-      "sha256": "042145910bf0b8cad918f75ede35b7d02c91e302da53995e58b1522567abeb9c"
+      "bytes": 9636,
+      "sha256": "f15bbda77137af7d4abe923abf44ffdbd87107afa46f7f9ed3e78d23490dae7c"
     },
     {
       "path": "rust/md-core/src/spiral_rules.rs",
@@ -5791,10 +5791,16 @@
       "sha256": "86b872c0fc75deab92e22d9d1608b5d27ab8141fa8d8e36003147d08ad1c4229"
     },
     {
+      "path": "rust/md-core/src/warden_rules.rs",
+      "category": "other",
+      "bytes": 767,
+      "sha256": "aae85ffacc984c545434d63516f5d0e6440726e696e1c36df0d6b8cb5dfedad9"
+    },
+    {
       "path": "rust/md-core/src/zone_rules.rs",
       "category": "other",
-      "bytes": 9810,
-      "sha256": "32f0cf4839a39baa26b41844e1d7f2f7983b593a8007c0cb1ea657590cb21f4e"
+      "bytes": 10508,
+      "sha256": "29cd084021e078683a12403f9b533c1a70c111f7e6f4e600a13c224691c4cd21"
     },
     {
       "path": "rust/md-parity/Cargo.toml",
@@ -5829,8 +5835,8 @@
     {
       "path": "rust/parity/record.ts",
       "category": "other",
-      "bytes": 8361,
-      "sha256": "e0ea333f54676847af2daa200932f95d251f83525117648e3d06f2ca6066a125"
+      "bytes": 8592,
+      "sha256": "2f9e70981854b6390846f1f0c1ddc6db9d212ab72ab493e1efc862f1132b1487"
     },
     {
       "path": "rust/parity/run.sh",

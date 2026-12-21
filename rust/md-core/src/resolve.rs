@@ -21,7 +21,7 @@ use crate::{unsupported, Step};
 /// 110, refused there).
 const PORTED_RELICS: &[&str] = &[
     "deep_pockets", "misers_purse", "gilded_chain", "long_look", "tallow_candle", "tide_heart", "moss_heart", "frenzy_dial",
-    "second_wind", "lead_apron", "mend_thread", "lodestone", "gamblers_purse", "hot_streak", "blood_price", "interest_coin",
+    "second_wind", "lead_apron", "mend_thread", "lodestone", "gravediggers_spade", "gamblers_purse", "hot_streak", "blood_price", "interest_coin",
     "minted_halo", "glass_crown",
 ];
 const GAMBLERS_PURSE_EXTRA_COST: f64 = 1.0;
@@ -1215,6 +1215,12 @@ pub(crate) fn apply_miss_budget(before: &RunState, turned: RunState) -> Result<R
         if !(armed || relic_uses_this_floor(&after, "lodestone") >= 1.0) {
             set_pool_scratch(&mut after, "lodestone", json!({ "armed": true }));
         }
+    }
+    // The Gravedigger's Spade (`relic-pool-workshop.ts`): a miss starts its row again.
+    if crate::relic_pool::live(before).contains(&"gravediggers_spade")
+        && pool_scratch(&after, "gravediggers_spade").get("tileIds").and_then(Value::as_array).is_some_and(|ids| !ids.is_empty() && !ids[0].is_null())
+    {
+        set_pool_scratch(&mut after, "gravediggers_spade", json!({}));
     }
     // `chargeMiss`: a relic may forgive the miss (`relicMissWaiver`; no ported pool relic waives).
     if let Some(forgiven) = relic_miss_waiver(before, &after) {

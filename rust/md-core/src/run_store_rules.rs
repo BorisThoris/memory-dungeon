@@ -81,6 +81,10 @@ pub fn buy_store_item(run: &RunState, id: &str) -> Result<Option<RunState>, Stri
     if run.run_rules_version < CAMP_RULES_VERSION && run.run_rules_version >= ELEMENTAL_LOOT_FROM {
         return Err("store.old_shelf".into());
     }
+    // No trace buys a shuffle (the old shelf's) yet: refused until one does.
+    if id == "shuffle" && run.run_rules_version < ELEMENTAL_LOOT_FROM {
+        return Err("store.old_shelf.shuffle".into());
+    }
     let Some((base, step)) = supply(run, id) else {
         // A relic (or anything else) on the camp shelf: not ported. A supply the shelf does not carry has no row.
         return if matches!(id, "shuffle") {
@@ -218,6 +222,10 @@ fn buy_relic(run: &RunState, id: &str) -> Result<Option<RunState>, String> {
     let Some(prices) = crate::stop_choice_rules::relic_prices(rules) else {
         return Err(format!("store.buy_relic.rules_{}", crate::jsmath::num_to_string(rules)));
     };
+    // No trace buys a relic on the old shelf (before rules 55) yet: refused until one does.
+    if rules < ELEMENTAL_LOOT_FROM {
+        return Err("store.old_shelf.relic".into());
+    }
     let Some(&(_, base, step)) = prices.iter().find(|(r, _, _)| *r == id) else { return Ok(None) };
     let stocked = match run.get("storeStock") {
         None | Some(Value::Null) => true,
@@ -232,6 +240,10 @@ fn buy_relic(run: &RunState, id: &str) -> Result<Option<RunState>, String> {
     let rank_buy = camp && !ranked;
     if !(stocked || (rules >= STOP_CHOICE_FROM && rank_buy && held && !crate::rarity_rank_rules::rarity_ranks(rules))) {
         return Ok(None);
+    }
+    // No trace buys a held camp upgrade's rank beside a chosen shelf (rules 113 to 115) yet: refused until one does.
+    if rank_buy && held && rules >= STOP_CHOICE_FROM {
+        return Err("store.camp_rank_beside_shelf".into());
     }
     let rank_before = crate::run_relic_rules::relic_rank(run, id);
     if rank_buy {
@@ -418,8 +430,9 @@ const SNOWBALL_RELICS_FROM: f64 = 100.0;
 /// `CANDLE_RANKS_FROM`: from rules 77 the camp sells the Tallow Candle in ranks too.
 const CANDLE_RANKS_FROM: f64 = 77.0;
 
-/// `rollStoreStock`: from rules 113 (the stop choice) the supplies, then the opening shelf; from rules 58 to 99 the
-/// camp's whole list (`campItemsFor`). The seeded shelves of rules 100 to 112 and the loot before rules 58 are refused.
+/// `rollStoreStock`: from rules 113 (the stop choice) the supplies, then the opening shelf; rules 100 to 112 the seeded
+/// shelf; rules 58 to 99 the camp's whole list (`campItemsFor`); before rules 55 the old shelf. The elemental loot of
+/// rules 55 to 57 is refused.
 #[allow(clippy::too_many_arguments)]
 pub fn roll_store_stock(
     run_seed: f64,

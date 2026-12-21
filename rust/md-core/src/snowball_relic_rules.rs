@@ -1,5 +1,6 @@
-//! `snowball-relic-rules.ts`: the parts a floor clear reads (interest, the Glass Crown's streak, awakenings).
-//! Fusions and awakened relics are refused by the floor clear before any of this is read.
+//! `snowball-relic-rules.ts`: the parts a floor clear reads (interest, the Glass Crown's streak, awakenings) and the
+//! stop's fusion purchase (`applyFusion`). What a fusion does once held is not ported: a run holding one is refused
+//! by the turn and the floor clear.
 
 use serde_json::{json, Map, Value};
 
@@ -36,8 +37,9 @@ pub fn interest_for(run: &RunState) -> Result<f64, String> {
     if !on_snowball(run) || !run.has_relic("interest_coin") || scarce_gold(run) {
         return Ok(0.0);
     }
-    // Compound Coin and the awakened bonus are refused with the fusions and awakenings; the plain Coin is this.
-    Ok(INTEREST_CAP.min((nni_value(run.get("gold")) / INTEREST_PER).floor()))
+    // The Compound Coin is refused with the fusions; the Treasury Coin (awake) pays up to five more.
+    let cap = INTEREST_CAP + if is_awake(run, "interest_coin") { AWAKENED_INTEREST_BONUS } else { 0.0 };
+    Ok(cap.min((nni_value(run.get("gold")) / INTEREST_PER).floor()))
 }
 
 /// `clearInterestFor`.
@@ -50,9 +52,24 @@ pub fn floor_keeps_crown(tries: f64) -> bool {
     tries == 0.0
 }
 
-/// `nextCleanFloorStreak` (the awakened Crown's halving is refused with the awakenings).
+/// `nextCleanFloorStreak`: one more for a clean floor; after one that was not, nothing, or half for the Diamond Crown.
 pub fn next_clean_floor_streak(run: &RunState, clean: bool) -> f64 {
-    if clean { run.nni("cleanFloorStreak") + 1.0 } else { 0.0 }
+    if clean {
+        run.nni("cleanFloorStreak") + 1.0
+    } else if is_awake(run, "glass_crown") {
+        (run.nni("cleanFloorStreak") / 2.0).floor()
+    } else {
+        0.0
+    }
+}
+
+/// `AWAKENED_HALO_CAP`, `AWAKENED_INTEREST_BONUS`.
+const AWAKENED_HALO_CAP: f64 = 4.0;
+const AWAKENED_INTEREST_BONUS: f64 = 5.0;
+
+/// `awakeTimes`: a doubled step once awake.
+fn awake_times(run: &RunState, id: &str) -> f64 {
+    if is_awake(run, id) { 2.0 } else { 1.0 }
 }
 
 /// `relicAwakens`.
@@ -118,15 +135,15 @@ const DIAL_STEP: f64 = 0.05;
 const CROWN_STEP: f64 = 0.25;
 const HEART_SUIT: [(&str, &str); 4] = [("cinder_heart", "ember"), ("tide_heart", "tide"), ("moss_heart", "moss"), ("bone_heart", "bone")];
 
-/// Fusions and awakenings change these factors; the resolve refuses runs holding either (`check_supported`), and
-/// this refuses them again so the factor is never silently wrong.
+/// `relicScoreMultiplier`, awakenings included. Fusions change these factors; the resolve refuses a run holding one
+/// (`check_supported`), and this refuses it again so the factor is never silently wrong.
 pub fn relic_score_multiplier(run: &RunState) -> Result<f64, String> {
     if !on_snowball(run) {
         return Ok(1.0);
     }
     let non_empty = |key: &str| run.get(key).and_then(Value::as_array).is_some_and(|a| !a.is_empty());
-    if non_empty("fusions") || non_empty("awakened") {
-        return Err("relic.snowball_fusion_or_awakened".into());
+    if non_empty("fusions") {
+        return Err("relic.snowball_fusion".into());
     }
     let element = |suit: &str| nni_value(run.get("elementMatchesThisRun").and_then(|m| m.get(suit)));
     let mut product = 1.0;
@@ -137,14 +154,15 @@ pub fn relic_score_multiplier(run: &RunState) -> Result<f64, String> {
     };
     for (id, suit) in HEART_SUIT {
         if run.has_relic(id) && !is_recast_relic(run, id) {
-            push(1.0 + HEART_STEP * element(suit));
+            push(1.0 + HEART_STEP * awake_times(run, id) * element(suit));
         }
     }
     if run.has_relic("minted_halo") {
-        push(1.0 + HALO_CAP.min(HALO_STEP * run.nni("gold")));
+        let cap = if is_awake(run, "minted_halo") { AWAKENED_HALO_CAP } else { HALO_CAP };
+        push(1.0 + cap.min(HALO_STEP * run.nni("gold")));
     }
     if run.has_relic("frenzy_dial") && !is_recast_relic(run, "frenzy_dial") {
-        push(1.0 + DIAL_STEP * run.nni("flurryGrabsThisRun"));
+        push(1.0 + DIAL_STEP * awake_times(run, "frenzy_dial") * run.nni("flurryGrabsThisRun"));
     }
     if run.has_relic("glass_crown") {
         push(1.0 + CROWN_STEP * run.nni("cleanFloorStreak"));
