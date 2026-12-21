@@ -97,6 +97,25 @@ pub fn endless_act_length(act: &DescentAct, cycle: f64) -> f64 {
     ENDLESS_ACT_MIN_FLOORS.max(jsmath::round(act_length(act) / jsmath::pow(2.0, cycle.floor().max(1.0))))
 }
 
+/// `endlessPlaceForLevel(level)?.cycle`.
+pub fn endless_cycle(level: f64) -> Option<f64> {
+    let floor = if level.is_finite() { level } else { 1.0 }.floor();
+    if floor <= DESCENT_FLOOR_COUNT {
+        return None;
+    }
+    let mut start = DESCENT_FLOOR_COUNT + 1.0;
+    let mut cycle = 1.0;
+    loop {
+        for act in &DESCENT_ACTS {
+            start += endless_act_length(act, cycle);
+            if floor < start {
+                return Some(cycle);
+            }
+        }
+        cycle += 1.0;
+    }
+}
+
 /// `endlessPlaceForLevel(level)?.descentFloor`.
 pub fn endless_descent_floor(level: f64) -> Option<f64> {
     let floor = if level.is_finite() { level } else { 1.0 }.floor();

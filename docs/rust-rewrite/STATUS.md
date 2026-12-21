@@ -10,100 +10,103 @@ Traces: 813.
 
 | Corpus | Actions | Matched | Differed | Unsupported |
 |---|---|---|---|---|
-| hall | 2374 | 1710 (72.0%) | 0 | 664 |
-| soak | 4286 | 3456 (80.6%) | 0 | 830 |
-| **all** | 6660 | 5166 (77.6%) | 0 | 1494 |
+| hall | 2374 | 2374 (100.0%) | 0 | 0 |
+| soak | 4286 | 4286 (100.0%) | 0 | 0 |
+| **all** | 6660 | 6660 (100.0%) | 0 | 0 |
 
 ## Step-wise, by rules version
 
 | Corpus, rules | Actions | Matched | Differed | Unsupported |
 |---|---|---|---|---|
 | `hall 051` | 6 | 6 (100.0%) | 0 | 0 |
-| `hall 054` | 6 | 0 (0.0%) | 0 | 6 |
-| `hall 066` | 9 | 6 (66.7%) | 0 | 3 |
-| `hall 084` | 3 | 2 (66.7%) | 0 | 1 |
-| `hall 092` | 1573 | 1228 (78.1%) | 0 | 345 |
-| `hall 099` | 6 | 0 (0.0%) | 0 | 6 |
-| `hall 100` | 9 | 0 (0.0%) | 0 | 9 |
-| `hall 102` | 6 | 0 (0.0%) | 0 | 6 |
+| `hall 054` | 6 | 6 (100.0%) | 0 | 0 |
+| `hall 066` | 9 | 9 (100.0%) | 0 | 0 |
+| `hall 084` | 3 | 3 (100.0%) | 0 | 0 |
+| `hall 092` | 1573 | 1573 (100.0%) | 0 | 0 |
+| `hall 099` | 6 | 6 (100.0%) | 0 | 0 |
+| `hall 100` | 9 | 9 (100.0%) | 0 | 0 |
+| `hall 102` | 6 | 6 (100.0%) | 0 | 0 |
 | `hall 103` | 6 | 6 (100.0%) | 0 | 0 |
 | `hall 106` | 9 | 9 (100.0%) | 0 | 0 |
-| `hall 107` | 27 | 12 (44.4%) | 0 | 15 |
-| `hall 109` | 63 | 48 (76.2%) | 0 | 15 |
-| `hall 110` | 63 | 51 (81.0%) | 0 | 12 |
-| `hall 111` | 30 | 18 (60.0%) | 0 | 12 |
-| `hall 112` | 75 | 45 (60.0%) | 0 | 30 |
-| `hall 113` | 30 | 0 (0.0%) | 0 | 30 |
-| `hall 114` | 99 | 72 (72.7%) | 0 | 27 |
-| `hall 115` | 60 | 24 (40.0%) | 0 | 36 |
-| `hall 116` | 15 | 0 (0.0%) | 0 | 15 |
+| `hall 107` | 27 | 27 (100.0%) | 0 | 0 |
+| `hall 109` | 63 | 63 (100.0%) | 0 | 0 |
+| `hall 110` | 63 | 63 (100.0%) | 0 | 0 |
+| `hall 111` | 30 | 30 (100.0%) | 0 | 0 |
+| `hall 112` | 75 | 75 (100.0%) | 0 | 0 |
+| `hall 113` | 30 | 30 (100.0%) | 0 | 0 |
+| `hall 114` | 99 | 99 (100.0%) | 0 | 0 |
+| `hall 115` | 60 | 60 (100.0%) | 0 | 0 |
+| `hall 116` | 15 | 15 (100.0%) | 0 | 0 |
 | `hall 117` | 21 | 21 (100.0%) | 0 | 0 |
-| `hall 118` | 45 | 27 (60.0%) | 0 | 18 |
+| `hall 118` | 45 | 45 (100.0%) | 0 | 0 |
 | `hall 119` | 9 | 9 (100.0%) | 0 | 0 |
-| `hall 120` | 24 | 15 (62.5%) | 0 | 9 |
-| `hall 122` | 6 | 0 (0.0%) | 0 | 6 |
+| `hall 120` | 24 | 24 (100.0%) | 0 | 0 |
+| `hall 122` | 6 | 6 (100.0%) | 0 | 0 |
 | `hall 123` | 30 | 30 (100.0%) | 0 | 0 |
-| `hall 124` | 42 | 24 (57.1%) | 0 | 18 |
+| `hall 124` | 42 | 42 (100.0%) | 0 | 0 |
 | `hall 126` | 9 | 9 (100.0%) | 0 | 0 |
-| `hall 127` | 93 | 48 (51.6%) | 0 | 45 |
-| `soak 127` | 4286 | 3456 (80.6%) | 0 | 830 |
+| `hall 127` | 93 | 93 (100.0%) | 0 | 0 |
+| `soak 127` | 4286 | 4286 (100.0%) | 0 | 0 |
 
 
 ## Step-wise, by action
 
 | Action | Actions | Matched | Differed | Unsupported |
 |---|---|---|---|---|
-| `flip` | 2270 | 2009 (88.5%) | 0 | 261 |
-| `resolve` | 1061 | 875 (82.5%) | 0 | 186 |
-| `match` | 926 | 776 (83.8%) | 0 | 150 |
-| `raw` | 517 | 186 (36.0%) | 0 | 331 |
-| `miss` | 307 | 265 (86.3%) | 0 | 42 |
-| `clear` | 291 | 216 (74.2%) | 0 | 75 |
-| `peek` | 186 | 152 (81.7%) | 0 | 34 |
-| `buy` | 136 | 89 (65.4%) | 0 | 47 |
+| `flip` | 2288 | 2288 (100.0%) | 0 | 0 |
+| `resolve` | 1061 | 1061 (100.0%) | 0 | 0 |
+| `match` | 926 | 926 (100.0%) | 0 | 0 |
+| `miss` | 307 | 307 (100.0%) | 0 | 0 |
+| `raw` | 300 | 300 (100.0%) | 0 | 0 |
+| `clear` | 291 | 291 (100.0%) | 0 | 0 |
+| `peek` | 186 | 186 (100.0%) | 0 | 0 |
+| `zoneFlip` | 168 | 168 (100.0%) | 0 | 0 |
+| `buy` | 136 | 136 (100.0%) | 0 | 0 |
 | `descend` | 135 | 135 (100.0%) | 0 | 0 |
 | `study` | 116 | 116 (100.0%) | 0 | 0 |
-| `turn` | 105 | 96 (91.4%) | 0 | 9 |
-| `missAny` | 93 | 60 (64.5%) | 0 | 33 |
-| `advance` | 63 | 33 (52.4%) | 0 | 30 |
-| `reroll` | 48 | 0 (0.0%) | 0 | 48 |
-| `bomb` | 45 | 36 (80.0%) | 0 | 9 |
-| `hold` | 42 | 33 (78.6%) | 0 | 9 |
-| `shuffle` | 36 | 35 (97.2%) | 0 | 1 |
-| `zoneFlip` | 36 | 0 (0.0%) | 0 | 36 |
-| `release` | 33 | 0 (0.0%) | 0 | 33 |
-| `matchOther` | 27 | 0 (0.0%) | 0 | 27 |
-| `flurry` | 24 | 0 (0.0%) | 0 | 24 |
+| `turn` | 105 | 105 (100.0%) | 0 | 0 |
+| `missAny` | 93 | 93 (100.0%) | 0 | 0 |
+| `advance` | 63 | 63 (100.0%) | 0 | 0 |
+| `reroll` | 48 | 48 (100.0%) | 0 | 0 |
+| `studyFlurry` | 46 | 46 (100.0%) | 0 | 0 |
+| `bomb` | 45 | 45 (100.0%) | 0 | 0 |
+| `hold` | 42 | 42 (100.0%) | 0 | 0 |
+| `shuffle` | 36 | 36 (100.0%) | 0 | 0 |
+| `release` | 33 | 33 (100.0%) | 0 | 0 |
+| `matchOther` | 27 | 27 (100.0%) | 0 | 0 |
+| `flurry` | 24 | 24 (100.0%) | 0 | 0 |
 | `pin` | 21 | 21 (100.0%) | 0 | 0 |
+| `zoneResolve` | 16 | 16 (100.0%) | 0 | 0 |
 | `carve` | 15 | 15 (100.0%) | 0 | 0 |
 | `reprise` | 12 | 12 (100.0%) | 0 | 0 |
-| `sweep-refused` | 9 | 0 (0.0%) | 0 | 9 |
-| `three` | 9 | 0 (0.0%) | 0 | 9 |
-| `crucible` | 6 | 0 (0.0%) | 0 | 6 |
-| `gambit` | 6 | 0 (0.0%) | 0 | 6 |
+| `sweep-refused` | 9 | 9 (100.0%) | 0 | 0 |
+| `three` | 9 | 9 (100.0%) | 0 | 0 |
+| `crucible` | 6 | 6 (100.0%) | 0 | 0 |
+| `gambit` | 6 | 6 (100.0%) | 0 | 0 |
 | `ignite` | 6 | 6 (100.0%) | 0 | 0 |
-| `inscribe` | 6 | 0 (0.0%) | 0 | 6 |
-| `inscribe-refused` | 6 | 0 (0.0%) | 0 | 6 |
-| `meteor` | 6 | 0 (0.0%) | 0 | 6 |
-| `sweep` | 6 | 0 (0.0%) | 0 | 6 |
-| `undo` | 6 | 0 (0.0%) | 0 | 6 |
-| `buy-shelf-relic` | 3 | 0 (0.0%) | 0 | 3 |
-| `cashIn` | 3 | 0 (0.0%) | 0 | 3 |
-| `flash` | 3 | 0 (0.0%) | 0 | 3 |
-| `fuse` | 3 | 0 (0.0%) | 0 | 3 |
-| `goOn` | 3 | 0 (0.0%) | 0 | 3 |
-| `greet` | 3 | 0 (0.0%) | 0 | 3 |
-| `matchAnchor` | 3 | 0 (0.0%) | 0 | 3 |
-| `rowShuffle` | 3 | 0 (0.0%) | 0 | 3 |
-| `sell` | 3 | 0 (0.0%) | 0 | 3 |
-| `set-aside` | 3 | 0 (0.0%) | 0 | 3 |
-| `stillBell` | 3 | 0 (0.0%) | 0 | 3 |
-| `stormGlass` | 3 | 0 (0.0%) | 0 | 3 |
-| `swap` | 3 | 0 (0.0%) | 0 | 3 |
-| `takePurse` | 3 | 0 (0.0%) | 0 | 3 |
-| `three-out-of-order` | 3 | 0 (0.0%) | 0 | 3 |
-| `wild` | 3 | 0 (0.0%) | 0 | 3 |
-| `matchBurning` | 1 | 0 (0.0%) | 0 | 1 |
+| `inscribe` | 6 | 6 (100.0%) | 0 | 0 |
+| `inscribe-refused` | 6 | 6 (100.0%) | 0 | 0 |
+| `meteor` | 6 | 6 (100.0%) | 0 | 0 |
+| `sweep` | 6 | 6 (100.0%) | 0 | 0 |
+| `undo` | 6 | 6 (100.0%) | 0 | 0 |
+| `travel` | 5 | 5 (100.0%) | 0 | 0 |
+| `buy-shelf-relic` | 3 | 3 (100.0%) | 0 | 0 |
+| `cashIn` | 3 | 3 (100.0%) | 0 | 0 |
+| `flash` | 3 | 3 (100.0%) | 0 | 0 |
+| `fuse` | 3 | 3 (100.0%) | 0 | 0 |
+| `goOn` | 3 | 3 (100.0%) | 0 | 0 |
+| `greet` | 3 | 3 (100.0%) | 0 | 0 |
+| `matchAnchor` | 3 | 3 (100.0%) | 0 | 0 |
+| `rowShuffle` | 3 | 3 (100.0%) | 0 | 0 |
+| `sell` | 3 | 3 (100.0%) | 0 | 0 |
+| `set-aside` | 3 | 3 (100.0%) | 0 | 0 |
+| `stillBell` | 3 | 3 (100.0%) | 0 | 0 |
+| `stormGlass` | 3 | 3 (100.0%) | 0 | 0 |
+| `swap` | 3 | 3 (100.0%) | 0 | 0 |
+| `takePurse` | 3 | 3 (100.0%) | 0 | 0 |
+| `three-out-of-order` | 3 | 3 (100.0%) | 0 | 0 |
+| `wild` | 3 | 3 (100.0%) | 0 | 0 |
+| `matchBurning` | 1 | 1 (100.0%) | 0 | 0 |
 
 ### Two-card resolves
 
@@ -111,25 +114,14 @@ Matched, by what the turn was:
 
 | Turn | Matched |
 |---|---|
-| match | 607 |
-| match that cleared the floor | 104 |
-| miss | 164 |
+| match | 752 |
+| match that cleared the floor | 122 |
+| miss | 187 |
 
 Refused, by feature:
 
 | Feature | Resolves |
 |---|---|
-| `mutator.n_back_anchor` | 76 |
-| `mutator.looking_glass` | 39 |
-| `match_rule.element_pairs.rekey` | 16 |
-| `board.layers` | 13 |
-| `relic.interest_coin` | 11 |
-| `relic.frenzy_dial` | 7 |
-| `relic_pool.stasis_anchor` | 7 |
-| `mutator.magpie_thief` | 6 |
-| `resolve.gambit_three` | 5 |
-| `relic.minted_halo` | 4 |
-| `void_spew` | 2 |
 
 ## Run creation
 
@@ -145,119 +137,18 @@ md-core plays each trace on its own state from the start (a soak trace from the 
 
 | Corpus | Traces played to the end | Actions matched before the stop | Actions |
 |---|---|---|---|
-| hall | 506 | 1587 | 2374 |
-| soak | 1 | 642 | 4286 |
+| hall | 801 | 2374 | 2374 |
+| soak | 12 | 4286 | 4286 |
 
 Where free runs stopped:
 
 | Stop | Traces |
 |---|---|
-| hall: unsupported action.release | 24 |
-| hall: unsupported camp.automatic_reward | 15 |
-| hall: unsupported depth | 15 |
-| hall: unsupported rules_version.113 | 12 |
-| hall: unsupported action.flurry | 9 |
-| hall: unsupported action.reroll | 9 |
-| hall: unsupported endless.rent | 9 |
-| hall: unsupported mutator.magpie_thief | 9 |
-| hall: unsupported rules_version.116 | 9 |
-| hall: unsupported action.bomb_face_up | 6 |
-| hall: unsupported action.crucible | 6 |
-| hall: unsupported action.matchOther | 6 |
-| hall: unsupported action.meteor | 6 |
-| hall: unsupported action.sweep-refused | 6 |
-| hall: unsupported action.undo | 6 |
-| hall: unsupported action.zoneFlip | 6 |
-| hall: unsupported boss_reward.blueprint | 6 |
-| hall: unsupported dealer.sleepers | 6 |
-| hall: unsupported floor.warden_redeal | 6 |
-| hall: unsupported relic.before_rework.descend | 6 |
-| hall: unsupported relic.evolutions | 6 |
-| hall: unsupported relic.gamblers_purse | 6 |
-| hall: unsupported relic.hot_streak | 6 |
-| hall: unsupported store.stock_rules.111 | 6 |
-| soak: unsupported store.buy_relic | 4 |
-| hall: unsupported action.buy | 3 |
-| hall: unsupported action.flash | 3 |
-| hall: unsupported action.gambit | 3 |
-| hall: unsupported action.greet | 3 |
-| hall: unsupported action.inscribe | 3 |
-| hall: unsupported action.inscribe-refused | 3 |
-| hall: unsupported action.rowShuffle | 3 |
-| hall: unsupported action.stillBell | 3 |
-| hall: unsupported action.stormGlass | 3 |
-| hall: unsupported action.swap | 3 |
-| hall: unsupported action.sweep | 3 |
-| hall: unsupported action.takePurse | 3 |
-| hall: unsupported action.three | 3 |
-| hall: unsupported action.three-out-of-order | 3 |
-| hall: unsupported action.wild | 3 |
-| hall: unsupported combo.cash_in | 3 |
-| hall: unsupported match_rule.element_pairs | 3 |
-| hall: unsupported mutator.looking_glass | 3 |
-| hall: unsupported relic.blood_price | 3 |
-| hall: unsupported relic.minted_halo | 3 |
-| hall: unsupported relic.second_wind | 3 |
-| hall: unsupported relic_pool.on_peek.jewelers_loupe | 3 |
-| hall: unsupported relic_pool.stasis_anchor | 3 |
-| hall: unsupported rules_version.100 | 3 |
-| hall: unsupported rules_version.102 | 3 |
-| hall: unsupported rules_version.122 | 3 |
-| hall: unsupported rules_version.54 | 3 |
-| hall: unsupported store.stock_rules.109 | 3 |
-| hall: unsupported store.stock_rules.110 | 3 |
-| hall: unsupported store.stock_rules.115 | 3 |
-| hall: unsupported void_spew | 3 |
-| soak: unsupported raw.reroll | 3 |
-| soak: unsupported raw.crucible | 2 |
-| hall: unsupported action.matchBurning | 1 |
-| soak: unsupported match_rule.element_pairs | 1 |
-| soak: unsupported mutator.n_back_anchor | 1 |
 
 ## Not ported yet (unsupported, by feature)
 
 | Feature | Actions |
 |---|---|
-| `match_rule.element_pairs` | 185 |
-| `depth` | 135 |
-| `raw.zone-flip` | 132 |
-| `match_rule.triples` | 80 |
-| `mutator.n_back_anchor` | 78 |
-| `raw.release` | 54 |
-| `action.reroll` | 48 |
-| `mutator.looking_glass` | 48 |
-| `raw.study-flurry` | 46 |
-| `action.zoneFlip` | 36 |
-| `relic_pool.on_peek.jewelers_loupe` | 34 |
-| `action.release` | 33 |
-| `mutator.magpie_thief` | 33 |
-| `action.matchOther` | 27 |
-| `store.buy_relic` | 26 |
-| `action.flurry` | 24 |
-| `action.buy` | 21 |
-| `raw.flip` | 18 |
-| `match_rule.element_pairs.rekey` | 16 |
-| `raw.zone-resolve` | 16 |
-| `camp.automatic_reward` | 15 |
-| `board.layers` | 14 |
-| `raw.crucible` | 14 |
-| `raw.reroll` | 14 |
-| `combo.cash_in` | 12 |
-| `relic.evolutions` | 12 |
-| `relic.gamblers_purse` | 12 |
-| `rules_version.113` | 12 |
-| `relic.interest_coin` | 11 |
-| `raw.storm-glass` | 10 |
-| `relic_pool.stasis_anchor` | 10 |
-| `action.bomb_face_up` | 9 |
-| `action.sweep-refused` | 9 |
-| `action.three` | 9 |
-| `endless.rent` | 9 |
-| `relic.blood_price` | 9 |
-| `relic.hot_streak` | 9 |
-| `rules_version.116` | 9 |
-| `raw.still-bell` | 8 |
-| `relic.frenzy_dial` | 7 |
 
 ## Differences (by action and field)
 

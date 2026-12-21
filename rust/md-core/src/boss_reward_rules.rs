@@ -9,6 +9,7 @@ use crate::state::{nni, nni_value, RunState};
 const BOSS_REWARD_RULES_FROM: f64 = 75.0;
 const BOSS_WILD_GOLD: f64 = 12.0;
 const BLUEPRINTS_RETIRED_FROM: f64 = 116.0;
+const BLUEPRINT_ORDER: [&str; 6] = ["lantern_of_recall", "misers_vault", "cartographers_thread", "keystone_heart", "unmasking_glass", "echo_chamber"];
 
 /// `isActBossFloor`.
 fn is_act_boss_floor(level: f64) -> bool {
@@ -30,7 +31,7 @@ pub fn offers_boss_doors(run: &RunState) -> bool {
     run.run_rules_version >= BOSS_REWARD_RULES_FROM && is_act_boss_level(next, run.run_rules_version)
 }
 
-/// `applyBossReward`. Err before rules 116 (blueprints), which md-core does not play.
+/// `applyBossReward`.
 pub fn apply_boss_reward(mut run: RunState, level: f64, severity: Option<&str>) -> Result<RunState, String> {
     if run.run_rules_version < BOSS_REWARD_RULES_FROM || !is_act_boss_level(level, run.run_rules_version) {
         return Ok(run);
@@ -41,7 +42,15 @@ pub fn apply_boss_reward(mut run: RunState, level: f64, severity: Option<&str>) 
         return Ok(run);
     }
     if severity == "raging" && nni(run.run_rules_version) < BLUEPRINTS_RETIRED_FROM {
-        return Err("boss_reward.blueprint".into());
+        // The next blueprint not held (`BLUEPRINT_ORDER`); with every one held, raging pays the wild gold.
+        let held: Vec<String> = crate::state::string_array(run.get("blueprints")).into_iter().filter(|id| BLUEPRINT_ORDER.contains(&id.as_str())).collect();
+        if let Some(next) = BLUEPRINT_ORDER.iter().find(|id| !held.iter().any(|h| h == *id)) {
+            let mut blueprints = held.clone();
+            blueprints.push(next.to_string());
+            run.set("blueprints", json!(blueprints));
+            run.set("lastBossReward", json!({ "kind": "blueprint", "blueprint": next }));
+            return Ok(run);
+        }
     }
     let gold = nni_value(run.get("gold")) + BOSS_WILD_GOLD;
     run.set("gold", json!(gold));

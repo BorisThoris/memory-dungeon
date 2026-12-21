@@ -43,9 +43,6 @@ const LEARNED_RULE_TABLE: [&str; 3] = ["masked_suit", "wandering_suit", "sleepin
 const MATCH_RULES_FROM: f64 = 94.0;
 const RULE_FLOORS_GROW_FROM: f64 = 98.0;
 const MATCH_RULE_GATE_FLOORS: [f64; 2] = [4.0, 5.0];
-const SNOWBALL_RELICS_FROM: f64 = 100.0;
-/// `AUTOMATIC_CAMP_RULES_VERSION` (`automatic-camp-rules.ts`).
-const AUTOMATIC_CAMP_RULES_VERSION: f64 = 61.0;
 
 fn pair_count(board: &Board) -> f64 {
     board.rest.get("pairCount").and_then(Value::as_f64).unwrap_or(0.0)
@@ -164,7 +161,7 @@ fn deal_odd_cards(mut board: Board, run_seed: f64, rules: f64) -> Result<Board, 
 
 /// `pickLearnedRule(run, level)` at Depth 0.
 fn pick_learned_rule(run: &RunState, level: f64) -> Value {
-    if run.run_rules_version < LEARNED_RULES_FROM || descent_floor_for(level, run.run_rules_version) < LEARNED_RULES_FIRST_FLOOR {
+    if run.run_rules_version < LEARNED_RULES_FROM || descent_floor_for(level, run.run_rules_version) < if crate::common::depth_has(run, "learned_early") { 25.0 } else { LEARNED_RULES_FIRST_FLOOR } {
         return Value::Null;
     }
     let stacks = run.get("elementResonance").cloned().unwrap_or(Value::Null);
@@ -259,26 +256,19 @@ pub fn advance_to_next_level(run: &RunState) -> Result<RunState, String> {
     if run.get("descentPace").and_then(Value::as_str) == Some("fast") {
         return unsupported("descent.fast_pace");
     }
-    if nni_value(run.get("depth")) > 0.0 {
-        return unsupported("depth.descend");
-    }
     // The relics a descend reads: the bank's cap (Deep Pockets, the Miser's Purse; the Glass Crown only before
     // rules 110), the study (Long Look before rules 110), the Gambler's Purse's held lives and the pool's
     // floor-start hook, which only the Spyglass has (`relic-pool-board.ts`).
-    if rules < 110.0 && !run.relics.is_empty() {
-        return unsupported("relic.before_rework.descend");
+    // Before rules 110 the Glass Crown takes a life off the bank's cap (`snowballBankCapDelta`), which the cap here does not.
+    if rules < 110.0 && run.has_relic("glass_crown") {
+        return unsupported("relic.glass_crown.before_rework");
     }
     if run.has_relic("spyglass") {
         return unsupported("relic_pool.on_floor_start.spyglass");
     }
-    if string_array(run.get("evolutions")).iter().any(|e| e == "unmasking_glass") {
-        return unsupported("relic_evolution.unmasking_glass");
-    }
-    // Before rules 100 the camp buys for the player on a stop floor (`automaticCampReward`, from rules 61); off a stop
-    // floor, and before rules 61, it leaves the run as it is.
-    if rules < SNOWBALL_RELICS_FROM && rules >= AUTOMATIC_CAMP_RULES_VERSION && crate::run_store_rules::is_store_stop_floor(cleared.level) {
-        return unsupported("camp.automatic_reward");
-    }
+    // Before rules 100 the camp buys for the player on a stop floor (`automaticCampReward`, from rules 61): the next
+    // floor's run carries the purchase; the board is built from the run as it was.
+    let camp_run = crate::automatic_camp_rules::automatic_camp_reward(run)?;
     let next_level = nni(cleared.level).max(1.0) + 1.0;
     let game_mode = run.get("gameMode").and_then(Value::as_str).unwrap_or("").to_string();
     let wild_menu_run = run.get("wildMenuRun") == Some(&Value::Bool(true));
@@ -321,7 +311,7 @@ pub fn advance_to_next_level(run: &RunState) -> Result<RunState, String> {
     let learned_rule = pick_learned_rule(run, entered.level);
     let cf = content_floor(&entered);
     let pairs = pair_count(&entered);
-    let wanderers = if rules < WANDERER_RULES_FROM || pairs < WANDERER_MIN_PAIRS {
+    let wanderers: f64 = if rules < WANDERER_RULES_FROM || pairs < WANDERER_MIN_PAIRS {
         0.0
     } else if cf >= 25.0 {
         3.0
@@ -330,7 +320,15 @@ pub fn advance_to_next_level(run: &RunState) -> Result<RunState, String> {
     } else {
         0.0
     };
-    let masks = if rules < MASK_RULES_FROM || pairs < MASK_MIN_PAIRS {
+    // Depth 7 and 19 (`depth-rules.ts`): two Wanderers from floor 7, three wherever there are any.
+    let depth_has = |id: &str| crate::common::depth_has(run, id);
+    let wanderers: f64 = if rules < WANDERER_RULES_FROM || pairs < WANDERER_MIN_PAIRS {
+        wanderers
+    } else {
+        let early = if depth_has("wanderers_early") && cf >= 7.0 { wanderers.max(2.0) } else { wanderers };
+        if early > 0.0 && depth_has("wanderers_three") { early.max(3.0) } else { early }
+    };
+    let masks: f64 = if rules < MASK_RULES_FROM || pairs < MASK_MIN_PAIRS {
         0.0
     } else if cf >= 33.0 {
         3.0
@@ -339,15 +337,32 @@ pub fn advance_to_next_level(run: &RunState) -> Result<RunState, String> {
     } else {
         0.0
     };
-    if rules >= SLEEPER_RULES_FROM && pairs >= SLEEPER_MIN_PAIRS && cf >= SLEEPER_FROM_FLOOR {
-        return unsupported("dealer.sleepers");
-    }
-    // The Dread's purchase (`dread-composition-rules.ts`): a floor that deals Sleepers is refused above, so their count
-    // is 0 here.
+    // Depth 11 and 17: two masks from floor 13, three wherever there are any.
+    let masks: f64 = if rules < MASK_RULES_FROM || pairs < MASK_MIN_PAIRS {
+        masks
+    } else {
+        let wanted = if masks > 0.0 { masks } else if depth_has("masks_early") && cf >= 13.0 { 2.0 } else { 0.0 };
+        if wanted > 0.0 && depth_has("masks_three") { wanted.max(3.0) } else { wanted }
+    };
+    // Depth 12: Sleepers from floor 25.
+    // `sleeperCountFor`: two from floor 41, three from 51; Depth 16 makes it three wherever there are any.
+    let sleepers: f64 = if rules < SLEEPER_RULES_FROM || pairs < SLEEPER_MIN_PAIRS {
+        0.0
+    } else {
+        let wanted: f64 = if cf >= 51.0 {
+            3.0
+        } else if cf >= SLEEPER_FROM_FLOOR || (depth_has("sleepers_early") && cf >= 25.0) {
+            2.0
+        } else {
+            0.0
+        };
+        if wanted > 0.0 && depth_has("sleepers_three") { wanted.max(3.0) } else { wanted }
+    };
+    // The Dread's purchase (`dread-composition-rules.ts`).
     let dread_bought = if rules >= DREAD_COMPOSITION_FROM {
         let field = |key: &str| realm_fields.iter().find(|(k, _)| *k == key).map(|(_, v)| v.clone()).or_else(|| run.get(key).cloned());
         let dread = dread_at(entered.level, nni_value(field("dreadRagingFloors").as_ref()), nni_value(field("dreadWildFloors").as_ref()));
-        dread_purchase(dread, (0.0, masks, wanderers))?
+        dread_purchase(dread, (sleepers, masks, wanderers))?
     } else {
         (0.0, 0.0, 0.0)
     };
@@ -366,9 +381,23 @@ pub fn advance_to_next_level(run: &RunState) -> Result<RunState, String> {
     } else {
         odd
     };
-    if rules >= SLEEPER_RULES_FROM && gate_omen_count("sleeper", cf, pairs, &omens, 0.0, SLEEPER_MIN_PAIRS) > 0.0 {
-        return unsupported("dealer.sleeper_omen");
-    }
+    let sleep_omen = if rules >= SLEEPER_RULES_FROM { gate_omen_count("sleeper", cf, pairs, &omens, sleepers, SLEEPER_MIN_PAIRS) } else { 0.0 };
+    let odd = if sleepers > 0.0 || sleep_omen > 0.0 {
+        let prefer = crate::learned_rule_rules::learned_suit(&learned_rule, "sleeping_suit");
+        crate::sleeper_rules::deal_sleepers(odd, seed, rules, sleepers + sleep_omen + dread_bought.0, prefer.as_deref())
+    } else {
+        odd
+    };
+    // The Unmasking Glass drops every mask as the floor is dealt.
+    let odd = if crate::common::has_evolution(run, "unmasking_glass") && odd.tiles.iter().any(|t| t.rest.get("mask").is_some_and(|v| !v.is_null())) {
+        let mut unmasked = odd;
+        for tile in unmasked.tiles.iter_mut() {
+            tile.rest.shift_remove("mask");
+        }
+        unmasked
+    } else {
+        odd
+    };
     let odd = crate::board_layers_rules::deal_layers(odd, seed, rules)?;
     let rule = match_rule_for(seed, rules, odd.level, odd.str("floorTag"), descent_length_for(rules))?;
     let recipe_kept = if rules >= crate::match_rule_rules::THREES_KEEP_RECIPES_FROM {
@@ -377,13 +406,13 @@ pub fn advance_to_next_level(run: &RunState) -> Result<RunState, String> {
         Vec::new()
     };
     let next_board = crate::match_rule_rules::deal_match_rule(odd, rule, seed, &recipe_kept)?;
-    let mut memorize_run = run.clone();
+    let mut memorize_run = camp_run.clone();
     memorize_run.active_mutators = active_mutators.clone();
     memorize_run.board = Some(next_board.clone());
     let memorize_ms = get_memorize_duration_for_run(&memorize_run, next_board.level);
 
     let fresh_recipe = rules >= 64.0 && matches!(featured.as_deref(), Some("amplified_reaction" | "calm_reaction"));
-    let mut transition = run.clone();
+    let mut transition = camp_run;
     for (key, value) in realm_fields {
         transition.set(key, value);
     }

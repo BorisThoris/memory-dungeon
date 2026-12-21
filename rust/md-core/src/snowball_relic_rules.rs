@@ -166,3 +166,40 @@ pub fn count_element_match(run: &RunState, suit: Option<&str>) -> Option<Value> 
     counts.insert(suit.to_string(), json!(n));
     Some(Value::Object(counts))
 }
+
+/// `FUSION_PRICE`.
+const FUSION_PRICE: f64 = 20.0;
+const FUSIONS_FROM: f64 = 102.0;
+
+/// `fusionRetired`: Twin Hearts and the Gilded Heart go at rules 109, the Storm Crown at 110, the Compound Coin at 111.
+fn fusion_retired(rules: f64, id: &str) -> bool {
+    (rules >= 109.0 && matches!(id, "twin_hearts" | "gilded_heart")) || (rules >= 110.0 && id == "storm_crown") || (rules >= 111.0 && id == "compound_coin")
+}
+
+/// `availableFusions`'s test for one fusion: both parts held, not yet fused, not retired.
+fn fusion_ready(run: &RunState, id: &str) -> bool {
+    let hearts = ["cinder_heart", "tide_heart", "moss_heart", "bone_heart"].iter().filter(|h| run.has_relic(h)).count();
+    let ready = match id {
+        "twin_hearts" => hearts >= 2,
+        "gilded_heart" => hearts >= 1 && run.has_relic("minted_halo"),
+        "storm_crown" => run.has_relic("glass_crown") && run.has_relic("frenzy_dial"),
+        "compound_coin" => run.has_relic("interest_coin") && run.has_relic("minted_halo"),
+        _ => return false,
+    };
+    let fused = crate::state::string_array(run.get("fusions"));
+    run.run_rules_version >= FUSIONS_FROM && ready && !fused.iter().any(|f| f == id) && !fusion_retired(run.run_rules_version, id)
+}
+
+/// `applyFusion`: the fusion bought for its price, or None when it is not on offer or not affordable.
+pub fn apply_fusion(run: &RunState, id: &str) -> Option<RunState> {
+    let gold = run.nni("gold");
+    if !fusion_ready(run, id) || gold < FUSION_PRICE {
+        return None;
+    }
+    let mut next = run.clone();
+    next.set("gold", json!(gold - FUSION_PRICE));
+    let mut fused = crate::state::string_array(run.get("fusions"));
+    fused.push(id.to_string());
+    next.set("fusions", fused.into());
+    Some(next)
+}

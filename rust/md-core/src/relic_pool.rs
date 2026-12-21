@@ -190,6 +190,22 @@ fn note_turned_harvest(run: &mut RunState, id: &str, tile_id: &str) {
     with_floor_scratch(run, id, scratch);
 }
 
+/// `onPoolPeek`: the live relics answer a peek; only the Jeweler's Loupe does (`relic-pool-workshop.ts`), showing the
+/// peeked card's partners, twice a floor.
+pub fn on_pool_peek(before: &RunState, run: &mut RunState, tile_id: &str) {
+    for id in live(before) {
+        if id != "jewelers_loupe" || uses_this_floor(run, id) >= 2.0 {
+            continue;
+        }
+        let Some(peeked) = run.board.as_ref().and_then(|b| b.tile(tile_id)).filter(|t| real_card(t)).cloned() else { continue };
+        let board = run.board.as_ref().unwrap();
+        let paired: Vec<String> = board.tiles.iter().filter(|o| o.id != peeked.id && o.pair_key == peeked.pair_key && showable(o)).map(|o| o.id.clone()).collect();
+        if light_cards(run, id, &paired, "reveal") {
+            count_use(run, id);
+        }
+    }
+}
+
 /// `onPoolFlip`: the live relics answer a card the player turned. `before` is the run before the flip.
 pub fn on_pool_flip(before: &RunState, run: &mut RunState, tile_id: &str) -> Result<(), String> {
     for id in live(before) {
@@ -210,6 +226,10 @@ pub fn on_pool_flip(before: &RunState, run: &mut RunState, tile_id: &str) -> Res
                 }
             }
             "compass_needle" => {
+                // Rules 118: it stands aside on the turns a Zone's close replays.
+                if replaying(run) && run.run_rules_version >= 118.0 {
+                    continue;
+                }
                 if in_study(before) || !first_card_of_turn(run, tile_id) {
                     continue;
                 }
@@ -228,7 +248,7 @@ pub fn on_pool_flip(before: &RunState, run: &mut RunState, tile_id: &str) -> Res
                 light_cards(run, "compass_needle", &partners, "reveal");
             }
             "lodestone" => {
-                if in_study(before) || floor_scratch(run, "lodestone").get("armed") != Some(&Value::Bool(true)) {
+                if in_study(before) || replaying(run) || floor_scratch(run, "lodestone").get("armed") != Some(&Value::Bool(true)) {
                     continue;
                 }
                 if !first_card_of_turn(run, tile_id) {
@@ -244,7 +264,7 @@ pub fn on_pool_flip(before: &RunState, run: &mut RunState, tile_id: &str) -> Res
                 count_use(run, "lodestone");
             }
             "pendulum" => {
-                if in_study(before) {
+                if in_study(before) || replaying(run) {
                     continue;
                 }
                 let Some(turned) = turned_tile(run, tile_id).cloned() else { continue };
@@ -495,6 +515,11 @@ fn relic_take(run: &RunState, id: &str, key: &str) -> Result<RunState, String> {
     record_trigger(&mut taken, trigger_map(id, "pop", 1.0, Some(&ids)), None);
     count_use(&mut taken, id);
     Ok(taken)
+}
+
+/// A turn a Zone's close replays (`zoneReplaying`).
+fn replaying(run: &RunState) -> bool {
+    run.get("zoneReplaying") == Some(&Value::Bool(true))
 }
 
 fn player_match(before: &RunState, run: &RunState, ctx: &PoolMatch) -> bool {

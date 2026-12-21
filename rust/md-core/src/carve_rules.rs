@@ -13,6 +13,11 @@ use crate::state::RunState;
 
 pub const CARVE_FROM: f64 = 79.0;
 pub const CARVE_LINKS: f64 = 2.0;
+
+/// `carveLinksFor`: Depth 14 (`depth-rules.ts`) prices a carve at three.
+pub fn carve_links_for(run: &RunState) -> f64 {
+    if crate::common::depth_has(run, "carve_three") { 3.0 } else { CARVE_LINKS }
+}
 pub const CARVE_BURST_EXTRA_PAIRS: f64 = 1.0;
 pub const CARVE_DIRECTIONS: [&str; 4] = ["up", "right", "down", "left"];
 
@@ -62,14 +67,11 @@ pub fn can_carve(run: &RunState) -> bool {
         && run.board.as_ref().is_some_and(|b| b.flipped_tile_ids.is_empty())
         && carve_unlocked(run)
         && live_carve(run).is_none()
-        && crate::state::nni(run.nni("holdLinks")) >= CARVE_LINKS
+        && crate::state::nni(run.nni("holdLinks")) >= carve_links_for(run)
 }
 
 /// `carve`: two links spent, the direction on the board until a pop uses it. Depth (three links) is refused.
 pub fn carve(run: &RunState, direction: &str) -> Result<RunState, String> {
-    if run.nni("depth") > 0.0 {
-        return Err("depth".into());
-    }
     if !can_carve(run) || !CARVE_DIRECTIONS.contains(&direction) {
         return Ok(run.clone());
     }
@@ -77,7 +79,7 @@ pub fn carve(run: &RunState, direction: &str) -> Result<RunState, String> {
     let links = crate::state::nni(run.nni("holdLinks"));
     let carves = run.nni("carvesThisFloor");
     next.set("carveDirection", json!(direction));
-    next.set("holdLinks", json!(links - CARVE_LINKS));
+    next.set("holdLinks", json!(links - carve_links_for(run)));
     next.set("carvesThisFloor", json!(carves + 1.0));
     Ok(next)
 }

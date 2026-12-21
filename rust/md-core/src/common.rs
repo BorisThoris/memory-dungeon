@@ -113,9 +113,34 @@ pub fn uniq(items: impl IntoIterator<Item = String>) -> Vec<String> {
 }
 
 /// `depthHas(run, ...)`: any Depth rung. md-core plays Depth 0 only.
-pub fn check_no_depth(run: &RunState) -> Result<(), String> {
-    if run.nni("depth") > 0.0 {
-        return Err("depth".into());
-    }
+/// The Depths' rungs in order (`DEPTH_RUNGS`, `depth-rules.ts`): rung n is played from Depth n.
+pub const DEPTH_RUNGS: [&str; 20] = [
+    "short_study", "no_misses_sold", "two_to_open", "no_calm_door", "bank_cap_down", "dearer_store", "wanderers_early",
+    "keeper_fast", "cartographer_fast", "warden_fast", "masks_early", "sleepers_early", "hold_seven", "carve_three",
+    "no_shuffle_start", "sleepers_three", "masks_three", "learned_early", "wanderers_three", "warden_always",
+];
+
+/// `runDepth`.
+pub fn run_depth(run: &RunState) -> f64 {
+    (DEPTH_RUNGS.len() as f64).min(run.nni("depth"))
+}
+
+/// `depthHas`: whether the run's Depth reaches this rung.
+pub fn depth_has(run: &RunState, id: &str) -> bool {
+    depth_has_at(run_depth(run), id)
+}
+
+/// `depthHas({ depth }, id)`.
+pub fn depth_has_at(depth: f64, id: &str) -> bool {
+    DEPTH_RUNGS.iter().position(|r| *r == id).is_some_and(|i| (DEPTH_RUNGS.len() as f64).min(crate::state::nni(depth)) >= (i + 1) as f64)
+}
+
+/// Every rung of the Depths is played now; the run's creation (two to open, no shuffle) is the TS side's.
+pub fn check_no_depth(_run: &RunState) -> Result<(), String> {
     Ok(())
+}
+
+/// `hasEvolution` (`relic-evolution-rules.ts`).
+pub fn has_evolution(run: &RunState, id: &str) -> bool {
+    crate::state::string_array(run.get("evolutions")).iter().any(|e| e == id)
 }

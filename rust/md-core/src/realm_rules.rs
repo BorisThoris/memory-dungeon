@@ -292,3 +292,22 @@ pub fn roll_realm_doors(run_seed: f64, cleared_level: f64, ended_in: Option<&str
     }
     out
 }
+
+/// `chooseRealmDoor`: at a floor clear, the door at `index` names the next floor's realm (`nextRealm`), with its
+/// confluence when that is another realm. Anything else leaves the run as it is.
+pub fn choose_realm_door(run: &RunState, index: usize) -> RunState {
+    let door = run.get("realmDoors").and_then(Value::as_array).and_then(|doors| doors.get(index)).cloned();
+    let Some(door) = door.filter(|_| run.status == "levelComplete") else { return run.clone() };
+    if !is_realm_id(door.get("realmId")) || !is_severity(door.get("severity")) {
+        return run.clone();
+    }
+    let mut next = serde_json::Map::new();
+    next.insert("realmId".into(), door["realmId"].clone());
+    next.insert("severity".into(), door["severity"].clone());
+    if is_realm_id(door.get("confluence")) && door.get("confluence") != door.get("realmId") {
+        next.insert("confluence".into(), door["confluence"].clone());
+    }
+    let mut out = run.clone();
+    out.set("nextRealm", Value::Object(next));
+    out
+}

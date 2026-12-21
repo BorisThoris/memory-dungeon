@@ -29,9 +29,37 @@ pub fn set_aside_relic(run: &RunState, id: &str) -> Option<RunState> {
     Some(next)
 }
 
-/// `relicRarity` at rules 127, from the generated catalog. None for a relic it does not list.
-pub fn relic_rarity(id: &str) -> Option<&'static str> {
-    crate::stop_shelf_catalog::RELICS.iter().find(|(r, _, _)| *r == id).map(|(_, rarity, _)| *rarity)
+/// The stop shelf's tables at a rules version (113 to 127), from the generated catalog: the candidates off and on a
+/// streak and every shelf relic's listed price and step. None for rules the catalog does not hold.
+pub struct ShelfCatalog {
+    pub off: &'static [&'static str],
+    pub on: &'static [&'static str],
+    pub prices: &'static [(&'static str, f64, f64)],
+}
+
+pub fn shelf_catalog(rules: f64) -> Option<ShelfCatalog> {
+    use crate::stop_shelf_catalog as cat;
+    if rules == cat::CATALOG_RULES {
+        return Some(ShelfCatalog { off: cat::SHELF_CANDIDATES_OFF_STREAK, on: cat::SHELF_CANDIDATES_ON_STREAK, prices: cat::RELIC_PRICES });
+    }
+    cat::OLDER_CATALOGS.iter().find(|(r, ..)| *r == rules).map(|(_, off, on, _, prices)| ShelfCatalog { off, on, prices })
+}
+
+/// Every shelf relic's (id, listed price, step) at a rules version from 100 to 127, or before 55; None between.
+pub fn relic_prices(rules: f64) -> Option<&'static [(&'static str, f64, f64)]> {
+    if let Some(catalog) = shelf_catalog(rules) {
+        return Some(catalog.prices);
+    }
+    crate::stop_shelf_catalog::SEEDED_SHELVES.iter().find(|(r, ..)| *r == rules).map(|(.., prices)| *prices).or_else(|| crate::run_store_rules::old_relic_prices(rules))
+}
+
+/// `relicRarity` on the run's rules, from the generated catalog. None for a relic or rules it does not list.
+pub fn relic_rarity(id: &str, rules: f64) -> Option<&'static str> {
+    use crate::stop_shelf_catalog as cat;
+    if rules == cat::CATALOG_RULES {
+        return cat::RELICS.iter().find(|(r, _, _)| *r == id).map(|(_, rarity, _)| *rarity);
+    }
+    cat::OLDER_CATALOGS.iter().find(|(r, ..)| *r == rules).and_then(|(_, _, _, rarities, _)| rarities.iter().find(|(r, _)| *r == id).map(|(_, rarity)| *rarity))
 }
 
 fn works_with_tags(id: &str) -> &'static [&'static str] {
@@ -89,18 +117,21 @@ pub struct StopShelfRanked {
     pub ranks: Vec<(String, f64)>,
 }
 
-/// `drawStopShelfRanked` with no `avoid` (the opening shelf) and the default experiment (3 places, no unseen-first).
+/// `drawStopShelfRanked` with the default experiment (3 places, no unseen-first). `avoid`: the shelf just shown (a reroll),
+/// drawn from only when the rest of the pool runs out.
 pub fn draw_stop_shelf_ranked(
     rng: &mut impl FnMut() -> f64,
     candidates: &[String],
     held: &[String],
     act: &str,
     kept: &[String],
+    avoid: &[String],
     ranked: &[&str],
     kept_ranks: &[(String, f64)],
+    rules: f64,
 ) -> Result<StopShelfRanked, String> {
     const PLACES: usize = 3;
-    let rarity = |id: &str| relic_rarity(id).ok_or_else(|| format!("store.shelf_relic.{id}"));
+    let rarity = |id: &str| relic_rarity(id, rules).ok_or_else(|| format!("store.shelf_relic.{id}"));
     let is_ranked = |id: &str| ranked.contains(&id);
     let mut ranks: Vec<(String, f64)> = Vec::new();
     let set_rank = |ranks: &mut Vec<(String, f64)>, id: &str, rank: f64| match ranks.iter_mut().find(|(k, _)| k == id) {
@@ -114,10 +145,12 @@ pub fn draw_stop_shelf_ranked(
             set_rank(&mut ranks, id, rank);
         }
     }
-    let fresh: Vec<String> = candidates.iter().filter(|id| !held.contains(id) && !shelf.contains(id)).cloned().collect();
+    let fresh: Vec<String> = candidates.iter().filter(|id| !held.contains(id) && !shelf.contains(id) && !avoid.contains(id)).cloned().collect();
+    let stale: Vec<String> = candidates.iter().filter(|id| !held.contains(id) && !shelf.contains(id) && avoid.contains(id)).cloned().collect();
     let mut drawn: Vec<String> = Vec::new();
     while shelf.len() + drawn.len() < PLACES {
-        let pool: Vec<String> = fresh.iter().filter(|id| !drawn.contains(id)).cloned().collect();
+        let left: Vec<String> = fresh.iter().filter(|id| !drawn.contains(id)).cloned().collect();
+        let pool: Vec<String> = if left.is_empty() { stale.iter().filter(|id| !drawn.contains(id)).cloned().collect() } else { left };
         if pool.is_empty() {
             break;
         }
@@ -155,7 +188,7 @@ pub fn draw_stop_shelf_ranked(
         drawn.push(id);
     }
     if !held.is_empty() && !drawn.is_empty() && !shelf.iter().chain(drawn.iter()).any(|id| works_with_held(id, held)) {
-        let pairs: Vec<String> = fresh.iter().filter(|id| !drawn.contains(id) && works_with_held(id, held)).cloned().collect();
+        let pairs: Vec<String> = fresh.iter().chain(stale.iter()).filter(|id| !drawn.contains(id) && works_with_held(id, held)).cloned().collect();
         if !pairs.is_empty() {
             let last = drawn.len() - 1;
             let replaced = drawn[last].clone();
@@ -178,4 +211,11 @@ pub fn draw_stop_shelf_ranked(
 
 fn rank_of(rarity: &str) -> f64 {
     crate::rarity_rank_rules::rank_of_rarity(rarity)
+}
+
+/// The hall's `set-aside` step: the first relic on the shelf (`stopShelfRelics`) that can be set aside and is not held.
+pub fn hall_set_aside(run: &RunState) -> Option<RunState> {
+    let stock = run.get("storeStock").and_then(Value::as_array)?;
+    let id = stock.iter().filter_map(Value::as_str).find(|id| !is_supply(id) && *id != "gamblers_purse" && !run.has_relic(id))?;
+    set_aside_relic(run, id)
 }

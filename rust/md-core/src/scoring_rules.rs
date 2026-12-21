@@ -32,8 +32,17 @@ pub fn get_memorize_duration_for_run(run: &RunState, level: f64) -> f64 {
     if run.has_mutator("short_memorize") {
         ms = MEMORIZE_MIN_MS.max(ms - 350.0);
     }
+    // Depth 1 (`depth-rules.ts`): the study window a quarter shorter.
+    if crate::common::depth_has(run, "short_study") {
+        ms = MEMORIZE_MIN_MS.max(jsmath::round(ms * 0.75));
+    }
     if run.resolve_delay_multiplier.is_finite() && run.resolve_delay_multiplier > 1.0 {
         ms = (ms * 1.55).floor();
+    }
+    // Long Look: a second more per rank on every floor, through rules 109; from rules 110 it lights a miss's partners.
+    let long_look = crate::run_relic_rules::relic_rank(run, "long_look");
+    if long_look > 0.0 && run.run_rules_version < 110.0 {
+        ms += 1000.0 * long_look;
     }
     let smoke = SMOKE_MAX.min(nni(run.get("realmSmoke").and_then(serde_json::Value::as_f64).unwrap_or(0.0)));
     if smoke == 0.0 {

@@ -80,6 +80,14 @@ pub mod state;
 pub mod stop_choice_rules;
 pub mod stop_shelf_catalog;
 pub mod study;
+pub mod flurry_rules;
+pub mod combo_cash_in_rules;
+pub mod realm_charges;
+pub mod crucible_rules;
+pub mod trait_charge_rules;
+pub mod relic_evolution_rules;
+pub mod automatic_camp_rules;
+pub mod misers_purse_rules;
 pub mod tile_identity;
 pub mod tile_suit_rules;
 pub mod tile_symbol_catalog;
@@ -120,6 +128,7 @@ pub enum Action {
         tile_id: String,
     },
     Buy {
+        #[serde(alias = "item")]
         id: String,
     },
     /// The test hall's turn steps: every named card flipped (one already up is the turn's own), then resolved.
@@ -136,8 +145,62 @@ pub enum Action {
     /// The test hall's `missAny` step: the first two turnable cards of different pairs, turned and resolved.
     MissAny,
     /// The test hall's `hold`, `reprise` and `ignite` steps (the soak names them as `raw` labels).
+    /// The test hall's `three` steps (`match-rule-rules.ts`).
+    Three {
+        #[serde(default)]
+        miss: bool,
+    },
+    #[serde(rename = "three-out-of-order")]
+    ThreeOutOfOrder,
+    /// The stop's reroll (`rerollStopShelf`).
+    Reroll,
+    Crucible,
+    StillBell,
+    Sweep {
+        #[serde(rename = "trait")]
+        trait_kind: String,
+    },
+    #[serde(rename = "sweep-refused")]
+    SweepRefused {
+        #[serde(rename = "trait")]
+        trait_kind: String,
+    },
+    Inscribe {
+        #[serde(rename = "tileId")]
+        tile_id: String,
+        #[serde(rename = "trait")]
+        trait_kind: String,
+    },
+    #[serde(rename = "inscribe-refused")]
+    InscribeRefused {
+        #[serde(rename = "tileId")]
+        tile_id: String,
+        #[serde(rename = "trait")]
+        trait_kind: String,
+    },
+    StormGlass,
+    CashIn,
+    /// The hall's `flurry` step: two presses in the study.
+    Flurry {
+        a: String,
+        b: String,
+    },
+    /// The soak's study with Flurry grabs, by the cards it turned.
+    StudyFlurry {
+        presses: Vec<String>,
+    },
+    MatchAnchor,
+    MatchOther,
     Hold,
+    /// The test hall's `release` step (the soak's `raw` `release`).
+    Release,
     Reprise,
+    /// The Zone's flip (the soak's `zone-flip`, named by the recorder) and its resolve.
+    ZoneFlip {
+        #[serde(rename = "tileId")]
+        tile_id: String,
+    },
+    ZoneResolve,
     /// The test hall's `carve` step.
     Carve {
         direction: String,
@@ -151,6 +214,51 @@ pub enum Action {
     Turn {
         a: String,
         b: String,
+    },
+    Undo,
+    GoOn,
+    Swap {
+        a: String,
+        b: String,
+    },
+    RowShuffle {
+        row: usize,
+    },
+    Flash,
+    Greet,
+    TakePurse,
+    /// The hall's set-aside step: the first relic on the stop's shelf that can be set aside and is not held.
+    /// `chooseRealmDoor`: the door walked through at a floor clear, by its place.
+    Travel {
+        door: usize,
+    },
+    Fuse {
+        fusion: String,
+    },
+    #[serde(rename = "set-aside")]
+    SetAside,
+    /// The hall's buy-shelf-relic step: the first relic on the shelf that can be bought, one that grows first.
+    #[serde(rename = "buy-shelf-relic")]
+    BuyShelfRelic,
+    Sell {
+        relic: String,
+    },
+    Wild {
+        #[serde(rename = "tileId")]
+        tile_id: String,
+    },
+    MatchBurning,
+    Evolve {
+        recipe: String,
+    },
+    Meteor {
+        #[serde(rename = "tileId")]
+        tile_id: String,
+    },
+    Gambit {
+        a: String,
+        b: String,
+        third: String,
     },
     /// A soak action the recorder could not name by a command (`label` is the soak's own).
     Raw {
@@ -183,7 +291,7 @@ impl From<String> for Refusal {
 /// to (the owner's call, 2026-12-20: port the old rules, leave the rooms). A version joins once the parity corpus plays
 /// at least one of its actions through md-core and none differs (`PARITY_ANY_RULES=1` measures one outside the list).
 /// The corpus proves the branches its rooms reach; an old branch no room reaches stays unchecked.
-pub const SUPPORTED_RULES: &[u32] = &[51, 66, 84, 92, 103, 106, 107, 109, 110, 111, 112, 114, 115, 117, 118, 119, 120, 123, 124, 126, 127];
+pub const SUPPORTED_RULES: &[u32] = &[51, 54, 66, 84, 92, 99, 100, 102, 103, 106, 107, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 122, 123, 124, 126, 127];
 
 /// Plays one action on the run.
 pub fn apply(run: &RunState, action: &Action) -> Step {
@@ -205,21 +313,118 @@ pub fn apply_any_rules(run: &RunState, action: &Action) -> Step {
         Action::MissAny => resolve::play_miss_any_step(run),
         Action::Pin { tile_id } => powers::toggle_pinned_tile(run, tile_id),
         Action::Carve { direction } => Ok(carve_rules::carve(run, direction)?),
+        Action::ZoneFlip { tile_id } => Ok(zone_rules::zone_flip_tile(run, tile_id)?),
+        Action::ZoneResolve => Ok(zone_rules::resolve_zone(run)?),
+        Action::Release => Ok(hold_rules::release_hold(run)?.unwrap_or_else(|| run.clone())),
+        Action::Three { miss } => resolve::play_three_step(run, *miss),
+        Action::ThreeOutOfOrder => resolve::play_three_out_of_order_step(run),
+        Action::MatchAnchor => resolve::play_match_anchor_step(run),
+        Action::MatchOther => resolve::play_match_other_step(run),
+        Action::Flurry { a, b } => flurry_rules::flurry_step(run, a, b),
+        Action::StudyFlurry { presses } => flurry_rules::study_with_presses(run, presses),
+        Action::Sweep { trait_kind } => {
+            let swept = trait_charge_rules::apply_sweep(run, trait_kind)?;
+            if swept == *run { Err(Refusal::Unsupported("hall.turn_refused".into())) } else { Ok(swept) }
+        }
+        Action::SweepRefused { trait_kind } => {
+            if trait_charge_rules::sweep_blocked(run, trait_kind) { Ok(run.clone()) } else { Err(Refusal::Unsupported("hall.turn_refused".into())) }
+        }
+        Action::Inscribe { tile_id, trait_kind } => {
+            let inscribed = trait_charge_rules::apply_inscribe(run, tile_id, trait_kind);
+            if inscribed == *run { Err(Refusal::Unsupported("hall.turn_refused".into())) } else { Ok(inscribed) }
+        }
+        Action::InscribeRefused { tile_id, trait_kind } => {
+            if trait_charge_rules::inscribe_blocked(run, tile_id, trait_kind) { Ok(run.clone()) } else { Err(Refusal::Unsupported("hall.turn_refused".into())) }
+        }
+        Action::StillBell => realm_charges::apply_still_bell(run).ok_or_else(|| Refusal::Unsupported("hall.turn_refused".into())),
+        Action::StormGlass => realm_charges::apply_storm_glass(run).ok_or_else(|| Refusal::Unsupported("hall.turn_refused".into())),
+        Action::CashIn => Ok(combo_cash_in_rules::cash_in_combo(run)),
+        Action::Crucible => crucible_rules::crucible_step(run),
+        Action::Reroll => Ok(run_store_rules::reroll_stop_shelf(run)?.unwrap_or_else(|| run.clone())),
         Action::Hold => Ok(hold_rules::start_hold(run)?),
         Action::Reprise => Ok(reprise_rules::reprise(run)?),
         Action::Ignite => Ok(zone_rules::ignite_zone(run)?),
+        Action::Evolve { recipe } => relic_evolution_rules::apply_evolution(run, recipe).ok_or_else(|| Refusal::Unsupported("hall.turn_refused".into())),
+        // The hall plays these as the game does: a refused one hands the run back unchanged.
+        Action::Swap { a, b } => powers::apply_tile_swap(run, a, b),
+        Action::RowShuffle { row } => powers::apply_region_shuffle(run, *row),
+        Action::Greet => {
+            let greeted = powers::greet_floor_curio(run);
+            if greeted == *run { Err(Refusal::Unsupported("hall.turn_refused".into())) } else { Ok(greeted) }
+        }
+        Action::Flash => Ok(powers::apply_flash_pair(run)),
+        Action::GoOn => {
+            if run.status == "resolving" && run.board.as_ref().is_some_and(|b| b.flipped_tile_ids.len() == 2) {
+                resolve::resolve_board_turn(run)
+            } else {
+                Err(Refusal::Unsupported("hall.turn_refused".into()))
+            }
+        }
+        Action::TakePurse => misers_purse_rules::take_misers_purse(run, None).ok_or_else(|| Refusal::Unsupported("hall.turn_refused".into())),
+        Action::Travel { door } => Ok(realm_rules::choose_realm_door(run, *door)),
+        Action::Fuse { fusion } => snowball_relic_rules::apply_fusion(run, fusion).ok_or_else(|| Refusal::Unsupported("hall.turn_refused".into())),
+        Action::SetAside => stop_choice_rules::hall_set_aside(run).ok_or_else(|| Refusal::Unsupported("hall.turn_refused".into())),
+        Action::BuyShelfRelic => run_store_rules::buy_shelf_relic(run)
+            .map_err(Refusal::Unsupported)?
+            .ok_or_else(|| Refusal::Unsupported("hall.turn_refused".into())),
+        Action::Sell { relic } => misers_purse_rules::sell_relic(run, relic).ok_or_else(|| Refusal::Unsupported("hall.turn_refused".into())),
+        Action::Wild { tile_id } => {
+            let joker = run.board.as_ref().and_then(|b| b.tiles.iter().find(|t| t.pair_key == common::WILD_PAIR_KEY && t.state == "hidden")).map(|t| t.id.clone());
+            match joker {
+                Some(joker) => resolve::play_whole_turn(run, &[joker, tile_id.clone()]),
+                None => Err(Refusal::Unsupported("hall.turn_refused".into())),
+            }
+        }
+        Action::MatchBurning => {
+            let tiles = run.board.as_ref().map(|b| b.tiles.clone()).unwrap_or_default();
+            let free = |t: &state::Tile| t.state == "hidden" && !resolve::is_tile_flip_blocked(t);
+            let burning = tiles.iter().find(|t| {
+                free(t) && t.rest.get("fuse").is_some_and(|v| !v.is_null()) && tiles.iter().any(|p| p.id != t.id && p.pair_key == t.pair_key && free(p))
+            });
+            match burning {
+                Some(t) => resolve::play_match_step(run, &t.pair_key.clone()),
+                None => Err(Refusal::Unsupported("hall.turn_refused".into())),
+            }
+        }
+        Action::Undo => {
+            let undone = powers::cancel_resolving_with_undo(run);
+            if undone == *run { Err(Refusal::Unsupported("hall.turn_refused".into())) } else { Ok(undone) }
+        }
+        Action::Meteor { tile_id } => {
+            let struck = powers::call_meteor(run, tile_id)?;
+            if struck == *run { Err(Refusal::Unsupported("hall.turn_refused".into())) } else { Ok(struck) }
+        }
+        Action::Gambit { a, b, third } => resolve::play_whole_turn(run, &[a.clone(), b.clone(), third.clone()]),
         Action::Miss { a, b } | Action::Turn { a, b } => resolve::play_whole_turn(run, &[a.clone(), b.clone()]),
         // The soak's descend and the hall's advance are both `advanceToNextLevel`.
         Action::Descend | Action::Advance => Ok(next_floor_transition_rules::advance_to_next_level(run)?),
         Action::Shuffle => powers::apply_shuffle(run),
         Action::Bomb { tile_id: Some(tile_id) } => powers::apply_bomb(run, tile_id),
-        Action::Bomb { tile_id: None } => Err(Refusal::Unsupported("action.bomb_face_up".into())),
+        // The hall's bomb names no card: it is aimed at the one face up (`bombTargetTileId`).
+        Action::Bomb { tile_id: None } => match powers::bomb_target_tile_id(run) {
+            Some(target) => powers::apply_bomb(run, &target),
+            None => Err(Refusal::Unsupported("hall.turn_refused".into())),
+        },
         Action::Peek { tile_id } => powers::apply_peek(run, tile_id),
         Action::Buy { id } => Ok(run_store_rules::buy_store_item(run, id)?.unwrap_or_else(|| run.clone())),
         Action::Raw { label } => match label.split_once(':').unwrap_or((label.as_str(), "")) {
             ("hold", "") => Ok(hold_rules::start_hold(run)?),
+            ("release", "") => Ok(hold_rules::release_hold(run)?.unwrap_or_else(|| run.clone())),
             ("reprise", "") => Ok(reprise_rules::reprise(run)?),
             ("ignite", "") => Ok(zone_rules::ignite_zone(run)?),
+            ("storm-glass", "") => Ok(realm_charges::apply_storm_glass(run).unwrap_or_else(|| run.clone())),
+            ("still-bell", "") => Ok(realm_charges::apply_still_bell(run).unwrap_or_else(|| run.clone())),
+            ("sweep", trait_kind) => trait_charge_rules::apply_sweep(run, trait_kind),
+            ("inscribe", arg) => match arg.rsplit_once(':') {
+                Some((tile_id, trait_kind)) => Ok(trait_charge_rules::apply_inscribe(run, tile_id, trait_kind)),
+                None => Err(Refusal::Unsupported("raw.inscribe".into())),
+            },
+            ("evolve", id) => Ok(relic_evolution_rules::apply_evolution(run, id).unwrap_or_else(|| run.clone())),
+            ("take-purse", "") => Ok(misers_purse_rules::soak_take_misers_purse(run).unwrap_or_else(|| run.clone())),
+            ("sell", id) => Ok(misers_purse_rules::sell_relic(run, id).unwrap_or_else(|| run.clone())),
+            ("crucible", "") => crucible_rules::crucible_step(run),
+            ("cash in", "") => Ok(combo_cash_in_rules::cash_in_combo(run)),
+            ("reroll", "") => Ok(run_store_rules::reroll_stop_shelf(run)?.unwrap_or_else(|| run.clone())),
             ("setaside", id) => Ok(stop_choice_rules::set_aside_relic(run, id).unwrap_or_else(|| run.clone())),
             (head, _) => Err(Refusal::Unsupported(format!("raw.{head}"))),
         },

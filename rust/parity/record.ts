@@ -16,6 +16,7 @@ import { gzipSync } from 'node:zlib';
 import { type RunState } from '../../src/shared/contracts';
 import { SOAK_PLAYERS, soakRun } from '../../src/shared/run-soak';
 import { playTestHallStep, testHallWalks, type TestHallStep } from '../../src/shared/test-hall-rooms';
+import { chooseRealmDoor } from '../../src/shared/realm-rules';
 
 type Json = null | boolean | number | string | Json[] | { [key: string]: Json };
 type State = Record<string, Json>;
@@ -49,14 +50,20 @@ const soakAction = (label: string, before: RunState, after: RunState): Action =>
     switch (head) {
         case 'study':
             // The soak's study may grab pairs in the Flurry first (`studyWithFlurry`): only a plain study is a plain action.
-            return JSON.stringify(before.board) === JSON.stringify(after.board) && before.flipHistory.length === after.flipHistory.length ? { do: 'study' } : { do: 'raw', label: 'study-flurry' };
+            return JSON.stringify(before.board) === JSON.stringify(after.board) && before.flipHistory.length === after.flipHistory.length ? { do: 'study' } : { do: 'studyFlurry', presses: after.flipHistory.slice(before.flipHistory.length) };
         case 'resolve':
         case 'descend':
         case 'shuffle':
             return { do: head };
         case 'flip': {
             const added = flipped(after).filter((id) => !flipped(before).includes(id));
-            return added.length === 1 ? { do: 'flip', tileId: added[0]! } : { do: 'raw', label };
+            // A flip that resolves at once (a three's third, a match turned at once) leaves no card face up: the history names it.
+            const turned = after.flipHistory.length === before.flipHistory.length + 1 ? after.flipHistory[before.flipHistory.length] : undefined;
+            if (added.length === 1) return { do: 'flip', tileId: added[0]! };
+            if (turned) return { do: 'flip', tileId: turned };
+            // A flip the rules refused (the soak names no card) left the run as it was: md-core is asked to flip no
+            // card, and must leave the run as it was too.
+            return JSON.stringify(after) === JSON.stringify(before) ? { do: 'flip', tileId: '' } : { do: 'raw', label };
         }
         case 'bomb':
             return flipped(before).length === 1 ? { do: 'bomb', tileId: flipped(before)[0]! } : { do: 'raw', label };
@@ -64,8 +71,23 @@ const soakAction = (label: string, before: RunState, after: RunState): Action =>
             const added = after.peekRevealedTileIds.filter((id) => !before.peekRevealedTileIds.includes(id));
             return added.length > 0 ? { do: 'peek', tileId: added[0]! } : { do: 'raw', label };
         }
+        case 'travel': {
+            // The soak names no door: the one walked through is the first that leads where the run now heads.
+            const next = (after as { nextRealm?: { realmId: string; severity: string } }).nextRealm;
+            const doors = ((before as { realmDoors?: { realmId: string; severity: string }[] }).realmDoors ?? []);
+            const door = next ? doors.findIndex((_, index) => JSON.stringify(chooseRealmDoor(before, index).nextRealm) === JSON.stringify(next)) : -1;
+            return door >= 0 ? { do: 'travel', door } : { do: 'raw', label };
+        }
         case 'buy':
             return { do: 'buy', id: rest.join(':') };
+        case 'zone-flip': {
+            // The Zone's flip names no card: it is the first card the flip history gained (the last one resolves the Zone,
+            // whose replay turns the cards again after it).
+            const tileId = after.flipHistory[before.flipHistory.length];
+            return tileId ? { do: 'zoneFlip', tileId } : { do: 'raw', label };
+        }
+        case 'zone-resolve':
+            return { do: 'zoneResolve' };
         default:
             return { do: 'raw', label };
     }

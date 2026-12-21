@@ -1502,3 +1502,80 @@ pub fn apply_realm_turn_to_run(run: &RunState, result: &RealmTurnResult, target:
         target.set(&k, v);
     }
 }
+
+/// How many seeded strikes a called storm gets to find something to land on (`CALLED_WEATHER_ATTEMPTS`).
+const CALLED_WEATHER_ATTEMPTS: usize = 4;
+/// Weathers that move cards: the ones whose cards a called storm lights (`MOVING_WEATHER`).
+const MOVING_WEATHER: [&str; 4] = ["blizzard", "current", "springtide", "lightning"];
+
+/// `CalledWeather`: the board after the storm, its event, and the cards it lit.
+pub struct CalledWeather {
+    pub board: Board,
+    pub event: Value,
+    pub lit_tile_ids: Vec<String>,
+}
+
+/// `callRealmWeather`: the realm's weather, called now (the Storm Glass, the Still Bell's answer), on top of its own clock,
+/// with the holds reconciled after it. None off a realm floor, or when the weather found nothing to touch.
+pub fn call_realm_weather(run: &RunState, salt: &str, peak: bool, light_moved: bool) -> Option<CalledWeather> {
+    let realm_id = run_realm_id(run)?;
+    let board = run.board.as_ref()?;
+    let severity = run_realm_severity(run);
+    let level = board.level;
+    let turns = run.nni("turnsThisFloor");
+    let ground = read_elemental_ground(board);
+    let recipe_guard = weather_guarded_recipe_tile_ids(board, nni(run.run_rules_version));
+    let pinned_tile_ids = string_array(run.get("pinnedTileIds"));
+    let mut pinned: Vec<String> = pinned_tile_ids.clone();
+    pinned.extend(ground_anchored_tile_ids(&board.tiles, &ground));
+    pinned.extend(recipe_guard.iter().cloned());
+    let reach = severity_reach("raging").max(
+        severity_reach(&severity) + if severity == "raging" { (nni(realm_attunement_level(run, Some(&realm_id))) / DEPTH_PER_REACH).floor() } else { 0.0 },
+    );
+    let fold = crate::board_fold_rules::board_fold(board);
+    let roomed = run.run_rules_version >= FOLD_WEATHER_FROM && fold.is_some();
+    let columns = board_columns(board);
+    let ctx = WeatherCtx { columns, pinned: &pinned, fold: fold.as_ref(), roomed };
+    let count = run.nni("realmWeatherThisFloor");
+    let mut tiles = board.tiles.clone();
+    let mut dirty = vec![false; tiles.len()];
+    let mut strike: (Vec<String>, &'static str, Vec<String>) = (Vec::new(), "blizzard", Vec::new());
+    let mut alchemy = AlchemyLog::default();
+    for attempt in 0..CALLED_WEATHER_ATTEMPTS {
+        if !strike.0.is_empty() || !alchemy.empowered.is_empty() {
+            break;
+        }
+        tiles = board.tiles.clone();
+        dirty = vec![false; tiles.len()];
+        alchemy = AlchemyLog::default();
+        let mut rng = rng_for(&format!("glass:{salt}:{attempt}"), run, level, turns);
+        strike = strike_weather(&realm_id, peak, &mut tiles, &mut dirty, &ctx, &mut rng, &mut alchemy, run, level, count, reach);
+    }
+    if strike.0.is_empty() && alchemy.empowered.is_empty() {
+        return None;
+    }
+    // Weather that only met its own kind fed it.
+    if strike.0.is_empty() {
+        strike = (alchemy.empowered.clone(), "empowered", Vec::new());
+    }
+    let mut hold_pins = pinned_tile_ids;
+    hold_pins.extend(recipe_guard.iter().cloned());
+    hold_pins.extend(tiles.iter().filter(|t| t.truthy("rime")).map(|t| t.id.clone()));
+    reconcile_realm_holds_tracked(&mut tiles, &mut dirty, columns, Some(&board.tiles), &hold_pins);
+    release_realm_holds_if_stuck(&mut tiles, &mut dirty);
+    let hidden: Vec<&str> = tiles.iter().filter(|t| t.state == "hidden").map(|t| t.id.as_str()).collect();
+    let cell = |list: &[Tile], id: &str| list.iter().position(|t| t.id == id);
+    let moved: Vec<String> = if light_moved && MOVING_WEATHER.contains(&strike.1) {
+        strike.0.iter().filter(|id| cell(&tiles, id) != cell(&board.tiles, id)).cloned().collect()
+    } else {
+        Vec::new()
+    };
+    let lit: Vec<String> = uniq(strike.2.iter().cloned().chain(moved)).into_iter().filter(|id| hidden.contains(&id.as_str())).collect();
+    let mut next = board.clone();
+    next.tiles = tiles;
+    Some(CalledWeather {
+        board: next,
+        event: json!({ "key": event_key(run, level, turns, &format!("glass-{salt}-{}", strike.1)), "kind": strike.1, "tileIds": strike.0 }),
+        lit_tile_ids: lit,
+    })
+}

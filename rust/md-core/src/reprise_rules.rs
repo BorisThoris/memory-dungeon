@@ -14,7 +14,12 @@ fn turns(run: &RunState) -> Vec<Value> {
     run.get("repriseTurns").and_then(Value::as_array).cloned().unwrap_or_default()
 }
 
-/// `canReprise` (no evolutions: the Echo Chamber's five turns are refused before).
+/// `repriseTurnsFor`: five with the Echo Chamber.
+fn reprise_turns_for(run: &RunState) -> usize {
+    if crate::common::has_evolution(run, "echo_chamber") { 5 } else { REPRISE_TURNS }
+}
+
+/// `canReprise`.
 pub fn can_reprise(run: &RunState) -> bool {
     let first = if run.run_rules_version >= VERB_STAIRCASE_FROM { 11.0 } else { 41.0 };
     run.status == "playing"
@@ -22,7 +27,7 @@ pub fn can_reprise(run: &RunState) -> bool {
         && run.run_rules_version >= REPRISE_FROM
         && run.board.as_ref().map_or(0.0, content_floor) >= first
         && !crate::state::js_truthy(run.get("repriseUsedThisFloor").unwrap_or(&Value::Null))
-        && turns(run).len() >= REPRISE_TURNS
+        && turns(run).len() >= reprise_turns_for(run)
 }
 
 fn stat(run: &RunState, key: &str) -> f64 {
@@ -38,17 +43,11 @@ fn set_stat(run: &mut RunState, key: &str, value: f64) {
 
 /// `reprise(run, applyMissBudget)`.
 pub fn reprise(run: &RunState) -> Result<RunState, String> {
-    if run.nni("depth") > 0.0 {
-        return Err("depth".into());
-    }
-    if run.get("evolutions").is_some_and(|v| v.as_array().is_some_and(|a| !a.is_empty())) {
-        return Err("relic.evolutions".into());
-    }
     if !can_reprise(run) {
         return Ok(run.clone());
     }
     let all = turns(run);
-    let replayed = all[all.len() - REPRISE_TURNS..].to_vec();
+    let replayed = all[all.len() - reprise_turns_for(run)..].to_vec();
     let mut next = run.clone();
     next.set("repriseUsedThisFloor", json!(true));
     next.set("reprisesThisRun", json!(run.nni("reprisesThisRun") + 1.0));

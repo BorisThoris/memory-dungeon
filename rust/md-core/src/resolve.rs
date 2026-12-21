@@ -17,10 +17,26 @@ use crate::study::normalize_recall_focus;
 use crate::{unsupported, Step};
 
 /// The relics whose every hook on the miss path is ported. Any other relic is refused.
-const PORTED_RELICS: [&str; 12] = [
+/// The Halo, the Coin and the Crown act on matches, stops and clears only (the Crown's slot is the bank's cap before rules
+/// 110, refused there).
+const PORTED_RELICS: &[&str] = &[
     "deep_pockets", "misers_purse", "gilded_chain", "long_look", "tallow_candle", "tide_heart", "moss_heart", "frenzy_dial",
-    "second_wind", "lead_apron", "mend_thread", "lodestone",
+    "second_wind", "lead_apron", "mend_thread", "lodestone", "gamblers_purse", "hot_streak", "blood_price", "interest_coin",
+    "minted_halo", "glass_crown",
 ];
+const GAMBLERS_PURSE_EXTRA_COST: f64 = 1.0;
+const HOT_STREAK_MISS_GOLD: f64 = 3.0;
+const BLOOD_PRICE_GOLD: f64 = 3.0;
+
+/// `gamblersPurseExtraCost`: from rules 112 a miss made at Sharp or better costs a life more.
+fn gamblers_purse_extra_cost(before: &RunState) -> f64 {
+    let tier = crate::chain_tier_rules::run_chain_tier(before);
+    if before.run_rules_version >= 112.0 && before.has_relic("gamblers_purse") && (tier == "sharp" || tier == "fever") {
+        GAMBLERS_PURSE_EXTRA_COST
+    } else {
+        0.0
+    }
+}
 /// Pool relics (`relic-pool-*.ts`) with no hook a miss reaches (`onMiss`, `missCost`, `waiveMiss`, `onComboBreak`; an
 /// `onChainLink` fires only when the chain grows), and no other rule on the miss path reads them.
 const MISS_INERT_POOL_RELICS: [&str; 29] = [
@@ -30,7 +46,77 @@ const MISS_INERT_POOL_RELICS: [&str; 29] = [
     "echo_bell", "compass_needle", "masons_square", "jewelers_loupe", "almanac",
 ];
 /// Mutators that act on a miss and are not ported.
-const MISS_MUTATORS: [(&str, &str); 1] = [("magpie_thief", "mutator.magpie_thief")];
+const MISS_MUTATORS: [(&str, &str); 0] = [];
+const MAGPIE_MISS_INTERVAL: f64 = 3.0;
+const SLEEPER_STOLEN_LEAVES_LIST_FROM: f64 = 124.0;
+
+/// `resolveMagpieVisit` and `applyMagpieTheft` (`magpie-rules.ts`): on every third miss the bird takes a cleared pair back
+/// onto the floor, face down in cells drawn from the hidden ones. Returns the pair it took, if any.
+fn magpie_visit(run: &RunState, board: &mut Board, mismatch_count: f64) -> Option<String> {
+    if !(mismatch_count > 0.0 && mismatch_count % MAGPIE_MISS_INTERVAL == 0.0) {
+        return None;
+    }
+    let whole = |key: &str| board.tiles.iter().filter(|t| t.pair_key == key).count() == 2;
+    let mut cascaded: Vec<String> = Vec::new();
+    for t in board.tiles.iter().filter(|t| t.state == "removed" && t.rest.get("brokenByChunk") == Some(&Value::Bool(true))) {
+        if !cascaded.contains(&t.pair_key) {
+            cascaded.push(t.pair_key.clone());
+        }
+    }
+    cascaded.retain(|k| whole(k));
+    let candidates = if !cascaded.is_empty() {
+        cascaded
+    } else {
+        let mut matched: Vec<String> = Vec::new();
+        for t in board.tiles.iter().filter(|t| t.state == "matched") {
+            if !matched.contains(&t.pair_key) {
+                matched.push(t.pair_key.clone());
+            }
+        }
+        matched.retain(|k| whole(k));
+        matched
+    };
+    if candidates.is_empty() {
+        return None;
+    }
+    let mut rng = crate::rng::mulberry(crate::rng::hash_string_to_seed(&format!(
+        "magpie:{}:{}:{}:{}",
+        crate::jsmath::num_to_string(run.run_seed),
+        crate::jsmath::num_to_string(run.run_rules_version),
+        crate::jsmath::num_to_string(board.level),
+        crate::jsmath::num_to_string(mismatch_count)
+    )));
+    let pair_key = candidates[pick_rng_index(&mut rng, candidates.len())].clone();
+    let stolen: Vec<usize> = board.tiles.iter().enumerate().filter(|(_, t)| t.pair_key == pair_key).map(|(i, _)| i).collect();
+    let mut landing: Vec<usize> = board.tiles.iter().enumerate().filter(|(_, t)| t.state == "hidden" && t.pair_key != pair_key).map(|(i, _)| i).collect();
+    let to: Vec<usize> = if landing.len() >= stolen.len() {
+        stolen
+            .iter()
+            .map(|_| {
+                let choice = landing[pick_rng_index(&mut rng, landing.len())];
+                landing.retain(|&i| i != choice);
+                choice
+            })
+            .collect()
+    } else {
+        stolen.clone()
+    };
+    let source = board.tiles.clone();
+    for (slot, &from) in stolen.iter().enumerate() {
+        let dest = to[slot];
+        let mut card = source[from].clone();
+        card.state = "hidden".into();
+        card.rest.shift_remove("brokenByChunk");
+        card.rest.shift_remove("brokenAtTier");
+        let displaced = source[dest].clone();
+        board.tiles[dest] = card;
+        if dest != from {
+            board.tiles[from] = displaced;
+        }
+    }
+    board.matched_pairs = (board.matched_pairs - 1.0).max(0.0);
+    Some(pair_key)
+}
 
 const MISS_BANK_COMBO_RUNG: f64 = 5.0;
 const GILDED_CHAIN_GOLD: f64 = 2.0;
@@ -40,7 +126,6 @@ const RELIC_TRIGGER_LOG_MAX: usize = 12;
 const RELIC_TRIGGER_TOTALS_MAX: usize = 600;
 const VOID_SPEW_FROM: f64 = 16.0;
 const FORGOTTEN_TILE_LEDGER_LIMIT: usize = 16;
-const HOLD_METER_SEGMENTS: f64 = 6.0;
 const REPRISE_FROM: f64 = 83.0;
 const REPRISE_MEMORY: usize = 5;
 const KEEPER_RULES_FROM: f64 = 81.0;
@@ -60,8 +145,8 @@ pub(crate) fn check_supported(run: &RunState, _board: &Board) -> Result<(), Stri
     if let Some(id) = run.relics.iter().find(|id| !PORTED_RELICS.contains(&id.as_str()) && !MISS_INERT_POOL_RELICS.contains(&id.as_str())) {
         return unsupported(&format!("relic.{id}"));
     }
-    if run.get("evolutions").is_some_and(|v| v.as_array().is_some_and(|a| !a.is_empty())) {
-        return unsupported("relic.evolutions");
+    if run.has_relic("glass_crown") && run.run_rules_version < 110.0 {
+        return unsupported("relic.glass_crown.before_rework");
     }
     if run.get("fusions").is_some_and(|v| v.as_array().is_some_and(|a| !a.is_empty())) {
         return unsupported("relic.fusions");
@@ -96,7 +181,86 @@ fn is_element_pairable(board: &Board, tile: &Tile) -> bool {
 }
 
 /// The Element pairs half of `tilesMatchOnBoard` (the plain rule is asked apart).
-fn element_pair_match(board: &Board, a: &Tile, b: &Tile) -> bool {
+/// `isTripleKey`.
+pub(crate) fn is_triple_key(board: &Board, pair_key: &str) -> bool {
+    string_array(board.rest.get("tripleKeys")).iter().any(|k| k == pair_key)
+}
+
+/// `pendingTripleKey`: two face-up cards of one Triples key, the third still to turn; on Sequences only a one then a two.
+pub(crate) fn pending_triple_key(board: &Board, flipped: &[String]) -> Option<String> {
+    if flipped.len() != 2 {
+        return None;
+    }
+    let (a, b) = (board.tile(&flipped[0])?, board.tile(&flipped[1])?);
+    if a.pair_key != b.pair_key || !is_triple_key(board, &a.pair_key) {
+        return None;
+    }
+    let seq = |t: &Tile| t.rest.get("seq").filter(|v| !v.is_null()).and_then(Value::as_f64);
+    if seq(a).is_none() || (seq(a) == Some(1.0) && seq(b) == Some(2.0)) {
+        Some(a.pair_key.clone())
+    } else {
+        None
+    }
+}
+
+/// `resolveTripleThird`: the third card of a three that waited; a match claims all three, anything else is a miss.
+fn resolve_triple_third(run: &RunState, board: &Board, flipped: &[String]) -> Step {
+    let (Some(ta), Some(tb), Some(tc)) = (board.tile(&flipped[0]).cloned(), board.tile(&flipped[1]).cloned(), board.tile(&flipped[2]).cloned()) else {
+        return Ok(run.clone());
+    };
+    let turned = if tiles_are_pair_match(&ta, &tc) {
+        let mut counted = run.clone();
+        let claimed = run.nni("triplesClaimedThisFloor");
+        counted.set("triplesClaimedThisFloor", json!(claimed + 1.0));
+        // A joker third is the pair's second card, so the joker's own rules see it, and stands in for the one left.
+        let (second, third) = if tc.pair_key == crate::common::WILD_PAIR_KEY { (&tc, &tb) } else { (&tb, &tc) };
+        crate::match_resolution::resolve_matched_pair_with_third(&counted, board, &ta, second, Some(&third.id), true)?
+    } else {
+        check_supported(run, board)?;
+        resolve_mismatch(run, board, flipped, &[ta, tb, tc], 1.0)?
+    };
+    finish_turn(run, turned)
+}
+
+/// `resolveGambitThree`: a pair among the Gambit's three is a match (the third card turns back); none is a miss over all
+/// three, a try dearer. The Gambit is spent before the match resolves, so a clear inside it sees it spent.
+fn resolve_gambit_three(run: &RunState, board: &Board, flipped: &[String]) -> Step {
+    let (Some(ta), Some(tb), Some(tc)) = (board.tile(&flipped[0]).cloned(), board.tile(&flipped[1]).cloned(), board.tile(&flipped[2]).cloned()) else {
+        return Ok(run.clone());
+    };
+    let triple_keys = string_array(board.rest.get("tripleKeys"));
+    let pair = |x: &Tile, y: &Tile| tiles_are_pair_match(x, y) && !triple_keys.contains(&x.pair_key) && !triple_keys.contains(&y.pair_key);
+    let selection = if pair(&ta, &tb) {
+        Some((&ta, &tb, &tc))
+    } else if pair(&ta, &tc) {
+        Some((&ta, &tc, &tb))
+    } else if pair(&tb, &tc) {
+        Some((&tb, &tc, &ta))
+    } else {
+        None
+    };
+    let spend = |r: &mut RunState| {
+        r.gambit_third_flip_used = true;
+        r.gambit_available_this_floor = false;
+        r.set("powersUsedThisRun", json!(true));
+    };
+    let turned = match selection {
+        Some((a, b, third)) => {
+            let mut spent = run.clone();
+            spend(&mut spent);
+            crate::match_resolution::resolve_matched_pair_with_third(&spent, board, a, b, Some(&third.id), false)?
+        }
+        None => {
+            check_supported(run, board)?;
+            let mut missed = resolve_mismatch(run, board, flipped, &[ta, tb, tc], 1.0)?;
+            spend(&mut missed);
+            missed
+        }
+    };
+    finish_turn(run, turned)
+}
+
+pub(crate) fn element_pair_match(board: &Board, a: &Tile, b: &Tile) -> bool {
     board.str("matchRule") == Some("element_pairs")
         && a.id != b.id
         && a.suit() == b.suit()
@@ -119,7 +283,11 @@ pub fn resolve_board_turn(run: &RunState) -> Step {
     }
     let flipped = board.flipped_tile_ids.clone();
     if flipped.len() == 3 {
-        return Err(String::from("resolve.gambit_three").into());
+        // A third card after two of a three is the three's turn, not the Gambit's.
+        if pending_triple_key(board, &flipped[..2]).is_some() {
+            return resolve_triple_third(run, board, &flipped);
+        }
+        return resolve_gambit_three(run, board, &flipped);
     }
     if flipped.len() != 2 {
         return Ok(run.clone());
@@ -129,10 +297,28 @@ pub fn resolve_board_turn(run: &RunState) -> Step {
     };
     // Two of a three resolved without the third are a miss (`pendingTripleKey`, `isTripleKey`). The Opposites rule acts
     // on the deal only; Element pairs makes two cards of one element a pair (`rekeyElementPair`, not ported).
-    let two_of_three = first.pair_key == second.pair_key && string_array(board.rest.get("tripleKeys")).contains(&first.pair_key);
+    let two_of_three = pending_triple_key(board, &flipped).is_some() || (first.pair_key == second.pair_key && is_triple_key(board, &first.pair_key));
     if !two_of_three {
         if !tiles_are_pair_match(&first, &second) && element_pair_match(board, &first, &second) {
-            return Err(String::from("match_rule.element_pairs.rekey").into());
+            // `rekeyElementPair`: `b` takes `a`'s key and `a`'s old partner takes `b`'s, then the pair matches as any does.
+            let mut rekeyed_board = board.clone();
+            if let Some(partner) = board.tiles.iter().find(|t| t.pair_key == first.pair_key && t.id != first.id).map(|t| t.id.clone()) {
+                for tile in rekeyed_board.tiles.iter_mut() {
+                    if tile.id == second.id {
+                        tile.pair_key = first.pair_key.clone();
+                    } else if tile.id == partner {
+                        tile.pair_key = second.pair_key.clone();
+                    }
+                }
+            }
+            let mut rekeyed = run.clone();
+            rekeyed.board = Some(rekeyed_board.clone());
+            let count = run.nni("elementPairsRekeyedThisFloor");
+            rekeyed.set("elementPairsRekeyedThisFloor", json!(count + 1.0));
+            let a = rekeyed_board.tile(&first.id).cloned().unwrap();
+            let b = rekeyed_board.tile(&second.id).cloned().unwrap();
+            let turned = crate::match_resolution::resolve_matched_pair(&rekeyed, &rekeyed_board, &a, &b)?;
+            return finish_turn(run, turned);
         }
     }
     let is_match = !two_of_three && tiles_are_pair_match(&first, &second);
@@ -142,6 +328,11 @@ pub fn resolve_board_turn(run: &RunState) -> Step {
         check_supported(run, board)?;
         resolve_mismatch(run, board, &flipped, &[first, second], 1.0)?
     };
+    finish_turn(run, turned)
+}
+
+/// The turn wrappers in `board-turn-transition.ts`, outermost last, each read against the run before the turn.
+fn finish_turn(run: &RunState, turned: RunState) -> Step {
     let budgeted = apply_miss_budget(run, turned)?;
     let held = apply_hold_turn(run, budgeted);
     let slept = apply_sleeper_turn(run, held)?;
@@ -153,6 +344,53 @@ pub fn resolve_board_turn(run: &RunState) -> Step {
     let carved = spend_carve_on_pop(run, warded)?;
     let reprised = record_reprise_turn(run, carved);
     apply_spiral_turn(run, reprised).map_err(Into::into)
+}
+
+/// The face-down cards of the board's first three, in the order they claim (`inSequenceOrder`: by `seq`, stable).
+fn first_three(run: &RunState) -> (Option<String>, Vec<Tile>) {
+    let Some(board) = run.board.as_ref() else { return (None, Vec::new()) };
+    let key = string_array(board.rest.get("tripleKeys")).first().cloned();
+    let mut three: Vec<Tile> = board.tiles.iter().filter(|t| Some(&t.pair_key) == key.as_ref() && t.state == "hidden").cloned().collect();
+    three.sort_by(|a, b| {
+        let seq = |t: &Tile| t.rest.get("seq").and_then(Value::as_f64).unwrap_or(0.0);
+        seq(a).partial_cmp(&seq(b)).unwrap_or(std::cmp::Ordering::Equal)
+    });
+    (key, three)
+}
+
+/// The hall's `three` step: two of the first three turned (they must wait face up), then the third or, with `miss`, another card.
+pub fn play_three_step(run: &RunState, miss: bool) -> Step {
+    let refused = || Err(String::from("hall.turn_refused").into());
+    let (key, three) = first_three(run);
+    if three.len() != 3 {
+        return refused();
+    }
+    let two = crate::flip::flip_tile(&crate::flip::flip_tile(run, &three[0].id)?, &three[1].id)?;
+    let waiting = two.board.as_ref().and_then(|b| pending_triple_key(b, &b.flipped_tile_ids));
+    if two.status != "playing" || waiting != key {
+        return refused();
+    }
+    let board = run.board.as_ref().unwrap();
+    let third = if miss { board.tiles.iter().find(|t| Some(&t.pair_key) != key.as_ref() && t.state == "hidden").map(|t| t.id.clone()) } else { Some(three[2].id.clone()) };
+    match third {
+        Some(id) => play_whole_turn(&two, &[id]),
+        None => refused(),
+    }
+}
+
+/// The hall's `three-out-of-order` step: the second card of a Sequences three, then the first; the turn resolves at two.
+pub fn play_three_out_of_order_step(run: &RunState) -> Step {
+    let refused = || Err(String::from("hall.turn_refused").into());
+    let (_, three) = first_three(run);
+    if three.len() != 3 || three[0].rest.get("seq").and_then(Value::as_f64) != Some(1.0) {
+        return refused();
+    }
+    let two = crate::flip::flip_tile(&crate::flip::flip_tile(run, &three[1].id)?, &three[0].id)?;
+    let waiting = two.board.as_ref().and_then(|b| pending_triple_key(b, &b.flipped_tile_ids));
+    if two.status != "resolving" || waiting.is_some() {
+        return refused();
+    }
+    resolve_board_turn(&two)
 }
 
 /// `playWholeTurn` (test-hall-rooms.ts): flip each card not already up, then resolve. A refused flip fails the step.
@@ -188,8 +426,31 @@ pub fn play_match_step(run: &RunState, pair_key: &str) -> Step {
     play_whole_turn(run, &halves[..2])
 }
 
+/// The hall's `matchAnchor` step: the anchor's pair matched.
+pub fn play_match_anchor_step(run: &RunState) -> Step {
+    match run.get("nBackAnchorPairKey").and_then(Value::as_str) {
+        Some(key) => play_match_step(run, key),
+        None => Err(String::from("hall.turn_refused").into()),
+    }
+}
+
+/// The hall's `matchOther` step: the first face-down pair that is not the anchor, nor of its suit.
+pub fn play_match_other_step(run: &RunState) -> Step {
+    let Some(board) = run.board.as_ref() else { return Err(String::from("hall.turn_refused").into()) };
+    let anchor = run.get("nBackAnchorPairKey").and_then(Value::as_str);
+    let anchor_suit = anchor.and_then(|key| board.tiles.iter().find(|t| t.pair_key == key)).and_then(|t| t.suit());
+    let halves = |key: &str| board.tiles.iter().filter(|t| t.pair_key == key && t.state == "hidden").count();
+    let other = board.tiles.iter().find(|t| {
+        t.state == "hidden" && Some(t.pair_key.as_str()) != anchor && halves(&t.pair_key) == 2 && (anchor.is_none() || t.suit() != anchor_suit)
+    });
+    match other {
+        Some(tile) => play_match_step(run, &tile.pair_key.clone()),
+        None => Err(String::from("hall.turn_refused").into()),
+    }
+}
+
 /// `isTileFlipBlocked`: a face-down card that is frozen or held by vines.
-fn is_tile_flip_blocked(tile: &Tile) -> bool {
+pub(crate) fn is_tile_flip_blocked(tile: &Tile) -> bool {
     tile.state == "hidden" && (crate::state::nni_value(tile.rest.get("frost")) > 0.0 || tile.rest.get("vined") == Some(&Value::Bool(true)))
 }
 
@@ -282,6 +543,12 @@ fn resolve_miss_turn(run: &RunState, board: &Board, tile_ids: &[String], source:
         apply_swaps(&mut turned_back, &swaps);
     }
     let (mut spun_board, spotlight_nonce) = rotate_shifting_spotlight(run, turned_back);
+    // The magpie arrives last, after every other consequence of the miss, on the board the turn produced.
+    let stolen = if run.has_mutator("magpie_thief") {
+        magpie_visit(run, &mut spun_board, nni_value(stats.get("mismatches")) + 1.0)
+    } else {
+        None
+    };
     // `resolveRestlessDrift`: every third turn, a few face-down cards trade places.
     let mut drifted = false;
     if run.has_mutator("restless_floor") {
@@ -291,10 +558,9 @@ fn resolve_miss_turn(run: &RunState, board: &Board, tile_ids: &[String], source:
     }
     let mismatches = nni_value(stats.get("mismatches"));
     let streak = nni_value(stats.get("currentStreak"));
-    // `resolveVoidSpew`: only a combo of Inferno or more spews.
-    if streak >= VOID_SPEW_FROM {
-        return unsupported("void_spew");
-    }
+    // `resolveVoidSpew`: a miss that kills a combo of Inferno or more spits new pairs into cleared cells and reshuffles
+    // every face-down card.
+    let spewed = void_spew(&mut spun_board, streak, run, mismatches + 1.0);
     let pinned = string_array(run.get("pinnedTileIds"));
     let realm = resolve_realm_turn(RealmTurnInput {
         run,
@@ -318,8 +584,17 @@ fn resolve_miss_turn(run: &RunState, board: &Board, tile_ids: &[String], source:
     missed.set("runEndReason", end_reason);
     missed.board = Some(realm.board.clone());
     missed.set("shiftingSpotlightNonce", json!(spotlight_nonce));
-    missed.set("magpieTheftsThisFloor", json!(run.nni("magpieTheftsThisFloor")));
-    missed.set("voidSpewsThisFloor", json!(run.nni("voidSpewsThisFloor")));
+    missed.set("magpieTheftsThisFloor", json!(run.nni("magpieTheftsThisFloor") + if stolen.is_some() { 1.0 } else { 0.0 }));
+    // Rules 124 (`sleeper-rules.ts`): a Sleeper the bird took back sleeps no more.
+    if let Some(key) = &stolen {
+        if let Some(Value::Array(sleeping)) = run.get("sleepingPairs") {
+            let held = |p: &Value| p.get("pairKey").and_then(Value::as_str) == Some(key.as_str());
+            if run.run_rules_version >= SLEEPER_STOLEN_LEAVES_LIST_FROM && sleeping.iter().any(held) {
+                missed.set("sleepingPairs", Value::Array(sleeping.iter().filter(|p| !held(p)).cloned().collect()));
+            }
+        }
+    }
+    missed.set("voidSpewsThisFloor", json!(run.nni("voidSpewsThisFloor") + if spewed { 1.0 } else { 0.0 }));
     missed.set("restlessDriftsThisFloor", json!(run.nni("restlessDriftsThisFloor") + if drifted { 1.0 } else { 0.0 }));
     missed.set("skittishFlinchesThisFloor", json!(run.nni("skittishFlinchesThisFloor") + if flinched { 1.0 } else { 0.0 }));
     missed.sticky_block_index = None;
@@ -643,7 +918,7 @@ fn count_relic_use(run: &mut RunState, id: &str) {
 }
 
 /// `recordRelicTrigger`. `trigger` holds the input's fields in order.
-fn record_relic_trigger(run: &mut RunState, trigger: Map<String, Value>) {
+pub(crate) fn record_relic_trigger(run: &mut RunState, trigger: Map<String, Value>) {
     let log: Vec<Value> = run.get("relicTriggers").and_then(Value::as_array).cloned().unwrap_or_default();
     let seq = log.last().and_then(|e| e.get("seq")).and_then(Value::as_f64).map_or(1.0, |s| s + 1.0);
     let floor = run.board.as_ref().map(|b| b.level).unwrap_or(0.0);
@@ -677,7 +952,7 @@ fn record_relic_trigger(run: &mut RunState, trigger: Map<String, Value>) {
     run.set("relicTriggerTotals", Value::Array(totals));
 }
 
-fn trigger(id: &str, effect: &str, amount: f64, tile_ids: Option<Vec<String>>) -> Map<String, Value> {
+pub(crate) fn trigger(id: &str, effect: &str, amount: f64, tile_ids: Option<Vec<String>>) -> Map<String, Value> {
     let mut m = Map::new();
     m.insert("id".into(), json!(id));
     m.insert("effect".into(), json!(effect));
@@ -802,11 +1077,34 @@ fn relic_miss_waiver(before: &RunState, after: &RunState) -> Option<RunState> {
     if frenzy_dial_lives_left(after) > 0.0 {
         return Some(waive("frenzy_dial"));
     }
-    // The Gambler's Purse is refused before.
+    if after.run_rules_version >= 112.0 && after.has_relic("gamblers_purse") && relic_lives_held(after, "gamblers_purse") > 0.0 {
+        return Some(spend_held("gamblers_purse"));
+    }
     if after.has_relic("second_wind") && relic_uses_this_floor(after, "second_wind") < 1.0 {
         return Some(waive("second_wind"));
     }
     None
+}
+
+/// `applyFrenzyDialChain`.
+fn apply_frenzy_dial_chain(streak_before: f64, mut run: RunState) -> RunState {
+    if run.run_rules_version < 112.0 || !run.has_relic("frenzy_dial") {
+        return run;
+    }
+    let after = stat(&run, "currentStreak");
+    let crossed = ((nni(after) / 3.0).floor() - (nni(streak_before) / 3.0).floor()).max(0.0);
+    let given = crossed.min(2.0 - relic_uses_this_floor(&run, "frenzy_dial"));
+    if given <= 0.0 {
+        return run;
+    }
+    let mut map = run.get("relicLivesHeldThisFloor").and_then(Value::as_object).cloned().unwrap_or_default();
+    map.insert("frenzy_dial".into(), json!(relic_lives_held(&run, "frenzy_dial") + given));
+    run.set("relicLivesHeldThisFloor", Value::Object(map));
+    for _ in 0..given as usize {
+        count_relic_use(&mut run, "frenzy_dial");
+    }
+    record_relic_trigger(&mut run, trigger("frenzy_dial", "life", given, None));
+    run
 }
 
 /// `gildedChainGold`.
@@ -849,7 +1147,9 @@ pub(crate) fn apply_miss_budget(before: &RunState, turned: RunState) -> Result<R
     let turned = mend_thread_life(turned);
     let missed_turn = stat(&turned, "mismatches") > stat(before, "mismatches");
     let rank = relic_rank(&turned, "long_look");
-    let mut after = if missed_turn { apply_long_look_miss(before, turned, rank) } else { turned };
+    let looked = if missed_turn { apply_long_look_miss(before, turned, rank) } else { turned };
+    // Rules 112 (`relic-streak-rules.ts`): the Frenzy Dial holds a life for every third match in a row the turn crossed.
+    let mut after = apply_frenzy_dial_chain(stat(before, "currentStreak"), looked);
     let bank = read_miss_bank(&after).unwrap();
     let level = nni(after.board.as_ref().map(|b| b.level).or(before.board.as_ref().map(|b| b.level)).unwrap_or(1.0)).max(1.0);
     let earned = combo_misses_earned(stat(before, "currentStreak"), stat(&after, "currentStreak"));
@@ -887,6 +1187,25 @@ pub(crate) fn apply_miss_budget(before: &RunState, turned: RunState) -> Result<R
         record_relic_trigger(&mut after, trigger("lead_apron", "life", 1.0, Some(heavy)));
         count_relic_use(&mut after, "lead_apron");
     }
+    // The risk relics (`relic-pool-risk.ts`): the Hot Streak takes gold for a miss at Fever, the Blood Price pays for a
+    // combo the miss broke, once a floor.
+    if after.has_relic("hot_streak") && crate::relic_pool::live(before).contains(&"hot_streak") && crate::chain_tier_rules::run_chain_tier(before) == "fever" {
+        let taken = HOT_STREAK_MISS_GOLD.min(after.nni("gold"));
+        if taken > 0.0 {
+            let gold = after.nni("gold") - taken;
+            after.set("gold", json!(gold));
+            record_relic_trigger(&mut after, trigger("hot_streak", "loss", taken, None));
+        }
+    }
+    if after.has_relic("blood_price") && crate::relic_pool::live(before).contains(&"blood_price") {
+        let broke = stat(before, "currentStreak") > 0.0 && stat(&after, "currentStreak") < stat(before, "currentStreak");
+        if broke && relic_uses_this_floor(&after, "blood_price") < 1.0 {
+            let gold = after.nni("gold") + BLOOD_PRICE_GOLD;
+            after.set("gold", json!(gold));
+            record_relic_trigger(&mut after, trigger("blood_price", "gold", BLOOD_PRICE_GOLD, None));
+            count_relic_use(&mut after, "blood_price");
+        }
+    }
     if after.has_relic("mend_thread") && !forgiven {
         let misses = nni_value(pool_scratch(&after, "mend_thread").get("count"));
         set_pool_scratch(&mut after, "mend_thread", json!({ "count": misses + 1.0 }));
@@ -903,7 +1222,8 @@ pub(crate) fn apply_miss_budget(before: &RunState, turned: RunState) -> Result<R
     }
     let left = sum_misses(&normalize_miss_bank(&bank));
     if left > 0.0 {
-        let cost = charged; // the Gambler's Purse's wager is refused before
+        // Rules 112: the Gambler's Purse charges a miss made at Sharp or better a life more, as far as the bank covers it.
+        let cost = charged + gamblers_purse_extra_cost(before);
         let mut grants = bank;
         let spend = cost.min(left);
         let mut spent = 0.0;
@@ -915,6 +1235,10 @@ pub(crate) fn apply_miss_budget(before: &RunState, turned: RunState) -> Result<R
         if rules(&after) >= RELIC_REWORK_FROM && after.has_relic("deep_pockets") && left > cap_without {
             record_relic_trigger(&mut after, trigger("deep_pockets", "cap", 1.0, None));
         }
+        let lost = spend - charged.min(left);
+        if lost > 0.0 {
+            record_relic_trigger(&mut after, trigger("gamblers_purse", "loss", lost, None));
+        }
         after.set("missBank", miss_bank_value(&grants));
         let spent_before = match before.get("missesSpentThisRun") {
             None | Some(Value::Null) => 0.0,
@@ -924,6 +1248,13 @@ pub(crate) fn apply_miss_budget(before: &RunState, turned: RunState) -> Result<R
         return Ok(after);
     }
     if after.status != "playing" {
+        return Ok(after);
+    }
+    // Miser's Vault (`relic-evolution-rules.ts`): once a floor the miss that would end the run is paid in gold.
+    if crate::common::has_evolution(&after, "misers_vault") && !after.get("misersVaultUsedThisFloor").is_some_and(crate::state::js_truthy) && after.nni("gold") >= 10.0 {
+        let gold = after.nni("gold") - 10.0;
+        after.set("gold", json!(gold));
+        after.set("misersVaultUsedThisFloor", json!(true));
         return Ok(after);
     }
     after.status = "gameOver".into();
@@ -962,7 +1293,8 @@ fn apply_hold_turn(before: &RunState, mut after: RunState) -> RunState {
     }
     let missed = stat(&after, "mismatches") > stat(before, "mismatches");
     let matched = after_board.matched_pairs > before.board.as_ref().unwrap().matched_pairs;
-    let links = HOLD_METER_SEGMENTS.min(before.nni("holdLinks"));
+    let segments = crate::hold_rules::hold_segments_for(before);
+    let links = segments.min(before.nni("holdLinks"));
     if holding(before) {
         let still_matched = |id: &String| after_board.tile(id).is_some_and(|t| t.state == "matched");
         let seeds = held_seed_ids(before);
@@ -993,7 +1325,7 @@ fn apply_hold_turn(before: &RunState, mut after: RunState) -> RunState {
         return after;
     }
     if matched {
-        after.set("holdLinks", json!(HOLD_METER_SEGMENTS.min(links + 1.0)));
+        after.set("holdLinks", json!(segments.min(links + 1.0)));
     }
     after
 }
@@ -1024,10 +1356,9 @@ fn apply_keeper_turn(before: &RunState, mut after: RunState) -> Result<RunState,
     if turns == before.nni("turnsThisFloor") {
         return Ok(after);
     }
-    if after.nni("depth") > 0.0 {
-        return unsupported("depth.keeper");
-    }
-    if !(turns > 0.0 && turns % KEEPER_SWAP_EVERY_TURNS == 0.0) {
+    // Depth 8 (`depth-rules.ts`): every third turn.
+    let every = if crate::common::depth_has(&after, "keeper_fast") { 3.0 } else { KEEPER_SWAP_EVERY_TURNS };
+    if !(turns > 0.0 && turns % every == 0.0) {
         return Ok(after);
     }
     let pinned = string_array(after.get("pinnedTileIds"));
@@ -1081,10 +1412,9 @@ fn apply_cartographer_turn(before: &RunState, mut after: RunState) -> Result<Run
     if matches == before.nni("matchResolutionsThisFloor") {
         return Ok(after);
     }
-    if after.nni("depth") > 0.0 {
-        return unsupported("depth.cartographer");
-    }
-    if matches % CARTOGRAPHER_TURN_EVERY_MATCHES != 0.0 {
+    // Depth 9: every second match.
+    let every = if crate::common::depth_has(&after, "cartographer_fast") { 2.0 } else { CARTOGRAPHER_TURN_EVERY_MATCHES };
+    if matches % every != 0.0 {
         return Ok(after);
     }
     let pinned = string_array(after.get("pinnedTileIds"));
@@ -1193,13 +1523,14 @@ fn apply_wanderer_turn(before: &RunState, mut after: RunState) -> Result<RunStat
     if steps.is_empty() {
         return Ok(after);
     }
-    // `applyWandererSteps`, a footprint of one turn (the Cartographer's Thread is an evolution, refused before).
+    // `applyWandererSteps`: a footprint of one turn, three with the Cartographer's Thread (`footprintTurns`).
+    let prints = if crate::common::has_evolution(&after, "cartographers_thread") { 3 } else { 1 };
     let count = steps.len() as f64;
     let board = after.board.as_mut().unwrap();
     for (from, to) in steps {
         let walker = board.tiles[from].clone();
         let mut other = board.tiles[to].clone();
-        other.rest.insert("footprint".into(), json!(1));
+        other.rest.insert("footprint".into(), json!(prints));
         board.tiles[from] = other;
         board.tiles[to] = walker;
     }
@@ -1209,10 +1540,15 @@ fn apply_wanderer_turn(before: &RunState, mut after: RunState) -> Result<RunStat
 }
 
 /// `applyLayerTurn`: `promoteRunBeneath` while the floor plays.
-fn apply_layer_turn(_before: &RunState, mut after: RunState) -> Result<RunState, String> {
+fn apply_layer_turn(_before: &RunState, after: RunState) -> Result<RunState, String> {
     if after.status != "playing" && after.status != "resolving" {
         return Ok(after);
     }
+    promote_run_beneath(after)
+}
+
+/// `promoteRunBeneath` (`board-layers-rules.ts`): the cleared cells take what lay beneath them.
+pub(crate) fn promote_run_beneath(mut after: RunState) -> Result<RunState, String> {
     let Some(board) = after.board.as_ref() else { return Ok(after) };
     let Some(under) = board.rest.get("beneath").filter(|v| crate::state::js_truthy(v)) else { return Ok(after) };
     let mut beneath: Vec<Value> = under.as_array().cloned().unwrap_or_default();
@@ -1302,9 +1638,6 @@ fn apply_warden_turn(before: &RunState, after: RunState) -> Result<RunState, Str
     if turns <= before.nni("turnsThisFloor") {
         return Ok(after);
     }
-    if after.nni("depth") > 0.0 {
-        return unsupported("depth.warden");
-    }
     let mut run = after;
     let par = crate::floor_par::par_turns_for_board(run.board.as_ref());
     if run.status == "playing" && turns > par {
@@ -1329,7 +1662,7 @@ fn apply_warden_turn(before: &RunState, after: RunState) -> Result<RunState, Str
         }
     }
     let holding = run.run_rules_version >= WARDEN_TEST_FROM && run.get("holding").is_some_and(crate::state::js_truthy);
-    if run.status == "playing" && turns > 0.0 && turns % WARDEN_REDEAL_EVERY_TURNS == 0.0 && !holding {
+    if run.status == "playing" && turns > 0.0 && turns % (if crate::common::depth_has(&run, "warden_fast") { 4.0 } else { WARDEN_REDEAL_EVERY_TURNS }) == 0.0 && !holding {
         let pinned = string_array(run.get("pinnedTileIds"));
         let board = run.board.as_ref().unwrap();
         let seed = format!("warden:{}:{}:{}:{}", js_num(run.run_seed.floor()), js_num(run.run_rules_version), js_num(board.level), js_num(turns));
@@ -1410,4 +1743,67 @@ fn apply_spiral_turn(before: &RunState, after: RunState) -> Result<RunState, Str
         return crate::floor_clear_transition::finalize_level(&next, &board);
     }
     Ok(next)
+}
+
+/// `resolveVoidSpew`: up to three pairs (one, and one more per ten links past Inferno) reborn in whole pairs' cells gone
+/// from the board, pop casualties first, then every face-down card reshuffled. False when the void stayed shut.
+fn void_spew(board: &mut Board, combo_lost: f64, run: &RunState, mismatch_count: f64) -> bool {
+    let want = if combo_lost < VOID_SPEW_FROM { 0.0 } else { 3f64.min(1.0 + ((combo_lost - VOID_SPEW_FROM) / 10.0).floor()) };
+    if want == 0.0 {
+        return false;
+    }
+    let num = crate::jsmath::num_to_string;
+    let mut rng = mulberry(hash_string_to_seed(&format!("void-spew:{}:{}:{}:{}", num(run.run_seed), num(run.run_rules_version), num(board.level), num(mismatch_count))));
+    let utility = crate::tile_identity::is_singleton_utility_pair_key;
+    let mut gone_by_pair: Vec<(String, Vec<usize>)> = Vec::new();
+    for (index, tile) in board.tiles.iter().enumerate() {
+        let gone = (tile.state == "matched" || tile.state == "removed") && !tile.truthy("sealed");
+        if !gone || utility(&tile.pair_key) {
+            continue;
+        }
+        match gone_by_pair.iter_mut().find(|(k, _)| *k == tile.pair_key) {
+            Some((_, cells)) => cells.push(index),
+            None => gone_by_pair.push((tile.pair_key.clone(), vec![index])),
+        }
+    }
+    let whole: Vec<&(String, Vec<usize>)> = gone_by_pair.iter().filter(|(_, c)| c.len() == 2).collect();
+    let popped = |e: &&(String, Vec<usize>)| board.tiles[e.1[0]].rest.get("brokenByChunk") == Some(&Value::Bool(true));
+    let mut pool: Vec<&(String, Vec<usize>)> = whole.iter().filter(|e| popped(e)).copied().collect();
+    pool.extend(whole.iter().filter(|e| !popped(e)).copied());
+    let reuse: Vec<Vec<usize>> = pool.into_iter().take(want as usize).map(|(_, c)| c.clone()).collect();
+    if reuse.is_empty() {
+        return false;
+    }
+    let fresh = crate::board_layers_rules::fresh_board_faces(&board.tiles, board.level);
+    let level = board.level;
+    for (slot, cells) in reuse.iter().enumerate() {
+        let (symbol, label) = match fresh.get(slot) {
+            Some(face) => (face.symbol.clone(), face.label.clone()),
+            None => (format!("V{}", slot + 1), format!("Void {}", slot + 1)),
+        };
+        let pair_key = format!("{}-void-{}-{}", num(level), num(mismatch_count), slot);
+        let suit = crate::tile_suit_rules::TILE_SUITS[pick_rng_index(&mut rng, 4)];
+        let atomic = crate::board_tile_generation_rules::atomic_variant_for_pair_key(&pair_key);
+        for (half, &cell) in cells.iter().enumerate() {
+            let mut rest = crate::state::Rest::default();
+            rest.insert("symbol".into(), json!(symbol));
+            rest.insert("label".into(), json!(label));
+            rest.insert("atomicVariant".into(), json!(atomic));
+            rest.insert("suit".into(), json!(suit));
+            board.tiles[cell] = Tile { id: format!("{}-{}", pair_key, if half == 0 { "A" } else { "B" }), pair_key: pair_key.clone(), state: "hidden".into(), rest };
+        }
+    }
+    let movable: Vec<usize> = (0..board.tiles.len()).filter(|&i| board.tiles[i].state == "hidden" && !utility(&board.tiles[i].pair_key)).collect();
+    let mut order: Vec<Tile> = movable.iter().map(|&i| board.tiles[i].clone()).collect();
+    let mut index = order.len();
+    while index > 1 {
+        index -= 1;
+        let swap = pick_rng_index(&mut rng, index + 1);
+        order.swap(index, swap);
+    }
+    for (slot, &cell) in movable.iter().enumerate() {
+        board.tiles[cell] = order[slot].clone();
+    }
+    board.matched_pairs = (board.matched_pairs - reuse.len() as f64).max(0.0);
+    true
 }

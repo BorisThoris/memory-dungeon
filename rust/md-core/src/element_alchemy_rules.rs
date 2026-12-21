@@ -19,7 +19,7 @@ pub fn tile_charge(tile: &Tile) -> f64 {
     }
 }
 
-fn element_neutralizes(suit: &str) -> &'static str {
+pub(crate) fn element_neutralizes(suit: &str) -> &'static str {
     match suit {
         "tide" => "ember",
         "ember" => "bone",

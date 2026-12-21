@@ -3,7 +3,7 @@
 use serde_json::Value;
 
 use crate::state::{string_array, RunState};
-use crate::{unsupported, Step};
+use crate::Step;
 
 pub const MATCH_DELAY_MS: f64 = 850.0;
 const ECHO_EXTRA_RESOLVE_MS: f64 = 380.0;
@@ -47,18 +47,6 @@ fn flip_resolve_delay_ms(run: &RunState, flipped: &[String]) -> Option<f64> {
     Some(ms)
 }
 
-/// Fail closed on what the flip reads that is not ported: Triples and Sequences, Element pairs.
-fn check_supported(run: &RunState) -> Result<(), String> {
-    let board = run.board.as_ref().expect("checked");
-    if board.rest.get("tripleKeys").is_some_and(|v| v.as_array().is_some_and(|a| !a.is_empty())) {
-        return unsupported("match_rule.triples");
-    }
-    if board.str("matchRule") == Some("element_pairs") {
-        return unsupported("match_rule.element_pairs");
-    }
-    Ok(())
-}
-
 pub fn flip_tile(run: &RunState, tile_id: &str) -> Step {
     let Some(board) = run.board.as_ref() else { return Ok(run.clone()) };
     let current = board.flipped_tile_ids.clone();
@@ -69,9 +57,9 @@ pub fn flip_tile(run: &RunState, tile_id: &str) -> Step {
     if run.status != "playing" && !gambit_third_while_resolving {
         return Ok(run.clone());
     }
-    check_supported(run)?;
-
-    let allow_third = run.gambit_available_this_floor && !run.gambit_third_flip_used && current.len() == 2;
+    // Two of a three up (`match-rule-rules.ts`): the turn goes on to its third card.
+    let triple_waiting = crate::resolve::pending_triple_key(board, &current).is_some();
+    let allow_third = triple_waiting || (run.gambit_available_this_floor && !run.gambit_third_flip_used && current.len() == 2);
     let max_flips = if allow_third { 3 } else { 2 };
     if current.len() >= max_flips {
         return Ok(run.clone());
@@ -108,11 +96,20 @@ pub fn flip_tile(run: &RunState, tile_id: &str) -> Step {
     let mut flipped = current.clone();
     flipped.push(tile_id.to_string());
     let first = current.first().and_then(|id| board.tile(id));
-    // No Triples or Element pairs here (checked above): two cards resolve at once when they are a pair.
-    let resolves_match_immediately = flipped.len() == 2 && first.is_some_and(|f| tiles_are_pair_match(f, tile));
+    // No Triples here (checked above): two cards resolve at once when they are a pair, on Element pairs two plain cards
+    // of one element too (`tilesMatchOnBoard`).
+    let opens_three = flipped.len() == 2 && crate::resolve::pending_triple_key(board, &flipped).is_some();
+    let resolves_match_immediately = flipped.len() == 2
+        && !opens_three
+        && !crate::resolve::is_triple_key(board, &tile.pair_key)
+        && first.is_some_and(|f| tiles_are_pair_match(f, tile) || crate::resolve::element_pair_match(board, f, tile));
 
     let mut resolve_remaining_ms = next.timer_state.resolve_remaining_ms;
-    if flipped.len() == 2 {
+    if opens_three {
+        resolve_remaining_ms = Some(0.0);
+    } else if flipped.len() == 3 && triple_waiting {
+        resolve_remaining_ms = Some(if first.is_some_and(|f| tiles_are_pair_match(f, tile)) { 0.0 } else { MATCH_DELAY_MS * next.resolve_delay_multiplier });
+    } else if flipped.len() == 2 {
         resolve_remaining_ms = if resolves_match_immediately { Some(0.0) } else { flip_resolve_delay_ms(&next, &flipped) };
     } else if flipped.len() == 3 {
         resolve_remaining_ms = Some(MATCH_DELAY_MS * next.resolve_delay_multiplier);
@@ -123,7 +120,7 @@ pub fn flip_tile(run: &RunState, tile_id: &str) -> Step {
         let dropped = next.nni("masksDroppedThisFloor") + 1.0;
         next.set("masksDroppedThisFloor", dropped.into());
     }
-    next.status = if flipped.len() >= 2 { "resolving".into() } else { "playing".into() };
+    next.status = if flipped.len() >= 2 && !opens_three { "resolving".into() } else { "playing".into() };
     let board = next.board.as_mut().expect("board");
     for candidate in board.tiles.iter_mut() {
         if candidate.id == tile_id {

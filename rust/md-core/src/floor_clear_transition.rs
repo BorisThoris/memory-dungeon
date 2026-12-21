@@ -52,7 +52,7 @@ fn pair_count(board: &Board) -> Option<f64> {
 }
 
 /// What the clear reads that md-core does not play, before anything is computed.
-fn check_supported(run: &RunState, cleared: &Board) -> Result<(), String> {
+fn check_supported(run: &RunState, _cleared: &Board) -> Result<(), String> {
     check_no_depth(run)?;
     if non_empty_array(run, "fusions") {
         return Err("relic.fusions".into());
@@ -63,15 +63,6 @@ fn check_supported(run: &RunState, cleared: &Board) -> Result<(), String> {
     if run.get("descentPace").and_then(Value::as_str) == Some("fast") {
         return Err("pace.fast".into());
     }
-    // `wardenTestHolds({...run, board: clearedBoard}) && !run.wardenFelled`: the Warden deals again (Depth is refused above).
-    let severity = run.get("realmSeverity").and_then(Value::as_str);
-    if run.run_rules_version >= WARDEN_TEST_FROM
-        && cleared.str("floorArchetypeId") == Some("warden_hall")
-        && matches!(severity, Some("wild" | "raging"))
-        && !run.get("wardenFelled").is_some_and(js_truthy)
-    {
-        return Err("floor.warden_redeal".into());
-    }
     if uses_elemental_loot(run) {
         return Err("elemental_loot".into());
     }
@@ -79,6 +70,50 @@ fn check_supported(run: &RunState, cleared: &Board) -> Result<(), String> {
 }
 
 /// `finalizeLevel(run, clearedBoard)`.
+const WARDEN_DEAL_AGAIN_PAIRS: usize = 6;
+
+/// `wardenDealsAgain`: six pairs the floor has taken come back face down with fresh faces.
+fn warden_deals_again(board: &Board, seed: &str) -> Board {
+    use crate::rng::{hash_string_to_seed, mulberry, pick_rng_index, shuffle_with_rng};
+    let mut rng = mulberry(hash_string_to_seed(seed));
+    let mut gone_by_pair: Vec<(String, Vec<usize>)> = Vec::new();
+    for (index, tile) in board.tiles.iter().enumerate() {
+        if (tile.state != "matched" && tile.state != "removed") || crate::tile_identity::is_singleton_utility_pair_key(&tile.pair_key) {
+            continue;
+        }
+        match gone_by_pair.iter_mut().find(|(k, _)| *k == tile.pair_key) {
+            Some((_, cells)) => cells.push(index),
+            None => gone_by_pair.push((tile.pair_key.clone(), vec![index])),
+        }
+    }
+    let pairs: Vec<Vec<usize>> = gone_by_pair.into_iter().map(|(_, c)| c).filter(|c| c.len() == 2).collect();
+    let cells: Vec<Vec<usize>> = shuffle_with_rng(&mut rng, &pairs).into_iter().take(WARDEN_DEAL_AGAIN_PAIRS).collect();
+    if cells.is_empty() {
+        return board.clone();
+    }
+    let faces = crate::board_layers_rules::fresh_board_faces(&board.tiles, board.level);
+    let mut next = board.clone();
+    let num = crate::jsmath::num_to_string;
+    for (slot, pair) in cells.iter().enumerate() {
+        let (symbol, label) = match faces.get(slot) {
+            Some(face) => (face.symbol.clone(), face.label.clone()),
+            None => (format!("W{}", slot + 1), format!("Warden {}", slot + 1)),
+        };
+        let pair_key = format!("{}-warden-{}-{}-{}", num(board.level), seed.encode_utf16().count(), slot, pick_rng_index(&mut rng, 1_000_000));
+        let suit = crate::tile_suit_rules::TILE_SUITS[pick_rng_index(&mut rng, 4)];
+        for (half, &cell) in pair.iter().enumerate() {
+            let mut rest = crate::state::Rest::default();
+            rest.insert("symbol".into(), json!(symbol));
+            rest.insert("label".into(), json!(label));
+            rest.insert("atomicVariant".into(), json!(crate::board_tile_generation_rules::atomic_variant_for_pair_key(&pair_key)));
+            rest.insert("suit".into(), json!(suit));
+            next.tiles[cell] = crate::state::Tile { id: format!("{}-{}", pair_key, if half == 0 { "A" } else { "B" }), pair_key: pair_key.clone(), state: "hidden".into(), rest };
+        }
+    }
+    next.matched_pairs = (board.matched_pairs - cells.len() as f64).max(0.0);
+    next
+}
+
 pub fn finalize_level(run: &RunState, cleared_board: &Board) -> Result<RunState, String> {
     if run.status == "levelComplete"
         && run.last_level_result.as_ref().and_then(|r| r.get("level")).and_then(Value::as_f64) == Some(cleared_board.level)
@@ -135,6 +170,26 @@ pub fn finalize_level(run: &RunState, cleared_board: &Board) -> Result<RunState,
     } else {
         run
     };
+
+    // The complete Warden: behind the wild or raging door, a board cleared without the release of twelve is dealt again,
+    // and the floor goes on (`warden-rules.ts`).
+    let severity = run.get("realmSeverity").and_then(Value::as_str);
+    if run.run_rules_version >= WARDEN_TEST_FROM
+        && cleared_board.str("floorArchetypeId") == Some("warden_hall")
+        && (matches!(severity, Some("wild" | "raging")) || crate::common::depth_has(run, "warden_always"))
+        && !run.get("wardenFelled").is_some_and(js_truthy)
+    {
+        let dealt = run.nni("wardenDealsAgainThisFloor");
+        let num = crate::jsmath::num_to_string;
+        let seed = format!("warden-deal:{}:{}:{}:{}", num(run.run_seed.floor()), num(run.run_rules_version), num(cleared_board.level), num(dealt));
+        let mut next = run.clone();
+        next.status = "playing".into();
+        let mut board = warden_deals_again(cleared_board, &seed);
+        board.flipped_tile_ids = Vec::new();
+        next.board = Some(board);
+        next.set("wardenDealsAgainThisFloor", json!(dealt + 1.0));
+        return Ok(next);
+    }
 
     let mut board = cleared_board.clone();
     if spiral {
@@ -293,8 +348,19 @@ pub fn finalize_level(run: &RunState, cleared_board: &Board) -> Result<RunState,
     if let (Some(id), Some(c)) = (&realm_id, carryover) {
         let camp = run.run_rules_version >= CAMP_RULES_VERSION;
         let doors = roll_realm_doors(run.run_seed, level, Some(id));
-        // Depth's `no_calm_door` is refused above (Depth 0 only), so offered doors stand as rolled.
-        let realm_doors = if camp && !boss_doors { Value::Null } else { Value::Array(doors.clone()) };
+        // Depth 4 (`depth-rules.ts`): before an act boss, the calm door is wild.
+        let no_calm = boss_doors && crate::common::depth_has(run, "no_calm_door");
+        let offered: Vec<Value> = doors
+            .iter()
+            .map(|door| {
+                let mut door = door.clone();
+                if no_calm && door.get("severity").and_then(Value::as_str) == Some("calm") {
+                    door["severity"] = json!("wild");
+                }
+                door
+            })
+            .collect();
+        let realm_doors = if camp && !boss_doors { Value::Null } else { Value::Array(offered) };
         next.set("realmDoors", realm_doors);
         next.set("nextRealm", if camp && !boss_doors { doors[0].clone() } else { Value::Null });
         let mut floors = run.get("realmFloorsThisRun").and_then(Value::as_object).cloned().unwrap_or_default();

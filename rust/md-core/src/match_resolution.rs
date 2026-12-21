@@ -31,10 +31,83 @@ use crate::turn_match_board_resolution_rules::{resolve_turn_match_board_resoluti
 /// Hearts (Cinder and Bone through the pool; Tide here; Moss refused below), the Halo and the Crown (score factors).
 const MATCH_PORTED_RELICS: &[&str] = &[
     "deep_pockets", "gilded_chain", "long_look", "tallow_candle", "misers_purse", "tide_heart", "moss_heart",
-    "minted_halo", "glass_crown", "cinder_heart", "bone_heart", "interest_coin",
+    "minted_halo", "glass_crown", "cinder_heart", "bone_heart", "interest_coin", "gamblers_purse", "frenzy_dial", "second_wind",
 ];
 
-const MATCH_REFUSED_MUTATORS: [(&str, &str); 2] = [("n_back_anchor", "mutator.n_back_anchor"), ("looking_glass", "mutator.looking_glass")];
+const MATCH_REFUSED_MUTATORS: [(&str, &str); 0] = [];
+const LOOKING_GLASS_EVERY_MATCHES: f64 = 3.0;
+
+/// `lookingGlassSwaps` (`looking-glass-rules.ts`): each cell with its reflection across the board's long side, unless either
+/// holds a card that stays.
+fn looking_glass_swaps(board: &Board, pinned: &[String], stays: &[String]) -> Vec<(usize, usize)> {
+    let count = board.tiles.len();
+    let columns = nni_value(board.rest.get("columns")).floor().max(1.0) as usize;
+    let left_right = nni_value(board.rest.get("columns")) >= nni_value(board.rest.get("rows"));
+    let mut lines: Vec<Vec<usize>> = Vec::new();
+    if left_right {
+        let mut start = 0;
+        while start < count {
+            lines.push((start..count.min(start + columns)).collect());
+            start += columns;
+        }
+    } else {
+        for column in 0..columns {
+            lines.push((column..count).step_by(columns).collect());
+        }
+    }
+    let stay = |i: usize| pinned.contains(&board.tiles[i].id) || stays.contains(&board.tiles[i].id);
+    let mut swaps = Vec::new();
+    for line in lines {
+        if line.len() < 2 {
+            continue;
+        }
+        let (mut i, mut j) = (0, line.len() - 1);
+        while i < j {
+            let (a, b) = (line[i], line[j]);
+            if !stay(a) && !stay(b) {
+                swaps.push((a, b));
+            }
+            i += 1;
+            j -= 1;
+        }
+    }
+    swaps
+}
+const ANCHOR_PATIENCE_MATCHES: f64 = 2.0;
+const ANCHOR_BONUS_LINKS: f64 = 1.0;
+
+/// `resolveAnchorAfterMatch` (`n-back-anchor-rules.ts`): (anchor pair key, matched the anchor, matches since it was set).
+fn resolve_anchor_after_match(run: &RunState, board: &Board, matched_pair_key: &str) -> (Option<String>, bool, f64) {
+    let before = run.get("nBackAnchorPairKey").and_then(Value::as_str).map(str::to_string);
+    let anchor_matched = before.as_deref() == Some(matched_pair_key);
+    let mut halves: Vec<(String, u32)> = Vec::new();
+    for tile in board.tiles.iter().filter(|t| !crate::common::is_singleton_utility_pair_key(&t.pair_key) && t.state == "hidden") {
+        match halves.iter_mut().find(|(k, _)| *k == tile.pair_key) {
+            Some(entry) => entry.1 += 1,
+            None => halves.push((tile.pair_key.clone(), 1)),
+        }
+    }
+    // `.sort()`: UTF-16 order, byte order for these ASCII keys.
+    let mut candidates: Vec<String> = halves.into_iter().filter(|(_, n)| *n == 2).map(|(k, _)| k).collect();
+    candidates.sort();
+    let standing = before.as_ref().is_some_and(|k| candidates.contains(k));
+    let patience = run.nni("nBackMatchCounter") + 1.0;
+    if standing && !anchor_matched && patience < ANCHOR_PATIENCE_MATCHES {
+        return (before, anchor_matched, patience);
+    }
+    let pool: Vec<String> = if candidates.len() > 1 { candidates.into_iter().filter(|k| Some(k) != before.as_ref()).collect() } else { candidates };
+    if pool.is_empty() {
+        return (None, anchor_matched, 0.0);
+    }
+    let mut rng = crate::rng::mulberry(crate::rng::hash_string_to_seed(&format!(
+        "anchor:{}:{}:{}:{}",
+        crate::jsmath::num_to_string(run.run_seed),
+        crate::jsmath::num_to_string(run.run_rules_version),
+        crate::jsmath::num_to_string(board.level),
+        crate::jsmath::num_to_string(run.nni("matchResolutionsThisFloor"))
+    )));
+    (Some(pool[crate::rng::pick_rng_index(&mut rng, pool.len())].clone()), anchor_matched, 0.0)
+}
 
 const RELICS_DECIDE_FROM: f64 = 109.0;
 const RELIC_REWORK_FROM: f64 = 110.0;
@@ -58,7 +131,7 @@ fn check_match_supported(run: &RunState, _board: &Board) -> Result<(), String> {
     if let Some(id) = run.relics.iter().find(|id| !ready.contains(&id.as_str()) && !MATCH_PORTED_RELICS.contains(&id.as_str())) {
         return Err(format!("relic.{id}"));
     }
-    for key in ["evolutions", "fusions", "awakened"] {
+    for key in ["fusions", "awakened"] {
         if run.get(key).and_then(Value::as_array).is_some_and(|a| !a.is_empty()) {
             return Err(format!("relic.{key}"));
         }
@@ -67,9 +140,6 @@ fn check_match_supported(run: &RunState, _board: &Board) -> Result<(), String> {
         if run.has_mutator(mutator) {
             return Err(feature.into());
         }
-    }
-    if run.get("comboCashIn") == Some(&Value::Bool(true)) {
-        return Err("combo.cash_in".into());
     }
     for id in ["mend_thread", "kinship_knot"] {
         if run.get("relicPoolFloorState").and_then(|s| s.get(id)).and_then(|s| s.get("armed")) == Some(&Value::Bool(true)) {
@@ -364,12 +434,22 @@ fn findable_score(kind: Option<&str>) -> f64 {
 
 /// `resolveMatchedPair` for two flips (no third card).
 pub fn resolve_matched_pair(run: &RunState, source_board: &Board, first: &Tile, second: &Tile) -> Result<RunState, String> {
+    resolve_matched_pair_with_third(run, source_board, first, second, None, false)
+}
+
+/// `resolveMatchedPair` with a Triples three's third card, claimed with the other two (`claimThird`).
+pub fn resolve_matched_pair_with_third(run: &RunState, source_board: &Board, first: &Tile, second: &Tile, third: Option<&str>, claim_third: bool) -> Result<RunState, String> {
     check_match_supported(run, source_board)?;
     let claim = derive_match_claim_context(first, second);
-    if claim.used_wild {
-        return Err("wild.match".into());
-    }
     let mut claimed_run = run.clone();
+    // `consumeWildMatchThroughGameplayCore`: a joker's match spends a wild match while one is left (the core takes it only
+    // for the joker and its partner, both face up and a pair).
+    if claim.used_wild && run.nni("wildMatchesRemaining") > 0.0 {
+        let (wild, paired) = if first.pair_key == crate::common::WILD_PAIR_KEY { (first, second) } else { (second, first) };
+        if wild.id != paired.id && wild.pair_key == crate::common::WILD_PAIR_KEY && wild.state == "flipped" && paired.state == "flipped" && crate::flip::tiles_are_pair_match(wild, paired) {
+            claimed_run.set("wildMatchesRemaining", json!(run.nni("wildMatchesRemaining") - 1.0));
+        }
+    }
     match claim.claimed_findable_kind.as_deref() {
         Some("meteor_shard") => {
             let n = claimed_run.nni("meteorCharges") + 1.0;
@@ -381,14 +461,11 @@ pub fn resolve_matched_pair(run: &RunState, source_board: &Board, first: &Tile, 
     let run = &claimed_run;
     // A migrated findable pays what the core pays; any other pays its flat score (`FINDABLE_MATCH_SCORE`).
     let findable_bonus = if claim.claimed_findable_kind.as_deref() == Some("score_glint") { findable_score(Some("score_glint")) } else { claim.findable_score_bonus };
-    let resolution = resolve_turn_match_board_resolution(run, source_board, &first.id, &second.id, None, false);
+    let resolution = resolve_turn_match_board_resolution(run, source_board, &first.id, &second.id, third, claim_third);
     let board = resolution.board;
     let chunk = resolution.chunk_break;
     let chunk_findable = findable_score(chunk.claimed_findable_kind.as_deref());
     let traits = match_trait_reward(source_board, &[first, second]);
-    if traits.sticky_block_index.is_some() && run.has_relic("stasis_anchor") {
-        return Err("relic_pool.stasis_anchor".into());
-    }
     let peek_gain = traits.peek_gain;
     let trait_score = traits.score_bonus;
     let scoring = resolve_turn_match_scoring_summary(
@@ -423,6 +500,17 @@ pub fn resolve_matched_pair(run: &RunState, source_board: &Board, first: &Tile, 
     if run.has_mutator("restless_floor") {
         let swaps = restless_swaps(run, &spun_board, &cleanup.pinned_tile_ids, turns);
         drifted = !swaps.is_empty();
+        apply_swaps(&mut board_after_drift, &swaps);
+    }
+    // The looking glass turns on every third match of the floor, before anything that reads where cards are.
+    let glass_turns = run.has_mutator("looking_glass") && {
+        let after = nni_value(progress.get("matchResolutionsThisFloor"));
+        after > 0.0 && after.floor() % LOOKING_GLASS_EVERY_MATCHES == 0.0
+    };
+    if glass_turns {
+        let mut stays = vec![first.id.clone(), second.id.clone()];
+        stays.extend(source_board.tiles.iter().filter(|t| chunk.broken_pair_keys.contains(&t.pair_key)).map(|t| t.id.clone()));
+        let swaps = looking_glass_swaps(&board_after_drift, &cleanup.pinned_tile_ids, &stays);
         apply_swaps(&mut board_after_drift, &swaps);
     }
     // The lantern, the Tallow Candle and the combo's afterglow.
@@ -462,25 +550,39 @@ pub fn resolve_matched_pair(run: &RunState, source_board: &Board, first: &Tile, 
     })?;
     let board_after_realm = realm.board.clone();
     let stats = normalize_session_stats(&run.stats);
-    let streak_after = nni(scoring.current_streak);
+    let anchor = if run.has_mutator("n_back_anchor") { Some(resolve_anchor_after_match(run, &board_after_realm, &first.pair_key)) } else { None };
+    let anchor_matched = anchor.as_ref().is_some_and(|a| a.1);
+    let streak_after = nni(scoring.current_streak) + if anchor_matched { ANCHOR_BONUS_LINKS } else { 0.0 };
 
     let mut next = run.clone();
     next.status = "playing".into();
     next.board = Some(board_after_realm.clone());
     next.set("shiftingSpotlightNonce", spotlight_nonce);
     next.set("restlessDriftsThisFloor", json!(run.nni("restlessDriftsThisFloor") + if drifted { 1.0 } else { 0.0 }));
-    next.set("lookingGlassTurnsThisFloor", json!(run.nni("lookingGlassTurnsThisFloor")));
-    next.set("lanternLitTileIds", lantern_lit.clone().into());
+    next.set("lookingGlassTurnsThisFloor", json!(run.nni("lookingGlassTurnsThisFloor") + if glass_turns { 1.0 } else { 0.0 }));
+    // Lantern of Recall: what was lit stays lit for the floor, the new light added to it.
+    if crate::common::has_evolution(run, "lantern_of_recall") {
+        let kept: Vec<String> = crate::common::uniq(string_array(run.get("lanternLitTileIds")).into_iter().chain(lantern_lit.iter().cloned()))
+            .into_iter()
+            .filter(|id| board_after_realm.tiles.iter().any(|t| t.id == *id && t.state == "hidden"))
+            .collect();
+        next.set("lanternLitTileIds", kept.into());
+    } else {
+        next.set("lanternLitTileIds", lantern_lit.clone().into());
+    }
     next.set("lanternLightsThisFloor", json!(run.nni("lanternLightsThisFloor") + if lantern_lights && !lantern_lit.is_empty() { 1.0 } else { 0.0 }));
     next.set("heatPerkTurnsThisFloor", json!(run.nni("heatPerkTurnsThisFloor") + if combo_heat_perks_active(&heat) { 1.0 } else { 0.0 }));
     next.set("wildMatchesRemaining", json!(run.nni("wildMatchesRemaining")));
+    if claim.used_wild {
+        next.set("powersUsedThisRun", json!(true));
+    }
     next.set("peekCharges", json!(run.nni("peekCharges") + peek_gain));
     next.set("shuffleCharges", json!(run.nni("shuffleCharges")));
     next.set("regionShuffleCharges", json!(run.nni("regionShuffleCharges")));
     next.set("flashPairCharges", json!(run.nni("flashPairCharges")));
-    next.set("nBackMatchCounter", json!(followup_n_back_counter(run)));
-    next.set("nBackAnchorPairKey", Value::Null);
-    next.set("anchorClaimsThisFloor", json!(run.nni("anchorClaimsThisFloor")));
+    next.set("nBackMatchCounter", json!(anchor.as_ref().map_or_else(|| followup_n_back_counter(run), |a| a.2)));
+    next.set("nBackAnchorPairKey", anchor.as_ref().and_then(|a| a.0.clone()).map_or(Value::Null, Value::from));
+    next.set("anchorClaimsThisFloor", json!(run.nni("anchorClaimsThisFloor") + if anchor_matched { 1.0 } else { 0.0 }));
     let mut keys = string_array(run.get("matchedPairKeysThisRun"));
     keys.push(scoring.encore_key.clone());
     next.set("matchedPairKeysThisRun", keys.into());
@@ -518,6 +620,10 @@ pub fn resolve_matched_pair(run: &RunState, source_board: &Board, first: &Tile, 
         next.set("gold", json!(gold));
         next.set("comboRungGold", json!(run.nni("comboRungGold") + rung_gold));
     }
+    // Cash in: the multiplier's share and the rung gold wait in the pot.
+    if crate::combo_cash_in_rules::active(run) {
+        crate::combo_cash_in_rules::pot_match(run, &mut next, scoring.match_score, scoring.combo_multiplier, rung_gold);
+    }
     let snapshot = next.clone();
     apply_realm_turn_to_run(&snapshot, &realm, &mut next);
     if let Some(board) = next.board.clone() {
@@ -540,6 +646,16 @@ pub fn resolve_matched_pair(run: &RunState, source_board: &Board, first: &Tile, 
     apply_relic_match(run, &mut next, first.suit(), &matched_ids, &candle_lit_ids);
     let clears = is_board_complete(next.board.as_ref().unwrap_or(&spun_board));
     on_pool_match(run, &mut next, &PoolMatch { tiles: [first, second], clears, pop_pairs: chunk.broken_pair_keys.len() as f64 })?;
+    // `onPoolStasisLock`: the Stasis Anchor shows the card a match locked, until the next flip; a lock released as
+    // stranded shows nothing.
+    if let Some(locked) = traits.sticky_block_index {
+        if crate::relic_pool::live(run).contains(&"stasis_anchor") && next.sticky_block_index == Some(locked as f64) {
+            let id = next.board.as_ref().and_then(|b| b.tiles.get(locked)).filter(|t| t.state == "hidden").map(|t| t.id.clone());
+            if let Some(id) = id {
+                crate::relic_pool::light_cards(&mut next, "stasis_anchor", &[id], "reveal");
+            }
+        }
+    }
     let completion = next.board.clone().unwrap_or(spun_board);
     if is_board_complete(&completion) {
         return crate::floor_clear_transition::finalize_level(&next, &completion);

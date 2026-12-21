@@ -35,6 +35,7 @@ pub fn miss_bank_floor_grant(run: &RunState) -> f64 {
 pub fn miss_bank_cap_plain(run: &RunState) -> f64 {
     MISS_BANK_CAP + (board_pairs(run) / MISS_BANK_CAP_PAIRS).floor() + crate::run_relic_rules::relic_rank(run, "deep_pockets")
         - if run.has_relic("misers_purse") { 1.0 } else { 0.0 }
+        - if crate::common::depth_has(run, "bank_cap_down") { 1.0 } else { 0.0 }
 }
 
 fn grant_floor(grant: &Grant) -> f64 {
