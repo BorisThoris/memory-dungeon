@@ -88,12 +88,13 @@ rust/
   md-core/      the rules: run state, board, turns, miss bank, floors, store, mutators, relics, realms.
                 No I/O, no clock, no floats from the host. Deterministic. Compiles to wasm and native.
   md-parity/    the parity harness (native binary): replays TS-recorded traces through md-core.
-  parity/       the TS recorder (tsx scripts that import src/shared read-only and write traces).
+  parity/       the TS recorders (tsx scripts that import src/shared read-only and write traces and save corpora).
+  md-platform/  saves and settings (the TS JSON format, its normalizer), the storage trait with a native and a
+                web impl; Steam to come (section 2.7).
   -- later --
   md-render/    wgpu renderer: board (instanced), rooms (layers, life, weather), effects, the pixel style.
   md-ui/        menus, HUD, sheets: layout + cosmic-text, AccessKit tree.
   md-audio/     music and cues.
-  md-platform/  saves, settings, Steam, web storage; one trait, a native and a web impl.
   md-app/       the game: winit loop, scenes, input (keyboard, mouse, touch, gamepad via gilrs).
 ```
 
@@ -164,6 +165,46 @@ rust/
 - Natively the file lives where Electron's does today, so Steam Cloud's Auto-Cloud rows (`STEAM_CLOUD_SETUP.md`)
   stay valid. On the web, `localStorage`/IndexedDB under the same keys.
 
+**Done (2026-12-21, `rust/md-platform`).**
+- `normalize.rs` ports `normalizeUnknownSaveData`, `normalizeUnknownSaveDataOrThrow` (what both TS loaders call) and
+  every sub-normalizer it reaches: settings and key bindings, the run summary with its contract flags, the run
+  history, the Descent, replay, daily and weekly records, challenges, kits, kit marks, the playtest records and
+  answers, cosmetics, relic bans, the unlock tags and the migration gate. It works on `serde_json::Value` line for
+  line, so absent, `null` and `false` stay apart and every output object has the TS's key order (including
+  `DEFAULT_SETTINGS`' own order on a save that never went through the normalizer).
+- `journal_schema.rs` interprets the zod schemas of the gameplay journals with zod 4's semantics (strict objects,
+  defaults on absent only, `.int()` as a safe integer, exact tuples, UTF-16 lengths, schema key order).
+- `js_date.rs` ports V8's `Date.parse` whole (the ISO form and the legacy fallback that accepts "hello 1"), because a
+  run-history row is kept only when its date parses. `js.rs` holds the rest of the JS semantics: one `f64` number
+  type, `Math.round`, UTF-16 `length`/`slice`, JS whitespace for `trim` and `\s`, `JSON.stringify`'s text.
+- `model.rs` types `SaveData` with serde: every number a `JsNum` (`f64`), optional fields `Option` (absent when
+  `None`), absent-or-`null` fields a `Field`, unknown fields in a flattened `rest`, field order the TS's.
+- `machine_local.rs` and `platform.rs`: the `SaveStorage` trait; `NativeSaveStore` writes Electron's two files
+  (`<app data>/Memory Dungeon/memory-dungeon-save.json` as `{"saveData": ...}` tab-indented without the
+  machine-local settings, and `memory-dungeon-machine-local.json`), migrates a pre-SR-A7 file as
+  `migrateMachineLocalState` does and quarantines an unreadable file as `save-recovery.ts` does; `WebSaveStore`
+  keeps the save under `memory-dungeon-save-data` (unreadable copies under `memory-dungeon-save-data.unreadable.<time>`,
+  three kept) over a `KeyValueStorage` trait, with an in-memory store for tests.
+- **Proof** (`rust/parity/save-run.sh`): a vitest run of the 23 test files that call the save boundary, with its
+  exports wrapped (`save-capture.vitest.config.mts`), captures every value the tests hand it (547 calls, 274
+  distinct JSON inputs; 63 calls passed `undefined`, recorded once as `null`). `record-saves.ts` adds the repo's
+  save file and 3,211 generated saves (a save that reaches every optional branch, schema versions 0 to 12 and odd
+  ones, one-field damage at every path, over-limit lists, key-binding clashes, JS whitespace and UTF-16 edge strings,
+  131 date strings, day and week keys, whole and damaged journals, duplicate keys) and runs all 3,486 through the TS.
+  `save-parity` checks, per case, the normalized value (keys in order, numbers as f64), its `JSON.stringify` text
+  byte for byte, the OrThrow refusal and its message, the desktop file's text byte for byte, and that the
+  TS-written text loads into the typed `SaveData` and writes back the same text. Also 272 `overlayMachineLocalSettings`
+  cases, 131 `Date.parse` values (exact) and the id lists. A red check breaks one constant and expects failures.
+- Result: **3,483 of 3,486 cases identical on every check, 0 differ**; overlay 272/272, dates 131/131, catalog equal.
+  The 3 others cannot be represented in Rust at all and are counted apart, never as matched: a JSON number past
+  f64 (`1e999`, which `JSON.parse` reads as `Infinity` and serde_json refuses) and two lone UTF-16 surrogates (a
+  `\ud83d` escape in the input, and a session id whose `slice(0, 64)` cuts an emoji in half). Neither is something
+  the TS build writes except the last, which needs a 63-character session id followed by an emoji; the Rust port
+  drops the half character instead.
+- Known limits: `Date.parse` reads an offset-less time as UTC, where JS uses the machine's zone; that changes the
+  answer only within a day of the year-275760 edge. The wasm binding of `WebSaveStore` to `window.localStorage`
+  is not written yet (section 5).
+
 ### 2.7 Steam and Electron
 
 - The Steam build becomes a native Rust binary (Windows, Linux/Deck; macOS later). `steamworks-rs`
@@ -172,6 +213,10 @@ rust/
   Until then, an intermediate option costs little: Electron can host the wasm build unchanged, since it runs the
   web build today.
 - The Android TWA keeps wrapping the web build.
+- *Not started (2026-12-21):* `md-platform` has saves and settings but no Steamworks yet: achievements,
+  leaderboards (the daily and weekly boards), rich presence, the overlay and the Steam app id check
+  (`src/main/steam*.ts`) are still to port to `steamworks-rs`. Steam Cloud itself needs no code (Auto-Cloud syncs
+  the file `md-platform` writes).
 
 ### 2.8 CSP and the web deploy
 
@@ -228,7 +273,18 @@ One command runs it all: `rust/parity/run.sh` (records the corpus with tsx, then
 
 ## 5. Parity status
 
-See [STATUS.md](STATUS.md), regenerated by `rust/parity/run.sh --report`.
+Rules: see [STATUS.md](STATUS.md), regenerated by `rust/parity/run.sh --report`.
+
+Saves (`rust/parity/save-run.sh`, 2026-12-21): **3,483 of 3,486 recorded saves normalize identically** (274 from
+the TS tests, 1 save file, 3,208 generated; 0 differ; 3 cannot be represented in Rust: a number past f64 and two
+lone surrogates, section 2.6), and every TS-written save round-trips through the typed `SaveData` to the same text.
+`overlayMachineLocalSettings` 272/272, `Date.parse` 131/131, the id lists equal, the red check goes red.
+
+Phase 5 still lacks: Steamworks through `steamworks-rs` (achievements, leaderboards, rich presence, overlay, app id;
+section 2.7), the wasm `localStorage` binding for `WebSaveStore`, the suspended run (`suspendedRun.ts`, the
+renderer's local storage, which does not travel by Steam Cloud), the save-file guard that notices the file
+changing under a running game (`save-file-guard.ts`), the CSP change for wasm (section 2.8), and the packaged smoke
+test and a Steam beta-branch round trip of achievements and cloud (the phase's exit criteria).
 
 ## 6. Risks
 

@@ -1,0 +1,15 @@
+[package]
+name = "md-platform"
+version = "0.1.0"
+edition.workspace = true
+publish = false
+description = "Memory Dungeon's saves and settings: the TS save format with serde, its normalizer, and the platform storage."
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+indexmap = { version = "2", features = ["serde"] }
+
+[features]
+# Breaks one constant on purpose (the encore ledger's cap), for the harness's red check (parity/save-run.sh).
+break-parity = []

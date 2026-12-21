@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["md-core", "md-parity"]
+members = ["md-core", "md-parity", "md-platform"]
 
 [workspace.package]
 edition = "2021"

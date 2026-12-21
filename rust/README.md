@@ -9,6 +9,8 @@ The plan is [`docs/rust-rewrite/PLAN.md`](../docs/rust-rewrite/PLAN.md); the lat
 | `md-parity/` | The harness: replays TS-recorded traces through md-core and reports where they agree. |
 | `parity/record.ts` | The TS recorder (soak players and test-hall walks), read-only imports of `src/shared`. |
 | `parity/run.sh` | One command: record, replay, and the red check. `--report` writes STATUS.md. |
+| `md-platform/` | Saves and settings: `normalizeUnknownSaveData` ported exactly, `SaveData` typed with serde, the native (Electron's files) and web (`localStorage` keys) storage. |
+| `parity/save-run.sh` | The save harness: captures the saves the TS tests use, records them and generated damaged/old saves through the TS (`record-saves.ts`), replays them through md-platform (`save-parity`), and the red check. |
 
 ```bash
 rust/parity/run.sh                 # record (SEEDS=1-4), replay, red check
