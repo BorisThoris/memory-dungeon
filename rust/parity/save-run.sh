@@ -20,6 +20,7 @@ for arg in "$@"; do
   esac
 done
 export CARGO_TARGET_DIR="${CARGO_TARGET_DIR:-target/platform}"
+mkdir -p "$CORPUS"
 if [ "$CAPTURE" = 1 ]; then
   rm -rf "$CORPUS/captured"
   (cd "$REPO" && SAVE_CAPTURE_DIR="$REPO/rust/$CORPUS/captured" node_modules/.bin/vitest run \

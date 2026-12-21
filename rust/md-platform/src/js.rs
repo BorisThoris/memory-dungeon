@@ -165,8 +165,10 @@ pub fn number_to_string(n: f64) -> String {
     let sci = format!("{:e}", n.abs());
     let (mantissa, exponent) = sci.split_once('e').expect("{:e} has an exponent");
     let digits: String = mantissa.chars().filter(|c| *c != '.').collect();
+    let exponent = exponent.parse::<i32>().expect("exponent");
+    let digits = even_on_a_tie(n.abs(), digits, exponent);
     let k = digits.len() as i32;
-    let point = exponent.parse::<i32>().expect("exponent") + 1; // JS's n: the decimal point sits after n digits
+    let point = exponent + 1; // JS's n: the decimal point sits after n digits
     let body = if k <= point && point <= 21 {
         format!("{digits}{}", "0".repeat((point - k) as usize))
     } else if 0 < point && point <= 21 {
@@ -179,6 +181,108 @@ pub fn number_to_string(n: f64) -> String {
         if k == 1 { format!("{digits}e{e}") } else { format!("{}.{}e{e}", &digits[..1], &digits[1..]) }
     };
     format!("{sign}{body}")
+}
+
+/// Number::toString's tie rule: when two digit strings of the shortest length both round-trip and the number lies
+/// exactly halfway between them, ECMAScript takes the even one; Rust's shortest form may take the other (it printed
+/// 2002214577514678.3 for the double whose exact value is ...678.25, where V8 prints ...678.2).
+fn even_on_a_tie(x: f64, digits: String, exponent: i32) -> String {
+    let k = digits.len();
+    // Cheap first: two more digits than the shortest form, rounded; a tie shows there as "50".
+    let near = format!("{:.*e}", k + 1, x);
+    let near_digits: Vec<u8> = near.split_once('e').expect("{:e} has an exponent").0.bytes().filter(|b| *b != b'.').collect();
+    if near_digits.get(k) != Some(&b'5') || near_digits.get(k + 1) != Some(&b'0') {
+        return digits;
+    }
+    // The exact decimal value: no double has more than 767 significant digits.
+    let exact = format!("{:.800e}", x);
+    let (exact_mantissa, exact_exponent) = exact.split_once('e').expect("{:e} has an exponent");
+    if exact_exponent.parse::<i32>().ok() != Some(exponent) {
+        return digits;
+    }
+    let exact_digits: Vec<u8> = exact_mantissa.bytes().filter(|b| *b != b'.').collect();
+    let tie = exact_digits.get(k) == Some(&b'5') && exact_digits[k + 1..].iter().all(|b| *b == b'0');
+    if !tie {
+        return digits;
+    }
+    let lower = String::from_utf8(exact_digits[..k].to_vec()).expect("digits");
+    let Some(upper) = increment_digits(&lower) else { return digits };
+    let parses_back = |candidate: &str| {
+        let text = if candidate.len() == 1 { format!("{candidate}e{exponent}") } else { format!("{}.{}e{exponent}", &candidate[..1], &candidate[1..]) };
+        text.parse::<f64>().ok() == Some(x)
+    };
+    let even = |candidate: &str| (candidate.as_bytes()[k - 1] - b'0') % 2 == 0;
+    match (parses_back(&lower), parses_back(&upper)) {
+        (true, true) => if even(&lower) { lower } else { upper },
+        _ => digits,
+    }
+}
+
+/// A digit string plus one in its last place, or None when that carries into a new digit.
+fn increment_digits(digits: &str) -> Option<String> {
+    let mut bytes = digits.as_bytes().to_vec();
+    for at in (0..bytes.len()).rev() {
+        if bytes[at] == b'9' {
+            bytes[at] = b'0';
+        } else {
+            bytes[at] += 1;
+            return Some(String::from_utf8(bytes).expect("digits"));
+        }
+    }
+    None
+}
+
+/// `JSON.parse` for a save's text. JSON.stringify writes a lone UTF-16 surrogate (half an emoji, as a `slice` can
+/// leave in a session id or a clipped playtest note) as a `\udXXX` escape, which JS reads back but no Rust string can
+/// hold, so serde_json refuses the whole text. Each lone surrogate escape is read as U+FFFD instead (what a JS
+/// `TextEncoder` writes for one), so such a save still loads rather than being set aside as unreadable.
+pub fn parse_json_text(text: &str) -> serde_json::Result<Value> {
+    match serde_json::from_str(text) {
+        Ok(value) => Ok(value),
+        Err(error) => match without_lone_surrogate_escapes(text) {
+            Some(repaired) => serde_json::from_str(&repaired),
+            None => Err(error),
+        },
+    }
+}
+
+/// The text with every `\uD800`-`\uDFFF` escape that is not half of a valid pair replaced by `\uFFFD`, or None
+/// when it has none. Backslashes only occur inside strings in JSON, so escapes are read in order from the start.
+fn without_lone_surrogate_escapes(text: &str) -> Option<String> {
+    let bytes = text.as_bytes();
+    let unit_at = |at: usize| -> Option<u16> {
+        if bytes.get(at) == Some(&b'\\') && bytes.get(at + 1) == Some(&b'u') {
+            std::str::from_utf8(bytes.get(at + 2..at + 6)?).ok().and_then(|h| u16::from_str_radix(h, 16).ok())
+        } else {
+            None
+        }
+    };
+    let mut out = String::with_capacity(text.len());
+    let mut changed = false;
+    let (mut at, mut copied) = (0, 0);
+    while at < bytes.len() {
+        if bytes[at] != b'\\' {
+            at += 1;
+            continue;
+        }
+        match unit_at(at) {
+            Some(high @ 0xD800..=0xDBFF) if matches!(unit_at(at + 6), Some(0xDC00..=0xDFFF)) => {
+                let _ = high;
+                at += 12;
+            }
+            Some(0xD800..=0xDFFF) => {
+                out.push_str(&text[copied..at]);
+                out.push_str("\\ufffd");
+                at += 6;
+                copied = at;
+                changed = true;
+            }
+            Some(_) => at += 6,
+            None => at += 2, // any other escape, including an escaped backslash
+        }
+    }
+    out.push_str(&text[copied..]);
+    changed.then_some(out)
 }
 
 /// `JSON.stringify(value)`.
@@ -296,6 +400,25 @@ pub fn diff(path: &str, a: &Value, b: &Value, out: &mut Vec<String>) {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_lone_surrogate_escape_reads_as_a_replacement_character() {
+        let text = r#"{"a":"x\ud83d","b":"\ud83d\ude00","c":"\\ud83d","d":"\udc00\ud800"}"#;
+        let value = parse_json_text(text).expect("parses");
+        assert_eq!(value["a"], "x\u{fffd}");
+        assert_eq!(value["b"], "\u{1f600}");
+        assert_eq!(value["c"], "\\ud83d");
+        assert_eq!(value["d"], "\u{fffd}\u{fffd}");
+        assert!(parse_json_text("{not json").is_err());
+    }
+
+    #[test]
+    fn a_tie_between_shortest_forms_prints_the_even_one() {
+        assert_eq!(number_to_string(2002214577514678.2), "2002214577514678.2");
+        assert_eq!(number_to_string(0.1), "0.1");
+        assert_eq!(number_to_string(5e-324), "5e-324");
+        assert_eq!(number_to_string(1.7976931348623157e308), "1.7976931348623157e+308");
+    }
 
     #[test]
     fn numbers_print_as_js_does() {

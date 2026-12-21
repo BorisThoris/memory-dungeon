@@ -22,12 +22,15 @@ import {
     createDefaultSaveData,
     normalizeUnknownSaveData,
     normalizeUnknownSaveDataOrThrow,
+    normalizeUnknownSettings,
+    normalizeUnknownSettingsOrThrow,
     overlayMachineLocalSettings,
     splitMachineLocalSettings
 } from '../../src/shared/save-data';
 import type { RunState } from '../../src/shared/contracts';
 import { SOAK_PLAYERS, soakRun } from '../../src/shared/run-soak';
 import { saveCatalog } from './save-catalog';
+import { gameplayCommandSchema, gameplayEventSchema } from '../../src/shared/gameplay-core-contracts';
 
 if (process.env.TZ !== 'UTC') throw new Error('run with TZ=UTC: Date.parse reads offset-less times as local time');
 
@@ -65,6 +68,7 @@ const capturedDir = join(outDir, 'captured');
 let capturedCalls = 0;
 let capturedNotJson = 0;
 const overlayRaw: string[] = [];
+const settingsRaw: string[] = [];
 if (existsSync(capturedDir)) {
     for (const file of readdirSync(capturedDir).sort()) {
         for (const line of readFileSync(join(capturedDir, file), 'utf8').split('\n')) {
@@ -76,7 +80,13 @@ if (existsSync(capturedDir)) {
                 continue;
             }
             const where = `${call.testPath.replace(/^.*?\/src\//u, 'src/')} > ${call.test}`;
-            add(`test ${call.fn}: ${where}`, 'test', call.text);
+            // The settings and run-summary normalizers are also reached through the save, where they are checked too.
+            if (call.fn.startsWith('normalizeUnknownSettings')) {
+                settingsRaw.push(call.text);
+                add(`test ${call.fn} (as a save's settings): ${where}`, 'test', `{"settings":${call.text}}`);
+            } else if (call.fn === 'normalizeRunSummary') {
+                add(`test ${call.fn} (as a save's last run): ${where}`, 'test', `{"lastRunSummary":${call.text}}`);
+            } else add(`test ${call.fn}: ${where}`, 'test', call.text);
             if (call.fn === 'overlayMachineLocalSettings') overlayRaw.push(call.text);
         }
     }
@@ -192,7 +202,7 @@ for (const value of [null, 0, 1, -1, 'save', '', true, false, [], [rich], {}, { 
 // One-field damage at every path of the rich save.
 const DAMAGE: readonly unknown[] = [
     undefined, null, true, false, 0, -0.5, 1, 1.5, -3, 0.49999999999999994, 2.5, 4.5, 1e21, 2 ** 53, 2 ** 53 + 2, -(2 ** 53), 5e-324,
-    1.7976931348623157e308, '', ' ', 'x', '10', 'KeyP', 'deep_pockets', [], [null], [1, 'a'], {}, { a: 1 }
+    1.7976931348623157e308, '', ' ', 'x', '10', 'KeyP', 'deep_pockets', 'abcé12', '20é6W01', '\u00a0x\ufeff', '😀'.repeat(3), 'x'.repeat(161), 'é'.repeat(221), [], [null], [1, 'a'], {}, { a: 1 }
 ];
 const paths: string[][] = [];
 const walk = (value: unknown, path: string[]): void => {
@@ -289,8 +299,8 @@ for (const s of DATE_STRINGS) {
 }
 
 // Day and week keys: real and unreal days, years 0-99 (which Date.UTC reads as 1900-1999).
-const DAY_KEYS = ['20261221', '20240229', '20250229', '20261301', '00500101', '00000101', '19500101', '99991231', '2026122', '2026-12-21', '２０２６１２２１'];
-const WEEK_KEYS = ['2026W51', '2026W53', '2020W53', '2026W00', '0050W01', '1950W01', '2026w51', '2026W1', '9999W52'];
+const DAY_KEYS = ['20261221', '20240229', '20250229', '20261301', '00500101', '00000101', '19500101', '99991231', '2026122', '2026-12-21', '２０２６１２２１', 'abcé12', '2026é1', '2026W5é'];
+const WEEK_KEYS = ['2026W51', '2026W53', '2020W53', '2026W00', '0050W01', '1950W01', '2026w51', '2026W1', '9999W52', '20é6W01', 'abcé12', '2026Wé'];
 addValue('generated day keys', { ...rich, playerStats: { ...(rich.playerStats as object), dailySeed: { days: DAY_KEYS.map((dateKey) => ({ dateKey, rulesVersion: 127 })) }, weeklyTrial: { days: DAY_KEYS.map((dateKey) => ({ dateKey, rulesVersion: 127 })) } } });
 addValue('generated week keys', { ...rich, playerStats: { ...(rich.playerStats as object), weeklyTrial: { days: WEEK_KEYS.map((dateKey) => ({ dateKey, rulesVersion: 1.5 })) }, dailySeed: { days: WEEK_KEYS.map((dateKey) => ({ dateKey, rulesVersion: 127 })) } } });
 for (let year = 2015; year <= 2032; year += 1) {
@@ -315,6 +325,79 @@ const journalCases = (entries: unknown[], key: 'gameplayCommandJournal' | 'gamep
 };
 journalCases(commands, 'gameplayCommandJournal');
 journalCases(events, 'gameplayEventJournal');
+
+// Every variant of both journal unions, sampled from the zod schemas themselves (zod 4's definitions), so no kind
+// rests on what one short soak happened to play: a valid entry at the bounds, then every field broken in turn.
+type ZodDef = { type: string; [key: string]: unknown };
+const defOf = (schema: unknown): ZodDef => (schema as { _zod: { def: ZodDef } })._zod.def;
+const checksOf = (def: ZodDef): Array<Record<string, unknown>> => ((def.checks as Array<{ _zod: { def: Record<string, unknown> } }> | undefined) ?? []).map((c) => c._zod.def);
+const minLength = (def: ZodDef): number => Number(checksOf(def).find((c) => c.check === 'min_length')?.minimum ?? 0);
+const maxLength = (def: ZodDef): number | null => (checksOf(def).find((c) => c.check === 'max_length')?.maximum as number | undefined) ?? null;
+const sampleOf = (schema: unknown, edge: 'low' | 'high'): unknown => {
+    const def = defOf(schema);
+    switch (def.type) {
+        case 'object': return Object.fromEntries(Object.entries(def.shape as Record<string, unknown>).flatMap(([k, v]) => {
+            const d = defOf(v);
+            return d.type === 'optional' && edge === 'low' ? [] : [[k, sampleOf(v, edge)]];
+        }));
+        case 'string': return edge === 'low' ? 'x'.repeat(Math.max(1, minLength(def))) : 'é'.repeat(maxLength(def) ?? 40);
+        case 'number': {
+            const lower = checksOf(def).find((c) => c.check === 'greater_than');
+            const upper = checksOf(def).find((c) => c.check === 'less_than');
+            if (edge === 'high') return upper ? Number(upper.value) - (upper.inclusive ? 0 : 1) : 2 ** 53 - 1;
+            return lower ? Number(lower.value) + (lower.inclusive ? 0 : 1) : 0;
+        }
+        case 'boolean': return edge === 'high';
+        case 'enum': { const values = Object.values(def.entries as Record<string, unknown>); return edge === 'low' ? values[0] : values[values.length - 1]; }
+        case 'literal': return (def.values as unknown[])[0];
+        case 'array': { const n = edge === 'low' ? minLength(def) : Math.min(maxLength(def) ?? 3, 3); return Array.from({ length: n }, () => sampleOf(def.element, edge)); }
+        case 'tuple': return (def.items as unknown[]).map((item) => sampleOf(item, edge));
+        case 'nullable': return edge === 'low' ? null : sampleOf(def.innerType, edge);
+        case 'optional': return sampleOf(def.innerType, edge);
+        case 'default': return edge === 'low' ? undefined : sampleOf(def.innerType, edge);
+        case 'union': { const options = def.options as unknown[]; return sampleOf(edge === 'low' ? options[0] : options[options.length - 1], edge); }
+        default: throw new Error(`record-saves: no sampler for zod type ${def.type}`);
+    }
+};
+const BREAKS: readonly unknown[] = [null, true, -1, 0, 0.5, 2 ** 53, '', 'é'.repeat(300), [], {}];
+const unionCases = (schema: unknown, key: 'gameplayCommandJournal' | 'gameplayEventJournal'): number => {
+    const options = defOf(schema).options as unknown[];
+    for (const option of options) {
+        const low = sampleOf(option, 'low') as Record<string, unknown>;
+        const high = sampleOf(option, 'high') as Record<string, unknown>;
+        for (const k of Object.keys(low)) if (low[k] === undefined) delete low[k];
+        const variants: unknown[] = [low, high, { ...high, extra: 1 }];
+        for (const field of Object.keys(high)) {
+            const { [field]: _dropped, ...without } = high;
+            variants.push(without, ...BREAKS.map((b) => ({ ...high, [field]: b })));
+        }
+        // A journal holds at most 64 (commands) or 256 (events) entries and keeps the newest: split to keep them all.
+        for (let at = 0; at < variants.length; at += 60) {
+            addValue(`generated journal schema ${key} ${String(high.type)} ${at / 60}`, { lastRunSummary: { totalScore: 1, bestScore: 1, levelsCleared: 1, highestLevel: 1, bestStreak: 1, perfectClears: 1, [key]: variants.slice(at, at + 60) } });
+        }
+    }
+    return options.length;
+};
+const journalKinds = { commands: unionCases(gameplayCommandSchema, 'gameplayCommandJournal'), events: unionCases(gameplayEventSchema, 'gameplayEventJournal') };
+
+
+// Doubles at full precision (17 significant digits, subnormals, huge), through fields that pass them on or clamp them:
+// the text checks hold Rust's float parsing and formatting to V8's.
+const randomDouble = (): number => {
+    const kind = Math.floor(rng() * 4);
+    if (kind === 0) return rng();
+    if (kind === 1) return (rng() - 0.5) * 10 ** Math.floor(rng() * 40 - 20);
+    if (kind === 2) return Math.floor(rng() * 2 ** 53) * 2 ** Math.floor(rng() * 60 - 30);
+    const buf = new DataView(new ArrayBuffer(8));
+    buf.setUint32(0, Math.floor(rng() * 2 ** 32)); buf.setUint32(4, Math.floor(rng() * 2 ** 32));
+    const value = buf.getFloat64(0);
+    return Number.isFinite(value) ? value : 0.1;
+};
+for (let i = 0; i < 400; i += 1) {
+    const d = (): number => randomDouble();
+    addValue(`generated doubles ${i}`, { ...rich, settings: { ...(rich.settings as object), masterVolume: d(), uiScale: d(), resolveDelayMultiplier: d() },
+        playerStats: { ...(rich.playerStats as object), replayRecord: { recent: Array.from({ length: 10 }, () => ({ endedAtMs: d(), sessionId: 's', replay: null })) } } });
+}
 
 // JSON text oddities: duplicate keys, numbers JSON.parse reads but Rust cannot, a lone surrogate escape.
 add('generated duplicate keys', 'generated', '{"bestScore": 1, "settings": {"uiScale": 0.9}, "bestScore": 2, "settings": {"uiScale": 1.1, "uiScale": 0.95}}');
@@ -362,7 +445,27 @@ for (const raw of [...new Set([...overlayRaw, JSON.stringify(rich), '{"bestScore
 }
 writeFileSync(join(outDir, 'overlay.jsonl'), `${overlayLines.join('\n')}\n`);
 writeFileSync(join(outDir, 'dates.json'), JSON.stringify(dates));
+
+// normalizeUnknownSettings and its OrThrow on their own: what the tests handed them, the rich save's settings with each
+// field damaged, and non-objects.
+const settingsInputs = new Set<string>(settingsRaw);
+const richSettings = rich.settings as Record<string, unknown>;
+for (const value of [null, 1, 'x', [], {}, { unknown: 1 }, richSettings]) settingsInputs.add(JSON.stringify(value));
+for (const key of Object.keys(richSettings)) {
+    const { [key]: _dropped, ...without } = richSettings;
+    settingsInputs.add(JSON.stringify(without));
+    for (const damage of DAMAGE) if (damage !== undefined) settingsInputs.add(JSON.stringify({ ...richSettings, [key]: damage }));
+    settingsInputs.add(JSON.stringify({ [key]: richSettings[key] }));
+}
+const settingsLines: string[] = [];
+for (const text of settingsInputs) {
+    const input = JSON.parse(text) as unknown;
+    let throws: string | null = null;
+    try { normalizeUnknownSettingsOrThrow(input); } catch (error) { throws = (error as Error).message; }
+    settingsLines.push(JSON.stringify({ inputText: text, outputText: JSON.stringify(normalizeUnknownSettings(input)), throws }));
+}
+writeFileSync(join(outDir, 'settings.jsonl'), `${settingsLines.join('\n')}\n`);
 writeFileSync(join(outDir, 'catalog.json'), JSON.stringify(saveCatalog()));
-const summary = { cases: cases.length, bySource, capturedCalls, capturedNotJson, overlay: overlayLines.length, dates: dates.length, journalCommands: commands.length, journalEvents: events.length };
+const summary = { cases: cases.length, bySource, capturedCalls, capturedNotJson, overlay: overlayLines.length, dates: dates.length, journalCommands: commands.length, journalEvents: events.length, journalKindsSampled: journalKinds, settings: settingsLines.length, capturedSettings: settingsRaw.length };
 writeFileSync(join(outDir, 'summary.json'), JSON.stringify(summary));
 console.log(JSON.stringify(summary));

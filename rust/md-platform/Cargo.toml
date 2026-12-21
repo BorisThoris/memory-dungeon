@@ -7,7 +7,8 @@ description = "Memory Dungeon's saves and settings: the TS save format with serd
 
 [dependencies]
 serde = { version = "1", features = ["derive"] }
-serde_json = { version = "1", features = ["preserve_order"] }
+# float_roundtrip: parse every double to the nearest f64, as JSON.parse does (the default parser can be one ulp off).
+serde_json = { version = "1", features = ["preserve_order", "float_roundtrip"] }
 indexmap = { version = "2", features = ["serde"] }
 
 [features]

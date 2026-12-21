@@ -127,7 +127,7 @@ impl NativeSaveStore {
         if text.trim().is_empty() {
             return Ok(Map::new());
         }
-        match serde_json::from_str::<Value>(&text) {
+        match js::parse_json_text(&text) {
             Ok(Value::Object(map)) => Ok(map),
             Ok(_) => Ok(Map::new()),
             Err(e) => Err(StorageError::Unparseable(e.to_string())),
@@ -296,7 +296,7 @@ impl<S: KeyValueStorage> WebSaveStore<S> {
 impl<S: KeyValueStorage> SaveStorage for WebSaveStore<S> {
     fn load(&mut self) -> Result<Option<Value>, StorageError> {
         let Some(raw) = self.storage.get_item(WEB_STORAGE_KEY).filter(|raw| !raw.is_empty()) else { return Ok(None) };
-        let parsed: Value = serde_json::from_str(&raw).map_err(|e| StorageError::Unparseable(e.to_string()))?;
+        let parsed: Value = js::parse_json_text(&raw).map_err(|e| StorageError::Unparseable(e.to_string()))?;
         normalize_unknown_save_data_or_throw(&parsed).map(Some).map_err(StorageError::Refused)
     }
 

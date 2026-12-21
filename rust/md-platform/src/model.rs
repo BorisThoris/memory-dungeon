@@ -390,7 +390,7 @@ impl SaveData {
 
     /// Parses JSON text written by the TS build (or by [`Self::to_json_text`]) as it stands, without normalizing.
     pub fn from_json_text(text: &str) -> serde_json::Result<SaveData> {
-        Self::from_value(serde_json::from_str(text)?)
+        Self::from_value(crate::js::parse_json_text(text)?)
     }
 
     pub fn to_value(&self) -> Value {
@@ -405,5 +405,21 @@ impl SaveData {
     /// `JSON.stringify(save)`: the web build's stored text.
     pub fn to_json_text(&self) -> String {
         js::stringify(&self.to_value())
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn unknown_fields_survive_a_round_trip() {
+        let mut save = SaveData::default_save().to_value();
+        save["fromANewerBuild"] = serde_json::json!({"kept": [1, 2.5, null]});
+        save["settings"]["aSettingNotYetKnown"] = serde_json::json!(true);
+        let text = crate::js::stringify(&save);
+        let typed = SaveData::from_json_text(&text).expect("loads");
+        assert_eq!(typed.rest.get("fromANewerBuild"), Some(&serde_json::json!({"kept": [1, 2.5, null]})));
+        assert_eq!(typed.to_json_text(), text);
     }
 }

@@ -662,7 +662,8 @@ fn date_utc_exact(year: f64, month0: f64, day: f64) -> f64 {
 /// `weeklyWeekKeyToUtcMs(key) !== null` (`daily-seed.ts`).
 fn is_weekly_week_key(key: &str) -> bool {
     let bytes = key.as_bytes();
-    if bytes.len() != 7 || !all_digits(&key[0..4]) || bytes[4] != b'W' || !all_digits(&key[5..7]) {
+    // Checked on bytes: a 7-byte key with a multi-byte character must not be sliced through it.
+    if bytes.len() != 7 || !bytes[..4].iter().all(u8::is_ascii_digit) || bytes[4] != b'W' || !bytes[5..].iter().all(u8::is_ascii_digit) {
         return false;
     }
     let year: f64 = key[0..4].parse().unwrap_or(f64::NAN);
@@ -1158,4 +1159,40 @@ pub fn normalize_unknown_save_data_or_throw(input: &Value) -> Result<Value, Save
         return Err(SaveRefusal::NewerSchema);
     }
     Ok(normalize_save_data(map))
+}
+
+/// `SETTINGS_BOUNDARY_KEYS`: the settings boundary schema's own keys.
+pub const SETTINGS_BOUNDARY_KEYS: &[&str] = &[
+    "boardBloomEnabled", "boardPresentation", "boardScreenSpaceAA", "cameraViewportModePreference", "debugFlags",
+    "displayMode", "distractionChannelEnabled", "echoFeedbackEnabled", "graphicsQuality", "masterVolume", "musicVolume",
+    "dailyMusicEnabled", "pairProximityHintsEnabled", "seenCardMarksEnabled", "reduceMotion", "resolveDelayMultiplier",
+    "sfxVolume", "shuffleScoreTaxEnabled", "tileFocusAssist", "uiScale", "screenShakeIntensity", "weakerShuffleMode",
+    "highContrast", "vibration", "largerText", "waitOnMiss", "keyBindings",
+];
+
+/// `normalizeUnknownSettings`: the settings boundary passes any plain object (every key is `unknown`), and
+/// `normalizeSettings` reads only its own keys.
+pub fn normalize_unknown_settings(input: &Value) -> Value {
+    normalize_settings(input.as_object())
+}
+
+/// Why `normalizeUnknownSettingsOrThrow` refuses a value.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct SettingsRefusal;
+
+impl std::fmt::Display for SettingsRefusal {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("Settings must be an object with at least one recognized field.")
+    }
+}
+
+impl std::error::Error for SettingsRefusal {}
+
+/// `normalizeUnknownSettingsOrThrow`.
+pub fn normalize_unknown_settings_or_throw(input: &Value) -> Result<Value, SettingsRefusal> {
+    let Some(map) = input.as_object() else { return Err(SettingsRefusal) };
+    if !SETTINGS_BOUNDARY_KEYS.iter().any(|key| map.contains_key(*key)) {
+        return Err(SettingsRefusal);
+    }
+    Ok(normalize_settings(Some(map)))
 }

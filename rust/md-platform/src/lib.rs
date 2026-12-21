@@ -21,4 +21,7 @@ pub mod normalize;
 pub mod platform;
 
 pub use model::SaveData;
-pub use normalize::{normalize_save_data, normalize_unknown_save_data, normalize_unknown_save_data_or_throw, SaveRefusal};
+pub use normalize::{
+    normalize_save_data, normalize_unknown_save_data, normalize_unknown_save_data_or_throw, normalize_unknown_settings,
+    normalize_unknown_settings_or_throw, SaveRefusal, SettingsRefusal,
+};

@@ -8,7 +8,7 @@
 //! - `file`: the desktop save file's text (`saveFileText`) is the TS's, byte for byte;
 //! - `roundtrip`: the TS-written text loads into the typed `SaveData` and writes back the same text.
 //!
-//! Plus `overlay` (`overlayMachineLocalSettings`), `dates` (`Date.parse`) and `catalog` (the id lists).
+//! Plus `overlay` (`overlayMachineLocalSettings`), `settings` (`normalizeUnknownSettings` and its OrThrow), `dates` (`Date.parse`) and `catalog` (the id lists).
 //! A case whose JSON text serde_json cannot hold (a number past f64, a lone surrogate) is counted as
 //! `unrepresentable`, never as matched.
 
@@ -21,10 +21,21 @@ use md_platform::js::{self, diff};
 use md_platform::js_date::date_parse;
 use md_platform::machine_local::overlay_machine_local_settings;
 use md_platform::model::SaveData;
-use md_platform::normalize::{default_settings, normalize_unknown_save_data, normalize_unknown_save_data_or_throw};
+use md_platform::normalize::{
+    default_settings, normalize_unknown_save_data, normalize_unknown_save_data_or_throw, normalize_unknown_settings,
+    normalize_unknown_settings_or_throw,
+};
 use md_platform::platform::NativeSaveStore;
 use serde::Deserialize;
 use serde_json::{json, Value};
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct SettingsCase {
+    input_text: String,
+    output_text: String,
+    throws: Option<String>,
+}
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -169,6 +180,23 @@ fn main() {
         }
     }
 
+    // normalizeUnknownSettings (exact text) and its OrThrow refusal.
+    let (mut settings_checked, mut settings_matched) = (0, 0);
+    for line in fs::read_to_string(dir.join("settings.jsonl")).expect("settings.jsonl").lines().filter(|l| !l.is_empty()) {
+        let case: SettingsCase = serde_json::from_str(line).expect("a settings line");
+        settings_checked += 1;
+        let input: Value = serde_json::from_str(&case.input_text).expect("settings json");
+        let text = js::stringify(&normalize_unknown_settings(&input));
+        let throws = normalize_unknown_settings_or_throw(&input).err().map(|e| e.to_string());
+        if text == case.output_text && throws == case.throws {
+            settings_matched += 1;
+        } else if text != case.output_text {
+            tally.fail("settings", &case.input_text.chars().take(60).collect::<String>(), first_difference(&text, &case.output_text));
+        } else {
+            tally.fail("settings_throws", &case.input_text.chars().take(60).collect::<String>(), format!("rust {throws:?} ts {:?}", case.throws));
+        }
+    }
+
     let dates: Vec<(String, Option<f64>)> = serde_json::from_str(&fs::read_to_string(dir.join("dates.json")).expect("dates.json")).expect("dates");
     let mut dates_matched = 0;
     for (text, want) in &dates {
@@ -210,6 +238,7 @@ fn main() {
         "bySource": tally.by_source.iter().map(|(k, [m, d, u])| (k.clone(), json!({"matched": m, "differed": d, "unrepresentable": u}))).collect::<serde_json::Map<_, _>>(),
         "failuresByCheck": tally.by_check,
         "overlay": {"checked": overlay_checked, "matched": overlay_matched},
+        "settings": {"checked": settings_checked, "matched": settings_matched},
         "dates": {"checked": dates.len(), "matched": dates_matched},
         "catalogDifferences": catalog_diffs.len()
     });
@@ -220,7 +249,7 @@ fn main() {
     if let Some(path) = json_out {
         fs::write(path, serde_json::to_string_pretty(&summary).expect("summary")).expect("write --json");
     }
-    let green = tally.differed == 0 && overlay_matched == overlay_checked && dates_matched == dates.len() && catalog_diffs.is_empty();
+    let green = tally.differed == 0 && overlay_matched == overlay_checked && settings_matched == settings_checked && dates_matched == dates.len() && catalog_diffs.is_empty();
     std::process::exit(if green { 0 } else { 1 });
 }
 

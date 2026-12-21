@@ -36,6 +36,9 @@ vi.mock(import('../../src/shared/save-data'), async (importOriginal) => {
         normalizeUnknownSaveData: wrap('normalizeUnknownSaveData', actual.normalizeUnknownSaveData),
         normalizeUnknownSaveDataOrThrow: wrap('normalizeUnknownSaveDataOrThrow', actual.normalizeUnknownSaveDataOrThrow),
         normalizeSaveData: wrap('normalizeSaveData', actual.normalizeSaveData),
-        overlayMachineLocalSettings: wrap('overlayMachineLocalSettings', actual.overlayMachineLocalSettings)
+        overlayMachineLocalSettings: wrap('overlayMachineLocalSettings', actual.overlayMachineLocalSettings),
+        normalizeUnknownSettings: wrap('normalizeUnknownSettings', actual.normalizeUnknownSettings),
+        normalizeUnknownSettingsOrThrow: wrap('normalizeUnknownSettingsOrThrow', actual.normalizeUnknownSettingsOrThrow),
+        normalizeRunSummary: wrap('normalizeRunSummary', actual.normalizeRunSummary)
     };
 });

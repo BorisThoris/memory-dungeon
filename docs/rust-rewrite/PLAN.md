@@ -186,24 +186,37 @@ rust/
   keeps the save under `memory-dungeon-save-data` (unreadable copies under `memory-dungeon-save-data.unreadable.<time>`,
   three kept) over a `KeyValueStorage` trait, with an in-memory store for tests.
 - **Proof** (`rust/parity/save-run.sh`): a vitest run of the 23 test files that call the save boundary, with its
-  exports wrapped (`save-capture.vitest.config.mts`), captures every value the tests hand it (547 calls, 274
-  distinct JSON inputs; 63 calls passed `undefined`, recorded once as `null`). `record-saves.ts` adds the repo's
-  save file and 3,211 generated saves (a save that reaches every optional branch, schema versions 0 to 12 and odd
-  ones, one-field damage at every path, over-limit lists, key-binding clashes, JS whitespace and UTF-16 edge strings,
-  131 date strings, day and week keys, whole and damaged journals, duplicate keys) and runs all 3,486 through the TS.
-  `save-parity` checks, per case, the normalized value (keys in order, numbers as f64), its `JSON.stringify` text
-  byte for byte, the OrThrow refusal and its message, the desktop file's text byte for byte, and that the
-  TS-written text loads into the typed `SaveData` and writes back the same text. Also 272 `overlayMachineLocalSettings`
-  cases, 131 `Date.parse` values (exact) and the id lists. A red check breaks one constant and expects failures.
-- Result: **3,483 of 3,486 cases identical on every check, 0 differ**; overlay 272/272, dates 131/131, catalog equal.
-  The 3 others cannot be represented in Rust at all and are counted apart, never as matched: a JSON number past
-  f64 (`1e999`, which `JSON.parse` reads as `Infinity` and serde_json refuses) and two lone UTF-16 surrogates (a
-  `\ud83d` escape in the input, and a session id whose `slice(0, 64)` cuts an emoji in half). Neither is something
-  the TS build writes except the last, which needs a 63-character session id followed by an emoji; the Rust port
-  drops the half character instead.
+  exports wrapped (`save-capture.vitest.config.mts`: both save normalizers, `normalizeSaveData`, the overlay,
+  `normalizeUnknownSettings` and its OrThrow, `normalizeRunSummary`), captures every value the tests hand them
+  (674 calls, 379 distinct JSON inputs; 63 calls passed `undefined`, recorded once as `null`; settings and run
+  summaries are also replayed inside a save). `record-saves.ts` adds the repo's save file and 3,778 generated saves:
+  a save that reaches every optional branch, schema versions 0 to 12 and odd ones, one-field damage at every path
+  (short, multi-byte, emoji and over-long strings among the damage), over-limit lists, key-binding clashes, JS
+  whitespace and UTF-16 edge strings, 131 date strings, day and week keys, 400 saves of random full-precision doubles,
+  duplicate keys, and the journals: real entries from a soak run plus **every one of the 29 command and 32 event
+  variants** sampled from the zod schemas themselves at their bounds, each field then broken in turn. All 4,158 run
+  through the TS. `save-parity` checks, per case, the normalized value (keys in order, numbers as f64), its
+  `JSON.stringify` text byte for byte, the OrThrow refusal and its message, the desktop file's text byte for byte, and
+  that the TS-written text loads into the typed `SaveData` and writes back the same text. Also 1,069
+  `normalizeUnknownSettings` inputs (text and OrThrow), 272 `overlayMachineLocalSettings` cases, 131 `Date.parse`
+  values (exact) and the id lists. A red check breaks one constant and expects failures.
+- Result: **4,155 of 4,158 cases identical on every check, 0 differ**; settings 1,069/1,069, overlay 272/272, dates
+  131/131, catalog equal. Two number details it took to get there: serde_json needs `float_roundtrip` to read every
+  double as `JSON.parse` does (without it some 17-digit doubles came back one ulp off), and printing a double takes
+  ECMAScript's even digit when two shortest forms tie (`js::number_to_string`).
+- The 3 others cannot be represented in Rust and are counted apart, never as matched: a JSON number past f64
+  (`1e999`, which `JSON.parse` reads as `Infinity` and serde_json refuses) and two lone UTF-16 surrogates (a `\ud83d`
+  escape in the input, and a session id whose `slice(0, 64)` cuts an emoji in half; a playtest note clipped by
+  `slice(0, 280)` can do the same). JSON.stringify writes a lone surrogate as a `\udXXX` escape, which serde_json
+  refuses outright, so the Rust loaders (`js::parse_json_text`) read each lone surrogate escape as U+FFFD rather than
+  setting the whole save aside as unreadable: the save loads, with that half character replaced.
+- What the corpus cannot see: inputs were captured as JSON, so a test value holding `NaN`, `Infinity` or a key set
+  to `undefined` reached the corpus as `null` or without that key; sub-normalizers that tests call directly but are
+  not exported are checked only through the save that reaches them.
 - Known limits: `Date.parse` reads an offset-less time as UTC, where JS uses the machine's zone; that changes the
   answer only within a day of the year-275760 edge. The wasm binding of `WebSaveStore` to `window.localStorage`
-  is not written yet (section 5).
+  is not written yet (section 5). `float_roundtrip` is a feature of the workspace's one serde_json, so a build of the
+  whole workspace parses floats that way in md-core and md-parity too (more exact, never less).
 
 ### 2.7 Steam and Electron
 
@@ -275,9 +288,10 @@ One command runs it all: `rust/parity/run.sh` (records the corpus with tsx, then
 
 Rules: see [STATUS.md](STATUS.md), regenerated by `rust/parity/run.sh --report`.
 
-Saves (`rust/parity/save-run.sh`, 2026-12-21): **3,483 of 3,486 recorded saves normalize identically** (274 from
-the TS tests, 1 save file, 3,208 generated; 0 differ; 3 cannot be represented in Rust: a number past f64 and two
-lone surrogates, section 2.6), and every TS-written save round-trips through the typed `SaveData` to the same text.
+Saves (`rust/parity/save-run.sh`, 2026-12-22): **4,155 of 4,158 recorded saves normalize identically** (379 from
+the TS tests, 1 save file, 3,775 generated, every journal variant among them; 0 differ; 3 cannot be represented in
+Rust: a number past f64 and two lone surrogates, which the loaders read as U+FFFD, section 2.6), and every TS-written
+save round-trips through the typed `SaveData` to the same text. `normalizeUnknownSettings` 1,069/1,069,
 `overlayMachineLocalSettings` 272/272, `Date.parse` 131/131, the id lists equal, the red check goes red.
 
 Phase 5 still lacks: Steamworks through `steamworks-rs` (achievements, leaderboards, rich presence, overlay, app id;
