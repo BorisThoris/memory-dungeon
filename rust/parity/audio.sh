@@ -1,14 +1,17 @@
 #!/bin/bash
 # md-audio's checks in one command (docs/rust-rewrite/PLAN.md, section 2.5):
-#   1. record the day's music corpus from the TS composer (read-only import of src/shared),
-#   2. run md-audio's tests: the composer's parity on that corpus, the music-bus rules, the mixer on kira's mock
-#      backend (no audio device is opened),
-#   3. check the parity test goes red when one composer constant is broken by one ulp.
-# Options: --no-record (reuse the corpus), --no-red. Env: KEYS (40), DAYS (25), JOBS (cargo -j, default 2).
+#   1. record from the TypeScript game, imported read-only: the day's music notes (Node), and its sound, rendered in
+#      headless Chrome on OfflineAudioContext (muted; no audio device is opened),
+#   2. run md-audio's tests: note and byte parity, the renders compared with Chrome's within stated tolerances
+#      (tests/support/mod.rs), the music-bus rules, the mixer on kira's mock backend,
+#   3. break the port on purpose, one way at a time, and check that the test that should notice does.
+# Options: --no-record (reuse the corpus), --no-red. Env: KEYS (40), DAYS (25), JOBS (cargo -j, default 2),
+# SALTS (comma-separated "<install key>|<date>" whose pieces are rendered; two by default).
 set -euo pipefail
 cd "$(dirname "$0")/.."
 REPO=$(git rev-parse --show-toplevel)
 CORPUS=target/audio/parity/daily-music.jsonl.gz
+RENDERS=target/audio/render
 RECORD=1; RED=1
 for arg in "$@"; do
   case "$arg" in
@@ -18,13 +21,29 @@ for arg in "$@"; do
   esac
 done
 export CARGO_TARGET_DIR="$PWD/target/audio"
+LOGS=target/audio/logs
+mkdir -p "$LOGS"
 if [ "$RECORD" = 1 ]; then
   (cd "$REPO" && node_modules/.bin/tsx rust/parity/record-daily-music.ts "rust/$CORPUS" --keys="${KEYS:-40}" --days="${DAYS:-25}")
+  (cd "$REPO" && nice node_modules/.bin/tsx rust/parity/render-audio.mts "rust/$RENDERS" ${SALTS:+"--salts=$SALTS"})
 fi
-nice cargo test -q -j "${JOBS:-2}" -p md-audio -- --nocapture 2>&1 | grep -E "daily music parity|test result|panicked|FAILED" 
-if [ "$RED" = 1 ]; then
-  if nice cargo test -q -j "${JOBS:-2}" -p md-audio --features break-parity --test composer_parity > target/audio/parity-red.log 2>&1; then
-    echo "red check: the parity test did not fail with a broken constant" >&2; exit 1
+if ! nice cargo test -q -j "${JOBS:-2}" -p md-audio --no-fail-fast -- --nocapture > "$LOGS/tests.log" 2>&1; then
+  tail -60 "$LOGS/tests.log" >&2; exit 1
+fi
+grep -hoE "(daily music parity:|finish parity:|node|render) .*|test result.*" "$LOGS/tests.log"
+
+# red <feature> <test file> <test> <what its failure says>: with the port broken, that one test must fail, saying so.
+red() {
+  if nice cargo test -q -j "${JOBS:-2}" -p md-audio --features "$1" --test "$2" "$3" > "$LOGS/red-$1.log" 2>&1; then
+    echo "red check $1: $3 did not fail" >&2; exit 1
   fi
-  grep -m1 "pieces differ" target/audio/parity-red.log | sed 's/^/red check: /'
+  if ! grep -qE "$4" "$LOGS/red-$1.log"; then
+    echo "red check $1: $3 failed for another reason:" >&2; tail -20 "$LOGS/red-$1.log" >&2; exit 1
+  fi
+  echo "red check $1: $(grep -m1 -oE "$4.*" "$LOGS/red-$1.log")"
+}
+if [ "$RED" = 1 ]; then
+  red break-parity composer_parity every_recorded_piece_has_the_same_notes "[0-9]+ of [0-9]+ pieces differ"
+  red break-finish daily_render finishing_chromes_take_writes_the_same_bytes "(bytes|float samples) differ"
+  red break-synth daily_render every_render_sounds_as_chromes_does "outside the tolerances"
 fi

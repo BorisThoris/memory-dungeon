@@ -192,11 +192,21 @@ rust/
   place from `src/renderer/assets/audio`) decoded into memory by `preload`, none after. kira runs without default
   features: no cpal unless the `device` feature is on (tests use kira's `MockBackend`, so no device is opened), no
   symphonia (MPL-2.0); Ogg Vorbis is decoded by lewton (MIT/Apache). kira itself pulls in `triple_buffer` (MPL-2.0).
-- Still to do: the note-to-sound renderer (`dailyMusicRender.ts` + `dailyMusicFinish.ts`, Web Audio synthesis; the
-  mixer takes a rendered piece through `add_daily_piece` but nothing renders one in Rust yet, so the recorded loops
-  play), the adaptive layer (`resolveAdaptiveMusicState`, needs the run lifecycle in md-app), the cue logic
-  (`gameSfx.ts`, `uiSfx.ts`, `realmSfx`, combo voicing), the sfx volume settings wiring, the web backend's start-up
-  measurement, and a run of the `device` feature on real hardware (Windows, the tablet).
+- `daily_render.rs` and `finish.rs` (2026-12-23) are `dailyMusicRender.ts` and `dailyMusicFinish.ts`: the piece's notes
+  to a stereo loop, which `add_daily_piece` plays. `webaudio.rs` holds the nodes they are built from (wavetable
+  oscillators, parameter ramps, biquads, the panner, the compressor), written to do what Chrome does. A piece takes
+  0.5 to 1.2 s on one core of the busy VM (`opt-level` 3).
+- **Proof of the renderer.** `rust/parity/render-audio.mts` runs the TS code in headless Chrome on `OfflineAudioContext`
+  (muted, no device) and saves the raw takes and the finished loops. *Identical:* the finish, given Chrome's takes (25
+  WAVs byte for byte; the twelve whole loops also as floats before the WAV). *Compared, not identical:* the synthesis. The
+  tolerances (`tests/support/mod.rs`) were committed before the first comparison: residual under -40 dB, loudness within
+  0.1 LU, third-octave bands within 0.5 dB (1 dB for quiet ones), 99% of onsets within 2 ms, no step at the seam, length
+  exact. Measured on two days' pieces and 13 single voices: residual -67 dB or lower (whole pieces -79 dB or lower), loudness
+  within 0.0005 LU, bands within 0.002 dB, every onset found. Two red checks (a filter's Q read wrongly, the
+  room's feedback off by 1e-7) fail their tests, and a render late by the compressor's 6 ms or 3% too loud is caught.
+- Still to do: the cue logic (`gameSfx.ts`, `uiSfx.ts`, `realmSfx`, combo voicing), the adaptive layer
+  (`resolveAdaptiveMusicState`), the sfx volume settings wiring, the web backend's start-up measurement, and a run of
+  the `device` feature on real hardware (Windows, the tablet).
 
 ### 2.6 Saves
 

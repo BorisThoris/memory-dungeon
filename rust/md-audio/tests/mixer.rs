@@ -110,6 +110,26 @@ fn the_mixer_plays_the_rules_of_the_music_bus() {
     assert!(mixer.director().unpreloaded.is_empty());
 }
 
+/// A piece rendered here goes to the music bus ahead of the recorded loop, and leaves it when the player turns
+/// Today's Music off.
+#[test]
+fn the_days_piece_plays_ahead_of_the_loop() {
+    use md_audio::{composer::compose_daily_piece, daily_render::daily_piece_sound};
+    let (mut mixer, _) = preloaded();
+    let piece = compose_daily_piece("player-a|2026-10-18", "frost");
+    let sound = daily_piece_sound(&piece);
+    let seconds = sound.frames.len() as f64 / f64::from(sound.sample_rate);
+    assert!((seconds - md_audio::daily_render::daily_piece_seconds(&piece)).abs() < 1e-3);
+    let frost = TrackKey::Realm("frost".into());
+    mixer.add_daily_piece(frost.clone(), sound);
+    mixer.update(on_floor("frost"), 0.0);
+    pump(&mut mixer);
+    assert_eq!(mixer.music_bus(), vec![AppliedVoice { key: frost.clone(), source: Source::Daily, gain: 1.0, playing: true }]);
+    assert_eq!(mixer.music_playback_states(), vec![(frost, PlaybackState::Playing)]);
+    mixer.update(MusicInput { daily_music: false, ..on_floor("frost") }, 1000.0);
+    assert_eq!(mixer.music_bus().last().unwrap().source, Source::Loop);
+}
+
 #[test]
 fn a_mixer_without_the_preload_plays_nothing_rather_than_stream() {
     let mut mixer = Mixer::<MockBackend>::new(MockBackendSettings { sample_rate: 48_000 }).expect("mock mixer");

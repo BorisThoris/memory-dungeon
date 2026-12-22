@@ -11,11 +11,12 @@ use md_core::jsmath;
 pub const DAILY_MUSIC_SAMPLE_RATE: u32 = 32_000;
 /// `TARGET_RMS_DB`.
 const TARGET_RMS_DB: f64 = -20.0;
-/// How much of each comb comes back round. The `break-finish` feature moves it by one ulp, for the red check.
+/// How much of each comb comes back round. The `break-finish` feature moves it by one part in eight million, for the red
+/// check (a single ulp disappears when the delay lines round to floats).
 #[cfg(not(feature = "break-finish"))]
 const FEEDBACK: f64 = 0.8;
 #[cfg(feature = "break-finish")]
-const FEEDBACK: f64 = 0.8000000000000002;
+const FEEDBACK: f64 = 0.8000001;
 const DAMP: f64 = 0.25;
 
 /// `DailyLoopTake`: the rendered channels (loop plus tail), the loop's length in samples, how wet its room is.
@@ -123,16 +124,21 @@ pub fn to_pcm16(sample: f32) -> i16 {
     (if sample < 0.0 { sample * 32768.0 } else { sample * 32767.0 }) as i16
 }
 
-/// `finishDailyLoop` without the WAV wrapper: the loop as interleaved 16-bit stereo.
-pub fn finish_daily_loop(take: &Take) -> Vec<i16> {
+/// The first three steps of `finishDailyLoop`: folded, roomed and levelled, still as floats.
+pub fn finished_channels(take: &Take) -> [Vec<f32>; 2] {
     let rate = f64::from(DAILY_MUSIC_SAMPLE_RATE);
     let mut channels = [
         loop_reverb(&fold_loop(&take.left, take.loop_samples), rate, take.wet, 0.0),
         loop_reverb(&fold_loop(&take.right, take.loop_samples), rate, take.wet, 23.0),
     ];
     level_loop(&mut channels);
-    let [left, right] = &channels;
-    left.iter().zip(right).flat_map(|(&l, &r)| [to_pcm16(l), to_pcm16(r)]).collect()
+    channels
+}
+
+/// `finishDailyLoop` without the WAV wrapper: the loop as interleaved 16-bit stereo.
+pub fn finish_daily_loop(take: &Take) -> Vec<i16> {
+    let [left, right] = finished_channels(take);
+    left.iter().zip(&right).flat_map(|(&l, &r)| [to_pcm16(l), to_pcm16(r)]).collect()
 }
 
 /// `encodeWav`: the same bytes the TS hands to its music element.

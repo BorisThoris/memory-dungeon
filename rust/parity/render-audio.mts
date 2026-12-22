@@ -5,7 +5,7 @@
  * repo's Playwright Chromium and writes what the page posts back. The page uses `OfflineAudioContext` only and Chrome
  * starts muted: no audio device is opened.
  *
- * Usage: tsx rust/parity/render-audio.mts <outDir> [--parts=probes,daily] [--salt=<key|date>]
+ * Usage: tsx rust/parity/render-audio.mts <outDir> [--parts=probes,daily] [--salts=<key|date>,<key|date>]
  */
 import { createServer } from 'node:http';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -17,11 +17,12 @@ import { REALM_IDS } from '../../src/shared/contracts';
 
 const repo = path.resolve(import.meta.dirname, '../..');
 const [outArg, ...flags] = process.argv.slice(2);
-if (!outArg) throw new Error('usage: render-audio.mts <outDir> [--parts=...] [--salt=...]');
+if (!outArg) throw new Error('usage: render-audio.mts <outDir> [--parts=...] [--salts=...]');
 const out = path.resolve(outArg);
 const flag = (name: string, fallback: string): string => flags.find((f) => f.startsWith(`--${name}=`))?.slice(name.length + 3) ?? fallback;
 const parts = flag('parts', 'probes,daily').split(',');
-const salt = flag('salt', 'player-a|2026-10-18');
+/** Whose day: the first salt's six pieces and single voices, then the six pieces of each further one. */
+const salts = flag('salts', 'player-a|2026-10-18,3fa91c02b77de415|2027-01-01').split(',');
 
 const pageDir = path.join(repo, 'rust/target/audio/page');
 await build({
@@ -89,16 +90,18 @@ try {
         console.log(`probes: ${names.length}`);
     }
     if (parts.includes('daily')) {
-        const jobs: { realm: string; name: string; voices: string[] | null }[] = [...REALM_IDS, 'run'].map((realm) => ({ realm, name: `daily-${realm}`, voices: null }));
+        const jobs: { salt: string; realm: string; name: string; voices: string[] | null }[] = salts.flatMap((salt, day) =>
+            [...REALM_IDS, 'run'].map((realm) => ({ salt, realm, name: `daily${day + 1}-${realm}`, voices: null }))
+        );
         // Each voice by itself, on a piece that has it (the lead once per timbre).
         for (const [realm, voice] of [['ember', 'pad'], ['ember', 'bass'], ['ember', 'lead'], ['tide', 'lead'], ['frost', 'lead'], ['grove', 'lead'], ['storm', 'lead'], ['ember', 'arp'], ['frost', 'bell'], ['storm', 'kick'], ['storm', 'hat'], ['tide', 'shaker'], ['storm', 'rim']] as const) {
-            jobs.push({ realm, name: `solo-${realm}-${voice}`, voices: [voice] });
+            jobs.push({ salt: salts[0]!, realm, name: `solo-${realm}-${voice}`, voices: [voice] });
         }
         for (const job of jobs) {
-            await page.evaluate(({ salt, realm, name, voices }) => (window as unknown as { audioParity: AudioParity }).audioParity.dailyPiece(salt, realm, name, voices), { salt, ...job });
+            await page.evaluate(({ salt, realm, name, voices }) => (window as unknown as { audioParity: AudioParity }).audioParity.dailyPiece(salt, realm, name, voices), job);
         }
-        writeFileSync(path.join(out, 'daily.json'), `${JSON.stringify({ salt, jobs, chrome: browser.version() }, null, 1)}\n`);
-        console.log(`daily pieces: ${jobs.length} renders (${salt}), Chrome ${browser.version()}`);
+        writeFileSync(path.join(out, 'daily.json'), `${JSON.stringify({ jobs, chrome: browser.version() }, null, 1)}\n`);
+        console.log(`daily pieces: ${jobs.length} renders of ${salts.length} days, Chrome ${browser.version()}`);
     }
 } finally {
     await browser.close();

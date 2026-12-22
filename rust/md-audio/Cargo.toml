@@ -21,7 +21,7 @@ flate2 = "1"
 device = ["kira/cpal"]
 # Breaks one composer constant by one ulp, for the parity red check (rust/parity/audio.sh).
 break-parity = []
-# Moves the room's feedback by one ulp: the exact check of the finished loop must fail (rust/parity/audio.sh).
+# Moves the room's feedback by one part in eight million: the exact check of the finished loop must fail (rust/parity/audio.sh).
 break-finish = []
 # Reads a lowpass filter's Q as a plain number instead of decibels: the comparison with Chrome must fail.
 break-synth = []

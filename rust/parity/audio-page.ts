@@ -4,7 +4,8 @@
  * buffers and are posted back to the driver. Nothing here opens an audio device.
  */
 import { composeDailyPiece } from '../../src/shared/daily-music-composer';
-import { renderDailyPiece } from '../../src/renderer/audio/dailyMusicRender';
+import { DAILY_MUSIC_SAMPLE_RATE, foldLoop, levelLoop, loopReverb } from '../../src/renderer/audio/dailyMusicFinish';
+import { dailyPieceSeconds, renderDailyPiece } from '../../src/renderer/audio/dailyMusicRender';
 import type { RealmId } from '../../src/shared/contracts';
 
 /** Sends one file to the driver, which writes it into the corpus folder. */
@@ -13,12 +14,14 @@ export const save = async (name: string, body: BodyInit): Promise<void> => {
     if (!answer.ok) throw new Error(`could not save ${name}: ${answer.status}`);
 };
 
-const interleave = (buffer: AudioBuffer): Float32Array<ArrayBuffer> => {
-    const channels = Array.from({ length: buffer.numberOfChannels }, (_, c) => buffer.getChannelData(c));
-    const out = new Float32Array(buffer.length * channels.length);
+const weave = (channels: readonly Float32Array[]): Float32Array<ArrayBuffer> => {
+    const out = new Float32Array(channels[0]!.length * channels.length);
     channels.forEach((data, c) => data.forEach((value, i) => (out[i * channels.length + c] = value)));
     return out;
 };
+
+const interleave = (buffer: AudioBuffer): Float32Array<ArrayBuffer> =>
+    weave(Array.from({ length: buffer.numberOfChannels }, (_, c) => buffer.getChannelData(c)));
 
 /** The takes the offline contexts render while `play` runs, copied before the game's code goes on with them. */
 const capture = async <T>(play: () => Promise<T>): Promise<{ result: T; takes: Float32Array<ArrayBuffer>[] }> => {
@@ -36,7 +39,12 @@ const capture = async <T>(play: () => Promise<T>): Promise<{ result: T; takes: F
     }
 };
 
-/** One day's piece through `renderDailyPiece`: the raw take and the finished WAV; `voices` keeps only those voices. */
+/**
+ * One day's piece through `renderDailyPiece`: the raw take and the finished WAV; `voices` keeps only those voices.
+ * For a whole piece also the loop as floats, before the WAV's 16 bits round a small difference away: `finishDailyLoop`
+ * keeps it to itself, so its steps are run here with the wetness `ROOM_WET` gives each timbre.
+ */
+const ROOM_WET = { warm: 0.28, glass: 0.42, reed: 0.34, wood: 0.26, electric: 0.22 };
 const dailyPiece = async (salt: string, realm: RealmId | 'run', name: string, voices: readonly string[] | null): Promise<void> => {
     const piece = composeDailyPiece(salt, realm);
     const notes = voices ? piece.notes.filter((note) => voices.includes(note.voice)) : piece.notes;
@@ -44,6 +52,10 @@ const dailyPiece = async (salt: string, realm: RealmId | 'run', name: string, vo
     if (takes.length !== 1) throw new Error(`${name}: ${takes.length} renders`);
     await save(`${name}.take.f32`, takes[0]!);
     await save(`${name}.wav`, result);
+    if (voices) return;
+    const loopSamples = Math.round(dailyPieceSeconds(piece) * DAILY_MUSIC_SAMPLE_RATE);
+    const sides = [0, 1].map((c) => takes[0]!.filter((_, i) => i % 2 === c));
+    await save(`${name}.loop.f32`, weave(levelLoop(sides.map((data, c) => loopReverb(foldLoop(data, loopSamples), DAILY_MUSIC_SAMPLE_RATE, ROOM_WET[piece.timbre], c * 23)))));
 };
 
 /** Small graphs of one node each, so a difference in a whole piece can be traced to the node that makes it. */
@@ -86,6 +98,80 @@ probes['osc-sweep'] = { rate: 32_000, seconds: 0.5, build: (ctx) => {
     o.connect(ctx.destination);
     o.start(0.02);
     o.stop(0.34);
+} };
+/** The same three kinds of voice starting between two frames, by a fraction that differs for each. */
+const LATE = [0.010_01, 0.100_02, 0.200_005, 0.300_027];
+probes['late-sweep'] = { rate: 32_000, seconds: 0.5, build: (ctx) => {
+    for (const at of LATE) {
+        const o = ctx.createOscillator();
+        o.frequency.value = 120;
+        o.frequency.setValueAtTime(120, at);
+        o.frequency.exponentialRampToValueAtTime(42, at + 0.06);
+        o.connect(ctx.destination);
+        o.start(at);
+        o.stop(at + 0.08);
+    }
+} };
+probes['late-fm'] = { rate: 32_000, seconds: 0.5, build: (ctx) => {
+    for (const at of LATE) {
+        const carrier = ctx.createOscillator();
+        carrier.frequency.value = 880;
+        const modulator = ctx.createOscillator();
+        modulator.frequency.value = 880 * 3.5;
+        const depth = ctx.createGain();
+        depth.gain.setValueAtTime(880 * 2.2, at);
+        depth.gain.exponentialRampToValueAtTime(880 * 2.2 * 0.05, at + 0.06);
+        modulator.connect(depth);
+        depth.connect(carrier.frequency);
+        carrier.connect(ctx.destination);
+        for (const o of [carrier, modulator]) {
+            o.start(at);
+            o.stop(at + 0.08);
+        }
+    }
+} };
+probes['late-noise'] = { rate: 32_000, seconds: 0.5, build: (ctx) => {
+    let seed = 1;
+    const noise = source(ctx, (data) => data.forEach((_, i) => (data[i] = (seed = (seed * 16_807) % 2_147_483_647) / 2_147_483_647 - 0.5)), 2).buffer;
+    for (const at of LATE) {
+        const burst = ctx.createBufferSource();
+        burst.buffer = noise;
+        burst.connect(ctx.destination);
+        burst.start(at, (at * 7.3) % 1.5, 0.05);
+    }
+} };
+/** Starts a hair before and after a whole frame, where rounding decides which frame is the first. */
+const EDGES = [2e-10, 1e-8, 1e-6, 1e-4, 2e-4, 5e-4, 1e-3, 2e-3, 5e-3, 1e-2, -2e-10, -1e-8, -1e-6, -1e-4, -1e-3, -1e-2].map((frames, i) => (3200 * (i + 1) + frames) / 32_000);
+probes['edge-osc'] = { rate: 32_000, seconds: 1.8, build: (ctx) => {
+    for (const at of EDGES) {
+        const o = ctx.createOscillator();
+        o.type = 'sawtooth';
+        o.frequency.value = 330;
+        o.connect(ctx.destination);
+        o.start(at);
+        o.stop(at + 0.05);
+    }
+} };
+probes['edge-noise'] = { rate: 32_000, seconds: 1.8, build: (ctx) => {
+    for (const at of EDGES) {
+        const ramp = source(ctx, (data) => data.forEach((_, i) => (data[i] = (i + 1) / 65_536)), 2);
+        const g = ctx.createGain();
+        g.gain.setValueAtTime(0.5, at);
+        g.gain.setValueAtTime(0.25, at + 0.01);
+        ramp.connect(g);
+        g.connect(ctx.destination);
+        ramp.start(at, 0, 0.05);
+    }
+} };
+/** Whole frames whose time, multiplied back by the rate, comes out just over or just under the frame. */
+const ROUNDED = [7, 1014, 2028, 3999, 5071, 6142, 7994, 9001].map((k) => { let f = k; while ((f / 48_000) * 48_000 === f) f += 1; return f; });
+probes['edge-param'] = { rate: 48_000, seconds: 0.25, build: (ctx) => {
+    const one = source(ctx, (data) => data.fill(1));
+    const g = ctx.createGain();
+    ROUNDED.forEach((frame, i) => g.gain.setValueAtTime(i + 2, frame / 48_000));
+    one.connect(g);
+    g.connect(ctx.destination);
+    one.start(0);
 } };
 probes['fm'] = { rate: 32_000, seconds: 1, build: (ctx) => {
     const carrier = ctx.createOscillator();

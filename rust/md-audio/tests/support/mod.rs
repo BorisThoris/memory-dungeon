@@ -54,14 +54,6 @@ pub fn residual_db(ours: &[f32], theirs: &[f32]) -> f64 {
     db(power(&difference)) - db(power(theirs))
 }
 
-/// The shift of `ours`, in samples, at which it fits `theirs` best.
-pub fn best_lag(ours: &[f32], theirs: &[f32], reach: i64) -> i64 {
-    let score = |lag: i64| -> f64 {
-        theirs.iter().enumerate().filter_map(|(i, &t)| ours.get((i as i64 + lag) as usize).map(|&o| f64::from(o) * f64::from(t))).sum()
-    };
-    (-reach..=reach).max_by(|&a, &b| score(a).total_cmp(&score(b))).unwrap()
-}
-
 /// Integrated loudness in LUFS (BS.1770-4: K-weighting, 400 ms blocks a quarter apart, both gates).
 pub fn loudness(channels: &[&[f32]], rate: f64) -> f64 {
     let weighted: Vec<Vec<f64>> = channels.iter().map(|c| k_weight(c, rate)).collect();
@@ -161,34 +153,47 @@ pub fn band_differences(ours: &[f32], theirs: &[f32], rate: f64) -> [(f64, f64);
     worst
 }
 
-/// The times notes start: where the 2 ms level, over the 10 ms before it, rises the most, at least 30 ms apart.
-pub fn onsets(signal: &[f32], rate: f64) -> Vec<f64> {
-    let hop = (0.0005 * rate) as usize;
+/// A rise in level that counts as a note starting, in dB, and how near the other render's rise must come to it.
+const ONSET_RISE_DB: f64 = 4.0;
+const ONSET_MATCH_DB: f64 = 0.5;
+const ONSET_HOP: f64 = 0.0005;
+
+/// How much the level of the next 2 ms is over the 10 ms before, in dB, every half millisecond from 10 ms in.
+fn rises(signal: &[f32], rate: f64) -> Vec<f64> {
+    let hop = (ONSET_HOP * rate) as usize;
     let mut sums = Vec::with_capacity(signal.len() + 1);
     sums.push(0f64);
     for &v in signal {
         sums.push(sums.last().unwrap() + f64::from(v).powi(2));
     }
-    let mean = |from: usize, to: usize| (sums[to.min(signal.len())] - sums[from.min(signal.len())]) / (to - from) as f64;
+    let mean = |from: usize, to: usize| (sums[to] - sums[from]) / (to - from) as f64;
     let floor = power(signal) * 1e-3 + 1e-12;
     let (long, short) = ((0.010 * rate) as usize, (0.002 * rate) as usize);
-    let rise: Vec<f64> = (0..signal.len().saturating_sub(long + short) / hop)
+    (0..signal.len().saturating_sub(long + short) / hop)
         .map(|k| {
             let at = k * hop + long;
             db(mean(at, at + short) + floor) - db(mean(at - long, at) + floor)
         })
-        .collect();
-    let apart = (0.030 * rate) as usize / hop;
-    (0..rise.len())
-        .filter(|&k| rise[k] > 4.0 && (k.saturating_sub(apart)..(k + apart).min(rise.len())).all(|j| rise[j] < rise[k] || (rise[j] == rise[k] && j >= k)))
-        .map(|k| (k * hop + long) as f64 / rate)
         .collect()
 }
 
-/// The share of `of` that has a time in `among` within the tolerance; 1 when there are none to find.
-pub fn onset_share(of: &[f64], among: &[f64]) -> f64 {
-    let found = of.iter().filter(|t| among.iter().any(|u| (*t - u).abs() <= ONSET_SECONDS + 1e-9)).count();
-    if of.is_empty() { 1.0 } else { found as f64 / of.len() as f64 }
+/// The share of each render's onsets (its steepest rises, 30 ms apart) at which the other rises as much within
+/// `ONSET_SECONDS`: the lower of the two shares, and how many onsets `theirs` has. With none to find it is 1.
+/// It asks for the rise itself, not for an onset of the other's list: which of two equal rises gets on a list is
+/// down to rounding.
+pub fn onset_share(ours: &[f32], theirs: &[f32], rate: f64) -> (f64, usize) {
+    let (ours, theirs) = (rises(ours, rate), rises(theirs, rate));
+    let around = |rise: &[f64], k: usize, reach: f64| {
+        let reach = (reach / ONSET_HOP).round() as usize;
+        rise[k.saturating_sub(reach)..(k + reach + 1).min(rise.len())].iter().copied().fold(f64::MIN, f64::max)
+    };
+    let found = |of: &[f64], among: &[f64]| {
+        let onsets: Vec<usize> = (0..of.len()).filter(|&k| of[k] > ONSET_RISE_DB && of[k] >= around(of, k, 0.030)).collect();
+        let hits = onsets.iter().filter(|&&k| (around(among, k, ONSET_SECONDS) - of[k]).abs() <= ONSET_MATCH_DB).count();
+        (if onsets.is_empty() { 1.0 } else { hits as f64 / onsets.len() as f64 }, onsets.len())
+    };
+    let (theirs_found, count) = found(&theirs, &ours);
+    (theirs_found.min(found(&ours, &theirs).0), count)
 }
 
 /// The loop's step across its seam, over the 99.9th percentile of its steps elsewhere.

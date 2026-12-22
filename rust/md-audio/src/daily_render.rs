@@ -13,7 +13,7 @@ use md_core::jsmath;
 
 use crate::composer::{Note, Piece, Voice};
 use crate::finish::{finish_daily_loop, Take, DAILY_MUSIC_SAMPLE_RATE};
-use crate::webaudio::{biquad, frame_at, oscillator, pan_gains, Compressor, FilterKind, Param, Pitch, Wave};
+use crate::webaudio::{biquad, buffer_burst, frame_at, oscillator, pan_gains, Compressor, FilterKind, Param, Pitch, Wave};
 
 const RATE: u32 = DAILY_MUSIC_SAMPLE_RATE;
 /// `TAIL_SECONDS`: rendered past the loop's end for the last releases.
@@ -226,14 +226,6 @@ fn fm(hz: f64, at: f64, stop: f64, ratio: f64, index: f64, index_decay: f64) -> 
     let depth = Param::new(1.0).set(hz * index, at).exponential((hz * index * 0.05).max(1.0), at + index_decay);
     let modulator = under(osc(Wave::Sine, hz * ratio, at, stop), &depth, at);
     oscillator(Wave::Sine, &Pitch::Modulated(hz, &modulator), 0.0, at, stop, RATE)
-}
-
-/// `AudioBufferSourceNode.start(at, offset, duration)` on a buffer at the render's own rate: whole samples of it.
-pub fn buffer_burst(buffer: &[f32], at: f64, offset: f64, duration: f64, rate: u32) -> Vec<f32> {
-    let rate = f64::from(rate);
-    let length = frame_at(at + duration, rate) - frame_at(at, rate);
-    let from = (offset * rate).round() as usize;
-    buffer[from.min(buffer.len())..(from + length).min(buffer.len())].to_vec()
 }
 
 /// `makeNoise`: two seconds of noise from a fixed generator, the same samples as the TS.

@@ -8,17 +8,46 @@
 //! Times are in seconds, on the clock of the buffer being rendered. Nothing here opens an audio device.
 //!
 //! The wavetables' ranges and the compressor's curve and release follow Chromium's Blink (`periodic_wave.cc`,
-//! `dynamics_compressor.cc`; Copyright (C) 2010-2012 Google Inc., BSD licence, see `THIRD_PARTY_NOTICES.md`).
+//! `dynamics_compressor.cc`), whose licence is this:
+//!
+//! > Copyright (C) 2011-2012 Google Inc. All rights reserved.
+//! >
+//! > Redistribution and use in source and binary forms, with or without modification, are permitted provided that the
+//! > following conditions are met:
+//! >
+//! > 1. Redistributions of source code must retain the above copyright notice, this list of conditions and the
+//! >    following disclaimer.
+//! > 2. Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the
+//! >    following disclaimer in the documentation and/or other materials provided with the distribution.
+//! > 3. Neither the name of Google Inc. nor the names of its contributors may be used to endorse or promote products
+//! >    derived from this software without specific prior written permission.
+//! >
+//! > THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED
+//! > WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A
+//! > PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY
+//! > DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO,
+//! > PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+//! > CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR
+//! > OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 use std::f64::consts::PI;
 use std::sync::{Arc, Mutex, OnceLock};
 
-/// The first frame at or after `time`.
+/// Chrome works through a graph in blocks of this many frames.
+const BLOCK: usize = 128;
+
+/// The first frame of a voice that starts at `time` (and the frame after the last of one that stops then): the next
+/// whole frame, or the one just passed if `time` is less than a few ten-thousandths of a frame past it.
 pub fn frame_at(time: f64, rate: f64) -> usize {
-    // A time that is a whole frame up to rounding (0.3 s at 32 kHz) is that frame, not the next.
     let frame = time * rate;
-    let near = frame.round();
-    (if (frame - near).abs() < 1e-6 { near } else { frame.ceil() }).max(0.0) as usize
+    (if frame - frame.floor() < 1.0 / 4096.0 { frame.floor() } else { frame.ceil() }).max(0.0) as usize
+}
+
+/// The frame a parameter's event at `time` takes hold on. Unlike a voice's start this is strict: an event a rounding
+/// error past a whole frame waits for the next one. A noise burst then sounds its first sample before its envelope
+/// begins, in Chrome and so here.
+fn event_frame(time: f64, rate: f64) -> usize {
+    (time * rate).ceil().max(0.0) as usize
 }
 
 // ---------------------------------------------------------------------------------------------------- AudioParam
@@ -82,8 +111,8 @@ impl Param {
         let mut i = 0;
         while i < out.len() {
             let time = (first + i) as f64 / rate;
-            let next = self.events.iter().position(|e| first + i < frame_at(e.0, rate)).unwrap_or(self.events.len());
-            let end = self.events.get(next).map_or(out.len(), |e| (frame_at(e.0, rate) - first).min(out.len()));
+            let next = self.events.iter().position(|e| first + i < event_frame(e.0, rate)).unwrap_or(self.events.len());
+            let end = self.events.get(next).map_or(out.len(), |e| (event_frame(e.0, rate) - first).min(out.len()));
             let (from_time, from) = if next == 0 { (0.0, self.initial) } else { (self.events[next - 1].0, self.events[next - 1].1) };
             match self.events.get(next) {
                 Some(&(to_time, to, Ramp::Linear)) => {
@@ -286,25 +315,43 @@ pub fn oscillator(wave: Wave, pitch: &Pitch, detune_cents: f64, start: f64, stop
             }
         }
         Pitch::Ramped(_) | Pitch::Modulated(..) => {
-            let mut hz = vec![0f32; length];
+            // A pitch that moves is worked out block by block. A note that starts inside a block takes its first
+            // steps from the pitches at the block's start, not at its own; that is Chrome's behaviour, and with a
+            // deep FM it is heard in the attack. It starts at the top of the cycle, however late its first frame is.
+            let into_block = first % BLOCK;
+            let mut hz = vec![0f32; into_block + length];
             match pitch {
-                Pitch::Ramped(param) => param.fill(&mut hz, first, sample_rate),
-                Pitch::Modulated(base, by) => hz.iter_mut().zip(by.iter()).for_each(|(slot, m)| *slot = (base + f64::from(*m)) as f32),
+                Pitch::Ramped(param) => param.fill(&mut hz, first - into_block, sample_rate),
+                Pitch::Modulated(base, by) => {
+                    hz.fill(*base as f32);
+                    hz[into_block..].iter_mut().zip(by.iter()).for_each(|(slot, m)| *slot = (base + f64::from(*m)) as f32);
+                }
                 Pitch::Fixed(_) => {}
             }
-            for (i, (slot, hz)) in out.iter_mut().zip(&hz).enumerate() {
-                let hz = (f64::from(*hz) * detune).clamp(-nyquist, nyquist);
-                let step = step_for(hz);
-                if i == 0 {
-                    position = (late * step).rem_euclid(size);
-                }
+            for (i, slot) in out.iter_mut().enumerate() {
+                let at = if i + into_block < BLOCK { i } else { i + into_block };
+                let hz = (f64::from(hz[at]) * detune).clamp(-nyquist, nyquist);
                 *slot = tables.sample(tables.around(hz), position) as f32;
-                position += step;
+                position += step_for(hz);
                 position -= (position / size).floor() * size;
             }
         }
     }
     out
+}
+
+// ------------------------------------------------------------------------------------------ AudioBufferSourceNode
+
+/// `AudioBufferSourceNode.start(at, offset, duration)` on a buffer at the render's own rate, with `loop` off.
+/// The offset is a whole sample of the buffer, but a start between two frames is kept: the samples in between are
+/// interpolated, which takes a little off the top of a noise.
+pub fn buffer_burst(buffer: &[f32], at: f64, offset: f64, duration: f64, rate: u32) -> Vec<f32> {
+    let rate = f64::from(rate);
+    let first = frame_at(at, rate);
+    let late = (first as f64 - at * rate).max(0.0);
+    let from = (offset * rate).round() as usize;
+    let read = |i: usize| buffer.get(i).copied().map_or(0.0, f64::from);
+    (0..frame_at(at + duration, rate) - first).map(|i| (read(from + i) * (1.0 - late) + read(from + i + 1) * late) as f32).collect()
 }
 
 // ----------------------------------------------------------------------------------------------- BiquadFilterNode

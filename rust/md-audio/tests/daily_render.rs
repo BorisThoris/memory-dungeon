@@ -8,7 +8,7 @@ mod support;
 
 use md_audio::composer::{compose_daily_piece, Piece};
 use md_audio::daily_render::render_take;
-use md_audio::finish::{encode_wav, finish_daily_loop, fold_loop, level_loop, loop_reverb, Take, DAILY_MUSIC_SAMPLE_RATE};
+use md_audio::finish::{encode_wav, finish_daily_loop, finished_channels, fold_loop, level_loop, loop_reverb, Take, DAILY_MUSIC_SAMPLE_RATE};
 use support::*;
 
 const RATE: f64 = DAILY_MUSIC_SAMPLE_RATE as f64;
@@ -22,13 +22,12 @@ struct Job {
 /// The renders Chrome made: whole pieces, and single voices of a piece.
 fn jobs() -> Vec<Job> {
     let index: serde_json::Value = serde_json::from_slice(&read("daily.json")).expect("daily.json");
-    let salt = index["salt"].as_str().unwrap();
     let jobs: Vec<Job> = index["jobs"]
         .as_array()
         .unwrap()
         .iter()
         .map(|job| {
-            let mut piece = compose_daily_piece(salt, job["realm"].as_str().unwrap());
+            let mut piece = compose_daily_piece(job["salt"].as_str().unwrap(), job["realm"].as_str().unwrap());
             let voices: Option<Vec<&str>> = job["voices"].as_array().map(|v| v.iter().map(|x| x.as_str().unwrap()).collect());
             if let Some(voices) = &voices {
                 piece.notes.retain(|n| voices.contains(&n.voice.as_str()));
@@ -37,7 +36,8 @@ fn jobs() -> Vec<Job> {
             Job { name: job["name"].as_str().unwrap().into(), whole: voices.is_none(), piece }
         })
         .collect();
-    assert_eq!(jobs.iter().filter(|j| j.whole).count(), 6, "a day has six pieces");
+    let whole = jobs.iter().filter(|j| j.whole).count();
+    assert!(whole > 0 && whole % 6 == 0, "a day has six pieces, not {whole}");
     jobs
 }
 
@@ -71,9 +71,8 @@ fn compare(name: &str, ours: &Take, theirs: &Take) -> Vec<String> {
     }
     hold(format!("band {:.0} Hz off by {:.2} dB", worst[0].1, worst[0].0), worst[0].0 <= BAND_DB);
     hold(format!("quiet band {:.0} Hz off by {:.2} dB", worst[1].1, worst[1].0), worst[1].0 <= QUIET_BAND_DB);
-    let (a, b) = (onsets(&ours.left, RATE), onsets(&theirs.left, RATE));
-    let share = onset_share(&b, &a).min(onset_share(&a, &b));
-    hold(format!("onsets {:.1}% of {}", share * 100.0, b.len()), share >= ONSET_SHARE);
+    let (share, onsets) = onset_share(&ours.left, &theirs.left, RATE);
+    hold(format!("onsets {:.1}% of {}", share * 100.0, onsets), share >= ONSET_SHARE);
     // The loop as it is heard, before 16-bit rounding: the gain that levels it, and its seam.
     let finished = |take: &Take| {
         let mut channels = [(&take.left, 0.0), (&take.right, 23.0)].map(|(data, spread)| loop_reverb(&fold_loop(data, take.loop_samples), RATE, take.wet, spread));
@@ -91,7 +90,7 @@ fn compare(name: &str, ours: &Take, theirs: &Take) -> Vec<String> {
         worst[0].0,
         worst[1].0,
         share * 100.0,
-        b.len()
+        onsets
     );
     failed
 }
@@ -99,7 +98,7 @@ fn compare(name: &str, ours: &Take, theirs: &Take) -> Vec<String> {
 #[test]
 fn finishing_chromes_take_writes_the_same_bytes() {
     let jobs = jobs();
-    let mut bytes = 0;
+    let (mut bytes, mut samples) = (0, 0);
     for job in &jobs {
         let take = chrome_take(job, &render_shape(&job.piece));
         let wav = encode_wav(&finish_daily_loop(&take), 2, DAILY_MUSIC_SAMPLE_RATE);
@@ -108,8 +107,18 @@ fn finishing_chromes_take_writes_the_same_bytes() {
         let differing = wav.iter().zip(&theirs).filter(|(a, b)| a != b).count();
         assert_eq!(differing, 0, "{}: bytes differ", job.name);
         bytes += wav.len();
+        if job.whole {
+            // The WAV's 16 bits hide a difference in the last bit of a float; the loop before it does not.
+            let theirs = read_stereo(&format!("{}.loop.f32", job.name));
+            for (ours, theirs) in finished_channels(&take).iter().zip(&theirs) {
+                assert_eq!(ours.len(), theirs.len(), "{}: loop length", job.name);
+                let differing = ours.iter().zip(theirs).filter(|(a, b)| a.to_bits() != b.to_bits()).count();
+                assert_eq!(differing, 0, "{}: float samples differ", job.name);
+                samples += ours.len();
+            }
+        }
     }
-    eprintln!("finish parity: {} WAVs, {bytes} bytes, all identical", jobs.len());
+    eprintln!("finish parity: {} WAVs, {bytes} bytes, and {samples} float samples before the WAV, all identical", jobs.len());
 }
 
 /// A take's loop length and wetness, without rendering it.
@@ -121,17 +130,22 @@ fn render_shape(piece: &Piece) -> Take {
 #[test]
 fn every_render_sounds_as_chromes_does() {
     let mut failed = Vec::new();
+    let mut slowest = 0f64;
     for job in jobs() {
+        let started = std::time::Instant::now();
         let ours = render_take(&job.piece);
+        finish_daily_loop(&ours);
+        slowest = slowest.max(started.elapsed().as_secs_f64());
         failed.extend(compare(&job.name, &ours, &chrome_take(&job, &ours)));
     }
+    eprintln!("render time: the slowest piece took {slowest:.2} s on one core");
     assert!(failed.is_empty(), "outside the tolerances: {failed:#?}");
 }
 
 /// The comparison itself: it must notice a render that is late by the compressor's delay, or a little too loud.
 #[test]
 fn the_comparison_notices_a_late_or_louder_render() {
-    let job = jobs().into_iter().find(|j| j.name == "daily-ember").expect("ember");
+    let job = jobs().into_iter().find(|j| j.name == "daily1-ember").expect("ember");
     let ours = render_take(&job.piece);
     let theirs = chrome_take(&job, &ours);
     let late = |data: &[f32]| [vec![0f32; 192], data[..data.len() - 192].to_vec()].concat();
