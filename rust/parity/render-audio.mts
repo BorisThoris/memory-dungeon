@@ -1,0 +1,106 @@
+/**
+ * Renders the TypeScript game's sound in headless Chrome into files, for md-audio's tests to compare against.
+ *
+ * It builds `audio-page.ts` with Vite (into `rust/target/audio/page`), serves it on a free local port, runs it in the
+ * repo's Playwright Chromium and writes what the page posts back. The page uses `OfflineAudioContext` only and Chrome
+ * starts muted: no audio device is opened.
+ *
+ * Usage: tsx rust/parity/render-audio.mts <outDir> [--parts=probes,daily] [--salt=<key|date>]
+ */
+import { createServer } from 'node:http';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import type { AddressInfo } from 'node:net';
+import path from 'node:path';
+import { chromium } from 'playwright-core';
+import { build } from 'vite';
+import { REALM_IDS } from '../../src/shared/contracts';
+
+const repo = path.resolve(import.meta.dirname, '../..');
+const [outArg, ...flags] = process.argv.slice(2);
+if (!outArg) throw new Error('usage: render-audio.mts <outDir> [--parts=...] [--salt=...]');
+const out = path.resolve(outArg);
+const flag = (name: string, fallback: string): string => flags.find((f) => f.startsWith(`--${name}=`))?.slice(name.length + 3) ?? fallback;
+const parts = flag('parts', 'probes,daily').split(',');
+const salt = flag('salt', 'player-a|2026-10-18');
+
+const pageDir = path.join(repo, 'rust/target/audio/page');
+await build({
+    configFile: false,
+    root: path.join(repo, 'rust/parity'),
+    base: '/',
+    mode: 'parity',
+    logLevel: 'warn',
+    publicDir: false,
+    build: {
+        outDir: pageDir,
+        emptyOutDir: true,
+        target: 'esnext',
+        minify: false,
+        assetsInlineLimit: 0,
+        chunkSizeWarningLimit: 1e6,
+        rollupOptions: { input: path.join(repo, 'rust/parity/audio-page.ts'), output: { entryFileNames: 'page.js', format: 'es' }, preserveEntrySignatures: 'strict' }
+    }
+});
+
+mkdirSync(out, { recursive: true });
+const types: Record<string, string> = { '.js': 'text/javascript', '.ogg': 'audio/ogg', '.css': 'text/css' };
+const server = createServer((request, response) => {
+    const url = decodeURIComponent(new URL(request.url ?? '/', 'http://x').pathname);
+    if (request.method === 'POST' && url.startsWith('/save/')) {
+        const chunks: Buffer[] = [];
+        request.on('data', (chunk: Buffer) => chunks.push(chunk));
+        request.on('end', () => {
+            writeFileSync(path.join(out, path.basename(url)), Buffer.concat(chunks));
+            response.end('ok');
+        });
+        return;
+    }
+    if (url === '/') {
+        response.setHeader('content-type', 'text/html');
+        response.end('<!doctype html><title>audio parity</title><script type="module" src="/page.js"></script>');
+        return;
+    }
+    try {
+        const file = readFileSync(path.join(pageDir, path.normalize(url)));
+        response.setHeader('content-type', types[path.extname(url)] ?? 'application/octet-stream');
+        response.end(file);
+    } catch {
+        response.statusCode = 404;
+        response.end();
+    }
+});
+await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
+
+interface AudioParity {
+    dailyPiece: (salt: string, realm: string, name: string, voices: readonly string[] | null) => Promise<void>;
+    runProbes: () => Promise<string[]>;
+}
+
+const browser = await chromium.launch({ headless: true, args: ['--mute-audio'] });
+try {
+    const page = await browser.newPage();
+    page.on('pageerror', (error) => console.error(`page: ${error.message}`));
+    await page.goto(`http://127.0.0.1:${(server.address() as AddressInfo).port}/`);
+    await page.waitForFunction(() => 'audioParity' in window);
+    // No worker: the finish then runs in the page, which is the TS's own fallback and the same code.
+    await page.evaluate(() => Reflect.deleteProperty(window, 'Worker'));
+    if (parts.includes('probes')) {
+        const names = await page.evaluate(() => (window as unknown as { audioParity: AudioParity }).audioParity.runProbes());
+        console.log(`probes: ${names.length}`);
+    }
+    if (parts.includes('daily')) {
+        const jobs: { realm: string; name: string; voices: string[] | null }[] = [...REALM_IDS, 'run'].map((realm) => ({ realm, name: `daily-${realm}`, voices: null }));
+        // Each voice by itself, on a piece that has it (the lead once per timbre).
+        for (const [realm, voice] of [['ember', 'pad'], ['ember', 'bass'], ['ember', 'lead'], ['tide', 'lead'], ['frost', 'lead'], ['grove', 'lead'], ['storm', 'lead'], ['ember', 'arp'], ['frost', 'bell'], ['storm', 'kick'], ['storm', 'hat'], ['tide', 'shaker'], ['storm', 'rim']] as const) {
+            jobs.push({ realm, name: `solo-${realm}-${voice}`, voices: [voice] });
+        }
+        for (const job of jobs) {
+            await page.evaluate(({ salt, realm, name, voices }) => (window as unknown as { audioParity: AudioParity }).audioParity.dailyPiece(salt, realm, name, voices), { salt, ...job });
+        }
+        writeFileSync(path.join(out, 'daily.json'), `${JSON.stringify({ salt, jobs, chrome: browser.version() }, null, 1)}\n`);
+        console.log(`daily pieces: ${jobs.length} renders (${salt}), Chrome ${browser.version()}`);
+    }
+} finally {
+    await browser.close();
+    server.close();
+}

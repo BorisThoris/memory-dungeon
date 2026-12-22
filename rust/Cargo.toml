@@ -23,6 +23,10 @@ strip = true
 [profile.dev.package.lewton]
 opt-level = 3
 
+# md-audio's tests render minutes of sound sample by sample.
+[profile.dev.package.md-audio]
+opt-level = 3
+
 # A faster-linking optimised build for iterating on md-app natively (no LTO): `--profile render-dev`.
 [profile.render-dev]
 inherits = "release"
