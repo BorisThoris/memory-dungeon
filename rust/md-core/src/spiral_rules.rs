@@ -128,7 +128,7 @@ pub fn seal_spiral_rings(board: &Board, seed: &str, held_seed_ids: &[String]) ->
                 rest.insert("label".into(), json!(label));
                 rest.insert("atomicVariant".into(), json!(atomic_variant_for_pair_key(&pair_key)));
                 rest.insert("suit".into(), json!(suit));
-                tiles[cell] = Tile { id: format!("{pair_key}-{}", if half == 0 { "A" } else { "B" }), pair_key: pair_key.clone(), state: "hidden".into(), rest };
+                tiles[cell] = Tile { id: format!("{pair_key}-{}", if half == 0 { "A" } else { "B" }), pair_key: pair_key.clone(), state: "hidden".into(), rest: rest.into() };
             }
         }
         dealt += reusable.len() as f64;

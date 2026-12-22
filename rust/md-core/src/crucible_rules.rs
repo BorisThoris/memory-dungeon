@@ -108,7 +108,7 @@ pub fn melt_in_crucible(run: &RunState, tile_id: &str) -> Result<Option<Crucible
                     rest.insert(key.into(), v.clone());
                 }
             }
-            tiles[cell] = Tile { id: old.id, pair_key: pair_key.clone(), state: "hidden".into(), rest };
+            tiles[cell] = Tile { id: old.id, pair_key: pair_key.clone(), state: "hidden".into(), rest: rest.into() };
             recast_cells.push(cell);
         }
     }

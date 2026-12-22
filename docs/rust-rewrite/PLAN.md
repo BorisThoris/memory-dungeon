@@ -339,11 +339,12 @@ instance build and upload, encoding, submit), the part of it spent in the rules,
 What these say, and what they do not:
 - **The draw is not the cost.** Going from 32 to 2048 cards moves the median frame work from 4.0 to 12.4 ms on the
   web and not at all natively; the board stays one draw call.
-- **The turn is, on big boards.** A turn on a 2048-card floor costs 0.5 to 0.9 s (the p95 and max above are the
-  frames that apply one). "Rules" is the test player's tap, `md_core::apply` and md-app's re-read of the run
-  (card views, HUD, layout) together; they were not timed apart. Suspected: md-core cloning and walking the whole
-  run, JSON-backed `rest` maps included, on each action (not profiled). Split and profile it before 1024-pair
-  floors can meet the exit criterion.
+- **The turn was, on big boards; fixed 2026-12-23.** A turn on a 2048-card floor cost 0.5 to 0.9 s there. Profiled
+  (callgrind, `cargo run --release -p md-core --example turn_cost`): it was md-core's resolve, not the clone of the run;
+  two fifths went on copying every card's untyped fields for each rule's new board, and a third on
+  `reconcile_realm_holds`, which searched lists pair by pair. Cards now share those fields until one is written
+  (`TileRest`), and the hold check looks up by id and stops at once when nothing is held. On one machine, before and
+  after, 2048 cards: a miss 73 to 8-10 ms, a match 45 to 4-6 ms (fastest of 10). The table above is from before.
 - **The native path measured here is not a game path.** On Xvfb, Mesa's d3d12 GL driver spends 30 ms in submit and
   about 50 ms in present even for 32 cards, the same at 2048; most likely the frame is read back and copied through
   the X server (not profiled).
@@ -362,8 +363,6 @@ What these say, and what they do not:
   spotlight, lantern), the wild card, findables; the dock (tools, powers, store stop) and their targeting.
 - Phone viewports (390 x 844, 844 x 390 at DPR 3), the render scale and pixel budget, the `lean` and `still` tiers.
 - A compressed atlas (the PNG is 5.5 MB; KTX2/Basis or WebP decoded by the browser) and per-look baking.
-- The turn cost on big boards (above): 0.5 to 0.9 s on a 2048-card floor, md-core's apply and the host's re-read
-  not yet timed apart.
 - Native frame times on a real display (Windows D3D12/Vulkan, a Linux desktop): Xvfb's copy path dominates here.
 - WebGPU in a headed browser and Vulkan/DX12 natively on Windows, measured; start-up on the RT7 tablet.
 - The exit's side-by-side screenshots against `e2e/playtest.spec.ts` and frame times against TS at 16, 65 and 1024 pairs.

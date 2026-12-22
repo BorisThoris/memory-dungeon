@@ -54,7 +54,7 @@ fn tile(id: String, pair_key: String, fields: Value) -> Tile {
         Value::Object(map) => map,
         _ => Map::new(),
     };
-    Tile { id, pair_key, state: "hidden".into(), rest }
+    Tile { id, pair_key, state: "hidden".into(), rest: rest.into() }
 }
 
 /// `createTiles` (the soak's English labels).

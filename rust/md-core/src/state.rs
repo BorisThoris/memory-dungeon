@@ -4,10 +4,58 @@
 //! order it came: a rule that is not ported yet cannot change it, so if TS did, the harness sees the difference.
 //! Numbers are `f64`, as they are in JS: counters stay exact below 2^53 and every operation rounds as V8's does.
 
+use std::ops::{Deref, DerefMut};
+use std::sync::Arc;
+
 use serde::{Deserialize, Serialize};
 use serde_json::{Map, Value};
 
 pub type Rest = Map<String, Value>;
+
+/// A tile's untyped fields, shared between copies of the tile until one is written. A turn copies the board many times
+/// (each rule answers a new board, as in TS) and changes a few cards, so on a 2,048-card floor the copies would be
+/// most of its cost. Reads and writes go through `Map` as before.
+#[derive(Clone, Debug, Default)]
+pub struct TileRest(Arc<Rest>);
+
+impl Serialize for TileRest {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        self.0.serialize(serializer)
+    }
+}
+impl<'de> Deserialize<'de> for TileRest {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        Rest::deserialize(deserializer).map(Self::from)
+    }
+}
+
+impl TileRest {
+    /// `Map::shift_remove`, copying nothing when the key is not there.
+    pub fn shift_remove(&mut self, key: &str) -> Option<Value> {
+        if self.0.contains_key(key) { Arc::make_mut(&mut self.0).shift_remove(key) } else { None }
+    }
+}
+impl From<Rest> for TileRest {
+    fn from(rest: Rest) -> Self {
+        TileRest(Arc::new(rest))
+    }
+}
+impl Deref for TileRest {
+    type Target = Rest;
+    fn deref(&self) -> &Rest {
+        &self.0
+    }
+}
+impl DerefMut for TileRest {
+    fn deref_mut(&mut self) -> &mut Rest {
+        Arc::make_mut(&mut self.0)
+    }
+}
+impl PartialEq for TileRest {
+    fn eq(&self, other: &Self) -> bool {
+        Arc::ptr_eq(&self.0, &other.0) || self.0 == other.0
+    }
+}
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -16,7 +64,7 @@ pub struct Tile {
     pub pair_key: String,
     pub state: String,
     #[serde(flatten)]
-    pub rest: Rest,
+    pub rest: TileRest,
 }
 
 impl Tile {

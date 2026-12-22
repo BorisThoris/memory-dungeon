@@ -3,7 +3,7 @@
   "generator": "scripts/ai-repo-model.mjs",
   "repository": {
     "name": "memory-dungeon",
-    "trackedFileCount": 4342,
+    "trackedFileCount": 4343,
     "codeFileCount": 1770,
     "exportedSymbolCount": 5825,
     "contentItemCount": 16,
@@ -2637,8 +2637,8 @@
     {
       "path": "docs/rust-rewrite/PLAN.md",
       "category": "documentation",
-      "bytes": 37383,
-      "sha256": "b0f16ee4a9024303486a4c4eb7162ddda156a4c9d93f2134ce1170e0014291ce"
+      "bytes": 37441,
+      "sha256": "df7c9e420ec0855fdd1e3409c61960977ce19fc832d58a0adf2fb96ae7967f09"
     },
     {
       "path": "docs/rust-rewrite/STATUS.md",
@@ -5377,6 +5377,12 @@
       "sha256": "86461c5d5c7c6d852465efbd9030e345ca63d6d6e108ca881037768861190f3f"
     },
     {
+      "path": "rust/md-core/examples/turn_cost.rs",
+      "category": "other",
+      "bytes": 2453,
+      "sha256": "5e0f9cc78b4fc8f775cbf01019efd135fcdd9773093bd53ed23f4c827929ceb0"
+    },
+    {
       "path": "rust/md-core/src/authored_floors.rs",
       "category": "other",
       "bytes": 12498,
@@ -5415,8 +5421,8 @@
     {
       "path": "rust/md-core/src/board_tile_generation_rules.rs",
       "category": "other",
-      "bytes": 7115,
-      "sha256": "05a7ba623efe2b914e4f767c41e0ea3a322fd8a41d6c245d602efb6f0f2ba730"
+      "bytes": 7128,
+      "sha256": "32204e40f3f806190d6a4ed6401d4dbff790eae3253de7144d251f750816028f"
     },
     {
       "path": "rust/md-core/src/board_turn_event_facts.rs",
@@ -5451,8 +5457,8 @@
     {
       "path": "rust/md-core/src/colossus_rules.rs",
       "category": "other",
-      "bytes": 13832,
-      "sha256": "f9b63d7bf2ee273fb75e90c9d47bccfafacb309d3e5850a4a5aa4761ef299477"
+      "bytes": 13845,
+      "sha256": "dc05c9eeaddc5b54157bc4ea91fb34c3ec3f0adac1bcb715f07b7836231e23ae"
     },
     {
       "path": "rust/md-core/src/combo_cash_in_rules.rs",
@@ -5487,8 +5493,8 @@
     {
       "path": "rust/md-core/src/crucible_rules.rs",
       "category": "other",
-      "bytes": 7838,
-      "sha256": "ffca6d78c30d61d5846df4e0f7e8c6bebc165e5482b765656bd2e4417ea12123"
+      "bytes": 7851,
+      "sha256": "b58d98c0d4b63c7e1f5ecae179f9ec6bdb3d498624c5f10c03f991e50c8ca36b"
     },
     {
       "path": "rust/md-core/src/descent_length_rules.rs",
@@ -5583,8 +5589,8 @@
     {
       "path": "rust/md-core/src/floor_clear_transition.rs",
       "category": "other",
-      "bytes": 21428,
-      "sha256": "5f9c4bcb214074760c835348b172aac87586e4105d02f31549d3496cd7d519ef"
+      "bytes": 21441,
+      "sha256": "496097685ce966b0eff88b459afef194ffc17905462fb76148a11ce73c74ee09"
     },
     {
       "path": "rust/md-core/src/floor_curio_greeting_rules.rs",
@@ -5751,8 +5757,8 @@
     {
       "path": "rust/md-core/src/realm_hold_policy.rs",
       "category": "other",
-      "bytes": 9397,
-      "sha256": "f51fdef382fd527ddffd391cfefce9c06fe1e4a8f23b728a3cb398fed6e0f447"
+      "bytes": 9992,
+      "sha256": "032f758ae767bbd492e503b8b5a7c467b51255d6aefe11eda3e6d61a79819a7f"
     },
     {
       "path": "rust/md-core/src/realm_rules.rs",
@@ -5805,8 +5811,8 @@
     {
       "path": "rust/md-core/src/resolve.rs",
       "category": "other",
-      "bytes": 85390,
-      "sha256": "5847cb3f9d549ef933b7928f57bfb9aeffd2be1ce572460406df605e3a39a2c5"
+      "bytes": 85403,
+      "sha256": "50500efa832a3c0be03b469b6b80fe6cf0e2ff366013237d4bfeb25f28954c39"
     },
     {
       "path": "rust/md-core/src/rng.rs",
@@ -5895,8 +5901,8 @@
     {
       "path": "rust/md-core/src/spiral_rules.rs",
       "category": "other",
-      "bytes": 7842,
-      "sha256": "7242e4bcec1b5aa4dec4e52a8879c087f9b24a1afda16f9f2ba1094860c54774"
+      "bytes": 7855,
+      "sha256": "b061b980d9590eec157de1003efe25ff1ebb86d63b592faec42687f6e864d239"
     },
     {
       "path": "rust/md-core/src/starting_kit_rules.rs",
@@ -5907,8 +5913,8 @@
     {
       "path": "rust/md-core/src/state.rs",
       "category": "other",
-      "bytes": 5437,
-      "sha256": "1d9b59303264013b16825086882358b30b987cb90cddf630a465ae67fb03cad3"
+      "bytes": 6955,
+      "sha256": "04d06700798e270de99078578ad55f1ddaa33cbd332c9dc02ff0ce319c697e9f"
     },
     {
       "path": "rust/md-core/src/stop_choice_rules.rs",

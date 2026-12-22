@@ -1,6 +1,8 @@
 //! `realm-hold-policy.ts`: frozen and vined cards are held as whole cohorts of at least two pairs, and never the last
 //! free pair.
 
+use std::collections::{HashMap, HashSet};
+
 use serde_json::{json, Value};
 
 use crate::common::uniq;
@@ -45,15 +47,14 @@ fn real_for_holds(tile: &Tile) -> bool {
 }
 
 fn free_pair(tiles: &[Tile]) -> bool {
-    let mut keys: Vec<&str> = Vec::new();
+    let mut keys: HashSet<&str> = HashSet::new();
     for tile in tiles {
         if tile.state != "hidden" || held(tile) || !real_for_holds(tile) {
             continue;
         }
-        if keys.contains(&tile.pair_key.as_str()) {
+        if !keys.insert(&tile.pair_key) {
             return true;
         }
-        keys.push(&tile.pair_key);
     }
     false
 }
@@ -66,15 +67,26 @@ pub struct HoldResult {
 /// `reconcileRealmHolds` (realm-hold-policy.ts). Tiles are compared by their hold fields, which is what the TS
 /// identity restore at its end amounts to; `dirty` marks a tile replaced.
 pub fn reconcile_realm_holds_tracked(tiles: &mut Vec<Tile>, dirty: &mut [bool], columns: f64, before: Option<&[Tile]>, pinned: &[String]) -> HoldResult {
+    // Nothing face down is held: no hold to clear, spread or free (the common turn, and every turn off a realm).
+    if !tiles.iter().any(|t| t.state == "hidden" && held(t)) {
+        return HoldResult { added: Vec::new(), freed: Vec::new() };
+    }
     let original: Vec<Tile> = tiles.clone();
     let original_dirty: Vec<bool> = dirty.to_vec();
-    let prior = |id: &str| before.and_then(|b| b.iter().find(|t| t.id == id));
+    // Maps for lookup only: what is iterated keeps the board's order.
+    let mut before_by_id: HashMap<&str, &Tile> = HashMap::new();
+    for tile in before.unwrap_or_default() {
+        before_by_id.entry(&tile.id).or_insert(tile);
+    }
+    let prior = |id: &str| before_by_id.get(id).copied();
     let mut pairs: Vec<(String, Vec<usize>)> = Vec::new();
+    let mut pair_slot: HashMap<String, usize> = HashMap::new();
     for (index, tile) in tiles.iter().enumerate() {
         if tile.state == "hidden" && real_for_holds(tile) {
-            if let Some(entry) = pairs.iter_mut().find(|(k, _)| *k == tile.pair_key) {
-                entry.1.push(index);
+            if let Some(&slot) = pair_slot.get(&tile.pair_key) {
+                pairs[slot].1.push(index);
             } else {
+                pair_slot.insert(tile.pair_key.clone(), pairs.len());
                 pairs.push((tile.pair_key.clone(), vec![index]));
             }
         }

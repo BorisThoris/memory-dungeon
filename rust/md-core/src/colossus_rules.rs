@@ -148,7 +148,7 @@ fn split_into(board: &Board, colossus: &Map<String, Value>, want: f64) -> (Board
                 rest.insert("label".into(), json!(label));
                 rest.insert("atomicVariant".into(), json!(atomic_variant_for_pair_key(&pair_key)));
                 rest.insert("suit".into(), suit.clone());
-                Tile { id: format!("{pair_key}-{half}"), pair_key: pair_key.clone(), state: "hidden".into(), rest }
+                Tile { id: format!("{pair_key}-{half}"), pair_key: pair_key.clone(), state: "hidden".into(), rest: rest.into() }
             })
             .collect();
         match reusable.get(slot) {

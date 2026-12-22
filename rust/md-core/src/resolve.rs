@@ -1822,7 +1822,7 @@ fn void_spew(board: &mut Board, combo_lost: f64, run: &RunState, mismatch_count:
             rest.insert("label".into(), json!(label));
             rest.insert("atomicVariant".into(), json!(atomic));
             rest.insert("suit".into(), json!(suit));
-            board.tiles[cell] = Tile { id: format!("{}-{}", pair_key, if half == 0 { "A" } else { "B" }), pair_key: pair_key.clone(), state: "hidden".into(), rest };
+            board.tiles[cell] = Tile { id: format!("{}-{}", pair_key, if half == 0 { "A" } else { "B" }), pair_key: pair_key.clone(), state: "hidden".into(), rest: rest.into() };
         }
     }
     let movable: Vec<usize> = (0..board.tiles.len()).filter(|&i| board.tiles[i].state == "hidden" && !utility(&board.tiles[i].pair_key)).collect();

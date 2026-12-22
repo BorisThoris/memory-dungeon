@@ -104,7 +104,7 @@ fn warden_deals_again(board: &Board, seed: &str) -> Board {
             rest.insert("label".into(), json!(label));
             rest.insert("atomicVariant".into(), json!(crate::board_tile_generation_rules::atomic_variant_for_pair_key(&pair_key)));
             rest.insert("suit".into(), json!(suit));
-            next.tiles[cell] = crate::state::Tile { id: format!("{}-{}", pair_key, if half == 0 { "A" } else { "B" }), pair_key: pair_key.clone(), state: "hidden".into(), rest };
+            next.tiles[cell] = crate::state::Tile { id: format!("{}-{}", pair_key, if half == 0 { "A" } else { "B" }), pair_key: pair_key.clone(), state: "hidden".into(), rest: rest.into() };
         }
     }
     next.matched_pairs = (board.matched_pairs - cells.len() as f64).max(0.0);
