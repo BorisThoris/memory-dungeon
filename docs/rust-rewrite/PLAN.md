@@ -74,10 +74,32 @@ Empty-window builds, same profile, wgpu 30.0.2 and macroquad 0.4.16 (sources kep
 
 wgpu costs about 470 KB gzip more than macroquad's raw GL (not profiled; most likely naga, its shader
 translator). That is the price of WebGPU, one shader language for every backend, and native Vulkan/DX12/Metal; on a phone it
-is about one second more of download on a slow 4G link, once, then cached. Not measured yet: winit on top
-(expected small), wasm-opt (binaryen here breaks on wasm-bindgen 0.2.129+, study), start-up time on the RT7
-tablet, and Bevy. Phase 3 starts by measuring those; if wgpu's start-up on the tablet is more than about 300 ms
-worse than macroquad's, Phase 3 revisits the choice with those numbers.
+is about one second more of download on a slow 4G link, once, then cached.
+
+Re-measured when Phase 3 started (2026-12-21, wasm-bindgen 0.2.130, same profile; sources and outputs in
+`D:\agent-work\memory-dungeon\2026-12-21-rust-render\stack-size`) *(measured)*:
+
+| Empty window, clear to a colour | wasm raw | wasm gzip -9 | JS glue gzip |
+|---|---|---|---|
+| wgpu on a canvas (no winit) | 1,598,721 B | 597,051 B | 13,225 B |
+| wgpu on a **winit** window (what `md-app` uses) | 1,748,766 B | 650,848 B | 16,427 B |
+| macroquad | 361,021 B | 134,836 B | 14,113 B (`gl.js`) |
+| wgpu + winit after `wasm-opt -Oz` (binaryen 108, run with the post-MVP features enabled) | 1,624,932 B | 650,765 B | |
+| macroquad after `wasm-opt -Oz` | 321,841 B | 129,992 B | |
+
+winit adds about 54 KB gzip. `wasm-opt -Oz` works here once the features are named (`--enable-bulk-memory
+--enable-nontrapping-float-to-int --enable-sign-ext --enable-reference-types --enable-mutable-globals
+--enable-multivalue`) but saves nothing that survives gzip, so the build does not use it. The numbers do not argue
+for leaving wgpu: the gap is a one-off ~0.5 MB download, against text shaping, accessibility and WebGPU that
+macroquad would make ours to build. **Kept: wgpu + winit.** Still not measured: start-up on the RT7 tablet (the
+criterion above) and Bevy.
+
+The Phase 3 slice itself (`md-app`, which links md-core, wgpu, winit and a PNG decoder) is 3,046,327 B raw,
+1,134,723 B gzip, + 21,326 B gzip JS *(measured)*: md-core is about half of it (serde_json and the rules).
+In headless Chrome on the VM (WebGL2 through ANGLE on D3D12, RTX 3090, load average about 40) it reached its
+adapter at 1.6 to 2.4 s after navigation, its first frame (the loading screen) at 3.4 to 4.0 s and play at 5.2 to
+6.7 s, of which the 5.5 MB atlas PNG took about 0.5 s to fetch, 0.3 to 0.4 s to decode and 0.45 s for mips and upload
+*(measured, three runs; the machine was heavily loaded, so these are upper bounds, not phone numbers)*.
 
 ## 2. How each part of the game works in the rewrite
 
@@ -191,6 +213,82 @@ rust/
 | **4. UI, text, audio** | `md-ui`, `md-audio`, the seven locales, AccessKit/DOM mirror, settings. | Every screen reachable, every catalog key shown, screen reader walk-through of a floor, audio rules of AGENTS.md rule 1 tested. |
 | **5. Platform** | Saves (same JSON), Steam via steamworks-rs, web storage, CSP. | A save written by the TS build loads in Rust and back; the packaged smoke test passes on the native build; achievements and cloud round-trip on a Steam beta branch. |
 | **6. Switch** | Web deploy of the wasm build on the test deployment, then production; Steam beta branch, then default. | A full release cycle on the beta branches with no parity or crash regressions; the owner signs off. Then the TS rules are retired module by module. |
+
+### 3.1 Phase 3 status (2026-12-21): the vertical slice
+
+`rust/md-render` (wgpu) and `rust/md-app` (winit) play a floor driven only by md-core: a run from a seed
+(`create_run`), the memorize phase (the host counts `memorizeRemainingMs` down, then sends `Study`; a tap sends it
+early), cards turned by mouse or touch (`Flip`, hit-tested on the laid-out card rectangles), matches and misses (the
+host counts `resolveRemainingMs`, then sends `Resolve`), the miss bank in the run bar (pips: held of cap, from
+`missBank`), sticky fingers' blocked card (amber rim), and the floor clear into the next floor (`Descend`). A refused
+action shows "NOT PORTED YET: <feature>" and leaves the run as it was.
+
+- **Board:** one instanced draw (`CardInstance`, 48 bytes, four vertices each, triangle strip), over a 2048 x 2048
+  card atlas baked once from the repo's art by `bake-atlas` (`md-render/src/bin`): the painted back, the face frame
+  and the 65 face panels the game deals, with 8-texel gutters and a box-filtered mip chain built at load. The panel a
+  card shows and where it sits are the TS rules (`weightedFacePanelPool`, `resolveCardIllustrationUrl`,
+  `responsiveBoardColumns`, `getTileTransform`'s stagger and jitter), unit-tested against values from Node.
+- **HUD:** quads and the public-domain 8x8 font (`font8x8`) in one more instanced draw; no text shaping yet.
+- **Loading screen:** the device, then both pipelines built and warmed by an offscreen draw, then the atlas fetched,
+  decoded and uploaded; play starts after.
+- **Builds:** native (`cargo build --release -p md-app`; Vulkan or GL) and web (`rust/md-app/web/build.sh`:
+  `cargo rustc --crate-type cdylib` for wasm32, `wasm-bindgen --target web`, a static `index.html`).
+- **Proof of play:** a test player (`--autoplay=slice`, `?autoplay=slice`) taps through the same hit-test path,
+  makes one deliberate miss and plays floor 1 to its clear and into floor 2, printing `SHOT <name>` at six moments;
+  `md-app/xvfb-play.sh` (native, Xvfb + `import`) and `md-app/web/headless.cjs` (headless Chrome, Playwright)
+  screenshot them. `--require-gpu=3090` refuses any other adapter, software ones included.
+
+Seen running (seed 1; screenshots in `D:\agent-work\memory-dungeon\2026-12-21-rust-render\`) *(measured)*:
+
+| Run | Adapter | Result |
+|---|---|---|
+| Web, headless Chrome (`web-slice/`) | wgpu GL backend on WebGL2: ANGLE, D3D12, RTX 3090 (WebGPU was not offered headless) | Floor 1 (4 pairs) cleared with one miss (bank 3 to 2 of 4), into floor 2 (6 pairs, bank 3 of 5) |
+| Native, Xvfb (`native-slice/`) | wgpu GL backend on Mesa's d3d12 driver (`GALLIUM_DRIVER=d3d12`): D3D12, RTX 3090 | The same play, step for step, to the same floor-2 state |
+| Native, Vulkan through Dozen (`gpu-vulkan`) | none: wgpu reported no Vulkan adapter for the Xvfb window's surface | refused at start (no software fallback) |
+
+Frame cost: `--bench=N` / `?bench=N` deals N pairs with md-core's `createTiles` on floor 1, matches a pair about
+every second and reports, per frame at 1280 x 800: the CPU time of the frame's own work (test player and md-core,
+instance build and upload, encoding, submit), the part of it spent in the rules, and the time in acquire + present
+*(measured, one run each, the VM's load average about 37, all on the RTX 3090; ms)*:
+
+| Board | Path | Work p50 | Work p95 | Rules p50 / p95 / max | Present p50 | Frame interval p50 |
+|---|---|---|---|---|---|---|
+| 16 pairs (32 cards) | Web, WebGL2 / ANGLE D3D12 | 4.0 | 61.6 | 0.0 / 21 / 178 | 0.3 | 177 |
+| 1024 pairs (2048 cards) | Web, WebGL2 / ANGLE D3D12 | 12.4 | 568 | 0.4 / 546 / 877 | 0.4 | 197 |
+| 16 pairs | Native, GL / Mesa d3d12 on Xvfb | 30.2 | 177 | 0.02 / 2.4 / 32 | 61.5 | 111 |
+| 1024 pairs | Native, GL / Mesa d3d12 on Xvfb | 30.1 | 502 | 0.4 / 481 / 813 | 47.5 | 83 |
+
+What these say, and what they do not:
+- **The draw is not the cost.** Going from 32 to 2048 cards moves the median frame work from 4.0 to 12.4 ms on the
+  web and not at all natively; the board stays one draw call.
+- **The turn is, on big boards.** A turn on a 2048-card floor costs 0.5 to 0.9 s (the p95 and max above are the
+  frames that apply one). "Rules" is the test player's tap, `md_core::apply` and md-app's re-read of the run
+  (card views, HUD, layout) together; they were not timed apart. Suspected: md-core cloning and walking the whole
+  run, JSON-backed `rest` maps included, on each action (not profiled). Split and profile it before 1024-pair
+  floors can meet the exit criterion.
+- **The native path measured here is not a game path.** On Xvfb, Mesa's d3d12 GL driver spends 30 ms in submit and
+  about 50 ms in present even for 32 cards, the same at 2048; most likely the frame is read back and copied through
+  the X server (not profiled).
+  Native numbers need a real display: Windows D3D12/Vulkan or a Linux desktop.
+- Headless Chrome on the loaded VM runs rAF at about 5 frames a second, so the interval column is the harness, not
+  the game; WebGPU was not offered headless, so the web numbers are wgpu's WebGL2 backend.
+- Not the Phase 3 exit's numbers: the TS build was not measured beside it, nor the tablet.
+
+**Remaining for Phase 3:**
+- The painted rooms: the realm layers, their life and weather, gold that lands and lies (AGENTS.md rules 2 to 4),
+  with their tests ported; the act backdrops.
+- The pixel-art style (`feat/pixel-art-style`): its shaders to WGSL, the powder sim in Rust, the sprites as assets.
+- Card effects: the 3D tilt and flip with lighting (normal and roughness maps), the match pop, shatter, the miss
+  flinch, the combo and Fever feedback, particles, the floor-clear and descent transitions.
+- Every card face the TS game draws: per-symbol art, suits, traits, mutator marks (frost, vines, masks, sticky,
+  spotlight, lantern), the wild card, findables; the dock (tools, powers, store stop) and their targeting.
+- Phone viewports (390 x 844, 844 x 390 at DPR 3), the render scale and pixel budget, the `lean` and `still` tiers.
+- A compressed atlas (the PNG is 5.5 MB; KTX2/Basis or WebP decoded by the browser) and per-look baking.
+- The turn cost on big boards (above): 0.5 to 0.9 s on a 2048-card floor, md-core's apply and the host's re-read
+  not yet timed apart.
+- Native frame times on a real display (Windows D3D12/Vulkan, a Linux desktop): Xvfb's copy path dominates here.
+- WebGPU in a headed browser and Vulkan/DX12 natively on Windows, measured; start-up on the RT7 tablet.
+- The exit's side-by-side screenshots against `e2e/playtest.spec.ts` and frame times against TS at 16, 65 and 1024 pairs.
 
 Phases 3 to 5 can run in parallel once Phase 2 is done; Phase 1 is the long pole, since the rules closure of the
 core loop alone is about 300 files and 49k lines of TypeScript *(measured: the import closure of

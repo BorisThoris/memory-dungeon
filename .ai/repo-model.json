@@ -2637,8 +2637,8 @@
     {
       "path": "docs/rust-rewrite/PLAN.md",
       "category": "documentation",
-      "bytes": 18476,
-      "sha256": "4441bdb1f18e49ef83845f45f9751a46d82fe1a7485bfe20b61aac3d72898a24"
+      "bytes": 26635,
+      "sha256": "6d27d5e529a0d7e5b1dfd6cfc5233c6a2f2ce1c94f2345b6ee335d9e395452ae"
     },
     {
       "path": "docs/rust-rewrite/STATUS.md",
@@ -5253,8 +5253,8 @@
     {
       "path": "rust/md-app/src/app.rs",
       "category": "other",
-      "bytes": 18467,
-      "sha256": "7f3d5fbf5d43a552ad00ffede431654f20763c1084e721dce883981cdd684c6a"
+      "bytes": 19356,
+      "sha256": "04484ec0d056e13e41866270c00eab3c96ff1c29e8786d6eae16d15bc1a68e23"
     },
     {
       "path": "rust/md-app/src/autoplay.rs",
@@ -5967,8 +5967,8 @@
     {
       "path": "rust/README.md",
       "category": "documentation",
-      "bytes": 3574,
-      "sha256": "d31a2ecd99fd7e83e8144d2021ff4cc064cd03bca040355decb468821ee473d8"
+      "bytes": 4086,
+      "sha256": "2ce760fbca2c7e6397045c2931f1ba904dd3fd13c7c9aa6e450e8d47454cfb6d"
     },
     {
       "path": "scripts/accessibility-targets.ts",

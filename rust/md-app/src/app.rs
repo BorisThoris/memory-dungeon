@@ -71,7 +71,12 @@ async fn init_gpu(desc: wgpu::InstanceDescriptor, window: Arc<Window>, cfg: Conf
 
 #[derive(Default)]
 struct FrameStats {
+    /// The frame's own work: rules update, instance build and upload, encoding and submit.
     work: Vec<f64>,
+    /// Acquiring the next swap-chain image and presenting it (on Xvfb this is a copy back to the X server).
+    present: Vec<f64>,
+    /// The part of `work` spent in the test player and md-core (actions and the re-read after them).
+    rules: Vec<f64>,
     interval: Vec<f64>,
     since: f64,
 }
@@ -247,12 +252,14 @@ impl App {
         let t0 = now_ms();
         let (w, h) = (gpu.config.width as f32, gpu.config.height as f32);
         let mut measuring = false;
+        let mut rules_ms = 0.0;
         if let Some(game) = self.game.as_mut() {
             let held = match self.autoplay.as_mut() {
                 Some(auto) => auto.update(game, dt),
                 None => false,
             };
             game.update(dt, !held);
+            rules_ms = now_ms() - t0;
             let bar = Self::bar_height(h);
             let banner = (bar * 0.42 / 8.0).floor().max(2.0) * 8.0 * 2.8;
             game.set_frame(Rect { x: 12.0, y: bar + 8.0, w: w - 24.0, h: (h - bar - banner - 16.0).max(1.0) });
@@ -280,6 +287,7 @@ impl App {
         let mut encoder = gpu.device.create_command_encoder(&Default::default());
         renderer.render(&gpu.queue, &mut encoder, &view, (gpu.config.width, gpu.config.height), (now / 1000.0) as f32, wgpu::Color { r: 0.012, g: 0.010, b: 0.018, a: 1.0 });
         gpu.queue.submit([encoder.finish()]);
+        let t_submitted = now_ms();
         gpu.queue.present(frame);
         let t_end = now_ms();
         if !self.first_frame_logged {
@@ -290,7 +298,9 @@ impl App {
             if self.stats.work.is_empty() {
                 self.stats.since = now;
             }
-            self.stats.work.push((t_built - t0) + (t_end - t_acquired));
+            self.stats.work.push((t_built - t0) + (t_submitted - t_acquired));
+            self.stats.rules.push(rules_ms);
+            self.stats.present.push((t_acquired - t_built) + (t_end - t_submitted));
             self.stats.interval.push(interval);
             if now - self.stats.since >= self.cfg.bench_seconds * 1000.0 {
                 self.report_bench();
@@ -304,12 +314,17 @@ impl App {
         let (game, gpu) = (self.game.as_ref().unwrap(), self.gpu.as_ref().unwrap());
         let s = &self.stats;
         log(&format!(
-            "BENCH pairs={} cards={} frames={} cpu_ms_p50={:.3} cpu_ms_p95={:.3} interval_ms_p50={:.2} interval_ms_p95={:.2} matches={} size={}x{} adapter=\"{}\"",
+            "BENCH pairs={} cards={} frames={} cpu_ms_p50={:.3} cpu_ms_p95={:.3} rules_ms_p50={:.3} rules_ms_p95={:.3} rules_ms_max={:.3} present_ms_p50={:.3} present_ms_p95={:.3} interval_ms_p50={:.2} interval_ms_p95={:.2} matches={} size={}x{} adapter=\"{}\"",
             self.cfg.bench_pairs.unwrap_or(0),
             game.cards.len(),
             s.work.len(),
             percentile(&s.work, 0.5),
             percentile(&s.work, 0.95),
+            percentile(&s.rules, 0.5),
+            percentile(&s.rules, 0.95),
+            percentile(&s.rules, 1.0),
+            percentile(&s.present, 0.5),
+            percentile(&s.present, 0.95),
             percentile(&s.interval, 0.5),
             percentile(&s.interval, 0.95),
             game.matches_total,

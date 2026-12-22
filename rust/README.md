@@ -7,10 +7,14 @@ The plan is [`docs/rust-rewrite/PLAN.md`](../docs/rust-rewrite/PLAN.md); the lat
 |---|---|
 | `md-core/` | The rules, ported from `src/shared`. No I/O, deterministic, builds to wasm32 and native. |
 | `md-parity/` | The harness: replays TS-recorded traces through md-core and reports where they agree. |
+| `md-render/` | The wgpu renderer: the board as one instanced draw over the card atlas, the HUD quads; `bake-atlas` bakes the atlas from the repo's art. |
+| `md-app/` | The game shell (winit loop, scenes, input) over md-core and md-render, native and web (`md-app/web/build.sh`). |
 | `parity/record.ts` | The TS recorder (soak players and test-hall walks), read-only imports of `src/shared`. |
 | `parity/run.sh` | One command: record, replay, and the red check. `--report` writes STATUS.md. |
 
 ```bash
+rust/md-app/web/build.sh          # the web build into md-app/web (pkg/, assets/cards-atlas.png); serve that folder
+(cd rust && CARGO_TARGET_DIR=target/render cargo run --release -p md-app -- --autoplay=slice --require-gpu=3090)
 rust/parity/run.sh                 # record (SEEDS=1-4), replay, red check
 rust/parity/run.sh --no-record     # replay the corpus already in rust/target/parity-corpus
 rust/parity/run.sh --report        # and write docs/rust-rewrite/STATUS.md
