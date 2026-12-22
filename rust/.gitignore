@@ -1,1 +1,4 @@
 target/
+# Built by md-app/web/build.sh: the wasm package and the baked card atlas.
+md-app/web/pkg/
+md-app/web/assets/

@@ -1,6 +1,8 @@
 [workspace]
 resolver = "2"
-members = ["md-core", "md-parity", "md-wasm", "md-audio", "md-platform"]
+members = ["md-core", "md-parity", "md-wasm", "md-audio", "md-platform", "md-render", "md-app"]
+# Bare cargo commands (and the parity scripts) build the rules and the harness only, not wgpu.
+default-members = ["md-core", "md-parity"]
 
 [workspace.package]
 edition = "2021"
@@ -20,3 +22,10 @@ strip = true
 # md-audio's tests decode every shipped Ogg file; lewton unoptimised takes minutes for that.
 [profile.dev.package.lewton]
 opt-level = 3
+
+# A faster-linking optimised build for iterating on md-app natively (no LTO): `--profile render-dev`.
+[profile.render-dev]
+inherits = "release"
+lto = false
+codegen-units = 16
+incremental = true
