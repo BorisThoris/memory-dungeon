@@ -25,6 +25,8 @@ pub struct Config {
     /// `vulkan`, `gl` (natively) or `webgpu`, `gl` (web); empty lets wgpu choose.
     pub backend: String,
     pub atlas: String,
+    /// The painted room behind the board: `--room...` (`rooms.rs`).
+    pub room: crate::rooms::RoomOptions,
     pub width: u32,
     pub height: u32,
 }
@@ -39,6 +41,7 @@ impl Config {
             require_gpu: None,
             backend: String::new(),
             atlas: default_atlas(),
+            room: Default::default(),
             width: 1280,
             height: 800,
         };
@@ -56,6 +59,7 @@ impl Config {
                 "atlas" => c.atlas = v,
                 "width" => c.width = v.parse().unwrap_or(c.width),
                 "height" => c.height = v.parse().unwrap_or(c.height),
+                _ if c.room.set(&k, &v) => {}
                 _ => log(&format!("unknown option {k}")),
             }
         }
@@ -84,6 +88,10 @@ mod imp {
 
     pub fn default_atlas() -> String {
         concat!(env!("CARGO_MANIFEST_DIR"), "/web/assets/cards-atlas.png").to_string()
+    }
+
+    pub fn default_rooms() -> String {
+        concat!(env!("CARGO_MANIFEST_DIR"), "/web/assets/rooms.pack").to_string()
     }
 
     pub fn config() -> Config {
@@ -122,6 +130,10 @@ mod imp {
 
     pub fn default_atlas() -> String {
         "assets/cards-atlas.png".to_string()
+    }
+
+    pub fn default_rooms() -> String {
+        "assets/rooms.pack".to_string()
     }
 
     pub fn config() -> Config {

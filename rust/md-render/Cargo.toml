@@ -10,6 +10,10 @@ description = "Memory Dungeon's wgpu renderer: the board as one instanced draw o
 wgpu = { version = "30", default-features = false, features = ["wgsl", "std"] }
 bytemuck = { version = "1", features = ["derive"] }
 png = "0.18"
+# The painted rooms ship as the repo's own webp files; the loading screen decodes them.
+image-webp = "0.2"
+# The seeded random stream the gold and the drifting embers share with the rules.
+md-core = { path = "../md-core" }
 font8x8 = { version = "0.3", default-features = false }
 # Only the atlas baker (`bake-atlas`, native) decodes the repo's webp/png art.
 image = { version = "0.25", default-features = false, features = ["png", "webp"], optional = true }
@@ -20,3 +24,10 @@ bake = ["dep:image"]
 [[bin]]
 name = "bake-atlas"
 required-features = ["bake"]
+
+[[bin]]
+name = "bake-rooms"
+required-features = ["bake"]
+
+[dev-dependencies]
+serde_json = "1"

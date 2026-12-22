@@ -963,7 +963,10 @@ dependencies = [
  "bytemuck",
  "font8x8",
  "image",
+ "image-webp",
+ "md-core",
  "png",
+ "serde_json",
  "wgpu",
 ]
 

@@ -4,6 +4,7 @@
 use crate::autoplay::{Autoplay, Mode};
 use crate::game::{new_run, with_bench_board, Game};
 use crate::platform::{self, log, now_ms, Config, Pending};
+use crate::rooms::RoomHost;
 use md_render::layout::Rect;
 use md_render::renderer::is_software_adapter;
 use md_render::{atlas, hud, srgb, CardInstance, Renderer, UiInstance};
@@ -107,6 +108,7 @@ pub struct App {
     renderer: Option<Renderer>,
     loading: Option<Loading>,
     game: Option<Game>,
+    rooms: RoomHost,
     autoplay: Option<Autoplay>,
     cursor: (f32, f32),
     cards: Vec<CardInstance>,
@@ -124,6 +126,7 @@ pub struct App {
 impl App {
     pub fn new(cfg: Config) -> Self {
         App {
+            rooms: RoomHost::new(cfg.room.clone()),
             cfg,
             window: None,
             gpu: None,
@@ -170,6 +173,7 @@ impl App {
                         renderer.warm_up(&gpu.device, &gpu.queue);
                         log(&format!("LOADING pipelines built and warmed in {:.1} ms", now_ms() - t));
                         self.renderer = Some(renderer);
+                        self.rooms.begin(&gpu.device, &gpu.queue, gpu.config.format);
                         self.gpu = Some(gpu);
                         Loading::Atlas(platform::load_bytes(&self.cfg.atlas))
                     }
@@ -187,6 +191,15 @@ impl App {
                 }
             }
             Loading::Decode(bytes) => {
+                let gpu = self.gpu.as_ref().unwrap();
+                match self.rooms.load(&gpu.device, &gpu.queue) {
+                    Ok(true) => {}
+                    Ok(false) => {
+                        self.loading = Some(Loading::Decode(bytes));
+                        return;
+                    }
+                    Err(e) => return self.fail(e),
+                }
                 let t = now_ms();
                 let image = match atlas::decode_png(&bytes) {
                     Ok(image) => image,
@@ -270,6 +283,7 @@ impl App {
             self.cards.clear();
             self.loading_quads(w, h);
         }
+        self.rooms.update(now, dt, (w, h), self.cursor, self.game.as_ref(), &mut self.cards, &mut self.ui);
         let (Some(gpu), Some(renderer)) = (self.gpu.as_mut(), self.renderer.as_mut()) else { return };
         renderer.set_cards(&gpu.device, &gpu.queue, &self.cards);
         renderer.set_ui(&gpu.device, &gpu.queue, &self.ui);
@@ -285,6 +299,8 @@ impl App {
         let t_acquired = now_ms();
         let view = frame.texture.create_view(&Default::default());
         let mut encoder = gpu.device.create_command_encoder(&Default::default());
+        let room_drawn = self.rooms.draw(&gpu.device, &gpu.queue, &mut encoder, &view);
+        renderer.keep_background(room_drawn);
         renderer.render(&gpu.queue, &mut encoder, &view, (gpu.config.width, gpu.config.height), (now / 1000.0) as f32, wgpu::Color { r: 0.012, g: 0.010, b: 0.018, a: 1.0 });
         gpu.queue.submit([encoder.finish()]);
         let t_submitted = now_ms();

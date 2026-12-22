@@ -100,6 +100,8 @@ pub struct Renderer {
     ui: wgpu::Buffer,
     ui_capacity: usize,
     ui_count: u32,
+    /// Draw over what is already on the target (the painted room) instead of clearing it.
+    keep: bool,
     format: wgpu::TextureFormat,
 }
 
@@ -288,6 +290,7 @@ impl Renderer {
             ui: instance_buffer(device, "hud", 256 * std::mem::size_of::<UiInstance>()),
             ui_capacity: 256,
             ui_count: 0,
+            keep: false,
             format,
         }
     }
@@ -340,7 +343,12 @@ impl Renderer {
         self.ui_count = quads.len() as u32;
     }
 
-    /// One pass: clear, the board in one instanced draw, then the HUD in one more.
+    /// Whether `render` draws over what is on the target or clears it first (the default).
+    pub fn keep_background(&mut self, keep: bool) {
+        self.keep = keep;
+    }
+
+    /// One pass: clear (or keep the background), the board in one instanced draw, then the HUD in one more.
     pub fn render(&self, queue: &wgpu::Queue, encoder: &mut wgpu::CommandEncoder, view: &wgpu::TextureView, viewport: (u32, u32), time: f32, clear: wgpu::Color) {
         let globals = Globals {
             viewport: [viewport.0 as f32, viewport.1 as f32],
@@ -354,7 +362,7 @@ impl Renderer {
                 view,
                 resolve_target: None,
                 depth_slice: None,
-                ops: wgpu::Operations { load: wgpu::LoadOp::Clear(clear), store: wgpu::StoreOp::Store },
+                ops: wgpu::Operations { load: if self.keep { wgpu::LoadOp::Load } else { wgpu::LoadOp::Clear(clear) }, store: wgpu::StoreOp::Store },
             })],
             ..Default::default()
         });
