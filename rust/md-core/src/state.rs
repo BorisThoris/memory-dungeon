@@ -52,6 +52,9 @@ impl Board {
     pub fn str(&self, key: &str) -> Option<&str> {
         self.rest.get(key).and_then(Value::as_str)
     }
+    pub fn truthy(&self, key: &str) -> bool {
+        self.rest.get(key).is_some_and(js_truthy)
+    }
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]

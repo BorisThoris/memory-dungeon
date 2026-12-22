@@ -19,8 +19,19 @@ fn lit_union(run: &RunState, lit: &[String]) -> Value {
     json!(uniq(string_array(run.get("realmLitTileIds")).into_iter().chain(lit.iter().cloned())))
 }
 
-/// `applyStormGlass`, or None when the glass cannot break (`canBreakStormGlass`).
+/// `StormGlassResult`.
+pub struct StormGlass {
+    pub run: RunState,
+    pub event: Value,
+    pub lit_tile_ids: Vec<String>,
+}
+
 pub fn apply_storm_glass(run: &RunState) -> Option<RunState> {
+    break_storm_glass(run).map(|result| result.run)
+}
+
+/// `applyStormGlass`, or None when the glass cannot break (`canBreakStormGlass`).
+pub fn break_storm_glass(run: &RunState) -> Option<StormGlass> {
     if !between_turns(run) || run.nni("stormGlassCharges") <= 0.0 || !run.board.as_ref()?.tiles.iter().any(|t| t.state == "hidden") {
         return None;
     }
@@ -32,8 +43,8 @@ pub fn apply_storm_glass(run: &RunState) -> Option<RunState> {
     next.set("stormGlassUsesThisRun", json!(uses + 1.0));
     next.set("powersUsedThisRun", json!(true));
     next.set("realmLitTileIds", lit_union(run, &called.lit_tile_ids));
-    next.set("lastRealmEvent", called.event);
-    Some(next)
+    next.set("lastRealmEvent", called.event.clone());
+    Some(StormGlass { run: next, event: called.event, lit_tile_ids: called.lit_tile_ids })
 }
 
 /// `isRealmHeld`, face down.
@@ -41,8 +52,19 @@ fn is_held(tile: &Tile) -> bool {
     tile.state == "hidden" && ["frost", "fuse", "vined", "snowed"].iter().any(|k| tile.rest.get(*k).is_some_and(js_truthy))
 }
 
-/// `applyStillBell`, or None when the bell cannot ring (`canRingStillBell`).
+/// `StillBellResult`: the cards let go, and the realm's answer if its weather found anything to touch.
+pub struct StillBell {
+    pub run: RunState,
+    pub freed_tile_ids: Vec<String>,
+    pub answer: Option<Value>,
+}
+
 pub fn apply_still_bell(run: &RunState) -> Option<RunState> {
+    ring_still_bell(run).map(|result| result.run)
+}
+
+/// `applyStillBell`, or None when the bell cannot ring (`canRingStillBell`).
+pub fn ring_still_bell(run: &RunState) -> Option<StillBell> {
     if !between_turns(run) || run.nni("stillBellCharges") <= 0.0 || !run.board.as_ref()?.tiles.iter().any(is_held) {
         return None;
     }
@@ -63,6 +85,7 @@ pub fn apply_still_bell(run: &RunState) -> Option<RunState> {
     // The answer is the realm's, not the player's: nothing it moves is lit for them.
     let called = call_realm_weather(&stilled, &format!("bell:{}", crate::jsmath::num_to_string(uses)), false, false);
     let lit = called.as_ref().map(|c| c.lit_tile_ids.clone()).unwrap_or_default();
+    let answer = called.as_ref().map(|c| c.event.clone());
     let event = match &called {
         Some(c) => c.event.clone(),
         None => json!({
@@ -80,5 +103,5 @@ pub fn apply_still_bell(run: &RunState) -> Option<RunState> {
     next.set("powersUsedThisRun", json!(true));
     next.set("realmLitTileIds", lit_union(run, &lit));
     next.set("lastRealmEvent", event);
-    Some(next)
+    Some(StillBell { run: next, freed_tile_ids: freed, answer })
 }

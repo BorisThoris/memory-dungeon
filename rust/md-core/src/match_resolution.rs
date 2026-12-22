@@ -152,6 +152,8 @@ struct TraitReward {
     peek_gain: f64,
     score_bonus: f64,
     sticky_block_index: Option<usize>,
+    /// `TileTraitInteractionTag`s, in the order the rule pushes them.
+    interaction_tags: Vec<&'static str>,
 }
 
 /// `collectAdjacentTraitTiles`: trait cards beside the pair, not of it, still on the board, each once.
@@ -204,24 +206,29 @@ fn match_trait_reward(board: &Board, source: &[&Tile]) -> TraitReward {
         peek_gain: if has("echo") { 1.0 } else { 0.0 },
         score_bonus: traits.iter().map(|t| if *t == "heavy" { HEAVY_MATCH_SCORE } else { 0.0 }).sum(),
         sticky_block_index: None,
+        interaction_tags: Vec::new(),
     };
     if has("conduit") && !adjacent.is_empty() {
         reward.score_bonus += adjacent.len() as f64 * 12.0;
+        reward.interaction_tags.push("conduit:adjacent-score");
         if adjacent_has("echo") {
             // `trait.conduit_echo_peek`: one peek charge, no stack limit.
             reward.peek_gain += 1.0;
+            reward.interaction_tags.push("conduit:echo-peek");
         }
         if adjacent_has("stasis") {
             if let Some(index) = stasis_block_index(board, source) {
                 reward.sticky_block_index = Some(index);
                 reward.score_bonus += 10.0;
             }
+            reward.interaction_tags.push("conduit:stasis-lock");
         }
     }
     if has("stasis") {
         reward.sticky_block_index = stasis_block_index(board, source);
         if reward.sticky_block_index.is_some() {
             reward.score_bonus += 10.0;
+            reward.interaction_tags.push("stasis:nearby-block");
         }
     }
     reward
@@ -431,12 +438,21 @@ fn findable_score(kind: Option<&str>) -> f64 {
 }
 
 /// `resolveMatchedPair` for two flips (no third card).
-pub fn resolve_matched_pair(run: &RunState, source_board: &Board, first: &Tile, second: &Tile) -> Result<RunState, String> {
-    resolve_matched_pair_with_third(run, source_board, first, second, None, false)
+pub fn resolve_matched_pair(run: &RunState, source_board: &Board, first: &Tile, second: &Tile, turn: &mut crate::resolve::TurnContext) -> Result<RunState, String> {
+    resolve_matched_pair_with_third(run, source_board, first, second, None, false, turn)
 }
 
 /// `resolveMatchedPair` with a Triples three's third card, claimed with the other two (`claimThird`).
-pub fn resolve_matched_pair_with_third(run: &RunState, source_board: &Board, first: &Tile, second: &Tile, third: Option<&str>, claim_third: bool) -> Result<RunState, String> {
+#[allow(clippy::too_many_arguments)]
+pub fn resolve_matched_pair_with_third(
+    run: &RunState,
+    source_board: &Board,
+    first: &Tile,
+    second: &Tile,
+    third: Option<&str>,
+    claim_third: bool,
+    turn: &mut crate::resolve::TurnContext,
+) -> Result<RunState, String> {
     check_match_supported(run, source_board)?;
     let claim = derive_match_claim_context(first, second);
     let mut claimed_run = run.clone();
@@ -446,6 +462,11 @@ pub fn resolve_matched_pair_with_third(run: &RunState, source_board: &Board, fir
         let (wild, paired) = if first.pair_key == crate::common::WILD_PAIR_KEY { (first, second) } else { (second, first) };
         if wild.id != paired.id && wild.pair_key == crate::common::WILD_PAIR_KEY && wild.state == "flipped" && paired.state == "flipped" && crate::flip::tiles_are_pair_match(wild, paired) {
             claimed_run.set("wildMatchesRemaining", json!(run.nni("wildMatchesRemaining") - 1.0));
+            turn.wild_match = Some(crate::resolve::WildMatch {
+                wild_tile_id: wild.id.clone(),
+                paired_tile_id: paired.id.clone(),
+                tokens_before: run.nni("wildMatchesRemaining"),
+            });
         }
     }
     match claim.claimed_findable_kind.as_deref() {
@@ -463,7 +484,14 @@ pub fn resolve_matched_pair_with_third(run: &RunState, source_board: &Board, fir
     let board = resolution.board;
     let chunk = resolution.chunk_break;
     let chunk_findable = findable_score(chunk.claimed_findable_kind.as_deref());
+    turn.findables.extend(
+        [claim.claimed_findable_kind.as_deref(), chunk.claimed_findable_kind.as_deref()].into_iter().flatten().filter(|k| *k == "score_glint").map(str::to_string),
+    );
     let traits = match_trait_reward(source_board, &[first, second]);
+    turn.trait_interaction_tags.extend(traits.interaction_tags.iter().copied());
+    if traits.interaction_tags.contains(&"conduit:echo-peek") {
+        turn.conduit_echo_peek = Some(run.nni("peekCharges") + traits.peek_gain - 1.0);
+    }
     let peek_gain = traits.peek_gain;
     let trait_score = traits.score_bonus;
     let scoring = resolve_turn_match_scoring_summary(
@@ -471,7 +499,7 @@ pub fn resolve_matched_pair_with_third(run: &RunState, source_board: &Board, fir
         source_board,
         &board,
         &claim.matched_pair_key,
-        &[],
+        &turn.encore_pair_keys,
         findable_bonus + trait_score,
         chunk.score + chunk_findable,
     )?;

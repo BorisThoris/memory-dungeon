@@ -53,3 +53,23 @@ pub fn apply(run: &str, action: &str) -> String {
 pub fn rules_version() -> f64 {
     md_core::run_creation_rules::GAME_RULES_VERSION
 }
+
+/// One gameplay command (`reduceGameplayCommand`) on a run: `{"ok": {run, command, events, accepted}}`.
+#[wasm_bindgen(js_name = reduceCommand)]
+pub fn reduce_command(run: &str, command: &str) -> String {
+    let run: RunState = match serde_json::from_str(run) {
+        Ok(run) => run,
+        Err(e) => return error(format!("state.read ({e})")),
+    };
+    let command: Value = match serde_json::from_str(command) {
+        Ok(command) => command,
+        Err(e) => return error(format!("command.read ({e})")),
+    };
+    match md_core::gameplay_core::reduce_gameplay_command(&run, &command) {
+        Ok(result) => match serde_json::to_value(&result.run) {
+            Ok(run) => json!({ "ok": { "run": run, "command": result.command, "events": result.events, "accepted": result.accepted } }).to_string(),
+            Err(e) => error(format!("state.write ({e})")),
+        },
+        Err(Refusal::Unsupported(feature)) => json!({ "refused": feature }).to_string(),
+    }
+}

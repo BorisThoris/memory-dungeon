@@ -11,6 +11,9 @@ The plan is [`docs/rust-rewrite/PLAN.md`](../docs/rust-rewrite/PLAN.md); the lat
 | `md-audio/` | The day's music composer (ported, with its own parity test) and the music mixer on kira. |
 | `parity/record-daily-music.ts`, `parity/audio.sh` | The composer's corpus from TS, and md-audio's checks in one command. |
 | `parity/run.sh` | One command: record, replay, and the red check. `--report` writes STATUS.md. |
+| `md-wasm/`, `parity/build-wasm.sh` | md-core for JavaScript: `createRun`, `apply`, `reduceCommand` over JSON strings. |
+| `parity/soak-dual.ts`, `parity/commands-dual.ts` | The soak and the command reducer on both cores live, TypeScript as the oracle. |
+| `parity/gate.sh` | **Every check of the rules in one command.** Run it before committing a change to md-core. |
 | `md-platform/` | Saves and settings: `normalizeUnknownSaveData` ported exactly, `SaveData` typed with serde, the native (Electron's files) and web (`localStorage` keys) storage. |
 | `parity/save-run.sh` | The save harness: captures the saves the TS tests use, records them and generated damaged/old saves through the TS (`record-saves.ts`), replays them through md-platform (`save-parity`), and the red check. |
 

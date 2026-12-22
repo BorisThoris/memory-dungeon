@@ -39,10 +39,24 @@ pub fn crucible_target_tile_id(run: &RunState) -> Option<String> {
     (live.len() > 1).then(|| tile.id.clone())
 }
 
-/// `applyCrucible`; the run unchanged when the crucible cannot take this card.
+/// `CrucibleResult`.
+pub struct Crucible {
+    pub run: RunState,
+    pub melted_tile_ids: Vec<String>,
+    pub recast_tile_ids: Vec<String>,
+    pub from_suit: Option<String>,
+    pub to_suit: Option<String>,
+}
+
+/// `applyCrucible`'s run; the run unchanged when the crucible cannot take this card.
 pub fn apply_crucible(run: &RunState, tile_id: &str) -> Step {
+    Ok(melt_in_crucible(run, tile_id)?.map_or_else(|| run.clone(), |result| result.run))
+}
+
+/// `applyCrucible`; None when the crucible cannot take this card.
+pub fn melt_in_crucible(run: &RunState, tile_id: &str) -> Result<Option<Crucible>, crate::Refusal> {
     if crucible_target_tile_id(run).as_deref() != Some(tile_id) {
-        return Ok(run.clone());
+        return Ok(None);
     }
     let board = run.board.as_ref().unwrap();
     let target = board.tile(tile_id).unwrap().clone();
@@ -113,6 +127,7 @@ pub fn apply_crucible(run: &RunState, tile_id: &str) -> Step {
     crate::realm_weather_rules::release_realm_holds_if_stuck(&mut tiles, &mut dirty);
     let mut changed: Vec<String> = melted.clone();
     changed.extend(recast_cells.iter().map(|&c| tiles[c].id.clone()));
+    let recast_tile_ids: Vec<String> = recast_cells.iter().map(|&c| tiles[c].id.clone()).collect();
     let keep = |key: &str| Value::from(string_array(run.get(key)).into_iter().filter(|id| !changed.contains(id)).collect::<Vec<_>>());
     let mut next = run.clone();
     next.set("crucibleCharges", json!((run.nni("crucibleCharges") - 1.0).max(0.0)));
@@ -130,7 +145,13 @@ pub fn apply_crucible(run: &RunState, tile_id: &str) -> Step {
     next_board.matched_pairs = crate::state::nni(board.matched_pairs) + 1.0;
     next_board.tiles = tiles;
     next.board = Some(next_board);
-    Ok(crate::resolve::promote_run_beneath(next)?)
+    Ok(Some(Crucible {
+        run: crate::resolve::promote_run_beneath(next)?,
+        melted_tile_ids: melted,
+        recast_tile_ids,
+        to_suit: to_suit.map(|s| s.to_string()),
+        from_suit,
+    }))
 }
 
 /// The hall's `crucible` step and the soak's: the crucible aimed at the one face-up card.

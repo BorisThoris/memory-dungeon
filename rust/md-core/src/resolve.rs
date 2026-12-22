@@ -204,7 +204,7 @@ pub(crate) fn pending_triple_key(board: &Board, flipped: &[String]) -> Option<St
 }
 
 /// `resolveTripleThird`: the third card of a three that waited; a match claims all three, anything else is a miss.
-fn resolve_triple_third(run: &RunState, board: &Board, flipped: &[String]) -> Step {
+fn resolve_triple_third(run: &RunState, board: &Board, flipped: &[String], turn: &mut TurnContext) -> Step {
     let (Some(ta), Some(tb), Some(tc)) = (board.tile(&flipped[0]).cloned(), board.tile(&flipped[1]).cloned(), board.tile(&flipped[2]).cloned()) else {
         return Ok(run.clone());
     };
@@ -214,7 +214,7 @@ fn resolve_triple_third(run: &RunState, board: &Board, flipped: &[String]) -> St
         counted.set("triplesClaimedThisFloor", json!(claimed + 1.0));
         // A joker third is the pair's second card, so the joker's own rules see it, and stands in for the one left.
         let (second, third) = if tc.pair_key == crate::common::WILD_PAIR_KEY { (&tc, &tb) } else { (&tb, &tc) };
-        crate::match_resolution::resolve_matched_pair_with_third(&counted, board, &ta, second, Some(&third.id), true)?
+        crate::match_resolution::resolve_matched_pair_with_third(&counted, board, &ta, second, Some(&third.id), true, turn)?
     } else {
         check_supported(run, board)?;
         resolve_mismatch(run, board, flipped, &[ta, tb, tc], 1.0)?
@@ -224,7 +224,7 @@ fn resolve_triple_third(run: &RunState, board: &Board, flipped: &[String]) -> St
 
 /// `resolveGambitThree`: a pair among the Gambit's three is a match (the third card turns back); none is a miss over all
 /// three, a try dearer. The Gambit is spent before the match resolves, so a clear inside it sees it spent.
-fn resolve_gambit_three(run: &RunState, board: &Board, flipped: &[String]) -> Step {
+fn resolve_gambit_three(run: &RunState, board: &Board, flipped: &[String], turn: &mut TurnContext) -> Step {
     let (Some(ta), Some(tb), Some(tc)) = (board.tile(&flipped[0]).cloned(), board.tile(&flipped[1]).cloned(), board.tile(&flipped[2]).cloned()) else {
         return Ok(run.clone());
     };
@@ -248,7 +248,7 @@ fn resolve_gambit_three(run: &RunState, board: &Board, flipped: &[String]) -> St
         Some((a, b, third)) => {
             let mut spent = run.clone();
             spend(&mut spent);
-            crate::match_resolution::resolve_matched_pair_with_third(&spent, board, a, b, Some(&third.id), false)?
+            crate::match_resolution::resolve_matched_pair_with_third(&spent, board, a, b, Some(&third.id), false, turn)?
         }
         None => {
             check_supported(run, board)?;
@@ -274,7 +274,33 @@ pub(crate) fn element_pair_match(board: &Board, a: &Tile, b: &Tile) -> bool {
         })
 }
 
+/// What a turn is given and what it reports besides the run (`BoardTurnExecutionContext`): the command reducer
+/// (`gameplay_core.rs`) writes the turn's events from it.
+#[derive(Clone, Debug, Default)]
+pub struct TurnContext {
+    /// Pairs matched in an earlier run (the save's encore ledger), which pay a bonus.
+    pub encore_pair_keys: Vec<String>,
+    /// Findables paid through the effects engine, in order: the matched one, then the pop's.
+    pub findables: Vec<String>,
+    /// Conduit beside Echo: the peek charges its grant found.
+    pub conduit_echo_peek: Option<f64>,
+    pub trait_interaction_tags: Vec<&'static str>,
+    pub wild_match: Option<WildMatch>,
+}
+
+#[derive(Clone, Debug)]
+pub struct WildMatch {
+    pub wild_tile_id: String,
+    pub paired_tile_id: String,
+    pub tokens_before: f64,
+}
+
 pub fn resolve_board_turn(run: &RunState) -> Step {
+    resolve_board_turn_in(run, &mut TurnContext::default())
+}
+
+/// `resolveBoardTurn` with its execution context.
+pub fn resolve_board_turn_in(run: &RunState, turn: &mut TurnContext) -> Step {
     // `resolveBoardTurn`: the gameplay core takes a resolving board with two or three cards up; anything else falls
     // back to the compatibility transition, the same one without the status gate (`game.ts`).
     let Some(board) = run.board.as_ref() else { return Ok(run.clone()) };
@@ -285,9 +311,9 @@ pub fn resolve_board_turn(run: &RunState) -> Step {
     if flipped.len() == 3 {
         // A third card after two of a three is the three's turn, not the Gambit's.
         if pending_triple_key(board, &flipped[..2]).is_some() {
-            return resolve_triple_third(run, board, &flipped);
+            return resolve_triple_third(run, board, &flipped, turn);
         }
-        return resolve_gambit_three(run, board, &flipped);
+        return resolve_gambit_three(run, board, &flipped, turn);
     }
     if flipped.len() != 2 {
         return Ok(run.clone());
@@ -317,13 +343,13 @@ pub fn resolve_board_turn(run: &RunState) -> Step {
             rekeyed.set("elementPairsRekeyedThisFloor", json!(count + 1.0));
             let a = rekeyed_board.tile(&first.id).cloned().unwrap();
             let b = rekeyed_board.tile(&second.id).cloned().unwrap();
-            let turned = crate::match_resolution::resolve_matched_pair(&rekeyed, &rekeyed_board, &a, &b)?;
+            let turned = crate::match_resolution::resolve_matched_pair(&rekeyed, &rekeyed_board, &a, &b, turn)?;
             return finish_turn(run, turned);
         }
     }
     let is_match = !two_of_three && tiles_are_pair_match(&first, &second);
     let turned = if is_match {
-        crate::match_resolution::resolve_matched_pair(run, board, &first, &second)?
+        crate::match_resolution::resolve_matched_pair(run, board, &first, &second, turn)?
     } else {
         check_supported(run, board)?;
         resolve_mismatch(run, board, &flipped, &[first, second], 1.0)?

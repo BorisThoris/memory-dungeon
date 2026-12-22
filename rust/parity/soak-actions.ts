@@ -12,7 +12,7 @@ import { SOAK_PLAYERS, soakRelicBans, soakStartingKit } from '../../src/shared/r
  * card goes back down) or the sim's next press was refused (a card frozen in the grab) and the card stays up into play:
  * `held` says which, read off the run after.
  */
-const studyFlurryAction = (before: RunState, after: RunState) => {
+const studyFlurryAction = (before: RunState, after: RunState): Record<string, Json> => {
     const presses = after.flipHistory.slice(before.flipHistory.length);
     const last = presses[presses.length - 1];
     const held = presses.length % 2 === 1 && last !== undefined && (after.board?.flippedTileIds ?? []).includes(last);

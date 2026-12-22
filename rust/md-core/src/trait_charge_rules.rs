@@ -65,7 +65,8 @@ fn sweepable_pairs(board: &Board, trait_kind: &str) -> Vec<String> {
         .collect()
 }
 
-fn sweep_target_pair(run: &RunState, trait_kind: &str) -> Option<String> {
+/// `sweepTargetPair`: the pair a Sweep of this trait would take.
+pub fn sweep_target_pair(run: &RunState, trait_kind: &str) -> Option<String> {
     if sweep_blocked(run, trait_kind) {
         return None;
     }

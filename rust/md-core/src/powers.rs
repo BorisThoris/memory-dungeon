@@ -219,7 +219,7 @@ pub fn apply_shuffle(run: &RunState) -> Step {
 }
 
 /// `MAX_PINNED_TILES` (`contracts.ts`), what `maxPinnedTilesForRun` returns for every run.
-const MAX_PINNED_TILES: usize = 3;
+pub const MAX_PINNED_TILES: usize = 3;
 
 /// `togglePinnedTile` (`board-power-state.ts`): a face-down card pinned, or unpinned if it was; a new pin counts toward
 /// the contract's cap for the run.
