@@ -12,7 +12,7 @@ pub struct Settings {
 
 pub fn draw(ui: &mut Ui<Press>, tr: &Tr, settings: &Settings) {
     sheet::dim(ui, 235);
-    // A language the loaded faces cannot write is not offered (Chinese has no bundled face yet).
+    // A language the loaded faces cannot write is not offered.
     let languages: Vec<_> = LANGUAGES.iter().filter(|(_, name)| name.chars().all(|c| ui.fonts.has(Face::Body, c))).collect();
     let columns = if ui.narrow() { 2 } else { 3 };
     let rows = languages.len().div_ceil(columns);

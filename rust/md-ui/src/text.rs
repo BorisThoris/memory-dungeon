@@ -19,6 +19,12 @@ pub enum Face {
     SansBold,
 }
 pub const FACES: usize = 7;
+/// The face the shared characters are kept under in the glyph sheet.
+const SHARED: Face = Face::Sans;
+
+/// Chinese's own name for itself, compiled in: Settings offers a language whose name can be written, and the rest of the
+/// characters load only with it (`fonts/subset-zh.sh`; Noto Sans CJK SC, `fonts/OFL.txt`).
+const CHINESE_NAME: &[u8] = include_bytes!("../fonts/noto-sans-sc-name.otf");
 
 #[derive(Clone, Copy, Debug, Default)]
 pub struct Glyph {
@@ -32,6 +38,8 @@ pub struct Glyph {
 pub struct Fonts {
     /// A face's files in order: the first that has the character draws it (Latin, then Cyrillic).
     faces: [Vec<fontdue::Font>; FACES],
+    /// What draws a character none of a face's own files has: one weight for every face, a language's when it is loaded.
+    shared: Vec<fontdue::Font>,
     glyphs: HashMap<(Face, char, u32), Glyph>,
     /// The sheet's coverage, one byte a texel.
     pub sheet: Vec<u8>,
@@ -72,7 +80,17 @@ impl Fonts {
     /// No typefaces yet: enough for a shell that draws nothing (the tests').
     pub fn empty() -> Self {
         let size = GLYPH_SHEET as usize;
-        Fonts { faces: Default::default(), glyphs: HashMap::new(), sheet: vec![0; size * size], dirty: None, pen: [0, GLYPH_SHEET_RESERVED + 1], row_height: 0, full: false }
+        let name = fontdue::Font::from_bytes(CHINESE_NAME, fontdue::FontSettings::default());
+        Fonts { shared: name.into_iter().collect(), faces: Default::default(), glyphs: HashMap::new(), sheet: vec![0; size * size], dirty: None, pen: [0, GLYPH_SHEET_RESERVED + 1], row_height: 0, full: false }
+    }
+
+    /// Adds a language's characters, for every face.
+    pub fn add_shared(&mut self, bytes: &[u8]) -> Result<(), String> {
+        // The latest first: it has all the others were for.
+        self.shared.insert(0, fontdue::Font::from_bytes(bytes, fontdue::FontSettings::default())?);
+        // What was drawn as missing is drawn again.
+        self.full = true;
+        Ok(())
     }
 
     /// The rows to upload, once.
@@ -94,16 +112,24 @@ impl Fonts {
     }
 
     pub fn has(&self, face: Face, c: char) -> bool {
-        self.faces[face as usize].iter().any(|f| f.lookup_glyph_index(c) != 0)
+        self.faces[face as usize].iter().chain(&self.shared).any(|f| f.lookup_glyph_index(c) != 0)
     }
 
     pub fn glyph(&mut self, face: Face, c: char, px: u32) -> Glyph {
         if let Some(glyph) = self.glyphs.get(&(face, c, px)) {
             return *glyph;
         }
-        let fonts = &self.faces[face as usize];
-        let font = fonts.iter().find(|f| f.lookup_glyph_index(c) != 0).unwrap_or(&fonts[0]);
+        let has = |f: &&fontdue::Font| f.lookup_glyph_index(c) != 0;
+        let own = self.faces[face as usize].iter().find(has);
+        let shared = self.shared.iter().find(has).filter(|_| own.is_none());
+        // A shared character is drawn once for all the faces.
+        if let Some(glyph) = shared.and_then(|_| self.glyphs.get(&(SHARED, c, px)).copied()) {
+            self.glyphs.insert((face, c, px), glyph);
+            return glyph;
+        }
+        let Some(font) = own.or(shared).or(self.faces[face as usize].first()) else { return Glyph::default() };
         let (metrics, coverage) = font.rasterize(c, px as f32);
+        let shared = shared.is_some();
         let (w, h) = (metrics.width as u32, metrics.height as u32);
         if self.pen[0] + w + 1 > GLYPH_SHEET {
             self.pen = [0, self.pen[1] + self.row_height + 1];
@@ -130,6 +156,9 @@ impl Fonts {
             self.row_height = self.row_height.max(h);
             let (from, to) = self.dirty.unwrap_or((y, y + h));
             self.dirty = Some((from.min(y), to.max(y + h)));
+        }
+        if shared {
+            self.glyphs.insert((SHARED, c, px), glyph);
         }
         self.glyphs.insert((face, c, px), glyph);
         glyph
@@ -171,7 +200,7 @@ fn pieces(text: &str) -> Vec<String> {
     let mut open = false;
     for c in text.chars() {
         // A closing mark never starts a line.
-        let clings = matches!(c, '，' | '。' | '、' | '；' | '：' | '！' | '？' | '）' | '”' | '》');
+        let clings = matches!(c, '，' | '。' | '、' | '；' | '：' | '！' | '？' | '）' | '”' | '》' | '」' | '』' | '…');
         let starts = !open || (is_ideograph(c) && !clings);
         match out.last_mut() {
             Some(last) if !starts || (c == ' ' && !last.ends_with(' ')) || clings => last.push(c),
@@ -190,6 +219,20 @@ mod tests {
     fn words_keep_their_space_and_ideographs_break_alone() {
         assert_eq!(pieces("Test your mind."), ["Test ", "your ", "mind."]);
         assert_eq!(pieces("开始 吧。"), ["开", "始 ", "吧。"]);
+    }
+
+    #[test]
+    fn chinese_can_be_written() {
+        let mut fonts = Fonts::empty();
+        assert!("简体中文".chars().all(|c| fonts.has(Face::Body, c)));
+        fonts.add_shared(include_bytes!("../fonts/noto-sans-sc.otf")).unwrap();
+        let catalog: HashMap<String, String> = serde_json::from_slice(include_bytes!("../../../src/locales/zh-Hans.json")).unwrap();
+        let mut missing: Vec<char> = catalog.values().flat_map(|text| text.chars()).filter(|&c| c > '~' && !fonts.has(Face::Body, c)).collect();
+        missing.sort_unstable();
+        missing.dedup();
+        assert!(missing.is_empty(), "run md-ui/fonts/subset-zh.sh: {missing:?}");
+        let (title, body) = (fonts.glyph(Face::Title, '始', 20), fonts.glyph(Face::Body, '始', 20));
+        assert!(title.rect == body.rect && title.rect[2] > 10, "{title:?}");
     }
 
     #[test]

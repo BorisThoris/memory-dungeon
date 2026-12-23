@@ -69,6 +69,8 @@ pub struct Shell {
     tr: Tr,
     /// A catalog on its way, and the language it is for.
     loading: Option<(&'static str, Pending<Vec<u8>>)>,
+    /// The characters of a language the faces do not have, on their way with its catalog.
+    letters: Option<Pending<Vec<u8>>>,
     /// Where Settings goes back to.
     behind: Sheet,
     /// Set for a repeatable run; otherwise every run draws its own.
@@ -97,6 +99,7 @@ impl Shell {
             sheet: Sheet::None,
             tr: Tr::english(),
             loading: None,
+            letters: None,
             behind: Sheet::None,
             seed,
             hits: Vec::new(),
@@ -197,10 +200,20 @@ impl Shell {
             self.loading = None;
         } else {
             self.loading = Some((id, platform::load_bytes(&platform::locale_path(id))));
+            if *id == "zh-Hans" && !self.fonts.has(md_ui::Face::Body, '始') {
+                self.letters = Some(platform::load_bytes(&platform::chinese_path()));
+            }
         }
     }
 
     fn take_catalog(&mut self) {
+        if let Some(slot) = self.letters.as_ref() {
+            let Some(answer) = slot.borrow_mut().take() else { return };
+            if let Err(e) = answer.and_then(|font| self.fonts.add_shared(&font)) {
+                platform::log(&format!("language: {e}"));
+            }
+            self.letters = None;
+        }
         let Some((id, slot)) = self.loading.as_ref() else { return };
         let Some(answer) = slot.borrow_mut().take() else { return };
         match answer.and_then(|json| Tr::from_catalog(id, &json)) {

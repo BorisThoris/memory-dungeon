@@ -22,6 +22,7 @@ if [ -n "${BAKE:-}" ] || [ ! -f "$here/assets/ui-fonts.bin" ]; then
   nice cargo run -q --release -j "${JOBS:-2}" -p md-ui --features bake --bin bake-ui -- "$repo" "$rust/target/ui-glyphs" "$here/assets"
 fi
 cp "$repo"/src/locales/*.json "$here/assets/locales/"
+cp "$rust/md-ui/fonts/noto-sans-sc.otf" "$here/assets/"
 nice cargo rustc -q --profile "$profile" -j "${JOBS:-2}" -p md-app --lib --crate-type cdylib --target wasm32-unknown-unknown
 wasm-bindgen --target web --no-typescript --out-dir "$here/pkg" "$CARGO_TARGET_DIR/wasm32-unknown-unknown/$profile/md_app.wasm"
 ls -l "$here/pkg/md_app_bg.wasm"
