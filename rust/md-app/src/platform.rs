@@ -28,6 +28,8 @@ pub struct Config {
     pub backend: String,
     /// Where the baked art, the fonts and the language catalogs are.
     pub assets: String,
+    /// Where the sound files are.
+    pub sounds: String,
     /// Empty: the one the player chose.
     pub language: String,
     /// Where the native build keeps its save; empty for the usual folder.
@@ -56,6 +58,7 @@ impl Config {
             require_gpu: None,
             backend: String::new(),
             assets: default_assets(),
+            sounds: default_sounds(),
             language: String::new(),
             save_dir: None,
             scale: 0.0,
@@ -79,6 +82,7 @@ impl Config {
                 "require-gpu" | "requireGpu" => c.require_gpu = Some(v),
                 "backend" => c.backend = v,
                 "assets" => c.assets = v,
+                "sounds" => c.sounds = v,
                 "lang" => c.language = v,
                 "save-dir" => c.save_dir = Some(v),
                 "scale" => c.scale = v.parse().unwrap_or(c.scale),
@@ -155,6 +159,35 @@ mod imp {
         concat!(env!("CARGO_MANIFEST_DIR"), "/web/assets").to_string()
     }
 
+    /// The TypeScript game's own files, in place.
+    pub fn default_sounds() -> String {
+        concat!(env!("CARGO_MANIFEST_DIR"), "/../../src/renderer/assets/audio").to_string()
+    }
+
+    /// The player's date, which today's music is written for.
+    pub fn local_date() -> String {
+        chrono::Local::now().format("%Y-%m-%d").to_string()
+    }
+
+    /// This install's key for today's music (`dailyMusicPlayerKey`): made once and kept beside the save. A test player's
+    /// is made up, so it leaves nothing behind.
+    pub fn music_key(kept: bool, save_dir: Option<&str>) -> String {
+        use std::hash::{BuildHasher, Hasher};
+        const KEY: &str = "memory-dungeon.daily-music.player";
+        let made = || format!("{:016x}", std::collections::hash_map::RandomState::new().build_hasher().finish());
+        if !kept {
+            return made();
+        }
+        let (_, mut items) = storage(save_dir);
+        items.get_item(KEY).filter(|key| !key.is_empty()).unwrap_or_else(|| {
+            let key = made();
+            if let Err(e) = items.set_item(KEY, &key) {
+                super::log(&format!("[storage] the music key could not be kept: {e}"));
+            }
+            key
+        })
+    }
+
     pub fn default_rooms() -> String {
         concat!(env!("CARGO_MANIFEST_DIR"), "/web/assets/rooms.pack").to_string()
     }
@@ -211,6 +244,30 @@ mod imp {
 
     pub fn default_assets() -> String {
         "assets".to_string()
+    }
+
+    pub fn default_sounds() -> String {
+        "assets/audio".to_string()
+    }
+
+    /// The player's date, which today's music is written for.
+    pub fn local_date() -> String {
+        let now = js_sys::Date::new_0();
+        format!("{:04}-{:02}-{:02}", now.get_full_year(), now.get_month() + 1, now.get_date())
+    }
+
+    /// This install's key for today's music (`dailyMusicPlayerKey`): made once and kept in the browser.
+    pub fn music_key(_kept: bool, _save_dir: Option<&str>) -> String {
+        const KEY: &str = "memory-dungeon.daily-music.player";
+        let storage = web_sys::window().and_then(|w| w.local_storage().ok().flatten());
+        if let Some(kept) = storage.as_ref().and_then(|s| s.get_item(KEY).ok().flatten()).filter(|k| !k.is_empty()) {
+            return kept;
+        }
+        let made: String = (0..8).map(|_| format!("{:02x}", (js_sys::Math::random() * 256.0) as u8)).collect();
+        if let Some(storage) = storage {
+            let _ = storage.set_item(KEY, &made);
+        }
+        made
     }
 
     pub fn default_rooms() -> String {

@@ -9,6 +9,7 @@ use crate::platform::{self, log, now_ms, Config, Pending};
 use crate::keeper::Keeper;
 use crate::rooms::RoomHost;
 use md_render::cards::sheet::Sheet;
+use crate::sound::Sound;
 use md_render::renderer::is_software_adapter;
 use md_render::{atlas, hud, srgb, CardInstance, Renderer, UiInstance};
 use std::sync::Arc;
@@ -113,6 +114,9 @@ pub struct App {
     renderer: Option<Renderer>,
     loading: Option<Loading>,
     shell: Option<Shell>,
+    /// The sound while it loads; then the shell has it.
+    sound: Sound,
+    sound_loaded: bool,
     rooms: RoomHost,
     autoplay: Option<Autoplay>,
     cursor: (f32, f32),
@@ -132,6 +136,8 @@ impl App {
     pub fn new(cfg: Config) -> Self {
         App {
             rooms: RoomHost::new(cfg.room.clone()),
+            sound: Sound::open(&cfg.sounds, platform::music_key(cfg.autoplay.is_none(), cfg.save_dir.as_deref())),
+            sound_loaded: false,
             cfg,
             window: None,
             gpu: None,
@@ -151,6 +157,10 @@ impl App {
             done_at: None,
             failed: None,
         }
+    }
+
+    fn sound(&mut self) -> &mut Sound {
+        self.shell.as_mut().map_or(&mut self.sound, |shell| &mut shell.sound)
     }
 
     fn fail(&mut self, message: String) {
@@ -174,6 +184,7 @@ impl App {
     /// Steps the loading screen: GPU, then pipelines and warm-up, then the atlas, then the run.
     fn step_loading(&mut self) {
         let Some(loading) = self.loading.take() else { return };
+        self.sound_loaded = self.sound_loaded || self.sound.load();
         self.loading = Some(match loading {
             Loading::Gpu(slot) => {
                 let ready = slot.borrow_mut().take();
@@ -216,6 +227,10 @@ impl App {
                 }
             }
             Loading::Decode(bytes) => {
+                if !self.sound_loaded {
+                    self.loading = Some(Loading::Decode(bytes));
+                    return;
+                }
                 let gpu = self.gpu.as_ref().unwrap();
                 match self.rooms.load(&gpu.device, &gpu.queue, (gpu.config.width, gpu.config.height)) {
                     Ok(true) => {}
@@ -246,6 +261,8 @@ impl App {
                 let language = Some(self.cfg.language.clone()).filter(|id| !id.is_empty()).or_else(|| keeper.language());
                 let seed = self.cfg.seed.or(testing.then_some(1.0));
                 let mut shell = Shell::new(fonts, keeper, seed);
+                shell.sound = std::mem::replace(&mut self.sound, Sound::silent());
+                shell.apply_sound_settings();
                 shell.set_language(language.as_deref().unwrap_or("en"));
                 // The bench and the room viewer open on a run, not on the menu.
                 if let Some(file) = bytes.get(4) {
@@ -292,6 +309,7 @@ impl App {
             Some(Loading::Gpu(_)) => ("OPENING THE GPU", 0.1),
             Some(Loading::Assets(_)) => ("LOADING CARD ART", 0.5),
             Some(Loading::Decode(_)) => ("PREPARING THE CARDS", 0.85),
+            None if self.shell.is_some() => ("WRITING TODAY'S MUSIC", 0.95),
             _ => ("", 1.0),
         };
         let small = (px / 2.0).max(8.0).round();
@@ -333,6 +351,9 @@ impl App {
                     }
                 }
                 None => self.cards.clear(),
+            }
+            if shell.holding.is_some() {
+                self.loading_quads(w, h);
             }
             measuring = self.cfg.bench_pairs.is_some() && now - self.play_started > BENCH_WARM_MS && !self.bench_reported;
         } else {
@@ -500,12 +521,23 @@ impl ApplicationHandler for App {
     }
 
     fn window_event(&mut self, event_loop: &ActiveEventLoop, _: WindowId, event: WindowEvent) {
+        if matches!(event, WindowEvent::MouseInput { .. } | WindowEvent::Touch(_) | WindowEvent::KeyboardInput { .. }) {
+            self.sound().unlock();
+        }
         match event {
             WindowEvent::CloseRequested => {
                 self.put_down();
                 event_loop.exit();
             }
-            WindowEvent::Focused(false) | WindowEvent::Occluded(true) => self.put_down(),
+            WindowEvent::Focused(false) => self.put_down(),
+            WindowEvent::Occluded(hidden) => {
+                if cfg!(target_arch = "wasm32") {
+                    self.sound().set_visible(!hidden);
+                }
+                if hidden {
+                    self.put_down();
+                }
+            }
             WindowEvent::Resized(size) => {
                 if let Some(gpu) = self.gpu.as_mut() {
                     if size.width > 0 && size.height > 0 {

@@ -241,14 +241,34 @@ until md-platform is wired in.
 - `adaptive.rs` (2026-12-23) is `resolveAdaptiveMusicState` and `feverDuckEventId`; `game_music` puts them together with
   the settings and the ducks as `App.tsx` does, into the director's input. *Identical* on 1,322 recorded states: every
   view with every run status, and every turn of three real runs. It reads the Fever duck off the run's gameplay journal,
-  which md-core does not write yet, so on md-core's own runs that duck stays off.
-- The mixer plays what `Sfx` decides on the cue bus (`Mixer::effect`), each voice made when it starts. The effects' volume
+  which md-core does not write; the game reads the turn's own event instead (below).
+- The mixer plays what `Sfx` decides on the cue bus (`Mixer::effect`), each voice made while it sounds. The effects' volume
   (`Mixer::set_effects_volume`) is each cue's own level, not a gain on the bus: the TS drops a cue at next to no volume,
   or silences the others with it, so the decision has to see the volume. The recordings are brought to 48 kHz when they
   are loaded.
-- Still to do: calling all this from md-app, making the day's pieces off the game's thread at boot, making the
-  longest synthesised voices ahead or off the thread too (one took 8 to 13 ms on the busy VM, most of a frame), the web backend's
-  start-up measurement, and a run of the `device` feature on real hardware (Windows, the tablet). `webaudio.rs` follows
+- **The game plays it (2026-12-23): `md-app/src/sound.rs`.** It owns the mixer; the shell tells it what is pressed and
+  calls it once a frame, and `Game` keeps a `Moment` (the command, the run before it, the reducer's events) for each change
+  to the run. `cues.rs` says which effect a moment plays, after the TypeScript's callers. One frame is one `effect` call.
+  - *Loading:* the loading screen fetches the Ogg files as bytes (`assets::sound_files`; `web/copy-sounds.sh` copies them,
+    5.5 MB) beside the GPU step and the art, and decodes them on threads (lewton) or with the browser's `decodeAudioData`.
+    A missing sound is logged and the game goes on.
+  - *The day's pieces* are made from the moment the menu is up: on threads natively, in two Web Workers on the web
+    (`web/day-worker.js`, the same compiled wasm; no cross-origin isolation needed). A run waits for them behind a
+    loading picture, 12 s at most.
+  - *Slow voices:* `VoiceStream` makes a voice while it sounds: in kira's callback natively (`player.rs`), up to
+    250 ms ahead in 50 ms pieces on the web. Starting one is short work.
+  - *The web does not use kira's backend.* It mixes on the main thread with two 43 ms buffers, so a long frame is a
+    gap in the music. `web_audio.rs` plays loops as `AudioBufferSourceNode`s, which the browser mixes on its own thread.
+    `player.rs`'s `Player` is what the two have in common.
+  - The audio context is made at the first press; a hidden page pauses the music. Volumes: `sound.set(key, value)` with
+    the save's keys (`masterVolume`, `musicVolume`, `sfxVolume`, `dailyMusicEnabled`).
+  - *Fever duck:* no journal is needed; the last `board.turn_resolved` event of the reducer is read (`fever_break`).
+  - `md-app/tests/sound.rs` plays the real shell on kira's mock backend, and fails if a sound file is not copied.
+  - Natively the real device needs `--features device`; without it the game is silent, so no test run makes a sound.
+- Not wired: the chain-opportunity beat (it needs the board's trait hints), the intro sting and the copy sound (no such
+  screens yet). Still to do: comparing the streamed voices with Chrome's renders again (`rust/parity/audio.sh`), the
+  longest frame with sound on the web, the native install key for today's music (`platform::music_key` makes a new one
+  each launch), listening to it, and a run of the `device` feature on real hardware (Windows, the tablet). `webaudio.rs` follows
   Chromium's code and carries its BSD notice: `scripts/third-party-notices.mjs` must list it before a Rust build ships.
 
 ### 2.6 Saves

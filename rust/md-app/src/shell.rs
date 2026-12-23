@@ -3,6 +3,7 @@
 use crate::game::Game;
 use crate::keeper::Keeper;
 use crate::platform::{self, Pending};
+use crate::sound::Sound;
 use md_core::store_offer_rules::{relic_title, stop_reroll_price, store_offer};
 use md_core::Action;
 use md_render::UiInstance;
@@ -64,6 +65,10 @@ pub struct Shell {
     waiting: Option<crate::keeper::Waiting>,
     /// The status and floor the run was last kept at.
     kept_at: (String, u32),
+    /// The volumes are set with `sound.set(key, value)`, by their keys in the save.
+    pub sound: Sound,
+    /// Play was pressed this long ago (ms), and today's music is still being made.
+    pub holding: Option<f64>,
     tr: Tr,
     /// A catalog on its way, and the language it is for.
     loading: Option<(&'static str, Pending<Vec<u8>>)>,
@@ -93,6 +98,8 @@ impl Shell {
             fonts,
             game: None,
             sheet: Sheet::None,
+            sound: Sound::silent(),
+            holding: None,
             tr: Tr::english(),
             loading: None,
             behind: Sheet::None,
@@ -182,6 +189,13 @@ impl Shell {
         }
     }
 
+    /// The mixer follows the profile's volumes: at the start, and whenever one is changed.
+    pub fn apply_sound_settings(&mut self) {
+        for key in ["masterVolume", "musicVolume", "sfxVolume", "dailyMusicEnabled"] {
+            self.sound.set(key, self.keeper.setting(key));
+        }
+    }
+
     fn to_menu(&mut self) {
         self.game = None;
         self.waiting = self.keeper.waiting();
@@ -210,6 +224,18 @@ impl Shell {
 
     /// Advances the run and opens the sheet its state asks for. `held` freezes the clocks for a screenshot.
     pub fn update(&mut self, dt: f64, held: bool) {
+        if let Some(waited) = self.holding.map(|waited| waited + dt) {
+            self.holding = Some(waited);
+            if self.sound.ready_for_run(waited) {
+                self.holding = None;
+                self.start_run();
+            }
+        }
+        self.advance(dt, held);
+        self.sound.update(dt, self.game.as_mut(), self.sheet, self.keeper.setting("reduceMotion") == &Value::Bool(true));
+    }
+
+    fn advance(&mut self, dt: f64, held: bool) {
         self.take_catalog();
         self.keeper.watch();
         let Some(game) = self.game.as_mut() else { return };
@@ -344,8 +370,13 @@ impl Shell {
     }
 
     pub fn press(&mut self, press: Press) {
+        if self.holding.is_some() {
+            return;
+        }
+        self.sound.press(&press, self.sheet);
         match press {
-            Press::Play | Press::PlayAgain => self.start_run(),
+            Press::Play | Press::PlayAgain if self.sound.ready_for_run(0.0) => self.start_run(),
+            Press::Play | Press::PlayAgain => self.holding = Some(0.0),
             Press::Continue => self.continue_run(),
             Press::SaveAndLeave => {
                 self.put_down();

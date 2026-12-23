@@ -4,11 +4,15 @@
 pub mod app;
 pub mod autoplay;
 pub mod cards;
+pub mod cues;
 pub mod game;
 pub mod keeper;
 pub mod platform;
 pub mod rooms;
 pub mod shell;
+pub mod sound;
+#[cfg(target_arch = "wasm32")]
+pub mod web_audio;
 
 /// Opens the window and runs the game until it closes.
 pub fn run() {
@@ -29,5 +33,8 @@ pub fn run() {
 #[cfg(target_arch = "wasm32")]
 #[wasm_bindgen::prelude::wasm_bindgen(start)]
 pub fn start() {
-    run();
+    // The workers that make the day's music load this same module, and have no window.
+    if web_sys::window().is_some() {
+        run();
+    }
 }

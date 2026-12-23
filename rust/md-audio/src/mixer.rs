@@ -1,4 +1,4 @@
-//! The mixer on kira: a music bus that plays what the [`MusicDirector`] says, and a cue bus that plays what [`Sfx`]
+//! The mixer: a music bus that plays what the [`MusicDirector`] says, and a cue bus that plays what [`Sfx`]
 //! decides.
 //!
 //! Everything is decoded into memory by [`Mixer::preload`] when the run loads (the music, the day's pieces handed in
@@ -9,23 +9,22 @@
 //! The effects' volume ([`Mixer::set_effects_volume`]) is in each cue's own level, as in the TypeScript, and not a gain on
 //! the cue bus: a cue at next to no volume is not played at all, or silences the others, so the decision needs it.
 //!
-//! Generic over the kira backend: the game builds it on the device backend (cargo feature `device`); every test
-//! builds it on kira's `MockBackend`, which opens nothing, so no sound leaves the machine.
+//! What makes it heard is a [`Player`]: kira natively, the browser on the web. Every test builds it on kira's
+//! `MockBackend`, which opens nothing, so no sound leaves the machine. An effect's voice is made while it sounds
+//! (`VoiceStream`), so starting one never holds a frame up.
 
 use std::collections::BTreeMap;
-use std::time::Duration;
 
 use kira::backend::Backend;
-use kira::sound::static_sound::{StaticSoundData, StaticSoundHandle};
 use kira::sound::PlaybackState;
-use kira::track::{TrackBuilder, TrackHandle};
-use kira::{AudioManager, AudioManagerSettings, Decibels, Easing, StartTime, Tween};
+use kira::{AudioManager, Decibels};
 
 use crate::assets::AudioAssets;
-use crate::cues::render::{render_voice, Recording};
+use crate::cues::render::{Recording, VoiceStream};
 use crate::cues::{manifest, sfx_gain_from_settings, CueEvent, Sfx, Source as CueSource, Voice, FADE_SECONDS};
 use crate::decode::{decode_ogg, resample};
 use crate::director::{MusicDirector, MusicInput, Source, TrackKey, VoiceState};
+use crate::player::{KiraPlayer, Player};
 
 /// The music volume follows the director in steps this long (the TS fade timer's tick, `FADE_TICK_MS`), so a duck
 /// or a fade step never clicks.
@@ -34,7 +33,7 @@ pub const GAIN_GLIDE_MS: u64 = 50;
 /// The sample rate the effects are made at; kira turns it into the device's.
 pub const CUE_RATE: u32 = 48_000;
 /// A voice cut short glides out over this long, so the cut does not click.
-const CUT_MS: u64 = 3;
+const CUT_SECONDS: f64 = 0.003;
 
 /// Linear gain to kira's decibels; at or below -60 dB it is silence.
 pub fn gain_to_decibels(gain: f64) -> Decibels {
@@ -45,21 +44,13 @@ pub fn gain_to_decibels(gain: f64) -> Decibels {
     }
 }
 
-fn over(duration: Duration) -> Tween {
-    Tween { start_time: StartTime::Immediate, duration, easing: Easing::Linear }
-}
-
-fn glide() -> Tween {
-    over(Duration::from_millis(GAIN_GLIDE_MS))
-}
-
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Bus {
     Music,
     Cue,
 }
 
-/// What the mixer last told kira about one music voice.
+/// What the mixer last told the player about one music voice.
 #[derive(Clone, Debug, PartialEq)]
 pub struct AppliedVoice {
     pub key: TrackKey,
@@ -76,51 +67,28 @@ pub struct PreloadReport {
     pub failed: Vec<String>,
 }
 
-pub struct Mixer<B: Backend> {
-    manager: AudioManager<B>,
-    music_bus: TrackHandle,
-    cue_bus: TrackHandle,
+/// The mixer on kira.
+pub type Mixer<B> = MixerOn<KiraPlayer<B>>;
+
+pub struct MixerOn<P: Player> {
+    player: P,
     director: MusicDirector,
-    loops: BTreeMap<TrackKey, StaticSoundData>,
-    daily: BTreeMap<TrackKey, StaticSoundData>,
+    loops: BTreeMap<TrackKey, P::Clip>,
+    daily: BTreeMap<TrackKey, P::Clip>,
     /// The recordings, by manifest key, at [`CUE_RATE`].
-    recordings: BTreeMap<String, StaticSoundData>,
-    voices: BTreeMap<u64, (StaticSoundHandle, AppliedVoice)>,
+    recordings: BTreeMap<String, Recording>,
+    voices: BTreeMap<u64, AppliedVoice>,
     sfx: Sfx,
     sfx_gain: f64,
-    cue_voices: BTreeMap<u64, StaticSoundHandle>,
-    /// Files decoded so far: all of them in `preload`, none after.
+    /// Files decoded so far by `preload`; nothing after it adds to them.
     pub decodes: usize,
     /// Every sound started, and on which bus: the track's key, or the cue's recording (`sfx/flip`), `tone` or `noise`.
     pub started: Vec<(Bus, String)>,
 }
 
-impl<B: Backend> Mixer<B> {
+impl<B: Backend> MixerOn<KiraPlayer<B>> {
     pub fn new(backend_settings: B::Settings) -> Result<Self, String> {
-        let settings = AudioManagerSettings::<B> {
-            capacities: Default::default(),
-            main_track_builder: Default::default(),
-            internal_buffer_size: 128,
-            backend_settings,
-        };
-        let mut manager = AudioManager::<B>::new(settings).map_err(|_| "the audio backend did not start".to_string())?;
-        let music_bus = manager.add_sub_track(TrackBuilder::new()).map_err(|e| format!("music bus: {e:?}"))?;
-        let cue_bus = manager.add_sub_track(TrackBuilder::new()).map_err(|e| format!("cue bus: {e:?}"))?;
-        Ok(Self {
-            manager,
-            music_bus,
-            cue_bus,
-            director: MusicDirector::new(),
-            loops: BTreeMap::new(),
-            daily: BTreeMap::new(),
-            recordings: BTreeMap::new(),
-            voices: BTreeMap::new(),
-            sfx: Sfx::new(),
-            sfx_gain: 1.0,
-            cue_voices: BTreeMap::new(),
-            decodes: 0,
-            started: Vec::new(),
-        })
+        KiraPlayer::new(backend_settings).map(Self::on)
     }
 
     /// Decodes every track and cue into memory, once. Call with the run's loading step.
@@ -133,8 +101,7 @@ impl<B: Backend> Mixer<B> {
             self.decodes += 1;
             match decode_ogg(path) {
                 Ok(data) => {
-                    self.loops.insert(key.clone(), data);
-                    self.director.register_loop(key.clone());
+                    self.add_loop(key.clone(), data);
                     report.tracks += 1;
                 }
                 Err(e) => report.failed.push(e),
@@ -145,19 +112,68 @@ impl<B: Backend> Mixer<B> {
             self.decodes += 1;
             match decode_ogg(path) {
                 Ok(data) => {
-                    self.recordings.insert(sample.key.clone(), resample(data, CUE_RATE));
+                    let data = resample(data, CUE_RATE);
+                    self.recordings.insert(sample.key.clone(), Recording { frames: data.frames, sample_rate: data.sample_rate });
                     report.cues += 1;
                 }
                 Err(e) => report.failed.push(e),
             }
         }
-        let seconds = |data: &StaticSoundData| data.frames.len() as f64 / f64::from(data.sample_rate);
-        self.sfx.set_samples(self.recordings.iter().map(|(key, data)| (key.clone(), seconds(data))).collect());
+        self.name_recordings();
         report
     }
 
+    /// kira's playback state of each music voice (after the backend has processed the commands).
+    pub fn music_playback_states(&self) -> Vec<(TrackKey, PlaybackState)> {
+        self.voices.iter().filter_map(|(id, applied)| Some((applied.key.clone(), self.player.loop_state(*id)?))).collect()
+    }
+
+    pub fn manager_mut(&mut self) -> &mut AudioManager<B> {
+        self.player.manager_mut()
+    }
+}
+
+impl<P: Player> MixerOn<P> {
+    pub fn on(player: P) -> Self {
+        Self {
+            player,
+            director: MusicDirector::new(),
+            loops: BTreeMap::new(),
+            daily: BTreeMap::new(),
+            recordings: BTreeMap::new(),
+            voices: BTreeMap::new(),
+            sfx: Sfx::new(),
+            sfx_gain: 1.0,
+            decodes: 0,
+            started: Vec::new(),
+        }
+    }
+
+    pub fn player_mut(&mut self) -> &mut P {
+        &mut self.player
+    }
+
+    /// A track's recorded loop, decoded.
+    pub fn add_loop(&mut self, key: TrackKey, clip: P::Clip) {
+        self.loops.insert(key.clone(), clip);
+        self.director.register_loop(key);
+    }
+
+    /// A recorded cue (`sfx/<stem>`), decoded, at [`CUE_RATE`]. Two manifest keys may name one recording.
+    pub fn add_recording(&mut self, cue: &str, recording: Recording) {
+        for sample in manifest::samples().iter().filter(|s| s.cue == cue) {
+            self.recordings.insert(sample.key.clone(), recording.clone());
+        }
+        self.name_recordings();
+    }
+
+    /// Tells the effects which recordings there are.
+    fn name_recordings(&mut self) {
+        self.sfx.set_samples(self.recordings.iter().map(|(key, recording)| (key.clone(), recording.seconds())).collect());
+    }
+
     /// The day's piece for a key, rendered: it plays ahead of the recorded loop while Today's Music is on.
-    pub fn add_daily_piece(&mut self, key: TrackKey, data: StaticSoundData) {
+    pub fn add_daily_piece(&mut self, key: TrackKey, data: P::Clip) {
         self.daily.insert(key.clone(), data);
         self.director.register_daily(key);
     }
@@ -178,6 +194,7 @@ impl<B: Backend> Mixer<B> {
         self.sync();
         self.sfx.advance(now);
         self.play_cue_events(now);
+        self.player.tick();
     }
 
     /// The settings' effects volume (`sfxGainFromSettings`). Like the TS, it is the level of the cues from here on; one
@@ -196,66 +213,41 @@ impl<B: Backend> Mixer<B> {
         result
     }
 
-    /// The effects' voices kira is playing, or holds for later.
+    /// The effects' voices playing, or held for later.
     pub fn cue_voices(&self) -> usize {
-        self.cue_voices.values().filter(|handle| handle.state() != PlaybackState::Stopped).count()
+        self.player.voices()
     }
 
-    /// Hands kira what the effects have decided.
+    /// Hands the player what the effects have decided.
     fn play_cue_events(&mut self, now: f64) {
         for event in self.sfx.take_events() {
             match event {
-                CueEvent::Start(voice) => self.start_cue_voice(&voice, now),
-                CueEvent::Stop { id, fade_from, .. } => {
-                    if let Some(mut handle) = self.cue_voices.remove(&id) {
-                        handle.stop(over(if fade_from.is_some() { Duration::from_secs_f64(FADE_SECONDS) } else { Duration::from_millis(CUT_MS) }));
-                    }
-                }
+                CueEvent::Start(voice) => self.start_cue_voice(voice, now),
+                CueEvent::Stop { id, fade_from, .. } => self.player.stop_voice(id, if fade_from.is_some() { FADE_SECONDS } else { CUT_SECONDS }),
             }
         }
-        self.cue_voices.retain(|_, handle| handle.state() != PlaybackState::Stopped);
     }
 
-    fn start_cue_voice(&mut self, voice: &Voice, now: f64) {
+    fn start_cue_voice(&mut self, voice: Voice, now: f64) {
         let (name, recording) = match &voice.source {
             CueSource::Tone { .. } => ("tone".to_string(), None),
             CueSource::Noise { .. } => ("noise".to_string(), None),
-            CueSource::Sample { key, .. } => (manifest::sample(key).map_or_else(String::new, |s| s.cue.clone()), self.recordings.get(*key)),
-        };
-        let recording = recording.map(|data| Recording { frames: &data.frames, sample_rate: data.sample_rate });
-        let sound = StaticSoundData {
-            sample_rate: CUE_RATE,
-            frames: render_voice(voice, recording, CUE_RATE).into(),
-            settings: Default::default(),
-            slice: None,
+            CueSource::Sample { key, .. } => (manifest::sample(key).map_or_else(String::new, |s| s.cue.clone()), self.recordings.get(*key).cloned()),
         };
         // A noise may be asked for a moment ahead.
-        let wait = Duration::from_secs_f64((voice.start - now / 1000.0).max(0.0));
-        let sound = if wait.is_zero() { sound } else { sound.start_time(StartTime::Delayed(wait)) };
-        match self.cue_bus.play(sound) {
-            Ok(handle) => {
-                self.started.push((Bus::Cue, name));
-                self.cue_voices.insert(voice.id, handle);
-            }
-            Err(e) => eprintln!("cue {name}: {e:?}"),
+        let wait = (voice.start - now / 1000.0).max(0.0);
+        match self.player.play_voice(voice.id, VoiceStream::new(voice, recording, CUE_RATE), wait) {
+            Ok(()) => self.started.push((Bus::Cue, name)),
+            Err(e) => eprintln!("cue {name}: {e}"),
         }
     }
 
-    /// The music bus as kira was last told it.
+    /// The music bus as the player was last told it.
     pub fn music_bus(&self) -> Vec<AppliedVoice> {
-        self.voices.values().map(|(_, applied)| applied.clone()).collect()
+        self.voices.values().cloned().collect()
     }
 
-    /// kira's playback state of each music voice (after the backend has processed the commands).
-    pub fn music_playback_states(&self) -> Vec<(TrackKey, PlaybackState)> {
-        self.voices.values().map(|(handle, applied)| (applied.key.clone(), handle.state())).collect()
-    }
-
-    pub fn manager_mut(&mut self) -> &mut AudioManager<B> {
-        &mut self.manager
-    }
-
-    fn data_for(&self, voice: &VoiceState) -> Option<(Source, StaticSoundData)> {
+    fn clip_for(&self, voice: &VoiceState) -> Option<(Source, P::Clip)> {
         let source = voice.source?;
         let data = match source {
             Source::Daily => self.daily.get(&voice.key),
@@ -270,38 +262,32 @@ impl<B: Backend> Mixer<B> {
         let live: Vec<u64> = wanted.iter().map(|v| v.id).collect();
         let gone: Vec<u64> = self.voices.keys().copied().filter(|id| !live.contains(id)).collect();
         for id in gone {
-            if let Some((mut handle, _)) = self.voices.remove(&id) {
-                handle.stop(Tween::default());
-            }
+            self.voices.remove(&id);
+            self.player.stop_loop(id);
         }
         for voice in &wanted {
-            if let Some((handle, applied)) = self.voices.get_mut(&voice.id) {
+            if let Some(applied) = self.voices.get_mut(&voice.id) {
                 if applied.gain != voice.gain {
-                    handle.set_volume(gain_to_decibels(voice.gain), glide());
+                    self.player.set_loop_gain(voice.id, voice.gain);
                     applied.gain = voice.gain;
                 }
                 if applied.playing != voice.playing {
-                    if voice.playing {
-                        handle.resume(Tween::default());
-                    } else {
-                        handle.pause(Tween::default());
-                    }
+                    self.player.set_loop_playing(voice.id, voice.playing);
                     applied.playing = voice.playing;
                 }
                 continue;
             }
-            let Some((source, data)) = self.data_for(voice) else { continue };
+            let Some((source, clip)) = self.clip_for(voice) else { continue };
             if !voice.playing && voice.fade != crate::director::Fade::Out {
                 // Not started until it should be heard: a paused track costs nothing.
                 continue;
             }
-            let data = data.loop_region(..).volume(gain_to_decibels(voice.gain));
-            match self.music_bus.play(data) {
-                Ok(handle) => {
+            match self.player.play_loop(voice.id, &clip, voice.gain) {
+                Ok(()) => {
                     self.started.push((Bus::Music, voice.key.to_string()));
-                    self.voices.insert(voice.id, (handle, AppliedVoice { key: voice.key.clone(), source, gain: voice.gain, playing: true }));
+                    self.voices.insert(voice.id, AppliedVoice { key: voice.key.clone(), source, gain: voice.gain, playing: true });
                 }
-                Err(e) => eprintln!("music {}: {e:?}", voice.key),
+                Err(e) => eprintln!("music {}: {e}", voice.key),
             }
         }
     }

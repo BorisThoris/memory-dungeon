@@ -26,6 +26,7 @@ if [ -n "${BAKE:-}" ] || [ ! -f "$here/assets/ui-fonts.bin" ]; then
   (cd "$repo" && node_modules/.bin/tsx rust/md-ui/bake-glyphs.mts rust/target/ui-glyphs)
   nice cargo run -q --release -j "${JOBS:-2}" -p md-ui --features bake --bin bake-ui -- "$repo" "$rust/target/ui-glyphs" "$here/assets"
 fi
+"$here/copy-sounds.sh" "$here/assets/audio"
 cp "$repo"/src/locales/*.json "$here/assets/locales/"
 nice cargo rustc -q --profile "$profile" -j "${JOBS:-2}" -p md-app --lib --crate-type cdylib --target wasm32-unknown-unknown
 wasm-bindgen --target web --no-typescript --out-dir "$here/pkg" "$CARGO_TARGET_DIR/wasm32-unknown-unknown/$profile/md_app.wasm"
