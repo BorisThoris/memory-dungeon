@@ -9,7 +9,7 @@ The plan is [`docs/rust-rewrite/PLAN.md`](../docs/rust-rewrite/PLAN.md); the lat
 | `md-parity/` | The harness: replays TS-recorded traces through md-core and reports where they agree. |
 | `md-render/` | The wgpu renderer: the board as one instanced draw over the card atlas, the HUD quads; `bake-atlas` bakes the atlas from the repo's art. |
 | `md-render/src/rooms/`, `parity/rooms.sh` | The painted rooms: a pure simulation held draw for draw to the TypeScript's, and its painter; `bake-rooms` packs their art. |
-| `md-app/` | The game shell (winit loop, scenes, input) over md-core and md-render, native and web (`md-app/web/build.sh`). |
+| `md-app/` | The game shell (winit loop, scenes, input, sound) over md-core and md-render, native and web (`md-app/web/build.sh`). The native game is silent unless built with `--features device`. |
 | `parity/record.ts` | The TS recorder (soak players and test-hall walks), read-only imports of `src/shared`. |
 | `md-audio/` | The day's music, composed and rendered to sound, the sound effects (`cues/`), and the mixer on kira. |
 | `parity/record-daily-music.ts`, `parity/render-audio.mts`, `parity/audio.sh` | The composer's corpus from TS, the TS sound rendered in headless Chrome (no audio device), and md-audio's checks in one command. |

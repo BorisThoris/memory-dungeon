@@ -2,6 +2,7 @@
 //! game's own commands. Every change to the run goes through md-core. The run is read after an action (`sync`), never
 //! per frame.
 
+use crate::cues::Moment;
 use md_core::gameplay_core::reduce_gameplay_command;
 use md_core::{Action, CreateRunOptions, Refusal, RunState};
 use md_render::layout::{layout_board, CardPlace, Rect};
@@ -60,9 +61,11 @@ pub struct Game {
     pub matches_total: u32,
     pub best_chain: u32,
     pub reduce_motion: bool,
+    /// What the run did since the sound last looked (`sound.rs` empties it every frame).
+    pub moments: Vec<Moment>,
     strip: Vec<u32>,
     memorize_ms: f64,
-    memorize_window_ms: f64,
+    pub(crate) memorize_window_ms: f64,
     /// None while a miss waits for the player (`waitOnMiss`).
     resolve_ms: Option<f64>,
     clear_ms: f64,
@@ -105,6 +108,7 @@ impl Game {
             matches_total: 0,
             best_chain: 0,
             reduce_motion: false,
+            moments: Vec::new(),
             strip: atlas::weighted_panel_strip(),
             memorize_ms: 0.0,
             memorize_window_ms: 0.0,
@@ -143,7 +147,7 @@ impl Game {
                     self.say(words.to_string());
                 }
                 if result.accepted {
-                    self.replace(result.run);
+                    self.replace(result.run, kind, result.events);
                 }
                 result.accepted
             }
@@ -156,7 +160,8 @@ impl Game {
         match md_core::apply(&self.run, &action) {
             Ok(next) => {
                 let changed = next != self.run;
-                self.replace(next);
+                let name = format!("{action:?}");
+                self.replace(next, name.split([' ', '{', '(']).next().unwrap_or_default(), Vec::new());
                 changed
             }
             Err(Refusal::Unsupported(feature)) => self.refused(&format!("{action:?}"), &feature),
@@ -172,7 +177,8 @@ impl Game {
         false
     }
 
-    fn replace(&mut self, next: RunState) {
+    /// The run becomes `next`: `kind` names the command or action, and `events` is what the rules said of it.
+    fn replace(&mut self, next: RunState, kind: &str, events: Vec<Value>) {
         let before = std::mem::replace(&mut self.run, next);
         self.sync(Some(&before));
         let stat = |run: &RunState, key: &str| md_core::common::stat(run, key);
@@ -188,6 +194,9 @@ impl Game {
                 card.flash_ms = 700.0;
                 card.flash = color;
             }
+        }
+        if before != self.run {
+            self.moments.push(Moment { kind: kind.to_string(), before, events });
         }
     }
 
@@ -355,7 +364,7 @@ impl Game {
         }
         match self.run.status.as_str() {
             "memorize" if md_core::flurry_rules::can_flurry_grab(&self.run) => match md_core::flurry_rules::flurry_press(&self.run, &id) {
-                Ok(next) => self.replace(next),
+                Ok(next) => self.replace(next, "flurry", Vec::new()),
                 Err(Refusal::Unsupported(feature)) => {
                     self.refused("flurry", &feature);
                 }
@@ -374,6 +383,11 @@ impl Game {
             "resolving" if !hidden => self.resolve(),
             _ => {}
         }
+    }
+
+    /// The armed tool has its trait, or the first of its two cards.
+    pub fn has_choice(&self) -> bool {
+        self.armed_with.is_some()
     }
 
     fn disarm(&mut self) {

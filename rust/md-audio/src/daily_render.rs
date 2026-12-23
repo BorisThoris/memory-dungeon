@@ -15,7 +15,8 @@ use crate::composer::{Note, Piece, Voice};
 use crate::finish::{finish_daily_loop, Take, DAILY_MUSIC_SAMPLE_RATE};
 use crate::webaudio::{biquad, buffer_burst, buffer_frame, oscillator, pan_gains, tone_frame, Compressor, FilterKind, Param, Pitch, Wave};
 
-const RATE: u32 = DAILY_MUSIC_SAMPLE_RATE;
+/// The sample rate of a day's piece.
+pub const RATE: u32 = DAILY_MUSIC_SAMPLE_RATE;
 /// `TAIL_SECONDS`: rendered past the loop's end for the last releases.
 const TAIL_SECONDS: f64 = 2.5;
 /// Near enough to silence for an exponential ramp, which cannot reach zero.
