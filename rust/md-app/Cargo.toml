@@ -25,9 +25,9 @@ md-audio = { path = "../md-audio" }
 # md-audio's sound types; no features, so no device.
 kira = { version = "0.12", default-features = false }
 md-core = { path = "../md-core" }
+md-platform = { path = "../md-platform" }
 md-render = { path = "../md-render" }
 md-ui = { path = "../md-ui" }
-md-platform = { path = "../md-platform" }
 serde_json = { version = "1", features = ["preserve_order", "float_roundtrip"] }
 winit = { version = "0.30", default-features = false, features = ["rwh_06"] }
 

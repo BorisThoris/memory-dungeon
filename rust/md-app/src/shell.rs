@@ -2,12 +2,15 @@
 
 use crate::game::Game;
 use crate::keeper::Keeper;
+use crate::menus::Menus;
 use crate::platform::{self, Pending};
 use crate::sound::Sound;
+use crate::tutorial::Session;
 use md_core::store_offer_rules::{relic_title, stop_reroll_price, store_offer};
 use md_core::Action;
+use md_platform::SaveData;
 use md_render::UiInstance;
-use md_ui::screens::{menu, results, run, settings, store, Press};
+use md_ui::screens::{menu, results, run, store, tutorial, MenuPress, Page, Press};
 use md_ui::ui::{step_focus, Hit, Rect};
 use md_ui::{Fonts, Tr, Ui};
 use serde_json::Value;
@@ -25,6 +28,7 @@ pub enum Sheet {
     Clear,
     Store,
     Results,
+    Page(Page),
 }
 
 /// A run with what the profile brings to it (`createRunStartPlan`): the runs finished, the ban list and the settings a run
@@ -67,34 +71,74 @@ pub struct Shell {
     kept_at: (String, u32),
     /// The volumes are set with `sound.set(key, value)`, by their keys in the save.
     pub sound: Sound,
-    /// Play was pressed this long ago (ms), and today's music is still being made.
-    pub holding: Option<f64>,
-    tr: Tr,
+    /// A run was asked for this long ago (ms), on this seed if one was named, and today's music is still being made.
+    pub holding: Option<(f64, Option<f64>)>,
+    /// `keeper.save` as the pages read it: changed through `change_save` (`menus.rs`), read again when a run is recorded.
+    pub(crate) save: SaveData,
+    pub(crate) menus: Menus,
+    /// A save on its way (`--save`).
+    pub(crate) arriving: Option<Pending<Vec<u8>>>,
+    pub(crate) tr: Tr,
     /// A catalog on its way, and the language it is for.
     loading: Option<(&'static str, Pending<Vec<u8>>)>,
-    /// Where Settings goes back to.
-    behind: Sheet,
+    /// Where a menu page goes back to.
+    pub(crate) behind: Sheet,
     /// Set for a repeatable run; otherwise every run draws its own.
     seed: Option<f64>,
     hits: Vec<Hit<Target>>,
-    focus: Option<usize>,
+    pub(crate) focus: Option<usize>,
     pointer: Option<(f32, f32)>,
     scale: f32,
-    scroll: f32,
+    pub(crate) scroll: f32,
     scroll_max: f32,
     /// A finger down: where it began, where it is, and whether it has scrolled.
     drag: Option<((f32, f32), (f32, f32), bool)>,
+    /// A slider held by the mouse or a finger, and its thread.
+    sliding: Option<(&'static str, Rect)>,
     last_study_tap: f64,
-    abandoned: bool,
+    /// The save as the run began, and what the run came to against it.
+    began_with: SaveData,
+    end: Option<results::RunEnd>,
+    /// The run's numbers are open.
+    pub(crate) record: bool,
+    /// What was just bought or sold at the stop, and the relic its leaving question is about.
+    receipt: String,
+    pub(crate) leaving: Option<String>,
+    /// The open lesson, whose board is `game`, and those finished since the game opened.
+    pub(crate) lesson: Option<Session>,
+    pub(crate) practised: Vec<&'static str>,
+}
+
+/// What a held relic sells for (`relicSellValue`): half of what was paid.
+fn sell_value(run: &md_core::RunState, id: &str) -> f64 {
+    (md_core::state::nni_value(run.get("relicPaid").and_then(|paid| paid.get(id))) / 2.0).floor()
+}
+
+fn slider(hit: &Hit<Target>) -> Option<(&'static str, Rect)> {
+    match hit.press {
+        Target::Button(Press::Menu(MenuPress::Slide(key))) => Some((key, hit.rect)),
+        _ => None,
+    }
 }
 
 impl Shell {
     pub fn new(fonts: Fonts, keeper: Keeper, seed: Option<f64>) -> Self {
         let waiting = keeper.waiting();
+        let save = keeper.typed();
         Shell {
             waiting,
             keeper,
             kept_at: Default::default(),
+            menus: Menus::new(&save),
+            began_with: save.clone(),
+            end: None,
+            record: false,
+            receipt: String::new(),
+            leaving: None,
+            save,
+            arriving: None,
+            lesson: None,
+            practised: Vec::new(),
             fonts,
             game: None,
             sheet: Sheet::None,
@@ -111,30 +155,40 @@ impl Shell {
             scroll: 0.0,
             scroll_max: 0.0,
             drag: None,
+            sliding: None,
             last_study_tap: f64::MIN,
-            abandoned: false,
         }
     }
 
-    fn open(&mut self, sheet: Sheet) {
+    pub(crate) fn open(&mut self, sheet: Sheet) {
         self.sheet = sheet;
         self.focus = None;
         self.scroll = 0.0;
+        self.scroll_max = 0.0;
+        self.sliding = None;
+        self.receipt.clear();
+        self.leaving = None;
     }
 
     pub fn play(&mut self, game: Game) {
         self.game = Some(game);
-        self.abandoned = false;
+        self.began_with = self.save.clone();
+        self.end = None;
+        self.record = false;
         self.open(Sheet::None);
     }
 
-    fn start_run(&mut self) {
+    /// Starts a run on its own seed, or on this one again.
+    fn start_run(&mut self, again: Option<f64>) {
         let from_results = self.sheet == Sheet::Results;
-        let seed = self.seed.unwrap_or_else(platform::random_seed);
-        self.seed = self.seed.map(|seed| seed + 1.0);
+        let seed = again.or(self.seed).unwrap_or_else(platform::random_seed);
+        if again.is_none() {
+            self.seed = self.seed.map(|seed| seed + 1.0);
+        }
         match new_run_for(seed, &self.keeper.save) {
             Ok(run) => {
                 self.keeper.run_started(from_results);
+                self.reread_save();
                 self.seat(run);
             }
             Err(feature) => platform::log(&format!("md-core refused the run: {feature}")),
@@ -144,7 +198,7 @@ impl Shell {
     /// Puts a run on the board, played with the profile's settings.
     fn seat(&mut self, run: md_core::RunState) {
         let mut game = Game::new(run);
-        game.reduce_motion = self.keeper.setting("reduceMotion") == &Value::Bool(true);
+        game.reduce_motion = self.save.settings.reduce_motion;
         game.encore = md_core::state::string_array(self.keeper.save["playerStats"].get("encorePairKeysLastRun"));
         self.kept_at = Default::default();
         self.play(game);
@@ -167,12 +221,18 @@ impl Shell {
     /// Records what the run did since the last frame, and keeps it where it can be put down.
     fn keep(&mut self) {
         let Some(game) = self.game.as_mut() else { return };
-        for (before, run) in std::mem::take(&mut game.steps) {
+        let steps = std::mem::take(&mut game.steps);
+        let recorded = !steps.is_empty();
+        for (before, run) in steps {
             if let Some(ended) = self.keeper.record(&before, &run) {
                 game.run = ended;
                 self.keeper.forget_run();
             }
         }
+        if recorded {
+            self.reread_save();
+        }
+        let Some(game) = self.game.as_ref() else { return };
         let at = (if game.status() == "levelComplete" { "cleared" } else { "" }.to_string(), game.hud.floor);
         if game.status() != "gameOver" && at != self.kept_at {
             self.kept_at = at;
@@ -182,11 +242,15 @@ impl Shell {
 
     /// The window is hidden, closed or behind another: the run waits, and is kept as it stands.
     pub fn put_down(&mut self) {
-        let Some(game) = self.game.as_ref().filter(|g| g.status() != "gameOver" && !self.abandoned) else { return };
+        let Some(game) = self.game.as_ref().filter(|g| g.status() != "gameOver" && self.lesson.is_none()) else { return };
         self.keeper.put_down(&game.paused());
         if self.sheet == Sheet::None && game.status() != "levelComplete" {
             self.open(Sheet::Pause);
         }
+    }
+
+    fn reread_save(&mut self) {
+        self.save = self.keeper.typed();
     }
 
     /// The mixer follows the profile's volumes: at the start, and whenever one is changed.
@@ -224,20 +288,24 @@ impl Shell {
 
     /// Advances the run and opens the sheet its state asks for. `held` freezes the clocks for a screenshot.
     pub fn update(&mut self, dt: f64, held: bool) {
-        if let Some(waited) = self.holding.map(|waited| waited + dt) {
-            self.holding = Some(waited);
+        if let Some((waited, again)) = self.holding.map(|(waited, again)| (waited + dt, again)) {
+            self.holding = Some((waited, again));
             if self.sound.ready_for_run(waited) {
                 self.holding = None;
-                self.start_run();
+                self.start_run(again);
             }
         }
         self.advance(dt, held);
-        self.sound.update(dt, self.game.as_mut(), self.sheet, self.keeper.setting("reduceMotion") == &Value::Bool(true));
+        self.sound.update(dt, self.game.as_mut(), self.sheet, self.save.settings.reduce_motion);
     }
 
     fn advance(&mut self, dt: f64, held: bool) {
         self.take_catalog();
         self.keeper.watch();
+        self.take_save();
+        if self.lesson.is_some() {
+            return self.update_lesson(dt);
+        }
         let Some(game) = self.game.as_mut() else { return };
         game.update(dt, self.sheet == Sheet::None && !held);
         self.keep();
@@ -251,21 +319,27 @@ impl Shell {
     }
 
     fn end_run(&mut self) {
+        if let Some(game) = &self.game {
+            self.end = Some(results::RunEnd::read(&self.tr, &game.run, &self.began_with));
+        }
         self.open(Sheet::Results);
     }
 
     /// Draws the screen and lists what can be pressed on it.
     pub fn draw(&mut self, out: &mut Vec<UiInstance>, width: f32, height: f32, scale: f32, can_quit: bool) {
+        let settings = &self.save.settings;
+        let scale = scale * md_ui::settings_model::safe_ui_scale(settings.ui_scale.0, width / scale, height / scale) as f32;
         self.scale = scale;
         let mut ui = Ui::<Press>::new(out, &mut self.fonts, width, height, scale);
         ui.pointer = self.pointer;
+        (ui.high_contrast, ui.larger_text) = (settings.high_contrast, settings.larger_text);
         let tr = &self.tr;
         let mut cards: Vec<Hit<Target>> = Vec::new();
         match self.game.as_mut() {
             None => {
                 let save = &self.keeper.save;
                 let page = menu::Menu {
-                    level: 1,
+                    level: md_ui::archive_model::level(&self.save),
                     best_score: save["bestScore"].as_f64().unwrap_or(0.0),
                     last_floor: save["lastRunSummary"]["highestLevel"].as_f64().map(|floor| floor as u32),
                     waiting: self.waiting.map(|run| (run.floor, run.score)),
@@ -275,7 +349,7 @@ impl Shell {
                 menu::draw(&mut ui, tr, &page);
             }
             Some(game) => {
-                let area = run::board_area(&ui, &game.hud);
+                let area = if self.lesson.is_some() { tutorial::lesson_area(&ui) } else { run::board_area(&ui, &game.hud) };
                 game.set_frame(md_render::layout::Rect { x: area.x * scale, y: area.y * scale, w: area.w * scale, h: area.h * scale });
                 if self.sheet == Sheet::None {
                     cards = game
@@ -285,7 +359,7 @@ impl Shell {
                         .filter(|(_, c)| c.state != "removed" && c.state != "matched")
                         .map(|(i, c)| {
                             let r = c.place.rect();
-                            Hit { rect: Rect::new(r.x / scale, r.y / scale, r.w / scale, r.h / scale), press: Target::Card(i) }
+                            Hit::new(Rect::new(r.x / scale, r.y / scale, r.w / scale, r.h / scale), Target::Card(i))
                         })
                         .collect();
                 }
@@ -296,15 +370,19 @@ impl Shell {
                         None => ui.focus = Some(focus - cards.len()),
                     }
                 }
-                let choices = game.armed.map(|tool| game.choices(tool, tr)).unwrap_or_default();
-                let live = run::Live {
-                    memorize_ms: game.memorize_left_ms(),
-                    armed: game.armed,
-                    choices: &choices,
-                    message: &game.message,
-                    message_age_ms: game.message_age_ms,
-                };
-                run::draw(&mut ui, tr, &game.hud, &live);
+                if let Some(session) = &self.lesson {
+                    tutorial::draw_lesson(&mut ui, tr, &session.guide(tr, game, scale));
+                } else {
+                    let choices = game.armed.map(|tool| game.choices(tool, tr)).unwrap_or_default();
+                    let live = run::Live {
+                        memorize_ms: game.memorize_left_ms(),
+                        armed: game.armed,
+                        choices: &choices,
+                        message: &game.message,
+                        message_age_ms: game.message_age_ms,
+                    };
+                    run::draw(&mut ui, tr, &game.hud, &live);
+                }
             }
         }
         if self.sheet != Sheet::None {
@@ -313,33 +391,40 @@ impl Shell {
             ui.focus = self.focus;
         }
         match (self.sheet, self.game.as_ref()) {
-            (Sheet::Settings, _) => settings::draw(&mut ui, tr, &settings::Settings { reduce_motion: self.keeper.setting("reduceMotion") == &Value::Bool(true) }),
             (Sheet::Pause, Some(game)) => run::draw_pause(&mut ui, tr, &game.hud),
             (Sheet::Clear, Some(game)) => run::draw_clear(&mut ui, tr, &game.hud),
-            (Sheet::Results, Some(game)) => {
-                let end = results::Results { score: game.hud.score, floor: game.hud.floor, best_chain: game.best_chain, out_of_misses: !self.abandoned };
-                results::draw(&mut ui, tr, &end);
+            (Sheet::Results, Some(_)) => {
+                if let Some(end) = &self.end {
+                    self.scroll_max = results::draw(&mut ui, tr, &results::Results { end, record: self.record, scroll: self.scroll });
+                    self.scroll = self.scroll.min(self.scroll_max);
+                }
             }
             (Sheet::Store, Some(game)) => match store_offer(&game.run) {
                 Ok(rows) => {
-                    let build: Vec<(String, String)> = game.run.relics.iter().map(|id| (id.clone(), relic_title(id).to_string())).collect();
-                    let page = store::Store { floor: game.hud.floor, gold: game.hud.gold, rows: &rows, build: &build, reroll: stop_reroll_price(&game.run), scroll: self.scroll };
+                    let build: Vec<_> = game.run.relics.iter().map(|id| (id.clone(), relic_title(id).to_string(), sell_value(&game.run, id))).collect();
+                    let interest = game.run.last_level_result.as_ref().and_then(|last| last.get("stopInterest")?.as_f64());
+                    let page = store::Store { floor: game.hud.floor, gold: game.hud.gold, rows: &rows, build: &build, interest, receipt: &self.receipt, leaving: self.leaving.as_deref(), reroll: stop_reroll_price(&game.run), scroll: self.scroll };
                     self.scroll_max = store::draw(&mut ui, tr, &page);
                     self.scroll = self.scroll.min(self.scroll_max);
                 }
                 Err(_) => run::draw_clear(&mut ui, tr, &game.hud),
             },
-            _ => {}
+            (sheet, game) => {
+                if let Some(max) = Self::draw_page(sheet, &self.practised, &self.menus, &self.save, tr, &mut ui, game.map(|game| &game.run), self.scroll) {
+                    self.scroll_max = max;
+                    self.scroll = self.scroll.min(max);
+                }
+            }
         }
         self.hits = cards;
-        self.hits.extend(ui.hits.into_iter().map(|h| Hit { rect: h.rect, press: Target::Button(h.press) }));
+        self.hits.extend(ui.hits.into_iter().map(|h| Hit { rect: h.rect, press: Target::Button(h.press), view: h.view, ground: h.ground }));
         if self.focus.is_some_and(|f| f >= self.hits.len()) {
             self.focus = None;
         }
     }
 
     fn at(&self, x: f32, y: f32) -> Option<Target> {
-        self.hits.iter().rev().find(|h| h.rect.contains(x, y)).map(|h| h.press.clone())
+        self.hits.iter().rev().find(|h| h.on(x, y)).map(|h| h.press.clone())
     }
 
     fn press_target(&mut self, target: Option<Target>) {
@@ -360,6 +445,7 @@ impl Shell {
         }
         match target {
             Some(Target::Button(press)) => self.press(press),
+            Some(Target::Card(index)) if self.lesson.is_some() => self.lesson_card(index),
             Some(Target::Card(index)) => {
                 if let Some(game) = self.game.as_mut() {
                     game.press_card(index);
@@ -375,23 +461,27 @@ impl Shell {
         }
         self.sound.press(&press, self.sheet);
         match press {
-            Press::Play | Press::PlayAgain if self.sound.ready_for_run(0.0) => self.start_run(),
-            Press::Play | Press::PlayAgain => self.holding = Some(0.0),
+            Press::Play | Press::PlayAgain | Press::Rematch => {
+                let again = self.game.as_ref().filter(|_| press == Press::Rematch).map(|game| game.run.run_seed);
+                if self.sound.ready_for_run(0.0) {
+                    self.start_run(again);
+                } else {
+                    self.holding = Some((0.0, again));
+                }
+            }
             Press::Continue => self.continue_run(),
             Press::SaveAndLeave => {
                 self.put_down();
                 self.to_menu();
             }
             Press::MainMenu => self.to_menu(),
-            Press::Settings => {
-                self.behind = self.sheet;
-                self.open(Sheet::Settings);
-            }
-            Press::Back => self.open(self.behind),
+            Press::Settings => self.open_page(Sheet::Settings),
+            Press::Open(page) => self.open_page(Sheet::Page(page)),
+            Press::Back => self.leave_page(),
+            Press::Menu(press) => self.menu_press(press),
             Press::Pause => self.open(Sheet::Pause),
             Press::Resume => self.open(Sheet::None),
             Press::Abandon => {
-                self.abandoned = true;
                 if let Some(game) = self.game.as_mut() {
                     game.give_up();
                 }
@@ -400,23 +490,19 @@ impl Shell {
             }
             Press::Quit => platform::exit(0),
             Press::Language(id) => {
+                self.menus.close_list();
                 self.set_language(id);
                 self.keeper.set_language(id);
             }
-            Press::ReduceMotion(on) => {
-                self.keeper.set_setting("reduceMotion", on.into());
-                if let Some(game) = self.game.as_mut() {
-                    game.reduce_motion = on;
-                }
-            }
             Press::Descend => self.descend(),
             Press::Nothing => {}
-            Press::Tool(_) | Press::Choice(_) | Press::Buy(_) | Press::SetAside(_) | Press::Reroll | Press::Door(_) => {
+            Press::Buy(id) => self.buy(id),
+            Press::Sell(id) => self.sell(id),
+            Press::Tool(_) | Press::Choice(_) | Press::SetAside(_) | Press::Reroll | Press::Door(_) => {
                 let Some(game) = self.game.as_mut() else { return };
                 match press {
                     Press::Tool(tool) => game.press_tool(tool, &self.tr),
                     Press::Choice(id) => game.press_choice(id, &self.tr),
-                    Press::Buy(id) => { game.act(Action::Buy { id }); }
                     Press::SetAside(id) => { game.act(Action::Raw { label: format!("setaside:{id}") }); }
                     Press::Reroll => { game.act(Action::Reroll); }
                     Press::Door(door) => { game.act(Action::Travel { door }); }
@@ -424,6 +510,25 @@ impl Shell {
                 }
             }
         }
+    }
+
+    fn buy(&mut self, id: String) {
+        let Some(game) = self.game.as_mut() else { return };
+        let row = store_offer(&game.run).ok().and_then(|rows| rows.into_iter().find(|row| row.id == id));
+        if let Some(row) = row.filter(|_| game.act(Action::Buy { id })) {
+            let left = md_core::common::run_gold(&game.run).to_string();
+            self.receipt = if row.kind == "relic" {
+                self.tr.f("Bought {0}, yours for the rest of the run. {1} gold left.", &[self.tr.t(&row.title), &left])
+            } else {
+                self.tr.f("Bought {0}. {1} gold left.", &[&self.tr.t(&row.title).to_lowercase(), &left])
+            };
+        }
+    }
+
+    fn sell(&mut self, relic: String) {
+        let Some(game) = self.game.as_mut() else { return };
+        game.act(Action::Sell { relic });
+        self.receipt.clear();
     }
 
     /// Leaves the stop for the doors when there is one to choose, then the floor.
@@ -444,19 +549,36 @@ impl Shell {
     }
 
     pub fn hover(&mut self, x: f32, y: f32) {
-        self.pointer = Some(self.point(x, y));
+        let (x, y) = self.point(x, y);
+        self.pointer = Some((x, y));
         self.focus = None;
+        self.slide_at(x);
     }
 
     pub fn click(&mut self, x: f32, y: f32) {
         let (x, y) = self.point(x, y);
+        self.sliding = self.slider_at(x, y);
+        self.slide_at(x);
         self.press_target(self.at(x, y));
     }
 
-    pub fn wheel(&mut self, dy: f32) {
-        if self.sheet == Sheet::Store {
-            self.scroll = (self.scroll - dy).clamp(0.0, self.scroll_max);
+    pub fn release(&mut self) {
+        self.sliding = None;
+    }
+
+    fn slider_at(&self, x: f32, y: f32) -> Option<(&'static str, Rect)> {
+        self.hits.iter().rev().find(|h| h.on(x, y)).and_then(slider)
+    }
+
+    fn slide_at(&mut self, x: f32) {
+        if let Some((key, thread)) = self.sliding {
+            self.slide(key, (x - thread.x) / thread.w);
         }
+    }
+
+    /// Scrolls what is shown; a page that does not scroll has nowhere to go.
+    pub fn wheel(&mut self, dy: f32) {
+        self.scroll = (self.scroll - dy).clamp(0.0, self.scroll_max);
     }
 
     pub fn touch_start(&mut self, x: f32, y: f32) {
@@ -469,8 +591,15 @@ impl Shell {
     pub fn touch_move(&mut self, x: f32, y: f32) {
         let to = self.point(x, y);
         let Some((start, last, scrolled)) = self.drag else { return };
-        let moved = scrolled || (to.0 - start.0).hypot(to.1 - start.1) > DRAG_SLACK;
-        if moved {
+        let (dx, dy) = (to.0 - start.0, to.1 - start.1);
+        let moved = scrolled || dx.hypot(dy) > DRAG_SLACK;
+        // A finger that set off sideways on a slider moves it; any other scrolls the page.
+        if moved && !scrolled && dx.abs() > dy.abs() {
+            self.sliding = self.slider_at(start.0, start.1);
+        }
+        if self.sliding.is_some() {
+            self.slide_at(to.0);
+        } else if moved {
             self.wheel(to.1 - last.1);
         }
         self.drag = Some((start, to, moved));
@@ -478,21 +607,28 @@ impl Shell {
 
     pub fn touch_end(&mut self) {
         if let Some((start, _, false)) = self.drag.take() {
+            self.sliding = self.slider_at(start.0, start.1);
+            self.slide_at(start.0);
             self.press_target(self.at(start.0, start.1));
         }
+        self.sliding = None;
     }
 
     pub fn key(&mut self, key: Key) {
         match key {
             Key::Move(dx, dy) => {
-                // A sheet's own ground takes presses but is no button: the focus passes over it.
-                let buttons: Vec<usize> = (0..self.hits.len()).filter(|&i| self.hits[i].press != Target::Button(Press::Nothing)).collect();
-                let hits: Vec<_> = buttons.iter().map(|&i| self.hits[i].clone()).collect();
-                let from = self.focus.and_then(|f| buttons.iter().position(|&i| i == f));
-                self.focus = step_focus(&hits, from, dx, dy).map(|i| buttons[i]);
+                // Left and right move the slider they are on, as they do in a browser.
+                if let Some((key, _)) = self.focus.and_then(|f| self.hits.get(f)).and_then(slider).filter(|_| dx != 0.0) {
+                    return self.nudge(key, dx);
+                }
+                self.focus = step_focus(&self.hits, self.focus, dx, dy);
+                if let Some(hit) = self.focus.and_then(|f| self.hits.get(f)) {
+                    self.scroll = (self.scroll + hit.scroll_to_show()).clamp(0.0, self.scroll_max);
+                }
             }
             Key::Enter => match self.focus.and_then(|f| self.hits.get(f)).map(|h| h.press.clone()) {
                 Some(target) => self.press_target(Some(target)),
+                None if self.lesson.is_some() => self.lesson_enter(),
                 None if self.sheet == Sheet::None => match self.game.as_mut() {
                     None => self.press(if self.waiting.is_some() { Press::Continue } else { Press::Play }),
                     Some(game) if game.status() == "memorize" => game.start_early(),
@@ -501,18 +637,49 @@ impl Shell {
                 None => {}
             },
             Key::Escape => match self.sheet {
-                Sheet::Settings => self.press(Press::Back),
+                Sheet::Settings | Sheet::Page(_) => self.press(Press::Back),
+                Sheet::Results if self.record => self.press(Press::Menu(MenuPress::Record(false))),
+                Sheet::Results => self.press(Press::MainMenu),
+                Sheet::Store => self.leave_camp(),
                 Sheet::Pause => self.press(Press::Resume),
+                Sheet::None if self.lesson.is_some() => self.press(Press::Back),
                 Sheet::None if self.game.is_some() => self.press(Press::Pause),
                 _ => {}
             },
         }
     }
 
-    /// The centre of the button that does this, in device pixels, for the test player's taps.
-    pub fn find(&self, wanted: impl Fn(&Press) -> bool) -> Option<(f32, f32)> {
-        let hit = self.hits.iter().find(|h| matches!(&h.press, Target::Button(p) if wanted(p)))?;
-        Some((hit.rect.cx() * self.scale, hit.rect.cy() * self.scale))
+    /// Escape at the stop: asks first while gold is unspent and a relic is within reach (`storeLeave.ts`).
+    fn leave_camp(&mut self) {
+        if self.leaving.take().is_some() {
+            return;
+        }
+        let rows = self.game.as_ref().and_then(|game| store_offer(&game.run).ok()).unwrap_or_default();
+        match rows.into_iter().find(|row| row.kind == "relic" && row.blocked.is_none()) {
+            Some(row) => {
+                self.leaving = Some(row.title);
+                self.focus = None;
+            }
+            None => self.descend(),
+        }
+    }
+
+    /// Clicks the middle of the button that does this, for the test player; false when it is not there, or out of sight,
+    /// in which case the page scrolls to it for the next try.
+    pub fn click_on(&mut self, wanted: impl Fn(&Press) -> bool) -> bool {
+        let Some(hit) = self.hits.iter().find(|h| matches!(&h.press, Target::Button(p) if wanted(p))) else { return false };
+        let (x, y) = (hit.rect.cx(), hit.rect.cy());
+        if !hit.on(x, y) {
+            self.scroll = (self.scroll + hit.scroll_to_show()).clamp(0.0, self.scroll_max);
+            return false;
+        }
+        self.click(x * self.scale, y * self.scale);
+        self.release();
+        true
+    }
+
+    pub fn offers(&self, wanted: impl Fn(&Press) -> bool) -> bool {
+        self.hits.iter().any(|h| matches!(&h.press, Target::Button(p) if wanted(p)))
     }
 
     pub fn scroll_to_end(&mut self) {

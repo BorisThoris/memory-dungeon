@@ -8,9 +8,11 @@ description = "Memory Dungeon's menus, HUD and sheets: text, translations, layou
 
 [dependencies]
 md-core = { path = "../md-core" }
+md-platform = { path = "../md-platform" }
 md-render = { path = "../md-render" }
 fontdue = "0.9"
 serde_json = { version = "1", features = ["preserve_order", "float_roundtrip"] }
+indexmap = "2"
 # Only the baker (`bake-ui`, native) reads the repo's WOFF, WebP and SVG files.
 miniz_oxide = { version = "0.8", optional = true }
 image = { version = "0.25", default-features = false, features = ["png", "webp"], optional = true }

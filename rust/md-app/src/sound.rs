@@ -19,7 +19,7 @@ use md_audio::cues::render::{warm, Recording};
 use md_audio::director::{MusicInput, TrackKey, REALM_IDS};
 use md_audio::mixer::{Bus, MixerOn, CUE_RATE};
 use md_audio::player::Player;
-use md_ui::{Press, Tool};
+use md_ui::{MenuPress, Press, Tool};
 use serde_json::{json, Value};
 
 use crate::cues::{arm_level, drops, play_moment, Drop};
@@ -267,14 +267,17 @@ impl Sound {
     /// A button pressed, with what was on screen then: its sound plays with this frame's.
     pub fn press(&mut self, press: &Press, sheet: Sheet) {
         self.pressed.extend(match press {
-            Press::Play | Press::PlayAgain | Press::Continue => Some("runStart"),
+            Press::Play | Press::PlayAgain | Press::Rematch | Press::Continue => Some("runStart"),
             Press::MainMenu | Press::Back | Press::Abandon | Press::SaveAndLeave => Some("back"),
             Press::Settings if sheet == Sheet::None => Some("menuOpen"),
             Press::Pause => Some("pauseOpen"),
             Press::Resume => Some("pauseResume"),
             Press::Language(_) => Some("click"),
-            Press::ReduceMotion(_) => Some("counter"),
-            Press::Buy(_) | Press::Reroll | Press::Door(_) => Some("menuOpen"),
+            Press::Menu(MenuPress::Toggle(_) | MenuPress::Wear(_) | MenuPress::Ban(_)) => Some("counter"),
+            Press::Menu(MenuPress::Slide(_)) => None,
+            Press::Menu(_) => Some("click"),
+            Press::Open(_) => Some("menuOpen"),
+            Press::Buy(_) | Press::Sell(_) | Press::Reroll | Press::Door(_) => Some("menuOpen"),
             _ => None,
         });
     }

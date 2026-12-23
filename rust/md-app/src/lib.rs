@@ -7,10 +7,13 @@ pub mod cards;
 pub mod cues;
 pub mod game;
 pub mod keeper;
+pub mod menu_tour;
+pub mod menus;
 pub mod platform;
 pub mod rooms;
 pub mod shell;
 pub mod sound;
+pub mod tutorial;
 #[cfg(target_arch = "wasm32")]
 pub mod web_audio;
 

@@ -34,6 +34,8 @@ pub struct Config {
     pub language: String,
     /// Where the native build keeps its save; empty for the usual folder.
     pub save_dir: Option<String>,
+    /// A save file to start from, for pictures and tests; it is read, never written.
+    pub save: Option<String>,
     /// Design pixels are this many device pixels; 0 asks the window.
     pub scale: f32,
     /// The painted room behind the board: `--room...` (`rooms.rs`).
@@ -61,6 +63,7 @@ impl Config {
             sounds: default_sounds(),
             language: String::new(),
             save_dir: None,
+            save: None,
             scale: 0.0,
             room: Default::default(),
             marks: false,
@@ -85,6 +88,7 @@ impl Config {
                 "sounds" => c.sounds = v,
                 "lang" => c.language = v,
                 "save-dir" => c.save_dir = Some(v),
+                "save" => c.save = Some(v),
                 "scale" => c.scale = v.parse().unwrap_or(c.scale),
                 "marks" => c.marks = v != "0",
                 "hall" => c.hall = Some(v),
