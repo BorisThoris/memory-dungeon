@@ -10,10 +10,10 @@ md-core = { path = "../md-core" }
 # No default features: no cpal (the device) and no symphonia (MPL-2.0); the Ogg Vorbis files are decoded by lewton.
 kira = { version = "0.12", default-features = false }
 lewton = "0.10"
+# The cue manifests. The same features as in every crate here, so a -p build and a workspace build agree.
+serde_json = { version = "1", features = ["preserve_order", "float_roundtrip"] }
 
 [dev-dependencies]
-# float_roundtrip: read every double to the nearest f64, as JSON.parse does; the same in every crate, so a -p build and a workspace build agree.
-serde_json = { version = "1", features = ["preserve_order", "float_roundtrip"] }
 flate2 = "1"
 
 [features]
@@ -21,3 +21,11 @@ flate2 = "1"
 device = ["kira/cpal"]
 # Breaks one composer constant by one ulp, for the parity red check (rust/parity/audio.sh).
 break-parity = []
+# Moves the room's feedback by one part in eight million: the exact check of the finished loop must fail (rust/parity/audio.sh).
+break-finish = []
+# Reads a lowpass filter's Q as a plain number instead of decibels: the comparison with Chrome must fail.
+break-synth = []
+# Moves one level of the cues' rotation by one ulp: the record of what each cue decides must no longer match.
+break-cues = []
+# Asks for one mutator more before the music presses: the record of what each screen calls for must no longer match.
+break-layer = []

@@ -209,11 +209,47 @@ until md-platform is wired in.
   place from `src/renderer/assets/audio`) decoded into memory by `preload`, none after. kira runs without default
   features: no cpal unless the `device` feature is on (tests use kira's `MockBackend`, so no device is opened), no
   symphonia (MPL-2.0); Ogg Vorbis is decoded by lewton (MIT/Apache). kira itself pulls in `triple_buffer` (MPL-2.0).
-- Still to do: the note-to-sound renderer (`dailyMusicRender.ts` + `dailyMusicFinish.ts`, Web Audio synthesis; the
-  mixer takes a rendered piece through `add_daily_piece` but nothing renders one in Rust yet, so the recorded loops
-  play), the adaptive layer (`resolveAdaptiveMusicState`, needs the run lifecycle in md-app), the cue logic
-  (`gameSfx.ts`, `uiSfx.ts`, `realmSfx`, combo voicing), the sfx volume settings wiring, the web backend's start-up
-  measurement, and a run of the `device` feature on real hardware (Windows, the tablet).
+- `daily_render.rs` and `finish.rs` (2026-12-23) are `dailyMusicRender.ts` and `dailyMusicFinish.ts`: the piece's notes
+  to a stereo loop, which `add_daily_piece` plays. `webaudio.rs` holds the nodes they are built from (wavetable
+  oscillators, parameter ramps, biquads, the panner, the compressor), written to do what Chrome does. A piece takes
+  0.5 to 1.2 s on one core of the busy VM (`opt-level` 3).
+- **Proof of the renderer.** `rust/parity/render-audio.mts` runs the TS code in headless Chrome on `OfflineAudioContext`
+  (muted, no device) and saves the raw takes and the finished loops. *Identical:* the finish, given Chrome's takes (25
+  WAVs byte for byte; the twelve whole loops also as floats before the WAV). *Compared, not identical:* the synthesis. The
+  limits (`tests/support/mod.rs`) were committed before the first comparison: residual under -40 dB, loudness within
+  0.1 LU, third-octave bands within 0.5 dB (1 dB for quiet ones), 99% of onsets within 2 ms, no step at the seam, length
+  exact. Measured on two days' pieces and 13 single voices: residual -67 dB or lower (whole pieces -79 dB or lower), loudness
+  within 0.0005 LU, bands within 0.002 dB, every onset found. Two red checks (a filter's Q read wrongly, the
+  room's feedback off by 1e-7) fail their tests, and a render late by the compressor's 6 ms or 3% too loud is caught.
+  Six more days (36 pieces, 2026-12-23) were run once and pass, the worst residual -78.8 dB. The way onsets are matched
+  was changed after the first comparison, not its limits: one rise of 76, right on the detector's threshold, was counted
+  in one of two renders that agree to -80 dB. An onset now counts when the other render rises as much (within 0.5 dB)
+  within 2 ms; the render 6 ms late still scores 0%. The reference is Playwright's Chromium 143.
+- `cues/` (2026-12-23) is the sound effects. `Sfx` (`game_sfx.rs`, `ui_sfx.rs`, `combo_voicing.rs`, `musical_scale.rs`)
+  decides what a moment plays on a clock it is told: which recording or tone, pitch, gain, the voice it takes the place
+  of, what is queued. `render.rs` makes a voice sound; `realm_bed.rs` is the realm's noise bed, off as in the TS.
+- **Proof of the effects.** *Identical:* the decisions. 12,000 calls of 23 kinds (real soak turns, turns made at random,
+  every recording in memory, none, and half) are recorded on a stand-in AudioContext, and `Sfx` starts and cuts the same
+  27,000 voices with every ramp's value and time the same double; so does the bed over 2,000 calls. The one number held to
+  1e-12 instead is the gain a stolen realm voice fades from. *Compared:* the sound, with the music's tolerances: 144
+  renders of single cues and 5 beds, residual -59 dB or lower (most synthesised ones under -90 dB), level within 0.004 dB.
+- **Two differences from Chrome, on purpose.** Its decoder keeps the padding at a Vorbis file's end, so 37 of the 58
+  recordings are up to 20 ms longer there and fade that much later; played at the files' own lengths the cues stay within
+  0.03 dB in level and 0.13 dB in any band, but the residual of one fade (the burnout's) is only -31 dB. And a realm
+  voice stolen before Chrome has rendered any of it reports a gain of 1, so it fades from full level: a 15 ms pop when
+  more than 16 start at one moment. Here it fades from the level it has.
+- `adaptive.rs` (2026-12-23) is `resolveAdaptiveMusicState` and `feverDuckEventId`; `game_music` puts them together with
+  the settings and the ducks as `App.tsx` does, into the director's input. *Identical* on 1,322 recorded states: every
+  view with every run status, and every turn of three real runs. It reads the Fever duck off the run's gameplay journal,
+  which md-core does not write yet, so on md-core's own runs that duck stays off.
+- The mixer plays what `Sfx` decides on the cue bus (`Mixer::effect`), each voice made when it starts. The effects' volume
+  (`Mixer::set_effects_volume`) is each cue's own level, not a gain on the bus: the TS drops a cue at next to no volume,
+  or silences the others with it, so the decision has to see the volume. The recordings are brought to 48 kHz when they
+  are loaded.
+- Still to do: calling all this from md-app, making the day's pieces off the game's thread at boot, making the
+  longest synthesised voices ahead or off the thread too (one took 8 to 13 ms on the busy VM, most of a frame), the web backend's
+  start-up measurement, and a run of the `device` feature on real hardware (Windows, the tablet). `webaudio.rs` follows
+  Chromium's code and carries its BSD notice: `scripts/third-party-notices.mjs` must list it before a Rust build ships.
 
 ### 2.6 Saves
 

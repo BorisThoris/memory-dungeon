@@ -11,8 +11,8 @@ The plan is [`docs/rust-rewrite/PLAN.md`](../docs/rust-rewrite/PLAN.md); the lat
 | `md-render/src/rooms/`, `parity/rooms.sh` | The painted rooms: a pure simulation held draw for draw to the TypeScript's, and its painter; `bake-rooms` packs their art. |
 | `md-app/` | The game shell (winit loop, scenes, input) over md-core and md-render, native and web (`md-app/web/build.sh`). |
 | `parity/record.ts` | The TS recorder (soak players and test-hall walks), read-only imports of `src/shared`. |
-| `md-audio/` | The day's music composer (ported, with its own parity test) and the music mixer on kira. |
-| `parity/record-daily-music.ts`, `parity/audio.sh` | The composer's corpus from TS, and md-audio's checks in one command. |
+| `md-audio/` | The day's music, composed and rendered to sound, the sound effects (`cues/`), and the mixer on kira. |
+| `parity/record-daily-music.ts`, `parity/render-audio.mts`, `parity/audio.sh` | The composer's corpus from TS, the TS sound rendered in headless Chrome (no audio device), and md-audio's checks in one command. |
 | `parity/run.sh` | One command: record, replay, and the red check. `--report` writes STATUS.md. |
 | `md-wasm/`, `parity/build-wasm.sh` | md-core for JavaScript: `createRun`, `apply`, `reduceCommand` over JSON strings. |
 | `parity/soak-dual.ts`, `parity/commands-dual.ts` | The soak and the command reducer on both cores live, TypeScript as the oracle. |

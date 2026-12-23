@@ -3,7 +3,7 @@
   "generator": "scripts/ai-repo-model.mjs",
   "repository": {
     "name": "memory-dungeon",
-    "trackedFileCount": 4382,
+    "trackedFileCount": 4404,
     "codeFileCount": 1770,
     "exportedSymbolCount": 5825,
     "contentItemCount": 16,
@@ -2637,8 +2637,8 @@
     {
       "path": "docs/rust-rewrite/PLAN.md",
       "category": "documentation",
-      "bytes": 42498,
-      "sha256": "ce002d3e7d9c179be39e67bc6a4f3b4dfad02e8eec78acb3e63238f518e65a9e"
+      "bytes": 46580,
+      "sha256": "057d0b0f6b394445fadbab43602f3ef63962eebcbf60316a81753d71759f316a"
     },
     {
       "path": "docs/rust-rewrite/STATUS.md",
@@ -5241,8 +5241,8 @@
     {
       "path": "rust/Cargo.toml",
       "category": "configuration",
-      "bytes": 1158,
-      "sha256": "f5777997f6aca34cea9a24e1ae1851b03f17c2c5e77d6cbe8f0d80bc52858bba"
+      "bytes": 1265,
+      "sha256": "db5d342b235b80d15655861ecc1b5a7050ed1266a71b612731a1421f718ce901"
     },
     {
       "path": "rust/md-app/Cargo.toml",
@@ -5331,8 +5331,14 @@
     {
       "path": "rust/md-audio/Cargo.toml",
       "category": "configuration",
-      "bytes": 944,
-      "sha256": "d29d09a7bfe0a4a1773ee9ede5caec9c4172a0ee239f5aec146c149a32dbd944"
+      "bytes": 1435,
+      "sha256": "ac4a1f390e5f6936428a541e2322b64276e9259a188afa95cfd8fa94771f87f3"
+    },
+    {
+      "path": "rust/md-audio/src/adaptive.rs",
+      "category": "other",
+      "bytes": 5349,
+      "sha256": "23cb957ef3635e580fe778f1a540de8f9156ef7a6ad9d53397f768489a58b5a2"
     },
     {
       "path": "rust/md-audio/src/assets.rs",
@@ -5347,10 +5353,64 @@
       "sha256": "e7863599de3026822b1e4ce0c2a69675aaa7ff88667ecc76170842d9bf72dea3"
     },
     {
+      "path": "rust/md-audio/src/cues/combo_voicing.rs",
+      "category": "other",
+      "bytes": 4334,
+      "sha256": "2049135e3fe44b98ddaa1e2687cca8f35b492522946e0e555076ac5a07022a7f"
+    },
+    {
+      "path": "rust/md-audio/src/cues/game_sfx.rs",
+      "category": "other",
+      "bytes": 43123,
+      "sha256": "4804b466b887f4553f06ae6ebfbbeddf1510752fd311f7d62007fca0172e8b61"
+    },
+    {
+      "path": "rust/md-audio/src/cues/manifest.rs",
+      "category": "other",
+      "bytes": 3609,
+      "sha256": "04303d8b0dc82c7e5dc1a4b3c00f2408cb2198ccddafc4feb878aa8e072288bd"
+    },
+    {
+      "path": "rust/md-audio/src/cues/mod.rs",
+      "category": "other",
+      "bytes": 8363,
+      "sha256": "fe4e092ee5fd7eae14b51a7181e7cce43354b606bd9060bbd434026167c10cdf"
+    },
+    {
+      "path": "rust/md-audio/src/cues/musical_scale.rs",
+      "category": "other",
+      "bytes": 1577,
+      "sha256": "fcccc541b3842202ad802a8c5822b9c6b706ecb7aec734957dfe0290b9197d0a"
+    },
+    {
+      "path": "rust/md-audio/src/cues/realm_bed.rs",
+      "category": "other",
+      "bytes": 6395,
+      "sha256": "bba1405d540092746c4beaec041185f2ae7381612decd1f5be8fa270c93d04be"
+    },
+    {
+      "path": "rust/md-audio/src/cues/render.rs",
+      "category": "other",
+      "bytes": 4661,
+      "sha256": "f9d063ddc2c9535cd7f49ab0de4e7e6c80e8a2e9d68c3a9b5fdbc26426794da0"
+    },
+    {
+      "path": "rust/md-audio/src/cues/ui_sfx.rs",
+      "category": "other",
+      "bytes": 2364,
+      "sha256": "0e821f763cd8d4305852783dd87bff1e3a7a2feaa77253d6d6660c3eb3d18d62"
+    },
+    {
+      "path": "rust/md-audio/src/daily_render.rs",
+      "category": "other",
+      "bytes": 12168,
+      "sha256": "981add503194f73bd7bbd60e1d0f65fe07483a3c525fe7c35efe8c669fa89b1a"
+    },
+    {
       "path": "rust/md-audio/src/decode.rs",
       "category": "other",
-      "bytes": 1454,
-      "sha256": "4eb3fbb302a32a5e61a2e88d55cbdb997ed48afa125e231700bb0e61cf852a85"
+      "bytes": 3132,
+      "sha256": "3ac3afe679c23ea9a2d0df76801ec8b6661db0893f90162f5591ec05c5f7b555"
     },
     {
       "path": "rust/md-audio/src/director.rs",
@@ -5359,16 +5419,34 @@
       "sha256": "e30723c0079ac1b0db453374ea1e2ff4fceabd1a9e9b6b73a3939551bbc8554c"
     },
     {
+      "path": "rust/md-audio/src/finish.rs",
+      "category": "other",
+      "bytes": 7616,
+      "sha256": "432b15816af875bc899f5ff717fb12734bf8580a1bd09b1d0b93e044b7840111"
+    },
+    {
       "path": "rust/md-audio/src/lib.rs",
       "category": "other",
-      "bytes": 593,
-      "sha256": "6ddcd00b14b28dcded097147b75ab673bcd8b2687a8a851a919d8b45d9ea4137"
+      "bytes": 1210,
+      "sha256": "0ae172cdd2220ec1784907ca093bb1f58c0a7ad0ce205a40f6ec1c1d292d32f4"
     },
     {
       "path": "rust/md-audio/src/mixer.rs",
       "category": "other",
-      "bytes": 9399,
-      "sha256": "7a8a317859e41165294f861258172d36f28295181cb7f5cad2d68d8ec1e82dd5"
+      "bytes": 12913,
+      "sha256": "8e989041d6b745a21f0b9d4bc0b4e55a3e5a860f709d6049779b239c3400be92"
+    },
+    {
+      "path": "rust/md-audio/src/webaudio.rs",
+      "category": "other",
+      "bytes": 26248,
+      "sha256": "72de708b0ba5fbe623e5b7a89ca4ff8003902686e397cb7bec958fe2aa8247ee"
+    },
+    {
+      "path": "rust/md-audio/tests/adaptive_parity.rs",
+      "category": "other",
+      "bytes": 5224,
+      "sha256": "da8cb9de27fdf92ebd5034c8ab36eb94dd6e22bf0d37f68156ffb0f26c224022"
     },
     {
       "path": "rust/md-audio/tests/composer_parity.rs",
@@ -5377,16 +5455,52 @@
       "sha256": "a4f2882509e29bda0085cafff60ab62ebdea729d4d53264c8fe781366c1e7a23"
     },
     {
+      "path": "rust/md-audio/tests/cue_parity.rs",
+      "category": "other",
+      "bytes": 8559,
+      "sha256": "57fe521d87cf2eb74ce2a555066269e9281854cbec9418b3411408535d8065aa"
+    },
+    {
+      "path": "rust/md-audio/tests/cue_render.rs",
+      "category": "other",
+      "bytes": 8071,
+      "sha256": "30f8de45e84fbde13ae30873b6c36daf27438d45ae83701dd211a1055e84673b"
+    },
+    {
+      "path": "rust/md-audio/tests/daily_render.rs",
+      "category": "other",
+      "bytes": 7745,
+      "sha256": "b4362af8b5cf05e1b2800fd509a379a3fe558e35421f8137aa279f0f19855772"
+    },
+    {
       "path": "rust/md-audio/tests/mixer.rs",
       "category": "other",
-      "bytes": 5558,
-      "sha256": "19024b6475f637d0dda343429b36d89ee54538eb62cad6fc30a7bd13903fa923"
+      "bytes": 8459,
+      "sha256": "d9dfca4a43e72c930b93b98dc3f193b4eb5c68c7528dad9c4f4917c3cb0d10c9"
     },
     {
       "path": "rust/md-audio/tests/music_rules.rs",
       "category": "other",
       "bytes": 11016,
       "sha256": "65f8026dca3461f4537c23420a4dcdee31729e6019313be42d481a56acad6e09"
+    },
+    {
+      "path": "rust/md-audio/tests/support/calls.rs",
+      "category": "other",
+      "bytes": 3245,
+      "sha256": "5582b7a626096e2510840c68e63f05f48301711064affdaf85c6bbce70d8941b"
+    },
+    {
+      "path": "rust/md-audio/tests/support/mod.rs",
+      "category": "other",
+      "bytes": 9457,
+      "sha256": "4b22be58ca0d2c5db38200644e9ad8b178af7607f60c14b78692a8e79760e6de"
+    },
+    {
+      "path": "rust/md-audio/tests/webaudio_probes.rs",
+      "category": "other",
+      "bytes": 7143,
+      "sha256": "28fdf499bb24f49024505b77c43c6c18eb904022558427ddb4dc8ee2091a8521"
     },
     {
       "path": "rust/md-core/Cargo.toml",
@@ -6337,10 +6451,22 @@
       "sha256": "721d87e3e9b727f1ce232dd55aa8b7d60e17ef6e268adb50c7043ae68e5fb972"
     },
     {
+      "path": "rust/parity/audio-cues-page.ts",
+      "category": "other",
+      "bytes": 34795,
+      "sha256": "aeffb52eda699ae493152e422dd3dff609ad43f390c0b35d513f1657ea9106e3"
+    },
+    {
+      "path": "rust/parity/audio-page.ts",
+      "category": "other",
+      "bytes": 14618,
+      "sha256": "03a2ac07c5a1a31322be2ad187f4bf6132f9bd32e22d20e437d25f0093c15513"
+    },
+    {
       "path": "rust/parity/audio.sh",
       "category": "other",
-      "bytes": 1497,
-      "sha256": "3ab0ab31ed32cd2c8fa2100c8c8a83ab070a377000ca5a86f97e1bac2d6c4205"
+      "bytes": 3336,
+      "sha256": "1d51b4aec3a299b54e18ebd76f052e992445ffdd6b1b12d10dab2e66e476ebe8"
     },
     {
       "path": "rust/parity/build-wasm.sh",
@@ -6401,6 +6527,12 @@
       "category": "other",
       "bytes": 4521,
       "sha256": "f913ee9c64184afd7608a265b005414fabb5a90e4f9937a44a2e5e269b90b882"
+    },
+    {
+      "path": "rust/parity/render-audio.mts",
+      "category": "other",
+      "bytes": 6897,
+      "sha256": "e752d40910a5ffd2d6ed54f26a9c2cc2aee7198a00f483a7cd975b67d8d96139"
     },
     {
       "path": "rust/parity/rooms-shots.mjs",
@@ -6465,8 +6597,8 @@
     {
       "path": "rust/README.md",
       "category": "documentation",
-      "bytes": 5498,
-      "sha256": "53317f86f82fd12506f6463a01ca9d5c195fde07ff2376217ca6277c1ca7b40a"
+      "bytes": 5597,
+      "sha256": "80df9879926a6552d326501f6fbd6b28bf735d24358aba6efb268febdbfc90f4"
     },
     {
       "path": "scripts/accessibility-targets.ts",
