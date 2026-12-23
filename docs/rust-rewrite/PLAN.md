@@ -585,6 +585,8 @@ challenges, and Play again from each, equal to the TypeScript start plan's (`rus
 ask for them are not built, and the test pace is still refused.
 
 From 2026-12-23 the owner's order is: write the rest first, then one long testing and fixing pass at the end.
+Desktop comes first: mobile is dropped for now (phone and touch code only has to keep compiling). The look may become
+2.5D where that helps.
 
 ## 6. Risks
 
