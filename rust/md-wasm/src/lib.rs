@@ -89,3 +89,31 @@ pub fn store_offer(run: &str) -> String {
         Err(feature) => json!({ "refused": feature }).to_string(),
     }
 }
+
+/// `applyResolvedRun`: `{"ok": {save, run, unlocked}}`. `moment` is `{nowMs, nowIso, session, assisted}`.
+#[wasm_bindgen(js_name = recordStep)]
+pub fn record_step(save: &str, before: Option<String>, run: &str, moment: &str) -> String {
+    let read = |text: &str| md_platform::js::parse_json_text(text).map_err(|e| error(format!("read ({e})")));
+    let (save, moment) = match (read(save), read(moment)) {
+        (Ok(save), Ok(moment)) => (save, moment),
+        (Err(e), _) | (_, Err(e)) => return e,
+    };
+    let run: RunState = match serde_json::from_str(run) {
+        Ok(run) => run,
+        Err(e) => return error(format!("state.read ({e})")),
+    };
+    let text = |key: &str| moment.get(key).and_then(Value::as_str).unwrap_or_default();
+    let at = md_platform::progress::Moment {
+        now_ms: moment.get("nowMs").and_then(Value::as_f64).unwrap_or(0.0),
+        now_iso: text("nowIso"),
+        session: text("session"),
+        assisted: moment.get("assisted") == Some(&Value::Bool(true)),
+    };
+    match md_platform::progress::record_step(&save, before.as_deref(), &run, &at) {
+        Ok(done) => match serde_json::to_value(&done.run) {
+            Ok(run) => json!({ "ok": { "save": done.save, "run": run, "unlocked": done.unlocked } }).to_string(),
+            Err(e) => error(format!("state.write ({e})")),
+        },
+        Err(feature) => json!({ "refused": feature }).to_string(),
+    }
+}

@@ -3,7 +3,7 @@
   "generator": "scripts/ai-repo-model.mjs",
   "repository": {
     "name": "memory-dungeon",
-    "trackedFileCount": 4404,
+    "trackedFileCount": 4408,
     "codeFileCount": 1770,
     "exportedSymbolCount": 5825,
     "contentItemCount": 16,
@@ -2637,8 +2637,8 @@
     {
       "path": "docs/rust-rewrite/PLAN.md",
       "category": "documentation",
-      "bytes": 46580,
-      "sha256": "057d0b0f6b394445fadbab43602f3ef63962eebcbf60316a81753d71759f316a"
+      "bytes": 46989,
+      "sha256": "b7f9bf94e6ea94abd0797a1f6c8e284e172a644b39f8e1a701a4ab7ee5c0ebfc"
     },
     {
       "path": "docs/rust-rewrite/STATUS.md",
@@ -5235,8 +5235,8 @@
     {
       "path": "rust/Cargo.lock",
       "category": "other",
-      "bytes": 77377,
-      "sha256": "97c9a016bee5624bac1b5dbfa5dda052e22f1df2f2c3c3c2893f28265c1f3a5a"
+      "bytes": 77421,
+      "sha256": "dff5431c2ec48378b33e3bd062c3a28c9c92b674e156b8d91c59c69872d9d569"
     },
     {
       "path": "rust/Cargo.toml",
@@ -5247,8 +5247,8 @@
     {
       "path": "rust/md-app/Cargo.toml",
       "category": "configuration",
-      "bytes": 1407,
-      "sha256": "1f14b17dc34d41de340ce92914468407ee93d26b3a697502b83d7564cac1b78a"
+      "bytes": 1460,
+      "sha256": "236b61dba1ef5ca421f250e071fae3ed7c1393a51f7b1247800be816adec75b3"
     },
     {
       "path": "rust/md-app/rooms-shots.sh",
@@ -5259,8 +5259,8 @@
     {
       "path": "rust/md-app/src/app.rs",
       "category": "other",
-      "bytes": 24222,
-      "sha256": "c5523cf58b8c713a08ebb6a2fe0efe214b0b796b989b328ef926c5c9f28a665a"
+      "bytes": 25240,
+      "sha256": "6f45f109ca300eedb52f2b5b0399b5d3bfab8dc6a4101aa58e3bcb0dd7fa96c6"
     },
     {
       "path": "rust/md-app/src/autoplay.rs",
@@ -5271,14 +5271,20 @@
     {
       "path": "rust/md-app/src/game.rs",
       "category": "other",
-      "bytes": 22939,
-      "sha256": "7d17c6ba030599829c97313a02c5ca63f2e67f65306aeff1ef05270bde5a19f9"
+      "bytes": 24398,
+      "sha256": "2f45397f599038f86de15135a81f4414507ffcd6f0bd2b3cf827fb003fa8502c"
+    },
+    {
+      "path": "rust/md-app/src/keeper.rs",
+      "category": "other",
+      "bytes": 11357,
+      "sha256": "cac2f97b9f5fa0595b341cebf123f80c7d76ef5bd0f897208938fe4ebce7af88"
     },
     {
       "path": "rust/md-app/src/lib.rs",
       "category": "other",
-      "bytes": 899,
-      "sha256": "9ca8af7382a96401da6331a8822f110a732cc09d6ac54126c803ac9720b35d3d"
+      "bytes": 915,
+      "sha256": "d4b6c6edf3649d08d106d0e2cd8049779c463f0e7bcd0d1c6bb7df11e2bd12bd"
     },
     {
       "path": "rust/md-app/src/main.rs",
@@ -5289,8 +5295,8 @@
     {
       "path": "rust/md-app/src/platform.rs",
       "category": "other",
-      "bytes": 6592,
-      "sha256": "29e2a58b6ead8155d9bb7dc735a130539e18b7b31536958ef9ab55538b7b46b5"
+      "bytes": 10893,
+      "sha256": "8c72e5ad2ce99c9690ea85b0e0d0ed056c12b7132de20b50b0af50ba0b357a76"
     },
     {
       "path": "rust/md-app/src/rooms.rs",
@@ -5301,8 +5307,8 @@
     {
       "path": "rust/md-app/src/shell.rs",
       "category": "other",
-      "bytes": 15449,
-      "sha256": "35052830e830b8beaf603aeb89c7fdfdbc941413cead4c3a9ba7c6ecbb662951"
+      "bytes": 19763,
+      "sha256": "e7dc3a6f314d7b8ad44fef3fd62aa1dbcbdd07bba743c3d5914910732d447b28"
     },
     {
       "path": "rust/md-app/web/build.sh",
@@ -5321,6 +5327,12 @@
       "category": "other",
       "bytes": 838,
       "sha256": "84742ccd013de0b310016af779f611070288fe6d789124fd6c5e7ba1c7894e85"
+    },
+    {
+      "path": "rust/md-app/web/persist-check.cjs",
+      "category": "other",
+      "bytes": 3756,
+      "sha256": "aeed4f2dba98cff6ef42d4559ea17378638374c7bb4a504adeda681b73a65536"
     },
     {
       "path": "rust/md-app/xvfb-play.sh",
@@ -6159,8 +6171,8 @@
     {
       "path": "rust/md-platform/Cargo.toml",
       "category": "configuration",
-      "bytes": 671,
-      "sha256": "44f86c7d64ad60bab846e9b1f270b34580044ff4d8f8ee3f409f86b4a99b8d3a"
+      "bytes": 705,
+      "sha256": "161b40a2c2735a2a5db705533a86cf7771245c06331a52725b723d3224f438cc"
     },
     {
       "path": "rust/md-platform/src/bin/save-parity.rs",
@@ -6195,8 +6207,8 @@
     {
       "path": "rust/md-platform/src/lib.rs",
       "category": "other",
-      "bytes": 1257,
-      "sha256": "c0d3bab199194e403fd31396f7bee757ff381301f6d95d1364f5913b717de293"
+      "bytes": 1360,
+      "sha256": "e3751815781184d3867799101be7f6ccd8a1bfbe2680a7a5997970babdbfa78e"
     },
     {
       "path": "rust/md-platform/src/machine_local.rs",
@@ -6221,6 +6233,12 @@
       "category": "other",
       "bytes": 17801,
       "sha256": "492b52b618d9f46040a7a5962cff509c1bf02bf1ae4b5b0910e29bf4d1a44c86"
+    },
+    {
+      "path": "rust/md-platform/src/progress.rs",
+      "category": "other",
+      "bytes": 33996,
+      "sha256": "bd6ff19689b7c5921f879b01be0e4521a131793b118f416a0acc279c41ff3e23"
     },
     {
       "path": "rust/md-render/Cargo.toml",
@@ -6387,14 +6405,14 @@
     {
       "path": "rust/md-ui/src/screens/menu.rs",
       "category": "other",
-      "bytes": 5504,
-      "sha256": "0d211f489ce051145dc2bd2a9ccfc013304e2177ed0aa15844e0d3ccd2f1a31b"
+      "bytes": 6089,
+      "sha256": "6425b2901333460e100d4945140240f070237c8981eacfd84c92e9c2bc8f62d5"
     },
     {
       "path": "rust/md-ui/src/screens/mod.rs",
       "category": "other",
-      "bytes": 1094,
-      "sha256": "1e08ba0e83f6b45812b7a84a1b885382532277c11f88968aefef94edcc6851e6"
+      "bytes": 1209,
+      "sha256": "1b1c578b8c06faefd4ab4822797e1509431e4be5a7eaabba9c8e865a90ca69d4"
     },
     {
       "path": "rust/md-ui/src/screens/results.rs",
@@ -6405,8 +6423,8 @@
     {
       "path": "rust/md-ui/src/screens/run.rs",
       "category": "other",
-      "bytes": 19139,
-      "sha256": "bf138503b6eaeadc0b879f99021acb1a17a495ebacb4a7cda3d5d3c14b89266e"
+      "bytes": 19186,
+      "sha256": "312082ac597eafcedb93188badc5361b003221963091a847922c556b27585de0"
     },
     {
       "path": "rust/md-ui/src/screens/settings.rs",
@@ -6441,14 +6459,14 @@
     {
       "path": "rust/md-wasm/Cargo.toml",
       "category": "configuration",
-      "bytes": 555,
-      "sha256": "fbddb9dbbf795c909c36548394e6de2ce324c810fe93aacca6a0ea603cf751ab"
+      "bytes": 597,
+      "sha256": "4e204c5becb1d9480511b3ef1aa430eb7a2c202b51edd7d93fd03e804c185bde"
     },
     {
       "path": "rust/md-wasm/src/lib.rs",
       "category": "other",
-      "bytes": 3798,
-      "sha256": "721d87e3e9b727f1ce232dd55aa8b7d60e17ef6e268adb50c7043ae68e5fb972"
+      "bytes": 5216,
+      "sha256": "129619fa4dea7b9f12bb3de66c9c8d335ddfd9f96938dc384406e7375dd170ba"
     },
     {
       "path": "rust/parity/audio-cues-page.ts",
@@ -6489,8 +6507,8 @@
     {
       "path": "rust/parity/gate.sh",
       "category": "other",
-      "bytes": 2191,
-      "sha256": "2867916020f748b630877993f1759d0e8c04061ba09b3e85ec988a8d6432eaee"
+      "bytes": 2771,
+      "sha256": "f9d2d3b328ce9a3b5d6b91999f06626a3b5e9a0ff23807087e6c648f5780080f"
     },
     {
       "path": "rust/parity/gen-stop-shelf.mts",
@@ -6503,6 +6521,12 @@
       "category": "other",
       "bytes": 1684,
       "sha256": "ddf2d0c9e5cdf2556ea1416ddf209da77b960214f8275399649d03712e5159be"
+    },
+    {
+      "path": "rust/parity/progress-dual.mts",
+      "category": "other",
+      "bytes": 9066,
+      "sha256": "0842f1f3491ff67efaa1859b703ce59ae02f43adffecdd410a861394c187dac6"
     },
     {
       "path": "rust/parity/record-daily-music.ts",

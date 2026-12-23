@@ -334,13 +334,13 @@ fn dock(ui: &mut Ui<Press>, tr: &Tr, hud: &Hud, live: &Live) {
 
 pub fn draw_pause(ui: &mut Ui<Press>, tr: &Tr, hud: &Hud) {
     sheet::dim(ui, 190);
-    let r = sheet::panel(ui, 360.0, 330.0).inset(24.0);
+    let r = sheet::panel(ui, 360.0, 346.0).inset(24.0);
     ui.text(r.cx(), r.y + 30.0, style(Face::Title, 34.0, ink()), Align::Center, tr.t("Paused"));
     ui.text(r.cx(), r.y + 56.0, style(Face::BodyItalic, 15.0, muted()), Align::Center, &tr.f("Floor {0}", &[&hud.floor.to_string()]));
     let mut y = r.y + 80.0;
-    for (name, press) in [(tr.t("Resume"), Press::Resume), (tr.t("Settings"), Press::Settings), (tr.t("Abandon run"), Press::Abandon)] {
-        ui.button(Rect::new(r.x, y, r.w, 48.0), name, Some(press));
-        y += 60.0;
+    for (name, press) in [(tr.t("Resume"), Press::Resume), (tr.t("Settings"), Press::Settings), (tr.t("Save and leave"), Press::SaveAndLeave), (tr.t("Abandon run"), Press::Abandon)] {
+        ui.button(Rect::new(r.x, y, r.w, 46.0), name, Some(press));
+        y += 56.0;
     }
 }
 

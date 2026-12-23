@@ -995,6 +995,7 @@ version = "0.1.0"
 dependencies = [
  "js-sys",
  "md-core",
+ "md-platform",
  "md-render",
  "md-ui",
  "pollster",
@@ -1040,6 +1041,7 @@ name = "md-platform"
 version = "0.1.0"
 dependencies = [
  "indexmap",
+ "md-core",
  "serde",
  "serde_json",
 ]
@@ -1076,6 +1078,7 @@ name = "md-wasm"
 version = "0.1.0"
 dependencies = [
  "md-core",
+ "md-platform",
  "serde_json",
  "wasm-bindgen",
 ]

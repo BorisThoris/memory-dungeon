@@ -34,6 +34,10 @@ pub enum Tool {
 #[derive(Clone, Debug, PartialEq)]
 pub enum Press {
     Play,
+    /// Goes on with the run put down.
+    Continue,
+    /// Leaves the run waiting on the menu.
+    SaveAndLeave,
     Settings,
     Back,
     Pause,

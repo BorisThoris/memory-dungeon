@@ -516,10 +516,16 @@ save round-trips through the typed `SaveData` to the same text. `normalizeUnknow
 `overlayMachineLocalSettings` 272/272, `Date.parse` 131/131, the id lists equal, the red check goes red.
 
 Phase 5 still lacks: Steamworks through `steamworks-rs` (achievements, leaderboards, rich presence, overlay, app id;
-section 2.7), the wasm `localStorage` binding for `WebSaveStore`, the suspended run (`suspendedRun.ts`, the
-renderer's local storage, which does not travel by Steam Cloud), the save-file guard that notices the file
+section 2.7), the save-file guard that notices the file
 changing under a running game (`save-file-guard.ts`), the CSP change for wasm (section 2.8), and the packaged smoke
 test and a Steam beta-branch round trip of achievements and cloud (the phase's exit criteria).
+
+Connected to the app (2026-12-23, `md-platform/src/progress.rs`, `md-app/src/keeper.rs`): the profile loads and is
+stored natively and in `localStorage`, a run put down waits on the menu under Continue, and what a run writes into the
+profile matches `applyResolvedRun` step for step (`rust/parity/progress-dual.mts`). `web/persist-check.cjs` reloads the
+web build mid-run. Counted daily and weekly attempts are refused, since the app cannot start one yet.
+
+From 2026-12-23 the owner's order is: write the rest first, then one long testing and fixing pass at the end.
 
 ## 6. Risks
 

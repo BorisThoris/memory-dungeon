@@ -5,6 +5,7 @@ use crate::autoplay::{Autoplay, Mode};
 use crate::game::{new_run, with_bench_board, Game};
 use crate::shell::{Key, Shell};
 use crate::platform::{self, log, now_ms, Config, Pending};
+use crate::keeper::Keeper;
 use crate::rooms::RoomHost;
 use md_render::renderer::is_software_adapter;
 use md_render::{atlas, hud, srgb, CardInstance, Renderer, UiInstance};
@@ -233,11 +234,16 @@ impl App {
                 renderer.set_atlas(&gpu.device, &gpu.queue, &cards);
                 renderer.set_ui_art(&gpu.device, &gpu.queue, &art);
                 log(&format!("LOADING art and fonts decoded in {:.1} ms, mips built and uploaded in {:.1} ms", decoded - t, now_ms() - decoded));
-                let mut shell = Shell::new(fonts, self.cfg.seed);
-                shell.set_language(&self.cfg.language);
+                // The test player, the bench and the room viewer leave the player's own profile alone.
+                let testing = self.cfg.autoplay.is_some() || self.cfg.bench_pairs.is_some() || self.rooms.is_viewer();
+                let keeper = if testing { Keeper::in_memory() } else { Keeper::open(self.cfg.save_dir.as_deref()) };
+                let language = Some(self.cfg.language.clone()).filter(|id| !id.is_empty()).or_else(|| keeper.language());
+                let seed = self.cfg.seed.or(testing.then_some(1.0));
+                let mut shell = Shell::new(fonts, keeper, seed);
+                shell.set_language(language.as_deref().unwrap_or("en"));
                 // The bench and the room viewer open on a run, not on the menu.
                 if self.cfg.bench_pairs.is_some() || self.rooms.is_viewer() {
-                    match new_run(self.cfg.seed) {
+                    match new_run(seed.unwrap_or(1.0)) {
                         Ok(run) => shell.play(Game::new(match self.cfg.bench_pairs {
                             Some(pairs) => with_bench_board(run, pairs),
                             None => run,
@@ -356,6 +362,15 @@ impl App {
         self.check_done(now);
     }
 
+    /// The player has turned away: the run waits and is kept. The test player never turns away.
+    fn put_down(&mut self) {
+        if self.autoplay.is_none() {
+            if let Some(shell) = self.shell.as_mut() {
+                shell.put_down();
+            }
+        }
+    }
+
     fn report_bench(&mut self) {
         self.bench_reported = true;
         let (Some(game), Some(gpu)) = (self.shell.as_ref().and_then(|s| s.game.as_ref()), self.gpu.as_ref()) else { return };
@@ -456,7 +471,11 @@ impl ApplicationHandler for App {
 
     fn window_event(&mut self, event_loop: &ActiveEventLoop, _: WindowId, event: WindowEvent) {
         match event {
-            WindowEvent::CloseRequested => event_loop.exit(),
+            WindowEvent::CloseRequested => {
+                self.put_down();
+                event_loop.exit();
+            }
+            WindowEvent::Focused(false) | WindowEvent::Occluded(true) => self.put_down(),
             WindowEvent::Resized(size) => {
                 if let Some(gpu) = self.gpu.as_mut() {
                     if size.width > 0 && size.height > 0 {

@@ -6,6 +6,7 @@
 //!   from `false` and from `null`.
 //! - [`platform`]: the storage trait, the native file (where Electron keeps it, so Steam Auto-Cloud's rows still
 //!   match) and the web stub (the same `localStorage` keys).
+//! - [`progress`]: what a run writes into the profile as it plays and when it ends.
 //! - [`js`], [`js_date`]: the JS semantics the port needs (numbers, UTF-16 strings, `JSON.stringify`, V8's
 //!   `Date.parse`).
 //!
@@ -19,6 +20,7 @@ pub mod machine_local;
 pub mod model;
 pub mod normalize;
 pub mod platform;
+pub mod progress;
 
 pub use model::SaveData;
 pub use normalize::{

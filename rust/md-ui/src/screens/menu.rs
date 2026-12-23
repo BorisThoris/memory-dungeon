@@ -11,6 +11,8 @@ pub struct Menu {
     pub best_score: f64,
     /// The last run's deepest floor.
     pub last_floor: Option<u32>,
+    /// A run put down mid-way: its floor and score.
+    pub waiting: Option<(u32, f64)>,
     /// Only a desktop build can close itself.
     pub can_quit: bool,
 }
@@ -42,7 +44,16 @@ pub fn draw(ui: &mut Ui<Press>, tr: &Tr, menu: &Menu) {
     ui.fill(Rect::new(0.0, 0.0, ui.w, ui.h), [r, g, b, if ui.narrow() { 170 } else { 95 }]);
 
     let play_note = menu.last_floor.map_or_else(|| tr.t("Begin the descent").to_string(), |floor| tr.f("Floor {0} last time", &[&floor.to_string()]));
-    let mut entries = vec![(tr.t("Settings"), tr.t("Sound, motion, display"), Press::Settings)];
+    // A run put down is the first thing on the page; a new one beside it replaces it.
+    let (first, first_note, first_press) = match menu.waiting {
+        Some((floor, score)) => (tr.t("Continue"), tr.f("{0}Floor {1} · {2} score", &["", &floor.to_string(), &tr.number(score)]), Press::Continue),
+        None => (tr.t("Play"), play_note, Press::Play),
+    };
+    let mut entries = Vec::new();
+    if menu.waiting.is_some() {
+        entries.push((tr.t("New run"), tr.t("Begin the descent"), Press::Play));
+    }
+    entries.push((tr.t("Settings"), tr.t("Sound, motion, display"), Press::Settings));
     if menu.can_quit {
         entries.push((tr.t("Exit Game"), tr.t("Close the book"), Press::Quit));
     }
@@ -53,12 +64,12 @@ pub fn draw(ui: &mut Ui<Press>, tr: &Tr, menu: &Menu) {
         let below = title(ui, tr, ui.w / 2.0, (ui.h * 0.09).max(20.0), w, (ui.w * 0.115).clamp(34.0, 64.0));
         let mut y = (below + 24.0).max(ui.h * 0.52);
         let play = Rect::new(x, y, w, 88.0);
-        let lit = ui.press(play, Press::Play);
+        let lit = ui.press(play, first_press);
         ui.round(play, 6.0, srgb(56, 42, 24, if lit { 235 } else { 150 }));
         ui.stroke(play, 6.0, 1.0, gold());
         ui.text(x + 18.0, play.cy() + 8.0, style(Face::Title, 20.0, gold()), Align::Left, NUMERALS[0]);
-        ui.text(x + 62.0, play.cy() + 13.0, style(Face::Title, 40.0, gold()), Align::Left, tr.t("Play"));
-        ui.text(play.right() - 16.0, play.cy() + 8.0, style(Face::BodyItalic, 15.0, ink()), Align::Right, &play_note);
+        ui.text(x + 62.0, play.cy() + 13.0, style(Face::Title, 40.0, gold()), Align::Left, first);
+        ui.text(play.right() - 16.0, play.cy() + 8.0, style(Face::BodyItalic, 15.0, ink()), Align::Right, &first_note);
         y = play.bottom() + 10.0;
         for (i, (name, _, press)) in entries.into_iter().enumerate() {
             let r = Rect::new(x, y, w, 52.0);
@@ -80,7 +91,7 @@ pub fn draw(ui: &mut Ui<Press>, tr: &Tr, menu: &Menu) {
         ui.text(x, y, style(Face::Body, 13.0, muted()).spaced(0.22), Align::Left, &tr.t("Contents").to_uppercase());
         y += 14.0;
         ui.rule(x, y, w, line());
-        let rows = std::iter::once((tr.t("Play"), play_note.as_str(), Press::Play)).chain(entries);
+        let rows = std::iter::once((first, first_note.as_str(), first_press)).chain(entries);
         for (i, (name, note, press)) in rows.enumerate() {
             let h = if i == 0 { 78.0 } else { 52.0 };
             let r = Rect::new(x, y, w, h);

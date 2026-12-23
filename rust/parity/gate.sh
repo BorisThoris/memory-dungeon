@@ -3,7 +3,8 @@
 #   1. md-core's own tests,
 #   2. the recorded corpus and its red check (run.sh),
 #   3. the soak on both cores live, a few seeds (soak-dual.ts),
-#   4. the command reducer on both cores: the test hall and a few soak runs (commands-dual.ts), and its red check.
+#   4. the command reducer on both cores: the test hall and a few soak runs (commands-dual.ts), and its red check,
+#   5. what a run writes into the profile (progress-dual.mts), and its red check.
 # Options: --no-record (reuse the corpus). Env: JOBS (cargo -j, default 2), LIVE_SEEDS (default 1-1), LIVE_FLOORS (8).
 # md-platform (save-run.sh) and md-audio (audio.sh) have their own.
 set -euo pipefail
@@ -24,4 +25,9 @@ CARGO_TARGET_DIR=target/wasm-red nice cargo build -q --release -j "$JOBS" -p md-
 wasm-bindgen --target nodejs --out-dir target/wasm-red/pkg target/wasm-red/wasm32-unknown-unknown/release/md_wasm.wasm
 nice $TSX parity/commands-dual.ts --pkg="$PWD/target/wasm-red/pkg" --hall-only --shard=0/20 --partial > target/commands-red.json || true
 node -e "const r=require('./target/commands-red.json'); if (!(r.differed > 0)) { console.error('the command harness did not go red', r.commands); process.exit(1); } console.log('red check: broken constant ->', r.differed, 'commands differ')"
+echo "== the profile, live"
+nice $TSX parity/progress-dual.mts --seeds="$SEEDS_LIVE" --floors="${LIVE_FLOORS_PROFILE:-1000}" > target/progress-dual.json
+node -p "const r=require('./target/progress-dual.json'); r.matched+' steps and '+r.ends+' run ends recorded alike'"
+nice $TSX parity/progress-dual.mts --seeds=1-1 --floors=2 --players=careful --red > target/progress-red.json
+node -p "const r=require('./target/progress-red.json'); 'red check: one number changed -> '+r.differed+' steps differ'"
 echo "gate: green"

@@ -60,6 +60,10 @@ pub struct Game {
     pub matches_total: u32,
     pub best_chain: u32,
     pub reduce_motion: bool,
+    /// Resolved steps the profile has not recorded yet: the status before, and the run after (`keeper.rs`).
+    pub steps: Vec<(String, RunState)>,
+    /// The pairs matched in the last run, which pay a bonus.
+    pub encore: Vec<String>,
     strip: Vec<u32>,
     memorize_ms: f64,
     memorize_window_ms: f64,
@@ -105,6 +109,8 @@ impl Game {
             matches_total: 0,
             best_chain: 0,
             reduce_motion: false,
+            steps: Vec::new(),
+            encore: Vec::new(),
             strip: atlas::weighted_panel_strip(),
             memorize_ms: 0.0,
             memorize_window_ms: 0.0,
@@ -175,6 +181,10 @@ impl Game {
     fn replace(&mut self, next: RunState) {
         let before = std::mem::replace(&mut self.run, next);
         self.sync(Some(&before));
+        // A flip alone earns nothing; what it opened is recorded with the turn.
+        if !(before.status == "playing" && matches!(self.run.status.as_str(), "playing" | "resolving") && before.stats == self.run.stats) {
+            self.steps.push((before.status.clone(), self.run.clone()));
+        }
         let stat = |run: &RunState, key: &str| md_core::common::stat(run, key);
         let matched = stat(&self.run, "matchesFound") - stat(&before, "matchesFound");
         let missed = stat(&self.run, "mismatches") - stat(&before, "mismatches");
@@ -315,9 +325,25 @@ impl Game {
 
     fn resolve(&mut self) {
         // A turn the reducer will not take would be asked again every frame.
-        if !self.command("board.turn_resolve", json!({})) {
+        if !self.command("board.turn_resolve", json!({ "encorePairKeys": self.encore })) {
             self.resolve_ms = None;
         }
+    }
+
+    /// The player ends the run (`endRun`): it is over, and quit rather than lost.
+    pub fn give_up(&mut self) {
+        let mut run = self.run.clone();
+        run.status = "gameOver".into();
+        run.set("runEndReason", "quit".into());
+        self.replace(run);
+    }
+
+    /// The run as it is kept: paused, with the time its clocks have left. Between floors it is kept as it stands.
+    pub fn paused(&self) -> RunState {
+        let Some(mut run) = md_core::run_timer_rules::pause_run(&self.run) else { return self.run.clone() };
+        run.timer_state.memorize_remaining_ms = (self.run.status == "memorize").then_some(self.memorize_ms.max(0.0).round());
+        run.timer_state.resolve_remaining_ms = self.resolve_ms.filter(|_| self.run.status == "resolving").map(|ms| ms.max(0.0).round());
+        run
     }
 
     /// The cleared board has been looked at.

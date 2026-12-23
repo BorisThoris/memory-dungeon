@@ -1,6 +1,7 @@
 //! What is on screen: the menu, a run, and the sheet over it. It draws them with md-ui, and plays what is pressed.
 
-use crate::game::{new_run, Game};
+use crate::game::Game;
+use crate::keeper::Keeper;
 use crate::platform::{self, Pending};
 use md_core::store_offer_rules::{relic_title, stop_reroll_price, store_offer};
 use md_core::Action;
@@ -8,6 +9,7 @@ use md_render::UiInstance;
 use md_ui::screens::{menu, results, run, settings, store, Press};
 use md_ui::ui::{step_focus, Hit, Rect};
 use md_ui::{Fonts, Tr, Ui};
+use serde_json::Value;
 
 /// Two taps this close together start a floor early.
 const DOUBLE_TAP_MS: f64 = 420.0;
@@ -22,6 +24,21 @@ pub enum Sheet {
     Clear,
     Store,
     Results,
+}
+
+/// A run with what the profile brings to it (`createRunStartPlan`): the runs finished, the ban list and the settings a run
+/// is played with. The gentler first floor of a very first run (`onboardingSafeFirstFloor`) is not in md-core yet.
+fn new_run_for(seed: f64, save: &Value) -> Result<md_core::RunState, String> {
+    let options = md_core::CreateRunOptions {
+        run_seed: seed,
+        game_mode: Some("endless".into()),
+        best_score: save["bestScore"].as_f64().unwrap_or(0.0),
+        runs_finished: save["playerStats"]["runsFinished"].as_f64().unwrap_or(0.0),
+        relic_bans: md_core::state::string_array(save.get("relicBans")),
+        ..Default::default()
+    };
+    let run = md_core::create_run(&options).map_err(|md_core::Refusal::Unsupported(f)| f)?;
+    Ok(md_platform::progress::apply_run_settings(&run, &save["settings"]))
 }
 
 /// What a press lands on: a button, or a card of the board.
@@ -42,13 +59,18 @@ pub struct Shell {
     pub fonts: Fonts,
     pub game: Option<Game>,
     pub sheet: Sheet,
+    pub keeper: Keeper,
+    /// The last floor and the kept run the menu speaks of, read when the menu opens.
+    waiting: Option<crate::keeper::Waiting>,
+    /// The status and floor the run was last kept at.
+    kept_at: (String, u32),
     tr: Tr,
     /// A catalog on its way, and the language it is for.
     loading: Option<(&'static str, Pending<Vec<u8>>)>,
     /// Where Settings goes back to.
     behind: Sheet,
-    reduce_motion: bool,
-    seed: f64,
+    /// Set for a repeatable run; otherwise every run draws its own.
+    seed: Option<f64>,
     hits: Vec<Hit<Target>>,
     focus: Option<usize>,
     pointer: Option<(f32, f32)>,
@@ -59,20 +81,21 @@ pub struct Shell {
     drag: Option<((f32, f32), (f32, f32), bool)>,
     last_study_tap: f64,
     abandoned: bool,
-    best_score: f64,
-    last_floor: Option<u32>,
 }
 
 impl Shell {
-    pub fn new(fonts: Fonts, seed: f64) -> Self {
+    pub fn new(fonts: Fonts, keeper: Keeper, seed: Option<f64>) -> Self {
+        let waiting = keeper.waiting();
         Shell {
+            waiting,
+            keeper,
+            kept_at: Default::default(),
             fonts,
             game: None,
             sheet: Sheet::None,
             tr: Tr::english(),
             loading: None,
             behind: Sheet::None,
-            reduce_motion: false,
             seed,
             hits: Vec::new(),
             focus: None,
@@ -83,8 +106,6 @@ impl Shell {
             drag: None,
             last_study_tap: f64::MIN,
             abandoned: false,
-            best_score: 0.0,
-            last_floor: None,
         }
     }
 
@@ -101,15 +122,70 @@ impl Shell {
     }
 
     fn start_run(&mut self) {
-        match new_run(self.seed) {
+        let from_results = self.sheet == Sheet::Results;
+        let seed = self.seed.unwrap_or_else(platform::random_seed);
+        self.seed = self.seed.map(|seed| seed + 1.0);
+        match new_run_for(seed, &self.keeper.save) {
             Ok(run) => {
-                self.seed += 1.0;
-                let mut game = Game::new(run);
-                game.reduce_motion = self.reduce_motion;
-                self.play(game);
+                self.keeper.run_started(from_results);
+                self.seat(run);
             }
             Err(feature) => platform::log(&format!("md-core refused the run: {feature}")),
         }
+    }
+
+    /// Puts a run on the board, played with the profile's settings.
+    fn seat(&mut self, run: md_core::RunState) {
+        let mut game = Game::new(run);
+        game.reduce_motion = self.keeper.setting("reduceMotion") == &Value::Bool(true);
+        game.encore = md_core::state::string_array(self.keeper.save["playerStats"].get("encorePairKeysLastRun"));
+        self.kept_at = Default::default();
+        self.play(game);
+    }
+
+    /// The kept run, waiting behind the pause sheet; its clocks go on with the time they had left.
+    fn continue_run(&mut self) {
+        let Some(run) = self.keeper.pick_up() else {
+            self.waiting = None;
+            return;
+        };
+        let paused = run.status == "paused";
+        platform::log(&format!("RUN continued seed={} score={}", run.run_seed, md_core::common::stat(&run, "totalScore")));
+        self.seat(md_core::run_timer_rules::resume_run(&run).unwrap_or(run));
+        if paused {
+            self.open(Sheet::Pause);
+        }
+    }
+
+    /// Records what the run did since the last frame, and keeps it where it can be put down.
+    fn keep(&mut self) {
+        let Some(game) = self.game.as_mut() else { return };
+        for (before, run) in std::mem::take(&mut game.steps) {
+            if let Some(ended) = self.keeper.record(&before, &run) {
+                game.run = ended;
+                self.keeper.forget_run();
+            }
+        }
+        let at = (if game.status() == "levelComplete" { "cleared" } else { "" }.to_string(), game.hud.floor);
+        if game.status() != "gameOver" && at != self.kept_at {
+            self.kept_at = at;
+            self.keeper.put_down(&game.paused());
+        }
+    }
+
+    /// The window is hidden, closed or behind another: the run waits, and is kept as it stands.
+    pub fn put_down(&mut self) {
+        let Some(game) = self.game.as_ref().filter(|g| g.status() != "gameOver" && !self.abandoned) else { return };
+        self.keeper.put_down(&game.paused());
+        if self.sheet == Sheet::None && game.status() != "levelComplete" {
+            self.open(Sheet::Pause);
+        }
+    }
+
+    fn to_menu(&mut self) {
+        self.game = None;
+        self.waiting = self.keeper.waiting();
+        self.open(Sheet::None);
     }
 
     pub fn set_language(&mut self, id: &str) {
@@ -135,11 +211,11 @@ impl Shell {
     /// Advances the run and opens the sheet its state asks for. `held` freezes the clocks for a screenshot.
     pub fn update(&mut self, dt: f64, held: bool) {
         self.take_catalog();
+        self.keeper.watch();
         let Some(game) = self.game.as_mut() else { return };
         game.update(dt, self.sheet == Sheet::None && !held);
-        if self.sheet != Sheet::None {
-            return;
-        }
+        self.keep();
+        let Some(game) = self.game.as_ref().filter(|_| self.sheet == Sheet::None) else { return };
         if game.clear_seen() {
             let stop = md_core::run_store_rules::is_store_stop_floor(game.hud.floor as f64) && game.run.get("storeStock").is_some_and(|s| s.is_array());
             self.open(if stop { Sheet::Store } else { Sheet::Clear });
@@ -149,10 +225,6 @@ impl Shell {
     }
 
     fn end_run(&mut self) {
-        if let Some(game) = &self.game {
-            self.best_score = self.best_score.max(game.hud.score);
-            self.last_floor = Some(game.hud.floor);
-        }
         self.open(Sheet::Results);
     }
 
@@ -165,7 +237,14 @@ impl Shell {
         let mut cards: Vec<Hit<Target>> = Vec::new();
         match self.game.as_mut() {
             None => {
-                let page = menu::Menu { level: 1, best_score: self.best_score, last_floor: self.last_floor, can_quit };
+                let save = &self.keeper.save;
+                let page = menu::Menu {
+                    level: 1,
+                    best_score: save["bestScore"].as_f64().unwrap_or(0.0),
+                    last_floor: save["lastRunSummary"]["highestLevel"].as_f64().map(|floor| floor as u32),
+                    waiting: self.waiting.map(|run| (run.floor, run.score)),
+                    can_quit,
+                };
                 ui.focus = self.focus.filter(|_| self.sheet == Sheet::None);
                 menu::draw(&mut ui, tr, &page);
             }
@@ -208,7 +287,7 @@ impl Shell {
             ui.focus = self.focus;
         }
         match (self.sheet, self.game.as_ref()) {
-            (Sheet::Settings, _) => settings::draw(&mut ui, tr, &settings::Settings { reduce_motion: self.reduce_motion }),
+            (Sheet::Settings, _) => settings::draw(&mut ui, tr, &settings::Settings { reduce_motion: self.keeper.setting("reduceMotion") == &Value::Bool(true) }),
             (Sheet::Pause, Some(game)) => run::draw_pause(&mut ui, tr, &game.hud),
             (Sheet::Clear, Some(game)) => run::draw_clear(&mut ui, tr, &game.hud),
             (Sheet::Results, Some(game)) => {
@@ -267,10 +346,12 @@ impl Shell {
     pub fn press(&mut self, press: Press) {
         match press {
             Press::Play | Press::PlayAgain => self.start_run(),
-            Press::MainMenu => {
-                self.game = None;
-                self.open(Sheet::None);
+            Press::Continue => self.continue_run(),
+            Press::SaveAndLeave => {
+                self.put_down();
+                self.to_menu();
             }
+            Press::MainMenu => self.to_menu(),
             Press::Settings => {
                 self.behind = self.sheet;
                 self.open(Sheet::Settings);
@@ -280,12 +361,19 @@ impl Shell {
             Press::Resume => self.open(Sheet::None),
             Press::Abandon => {
                 self.abandoned = true;
+                if let Some(game) = self.game.as_mut() {
+                    game.give_up();
+                }
+                self.keep();
                 self.end_run();
             }
             Press::Quit => platform::exit(0),
-            Press::Language(id) => self.set_language(id),
+            Press::Language(id) => {
+                self.set_language(id);
+                self.keeper.set_language(id);
+            }
             Press::ReduceMotion(on) => {
-                self.reduce_motion = on;
+                self.keeper.set_setting("reduceMotion", on.into());
                 if let Some(game) = self.game.as_mut() {
                     game.reduce_motion = on;
                 }
@@ -366,16 +454,16 @@ impl Shell {
     pub fn key(&mut self, key: Key) {
         match key {
             Key::Move(dx, dy) => {
-                self.focus = step_focus(&self.hits, self.focus, dx, dy);
-                // The sheet's own ground is in the list but is no button.
-                if self.focus.is_some_and(|f| self.hits[f].press == Target::Button(Press::Nothing)) {
-                    self.focus = (0..self.hits.len()).find(|&i| self.hits[i].press != Target::Button(Press::Nothing));
-                }
+                // A sheet's own ground takes presses but is no button: the focus passes over it.
+                let buttons: Vec<usize> = (0..self.hits.len()).filter(|&i| self.hits[i].press != Target::Button(Press::Nothing)).collect();
+                let hits: Vec<_> = buttons.iter().map(|&i| self.hits[i].clone()).collect();
+                let from = self.focus.and_then(|f| buttons.iter().position(|&i| i == f));
+                self.focus = step_focus(&hits, from, dx, dy).map(|i| buttons[i]);
             }
             Key::Enter => match self.focus.and_then(|f| self.hits.get(f)).map(|h| h.press.clone()) {
                 Some(target) => self.press_target(Some(target)),
                 None if self.sheet == Sheet::None => match self.game.as_mut() {
-                    None => self.press(Press::Play),
+                    None => self.press(if self.waiting.is_some() { Press::Continue } else { Press::Play }),
                     Some(game) if game.status() == "memorize" => game.start_early(),
                     Some(_) => {}
                 },

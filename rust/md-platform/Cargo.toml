@@ -6,6 +6,7 @@ publish = false
 description = "Memory Dungeon's saves and settings: the TS save format with serde, its normalizer, and the platform storage."
 
 [dependencies]
+md-core = { path = "../md-core" }
 serde = { version = "1", features = ["derive"] }
 # float_roundtrip: parse every double to the nearest f64, as JSON.parse does (the default parser can be one ulp off).
 serde_json = { version = "1", features = ["preserve_order", "float_roundtrip"] }
