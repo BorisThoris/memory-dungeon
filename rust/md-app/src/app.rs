@@ -20,6 +20,9 @@ use winit::window::{Window, WindowId};
 const FRAME_MS: f64 = 1000.0 / 60.0;
 /// The bench skips its first frames (the board dealing, caches warming).
 const BENCH_WARM_MS: f64 = 1500.0;
+/// How long a frame may decode rooms: behind the menu, which has to answer meanwhile, and while a run waits for them.
+const ROOMS_BEHIND_MS: f64 = 8.0;
+const ROOMS_WAITED_MS: f64 = 100.0;
 
 pub struct Gpu {
     surface: wgpu::Surface<'static>,
@@ -215,13 +218,13 @@ impl App {
             }
             Loading::Decode([cards, art, fonts]) => {
                 let gpu = self.gpu.as_ref().unwrap();
-                match self.rooms.load(&gpu.device, &gpu.queue, (gpu.config.width, gpu.config.height)) {
-                    Ok(true) => {}
-                    Ok(false) => {
-                        self.loading = Some(Loading::Decode([cards, art, fonts]));
-                        return;
+                // The bench and the room viewer open on a run, so they wait for the rooms here; the menu does not.
+                if (self.cfg.bench_pairs.is_some() || self.rooms.is_viewer()) && !self.rooms.ready() {
+                    match self.rooms.load_for(&gpu.device, &gpu.queue, (gpu.config.width, gpu.config.height), ROOMS_WAITED_MS) {
+                        Ok(()) => self.loading = Some(Loading::Decode([cards, art, fonts])),
+                        Err(e) => self.fail(e),
                     }
-                    Err(e) => return self.fail(e),
+                    return;
                 }
                 let t = now_ms();
                 let decoded = atlas::decode_png(&cards).and_then(|cards| Ok((cards, atlas::decode_png(&art)?, md_ui::Fonts::from_pack(&fonts)?)));
@@ -276,6 +279,7 @@ impl App {
             Some(Loading::Gpu(_)) => ("OPENING THE GPU", 0.1),
             Some(Loading::Assets(_)) => ("LOADING CARD ART", 0.5),
             Some(Loading::Decode(_)) => ("PREPARING THE CARDS", 0.85),
+            _ if !self.rooms.ready() => ("LIGHTING THE ROOMS", 0.1 + 0.9 * self.rooms.progress()),
             _ => ("", 1.0),
         };
         let small = (px / 2.0).max(8.0).round();
@@ -286,12 +290,27 @@ impl App {
         hud::rect(&mut self.ui, bx, by, bw * progress, bh, srgb(200, 150, 70, 255));
     }
 
+    /// A run was started before its rooms were in: the loading screen is up, and the run has not begun.
+    fn run_waits(&self) -> bool {
+        self.shell.as_ref().is_some_and(|shell| shell.game.is_some()) && !self.rooms.ready()
+    }
+
+    /// Loads the rooms behind the menu, or as fast as it can while a run waits for them.
+    fn step_rooms(&mut self) {
+        let (Some(gpu), true, false) = (self.gpu.as_ref(), self.shell.is_some(), self.rooms.ready()) else { return };
+        let budget = if self.run_waits() { ROOMS_WAITED_MS } else { ROOMS_BEHIND_MS };
+        if let Err(e) = self.rooms.load_for(&gpu.device, &gpu.queue, (gpu.config.width, gpu.config.height), budget) {
+            self.fail(e);
+        }
+    }
+
     fn frame(&mut self) {
         let now = now_ms();
         let dt = (now - self.last_frame).clamp(0.0, 100.0);
         let interval = now - self.last_frame;
         self.last_frame = now;
         self.step_loading();
+        self.step_rooms();
         if self.failed.is_some() {
             return;
         }
@@ -301,7 +320,8 @@ impl App {
         let mut measuring = false;
         let mut rules_ms = 0.0;
         let scale = self.scale(w);
-        if let Some(shell) = self.shell.as_mut() {
+        let waits = self.run_waits();
+        if let Some(shell) = self.shell.as_mut().filter(|_| !waits) {
             let held = self.autoplay.as_mut().is_some_and(|auto| auto.update(shell, dt));
             shell.update(dt, held);
             rules_ms = now_ms() - t0;
@@ -487,6 +507,8 @@ impl ApplicationHandler for App {
                 }
             }
             WindowEvent::RedrawRequested => self.frame(),
+            // Nothing pressed on the loading screen reaches the run behind it.
+            _ if self.run_waits() => {}
             event => {
                 if let Some(shell) = self.shell.as_mut() {
                     match event {

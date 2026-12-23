@@ -174,8 +174,34 @@ impl RoomHost {
         self.loading = Loading::Pack(platform::load_bytes(&pack));
     }
 
-    /// One step of loading the art, a room at a time so the loading screen keeps moving. True once all of it is on the
-    /// GPU: play must not start before, since nothing loads in play.
+    /// True once every room is on the GPU, or none is wanted. A run waits for it: nothing loads in play.
+    pub fn ready(&self) -> bool {
+        self.renderer.is_none() || matches!(self.loading, Loading::Ready)
+    }
+
+    /// How much of the art is in, 0 to 1.
+    pub fn progress(&self) -> f32 {
+        match &self.loading {
+            Loading::Rooms(_, left) => 1.0 - left.len() as f32 / RoomId::ALL.len() as f32,
+            Loading::Ready => 1.0,
+            _ => 0.0,
+        }
+    }
+
+    /// Loads for about `budget` ms: behind the menu a picture or two a frame, on the loading screen as much as it can.
+    pub fn load_for(&mut self, device: &wgpu::Device, queue: &wgpu::Queue, screen: (u32, u32), budget: f64) -> Result<(), String> {
+        let from = now_ms();
+        while !self.ready() {
+            let waiting = matches!(self.loading, Loading::Pack(_));
+            self.load(device, queue, screen)?;
+            if now_ms() - from >= budget || (waiting && matches!(self.loading, Loading::Pack(_))) {
+                break;
+            }
+        }
+        Ok(())
+    }
+
+    /// One step of loading the art: a picture decoded, or a room laid out and uploaded. True once all of it is on the GPU.
     pub fn load(&mut self, device: &wgpu::Device, queue: &wgpu::Queue, screen: (u32, u32)) -> Result<bool, String> {
         if let Some(e) = self.failed.take() {
             return Err(e);
@@ -197,18 +223,21 @@ impl RoomHost {
                     }
                 }
             }
-            Loading::Rooms(pack, mut rooms) => match rooms.pop() {
+            Loading::Rooms(pack, mut rooms) => match rooms.last().copied() {
+                Some(room) if pack.decode_one(room)? => Loading::Rooms(pack, rooms),
                 Some(room) => {
+                    rooms.pop();
                     let t = now_ms();
                     let art = pack.room(room, device.limits().max_texture_dimension_2d)?;
                     let bytes: usize = art.base.iter().chain([&art.sheet]).map(|i| i.rgba.len()).sum();
                     let decoded = now_ms();
                     renderer.set_room(device, queue, art);
-                    log(&format!("LOADING room {}: decoded in {:.0} ms, uploaded in {:.0} ms, {:.1} MB on the GPU", room.name(), decoded - t, now_ms() - decoded, bytes as f64 / 1e6));
+                    log(&format!("LOADING room {}: laid out in {:.0} ms, uploaded in {:.0} ms, {:.1} MB on the GPU", room.name(), decoded - t, now_ms() - decoded, bytes as f64 / 1e6));
                     Loading::Rooms(pack, rooms)
                 }
                 None => {
                     renderer.prepare(device, screen);
+                    log(&format!("LOADING rooms ready at {:.0} ms", now_ms()));
                     Loading::Ready
                 }
             },
