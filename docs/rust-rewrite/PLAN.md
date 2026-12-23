@@ -169,6 +169,23 @@ rust/
   mirror of the board and the current screen, as `tileBoardDomAccessibility.ts` does today, fed from the same
   tree. Gamepad (gilrs) and keyboard navigation walk that tree.
 
+**Status (2026-12-23).** `rust/md-ui` draws the title page, settings (language, Reduce Motion), the run's bar, chain
+ladder and dock, the pause sheet, the floor's end with its realm doors, the stop, and the run's end; md-app's `shell.rs`
+plays what is pressed through md-core's commands. Mouse, touch (the stop scrolls), arrow keys, Enter and Escape.
+`--autoplay=tour` (`?autoplay=tour`) walks every screen by clicking and is what the screenshots come from; seen on the
+RTX 3090 (WebGL2) at 1280 x 800, 780 x 1688 at two pixels a unit, and 844 x 390 in Russian.
+- Text is `fontdue` with our own wrapping, not `cosmic-text`: the shipped languages need no shaping, and it is far
+  smaller. The cost is kerning, which is not applied.
+- The rules speak English with values filled in. `Tr::say` finds the catalog pattern a sentence was made from and says it
+  in the language; a test holds every relic and supply to that in the six other languages.
+- `storeOffer` is in md-core (`store_offer_rules.rs`, rules 127 only), compared with TypeScript at every stop the command
+  harness passes (794 stops, 0 differ, 2026-12-23).
+
+Still to do here: Collection, Profile, Codex, Inventory, the Tutorial Hall, the full settings, results details; fusing,
+evolving and selling relics at the stop; card marks (frost, vines, traits, masks) beyond a coloured rim; a Chinese face
+(so Chinese is not offered); a pad; the accessibility tree; saving. A run and the settings are lost when the page closes
+until md-platform is wired in.
+
 ### 2.5 Audio
 
 - `kira` (MIT/Apache) natively and on the web (it plays through Web Audio there), or `cpal` + our own mixer if
@@ -311,7 +328,7 @@ action shows "NOT PORTED YET: <feature>" and leaves the run as it was.
   decoded and uploaded; play starts after.
 - **Builds:** native (`cargo build --release -p md-app`; Vulkan or GL) and web (`rust/md-app/web/build.sh`:
   `cargo rustc --crate-type cdylib` for wasm32, `wasm-bindgen --target web`, a static `index.html`).
-- **Proof of play:** a test player (`--autoplay=slice`, `?autoplay=slice`) taps through the same hit-test path,
+- **Proof of play:** a test player (then `--autoplay=slice`, since 2026-12-23 `--autoplay=tour`, section 2.4) taps through the same hit-test path,
   makes one deliberate miss and plays floor 1 to its clear and into floor 2, printing `SHOT <name>` at six moments;
   `md-app/xvfb-play.sh` (native, Xvfb + `import`) and `md-app/web/headless.cjs` (headless Chrome, Playwright)
   screenshot them. `--require-gpu=3090` refuses any other adapter, software ones included.

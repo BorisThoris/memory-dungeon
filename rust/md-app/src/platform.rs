@@ -1,5 +1,5 @@
 //! The little the game needs from its host, native or web: a clock, a log line, the launch options and the bytes of
-//! the card atlas. (Saves, settings and Steam are Phase 5's `md-platform`.)
+//! an asset. (Saves, settings and Steam are Phase 5's `md-platform`.)
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -15,7 +15,7 @@ pub fn pending<T>() -> Pending<T> {
 #[derive(Clone, Debug)]
 pub struct Config {
     pub seed: f64,
-    /// `slice` plays floor 1 to its clear and into floor 2; `bench` matches forever on a bench board.
+    /// `tour` shows every screen; `bench` matches forever on a bench board.
     pub autoplay: Option<String>,
     /// The bench board's pair count (md-core's `createTiles` on floor 1).
     pub bench_pairs: Option<usize>,
@@ -24,7 +24,11 @@ pub struct Config {
     pub require_gpu: Option<String>,
     /// `vulkan`, `gl` (natively) or `webgpu`, `gl` (web); empty lets wgpu choose.
     pub backend: String,
-    pub atlas: String,
+    /// Where the baked art, the fonts and the language catalogs are.
+    pub assets: String,
+    pub language: String,
+    /// Design pixels are this many device pixels; 0 asks the window.
+    pub scale: f32,
     pub width: u32,
     pub height: u32,
 }
@@ -38,7 +42,9 @@ impl Config {
             bench_seconds: 8.0,
             require_gpu: None,
             backend: String::new(),
-            atlas: default_atlas(),
+            assets: default_assets(),
+            language: "en".into(),
+            scale: 0.0,
             width: 1280,
             height: 800,
         };
@@ -53,7 +59,9 @@ impl Config {
                 "bench-seconds" | "benchSeconds" => c.bench_seconds = v.parse().unwrap_or(c.bench_seconds),
                 "require-gpu" | "requireGpu" => c.require_gpu = Some(v),
                 "backend" => c.backend = v,
-                "atlas" => c.atlas = v,
+                "assets" => c.assets = v,
+                "lang" => c.language = v,
+                "scale" => c.scale = v.parse().unwrap_or(c.scale),
                 "width" => c.width = v.parse().unwrap_or(c.width),
                 "height" => c.height = v.parse().unwrap_or(c.height),
                 _ => log(&format!("unknown option {k}")),
@@ -61,6 +69,11 @@ impl Config {
         }
         c
     }
+}
+
+/// A language's catalog, beside the other assets.
+pub fn locale_path(language: &str) -> String {
+    format!("{}/locales/{language}.json", default_assets())
 }
 
 #[cfg(not(target_arch = "wasm32"))]
@@ -82,8 +95,8 @@ mod imp {
         let _ = out.flush();
     }
 
-    pub fn default_atlas() -> String {
-        concat!(env!("CARGO_MANIFEST_DIR"), "/web/assets/cards-atlas.png").to_string()
+    pub fn default_assets() -> String {
+        concat!(env!("CARGO_MANIFEST_DIR"), "/web/assets").to_string()
     }
 
     pub fn config() -> Config {
@@ -99,6 +112,10 @@ mod imp {
 
     pub fn load_bytes(path: &str) -> Pending<Vec<u8>> {
         Rc::new(RefCell::new(Some(std::fs::read(path).map_err(|e| format!("{path}: {e}")))))
+    }
+
+    pub fn canvas_css_width() -> Option<f32> {
+        None
     }
 
     pub fn exit(code: i32) {
@@ -120,8 +137,8 @@ mod imp {
         web_sys::console::log_1(&line.into());
     }
 
-    pub fn default_atlas() -> String {
-        "assets/cards-atlas.png".to_string()
+    pub fn default_assets() -> String {
+        "assets".to_string()
     }
 
     pub fn config() -> Config {
@@ -151,6 +168,11 @@ mod imp {
             *fill.borrow_mut() = Some(fetch(url).await);
         });
         slot
+    }
+
+    pub fn canvas_css_width() -> Option<f32> {
+        let canvas = web_sys::window()?.document()?.get_element_by_id("md-canvas")?;
+        Some(canvas.client_width() as f32)
     }
 
     pub fn exit(_code: i32) {}

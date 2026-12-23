@@ -37,6 +37,16 @@ impl CardInstance {
 pub const UI_SOLID: u32 = 0;
 pub const UI_GLYPH: u32 = 1;
 pub const UI_IMAGE: u32 = 2;
+/// A filled rounded box: `uv` is its radius, 0, width and height in pixels.
+pub const UI_ROUND: u32 = 3;
+/// A rounded box's outline, drawn inside its edge: `uv` is its radius, line width, width and height in pixels.
+pub const UI_STROKE: u32 = 4;
+/// A picture from the UI art sheet.
+pub const UI_ART: u32 = 5;
+
+/// The glyph sheet's side. Its first rows hold the 8x8 font; md-ui rasterises its typefaces into the rest.
+pub const GLYPH_SHEET: u32 = 2048;
+pub const GLYPH_SHEET_RESERVED: u32 = 64;
 
 /// One HUD quad: a solid rectangle, a glyph or an atlas image.
 #[repr(C)]
@@ -75,7 +85,7 @@ pub fn font_texels() -> Vec<u8> {
 /// The UV rectangle of a glyph in the font texture.
 pub fn glyph_uv(c: char) -> [f32; 4] {
     let code = if c.is_ascii() { c as u32 } else { b'?' as u32 };
-    [(code % 16) as f32 * 8.0 / 128.0, (code / 16) as f32 * 8.0 / 64.0, 8.0 / 128.0, 8.0 / 64.0]
+    [(code % 16) * 8, (code / 16) * 8, 8, 8].map(|v| v as f32 / GLYPH_SHEET as f32)
 }
 
 /// The UV rectangle of an atlas cell's content.
@@ -90,7 +100,11 @@ pub struct Renderer {
     ui_pipeline: wgpu::RenderPipeline,
     layout: wgpu::BindGroupLayout,
     atlas_sampler: wgpu::Sampler,
+    font: wgpu::Texture,
     font_view: wgpu::TextureView,
+    /// The card atlas and the UI art sheet, kept to bind again when the other changes.
+    atlas_view: wgpu::TextureView,
+    art_view: wgpu::TextureView,
     font_sampler: wgpu::Sampler,
     bind_group: wgpu::BindGroup,
     globals: wgpu::Buffer,
@@ -125,6 +139,7 @@ fn upload_atlas(device: &wgpu::Device, queue: &wgpu::Queue, base: &Image, mips: 
     texture.create_view(&Default::default())
 }
 
+#[allow(clippy::too_many_arguments)]
 fn make_bind_group(
     device: &wgpu::Device,
     layout: &wgpu::BindGroupLayout,
@@ -133,6 +148,7 @@ fn make_bind_group(
     atlas_sampler: &wgpu::Sampler,
     font: &wgpu::TextureView,
     font_sampler: &wgpu::Sampler,
+    art: &wgpu::TextureView,
 ) -> wgpu::BindGroup {
     device.create_bind_group(&wgpu::BindGroupDescriptor {
         label: Some("board"),
@@ -143,6 +159,7 @@ fn make_bind_group(
             wgpu::BindGroupEntry { binding: 2, resource: wgpu::BindingResource::Sampler(atlas_sampler) },
             wgpu::BindGroupEntry { binding: 3, resource: wgpu::BindingResource::TextureView(font) },
             wgpu::BindGroupEntry { binding: 4, resource: wgpu::BindingResource::Sampler(font_sampler) },
+            wgpu::BindGroupEntry { binding: 5, resource: wgpu::BindingResource::TextureView(art) },
         ],
     })
 }
@@ -162,7 +179,7 @@ impl Renderer {
     pub fn new(device: &wgpu::Device, queue: &wgpu::Queue, format: wgpu::TextureFormat) -> Self {
         let font_tex = device.create_texture(&wgpu::TextureDescriptor {
             label: Some("font"),
-            size: wgpu::Extent3d { width: 128, height: 64, depth_or_array_layers: 1 },
+            size: wgpu::Extent3d { width: GLYPH_SHEET, height: GLYPH_SHEET, depth_or_array_layers: 1 },
             mip_level_count: 1,
             sample_count: 1,
             dimension: wgpu::TextureDimension::D2,
@@ -221,6 +238,7 @@ impl Renderer {
                 sampler_entry(2),
                 tex_entry(3),
                 sampler_entry(4),
+                tex_entry(5),
             ],
         });
         let font_view = font_tex.create_view(&Default::default());
@@ -272,13 +290,17 @@ impl Renderer {
         let ui_pipeline = pipeline("hud", "vs_ui", "fs_ui", std::mem::size_of::<UiInstance>(), &ui_attrs);
         let placeholder = Image { width: 1, height: 1, rgba: vec![255; 4] };
         let atlas_view = upload_atlas(device, queue, &placeholder, &[]);
-        let bind_group = make_bind_group(device, &layout, &globals, &atlas_view, &atlas_sampler, &font_view, &font_sampler);
+        let art_view = upload_atlas(device, queue, &placeholder, &[]);
+        let bind_group = make_bind_group(device, &layout, &globals, &atlas_view, &atlas_sampler, &font_view, &font_sampler, &art_view);
         Renderer {
             card_pipeline,
             ui_pipeline,
             layout,
             atlas_sampler,
+            font: font_tex,
             font_view,
+            atlas_view,
+            art_view,
             font_sampler,
             bind_group,
             globals,
@@ -292,11 +314,33 @@ impl Renderer {
         }
     }
 
+    fn rebind(&mut self, device: &wgpu::Device) {
+        self.bind_group = make_bind_group(
+            device, &self.layout, &self.globals, &self.atlas_view, &self.atlas_sampler, &self.font_view, &self.font_sampler, &self.art_view,
+        );
+    }
+
     /// Uploads the card atlas and its mip chain (built here, by a box filter) and binds it.
     pub fn set_atlas(&mut self, device: &wgpu::Device, queue: &wgpu::Queue, image: &Image) {
-        let mips = atlas::mip_chain(image);
-        let view = upload_atlas(device, queue, image, &mips);
-        self.bind_group = make_bind_group(device, &self.layout, &self.globals, &view, &self.atlas_sampler, &self.font_view, &self.font_sampler);
+        self.atlas_view = upload_atlas(device, queue, image, &atlas::mip_chain(image));
+        self.rebind(device);
+    }
+
+    /// Uploads the UI art sheet with its first two mips: its icons keep a border that wide clear.
+    pub fn set_ui_art(&mut self, device: &wgpu::Device, queue: &wgpu::Queue, image: &Image) {
+        let mips: Vec<Image> = atlas::mip_chain(image).into_iter().take(2).collect();
+        self.art_view = upload_atlas(device, queue, image, &mips);
+        self.rebind(device);
+    }
+
+    /// Uploads rows `from..to` of the glyph sheet (`GLYPH_SHEET` bytes a row).
+    pub fn set_glyph_rows(&self, queue: &wgpu::Queue, sheet: &[u8], from: u32, to: u32) {
+        queue.write_texture(
+            wgpu::TexelCopyTextureInfo { texture: &self.font, mip_level: 0, origin: wgpu::Origin3d { x: 0, y: from, z: 0 }, aspect: wgpu::TextureAspect::All },
+            &sheet[(from * GLYPH_SHEET) as usize..(to * GLYPH_SHEET) as usize],
+            wgpu::TexelCopyBufferLayout { offset: 0, bytes_per_row: Some(GLYPH_SHEET), rows_per_image: Some(to - from) },
+            wgpu::Extent3d { width: GLYPH_SHEET, height: to - from, depth_or_array_layers: 1 },
+        );
     }
 
     /// Draws one card and one HUD quad into a small offscreen target of the surface's format, so both pipelines have

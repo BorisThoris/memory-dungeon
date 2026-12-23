@@ -105,6 +105,8 @@ pub mod floor_curio_greeting_rules;
 pub mod gameplay_commands;
 pub mod gameplay_core;
 pub mod run_timer_rules;
+pub mod store_offer_rules;
+pub mod store_text_catalog;
 
 use serde::Deserialize;
 pub use run_creation_rules::CreateRunOptions;

@@ -66,13 +66,17 @@ fn works_with_tags(id: &str) -> &'static [&'static str] {
     crate::stop_shelf_catalog::RELICS.iter().find(|(r, _, _)| *r == id).map(|(_, _, tags)| *tags).unwrap_or(&[])
 }
 
-/// `worksWithHeld`: whether a held relic shares a tag with this one.
-pub fn works_with_held(id: &str, held: &[String]) -> bool {
+/// `worksWithHeld`: the first held relic that shares a tag with this one; None for a relic already held.
+pub fn works_with_which(id: &str, held: &[String]) -> Option<String> {
     if held.iter().any(|h| h == id) {
-        return false;
+        return None;
     }
     let tags = works_with_tags(id);
-    held.iter().any(|other| works_with_tags(other).iter().any(|tag| tags.contains(tag)))
+    held.iter().find(|other| works_with_tags(other).iter().any(|tag| tags.contains(tag))).cloned()
+}
+
+pub fn works_with_held(id: &str, held: &[String]) -> bool {
+    works_with_which(id, held).is_some()
 }
 
 /// `stopActForLevel`.

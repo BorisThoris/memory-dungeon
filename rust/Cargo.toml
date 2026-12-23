@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["md-core", "md-parity", "md-wasm", "md-audio", "md-platform", "md-render", "md-app"]
+members = ["md-core", "md-parity", "md-wasm", "md-audio", "md-platform", "md-render", "md-ui", "md-app"]
 # Bare cargo commands (and the parity scripts) build the rules and the harness only, not wgpu.
 default-members = ["md-core", "md-parity"]
 

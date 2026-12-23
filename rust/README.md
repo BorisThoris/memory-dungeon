@@ -16,12 +16,13 @@ The plan is [`docs/rust-rewrite/PLAN.md`](../docs/rust-rewrite/PLAN.md); the lat
 | `md-wasm/`, `parity/build-wasm.sh` | md-core for JavaScript: `createRun`, `apply`, `reduceCommand` over JSON strings. |
 | `parity/soak-dual.ts`, `parity/commands-dual.ts` | The soak and the command reducer on both cores live, TypeScript as the oracle. |
 | `parity/gate.sh` | **Every check of the rules in one command.** Run it before committing a change to md-core. |
+| `md-ui/` | Menus, HUD and sheets as quads: text, translations, layout, the screens. `bake-ui` and `bake-glyphs.mts` pack its art and fonts. |
 | `md-platform/` | Saves and settings: `normalizeUnknownSaveData` ported exactly, `SaveData` typed with serde, the native (Electron's files) and web (`localStorage` keys) storage. |
 | `parity/save-run.sh` | The save harness: captures the saves the TS tests use, records them and generated damaged/old saves through the TS (`record-saves.ts`), replays them through md-platform (`save-parity`), and the red check. |
 
 ```bash
 rust/md-app/web/build.sh          # the web build into md-app/web (pkg/, assets/cards-atlas.png); serve that folder
-(cd rust && CARGO_TARGET_DIR=target/render cargo run --release -p md-app -- --autoplay=slice --require-gpu=3090)
+(cd rust && CARGO_TARGET_DIR=target/render cargo run --release -p md-app -- --autoplay=tour --require-gpu=3090)
 rust/parity/run.sh                 # record (SEEDS=1-4), replay, red check
 rust/parity/run.sh --no-record     # replay the corpus already in rust/target/parity-corpus
 rust/parity/run.sh --report        # and write docs/rust-rewrite/STATUS.md

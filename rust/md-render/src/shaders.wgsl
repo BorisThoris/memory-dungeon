@@ -24,6 +24,9 @@ struct Globals {
 @group(0) @binding(2) var atlas_sampler: sampler;
 @group(0) @binding(3) var font: texture_2d<f32>;
 @group(0) @binding(4) var font_sampler: sampler;
+@group(0) @binding(5) var art: texture_2d<f32>;
+// The glyph sheet's side (renderer.rs, GLYPH_SHEET); the 8x8 font is its top-left 128x64.
+const GLYPHS: f32 = 2048.0;
 
 fn to_clip(p: vec2<f32>) -> vec4<f32> {
     let ndc = p / g.viewport * 2.0 - 1.0;
@@ -115,7 +118,7 @@ fn fs_card(in: CardOut) -> @location(0) vec4<f32> {
     let gy = (uv.y - y0) / th;
     let ci = u32(clamp(floor(gx), 0.0, 7.0));
     let code = label_char(in.label, ci);
-    let fuv = (vec2<f32>(f32(code % 16u), f32(code / 16u)) + clamp(vec2<f32>(fract(gx), gy), vec2<f32>(0.0), vec2<f32>(0.999))) * 8.0 / vec2<f32>(128.0, 64.0);
+    let fuv = (vec2<f32>(f32(code % 16u), f32(code / 16u)) + clamp(vec2<f32>(fract(gx), gy), vec2<f32>(0.0), vec2<f32>(0.999))) * 8.0 / GLYPHS;
     let glyph = textureSampleLevel(font, font_sampler, fuv, 0.0).r;
     let in_text = select(0.0, 1.0, gx >= 0.0 && gx < f32(n) && gy >= 0.0 && gy < 1.0);
 
@@ -137,7 +140,7 @@ struct UiIn {
     @location(0) rect: vec4<f32>,
     @location(1) uv: vec4<f32>,
     @location(2) color: vec4<f32>,
-    // 0 solid, 1 glyph (font), 2 image (atlas).
+    // 0 solid, 1 glyph (font), 2 image (atlas), 3 rounded box, 4 its outline, 5 UI art.
     @location(3) kind: u32,
 };
 
@@ -146,6 +149,9 @@ struct UiOut {
     @location(0) uv: vec2<f32>,
     @location(1) color: vec4<f32>,
     @location(2) @interpolate(flat) kind: u32,
+    // A rounded box's radius, line width and size, in pixels.
+    @location(3) @interpolate(flat) box: vec4<f32>,
+    @location(4) corner: vec2<f32>,
 };
 
 @vertex
@@ -156,18 +162,38 @@ fn vs_ui(@builtin(vertex_index) vi: u32, q: UiIn) -> UiOut {
     out.uv = q.uv.xy + corner * q.uv.zw;
     out.color = q.color;
     out.kind = q.kind;
+    out.box = q.uv;
+    out.corner = corner;
     return out;
+}
+
+// Distance in pixels from a rounded box's edge, negative inside.
+fn rounded(p: vec2<f32>, half: vec2<f32>, radius: f32) -> f32 {
+    let r = min(radius, min(half.x, half.y));
+    let q = abs(p) - half + r;
+    return length(max(q, vec2<f32>(0.0))) + min(max(q.x, q.y), 0.0) - r;
 }
 
 @fragment
 fn fs_ui(in: UiOut) -> @location(0) vec4<f32> {
     let glyph = textureSampleLevel(font, font_sampler, in.uv, 0.0).r;
     let image = textureSampleLevel(atlas, atlas_sampler, in.uv, 0.0);
+    let picture = textureSample(art, atlas_sampler, in.uv);
     var c = in.color;
     if (in.kind == 1u) {
-        c = vec4<f32>(in.color.rgb, in.color.a * glyph);
+        c = vec4<f32>(c.rgb, c.a * glyph);
     } else if (in.kind == 2u) {
-        c = image * in.color;
+        c = image * c;
+    } else if (in.kind == 3u || in.kind == 4u) {
+        let size = in.box.zw;
+        let d = rounded((in.corner - 0.5) * size, size * 0.5, in.box.x);
+        var cover = clamp(0.5 - d, 0.0, 1.0);
+        if (in.kind == 4u) {
+            cover = min(cover, clamp(d + in.box.y + 0.5, 0.0, 1.0));
+        }
+        c = vec4<f32>(c.rgb, c.a * cover);
+    } else if (in.kind == 5u) {
+        c = picture * c;
     }
     return encode(c);
 }

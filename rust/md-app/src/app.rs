@@ -3,14 +3,15 @@
 
 use crate::autoplay::{Autoplay, Mode};
 use crate::game::{new_run, with_bench_board, Game};
+use crate::shell::{Key, Shell};
 use crate::platform::{self, log, now_ms, Config, Pending};
-use md_render::layout::Rect;
 use md_render::renderer::is_software_adapter;
 use md_render::{atlas, hud, srgb, CardInstance, Renderer, UiInstance};
 use std::sync::Arc;
 use winit::application::ApplicationHandler;
-use winit::event::{ElementState, MouseButton, TouchPhase, WindowEvent};
+use winit::event::{ElementState, MouseButton, MouseScrollDelta, TouchPhase, WindowEvent};
 use winit::event_loop::{ActiveEventLoop, ControlFlow};
+use winit::keyboard::{Key as WinitKey, NamedKey};
 use winit::window::{Window, WindowId};
 
 /// Natively the loop is capped at this rate (no uncapped frame loops on the shared machine); the web runs on rAF.
@@ -93,10 +94,10 @@ fn percentile(values: &[f64], p: f64) -> f64 {
 enum Loading {
     /// Waiting for the adapter and device.
     Gpu(Pending<Gpu>),
-    /// Pipelines built and warmed; the atlas is on its way.
-    Atlas(Pending<Vec<u8>>),
-    /// The atlas bytes are here; the next frame decodes them (one frame shows "preparing" first).
-    Decode(Vec<u8>),
+    /// Pipelines built and warmed; the card atlas, the UI art and the fonts are on their way.
+    Assets([Pending<Vec<u8>>; 3]),
+    /// They are here; the next frame decodes them (one frame shows "preparing" first).
+    Decode([Vec<u8>; 3]),
     Done,
 }
 
@@ -106,7 +107,7 @@ pub struct App {
     gpu: Option<Gpu>,
     renderer: Option<Renderer>,
     loading: Option<Loading>,
-    game: Option<Game>,
+    shell: Option<Shell>,
     autoplay: Option<Autoplay>,
     cursor: (f32, f32),
     cards: Vec<CardInstance>,
@@ -129,7 +130,7 @@ impl App {
             gpu: None,
             renderer: None,
             loading: None,
-            game: None,
+            shell: None,
             autoplay: None,
             cursor: (0.0, 0.0),
             cards: Vec::new(),
@@ -151,8 +152,16 @@ impl App {
         platform::exit(3);
     }
 
-    fn bar_height(h: f32) -> f32 {
-        (h * 0.075).clamp(36.0, 96.0)
+    /// Device pixels per design pixel. On the web it is read off the canvas, not `devicePixelRatio`: the two disagree
+    /// where a browser emulates a phone, and the canvas is what is drawn on.
+    fn scale(&self, width: f32) -> f32 {
+        if self.cfg.scale > 0.0 {
+            return self.cfg.scale;
+        }
+        match platform::canvas_css_width() {
+            Some(css) if css > 0.0 => width / css,
+            _ => self.window.as_ref().map_or(1.0, |w| w.scale_factor() as f32),
+        }
     }
 
     /// Steps the loading screen: GPU, then pipelines and warm-up, then the atlas, then the run.
@@ -164,49 +173,64 @@ impl App {
                 match ready {
                     None => Loading::Gpu(slot),
                     Some(Err(e)) => return self.fail(e),
-                    Some(Ok(gpu)) => {
+                    Some(Ok(mut gpu)) => {
+                        // A resize that came while the adapter was being asked for.
+                        if let Some(size) = self.window.as_ref().map(|w| w.inner_size()).filter(|s| s.width > 0 && s.height > 0) {
+                            (gpu.config.width, gpu.config.height) = (size.width, size.height);
+                            gpu.surface.configure(&gpu.device, &gpu.config);
+                        }
                         let t = now_ms();
                         let mut renderer = Renderer::new(&gpu.device, &gpu.queue, gpu.config.format);
                         renderer.warm_up(&gpu.device, &gpu.queue);
                         log(&format!("LOADING pipelines built and warmed in {:.1} ms", now_ms() - t));
                         self.renderer = Some(renderer);
                         self.gpu = Some(gpu);
-                        Loading::Atlas(platform::load_bytes(&self.cfg.atlas))
+                        Loading::Assets(["cards-atlas.png", "ui-art.png", "ui-fonts.bin"].map(|name| platform::load_bytes(&format!("{}/{name}", self.cfg.assets))))
                     }
                 }
             }
-            Loading::Atlas(slot) => {
-                let ready = slot.borrow_mut().take();
-                match ready {
-                    None => Loading::Atlas(slot),
-                    Some(Err(e)) => return self.fail(format!("atlas: {e} (bake it: rust/md-app/web/build.sh)")),
-                    Some(Ok(bytes)) => {
-                        log(&format!("LOADING atlas fetched ({} bytes) at {:.0} ms", bytes.len(), now_ms()));
-                        Loading::Decode(bytes)
+            Loading::Assets(slots) => {
+                if slots.iter().any(|slot| slot.borrow().is_none()) {
+                    Loading::Assets(slots)
+                } else {
+                    let mut bytes = Vec::new();
+                    for slot in &slots {
+                        match slot.borrow_mut().take() {
+                            Some(Ok(asset)) => bytes.push(asset),
+                            Some(Err(e)) => return self.fail(format!("asset: {e} (bake it: rust/md-app/web/build.sh)")),
+                            None => {}
+                        }
+                    }
+                    log(&format!("LOADING assets fetched ({} bytes) at {:.0} ms", bytes.iter().map(Vec::len).sum::<usize>(), now_ms()));
+                    match <[Vec<u8>; 3]>::try_from(bytes) {
+                        Ok(bytes) => Loading::Decode(bytes),
+                        Err(_) => return self.fail("asset: one is missing".into()),
                     }
                 }
             }
-            Loading::Decode(bytes) => {
+            Loading::Decode([cards, art, fonts]) => {
                 let t = now_ms();
-                let image = match atlas::decode_png(&bytes) {
-                    Ok(image) => image,
-                    Err(e) => return self.fail(format!("atlas: {e}")),
+                let decoded = atlas::decode_png(&cards).and_then(|cards| Ok((cards, atlas::decode_png(&art)?, md_ui::Fonts::from_pack(&fonts)?)));
+                let (cards, art, fonts) = match decoded {
+                    Ok(all) => all,
+                    Err(e) => return self.fail(format!("asset: {e}")),
                 };
                 let decoded = now_ms();
                 let (gpu, renderer) = (self.gpu.as_ref().unwrap(), self.renderer.as_mut().unwrap());
-                renderer.set_atlas(&gpu.device, &gpu.queue, &image);
-                log(&format!("LOADING atlas: png decoded in {:.1} ms, mips built and uploaded in {:.1} ms", decoded - t, now_ms() - decoded));
-                let run = match new_run(self.cfg.seed) {
-                    Ok(run) => run,
-                    Err(e) => return self.fail(format!("md-core refused the run: {e}")),
-                };
-                let run = match self.cfg.bench_pairs {
-                    Some(pairs) => with_bench_board(run, pairs),
-                    None => run,
-                };
-                self.game = Some(Game::new(run));
+                renderer.set_atlas(&gpu.device, &gpu.queue, &cards);
+                renderer.set_ui_art(&gpu.device, &gpu.queue, &art);
+                log(&format!("LOADING art and fonts decoded in {:.1} ms, mips built and uploaded in {:.1} ms", decoded - t, now_ms() - decoded));
+                let mut shell = Shell::new(fonts, self.cfg.seed);
+                shell.set_language(&self.cfg.language);
+                if let Some(pairs) = self.cfg.bench_pairs {
+                    match new_run(self.cfg.seed) {
+                        Ok(run) => shell.play(Game::new(with_bench_board(run, pairs))),
+                        Err(e) => return self.fail(format!("md-core refused the run: {e}")),
+                    }
+                }
+                self.shell = Some(shell);
                 self.autoplay = match self.cfg.autoplay.as_deref() {
-                    Some("slice") => Some(Autoplay::new(Mode::Slice)),
+                    Some("tour") => Some(Autoplay::new(Mode::Tour)),
                     Some("bench") => Some(Autoplay::new(Mode::Bench)),
                     _ => None,
                 };
@@ -227,7 +251,7 @@ impl App {
         hud::text_centered(&mut self.ui, w / 2.0, h * 0.38, px, srgb(240, 196, 110, 255), "MEMORY DUNGEON");
         let (label, progress) = match &self.loading {
             Some(Loading::Gpu(_)) => ("OPENING THE GPU", 0.1),
-            Some(Loading::Atlas(_)) => ("LOADING CARD ART", 0.5),
+            Some(Loading::Assets(_)) => ("LOADING CARD ART", 0.5),
             Some(Loading::Decode(_)) => ("PREPARING THE CARDS", 0.85),
             _ => ("", 1.0),
         };
@@ -253,18 +277,16 @@ impl App {
         let (w, h) = (gpu.config.width as f32, gpu.config.height as f32);
         let mut measuring = false;
         let mut rules_ms = 0.0;
-        if let Some(game) = self.game.as_mut() {
-            let held = match self.autoplay.as_mut() {
-                Some(auto) => auto.update(game, dt),
-                None => false,
-            };
-            game.update(dt, !held);
+        let scale = self.scale(w);
+        if let Some(shell) = self.shell.as_mut() {
+            let held = self.autoplay.as_mut().is_some_and(|auto| auto.update(shell, dt));
+            shell.update(dt, held);
             rules_ms = now_ms() - t0;
-            let bar = Self::bar_height(h);
-            let banner = (bar * 0.42 / 8.0).floor().max(2.0) * 8.0 * 2.8;
-            game.set_frame(Rect { x: 12.0, y: bar + 8.0, w: w - 24.0, h: (h - bar - banner - 16.0).max(1.0) });
-            game.card_instances(&mut self.cards);
-            game.hud_quads(&mut self.ui, w, h, bar);
+            shell.draw(&mut self.ui, w, h, scale, cfg!(not(target_arch = "wasm32")));
+            match &shell.game {
+                Some(game) => game.card_instances(&mut self.cards),
+                None => self.cards.clear(),
+            }
             measuring = self.cfg.bench_pairs.is_some() && now - self.play_started > BENCH_WARM_MS && !self.bench_reported;
         } else {
             self.cards.clear();
@@ -273,6 +295,11 @@ impl App {
         let (Some(gpu), Some(renderer)) = (self.gpu.as_mut(), self.renderer.as_mut()) else { return };
         renderer.set_cards(&gpu.device, &gpu.queue, &self.cards);
         renderer.set_ui(&gpu.device, &gpu.queue, &self.ui);
+        if let Some(fonts) = self.shell.as_mut().map(|shell| &mut shell.fonts) {
+            if let Some((from, to)) = fonts.take_dirty() {
+                renderer.set_glyph_rows(&gpu.queue, &fonts.sheet, from, to);
+            }
+        }
         let t_built = now_ms();
         let frame = match gpu.surface.get_current_texture() {
             wgpu::CurrentSurfaceTexture::Success(f) | wgpu::CurrentSurfaceTexture::Suboptimal(f) => f,
@@ -311,7 +338,7 @@ impl App {
 
     fn report_bench(&mut self) {
         self.bench_reported = true;
-        let (game, gpu) = (self.game.as_ref().unwrap(), self.gpu.as_ref().unwrap());
+        let (Some(game), Some(gpu)) = (self.shell.as_ref().and_then(|s| s.game.as_ref()), self.gpu.as_ref()) else { return };
         let s = &self.stats;
         log(&format!(
             "BENCH pairs={} cards={} frames={} cpu_ms_p50={:.3} cpu_ms_p95={:.3} rules_ms_p50={:.3} rules_ms_p95={:.3} rules_ms_max={:.3} present_ms_p50={:.3} present_ms_p95={:.3} interval_ms_p50={:.2} interval_ms_p95={:.2} matches={} size={}x{} adapter=\"{}\"",
@@ -338,11 +365,11 @@ impl App {
 
     fn check_done(&mut self, now: f64) {
         if self.done_at.is_none() {
-            if let (Some(auto), Some(game)) = (self.autoplay.as_ref(), self.game.as_ref()) {
-                if auto.done && auto.hold_ms <= 0.0 && self.cfg.bench_pairs.is_none() {
+            if let (Some(auto), Some(shell)) = (self.autoplay.as_ref(), self.shell.as_ref()) {
+                if let Some(game) = shell.game.as_ref().filter(|_| auto.done) {
                     log(&format!(
-                        "SLICE DONE floor={} floors_cleared={} matches={} misses={} misses_charged={} bank={}/{}",
-                        game.hud.floor, game.floors_cleared, game.matches_total, game.misses_total, game.misses_charged, game.hud.misses, game.hud.miss_cap
+                        "TOUR DONE floor={} matches={} misses={} score={} relics={}",
+                        game.hud.floor, game.matches_total, game.misses_total, game.hud.score, game.run.relics.join(",")
                     ));
                     self.done_at = Some(now);
                 }
@@ -355,12 +382,6 @@ impl App {
             }
         }
     }
-
-    fn tap(&mut self, x: f32, y: f32) {
-        if let Some(game) = self.game.as_mut() {
-            game.tap(x, y);
-        }
-    }
 }
 
 impl ApplicationHandler for App {
@@ -368,20 +389,20 @@ impl ApplicationHandler for App {
         if self.window.is_some() {
             return;
         }
-        #[allow(unused_mut)]
-        let mut attrs = Window::default_attributes()
-            .with_title("Memory Dungeon")
-            .with_inner_size(winit::dpi::PhysicalSize::new(self.cfg.width, self.cfg.height));
+        let attrs = Window::default_attributes().with_title("Memory Dungeon");
+        // On the web the page's own style sizes the canvas; asking for a size here would fix it at that size.
+        #[cfg(not(target_arch = "wasm32"))]
+        let attrs = attrs.with_inner_size(winit::dpi::PhysicalSize::new(self.cfg.width, self.cfg.height));
         #[cfg(target_arch = "wasm32")]
-        {
+        let attrs = {
             use wasm_bindgen::JsCast;
             use winit::platform::web::WindowAttributesExtWebSys;
             let canvas = web_sys::window()
                 .and_then(|w| w.document())
                 .and_then(|d| d.get_element_by_id("md-canvas"))
                 .and_then(|e| e.dyn_into::<web_sys::HtmlCanvasElement>().ok());
-            attrs = attrs.with_canvas(canvas).with_prevent_default(true);
-        }
+            attrs.with_canvas(canvas).with_prevent_default(true)
+        };
         let window = match event_loop.create_window(attrs) {
             Ok(w) => Arc::new(w),
             Err(e) => return self.fail(format!("window: {e}")),
@@ -419,22 +440,48 @@ impl ApplicationHandler for App {
             WindowEvent::Resized(size) => {
                 if let Some(gpu) = self.gpu.as_mut() {
                     if size.width > 0 && size.height > 0 {
+                        log(&format!("RESIZED {}x{}", size.width, size.height));
                         gpu.config.width = size.width;
                         gpu.config.height = size.height;
                         gpu.surface.configure(&gpu.device, &gpu.config);
                     }
                 }
             }
-            WindowEvent::CursorMoved { position, .. } => self.cursor = (position.x as f32, position.y as f32),
-            WindowEvent::MouseInput { state: ElementState::Pressed, button: MouseButton::Left, .. } => {
-                let (x, y) = self.cursor;
-                self.tap(x, y);
-            }
-            WindowEvent::Touch(touch) if touch.phase == TouchPhase::Started => {
-                self.tap(touch.location.x as f32, touch.location.y as f32);
-            }
             WindowEvent::RedrawRequested => self.frame(),
-            _ => {}
+            event => {
+                if let Some(shell) = self.shell.as_mut() {
+                    match event {
+                        WindowEvent::CursorMoved { position, .. } => {
+                            self.cursor = (position.x as f32, position.y as f32);
+                            shell.hover(self.cursor.0, self.cursor.1);
+                        }
+                        WindowEvent::MouseInput { state: ElementState::Pressed, button: MouseButton::Left, .. } => shell.click(self.cursor.0, self.cursor.1),
+                        WindowEvent::MouseWheel { delta, .. } => shell.wheel(match delta {
+                            MouseScrollDelta::LineDelta(_, y) => y * 60.0,
+                            MouseScrollDelta::PixelDelta(p) => p.y as f32,
+                        }),
+                        WindowEvent::Touch(touch) => {
+                            let (x, y) = (touch.location.x as f32, touch.location.y as f32);
+                            match touch.phase {
+                                TouchPhase::Started => shell.touch_start(x, y),
+                                TouchPhase::Moved => shell.touch_move(x, y),
+                                TouchPhase::Ended => shell.touch_end(),
+                                TouchPhase::Cancelled => {}
+                            }
+                        }
+                        WindowEvent::KeyboardInput { event, .. } if event.state == ElementState::Pressed => match event.logical_key {
+                            WinitKey::Named(NamedKey::ArrowLeft) => shell.key(Key::Move(-1.0, 0.0)),
+                            WinitKey::Named(NamedKey::ArrowRight) => shell.key(Key::Move(1.0, 0.0)),
+                            WinitKey::Named(NamedKey::ArrowUp) => shell.key(Key::Move(0.0, -1.0)),
+                            WinitKey::Named(NamedKey::ArrowDown) => shell.key(Key::Move(0.0, 1.0)),
+                            WinitKey::Named(NamedKey::Enter | NamedKey::Space) if !event.repeat => shell.key(Key::Enter),
+                            WinitKey::Named(NamedKey::Escape) if !event.repeat => shell.key(Key::Escape),
+                            _ => {}
+                        },
+                        _ => {}
+                    }
+                }
+            }
         }
     }
 

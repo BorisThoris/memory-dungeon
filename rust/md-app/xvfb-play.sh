@@ -1,7 +1,7 @@
 #!/bin/bash
 # Runs the native game on a private Xvfb screen (no window on anyone's desktop) and captures the screen with
 # ImageMagick's `import` at each `SHOT <name>` the test player prints.
-# xvfb-play.sh <binary> <out dir> [game options...]   e.g. --autoplay=slice --require-gpu=3090 --backend=vulkan
+# xvfb-play.sh <binary> <out dir> [game options...]   e.g. --autoplay=tour --require-gpu=3090 --backend=vulkan
 # Run it as `gpuq gpu-vulkan xvfb-play.sh ...` so it holds a GPU slot and Vulkan reaches the RTX 3090 (Dozen).
 set -uo pipefail
 bin=$1; out=$2; shift 2

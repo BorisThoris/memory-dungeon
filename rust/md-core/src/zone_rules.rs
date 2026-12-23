@@ -45,7 +45,7 @@ fn hidden_pair_count(run: &RunState) -> f64 {
 }
 
 /// `zonePairsAvailable`.
-fn zone_pairs_available(run: &RunState) -> f64 {
+pub fn zone_pairs_available(run: &RunState) -> f64 {
     let Some(board) = run.board.as_ref() else { return 0.0 };
     if run.status != "playing" || is_zone_active(run) || !board.flipped_tile_ids.is_empty() {
         return 0.0;

@@ -73,3 +73,19 @@ pub fn reduce_command(run: &str, command: &str) -> String {
         Err(Refusal::Unsupported(feature)) => json!({ "refused": feature }).to_string(),
     }
 }
+
+/// `storeOffer`: `{"ok": {"rows": [...], "reroll": n}}`.
+#[wasm_bindgen(js_name = storeOffer)]
+pub fn store_offer(run: &str) -> String {
+    let run: RunState = match serde_json::from_str(run) {
+        Ok(run) => run,
+        Err(e) => return error(format!("state.read ({e})")),
+    };
+    match md_core::store_offer_rules::store_offer(&run) {
+        Ok(rows) => {
+            let rows: Vec<Value> = rows.iter().map(|row| row.to_json()).collect();
+            json!({ "ok": { "rows": rows, "reroll": md_core::store_offer_rules::stop_reroll_price(&run) } }).to_string()
+        }
+        Err(feature) => json!({ "refused": feature }).to_string(),
+    }
+}

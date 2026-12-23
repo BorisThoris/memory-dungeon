@@ -1,16 +1,24 @@
-//! The play scene over md-core: the run, the timers the host owns (memorize, resolve), taps turned into md-core
-//! actions, and the flat card list the renderer draws. Every change to the run goes through `md_core::apply`.
-//! The run is read only after an action (`sync`), never per frame: it is JSON-heavy.
+//! The play scene over md-core: the run, the timers the host owns (study, resolve), and taps and tools turned into the
+//! game's own commands. Every change to the run goes through md-core. The run is read after an action (`sync`), never
+//! per frame.
 
-use md_core::{miss_bank, Action, CreateRunOptions, Refusal, RunState};
-use md_render::atlas;
+use md_core::gameplay_core::reduce_gameplay_command;
+use md_core::{Action, CreateRunOptions, Refusal, RunState};
 use md_render::layout::{layout_board, CardPlace, Rect};
-use md_render::{hud, srgb, CardInstance, UiInstance};
+use md_render::{atlas, srgb, CardInstance};
+use md_ui::screens::run::Hud;
+use md_ui::Tool;
+use serde_json::{json, Value};
 
-/// How long a floor's clear banner shows before a tap can descend (ms).
-const CLEAR_HOLD_MS: f64 = 600.0;
-/// Card turn speed: a full turn in this many ms.
+/// How long a cleared board is looked at before its sheet (ms).
+const CLEAR_HOLD_MS: f64 = 900.0;
+/// How long the last pair waits before it is turned for the player.
+const FINAL_PAIR_WAIT_MS: f64 = 450.0;
+/// A full turn of a card in this many ms.
 const FLIP_MS: f32 = 220.0;
+/// `memorizeSkipReward`: a study ended with this share of it left banks one link, then two.
+const SKIP_MIN_SHARE: f64 = 0.2;
+const SKIP_FULL_SHARE: f64 = 0.6;
 
 #[derive(Clone, Debug)]
 pub struct CardView {
@@ -19,6 +27,11 @@ pub struct CardView {
     pub state: String,
     label: [u32; 2],
     panel_cell: u32,
+    /// Lit for the player without being turned: a peek, a flash, the lantern, a storm.
+    lit: bool,
+    pinned: bool,
+    /// Frozen or vined: the rules will not turn it.
+    held: bool,
     /// Shown turn, 0 = face down .. 1 = face up, animated towards the run's.
     pub flip: f32,
     pub place: CardPlace,
@@ -28,40 +41,34 @@ pub struct CardView {
 }
 
 impl CardView {
-    pub fn face_up_in(&self, status: &str) -> bool {
-        status == "memorize" || self.state != "hidden"
+    fn face_up_in(&self, status: &str) -> bool {
+        status == "memorize" || self.lit || self.state != "hidden"
     }
-}
-
-/// What the HUD shows, read from the run after each action.
-#[derive(Clone, Debug, Default)]
-pub struct HudInfo {
-    pub floor: u32,
-    pub matched: u32,
-    pub pairs: u32,
-    pub misses: u32,
-    pub miss_cap: u32,
-    pub score: f64,
 }
 
 pub struct Game {
     pub run: RunState,
     pub cards: Vec<CardView>,
-    strip: Vec<u32>,
-    /// The memorize and resolve countdowns, started from the run's timers.
-    memorize_ms: f64,
-    resolve_ms: f64,
-    clear_ms: f64,
-    pub hud: HudInfo,
-    /// The last action md-core refused, shown until the next one plays.
-    pub refusal: Option<String>,
+    pub hud: Hud,
+    /// The last command's own words, and how long ago.
+    pub message: String,
+    pub message_age_ms: f64,
+    /// A tool waiting for its card, and the first of its two cards or the trait it was given.
+    pub armed: Option<Tool>,
+    armed_with: Option<String>,
     pub misses_total: u32,
-    /// Misses the bank paid for (a miss can be free, e.g. while the floor's grace holds).
-    pub misses_charged: u32,
     pub matches_total: u32,
-    pub floors_cleared: u32,
+    pub best_chain: u32,
+    pub reduce_motion: bool,
+    strip: Vec<u32>,
+    memorize_ms: f64,
+    memorize_window_ms: f64,
+    /// None while a miss waits for the player (`waitOnMiss`).
+    resolve_ms: Option<f64>,
+    clear_ms: f64,
+    idle_ms: f64,
+    commands: u64,
     frame: Rect,
-    pub seed: f64,
 }
 
 pub fn new_run(seed: f64) -> Result<RunState, String> {
@@ -84,30 +91,30 @@ pub fn with_bench_board(mut run: RunState, pairs: usize) -> RunState {
     run
 }
 
-fn misses_in_bank(run: &RunState) -> u32 {
-    miss_bank::read_miss_bank(run).map(|g| miss_bank::sum_misses(&g) as u32).unwrap_or(0)
-}
-
 impl Game {
     pub fn new(run: RunState) -> Self {
-        let seed = run.run_seed;
         let mut game = Game {
             run,
             cards: Vec::new(),
+            hud: Hud::default(),
+            message: String::new(),
+            message_age_ms: f64::MAX,
+            armed: None,
+            armed_with: None,
+            misses_total: 0,
+            matches_total: 0,
+            best_chain: 0,
+            reduce_motion: false,
             strip: atlas::weighted_panel_strip(),
             memorize_ms: 0.0,
-            resolve_ms: 0.0,
+            memorize_window_ms: 0.0,
+            resolve_ms: Some(0.0),
             clear_ms: 0.0,
-            hud: HudInfo::default(),
-            refusal: None,
-            misses_total: 0,
-            misses_charged: 0,
-            matches_total: 0,
-            floors_cleared: 0,
+            idle_ms: 0.0,
+            commands: 0,
             frame: Rect::default(),
-            seed,
         };
-        game.sync();
+        game.sync(None);
         game
     }
 
@@ -115,70 +122,106 @@ impl Game {
         &self.run.status
     }
 
-    /// Plays one action through md-core. A refusal leaves the run as it was and is shown.
-    pub fn apply(&mut self, action: Action) -> bool {
-        let bank_before = misses_in_bank(&self.run);
-        let matched_before = self.run.board.as_ref().map_or(0.0, |b| b.matched_pairs);
-        let level_before = self.hud.floor;
-        let flipped: Vec<String> = self.run.board.as_ref().map(|b| b.flipped_tile_ids.clone()).unwrap_or_default();
+    fn say(&mut self, words: String) {
+        self.message = words;
+        self.message_age_ms = 0.0;
+    }
+
+    /// Plays a gameplay command (`gameplay_core.rs`); true when the rules took it. What it says is shown.
+    fn command(&mut self, kind: &str, fields: Value) -> bool {
+        self.commands += 1;
+        let mut command = json!({ "schemaVersion": 1, "commandId": format!("app:{}", self.commands), "type": kind });
+        if let (Some(into), Value::Object(fields)) = (command.as_object_mut(), fields) {
+            into.extend(fields);
+        }
+        match reduce_gameplay_command(&self.run, &command) {
+            Ok(result) => {
+                // A flip and a turn are seen on the board; everything else says what it did or why not.
+                let quiet = matches!(kind, "board.tile_flip" | "board.turn_resolve" | "board.final_pair_reveal");
+                let words = result.events.iter().rev().find_map(|e| e.get("message").or_else(|| e.get("reason")).and_then(Value::as_str));
+                if let Some(words) = words.filter(|_| !quiet) {
+                    self.say(words.to_string());
+                }
+                if result.accepted {
+                    self.replace(result.run);
+                }
+                result.accepted
+            }
+            Err(Refusal::Unsupported(feature)) => self.refused(kind, &feature),
+        }
+    }
+
+    /// Plays an action that is no gameplay command: the store, the doors, the chain's verbs.
+    pub fn act(&mut self, action: Action) -> bool {
         match md_core::apply(&self.run, &action) {
             Ok(next) => {
-                self.run = next;
-                self.refusal = None;
+                let changed = next != self.run;
+                self.replace(next);
+                changed
             }
-            Err(Refusal::Unsupported(feature)) => {
-                eprintln!("md-core refused {action:?}: {feature}");
-                self.refusal = Some(feature);
-                return false;
-            }
+            Err(Refusal::Unsupported(feature)) => self.refused(&format!("{action:?}"), &feature),
         }
-        self.sync();
-        if self.hud.floor != level_before {
-            self.floors_cleared += 1;
-            self.relayout();
+    }
+
+    fn refused(&mut self, what: &str, feature: &str) -> bool {
+        // `hall.turn_refused` is the rules saying no; anything else is a rule md-core has not ported.
+        if feature != "hall.turn_refused" {
+            crate::platform::log(&format!("md-core refused {what}: {feature}"));
+            self.say(format!("Not ported yet: {feature}"));
         }
-        if matches!(action, Action::Resolve) && flipped.len() == 2 {
-            let matched_after = self.run.board.as_ref().map_or(0.0, |b| b.matched_pairs);
-            let color = if matched_after > matched_before {
-                self.matches_total += 1;
-                srgb(120, 230, 140, 255)
-            } else {
-                self.misses_total += 1;
-                self.misses_charged += bank_before.saturating_sub(misses_in_bank(&self.run));
-                srgb(235, 80, 70, 255)
-            };
-            for card in self.cards.iter_mut().filter(|c| flipped.contains(&c.id)) {
+        false
+    }
+
+    fn replace(&mut self, next: RunState) {
+        let before = std::mem::replace(&mut self.run, next);
+        self.sync(Some(&before));
+        let stat = |run: &RunState, key: &str| md_core::common::stat(run, key);
+        let matched = stat(&self.run, "matchesFound") - stat(&before, "matchesFound");
+        let missed = stat(&self.run, "mismatches") - stat(&before, "mismatches");
+        self.matches_total += matched.max(0.0) as u32;
+        self.misses_total += missed.max(0.0) as u32;
+        self.best_chain = self.best_chain.max(self.hud.combo);
+        if matched > 0.0 || missed > 0.0 {
+            let color = if matched > 0.0 { srgb(120, 230, 140, 255) } else { srgb(235, 80, 70, 255) };
+            let turned = before.board.as_ref().map(|b| b.flipped_tile_ids.clone()).unwrap_or_default();
+            for card in self.cards.iter_mut().filter(|c| turned.contains(&c.id)) {
                 card.flash_ms = 700.0;
                 card.flash = color;
             }
         }
-        true
     }
 
     /// Re-reads the run: card states, the HUD and the host timers. Animated values are kept by card id.
-    fn sync(&mut self) {
+    fn sync(&mut self, before: Option<&RunState>) {
+        self.hud = Hud::read(&self.run);
+        self.idle_ms = 0.0;
         let Some(board) = self.run.board.as_ref() else {
             self.cards.clear();
             return;
         };
-        let same_board = self.cards.len() == board.tiles.len() && self.cards.iter().zip(&board.tiles).all(|(c, t)| c.id == t.id);
-        if same_board {
-            for (card, tile) in self.cards.iter_mut().zip(&board.tiles) {
-                card.state = tile.state.clone();
-            }
-        } else {
+        let list = |key: &str| md_core::state::string_array(self.run.get(key));
+        let mut lit: Vec<String> = list("lanternLitTileIds");
+        lit.extend(list("realmLitTileIds"));
+        lit.extend(self.run.peek_revealed_tile_ids.iter().chain(&self.run.flash_pair_revealed_tile_ids).cloned());
+        let pinned = list("pinnedTileIds");
+        let same_board = self.cards.len() == board.tiles.len() && self.cards.iter().zip(&board.tiles).all(|(c, t)| c.id == t.id && c.pair_key == t.pair_key);
+        if !same_board {
+            let mut old: std::collections::HashMap<String, f32> = self.cards.drain(..).map(|c| (c.id, c.flip)).collect();
             self.cards = board
                 .tiles
                 .iter()
                 .map(|t| {
-                    let symbol = t.rest.get("symbol").and_then(|v| v.as_str()).unwrap_or("?");
+                    let symbol = t.rest.get("symbol").and_then(Value::as_str).unwrap_or("?");
                     CardView {
                         id: t.id.clone(),
                         pair_key: t.pair_key.clone(),
                         state: t.state.clone(),
                         label: CardInstance::pack_label(symbol),
                         panel_cell: atlas::panel_cell_for(symbol, &t.pair_key, &self.strip),
-                        flip: 0.0,
+                        lit: false,
+                        pinned: false,
+                        held: false,
+                        flip: old.remove(&t.id).unwrap_or(0.0),
                         place: CardPlace::default(),
                         flash_ms: 0.0,
                         flash: [0; 4],
@@ -186,24 +229,30 @@ impl Game {
                 })
                 .collect();
         }
-        let real_pairs = {
-            let mut keys: Vec<&str> = board.tiles.iter().map(|t| t.pair_key.as_str()).filter(|k| *k != md_core::common::WILD_PAIR_KEY).collect();
-            keys.sort_unstable();
-            keys.dedup();
-            keys.len() as u32
+        for (card, tile) in self.cards.iter_mut().zip(&board.tiles) {
+            card.state = tile.state.clone();
+            card.lit = lit.contains(&card.id);
+            card.pinned = pinned.contains(&card.id);
+            card.held = md_core::realm_hold_policy::held(tile);
+        }
+        // A timer starts when its phase begins: pinning a card must not start the clock again.
+        let entered = |status: &str| {
+            self.run.status == status
+                && before.map_or(true, |b| b.status != status || b.board.as_ref().map(|x| x.level) != self.run.board.as_ref().map(|x| x.level))
         };
-        self.hud = HudInfo {
-            floor: board.level as u32,
-            matched: board.matched_pairs as u32,
-            pairs: real_pairs,
-            misses: misses_in_bank(&self.run),
-            miss_cap: miss_bank::miss_bank_cap_plain(&self.run) as u32,
-            score: self.run.stats.get("totalScore").and_then(|v| v.as_f64()).unwrap_or(0.0),
-        };
-        self.memorize_ms = self.run.timer_state.memorize_remaining_ms.unwrap_or(0.0);
-        self.resolve_ms = self.run.timer_state.resolve_remaining_ms.unwrap_or(0.0);
-        if self.run.status == "levelComplete" {
+        if entered("memorize") {
+            self.memorize_window_ms = self.run.timer_state.memorize_remaining_ms.unwrap_or(0.0);
+            self.memorize_ms = self.memorize_window_ms;
+        }
+        let up = |run: &RunState| run.board.as_ref().map_or(0, |b| b.flipped_tile_ids.len());
+        if entered("resolving") || before.is_some_and(|b| up(b) != up(&self.run)) {
+            self.resolve_ms = self.run.timer_state.resolve_remaining_ms;
+        }
+        if entered("levelComplete") {
             self.clear_ms = CLEAR_HOLD_MS;
+        }
+        if self.run.status != "playing" {
+            self.disarm();
         }
         if !same_board {
             self.relayout();
@@ -225,32 +274,55 @@ impl Game {
         }
     }
 
-    /// Advances the host timers and the card animations by `dt` ms; a timer that runs out plays its action.
-    /// `timers` is false while the test player holds the board still for a screenshot.
+    /// Advances the host timers and the card animations by `dt` ms; a timer that runs out plays its command.
+    /// `timers` is false under a sheet, and while the test player holds the board still.
     pub fn update(&mut self, dt: f64, timers: bool) {
-        match if timers { self.run.status.as_str() } else { "" } {
-            "memorize" => {
-                self.memorize_ms -= dt;
-                if self.memorize_ms <= 0.0 {
-                    self.apply(Action::Study);
+        self.message_age_ms += dt;
+        if timers {
+            match self.run.status.as_str() {
+                "memorize" => {
+                    self.memorize_ms -= dt;
+                    if self.memorize_ms <= 0.0 {
+                        self.command("phase.memorize_complete", json!({}));
+                    }
                 }
-            }
-            "resolving" => {
-                self.resolve_ms -= dt;
-                if self.resolve_ms <= 0.0 {
-                    self.apply(Action::Resolve);
+                "resolving" => {
+                    if let Some(left) = self.resolve_ms.as_mut() {
+                        *left -= dt;
+                        if *left <= 0.0 {
+                            self.resolve();
+                        }
+                    }
                 }
+                "playing" if self.armed.is_none() => {
+                    self.idle_ms += dt;
+                    if self.idle_ms > FINAL_PAIR_WAIT_MS && md_core::final_pair_rules::reveal_final_pair(&self.run).is_some() {
+                        self.command("board.final_pair_reveal", json!({}));
+                    }
+                }
+                "levelComplete" => self.clear_ms -= dt,
+                _ => {}
             }
-            "levelComplete" => self.clear_ms -= dt,
-            _ => {}
         }
         let status = self.run.status.clone();
-        let step = dt as f32 / FLIP_MS;
+        let step = if self.reduce_motion { 1.0 } else { dt as f32 / FLIP_MS };
         for card in &mut self.cards {
             let target = if card.face_up_in(&status) { 1.0 } else { 0.0 };
             card.flip = if card.flip < target { (card.flip + step).min(target) } else { (card.flip - step).max(target) };
             card.flash_ms = (card.flash_ms - dt as f32).max(0.0);
         }
+    }
+
+    fn resolve(&mut self) {
+        // A turn the reducer will not take would be asked again every frame.
+        if !self.command("board.turn_resolve", json!({})) {
+            self.resolve_ms = None;
+        }
+    }
+
+    /// The cleared board has been looked at.
+    pub fn clear_seen(&self) -> bool {
+        self.run.status == "levelComplete" && self.clear_ms <= 0.0
     }
 
     /// True while any card is still turning or flashing.
@@ -259,55 +331,183 @@ impl Game {
         self.cards.iter().any(|c| c.flash_ms > 0.0 || (c.flip - if c.face_up_in(status) { 1.0 } else { 0.0 }).abs() > 1e-3)
     }
 
-    /// The card under a point, if any.
-    pub fn card_at(&self, x: f32, y: f32) -> Option<usize> {
-        self.cards.iter().rposition(|c| c.place.rect().contains(x, y))
+    pub fn memorize_left_ms(&self) -> Option<f64> {
+        (self.run.status == "memorize").then_some(self.memorize_ms.max(0.0))
     }
 
-    /// A tap or click at (x, y), as the game reads it in the current phase.
-    pub fn tap(&mut self, x: f32, y: f32) {
+    /// Ends the study now; the sooner, the more momentum it banks (`memorizeSkipReward`).
+    pub fn start_early(&mut self) {
+        let share = if self.memorize_window_ms > 0.0 { self.memorize_ms / self.memorize_window_ms } else { 0.0 };
+        let momentum = if share >= SKIP_FULL_SHARE { 2 } else if share >= SKIP_MIN_SHARE { 1 } else { 0 };
+        self.command("phase.memorize_complete", json!({ "skipMomentum": momentum }));
+    }
+
+    pub fn descend(&mut self) -> bool {
+        self.command("floor.advance", json!({}))
+    }
+
+    /// A card pressed, as the game reads it now: a Flurry grab, an armed tool's target, or a flip.
+    pub fn press_card(&mut self, index: usize) {
+        let Some(card) = self.cards.get(index) else { return };
+        let (id, hidden) = (card.id.clone(), card.state == "hidden");
+        if let Some(tool) = self.armed {
+            return self.aim(tool, id, index);
+        }
         match self.run.status.as_str() {
-            // A tap ends the study early, as the Study button does.
-            "memorize" => {
-                self.apply(Action::Study);
+            "memorize" if md_core::flurry_rules::can_flurry_grab(&self.run) => match md_core::flurry_rules::flurry_press(&self.run, &id) {
+                Ok(next) => self.replace(next),
+                Err(Refusal::Unsupported(feature)) => {
+                    self.refused("flurry", &feature);
+                }
+            },
+            // The Zone turns cards without resolving them.
+            "playing" if self.run.get("zone").is_some_and(|z| !z.is_null()) => {
+                self.act(Action::ZoneFlip { tile_id: id });
             }
             "playing" => {
-                if let Some(i) = self.card_at(x, y) {
-                    if self.cards[i].state == "hidden" {
-                        let id = self.cards[i].id.clone();
-                        self.apply(Action::Flip { tile_id: id });
-                    }
-                }
+                self.command("board.tile_flip", json!({ "targetTileId": id }));
             }
-            "levelComplete" if self.clear_ms <= 0.0 => {
-                self.apply(Action::Descend);
+            // A third card is the Gambit's; a card already up says the miss has been seen.
+            "resolving" if hidden && self.run.gambit_available_this_floor && !self.run.gambit_third_flip_used => {
+                self.command("board.tile_flip", json!({ "targetTileId": id }));
             }
-            "gameOver" => {
-                if let Ok(run) = new_run(self.seed + 1.0) {
-                    self.seed += 1.0;
-                    self.run = run;
-                    self.cards.clear();
-                    self.sync();
-                }
-            }
+            "resolving" if !hidden => self.resolve(),
             _ => {}
         }
     }
 
-    pub fn memorize_left_ms(&self) -> f64 {
-        self.memorize_ms.max(0.0)
+    fn disarm(&mut self) {
+        self.armed = None;
+        self.armed_with = None;
+    }
+
+    fn arm(&mut self, tool: Tool, words: &str) {
+        self.armed = Some(tool);
+        self.armed_with = None;
+        self.say(words.to_string());
+    }
+
+    /// A dock tool pressed: it acts at once, or waits for its card; pressed again, it is put away.
+    pub fn press_tool(&mut self, tool: Tool, tr: &md_ui::Tr) {
+        if self.armed == Some(tool) {
+            self.disarm();
+            self.message.clear();
+            return;
+        }
+        self.disarm();
+        let face_up = self.run.board.as_ref().and_then(|b| b.flipped_tile_ids.first()).cloned().unwrap_or_default();
+        match tool {
+            Tool::Shuffle => { self.command("board.shuffle", json!({})); }
+            Tool::Undo => { self.command("board.undo_resolve", json!({})); }
+            Tool::Bomb => { self.command("board.bomb", json!({ "targetTileId": face_up })); }
+            Tool::Crucible => { self.command("board.crucible", json!({ "targetTileId": face_up })); }
+            Tool::StormGlass => { self.command("board.storm_glass", json!({})); }
+            Tool::StillBell => { self.command("board.still_bell", json!({})); }
+            Tool::Hold => {
+                let holding = self.run.get("holding") == Some(&Value::Bool(true));
+                self.act(if holding { Action::Release } else { Action::Hold });
+            }
+            Tool::Ignite => {
+                let open = self.run.get("zone").is_some_and(|z| !z.is_null());
+                self.act(if open { Action::ZoneResolve } else { Action::Ignite });
+            }
+            Tool::Reprise => { self.act(Action::Reprise); }
+            Tool::MisersPurse if self.choices(tool, tr).is_empty() => { self.command("run.take_relic", json!({ "relicId": "misers_purse" })); }
+            Tool::Swap => self.arm(tool, tr.t("Tap the first hidden tile to move")),
+            Tool::Row => self.arm(tool, tr.t("Tap any tile to shuffle its row")),
+            Tool::Peek | Tool::Pin | Tool::Meteor => self.arm(tool, tr.t("Tap hidden tile")),
+            Tool::Sweep | Tool::Inscribe | Tool::Carve | Tool::MisersPurse => self.arm(tool, tr.t("Choose")),
+        }
+    }
+
+    /// What an armed tool still asks for: (id, name).
+    pub fn choices(&self, tool: Tool, tr: &md_ui::Tr) -> Vec<(String, String)> {
+        use md_core::trait_charge_rules::{sweep_blocked, INSCRIBE_TRAITS, SWEEP_TRAITS};
+        let named = |ids: Vec<&str>| {
+            let name = |id: &str| match id {
+                "echo" => tr.t("Echo").to_string(),
+                "heavy" => tr.t("Heavy").to_string(),
+                "conduit" => tr.t("Conduit").to_string(),
+                "stasis" => tr.t("Stasis").to_string(),
+                "up" => tr.t("Up").to_string(),
+                "right" => tr.t("Right").to_string(),
+                "down" => tr.t("Down").to_string(),
+                "left" => tr.t("Left").to_string(),
+                relic => tr.t(md_core::store_offer_rules::relic_title(relic)).to_string(),
+            };
+            ids.into_iter().map(|id| (id.to_string(), name(id))).collect::<Vec<_>>()
+        };
+        match tool {
+            Tool::Sweep => named(SWEEP_TRAITS.into_iter().filter(|kind| !sweep_blocked(&self.run, kind)).collect()),
+            Tool::Inscribe if self.armed_with.is_none() => named(INSCRIBE_TRAITS.to_vec()),
+            Tool::Carve => named(vec!["up", "right", "down", "left"]),
+            // With every slot held the purse needs a relic to replace; the rules take one of these four.
+            Tool::MisersPurse if self.run.relics.len() >= 4 => {
+                named(["deep_pockets", "gilded_chain", "long_look", "tallow_candle"].into_iter().filter(|id| self.run.has_relic(id)).collect())
+            }
+            _ => Vec::new(),
+        }
+    }
+
+    pub fn press_choice(&mut self, id: String, tr: &md_ui::Tr) {
+        match self.armed {
+            Some(Tool::Sweep) => { self.command("board.sweep", json!({ "trait": id })); }
+            Some(Tool::Carve) => { self.act(Action::Carve { direction: id }); }
+            Some(Tool::MisersPurse) => { self.command("run.take_relic", json!({ "relicId": "misers_purse", "replaceRelicId": id })); }
+            Some(Tool::Inscribe) => {
+                self.say(tr.t("Tap hidden tile").to_string());
+                self.armed_with = Some(id);
+                return;
+            }
+            _ => {}
+        }
+        self.disarm();
+    }
+
+    /// An armed tool's card. A refused one leaves the tool in hand, with the reason shown.
+    fn aim(&mut self, tool: Tool, id: String, index: usize) {
+        let taken = match tool {
+            Tool::Peek => self.command("board.peek", json!({ "targetTileId": id })),
+            Tool::Pin => self.command("board.pin_toggle", json!({ "targetTileId": id })),
+            Tool::Meteor => self.command("board.meteor", json!({ "targetTileId": id })),
+            Tool::Row => {
+                let columns = self.run.board.as_ref().map_or(1, md_core::board_turn_event_facts::safe_board_columns);
+                self.command("board.region_shuffle", json!({ "rowIndex": index / columns }))
+            }
+            Tool::Swap => match self.armed_with.take() {
+                None => {
+                    self.armed_with = Some(id);
+                    return;
+                }
+                Some(first) => self.command("board.tile_swap", json!({ "firstTileId": first, "secondTileId": id })),
+            },
+            Tool::Inscribe => match self.armed_with.clone() {
+                Some(kind) => self.command("board.inscribe", json!({ "targetTileId": id, "trait": kind })),
+                None => return,
+            },
+            _ => true,
+        };
+        if taken {
+            self.disarm();
+        }
     }
 
     pub fn card_instances(&self, out: &mut Vec<CardInstance>) {
         out.clear();
-        let dim = srgb(150, 150, 150, 255);
-        // Sticky fingers: the card the rules will not let a turn open with shows an amber rim.
-        let sticky = self.run.sticky_block_index.filter(|_| self.run.status == "playing" && self.run.board.as_ref().is_some_and(|b| b.flipped_tile_ids.is_empty()));
+        let opening = self.run.status == "playing" && self.run.board.as_ref().is_some_and(|b| b.flipped_tile_ids.is_empty());
+        let sticky = self.run.sticky_block_index.filter(|_| opening);
         for (index, c) in self.cards.iter().enumerate() {
-            let matched = c.state == "matched";
+            if c.state == "removed" && c.flash_ms <= 0.0 {
+                continue;
+            }
+            let hidden = c.state == "hidden";
             let glow = if c.flash_ms > 0.0 {
                 [c.flash[0], c.flash[1], c.flash[2], (255.0 * (c.flash_ms / 700.0).min(1.0)) as u8]
-            } else if sticky == Some(index as f64) && c.state == "hidden" {
+            } else if self.armed_with.as_deref() == Some(&c.id) || (c.pinned && hidden) {
+                srgb(255, 214, 120, 230)
+            } else if c.held && hidden {
+                srgb(150, 214, 255, 230)
+            } else if sticky == Some(index as f64) && hidden {
                 srgb(240, 170, 60, 200)
             } else {
                 [0; 4]
@@ -320,60 +520,9 @@ impl Game {
                 back_cell: atlas::CELL_BACK,
                 panel_cell: c.panel_cell,
                 label: c.label,
-                tint: if matched && c.flash_ms <= 0.0 { dim } else { [255; 4] },
+                tint: if c.state == "matched" && c.flash_ms <= 0.0 { srgb(150, 150, 150, 255) } else { [255; 4] },
                 glow,
             });
-        }
-    }
-
-    /// The HUD: the run bar (floor, pairs, miss bank as pips, score) and the phase banner.
-    pub fn hud_quads(&self, out: &mut Vec<UiInstance>, w: f32, h: f32, bar_h: f32) {
-        out.clear();
-        let px = ((bar_h * 0.42 / 8.0).floor() * 8.0).max(8.0);
-        let ink = srgb(236, 224, 196, 255);
-        let gold = srgb(240, 196, 110, 255);
-        hud::rect(out, 0.0, 0.0, w, bar_h, srgb(14, 12, 20, 235));
-        hud::rect(out, 0.0, bar_h - 2.0, w, 2.0, srgb(120, 92, 48, 255));
-        let y = (bar_h - px) / 2.0;
-        let pad = px;
-        let floor = format!("FLOOR {}", self.hud.floor);
-        hud::text(out, pad, y, px, gold, &floor);
-        let pairs = format!("PAIRS {}/{}", self.hud.matched, self.hud.pairs);
-        let x = pad + hud::text_width(&floor, px) + 2.0 * px;
-        hud::text(out, x, y, px, ink, &pairs);
-        // The miss bank: a filled pip per miss held, an empty one up to the cap.
-        let label = "MISSES";
-        let x = x + hud::text_width(&pairs, px) + 2.0 * px;
-        hud::text(out, x, y, px, ink, label);
-        let pip = px * 0.8;
-        let mut px_x = x + hud::text_width(label, px) + px * 0.6;
-        for i in 0..self.hud.miss_cap.max(self.hud.misses) {
-            let held = i < self.hud.misses;
-            let c = if held { srgb(230, 70, 70, 255) } else { srgb(70, 56, 60, 255) };
-            hud::rect(out, px_x, y + (px - pip) / 2.0, pip, pip, c);
-            px_x += pip * 1.4;
-        }
-        let score = format!("SCORE {}", self.hud.score as i64);
-        hud::text(out, w - pad - hud::text_width(&score, px), y, px, ink, &score);
-
-        let banner = match self.run.status.as_str() {
-            "memorize" => Some(format!("MEMORIZE  {:.1}s   TAP TO START", self.memorize_left_ms() / 1000.0)),
-            "levelComplete" => Some(format!("FLOOR {} CLEAR   TAP TO DESCEND", self.hud.floor)),
-            "gameOver" => Some("THE RUN IS OVER   TAP FOR A NEW RUN".to_string()),
-            _ => None,
-        };
-        let banner = match &self.refusal {
-            Some(f) => Some(format!("NOT PORTED YET: {f}")),
-            None => banner,
-        };
-        if let Some(text) = banner {
-            let bpx = px.max(16.0);
-            let bh = bpx * 2.2;
-            let by = h - bh - bpx * 0.6;
-            let bw = (hud::text_width(&text, bpx) + 2.0 * bpx).min(w);
-            hud::rect(out, (w - bw) / 2.0, by, bw, bh, srgb(14, 12, 20, 225));
-            hud::rect(out, (w - bw) / 2.0, by, bw, 2.0, srgb(120, 92, 48, 255));
-            hud::text_centered(out, w / 2.0, by + (bh - bpx) / 2.0, bpx, gold, &text);
         }
     }
 }

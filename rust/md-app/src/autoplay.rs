@@ -1,48 +1,42 @@
-//! A test player that plays through the same path a person does: it picks a card, taps the centre of its rectangle,
-//! and `Game::tap` hit-tests and sends md-core the flip. It reads the deal (it is a test player, not a fair one),
-//! makes one deliberate miss on each floor so the miss bank is seen to drop, then matches pair by pair.
-//! At each moment worth a screenshot it prints `SHOT <name>` and holds still for `SHOT_HOLD_MS`.
+//! A test player that plays through the same path a person does: it clicks the middle of a card or a button, and the shell
+//! reads the click. It knows the deal (it is a test player, not a fair one). At each moment worth a picture it prints
+//! `SHOT <name>` and holds still for `SHOT_HOLD_MS`.
 
-use crate::game::Game;
+use crate::shell::{Key, Sheet, Shell};
+use md_ui::{Press, Tool};
 
 pub const SHOT_HOLD_MS: f64 = 1500.0;
+/// The tour plays to this floor, past two stops, then misses until the run ends.
+const LAST_FLOOR: u32 = 7;
 
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum Mode {
-    /// Floor 1 to its clear and into floor 2, with screenshots on the way.
-    Slice,
+    /// Every screen: the menu, settings, a run through the stop at floor 3 to its end.
+    Tour,
     /// Match a pair about every second on the bench board and stay on it (the frame-time bench).
     Bench,
 }
 
 pub struct Autoplay {
     mode: Mode,
-    pace_ms: f64,
     wait_ms: f64,
     pub hold_ms: f64,
-    missed_on_floor: u32,
     shots: Vec<&'static str>,
-    /// Cards a tap did not turn this turn (the rules refused them: sticky fingers, frost, ...); tried last.
+    /// Cards a click did not turn this turn (frozen, vined, sticky): tried last.
     refused: Vec<usize>,
+    last_up: usize,
+    bought: bool,
     pub done: bool,
 }
 
 impl Autoplay {
     pub fn new(mode: Mode) -> Self {
-        Autoplay {
-            mode,
-            pace_ms: if mode == Mode::Bench { 200.0 } else { 260.0 },
-            wait_ms: 400.0,
-            hold_ms: 0.0,
-            missed_on_floor: 0,
-            shots: Vec::new(),
-            refused: Vec::new(),
-            done: false,
-        }
+        Autoplay { mode, wait_ms: 600.0, hold_ms: 0.0, shots: Vec::new(), refused: Vec::new(), last_up: 0, bought: false, done: false }
     }
 
+    /// Asks for a picture once; true while it is being taken.
     fn shot(&mut self, name: &'static str) -> bool {
-        if self.mode != Mode::Slice || self.shots.contains(&name) {
+        if self.mode != Mode::Tour || self.shots.contains(&name) {
             return false;
         }
         self.shots.push(name);
@@ -51,106 +45,126 @@ impl Autoplay {
         true
     }
 
-    /// Taps a card's centre; a card the rules would not turn is remembered and skipped until the turn moves on.
-    fn tap_card(&mut self, game: &mut Game, index: usize) -> bool {
-        let rect = game.cards[index].place.rect();
-        game.tap(rect.x + rect.w / 2.0, rect.y + rect.h / 2.0);
-        let turned = game.cards[index].state != "hidden";
-        if turned {
-            self.refused.clear();
-        } else {
-            self.refused.push(index);
+    fn button(&self, shell: &mut Shell, wanted: impl Fn(&Press) -> bool) -> bool {
+        let at = shell.find(wanted);
+        if let Some((x, y)) = at {
+            shell.click(x, y);
         }
-        turned
+        at.is_some()
     }
 
-    /// One step of the player; returns true while it holds the game still for a screenshot.
-    pub fn update(&mut self, game: &mut Game, dt: f64) -> bool {
+    fn card(&mut self, shell: &mut Shell, index: usize) {
+        let Some(rect) = shell.game.as_ref().and_then(|g| g.cards.get(index)).map(|c| c.place.rect()) else { return };
+        shell.click(rect.x + rect.w / 2.0, rect.y + rect.h / 2.0);
+        self.refused.push(index);
+    }
+
+    /// One step; true while the game is held still for a picture.
+    pub fn update(&mut self, shell: &mut Shell, dt: f64) -> bool {
         if self.hold_ms > 0.0 {
             self.hold_ms -= dt;
             return true;
         }
-        if self.done {
-            return false;
-        }
-        // The deliberate miss, caught face up before the resolve timer turns it back.
-        if self.mode == Mode::Slice && game.status() == "resolving" && game.misses_total == 0 && game.matches_total == 0 {
-            let up = game.cards.iter().filter(|c| c.state == "flipped");
-            if up.clone().count() == 2 && up.clone().all(|c| c.flip >= 0.999) {
-                return self.shot("2-miss-turned");
-            }
-            return false;
-        }
         self.wait_ms -= dt;
-        if self.wait_ms > 0.0 || game.animating() {
+        if self.done || self.wait_ms > 0.0 || shell.game.as_ref().is_some_and(|g| g.animating()) {
             return false;
         }
-        self.wait_ms = self.pace_ms;
-        let floor = game.hud.floor;
-        match game.status() {
+        self.wait_ms = if self.mode == Mode::Bench { 200.0 } else { 120.0 };
+        match shell.sheet {
+            Sheet::Settings => {
+                if !self.shot("02-settings") {
+                    self.button(shell, |p| *p == Press::Back);
+                }
+            }
+            Sheet::Pause => {
+                if !self.shot("05-pause") {
+                    self.button(shell, |p| *p == Press::Resume);
+                }
+            }
+            Sheet::Clear => {
+                if self.mode == Mode::Tour && !self.shot("07-clear") {
+                    self.button(shell, |p| matches!(p, Press::Door(_)));
+                    self.button(shell, |p| *p == Press::Descend);
+                }
+            }
+            Sheet::Store => {
+                if self.mode == Mode::Bench || self.shot("08-store") {
+                    return false;
+                }
+                if !self.bought {
+                    self.bought = true;
+                    self.button(shell, |p| matches!(p, Press::Buy(_)));
+                } else if !self.shot("09-store-bought") {
+                    if self.shots.contains(&"10-store-end") {
+                        self.button(shell, |p| *p == Press::Descend);
+                    } else {
+                        shell.scroll_to_end();
+                        self.shot("10-store-end");
+                    }
+                }
+            }
+            Sheet::Results => {
+                self.done = !self.shot("11-results");
+            }
+            Sheet::None => self.play(shell),
+        }
+        false
+    }
+
+    fn play(&mut self, shell: &mut Shell) {
+        let Some(game) = shell.game.as_ref() else {
+            if !self.shot("01-menu") {
+                let settings = !self.shots.contains(&"02-settings");
+                self.button(shell, |p| *p == if settings { Press::Settings } else { Press::Play });
+            }
+            return;
+        };
+        let (floor, combo, status) = (game.hud.floor, game.hud.combo, game.status().to_string());
+        let up: Vec<usize> = (0..game.cards.len()).filter(|&i| game.cards[i].state == "flipped").collect();
+        if up.len() != self.last_up {
+            self.last_up = up.len();
+            self.refused.clear();
+        }
+        match status.as_str() {
             "memorize" => {
-                if self.mode == Mode::Bench {
-                    game.tap(0.0, 0.0);
-                } else if floor == 1 && game.memorize_left_ms() < 2500.0 {
-                    self.shot("1-memorize");
-                } else if floor >= 2 {
-                    self.shot("6-next-floor-memorize");
-                    self.done = true;
+                if !self.shot("03-memorize") {
+                    shell.key(Key::Enter);
                 }
             }
             "playing" => {
-                let flipped: Vec<usize> = (0..game.cards.len()).filter(|&i| game.cards[i].state == "flipped").collect();
-                let refused = self.refused.clone();
-                let hidden = |g: &Game, i: usize| g.cards[i].state == "hidden" && !refused.contains(&i);
-                if self.mode == Mode::Slice && game.matches_total == 1 && game.misses_total >= 1 && self.shot("4-first-match") {
-                    return true;
+                if combo >= 2 && self.shot("04-playing") {
+                    return;
                 }
-                if self.mode == Mode::Slice && game.misses_total >= 1 && self.missed_on_floor == floor && self.shot("3-after-miss") {
-                    return true;
+                if self.shots.contains(&"04-playing") && !self.shots.contains(&"05-pause") {
+                    self.button(shell, |p| *p == Press::Pause);
+                    return;
                 }
-                match flipped.as_slice() {
-                    [] => {
-                        // The deliberate miss: two hidden cards of different pairs, once per floor.
-                        if self.mode == Mode::Slice && self.missed_on_floor != floor {
-                            let first = (0..game.cards.len()).find(|&i| hidden(game, i));
-                            if let Some(a) = first {
-                                let key = game.cards[a].pair_key.clone();
-                                if let Some(b) = (0..game.cards.len()).find(|&i| hidden(game, i) && game.cards[i].pair_key != key) {
-                                    if self.tap_card(game, a) {
-                                        self.missed_on_floor = floor;
-                                        if game.status() == "playing" {
-                                            self.tap_card(game, b);
-                                        }
-                                    }
-                                    return false;
-                                }
-                            }
+                let hidden: Vec<usize> = (0..game.cards.len()).filter(|&i| game.cards[i].state == "hidden").collect();
+                if floor == 2 && up.is_empty() && !self.shots.contains(&"06-peek") {
+                    if game.armed != Some(Tool::Peek) && self.refused.is_empty() {
+                        if !self.button(shell, |p| *p == Press::Tool(Tool::Peek)) {
+                            self.shot("06-peek");
                         }
-                        if let Some(a) = (0..game.cards.len()).find(|&i| hidden(game, i)) {
-                            self.tap_card(game, a);
-                        }
+                    } else if game.armed == Some(Tool::Peek) {
+                        self.card(shell, hidden[0]);
+                    } else {
+                        self.refused.clear();
+                        self.shot("06-peek");
                     }
-                    [a] => {
-                        let key = game.cards[*a].pair_key.clone();
-                        let partner = (0..game.cards.len()).find(|&i| hidden(game, i) && game.cards[i].pair_key == key);
-                        if let Some(b) = partner.or_else(|| (0..game.cards.len()).find(|&i| hidden(game, i))) {
-                            self.tap_card(game, b);
-                        }
-                    }
-                    _ => {}
+                    return;
+                }
+                let fits = |i: &usize| {
+                    let same = up.first().is_some_and(|&a| game.cards[a].pair_key == game.cards[*i].pair_key);
+                    up.is_empty() || same != (floor >= LAST_FLOOR && self.mode == Mode::Tour)
+                };
+                let fresh = |i: &usize| !self.refused.contains(i);
+                let next = hidden.iter().copied().find(|i| fits(i) && fresh(i)).or_else(|| hidden.iter().copied().find(fresh));
+                match next {
+                    Some(index) => self.card(shell, index),
+                    None => self.refused.clear(),
                 }
             }
-            // The bench stays on its board (every card face up) so each frame draws the same card count.
-            "levelComplete" if self.mode == Mode::Bench => {}
-            "levelComplete" => {
-                if !self.shot("5-floor-clear") {
-                    game.tap(0.0, 0.0);
-                }
-            }
-            _ => {
-                game.tap(0.0, 0.0);
-            }
+            _ => {}
         }
-        false
     }
 }

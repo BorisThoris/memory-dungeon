@@ -74,6 +74,54 @@ fn supply(run: &RunState, id: &str) -> Option<(f64, f64)> {
         .map(|(_, base, step)| (*base, *step))
 }
 
+/// What a supply's row says: its price now, and for a life what the bank holds.
+pub struct SupplyRow {
+    pub price: f64,
+    pub mercy: bool,
+    pub misses_left: Option<f64>,
+    pub miss_cap: f64,
+}
+
+/// A supply's row on the run's shelf; None when the shelf does not carry it.
+pub fn supply_row(run: &RunState, id: &str) -> Option<SupplyRow> {
+    supply(run, id).map(|(base, step)| priced_supply(run, id, base, step))
+}
+
+fn priced_supply(run: &RunState, id: &str, base: f64, step: f64) -> SupplyRow {
+    let listed = base + step * purchase_count(run, id);
+    let price_scarce = if nni(run.run_rules_version) >= SCARCE_GOLD_FROM {
+        (listed * SUPPLY_PRICE_SCALE * act_price_factor(run)).ceil()
+    } else {
+        listed
+    };
+    // Depth 6 (`depth-rules.ts`): a quarter more, rounded up.
+    let price_listed = dearer(run, price_scarce);
+    let gold = run_gold(run);
+    let left = misses_left(run);
+    let cap = miss_bank_cap_plain(run);
+    // `missMercyOffered`: a life for whatever gold is left, once a floor, when the bank is under half.
+    let mercy = id == "miss"
+        && run.run_rules_version >= RELICS_DECIDE_FROM
+        && run.get("storeMercyFloor").and_then(Value::as_f64) != Some(board_level(run).unwrap_or(0.0))
+        && left.is_some_and(|l| l * 2.0 < cap)
+        && gold < price_listed;
+    let price = if mercy { gold } else { price_listed };
+    SupplyRow { price, mercy, misses_left: left, miss_cap: cap }
+}
+
+/// `storePrice` of a relic at the rules the camp shelf ranks its offers (116 on); None for a relic it does not sell.
+pub fn listed_price(run: &RunState, id: &str) -> Option<f64> {
+    let &(_, base, step) = crate::stop_choice_rules::relic_prices(run.run_rules_version)?.iter().find(|(r, _, _)| *r == id)?;
+    let ranked = crate::stop_shelf_catalog::RANKED_RELIC_IDS.contains(&id) && !run.has_relic(id);
+    let steps = if ranked { nni_value(run.get("stopOfferRanks").and_then(|r| r.get(id))).clamp(1.0, 3.0) - 1.0 } else { purchase_count(run, id) };
+    Some(dearer(run, ((base + step * steps) * RELIC_PRICE_SCALE * act_price_factor(run)).ceil()))
+}
+
+/// `rerollPrice`: what drawing the stop's relics again costs now.
+pub fn reroll_price(run: &RunState) -> f64 {
+    dearer(run, ((STOP_REROLL_BASE + STOP_REROLL_STEP * run.nni("stopRerolls")) * RELIC_PRICE_SCALE * act_price_factor(run)).ceil())
+}
+
 /// `buyStoreItem(run, id)` for a supply. `Ok(None)` is the TS `null`: the store refuses and the run is unchanged.
 pub fn buy_store_item(run: &RunState, id: &str) -> Result<Option<RunState>, String> {
     check_no_depth(run)?;
@@ -105,24 +153,8 @@ pub fn buy_store_item(run: &RunState, id: &str) -> Result<Option<RunState>, Stri
     if !stocked || (id == "miss" && crate::common::depth_has(run, "no_misses_sold")) {
         return Ok(None);
     }
-    let listed = base + step * purchase_count(run, id);
-    let price_scarce = if nni(run.run_rules_version) >= SCARCE_GOLD_FROM {
-        (listed * SUPPLY_PRICE_SCALE * act_price_factor(run)).ceil()
-    } else {
-        listed
-    };
-    // Depth 6 (`depth-rules.ts`): a quarter more, rounded up.
-    let price_listed = dearer(run, price_scarce);
     let gold = run_gold(run);
-    let left = misses_left(run);
-    let cap = miss_bank_cap_plain(run);
-    // `missMercyOffered`: a life for whatever gold is left, once a floor, when the bank is under half.
-    let mercy = id == "miss"
-        && run.run_rules_version >= RELICS_DECIDE_FROM
-        && run.get("storeMercyFloor").and_then(Value::as_f64) != Some(board_level(run).unwrap_or(0.0))
-        && left.is_some_and(|l| l * 2.0 < cap)
-        && gold < price_listed;
-    let price = if mercy { gold } else { price_listed };
+    let SupplyRow { price, mercy, misses_left: left, miss_cap: cap } = priced_supply(run, id, base, step);
     if id == "miss" && left.is_none_or(|l| l >= cap) {
         return Ok(None);
     }
@@ -364,7 +396,7 @@ pub fn reroll_stop_shelf(run: &RunState) -> Result<Option<RunState>, String> {
         return Err(format!("store.stock_rules.{}", crate::jsmath::num_to_string(rules)));
     };
     let rerolls_made = run.nni("stopRerolls");
-    let price = dearer(run, ((STOP_REROLL_BASE + STOP_REROLL_STEP * rerolls_made) * RELIC_PRICE_SCALE * act_price_factor(run)).ceil());
+    let price = reroll_price(run);
     let gold = run_gold(run);
     if gold < price {
         return Ok(None);

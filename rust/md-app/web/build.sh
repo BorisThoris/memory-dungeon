@@ -1,6 +1,6 @@
 #!/bin/bash
-# Builds the web game into rust/md-app/web: pkg/ (wasm-bindgen --target web) and assets/cards-atlas.png (baked from
-# the repo's card art). Serve this folder with any static server, e.g. `python3 -m http.server -d rust/md-app/web`.
+# Builds the web game into rust/md-app/web: pkg/ (wasm-bindgen --target web) and assets/ (the card atlas, the
+# UI art and the fonts, baked from the repo's own, and the language catalogs). Serve this folder with any static server, e.g. `python3 -m http.server -d rust/md-app/web`.
 # Env: JOBS (cargo -j, default 2), PROFILE (wasm | release, default wasm), CARGO_TARGET_DIR (default rust/target/render).
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
@@ -9,10 +9,16 @@ repo=$(cd "$rust/.." && pwd)
 export CARGO_TARGET_DIR=${CARGO_TARGET_DIR:-$rust/target/render}
 profile=${PROFILE:-wasm}
 cd "$rust"
-mkdir -p "$here/assets"
+mkdir -p "$here/assets/locales"
 if [ ! -f "$here/assets/cards-atlas.png" ]; then
   nice cargo run -q --release -j "${JOBS:-2}" -p md-render --features bake --bin bake-atlas -- "$repo" "$here/assets/cards-atlas.png"
 fi
+# The menus' art, the dock's icons and the fonts. Remove the file (or set BAKE=1) after changing art.rs or bake-ui.rs.
+if [ -n "${BAKE:-}" ] || [ ! -f "$here/assets/ui-fonts.bin" ]; then
+  (cd "$repo" && node_modules/.bin/tsx rust/md-ui/bake-glyphs.mts rust/target/ui-glyphs)
+  nice cargo run -q --release -j "${JOBS:-2}" -p md-ui --features bake --bin bake-ui -- "$repo" "$rust/target/ui-glyphs" "$here/assets"
+fi
+cp "$repo"/src/locales/*.json "$here/assets/locales/"
 nice cargo rustc -q --profile "$profile" -j "${JOBS:-2}" -p md-app --lib --crate-type cdylib --target wasm32-unknown-unknown
 wasm-bindgen --target web --no-typescript --out-dir "$here/pkg" "$CARGO_TARGET_DIR/wasm32-unknown-unknown/$profile/md_app.wasm"
 ls -l "$here/pkg/md_app_bg.wasm"

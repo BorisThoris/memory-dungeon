@@ -1,11 +1,11 @@
-//! Memory Dungeon in Rust: the game shell (`docs/rust-rewrite/PLAN.md` 2.1). Phase 3's vertical slice: a run from a
-//! seed, the memorize phase, cards turned with the mouse or a touch, matches and misses, the miss bank and the floor
-//! clear into the next floor, every step an md-core action, drawn by md-render.
+//! Memory Dungeon in Rust: the game shell (`docs/rust-rewrite/PLAN.md` 2.1). `app` is the window and the GPU, `shell` the
+//! screens and what a press does, `game` a run played through md-core's commands.
 
 pub mod app;
 pub mod autoplay;
 pub mod game;
 pub mod platform;
+pub mod shell;
 
 /// Opens the window and runs the game until it closes.
 pub fn run() {

@@ -19,13 +19,15 @@ import type { RunState } from '../../src/shared/contracts';
 import { reduceGameplayCommand } from '../../src/shared/gameplay-core';
 import { gameplayCommandSchema } from '../../src/shared/gameplay-core-contracts';
 import { createMulberry32, hashStringToSeed, pickRngIndex } from '../../src/shared/rng';
+import { GAME_RULES_VERSION } from '../../src/shared/contracts';
 import { SOAK_PLAYERS, soakRun } from '../../src/shared/run-soak';
 import { playTestHallStep, testHallWalks } from '../../src/shared/test-hall-rooms';
 import { WILD_PAIR_KEY } from '../../src/shared/tile-identity';
+import { rerollPrice, storeOffer } from '../../src/shared/run-store-rules';
 import { arg, field, firstDifference, range } from './compare';
 import { type Json, type State, strip } from './soak-actions';
 
-type MdWasm = { reduceCommand(run: string, command: string): string };
+type MdWasm = { reduceCommand(run: string, command: string): string; storeOffer(run: string): string };
 const require = createRequire(import.meta.url);
 const pkg = arg('pkg', join(dirname(fileURLToPath(import.meta.url)), '..', 'target', 'wasm', 'pkg'));
 const md = require(join(pkg, 'md_wasm.js')) as MdWasm;
@@ -46,6 +48,7 @@ const tally = { runs: 0, states: 0, commands: 0, matched: 0, differed: 0, refuse
 const refusals = new Map<string, number>();
 const throws = new Map<string, number>();
 const differences = new Map<string, { count: number; example: string }>();
+let storeRowsSeen = 0;
 
 /** Plays one command on both cores and compares; answers TypeScript's run after it. */
 const play = (run: RunState, command: Json, where: string): RunState => {
@@ -78,6 +81,27 @@ const play = (run: RunState, command: Json, where: string): RunState => {
         differences.set(`${type} ${field(found)}`, entry);
     } else tally.matched += 1;
     return result.run;
+};
+
+/** The stop's rows and its reroll price, as both cores give them (md-core has the shipped rules' only). */
+const askStore = (run: RunState, where: string) => {
+    if (run.runRulesVersion !== GAME_RULES_VERSION) return;
+    tally.commands += 1;
+    storeRowsSeen += 1;
+    const answer = JSON.parse(md.storeOffer(JSON.stringify(strip(run)))) as { ok?: Json; refused?: string; error?: string };
+    if (!answer.ok) {
+        tally.refused += 1;
+        const feature = `store: ${answer.refused ?? answer.error}`;
+        refusals.set(feature, (refusals.get(feature) ?? 0) + 1);
+        return;
+    }
+    const found = firstDifference(answer.ok, JSON.parse(JSON.stringify({ rows: storeOffer(run), reroll: rerollPrice(run) })) as Json, '');
+    if (found) {
+        tally.differed += 1;
+        const entry = differences.get(`store ${field(found)}`) ?? { count: 0, example: `${where}: ${found}` };
+        entry.count += 1;
+        differences.set(`store ${field(found)}`, entry);
+    } else tally.matched += 1;
 };
 
 /** A run holding a charge of everything, so a power is refused for its target and not for want of a charge. */
@@ -222,6 +246,8 @@ for (const player of hallOnly ? [] : players) {
             seed, player: SOAK_PLAYERS[player], playerName: player, maxFloors: floors,
             observe: (before, _after, label) => {
                 const at = step++;
+                // Every stop, before each thing the soak does at it.
+                if (before.status === 'levelComplete' && before.storeStock) askStore(before, `${player}-${seed} step ${at} (${label}) store`);
                 if (at === 0) MALFORMED.forEach((command) => play(before, command, `${player}-${seed} malformed`));
                 // Floors begin and end rarely, so those states are always asked.
                 if (at % every === 0 || before.status === 'levelComplete' || before.status === 'memorize') {
@@ -235,7 +261,7 @@ for (const player of hallOnly ? [] : players) {
 
 const never = types.filter((type) => (accepted.get(type) ?? 0) === 0);
 console.log(JSON.stringify({
-    players, seeds: seeds.length, shard: `${shard}/${shards}`, seconds: Math.round((Date.now() - started) / 1000), ...tally,
+    players, seeds: seeds.length, shard: `${shard}/${shards}`, seconds: Math.round((Date.now() - started) / 1000), ...tally, storeRowsSeen,
     accepted: Object.fromEntries(accepted), rejected: Object.fromEntries(rejected), neverAccepted: never,
     refusals: Object.fromEntries(refusals), tsThrows: Object.fromEntries(throws),
     differences: Object.fromEntries([...differences].sort((a, b) => b[1].count - a[1].count))
