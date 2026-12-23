@@ -1,7 +1,7 @@
 #!/bin/bash
 # Builds the web game into rust/md-app/web: pkg/ (wasm-bindgen --target web) and assets/ (the card atlas, the
 # cards' marks, the rooms, the UI art and the fonts, baked from the repo's own, and the language catalogs). Serve this folder with any static server, e.g. `python3 -m http.server -d rust/md-app/web`.
-# Env: JOBS (cargo -j, default 2), PROFILE (wasm | release, default wasm), CARGO_TARGET_DIR (default rust/target/render).
+# Env: JOBS (cargo -j, default 2), PROFILE (wasm | release, default wasm), CARGO_TARGET_DIR (default rust/target/render), ASSETS_ONLY (bake assets/ and stop).
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
 rust=$(cd "$here/../.." && pwd)
@@ -29,6 +29,7 @@ fi
 "$here/copy-sounds.sh" "$here/assets/audio"
 cp "$repo"/src/locales/*.json "$here/assets/locales/"
 cp "$rust/md-ui/fonts/noto-sans-sc.otf" "$here/assets/"
+[ -z "${ASSETS_ONLY:-}" ] || exit 0
 nice cargo rustc -q --profile "$profile" -j "${JOBS:-2}" -p md-app --lib --crate-type cdylib --target wasm32-unknown-unknown
 wasm-bindgen --target web --no-typescript --out-dir "$here/pkg" "$CARGO_TARGET_DIR/wasm32-unknown-unknown/$profile/md_app.wasm"
 ls -l "$here/pkg/md_app_bg.wasm"

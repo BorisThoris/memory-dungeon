@@ -26,6 +26,7 @@ The plan is [`docs/rust-rewrite/PLAN.md`](../docs/rust-rewrite/PLAN.md); the lat
 ```bash
 rust/md-app/web/build.sh          # the web build into md-app/web (pkg/, assets/); serve that folder
 (cd rust && CARGO_TARGET_DIR=target/render cargo run --release -p md-app -- --autoplay=tour --require-gpu=3090)
+node rust/package.mjs               # the packaged game with Steam (linux or windows): rust/target/package/<platform>/Memory Dungeon
 rust/parity/rooms.sh              # the painted rooms: record the TS frames, compare, red check
 rust/parity/run.sh                 # record (SEEDS=1-4), replay, red check
 rust/parity/run.sh --no-record     # replay the corpus already in rust/target/parity-corpus

@@ -15,6 +15,7 @@ pub mod platform;
 pub mod rooms;
 pub mod run_setup;
 pub mod shell;
+pub mod steam;
 pub mod sound;
 pub mod tutorial;
 #[cfg(target_arch = "wasm32")]
@@ -23,6 +24,9 @@ pub mod web_audio;
 /// Opens the window and runs the game until it closes.
 pub fn run() {
     let cfg = platform::config();
+    if steam::launch(&cfg) {
+        return;
+    }
     let event_loop = winit::event_loop::EventLoop::new().expect("event loop");
     #[cfg(not(target_arch = "wasm32"))]
     {

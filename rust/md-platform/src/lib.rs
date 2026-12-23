@@ -7,6 +7,8 @@
 //! - [`platform`]: the storage trait, the native file (where Electron keeps it, so Steam Auto-Cloud's rows still
 //!   match) and the web stub (the same `localStorage` keys).
 //! - [`progress`]: what a run writes into the profile as it plays and when it ends.
+//! - [`save_guard`]: the native save noticed changing under the running game.
+//! - [`steam`], [`steam_rules`]: Steam behind the `steam` feature, and what the game tells it.
 //! - [`js`], [`js_date`]: the JS semantics the port needs (numbers, UTF-16 strings, `JSON.stringify`, V8's
 //!   `Date.parse`).
 //!
@@ -21,6 +23,13 @@ pub mod model;
 pub mod normalize;
 pub mod platform;
 pub mod progress;
+pub mod save_guard;
+#[cfg(all(feature = "steam", not(target_arch = "wasm32")))]
+pub mod steam;
+#[cfg(not(all(feature = "steam", not(target_arch = "wasm32"))))]
+#[path = "steam_absent.rs"]
+pub mod steam;
+pub mod steam_rules;
 pub mod run_start;
 pub mod share_key;
 pub mod trials;

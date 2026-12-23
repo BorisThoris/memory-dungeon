@@ -173,6 +173,9 @@ impl Shell {
 
     /// Starts the run a setup asks for, on its own seed or on the one given (a rematch).
     pub fn start_run(&mut self, setup: &RunSetup, again: Option<f64>) {
+        if self.keeper.look_at_disk() {
+            self.adopt_save();
+        }
         let from_results = self.sheet == Sheet::Results;
         let seed = again.or(self.seed).unwrap_or_else(platform::random_seed);
         if again.is_none() {
@@ -258,6 +261,12 @@ impl Shell {
         self.save = self.keeper.typed();
     }
 
+    /// The profile changed under the pages: one arrived on disk, or Steam gave a trial its place.
+    pub(crate) fn adopt_save(&mut self) {
+        self.reread_save();
+        self.apply_sound_settings();
+    }
+
     /// The mixer follows the profile's volumes: at the start, and whenever one is changed.
     pub fn apply_sound_settings(&mut self) {
         for key in ["masterVolume", "musicVolume", "sfxVolume", "dailyMusicEnabled"] {
@@ -318,7 +327,14 @@ impl Shell {
 
     fn advance(&mut self, dt: f64, held: bool) {
         self.take_catalog();
-        self.keeper.watch();
+        // A lesson is no run: friends see the menus.
+        let news = self.keeper.watch(self.game.as_ref().filter(|_| self.lesson.is_none()).map(|game| &game.run));
+        if news.save_changed {
+            self.adopt_save();
+        }
+        if news.overlay_opened {
+            self.put_down();
+        }
         self.take_save();
         if self.lesson.is_some() {
             return self.update_lesson(dt);
