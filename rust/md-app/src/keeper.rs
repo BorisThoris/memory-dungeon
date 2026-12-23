@@ -138,6 +138,12 @@ impl Keeper {
         (done.run.status == "gameOver").then_some(done.run)
     }
 
+    /// The day's or the week's attempt is spent as its run starts.
+    pub fn spend_attempt(&mut self, save: Value) {
+        self.save = save;
+        self.store();
+    }
+
     /// A new run starts: the last one learns that it was followed.
     pub fn run_started(&mut self, from_results: bool) {
         self.forget_run();

@@ -577,7 +577,12 @@ test and a Steam beta-branch round trip of achievements and cloud (the phase's e
 Connected to the app (2026-12-23, `md-platform/src/progress.rs`, `md-app/src/keeper.rs`): the profile loads and is
 stored natively and in `localStorage`, a run put down waits on the menu under Continue, and what a run writes into the
 profile matches `applyResolvedRun` step for step (`rust/parity/progress-dual.mts`). `web/persist-check.cjs` reloads the
-web build mid-run. Counted daily and weekly attempts are refused, since the app cannot start one yet.
+web build mid-run.
+
+Starting a run (2026-12-23, `md-platform/src/run_start.rs`, `share_key.rs`, `trials.rs`; `md-app/src/run_setup.rs` for the
+screens): the setup sheet's run, a shared table, a pasted key, today's descent, the week's trial and the authored
+challenges, and Play again from each, equal to the TypeScript start plan's (`rust/parity/start-dual.mts`). The screens that
+ask for them are not built, and the test pace is still refused.
 
 From 2026-12-23 the owner's order is: write the rest first, then one long testing and fixing pass at the end.
 

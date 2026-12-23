@@ -11,6 +11,7 @@ pub mod menu_tour;
 pub mod menus;
 pub mod platform;
 pub mod rooms;
+pub mod run_setup;
 pub mod shell;
 pub mod sound;
 pub mod tutorial;

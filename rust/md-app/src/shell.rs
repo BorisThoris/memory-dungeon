@@ -6,6 +6,7 @@ use crate::menus::Menus;
 use crate::platform::{self, Pending};
 use crate::sound::Sound;
 use crate::tutorial::Session;
+use crate::run_setup::{restart_setup, start_run, RunSetup};
 use md_core::store_offer_rules::{relic_title, stop_reroll_price, store_offer};
 use md_core::Action;
 use md_platform::SaveData;
@@ -13,7 +14,6 @@ use md_render::UiInstance;
 use md_ui::screens::{menu, results, run, store, tutorial, MenuPress, Page, Press};
 use md_ui::ui::{step_focus, Hit, Rect};
 use md_ui::{Fonts, Tr, Ui};
-use serde_json::Value;
 
 /// Two taps this close together start a floor early.
 const DOUBLE_TAP_MS: f64 = 420.0;
@@ -29,21 +29,6 @@ pub enum Sheet {
     Store,
     Results,
     Page(Page),
-}
-
-/// A run with what the profile brings to it (`createRunStartPlan`): the runs finished, the ban list and the settings a run
-/// is played with. The gentler first floor of a very first run (`onboardingSafeFirstFloor`) is not in md-core yet.
-fn new_run_for(seed: f64, save: &Value) -> Result<md_core::RunState, String> {
-    let options = md_core::CreateRunOptions {
-        run_seed: seed,
-        game_mode: Some("endless".into()),
-        best_score: save["bestScore"].as_f64().unwrap_or(0.0),
-        runs_finished: save["playerStats"]["runsFinished"].as_f64().unwrap_or(0.0),
-        relic_bans: md_core::state::string_array(save.get("relicBans")),
-        ..Default::default()
-    };
-    let run = md_core::create_run(&options).map_err(|md_core::Refusal::Unsupported(f)| f)?;
-    Ok(md_platform::progress::apply_run_settings(&run, &save["settings"]))
 }
 
 /// What a press lands on: a button, or a card of the board.
@@ -72,7 +57,7 @@ pub struct Shell {
     /// The volumes are set with `sound.set(key, value)`, by their keys in the save.
     pub sound: Sound,
     /// A run was asked for this long ago (ms), on this seed if one was named, and today's music is still being made.
-    pub holding: Option<(f64, Option<f64>)>,
+    pub holding: Option<(f64, RunSetup, Option<f64>)>,
     /// `keeper.save` as the pages read it: changed through `change_save` (`menus.rs`), read again when a run is recorded.
     pub(crate) save: SaveData,
     pub(crate) menus: Menus,
@@ -178,20 +163,32 @@ impl Shell {
         self.open(Sheet::None);
     }
 
-    /// Starts a run on its own seed, or on this one again.
-    fn start_run(&mut self, again: Option<f64>) {
+    /// Starts the run a setup asks for, on its own seed or on the one given (a rematch).
+    pub fn start_run(&mut self, setup: &RunSetup, again: Option<f64>) {
         let from_results = self.sheet == Sheet::Results;
         let seed = again.or(self.seed).unwrap_or_else(platform::random_seed);
         if again.is_none() {
             self.seed = self.seed.map(|seed| seed + 1.0);
         }
-        match new_run_for(seed, &self.keeper.save) {
-            Ok(run) => {
+        match start_run(setup, seed, &self.keeper.save) {
+            Ok(started) => {
+                if let Some(save) = started.save {
+                    self.keeper.spend_attempt(save);
+                }
                 self.keeper.run_started(from_results);
                 self.reread_save();
-                self.seat(run);
+                self.seat(started.run);
             }
             Err(feature) => platform::log(&format!("md-core refused the run: {feature}")),
+        }
+    }
+
+    /// Starts a run at once, or as soon as today's music is made.
+    pub fn ask_for_run(&mut self, setup: RunSetup, again: Option<f64>) {
+        if self.sound.ready_for_run(0.0) {
+            self.start_run(&setup, again);
+        } else {
+            self.holding = Some((0.0, setup, again));
         }
     }
 
@@ -288,11 +285,13 @@ impl Shell {
 
     /// Advances the run and opens the sheet its state asks for. `held` freezes the clocks for a screenshot.
     pub fn update(&mut self, dt: f64, held: bool) {
-        if let Some((waited, again)) = self.holding.map(|(waited, again)| (waited + dt, again)) {
-            self.holding = Some((waited, again));
+        if let Some((waited, ..)) = self.holding.as_mut() {
+            *waited += dt;
+            let waited = *waited;
             if self.sound.ready_for_run(waited) {
-                self.holding = None;
-                self.start_run(again);
+                if let Some((_, setup, again)) = self.holding.take() {
+                    self.start_run(&setup, again);
+                }
             }
         }
         self.advance(dt, held);
@@ -461,13 +460,11 @@ impl Shell {
         }
         self.sound.press(&press, self.sheet);
         match press {
-            Press::Play | Press::PlayAgain | Press::Rematch => {
-                let again = self.game.as_ref().filter(|_| press == Press::Rematch).map(|game| game.run.run_seed);
-                if self.sound.ready_for_run(0.0) {
-                    self.start_run(again);
-                } else {
-                    self.holding = Some((0.0, again));
-                }
+            Press::Play => self.ask_for_run(RunSetup::default(), None),
+            Press::PlayAgain | Press::Rematch => {
+                let last = self.game.as_ref().map(|game| (restart_setup(&game.run, &self.keeper.save), game.run.run_seed));
+                let (setup, seed) = last.unwrap_or_default();
+                self.ask_for_run(setup, (press == Press::Rematch).then_some(seed));
             }
             Press::Continue => self.continue_run(),
             Press::SaveAndLeave => {
