@@ -134,6 +134,7 @@ impl Shell {
         match lesson_run(lesson) {
             Ok(run) => {
                 let mut game = Game::new(run);
+                game.fixed_columns = true;
                 game.reduce_motion = self.settings().reduce_motion;
                 self.game = Some(game);
                 self.lesson = Some(Session { lesson, step: 0, phase: Phase::Select, second: false, strayed: false });

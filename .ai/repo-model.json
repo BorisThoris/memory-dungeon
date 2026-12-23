@@ -5331,8 +5331,8 @@
     {
       "path": "rust/md-app/src/game.rs",
       "category": "other",
-      "bytes": 35218,
-      "sha256": "6df2de399cae990cf93e1cf56a086d1d4e516b103a05ee01f559654880908468"
+      "bytes": 35368,
+      "sha256": "2a7057bb815513882d8363899e09ef7fafe4baeb1dd026384486feb206bc034f"
     },
     {
       "path": "rust/md-app/src/keeper.rs",
@@ -5397,8 +5397,8 @@
     {
       "path": "rust/md-app/src/tutorial.rs",
       "category": "other",
-      "bytes": 10288,
-      "sha256": "f435c1e0d98a2095ae26576351f9dc0078276b6abe8fc705aee98e432c92b6ed"
+      "bytes": 10331,
+      "sha256": "fc2af1fb775f6aa0fd4cc0d649cf4ad1830e92189f396e14c02aa2e9b45e17e2"
     },
     {
       "path": "rust/md-app/src/web_audio.rs",
