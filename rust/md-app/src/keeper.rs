@@ -9,6 +9,7 @@ use md_platform::platform::{KeyValueStorage, MemoryStorage, SaveStorage, SaveChe
 use md_platform::progress::{record_run_start, record_step, Moment};
 use md_platform::steam::Steam;
 use md_platform::steam_rules::record_trial_rank;
+use md_platform::SaveData;
 use serde_json::{json, Value};
 
 const SUSPENDED_RUN_KEY: &str = "memory-dungeon.suspended-run";
@@ -30,6 +31,8 @@ pub struct Keeper {
     /// When the kept run was continued, until it has played long enough to be trusted.
     continued_at: Option<f64>,
     checked_at: f64,
+    /// Seen-card marks were on at some point in this run (`runAssist.ts`): it is labelled, and ranks nowhere.
+    assisted: bool,
     /// Does nothing unless this is the player's own profile and Steam is running.
     pub steam: Steam,
 }
@@ -39,6 +42,13 @@ pub struct Keeper {
 pub struct Waiting {
     pub floor: u32,
     pub score: f64,
+}
+
+/// What a frame brought from outside the game.
+pub struct News {
+    /// The Steam overlay has just opened over the game.
+    pub overlay_opened: bool,
+    pub save_changed: bool,
 }
 
 impl Keeper {
@@ -64,6 +74,7 @@ impl Keeper {
             session: platform::session_id(),
             continued_at: None,
             checked_at: platform::now_ms(),
+            assisted: false,
             steam: Steam::default(),
         }
     }
@@ -94,19 +105,23 @@ impl Keeper {
     }
 
     /// A save that arrived on disk while the game runs replaces the profile held here, before anything is added to it.
-    fn look_at_disk(&mut self) {
+    /// True when it did: the caller reads the profile again.
+    #[must_use]
+    pub fn look_at_disk(&mut self) -> bool {
         self.checked_at = platform::now_ms();
         if self.unreadable.is_some() {
-            return;
+            return false;
         }
         match self.saves.check() {
             SaveCheck::Unchanged | SaveCheck::Unreadable => {}
             SaveCheck::Reloaded(save) => {
                 log("[save] changed on disk (Steam Cloud or another device): loaded, and this session's copy kept beside it");
                 self.save = save;
+                return true;
             }
             SaveCheck::Rewrite => self.store(),
         }
+        false
     }
 
     fn put(&mut self, key: &str, text: &str) {
@@ -121,11 +136,16 @@ impl Keeper {
         &self.save["settings"][key]
     }
 
-    pub fn set_setting(&mut self, key: &str, value: Value) {
-        self.look_at_disk();
-        if self.save["settings"][key] != value {
-            self.save["settings"][key] = value;
-            self.save = md_platform::normalize_unknown_save_data(&self.save);
+    /// The profile as the pages read it.
+    pub fn typed(&self) -> SaveData {
+        SaveData::from_unknown(&self.save)
+    }
+
+    /// The profile a page has changed.
+    pub fn put_save(&mut self, save: &SaveData) {
+        let save = md_platform::normalize_unknown_save_data(&save.to_value());
+        if self.save != save {
+            self.save = save;
             self.store();
         }
     }
@@ -140,12 +160,13 @@ impl Keeper {
 
     fn moment<R>(&self, then: impl FnOnce(&Moment) -> R) -> R {
         let now_ms = platform::unix_ms();
-        then(&Moment { now_ms, now_iso: &platform::iso_time(now_ms), session: &self.session, assisted: false })
+        then(&Moment { now_ms, now_iso: &platform::iso_time(now_ms), session: &self.session, assisted: self.assisted })
     }
 
     /// Folds a resolved step into the profile. At the run's end it answers the run with its summary.
     pub fn record(&mut self, before: &str, run: &RunState) -> Option<RunState> {
-        self.look_at_disk();
+        // The shell reads the profile again after every step.
+        let _ = self.look_at_disk();
         let done = match self.moment(|moment| record_step(&self.save, Some(before), run, moment)) {
             Ok(done) => done,
             Err(feature) => {
@@ -168,10 +189,16 @@ impl Keeper {
         Some(done.run)
     }
 
+    /// The day's or the week's attempt is spent as its run starts.
+    pub fn spend_attempt(&mut self, save: Value) {
+        self.save = save;
+        self.store();
+    }
+
     /// A new run starts: the last one learns that it was followed.
     pub fn run_started(&mut self, from_results: bool) {
         self.forget_run();
-        self.look_at_disk();
+        self.assisted = false;
         if let Some(save) = self.moment(|moment| record_run_start(&self.save, from_results, moment)) {
             self.save = save;
             self.store();
@@ -219,30 +246,28 @@ impl Keeper {
         run
     }
 
-    /// Called each frame with the run on screen: friends see where the player is, and Steam's news is heard. True when
-    /// the Steam overlay has just opened over the game.
-    pub fn steam_frame(&mut self, run: Option<&RunState>) -> bool {
+    /// Called each frame with the run on screen: friends see where the player is, Steam's news is heard, the save on disk
+    /// is looked at, and a continued run that has played for a while is trusted.
+    pub fn watch(&mut self, run: Option<&RunState>) -> News {
         self.steam.presence(run);
-        let opened = self.steam.pump();
-        while let Some((key, rank)) = self.steam.take_rank() {
-            self.look_at_disk();
+        self.assisted |= run.is_some_and(|run| run.status != "gameOver") && self.setting("seenCardMarksEnabled") == &Value::Bool(true);
+        let mut news = News { overlay_opened: self.steam.pump(), save_changed: false };
+        let ranks: Vec<_> = std::iter::from_fn(|| self.steam.take_rank()).collect();
+        if !ranks.is_empty() || platform::now_ms() - self.checked_at > SAVE_CHECK_MS {
+            news.save_changed = self.look_at_disk();
+        }
+        for (key, rank) in ranks {
             if let Some(save) = record_trial_rank(&self.save, &key, rank) {
                 self.save = save;
                 self.store();
+                news.save_changed = true;
             }
-        }
-        opened
-    }
-
-    /// Called each frame: a continued run that has played for a while is trusted, and the save on disk is looked at.
-    pub fn watch(&mut self) {
-        if platform::now_ms() - self.checked_at > SAVE_CHECK_MS {
-            self.look_at_disk();
         }
         if self.continued_at.is_some_and(|at| platform::now_ms() - at > CONTINUE_PROVES_ITSELF_MS) {
             self.continued_at = None;
             self.items.remove_item(CONTINUED_KEY);
         }
+        news
     }
 }
 
@@ -289,12 +314,18 @@ mod tests {
         Keeper::new(Box::new(NativeSaveStore::new(dir)), Box::new(FolderStorage { folder: dir.to_path_buf() }))
     }
 
+    fn still(keeper: &Keeper) -> SaveData {
+        let mut save = keeper.typed();
+        save.settings.reduce_motion = true;
+        save
+    }
+
     #[test]
     fn a_profile_and_a_run_put_down_are_there_at_the_next_launch() {
         let dir = folder("relaunch");
         let mut keeper = at(&dir);
         let run = new_run(3.0).unwrap();
-        keeper.set_setting("reduceMotion", true.into());
+        keeper.put_save(&still(&keeper));
         keeper.set_language("de");
         keeper.put_down(&run);
         let mut again = at(&dir);
@@ -339,7 +370,7 @@ mod tests {
         std::fs::write(&file, "{ torn").unwrap();
         let mut keeper = at(&dir);
         assert!(keeper.unreadable.is_some());
-        keeper.set_setting("reduceMotion", true.into());
+        keeper.put_save(&still(&keeper));
         assert_eq!(std::fs::read_to_string(file).unwrap(), "{ torn");
         std::fs::remove_dir_all(dir).unwrap();
     }

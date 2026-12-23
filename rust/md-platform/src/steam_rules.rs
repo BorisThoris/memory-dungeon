@@ -3,8 +3,8 @@
 //! the line friends see (`rich-presence.ts`). `steam.rs` does the saying.
 
 use crate::catalog::STARTING_KIT_ORDER;
-use crate::normalize::{is_daily_date_key, is_weekly_week_key, pad, utc_parts, weekly_week_key_utc};
-use md_core::rng::{hash_string_to_seed, mulberry, pick_rng_index};
+use crate::normalize::{is_daily_date_key, is_weekly_week_key};
+use crate::trials::{daily_date_key_utc, trial_modifiers, weekly_week_key_utc, Modifier};
 use md_core::state::{js_truthy, nni_value};
 use md_core::RunState;
 use serde_json::Value;
@@ -145,12 +145,6 @@ pub fn is_trial_key(key: &str) -> bool {
     is_daily_date_key(key) || is_weekly_week_key(key)
 }
 
-/// `dailyDateKeyUtc`.
-pub fn daily_date_key_utc(now_ms: f64) -> String {
-    let (year, month, day, _) = utc_parts(now_ms);
-    format!("{}{}{}", pad(year, 4), pad(month + 1.0, 2), pad(day, 2))
-}
-
 /// `steamDailyDayOpen`: this day or the last, this week or the last, so a run finished just past midnight still posts
 /// and a wrong clock cannot open a board for a day that has not come.
 pub fn trial_open(key: &str, now_ms: f64) -> bool {
@@ -160,38 +154,20 @@ pub fn trial_open(key: &str, now_ms: f64) -> bool {
     [0.0, 1.0].iter().any(|ago| daily_date_key_utc(now_ms - ago * DAY_MS) == key)
 }
 
-/// `DAILY_MODIFIERS_FROM`: earlier days keep their plain names.
-const DAILY_MODIFIERS_FROM: &str = "20261219";
-/// `TRIAL_KITS`, `TRIAL_RULES` by their codes, `WEEKLY_TRIAL_DEPTHS` (`trial-modifiers.ts`). Append only.
-const TRIAL_KITS: [&str; 5] = ["seer", "sapper", "purse", "gilded", "spare"];
-const TRIAL_RULES: [&str; 3] = ["W", "S", "P"];
-const WEEKLY_TRIAL_DEPTHS: [u32; 4] = [0, 1, 2, 3];
-
-fn kit_code(index: usize) -> String {
-    format!("K{}", STARTING_KIT_ORDER.iter().position(|kit| *kit == TRIAL_KITS[index]).unwrap_or(0))
-}
-
-/// `trialLeaderboardName`: the period, the rules and the modifiers it deals, so two builds that deal different games
-/// never share a board.
+/// `trialLeaderboardName`: the period, the rules and the modifiers it deals (`trialModifierCode`), so two builds that
+/// deal different games never share a board.
 pub fn trial_board_name(key: &str, rules: u32) -> String {
-    if is_weekly_week_key(key) {
-        let mut rng = mulberry(hash_string_to_seed(&format!("memory-dungeon:weekly:v1:modifiers:{key}")));
-        let kit = pick_rng_index(&mut rng, TRIAL_KITS.len());
-        let rule = pick_rng_index(&mut rng, TRIAL_RULES.len());
-        let depth = WEEKLY_TRIAL_DEPTHS[pick_rng_index(&mut rng, WEEKLY_TRIAL_DEPTHS.len())];
-        let depth = if depth > 0 { format!("D{depth}") } else { String::new() };
-        return format!("WEEKLY_{key}_R{rules}_{}{}{depth}", kit_code(kit), TRIAL_RULES[rule]);
-    }
-    if key < DAILY_MODIFIERS_FROM {
-        return format!("DAILY_{key}_R{rules}");
-    }
-    // `DAILY_MODIFIER_POOL`: the kits, the rule pieces, then Depth 1.
-    let mut rng = mulberry(hash_string_to_seed(&format!("memory-dungeon:daily:v1:modifier:{key}")));
-    let code = match pick_rng_index(&mut rng, TRIAL_KITS.len() + TRIAL_RULES.len() + 1) {
-        at if at < TRIAL_KITS.len() => kit_code(at),
-        at => TRIAL_RULES.get(at - TRIAL_KITS.len()).unwrap_or(&"D1").to_string(),
-    };
-    format!("DAILY_{key}_R{rules}_{code}")
+    let period = if is_weekly_week_key(key) { "WEEKLY" } else { "DAILY" };
+    let codes = trial_modifiers(key).into_iter().map(|modifier| match modifier {
+        Modifier::Kit(kit) => format!("K{}", STARTING_KIT_ORDER.iter().position(|id| *id == kit).unwrap_or(0)),
+        Modifier::Rule("wild") => "W".into(),
+        Modifier::Rule("scholar") => "S".into(),
+        Modifier::Rule(_) => "P".into(),
+        Modifier::Depth(depth) => format!("D{depth}"),
+    });
+    let code: String = codes.collect();
+    let dash = if code.is_empty() { "" } else { "_" };
+    format!("{period}_{key}_R{rules}{dash}{code}")
 }
 
 /// `recordDailyRank`: the place Steam gave the trial's upload, kept beside its entry. `None` when there is none to keep.

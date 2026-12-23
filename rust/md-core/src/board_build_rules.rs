@@ -97,6 +97,8 @@ pub struct BuildBoardOptions<'a> {
     pub floor_archetype_id: Option<&'a str>,
     pub featured_objective_id: Option<&'a str>,
     pub cycle_floor: Option<f64>,
+    /// A first run's opening floor deals no pickups (`suppressFindables`).
+    pub suppress_findables: bool,
 }
 
 fn opt_str(v: Option<&str>) -> Value {
@@ -110,13 +112,9 @@ pub fn build_board(level: f64, o: &BuildBoardOptions) -> Result<Board, String> {
     let descent_floor = descent_floor_for(level, rules_version);
     let act_biome = o.cycle_floor.map(chapter_act_biome_for_cycle_floor);
     let pair_count = pairs_for_floor(level, rules_version);
-    let layout_tiles = assign_findable_kinds_to_tiles(
-        create_tiles(level, pair_count, run_seed, rules_version, o.include_wild_tile),
-        o.active_mutators,
-        run_seed,
-        rules_version,
-        level,
-    );
+    let dealt = create_tiles(level, pair_count, run_seed, rules_version, o.include_wild_tile);
+    let layout_tiles =
+        if o.suppress_findables { dealt } else { assign_findable_kinds_to_tiles(dealt, o.active_mutators, run_seed, rules_version, level) };
     let cursed_pair_key = if o.featured_objective_id == Some("cursed_last") || (o.featured_objective_id.is_none() && !is_authored_floor(level)) {
         pick_cursed_pair_key(&layout_tiles, run_seed, rules_version, level)
     } else {

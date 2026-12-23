@@ -30,6 +30,9 @@ pub mod steam;
 #[path = "steam_absent.rs"]
 pub mod steam;
 pub mod steam_rules;
+pub mod run_start;
+pub mod share_key;
+pub mod trials;
 
 pub use model::SaveData;
 pub use normalize::{

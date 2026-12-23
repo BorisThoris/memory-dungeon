@@ -8,15 +8,20 @@ use kira::Frame;
 
 /// Decodes a whole Ogg Vorbis file into memory (mono is spread to both sides).
 pub fn decode_ogg(path: &Path) -> Result<StaticSoundData, String> {
-    let file = std::fs::File::open(path).map_err(|e| format!("{}: {e}", path.display()))?;
-    let mut reader = lewton::inside_ogg::OggStreamReader::new(std::io::BufReader::new(file)).map_err(|e| format!("{}: {e}", path.display()))?;
+    let name = path.display().to_string();
+    decode_ogg_bytes(&std::fs::read(path).map_err(|e| format!("{name}: {e}"))?, &name)
+}
+
+/// The same from the file's bytes; `name` is what an error calls it.
+pub fn decode_ogg_bytes(bytes: &[u8], name: &str) -> Result<StaticSoundData, String> {
+    let mut reader = lewton::inside_ogg::OggStreamReader::new(std::io::Cursor::new(bytes)).map_err(|e| format!("{name}: {e}"))?;
     let channels = reader.ident_hdr.audio_channels as usize;
     let sample_rate = reader.ident_hdr.audio_sample_rate;
     if channels == 0 {
-        return Err(format!("{}: no channels", path.display()));
+        return Err(format!("{name}: no channels"));
     }
     let mut frames: Vec<Frame> = Vec::new();
-    while let Some(packet) = reader.read_dec_packet_itl().map_err(|e| format!("{}: {e}", path.display()))? {
+    while let Some(packet) = reader.read_dec_packet_itl().map_err(|e| format!("{name}: {e}"))? {
         for chunk in packet.chunks_exact(channels) {
             let left = chunk[0] as f32 / 32768.0;
             let right = if channels > 1 { chunk[1] as f32 / 32768.0 } else { left };
@@ -24,9 +29,19 @@ pub fn decode_ogg(path: &Path) -> Result<StaticSoundData, String> {
         }
     }
     if frames.is_empty() {
-        return Err(format!("{}: no audio", path.display()));
+        return Err(format!("{name}: no audio"));
     }
     Ok(StaticSoundData { sample_rate, frames: Arc::from(frames), settings: StaticSoundSettings::default(), slice: None })
+}
+
+/// How long an Ogg Vorbis file says it is, in seconds: its last page's sample count over its rate. A browser's own
+/// decoder can leave the codec's padding (up to 20 ms) on the end, which a loop must not play.
+pub fn ogg_seconds(bytes: &[u8]) -> Option<f64> {
+    let head = bytes.windows(7).position(|w| w == b"\x01vorbis")?;
+    let rate = u32::from_le_bytes(bytes.get(head + 12..head + 16)?.try_into().ok()?);
+    let page = bytes.windows(4).rposition(|w| w == b"OggS")?;
+    let samples = i64::from_le_bytes(bytes.get(page + 6..page + 14)?.try_into().ok()?);
+    (rate > 0 && samples > 0).then(|| samples as f64 / f64::from(rate))
 }
 
 /// A sound at another sample rate, through a windowed sinc: 32 samples around each point, a Blackman window, and the

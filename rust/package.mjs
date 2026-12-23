@@ -22,12 +22,13 @@ import { fileURLToPath } from 'node:url';
 import { collectCrates, renderNotices } from './third-party-notices.mjs';
 
 const RUST = path.dirname(fileURLToPath(import.meta.url));
-const FEATURES = 'steam,packaged';
+const FEATURES = 'steam,packaged,device';
 const PLATFORMS = {
     linux: { triple: 'x86_64-unknown-linux-gnu', built: 'md-app', binary: 'memory-dungeon', steam: 'linux64/libsteam_api.so' },
     windows: { triple: 'x86_64-pc-windows-gnu', built: 'md-app.exe', binary: 'Memory Dungeon.exe', steam: 'win64/steam_api64.dll' }
 };
-const REQUIRED_ASSETS = ['cards-atlas.png', 'ui-art.png', 'ui-fonts.bin', 'rooms.pack', 'locales/de.json'];
+/** What ships of assets/; a test's own files (`hall/`) stay behind. The sounds are copied from the repo. */
+const ASSET_NAMES = ['cards-atlas.png', 'card-marks.pack', 'ui-art.png', 'ui-fonts.bin', 'rooms.pack', 'locales'];
 
 const fail = (message) => {
     console.error(`package: ${message}`);
@@ -50,7 +51,7 @@ if (appId === '480') fail("STEAM_APP_ID=480 is Valve's test app and must not shi
 
 const assets = path.resolve(process.env.ASSETS ?? path.join(RUST, 'md-app/web/assets'));
 if (!process.env.ASSETS) run('bash', [path.join(RUST, 'md-app/web/build.sh')], { ASSETS_ONLY: '1' });
-const missing = REQUIRED_ASSETS.filter((file) => !fs.existsSync(path.join(assets, file)));
+const missing = ASSET_NAMES.filter((file) => !fs.existsSync(path.join(assets, file)));
 if (missing.length) fail(`${assets} lacks ${missing.join(', ')}`);
 
 if (!args.includes('--no-build'))
@@ -70,7 +71,8 @@ const binary = path.join(folder, platform.binary);
 fs.copyFileSync(path.join(target, platform.triple, 'release', platform.built), binary);
 fs.chmodSync(binary, 0o755);
 fs.copyFileSync(path.join(steamSys, 'lib/steam/redistributable_bin', platform.steam), path.join(folder, path.basename(platform.steam)));
-fs.cpSync(assets, path.join(folder, 'assets'), { recursive: true });
+for (const file of ASSET_NAMES) fs.cpSync(path.join(assets, file), path.join(folder, 'assets', file), { recursive: true });
+run('bash', [path.join(RUST, 'md-app/web/copy-sounds.sh'), path.join(folder, 'assets/audio')]);
 fs.writeFileSync(path.join(folder, 'THIRD_PARTY_NOTICES.md'), renderNotices(crates));
 
 if (fs.readFileSync(binary).includes(os.homedir())) console.warn(`package: the binary names ${os.homedir()}`);

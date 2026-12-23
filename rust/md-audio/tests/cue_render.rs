@@ -33,7 +33,7 @@ fn mix(events: Vec<CueEvent>, recordings: &Recordings, length: usize, slowest: &
         match event {
             CueEvent::Start(voice) => {
                 let recording = match &voice.source {
-                    Source::Sample { key, .. } => recordings.get(*key).map(|r| Recording { frames: &r.frames, sample_rate: r.sample_rate }),
+                    Source::Sample { key, .. } => recordings.get(*key).map(|r| Recording { frames: r.frames.clone(), sample_rate: r.sample_rate }),
                     _ => None,
                 };
                 let started = std::time::Instant::now();

@@ -15,6 +15,11 @@ const STARTING_KITS: [(&str, f64, f64, f64, f64, Option<&str>); 5] = [
     ("spare", -1.0, -1.0, 1.0, 0.0, None),
 ];
 
+/// `isStartingKitId`: a kit this build ships.
+pub fn is_starting_kit(id: &str) -> bool {
+    STARTING_KITS.iter().any(|(kit, ..)| *kit == id)
+}
+
 /// `applyStartingKit`: the kit's tools, misses, gold and relic added to the run, when the start can pay what it gives up
 /// (`startingKitPayable`); otherwise the run is left as it is.
 pub fn apply_starting_kit(run: &mut RunState, id: &str) {

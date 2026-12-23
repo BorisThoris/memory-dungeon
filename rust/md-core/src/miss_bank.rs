@@ -27,6 +27,12 @@ fn board_pairs(run: &RunState) -> f64 {
     }
 }
 
+/// `openingMissBank`: Depth 3 opens with two.
+pub fn opening_miss_bank(depth: f64) -> Value {
+    let misses = if crate::common::depth_has_at(depth, "two_to_open") { 2.0 } else { MISS_BANK_OPENING };
+    json!([{ "floor": 1, "misses": misses }])
+}
+
 pub fn miss_bank_floor_grant(run: &RunState) -> f64 {
     MISS_BANK_FLOOR_GRANT + (board_pairs(run) / MISS_BANK_GRANT_PAIRS).floor()
 }

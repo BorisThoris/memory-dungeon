@@ -22,15 +22,15 @@ pub fn board_world_size(columns: u32, rows: u32, compact: bool) -> (f32, f32) {
     )
 }
 
-/// `responsiveBoardColumns`: the column count with the largest uniform card scale, then the fewest empty slots.
-pub fn responsive_columns(count: usize, width: f32, height: f32, compact: bool) -> u32 {
+/// `responsiveBoardColumns`, `above` rows being kept free over the grid: the column count with the largest uniform card scale, then the fewest empty slots.
+pub fn responsive_columns(count: usize, above: u32, width: f32, height: f32, compact: bool) -> u32 {
     if count < 1 || !(width > 0.0) || !(height > 0.0) {
         return 1;
     }
     let (mut best, mut best_scale, mut best_empty) = (1u32, 0f32, count);
     for columns in 1..=count as u32 {
         let rows = count.div_ceil(columns as usize) as u32;
-        let (w, h) = board_world_size(columns, rows, compact);
+        let (w, h) = board_world_size(columns, rows + above, compact);
         let scale = (width / w).min(height / h);
         let empty = (columns * rows) as usize - count;
         if scale > best_scale + 1e-6 || ((scale - best_scale).abs() <= 1e-6 && empty < best_empty) {
@@ -92,41 +92,70 @@ impl CardPlace {
     }
 }
 
-/// Lays out `ids.len()` cards in `frame`: the column count that fits best, centred, with the TS stagger and jitter.
-pub fn layout_board(ids: &[&str], frame: Rect) -> (u32, Vec<CardPlace>) {
-    let compact = frame.w < 560.0;
-    let count = ids.len();
-    let columns = responsive_columns(count, frame.w, frame.h, compact);
-    let rows = count.div_ceil(columns as usize).max(1) as u32;
-    let (ww, wh) = board_world_size(columns, rows, compact);
-    let scale = (frame.w / ww).min(frame.h / wh);
-    let (cx0, cy0) = (frame.x + frame.w / 2.0, frame.y + frame.h / 2.0);
-    let compact_mul = if compact { 0.85 } else { 1.0 };
-    let places = ids
-        .iter()
-        .enumerate()
-        .map(|(index, id)| {
-            let seed = tile_layout_seed(id);
-            let column = (index as u32 % columns) as f32;
-            let row = index as u32 / columns;
-            let mut x = (column - (columns as f32 - 1.0) / 2.0) * column_spacing(compact);
-            if rows > 1 {
-                x += if row % 2 == 1 { 0.5 } else { -0.5 } * ROW_STAGGER_X * compact_mul;
-            }
-            let y = (row as f32 - (rows as f32 - 1.0) / 2.0) * TILE_SPACING;
-            let jx = layout_norm(seed, 11) * LAYOUT_JITTER_XY * compact_mul;
-            let jy = layout_norm(seed, 17) * LAYOUT_JITTER_XY * compact_mul;
-            let base_scale = 0.968 + (seed % 7) as f32 * 0.0018;
-            CardPlace {
-                cx: cx0 + (x + jx) * scale,
-                cy: cy0 + (y + jy) * scale,
-                w: CARD_PLANE_WIDTH * base_scale * scale,
-                h: CARD_PLANE_HEIGHT * base_scale * scale,
-                tilt: ((((seed >> 7) % 11) as f32) - 5.0) * 0.0026,
-            }
-        })
-        .collect();
-    (columns, places)
+/// The board's grid on screen.
+#[derive(Clone, Copy, Debug, Default)]
+pub struct Grid {
+    pub columns: u32,
+    pub rows: u32,
+    /// Pixels to a card unit (a card is 0.74 wide).
+    pub scale: f32,
+    /// The grid's middle.
+    middle: (f32, f32),
+    compact: bool,
+}
+
+impl Grid {
+    pub fn new(count: usize, columns: u32, above: u32, frame: Rect) -> Grid {
+        let compact = is_compact(frame);
+        let columns = columns.max(1);
+        let rows = count.div_ceil(columns as usize).max(1) as u32;
+        let (ww, wh) = board_world_size(columns, rows + above, compact);
+        let scale = (frame.w / ww).min(frame.h / wh);
+        let middle = (frame.x + frame.w / 2.0, frame.y + frame.h / 2.0 + above as f32 * TILE_SPACING / 2.0 * scale);
+        Grid { columns, rows, scale, middle, compact }
+    }
+
+    fn compact_mul(&self) -> f32 {
+        if self.compact { 0.85 } else { 1.0 }
+    }
+
+    /// The middle of a cell. Fractions are allowed: column 1.5 is between the second and the third.
+    pub fn at(&self, column: f32, row: f32) -> (f32, f32) {
+        let mut x = (column - (self.columns as f32 - 1.0) / 2.0) * column_spacing(self.compact);
+        if self.rows > 1 {
+            x += if row.round() as i32 % 2 == 1 { 0.5 } else { -0.5 } * ROW_STAGGER_X * self.compact_mul();
+        }
+        let y = (row - (self.rows as f32 - 1.0) / 2.0) * TILE_SPACING;
+        (self.middle.0 + x * self.scale, self.middle.1 + y * self.scale)
+    }
+
+    pub fn cell(&self, index: usize) -> (f32, f32) {
+        self.at((index as u32 % self.columns) as f32, (index as u32 / self.columns) as f32)
+    }
+
+    pub fn column_spacing(&self) -> f32 {
+        column_spacing(self.compact)
+    }
+
+    /// Where a card lies in its cell, a little off true as a hand would lay it.
+    pub fn place(&self, index: usize, id: &str) -> CardPlace {
+        let seed = tile_layout_seed(id);
+        let (cx, cy) = self.cell(index);
+        let jitter = |shift| layout_norm(seed, shift) * LAYOUT_JITTER_XY * self.compact_mul() * self.scale;
+        let base_scale = 0.968 + (seed % 7) as f32 * 0.0018;
+        CardPlace {
+            cx: cx + jitter(11),
+            cy: cy + jitter(17),
+            w: CARD_PLANE_WIDTH * base_scale * self.scale,
+            h: CARD_PLANE_HEIGHT * base_scale * self.scale,
+            tilt: ((((seed >> 7) % 11) as f32) - 5.0) * 0.0026,
+        }
+    }
+}
+
+/// A frame this narrow lays its cards closer.
+pub fn is_compact(frame: Rect) -> bool {
+    frame.w < 560.0
 }
 
 #[cfg(test)]
@@ -135,7 +164,7 @@ mod tests {
 
     #[test]
     fn sixteen_cards_on_a_landscape_frame_take_more_columns_than_rows() {
-        let columns = responsive_columns(16, 1280.0, 600.0, false);
+        let columns = responsive_columns(16, 0, 1280.0, 600.0, false);
         assert!(columns >= 6, "{columns}");
     }
 

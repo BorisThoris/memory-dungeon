@@ -166,4 +166,4 @@ ${bare.map((crate) => `- ${crate.name} ${crate.version}: ${crate.license}${crate
 };
 
 if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href)
-    process.stdout.write(renderNotices(collectCrates(process.argv[2] ?? 'x86_64-unknown-linux-gnu', 'steam,packaged')));
+    process.stdout.write(renderNotices(collectCrates(process.argv[2] ?? 'x86_64-unknown-linux-gnu', 'steam,packaged,device')));

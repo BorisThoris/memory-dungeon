@@ -169,7 +169,7 @@ rust/
   mirror of the board and the current screen, as `tileBoardDomAccessibility.ts` does today, fed from the same
   tree. Gamepad (gilrs) and keyboard navigation walk that tree.
 
-**Status (2026-12-23).** `rust/md-ui` draws the title page, settings (language, Reduce Motion), the run's bar, chain
+**Status (2026-12-23).** `rust/md-ui` draws the title page and its pages, the run's bar, chain
 ladder and dock, the pause sheet, the floor's end with its realm doors, the stop, and the run's end; md-app's `shell.rs`
 plays what is pressed through md-core's commands. Mouse, touch (the stop scrolls), arrow keys, Enter and Escape.
 `--autoplay=tour` (`?autoplay=tour`) walks every screen by clicking and is what the screenshots come from; seen on the
@@ -181,8 +181,23 @@ RTX 3090 (WebGL2) at 1280 x 800, 780 x 1688 at two pixels a unit, and 844 x 390 
 - `storeOffer` is in md-core (`store_offer_rules.rs`, rules 127 only), compared with TypeScript at every stop the command
   harness passes (794 stops, 0 differ, 2026-12-23).
 
-Still to do here: Collection, Profile, Codex, Inventory, the Tutorial Hall, the full settings, results details; fusing,
-evolving and selling relics at the stop; card marks (frost, vines, traits, masks) beyond a coloured rim; a Chinese face
+- Settings (`screens/settings.rs`) has the TypeScript's categories, tabs and draft with Save. Its controls, copy, key names,
+  patch notes and credits are generated from `SettingsScreen.tsx` (`rust/parity/gen-settings-text.mts`), and it shows only
+  what something in Rust reads (`settings_model::SHOWN` names the reader). Not shown yet: card motion and camera, resolve
+  delay, the shuffle rules, focus assist, proximity hints, seen marks, distractions, display mode, graphics quality, bloom,
+  anti-aliasing, shake, vibration, combo effects, save transfer. The game has no colour-vision modes, only the note.
+
+- The run's end (`run_end.rs`, `results.rs`): the verdict with why it ended and what would have helped, and a page of the
+  run's numbers. The stop sells a held relic, says what works with what, and asks before gold is left unspent. No relic
+  fuses or evolves at rules 127, in either game, so there is no such button.
+- Codex, Collection (with what is worn and the ban list), Profile and Inventory (`archive.rs` is their frame; what they
+  count is `archive_model.rs`). Their lists are generated (`gen-archive-text.mts`, `gen-run-end-text.mts`). They scroll,
+  where the TypeScript turns pages. Left out: the Codex's filter, copying a run's key, the trial calendar.
+- The Tutorial Hall (`screens/tutorial.rs`, md-app's `tutorial.rs`): all lessons, generated (`gen-tutorial-text.mts`), on the
+  real rules; a test plays each one to its end. A card does not show its element or the ground under it yet.
+- Not compared with the TypeScript: what the settings, run-end, Collection and Profile models compute.
+
+Still to do here: card marks (frost, vines, traits, masks) beyond a coloured rim; a Chinese face
 (so Chinese is not offered); a pad; the accessibility tree; saving. A run and the settings are lost when the page closes
 until md-platform is wired in.
 
@@ -241,14 +256,34 @@ until md-platform is wired in.
 - `adaptive.rs` (2026-12-23) is `resolveAdaptiveMusicState` and `feverDuckEventId`; `game_music` puts them together with
   the settings and the ducks as `App.tsx` does, into the director's input. *Identical* on 1,322 recorded states: every
   view with every run status, and every turn of three real runs. It reads the Fever duck off the run's gameplay journal,
-  which md-core does not write yet, so on md-core's own runs that duck stays off.
-- The mixer plays what `Sfx` decides on the cue bus (`Mixer::effect`), each voice made when it starts. The effects' volume
+  which md-core does not write; the game reads the turn's own event instead (below).
+- The mixer plays what `Sfx` decides on the cue bus (`Mixer::effect`), each voice made while it sounds. The effects' volume
   (`Mixer::set_effects_volume`) is each cue's own level, not a gain on the bus: the TS drops a cue at next to no volume,
   or silences the others with it, so the decision has to see the volume. The recordings are brought to 48 kHz when they
   are loaded.
-- Still to do: calling all this from md-app, making the day's pieces off the game's thread at boot, making the
-  longest synthesised voices ahead or off the thread too (one took 8 to 13 ms on the busy VM, most of a frame), the web backend's
-  start-up measurement, and a run of the `device` feature on real hardware (Windows, the tablet). `webaudio.rs` follows
+- **The game plays it (2026-12-23): `md-app/src/sound.rs`.** It owns the mixer; the shell tells it what is pressed and
+  calls it once a frame, and `Game` keeps a `Moment` (the command, the run before it, the reducer's events) for each change
+  to the run. `cues.rs` says which effect a moment plays, after the TypeScript's callers. One frame is one `effect` call.
+  - *Loading:* the loading screen fetches the Ogg files as bytes (`assets::sound_files`; `web/copy-sounds.sh` copies them,
+    5.5 MB) beside the GPU step and the art, and decodes them on threads (lewton) or with the browser's `decodeAudioData`.
+    A missing sound is logged and the game goes on.
+  - *The day's pieces* are made from the moment the menu is up: on threads natively, in two Web Workers on the web
+    (`web/day-worker.js`, the same compiled wasm; no cross-origin isolation needed). A run waits for them behind a
+    loading picture, 12 s at most.
+  - *Slow voices:* `VoiceStream` makes a voice while it sounds: in kira's callback natively (`player.rs`), up to
+    250 ms ahead in 50 ms pieces on the web. Starting one is short work.
+  - *The web does not use kira's backend.* It mixes on the main thread with two 43 ms buffers, so a long frame is a
+    gap in the music. `web_audio.rs` plays loops as `AudioBufferSourceNode`s, which the browser mixes on its own thread.
+    `player.rs`'s `Player` is what the two have in common.
+  - The audio context is made at the first press; a hidden page pauses the music. Volumes: `sound.set(key, value)` with
+    the save's keys (`masterVolume`, `musicVolume`, `sfxVolume`, `dailyMusicEnabled`).
+  - *Fever duck:* no journal is needed; the last `board.turn_resolved` event of the reducer is read (`fever_break`).
+  - `md-app/tests/sound.rs` plays the real shell on kira's mock backend, and fails if a sound file is not copied.
+  - Natively the real device needs `--features device`; without it the game is silent, so no test run makes a sound.
+- Not wired: the chain-opportunity beat (it needs the board's trait hints), the intro sting and the copy sound (no such
+  screens yet). Still to do: comparing the streamed voices with Chrome's renders again (`rust/parity/audio.sh`), the
+  longest frame with sound on the web, the native install key for today's music (`platform::music_key` makes a new one
+  each launch), listening to it, and a run of the `device` feature on real hardware (Windows, the tablet). `webaudio.rs` follows
   Chromium's code and carries its BSD notice: `scripts/third-party-notices.mjs` must list it before a Rust build ships.
 
 ### 2.6 Saves
@@ -377,6 +412,25 @@ action shows "NOT PORTED YET: <feature>" and leaves the run as it was.
   makes one deliberate miss and plays floor 1 to its clear and into floor 2, printing `SHOT <name>` at six moments;
   `md-app/xvfb-play.sh` (native, Xvfb + `import`) and `md-app/web/headless.cjs` (headless Chrome, Playwright)
   screenshot them. `--require-gpu=3090` refuses any other adapter, software ones included.
+
+**The cards (2026-12-23)** replaced the board draw above. A card is its body and one quad per marking, all in one
+instanced draw (`md-render/src/cards`, 76 bytes a quad), uploaded only when it changed. What a card shows is pure
+(`md-app/src/cards/look.rs`), read through a port of `player-visible-board.ts` (`visible.rs`), so a back tells nothing
+that sets its pair apart. Tests read `contracts.ts`: a new `Tile` or `BoardState` field fails until it has a mark or a
+reason. The marks are the TypeScript painters' own drawings, recorded (`bake-marks.mts`) and baked (`bake-cards`).
+The board also gives the run the column count it is drawn with, so the rules' neighbours are the ones on screen.
+
+- **Seen** *(the gallery, `?marks=1`, 1280 x 800, WebGL2 / ANGLE D3D12, RTX 3090, beside the TypeScript board)*:
+  element backs and rims, charge, mask, opposite, frost, snow, vines, bloom, fuse, rime, seeds, triples, sequences,
+  footprint, sticky lock, pin, seen, ward, bounty, anchor, traits, pickups, turncoat, hourglass, wanderer, sleeper, wild,
+  edition, lit faces.
+- **Compiled and unit-tested in part, not looked at:** the Colossus, the Fold's wall, layers, the Spiral, the Zone's
+  blue edge, held seeds (`props.rs`); the lit flip, glides, deal, flinch, waves, bursts and the meteor (`motion.rs`);
+  the combo's fire and Fever (`fire.rs`); a phone's size. The frame time has not been measured since.
+- **Different on purpose:** a turned Turncoat and Hourglass show their marks, as the TypeScript comments say, though
+  its board never draws them; Wanderers and Sleepers wear a small badge, where TypeScript only has the legend.
+- **Left:** the previews of what a trait will do, an element cast's flight, hover and focus on a card, the Colossus's
+  card of numbers in the HUD, and Settings' switch for seen cards (`?seen=1` until then).
 
 Seen running (seed 1; screenshots in `D:\agent-work\memory-dungeon\2026-12-21-rust-render\`) *(measured)*:
 
@@ -531,7 +585,12 @@ trip of achievements and cloud (the phase's exit criteria). Steam (section 2.7) 
 Connected to the app (2026-12-23, `md-platform/src/progress.rs`, `md-app/src/keeper.rs`): the profile loads and is
 stored natively and in `localStorage`, a run put down waits on the menu under Continue, and what a run writes into the
 profile matches `applyResolvedRun` step for step (`rust/parity/progress-dual.mts`). `web/persist-check.cjs` reloads the
-web build mid-run. Counted daily and weekly attempts are refused, since the app cannot start one yet.
+web build mid-run.
+
+Starting a run (2026-12-23, `md-platform/src/run_start.rs`, `share_key.rs`, `trials.rs`; `md-app/src/run_setup.rs` for the
+screens): the setup sheet's run, a shared table, a pasted key, today's descent, the week's trial and the authored
+challenges, and Play again from each, equal to the TypeScript start plan's (`rust/parity/start-dual.mts`). The screens that
+ask for them are not built, and the test pace is still refused.
 
 From 2026-12-23 the owner's order is: write the rest first, then one long testing and fixing pass at the end.
 
