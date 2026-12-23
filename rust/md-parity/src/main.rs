@@ -194,6 +194,7 @@ fn create_options(trace: &Trace) -> Result<CreateRunOptions, String> {
         wild: create.get("wild").and_then(Value::as_bool).unwrap_or(false),
         relic_bans: create.get("relicBans").and_then(Value::as_array).map(|a| a.iter().filter_map(Value::as_str).map(String::from).collect()).unwrap_or_default(),
         starting_kit: create.get("startingKit").and_then(Value::as_str).map(String::from),
+        ..Default::default()
     })
 }
 

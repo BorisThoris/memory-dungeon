@@ -135,7 +135,7 @@ pub fn depth_has_at(depth: f64, id: &str) -> bool {
     DEPTH_RUNGS.iter().position(|r| *r == id).is_some_and(|i| (DEPTH_RUNGS.len() as f64).min(crate::state::nni(depth)) >= (i + 1) as f64)
 }
 
-/// Every rung of the Depths is played now; the run's creation (two to open, no shuffle) is the TS side's.
+/// Every rung of the Depths is played now.
 pub fn check_no_depth(_run: &RunState) -> Result<(), String> {
     Ok(())
 }

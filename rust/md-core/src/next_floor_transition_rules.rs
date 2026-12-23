@@ -296,6 +296,7 @@ pub fn advance_to_next_level(run: &RunState) -> Result<RunState, String> {
             floor_archetype_id: archetype.as_deref(),
             featured_objective_id: featured.as_deref(),
             cycle_floor,
+            suppress_findables: false,
         },
     )?;
     let folded = crate::board_fold_rules::fold_board(built, seed, rules);

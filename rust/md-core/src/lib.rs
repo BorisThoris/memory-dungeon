@@ -51,6 +51,7 @@ pub mod miss_bank;
 pub mod next_floor_run_state_rules;
 pub mod next_floor_transition_rules;
 pub mod pair_curve;
+pub mod pass_and_play_rules;
 pub mod powers;
 pub mod rarity_rank_rules;
 pub mod realm_carryover_rules;
