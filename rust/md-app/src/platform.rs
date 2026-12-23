@@ -1,5 +1,5 @@
 //! The little the game needs from its host, native or web: a clock, a log line, the launch options and the bytes of
-//! an asset, the date, and where saves are kept (`keeper.rs`). Steam is still to come.
+//! an asset, the date, and where saves are kept (`keeper.rs`). Steam is `steam.rs`.
 
 use md_platform::platform::{KeyValueStorage, SaveStorage};
 use std::cell::RefCell;
@@ -159,12 +159,20 @@ mod imp {
         let _ = out.flush();
     }
 
+    /// Beside the binary in a packaged game, in the repo in a development build.
     pub fn default_assets() -> String {
+        if cfg!(feature = "packaged") {
+            let exe = std::env::current_exe().unwrap_or_default();
+            return exe.with_file_name("assets").to_string_lossy().into_owned();
+        }
         concat!(env!("CARGO_MANIFEST_DIR"), "/web/assets").to_string()
     }
 
     /// The TypeScript game's own files, in place.
     pub fn default_sounds() -> String {
+        if cfg!(feature = "packaged") {
+            return format!("{}/audio", default_assets());
+        }
         concat!(env!("CARGO_MANIFEST_DIR"), "/../../src/renderer/assets/audio").to_string()
     }
 
@@ -193,7 +201,7 @@ mod imp {
     }
 
     pub fn default_rooms() -> String {
-        concat!(env!("CARGO_MANIFEST_DIR"), "/web/assets/rooms.pack").to_string()
+        format!("{}/rooms.pack", default_assets())
     }
 
     pub fn config() -> Config {
@@ -219,12 +227,19 @@ mod imp {
         std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0.0, |d| d.as_millis() as f64)
     }
 
-    /// The save's folder: `folder` when given, else a development build's own (never the shipped game's).
+    fn save_clock() -> (f64, String) {
+        let now = unix_ms();
+        (now, iso_time(now))
+    }
+
+    /// The save's folder: `folder` when given, else the shipped game's (the one Steam Cloud syncs) in a packaged build
+    /// and a development build's own otherwise.
     pub fn storage(folder: Option<&str>) -> Storage {
         use md_platform::platform::{default_save_dir, NativeSaveStore};
-        let dir = folder.map(std::path::PathBuf::from).or_else(|| default_save_dir(false));
+        use md_platform::save_guard::GuardedSaveStore;
+        let dir = folder.map(std::path::PathBuf::from).or_else(|| default_save_dir(cfg!(feature = "packaged")));
         let dir = dir.unwrap_or_else(|| std::path::PathBuf::from("."));
-        (Box::new(NativeSaveStore::new(&dir)), Box::new(crate::keeper::FolderStorage { folder: dir.join("local") }))
+        (Box::new(GuardedSaveStore::new(NativeSaveStore::new(&dir), save_clock)), Box::new(crate::keeper::FolderStorage { folder: dir.join("local") }))
     }
 
     pub fn exit(code: i32) {

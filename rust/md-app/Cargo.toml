@@ -19,6 +19,10 @@ path = "src/main.rs"
 # Opens the real audio device natively (cpal). Without it the native game is silent, so a test run never makes a sound;
 # a build for players needs it.
 device = ["md-audio/device"]
+# Talks to Steam (md-platform/src/steam.rs). Off by default: the binary then needs Steam's library beside it.
+steam = ["md-platform/steam"]
+# The game as players get it (rust/package.mjs): assets beside the binary, the shipped game's save folder, the app id baked in.
+packaged = []
 
 [dependencies]
 md-audio = { path = "../md-audio" }

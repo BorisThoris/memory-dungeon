@@ -631,7 +631,7 @@ fn all_digits(s: &str) -> bool {
 }
 
 /// `dailyDateKeyToUtcMs(key) !== null` (`daily-seed.ts`).
-fn is_daily_date_key(key: &str) -> bool {
+pub(crate) fn is_daily_date_key(key: &str) -> bool {
     if key.len() != 8 || !all_digits(key) {
         return false;
     }
@@ -665,7 +665,7 @@ fn date_utc_exact(year: f64, month0: f64, day: f64) -> f64 {
 }
 
 /// `weeklyWeekKeyToUtcMs(key) !== null` (`daily-seed.ts`).
-fn is_weekly_week_key(key: &str) -> bool {
+pub(crate) fn is_weekly_week_key(key: &str) -> bool {
     let bytes = key.as_bytes();
     // Checked on bytes: a 7-byte key with a multi-byte character must not be sliced through it.
     if bytes.len() != 7 || !bytes[..4].iter().all(u8::is_ascii_digit) || bytes[4] != b'W' || !bytes[5..].iter().all(u8::is_ascii_digit) {

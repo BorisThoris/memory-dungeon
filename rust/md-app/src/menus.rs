@@ -55,6 +55,10 @@ impl Shell {
     /// Every change a menu makes to the save goes through here, and is stored. What a run is played with is read when it
     /// starts (`applyRunSettings`); only the sound and Reduce Motion follow at once.
     pub fn change_save(&mut self, change: impl FnOnce(&mut SaveData)) {
+        // The change goes onto the profile on disk, not onto one it has replaced.
+        if self.keeper.look_at_disk() {
+            self.adopt_save();
+        }
         change(&mut self.save);
         self.keeper.put_save(&self.save);
         self.apply_sound_settings();

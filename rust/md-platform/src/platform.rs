@@ -9,7 +9,7 @@
 //! only (WinAppDataRoaming, MacAppSupport, LinuxXdgConfigHome / `Memory Dungeon` / `memory-dungeon-save.json`),
 //! so the native build keeps exactly those names.
 //!
-//! Steamworks (achievements, leaderboards, overlay, rich presence) is not here yet: `PLAN.md` section 5.
+//! `save_guard.rs` wraps the native store and notices the file changing under the running game; Steam is `steam.rs`.
 
 use std::fs;
 use std::io;
@@ -48,6 +48,21 @@ pub enum StorageError {
     Unparseable(String),
     /// It is JSON, but the save boundary refuses it.
     Refused(SaveRefusal),
+    /// The file is gone or damaged, perhaps still being written by someone else: ask again in a moment.
+    Busy,
+    /// Another save has arrived from outside, and this one was kept beside it instead of written over it.
+    Replaced,
+}
+
+/// What the storage found when asked whether the save changed under the running game (`checkSaveFile`).
+pub enum SaveCheck {
+    Unchanged,
+    /// A save from outside, loaded: the game goes on with this one.
+    Reloaded(Value),
+    /// The file is gone or damaged: the game should store its profile again.
+    Rewrite,
+    /// It changed to one this build cannot read, and is left alone.
+    Unreadable,
 }
 
 impl std::fmt::Display for StorageError {
@@ -56,6 +71,8 @@ impl std::fmt::Display for StorageError {
             StorageError::Io(e) => write!(f, "save storage failed: {e}"),
             StorageError::Unparseable(e) => write!(f, "the stored save is not JSON: {e}"),
             StorageError::Refused(e) => write!(f, "{e}"),
+            StorageError::Busy => write!(f, "the save file is missing or damaged; it is given a moment to arrive"),
+            StorageError::Replaced => write!(f, "another save arrived on disk; this one was kept beside it"),
         }
     }
 }
@@ -77,6 +94,26 @@ pub trait SaveStorage {
     fn store(&mut self, save: &Value) -> Result<Value, StorageError>;
     /// Keeps the unreadable stored value aside and starts again from the default save.
     fn recover_unreadable(&mut self, now_iso: &str) -> Result<Value, StorageError>;
+    /// Whether the stored save changed since it was last loaded or stored. Only the guarded native file can.
+    fn check(&mut self) -> SaveCheck {
+        SaveCheck::Unchanged
+    }
+}
+
+/// `fileSafeTimestamp`: Windows refuses `:` in a name.
+pub(crate) fn sidecar_stamp(now_iso: &str) -> String {
+    now_iso.chars().map(|c| if c == ':' || c == '.' { '-' } else { c }).collect()
+}
+
+/// `pruneQuarantinedSaves`: drops the oldest copies with this prefix; their names sort by time.
+pub(crate) fn keep_newest_sidecars(dir: &Path, prefix: &str) -> io::Result<()> {
+    let names = fs::read_dir(dir)?.filter_map(|entry| entry.ok()?.file_name().into_string().ok());
+    let mut kept: Vec<String> = names.filter(|name| name.starts_with(prefix)).collect();
+    kept.sort();
+    for name in &kept[..kept.len().saturating_sub(QUARANTINE_KEEP_COUNT)] {
+        fs::remove_file(dir.join(name))?;
+    }
+    Ok(())
 }
 
 /// The directory Electron's `app.getPath('userData')` gives a build: `<app data root>/<app name>`.
@@ -107,6 +144,10 @@ impl NativeSaveStore {
     /// The packaged build's directory on this platform.
     pub fn packaged() -> Option<Self> {
         default_save_dir(true).map(Self::new)
+    }
+
+    pub(crate) fn dir(&self) -> &Path {
+        &self.dir
     }
 
     pub fn save_file_path(&self) -> PathBuf {
@@ -187,6 +228,18 @@ impl NativeSaveStore {
         Ok(())
     }
 
+    /// `quarantineSaveFile` (`save-recovery.ts`): the unreadable file is copied aside as
+    /// `memory-dungeon-save.unreadable-<time>.json` (never the save's own name, so Auto-Cloud never syncs it), and the
+    /// oldest copies past `QUARANTINE_KEEP_COUNT` are pruned.
+    pub(crate) fn set_unreadable_aside(&self, now_iso: &str) -> Result<(), StorageError> {
+        let path = self.save_file_path();
+        if path.exists() {
+            fs::copy(&path, self.dir.join(format!("{QUARANTINE_PREFIX}{}.json", sidecar_stamp(now_iso))))?;
+            keep_newest_sidecars(&self.dir, QUARANTINE_PREFIX)?;
+        }
+        Ok(())
+    }
+
     /// The text the save file holds for a (normalized) save (`saveFileText`, `persistence.ts`).
     pub fn save_file_text(save: &Value) -> String {
         let (synced, _) = split_machine_local_settings(save);
@@ -230,23 +283,8 @@ impl SaveStorage for NativeSaveStore {
         Ok(normalized)
     }
 
-    /// `quarantineSaveFile` (`save-recovery.ts`): the unreadable file is copied aside as
-    /// `memory-dungeon-save.unreadable-<time>.json` (never the save's own name, so Auto-Cloud never syncs it), the
-    /// oldest copies past `QUARANTINE_KEEP_COUNT` are pruned, and the default save is written.
     fn recover_unreadable(&mut self, now_iso: &str) -> Result<Value, StorageError> {
-        let path = self.save_file_path();
-        if path.exists() {
-            let stamp: String = now_iso.chars().map(|c| if c == ':' || c == '.' { '-' } else { c }).collect();
-            fs::copy(&path, self.dir.join(format!("{QUARANTINE_PREFIX}{stamp}.json")))?;
-            let mut kept: Vec<String> = fs::read_dir(&self.dir)?
-                .filter_map(|entry| entry.ok()?.file_name().into_string().ok())
-                .filter(|name| name.starts_with(QUARANTINE_PREFIX))
-                .collect();
-            kept.sort();
-            for name in &kept[..kept.len().saturating_sub(QUARANTINE_KEEP_COUNT)] {
-                fs::remove_file(self.dir.join(name))?;
-            }
-        }
+        self.set_unreadable_aside(now_iso)?;
         self.store(&create_default_save_data())
     }
 }

@@ -12,6 +12,12 @@ serde = { version = "1", features = ["derive"] }
 serde_json = { version = "1", features = ["preserve_order", "float_roundtrip"] }
 indexmap = { version = "2", features = ["serde"] }
 
+# The Steamworks SDK's binding (MIT/Apache); its crate carries Valve's redistributable library.
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+steamworks = { version = "0.13.1", optional = true }
+
 [features]
+# Steam: achievements, stats, leaderboards, rich presence, the overlay (`src/steam.rs`). Needs libsteam_api beside the binary.
+steam = ["dep:steamworks"]
 # Breaks one constant on purpose (the encore ledger's cap), for the harness's red check (parity/save-run.sh).
 break-parity = []
