@@ -995,6 +995,7 @@ version = "0.1.0"
 dependencies = [
  "js-sys",
  "md-core",
+ "md-platform",
  "md-render",
  "md-ui",
  "pollster",
@@ -1064,7 +1065,9 @@ version = "0.1.0"
 dependencies = [
  "fontdue",
  "image",
+ "indexmap",
  "md-core",
+ "md-platform",
  "md-render",
  "miniz_oxide 0.8.9",
  "resvg",

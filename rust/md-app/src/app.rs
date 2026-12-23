@@ -3,6 +3,7 @@
 
 use crate::autoplay::{Autoplay, Mode};
 use crate::game::{new_run, with_bench_board, Game};
+use crate::menus::key_code_name;
 use crate::shell::{Key, Shell};
 use crate::platform::{self, log, now_ms, Config, Pending};
 use crate::rooms::RoomHost;
@@ -234,6 +235,9 @@ impl App {
                 renderer.set_ui_art(&gpu.device, &gpu.queue, &art);
                 log(&format!("LOADING art and fonts decoded in {:.1} ms, mips built and uploaded in {:.1} ms", decoded - t, now_ms() - decoded));
                 let mut shell = Shell::new(fonts, self.cfg.seed);
+                if let Some(path) = &self.cfg.save {
+                    shell.load_save(platform::load_bytes(path));
+                }
                 shell.set_language(&self.cfg.language);
                 // The bench and the room viewer open on a run, not on the menu.
                 if self.cfg.bench_pairs.is_some() || self.rooms.is_viewer() {
@@ -248,6 +252,7 @@ impl App {
                 self.shell = Some(shell);
                 self.autoplay = match self.cfg.autoplay.as_deref() {
                     Some("tour") => Some(Autoplay::new(Mode::Tour)),
+                    Some("pages") => Some(Autoplay::new(Mode::Pages)),
                     Some("bench") => Some(Autoplay::new(Mode::Bench)),
                     _ => None,
                 };
@@ -386,7 +391,10 @@ impl App {
     fn check_done(&mut self, now: f64) {
         if self.done_at.is_none() {
             if let (Some(auto), Some(shell)) = (self.autoplay.as_ref(), self.shell.as_ref()) {
-                if let Some(game) = shell.game.as_ref().filter(|_| auto.done) {
+                if auto.done && shell.game.is_none() {
+                    log("TOUR DONE menu pages");
+                    self.done_at = Some(now);
+                } else if let Some(game) = shell.game.as_ref().filter(|_| auto.done) {
                     log(&format!(
                         "TOUR DONE floor={} matches={} misses={} score={} relics={}",
                         game.hud.floor, game.matches_total, game.misses_total, game.hud.score, game.run.relics.join(",")
@@ -476,6 +484,7 @@ impl ApplicationHandler for App {
                             shell.hover(self.cursor.0, self.cursor.1);
                         }
                         WindowEvent::MouseInput { state: ElementState::Pressed, button: MouseButton::Left, .. } => shell.click(self.cursor.0, self.cursor.1),
+                        WindowEvent::MouseInput { state: ElementState::Released, button: MouseButton::Left, .. } => shell.release(),
                         WindowEvent::MouseWheel { delta, .. } => shell.wheel(match delta {
                             MouseScrollDelta::LineDelta(_, y) => y * 60.0,
                             MouseScrollDelta::PixelDelta(p) => p.y as f32,
@@ -489,6 +498,7 @@ impl ApplicationHandler for App {
                                 TouchPhase::Cancelled => {}
                             }
                         }
+                        WindowEvent::KeyboardInput { event, .. } if event.state == ElementState::Pressed && !event.repeat && shell.key_code(&key_code_name(event.physical_key)) => {}
                         WindowEvent::KeyboardInput { event, .. } if event.state == ElementState::Pressed => match event.logical_key {
                             WinitKey::Named(NamedKey::ArrowLeft) => shell.key(Key::Move(-1.0, 0.0)),
                             WinitKey::Named(NamedKey::ArrowRight) => shell.key(Key::Move(1.0, 0.0)),

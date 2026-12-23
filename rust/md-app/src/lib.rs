@@ -4,6 +4,8 @@
 pub mod app;
 pub mod autoplay;
 pub mod game;
+pub mod menu_tour;
+pub mod menus;
 pub mod platform;
 pub mod rooms;
 pub mod shell;

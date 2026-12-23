@@ -181,7 +181,13 @@ RTX 3090 (WebGL2) at 1280 x 800, 780 x 1688 at two pixels a unit, and 844 x 390 
 - `storeOffer` is in md-core (`store_offer_rules.rs`, rules 127 only), compared with TypeScript at every stop the command
   harness passes (794 stops, 0 differ, 2026-12-23).
 
-Still to do here: Collection, Profile, Codex, Inventory, the Tutorial Hall, the full settings, results details; fusing,
+- Settings (`screens/settings.rs`) has the TypeScript's categories, tabs and draft with Save. Its controls, copy, key names,
+  patch notes and credits are generated from `SettingsScreen.tsx` (`rust/parity/gen-settings-text.mts`), and it shows only
+  what something in Rust reads (`settings_model::SHOWN` names the reader). Not shown yet: card motion and camera, resolve
+  delay, the shuffle rules, focus assist, proximity hints, seen marks, distractions, display mode, graphics quality, bloom,
+  anti-aliasing, shake, vibration, combo effects, save transfer. The game has no colour-vision modes, only the note.
+
+Still to do here: Collection, Profile, Codex, Inventory, the Tutorial Hall, results details; fusing,
 evolving and selling relics at the stop; card marks (frost, vines, traits, masks) beyond a coloured rim; a Chinese face
 (so Chinese is not offered); a pad; the accessibility tree; saving. A run and the settings are lost when the page closes
 until md-platform is wired in.

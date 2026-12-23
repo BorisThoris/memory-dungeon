@@ -1,11 +1,13 @@
 //! What is on screen: the menu, a run, and the sheet over it. It draws them with md-ui, and plays what is pressed.
 
-use crate::game::{new_run, Game};
+use crate::game::Game;
+use crate::menus::{self, Menus};
 use crate::platform::{self, Pending};
 use md_core::store_offer_rules::{relic_title, stop_reroll_price, store_offer};
-use md_core::Action;
+use md_core::{Action, Refusal};
+use md_platform::SaveData;
 use md_render::UiInstance;
-use md_ui::screens::{menu, results, run, settings, store, Press};
+use md_ui::screens::{menu, results, run, store, MenuPress, Press};
 use md_ui::ui::{step_focus, Hit, Rect};
 use md_ui::{Fonts, Tr, Ui};
 
@@ -42,37 +44,55 @@ pub struct Shell {
     pub fonts: Fonts,
     pub game: Option<Game>,
     pub sheet: Sheet,
-    tr: Tr,
+    /// The player's save, changed only through `keep` (`menus.rs`).
+    pub(crate) save: SaveData,
+    pub(crate) menus: Menus,
+    /// A save on its way (`--save`).
+    pub(crate) arriving: Option<Pending<Vec<u8>>>,
+    pub(crate) tr: Tr,
     /// A catalog on its way, and the language it is for.
     loading: Option<(&'static str, Pending<Vec<u8>>)>,
-    /// Where Settings goes back to.
-    behind: Sheet,
-    reduce_motion: bool,
+    /// Where a menu page goes back to.
+    pub(crate) behind: Sheet,
     seed: f64,
     hits: Vec<Hit<Target>>,
-    focus: Option<usize>,
+    pub(crate) focus: Option<usize>,
     pointer: Option<(f32, f32)>,
     scale: f32,
-    scroll: f32,
+    pub(crate) scroll: f32,
     scroll_max: f32,
     /// A finger down: where it began, where it is, and whether it has scrolled.
     drag: Option<((f32, f32), (f32, f32), bool)>,
+    /// A slider held by the mouse or a finger, and its thread.
+    sliding: Option<(&'static str, Rect)>,
     last_study_tap: f64,
     abandoned: bool,
-    best_score: f64,
-    last_floor: Option<u32>,
+    pub(crate) best_score: f64,
+    pub(crate) last_floor: Option<u32>,
+}
+
+fn slider(hit: &Hit<Target>) -> Option<(&'static str, Rect)> {
+    match hit.press {
+        Target::Button(Press::Menu(MenuPress::Slide(key))) => Some((key, hit.rect)),
+        _ => None,
+    }
 }
 
 impl Shell {
     pub fn new(fonts: Fonts, seed: f64) -> Self {
+        let save = SaveData::default_save();
         Shell {
+            menus: Menus::new(&save),
+            save,
+            arriving: None,
+            best_score: 0.0,
+            last_floor: None,
             fonts,
             game: None,
             sheet: Sheet::None,
             tr: Tr::english(),
             loading: None,
             behind: Sheet::None,
-            reduce_motion: false,
             seed,
             hits: Vec::new(),
             focus: None,
@@ -81,17 +101,18 @@ impl Shell {
             scroll: 0.0,
             scroll_max: 0.0,
             drag: None,
+            sliding: None,
             last_study_tap: f64::MIN,
             abandoned: false,
-            best_score: 0.0,
-            last_floor: None,
         }
     }
 
-    fn open(&mut self, sheet: Sheet) {
+    pub(crate) fn open(&mut self, sheet: Sheet) {
         self.sheet = sheet;
         self.focus = None;
         self.scroll = 0.0;
+        self.scroll_max = 0.0;
+        self.sliding = None;
     }
 
     pub fn play(&mut self, game: Game) {
@@ -101,14 +122,14 @@ impl Shell {
     }
 
     fn start_run(&mut self) {
-        match new_run(self.seed) {
+        match md_core::create_run(&menus::run_options(self.settings(), self.seed)) {
             Ok(run) => {
                 self.seed += 1.0;
                 let mut game = Game::new(run);
-                game.reduce_motion = self.reduce_motion;
+                game.reduce_motion = self.settings().reduce_motion;
                 self.play(game);
             }
-            Err(feature) => platform::log(&format!("md-core refused the run: {feature}")),
+            Err(Refusal::Unsupported(feature)) => platform::log(&format!("md-core refused the run: {feature}")),
         }
     }
 
@@ -135,6 +156,7 @@ impl Shell {
     /// Advances the run and opens the sheet its state asks for. `held` freezes the clocks for a screenshot.
     pub fn update(&mut self, dt: f64, held: bool) {
         self.take_catalog();
+        self.take_save();
         let Some(game) = self.game.as_mut() else { return };
         game.update(dt, self.sheet == Sheet::None && !held);
         if self.sheet != Sheet::None {
@@ -158,9 +180,12 @@ impl Shell {
 
     /// Draws the screen and lists what can be pressed on it.
     pub fn draw(&mut self, out: &mut Vec<UiInstance>, width: f32, height: f32, scale: f32, can_quit: bool) {
+        let settings = &self.save.settings;
+        let scale = scale * md_ui::settings_model::safe_ui_scale(settings.ui_scale.0, width / scale, height / scale) as f32;
         self.scale = scale;
         let mut ui = Ui::<Press>::new(out, &mut self.fonts, width, height, scale);
         ui.pointer = self.pointer;
+        (ui.high_contrast, ui.larger_text) = (settings.high_contrast, settings.larger_text);
         let tr = &self.tr;
         let mut cards: Vec<Hit<Target>> = Vec::new();
         match self.game.as_mut() {
@@ -180,7 +205,7 @@ impl Shell {
                         .filter(|(_, c)| c.state != "removed" && c.state != "matched")
                         .map(|(i, c)| {
                             let r = c.place.rect();
-                            Hit { rect: Rect::new(r.x / scale, r.y / scale, r.w / scale, r.h / scale), press: Target::Card(i) }
+                            Hit::new(Rect::new(r.x / scale, r.y / scale, r.w / scale, r.h / scale), Target::Card(i))
                         })
                         .collect();
                 }
@@ -208,7 +233,6 @@ impl Shell {
             ui.focus = self.focus;
         }
         match (self.sheet, self.game.as_ref()) {
-            (Sheet::Settings, _) => settings::draw(&mut ui, tr, &settings::Settings { reduce_motion: self.reduce_motion }),
             (Sheet::Pause, Some(game)) => run::draw_pause(&mut ui, tr, &game.hud),
             (Sheet::Clear, Some(game)) => run::draw_clear(&mut ui, tr, &game.hud),
             (Sheet::Results, Some(game)) => {
@@ -224,17 +248,22 @@ impl Shell {
                 }
                 Err(_) => run::draw_clear(&mut ui, tr, &game.hud),
             },
-            _ => {}
+            (sheet, game) => {
+                if let Some(max) = Self::draw_page(sheet, &self.menus, &self.save, tr, &mut ui, game.is_some(), self.scroll) {
+                    self.scroll_max = max;
+                    self.scroll = self.scroll.min(max);
+                }
+            }
         }
         self.hits = cards;
-        self.hits.extend(ui.hits.into_iter().map(|h| Hit { rect: h.rect, press: Target::Button(h.press) }));
+        self.hits.extend(ui.hits.into_iter().map(|h| Hit { rect: h.rect, press: Target::Button(h.press), view: h.view, ground: h.ground }));
         if self.focus.is_some_and(|f| f >= self.hits.len()) {
             self.focus = None;
         }
     }
 
     fn at(&self, x: f32, y: f32) -> Option<Target> {
-        self.hits.iter().rev().find(|h| h.rect.contains(x, y)).map(|h| h.press.clone())
+        self.hits.iter().rev().find(|h| h.on(x, y)).map(|h| h.press.clone())
     }
 
     fn press_target(&mut self, target: Option<Target>) {
@@ -271,11 +300,9 @@ impl Shell {
                 self.game = None;
                 self.open(Sheet::None);
             }
-            Press::Settings => {
-                self.behind = self.sheet;
-                self.open(Sheet::Settings);
-            }
-            Press::Back => self.open(self.behind),
+            Press::Settings => self.open_page(Sheet::Settings),
+            Press::Back => self.leave_page(),
+            Press::Menu(press) => self.menu_press(press),
             Press::Pause => self.open(Sheet::Pause),
             Press::Resume => self.open(Sheet::None),
             Press::Abandon => {
@@ -283,12 +310,9 @@ impl Shell {
                 self.end_run();
             }
             Press::Quit => platform::exit(0),
-            Press::Language(id) => self.set_language(id),
-            Press::ReduceMotion(on) => {
-                self.reduce_motion = on;
-                if let Some(game) = self.game.as_mut() {
-                    game.reduce_motion = on;
-                }
+            Press::Language(id) => {
+                self.menus.close_list();
+                self.set_language(id);
             }
             Press::Descend => self.descend(),
             Press::Nothing => {}
@@ -325,19 +349,36 @@ impl Shell {
     }
 
     pub fn hover(&mut self, x: f32, y: f32) {
-        self.pointer = Some(self.point(x, y));
+        let (x, y) = self.point(x, y);
+        self.pointer = Some((x, y));
         self.focus = None;
+        self.slide_at(x);
     }
 
     pub fn click(&mut self, x: f32, y: f32) {
         let (x, y) = self.point(x, y);
+        self.sliding = self.slider_at(x, y);
+        self.slide_at(x);
         self.press_target(self.at(x, y));
     }
 
-    pub fn wheel(&mut self, dy: f32) {
-        if self.sheet == Sheet::Store {
-            self.scroll = (self.scroll - dy).clamp(0.0, self.scroll_max);
+    pub fn release(&mut self) {
+        self.sliding = None;
+    }
+
+    fn slider_at(&self, x: f32, y: f32) -> Option<(&'static str, Rect)> {
+        self.hits.iter().rev().find(|h| h.on(x, y)).and_then(slider)
+    }
+
+    fn slide_at(&mut self, x: f32) {
+        if let Some((key, thread)) = self.sliding {
+            self.slide(key, (x - thread.x) / thread.w);
         }
+    }
+
+    /// Scrolls what is shown; a page that does not scroll has nowhere to go.
+    pub fn wheel(&mut self, dy: f32) {
+        self.scroll = (self.scroll - dy).clamp(0.0, self.scroll_max);
     }
 
     pub fn touch_start(&mut self, x: f32, y: f32) {
@@ -350,8 +391,15 @@ impl Shell {
     pub fn touch_move(&mut self, x: f32, y: f32) {
         let to = self.point(x, y);
         let Some((start, last, scrolled)) = self.drag else { return };
-        let moved = scrolled || (to.0 - start.0).hypot(to.1 - start.1) > DRAG_SLACK;
-        if moved {
+        let (dx, dy) = (to.0 - start.0, to.1 - start.1);
+        let moved = scrolled || dx.hypot(dy) > DRAG_SLACK;
+        // A finger that set off sideways on a slider moves it; any other scrolls the page.
+        if moved && !scrolled && dx.abs() > dy.abs() {
+            self.sliding = self.slider_at(start.0, start.1);
+        }
+        if self.sliding.is_some() {
+            self.slide_at(to.0);
+        } else if moved {
             self.wheel(to.1 - last.1);
         }
         self.drag = Some((start, to, moved));
@@ -359,17 +407,23 @@ impl Shell {
 
     pub fn touch_end(&mut self) {
         if let Some((start, _, false)) = self.drag.take() {
+            self.sliding = self.slider_at(start.0, start.1);
+            self.slide_at(start.0);
             self.press_target(self.at(start.0, start.1));
         }
+        self.sliding = None;
     }
 
     pub fn key(&mut self, key: Key) {
         match key {
             Key::Move(dx, dy) => {
+                // Left and right move the slider they are on, as they do in a browser.
+                if let Some((key, _)) = self.focus.and_then(|f| self.hits.get(f)).and_then(slider).filter(|_| dx != 0.0) {
+                    return self.nudge(key, dx);
+                }
                 self.focus = step_focus(&self.hits, self.focus, dx, dy);
-                // The sheet's own ground is in the list but is no button.
-                if self.focus.is_some_and(|f| self.hits[f].press == Target::Button(Press::Nothing)) {
-                    self.focus = (0..self.hits.len()).find(|&i| self.hits[i].press != Target::Button(Press::Nothing));
+                if let Some(hit) = self.focus.and_then(|f| self.hits.get(f)) {
+                    self.scroll = (self.scroll + hit.scroll_to_show()).clamp(0.0, self.scroll_max);
                 }
             }
             Key::Enter => match self.focus.and_then(|f| self.hits.get(f)).map(|h| h.press.clone()) {
@@ -390,10 +444,22 @@ impl Shell {
         }
     }
 
-    /// The centre of the button that does this, in device pixels, for the test player's taps.
-    pub fn find(&self, wanted: impl Fn(&Press) -> bool) -> Option<(f32, f32)> {
-        let hit = self.hits.iter().find(|h| matches!(&h.press, Target::Button(p) if wanted(p)))?;
-        Some((hit.rect.cx() * self.scale, hit.rect.cy() * self.scale))
+    /// Clicks the middle of the button that does this, for the test player; false when it is not there, or out of sight,
+    /// in which case the page scrolls to it for the next try.
+    pub fn click_on(&mut self, wanted: impl Fn(&Press) -> bool) -> bool {
+        let Some(hit) = self.hits.iter().find(|h| matches!(&h.press, Target::Button(p) if wanted(p))) else { return false };
+        let (x, y) = (hit.rect.cx(), hit.rect.cy());
+        if !hit.on(x, y) {
+            self.scroll = (self.scroll + hit.scroll_to_show()).clamp(0.0, self.scroll_max);
+            return false;
+        }
+        self.click(x * self.scale, y * self.scale);
+        self.release();
+        true
+    }
+
+    pub fn offers(&self, wanted: impl Fn(&Press) -> bool) -> bool {
+        self.hits.iter().any(|h| matches!(&h.press, Target::Button(p) if wanted(p)))
     }
 
     pub fn scroll_to_end(&mut self) {

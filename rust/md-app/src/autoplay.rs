@@ -2,8 +2,10 @@
 //! reads the click. It knows the deal (it is a test player, not a fair one). At each moment worth a picture it prints
 //! `SHOT <name>` and holds still for `SHOT_HOLD_MS`.
 
+use crate::menu_tour::{self, Step};
 use crate::shell::{Key, Sheet, Shell};
 use md_ui::{Press, Tool};
+use std::collections::VecDeque;
 
 pub const SHOT_HOLD_MS: f64 = 1500.0;
 /// The tour plays to this floor, past two stops, then misses until the run ends.
@@ -13,6 +15,8 @@ const LAST_FLOOR: u32 = 7;
 pub enum Mode {
     /// Every screen: the menu, settings, a run through the stop at floor 3 to its end.
     Tour,
+    /// The menu pages only, then done.
+    Pages,
     /// Match a pair about every second on the bench board and stay on it (the frame-time bench).
     Bench,
 }
@@ -22,6 +26,8 @@ pub struct Autoplay {
     wait_ms: f64,
     pub hold_ms: f64,
     shots: Vec<&'static str>,
+    /// What is left of the walk through the menu pages.
+    pages: VecDeque<Step>,
     /// Cards a click did not turn this turn (frozen, vined, sticky): tried last.
     refused: Vec<usize>,
     last_up: usize,
@@ -31,12 +37,12 @@ pub struct Autoplay {
 
 impl Autoplay {
     pub fn new(mode: Mode) -> Self {
-        Autoplay { mode, wait_ms: 600.0, hold_ms: 0.0, shots: Vec::new(), refused: Vec::new(), last_up: 0, bought: false, done: false }
+        Autoplay { mode, wait_ms: 600.0, hold_ms: 0.0, shots: Vec::new(), pages: menu_tour::steps(), refused: Vec::new(), last_up: 0, bought: false, done: false }
     }
 
     /// Asks for a picture once; true while it is being taken.
     fn shot(&mut self, name: &'static str) -> bool {
-        if self.mode != Mode::Tour || self.shots.contains(&name) {
+        if self.mode == Mode::Bench || self.shots.contains(&name) {
             return false;
         }
         self.shots.push(name);
@@ -46,11 +52,7 @@ impl Autoplay {
     }
 
     fn button(&self, shell: &mut Shell, wanted: impl Fn(&Press) -> bool) -> bool {
-        let at = shell.find(wanted);
-        if let Some((x, y)) = at {
-            shell.click(x, y);
-        }
-        at.is_some()
+        shell.click_on(wanted)
     }
 
     fn card(&mut self, shell: &mut Shell, index: usize) {
@@ -70,12 +72,17 @@ impl Autoplay {
             return false;
         }
         self.wait_ms = if self.mode == Mode::Bench { 200.0 } else { 120.0 };
-        match shell.sheet {
-            Sheet::Settings => {
-                if !self.shot("02-settings") {
-                    self.button(shell, |p| *p == Press::Back);
-                }
+        if self.mode == Mode::Pages && self.pages.is_empty() {
+            self.done = true;
+            return false;
+        }
+        if self.mode != Mode::Bench && shell.game.is_none() && self.shots.contains(&"01-menu") && !self.pages.is_empty() {
+            if let Some(name) = menu_tour::walk(&mut self.pages, shell) {
+                self.shot(name);
             }
+            return false;
+        }
+        match shell.sheet {
             Sheet::Pause => {
                 if !self.shot("05-pause") {
                     self.button(shell, |p| *p == Press::Resume);
@@ -92,8 +99,7 @@ impl Autoplay {
                     return false;
                 }
                 if !self.bought {
-                    self.bought = true;
-                    self.button(shell, |p| matches!(p, Press::Buy(_)));
+                    self.bought = self.button(shell, |p| matches!(p, Press::Buy(_))) || !shell.offers(|p| matches!(p, Press::Buy(_)));
                 } else if !self.shot("09-store-bought") {
                     if self.shots.contains(&"10-store-end") {
                         self.button(shell, |p| *p == Press::Descend);
@@ -107,6 +113,7 @@ impl Autoplay {
                 self.done = !self.shot("11-results");
             }
             Sheet::None => self.play(shell),
+            Sheet::Settings => {}
         }
         false
     }
@@ -114,8 +121,7 @@ impl Autoplay {
     fn play(&mut self, shell: &mut Shell) {
         let Some(game) = shell.game.as_ref() else {
             if !self.shot("01-menu") {
-                let settings = !self.shots.contains(&"02-settings");
-                self.button(shell, |p| *p == if settings { Press::Settings } else { Press::Play });
+                self.button(shell, |p| *p == Press::Play);
             }
             return;
         };

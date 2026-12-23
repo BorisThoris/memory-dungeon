@@ -27,6 +27,8 @@ pub struct Config {
     /// Where the baked art, the fonts and the language catalogs are.
     pub assets: String,
     pub language: String,
+    /// A save file to start from, for pictures and tests; it is read, never written.
+    pub save: Option<String>,
     /// Design pixels are this many device pixels; 0 asks the window.
     pub scale: f32,
     /// The painted room behind the board: `--room...` (`rooms.rs`).
@@ -46,6 +48,7 @@ impl Config {
             backend: String::new(),
             assets: default_assets(),
             language: "en".into(),
+            save: None,
             scale: 0.0,
             room: Default::default(),
             width: 1280,
@@ -64,6 +67,7 @@ impl Config {
                 "backend" => c.backend = v,
                 "assets" => c.assets = v,
                 "lang" => c.language = v,
+                "save" => c.save = Some(v),
                 "scale" => c.scale = v.parse().unwrap_or(c.scale),
                 "width" => c.width = v.parse().unwrap_or(c.width),
                 "height" => c.height = v.parse().unwrap_or(c.height),

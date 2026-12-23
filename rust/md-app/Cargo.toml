@@ -17,6 +17,7 @@ path = "src/main.rs"
 
 [dependencies]
 md-core = { path = "../md-core" }
+md-platform = { path = "../md-platform" }
 md-render = { path = "../md-render" }
 md-ui = { path = "../md-ui" }
 serde_json = { version = "1", features = ["preserve_order", "float_roundtrip"] }

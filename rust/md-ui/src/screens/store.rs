@@ -112,7 +112,28 @@ pub fn draw(ui: &mut Ui<Press>, tr: &Tr, store: &Store) -> f32 {
     let head = if small { 64.0 } else { 92.0 };
     let foot = 68.0;
 
-    // The shelf first: the head and the foot are drawn over what scrolls under them.
+    // The head and the foot are drawn first and laid over what scrolls under them.
+    let chrome = ui.out.len();
+    ui.fill(Rect::new(0.0, 0.0, ui.w, head), page());
+    let kicker = format!("{} {} {}", tr.t("Floor"), store.floor, tr.t("cleared · Camp"));
+    ui.text(x, 26.0, style(Face::Body, 13.0, gold()).spaced(0.08), Align::Left, &kicker.to_uppercase());
+    let purse = format!("{} {}", store.gold, tr.t("gold"));
+    let purse_width = ui.text(x + w, 46.0, style(Face::Title, 28.0, gold()), Align::Right, &purse);
+    let mut s = style(Face::Title, if small { 24.0 } else { 30.0 }, ink());
+    let title = tr.t("Make the next floors yours");
+    let width = ui.text_width(s, title);
+    s.size *= ((w - purse_width - 20.0) / width).min(1.0);
+    ui.text(x, if small { 54.0 } else { 60.0 }, s, Align::Left, title);
+    ui.rule(x, head - 1.0, w, line());
+
+    ui.fill(Rect::new(0.0, ui.h - foot, ui.w, foot), page());
+    ui.rule(x, ui.h - foot, w, line());
+    let on = format!("{} {}", tr.t("Descend to floor"), store.floor + 1);
+    let button_w = if ui.narrow() { w } else { 240.0 };
+    ui.button(Rect::new(x + w - button_w, ui.h - foot + 12.0, button_w, 44.0), &on, Some(Press::Descend));
+
+    let body = ui.out.len();
+    ui.scrolled(head, ui.h - foot);
     let mut y = head + 12.0 - store.scroll;
     let slot_h = 52.0;
     let rail = Rect::new(x, y, w, slot_h + 34.0);
@@ -149,28 +170,7 @@ pub fn draw(ui: &mut Ui<Press>, tr: &Tr, store: &Store) -> f32 {
     y = shelf(ui, tr, x, y + 22.0, w, &relics, true) + 26.0;
     ui.text(x, y, style(Face::Caps, 17.0, ink()), Align::Left, tr.t("Need help now?"));
     y = shelf(ui, tr, x, y + 14.0, w, &supplies, false);
-    let hidden = (y + store.scroll - (ui.h - foot)).max(0.0);
-
-    // Presses on what has scrolled under the head or the foot do not count.
-    let (top, bottom) = (head, ui.h - foot);
-    ui.hits.retain(|h| h.press == Press::Nothing || (h.rect.bottom() > top + 8.0 && h.rect.y < bottom - 8.0));
-
-    ui.fill(Rect::new(0.0, 0.0, ui.w, head), page());
-    let kicker = format!("{} {} {}", tr.t("Floor"), store.floor, tr.t("cleared · Camp"));
-    ui.text(x, 26.0, style(Face::Body, 13.0, gold()).spaced(0.08), Align::Left, &kicker.to_uppercase());
-    let purse = format!("{} {}", store.gold, tr.t("gold"));
-    let purse_width = ui.text(x + w, 46.0, style(Face::Title, 28.0, gold()), Align::Right, &purse);
-    let mut s = style(Face::Title, if small { 24.0 } else { 30.0 }, ink());
-    let title = tr.t("Make the next floors yours");
-    let width = ui.text_width(s, title);
-    s.size *= ((w - purse_width - 20.0) / width).min(1.0);
-    ui.text(x, if small { 54.0 } else { 60.0 }, s, Align::Left, title);
-    ui.rule(x, head - 1.0, w, line());
-
-    ui.fill(Rect::new(0.0, ui.h - foot, ui.w, foot), page());
-    ui.rule(x, ui.h - foot, w, line());
-    let on = format!("{} {}", tr.t("Descend to floor"), store.floor + 1);
-    let button_w = if ui.narrow() { w } else { 240.0 };
-    ui.button(Rect::new(x + w - button_w, ui.h - foot + 12.0, button_w, 44.0), &on, Some(Press::Descend));
-    hidden
+    ui.end_scrolled();
+    ui.under(chrome, body);
+    (y + store.scroll - (ui.h - foot)).max(0.0)
 }

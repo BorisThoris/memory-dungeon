@@ -320,4 +320,14 @@ mod tests {
         }
         assert!(missing.is_empty(), "not in src/locales/en.json: {missing:?}");
     }
+
+    /// The generated tables' words (`data/`) are in every language; the TypeScript says SFX and MSAA untranslated.
+    #[test]
+    fn every_generated_word_is_in_every_catalog() {
+        for (language, _) in LANGUAGES {
+            let tr = catalog(language);
+            let missing: Vec<&str> = crate::data::words().into_iter().filter(|key| !["", "SFX", "MSAA"].contains(key) && !tr.catalog.contains_key(*key)).collect();
+            assert!(missing.is_empty(), "{language}: {missing:?}");
+        }
+    }
 }

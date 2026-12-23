@@ -10,7 +10,7 @@ pub fn dim(ui: &mut Ui<Press>, alpha: u8) {
     let all = Rect::new(0.0, 0.0, ui.w, ui.h);
     ui.fill(all, [r, g, b, alpha]);
     ui.hits.clear();
-    ui.hits.push(crate::ui::Hit { rect: all, press: Press::Nothing });
+    ui.hits.push(crate::ui::Hit { ground: true, ..crate::ui::Hit::new(all, Press::Nothing) });
 }
 
 /// A centred panel no larger than the window.
