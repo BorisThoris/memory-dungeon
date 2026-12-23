@@ -21,6 +21,9 @@ pub mod model;
 pub mod normalize;
 pub mod platform;
 pub mod progress;
+pub mod run_start;
+pub mod share_key;
+pub mod trials;
 
 pub use model::SaveData;
 pub use normalize::{

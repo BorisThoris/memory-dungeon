@@ -65,6 +65,29 @@ impl Style {
 pub struct Hit<P> {
     pub rect: Rect,
     pub press: P,
+    /// The top and bottom of the page it scrolls in. What has scrolled past them is still listed, so the arrow keys can
+    /// reach it, but cannot be clicked.
+    pub view: Option<(f32, f32)>,
+    /// A sheet's own ground: it stops presses, and the arrow keys pass it by.
+    pub ground: bool,
+}
+
+impl<P> Hit<P> {
+    pub fn new(rect: Rect, press: P) -> Self {
+        Hit { rect, press, view: None, ground: false }
+    }
+    pub fn on(&self, x: f32, y: f32) -> bool {
+        self.rect.contains(x, y) && self.view.map_or(true, |(top, bottom)| y >= top && y < bottom)
+    }
+    fn shown(&self) -> bool {
+        self.view.map_or(true, |(top, bottom)| self.rect.bottom() > top && self.rect.y < bottom)
+    }
+    /// How far its page must scroll for all of it to be seen, with a little air.
+    pub fn scroll_to_show(&self) -> f32 {
+        const AIR: f32 = 14.0;
+        let Some((top, bottom)) = self.view else { return 0.0 };
+        if self.rect.y < top + AIR || self.rect.h > bottom - top { self.rect.y - top - AIR } else { (self.rect.bottom() - bottom + AIR).max(0.0) }
+    }
 }
 
 /// A line of text and where it was drawn, for a screen reader.
@@ -72,6 +95,8 @@ pub struct Hit<P> {
 pub struct Said {
     pub text: String,
     pub rect: Rect,
+    /// As its `Hit`'s: the page it scrolls in.
+    pub view: Option<(f32, f32)>,
 }
 
 pub struct Ui<'a, P> {
@@ -89,13 +114,19 @@ pub struct Ui<'a, P> {
     /// Set to keep what is written in `said`.
     pub listen: bool,
     pub said: Vec<Said>,
+    /// The top and bottom of the page being drawn, while it scrolls (`scrolled`).
+    view: Option<(f32, f32)>,
+    /// High Contrast: quiet text at full strength, heavier rules.
+    pub high_contrast: bool,
+    /// Larger text: notes and long reading one step larger.
+    pub larger_text: bool,
 }
 
 impl<'a, P: Clone> Ui<'a, P> {
     pub fn new(out: &'a mut Vec<UiInstance>, fonts: &'a mut Fonts, width: f32, height: f32, scale: f32) -> Self {
         out.clear();
         fonts.begin_frame();
-        Ui { out, fonts, w: width / scale, h: height / scale, scale, hits: Vec::new(), focus: None, pointer: None, listen: false, said: Vec::new() }
+        Ui { out, fonts, w: width / scale, h: height / scale, scale, hits: Vec::new(), focus: None, pointer: None, view: None, high_contrast: false, larger_text: false, listen: false, said: Vec::new() }
     }
 
     /// A phone held upright, or any window as narrow.
@@ -107,30 +138,89 @@ impl<'a, P: Clone> Ui<'a, P> {
         self.h < 480.0
     }
 
+    /// What was listed and said so far is behind what is drawn next.
+    pub fn clear(&mut self) {
+        self.hits.clear();
+        self.said.clear();
+    }
+
+    /// What is drawn until `end_scrolled` scrolls between `top` and `bottom`: draw the page's head and foot after it, over
+    /// what sticks out.
+    pub fn scrolled(&mut self, top: f32, bottom: f32) {
+        self.view = Some((top, bottom));
+    }
+    pub fn end_scrolled(&mut self) {
+        self.view = None;
+    }
+    /// Puts what was drawn from `body` on under what was drawn between `chrome` and `body`: a page's head and foot are
+    /// drawn first, so their buttons come first for the arrow keys, and still cover what scrolls.
+    pub fn under(&mut self, chrome: usize, body: usize) {
+        self.out[chrome..].rotate_left(body - chrome);
+    }
+    fn unseen(&self, top: f32, bottom: f32) -> bool {
+        self.view.is_some_and(|(from, to)| bottom < from || top > to)
+    }
+
+    /// The size of notes and long reading (Larger text).
+    pub fn reading(&self, size: f32) -> f32 {
+        if self.larger_text { size * 1.2 } else { size }
+    }
+
+    fn tone(&self, color: Color) -> Color {
+        let quiet = |c: Color| color[..3] == c[..3];
+        if !self.high_contrast {
+            color
+        } else if quiet(muted()) || quiet(faint()) {
+            let [r, g, b, _] = ink();
+            [r, g, b, color[3]]
+        } else if color == line() {
+            gold()
+        } else {
+            color
+        }
+    }
+
     fn device(&self, r: Rect) -> [f32; 4] {
         [r.x * self.scale, r.y * self.scale, r.w * self.scale, r.h * self.scale]
     }
 
     pub fn fill(&mut self, r: Rect, color: Color) {
+        if self.unseen(r.y, r.bottom()) {
+            return;
+        }
         self.out.push(UiInstance { rect: self.device(r), uv: [0.0; 4], color, kind: UI_SOLID });
     }
 
     /// A rule of one device pixel or more.
     pub fn rule(&mut self, x: f32, y: f32, w: f32, color: Color) {
-        let px = self.scale.round().max(1.0);
+        if self.unseen(y, y + 2.0) {
+            return;
+        }
+        let px = self.scale.round().max(1.0) * if self.high_contrast { 2.0 } else { 1.0 };
+        let color = self.tone(color);
         self.out.push(UiInstance { rect: [x * self.scale, (y * self.scale).round(), w * self.scale, px], uv: [0.0; 4], color, kind: UI_SOLID });
     }
 
     pub fn round(&mut self, r: Rect, radius: f32, color: Color) {
+        if self.unseen(r.y, r.bottom()) {
+            return;
+        }
         self.out.push(UiInstance { rect: self.device(r), uv: [radius * self.scale, 0.0, r.w * self.scale, r.h * self.scale], color, kind: UI_ROUND });
     }
 
     pub fn stroke(&mut self, r: Rect, radius: f32, width: f32, color: Color) {
-        let width = (width * self.scale).max(1.0);
+        if self.unseen(r.y, r.bottom()) {
+            return;
+        }
+        let color = self.tone(color);
+        let width = (width * self.scale).max(1.0) * if self.high_contrast { 1.5 } else { 1.0 };
         self.out.push(UiInstance { rect: self.device(r), uv: [radius * self.scale, width, r.w * self.scale, r.h * self.scale], color, kind: UI_STROKE });
     }
 
     pub fn icon(&mut self, r: Rect, kind: &str, id: &str, color: Color) {
+        if self.unseen(r.y, r.bottom()) {
+            return;
+        }
         if let Some(rect) = art::icon_rect(kind, id) {
             self.out.push(UiInstance { rect: self.device(r), uv: art::uv(rect), color, kind: UI_ART });
         }
@@ -159,6 +249,13 @@ impl<'a, P: Clone> Ui<'a, P> {
         let px = self.px(s.size);
         let spacing = s.spacing * px as f32;
         let width = self.fonts.width(s.face, px, spacing, text);
+        // Said even when it has scrolled out of sight, as its button is still listed.
+        let left = x - match align { Align::Left => 0.0, Align::Center => width / 2.0, Align::Right => width } / self.scale;
+        self.say(text, Rect::new(left, y - s.size, width / self.scale, s.size * 1.3));
+        if self.unseen(y - s.size, y + s.size * 0.4) {
+            return width / self.scale;
+        }
+        let color = self.tone(s.color);
         let mut pen = x * self.scale - match align { Align::Left => 0.0, Align::Center => width / 2.0, Align::Right => width };
         let base = (y * self.scale).round();
         for c in text.chars() {
@@ -168,21 +265,18 @@ impl<'a, P: Clone> Ui<'a, P> {
                 self.out.push(UiInstance {
                     rect: [(pen + glyph.offset[0]).round(), base + glyph.offset[1], gw, gh],
                     uv: [gx, gy, gw, gh].map(|v| v / GLYPH_SHEET as f32),
-                    color: s.color,
+                    color,
                     kind: UI_GLYPH,
                 });
             }
             pen += glyph.advance + spacing;
         }
-        let width = width / self.scale;
-        let left = x - match align { Align::Left => 0.0, Align::Center => width / 2.0, Align::Right => width };
-        self.say(text, Rect::new(left, y - s.size, width, s.size * 1.3));
-        width
+        width / self.scale
     }
 
     fn say(&mut self, text: &str, rect: Rect) {
         if self.listen && !text.trim().is_empty() {
-            self.said.push(Said { text: text.into(), rect });
+            self.said.push(Said { text: text.into(), rect, view: self.view });
         }
     }
 
@@ -202,7 +296,7 @@ impl<'a, P: Clone> Ui<'a, P> {
         self.say(text, Rect::new(x, y - s.size, w, lines.len() as f32 * s.size * 1.5));
         let listen = std::mem::replace(&mut self.listen, false);
         let mut y = y;
-        for line in &lines {
+        for line in lines.iter() {
             self.text(at, y, s, align, line);
             y += s.size * 1.5;
         }
@@ -210,10 +304,23 @@ impl<'a, P: Clone> Ui<'a, P> {
         y
     }
 
+    /// The lines a text wraps to in this width.
+    pub fn lines(&mut self, s: Style, w: f32, text: &str) -> Vec<String> {
+        let px = self.px(s.size);
+        self.fonts.wrap(s.face, px, w * self.scale, text).to_vec()
+    }
+
+    /// How many lines a text wraps to in this width.
+    pub fn line_count(&mut self, s: Style, w: f32, text: &str) -> usize {
+        let px = self.px(s.size);
+        self.fonts.wrap(s.face, px, w * self.scale, text).len()
+    }
+
     /// Lists an area as pressable; true when it is under the pointer or the focus.
     pub fn press(&mut self, rect: Rect, press: P) -> bool {
-        let lit = self.focus == Some(self.hits.len()) || self.pointer.is_some_and(|(x, y)| rect.contains(x, y));
-        self.hits.push(Hit { rect, press });
+        let hit = Hit { view: self.view, ..Hit::new(rect, press) };
+        let lit = self.focus == Some(self.hits.len()) || self.pointer.is_some_and(|(x, y)| hit.on(x, y));
+        self.hits.push(hit);
         if self.focus == Some(self.hits.len() - 1) {
             self.stroke(rect.inset(-3.0), 6.0, 2.0, gold());
         }
@@ -232,20 +339,29 @@ impl<'a, P: Clone> Ui<'a, P> {
 
     /// What is pressed at a point: the last drawn there.
     pub fn at(hits: &[Hit<P>], x: f32, y: f32) -> Option<P> {
-        hits.iter().rev().find(|h| h.rect.contains(x, y)).map(|h| h.press.clone())
+        hits.iter().rev().find(|h| h.on(x, y)).map(|h| h.press.clone())
     }
 }
 
-/// The pressable an arrow key moves to: the nearest one on that side, with sideways distance counted double.
+/// The pressable an arrow key moves to: the nearest one on that side, with sideways distance counted double. On a page
+/// that scrolls it goes through the page first, past the edge too, and leaves it only where the page ends; left and right
+/// stay on the page only along the same row.
 pub fn step_focus<P>(hits: &[Hit<P>], from: Option<usize>, dx: f32, dy: f32) -> Option<usize> {
-    let Some(here) = from.and_then(|i| hits.get(i)).map(|h| h.rect) else { return (!hits.is_empty()).then_some(0) };
+    let first = || hits.iter().position(|h| !h.ground && h.shown());
+    let Some(start) = from.and_then(|i| hits.get(i)) else { return first() };
+    let here = start.rect;
     let cost = |r: &Rect| {
         let (x, y) = (r.cx() - here.cx(), r.cy() - here.cy());
         let along = x * dx + y * dy;
         (along > 1.0).then(|| along + 2.0 * (x * dy).abs().max((y * dx).abs()))
     };
-    let next = hits.iter().enumerate().filter_map(|(i, h)| Some((i, cost(&h.rect)?))).min_by(|a, b| a.1.total_cmp(&b.1));
-    next.map(|(i, _)| i).or(from)
+    let nearest = |fits: &dyn Fn(&Hit<P>) -> bool| {
+        let found = hits.iter().enumerate().filter(|(_, h)| !h.ground && fits(h)).filter_map(|(i, h)| Some((i, cost(&h.rect)?)));
+        found.min_by(|a, b| a.1.total_cmp(&b.1)).map(|(i, _)| i)
+    };
+    let row = |r: &Rect| dx == 0.0 || (r.y < here.bottom() && r.bottom() > here.y);
+    let on_page = start.view.and_then(|_| nearest(&|h| h.view == start.view && row(&h.rect)));
+    on_page.or_else(|| nearest(&|h| h.shown() && (start.view.is_none() || h.view != start.view || dx == 0.0))).or(from)
 }
 
 #[cfg(test)]
@@ -254,7 +370,7 @@ mod tests {
 
     #[test]
     fn arrows_move_to_the_nearest_on_that_side_and_stay_at_the_edge() {
-        let hit = |x, y| Hit { rect: Rect::new(x, y, 10.0, 10.0), press: () };
+        let hit = |x, y| Hit::new(Rect::new(x, y, 10.0, 10.0), ());
         let hits = [hit(0.0, 0.0), hit(100.0, 0.0), hit(0.0, 50.0), hit(100.0, 50.0)];
         assert_eq!(step_focus(&hits, None, 0.0, 1.0), Some(0));
         assert_eq!(step_focus(&hits, Some(0), 1.0, 0.0), Some(1));
@@ -263,8 +379,25 @@ mod tests {
     }
 
     #[test]
+    fn a_scrolled_page_is_walked_to_its_end_before_its_foot() {
+        let on_page = |y| Hit { view: Some((0.0, 100.0)), ..Hit::new(Rect::new(50.0, y, 10.0, 10.0), ()) };
+        let ground = Hit { ground: true, ..Hit::new(Rect::new(0.0, 0.0, 200.0, 140.0), ()) };
+        // The ground, a rail beside the page, three rows of which the last two are out of sight, and the foot.
+        let hits = [ground, Hit::new(Rect::new(0.0, 10.0, 10.0, 10.0), ()), on_page(10.0), on_page(150.0), on_page(300.0), Hit::new(Rect::new(50.0, 120.0, 10.0, 10.0), ())];
+        assert_eq!(step_focus(&hits, None, 0.0, 1.0), Some(1));
+        assert_eq!(step_focus(&hits, Some(1), 1.0, 0.0), Some(2));
+        assert_eq!(step_focus(&hits, Some(2), 0.0, 1.0), Some(3));
+        assert_eq!(step_focus(&hits, Some(3), 0.0, 1.0), Some(4));
+        assert_eq!(step_focus(&hits, Some(2), -1.0, 0.0), Some(1));
+        // The last row leaves the page for the foot: here the foot is above it, so Up from it goes back up the page.
+        assert_eq!(step_focus(&hits, Some(4), 0.0, -1.0), Some(3));
+        assert_eq!(hits[3].scroll_to_show(), 74.0);
+        assert!(!hits[3].on(55.0, 155.0) && hits[2].on(55.0, 15.0));
+    }
+
+    #[test]
     fn the_last_drawn_area_takes_the_press() {
-        let hits = [Hit { rect: Rect::new(0.0, 0.0, 10.0, 10.0), press: 1 }, Hit { rect: Rect::new(5.0, 5.0, 10.0, 10.0), press: 2 }];
+        let hits = [Hit::new(Rect::new(0.0, 0.0, 10.0, 10.0), 1), Hit::new(Rect::new(5.0, 5.0, 10.0, 10.0), 2)];
         assert_eq!(Ui::at(&hits, 7.0, 7.0), Some(2));
         assert_eq!(Ui::at(&hits, 2.0, 2.0), Some(1));
         assert_eq!(Ui::<i32>::at(&hits, 40.0, 2.0), None);

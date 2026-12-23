@@ -93,7 +93,11 @@ pub fn resolve_adaptive_music_state(hidden: bool, view: &str, run: Option<&RunSt
 /// `feverDuckEventId`: the id of the latest resolved turn if it broke a chunk at Fever, which the music steps aside for.
 /// It reads the run's gameplay journal, as the TS does; a run without one never ducks.
 pub fn fever_duck_event_id(run: &RunState) -> Option<String> {
-    let turn = run.get("gameplayEventJournal")?.as_array()?.iter().rev().find(|event| event["type"] == "board.turn_resolved")?;
+    fever_break(run.get("gameplayEventJournal")?.as_array()?.iter().rev().find(|event| event["type"] == "board.turn_resolved")?)
+}
+
+/// The same for one `board.turn_resolved` event. The Rust game writes no journal; it keeps the last turn's event.
+pub fn fever_break(turn: &Value) -> Option<String> {
     let said = &turn["announcement"];
     let pairs = |key: &str| said[key].as_f64().unwrap_or(f64::NAN);
     let broke = pairs("chunkPairsBrokenAfter") > pairs("chunkPairsBrokenBefore") && said["chainTierAfter"] == "fever";

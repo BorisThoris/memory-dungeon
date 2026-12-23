@@ -54,7 +54,7 @@ fs.mkdirSync(outDir, { recursive: true });
     check('the same run goes on', lines.some((l) => l.includes(`seed=${before.run.runSeed} `)), lines.filter((l) => l.startsWith('RUN')));
 
     // The pause sheet is up; its last button gives the run up.
-    for (let i = 0; i < 4; i++) await page.keyboard.press('ArrowDown');
+    for (let i = 0; i < 8; i++) await page.keyboard.press('ArrowDown');
     await page.keyboard.press('Enter');
     await until('the profile', async () => ((await stored('memory-dungeon-save-data'))?.runHistory ?? []).length > 0);
     await shot('3-results');

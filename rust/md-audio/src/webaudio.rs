@@ -341,20 +341,15 @@ pub fn oscillator(wave: Wave, pitch: &Pitch, detune_cents: f64, start: f64, stop
                 position -= (position / size).floor() * size;
             }
         }
-        Pitch::Ramped(_) | Pitch::Modulated(..) => {
+        Pitch::Ramped(param) => RampedTone::new(wave, detune_cents, first, rate).next(param, &mut out),
+        Pitch::Modulated(base, by) => {
             // A pitch that moves is worked out block by block. A note that starts inside a block takes its first
             // steps from the pitches at the block's start, not at its own; that is Chrome's behaviour, and with a
             // deep FM it is heard in the attack. It starts at the top of the cycle, however late its first frame is.
             let into_block = first % BLOCK;
             let mut hz = vec![0f32; into_block + length];
-            match pitch {
-                Pitch::Ramped(param) => param.fill(&mut hz, first - into_block, sample_rate),
-                Pitch::Modulated(base, by) => {
-                    hz.fill(*base as f32);
-                    hz[into_block..].iter_mut().zip(by.iter()).for_each(|(slot, m)| *slot = (base + f64::from(*m)) as f32);
-                }
-                Pitch::Fixed(_) => {}
-            }
+            hz.fill(*base as f32);
+            hz[into_block..].iter_mut().zip(by.iter()).for_each(|(slot, m)| *slot = (base + f64::from(*m)) as f32);
             for (i, slot) in out.iter_mut().enumerate() {
                 let at = if i + into_block < BLOCK { i } else { i + into_block };
                 let hz = (f64::from(hz[at]) * detune).clamp(-nyquist, nyquist);
@@ -365,6 +360,52 @@ pub fn oscillator(wave: Wave, pitch: &Pitch, detune_cents: f64, start: f64, stop
         }
     }
     out
+}
+
+/// An oscillator whose pitch has ramps on it, made a stretch at a time: each [`RampedTone::next`] goes on where the
+/// last stopped. The mixer makes a long note this way while it sounds, instead of all of it at once.
+pub struct RampedTone {
+    tables: Arc<WaveTables>,
+    detune: f64,
+    rate: f64,
+    /// The note's first frame, and how many samples of it are made.
+    first: usize,
+    done: usize,
+    position: f64,
+}
+
+impl RampedTone {
+    pub fn new(wave: Wave, detune_cents: f64, first: usize, rate: u32) -> Self {
+        Self { tables: WaveTables::get(wave, rate), detune: 2f64.powf(detune_cents / 1200.0), rate: f64::from(rate), first, done: 0, position: 0.0 }
+    }
+
+    /// The next samples, at `pitch`. Nothing is allocated here: it runs in the audio callback.
+    pub fn next(&mut self, pitch: &Param, out: &mut [f32]) {
+        let size = self.tables.size as f64;
+        let nyquist = self.rate / 2.0;
+        // In its first block a note reads the pitches from the block's start on (see `oscillator`).
+        let into_block = self.first % BLOCK;
+        let mut hz = [0f32; BLOCK];
+        let mut at = 0;
+        while at < out.len() {
+            let (from, room) = if into_block > 0 && self.done + into_block < BLOCK {
+                (self.first - into_block + self.done, BLOCK - into_block - self.done)
+            } else {
+                (self.first + self.done, BLOCK)
+            };
+            let count = room.min(out.len() - at);
+            pitch.fill(&mut hz[..count], from, self.rate);
+            for (slot, hz) in out[at..at + count].iter_mut().zip(&hz) {
+                let hz = (f64::from(*hz) * self.detune).clamp(-nyquist, nyquist);
+                *slot = self.tables.sample(self.tables.around(hz), self.position) as f32;
+                // Chrome steps through a table in single precision.
+                self.position += f64::from(hz as f32 * (size / self.rate) as f32);
+                self.position -= (self.position / size).floor() * size;
+            }
+            self.done += count;
+            at += count;
+        }
+    }
 }
 
 // ------------------------------------------------------------------------------------------ AudioBufferSourceNode
@@ -428,23 +469,47 @@ fn coefficients(kind: FilterKind, hz: f64, q: f64, rate: f64) -> [f64; 5] {
 
 /// A `BiquadFilterNode` over a signal, in place. `first` is the signal's first frame on the clock of `hz`.
 pub fn biquad(signal: &mut [f32], kind: FilterKind, hz: &Param, q: f64, first: usize, rate: u32) {
-    let sample_rate = f64::from(rate);
-    let mut cutoffs = vec![0f32; if hz.events.is_empty() { 0 } else { signal.len() }];
-    hz.fill(&mut cutoffs, first, sample_rate);
-    let mut c = coefficients(kind, hz.initial, q, sample_rate);
-    let mut current = f32::NAN;
-    let (mut x1, mut x2, mut y1, mut y2) = (0f64, 0f64, 0f64, 0f64);
-    for (i, sample) in signal.iter_mut().enumerate() {
-        if let Some(&cutoff) = cutoffs.get(i) {
-            if cutoff != current {
-                current = cutoff;
-                c = coefficients(kind, f64::from(cutoff), q, sample_rate);
+    Biquad::new(kind, hz, q, rate).next(signal, hz, first);
+}
+
+/// The same filter, a stretch of the signal at a time.
+pub struct Biquad {
+    kind: FilterKind,
+    q: f64,
+    rate: f64,
+    c: [f64; 5],
+    current: f32,
+    /// The last two samples in, and the last two out.
+    x: [f64; 2],
+    y: [f64; 2],
+}
+
+impl Biquad {
+    pub fn new(kind: FilterKind, hz: &Param, q: f64, rate: u32) -> Self {
+        let rate = f64::from(rate);
+        Self { kind, q, rate, c: coefficients(kind, hz.initial, q, rate), current: f32::NAN, x: [0.0; 2], y: [0.0; 2] }
+    }
+
+    /// Filters the next stretch, whose first frame is `first`. Nothing is allocated here.
+    pub fn next(&mut self, signal: &mut [f32], hz: &Param, first: usize) {
+        let moving = !hz.events.is_empty();
+        let mut cutoffs = [0f32; BLOCK];
+        for (block, samples) in signal.chunks_mut(BLOCK).enumerate() {
+            if moving {
+                hz.fill(&mut cutoffs[..samples.len()], first + block * BLOCK, self.rate);
+            }
+            for (sample, &cutoff) in samples.iter_mut().zip(&cutoffs) {
+                if moving && cutoff != self.current {
+                    self.current = cutoff;
+                    self.c = coefficients(self.kind, f64::from(cutoff), self.q, self.rate);
+                }
+                let (c, x) = (&self.c, f64::from(*sample));
+                let y = c[0] * x + c[1] * self.x[0] + c[2] * self.x[1] - c[3] * self.y[0] - c[4] * self.y[1];
+                self.x = [x, self.x[0]];
+                self.y = [y, self.y[0]];
+                *sample = y as f32;
             }
         }
-        let x = f64::from(*sample);
-        let y = c[0] * x + c[1] * x1 + c[2] * x2 - c[3] * y1 - c[4] * y2;
-        (x2, x1, y2, y1) = (x1, x, y1, y);
-        *sample = y as f32;
     }
 }
 

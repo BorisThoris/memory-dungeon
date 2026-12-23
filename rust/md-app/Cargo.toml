@@ -15,11 +15,19 @@ crate-type = ["rlib"]
 name = "md-app"
 path = "src/main.rs"
 
+[features]
+# Opens the real audio device natively (cpal). Without it the native game is silent, so a test run never makes a sound;
+# a build for players needs it.
+device = ["md-audio/device"]
+
 [dependencies]
+md-audio = { path = "../md-audio" }
+# md-audio's sound types; no features, so no device.
+kira = { version = "0.12", default-features = false }
 md-core = { path = "../md-core" }
+md-platform = { path = "../md-platform" }
 md-render = { path = "../md-render" }
 md-ui = { path = "../md-ui" }
-md-platform = { path = "../md-platform" }
 serde_json = { version = "1", features = ["preserve_order", "float_roundtrip"] }
 winit = { version = "0.30", default-features = false, features = ["rwh_06"] }
 gilrs = "0.11"
@@ -30,10 +38,11 @@ winit = { version = "0.30", default-features = false, features = ["rwh_06", "x11
 pollster = "0.4"
 accesskit = "0.24"
 accesskit_winit = "0.33"
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
 
 [target.'cfg(target_arch = "wasm32")'.dependencies]
 wgpu = { version = "30", default-features = false, features = ["wgsl", "std", "webgpu", "webgl"] }
 wasm-bindgen = "0.2.130"
 wasm-bindgen-futures = "0.4"
 js-sys = "0.3"
-web-sys = { version = "0.3", features = ["Window", "Document", "Element", "HtmlCanvasElement", "Location", "Performance", "Storage", "Response", "console", "Node", "Event", "EventTarget", "KeyboardEvent", "HtmlElement", "CssStyleDeclaration"] }
+web-sys = { version = "0.3", features = ["Window", "Document", "Element", "HtmlCanvasElement", "Location", "Performance", "Response", "console", "Storage", "AudioBuffer", "AudioBufferOptions", "AudioBufferSourceNode", "AudioContext", "AudioContextOptions", "AudioContextState", "AudioDestinationNode", "AudioNode", "AudioParam", "AudioScheduledSourceNode", "BaseAudioContext", "GainNode", "MessageEvent", "OfflineAudioContext", "Worker", "WorkerOptions", "WorkerType", "Node", "Event", "EventTarget", "KeyboardEvent", "HtmlElement", "CssStyleDeclaration"] }

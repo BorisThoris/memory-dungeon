@@ -7,7 +7,8 @@
 //! - [`daily_render`]: the day's piece made sound, as `dailyMusicRender.ts` builds it.
 //! - [`finish`]: a rendered piece made a seamless, levelled loop, byte for byte `dailyMusicFinish.ts`.
 //! - [`adaptive`]: which music the screen and the run call for, and how loud (`resolveAdaptiveMusicState`).
-//! - [`mixer`]: kira on top of the director and the effects: a music bus and a cue bus, everything preloaded.
+//! - [`mixer`]: the director and the effects together: a music bus and a cue bus, everything preloaded.
+//! - [`player`]: what makes the mixer heard: kira here, the browser's audio in `md-app` on the web.
 //! - [`assets`], [`decode`]: the shipped Ogg files, read in place and decoded by lewton.
 pub mod adaptive;
 pub mod assets;
@@ -18,4 +19,5 @@ pub mod decode;
 pub mod director;
 pub mod finish;
 pub mod mixer;
+pub mod player;
 pub mod webaudio;

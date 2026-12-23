@@ -3,7 +3,12 @@
 
 use super::{Sheet, Shell, Target};
 use crate::access::{Asked, Item, Screen};
+use crate::cards::look::Mark;
 use crate::game::Game;
+use crate::menus::action_name;
+use md_core::store_offer_rules::{relic_title, store_offer};
+use md_ui::screens::{List, MenuPress};
+use md_ui::settings_model::{is_on, shown_rows};
 use md_ui::ui::{Hit, Rect, Said};
 use md_ui::{Press, Tr};
 
@@ -12,8 +17,6 @@ pub enum Act {
     Hit(Target),
     /// Ends the study.
     Start,
-    /// Scrolls the stop's shelf, down or up.
-    Scroll(f32),
 }
 
 /// What the shell keeps between frames to speak.
@@ -29,10 +32,29 @@ pub struct Voice {
     chain: (u32, Option<u32>),
 }
 
+/// What a mark on a face-down card says, in words the catalogs have. Those left out only repeat another, or are the
+/// player's own aim.
+fn mark_word(mark: &Mark) -> Option<&'static str> {
+    Some(match mark {
+        Mark::Ice(_) => "Frozen",
+        Mark::Vines => "Grove holds nearby cards in vines.",
+        Mark::Fuse(..) => "Fuse",
+        Mark::Rime => "Protective rime",
+        Mark::Seeds(..) => "Seed",
+        Mark::Bloom(_) => "Bloom",
+        Mark::Sticky => "Sticky fingers",
+        Mark::Anchor => "Anchor",
+        Mark::Pin => "Pinned card",
+        Mark::Charge => "Charged",
+        Mark::Three | Mark::Sequence(_) => "Three",
+        _ => return None,
+    })
+}
+
 /// A card's name: its face only while the board shows it.
 fn card_label(game: &Game, index: usize, tr: &Tr) -> (String, bool) {
     let card = &game.cards[index];
-    let columns = game.columns.max(1) as usize;
+    let columns = game.columns();
     let (row, column) = ((index / columns + 1).to_string(), (index % columns + 1).to_string());
     let tile = game.run.board.as_ref().and_then(|b| b.tiles.get(index));
     let up = card.face_up_in(game.status());
@@ -40,19 +62,17 @@ fn card_label(game: &Game, index: usize, tr: &Tr) -> (String, bool) {
         let face = tile.and_then(|t| t.rest.get("label").or_else(|| t.rest.get("symbol"))).and_then(|v| v.as_str()).unwrap_or_default();
         return (tr.f("Tile {0}, row {1}, column {2}", &[tr.t(face), &row, &column]), true);
     }
-    // The marks a face-down card wears, by the rim it is drawn with.
     let mut label = tr.f("Hidden tile, row {0}, column {1}", &[&row, &column]);
-    use md_core::realm_hold_policy::{held, vined};
-    let vines = tile.is_some_and(vined);
-    let marks = [
-        (game.pinned(index), "Pinned card"),
-        (tile.is_some_and(held) && !vines, "Frozen"),
-        (vines, "Grove holds nearby cards in vines."),
-        (game.stuck(index), "Sticky fingers"),
-    ];
-    for (_, mark) in marks.iter().filter(|(on, _)| *on) {
-        label.push_str(". ");
-        label.push_str(tr.t(mark));
+    // Its element and the marks on its back, from what is painted there and nothing else.
+    let look = game.look(index);
+    if let Some(suit) = look.suit.filter(|_| !look.back.contains(&Mark::Snow)) {
+        let element = ["Ember", "Tide", "Moss", "Bone"][suit as usize];
+        label.push('.');
+        label.push_str(&tr.f(" {0} suit.", &[tr.t(element)]));
+    }
+    for word in look.back.iter().filter_map(mark_word) {
+        label.push_str(if label.ends_with('.') { " " } else { ". " });
+        label.push_str(tr.t(word));
     }
     (label, false)
 }
@@ -64,6 +84,9 @@ impl Shell {
             Press::Tool(tool) => Some(self.game.as_ref()?.armed == Some(*tool)),
             Press::Door(door) => Some(self.game.as_ref()?.hud.door == Some(*door)),
             Press::Language(id) => Some(self.tr.language == *id),
+            Press::Menu(MenuPress::Toggle(key)) => Some(is_on(&self.menus.draft, key)),
+            Press::Menu(MenuPress::Section(id)) => (!self.menus.section.is_empty()).then_some(self.menus.section == *id),
+            Press::Menu(MenuPress::Tab(id)) => (!self.menus.tab.is_empty()).then_some(self.menus.tab == *id),
             _ => None,
         }
     }
@@ -73,9 +96,9 @@ impl Shell {
         let said = std::mem::take(&mut self.voice.said);
         let news = self.news(&said);
         let tr = &self.tr;
-        let button = |h: &Hit<Target>| matches!(&h.press, Target::Button(p) if *p != Press::Nothing);
+        let button = |h: &Hit<Target>| !h.ground && matches!(h.press, Target::Button(_));
         // Each line belongs to the button it is drawn on, or stands by itself.
-        let owner: Vec<Option<usize>> = said.iter().map(|s| self.hits.iter().rposition(|h| button(h) && h.rect.contains(s.rect.cx(), s.rect.cy()))).collect();
+        let owner: Vec<Option<usize>> = said.iter().map(|s| self.hits.iter().rposition(|h| button(h) && h.view == s.view && h.rect.contains(s.rect.cx(), s.rect.cy()))).collect();
         let message = self.game.as_ref().map(|g| tr.say(&g.message)).unwrap_or_default();
         let free = |n: usize| owner[n].is_none() && !message.contains(said[n].text.as_str());
 
@@ -84,25 +107,31 @@ impl Shell {
         for n in (0..said.len()).filter(|&n| free(n)) {
             list.push((n, Item { label: said[n].text.clone(), rect: said[n].rect, on: None, act: None }, None));
         }
-        let stock = self.game.as_ref().filter(|_| self.sheet == Sheet::Store).and_then(|g| md_core::store_offer_rules::store_offer(&g.run).ok()).unwrap_or_default();
+        let stock = self.game.as_ref().filter(|_| self.sheet == Sheet::Store).and_then(|g| store_offer(&g.run).ok()).unwrap_or_default();
         let mut first_button = said.len();
         for (at, hit) in self.hits.iter().enumerate().filter(|(_, h)| button(h)) {
             let Target::Button(press) = &hit.press else { continue };
             let own: Vec<usize> = (0..said.len()).filter(|&n| owner[n] == Some(at)).collect();
             // The title page numbers its lines.
-            let numeral = |text: &str| own.len() > 1 && text.chars().all(|c| matches!(c, 'I' | 'V'));
+            let numeral = |text: &str| own.len() > 1 && text.chars().all(|c| matches!(c, 'I' | 'V' | 'X'));
             let mut label = own.iter().map(|&n| said[n].text.as_str()).filter(|text| !numeral(text)).collect::<Vec<_>>().join(", ");
             if let Press::Buy(id) | Press::SetAside(id) = press {
                 if let Some(row) = stock.iter().find(|row| row.id == *id) {
                     label = format!("{label}: {}", tr.t(&row.title));
                 }
-            } else if self.sheet == Sheet::Settings {
-                // A setting's name stands to the left of its button.
-                let beside = |s: &Rect| (s.cy() - hit.rect.cy()).abs() < hit.rect.h / 2.0 && s.right() <= hit.rect.x + 1.0;
-                let name = (0..said.len()).filter(|&n| free(n) && beside(&said[n].rect)).max_by(|&a, &b| said[a].rect.right().total_cmp(&said[b].rect.right()));
-                if let Some(n) = name {
-                    label = format!("{}: {label}", said[n].text);
+            }
+            match press {
+                Press::Sell(id) => label = format!("{label}: {}", tr.t(relic_title(id))),
+                // A thread has nothing written on it: its name is the setting's, its value stands to the right.
+                Press::Menu(MenuPress::Slide(key)) => {
+                    let name = shown_rows().find(|row| row.key == *key).map_or("", |row| row.label);
+                    let beside = |s: &Said| (s.rect.cy() - hit.rect.cy()).abs() < hit.rect.h / 2.0 && s.rect.x >= hit.rect.right() - 1.0;
+                    let value = said.iter().filter(|s| beside(s)).min_by(|a, b| a.rect.x.total_cmp(&b.rect.x)).map_or("", |s| s.text.as_str());
+                    label = format!("{}: {value}", tr.t(name));
                 }
+                Press::Menu(MenuPress::Rebind(action)) => label = format!("{}: {label}", action_name(tr, action)),
+                Press::Menu(MenuPress::Open(List::Language)) => label = format!("{}: {label}", tr.t("Language")),
+                _ => {}
             }
             let order = own.first().copied().unwrap_or(said.len());
             first_button = first_button.min(order);
@@ -120,14 +149,6 @@ impl Shell {
                 list.retain(|(_, item, _)| item.label != words);
                 let area = self.hits.iter().map(|h| h.rect).next().unwrap_or_default();
                 list.push((0, Item { label: words, rect: Rect::new(area.x, 0.0, area.w, 40.0), on: None, act: Some(Act::Start) }, None));
-            }
-        }
-        if self.sheet == Sheet::Store {
-            for (words, down, room) in [("Up", -1.0, self.scroll), ("Down", 1.0, self.scroll_max - self.scroll)] {
-                if room > 1.0 {
-                    let y = if down > 0.0 { 200.0 } else { 100.0 };
-                    list.push((said.len(), Item { label: tr.t(words).into(), rect: Rect::new(0.0, y, 40.0, 40.0), on: None, act: Some(Act::Scroll(down)) }, None));
-                }
             }
         }
         // Cards come before the buttons that begin at the same place: they were pushed after, so the order says it.
@@ -188,6 +209,7 @@ impl Shell {
             Asked::Focus(Act::Hit(target)) => {
                 self.pointer = None;
                 self.focus = self.hits.iter().position(|h| h.press == target).or(self.focus);
+                self.show_focus();
             }
             Asked::Press(Act::Hit(target)) if self.hits.iter().any(|h| h.press == target) => match (&target, self.game.as_mut()) {
                 // One press is one press: in the study it starts nothing, there is a button for that.
@@ -200,7 +222,6 @@ impl Shell {
                     game.start_early();
                 }
             }
-            Asked::Press(Act::Scroll(down)) if self.sheet == Sheet::Store => self.scroll_page(down),
             _ => {}
         }
     }
@@ -241,9 +262,11 @@ mod tests {
         let game = shell.game.as_ref().unwrap();
         assert_eq!((game.status(), cards(&screen).len()), ("playing", game.cards.len()));
         for (i, card) in cards(&screen).iter().enumerate() {
-            let place = format!("Hidden tile, row {}, column {}", i / game.columns as usize + 1, i % game.columns as usize + 1);
-            // Everything the item carries, not only its name: no face, no pair, no id.
-            assert_eq!(**card, Item { label: place, rect: card.rect, on: None, act: Some(Act::Hit(Target::Card(i))) });
+            // Everything the item carries, not only its name: its place and the element on its back; no face, no pair, no id.
+            let place = format!("Hidden tile, row {}, column {}", i / game.columns() + 1, i % game.columns() + 1);
+            let element = game.look(i).suit.map(|suit| format!(". {} suit.", ["Ember", "Tide", "Moss", "Bone"][suit as usize]));
+            let label = place + element.as_deref().unwrap_or_default();
+            assert_eq!(**card, Item { label, rect: card.rect, on: None, act: Some(Act::Hit(Target::Card(i))) });
         }
 
         // Turned, a card is named; the others still are not.
@@ -263,8 +286,12 @@ mod tests {
         let named = |screen: &Screen, press: Press| screen.items.iter().find(|i| i.act == Some(Act::Hit(Target::Button(press.clone())))).map(|i| i.label.clone()).unwrap_or_default();
         assert!(named(&menu, Press::Play).starts_with("Play"), "{:?}", menu.items);
         shell.press(Press::Settings);
+        shell.press(Press::Menu(MenuPress::Section("video")));
         let settings = spoken(&mut shell);
-        assert_eq!(named(&settings, Press::ReduceMotion(true)), "Reduce Motion: Off");
+        assert!(named(&settings, Press::Language("en")).is_empty());
+        assert_eq!(named(&settings, Press::Menu(MenuPress::Open(List::Language))), "Language: English");
+        shell.press(Press::Menu(MenuPress::Section("audio")));
+        assert_eq!(named(&spoken(&mut shell), Press::Menu(MenuPress::Slide("masterVolume"))), "Master Volume: 80%");
         assert!(settings.items.iter().all(|i| !i.label.is_empty()));
         // The page under the sheet is not read.
         assert_eq!(named(&settings, Press::Play), "");

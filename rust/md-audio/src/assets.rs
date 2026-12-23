@@ -12,6 +12,30 @@ use std::path::{Path, PathBuf};
 
 use crate::director::{TrackKey, REALM_IDS};
 
+/// What a sound file holds: a track of the music bus, or a recorded cue (`sfx/<stem>`, `ui/<stem>`).
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum SoundFile {
+    Music(TrackKey),
+    Cue(String),
+}
+
+/// Every sound file the game plays, with its path under the game's sound folder (`src/renderer/assets/audio`, and
+/// `assets/audio` of the web build). The loading screen reads exactly these.
+pub fn sound_files() -> Vec<(SoundFile, String)> {
+    let mut files = vec![
+        (SoundFile::Music(TrackKey::Menu), "music/menu-loop.ogg".to_string()),
+        (SoundFile::Music(TrackKey::Run), "music/run-loop.ogg".to_string()),
+    ];
+    files.extend(REALM_IDS.iter().map(|realm| (SoundFile::Music(TrackKey::Realm(realm.to_string())), format!("music/realm/{realm}-ambience.ogg"))));
+    for sample in crate::cues::manifest::samples() {
+        let file = (SoundFile::Cue(sample.cue.clone()), format!("{}.ogg", sample.cue));
+        if !files.contains(&file) {
+            files.push(file);
+        }
+    }
+    files
+}
+
 #[derive(Clone, Debug)]
 pub struct AudioAssets {
     pub music: BTreeMap<TrackKey, PathBuf>,

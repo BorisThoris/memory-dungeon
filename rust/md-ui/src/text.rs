@@ -5,6 +5,8 @@
 
 use md_render::renderer::{GLYPH_SHEET, GLYPH_SHEET_RESERVED};
 use std::collections::HashMap;
+use std::hash::{BuildHasher, BuildHasherDefault, DefaultHasher};
+use std::rc::Rc;
 
 /// A role in the design, not a file: `bake-ui` says which font files fill it.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
@@ -25,6 +27,8 @@ const SHARED: Face = Face::Sans;
 /// Chinese's own name for itself, compiled in: Settings offers a language whose name can be written, and the rest of the
 /// characters load only with it (`fonts/subset-zh.sh`; Noto Sans CJK SC, `fonts/OFL.txt`).
 const CHINESE_NAME: &[u8] = include_bytes!("../fonts/noto-sans-sc-name.otf");
+/// More than any one page wraps; past it the kept lines are dropped and wrapped again as asked.
+const WRAPPED_KEPT: usize = 4096;
 
 #[derive(Clone, Copy, Debug, Default)]
 pub struct Glyph {
@@ -41,6 +45,8 @@ pub struct Fonts {
     /// What draws a character none of a face's own files has: one weight for every face, a language's when it is loaded.
     shared: Vec<fontdue::Font>,
     glyphs: HashMap<(Face, char, u32), Glyph>,
+    /// Wrapped text by its face, size, width and a hash of it: a page asks for the same lines every frame.
+    wrapped: HashMap<(Face, u32, u32, u64), Rc<[String]>>,
     /// The sheet's coverage, one byte a texel.
     pub sheet: Vec<u8>,
     /// Rows changed since they were last uploaded.
@@ -81,7 +87,7 @@ impl Fonts {
     pub fn empty() -> Self {
         let size = GLYPH_SHEET as usize;
         let name = fontdue::Font::from_bytes(CHINESE_NAME, fontdue::FontSettings::default());
-        Fonts { shared: name.into_iter().collect(), faces: Default::default(), glyphs: HashMap::new(), sheet: vec![0; size * size], dirty: None, pen: [0, GLYPH_SHEET_RESERVED + 1], row_height: 0, full: false }
+        Fonts { shared: name.into_iter().collect(), faces: Default::default(), glyphs: HashMap::new(), wrapped: HashMap::new(), sheet: vec![0; size * size], dirty: None, pen: [0, GLYPH_SHEET_RESERVED + 1], row_height: 0, full: false }
     }
 
     /// Adds a language's characters, for every face.
@@ -90,6 +96,7 @@ impl Fonts {
         self.shared.insert(0, fontdue::Font::from_bytes(bytes, fontdue::FontSettings::default())?);
         // What was drawn as missing is drawn again.
         self.full = true;
+        self.wrapped.clear();
         Ok(())
     }
 
@@ -171,7 +178,20 @@ impl Fonts {
     }
 
     /// Breaks text into lines no wider than `max`: at spaces, and between any two characters of Chinese.
-    pub fn wrap(&mut self, face: Face, px: u32, max: f32, text: &str) -> Vec<String> {
+    pub fn wrap(&mut self, face: Face, px: u32, max: f32, text: &str) -> Rc<[String]> {
+        let key = (face, px, max.to_bits(), BuildHasherDefault::<DefaultHasher>::default().hash_one(text));
+        if let Some(lines) = self.wrapped.get(&key) {
+            return lines.clone();
+        }
+        if self.wrapped.len() >= WRAPPED_KEPT {
+            self.wrapped.clear();
+        }
+        let lines: Rc<[String]> = self.break_lines(face, px, max, text).into();
+        self.wrapped.insert(key, lines.clone());
+        lines
+    }
+
+    fn break_lines(&mut self, face: Face, px: u32, max: f32, text: &str) -> Vec<String> {
         let mut lines = Vec::new();
         for paragraph in text.split('\n') {
             let mut line = String::new();

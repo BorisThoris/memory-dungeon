@@ -3,11 +3,13 @@
 //! `CardInstance`s and `UiInstance`s.
 
 pub mod atlas;
+pub mod cards;
 pub mod layout;
 pub mod renderer;
 pub mod rooms;
 
-pub use renderer::{CardInstance, Renderer, UiInstance, UI_GLYPH, UI_IMAGE, UI_SOLID};
+pub use cards::CardInstance;
+pub use renderer::{Renderer, UiInstance, UI_GLYPH, UI_IMAGE, UI_SOLID};
 
 /// An sRGB colour (as designers write it) as the linear unorm bytes the shaders blend in.
 pub fn srgb(r: u8, g: u8, b: u8, a: u8) -> [u8; 4] {

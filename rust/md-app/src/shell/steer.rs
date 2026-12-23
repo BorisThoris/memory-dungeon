@@ -1,41 +1,31 @@
 //! Moving the focus without a pointer: the arrow keys' and the pad's steps, what the pad's buttons do, and keeping the
 //! focus on its card or button while the board changes under it.
 
-use super::{Key, Sheet, Shell, Target};
+use super::{slider, Key, Sheet, Shell, Target};
 use crate::pad::Ask;
 use md_ui::ui::{step_focus, Hit};
 use md_ui::Press;
 
-/// How much of the window one push scrolls: about three quarters of the shelf in it (`SCROLL_PAGE_SHARE`).
-const PAGE: f32 = 0.5;
-
 /// A sheet's own ground takes presses but is no button: the focus passes over it.
 fn stops(hits: &[Hit<Target>]) -> Vec<usize> {
-    (0..hits.len()).filter(|&i| hits[i].press != Target::Button(Press::Nothing)).collect()
+    (0..hits.len()).filter(|&i| !hits[i].ground).collect()
 }
 
 impl Shell {
-    /// The focus goes to the nearest pressable on that side.
+    /// The focus goes to the nearest pressable on that side, and its page scrolls to it. Left and right move the slider
+    /// they are on, as they do in a browser.
     pub(super) fn step(&mut self, dx: f32, dy: f32) {
-        let stops = stops(&self.hits);
-        let hits: Vec<_> = stops.iter().map(|&i| self.hits[i].clone()).collect();
-        let from = self.focus.and_then(|f| stops.iter().position(|&i| i == f));
-        let next = step_focus(&hits, from, dx, dy);
-        if self.sheet == Sheet::Store && from.is_some() && dy != 0.0 {
-            // The shelf scrolls before the focus leaves it: Descend stands under everything on it.
-            let leaves = next == from || next.is_some_and(|i| hits[i].press == Target::Button(Press::Descend));
-            let room = if dy > 0.0 { self.scroll_max - self.scroll } else { self.scroll };
-            if leaves && room > 1.0 {
-                return self.scroll_page(dy);
-            }
+        if let Some((key, _)) = self.focus.and_then(|f| self.hits.get(f)).and_then(slider).filter(|_| dx != 0.0) {
+            return self.nudge(key, dx);
         }
-        self.focus = next.map(|i| stops[i]);
+        self.focus = step_focus(&self.hits, self.focus, dx, dy);
+        self.show_focus();
     }
 
-    /// Scrolls the stop most of what it shows, down or up.
-    pub(super) fn scroll_page(&mut self, down: f32) {
-        let shown = self.hits.iter().map(|h| h.rect.bottom()).fold(0.0, f32::max);
-        self.wheel(-down.signum() * shown * PAGE);
+    pub(super) fn show_focus(&mut self) {
+        if let Some(hit) = self.focus.and_then(|f| self.hits.get(f)) {
+            self.scroll = (self.scroll + hit.scroll_to_show()).clamp(0.0, self.scroll_max);
+        }
     }
 
     /// The next control in the order they are drawn, round and round. The board is one of them (its first card): the
@@ -52,6 +42,7 @@ impl Shell {
         let count = stops.len() as isize;
         let to = here.map_or(if by > 0 { 0 } else { count - 1 }, |at| (at as isize + by).rem_euclid(count));
         self.focus = Some(stops[to as usize]);
+        self.show_focus();
     }
 
     /// What the pad asked for (`applyGamepadAction`).
@@ -64,10 +55,11 @@ impl Shell {
             Ask::Right => self.key(Key::Move(1.0, 0.0)),
             Ask::Previous => self.step_in_order(-1),
             Ask::Next => self.step_in_order(1),
-            // On nothing, A takes hold of the screen's first control; in the study it starts the floor.
+            // On nothing, A takes hold of the screen's first control; in the study it starts the floor, in a lesson it does the next
+            // thing.
             Ask::Confirm => {
                 let studying = self.sheet == Sheet::None && self.game.as_ref().is_some_and(|g| g.status() == "memorize");
-                if self.focus.is_some() || studying {
+                if self.focus.is_some() || studying || (self.sheet == Sheet::None && self.lesson.is_some()) {
                     self.key(Key::Enter);
                 } else {
                     self.step(0.0, 1.0);
@@ -78,7 +70,7 @@ impl Shell {
                 Some(tool) => self.press(Press::Tool(tool)),
                 None => self.key(Key::Escape),
             },
-            Ask::Pause if matches!(self.sheet, Sheet::None | Sheet::Pause) => self.key(Key::Escape),
+            Ask::Pause if self.lesson.is_none() && matches!(self.sheet, Sheet::None | Sheet::Pause) => self.key(Key::Escape),
             Ask::Pause => {}
         }
     }
@@ -103,7 +95,7 @@ mod tests {
     use md_ui::Tool;
 
     fn shell(presses: &[Target]) -> Shell {
-        let hits = presses.iter().enumerate().map(|(i, press)| Hit { rect: Rect::new(i as f32 * 20.0, 0.0, 10.0, 10.0), press: press.clone() });
+        let hits = presses.iter().enumerate().map(|(i, press)| Hit::new(Rect::new(i as f32 * 20.0, 0.0, 10.0, 10.0), press.clone()));
         let mut shell = Shell::new(md_ui::Fonts::empty(), Keeper::in_memory(), Some(1.0));
         shell.hits = hits.collect();
         shell

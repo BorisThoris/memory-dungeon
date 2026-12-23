@@ -637,14 +637,19 @@ fn is_daily_date_key(key: &str) -> bool {
     }
     let n = |r: std::ops::Range<usize>| key[r].parse::<f64>().unwrap_or(f64::NAN);
     let ms = date_utc(n(0..4), n(4..6) - 1.0, n(6..8));
+    daily_date_key_utc(ms) == key
+}
+
+/// `dailyDateKeyUtc`.
+pub fn daily_date_key_utc(ms: f64) -> String {
     let (y, m, d, _) = utc_parts(ms);
-    format!("{}{}{}", pad(y, 4), pad(m + 1.0, 2), pad(d, 2)) == key
+    format!("{}{}{}", pad(y, 4), pad(m + 1.0, 2), pad(d, 2))
 }
 
 const DAY_MS: f64 = 86_400_000.0;
 
 /// `weeklyWeekKeyUtc`.
-fn weekly_week_key_utc(now_ms: f64) -> String {
+pub fn weekly_week_key_utc(now_ms: f64) -> String {
     let (y, m, d, weekday_sun0) = utc_parts(now_ms);
     let midnight = date_utc_exact(y, m, d);
     let weekday = (weekday_sun0 + 6.0) % 7.0;
@@ -673,14 +678,14 @@ fn is_weekly_week_key(key: &str) -> bool {
     week >= 1.0 && weekly_week_key_utc(monday) == key
 }
 
-#[derive(Clone, Copy, PartialEq)]
-enum TrialPeriod {
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub(crate) enum TrialPeriod {
     Day,
     Week,
 }
 
 /// `trialPeriodOf`.
-fn trial_period_of(value: Option<&Value>) -> Option<TrialPeriod> {
+pub(crate) fn trial_period_of(value: Option<&Value>) -> Option<TrialPeriod> {
     let Some(Value::String(key)) = value else { return None };
     if is_daily_date_key(key) {
         Some(TrialPeriod::Day)
@@ -725,7 +730,7 @@ fn normalize_day(input: &Value, period: TrialPeriod) -> Option<(String, Value)> 
 }
 
 /// `normalizeTrialRecord` (`daily-seed.ts`).
-fn normalize_trial_record(input: Option<&Value>, period: TrialPeriod) -> Value {
+pub(crate) fn normalize_trial_record(input: Option<&Value>, period: TrialPeriod) -> Value {
     let Some(source) = record(input) else { return json!({"daysPlayed": 0, "days": []}) };
     let limit = if period == TrialPeriod::Week { WEEKLY_HISTORY_LIMIT } else { DAILY_HISTORY_LIMIT };
     let raw = array(source.get("days"));

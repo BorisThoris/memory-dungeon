@@ -7,6 +7,7 @@ use crate::platform::{self, log};
 use md_core::RunState;
 use md_platform::platform::{KeyValueStorage, MemoryStorage, SaveStorage, StorageError, WebSaveStore};
 use md_platform::progress::{record_run_start, record_step, Moment};
+use md_platform::SaveData;
 use serde_json::{json, Value};
 
 const SUSPENDED_RUN_KEY: &str = "memory-dungeon.suspended-run";
@@ -91,10 +92,16 @@ impl Keeper {
         &self.save["settings"][key]
     }
 
-    pub fn set_setting(&mut self, key: &str, value: Value) {
-        if self.save["settings"][key] != value {
-            self.save["settings"][key] = value;
-            self.save = md_platform::normalize_unknown_save_data(&self.save);
+    /// The profile as the pages read it.
+    pub fn typed(&self) -> SaveData {
+        SaveData::from_unknown(&self.save)
+    }
+
+    /// The profile a page has changed.
+    pub fn put_save(&mut self, save: &SaveData) {
+        let save = md_platform::normalize_unknown_save_data(&save.to_value());
+        if self.save != save {
+            self.save = save;
             self.store();
         }
     }
@@ -129,6 +136,12 @@ impl Keeper {
             self.store();
         }
         (done.run.status == "gameOver").then_some(done.run)
+    }
+
+    /// The day's or the week's attempt is spent as its run starts.
+    pub fn spend_attempt(&mut self, save: Value) {
+        self.save = save;
+        self.store();
     }
 
     /// A new run starts: the last one learns that it was followed.
@@ -233,12 +246,18 @@ mod tests {
         Keeper::new(Box::new(NativeSaveStore::new(dir)), Box::new(FolderStorage { folder: dir.to_path_buf() }))
     }
 
+    fn still(keeper: &Keeper) -> SaveData {
+        let mut save = keeper.typed();
+        save.settings.reduce_motion = true;
+        save
+    }
+
     #[test]
     fn a_profile_and_a_run_put_down_are_there_at_the_next_launch() {
         let dir = folder("relaunch");
         let mut keeper = at(&dir);
         let run = new_run(3.0).unwrap();
-        keeper.set_setting("reduceMotion", true.into());
+        keeper.put_save(&still(&keeper));
         keeper.set_language("de");
         keeper.put_down(&run);
         let mut again = at(&dir);
@@ -283,7 +302,7 @@ mod tests {
         std::fs::write(&file, "{ torn").unwrap();
         let mut keeper = at(&dir);
         assert!(keeper.unreadable.is_some());
-        keeper.set_setting("reduceMotion", true.into());
+        keeper.put_save(&still(&keeper));
         assert_eq!(std::fs::read_to_string(file).unwrap(), "{ torn");
         std::fs::remove_dir_all(dir).unwrap();
     }
