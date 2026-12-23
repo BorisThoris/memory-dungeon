@@ -2,7 +2,7 @@
 
 use super::archive::{self, Card, Frame};
 use super::page::{self, fitted};
-use super::Press;
+use super::{trial, MenuPress, Press};
 use crate::archive_model::{self as model, Metric, Reach};
 use crate::text::Face;
 use crate::ui::{gold, ink, line, muted, style, Align, Rect, Ui};
@@ -14,6 +14,10 @@ pub struct Profile<'a> {
     pub section: &'a str,
     pub listing: bool,
     pub scroll: f32,
+    /// The key last copied, and whether it was.
+    pub copied: Option<(&'a str, bool)>,
+    /// Today's and this week's keys, for the record of each.
+    pub trials: [&'a str; 2],
 }
 
 const VIEWS: [(&str, &str); 4] = [("progress", "In progress"), ("runs", "Recent runs"), ("records", "By mode"), ("trends", "Over time")];
@@ -22,7 +26,7 @@ fn card(title: String, words: String, status: String, lit: bool) -> Card {
     Card { kicker: String::new(), title, words, status, lit, press: None }
 }
 
-fn view(tr: &Tr, save: &SaveData, view: &str) -> (Vec<Card>, &'static str) {
+fn view(tr: &Tr, save: &SaveData, view: &str, copied: Option<(&str, bool)>) -> (Vec<Card>, &'static str) {
     let runs = &save.run_history;
     match view {
         "runs" => {
@@ -39,9 +43,16 @@ fn view(tr: &Tr, save: &SaveData, view: &str) -> (Vec<Card>, &'static str) {
                     }
                     // The day as the save has it, in UTC.
                     let day = run.ended_at_iso.get(..10).unwrap_or("");
+                    // A run is pressed to copy its key.
+                    let key = run.share_key.as_deref();
+                    marks.extend(key.map(|key| match copied.filter(|(done, _)| *done == key) {
+                        None => tr.t("Copy"),
+                        Some((_, true)) => tr.t("Copied"),
+                        Some((_, false)) => tr.t("Failed"),
+                    }));
                     let status = std::iter::once(day).chain(marks).filter(|part| !part.is_empty()).collect::<Vec<_>>().join(" · ");
                     let result = tr.f("Floor {0} · {1}", &[&run.highest_level.0.to_string(), &tr.number(run.total_score.0)]);
-                    card(tr.t(&run.mode).to_string(), result, status, true)
+                    Card { press: key.map(|key| Press::Menu(MenuPress::Copy(key.into()))), ..card(tr.t(&run.mode).to_string(), result, status, true) }
                 })
                 .collect();
             (cards, "Finished runs are recorded here.")
@@ -209,10 +220,13 @@ pub fn draw(ui: &mut Ui<Press>, tr: &Tr, page: &Profile) -> f32 {
         if let Some(goal) = model::goals(save).iter().find(|goal| goal.now < goal.target && !goal.words.is_empty()) {
             y = page::prose(ui, x, y, w, &format!("{}: {}. {}", tr.t("Next goal"), tr.t(goal.name), tr.t(goal.words))) + 14.0;
         }
+        for line in page.trials.iter().filter_map(|key| trial::record(tr, save, key)) {
+            y = page::prose(ui, x, y - 8.0, w, &line) + 8.0;
+        }
         if current == "trends" {
             return trends(ui, tr, save, x, y, w);
         }
-        let (cards, none) = view(tr, save, current);
+        let (cards, none) = view(tr, save, current, page.copied);
         if cards.is_empty() { page::prose(ui, x, y, w, tr.t(none)) } else { archive::cards(ui, x, y, w, 230.0, cards) }
     })
 }

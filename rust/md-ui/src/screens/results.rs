@@ -2,6 +2,7 @@
 //! (`GameOverScreen.tsx`).
 
 pub use super::run_end::{Best, RunEnd};
+use super::table::draw_standings;
 use super::{page, sheet, MenuPress, Press};
 use crate::data::run_end_text::ACHIEVEMENTS;
 use crate::text::Face;
@@ -13,6 +14,8 @@ pub struct Results<'a> {
     /// The numbers are open.
     pub record: bool,
     pub scroll: f32,
+    /// Its key was copied, or could not be.
+    pub copied: Option<bool>,
 }
 
 fn tone(end: &RunEnd) -> [u8; 4] {
@@ -43,10 +46,15 @@ fn draw_verdict(ui: &mut Ui<Press>, tr: &Tr, results: &Results) -> f32 {
     if let Some(help) = &end.help {
         words = format!("{words} {help}");
     }
+    if let Some(table) = &end.table {
+        words = format!("{}. {words}", table.verdict(tr));
+    }
     // The whole thing stands in the middle of the window when it fits.
     let lines = ui.line_count(body, w, &words) as f32;
     let (big, other) = if small { (44.0, 34.0) } else { (62.0, 48.0) };
-    let tall = 110.0 + lines * body.size * 1.5 + big + other * 2.0 + 48.0;
+    // A shared game's scores, their heading and note.
+    let scores = end.table.as_ref().map_or(0.0, |table| table.seats.len() as f32 * 40.0 + 84.0);
+    let tall = scores + 110.0 + lines * body.size * 1.5 + big + other * 2.0 + 48.0;
     let top = 44.0 + ((ui.h - 44.0 - tall) / 2.0).max(0.0) - results.scroll;
     ui.scrolled(0.0, ui.h);
     ui.text(ui.w / 2.0, 30.0 - results.scroll, style(Face::Body, 13.0, muted()).spaced(0.24), Align::Center, &tr.t("Expedition over").to_uppercase());
@@ -58,10 +66,13 @@ fn draw_verdict(ui: &mut Ui<Press>, tr: &Tr, results: &Results) -> f32 {
         y += 28.0;
     }
     y = ui.paragraph(x, y, w, body, Align::Center, &words) + 6.0;
+    if let Some(table) = &end.table {
+        y = draw_standings(ui, tr, table, x, y - 14.0, w) + 22.0;
+    }
     // The TypeScript has these two words in English only.
     let choices = [
         (tr.t("PLAY AGAIN"), Press::PlayAgain),
-        ("REMATCH", Press::Rematch),
+        ("REMATCH", if end.share_key.is_some() { Press::Rematch } else { Press::Nothing }),
         (tr.t("MAIN MENU"), Press::MainMenu),
         ("RESULTS", Press::Menu(MenuPress::Record(true))),
     ];
@@ -70,9 +81,13 @@ fn draw_verdict(ui: &mut Ui<Press>, tr: &Tr, results: &Results) -> f32 {
         // The first takes the whole width; the others stand two and one.
         let r = match i {
             0 => Rect::new(x, y, w, big),
+            2 if end.share_key.is_none() => Rect::new(x, y + big + 6.0, w, other),
             1 | 2 => Rect::new(x + (i - 1) as f32 * (half + 12.0), y + big + 6.0, half, other),
             _ => Rect::new(x, y + big + other + 12.0, w, other),
         };
+        if press == Press::Nothing {
+            continue;
+        }
         let lit = ui.press(r, press);
         let size = if i == 0 { big * 0.74 } else { other * 0.6 };
         ui.label(r, style(Face::TitleItalic, size, if lit { gold() } else { ink() }), name);
@@ -97,8 +112,17 @@ fn draw_record(ui: &mut Ui<Press>, tr: &Tr, results: &Results) -> f32 {
     let x = (ui.w - w) / 2.0;
     let head = if ui.short() { 56.0 } else { 76.0 };
     // A phone stands its four buttons two and two.
-    let across = if ui.narrow() { 2 } else { 4 };
-    let foot = 12.0 + (4 / across) as f32 * 52.0;
+    let mut buttons = vec![
+        (tr.t("Back"), Press::Menu(MenuPress::Record(false)), false),
+        (tr.t("Main Menu"), Press::MainMenu, false),
+        (tr.t("Rematch this board"), Press::Rematch, false),
+        (tr.t("Play Again"), Press::PlayAgain, true),
+    ];
+    if end.share_key.is_none() {
+        buttons.remove(2);
+    }
+    let across = if ui.narrow() { 2 } else { buttons.len() };
+    let foot = 12.0 + buttons.len().div_ceil(across) as f32 * 52.0;
 
     let chrome = ui.out.len();
     ui.fill(Rect::new(0.0, 0.0, ui.w, head), crate::ui::page());
@@ -112,12 +136,6 @@ fn draw_record(ui: &mut Ui<Press>, tr: &Tr, results: &Results) -> f32 {
     ui.rule(x, ui.h - foot, w, line());
     let gap = 8.0;
     let each = (w - gap * (across as f32 - 1.0)) / across as f32;
-    let buttons = [
-        (tr.t("Back"), Press::Menu(MenuPress::Record(false)), false),
-        (tr.t("Main Menu"), Press::MainMenu, false),
-        (tr.t("Rematch this board"), Press::Rematch, false),
-        (tr.t("Play Again"), Press::PlayAgain, true),
-    ];
     for (i, (name, press, main)) in buttons.into_iter().enumerate() {
         page::outlined(ui, Rect::new(x + (i % across) as f32 * (each + gap), ui.h - foot + 11.0 + (i / across) as f32 * 50.0, each, 42.0), name, Some(press), main);
     }
@@ -125,6 +143,10 @@ fn draw_record(ui: &mut Ui<Press>, tr: &Tr, results: &Results) -> f32 {
     let body = ui.out.len();
     ui.scrolled(head, ui.h - foot);
     let mut y = head + 6.0 - results.scroll;
+    if let Some(table) = &end.table {
+        y = page::prose(ui, x, y, w, &table.verdict(tr));
+        y = draw_standings(ui, tr, table, x, y + 8.0, w);
+    }
     y = page::prose(ui, x, y, w, &end.cause);
     if let Some(help) = &end.help {
         y = page::prose(ui, x, y, w, help);
@@ -182,6 +204,17 @@ fn draw_record(ui: &mut Ui<Press>, tr: &Tr, results: &Results) -> f32 {
     }
     y += 32.0;
     y = page::prose(ui, x, y, w, tr.t(end.achievements_note)) + 18.0;
+    if let Some(key) = &end.share_key {
+        let words = match results.copied {
+            None => tr.t("Copy"),
+            Some(true) => tr.t("Copied"),
+            Some(false) => tr.t("Could not copy"),
+        };
+        let left = page::outlined_to(ui, x + w, y, 42.0, words, Some(Press::Menu(MenuPress::Copy(key.clone()))), false);
+        let s = page::fitted(ui, style(Face::Sans, 14.0, muted()), left - x - 14.0, key);
+        ui.text(x + 2.0, y + 26.0, s, Align::Left, key);
+        y += 58.0;
+    }
     ui.end_scrolled();
     ui.under(chrome, body);
     (y + results.scroll - (ui.h - foot)).max(0.0)

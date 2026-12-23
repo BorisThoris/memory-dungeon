@@ -62,9 +62,20 @@ fs.mkdirSync(outDir, { recursive: true });
     };
     const ready = () => lines.some((l) => l.startsWith('LOADING rooms ready'));
 
+    // Play opens Choose Your Path; its first Start run is the plain one.
+    const startRun = async () => {
+        await page.keyboard.press('Enter');
+        const press = () => page.evaluate(() => {
+            const start = [...document.querySelectorAll('#md-access button')].find((b) => b.textContent.startsWith('Start run'));
+            start?.click();
+            return Boolean(start);
+        });
+        await until('the path page', press);
+    };
+
     await open('seed=1');
     const early = !ready();
-    await page.keyboard.press('Enter');
+    await startRun();
     // Watched from inside the page: a slow machine can miss the whole study from here.
     const studied = page.evaluate(async () => {
         for (;;) {

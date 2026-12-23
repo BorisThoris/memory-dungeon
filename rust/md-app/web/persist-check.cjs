@@ -35,8 +35,19 @@ fs.mkdirSync(outDir, { recursive: true });
     const kept = () => stored('memory-dungeon.suspended-run');
     const shot = (name) => page.screenshot({ path: path.join(outDir, `persist-${name}.png`) });
 
+    // Play opens Choose Your Path; its first Start run is the plain one.
+    const startRun = async () => {
+        await page.keyboard.press('Enter');
+        const press = () => page.evaluate(() => {
+            const start = [...document.querySelectorAll('#md-access button')].find((b) => b.textContent.startsWith('Start run'));
+            start?.click();
+            return Boolean(start);
+        });
+        await until('the path page', press);
+    };
+
     await load();
-    await page.keyboard.press('Enter');
+    await startRun();
     await until('a run kept', async () => (await kept()) !== null);
     await page.waitForTimeout(500);
     await page.keyboard.press('Enter');

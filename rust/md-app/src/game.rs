@@ -69,6 +69,8 @@ pub struct Game {
     pub matches_total: u32,
     pub best_chain: u32,
     pub reduce_motion: bool,
+    /// A lesson's board keeps the columns it was written with.
+    pub fixed_columns: bool,
     /// Resolved steps the profile has not recorded yet: the status before, and the run after (`keeper.rs`).
     pub steps: Vec<(String, RunState)>,
     /// The pairs matched in the last run, which pay a bonus.
@@ -134,6 +136,7 @@ impl Game {
             matches_total: 0,
             best_chain: 0,
             reduce_motion: false,
+            fixed_columns: false,
             steps: Vec::new(),
             encore: Vec::new(),
             moments: Vec::new(),
@@ -418,7 +421,7 @@ impl Game {
     fn relayout(&mut self, glide: bool) {
         let above = rows_above(&self.run);
         let count = self.cards.len();
-        if self.frame.w > 0.0 {
+        if self.frame.w > 0.0 && !self.fixed_columns {
             let columns = responsive_columns(count, above, self.frame.w, self.frame.h, is_compact(self.frame));
             if let Some(next) = md_core::board_layout_rules::reflow_run_board(&self.run, columns as f64) {
                 self.run = next;

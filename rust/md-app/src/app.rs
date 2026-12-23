@@ -293,6 +293,7 @@ impl App {
                 self.autoplay = match self.cfg.autoplay.as_deref() {
                     Some("tour") => Some(Autoplay::new(Mode::Tour)),
                     Some("pages") => Some(Autoplay::new(Mode::Pages)),
+                    Some("table") => Some(Autoplay::new(Mode::Table)),
                     Some("bench") => Some(Autoplay::new(Mode::Bench)),
                     _ => None,
                 };
@@ -622,6 +623,8 @@ impl ApplicationHandler for App {
                                 TouchPhase::Cancelled => {}
                             }
                         }
+                        WindowEvent::ModifiersChanged(held) => shell.command_held = held.state().control_key() || held.state().super_key(),
+                        WindowEvent::KeyboardInput { event, .. } if event.state == ElementState::Pressed && shell.type_key(&event.logical_key) => {}
                         WindowEvent::KeyboardInput { event, .. } if event.state == ElementState::Pressed && !event.repeat && shell.key_code(&key_code_name(event.physical_key)) => {}
                         WindowEvent::KeyboardInput { event, .. } if event.state == ElementState::Pressed => match event.logical_key {
                             WinitKey::Named(NamedKey::ArrowLeft) => shell.key(Key::Move(-1.0, 0.0)),

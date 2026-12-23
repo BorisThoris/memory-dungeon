@@ -3,7 +3,7 @@
 //! its list.
 
 use crate::shell::{Key, Shell};
-use md_ui::screens::Page;
+use md_ui::screens::{Page, Pick as Choice};
 use md_ui::{List, MenuPress, Press};
 use std::collections::VecDeque;
 
@@ -12,6 +12,8 @@ pub enum Step {
     Shot(&'static str),
     /// Turns this many of a lesson's cards, going on through its steps.
     Practise(usize),
+    /// Fills the field for a run's key.
+    Type(&'static str),
     /// Scrolls the page to its end.
     End,
 }
@@ -103,7 +105,36 @@ pub fn steps() -> VecDeque<Step> {
         Step::Shot("02-tutorial-practised"),
         Step::Press(Press::Back),
     ]);
+    steps.extend(path_steps());
     steps
+}
+
+/// The ways to start a run, up to the start.
+pub fn path_steps() -> Vec<Step> {
+    use MenuPress::*;
+    let section = |id| menu(Section(id));
+    vec![
+        Step::Press(Press::Open(Page::Path)),
+        Step::Shot("14-path"),
+        Step::Type("md1:wild:127:b1"),
+        menu(TypeKey),
+        menu(PlayKey),
+        Step::End,
+        Step::Shot("14-path-end"),
+        section("setup"),
+        Step::Shot("15-setup"),
+        menu(Pick(Choice::Kit("gilded"))),
+        menu(Pick(Choice::Depth(1))),
+        menu(Pick(Choice::Depth(2))),
+        menu(Pick(Choice::Scholar)),
+        menu(Pick(Choice::Calm)),
+        Step::Shot("15-setup-chosen"),
+        Step::End,
+        Step::Shot("15-setup-end"),
+        section("challenges"),
+        Step::Shot("16-challenges"),
+        section("runs"),
+    ]
 }
 
 /// Does the next step when it can; the name of a picture to take, if that was it.
@@ -125,6 +156,7 @@ pub fn walk(steps: &mut VecDeque<Step>, shell: &mut Shell) -> Option<&'static st
                 return None;
             }
         }
+        Step::Type(text) => shell.fill_key(text),
         Step::End => shell.scroll_to_end(),
         Step::Press(press) => {
             if !shell.click_on(|p| p == press) {

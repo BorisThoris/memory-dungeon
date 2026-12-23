@@ -1,6 +1,7 @@
 //! The run's HUD (`RunShell.tsx`): the bar, the chain ladder, the study's count, the dock of board powers, and the sheets
 //! over it (pause, the floor's end). What it shows is read from the run once per action (`Hud::read`).
 
+use super::table::{draw_handoff, draw_seats, Table};
 use super::{sheet, Page, Press, Tool};
 use crate::text::Face;
 use crate::ui::{faint, gold, ink, line, muted, style, Align, Rect, Ui};
@@ -35,6 +36,8 @@ pub struct Hud {
     pub doors: Vec<(String, String, Option<String>)>,
     pub door: Option<usize>,
     pub gold_earned: f64,
+    /// The players of a shared game.
+    pub table: Option<Table>,
 }
 
 /// What the HUD shows that is not in the run.
@@ -155,8 +158,11 @@ impl Hud {
         offered(Tool::Pin, true, playing);
         offered(Tool::Undo, true, run.status == "resolving" && run.undo_uses_this_floor >= 1.0);
 
+        // A table plays three floors: it is offered no doors.
+        let table = Table::read(run);
         let doors: Vec<(String, String, Option<String>)> = run
             .get("realmDoors")
+            .filter(|_| table.is_none())
             .and_then(Value::as_array)
             .map(|doors| doors.iter().filter_map(|d| Some((text(d, "realmId")?, text(d, "severity")?, text(d, "confluence")))).collect())
             .unwrap_or_default();
@@ -164,6 +170,7 @@ impl Hud {
         let door = next.and_then(|(realm, severity)| doors.iter().position(|d| Some(&d.0) == realm.as_ref() && Some(&d.1) == severity.as_ref()));
         let result = run.last_level_result.as_ref();
         Hud {
+            table,
             status: run.status.clone(),
             floor: board.map_or(1.0, |b| b.level) as u32,
             misses: miss_bank::read_miss_bank(run).map(|bank| miss_bank::sum_misses(&miss_bank::normalize_miss_bank(&bank)) as u32),
@@ -209,8 +216,10 @@ pub fn draw(ui: &mut Ui<Press>, tr: &Tr, hud: &Hud, live: &Live) {
     ui.fill(Rect::new(0.0, 0.0, ui.w, if short { 40.0 } else { 46.0 }), srgb(10, 11, 14, 150));
     let base = 30.0;
     let mut x = 16.0;
+    // A table knows how far it plays.
+    let floor = if hud.table.is_some() { format!("{} / {}", hud.floor, md_core::pass_and_play_rules::PASS_AND_PLAY_FLOORS) } else { hud.floor.to_string() };
     x += ui.text(x, base, style(Face::Body, 12.0, muted()).spaced(0.08), Align::Left, &tr.t("Floor").to_uppercase()) + 8.0;
-    x += ui.text(x, base, style(Face::Title, 25.0, ink()), Align::Left, &hud.floor.to_string()) + 20.0;
+    x += ui.text(x, base, style(Face::Title, 25.0, ink()), Align::Left, &floor) + 20.0;
     if let Some(misses) = hud.misses {
         let low = misses <= 1;
         ui.icon(Rect::new(x, 9.0, 26.0, 26.0), "ware", "miss", [255; 4]);
@@ -224,10 +233,17 @@ pub fn draw(ui: &mut Ui<Press>, tr: &Tr, hud: &Hud, live: &Live) {
     right -= ui.text(right, base, style(Face::SansBold, 19.0, ink()), Align::Right, &tr.number(hud.score)) + 8.0;
     if !ui.narrow() {
         ui.text(right, base, style(Face::Body, 12.0, muted()).spaced(0.08), Align::Right, &tr.t("Score").to_uppercase());
-        if let Some((realm, severity)) = &hud.realm {
+        if let Some(table) = &hud.table {
+            let score = ui.text_width(style(Face::Body, 12.0, muted()).spaced(0.08), &tr.t("Score").to_uppercase());
+            draw_seats(ui, tr, table, x, right - score - 24.0, base);
+        } else if let Some((realm, severity)) = &hud.realm {
             let place = format!("{} · {}", realm_name(tr, realm), severity_name(tr, severity));
             ui.text(x, base, style(Face::BodyItalic, 14.0, muted()), Align::Left, &place);
         }
+    }
+
+    if let Some(table) = hud.table.as_ref().filter(|_| ui.narrow()) {
+        draw_seats(ui, tr, table, ui.w * 0.45, ui.w - 16.0, 72.0);
     }
 
     // The combo: the ladder down the side on a wide window, one line on a phone.
@@ -270,6 +286,10 @@ pub fn draw(ui: &mut Ui<Press>, tr: &Tr, hud: &Hud, live: &Live) {
         }
     }
 
+    if let Some(table) = &hud.table {
+        let board = board_area(ui, hud);
+        draw_handoff(ui, tr, table, board);
+    }
     dock(ui, tr, hud, live);
 }
 
@@ -390,7 +410,9 @@ pub fn draw_clear(ui: &mut Ui<Press>, tr: &Tr, hud: &Hud) {
             ui.label(Rect::new(at.x + 8.0, at.cy() + 4.0, at.w - 16.0, 18.0), style(Face::BodyItalic, 14.0, muted()), severity_name(tr, severity));
         }
     }
-    ui.button(Rect::new(r.cx() - 120.0, r.bottom() - 46.0, 240.0, 46.0), &format!("{} {}", tr.t("Descend to floor"), hud.floor + 1), Some(Press::Descend));
+    let last = hud.table.is_some() && f64::from(hud.floor) >= md_core::pass_and_play_rules::PASS_AND_PLAY_FLOORS;
+    let on = if last { tr.t("Final scores").to_string() } else { format!("{} {}", tr.t("Descend to floor"), hud.floor + 1) };
+    ui.button(Rect::new(r.cx() - 120.0, r.bottom() - 46.0, 240.0, 46.0), &on, Some(Press::Descend));
 }
 
 /// The Warden felled (`WARDEN_CHOICE_COPY`): the win ends the run, Endless carries the same run on.

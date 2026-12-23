@@ -72,6 +72,11 @@ pub fn tiers(save: &SaveData) -> Vec<(u32, &'static str, Reach)> {
     TIERS.iter().enumerate().map(|(i, (from, name))| (*from, *name, reach(i, *from))).collect()
 }
 
+/// The challenges completed, in the list's order.
+pub fn challenges_done(save: &SaveData) -> Vec<&'static str> {
+    CHALLENGES.iter().copied().filter(|id| save.player_stats.challenges_completed.iter().flatten().any(|done| done == id)).collect()
+}
+
 pub fn owned(save: &SaveData, item: &Cosmetic) -> bool {
     let done = |id: &str| save.player_stats.challenges_completed.iter().flatten().any(|done| done == id);
     if item.owned || unlocked(save, &format!("cosmetic:{}", item.id)) {

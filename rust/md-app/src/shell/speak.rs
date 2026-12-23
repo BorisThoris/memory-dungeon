@@ -284,7 +284,7 @@ mod tests {
         shell.voice.listen = true;
         let menu = spoken(&mut shell);
         let named = |screen: &Screen, press: Press| screen.items.iter().find(|i| i.act == Some(Act::Hit(Target::Button(press.clone())))).map(|i| i.label.clone()).unwrap_or_default();
-        assert!(named(&menu, Press::Play).starts_with("Play"), "{:?}", menu.items);
+        assert!(named(&menu, Press::Open(md_ui::screens::Page::Path)).starts_with("Play"), "{:?}", menu.items);
         shell.press(Press::Settings);
         shell.press(Press::Menu(MenuPress::Section("video")));
         let settings = spoken(&mut shell);

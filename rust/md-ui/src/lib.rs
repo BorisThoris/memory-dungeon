@@ -9,6 +9,7 @@ pub mod key_bindings;
 pub mod screens;
 pub mod settings_model;
 pub mod text;
+pub mod trial_model;
 pub mod ui;
 
 pub use i18n::Tr;

@@ -42,6 +42,8 @@ winit = { version = "0.30", default-features = false, features = ["rwh_06", "x11
 pollster = "0.4"
 accesskit = "0.24"
 accesskit_winit = "0.33"
+# The clipboard, for a run's key; text only.
+arboard = { version = "3", default-features = false }
 chrono = { version = "0.4", default-features = false, features = ["clock"] }
 
 [target.'cfg(target_arch = "wasm32")'.dependencies]
@@ -49,4 +51,4 @@ wgpu = { version = "30", default-features = false, features = ["wgsl", "std", "w
 wasm-bindgen = "0.2.130"
 wasm-bindgen-futures = "0.4"
 js-sys = "0.3"
-web-sys = { version = "0.3", features = ["Window", "Document", "Element", "HtmlCanvasElement", "Location", "Performance", "Response", "console", "Storage", "AudioBuffer", "AudioBufferOptions", "AudioBufferSourceNode", "AudioContext", "AudioContextOptions", "AudioContextState", "AudioDestinationNode", "AudioNode", "AudioParam", "AudioScheduledSourceNode", "BaseAudioContext", "GainNode", "MessageEvent", "OfflineAudioContext", "Worker", "WorkerOptions", "WorkerType", "Node", "Event", "EventTarget", "KeyboardEvent", "HtmlElement", "CssStyleDeclaration"] }
+web-sys = { version = "0.3", features = ["Clipboard", "Navigator", "Window", "Document", "Element", "HtmlCanvasElement", "Location", "Performance", "Response", "console", "Storage", "AudioBuffer", "AudioBufferOptions", "AudioBufferSourceNode", "AudioContext", "AudioContextOptions", "AudioContextState", "AudioDestinationNode", "AudioNode", "AudioParam", "AudioScheduledSourceNode", "BaseAudioContext", "GainNode", "MessageEvent", "OfflineAudioContext", "Worker", "WorkerOptions", "WorkerType", "Node", "Event", "EventTarget", "KeyboardEvent", "HtmlElement", "CssStyleDeclaration"] }
