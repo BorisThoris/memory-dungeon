@@ -1,15 +1,18 @@
+/* global process, console, setTimeout, document, window, CSS, devicePixelRatio */
 // Screenshots of the TypeScript game's painted rooms, to lay beside md-app's (`rust/md-app/rooms-shots.sh`): the same
 // rooms at the same moments, composed by `composeGameplayScene`, painted by `paintScene` on a 2D canvas, under the game
 // screen's own backdrop CSS. Refuses to run on anything but the RTX 3090.
-// node rooms-shots.cjs <vite dev server url> <out dir> <width>x<height> <rooms, as md-app --room> <moments, ms> [coins[@ms ago]]
+// node rooms-shots.mjs <vite dev server url> <out dir> <width>x<height> <rooms, as md-app --room> <moments, ms> [coins[@ms ago]]
 // Env: PLAYWRIGHT (the playwright module), CHROME_FLAGS (`$(gpu-chromium-flags)`), GALLIUM_DRIVER=d3d12. Run through `gpuq`.
-const fs = require('fs');
-const path = require('path');
-const { chromium } = require(process.env.PLAYWRIGHT || 'playwright');
+import fs from 'node:fs';
+import { createRequire } from 'node:module';
+import path from 'node:path';
+
+const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT || 'playwright');
 
 const [base, outDir, size, roomList, momentList, goldArg] = process.argv.slice(2);
 if (!momentList) {
-    console.error('usage: node rooms-shots.cjs <url> <out dir> <width>x<height> <rooms> <moments> [coins[@ms ago]]');
+    console.error('usage: node rooms-shots.mjs <url> <out dir> <width>x<height> <rooms> <moments> [coins[@ms ago]]');
     process.exit(2);
 }
 const [width, height] = size.split('x').map(Number);

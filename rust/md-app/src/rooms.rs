@@ -6,7 +6,8 @@
 //! - `--room-at=5000,9000` holds each room at those moments (ms) instead of playing it;
 //! - `--room-gold=40@900` pays 40 coins that long before each moment (`40` alone: found lying there);
 //! - `--room-tier=full|lean|still` picks the tier the window's width would otherwise pick;
-//! - `--room-board` keeps the board and the run bar over it, `--room-hold=2500` is how long each is shown (ms).
+//! - `--room-board` keeps the board and the run bar over it, `--room-hold=5000` is how long each is shown (ms; a screen
+//!   grab that takes longer photographs the next room).
 //!
 //! `--room=none` turns the rooms off (their art is not loaded).
 
@@ -158,7 +159,7 @@ impl RoomHost {
                         let (coins, ago) = g.split_once('@').map_or((g.as_str(), None), |(c, a)| (c, a.parse().ok()));
                         Some((coins.parse().ok()?, ago))
                     });
-                    let (at, board, hold_ms) = (self.options.at.clone(), self.options.board, self.options.hold_ms.unwrap_or(2500.0));
+                    let (at, board, hold_ms) = (self.options.at.clone(), self.options.board, self.options.hold_ms.unwrap_or(5000.0));
                     self.viewer = Some(Viewer { rooms, at, gold, board, hold_ms, step: 0, since: f64::NAN, shot: false });
                 }
                 Err(e) => self.failed = Some(e),

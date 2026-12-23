@@ -156,7 +156,9 @@ pub struct Drift {
     pub seed: f64,
 }
 
-/// `driftDraws`: specks adrift in a box, each wrapping on its own slow path and unseen where it wraps.
+/// `driftDraws`: specks adrift in a box, each wrapping on its own slow path and unseen where it wraps. The 6.28 is the
+/// TypeScript's, not a rounded tau to correct: the two must draw the same.
+#[allow(clippy::approx_constant)]
 pub fn drift(out: &mut Vec<Draw>, d: Drift, t: f64) {
     let s = t / 1000.0;
     for i in 0..d.count {
