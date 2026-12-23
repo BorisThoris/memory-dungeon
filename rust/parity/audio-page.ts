@@ -7,7 +7,12 @@ import { composeDailyPiece } from '../../src/shared/daily-music-composer';
 import { DAILY_MUSIC_SAMPLE_RATE, foldLoop, levelLoop, loopReverb } from '../../src/renderer/audio/dailyMusicFinish';
 import { dailyPieceSeconds, renderDailyPiece } from '../../src/renderer/audio/dailyMusicRender';
 import { recordBed, recordCues, renderCues } from './audio-cues-page';
-import type { RealmId } from '../../src/shared/contracts';
+import { feverDuckEventId } from '../../src/renderer/audio/feverDuck';
+import { musicGainFromSettings, resolveAdaptiveMusicState } from '../../src/renderer/audio/gameplayMusic';
+import { resolutionGapDuckMultiplier } from '../../src/renderer/audio/resolutionGapDuck';
+import { VIEW_STATES, type RealmId, type RunState, type RunStatus } from '../../src/shared/contracts';
+import { runRealmId } from '../../src/shared/realm-rules';
+import { SOAK_PLAYERS, soakRun } from '../../src/shared/run-soak';
 
 /** Sends one file to the driver, which writes it into the corpus folder. */
 const save = async (name: string, body: BodyInit): Promise<void> => {
@@ -244,6 +249,38 @@ probes['buffer-offset'] = { rate: 32_000, seconds: 0.5, build: (ctx) => {
     }
 } };
 
+/**
+ * What music each screen and run state calls for: every view with every status, floor tag and mutator count, then every
+ * turn of three real runs. The turns bring their gameplay journal, which the Fever duck reads.
+ */
+const recordMusic = async (): Promise<number> => {
+    const lines: string[] = [];
+    const write = (view: (typeof VIEW_STATES)[number], hidden: boolean, run: RunState | null): void => {
+        const kept = run && { ...run, board: run.board && { ...run.board, tiles: [] }, flipHistory: [], gameplayEventJournal: (run.gameplayEventJournal ?? []).slice(-6), gameplayCommandJournal: undefined, lastLevelResult: null };
+        lines.push(JSON.stringify({ view, hidden, run: kept, state: resolveAdaptiveMusicState({ hidden, run, view }), fever: run ? feverDuckEventId(run) : null, gap: resolutionGapDuckMultiplier(run), realm: run ? runRealmId(run) : null }));
+    };
+    const turns: RunState[] = [];
+    for (const player of ['careful', 'average', 'sloppy'] as const) {
+        soakRun({ seed: 5, player: SOAK_PLAYERS[player], playerName: player, maxFloors: 10, observe: (_: RunState, after: RunState) => void turns.push(after) });
+    }
+    const base = turns[0]!;
+    const statuses: (RunStatus | null)[] = [null, 'memorize', 'playing', 'resolving', 'paused', 'levelComplete', 'gameOver'];
+    for (const view of VIEW_STATES) {
+        for (const hidden of [false, true]) {
+            for (const status of statuses) {
+                for (const [floorTag, mutators] of [['normal', 0], ['normal', 1], ['normal', 2], ['boss', 0], ['breather', 3]] as const) {
+                    write(view, hidden, status && { ...base, status, board: { ...base.board!, floorTag }, activeMutators: base.activeMutators.slice(0, 0).concat(Array.from({ length: mutators }, () => 'wide_recall' as never)) });
+                }
+            }
+        }
+    }
+    for (const run of turns) write('playing', false, run);
+    const gains = [-0.5, 0, 0.1, 0.33, 0.7, 1, 1.5].flatMap((master) => [0, 0.2, 0.74, 1, 2].map((music) => [master, music, musicGainFromSettings(master, music)]));
+    lines.push(JSON.stringify({ gains }));
+    await save('music.jsonl', `${lines.join('\n')}\n`);
+    return lines.length - 1;
+};
+
 const runProbes = async (): Promise<string[]> => {
     for (const [name, probe] of Object.entries(probes)) {
         const ctx = new OfflineAudioContext(2, Math.round(probe.rate * probe.seconds), probe.rate);
@@ -253,4 +290,4 @@ const runProbes = async (): Promise<string[]> => {
     return Object.keys(probes);
 };
 
-Object.assign(window, { audioParity: { dailyPiece, runProbes, recordCues: (calls: number) => recordCues(save, calls), recordBed: () => recordBed(save), renderCues: () => renderCues(save) } });
+Object.assign(window, { audioParity: { dailyPiece, runProbes, recordMusic, recordCues: (calls: number) => recordCues(save, calls), recordBed: () => recordBed(save), renderCues: () => renderCues(save) } });

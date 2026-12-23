@@ -1,9 +1,13 @@
-//! The mixer on kira: a music bus that plays what the [`MusicDirector`] says, and a cue bus for the game's sounds.
+//! The mixer on kira: a music bus that plays what the [`MusicDirector`] says, and a cue bus that plays what [`Sfx`]
+//! decides.
 //!
 //! Everything is decoded into memory by [`Mixer::preload`] when the run loads (the music, the day's pieces handed in
 //! with [`Mixer::add_daily_piece`], every cue); after that nothing is read or decoded in play (`decodes` counts it).
-//! The music bus is the only place a track plays: cues are looked up by cue name only, and the cue set holds no music
-//! file (AGENTS.md rule 1: a realm loop is not also played anywhere else).
+//! The music bus is the only place a track plays: an effect can only name a recording of the cue manifests, which hold
+//! no music file (AGENTS.md rule 1: a realm loop is not also played anywhere else).
+//!
+//! The effects' volume ([`Mixer::set_effects_volume`]) is in each cue's own level, as in the TypeScript, and not a gain on
+//! the cue bus: a cue at next to no volume is not played at all, or silences the others, so the decision needs it.
 //!
 //! Generic over the kira backend: the game builds it on the device backend (cargo feature `device`); every test
 //! builds it on kira's `MockBackend`, which opens nothing, so no sound leaves the machine.
@@ -18,12 +22,19 @@ use kira::track::{TrackBuilder, TrackHandle};
 use kira::{AudioManager, AudioManagerSettings, Decibels, Easing, StartTime, Tween};
 
 use crate::assets::AudioAssets;
-use crate::decode::decode_ogg;
-use crate::director::{music_gain_from_settings, MusicDirector, MusicInput, Source, TrackKey, VoiceState};
+use crate::cues::render::{render_voice, Recording};
+use crate::cues::{manifest, sfx_gain_from_settings, CueEvent, Sfx, Source as CueSource, Voice, FADE_SECONDS};
+use crate::decode::{decode_ogg, resample};
+use crate::director::{MusicDirector, MusicInput, Source, TrackKey, VoiceState};
 
 /// The music volume follows the director in steps this long (the TS fade timer's tick, `FADE_TICK_MS`), so a duck
 /// or a fade step never clicks.
 pub const GAIN_GLIDE_MS: u64 = 50;
+
+/// The sample rate the effects are made at; kira turns it into the device's.
+pub const CUE_RATE: u32 = 48_000;
+/// A voice cut short glides out over this long, so the cut does not click.
+const CUT_MS: u64 = 3;
 
 /// Linear gain to kira's decibels; at or below -60 dB it is silence.
 pub fn gain_to_decibels(gain: f64) -> Decibels {
@@ -34,8 +45,12 @@ pub fn gain_to_decibels(gain: f64) -> Decibels {
     }
 }
 
+fn over(duration: Duration) -> Tween {
+    Tween { start_time: StartTime::Immediate, duration, easing: Easing::Linear }
+}
+
 fn glide() -> Tween {
-    Tween { start_time: StartTime::Immediate, duration: Duration::from_millis(GAIN_GLIDE_MS), easing: Easing::Linear }
+    over(Duration::from_millis(GAIN_GLIDE_MS))
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -68,12 +83,15 @@ pub struct Mixer<B: Backend> {
     director: MusicDirector,
     loops: BTreeMap<TrackKey, StaticSoundData>,
     daily: BTreeMap<TrackKey, StaticSoundData>,
-    cues: BTreeMap<String, StaticSoundData>,
+    /// The recordings, by manifest key, at [`CUE_RATE`].
+    recordings: BTreeMap<String, StaticSoundData>,
     voices: BTreeMap<u64, (StaticSoundHandle, AppliedVoice)>,
-    cue_handles: Vec<StaticSoundHandle>,
+    sfx: Sfx,
+    sfx_gain: f64,
+    cue_voices: BTreeMap<u64, StaticSoundHandle>,
     /// Files decoded so far: all of them in `preload`, none after.
     pub decodes: usize,
-    /// Every sound started, and on which bus (the key or the cue name).
+    /// Every sound started, and on which bus: the track's key, or the cue's recording (`sfx/flip`), `tone` or `noise`.
     pub started: Vec<(Bus, String)>,
 }
 
@@ -95,9 +113,11 @@ impl<B: Backend> Mixer<B> {
             director: MusicDirector::new(),
             loops: BTreeMap::new(),
             daily: BTreeMap::new(),
-            cues: BTreeMap::new(),
+            recordings: BTreeMap::new(),
             voices: BTreeMap::new(),
-            cue_handles: Vec::new(),
+            sfx: Sfx::new(),
+            sfx_gain: 1.0,
+            cue_voices: BTreeMap::new(),
             decodes: 0,
             started: Vec::new(),
         })
@@ -120,19 +140,19 @@ impl<B: Backend> Mixer<B> {
                 Err(e) => report.failed.push(e),
             }
         }
-        for (name, path) in &assets.cues {
-            if self.cues.contains_key(name) {
-                continue;
-            }
+        for sample in manifest::samples() {
+            let Some(path) = assets.cues.get(&sample.cue).filter(|_| !self.recordings.contains_key(&sample.key)) else { continue };
             self.decodes += 1;
             match decode_ogg(path) {
                 Ok(data) => {
-                    self.cues.insert(name.clone(), data);
+                    self.recordings.insert(sample.key.clone(), resample(data, CUE_RATE));
                     report.cues += 1;
                 }
                 Err(e) => report.failed.push(e),
             }
         }
+        let seconds = |data: &StaticSoundData| data.frames.len() as f64 / f64::from(data.sample_rate);
+        self.sfx.set_samples(self.recordings.iter().map(|(key, data)| (key.clone(), seconds(data))).collect());
         report
     }
 
@@ -152,25 +172,72 @@ impl<B: Backend> Mixer<B> {
         self.sync();
     }
 
-    /// The clock moves on: fades and the fever duck progress.
+    /// The clock moves on to `now` ms: fades and the fever duck progress, and the effects queued by then play.
     pub fn advance(&mut self, now: f64) {
         self.director.advance(now);
         self.sync();
+        self.sfx.advance(now);
+        self.play_cue_events(now);
     }
 
-    /// The sound-effects level (`master x sfx`, as `gameSfx` stacks it) on the cue bus.
-    pub fn set_cue_volume(&mut self, master_volume: f64, sfx_volume: f64) {
-        self.cue_bus.set_volume(gain_to_decibels(music_gain_from_settings(master_volume, sfx_volume)), glide());
+    /// The settings' effects volume (`sfxGainFromSettings`). Like the TS, it is the level of the cues from here on; one
+    /// already sounding keeps its own.
+    pub fn set_effects_volume(&mut self, master_volume: f64, sfx_volume: f64) {
+        self.sfx_gain = sfx_gain_from_settings(master_volume, sfx_volume);
     }
 
-    /// Plays a preloaded cue (`sfx/<name>` or `ui/<name>`) on the cue bus.
-    pub fn play_cue(&mut self, name: &str) -> Result<(), String> {
-        let data = self.cues.get(name).ok_or_else(|| format!("no preloaded cue {name:?}"))?.clone();
-        let handle = self.cue_bus.play(data).map_err(|e| format!("cue {name}: {e:?}"))?;
-        self.started.push((Bus::Cue, name.to_string()));
-        self.cue_handles.retain(|h| h.state() != PlaybackState::Stopped);
-        self.cue_handles.push(handle);
-        Ok(())
+    /// Plays an effect at `now` ms: `play` calls the [`Sfx`] method for it, with the settings' gain it is handed, as in
+    /// `mixer.effect(now, |sfx, gain| sfx.play_flip(gain, tier))`.
+    pub fn effect<T>(&mut self, now: f64, play: impl FnOnce(&mut Sfx, f64) -> T) -> T {
+        self.sfx.advance(now);
+        let result = play(&mut self.sfx, self.sfx_gain);
+        self.play_cue_events(now);
+        result
+    }
+
+    /// The effects' voices kira is playing, or holds for later.
+    pub fn cue_voices(&self) -> usize {
+        self.cue_voices.values().filter(|handle| handle.state() != PlaybackState::Stopped).count()
+    }
+
+    /// Hands kira what the effects have decided.
+    fn play_cue_events(&mut self, now: f64) {
+        for event in self.sfx.take_events() {
+            match event {
+                CueEvent::Start(voice) => self.start_cue_voice(&voice, now),
+                CueEvent::Stop { id, fade_from, .. } => {
+                    if let Some(mut handle) = self.cue_voices.remove(&id) {
+                        handle.stop(over(if fade_from.is_some() { Duration::from_secs_f64(FADE_SECONDS) } else { Duration::from_millis(CUT_MS) }));
+                    }
+                }
+            }
+        }
+        self.cue_voices.retain(|_, handle| handle.state() != PlaybackState::Stopped);
+    }
+
+    fn start_cue_voice(&mut self, voice: &Voice, now: f64) {
+        let (name, recording) = match &voice.source {
+            CueSource::Tone { .. } => ("tone".to_string(), None),
+            CueSource::Noise { .. } => ("noise".to_string(), None),
+            CueSource::Sample { key, .. } => (manifest::sample(key).map_or_else(String::new, |s| s.cue.clone()), self.recordings.get(*key)),
+        };
+        let recording = recording.map(|data| Recording { frames: &data.frames, sample_rate: data.sample_rate });
+        let sound = StaticSoundData {
+            sample_rate: CUE_RATE,
+            frames: render_voice(voice, recording, CUE_RATE).into(),
+            settings: Default::default(),
+            slice: None,
+        };
+        // A noise may be asked for a moment ahead.
+        let wait = Duration::from_secs_f64((voice.start - now / 1000.0).max(0.0));
+        let sound = if wait.is_zero() { sound } else { sound.start_time(StartTime::Delayed(wait)) };
+        match self.cue_bus.play(sound) {
+            Ok(handle) => {
+                self.started.push((Bus::Cue, name));
+                self.cue_voices.insert(voice.id, handle);
+            }
+            Err(e) => eprintln!("cue {name}: {e:?}"),
+        }
     }
 
     /// The music bus as kira was last told it.

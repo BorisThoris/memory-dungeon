@@ -6,8 +6,10 @@
 //! - [`webaudio`]: the Web Audio nodes the game's sound is built from, as functions over buffers.
 //! - [`daily_render`]: the day's piece made sound, as `dailyMusicRender.ts` builds it.
 //! - [`finish`]: a rendered piece made a seamless, levelled loop, byte for byte `dailyMusicFinish.ts`.
-//! - [`mixer`]: kira on top of the director: a music bus and a cue bus, everything preloaded.
+//! - [`adaptive`]: which music the screen and the run call for, and how loud (`resolveAdaptiveMusicState`).
+//! - [`mixer`]: kira on top of the director and the effects: a music bus and a cue bus, everything preloaded.
 //! - [`assets`], [`decode`]: the shipped Ogg files, read in place and decoded by lewton.
+pub mod adaptive;
 pub mod assets;
 pub mod composer;
 pub mod cues;

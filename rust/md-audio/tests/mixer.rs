@@ -88,18 +88,17 @@ fn the_mixer_plays_the_rules_of_the_music_bus() {
     pump(&mut mixer);
     assert!(mixer.music_bus()[0].playing);
 
-    // Cues go to the cue bus; a music track cannot be played as a cue.
-    let cue = assets.cues.keys().next().unwrap().clone();
-    mixer.play_cue(&cue).unwrap();
-    assert!(mixer.play_cue("music/realm/ember-ambience").is_err());
-    assert!(mixer.play_cue("realm:ember").is_err());
+    // Effects go to the cue bus, and only recordings of the cue manifests do: a track is not one.
+    mixer.effect(8200.0, |sfx, gain| sfx.play_flip(gain, None));
+    mixer.effect(8300.0, |sfx, gain| sfx.play_realm_event(gain, "wildfire", false));
     for (bus, name) in &mixer.started {
         match bus {
             Bus::Music => assert!(name == "menu" || name == "run" || name.starts_with("realm:"), "{name}"),
             Bus::Cue => assert!(assets.cues.contains_key(name), "{name}"),
         }
     }
-    assert_eq!(mixer.started.iter().filter(|(b, _)| *b == Bus::Cue).count(), 1);
+    let cues: Vec<&str> = mixer.started.iter().filter(|(b, _)| *b == Bus::Cue).map(|(_, name)| name.as_str()).collect();
+    assert_eq!(cues, vec!["sfx/flip", "sfx/realm-fire-2"]);
 
     // Every realm in turn: still nothing decoded in play, and nothing asked for that was not preloaded.
     for (i, realm) in REALM_IDS.iter().enumerate() {
@@ -128,6 +127,46 @@ fn the_days_piece_plays_ahead_of_the_loop() {
     assert_eq!(mixer.music_playback_states(), vec![(frost, PlaybackState::Playing)]);
     mixer.update(MusicInput { daily_music: false, ..on_floor("frost") }, 1000.0);
     assert_eq!(mixer.music_bus().last().unwrap().source, Source::Loop);
+}
+
+/// The effects through kira: queued notes play when the clock reaches them, a voice over the limit is cut, the volume
+/// is each cue's own level, and no volume plays nothing.
+#[test]
+fn the_effects_play_on_the_cue_bus() {
+    let (mut mixer, _) = preloaded();
+    let decoded = mixer.decodes;
+    let cues = |mixer: &Mixer<MockBackend>| mixer.started.iter().filter(|(bus, _)| *bus == Bus::Cue).count();
+
+    // A legendary drop: its bell at once, then six notes 70 ms apart and a shimmer.
+    mixer.effect(0.0, |sfx, gain| sfx.play_item_drop(gain, "legendary"));
+    pump(&mut mixer);
+    assert_eq!(mixer.started, vec![(Bus::Cue, "sfx/drop-legendary".to_string())]);
+    mixer.advance(140.0);
+    assert_eq!(cues(&mixer), 4);
+    mixer.advance(1000.0);
+    assert_eq!(cues(&mixer), 8);
+    assert_eq!(mixer.started.last(), Some(&(Bus::Cue, "noise".to_string())));
+
+    // Six flips at once: five may sound.
+    mixer.advance(60_000.0);
+    let before = mixer.cue_voices();
+    for _ in 0..6 {
+        mixer.effect(60_000.0, |sfx, gain| sfx.play_flip(gain, None));
+    }
+    assert_eq!(mixer.cue_voices() - before, 5);
+
+    // Muted: the sting's first note was already due, its other two are dropped, and nothing else starts.
+    mixer.effect(61_000.0, |sfx, gain| sfx.play_combo_stage(gain, 3.0));
+    let started = cues(&mixer);
+    mixer.set_effects_volume(1.0, 0.0);
+    mixer.effect(61_000.0, |sfx, gain| sfx.play_shuffle(gain, false));
+    mixer.advance(62_000.0);
+    assert_eq!(cues(&mixer), started + 1);
+
+    // Half volume is in the gain each cue is handed.
+    mixer.set_effects_volume(0.5, 0.5);
+    assert_eq!(mixer.effect(63_000.0, |_, gain| gain), 0.25);
+    assert_eq!(mixer.decodes, decoded);
 }
 
 #[test]

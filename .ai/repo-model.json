@@ -3,7 +3,7 @@
   "generator": "scripts/ai-repo-model.mjs",
   "repository": {
     "name": "memory-dungeon",
-    "trackedFileCount": 4362,
+    "trackedFileCount": 4364,
     "codeFileCount": 1770,
     "exportedSymbolCount": 5825,
     "contentItemCount": 16,
@@ -2637,8 +2637,8 @@
     {
       "path": "docs/rust-rewrite/PLAN.md",
       "category": "documentation",
-      "bytes": 39934,
-      "sha256": "a6ef8ad7cc4ff19afafa16312617fb50cabd2f1e9ecdff71b1f2d24992aa8858"
+      "bytes": 41013,
+      "sha256": "afe704b14f16a30ded32c970d2c2729e9e16180905c3902183b7d1ee38f7f66e"
     },
     {
       "path": "docs/rust-rewrite/STATUS.md",
@@ -5313,8 +5313,14 @@
     {
       "path": "rust/md-audio/Cargo.toml",
       "category": "configuration",
-      "bytes": 1301,
-      "sha256": "eede9af461c1173559e578e95498f8429de00d54adf5ffea8b81b7cebc68ede9"
+      "bytes": 1435,
+      "sha256": "ac4a1f390e5f6936428a541e2322b64276e9259a188afa95cfd8fa94771f87f3"
+    },
+    {
+      "path": "rust/md-audio/src/adaptive.rs",
+      "category": "other",
+      "bytes": 5349,
+      "sha256": "23cb957ef3635e580fe778f1a540de8f9156ef7a6ad9d53397f768489a58b5a2"
     },
     {
       "path": "rust/md-audio/src/assets.rs",
@@ -5403,20 +5409,26 @@
     {
       "path": "rust/md-audio/src/lib.rs",
       "category": "other",
-      "bytes": 1067,
-      "sha256": "8d2b61de915e95a18de0a6e94ae48091e3537db0cbbe940f769312a4ff76f3d4"
+      "bytes": 1210,
+      "sha256": "0ae172cdd2220ec1784907ca093bb1f58c0a7ad0ce205a40f6ec1c1d292d32f4"
     },
     {
       "path": "rust/md-audio/src/mixer.rs",
       "category": "other",
-      "bytes": 9399,
-      "sha256": "7a8a317859e41165294f861258172d36f28295181cb7f5cad2d68d8ec1e82dd5"
+      "bytes": 12771,
+      "sha256": "be5b8b40342789cb6750c28ad19fd12f06f376369b62f98e8fcaf013216d0d63"
     },
     {
       "path": "rust/md-audio/src/webaudio.rs",
       "category": "other",
       "bytes": 26248,
       "sha256": "72de708b0ba5fbe623e5b7a89ca4ff8003902686e397cb7bec958fe2aa8247ee"
+    },
+    {
+      "path": "rust/md-audio/tests/adaptive_parity.rs",
+      "category": "other",
+      "bytes": 5224,
+      "sha256": "da8cb9de27fdf92ebd5034c8ab36eb94dd6e22bf0d37f68156ffb0f26c224022"
     },
     {
       "path": "rust/md-audio/tests/composer_parity.rs",
@@ -5433,8 +5445,8 @@
     {
       "path": "rust/md-audio/tests/cue_render.rs",
       "category": "other",
-      "bytes": 7742,
-      "sha256": "6faaa7a5a84b6ddcfafcaad9213969fdad1492949b54ebc8520c3d8d41f60ea5"
+      "bytes": 8071,
+      "sha256": "30f8de45e84fbde13ae30873b6c36daf27438d45ae83701dd211a1055e84673b"
     },
     {
       "path": "rust/md-audio/tests/daily_render.rs",
@@ -5445,8 +5457,8 @@
     {
       "path": "rust/md-audio/tests/mixer.rs",
       "category": "other",
-      "bytes": 6680,
-      "sha256": "dae242fdc73c1b30bd4f20e3810c1f827681566a0db27f0e08de0f1ece68b83a"
+      "bytes": 8459,
+      "sha256": "d9dfca4a43e72c930b93b98dc3f193b4eb5c68c7528dad9c4f4917c3cb0d10c9"
     },
     {
       "path": "rust/md-audio/tests/music_rules.rs",
@@ -6237,14 +6249,14 @@
     {
       "path": "rust/parity/audio-page.ts",
       "category": "other",
-      "bytes": 11949,
-      "sha256": "8d25df43273dca94b747d5b0abc2f0fe6bee887423996858d6a75f6073982bb9"
+      "bytes": 14618,
+      "sha256": "03a2ac07c5a1a31322be2ad187f4bf6132f9bd32e22d20e437d25f0093c15513"
     },
     {
       "path": "rust/parity/audio.sh",
       "category": "other",
-      "bytes": 2905,
-      "sha256": "e81e91226efc5ee9ec94edfc2e1bb6141bc4e9d6e057ee592cb3fe245b8fc428"
+      "bytes": 3086,
+      "sha256": "824578f86f9923dba30fd48dcbeaedf425b926c9629ce2c4aecbbd57c8c67154"
     },
     {
       "path": "rust/parity/build-wasm.sh",
@@ -6297,8 +6309,8 @@
     {
       "path": "rust/parity/render-audio.mts",
       "category": "other",
-      "bytes": 6682,
-      "sha256": "684c354f81b618f75c1d0293903cf40842fee63e07974a78612ae63a0a580568"
+      "bytes": 6897,
+      "sha256": "e752d40910a5ffd2d6ed54f26a9c2cc2aee7198a00f483a7cd975b67d8d96139"
     },
     {
       "path": "rust/parity/run.sh",

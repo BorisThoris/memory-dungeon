@@ -214,10 +214,21 @@ rust/
   renders of single cues and 5 beds, residual -59 dB or lower (most synthesised ones under -90 dB), level within 0.004 dB.
 - **Two differences from Chrome, on purpose.** Its decoder keeps the padding at a Vorbis file's end, so 37 of the 58
   recordings are up to 20 ms longer there and fade that much later; played at the files' own lengths the cues stay within
-  0.03 dB in level and 0.13 dB in any band, but the residual of one fade (the burnout's) is only -31 dB. And a realm voice stolen before Chrome has rendered any of it reports a gain of 1, so it fades from full
-  level: a 15 ms pop when more than 16 start at one moment. Here it fades from the level it has.
-- Still to do: the adaptive layer (`resolveAdaptiveMusicState`), the effects in the mixer with their volume, the web
-  backend's start-up measurement, and a run of the `device` feature on real hardware (Windows, the tablet).
+  0.03 dB in level and 0.13 dB in any band, but the residual of one fade (the burnout's) is only -31 dB. And a realm
+  voice stolen before Chrome has rendered any of it reports a gain of 1, so it fades from full level: a 15 ms pop when
+  more than 16 start at one moment. Here it fades from the level it has.
+- `adaptive.rs` (2026-12-23) is `resolveAdaptiveMusicState` and `feverDuckEventId`; `game_music` puts them together with
+  the settings and the ducks as `App.tsx` does, into the director's input. *Identical* on 1,322 recorded states: every
+  view with every run status, and every turn of three real runs. It reads the Fever duck off the run's gameplay journal,
+  which md-core does not write yet, so on md-core's own runs that duck stays off.
+- The mixer plays what `Sfx` decides on the cue bus (`Mixer::effect`), each voice made when it starts. The effects' volume
+  (`Mixer::set_effects_volume`) is each cue's own level, not a gain on the bus: the TS drops a cue at next to no volume,
+  or silences the others with it, so the decision has to see the volume. The recordings are brought to 48 kHz when they
+  are loaded.
+- Still to do: calling all this from md-app, making the day's pieces off the game's thread at boot, making the
+  longest synthesised voices ahead or off the thread too (one took 8 to 13 ms on the busy VM, most of a frame), the web backend's
+  start-up measurement, and a run of the `device` feature on real hardware (Windows, the tablet). `webaudio.rs` follows
+  Chromium's code and carries its BSD notice: `scripts/third-party-notices.mjs` must list it before a Rust build ships.
 
 ### 2.6 Saves
 

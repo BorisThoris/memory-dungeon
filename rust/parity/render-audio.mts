@@ -78,6 +78,7 @@ interface AudioParity {
     runProbes: () => Promise<string[]>;
     recordCues: (calls: number) => Promise<Record<string, number>>;
     recordBed: () => Promise<number>;
+    recordMusic: () => Promise<number>;
     renderCues: () => Promise<number>;
 }
 
@@ -93,6 +94,8 @@ try {
         const calls = Number(flag('calls', '4000'));
         const counts = await page.evaluate((calls) => (window as unknown as { audioParity: AudioParity }).audioParity.recordCues(calls), calls);
         const beds = await page.evaluate(() => (window as unknown as { audioParity: AudioParity }).audioParity.recordBed());
+        const music = await page.evaluate(() => (window as unknown as { audioParity: AudioParity }).audioParity.recordMusic());
+        console.log(`music states: ${music}`);
         console.log(`cue decisions: ${JSON.stringify(counts)}, ${beds} calls of the realm bed`);
         // The game's modules remember which take comes next: what follows starts on a fresh page.
         await page.reload();

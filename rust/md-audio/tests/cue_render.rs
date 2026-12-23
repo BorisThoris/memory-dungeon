@@ -26,7 +26,8 @@ fn recordings() -> Recordings {
     manifest::samples().iter().map(|s| (s.key.clone(), resample(decode_ogg(&assets.cues[&s.cue]).unwrap(), RATE))).collect()
 }
 
-fn mix(events: Vec<CueEvent>, recordings: &Recordings, length: usize) -> [Vec<f32>; 2] {
+/// Mixes the voices; `slowest` keeps the longest time one took to make, in milliseconds.
+fn mix(events: Vec<CueEvent>, recordings: &Recordings, length: usize, slowest: &mut f64) -> [Vec<f32>; 2] {
     let mut voices: Vec<(Voice, Vec<Frame>)> = Vec::new();
     for event in events {
         match event {
@@ -35,7 +36,9 @@ fn mix(events: Vec<CueEvent>, recordings: &Recordings, length: usize) -> [Vec<f3
                     Source::Sample { key, .. } => recordings.get(*key).map(|r| Recording { frames: &r.frames, sample_rate: r.sample_rate }),
                     _ => None,
                 };
+                let started = std::time::Instant::now();
                 let frames = render_voice(&voice, recording, RATE);
+                *slowest = slowest.max(started.elapsed().as_secs_f64() * 1000.0);
                 voices.push((voice, frames));
             }
             CueEvent::Stop { id, at, fade_from } => {
@@ -96,7 +99,7 @@ fn compare_every_cue(own_lengths: bool) {
     let index: Value = serde_json::from_slice(&read("cues.json")).unwrap();
     let recordings = recordings();
     let mut sfx = Sfx::new();
-    let (mut failed, mut compared) = (Vec::new(), 0);
+    let (mut failed, mut compared, mut slowest) = (Vec::new(), 0, 0f64);
     for mode in index.as_array().unwrap() {
         let mut lengths = durations(&mode["samples"]);
         if own_lengths {
@@ -128,13 +131,13 @@ fn compare_every_cue(own_lengths: bool) {
                 assert!(events.is_empty(), "{name}: silent in Chrome");
                 continue;
             }
-            let ours = mix(events, &recordings, theirs[0].len());
+            let ours = mix(events, &recordings, theirs[0].len(), &mut slowest);
             let outside = compare(&if own_lengths { format!("own-{name}") } else { name }, &ours, &theirs);
             failed.extend(outside.into_iter().filter(|what| !(own_lengths && what.contains("residual"))));
             compared += 1;
         }
     }
-    eprintln!("cue renders{}: {compared} compared, {} outside", if own_lengths { " at our lengths" } else { "" }, failed.len());
+    eprintln!("cue renders{}: {compared} compared, {} outside; the slowest voice took {slowest:.1} ms to make", if own_lengths { " at our lengths" } else { "" }, failed.len());
     assert!(compared > 130, "{compared}");
     assert!(failed.is_empty(), "outside the tolerances: {failed:#?}");
 }

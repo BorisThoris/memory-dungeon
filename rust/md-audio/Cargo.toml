@@ -27,3 +27,5 @@ break-finish = []
 break-synth = []
 # Moves one level of the cues' rotation by one ulp: the record of what each cue decides must no longer match.
 break-cues = []
+# Asks for one mutator more before the music presses: the record of what each screen calls for must no longer match.
+break-layer = []
