@@ -362,6 +362,11 @@ fn end_run(run: &RunState, unlocked: &[&'static str], assisted: bool) -> RunStat
     if read.truthy("assisted") {
         summary["assisted"] = true.into();
     }
+    for key in ["gameplayCommandJournal", "gameplayEventJournal"] {
+        if let Some(journal) = run.get(key) {
+            summary[key] = journal.clone();
+        }
+    }
     // `createValidatedGameOverRunSummary`: what is shown is what a reload would read.
     let read_back = normalize_unknown_save_data(&json!({ "lastRunSummary": summary }))["lastRunSummary"].take();
     run.set("lastRunSummary", read_back);

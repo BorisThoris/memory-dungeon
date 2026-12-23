@@ -3,6 +3,7 @@
 //! per frame.
 
 use md_core::gameplay_core::reduce_gameplay_command;
+use md_core::gameplay_journal::Journal;
 use md_core::{Action, CreateRunOptions, Refusal, RunState};
 use md_render::layout::{layout_board, CardPlace, Rect};
 use md_render::{atlas, srgb, CardInstance};
@@ -72,6 +73,7 @@ pub struct Game {
     clear_ms: f64,
     idle_ms: f64,
     commands: u64,
+    journal: Journal,
     frame: Rect,
 }
 
@@ -96,7 +98,10 @@ pub fn with_bench_board(mut run: RunState, pairs: usize) -> RunState {
 }
 
 impl Game {
-    pub fn new(run: RunState) -> Self {
+    pub fn new(mut run: RunState) -> Self {
+        let journal = Journal::take(&mut run);
+        // A continued run's commands go on from its last, so none takes an earlier one's place.
+        let last = journal.commands.iter().filter_map(|c| c["commandId"].as_str()?.strip_prefix("app:")?.parse().ok()).max();
         let mut game = Game {
             run,
             cards: Vec::new(),
@@ -117,7 +122,8 @@ impl Game {
             resolve_ms: Some(0.0),
             clear_ms: 0.0,
             idle_ms: 0.0,
-            commands: 0,
+            commands: last.unwrap_or(0),
+            journal,
             frame: Rect::default(),
         };
         game.sync(None);
@@ -153,6 +159,9 @@ impl Game {
                     if kind == "board.turn_resolve" {
                         md_core::pass_and_play_rules::credit_turn(&mut run, &result.events);
                     }
+                    if let Some(command) = result.command {
+                        self.journal.append(command, result.events);
+                    }
                     self.replace(run);
                 }
                 result.accepted
@@ -187,7 +196,11 @@ impl Game {
         self.sync(Some(&before));
         // A flip alone earns nothing; what it opened is recorded with the turn.
         if !(before.status == "playing" && matches!(self.run.status.as_str(), "playing" | "resolving") && before.stats == self.run.stats) {
-            self.steps.push((before.status.clone(), self.run.clone()));
+            let mut step = self.run.clone();
+            if step.status == "gameOver" {
+                self.journal.write(&mut step);
+            }
+            self.steps.push((before.status.clone(), step));
         }
         let stat = |run: &RunState, key: &str| md_core::common::stat(run, key);
         let matched = stat(&self.run, "matchesFound") - stat(&before, "matchesFound");
@@ -344,7 +357,13 @@ impl Game {
 
     /// The run as it is kept: paused, with the time its clocks have left. Between floors it is kept as it stands.
     pub fn paused(&self) -> RunState {
-        let Some(mut run) = md_core::run_timer_rules::pause_run(&self.run) else { return self.run.clone() };
+        let paused = md_core::run_timer_rules::pause_run(&self.run);
+        let between_floors = paused.is_none();
+        let mut run = paused.unwrap_or_else(|| self.run.clone());
+        self.journal.write(&mut run);
+        if between_floors {
+            return run;
+        }
         run.timer_state.memorize_remaining_ms = (self.run.status == "memorize").then_some(self.memorize_ms.max(0.0).round());
         run.timer_state.resolve_remaining_ms = self.resolve_ms.filter(|_| self.run.status == "resolving").map(|ms| ms.max(0.0).round());
         run
