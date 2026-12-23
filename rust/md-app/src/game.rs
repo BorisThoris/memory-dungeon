@@ -4,11 +4,19 @@
 
 use md_core::gameplay_core::reduce_gameplay_command;
 use md_core::{Action, CreateRunOptions, Refusal, RunState};
-use md_render::layout::{layout_board, CardPlace, Rect};
-use md_render::{atlas, srgb, CardInstance};
+use crate::cards::fire::{fire, Fire};
+use crate::cards::look::{look, CardLook, Facts};
+use crate::cards::motion::{Effects, Motion};
+use crate::cards::paint::{self, Painted};
+use crate::cards::props::{rows_above, Props};
+use crate::cards::{rgba, Suit};
+use md_render::rooms::clock::{combo_depth, combo_soft_cap};
+use md_render::layout::{is_compact, responsive_columns, tile_layout_seed, CardPlace, Grid, Rect};
+use md_render::{atlas, CardInstance};
 use md_ui::screens::run::Hud;
 use md_ui::Tool;
 use serde_json::{json, Value};
+use std::collections::{HashMap, HashSet};
 
 /// How long a cleared board is looked at before its sheet (ms).
 const CLEAR_HOLD_MS: f64 = 900.0;
@@ -25,19 +33,18 @@ pub struct CardView {
     pub id: String,
     pub pair_key: String,
     pub state: String,
-    label: [u32; 2],
-    panel_cell: u32,
     /// Lit for the player without being turned: a peek, a flash, the lantern, a storm.
     lit: bool,
-    pinned: bool,
-    /// Frozen or vined: the rules will not turn it.
-    held: bool,
+    seed: u32,
+    look: CardLook,
+    painted: Painted,
+    motion: Motion,
     /// Shown turn, 0 = face down .. 1 = face up, animated towards the run's.
     pub flip: f32,
     pub place: CardPlace,
-    /// A short rim after a match (green) or a miss (red), counting down in ms.
+    /// A short rim after a match or a miss, counting down in ms.
     flash_ms: f32,
-    flash: [u8; 4],
+    flash: u32,
 }
 
 impl CardView {
@@ -69,6 +76,16 @@ pub struct Game {
     idle_ms: f64,
     commands: u64,
     frame: Rect,
+    grid: Grid,
+    effects: Effects,
+    props: Props,
+    /// The cards shown face up this floor (`seenCards.ts`), and whether their backs say so.
+    seen: HashSet<String>,
+    seen_marked: bool,
+    /// Whether the cards were painted for Reduce Motion.
+    painted_still: bool,
+    /// The fire's own clock: it runs faster in a deeper combo.
+    fire_clock: f64,
 }
 
 pub fn new_run(seed: f64) -> Result<RunState, String> {
@@ -113,6 +130,13 @@ impl Game {
             idle_ms: 0.0,
             commands: 0,
             frame: Rect::default(),
+            grid: Grid::default(),
+            effects: Effects::default(),
+            props: Props::default(),
+            seen: HashSet::new(),
+            seen_marked: false,
+            painted_still: false,
+            fire_clock: 0.0,
         };
         game.sync(None);
         game
@@ -182,11 +206,20 @@ impl Game {
         self.misses_total += missed.max(0.0) as u32;
         self.best_chain = self.best_chain.max(self.hud.combo);
         if matched > 0.0 || missed > 0.0 {
-            let color = if matched > 0.0 { srgb(120, 230, 140, 255) } else { srgb(235, 80, 70, 255) };
             let turned = before.board.as_ref().map(|b| b.flipped_tile_ids.clone()).unwrap_or_default();
+            let sparks = 12 + (22.0 * combo_soft_cap(combo_depth(self.hud.combo as f64), 1.0)) as usize;
             for card in self.cards.iter_mut().filter(|c| turned.contains(&c.id)) {
                 card.flash_ms = 700.0;
-                card.flash = color;
+                card.flash = if matched > 0.0 { 0xb4eb8d } else { 0xd86a58 };
+                if self.reduce_motion {
+                    continue;
+                }
+                if matched > 0.0 {
+                    card.motion.pop();
+                    self.effects.burst((card.place.cx, card.place.cy), card.place.w, card.look.suit.map_or(0xffd98a, Suit::rim), sparks, 0.0);
+                } else {
+                    card.motion.flinch();
+                }
             }
         }
     }
@@ -199,41 +232,61 @@ impl Game {
             self.cards.clear();
             return;
         };
-        let list = |key: &str| md_core::state::string_array(self.run.get(key));
-        let mut lit: Vec<String> = list("lanternLitTileIds");
-        lit.extend(list("realmLitTileIds"));
-        lit.extend(self.run.peek_revealed_tile_ids.iter().chain(&self.run.flash_pair_revealed_tile_ids).cloned());
-        let pinned = list("pinnedTileIds");
         let same_board = self.cards.len() == board.tiles.len() && self.cards.iter().zip(&board.tiles).all(|(c, t)| c.id == t.id && c.pair_key == t.pair_key);
-        if !same_board {
-            let mut old: std::collections::HashMap<String, f32> = self.cards.drain(..).map(|c| (c.id, c.flip)).collect();
+        // Another floor is dealt; a card of this one keeps its picture and glides to its new cell.
+        let floor = |run: &RunState| run.board.as_ref().map(|b| b.level);
+        let new_floor = before.map_or(true, |b| floor(b) != floor(&self.run) || (self.run.status == "memorize" && b.status != "memorize" && b.status != "paused"));
+        if new_floor {
+            self.cards.clear();
+            self.seen.clear();
+            self.effects.clear();
+        }
+        if !same_board || new_floor {
+            let mut old: HashMap<String, CardView> = self.cards.drain(..).map(|c| (c.id.clone(), c)).collect();
             self.cards = board
                 .tiles
                 .iter()
                 .map(|t| {
-                    let symbol = t.rest.get("symbol").and_then(Value::as_str).unwrap_or("?");
-                    CardView {
+                    let kept = old.remove(&t.id).filter(|c| c.pair_key == t.pair_key);
+                    kept.unwrap_or_else(|| CardView {
                         id: t.id.clone(),
                         pair_key: t.pair_key.clone(),
                         state: t.state.clone(),
-                        label: CardInstance::pack_label(symbol),
-                        panel_cell: atlas::panel_cell_for(symbol, &t.pair_key, &self.strip),
                         lit: false,
-                        pinned: false,
-                        held: false,
-                        flip: old.remove(&t.id).unwrap_or(0.0),
+                        seed: tile_layout_seed(&t.id),
+                        look: CardLook::default(),
+                        painted: Painted::default(),
+                        motion: Motion::default(),
+                        flip: 0.0,
                         place: CardPlace::default(),
                         flash_ms: 0.0,
-                        flash: [0; 4],
-                    }
+                        flash: 0,
+                    })
                 })
                 .collect();
         }
-        for (card, tile) in self.cards.iter_mut().zip(&board.tiles) {
+        // What left the board since: in waves, or thrown by a meteor.
+        let strike = |b: &md_core::state::Board, key: &str| b.rest.get("meteorImpact").and_then(|m| m.get(key)).and_then(Value::as_f64);
+        let struck = strike(board, "key").filter(|key| before.and_then(|b| b.board.as_ref()).and_then(|b| strike(b, "key")) != Some(*key) && !new_floor);
+        let columns = md_core::board_turn_event_facts::safe_board_columns(board).max(1);
+        let cell = |i: usize| ((i % columns) as f32, (i / columns) as f32);
+        let crater = strike(board, "cell").map_or(0, |c| c as usize);
+        for (i, (card, tile)) in self.cards.iter_mut().zip(&board.tiles).enumerate() {
+            if tile.state == "removed" && card.state != "removed" && !new_floor {
+                let number = |key: &str| tile.rest.get(key).and_then(Value::as_f64);
+                let thrown = struck.is_some() && number("meteorStruck") == struck;
+                let away = (cell(i).0 - cell(crater).0, cell(i).1 - cell(crater).1);
+                if !self.reduce_motion {
+                    let wait = card.motion.leave(number("brokenAtWave").unwrap_or(0.0) as f32, thrown.then_some(away));
+                    self.effects.burst((card.place.cx, card.place.cy), card.place.w, card.look.suit.map_or(0xffd98a, Suit::rim), 9, wait);
+                }
+            }
             card.state = tile.state.clone();
-            card.lit = lit.contains(&card.id);
-            card.pinned = pinned.contains(&card.id);
-            card.held = md_core::realm_hold_policy::held(tile);
+        }
+        if struck.is_some() && !self.reduce_motion {
+            if let Some(card) = self.cards.get(crater) {
+                self.effects.meteor((card.place.cx, card.place.cy), card.place.w);
+            }
         }
         // A timer starts when its phase begins: pinning a card must not start the clock again.
         let entered = |status: &str| {
@@ -254,30 +307,109 @@ impl Game {
         if self.run.status != "playing" {
             self.disarm();
         }
-        if !same_board {
-            self.relayout();
+        if !same_board || new_floor {
+            self.relayout(true);
+            if new_floor {
+                self.deal();
+            }
+        } else {
+            self.props.read(&self.run, &self.grid, false);
+        }
+        self.repaint();
+    }
+
+    /// Paints every card whose look has changed.
+    fn repaint(&mut self) {
+        let Some(board) = self.run.board.as_ref() else { return };
+        let lit = crate::cards::look::lit_cards(&self.run);
+        if self.run.status != "memorize" {
+            self.seen.extend(board.tiles.iter().filter(|t| t.state != "hidden" || lit.contains(&t.id)).map(|t| t.id.clone()));
+        }
+        // A tool that is given face-down cards.
+        let aiming = self.armed.is_some_and(|tool| matches!(tool, Tool::Peek | Tool::Pin | Tool::Swap | Tool::Meteor | Tool::Row | Tool::Inscribe));
+        let first = self.armed_with.as_deref().filter(|_| self.armed == Some(Tool::Swap));
+        let none = HashSet::new();
+        let facts = Facts::read(&self.run, if self.seen_marked { &self.seen } else { &none }, aiming, first);
+        for (i, (card, tile)) in self.cards.iter_mut().zip(&board.tiles).enumerate() {
+            card.lit = facts.lit.contains(&card.id);
+            // A card that has gone leaves as it was.
+            if tile.state == "removed" && !card.painted.back.is_empty() {
+                continue;
+            }
+            let now = look(tile, i, &facts, &self.strip);
+            if now != card.look || card.painted.back.is_empty() {
+                card.painted = paint::paint(&now, paint::sheet(), card.seed, self.reduce_motion);
+                card.look = now;
+            }
+        }
+    }
+
+    pub fn mark_seen(&mut self, on: bool) {
+        if on != self.seen_marked {
+            self.seen_marked = on;
+            self.repaint();
+        }
+    }
+
+    pub fn show_seen(&mut self, ids: Vec<String>) {
+        self.seen = ids.into_iter().collect();
+        self.repaint();
+    }
+
+    fn deal(&mut self) {
+        if self.reduce_motion || self.frame.w <= 0.0 {
+            return;
+        }
+        let (count, deck) = (self.cards.len(), (self.frame.x + self.frame.w / 2.0, self.frame.y + self.frame.h * 1.1));
+        for (i, card) in self.cards.iter_mut().enumerate() {
+            card.motion.deal(deck, &card.place, i, count);
         }
     }
 
     pub fn set_frame(&mut self, frame: Rect) {
         if frame != self.frame {
+            let opening = self.frame.w <= 0.0;
             self.frame = frame;
-            self.relayout();
+            self.relayout(false);
+            if opening {
+                self.deal();
+            }
         }
     }
 
-    fn relayout(&mut self) {
-        let ids: Vec<&str> = self.cards.iter().map(|c| c.id.as_str()).collect();
-        let (_, places) = layout_board(&ids, self.frame);
-        for (card, place) in self.cards.iter_mut().zip(places) {
+    /// Lays the board out in its frame. The run is given the column count that fits, so the neighbours the rules see
+    /// are the ones on screen; a board that may not change (the Fold, a turn resolving) is drawn with its own.
+    fn relayout(&mut self, glide: bool) {
+        let above = rows_above(&self.run);
+        let count = self.cards.len();
+        if self.frame.w > 0.0 {
+            let columns = responsive_columns(count, above, self.frame.w, self.frame.h, is_compact(self.frame));
+            if let Some(next) = md_core::board_layout_rules::reflow_run_board(&self.run, columns as f64) {
+                self.run = next;
+            }
+        }
+        let columns = self.run.board.as_ref().map_or(1, md_core::board_turn_event_facts::safe_board_columns);
+        self.grid = Grid::new(count, columns as u32, above, self.frame);
+        for (i, card) in self.cards.iter_mut().enumerate() {
+            let place = self.grid.place(i, &card.id);
+            if glide && !self.reduce_motion && card.place.w > 0.0 {
+                let shown = card.motion.pose(&card.place).center;
+                card.motion.glide((shown[0], shown[1]), &place);
+            }
             card.place = place;
         }
+        self.props.read(&self.run, &self.grid, !glide);
     }
 
     /// Advances the host timers and the card animations by `dt` ms; a timer that runs out plays its command.
     /// `timers` is false under a sheet, and while the test player holds the board still.
     pub fn update(&mut self, dt: f64, timers: bool) {
         self.message_age_ms += dt;
+        if self.painted_still != self.reduce_motion {
+            self.painted_still = self.reduce_motion;
+            self.cards.iter_mut().for_each(|c| c.look = CardLook::default());
+            self.repaint();
+        }
         if timers {
             match self.run.status.as_str() {
                 "memorize" => {
@@ -310,7 +442,24 @@ impl Game {
             let target = if card.face_up_in(&status) { 1.0 } else { 0.0 };
             card.flip = if card.flip < target { (card.flip + step).min(target) } else { (card.flip - step).max(target) };
             card.flash_ms = (card.flash_ms - dt as f32).max(0.0);
+            card.motion.step(dt as f32);
+            if self.reduce_motion && card.motion.busy() {
+                card.motion.settle();
+            }
         }
+        self.effects.step(dt as f32);
+        if self.reduce_motion {
+            self.effects.clear();
+        }
+        self.props.step(dt as f32);
+        if let Some(fire) = self.fire() {
+            self.fire_clock += dt / 1000.0 * fire.pace * 2.2;
+        }
+    }
+
+    /// The combo's fire on this board now.
+    fn fire(&self) -> Option<Fire> {
+        fire(self.hud.combo as f64, self.hud.tier == "fever", self.reduce_motion)
     }
 
     fn resolve(&mut self) {
@@ -328,7 +477,7 @@ impl Game {
     /// True while any card is still turning or flashing.
     pub fn animating(&self) -> bool {
         let status = &self.run.status;
-        self.cards.iter().any(|c| c.flash_ms > 0.0 || (c.flip - if c.face_up_in(status) { 1.0 } else { 0.0 }).abs() > 1e-3)
+        self.cards.iter().any(|c| c.flash_ms > 0.0 || c.motion.busy() || (c.flip - if c.face_up_in(status) { 1.0 } else { 0.0 }).abs() > 1e-3)
     }
 
     pub fn memorize_left_ms(&self) -> Option<f64> {
@@ -377,13 +526,17 @@ impl Game {
     }
 
     fn disarm(&mut self) {
-        self.armed = None;
+        let was = self.armed.take().is_some();
         self.armed_with = None;
+        if was {
+            self.repaint();
+        }
     }
 
     fn arm(&mut self, tool: Tool, words: &str) {
         self.armed = Some(tool);
         self.armed_with = None;
+        self.repaint();
         self.say(words.to_string());
     }
 
@@ -477,6 +630,7 @@ impl Game {
             Tool::Swap => match self.armed_with.take() {
                 None => {
                     self.armed_with = Some(id);
+                    self.repaint();
                     return;
                 }
                 Some(first) => self.command("board.tile_swap", json!({ "firstTileId": first, "secondTileId": id })),
@@ -492,37 +646,73 @@ impl Game {
         }
     }
 
+    /// The whole board as quads, in the order they lie: what is under the cards, the cards, what is over them.
     pub fn card_instances(&self, out: &mut Vec<CardInstance>) {
         out.clear();
-        let opening = self.run.status == "playing" && self.run.board.as_ref().is_some_and(|b| b.flipped_tile_ids.is_empty());
-        let sticky = self.run.sticky_block_index.filter(|_| opening);
-        for (index, c) in self.cards.iter().enumerate() {
-            if c.state == "removed" && c.flash_ms <= 0.0 {
-                continue;
-            }
-            let hidden = c.state == "hidden";
-            let glow = if c.flash_ms > 0.0 {
-                [c.flash[0], c.flash[1], c.flash[2], (255.0 * (c.flash_ms / 700.0).min(1.0)) as u8]
-            } else if self.armed_with.as_deref() == Some(&c.id) || (c.pinned && hidden) {
-                srgb(255, 214, 120, 230)
-            } else if c.held && hidden {
-                srgb(150, 214, 255, 230)
-            } else if sticky == Some(index as f64) && hidden {
-                srgb(240, 170, 60, 200)
-            } else {
-                [0; 4]
-            };
+        let fire = self.fire();
+        let mut burning = 0;
+        if let Some(fire) = fire.filter(|f| f.fever) {
+            // Fever: the table itself is lit.
+            let breath = 0.8 + 0.2 * (self.fire_clock * 0.35).sin() as f32;
+            let (x, y, w, h) = (self.frame.x, self.frame.y, self.frame.w, self.frame.h);
             out.push(CardInstance {
-                center: [c.place.cx, c.place.cy],
-                size: [c.place.w, c.place.h],
-                flip: c.flip,
-                tilt: c.place.tilt,
-                back_cell: atlas::CELL_BACK,
-                panel_cell: c.panel_cell,
-                label: c.label,
-                tint: if c.state == "matched" && c.flash_ms <= 0.0 { srgb(150, 150, 150, 255) } else { [255; 4] },
-                glow,
+                kind: md_render::cards::KIND_LIGHT,
+                center: [x + w / 2.0, y + h / 2.0],
+                size: [w * 1.3, h * 1.3],
+                color: rgba(0xff9a3a, 0.34 * fire.reach as f32 * breath),
+                ..Default::default()
             });
+        }
+        self.props.draw_under(out);
+        // Cards in the air are drawn over those that lie.
+        for flying in [false, true] {
+            for card in &self.cards {
+                if card.motion.busy() == flying && (card.state != "removed" || card.motion.leaving()) {
+                    self.draw_card(card, fire, &mut burning, out);
+                }
+            }
+        }
+        self.props.draw_over(out, self.reduce_motion);
+        self.effects.draw(out);
+        let knock = self.effects.knock(self.grid.scale);
+        if knock != (0.0, 0.0) {
+            out.iter_mut().for_each(|q| q.center = [q.center[0] + knock.0, q.center[1] + knock.1]);
+        }
+    }
+
+    fn draw_card(&self, card: &CardView, fire: Option<Fire>, burning: &mut usize, out: &mut Vec<CardInstance>) {
+        let pose = card.motion.pose(&card.place);
+        if pose.alpha <= 0.0 {
+            return;
+        }
+        // Slow at both ends of the turn.
+        let turn = card.flip * card.flip * (3.0 - 2.0 * card.flip);
+        let up = turn > 0.5;
+        let start = out.len();
+        if let Some(fire) = fire.filter(|f| f.takes(card.seed, card.state != "hidden", *burning)) {
+            *burning += 1;
+            out.push(fire.quad(card.seed, self.fire_clock, card.state != "hidden"));
+        }
+        let body = out.len();
+        out.extend_from_slice(if up { &card.painted.face } else { &card.painted.back });
+        if pose.hurt > 0.0 {
+            let redden = |c: u8, to: f32| (c as f32 * (1.0 + (to - 1.0) * pose.hurt)) as u8;
+            let c = &mut out[body].color;
+            (c[1], c[2]) = (redden(c[1], 0.7), redden(c[2], 0.65));
+        }
+        if card.flash_ms > 0.0 {
+            out.push(paint::rim(rgba(card.flash, (card.flash_ms / 400.0).min(1.0)), 0.012, 0.016));
+        }
+        for quad in &mut out[start..] {
+            quad.center = pose.center;
+            quad.size = pose.size;
+            quad.turn = turn;
+            quad.tilt = pose.tilt;
+            quad.lift = pose.lift;
+            quad.pitch = pose.pitch;
+            if pose.alpha < 1.0 {
+                quad.color[3] = (quad.color[3] as f32 * pose.alpha) as u8;
+            }
         }
     }
 }

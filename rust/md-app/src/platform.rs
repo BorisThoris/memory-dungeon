@@ -31,6 +31,12 @@ pub struct Config {
     pub scale: f32,
     /// The painted room behind the board: `--room...` (`rooms.rs`).
     pub room: crate::rooms::RoomOptions,
+    /// Lay out one card per marking with its name (`cards/gallery.rs`), or a test-hall room after so many steps.
+    pub marks: bool,
+    pub hall: Option<String>,
+    pub hall_step: usize,
+    /// Mark the cards already seen this floor, until Settings has it.
+    pub mark_seen: bool,
     pub width: u32,
     pub height: u32,
 }
@@ -48,6 +54,10 @@ impl Config {
             language: "en".into(),
             scale: 0.0,
             room: Default::default(),
+            marks: false,
+            hall: None,
+            hall_step: 0,
+            mark_seen: false,
             width: 1280,
             height: 800,
         };
@@ -65,6 +75,10 @@ impl Config {
                 "assets" => c.assets = v,
                 "lang" => c.language = v,
                 "scale" => c.scale = v.parse().unwrap_or(c.scale),
+                "marks" => c.marks = v != "0",
+                "hall" => c.hall = Some(v),
+                "step" => c.hall_step = v.parse().unwrap_or(0),
+                "seen" => c.mark_seen = v != "0",
                 "width" => c.width = v.parse().unwrap_or(c.width),
                 "height" => c.height = v.parse().unwrap_or(c.height),
                 _ if c.room.set(&k, &v) => {}

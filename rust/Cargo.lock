@@ -1054,6 +1054,7 @@ dependencies = [
  "image-webp",
  "md-core",
  "png 0.18.1",
+ "resvg",
  "serde_json",
  "wgpu",
 ]

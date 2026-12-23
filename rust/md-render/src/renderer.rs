@@ -1,38 +1,11 @@
-//! The wgpu side: the atlas and font textures, the two pipelines, the instance buffers and one render pass a frame.
-//! Every pipeline is created in `Renderer::new` and drawn once by `warm_up`, both during the loading screen, so
+//! The wgpu side: the atlas and font textures, the HUD's pipeline and one render pass a frame (the cards' own pipeline
+//! is `cards/gpu.rs`). Every pipeline is created in `Renderer::new` and drawn once by `warm_up`, both during the loading screen, so
 //! nothing compiles or links in play (on GL a program can still link lazily at its first draw).
 
 use crate::atlas::{self, Image};
+use crate::cards::gpu::CardDraw;
+use crate::cards::CardInstance;
 use bytemuck::{Pod, Zeroable};
-
-/// One card on the board: the whole board is one instanced draw of these.
-#[repr(C)]
-#[derive(Clone, Copy, Debug, Default, Pod, Zeroable)]
-pub struct CardInstance {
-    pub center: [f32; 2],
-    pub size: [f32; 2],
-    /// 0 = face down .. 1 = face up.
-    pub flip: f32,
-    pub tilt: f32,
-    pub back_cell: u32,
-    pub panel_cell: u32,
-    /// Up to eight ASCII characters of the symbol, little-endian.
-    pub label: [u32; 2],
-    /// Linear RGBA multiplier.
-    pub tint: [u8; 4],
-    /// Rim colour; alpha is its strength.
-    pub glow: [u8; 4],
-}
-
-impl CardInstance {
-    pub fn pack_label(text: &str) -> [u32; 2] {
-        let mut bytes = [0u8; 8];
-        for (slot, b) in bytes.iter_mut().zip(text.bytes().filter(|b| b.is_ascii() && !b.is_ascii_control())) {
-            *slot = b;
-        }
-        [u32::from_le_bytes(bytes[0..4].try_into().unwrap()), u32::from_le_bytes(bytes[4..8].try_into().unwrap())]
-    }
-}
 
 pub const UI_SOLID: u32 = 0;
 pub const UI_GLYPH: u32 = 1;
@@ -96,7 +69,7 @@ pub fn cell_uv(cell: u32) -> [f32; 4] {
 }
 
 pub struct Renderer {
-    card_pipeline: wgpu::RenderPipeline,
+    cards: CardDraw,
     ui_pipeline: wgpu::RenderPipeline,
     layout: wgpu::BindGroupLayout,
     atlas_sampler: wgpu::Sampler,
@@ -108,9 +81,6 @@ pub struct Renderer {
     font_sampler: wgpu::Sampler,
     bind_group: wgpu::BindGroup,
     globals: wgpu::Buffer,
-    cards: wgpu::Buffer,
-    card_capacity: usize,
-    card_count: u32,
     ui: wgpu::Buffer,
     ui_capacity: usize,
     ui_count: u32,
@@ -119,7 +89,7 @@ pub struct Renderer {
     format: wgpu::TextureFormat,
 }
 
-fn upload_atlas(device: &wgpu::Device, queue: &wgpu::Queue, base: &Image, mips: &[Image]) -> wgpu::TextureView {
+pub(crate) fn upload_atlas(device: &wgpu::Device, queue: &wgpu::Queue, base: &Image, mips: &[Image]) -> wgpu::TextureView {
     let texture = device.create_texture(&wgpu::TextureDescriptor {
         label: Some("card atlas"),
         size: wgpu::Extent3d { width: base.width, height: base.height, depth_or_array_layers: 1 },
@@ -166,7 +136,7 @@ fn make_bind_group(
     })
 }
 
-fn instance_buffer(device: &wgpu::Device, label: &str, bytes: usize) -> wgpu::Buffer {
+pub(crate) fn instance_buffer(device: &wgpu::Device, label: &str, bytes: usize) -> wgpu::Buffer {
     device.create_buffer(&wgpu::BufferDescriptor {
         label: Some(label),
         size: bytes.max(256) as u64,
@@ -253,9 +223,6 @@ impl Renderer {
             label: Some("shaders.wgsl"),
             source: wgpu::ShaderSource::Wgsl(include_str!("shaders.wgsl").into()),
         });
-        let card_attrs = wgpu::vertex_attr_array![
-            0 => Float32x2, 1 => Float32x2, 2 => Float32x2, 3 => Uint32x2, 4 => Uint32x2, 5 => Unorm8x4, 6 => Unorm8x4
-        ];
         let ui_attrs = wgpu::vertex_attr_array![0 => Float32x4, 1 => Float32x4, 2 => Unorm8x4, 3 => Uint32];
         let pipeline = |label: &str, vs: &str, fs: &str, stride: usize, attrs: &[wgpu::VertexAttribute]| {
             device.create_render_pipeline(&wgpu::RenderPipelineDescriptor {
@@ -288,14 +255,13 @@ impl Renderer {
                 cache: None,
             })
         };
-        let card_pipeline = pipeline("board", "vs_card", "fs_card", std::mem::size_of::<CardInstance>(), &card_attrs);
         let ui_pipeline = pipeline("hud", "vs_ui", "fs_ui", std::mem::size_of::<UiInstance>(), &ui_attrs);
         let placeholder = Image { width: 1, height: 1, rgba: vec![255; 4] };
         let atlas_view = upload_atlas(device, queue, &placeholder, &[]);
         let art_view = upload_atlas(device, queue, &placeholder, &[]);
         let bind_group = make_bind_group(device, &layout, &globals, &atlas_view, &atlas_sampler, &font_view, &font_sampler, &art_view);
         Renderer {
-            card_pipeline,
+            cards: CardDraw::new(device, format, &globals, &atlas_view, &art_view),
             ui_pipeline,
             layout,
             atlas_sampler,
@@ -306,9 +272,6 @@ impl Renderer {
             font_sampler,
             bind_group,
             globals,
-            cards: instance_buffer(device, "cards", 64 * std::mem::size_of::<CardInstance>()),
-            card_capacity: 64,
-            card_count: 0,
             ui: instance_buffer(device, "hud", 256 * std::mem::size_of::<UiInstance>()),
             ui_capacity: 256,
             ui_count: 0,
@@ -326,7 +289,15 @@ impl Renderer {
     /// Uploads the card atlas and its mip chain (built here, by a box filter) and binds it.
     pub fn set_atlas(&mut self, device: &wgpu::Device, queue: &wgpu::Queue, image: &Image) {
         self.atlas_view = upload_atlas(device, queue, image, &atlas::mip_chain(image));
+        self.cards.bind(device, &self.globals, &self.atlas_view, None);
         self.rebind(device);
+    }
+
+    /// Uploads the marks sheet (`cards/sheet.rs`) with the mips its gutters allow.
+    pub fn set_marks(&mut self, device: &wgpu::Device, queue: &wgpu::Queue, image: &Image) {
+        let mips: Vec<Image> = atlas::mip_chain(image).into_iter().take(3).collect();
+        let view = upload_atlas(device, queue, image, &mips);
+        self.cards.bind(device, &self.globals, &self.atlas_view, Some(view));
     }
 
     /// Uploads the UI art sheet with its first two mips: its icons keep a border that wide clear.
@@ -360,22 +331,17 @@ impl Renderer {
             view_formats: &[],
         });
         let view = target.create_view(&Default::default());
-        self.set_cards(device, queue, &[CardInstance { center: [4.0, 4.0], size: [6.0, 8.0], flip: 1.0, tint: [255; 4], ..Default::default() }]);
+        self.set_cards(device, queue, &[CardInstance { center: [4.0, 4.0], size: [6.0, 8.0], turn: 1.0, ..Default::default() }]);
         self.set_ui(device, queue, &[UiInstance { rect: [0.0, 0.0, 8.0, 8.0], color: [255; 4], ..Default::default() }]);
         let mut encoder = device.create_command_encoder(&Default::default());
         self.render(queue, &mut encoder, &view, (8, 8), 0.0, wgpu::Color::BLACK);
         queue.submit([encoder.finish()]);
-        self.card_count = 0;
+        self.set_cards(device, queue, &[]);
         self.ui_count = 0;
     }
 
     pub fn set_cards(&mut self, device: &wgpu::Device, queue: &wgpu::Queue, cards: &[CardInstance]) {
-        if cards.len() > self.card_capacity {
-            self.card_capacity = cards.len().next_power_of_two();
-            self.cards = instance_buffer(device, "cards", self.card_capacity * std::mem::size_of::<CardInstance>());
-        }
-        queue.write_buffer(&self.cards, 0, bytemuck::cast_slice(cards));
-        self.card_count = cards.len() as u32;
+        self.cards.set(device, queue, cards);
     }
 
     pub fn set_ui(&mut self, device: &wgpu::Device, queue: &wgpu::Queue, quads: &[UiInstance]) {
@@ -410,12 +376,8 @@ impl Renderer {
             })],
             ..Default::default()
         });
+        self.cards.draw(&mut pass);
         pass.set_bind_group(0, &self.bind_group, &[]);
-        if self.card_count > 0 {
-            pass.set_pipeline(&self.card_pipeline);
-            pass.set_vertex_buffer(0, self.cards.slice(..));
-            pass.draw(0..4, 0..self.card_count);
-        }
         if self.ui_count > 0 {
             pass.set_pipeline(&self.ui_pipeline);
             pass.set_vertex_buffer(0, self.ui.slice(..));
