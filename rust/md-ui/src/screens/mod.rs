@@ -1,12 +1,19 @@
 //! The game's screens, each a function from what it shows to quads and pressable areas.
 
+pub mod archive;
+pub mod codex;
+pub mod collection;
+pub mod inventory;
 pub mod menu;
 pub mod page;
+pub mod profile;
 pub mod results;
 pub mod run;
+pub mod run_end;
 pub mod settings;
 pub mod sheet;
 pub mod store;
+pub mod tutorial;
 
 /// The board powers on the dock (`RUN_SHELL_TOOL_CATALOG`), in the dock's order.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -38,6 +45,16 @@ pub enum List {
     Language,
 }
 
+/// The pages that open from the title page, and some from a paused run.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Page {
+    Codex,
+    Collection,
+    Profile,
+    Inventory,
+    Tutorial,
+}
+
 /// What a button on a menu page does. A setting is named by its key in the save.
 #[derive(Clone, Debug, PartialEq)]
 pub enum MenuPress {
@@ -56,6 +73,19 @@ pub enum MenuPress {
     SaveSettings,
     DiscardSettings,
     KeepEditing,
+    /// An entry of the open Codex section, by its place in it, or back to the section.
+    Entry(Option<usize>),
+    /// Begins a lesson, or begins it again; goes on to its next step.
+    Lesson(&'static str),
+    LessonNext,
+    /// Wears something from the Collection.
+    Wear(&'static str),
+    /// Keeps a relic off the store's shelf, or lets it back.
+    Ban(&'static str),
+    /// The run's numbers, opened from its end or put away.
+    Record(bool),
+    /// The stop's question before leaving gold unspent, asked or put away.
+    LeaveCamp(bool),
 }
 
 /// What a button does.
@@ -63,12 +93,15 @@ pub enum MenuPress {
 pub enum Press {
     Play,
     Settings,
+    Open(Page),
     Back,
     Pause,
     Resume,
     Abandon,
     MainMenu,
     PlayAgain,
+    /// The same board again.
+    Rematch,
     Quit,
     Language(&'static str),
     /// Something on a menu page (`md-app/src/menus.rs` answers it).
@@ -78,6 +111,8 @@ pub enum Press {
     Choice(String),
     Buy(String),
     SetAside(String),
+    /// A held relic, sold at the stop.
+    Sell(String),
     Reroll,
     /// The next floor's realm, by its door.
     Door(usize),

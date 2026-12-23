@@ -169,7 +169,7 @@ rust/
   mirror of the board and the current screen, as `tileBoardDomAccessibility.ts` does today, fed from the same
   tree. Gamepad (gilrs) and keyboard navigation walk that tree.
 
-**Status (2026-12-23).** `rust/md-ui` draws the title page, settings (language, Reduce Motion), the run's bar, chain
+**Status (2026-12-23).** `rust/md-ui` draws the title page and its pages, the run's bar, chain
 ladder and dock, the pause sheet, the floor's end with its realm doors, the stop, and the run's end; md-app's `shell.rs`
 plays what is pressed through md-core's commands. Mouse, touch (the stop scrolls), arrow keys, Enter and Escape.
 `--autoplay=tour` (`?autoplay=tour`) walks every screen by clicking and is what the screenshots come from; seen on the
@@ -187,8 +187,17 @@ RTX 3090 (WebGL2) at 1280 x 800, 780 x 1688 at two pixels a unit, and 844 x 390 
   delay, the shuffle rules, focus assist, proximity hints, seen marks, distractions, display mode, graphics quality, bloom,
   anti-aliasing, shake, vibration, combo effects, save transfer. The game has no colour-vision modes, only the note.
 
-Still to do here: Collection, Profile, Codex, Inventory, the Tutorial Hall, results details; fusing,
-evolving and selling relics at the stop; card marks (frost, vines, traits, masks) beyond a coloured rim; a Chinese face
+- The run's end (`run_end.rs`, `results.rs`): the verdict with why it ended and what would have helped, and a page of the
+  run's numbers. The stop sells a held relic, says what works with what, and asks before gold is left unspent. No relic
+  fuses or evolves at rules 127, in either game, so there is no such button.
+- Codex, Collection (with what is worn and the ban list), Profile and Inventory (`archive.rs` is their frame; what they
+  count is `archive_model.rs`). Their lists are generated (`gen-archive-text.mts`, `gen-run-end-text.mts`). They scroll,
+  where the TypeScript turns pages. Left out: the Codex's filter, copying a run's key, the trial calendar.
+- The Tutorial Hall (`screens/tutorial.rs`, md-app's `tutorial.rs`): all lessons, generated (`gen-tutorial-text.mts`), on the
+  real rules; a test plays each one to its end. A card does not show its element or the ground under it yet.
+- Not compared with the TypeScript: what the settings, run-end, Collection and Profile models compute.
+
+Still to do here: card marks (frost, vines, traits, masks) beyond a coloured rim; a Chinese face
 (so Chinese is not offered); a pad; the accessibility tree; saving. A run and the settings are lost when the page closes
 until md-platform is wired in.
 

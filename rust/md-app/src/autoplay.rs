@@ -4,7 +4,8 @@
 
 use crate::menu_tour::{self, Step};
 use crate::shell::{Key, Sheet, Shell};
-use md_ui::{Press, Tool};
+use md_ui::screens::Page;
+use md_ui::{MenuPress, Press, Tool};
 use std::collections::VecDeque;
 
 pub const SHOT_HOLD_MS: f64 = 1500.0;
@@ -32,12 +33,13 @@ pub struct Autoplay {
     refused: Vec<usize>,
     last_up: usize,
     bought: bool,
+    sold: bool,
     pub done: bool,
 }
 
 impl Autoplay {
     pub fn new(mode: Mode) -> Self {
-        Autoplay { mode, wait_ms: 600.0, hold_ms: 0.0, shots: Vec::new(), pages: menu_tour::steps(), refused: Vec::new(), last_up: 0, bought: false, done: false }
+        Autoplay { mode, wait_ms: 600.0, hold_ms: 0.0, shots: Vec::new(), pages: menu_tour::steps(), refused: Vec::new(), last_up: 0, bought: false, sold: false, done: false }
     }
 
     /// Asks for a picture once; true while it is being taken.
@@ -76,7 +78,7 @@ impl Autoplay {
             self.done = true;
             return false;
         }
-        if self.mode != Mode::Bench && shell.game.is_none() && self.shots.contains(&"01-menu") && !self.pages.is_empty() {
+        if self.mode != Mode::Bench && (shell.game.is_none() || shell.lesson.is_some()) && self.shots.contains(&"01-menu") && !self.pages.is_empty() {
             if let Some(name) = menu_tour::walk(&mut self.pages, shell) {
                 self.shot(name);
             }
@@ -85,6 +87,10 @@ impl Autoplay {
         match shell.sheet {
             Sheet::Pause => {
                 if !self.shot("05-pause") {
+                    if self.mode == Mode::Tour && !self.shots.contains(&"05-inventory") {
+                        self.button(shell, |p| *p == Press::Open(Page::Inventory));
+                        return false;
+                    }
                     self.button(shell, |p| *p == Press::Resume);
                 }
             }
@@ -102,6 +108,21 @@ impl Autoplay {
                     self.bought = self.button(shell, |p| matches!(p, Press::Buy(_))) || !shell.offers(|p| matches!(p, Press::Buy(_)));
                 } else if !self.shot("09-store-bought") {
                     if self.shots.contains(&"10-store-end") {
+                        if !self.shots.contains(&"10-store-sold") && self.button(shell, |p| matches!(p, Press::Sell(_))) {
+                            self.wait_ms = 300.0;
+                            self.sold = true;
+                            return false;
+                        }
+                        if self.sold && self.shot("10-store-sold") {
+                            return false;
+                        }
+                        if !self.shots.contains(&"10-store-leave") {
+                            shell.key(Key::Escape);
+                            if shell.sheet == Sheet::Store {
+                                self.shot("10-store-leave");
+                            }
+                            return false;
+                        }
                         self.button(shell, |p| *p == Press::Descend);
                     } else {
                         shell.scroll_to_end();
@@ -110,9 +131,20 @@ impl Autoplay {
                 }
             }
             Sheet::Results => {
-                self.done = !self.shot("11-results");
+                if !self.shot("11-results") {
+                    let opened = self.shots.contains(&"12-record") || !self.button(shell, |p| *p == Press::Menu(MenuPress::Record(true)));
+                    if opened && !self.shot("12-record") {
+                        shell.scroll_to_end();
+                        self.done = !self.shot("13-record-end");
+                    }
+                }
             }
             Sheet::None => self.play(shell),
+            Sheet::Page(_) => {
+                if !self.shot("05-inventory") {
+                    self.button(shell, |p| *p == Press::Back);
+                }
+            }
             Sheet::Settings => {}
         }
         false

@@ -3,11 +3,12 @@
 use crate::game::Game;
 use crate::menus::{self, Menus};
 use crate::platform::{self, Pending};
+use crate::tutorial::Session;
 use md_core::store_offer_rules::{relic_title, stop_reroll_price, store_offer};
 use md_core::{Action, Refusal};
 use md_platform::SaveData;
 use md_render::UiInstance;
-use md_ui::screens::{menu, results, run, store, MenuPress, Press};
+use md_ui::screens::{menu, results, run, store, tutorial, MenuPress, Page, Press};
 use md_ui::ui::{step_focus, Hit, Rect};
 use md_ui::{Fonts, Tr, Ui};
 
@@ -24,6 +25,7 @@ pub enum Sheet {
     Clear,
     Store,
     Results,
+    Page(Page),
 }
 
 /// What a press lands on: a button, or a card of the board.
@@ -66,9 +68,24 @@ pub struct Shell {
     /// A slider held by the mouse or a finger, and its thread.
     sliding: Option<(&'static str, Rect)>,
     last_study_tap: f64,
-    abandoned: bool,
+    /// The save as the run began, and what the run came to against it.
+    began_with: SaveData,
+    end: Option<results::RunEnd>,
+    /// The run's numbers are open.
+    pub(crate) record: bool,
+    /// What was just bought or sold at the stop, and the relic its leaving question is about.
+    receipt: String,
+    pub(crate) leaving: Option<String>,
+    /// The open lesson, whose board is `game`, and those finished since the game opened.
+    pub(crate) lesson: Option<Session>,
+    pub(crate) practised: Vec<&'static str>,
     pub(crate) best_score: f64,
     pub(crate) last_floor: Option<u32>,
+}
+
+/// What a held relic sells for (`relicSellValue`): half of what was paid.
+fn sell_value(run: &md_core::RunState, id: &str) -> f64 {
+    (md_core::state::nni_value(run.get("relicPaid").and_then(|paid| paid.get(id))) / 2.0).floor()
 }
 
 fn slider(hit: &Hit<Target>) -> Option<(&'static str, Rect)> {
@@ -83,8 +100,15 @@ impl Shell {
         let save = SaveData::default_save();
         Shell {
             menus: Menus::new(&save),
+            began_with: save.clone(),
+            end: None,
+            record: false,
+            receipt: String::new(),
+            leaving: None,
             save,
             arriving: None,
+            lesson: None,
+            practised: Vec::new(),
             best_score: 0.0,
             last_floor: None,
             fonts,
@@ -103,7 +127,6 @@ impl Shell {
             drag: None,
             sliding: None,
             last_study_tap: f64::MIN,
-            abandoned: false,
         }
     }
 
@@ -113,18 +136,25 @@ impl Shell {
         self.scroll = 0.0;
         self.scroll_max = 0.0;
         self.sliding = None;
+        self.receipt.clear();
+        self.leaving = None;
     }
 
     pub fn play(&mut self, game: Game) {
         self.game = Some(game);
-        self.abandoned = false;
+        self.began_with = self.save.clone();
+        self.end = None;
+        self.record = false;
         self.open(Sheet::None);
     }
 
-    fn start_run(&mut self) {
-        match md_core::create_run(&menus::run_options(self.settings(), self.seed)) {
+    /// Starts a run on its own seed, or on this one again.
+    fn start_run(&mut self, seed: Option<f64>) {
+        match md_core::create_run(&menus::run_options(&self.save, seed.unwrap_or(self.seed))) {
             Ok(run) => {
-                self.seed += 1.0;
+                if seed.is_none() {
+                    self.seed += 1.0;
+                }
                 let mut game = Game::new(run);
                 game.reduce_motion = self.settings().reduce_motion;
                 self.play(game);
@@ -157,6 +187,9 @@ impl Shell {
     pub fn update(&mut self, dt: f64, held: bool) {
         self.take_catalog();
         self.take_save();
+        if self.lesson.is_some() {
+            return self.update_lesson(dt);
+        }
         let Some(game) = self.game.as_mut() else { return };
         game.update(dt, self.sheet == Sheet::None && !held);
         if self.sheet != Sheet::None {
@@ -174,6 +207,7 @@ impl Shell {
         if let Some(game) = &self.game {
             self.best_score = self.best_score.max(game.hud.score);
             self.last_floor = Some(game.hud.floor);
+            self.end = Some(results::RunEnd::read(&self.tr, &game.run, &self.began_with));
         }
         self.open(Sheet::Results);
     }
@@ -190,12 +224,12 @@ impl Shell {
         let mut cards: Vec<Hit<Target>> = Vec::new();
         match self.game.as_mut() {
             None => {
-                let page = menu::Menu { level: 1, best_score: self.best_score, last_floor: self.last_floor, can_quit };
+                let page = menu::Menu { level: md_ui::archive_model::level(&self.save), best_score: self.best_score, last_floor: self.last_floor, can_quit };
                 ui.focus = self.focus.filter(|_| self.sheet == Sheet::None);
                 menu::draw(&mut ui, tr, &page);
             }
             Some(game) => {
-                let area = run::board_area(&ui, &game.hud);
+                let area = if self.lesson.is_some() { tutorial::lesson_area(&ui) } else { run::board_area(&ui, &game.hud) };
                 game.set_frame(md_render::layout::Rect { x: area.x * scale, y: area.y * scale, w: area.w * scale, h: area.h * scale });
                 if self.sheet == Sheet::None {
                     cards = game
@@ -216,15 +250,19 @@ impl Shell {
                         None => ui.focus = Some(focus - cards.len()),
                     }
                 }
-                let choices = game.armed.map(|tool| game.choices(tool, tr)).unwrap_or_default();
-                let live = run::Live {
-                    memorize_ms: game.memorize_left_ms(),
-                    armed: game.armed,
-                    choices: &choices,
-                    message: &game.message,
-                    message_age_ms: game.message_age_ms,
-                };
-                run::draw(&mut ui, tr, &game.hud, &live);
+                if let Some(session) = &self.lesson {
+                    tutorial::draw_lesson(&mut ui, tr, &session.guide(tr, game, scale));
+                } else {
+                    let choices = game.armed.map(|tool| game.choices(tool, tr)).unwrap_or_default();
+                    let live = run::Live {
+                        memorize_ms: game.memorize_left_ms(),
+                        armed: game.armed,
+                        choices: &choices,
+                        message: &game.message,
+                        message_age_ms: game.message_age_ms,
+                    };
+                    run::draw(&mut ui, tr, &game.hud, &live);
+                }
             }
         }
         if self.sheet != Sheet::None {
@@ -235,21 +273,24 @@ impl Shell {
         match (self.sheet, self.game.as_ref()) {
             (Sheet::Pause, Some(game)) => run::draw_pause(&mut ui, tr, &game.hud),
             (Sheet::Clear, Some(game)) => run::draw_clear(&mut ui, tr, &game.hud),
-            (Sheet::Results, Some(game)) => {
-                let end = results::Results { score: game.hud.score, floor: game.hud.floor, best_chain: game.best_chain, out_of_misses: !self.abandoned };
-                results::draw(&mut ui, tr, &end);
+            (Sheet::Results, Some(_)) => {
+                if let Some(end) = &self.end {
+                    self.scroll_max = results::draw(&mut ui, tr, &results::Results { end, record: self.record, scroll: self.scroll });
+                    self.scroll = self.scroll.min(self.scroll_max);
+                }
             }
             (Sheet::Store, Some(game)) => match store_offer(&game.run) {
                 Ok(rows) => {
-                    let build: Vec<(String, String)> = game.run.relics.iter().map(|id| (id.clone(), relic_title(id).to_string())).collect();
-                    let page = store::Store { floor: game.hud.floor, gold: game.hud.gold, rows: &rows, build: &build, reroll: stop_reroll_price(&game.run), scroll: self.scroll };
+                    let build: Vec<_> = game.run.relics.iter().map(|id| (id.clone(), relic_title(id).to_string(), sell_value(&game.run, id))).collect();
+                    let interest = game.run.last_level_result.as_ref().and_then(|last| last.get("stopInterest")?.as_f64());
+                    let page = store::Store { floor: game.hud.floor, gold: game.hud.gold, rows: &rows, build: &build, interest, receipt: &self.receipt, leaving: self.leaving.as_deref(), reroll: stop_reroll_price(&game.run), scroll: self.scroll };
                     self.scroll_max = store::draw(&mut ui, tr, &page);
                     self.scroll = self.scroll.min(self.scroll_max);
                 }
                 Err(_) => run::draw_clear(&mut ui, tr, &game.hud),
             },
             (sheet, game) => {
-                if let Some(max) = Self::draw_page(sheet, &self.menus, &self.save, tr, &mut ui, game.is_some(), self.scroll) {
+                if let Some(max) = Self::draw_page(sheet, &self.practised, &self.menus, &self.save, tr, &mut ui, game.map(|game| &game.run), self.scroll) {
                     self.scroll_max = max;
                     self.scroll = self.scroll.min(max);
                 }
@@ -284,6 +325,7 @@ impl Shell {
         }
         match target {
             Some(Target::Button(press)) => self.press(press),
+            Some(Target::Card(index)) if self.lesson.is_some() => self.lesson_card(index),
             Some(Target::Card(index)) => {
                 if let Some(game) = self.game.as_mut() {
                     game.press_card(index);
@@ -295,18 +337,19 @@ impl Shell {
 
     pub fn press(&mut self, press: Press) {
         match press {
-            Press::Play | Press::PlayAgain => self.start_run(),
+            Press::Play | Press::PlayAgain => self.start_run(None),
+            Press::Rematch => self.start_run(self.game.as_ref().map(|game| game.run.run_seed)),
             Press::MainMenu => {
                 self.game = None;
                 self.open(Sheet::None);
             }
             Press::Settings => self.open_page(Sheet::Settings),
+            Press::Open(page) => self.open_page(Sheet::Page(page)),
             Press::Back => self.leave_page(),
             Press::Menu(press) => self.menu_press(press),
             Press::Pause => self.open(Sheet::Pause),
             Press::Resume => self.open(Sheet::None),
             Press::Abandon => {
-                self.abandoned = true;
                 self.end_run();
             }
             Press::Quit => platform::exit(0),
@@ -316,12 +359,13 @@ impl Shell {
             }
             Press::Descend => self.descend(),
             Press::Nothing => {}
-            Press::Tool(_) | Press::Choice(_) | Press::Buy(_) | Press::SetAside(_) | Press::Reroll | Press::Door(_) => {
+            Press::Buy(id) => self.buy(id),
+            Press::Sell(id) => self.sell(id),
+            Press::Tool(_) | Press::Choice(_) | Press::SetAside(_) | Press::Reroll | Press::Door(_) => {
                 let Some(game) = self.game.as_mut() else { return };
                 match press {
                     Press::Tool(tool) => game.press_tool(tool, &self.tr),
                     Press::Choice(id) => game.press_choice(id, &self.tr),
-                    Press::Buy(id) => { game.act(Action::Buy { id }); }
                     Press::SetAside(id) => { game.act(Action::Raw { label: format!("setaside:{id}") }); }
                     Press::Reroll => { game.act(Action::Reroll); }
                     Press::Door(door) => { game.act(Action::Travel { door }); }
@@ -329,6 +373,25 @@ impl Shell {
                 }
             }
         }
+    }
+
+    fn buy(&mut self, id: String) {
+        let Some(game) = self.game.as_mut() else { return };
+        let row = store_offer(&game.run).ok().and_then(|rows| rows.into_iter().find(|row| row.id == id));
+        if let Some(row) = row.filter(|_| game.act(Action::Buy { id })) {
+            let left = md_core::common::run_gold(&game.run).to_string();
+            self.receipt = if row.kind == "relic" {
+                self.tr.f("Bought {0}, yours for the rest of the run. {1} gold left.", &[self.tr.t(&row.title), &left])
+            } else {
+                self.tr.f("Bought {0}. {1} gold left.", &[&self.tr.t(&row.title).to_lowercase(), &left])
+            };
+        }
+    }
+
+    fn sell(&mut self, relic: String) {
+        let Some(game) = self.game.as_mut() else { return };
+        game.act(Action::Sell { relic });
+        self.receipt.clear();
     }
 
     /// Leaves the stop for the doors when there is one to choose, then the floor.
@@ -428,6 +491,7 @@ impl Shell {
             }
             Key::Enter => match self.focus.and_then(|f| self.hits.get(f)).map(|h| h.press.clone()) {
                 Some(target) => self.press_target(Some(target)),
+                None if self.lesson.is_some() => self.lesson_enter(),
                 None if self.sheet == Sheet::None => match self.game.as_mut() {
                     None => self.press(Press::Play),
                     Some(game) if game.status() == "memorize" => game.start_early(),
@@ -436,11 +500,30 @@ impl Shell {
                 None => {}
             },
             Key::Escape => match self.sheet {
-                Sheet::Settings => self.press(Press::Back),
+                Sheet::Settings | Sheet::Page(_) => self.press(Press::Back),
+                Sheet::Results if self.record => self.press(Press::Menu(MenuPress::Record(false))),
+                Sheet::Results => self.press(Press::MainMenu),
+                Sheet::Store => self.leave_camp(),
                 Sheet::Pause => self.press(Press::Resume),
+                Sheet::None if self.lesson.is_some() => self.press(Press::Back),
                 Sheet::None if self.game.is_some() => self.press(Press::Pause),
                 _ => {}
             },
+        }
+    }
+
+    /// Escape at the stop: asks first while gold is unspent and a relic is within reach (`storeLeave.ts`).
+    fn leave_camp(&mut self) {
+        if self.leaving.take().is_some() {
+            return;
+        }
+        let rows = self.game.as_ref().and_then(|game| store_offer(&game.run).ok()).unwrap_or_default();
+        match rows.into_iter().find(|row| row.kind == "relic" && row.blocked.is_none()) {
+            Some(row) => {
+                self.leaving = Some(row.title);
+                self.focus = None;
+            }
+            None => self.descend(),
         }
     }
 

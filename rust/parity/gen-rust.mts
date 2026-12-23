@@ -2,10 +2,48 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 
 /** A Rust string literal. */
-export const q = (text: string): string => `"${text.replace(/\\/g, '\\\\').replace(/"/g, '\\"').replace(/\n/g, '\\n')}"`;
+export const q = (text: string): string => `"${text.replace(/\\/g, '\\\\').replace(/"/g, '\\"').replace(/\n/g, '\\n').replace(/\u001f/g, '\\u{1f}')}"`;
 
 /** The catalog key of a sentence with values in it: the copy function called with `{0}`, `{1}`... for its values. */
 export const keyed = (copy: (...values: never[]) => string): string => copy(...(['{0}', '{1}', '{2}', '{3}', '{4}'] as never[]));
+
+const KEYS = new Set(Object.keys(JSON.parse(readFileSync('src/locales/en.json', 'utf8')) as Record<string, string>).map((key) => key.replace(/#(one|other)$/u, '')));
+const PATTERNS = [...KEYS]
+    .filter((key) => /\{\d\}/u.test(key) && key.replace(/\{\d\}/gu, '').length > 14)
+    .map((key) => new RegExp(`^${key.split(/\{\d\}/u).map((part) => part.replace(/[.*+?^${}()|[\]\\]/gu, '\\$&')).join('(.{1,40}?)')}`, 'u'));
+const WHOLE = PATTERNS.map((pattern) => new RegExp(`${pattern.source.replaceAll('(.{1,40}?)', '(.+?)')}$`, 'u'));
+const LONG_KEYS = [...KEYS].filter((key) => key.length > 14 && !key.includes('{'));
+
+/** A text the TypeScript joined from pieces of copy, its pieces parted by U+001F so that each can be translated (`Tr::parts`). */
+export const pieces = (text: string): string => {
+    if (KEYS.has(text) || WHOLE.some((pattern) => pattern.test(text))) return text;
+    const out: string[] = [];
+    let loose = '';
+    const flush = (): void => {
+        // What no key says: a name in it, bold or beside a dot, may still have a word of its own.
+        for (const part of loose.split(/(\*\*[^*]+\*\*| · )/u)) {
+            const name = part.replace(/^\*\*|\*\*$/gu, '');
+            const number = /^\d+\. /u.exec(name)?.[0] ?? '';
+            if (part !== name && KEYS.has(name.slice(number.length))) out.push(`**${number}`, name.slice(number.length), '**');
+            else if (part) out.push(part);
+        }
+        loose = '';
+    };
+    let rest = text;
+    while (rest) {
+        const found = [...LONG_KEYS.filter((key) => rest.startsWith(key)), ...PATTERNS.flatMap((pattern) => pattern.exec(rest)?.[0] ?? [])]
+            .sort((a, b) => b.length - a.length)[0];
+        if (found) {
+            flush();
+            out.push(found);
+        } else {
+            loose += rest[0];
+        }
+        rest = rest.slice(found?.length ?? 1);
+    }
+    flush();
+    return out.join('\u001f');
+};
 
 /** Writes the file, or with `--check` fails when it is not what the TypeScript says now. */
 export const emit = (path: string, generator: string, lines: readonly string[]): void => {

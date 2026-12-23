@@ -2,13 +2,16 @@
 //! picture. It presses what a person would see: a button out of sight is scrolled to, a section on a phone is opened from
 //! its list.
 
-use crate::shell::Shell;
+use crate::shell::{Key, Shell};
+use md_ui::screens::Page;
 use md_ui::{List, MenuPress, Press};
 use std::collections::VecDeque;
 
 pub enum Step {
     Press(Press),
     Shot(&'static str),
+    /// Turns this many of a lesson's cards, going on through its steps.
+    Practise(usize),
     /// Scrolls the page to its end.
     End,
 }
@@ -52,6 +55,54 @@ pub fn steps() -> VecDeque<Step> {
         menu(SaveSettings),
     ]);
     steps.push_back(Step::Shot("02-menu-again"));
+    let open = |page| Step::Press(Press::Open(page));
+    steps.extend([
+        open(Page::Codex),
+        Step::Shot("02-codex"),
+        section("mutators"),
+        Step::End,
+        Step::Shot("02-codex-mutators"),
+        section("scoring"),
+        menu(Entry(Some(0))),
+        Step::Shot("02-codex-entry"),
+        Step::Press(Press::Back),
+        Step::Press(Press::Back),
+        open(Page::Collection),
+        Step::Shot("02-collection"),
+        section("cosmetics"),
+        Step::Shot("02-collection-cosmetics"),
+        section("relics"),
+        menu(Ban("deep_pockets")),
+        Step::Shot("02-collection-relics"),
+        menu(Ban("deep_pockets")),
+        Step::Press(Press::Back),
+        open(Page::Profile),
+        Step::Shot("02-profile"),
+        section("runs"),
+        Step::Shot("02-profile-runs"),
+        section("trends"),
+        Step::End,
+        Step::Shot("02-profile-trends"),
+        Step::Press(Press::Back),
+        open(Page::Inventory),
+        Step::Shot("02-inventory-empty"),
+        Step::Press(Press::Back),
+        open(Page::Tutorial),
+        Step::Shot("02-tutorial"),
+        section("Combinations"),
+        Step::Shot("02-tutorial-combinations"),
+        menu(Lesson("steam")),
+        Step::Shot("02-lesson"),
+        Step::Practise(1),
+        Step::Shot("02-lesson-second"),
+        Step::Practise(5),
+        Step::Shot("02-lesson-result"),
+        menu(LessonNext),
+        Step::Shot("02-lesson-done"),
+        menu(LessonNext),
+        Step::Shot("02-tutorial-practised"),
+        Step::Press(Press::Back),
+    ]);
     steps
 }
 
@@ -62,6 +113,17 @@ pub fn walk(steps: &mut VecDeque<Step>, shell: &mut Shell) -> Option<&'static st
             let name = *name;
             steps.pop_front();
             return Some(name);
+        }
+        Step::Practise(left) => {
+            let left = *left;
+            let turning = shell.offers_lesson_card();
+            if left > 0 && (turning || shell.offers(|p| *p == Press::Menu(MenuPress::LessonNext))) {
+                shell.key(Key::Enter);
+                steps[0] = Step::Practise(left - usize::from(turning));
+            }
+            if left > 0 || !(turning || shell.offers(|p| *p == Press::Menu(MenuPress::LessonNext))) {
+                return None;
+            }
         }
         Step::End => shell.scroll_to_end(),
         Step::Press(press) => {

@@ -273,6 +273,12 @@ impl<'a, P: Clone> Ui<'a, P> {
         y
     }
 
+    /// The lines a text wraps to in this width.
+    pub fn lines(&mut self, s: Style, w: f32, text: &str) -> Vec<String> {
+        let px = self.px(s.size);
+        self.fonts.wrap(s.face, px, w * self.scale, text).to_vec()
+    }
+
     /// How many lines a text wraps to in this width.
     pub fn line_count(&mut self, s: Style, w: f32, text: &str) -> usize {
         let px = self.px(s.size);

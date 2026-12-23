@@ -1,7 +1,7 @@
 //! The run's HUD (`RunShell.tsx`): the bar, the chain ladder, the study's count, the dock of board powers, and the sheets
 //! over it (pause, the floor's end). What it shows is read from the run once per action (`Hud::read`).
 
-use super::{sheet, Press, Tool};
+use super::{sheet, Page, Press, Tool};
 use crate::text::Face;
 use crate::ui::{faint, gold, ink, line, muted, style, Align, Rect, Ui};
 use crate::Tr;
@@ -334,13 +334,21 @@ fn dock(ui: &mut Ui<Press>, tr: &Tr, hud: &Hud, live: &Live) {
 
 pub fn draw_pause(ui: &mut Ui<Press>, tr: &Tr, hud: &Hud) {
     sheet::dim(ui, 190);
-    let r = sheet::panel(ui, 360.0, 330.0).inset(24.0);
+    let r = sheet::panel(ui, 360.0, 386.0).inset(24.0);
     ui.text(r.cx(), r.y + 30.0, style(Face::Title, 34.0, ink()), Align::Center, tr.t("Paused"));
     ui.text(r.cx(), r.y + 56.0, style(Face::BodyItalic, 15.0, muted()), Align::Center, &tr.f("Floor {0}", &[&hud.floor.to_string()]));
     let mut y = r.y + 80.0;
-    for (name, press) in [(tr.t("Resume"), Press::Resume), (tr.t("Settings"), Press::Settings), (tr.t("Abandon run"), Press::Abandon)] {
-        ui.button(Rect::new(r.x, y, r.w, 48.0), name, Some(press));
-        y += 60.0;
+    let choices = [
+        (tr.t("Resume"), Press::Resume),
+        (tr.t("Inventory"), Press::Open(Page::Inventory)),
+        (tr.t("Codex"), Press::Open(Page::Codex)),
+        (tr.t("Settings"), Press::Settings),
+        (tr.t("Abandon run"), Press::Abandon),
+    ];
+    let step = (r.bottom() - y) / choices.len() as f32;
+    for (name, press) in choices {
+        ui.button(Rect::new(r.x, y, r.w, step - 8.0), name, Some(press));
+        y += step;
     }
 }
 

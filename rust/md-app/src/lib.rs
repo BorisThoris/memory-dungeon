@@ -9,6 +9,7 @@ pub mod menus;
 pub mod platform;
 pub mod rooms;
 pub mod shell;
+pub mod tutorial;
 
 /// Opens the window and runs the game until it closes.
 pub fn run() {

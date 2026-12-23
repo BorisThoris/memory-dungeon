@@ -3,13 +3,13 @@
 
 use crate::platform::{self, Pending};
 use crate::shell::{Sheet, Shell};
-use md_core::CreateRunOptions;
+use md_core::{CreateRunOptions, RunState};
 use md_platform::model::Settings;
 use md_platform::SaveData;
 use md_ui::data::settings_text as text;
 use md_ui::key_bindings::{self, RebindRefusal};
-use md_ui::screens::settings;
-use md_ui::{settings_model, List, MenuPress, Press, Tr, Ui};
+use md_ui::screens::{codex, collection, inventory, profile, settings, tutorial, Page};
+use md_ui::{archive_model, settings_model, List, MenuPress, Press, Tr, Ui};
 
 pub struct Menus {
     /// The settings page's changes, until they are saved or dropped.
@@ -20,11 +20,13 @@ pub struct Menus {
     listening: Option<&'static str>,
     note: String,
     asking: bool,
+    /// The Codex entry read in full.
+    entry: Option<usize>,
 }
 
 impl Menus {
     pub fn new(save: &SaveData) -> Self {
-        Menus { draft: save.settings.clone(), section: "", tab: "", open: None, listening: None, note: String::new(), asking: false }
+        Menus { draft: save.settings.clone(), section: "", tab: "", open: None, listening: None, note: String::new(), asking: false, entry: None }
     }
 
     pub(crate) fn close_list(&mut self) {
@@ -37,13 +39,15 @@ impl Menus {
     }
 }
 
-/// What the settings ask of a new run.
-pub fn run_options(settings: &Settings, seed: f64) -> CreateRunOptions {
+/// What the save asks of a new run: its settings, and the relics kept off the shelf.
+pub fn run_options(save: &SaveData, seed: f64) -> CreateRunOptions {
+    let settings = &save.settings;
     CreateRunOptions {
         run_seed: seed,
         game_mode: Some("endless".into()),
         echo_feedback_enabled: Some(settings.echo_feedback_enabled),
         wait_on_miss: settings.wait_on_miss,
+        relic_bans: archive_model::bans(save),
         ..Default::default()
     }
 }
@@ -110,13 +114,15 @@ impl Shell {
     }
 
     /// Draws the open menu page, if one is; returns how far it scrolls.
-    pub(crate) fn draw_page(sheet: Sheet, menus: &Menus, save: &SaveData, tr: &Tr, ui: &mut Ui<Press>, in_run: bool, scroll: f32) -> Option<f32> {
+    pub(crate) fn draw_page(sheet: Sheet, practised: &[&str], menus: &Menus, save: &SaveData, tr: &Tr, ui: &mut Ui<Press>, run: Option<&RunState>, scroll: f32) -> Option<f32> {
+        let listing = menus.open == Some(List::Section);
+        let section = menus.section;
         match sheet {
             Sheet::Settings => {
                 let page = settings::Settings {
                     draft: &menus.draft,
                     dirty: menus.draft != save.settings,
-                    in_run,
+                    in_run: run.is_some(),
                     category: menus.section,
                     tab: menus.tab,
                     open: menus.open,
@@ -128,17 +134,34 @@ impl Shell {
                 };
                 Some(settings::draw(ui, tr, &page))
             }
+            Sheet::Page(page) => Some(match page {
+                Page::Codex => codex::draw(ui, tr, &codex::Codex { section, entry: menus.entry, listing, scroll }),
+                Page::Collection => collection::draw(ui, tr, &collection::Collection { save, section, listing, scroll }),
+                Page::Profile => profile::draw(ui, tr, &profile::Profile { save, section, listing, scroll }),
+                Page::Inventory => inventory::draw(ui, tr, run, scroll),
+                Page::Tutorial => tutorial::draw_lessons(ui, tr, section, practised, listing, scroll),
+            }),
             _ => None,
         }
     }
 
+    pub(crate) fn show_section(&mut self, id: &'static str) {
+        self.menus.section = id;
+    }
+
     /// Escape or Back on a menu page: closes what is open on it first, then asks about a draft, then leaves.
     pub(crate) fn leave_page(&mut self) {
+        if self.lesson.is_some() {
+            return self.leave_lesson();
+        }
         let menus = &mut self.menus;
         if menus.listening.take().is_some() {
             menus.note.clear();
         } else if menus.open.take().is_some() || std::mem::take(&mut menus.asking) {
             self.focus = None;
+        } else if menus.entry.take().is_some() {
+            self.focus = None;
+            self.scroll = 0.0;
         } else if self.sheet == Sheet::Settings && menus.draft != self.save.settings {
             menus.asking = true;
             self.focus = None;
@@ -155,6 +178,7 @@ impl Shell {
         match press {
             MenuPress::Section(id) => {
                 menus.section = id;
+                menus.entry = None;
                 menus.tab = "";
                 menus.note.clear();
                 self.scroll = 0.0;
@@ -196,6 +220,21 @@ impl Shell {
                     self.open(self.behind);
                 }
             }
+            MenuPress::Entry(entry) => {
+                menus.entry = entry;
+                self.scroll = 0.0;
+                self.focus = None;
+            }
+            MenuPress::Lesson(id) => self.begin_lesson(id),
+            MenuPress::LessonNext => self.next_step(),
+            MenuPress::Wear(id) => self.keep(|save| archive_model::wear(save, id)),
+            MenuPress::Ban(id) => self.keep(|save| archive_model::toggle_ban(save, id)),
+            MenuPress::Record(open) => {
+                self.record = open;
+                self.scroll = 0.0;
+                self.focus = None;
+            }
+            MenuPress::LeaveCamp(_) => self.leaving = None,
             MenuPress::DiscardSettings => self.open(self.behind),
             MenuPress::KeepEditing => {
                 menus.asking = false;
@@ -236,7 +275,7 @@ impl Shell {
             };
             return true;
         }
-        let Some(game) = self.game.as_ref() else { return false };
+        let Some(game) = self.game.as_ref().filter(|_| self.lesson.is_none()) else { return false };
         let bindings = &self.save.settings.key_bindings;
         if key_bindings::key_matches_action(bindings, "pause", code) && matches!(self.sheet, Sheet::None | Sheet::Pause) {
             self.press(if self.sheet == Sheet::Pause { Press::Resume } else { Press::Pause });

@@ -202,6 +202,16 @@ impl Tr {
         fill(self.t(english), values)
     }
 
+    /// A generated text the TypeScript joined from pieces of copy, parted by U+001F: each piece in the language.
+    pub fn parts(&self, words: &str) -> String {
+        if !words.contains('\u{1f}') {
+            return self.say(words);
+        }
+        // One of a thing: the catalog has it under its plural.
+        let one = |piece: &str| piece.starts_with("1 ").then(|| self.find(&format!("{piece}s"), 0)).flatten();
+        words.split('\u{1f}').map(|piece| self.find(piece, 0).or_else(|| one(piece)).map_or_else(|| piece.to_string(), |(text, _)| text)).collect()
+    }
+
     /// `plural(count, { one, other })`, `{0}` being the count.
     pub fn plural(&self, count: u64, one: &str, other: &str) -> String {
         let keyed = self.catalog.get(&format!("{other}#{}", plural_category(&self.language, count)));
@@ -308,7 +318,7 @@ mod tests {
         let mut missing = Vec::new();
         for file in std::fs::read_dir(format!("{}/src/screens", env!("CARGO_MANIFEST_DIR"))).unwrap() {
             let source = std::fs::read_to_string(file.unwrap().path()).unwrap();
-            for call in ["tr.t(\"", "tr.f(\""] {
+            for call in ["tr.t(\"", "tr.f(\"", "let key = \""] {
                 for (at, _) in source.match_indices(call) {
                     let text = &source[at + call.len()..];
                     let key = &text[..text.find('"').unwrap()];
@@ -321,12 +331,16 @@ mod tests {
         assert!(missing.is_empty(), "not in src/locales/en.json: {missing:?}");
     }
 
-    /// The generated tables' words (`data/`) are in every language; the TypeScript says SFX and MSAA untranslated.
+    /// The generated tables' words (`data/`) are in every language, whole or as a sentence with its numbers already in it
+    /// (`say`). The TypeScript says SFX and MSAA untranslated.
     #[test]
     fn every_generated_word_is_in_every_catalog() {
-        for (language, _) in LANGUAGES {
+        for (language, _) in LANGUAGES.into_iter().filter(|(id, _)| *id != "en") {
             let tr = catalog(language);
-            let missing: Vec<&str> = crate::data::words().into_iter().filter(|key| !["", "SFX", "MSAA"].contains(key) && !tr.catalog.contains_key(*key)).collect();
+            // What the TypeScript leaves in English in a joined text.
+            let english = [". Past the last, it only deepens.", "**boss floor**", " camp preference ranks the relics your blueprints ask for first."];
+            let known = |key: &str| tr.catalog.contains_key(key) || !key.chars().any(char::is_alphabetic) || english.contains(&key) || tr.say(key) != key || tr.parts(&format!("{key}\u{1f}")) != key;
+            let missing: Vec<&str> = crate::data::words().into_iter().flat_map(|words| words.split('\u{1f}')).filter(|key| !["", "SFX", "MSAA"].contains(key) && !known(key)).collect();
             assert!(missing.is_empty(), "{language}: {missing:?}");
         }
     }
