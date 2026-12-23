@@ -89,6 +89,8 @@ const setups: Array<[string, object]> = [
 const RULES = [51, 54, 66, 84, 92, 99, 100, 102, 103, 106, 107, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 122, 123, 124, 126, 127];
 const keysFor = (seed: number): string[] => [
     ...RULES.flatMap((rules) => ['classic', 'wild'].map((variant) => `md1:${variant}:${rules}:${seed}`)),
+    // Bans, a Depth and a kit under every rules version that has them.
+    ...RULES.flatMap((rules) => [`md1:classic:${rules}:b1:${seed}:survive:d7`, `md1:classic:${rules}:k1:${seed}:d16`]),
     ...['practice', 'scholar', 'pin_vow'].map((variant) => `md1:${variant}:127:${seed}`),
     `I got to floor 9! MD1:Classic:127:B1f0:K2:${seed}:Study:D5 beat that`, `md1:wild:127:k5:${seed}:survive`, `md1:classic:120:b1:${seed}:d20`,
     `md1:classic:51:${seed}:score`, `md1:classic:127:${seed}:nowhere:d3`, `md1:classic:127:${seed}:d0`, `md1:classic:127:${seed}:d99`,

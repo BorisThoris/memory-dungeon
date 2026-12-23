@@ -183,6 +183,6 @@ for (const player of players) {
     }
 }
 
-console.log(JSON.stringify({ players, seeds: seeds.length, ...tally, achievementsSeen: unlockedSeen.size, differences: Object.fromEntries(differences) }, null, 1));
+console.log(JSON.stringify({ players, seeds: seeds.length, ...tally, achievementsSeen: unlockedSeen.size, dailyAchievements: [...unlockedSeen].filter((id) => id.startsWith('ACH_DAILY')), differences: Object.fromEntries(differences) }, null, 1));
 const same = tally.steps > 0 && tally.differed + tally.refused === 0;
 process.exitCode = red === same ? 1 : 0;

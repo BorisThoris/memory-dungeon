@@ -228,3 +228,23 @@ pub fn restart_setup(previous: &RunState, save: &Value) -> RunSetup {
     }
     RunSetup::Endless(setup)
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// The comparison with TypeScript runs a release build; this one has md-core's field checks on.
+    #[test]
+    fn every_kind_of_run_starts_and_starts_again() {
+        let save = crate::normalize::create_default_save_data();
+        let key = crate::share_key::parse_share_key("md1:wild:127:b1:k2:77:score:d5").unwrap();
+        let ids = crate::catalog::AUTHORED_CHALLENGE_IDS;
+        assert!(AUTHORED_CHALLENGES.iter().map(|c| c.id).eq(ids.iter().copied()));
+        let challenges = ids.iter().map(|id| RunSetup::Challenge(id.to_string()));
+        for setup in [RunSetup::default(), RunSetup::Table { seats: 3.0 }, RunSetup::Shared(key), RunSetup::Daily, RunSetup::Weekly].into_iter().chain(challenges) {
+            let started = start(&setup, 5.0, &save, 1_798_000_000_000.0).unwrap();
+            assert_eq!(started.save.is_some(), matches!(setup, RunSetup::Daily | RunSetup::Weekly));
+            start(&restart_setup(&started.run, &save), 6.0, &save, 0.0).unwrap();
+        }
+    }
+}
