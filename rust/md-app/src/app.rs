@@ -5,6 +5,7 @@ use crate::autoplay::{Autoplay, Mode};
 use crate::game::{new_run, with_bench_board, Game};
 use crate::shell::{Key, Shell};
 use crate::platform::{self, log, now_ms, Config, Pending};
+use crate::rooms::RoomHost;
 use md_render::renderer::is_software_adapter;
 use md_render::{atlas, hud, srgb, CardInstance, Renderer, UiInstance};
 use std::sync::Arc;
@@ -108,6 +109,7 @@ pub struct App {
     renderer: Option<Renderer>,
     loading: Option<Loading>,
     shell: Option<Shell>,
+    rooms: RoomHost,
     autoplay: Option<Autoplay>,
     cursor: (f32, f32),
     cards: Vec<CardInstance>,
@@ -125,6 +127,7 @@ pub struct App {
 impl App {
     pub fn new(cfg: Config) -> Self {
         App {
+            rooms: RoomHost::new(cfg.room.clone()),
             cfg,
             window: None,
             gpu: None,
@@ -184,6 +187,7 @@ impl App {
                         renderer.warm_up(&gpu.device, &gpu.queue);
                         log(&format!("LOADING pipelines built and warmed in {:.1} ms", now_ms() - t));
                         self.renderer = Some(renderer);
+                        self.rooms.begin(&gpu.device, &gpu.queue, gpu.config.format);
                         self.gpu = Some(gpu);
                         Loading::Assets(["cards-atlas.png", "ui-art.png", "ui-fonts.bin"].map(|name| platform::load_bytes(&format!("{}/{name}", self.cfg.assets))))
                     }
@@ -209,6 +213,15 @@ impl App {
                 }
             }
             Loading::Decode([cards, art, fonts]) => {
+                let gpu = self.gpu.as_ref().unwrap();
+                match self.rooms.load(&gpu.device, &gpu.queue, (gpu.config.width, gpu.config.height)) {
+                    Ok(true) => {}
+                    Ok(false) => {
+                        self.loading = Some(Loading::Decode([cards, art, fonts]));
+                        return;
+                    }
+                    Err(e) => return self.fail(e),
+                }
                 let t = now_ms();
                 let decoded = atlas::decode_png(&cards).and_then(|cards| Ok((cards, atlas::decode_png(&art)?, md_ui::Fonts::from_pack(&fonts)?)));
                 let (cards, art, fonts) = match decoded {
@@ -222,9 +235,13 @@ impl App {
                 log(&format!("LOADING art and fonts decoded in {:.1} ms, mips built and uploaded in {:.1} ms", decoded - t, now_ms() - decoded));
                 let mut shell = Shell::new(fonts, self.cfg.seed);
                 shell.set_language(&self.cfg.language);
-                if let Some(pairs) = self.cfg.bench_pairs {
+                // The bench and the room viewer open on a run, not on the menu.
+                if self.cfg.bench_pairs.is_some() || self.rooms.is_viewer() {
                     match new_run(self.cfg.seed) {
-                        Ok(run) => shell.play(Game::new(with_bench_board(run, pairs))),
+                        Ok(run) => shell.play(Game::new(match self.cfg.bench_pairs {
+                            Some(pairs) => with_bench_board(run, pairs),
+                            None => run,
+                        })),
                         Err(e) => return self.fail(format!("md-core refused the run: {e}")),
                     }
                 }
@@ -292,6 +309,7 @@ impl App {
             self.cards.clear();
             self.loading_quads(w, h);
         }
+        self.rooms.update(now, dt, (w, h), scale, self.cursor, self.shell.as_ref().and_then(|shell| shell.game.as_ref()), &mut self.cards, &mut self.ui);
         let (Some(gpu), Some(renderer)) = (self.gpu.as_mut(), self.renderer.as_mut()) else { return };
         renderer.set_cards(&gpu.device, &gpu.queue, &self.cards);
         renderer.set_ui(&gpu.device, &gpu.queue, &self.ui);
@@ -312,6 +330,8 @@ impl App {
         let t_acquired = now_ms();
         let view = frame.texture.create_view(&Default::default());
         let mut encoder = gpu.device.create_command_encoder(&Default::default());
+        let room_drawn = self.rooms.draw(&gpu.device, &gpu.queue, &mut encoder, &view);
+        renderer.keep_background(room_drawn);
         renderer.render(&gpu.queue, &mut encoder, &view, (gpu.config.width, gpu.config.height), (now / 1000.0) as f32, wgpu::Color { r: 0.012, g: 0.010, b: 0.018, a: 1.0 });
         gpu.queue.submit([encoder.finish()]);
         let t_submitted = now_ms();

@@ -1051,7 +1051,10 @@ dependencies = [
  "bytemuck",
  "font8x8",
  "image",
+ "image-webp",
+ "md-core",
  "png 0.18.1",
+ "serde_json",
  "wgpu",
 ]
 

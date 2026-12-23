@@ -1,6 +1,6 @@
 #!/bin/bash
 # Builds the web game into rust/md-app/web: pkg/ (wasm-bindgen --target web) and assets/ (the card atlas, the
-# UI art and the fonts, baked from the repo's own, and the language catalogs). Serve this folder with any static server, e.g. `python3 -m http.server -d rust/md-app/web`.
+# rooms, the UI art and the fonts, baked from the repo's own, and the language catalogs). Serve this folder with any static server, e.g. `python3 -m http.server -d rust/md-app/web`.
 # Env: JOBS (cargo -j, default 2), PROFILE (wasm | release, default wasm), CARGO_TARGET_DIR (default rust/target/render).
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
@@ -12,6 +12,9 @@ cd "$rust"
 mkdir -p "$here/assets/locales"
 if [ ! -f "$here/assets/cards-atlas.png" ]; then
   nice cargo run -q --release -j "${JOBS:-2}" -p md-render --features bake --bin bake-atlas -- "$repo" "$here/assets/cards-atlas.png"
+fi
+if [ ! -f "$here/assets/rooms.pack" ]; then
+  nice cargo run -q --release -j "${JOBS:-2}" -p md-render --features bake --bin bake-rooms -- "$repo" "$here/assets/rooms.pack"
 fi
 # The menus' art, the dock's icons and the fonts. Remove the file (or set BAKE=1) after changing art.rs or bake-ui.rs.
 if [ -n "${BAKE:-}" ] || [ ! -f "$here/assets/ui-fonts.bin" ]; then

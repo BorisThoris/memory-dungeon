@@ -29,6 +29,8 @@ pub struct Config {
     pub language: String,
     /// Design pixels are this many device pixels; 0 asks the window.
     pub scale: f32,
+    /// The painted room behind the board: `--room...` (`rooms.rs`).
+    pub room: crate::rooms::RoomOptions,
     pub width: u32,
     pub height: u32,
 }
@@ -45,6 +47,7 @@ impl Config {
             assets: default_assets(),
             language: "en".into(),
             scale: 0.0,
+            room: Default::default(),
             width: 1280,
             height: 800,
         };
@@ -64,6 +67,7 @@ impl Config {
                 "scale" => c.scale = v.parse().unwrap_or(c.scale),
                 "width" => c.width = v.parse().unwrap_or(c.width),
                 "height" => c.height = v.parse().unwrap_or(c.height),
+                _ if c.room.set(&k, &v) => {}
                 _ => log(&format!("unknown option {k}")),
             }
         }
@@ -97,6 +101,10 @@ mod imp {
 
     pub fn default_assets() -> String {
         concat!(env!("CARGO_MANIFEST_DIR"), "/web/assets").to_string()
+    }
+
+    pub fn default_rooms() -> String {
+        concat!(env!("CARGO_MANIFEST_DIR"), "/web/assets/rooms.pack").to_string()
     }
 
     pub fn config() -> Config {
@@ -139,6 +147,10 @@ mod imp {
 
     pub fn default_assets() -> String {
         "assets".to_string()
+    }
+
+    pub fn default_rooms() -> String {
+        "assets/rooms.pack".to_string()
     }
 
     pub fn config() -> Config {

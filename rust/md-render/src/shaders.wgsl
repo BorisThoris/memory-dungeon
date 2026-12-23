@@ -45,6 +45,13 @@ fn cell_uv(cell: u32, uv: vec2<f32>, size: vec2<f32>) -> vec2<f32> {
     return (origin + uv * size) / ATLAS;
 }
 
+// Distance from a rounded box's edge, negative inside.
+fn rounded(p: vec2<f32>, half: vec2<f32>, radius: f32) -> f32 {
+    let r = min(radius, min(half.x, half.y));
+    let q = abs(p) - half + r;
+    return length(max(q, vec2<f32>(0.0))) + min(max(q.x, q.y), 0.0) - r;
+}
+
 // ---- the board ----
 
 struct CardIn {
@@ -122,14 +129,17 @@ fn fs_card(in: CardOut) -> @location(0) vec4<f32> {
     let glyph = textureSampleLevel(font, font_sampler, fuv, 0.0).r;
     let in_text = select(0.0, 1.0, gx >= 0.0 && gx < f32(n) && gy >= 0.0 && gy < 1.0);
 
-    let edge = min(min(uv.x, 1.0 - uv.x), min(uv.y, 1.0 - uv.y) * CARD_ASPECT);
+    // The art is a card on black: its own rounded outline is cut out here, in card widths.
+    let outline = rounded((uv - 0.5) * vec2<f32>(1.0, CARD_ASPECT), vec2<f32>(0.455, 0.493 * CARD_ASPECT), 0.035);
+    let edge = -outline;
+    let cut = clamp(0.5 - outline / max(fwidth(outline), 0.0001), 0.0, 1.0);
     let window_mask = smoothstep(0.0, 0.012, min(min(uv.x - w0.x, w1.x - uv.x), min(uv.y - w0.y, w1.y - uv.y)));
     var face = vec4<f32>(mix(frame.rgb, panel.rgb, window_mask), frame.a);
     face = vec4<f32>(mix(face.rgb, vec3<f32>(0.98, 0.84, 0.48), glyph * in_text), face.a);
 
     var c = select(back, face, in.face > 0.5);
-    c = vec4<f32>(c.rgb * in.tint.rgb, c.a * in.tint.a);
-    let rim = (1.0 - smoothstep(0.012, 0.05, edge)) * in.glow.a * c.a;
+    c = vec4<f32>(c.rgb * in.tint.rgb, c.a * in.tint.a * cut);
+    let rim = (1.0 - smoothstep(0.012, 0.05, edge)) * in.glow.a;
     c = vec4<f32>(mix(c.rgb, in.glow.rgb, rim), c.a);
     return encode(c);
 }
@@ -165,13 +175,6 @@ fn vs_ui(@builtin(vertex_index) vi: u32, q: UiIn) -> UiOut {
     out.box = q.uv;
     out.corner = corner;
     return out;
-}
-
-// Distance in pixels from a rounded box's edge, negative inside.
-fn rounded(p: vec2<f32>, half: vec2<f32>, radius: f32) -> f32 {
-    let r = min(radius, min(half.x, half.y));
-    let q = abs(p) - half + r;
-    return length(max(q, vec2<f32>(0.0))) + min(max(q.x, q.y), 0.0) - r;
 }
 
 @fragment

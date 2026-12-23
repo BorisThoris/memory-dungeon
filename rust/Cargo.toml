@@ -19,6 +19,16 @@ inherits = "release"
 opt-level = "z"
 strip = true
 
+# The loading screen's picture decoders: built for size they take seconds.
+[profile.wasm.package.image-webp]
+opt-level = 3
+[profile.wasm.package.png]
+opt-level = 3
+[profile.wasm.package.miniz_oxide]
+opt-level = 3
+[profile.wasm.package.fdeflate]
+opt-level = 3
+
 # md-audio's tests decode every shipped Ogg file; lewton unoptimised takes minutes for that.
 [profile.dev.package.lewton]
 opt-level = 3

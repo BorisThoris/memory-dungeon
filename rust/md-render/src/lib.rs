@@ -5,6 +5,7 @@
 pub mod atlas;
 pub mod layout;
 pub mod renderer;
+pub mod rooms;
 
 pub use renderer::{CardInstance, Renderer, UiInstance, UI_GLYPH, UI_IMAGE, UI_SOLID};
 
