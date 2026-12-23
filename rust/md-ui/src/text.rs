@@ -66,8 +66,13 @@ impl Fonts {
         if faces.iter().any(Vec::is_empty) {
             return Err("fonts: a face has no font".into());
         }
+        Ok(Fonts { faces, ..Self::empty() })
+    }
+
+    /// No typefaces yet: enough for a shell that draws nothing (the tests').
+    pub fn empty() -> Self {
         let size = GLYPH_SHEET as usize;
-        Ok(Fonts { faces, glyphs: HashMap::new(), sheet: vec![0; size * size], dirty: None, pen: [0, GLYPH_SHEET_RESERVED + 1], row_height: 0, full: false })
+        Fonts { faces: Default::default(), glyphs: HashMap::new(), sheet: vec![0; size * size], dirty: None, pen: [0, GLYPH_SHEET_RESERVED + 1], row_height: 0, full: false }
     }
 
     /// The rows to upload, once.

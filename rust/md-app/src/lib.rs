@@ -5,6 +5,7 @@ pub mod app;
 pub mod autoplay;
 pub mod game;
 pub mod keeper;
+pub mod pad;
 pub mod platform;
 pub mod rooms;
 pub mod shell;

@@ -114,6 +114,7 @@ pub struct App {
     loading: Option<Loading>,
     shell: Option<Shell>,
     rooms: RoomHost,
+    pad: crate::pad::Pad,
     autoplay: Option<Autoplay>,
     cursor: (f32, f32),
     cards: Vec<CardInstance>,
@@ -132,6 +133,7 @@ impl App {
     pub fn new(cfg: Config) -> Self {
         App {
             rooms: RoomHost::new(cfg.room.clone()),
+            pad: Default::default(),
             cfg,
             window: None,
             gpu: None,
@@ -321,8 +323,12 @@ impl App {
         let mut rules_ms = 0.0;
         let scale = self.scale(w);
         let waits = self.run_waits();
+        let asks = self.pad.poll(now);
         if let Some(shell) = self.shell.as_mut().filter(|_| !waits) {
             let held = self.autoplay.as_mut().is_some_and(|auto| auto.update(shell, dt));
+            if self.autoplay.is_none() {
+                asks.into_iter().for_each(|ask| shell.pad(ask));
+            }
             shell.update(dt, held);
             rules_ms = now_ms() - t0;
             shell.draw(&mut self.ui, w, h, scale, cfg!(not(target_arch = "wasm32")));
@@ -490,6 +496,9 @@ impl ApplicationHandler for App {
     }
 
     fn window_event(&mut self, event_loop: &ActiveEventLoop, _: WindowId, event: WindowEvent) {
+        if let WindowEvent::Focused(on) = event {
+            self.pad.away = !on;
+        }
         match event {
             WindowEvent::CloseRequested => {
                 self.put_down();

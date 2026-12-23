@@ -7,9 +7,11 @@ use md_core::store_offer_rules::{relic_title, stop_reroll_price, store_offer};
 use md_core::Action;
 use md_render::UiInstance;
 use md_ui::screens::{menu, results, run, settings, store, Press};
-use md_ui::ui::{step_focus, Hit, Rect};
+use md_ui::ui::{Hit, Rect};
 use md_ui::{Fonts, Tr, Ui};
 use serde_json::Value;
+
+mod steer;
 
 /// Two taps this close together start a floor early.
 const DOUBLE_TAP_MS: f64 = 420.0;
@@ -305,8 +307,10 @@ impl Shell {
             },
             _ => {}
         }
+        let was = self.focus.and_then(|f| self.hits.get(f)).cloned();
         self.hits = cards;
         self.hits.extend(ui.hits.into_iter().map(|h| Hit { rect: h.rect, press: Target::Button(h.press) }));
+        self.keep_focus(was);
         if self.focus.is_some_and(|f| f >= self.hits.len()) {
             self.focus = None;
         }
@@ -453,13 +457,7 @@ impl Shell {
 
     pub fn key(&mut self, key: Key) {
         match key {
-            Key::Move(dx, dy) => {
-                // A sheet's own ground takes presses but is no button: the focus passes over it.
-                let buttons: Vec<usize> = (0..self.hits.len()).filter(|&i| self.hits[i].press != Target::Button(Press::Nothing)).collect();
-                let hits: Vec<_> = buttons.iter().map(|&i| self.hits[i].clone()).collect();
-                let from = self.focus.and_then(|f| buttons.iter().position(|&i| i == f));
-                self.focus = step_focus(&hits, from, dx, dy).map(|i| buttons[i]);
-            }
+            Key::Move(dx, dy) => self.step(dx, dy),
             Key::Enter => match self.focus.and_then(|f| self.hits.get(f)).map(|h| h.press.clone()) {
                 Some(target) => self.press_target(Some(target)),
                 None if self.sheet == Sheet::None => match self.game.as_mut() {
