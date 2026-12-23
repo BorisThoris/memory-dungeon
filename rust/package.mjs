@@ -28,7 +28,7 @@ const PLATFORMS = {
     windows: { triple: 'x86_64-pc-windows-gnu', built: 'md-app.exe', binary: 'Memory Dungeon.exe', steam: 'win64/steam_api64.dll' }
 };
 /** What ships of assets/; a test's own files (`hall/`) stay behind. The sounds are copied from the repo. */
-const ASSET_NAMES = ['cards-atlas.png', 'card-marks.pack', 'ui-art.png', 'ui-fonts.bin', 'rooms.pack', 'locales'];
+const ASSET_NAMES = ['cards-atlas.png', 'card-marks.pack', 'ui-art.png', 'ui-fonts.bin', 'rooms.pack', 'locales', 'noto-sans-sc.otf'];
 
 const fail = (message) => {
     console.error(`package: ${message}`);

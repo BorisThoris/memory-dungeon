@@ -50,7 +50,7 @@ pub struct CardView {
 }
 
 impl CardView {
-    fn face_up_in(&self, status: &str) -> bool {
+    pub(crate) fn face_up_in(&self, status: &str) -> bool {
         status == "memorize" || self.lit || self.state != "hidden"
     }
 }
@@ -730,6 +730,15 @@ impl Game {
         if taken {
             self.disarm();
         }
+    }
+
+    /// The card as it is drawn: its element and the marks on each side.
+    pub(crate) fn look(&self, index: usize) -> &CardLook {
+        &self.cards[index].look
+    }
+
+    pub(crate) fn columns(&self) -> usize {
+        self.grid.columns.max(1) as usize
     }
 
     /// The whole board as quads, in the order they lie: what is under the cards, the cards, what is over them.

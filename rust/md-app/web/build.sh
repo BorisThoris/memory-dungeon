@@ -28,6 +28,7 @@ if [ -n "${BAKE:-}" ] || [ ! -f "$here/assets/ui-fonts.bin" ]; then
 fi
 "$here/copy-sounds.sh" "$here/assets/audio"
 cp "$repo"/src/locales/*.json "$here/assets/locales/"
+cp "$rust/md-ui/fonts/noto-sans-sc.otf" "$here/assets/"
 [ -z "${ASSETS_ONLY:-}" ] || exit 0
 nice cargo rustc -q --profile "$profile" -j "${JOBS:-2}" -p md-app --lib --crate-type cdylib --target wasm32-unknown-unknown
 wasm-bindgen --target web --no-typescript --out-dir "$here/pkg" "$CARGO_TARGET_DIR/wasm32-unknown-unknown/$profile/md_app.wasm"

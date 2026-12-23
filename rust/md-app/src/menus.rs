@@ -13,9 +13,9 @@ use md_ui::{archive_model, settings_model, List, MenuPress, Press, Tr, Ui};
 
 pub struct Menus {
     /// The settings page's changes, until they are saved or dropped.
-    draft: Settings,
-    section: &'static str,
-    tab: &'static str,
+    pub(crate) draft: Settings,
+    pub(crate) section: &'static str,
+    pub(crate) tab: &'static str,
     open: Option<List>,
     listening: Option<&'static str>,
     note: String,
@@ -47,7 +47,7 @@ pub fn key_code_name(key: winit::keyboard::PhysicalKey) -> String {
     }
 }
 
-fn action_name<'t>(tr: &'t Tr, action: &str) -> &'t str {
+pub(crate) fn action_name<'t>(tr: &'t Tr, action: &str) -> &'t str {
     text::KEY_ACTIONS.iter().find(|(id, ..)| *id == action).map_or("", |(_, name, _)| tr.t(name))
 }
 

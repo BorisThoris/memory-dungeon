@@ -9,7 +9,7 @@ pub fn dim(ui: &mut Ui<Press>, alpha: u8) {
     let [r, g, b, _] = page();
     let all = Rect::new(0.0, 0.0, ui.w, ui.h);
     ui.fill(all, [r, g, b, alpha]);
-    ui.hits.clear();
+    ui.clear();
     ui.hits.push(crate::ui::Hit { ground: true, ..crate::ui::Hit::new(all, Press::Nothing) });
 }
 

@@ -12,8 +12,11 @@ use md_core::Action;
 use md_platform::SaveData;
 use md_render::UiInstance;
 use md_ui::screens::{menu, results, run, store, tutorial, MenuPress, Page, Press};
-use md_ui::ui::{step_focus, Hit, Rect};
+use md_ui::ui::{Hit, Rect};
 use md_ui::{Fonts, Tr, Ui};
+
+pub mod speak;
+mod steer;
 
 /// Two taps this close together start a floor early.
 const DOUBLE_TAP_MS: f64 = 420.0;
@@ -35,7 +38,7 @@ pub enum Sheet {
 
 /// What a press lands on: a button, or a card of the board.
 #[derive(Clone, Debug, PartialEq)]
-enum Target {
+pub enum Target {
     Button(Press),
     Card(usize),
 }
@@ -68,6 +71,9 @@ pub struct Shell {
     pub(crate) tr: Tr,
     /// A catalog on its way, and the language it is for.
     loading: Option<(&'static str, Pending<Vec<u8>>)>,
+    /// The characters of a language the faces do not have, on their way with its catalog.
+    letters: Option<Pending<Vec<u8>>>,
+    pub voice: speak::Voice,
     /// Where a menu page goes back to.
     pub(crate) behind: Sheet,
     /// Set for a repeatable run; otherwise every run draws its own.
@@ -133,6 +139,8 @@ impl Shell {
             holding: None,
             tr: Tr::english(),
             loading: None,
+            letters: None,
+            voice: Default::default(),
             behind: Sheet::None,
             seed,
             hits: Vec::new(),
@@ -281,10 +289,20 @@ impl Shell {
             self.loading = None;
         } else {
             self.loading = Some((id, platform::load_bytes(&platform::locale_path(id))));
+            if *id == "zh-Hans" && !self.fonts.has(md_ui::Face::Body, '始') {
+                self.letters = Some(platform::load_bytes(&platform::chinese_path()));
+            }
         }
     }
 
     fn take_catalog(&mut self) {
+        if let Some(slot) = self.letters.as_ref() {
+            let Some(answer) = slot.borrow_mut().take() else { return };
+            if let Err(e) = answer.and_then(|font| self.fonts.add_shared(&font)) {
+                platform::log(&format!("language: {e}"));
+            }
+            self.letters = None;
+        }
         let Some((id, slot)) = self.loading.as_ref() else { return };
         let Some(answer) = slot.borrow_mut().take() else { return };
         match answer.and_then(|json| Tr::from_catalog(id, &json)) {
@@ -350,6 +368,7 @@ impl Shell {
         self.scale = scale;
         let mut ui = Ui::<Press>::new(out, &mut self.fonts, width, height, scale);
         ui.pointer = self.pointer;
+        ui.listen = self.voice.listen;
         (ui.high_contrast, ui.larger_text) = (settings.high_contrast, settings.larger_text);
         let tr = &self.tr;
         let mut cards: Vec<Hit<Target>> = Vec::new();
@@ -405,7 +424,7 @@ impl Shell {
         }
         if self.sheet != Sheet::None {
             // A sheet takes every press: its list starts over, and so does the focus.
-            ui.hits.clear();
+            ui.clear();
             ui.focus = self.focus;
         }
         match (self.sheet, self.game.as_ref()) {
@@ -435,8 +454,11 @@ impl Shell {
                 }
             }
         }
+        let was = self.focus.and_then(|f| self.hits.get(f)).cloned();
+        self.voice.said = std::mem::take(&mut ui.said);
         self.hits = cards;
         self.hits.extend(ui.hits.into_iter().map(|h| Hit { rect: h.rect, press: Target::Button(h.press), view: h.view, ground: h.ground }));
+        self.keep_focus(was);
         if self.focus.is_some_and(|f| f >= self.hits.len()) {
             self.focus = None;
         }
@@ -638,16 +660,7 @@ impl Shell {
 
     pub fn key(&mut self, key: Key) {
         match key {
-            Key::Move(dx, dy) => {
-                // Left and right move the slider they are on, as they do in a browser.
-                if let Some((key, _)) = self.focus.and_then(|f| self.hits.get(f)).and_then(slider).filter(|_| dx != 0.0) {
-                    return self.nudge(key, dx);
-                }
-                self.focus = step_focus(&self.hits, self.focus, dx, dy);
-                if let Some(hit) = self.focus.and_then(|f| self.hits.get(f)) {
-                    self.scroll = (self.scroll + hit.scroll_to_show()).clamp(0.0, self.scroll_max);
-                }
-            }
+            Key::Move(dx, dy) => self.step(dx, dy),
             Key::Enter => match self.focus.and_then(|f| self.hits.get(f)).map(|h| h.press.clone()) {
                 Some(target) => self.press_target(Some(target)),
                 None if self.lesson.is_some() => self.lesson_enter(),

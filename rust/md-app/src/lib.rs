@@ -1,6 +1,7 @@
 //! Memory Dungeon in Rust: the game shell (`docs/rust-rewrite/PLAN.md` 2.1). `app` is the window and the GPU, `shell` the
 //! screens and what a press does, `game` a run played through md-core's commands.
 
+pub mod access;
 pub mod app;
 pub mod autoplay;
 pub mod cards;
@@ -9,6 +10,7 @@ pub mod game;
 pub mod keeper;
 pub mod menu_tour;
 pub mod menus;
+pub mod pad;
 pub mod platform;
 pub mod rooms;
 pub mod run_setup;

@@ -232,7 +232,7 @@ pub fn draw(ui: &mut Ui<Press>, tr: &Tr, store: &Store) -> f32 {
 
 /// Escape's question while gold is unspent and a relic is within reach (`storeLeave.ts`).
 fn ask(ui: &mut Ui<Press>, tr: &Tr, gold_held: f64, relic: &str) {
-    ui.hits.clear();
+    ui.clear();
     sheet::dim(ui, 190);
     let w = (ui.w - 32.0).min(420.0);
     let r = Rect::new((ui.w - w) / 2.0, (ui.h - 210.0) / 2.0, w, 210.0);

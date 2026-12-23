@@ -1,6 +1,7 @@
 //! The winit loop: the window, the GPU, the loading screen (pipelines first, then the card atlas), the play scene,
 //! input (mouse and touch), the frame cap and the frame-time statistics.
 
+use crate::access;
 use crate::autoplay::{Autoplay, Mode};
 use crate::cards::{gallery, paint};
 use crate::game::{new_run, with_bench_board, Game};
@@ -24,6 +25,9 @@ use winit::window::{Window, WindowId};
 const FRAME_MS: f64 = 1000.0 / 60.0;
 /// The bench skips its first frames (the board dealing, caches warming).
 const BENCH_WARM_MS: f64 = 1500.0;
+/// How long a frame may decode rooms: behind the menu, which has to answer meanwhile, and while a run waits for them.
+const ROOMS_BEHIND_MS: f64 = 8.0;
+const ROOMS_WAITED_MS: f64 = 100.0;
 
 pub struct Gpu {
     surface: wgpu::Surface<'static>,
@@ -117,8 +121,9 @@ pub struct App {
     shell: Option<Shell>,
     /// The sound while it loads; then the shell has it.
     sound: Sound,
-    sound_loaded: bool,
     rooms: RoomHost,
+    pad: crate::pad::Pad,
+    access: Option<access::Access>,
     autoplay: Option<Autoplay>,
     cursor: (f32, f32),
     cards: Vec<CardInstance>,
@@ -137,8 +142,9 @@ impl App {
     pub fn new(cfg: Config) -> Self {
         App {
             rooms: RoomHost::new(cfg.room.clone()),
+            pad: Default::default(),
+            access: None,
             sound: Sound::open(&cfg.sounds, platform::music_key(cfg.autoplay.is_none(), cfg.save_dir.as_deref())),
-            sound_loaded: false,
             cfg,
             window: None,
             gpu: None,
@@ -185,7 +191,6 @@ impl App {
     /// Steps the loading screen: GPU, then pipelines and warm-up, then the atlas, then the run.
     fn step_loading(&mut self) {
         let Some(loading) = self.loading.take() else { return };
-        self.sound_loaded = self.sound_loaded || self.sound.load();
         self.loading = Some(match loading {
             Loading::Gpu(slot) => {
                 let ready = slot.borrow_mut().take();
@@ -228,18 +233,14 @@ impl App {
                 }
             }
             Loading::Decode(bytes) => {
-                if !self.sound_loaded {
-                    self.loading = Some(Loading::Decode(bytes));
-                    return;
-                }
                 let gpu = self.gpu.as_ref().unwrap();
-                match self.rooms.load(&gpu.device, &gpu.queue, (gpu.config.width, gpu.config.height)) {
-                    Ok(true) => {}
-                    Ok(false) => {
-                        self.loading = Some(Loading::Decode(bytes));
-                        return;
+                // The bench and the room viewer open on a run, so they wait for the rooms here; the menu does not.
+                if (self.cfg.bench_pairs.is_some() || self.rooms.is_viewer()) && !self.rooms.ready() {
+                    match self.rooms.load_for(&gpu.device, &gpu.queue, (gpu.config.width, gpu.config.height), ROOMS_WAITED_MS) {
+                        Ok(()) => self.loading = Some(Loading::Decode(bytes)),
+                        Err(e) => self.fail(e),
                     }
-                    Err(e) => return self.fail(e),
+                    return;
                 }
                 let t = now_ms();
                 let decoded = atlas::decode_png(&bytes[0]).and_then(|cards| {
@@ -314,6 +315,8 @@ impl App {
             Some(Loading::Gpu(_)) => ("OPENING THE GPU", 0.1),
             Some(Loading::Assets(_)) => ("LOADING CARD ART", 0.5),
             Some(Loading::Decode(_)) => ("PREPARING THE CARDS", 0.85),
+            _ if !self.rooms.ready() => ("LIGHTING THE ROOMS", 0.1 + 0.9 * self.rooms.progress()),
+            None if self.shell.as_ref().is_some_and(|shell| !shell.sound.loaded) => ("TUNING THE SOUND", 0.9),
             None if self.shell.is_some() => ("WRITING TODAY'S MUSIC", 0.95),
             _ => ("", 1.0),
         };
@@ -325,12 +328,28 @@ impl App {
         hud::rect(&mut self.ui, bx, by, bw * progress, bh, srgb(200, 150, 70, 255));
     }
 
+    /// A run was started before its rooms or its sounds were in: the loading screen is up, and the run has not begun.
+    fn run_waits(&self) -> bool {
+        self.shell.as_ref().is_some_and(|shell| shell.game.is_some() && !(self.rooms.ready() && shell.sound.loaded))
+    }
+
+    /// Loads the rooms behind the menu, or as fast as it can while a run waits for them.
+    fn step_rooms(&mut self) {
+        let (Some(gpu), true, false) = (self.gpu.as_ref(), self.shell.is_some(), self.rooms.ready()) else { return };
+        let budget = if self.run_waits() { ROOMS_WAITED_MS } else { ROOMS_BEHIND_MS };
+        if let Err(e) = self.rooms.load_for(&gpu.device, &gpu.queue, (gpu.config.width, gpu.config.height), budget) {
+            self.fail(e);
+        }
+    }
+
     fn frame(&mut self) {
         let now = now_ms();
         let dt = (now - self.last_frame).clamp(0.0, 100.0);
         let interval = now - self.last_frame;
         self.last_frame = now;
         self.step_loading();
+        self.sound().load();
+        self.step_rooms();
         if self.failed.is_some() {
             return;
         }
@@ -340,8 +359,17 @@ impl App {
         let mut measuring = false;
         let mut rules_ms = 0.0;
         let scale = self.scale(w);
-        if let Some(shell) = self.shell.as_mut() {
+        let waits = self.run_waits();
+        let asks = self.pad.poll(now);
+        let asked = self.access.as_mut().map(|a| a.asked()).unwrap_or_default();
+        let listen = self.access.as_mut().is_some_and(|a| a.due(now));
+        if let Some(shell) = self.shell.as_mut().filter(|_| !waits) {
             let held = self.autoplay.as_mut().is_some_and(|auto| auto.update(shell, dt));
+            if self.autoplay.is_none() {
+                asks.into_iter().for_each(|ask| shell.pad(ask));
+                asked.into_iter().for_each(|ask| shell.asked(ask));
+            }
+            shell.voice.listen = listen;
             if let Some(game) = shell.game.as_mut() {
                 game.mark_seen(self.cfg.mark_seen || self.cfg.marks);
             }
@@ -364,6 +392,9 @@ impl App {
         } else {
             self.cards.clear();
             self.loading_quads(w, h);
+        }
+        if let (true, Some(access), Some(shell)) = (listen, self.access.as_mut(), self.shell.as_mut()) {
+            access.show(if waits || shell.holding.is_some() { shell.speak_waiting() } else { shell.speak() });
         }
         self.rooms.update(now, dt, (w, h), scale, self.cursor, self.shell.as_ref().and_then(|shell| shell.game.as_ref()), &mut self.cards, &mut self.ui);
         let (Some(gpu), Some(renderer)) = (self.gpu.as_mut(), self.renderer.as_mut()) else { return };
@@ -497,10 +528,11 @@ impl ApplicationHandler for App {
                 .and_then(|e| e.dyn_into::<web_sys::HtmlCanvasElement>().ok());
             attrs.with_canvas(canvas).with_prevent_default(true)
         };
-        let window = match event_loop.create_window(attrs) {
+        let window = match event_loop.create_window(access::window_attributes(attrs)) {
             Ok(w) => Arc::new(w),
             Err(e) => return self.fail(format!("window: {e}")),
         };
+        self.access = Some(access::Access::new(event_loop, &window));
         self.window = Some(window.clone());
         #[cfg(not(target_arch = "wasm32"))]
         let mut desc = wgpu::InstanceDescriptor::new_with_display_handle(Box::new(event_loop.owned_display_handle()));
@@ -532,6 +564,15 @@ impl ApplicationHandler for App {
         if matches!(event, WindowEvent::MouseInput { .. } | WindowEvent::Touch(_) | WindowEvent::KeyboardInput { .. }) {
             self.sound().unlock();
         }
+        if let (Some(access), Some(window)) = (self.access.as_mut(), self.window.as_ref()) {
+            access.window_event(window, &event);
+        }
+        if matches!(event, WindowEvent::Focused(false)) && access::focus_stayed_here() {
+            return;
+        }
+        if let WindowEvent::Focused(on) = event {
+            self.pad.away = !on;
+        }
         match event {
             WindowEvent::CloseRequested => {
                 self.put_down();
@@ -557,6 +598,8 @@ impl ApplicationHandler for App {
                 }
             }
             WindowEvent::RedrawRequested => self.frame(),
+            // Nothing pressed on the loading screen reaches the run behind it.
+            _ if self.run_waits() => {}
             event => {
                 if let Some(shell) = self.shell.as_mut() {
                     match event {

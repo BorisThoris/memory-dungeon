@@ -197,9 +197,18 @@ RTX 3090 (WebGL2) at 1280 x 800, 780 x 1688 at two pixels a unit, and 844 x 390 
   real rules; a test plays each one to its end. A card does not show its element or the ground under it yet.
 - Not compared with the TypeScript: what the settings, run-end, Collection and Profile models compute.
 
-Still to do here: card marks (frost, vines, traits, masks) beyond a coloured rim; a Chinese face
-(so Chinese is not offered); a pad; the accessibility tree; saving. A run and the settings are lost when the page closes
-until md-platform is wired in.
+Still to do here: a pad's button pictures in the prompts.
+
+**Ways in (2026-12-23).** `md-app/web/access-check.cjs` walks these in headless Chrome.
+- *Loading:* the menu opens once the card art, the UI art and the fonts are in; the rooms are decoded behind it, a picture
+  or so a frame, and a run started sooner waits for them on the loading screen (`App::run_waits`), so play still loads
+  nothing. The bench and the room viewer wait as before.
+- *Gamepad:* `pad.rs` (gilrs, native and web) reads the pad with the TypeScript's dead zone and repeat; `shell/steer.rs` moves
+  the focus, which now stays on its card when others leave the board. The bumpers go between the board and the tools.
+- *Chinese:* `md-ui/fonts/noto-sans-sc.otf`, the catalog's characters of Noto Sans CJK SC (OFL), fetched only for Chinese; a
+  test names any character the catalog gains, and `subset-zh.sh` cuts it again.
+- *Screen readers:* `shell/speak.rs` lists the screen from what md-ui wrote on it (`Ui::said`) and `Shell::hits`; `access.rs`
+  gives the list to AccessKit, or on the web to invisible elements over the canvas. A face-down card is only its place.
 
 ### 2.5 Audio
 

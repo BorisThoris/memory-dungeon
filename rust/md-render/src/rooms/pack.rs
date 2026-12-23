@@ -6,6 +6,7 @@
 use super::draw::RectF;
 use super::life::RoomId;
 use crate::atlas::Image;
+use std::cell::RefCell;
 use std::collections::HashMap;
 use std::io::Cursor;
 
@@ -67,6 +68,8 @@ pub fn write(entries: &[(String, Vec<u8>)]) -> Vec<u8> {
 pub struct Pack {
     bytes: Vec<u8>,
     index: HashMap<String, std::ops::Range<usize>>,
+    /// Pictures decoded ahead of the room that will take them (`decode_one`).
+    ahead: RefCell<HashMap<String, Image>>,
 }
 
 /// Where a picture sits in a texture, in texels.
@@ -129,11 +132,26 @@ impl Pack {
         if at != bytes.len() {
             return Err(format!("rooms pack: {} bytes, its index says {at}", bytes.len()));
         }
-        Ok(Pack { bytes, index })
+        Ok(Pack { bytes, index, ahead: Default::default() })
     }
 
-    /// Decodes a file to premultiplied RGBA.
+    /// Decodes one more of a room's pictures and keeps it for `room`; false when all of them are ready. A room is about
+    /// 0.3 s of decoding in a browser, too long to do in one frame behind a menu.
+    pub fn decode_one(&self, room: RoomId) -> Result<bool, String> {
+        let mut names = vec![base_name(room)];
+        names.extend(room.glows().iter().map(|family| glow_name(room, family)));
+        names.extend(room.parts().iter().map(|part| part_name(room, part.id)));
+        let Some(name) = names.into_iter().find(|name| !self.ahead.borrow().contains_key(name)) else { return Ok(false) };
+        let image = self.image(&name)?;
+        self.ahead.borrow_mut().insert(name, image);
+        Ok(true)
+    }
+
+    /// A file as premultiplied RGBA.
     fn image(&self, name: &str) -> Result<Image, String> {
+        if let Some(image) = self.ahead.borrow_mut().remove(name) {
+            return Ok(image);
+        }
         let range = self.index.get(name).ok_or_else(|| format!("rooms pack: no {name}"))?.clone();
         let err = |e: image_webp::DecodingError| format!("{name}: {e}");
         let mut decoder = image_webp::WebPDecoder::new(Cursor::new(&self.bytes[range])).map_err(err)?;

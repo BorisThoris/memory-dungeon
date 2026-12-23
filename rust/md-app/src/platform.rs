@@ -140,6 +140,11 @@ pub fn locale_path(language: &str) -> String {
     format!("{}/locales/{language}.json", default_assets())
 }
 
+/// The characters Chinese needs, loaded only for it.
+pub fn chinese_path() -> String {
+    format!("{}/noto-sans-sc.otf", default_assets())
+}
+
 #[cfg(not(target_arch = "wasm32"))]
 mod imp {
     use super::*;

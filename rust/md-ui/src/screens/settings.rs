@@ -166,7 +166,7 @@ fn chapter(ui: &mut Ui<Press>, tr: &Tr, x: f32, y: f32, w: f32, page: &Settings)
         (category, tab) => {
             if tab == "display" {
                 y = heading(ui, x, y, w, tr.t("Language"));
-                // A language the loaded faces cannot write is not offered (Chinese has no bundled face yet).
+                // A language the loaded faces cannot write is not offered.
                 let written: Vec<_> = LANGUAGES.iter().filter(|(_, name)| name.chars().all(|c| ui.fonts.has(Face::Title, c))).collect();
                 let now = written.iter().find(|(id, _)| *id == tr.language).map_or("English", |(_, name)| name);
                 let open = page.open == Some(List::Language);

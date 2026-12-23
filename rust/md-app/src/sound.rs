@@ -59,6 +59,8 @@ struct Settings {
 }
 
 pub struct Sound {
+    /// Every effect and loop is in, or was waited for long enough.
+    pub loaded: bool,
     mixer: Option<MixerOn<GamePlayer>>,
     settings: Settings,
     inbox: (Sender<Arrived>, Receiver<Arrived>),
@@ -92,6 +94,7 @@ impl Sound {
     /// Plays nothing.
     pub fn silent() -> Self {
         Sound {
+            loaded: false,
             mixer: None,
             settings: Settings { music: MusicSettings { master_volume: 0.8, music_volume: 0.55, daily_music: true }, effects: 0.8 },
             inbox: channel(),
@@ -139,7 +142,8 @@ impl Sound {
 
     /// One step of the loading screen; true once every sound is in memory (or will not come).
     pub fn load(&mut self) -> bool {
-        if self.mixer.is_none() {
+        if self.loaded || self.mixer.is_none() {
+            self.loaded = true;
             return true;
         }
         let mut here = Vec::new();
@@ -169,9 +173,9 @@ impl Sound {
         if loaded || waited > LOAD_WAIT_MS {
             log(&format!("LOADING sounds ready {waited:.0} ms after they were asked for{}", if loaded { "" } else { " (not all)" }));
             self.prepare_day();
-            return true;
+            self.loaded = true;
         }
-        false
+        self.loaded
     }
 
     fn receive(&mut self) {
@@ -219,8 +223,11 @@ impl Sound {
         self.salt = salt;
     }
 
-    /// Whether a run may start: today's music is in memory, or is not wanted, or `waited` ms were long enough.
+    /// Whether a run may start: the sounds are in, and today's music is in memory, or is not wanted, or `waited` ms were long enough.
     pub fn ready_for_run(&mut self, waited: f64) -> bool {
+        if !self.load() {
+            return false;
+        }
         self.prepare_day();
         self.receive();
         self.pieces_left == 0 || !self.settings.music.daily_music || waited > DAY_WAIT_MS

@@ -90,6 +90,15 @@ impl<P> Hit<P> {
     }
 }
 
+/// A line of text and where it was drawn, for a screen reader.
+#[derive(Clone, Debug)]
+pub struct Said {
+    pub text: String,
+    pub rect: Rect,
+    /// As its `Hit`'s: the page it scrolls in.
+    pub view: Option<(f32, f32)>,
+}
+
 pub struct Ui<'a, P> {
     pub out: &'a mut Vec<UiInstance>,
     pub fonts: &'a mut Fonts,
@@ -102,6 +111,9 @@ pub struct Ui<'a, P> {
     /// The pressable the keyboard or pad is on, by its place in `hits`; the pointer's place otherwise.
     pub focus: Option<usize>,
     pub pointer: Option<(f32, f32)>,
+    /// Set to keep what is written in `said`.
+    pub listen: bool,
+    pub said: Vec<Said>,
     /// The top and bottom of the page being drawn, while it scrolls (`scrolled`).
     view: Option<(f32, f32)>,
     /// High Contrast: quiet text at full strength, heavier rules.
@@ -114,7 +126,7 @@ impl<'a, P: Clone> Ui<'a, P> {
     pub fn new(out: &'a mut Vec<UiInstance>, fonts: &'a mut Fonts, width: f32, height: f32, scale: f32) -> Self {
         out.clear();
         fonts.begin_frame();
-        Ui { out, fonts, w: width / scale, h: height / scale, scale, hits: Vec::new(), focus: None, pointer: None, view: None, high_contrast: false, larger_text: false }
+        Ui { out, fonts, w: width / scale, h: height / scale, scale, hits: Vec::new(), focus: None, pointer: None, view: None, high_contrast: false, larger_text: false, listen: false, said: Vec::new() }
     }
 
     /// A phone held upright, or any window as narrow.
@@ -124,6 +136,12 @@ impl<'a, P: Clone> Ui<'a, P> {
     /// A phone on its side: little height for sheets and rows.
     pub fn short(&self) -> bool {
         self.h < 480.0
+    }
+
+    /// What was listed and said so far is behind what is drawn next.
+    pub fn clear(&mut self) {
+        self.hits.clear();
+        self.said.clear();
     }
 
     /// What is drawn until `end_scrolled` scrolls between `top` and `bottom`: draw the page's head and foot after it, over
@@ -231,6 +249,9 @@ impl<'a, P: Clone> Ui<'a, P> {
         let px = self.px(s.size);
         let spacing = s.spacing * px as f32;
         let width = self.fonts.width(s.face, px, spacing, text);
+        // Said even when it has scrolled out of sight, as its button is still listed.
+        let left = x - match align { Align::Left => 0.0, Align::Center => width / 2.0, Align::Right => width } / self.scale;
+        self.say(text, Rect::new(left, y - s.size, width / self.scale, s.size * 1.3));
         if self.unseen(y - s.size, y + s.size * 0.4) {
             return width / self.scale;
         }
@@ -253,6 +274,12 @@ impl<'a, P: Clone> Ui<'a, P> {
         width / self.scale
     }
 
+    fn say(&mut self, text: &str, rect: Rect) {
+        if self.listen && !text.trim().is_empty() {
+            self.said.push(Said { text: text.into(), rect, view: self.view });
+        }
+    }
+
     /// A line set in the middle of a box, made smaller when it would not fit.
     pub fn label(&mut self, r: Rect, s: Style, text: &str) {
         let width = self.text_width(s, text);
@@ -265,11 +292,15 @@ impl<'a, P: Clone> Ui<'a, P> {
         let px = self.px(s.size);
         let lines = self.fonts.wrap(s.face, px, w * self.scale, text);
         let at = match align { Align::Left => x, Align::Center => x + w / 2.0, Align::Right => x + w };
+        // Heard as one text, not line by line.
+        self.say(text, Rect::new(x, y - s.size, w, lines.len() as f32 * s.size * 1.5));
+        let listen = std::mem::replace(&mut self.listen, false);
         let mut y = y;
         for line in lines.iter() {
             self.text(at, y, s, align, line);
             y += s.size * 1.5;
         }
+        self.listen = listen;
         y
     }
 
