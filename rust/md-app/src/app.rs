@@ -427,7 +427,7 @@ impl ApplicationHandler for App {
         let attrs = Window::default_attributes().with_title("Memory Dungeon");
         // On the web the page's own style sizes the canvas; asking for a size here would fix it at that size.
         #[cfg(not(target_arch = "wasm32"))]
-        let attrs = attrs.with_inner_size(winit::dpi::PhysicalSize::new(self.cfg.width, self.cfg.height));
+        let attrs = attrs.with_inner_size(winit::dpi::PhysicalSize::new(self.cfg.width, self.cfg.height)).with_fullscreen(crate::steam::fullscreen());
         #[cfg(target_arch = "wasm32")]
         let attrs = {
             use wasm_bindgen::JsCast;

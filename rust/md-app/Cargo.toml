@@ -8,6 +8,12 @@ description = "Memory Dungeon's game shell: the winit loop, scenes and input, ov
 
 # The web build asks for a cdylib itself (`cargo rustc --crate-type cdylib`, web/build.sh), so a native build does
 # not link (and LTO) the library a second time.
+[features]
+# Talks to Steam (md-platform/src/steam.rs). Off by default: the binary then needs Steam's library beside it.
+steam = ["md-platform/steam"]
+# The game as players get it (rust/package.sh): assets beside the binary, the shipped game's save folder, the app id baked in.
+packaged = []
+
 [lib]
 crate-type = ["rlib"]
 

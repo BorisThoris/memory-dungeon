@@ -212,6 +212,9 @@ impl Shell {
     pub fn update(&mut self, dt: f64, held: bool) {
         self.take_catalog();
         self.keeper.watch();
+        if self.keeper.steam_frame(self.game.as_ref().map(|game| &game.run)) {
+            self.put_down();
+        }
         let Some(game) = self.game.as_mut() else { return };
         game.update(dt, self.sheet == Sheet::None && !held);
         self.keep();

@@ -321,10 +321,19 @@ until md-platform is wired in.
   Until then, an intermediate option costs little: Electron can host the wasm build unchanged, since it runs the
   web build today.
 - The Android TWA keeps wrapping the web build.
-- *Not started (2026-12-21):* `md-platform` has saves and settings but no Steamworks yet: achievements,
-  leaderboards (the daily and weekly boards), rich presence, the overlay and the Steam app id check
-  (`src/main/steam*.ts`) are still to port to `steamworks-rs`. Steam Cloud itself needs no code (Auto-Cloud syncs
-  the file `md-platform` writes).
+- **Written (2026-12-23), not yet run against a Steam client.** `md-platform/src/steam_rules.rs` holds what the game
+  tells Steam (API names, stats, boards and who may rank, rich presence); `steam.rs`, behind the `steam` feature, says it
+  through `steamworks-rs`; a build without the feature gets `steam_absent.rs`, the same calls doing nothing. `md-app`
+  connects before the window opens (`steam.rs`) and hands the connection to the player's `Keeper`: unlocks as they come
+  and the profile's held ones at each start, stats and boards when a run ends, presence and the overlay each frame (the
+  overlay puts the run down). The day's and the week's boards post once `record_step` records counted trials. Steam
+  Cloud needs no code beyond the file's place: a `packaged` build saves in `Memory Dungeon`, the folder it syncs.
+- Not ported: Steam's floating keyboard (the Rust game has no text field yet), the demo flavour (it has no content
+  lock), and the notice on screen when an unlock did not reach Steam (it is logged). No screen draws a leaderboard yet;
+  `Steam::board` has the rows for one.
+- **Packaging:** `node rust/package.mjs [linux|windows]` builds the release and lays out the depot folder: binary,
+  `assets/`, Steam's library, `THIRD_PARTY_NOTICES.md` (`rust/third-party-notices.mjs`, which refuses a crate whose
+  licence is not a free one). It uploads nothing.
 
 ### 2.8 CSP and the web deploy
 
@@ -515,10 +524,9 @@ Rust: a number past f64 and two lone surrogates, which the loaders read as U+FFF
 save round-trips through the typed `SaveData` to the same text. `normalizeUnknownSettings` 1,071/1,071,
 `overlayMachineLocalSettings` 272/272, `Date.parse` 131/131, the id lists equal, the red check goes red.
 
-Phase 5 still lacks: Steamworks through `steamworks-rs` (achievements, leaderboards, rich presence, overlay, app id;
-section 2.7), the save-file guard that notices the file
-changing under a running game (`save-file-guard.ts`), the CSP change for wasm (section 2.8), and the packaged smoke
-test and a Steam beta-branch round trip of achievements and cloud (the phase's exit criteria).
+Phase 5 still lacks: the CSP change for wasm (section 2.8), and the packaged smoke test and a Steam beta-branch round
+trip of achievements and cloud (the phase's exit criteria). Steam (section 2.7) and the save-file guard
+(`md-platform/src/save_guard.rs`, `save-file-guard.ts`) are written since 2026-12-23.
 
 Connected to the app (2026-12-23, `md-platform/src/progress.rs`, `md-app/src/keeper.rs`): the profile loads and is
 stored natively and in `localStorage`, a run put down waits on the menu under Continue, and what a run writes into the

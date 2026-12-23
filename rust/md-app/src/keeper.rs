@@ -5,8 +5,10 @@
 
 use crate::platform::{self, log};
 use md_core::RunState;
-use md_platform::platform::{KeyValueStorage, MemoryStorage, SaveStorage, StorageError, WebSaveStore};
+use md_platform::platform::{KeyValueStorage, MemoryStorage, SaveStorage, SaveCheck, StorageError, WebSaveStore};
 use md_platform::progress::{record_run_start, record_step, Moment};
+use md_platform::steam::Steam;
+use md_platform::steam_rules::record_trial_rank;
 use serde_json::{json, Value};
 
 const SUSPENDED_RUN_KEY: &str = "memory-dungeon.suspended-run";
@@ -14,6 +16,8 @@ const SUSPENDED_RUN_FORMAT: u32 = 1;
 const LANGUAGE_KEY: &str = "memory-dungeon.locale";
 /// A crash this soon after Continue blames the kept run, and drops it (`CONTINUED_RUN_CRASH_WINDOW_MS`).
 const CONTINUE_PROVES_ITSELF_MS: f64 = 15_000.0;
+/// `SAVE_FILE_CHECK_INTERVAL_MS`: how often the save on disk is looked at (`save_guard.rs`).
+const SAVE_CHECK_MS: f64 = 10_000.0;
 const CONTINUED_KEY: &str = "memory-dungeon.continued-run";
 
 pub struct Keeper {
@@ -25,6 +29,9 @@ pub struct Keeper {
     session: String,
     /// When the kept run was continued, until it has played long enough to be trusted.
     continued_at: Option<f64>,
+    checked_at: f64,
+    /// Does nothing unless this is the player's own profile and Steam is running.
+    pub steam: Steam,
 }
 
 /// The run waiting on the menu.
@@ -56,13 +63,20 @@ impl Keeper {
             unreadable,
             session: platform::session_id(),
             continued_at: None,
+            checked_at: platform::now_ms(),
+            steam: Steam::default(),
         }
     }
 
     /// The player's own profile.
     pub fn open(folder: Option<&str>) -> Self {
         let (saves, items) = platform::storage(folder);
-        Self::new(saves, items)
+        let mut keeper = Self::new(saves, items);
+        keeper.steam = crate::steam::take();
+        // What the profile holds and Steam does not: unlocked while Steam was away.
+        let held = keeper.save["achievements"].as_object().into_iter().flatten().filter(|(_, held)| **held == Value::Bool(true));
+        keeper.steam.unlock(held.map(|(id, _)| id.as_str()));
+        keeper
     }
 
     /// Nothing kept past this launch.
@@ -79,6 +93,22 @@ impl Keeper {
         }
     }
 
+    /// A save that arrived on disk while the game runs replaces the profile held here, before anything is added to it.
+    fn look_at_disk(&mut self) {
+        self.checked_at = platform::now_ms();
+        if self.unreadable.is_some() {
+            return;
+        }
+        match self.saves.check() {
+            SaveCheck::Unchanged | SaveCheck::Unreadable => {}
+            SaveCheck::Reloaded(save) => {
+                log("[save] changed on disk (Steam Cloud or another device): loaded, and this session's copy kept beside it");
+                self.save = save;
+            }
+            SaveCheck::Rewrite => self.store(),
+        }
+    }
+
     fn put(&mut self, key: &str, text: &str) {
         match self.items.set_item(key, text) {
             Ok(()) => {}
@@ -92,6 +122,7 @@ impl Keeper {
     }
 
     pub fn set_setting(&mut self, key: &str, value: Value) {
+        self.look_at_disk();
         if self.save["settings"][key] != value {
             self.save["settings"][key] = value;
             self.save = md_platform::normalize_unknown_save_data(&self.save);
@@ -114,6 +145,7 @@ impl Keeper {
 
     /// Folds a resolved step into the profile. At the run's end it answers the run with its summary.
     pub fn record(&mut self, before: &str, run: &RunState) -> Option<RunState> {
+        self.look_at_disk();
         let done = match self.moment(|moment| record_step(&self.save, Some(before), run, moment)) {
             Ok(done) => done,
             Err(feature) => {
@@ -128,12 +160,18 @@ impl Keeper {
             self.save = done.save;
             self.store();
         }
-        (done.run.status == "gameOver").then_some(done.run)
+        self.steam.unlock(done.unlocked.iter().copied());
+        if done.run.status != "gameOver" {
+            return None;
+        }
+        self.steam.run_ended(&self.save, &done.run, platform::unix_ms());
+        Some(done.run)
     }
 
     /// A new run starts: the last one learns that it was followed.
     pub fn run_started(&mut self, from_results: bool) {
         self.forget_run();
+        self.look_at_disk();
         if let Some(save) = self.moment(|moment| record_run_start(&self.save, from_results, moment)) {
             self.save = save;
             self.store();
@@ -181,8 +219,26 @@ impl Keeper {
         run
     }
 
-    /// Called each frame: a continued run that has played for a while is trusted.
+    /// Called each frame with the run on screen: friends see where the player is, and Steam's news is heard. True when
+    /// the Steam overlay has just opened over the game.
+    pub fn steam_frame(&mut self, run: Option<&RunState>) -> bool {
+        self.steam.presence(run);
+        let opened = self.steam.pump();
+        while let Some((key, rank)) = self.steam.take_rank() {
+            self.look_at_disk();
+            if let Some(save) = record_trial_rank(&self.save, &key, rank) {
+                self.save = save;
+                self.store();
+            }
+        }
+        opened
+    }
+
+    /// Called each frame: a continued run that has played for a while is trusted, and the save on disk is looked at.
     pub fn watch(&mut self) {
+        if platform::now_ms() - self.checked_at > SAVE_CHECK_MS {
+            self.look_at_disk();
+        }
         if self.continued_at.is_some_and(|at| platform::now_ms() - at > CONTINUE_PROVES_ITSELF_MS) {
             self.continued_at = None;
             self.items.remove_item(CONTINUED_KEY);

@@ -606,7 +606,7 @@ fn date_utc(year: f64, month0: f64, day: f64) -> f64 {
 }
 
 /// `(getUTCFullYear, getUTCMonth, getUTCDate, getUTCDay)` of an instant.
-fn utc_parts(ms: f64) -> (f64, f64, f64, f64) {
+pub(crate) fn utc_parts(ms: f64) -> (f64, f64, f64, f64) {
     let days = (ms / 86_400_000.0).floor();
     let weekday = (days + 4.0).rem_euclid(7.0);
     let z = days + 719_468.0;
@@ -622,7 +622,7 @@ fn utc_parts(ms: f64) -> (f64, f64, f64, f64) {
 }
 
 /// `pad(value, width)`: `String(value).padStart(width, '0')` for the whole numbers dates hold.
-fn pad(value: f64, width: usize) -> String {
+pub(crate) fn pad(value: f64, width: usize) -> String {
     format!("{:0>width$}", js::number_to_string(value))
 }
 
@@ -631,7 +631,7 @@ fn all_digits(s: &str) -> bool {
 }
 
 /// `dailyDateKeyToUtcMs(key) !== null` (`daily-seed.ts`).
-fn is_daily_date_key(key: &str) -> bool {
+pub(crate) fn is_daily_date_key(key: &str) -> bool {
     if key.len() != 8 || !all_digits(key) {
         return false;
     }
@@ -644,7 +644,7 @@ fn is_daily_date_key(key: &str) -> bool {
 const DAY_MS: f64 = 86_400_000.0;
 
 /// `weeklyWeekKeyUtc`.
-fn weekly_week_key_utc(now_ms: f64) -> String {
+pub(crate) fn weekly_week_key_utc(now_ms: f64) -> String {
     let (y, m, d, weekday_sun0) = utc_parts(now_ms);
     let midnight = date_utc_exact(y, m, d);
     let weekday = (weekday_sun0 + 6.0) % 7.0;
@@ -660,7 +660,7 @@ fn date_utc_exact(year: f64, month0: f64, day: f64) -> f64 {
 }
 
 /// `weeklyWeekKeyToUtcMs(key) !== null` (`daily-seed.ts`).
-fn is_weekly_week_key(key: &str) -> bool {
+pub(crate) fn is_weekly_week_key(key: &str) -> bool {
     let bytes = key.as_bytes();
     // Checked on bytes: a 7-byte key with a multi-byte character must not be sliced through it.
     if bytes.len() != 7 || !bytes[..4].iter().all(u8::is_ascii_digit) || bytes[4] != b'W' || !bytes[5..].iter().all(u8::is_ascii_digit) {

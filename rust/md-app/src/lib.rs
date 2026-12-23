@@ -8,10 +8,14 @@ pub mod keeper;
 pub mod platform;
 pub mod rooms;
 pub mod shell;
+pub mod steam;
 
 /// Opens the window and runs the game until it closes.
 pub fn run() {
     let cfg = platform::config();
+    if steam::launch(&cfg) {
+        return;
+    }
     let event_loop = winit::event_loop::EventLoop::new().expect("event loop");
     #[cfg(not(target_arch = "wasm32"))]
     {
