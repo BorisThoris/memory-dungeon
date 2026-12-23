@@ -17,12 +17,18 @@ md-core = { path = "../md-core" }
 font8x8 = { version = "0.3", default-features = false }
 # Only the atlas baker (`bake-atlas`, native) decodes the repo's webp/png art.
 image = { version = "0.25", default-features = false, features = ["png", "webp"], optional = true }
+# Paints the marks a card can wear (`bake-cards`).
+resvg = { version = "0.45", default-features = false, optional = true }
 
 [features]
-bake = ["dep:image"]
+bake = ["dep:image", "dep:resvg"]
 
 [[bin]]
 name = "bake-atlas"
+required-features = ["bake"]
+
+[[bin]]
+name = "bake-cards"
 required-features = ["bake"]
 
 [[bin]]

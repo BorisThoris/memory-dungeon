@@ -369,6 +369,25 @@ action shows "NOT PORTED YET: <feature>" and leaves the run as it was.
   `md-app/xvfb-play.sh` (native, Xvfb + `import`) and `md-app/web/headless.cjs` (headless Chrome, Playwright)
   screenshot them. `--require-gpu=3090` refuses any other adapter, software ones included.
 
+**The cards (2026-12-23)** replaced the board draw above. A card is its body and one quad per marking, all in one
+instanced draw (`md-render/src/cards`, 76 bytes a quad), uploaded only when it changed. What a card shows is pure
+(`md-app/src/cards/look.rs`), read through a port of `player-visible-board.ts` (`visible.rs`), so a back tells nothing
+that sets its pair apart. Tests read `contracts.ts`: a new `Tile` or `BoardState` field fails until it has a mark or a
+reason. The marks are the TypeScript painters' own drawings, recorded (`bake-marks.mts`) and baked (`bake-cards`).
+The board also gives the run the column count it is drawn with, so the rules' neighbours are the ones on screen.
+
+- **Seen** *(the gallery, `?marks=1`, 1280 x 800, WebGL2 / ANGLE D3D12, RTX 3090, beside the TypeScript board)*:
+  element backs and rims, charge, mask, opposite, frost, snow, vines, bloom, fuse, rime, seeds, triples, sequences,
+  footprint, sticky lock, pin, seen, ward, bounty, anchor, traits, pickups, turncoat, hourglass, wanderer, sleeper, wild,
+  edition, lit faces.
+- **Compiled and unit-tested in part, not looked at:** the Colossus, the Fold's wall, layers, the Spiral, the Zone's
+  blue edge, held seeds (`props.rs`); the lit flip, glides, deal, flinch, waves, bursts and the meteor (`motion.rs`);
+  the combo's fire and Fever (`fire.rs`); a phone's size. The frame time has not been measured since.
+- **Different on purpose:** a turned Turncoat and Hourglass show their marks, as the TypeScript comments say, though
+  its board never draws them; Wanderers and Sleepers wear a small badge, where TypeScript only has the legend.
+- **Left:** the previews of what a trait will do, an element cast's flight, hover and focus on a card, the Colossus's
+  card of numbers in the HUD, and Settings' switch for seen cards (`?seen=1` until then).
+
 Seen running (seed 1; screenshots in `D:\agent-work\memory-dungeon\2026-12-21-rust-render\`) *(measured)*:
 
 | Run | Adapter | Result |

@@ -8,6 +8,8 @@ The plan is [`docs/rust-rewrite/PLAN.md`](../docs/rust-rewrite/PLAN.md); the lat
 | `md-core/` | The rules, ported from `src/shared`. No I/O, deterministic, builds to wasm32 and native. |
 | `md-parity/` | The harness: replays TS-recorded traces through md-core and reports where they agree. |
 | `md-render/` | The wgpu renderer: the board as one instanced draw over the card atlas, the HUD quads; `bake-atlas` bakes the atlas from the repo's art. |
+| `md-render/src/cards/`, `md-app/src/cards/` | The cards: how they are drawn, and what each shows (pure, tested without a GPU), how it moves, the combo's fire. `bake-marks.mts` records the game's own painters and `bake-cards` packs them. |
+| `parity/cards-gallery.mts`, `parity/cards-shots.mjs` | One card per marking and the test hall's rooms as runs, and pictures of them in the TypeScript game. md-app shows them with `?marks=1` and `?hall=<room>&step=<n>` (copy the rooms to `web/assets/hall/`). |
 | `md-render/src/rooms/`, `parity/rooms.sh` | The painted rooms: a pure simulation held draw for draw to the TypeScript's, and its painter; `bake-rooms` packs their art. |
 | `md-app/` | The game shell (winit loop, scenes, input) over md-core and md-render, native and web (`md-app/web/build.sh`). |
 | `parity/record.ts` | The TS recorder (soak players and test-hall walks), read-only imports of `src/shared`. |

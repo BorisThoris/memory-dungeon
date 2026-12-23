@@ -2,11 +2,13 @@
 //! input (mouse and touch), the frame cap and the frame-time statistics.
 
 use crate::autoplay::{Autoplay, Mode};
+use crate::cards::{gallery, paint};
 use crate::game::{new_run, with_bench_board, Game};
 use crate::shell::{Key, Shell};
 use crate::platform::{self, log, now_ms, Config, Pending};
 use crate::keeper::Keeper;
 use crate::rooms::RoomHost;
+use md_render::cards::sheet::Sheet;
 use md_render::renderer::is_software_adapter;
 use md_render::{atlas, hud, srgb, CardInstance, Renderer, UiInstance};
 use std::sync::Arc;
@@ -96,10 +98,11 @@ fn percentile(values: &[f64], p: f64) -> f64 {
 enum Loading {
     /// Waiting for the adapter and device.
     Gpu(Pending<Gpu>),
-    /// Pipelines built and warmed; the card atlas, the UI art and the fonts are on their way.
-    Assets([Pending<Vec<u8>>; 3]),
+    /// Pipelines built and warmed; the card atlas, the UI art, the fonts, the cards' marks and a hall room, if one was
+    /// asked for, are on their way.
+    Assets(Vec<Pending<Vec<u8>>>),
     /// They are here; the next frame decodes them (one frame shows "preparing" first).
-    Decode([Vec<u8>; 3]),
+    Decode(Vec<Vec<u8>>),
     Done,
 }
 
@@ -190,7 +193,9 @@ impl App {
                         self.renderer = Some(renderer);
                         self.rooms.begin(&gpu.device, &gpu.queue, gpu.config.format);
                         self.gpu = Some(gpu);
-                        Loading::Assets(["cards-atlas.png", "ui-art.png", "ui-fonts.bin"].map(|name| platform::load_bytes(&format!("{}/{name}", self.cfg.assets))))
+                        let hall = self.cfg.hall.as_ref().map(|room| format!("hall/{room}.json"));
+                        let names = ["cards-atlas.png", "ui-art.png", "ui-fonts.bin", "card-marks.pack"].map(str::to_string);
+                        Loading::Assets(names.into_iter().chain(hall).map(|name| platform::load_bytes(&format!("{}/{name}", self.cfg.assets))).collect())
                     }
                 }
             }
@@ -207,42 +212,53 @@ impl App {
                         }
                     }
                     log(&format!("LOADING assets fetched ({} bytes) at {:.0} ms", bytes.iter().map(Vec::len).sum::<usize>(), now_ms()));
-                    match <[Vec<u8>; 3]>::try_from(bytes) {
-                        Ok(bytes) => Loading::Decode(bytes),
-                        Err(_) => return self.fail("asset: one is missing".into()),
-                    }
+                    Loading::Decode(bytes)
                 }
             }
-            Loading::Decode([cards, art, fonts]) => {
+            Loading::Decode(bytes) => {
                 let gpu = self.gpu.as_ref().unwrap();
                 match self.rooms.load(&gpu.device, &gpu.queue, (gpu.config.width, gpu.config.height)) {
                     Ok(true) => {}
                     Ok(false) => {
-                        self.loading = Some(Loading::Decode([cards, art, fonts]));
+                        self.loading = Some(Loading::Decode(bytes));
                         return;
                     }
                     Err(e) => return self.fail(e),
                 }
                 let t = now_ms();
-                let decoded = atlas::decode_png(&cards).and_then(|cards| Ok((cards, atlas::decode_png(&art)?, md_ui::Fonts::from_pack(&fonts)?)));
-                let (cards, art, fonts) = match decoded {
+                let decoded = atlas::decode_png(&bytes[0]).and_then(|cards| {
+                    Ok((cards, atlas::decode_png(&bytes[1])?, md_ui::Fonts::from_pack(&bytes[2])?, Sheet::read(&bytes[3])?))
+                });
+                let (cards, art, fonts, (sheet, marks)) = match decoded {
                     Ok(all) => all,
                     Err(e) => return self.fail(format!("asset: {e}")),
                 };
                 let decoded = now_ms();
                 let (gpu, renderer) = (self.gpu.as_ref().unwrap(), self.renderer.as_mut().unwrap());
                 renderer.set_atlas(&gpu.device, &gpu.queue, &cards);
+                renderer.set_marks(&gpu.device, &gpu.queue, &marks);
+                paint::keep_sheet(sheet);
                 renderer.set_ui_art(&gpu.device, &gpu.queue, &art);
                 log(&format!("LOADING art and fonts decoded in {:.1} ms, mips built and uploaded in {:.1} ms", decoded - t, now_ms() - decoded));
-                // The test player, the bench and the room viewer leave the player's own profile alone.
-                let testing = self.cfg.autoplay.is_some() || self.cfg.bench_pairs.is_some() || self.rooms.is_viewer();
+                // The test player, the bench, the galleries and the room viewer leave the player's own profile alone.
+                let testing = self.cfg.autoplay.is_some() || self.cfg.bench_pairs.is_some() || self.rooms.is_viewer() || self.cfg.marks || bytes.len() > 4;
                 let keeper = if testing { Keeper::in_memory() } else { Keeper::open(self.cfg.save_dir.as_deref()) };
                 let language = Some(self.cfg.language.clone()).filter(|id| !id.is_empty()).or_else(|| keeper.language());
                 let seed = self.cfg.seed.or(testing.then_some(1.0));
                 let mut shell = Shell::new(fonts, keeper, seed);
                 shell.set_language(language.as_deref().unwrap_or("en"));
                 // The bench and the room viewer open on a run, not on the menu.
-                if self.cfg.bench_pairs.is_some() || self.rooms.is_viewer() {
+                if let Some(file) = bytes.get(4) {
+                    match gallery::hall_step(file, self.cfg.hall_step) {
+                        Ok(run) => shell.play(Game::new(run)),
+                        Err(e) => return self.fail(format!("hall room: {e}")),
+                    }
+                } else if self.cfg.marks {
+                    match new_run(seed.unwrap_or(1.0)) {
+                        Ok(run) => shell.play(gallery::gallery(run)),
+                        Err(e) => return self.fail(format!("md-core refused the run: {e}")),
+                    }
+                } else if self.cfg.bench_pairs.is_some() || self.rooms.is_viewer() {
                     match new_run(seed.unwrap_or(1.0)) {
                         Ok(run) => shell.play(Game::new(match self.cfg.bench_pairs {
                             Some(pairs) => with_bench_board(run, pairs),
@@ -303,11 +319,19 @@ impl App {
         let scale = self.scale(w);
         if let Some(shell) = self.shell.as_mut() {
             let held = self.autoplay.as_mut().is_some_and(|auto| auto.update(shell, dt));
-            shell.update(dt, held);
+            if let Some(game) = shell.game.as_mut() {
+                game.mark_seen(self.cfg.mark_seen || self.cfg.marks);
+            }
+            shell.update(dt, held || self.cfg.marks || self.cfg.hall.is_some());
             rules_ms = now_ms() - t0;
             shell.draw(&mut self.ui, w, h, scale, cfg!(not(target_arch = "wasm32")));
             match &shell.game {
-                Some(game) => game.card_instances(&mut self.cards),
+                Some(game) => {
+                    game.card_instances(&mut self.cards);
+                    if self.cfg.marks {
+                        gallery::draw_names(game, &mut self.ui);
+                    }
+                }
                 None => self.cards.clear(),
             }
             measuring = self.cfg.bench_pairs.is_some() && now - self.play_started > BENCH_WARM_MS && !self.bench_reported;
@@ -399,6 +423,12 @@ impl App {
     }
 
     fn check_done(&mut self, now: f64) {
+        // The gallery and a hall room are one picture, taken once the cards are dealt.
+        if self.done_at.is_none() && self.shell.is_some() && (self.cfg.marks || self.cfg.hall.is_some()) && now - self.play_started > 2500.0 {
+            log(&format!("SHOT {}", self.cfg.hall.as_deref().unwrap_or("marks")));
+            log("TOUR DONE one picture");
+            self.done_at = Some(now);
+        }
         if self.done_at.is_none() {
             if let (Some(auto), Some(shell)) = (self.autoplay.as_ref(), self.shell.as_ref()) {
                 if let Some(game) = shell.game.as_ref().filter(|_| auto.done) {
