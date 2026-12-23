@@ -36,18 +36,27 @@ use std::sync::{Arc, Mutex, OnceLock};
 /// Chrome works through a graph in blocks of this many frames.
 const BLOCK: usize = 128;
 
-/// The first frame of a voice that starts at `time` (and the frame after the last of one that stops then): the next
-/// whole frame, or the one just passed if `time` is less than a few ten-thousandths of a frame past it.
-pub fn frame_at(time: f64, rate: f64) -> usize {
+/// The first frame of a tone that starts at `time` (and the frame after the last of one that stops then): strictly
+/// the next whole frame, so a start a rounding error past a frame waits for the one after.
+pub fn tone_frame(time: f64, rate: f64) -> usize {
+    (time * rate).ceil().max(0.0) as usize
+}
+
+/// The same for a voice that plays a buffer, which Chrome lets start on the frame just passed if `time` is less than
+/// a few ten-thousandths of a frame past it.
+pub fn buffer_frame(time: f64, rate: f64) -> usize {
     let frame = time * rate;
     (if frame - frame.floor() < 1.0 / 4096.0 { frame.floor() } else { frame.ceil() }).max(0.0) as usize
 }
 
-/// The frame a parameter's event at `time` takes hold on. Unlike a voice's start this is strict: an event a rounding
-/// error past a whole frame waits for the next one. A noise burst then sounds its first sample before its envelope
-/// begins, in Chrome and so here.
+/// The frame a parameter's event at `time` takes hold on: strictly the next, except that a block takes up every event
+/// not after its own start. A burst of noise can so start a frame before its envelope does, in Chrome and here.
 fn event_frame(time: f64, rate: f64) -> usize {
-    (time * rate).ceil().max(0.0) as usize
+    let next = tone_frame(time, rate);
+    match next.checked_sub(1) {
+        Some(before) if before % BLOCK == 0 && time <= before as f64 / rate => before,
+        _ => next,
+    }
 }
 
 // ---------------------------------------------------------------------------------------------------- AudioParam
@@ -90,6 +99,24 @@ impl Param {
 
     pub fn exponential(self, value: f64, time: f64) -> Self {
         self.push(value, time, Ramp::Exponential)
+    }
+
+    /// `cancelScheduledValues`: drops every event from `time` on.
+    pub fn cancel(mut self, time: f64) -> Self {
+        self.events.retain(|e| e.0 < time);
+        self
+    }
+
+    /// The events in order, by their Web Audio names: (`set`, `linear` or `exponential`, value, time).
+    pub fn events(&self) -> impl Iterator<Item = (&'static str, f64, f64)> + '_ {
+        self.events.iter().map(|&(time, value, ramp)| {
+            let name = match ramp {
+                Ramp::Step => "set",
+                Ramp::Linear => "linear",
+                Ramp::Exponential => "exponential",
+            };
+            (name, value, time)
+        })
     }
 
     /// The value at `time`.
@@ -287,12 +314,12 @@ pub enum Pitch<'a> {
     Modulated(f64, &'a [f32]),
 }
 
-/// An oscillator from `start` to `stop`: its samples from frame `frame_at(start)` on.
+/// An oscillator from `start` to `stop`: its samples from frame `tone_frame(start)` on.
 pub fn oscillator(wave: Wave, pitch: &Pitch, detune_cents: f64, start: f64, stop: f64, rate: u32) -> Vec<f32> {
     let sample_rate = f64::from(rate);
     let nyquist = sample_rate / 2.0;
-    let first = frame_at(start, sample_rate);
-    let length = frame_at(stop, sample_rate).saturating_sub(first);
+    let first = tone_frame(start, sample_rate);
+    let length = tone_frame(stop, sample_rate).saturating_sub(first);
     let tables = WaveTables::get(wave, rate);
     let size = tables.size as f64;
     let detune = 2f64.powf(detune_cents / 1200.0);
@@ -347,11 +374,11 @@ pub fn oscillator(wave: Wave, pitch: &Pitch, detune_cents: f64, start: f64, stop
 /// interpolated, which takes a little off the top of a noise.
 pub fn buffer_burst(buffer: &[f32], at: f64, offset: f64, duration: f64, rate: u32) -> Vec<f32> {
     let rate = f64::from(rate);
-    let first = frame_at(at, rate);
+    let first = buffer_frame(at, rate);
     let late = (first as f64 - at * rate).max(0.0);
     let from = (offset * rate).round() as usize;
     let read = |i: usize| buffer.get(i).copied().map_or(0.0, f64::from);
-    (0..frame_at(at + duration, rate) - first).map(|i| (read(from + i) * (1.0 - late) + read(from + i + 1) * late) as f32).collect()
+    (0..buffer_frame(at + duration, rate) - first).map(|i| (read(from + i) * (1.0 - late) + read(from + i + 1) * late) as f32).collect()
 }
 
 // ----------------------------------------------------------------------------------------------- BiquadFilterNode

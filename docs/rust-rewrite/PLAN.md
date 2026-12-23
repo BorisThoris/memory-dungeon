@@ -204,9 +204,20 @@ rust/
   exact. Measured on two days' pieces and 13 single voices: residual -67 dB or lower (whole pieces -79 dB or lower), loudness
   within 0.0005 LU, bands within 0.002 dB, every onset found. Two red checks (a filter's Q read wrongly, the
   room's feedback off by 1e-7) fail their tests, and a render late by the compressor's 6 ms or 3% too loud is caught.
-- Still to do: the cue logic (`gameSfx.ts`, `uiSfx.ts`, `realmSfx`, combo voicing), the adaptive layer
-  (`resolveAdaptiveMusicState`), the sfx volume settings wiring, the web backend's start-up measurement, and a run of
-  the `device` feature on real hardware (Windows, the tablet).
+- `cues/` (2026-12-23) is the sound effects. `Sfx` (`game_sfx.rs`, `ui_sfx.rs`, `combo_voicing.rs`, `musical_scale.rs`)
+  decides what a moment plays on a clock it is told: which recording or tone, pitch, gain, the voice it takes the place
+  of, what is queued. `render.rs` makes a voice sound; `realm_bed.rs` is the realm's noise bed, off as in the TS.
+- **Proof of the effects.** *Identical:* the decisions. 12,000 calls of 23 kinds (real soak turns, turns made at random,
+  every recording in memory, none, and half) are recorded on a stand-in AudioContext, and `Sfx` starts and cuts the same
+  27,000 voices with every ramp's value and time the same double; so does the bed over 2,000 calls. The one number held to
+  1e-12 instead is the gain a stolen realm voice fades from. *Compared:* the sound, with the music's tolerances: 144
+  renders of single cues and 5 beds, residual -59 dB or lower (most synthesised ones under -90 dB), level within 0.004 dB.
+- **Two differences from Chrome, on purpose.** Its decoder keeps the padding at a Vorbis file's end, so 37 of the 58
+  recordings are up to 20 ms longer there and fade that much later; played at the files' own lengths the cues stay within
+  0.03 dB in level and 0.13 dB in any band, but the residual of one fade (the burnout's) is only -31 dB. And a realm voice stolen before Chrome has rendered any of it reports a gain of 1, so it fades from full
+  level: a 15 ms pop when more than 16 start at one moment. Here it fades from the level it has.
+- Still to do: the adaptive layer (`resolveAdaptiveMusicState`), the effects in the mixer with their volume, the web
+  backend's start-up measurement, and a run of the `device` feature on real hardware (Windows, the tablet).
 
 ### 2.6 Saves
 

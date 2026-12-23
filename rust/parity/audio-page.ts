@@ -6,10 +6,11 @@
 import { composeDailyPiece } from '../../src/shared/daily-music-composer';
 import { DAILY_MUSIC_SAMPLE_RATE, foldLoop, levelLoop, loopReverb } from '../../src/renderer/audio/dailyMusicFinish';
 import { dailyPieceSeconds, renderDailyPiece } from '../../src/renderer/audio/dailyMusicRender';
+import { recordBed, recordCues, renderCues } from './audio-cues-page';
 import type { RealmId } from '../../src/shared/contracts';
 
 /** Sends one file to the driver, which writes it into the corpus folder. */
-export const save = async (name: string, body: BodyInit): Promise<void> => {
+const save = async (name: string, body: BodyInit): Promise<void> => {
     const answer = await fetch(`/save/${name}`, { method: 'POST', body });
     if (!answer.ok) throw new Error(`could not save ${name}: ${answer.status}`);
 };
@@ -252,4 +253,4 @@ const runProbes = async (): Promise<string[]> => {
     return Object.keys(probes);
 };
 
-Object.assign(window, { audioParity: { dailyPiece, runProbes } });
+Object.assign(window, { audioParity: { dailyPiece, runProbes, recordCues: (calls: number) => recordCues(save, calls), recordBed: () => recordBed(save), renderCues: () => renderCues(save) } });

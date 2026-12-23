@@ -3,14 +3,22 @@
 
 mod support;
 
-use md_audio::webaudio::{biquad, buffer_burst, frame_at, oscillator, pan_gains, Compressor, FilterKind, Param, Pitch, Wave};
+use md_audio::webaudio::{biquad, buffer_burst, buffer_frame, oscillator, pan_gains, tone_frame, Compressor, FilterKind, Param, Pitch, Wave};
 use support::{read_stereo, residual_db, NODE_RESIDUAL_DB};
 
 const RATE: u32 = 32_000;
 
 /// Adds a voice into a buffer at its start.
 fn mix(into: &mut [f32], voice: &[f32], start: f64) {
-    let first = frame_at(start, f64::from(RATE));
+    mix_from(into, voice, tone_frame(start, f64::from(RATE)));
+}
+
+/// The same for a voice that plays a buffer.
+fn mix_burst(into: &mut [f32], voice: &[f32], start: f64) {
+    mix_from(into, voice, buffer_frame(start, f64::from(RATE)));
+}
+
+fn mix_from(into: &mut [f32], voice: &[f32], first: usize) {
     for (slot, v) in into[first..].iter_mut().zip(voice) {
         *slot += v;
     }
@@ -56,7 +64,7 @@ fn ours() -> Vec<(String, Vec<f32>, Vec<f32>)> {
     let mut offsets = vec![0f32; 16_000];
     for at in [0.010_01, 0.100_02, 0.300_005] {
         let burst = buffer_burst(&(0..64_000).map(|i| (i + 1) as f32 / 65_536.0).collect::<Vec<_>>(), at, (at * 7.3) % 1.5, 0.05, RATE);
-        mix(&mut offsets, &burst, at);
+        mix_burst(&mut offsets, &burst, at);
     }
     mono("buffer-offset", offsets);
 
@@ -74,10 +82,10 @@ fn ours() -> Vec<(String, Vec<f32>, Vec<f32>)> {
         mix(&mut sweeps, &oscillator(Wave::Sine, &Pitch::Ramped(&fall), 0.0, at, at + 0.08, RATE), at);
         let mut modulator = oscillator(Wave::Sine, &Pitch::Fixed(880.0 * 3.5), 0.0, at, at + 0.08, RATE);
         let mut depth = vec![0f32; modulator.len()];
-        Param::new(1.0).set(880.0 * 2.2, at).exponential(880.0 * 2.2 * 0.05, at + 0.06).fill(&mut depth, frame_at(at, f64::from(RATE)), f64::from(RATE));
+        Param::new(1.0).set(880.0 * 2.2, at).exponential(880.0 * 2.2 * 0.05, at + 0.06).fill(&mut depth, tone_frame(at, f64::from(RATE)), f64::from(RATE));
         modulator.iter_mut().zip(&depth).for_each(|(m, d)| *m *= d);
         mix(&mut fms, &oscillator(Wave::Sine, &Pitch::Modulated(880.0, &modulator), 0.0, at, at + 0.08, RATE), at);
-        mix(&mut bursts, &buffer_burst(&noise, at, (at * 7.3) % 1.5, 0.05, RATE), at);
+        mix_burst(&mut bursts, &buffer_burst(&noise, at, (at * 7.3) % 1.5, 0.05, RATE), at);
     }
     mono("late-sweep", sweeps);
     mono("late-fm", fms);
@@ -92,9 +100,9 @@ fn ours() -> Vec<(String, Vec<f32>, Vec<f32>)> {
         mix(&mut oscs, &oscillator(Wave::Sawtooth, &Pitch::Fixed(330.0), 0.0, at, at + 0.05, RATE), at);
         let mut burst = buffer_burst(&count_up, at, 0.0, 0.05, RATE);
         let mut gain = vec![0f32; burst.len()];
-        Param::new(1.0).set(0.5, at).set(0.25, at + 0.01).fill(&mut gain, frame_at(at, f64::from(RATE)), f64::from(RATE));
+        Param::new(1.0).set(0.5, at).set(0.25, at + 0.01).fill(&mut gain, buffer_frame(at, f64::from(RATE)), f64::from(RATE));
         burst.iter_mut().zip(&gain).for_each(|(b, g)| *b *= g);
-        mix(&mut ramps, &burst, at);
+        mix_burst(&mut ramps, &burst, at);
     }
     mono("edge-osc", oscs);
     mono("edge-noise", ramps);

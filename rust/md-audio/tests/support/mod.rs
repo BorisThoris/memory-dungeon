@@ -4,6 +4,8 @@
 //! that a wrong filter, a missing compressor delay or a missing voice fails; `daily_render.rs` checks that they do.
 #![allow(dead_code)]
 
+pub mod calls;
+
 use md_audio::webaudio::fft;
 use std::path::PathBuf;
 

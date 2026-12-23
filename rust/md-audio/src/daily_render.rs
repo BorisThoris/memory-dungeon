@@ -13,7 +13,7 @@ use md_core::jsmath;
 
 use crate::composer::{Note, Piece, Voice};
 use crate::finish::{finish_daily_loop, Take, DAILY_MUSIC_SAMPLE_RATE};
-use crate::webaudio::{biquad, buffer_burst, frame_at, oscillator, pan_gains, Compressor, FilterKind, Param, Pitch, Wave};
+use crate::webaudio::{biquad, buffer_burst, buffer_frame, oscillator, pan_gains, tone_frame, Compressor, FilterKind, Param, Pitch, Wave};
 
 const RATE: u32 = DAILY_MUSIC_SAMPLE_RATE;
 /// `TAIL_SECONDS`: rendered past the loop's end for the last releases.
@@ -105,16 +105,18 @@ struct Render {
 }
 
 impl Render {
-    /// Adds a signal that starts at `at`, under an envelope, into a bus.
+    /// Adds a tone that starts at `at`, under an envelope, into a bus.
     fn play(&mut self, bus: Bus, signal: &[f32], at: f64, gain: &Param) {
-        let rate = f64::from(RATE);
-        let first = frame_at(at, rate);
+        self.play_from(tone_frame(at, f64::from(RATE)), bus, signal, gain);
+    }
+
+    fn play_from(&mut self, first: usize, bus: Bus, signal: &[f32], gain: &Param) {
         let line = &mut self.lines[bus as usize];
         if line.is_empty() {
             line.resize(self.length, 0.0);
         }
         let mut level = vec![0f32; signal.len()];
-        gain.fill(&mut level, first, rate);
+        gain.fill(&mut level, first, f64::from(RATE));
         for ((slot, v), g) in line[first.min(self.length)..].iter_mut().zip(signal).zip(&level) {
             *slot += v * g;
         }
@@ -123,7 +125,7 @@ impl Render {
     /// `playNoise`: a burst of the kit's noise, from a different point of it for each start time.
     fn noise(&mut self, bus: Bus, at: f64, level: f64, decay: f64) {
         let burst = buffer_burst(&self.noise, at, (at * 7.3) % 1.5, decay + 0.05, RATE);
-        self.play(bus, &burst, at, &envelope(at, 0.002, level, 0.004, decay));
+        self.play_from(buffer_frame(at, f64::from(RATE)), bus, &burst, &envelope(at, 0.002, level, 0.004, decay));
     }
 
     /// `playLead`.
@@ -216,7 +218,7 @@ fn add_scaled(into: &mut [f32], signal: &[f32], gain: f32) {
 /// A signal that starts at `at`, under a gain.
 fn under(mut signal: Vec<f32>, gain: &Param, at: f64) -> Vec<f32> {
     let mut level = vec![0f32; signal.len()];
-    gain.fill(&mut level, frame_at(at, f64::from(RATE)), f64::from(RATE));
+    gain.fill(&mut level, tone_frame(at, f64::from(RATE)), f64::from(RATE));
     signal.iter_mut().zip(&level).for_each(|(v, g)| *v *= g);
     signal
 }

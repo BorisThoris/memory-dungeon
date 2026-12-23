@@ -1,11 +1,12 @@
 /**
- * Renders the TypeScript game's sound in headless Chrome into files, for md-audio's tests to compare against.
+ * Records the TypeScript game's sound in headless Chrome into files, for md-audio's tests to compare against: what
+ * each cue decides to play, and what the cues and the day's music sound like.
  *
  * It builds `audio-page.ts` with Vite (into `rust/target/audio/page`), serves it on a free local port, runs it in the
  * repo's Playwright Chromium and writes what the page posts back. The page uses `OfflineAudioContext` only and Chrome
  * starts muted: no audio device is opened.
  *
- * Usage: tsx rust/parity/render-audio.mts <outDir> [--parts=probes,daily] [--salts=<key|date>,<key|date>]
+ * Usage: tsx rust/parity/render-audio.mts <outDir> [--parts=probes,daily,decisions,cues] [--calls=4000] [--salts=<key|date>,<key|date>]
  */
 import { createServer } from 'node:http';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -20,7 +21,7 @@ const [outArg, ...flags] = process.argv.slice(2);
 if (!outArg) throw new Error('usage: render-audio.mts <outDir> [--parts=...] [--salts=...]');
 const out = path.resolve(outArg);
 const flag = (name: string, fallback: string): string => flags.find((f) => f.startsWith(`--${name}=`))?.slice(name.length + 3) ?? fallback;
-const parts = flag('parts', 'probes,daily').split(',');
+const parts = flag('parts', 'probes,daily,decisions,cues').split(',');
 /** Whose day: the first salt's six pieces and single voices, then the six pieces of each further one. */
 const salts = flag('salts', 'player-a|2026-10-18,3fa91c02b77de415|2027-01-01').split(',');
 
@@ -75,6 +76,9 @@ await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
 interface AudioParity {
     dailyPiece: (salt: string, realm: string, name: string, voices: readonly string[] | null) => Promise<void>;
     runProbes: () => Promise<string[]>;
+    recordCues: (calls: number) => Promise<Record<string, number>>;
+    recordBed: () => Promise<number>;
+    renderCues: () => Promise<number>;
 }
 
 const browser = await chromium.launch({ headless: true, args: ['--mute-audio'] });
@@ -85,6 +89,19 @@ try {
     await page.waitForFunction(() => 'audioParity' in window);
     // No worker: the finish then runs in the page, which is the TS's own fallback and the same code.
     await page.evaluate(() => Reflect.deleteProperty(window, 'Worker'));
+    if (parts.includes('decisions')) {
+        const calls = Number(flag('calls', '4000'));
+        const counts = await page.evaluate((calls) => (window as unknown as { audioParity: AudioParity }).audioParity.recordCues(calls), calls);
+        const beds = await page.evaluate(() => (window as unknown as { audioParity: AudioParity }).audioParity.recordBed());
+        console.log(`cue decisions: ${JSON.stringify(counts)}, ${beds} calls of the realm bed`);
+        // The game's modules remember which take comes next: what follows starts on a fresh page.
+        await page.reload();
+        await page.waitForFunction(() => 'audioParity' in window);
+        await page.evaluate(() => Reflect.deleteProperty(window, 'Worker'));
+    }
+    if (parts.includes('cues')) {
+        console.log(`cues: ${await page.evaluate(() => (window as unknown as { audioParity: AudioParity }).audioParity.renderCues())} renders`);
+    }
     if (parts.includes('probes')) {
         const names = await page.evaluate(() => (window as unknown as { audioParity: AudioParity }).audioParity.runProbes());
         console.log(`probes: ${names.length}`);

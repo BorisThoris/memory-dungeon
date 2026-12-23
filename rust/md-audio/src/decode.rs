@@ -28,3 +28,38 @@ pub fn decode_ogg(path: &Path) -> Result<StaticSoundData, String> {
     }
     Ok(StaticSoundData { sample_rate, frames: Arc::from(frames), settings: StaticSoundSettings::default(), slice: None })
 }
+
+/// A sound at another sample rate, through a windowed sinc: 32 samples around each point, a Blackman window, and the
+/// top tenth of the band left out, as Chrome's `decodeAudioData` does. Done once when a sound is loaded; the voices then
+/// read it as it is. A sound already at `rate` comes back untouched.
+pub fn resample(sound: StaticSoundData, rate: u32) -> StaticSoundData {
+    use std::f64::consts::PI;
+    const HALF: i64 = 16;
+    if sound.sample_rate == rate {
+        return sound;
+    }
+    let step = f64::from(sound.sample_rate) / f64::from(rate);
+    let cutoff = 0.9 * (1.0 / step).min(1.0);
+    let source = &sound.frames;
+    let weight = |distance: f64| {
+        let along = (distance / HALF as f64 + 1.0) / 2.0;
+        let window = 0.42 - 0.5 * (2.0 * PI * along).cos() + 0.08 * (4.0 * PI * along).cos();
+        let x = PI * cutoff * distance;
+        window * if x.abs() < 1e-12 { cutoff } else { x.sin() * cutoff / x }
+    };
+    let frames: Vec<Frame> = (0..(source.len() as f64 / step) as usize)
+        .map(|i| {
+            let at = i as f64 * step;
+            let (mut left, mut right) = (0f64, 0f64);
+            for k in (at.floor() as i64 - HALF + 1)..=(at.floor() as i64 + HALF) {
+                if let Some(frame) = usize::try_from(k).ok().and_then(|k| source.get(k)) {
+                    let w = weight(at - k as f64);
+                    left += f64::from(frame.left) * w;
+                    right += f64::from(frame.right) * w;
+                }
+            }
+            Frame { left: left as f32, right: right as f32 }
+        })
+        .collect();
+    StaticSoundData { sample_rate: rate, frames: Arc::from(frames), ..sound }
+}
