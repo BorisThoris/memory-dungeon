@@ -549,12 +549,28 @@ impl Game {
         self.command("phase.memorize_complete", json!({ "skipMomentum": momentum }));
     }
 
+    /// Goes on from a cleared floor: down, or to the end of the game where a table's last floor or a felled Warden is it.
     pub fn descend(&mut self) -> bool {
         if let Some(ended) = md_core::pass_and_play_rules::end_after_final_floor(&self.run) {
             self.replace(ended, "table.finished", Vec::new());
             return true;
         }
+        if let Some(won) = md_core::warden_rules::end_run_after_warden_clear(&self.run) {
+            self.replace(won, "warden.win", Vec::new());
+            return true;
+        }
         self.command("floor.advance", json!({}))
+    }
+
+    /// The Warden felled, the run goes on into Endless.
+    pub fn descend_into_endless(&mut self) -> bool {
+        let endless = md_core::warden_rules::descend_into_endless(&self.run);
+        let cleared = std::mem::replace(&mut self.run, endless);
+        let went = self.command("floor.advance", json!({}));
+        if !went {
+            self.run = cleared;
+        }
+        went
     }
 
     /// A card pressed, as the game reads it now: a Flurry grab, an armed tool's target, or a flip.

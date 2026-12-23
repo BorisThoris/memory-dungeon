@@ -100,6 +100,11 @@ impl Autoplay {
                     self.button(shell, |p| *p == Press::Descend);
                 }
             }
+            Sheet::Warden => {
+                if self.mode == Mode::Tour && !self.shot("07-warden") {
+                    self.button(shell, |p| *p == Press::Descend);
+                }
+            }
             Sheet::Store => {
                 if self.mode == Mode::Bench || self.shot("08-store") {
                     return false;

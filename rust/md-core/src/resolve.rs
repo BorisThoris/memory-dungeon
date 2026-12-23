@@ -145,12 +145,6 @@ pub(crate) fn check_supported(run: &RunState, _board: &Board) -> Result<(), Stri
     if let Some(id) = run.relics.iter().find(|id| !PORTED_RELICS.contains(&id.as_str()) && !MISS_INERT_POOL_RELICS.contains(&id.as_str())) {
         return unsupported(&format!("relic.{id}"));
     }
-    if run.has_relic("glass_crown") && run.run_rules_version < 110.0 {
-        return unsupported("relic.glass_crown.before_rework");
-    }
-    if run.get("fusions").is_some_and(|v| v.as_array().is_some_and(|a| !a.is_empty())) {
-        return unsupported("relic.fusions");
-    }
     for id in ["mend_thread", "kinship_knot"] {
         if run.get("relicPoolFloorState").and_then(|s| s.get(id)).and_then(|s| s.get("armed")) == Some(&Value::Bool(true)) {
             return unsupported(&format!("relic_pool.{id}"));

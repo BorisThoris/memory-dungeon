@@ -5,7 +5,8 @@
 #   3. the soak on both cores live, a few seeds (soak-dual.ts),
 #   4. the command reducer on both cores: the test hall and a few soak runs (commands-dual.ts), and its red check,
 #   5. what a run writes into the profile (progress-dual.mts), and its red check.
-#   6. every kind of run the game starts (start-dual.mts), and its red check.
+#   6. every kind of run the game starts (start-dual.mts), and its red check,
+#   7. the Warden's win and Endless, the rows-only shuffle and the retired fusions (run-end-dual.mts), and its red check.
 # Options: --no-record (reuse the corpus). Env: JOBS (cargo -j, default 2), LIVE_SEEDS (default 1-1), LIVE_FLOORS (8).
 # md-platform (save-run.sh) and md-audio (audio.sh) have their own.
 set -euo pipefail
@@ -32,5 +33,7 @@ node -p "const r=require('./target/progress-dual.json'); r.matched+' steps and '
 nice $TSX parity/progress-dual.mts --seeds=1-1 --floors=2 --players=careful --red > target/progress-red.json
 nice $TSX parity/start-dual.mts > target/start-dual.json
 nice $TSX parity/start-dual.mts --seeds=1-1 --red > target/start-red.json
+nice $TSX parity/run-end-dual.mts --seeds=1-2 > target/run-end-dual.json
+nice $TSX parity/run-end-dual.mts --seeds=1-1 --floors=2 --red > target/run-end-red.json
 node -p "const r=require('./target/progress-red.json'); 'red check: one number changed -> '+r.differed+' steps differ'"
 echo "gate: green"

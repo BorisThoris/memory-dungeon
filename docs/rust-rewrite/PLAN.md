@@ -596,6 +596,10 @@ screens): the setup sheet's run, a shared table, a pasted key, today's descent, 
 challenges, and Play again from each, equal to the TypeScript start plan's (`rust/parity/start-dual.mts`). The screens that
 ask for them are not built, and the test pace is still refused.
 
+**How a run ends (2026-12-23):** the Warden felled opens a sheet: take the win, which ends the run, or go on into
+Endless. `rust/parity/run-end-dual.mts` compares both, the rows-only shuffle, and the Glass Crown and the fusions under
+the rules that had them. The store does not sell fusions yet, so only a run that already holds one meets them.
+
 From 2026-12-23 the owner's order is: write the rest first, then one long testing and fixing pass at the end.
 Desktop comes first: mobile is dropped for now (phone and touch code only has to keep compiling). The look may become
 2.5D where that helps.
