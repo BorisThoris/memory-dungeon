@@ -228,7 +228,7 @@ fn match_rule_floors_for(run_seed: f64, rules: f64, level: f64) -> Vec<f64> {
     picked
 }
 
-/// `matchRuleFor(runSeed, rulesVersion, level, floorTag, descentLength)` (rules 97+ pools).
+/// `matchRuleFor(runSeed, rulesVersion, level, floorTag, descentLength)`.
 fn match_rule_for(run_seed: f64, rules: f64, level: f64, floor_tag: Option<&str>, descent_length: f64) -> Result<Option<&'static str>, String> {
     if rules < MATCH_RULES_FROM || level > descent_length || floor_tag == Some("boss") || floor_tag == Some("breather") {
         return Ok(None);
@@ -236,12 +236,14 @@ fn match_rule_for(run_seed: f64, rules: f64, level: f64, floor_tag: Option<&str>
     if !match_rule_floors_for(run_seed, rules, level).contains(&level) {
         return Ok(None);
     }
-    if rules < 97.0 {
-        return unsupported("match_rule.old_pool");
-    }
-    let act = descent_act_for_level(level, rules);
-    let pool: &[&'static str] =
-        if act.id != "gate" { &["opposites", "element_pairs", "triples", "sequences"] } else { &["opposites", "element_pairs", "triples"] };
+    // `matchRulesFor`: a rule joined at each of rules 95, 96 and 97, the last past the Gate only.
+    let known = match rules {
+        r if r >= 97.0 && descent_act_for_level(level, rules).id != "gate" => 4,
+        r if r >= 96.0 => 3,
+        r if r >= 95.0 => 2,
+        _ => 1,
+    };
+    let pool = &["opposites", "element_pairs", "triples", "sequences"][..known];
     let mut rng = mulberry(hash_string_to_seed(&format!("matchRule:{}:{}", num_to_string(run_seed), num_to_string(level))));
     Ok(Some(pool[pick_rng_index(&mut rng, pool.len())]))
 }
@@ -256,16 +258,9 @@ pub fn advance_to_next_level(run: &RunState) -> Result<RunState, String> {
     if run.get("descentPace").and_then(Value::as_str) == Some("fast") {
         return unsupported("descent.fast_pace");
     }
-    // The relics a descend reads: the bank's cap (Deep Pockets, the Miser's Purse; the Glass Crown only before
-    // rules 110), the study (Long Look before rules 110), the Gambler's Purse's held lives and the pool's
-    // floor-start hook, which only the Spyglass has (`relic-pool-board.ts`).
-    // Before rules 110 the Glass Crown takes a life off the bank's cap (`snowballBankCapDelta`), which the cap here does not.
-    if rules < 110.0 && run.has_relic("glass_crown") {
-        return unsupported("relic.glass_crown.before_rework");
-    }
-    if run.has_relic("spyglass") {
-        return unsupported("relic_pool.on_floor_start.spyglass");
-    }
+    // The relics a descend reads: the bank's cap (Deep Pockets, the Miser's Purse; the Glass Crown before rules 110), the
+    // study (Long Look before rules 110) and the Gambler's Purse's held lives. The pool's one floor-start hook is the
+    // Spyglass's, which never fires: it is held back from `BOARD_POOL_READY` (`relic-pool-board.ts`).
     // Before rules 100 the camp buys for the player on a stop floor (`automaticCampReward`, from rules 61): the next
     // floor's run carries the purchase; the board is built from the run as it was.
     let camp_run = crate::automatic_camp_rules::automatic_camp_reward(run)?;

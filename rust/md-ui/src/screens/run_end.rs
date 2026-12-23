@@ -1,7 +1,7 @@
 //! What a run came to, read off its last state: how it ended and what would have helped (`run-death-cause.ts`), how far
 //! into the Descent it got (`descent-run-summary.ts`), and what was new against the save it began with.
 
-use crate::data::run_end_text::{ACTS, DREAD_TIERS, MUTATORS, PLACES, RELIC_ACTS_ON, VERDICTS, WARDEN_FLOOR};
+use crate::data::run_end_text::{ACTS, DREAD_TIERS, MUTATORS, PLACES, RELIC_ACTS_ON, VERDICTS};
 use crate::Tr;
 use md_core::common::stat;
 use md_core::state::{nni_value, string_array, RunState};
@@ -9,6 +9,8 @@ use md_core::store_offer_rules::{relic_title, store_offer};
 use md_platform::SaveData;
 use serde_json::Value;
 
+/// The deepest Depth (`MAX_DEPTH`).
+const MAX_DEPTH: f64 = 20.0;
 /// Pairs a Hold must free at once to fell the Warden behind its harder doors (`WARDEN_FELL_PAIRS`).
 const WARDEN_FELL_PAIRS: u32 = 12;
 const RELIC_SLOTS: usize = 4;
@@ -82,15 +84,26 @@ fn text(run: &RunState, key: &str) -> Option<String> {
     run.get(key).and_then(Value::as_str).map(str::to_string)
 }
 
+fn is_set(run: &RunState, key: &str) -> bool {
+    run.get(key).is_some_and(md_core::state::js_truthy)
+}
+
+/// Ended by the charge for a turn past the Warden's par.
+fn past_warden_par(run: &RunState) -> bool {
+    let board = run.board.as_ref();
+    board.is_some_and(|b| b.str("floorArchetypeId") == Some("warden_hall")) && run.nni("turnsThisFloor") > md_core::floor_par::par_turns_for_board(board)
+}
+
 fn why(tr: &Tr, run: &RunState, reason: &str, floor: u32) -> String {
     let at = floor.to_string();
     let board = run.board.as_ref();
     let charged = stat(run, "tries") as u32;
     match reason {
+        // A shared table's end is no one player's: the plain line.
+        "miss_budget" if md_core::pass_and_play_rules::is_shared_table(run) => tr.f("You ran out of misses on floor {0}.", &[&at]),
         "miss_budget" => {
-            let turns = count(run, "turnsThisFloor");
-            let par = md_core::floor_par::par_turns_for_board(board);
-            if board.is_some_and(|b| b.str("floorArchetypeId") == Some("warden_hall")) && f64::from(turns) > par {
+            if past_warden_par(run) {
+                let (turns, par) = (count(run, "turnsThisFloor"), md_core::floor_par::par_turns_for_board(board));
                 let key = "The Warden's floor charges a miss for every turn past its par of {0}, and the run ended on turn {1} of floor {2}.";
                 return tr.f(key, &[&par.to_string(), &turns.to_string(), &at]);
             }
@@ -112,14 +125,28 @@ fn why(tr: &Tr, run: &RunState, reason: &str, floor: u32) -> String {
             tr.f("Floor {0} owed {1} score in rent and paid {2}.", &[&at, &tr.number(rent), &tr.number(paid)])
         }
         "warden_cleared" => tr.f("You cleared the Warden's hall on floor {0}. The Descent is won.", &[&at]),
-        "contract" => tr.f("The contract's mismatch limit ended the run on floor {0}.", &[&at]),
+        "pass_and_play_final_floor" => tr.f("The table played its last floor, floor {0}.", &[&at]),
+        "contract" => match run.get("activeContract").and_then(|c| c.get("maxMismatches")).filter(|limit| !limit.is_null()) {
+            Some(limit) => {
+                let allowed = misses(tr, nni_value(Some(limit)) as u32);
+                tr.f("The contract allowed {0} a floor, and floor {1} reached {2}.", &[&allowed, &at, &charged.to_string()])
+            }
+            None => tr.f("The contract's mismatch limit ended the run on floor {0}.", &[&at]),
+        },
+        "slain" => tr.f("The monsters of floor {0} brought you down.", &[&at]),
         "turn_ceiling" => tr.f("Your turns ran out on floor {0}.", &[&at]),
         _ => tr.f("You stopped on floor {0}.", &[&at]),
     }
 }
 
 /// What the run still held that costs no miss, or else what its last stop had on the shelf and a free slot for.
-fn helped(tr: &Tr, run: &RunState) -> Option<String> {
+fn helped(tr: &Tr, run: &RunState, reason: &str) -> Option<String> {
+    let answers: &[&str] = match reason {
+        "contract" => &["knowledge"],
+        "miss_budget" if past_warden_par(run) => &["lives", "knowledge"],
+        "miss_budget" => &["lives", "mistakes", "knowledge"],
+        _ => return None,
+    };
     let (peeks, bombs) = (count(run, "peekCharges"), count(run, "bombCharges"));
     if peeks > 0 && bombs > 0 {
         let held = [tr.plural(peeks.into(), "{0} peek", "{0} peeks"), tr.plural(bombs.into(), "{0} bomb", "{0} bombs")];
@@ -149,6 +176,9 @@ fn helped(tr: &Tr, run: &RunState) -> Option<String> {
         ("mistakes", tr.t("it softens what a miss costs")),
         ("knowledge", tr.t("it shows you more of the board")),
     ] {
+        if !answers.contains(&wanted) {
+            continue;
+        }
         let found = shelf.iter().find(|id| !run.has_relic(id) && RELIC_ACTS_ON.iter().any(|(relic, acts)| relic == id && *acts == wanted));
         let Some(row) = found.and_then(|id| rows.iter().find(|row| row.id == *id)) else { continue };
         let gold = md_core::common::run_gold(run);
@@ -162,6 +192,27 @@ fn helped(tr: &Tr, run: &RunState) -> Option<String> {
     None
 }
 
+/// Whether a challenge was completed, and whether a day's or a week's run counted (`CHALLENGE_COPY`, `trialCopyFor`).
+fn asked(tr: &Tr, run: &RunState, felled: bool) -> Option<String> {
+    if let Some(trial) = run.get("dailySeed").filter(|trial| !trial.is_null()) {
+        let week = trial.get("dateKey").and_then(Value::as_str).is_some_and(|key| key.contains('W'));
+        let counted = trial.get("counted") == Some(&Value::Bool(true));
+        return Some(match (week, counted) {
+            (false, true) => format!("{} {}", tr.t("This was the day's counted descent."), tr.t("Kept in this profile.")),
+            (true, true) => format!("{} {}", tr.t("This was the week's counted descent."), tr.t("Kept in this profile.")),
+            (false, false) => tr.t("Not counted for the day: today's descent was already played.").into(),
+            (true, false) => tr.t("Not counted for the week: this week's trial was already played.").into(),
+        });
+    }
+    let id = text(run, "challengeId")?;
+    let name = tr.t(md_platform::run_start::AUTHORED_CHALLENGES.iter().find(|challenge| challenge.id == id)?.name);
+    Some(if felled && !is_set(run, "practiceMode") {
+        tr.f("Challenge completed: {0}.", &[name])
+    } else {
+        tr.f("Challenge: {0}. Fell the Warden to complete it.", &[name])
+    })
+}
+
 impl RunEnd {
     /// `start` is the save as the run began, which its records are measured against.
     pub fn read(tr: &Tr, run: &RunState, start: &SaveData) -> RunEnd {
@@ -171,21 +222,27 @@ impl RunEnd {
         let score = stat(run, "totalScore");
         let counted = run.get("achievementsEnabled") == Some(&Value::Bool(true));
         let won = reason == "warden_cleared";
+        let table = md_core::pass_and_play_rules::is_shared_table(run);
         let felled = won || run.get("endless") == Some(&Value::Bool(true)) || text(run, "wardenOutcome").as_deref() == Some("cleared");
 
         let (act, boss, boss_floor) = place(floor);
-        let mut here = tr.f("Floor {0} · {1}{2}", &[&floor.to_string(), tr.t(ACTS[act].1), ""]);
+        let depth = run.nni("depth").min(MAX_DEPTH);
+        let depth_words = if depth > 0.0 { tr.f(" · Depth {0}", &[&depth.to_string()]) } else { String::new() };
+        let mut here = tr.f("Floor {0} · {1}{2}", &[&floor.to_string(), tr.t(ACTS[act].1), &depth_words]);
         if !won {
             here = match boss_floor - floor {
                 0 => tr.f("{0} · fell at {1}", &[&here, tr.t(boss)]),
                 short => tr.f("{0} · {1} from {2}", &[&here, &tr.plural(short.into(), "{0} floor", "{0} floors"), tr.t(boss)]),
             };
         }
-        let mut lines = vec![here];
+        let mut lines: Vec<String> = asked(tr, run, felled).into_iter().collect();
+        if !table {
+            lines.push(here);
+        }
 
         let dread = md_core::dread_rules::dread_at(level, run.nni("dreadRagingFloors"), run.nni("dreadWildFloors"));
         let tier = dread_tier(dread).0;
-        if let Some(before) = &start.player_stats.descent {
+        if let Some(before) = start.player_stats.descent.as_ref().filter(|_| !table) {
             // Its place in the list, or before the first.
             let known = |id: &Option<String>, all: Vec<&str>| id.as_deref().and_then(|id| all.iter().position(|known| *known == id)).map_or(-1, |at| at as i32);
             let mut firsts = Vec::new();
@@ -201,20 +258,23 @@ impl RunEnd {
             if before.deepest_floor.0 > 0.0 && f64::from(floor) > before.deepest_floor.0 {
                 firsts.push(tr.f("deepest yet, past floor {0}", &[&before.deepest_floor.0.to_string()]));
             }
-            // This build plays at Depth 0, whose Warden opens the first.
-            if felled && before.best_depth.0 < 1.0 {
-                firsts.push(tr.f("Depth {0} opened", &["1"]));
+            // `depthOpenedByWin`: a trial or a challenge opens one rung past the ladder, not its own Depth's next.
+            let trial = is_set(run, "dailySeed") || is_set(run, "challengeId");
+            let opened = (depth + 1.0).min(if trial { before.best_depth.0 + 1.0 } else { MAX_DEPTH });
+            if felled && depth < MAX_DEPTH && opened > before.best_depth.0 {
+                firsts.push(tr.f("Depth {0} opened", &[&opened.to_string()]));
             }
             if !firsts.is_empty() {
                 lines.push(tr.f("New this run: {0}.", &[&firsts.join(", ")]));
             }
         }
         let fell_pairs = WARDEN_FELL_PAIRS.to_string();
-        if won && run.get("wardenFelled").is_some_and(md_core::state::js_truthy) {
+        let warden_floor = md_core::descent_length_rules::descent_length_for(run.run_rules_version) as u32;
+        if won && is_set(run, "wardenFelled") {
             lines.push(tr.f("Felled by a Hold released at {0} pairs or more.", &[&fell_pairs]));
-        } else if reason == "miss_budget" && !felled && floor + 2 >= WARDEN_FLOOR {
+        } else if reason == "miss_budget" && !felled && floor + 2 >= warden_floor {
             let ask = tr.f("Behind the wild or raging door it falls only to a Hold released at {0} pairs.", &[&fell_pairs]);
-            lines.push(match WARDEN_FLOOR.saturating_sub(floor) {
+            lines.push(match warden_floor.saturating_sub(floor) {
                 0 => tr.f("The Warden stood. {0}", &[&ask]),
                 short => tr.f("{0} short of the Warden. {1}", &[&tr.plural(short.into(), "{0} floor", "{0} floors"), &ask]),
             });
@@ -222,7 +282,9 @@ impl RunEnd {
 
         let mut marks: Vec<String> =
             run.active_mutators.iter().filter_map(|id| MUTATORS.iter().find(|(known, _)| known == id)).map(|(_, name)| tr.t(name).to_string()).collect();
-        marks.push(tr.f("Dread: {0}{1}", &[&dread_name(tr, dread), ""]));
+        if !table {
+            marks.push(tr.f("Dread: {0}{1}", &[&dread_name(tr, dread), ""]));
+        }
         match count(run, "curiosClaimedThisRun") {
             0 => {}
             found => {
@@ -247,7 +309,7 @@ impl RunEnd {
         };
         RunEnd {
             cause: why(tr, run, &reason, floor),
-            help: (reason == "miss_budget").then(|| helped(tr, run)).flatten(),
+            help: (!table).then(|| helped(tr, run, &reason)).flatten(),
             reason,
             score,
             floor,
@@ -261,6 +323,8 @@ impl RunEnd {
             achievements_note: match (counted, run.get("powersUsedThisRun") == Some(&Value::Bool(true))) {
                 (true, true) => "Achievements counted for this run, except Perfect Clear and the no-powers record: a power was used.",
                 (true, false) => "Achievements counted for this run.",
+                (false, _) if table => "Achievements are off in a shared game.",
+                (false, _) if is_set(run, "practiceMode") => "Achievements are off in practice.",
                 (false, _) => "Achievements were off (debug tools used).",
             },
             earned: string_array(run.get("lastRunSummary").and_then(|last| last.get("unlockedAchievements"))),

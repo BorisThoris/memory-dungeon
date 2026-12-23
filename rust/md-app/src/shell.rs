@@ -26,6 +26,8 @@ pub enum Sheet {
     Settings,
     Pause,
     Clear,
+    /// The Warden felled: the win, or on into Endless.
+    Warden,
     Store,
     Results,
     Page(Page),
@@ -311,7 +313,8 @@ impl Shell {
         let Some(game) = self.game.as_ref().filter(|_| self.sheet == Sheet::None) else { return };
         if game.clear_seen() {
             let stop = md_core::run_store_rules::is_store_stop_floor(game.hud.floor as f64) && game.run.get("storeStock").is_some_and(|s| s.is_array());
-            self.open(if stop { Sheet::Store } else { Sheet::Clear });
+            let felled = md_core::warden_rules::awaits_warden_choice(&game.run);
+            self.open(if felled { Sheet::Warden } else if stop { Sheet::Store } else { Sheet::Clear });
         } else if game.status() == "gameOver" && !game.animating() {
             self.end_run();
         }
@@ -392,6 +395,7 @@ impl Shell {
         match (self.sheet, self.game.as_ref()) {
             (Sheet::Pause, Some(game)) => run::draw_pause(&mut ui, tr, &game.hud),
             (Sheet::Clear, Some(game)) => run::draw_clear(&mut ui, tr, &game.hud),
+            (Sheet::Warden, Some(_)) => run::draw_warden(&mut ui, tr),
             (Sheet::Results, Some(_)) => {
                 if let Some(end) = &self.end {
                     self.scroll_max = results::draw(&mut ui, tr, &results::Results { end, record: self.record, scroll: self.scroll });
@@ -492,6 +496,11 @@ impl Shell {
                 self.keeper.set_language(id);
             }
             Press::Descend => self.descend(),
+            Press::Endless => {
+                if self.game.as_mut().is_some_and(Game::descend_into_endless) {
+                    self.open(Sheet::None);
+                }
+            }
             Press::Nothing => {}
             Press::Buy(id) => self.buy(id),
             Press::Sell(id) => self.sell(id),

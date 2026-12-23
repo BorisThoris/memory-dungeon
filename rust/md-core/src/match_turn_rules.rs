@@ -115,7 +115,7 @@ pub fn resolve_turn_match_scoring_summary(
         + floored_delta(spotlight_delta)
         - nni(penalty))
         .max(0.0);
-    let relic_multiplier = crate::snowball_relic_rules::relic_score_multiplier(run)?;
+    let relic_multiplier = crate::snowball_relic_rules::relic_score_multiplier(run);
     let match_score = if relic_multiplier > 1.0 { (base * relic_multiplier).floor() } else { base };
     let total_score = stat("totalScore") + match_score;
     let current_level_score = stat("currentLevelScore") + match_score;

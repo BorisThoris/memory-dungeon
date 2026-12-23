@@ -1,4 +1,4 @@
-//! `miss-bank.ts`: the part a new floor needs (`carryMissBank`). The relics that move the cap are refused upstream.
+//! `miss-bank.ts`: the part a new floor needs (`carryMissBank`), and the cap.
 
 use serde_json::{json, Value};
 
@@ -37,11 +37,12 @@ pub fn miss_bank_floor_grant(run: &RunState) -> f64 {
     MISS_BANK_FLOOR_GRANT + (board_pairs(run) / MISS_BANK_GRANT_PAIRS).floor()
 }
 
-/// `missBankCap` from rules 110 (the Glass Crown no longer moves it), at Depth 0 (the caller checks).
+/// `missBankCap`.
 pub fn miss_bank_cap_plain(run: &RunState) -> f64 {
     MISS_BANK_CAP + (board_pairs(run) / MISS_BANK_CAP_PAIRS).floor() + crate::run_relic_rules::relic_rank(run, "deep_pockets")
         - if run.has_relic("misers_purse") { 1.0 } else { 0.0 }
         - if crate::common::depth_has(run, "bank_cap_down") { 1.0 } else { 0.0 }
+        + crate::snowball_relic_rules::snowball_bank_cap_delta(run)
 }
 
 fn grant_floor(grant: &Grant) -> f64 {
@@ -106,7 +107,7 @@ pub fn miss_bank_value(grants: &[Grant]) -> Value {
     Value::Array(grants.iter().map(|g| json!({ "floor": g.floor, "misses": g.misses })).collect())
 }
 
-/// `carryMissBank(run, nextLevel)` (cap without relics: see `miss_bank_cap_plain`).
+/// `carryMissBank(run, nextLevel)`.
 pub fn carry_miss_bank(run: &RunState, next_level: f64) -> Option<Vec<Grant>> {
     let bank = read_miss_bank(run)?;
     let cleared_floor = nni(run.board.as_ref().map_or(next_level - 1.0, |b| b.level)).max(1.0);

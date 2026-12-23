@@ -1,6 +1,5 @@
-//! `snowball-relic-rules.ts`: the parts a floor clear reads (interest, the Glass Crown's streak, awakenings) and the
-//! stop's fusion purchase (`applyFusion`). What a fusion does once held is not ported: a run holding one is refused
-//! by the turn and the floor clear.
+//! `snowball-relic-rules.ts`: the parts a floor clear reads (interest, the Glass Crown's streak, awakenings), what
+//! the relics that grow do to a match's score and to the miss bank, and the fusions (rules 102 to 110).
 
 use serde_json::{json, Map, Value};
 
@@ -10,6 +9,7 @@ use crate::state::{nni, nni_value, RunState};
 const SNOWBALL_RELICS_FROM: f64 = 100.0;
 const AWAKENING_FROM: f64 = 103.0;
 const RELICS_DECIDE_FROM: f64 = 109.0;
+const RELIC_REWORK_FROM: f64 = 110.0;
 const HEART_AWAKENS_AT: f64 = 24.0;
 const HALO_AWAKENS_AT: f64 = 30.0;
 const DIAL_AWAKENS_AT: f64 = 12.0;
@@ -17,6 +17,9 @@ const CROWN_AWAKENS_AT: f64 = 3.0;
 const COIN_AWAKENS_AT: f64 = 25.0;
 const INTEREST_PER: f64 = 5.0;
 const INTEREST_CAP: f64 = 5.0;
+const COMPOUND_INTEREST_PER: f64 = 4.0;
+const COMPOUND_INTEREST_CAP: f64 = 15.0;
+const GILDED_HEART_GOLD: f64 = 1.0;
 /// `RECAST_AT_109` (`relic-decide-rules.ts`).
 const RECAST_AT_109: [&str; 5] = ["cinder_heart", "tide_heart", "moss_heart", "bone_heart", "frenzy_dial"];
 
@@ -32,14 +35,32 @@ fn is_awake(run: &RunState, id: &str) -> bool {
     run.run_rules_version >= AWAKENING_FROM && crate::state::string_array(run.get("awakened")).iter().any(|a| a == id)
 }
 
-/// `interestFor`: the Interest Coin's own pay before rules 111; nothing once gold is scarce. Err on what it reads unported.
-pub fn interest_for(run: &RunState) -> Result<f64, String> {
+/// `hasFusion`.
+fn has_fusion(run: &RunState, id: &str) -> bool {
+    run.run_rules_version >= FUSIONS_FROM && crate::state::string_array(run.get("fusions")).iter().any(|f| f == id)
+}
+
+/// `snowballBankCapDelta`: before rules 110 the Glass Crown takes one off the miss bank's cap, unless the Storm Crown gives it back.
+pub fn snowball_bank_cap_delta(run: &RunState) -> f64 {
+    let taken = on_snowball(run) && run.run_rules_version < RELIC_REWORK_FROM && run.has_relic("glass_crown") && !has_fusion(run, "storm_crown");
+    if taken { -1.0 } else { 0.0 }
+}
+
+/// `heartGoldFor`: the Gilded Heart pays for a match of a held Heart's element.
+pub fn heart_gold_for(run: &RunState, suit: Option<&str>) -> f64 {
+    let held = HEART_SUIT.iter().any(|(id, of)| Some(*of) == suit && run.has_relic(id));
+    if held && has_fusion(run, "gilded_heart") && !fusion_retired(run.run_rules_version, "gilded_heart") { GILDED_HEART_GOLD } else { 0.0 }
+}
+
+/// `interestFor`: the Interest Coin's own pay before rules 111; nothing once gold is scarce.
+pub fn interest_for(run: &RunState) -> f64 {
     if !on_snowball(run) || !run.has_relic("interest_coin") || scarce_gold(run) {
-        return Ok(0.0);
+        return 0.0;
     }
-    // The Compound Coin is refused with the fusions; the Treasury Coin (awake) pays up to five more.
-    let cap = INTEREST_CAP + if is_awake(run, "interest_coin") { AWAKENED_INTEREST_BONUS } else { 0.0 };
-    Ok(cap.min((nni_value(run.get("gold")) / INTEREST_PER).floor()))
+    let (per, cap) = if has_fusion(run, "compound_coin") { (COMPOUND_INTEREST_PER, COMPOUND_INTEREST_CAP) } else { (INTEREST_PER, INTEREST_CAP) };
+    // The Treasury Coin (awake) pays up to five more.
+    let cap = cap + if is_awake(run, "interest_coin") { AWAKENED_INTEREST_BONUS } else { 0.0 };
+    cap.min((nni_value(run.get("gold")) / per).floor())
 }
 
 /// `clearInterestFor`.
@@ -47,9 +68,9 @@ pub fn clear_interest_for(run: &RunState, gold: f64, stop_floor: bool) -> f64 {
     if scarce_gold(run) && (stop_floor || run.has_relic("interest_coin")) { stop_interest_for(gold) } else { 0.0 }
 }
 
-/// `floorKeepsCrown` (without the Storm Crown, a fusion the floor clear refuses).
-pub fn floor_keeps_crown(tries: f64) -> bool {
-    tries == 0.0
+/// `floorKeepsCrown`: no try spent, or one with the Storm Crown.
+pub fn floor_keeps_crown(run: &RunState, tries: f64) -> bool {
+    tries == 0.0 || (tries <= 1.0 && has_fusion(run, "storm_crown"))
 }
 
 /// `nextCleanFloorStreak`: one more for a clean floor; after one that was not, nothing, or half for the Diamond Crown.
@@ -119,11 +140,11 @@ const BUILD_PAYS_FROM: u32 = 101;
 
 /// `buildPaidGold`: a clear's gold through every held relic's factor, rounded down, from rules 101 until rules 111
 /// (`scarce-gold-rules.ts`), where the build multiplies score only.
-pub fn build_paid_gold(run: &RunState, gold: f64) -> Result<f64, String> {
+pub fn build_paid_gold(run: &RunState, gold: f64) -> f64 {
     if run.run_rules_version >= BUILD_PAYS_FROM.into() && !scarce_gold(run) {
-        Ok((nni(gold) * relic_score_multiplier(run)?).floor())
+        (nni(gold) * relic_score_multiplier(run)).floor()
     } else {
-        Ok(gold)
+        gold
     }
 }
 
@@ -135,17 +156,14 @@ const DIAL_STEP: f64 = 0.05;
 const CROWN_STEP: f64 = 0.25;
 const HEART_SUIT: [(&str, &str); 4] = [("cinder_heart", "ember"), ("tide_heart", "tide"), ("moss_heart", "moss"), ("bone_heart", "bone")];
 
-/// `relicScoreMultiplier`, awakenings included. Fusions change these factors; the resolve refuses a run holding one
-/// (`check_supported`), and this refuses it again so the factor is never silently wrong.
-pub fn relic_score_multiplier(run: &RunState) -> Result<f64, String> {
+/// `relicScoreMultiplier`, awakenings and the Twin Hearts included.
+pub fn relic_score_multiplier(run: &RunState) -> f64 {
     if !on_snowball(run) {
-        return Ok(1.0);
-    }
-    let non_empty = |key: &str| run.get(key).and_then(Value::as_array).is_some_and(|a| !a.is_empty());
-    if non_empty("fusions") {
-        return Err("relic.snowball_fusion".into());
+        return 1.0;
     }
     let element = |suit: &str| nni_value(run.get("elementMatchesThisRun").and_then(|m| m.get(suit)));
+    // Twin Hearts: every held Heart counts the matches of every held Heart's element.
+    let twinned = has_fusion(run, "twin_hearts").then(|| HEART_SUIT.iter().filter(|(id, _)| run.has_relic(id)).map(|(_, suit)| element(suit)).sum::<f64>());
     let mut product = 1.0;
     let mut push = |factor: f64| {
         if factor > 1.0 {
@@ -154,7 +172,7 @@ pub fn relic_score_multiplier(run: &RunState) -> Result<f64, String> {
     };
     for (id, suit) in HEART_SUIT {
         if run.has_relic(id) && !is_recast_relic(run, id) {
-            push(1.0 + HEART_STEP * awake_times(run, id) * element(suit));
+            push(1.0 + HEART_STEP * awake_times(run, id) * twinned.unwrap_or_else(|| element(suit)));
         }
     }
     if run.has_relic("minted_halo") {
@@ -167,7 +185,7 @@ pub fn relic_score_multiplier(run: &RunState) -> Result<f64, String> {
     if run.has_relic("glass_crown") {
         push(1.0 + CROWN_STEP * run.nni("cleanFloorStreak"));
     }
-    Ok(product)
+    product
 }
 
 /// `countElementMatch`: the run's `elementMatchesThisRun`, or `None` when it is left as it was.

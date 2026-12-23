@@ -121,6 +121,8 @@ pub enum Press {
     /// The next floor's realm, by its door.
     Door(usize),
     Descend,
+    /// Past the felled Warden, instead of taking the win (`Descend`).
+    Endless,
     /// A sheet's own ground: takes the press so nothing under it does.
     Nothing,
 }

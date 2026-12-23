@@ -6,7 +6,7 @@
 //! run's board (`finalizeLevel(lockedRun, completionBoard)` in `board-turn-transition.ts`, and the turn wrappers'
 //! `finalizeLevel(survived, survived.board)`). `Err(feature)` names what it reads that md-core does not play:
 //! the Spiral (`floor.spiral_hall`), Sleepers (`sleepers`), the Warden's re-deal (`floor.warden_redeal`), Depth,
-//! fusions (`relic.fusions`), the test pace (`pace.fast`), the Endless's rent
+//! the test pace (`pace.fast`), the Endless's rent
 //! (`endless.rent`), a stop shelf off the catalog's rules (`store.*`).
 
 use serde_json::{json, Map, Value};
@@ -54,9 +54,6 @@ fn pair_count(board: &Board) -> Option<f64> {
 /// What the clear reads that md-core does not play, before anything is computed.
 fn check_supported(run: &RunState, _cleared: &Board) -> Result<(), String> {
     check_no_depth(run)?;
-    if non_empty_array(run, "fusions") {
-        return Err("relic.fusions".into());
-    }
     if run.get("descentPace").and_then(Value::as_str) == Some("fast") {
         return Err("pace.fast".into());
     }
@@ -247,7 +244,7 @@ pub fn finalize_level(run: &RunState, cleared_board: &Board) -> Result<RunState,
         combo_base + scarce_par_gold(floor_bonus.turns_under_par)
     } else {
         // The build pays (rules 101): the clear's gold through every held relic's factor.
-        build_paid_gold(run, floor_clear_gold(momentum_bonus.tier, floor_bonus.turns_under_par))?
+        build_paid_gold(run, floor_clear_gold(momentum_bonus.tier, floor_bonus.turns_under_par))
     };
     let realm_gold = realm_clear_gold(
         clear_base,
@@ -337,10 +334,10 @@ pub fn finalize_level(run: &RunState, cleared_board: &Board) -> Result<RunState,
     next.stats = Value::Object(next_stats);
     let peak_run = run.get("peakChainTierThisRun").and_then(Value::as_str);
     next.set("peakChainTierThisRun", json!(higher_chain_tier(peak_run, Some(floor_chain_tier))));
-    let stop_interest = if stop_floor { interest_for(run)? } else { 0.0 };
+    let stop_interest = if stop_floor { interest_for(run) } else { 0.0 };
     next.set("gold", json!(run_gold + gold_earned + stop_interest + interest));
     if on_snowball(run) {
-        next.set("cleanFloorStreak", json!(next_clean_floor_streak(run, floor_keeps_crown(tries))));
+        next.set("cleanFloorStreak", json!(next_clean_floor_streak(run, floor_keeps_crown(run, tries))));
     }
     if let (Some(id), Some(c)) = (&realm_id, carryover) {
         let camp = run.run_rules_version >= CAMP_RULES_VERSION;

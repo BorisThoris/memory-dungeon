@@ -392,3 +392,24 @@ pub fn draw_clear(ui: &mut Ui<Press>, tr: &Tr, hud: &Hud) {
     }
     ui.button(Rect::new(r.cx() - 120.0, r.bottom() - 46.0, 240.0, 46.0), &format!("{} {}", tr.t("Descend to floor"), hud.floor + 1), Some(Press::Descend));
 }
+
+/// The Warden felled (`WARDEN_CHOICE_COPY`): the win ends the run, Endless carries the same run on.
+pub fn draw_warden(ui: &mut Ui<Press>, tr: &Tr) {
+    sheet::dim(ui, 150);
+    let words = tr.t("The Descent is won. End the run here, or go on into Endless: the acts come round again, shorter each time, and the run is recorded when it ends.");
+    let body = style(Face::Body, 16.0, ink());
+    let w = 560.0f32.min(ui.w - 24.0) - 44.0;
+    let words_h = ui.line_count(body, w, words) as f32 * body.size * 1.5;
+    let buttons_h = if ui.narrow() { 102.0 } else { 46.0 };
+    let r = sheet::panel(ui, w + 44.0, 44.0 + 72.0 + words_h + 18.0 + buttons_h).inset(22.0);
+    ui.label(Rect::new(r.x, r.y, r.w, 40.0), style(Face::Title, 34.0, gold()), tr.t("The Warden falls"));
+    ui.paragraph(r.x, r.y + 72.0, r.w, body, Align::Center, words);
+    let (win, on) = if ui.narrow() {
+        (Rect::new(r.x, r.bottom() - 102.0, r.w, 46.0), Rect::new(r.x, r.bottom() - 46.0, r.w, 46.0))
+    } else {
+        let half = (r.w - 12.0) / 2.0;
+        (Rect::new(r.x, r.bottom() - 46.0, half, 46.0), Rect::new(r.x + half + 12.0, r.bottom() - 46.0, half, 46.0))
+    };
+    ui.button(win, tr.t("Take the win"), Some(Press::Descend));
+    ui.button(on, tr.t("Descend into Endless"), Some(Press::Endless));
+}

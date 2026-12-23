@@ -6,7 +6,7 @@ use crate::flip::WILD_PAIR_KEY;
 use crate::rng::{derive_shuffle_rng_seed, mulberry, pick_rng_index, shuffle_with_rng};
 use crate::state::{nni, nni_value, string_array, RunState, Tile};
 use crate::study::normalize_recall_focus;
-use crate::{unsupported, Step};
+use crate::Step;
 
 const SHUFFLE_SCORE_TAX_FACTOR: f64 = 0.94;
 const FORGOTTEN_TILE_LEDGER_LIMIT: usize = 16;
@@ -173,15 +173,14 @@ pub fn apply_shuffle(run: &RunState) -> Step {
         .and_then(|c| c.get("noShuffle"))
         .is_some_and(crate::state::js_truthy);
     let weaker = run.get("weakerShuffleMode").and_then(Value::as_str).unwrap_or("");
-    if run.rules() >= 50 && weaker == "rows_only" {
-        unsupported("shuffle.rows_only")?;
-    }
+    let by_row = weaker == "rows_only";
     // `canShuffleBoard`.
     let can = run.status == "playing"
         && has_clear_flip_state(run)
         && !no_shuffle
         && run.nni("shuffleCharges") > 0.0
-        && count_fully_hidden_pairs(&board.tiles) >= 2;
+        && count_fully_hidden_pairs(&board.tiles) >= 2
+        && (run.rules() < 50 || !by_row || has_useful_shuffle_row(board));
     if !can {
         return Ok(run.clone());
     }
@@ -189,8 +188,12 @@ pub fn apply_shuffle(run: &RunState) -> Step {
         board.tiles.iter().enumerate().filter(|(_, t)| t.state == "hidden").map(|(i, t)| (i, t.clone())).collect();
     let nonce = run.nni("shuffleNonce");
     let mut rng = mulberry(derive_shuffle_rng_seed(run.run_seed as u32, board.level as u32, nonce as u32, run.rules()));
-    let hidden_tiles: Vec<Tile> = hidden.iter().map(|(_, t)| t.clone()).collect();
-    let shuffled = shuffle_power_tiles(&hidden_tiles, &mut rng, run.rules());
+    // Each row among itself, or the whole board at once; the rows draw from one stream, top to bottom.
+    let cols = if by_row { crate::common::board_columns(board) as usize } else { usize::MAX };
+    let shuffled: Vec<Tile> = hidden
+        .chunk_by(|a, b| a.0 / cols == b.0 / cols)
+        .flat_map(|row| shuffle_power_tiles(&row.iter().map(|(_, t)| t.clone()).collect::<Vec<_>>(), &mut rng, run.rules()))
+        .collect();
     let mut next = run.clone();
     {
         let tiles = &mut next.board.as_mut().unwrap().tiles;

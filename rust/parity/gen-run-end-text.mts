@@ -14,7 +14,6 @@ const { RELIC_DESIGN } = await import('../../src/shared/relic-design-rules.ts');
 const { ACHIEVEMENTS } = await import('../../src/shared/achievements.ts');
 const { ACHIEVEMENT_IDS } = await import('../../src/shared/save-data.ts');
 const { RUN_END_VERDICT } = await import('../../src/renderer/copy/runEndStamp.ts');
-const { descentLengthFor } = await import('../../src/shared/descent-length-rules.ts');
 const RULES = 127;
 /** Endless goes on without end; past this floor its acts have long reached their shortest. */
 const LAST = 400;
@@ -29,7 +28,6 @@ for (let floor = 1; floor <= LAST; floor += 1) {
     before = place;
 }
 emit('rust/md-ui/src/data/run_end_text.rs', 'gen-run-end-text.mts', [
-    `pub const WARDEN_FLOOR: u32 = ${descentLengthFor(RULES)};`,
     '/// (id, name) of the Descent\'s acts, in order.',
     'pub const ACTS: &[(&str, &str)] = &[',
     ...DESCENT_ACTS.map((act) => `    (${q(act.id)}, ${q(act.title)}),`),

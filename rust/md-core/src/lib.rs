@@ -444,6 +444,8 @@ pub fn apply_any_rules(run: &RunState, action: &Action) -> Step {
             ("reroll", "") => Ok(run_store_rules::reroll_stop_shelf(run)?.unwrap_or_else(|| run.clone())),
             // `descendIntoEndless` (`warden-rules.ts`): past the Warden, the same run goes on into Endless.
             ("endless", "") => Ok(warden_rules::descend_into_endless(run)),
+            // `endRunAfterWardenClear`: the win taken instead.
+            ("take-win", "") => Ok(warden_rules::end_run_after_warden_clear(run).unwrap_or_else(|| run.clone())),
             ("setaside", id) => Ok(stop_choice_rules::set_aside_relic(run, id).unwrap_or_else(|| run.clone())),
             (head, _) => Err(Refusal::Unsupported(format!("raw.{head}"))),
         },

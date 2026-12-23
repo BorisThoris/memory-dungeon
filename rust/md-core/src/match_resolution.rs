@@ -131,9 +131,6 @@ fn check_match_supported(run: &RunState, _board: &Board) -> Result<(), String> {
     if let Some(id) = run.relics.iter().find(|id| !ready.contains(&id.as_str()) && !MATCH_PORTED_RELICS.contains(&id.as_str())) {
         return Err(format!("relic.{id}"));
     }
-    if run.get("fusions").and_then(Value::as_array).is_some_and(|a| !a.is_empty()) {
-        return Err("relic.fusions".into());
-    }
     for (mutator, feature) in MATCH_REFUSED_MUTATORS {
         if run.has_mutator(mutator) {
             return Err(feature.into());
@@ -639,6 +636,12 @@ pub fn resolve_matched_pair_with_third(
     next.stats = Value::Object(next_stats);
     next.timer_state = crate::common::clear_resolve_state(run);
 
+    // The Gilded Heart: a match of a held Heart's element pays gold.
+    let heart_gold = crate::snowball_relic_rules::heart_gold_for(run, first.suit());
+    if heart_gold > 0.0 {
+        let gold = next.nni("gold") + heart_gold;
+        next.set("gold", json!(gold));
+    }
     // The combo pays a rung reached in gold (`combo-pay-rules.ts`).
     let rung_gold = combo_rung_gold(run, &next);
     if rung_gold > 0.0 {
