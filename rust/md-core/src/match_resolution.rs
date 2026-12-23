@@ -32,6 +32,8 @@ use crate::turn_match_board_resolution_rules::{resolve_turn_match_board_resoluti
 const MATCH_PORTED_RELICS: &[&str] = &[
     "deep_pockets", "gilded_chain", "long_look", "tallow_candle", "misers_purse", "tide_heart", "moss_heart",
     "minted_halo", "glass_crown", "cinder_heart", "bone_heart", "interest_coin", "gamblers_purse", "frenzy_dial", "second_wind",
+    // Its hook never fires: it is held back from `BOARD_POOL_READY` (`relic-pool-board.ts`).
+    "spyglass",
 ];
 
 const MATCH_REFUSED_MUTATORS: [(&str, &str); 0] = [];

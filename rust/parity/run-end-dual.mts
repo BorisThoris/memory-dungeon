@@ -41,6 +41,17 @@ const ask = (kind: string, where: string, before: RunState, action: Record<strin
     return after;
 };
 
+/** Turns whose result each fusion changed: a fusion that never did anything was not compared. */
+const acted: Record<string, number> = { twin_hearts: 0, gilded_heart: 0, storm_crown: 0, compound_coin: 0 };
+const resolve = (run: RunState): RunState => {
+    const after = resolveBoardTurn(run);
+    for (const id of run.fusions ?? []) {
+        const without = resolveBoardTurn({ ...run, fusions: run.fusions!.filter((other) => other !== id) });
+        if (firstDifference(strip({ ...without, fusions: run.fusions }), strip(after), '')) acted[id] = (acted[id] ?? 0) + 1;
+    }
+    return after;
+};
+
 /** Plays a floor to its end: matches, and `misses` turns that are not. */
 const playFloor = (start: RunState, where: string, misses: number): RunState => {
     let run = ask('study', where, start, { do: 'study' }, finishMemorizePhase(start));
@@ -55,7 +66,7 @@ const playFloor = (start: RunState, where: string, misses: number): RunState => 
         }
         const third = turnTripleThird(run, flipTile);
         if (third !== run) run = ask('flip', where, run, { do: 'flip', tileId: third.board!.flippedTileIds[2] ?? third.flipHistory.at(-1)! }, third);
-        if (run.status === 'resolving') run = ask('resolve', where, run, { do: 'resolve' }, resolveBoardTurn(run));
+        if (run.status === 'resolving') run = ask('resolve', where, run, { do: 'resolve' }, resolve(run));
     }
     return run;
 };
@@ -78,7 +89,7 @@ for (const seed of range(arg('seeds', '1-4'))) {
     }
 
     // Every pair of relics that fuses, and the crown alone, under the rules that shelve them.
-    const builds = [['glass_crown'], ['cinder_heart', 'tide_heart'], ['moss_heart', 'minted_halo'], ['glass_crown', 'frenzy_dial'], ['interest_coin', 'minted_halo']];
+    const builds = [['glass_crown'], ['cinder_heart', 'tide_heart'], ['moss_heart', 'minted_halo'], ['glass_crown', 'frenzy_dial'], ['interest_coin', 'minted_halo'], ['spyglass']];
     for (const rules of [100, 102, 103, 106, 107, 109, 110]) {
         for (const relics of builds) {
             const where = `rules ${rules} seed ${seed} ${relics.join('+')}`;
@@ -119,8 +130,8 @@ for (const seed of range(arg('seeds', '1-4'))) {
     }
 }
 
-console.log(JSON.stringify({ tally, differences: Object.fromEntries(differences) }, null, 1));
+console.log(JSON.stringify({ tally, acted, differences: Object.fromEntries(differences) }, null, 1));
 // A step that was never asked proves nothing.
-const unasked = ['shuffle', 'fuse', 'buy the crown', 'take the win', 'past the Warden'].filter((kind) => !tally[kind]);
+const unasked = ['shuffle', 'fuse', 'buy the crown', 'take the win', 'past the Warden'].filter((kind) => !tally[kind]).concat(red ? [] : Object.keys(acted).filter((id) => !acted[id]));
 if (unasked.length > 0) console.log(`never asked: ${unasked.join(', ')}`);
 process.exitCode = unasked.length > 0 || red === (differences.size === 0) ? 1 : 0;
