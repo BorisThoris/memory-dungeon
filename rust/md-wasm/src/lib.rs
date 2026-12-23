@@ -117,3 +117,68 @@ pub fn record_step(save: &str, before: Option<String>, run: &str, moment: &str) 
         Err(feature) => json!({ "refused": feature }).to_string(),
     }
 }
+
+/// `createRunStartPlan` and `restartRun`: `{"ok": {run, save}}`, `save` null unless it spent a trial's attempt. `request` is
+/// `{kind: "endless", setup}`, `{kind: "passAndPlay", seats}`, `{kind: "shared", text}`, `{kind: "daily" | "weekly"}`,
+/// `{kind: "challenge", challengeId}` or `{kind: "restart", previous}`.
+#[wasm_bindgen(js_name = startRun)]
+pub fn start_run(request: &str, seed: f64, save: &str, now_ms: f64) -> String {
+    use md_platform::run_start::{restart_setup, start, ClassicSetup, RunSetup};
+    let read = |text: &str| md_platform::js::parse_json_text(text).map_err(|e| error(format!("read ({e})")));
+    let (request, save) = match (read(request), read(save)) {
+        (Ok(request), Ok(save)) => (request, save),
+        (Err(e), _) | (_, Err(e)) => return e,
+    };
+    let setup = match request["kind"].as_str() {
+        Some("endless") => {
+            let of = &request["setup"];
+            let text = |key: &str| of[key].as_str().map(String::from);
+            let list = |key: &str| md_core::state::string_array(of.get(key));
+            RunSetup::Endless(ClassicSetup {
+                camp: text("campPreference"),
+                depth: of["depth"].as_f64().unwrap_or(0.0),
+                kit: text("kit"),
+                scholar: list("vows").iter().any(|vow| vow == "scholar"),
+                pin_vow: list("vows").iter().any(|vow| vow == "pin_vow"),
+                calm: of["pacing"] == "calm",
+                wild: of["chaos"] == true,
+                unrecorded: of["unrecorded"] == true,
+                focus_mutators: list("focusMutators"),
+                contract: None,
+            })
+        }
+        Some("passAndPlay") => RunSetup::Table { seats: request["seats"].as_f64().unwrap_or(f64::NAN) },
+        Some("shared") => match md_platform::share_key::parse_share_key(request["text"].as_str().unwrap_or_default()) {
+            Some(key) => RunSetup::Shared(key),
+            None => return json!({ "refused": "share_key.unread" }).to_string(),
+        },
+        Some("daily") => RunSetup::Daily,
+        Some("weekly") => RunSetup::Weekly,
+        Some("challenge") => RunSetup::Challenge(request["challengeId"].as_str().unwrap_or_default().into()),
+        Some("restart") => match serde_json::from_value::<RunState>(request["previous"].clone()) {
+            Ok(previous) => restart_setup(&previous, &save),
+            Err(e) => return error(format!("state.read ({e})")),
+        },
+        _ => return error("request.kind".into()),
+    };
+    match start(&setup, seed, &save, now_ms) {
+        Ok(started) => match serde_json::to_value(&started.run) {
+            Ok(run) => json!({ "ok": { "run": run, "save": started.save } }).to_string(),
+            Err(e) => error(format!("state.write ({e})")),
+        },
+        Err(feature) => json!({ "refused": feature }).to_string(),
+    }
+}
+
+/// `projectPassAndPlayTurn`: the run with its seats credited from a turn's events.
+#[wasm_bindgen(js_name = creditTurn)]
+pub fn credit_turn(run: &str, events: &str) -> String {
+    match (serde_json::from_str::<RunState>(run), serde_json::from_str::<Vec<Value>>(events)) {
+        (Ok(mut run), Ok(events)) => {
+            md_core::pass_and_play_rules::credit_turn(&mut run, &events);
+            answer(Ok(run))
+        }
+        (Err(e), _) => error(format!("state.read ({e})")),
+        (_, Err(e)) => error(format!("events.read ({e})")),
+    }
+}

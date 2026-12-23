@@ -149,7 +149,11 @@ impl Game {
                     self.say(words.to_string());
                 }
                 if result.accepted {
-                    self.replace(result.run);
+                    let mut run = result.run;
+                    if kind == "board.turn_resolve" {
+                        md_core::pass_and_play_rules::credit_turn(&mut run, &result.events);
+                    }
+                    self.replace(run);
                 }
                 result.accepted
             }
@@ -369,6 +373,10 @@ impl Game {
     }
 
     pub fn descend(&mut self) -> bool {
+        if let Some(ended) = md_core::pass_and_play_rules::end_after_final_floor(&self.run) {
+            self.replace(ended);
+            return true;
+        }
         self.command("floor.advance", json!({}))
     }
 
@@ -376,6 +384,9 @@ impl Game {
     pub fn press_card(&mut self, index: usize) {
         let Some(card) = self.cards.get(index) else { return };
         let (id, hidden) = (card.id.clone(), card.state == "hidden");
+        if let Some(run) = md_core::pass_and_play_rules::acknowledge_handoff(&self.run) {
+            self.run = run;
+        }
         if let Some(tool) = self.armed {
             return self.aim(tool, id, index);
         }

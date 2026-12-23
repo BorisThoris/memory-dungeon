@@ -2,8 +2,6 @@
 //! best score, achievements, feats and the floor's chain record; when the run ends, its summary, history, encore pairs,
 //! the Descent's record, kit marks, challenges, honours and the playtest's log. Compared with the TypeScript by
 //! `rust/parity/progress-dual.mts`.
-//!
-//! A counted daily or weekly attempt is refused (`progress.trial`): md-app cannot start one yet.
 
 use md_core::chain_tier_rules::{get_chain_tier, higher_chain_tier};
 use md_core::descent_length_rules::descent_floor_for;
@@ -202,6 +200,10 @@ fn achievements(save: &Value, read: &Read) -> Vec<&'static str> {
     award("ACH_KIT_KEEPER", read.kit().is_some() && content_floor >= boss("living_dungeon"));
     let kits = kits_cleared(save, read);
     award("ACH_KIT_EVERY", STARTING_KIT_IDS.iter().all(|id| kits.iter().any(|k| k == id)));
+    // The day's first attempt only (`isCountedDailyRun`), never a week's.
+    let daily = counted_trial(read).is_some_and(crate::trials::is_day);
+    award("ACH_DAILY_CLEAR", daily && cleared_floors >= 1.0);
+    award("ACH_DAILY_WARDEN", daily && content_floor >= boss("abyss"));
     award("ACH_BANNED_WARDEN", felled && read.len("relicBans") > 0);
     award("ACH_FULL_HANDS", held_relics(run).len() >= RELIC_SLOTS);
 
@@ -535,11 +537,17 @@ fn record_marks(save: &mut Value, read: &Read) {
     }
 }
 
+/// `isCountedTrialRun`: the key of the day or week this run is the counted attempt of.
+fn counted_trial<'a>(read: &Read<'a>) -> Option<&'a str> {
+    let trial = read.run.get("dailySeed").filter(|d| d.get("counted") == Some(&Value::Bool(true)))?;
+    if read.fast() || read.truthy("passAndPlay") {
+        return None;
+    }
+    trial.get("dateKey").and_then(Value::as_str)
+}
+
 /// `applyResolvedRun`: the save and the run after a resolved step. `before` is the run's status before it.
 pub fn record_step(save: &Value, before: Option<&str>, run: &RunState, moment: &Moment) -> Result<Recorded, String> {
-    if run.get("dailySeed").is_some_and(|d| d.get("counted") == Some(&Value::Bool(true))) {
-        return Err("progress.trial".into());
-    }
     let mut run = run.clone();
     if run.status != "playing" {
         if let Some(settled) = md_core::run_timer_rules::disable_debug_peek(&run) {
@@ -632,6 +640,11 @@ pub fn record_step(save: &Value, before: Option<&str>, run: &RunState, moment: &
         history.truncate(HISTORY_LIMIT);
         next["runHistory"] = json!(history);
         next = normalize_unknown_save_data(&next);
+        if let Some(key) = counted_trial(&read) {
+            let summary = ended.get("lastRunSummary").filter(|s| !s.is_null());
+            let of = |field: &str| nni_value(summary.and_then(|s| s.get(field)).or(ended.stats.get(field)));
+            crate::trials::record_attempt_end(&mut next, key, of("totalScore"), of("highestLevel"), read.flag("assisted"), read.felled_warden());
+        }
         merge_honours(&mut next);
     }
     Ok(Recorded { save: next, run: ended, unlocked })

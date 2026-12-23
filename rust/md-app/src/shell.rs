@@ -3,6 +3,7 @@
 use crate::game::Game;
 use crate::keeper::Keeper;
 use crate::platform::{self, Pending};
+use crate::run_setup::{restart_setup, start_run, RunSetup};
 use md_core::store_offer_rules::{relic_title, stop_reroll_price, store_offer};
 use md_core::Action;
 use md_render::UiInstance;
@@ -24,21 +25,6 @@ pub enum Sheet {
     Clear,
     Store,
     Results,
-}
-
-/// A run with what the profile brings to it (`createRunStartPlan`): the runs finished, the ban list and the settings a run
-/// is played with. The gentler first floor of a very first run (`onboardingSafeFirstFloor`) is not in md-core yet.
-fn new_run_for(seed: f64, save: &Value) -> Result<md_core::RunState, String> {
-    let options = md_core::CreateRunOptions {
-        run_seed: seed,
-        game_mode: Some("endless".into()),
-        best_score: save["bestScore"].as_f64().unwrap_or(0.0),
-        runs_finished: save["playerStats"]["runsFinished"].as_f64().unwrap_or(0.0),
-        relic_bans: md_core::state::string_array(save.get("relicBans")),
-        ..Default::default()
-    };
-    let run = md_core::create_run(&options).map_err(|md_core::Refusal::Unsupported(f)| f)?;
-    Ok(md_platform::progress::apply_run_settings(&run, &save["settings"]))
 }
 
 /// What a press lands on: a button, or a card of the board.
@@ -121,14 +107,18 @@ impl Shell {
         self.open(Sheet::None);
     }
 
-    fn start_run(&mut self) {
+    /// Starts the run a setup asks for; Play asks for the plain one.
+    pub fn start_run(&mut self, setup: &RunSetup) {
         let from_results = self.sheet == Sheet::Results;
         let seed = self.seed.unwrap_or_else(platform::random_seed);
         self.seed = self.seed.map(|seed| seed + 1.0);
-        match new_run_for(seed, &self.keeper.save) {
-            Ok(run) => {
+        match start_run(setup, seed, &self.keeper.save) {
+            Ok(started) => {
+                if let Some(save) = started.save {
+                    self.keeper.spend_attempt(save);
+                }
                 self.keeper.run_started(from_results);
-                self.seat(run);
+                self.seat(started.run);
             }
             Err(feature) => platform::log(&format!("md-core refused the run: {feature}")),
         }
@@ -345,7 +335,11 @@ impl Shell {
 
     pub fn press(&mut self, press: Press) {
         match press {
-            Press::Play | Press::PlayAgain => self.start_run(),
+            Press::Play => self.start_run(&RunSetup::default()),
+            Press::PlayAgain => {
+                let again = self.game.as_ref().map_or_else(RunSetup::default, |game| restart_setup(&game.run, &self.keeper.save));
+                self.start_run(&again);
+            }
             Press::Continue => self.continue_run(),
             Press::SaveAndLeave => {
                 self.put_down();

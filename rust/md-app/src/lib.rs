@@ -7,6 +7,7 @@ pub mod game;
 pub mod keeper;
 pub mod platform;
 pub mod rooms;
+pub mod run_setup;
 pub mod shell;
 
 /// Opens the window and runs the game until it closes.
