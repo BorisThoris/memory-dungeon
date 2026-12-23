@@ -41,7 +41,7 @@ pub struct CardView {
 }
 
 impl CardView {
-    fn face_up_in(&self, status: &str) -> bool {
+    pub(crate) fn face_up_in(&self, status: &str) -> bool {
         status == "memorize" || self.lit || self.state != "hidden"
     }
 }
@@ -64,6 +64,8 @@ pub struct Game {
     pub steps: Vec<(String, RunState)>,
     /// The pairs matched in the last run, which pay a bonus.
     pub encore: Vec<String>,
+    /// The board's columns as they are laid out.
+    pub columns: u32,
     strip: Vec<u32>,
     memorize_ms: f64,
     memorize_window_ms: f64,
@@ -111,6 +113,7 @@ impl Game {
             reduce_motion: false,
             steps: Vec::new(),
             encore: Vec::new(),
+            columns: 1,
             strip: atlas::weighted_panel_strip(),
             memorize_ms: 0.0,
             memorize_window_ms: 0.0,
@@ -278,7 +281,8 @@ impl Game {
 
     fn relayout(&mut self) {
         let ids: Vec<&str> = self.cards.iter().map(|c| c.id.as_str()).collect();
-        let (_, places) = layout_board(&ids, self.frame);
+        let (columns, places) = layout_board(&ids, self.frame);
+        self.columns = columns;
         for (card, place) in self.cards.iter_mut().zip(places) {
             card.place = place;
         }
@@ -516,6 +520,16 @@ impl Game {
         if taken {
             self.disarm();
         }
+    }
+
+    pub fn pinned(&self, index: usize) -> bool {
+        self.cards[index].pinned
+    }
+
+    /// The card sticky fingers will not let open this turn.
+    pub fn stuck(&self, index: usize) -> bool {
+        let opening = self.run.status == "playing" && self.run.board.as_ref().is_some_and(|b| b.flipped_tile_ids.is_empty());
+        opening && self.run.sticky_block_index == Some(index as f64)
     }
 
     pub fn card_instances(&self, out: &mut Vec<CardInstance>) {

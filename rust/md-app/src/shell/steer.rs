@@ -6,7 +6,7 @@ use crate::pad::Ask;
 use md_ui::ui::{step_focus, Hit};
 use md_ui::Press;
 
-/// How much of the stop's shelf one push scrolls (`SCROLL_PAGE_SHARE`).
+/// How much of the window one push scrolls: about three quarters of the shelf in it (`SCROLL_PAGE_SHARE`).
 const PAGE: f32 = 0.5;
 
 /// A sheet's own ground takes presses but is no button: the focus passes over it.

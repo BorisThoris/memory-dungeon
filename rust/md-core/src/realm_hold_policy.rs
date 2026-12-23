@@ -16,7 +16,7 @@ fn frost_of(tile: &Tile) -> Option<&Value> {
     tile.rest.get("frost").filter(|v| !v.is_null())
 }
 
-fn vined(tile: &Tile) -> bool {
+pub fn vined(tile: &Tile) -> bool {
     tile.rest.get("vined") == Some(&Value::Bool(true))
 }
 

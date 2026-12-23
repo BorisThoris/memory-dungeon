@@ -67,6 +67,13 @@ pub struct Hit<P> {
     pub press: P,
 }
 
+/// A line of text and where it was drawn, for a screen reader.
+#[derive(Clone, Debug)]
+pub struct Said {
+    pub text: String,
+    pub rect: Rect,
+}
+
 pub struct Ui<'a, P> {
     pub out: &'a mut Vec<UiInstance>,
     pub fonts: &'a mut Fonts,
@@ -79,13 +86,16 @@ pub struct Ui<'a, P> {
     /// The pressable the keyboard or pad is on, by its place in `hits`; the pointer's place otherwise.
     pub focus: Option<usize>,
     pub pointer: Option<(f32, f32)>,
+    /// Set to keep what is written in `said`.
+    pub listen: bool,
+    pub said: Vec<Said>,
 }
 
 impl<'a, P: Clone> Ui<'a, P> {
     pub fn new(out: &'a mut Vec<UiInstance>, fonts: &'a mut Fonts, width: f32, height: f32, scale: f32) -> Self {
         out.clear();
         fonts.begin_frame();
-        Ui { out, fonts, w: width / scale, h: height / scale, scale, hits: Vec::new(), focus: None, pointer: None }
+        Ui { out, fonts, w: width / scale, h: height / scale, scale, hits: Vec::new(), focus: None, pointer: None, listen: false, said: Vec::new() }
     }
 
     /// A phone held upright, or any window as narrow.
@@ -164,7 +174,16 @@ impl<'a, P: Clone> Ui<'a, P> {
             }
             pen += glyph.advance + spacing;
         }
-        width / self.scale
+        let width = width / self.scale;
+        let left = x - match align { Align::Left => 0.0, Align::Center => width / 2.0, Align::Right => width };
+        self.say(text, Rect::new(left, y - s.size, width, s.size * 1.3));
+        width
+    }
+
+    fn say(&mut self, text: &str, rect: Rect) {
+        if self.listen && !text.trim().is_empty() {
+            self.said.push(Said { text: text.into(), rect });
+        }
     }
 
     /// A line set in the middle of a box, made smaller when it would not fit.
@@ -179,11 +198,15 @@ impl<'a, P: Clone> Ui<'a, P> {
         let px = self.px(s.size);
         let lines = self.fonts.wrap(s.face, px, w * self.scale, text);
         let at = match align { Align::Left => x, Align::Center => x + w / 2.0, Align::Right => x + w };
+        // Heard as one text, not line by line.
+        self.say(text, Rect::new(x, y - s.size, w, lines.len() as f32 * s.size * 1.5));
+        let listen = std::mem::replace(&mut self.listen, false);
         let mut y = y;
         for line in &lines {
             self.text(at, y, s, align, line);
             y += s.size * 1.5;
         }
+        self.listen = listen;
         y
     }
 

@@ -11,6 +11,7 @@ use md_ui::ui::{Hit, Rect};
 use md_ui::{Fonts, Tr, Ui};
 use serde_json::Value;
 
+pub mod speak;
 mod steer;
 
 /// Two taps this close together start a floor early.
@@ -45,7 +46,7 @@ fn new_run_for(seed: f64, save: &Value) -> Result<md_core::RunState, String> {
 
 /// What a press lands on: a button, or a card of the board.
 #[derive(Clone, Debug, PartialEq)]
-enum Target {
+pub enum Target {
     Button(Press),
     Card(usize),
 }
@@ -71,6 +72,7 @@ pub struct Shell {
     loading: Option<(&'static str, Pending<Vec<u8>>)>,
     /// The characters of a language the faces do not have, on their way with its catalog.
     letters: Option<Pending<Vec<u8>>>,
+    pub voice: speak::Voice,
     /// Where Settings goes back to.
     behind: Sheet,
     /// Set for a repeatable run; otherwise every run draws its own.
@@ -100,6 +102,7 @@ impl Shell {
             tr: Tr::english(),
             loading: None,
             letters: None,
+            voice: Default::default(),
             behind: Sheet::None,
             seed,
             hits: Vec::new(),
@@ -248,6 +251,7 @@ impl Shell {
         self.scale = scale;
         let mut ui = Ui::<Press>::new(out, &mut self.fonts, width, height, scale);
         ui.pointer = self.pointer;
+        ui.listen = self.voice.listen;
         let tr = &self.tr;
         let mut cards: Vec<Hit<Target>> = Vec::new();
         match self.game.as_mut() {
@@ -299,6 +303,7 @@ impl Shell {
         if self.sheet != Sheet::None {
             // A sheet takes every press: its list starts over, and so does the focus.
             ui.hits.clear();
+            ui.said.clear();
             ui.focus = self.focus;
         }
         match (self.sheet, self.game.as_ref()) {
@@ -321,6 +326,7 @@ impl Shell {
             _ => {}
         }
         let was = self.focus.and_then(|f| self.hits.get(f)).cloned();
+        self.voice.said = std::mem::take(&mut ui.said);
         self.hits = cards;
         self.hits.extend(ui.hits.into_iter().map(|h| Hit { rect: h.rect, press: Target::Button(h.press) }));
         self.keep_focus(was);

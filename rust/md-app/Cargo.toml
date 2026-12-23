@@ -28,10 +28,12 @@ gilrs = "0.11"
 wgpu = { version = "30", default-features = false, features = ["wgsl", "std", "vulkan", "gles", "parking_lot"] }
 winit = { version = "0.30", default-features = false, features = ["rwh_06", "x11", "wayland", "wayland-dlopen"] }
 pollster = "0.4"
+accesskit = "0.24"
+accesskit_winit = "0.33"
 
 [target.'cfg(target_arch = "wasm32")'.dependencies]
 wgpu = { version = "30", default-features = false, features = ["wgsl", "std", "webgpu", "webgl"] }
 wasm-bindgen = "0.2.130"
 wasm-bindgen-futures = "0.4"
 js-sys = "0.3"
-web-sys = { version = "0.3", features = ["Window", "Document", "Element", "HtmlCanvasElement", "Location", "Performance", "Storage", "Response", "console"] }
+web-sys = { version = "0.3", features = ["Window", "Document", "Element", "HtmlCanvasElement", "Location", "Performance", "Storage", "Response", "console", "Node", "Event", "EventTarget", "KeyboardEvent", "HtmlElement", "CssStyleDeclaration"] }

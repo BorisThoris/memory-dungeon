@@ -1,6 +1,7 @@
 //! The winit loop: the window, the GPU, the loading screen (pipelines first, then the card atlas), the play scene,
 //! input (mouse and touch), the frame cap and the frame-time statistics.
 
+use crate::access;
 use crate::autoplay::{Autoplay, Mode};
 use crate::game::{new_run, with_bench_board, Game};
 use crate::shell::{Key, Shell};
@@ -115,6 +116,7 @@ pub struct App {
     shell: Option<Shell>,
     rooms: RoomHost,
     pad: crate::pad::Pad,
+    access: Option<access::Access>,
     autoplay: Option<Autoplay>,
     cursor: (f32, f32),
     cards: Vec<CardInstance>,
@@ -134,6 +136,7 @@ impl App {
         App {
             rooms: RoomHost::new(cfg.room.clone()),
             pad: Default::default(),
+            access: None,
             cfg,
             window: None,
             gpu: None,
@@ -324,11 +327,15 @@ impl App {
         let scale = self.scale(w);
         let waits = self.run_waits();
         let asks = self.pad.poll(now);
+        let asked = self.access.as_mut().map(|a| a.asked()).unwrap_or_default();
+        let listen = self.access.as_mut().is_some_and(|a| a.due(now));
         if let Some(shell) = self.shell.as_mut().filter(|_| !waits) {
             let held = self.autoplay.as_mut().is_some_and(|auto| auto.update(shell, dt));
             if self.autoplay.is_none() {
                 asks.into_iter().for_each(|ask| shell.pad(ask));
+                asked.into_iter().for_each(|ask| shell.asked(ask));
             }
+            shell.voice.listen = listen;
             shell.update(dt, held);
             rules_ms = now_ms() - t0;
             shell.draw(&mut self.ui, w, h, scale, cfg!(not(target_arch = "wasm32")));
@@ -340,6 +347,9 @@ impl App {
         } else {
             self.cards.clear();
             self.loading_quads(w, h);
+        }
+        if let (true, Some(access), Some(shell)) = (listen, self.access.as_mut(), self.shell.as_mut()) {
+            access.show(if waits { shell.speak_waiting() } else { shell.speak() });
         }
         self.rooms.update(now, dt, (w, h), scale, self.cursor, self.shell.as_ref().and_then(|shell| shell.game.as_ref()), &mut self.cards, &mut self.ui);
         let (Some(gpu), Some(renderer)) = (self.gpu.as_mut(), self.renderer.as_mut()) else { return };
@@ -464,10 +474,11 @@ impl ApplicationHandler for App {
                 .and_then(|e| e.dyn_into::<web_sys::HtmlCanvasElement>().ok());
             attrs.with_canvas(canvas).with_prevent_default(true)
         };
-        let window = match event_loop.create_window(attrs) {
+        let window = match event_loop.create_window(access::window_attributes(attrs)) {
             Ok(w) => Arc::new(w),
             Err(e) => return self.fail(format!("window: {e}")),
         };
+        self.access = Some(access::Access::new(event_loop, &window));
         self.window = Some(window.clone());
         #[cfg(not(target_arch = "wasm32"))]
         let mut desc = wgpu::InstanceDescriptor::new_with_display_handle(Box::new(event_loop.owned_display_handle()));
@@ -496,6 +507,12 @@ impl ApplicationHandler for App {
     }
 
     fn window_event(&mut self, event_loop: &ActiveEventLoop, _: WindowId, event: WindowEvent) {
+        if let (Some(access), Some(window)) = (self.access.as_mut(), self.window.as_ref()) {
+            access.window_event(window, &event);
+        }
+        if matches!(event, WindowEvent::Focused(false)) && access::focus_stayed_here() {
+            return;
+        }
         if let WindowEvent::Focused(on) = event {
             self.pad.away = !on;
         }
