@@ -19,6 +19,11 @@ const FONTS = ['cinzel', 'cormorant-garamond', 'lora', 'source-sans-3'];
 const FREE = new Set(
     '0BSD Apache-2.0 BSD-2-Clause BSD-3-Clause BSL-1.0 CC0-1.0 ISC MIT MIT-0 Unicode-3.0 Unicode-DFS-2016 Unlicense Zlib'.split(' ')
 );
+/**
+ * Crates let in by name under a licence outside the list. MPL-2.0 is free, but its files stay under it: the notice must
+ * say where their source is. `triple_buffer` comes with kira, the sound engine.
+ */
+const NAMED = new Map([['triple_buffer', 'MPL-2.0']]);
 
 const V8_LICENCE = `Copyright 2014, the V8 project authors. All rights reserved.
 Redistribution and use in source and binary forms, with or without
@@ -118,7 +123,7 @@ const fontLicence = (name) => {
 };
 
 export const renderNotices = (crates) => {
-    const refused = crates.filter((crate) => !crate.license || !isFree(crate.license));
+    const refused = crates.filter((crate) => !crate.license || (!isFree(crate.license) && NAMED.get(crate.name) !== crate.license));
     if (refused.length) throw new Error(`not a free licence: ${refused.map((c) => `${c.name} ${c.version} (${c.license ?? 'none declared'})`).join(', ')}`);
     const texts = new Map();
     const bare = [];
@@ -154,7 +159,7 @@ SDK Access Agreement (Valve Corporation).
 
 The Rust libraries in the game, with the licence each declares.
 
-${crates.map((crate) => `- ${crate.name} ${crate.version}: ${crate.license}`).join('\n')}
+${crates.map((crate) => `- ${crate.name} ${crate.version}: ${crate.license}${NAMED.has(crate.name) ? `, used unchanged; its source is at https://crates.io/crates/${crate.name}/${crate.version}` : ''}`).join('\n')}
 `,
         `### Crates whose package holds no licence file
 

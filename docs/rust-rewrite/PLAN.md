@@ -361,14 +361,18 @@ until md-platform is wired in.
   through `steamworks-rs`; a build without the feature gets `steam_absent.rs`, the same calls doing nothing. `md-app`
   connects before the window opens (`steam.rs`) and hands the connection to the player's `Keeper`: unlocks as they come
   and the profile's held ones at each start, stats and boards when a run ends, presence and the overlay each frame (the
-  overlay puts the run down). The day's and the week's boards post once `record_step` records counted trials. Steam
+  overlay puts the run down). The day's and the week's counted attempts post to their own boards, and the place Steam gives is kept in
+  the profile. A run with seen-card marks on posts nowhere. Steam
   Cloud needs no code beyond the file's place: a `packaged` build saves in `Memory Dungeon`, the folder it syncs.
 - Not ported: Steam's floating keyboard (the Rust game has no text field yet), the demo flavour (it has no content
   lock), and the notice on screen when an unlock did not reach Steam (it is logged). No screen draws a leaderboard yet;
   `Steam::board` has the rows for one.
 - **Packaging:** `node rust/package.mjs [linux|windows]` builds the release and lays out the depot folder: binary,
   `assets/`, Steam's library, `THIRD_PARTY_NOTICES.md` (`rust/third-party-notices.mjs`, which refuses a crate whose
-  licence is not a free one). It uploads nothing.
+  licence is not a free one; `triple_buffer`, MPL-2.0, comes with kira and is let in by name). It uploads nothing.
+  Windows is cross-built with mingw. Measured 2026-12-23: 35.5 MB for Linux (needs glibc 2.35), 33.8 MB for Windows
+  (never started: Wine here is 32-bit). Steam's library asks for a relaunch even with no Steam installed, so on Linux
+  the game first looks for one; Windows is to be checked.
 
 ### 2.8 CSP and the web deploy
 

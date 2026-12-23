@@ -54,6 +54,10 @@ if (!process.env.ASSETS) run('bash', [path.join(RUST, 'md-app/web/build.sh')], {
 const missing = ASSET_NAMES.filter((file) => !fs.existsSync(path.join(assets, file)));
 if (missing.length) fail(`${assets} lacks ${missing.join(', ')}`);
 
+// Before the build: a crate whose licence is not free stops it.
+const crates = collectCrates(platform.triple, FEATURES);
+const notices = renderNotices(crates);
+
 if (!args.includes('--no-build'))
     run('nice', ['cargo', 'build', '--release', '--locked', '-j', process.env.JOBS ?? '2', '-p', 'md-app', '--features', FEATURES, '--target', platform.triple], {
         CARGO_TARGET_DIR: target,
@@ -63,7 +67,6 @@ if (!args.includes('--no-build'))
         STEAM_APP_ID: appId
     });
 
-const crates = collectCrates(platform.triple, FEATURES);
 const steamSys = path.dirname(crates.find((crate) => crate.name === 'steamworks-sys').manifest_path);
 fs.rmSync(folder, { recursive: true, force: true });
 fs.mkdirSync(folder, { recursive: true });
@@ -73,7 +76,7 @@ fs.chmodSync(binary, 0o755);
 fs.copyFileSync(path.join(steamSys, 'lib/steam/redistributable_bin', platform.steam), path.join(folder, path.basename(platform.steam)));
 for (const file of ASSET_NAMES) fs.cpSync(path.join(assets, file), path.join(folder, 'assets', file), { recursive: true });
 run('bash', [path.join(RUST, 'md-app/web/copy-sounds.sh'), path.join(folder, 'assets/audio')]);
-fs.writeFileSync(path.join(folder, 'THIRD_PARTY_NOTICES.md'), renderNotices(crates));
+fs.writeFileSync(path.join(folder, 'THIRD_PARTY_NOTICES.md'), notices);
 
 if (fs.readFileSync(binary).includes(os.homedir())) console.warn(`package: the binary names ${os.homedir()}`);
 if (name === 'linux') {
