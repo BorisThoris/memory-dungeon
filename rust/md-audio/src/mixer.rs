@@ -187,7 +187,8 @@ impl<B: Backend> Mixer<B> {
     }
 
     /// Plays an effect at `now` ms: `play` calls the [`Sfx`] method for it, with the settings' gain it is handed, as in
-    /// `mixer.effect(now, |sfx, gain| sfx.play_flip(gain, tier))`.
+    /// `mixer.effect(now, |sfx, gain| sfx.play_flip(gain, tier))`. Effects of one moment go in one call: a second call
+    /// first plays what the first queued for "now", as a browser does between two tasks.
     pub fn effect<T>(&mut self, now: f64, play: impl FnOnce(&mut Sfx, f64) -> T) -> T {
         self.sfx.advance(now);
         let result = play(&mut self.sfx, self.sfx_gain);

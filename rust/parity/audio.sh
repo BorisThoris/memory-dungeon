@@ -7,12 +7,14 @@
 #      (tests/support/mod.rs), the music-bus rules, the mixer on kira's mock backend,
 #   3. break the port on purpose, one way at a time, and check that the test that should notice does.
 # Options: --no-record (reuse the corpus), --no-red. Env: KEYS (40), DAYS (25), JOBS (cargo -j, default 2),
-# SALTS (comma-separated "<install key>|<date>" whose pieces are rendered; two by default).
+# SALTS (comma-separated "<install key>|<date>" whose pieces are rendered; two by default),
+# MD_AUDIO_RENDERS (an absolute folder for Chrome's renders; rust/target/audio/render by default).
 set -euo pipefail
 cd "$(dirname "$0")/.."
 REPO=$(git rev-parse --show-toplevel)
 CORPUS=target/audio/parity/daily-music.jsonl.gz
-RENDERS=target/audio/render
+# Absolute, for the tests. Over 600 MB: delete it when done, a run without --no-record makes it again.
+export MD_AUDIO_RENDERS="${MD_AUDIO_RENDERS:-$PWD/target/audio/render}"
 RECORD=1; RED=1
 for arg in "$@"; do
   case "$arg" in
@@ -26,7 +28,7 @@ LOGS=target/audio/logs
 mkdir -p "$LOGS"
 if [ "$RECORD" = 1 ]; then
   (cd "$REPO" && node_modules/.bin/tsx rust/parity/record-daily-music.ts "rust/$CORPUS" --keys="${KEYS:-40}" --days="${DAYS:-25}")
-  (cd "$REPO" && nice node_modules/.bin/tsx rust/parity/render-audio.mts "rust/$RENDERS" ${SALTS:+"--salts=$SALTS"})
+  (cd "$REPO" && nice node_modules/.bin/tsx rust/parity/render-audio.mts "$MD_AUDIO_RENDERS" ${SALTS:+"--salts=$SALTS"})
 fi
 if ! nice cargo test -q -j "${JOBS:-2}" -p md-audio --no-fail-fast -- --nocapture > "$LOGS/tests.log" 2>&1; then
   tail -60 "$LOGS/tests.log" >&2; exit 1

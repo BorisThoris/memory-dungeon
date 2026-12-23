@@ -199,11 +199,15 @@ rust/
 - **Proof of the renderer.** `rust/parity/render-audio.mts` runs the TS code in headless Chrome on `OfflineAudioContext`
   (muted, no device) and saves the raw takes and the finished loops. *Identical:* the finish, given Chrome's takes (25
   WAVs byte for byte; the twelve whole loops also as floats before the WAV). *Compared, not identical:* the synthesis. The
-  tolerances (`tests/support/mod.rs`) were committed before the first comparison: residual under -40 dB, loudness within
+  limits (`tests/support/mod.rs`) were committed before the first comparison: residual under -40 dB, loudness within
   0.1 LU, third-octave bands within 0.5 dB (1 dB for quiet ones), 99% of onsets within 2 ms, no step at the seam, length
   exact. Measured on two days' pieces and 13 single voices: residual -67 dB or lower (whole pieces -79 dB or lower), loudness
   within 0.0005 LU, bands within 0.002 dB, every onset found. Two red checks (a filter's Q read wrongly, the
   room's feedback off by 1e-7) fail their tests, and a render late by the compressor's 6 ms or 3% too loud is caught.
+  Six more days (36 pieces, 2026-12-23) were run once and pass, the worst residual -78.8 dB. The way onsets are matched
+  was changed after the first comparison, not its limits: one rise of 76, right on the detector's threshold, was counted
+  in one of two renders that agree to -80 dB. An onset now counts when the other render rises as much (within 0.5 dB)
+  within 2 ms; the render 6 ms late still scores 0%. The reference is Playwright's Chromium 143.
 - `cues/` (2026-12-23) is the sound effects. `Sfx` (`game_sfx.rs`, `ui_sfx.rs`, `combo_voicing.rs`, `musical_scale.rs`)
   decides what a moment plays on a clock it is told: which recording or tone, pitch, gain, the voice it takes the place
   of, what is queued. `render.rs` makes a voice sound; `realm_bed.rs` is the realm's noise bed, off as in the TS.
