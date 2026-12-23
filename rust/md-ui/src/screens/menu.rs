@@ -48,11 +48,11 @@ pub fn draw(ui: &mut Ui<Press>, tr: &Tr, menu: &Menu) {
     // A run put down is the first thing on the page; a new one beside it replaces it.
     let (lead, lead_note, lead_press) = match menu.waiting {
         Some((floor, score)) => (tr.t("Continue"), tr.f("{0}Floor {1} · {2} score", &["", &floor.to_string(), &tr.number(score)]), Press::Continue),
-        None => (tr.t("Play"), play_note, Press::Play),
+        None => (tr.t("Play"), play_note, Press::Open(Page::Path)),
     };
     let mut entries = Vec::new();
     if menu.waiting.is_some() {
-        entries.push((tr.t("New run"), tr.t("Begin the descent"), Press::Play));
+        entries.push((tr.t("New run"), tr.t("Begin the descent"), Press::Open(Page::Path)));
     }
     entries.extend([
         (tr.t("Tutorial Hall"), tr.t("Learn by playing"), Press::Open(Page::Tutorial)),

@@ -3,6 +3,7 @@
 //! `SHOT <name>` and holds still for `SHOT_HOLD_MS`.
 
 use crate::menu_tour::{self, Step};
+use crate::run_setup::RunSetup;
 use crate::shell::{Key, Sheet, Shell};
 use md_ui::screens::Page;
 use md_ui::{MenuPress, Press, Tool};
@@ -18,6 +19,8 @@ pub enum Mode {
     Tour,
     /// The menu pages only, then done.
     Pages,
+    /// A shared game of three players, to its final scores.
+    Table,
     /// Match a pair about every second on the bench board and stay on it (the frame-time bench).
     Bench,
 }
@@ -39,7 +42,7 @@ pub struct Autoplay {
 
 impl Autoplay {
     pub fn new(mode: Mode) -> Self {
-        Autoplay { mode, wait_ms: 600.0, hold_ms: 0.0, shots: Vec::new(), pages: menu_tour::steps(), refused: Vec::new(), last_up: 0, bought: false, sold: false, done: false }
+        Autoplay { mode, wait_ms: 600.0, hold_ms: 0.0, shots: Vec::new(), pages: if mode == Mode::Table { menu_tour::path_steps().into() } else { menu_tour::steps() }, refused: Vec::new(), last_up: 0, bought: false, sold: false, done: false }
     }
 
     /// Asks for a picture once; true while it is being taken.
@@ -95,7 +98,7 @@ impl Autoplay {
                 }
             }
             Sheet::Clear => {
-                if self.mode == Mode::Tour && !self.shot("07-clear") {
+                if self.mode != Mode::Bench && !self.shot("07-clear") {
                     self.button(shell, |p| matches!(p, Press::Door(_)));
                     self.button(shell, |p| *p == Press::Descend);
                 }
@@ -140,6 +143,10 @@ impl Autoplay {
                 }
             }
             Sheet::None => self.play(shell),
+            Sheet::Page(Page::Path) => {
+                let players = self.mode == Mode::Table;
+                self.button(shell, |p| if players { matches!(p, Press::Start(RunSetup::Table { seats }) if *seats == 3.0) } else { *p == Press::Play });
+            }
             Sheet::Page(_) => {
                 if !self.shot("05-inventory") {
                     self.button(shell, |p| *p == Press::Back);
@@ -153,7 +160,7 @@ impl Autoplay {
     fn play(&mut self, shell: &mut Shell) {
         let Some(game) = shell.game.as_ref() else {
             if !self.shot("01-menu") {
-                self.button(shell, |p| *p == Press::Play);
+                self.button(shell, |p| *p == Press::Open(Page::Path));
             }
             return;
         };
@@ -170,6 +177,9 @@ impl Autoplay {
                 }
             }
             "playing" => {
+                if game.hud.table.as_ref().is_some_and(|table| table.handoff) && self.shot("17-handoff") {
+                    return;
+                }
                 if combo >= 2 && self.shot("04-playing") {
                     return;
                 }
@@ -193,7 +203,7 @@ impl Autoplay {
                 }
                 let fits = |i: &usize| {
                     let same = up.first().is_some_and(|&a| game.cards[a].pair_key == game.cards[*i].pair_key);
-                    up.is_empty() || same != (floor >= LAST_FLOOR && self.mode == Mode::Tour)
+                    up.is_empty() || same != ((floor >= LAST_FLOOR && self.mode == Mode::Tour) || (self.mode == Mode::Table && combo >= 3))
                 };
                 let fresh = |i: &usize| !self.refused.contains(i);
                 let next = hidden.iter().copied().find(|i| fits(i) && fresh(i)).or_else(|| hidden.iter().copied().find(fresh));

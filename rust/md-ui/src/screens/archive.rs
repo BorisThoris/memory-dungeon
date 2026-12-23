@@ -23,7 +23,12 @@ pub struct Frame<'a> {
 
 /// Draws a page around `body`, which is given where to draw (x, y, width) and answers where it ended; returns how far the
 /// page scrolls.
-pub fn frame(ui: &mut Ui<Press>, tr: &Tr, frame: &Frame, body: impl FnOnce(&mut Ui<Press>, f32, f32, f32) -> f32) -> f32 {
+pub fn frame(ui: &mut Ui<Press>, tr: &Tr, page: &Frame, body: impl FnOnce(&mut Ui<Press>, f32, f32, f32) -> f32) -> f32 {
+    frame_over(ui, tr, page, 0.0, body)
+}
+
+/// The same over a foot of this height, which the caller draws after it.
+pub fn frame_over(ui: &mut Ui<Press>, tr: &Tr, frame: &Frame, foot: f32, body: impl FnOnce(&mut Ui<Press>, f32, f32, f32) -> f32) -> f32 {
     ui.fill(Rect::new(0.0, 0.0, ui.w, ui.h), crate::ui::page());
     let small = ui.short();
     let stacked = ui.w <= 760.0 || small;
@@ -63,7 +68,7 @@ pub fn frame(ui: &mut Ui<Press>, tr: &Tr, frame: &Frame, body: impl FnOnce(&mut 
     ui.out[chrome].rect[3] = y * ui.scale;
 
     let from = ui.out.len();
-    ui.scrolled(y, ui.h);
+    ui.scrolled(y, ui.h - foot);
     let top = y + 10.0 - frame.scroll;
     let end = if frame.listing && stacked {
         let row = |s: &Section| (format!("{}  {}", s.1, s.2), s.0 == frame.current, Press::Menu(MenuPress::Section(s.0)));
@@ -75,7 +80,7 @@ pub fn frame(ui: &mut Ui<Press>, tr: &Tr, frame: &Frame, body: impl FnOnce(&mut 
     };
     ui.end_scrolled();
     ui.under(chrome, from);
-    (end + frame.scroll + 16.0 - ui.h).max(0.0)
+    (end + frame.scroll + 16.0 - (ui.h - foot)).max(0.0)
 }
 
 pub struct Card {

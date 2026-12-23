@@ -6,6 +6,7 @@ pub mod collection;
 pub mod inventory;
 pub mod menu;
 pub mod page;
+pub mod path;
 pub mod profile;
 pub mod results;
 pub mod run;
@@ -13,6 +14,8 @@ pub mod run_end;
 pub mod settings;
 pub mod sheet;
 pub mod store;
+pub mod table;
+pub mod trial;
 pub mod tutorial;
 
 /// The board powers on the dock (`RUN_SHELL_TOOL_CATALOG`), in the dock's order.
@@ -48,11 +51,26 @@ pub enum List {
 /// The pages that open from the title page, and some from a paused run.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Page {
+    /// The ways to start a run.
+    Path,
     Codex,
     Collection,
     Profile,
     Inventory,
     Tutorial,
+}
+
+/// One choice of a run's setup; "" is the usual camp and no kit.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Pick {
+    Camp(&'static str),
+    Kit(&'static str),
+    Depth(usize),
+    Scholar,
+    PinVow,
+    Calm,
+    Wild,
+    Unrecorded,
 }
 
 /// What a button on a menu page does. A setting is named by its key in the save.
@@ -82,6 +100,12 @@ pub enum MenuPress {
     Wear(&'static str),
     /// Keeps a relic off the store's shelf, or lets it back.
     Ban(&'static str),
+    Pick(Pick),
+    /// Types into the field for a run's key; plays the key in it.
+    TypeKey,
+    PlayKey,
+    /// Copies a run's key.
+    Copy(String),
     /// The run's numbers, opened from its end or put away.
     Record(bool),
     /// The stop's question before leaving gold unspent, asked or put away.
@@ -91,7 +115,10 @@ pub enum MenuPress {
 /// What a button does.
 #[derive(Clone, Debug, PartialEq)]
 pub enum Press {
+    /// A Classic run, as it comes.
     Play,
+    /// The run a setup asks for.
+    Start(md_platform::run_start::RunSetup),
     /// Goes on with the run put down.
     Continue,
     /// Leaves the run waiting on the menu.

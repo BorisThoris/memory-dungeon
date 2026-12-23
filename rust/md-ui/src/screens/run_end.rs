@@ -2,6 +2,8 @@
 //! into the Descent it got (`descent-run-summary.ts`), and what was new against the save it began with.
 
 use crate::data::run_end_text::{ACTS, DREAD_TIERS, MUTATORS, PLACES, RELIC_ACTS_ON, VERDICTS, WARDEN_FLOOR};
+use super::table::Table;
+use super::trial;
 use crate::Tr;
 use md_core::common::stat;
 use md_core::state::{nni_value, string_array, RunState};
@@ -38,6 +40,10 @@ pub struct RunEnd {
     pub achievements_note: &'static str,
     /// The achievements the run earned, by id.
     pub earned: Vec<String>,
+    /// A shared game's players.
+    pub table: Option<Table>,
+    /// The key that deals this run again.
+    pub share_key: Option<String>,
 }
 
 /// (act, the boss ahead, its floor) of a floor.
@@ -113,6 +119,7 @@ fn why(tr: &Tr, run: &RunState, reason: &str, floor: u32) -> String {
         }
         "warden_cleared" => tr.f("You cleared the Warden's hall on floor {0}. The Descent is won.", &[&at]),
         "contract" => tr.f("The contract's mismatch limit ended the run on floor {0}.", &[&at]),
+        "pass_and_play_final_floor" => tr.f("The table played its last floor, floor {0}.", &[&at]),
         "turn_ceiling" => tr.f("Your turns ran out on floor {0}.", &[&at]),
         _ => tr.f("You stopped on floor {0}.", &[&at]),
     }
@@ -162,6 +169,29 @@ fn helped(tr: &Tr, run: &RunState) -> Option<String> {
     None
 }
 
+/// The day's, the week's or the challenge this run was, and what it counted for.
+fn trial_lines(tr: &Tr, run: &RunState, felled: bool) -> Vec<String> {
+    let mut lines = Vec::new();
+    if let Some((mark, key)) = run.get("dailySeed").and_then(|mark| Some((mark, mark.get("dateKey")?.as_str()?))) {
+        let date = trial::date(tr, key);
+        let (week, counted) = (crate::trial_model::is_week(key), mark.get("counted") == Some(&Value::Bool(true)));
+        lines.push(if week { tr.f("This week's trial · {0}", &[&date]) } else { tr.f("Today's descent · {0}", &[&date]) });
+        let what = match (week, counted) {
+            (false, true) => tr.t("This was the day's counted descent."),
+            (true, true) => tr.t("This was the week's counted descent."),
+            (false, false) => tr.t("Not counted for the day: today's descent was already played."),
+            (true, false) => tr.t("Not counted for the week: this week's trial was already played."),
+        };
+        lines.push(what.into());
+    }
+    let id = text(run, "challengeId");
+    if let Some(challenge) = md_platform::run_start::AUTHORED_CHALLENGES.iter().find(|c| Some(c.id) == id.as_deref()) {
+        let name = tr.t(challenge.name);
+        lines.push(if felled { tr.f("Challenge completed: {0}.", &[name]) } else { tr.f("Challenge: {0}. Fell the Warden to complete it.", &[name]) });
+    }
+    lines
+}
+
 impl RunEnd {
     /// `start` is the save as the run began, which its records are measured against.
     pub fn read(tr: &Tr, run: &RunState, start: &SaveData) -> RunEnd {
@@ -181,11 +211,15 @@ impl RunEnd {
                 short => tr.f("{0} · {1} from {2}", &[&here, &tr.plural(short.into(), "{0} floor", "{0} floors"), tr.t(boss)]),
             };
         }
-        let mut lines = vec![here];
+        let table = Table::read(run);
+        let mut lines = trial_lines(tr, run, felled);
+        if table.is_none() {
+            lines.push(here);
+        }
 
         let dread = md_core::dread_rules::dread_at(level, run.nni("dreadRagingFloors"), run.nni("dreadWildFloors"));
         let tier = dread_tier(dread).0;
-        if let Some(before) = &start.player_stats.descent {
+        if let Some(before) = start.player_stats.descent.as_ref().filter(|_| table.is_none()) {
             // Its place in the list, or before the first.
             let known = |id: &Option<String>, all: Vec<&str>| id.as_deref().and_then(|id| all.iter().position(|known| *known == id)).map_or(-1, |at| at as i32);
             let mut firsts = Vec::new();
@@ -201,9 +235,9 @@ impl RunEnd {
             if before.deepest_floor.0 > 0.0 && f64::from(floor) > before.deepest_floor.0 {
                 firsts.push(tr.f("deepest yet, past floor {0}", &[&before.deepest_floor.0.to_string()]));
             }
-            // This build plays at Depth 0, whose Warden opens the first.
-            if felled && before.best_depth.0 < 1.0 {
-                firsts.push(tr.f("Depth {0} opened", &["1"]));
+            let next = run.nni("depth") + 1.0;
+            if felled && before.best_depth.0 < next && next <= crate::data::setup_text::DEPTHS.len() as f64 {
+                firsts.push(tr.f("Depth {0} opened", &[&next.to_string()]));
             }
             if !firsts.is_empty() {
                 lines.push(tr.f("New this run: {0}.", &[&firsts.join(", ")]));
@@ -222,7 +256,14 @@ impl RunEnd {
 
         let mut marks: Vec<String> =
             run.active_mutators.iter().filter_map(|id| MUTATORS.iter().find(|(known, _)| known == id)).map(|(_, name)| tr.t(name).to_string()).collect();
-        marks.push(tr.f("Dread: {0}{1}", &[&dread_name(tr, dread), ""]));
+        if table.is_none() {
+            marks.push(tr.f("Dread: {0}{1}", &[&dread_name(tr, dread), ""]));
+        }
+        match run.nni("depth") {
+            0.0 => {}
+            depth => marks.push(tr.f("Depth {0} · {1}", &[&depth.to_string(), tr.t(trial::depth_name(depth))])),
+        }
+        marks.extend(text(run, "startingKit").map(|id| trial::kit_name(tr, &id).to_string()).filter(|name| !name.is_empty()));
         match count(run, "curiosClaimedThisRun") {
             0 => {}
             found => {
@@ -258,11 +299,15 @@ impl RunEnd {
             personal_best,
             lines,
             marks,
+            share_key: md_platform::progress::run_share_key(run),
             achievements_note: match (counted, run.get("powersUsedThisRun") == Some(&Value::Bool(true))) {
                 (true, true) => "Achievements counted for this run, except Perfect Clear and the no-powers record: a power was used.",
                 (true, false) => "Achievements counted for this run.",
+                (false, _) if table.is_some() => "Achievements are off in a shared game.",
+                (false, _) if run.get("practiceMode") == Some(&Value::Bool(true)) => "Achievements are off in practice.",
                 (false, _) => "Achievements were off (debug tools used).",
             },
+            table,
             earned: string_array(run.get("lastRunSummary").and_then(|last| last.get("unlockedAchievements"))),
         }
     }

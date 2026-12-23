@@ -3,12 +3,13 @@
 
 use crate::platform::{self, Pending};
 use crate::shell::{Sheet, Shell};
+use crate::run_setup::{daily_date_key_utc, parse_share_key, weekly_week_key_utc, ClassicSetup, RunSetup};
 use md_core::RunState;
 use md_platform::model::Settings;
 use md_platform::SaveData;
 use md_ui::data::settings_text as text;
 use md_ui::key_bindings::{self, RebindRefusal};
-use md_ui::screens::{codex, collection, inventory, profile, settings, tutorial, Page};
+use md_ui::screens::{codex, collection, inventory, path, profile, settings, tutorial, Page};
 use md_ui::{archive_model, settings_model, List, MenuPress, Press, Tr, Ui};
 
 pub struct Menus {
@@ -22,11 +23,52 @@ pub struct Menus {
     asking: bool,
     /// The Codex entry read in full.
     entry: Option<usize>,
+    /// The run being set up, and the field for a run's key.
+    setup: ClassicSetup,
+    key: path::KeyField,
+    /// When the page opened, and the day and the week that was.
+    now_ms: f64,
+    trials: [String; 2],
+    /// A key on its way to the clipboard; the last one that was, and whether it got there; a text on its way from it.
+    copying: Option<(String, Pending<()>)>,
+    copied: Option<(String, bool)>,
+    pasting: Option<Pending<String>>,
 }
+
+/// More than any run's key, with a little text around it.
+const KEY_FIELD_LETTERS: usize = 200;
 
 impl Menus {
     pub fn new(save: &SaveData) -> Self {
-        Menus { draft: save.settings.clone(), section: "", tab: "", open: None, listening: None, note: String::new(), asking: false, entry: None }
+        let now_ms = platform::unix_ms();
+        Menus {
+            draft: save.settings.clone(),
+            section: "",
+            tab: "",
+            open: None,
+            listening: None,
+            note: String::new(),
+            asking: false,
+            entry: None,
+            setup: ClassicSetup::default(),
+            key: path::KeyField::default(),
+            now_ms,
+            trials: [daily_date_key_utc(now_ms), weekly_week_key_utc(now_ms)],
+            copying: None,
+            copied: None,
+            pasting: None,
+        }
+    }
+
+    /// Whether this key was copied, if it was tried.
+    pub(crate) fn copied(&self, key: Option<&str>) -> Option<bool> {
+        self.copied.as_ref().filter(|(done, _)| Some(done.as_str()) == key).map(|(_, done)| *done)
+    }
+
+    fn type_text(&mut self, text: &str) {
+        let room = KEY_FIELD_LETTERS.saturating_sub(self.key.text.chars().count());
+        self.key.text.extend(text.chars().filter(|c| !c.is_control()).take(room));
+        self.key.refused = false;
     }
 
     pub(crate) fn close_list(&mut self) {
@@ -122,9 +164,10 @@ impl Shell {
                 Some(settings::draw(ui, tr, &page))
             }
             Sheet::Page(page) => Some(match page {
+                Page::Path => path::draw(ui, tr, &path::Path { save, section, listing, scroll, setup: &menus.setup, key: &menus.key, now_ms: menus.now_ms }),
                 Page::Codex => codex::draw(ui, tr, &codex::Codex { section, entry: menus.entry, listing, scroll }),
                 Page::Collection => collection::draw(ui, tr, &collection::Collection { save, section, listing, scroll }),
-                Page::Profile => profile::draw(ui, tr, &profile::Profile { save, section, listing, scroll }),
+                Page::Profile => profile::draw(ui, tr, &profile::Profile { save, section, listing, scroll, copied: menus.copied.as_ref().map(|(key, done)| (key.as_str(), *done)), trials: [&menus.trials[0], &menus.trials[1]] }),
                 Page::Inventory => inventory::draw(ui, tr, run, scroll),
                 Page::Tutorial => tutorial::draw_lessons(ui, tr, section, practised, listing, scroll),
             }),
@@ -142,7 +185,9 @@ impl Shell {
             return self.leave_lesson();
         }
         let menus = &mut self.menus;
-        if menus.listening.take().is_some() {
+        if std::mem::take(&mut menus.key.typing) {
+            self.focus = None;
+        } else if menus.listening.take().is_some() {
             menus.note.clear();
         } else if menus.open.take().is_some() || std::mem::take(&mut menus.asking) {
             self.focus = None;
@@ -162,7 +207,15 @@ impl Shell {
         // A press on anything else puts an open list away, and stops waiting for a key.
         let open = menus.open.take();
         let waiting = menus.listening.take();
+        menus.key.typing = false;
         match press {
+            MenuPress::Pick(pick) => path::pick(&mut menus.setup, &self.save, pick),
+            MenuPress::TypeKey => menus.key.typing = true,
+            MenuPress::PlayKey => self.play_key(),
+            MenuPress::Copy(key) => {
+                let done = platform::copy_text(&key);
+                menus.copying = Some((key, done));
+            }
             MenuPress::Section(id) => {
                 menus.section = id;
                 menus.entry = None;
@@ -237,6 +290,68 @@ impl Shell {
 
     pub(crate) fn nudge(&mut self, key: &'static str, steps: f32) {
         settings_model::nudge(&mut self.menus.draft, key, steps as f64);
+    }
+
+    /// Plays the run whose key is in the field, or says that it cannot.
+    fn play_key(&mut self) {
+        let key = parse_share_key(&self.menus.key.text).filter(|key| md_core::SUPPORTED_RULES.contains(&(key.rules_version as u32)));
+        self.menus.key.refused = key.is_none();
+        if let Some(key) = key {
+            self.ask_for_run(RunSetup::Shared(key), None);
+        }
+    }
+
+    /// A key pressed while the field is typed into; true when the field took it.
+    pub fn type_key(&mut self, key: &winit::keyboard::Key) -> bool {
+        use winit::keyboard::{Key, NamedKey};
+        if !self.menus.key.typing {
+            return false;
+        }
+        match key {
+            Key::Character(letter) if self.command_held => {
+                if letter.eq_ignore_ascii_case("v") {
+                    self.menus.pasting = Some(platform::paste_text());
+                }
+            }
+            Key::Character(letters) => self.menus.type_text(letters),
+            Key::Named(NamedKey::Space) => self.menus.type_text(" "),
+            Key::Named(NamedKey::Backspace) => {
+                self.menus.key.text.pop();
+                self.menus.key.refused = false;
+            }
+            Key::Named(NamedKey::Enter) => self.press(Press::Menu(MenuPress::PlayKey)),
+            Key::Named(NamedKey::Escape) => self.leave_page(),
+            // An arrow leaves the field for the next thing on the page.
+            Key::Named(NamedKey::ArrowUp | NamedKey::ArrowDown) => {
+                self.menus.key.typing = false;
+                return false;
+            }
+            _ => {}
+        }
+        true
+    }
+
+    /// For the test player: these words into the field.
+    pub(crate) fn fill_key(&mut self, text: &str) {
+        self.menus.key.text.clear();
+        self.menus.type_text(text);
+    }
+
+    pub(crate) fn take_clipboard(&mut self) {
+        let menus = &mut self.menus;
+        if let Some(text) = menus.pasting.as_ref().and_then(|slot| slot.borrow_mut().take()) {
+            menus.pasting = None;
+            match text {
+                Ok(text) => menus.type_text(&text),
+                Err(e) => platform::log(&format!("paste: {e}")),
+            }
+        }
+        if let Some(done) = menus.copying.as_ref().and_then(|(_, slot)| slot.borrow_mut().take()) {
+            menus.copied = menus.copying.take().map(|(key, _)| (key, done.is_ok()));
+            if let Err(e) = done {
+                platform::log(&format!("copy: {e}"));
+            }
+        }
     }
 
     /// A key by its place on the keyboard; true when it was taken here: a new binding, or in a run a tool or the pause.

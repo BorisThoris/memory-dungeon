@@ -386,6 +386,11 @@ fn encode_bans(bans: &[String]) -> String {
     nibbles.iter().map(|n| format!("{n:x}")).collect()
 }
 
+/// The key that deals this run again (`describeRunShareKey`, `encodeRunShareKey`); None for a shared table, which has none.
+pub fn run_share_key(run: &RunState) -> Option<String> {
+    if md_core::pass_and_play_rules::is_shared_table(run) { None } else { share_key(&Read::new(run)) }
+}
+
 /// `describeRunShareKey` and `encodeRunShareKey`; None for a run no seed reproduces.
 fn share_key(read: &Read) -> Option<String> {
     if read.fast() {

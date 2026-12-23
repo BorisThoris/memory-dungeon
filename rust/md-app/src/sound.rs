@@ -267,13 +267,13 @@ impl Sound {
     /// A button pressed, with what was on screen then: its sound plays with this frame's.
     pub fn press(&mut self, press: &Press, sheet: Sheet) {
         self.pressed.extend(match press {
-            Press::Play | Press::PlayAgain | Press::Rematch | Press::Continue => Some("runStart"),
+            Press::Play | Press::Start(_) | Press::PlayAgain | Press::Rematch | Press::Continue => Some("runStart"),
             Press::MainMenu | Press::Back | Press::Abandon | Press::SaveAndLeave => Some("back"),
             Press::Settings if sheet == Sheet::None => Some("menuOpen"),
             Press::Pause => Some("pauseOpen"),
             Press::Resume => Some("pauseResume"),
             Press::Language(_) => Some("click"),
-            Press::Menu(MenuPress::Toggle(_) | MenuPress::Wear(_) | MenuPress::Ban(_)) => Some("counter"),
+            Press::Menu(MenuPress::Toggle(_) | MenuPress::Wear(_) | MenuPress::Ban(_) | MenuPress::Pick(_)) => Some("counter"),
             Press::Menu(MenuPress::Slide(_)) => None,
             Press::Menu(_) => Some("click"),
             Press::Open(_) => Some("menuOpen"),

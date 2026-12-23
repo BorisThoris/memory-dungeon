@@ -6,7 +6,7 @@ use crate::menus::Menus;
 use crate::platform::{self, Pending};
 use crate::sound::Sound;
 use crate::tutorial::Session;
-use crate::run_setup::{restart_setup, start_run, RunSetup};
+use crate::run_setup::{parse_share_key, restart_setup, start_run, RunSetup};
 use md_core::store_offer_rules::{relic_title, stop_reroll_price, store_offer};
 use md_core::Action;
 use md_platform::SaveData;
@@ -92,6 +92,8 @@ pub struct Shell {
     /// The open lesson, whose board is `game`, and those finished since the game opened.
     pub(crate) lesson: Option<Session>,
     pub(crate) practised: Vec<&'static str>,
+    /// Ctrl or Command is down.
+    pub command_held: bool,
 }
 
 /// What a held relic sells for (`relicSellValue`): half of what was paid.
@@ -124,6 +126,7 @@ impl Shell {
             arriving: None,
             lesson: None,
             practised: Vec::new(),
+            command_held: false,
             fonts,
             game: None,
             sheet: Sheet::None,
@@ -302,6 +305,7 @@ impl Shell {
         self.take_catalog();
         self.keeper.watch();
         self.take_save();
+        self.take_clipboard();
         if self.lesson.is_some() {
             return self.update_lesson(dt);
         }
@@ -310,7 +314,8 @@ impl Shell {
         self.keep();
         let Some(game) = self.game.as_ref().filter(|_| self.sheet == Sheet::None) else { return };
         if game.clear_seen() {
-            let stop = md_core::run_store_rules::is_store_stop_floor(game.hud.floor as f64) && game.run.get("storeStock").is_some_and(|s| s.is_array());
+            // A table passes the stops by (`storeDue`).
+            let stop = game.hud.table.is_none() && md_core::run_store_rules::is_store_stop_floor(game.hud.floor as f64) && game.run.get("storeStock").is_some_and(|s| s.is_array());
             self.open(if stop { Sheet::Store } else { Sheet::Clear });
         } else if game.status() == "gameOver" && !game.animating() {
             self.end_run();
@@ -394,7 +399,7 @@ impl Shell {
             (Sheet::Clear, Some(game)) => run::draw_clear(&mut ui, tr, &game.hud),
             (Sheet::Results, Some(_)) => {
                 if let Some(end) = &self.end {
-                    self.scroll_max = results::draw(&mut ui, tr, &results::Results { end, record: self.record, scroll: self.scroll });
+                    self.scroll_max = results::draw(&mut ui, tr, &results::Results { end, record: self.record, scroll: self.scroll, copied: self.menus.copied(end.share_key.as_deref()) });
                     self.scroll = self.scroll.min(self.scroll_max);
                 }
             }
@@ -461,10 +466,17 @@ impl Shell {
         self.sound.press(&press, self.sheet);
         match press {
             Press::Play => self.ask_for_run(RunSetup::default(), None),
-            Press::PlayAgain | Press::Rematch => {
-                let last = self.game.as_ref().map(|game| (restart_setup(&game.run, &self.keeper.save), game.run.run_seed));
-                let (setup, seed) = last.unwrap_or_default();
-                self.ask_for_run(setup, (press == Press::Rematch).then_some(seed));
+            Press::Start(setup) => self.ask_for_run(setup, None),
+            Press::PlayAgain => {
+                let setup = self.game.as_ref().map(|game| restart_setup(&game.run, &self.keeper.save));
+                self.ask_for_run(setup.unwrap_or_default(), None);
+            }
+            // The same run by its key, so a rematch and a shared run are one thing.
+            Press::Rematch => {
+                let key = self.game.as_ref().and_then(|game| md_platform::progress::run_share_key(&game.run));
+                if let Some(key) = key.and_then(|key| parse_share_key(&key)) {
+                    self.ask_for_run(RunSetup::Shared(key), None);
+                }
             }
             Press::Continue => self.continue_run(),
             Press::SaveAndLeave => {
@@ -627,7 +639,7 @@ impl Shell {
                 Some(target) => self.press_target(Some(target)),
                 None if self.lesson.is_some() => self.lesson_enter(),
                 None if self.sheet == Sheet::None => match self.game.as_mut() {
-                    None => self.press(if self.waiting.is_some() { Press::Continue } else { Press::Play }),
+                    None => self.press(if self.waiting.is_some() { Press::Continue } else { Press::Open(Page::Path) }),
                     Some(game) if game.status() == "memorize" => game.start_early(),
                     Some(_) => {}
                 },

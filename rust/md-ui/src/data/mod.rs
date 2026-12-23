@@ -2,6 +2,7 @@
 
 pub mod archive_text;
 pub mod run_end_text;
+pub mod setup_text;
 pub mod settings_text;
 pub mod tutorial_text;
 
@@ -85,6 +86,23 @@ pub struct Lesson {
     pub ground: &'static str,
 }
 
+/// A starting kit; its picture is a ware's or a relic's.
+#[derive(Clone, Copy, Debug)]
+pub struct Kit {
+    pub id: &'static str,
+    pub name: &'static str,
+    pub words: &'static str,
+    pub art: &'static str,
+}
+
+/// How a language writes a day: a pattern a month, {0} for the day and {1} for the year.
+#[derive(Clone, Copy, Debug)]
+pub struct Dates {
+    pub language: &'static str,
+    pub long: [&'static str; 12],
+    pub short: [&'static str; 12],
+}
+
 /// Every word of the tables a screen says through `Tr`, for the test that the catalogs have them.
 #[cfg(test)]
 pub fn words() -> Vec<&'static str> {
@@ -120,6 +138,14 @@ pub fn words() -> Vec<&'static str> {
         words.extend([COMPLETE, RESOLVING, NEXT_CARD, TITLE, PRACTICE_NOTE]);
         words.extend(ELEMENTS.iter().map(|e| e.1));
         words.extend(LESSONS.iter().flat_map(|l| [l.title, l.category, l.outcome].into_iter().chain(l.steps.iter().flat_map(|s| [s.1, s.2]))));
+    }
+    {
+        use setup_text::*;
+        words.extend([TABLE, TABLE_NOTE]);
+        words.extend(DEPTHS.iter().flat_map(|d| [d.0, d.1]));
+        words.extend(KITS.iter().flat_map(|k| [k.name, k.words]));
+        words.extend(CAMPS.iter().map(|c| c.1));
+        words.extend(md_platform::run_start::AUTHORED_CHALLENGES.iter().flat_map(|c| [c.name, c.premise]));
     }
     for row in ROWS {
         words.extend([row.heading, row.label, row.hint]);

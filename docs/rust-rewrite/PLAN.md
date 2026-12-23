@@ -192,14 +192,22 @@ RTX 3090 (WebGL2) at 1280 x 800, 780 x 1688 at two pixels a unit, and 844 x 390 
   fuses or evolves at rules 127, in either game, so there is no such button.
 - Codex, Collection (with what is worn and the ban list), Profile and Inventory (`archive.rs` is their frame; what they
   count is `archive_model.rs`). Their lists are generated (`gen-archive-text.mts`, `gen-run-end-text.mts`). They scroll,
-  where the TypeScript turns pages. Left out: the Codex's filter, copying a run's key, the trial calendar.
+  where the TypeScript turns pages. Left out: the Codex's filter, the trial calendar.
 - The Tutorial Hall (`screens/tutorial.rs`, md-app's `tutorial.rs`): all lessons, generated (`gen-tutorial-text.mts`), on the
   real rules; a test plays each one to its end. A card does not show its element or the ground under it yet.
-- Not compared with the TypeScript: what the settings, run-end, Collection and Profile models compute.
+- Choose Your Path (`screens/path.rs`, opened by Play as in the TypeScript): a Classic run or its setup (camp, kit, Depth up
+  to `bestDepth`, vows, Calm, Wild, not recorded), today's descent and the week's trial with their modifiers, spent attempt and
+  record, the ten challenges, Pass and Play for two to four, and a field for a run's key (typed, or Ctrl+V). Each Start button
+  carries a `RunSetup`. Names, words and the languages' date formats are generated (`gen-setup-text.mts`). The clipboard is
+  `arboard` natively and the browser's own on the web. A rematch now goes by the run's key, as in the TypeScript.
+- Pass and Play in the run (`screens/table.rs`): the seats in the bar, the word to pass the device, the final scores. A table
+  is offered no stop and no doors.
+- Desktop first (owner, 2026-12-23): the setup and table screens were only looked at from 1280 x 800 up.
+- Not compared with the TypeScript: what the settings, run-end, Collection, Profile, trial-record and standings models
+  compute.
 
 Still to do here: card marks (frost, vines, traits, masks) beyond a coloured rim; a Chinese face
-(so Chinese is not offered); a pad; the accessibility tree; saving. A run and the settings are lost when the page closes
-until md-platform is wired in.
+(so Chinese is not offered); a pad; the accessibility tree.
 
 ### 2.5 Audio
 

@@ -215,6 +215,29 @@ mod imp {
         None
     }
 
+    thread_local! {
+        // Kept open: on X11 a text lives only as long as the program that copied it.
+        static CLIPBOARD: RefCell<Option<arboard::Clipboard>> = const { RefCell::new(None) };
+    }
+
+    fn clipboard<T>(then: impl FnOnce(&mut arboard::Clipboard) -> Result<T, arboard::Error>) -> Pending<T> {
+        let answer = CLIPBOARD.with_borrow_mut(|kept| {
+            if kept.is_none() {
+                *kept = Some(arboard::Clipboard::new()?);
+            }
+            kept.as_mut().map_or(Err(arboard::Error::ContentNotAvailable), then)
+        });
+        Rc::new(RefCell::new(Some(answer.map_err(|e| e.to_string()))))
+    }
+
+    pub fn copy_text(text: &str) -> Pending<()> {
+        clipboard(|c| c.set_text(text))
+    }
+
+    pub fn paste_text() -> Pending<String> {
+        clipboard(|c| c.get_text())
+    }
+
     pub fn unix_ms() -> f64 {
         std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0.0, |d| d.as_millis() as f64)
     }
@@ -305,6 +328,33 @@ mod imp {
             *fill.borrow_mut() = Some(fetch(url).await);
         });
         slot
+    }
+
+    /// The browser's clipboard; a page not served over https (or from this machine) has none.
+    fn clipboard() -> Result<web_sys::Clipboard, String> {
+        let navigator = web_sys::window().ok_or("no window")?.navigator();
+        let held = js_sys::Reflect::get(&navigator, &"clipboard".into()).map_err(|e| format!("{e:?}"))?;
+        if held.is_undefined() { Err("no clipboard here".into()) } else { Ok(held.unchecked_into()) }
+    }
+
+    fn answered<T: 'static>(promise: Result<js_sys::Promise, String>, read: impl FnOnce(wasm_bindgen::JsValue) -> T + 'static) -> Pending<T> {
+        let slot = pending();
+        let fill = slot.clone();
+        match promise {
+            Ok(promise) => wasm_bindgen_futures::spawn_local(async move {
+                *fill.borrow_mut() = Some(JsFuture::from(promise).await.map(read).map_err(|e| format!("{e:?}")));
+            }),
+            Err(e) => *slot.borrow_mut() = Some(Err(e)),
+        }
+        slot
+    }
+
+    pub fn copy_text(text: &str) -> Pending<()> {
+        answered(clipboard().map(|c| c.write_text(text).unchecked_into()), |_| ())
+    }
+
+    pub fn paste_text() -> Pending<String> {
+        answered(clipboard().map(|c| c.read_text().unchecked_into()), |text| text.as_string().unwrap_or_default())
     }
 
     pub fn unix_ms() -> f64 {
