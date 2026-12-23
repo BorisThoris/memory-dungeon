@@ -366,19 +366,24 @@ What these say, and what they do not:
   more of it deeper, halved on `lean`, none when `still`, what falls lands, gold lands and lies).
 - *Seen* on the RTX 3090 (native GL through Mesa d3d12, and WebGL2 in headless Chrome), each realm at depth 0 and 6 and
   the boss rooms, at 1280 x 800 and 390 x 844, beside the TypeScript's own painter at the same moments: mean
-  difference 0.7 to 1.5 of 255. The largest is the storm (0.4% of pixels off by 24 or more), at the edges of rain
-  strokes. `md-app --room=ember:0,storm+warden:6` shows them (`md-app/src/rooms.rs`); `md-app/rooms-shots.sh` and
+  difference 0.7 to 1.5 of 255. Rust is 0.1 to 0.5 brighter in every room, more when deep; why was not isolated. The
+  largest is the storm (0.4% of pixels off by 24 or more): the edges of rain strokes, and where two drops cross (Rust
+  adds both, the canvas fills one path). Those TypeScript pictures leave the chemistry out. `md-app --room=ember:0,storm+warden:6` shows them (`md-app/src/rooms.rs`); `md-app/rooms-shots.sh` and
   `parity/rooms-shots.mjs` take the pictures.
 - *Cost:* 292 MB of textures for all eight rooms, uncompressed; decoding them took about 4.6 s of the web loading
   screen on the loaded VM and 1.4 to 1.8 s natively. On the 16-pair web bench
   (two runs each, load average about 30) the room took the frame's own CPU work from 0.6 and 0.8 ms to 0.8 and 1.1 ms
   at the median, with the frame interval still 16.7 ms. The GPU's time and a phone were not measured.
+- *Tested but not looked at:* the crossfade, the boss events, the miss dim, the freeze, peril. *Only compiled:* WebGPU,
+  Vulkan, and the halved textures for a device that stops below 4096.
 - *Kept from the TypeScript though it looks wrong:* gold already lying in the Drowned Vault when a run is restored is
   drawn standing at the surface, not sunk (`goldCoinDraws` sinks only a coin whose age is finite). Fix it in both.
 
 **Remaining for Phase 3:**
-- The rest of the painted rooms (below): the dungeon ring, the shop and the void, the chemistry's tints, what breaking
-  cards spill, the ladder's shade and the combo aura over the room; fewer megabytes on a phone.
+- The rest of the painted rooms (above): the dungeon ring, the shop and the void, the chemistry's tints, what breaking
+  cards spill, the ladder's shade and the combo aura over the room; fewer megabytes on a phone;
+  a coarse pointer on a wide screen does not pick `lean` yet.
+- The card atlas has no transparent corners: over a lit room every card shows on a dark rectangle.
 - The pixel-art style (`feat/pixel-art-style`): its shaders to WGSL, the powder sim in Rust, the sprites as assets.
 - Card effects: the 3D tilt and flip with lighting (normal and roughness maps), the match pop, shatter, the miss
   flinch, the combo and Fever feedback, particles, the floor-clear and descent transitions.

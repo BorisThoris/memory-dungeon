@@ -2637,8 +2637,8 @@
     {
       "path": "docs/rust-rewrite/PLAN.md",
       "category": "documentation",
-      "bytes": 39897,
-      "sha256": "da82340b9fe2c4b11b7fa7bdff64ddbf254c9ba229c6f0947aaf39df34a79e9f"
+      "bytes": 40450,
+      "sha256": "9a5d44107279daf43940445124c74713ee9bf77cc1566f0789059f3ed26e13cf"
     },
     {
       "path": "docs/rust-rewrite/STATUS.md",
@@ -5259,8 +5259,8 @@
     {
       "path": "rust/md-app/src/app.rs",
       "category": "other",
-      "bytes": 20166,
-      "sha256": "58329e5d676d183e27c983f8961f4b5abe9f0a0cc8cf381bb93b16dc1f09a5e3"
+      "bytes": 20317,
+      "sha256": "28c82da47d29b44ae4b86a80bab74a9ca0cd041ea63908ebc5f8b82e17eedce5"
     },
     {
       "path": "rust/md-app/src/autoplay.rs",
@@ -5295,8 +5295,8 @@
     {
       "path": "rust/md-app/src/rooms.rs",
       "category": "other",
-      "bytes": 17735,
-      "sha256": "f08533724f45467e2c500b60af0c537b9962335331fe36108e52d4b577110f3f"
+      "bytes": 18242,
+      "sha256": "2542c525f3a94b7dc283b4c67b52a09ab6b649df6b56d2b0f98074e937b90353"
     },
     {
       "path": "rust/md-app/web/build.sh",
@@ -6159,8 +6159,8 @@
     {
       "path": "rust/md-render/src/rooms/gpu.rs",
       "category": "other",
-      "bytes": 32226,
-      "sha256": "696f6f0e2ede94d507ccf6b026a1e5314d38b239f559b5bc8f6b4f2134bd635f"
+      "bytes": 32620,
+      "sha256": "054c05d402163b7df04542c7693be8b1689d1ff3bf3d9b0b25c2992aefd21988"
     },
     {
       "path": "rust/md-render/src/rooms/life.rs",

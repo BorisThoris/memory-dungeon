@@ -128,6 +128,13 @@ pub struct RoomRenderer {
     surface_format: wgpu::TextureFormat,
 }
 
+/// The picture for a screen: its size, or less when that is past the budget.
+fn picture_size((w, h): (u32, u32)) -> (u32, u32) {
+    let (w, h) = (w.max(1) as f64, h.max(1) as f64);
+    let scale = (PIXEL_BUDGET / (w * h)).sqrt().min(1.0);
+    (((w * scale) as u32).max(1), ((h * scale) as u32).max(1))
+}
+
 fn room_index(room: RoomId) -> usize {
     RoomId::ALL.iter().position(|r| *r == room).unwrap()
 }
@@ -341,37 +348,45 @@ impl RoomRenderer {
 
     /// Paints a frame's draws into the picture, making the picture the screen's size first if that has changed.
     pub fn paint(&mut self, device: &wgpu::Device, queue: &wgpu::Queue, encoder: &mut wgpu::CommandEncoder, draws: &[Draw], view: &PlateView) {
-        let (w, h) = (view.size.0.max(1), view.size.1.max(1));
-        let scale = (PIXEL_BUDGET / (w as f64 * h as f64)).sqrt().min(1.0);
-        let size = (((w as f64 * scale) as u32).max(1), ((h as f64 * scale) as u32).max(1));
+        let size = picture_size(view.size);
         let batches = self.batch(draws, view, size);
         self.encode(device, queue, encoder, size, &batches);
     }
 
-    fn encode(&mut self, device: &wgpu::Device, queue: &wgpu::Queue, encoder: &mut wgpu::CommandEncoder, size: (u32, u32), batches: &Batches) {
-        if self.picture.as_ref().is_none_or(|p| p.size != size) {
-            let texture = device.create_texture(&wgpu::TextureDescriptor {
-                label: Some("room picture"),
-                size: wgpu::Extent3d { width: size.0, height: size.1, depth_or_array_layers: 1 },
-                mip_level_count: 1,
-                sample_count: 1,
-                dimension: wgpu::TextureDimension::D2,
-                format: PICTURE,
-                usage: wgpu::TextureUsages::RENDER_ATTACHMENT | wgpu::TextureUsages::TEXTURE_BINDING,
-                view_formats: &[],
-            });
-            let view = texture.create_view(&Default::default());
-            let page = device.create_bind_group(&wgpu::BindGroupDescriptor {
-                label: Some("room page"),
-                layout: &self.page_layout,
-                entries: &[
-                    wgpu::BindGroupEntry { binding: 0, resource: self.globals.as_entire_binding() },
-                    wgpu::BindGroupEntry { binding: 1, resource: wgpu::BindingResource::TextureView(&view) },
-                    wgpu::BindGroupEntry { binding: 2, resource: wgpu::BindingResource::Sampler(&self.clamped) },
-                ],
-            });
-            self.picture = Some(Picture { view, size, page });
+    /// Makes the picture for a screen, so the first frame of play does not.
+    pub fn prepare(&mut self, device: &wgpu::Device, screen: (u32, u32)) {
+        self.make_picture(device, picture_size(screen));
+    }
+
+    fn make_picture(&mut self, device: &wgpu::Device, size: (u32, u32)) {
+        if self.picture.as_ref().is_some_and(|p| p.size == size) {
+            return;
         }
+        let texture = device.create_texture(&wgpu::TextureDescriptor {
+            label: Some("room picture"),
+            size: wgpu::Extent3d { width: size.0, height: size.1, depth_or_array_layers: 1 },
+            mip_level_count: 1,
+            sample_count: 1,
+            dimension: wgpu::TextureDimension::D2,
+            format: PICTURE,
+            usage: wgpu::TextureUsages::RENDER_ATTACHMENT | wgpu::TextureUsages::TEXTURE_BINDING,
+            view_formats: &[],
+        });
+        let view = texture.create_view(&Default::default());
+        let page = device.create_bind_group(&wgpu::BindGroupDescriptor {
+            label: Some("room page"),
+            layout: &self.page_layout,
+            entries: &[
+                wgpu::BindGroupEntry { binding: 0, resource: self.globals.as_entire_binding() },
+                wgpu::BindGroupEntry { binding: 1, resource: wgpu::BindingResource::TextureView(&view) },
+                wgpu::BindGroupEntry { binding: 2, resource: wgpu::BindingResource::Sampler(&self.clamped) },
+            ],
+        });
+        self.picture = Some(Picture { view, size, page });
+    }
+
+    fn encode(&mut self, device: &wgpu::Device, queue: &wgpu::Queue, encoder: &mut wgpu::CommandEncoder, size: (u32, u32), batches: &Batches) {
+        self.make_picture(device, size);
         if batches.quads.len() > self.quad_capacity {
             self.quad_capacity = batches.quads.len().next_power_of_two();
             self.quads = buffer(device, "room quads", self.quad_capacity * std::mem::size_of::<Quad>(), wgpu::BufferUsages::VERTEX);

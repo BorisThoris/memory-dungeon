@@ -25,7 +25,7 @@ use md_render::{CardInstance, UiInstance};
 /// How often the room is painted; the board over it keeps its own rate (`SCENE_FPS_FULL`, `SCENE_FPS_LEAN`).
 const FPS_FULL: f64 = 30.0;
 const FPS_LEAN: f64 = 24.0;
-/// A window narrower than this is a phone (`SCENE_LEAN_MAX_WIDTH`).
+/// A window narrower than this is a phone (`SCENE_LEAN_MAX_WIDTH`), in points: a phone has two or three pixels to one.
 const LEAN_BELOW: f32 = 900.0;
 
 #[derive(Clone, Debug, Default)]
@@ -176,7 +176,7 @@ impl RoomHost {
 
     /// One step of loading the art, a room at a time so the loading screen keeps moving. True once all of it is on the
     /// GPU: play must not start before, since nothing loads in play.
-    pub fn load(&mut self, device: &wgpu::Device, queue: &wgpu::Queue) -> Result<bool, String> {
+    pub fn load(&mut self, device: &wgpu::Device, queue: &wgpu::Queue, screen: (u32, u32)) -> Result<bool, String> {
         if let Some(e) = self.failed.take() {
             return Err(e);
         }
@@ -207,21 +207,25 @@ impl RoomHost {
                     log(&format!("LOADING room {}: decoded in {:.0} ms, uploaded in {:.0} ms, {:.1} MB on the GPU", room.name(), decoded - t, now_ms() - decoded, bytes as f64 / 1e6));
                     Loading::Rooms(pack, rooms)
                 }
-                None => Loading::Ready,
+                None => {
+                    renderer.prepare(device, screen);
+                    Loading::Ready
+                }
             },
             other => other,
         };
         Ok(matches!(self.loading, Loading::Ready))
     }
 
-    fn tier(&self, w: f32) -> Tier {
-        self.options.tier.unwrap_or(if w < LEAN_BELOW { Tier::Lean } else { Tier::Full })
+    fn tier(&self, points_wide: f32) -> Tier {
+        self.options.tier.unwrap_or(if points_wide < LEAN_BELOW { Tier::Lean } else { Tier::Full })
     }
 
     /// Works out this frame's room. In the screenshot viewer it also clears the cards and the HUD away.
-    pub fn update(&mut self, now: f64, dt: f64, (w, h): (f32, f32), cursor: (f32, f32), game: Option<&Game>, cards: &mut Vec<CardInstance>, ui: &mut Vec<UiInstance>) {
+    #[allow(clippy::too_many_arguments)]
+    pub fn update(&mut self, now: f64, dt: f64, (w, h): (f32, f32), pixels_per_point: f32, cursor: (f32, f32), game: Option<&Game>, cards: &mut Vec<CardInstance>, ui: &mut Vec<UiInstance>) {
         let (Loading::Ready, Some(game)) = (&self.loading, game) else { return };
-        let tier = self.tier(w);
+        let tier = self.tier(w / pixels_per_point);
         let size = (w as u32, h as u32);
         if self.viewer.is_some() {
             self.show(now, size, tier);
@@ -378,6 +382,12 @@ mod tests {
         for wrong in ["ember", "nowhere:1", "warden:1", "ember+frost:1", "ember:deep"] {
             assert!(parse_shown(wrong).is_err(), "{wrong}");
         }
+    }
+
+    #[test]
+    fn a_phone_is_lean_however_dense_its_screen() {
+        let host = RoomHost::new(RoomOptions::default());
+        assert_eq!([390.0, 1170.0 / 3.0, 1280.0].map(|w| host.tier(w)), [Tier::Lean, Tier::Lean, Tier::Full]);
     }
 
     #[test]

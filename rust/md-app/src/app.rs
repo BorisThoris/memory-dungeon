@@ -192,7 +192,7 @@ impl App {
             }
             Loading::Decode(bytes) => {
                 let gpu = self.gpu.as_ref().unwrap();
-                match self.rooms.load(&gpu.device, &gpu.queue) {
+                match self.rooms.load(&gpu.device, &gpu.queue, (gpu.config.width, gpu.config.height)) {
                     Ok(true) => {}
                     Ok(false) => {
                         self.loading = Some(Loading::Decode(bytes));
@@ -283,7 +283,8 @@ impl App {
             self.cards.clear();
             self.loading_quads(w, h);
         }
-        self.rooms.update(now, dt, (w, h), self.cursor, self.game.as_ref(), &mut self.cards, &mut self.ui);
+        let pixels_per_point = self.window.as_ref().map_or(1.0, |w| w.scale_factor()) as f32;
+        self.rooms.update(now, dt, (w, h), pixels_per_point, self.cursor, self.game.as_ref(), &mut self.cards, &mut self.ui);
         let (Some(gpu), Some(renderer)) = (self.gpu.as_mut(), self.renderer.as_mut()) else { return };
         renderer.set_cards(&gpu.device, &gpu.queue, &self.cards);
         renderer.set_ui(&gpu.device, &gpu.queue, &self.ui);
