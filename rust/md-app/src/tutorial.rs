@@ -204,6 +204,10 @@ mod tests {
     fn every_lesson_plays_by_the_rules() {
         for lesson in LESSONS {
             let mut game = Game::new(lesson_run(lesson).unwrap());
+            // A wide window does not reflow the board: the rules' neighbours stay the lesson's.
+            game.fixed_columns = true;
+            game.set_frame(md_render::layout::Rect { x: 0.0, y: 0.0, w: 1600.0, h: 400.0 });
+            assert_eq!(md_core::board_turn_event_facts::safe_board_columns(game.run.board.as_ref().unwrap()), 4, "{}", lesson.id);
             let mut session = Session { lesson, step: 0, phase: Phase::Select, second: false, strayed: false };
             for step in 0..lesson.steps.len() {
                 session.step = step;

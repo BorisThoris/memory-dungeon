@@ -202,7 +202,8 @@ RTX 3090 (WebGL2) at 1280 x 800, 780 x 1688 at two pixels a unit, and 844 x 390 
   `arboard` natively and the browser's own on the web. A rematch now goes by the run's key, as in the TypeScript.
 - Pass and Play in the run (`screens/table.rs`): the seats in the bar, the word to pass the device, the final scores. A table
   is offered no stop and no doors.
-- Desktop first (owner, 2026-12-23): the setup and table screens were only looked at from 1280 x 800 up.
+- Desktop first (owner, 2026-12-23): 1280 x 800 and up is what the setup and table screens are for. They have not been seen
+  running yet: the machine's load kept the screenshots waiting. `autoplay=table` and `autoplay=pages` walk them.
 - Not compared with the TypeScript: what the settings, run-end, Collection, Profile, trial-record and standings models
   compute.
 

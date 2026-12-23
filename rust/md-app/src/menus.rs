@@ -304,7 +304,8 @@ impl Shell {
     /// A key pressed while the field is typed into; true when the field took it.
     pub fn type_key(&mut self, key: &winit::keyboard::Key) -> bool {
         use winit::keyboard::{Key, NamedKey};
-        if !self.menus.key.typing {
+        // A run started from the page leaves the field behind.
+        if !self.menus.key.typing || self.sheet != Sheet::Page(Page::Path) {
             return false;
         }
         match key {

@@ -2637,8 +2637,8 @@
     {
       "path": "docs/rust-rewrite/PLAN.md",
       "category": "documentation",
-      "bytes": 53518,
-      "sha256": "5abc7eea0296983cfa559951cfa274f287d37fa5e2a4894a123febb6ce20216e"
+      "bytes": 53650,
+      "sha256": "88cf91cbbe07fe0f96031af84e0a026ab561790183f3ced0b3bfa47c874f6e09"
     },
     {
       "path": "docs/rust-rewrite/STATUS.md",
@@ -5361,8 +5361,8 @@
     {
       "path": "rust/md-app/src/menus.rs",
       "category": "other",
-      "bytes": 16288,
-      "sha256": "03e61e62dec16f12255b6f77ebbe959ea5534973111b8f6578a04a705fcd3d3c"
+      "bytes": 16393,
+      "sha256": "4213c7380887912fea20ce2d14244967c19bc9584fdcb973b8f790c2d0c890c8"
     },
     {
       "path": "rust/md-app/src/platform.rs",
@@ -5397,8 +5397,8 @@
     {
       "path": "rust/md-app/src/tutorial.rs",
       "category": "other",
-      "bytes": 10331,
-      "sha256": "fc2af1fb775f6aa0fd4cc0d649cf4ad1830e92189f396e14c02aa2e9b45e17e2"
+      "bytes": 10691,
+      "sha256": "3393f83e8d518a1dd605cb1011b2428f1299b52fc9708d0609871537168ff86b"
     },
     {
       "path": "rust/md-app/src/web_audio.rs",
